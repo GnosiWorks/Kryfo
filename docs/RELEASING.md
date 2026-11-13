@@ -115,9 +115,10 @@ every crate its Cargo.lock names (libsignal's AGPL-3.0 ones, and the build
 scripts and their dependencies too), vendored with checksums, so it builds
 with `cargo build --offline` and nothing else. its README says how.
 
-release.sh writes SHA256SUMS (`repro/sums.sh`). put the windows installer and zip and the linux
-tarball into repro/out/ too, then `./sums.sh out X.Y.Z` adds SHA256SUMS-windows and
-SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` checks all three. `./sums-test.sh` tests it.
+release.sh writes SHA256SUMS (`repro/sums.sh`). put the windows installer (and the zip, if
+there is one) and the linux tarball into repro/out/ too, then `./sums.sh out X.Y.Z` adds
+SHA256SUMS-windows and SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` checks all three.
+each line is `<sha256>  <file name>`, as sha256sum writes it. `./sums-test.sh` tests it.
 
 ## version codes
 
