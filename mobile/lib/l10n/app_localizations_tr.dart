@@ -11650,5 +11650,5 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appearanceSystemBar => 'Sistemin başlık çubuğunu kullan';
 
   @override
-  String get appearanceSystemBarHint => 'Kryfo bir sonraki açılışta uygular';
+  String get appearanceSystemBarHint => 'Kryfo bir sonraki açılışında geçerli olur';
 }
