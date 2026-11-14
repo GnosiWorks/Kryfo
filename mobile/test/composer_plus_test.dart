@@ -121,7 +121,11 @@ Finder get _timerRow => find.byKey(const ValueKey('plus-timer'));
 Finder get _camera => find.byIcon(Icons.photo_camera_outlined);
 
 // the chat with [_peer]
-Future<void> _chat(WidgetTester t, {bool still = false}) async {
+Future<void> _chat(
+  WidgetTester t, {
+  bool still = false,
+  bool accepted = true,
+}) async {
   final mem = MemDb();
   await devChatTables(mem, now: 1);
   await mem.insert('contacts', {
@@ -130,9 +134,9 @@ Future<void> _chat(WidgetTester t, {bool still = false}) async {
     'xpub': 'ab' * 32,
     'first_seen': 1,
     'last_seen': 1,
-    'accepted': 1,
+    'accepted': accepted ? 1 : 0,
     // a friend: a request to a stranger takes no file
-    'back_paired': 1,
+    'back_paired': accepted ? 1 : 0,
   });
   final db = SayHiDb(mem);
   useDatabasesForTest(db, Session(db));
@@ -195,7 +199,9 @@ Future<void> _shut(WidgetTester t) async {
 class _Bar extends StatefulWidget {
   final bool timerOn;
   final List<String> taps;
-  const _Bar({required this.taps, this.timerOn = false});
+  // null: a chat's tiles on a phone
+  final List<PlusKind>? kinds;
+  const _Bar({required this.taps, this.timerOn = false, this.kinds});
   @override
   State<_Bar> createState() => _BarState();
 }
@@ -223,7 +229,9 @@ class _BarState extends State<_Bar> {
                   secs: 3600,
                   onTimer: () => widget.taps.add('timer'),
                   tiles: () => [
-                    for (final k in plusKinds(group: false, desktop: false))
+                    for (final k
+                        in widget.kinds ??
+                            plusKinds(group: false, desktop: false))
                       PlusTile(k, () => widget.taps.add(k.name)),
                   ],
                 ),
@@ -395,6 +403,54 @@ void main() {
     });
   }
 
+  testWidgets('every tile it is given has a place, past three in a row', (
+    t,
+  ) async {
+    final taps = <String>[];
+    await t.pumpWidget(devApp(_Bar(taps: taps, kinds: PlusKind.values)));
+    await _open(t);
+    for (final k in PlusKind.values) {
+      expect(_tile(k), findsOneWidget, reason: k.name);
+    }
+    // the fourth starts a second row
+    expect(
+      t.getCenter(_tile(PlusKind.values[3])).dy,
+      greaterThan(t.getCenter(_tile(PlusKind.values[0])).dy),
+    );
+    await t.tap(_tile(PlusKind.values[3]));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(taps, [PlusKind.values[3].name]);
+  });
+
+  group('the field on a computer', () {
+    setUp(() => onDesktop = true);
+    tearDown(() => onDesktop = false);
+
+    testWidgets('closed with nothing picked, the field has the caret again', (
+      t,
+    ) async {
+      final taps = <String>[];
+      await t.pumpWidget(devApp(_Bar(taps: taps)));
+      await t.tap(find.byType(TextField));
+      await t.pump();
+      bool focused() =>
+          t.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus;
+      expect(focused(), isTrue);
+      await _open(t);
+      expect(focused(), isFalse);
+      await _shut(t);
+      expect(focused(), isTrue);
+      // a tile picked: what it opens keeps the focus
+      await _open(t);
+      await t.tap(_tile(PlusKind.photos));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 300));
+      expect(taps, ['photos']);
+      expect(focused(), isFalse);
+    });
+  });
+
   testWidgets('let go while it rises, the sheet leaves without a jump', (
     t,
   ) async {
@@ -517,6 +573,28 @@ void main() {
     await _shut(t);
     expect(_ctrl(t).text, 'on my way');
     _ctrl(t).clear();
+    await devClose(t);
+  });
+
+  testWidgets('a request not accepted yet: introduce someone is shown dimmed '
+      'and says to accept them first', (t) async {
+    await _chat(t, accepted: false);
+    await _open(t);
+    expect(_tile(PlusKind.introduce), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(
+        '${l10n.plusIntroduce}, ${l10n.chatAcceptThemFirst}',
+      ),
+      findsOneWidget,
+    );
+    await t.tap(_tile(PlusKind.introduce));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.chatAcceptThemFirst), findsWidgets);
+    expect(find.text(l10n.introduceIntroduceTo(_peer)), findsNothing);
+    // the sheet stays: nothing was picked
+    expect(_timerRow, findsOneWidget);
+    await _shut(t);
     await devClose(t);
   });
 
