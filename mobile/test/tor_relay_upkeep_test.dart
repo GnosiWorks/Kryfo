@@ -46,6 +46,8 @@ class _Engine implements HaloEngine {
 
   List<Object?> relays = const [];
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': relays};
 
   // the engine's own pause flag: a stop sets it, a resume clears it before

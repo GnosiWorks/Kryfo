@@ -137,6 +137,8 @@ class _Db implements HaloDb {
 class _Engine implements HaloEngine {
   bool relayDown = false;
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {
     'relays': [
       {'url': 'wss://relay.example', 'fails': relayDown ? 4 : 0},

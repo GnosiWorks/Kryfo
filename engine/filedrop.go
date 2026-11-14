@@ -86,7 +86,7 @@ var dropDial = func(lane string) (dialFn, error) {
 	if err != nil {
 		return nil, err
 	}
-	return d.DialContext, nil
+	return torDialCtx(d), nil
 }
 
 func dropClient(lane string) (*http.Client, error) {

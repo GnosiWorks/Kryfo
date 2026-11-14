@@ -105,6 +105,8 @@ class _OutboxDb extends DevTestDb {
 // the transport page's engine, quiet
 class _TransportEngine implements HaloEngine {
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {
     'relays': [
       {'url': 'wss://relay.example', 'fails': 0},

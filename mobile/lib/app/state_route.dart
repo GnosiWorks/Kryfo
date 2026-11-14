@@ -196,8 +196,7 @@ extension AppStateRoute on AppState {
     // the relay rows carry the only live signal: fails counts failures since
     // that relay's last success and is cleared the moment one lands.
     try {
-      final tx = engine.transportState();
-      _noteRelayHealth(tx['relays'] as List?, now: now);
+      _noteRelayHealth(engine.relayRows(), now: now);
     } catch (_) {
       // transport not readable yet: nothing to conclude
     }
@@ -619,7 +618,7 @@ extension AppStateRoute on AppState {
     final at = now ?? DateTime.now();
     final wasDown = _relayDownSince != null;
     try {
-      _noteRelayHealth(engine.transportState()['relays'] as List?, now: at);
+      _noteRelayHealth(engine.relayRows(), now: at);
     } catch (_) {
       // transport not readable yet: nothing to conclude
     }
@@ -702,7 +701,7 @@ extension AppStateRoute on AppState {
   /// run only in balanced mode or when tor moves, so a tick reads its own
   void sampleRelayUp({DateTime? now}) {
     try {
-      if (relaysAnswer(engine.transportState()['relays'] as List?)) {
+      if (relaysAnswer(engine.relayRows())) {
         _relayUpAt = (now ?? DateTime.now()).millisecondsSinceEpoch;
       }
     } catch (_) {

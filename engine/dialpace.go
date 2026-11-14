@@ -8,7 +8,7 @@ package main
 // at once when the line is empty and the last went a gap ago, else best rank
 // first. a place only starts a dial, so a stuck one holds nothing back. a
 // send takes no place, the next one waits a gap after it. dials through tor
-// add no tcp and pass.
+// add no tcp here: they take the tor line below.
 
 import (
 	"context"
@@ -73,11 +73,12 @@ type paceTicket struct {
 	ok   chan struct{}
 	at   time.Time
 	skip bool
-	// a dial through tor in a wave (torBrakeJoin): not in the line, its
-	// slot comes by its timer
-	brake bool
-	once  sync.Once
-	timer *time.Timer
+	// a dial through tor: in the tor line (torLineJoin), not this one.
+	// held: its place counts against the cap until done, under torLine
+	tor  bool
+	held bool
+	// the line's generation it was placed in (torLineReset)
+	gen int
 }
 
 var dialPace struct {
@@ -101,7 +102,7 @@ func paceNeeded(lane, u string) bool {
 // a ticket in line, or nil when the dial needs no place
 func paceJoin(lane, u string, rank int) *paceTicket {
 	if !paceNeeded(lane, u) {
-		return torBrakeJoin(lane, u, rank)
+		return torLineJoin(lane, u, rank)
 	}
 	dialPace.Lock()
 	defer dialPace.Unlock()
@@ -118,8 +119,8 @@ func (t *paceTicket) wait(ctx context.Context) error {
 	if t == nil {
 		return nil
 	}
-	if t.brake {
-		return t.waitBrake(ctx)
+	if t.tor {
+		return t.waitTor(ctx)
 	}
 	// in a check-in a ticket goes after checkInPaceWait whatever its place
 	var bound <-chan time.Time
@@ -197,11 +198,8 @@ func (t *paceTicket) raise(rank int) {
 	if t == nil {
 		return
 	}
-	// the open chat joining a socket that waits out a wave: it goes now
-	if t.brake {
-		if rank == paceFirst {
-			t.release()
-		}
+	if t.tor {
+		t.raiseTor(rank)
 		return
 	}
 	dialPace.Lock()
@@ -242,12 +240,36 @@ func paceCount(lane, u string) {
 }
 
 func paceDraw() time.Duration {
-	d := time.Duration(paceGap.Load())
-	if j := paceJitter.Load(); j > 0 {
+	d, j := time.Duration(paceGap.Load()), paceJitter.Load()
+	if paceQuickNow() {
+		d, j = min(d, time.Duration(paceQuickGap.Load())), min(j, paceQuickJitter.Load())
+	}
+	if j > 0 {
 		d += time.Duration(mrand.Int64N(j))
 	}
 	return d
 }
+
+// right after a network change every direct socket redials on a network
+// whose router has seen none of them: at 2,000 contacts the last batch was
+// back after ~2.5 min at the usual gap. for paceQuickFor after the change
+// the gap is 130 ms plus up to 40, at most 7 in a second: well under the
+// syn rate a home router's flood guard acts on (openwrt's default is 25 a
+// second), and ~500 sockets are out in ~85 s
+var (
+	paceQuickGap, paceQuickJitter = newDur(130 * time.Millisecond), newDur(40 * time.Millisecond)
+	paceQuickFor                  = 2 * time.Minute
+	// unix nanoseconds of the last network change with a network after it
+	paceQuickAt atomic.Int64
+)
+
+func paceQuickNow() bool {
+	at := paceQuickAt.Load()
+	return at != 0 && time.Since(time.Unix(0, at)) < paceQuickFor
+}
+
+// a network came, or the phone moved to another one
+func paceNetChanged() { paceQuickAt.Store(time.Now().UnixNano()) }
 
 // under dialPace: the best ticket gets its place if its time came, else a
 // timer is set for then. one whose relay went failing leaves at once
@@ -372,27 +394,43 @@ func paceRankFor(tag, lane string, made bool) int {
 	return paceRest
 }
 
-// a wave of losses through tor: after a guard jam or a cut every socket
-// through tor would redial in the same second, each a new circuit on a
-// guard path that is already full, and the wave re-arms the next. once
-// torWaveFrom sockets through tor were lost within torWaveFor, each dial
-// through tor takes a slot torBrakeGap plus jitter after the one before,
-// none later than torBrakeMax, the open chat's batch at once. sends take
-// no slot. off again once the losses stop. the gap is 0 in the tests that
-// do not measure it
+// dials through tor take a line of their own. each is a stream, often a
+// circuit, then tls and a websocket upgrade, all through one guard
+// connection, and tor builds 32 circuits at a time at most (an onion dial
+// takes an intro and a rendezvous one). so at most torDialCap of them are
+// out at once, one more going as one ends, best rank first, the redials
+// drawn. the open chat's goes at once, past the cap. a stuck dial holds its
+// place until its own timeout, which is the point: a jammed guard gets
+// fewer new circuits, not more. after a wave of losses (torWaveFrom sockets
+// through tor lost within torWaveFor) a place also waits torBrakeGap plus
+// jitter after the last, so the wave comes back as a trickle. there is no
+// last slot: what does not fit waits in line, it never bunches at the end.
+// sends take no place. a cap of 0 turns the line off
+var torDialCap = func() *atomic.Int64 {
+	var v atomic.Int64
+	v.Store(12)
+	return &v
+}()
+
 var (
 	torWaveFrom                 = 6
 	torWaveFor                  = 15 * time.Second
 	torBrakeGap, torBrakeJitter = newDur(250 * time.Millisecond), newDur(250 * time.Millisecond)
-	torBrakeMax                 = 45 * time.Second
 )
 
-var torBrake struct {
+var torLine struct {
 	sync.Mutex
+	q   []*paceTicket
+	out int
+	seq uint64
+	// in a wave, no place before this
+	next  time.Time
+	timer *time.Timer
+	// the last place a check-in's bound gave
+	due time.Time
+	gen int
 	// lane|url -> when the socket through tor was lost
 	lost map[string]time.Time
-	// the next slot
-	next time.Time
 }
 
 // the socket of lane to u was lost or its dial failed. only tor's count
@@ -400,20 +438,20 @@ func noteTorLoss(lane, u string) {
 	if !relayOverTor(lane, u) {
 		return
 	}
-	torBrake.Lock()
-	if torBrake.lost == nil {
-		torBrake.lost = map[string]time.Time{}
+	torLine.Lock()
+	if torLine.lost == nil {
+		torLine.lost = map[string]time.Time{}
 	}
-	torBrake.lost[lane+"|"+u] = time.Now()
-	torBrake.Unlock()
+	torLine.lost[lane+"|"+u] = time.Now()
+	torLine.Unlock()
 }
 
-// a wave is on. torBrake held
+// a wave is on. torLine held
 func torWaveLocked(now time.Time) bool {
 	n := 0
-	for k, at := range torBrake.lost {
+	for k, at := range torLine.lost {
 		if now.Sub(at) >= torWaveFor {
-			delete(torBrake.lost, k)
+			delete(torLine.lost, k)
 			continue
 		}
 		n++
@@ -424,43 +462,105 @@ func torWaveLocked(now time.Time) bool {
 // a wake, a new network, a mode switch: what was lost before says nothing
 // of the route now
 func torBrakeClear() {
-	torBrake.Lock()
-	torBrake.lost = nil
-	torBrake.next = time.Time{}
-	torBrake.Unlock()
+	torLine.Lock()
+	torLine.lost = nil
+	torLine.next = time.Time{}
+	torLine.Unlock()
+	torLineRun()
 }
 
-// a dial through tor in a wave gets its slot, nil when it needs none
-func torBrakeJoin(lane, u string, rank int) *paceTicket {
-	gap := torBrakeGap.Load()
-	if gap <= 0 || rank == paceFirst || !relayOverTor(lane, u) {
+// a dial through tor takes its place in the line, nil when it needs none
+func torLineJoin(lane, u string, rank int) *paceTicket {
+	if torDialCap.Load() <= 0 || !relayOverTor(lane, u) {
 		return nil
 	}
-	now := time.Now()
-	torBrake.Lock()
-	if !torWaveLocked(now) {
-		torBrake.Unlock()
-		return nil
+	torLine.Lock()
+	defer torLine.Unlock()
+	torLine.seq++
+	t := &paceTicket{rank: rank, seq: torLine.seq, url: u, lane: lane, ok: make(chan struct{}), tor: true}
+	if rank == paceFirst {
+		torGrantLocked(t, time.Now())
+		return t
 	}
-	at := torBrake.next
-	if at.Before(now) {
-		at = now
-	}
-	if last := now.Add(torBrakeMax); at.After(last) {
-		// past the longest wait: drawn inside its last quarter
-		at = last.Add(-time.Duration(mrand.Int64N(int64(torBrakeMax/4) + 1)))
-	}
-	torBrake.next = at.Add(time.Duration(gap + mrand.Int64N(torBrakeJitter.Load()+1)))
-	torBrake.Unlock()
-	t := &paceTicket{rank: rank, url: u, lane: lane, ok: make(chan struct{}), brake: true}
-	t.timer = time.AfterFunc(time.Until(at), t.release)
+	torLine.q = append(torLine.q, t)
+	torRunLocked()
 	return t
 }
 
-func (t *paceTicket) release() { t.once.Do(func() { close(t.ok) }) }
+// the longest a place counts against the cap: past every dial's own
+// timeout (onionDialWait 45 s), so a place nothing gave back cannot hold
+// the line for good
+var torPlaceMax = 90 * time.Second
 
-// a braked ticket's wait: its slot, in a check-in no later than a place's
-func (t *paceTicket) waitBrake(ctx context.Context) error {
+// torLine held
+func torGrantLocked(t *paceTicket, at time.Time) {
+	t.at = at
+	t.held = true
+	t.gen = torLine.gen
+	torLine.out++
+	time.AfterFunc(time.Until(at)+torPlaceMax, t.done)
+	if h := torGrantHook; h != nil {
+		h(t)
+	}
+	close(t.ok)
+}
+
+// called with each tor place given, under torLine. for the tests
+var torGrantHook func(*paceTicket)
+
+func torLineRun() {
+	torLine.Lock()
+	torRunLocked()
+	torLine.Unlock()
+}
+
+// under torLine: places for the best tickets while the cap has room, in a
+// wave one a gap apart
+func torRunLocked() {
+	for len(torLine.q) > 0 && int64(torLine.out) < torDialCap.Load() {
+		now := time.Now()
+		wave := torBrakeGap.Load() > 0 && torWaveLocked(now)
+		if wave {
+			if wait := torLine.next.Sub(now); wait > 0 {
+				if torLine.timer == nil {
+					torLine.timer = time.AfterFunc(wait, func() {
+						torLine.Lock()
+						torLine.timer = nil
+						torRunLocked()
+						torLine.Unlock()
+					})
+				}
+				return
+			}
+		}
+		best := 0
+		for i, t := range torLine.q {
+			b := torLine.q[best]
+			if t.rank < b.rank || (t.rank == b.rank && t.seq < b.seq) {
+				best = i
+			}
+		}
+		if torLine.q[best].rank == paceAny {
+			var drawn []int
+			for i, t := range torLine.q {
+				if t.rank == paceAny {
+					drawn = append(drawn, i)
+				}
+			}
+			best = drawn[mrand.IntN(len(drawn))]
+		}
+		t := torLine.q[best]
+		torLine.q = slices.Delete(torLine.q, best, best+1)
+		torGrantLocked(t, now)
+		if wave {
+			torLine.next = now.Add(time.Duration(torBrakeGap.Load() + mrand.Int64N(torBrakeJitter.Load()+1)))
+		}
+	}
+}
+
+// a tor ticket's wait: its place, in a check-in no later than a place's in
+// the direct line, those a short gap apart
+func (t *paceTicket) waitTor(ctx context.Context) error {
 	var bound <-chan time.Time
 	if inCheckIn() {
 		tm := time.NewTimer(checkInPaceWait)
@@ -469,13 +569,81 @@ func (t *paceTicket) waitBrake(ctx context.Context) error {
 	}
 	select {
 	case <-t.ok:
-	case <-bound:
-		t.release()
+		return nil
 	case <-ctx.Done():
-		t.timer.Stop()
+		t.done()
+		torLine.Lock()
+		torLine.q = slices.DeleteFunc(torLine.q, func(x *paceTicket) bool { return x == t })
+		torLine.Unlock()
+		return ctx.Err()
+	case <-bound:
+	}
+	torLine.Lock()
+	if isClosed(t.ok) {
+		torLine.Unlock()
+		return nil
+	}
+	torLine.q = slices.DeleteFunc(torLine.q, func(x *paceTicket) bool { return x == t })
+	at := torLine.due.Add(time.Duration(paceDueGap.Load()))
+	if now := time.Now(); at.Before(now) {
+		at = now
+	}
+	torLine.due = at
+	torGrantLocked(t, at)
+	torLine.Unlock()
+	tm := time.NewTimer(time.Until(at))
+	defer tm.Stop()
+	select {
+	case <-tm.C:
+		return nil
+	case <-ctx.Done():
+		t.done()
 		return ctx.Err()
 	}
-	t.timer.Stop()
-	t.at = time.Now()
-	return nil
+}
+
+// the dial t gave a place to ended, either way: the next one goes. nil and
+// direct tickets hold nothing
+func (t *paceTicket) done() {
+	if t == nil || !t.tor {
+		return
+	}
+	torLine.Lock()
+	if t.held {
+		t.held = false
+		if t.gen == torLine.gen {
+			torLine.out--
+			torRunLocked()
+		}
+	}
+	torLine.Unlock()
+}
+
+// the open chat joining a tor dial still in line: it goes now
+func (t *paceTicket) raiseTor(rank int) {
+	torLine.Lock()
+	defer torLine.Unlock()
+	if isClosed(t.ok) || rank >= t.rank {
+		return
+	}
+	t.rank = rank
+	if rank == paceFirst {
+		torLine.q = slices.DeleteFunc(torLine.q, func(x *paceTicket) bool { return x == t })
+		torGrantLocked(t, time.Now())
+	}
+}
+
+// an empty line, for the tests: places a test left held count no more
+func torLineReset() {
+	torLine.Lock()
+	torLine.gen++
+	torLine.q, torLine.out, torLine.next, torLine.due, torLine.lost = nil, 0, time.Time{}, time.Time{}, nil
+	torLine.Unlock()
+}
+
+// tor dials out now and waiting, for the tests and the debug counters
+func torLineCounts() (out, waiting int) {
+	torLine.Lock()
+	defer torLine.Unlock()
+	return torLine.out, len(torLine.q)
 }

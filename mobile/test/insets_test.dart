@@ -105,6 +105,8 @@ class _Engine implements HaloEngine {
   @override
   String bridgeLineChecks() => '[]';
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {
     'relays': [
       {'url': 'wss://relay.example', 'fails': 0},

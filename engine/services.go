@@ -72,7 +72,7 @@ func servicesTorClientAs(lane, name string) (*http.Client, error) {
 		return nil, fmt.Errorf("tor dialer: %v", err)
 	}
 	// as every lane's over tor: no redirect is followed
-	c := torLaneClient(d.DialContext)
+	c := torLaneClient(torDialCtx(d))
 	cachedNostrClients[key] = c
 	return c, nil
 }
@@ -99,7 +99,7 @@ func searchClient(ctx context.Context) (*http.Client, error) {
 		if err != nil {
 			return nil, fmt.Errorf("tor dialer: %v", err)
 		}
-		c := torLaneClient(d.DialContext)
+		c := torLaneClient(torDialCtx(d))
 		c.Transport.(*http.Transport).DisableKeepAlives = true
 		return c, nil
 	})

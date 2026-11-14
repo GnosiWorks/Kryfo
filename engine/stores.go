@@ -136,6 +136,128 @@ func storeLead(urls []string, u string) bool {
 	return len(es) > 0 && es[0] == u
 }
 
+// private reads each of our stores through its onion and, over tor, its
+// clearnet name too: a third of its sockets through tor. both are ways
+// into one store, so the clearnet name of an address stands by while that
+// address's onion of the same store carries: it caught up on a live socket.
+// it comes in when the onion fails a dial, or has not caught up within
+// clearnetGrace of trying, and leaves again once the onion carries. a
+// friend on an older relay mode publishes to the clearnet name only, which
+// is the same store, so the onion reads that too
+const (
+	wayTrying = iota
+	wayUp
+	wayDown
+)
+
+type onionWay struct {
+	mu    sync.Mutex
+	st    int
+	since time.Time
+	// closed at each change
+	c chan struct{}
+}
+
+// how long the clearnet name waits for an onion that is trying. an onion
+// dial takes up to onionDialWait. a var for the tests
+var clearnetGrace = 45 * time.Second
+
+// a way per store of ours that urls reach both by an onion and by a name
+func onionWays(urls []string) map[string]*onionWay {
+	ways := map[string]*onionWay{}
+	for _, st := range storesIn(urls) {
+		onion, clear := false, false
+		for _, u := range storeEntries(urls, st) {
+			if isOnion(u) {
+				onion = true
+			} else {
+				clear = true
+			}
+		}
+		if onion && clear {
+			ways[st] = &onionWay{since: time.Now(), c: make(chan struct{})}
+		}
+	}
+	return ways
+}
+
+func (w *onionWay) set(st int) {
+	if w == nil {
+		return
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.st == st {
+		return
+	}
+	w.st, w.since = st, time.Now()
+	close(w.c)
+	w.c = make(chan struct{})
+}
+
+// the onion's socket went: it is trying again, if it carried
+func (w *onionWay) dropped() {
+	if w == nil {
+		return
+	}
+	w.mu.Lock()
+	up := w.st == wayUp
+	w.mu.Unlock()
+	if up {
+		w.set(wayTrying)
+	}
+}
+
+func (w *onionWay) get() (int, time.Time, <-chan struct{}) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.st, w.since, w.c
+}
+
+// the clearnet name waits while the onion carries or is still within its
+// grace. false: it is needed now. true: it waited, or ctx or the route
+// ended, and the caller looks again
+func (w *onionWay) standBy(ctx context.Context, routeC <-chan struct{}) bool {
+	waited := false
+	for {
+		st, since, ch := w.get()
+		var tm *time.Timer
+		var grace <-chan time.Time
+		switch st {
+		case wayDown:
+			return waited
+		case wayTrying:
+			left := clearnetGrace - time.Since(since)
+			if left <= 0 {
+				return waited
+			}
+			tm = time.NewTimer(left)
+			grace = tm.C
+		}
+		waited = true
+		if h := standByHook; h != nil {
+			h()
+		}
+		select {
+		case <-ctx.Done():
+		case <-routeC:
+		case <-ch:
+			if tm != nil {
+				tm.Stop()
+			}
+			continue
+		case <-grace:
+		}
+		if tm != nil {
+			tm.Stop()
+		}
+		return true
+	}
+}
+
+// called each time a clearnet name stands by. for the tests
+var standByHook func()
+
 // a store's entries for an address, as catch-up keys
 func storeCatchupKeys(urls []string, st, rcvPk string) []string {
 	var keys []string

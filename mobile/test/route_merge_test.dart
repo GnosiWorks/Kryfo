@@ -38,6 +38,8 @@ class _Engine implements HaloEngine {
   @override
   String transportMode() => 'private';
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => const {};
   @override
   dynamic noSuchMethod(Invocation i) => null;

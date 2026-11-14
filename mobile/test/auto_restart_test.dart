@@ -59,6 +59,8 @@ AutoView _view({
 class _Engine implements HaloEngine {
   int silent = 0;
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'ctrl_silent': silent};
   @override
   void networkChanged({bool online = true}) {}
