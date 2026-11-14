@@ -27,6 +27,7 @@ import 'halo_hero.dart';
 import 'media_bubbles.dart' show humanFileSize, splitFileName;
 import 'motion.dart' show kHouseCurve, motionStill;
 import 'press_scale.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// what kinds the type filter offers
 enum FileKindFilter { all, docs, code, audio, video, archives, other }
@@ -794,7 +795,7 @@ Future<void> showFileRowMenu(
   if (box == null || !box.attached) return;
   // nothing comes back up when the menu goes: the keyboard stays down
   FocusManager.instance.primaryFocus?.unfocus();
-  final rect = box.localToGlobal(Offset.zero) & box.size;
+  final rect = deskBoxRect(box);
   HapticFeedback.mediumImpact();
   await showGeneralDialog<void>(
     context: rowContext,

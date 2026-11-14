@@ -12,6 +12,7 @@ import '../stickers/sticker_view.dart';
 import '../theme.dart';
 import 'motion.dart';
 import 'press_scale.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// what the wave sends when no pack has a waving sticker
 const kWaveEmoji = '👋';
@@ -70,9 +71,7 @@ class _SayHiCardState extends State<SayHiCard>
     HapticFeedback.lightImpact();
     if (!motionStill(context)) _wiggle.forward(from: 0);
     final box = drawnSticker(_art.currentContext, widget.sticker);
-    final from = box == null
-        ? Rect.zero
-        : box.localToGlobal(Offset.zero) & box.size;
+    final from = box == null ? Rect.zero : deskBoxRect(box);
     // the sticker flies from here, and the card's copy hides: one is seen
     setState(() => _waved = true);
     widget.onWave(from, box?.time ?? -1);

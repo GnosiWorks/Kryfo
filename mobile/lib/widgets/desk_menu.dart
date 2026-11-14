@@ -16,6 +16,7 @@ import '../theme.dart';
 import 'halo_sheet.dart';
 import 'key_ring.dart' show KeyLead, KeyRing;
 import 'message_menu.dart';
+import '../desktop/title_bar.dart' show deskBoxRect, deskToApp;
 
 /// asks the focused item for its menu
 class DeskMenuIntent extends Intent {
@@ -60,7 +61,8 @@ class DeskMenuAt {
   }
 
   static ({Offset? point, Rect? rect}) take() {
-    final r = (point: _point, rect: _rect);
+    final p = _point;
+    final r = (point: p == null ? null : deskToApp(p), rect: _rect);
     _point = null;
     _rect = null;
     return r;
@@ -77,7 +79,7 @@ class DeskMenuAt {
 Rect? deskRectOf(BuildContext context) {
   final box = context.findRenderObject();
   if (box is! RenderBox || !box.hasSize || !box.attached) return null;
-  return box.localToGlobal(Offset.zero) & box.size;
+  return deskBoxRect(box);
 }
 
 /// the menu key and shift+f10 on whatever has focus under [child]. on a

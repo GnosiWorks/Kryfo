@@ -84,6 +84,19 @@ class DeskWindow extends ChangeNotifier {
 
 final deskWindow = DeskWindow();
 
+// the app's navigator and overlays start under kryfo's bar, the window's
+// points do not: these turn the window's into the app's
+Offset get _barShift => deskWindow.custom
+    ? Offset(0, deskBarHeight(deskWindow.style))
+    : Offset.zero;
+
+/// a window point (a pointer's position) as the app's overlays see it
+Offset deskToApp(Offset p) => p - _barShift;
+
+/// [box] as the app's overlays see it
+Rect deskBoxRect(RenderBox box) =>
+    (box.localToGlobal(Offset.zero) & box.size).shift(-_barShift);
+
 /// gtk's decoration layout ("appmenu:close", "close,minimize,maximize:")
 /// as the buttons before and after the colon. words that are no button of
 /// ours (menu, icon, appmenu) are left out

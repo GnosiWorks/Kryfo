@@ -225,6 +225,7 @@ import '../desktop/attach_tray.dart';
 import '../desktop/drag_in.dart' show DragInZone;
 import '../wide/read_width.dart';
 import '../wide/wide_pane.dart' show PaneBack, PaneFind;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 // our nickname for a member, or nothing so the id shows. a room member is a
 // key, not a person we know, so it gets the short tag instead.
@@ -2735,7 +2736,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   Rect? _landingGuess(bool rtl) {
     final box = _listKey.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
-    final r = box.localToGlobal(Offset.zero) & box.size;
+    final r = deskBoxRect(box);
     const side = kStickerBubble, pad = 14.0;
     return Rect.fromLTWH(
       rtl ? r.left + pad : r.right - pad - side,
@@ -3861,13 +3862,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       );
       return;
     }
-    final pos = renderBox.localToGlobal(Offset.zero);
+    final pos = deskBoxRect(renderBox).topLeft;
     final size = renderBox.size;
     // the row that holds the bubble, avatar and sender line: the lifted copy
     // is drawn over it at the same width so it lines up exactly
     final rowBox = bubbleCtx
         .findAncestorRenderObjectOfType<RenderRepaintBoundary>();
-    final rowPos = rowBox?.localToGlobal(Offset.zero) ?? pos;
+    final rowPos = rowBox == null ? pos : deskBoxRect(rowBox).topLeft;
     final rowW = rowBox?.size.width ?? size.width;
     final isOut = target.direction == 'out';
     final mq = MediaQuery.of(context);

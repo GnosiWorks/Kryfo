@@ -35,6 +35,7 @@ import 'archive_glance.dart' show ArchiveGlanceOf, zipGlanceKept;
 import '../zip_glance.dart' show zipGlanced;
 import 'swap.dart';
 import 'media_bubbles.dart' show humanFileSize, splitFileName;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 final _rtlStart = RegExp(
   '^[^A-Za-z]*[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]',
@@ -875,7 +876,7 @@ Rect? pdfGlanceRect(String path, Rect? tapped) {
   for (final c in _glancesShown[path] ?? const <BuildContext>[]) {
     final b = c.findRenderObject();
     if (b is! RenderBox || !b.attached || !b.hasSize) continue;
-    final r = b.localToGlobal(Offset.zero) & b.size;
+    final r = deskBoxRect(b);
     if (tapped == null || tapped.overlaps(r)) return r;
     any ??= r;
   }
