@@ -124,6 +124,11 @@ Future<void> deskWindowBegin() async {
   } catch (_) {}
 }
 
+/// the bar tells windows' hit tests where it is: windows only, a test
+/// can say otherwise
+@visibleForTesting
+bool deskBarSaysRects = Platform.isWindows;
+
 void _ask(String method, [Object? args]) {
   _channel.invokeMethod<void>(method, args).catchError((_) {});
 }
@@ -267,7 +272,7 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
   // maximize button and the run of the three buttons, in the view's own
   // pixels
   void _sayRects() {
-    if (!mounted || !Platform.isWindows) return;
+    if (!mounted || !deskBarSaysRects) return;
     final bar = _barKey.currentContext?.findRenderObject();
     final max = _maxKey.currentContext?.findRenderObject();
     final first = _firstKey.currentContext?.findRenderObject();
@@ -297,7 +302,7 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
   @override
   void dispose() {
     // no bar: the whole view is the app's again
-    if (Platform.isWindows) _ask('titleBar', const [0, 0, 0, 0, 0, 0, 0]);
+    if (deskBarSaysRects) _ask('titleBar', const [0, 0, 0, 0, 0, 0, 0]);
     super.dispose();
   }
 
@@ -322,7 +327,7 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
       maximized: w.maximized,
       atEdge: edge && w.maximized,
       // windows keeps the pointer over its maximize button to itself
-      forced: b == DeskBarButton.maximize && Platform.isWindows
+      forced: b == DeskBarButton.maximize && deskBarSaysRects
           ? w.maxButton
           : null,
       onTap: () => _ask(switch (b) {

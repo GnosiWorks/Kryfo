@@ -59,19 +59,25 @@ void _window({
 
 void main() {
   final calls = <String>[];
+  final rects = <List<int>>[];
 
   setUp(() {
     onDesktop = true;
     calls.clear();
+    rects.clear();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, (call) async {
           calls.add(call.method);
+          if (call.method == 'titleBar') {
+            rects.add((call.arguments as List).cast<int>());
+          }
           return null;
         });
   });
 
   tearDown(() {
     onDesktop = false;
+    deskBarSaysRects = Platform.isWindows;
     deskWindow.heard({'custom': false});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, null);
@@ -245,6 +251,91 @@ void main() {
       t.getRect(find.bySemanticsLabel(l10n.commonClose)).topRight,
       const Offset(800, 0),
     );
+    handle.dispose();
+  });
+
+  for (final dpr in [1.0, 1.5]) {
+    testWidgets('windows hears the bar\'s hit test rects at dpr $dpr', (
+      t,
+    ) async {
+      final handle = t.ensureSemantics();
+      deskBarSaysRects = true;
+      t.view.devicePixelRatio = dpr;
+      t.view.physicalSize = Size(800 * dpr, 600 * dpr);
+      addTearDown(t.view.reset);
+      int px(double v) => (v * dpr).round();
+      for (final max in [false, true]) {
+        _window(max: max);
+        await t.pumpWidget(_app());
+        await t.pump();
+        // height, maximize l t r b, the buttons' start and end, in view pixels
+        final m = t.getRect(
+          find.bySemanticsLabel(
+            max ? l10n.deskBarRestore : l10n.deskBarMaximize,
+          ),
+        );
+        final f = t.getRect(find.bySemanticsLabel(l10n.deskBarMinimize));
+        final c = t.getRect(find.bySemanticsLabel(l10n.commonClose));
+        expect(rects.last, [
+          px(32),
+          px(m.left),
+          px(m.top),
+          px(m.right),
+          px(m.bottom),
+          px(f.left),
+          px(c.right),
+        ], reason: 'max $max');
+        expect(rects.last[6], px(800), reason: 'close reaches the edge');
+        expect(rects.last[5], px(800 - 138));
+      }
+      // nothing new laid out: nothing said again
+      final said = rects.length;
+      await t.pump();
+      expect(rects.length, said);
+      // the bar goes: the whole view is the app's again
+      _window(custom: false);
+      await t.pump();
+      expect(rects.last, [0, 0, 0, 0, 0, 0, 0]);
+      handle.dispose();
+    });
+  }
+
+  testWidgets('the maximize pill follows what windows says of the pointer', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    deskBarSaysRects = true;
+    _window();
+    await t.pumpWidget(_app());
+    await t.pump();
+    Color pill() {
+      final max = find.bySemanticsLabel(l10n.deskBarMaximize);
+      final box = t.widget<AnimatedContainer>(
+        find.descendant(of: max, matching: find.byType(AnimatedContainer)),
+      );
+      return (box.decoration! as BoxDecoration).color!;
+    }
+
+    final away = pill();
+    expect(away.a, 0);
+    deskWindow.heardMaxButton(1);
+    await t.pumpAndSettle();
+    final over = pill();
+    expect(over, HaloColors.surface3);
+    deskWindow.heardMaxButton(2);
+    await t.pumpAndSettle();
+    expect(pill(), HaloColors.line2);
+    deskWindow.heardMaxButton(0);
+    await t.pumpAndSettle();
+    expect(pill().a, 0);
+    // flutter's own hover cannot light it while windows owns the pointer
+    final g = await t.createGesture(kind: PointerDeviceKind.mouse);
+    await g.addPointer(
+      location: t.getCenter(find.bySemanticsLabel(l10n.deskBarMaximize)),
+    );
+    await t.pumpAndSettle();
+    expect(pill().a, 0);
+    await g.removePointer();
     handle.dispose();
   });
 
