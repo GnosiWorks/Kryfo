@@ -385,6 +385,52 @@ class PdfPagesTest {
     }
 
     @Test
+    fun callsQueuedBeforeTheLockStartNoProcess() {
+        val id = idOf(open())
+        val inside = CountDownLatch(1)
+        val gone = CountDownLatch(1)
+        onUnbind = { gone.countDown() }
+        there = { _, _, _ ->
+            inside.countDown()
+            gone.await(10, TimeUnit.SECONDS)
+            throw DeadObjectException()
+        }
+        val first = begin("render", mapOf("id" to id, "page" to 0, "width" to 4))
+        assertTrue(inside.await(10, TimeUnit.SECONDS))
+        // queued behind the page that is drawing
+        val queued = begin("render", mapOf("id" to id, "page" to 1, "width" to 4))
+        there = honest()
+        assertNull(ask("shut", mapOf()))
+        assertNull(end(first))
+        assertNull(end(queued))
+        // nothing was bound again after the lock
+        assertEquals(1, binds)
+    }
+
+    @Test
+    fun aSearchPastItsTimeFindsNothingAndBlamesNoFile() {
+        ReflectionHelpers.setStaticField(Build.VERSION::class.java, "SDK_INT", 35)
+        val id = idOf(open())
+        val inside = CountDownLatch(1)
+        val gone = CountDownLatch(1)
+        onUnbind = { gone.countDown() }
+        there = { _, _, _ ->
+            inside.countDown()
+            gone.await(10, TimeUnit.SECONDS)
+            throw DeadObjectException()
+        }
+        val find = begin("find", mapOf("id" to id, "words" to "words"))
+        assertTrue(inside.await(10, TimeUnit.SECONDS))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ParseWire.FIND_MS + 1))
+        assertEquals(1, unbinds)
+        assertEquals(listOf<Int>(), end(find))
+        // the next call opens it again in a fresh process
+        there = honest()
+        assertEquals(4, (render(id) as Map<*, *>)["w"])
+        assertEquals(2, binds)
+    }
+
+    @Test
     fun withNothingOpenTheProcessIsLetGo() {
         val id = idOf(open())
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(5))

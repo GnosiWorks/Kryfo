@@ -39,6 +39,10 @@ class PdfPages(app: Context, private val link: ParseLink = ParseLink(app)) {
     private val docs = HashMap<Int, Doc>()
     private var next = 1
     private val worker = Executors.newSingleThreadExecutor()
+
+    // locks so far: a call queued before the last one is not run
+    @Volatile
+    private var shuts = 0
     private val main = Handler(Looper.getMainLooper())
 
     // with no document open for this long the parse process is let go
@@ -64,14 +68,17 @@ class PdfPages(app: Context, private val link: ParseLink = ParseLink(app)) {
         }
         // the lock: at once, not behind a page that is still drawing
         if (call.method == "shut") {
+            shuts++
             link.letGo()
             later { forgetAll() }
             result.success(null)
             return
         }
+        val at = shuts
         worker.execute {
             val answer: Any? = try {
-                when (call.method) {
+                // queued before the lock: no fresh parse process for it
+                if (at != shuts) null else when (call.method) {
                     "open" -> open(
                         call.argument<String>("path"),
                         call.argument<Boolean>("first") == true,
@@ -91,6 +98,9 @@ class PdfPages(app: Context, private val link: ParseLink = ParseLink(app)) {
                     }
                     else -> NotImplemented
                 }
+            } catch (e: ParseLink.TimedOut) {
+                // a long search on an honest pdf: no hits, no mark
+                if (call.method == "find") emptyList<Int>() else mapOf("error" to "died")
             } catch (e: ParseLink.Died) {
                 // the file in flight took the renderer down, or hung it
                 mapOf("error" to "died")
