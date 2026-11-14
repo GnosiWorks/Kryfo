@@ -21,7 +21,11 @@ Uint8List _zip(Map<String, String> parts, {bool storedFirst = false}) {
   final z = ZipOut(out);
   var first = true;
   for (final e in parts.entries) {
-    z.put(e.key, Uint8List.fromList(utf8.encode(e.value)), stored: storedFirst && first);
+    z.put(
+      e.key,
+      Uint8List.fromList(utf8.encode(e.value)),
+      stored: storedFirst && first,
+    );
     first = false;
   }
   z.finish();
@@ -65,10 +69,14 @@ DocCut _clean(DocKind k, Uint8List b) => cleanDoc(k, MemorySource(b));
 
 String _all(Uint8List zip) {
   final z = ZipIn.open(MemorySource(zip));
-  return [for (final e in z.entries) '${e.name}\n${utf8.decode(z.read(e), allowMalformed: true)}'].join('\n');
+  return [
+    for (final e in z.entries)
+      '${e.name}\n${utf8.decode(z.read(e), allowMalformed: true)}',
+  ].join('\n');
 }
 
-Uint8List _le32(int v) => Uint8List(4)..buffer.asByteData().setUint32(0, v, Endian.little);
+Uint8List _le32(int v) =>
+    Uint8List(4)..buffer.asByteData().setUint32(0, v, Endian.little);
 
 void main() {
   group('the send lane', () {
@@ -78,7 +86,12 @@ void main() {
 
     test('a document goes clean and says what came off', () async {
       final src = File('${tmp.path}/in.pdf')..writeAsBytesSync(_pdf());
-      final r = await copyForSend(src.path, '${tmp.path}/out.pdf', name: 'a.pdf', cache: tmp);
+      final r = await copyForSend(
+        src.path,
+        '${tmp.path}/out.pdf',
+        name: 'a.pdf',
+        cache: tmp,
+      );
       expect(r.path, '${tmp.path}/out.pdf');
       expect(r.doc, isTrue);
       expect(r.removed, contains(DocTrace.names));
@@ -88,23 +101,37 @@ void main() {
       expect(latin1.decode(src.readAsBytesSync()), contains('Jane'));
     });
 
-    test('one that cannot be cleaned does not go until asked, then as it is', () async {
-      final locked = _pdf(encrypt: true);
-      final src = File('${tmp.path}/in.pdf')..writeAsBytesSync(locked);
-      final dest = '${tmp.path}/out.pdf';
-      final r = await copyForSend(src.path, dest, name: 'a.pdf', cache: tmp);
-      expect(r.path, isNull);
-      expect(r.doc, isTrue);
-      expect(r.fail, DocFail.locked);
-      expect(File(dest).existsSync(), isFalse);
-      final r2 = await copyForSend(src.path, dest, name: 'a.pdf', asItIs: true, cache: tmp);
-      expect(r2.path, dest);
-      expect(File(dest).readAsBytesSync(), locked);
-    });
+    test(
+      'one that cannot be cleaned does not go until asked, then as it is',
+      () async {
+        final locked = _pdf(encrypt: true);
+        final src = File('${tmp.path}/in.pdf')..writeAsBytesSync(locked);
+        final dest = '${tmp.path}/out.pdf';
+        final r = await copyForSend(src.path, dest, name: 'a.pdf', cache: tmp);
+        expect(r.path, isNull);
+        expect(r.doc, isTrue);
+        expect(r.fail, DocFail.locked);
+        expect(File(dest).existsSync(), isFalse);
+        final r2 = await copyForSend(
+          src.path,
+          dest,
+          name: 'a.pdf',
+          asItIs: true,
+          cache: tmp,
+        );
+        expect(r2.path, dest);
+        expect(File(dest).readAsBytesSync(), locked);
+      },
+    );
 
     test('a file of no kind it knows goes as it is, nothing asked', () async {
       final src = File('${tmp.path}/a.txt')..writeAsStringSync('by Jane Doe');
-      final r = await copyForSend(src.path, '${tmp.path}/o.txt', name: 'a.txt', cache: tmp);
+      final r = await copyForSend(
+        src.path,
+        '${tmp.path}/o.txt',
+        name: 'a.txt',
+        cache: tmp,
+      );
       expect(r.path, isNotNull);
       expect(r.doc, isFalse);
       expect(File(r.path!).readAsStringSync(), 'by Jane Doe');
@@ -119,19 +146,41 @@ void main() {
       expect(cut.ok, isTrue);
       final out = cut.out!.toBytes(MemorySource(b));
       final s = _all(out);
-      for (final gone in ['Jane', 'John', 'Acme', 'jane', '2026-01-02', 'rsid', 'thumbnail', 'Microsoft', '<cp:revision']) {
+      for (final gone in [
+        'Jane',
+        'John',
+        'Acme',
+        'jane',
+        '2026-01-02',
+        'rsid',
+        'thumbnail',
+        'Microsoft',
+        '<cp:revision',
+      ]) {
         expect(s.contains(gone), isFalse, reason: gone);
       }
       expect(s, contains('<dc:subject>Q3</dc:subject>'));
       expect(s, contains('<w:t>hello</w:t>'));
       expect(s, contains('w:author="Author"'));
-      expect(cut.removed, containsAll(DocTrace.values.toSet().difference({DocTrace.tags, DocTrace.photoDetails, DocTrace.other})));
+      expect(
+        cut.removed,
+        containsAll(
+          DocTrace.values.toSet().difference({
+            DocTrace.tags,
+            DocTrace.photoDetails,
+            DocTrace.other,
+          }),
+        ),
+      );
       // read again, nothing more comes off
       expect(docReadsClean(DocKind.ooxml, MemorySource(b), out), isTrue);
     });
 
     test('a part with a doctype is refused, entities could hide a name', () {
-      final b = _docx(core: '<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "Jane">]><cp:coreProperties><dc:creator>&a;</dc:creator></cp:coreProperties>');
+      final b = _docx(
+        core:
+            '<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "Jane">]><cp:coreProperties><dc:creator>&a;</dc:creator></cp:coreProperties>',
+      );
       expect(_clean(DocKind.ooxml, b).fail, DocFail.unreadable);
     });
 
@@ -156,30 +205,41 @@ void main() {
       expect(_clean(DocKind.ooxml, lying).ok, isFalse);
     });
 
-    test('entries that share bytes, twice-named entries, locked entries are refused', () {
-      final ok = _rawZip([
-        ('[Content_Types].xml', utf8.encode(_ct), null, null),
-        ('_rels/.rels', utf8.encode(_rels), null, null),
-      ]);
-      expect(ZipIn.open(MemorySource(ok)).entries, hasLength(2));
-      final twice = _rawZip([
-        ('_rels/.rels', utf8.encode(_rels), null, null),
-        ('_rels/.rels', utf8.encode(_rels), null, null),
-      ]);
-      expect(() => ZipIn.open(MemorySource(twice)), throwsA(isA<DocRefused>()));
-      final shared = _rawZip([
-        ('a.xml', utf8.encode('<a/>'), null, null),
-        ('b.xml', utf8.encode('<b/>'), null, null),
-      ], pointAllAtFirst: true);
-      expect(() => ZipIn.open(MemorySource(shared)), throwsA(isA<DocRefused>()));
-      final locked = _rawZip([
-        ('a.xml', utf8.encode('<a/>'), null, null),
-      ], flags: 1);
-      expect(
-        () => ZipIn.open(MemorySource(locked)),
-        throwsA(isA<DocRefused>().having((e) => e.why, 'why', DocFail.locked)),
-      );
-    });
+    test(
+      'entries that share bytes, twice-named entries, locked entries are refused',
+      () {
+        final ok = _rawZip([
+          ('[Content_Types].xml', utf8.encode(_ct), null, null),
+          ('_rels/.rels', utf8.encode(_rels), null, null),
+        ]);
+        expect(ZipIn.open(MemorySource(ok)).entries, hasLength(2));
+        final twice = _rawZip([
+          ('_rels/.rels', utf8.encode(_rels), null, null),
+          ('_rels/.rels', utf8.encode(_rels), null, null),
+        ]);
+        expect(
+          () => ZipIn.open(MemorySource(twice)),
+          throwsA(isA<DocRefused>()),
+        );
+        final shared = _rawZip([
+          ('a.xml', utf8.encode('<a/>'), null, null),
+          ('b.xml', utf8.encode('<b/>'), null, null),
+        ], pointAllAtFirst: true);
+        expect(
+          () => ZipIn.open(MemorySource(shared)),
+          throwsA(isA<DocRefused>()),
+        );
+        final locked = _rawZip([
+          ('a.xml', utf8.encode('<a/>'), null, null),
+        ], flags: 1);
+        expect(
+          () => ZipIn.open(MemorySource(locked)),
+          throwsA(
+            isA<DocRefused>().having((e) => e.why, 'why', DocFail.locked),
+          ),
+        );
+      },
+    );
 
     test('a truncated or garbage zip is refused, never thrown', () {
       final b = _docx();
@@ -187,7 +247,9 @@ void main() {
         final r = _clean(DocKind.ooxml, Uint8List.sublistView(b, 0, cut));
         expect(r.ok, isFalse, reason: '$cut');
       }
-      final noise = Uint8List.fromList(List.generate(5000, (i) => (i * 131) & 0xff));
+      final noise = Uint8List.fromList(
+        List.generate(5000, (i) => (i * 131) & 0xff),
+      );
       noise.setAll(0, 'PK\x03\x04'.codeUnits);
       expect(_clean(DocKind.ooxml, noise).ok, isFalse);
     });
@@ -204,15 +266,19 @@ void main() {
     test('odf: meta goes, mimetype stays first and stored, signed is refused', () {
       final b = _zip({
         'mimetype': 'application/vnd.oasis.opendocument.text',
-        'content.xml': '<office:document-content><office:annotation><dc:creator>Jane Doe</dc:creator>'
+        'content.xml':
+            '<office:document-content><office:annotation><dc:creator>Jane Doe</dc:creator>'
             '<dc:date>2026-01-02T03:04:05</dc:date><text:p>note</text:p></office:annotation></office:document-content>',
-        'meta.xml': '<?xml version="1.0"?><office:document-meta xmlns:office="o" office:version="1.3"><office:meta>'
+        'meta.xml':
+            '<?xml version="1.0"?><office:document-meta xmlns:office="o" office:version="1.3"><office:meta>'
             '<meta:initial-creator>Jane Doe</meta:initial-creator><dc:title>Plan</dc:title>'
             '<meta:generator>LibreOffice/24.2</meta:generator><meta:editing-duration>PT2H</meta:editing-duration>'
             '</office:meta></office:document-meta>',
-        'settings.xml': '<config:config-item config:name="PrinterName" config:type="string">Jane office printer</config:config-item>',
+        'settings.xml':
+            '<config:config-item config:name="PrinterName" config:type="string">Jane office printer</config:config-item>',
         'Thumbnails/thumbnail.png': 'png',
-        'META-INF/manifest.xml': '<manifest:manifest><manifest:file-entry manifest:full-path="Thumbnails/thumbnail.png"/></manifest:manifest>',
+        'META-INF/manifest.xml':
+            '<manifest:manifest><manifest:file-entry manifest:full-path="Thumbnails/thumbnail.png"/></manifest:manifest>',
       }, storedFirst: true);
       expect(docKindOfSource(MemorySource(b), 'x.odt'), DocKind.odf);
       final cut = _clean(DocKind.odf, b);
@@ -246,13 +312,28 @@ void main() {
       expect(cut.ok, isTrue, reason: '${cut.fail}');
       final out = cut.out!.toBytes(MemorySource(b));
       final s = latin1.decode(out);
-      for (final gone in ['Jane', 'Writer', 'D:2026', 'xmpmeta', '/Info', 'old secret']) {
+      for (final gone in [
+        'Jane',
+        'Writer',
+        'D:2026',
+        'xmpmeta',
+        '/Info',
+        'old secret',
+      ]) {
         expect(s.contains(gone), isFalse, reason: gone);
       }
       expect(s, contains('BT /F1 12 Tf (Hello) Tj ET'));
       expect(pdfPageCount(out), 1);
       expect(pdfHasMeta(out), isFalse);
-      expect(cut.removed, containsAll({DocTrace.names, DocTrace.app, DocTrace.dates, DocTrace.history}));
+      expect(
+        cut.removed,
+        containsAll({
+          DocTrace.names,
+          DocTrace.app,
+          DocTrace.dates,
+          DocTrace.history,
+        }),
+      );
       expect(docReadsClean(DocKind.pdf, MemorySource(b), out), isTrue);
     });
 
@@ -269,13 +350,21 @@ void main() {
     });
 
     test('deep nesting, huge counts and garbage are refused, never crash', () {
-      final deep = utf8.encode('%PDF-1.4\n1 0 obj\n${'[' * 100000}\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n');
+      final deep = utf8.encode(
+        '%PDF-1.4\n1 0 obj\n${'[' * 100000}\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n',
+      );
       expect(_clean(DocKind.pdf, Uint8List.fromList(deep)).ok, isFalse);
-      final huge = utf8.encode('%PDF-1.4\nxref\n0 999999999\ntrailer\n<< /Root 1 0 R >>\nstartxref\n9\n%%EOF\n');
+      final huge = utf8.encode(
+        '%PDF-1.4\nxref\n0 999999999\ntrailer\n<< /Root 1 0 R >>\nstartxref\n9\n%%EOF\n',
+      );
       expect(_clean(DocKind.pdf, Uint8List.fromList(huge)).ok, isFalse);
       final b = _pdf();
       for (final n in [20, 9]) {
-        expect(_clean(DocKind.pdf, Uint8List.sublistView(b, 0, n)).ok, isFalse, reason: '$n');
+        expect(
+          _clean(DocKind.pdf, Uint8List.sublistView(b, 0, n)).ok,
+          isFalse,
+          reason: '$n',
+        );
       }
       // cut after its pages: rebuilt from what is there, as a reader does,
       // and still clean
@@ -298,42 +387,87 @@ void main() {
     }
 
     Uint8List id3v2(String text) {
-      final frame = [...'TPE1'.codeUnits, ..._be(text.length + 1), 0, 0, 0, ...latin1.encode(text)];
+      final frame = [
+        ...'TPE1'.codeUnits,
+        ..._be(text.length + 1),
+        0,
+        0,
+        0,
+        ...latin1.encode(text),
+      ];
       final n = frame.length;
       return Uint8List.fromList([
-        ...'ID3'.codeUnits, 3, 0, 0,
-        (n >> 21) & 0x7f, (n >> 14) & 0x7f, (n >> 7) & 0x7f, n & 0x7f,
+        ...'ID3'.codeUnits,
+        3,
+        0,
+        0,
+        (n >> 21) & 0x7f,
+        (n >> 14) & 0x7f,
+        (n >> 7) & 0x7f,
+        n & 0x7f,
         ...frame,
       ]);
     }
 
-    test('mp3: id3v2 in front, ape and id3v1 behind go, frames stay byte for byte', () {
-      final frames = mpegFrames();
-      final ape = Uint8List(32 + 20)..setAll(0, 'APETAGEX'.codeUnits);
-      final footer = Uint8List(32)
-        ..setAll(0, 'APETAGEX'.codeUnits)
-        ..setAll(8, _le32(2000))
-        ..setAll(12, _le32(32 + 20));
-      final apeAll = Uint8List.fromList([...ape.sublist(0, 20), ...footer]);
-      final v1 = Uint8List(128)..setAll(0, 'TAGJane Doe'.codeUnits);
-      final b = Uint8List.fromList([...id3v2('Jane Doe'), ...frames, ...apeAll, ...v1]);
-      expect(docKindOfSource(MemorySource(b), 'a.mp3'), DocKind.mpeg);
-      final cut = _clean(DocKind.mpeg, b);
-      expect(cut.ok, isTrue, reason: '${cut.fail}');
-      expect(cut.out!.toBytes(MemorySource(b)), frames);
-      expect(cut.removed, {DocTrace.tags});
-    });
+    test(
+      'mp3: id3v2 in front, ape and id3v1 behind go, frames stay byte for byte',
+      () {
+        final frames = mpegFrames();
+        final ape = Uint8List(32 + 20)..setAll(0, 'APETAGEX'.codeUnits);
+        final footer = Uint8List(32)
+          ..setAll(0, 'APETAGEX'.codeUnits)
+          ..setAll(8, _le32(2000))
+          ..setAll(12, _le32(32 + 20));
+        final apeAll = Uint8List.fromList([...ape.sublist(0, 20), ...footer]);
+        final v1 = Uint8List(128)..setAll(0, 'TAGJane Doe'.codeUnits);
+        final b = Uint8List.fromList([
+          ...id3v2('Jane Doe'),
+          ...frames,
+          ...apeAll,
+          ...v1,
+        ]);
+        expect(docKindOfSource(MemorySource(b), 'a.mp3'), DocKind.mpeg);
+        final cut = _clean(DocKind.mpeg, b);
+        expect(cut.ok, isTrue, reason: '${cut.fail}');
+        expect(cut.out!.toBytes(MemorySource(b)), frames);
+        expect(cut.removed, {DocTrace.tags});
+      },
+    );
 
     test('an id3 tag that claims more than the file is refused', () {
-      final b = Uint8List.fromList([...'ID3'.codeUnits, 3, 0, 0, 0x7f, 0x7f, 0x7f, 0x7f, 1, 2, 3]);
+      final b = Uint8List.fromList([
+        ...'ID3'.codeUnits,
+        3,
+        0,
+        0,
+        0x7f,
+        0x7f,
+        0x7f,
+        0x7f,
+        1,
+        2,
+        3,
+      ]);
       expect(_clean(DocKind.mpeg, b).ok, isFalse);
     });
 
     test('flac: comments, pictures and app blocks go, stream info stays', () {
       final info = Uint8List(34)..[0] = 0x10;
-      final comment = [..._le32(5), ...'hello'.codeUnits, ..._le32(1), ..._le32(13), ...'ARTIST=Jane D'.codeUnits];
+      final comment = [
+        ..._le32(5),
+        ...'hello'.codeUnits,
+        ..._le32(1),
+        ..._le32(13),
+        ...'ARTIST=Jane D'.codeUnits,
+      ];
       Uint8List block(int type, List<int> body, {bool last = false}) =>
-          Uint8List.fromList([(last ? 0x80 : 0) | type, body.length >> 16, body.length >> 8 & 0xff, body.length & 0xff, ...body]);
+          Uint8List.fromList([
+            (last ? 0x80 : 0) | type,
+            body.length >> 16,
+            body.length >> 8 & 0xff,
+            body.length & 0xff,
+            ...body,
+          ]);
       final audio = Uint8List.fromList(List.generate(200, (i) => i & 0xff));
       final b = Uint8List.fromList([
         ...'fLaC'.codeUnits,
@@ -350,29 +484,71 @@ void main() {
       expect(out.sublist(out.length - audio.length), audio);
       expect(docReadsClean(DocKind.flac, MemorySource(b), out), isTrue);
       // a block that runs past the end
-      final broken = Uint8List.fromList([...'fLaC'.codeUnits, 0x80, 0x7f, 0xff, 0xff, 1, 2]);
+      final broken = Uint8List.fromList([
+        ...'fLaC'.codeUnits,
+        0x80,
+        0x7f,
+        0xff,
+        0xff,
+        1,
+        2,
+      ]);
       expect(_clean(DocKind.flac, broken).ok, isFalse);
     });
 
-    test('ogg: the repo voice note has nothing to take and goes byte for byte', () {
-      final f = File('test/fixtures/voice/note.ogg');
-      final b = f.readAsBytesSync();
-      expect(docKindOfSource(MemorySource(b), 'note.ogg'), DocKind.ogg);
-      final plain = _clean(DocKind.ogg, b);
-      expect(plain.ok, isTrue, reason: '${plain.fail}');
-      // nothing to take: the same bytes
-      expect(plain.out!.toBytes(MemorySource(b)), b);
-    });
+    test(
+      'ogg: the repo voice note has nothing to take and goes byte for byte',
+      () {
+        final f = File('test/fixtures/voice/note.ogg');
+        final b = f.readAsBytesSync();
+        expect(docKindOfSource(MemorySource(b), 'note.ogg'), DocKind.ogg);
+        final plain = _clean(DocKind.ogg, b);
+        expect(plain.ok, isTrue, reason: '${plain.fail}');
+        // nothing to take: the same bytes
+        expect(plain.out!.toBytes(MemorySource(b)), b);
+      },
+    );
 
     test('wav: list info and bext go, format and samples stay', () {
-      Uint8List chunk(String id, List<int> body) =>
-          Uint8List.fromList([...id.codeUnits, ..._le32(body.length), ...body, if (body.length.isOdd) 0]);
-      final fmt = chunk('fmt ', [1, 0, 1, 0, 0x44, 0xac, 0, 0, 0x88, 0x58, 1, 0, 2, 0, 16, 0]);
+      Uint8List chunk(String id, List<int> body) => Uint8List.fromList([
+        ...id.codeUnits,
+        ..._le32(body.length),
+        ...body,
+        if (body.length.isOdd) 0,
+      ]);
+      final fmt = chunk('fmt ', [
+        1,
+        0,
+        1,
+        0,
+        0x44,
+        0xac,
+        0,
+        0,
+        0x88,
+        0x58,
+        1,
+        0,
+        2,
+        0,
+        16,
+        0,
+      ]);
       final data = chunk('data', List.filled(400, 3));
-      final list = chunk('LIST', [...'INFO'.codeUnits, ...chunk('IART', 'Jane Doe'.codeUnits)]);
-      final bext = chunk('bext', [...'Zoom H5 recorder'.codeUnits, ...List.filled(300, 0)]);
+      final list = chunk('LIST', [
+        ...'INFO'.codeUnits,
+        ...chunk('IART', 'Jane Doe'.codeUnits),
+      ]);
+      final bext = chunk('bext', [
+        ...'Zoom H5 recorder'.codeUnits,
+        ...List.filled(300, 0),
+      ]);
       final body = [...'WAVE'.codeUnits, ...fmt, ...list, ...bext, ...data];
-      final b = Uint8List.fromList([...'RIFF'.codeUnits, ..._le32(body.length), ...body]);
+      final b = Uint8List.fromList([
+        ...'RIFF'.codeUnits,
+        ..._le32(body.length),
+        ...body,
+      ]);
       final cut = _clean(DocKind.wav, b);
       expect(cut.ok, isTrue);
       final out = cut.out!.toBytes(MemorySource(b));
@@ -385,7 +561,12 @@ void main() {
   });
 }
 
-List<int> _be(int v) => [v >> 24 & 0xff, v >> 16 & 0xff, v >> 8 & 0xff, v & 0xff];
+List<int> _be(int v) => [
+  v >> 24 & 0xff,
+  v >> 16 & 0xff,
+  v >> 8 & 0xff,
+  v & 0xff,
+];
 
 /// a zip put together by hand: (name, packed bytes, unpacked size or null
 /// for stored, crc or null to work it out)
@@ -442,22 +623,28 @@ Uint8List _rawZip(
   final dirAt = b.length;
   final d = dir.takeBytes();
   b.add(d);
-  b.add((Bw()
-        ..u32le(0x06054b50)
-        ..u16le(0)
-        ..u16le(0)
-        ..u16le(parts.length)
-        ..u16le(parts.length)
-        ..u32le(d.length)
-        ..u32le(dirAt)
-        ..u16le(0))
-      .take());
+  b.add(
+    (Bw()
+          ..u32le(0x06054b50)
+          ..u16le(0)
+          ..u16le(0)
+          ..u16le(parts.length)
+          ..u16le(parts.length)
+          ..u32le(d.length)
+          ..u32le(dirAt)
+          ..u16le(0))
+        .take(),
+  );
   return b.takeBytes();
 }
 
 /// a small pdf with an info dictionary, xmp, an annotation by a named
 /// author, and an incremental update that left an old object behind
-Uint8List _pdf({bool encrypt = false, bool signed = false, bool badXref = false}) {
+Uint8List _pdf({
+  bool encrypt = false,
+  bool signed = false,
+  bool badXref = false,
+}) {
   final objs = <String>[
     '<< /Type /Catalog /Pages 2 0 R /Metadata 6 0 R${signed ? ' /AcroForm << /Fields [8 0 R] /SigFlags 3 >>' : ''} >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
@@ -467,7 +654,8 @@ Uint8List _pdf({bool encrypt = false, bool signed = false, bool badXref = false}
     '<< /Author (Jane Doe) /Creator (Writer) /Producer (LibreOffice) /CreationDate (D:20260102030405) >>',
     'STREAM:<?xpacket begin=""?><x:xmpmeta xmlns:x="adobe:ns:meta/"><dc:creator>Jane Doe</dc:creator></x:xmpmeta><?xpacket end="w"?>',
     '<< /Type /Annot /Subtype /Text /Rect [10 10 20 20] /T (Jane Doe) /M (D:20260102) /Contents (fix this) >>',
-    if (signed) '<< /FT /Sig /T (sig) /V << /Type /Sig /ByteRange [0 1 2 3] /Contents <00> /Name (Jane Doe) >> >>',
+    if (signed)
+      '<< /FT /Sig /T (sig) /V << /Type /Sig /ByteRange [0 1 2 3] /Contents <00> /Name (Jane Doe) >> >>',
   ];
   final b = BytesBuilder();
   void put(String s) => b.add(latin1.encode(s));
@@ -481,7 +669,9 @@ Uint8List _pdf({bool encrypt = false, bool signed = false, bool badXref = false}
     final o = objs[i];
     if (o.startsWith('STREAM:')) {
       final data = o.substring(7);
-      put('${i + 1} 0 obj\n<< /Length ${data.length}${i == 5 ? ' /Type /Metadata /Subtype /XML' : ''} >>\nstream\n$data\nendstream\nendobj\n');
+      put(
+        '${i + 1} 0 obj\n<< /Length ${data.length}${i == 5 ? ' /Type /Metadata /Subtype /XML' : ''} >>\nstream\n$data\nendstream\nendobj\n',
+      );
     } else {
       put('${i + 1} 0 obj\n$o\nendobj\n');
     }
@@ -491,8 +681,10 @@ Uint8List _pdf({bool encrypt = false, bool signed = false, bool badXref = false}
   for (final o in offs) {
     put('${(badXref ? o + 3 : o).toString().padLeft(10, '0')} 00000 n\r\n');
   }
-  put('trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 5 0 R /ID [<0011> <0011>]'
-      '${encrypt ? ' /Encrypt << /Filter /Standard /V 1 /R 2 >>' : ''} >>\nstartxref\n$xrefAt\n%%EOF\n');
+  put(
+    'trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 5 0 R /ID [<0011> <0011>]'
+    '${encrypt ? ' /Encrypt << /Filter /Standard /V 1 /R 2 >>' : ''} >>\nstartxref\n$xrefAt\n%%EOF\n',
+  );
   expect(old, greaterThan(0));
   return b.takeBytes();
 }

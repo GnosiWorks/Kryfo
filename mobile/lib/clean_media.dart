@@ -120,7 +120,8 @@ Future<MediaCleaned> _clean(
   }
   final ok = await stripPictureFile(path);
   if (ok == null) return const MediaCleaned(MediaClean.refused);
-  if (!ok) return docs ? _doc(path, name) : const MediaCleaned(MediaClean.notMedia);
+  if (!ok)
+    return docs ? _doc(path, name) : const MediaCleaned(MediaClean.notMedia);
   return MediaCleaned(readsClean(path) ? MediaClean.clean : MediaClean.refused);
 }
 

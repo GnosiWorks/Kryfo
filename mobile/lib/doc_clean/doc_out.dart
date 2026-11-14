@@ -68,18 +68,10 @@ class Bw {
   void bytes(List<int> v) => _b.add(v);
   void u8(int v) => _b.addByte(v & 0xff);
   void u16le(int v) => _b.add([v & 0xff, (v >> 8) & 0xff]);
-  void u32le(int v) => _b.add([
-    v & 0xff,
-    (v >> 8) & 0xff,
-    (v >> 16) & 0xff,
-    (v >> 24) & 0xff,
-  ]);
-  void u32be(int v) => _b.add([
-    (v >> 24) & 0xff,
-    (v >> 16) & 0xff,
-    (v >> 8) & 0xff,
-    v & 0xff,
-  ]);
+  void u32le(int v) =>
+      _b.add([v & 0xff, (v >> 8) & 0xff, (v >> 16) & 0xff, (v >> 24) & 0xff]);
+  void u32be(int v) =>
+      _b.add([(v >> 24) & 0xff, (v >> 16) & 0xff, (v >> 8) & 0xff, v & 0xff]);
   void ascii(String s) => _b.add(s.codeUnits);
   Uint8List take() => _b.takeBytes();
 }

@@ -30,7 +30,10 @@ DocCut _guard(DocCut Function() f) {
 // ---- id3, ape, lyrics: around an mpeg stream (and in front of a flac)
 
 int _syncsafe(Uint8List b, int i) =>
-    (b[i] & 0x7f) << 21 | (b[i + 1] & 0x7f) << 14 | (b[i + 2] & 0x7f) << 7 | (b[i + 3] & 0x7f);
+    (b[i] & 0x7f) << 21 |
+    (b[i + 1] & 0x7f) << 14 |
+    (b[i + 2] & 0x7f) << 7 |
+    (b[i + 3] & 0x7f);
 
 /// where the sound starts: past every id3v2 tag at the front
 int _pastId3(ByteSource s, Set<DocTrace> removed) {
@@ -38,7 +41,9 @@ int _pastId3(ByteSource s, Set<DocTrace> removed) {
   for (var k = 0; k < 16 && at + 10 <= s.length; k++) {
     final h = s.read(at, 10);
     if (!(h[0] == 0x49 && h[1] == 0x44 && h[2] == 0x33)) break;
-    if (h[3] == 0xff || h[4] == 0xff || h.sublist(6).any((b) => b & 0x80 != 0)) {
+    if (h[3] == 0xff ||
+        h[4] == 0xff ||
+        h.sublist(6).any((b) => b & 0x80 != 0)) {
       throw const DocRefused();
     }
     final footer = h[5] & 0x10 != 0 ? 10 : 0;
@@ -326,9 +331,12 @@ DocCut _ogg(ByteSource s) {
         cur = <int>[];
         if (packets.length == 1) {
           final f = packets.first;
-          if (f.length >= 7 && f[0] == 1 && String.fromCharCodes(f.sublist(1, 7)) == 'vorbis') {
+          if (f.length >= 7 &&
+              f[0] == 1 &&
+              String.fromCharCodes(f.sublist(1, 7)) == 'vorbis') {
             want = 3;
-          } else if (f.length >= 8 && String.fromCharCodes(f.sublist(0, 8)) == 'OpusHead') {
+          } else if (f.length >= 8 &&
+              String.fromCharCodes(f.sublist(0, 8)) == 'OpusHead') {
             want = 2;
           } else {
             throw const DocRefused(); // speex, theora, flac in ogg
@@ -357,7 +365,10 @@ DocCut _ogg(ByteSource s) {
     if (12 + vlen + 4 > b.length) throw const DocRefused();
     final vendor = String.fromCharCodes(b.sublist(12, 12 + vlen));
     if (u32le(b, 12 + vlen) > 0) removed.add(DocTrace.tags);
-    fresh = Uint8List.fromList([...'OpusTags'.codeUnits, ..._vendorOnlyComment(vendor)]);
+    fresh = Uint8List.fromList([
+      ...'OpusTags'.codeUnits,
+      ..._vendorOnlyComment(vendor),
+    ]);
   } else {
     if (c.length < 7 + 8 || c[0] != 3) throw const DocRefused();
     final b = Uint8List.fromList(c);
@@ -366,7 +377,12 @@ DocCut _ogg(ByteSource s) {
     final vendor = String.fromCharCodes(b.sublist(11, 11 + vlen));
     if (u32le(b, 11 + vlen) > 0) removed.add(DocTrace.tags);
     // vorbis ends its comment packet with a framing bit
-    fresh = Uint8List.fromList([3, ...'vorbis'.codeUnits, ..._vendorOnlyComment(vendor), 1]);
+    fresh = Uint8List.fromList([
+      3,
+      ...'vorbis'.codeUnits,
+      ..._vendorOnlyComment(vendor),
+      1,
+    ]);
   }
   if (fresh.length != c.length && !removed.contains(DocTrace.tags)) {
     removed.add(DocTrace.app);
@@ -377,14 +393,16 @@ DocCut _ogg(ByteSource s) {
   final out = DocOut();
   var seq = 0;
   // the first packet alone on its page, as both formats ask
-  out.add(_pageBytes(
-    flags: 2,
-    granule: 0,
-    serial: serial,
-    seq: seq++,
-    lacing: _lace(packets[0].length),
-    body: packets[0],
-  ));
+  out.add(
+    _pageBytes(
+      flags: 2,
+      granule: 0,
+      serial: serial,
+      seq: seq++,
+      lacing: _lace(packets[0].length),
+      body: packets[0],
+    ),
+  );
   // the rest of the headers, split into pages of at most 255 segments
   final rest = <List<int>>[fresh, if (!opus) packets[2]];
   final lacing = <int>[];
@@ -404,14 +422,16 @@ DocCut _ogg(ByteSource s) {
     for (final l in segs) {
       len += l;
     }
-    out.add(_pageBytes(
-      flags: cont ? 1 : 0,
-      granule: 0,
-      serial: serial,
-      seq: seq++,
-      lacing: segs,
-      body: all.sublist(bi, bi + len),
-    ));
+    out.add(
+      _pageBytes(
+        flags: cont ? 1 : 0,
+        granule: 0,
+        serial: serial,
+        seq: seq++,
+        lacing: segs,
+        body: all.sublist(bi, bi + len),
+      ),
+    );
     cont = segs.last == 255;
     li += n;
     bi += len;
@@ -421,14 +441,16 @@ DocCut _ogg(ByteSource s) {
   while (at < s.length) {
     final p = _pageAt(s, at);
     if (p.serial != serial) throw const DocRefused();
-    out.add(_pageBytes(
-      flags: p.flags,
-      granule: p.granule,
-      serial: serial,
-      seq: seq++,
-      lacing: p.lacing,
-      body: s.read(p.bodyAt, p.bodyLen),
-    ));
+    out.add(
+      _pageBytes(
+        flags: p.flags,
+        granule: p.granule,
+        serial: serial,
+        seq: seq++,
+        lacing: p.lacing,
+        body: s.read(p.bodyAt, p.bodyLen),
+      ),
+    );
     at += p.len;
   }
   return DocCut.ok(out, removed);
@@ -498,11 +520,13 @@ DocCut _wav(ByteSource s) {
   }
   // an odd last chunk without its pad byte keeps its size
   final out = DocOut()
-    ..add((Bw()
-          ..ascii('RIFF')
-          ..u32le(size)
-          ..ascii('WAVE'))
-        .take());
+    ..add(
+      (Bw()
+            ..ascii('RIFF')
+            ..u32le(size)
+            ..ascii('WAVE'))
+          .take(),
+    );
   for (final (a, b) in keep) {
     out.copy(a, b);
   }

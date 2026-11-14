@@ -38,7 +38,10 @@ DocCut _guard(DocCut Function() f) {
 
 final _xmlName = RegExp(r'\.(xml|rels|vml)$', caseSensitive: false);
 final _printer = RegExp(r'printerSettings\d*\.bin$', caseSensitive: false);
-final _nested = RegExp(r'\.(docx|docm|xlsx|xlsm|pptx|pptm)$', caseSensitive: false);
+final _nested = RegExp(
+  r'\.(docx|docm|xlsx|xlsm|pptx|pptm)$',
+  caseSensitive: false,
+);
 
 class _Office {
   final ByteSource src;
@@ -199,13 +202,33 @@ class _Office {
     // who wrote a comment, made a change, owns a person entry
     s = _attr(s, const ['w:author', 'w15:author'], _who, DocTrace.names);
     s = _attr(s, const ['w:initials'], _whoShort, DocTrace.names);
-    s = _attr(s, const ['w:date', 'w16du:dateUtc', 'dT', 'dt'], _when, DocTrace.dates);
+    s = _attr(
+      s,
+      const ['w:date', 'w16du:dateUtc', 'dT', 'dt'],
+      _when,
+      DocTrace.dates,
+    );
     // word's revision session ids tie the file to the machine's edits
-    s = _dropAttr(s, RegExp(r'\s+w:rsid[A-Za-z]*\s*=\s*(?:"[^"]*"|' "'[^']*')"), DocTrace.history);
-    s = _dropElement(s, RegExp(r'<w:rsids\b[^>]*/>|<w:rsids\b[^>]*>.*?</w:rsids>', dotAll: true), DocTrace.history);
+    s = _dropAttr(
+      s,
+      RegExp(
+        r'\s+w:rsid[A-Za-z]*\s*=\s*(?:"[^"]*"|'
+        "'[^']*')",
+      ),
+      DocTrace.history,
+    );
+    s = _dropElement(
+      s,
+      RegExp(r'<w:rsids\b[^>]*/>|<w:rsids\b[^>]*>.*?</w:rsids>', dotAll: true),
+      DocTrace.history,
+    );
     // where a person signs in (an email, an account id)
     s = _dropElement(s, RegExp(r'<w15:presenceInfo\b[^>]*/>'), DocTrace.names);
-    s = _dropElement(s, RegExp(r'<w:attachedTemplate\b[^>]*/>'), DocTrace.paths);
+    s = _dropElement(
+      s,
+      RegExp(r'<w:attachedTemplate\b[^>]*/>'),
+      DocTrace.paths,
+    );
     // excel's people and powerpoint's comment authors: a name, an account
     final people =
         name.startsWith('xl/persons/') ||
@@ -227,7 +250,11 @@ class _Office {
         DocTrace.paths,
       );
       s = _dropElement(s, RegExp(r'<x15ac:absPath\b[^>]*/>'), DocTrace.paths);
-      s = _dropElement(s, RegExp(r'<xr:revisionPtr\b[^>]*/>'), DocTrace.history);
+      s = _dropElement(
+        s,
+        RegExp(r'<xr:revisionPtr\b[^>]*/>'),
+        DocTrace.history,
+      );
       s = _attr(s, const ['userName'], _who, DocTrace.names);
     }
     if (name.startsWith('ppt/')) {
@@ -316,12 +343,18 @@ class _Office {
       DocTrace.history,
     );
     if (name == 'settings.xml') {
-      for (final item in const ['PrinterName', 'PrinterSetup', 'PrinterPaperFromSetup']) {
+      for (final item in const [
+        'PrinterName',
+        'PrinterSetup',
+        'PrinterPaperFromSetup',
+      ]) {
         s = _configBlank(s, item);
       }
       for (final item in const ['Rsid', 'RsidRoot']) {
         s = s.replaceAllMapped(
-          RegExp('(<config:config-item\\b[^>]*config:name="$item"[^>]*>)(\\d+)(</config:config-item>)'),
+          RegExp(
+            '(<config:config-item\\b[^>]*config:name="$item"[^>]*>)(\\d+)(</config:config-item>)',
+          ),
           (m) {
             if (m.group(2) != '0') removed.add(DocTrace.history);
             return '${m.group(1)}0${m.group(3)}';
@@ -332,7 +365,9 @@ class _Office {
     if (name == 'META-INF/manifest.xml') {
       for (final d in drop) {
         s = s.replaceAll(
-          RegExp('<manifest:file-entry\\b[^>]*manifest:full-path="${RegExp.escape(d)}"[^>]*/>'),
+          RegExp(
+            '<manifest:file-entry\\b[^>]*manifest:full-path="${RegExp.escape(d)}"[^>]*/>',
+          ),
           '',
         );
       }
@@ -341,7 +376,9 @@ class _Office {
   }
 
   String _configBlank(String s, String item) => s.replaceAllMapped(
-    RegExp('(<config:config-item\\b[^>]*config:name="$item"[^>]*>)([^<]*)(</config:config-item>)'),
+    RegExp(
+      '(<config:config-item\\b[^>]*config:name="$item"[^>]*>)([^<]*)(</config:config-item>)',
+    ),
     (m) {
       if (m.group(2)!.trim().isEmpty) return m.group(0)!;
       removed.add(DocTrace.app);
@@ -380,16 +417,22 @@ class _Office {
       });
 
   /// the text of every [tag] element set to [to]
-  String _text1(String s, String tag, String to, DocTrace t) =>
-      s.replaceAllMapped(
-        RegExp('(<${RegExp.escape(tag)}(?:\\s[^>]*)?>)([^<]*)(</${RegExp.escape(tag)}>)'),
-        (m) {
-          final v = m.group(2)!;
-          if (v == to || v.trim().isEmpty) return m.group(0)!;
-          removed.add(t);
-          return '${m.group(1)}$to${m.group(3)}';
-        },
-      );
+  String _text1(
+    String s,
+    String tag,
+    String to,
+    DocTrace t,
+  ) => s.replaceAllMapped(
+    RegExp(
+      '(<${RegExp.escape(tag)}(?:\\s[^>]*)?>)([^<]*)(</${RegExp.escape(tag)}>)',
+    ),
+    (m) {
+      final v = m.group(2)!;
+      if (v == to || v.trim().isEmpty) return m.group(0)!;
+      removed.add(t);
+      return '${m.group(1)}$to${m.group(3)}';
+    },
+  );
 
   Uint8List _printerBlank(Uint8List b) {
     // a devmode starts with the printer's name, 32 utf-16 characters
@@ -460,13 +503,18 @@ String _inner(String el) {
   return el.substring(a + 1, b);
 }
 
-bool _filled(String x, String tag) =>
-    _elements(x, tag).any((e) => _inner(e).replaceAll(RegExp(r'<[^>]*>'), '').trim().isNotEmpty);
+bool _filled(String x, String tag) => _elements(
+  x,
+  tag,
+).any((e) => _inner(e).replaceAll(RegExp(r'<[^>]*>'), '').trim().isNotEmpty);
 
 bool _pathLike(String v) =>
     v.contains('\\') ||
     v.contains('/') ||
-    RegExp(r'\.(docx?|xlsx?|pptx?|od[tsp]|pdf|rtf|txt)\s*$', caseSensitive: false).hasMatch(v);
+    RegExp(
+      r'\.(docx?|xlsx?|pptx?|od[tsp]|pdf|rtf|txt)\s*$',
+      caseSensitive: false,
+    ).hasMatch(v);
 
 class _Rel {
   final String type;

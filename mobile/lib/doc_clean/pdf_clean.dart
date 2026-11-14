@@ -230,7 +230,10 @@ class _Lex {
     while (p < b.length && _isRegular(b[p])) {
       final c = b[p];
       if (c == 35 && p + 2 < b.length) {
-        final h = int.tryParse(latin1.decode(b.sublist(p + 1, p + 3)), radix: 16);
+        final h = int.tryParse(
+          latin1.decode(b.sublist(p + 1, p + 3)),
+          radix: 16,
+        );
         if (h != null) {
           out.add(h);
           p += 3;
@@ -270,7 +273,11 @@ class _Lex {
           default:
             if (e >= 48 && e <= 55) {
               var v = e - 48;
-              for (var k = 0; k < 2 && p < b.length && b[p] >= 48 && b[p] <= 55; k++) {
+              for (
+                var k = 0;
+                k < 2 && p < b.length && b[p] >= 48 && b[p] <= 55;
+                k++
+              ) {
                 v = v * 8 + b[p++] - 48;
               }
               out.add(v & 0xff);
@@ -500,7 +507,10 @@ class _Pdf {
       final r = _resolveSafe(v.n);
       if (r is PNum) len = r.asInt;
     }
-    if (len != null && len >= 0 && s + len <= b.length && _endstreamNear(s + len)) {
+    if (len != null &&
+        len >= 0 &&
+        s + len <= b.length &&
+        _endstreamNear(s + len)) {
       return len;
     }
     // a wrong length: the data runs up to the endstream keyword
@@ -619,7 +629,9 @@ class _Pdf {
   Map<int, int> _scan() {
     final found = <int, int>{};
     final s = latin1.decode(b);
-    for (final m in RegExp(r'(?:^|[\r\n\s])(\d+)\s+(\d+)\s+obj\b').allMatches(s)) {
+    for (final m in RegExp(
+      r'(?:^|[\r\n\s])(\d+)\s+(\d+)\s+obj\b',
+    ).allMatches(s)) {
       final at = m.start + (m.group(0)!.length - m.group(0)!.trimLeft().length);
       found[int.parse(m.group(1)!)] = at;
     }
@@ -635,7 +647,10 @@ class _Pdf {
       data = _decode(s);
       final count = (s.dict['N'] as PNum).asInt!;
       final first = (s.dict['First'] as PNum).asInt!;
-      if (count < 0 || count > _mostObjects || first < 0 || first > data.length) {
+      if (count < 0 ||
+          count > _mostObjects ||
+          first < 0 ||
+          first > data.length) {
         throw const FormatException('objstm');
       }
       final l = _Lex(data, 0);
@@ -654,7 +669,8 @@ class _Pdf {
     return const PNull();
   }
 
-  Uint8List _raw(PStream s) => s.data ?? Uint8List.sublistView(b, s.at, s.at + s.len);
+  Uint8List _raw(PStream s) =>
+      s.data ?? Uint8List.sublistView(b, s.at, s.at + s.len);
 
   /// a stream's data with flate and png predictors undone. only what the
   /// cleaner itself reads (xref streams, object streams, xmp) is decoded
@@ -766,7 +782,8 @@ class _Pdf {
     for (final n in xref.keys) {
       final o = _resolveSafe(n);
       final d = o is PStream ? o.dict : o;
-      if (d is PDict && (d['Metadata'] != null || d['Type'] == const PName('Metadata'))) {
+      if (d is PDict &&
+          (d['Metadata'] != null || d['Type'] == const PName('Metadata'))) {
         return true;
       }
     }
@@ -799,7 +816,8 @@ class _Pdf {
           if (!renum.containsKey(x.n)) {
             final e = xref[x.n];
             if (e == null || e.type == 0) continue;
-            if (renum.length >= _mostObjects) throw const DocRefused(DocFail.tooBig);
+            if (renum.length >= _mostObjects)
+              throw const DocRefused(DocFail.tooBig);
             renum[x.n] = renum.length + 1;
             order.add(x.n);
             todo.add(x.n);
@@ -827,7 +845,9 @@ class _Pdf {
 
     final out = DocOut();
     final head = Bw();
-    final v = RegExp(r'%PDF-(\d\.\d)').firstMatch(latin1.decode(b.sublist(0, min(1024, b.length))));
+    final v = RegExp(
+      r'%PDF-(\d\.\d)',
+    ).firstMatch(latin1.decode(b.sublist(0, min(1024, b.length))));
     head.ascii('%PDF-${v?.group(1) ?? '1.7'}\n%');
     head.bytes([0xe2, 0xe3, 0xcf, 0xd3]);
     head.ascii('\n');
@@ -884,7 +904,10 @@ class _Pdf {
 
   String _newId() {
     final r = Random.secure();
-    return [for (var i = 0; i < 16; i++) r.nextInt(256).toRadixString(16).padLeft(2, '0')].join();
+    return [
+      for (var i = 0; i < 16; i++)
+        r.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ].join();
   }
 
   void _readInfo() {
@@ -892,7 +915,8 @@ class _Pdf {
     if (info is! PDict) return;
     bool has(String k) {
       final v = deref(info[k]);
-      return v is PStr && v.v.any((c) => c != 0 && c != 32 && c != 0xfe && c != 0xff);
+      return v is PStr &&
+          v.v.any((c) => c != 0 && c != 32 && c != 0xfe && c != 0xff);
     }
 
     if (has('Author')) removed.add(DocTrace.names);
@@ -904,16 +928,41 @@ class _Pdf {
     }
     // anything else an app put there: company, source path, keys of its own
     for (final k in info.m.keys) {
-      if (!const {'Author', 'Creator', 'Producer', 'CreationDate', 'ModDate', 'Title', 'Subject', 'Keywords', 'Trapped'}.contains(k)) {
+      if (!const {
+        'Author',
+        'Creator',
+        'Producer',
+        'CreationDate',
+        'ModDate',
+        'Title',
+        'Subject',
+        'Keywords',
+        'Trapped',
+      }.contains(k)) {
         removed.add(DocTrace.other);
       }
     }
   }
 
   static const _markup = {
-    'Text', 'FreeText', 'Line', 'Square', 'Circle', 'Polygon', 'PolyLine',
-    'Highlight', 'Underline', 'Squiggly', 'StrikeOut', 'Stamp', 'Caret',
-    'Ink', 'FileAttachment', 'Sound', 'Redact', 'Popup',
+    'Text',
+    'FreeText',
+    'Line',
+    'Square',
+    'Circle',
+    'Polygon',
+    'PolyLine',
+    'Highlight',
+    'Underline',
+    'Squiggly',
+    'StrikeOut',
+    'Stamp',
+    'Caret',
+    'Ink',
+    'FileAttachment',
+    'Sound',
+    'Redact',
+    'Popup',
   };
 
   /// [o] with what names or dates the file taken out; a copy, the cache
@@ -976,24 +1025,34 @@ class _Pdf {
     }
     final s = utf8.decode(x, allowMalformed: true);
     final had = removed.length;
-    if (s.contains('dc:creator') || s.contains('xmp:Author') || s.contains('pdf:Author')) {
+    if (s.contains('dc:creator') ||
+        s.contains('xmp:Author') ||
+        s.contains('pdf:Author')) {
       removed.add(DocTrace.names);
     }
-    if (s.contains('CreatorTool') || s.contains('pdf:Producer')) removed.add(DocTrace.app);
-    if (s.contains('CreateDate') || s.contains('ModifyDate') || s.contains('MetadataDate')) {
+    if (s.contains('CreatorTool') || s.contains('pdf:Producer'))
+      removed.add(DocTrace.app);
+    if (s.contains('CreateDate') ||
+        s.contains('ModifyDate') ||
+        s.contains('MetadataDate')) {
       removed.add(DocTrace.dates);
     }
-    if (s.contains('DocumentID') || s.contains('InstanceID') || s.contains('stEvt:')) {
+    if (s.contains('DocumentID') ||
+        s.contains('InstanceID') ||
+        s.contains('stEvt:')) {
       removed.add(DocTrace.history);
     }
-    if (s.contains('exif:GPS') || s.contains('tiff:Make')) removed.add(DocTrace.photoDetails);
-    if (removed.length == had && s.contains('rdf:Description')) removed.add(DocTrace.other);
+    if (s.contains('exif:GPS') || s.contains('tiff:Make'))
+      removed.add(DocTrace.photoDetails);
+    if (removed.length == had && s.contains('rdf:Description'))
+      removed.add(DocTrace.other);
   }
 
   // a photo placed as it was taken keeps its exif inside the pdf
   void _jpeg(PStream s) {
     final f = s.dict['Filter'];
-    final dct = f == const PName('DCTDecode') ||
+    final dct =
+        f == const PName('DCTDecode') ||
         (f is List && f.length == 1 && f.first == const PName('DCTDecode'));
     if (!dct) return;
     final raw = _raw(s);
@@ -1080,4 +1139,7 @@ String _pdfText(Uint8List v) {
 bool _pathLike(String v) =>
     v.contains('\\') ||
     v.contains('/') ||
-    RegExp(r'\.(docx?|xlsx?|pptx?|od[tsp]|pdf|rtf|txt|tex|indd)\s*$', caseSensitive: false).hasMatch(v);
+    RegExp(
+      r'\.(docx?|xlsx?|pptx?|od[tsp]|pdf|rtf|txt|tex|indd)\s*$',
+      caseSensitive: false,
+    ).hasMatch(v);

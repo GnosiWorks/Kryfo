@@ -39,7 +39,8 @@ void main() {
             final t = File('${Directory.systemTemp.path}/m4a_$name')
               ..writeAsBytesSync(bytes);
             final had = mp4MetadataCountSync(t.path);
-            final ok = stripMp4Sync(t.path) == true &&
+            final ok =
+                stripMp4Sync(t.path) == true &&
                 mp4MetadataCountSync(t.path) == 0;
             lines.add('${ok ? 'ok   ' : 'no    '}$name m4a had=$had');
             if (out != null && ok) t.copySync('$out/$name');

@@ -122,7 +122,10 @@ DocKind? docKindOf(Uint8List head, String name, {List<String>? zipNames}) {
   }
   final mpegName =
       n.endsWith('.mp3') || n.endsWith('.mp2') || n.endsWith('.aac');
-  if (mpegName && head.length > 1 && head[0] == 0xff && head[1] & 0xe0 == 0xe0) {
+  if (mpegName &&
+      head.length > 1 &&
+      head[0] == 0xff &&
+      head[1] & 0xe0 == 0xe0) {
     return DocKind.mpeg;
   }
   return null;
