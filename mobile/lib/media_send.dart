@@ -243,11 +243,17 @@ Future<String> _sendChunkedMediaInner({
   Future<bool> Function()? blockedHere,
 }) async {
   var torWait = 0;
-  while (!appState.torReady && torWait < 300000) {
-    // a stop while tor is down lets go of the row at once
-    if (mediaCancelled.contains(msgUid)) return 'cancelled';
-    await Future.delayed(const Duration(milliseconds: 400));
-    torWait += 400;
+  // the bubble says why it waits, not a bare clock
+  if (!appState.torReady) mediaWaitingNetSet(msgUid, true);
+  try {
+    while (!appState.torReady && torWait < 300000) {
+      // a stop while tor is down lets go of the row at once
+      if (mediaCancelled.contains(msgUid)) return 'cancelled';
+      await Future.delayed(const Duration(milliseconds: 400));
+      torWait += 400;
+    }
+  } finally {
+    mediaWaitingNetSet(msgUid, false);
   }
   if (mediaCancelled.contains(msgUid)) return 'cancelled';
   if (!appState.torReady) return 'error: tor not ready';
@@ -323,7 +329,13 @@ Future<String> _sendChunkedMediaInner({
   }
   int? pow;
   if (needPow) {
-    pow = await mediaPow(caption);
+    // the proof a stranger's gate asks: preparing, not 0%
+    mediaPreparingSet(msgUid, true);
+    try {
+      pow = await mediaPow(caption);
+    } finally {
+      mediaPreparingSet(msgUid, false);
+    }
   }
   final now = DateTime.now().millisecondsSinceEpoch;
   final written = writtenAt ?? now;

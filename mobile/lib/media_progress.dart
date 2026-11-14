@@ -38,6 +38,16 @@ void mediaPreparingSet(String msgUid, bool on) {
   if (on ? mediaPreparing.add(msgUid) : mediaPreparing.remove(msgUid)) _bump();
 }
 
+/// outgoing sends held until the connection is up: the bubble says
+/// connecting instead of a bare clock
+final Set<String> mediaWaitingNet = {};
+
+void mediaWaitingNetSet(String msgUid, bool on) {
+  if (on ? mediaWaitingNet.add(msgUid) : mediaWaitingNet.remove(msgUid)) {
+    _bump();
+  }
+}
+
 /// incoming: chat key (groupId or peer haloId) -> 0..1
 final Map<String, double> incomingMediaProgress = {};
 final Map<String, int> _incomingTouch = {};
@@ -209,6 +219,7 @@ void mediaProgressEnd(String msgUid) {
   _outNearDone.remove(msgUid);
   _quiet.remove(msgUid);
   mediaPreparing.remove(msgUid);
+  if (mediaWaitingNet.remove(msgUid)) _bump();
   _bytes.remove(msgUid);
   _pace.remove(msgUid);
   if (mediaSendProgress.remove(msgUid) != null) _bump();
@@ -250,25 +261,44 @@ void incomingMediaDone(String chatKey) {
   if (incomingMediaProgress.remove(chatKey) != null) _bump();
 }
 
+/// what a send's bubble says beside its pill: connecting while it waits for
+/// the connection, preparing before a byte goes, then "42%". null: nothing
+@visibleForTesting
+String? sendProgressText(String msgUid, {List<String>? album}) {
+  if (mediaWaitingNet.contains(msgUid)) return l10n.bridgesConnectingDots;
+  if (album != null) {
+    return album.any(mediaWaitingNet.contains)
+        ? l10n.bridgesConnectingDots
+        : null;
+  }
+  final v = mediaSendProgress[msgUid];
+  if (v == null || _quiet.contains(msgUid)) return null;
+  if (mediaPreparing.contains(msgUid) || v == 0) {
+    return l10n.mediaProgressPreparingNow;
+  }
+  return percent(v);
+}
+
 /// "42%" beside the send pill. always mounted for media bubbles; renders
 /// nothing until its msgUid has a live entry.
 class SendProgressLabel extends StatelessWidget {
   final String msgUid;
-  const SendProgressLabel({super.key, required this.msgUid});
+
+  /// an album's sends, whose tiles show their share: only connecting
+  final List<String>? album;
+  const SendProgressLabel({super.key, required this.msgUid, this.album});
 
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<int>(
       valueListenable: mediaProgressTick,
       builder: (_, _, _) {
-        final v = mediaSendProgress[msgUid];
-        if (v == null || _quiet.contains(msgUid)) {
-          return const SizedBox.shrink();
-        }
+        final t = sendProgressText(msgUid, album: album);
+        if (t == null) return const SizedBox.shrink();
         return Padding(
           padding: const EdgeInsetsDirectional.only(end: 6),
           child: Text(
-            percent(v),
+            t,
             style: HaloType.mono(
               size: 10.5,
               weight: FontWeight.w700,
