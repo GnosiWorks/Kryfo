@@ -13,6 +13,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/foundation.dart';
 
 import 'album.dart' show AlbumTag;
@@ -99,22 +100,32 @@ Future<void> whenMediaFree(String msgUid) {
 int _mediaGrind(String seed) => grindPow(seed, powBits);
 
 // a nonce depends on its seed alone, and a photo's seed is its caption,
-// mostly none: one ground is kept, not ground again for every photo of an
-// album or every pass of the outbox
-final Map<String, int> _powKept = {};
+// mostly none: one grind is kept, not run again for every photo of an
+// album or every pass of the outbox. the grind itself is kept, so an
+// album's sends that start together wait on one. keyed by the caption's
+// hash: no caption stays in memory as text
+final Map<String, Future<int>> _powKept = {};
+
+String _powKey(String seed) => sha256.convert(utf8.encode(seed)).toString();
 
 /// the stranger's nonce for [seed], ground once per process
-Future<int> mediaPow(
-  String seed, {
-  Future<int> Function(String seed)? grind,
-}) async {
-  final kept = _powKept[seed];
+Future<int> mediaPow(String seed, {Future<int> Function(String seed)? grind}) {
+  final key = _powKey(seed);
+  final kept = _powKept[key];
   if (kept != null) return kept;
-  final n = await (grind ?? (s) => compute(_mediaGrind, s))(seed);
   if (_powKept.length >= 32) _powKept.remove(_powKept.keys.first);
-  _powKept[seed] = n;
-  return n;
+  final f = (grind ?? (s) => compute(_mediaGrind, s))(seed);
+  _powKept[key] = f;
+  // a grind that failed is not kept: the next send grinds again
+  f.catchError((Object _) {
+    if (identical(_powKept[key], f)) _powKept.remove(key);
+    return 0;
+  });
+  return f;
 }
+
+@visibleForTesting
+Iterable<String> get mediaPowKeys => _powKept.keys;
 
 // base64 characters per slice on the wire. 12288 bytes of file make
 // exactly 16384 characters, so slicing the file and slicing its base64
