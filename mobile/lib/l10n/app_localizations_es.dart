@@ -3534,13 +3534,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Si este enlace acaba donde no querías, restablécelo en ajustes. Entonces todos los que lo tengan necesitarán uno nuevo.';
 
   @override
+  String get myKryfoWayQr => 'Mostrar un código QR';
+
+  @override
+  String get myKryfoWayQrLine => 'Lo mejor si estás con esa persona';
+
+  @override
+  String get myKryfoWayCode => 'Dictar un código';
+
+  @override
+  String get myKryfoWayCodeLine => 'Ocho dígitos, diez minutos';
+
+  @override
+  String get myKryfoWayLink => 'Enviar un enlace';
+
+  @override
+  String get myKryfoWayLinkLine => 'Por cualquier app de mensajería';
+
+  @override
+  String get myKryfoWayIntro => 'Que te presenten';
+
+  @override
+  String get myKryfoWayIntroLine => 'Un amigo en común';
+
+  @override
+  String get myKryfoWayName => 'Escribir su @nombre';
+
+  @override
+  String get myKryfoWayNameLine => 'Funciona si reservó uno';
+
+  @override
+  String get myKryfoMakeACode => 'Crear un código';
+
+  @override
   String get myKryfoAlreadyShareAFriend => '¿Ya tienes un amigo en común en Kryfo? Puede presentarte desde su chat y te saltas la solicitud.';
 
   @override
   String get myKryfoHandleCopied => 'Nombre de usuario copiado';
-
-  @override
-  String get myKryfoTheyReHereWith => 'Está aquí conmigo';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Pon los teléfonos uno frente al otro. Nada pasa por un servidor.';
@@ -3553,12 +3583,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Te dicta un código';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Está en otro sitio';
-
-  @override
-  String get myKryfoSendThemALink => 'Envíale un enlace. Se abre directamente en añadir.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Tu enlace aparece cuando estés conectado';
@@ -3580,12 +3604,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Archivo de contacto';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Sé su nombre de usuario';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Escribe el @nombre que te dio. Funciona si reservó uno.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'La búsqueda envía solo ese nombre y nada sobre ti. Tu primer mensaje le llega igualmente como solicitud.';

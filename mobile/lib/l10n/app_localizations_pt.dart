@@ -3534,13 +3534,43 @@ class AppLocalizationsPt extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Se este link for parar onde você não queria, redefina nas configurações. Aí todo mundo que tem o link vai precisar de um novo.';
 
   @override
+  String get myKryfoWayQr => 'Mostrar um código QR';
+
+  @override
+  String get myKryfoWayQrLine => 'Ideal quando vocês estão juntos';
+
+  @override
+  String get myKryfoWayCode => 'Ditar um código';
+
+  @override
+  String get myKryfoWayCodeLine => 'Oito dígitos, dez minutos';
+
+  @override
+  String get myKryfoWayLink => 'Enviar um link';
+
+  @override
+  String get myKryfoWayLinkLine => 'Em qualquer mensageiro';
+
+  @override
+  String get myKryfoWayIntro => 'Peça uma apresentação';
+
+  @override
+  String get myKryfoWayIntroLine => 'Alguém que vocês dois conhecem';
+
+  @override
+  String get myKryfoWayName => 'Digitar o @nome da pessoa';
+
+  @override
+  String get myKryfoWayNameLine => 'Funciona se a pessoa tiver reservado um';
+
+  @override
+  String get myKryfoMakeACode => 'Criar um código';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Já têm alguém em comum no Kryfo? Essa pessoa pode apresentar vocês pela conversa dela, e vocês pulam o pedido.';
 
   @override
   String get myKryfoHandleCopied => 'Nome de usuário copiado';
-
-  @override
-  String get myKryfoTheyReHereWith => 'A pessoa está aqui comigo';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Apontem os celulares um para o outro. Nada passa por um servidor.';
@@ -3553,12 +3583,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'A pessoa lê um código para você';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'A pessoa está em outro lugar';
-
-  @override
-  String get myKryfoSendThemALink => 'Mande um link. Ele abre direto na tela de adicionar.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Seu link aparece depois que você se conectar';
@@ -3580,12 +3604,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Arquivo de contato';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Sei o nome de usuário';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Digite o @nome que a pessoa passou. Funciona se ela tiver reservado um.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'A busca envia só esse nome e nada sobre você. Sua primeira mensagem ainda chega para a pessoa como pedido.';

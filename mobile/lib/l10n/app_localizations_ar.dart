@@ -3657,13 +3657,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'إن وصل هذا الرابط إلى مكان لم تقصده، فأعد تعيينه من الإعدادات. وعندها سيحتاج كل من لديه إلى رابط جديد.';
 
   @override
+  String get myKryfoWayQr => 'عرض رمز QR';
+
+  @override
+  String get myKryfoWayQrLine => 'الأفضل عندما تكونان معًا';
+
+  @override
+  String get myKryfoWayCode => 'قراءة رمز بصوت عالٍ';
+
+  @override
+  String get myKryfoWayCodeLine => 'ثمانية أرقام، عشر دقائق';
+
+  @override
+  String get myKryfoWayLink => 'إرسال رابط';
+
+  @override
+  String get myKryfoWayLinkLine => 'عبر أي تطبيق مراسلة';
+
+  @override
+  String get myKryfoWayIntro => 'طلب تعريف';
+
+  @override
+  String get myKryfoWayIntroLine => 'صديق تعرفانه كلاكما';
+
+  @override
+  String get myKryfoWayName => 'كتابة @اسمه';
+
+  @override
+  String get myKryfoWayNameLine => 'يعمل إن كان قد حجز اسمًا';
+
+  @override
+  String get myKryfoMakeACode => 'إنشاء رمز';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'لديكما صديق مشترك على Kryfo؟ يمكنه أن يعرّفكما على بعضكما من محادثته، فتتخطيان الطلب.';
 
   @override
   String get myKryfoHandleCopied => 'نُسخ اسم المستخدم';
-
-  @override
-  String get myKryfoTheyReHereWith => 'معي هنا';
 
   @override
   String get myKryfoPointYourPhonesAt => 'وجّه الهاتفين أحدهما نحو الآخر. لا يمر شيء عبر أي خادم.';
@@ -3676,12 +3706,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'يقرأ عليك رمزًا';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'في مكان آخر';
-
-  @override
-  String get myKryfoSendThemALink => 'أرسل له رابطًا. يفتح مباشرة على شاشة الإضافة.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'يظهر رابطك بمجرد اتصالك';
@@ -3703,12 +3727,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'ملف جهة اتصال';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'أعرف اسم مستخدمه';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'اكتب @الاسم الذي أعطاك إياه. يعمل إن كان قد حجز اسمًا.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'يرسل البحث ذلك الاسم وحده ولا شيء عنك. وتصله رسالتك الأولى كطلب.';

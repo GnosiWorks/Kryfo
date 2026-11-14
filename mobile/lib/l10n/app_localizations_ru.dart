@@ -3599,13 +3599,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Если ссылка попала не туда, сбрось её в настройках. Тогда всем, у кого она есть, понадобится новая.';
 
   @override
+  String get myKryfoWayQr => 'Показать QR-код';
+
+  @override
+  String get myKryfoWayQrLine => 'Лучше всего, когда вы рядом';
+
+  @override
+  String get myKryfoWayCode => 'Продиктовать код';
+
+  @override
+  String get myKryfoWayCodeLine => 'Восемь цифр, десять минут';
+
+  @override
+  String get myKryfoWayLink => 'Отправить ссылку';
+
+  @override
+  String get myKryfoWayLinkLine => 'В любом мессенджере';
+
+  @override
+  String get myKryfoWayIntro => 'Пусть вас познакомят';
+
+  @override
+  String get myKryfoWayIntroLine => 'Общий знакомый';
+
+  @override
+  String get myKryfoWayName => 'Ввести @имя';
+
+  @override
+  String get myKryfoWayNameLine => 'Сработает, если человек его занял';
+
+  @override
+  String get myKryfoMakeACode => 'Создать код';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Есть общий друг в Kryfo? Он может познакомить вас прямо из своего чата — и запрос не понадобится.';
 
   @override
   String get myKryfoHandleCopied => 'Имя пользователя скопировано';
-
-  @override
-  String get myKryfoTheyReHereWith => 'Мы рядом';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Наведите телефоны друг на друга. Ничего не идёт через сервер.';
@@ -3618,12 +3648,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Мне продиктовали код';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Мы не рядом';
-
-  @override
-  String get myKryfoSendThemALink => 'Отправь ссылку. Она сразу открывает добавление.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Ссылка появится, когда ты подключишься';
@@ -3645,12 +3669,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Файл контакта';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Я знаю имя пользователя';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Введи @имя, которое тебе дали. Сработает, если человек его занял.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Поиск отправляет только это имя и ничего о тебе. Твоё первое сообщение всё равно придёт как запрос.';
