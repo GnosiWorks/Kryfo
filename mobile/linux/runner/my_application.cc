@@ -732,6 +732,13 @@ static void window_notify_cb(GObject*, GParamSpec*, gpointer user_data) {
   say_window_state(MY_APPLICATION(user_data));
 }
 
+// the process-wide settings outlive the window: this one is tied to the
+// window and goes with it
+static void layout_notify_cb(GObject*, GParamSpec*, gpointer user_data) {
+  GtkApplication* app = gtk_window_get_application(GTK_WINDOW(user_data));
+  if (app != nullptr) say_window_state(MY_APPLICATION(app));
+}
+
 static void toggle_maximize(MyApplication* self) {
   if (gtk_window_is_maximized(self->window)) {
     gtk_window_unmaximize(self->window);
@@ -982,9 +989,10 @@ static void my_application_activate(GApplication* application) {
                      G_CALLBACK(window_state_cb), self);
     g_signal_connect(window, "notify::is-active",
                      G_CALLBACK(window_notify_cb), self);
-    g_signal_connect(gtk_settings_get_default(),
-                     "notify::gtk-decoration-layout",
-                     G_CALLBACK(window_notify_cb), self);
+    g_signal_connect_object(gtk_settings_get_default(),
+                            "notify::gtk-decoration-layout",
+                            G_CALLBACK(layout_notify_cb), window,
+                            static_cast<GConnectFlags>(0));
   } else if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));

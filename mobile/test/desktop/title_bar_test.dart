@@ -142,6 +142,19 @@ void main() {
     expect(bar, isNot(contains('setTitle')));
     expect(win, isNot(contains('SetWindowText')));
     expect(linux, isNot(contains('gtk_window_set_title(window, section')));
+    // the escape hatch takes only KRYFO_SYSTEM_TITLE=1; a resize step that
+    // changes nothing is not said; the view's own proc survives its window;
+    // gtk's settings let go of the window with it
+    expect(frame, contains("v[0] == L'1'"));
+    expect(win, contains('if (said == said_frame_) return;'));
+    expect(frame, contains('CallWindowProc(g_child_proc,'));
+    expect(
+      linux,
+      contains(
+        'g_signal_connect_object(gtk_settings_get_default(),\n'
+        '                            "notify::gtk-decoration-layout"',
+      ),
+    );
   });
 
   testWidgets('the phone gets no bar and no extra widget', (t) async {
