@@ -553,19 +553,23 @@ class _PlusCard extends StatelessWidget {
             children: [
               _timerRow(context),
               const SizedBox(height: 14),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (var i = 0; i < 3; i++) ...[
-                    if (i > 0) const SizedBox(width: 4),
-                    Expanded(
-                      child: i < tiles.length
-                          ? _tile(context, tiles[i], i)
-                          : const SizedBox.shrink(),
-                    ),
+              // rows of three, as many as there are tiles
+              for (var r = 0; r * 3 < tiles.length; r++) ...[
+                if (r > 0) const SizedBox(height: 14),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var i = r * 3; i < r * 3 + 3; i++) ...[
+                      if (i > r * 3) const SizedBox(width: 4),
+                      Expanded(
+                        child: i < tiles.length
+                            ? _tile(context, tiles[i], i)
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
                   ],
-                ],
-              ),
+                ),
+              ],
             ],
           ),
         ),
