@@ -12,6 +12,7 @@ import 'dlog.dart';
 import 'file_drop.dart' show DropFrame, kDropWire;
 import 'group_shots.dart' show GroupShotsWord, kGroupNudgeWire, kGroupShotsWire;
 import 'media_resend.dart';
+import 'pow_grind.dart';
 import 'profile_photo.dart' show PhotoFrame, kPhotoWire;
 import 'stickers/sticker_wire.dart' show StickerWire;
 import 'typing.dart' show capsFromWire, kCapsWire, kTypingWire, myGroupCaps;
@@ -382,14 +383,7 @@ int _leadingZeroBits(List<int> hash) {
 }
 
 // runs on the caller's isolate: wrap it in compute() to keep the ui smooth
-int grindPow(String seed, int bits) {
-  var nonce = 0;
-  while (true) {
-    final h = sha256.convert(utf8.encode('$seed$nonce')).bytes;
-    if (_leadingZeroBits(h) >= bits) return nonce;
-    nonce++;
-  }
-}
+int grindPow(String seed, int bits) => grindPowFast(seed, bits);
 
 bool verifyPow(String seed, int nonce, int bits) {
   final h = sha256.convert(utf8.encode('$seed$nonce')).bytes;
