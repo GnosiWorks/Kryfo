@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 // may read the same as the english
 const _names = {
   'kryfo',
+  'fokia',
   'tor',
   'onion',
   'nostr',

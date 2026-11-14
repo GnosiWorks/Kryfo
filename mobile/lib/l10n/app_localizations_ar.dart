@@ -11890,4 +11890,114 @@ class AppLocalizationsAr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'صورة GIF مفضلة $number';
   }
+
+  @override
+  String get reactHeart => 'قلب';
+
+  @override
+  String get reactThumbsUp => 'إعجاب';
+
+  @override
+  String get reactLaughing => 'ضحك';
+
+  @override
+  String get reactSurprised => 'دهشة';
+
+  @override
+  String get reactSad => 'حزن';
+
+  @override
+  String get reactFire => 'نار';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name، تفاعلك';
+  }
+
+  @override
+  String get reactHoldHint => 'تشغيل التأثير الكبير';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name، $count، منها تفاعلك. اضغط للتراجع عنه';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name، $count. اضغط لإضافة تفاعلك';
+  }
+
+  @override
+  String get fmtBarLabel => 'التنسيق';
+
+  @override
+  String get fmtBold => 'عريض';
+
+  @override
+  String get fmtItalic => 'مائل';
+
+  @override
+  String get fmtUnderline => 'تسطير';
+
+  @override
+  String get fmtStrike => 'يتوسطه خط';
+
+  @override
+  String get fmtCode => 'رمز برمجي';
+
+  @override
+  String get fmtSpoiler => 'محتوى مخفي';
+
+  @override
+  String get fmtLink => 'رابط';
+
+  @override
+  String get fmtQuote => 'اقتباس';
+
+  @override
+  String get fmtList => 'قائمة';
+
+  @override
+  String get fmtLinkHint => 'الصق رابطًا أو اكتبه';
+
+  @override
+  String get fmtLinkAdd => 'إضافة الرابط';
+
+  @override
+  String get fmtLinkCancel => 'الإبقاء على الكلمات كما هي';
+
+  @override
+  String get fmtLinkSheetTitle => 'فتح هذا الرابط؟';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'النص يقول «$words». وهذه وجهته الحقيقية:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'فتح';
+
+  @override
+  String get fmtLinkCopy => 'نسخ العنوان';
+
+  @override
+  String get fmtLinkCopied => 'تم نسخ العنوان';
+
+  @override
+  String get fmtSpoilerHidden => 'كلمات مخفية، اضغط لإظهارها';
+
+  @override
+  String get fmtCodeLabel => 'رمز برمجي';
+
+  @override
+  String get fmtCopy => 'نسخ';
+
+  @override
+  String get fmtCopied => 'تم النسخ';
+
+  @override
+  String get fmtCopyCode => 'نسخ الرمز';
 }

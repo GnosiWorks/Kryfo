@@ -218,6 +218,7 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../format/format_lane.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../desktop/desktop_mode.dart' show canShareOut, onDesktop;
@@ -475,7 +476,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         WidgetsBindingObserver,
         BackOnTop<GroupChatScreen>,
         HeldMenu<GroupChatScreen> {
-  final _msgCtrl = TextEditingController();
+  final _msgCtrl = FormatController();
   // the people @ can offer, refreshed with the roster
   List<MentionCandidate> _mentionable = const [];
   final _scrollCtrl = HoldScrollController();
@@ -2428,11 +2429,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // the words stay in the field until someone is here
     if (_nobodyToRead()) return;
     setState(() => _sending = true);
+    // its formatting, before the composer is cleared
+    final format = _msgCtrl.forSend();
     _msgCtrl.clear();
     // a computer: the next words go straight on, the send button's click
     // took the field's focus
     if (onDesktop) _composerFocus.requestFocus();
     final uid = newMsgUid();
+    keepFormat(widget.groupId, uid, text, format);
     final replyToUid = _takeQuote(words: true);
     final burnSeconds = _ghost ? _burnSeconds : null;
     final url = firstUrl(text);
@@ -3755,10 +3759,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
   }
 
-  Future<void> _toggleReaction(_GMsg target, String emoji) async {
+  // [big]: held for its effect, which the others play once. it puts the
+  // reaction on, never takes it off
+  Future<void> _toggleReaction(
+    _GMsg target,
+    String emoji, {
+    bool big = false,
+  }) async {
     if (target.msgUid == null) return;
     final current = target.reactions[''];
-    final isUnreact = current == emoji;
+    final isUnreact = current == emoji && !big;
     final newEmoji = isUnreact ? '' : emoji;
     // land the chip now, not after the db write and the send come back
     // through a full reload. '' is our own reaction slot.
@@ -3769,7 +3779,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         target.reactions[''] = newEmoji;
       }
     });
-    await appState.reactInGroup(widget.groupId, target.msgUid!, newEmoji);
+    await appState.reactInGroup(
+      widget.groupId,
+      target.msgUid!,
+      newEmoji,
+      big: big,
+    );
   }
 
   // the flame: a tap picks how long, and while one is set "Off" is on top.
@@ -4032,6 +4047,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                             final added = reactOn.reactions[''] != e;
                             _toggleReaction(reactOn, e);
                             if (added) _flashReaction(reactOn);
+                          },
+                          // held for its big effect: it stays on
+                          onHold: (e) {
+                            dismiss();
+                            _toggleReaction(reactOn, e, big: true);
+                            _flashReaction(reactOn);
                           },
                           onReply: () {
                             dismiss();
@@ -5870,6 +5891,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             TrayStrip(tray: _tray),
+                            FormatBarAnchor(
+                              controller: _msgCtrl,
+                              focusNode: _composerFocus,
+                            ),
                             PasteFiles(
                               onFiles: _stage,
                               onPicture: _stagePicture,
@@ -8007,24 +8032,31 @@ class _GroupBubble extends StatelessWidget {
               ),
               textDirection: writtenDir(text),
             )
-          : text.contains('kryfo://')
-          ? KryfoLinkText(
+          : FormattedBody(
+              uid: m.msgUid,
               text: text,
               style: _bodyStyle(isOut),
-              onAmber: isOut && m.mediaPath == null,
-              linkColor: (isOut && m.mediaPath == null)
-                  ? HaloColors.onAmber
-                  : HaloColors.amber,
-            )
-          : Text.rich(
-              mentionRich(
-                text,
-                withHan(_bodyStyle(isOut), text),
-                accent: (isOut && m.mediaPath == null)
-                    ? HaloColors.onAmber
-                    : null,
-              ),
-              textDirection: writtenDir(text),
+              onAmber: onAmberText,
+              linkColor: onAmberText ? HaloColors.onAmber : HaloColors.amber,
+              plain: text.contains('kryfo://')
+                  ? KryfoLinkText(
+                      text: text,
+                      style: _bodyStyle(isOut),
+                      onAmber: isOut && m.mediaPath == null,
+                      linkColor: (isOut && m.mediaPath == null)
+                          ? HaloColors.onAmber
+                          : HaloColors.amber,
+                    )
+                  : Text.rich(
+                      mentionRich(
+                        text,
+                        withHan(_bodyStyle(isOut), text),
+                        accent: (isOut && m.mediaPath == null)
+                            ? HaloColors.onAmber
+                            : null,
+                      ),
+                      textDirection: writtenDir(text),
+                    ),
             ),
     );
   }
@@ -8326,7 +8358,7 @@ class _GroupBubble extends StatelessWidget {
       ),
       child: !reacted
           ? const SizedBox.shrink(key: ValueKey('no-chips'))
-          : Wrap(
+          : ReactionChipWrap(
               key: const ValueKey('chips'),
               spacing: 3,
               children: _buildReactionChips(m),

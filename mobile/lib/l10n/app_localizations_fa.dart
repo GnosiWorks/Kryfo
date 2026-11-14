@@ -11630,4 +11630,114 @@ class AppLocalizationsFa extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF برگزیده $number';
   }
+
+  @override
+  String get reactHeart => 'قلب';
+
+  @override
+  String get reactThumbsUp => 'لایک';
+
+  @override
+  String get reactLaughing => 'خنده';
+
+  @override
+  String get reactSurprised => 'تعجب';
+
+  @override
+  String get reactSad => 'غم';
+
+  @override
+  String get reactFire => 'آتش';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name، واکنش شما';
+  }
+
+  @override
+  String get reactHoldHint => 'پخش جلوه بزرگ';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name، $count، شامل واکنش شما. برای برداشتن بزنید';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name، $count. برای افزودن واکنش خود بزنید';
+  }
+
+  @override
+  String get fmtBarLabel => 'قالب‌بندی';
+
+  @override
+  String get fmtBold => 'پررنگ';
+
+  @override
+  String get fmtItalic => 'کج';
+
+  @override
+  String get fmtUnderline => 'زیرخط';
+
+  @override
+  String get fmtStrike => 'خط‌خورده';
+
+  @override
+  String get fmtCode => 'کد';
+
+  @override
+  String get fmtSpoiler => 'اسپویلر';
+
+  @override
+  String get fmtLink => 'پیوند';
+
+  @override
+  String get fmtQuote => 'نقل‌قول';
+
+  @override
+  String get fmtList => 'فهرست';
+
+  @override
+  String get fmtLinkHint => 'پیوندی را بچسبانید یا بنویسید';
+
+  @override
+  String get fmtLinkAdd => 'افزودن پیوند';
+
+  @override
+  String get fmtLinkCancel => 'کلمات را همین‌طور نگه دارید';
+
+  @override
+  String get fmtLinkSheetTitle => 'این پیوند باز شود؟';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'متن می‌گوید «$words». مقصد واقعی آن این است:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'باز کردن';
+
+  @override
+  String get fmtLinkCopy => 'کپی نشانی';
+
+  @override
+  String get fmtLinkCopied => 'نشانی کپی شد';
+
+  @override
+  String get fmtSpoilerHidden => 'کلمات پنهان، برای نمایش بزنید';
+
+  @override
+  String get fmtCodeLabel => 'کد';
+
+  @override
+  String get fmtCopy => 'کپی';
+
+  @override
+  String get fmtCopied => 'کپی شد';
+
+  @override
+  String get fmtCopyCode => 'کپی کد';
 }

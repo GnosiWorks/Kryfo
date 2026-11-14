@@ -11638,4 +11638,114 @@ class AppLocalizationsHi extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'पसंदीदा GIF $number';
   }
+
+  @override
+  String get reactHeart => 'दिल';
+
+  @override
+  String get reactThumbsUp => 'अंगूठा ऊपर';
+
+  @override
+  String get reactLaughing => 'हँसी';
+
+  @override
+  String get reactSurprised => 'हैरानी';
+
+  @override
+  String get reactSad => 'उदासी';
+
+  @override
+  String get reactFire => 'आग';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, आपकी';
+  }
+
+  @override
+  String get reactHoldHint => 'बड़ा इफ़ेक्ट चलाएँ';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, इसमें आपकी भी. वापस लेने के लिए टैप करें';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. अपनी जोड़ने के लिए टैप करें';
+  }
+
+  @override
+  String get fmtBarLabel => 'फ़ॉर्मैटिंग';
+
+  @override
+  String get fmtBold => 'बोल्ड';
+
+  @override
+  String get fmtItalic => 'इटैलिक';
+
+  @override
+  String get fmtUnderline => 'अंडरलाइन';
+
+  @override
+  String get fmtStrike => 'स्ट्राइकथ्रू';
+
+  @override
+  String get fmtCode => 'कोड';
+
+  @override
+  String get fmtSpoiler => 'स्पॉइलर';
+
+  @override
+  String get fmtLink => 'लिंक';
+
+  @override
+  String get fmtQuote => 'उद्धरण';
+
+  @override
+  String get fmtList => 'सूची';
+
+  @override
+  String get fmtLinkHint => 'लिंक पेस्ट करें या लिखें';
+
+  @override
+  String get fmtLinkAdd => 'लिंक जोड़ें';
+
+  @override
+  String get fmtLinkCancel => 'शब्दों को वैसा ही रखें';
+
+  @override
+  String get fmtLinkSheetTitle => 'यह लिंक खोलें?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'टेक्स्ट में लिखा है “$words”. असल में यह यहाँ जाता है:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'खोलें';
+
+  @override
+  String get fmtLinkCopy => 'पता कॉपी करें';
+
+  @override
+  String get fmtLinkCopied => 'पता कॉपी हो गया';
+
+  @override
+  String get fmtSpoilerHidden => 'छिपे शब्द, दिखाने के लिए टैप करें';
+
+  @override
+  String get fmtCodeLabel => 'कोड';
+
+  @override
+  String get fmtCopy => 'कॉपी';
+
+  @override
+  String get fmtCopied => 'कॉपी हो गया';
+
+  @override
+  String get fmtCopyCode => 'कोड कॉपी करें';
 }

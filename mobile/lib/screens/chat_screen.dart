@@ -277,6 +277,7 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../format/format_lane.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../wide/read_width.dart';
@@ -820,7 +821,7 @@ int Function(String seed)? grindPowForTest;
 
 class _ChatScreenState extends State<ChatScreen>
     with WidgetsBindingObserver, BackOnTop<ChatScreen>, HeldMenu<ChatScreen> {
-  final _msgCtrl = TextEditingController();
+  final _msgCtrl = FormatController();
   // a reply raises the keyboard at once, like a tap on the field
   final _composerFocus = FocusNode();
   // the newest row held when the chat was last left: what came after it is
@@ -3261,6 +3262,13 @@ class _ChatScreenState extends State<ChatScreen>
                             if (added) _flashReaction(reactOn);
                           },
                         ),
+                        // held for its big effect: it stays on
+                        onHold: (e) => dismiss(
+                          then: () {
+                            _toggleReaction(reactOn, e, big: true);
+                            _flashReaction(reactOn);
+                          },
+                        ),
                         // no reply bar or keyboard over the lock
                         onReply: () => dismiss(
                           then: () {
@@ -3632,7 +3640,9 @@ class _ChatScreenState extends State<ChatScreen>
 
   // toggle a reaction on a message. tap same emoji again to remove.
   // tap a different emoji to replace.
-  Future<void> _toggleReaction(_Msg m, String emoji) async {
+  // [big]: held for its effect, which the far side plays once. it puts
+  // the reaction on, never takes it off
+  Future<void> _toggleReaction(_Msg m, String emoji, {bool big = false}) async {
     // read before anything is written: a block this screen has not seen yet
     // keeps the reaction off both sides
     if (await appState.blockedAnywhere(widget.peerHaloId)) return;
@@ -3642,7 +3652,7 @@ class _ChatScreenState extends State<ChatScreen>
       await session.assignUidIfMissing(widget.peerHaloId, m.came, uid);
     }
     final current = m.reactions[''];
-    final remove = current == emoji; // tapping same emoji = unreact
+    final remove = current == emoji && !big; // tapping same emoji = unreact
     final newEmoji = remove ? '' : emoji;
     setState(() {
       if (remove) {
@@ -3657,7 +3667,12 @@ class _ChatScreenState extends State<ChatScreen>
       await session.addReaction(m.msgUid!, '', emoji);
     }
     // queued first, sent now: if the route is down the outbox carries it
-    await appState.reactInChat(widget.peerHaloId, m.msgUid!, newEmoji);
+    await appState.reactInChat(
+      widget.peerHaloId,
+      m.msgUid!,
+      newEmoji,
+      big: big,
+    );
   }
 
   final Set<String> _seenUids = <String>{};
@@ -5979,6 +5994,8 @@ class _ChatScreenState extends State<ChatScreen>
     if (!mounted) return;
     final typed = sticker == null && fromComposer;
     final msgUid = newMsgUid();
+    // its formatting goes with it, before the composer is cleared
+    if (typed) keepComposerFormat(widget.peerHaloId, msgUid, text, _msgCtrl);
     // claimed from the start: a reload while it grinds or seals keeps it
     // sending, and no retry sends it alongside
     appState.claimSend(msgUid);
@@ -8679,6 +8696,10 @@ class _ChatScreenState extends State<ChatScreen>
                               ),
                             ),
                             TrayStrip(tray: _tray),
+                            FormatBarAnchor(
+                              controller: _msgCtrl,
+                              focusNode: _composerFocus,
+                            ),
                             PasteFiles(
                               onFiles: _stage,
                               onPicture: _stagePicture,
@@ -9856,11 +9877,21 @@ class _Bubble extends StatelessWidget {
       return Text(t, style: withHan(base, t), textDirection: writtenDir(t));
     }
     if (query.isEmpty) {
-      return KryfoLinkText(
+      final linkColor = (isOut && !image)
+          ? HaloColors.onAmber
+          : HaloColors.amber;
+      return FormattedBody(
+        uid: msg.msgUid,
         text: words ?? msg.text,
         style: base,
         onAmber: isOut && !image,
-        linkColor: (isOut && !image) ? HaloColors.onAmber : HaloColors.amber,
+        linkColor: linkColor,
+        plain: KryfoLinkText(
+          text: words ?? msg.text,
+          style: base,
+          onAmber: isOut && !image,
+          linkColor: linkColor,
+        ),
       );
     }
     final text = msg.text;
@@ -11309,7 +11340,7 @@ class _Bubble extends StatelessWidget {
       ),
       child: !reacted
           ? const SizedBox.shrink(key: ValueKey('no-chips'))
-          : Wrap(
+          : ReactionChipWrap(
               key: const ValueKey('chips'),
               spacing: 3,
               children: _buildReactionChips(msg),

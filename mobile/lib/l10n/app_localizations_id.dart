@@ -11580,4 +11580,114 @@ class AppLocalizationsId extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorit $number';
   }
+
+  @override
+  String get reactHeart => 'Hati';
+
+  @override
+  String get reactThumbsUp => 'Jempol';
+
+  @override
+  String get reactLaughing => 'Tertawa';
+
+  @override
+  String get reactSurprised => 'Terkejut';
+
+  @override
+  String get reactSad => 'Sedih';
+
+  @override
+  String get reactFire => 'Api';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, milik Anda';
+  }
+
+  @override
+  String get reactHoldHint => 'Putar efek besar';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, termasuk milik Anda. Ketuk untuk menariknya';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. Ketuk untuk menambahkan milik Anda';
+  }
+
+  @override
+  String get fmtBarLabel => 'Format';
+
+  @override
+  String get fmtBold => 'Tebal';
+
+  @override
+  String get fmtItalic => 'Miring';
+
+  @override
+  String get fmtUnderline => 'Garis bawah';
+
+  @override
+  String get fmtStrike => 'Coret';
+
+  @override
+  String get fmtCode => 'Kode';
+
+  @override
+  String get fmtSpoiler => 'Spoiler';
+
+  @override
+  String get fmtLink => 'Tautan';
+
+  @override
+  String get fmtQuote => 'Kutipan';
+
+  @override
+  String get fmtList => 'Daftar';
+
+  @override
+  String get fmtLinkHint => 'Tempel atau ketik tautan';
+
+  @override
+  String get fmtLinkAdd => 'Tambahkan tautan';
+
+  @override
+  String get fmtLinkCancel => 'Biarkan kata-katanya';
+
+  @override
+  String get fmtLinkSheetTitle => 'Buka tautan ini?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'Teksnya bertuliskan “$words”. Ini tujuan sebenarnya:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'Buka';
+
+  @override
+  String get fmtLinkCopy => 'Salin alamatnya';
+
+  @override
+  String get fmtLinkCopied => 'Alamat disalin';
+
+  @override
+  String get fmtSpoilerHidden => 'Kata tersembunyi, ketuk untuk melihat';
+
+  @override
+  String get fmtCodeLabel => 'Kode';
+
+  @override
+  String get fmtCopy => 'Salin';
+
+  @override
+  String get fmtCopied => 'Disalin';
+
+  @override
+  String get fmtCopyCode => 'Salin kode';
 }

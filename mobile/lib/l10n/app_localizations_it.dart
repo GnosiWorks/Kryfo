@@ -11652,4 +11652,114 @@ class AppLocalizationsIt extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF preferita $number';
   }
+
+  @override
+  String get reactHeart => 'Cuore';
+
+  @override
+  String get reactThumbsUp => 'Pollice in su';
+
+  @override
+  String get reactLaughing => 'Risata';
+
+  @override
+  String get reactSurprised => 'Stupore';
+
+  @override
+  String get reactSad => 'Tristezza';
+
+  @override
+  String get reactFire => 'Fuoco';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, la tua';
+  }
+
+  @override
+  String get reactHoldHint => 'Riproduci l’effetto grande';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, c’è anche la tua. Tocca per toglierla';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. Tocca per aggiungere la tua';
+  }
+
+  @override
+  String get fmtBarLabel => 'Formattazione';
+
+  @override
+  String get fmtBold => 'Grassetto';
+
+  @override
+  String get fmtItalic => 'Corsivo';
+
+  @override
+  String get fmtUnderline => 'Sottolineato';
+
+  @override
+  String get fmtStrike => 'Barrato';
+
+  @override
+  String get fmtCode => 'Codice';
+
+  @override
+  String get fmtSpoiler => 'Spoiler';
+
+  @override
+  String get fmtLink => 'Link';
+
+  @override
+  String get fmtQuote => 'Citazione';
+
+  @override
+  String get fmtList => 'Elenco';
+
+  @override
+  String get fmtLinkHint => 'Incolla o scrivi un link';
+
+  @override
+  String get fmtLinkAdd => 'Aggiungi link';
+
+  @override
+  String get fmtLinkCancel => 'Lascia le parole come sono';
+
+  @override
+  String get fmtLinkSheetTitle => 'Aprire questo link?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'Il testo dice «$words». Ecco dove porta davvero:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'Apri';
+
+  @override
+  String get fmtLinkCopy => 'Copia l’indirizzo';
+
+  @override
+  String get fmtLinkCopied => 'Indirizzo copiato';
+
+  @override
+  String get fmtSpoilerHidden => 'Parole nascoste, tocca per vederle';
+
+  @override
+  String get fmtCodeLabel => 'Codice';
+
+  @override
+  String get fmtCopy => 'Copia';
+
+  @override
+  String get fmtCopied => 'Copiato';
+
+  @override
+  String get fmtCopyCode => 'Copia il codice';
 }
