@@ -3019,6 +3019,7 @@
   "linkCheckTitle": "Memeriksa komputer ini masih tertaut",
   "linkCheckLine": "Kryfo membaca daftar perangkat terbaru dari ponselmu dulu. Obrolanmu terbuka tepat setelahnya.",
   "linkCheckWaitLine": "Pengiriman menunggu sampai komputer ini dipastikan tertaut.",
+  "linkCheckOpenAnyway": "Tetap buka",
   "unlinkedTitle": "Perangkat ini sudah terlepas",
   "unlinkedRemovedLine": "Ponselmu menghapusnya dari akunmu, jadi Kryfo menghapus semua yang disimpannya di sini.",
   "unlinkedUnusedLine": "Perangkat ini tidak dibuka selama 30 hari, jadi Kryfo menghapus semua yang disimpannya di sini.",

@@ -10741,6 +10741,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get linkCheckWaitLine => 'Отправка ждёт, пока не подтвердится, что этот компьютер связан.';
 
   @override
+  String get linkCheckOpenAnyway => 'Всё равно открыть';
+
+  @override
   String get unlinkedTitle => 'Это устройство отвязано';
 
   @override

@@ -18406,6 +18406,12 @@ abstract class AppLocalizations {
   /// **'Sending waits until this computer is confirmed as linked.'**
   String get linkCheckWaitLine;
 
+  /// screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms
+  ///
+  /// In en, this message translates to:
+  /// **'Open anyway'**
+  String get linkCheckOpenAnyway;
+
   /// screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself
   ///
   /// In en, this message translates to:

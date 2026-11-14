@@ -10842,6 +10842,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get linkCheckWaitLine => 'ينتظر الإرسال حتى يتأكد أن هذا الحاسوب ما زال مرتبطًا.';
 
   @override
+  String get linkCheckOpenAnyway => 'افتح على أي حال';
+
+  @override
   String get unlinkedTitle => 'فُصل هذا الجهاز';
 
   @override

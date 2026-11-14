@@ -10600,6 +10600,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get linkCheckWaitLine => 'ارسال منتظر می‌ماند تا پیوند این رایانه تأیید شود.';
 
   @override
+  String get linkCheckOpenAnyway => 'به هر حال باز کن';
+
+  @override
   String get unlinkedTitle => 'این دستگاه جدا شد';
 
   @override

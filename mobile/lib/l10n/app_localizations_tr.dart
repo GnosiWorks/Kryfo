@@ -10608,6 +10608,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkCheckWaitLine => 'Gönderme, bu bilgisayarın bağlı olduğu doğrulanana kadar bekler.';
 
   @override
+  String get linkCheckOpenAnyway => 'Yine de aç';
+
+  @override
   String get unlinkedTitle => 'Bu cihazın bağlantısı kesildi';
 
   @override

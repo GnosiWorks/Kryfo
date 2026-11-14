@@ -10617,6 +10617,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkCheckWaitLine => 'Senden wartet, bis bestätigt ist, dass dieser Computer verknüpft ist.';
 
   @override
+  String get linkCheckOpenAnyway => 'Trotzdem öffnen';
+
+  @override
   String get unlinkedTitle => 'Dieses Gerät ist getrennt';
 
   @override

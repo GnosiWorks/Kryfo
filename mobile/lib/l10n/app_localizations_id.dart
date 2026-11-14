@@ -10552,6 +10552,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get linkCheckWaitLine => 'Pengiriman menunggu sampai komputer ini dipastikan tertaut.';
 
   @override
+  String get linkCheckOpenAnyway => 'Tetap buka';
+
+  @override
   String get unlinkedTitle => 'Perangkat ini sudah terlepas';
 
   @override

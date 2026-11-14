@@ -3019,6 +3019,7 @@
   "linkCheckTitle": "Sprawdzanie, czy ten komputer jest nadal połączony",
   "linkCheckLine": "Kryfo najpierw odczytuje najnowszą listę urządzeń z twojego telefonu. Zaraz potem otwierają się twoje czaty.",
   "linkCheckWaitLine": "Wysyłanie czeka, aż potwierdzi się, że ten komputer jest połączony.",
+  "linkCheckOpenAnyway": "Otwórz mimo to",
   "unlinkedTitle": "To urządzenie jest rozłączone",
   "unlinkedRemovedLine": "Twój telefon usunął je z konta, więc Kryfo wymazał wszystko, co tu przechowywał.",
   "unlinkedUnusedLine": "Nie było otwierane przez 30 dni, więc Kryfo wymazał wszystko, co tu przechowywał.",

@@ -10552,6 +10552,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get linkCheckWaitLine => 'Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.';
 
   @override
+  String get linkCheckOpenAnyway => 'Vẫn mở';
+
+  @override
   String get unlinkedTitle => 'Thiết bị này đã hủy liên kết';
 
   @override

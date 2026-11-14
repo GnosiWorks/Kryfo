@@ -10616,6 +10616,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkCheckWaitLine => 'L’envoi attend la confirmation que cet ordinateur est associé.';
 
   @override
+  String get linkCheckOpenAnyway => 'Ouvrir quand même';
+
+  @override
   String get unlinkedTitle => 'Cet appareil est dissocié';
 
   @override

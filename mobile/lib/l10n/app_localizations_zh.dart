@@ -10552,6 +10552,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkCheckWaitLine => '确认这台电脑仍已关联后，才会发送。';
 
   @override
+  String get linkCheckOpenAnyway => '仍然打开';
+
+  @override
   String get unlinkedTitle => '这台设备已解除关联';
 
   @override
@@ -22040,6 +22043,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linkCheckWaitLine => '確認這台電腦仍已連結後，才會傳送。';
+
+  @override
+  String get linkCheckOpenAnyway => '仍然開啟';
 
   @override
   String get unlinkedTitle => '這台裝置已解除連結';

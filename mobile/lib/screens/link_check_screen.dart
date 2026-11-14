@@ -1,19 +1,130 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // what a linked computer shows as it starts, before any chat: it reads
 // its phone's latest list of devices first. over everything, the lock
-// included, until the list named it or the chats show read only
-import 'package:flutter/material.dart';
+// included, until the list named it or the chats show read only. after a
+// while it says so and offers the chats read only, or the unlink
+import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../devices/link_check.dart' show kLinkGateSlow, linkCheckOpenAnyway;
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import '../widgets/halo_buttons.dart';
 import '../widgets/motion.dart' show BreathDot;
 import '../widgets/stagger_in.dart';
+import '../main.dart' show ownDevicesSource;
 
-class LinkCheckScreen extends StatelessWidget {
-  const LinkCheckScreen({super.key});
+// the same local unlink as settings' "Unlink this computer"
+Future<void> _leaveHere() async => (await ownDevicesSource()).leaveHere();
+
+class LinkCheckScreen extends StatefulWidget {
+  const LinkCheckScreen({
+    super.key,
+    this.slowAfter = kLinkGateSlow,
+    this.unlink,
+  });
+
+  /// when the slow line and its two ways out show
+  final Duration slowAfter;
+
+  /// the unlink, settings' own (the devices page's leave); a test's stand-in
+  final Future<void> Function()? unlink;
+
+  @override
+  State<LinkCheckScreen> createState() => _LinkCheckScreenState();
+}
+
+class _LinkCheckScreenState extends State<LinkCheckScreen> {
+  Timer? _slow;
+  bool _slowShown = false;
+  bool _asking = false;
+  bool _unlinking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _slow = Timer(widget.slowAfter, () {
+      if (mounted) setState(() => _slowShown = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _slow?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _unlink() async {
+    if (_unlinking) return;
+    setState(() => _unlinking = true);
+    HapticFeedback.mediumImpact();
+    try {
+      await (widget.unlink ?? _leaveHere)();
+    } finally {
+      if (mounted) setState(() => _unlinking = false);
+    }
+  }
+
+  Widget _line(String text) => Text(
+    text,
+    textAlign: TextAlign.center,
+    style: HaloType.sans(size: 14.5, color: HaloColors.text, height: 1.5),
+  );
+
+  // the slow line and its two ways out, or the unlink's own question
+  Widget _slowPart() {
+    if (_asking) {
+      return Column(
+        key: const ValueKey('ask'),
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.settingsUnlinkComputerTitle,
+            textAlign: TextAlign.center,
+            style: HaloType.serif(size: 19, color: HaloColors.text),
+          ),
+          const SizedBox(height: 8),
+          _line(l10n.settingsUnlinkComputerLine),
+          const SizedBox(height: 18),
+          HaloPrimaryButton(
+            label: l10n.devicesLeaveYes,
+            busy: _unlinking,
+            onTap: _unlink,
+          ),
+          const SizedBox(height: 6),
+          HaloGhostButton(
+            label: l10n.commonCancel,
+            onTap: _unlinking ? null : () => setState(() => _asking = false),
+          ),
+        ],
+      );
+    }
+    return Column(
+      key: const ValueKey('slow'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _line(l10n.torBootSplashTakingLonger),
+        const SizedBox(height: 4),
+        _line(l10n.linkCheckWaitLine),
+        const SizedBox(height: 18),
+        HaloPrimaryButton(
+          label: l10n.linkCheckOpenAnyway,
+          onTap: linkCheckOpenAnyway,
+        ),
+        const SizedBox(height: 6),
+        HaloGhostButton(
+          label: l10n.settingsUnlinkComputer,
+          onTap: () => setState(() => _asking = true),
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return Scaffold(
       backgroundColor: HaloColors.surface,
       body: SafeArea(
@@ -53,18 +164,7 @@ class LinkCheckScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    StaggerIn(
-                      index: 2,
-                      child: Text(
-                        l10n.linkCheckLine,
-                        textAlign: TextAlign.center,
-                        style: HaloType.sans(
-                          size: 14.5,
-                          color: HaloColors.text,
-                          height: 1.5,
-                        ),
-                      ),
-                    ),
+                    StaggerIn(index: 2, child: _line(l10n.linkCheckLine)),
                     const SizedBox(height: 26),
                     StaggerIn(
                       index: 3,
@@ -72,6 +172,19 @@ class LinkCheckScreen extends StatelessWidget {
                         child: BreathDot(color: HaloColors.amber, size: 8),
                       ),
                     ),
+                    if (_slowShown)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 26),
+                        child: still
+                            ? _slowPart()
+                            : StaggerIn(
+                                index: 0,
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 220),
+                                  child: _slowPart(),
+                                ),
+                              ),
+                      ),
                   ],
                 ),
               ),

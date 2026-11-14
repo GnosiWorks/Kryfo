@@ -10618,6 +10618,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkCheckWaitLine => 'L’invio attende la conferma che questo computer è collegato.';
 
   @override
+  String get linkCheckOpenAnyway => 'Apri comunque';
+
+  @override
   String get unlinkedTitle => 'Questo dispositivo è scollegato';
 
   @override

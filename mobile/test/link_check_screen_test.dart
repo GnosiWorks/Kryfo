@@ -64,6 +64,67 @@ void main() {
     }
   });
 
+  testWidgets('after 10 s it says it is slow and offers the chats read only '
+      'or the unlink, in every language', (t) async {
+    final en = <String>{};
+    for (final loc in AppLocalizations.supportedLocales) {
+      setL10nLocale(loc);
+      linkCheck.value = LinkCheckStage.checking;
+      await t.pumpWidget(
+        _app(LinkCheckScreen(key: ValueKey('slow $loc')), locale: loc),
+      );
+      await t.pump(const Duration(seconds: 9));
+      expect(find.text(l10n.linkCheckOpenAnyway), findsNothing);
+      await t.pump(const Duration(seconds: 1, milliseconds: 600));
+      expect(find.text(l10n.torBootSplashTakingLonger), findsOneWidget);
+      expect(find.text(l10n.linkCheckWaitLine), findsOneWidget);
+      expect(find.text(l10n.linkCheckOpenAnyway), findsOneWidget);
+      expect(find.text(l10n.settingsUnlinkComputer), findsOneWidget);
+      expect(t.takeException(), isNull, reason: '$loc');
+      final w = l10n.linkCheckOpenAnyway;
+      if (loc.languageCode == 'en') {
+        en.add(w);
+        expect(w, 'Open anyway');
+      } else {
+        expect(en.contains(w), isFalse, reason: '$loc $w');
+      }
+      // open anyway: the chats read only, the check goes on
+      await t.tap(find.text(l10n.linkCheckOpenAnyway));
+      expect(linkCheck.value, LinkCheckStage.readOnly);
+    }
+  });
+
+  testWidgets('unlink asks first, cancel goes back, yes is the local unlink', (
+    t,
+  ) async {
+    linkCheck.value = LinkCheckStage.checking;
+    var unlinked = 0;
+    await t.pumpWidget(
+      _app(
+        LinkCheckScreen(
+          slowAfter: Duration.zero,
+          unlink: () async => unlinked++,
+        ),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(find.text(l10n.settingsUnlinkComputer));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.settingsUnlinkComputerTitle), findsOneWidget);
+    expect(find.text(l10n.settingsUnlinkComputerLine), findsOneWidget);
+    expect(unlinked, 0);
+    await t.tap(find.text(l10n.commonCancel));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.linkCheckOpenAnyway), findsOneWidget);
+    await t.tap(find.text(l10n.settingsUnlinkComputer));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(find.text(l10n.devicesLeaveYes));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(unlinked, 1);
+    // nothing was opened on the way
+    expect(linkCheck.value, LinkCheckStage.checking);
+  });
+
   testWidgets('big text in a small window does not clip, and reduced motion '
       'settles at once', (t) async {
     setL10nLocale(const Locale('de'));

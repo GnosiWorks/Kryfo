@@ -10617,6 +10617,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkCheckWaitLine => 'El envío espera hasta confirmar que este ordenador está vinculado.';
 
   @override
+  String get linkCheckOpenAnyway => 'Abrir de todos modos';
+
+  @override
   String get unlinkedTitle => 'Este dispositivo está desvinculado';
 
   @override

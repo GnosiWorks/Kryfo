@@ -3019,6 +3019,7 @@
   "linkCheckTitle": "Wird geprüft, ob dieser Computer noch verknüpft ist",
   "linkCheckLine": "Kryfo liest zuerst die neueste Geräteliste deines Handys. Gleich danach öffnen sich deine Chats.",
   "linkCheckWaitLine": "Senden wartet, bis bestätigt ist, dass dieser Computer verknüpft ist.",
+  "linkCheckOpenAnyway": "Trotzdem öffnen",
   "unlinkedTitle": "Dieses Gerät ist getrennt",
   "unlinkedRemovedLine": "Dein Handy hat es aus deinem Konto entfernt, deshalb hat Kryfo alles gelöscht, was es hier gespeichert hatte.",
   "unlinkedUnusedLine": "Es wurde 30 Tage nicht geöffnet, deshalb hat Kryfo alles gelöscht, was es hier gespeichert hatte.",

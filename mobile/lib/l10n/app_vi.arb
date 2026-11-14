@@ -3019,6 +3019,7 @@
   "linkCheckTitle": "Đang kiểm tra máy tính này vẫn được liên kết",
   "linkCheckLine": "Kryfo đọc danh sách thiết bị mới nhất từ điện thoại của bạn trước. Các cuộc trò chuyện mở ngay sau đó.",
   "linkCheckWaitLine": "Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.",
+  "linkCheckOpenAnyway": "Vẫn mở",
   "unlinkedTitle": "Thiết bị này đã hủy liên kết",
   "unlinkedRemovedLine": "Điện thoại của bạn đã gỡ thiết bị này khỏi tài khoản, nên Kryfo đã xóa mọi thứ nó lưu ở đây.",
   "unlinkedUnusedLine": "Thiết bị này không được mở trong 30 ngày, nên Kryfo đã xóa mọi thứ nó lưu ở đây.",

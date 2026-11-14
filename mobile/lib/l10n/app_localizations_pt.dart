@@ -10616,6 +10616,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get linkCheckWaitLine => 'O envio espera até confirmar que este computador está conectado.';
 
   @override
+  String get linkCheckOpenAnyway => 'Abrir mesmo assim';
+
+  @override
   String get unlinkedTitle => 'Este aparelho foi desconectado';
 
   @override

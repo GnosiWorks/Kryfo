@@ -10738,6 +10738,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get linkCheckWaitLine => 'Надсилання чекає, доки не підтвердиться, що цей комп’ютер пов’язаний.';
 
   @override
+  String get linkCheckOpenAnyway => 'Усе одно відкрити';
+
+  @override
   String get unlinkedTitle => 'Цей пристрій відв’язано';
 
   @override

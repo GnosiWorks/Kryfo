@@ -10605,6 +10605,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get linkCheckWaitLine => 'भेजना तब तक रुका है जब तक पुष्टि न हो जाए कि यह कंप्यूटर जुड़ा है।';
 
   @override
+  String get linkCheckOpenAnyway => 'फिर भी खोलें';
+
+  @override
   String get unlinkedTitle => 'यह डिवाइस अलग हो गया है';
 
   @override

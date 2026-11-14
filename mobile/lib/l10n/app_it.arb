@@ -3019,6 +3019,7 @@
   "linkCheckTitle": "Verifica che questo computer sia ancora collegato",
   "linkCheckLine": "Kryfo legge prima l’elenco dei dispositivi più recente del tuo telefono. Le tue chat si aprono subito dopo.",
   "linkCheckWaitLine": "L’invio attende la conferma che questo computer è collegato.",
+  "linkCheckOpenAnyway": "Apri comunque",
   "unlinkedTitle": "Questo dispositivo è scollegato",
   "unlinkedRemovedLine": "Il tuo telefono l’ha rimosso dal tuo account, quindi Kryfo ha cancellato tutto ciò che teneva qui.",
   "unlinkedUnusedLine": "Non è stato aperto per 30 giorni, quindi Kryfo ha cancellato tutto ciò che teneva qui.",

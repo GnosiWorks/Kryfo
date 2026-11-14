@@ -10611,6 +10611,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkCheckWaitLine => 'Sending waits until this computer is confirmed as linked.';
 
   @override
+  String get linkCheckOpenAnyway => 'Open anyway';
+
+  @override
   String get unlinkedTitle => 'This device is unlinked';
 
   @override

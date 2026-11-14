@@ -10775,6 +10775,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get linkCheckWaitLine => 'Wysyłanie czeka, aż potwierdzi się, że ten komputer jest połączony.';
 
   @override
+  String get linkCheckOpenAnyway => 'Otwórz mimo to';
+
+  @override
   String get unlinkedTitle => 'To urządzenie jest rozłączone';
 
   @override

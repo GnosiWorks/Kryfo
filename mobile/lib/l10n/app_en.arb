@@ -14376,6 +14376,10 @@
   "@linkCheckWaitLine": {
     "description": "widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet"
   },
+  "linkCheckOpenAnyway": "Open anyway",
+  "@linkCheckOpenAnyway": {
+    "description": "screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms"
+  },
   "unlinkedTitle": "This device is unlinked",
   "@unlinkedTitle": {
     "description": "screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself"
