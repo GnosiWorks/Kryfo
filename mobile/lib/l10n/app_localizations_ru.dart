@@ -3632,7 +3632,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get myKryfoMakeACode => 'Создать код';
 
   @override
-  String get myKryfoAlreadyShareAFriend => 'Есть общий друг в Kryfo? Он может познакомить вас прямо из своего чата — и запрос не понадобится.';
+  String get myKryfoAlreadyShareAFriend => 'Есть общий друг в Kryfo? Он может познакомить вас прямо из своего чата, и запрос не понадобится.';
 
   @override
   String get myKryfoHandleCopied => 'Имя пользователя скопировано';
