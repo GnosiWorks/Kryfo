@@ -129,7 +129,7 @@ class _ScanScreenState extends State<ScanScreen>
         );
       }
     } catch (_) {
-      // windows has no camera plugin or reader library
+      // windows has no camera plugin
       if (onDesktop) _fail(l10n.desktopNoCamera, denied: false, again: false);
     }
   }
@@ -491,7 +491,7 @@ class _ScanScreenState extends State<ScanScreen>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       _hintOrCard(),
-                      if (qrPictureHere) ...[
+                      ...[
                         const SizedBox(height: 12),
                         _PictureButton(
                           label: _pictureLabel,
