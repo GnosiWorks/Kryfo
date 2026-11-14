@@ -22,6 +22,7 @@ import 'image_strip.dart' show cleanSavedPhoto;
 import 'main.dart'
     show
         DeviceSent,
+        DeviceHanded,
         DeviceCannotReach,
         kNotFromDevice,
         appState,
@@ -328,6 +329,9 @@ Future<String> _sendChunkedMediaInner({
   bool? pairWay;
   String? failure;
   var parked = false;
+  // a linked device's slices handed to its phone, which sends them: the
+  // row waits for the phone's copy, as a handed text does
+  var handed = false;
   // parked by a decoy opening, not by a route
   var held = false;
   var blocked = false;
@@ -423,8 +427,10 @@ Future<String> _sendChunkedMediaInner({
         final sealed = await signalSeal(peerId, wrapped);
         cipher = sealed.cipher;
         sealedOn = sealed.ident;
-      } on DeviceSent {
-        // a linked device: this slice's copies went from here
+      } on DeviceSent catch (e) {
+        // a linked device: this slice's copies went from here, or to the
+        // phone
+        if (e is DeviceHanded) handed = true;
         done.add(i);
         if (ended) return;
         quiet = 0;
@@ -585,5 +591,5 @@ Future<String> _sendChunkedMediaInner({
     chunkDone.remove(msgUid);
     chunkDoneAt.remove(msgUid);
   }
-  return 'ok';
+  return handed ? 'parked' : 'ok';
 }

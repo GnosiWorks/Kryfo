@@ -1590,7 +1590,11 @@ class _ChatScreenState extends State<ChatScreen>
   // file, voice note or gif goes from here, and their side holds any that
   // come. an introduced one, the dev chat and his support chats keep theirs
   bool get _mediaWaits =>
-      _viaPhone || (_requestPending && !_vouched && !_isDev && !widget.support);
+      _filesOnPhone ||
+      (_requestPending && !_vouched && !_isDev && !widget.support);
+  // a computer answering through a phone that takes no pictures or files
+  // from it: words alone go from here
+  bool get _filesOnPhone => _viaPhone && !appState.phoneTakesMedia;
   // their side of it: what a stranger sent with a file waits, unshown,
   // until the accept. a decline shreds it
   bool _heldBack(_Msg m) =>
@@ -1604,7 +1608,7 @@ class _ChatScreenState extends State<ChatScreen>
     if (!_mediaWaits) return false;
     if (!mounted) return true;
     // on a computer answering through the phone it rises from the composer
-    if (_viaPhone) {
+    if (_filesOnPhone) {
       _composerToast.say(_mediaLaterLine);
     } else {
       showHaloToast(context, _mediaLaterLine);
@@ -1615,8 +1619,9 @@ class _ChatScreenState extends State<ChatScreen>
   final _composerToast = ComposerToastLine();
 
   // what a file reached for where only words go says
-  String get _mediaLaterLine =>
-      _viaPhone ? l10n.chatInboxFilesFromPhone : l10n.requestSenderMediaLater;
+  String get _mediaLaterLine => _filesOnPhone
+      ? l10n.chatInboxFilesFromPhone
+      : l10n.requestSenderMediaLater;
 
   // an attach or camera tap where only words go
   void _sayFilesFromPhone() => _sayMediaLater();
@@ -4696,8 +4701,8 @@ class _ChatScreenState extends State<ChatScreen>
   }
 
   Future<void> _showStickers() async {
-    // a sticker is no answer a computer hands the phone
-    if (_viaPhone) {
+    // a sticker goes through the phone only to one that takes them
+    if (_filesOnPhone) {
       _sayMediaLater();
       return;
     }
@@ -8700,10 +8705,10 @@ class _ChatScreenState extends State<ChatScreen>
                                 media: !_mediaWaits || _viaPhone,
                                 voice: !_viaPhone,
                                 staged: !_tray.isEmpty,
-                                onAttach: _viaPhone
+                                onAttach: _filesOnPhone
                                     ? _sayFilesFromPhone
                                     : _showAttachSheet,
-                                onFile: _viaPhone
+                                onFile: _filesOnPhone
                                     ? _sayFilesFromPhone
                                     : () => _showAttachSheet(
                                         start: SendTab.files,
@@ -8715,7 +8720,7 @@ class _ChatScreenState extends State<ChatScreen>
                                     : _introduce,
                                 introduceWaits: !_accepted,
                                 onStickers: _showStickers,
-                                onCamera: _viaPhone
+                                onCamera: _filesOnPhone
                                     ? _sayFilesFromPhone
                                     : _openCamera,
                                 ghost: _ghost,

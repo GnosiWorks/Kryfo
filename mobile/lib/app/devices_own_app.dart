@@ -54,6 +54,7 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
         await _ownDevInboxLoad(await live.open());
         await _ownDevAnswersLoad(await live.open());
         await _ownPassOnLoad(await live.open());
+        await _ownMediaOnLoad(await live.open());
         await _ownPhoneAsksLoad(await live.open());
         unawaited(_ownSayInbox());
         unawaited(_ownSayAsks());
@@ -1570,6 +1571,7 @@ extension AppStateOwn on AppState {
     await _ownDevInboxPut(d, a['dv']);
     await _ownDevAnswersPut(d, a['oa']);
     await _ownPassOnPut(d, a['po']);
+    await _ownMediaOnPut(d, a['om']);
     // my phone adds people this device asks for
     await _ownPhoneAsksPut(d, a['aq']);
     await _ownMarkPass(null);
@@ -1619,6 +1621,8 @@ extension AppStateOwn on AppState {
         'aq': true,
         // the phone passes on a device's words it cannot send itself
         'po': true,
+        // and its pictures, stickers and files, which it looks at first
+        'om': true,
       };
       final sent = await own.op(kMainIdent, 'profile', null, me);
       await _ownKept('me', ownDigest(me));
@@ -1849,6 +1853,8 @@ extension AppStateOwn on AppState {
         'aq': true,
         // the phone passes on a device's words it cannot send itself
         'po': true,
+        // and its pictures, stickers and files, which it looks at first
+        'om': true,
       };
       out['me'] = (digest: ownDigest(me), op: me);
     }

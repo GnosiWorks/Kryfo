@@ -33,6 +33,10 @@ const kAnswerTooMany = 'many';
 /// this device cannot send itself
 const kOwnPassOnMeta = 'own_pass_on';
 
+/// on a linked device, signal_meta: '1' while its phone takes pictures,
+/// stickers and files from it too (ownMediaOf)
+const kOwnMediaOnMeta = 'own_media_on';
+
 /// on a linked device, signal_meta 'own_handed:' and a uid: a row handed
 /// to the phone, its send the phone's. the outbox never sends it from here
 const kOwnHandedMeta = 'own_handed:';
@@ -42,12 +46,16 @@ const kOwnHandedKeptFor = Duration(days: 30);
 
 bool _ownDevAnswers = false;
 bool _ownPhonePassesOn = false;
+bool _ownPhoneTakesMedia = false;
 
 @visibleForTesting
 set devAnswersForTest(bool on) => _ownDevAnswers = on;
 
 @visibleForTesting
 set passOnForTest(bool on) => _ownPhonePassesOn = on;
+
+@visibleForTesting
+set mediaOnForTest(bool on) => _ownPhoneTakesMedia = on;
 
 /// a linked device's seal went to its phone, which sends it as its own
 class DeviceHanded extends DeviceSent {
@@ -91,6 +99,26 @@ Future<void> _ownPassOnPut(Database d, Object? on) async {
   await d.insert('signal_meta', {
     'k': kOwnPassOnMeta,
     'v': _ownPhonePassesOn ? '1' : '0',
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
+}
+
+Future<void> _ownMediaOnLoad(Database d) async {
+  final r = await d.query(
+    'signal_meta',
+    columns: ['v'],
+    where: 'k = ?',
+    whereArgs: [kOwnMediaOnMeta],
+    limit: 1,
+  );
+  _ownPhoneTakesMedia = r.isNotEmpty && r.first['v'] == '1';
+}
+
+// the phone's word in its profile op: a phone before it never says it
+Future<void> _ownMediaOnPut(Database d, Object? on) async {
+  _ownPhoneTakesMedia = on == true;
+  await d.insert('signal_meta', {
+    'k': kOwnMediaOnMeta,
+    'v': _ownPhoneTakesMedia ? '1' : '0',
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 }
 
@@ -159,11 +187,32 @@ extension AppStateAnswers on AppState {
     if (onlySettled ||
         !_ownDevAnswers ||
         own == null ||
-        ownAnswerOf(frame) == null ||
+        !_handable(frame) ||
         !await own.answer(kMainIdent, (id: peer, group: false), frame)) {
       throw DeviceCannotReach(peer);
     }
     throw const DeviceHanded();
+  }
+
+  // words the phone sends as an answer, or a picture, sticker or file to
+  // a phone that takes them
+  bool _handable(String frame) =>
+      ownAnswerOf(frame) != null ||
+      (_ownPhoneTakesMedia && ownMediaOf(frame) != null);
+
+  /// on a computer whose phone takes pictures, stickers and files from it
+  /// in the chats it sends for this one
+  bool get phoneTakesMedia =>
+      linkedDevicesOn && linkedRole && _ownPhoneTakesMedia;
+
+  /// on a computer: whether what goes to [peer] goes through the phone
+  /// now (his inbox, or passed on to someone this device does not reach).
+  /// no file goes through the files service from here then: the phone
+  /// gets the whole file, looks at it and sends it its own way
+  Future<bool> handsToPhone(String peer) async {
+    if (!linkedDevicesOn || !linkedRole) return false;
+    if (await answersViaPhone(peer)) return true;
+    return await passesOnHere(peer) && !await deviceReaches(peer);
   }
 
   // signalSeal on a linked device whose own copies reached nobody: the
@@ -178,13 +227,21 @@ extension AppStateAnswers on AppState {
     final own = _ownSync;
     if (onlySettled || own == null || !await passesOnHere(peer)) return;
     final a = ownAnswerOf(frame);
-    if (a == null) return;
+    final media = a == null && _ownPhoneTakesMedia ? ownMediaOf(frame) : null;
+    if (a == null && media == null) return;
+    // a message's own uid: a text's or a picture's, sticker's or file's
+    final row = a == null
+        ? media!.uid
+        : (a.kind == AnswerKind.text ? a.uid : null);
     final d = await live.open();
     // kept before it goes: the outbox must never send it from here too,
     // even once this device reaches them
-    if (a.kind == AnswerKind.text) await _ownHandedNote(d, a.uid);
+    if (row != null) await _ownHandedNote(d, row);
     if (!await own.answer(kMainIdent, (id: peer, group: false), frame)) {
-      if (a.kind == AnswerKind.text) await _ownHandedDrop(d, a.uid);
+      // a slice of a picture already handed keeps the mark
+      if (row != null && (media == null || media.index == 0)) {
+        await _ownHandedDrop(d, row);
+      }
       return;
     }
     throw const DeviceHanded();
@@ -241,7 +298,7 @@ extension AppStateAnswers on AppState {
     )).any((p) => p.id == from.id && p.key == from.key);
     if (!listed) return false;
     final a = ownAnswerOf(frame);
-    if (a == null) return false;
+    if (a == null) return _ownMediaAnswerIn(from, chat, frame);
     final d = await live.open();
     // one taken already goes no more: the same frame sent again, or words
     // sent once, here or from another device, taken back or burnt since
@@ -335,15 +392,21 @@ extension AppStateAnswers on AppState {
       Future<void> done() =>
           d.delete('own_answers_held', where: 'uid = ?', whereArgs: [r['uid']]);
       final chat = ownChatOf(r['chat']);
-      final a = ownAnswerOf(r['frame'] as String);
+      final frame = r['frame'] as String;
+      final a = ownAnswerOf(frame);
+      final m = a == null ? ownMediaOf(frame) : null;
       // a device removed meanwhile hands nothing, held or not
       final still = listed.any((p) => p.id == r['dev'] && p.key == r['dkey']);
-      if (chat == null || a == null || !still) {
+      if (chat == null || (a == null && m == null) || !still) {
         await done();
         continue;
       }
       try {
-        await _ownAnswerGo(chat, a);
+        if (a != null) {
+          await _ownAnswerGo(chat, a);
+        } else {
+          await _ownMediaGo(chat, _answerLabel(r['dev'], r['dkey']), m!);
+        }
         await done();
       } catch (e) {
         // kept for the next pass
@@ -459,6 +522,194 @@ extension AppStateAnswers on AppState {
     chatChanged(id);
     await refreshContacts();
     return true;
+  }
+
+  // the media chunks' sender for a device's slices: no other device's or
+  // contact's slices join them
+  String _answerLabel(Object? dev, Object? key) => 'oa:$dev:$key';
+
+  // a device's picture, sticker or file, or a slice of one: taken by the
+  // rules of an answer, gathered here, and sent once whole and looked at
+  Future<bool> _ownMediaAnswerIn(
+    OwnPeer from,
+    OwnChat chat,
+    String frame,
+  ) async {
+    final m = ownMediaOf(frame);
+    if (m == null) return false;
+    final d = await live.open();
+    final fk = _answerKey('f', chat, frame);
+    if (await _answerSeen(d, fk) != null) return true;
+    // sent whole already, here or from another device
+    if (await live.messageExists(m.uid)) return true;
+    // the first slice of it counts as one answer, and names its device
+    final label = _answerLabel(from.id, from.key);
+    final mk = _answerKey('m', chat, m.uid);
+    final owner = await _answerSeen(d, mk);
+    if (owner != null && owner != label) return false;
+    if (owner == null) {
+      if (!await _ownAnswerCounted(d, from)) {
+        await _ownManyAnswers(d, from);
+        await _ownMediaNo(chat, m.uid, kAnswerTooMany);
+        return false;
+      }
+      await _answerNote(d, mk, label);
+    }
+    if (everydayHeld) {
+      final n =
+          Sqflite.firstIntValue(
+            await d.rawQuery('SELECT COUNT(*) FROM own_answers_held'),
+          ) ??
+          0;
+      if (n >= kOwnAnswersHeldMost) return false;
+      await d.insert('own_answers_held', {
+        'uid': fk,
+        'chat': ownChatName(chat),
+        'frame': frame,
+        'dev': from.id,
+        'dkey': from.key,
+      }, conflictAlgorithm: ConflictAlgorithm.ignore);
+      await _answerNote(d, fk);
+      return true;
+    }
+    if (!await _ownMediaGo(chat, label, m)) return false;
+    await _answerNote(d, fk);
+    return true;
+  }
+
+  Future<bool> _ownMediaGo(OwnChat chat, String label, OwnMedia m) async {
+    final id = chat.id;
+    final inbox = await _answerableHere(chat);
+    if (inbox == null) {
+      await live.dropMediaChunks(m.uid, from: label);
+      await _ownMediaNo(chat, m.uid, kAnswerNotInbox);
+      return false;
+    }
+    if (await live.messageExists(m.uid)) return true;
+    final d = await live.open();
+    // taken back on the computer before it came: it never goes
+    if (await _answerSeen(d, _answerKey('un', chat, m.uid)) != null) {
+      await live.dropMediaChunks(m.uid, from: label);
+      return true;
+    }
+    var text = m.caption;
+    String? sticker, mediaPath, filePath;
+    if (m.kind == MediaKind.sticker) {
+      final w = StickerWire.parse(m.sticker);
+      final lib = await _stickers();
+      // a sticker of a pack this phone has, or none
+      if (w == null || lib?.sticker(w.ref) == null) {
+        await _ownMediaNo(chat, m.uid, kAnswerNotInbox);
+        return false;
+      }
+      text = stickerText(w, m.caption, lib);
+      sticker = w.value;
+    } else {
+      final path = await _ownMediaWhole(label, m);
+      if (path == null) return true;
+      if (path.isEmpty) {
+        await _ownMediaNo(chat, m.uid, kAnswerNotInbox);
+        return false;
+      }
+      if (m.kind == MediaKind.picture) {
+        mediaPath = path;
+      } else {
+        filePath = path;
+      }
+    }
+    final q = m.reply;
+    final quoted = q != null && (await live.chatOf(q))?.$1 == id;
+    // the first answer takes a waiting chat on, as his own does
+    if (inbox) await answerSupport(id);
+    await live.saveMessage(
+      id,
+      'out',
+      text,
+      msgUid: m.uid,
+      replyTo: quoted ? q : null,
+      burnSecs: m.burn,
+      mediaPath: mediaPath,
+      filePath: filePath,
+      fileName: m.kind == MediaKind.file ? m.fileName : null,
+      secure: m.secure,
+      album: m.album,
+      spoiler: m.spoiler,
+      sticker: sticker,
+      sent: 0,
+    );
+    // its clock here starts once the chat is opened on this phone
+    if (m.burn != null) {
+      await d.update(
+        'messages',
+        {'burn_at': kAnswerUnseenBurn},
+        where: "msg_uid = ? AND direction = 'out' AND burn_at IS NULL",
+        whereArgs: [m.uid],
+      );
+    }
+    unawaited(_ownAnswerSend(id, m.uid));
+    chatChanged(id);
+    await refreshContacts();
+    return true;
+  }
+
+  // a device's picture or file whole on disk under a received name: its
+  // path, null while slices are still to come, '' for one refused (not a
+  // jpeg, png or gif, too big, slices that do not join)
+  Future<String?> _ownMediaWhole(String label, OwnMedia m) async {
+    final picture = m.kind == MediaKind.picture;
+    final c = live.container;
+    final out = picture
+        ? await receivedImageFor(c)
+        : await receivedFileFor(m.fileName!, c);
+    try {
+      if (m.total == 1) {
+        await out.writeAsBytes(base64Decode(m.slice!), flush: true);
+      } else {
+        final owner = await live.mediaChunkSender(m.uid);
+        if (owner != null && owner != label) return '';
+        final have = await live.putMediaChunk(
+          m.uid,
+          m.index,
+          m.slice!,
+          m.total,
+          m.burn,
+          from: label,
+        );
+        if (have < m.total) return null;
+        await saveSlices(out, m.total, (i) => live.mediaChunkSlice(m.uid, i));
+        await live.dropMediaChunks(m.uid, from: label);
+      }
+    } catch (e) {
+      dlog('answers: a file not joined (${e.runtimeType})');
+      await live.dropMediaChunks(m.uid, from: label);
+      await shredFile(out.path);
+      return '';
+    }
+    final size = await out.length();
+    final most = picture ? kAnswerPictureBytes : kAnswerFileBytes;
+    var fits = size > 0 && size <= most;
+    // a picture is a jpeg, a png or a gif by its first bytes, nothing else
+    if (fits && picture) {
+      fits = kindMayDecode(pictureKind(await pictureHeadOf(out.path)));
+    }
+    if (!fits) {
+      await shredFile(out.path);
+      return '';
+    }
+    return out.path;
+  }
+
+  // the device hears its picture, sticker or file did not go, once
+  Future<void> _ownMediaNo(OwnChat chat, String uid, String why) async {
+    try {
+      final d = await live.open();
+      final k = _answerKey('mx', chat, uid);
+      if (await _answerSeen(d, k) != null) return;
+      await _answerNote(d, k);
+      await _ownSync?.op(kMainIdent, 'answer', chat, {'u': uid, 'x': why});
+    } catch (e) {
+      dlog('answers: refusal not told (${e.runtimeType})');
+    }
   }
 
   // the answer's row goes now, as the outbox sends one: sealed on his key,

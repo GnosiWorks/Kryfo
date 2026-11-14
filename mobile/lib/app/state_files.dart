@@ -25,6 +25,8 @@ extension AppStateFiles on AppState {
   Future<bool> dropsFor(String peer) async {
     if (isDevId(peer)) return false;
     try {
+      // a computer's file the phone sends: it goes whole to the phone
+      if (await handsToPhone(peer)) return false;
       return await peerTakesDrops(await session.chatDb(peer), peer);
     } catch (e) {
       dlog('files: word not read (${e.runtimeType})');
