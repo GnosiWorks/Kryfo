@@ -2843,8 +2843,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   }
 
   // a poll goes out like a message: timed when the chat is, into a room as
-  // into a group
+  // into a group. nobody to read it, or a room still letting us in: no
+  // sheet, from any way in
   Future<void> _newPoll() async {
+    if (_nobodyToRead()) return;
     final d = await showNewPollSheet(context);
     if (d == null || !mounted) return;
     final uid = newMsgUid();

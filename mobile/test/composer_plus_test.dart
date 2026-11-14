@@ -106,6 +106,12 @@ class _GroupDb implements HaloDb {
       throw UnimplementedError('${i.memberName}');
 }
 
+// a group nobody else is in yet
+class _LoneGroupDb extends _GroupDb {
+  @override
+  Future<List<String>> getGroupMembers(String groupId) async => [];
+}
+
 TextEditingController _ctrl(WidgetTester t) =>
     t.widget<TextField>(find.byType(TextField)).controller!;
 
@@ -155,9 +161,9 @@ Future<void> _chat(WidgetTester t, {bool still = false}) async {
   }
 }
 
-Future<void> _group_(WidgetTester t) async {
+Future<void> _group_(WidgetTester t, {bool lone = false}) async {
   phone(t);
-  final db = _GroupDb();
+  final db = lone ? _LoneGroupDb() : _GroupDb();
   useDatabasesForTest(db, Session(db));
   final m = t.binding.defaultBinaryMessenger;
   m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
@@ -522,6 +528,18 @@ void main() {
     await t.pump(const Duration(milliseconds: 600));
     expect(find.text(l10n.introduceIntroduceTo(_peer)), findsOneWidget);
     await devClose(t);
+  });
+
+  testWidgets('a group with nobody else in it: the poll tile says so and '
+      'opens no poll', (t) async {
+    await _group_(t, lone: true);
+    await _open(t);
+    await t.tap(_tile(PlusKind.poll));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.pollNewTitle), findsNothing);
+    expect(find.text(l10n.groupChatNobodyToReadIt), findsWidgets);
+    await _closeGroup(t);
   });
 
   testWidgets('a group: the sheet holds photos, file and poll', (t) async {
