@@ -10735,6 +10735,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get linkedDoOnPhone => 'Faça isso no seu celular.';
 
   @override
+  String get linkedAskSent => 'Enviado para o seu celular. A pessoa aparece aqui assim que ele adicionar.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name agora está nos seus contatos.';
+  }
+
+  @override
   String get tipsTitle => 'Apoiar o Kryfo';
 
   @override

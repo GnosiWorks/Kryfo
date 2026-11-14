@@ -332,6 +332,8 @@ class _JoinLinkApp implements JoinLinkHooks {
       onion: stream.onion,
     );
     _linkedRole = true;
+    // this phone has not said yet whether it adds people for its devices
+    phoneAdds.value = false;
     // no onion of its own from here: the one this process published goes
     unawaited(torAsLinked(at: 'link'));
     // the state as the rows now hold it, loaded as every start loads it

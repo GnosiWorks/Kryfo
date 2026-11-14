@@ -10671,6 +10671,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get linkedDoOnPhone => 'Hãy làm việc này trên điện thoại của bạn.';
 
   @override
+  String get linkedAskSent => 'Đã gửi tới điện thoại của bạn. Họ sẽ hiện ở đây khi điện thoại thêm xong.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name đã có trong danh sách liên hệ của bạn.';
+  }
+
+  @override
   String get tipsTitle => 'Ủng hộ Kryfo';
 
   @override

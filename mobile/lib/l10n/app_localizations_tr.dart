@@ -10727,6 +10727,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkedDoOnPhone => 'Bunu telefonundan yap.';
 
   @override
+  String get linkedAskSent => 'Telefonuna gönderildi. Telefonun ekleyince burada görünür.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name artık kişilerinde.';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo’yu destekle';
 
   @override

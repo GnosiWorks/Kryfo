@@ -10719,6 +10719,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get linkedDoOnPhone => 'این کار را روی گوشی‌تان انجام دهید.';
 
   @override
+  String get linkedAskSent => 'به گوشی‌تان فرستاده شد. وقتی گوشی اضافه‌شان کند، اینجا نشان داده می‌شوند.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '⁨$name⁩ اکنون در مخاطبان شماست.';
+  }
+
+  @override
   String get tipsTitle => 'حمایت از Kryfo';
 
   @override

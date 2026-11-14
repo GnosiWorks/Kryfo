@@ -10736,6 +10736,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedDoOnPhone => 'Mach das auf deinem Handy.';
 
   @override
+  String get linkedAskSent => 'An dein Handy gesendet. Sie erscheinen hier, sobald es sie hinzugefügt hat.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name ist jetzt in deinen Kontakten.';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo unterstützen';
 
   @override

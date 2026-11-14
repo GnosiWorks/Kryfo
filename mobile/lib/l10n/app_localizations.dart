@@ -18628,6 +18628,18 @@ abstract class AppLocalizations {
   /// **'Do this on your phone.'**
   String get linkedDoOnPhone;
 
+  /// app/devices_ask_app.dart: on a linked computer, a toast after the person pasted a link or typed an @name to add someone. the computer handed it to its phone, which adds them; the contact shows on the computer once the phone has
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. They show up here once it adds them.'**
+  String get linkedAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast once its phone added the person it was asked to add. name is their three words
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your contacts now.'**
+  String linkedAskAdded(String name);
+
   /// screens/tip_screen.dart: the play build support tab title and the section on me
   ///
   /// In en, this message translates to:

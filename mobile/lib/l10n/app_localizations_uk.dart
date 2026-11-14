@@ -10857,6 +10857,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get linkedDoOnPhone => 'Зробіть це на телефоні.';
 
   @override
+  String get linkedAskSent => 'Надіслано на телефон. Людина з’явиться тут, щойно телефон її додасть.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name тепер у контактах.';
+  }
+
+  @override
   String get tipsTitle => 'Підтримати Kryfo';
 
   @override

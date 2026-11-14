@@ -10961,6 +10961,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get linkedDoOnPhone => 'افعل هذا من هاتفك.';
 
   @override
+  String get linkedAskSent => 'أُرسل إلى هاتفك. سيظهرون هنا بعد أن يضيفهم.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '⁨$name⁩ الآن ضمن جهات اتصالك.';
+  }
+
+  @override
   String get tipsTitle => 'ادعم Kryfo';
 
   @override

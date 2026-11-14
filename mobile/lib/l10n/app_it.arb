@@ -3056,6 +3056,8 @@
   "linkedGroupOnPhone": "Crea i gruppi dal tuo telefono. Compaiono anche qui.",
   "linkedLinkOnPhone": "Apri questo link sul tuo telefono.",
   "linkedDoOnPhone": "Fallo dal tuo telefono.",
+  "linkedAskSent": "Inviato al tuo telefono. Compare qui appena il telefono lo aggiunge.",
+  "linkedAskAdded": "{name} è ora nei tuoi contatti.",
   "tipsTitle": "Sostieni Kryfo",
   "tipsHeadline": "Mantieni Kryfo *gratis per tutti*",
   "tipsLine": "Niente pubblicità, niente investitori, niente account. Una mancia aiuta a pagare i server e il lavoro su Kryfo.",

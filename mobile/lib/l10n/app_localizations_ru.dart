@@ -10860,6 +10860,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get linkedDoOnPhone => 'Сделайте это на телефоне.';
 
   @override
+  String get linkedAskSent => 'Отправлено на телефон. Человек появится здесь, как только телефон его добавит.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name теперь в контактах.';
+  }
+
+  @override
   String get tipsTitle => 'Поддержать Kryfo';
 
   @override
