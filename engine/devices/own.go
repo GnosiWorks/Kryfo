@@ -174,6 +174,52 @@ func (o *Own) admit(identity Key, id uint8, remote Key) (Entry, error) {
 	return e, nil
 }
 
+// AskPhone says whether this device may ask its phone to do something
+// for identity (add someone), and gives the phone's entry: only a linked
+// device asks, and only while its list names it and the phone on the
+// identity's key.
+func (o *Own) AskPhone(identity Key) (Entry, error) {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	l := o.lists[identity]
+	if l == nil {
+		return Entry{}, ErrNotListed
+	}
+	me := o.me[identity]
+	if me.ID == PhoneID || me.Key == identity {
+		return Entry{}, ErrSelf
+	}
+	if e, ok := l.Find(me.ID); !ok || e.Key != me.Key {
+		return Entry{}, ErrNotListed
+	}
+	phone, ok := l.Find(PhoneID)
+	if !ok || phone.Key != identity {
+		return Entry{}, ErrNotListed
+	}
+	return phone, nil
+}
+
+// Asked says whether an ask from own device id of identity, on a session
+// with remote, is one this phone answers: only the phone answers, and only
+// a linked device its list names on that key. a removed device, one on
+// another key and the phone itself are refused.
+func (o *Own) Asked(identity Key, id uint8, remote Key) error {
+	o.mu.Lock()
+	me, held := o.me[identity]
+	o.mu.Unlock()
+	if !held {
+		return ErrUnknown
+	}
+	if me.ID != PhoneID || me.Key != identity {
+		return ErrSource
+	}
+	if id == PhoneID || remote == identity {
+		return ErrSelf
+	}
+	_, err := o.admit(identity, id, remote)
+	return err
+}
+
 // Stale are the own device ids in held whose sessions the list held no
 // longer names on that key. with no list for the identity, all of them.
 func (o *Own) Stale(identity Key, held []Held) []uint8 {
