@@ -2859,6 +2859,8 @@
   "photoOnlyHereLine": "Hanya kamu yang melihatnya. Tetap di ponsel ini.",
   "photoOnlyHereLineDesk": "Hanya kamu yang melihatnya. Tetap di komputer ini.",
   "photoOf": "Foto {name}",
+  "groupPhotoTitle": "Foto grup",
+  "groupPhotoLine": "Semua anggota grup melihatnya, terenkripsi ujung ke ujung.",
   "historyChatStaysShots": "Obrolan ini tetap di ponselmu karena tangkapan layar diblokir di sini.",
   "chatDeviceOlderKryfo": "{name} memakai Kryfo versi lama. Balas dari ponselmu sampai mereka memperbarui.",
   "chatDeviceNotYet": "{name} belum bisa menerima pesan dari komputer ini. Balas dari ponselmu.",

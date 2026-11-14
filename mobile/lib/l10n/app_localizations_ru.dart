@@ -10132,6 +10132,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Фото группы';
+
+  @override
+  String get groupPhotoLine => 'Его видят все в группе, со сквозным шифрованием.';
+
+  @override
   String get historyChatStaysShots => 'Этот чат остаётся на твоём телефоне, потому что в нём запрещены скриншоты.';
 
   @override

@@ -14,6 +14,7 @@ import '../main.dart'
         sessionQuiet,
         GroupFull,
         AppStateGroupShots,
+        AppStateGroupPhotos,
         AppStateScreen,
         AppStateMessages,
         AppStatePrefs,
@@ -23,6 +24,13 @@ import '../main.dart'
 import '../atmosphere.dart' show Atmo;
 import '../theme.dart';
 import '../widgets/halo_hero.dart';
+import '../desktop/desktop_mode.dart' show onDesktop;
+import '../widgets/group_face.dart';
+import '../widgets/face_view.dart' show faceOpens, openFace;
+import '../widgets/photo_sheet.dart';
+import '../group_photo.dart' show groupPhotoKey;
+import '../photo_pick.dart' show PhotoPicked, pickProfilePhoto;
+import '../profile_photo.dart' show photoAddOffered, photoBook;
 import '../widgets/kryfo_avatar.dart';
 import '../rooms.dart';
 import 'room_link_sheet.dart';
@@ -672,11 +680,24 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                 child: Column(
                   children: [
                     // the same tile flies here from the chat's header
-                    HaloHero(
-                      tag: 'group-${widget.groupId}',
-                      flightShuttleBuilder: (_, _, _, _, _) =>
-                          FittedBox(child: _tile(_name)),
-                      child: _tile(_name),
+                    ListenableBuilder(
+                      listenable: photoBook,
+                      builder: (context, child) => _photoTaps
+                          ? PressScale(
+                              label: _photoAdds
+                                  ? l10n.groupPhotoTitle
+                                  : l10n.photoView,
+                              scale: 0.96,
+                              onTap: _photoTapped,
+                              child: child!,
+                            )
+                          : child!,
+                      child: HaloHero(
+                        tag: 'group-${widget.groupId}',
+                        flightShuttleBuilder: (_, _, _, _, _) =>
+                            FittedBox(child: _face(_name)),
+                        child: _face(_name),
+                      ),
                     ),
                     const SizedBox(height: 14),
                     PressScale(
@@ -1051,6 +1072,81 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
           : KeyedSubtree(key: ValueKey(key), child: child),
     ),
   );
+
+  // the group's photo where its admin set one, in the tile's place
+  Widget _face(String name, {double size = 72}) => GroupFace(
+    groupId: widget.groupId,
+    size: size,
+    radius: 20 * size / 72,
+    on: !_isRoom && !_roomAtOpen && !_ended,
+    child: size == 72 ? _tile(name) : FittedBox(child: _tile(name)),
+  );
+
+  String get _photoKey => groupPhotoKey(widget.groupId);
+
+  // the admin may set or change it: a group that runs, on the phone
+  bool get _photoAdds =>
+      _changes &&
+      !_isRoom &&
+      !_roomAtOpen &&
+      photoAddOffered(desktop: onDesktop);
+
+  bool get _photoTaps =>
+      _photoAdds || (!_isRoom && !_ended && faceOpens(_photoKey));
+
+  // a look at the photo, and for its admin a new one or none
+  Future<void> _photoTapped() async {
+    final has = photoBook.has(_photoKey);
+    final admin = _changes && !_isRoom && !_roomAtOpen;
+    if (!admin) {
+      if (has) {
+        await openFace(
+          context,
+          _photoKey,
+          label: l10n.photoOf(_name),
+          tag: 'group-${widget.groupId}',
+          radius: 20,
+        );
+      }
+      return;
+    }
+    final c = await showPhotoSheet(
+      context,
+      title: l10n.groupPhotoTitle,
+      line: l10n.groupPhotoLine,
+      seed: widget.groupId,
+      face: _face(_name, size: 52),
+      add: photoAddOffered(desktop: onDesktop),
+      has: has,
+    );
+    if (!mounted || c == null) return;
+    switch (c) {
+      case PhotoChoice.view:
+        await openFace(context, _photoKey, label: l10n.photoOf(_name));
+      case PhotoChoice.remove:
+        HapticFeedback.mediumImpact();
+        await appState.setGroupPhoto(widget.groupId, null);
+      case PhotoChoice.camera || PhotoChoice.gallery:
+        final at = session;
+        final r = await pickProfilePhoto(
+          context,
+          camera: c == PhotoChoice.camera,
+          got: (photo) async {
+            // a lock or another pin meanwhile: it goes nowhere
+            if (!session.holdsSame(at)) return;
+            final kept = await appState.setGroupPhoto(widget.groupId, photo);
+            if (!kept && mounted) {
+              showHaloToast(context, l10n.photoCouldNotUse);
+            }
+          },
+        );
+        if (r == PhotoPicked.unclean && mounted) {
+          showHaloToast(context, l10n.photoCouldNotUse);
+        }
+      case PhotoChoice.faces:
+        break;
+    }
+  }
 
   // the group's face: its first letter on an amber tile, square where a
   // person's is round. a room's is violet, as on the chat list

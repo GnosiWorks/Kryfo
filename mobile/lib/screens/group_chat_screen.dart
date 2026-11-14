@@ -149,6 +149,7 @@ import '../group_send_watch.dart';
 import '../media_send.dart' show cancelMediaSend, mediaInflight;
 import '../clean_media.dart';
 import '../image_strip.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import '../widgets/burn_fade.dart';
 import '../seen_timers.dart';
@@ -6162,31 +6163,38 @@ class _Header extends StatelessWidget {
                     // flies from: known from that list before the load
                     HaloHero(
                       tag: 'group-$groupId',
-                      child: Container(
-                        width: onDesktop ? 40 : 36,
-                        height: onDesktop ? 40 : 36,
-                        decoration: BoxDecoration(
-                          color: room
-                              ? HaloColors.violet.withValues(alpha: 0.14)
-                              : HaloColors.amberSoft,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: (room ? HaloColors.violet : HaloColors.amber)
-                                .withValues(alpha: 0.35),
-                            width: 0.6,
-                          ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          name.isEmpty
-                              ? '·'
-                              : name.characters.first.toUpperCase(),
-                          style: HaloType.serif(
-                            size: onDesktop ? 20 : 18,
-                            italic: true,
+                      child: GroupFace(
+                        groupId: groupId,
+                        size: onDesktop ? 40 : 36,
+                        radius: 10,
+                        on: !room && !ended,
+                        child: Container(
+                          width: onDesktop ? 40 : 36,
+                          height: onDesktop ? 40 : 36,
+                          decoration: BoxDecoration(
                             color: room
-                                ? HaloColors.violetText
-                                : HaloColors.amberText,
+                                ? HaloColors.violet.withValues(alpha: 0.14)
+                                : HaloColors.amberSoft,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color:
+                                  (room ? HaloColors.violet : HaloColors.amber)
+                                      .withValues(alpha: 0.35),
+                              width: 0.6,
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            name.isEmpty
+                                ? '·'
+                                : name.characters.first.toUpperCase(),
+                            style: HaloType.serif(
+                              size: onDesktop ? 20 : 18,
+                              italic: true,
+                              color: room
+                                  ? HaloColors.violetText
+                                  : HaloColors.amberText,
+                            ),
                           ),
                         ),
                       ),

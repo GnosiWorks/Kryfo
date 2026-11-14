@@ -9957,6 +9957,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Ảnh nhóm';
+
+  @override
+  String get groupPhotoLine => 'Mọi người trong nhóm đều thấy, được mã hóa đầu cuối.';
+
+  @override
   String get historyChatStaysShots => 'Cuộc trò chuyện này ở lại trên điện thoại của bạn vì đã chặn chụp màn hình trong đó.';
 
   @override

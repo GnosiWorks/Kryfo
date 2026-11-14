@@ -10013,6 +10013,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Grup fotoğrafı';
+
+  @override
+  String get groupPhotoLine => 'Gruptaki herkes görür, uçtan uca şifreli.';
+
+  @override
   String get historyChatStaysShots => 'Bu sohbet telefonunda kalır, çünkü içinde ekran görüntüsü engelli.';
 
   @override

@@ -2859,6 +2859,8 @@
   "photoOnlyHereLine": "La vedi solo tu. Resta su questo telefono.",
   "photoOnlyHereLineDesk": "La vedi solo tu. Resta su questo computer.",
   "photoOf": "Foto di {name}",
+  "groupPhotoTitle": "Foto del gruppo",
+  "groupPhotoLine": "La vedono tutti nel gruppo, cifrata end-to-end.",
   "historyChatStaysShots": "Questa chat resta sul tuo telefono perché qui gli screenshot sono bloccati.",
   "chatDeviceOlderKryfo": "{name} usa una versione precedente di Kryfo. Rispondi dal tuo telefono finché non aggiorna.",
   "chatDeviceNotYet": "{name} non può ancora ricevere messaggi da questo computer. Rispondi dal tuo telefono.",

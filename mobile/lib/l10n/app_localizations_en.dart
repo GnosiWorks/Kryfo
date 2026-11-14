@@ -10006,6 +10006,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Group photo';
+
+  @override
+  String get groupPhotoLine => 'Everyone in the group sees it, end to end encrypted.';
+
+  @override
   String get historyChatStaysShots => 'This chat stays on your phone because screenshots are blocked in it.';
 
   @override

@@ -32,6 +32,7 @@ import '../widgets/halo_bar.dart';
 import '../widgets/halo_hero.dart';
 import '../widgets/halo_sheet.dart';
 import '../widgets/sheet_handle.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import '../widgets/media_bubbles.dart' show mediaTileLabel;
 import '../widgets/notice_banner.dart';
@@ -1648,22 +1649,27 @@ Widget _face(
   double s,
 ) {
   if (groupId != null) {
-    return Container(
-      width: s,
-      height: s,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: HaloColors.amberSoft,
-        borderRadius: BorderRadius.circular(s * 0.3),
-        border: Border.all(color: HaloColors.amber.withValues(alpha: 0.35)),
-      ),
-      child: Text(
-        name.isEmpty ? '·' : name.characters.first.toUpperCase(),
-        style: HaloType.serif(
-          size: s * 0.45,
-          italic: true,
-          color: HaloColors.amberText,
-          height: 1,
+    return GroupFace(
+      groupId: groupId,
+      size: s,
+      radius: s * 0.3,
+      child: Container(
+        width: s,
+        height: s,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: HaloColors.amberSoft,
+          borderRadius: BorderRadius.circular(s * 0.3),
+          border: Border.all(color: HaloColors.amber.withValues(alpha: 0.35)),
+        ),
+        child: Text(
+          name.isEmpty ? '·' : name.characters.first.toUpperCase(),
+          style: HaloType.serif(
+            size: s * 0.45,
+            italic: true,
+            color: HaloColors.amberText,
+            height: 1,
+          ),
         ),
       ),
     );

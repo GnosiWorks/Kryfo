@@ -9957,6 +9957,12 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Foto grup';
+
+  @override
+  String get groupPhotoLine => 'Semua anggota grup melihatnya, terenkripsi ujung ke ujung.';
+
+  @override
   String get historyChatStaysShots => 'Obrolan ini tetap di ponselmu karena tangkapan layar diblokir di sini.';
 
   @override

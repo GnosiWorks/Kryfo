@@ -2859,6 +2859,8 @@
   "photoOnlyHereLine": "Chỉ bạn thấy. Ảnh ở lại trên điện thoại này.",
   "photoOnlyHereLineDesk": "Chỉ bạn thấy. Ảnh ở lại trên máy tính này.",
   "photoOf": "Ảnh của {name}",
+  "groupPhotoTitle": "Ảnh nhóm",
+  "groupPhotoLine": "Mọi người trong nhóm đều thấy, được mã hóa đầu cuối.",
   "historyChatStaysShots": "Cuộc trò chuyện này ở lại trên điện thoại của bạn vì đã chặn chụp màn hình trong đó.",
   "chatDeviceOlderKryfo": "{name} dùng phiên bản Kryfo cũ hơn. Hãy trả lời từ điện thoại của bạn cho đến khi họ cập nhật.",
   "chatDeviceNotYet": "{name} chưa thể nhận tin nhắn từ máy tính này. Hãy trả lời từ điện thoại của bạn.",

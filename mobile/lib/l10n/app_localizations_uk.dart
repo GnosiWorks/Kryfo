@@ -10129,6 +10129,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Фото групи';
+
+  @override
+  String get groupPhotoLine => 'Його бачать усі в групі, з наскрізним шифруванням.';
+
+  @override
   String get historyChatStaysShots => 'Цей чат лишається на твоєму телефоні, бо в ньому заблоковано знімки екрана.';
 
   @override

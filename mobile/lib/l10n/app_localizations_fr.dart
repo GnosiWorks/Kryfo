@@ -10011,6 +10011,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Photo du groupe';
+
+  @override
+  String get groupPhotoLine => 'Tout le groupe la voit, chiffrée de bout en bout.';
+
+  @override
   String get historyChatStaysShots => 'Cette discussion reste sur votre téléphone, car les captures d’écran y sont bloquées.';
 
   @override

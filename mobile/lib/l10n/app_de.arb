@@ -2859,6 +2859,8 @@
   "photoOnlyHereLine": "Nur du siehst es. Es bleibt auf diesem Handy.",
   "photoOnlyHereLineDesk": "Nur du siehst es. Es bleibt auf diesem Computer.",
   "photoOf": "Foto von {name}",
+  "groupPhotoTitle": "Gruppenfoto",
+  "groupPhotoLine": "Alle in der Gruppe sehen es, Ende-zu-Ende-verschlüsselt.",
   "historyChatStaysShots": "Dieser Chat bleibt auf deinem Handy, weil Screenshots darin blockiert sind.",
   "chatDeviceOlderKryfo": "{name} nutzt ein älteres Kryfo. Antworte bis zum Update von deinem Handy aus.",
   "chatDeviceNotYet": "{name} kann noch keine Nachrichten von diesem Computer empfangen. Antworte von deinem Handy aus.",

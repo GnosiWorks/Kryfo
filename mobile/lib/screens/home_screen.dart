@@ -44,6 +44,7 @@ import 'backup_screen.dart';
 import '../rooms.dart' show looksLikeRoomKey, roomTag;
 import '../widgets/room_countdown.dart';
 import '../widgets/room_join.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import 'notes_screen.dart';
 import 'bridges_screen.dart';
@@ -2825,43 +2826,49 @@ class _GroupRow extends StatelessWidget {
                   // an ended group's tile goes quiet, as a closed room's link
                   HaloHero(
                     tag: 'group-${g.groupId}',
-                    child: AnimatedContainer(
-                      duration: motionStill(context)
-                          ? Duration.zero
-                          : const Duration(milliseconds: 260),
-                      curve: Curves.easeOutCubic,
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: g.ended
-                            ? HaloColors.surface2
-                            : g.isRoom
-                            ? HaloColors.violet.withValues(alpha: 0.14)
-                            : HaloColors.amberSoft,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
+                    child: GroupFace(
+                      groupId: g.groupId,
+                      size: 36,
+                      radius: 10,
+                      on: !g.ended && !g.isRoom,
+                      child: AnimatedContainer(
+                        duration: motionStill(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 260),
+                        curve: Curves.easeOutCubic,
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
                           color: g.ended
-                              ? HaloColors.line2
-                              : (g.isRoom
-                                        ? HaloColors.violet
-                                        : HaloColors.amber)
-                                    .withValues(alpha: 0.35),
-                          width: 0.6,
-                        ),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        g.name.isEmpty
-                            ? '·'
-                            : g.name.characters.first.toUpperCase(),
-                        style: HaloType.serif(
-                          size: 18,
-                          italic: true,
-                          color: g.ended
-                              ? HaloColors.text2
+                              ? HaloColors.surface2
                               : g.isRoom
-                              ? HaloColors.violetText
-                              : HaloColors.amberText,
+                              ? HaloColors.violet.withValues(alpha: 0.14)
+                              : HaloColors.amberSoft,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: g.ended
+                                ? HaloColors.line2
+                                : (g.isRoom
+                                          ? HaloColors.violet
+                                          : HaloColors.amber)
+                                      .withValues(alpha: 0.35),
+                            width: 0.6,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          g.name.isEmpty
+                              ? '·'
+                              : g.name.characters.first.toUpperCase(),
+                          style: HaloType.serif(
+                            size: 18,
+                            italic: true,
+                            color: g.ended
+                                ? HaloColors.text2
+                                : g.isRoom
+                                ? HaloColors.violetText
+                                : HaloColors.amberText,
+                          ),
                         ),
                       ),
                     ),

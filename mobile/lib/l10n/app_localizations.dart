@@ -17446,6 +17446,18 @@ abstract class AppLocalizations {
   /// **'Photo of {name}'**
   String photoOf(Object name);
 
+  /// screens/group_info_screen.dart: title of the sheet for the group's photo, which only its admin sets
+  ///
+  /// In en, this message translates to:
+  /// **'Group photo'**
+  String get groupPhotoTitle;
+
+  /// screens/group_info_screen.dart: who sees the group's photo
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it, end to end encrypted.'**
+  String get groupPhotoLine;
+
   /// devices/history_import.dart: on a newly linked device, for a chat that stayed on the phone because screenshot blocking is on in it
   ///
   /// In en, this message translates to:

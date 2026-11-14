@@ -10158,6 +10158,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Zdjęcie grupy';
+
+  @override
+  String get groupPhotoLine => 'Widzą je wszyscy w grupie, szyfrowane end-to-end.';
+
+  @override
   String get historyChatStaysShots => 'Ten czat zostaje na twoim telefonie, bo zrzuty ekranu są w nim zablokowane.';
 
   @override

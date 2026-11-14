@@ -1676,6 +1676,7 @@ void main() {
     final src = [
       'lib/app/database.dart',
       'lib/app/database_photos.dart',
+      'lib/app/database_group_photos.dart',
       'lib/router.dart',
       'lib/heal.dart',
       'lib/restore_undo.dart',

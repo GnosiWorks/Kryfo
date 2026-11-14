@@ -9957,6 +9957,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => '群组照片';
+
+  @override
+  String get groupPhotoLine => '群组里的每个人都能看到，端到端加密。';
+
+  @override
   String get historyChatStaysShots => '此聊天禁止截屏，所以只留在你的手机上。';
 
   @override
@@ -21415,6 +21421,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String photoOf(Object name) {
     return '$name的照片';
   }
+
+  @override
+  String get groupPhotoTitle => '群組照片';
+
+  @override
+  String get groupPhotoLine => '群組裡的每個人都看得到，端對端加密。';
 
   @override
   String get historyChatStaysShots => '此聊天禁止截圖，所以只留在你的手機上。';

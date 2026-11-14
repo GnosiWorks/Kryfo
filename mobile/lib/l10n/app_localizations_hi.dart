@@ -10006,6 +10006,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'ग्रुप फ़ोटो';
+
+  @override
+  String get groupPhotoLine => 'इसे ग्रुप में सभी देखते हैं, एंड-टू-एंड एन्क्रिप्टेड।';
+
+  @override
   String get historyChatStaysShots => 'यह चैट आपके फ़ोन पर ही रहती है, क्योंकि इसमें स्क्रीनशॉट रोके गए हैं।';
 
   @override

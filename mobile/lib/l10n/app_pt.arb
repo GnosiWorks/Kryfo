@@ -2859,6 +2859,8 @@
   "photoOnlyHereLine": "Só você vê. Fica neste celular.",
   "photoOnlyHereLineDesk": "Só você vê. Fica neste computador.",
   "photoOf": "Foto de {name}",
+  "groupPhotoTitle": "Foto do grupo",
+  "groupPhotoLine": "Todos no grupo veem, com criptografia de ponta a ponta.",
   "historyChatStaysShots": "Esta conversa fica no seu celular porque as capturas de tela estão bloqueadas nela.",
   "chatDeviceOlderKryfo": "{name} usa uma versão mais antiga do Kryfo. Responda pelo seu celular até a atualização.",
   "chatDeviceNotYet": "{name} ainda não pode receber mensagens deste computador. Responda pelo seu celular.",

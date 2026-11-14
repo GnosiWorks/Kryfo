@@ -10228,6 +10228,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'صورة المجموعة';
+
+  @override
+  String get groupPhotoLine => 'يراها كل من في المجموعة، مشفّرة من طرف إلى طرف.';
+
+  @override
   String get historyChatStaysShots => 'تبقى هذه المحادثة على هاتفك لأن لقطات الشاشة محظورة فيها.';
 
   @override

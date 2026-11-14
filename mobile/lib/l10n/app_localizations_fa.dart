@@ -10005,6 +10005,12 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'عکس گروه';
+
+  @override
+  String get groupPhotoLine => 'همه اعضای گروه آن را می‌بینند، با رمزگذاری سرتاسری.';
+
+  @override
   String get historyChatStaysShots => 'این گفت‌وگو روی گوشی شما می‌ماند، چون اسکرین‌شات در آن مسدود است.';
 
   @override

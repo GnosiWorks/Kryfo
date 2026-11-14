@@ -10011,6 +10011,12 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Foto do grupo';
+
+  @override
+  String get groupPhotoLine => 'Todos no grupo veem, com criptografia de ponta a ponta.';
+
+  @override
   String get historyChatStaysShots => 'Esta conversa fica no seu celular porque as capturas de tela estão bloqueadas nela.';
 
   @override
