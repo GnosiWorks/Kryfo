@@ -375,6 +375,7 @@ func TestLoadTor(t *testing.T) {
 	mark := func() string { return "LT:" + strconv.FormatInt(seqN.Add(1), 10) }
 	var want []string
 	var jobs []func() nostr.Event
+	kindOf := map[string]string{}
 	rng := rand.New(rand.NewSource(1))
 	back := func() time.Time { return now.Add(-time.Duration(rng.Int63n(int64(36 * time.Hour)))) }
 	for i, a := range addrs {
@@ -391,6 +392,7 @@ func TestLoadTor(t *testing.T) {
 		}
 		for j := 0; j < k; j++ {
 			m := mark()
+			kindOf[m] = a.kind
 			want = append(want, m)
 			jobs = append(jobs, func() nostr.Event { return a.make(t, m, back()) })
 		}
@@ -446,7 +448,19 @@ func TestLoadTor(t *testing.T) {
 				return
 			}
 			if time.Now().After(end) {
-				fail("%s: %d of %d not in after %s", phase, left, len(marks), within)
+				by := map[string]int{}
+				in.mu.Lock()
+				for _, m := range marks {
+					if _, ok := in.seen[m]; !ok {
+						by[kindOf[m]]++
+					}
+				}
+				in.mu.Unlock()
+				fail("%s: %d of %d not in after %s %v", phase, left, len(marks), within, by)
+				for time.Now().Before(end.Add(within)) && in.missing(marks) > 0 {
+					time.Sleep(time.Second)
+				}
+				note("%s: %d still not in after twice the bound", phase, in.missing(marks))
 				return
 			}
 			time.Sleep(200 * time.Millisecond)
@@ -482,6 +496,7 @@ func TestLoadTor(t *testing.T) {
 		for i, a := range addrs {
 			if i%every == 0 {
 				m := mark()
+				kindOf[m] = a.kind
 				js = append(js, func() nostr.Event { return a.make(t, m, time.Now()) })
 				marks = append(marks, m)
 			}
@@ -512,6 +527,7 @@ func TestLoadTor(t *testing.T) {
 	time.Sleep(jamFor)
 	note("2 jam: streams open at the jam's end, by where: %v", tr.byKind())
 	tr.jam.Store(false)
+	tally("2a while jammed")
 	t2b := time.Now()
 	marks, evs := someOf(1)
 	ltSeed(t, evs, r1.direct(), r2.direct())
@@ -519,7 +535,7 @@ func TestLoadTor(t *testing.T) {
 	note("2 jam: %s from the jam's start", time.Since(t2).Round(time.Second))
 	time.Sleep(30 * time.Second)
 	note("2 jam: streams through tor after the settle, by where: %v", tr.byKind())
-	tally("2 jam")
+	tally("2b after the jam")
 	cancel()
 
 	if p := os.Getenv("LT_OUT"); p != "" {

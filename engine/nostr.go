@@ -2347,6 +2347,15 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					continue
 				default:
 				}
+				// the onion came to carry while this clearnet name dialled:
+				// it stands by again, nothing asked
+				if standOn != nil {
+					if st, _, _ := standOn.get(); st == wayUp {
+						r.close()
+						connDone()
+						continue
+					}
+				}
 				// wall clock, like lastAlive: a connection that lived through a
 				// night asleep lived
 				connected := time.Now().Round(0)
