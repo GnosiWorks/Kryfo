@@ -19,7 +19,9 @@ open class HaloApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         DebugLog.on = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        // the reopen screen's process runs nothing of the app
+        // the reopen screen's process runs nothing of the app, and the
+        // parse process must not: no flutter, no engine, no keys there
+        if (ParseService.inOwnProcess()) return
         if (ReopenActivity.inOwnProcess()) return
         val engine = FlutterEngine(this)
         engine.dartExecutor.executeDartEntrypoint(

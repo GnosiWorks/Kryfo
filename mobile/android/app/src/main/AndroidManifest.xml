@@ -346,6 +346,15 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- reads files nobody vouches for (a pdf's pages today), away from
+             the app: an isolated process has a uid of its own, so no data
+             folder, no keystore keys, no network. only the app binds it,
+             and unbinding ends the process (ParseService.kt, ParseLink.kt) -->
+        <service
+            android:name=".ParseService"
+            android:process=":parse"
+            android:isolatedProcess="true"
+            android:exported="false" />
         <service
             android:name=".HaloPeriodicJobService"
             android:permission="android.permission.BIND_JOB_SERVICE"
