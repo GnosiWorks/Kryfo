@@ -579,6 +579,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // said again on every build: a new language renames it at once
+    deskSectionEnter(this, l10n.commonSettings);
     return Scaffold(
       backgroundColor: HaloColors.surface,
       appBar: AppBar(
