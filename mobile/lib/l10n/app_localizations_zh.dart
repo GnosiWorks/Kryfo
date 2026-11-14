@@ -11580,6 +11580,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
   }
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '向下还原';
+
+  @override
+  String get appearanceSystemBar => '使用系统标题栏';
+
+  @override
+  String get appearanceSystemBarHint => '下次启动 Kryfo 时生效';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23040,4 +23055,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
   }
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '往下還原';
+
+  @override
+  String get appearanceSystemBar => '使用系統標題列';
+
+  @override
+  String get appearanceSystemBarHint => '下次啟動 Kryfo 時生效';
 }

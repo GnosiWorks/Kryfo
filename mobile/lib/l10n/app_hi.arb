@@ -3304,5 +3304,10 @@
   "gifFavEmptyLine": "यहाँ जोड़ने के लिए किसी चैट में या GIF में किसी GIF को दबाकर रखें।",
   "gifFavMoveEarlier": "पहले ले जाएँ",
   "gifFavMoveLater": "बाद में ले जाएँ",
-  "gifFavTileA11y": "पसंदीदा GIF {number}"
+  "gifFavTileA11y": "पसंदीदा GIF {number}",
+  "deskBarMinimize": "छोटा करें",
+  "deskBarMaximize": "बड़ा करें",
+  "deskBarRestore": "पहले का आकार",
+  "appearanceSystemBar": "सिस्टम की टाइटल बार इस्तेमाल करें",
+  "appearanceSystemBarHint": "Kryfo के अगली बार खुलने पर लागू होगा"
 }

@@ -15835,5 +15835,25 @@
         "type": "String"
       }
     }
+  },
+  "deskBarMinimize": "Minimize",
+  "@deskBarMinimize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's minimize button"
+  },
+  "deskBarMaximize": "Maximize",
+  "@deskBarMaximize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's maximize button"
+  },
+  "deskBarRestore": "Restore down",
+  "@deskBarRestore": {
+    "description": "desktop/title_bar.dart: the maximize button's name while the window is maximized, windows' own words"
+  },
+  "appearanceSystemBar": "Use the system title bar",
+  "@appearanceSystemBar": {
+    "description": "screens/appearance_screen.dart: linux, the switch that hands the window's title bar back to the desktop"
+  },
+  "appearanceSystemBarHint": "Takes effect the next time Kryfo starts",
+  "@appearanceSystemBarHint": {
+    "description": "screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect"
   }
 }

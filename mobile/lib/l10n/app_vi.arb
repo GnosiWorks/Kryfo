@@ -3304,5 +3304,10 @@
   "gifFavEmptyLine": "Giữ một GIF trong cuộc trò chuyện hoặc trong GIF để thêm vào đây.",
   "gifFavMoveEarlier": "Chuyển lên trước",
   "gifFavMoveLater": "Chuyển ra sau",
-  "gifFavTileA11y": "GIF yêu thích {number}"
+  "gifFavTileA11y": "GIF yêu thích {number}",
+  "deskBarMinimize": "Thu nhỏ",
+  "deskBarMaximize": "Phóng to",
+  "deskBarRestore": "Khôi phục kích thước",
+  "appearanceSystemBar": "Dùng thanh tiêu đề của hệ thống",
+  "appearanceSystemBarHint": "Có hiệu lực từ lần mở Kryfo tiếp theo"
 }

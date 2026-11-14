@@ -3304,5 +3304,10 @@
   "gifFavEmptyLine": "Przytrzymaj GIF w czacie lub w GIF-ach, aby dodać go tutaj.",
   "gifFavMoveEarlier": "Przesuń wcześniej",
   "gifFavMoveLater": "Przesuń później",
-  "gifFavTileA11y": "Ulubiony GIF {number}"
+  "gifFavTileA11y": "Ulubiony GIF {number}",
+  "deskBarMinimize": "Minimalizuj",
+  "deskBarMaximize": "Maksymalizuj",
+  "deskBarRestore": "Przywróć w dół",
+  "appearanceSystemBar": "Używaj systemowego paska tytułu",
+  "appearanceSystemBarHint": "Zadziała przy następnym uruchomieniu Kryfo"
 }

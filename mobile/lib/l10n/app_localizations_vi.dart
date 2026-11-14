@@ -11580,4 +11580,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF yêu thích $number';
   }
+
+  @override
+  String get deskBarMinimize => 'Thu nhỏ';
+
+  @override
+  String get deskBarMaximize => 'Phóng to';
+
+  @override
+  String get deskBarRestore => 'Khôi phục kích thước';
+
+  @override
+  String get appearanceSystemBar => 'Dùng thanh tiêu đề của hệ thống';
+
+  @override
+  String get appearanceSystemBarHint => 'Có hiệu lực từ lần mở Kryfo tiếp theo';
 }

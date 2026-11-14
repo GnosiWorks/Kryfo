@@ -11890,4 +11890,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'صورة GIF مفضلة $number';
   }
+
+  @override
+  String get deskBarMinimize => 'تصغير';
+
+  @override
+  String get deskBarMaximize => 'تكبير';
+
+  @override
+  String get deskBarRestore => 'استعادة الحجم';
+
+  @override
+  String get appearanceSystemBar => 'استخدام شريط عنوان النظام';
+
+  @override
+  String get appearanceSystemBarHint => 'يسري عند تشغيل Kryfo في المرة القادمة';
 }

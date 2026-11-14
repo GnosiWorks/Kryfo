@@ -3304,5 +3304,10 @@
   "gifFavEmptyLine": "Удерживай GIF в чате или во вкладке GIF, чтобы добавить его сюда.",
   "gifFavMoveEarlier": "Переместить раньше",
   "gifFavMoveLater": "Переместить позже",
-  "gifFavTileA11y": "Избранный GIF {number}"
+  "gifFavTileA11y": "Избранный GIF {number}",
+  "deskBarMinimize": "Свернуть",
+  "deskBarMaximize": "Развернуть",
+  "deskBarRestore": "Свернуть в окно",
+  "appearanceSystemBar": "Системная строка заголовка",
+  "appearanceSystemBarHint": "Сработает при следующем запуске Kryfo"
 }

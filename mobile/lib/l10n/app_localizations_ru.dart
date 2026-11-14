@@ -11782,4 +11782,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Избранный GIF $number';
   }
+
+  @override
+  String get deskBarMinimize => 'Свернуть';
+
+  @override
+  String get deskBarMaximize => 'Развернуть';
+
+  @override
+  String get deskBarRestore => 'Свернуть в окно';
+
+  @override
+  String get appearanceSystemBar => 'Системная строка заголовка';
+
+  @override
+  String get appearanceSystemBarHint => 'Сработает при следующем запуске Kryfo';
 }

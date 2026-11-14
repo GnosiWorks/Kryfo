@@ -3975,5 +3975,10 @@ void main() {
     expect(l.bridgesCopyBridge, "Copy bridge");
     expect(l.bridgesBridgeCopied, "Bridge copied");
     expect(l.bridgesSendBridgeTo, "Send the bridge to");
+    expect(l.deskBarMinimize, "Minimize");
+    expect(l.deskBarMaximize, "Maximize");
+    expect(l.deskBarRestore, "Restore down");
+    expect(l.appearanceSystemBar, "Use the system title bar");
+    expect(l.appearanceSystemBarHint, "Takes effect the next time Kryfo starts");
   });
 }

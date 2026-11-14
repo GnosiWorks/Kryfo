@@ -3304,5 +3304,10 @@
   "gifFavEmptyLine": "برای افزودن به اینجا، یک GIF را در گفتگو یا در GIFها نگه دارید.",
   "gifFavMoveEarlier": "جابه‌جایی به قبل",
   "gifFavMoveLater": "جابه‌جایی به بعد",
-  "gifFavTileA11y": "GIF برگزیده {number}"
+  "gifFavTileA11y": "GIF برگزیده {number}",
+  "deskBarMinimize": "کوچک کردن",
+  "deskBarMaximize": "بزرگ کردن",
+  "deskBarRestore": "بازگردانی اندازه",
+  "appearanceSystemBar": "استفاده از نوار عنوان سیستم",
+  "appearanceSystemBarHint": "از اجرای بعدی Kryfo اعمال می‌شود"
 }

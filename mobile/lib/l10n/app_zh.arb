@@ -3304,5 +3304,10 @@
   "gifFavEmptyLine": "在聊天或 GIF 中长按一个 GIF，即可添加到这里。",
   "gifFavMoveEarlier": "前移",
   "gifFavMoveLater": "后移",
-  "gifFavTileA11y": "收藏的 GIF {number}"
+  "gifFavTileA11y": "收藏的 GIF {number}",
+  "deskBarMinimize": "最小化",
+  "deskBarMaximize": "最大化",
+  "deskBarRestore": "向下还原",
+  "appearanceSystemBar": "使用系统标题栏",
+  "appearanceSystemBarHint": "下次启动 Kryfo 时生效"
 }

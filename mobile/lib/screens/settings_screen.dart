@@ -76,6 +76,7 @@ import '../widgets/confirm_sheet.dart';
 import '../widgets/message_menu.dart' show MenuSheet, MenuSheetRow;
 import '../widgets/halo_sheet.dart';
 import '../l10n/l10n.dart';
+import '../desktop/title_bar.dart' show deskSectionEnter, deskSectionLeave;
 import '../widgets/language_sheet.dart';
 import '../wipe_word.dart';
 import '../first_contact.dart' show firstFails;
@@ -420,6 +421,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    deskSectionEnter(this, l10n.commonSettings);
     readAppFace();
     _readHidePreview();
     // a PIN set on the App lock screen hides the preview too
@@ -571,6 +573,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void dispose() {
     hideNotifRevision.removeListener(_readHidePreview);
+    deskSectionLeave(this);
     super.dispose();
   }
 

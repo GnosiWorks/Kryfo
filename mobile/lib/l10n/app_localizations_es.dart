@@ -11651,4 +11651,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorito $number';
   }
+
+  @override
+  String get deskBarMinimize => 'Minimizar';
+
+  @override
+  String get deskBarMaximize => 'Maximizar';
+
+  @override
+  String get deskBarRestore => 'Restaurar';
+
+  @override
+  String get appearanceSystemBar => 'Usar la barra de título del sistema';
+
+  @override
+  String get appearanceSystemBarHint => 'Se aplica la próxima vez que se inicie Kryfo';
 }

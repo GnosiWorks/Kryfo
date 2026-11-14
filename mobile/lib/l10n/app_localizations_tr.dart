@@ -11636,4 +11636,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Favori GIF $number';
   }
+
+  @override
+  String get deskBarMinimize => 'Küçült';
+
+  @override
+  String get deskBarMaximize => 'Büyüt';
+
+  @override
+  String get deskBarRestore => 'Önceki boyut';
+
+  @override
+  String get appearanceSystemBar => 'Sistemin başlık çubuğunu kullan';
+
+  @override
+  String get appearanceSystemBarHint => 'Kryfo bir sonraki açılışta uygular';
 }

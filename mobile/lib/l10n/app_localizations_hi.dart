@@ -11638,4 +11638,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'पसंदीदा GIF $number';
   }
+
+  @override
+  String get deskBarMinimize => 'छोटा करें';
+
+  @override
+  String get deskBarMaximize => 'बड़ा करें';
+
+  @override
+  String get deskBarRestore => 'पहले का आकार';
+
+  @override
+  String get appearanceSystemBar => 'सिस्टम की टाइटल बार इस्तेमाल करें';
+
+  @override
+  String get appearanceSystemBarHint => 'Kryfo के अगली बार खुलने पर लागू होगा';
 }

@@ -3304,5 +3304,10 @@
   "gifFavEmptyLine": "Mantén pulsado un GIF en un chat o en GIF para añadirlo aquí.",
   "gifFavMoveEarlier": "Mover antes",
   "gifFavMoveLater": "Mover después",
-  "gifFavTileA11y": "GIF favorito {number}"
+  "gifFavTileA11y": "GIF favorito {number}",
+  "deskBarMinimize": "Minimizar",
+  "deskBarMaximize": "Maximizar",
+  "deskBarRestore": "Restaurar",
+  "appearanceSystemBar": "Usar la barra de título del sistema",
+  "appearanceSystemBarHint": "Se aplica la próxima vez que se inicie Kryfo"
 }

@@ -11580,4 +11580,19 @@ class AppLocalizationsId extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorit $number';
   }
+
+  @override
+  String get deskBarMinimize => 'Kecilkan';
+
+  @override
+  String get deskBarMaximize => 'Besarkan';
+
+  @override
+  String get deskBarRestore => 'Pulihkan ukuran';
+
+  @override
+  String get appearanceSystemBar => 'Gunakan bilah judul sistem';
+
+  @override
+  String get appearanceSystemBarHint => 'Berlaku saat Kryfo dibuka lagi';
 }

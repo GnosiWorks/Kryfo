@@ -11779,4 +11779,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Обраний GIF $number';
   }
+
+  @override
+  String get deskBarMinimize => 'Згорнути';
+
+  @override
+  String get deskBarMaximize => 'Розгорнути';
+
+  @override
+  String get deskBarRestore => 'Відновити вниз';
+
+  @override
+  String get appearanceSystemBar => 'Системний рядок заголовка';
+
+  @override
+  String get appearanceSystemBarHint => 'Спрацює під час наступного запуску Kryfo';
 }
