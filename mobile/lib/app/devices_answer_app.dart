@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// answers from a computer in the developer's inbox. the computer hands its
-// words to the phone ('oa', own_answer.dart) and the phone sends them as
-// its own, on the developer's key and the chat's own session: that key
-// never leaves the phone, and the person sees nothing new. the phone takes
-// one only from a device still on its list, only in a chat of the inbox
-// that is not hidden, not the developer chat and not someone blocked, and
-// so many an hour; while the decoy is open it waits
+// answers from a computer the phone sends. the computer hands its words to
+// the phone ('oa', own_answer.dart) and the phone sends them as its own, on
+// its key and the chat's own session: that key never leaves the phone, and
+// the person sees nothing new. two kinds of chat: the developer's inbox,
+// answered only so, and a chat with someone the computer cannot reach
+// itself yet (an older Kryfo, or their app has not taken my list), passed
+// on. the phone takes one only from a device still on its list, never in a
+// hidden chat, the developer chat, a group, a chat with screenshots blocked
+// or with someone blocked, and so many an hour; while the decoy is open it
+// waits
 
 part of '../main.dart';
 
@@ -26,10 +29,25 @@ const kOwnDevAnswersMeta = 'own_dev_answers';
 const kAnswerNotInbox = 'inbox';
 const kAnswerTooMany = 'many';
 
+/// on a linked device, signal_meta: '1' while its phone passes on what
+/// this device cannot send itself
+const kOwnPassOnMeta = 'own_pass_on';
+
+/// on a linked device, signal_meta 'own_handed:' and a uid: a row handed
+/// to the phone, its send the phone's. the outbox never sends it from here
+const kOwnHandedMeta = 'own_handed:';
+
+/// how long a handed row stays the phone's when no word of it comes
+const kOwnHandedKeptFor = Duration(days: 30);
+
 bool _ownDevAnswers = false;
+bool _ownPhonePassesOn = false;
 
 @visibleForTesting
 set devAnswersForTest(bool on) => _ownDevAnswers = on;
+
+@visibleForTesting
+set passOnForTest(bool on) => _ownPhonePassesOn = on;
 
 /// a linked device's seal went to its phone, which sends it as its own
 class DeviceHanded extends DeviceSent {
@@ -56,6 +74,55 @@ Future<void> _ownDevAnswersPut(Database d, Object? on) async {
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 }
 
+Future<void> _ownPassOnLoad(Database d) async {
+  final r = await d.query(
+    'signal_meta',
+    columns: ['v'],
+    where: 'k = ?',
+    whereArgs: [kOwnPassOnMeta],
+    limit: 1,
+  );
+  _ownPhonePassesOn = r.isNotEmpty && r.first['v'] == '1';
+}
+
+// the phone's word in its profile op: a 0.6.1 phone never says it
+Future<void> _ownPassOnPut(Database d, Object? on) async {
+  _ownPhonePassesOn = on == true;
+  await d.insert('signal_meta', {
+    'k': kOwnPassOnMeta,
+    'v': _ownPhonePassesOn ? '1' : '0',
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
+}
+
+/// on a linked device: the uids of rows handed to the phone, still its
+Future<Set<String>> ownHandedUids(Database d) async {
+  final rows = await d.query(
+    'signal_meta',
+    columns: ['k', 'v'],
+    where: 'k LIKE ?',
+    whereArgs: ['$kOwnHandedMeta%'],
+  );
+  final old = answerClock() - kOwnHandedKeptFor.inMilliseconds;
+  final out = <String>{};
+  for (final r in rows) {
+    final k = r['k'] as String;
+    if ((int.tryParse(r['v'] as String? ?? '') ?? 0) < old) {
+      await d.delete('signal_meta', where: 'k = ?', whereArgs: [k]);
+      continue;
+    }
+    out.add(k.substring(kOwnHandedMeta.length));
+  }
+  return out;
+}
+
+Future<void> _ownHandedNote(Database d, String uid) => d.insert('signal_meta', {
+  'k': '$kOwnHandedMeta$uid',
+  'v': '${answerClock()}',
+}, conflictAlgorithm: ConflictAlgorithm.replace);
+
+Future<void> _ownHandedDrop(Database d, String uid) =>
+    d.delete('signal_meta', where: 'k = ?', whereArgs: ['$kOwnHandedMeta$uid']);
+
 /// the clock the answer count reads. a test hands in its own
 @visibleForTesting
 int Function() answerClock = () => DateTime.now().millisecondsSinceEpoch;
@@ -65,6 +132,18 @@ extension AppStateAnswers on AppState {
   /// phone, from here
   Future<bool> answersViaPhone(String peer) async =>
       _ownDevAnswers && await inboxChatHere(peer);
+
+  /// on a computer whose phone passes on: [peer]'s chat may be answered
+  /// through the phone when this device cannot reach them itself. never
+  /// the inbox (answersViaPhone), a group, the developer chat, a chat with
+  /// screenshots blocked, someone blocked, or one who never wrote back
+  Future<bool> passesOnHere(String peer) async {
+    if (!linkedDevicesOn || !linkedRole || !_ownPhonePassesOn) return false;
+    if (isDevId(peer) || isDevChat(peer)) return false;
+    if (await inboxChatHere(peer)) return false;
+    final c = await live.getContact(peer);
+    return c != null && passableContact(c);
+  }
 
   // ---- on the computer ----
 
@@ -87,9 +166,34 @@ extension AppStateAnswers on AppState {
     throw const DeviceHanded();
   }
 
+  // signalSeal on a linked device whose own copies reached nobody: the
+  // words go through the phone when it passes on and they read as an
+  // answer, else this returns and the seal says it cannot reach. [frame]
+  // is the plaintext as it came in, before any word of this device's
+  Future<void> _ownPassOnSeal(
+    String peer,
+    String frame, {
+    required bool onlySettled,
+  }) async {
+    final own = _ownSync;
+    if (onlySettled || own == null || !await passesOnHere(peer)) return;
+    final a = ownAnswerOf(frame);
+    if (a == null) return;
+    final d = await live.open();
+    // kept before it goes: the outbox must never send it from here too,
+    // even once this device reaches them
+    if (a.kind == AnswerKind.text) await _ownHandedNote(d, a.uid);
+    if (!await own.answer(kMainIdent, (id: peer, group: false), frame)) {
+      if (a.kind == AnswerKind.text) await _ownHandedDrop(d, a.uid);
+      return;
+    }
+    throw const DeviceHanded();
+  }
+
   // the phone's copy of an answer handed from here: it went
   Future<bool> _ownAnswerWent(OwnChat chat, String uid) async {
     if (!linkedRole || chat.group) return false;
+    await _ownHandedDrop(await live.open(), uid);
     final n = await (await live.open()).update(
       'messages',
       {'sent': 1},
@@ -104,6 +208,8 @@ extension AppStateAnswers on AppState {
     if (!linkedRole || chat.group) return false;
     final u = a['u'];
     if (u is! String) return false;
+    // a tap sends it again, from here or through the phone as it stands
+    await _ownHandedDrop(await live.open(), u);
     final n = await (await live.open()).update(
       'messages',
       {'sent': kNotSent},
@@ -125,7 +231,7 @@ extension AppStateAnswers on AppState {
     OwnChat chat,
     String frame,
   ) async {
-    if (!linkedDevicesOn || linkedRole || !_devIdentity) return false;
+    if (!linkedDevicesOn || linkedRole) return false;
     if (ident != kMainIdent || chat.group) return false;
     final own = _ownSync;
     if (own == null) return false;
@@ -217,7 +323,7 @@ extension AppStateAnswers on AppState {
   // stand now
   Future<void> _ownAnswersHeldGo() async {
     final own = _ownSync;
-    if (own == null || linkedRole || !_ownSends || !_devIdentity) return;
+    if (own == null || linkedRole || !_ownSends) return;
     if (everydayHeld) return;
     final d = await live.open();
     final listed = await own.others(kMainIdent);
@@ -246,22 +352,31 @@ extension AppStateAnswers on AppState {
     }
   }
 
-  // whether [id] is a chat of the inbox an answer may go to
-  Future<bool> _answerableHere(OwnChat chat) async {
+  // whether a device's answer may go to [chat]: null not, true as a chat
+  // of the developer's inbox, false passed on in a chat of mine
+  Future<bool?> _answerableHere(OwnChat chat) async {
     final id = chat.id;
-    if (chat.group || isDevId(id) || isOwnNotes(chat)) return false;
-    // a hidden chat is no chat of the inbox, whatever its rows say
-    if (session.isHidden(id) || _routeOf(id, null) != RouteTo.everyday) {
-      return false;
+    if (chat.group || isDevId(id) || isDevChat(id) || isOwnNotes(chat)) {
+      return null;
     }
-    if (await live.getContact(id) == null) return false;
-    if (await blockedAnywhere(id)) return false;
-    return await live.support.has(id) || await live.hasViaDev(id);
+    // a hidden chat is no chat a computer answers, whatever its rows say
+    if (session.isHidden(id) || _routeOf(id, null) != RouteTo.everyday) {
+      return null;
+    }
+    final c = await live.getContact(id);
+    if (c == null) return null;
+    if (await blockedAnywhere(id)) return null;
+    if (_devIdentity &&
+        (await live.support.has(id) || await live.hasViaDev(id))) {
+      return true;
+    }
+    return passableContact(c) ? false : null;
   }
 
   Future<bool> _ownAnswerGo(OwnChat chat, OwnAnswer a) async {
     final id = chat.id;
-    if (!await _answerableHere(chat)) {
+    final inbox = await _answerableHere(chat);
+    if (inbox == null) {
       await _ownAnswerNo(chat, a, kAnswerNotInbox);
       return false;
     }
@@ -289,7 +404,7 @@ extension AppStateAnswers on AppState {
         final q = a.reply;
         final quoted = q != null && (await live.chatOf(q))?.$1 == id;
         // the first answer takes a waiting chat on, as his own does
-        await answerSupport(id);
+        if (inbox) await answerSupport(id);
         await live.saveMessage(
           id,
           'out',
@@ -412,7 +527,7 @@ extension AppStateAnswers on AppState {
   /// on his phone: a computer's timed answers in [peer]'s chat start their
   /// clocks, now that the chat is open here
   Future<void> answersSeen(String peer) async {
-    if (linkedRole || sessionQuiet || !_devIdentity) return;
+    if (linkedRole || sessionQuiet) return;
     final d = await live.open();
     final rows = await d.query(
       'messages',
@@ -451,3 +566,13 @@ extension AppStateAnswers on AppState {
     await readLinkNotices(d);
   }
 }
+
+/// a contact a computer's words may pass on to through the phone: accepted,
+/// written back (so nothing of a first contact's proof is owed), not
+/// blocked, and screenshots not blocked in the chat (those stay the
+/// phone's alone)
+bool passableContact(Map<String, Object?> c) =>
+    c['accepted'] == 1 &&
+    c['back_paired'] == 1 &&
+    (c['blocked'] as int? ?? 0) == 0 &&
+    (c['shots_on'] as int? ?? 0) != 1;

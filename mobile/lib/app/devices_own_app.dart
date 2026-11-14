@@ -53,6 +53,7 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
       if (linkedRole) {
         await _ownDevInboxLoad(await live.open());
         await _ownDevAnswersLoad(await live.open());
+        await _ownPassOnLoad(await live.open());
         await _ownPhoneAsksLoad(await live.open());
         unawaited(_ownSayInbox());
         unawaited(_ownSayAsks());
@@ -497,7 +498,8 @@ class DeviceCannotReach implements Exception {
   final String peer;
 }
 
-enum _DeviceSend { sent, cannot, failed }
+// handed: its phone sends it (DeviceHanded), not sent from here yet
+enum _DeviceSend { sent, handed, cannot, failed }
 
 /// a send this linked device could not make: its phone answers that chat
 const kNotFromDevice = 'error: not from this device';
@@ -604,6 +606,8 @@ extension AppStateOwn on AppState {
   Future<_DeviceSend> _sendFromDevice(String peer, String wrapped) async {
     try {
       await _io.seal(peer, wrapped);
+    } on DeviceHanded {
+      return _DeviceSend.handed;
     } on DeviceSent {
       return _DeviceSend.sent;
     } on DeviceCannotReach {
@@ -1563,6 +1567,7 @@ extension AppStateOwn on AppState {
     final had = _ownDevInbox;
     await _ownDevInboxPut(d, a['dv']);
     await _ownDevAnswersPut(d, a['oa']);
+    await _ownPassOnPut(d, a['po']);
     // my phone adds people this device asks for
     await _ownPhoneAsksPut(d, a['aq']);
     await _ownMarkPass(null);
@@ -1610,6 +1615,8 @@ extension AppStateOwn on AppState {
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
         'aq': true,
+        // the phone passes on a device's words it cannot send itself
+        'po': true,
       };
       final sent = await own.op(kMainIdent, 'profile', null, me);
       await _ownKept('me', ownDigest(me));
@@ -1838,6 +1845,8 @@ extension AppStateOwn on AppState {
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
         'aq': true,
+        // the phone passes on a device's words it cannot send itself
+        'po': true,
       };
       out['me'] = (digest: ownDigest(me), op: me);
     }

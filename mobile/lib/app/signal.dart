@@ -107,6 +107,8 @@ Future<({int ident, String cipher})> signalSeal(
   if (linkedDevicesOn && linkedRole && await appState.inboxChatHere(peerId)) {
     await appState._ownAnswerSeal(peerId, plaintext, onlySettled: onlySettled);
   }
+  // the words as they came, for the phone to pass on (its own go on there)
+  final asCame = plaintext;
   plaintext = await appState.shotsOnWire(peerId, plaintext);
   // a v4 first contact's frames carry the pair's seed until they answer
   plaintext = await appState.v4OpenerFields(peerId, plaintext);
@@ -129,6 +131,8 @@ Future<({int ident, String cipher})> signalSeal(
   // to every device of theirs and mine, from here, or nothing goes
   if (linkedDevicesOn && linkedRole) {
     if (onlySettled || !await _deviceSealHere(ident, ss, peerId, framed)) {
+      // none of theirs reached: the phone passes the words on, if it does
+      await appState._ownPassOnSeal(peerId, asCame, onlySettled: onlySettled);
       throw DeviceCannotReach(peerId);
     }
     throw const DeviceSent();

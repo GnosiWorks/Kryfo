@@ -1374,15 +1374,21 @@ class _ChatScreenState extends State<ChatScreen>
         // their caps came without the devices word: an older Kryfo. none
         // came yet: nothing is known of their version
         final known = capsOfText(row['caps'] as String?).isNotEmpty;
-        line = await deviceReplyLine(
+        final l = await deviceReplyLine(
           widget.peerHaloId,
           name,
           older: known,
           unknown: !known,
         );
+        // a phone that passes on sends the words from here
+        viaPhone = await appState.passesOnHere(widget.peerHaloId);
+        line = viaPhone ? null : l;
       } else if (!await deviceReaches(widget.peerHaloId)) {
-        // none of their devices opened to this one yet
-        line = await deviceReplyLine(widget.peerHaloId, name, older: false);
+        // none of their devices opened to this one yet: the line asks my
+        // phone to push my list, so the pair comes, whoever sends meanwhile
+        final l = await deviceReplyLine(widget.peerHaloId, name, older: false);
+        viaPhone = await appState.passesOnHere(widget.peerHaloId);
+        line = viaPhone ? null : l;
       } else {
         line = null;
       }

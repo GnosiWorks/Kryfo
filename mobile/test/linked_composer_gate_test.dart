@@ -19,6 +19,7 @@ import 'package:kryfo/main.dart'
         appState,
         deviceQuietForTest,
         deviceReachesForTest,
+        passOnForTest,
         kDeviceQuietAfter,
         linkedRoleForTest,
         makePreKeyBundleB64,
@@ -109,6 +110,7 @@ void main() {
   }
 
   tearDown(() {
+    passOnForTest = false;
     deviceReachesForTest = null;
     deviceQuietForTest = null;
     linkedRoleForTest = false;
@@ -259,5 +261,50 @@ void main() {
     expect(find.text(l10n.chatDeviceOlderKryfo(_name)), findsOneWidget);
     expect(composer, findsNothing);
     await devClose(t);
+  });
+
+  group('a phone that passes on', () {
+    testWidgets('an older Kryfo: the composer, words through the phone, no '
+        'mic', (t) async {
+      await setUpWith('pq,ty');
+      passOnForTest = true;
+      reaches = false;
+      await open(t);
+      expect(composer, findsOneWidget);
+      expect(phoneOnly, findsNothing);
+      expect(find.text(l10n.chatDeviceOlderKryfo(_name)), findsNothing);
+      await devClose(t);
+    });
+
+    testWidgets('a 0.6 contact not reached yet: the composer too, and once '
+        'their pair opens it stays', (t) async {
+      await setUpWith('dv,pq,ty');
+      passOnForTest = true;
+      reaches = false;
+      await open(t);
+      expect(composer, findsOneWidget);
+      expect(phoneOnly, findsNothing);
+      reaches = true;
+      appState.chatChanged(_peer);
+      await settle(t);
+      expect(composer, findsOneWidget);
+      await devClose(t);
+    });
+
+    testWidgets('screenshots blocked, or one who never wrote back: the phone '
+        'line stays', (t) async {
+      await setUpWith('pq,ty');
+      passOnForTest = true;
+      await mem.update('contacts', {'shots_on': 1});
+      await open(t);
+      expect(composer, findsNothing);
+      expect(phoneOnly, findsOneWidget);
+      await devClose(t);
+      await mem.update('contacts', {'shots_on': 0, 'back_paired': 0});
+      await open(t);
+      expect(composer, findsNothing);
+      expect(find.text(l10n.chatDeviceOlderKryfo(_name)), findsOneWidget);
+      await devClose(t);
+    });
   });
 }
