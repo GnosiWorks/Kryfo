@@ -17,7 +17,10 @@ import android.os.RemoteException
 // calls come from one worker thread, never the main one
 open class ParseLink(private val app: Context) {
     // the process went away under a call nobody ended on purpose
-    class Died : Exception()
+    open class Died : Exception()
+
+    // it went because a call ran past its time
+    class TimedOut : Died()
 
     // the process was let go on purpose (the lock) while a call ran
     class LetGo : Exception()
@@ -36,6 +39,10 @@ open class ParseLink(private val app: Context) {
     // the generation let go on purpose, so its caller hears LetGo, not Died
     @Volatile
     private var purposely = -1
+
+    // the generation cut off by the watchdog
+    @Volatile
+    private var late = -1
 
     protected open fun bind(c: ServiceConnection): Boolean =
         app.bindService(Intent(app, ParseService::class.java), c, Context.BIND_AUTO_CREATE)
@@ -137,14 +144,17 @@ open class ParseLink(private val app: Context) {
 
     // one call. [fill] writes the question, [read] takes the answer and
     // whatever follows it (a pipe), all inside [ms]: past it the process is
-    // let go and the call ends with Died. null when no process came up
+    // let go and the call ends with TimedOut, a Died. null when no process came up
     fun <T> call(code: Int, ms: Long, fill: (Parcel) -> Unit, read: (Parcel) -> T): T? {
         val b = bound() ?: return null
         val mine = gen
-        val late = Runnable { drop() }
+        val cut = Runnable {
+            late = mine
+            drop()
+        }
         val data = Parcel.obtain()
         val reply = Parcel.obtain()
-        main.postDelayed(late, ms)
+        main.postDelayed(cut, ms)
         try {
             fill(data)
             if (!b.transact(code, data, reply, 0)) throw RemoteException()
@@ -155,7 +165,7 @@ open class ParseLink(private val app: Context) {
             // the pipe ended early
             throw ended(mine)
         } finally {
-            main.removeCallbacks(late)
+            main.removeCallbacks(cut)
             data.recycle()
             reply.recycle()
         }
@@ -166,6 +176,6 @@ open class ParseLink(private val app: Context) {
         if (purposely == mine) return LetGo()
         // nothing of a dead process is used again
         drop()
-        return Died()
+        return if (late == mine) TimedOut() else Died()
     }
 }
