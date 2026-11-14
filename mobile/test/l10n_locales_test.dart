@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // generated from lib/l10n/app_en.arb by the l10n tools: every key renders
 // in every language, and prints what the english prints.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/app_localizations.dart';
@@ -3275,12 +3278,56 @@ void main() {
       ((l) => l.bridgesUseTheseBridges(2), 'Использовать эти 2 моста'),
       ((l) => l.bridgesUseTheseBridges(5), 'Использовать эти 5 мостов'),
       ((l) => l.bridgesUseTheseBridges(21), 'Использовать эти 21 мост'),
+      ((l) => l.shareSendFile, 'Отправить этот файл?'),
+      ((l) => l.shareSendFiles(2), 'Отправить эти 2 файла?'),
+      ((l) => l.shareSendFiles(21), 'Отправить эти 21 файл?'),
+      ((l) => l.shareSendFiles(22), 'Отправить эти 22 файла?'),
+      ((l) => l.shareSendFiles(25), 'Отправить эти 25 файлов?'),
+      ((l) => l.shareSendFiles(30), 'Отправить эти 30 файлов?'),
+      (
+        (l) => l.devicesUnlinksTomorrow,
+        'Отвяжется завтра, если его не открыть',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(21),
+        'Отвяжется через 21 день, если его не открыть',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(23),
+        'Отвяжется через 23 дня, если его не открыть',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(27),
+        'Отвяжется через 27 дней, если его не открыть',
+      ),
     ],
     'uk': [
       ((l) => l.bridgesUseThisBridge, 'Використати цей міст'),
       ((l) => l.bridgesUseTheseBridges(2), 'Використати ці 2 мости'),
       ((l) => l.bridgesUseTheseBridges(5), 'Використати ці 5 мостів'),
       ((l) => l.bridgesUseTheseBridges(21), 'Використати ці 21 міст'),
+      ((l) => l.shareSendFile, 'Надіслати цей файл?'),
+      ((l) => l.shareSendFiles(2), 'Надіслати ці 2 файли?'),
+      ((l) => l.shareSendFiles(21), 'Надіслати ці 21 файл?'),
+      ((l) => l.shareSendFiles(22), 'Надіслати ці 22 файли?'),
+      ((l) => l.shareSendFiles(25), 'Надіслати ці 25 файлів?'),
+      ((l) => l.shareSendFiles(30), 'Надіслати ці 30 файлів?'),
+      (
+        (l) => l.devicesUnlinksTomorrow,
+        'Відв’яжеться завтра, якщо його не відкрити',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(21),
+        'Відв’яжеться через 21 день, якщо його не відкрити',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(23),
+        'Відв’яжеться через 23 дні, якщо його не відкрити',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(27),
+        'Відв’яжеться через 27 днів, якщо його не відкрити',
+      ),
       ((l) => l.bridgesAskTorProject, 'Запитати проєкт Tor'),
     ],
     'ar': [
@@ -3344,6 +3391,41 @@ void main() {
         expect(plain(call(l)), call(en), reason: '$locale');
       }
     }
+  });
+
+  // gen-l10n reads =1 as "one", and one is also 21, 31 and so on in russian
+  // and ukrainian: words for exactly one thing are their own message there
+  test('ru and uk plurals fit 21 as well as 1', () {
+    // its caller passes 1 or 2, never the real count
+    const clamped = {'chatSendThis'};
+    final bad = <String>[];
+    for (final lang in ['ru', 'uk']) {
+      final arb =
+          jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
+              as Map<String, dynamic>;
+      for (final e in arb.entries) {
+        final v = e.value;
+        if (e.key.startsWith('@') || v is! String) continue;
+        if (!v.contains('plural,') || clamped.contains(e.key)) continue;
+        if (v.contains(RegExp(r'=1\s*\{'))) bad.add('$lang ${e.key}: =1');
+        final one = RegExp(
+          r'\bone\s*\{((?:[^{}]|\{[^{}]*\})*)\}',
+        ).allMatches(v);
+        // a "one" without its number says the same at 1 and at 21
+        for (final m in one) {
+          if (!m[1]!.contains('{')) bad.add('$lang ${e.key}: one, no number');
+        }
+        // "few" without "one" leaves 21 to the form for 1.5
+        if (v.contains(RegExp(r'\bfew\s*\{')) && one.isEmpty) {
+          bad.add('$lang ${e.key}: few without one');
+        }
+      }
+    }
+    expect(bad, isEmpty);
+    expect(
+      File('lib/screens/chat_screen.dart').readAsStringSync(),
+      contains('l10n.chatSendThis(count > 1 ? 2 : 1)'),
+    );
   });
 
   for (final e in pinned.entries) {

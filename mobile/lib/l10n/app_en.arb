@@ -10949,7 +10949,11 @@
       }
     }
   },
-  "shareSendFiles": "{count, plural, =1{Send this file?} other{Send these {count} files?}}",
+  "shareSendFile": "Send this file?",
+  "@shareSendFile": {
+    "description": "screens/share_files_sheet.dart: asked before one shared file goes to the chat picked, above its name"
+  },
+  "shareSendFiles": "{count, plural, other{Send these {count} files?}}",
   "@shareSendFiles": {
     "description": "screens/share_files_sheet.dart: asked before shared files go to the chat picked, above their names",
     "placeholders": {
@@ -12650,7 +12654,15 @@
   "@devicesNotUsedYet": {
     "description": "screens/linked_devices_screen.dart: a linked device that was never opened since"
   },
-  "devicesUnlinksSoon": "{days, plural, =0{Unlinks today unless you open it} =1{Unlinks tomorrow unless you open it} other{Unlinks in {days} days unless you open it}}",
+  "devicesUnlinksToday": "Unlinks today unless you open it",
+  "@devicesUnlinksToday": {
+    "description": "screens/linked_devices_screen.dart: in amber, under a device on its last day of the 30 unused"
+  },
+  "devicesUnlinksTomorrow": "Unlinks tomorrow unless you open it",
+  "@devicesUnlinksTomorrow": {
+    "description": "screens/linked_devices_screen.dart: in amber, under a device one day from the 30 unused"
+  },
+  "devicesUnlinksSoon": "{days, plural, other{Unlinks in {days} days unless you open it}}",
   "@devicesUnlinksSoon": {
     "description": "screens/linked_devices_screen.dart: in amber, under a device close to the 30 days unused",
     "placeholders": {

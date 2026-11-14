@@ -29,6 +29,14 @@ import 'link_screens.dart';
 import 'scan_screen.dart';
 import '../wide/read_width.dart' show DeskPage;
 
+// the amber line under a device about to unlink. today and tomorrow are
+// their own messages: a plural's "one" is also 21 in russian and ukrainian
+String unlinksSoonLine(AppLocalizations l10n, int days) => switch (days) {
+  <= 0 => l10n.devicesUnlinksToday,
+  1 => l10n.devicesUnlinksTomorrow,
+  _ => l10n.devicesUnlinksSoon(days),
+};
+
 /// the settings row's value: the other devices by name, never a count
 String devicesRowValue(List<OwnDevice> all) {
   final others = [
@@ -522,7 +530,7 @@ class _DeviceRow extends StatelessWidget {
                     if (soon) ...[
                       const SizedBox(height: 4),
                       Text(
-                        l10n.devicesUnlinksSoon(days),
+                        unlinksSoonLine(l10n, days),
                         style: HaloType.sans(
                           size: 12.5,
                           weight: FontWeight.w500,

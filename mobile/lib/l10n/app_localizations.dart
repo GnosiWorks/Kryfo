@@ -14104,10 +14104,16 @@ abstract class AppLocalizations {
   /// **'Files can be up to {max}. This one is bigger.'**
   String shareFileOverLimit(String max);
 
+  /// screens/share_files_sheet.dart: asked before one shared file goes to the chat picked, above its name
+  ///
+  /// In en, this message translates to:
+  /// **'Send this file?'**
+  String get shareSendFile;
+
   /// screens/share_files_sheet.dart: asked before shared files go to the chat picked, above their names
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Send this file?} other{Send these {count} files?}}'**
+  /// **'{count, plural, other{Send these {count} files?}}'**
   String shareSendFiles(int count);
 
   /// screens/share_files_sheet.dart: toast when a shared photo is too big to be read and shrunk at all. size and max are like 230.4 mb and 200.0 mb
@@ -16246,10 +16252,22 @@ abstract class AppLocalizations {
   /// **'Not used yet'**
   String get devicesNotUsedYet;
 
+  /// screens/linked_devices_screen.dart: in amber, under a device on its last day of the 30 unused
+  ///
+  /// In en, this message translates to:
+  /// **'Unlinks today unless you open it'**
+  String get devicesUnlinksToday;
+
+  /// screens/linked_devices_screen.dart: in amber, under a device one day from the 30 unused
+  ///
+  /// In en, this message translates to:
+  /// **'Unlinks tomorrow unless you open it'**
+  String get devicesUnlinksTomorrow;
+
   /// screens/linked_devices_screen.dart: in amber, under a device close to the 30 days unused
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =0{Unlinks today unless you open it} =1{Unlinks tomorrow unless you open it} other{Unlinks in {days} days unless you open it}}'**
+  /// **'{days, plural, other{Unlinks in {days} days unless you open it}}'**
   String devicesUnlinksSoon(int days);
 
   /// screens/linked_devices_screen.dart: over the empty list, only this phone

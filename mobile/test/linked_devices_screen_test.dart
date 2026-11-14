@@ -268,8 +268,9 @@ void main() {
     expect(amber.style!.color, HaloColors.warnText);
     expect(find.text(l10n.devicesEmptyTitle), findsNothing);
     expect(find.text(l10n.devicesRemoveAll), findsOneWidget);
-    expect(l10n.devicesUnlinksSoon(0), 'Unlinks today unless you open it');
-    expect(l10n.devicesUnlinksSoon(1), 'Unlinks tomorrow unless you open it');
+    expect(unlinksSoonLine(l10n, 0), 'Unlinks today unless you open it');
+    expect(unlinksSoonLine(l10n, 1), 'Unlinks tomorrow unless you open it');
+    expect(unlinksSoonLine(l10n, 2), 'Unlinks in 2 days unless you open it');
   });
 
   testWidgets(

@@ -519,7 +519,7 @@ void main() {
     await t.tap(find.byTooltip(l10n.commonBack).last);
     await settle(t, 20);
     // no question about the files either: the share ended there
-    expect(find.text(l10n.shareSendFiles(1)), findsNothing);
+    expect(find.text(l10n.shareSendFile), findsNothing);
     nothingSent();
     expect(android.copies, hasLength(2));
     expect(android.allGone(), isTrue);
@@ -531,7 +531,7 @@ void main() {
     await android.share(t, 'f21', [_pdf()]);
     await settle(t);
     await pick(t, _amber);
-    expect(find.text(l10n.shareSendFiles(1)), findsOneWidget);
+    expect(find.text(l10n.shareSendFile), findsOneWidget);
     expect(find.text('a.pdf'), findsOneWidget);
     nothingSent();
     await t.tap(find.text(l10n.chatSendIt));

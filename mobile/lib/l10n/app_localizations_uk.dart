@@ -8269,13 +8269,17 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Надіслати цей файл?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Надіслати ці $count файлів?',
+      other: 'Надіслати ці $count файлу?',
+      many: 'Надіслати ці $count файлів?',
       few: 'Надіслати ці $count файли?',
-      one: 'Надіслати цей файл?',
+      one: 'Надіслати ці $count файл?',
     );
     return '$_temp0';
   }
@@ -9490,6 +9494,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get devicesNotUsedYet => 'Ще не використано';
 
   @override
+  String get devicesUnlinksToday => 'Відв’яжеться сьогодні, якщо його не відкрити';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Відв’яжеться завтра, якщо його не відкрити';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9500,8 +9510,7 @@ class AppLocalizationsUk extends AppLocalizations {
       other: 'Відв’яжеться через $daysString дня, якщо його не відкрити',
       many: 'Відв’яжеться через $daysString днів, якщо його не відкрити',
       few: 'Відв’яжеться через $daysString дні, якщо його не відкрити',
-      one: 'Відв’яжеться завтра, якщо його не відкрити',
-      zero: 'Відв’яжеться сьогодні, якщо його не відкрити',
+      one: 'Відв’яжеться через $daysString день, якщо його не відкрити',
     );
     return '$_temp0';
   }

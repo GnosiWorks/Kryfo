@@ -428,7 +428,9 @@ Future<bool> askSendSharedFiles(
               const Center(child: SheetHandle()),
               const SizedBox(height: 18),
               Text(
-                l10n.shareSendFiles(files.length),
+                files.length == 1
+                    ? l10n.shareSendFile
+                    : l10n.shareSendFiles(files.length),
                 style: HaloType.serif(
                   size: 18,
                   italic: true,
