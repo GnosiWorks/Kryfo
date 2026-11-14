@@ -527,15 +527,23 @@ extension AppStateAnswers on AppState {
   /// on his phone: a computer's timed answers in [peer]'s chat start their
   /// clocks, now that the chat is open here
   Future<void> answersSeen(String peer) async {
-    if (linkedRole || sessionQuiet) return;
-    final d = await live.open();
-    final rows = await d.query(
-      'messages',
-      columns: ['id', 'burn_secs'],
-      // one still on its way starts its clock once it went, not before
-      where: "peer_id = ? AND direction = 'out' AND burn_at = ? AND sent = 1",
-      whereArgs: [peer, kAnswerUnseenBurn],
-    );
+    if (!linkedDevicesOn || linkedRole || sessionQuiet) return;
+    final Database d;
+    final List<Map<String, Object?>> rows;
+    try {
+      d = await live.open();
+      rows = await d.query(
+        'messages',
+        columns: ['id', 'burn_secs'],
+        // one still on its way starts its clock once it went, not before
+        where: "peer_id = ? AND direction = 'out' AND burn_at = ? AND sent = 1",
+        whereArgs: [peer, kAnswerUnseenBurn],
+      );
+    } catch (e) {
+      // every phone's chat open asks: a read that fails starts no clock
+      dlog('answers: unseen not read (${e.runtimeType})');
+      return;
+    }
     if (rows.isEmpty) return;
     final now = DateTime.now().millisecondsSinceEpoch;
     for (final r in rows) {
