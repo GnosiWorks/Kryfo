@@ -92,6 +92,17 @@ fn it_says_what_holds_it_and_the_kernel_agrees() {
     assert_eq!(h.end().code(), Some(0));
 }
 
+// landlock_create_ruleset hands back a descriptor, so after RLIMIT_NOFILE 0
+// it always fails: on a kernel without landlock the test above cannot see that
+#[test]
+fn landlock_comes_before_the_descriptor_limit() {
+    let src = include_str!("../src/sandbox.rs");
+    let body = &src[src.find("pub fn lock_down() -> Result<(u8, u8), &'static str> {\n        let mut held").unwrap()..];
+    let ll = body.find("landlock();").unwrap();
+    let lim = body.find("limits()").unwrap();
+    assert!(ll < lim, "landlock() must run before limits()");
+}
+
 #[test]
 fn a_descriptor_it_inherited_is_closed() {
     use std::os::fd::{AsRawFd, FromRawFd};

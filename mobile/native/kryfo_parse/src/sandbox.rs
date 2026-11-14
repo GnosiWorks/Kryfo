@@ -50,12 +50,13 @@ mod linux {
                 held |= FDS_CLOSED;
             }
             libc::clearenv();
-            if limits() {
-                held |= RLIMITS;
-            }
+            // before the rlimits: landlock needs a descriptor, NOFILE 0 gives none
             let abi = landlock();
             if abi > 0 {
                 held |= LANDLOCK;
+            }
+            if limits() {
+                held |= RLIMITS;
             }
             if !seccomp() {
                 return Err("seccomp");
