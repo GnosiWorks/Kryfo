@@ -24,7 +24,8 @@ import 'picture_lock.dart' show picturesShut;
 
 const _channel = MethodChannel('kryfo/pdf');
 
-/// why a pdf did not open. struck: it took the app down once while drawn
+/// why a pdf did not open. struck: it took the renderer's process down or
+/// hung it once
 enum PdfTrouble { locked, unreadable, struck }
 
 class PdfOpenFailed implements Exception {

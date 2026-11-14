@@ -1262,9 +1262,20 @@ void main() {
 
   test('no pdf is parsed in the app\'s own process', () {
     const dir = 'android/app/src/main/kotlin/app/kryfo';
+    // every source set the app is built from, not only main
+    final kotlin = Directory('android/app/src')
+        .listSync()
+        .whereType<Directory>()
+        .where((d) => !d.uri.pathSegments.any((s) => s.startsWith('test')))
+        .map((d) => Directory('${d.path}/kotlin'))
+        .where((d) => d.existsSync())
+        .toList();
+    expect(kotlin.map((d) => d.path), contains('android/app/src/play/kotlin'));
     // the renderer and its bitmaps are named in the parse process alone
     final uses = RegExp(r'android\.graphics\.pdf|PdfRenderer|BitmapFactory');
-    for (final f in Directory(dir).listSync().whereType<File>()) {
+    for (final f in kotlin
+        .expand((d) => d.listSync(recursive: true))
+        .whereType<File>()) {
       final name = f.uri.pathSegments.last;
       if (name == 'ParseService.kt' || !name.endsWith('.kt')) continue;
       final code = f
