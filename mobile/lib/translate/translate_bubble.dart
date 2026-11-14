@@ -3,6 +3,7 @@
 // in their place once made, marked as one. the line is there only for a
 // message in a language the person does not read, guessed with confidence,
 // with a few words to it. no chat handed in, no change
+import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -318,6 +319,8 @@ class _Foot extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         onLongPress: menu,
+        // a computer's right click is the phone's long press
+        onSecondaryTap: onDesktop ? menu : null,
         child: padded,
       ),
     );

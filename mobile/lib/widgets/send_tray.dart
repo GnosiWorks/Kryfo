@@ -4,6 +4,7 @@
 // spoiler on a photo, the total and an honest guess of the time it takes
 // over tor. cards slide in as they are picked and the rest close up when
 // one goes; with reduced motion they simply appear and go
+import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -430,6 +431,7 @@ class _Card extends StatelessWidget {
                 HapticFeedback.selectionClick();
                 onRename!();
               },
+        onSecondaryTap: onDesktop ? onRename : null,
         child: Container(
           width: 96,
           height: 112,

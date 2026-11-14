@@ -5,6 +5,7 @@
 // when, or until when one still waiting can be got. a hold opens a small
 // menu that grows out of the row: open, forward, save, show in chat, and
 // remove download. nothing ever comes without a tap
+import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -763,17 +764,22 @@ class _HoldMenu extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onLongPress: () => showFileRowMenu(
+  Widget build(BuildContext context) {
+    void menu() => showFileRowMenu(
       context,
       title: title,
       sub: sub,
       facts: facts,
       actions: actions(),
-    ),
-    child: child,
-  );
+    );
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onLongPress: menu,
+      // a computer's right click is the phone's long press
+      onSecondaryTap: onDesktop ? menu : null,
+      child: child,
+    );
+  }
 }
 
 /// the row's menu, from where the row is on the screen
