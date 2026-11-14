@@ -68,6 +68,17 @@ const _watched =
 
 const _triggers = ['file_index_in', 'file_index_up', 'file_index_out'];
 
+// everything fileIndexTables makes
+const _parts = [
+  'file_index',
+  'file_index_meta',
+  'file_index_chat',
+  'file_index_chat_kind',
+  'file_index_kind',
+  'file_index_at',
+  ..._triggers,
+];
+
 Future<void> _makeTriggers(DatabaseExecutor db) async {
   await db.execute(
     'CREATE TRIGGER IF NOT EXISTS file_index_in AFTER INSERT ON messages '
@@ -112,6 +123,16 @@ Future<void> _makeTriggers(DatabaseExecutor db) async {
 /// comes after to the triggers. safe on every open. a file that had an
 /// older shape gets the new triggers and is filled again from the start
 Future<void> fileIndexTables(Database db) async {
+  // all there in this shape: a second open writes nothing
+  final made = await db.rawQuery(
+    'SELECT COUNT(*) AS n FROM sqlite_master WHERE name IN '
+    '(${List.filled(_parts.length, '?').join(', ')})',
+    _parts,
+  );
+  if ((made.first['n'] as num).toInt() == _parts.length &&
+      await _meta(db, 'shape') == kFileIndexShape) {
+    return;
+  }
   await db.transaction((t) async {
     await t.execute('''
       CREATE TABLE IF NOT EXISTS file_index_meta (
