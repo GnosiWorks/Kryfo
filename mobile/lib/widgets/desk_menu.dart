@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../l10n/l10n.dart';
 import '../lock_guard.dart' show lockGuard;
+import '../reactions/reaction_kinds.dart' show ReactionGlyph, reactionName;
 import '../theme.dart';
 import 'halo_sheet.dart';
 import 'key_ring.dart' show KeyLead, KeyRing;
@@ -752,7 +753,7 @@ class _Reactions extends StatelessWidget {
     return Semantics(
       button: true,
       selected: picked,
-      label: e,
+      label: reactionName(e),
       onTap: pick,
       excludeSemantics: true,
       child: _Pick(
@@ -770,7 +771,7 @@ class _Reactions extends StatelessWidget {
                   borderRadius: BorderRadius.circular(9),
                 )
               : null,
-          child: Text(e, style: const TextStyle(fontSize: 19)),
+          child: ReactionGlyph(e, size: 19),
         ),
       ),
     );
