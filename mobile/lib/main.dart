@@ -265,6 +265,7 @@ part 'app/devices_answer_app.dart';
 part 'app/devices_ask_app.dart';
 part 'app/devices_app.dart';
 part 'app/devices_check_app.dart';
+part 'app/devices_group_photo_app.dart';
 part 'app/devices_inbox_app.dart';
 part 'app/devices_own_app.dart';
 part 'app/devices_receive_app.dart';

@@ -9,6 +9,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart' show sha256;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +47,8 @@ import 'package:kryfo/main.dart'
         kAnswerUnseenBurn,
         AppStateAnswers,
         passOnForTest,
+        ownGroupPhotoTake,
+        AppStateOwnGroupPhoto,
         kOwnHandedMeta,
         ownHandedUids;
 import 'package:kryfo/restore_undo.dart' show takenTables;
@@ -1227,6 +1231,83 @@ void main() {
       expect(await app.passesOnHere('quiet'), isFalse);
       await op('profile', null, {'h': 'scare-raven-rare'});
       expect(await app.passesOnHere(old), isFalse);
+    }, skip: skip);
+  });
+  group('a group photo from my phone', () {
+    tearDown(() => ownGroupPhotoTake = null);
+    final photo = Uint8List.fromList([for (var i = 0; i < 20000; i++) i % 251]);
+    final h = sha256.convert(photo).toString();
+
+    test('my phone tells it to my devices in pieces, a removal in one '
+        'word, and nothing of a group it does not hold', () async {
+      expect(await app.ownGroupPhotoTell('g1', 7, photo), isTrue);
+      final ps = [
+        for (final o in told.ops)
+          if (o.$1 == 'gph') o,
+      ];
+      expect(ps, hasLength(3));
+      expect(ps.every((o) => o.$2 == 'g:g1'), isTrue);
+      expect([for (final o in ps) o.$3['i']], [0, 1, 2]);
+      expect(ps.first.$3['h'], h);
+      expect(ps.first.$3['n'], 3);
+      final back = <int>[
+        for (final o in ps) ...base64Decode(o.$3['d'] as String),
+      ];
+      expect(back, photo);
+      told.ops.clear();
+      expect(await app.ownGroupPhotoTell('g1', 8, null), isTrue);
+      expect(told.ops.single.$3, {'v': 8, 'x': 1});
+      told.ops.clear();
+      expect(await app.ownGroupPhotoTell('nowhere', 9, photo), isFalse);
+      expect(told.ops, isEmpty);
+    }, skip: skip);
+
+    test('a device joins the pieces, checks the hash and keeps only a newer '
+        'one; never on the phone, never of a group it does not hold', () async {
+      final kept = <(String, int, Uint8List?)>[];
+      ownGroupPhotoTake = (g, v, b) async {
+        kept.add((g, v, b));
+        return true;
+      };
+      Map<String, Object?> piece(int i, {int v = 7}) => {
+        'v': v,
+        'h': h,
+        'n': 3,
+        'i': i,
+        'd': base64Encode(
+          photo.sublist(i * 8192, i == 2 ? photo.length : (i + 1) * 8192),
+        ),
+      };
+      // the phone takes none
+      expect(await op('gph', 'g:g1', piece(0)), isFalse);
+      linkedRoleForTest = true;
+      expect(await op('gph', 'g:g1', piece(2)), isTrue);
+      expect(await op('gph', 'g:g1', piece(0)), isTrue);
+      expect(kept, isEmpty);
+      expect(await op('gph', 'g:g1', piece(1)), isTrue);
+      expect(kept.single.$1, 'g1');
+      expect(kept.single.$2, 7);
+      expect(kept.single.$3, photo);
+      // the same version again: nothing new
+      expect(await op('gph', 'g:g1', piece(0)), isTrue);
+      expect(kept, hasLength(1));
+      // pieces that do not hash to what they say: kept nowhere
+      expect(
+        await op('gph', 'g:g1', {
+          'v': 9,
+          'h': '0' * 64,
+          'n': 1,
+          'i': 0,
+          'd': 'AAAA',
+        }),
+        isFalse,
+      );
+      expect(kept, hasLength(1));
+      expect(await op('gph', 'g:g1', {'v': 10, 'x': 1}), isTrue);
+      expect(kept.last.$3, isNull);
+      expect(await op('gph', 'g:g1', {'v': 6, 'x': 1}), isTrue);
+      expect(kept, hasLength(2));
+      expect(await op('gph', 'g:nowhere', {'v': 11, 'x': 1}), isFalse);
     }, skip: skip);
   });
 }

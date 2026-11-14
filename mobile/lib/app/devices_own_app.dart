@@ -1318,6 +1318,8 @@ extension AppStateOwn on AppState {
       case 'group':
         if (!chat.group || !linkedRole) return false;
         return _ownGroup(chat.id, a);
+      case 'gph':
+        return _ownGroupPhotoIn(chat, a);
       case 'ungroup':
         if (!chat.group || !linkedRole) return false;
         if (await live.getGroup(chat.id) == null) return false;

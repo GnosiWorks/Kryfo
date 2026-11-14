@@ -58,6 +58,8 @@ const kOwnOps = {
   'answer': '',
   // the phone's word on a device's ask
   'asked': '',
+  // a piece of a group's photo set on the phone, or its removal
+  'gph': '',
 };
 
 /// the ops that end a chat on my other devices: kept until each device
