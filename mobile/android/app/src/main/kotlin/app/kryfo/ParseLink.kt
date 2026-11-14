@@ -51,6 +51,9 @@ open class ParseLink(private val app: Context) {
     // the parse process, started if need be. null when android will not
     // start it in time
     private fun bound(): IBinder? {
+        // gone while nothing ran in it (android took it for the memory) and
+        // the app has not heard yet: a fresh one, and no file is blamed
+        if (synchronized(gate) { binder?.isBinderAlive == false }) drop()
         synchronized(gate) {
             binder?.let { return it }
             if (conn == null) {

@@ -136,16 +136,17 @@ class PdfPages(app: Context, private val link: ParseLink = ParseLink(app)) {
     private fun open(path: String?, first: Boolean): Any? {
         if (path == null) return null
         main.removeCallbacks(idle)
-        val fd = ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY)
+        var fd: ParcelFileDescriptor? = null
         val o = try {
+            fd = ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY)
             openThere(fd, first) ?: throw Refused(ParseWire.UNREADABLE)
         } catch (e: Exception) {
-            try { fd.close() } catch (_: Exception) {}
+            try { fd?.close() } catch (_: Exception) {}
             rest()
             throw e
         }
         val id = next++
-        docs[id] = Doc(fd, first, o.pages, o.remote, link.gen)
+        docs[id] = Doc(fd!!, first, o.pages, o.remote, link.gen)
         return mapOf(
             "id" to id,
             "pages" to o.pages,

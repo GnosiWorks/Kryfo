@@ -48,6 +48,7 @@ class PdfPagesTest {
     private var unbinds = 0
     private var onUnbind: (() -> Unit)? = null
     private var comesUp = true
+    private var alive = true
 
     private val binder = Proxy.newProxyInstance(
         IBinder::class.java.classLoader,
@@ -64,7 +65,8 @@ class PdfPagesTest {
                 reply.setDataPosition(0)
                 true
             }
-            "isBinderAlive", "pingBinder", "unlinkToDeath" -> true
+            "isBinderAlive" -> alive
+            "pingBinder", "unlinkToDeath" -> true
             "hashCode" -> 7
             "equals" -> false
             "toString" -> "parse"
@@ -75,6 +77,7 @@ class PdfPagesTest {
     private val link = object : ParseLink(app) {
         override fun bind(c: ServiceConnection): Boolean {
             binds++
+            alive = true
             if (comesUp) c.onServiceConnected(null, binder)
             return comesUp
         }
@@ -396,6 +399,24 @@ class PdfPagesTest {
         assertEquals(1, unbinds)
         // the next pdf starts a fresh one
         assertEquals(3, (open() as Map<*, *>)["pages"])
+        assertEquals(2, binds)
+    }
+
+    @Test
+    fun aProcessThatWentWhileNothingRanBlamesNoFile() {
+        val id = idOf(open())
+        // android took it for its memory, and the app has not heard yet
+        alive = false
+        there = { code, data, reply ->
+            if (!alive) throw DeadObjectException()
+            honest()(code, data, reply)
+        }
+        calls.clear()
+        val r = render(id) as Map<*, *>
+        assert(r["error"] == null)
+        assertEquals(4, r["w"])
+        // a fresh process, the document opened in it again
+        assertEquals(listOf(ParseWire.OPEN, ParseWire.RENDER), calls)
         assertEquals(2, binds)
     }
 
