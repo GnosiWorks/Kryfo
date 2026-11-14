@@ -14521,13 +14521,13 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart: second line on the send sheet for a big file of a kind Kryfo does not clean (anything but photos and videos)
   ///
   /// In en, this message translates to:
-  /// **'This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.'**
+  /// **'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.'**
   String get fileGoesAsItIs;
 
   /// screens/chat_screen.dart: second line on the question before a big send of several files, some of a kind Kryfo does not clean
   ///
   /// In en, this message translates to:
-  /// **'Photos and videos are cleaned. Other files go as they are.'**
+  /// **'Photos, videos, documents and audio are cleaned. Other files go as they are.'**
   String get fileSomeGoAsTheyAre;
 
   /// widgets/voice_mic.dart: toast when a recording reaches the longest a voice note may be (kVoiceMax, 30 minutes) and stops into the preview by itself
@@ -20121,6 +20121,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favourite GIF {number}'**
   String gifFavTileA11y(String number);
+
+  /// doc_clean/doc_words.dart: one item of the list after "Cleaned before sending:": the author, editors, comment authors and company were removed from a document
+  ///
+  /// In en, this message translates to:
+  /// **'author names'**
+  String get docTraceNames;
+
+  /// doc_clean/doc_words.dart: list item: created, saved and printed dates were removed
+  ///
+  /// In en, this message translates to:
+  /// **'dates'**
+  String get docTraceDates;
+
+  /// doc_clean/doc_words.dart: list item: the app, printer, device or encoder names were removed
+  ///
+  /// In en, this message translates to:
+  /// **'app and device names'**
+  String get docTraceApp;
+
+  /// doc_clean/doc_words.dart: list item: revision ids, older saved versions, editing time and document ids were removed
+  ///
+  /// In en, this message translates to:
+  /// **'edit history'**
+  String get docTraceHistory;
+
+  /// doc_clean/doc_words.dart: list item: folder and template paths (which can hold a user name) were removed
+  ///
+  /// In en, this message translates to:
+  /// **'folder paths'**
+  String get docTracePaths;
+
+  /// doc_clean/doc_words.dart: list item: the small preview picture of the first page was removed
+  ///
+  /// In en, this message translates to:
+  /// **'preview picture'**
+  String get docTracePreview;
+
+  /// doc_clean/doc_words.dart: list item: title, artist, album, cover and comments of an audio file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'song details'**
+  String get docTraceTags;
+
+  /// doc_clean/doc_words.dart: list item: location and camera details of photos inside a document were removed
+  ///
+  /// In en, this message translates to:
+  /// **'photo details'**
+  String get docTracePhotoDetails;
+
+  /// doc_clean/doc_words.dart: list item: custom properties and other details an app or a person put in a file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'other hidden details'**
+  String get docTraceOther;
+
+  /// doc_clean/doc_words.dart: what goes between two items of the list, with its space
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get docListSep;
+
+  /// screens/chat_screen.dart: toast after a document or audio file was cleaned before sending. list is the items above, joined by docListSep
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaned before sending: {list}'**
+  String docCleanedLine(String list);
+
+  /// screens/chat_screen.dart: title of the sheet when a document or audio file could not be cleaned
+  ///
+  /// In en, this message translates to:
+  /// **'Send it as it is?'**
+  String get docSendAsItIsTitle;
+
+  /// screens/chat_screen.dart: line on that sheet, any reason
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this file. It goes exactly as it is.'**
+  String get docCantCleanLine;
+
+  /// screens/chat_screen.dart: line on that sheet when the file is password protected
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.'**
+  String get docCantCleanLocked;
+
+  /// screens/chat_screen.dart: line on that sheet when the file carries a digital signature
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.'**
+  String get docCantCleanSigned;
+
+  /// screens/chat_screen.dart: the button on that sheet that sends the file unchanged
+  ///
+  /// In en, this message translates to:
+  /// **'Send as it is'**
+  String get docSendAsItIs;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

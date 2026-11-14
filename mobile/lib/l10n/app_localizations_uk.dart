@@ -8525,10 +8525,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Цей файл піде як є. Kryfo очищує лише JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 і MOV.';
+  String get fileGoesAsItIs => 'Цей файл піде як є. Kryfo очищує фото, відео, файли PDF, Office і OpenDocument, а також аудіо.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Фото й відео очищуються. Інші файли надсилаються як є.';
+  String get fileSomeGoAsTheyAre => 'Фото, відео, документи й аудіо очищуються. Інші файли надсилаються як є.';
 
   @override
   String get voiceStoppedAtLimit => 'Голосові повідомлення зупиняються на 30 хвилинах. Прослухай і надішли.';
@@ -11779,4 +11779,54 @@ class AppLocalizationsUk extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Обраний GIF $number';
   }
+
+  @override
+  String get docTraceNames => 'імена авторів';
+
+  @override
+  String get docTraceDates => 'дати';
+
+  @override
+  String get docTraceApp => 'назви застосунків і пристроїв';
+
+  @override
+  String get docTraceHistory => 'історія редагувань';
+
+  @override
+  String get docTracePaths => 'шляхи до тек';
+
+  @override
+  String get docTracePreview => 'зображення попереднього перегляду';
+
+  @override
+  String get docTraceTags => 'дані треку';
+
+  @override
+  String get docTracePhotoDetails => 'дані фото';
+
+  @override
+  String get docTraceOther => 'інші приховані дані';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Очищено перед надсиланням: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Надіслати як є?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo не може очистити цей файл. Він піде як є.';
+
+  @override
+  String get docCantCleanLocked => 'Він захищений паролем, тож Kryfo не може його очистити. Він піде як є.';
+
+  @override
+  String get docCantCleanSigned => 'Він підписаний, і очищення зламало б підпис. Він піде як є.';
+
+  @override
+  String get docSendAsItIs => 'Надіслати як є';
 }

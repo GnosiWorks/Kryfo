@@ -8413,10 +8413,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Ce fichier part tel quel. Kryfo ne nettoie que les JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 et MOV.';
+  String get fileGoesAsItIs => 'Ce fichier part tel quel. Kryfo nettoie les photos, les vidéos, les fichiers PDF, Office et OpenDocument, et l’audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Les photos et les vidéos sont nettoyées. Les autres fichiers partent tels quels.';
+  String get fileSomeGoAsTheyAre => 'Les photos, les vidéos, les documents et l’audio sont nettoyés. Les autres fichiers partent tels quels.';
 
   @override
   String get voiceStoppedAtLimit => 'Les messages vocaux s’arrêtent à 30 minutes. Écoutez-le, puis envoyez-le.';
@@ -11650,4 +11650,54 @@ class AppLocalizationsFr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favori $number';
   }
+
+  @override
+  String get docTraceNames => 'noms d\'auteur';
+
+  @override
+  String get docTraceDates => 'dates';
+
+  @override
+  String get docTraceApp => 'noms d\'app et d\'appareil';
+
+  @override
+  String get docTraceHistory => 'historique des modifications';
+
+  @override
+  String get docTracePaths => 'chemins de dossiers';
+
+  @override
+  String get docTracePreview => 'image d\'aperçu';
+
+  @override
+  String get docTraceTags => 'infos du morceau';
+
+  @override
+  String get docTracePhotoDetails => 'infos des photos';
+
+  @override
+  String get docTraceOther => 'autres détails cachés';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Nettoyé avant envoi : $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Envoyer tel quel ?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo ne peut pas nettoyer ce fichier. Il part tel quel.';
+
+  @override
+  String get docCantCleanLocked => 'Il est protégé par un mot de passe, Kryfo ne peut donc pas le nettoyer. Il part tel quel.';
+
+  @override
+  String get docCantCleanSigned => 'Il est signé, et le nettoyer casserait la signature. Il part tel quel.';
+
+  @override
+  String get docSendAsItIs => 'Envoyer tel quel';
 }

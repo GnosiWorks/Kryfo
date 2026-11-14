@@ -9,6 +9,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show ValueNotifier;
 
+import 'doc_clean/doc_clean.dart' show docKindOfFile;
 import 'file_drop.dart' show kFreeFileBytes;
 import 'file_name.dart';
 import 'image_strip.dart' show PictureKind, pictureHead, pictureKind;
@@ -597,16 +598,32 @@ Future<bool> bytesSayIsoVideo(String path) async {
   return f.iso && f.kind == FileKind.video;
 }
 
-/// whether the send lane cleans this file: a picture told by its bytes, or
-/// a video the cleaner walks. anything else goes exactly as it is
-Future<bool> sendLaneCleans(String path, String name) async {
+/// an iso media file with a sound brand (m4a), told by its bytes
+Future<bool> bytesSayIsoAudio(String path) async {
+  final head = await _head(path);
+  if (head == null) return false;
+  final f = factsOf(null, head);
+  return f.iso && f.kind == FileKind.audio;
+}
+
+/// whether the send lane cleans this file: a picture told by its bytes, a
+/// video the cleaner walks, or with [docs] a document or a song the
+/// document cleaner takes (doc_clean/). anything else goes exactly as it is
+Future<bool> sendLaneCleans(
+  String path,
+  String name, {
+  bool docs = true,
+}) async {
   final head = await _head(path);
   if (head == null) return false;
   if (_rawPicture(head) != null) return false;
   if (videoNameNeedsStrip(name)) return true;
   if (pictureKind(head) != PictureKind.other) return true;
   final f = factsOf(null, head);
-  return f.iso && f.kind == FileKind.video;
+  if (f.iso && f.kind == FileKind.video) return true;
+  if (!docs) return false;
+  if (f.iso && f.kind == FileKind.audio) return true;
+  return await runIsolated(() => docKindOfFile(path, name)) != null;
 }
 
 /// an installer by its name, or by its bytes once they have been read

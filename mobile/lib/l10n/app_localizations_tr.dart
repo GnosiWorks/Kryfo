@@ -8415,10 +8415,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Bu dosya olduğu gibi gider. Kryfo yalnızca JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 ve MOV dosyalarını temizler.';
+  String get fileGoesAsItIs => 'Bu dosya olduğu gibi gider. Kryfo fotoğrafları, videoları, PDF, Office ve OpenDocument dosyalarını ve sesi temizler.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Fotoğraflar ve videolar temizlenir. Diğer dosyalar olduğu gibi gönderilir.';
+  String get fileSomeGoAsTheyAre => 'Fotoğraflar, videolar, belgeler ve ses temizlenir. Diğer dosyalar olduğu gibi gönderilir.';
 
   @override
   String get voiceStoppedAtLimit => 'Sesli mesajlar 30 dakikada durur. Dinle, sonra gönder.';
@@ -11636,4 +11636,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Favori GIF $number';
   }
+
+  @override
+  String get docTraceNames => 'yazar adları';
+
+  @override
+  String get docTraceDates => 'tarihler';
+
+  @override
+  String get docTraceApp => 'uygulama ve cihaz adları';
+
+  @override
+  String get docTraceHistory => 'düzenleme geçmişi';
+
+  @override
+  String get docTracePaths => 'klasör yolları';
+
+  @override
+  String get docTracePreview => 'önizleme resmi';
+
+  @override
+  String get docTraceTags => 'şarkı bilgileri';
+
+  @override
+  String get docTracePhotoDetails => 'fotoğraf bilgileri';
+
+  @override
+  String get docTraceOther => 'diğer gizli bilgiler';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Göndermeden önce temizlendi: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Olduğu gibi gönderilsin mi?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo bu dosyayı temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanLocked => 'Parolayla korunuyor, bu yüzden Kryfo onu temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanSigned => 'İmzalı ve temizlemek imzayı bozar. Olduğu gibi gider.';
+
+  @override
+  String get docSendAsItIs => 'Olduğu gibi gönder';
 }

@@ -8413,10 +8413,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Diese Datei geht genau so raus, wie sie ist. Kryfo bereinigt nur JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 und MOV.';
+  String get fileGoesAsItIs => 'Diese Datei geht genau so raus, wie sie ist. Kryfo bereinigt Fotos, Videos, PDF-, Office- und OpenDocument-Dateien sowie Audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Fotos und Videos werden bereinigt. Andere Dateien gehen unverändert raus.';
+  String get fileSomeGoAsTheyAre => 'Fotos, Videos, Dokumente und Audio werden bereinigt. Andere Dateien gehen unverändert raus.';
 
   @override
   String get voiceStoppedAtLimit => 'Sprachnachrichten enden nach 30 Minuten. Hör sie dir an und sende sie dann.';
@@ -11650,4 +11650,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Lieblings-GIF $number';
   }
+
+  @override
+  String get docTraceNames => 'Autorennamen';
+
+  @override
+  String get docTraceDates => 'Datumsangaben';
+
+  @override
+  String get docTraceApp => 'App- und Gerätenamen';
+
+  @override
+  String get docTraceHistory => 'Bearbeitungsverlauf';
+
+  @override
+  String get docTracePaths => 'Ordnerpfade';
+
+  @override
+  String get docTracePreview => 'Vorschaubild';
+
+  @override
+  String get docTraceTags => 'Songangaben';
+
+  @override
+  String get docTracePhotoDetails => 'Fotoangaben';
+
+  @override
+  String get docTraceOther => 'weitere versteckte Angaben';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Vor dem Senden bereinigt: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'So senden, wie sie ist?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo kann diese Datei nicht bereinigen. Sie geht genau so raus, wie sie ist.';
+
+  @override
+  String get docCantCleanLocked => 'Sie ist mit einem Passwort geschützt, daher kann Kryfo sie nicht bereinigen. Sie geht genau so raus, wie sie ist.';
+
+  @override
+  String get docCantCleanSigned => 'Sie ist signiert, und das Bereinigen würde die Signatur brechen. Sie geht genau so raus, wie sie ist.';
+
+  @override
+  String get docSendAsItIs => 'So senden';
 }

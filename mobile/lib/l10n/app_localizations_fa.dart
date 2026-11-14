@@ -8408,10 +8408,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo فقط فایل‌های JPEG، PNG، WebP، HEIC، AVIF، GIF، MP4 و MOV را تمیز می‌کند.';
+  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo عکس‌ها، ویدیوها، فایل‌های PDF، Office و OpenDocument و صدا را تمیز می‌کند.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'عکس‌ها و ویدیوها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
+  String get fileSomeGoAsTheyAre => 'عکس‌ها، ویدیوها، سندها و صداها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
 
   @override
   String get voiceStoppedAtLimit => 'پیام‌های صوتی در ۳۰ دقیقه متوقف می‌شوند. گوش کنید و بعد بفرستید.';
@@ -11630,4 +11630,54 @@ class AppLocalizationsFa extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF برگزیده $number';
   }
+
+  @override
+  String get docTraceNames => 'نام نویسندگان';
+
+  @override
+  String get docTraceDates => 'تاریخ‌ها';
+
+  @override
+  String get docTraceApp => 'نام برنامه و دستگاه';
+
+  @override
+  String get docTraceHistory => 'تاریخچهٔ ویرایش';
+
+  @override
+  String get docTracePaths => 'مسیر پوشه‌ها';
+
+  @override
+  String get docTracePreview => 'تصویر پیش‌نمایش';
+
+  @override
+  String get docTraceTags => 'اطلاعات آهنگ';
+
+  @override
+  String get docTracePhotoDetails => 'اطلاعات عکس‌ها';
+
+  @override
+  String get docTraceOther => 'جزئیات پنهان دیگر';
+
+  @override
+  String get docListSep => '، ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'پیش از فرستادن تمیز شد: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'همان‌طور که هست فرستاده شود؟';
+
+  @override
+  String get docCantCleanLine => 'Kryfo نمی‌تواند این فایل را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanLocked => 'با رمز محافظت شده است، پس Kryfo نمی‌تواند آن را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanSigned => 'امضا شده است و تمیز کردنش امضا را می‌شکند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docSendAsItIs => 'همان‌طور که هست بفرست';
 }

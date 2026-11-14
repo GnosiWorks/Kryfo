@@ -8361,10 +8361,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'File ini dikirim apa adanya. Kryfo hanya membersihkan JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4, dan MOV.';
+  String get fileGoesAsItIs => 'File ini dikirim apa adanya. Kryfo membersihkan foto, video, file PDF, Office, dan OpenDocument, serta audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Foto dan video dibersihkan. File lain dikirim apa adanya.';
+  String get fileSomeGoAsTheyAre => 'Foto, video, dokumen, dan audio dibersihkan. File lain dikirim apa adanya.';
 
   @override
   String get voiceStoppedAtLimit => 'Pesan suara berhenti di 30 menit. Dengarkan dulu, lalu kirim.';
@@ -11580,4 +11580,54 @@ class AppLocalizationsId extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorit $number';
   }
+
+  @override
+  String get docTraceNames => 'nama penulis';
+
+  @override
+  String get docTraceDates => 'tanggal';
+
+  @override
+  String get docTraceApp => 'nama aplikasi dan perangkat';
+
+  @override
+  String get docTraceHistory => 'riwayat edit';
+
+  @override
+  String get docTracePaths => 'jalur folder';
+
+  @override
+  String get docTracePreview => 'gambar pratinjau';
+
+  @override
+  String get docTraceTags => 'detail lagu';
+
+  @override
+  String get docTracePhotoDetails => 'detail foto';
+
+  @override
+  String get docTraceOther => 'detail tersembunyi lainnya';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Dibersihkan sebelum dikirim: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Kirim apa adanya?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo tidak bisa membersihkan file ini. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanLocked => 'File ini dilindungi kata sandi, jadi Kryfo tidak bisa membersihkannya. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanSigned => 'File ini ditandatangani, dan membersihkannya akan merusak tanda tangannya. File ini dikirim apa adanya.';
+
+  @override
+  String get docSendAsItIs => 'Kirim apa adanya';
 }

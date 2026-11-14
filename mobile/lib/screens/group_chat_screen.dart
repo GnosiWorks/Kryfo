@@ -148,6 +148,7 @@ import '../widgets/earlier_chip.dart';
 import '../group_send_watch.dart';
 import '../media_send.dart' show cancelMediaSend, mediaInflight;
 import '../clean_media.dart';
+import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
 import '../widgets/kryfo_avatar.dart';
 import '../widgets/burn_fade.dart';
@@ -3494,7 +3495,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // one that cannot be read through, or still reads as anything after,
     // is not sent. a raw picture is never walked as a video. the copy is
     // made and cleaned out of the media folder and only moved in clean
-    final done = await copyForSend(src, dest.path, name: name, raw: raw);
+    var done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // a document or a song that cannot be cleaned goes only when asked
+    if (done.path == null && done.doc) {
+      if (!mounted || !await askSendAsItIs(context, done.fail)) return null;
+      if (!await _stillHere()) return null;
+      done = await copyForSend(src, dest.path, name: name, asItIs: true);
+    }
     final at = done.path;
     if (at == null) {
       if (mounted) {
@@ -3507,6 +3514,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       return null;
     }
+    final cleaned = docCleanedLine(done.removed);
+    if (cleaned != null && mounted) showHaloToast(context, cleaned);
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
     if (mounted) await warmSentPreview(context, at, done.name);

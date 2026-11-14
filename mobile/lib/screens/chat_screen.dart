@@ -126,6 +126,7 @@ import '../widgets/earlier_chip.dart';
 import '../media_send.dart'
     show sendChunkedMediaTo, cancelMediaSend, mediaInflight, mediaSendsTick;
 import '../clean_media.dart';
+import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
 import '../widgets/desk_select.dart';
 import '../widgets/decode_px.dart';
@@ -5322,7 +5323,12 @@ class _ChatScreenState extends State<ChatScreen>
     // made and cleaned out of the media folder and only moved in clean. a
     // picture it cannot clean is drawn again as a clean jpeg, or goes as it
     // is, never asked about (copyForSend)
-    final done = await copyForSend(src, dest.path, name: name, raw: raw);
+    var done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // a document or a song that cannot be cleaned goes only when asked
+    if (done.path == null && done.doc) {
+      if (!mounted || !await askSendAsItIs(context, done.fail)) return null;
+      done = await copyForSend(src, dest.path, name: name, asItIs: true);
+    }
     final at = done.path;
     if (at == null) {
       if (mounted) {
@@ -5333,6 +5339,8 @@ class _ChatScreenState extends State<ChatScreen>
       }
       return null;
     }
+    final cleaned = docCleanedLine(done.removed);
+    if (cleaned != null && mounted) showHaloToast(context, cleaned);
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
     if (mounted) await warmSentPreview(context, at, done.name);

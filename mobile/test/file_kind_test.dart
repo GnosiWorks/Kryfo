@@ -152,7 +152,7 @@ void main() {
       expect(facts.kind, FileKind.pdf);
     });
 
-    test('a renamed mp4 is walked by the cleaner, a pdf is not', () async {
+    test('a renamed mp4 is walked by the cleaner, a pdf and a song are cleaned too', () async {
       final mp4 = File('${tmp.path}/clip.bin')..writeAsBytesSync(_ftyp('isom'));
       final pdf = File('${tmp.path}/a.pdf')..writeAsBytesSync(_pdf);
       final jpg = File('${tmp.path}/a.dat')..writeAsBytesSync(_jpeg);
@@ -162,8 +162,13 @@ void main() {
       expect(await bytesSayIsoVideo(pdf.path), isFalse);
       expect(await sendLaneCleans(mp4.path, 'clip.bin'), isTrue);
       expect(await sendLaneCleans(jpg.path, 'a.dat'), isTrue);
-      expect(await sendLaneCleans(pdf.path, 'a.pdf'), isFalse);
-      expect(await sendLaneCleans(song.path, 's.m4a'), isFalse);
+      expect(await sendLaneCleans(pdf.path, 'a.pdf'), isTrue);
+      expect(await sendLaneCleans(song.path, 's.m4a'), isTrue);
+      // a save cleans pictures and videos alone
+      expect(await sendLaneCleans(pdf.path, 'a.pdf', docs: false), isFalse);
+      expect(await sendLaneCleans(song.path, 's.m4a', docs: false), isFalse);
+      final txt = File('${tmp.path}/a.txt')..writeAsStringSync('hello there');
+      expect(await sendLaneCleans(txt.path, 'a.txt'), isFalse);
     });
   });
 

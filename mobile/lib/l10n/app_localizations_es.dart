@@ -8414,10 +8414,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Este archivo sale tal cual. Kryfo solo limpia JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 y MOV.';
+  String get fileGoesAsItIs => 'Este archivo sale tal cual. Kryfo limpia fotos, vídeos, archivos PDF, Office y OpenDocument, y audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Las fotos y los vídeos se limpian. Los demás archivos se envían tal cual.';
+  String get fileSomeGoAsTheyAre => 'Las fotos, los vídeos, los documentos y el audio se limpian. Los demás archivos se envían tal cual.';
 
   @override
   String get voiceStoppedAtLimit => 'Las notas de voz se detienen a los 30 minutos. Escúchala y luego envíala.';
@@ -11651,4 +11651,54 @@ class AppLocalizationsEs extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorito $number';
   }
+
+  @override
+  String get docTraceNames => 'nombres de autor';
+
+  @override
+  String get docTraceDates => 'fechas';
+
+  @override
+  String get docTraceApp => 'nombres de app y dispositivo';
+
+  @override
+  String get docTraceHistory => 'historial de edición';
+
+  @override
+  String get docTracePaths => 'rutas de carpetas';
+
+  @override
+  String get docTracePreview => 'imagen de vista previa';
+
+  @override
+  String get docTraceTags => 'datos de la canción';
+
+  @override
+  String get docTracePhotoDetails => 'datos de fotos';
+
+  @override
+  String get docTraceOther => 'otros datos ocultos';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Limpiado antes de enviar: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => '¿Enviarlo tal cual?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo no puede limpiar este archivo. Sale tal cual.';
+
+  @override
+  String get docCantCleanLocked => 'Está protegido con contraseña, así que Kryfo no puede limpiarlo. Sale tal cual.';
+
+  @override
+  String get docCantCleanSigned => 'Está firmado, y limpiarlo rompería la firma. Sale tal cual.';
+
+  @override
+  String get docSendAsItIs => 'Enviar tal cual';
 }

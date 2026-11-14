@@ -50,7 +50,8 @@ Future<void> saveReceivedFile(
     final shown = safeFileName(name, facts: facts);
     String? from = path;
     // an app installer is never media, whatever it is called
-    if (!facts.installer && await sendLaneCleans(path, name ?? '')) {
+    if (!facts.installer &&
+        await sendLaneCleans(path, name ?? '', docs: false)) {
       final out = await cleanedForSave(
         path,
         name,

@@ -8408,10 +8408,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.';
+  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Photos and videos are cleaned. Other files go as they are.';
+  String get fileSomeGoAsTheyAre => 'Photos, videos, documents and audio are cleaned. Other files go as they are.';
 
   @override
   String get voiceStoppedAtLimit => 'Voice notes stop at 30 minutes. Listen to it, then send it.';
@@ -11645,4 +11645,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Favourite GIF $number';
   }
+
+  @override
+  String get docTraceNames => 'author names';
+
+  @override
+  String get docTraceDates => 'dates';
+
+  @override
+  String get docTraceApp => 'app and device names';
+
+  @override
+  String get docTraceHistory => 'edit history';
+
+  @override
+  String get docTracePaths => 'folder paths';
+
+  @override
+  String get docTracePreview => 'preview picture';
+
+  @override
+  String get docTraceTags => 'song details';
+
+  @override
+  String get docTracePhotoDetails => 'photo details';
+
+  @override
+  String get docTraceOther => 'other hidden details';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Cleaned before sending: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Send it as it is?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo can\'t clean this file. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanLocked => 'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanSigned => 'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.';
+
+  @override
+  String get docSendAsItIs => 'Send as it is';
 }

@@ -76,7 +76,12 @@ Future<NoteReady> readyNoteFile(String src, String picked) async {
   final raw = (await readFileFactsFresh(src, name))?.raw ?? false;
   final uid = newMsgUid();
   final dest = File('${(await _folder()).path}/f_$uid${typeLeaf(name)}');
-  final done = await copyForSend(src, dest.path, name: name, raw: raw);
+  var done = await copyForSend(src, dest.path, name: name, raw: raw);
+  // a document or a song that cannot be cleaned stays in notes as it is:
+  // they stay on this phone, and a send from them asks again
+  if (done.path == null && done.doc) {
+    done = await copyForSend(src, dest.path, name: name, asItIs: true);
+  }
   final at = done.path;
   if (at == null) {
     return _say(
