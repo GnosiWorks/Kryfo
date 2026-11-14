@@ -167,7 +167,8 @@ it has to agree with the release:
   (whisper.lock's commit, v1.9.5; fdroiddata's `srclibs/whisper.cpp.yml` is `RepoType: git`,
   `Repo: https://github.com/ggml-org/whisper.cpp.git`), in `prebuild:`
   `KV_WHISPER_DIR=$$whisper.cpp$$ bash ../engine/voice/native/fetch-whisper.sh` (it checks the
-  checkout is the pinned commit and clean, then unpacks it with git archive), `scandelete:`
+  checkout holds the pinned commit, unpacks that commit with git archive and checks the files
+  against the commit's tree; the build.gradle files f-droid rewrites in the srclib do not matter), `scandelete:`
   `engine/voice/native/.third_party/whisper.cpp-d1be6fde11ac6e0407606b4e42fe72d34add8037/models`,
   `.../examples` and `.../bindings` (the test models, three gradle files and a package.json
   without a lock: fdroid scanner 2.4.5 flags nothing else, and the library builds the same

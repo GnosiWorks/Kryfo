@@ -61,8 +61,8 @@ under its sha256.
 `fetch-whisper.sh` unpacks whisper.cpp at the commit in `whisper.lock`,
 checked against the tarball's sha256, into `native/.third_party`.
 `KV_WHISPER_TARBALL` takes a tarball fetched beforehand, `KV_WHISPER_DIR` a
-clean git checkout of the same commit (an f-droid srclib); both give the
-same files. build.sh wants ndk 28.2.13676358 and cmake 3.22.1, the ones
+git checkout that holds the same commit (an f-droid srclib; its working
+tree is never read); both give the same files. build.sh wants ndk 28.2.13676358 and cmake 3.22.1, the ones
 repro/Dockerfile already pins, and builds with prefix maps, no build id,
 16 kb pages and `SOURCE_DATE_EPOCH`.
 
