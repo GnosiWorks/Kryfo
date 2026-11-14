@@ -10,6 +10,7 @@ import 'bidi_safe.dart';
 import 'chat_shots.dart' show ShotsWord, kShotsWire;
 import 'dlog.dart';
 import 'file_drop.dart' show DropFrame, kDropWire;
+import 'format/format_spans.dart';
 import 'group_shots.dart' show GroupShotsWord, kGroupNudgeWire, kGroupShotsWire;
 import 'media_resend.dart';
 import 'profile_photo.dart' show PhotoFrame, kPhotoWire;
@@ -119,8 +120,11 @@ class UnwrappedMessage {
   final String? powText;
   // 'sl': sent without sound. an older app reads past it and rings
   final bool silent;
+  // 'fm': the words' formatting, checked against them (format_spans.dart)
+  final List<FormatSpan> format;
   UnwrappedMessage(
     this.message, {
+    this.format = const [],
     this.powText,
     this.silent = false,
     this.secure = false,
@@ -287,8 +291,57 @@ class GroupControl {
 class ReactionFrame {
   final String targetUid; // the msg_uid this reaction applies to
   final String emoji; // '' means remove the reactor's reaction
-  const ReactionFrame({required this.targetUid, required this.emoji});
+  // held for the big effect: the far side plays it once ('x')
+  final bool big;
+  const ReactionFrame({
+    required this.targetUid,
+    required this.emoji,
+    this.big = false,
+  });
+
+  /// a queued body ([reactBody]) made into a frame
+  factory ReactionFrame.ofBody(String targetUid, String body) {
+    final (emoji, big) = reactBodyParts(body);
+    return ReactionFrame(targetUid: targetUid, emoji: emoji, big: big);
+  }
+
+  // fokia goes as the seal with a 'k': an older kryfo shows the seal
+  Map<String, Object> toWire() => {
+    'u': targetUid,
+    'e': emoji,
+    if (big && emoji.isNotEmpty) 'x': 1,
+    if (emoji == kFokia) 'k': 'fokia',
+  };
+
+  static ReactionFrame fromWire(Map raw) {
+    final e = (raw['e'] as String?) ?? '';
+    return ReactionFrame(
+      targetUid: (raw['u'] as String?) ?? '',
+      emoji: raw['k'] == 'fokia' && e.isNotEmpty ? kFokia : e,
+      big: raw['x'] == 1 && e.isNotEmpty,
+    );
+  }
 }
+
+/// the fokia reaction, as this app keeps it and as an older one shows it
+const kFokia = '\u{1F9AD}';
+
+// a queued reaction held for its big effect: the emoji, then this. it never
+// leaves the phone as it is ([ReactionFrame.toWire] splits it)
+const _bigMark = '\u0001x';
+
+/// what a reaction queues as: the emoji, marked when held
+String reactBody(String emoji, {bool big = false}) =>
+    big && emoji.isNotEmpty ? '$emoji$_bigMark' : emoji;
+
+/// a queued body as its emoji and whether it was held
+(String, bool) reactBodyParts(String body) => body.endsWith(_bigMark)
+    ? (body.substring(0, body.length - _bigMark.length), true)
+    : (body, false);
+
+/// the ranges a message of ours goes with, by its uid: set by the app, so
+/// a retry from the outbox carries them too. null in tests and tools
+Future<List<FormatSpan>?> Function(String msgUid)? formatForWire;
 
 // a vote on a poll. choices are option numbers; none takes the vote back.
 // seq only goes up for one voter on one poll: the highest one held wins.
@@ -468,7 +521,24 @@ Future<String> wrapMessage(
   }
   if (msgUid != null) body['u'] = msgUid;
   if (reaction != null) {
-    body['r'] = {'u': reaction.targetUid, 'e': reaction.emoji};
+    final (emoji, big) = reactBodyParts(reaction.emoji);
+    body['r'] = ReactionFrame(
+      targetUid: reaction.targetUid,
+      emoji: emoji,
+      big: big || reaction.big,
+    ).toWire();
+  }
+  // a message's formatting beside its plain words: an older kryfo reads past
+  // it. only on the message itself, never on a frame about another
+  final fmLook = formatForWire;
+  if (msgUid != null &&
+      fmLook != null &&
+      plain.isNotEmpty &&
+      reaction == null &&
+      edit == null &&
+      unsend == null) {
+    final fm = spansToWire(await fmLook(msgUid) ?? const []);
+    if (fm != null) body[kFormatWire] = fm;
   }
   if (pin != null) {
     body['pn'] = {'u': pin.targetUid, 'p': pin.pinned ? 1 : 0};
@@ -551,12 +621,7 @@ UnwrappedMessage unwrapMessage(String wrapped) {
         unmarkedJson(sent, skip: const {'i', 'f'}) as Map<String, dynamic>;
     ReactionFrame? reaction;
     final rRaw = json['r'];
-    if (rRaw is Map) {
-      reaction = ReactionFrame(
-        targetUid: (rRaw['u'] as String?) ?? '',
-        emoji: (rRaw['e'] as String?) ?? '',
-      );
-    }
+    if (rRaw is Map) reaction = ReactionFrame.fromWire(rRaw);
     PinFrame? pin;
     final pnRaw = json['pn'];
     if (pnRaw is Map) {
@@ -619,8 +684,16 @@ UnwrappedMessage unwrapMessage(String wrapped) {
     if (pvRaw is Map) {
       preview = pvRaw.map((k, v) => MapEntry(k.toString(), v.toString()));
     }
+    final words = (json['m'] as String?) ?? '';
+    final rawWords = sent['m'] is String ? sent['m'] as String : words;
     return UnwrappedMessage(
-      (json['m'] as String?) ?? '',
+      words,
+      // checked against the words as sent, then moved to the words as kept
+      format: spansAfterRemoval(
+        spansFromWire(json[kFormatWire], rawWords),
+        rawWords,
+        words,
+      ),
       powText: sent['m'] as String?,
       senderHaloId: json['h'] as String?,
       senderAvatar: (json['av'] as num?)?.toInt(),

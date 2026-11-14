@@ -516,6 +516,11 @@ mixin _MessageRows {
       where: 'msg_uid = ? AND sticker IS NULL$only',
       whereArgs: args,
     );
+    // an edit carries plain words: the old formatting does not fit them
+    // (format_rows.dart makes the table on first use)
+    try {
+      await db.delete('msg_format', where: 'msg_uid = ?', whereArgs: [msgUid]);
+    } on DatabaseException catch (_) {}
     // an opener that goes again goes as it reads now
     await db.update(
       'opener_again',

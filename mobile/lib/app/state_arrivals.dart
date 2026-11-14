@@ -729,6 +729,7 @@ extension AppStateArrivals on AppState {
       } else {
         await db.addReaction(r.targetUid, senderHaloId, r.emoji, at: arrivedAt);
       }
+      await oweReplay(db, r, senderHaloId);
       changed();
       return to;
     }
@@ -1426,6 +1427,10 @@ extension AppStateArrivals on AppState {
             accepted: senderAccepted,
           ),
     );
+    // its formatting, when it came with some and its words are as sent
+    if (sticker == null && text == env.message) {
+      await keepArrivedFormat(db, env.msgUid, text, env.format);
+    }
     changed();
     if (sliced != null) await db.dropMediaChunks(sliced);
     // an end filed while this one was: it goes with the rest

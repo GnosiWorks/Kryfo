@@ -296,11 +296,18 @@ extension AppStateMessages on AppState {
   // a reaction in a 1:1 chat, empty to take it off. queued like a pin.
   // none for someone blocked. on a row a block kept from going it waits
   // for the tap, as an edit does
-  Future<void> reactInChat(String peer, String uid, String emoji) async {
+  // [big]: held for its effect, which the far side plays once
+  Future<void> reactInChat(
+    String peer,
+    String uid,
+    String emoji, {
+    bool big = false,
+  }) async {
     if (await blockedAnywhere(peer)) return;
-    await session.queueReaction(uid, peer, emoji);
+    final body = reactBody(emoji, big: big);
+    await session.queueReaction(uid, peer, body);
     if (await session.heldBack(uid)) return;
-    await _frameNow(peer, uid, kFrameReaction, emoji);
+    await _frameNow(peer, uid, kFrameReaction, body);
   }
 
   Future<void> _frameNow(
