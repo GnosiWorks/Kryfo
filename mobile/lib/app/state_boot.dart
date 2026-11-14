@@ -486,6 +486,7 @@ extension AppStateBoot on AppState {
     unawaited(notifPlugin.cancel(id: 0x7ffffffe).catchError((_) {}));
 
     unawaited(_fillSearch());
+    unawaited(_fillFiles());
     if (kDebugMode) unawaited(maybeRunSearchBench());
     // periodic sweep: delete messages whose burn_at has passed. a sweep
     // that keeps failing means burned messages are staying, which the
