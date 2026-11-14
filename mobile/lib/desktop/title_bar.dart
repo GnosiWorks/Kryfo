@@ -419,7 +419,7 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
           spacing: gnome ? 12 : 0,
           children: buttons,
         );
-        Widget bar = Container(
+        final bar = Container(
           key: _barKey,
           height: deskBarHeight(w.style),
           color: HaloColors.surface,
@@ -429,10 +429,13 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
             textDirection: TextDirection.ltr,
             child: Stack(
               children: [
+                // behind the buttons: a click on one never meets the drag
+                // or the double click
+                if (gnome) const Positioned.fill(child: _GnomeDrag()),
                 Positioned.fill(
                   left: sideRoom,
                   right: sideRoom,
-                  child: Center(child: middle),
+                  child: IgnorePointer(child: Center(child: middle)),
                 ),
                 if (start.isNotEmpty)
                   Positioned(
@@ -451,7 +454,6 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
             ),
           ),
         );
-        if (gnome) bar = _GnomeDrag(child: bar);
         return bar;
       },
     );
@@ -461,8 +463,7 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
 // gnome leaves the bar's drag, double click and menu to the app: the
 // runner does each the way the person set it
 class _GnomeDrag extends StatelessWidget {
-  const _GnomeDrag({required this.child});
-  final Widget child;
+  const _GnomeDrag();
 
   @override
   Widget build(BuildContext context) => Listener(
@@ -470,10 +471,9 @@ class _GnomeDrag extends StatelessWidget {
       if (e.buttons == kSecondaryMouseButton) _ask('windowMenu');
     },
     child: GestureDetector(
-      behavior: HitTestBehavior.translucent,
+      behavior: HitTestBehavior.opaque,
       onPanStart: (_) => _ask('windowDrag'),
       onDoubleTap: () => _ask('windowDouble'),
-      child: child,
     ),
   );
 }

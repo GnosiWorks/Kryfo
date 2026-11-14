@@ -283,4 +283,40 @@ void main() {
     // the double tap's timer
     await t.pump(const Duration(milliseconds: 400));
   });
+
+  testWidgets('gnome: a button answers at once and never meets the drag', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    _window(style: 'gnome', layout: 'appmenu:minimize,maximize,close');
+    await t.pumpWidget(_app());
+    await t.pump();
+    final close = find.bySemanticsLabel(l10n.commonClose);
+    final min = find.bySemanticsLabel(l10n.deskBarMinimize);
+    // one click: closed now, not after a double click's wait
+    await t.tap(close);
+    await t.pump();
+    expect(calls, ['windowClose']);
+    calls.clear();
+    // a quick double click on close closes, it never maximizes
+    await t.tap(close);
+    await t.pump(const Duration(milliseconds: 60));
+    await t.tap(close);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(calls, ['windowClose', 'windowClose']);
+    calls.clear();
+    // a shaky click on a button presses it, it does not drag the window
+    await t.drag(min, const Offset(6, 0));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(calls, isNot(contains('windowDrag')));
+    calls.clear();
+    // the bar's empty room still double clicks and drags
+    await t.tapAt(const Offset(400, 20));
+    await t.pump(const Duration(milliseconds: 60));
+    await t.tapAt(const Offset(400, 20));
+    await t.pump();
+    expect(calls, ['windowDouble']);
+    await t.pump(const Duration(milliseconds: 400));
+    handle.dispose();
+  });
 }
