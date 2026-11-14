@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# kryfo-parse: the desktop process that reads files nobody vouches for, so
+# no parser of theirs ever loads into the app. it locks itself down before
+# it reads a byte and talks over its two pipes only
+[package]
+name = "kryfo_parse"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "kryfo-parse"
+path = "src/main.rs"
+
+[features]
+# calls the sandbox must stop, for tests/sandbox.rs only, never in a build
+probe = []
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2.175"
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+overflow-checks = true
+
+[profile.dev]
+panic = "abort"
+
+[dev-dependencies]
+libc = "0.2.175"
