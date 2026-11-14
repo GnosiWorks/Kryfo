@@ -223,7 +223,10 @@ class _ComposerPlusState extends State<ComposerPlus> {
     final box = bar is RenderBox && bar.hasSize ? bar : me;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final at = me.localToGlobal(Offset.zero, ancestor: box);
-    FocusManager.instance.primaryFocus?.unfocus();
+    // a phone's keyboard goes down; a computer gets the field back if the
+    // sheet closes with nothing picked
+    final had = FocusManager.instance.primaryFocus;
+    had?.unfocus();
     setState(() => _open = true);
     final act = await Navigator.of(context).push(
       _PlusRoute(
@@ -240,6 +243,9 @@ class _ComposerPlusState extends State<ComposerPlus> {
       ),
     );
     if (mounted) setState(() => _open = false);
+    if (act == null && onDesktop && had != null && had.context != null) {
+      had.requestFocus();
+    }
     act?.call();
   }
 
