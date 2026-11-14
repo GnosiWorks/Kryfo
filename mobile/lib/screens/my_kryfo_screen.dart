@@ -557,7 +557,7 @@ class _CodeCard extends StatelessWidget {
         style: HaloType.mono(
           size: 10.5,
           weight: FontWeight.w600,
-          color: HaloColors.amber,
+          color: HaloColors.amberText,
         ),
       ),
       open: open,
