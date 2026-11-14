@@ -94,6 +94,12 @@ files differ, the new lines marked `kryfo:`:
   upstream's 19s and 800ms. the relay runners pass 90s and 20s in private
   mode (lanes.go): over tor a pong often takes longer than 800ms, and three
   late ones close the socket.
+- `relay.go`: the ping runs on a goroutine of its own, and a ping whose
+  pong is late while frames kept coming counts as answered. upstream waits
+  for the pong inside the loop that takes frames off the read queue: a
+  catch-up coming faster than it is handled fills the queue, the reader
+  stops, the pong is never read, and three such pings close a socket on a
+  perfect link (TestRelayPingSurvivesAFastCatchup).
 - `relay.go`: `RelayOptions.ClosedHandler` hears every CLOSED's reason.
   a shared socket to our relay (relayhub.go) learns from it that the relay
   still keeps the old req budget and paces under that one.
