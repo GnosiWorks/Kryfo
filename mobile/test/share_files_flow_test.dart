@@ -304,7 +304,13 @@ class _Android {
         )..createSync(recursive: true);
         final name = uri.endsWith('.pdf') ? 'a.pdf' : 'p.png';
         final f = File(p.join(dir.path, name))
-          ..writeAsBytesSync(uri.endsWith('.pdf') ? _pdfBytes : _png);
+          ..writeAsBytesSync(
+            uri.contains('broken')
+                ? _brokenPdf
+                : uri.endsWith('.pdf')
+                ? _pdfBytes
+                : _png,
+          );
         copies.add(f.path);
         return f.path;
     }
@@ -338,7 +344,18 @@ Map<String, Object?> _photo([int n = 1]) => {
   'size': _png.length,
 };
 
+// a pdf with one page and an author: the send lane cleans it
 final _pdfBytes = Uint8List.fromList(
+  ('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n'
+          '2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n'
+          '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 10 10]>>endobj\n'
+          '4 0 obj<</Author(Jane Doe)>>endobj\n'
+          'trailer<</Root 1 0 R/Info 4 0 R>>\n%%EOF\n')
+      .codeUnits,
+);
+
+// one the cleaner cannot read through: it goes only when asked
+final _brokenPdf = Uint8List.fromList(
   '%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'.codeUnits,
 );
 
@@ -537,6 +554,43 @@ void main() {
     await t.tap(find.text(l10n.chatSendIt));
     await settle(t, 100);
     expect(db.saved, ['a.pdf']);
+    expect(android.allGone(), isTrue);
+    await devClose(t);
+  });
+
+  testWidgets('a pdf the cleaner cannot read goes only when asked, as it is', (
+    t,
+  ) async {
+    await home(t);
+    final broken = {..._pdf(), 'uri': 'content://downloads/1/broken.pdf'};
+    await android.share(t, 'f60', [broken]);
+    await settle(t);
+    await pick(t, _amber);
+    await t.tap(find.text(l10n.chatSendIt));
+    await settle(t, 100);
+    expect(find.text(l10n.docSendAsItIsTitle), findsOneWidget);
+    expect(find.text(l10n.docCantCleanLine), findsOneWidget);
+    nothingSent();
+    await t.tap(find.text(l10n.docSendAsItIs));
+    await settle(t, 100);
+    expect(db.saved, ['a.pdf']);
+    expect(android.allGone(), isTrue);
+    await devClose(t);
+  });
+
+  testWidgets('a pdf the cleaner cannot read, cancelled, sends nothing', (
+    t,
+  ) async {
+    await home(t);
+    final broken = {..._pdf(), 'uri': 'content://downloads/1/broken.pdf'};
+    await android.share(t, 'f61', [broken]);
+    await settle(t);
+    await pick(t, _amber);
+    await t.tap(find.text(l10n.chatSendIt));
+    await settle(t, 100);
+    await t.tap(find.text(l10n.commonCancel).last);
+    await settle(t, 100);
+    nothingSent();
     expect(android.allGone(), isTrue);
     await devClose(t);
   });
