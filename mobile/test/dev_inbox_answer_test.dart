@@ -792,6 +792,28 @@ void main() {
       expect(lit, inInclusiveRange(now + 3590 * 1000, now + 3600 * 1000));
     }, skip: skip);
 
+    test('with no device listed a chat open asks nothing, and the last '
+        'removal starts every waiting clock', () async {
+      devPhone();
+      await inbox('answered', 'open');
+      expect(
+        await answer('p:answered', {'u': 'u-t2', 'm': 'an hour', 'b': 3600}),
+        isTrue,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect((await rows('u-t2')).single['burn_at'], kAnswerUnseenBurn);
+      // a device still listed: the removal of another starts nothing
+      await app.answersUnseenGo();
+      expect((await rows('u-t2')).single['burn_at'], kAnswerUnseenBurn);
+      told.listed = const [];
+      await app.answersSeen('answered');
+      expect((await rows('u-t2')).single['burn_at'], kAnswerUnseenBurn);
+      await app.answersUnseenGo();
+      final lit = (await rows('u-t2')).single['burn_at'] as int;
+      final now = DateTime.now().millisecondsSinceEpoch;
+      expect(lit, inInclusiveRange(now + 3590 * 1000, now + 3600 * 1000));
+    }, skip: skip);
+
     test('a device lifts no block on his phone', () async {
       devPhone();
       await inbox('blocked', 'open');

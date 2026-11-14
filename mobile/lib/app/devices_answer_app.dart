@@ -528,9 +528,14 @@ extension AppStateAnswers on AppState {
   /// clocks, now that the chat is open here
   Future<void> answersSeen(String peer) async {
     if (!linkedDevicesOn || linkedRole || sessionQuiet) return;
+    final own = _ownSync;
+    if (own == null) return;
     final Database d;
     final List<Map<String, Object?>> rows;
     try {
+      // no device listed, no computer's answer waits: the last removal
+      // started their clocks (answersUnseenGo)
+      if ((await own.others(kMainIdent)).isEmpty) return;
       d = await live.open();
       rows = await d.query(
         'messages',
@@ -556,6 +561,40 @@ extension AppStateAnswers on AppState {
       );
     }
     chatChanged(peer);
+  }
+
+  /// on his phone, the last device of mine removed: every computer's answer
+  /// still waiting for its chat to be opened starts its clock now, since
+  /// answersSeen asks no more. one still on its way starts it too: it burns
+  /// an hour from now at the earliest (kAnswerBurns)
+  Future<void> answersUnseenGo() async {
+    final own = _ownSync;
+    if (!linkedDevicesOn || own == null || linkedRole || sessionQuiet) return;
+    try {
+      if ((await own.others(kMainIdent)).isNotEmpty) return;
+      final d = await live.open();
+      final rows = await d.query(
+        'messages',
+        columns: ['id', 'peer_id', 'burn_secs'],
+        where: "direction = 'out' AND burn_at = ?",
+        whereArgs: [kAnswerUnseenBurn],
+      );
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final peers = <String>{};
+      for (final r in rows) {
+        final secs = (r['burn_secs'] as num?)?.toInt() ?? 0;
+        await d.update(
+          'messages',
+          {'burn_at': now + secs * 1000},
+          where: 'id = ? AND burn_at = ?',
+          whereArgs: [r['id'], kAnswerUnseenBurn],
+        );
+        peers.add(r['peer_id'] as String);
+      }
+      peers.forEach(chatChanged);
+    } catch (e) {
+      dlog('answers: unseen not started (${e.runtimeType})');
+    }
   }
 
   // a computer past its answers: the devices notice on the home, once
