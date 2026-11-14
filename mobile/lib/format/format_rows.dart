@@ -7,7 +7,7 @@ import 'dart:convert';
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
 import '../dlog.dart';
-import '../main.dart' show HaloDb, session;
+import '../main.dart' show HaloDb, sessionDbOf, sessionDbs;
 import 'format_spans.dart';
 
 final _made = Expando<Future<void>>('format table');
@@ -34,9 +34,11 @@ Future<void> _make(Database db) async {
 
 // the container the uid's row lives in: the vault's when it holds it
 Future<HaloDb> _ofUid(String uid) async {
-  final v = session.vault;
-  if (v != null && await v.messageExists(uid)) return v;
-  return session.primary;
+  final all = sessionDbs();
+  for (final d in all.skip(1)) {
+    if (await d.messageExists(uid)) return d;
+  }
+  return all.first;
 }
 
 /// keeps [spans] for [uid] in [d], or drops what was kept when none
@@ -91,9 +93,7 @@ Future<void> saveFormat(
   String uid,
   List<FormatSpan> spans,
 ) async {
-  final v = session.vault;
-  final d = v != null && session.isHidden(chatId) ? v : session.primary;
-  await saveFormatOn(d, uid, spans);
+  await saveFormatOn(sessionDbOf(chatId), uid, spans);
 }
 
 /// what the session keeps for [uid], unchecked against any text
@@ -123,9 +123,9 @@ Future<Map<String, List<FormatSpan>>> formatsFor(
 ) async {
   final out = <String, List<FormatSpan>>{};
   try {
-    out.addAll(await formatsOn(session.primary, uids));
-    final v = session.vault;
-    if (v != null) out.addAll(await formatsOn(v, uids));
+    for (final d in sessionDbs()) {
+      out.addAll(await formatsOn(d, uids));
+    }
   } catch (e) {
     dlog('format: chat not read (${e.runtimeType})');
   }

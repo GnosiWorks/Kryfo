@@ -520,7 +520,9 @@ mixin _MessageRows {
     // (format_rows.dart makes the table on first use)
     try {
       await db.delete('msg_format', where: 'msg_uid = ?', whereArgs: [msgUid]);
-    } on DatabaseException catch (_) {}
+    } catch (_) {
+      // a store without the table yet has nothing to drop
+    }
     // an opener that goes again goes as it reads now
     await db.update(
       'opener_again',

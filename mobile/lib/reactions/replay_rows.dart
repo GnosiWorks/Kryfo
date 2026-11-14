@@ -4,7 +4,7 @@
 // message. the table is made on first use
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
-import '../main.dart' show HaloDb, session;
+import '../main.dart' show HaloDb, sessionDbs;
 
 final _made = Expando<Future<void>>('replay table');
 
@@ -68,7 +68,7 @@ Future<void> noteReplay(
 /// every effect owed in the session: (uid, emoji)
 Future<List<(String, String)>> owedReplays() async {
   final out = <(String, String)>[];
-  for (final d in [session.primary, ?session.vault]) {
+  for (final d in sessionDbs()) {
     final db = await _open(d);
     for (final r in await db.query('fx_owed', orderBy: 'at ASC')) {
       out.add((r['msg_uid'] as String, r['emoji'] as String));
@@ -79,7 +79,7 @@ Future<List<(String, String)>> owedReplays() async {
 
 /// the effect of [emoji] on [uid] played: it is owed no more
 Future<void> playedReplay(String uid, String emoji) async {
-  for (final d in [session.primary, ?session.vault]) {
+  for (final d in sessionDbs()) {
     final db = await _open(d);
     await db.delete(
       'fx_owed',

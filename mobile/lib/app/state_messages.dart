@@ -417,3 +417,13 @@ extension AppStateMessages on AppState {
     notifyListeners();
   }
 }
+
+/// the open session's databases, the everyday one first: what is kept
+/// beside a row (format_rows.dart, replay_rows.dart) is read in both
+List<HaloDb> sessionDbs() => [session.primary, ?session.vault];
+
+/// the database that holds [chatId]'s rows: the vault's for a hidden chat
+HaloDb sessionDbOf(String chatId) {
+  final v = session.vault;
+  return v != null && session.isHidden(chatId) ? v : session.primary;
+}

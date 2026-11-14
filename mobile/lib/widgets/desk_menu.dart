@@ -760,8 +760,9 @@ class _Reactions extends StatelessWidget {
         onPick: pick,
         autofocus: autofocus,
         radius: const BorderRadius.all(Radius.circular(9)),
+        // seven fit the menu's 220 px at 30 each
         builder: (_) => Container(
-          width: 34,
+          width: 30,
           height: 34,
           alignment: Alignment.center,
           decoration: picked

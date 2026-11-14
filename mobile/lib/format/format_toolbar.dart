@@ -94,7 +94,10 @@ class _FormatBarAnchorState extends State<FormatBarAnchor>
     if (want && _entry == null) {
       final o = Overlay.maybeOf(context);
       if (o == null) return;
-      _entry = OverlayEntry(builder: (_) => _floating());
+      _entry = OverlayEntry(
+        builder: (_) =>
+            Material(type: MaterialType.transparency, child: _floating()),
+      );
       o.insert(_entry!);
       _show.forward(from: 0);
     } else if (!want && _entry != null) {
@@ -592,6 +595,7 @@ class _LinkFieldState extends State<_LinkField>
                   textInputAction: TextInputAction.done,
                   autocorrect: false,
                   enableSuggestions: false,
+                  enableIMEPersonalizedLearning: false,
                   onSubmitted: (_) => _go(),
                   style: HaloType.sans(size: 14, color: HaloColors.text),
                   cursorColor: HaloColors.amber,
