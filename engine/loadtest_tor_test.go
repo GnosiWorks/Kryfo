@@ -30,11 +30,13 @@ import (
 	"bytes"
 	"context"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"io"
 	"log"
 	"math/rand"
 	"net"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -72,20 +74,6 @@ type ltJamTor struct {
 	// circuits being built while jammed
 	pending chan struct{}
 }
-
-func newLtJamTor(t *testing.T, route map[string]string) *ltJamTor {
-	ln, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	s := &ltJamTor{ln: ln, route: route, clients: map[net.Conn]string{}, perSec: map[int64]int{},
-		jamDelay: time.Duration(ltEnv("LT_JAM_MS", 8000)) * time.Millisecond, pending: make(chan struct{}, 32)}
-	t.Cleanup(func() { ln.Close() })
-	go ltAccept(ln, &s.errs, s.serve)
-	return s
-}
-
-func (s *ltJamTor) port() int { return s.ln.Addr().(*net.TCPAddr).Port }
 
 func (s *ltJamTor) serve(c net.Conn) {
 	defer c.Close()
@@ -203,21 +191,115 @@ func (s *ltJamTor) byKind() map[string]int {
 	return out
 }
 
+// the stand-in in a process of its own: two of the three descriptors a
+// stream holds are its, and this one may hold 4,096 at most
+type ltJamChild struct {
+	cmd  *exec.Cmd
+	sock int
+	ctl  string
+	ms   time.Duration
+}
+
+func startLtJamChild(t *testing.T, route map[string]string) *ltJamChild {
+	ctlPort, sockPort := freePort(t), freePort(t)
+	var rs []string
+	for k, v := range route {
+		rs = append(rs, k+"="+v)
+	}
+	cmd := exec.Command(os.Args[0], "-test.run=^TestLtJamChild$")
+	cmd.Env = append(os.Environ(), "LT_JAM_CHILD=1", "LT_JAM_CTL="+strconv.Itoa(ctlPort),
+		"LT_JAM_SOCKS="+strconv.Itoa(sockPort), "LT_JAM_ROUTE="+strings.Join(rs, ","))
+	cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
+	if err := cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { cmd.Process.Kill(); cmd.Wait() })
+	c := &ltJamChild{cmd: cmd, sock: sockPort, ctl: "http://127.0.0.1:" + strconv.Itoa(ctlPort), ms: time.Duration(ltEnv("LT_JAM_MS", 8000)) * time.Millisecond}
+	for i := 0; ; i++ {
+		if _, err := http.Get(c.ctl + "/kind"); err == nil {
+			break
+		}
+		if i > 100 {
+			t.Fatal("the tor stand-in did not start")
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+	return c
+}
+
+func (c *ltJamChild) port() int { return c.sock }
+
+func (c *ltJamChild) get(path string, out any) {
+	r, err := http.Get(c.ctl + path)
+	if err != nil {
+		return
+	}
+	defer r.Body.Close()
+	if out != nil {
+		json.NewDecoder(r.Body).Decode(out)
+	}
+}
+
+func (c *ltJamChild) setJam(on bool) {
+	if on {
+		c.get("/jam?on=1", nil)
+	} else {
+		c.get("/jam?on=0", nil)
+	}
+}
+func (c *ltJamChild) cut() { c.get("/cut", nil) }
+func (c *ltJamChild) byKind() map[string]int {
+	m := map[string]int{}
+	c.get("/kind", &m)
+	return m
+}
+func (c *ltJamChild) take() ltTorTally {
+	var v ltTorTally
+	c.get("/take", &v)
+	return v
+}
+
+// the stand-in's own process, started by startLtJamChild
+func TestLtJamChild(t *testing.T) {
+	if os.Getenv("LT_JAM_CHILD") == "" {
+		t.Skip("the tor stand-in's process only")
+	}
+	route := map[string]string{}
+	for _, kv := range strings.Split(os.Getenv("LT_JAM_ROUTE"), ",") {
+		if k, v, ok := strings.Cut(kv, "="); ok {
+			route[k] = v
+		}
+	}
+	ln, err := net.Listen("tcp", "127.0.0.1:"+os.Getenv("LT_JAM_SOCKS"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &ltJamTor{ln: ln, route: route, clients: map[net.Conn]string{}, perSec: map[int64]int{},
+		jamDelay: time.Duration(ltEnv("LT_JAM_MS", 8000)) * time.Millisecond, pending: make(chan struct{}, 32)}
+	go ltAccept(ln, &s.errs, s.serve)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/jam", func(w http.ResponseWriter, r *http.Request) { s.jam.Store(r.URL.Query().Get("on") == "1") })
+	mux.HandleFunc("/cut", func(w http.ResponseWriter, r *http.Request) { s.cut() })
+	mux.HandleFunc("/kind", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.byKind()) })
+	mux.HandleFunc("/take", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.take()) })
+	http.ListenAndServe("127.0.0.1:"+os.Getenv("LT_JAM_CTL"), mux)
+}
+
 type ltTorTally struct {
-	asked, done, failed, peak, peak1, peak10 int
+	Asked, Done, Failed, Peak, Peak1, Peak10 int
 }
 
 func (s *ltJamTor) take() ltTorTally {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	v := ltTorTally{asked: s.asked, done: s.done, failed: s.failed, peak: s.peak}
+	v := ltTorTally{Asked: s.asked, Done: s.done, Failed: s.failed, Peak: s.peak}
 	for sec, n := range s.perSec {
-		v.peak1 = max(v.peak1, n)
+		v.Peak1 = max(v.Peak1, n)
 		w := 0
 		for i := int64(0); i < 10; i++ {
 			w += s.perSec[sec+i]
 		}
-		v.peak10 = max(v.peak10, w)
+		v.Peak10 = max(v.Peak10, w)
 	}
 	s.asked, s.done, s.failed, s.peak = 0, 0, 0, s.open
 	s.perSec = map[int64]int{}
@@ -293,7 +375,7 @@ func TestLoadTor(t *testing.T) {
 	r2 := newLtRelay(t, "relay2", bin, 0)
 	// straight to the relays, past their fronts: three descriptors a
 	// socket in this process, under the 4,096 it may hold at 2,000 contacts
-	tr := newLtJamTor(t, map[string]string{
+	tr := startLtJamChild(t, map[string]string{
 		ownOnionHost:    strings.TrimPrefix(r1.direct(), "ws://"),
 		secondOnionHost: strings.TrimPrefix(r2.direct(), "ws://"),
 	})
@@ -315,7 +397,7 @@ func TestLoadTor(t *testing.T) {
 		note("FAIL "+f, a...)
 		t.Fail()
 	}
-	note("n=%d private relay=%s jam=%s jam circuits %s within=%s", n, bin, jamFor, tr.jamDelay, within)
+	note("n=%d private relay=%s jam=%s jam circuits %s within=%s", n, bin, jamFor, tr.ms, within)
 
 	// the same addresses and backlog as TestLoadRelay
 	me := testMain()
@@ -472,7 +554,7 @@ func TestLoadTor(t *testing.T) {
 		fds, gor := peaks.take()
 		cpu, wall := ltCPU()-cpu0, time.Since(wall0)
 		cpu0, wall0 = ltCPU(), time.Now()
-		note("%s: tor connects %d (%d through, %d failed), peak %d in 1 s, %d in 10 s; streams open at most %d", phase, v.asked, v.done, v.failed, v.peak1, v.peak10, v.peak)
+		note("%s: tor connects %d (%d through, %d failed), peak %d in 1 s, %d in 10 s; streams open at most %d", phase, v.Asked, v.Done, v.Failed, v.Peak1, v.Peak10, v.Peak)
 		note("%s: cpu %.0f s over %.0f s (%.0f%% of a core, the relays apart); fds at most %d, goroutines at most %d",
 			phase, cpu.Seconds(), wall.Seconds(), 100*cpu.Seconds()/wall.Seconds(), fds, gor)
 		for _, r := range []*ltRelay{r1, r2} {
@@ -521,12 +603,12 @@ func TestLoadTor(t *testing.T) {
 	tally("1 cold start")
 
 	// 2: the guard jams
-	tr.jam.Store(true)
+	tr.setJam(true)
 	tr.cut()
 	t2 := time.Now()
 	time.Sleep(jamFor)
 	note("2 jam: streams open at the jam's end, by where: %v", tr.byKind())
-	tr.jam.Store(false)
+	tr.setJam(false)
 	tally("2a while jammed")
 	t2b := time.Now()
 	marks, evs := someOf(1)
