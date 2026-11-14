@@ -6,9 +6,10 @@
 # copies to the root of public/. the version has to be the one in
 # site/l10n/release.json, and the key the one the app pins.
 #
-#   scripts/sign-version.sh 0.5.1 ~/offline/kryfo-version.pem [site folder]
-#   scripts/sign-version.sh --pubkey ~/offline/kryfo-version.pem
+#   scripts/sign-version.sh 0.5.1 <stick>/kryfo-version.key [site folder]
+#   scripts/sign-version.sh --pubkey <stick>/kryfo-version.key
 #
+# the key is the offline key (kryfo-version.key on the offline stick).
 # the site folder defaults to site/ in this checkout. --pubkey prints the
 # public half the app must pin. KRYFO_VERSION_KEY_PASS in the environment
 # skips the passphrase prompt.

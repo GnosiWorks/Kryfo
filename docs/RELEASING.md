@@ -53,11 +53,13 @@ commit it as `X.Y.Z`. no tag yet.
 ## update notice
 
 copies from the site or github check https://kryfo.app/version.json once a
-day over tor. the file is signed with an ed25519 key kept offline.
+day over tor. the file is signed with an ed25519 key kept offline: the
+offline key (kryfo-version.key on the offline stick). `<stick>` below is
+where that stick is mounted.
 
 once, to make the key (outside any git tree, under a passphrase):
 
-    scripts/make-version-key.sh ~/offline/kryfo-version.pem
+    scripts/make-version-key.sh <stick>/kryfo-version.key
 
 it prints the public key: put it in `kVersionPubKeyB64` in
 mobile/lib/update_check.dart, in place of `kVersionKeyPlaceholder`.
@@ -67,8 +69,8 @@ pinned one.
 
 each release, after site/release.py has the new version in release.json:
 
-    scripts/sign-version.sh X.Y.Z ~/offline/kryfo-version.pem [site folder]
-    scripts/sign-version.sh --pubkey ~/offline/kryfo-version.pem
+    scripts/sign-version.sh X.Y.Z <stick>/kryfo-version.key [site folder]
+    scripts/sign-version.sh --pubkey <stick>/kryfo-version.key
 
 the second line has to print the key the app pins. the first writes
 static/version.json and version.json.sig into the site folder (site/ by
