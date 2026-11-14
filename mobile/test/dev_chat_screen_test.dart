@@ -805,6 +805,21 @@ void main() {
     } catch (_) {}
   });
 
+  testWidgets('his + sheet offers no introduction, as his menu does not', (
+    t,
+  ) async {
+    await _world();
+    await _open(t);
+    await t.tap(find.byKey(const ValueKey('plus')));
+    await _beat(t, 700);
+    expect(find.byKey(const ValueKey('plus-photos')), findsOneWidget);
+    expect(find.byKey(const ValueKey('plus-introduce')), findsNothing);
+    expect(find.text(l10n.plusIntroduce), findsNothing);
+    await t.tapAt(const Offset(500, 200));
+    await _beat(t, 400);
+    await _close(t);
+  });
+
   group('before the first message', () {
     testWidgets('his first line, the note and his header, and nothing sent '
         'or listened for, whatever is typed, chosen or left', (t) async {

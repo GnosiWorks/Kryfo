@@ -8702,9 +8702,11 @@ class _ChatScreenState extends State<ChatScreen>
                                     : () => _showAttachSheet(
                                         start: SendTab.files,
                                       ),
-                                // someone blocked is not offered, as in
-                                // the menu
-                                onIntroduce: _blocked ? null : _introduce,
+                                // as in the menu: not for someone blocked,
+                                // never in the developer's chat
+                                onIntroduce: _blocked || _isDev
+                                    ? null
+                                    : _introduce,
                                 introduceWaits: !_accepted,
                                 onStickers: _showStickers,
                                 onCamera: _viaPhone
