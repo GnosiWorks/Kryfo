@@ -240,10 +240,12 @@ Win32Window::MessageHandler(HWND hwnd,
     // layouts there by itself
     case WM_NCMOUSEMOVE:
       if (!custom_frame_) break;
-      if (wparam == HTMAXBUTTON) {
+      if (wparam == static_cast<WPARAM>(HTMAXBUTTON)) {
         if (!max_tracked_) {
-          TRACKMOUSEEVENT track = {sizeof(track), TME_LEAVE | TME_NONCLIENT,
-                                   hwnd, 0};
+          TRACKMOUSEEVENT track{};
+          track.cbSize = sizeof(track);
+          track.dwFlags = TME_LEAVE | TME_NONCLIENT;
+          track.hwndTrack = hwnd;
           max_tracked_ = TrackMouseEvent(&track) != FALSE;
         }
         SetMaxState(max_state_ == 2 ? 2 : 1);
@@ -257,13 +259,13 @@ Win32Window::MessageHandler(HWND hwnd,
       break;
     case WM_NCLBUTTONDOWN:
     case WM_NCLBUTTONDBLCLK:
-      if (custom_frame_ && wparam == HTMAXBUTTON) {
+      if (custom_frame_ && wparam == static_cast<WPARAM>(HTMAXBUTTON)) {
         SetMaxState(2);
         return 0;
       }
       break;
     case WM_NCLBUTTONUP:
-      if (custom_frame_ && wparam == HTMAXBUTTON) {
+      if (custom_frame_ && wparam == static_cast<WPARAM>(HTMAXBUTTON)) {
         bool pressed = max_state_ == 2;
         SetMaxState(1);
         if (pressed) ToggleMaximize();
