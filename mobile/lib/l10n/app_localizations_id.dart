@@ -10695,6 +10695,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get linkedDoOnPhone => 'Lakukan ini di ponselmu.';
 
   @override
+  String get linkedAskSent => 'Dikirim ke ponselmu. Mereka muncul di sini setelah ponselmu menambahkannya.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name sekarang ada di kontakmu.';
+  }
+
+  @override
   String get tipsTitle => 'Dukung Kryfo';
 
   @override

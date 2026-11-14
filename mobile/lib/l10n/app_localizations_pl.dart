@@ -10918,6 +10918,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get linkedDoOnPhone => 'Zrób to na telefonie.';
 
   @override
+  String get linkedAskSent => 'Wysłano na telefon. Ta osoba pojawi się tutaj, gdy telefon ją doda.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name jest teraz w twoich kontaktach.';
+  }
+
+  @override
   String get tipsTitle => 'Wesprzyj Kryfo';
 
   @override

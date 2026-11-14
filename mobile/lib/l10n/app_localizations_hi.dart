@@ -10748,6 +10748,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get linkedDoOnPhone => 'यह अपने फ़ोन पर करें।';
 
   @override
+  String get linkedAskSent => 'आपके फ़ोन पर भेजा गया। फ़ोन के जोड़ते ही वे यहाँ दिखेंगे।';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name अब आपके संपर्कों में हैं।';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo का सहयोग करें';
 
   @override

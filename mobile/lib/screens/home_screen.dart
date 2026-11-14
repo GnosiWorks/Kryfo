@@ -950,8 +950,13 @@ class _HomeHead extends StatelessWidget {
         // between the rounds
         SearchDoor(onTap: onSearch),
         _GearButton(onTap: onSettings),
-        // people are added on the phone a device is linked to
-        if (!linkedRole) _AddScanButton(onTap: onAdd),
+        // a linked device adds people through its phone, once the phone
+        // said it does that; before, they are added on the phone alone
+        ListenableBuilder(
+          listenable: phoneAdds,
+          builder: (_, _) =>
+              addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
+        ),
         const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
         TorHalo(label: true),
       ],

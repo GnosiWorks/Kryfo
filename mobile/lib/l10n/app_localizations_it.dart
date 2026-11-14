@@ -10761,6 +10761,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedDoOnPhone => 'Fallo dal tuo telefono.';
 
   @override
+  String get linkedAskSent => 'Inviato al tuo telefono. Compare qui appena il telefono lo aggiunge.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name è ora nei tuoi contatti.';
+  }
+
+  @override
   String get tipsTitle => 'Sostieni Kryfo';
 
   @override

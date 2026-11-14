@@ -13,7 +13,8 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_guard.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/devices/device_state.dart' show linkedDevicesForTest;
-import 'package:kryfo/main.dart' show LinkKin, linkedRoleForTest, rootNavKey;
+import 'package:kryfo/main.dart'
+    show LinkKin, linkedRoleForTest, phoneAddsForTest, rootNavKey;
 import 'package:kryfo/rooms.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/kryfo_link_text.dart';
@@ -133,6 +134,57 @@ void main() {
     expect(w.door.taken, isEmpty);
     expect(w.kinAsked, isEmpty);
     expect(find.text(l10n.kryfoLinkTextAddThem), findsNothing);
+  });
+
+  // once its phone said it adds for it, an invite is asked about as on a
+  // phone and goes on to the door, which hands it to the phone. a room
+  // stays the phone's
+  testWidgets('a linked device whose phone adds for it asks about an invite '
+      'and hands it on; a room it still sends to its phone', (t) async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    phoneAddsForTest = true;
+    addTearDown(() {
+      linkedRoleForTest = false;
+      linkedDevicesForTest = false;
+      phoneAddsForTest = false;
+    });
+    final w = _World();
+    await w.start(t);
+    await w.open(t, _room());
+    expect(w.result, l10n.linkedLinkOnPhone);
+    expect(w.door.taken, isEmpty);
+    // an invite: nothing before the answer, and a no hands nothing on
+    await w.open(t, _invite);
+    expect(find.text(l10n.kryfoLinkTextAdd('tourist-admit-sun')), findsOne);
+    expect(w.door.taken, isEmpty);
+    await t.tap(find.text(l10n.kryfoLinkTextNotNow));
+    await t.pumpAndSettle();
+    expect(w.result, isNull);
+    expect(w.door.taken, isEmpty);
+    await w.open(t, _invite);
+    await t.tap(find.text(l10n.kryfoLinkTextAddThem));
+    await t.pumpAndSettle();
+    expect(w.door.taken, [_invite]);
+    // never under the lock
+    w.locked = true;
+    await w.open(t, _invite);
+    expect(w.result, isNull);
+    expect(w.door.taken, hasLength(1));
+    // a room pasted into the add sheet is the phone's too
+    w.locked = false;
+    String? own;
+    takeOwnLink(
+      w.ctx,
+      _room(),
+      guard: w.guard,
+      act: w.door.call,
+      here: (_) async => false,
+    ).then((r) => own = r);
+    await t.pumpAndSettle();
+    expect(own, l10n.linkedLinkOnPhone);
+    expect(w.door.taken, hasLength(1));
+    expect(find.text('Night shift'), findsNothing);
   });
 
   testWidgets('an invite from outside asks first, and a no adds no one', (

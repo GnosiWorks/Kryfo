@@ -43,7 +43,10 @@ import 'package:kryfo/main.dart'
         kAnswerNotInbox,
         DeviceHanded,
         kAnswerUnseenBurn,
-        AppStateAnswers;
+        AppStateAnswers,
+        passOnForTest,
+        kOwnHandedMeta,
+        ownHandedUids;
 import 'package:kryfo/restore_undo.dart' show takenTables;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
@@ -94,8 +97,10 @@ class _Told extends OwnSync {
   final inboxes = <Map<String, Object?>?>[];
   final came = <int>[];
 
+  // my desks on my list; a test removes one
+  List<OwnPeer> listed = const [(id: 4, key: 'k', reg: 1)];
   @override
-  Future<List<OwnPeer>> others(int ident) async => [(id: 4, key: 'k', reg: 1)];
+  Future<List<OwnPeer>> others(int ident) async => listed;
 
   // whether my desk said it shows the inbox
   var takesInbox = true;
@@ -107,8 +112,9 @@ class _Told extends OwnSync {
     int ident,
     String kind,
     OwnChat? chat,
-    Map<String, Object?> a,
-  ) async {
+    Map<String, Object?> a, {
+    OwnPeer? only,
+  }) async {
     ops.add((kind, chat == null ? null : ownChatName(chat), a));
     return true;
   }
@@ -146,6 +152,13 @@ class _Told extends OwnSync {
 
 String _f(Map<String, Object?> j) => 'halo/1:${jsonEncode(j)}';
 
+// the app's own seal, as a computer's outbox reaches it
+class _SealIo extends ArrivalIo {
+  @override
+  Future<({int ident, String cipher})> seal(String peer, String plain) =>
+      signalSeal(peer, plain);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final skip = SqliteMem.open() == null ? 'no sqlite on this host' : null;
@@ -171,6 +184,7 @@ void main() {
     String caps = 'dv,pq,ty',
     int shots = 0,
     int accepted = 1,
+    int backPaired = 1,
   }) => s.insert('contacts', {
     'halo_id': id,
     'onion': '',
@@ -178,7 +192,7 @@ void main() {
     'first_seen': 1,
     'last_seen': 1,
     'accepted': accepted,
-    'back_paired': 1,
+    'back_paired': backPaired,
     'ident': 0,
     'ikey': '05${id.hashCode.toRadixString(16).padLeft(8, '0') * 8}',
     'caps': caps,
@@ -213,6 +227,8 @@ void main() {
     await person('carol', shots: 1);
     await person('old-friend', caps: 'ty');
     await person('hid');
+    // accepted, never wrote back: no chat a computer passes on to
+    await person('quiet', backPaired: 0);
     await s.insert('groups', {
       'group_id': 'g1',
       'name': 'Friends',
@@ -288,6 +304,7 @@ void main() {
     useDevKeysForTest(null);
     devInboxForTest = false;
     devAnswersForTest = false;
+    passOnForTest = false;
     answerClock = () => DateTime.now().millisecondsSinceEpoch;
   });
 
@@ -454,9 +471,9 @@ void main() {
       expect((await wired('bob')).single['m'], 'got it');
     }, skip: skip);
 
-    test('nothing outside the inbox: a chat never filed, a hidden one, the '
-        'developer chat, a group, someone blocked; my computer hears it did '
-        'not go', () async {
+    test('nothing outside the inbox or a chat passed on: one who never wrote '
+        'back, a hidden one, the developer chat, a group, someone blocked; my '
+        'computer hears it did not go', () async {
       devPhone();
       await s.insert('support_chats', {
         'halo_id': 'hid',
@@ -468,7 +485,7 @@ void main() {
       // a row the developer chat could leave, filed: still never answered
       await inbox('dev:k1', 'open');
       String uid(String c) => 'u-${c.substring(2).replaceAll(':', '-')}';
-      for (final c in ['p:bob', 'p:hid', 'p:dev:k1', 'p:blocked']) {
+      for (final c in ['p:quiet', 'p:hid', 'p:dev:k1', 'p:blocked']) {
         expect(await answer(c, {'u': uid(c), 'm': 'no'}), isFalse, reason: c);
         expect(await rows(uid(c)), isEmpty, reason: c);
       }
@@ -485,7 +502,7 @@ void main() {
         isFalse,
       );
       expect(refusals().map((r) => (r['c'], r['u'], r['x'])), [
-        for (final c in ['p:bob', 'p:hid', 'p:dev:k1', 'p:blocked'])
+        for (final c in ['p:quiet', 'p:hid', 'p:dev:k1', 'p:blocked'])
           (c, uid(c), kAnswerNotInbox),
       ]);
     }, skip: skip);
@@ -493,14 +510,14 @@ void main() {
     test('a refused answer leaves no key: my computer\'s try again goes once '
         'the chat is in the inbox', () async {
       devPhone();
-      expect(await answer('p:bob', {'u': 'u-again', 'm': 'later'}), isFalse);
+      expect(await answer('p:quiet', {'u': 'u-again', 'm': 'later'}), isFalse);
       expect(await rows('u-again'), isEmpty);
       await s.insert('support_chats', {
-        'halo_id': 'bob',
+        'halo_id': 'quiet',
         'first_at': 7,
         'state': 'open',
       });
-      expect(await answer('p:bob', {'u': 'u-again', 'm': 'later'}), isTrue);
+      expect(await answer('p:quiet', {'u': 'u-again', 'm': 'later'}), isTrue);
       expect((await rows('u-again')).single['plaintext'], 'later');
     }, skip: skip);
 
@@ -879,10 +896,13 @@ void main() {
     );
   });
 
-  test('anyone else\'s phone sends no answer, whatever rows it has', () async {
-    await inbox('answered', 'open');
-    expect(await answer('p:answered', {'u': 'u-o', 'm': 'no'}), isFalse);
+  test('anyone else\'s phone keeps no inbox: rows of one take no waiting chat '
+      'on, and words in one go only as in any chat of mine', () async {
+    await inbox('waiting', 'open', accepted: 0);
+    expect(await answer('p:waiting', {'u': 'u-o', 'm': 'no'}), isFalse);
     expect(await rows('u-o'), isEmpty);
+    final c = await s.query('contacts', where: "halo_id = 'waiting'");
+    expect(c.single['accepted'], 0);
   }, skip: skip);
 
   test('his phone tells my devices it sends their answers', () async {
@@ -891,4 +911,300 @@ void main() {
     final me = told.ops.where((o) => o.$1 == 'profile').single.$3;
     expect(me['oa'], isTrue);
   }, skip: skip);
+
+  group('any phone of mine passes on', () {
+    // a contact who wrote back, on an older Kryfo: a computer cannot reach
+    // them itself
+    const old = 'old-friend';
+
+    test('a computer\'s words to someone it cannot reach go as mine, its '
+        'words alone, and take no chat on as the inbox does', () async {
+      expect(
+        await answer('p:$old', {
+          'u': 'u-po1',
+          'm': 'see you at six',
+          'w': 1,
+          'h': 'desk-made-up',
+          'x': 'x-desk',
+          'pw': 9,
+          'cp': 'dv',
+          'b': 3600,
+        }),
+        isTrue,
+      );
+      final r = (await rows('u-po1')).single;
+      expect(r['direction'], 'out');
+      expect(r['plaintext'], 'see you at six');
+      expect(r['burn_at'], kAnswerUnseenBurn);
+      final w = [
+        for (final j in await wired(old))
+          if (j['u'] != null) j,
+      ];
+      expect(w.single['m'], 'see you at six');
+      expect(w.single['h'], 'me');
+      expect(w.single.containsKey('pw'), isFalse);
+      expect(w.single.containsKey('cp'), isFalse);
+      expect(w.single['x'], isNot('x-desk'));
+      expect(await s.query('support_chats'), isEmpty);
+      // an edit and a take-back of its words go too
+      expect(
+        await answer('p:$old', {
+          'ed': {'u': 'u-po1', 'm': 'see you at seven'},
+        }),
+        isTrue,
+      );
+      expect((await rows('u-po1')).single['plaintext'], 'see you at seven');
+      expect(await answer('p:$old', {'un': 'u-po1'}), isTrue);
+      expect(await rows('u-po1'), isEmpty);
+      expect(refusals(), isEmpty);
+    }, skip: skip);
+
+    test('never screenshots blocked, one who never wrote back, a request, a '
+        'hidden chat, someone blocked, a group, the developer chat, another '
+        'identity, a device off my list', () async {
+      await person('asked', accepted: 0);
+      await person('blocked');
+      await s.update('contacts', {'blocked': 1}, where: "halo_id = 'blocked'");
+      await person('dev:k1');
+      const chats = [
+        'p:carol',
+        'p:quiet',
+        'p:asked',
+        'p:hid',
+        'p:blocked',
+        'p:dev:k1',
+      ];
+      for (final c in chats) {
+        final u = 'u-${c.substring(2).replaceAll(':', '-')}';
+        expect(await answer(c, {'u': u, 'm': 'no'}), isFalse, reason: c);
+        expect(await rows(u), isEmpty, reason: c);
+      }
+      expect(await answer('g:g1', {'u': 'u-g', 'm': 'no'}), isFalse);
+      expect(
+        await ownApplyForTest.answer(
+          1,
+          desk,
+          ownChatOf('p:$old')!,
+          _f({'u': 'u-i', 'm': 'no'}),
+        ),
+        isFalse,
+      );
+      expect(
+        await answer(
+          'p:$old',
+          {'u': 'u-gone', 'm': 'no'},
+          from: (id: 5, key: 'k5', reg: 1),
+        ),
+        isFalse,
+      );
+      // a listed id on another key is no device of mine either
+      expect(
+        await answer(
+          'p:$old',
+          {'u': 'u-key', 'm': 'no'},
+          from: (id: 4, key: 'k-other', reg: 1),
+        ),
+        isFalse,
+      );
+      for (final u in ['u-g', 'u-i', 'u-gone', 'u-key']) {
+        expect(await rows(u), isEmpty, reason: u);
+      }
+      expect(io.sent, isEmpty);
+      expect(refusals().map((r) => r['c']), chats);
+      expect(refusals().map((r) => r['x']).toSet(), {kAnswerNotInbox});
+    }, skip: skip);
+
+    test(
+      'never a file, a picture, a voice note, a sticker or a poll',
+      () async {
+        for (final j in <Map<String, Object?>>[
+          {'u': 'u-1', 'm': 'a file', 'f': 'AAAA', 'fn': 'x.pdf'},
+          {'u': 'u-2', 'm': '', 'i': 'AAAA'},
+          {'u': 'u-3', 'm': 'note', 'vo': 1, 'mid': 'm1', 'ci': 0, 'ct': 1},
+          {'u': 'u-4', 'm': 'hi', 'st': 'fokia:1'},
+          {'u': 'u-5', 'm': 'poll', 'pl': {}},
+          {'u': 'u-6', 'm': 'short', 'b': 30},
+        ]) {
+          expect(await answer('p:$old', j), isFalse, reason: '${j['u']}');
+          expect(await rows(j['u'] as String), isEmpty);
+        }
+        expect(io.sent, isEmpty);
+      },
+      skip: skip,
+    );
+
+    test('past 120 an hour none goes, and the computer hears so', () async {
+      final now = 1_800_000_000_000;
+      answerClock = () => now;
+      await s.insert('signal_meta', {
+        'k': 'own_answers:4:k',
+        'v': jsonEncode([for (var i = 0; i < 120; i++) now - i]),
+      });
+      expect(await answer('p:$old', {'u': 'u-over', 'm': 'over'}), isFalse);
+      expect(await rows('u-over'), isEmpty);
+      expect(refusals().single['x'], kAnswerTooMany);
+    }, skip: skip);
+
+    test('held while the decoy is open; a computer removed meanwhile hands '
+        'nothing when it closes, one still listed does', () async {
+      app.quietMarkedForTest = true;
+      expect(await answer('p:$old', {'u': 'u-h1', 'm': 'later'}), isTrue);
+      expect(await rows('u-h1'), isEmpty);
+      app.quietMarkedForTest = false;
+      told.listed = const [];
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      expect(await rows('u-h1'), isEmpty);
+      expect(await s.query('own_answers_held'), isEmpty);
+      told.listed = const [(id: 4, key: 'k', reg: 1)];
+      app.quietMarkedForTest = true;
+      expect(await answer('p:bob', {'u': 'u-h2', 'm': 'later'}), isTrue);
+      app.quietMarkedForTest = false;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      expect((await rows('u-h2')).single['direction'], 'out');
+      expect(io.sent.where((x) => x.$2.contains('u-h1')), isEmpty);
+    }, skip: skip);
+
+    test('my phone tells my devices it passes on', () async {
+      await ownTellMeForTest();
+      final me = told.ops.where((o) => o.$1 == 'profile').single.$3;
+      expect(me['po'], isTrue);
+      expect(me.containsKey('oa'), isFalse);
+    }, skip: skip);
+  });
+
+  group('a computer whose phone passes on', () {
+    const old = 'old-friend';
+    void desk({bool passes = true}) {
+      linkedRoleForTest = true;
+      passOnForTest = passes;
+    }
+
+    Future<Object?> seal(String to, String f, {bool settled = false}) async {
+      try {
+        await signalSeal(to, f, onlySettled: settled);
+      } catch (e) {
+        return e;
+      }
+      return null;
+    }
+
+    test('words it cannot send itself go to the phone as they came, and the '
+        'row stays the phone\'s', () async {
+      desk();
+      const f = 'halo/1:{"m":"hello","w":1,"u":"u-c1","h":"me"}';
+      final e = await seal(old, f);
+      expect(e, isA<DeviceHanded>());
+      expect(deviceSealOutcome(e!), 'parked');
+      expect(told.answers, [('p:$old', f)]);
+      expect(await ownHandedUids(s), {'u-c1'});
+      // a reaction goes too, and is no row of the outbox's
+      const r = 'halo/1:{"r":{"u":"u-c1","e":"x"}}';
+      expect(await seal(old, r), isA<DeviceHanded>());
+      expect(await ownHandedUids(s), {'u-c1'});
+    }, skip: skip);
+
+    test(
+      'without the phone\'s word, a file, a typing frame, screenshots '
+      'blocked, one who never wrote back, an inbox chat: nothing handed',
+      () async {
+        desk(passes: false);
+        const text = 'halo/1:{"m":"hi","u":"u-1"}';
+        expect(await seal(old, text), isA<DeviceCannotReach>());
+        passOnForTest = true;
+        expect(
+          await seal(old, 'halo/1:{"m":"","u":"u-2","f":"AAAA","fn":"a.pdf"}'),
+          isA<DeviceCannotReach>(),
+        );
+        expect(await seal(old, text, settled: true), isA<DeviceCannotReach>());
+        expect(await seal('carol', text), isA<DeviceCannotReach>());
+        expect(await seal('quiet', text), isA<DeviceCannotReach>());
+        devInboxForTest = true;
+        await inbox('answered', 'open');
+        expect(await seal('answered', text), isA<DeviceCannotReach>());
+        expect(await app.passesOnHere('answered'), isFalse);
+        expect(told.answers, isEmpty);
+        expect(await ownHandedUids(s), isEmpty);
+      },
+      skip: skip,
+    );
+
+    test(
+      'the outbox hands a row the phone never had, and never sends a '
+      'handed one again; the phone\'s copy or its refusal let it go',
+      () async {
+        desk();
+        io = _SealIo();
+        app = await start();
+        Future<void> row(String u) => s.insert('messages', {
+          'peer_id': old,
+          'direction': 'out',
+          'plaintext': 'from here $u',
+          'sent_at': 1,
+          'msg_uid': u,
+          'sent': 0,
+        });
+        await row('u-new');
+        await row('u-had');
+        await s.insert('signal_meta', {
+          'k': '${kOwnHandedMeta}u-had',
+          'v': '${DateTime.now().millisecondsSinceEpoch}',
+        });
+        await app.drainOutbox();
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+        final handed = [for (final (_, f) in told.answers) f];
+        expect(handed.where((f) => f.contains('u-new')), hasLength(1));
+        expect(handed.where((f) => f.contains('u-had')), isEmpty);
+        expect(await ownHandedUids(s), {'u-new', 'u-had'});
+        // handed is not sent: the phone's copy says that
+        expect((await rows('u-new')).single['sent'], 0);
+        // a second pass hands it no more
+        await app.drainOutbox();
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+        expect(told.answers, hasLength(1));
+        // the phone's copy: it went
+        expect(await copy('p:$old', _f({'u': 'u-new', 'm': 'x'})), isTrue);
+        expect((await rows('u-new')).single['sent'], 1);
+        // its refusal: not sent, and a tap tries again as things stand then
+        expect(
+          await op('answer', 'p:$old', {'u': 'u-had', 'x': 'inbox'}),
+          isTrue,
+        );
+        expect((await rows('u-had')).single['sent'], kNotSent);
+        expect(await ownHandedUids(s), isEmpty);
+      },
+      skip: skip,
+    );
+
+    test(
+      'a handed row the phone never speaks of is let go after 30 days',
+      () async {
+        desk();
+        final now = 1_800_000_000_000;
+        answerClock = () => now;
+        await s.insert('signal_meta', {
+          'k': '${kOwnHandedMeta}u-old',
+          'v': '${now - const Duration(days: 31).inMilliseconds}',
+        });
+        await s.insert('signal_meta', {
+          'k': '${kOwnHandedMeta}u-young',
+          'v': '${now - const Duration(days: 2).inMilliseconds}',
+        });
+        expect(await ownHandedUids(s), {'u-young'});
+      },
+      skip: skip,
+    );
+
+    test('the phone\'s profile says whether it passes on; a 0.6.1 phone '
+        'never does', () async {
+      linkedRoleForTest = true;
+      await op('profile', null, {'h': 'scare-raven-rare', 'po': true});
+      expect(await app.passesOnHere(old), isTrue);
+      expect(await app.passesOnHere('carol'), isFalse);
+      expect(await app.passesOnHere('quiet'), isFalse);
+      await op('profile', null, {'h': 'scare-raven-rare'});
+      expect(await app.passesOnHere(old), isFalse);
+    }, skip: skip);
+  });
 }

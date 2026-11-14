@@ -3064,6 +3064,8 @@
   "linkedGroupOnPhone": "Tạo nhóm trên điện thoại của bạn. Chúng cũng hiện ở đây.",
   "linkedLinkOnPhone": "Mở liên kết này trên điện thoại của bạn.",
   "linkedDoOnPhone": "Hãy làm việc này trên điện thoại của bạn.",
+  "linkedAskSent": "Đã gửi tới điện thoại của bạn. Họ sẽ hiện ở đây khi điện thoại thêm xong.",
+  "linkedAskAdded": "{name} đã có trong danh sách liên hệ của bạn.",
   "tipsTitle": "Ủng hộ Kryfo",
   "tipsHeadline": "Giữ Kryfo *miễn phí cho mọi người*",
   "tipsLine": "Không quảng cáo, không nhà đầu tư, không tài khoản. Tiền tip giúp trả cho máy chủ và công sức làm Kryfo.",

@@ -10695,6 +10695,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkedDoOnPhone => '请在手机上操作。';
 
   @override
+  String get linkedAskSent => '已发送到手机。手机添加后，对方会出现在这里。';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name 已在联系人中。';
+  }
+
+  @override
   String get tipsTitle => '支持 Kryfo';
 
   @override
@@ -22177,6 +22185,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linkedDoOnPhone => '請在手機上操作。';
+
+  @override
+  String get linkedAskSent => '已傳送到手機。手機新增後，對方會出現在這裡。';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name 已在聯絡人中。';
+  }
 
   @override
   String get tipsTitle => '支持 Kryfo';
