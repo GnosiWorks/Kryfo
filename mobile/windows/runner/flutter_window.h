@@ -58,8 +58,10 @@ class FlutterWindow : public Win32Window {
   bool frame_asked_ = false;
   void AskFrame();
 
-  // the window's frame for dart's title bar
+  // the window's frame for dart's title bar, and the last one dart heard
+  // unasked (custom 1, maximized 2, active 4)
   flutter::EncodableValue FrameState();
+  int said_frame_ = -1;
   void FrameNow();
 
   void ShowAndRaise();

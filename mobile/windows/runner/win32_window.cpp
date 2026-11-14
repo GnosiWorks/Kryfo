@@ -36,6 +36,8 @@ static int g_active_window_count = 0;
 
 // the window whose view is subclassed for the bar's hit tests: the one
 static Win32Window* g_bar_window = nullptr;
+// the view's own proc, kept even after that window goes
+static WNDPROC g_child_proc = nullptr;
 
 // the bar before dart has laid one out, and the strip at its top that
 // resizes the window, in logical pixels
@@ -43,9 +45,11 @@ constexpr int kBarHeight = 32;
 constexpr int kTopEdge = 4;
 
 // kryfo draws the bar unless a contrast theme is on, whose colours matter
-// more than ours, or KRYFO_SYSTEM_TITLE is set, which keeps windows' own
+// more than ours, or KRYFO_SYSTEM_TITLE=1, which keeps windows' own
 bool OwnBar() {
-  if (GetEnvironmentVariableW(L"KRYFO_SYSTEM_TITLE", nullptr, 0) != 0) {
+  wchar_t v[4] = {};
+  if (GetEnvironmentVariableW(L"KRYFO_SYSTEM_TITLE", v, 4) == 1 &&
+      v[0] == L'1') {
     return false;
   }
   HIGHCONTRASTW hc{};
@@ -382,10 +386,10 @@ LRESULT CALLBACK Win32Window::ChildProc(HWND window, UINT message,
                                         WPARAM wparam,
                                         LPARAM lparam) noexcept {
   Win32Window* that = g_bar_window;
-  if (that == nullptr || that->child_proc_ == nullptr) {
+  if (g_child_proc == nullptr) {
     return DefWindowProc(window, message, wparam, lparam);
   }
-  if (message == WM_NCHITTEST && that->custom_frame_ &&
+  if (message == WM_NCHITTEST && that != nullptr && that->custom_frame_ &&
       that->window_handle_ != nullptr) {
     POINT p = {GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam)};
     ScreenToClient(that->window_handle_, &p);
@@ -393,7 +397,7 @@ LRESULT CALLBACK Win32Window::ChildProc(HWND window, UINT message,
     // not the view's: the window under it is asked
     if (hit != HTNOWHERE && hit != HTCLIENT) return HTTRANSPARENT;
   }
-  return CallWindowProc(that->child_proc_, window, message, wparam, lparam);
+  return CallWindowProc(g_child_proc, window, message, wparam, lparam);
 }
 
 void Win32Window::SetBar(int height, const RECT& max_button, int buttons_left,
@@ -440,6 +444,7 @@ void Win32Window::SetChildContent(HWND content) {
     g_bar_window = this;
     child_proc_ = reinterpret_cast<WNDPROC>(SetWindowLongPtr(
         content, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(ChildProc)));
+    g_child_proc = child_proc_;
   }
   RECT frame = GetClientArea();
 

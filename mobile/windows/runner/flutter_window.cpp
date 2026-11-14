@@ -399,6 +399,12 @@ flutter::EncodableValue FlutterWindow::FrameState() {
 
 void FlutterWindow::OnFrameChanged() {
   if (!desktop_) return;
+  // every step of a live resize lands here: dart hears only a change
+  HWND w = GetHandle();
+  int said = (custom_frame() ? 1 : 0) | (w && ::IsZoomed(w) ? 2 : 0) |
+             (active() ? 4 : 0);
+  if (said == said_frame_) return;
+  said_frame_ = said;
   desktop_->InvokeMethod("window",
                          std::make_unique<flutter::EncodableValue>(FrameState()));
 }
