@@ -18,8 +18,10 @@ import '../theme.dart';
 import '../transfers.dart' show torTimeLine;
 import 'file_badge.dart';
 import 'file_bubble.dart' show fileNameDir;
+import 'halo_hero.dart';
 import 'media_bubbles.dart' show humanFileSize;
 import 'motion.dart' show motionStill;
+import 'photo_viewer.dart' show openPhoto, photoHeroTag;
 import 'pictures_gate.dart' show PicturesGate;
 import 'press_scale.dart';
 
@@ -193,6 +195,15 @@ class _SendTrayState extends State<SendTray> {
                           onRename: leaving || c.photo || c.video
                               ? null
                               : () => widget.onRename(c.key),
+                          // a picked photo opens full size before it goes
+                          onOpen: leaving || !c.photo
+                              ? null
+                              : () => openPhoto(
+                                  context,
+                                  c.path,
+                                  tag: trayPhotoTag(c.path),
+                                  radius: 14,
+                                ),
                           onSpoiler:
                               leaving || !c.photo || widget.onSpoiler == null
                               ? null
@@ -322,16 +333,21 @@ class _SlotState extends State<_Slot> with SingleTickerProviderStateMixin {
   }
 }
 
+/// the hero a tray photo and the viewer share
+Object trayPhotoTag(String path) => photoHeroTag(path, 'tray');
+
 class _Card extends StatelessWidget {
   final TrayCard card;
   final VoidCallback? onRemove;
   final VoidCallback? onRename;
   final VoidCallback? onSpoiler;
+  final VoidCallback? onOpen;
   const _Card({
     required this.card,
     required this.onRemove,
     required this.onRename,
     required this.onSpoiler,
+    this.onOpen,
   });
 
   @override
@@ -361,15 +377,18 @@ class _Card extends StatelessWidget {
                     ),
                     child: img,
                   ),
-            child: PicturesGate(
-              shut: ColoredBox(color: HaloColors.surface3),
-              child: Image.file(
-                File(c.path),
-                cacheWidth: 200,
-                fit: BoxFit.cover,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) =>
-                    ColoredBox(color: HaloColors.surface3),
+            child: HaloHero(
+              tag: trayPhotoTag(c.path),
+              child: PicturesGate(
+                shut: ColoredBox(color: HaloColors.surface3),
+                child: Image.file(
+                  File(c.path),
+                  cacheWidth: 200,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  errorBuilder: (_, _, _) =>
+                      ColoredBox(color: HaloColors.surface3),
+                ),
               ),
             ),
           ),
@@ -421,9 +440,15 @@ class _Card extends StatelessWidget {
     return Semantics(
       container: true,
       label: [shown, humanFileSize(c.size)].join(', '),
-      hint: onRename == null ? null : l10n.trayRenameHint,
+      hint: onOpen != null
+          ? l10n.photoView
+          : onRename == null
+          ? null
+          : l10n.trayRenameHint,
       onLongPress: onRename,
+      onTap: onOpen,
       child: GestureDetector(
+        onTap: onOpen,
         onLongPress: onRename == null
             ? null
             : () {
