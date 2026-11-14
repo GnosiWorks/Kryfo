@@ -283,7 +283,7 @@ class _MyKryfoScreenState extends State<MyKryfoScreen> {
               _WayCard(
                 title: l10n.myKryfoWayIntro,
                 line: l10n.myKryfoWayIntroLine,
-                tile: const _TileIcon(Icons.people_outline),
+                tile: _TileIcon(Icons.people_outline),
                 open: _open == _Way.intro,
                 onToggle: () => _toggle(_Way.intro),
                 body: Text(
@@ -499,7 +499,7 @@ class _QrCard extends StatelessWidget {
     return _WayCard(
       title: l10n.myKryfoWayQr,
       line: l10n.myKryfoWayQrLine,
-      tile: const _TileIcon(Icons.qr_code_2_outlined),
+      tile: _TileIcon(Icons.qr_code_2_outlined),
       open: open,
       onToggle: onToggle,
       body: Column(
@@ -613,7 +613,7 @@ class _LinkCard extends StatelessWidget {
     return _WayCard(
       title: l10n.myKryfoWayLink,
       line: l10n.myKryfoWayLinkLine,
-      tile: const _TileIcon(Icons.link),
+      tile: _TileIcon(Icons.link),
       open: open,
       onToggle: onToggle,
       body: Column(
@@ -712,7 +712,7 @@ class _NameCard extends StatelessWidget {
     return _WayCard(
       title: l10n.myKryfoWayName,
       line: l10n.myKryfoWayNameLine,
-      tile: const _TileIcon(Icons.alternate_email),
+      tile: _TileIcon(Icons.alternate_email),
       open: open,
       onToggle: onToggle,
       body: Column(
