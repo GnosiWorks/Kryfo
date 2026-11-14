@@ -2923,12 +2923,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get chatAttachAPhoto;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Message'**
   String get chatMessage;
 
@@ -4339,20 +4333,8 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Timed messages'**
-  String get groupChatTimedMessages;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Open the camera'**
   String get groupChatOpenTheCamera;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get groupChatAttachAPhoto;
 
   /// screens/group_chat_screen.dart
   ///
@@ -12195,6 +12177,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can change this any time in settings.'**
   String get languageLaterLine;
+
+  /// widgets/plus_sheet.dart: screen reader label of the + button at the start of the message bar, and the name of the sheet it opens
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chat'**
+  String get plusAdd;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking photos and videos to send
+  ///
+  /// In en, this message translates to:
+  /// **'Photos & videos'**
+  String get plusPhotos;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking a file to send. a noun
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get plusFile;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet of a chat with one person: introduce this person to another Kryfo contact
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce someone'**
+  String get plusIntroduce;
+
+  /// screen reader label of the file button beside the + on a linked computer
+  ///
+  /// In en, this message translates to:
+  /// **'Send a file'**
+  String get plusSendFile;
 
   /// the poll item in the attach sheet of a group chat
   ///

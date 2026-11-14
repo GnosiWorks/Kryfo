@@ -1699,9 +1699,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatOpenTheCamera => 'Ouvrir la caméra';
 
   @override
-  String get chatAttachAPhoto => 'Joindre une photo';
-
-  @override
   String get chatMessage => 'Message';
 
   @override
@@ -2539,13 +2536,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupChatReplyingToYou => 'Réponse à votre message';
 
   @override
-  String get groupChatTimedMessages => 'Messages éphémères';
-
-  @override
   String get groupChatOpenTheCamera => 'Ouvrir la caméra';
-
-  @override
-  String get groupChatAttachAPhoto => 'Joindre une photo';
 
   @override
   String get groupChatMessage => 'Message';
@@ -7085,6 +7076,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'Vous pouvez la changer à tout moment dans les paramètres.';
+
+  @override
+  String get plusAdd => 'Ajouter à la discussion';
+
+  @override
+  String get plusPhotos => 'Photos et vidéos';
+
+  @override
+  String get plusFile => 'Fichier';
+
+  @override
+  String get plusIntroduce => 'Présenter quelqu\'un';
+
+  @override
+  String get plusSendFile => 'Envoyer un fichier';
 
   @override
   String get pollAttach => 'Sondage';

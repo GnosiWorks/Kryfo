@@ -1699,9 +1699,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatOpenTheCamera => 'باز کردن دوربین';
 
   @override
-  String get chatAttachAPhoto => 'پیوست عکس';
-
-  @override
   String get chatMessage => 'پیام';
 
   @override
@@ -2537,13 +2534,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatReplyingToYou => 'پاسخ به شما';
 
   @override
-  String get groupChatTimedMessages => 'پیام‌های زمان‌دار';
-
-  @override
   String get groupChatOpenTheCamera => 'باز کردن دوربین';
-
-  @override
-  String get groupChatAttachAPhoto => 'پیوست عکس';
 
   @override
   String get groupChatMessage => 'پیام';
@@ -7080,6 +7071,21 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'هر وقت خواستید می‌توانید این را در تنظیمات تغییر دهید.';
+
+  @override
+  String get plusAdd => 'افزودن به گفت‌وگو';
+
+  @override
+  String get plusPhotos => 'عکس و ویدیو';
+
+  @override
+  String get plusFile => 'فایل';
+
+  @override
+  String get plusIntroduce => 'معرفی یک نفر';
+
+  @override
+  String get plusSendFile => 'ارسال فایل';
 
   @override
   String get pollAttach => 'نظرسنجی';

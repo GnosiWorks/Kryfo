@@ -1684,9 +1684,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatOpenTheCamera => 'Mở máy ảnh';
 
   @override
-  String get chatAttachAPhoto => 'Đính kèm ảnh';
-
-  @override
   String get chatMessage => 'Tin nhắn';
 
   @override
@@ -2520,13 +2517,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupChatReplyingToYou => 'Đang trả lời bạn';
 
   @override
-  String get groupChatTimedMessages => 'Tin nhắn tự hủy';
-
-  @override
   String get groupChatOpenTheCamera => 'Mở máy ảnh';
-
-  @override
-  String get groupChatAttachAPhoto => 'Đính kèm ảnh';
 
   @override
   String get groupChatMessage => 'Tin nhắn';
@@ -7040,6 +7031,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'Bạn có thể đổi bất cứ lúc nào trong cài đặt.';
+
+  @override
+  String get plusAdd => 'Thêm vào cuộc trò chuyện';
+
+  @override
+  String get plusPhotos => 'Ảnh và video';
+
+  @override
+  String get plusFile => 'Tệp';
+
+  @override
+  String get plusIntroduce => 'Giới thiệu ai đó';
+
+  @override
+  String get plusSendFile => 'Gửi tệp';
 
   @override
   String get pollAttach => 'Bình chọn';

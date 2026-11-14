@@ -58,6 +58,7 @@ import '../file_save.dart' show saveReceivedFile;
 import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
 import '../widgets/send_sheet.dart';
+import '../widgets/plus_sheet.dart';
 import '../widgets/file_viewer_parts.dart' show openWithAside;
 import '../widgets/file_actions.dart'
     show
@@ -2747,7 +2748,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   // what goes into the group, in one sheet: the gallery, the phone's
   // files, and files already in this container's chats
-  Future<void> _showAttachSheet() async {
+  Future<void> _showAttachSheet({SendTab start = SendTab.gallery}) async {
     if (_nobodyToRead()) return;
     FocusManager.instance.primaryFocus?.unfocus();
     final most = await appState.fileLimitForGroup(widget.groupId);
@@ -2758,6 +2759,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       most: most,
       spoilers: spoilers,
       to: _groupName,
+      start: start,
       pickGallery: galleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () =>
@@ -5882,11 +5884,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                                 ghost: _ghost,
                                 burnSeconds: _burnSeconds,
                                 disguise: _disguise,
-                                onToggleGhost: _showBurnPicker,
-                                onLongPressGhost: _showBurnPicker,
+                                onTimer: _showBurnPicker,
                                 onSend: _send,
                                 onSendSilent: () => _send(silent: true),
                                 onAttach: _showAttachSheet,
+                                onFile: () =>
+                                    _showAttachSheet(start: SendTab.files),
+                                onPoll: _newPoll,
                                 onStickers: _showStickers,
                                 onCamera: _openGroupCamera,
                                 onVoice: _onVoice,
@@ -6386,12 +6390,15 @@ class _Composer extends StatelessWidget {
   final bool ghost;
   final int burnSeconds;
   final bool disguise;
-  final VoidCallback onToggleGhost;
-  final VoidCallback onLongPressGhost;
+  final VoidCallback onTimer;
   final VoidCallback onSend;
   // held send: posted without sound on the members' phones
   final VoidCallback? onSendSilent;
+  // photos and videos: the send sheet on its gallery
   final VoidCallback onAttach;
+  // the send sheet on its files
+  final VoidCallback onFile;
+  final VoidCallback onPoll;
   final VoidCallback onStickers;
   final VoidCallback onCamera;
   final void Function(VoiceTake take) onVoice;
@@ -6409,11 +6416,12 @@ class _Composer extends StatelessWidget {
     required this.ghost,
     this.burnSeconds = 300,
     required this.disguise,
-    required this.onToggleGhost,
-    required this.onLongPressGhost,
+    required this.onTimer,
     required this.onSend,
     this.onSendSilent,
     required this.onAttach,
+    required this.onFile,
+    required this.onPoll,
     required this.onStickers,
     required this.onCamera,
     required this.onVoice,
@@ -6428,7 +6436,19 @@ class _Composer extends StatelessWidget {
     return LinkHeldSwap(child: Builder(builder: _composer));
   }
 
-  Widget _composer(BuildContext context) {
+  Widget _composer(BuildContext context) => PlusBar(child: _bar(context));
+
+  // what the + sheet holds in a group
+  List<PlusTile> _tiles() => [
+    for (final k in plusKinds(group: true, desktop: onDesktop))
+      PlusTile(k, switch (k) {
+        PlusKind.photos => onAttach,
+        PlusKind.file => onFile,
+        _ => onPoll,
+      }),
+  ];
+
+  Widget _bar(BuildContext context) {
     final still = motionStill(context);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -6493,76 +6513,56 @@ class _Composer extends StatelessWidget {
           _MentionPicker(controller: controller, members: members),
           Row(
             children: [
-              PressScale(
-                label: ghost
-                    ? '${l10n.groupChatTimedMessages}, ${burnShort(burnSeconds)}'
-                    : l10n.groupChatTimedMessages,
-                onTap: onToggleGhost,
-                onLongPress: onLongPressGhost,
-                scale: 0.88,
-                child: SizedBox(
-                  width: 38,
-                  height: 38,
-                  child: Center(
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: ghost ? HaloColors.amber : HaloColors.surface3,
-                        boxShadow: ghost
-                            ? [
-                                BoxShadow(
-                                  color: HaloColors.amber.withValues(
-                                    alpha: 0.45,
-                                  ),
-                                  blurRadius: 12,
-                                  spreadRadius: 1,
-                                ),
-                              ]
-                            : null,
-                      ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        Icons.local_fire_department_outlined,
-                        size: 18,
-                        color: ghost ? HaloColors.onAmber : HaloColors.text2,
-                      ),
-                    ),
+              // the + takes the flame's circle: a tap opens its sheet, a
+              // hold the timer
+              SizedBox(
+                width: 38,
+                height: 38,
+                child: Center(
+                  child: ComposerPlus(
+                    timerOn: ghost,
+                    secs: burnSeconds,
+                    onTimer: onTimer,
+                    tiles: _tiles,
                   ),
                 ),
               ),
-              // how long, beside the flame while it is on
+              // how long, beside the + while a timer is on
               FlameTime(on: ghost, secs: burnSeconds),
               const SizedBox(width: 4),
-              // the camera that keeps its photos inside kryfo
-              if (!onDesktop)
-                PressScale(
-                  label: l10n.groupChatOpenTheCamera,
-                  onTap: onCamera,
-                  scale: 0.86,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 10),
-                    child: Icon(
-                      Icons.photo_camera_outlined,
-                      size: 22,
-                      color: HaloColors.text2,
-                    ),
-                  ),
-                ),
-              PressScale(
-                label: l10n.groupChatAttachAPhoto,
-                onTap: onAttach,
-                scale: 0.86,
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 10),
-                  child: Icon(
-                    Icons.add_photo_alternate_outlined,
-                    size: 22,
-                    color: HaloColors.text2,
-                  ),
-                ),
+              // the camera that keeps its photos inside kryfo. a computer
+              // has none: its file button sits here. either folds away
+              // while typing
+              FoldWhileTyping(
+                controller: controller,
+                child: onDesktop
+                    ? PressScale(
+                        label: l10n.plusSendFile,
+                        onTap: onFile,
+                        scale: 0.86,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: StrokeIcon(
+                            plusFileGlyph,
+                            size: 22,
+                            stroke: 1.9,
+                            color: HaloColors.text2,
+                          ),
+                        ),
+                      )
+                    : PressScale(
+                        label: l10n.groupChatOpenTheCamera,
+                        onTap: onCamera,
+                        scale: 0.86,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: Icon(
+                            Icons.photo_camera_outlined,
+                            size: 22,
+                            color: HaloColors.text2,
+                          ),
+                        ),
+                      ),
               ),
               Expanded(
                 child: Container(

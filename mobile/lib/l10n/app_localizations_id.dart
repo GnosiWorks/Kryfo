@@ -1684,9 +1684,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatOpenTheCamera => 'Buka kamera';
 
   @override
-  String get chatAttachAPhoto => 'Lampirkan foto';
-
-  @override
   String get chatMessage => 'Pesan';
 
   @override
@@ -2520,13 +2517,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get groupChatReplyingToYou => 'Membalas kamu';
 
   @override
-  String get groupChatTimedMessages => 'Pesan berwaktu';
-
-  @override
   String get groupChatOpenTheCamera => 'Buka kamera';
-
-  @override
-  String get groupChatAttachAPhoto => 'Lampirkan foto';
 
   @override
   String get groupChatMessage => 'Pesan';
@@ -7040,6 +7031,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'Kamu bisa mengubahnya kapan saja di pengaturan.';
+
+  @override
+  String get plusAdd => 'Tambahkan ke obrolan';
+
+  @override
+  String get plusPhotos => 'Foto dan video';
+
+  @override
+  String get plusFile => 'File';
+
+  @override
+  String get plusIntroduce => 'Perkenalkan seseorang';
+
+  @override
+  String get plusSendFile => 'Kirim file';
 
   @override
   String get pollAttach => 'Polling';

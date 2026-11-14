@@ -1684,9 +1684,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatOpenTheCamera => '打开相机';
 
   @override
-  String get chatAttachAPhoto => '添加照片';
-
-  @override
   String get chatMessage => '消息';
 
   @override
@@ -2520,13 +2517,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupChatReplyingToYou => '回复你';
 
   @override
-  String get groupChatTimedMessages => '限时消息';
-
-  @override
   String get groupChatOpenTheCamera => '打开相机';
-
-  @override
-  String get groupChatAttachAPhoto => '添加照片';
 
   @override
   String get groupChatMessage => '消息';
@@ -7040,6 +7031,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageLaterLine => '你随时可以在设置里更改。';
+
+  @override
+  String get plusAdd => '添加到聊天';
+
+  @override
+  String get plusPhotos => '照片和视频';
+
+  @override
+  String get plusFile => '文件';
+
+  @override
+  String get plusIntroduce => '介绍某人';
+
+  @override
+  String get plusSendFile => '发送文件';
 
   @override
   String get pollAttach => '投票';
@@ -13262,9 +13268,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatOpenTheCamera => '開啟相機';
 
   @override
-  String get chatAttachAPhoto => '附加照片';
-
-  @override
   String get chatMessage => '訊息';
 
   @override
@@ -14098,13 +14101,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupChatReplyingToYou => '回覆你';
 
   @override
-  String get groupChatTimedMessages => '限時訊息';
-
-  @override
   String get groupChatOpenTheCamera => '開啟相機';
-
-  @override
-  String get groupChatAttachAPhoto => '附加照片';
 
   @override
   String get groupChatMessage => '訊息';
@@ -18618,6 +18615,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get languageLaterLine => '你隨時可以在設定中更改。';
+
+  @override
+  String get plusAdd => '加入對話';
+
+  @override
+  String get plusPhotos => '相片和影片';
+
+  @override
+  String get plusFile => '檔案';
+
+  @override
+  String get plusIntroduce => '介紹某人';
+
+  @override
+  String get plusSendFile => '傳送檔案';
 
   @override
   String get pollAttach => '投票';

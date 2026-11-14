@@ -2242,10 +2242,6 @@
   "@chatOpenTheCamera": {
     "description": "screens/chat_screen.dart"
   },
-  "chatAttachAPhoto": "Attach a photo",
-  "@chatAttachAPhoto": {
-    "description": "screens/chat_screen.dart"
-  },
   "chatMessage": "Message",
   "@chatMessage": {
     "description": "screens/chat_screen.dart"
@@ -3350,16 +3346,8 @@
   "@groupChatReplyingToYou": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatTimedMessages": "Timed messages",
-  "@groupChatTimedMessages": {
-    "description": "screens/group_chat_screen.dart"
-  },
   "groupChatOpenTheCamera": "Open the camera",
   "@groupChatOpenTheCamera": {
-    "description": "screens/group_chat_screen.dart"
-  },
-  "groupChatAttachAPhoto": "Attach a photo",
-  "@groupChatAttachAPhoto": {
     "description": "screens/group_chat_screen.dart"
   },
   "groupChatMessage": "Message",
@@ -9524,6 +9512,26 @@
   "languageLaterLine": "You can change this any time in settings.",
   "@languageLaterLine": {
     "description": "under the title of the language sheet during onboarding: the choice is not final"
+  },
+  "plusAdd": "Add to the chat",
+  "@plusAdd": {
+    "description": "widgets/plus_sheet.dart: screen reader label of the + button at the start of the message bar, and the name of the sheet it opens"
+  },
+  "plusPhotos": "Photos & videos",
+  "@plusPhotos": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking photos and videos to send"
+  },
+  "plusFile": "File",
+  "@plusFile": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking a file to send. a noun"
+  },
+  "plusIntroduce": "Introduce someone",
+  "@plusIntroduce": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet of a chat with one person: introduce this person to another Kryfo contact"
+  },
+  "plusSendFile": "Send a file",
+  "@plusSendFile": {
+    "description": "screen reader label of the file button beside the + on a linked computer"
   },
   "pollAttach": "Poll",
   "@pollAttach": {

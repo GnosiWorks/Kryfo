@@ -1699,9 +1699,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatOpenTheCamera => 'कैमरा खोलें';
 
   @override
-  String get chatAttachAPhoto => 'फ़ोटो जोड़ें';
-
-  @override
   String get chatMessage => 'मैसेज';
 
   @override
@@ -2537,13 +2534,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get groupChatReplyingToYou => 'आपको जवाब';
 
   @override
-  String get groupChatTimedMessages => 'मिटने वाले मैसेज';
-
-  @override
   String get groupChatOpenTheCamera => 'कैमरा खोलें';
-
-  @override
-  String get groupChatAttachAPhoto => 'फ़ोटो जोड़ें';
 
   @override
   String get groupChatMessage => 'मैसेज';
@@ -7080,6 +7071,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'आप इसे कभी भी सेटिंग में बदल सकते हैं।';
+
+  @override
+  String get plusAdd => 'चैट में जोड़ें';
+
+  @override
+  String get plusPhotos => 'फ़ोटो और वीडियो';
+
+  @override
+  String get plusFile => 'फ़ाइल';
+
+  @override
+  String get plusIntroduce => 'किसी को मिलवाएँ';
+
+  @override
+  String get plusSendFile => 'फ़ाइल भेजें';
 
   @override
   String get pollAttach => 'पोल';

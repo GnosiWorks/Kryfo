@@ -1700,9 +1700,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatOpenTheCamera => 'Kamerayı aç';
 
   @override
-  String get chatAttachAPhoto => 'Fotoğraf ekle';
-
-  @override
   String get chatMessage => 'Mesaj';
 
   @override
@@ -2539,13 +2536,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupChatReplyingToYou => 'Kendine yanıt veriyorsun';
 
   @override
-  String get groupChatTimedMessages => 'Süreli mesajlar';
-
-  @override
   String get groupChatOpenTheCamera => 'Kamerayı aç';
-
-  @override
-  String get groupChatAttachAPhoto => 'Fotoğraf ekle';
 
   @override
   String get groupChatMessage => 'Mesaj';
@@ -7087,6 +7078,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'Bunu istediğin zaman ayarlardan değiştirebilirsin.';
+
+  @override
+  String get plusAdd => 'Sohbete ekle';
+
+  @override
+  String get plusPhotos => 'Fotoğraf ve video';
+
+  @override
+  String get plusFile => 'Dosya';
+
+  @override
+  String get plusIntroduce => 'Birini tanıştır';
+
+  @override
+  String get plusSendFile => 'Dosya gönder';
 
   @override
   String get pollAttach => 'Anket';

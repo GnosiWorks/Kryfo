@@ -1731,9 +1731,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatOpenTheCamera => 'Відкрити камеру';
 
   @override
-  String get chatAttachAPhoto => 'Прикріпити фото';
-
-  @override
   String get chatMessage => 'Повідомлення';
 
   @override
@@ -2582,13 +2579,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupChatReplyingToYou => 'Відповідь собі';
 
   @override
-  String get groupChatTimedMessages => 'Зникаючі повідомлення';
-
-  @override
   String get groupChatOpenTheCamera => 'Відкрити камеру';
-
-  @override
-  String get groupChatAttachAPhoto => 'Прикріпити фото';
 
   @override
   String get groupChatMessage => 'Повідомлення';
@@ -7182,6 +7173,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'Мову можна будь-коли змінити в налаштуваннях.';
+
+  @override
+  String get plusAdd => 'Додати до чату';
+
+  @override
+  String get plusPhotos => 'Фото й відео';
+
+  @override
+  String get plusFile => 'Файл';
+
+  @override
+  String get plusIntroduce => 'Познайомити з кимось';
+
+  @override
+  String get plusSendFile => 'Надіслати файл';
 
   @override
   String get pollAttach => 'Опитування';

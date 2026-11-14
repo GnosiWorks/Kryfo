@@ -832,7 +832,11 @@ void main() {
     expect(l.chatMessagesBurnAfter("<humanBurn>"), "burn after <humanBurn>");
     expect(l.chatTimedMessages, "Timed messages");
     expect(l.chatOpenTheCamera, "Open the camera");
-    expect(l.chatAttachAPhoto, "Attach a photo");
+    expect(l.plusAdd, "Add to the chat");
+    expect(l.plusPhotos, "Photos & videos");
+    expect(l.plusFile, "File");
+    expect(l.plusIntroduce, "Introduce someone");
+    expect(l.plusSendFile, "Send a file");
     expect(l.chatMessage, "Message");
     expect(l.commonSend, "Send");
     expect(l.chatSecurityCodeChanged, "Security code changed");
@@ -1220,9 +1224,7 @@ void main() {
     expect(l.groupChatSearchThisChat, "Search this chat");
     expect(l.groupChatReplyingTo("<name>"), "Replying to <name>");
     expect(l.groupChatReplyingToYou, "Replying to you");
-    expect(l.groupChatTimedMessages, "Timed messages");
     expect(l.groupChatOpenTheCamera, "Open the camera");
-    expect(l.groupChatAttachAPhoto, "Attach a photo");
     expect(l.groupChatMessage, "Message");
     expect(l.groupChatSupporter, "Supporter");
     expect(l.groupChatEdited, "Edited");

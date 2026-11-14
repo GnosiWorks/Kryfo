@@ -575,8 +575,15 @@ Future<void> _galleryInSheet(WidgetTester t) async {
   await t.tap(send.last);
 }
 
+// the + sheet's photos tile: the sending sheet
+Future<void> _photosTile(WidgetTester t) async {
+  await t.tap(find.byKey(const ValueKey('plus')));
+  await _beat(t, 700);
+  await t.tap(find.byKey(const ValueKey('plus-photos')));
+}
+
 Future<void> _attach(WidgetTester t, String tile, bool Function() done) async {
-  await t.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+  await _photosTile(t);
   await _beat(t, 500);
   // the sending sheet: photos and files are picked in it, then sent
   if (tile == l10n.chatGallery || tile == l10n.chatFile2) {
@@ -2197,7 +2204,7 @@ void main() {
     ) async {
       await _world(container: HaloContainer.decoy);
       await _open(t);
-      await t.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+      await _photosTile(t);
       await _beat(t, 500);
       await _galleryInSheet(t);
       // the sheet is the preview: no second screen
@@ -2220,7 +2227,7 @@ void main() {
     ) async {
       await _world(container: HaloContainer.decoy);
       await _open(t);
-      await t.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+      await _photosTile(t);
       await _beat(t, 500);
       await t.tap(find.text(l10n.chatVideo));
       await _beat(t, 300);
