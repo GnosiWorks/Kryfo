@@ -7,7 +7,8 @@
 # that holds the pinned commit, as an f-droid srclib does. git archive reads
 # the commit, never the working tree, so files changed there (f-droid
 # rewrites every build.gradle) do not matter; what was unpacked must hash to
-# the commit's tree. both give the same files. the dot keeps go's tools and
+# the tree pinned in whisper.lock, and replace refs in the checkout are not
+# followed. both give the same files. the dot keeps go's tools and
 # the engine's source checks out of whisper.cpp's own go bindings.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -38,18 +39,25 @@ tree_of() {
 }
 
 if [[ -n "${KV_WHISPER_DIR:-}" ]]; then
+  # a git replace in the checkout must not swap the pinned commit
+  export GIT_NO_REPLACE_OBJECTS=1
   if ! git -C "$KV_WHISPER_DIR" cat-file -e "$WHISPER_COMMIT^{commit}" 2>/dev/null; then
     echo "error: $KV_WHISPER_DIR has no commit $WHISPER_COMMIT" >&2
     exit 1
   fi
-  want="$(git -C "$KV_WHISPER_DIR" rev-parse "$WHISPER_COMMIT^{tree}")"
+  want="$WHISPER_TREE"
+  seen="$(git -C "$KV_WHISPER_DIR" rev-parse "$WHISPER_COMMIT^{tree}")"
+  if [[ "$seen" != "$want" ]]; then
+    echo "error: $KV_WHISPER_DIR has $WHISPER_COMMIT with tree $seen, pinned $want" >&2
+    exit 1
+  fi
   fresh
   git -C "$KV_WHISPER_DIR" archive --format=tar --prefix="whisper.cpp-$WHISPER_COMMIT/" "$WHISPER_COMMIT" |
     tar -x -C "$DEST.tmp" --no-same-owner --no-same-permissions
   got="$(tree_of "$DEST.tmp/whisper.cpp-$WHISPER_COMMIT")"
   if [[ "$got" != "$want" ]]; then
     rm -rf "$DEST.tmp"
-    echo "error: $KV_WHISPER_DIR unpacks to tree $got, the pinned commit's is $want" >&2
+    echo "error: $KV_WHISPER_DIR unpacks to tree $got, pinned $want" >&2
     exit 1
   fi
   mv "$DEST.tmp/whisper.cpp-$WHISPER_COMMIT" "$DEST"
