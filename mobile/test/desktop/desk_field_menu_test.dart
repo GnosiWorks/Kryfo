@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a text field on a computer: a right click opens the same cut, copy,
 // paste and select all a long press opens on a phone, in the app's theme
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,10 +20,11 @@ Widget _app(TextEditingController c) => MaterialApp(
 );
 
 void main() {
-  for (final os in [TargetPlatform.windows, TargetPlatform.linux]) {
-    testWidgets('a right click in a field offers the phone\'s actions on '
-        '${os.name}', (t) async {
-      debugDefaultTargetPlatformOverride = os;
+  // the variant sets the platform and puts it back even when an expect
+  // fails, so a failure here never shows up as the next test's
+  testWidgets(
+    'a right click in a field offers the phone\'s actions on a computer',
+    (t) async {
       t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
         (call) async => call.method == 'Clipboard.hasStrings'
@@ -59,7 +59,10 @@ void main() {
       await t.tap(find.text(words.pasteButtonLabel));
       await t.pumpAndSettle();
       expect(c.text, 'copied there');
-      debugDefaultTargetPlatformOverride = null;
-    });
-  }
+    },
+    variant: TargetPlatformVariant(const {
+      TargetPlatform.windows,
+      TargetPlatform.linux,
+    }),
+  );
 }
