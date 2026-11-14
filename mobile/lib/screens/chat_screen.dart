@@ -80,6 +80,8 @@ import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/send_sheet.dart';
+import '../widgets/plus_sheet.dart';
+import '../widgets/stroke_icon.dart';
 import '../widgets/file_viewer_parts.dart' show openWithAside;
 import '../widgets/file_actions.dart'
     show
@@ -4792,7 +4794,7 @@ class _ChatScreenState extends State<ChatScreen>
   // the same tiles as the group chat's, so attaching looks one way
   // what goes into the chat, in one sheet: the gallery, the phone's
   // files, and files already in this container's chats
-  Future<void> _showAttachSheet() async {
+  Future<void> _showAttachSheet({SendTab start = SendTab.gallery}) async {
     final most = await appState.fileLimitFor(widget.peerHaloId);
     final spoilers = await appState.spoilersFor(widget.peerHaloId);
     if (!mounted) return;
@@ -4801,6 +4803,7 @@ class _ChatScreenState extends State<ChatScreen>
       most: most,
       spoilers: spoilers,
       to: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
+      start: start,
       pickGallery: galleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () => recentFilesIn(
@@ -7181,15 +7184,18 @@ class _ChatScreenState extends State<ChatScreen>
     );
   }
 
+  // the menu's "Introduce to..." and the + sheet's tile
+  Future<void> _introduce() => showIntroduceSheet(
+    context,
+    peerId: widget.peerHaloId,
+    peerName: _nickname ?? widget.peerHaloId,
+  );
+
   Future<void> _onChatAction(String? action, {required bool hidden}) async {
     if (action == 'contact') {
       _openContact();
     } else if (action == 'introduce') {
-      await showIntroduceSheet(
-        context,
-        peerId: widget.peerHaloId,
-        peerName: _nickname ?? widget.peerHaloId,
-      );
+      await _introduce();
     } else if (action == 'mute') {
       await _toggleMute();
     } else if (action == 'archive') {
@@ -8691,6 +8697,17 @@ class _ChatScreenState extends State<ChatScreen>
                                 onAttach: _viaPhone
                                     ? _sayFilesFromPhone
                                     : _showAttachSheet,
+                                onFile: _viaPhone
+                                    ? _sayFilesFromPhone
+                                    : () => _showAttachSheet(
+                                        start: SendTab.files,
+                                      ),
+                                // as in the menu: not for someone blocked,
+                                // never in the developer's chat
+                                onIntroduce: _blocked || _isDev
+                                    ? null
+                                    : _introduce,
+                                introduceWaits: !_accepted,
                                 onStickers: _showStickers,
                                 onCamera: _viaPhone
                                     ? _sayFilesFromPhone
@@ -8707,7 +8724,6 @@ class _ChatScreenState extends State<ChatScreen>
                                         : l10n.chatPhotoProtectionOff,
                                   );
                                 },
-                                onToggleGhost: _pickBurnDuration,
                                 onPickBurn: _pickBurnDuration,
                                 burnSeconds: _burnSeconds,
                                 controller: _msgCtrl,
@@ -11519,12 +11535,18 @@ class _Composer extends StatelessWidget {
   // held send: the same words, posted without sound on their side
   final VoidCallback? onSendSilent;
   final bool ghost;
-  final VoidCallback onToggleGhost;
   final bool secure;
   final VoidCallback onToggleSecure;
   final VoidCallback onPickBurn;
   final int burnSeconds;
+  // photos and videos: the send sheet on its gallery
   final VoidCallback onAttach;
+  // the send sheet on its files
+  final VoidCallback onFile;
+  // null: not offered
+  final VoidCallback? onIntroduce;
+  // still a request: the tile says to accept them first
+  final bool introduceWaits;
   final VoidCallback onStickers;
   final VoidCallback onCamera;
   final bool disguise;
@@ -11547,12 +11569,14 @@ class _Composer extends StatelessWidget {
     required this.onSend,
     this.onSendSilent,
     required this.ghost,
-    required this.onToggleGhost,
     required this.secure,
     required this.onToggleSecure,
     required this.onPickBurn,
     required this.burnSeconds,
     required this.onAttach,
+    required this.onFile,
+    this.onIntroduce,
+    this.introduceWaits = false,
     required this.onStickers,
     required this.onCamera,
     required this.disguise,
@@ -11570,7 +11594,33 @@ class _Composer extends StatelessWidget {
     return LinkHeldSwap(child: Builder(builder: _composer));
   }
 
-  Widget _composer(BuildContext context) {
+  Widget _composer(BuildContext context) => PlusBar(child: _bar(context));
+
+  // what the + sheet holds in a chat with one person
+  List<PlusTile> _tiles() {
+    final kinds = plusKinds(
+      group: false,
+      desktop: onDesktop,
+      media: media,
+      introduce: onIntroduce != null,
+    );
+    return [
+      for (final k in kinds)
+        switch (k) {
+          PlusKind.photos => PlusTile(k, onAttach),
+          PlusKind.file => PlusTile(k, onFile),
+          PlusKind.introduce => PlusTile(
+            k,
+            onIntroduce ?? () {},
+            waits: introduceWaits,
+            waitsLine: l10n.chatAcceptThemFirst,
+          ),
+          PlusKind.poll => PlusTile(k, () {}),
+        },
+    ];
+  }
+
+  Widget _bar(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: onDesktop
@@ -11650,74 +11700,57 @@ class _Composer extends StatelessWidget {
           ),
           Row(
             children: [
-              PressScale(
-                label: ghost
-                    ? '${l10n.chatTimedMessages}, ${burnShort(burnSeconds)}'
-                    : l10n.chatTimedMessages,
-                onTap: onToggleGhost,
-                onLongPress: onPickBurn,
-                scale: 0.88,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: ghost ? HaloColors.amber : HaloColors.surface3,
-                    boxShadow: ghost
-                        ? [
-                            BoxShadow(
-                              color: HaloColors.amber.withValues(alpha: 0.45),
-                              blurRadius: 12,
-                              spreadRadius: 1,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(
-                    Icons.local_fire_department_outlined,
-                    size: 18,
-                    color: ghost ? HaloColors.onAmber : HaloColors.text2,
-                  ),
-                ),
+              // the + takes the flame's circle: a tap opens its sheet, a
+              // hold the timer
+              ComposerPlus(
+                timerOn: ghost,
+                secs: burnSeconds,
+                onTimer: onPickBurn,
+                tiles: _tiles,
               ),
-              // how long, beside the flame while it is on
+              // how long, beside the + while a timer is on
               FlameTime(on: ghost, secs: burnSeconds),
               // the shield toggle stays hidden until it is verified end to
               // end. the flag, the wire and the viewer are all in place.
               const SizedBox(width: 1),
-              // the camera that keeps its photos inside kryfo. each icon
-              // sits in a finger-sized box, so a tap between them lands
-              if (!onDesktop && media)
-                PressScale(
-                  label: l10n.chatOpenTheCamera,
-                  onTap: onCamera,
-                  scale: 0.86,
-                  child: SizedBox(
-                    width: 38,
-                    height: 40,
-                    child: Icon(
-                      Icons.photo_camera_outlined,
-                      size: 22,
-                      color: HaloColors.text2,
-                    ),
-                  ),
-                ),
+              // the camera that keeps its photos inside kryfo, in a
+              // finger-sized box. a computer has none: its file button
+              // sits here. either folds away while typing
               if (media)
-                PressScale(
-                  label: l10n.chatAttachAPhoto,
-                  onTap: onAttach,
-                  scale: 0.86,
-                  child: SizedBox(
-                    width: 38,
-                    height: 40,
-                    child: Icon(
-                      Icons.add_photo_alternate_outlined,
-                      size: 22,
-                      color: HaloColors.text2,
-                    ),
-                  ),
+                FoldWhileTyping(
+                  controller: controller,
+                  child: onDesktop
+                      ? PressScale(
+                          label: l10n.plusSendFile,
+                          onTap: onFile,
+                          scale: 0.86,
+                          child: SizedBox(
+                            width: 38,
+                            height: 40,
+                            child: Center(
+                              child: StrokeIcon(
+                                plusFileGlyph,
+                                size: 22,
+                                stroke: 1.9,
+                                color: HaloColors.text2,
+                              ),
+                            ),
+                          ),
+                        )
+                      : PressScale(
+                          label: l10n.chatOpenTheCamera,
+                          onTap: onCamera,
+                          scale: 0.86,
+                          child: SizedBox(
+                            width: 38,
+                            height: 40,
+                            child: Icon(
+                              Icons.photo_camera_outlined,
+                              size: 22,
+                              color: HaloColors.text2,
+                            ),
+                          ),
+                        ),
                 )
               else
                 const SizedBox(width: 8),

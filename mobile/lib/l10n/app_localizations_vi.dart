@@ -1684,9 +1684,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatOpenTheCamera => 'Mở máy ảnh';
 
   @override
-  String get chatAttachAPhoto => 'Đính kèm ảnh';
-
-  @override
   String get chatMessage => 'Tin nhắn';
 
   @override
@@ -2520,13 +2517,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupChatReplyingToYou => 'Đang trả lời bạn';
 
   @override
-  String get groupChatTimedMessages => 'Tin nhắn tự hủy';
-
-  @override
   String get groupChatOpenTheCamera => 'Mở máy ảnh';
-
-  @override
-  String get groupChatAttachAPhoto => 'Đính kèm ảnh';
 
   @override
   String get groupChatMessage => 'Tin nhắn';
@@ -3513,13 +3504,43 @@ class AppLocalizationsVi extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Nếu liên kết này lọt tới nơi bạn không định, hãy đặt lại nó trong cài đặt. Khi đó, mọi người đã có liên kết sẽ cần liên kết mới.';
 
   @override
+  String get myKryfoWayQr => 'Hiện mã QR';
+
+  @override
+  String get myKryfoWayQrLine => 'Tốt nhất khi hai người ở cạnh nhau';
+
+  @override
+  String get myKryfoWayCode => 'Đọc to một mã';
+
+  @override
+  String get myKryfoWayCodeLine => 'Tám chữ số, mười phút';
+
+  @override
+  String get myKryfoWayLink => 'Gửi một liên kết';
+
+  @override
+  String get myKryfoWayLinkLine => 'Qua bất kỳ ứng dụng nhắn tin nào';
+
+  @override
+  String get myKryfoWayIntro => 'Nhờ giới thiệu';
+
+  @override
+  String get myKryfoWayIntroLine => 'Một người bạn cả hai cùng quen';
+
+  @override
+  String get myKryfoWayName => 'Nhập @tên của họ';
+
+  @override
+  String get myKryfoWayNameLine => 'Dùng được nếu họ đã đăng ký một tên';
+
+  @override
+  String get myKryfoMakeACode => 'Tạo mã';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Đã có bạn chung trên Kryfo? Người đó có thể giới thiệu hai bạn từ cuộc trò chuyện của họ, và bạn không cần gửi yêu cầu.';
 
   @override
   String get myKryfoHandleCopied => 'Đã sao chép tên người dùng';
-
-  @override
-  String get myKryfoTheyReHereWith => 'Họ đang ở cạnh tôi';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Hướng hai điện thoại vào nhau. Không có gì đi qua máy chủ.';
@@ -3532,12 +3553,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Họ đọc mã cho bạn';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Họ đang ở nơi khác';
-
-  @override
-  String get myKryfoSendThemALink => 'Gửi cho họ một liên kết. Liên kết mở thẳng vào màn hình thêm liên hệ.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Liên kết của bạn sẽ hiện khi đã kết nối';
@@ -3559,12 +3574,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Tệp liên hệ';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Tôi biết tên người dùng của họ';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Nhập @tên họ đưa cho bạn. Dùng được nếu họ đã đăng ký một tên.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Việc tra cứu chỉ gửi đúng tên đó và không gì về bạn. Tin nhắn đầu tiên của bạn vẫn đến họ dưới dạng yêu cầu.';
@@ -7040,6 +7049,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'Bạn có thể đổi bất cứ lúc nào trong cài đặt.';
+
+  @override
+  String get plusAdd => 'Thêm vào cuộc trò chuyện';
+
+  @override
+  String get plusPhotos => 'Ảnh và video';
+
+  @override
+  String get plusFile => 'Tệp';
+
+  @override
+  String get plusIntroduce => 'Giới thiệu ai đó';
+
+  @override
+  String get plusSendFile => 'Gửi tệp';
 
   @override
   String get pollAttach => 'Bình chọn';

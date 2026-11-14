@@ -1700,9 +1700,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatOpenTheCamera => 'Kamerayı aç';
 
   @override
-  String get chatAttachAPhoto => 'Fotoğraf ekle';
-
-  @override
   String get chatMessage => 'Mesaj';
 
   @override
@@ -2539,13 +2536,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupChatReplyingToYou => 'Kendine yanıt veriyorsun';
 
   @override
-  String get groupChatTimedMessages => 'Süreli mesajlar';
-
-  @override
   String get groupChatOpenTheCamera => 'Kamerayı aç';
-
-  @override
-  String get groupChatAttachAPhoto => 'Fotoğraf ekle';
 
   @override
   String get groupChatMessage => 'Mesaj';
@@ -3543,13 +3534,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Bu bağlantı istemediğin bir yere düşerse ayarlardan sıfırla. O zaman ona sahip herkesin yenisine ihtiyacı olur.';
 
   @override
+  String get myKryfoWayQr => 'QR kodu göster';
+
+  @override
+  String get myKryfoWayQrLine => 'Yan yanayken en iyisi';
+
+  @override
+  String get myKryfoWayCode => 'Bir kod oku';
+
+  @override
+  String get myKryfoWayCodeLine => 'Sekiz rakam, on dakika';
+
+  @override
+  String get myKryfoWayLink => 'Bağlantı gönder';
+
+  @override
+  String get myKryfoWayLinkLine => 'Herhangi bir mesajlaşma uygulamasında';
+
+  @override
+  String get myKryfoWayIntro => 'Biri tanıştırsın';
+
+  @override
+  String get myKryfoWayIntroLine => 'İkinizin de tanıdığı biri';
+
+  @override
+  String get myKryfoWayName => '@adını yaz';
+
+  @override
+  String get myKryfoWayNameLine => 'Bir tane aldıysa çalışır';
+
+  @override
+  String get myKryfoMakeACode => 'Kod oluştur';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Kryfo’da ortak bir arkadaşınız mı var? O, kendi sohbetinden ikinizi tanıştırabilir, siz de istek adımını atlarsınız.';
 
   @override
   String get myKryfoHandleCopied => 'Kullanıcı adı kopyalandı';
-
-  @override
-  String get myKryfoTheyReHereWith => 'O şu an yanımda';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Telefonlarınızı birbirine doğrult. Hiçbir şey bir sunucudan geçmez.';
@@ -3562,12 +3583,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Sana bir kod okuyor';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Başka bir yerde';
-
-  @override
-  String get myKryfoSendThemALink => 'Ona bir bağlantı gönder. Doğrudan ekleme ekranında açılır.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Çevrimiçi olunca bağlantın burada görünür';
@@ -3589,12 +3604,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Kişi dosyası';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Kullanıcı adını biliyorum';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Sana verdiği @adı yaz. Bir tane aldıysa çalışır.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Arama yalnızca o adı gönderir, senin hakkında hiçbir şey göndermez. İlk mesajın yine de ona istek olarak ulaşır.';
@@ -7087,6 +7096,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'Bunu istediğin zaman ayarlardan değiştirebilirsin.';
+
+  @override
+  String get plusAdd => 'Sohbete ekle';
+
+  @override
+  String get plusPhotos => 'Fotoğraf ve video';
+
+  @override
+  String get plusFile => 'Dosya';
+
+  @override
+  String get plusIntroduce => 'Birini tanıştır';
+
+  @override
+  String get plusSendFile => 'Dosya gönder';
 
   @override
   String get pollAttach => 'Anket';

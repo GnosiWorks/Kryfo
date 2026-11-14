@@ -470,7 +470,7 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const MyKryfoScreen()));
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await t.pump();
       await t.pump(const Duration(milliseconds: 120));
       expect(bodyOpacity(t), lessThan(1));
@@ -486,14 +486,14 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const MyKryfoScreen(), still: true));
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await t.pump();
       expect(bodyOpacity(t), 1);
       // the chevron is already turned: only the ink's own fade may run
       final turn = t.widget<RotationTransition>(
         find.descendant(
           of: find.ancestor(
-            of: find.text(l10n.myKryfoTheyReSomewhereElse),
+            of: find.text(l10n.myKryfoWayLink),
             matching: find.byType(InkWell),
           ),
           matching: find.byType(RotationTransition),

@@ -2242,10 +2242,6 @@
   "@chatOpenTheCamera": {
     "description": "screens/chat_screen.dart"
   },
-  "chatAttachAPhoto": "Attach a photo",
-  "@chatAttachAPhoto": {
-    "description": "screens/chat_screen.dart"
-  },
   "chatMessage": "Message",
   "@chatMessage": {
     "description": "screens/chat_screen.dart"
@@ -3350,16 +3346,8 @@
   "@groupChatReplyingToYou": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatTimedMessages": "Timed messages",
-  "@groupChatTimedMessages": {
-    "description": "screens/group_chat_screen.dart"
-  },
   "groupChatOpenTheCamera": "Open the camera",
   "@groupChatOpenTheCamera": {
-    "description": "screens/group_chat_screen.dart"
-  },
-  "groupChatAttachAPhoto": "Attach a photo",
-  "@groupChatAttachAPhoto": {
     "description": "screens/group_chat_screen.dart"
   },
   "groupChatMessage": "Message",
@@ -4686,16 +4674,56 @@
   "@myKryfoIfThisLinkEnds": {
     "description": "screens/my_kryfo_screen.dart"
   },
+  "myKryfoWayQr": "Show a QR code",
+  "@myKryfoWayQr": {
+    "description": "screens/my_kryfo_screen.dart: title of the first row on the Add someone screen: unfolds your own QR code for the other person to scan"
+  },
+  "myKryfoWayQrLine": "Best when you're together",
+  "@myKryfoWayQrLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Show a QR code\" on the Add someone screen: this way suits two people in the same place"
+  },
+  "myKryfoWayCode": "Read out a code",
+  "@myKryfoWayCode": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: make an eight digit code and read it aloud to the other person"
+  },
+  "myKryfoWayCodeLine": "Eight digits, ten minutes",
+  "@myKryfoWayCodeLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Read out a code\" on the Add someone screen: the code has eight digits and lasts ten minutes"
+  },
+  "myKryfoWayLink": "Send a link",
+  "@myKryfoWayLink": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: send your invite link"
+  },
+  "myKryfoWayLinkLine": "In any messenger",
+  "@myKryfoWayLinkLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Send a link\" on the Add someone screen: the link can go through any messaging app"
+  },
+  "myKryfoWayIntro": "Get introduced",
+  "@myKryfoWayIntro": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: a shared friend introduces the two of you"
+  },
+  "myKryfoWayIntroLine": "A friend you both know",
+  "@myKryfoWayIntroLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Get introduced\" on the Add someone screen"
+  },
+  "myKryfoWayName": "Type their @name",
+  "@myKryfoWayName": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: type the public @name of the other person"
+  },
+  "myKryfoWayNameLine": "Works if they claimed one",
+  "@myKryfoWayNameLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Type their @name\" on the Add someone screen: it works only when the other person claimed a public name"
+  },
+  "myKryfoMakeACode": "Make a code",
+  "@myKryfoMakeACode": {
+    "description": "screens/my_kryfo_screen.dart: button in the \"Read out a code\" row of the Add someone screen: makes the eight digit code"
+  },
   "myKryfoAlreadyShareAFriend": "Already share a friend on Kryfo? They can introduce you both from their chat, and you skip the request.",
   "@myKryfoAlreadyShareAFriend": {
     "description": "screens/my_kryfo_screen.dart"
   },
   "myKryfoHandleCopied": "Handle copied",
   "@myKryfoHandleCopied": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoTheyReHereWith": "They're here with me",
-  "@myKryfoTheyReHereWith": {
     "description": "screens/my_kryfo_screen.dart"
   },
   "myKryfoPointYourPhonesAt": "Point your phones at each other. Nothing goes through a server.",
@@ -4712,14 +4740,6 @@
   },
   "myKryfoTheyReadYouA": "They read you a code",
   "@myKryfoTheyReadYouA": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoTheyReSomewhereElse": "They're somewhere else",
-  "@myKryfoTheyReSomewhereElse": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoSendThemALink": "Send them a link. It opens straight into add.",
-  "@myKryfoSendThemALink": {
     "description": "screens/my_kryfo_screen.dart"
   },
   "myKryfoYourLinkAppearsOnce": "Your link appears once you are connected",
@@ -4748,14 +4768,6 @@
   },
   "myKryfoContactFile": "Contact file",
   "@myKryfoContactFile": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoIKnowTheirHandle": "I know their handle",
-  "@myKryfoIKnowTheirHandle": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoTypeTheNameThey": "Type the @name they gave you. Works if they claimed one.",
-  "@myKryfoTypeTheNameThey": {
     "description": "screens/my_kryfo_screen.dart"
   },
   "myKryfoTheLookupAsksFor": "The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.",
@@ -9524,6 +9536,26 @@
   "languageLaterLine": "You can change this any time in settings.",
   "@languageLaterLine": {
     "description": "under the title of the language sheet during onboarding: the choice is not final"
+  },
+  "plusAdd": "Add to the chat",
+  "@plusAdd": {
+    "description": "widgets/plus_sheet.dart: screen reader label of the + button at the start of the message bar, and the name of the sheet it opens"
+  },
+  "plusPhotos": "Photos & videos",
+  "@plusPhotos": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking photos and videos to send"
+  },
+  "plusFile": "File",
+  "@plusFile": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking a file to send. a noun"
+  },
+  "plusIntroduce": "Introduce someone",
+  "@plusIntroduce": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet of a chat with one person: introduce this person to another Kryfo contact"
+  },
+  "plusSendFile": "Send a file",
+  "@plusSendFile": {
+    "description": "screen reader label of the file button beside the + on a linked computer"
   },
   "pollAttach": "Poll",
   "@pollAttach": {

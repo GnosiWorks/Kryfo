@@ -1684,9 +1684,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatOpenTheCamera => '打开相机';
 
   @override
-  String get chatAttachAPhoto => '添加照片';
-
-  @override
   String get chatMessage => '消息';
 
   @override
@@ -2520,13 +2517,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupChatReplyingToYou => '回复你';
 
   @override
-  String get groupChatTimedMessages => '限时消息';
-
-  @override
   String get groupChatOpenTheCamera => '打开相机';
-
-  @override
-  String get groupChatAttachAPhoto => '添加照片';
 
   @override
   String get groupChatMessage => '消息';
@@ -3513,13 +3504,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => '如果这个链接流传到了你不希望的地方，请在设置里重置它。到时候，每个拿着它的人都需要一个新链接。';
 
   @override
+  String get myKryfoWayQr => '出示二维码';
+
+  @override
+  String get myKryfoWayQrLine => '两人在一起时最方便';
+
+  @override
+  String get myKryfoWayCode => '念一个码';
+
+  @override
+  String get myKryfoWayCodeLine => '八位数字，十分钟';
+
+  @override
+  String get myKryfoWayLink => '发送链接';
+
+  @override
+  String get myKryfoWayLinkLine => '用任何聊天软件';
+
+  @override
+  String get myKryfoWayIntro => '请朋友介绍';
+
+  @override
+  String get myKryfoWayIntroLine => '你们都认识的朋友';
+
+  @override
+  String get myKryfoWayName => '输入对方的 @名字';
+
+  @override
+  String get myKryfoWayNameLine => '对方认领过用户名才有效';
+
+  @override
+  String get myKryfoMakeACode => '生成一个码';
+
+  @override
   String get myKryfoAlreadyShareAFriend => '你们在 Kryfo 上已经有共同的朋友？对方可以在自己的聊天里介绍你们认识，这样就不用走请求了。';
 
   @override
   String get myKryfoHandleCopied => '用户名已复制';
-
-  @override
-  String get myKryfoTheyReHereWith => '对方就在我身边';
 
   @override
   String get myKryfoPointYourPhonesAt => '把两部手机对准彼此。不经过任何服务器。';
@@ -3532,12 +3553,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => '对方念一个码给你';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => '对方不在身边';
-
-  @override
-  String get myKryfoSendThemALink => '给对方发一个链接。打开就直接进入添加。';
 
   @override
   String get myKryfoYourLinkAppearsOnce => '连接后会显示你的链接';
@@ -3559,12 +3574,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => '联系人文件';
-
-  @override
-  String get myKryfoIKnowTheirHandle => '我知道对方的用户名';
-
-  @override
-  String get myKryfoTypeTheNameThey => '输入对方给你的 @名字。对方认领过用户名才有效。';
 
   @override
   String get myKryfoTheLookupAsksFor => '查找只发送这一个名字，不带任何关于你的信息。你发给对方的第一条消息仍会作为请求送达。';
@@ -7040,6 +7049,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageLaterLine => '你随时可以在设置里更改。';
+
+  @override
+  String get plusAdd => '添加到聊天';
+
+  @override
+  String get plusPhotos => '照片和视频';
+
+  @override
+  String get plusFile => '文件';
+
+  @override
+  String get plusIntroduce => '介绍某人';
+
+  @override
+  String get plusSendFile => '发送文件';
 
   @override
   String get pollAttach => '投票';
@@ -13262,9 +13286,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatOpenTheCamera => '開啟相機';
 
   @override
-  String get chatAttachAPhoto => '附加照片';
-
-  @override
   String get chatMessage => '訊息';
 
   @override
@@ -14098,13 +14119,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupChatReplyingToYou => '回覆你';
 
   @override
-  String get groupChatTimedMessages => '限時訊息';
-
-  @override
   String get groupChatOpenTheCamera => '開啟相機';
-
-  @override
-  String get groupChatAttachAPhoto => '附加照片';
 
   @override
   String get groupChatMessage => '訊息';
@@ -15091,13 +15106,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get myKryfoIfThisLinkEnds => '如果這個連結流傳到你不希望的地方，請到設定中重設。之後所有持有它的人都需要新的連結。';
 
   @override
+  String get myKryfoWayQr => '出示 QR 碼';
+
+  @override
+  String get myKryfoWayQrLine => '兩人在一起時最方便';
+
+  @override
+  String get myKryfoWayCode => '唸一組碼';
+
+  @override
+  String get myKryfoWayCodeLine => '八位數字，十分鐘';
+
+  @override
+  String get myKryfoWayLink => '傳送連結';
+
+  @override
+  String get myKryfoWayLinkLine => '用任何通訊軟體';
+
+  @override
+  String get myKryfoWayIntro => '請朋友介紹';
+
+  @override
+  String get myKryfoWayIntroLine => '你們都認識的朋友';
+
+  @override
+  String get myKryfoWayName => '輸入對方的 @名稱';
+
+  @override
+  String get myKryfoWayNameLine => '對方有認領名稱才有效';
+
+  @override
+  String get myKryfoMakeACode => '產生配對碼';
+
+  @override
   String get myKryfoAlreadyShareAFriend => '你們在 Kryfo 上有共同的朋友嗎？對方可以在聊天中介紹你們認識，你們就不用送出請求。';
 
   @override
   String get myKryfoHandleCopied => '已複製使用者名稱';
-
-  @override
-  String get myKryfoTheyReHereWith => '對方就在我身邊';
 
   @override
   String get myKryfoPointYourPhonesAt => '把你們的手機對準彼此。不會經過任何伺服器。';
@@ -15110,12 +15155,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myKryfoTheyReadYouA => '對方唸一組碼給你';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => '對方在別的地方';
-
-  @override
-  String get myKryfoSendThemALink => '傳連結給對方。點開就會直接進入新增畫面。';
 
   @override
   String get myKryfoYourLinkAppearsOnce => '連線後就會顯示你的連結';
@@ -15137,12 +15176,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myKryfoContactFile => '聯絡人檔案';
-
-  @override
-  String get myKryfoIKnowTheirHandle => '我知道對方的使用者名稱';
-
-  @override
-  String get myKryfoTypeTheNameThey => '輸入對方給你的 @名稱。對方有認領名稱才有效。';
 
   @override
   String get myKryfoTheLookupAsksFor => '查詢只會送出那一個名稱，不含任何關於你的資訊。你傳給對方的第一則訊息仍會以請求的形式送達。';
@@ -18618,6 +18651,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get languageLaterLine => '你隨時可以在設定中更改。';
+
+  @override
+  String get plusAdd => '加入對話';
+
+  @override
+  String get plusPhotos => '相片和影片';
+
+  @override
+  String get plusFile => '檔案';
+
+  @override
+  String get plusIntroduce => '介紹某人';
+
+  @override
+  String get plusSendFile => '傳送檔案';
 
   @override
   String get pollAttach => '投票';

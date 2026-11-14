@@ -2923,12 +2923,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get chatAttachAPhoto;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Message'**
   String get chatMessage;
 
@@ -4339,20 +4333,8 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Timed messages'**
-  String get groupChatTimedMessages;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Open the camera'**
   String get groupChatOpenTheCamera;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get groupChatAttachAPhoto;
 
   /// screens/group_chat_screen.dart
   ///
@@ -5956,6 +5938,72 @@ abstract class AppLocalizations {
   /// **'If this link ends up somewhere you did not mean, reset it in settings. Everyone who has it needs a new one then.'**
   String get myKryfoIfThisLinkEnds;
 
+  /// screens/my_kryfo_screen.dart: title of the first row on the Add someone screen: unfolds your own QR code for the other person to scan
+  ///
+  /// In en, this message translates to:
+  /// **'Show a QR code'**
+  String get myKryfoWayQr;
+
+  /// screens/my_kryfo_screen.dart: hint under "Show a QR code" on the Add someone screen: this way suits two people in the same place
+  ///
+  /// In en, this message translates to:
+  /// **'Best when you\'re together'**
+  String get myKryfoWayQrLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: make an eight digit code and read it aloud to the other person
+  ///
+  /// In en, this message translates to:
+  /// **'Read out a code'**
+  String get myKryfoWayCode;
+
+  /// screens/my_kryfo_screen.dart: hint under "Read out a code" on the Add someone screen: the code has eight digits and lasts ten minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Eight digits, ten minutes'**
+  String get myKryfoWayCodeLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: send your invite link
+  ///
+  /// In en, this message translates to:
+  /// **'Send a link'**
+  String get myKryfoWayLink;
+
+  /// screens/my_kryfo_screen.dart: hint under "Send a link" on the Add someone screen: the link can go through any messaging app
+  ///
+  /// In en, this message translates to:
+  /// **'In any messenger'**
+  String get myKryfoWayLinkLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: a shared friend introduces the two of you
+  ///
+  /// In en, this message translates to:
+  /// **'Get introduced'**
+  String get myKryfoWayIntro;
+
+  /// screens/my_kryfo_screen.dart: hint under "Get introduced" on the Add someone screen
+  ///
+  /// In en, this message translates to:
+  /// **'A friend you both know'**
+  String get myKryfoWayIntroLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: type the public @name of the other person
+  ///
+  /// In en, this message translates to:
+  /// **'Type their @name'**
+  String get myKryfoWayName;
+
+  /// screens/my_kryfo_screen.dart: hint under "Type their @name" on the Add someone screen: it works only when the other person claimed a public name
+  ///
+  /// In en, this message translates to:
+  /// **'Works if they claimed one'**
+  String get myKryfoWayNameLine;
+
+  /// screens/my_kryfo_screen.dart: button in the "Read out a code" row of the Add someone screen: makes the eight digit code
+  ///
+  /// In en, this message translates to:
+  /// **'Make a code'**
+  String get myKryfoMakeACode;
+
   /// screens/my_kryfo_screen.dart
   ///
   /// In en, this message translates to:
@@ -5967,12 +6015,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Handle copied'**
   String get myKryfoHandleCopied;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'They\'re here with me'**
-  String get myKryfoTheyReHereWith;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -5997,18 +6039,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They read you a code'**
   String get myKryfoTheyReadYouA;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'They\'re somewhere else'**
-  String get myKryfoTheyReSomewhereElse;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Send them a link. It opens straight into add.'**
-  String get myKryfoSendThemALink;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -6051,18 +6081,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact file'**
   String get myKryfoContactFile;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'I know their handle'**
-  String get myKryfoIKnowTheirHandle;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Type the @name they gave you. Works if they claimed one.'**
-  String get myKryfoTypeTheNameThey;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -12195,6 +12213,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can change this any time in settings.'**
   String get languageLaterLine;
+
+  /// widgets/plus_sheet.dart: screen reader label of the + button at the start of the message bar, and the name of the sheet it opens
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chat'**
+  String get plusAdd;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking photos and videos to send
+  ///
+  /// In en, this message translates to:
+  /// **'Photos & videos'**
+  String get plusPhotos;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking a file to send. a noun
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get plusFile;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet of a chat with one person: introduce this person to another Kryfo contact
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce someone'**
+  String get plusIntroduce;
+
+  /// screen reader label of the file button beside the + on a linked computer
+  ///
+  /// In en, this message translates to:
+  /// **'Send a file'**
+  String get plusSendFile;
 
   /// the poll item in the attach sheet of a group chat
   ///

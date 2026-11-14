@@ -1699,9 +1699,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatOpenTheCamera => 'باز کردن دوربین';
 
   @override
-  String get chatAttachAPhoto => 'پیوست عکس';
-
-  @override
   String get chatMessage => 'پیام';
 
   @override
@@ -2537,13 +2534,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatReplyingToYou => 'پاسخ به شما';
 
   @override
-  String get groupChatTimedMessages => 'پیام‌های زمان‌دار';
-
-  @override
   String get groupChatOpenTheCamera => 'باز کردن دوربین';
-
-  @override
-  String get groupChatAttachAPhoto => 'پیوست عکس';
 
   @override
   String get groupChatMessage => 'پیام';
@@ -3540,13 +3531,43 @@ class AppLocalizationsFa extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'اگر این پیوند جایی رفت که نمی‌خواستید، در تنظیمات بازنشانی‌اش کنید. آن وقت هر کس آن را دارد به پیوندی تازه نیاز دارد.';
 
   @override
+  String get myKryfoWayQr => 'نمایش کد QR';
+
+  @override
+  String get myKryfoWayQrLine => 'بهترین راه وقتی کنار هم هستید';
+
+  @override
+  String get myKryfoWayCode => 'خواندن یک کد';
+
+  @override
+  String get myKryfoWayCodeLine => 'هشت رقم، ده دقیقه';
+
+  @override
+  String get myKryfoWayLink => 'ارسال پیوند';
+
+  @override
+  String get myKryfoWayLinkLine => 'در هر پیام‌رسانی';
+
+  @override
+  String get myKryfoWayIntro => 'معرفی از طرف یک دوست';
+
+  @override
+  String get myKryfoWayIntroLine => 'دوستی که هر دو می‌شناسید';
+
+  @override
+  String get myKryfoWayName => 'تایپ نام کاربری او';
+
+  @override
+  String get myKryfoWayNameLine => 'اگر یکی ثبت کرده باشد، کار می‌کند';
+
+  @override
+  String get myKryfoMakeACode => 'ساختن کد';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'دوست مشترکی در Kryfo دارید؟ او می‌تواند از گفت‌وگوی خودش شما دو نفر را به هم معرفی کند، و دیگر درخواست لازم نیست.';
 
   @override
   String get myKryfoHandleCopied => 'نام کاربری کپی شد';
-
-  @override
-  String get myKryfoTheyReHereWith => 'کنار من است';
 
   @override
   String get myKryfoPointYourPhonesAt => 'گوشی‌هایتان را رو به هم بگیرید. هیچ چیز از سروری عبور نمی‌کند.';
@@ -3559,12 +3580,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'او یک کد برایتان می‌خواند';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'جای دیگری است';
-
-  @override
-  String get myKryfoSendThemALink => 'برایش پیوند بفرستید. مستقیم در صفحه‌ی افزودن باز می‌شود.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'پیوند شما وقتی وصل شوید نمایش داده می‌شود';
@@ -3586,12 +3601,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'فایل مخاطب';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'نام کاربری‌اش را می‌دانم';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'نام کاربری‌ای را که به شما داده تایپ کنید. اگر یکی ثبت کرده باشد، کار می‌کند.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'جست‌وجو فقط همان یک نام را می‌فرستد و هیچ چیزی درباره‌ی شما نمی‌فرستد. اولین پیام شما همچنان به‌صورت درخواست به دستش می‌رسد.';
@@ -7080,6 +7089,21 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get languageLaterLine => 'هر وقت خواستید می‌توانید این را در تنظیمات تغییر دهید.';
+
+  @override
+  String get plusAdd => 'افزودن به گفت‌وگو';
+
+  @override
+  String get plusPhotos => 'عکس و ویدیو';
+
+  @override
+  String get plusFile => 'فایل';
+
+  @override
+  String get plusIntroduce => 'معرفی یک نفر';
+
+  @override
+  String get plusSendFile => 'ارسال فایل';
 
   @override
   String get pollAttach => 'نظرسنجی';

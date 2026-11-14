@@ -422,7 +422,8 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "filesTypeAudio",
-  "filesTypeVideo"
+  "filesTypeVideo",
+  "plusFile"
  ],
  "it": [
   "sharedTabMedia",
@@ -519,7 +520,8 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "filesTypeAudio",
-  "filesTypeVideo"
+  "filesTypeVideo",
+  "plusFile"
  ],
  "pl": [
   "albumQuoted",
