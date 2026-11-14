@@ -360,16 +360,52 @@ func TestRealNotes(t *testing.T) {
 	}
 }
 
+// the rates a note is ever decoded at
+var fuzzRates = []int{8000, 12000, 16000, 24000, 48000}
+
+// what holds for any bytes: an error or a note, never more audio than the
+// bytes could carry, and bars a wave can be drawn from
+func decodeAny(t *testing.T, b []byte, rate int) {
+	var got int64
+	note, err := Decode(bytes.NewReader(b), rate, func(p []int16) error {
+		got += int64(len(p))
+		return nil
+	})
+	if got > int64(maxNote)*int64(rate) || got > int64(len(b))*int64(rate)/leastPerSec+int64(rate) {
+		t.Fatalf("%d samples at %d from %d bytes", got, rate, len(b))
+	}
+	if err == nil && (note.Rate != rate || note.Samples <= 0 || int64(note.Samples) > got) {
+		t.Fatalf("note %+v from %d samples", note, got)
+	}
+	bars, wave, err := Peaks(bytes.NewReader(b), 30)
+	if err != nil {
+		return
+	}
+	if len(bars) != 30 || wave.Samples <= 0 {
+		t.Fatalf("%d bars, note %+v", len(bars), wave)
+	}
+	for _, v := range bars {
+		if math.IsNaN(v) || v < 0 || v > 1 {
+			t.Fatalf("bar %v", v)
+		}
+	}
+}
+
 func FuzzDecode(f *testing.F) {
 	var ogg bytes.Buffer
 	if _, err := EncodeWav(bytes.NewReader(wavOf(speech(0.5, 16000), 16000, 1)), &ogg); err != nil {
 		f.Fatal(err)
 	}
-	f.Add(ogg.Bytes())
-	f.Add([]byte("OggS"))
-	f.Fuzz(func(t *testing.T, b []byte) {
-		Decode(bytes.NewReader(b), DecodeRate, func([]int16) error { return nil })
-		Peaks(bytes.NewReader(b), 30)
+	f.Add(ogg.Bytes(), uint8(2))
+	f.Add(ogg.Bytes()[:ogg.Len()-9], uint8(4))
+	f.Add([]byte("OggS"), uint8(0))
+	// a voice note off a phone, when the app's fixtures are beside the engine
+	if real, err := os.ReadFile("../../mobile/test/fixtures/voice/note.ogg"); err == nil {
+		f.Add(real, uint8(2))
+		f.Add(real[:len(real)/2], uint8(1))
+	}
+	f.Fuzz(func(t *testing.T, b []byte, rate uint8) {
+		decodeAny(t, b, fuzzRates[int(rate)%len(fuzzRates)])
 	})
 }
 
@@ -511,14 +547,16 @@ func TestWhatFailsIsZeroedFirst(t *testing.T) {
 // the fuzzer's bytes as packets and granules of a stream whose pages and
 // crcs are right, so they reach libopus rather than the crc check
 func FuzzPackets(f *testing.F) {
-	f.Add([]byte{9<<3 | 3, 6, 0xff, 1, 2, 3}, uint64(5760))
-	f.Add([]byte{0xfc, 0xff, 0xfe}, uint64(3<<31))
-	f.Fuzz(func(t *testing.T, b []byte, granule uint64) {
+	f.Add([]byte{9<<3 | 3, 6, 0xff, 1, 2, 3}, uint64(5760), uint8(2), uint8(1), uint16(312))
+	f.Add([]byte{0xfc, 0xff, 0xfe}, uint64(3<<31), uint8(4), uint8(2), uint16(0xffff))
+	f.Fuzz(func(t *testing.T, b []byte, granule uint64, rate, channels uint8, preskip uint16) {
 		var out bytes.Buffer
 		o := &oggWriter{w: &out, serial: 1}
 		oh := make([]byte, 19)
 		copy(oh, "OpusHead")
-		oh[8], oh[9] = 1, 1
+		// one voice or two: the decoder is mono either way
+		oh[8], oh[9] = 1, channels%2+1
+		binary.LittleEndian.PutUint16(oh[10:], preskip)
 		binary.LittleEndian.PutUint32(oh[12:], 16000)
 		tags := make([]byte, 16)
 		copy(tags, "OpusTags")
@@ -535,9 +573,6 @@ func FuzzPackets(f *testing.F) {
 		if o.flush(true) != nil {
 			t.Skip()
 		}
-		_, note, err := Peaks(bytes.NewReader(out.Bytes()), 30)
-		if err == nil && note.Samples <= 0 {
-			t.Fatalf("%d samples", note.Samples)
-		}
+		decodeAny(t, out.Bytes(), fuzzRates[int(rate)%len(fuzzRates)])
 	})
 }
