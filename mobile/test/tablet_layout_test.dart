@@ -147,6 +147,30 @@ void main() {
     await tabletClose(t);
   });
 
+  testWidgets('a side inset is taken once: the rail the start\'s, the pane '
+      'the end\'s', (t) async {
+    await _home(t, _landscape);
+    await t.tap(find.text(tabA).first);
+    await tabletSettle(t);
+    final row = t.getRect(find.text(tabB).first);
+    final typing = t.getRect(_composer);
+    // a cutout on the left (32 dp), android's bar on the right (48 dp): the
+    // whole row moves over by the cutout once, the chat stops short of the bar
+    t.view.padding = const FakeViewPadding(left: 64, top: 48, right: 96);
+    t.view.viewPadding = t.view.padding;
+    await t.pump();
+    await tabletSettle(t);
+    expect(t.getRect(find.byType(WideRail)).left, 32);
+    expect(t.getRect(find.text(tabB).first).left, row.left + 32);
+    expect(t.getRect(_composer).left, typing.left + 32);
+    expect(
+      t.getRect(_composer).right,
+      lessThanOrEqualTo(_landscape.width - 48),
+    );
+    expect(t.getRect(_composer).right, greaterThan(typing.right - 48 - 32));
+    await tabletClose(t);
+  });
+
   testWidgets('a turn keeps the open chat and what was typed', (t) async {
     await _home(t, _landscape);
     await t.tap(find.text(tabA).first);

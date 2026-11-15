@@ -262,11 +262,19 @@ class _WideHomeState extends State<WideHome> {
 
   Widget _wideLayout(
     BuildContext context,
-    BoxConstraints box,
+    BoxConstraints outer,
     Widget list,
     Widget pane,
   ) {
-    final mq = MediaQuery.of(context);
+    // a side inset (a cutout, android's bar on a side) is taken once: the
+    // start's before the rail, the end's by the pane. a computer has none
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final whole = MediaQuery.of(context);
+    final start = rtl ? whole.padding.right : whole.padding.left;
+    final mq = whole.removePadding(removeLeft: !rtl, removeRight: rtl);
+    final box = BoxConstraints.tight(
+      Size(outer.maxWidth - start, outer.maxHeight),
+    );
     final rail = FocusTraversalGroup(
       child: WideRail(
         tab: widget.tab,
@@ -275,12 +283,18 @@ class _WideHomeState extends State<WideHome> {
       ),
     );
     final side = Expanded(child: FocusTraversalGroup(child: pane));
-    return ValueListenableBuilder<double>(
-      valueListenable: _asked,
-      builder: (context, asked, _) {
-        final w = listWidthIn(box.maxWidth, asked);
-        return _wideRow(box, mq, w, rail, list, side);
-      },
+    return Padding(
+      padding: EdgeInsetsDirectional.only(start: start),
+      child: MediaQuery(
+        data: mq,
+        child: ValueListenableBuilder<double>(
+          valueListenable: _asked,
+          builder: (context, asked, _) {
+            final w = listWidthIn(box.maxWidth, asked);
+            return _wideRow(box, mq, w, rail, list, side);
+          },
+        ),
+      ),
     );
   }
 
@@ -304,7 +318,9 @@ class _WideHomeState extends State<WideHome> {
               height: box.maxHeight,
               child: FocusTraversalGroup(
                 child: MediaQuery(
-                  data: mq.copyWith(size: Size(w, box.maxHeight)),
+                  data: mq
+                      .removePadding(removeLeft: true, removeRight: true)
+                      .copyWith(size: Size(w, box.maxHeight)),
                   child: WideList(child: list),
                 ),
               ),
@@ -432,7 +448,11 @@ class WideRail extends StatelessWidget {
           end: BorderSide(color: HaloColors.line, width: 0.5),
         ),
       ),
+      // its side's inset is taken before it (WideHome), the far one is the
+      // pane's
       child: SafeArea(
+        left: false,
+        right: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
