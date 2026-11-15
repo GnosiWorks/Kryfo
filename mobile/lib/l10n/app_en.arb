@@ -4222,6 +4222,10 @@
       }
     }
   },
+  "keyVerificationOtherChannel": "Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.",
+  "@keyVerificationOtherChannel": {
+    "description": "screens/key_verification_screen.dart: under the compare line. the number may also be compared as text, sent outside Kryfo"
+  },
   "keyVerificationVerified": "Verified",
   "@keyVerificationVerified": {
     "description": "screens/key_verification_screen.dart"

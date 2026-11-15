@@ -976,6 +976,7 @@
   "keyVerificationNoKeyYet": "Belum ada kunci dari {peerName}. Nomornya muncul di sini setelah dia mengirim pesan kepadamu.",
   "keyVerificationWith": "Dengan {peerName}",
   "keyVerificationCompareAll": "Bandingkan ke-12 kelompok dengan {peerName}, secara tatap muka atau lewat panggilan yang kamu percaya. Kalau semua kelompok sama, tidak ada orang di tengah dan pesan kalian hanya untuk kalian berdua.",
+  "keyVerificationOtherChannel": "Membandingkan lewat tulisan juga bisa: kirim lewat saluran selain Kryfo, misalnya email atau aplikasi pesan lain.",
   "keyVerificationVerified": "Terverifikasi",
   "keyVerificationMarkAsVerified": "Tandai terverifikasi",
   "lockFileThatPasswordDoesNot": "Kata sandi itu tidak bisa membukanya.",

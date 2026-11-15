@@ -3213,6 +3213,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'Yazılı olarak da karşılaştırabilirsin: Kryfo dışında bir kanaldan gönder, örneğin e-postayla ya da başka bir mesajlaşma uygulamasıyla.';
+
+  @override
   String get keyVerificationVerified => 'Doğrulandı';
 
   @override

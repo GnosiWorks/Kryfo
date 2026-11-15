@@ -3183,6 +3183,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => '也可以用文字核对：通过 Kryfo 以外的渠道发送，比如邮件或其他聊天软件。';
+
+  @override
   String get keyVerificationVerified => '已验证';
 
   @override
@@ -14791,6 +14794,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String keyVerificationCompareAll(Object peerName) {
     return '和 $peerName 核對全部 12 組數字，當面或透過你信任的通話。每一組都一致，就代表中間沒有別人，你們的訊息只屬於你們兩個人。';
   }
+
+  @override
+  String get keyVerificationOtherChannel => '也可以用文字核對：透過 Kryfo 以外的管道傳送，例如電子郵件或其他通訊軟體。';
 
   @override
   String get keyVerificationVerified => '已驗證';

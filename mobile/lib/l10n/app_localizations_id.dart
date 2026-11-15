@@ -3183,6 +3183,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'Membandingkan lewat tulisan juga bisa: kirim lewat saluran selain Kryfo, misalnya email atau aplikasi pesan lain.';
+
+  @override
   String get keyVerificationVerified => 'Terverifikasi';
 
   @override

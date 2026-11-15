@@ -3210,6 +3210,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'लिखकर मिलाना भी ठीक है: इसे Kryfo के अलावा किसी और रास्ते से भेजें, जैसे ईमेल या कोई दूसरा मैसेंजर।';
+
+  @override
   String get keyVerificationVerified => 'पुष्टि हुई';
 
   @override

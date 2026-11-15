@@ -976,6 +976,7 @@
   "keyVerificationNoKeyYet": "Todavía no hay clave de {peerName}. El número aparece aquí en cuanto te escriba.",
   "keyVerificationWith": "Con {peerName}",
   "keyVerificationCompareAll": "Compara los 12 grupos con {peerName}, en persona o en una llamada de confianza. Si todos los grupos coinciden, no hay nadie en medio y tus mensajes son solo para los dos.",
+  "keyVerificationOtherChannel": "También puedes compararlo por escrito: envíalo por un canal distinto de Kryfo, como el correo u otra app de mensajería.",
   "keyVerificationVerified": "Verificado",
   "keyVerificationMarkAsVerified": "Marcar como verificado",
   "lockFileThatPasswordDoesNot": "Esa contraseña no lo abre.",

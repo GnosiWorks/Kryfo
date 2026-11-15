@@ -3336,6 +3336,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'المقارنة كتابةً ممكنة أيضًا: أرسله عبر قناة غير Kryfo، مثل البريد الإلكتروني أو تطبيق مراسلة آخر.';
+
+  @override
   String get keyVerificationVerified => 'تم التحقق';
 
   @override

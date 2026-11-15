@@ -976,6 +976,7 @@
   "keyVerificationNoKeyYet": "{peerName} kişisinden henüz anahtar yok. Sana yazdığında numara burada görünür.",
   "keyVerificationWith": "{peerName} ile",
   "keyVerificationCompareAll": "12 grubun hepsini {peerName} ile yüz yüze ya da güvendiğin bir aramada karşılaştır. Her grup aynıysa aranızda kimse yoktur ve mesajlarınız yalnızca ikinize özeldir.",
+  "keyVerificationOtherChannel": "Yazılı olarak da karşılaştırabilirsin: Kryfo dışında bir kanaldan gönder, örneğin e-postayla ya da başka bir mesajlaşma uygulamasıyla.",
   "keyVerificationVerified": "Doğrulandı",
   "keyVerificationMarkAsVerified": "Doğrulanmış işaretle",
   "lockFileThatPasswordDoesNot": "Bu şifre onu açmıyor.",

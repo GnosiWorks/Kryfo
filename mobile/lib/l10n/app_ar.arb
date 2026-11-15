@@ -976,6 +976,7 @@
   "keyVerificationNoKeyYet": "لا يوجد مفتاح من ⁨{peerName}⁩ بعد. يظهر الرقم هنا حين يراسلك.",
   "keyVerificationWith": "مع ⁨{peerName}⁩",
   "keyVerificationCompareAll": "قارن المجموعات الاثنتي عشرة كلها مع ⁨{peerName}⁩، وجهًا لوجه أو عبر مكالمة تثق بها. إن تطابقت كل مجموعة، فلا أحد بينكما ورسائلكما لكما وحدكما.",
+  "keyVerificationOtherChannel": "المقارنة كتابةً ممكنة أيضًا: أرسله عبر قناة غير Kryfo، مثل البريد الإلكتروني أو تطبيق مراسلة آخر.",
   "keyVerificationVerified": "تم التحقق",
   "keyVerificationMarkAsVerified": "وضع علامة التحقق",
   "lockFileThatPasswordDoesNot": "كلمة المرور هذه لا تفتحه.",
