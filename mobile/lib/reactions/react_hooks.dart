@@ -3,6 +3,7 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../dlog.dart';
+import '../lock_state.dart' show lockState;
 import '../format/format_rows.dart';
 import '../format/format_spans.dart';
 import '../format/format_store.dart' show formatCache;
@@ -24,7 +25,16 @@ int Function() bigEffectClock = () => DateTime.now().millisecondsSinceEpoch;
 @visibleForTesting
 void forgetBigEffects() => _lastBig.clear();
 
+var _watching = false;
+
 bool _bigAllowed(String reactor) {
+  // who reacted when is not kept behind the lock
+  if (!_watching) {
+    _watching = true;
+    lockState.addListener(() {
+      if (lockState.locked) _lastBig.clear();
+    });
+  }
   final now = bigEffectClock();
   final last = _lastBig[reactor];
   if (last != null &&
