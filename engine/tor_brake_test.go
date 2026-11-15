@@ -316,3 +316,67 @@ func TestTorCutRedialsSpreadOut(t *testing.T) {
 		}
 	}
 }
+
+// a wave's backlog keeps its gap after the losses aged out: a guard that
+// comes back is not handed the whole line at once
+func TestTorLineDrainsAWaveGapped(t *testing.T) {
+	useStandIns(t, modePrivate, nil)
+	brakeOn(t)
+	torCapOn(t, 2)
+	torBrakeGap.Store(int64(200 * time.Millisecond))
+	torBrakeJitter.Store(0)
+	oldDrain, oldDrainJ := torDrainGap.Load(), torDrainJitter.Load()
+	torDrainGap.Store(int64(40 * time.Millisecond))
+	torDrainJitter.Store(0)
+	t.Cleanup(func() { torDrainGap.Store(oldDrain); torDrainJitter.Store(oldDrainJ) })
+	own := "wss://relay.kryfo.app"
+	setRelays([]string{own})
+	clearTestHosts.Clear()
+	old := torWaveFor
+	torWaveFor = 200 * time.Millisecond
+	t.Cleanup(func() { torWaveFor = old })
+	for i := 0; i < torWaveFrom; i++ {
+		noteTorLoss(batchLaneForTest(i), own)
+	}
+	ctx := context.Background()
+	// two dials hold the cap, as through a jammed guard; the rest wait
+	var r lineRun
+	held := []*paceTicket{
+		r.join(t, ctx, batchLaneForTest(100), own, paceRest, true),
+		r.join(t, ctx, batchLaneForTest(101), own, paceRest, true),
+	}
+	for i := 0; i < 20; i++ {
+		r.join(t, ctx, batchLaneForTest(200+i), own, paceRest, false)
+	}
+	// the losses age out while the guard is jammed, then it comes back
+	time.Sleep(400 * time.Millisecond)
+	waitFor(t, "the two held", time.Second, func() bool { return r.placed() == 2 })
+	back := time.Now()
+	for _, tk := range held {
+		tk.done()
+	}
+	r.wg.Wait()
+	sort.Slice(r.at, func(i, j int) bool { return r.at[i].Before(r.at[j]) })
+	var after []time.Time
+	for _, at := range r.at {
+		if at.After(back) {
+			after = append(after, at)
+		}
+	}
+	if len(after) != 20 {
+		t.Fatalf("%d placed after the guard came back", len(after))
+	}
+	for i := 1; i < len(after); i++ {
+		if g := after[i].Sub(after[i-1]); g < 35*time.Millisecond || g > 150*time.Millisecond {
+			t.Fatalf("the backlog went %s apart at %d, want the drain's gap", g, i)
+		}
+	}
+	// drained: the next dial goes at once
+	start := time.Now()
+	var calm lineRun
+	calm.join(t, ctx, batchLaneForTest(300), own, paceRest, false)
+	calm.wg.Wait()
+	if time.Since(start) > 30*time.Millisecond {
+		t.Fatal("the gap outlived its backlog")
+	}
+}

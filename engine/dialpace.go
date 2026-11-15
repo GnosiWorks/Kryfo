@@ -403,7 +403,8 @@ func paceRankFor(tag, lane string, made bool) int {
 // place until its own timeout, which is the point: a jammed guard gets
 // fewer new circuits, not more. after a wave of losses (torWaveFrom sockets
 // through tor lost within torWaveFor) a place also waits torBrakeGap plus
-// jitter after the last, so the wave comes back as a trickle. there is no
+// jitter after the last while losses come, then a shorter gap until the
+// line is empty: the guard that comes back gets the wave as a trickle. there is no
 // last slot: what does not fit waits in line, it never bunches at the end.
 // sends take no place. a cap of 0 turns the line off
 var torDialCap = func() *atomic.Int64 {
@@ -416,6 +417,10 @@ var (
 	torWaveFrom                 = 6
 	torWaveFor                  = 15 * time.Second
 	torBrakeGap, torBrakeJitter = newDur(250 * time.Millisecond), newDur(250 * time.Millisecond)
+	// once the losses stopped, what the wave left in line goes 100 ms plus
+	// up to 50 apart, about 8 a second: 600 sockets in ~75 s, where all at
+	// once would hand a guard that just came back the whole jam again
+	torDrainGap, torDrainJitter = newDur(100 * time.Millisecond), newDur(50 * time.Millisecond)
 )
 
 var torLine struct {
@@ -429,6 +434,8 @@ var torLine struct {
 	// the last place a check-in's bound gave
 	due time.Time
 	gen int
+	// a wave is on, or its backlog still waits
+	waving bool
 	// lane|url -> when the socket through tor was lost
 	lost map[string]time.Time
 }
@@ -465,6 +472,7 @@ func torBrakeClear() {
 	torLine.Lock()
 	torLine.lost = nil
 	torLine.next = time.Time{}
+	torLine.waving = false
 	torLine.Unlock()
 	torLineRun()
 }
@@ -519,7 +527,13 @@ func torLineRun() {
 func torRunLocked() {
 	for len(torLine.q) > 0 && int64(torLine.out) < torDialCap.Load() {
 		now := time.Now()
-		wave := torBrakeGap.Load() > 0 && torWaveLocked(now)
+		// a wave holds until what it left in line is out: a guard that
+		// comes back gets the backlog a gap apart, not all at once
+		fresh := torWaveLocked(now)
+		if fresh {
+			torLine.waving = true
+		}
+		wave := torBrakeGap.Load() > 0 && torLine.waving
 		if wave {
 			if wait := torLine.next.Sub(now); wait > 0 {
 				if torLine.timer == nil {
@@ -553,8 +567,16 @@ func torRunLocked() {
 		torLine.q = slices.Delete(torLine.q, best, best+1)
 		torGrantLocked(t, now)
 		if wave {
-			torLine.next = now.Add(time.Duration(torBrakeGap.Load() + mrand.Int64N(torBrakeJitter.Load()+1)))
+			gap, jit := torBrakeGap.Load(), torBrakeJitter.Load()
+			if !fresh {
+				// the losses stopped: the backlog drains quicker
+				gap, jit = min(gap, torDrainGap.Load()), min(jit, torDrainJitter.Load())
+			}
+			torLine.next = now.Add(time.Duration(gap + mrand.Int64N(jit+1)))
 		}
+	}
+	if len(torLine.q) == 0 && !torWaveLocked(time.Now()) {
+		torLine.waving = false
 	}
 }
 
@@ -637,7 +659,7 @@ func (t *paceTicket) raiseTor(rank int) {
 func torLineReset() {
 	torLine.Lock()
 	torLine.gen++
-	torLine.q, torLine.out, torLine.next, torLine.due, torLine.lost = nil, 0, time.Time{}, time.Time{}, nil
+	torLine.q, torLine.out, torLine.next, torLine.due, torLine.lost, torLine.waving = nil, 0, time.Time{}, time.Time{}, nil, false
 	torLine.Unlock()
 }
 

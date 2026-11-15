@@ -62,6 +62,14 @@ func TestClearnetStandsByWhileTheOnionCarries(t *testing.T) {
 	if c := clearRelay.snapshot(); len(c) != 0 {
 		t.Fatalf("the clearnet name was dialled %d times while the onion carried", len(c))
 	}
+	// the onion's pass let the store's clearnet key go: the anchor file is
+	// not held for an entry that stands by
+	urls := []string{"ws://" + onion, clearRelay.url()}
+	for _, r := range rcvs {
+		if f, held := catchupFloor(storeCatchupKeys(urls, storeFirst, r)); held {
+			t.Fatalf("the first store still owes from %d for %s with its clearnet name standing by", f, r[:8])
+		}
+	}
 
 	// the onion goes: its sockets drop and every dial is turned away
 	onionRelay.mu.Lock()

@@ -62,12 +62,13 @@ type ltJamTor struct {
 	mu      sync.Mutex
 	clients map[net.Conn]string
 	// connects asked per second, since the counter was reset
-	perSec map[int64]int
-	asked  int
-	done   int
-	failed int
-	open   int
-	peak   int
+	perSec  map[int64]int
+	askedBy map[string]int
+	asked   int
+	done    int
+	failed  int
+	open    int
+	peak    int
 
 	jam      atomic.Bool
 	jamDelay time.Duration
@@ -133,6 +134,10 @@ func (s *ltJamTor) serve(c net.Conn) {
 	s.mu.Lock()
 	s.asked++
 	s.perSec[time.Now().Unix()]++
+	if s.askedBy == nil {
+		s.askedBy = map[string]int{}
+	}
+	s.askedBy[kind]++
 	s.mu.Unlock()
 	if s.jam.Load() {
 		// a circuit through a jammed guard: one of tor's pending slots, for
@@ -287,12 +292,14 @@ func TestLtJamChild(t *testing.T) {
 
 type ltTorTally struct {
 	Asked, Done, Failed, Peak, Peak1, Peak10 int
+	Kinds                                    map[string]int
 }
 
 func (s *ltJamTor) take() ltTorTally {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	v := ltTorTally{Asked: s.asked, Done: s.done, Failed: s.failed, Peak: s.peak}
+	v := ltTorTally{Asked: s.asked, Done: s.done, Failed: s.failed, Peak: s.peak, Kinds: s.askedBy}
+	s.askedBy = map[string]int{}
 	for sec, n := range s.perSec {
 		v.Peak1 = max(v.Peak1, n)
 		w := 0
@@ -551,12 +558,20 @@ func TestLoadTor(t *testing.T) {
 		}
 	}
 	cpu0, wall0 := ltCPU(), time.Now()
+	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {15, 120}}
 	tally := func(phase string) {
 		v := tr.take()
 		fds, gor := peaks.take()
 		cpu, wall := ltCPU()-cpu0, time.Since(wall0)
 		cpu0, wall0 = ltCPU(), time.Now()
 		note("%s: tor connects %d (%d through, %d failed), peak %d in 1 s, %d in 10 s; streams open at most %d", phase, v.Asked, v.Done, v.Failed, v.Peak1, v.Peak10, v.Peak)
+		note("%s: tor connects by where: %v", phase, v.Kinds)
+		// a redial wave: while the guard is jammed every connect is a
+		// circuit on it, after it the backlog must not come at once.
+		// hotfix-0611 asked 148 in 10 s while jammed
+		if lim, ok := waveLimit[phase]; ok && (v.Peak1 > lim[0] || v.Peak10 > lim[1]) {
+			fail("%s: a redial wave, %d connects in 1 s and %d in 10 s (at most %d and %d)", phase, v.Peak1, v.Peak10, lim[0], lim[1])
+		}
 		note("%s: cpu %.0f s over %.0f s (%.0f%% of a core, the relays apart); fds at most %d, goroutines at most %d",
 			phase, cpu.Seconds(), wall.Seconds(), 100*cpu.Seconds()/wall.Seconds(), fds, gor)
 		for _, r := range []*ltRelay{r1, r2} {
