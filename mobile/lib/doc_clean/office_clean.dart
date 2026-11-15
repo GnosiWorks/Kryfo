@@ -89,6 +89,20 @@ class _Office {
     }
     drop.removeWhere((n) => !names.contains(n));
     if (drop.isNotEmpty) removed.add(DocTrace.preview);
+    if (!odf) {
+      // a sensitivity label names the organisation (its tenant id) and when
+      // it was set; powerpoint's revision info its editing clients. both go
+      // with their rels and content types
+      for (final (n, t) in const [
+        ('docMetadata/LabelInfo.xml', DocTrace.other),
+        ('ppt/revisionInfo.xml', DocTrace.history),
+      ]) {
+        if (names.contains(n)) {
+          drop.add(n);
+          removed.add(t);
+        }
+      }
+    }
 
     final out = DocOut();
     final z = ZipOut(out);
@@ -118,6 +132,10 @@ class _Office {
         if (now != was) fresh = _bytes(now);
       } else if (_printer.hasMatch(n)) {
         fresh = _printerBlank(zip.read(e));
+      } else if (_isTiffName(n)) {
+        // a tiff keeps its camera, its software and where it was taken, and
+        // there is no tiff cleaner yet: the user is asked
+        throw const DocRefused();
       } else if (_isPictureName(n)) {
         fresh = _picture(zip.read(e));
       } else if (!odf && depth == 0 && _nested.hasMatch(n)) {
@@ -228,6 +246,11 @@ class _Office {
     s = _dropAll(s, 'w:rsids', DocTrace.history);
     // where a person signs in (an email, an account id)
     s = _dropElement(s, RegExp(r'<w15:presenceInfo\b[^>]*/>'), DocTrace.names);
+    // one id per document, the same in every copy made from it
+    if (name == 'word/settings.xml') {
+      s = _dropAll(s, 'w14:docId', DocTrace.history);
+      s = _dropAll(s, 'w15:docId', DocTrace.history);
+    }
     s = _dropElement(
       s,
       RegExp(r'<w:attachedTemplate\b[^>]*/>'),
@@ -465,6 +488,9 @@ class _Office {
 }
 
 const _decl = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+
+bool _isTiffName(String n) =>
+    RegExp(r'\.tiff?$', caseSensitive: false).hasMatch(n);
 
 bool _isPictureName(String n) => RegExp(
   r'\.(jpe?g|png|webp|gif|heic|heif|avif)$',

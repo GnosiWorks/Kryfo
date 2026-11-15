@@ -246,6 +246,60 @@ void main() {
       }
     });
 
+    test('the sensitivity label, document ids and revision clients go', () {
+      final b = _zip({
+        '[Content_Types].xml': _ct.replaceAll(
+          '</Types>',
+          '<Override PartName="/docMetadata/LabelInfo.xml" ContentType="application/vnd.ms-office.classificationlabels+xml"/></Types>',
+        ),
+        '_rels/.rels': _rels.replaceAll(
+          '</Relationships>',
+          '<Relationship Id="rId9" Type="http://schemas.microsoft.com/office/2020/02/relationships/classificationlabels" Target="docMetadata/LabelInfo.xml"/></Relationships>',
+        ),
+        'docProps/core.xml': _core,
+        'docMetadata/LabelInfo.xml':
+            '<clbl:labelList xmlns:clbl="c"><clbl:label id="{1}" siteId="{tenant-4711}" setDate="2026-01-02"/></clbl:labelList>',
+        'word/document.xml': _doc,
+        'word/settings.xml':
+            '<w:settings xmlns:w="w"><w14:docId w14:val="6073C1FA"/><w15:docId w15:val="{ABCDEF12}"/><w:zoom/></w:settings>',
+      });
+      final cut = _clean(DocKind.ooxml, b);
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+      final all = _all(cut.out!.toBytes(MemorySource(b)));
+      for (final gone in ['tenant-4711', 'LabelInfo', '6073C1FA', 'ABCDEF12']) {
+        expect(all.contains(gone), isFalse, reason: gone);
+      }
+      expect(all, contains('<w:zoom/>'));
+      expect(cut.removed, containsAll({DocTrace.other, DocTrace.history}));
+
+      final ppt = _zip({
+        '[Content_Types].xml':
+            '<Types><Override PartName="/ppt/revisionInfo.xml" ContentType="x"/></Types>',
+        '_rels/.rels':
+            '<Relationships><Relationship Id="rId1" Type="t/officeDocument" Target="ppt/presentation.xml"/></Relationships>',
+        'ppt/presentation.xml': '<p:presentation xmlns:p="p"/>',
+        'ppt/_rels/presentation.xml.rels':
+            '<Relationships><Relationship Id="rId7" Type="t/revisionInfo" Target="revisionInfo.xml"/></Relationships>',
+        'ppt/revisionInfo.xml':
+            '<p1510:revInfo><p1510:client id="{CLIENT-99}" v="1"/></p1510:revInfo>',
+      });
+      final pc = _clean(DocKind.ooxml, ppt);
+      expect(pc.ok, isTrue, reason: '${pc.fail}');
+      final pall = _all(pc.out!.toBytes(MemorySource(ppt)));
+      expect(pall.contains('CLIENT-99'), isFalse);
+      expect(pall.contains('revisionInfo'), isFalse);
+    });
+
+    test('a tiff inside a document is asked about', () {
+      final b = _zip({
+        '[Content_Types].xml': _ct,
+        '_rels/.rels': _rels,
+        'word/document.xml': _doc,
+        'word/media/image1.tif': 'II*\x00 camera and gps',
+      });
+      expect(_clean(DocKind.ooxml, b).fail, DocFail.unreadable);
+    });
+
     test('a part with a doctype is refused, entities could hide a name', () {
       final b = _docx(
         core:
