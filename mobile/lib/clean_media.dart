@@ -79,7 +79,7 @@ Future<MediaCleaned> cleanMediaFile(
   // a crafted file must not keep the send (and a core) busy for hours
   try {
     final limit = docCleanLimit(await File(path).length());
-    return await runSealedFor(() => cleanDocHere(path, name), limit);
+    return await runSealedFor(_docJob(path, name), limit);
   } catch (_) {
     // past its time, or the isolate died (out of memory on a big pdf): it
     // was on its way to the document cleaner, so it is asked about as a
@@ -87,6 +87,10 @@ Future<MediaCleaned> cleanMediaFile(
     return const MediaCleaned(MediaClean.refused, doc: true);
   }
 }
+
+// made here: a closure takes its maker's whole context to the isolate
+Future<MediaCleaned> Function() _docJob(String path, String name) =>
+    () => cleanDocHere(path, name);
 
 /// how long a document or a song may take to clean: 20 s, and a second
 /// more for each MB. past it the clean is refused and the user asked

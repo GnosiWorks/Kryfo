@@ -266,15 +266,7 @@ Future<R> runSealed<R>(FutureOr<R> Function() f) {
 /// keep busy for hours
 Future<R> runSealedFor<R>(FutureOr<R> Function() f, Duration limit) async {
   final io = IOOverrides.current;
-  var g = f;
-  if (io is SealedIO) {
-    final m = io.areas.toMessage();
-    final c = io.crypto;
-    g = () {
-      installSealedIO(m, c);
-      return f();
-    };
-  }
+  final g = io is SealedIO ? _sealedIn(f, io.areas.toMessage(), io.crypto) : f;
   final done = Completer<R>();
   final port = RawReceivePort();
   port.handler = (Object? msg) {
@@ -313,6 +305,17 @@ Future<R> runSealedFor<R>(FutureOr<R> Function() f, Duration limit) async {
     t.cancel();
   }
 }
+
+// made here, not in runSealedFor: a closure takes its maker's whole
+// context, and that one holds the port, which no isolate can be sent
+FutureOr<R> Function() _sealedIn<R>(
+  FutureOr<R> Function() f,
+  Map<String, Object?> m,
+  ChunkCrypto c,
+) => () {
+  installSealedIO(m, c);
+  return f();
+};
 
 Future<void> _runFor((FutureOr<Object?> Function(), SendPort) a) async {
   final r = await a.$1();
