@@ -2095,10 +2095,17 @@ class LockState extends ChangeNotifier {
       notifyListeners();
       return PinResult.invalid;
     }
-    // the pin key answered: its run of unanswered checks is cleared here too
-    if (base.unavail != _counters.unavail) {
-      _counters = base;
+    // taken: the counters go as the same pin on the lock screen leaves
+    // them, which whoever typed it could get by locking and unlocking. the
+    // decoy's pin keeps the budget. without this the one set each flow makes
+    // added up across flows until the pad held, with no wrong pin typed
+    final taken = _inDecoy
+        ? LockCounters(budget: base.budget, quiet: true)
+        : const LockCounters();
+    if (taken.encode() != _counters.encode()) {
+      _counters = taken;
       await _store.write(_kState, _counters.encode());
+      await _refreshHoldForScreen();
     }
     // taken: the pin moves under the pin key. a pin this flow does not take
     // moves nothing, so a miss here never writes more than any other miss
