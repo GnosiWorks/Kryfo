@@ -1077,31 +1077,27 @@ void main() {
       expect(refusals().map((r) => r['x']).toSet(), {kAnswerNotInbox});
     }, skip: skip);
 
-    test(
-      'never a voice note, a file on the files service, a poll or a timer '
-      'under an hour',
-      () async {
-        for (final j in <Map<String, Object?>>[
-          {'u': 'u-1', 'm': 'a note', 'f': 'AAAA', 'fn': 'x.opus', 'vo': 1},
-          {
-            'u': 'u-2',
-            'm': '',
-            'fn': 'x.zip',
-            'bl': {'h': 'f1'},
-          },
-          {'u': 'u-3', 'm': 'note', 'vo': 1, 'mid': 'm1', 'ci': 0, 'ct': 1},
-          {'u': 'u-4', 'm': 'hi', 'st': 'fokia:1'},
-          {'u': 'u-5', 'm': 'poll', 'pl': {}},
-          {'u': 'u-6', 'm': 'short', 'b': 30},
-          {'u': 'u-7', 'm': '', 'i': 'AAAA', 'b': 30},
-        ]) {
-          expect(await answer('p:$old', j), isFalse, reason: '${j['u']}');
-          expect(await rows(j['u'] as String), isEmpty);
-        }
-        expect(io.sent, isEmpty);
-      },
-      skip: skip,
-    );
+    test('never a voice note, a file on the files service, a poll or a timer '
+        'under an hour', () async {
+      for (final j in <Map<String, Object?>>[
+        {'u': 'u-1', 'm': 'a note', 'f': 'AAAA', 'fn': 'x.opus', 'vo': 1},
+        {
+          'u': 'u-2',
+          'm': '',
+          'fn': 'x.zip',
+          'bl': {'h': 'f1'},
+        },
+        {'u': 'u-3', 'm': 'note', 'vo': 1, 'mid': 'm1', 'ci': 0, 'ct': 1},
+        {'u': 'u-4', 'm': 'hi', 'st': 'fokia:1'},
+        {'u': 'u-5', 'm': 'poll', 'pl': {}},
+        {'u': 'u-6', 'm': 'short', 'b': 30},
+        {'u': 'u-7', 'm': '', 'i': 'AAAA', 'b': 30},
+      ]) {
+        expect(await answer('p:$old', j), isFalse, reason: '${j['u']}');
+        expect(await rows(j['u'] as String), isEmpty);
+      }
+      expect(io.sent, isEmpty);
+    }, skip: skip);
 
     test('past 120 an hour none goes, and the computer hears so', () async {
       final now = 1_800_000_000_000;
@@ -1214,6 +1210,50 @@ void main() {
         {'c': 'p:carol', 'u': 'u-c', 'x': kAnswerNotInbox},
       ]);
       expect(io.sent, isEmpty);
+    }, skip: skip);
+
+    test('a computer half sends four at most, the fifth refused before it '
+        'counts; what waits unfinished keeps the contacts\' ceiling', () async {
+      Map<String, Object?> first(String u) => {
+        'u': u,
+        'i': base64Encode([0xFF, 0xD8, 0xFF, 0xE0]),
+        'mid': u,
+        'ci': 0,
+        'ct': 2,
+      };
+      // a contact's files left unfinished, the oldest long ago
+      for (var i = 0; i < 500; i++) {
+        await s.insert('media_chunks', {
+          'media_id': 'old-$i',
+          'idx': 0,
+          'slice': 'AAAA',
+          'total': 2,
+          'at': i,
+          'sender': 'bob',
+        });
+      }
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', first('u-half$i')), isTrue);
+      }
+      expect(await answer('p:$old', first('u-half4')), isFalse);
+      expect(refusals().single['u'], 'u-half4');
+      expect(refusals().single['x'], kAnswerTooMany);
+      final n = await s.query('signal_meta', where: "k = 'own_answers:4:k'");
+      expect(jsonDecode(n.single['v'] as String) as List, hasLength(4));
+      final ids = {
+        for (final r in await s.query('media_chunks', columns: ['media_id']))
+          r['media_id'],
+      };
+      expect(ids.length, 500);
+      for (var i = 0; i < 4; i++) {
+        expect(ids, contains('u-half$i'));
+        expect(ids, isNot(contains('old-$i')));
+      }
+      expect(ids, isNot(contains('u-half4')));
+      // another device has its own four
+      const other = (id: 5, key: 'k5', reg: 1);
+      told.listed = const [desk, other];
+      expect(await answer('p:$old', first('u-else'), from: other), isTrue);
     }, skip: skip);
 
     test('a picture that comes while the decoy is open waits, and is kept '

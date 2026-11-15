@@ -15,6 +15,9 @@ part of '../main.dart';
 /// the most answers kept on the phone while the decoy is open
 const kOwnAnswersHeldMost = 512;
 
+/// the most pictures or files a computer has half sent to the phone at once
+const kOwnMediaUnfinishedMost = 4;
+
 /// how long the phone keeps what it took of a computer's answers
 const kOwnAnswersKeptFor = Duration(days: 30);
 
@@ -548,6 +551,11 @@ extension AppStateAnswers on AppState {
     final owner = await _answerSeen(d, mk);
     if (owner != null && owner != label) return false;
     if (owner == null) {
+      // so many half sent per device, refused before they count
+      if (m.total > 1 && await _ownMediaUnfinished(d, label, m.uid)) {
+        await _ownMediaNo(chat, m.uid, kAnswerTooMany);
+        return false;
+      }
       if (!await _ownAnswerCounted(d, from)) {
         await _ownManyAnswers(d, from);
         await _ownMediaNo(chat, m.uid, kAnswerTooMany);
@@ -675,7 +683,11 @@ extension AppStateAnswers on AppState {
           m.burn,
           from: label,
         );
-        if (have < m.total) return null;
+        if (have < m.total) {
+          // what waits unfinished has the contacts' ceiling: this one stays
+          await live.trimUnfinishedMedia(keep: {..._inflightUids, m.uid});
+          return null;
+        }
         await saveSlices(out, m.total, (i) => live.mediaChunkSlice(m.uid, i));
         await live.dropMediaChunks(m.uid, from: label);
       }
@@ -697,6 +709,20 @@ extension AppStateAnswers on AppState {
       return '';
     }
     return out.path;
+  }
+
+  // whether [label] has its most pictures and files half sent, [uid] aside
+  Future<bool> _ownMediaUnfinished(Database d, String label, String uid) async {
+    final n =
+        Sqflite.firstIntValue(
+          await d.rawQuery(
+            'SELECT COUNT(DISTINCT media_id) FROM media_chunks '
+            'WHERE sender = ? AND media_id != ?',
+            [label, uid],
+          ),
+        ) ??
+        0;
+    return n >= kOwnMediaUnfinishedMost;
   }
 
   // the device hears its picture, sticker or file did not go, once
