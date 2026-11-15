@@ -63,4 +63,31 @@ void main() {
     await t.pump();
     expect(find.text('plain words'), findsOneWidget);
   });
+
+  test('a bubble asks by the key its row is kept under', () {
+    Map<String, Object?> row(String peer, String dir, [String? group]) => {
+      'msg_uid': 'u1',
+      'peer_id': peer,
+      'direction': dir,
+      'group_id': group,
+    };
+    // 1:1, theirs and ours
+    expect(
+      bubbleFormatKey('u1', 'bob', out: false, from: 'bob'),
+      formatKeyOfRow(row('bob', 'in')),
+    );
+    expect(
+      bubbleFormatKey('u1', 'bob', out: true, from: 'bob'),
+      formatKeyOfRow(row('bob', 'out')),
+    );
+    // a group: a member's, and ours under whatever peer the row names
+    expect(
+      bubbleFormatKey('u1', 'g1', out: false, from: 'alice', group: true),
+      formatKeyOfRow(row('alice', 'in', 'g1')),
+    );
+    expect(
+      bubbleFormatKey('u1', 'g1', out: true, from: 'me', group: true),
+      formatKeyOfRow(row('session-id', 'out', 'g1')),
+    );
+  });
 }
