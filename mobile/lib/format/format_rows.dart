@@ -191,6 +191,21 @@ Future<List<Map<String, Object?>>> maskSpoilerRows(
   String schema = 'main',
   String col = 'plaintext',
 }) async {
+  try {
+    return await _maskRows(db, rows, schema, col);
+  } catch (e) {
+    // a store that cannot say: its rows as they are, never a failed list
+    dlog('format: rows not masked (${e.runtimeType})');
+    return rows;
+  }
+}
+
+Future<List<Map<String, Object?>>> _maskRows(
+  DatabaseExecutor db,
+  List<Map<String, Object?>> rows,
+  String schema,
+  String col,
+) async {
   final keys = <FormatKey>{for (final r in rows) ?formatKeyOfRow(r)};
   if (keys.isEmpty) return rows;
   final has = await db.rawQuery(
