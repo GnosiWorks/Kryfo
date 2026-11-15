@@ -8403,10 +8403,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Tệp này được gửi đi nguyên trạng. Kryfo chỉ làm sạch JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 và MOV.';
+  String get fileGoesAsItIs => 'Tệp này được gửi đi nguyên trạng. Kryfo làm sạch ảnh, video, tệp PDF, Office, OpenDocument và âm thanh.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Ảnh và video được làm sạch. Các tệp khác được gửi nguyên trạng.';
+  String get fileSomeGoAsTheyAre => 'Ảnh, video, tài liệu và âm thanh được làm sạch. Các tệp khác được gửi nguyên trạng.';
 
   @override
   String get voiceStoppedAtLimit => 'Tin nhắn thoại dừng ở 30 phút. Hãy nghe lại rồi gửi đi.';
@@ -11655,4 +11655,57 @@ class AppLocalizationsVi extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name đã gỡ ảnh nhóm';
   }
+
+  @override
+  String get docTraceNames => 'tên tác giả';
+
+  @override
+  String get docTraceDates => 'ngày giờ';
+
+  @override
+  String get docTraceApp => 'tên ứng dụng và thiết bị';
+
+  @override
+  String get docTraceHistory => 'lịch sử chỉnh sửa';
+
+  @override
+  String get docTracePaths => 'đường dẫn thư mục';
+
+  @override
+  String get docTracePreview => 'ảnh xem trước';
+
+  @override
+  String get docTraceTags => 'thông tin bài hát';
+
+  @override
+  String get docTracePhotoDetails => 'thông tin ảnh';
+
+  @override
+  String get docTraceOther => 'thông tin ẩn khác';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Đã làm sạch trước khi gửi: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Gửi nguyên trạng?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo không làm sạch được tệp này. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanLocked => 'Tệp được bảo vệ bằng mật khẩu nên Kryfo không làm sạch được. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanSigned => 'Tệp có chữ ký số, làm sạch sẽ làm hỏng chữ ký. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo không làm sạch được ảnh này. Ảnh sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docSendAsItIs => 'Gửi nguyên trạng';
 }

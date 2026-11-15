@@ -8450,10 +8450,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'यह फ़ाइल बिल्कुल जैसी है वैसी जाती है। Kryfo सिर्फ़ JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 और MOV साफ़ करता है।';
+  String get fileGoesAsItIs => 'यह फ़ाइल बिल्कुल जैसी है वैसी जाती है। Kryfo फ़ोटो, वीडियो, PDF, Office और OpenDocument फ़ाइलें, और ऑडियो साफ़ करता है।';
 
   @override
-  String get fileSomeGoAsTheyAre => 'फ़ोटो और वीडियो साफ़ किए जाते हैं। बाकी फ़ाइलें जैसी हैं वैसी ही जाती हैं।';
+  String get fileSomeGoAsTheyAre => 'फ़ोटो, वीडियो, दस्तावेज़ और ऑडियो साफ़ किए जाते हैं। बाकी फ़ाइलें जैसी हैं वैसी ही जाती हैं।';
 
   @override
   String get voiceStoppedAtLimit => 'वॉइस नोट 30 मिनट पर रुक जाते हैं। इसे सुनें, फिर भेजें।';
@@ -11713,4 +11713,57 @@ class AppLocalizationsHi extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name ने ग्रुप फ़ोटो हटाई';
   }
+
+  @override
+  String get docTraceNames => 'लेखक के नाम';
+
+  @override
+  String get docTraceDates => 'तारीख़ें';
+
+  @override
+  String get docTraceApp => 'ऐप और डिवाइस के नाम';
+
+  @override
+  String get docTraceHistory => 'बदलावों का इतिहास';
+
+  @override
+  String get docTracePaths => 'फ़ोल्डर के पाथ';
+
+  @override
+  String get docTracePreview => 'प्रीव्यू तस्वीर';
+
+  @override
+  String get docTraceTags => 'गाने की जानकारी';
+
+  @override
+  String get docTracePhotoDetails => 'फ़ोटो की जानकारी';
+
+  @override
+  String get docTraceOther => 'बाकी छिपी जानकारी';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'भेजने से पहले साफ़ किया: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'जैसी है वैसी भेजें?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo यह फ़ाइल साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanLocked => 'यह पासवर्ड से सुरक्षित है, इसलिए Kryfo इसे साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanSigned => 'इस पर हस्ताक्षर हैं, और साफ़ करने से हस्ताक्षर टूट जाएगा। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo यह फ़ोटो साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docSendAsItIs => 'जैसी है वैसी भेजें';
 }

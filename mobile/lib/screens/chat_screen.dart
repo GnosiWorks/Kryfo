@@ -128,6 +128,8 @@ import '../widgets/earlier_chip.dart';
 import '../media_send.dart'
     show sendChunkedMediaTo, cancelMediaSend, mediaInflight, mediaSendsTick;
 import '../clean_media.dart';
+import '../doc_clean/doc_kinds.dart' show DocTrace;
+import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
 import '../widgets/desk_select.dart';
 import '../widgets/decode_px.dart';
@@ -5259,9 +5261,11 @@ class _ChatScreenState extends State<ChatScreen>
       return;
     }
     final ready = <_Ready>[];
+    final cleaned = <DocTrace>{};
     for (final (path, name) in files) {
       if (!mounted || lockState.locked) break;
-      if (await _readyFile(path, name, asked: asked) case final r?) {
+      if (await _readyFile(path, name, asked: asked, cleaned: cleaned)
+          case final r?) {
         ready.add(
           spoilers.contains(path)
               ? _Ready(r.uid, r.path, fileName: r.fileName, spoiler: true)
@@ -5276,6 +5280,7 @@ class _ChatScreenState extends State<ChatScreen>
       }
       return;
     }
+    if (ready.isNotEmpty) _sayCleaned(cleaned);
     for (final x in albumPlan(
       ready,
       caption,
@@ -5297,6 +5302,8 @@ class _ChatScreenState extends State<ChatScreen>
     String? uid,
     // the big file's question was asked in the preview or the sheet
     bool asked = false,
+    // one of a set: what came off is gathered here for one toast after
+    Set<DocTrace>? cleaned,
   }) async {
     final name = sentFileName(picked);
     final int size;
@@ -5334,9 +5341,17 @@ class _ChatScreenState extends State<ChatScreen>
     // one that cannot be read through, or still reads as anything after,
     // is not sent. a raw picture is never walked as a video. the copy is
     // made and cleaned out of the media folder and only moved in clean. a
-    // picture it cannot clean is drawn again as a clean jpeg, or goes as it
-    // is, never asked about (copyForSend)
-    final done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // picture it cannot clean is drawn again as a clean jpeg (copyForSend)
+    var done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // a document, a song or a picture that cannot be cleaned goes only
+    // when asked
+    if (done.asks) {
+      if (!mounted ||
+          !await askSendAsItIs(context, done.fail, photo: done.photo)) {
+        return null;
+      }
+      done = await copyForSend(src, dest.path, name: name, asItIs: true);
+    }
     final at = done.path;
     if (at == null) {
       if (mounted) {
@@ -5347,10 +5362,21 @@ class _ChatScreenState extends State<ChatScreen>
       }
       return null;
     }
+    if (cleaned != null) {
+      cleaned.addAll(done.removed);
+    } else {
+      _sayCleaned(done.removed);
+    }
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
     if (mounted) await warmSentPreview(context, at, done.name);
     return _Ready(msgUid, at, fileName: done.name);
+  }
+
+  // the one toast for what came off a file, or a set of them
+  void _sayCleaned(Set<DocTrace> removed) {
+    final line = docCleanedLine(removed);
+    if (line != null && mounted) showHaloToast(context, line);
   }
 
   // a photo made ready the same way: cleaned of what the gallery's
@@ -7955,11 +7981,13 @@ class _ChatScreenState extends State<ChatScreen>
       }
       if (files.isEmpty || !mounted || lockState.locked) return;
       if (!await askSendSharedFiles(context, files)) return;
+      final cleaned = <DocTrace>{};
       for (final f in files) {
         if (!mounted || lockState.locked) break;
-        final ready = await _readyFile(f.path, f.name);
+        final ready = await _readyFile(f.path, f.name, cleaned: cleaned);
         if (ready != null) await _sendReady(ready, '');
       }
+      if (!lockState.locked) _sayCleaned(cleaned);
     } finally {
       _sharedHeld.removeAll(got);
       await SharedInbox.release(got);

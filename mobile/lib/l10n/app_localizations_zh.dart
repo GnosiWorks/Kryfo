@@ -8403,10 +8403,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => '这个文件会原样发出。Kryfo 只清理 JPEG、PNG、WebP、HEIC、AVIF、GIF、MP4 和 MOV。';
+  String get fileGoesAsItIs => '这个文件会原样发出。Kryfo 会清理照片、视频、PDF、Office 和 OpenDocument 文件以及音频。';
 
   @override
-  String get fileSomeGoAsTheyAre => '照片和视频会被清理。其他文件按原样发送。';
+  String get fileSomeGoAsTheyAre => '照片、视频、文档和音频会被清理。其他文件按原样发送。';
 
   @override
   String get voiceStoppedAtLimit => '语音消息最长 30 分钟，已自动停止。听一遍后再发送。';
@@ -11655,6 +11655,59 @@ class AppLocalizationsZh extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name 移除了群组照片';
   }
+
+  @override
+  String get docTraceNames => '作者姓名';
+
+  @override
+  String get docTraceDates => '日期';
+
+  @override
+  String get docTraceApp => '应用和设备名称';
+
+  @override
+  String get docTraceHistory => '编辑记录';
+
+  @override
+  String get docTracePaths => '文件夹路径';
+
+  @override
+  String get docTracePreview => '预览图';
+
+  @override
+  String get docTraceTags => '歌曲信息';
+
+  @override
+  String get docTracePhotoDetails => '照片信息';
+
+  @override
+  String get docTraceOther => '其他隐藏信息';
+
+  @override
+  String get docListSep => '、';
+
+  @override
+  String docCleanedLine(String list) {
+    return '发送前已清理：$list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => '按原样发送？';
+
+  @override
+  String get docCantCleanLine => 'Kryfo 无法清理这个文件。它会原样发出。';
+
+  @override
+  String get docCantCleanLocked => '它有密码保护，所以 Kryfo 无法清理。它会原样发出。';
+
+  @override
+  String get docCantCleanSigned => '它带有签名，清理会破坏签名。它会原样发出。';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo 无法清理这张照片。它会原样发出。';
+
+  @override
+  String get docSendAsItIs => '按原样发送';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -19938,10 +19991,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get fileGoesAsItIs => '這個檔案會原樣送出。Kryfo 只清理 JPEG、PNG、WebP、HEIC、AVIF、GIF、MP4 和 MOV。';
+  String get fileGoesAsItIs => '這個檔案會原樣送出。Kryfo 會清理照片、影片、PDF、Office 和 OpenDocument 檔案以及音訊。';
 
   @override
-  String get fileSomeGoAsTheyAre => '照片和影片會被清理。其他檔案按原樣傳送。';
+  String get fileSomeGoAsTheyAre => '照片、影片、文件和音訊會被清理。其他檔案按原樣傳送。';
 
   @override
   String get voiceStoppedAtLimit => '語音訊息最長 30 分鐘，已自動停止。聽一遍後再傳送。';
@@ -23190,4 +23243,57 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String groupPhotoTheyRemoved(String name) {
     return '$name 移除了群組照片';
   }
+
+  @override
+  String get docTraceNames => '作者姓名';
+
+  @override
+  String get docTraceDates => '日期';
+
+  @override
+  String get docTraceApp => 'App 和裝置名稱';
+
+  @override
+  String get docTraceHistory => '編輯記錄';
+
+  @override
+  String get docTracePaths => '資料夾路徑';
+
+  @override
+  String get docTracePreview => '預覽圖';
+
+  @override
+  String get docTraceTags => '歌曲資訊';
+
+  @override
+  String get docTracePhotoDetails => '照片資訊';
+
+  @override
+  String get docTraceOther => '其他隱藏資訊';
+
+  @override
+  String get docListSep => '、';
+
+  @override
+  String docCleanedLine(String list) {
+    return '傳送前已清理：$list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => '按原樣傳送？';
+
+  @override
+  String get docCantCleanLine => 'Kryfo 無法清理這個檔案。它會原樣送出。';
+
+  @override
+  String get docCantCleanLocked => '它有密碼保護，所以 Kryfo 無法清理。它會原樣送出。';
+
+  @override
+  String get docCantCleanSigned => '它帶有簽章，清理會破壞簽章。它會原樣送出。';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo 無法清理這張照片。它會原樣送出。';
+
+  @override
+  String get docSendAsItIs => '按原樣傳送';
 }

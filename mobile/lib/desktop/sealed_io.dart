@@ -261,6 +261,67 @@ Future<R> runSealed<R>(FutureOr<R> Function() f) {
   });
 }
 
+/// runSealed with a time limit: past [limit] the isolate is killed where it
+/// stands and a TimeoutException is thrown. for work a crafted file could
+/// keep busy for hours
+Future<R> runSealedFor<R>(FutureOr<R> Function() f, Duration limit) async {
+  final io = IOOverrides.current;
+  final g = io is SealedIO ? _sealedIn(f, io.areas.toMessage(), io.crypto) : f;
+  final done = Completer<R>();
+  final port = RawReceivePort();
+  port.handler = (Object? msg) {
+    port.close();
+    if (done.isCompleted) return;
+    if (msg is List && msg.length == 1) {
+      done.complete(msg[0] as R);
+    } else if (msg is List && msg.length == 2) {
+      done.completeError(RemoteError('${msg[0]}', '${msg[1]}'));
+    } else {
+      done.completeError(StateError('isolate ended without an answer'));
+    }
+  };
+  final Isolate iso;
+  try {
+    iso = await Isolate.spawn<(FutureOr<Object?> Function(), SendPort)>(
+      _runFor,
+      (g, port.sendPort),
+      onExit: port.sendPort,
+      onError: port.sendPort,
+      errorsAreFatal: true,
+    );
+  } catch (_) {
+    port.close();
+    rethrow;
+  }
+  final t = Timer(limit, () {
+    if (done.isCompleted) return;
+    iso.kill(priority: Isolate.immediate);
+    port.close();
+    done.completeError(TimeoutException('isolate', limit));
+  });
+  try {
+    return await done.future;
+  } finally {
+    t.cancel();
+  }
+}
+
+// made here, not in runSealedFor: a closure takes its maker's whole
+// context, and that one holds the port, which no isolate can be sent
+FutureOr<R> Function() _sealedIn<R>(
+  FutureOr<R> Function() f,
+  Map<String, Object?> m,
+  ChunkCrypto c,
+) => () {
+  installSealedIO(m, c);
+  return f();
+};
+
+Future<void> _runFor((FutureOr<Object?> Function(), SendPort) a) async {
+  final r = await a.$1();
+  Isolate.exit(a.$2, [r]);
+}
+
 // a listing gives files that read through the seam, as File(path) does
 class _ListedDirectory implements Directory {
   _ListedDirectory(this._d);

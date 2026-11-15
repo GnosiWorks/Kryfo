@@ -3608,7 +3608,7 @@ void main() {
     );
     expect(
       l.fileGoesAsItIs,
-      "This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.",
+      "This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.",
     );
     expect(
       l.voiceStoppedAtLimit,

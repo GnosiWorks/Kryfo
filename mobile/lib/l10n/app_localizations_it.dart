@@ -8457,10 +8457,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Questo file parte così com\'è. Kryfo pulisce solo JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 e MOV.';
+  String get fileGoesAsItIs => 'Questo file parte così com\'è. Kryfo ripulisce foto, video, file PDF, Office e OpenDocument, e audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Foto e video vengono ripuliti. Gli altri file partono così come sono.';
+  String get fileSomeGoAsTheyAre => 'Foto, video, documenti e audio vengono ripuliti. Gli altri file partono così come sono.';
 
   @override
   String get voiceStoppedAtLimit => 'I messaggi vocali si fermano a 30 minuti. Ascoltalo, poi invialo.';
@@ -11727,4 +11727,57 @@ class AppLocalizationsIt extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name ha tolto la foto del gruppo';
   }
+
+  @override
+  String get docTraceNames => 'nomi dell\'autore';
+
+  @override
+  String get docTraceDates => 'date';
+
+  @override
+  String get docTraceApp => 'nomi di app e dispositivo';
+
+  @override
+  String get docTraceHistory => 'cronologia delle modifiche';
+
+  @override
+  String get docTracePaths => 'percorsi delle cartelle';
+
+  @override
+  String get docTracePreview => 'anteprima';
+
+  @override
+  String get docTraceTags => 'dati del brano';
+
+  @override
+  String get docTracePhotoDetails => 'dati delle foto';
+
+  @override
+  String get docTraceOther => 'altri dati nascosti';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Ripulito prima dell\'invio: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Inviarlo così com\'è?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo non può ripulire questo file. Parte così com\'è.';
+
+  @override
+  String get docCantCleanLocked => 'È protetto da password, quindi Kryfo non può ripulirlo. Parte così com\'è.';
+
+  @override
+  String get docCantCleanSigned => 'È firmato, e ripulirlo romperebbe la firma. Parte così com\'è.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo non può ripulire questa foto. Parte così com\'è.';
+
+  @override
+  String get docSendAsItIs => 'Invia così com\'è';
 }
