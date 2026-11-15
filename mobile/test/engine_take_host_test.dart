@@ -72,6 +72,7 @@ void main() {
       'bridgeStatus': e.bridgeStatus,
       'transportMode': e.transportMode,
       'transportState': e.transportState,
+      'relayRows': e.relayRows,
       'bridgeLineChecks': e.bridgeLineChecks,
       'autoMemory': e.autoMemory,
       'bridgeCache': e.bridgeCache,
