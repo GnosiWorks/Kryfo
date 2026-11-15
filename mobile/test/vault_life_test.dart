@@ -1679,11 +1679,15 @@ void main() {
       'lib/router.dart',
       'lib/heal.dart',
       'lib/restore_undo.dart',
+      // made on first use, beside their messages
+      'lib/format/format_rows.dart',
+      'lib/reactions/replay_rows.dart',
     ].map((f) => File(f).readAsStringSync()).join('\n');
     // a prefixed name is another set of the signal store's tables
     final tables = {
       for (final m in RegExp(
-        r'CREATE (?:VIRTUAL )?TABLE(?: IF NOT EXISTS)? (?:\$\{prefix\})?(\w+)',
+        r'CREATE (?:VIRTUAL )?TABLE(?: IF NOT EXISTS)? '
+        r'(?:\$\{prefix\}|\$schema\.)?(\w+)',
       ).allMatches(src))
         m.group(1)!,
     };

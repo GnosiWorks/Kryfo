@@ -17,9 +17,16 @@ Future<Database> _open(HaloDb d) async {
   return db;
 }
 
-Future<void> _make(Database db) async {
+Future<void> _make(Database db) => makeReplayTable(db);
+
+/// the table and the trigger that takes a message's owed effects with it,
+/// in [schema]
+Future<void> makeReplayTable(
+  DatabaseExecutor db, {
+  String schema = 'main',
+}) async {
   await db.execute('''
-    CREATE TABLE IF NOT EXISTS fx_owed (
+    CREATE TABLE IF NOT EXISTS $schema.fx_owed (
       msg_uid TEXT NOT NULL,
       reactor TEXT NOT NULL,
       emoji TEXT NOT NULL,
@@ -28,7 +35,7 @@ Future<void> _make(Database db) async {
     )
   ''');
   await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS fx_owed_follow AFTER DELETE ON '
+    'CREATE TRIGGER IF NOT EXISTS $schema.fx_owed_follow AFTER DELETE ON '
     'messages WHEN old.msg_uid IS NOT NULL BEGIN '
     'DELETE FROM fx_owed WHERE msg_uid = old.msg_uid; END',
   );
