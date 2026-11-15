@@ -3,22 +3,81 @@
 // is not up, preparing while its proof is ground or the files service asks
 // its work, then its share. and the steps before the upload, timed on real
 // phone photos, stay short next to the wait for the connection
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart' show sha256;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/image_strip.dart' show cleanSavedPhoto;
 import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/main.dart'
+    show
+        HaloDb,
+        HaloEngine,
+        appState,
+        useDatabasesForTest,
+        useEngineForTest,
+        AppStateRoute;
 import 'package:kryfo/media_progress.dart';
 import 'package:kryfo/media_send.dart';
 import 'package:kryfo/message_envelope.dart' show grindPow, powBits;
+import 'package:kryfo/session.dart';
+import 'package:kryfo/typing.dart' show kCapDrops;
 import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
+
+import 'arrival_fakes.dart' show asSender;
+import 'mem_db.dart';
 
 // real phone files stay outside the repo: KRYFO_CORPUS names their folder
 final _root = Platform.environment['KRYFO_CORPUS'];
 final _noCorpus = _root == null ? 'needs KRYFO_CORPUS' : null;
 final _corpus = p.join(_root ?? '', 'cleaner-corpus', 'samsung');
 
+const _peer = 'peer-who-waits';
+
+class _Rows extends HaloDb {
+  _Rows(this.mem);
+  final MemDb mem;
+  @override
+  Future<Database> open() async => mem;
+}
+
+// the engine: an upload to the files service waits until the test ends it,
+// and says which proofs were already being ground when it began
+class _Wire implements HaloEngine {
+  final sends = <Completer<String>>[];
+  List<String> keptAtUpload = const [];
+  @override
+  Future<String> fileSend(String job) {
+    keptAtUpload = [...mediaPowKeys];
+    final c = Completer<String>();
+    sends.add(c);
+    return c.future;
+  }
+
+  @override
+  ({int done, int total, bool preparing})? fileProgressOf(String key) => null;
+  @override
+  void fileCancel(String key) {}
+  @override
+  dynamic noSuchMethod(Invocation i) =>
+      throw UnimplementedError('engine: ${i.memberName}');
+}
+
+Future<void> _until(bool Function() ok, {int ms = 10000}) async {
+  final end = DateTime.now().add(Duration(milliseconds: ms));
+  while (!ok()) {
+    if (DateTime.now().isAfter(end)) fail('timed out waiting');
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   tearDown(() {
     for (final u in ['w1', 'w2', 'w3']) {
       mediaProgressEnd(u);
@@ -68,18 +127,91 @@ void main() {
     expect(mediaWaitingNet, isNot(contains('w3')));
   });
 
-  test('the send marks the wait for the connection and the proof', () {
-    final src = File('lib/media_send.dart').readAsStringSync();
-    final wait = src.indexOf('mediaWaitingNetSet(msgUid, true)');
-    final loop = src.indexOf('while (!appState.torReady');
-    expect(wait, greaterThan(0));
-    expect(wait, lessThan(loop));
-    expect(src, contains('mediaWaitingNetSet(msgUid, false)'));
-    final pow = src.indexOf('pow = await mediaPow(caption)');
-    expect(
-      src.lastIndexOf('mediaPreparingSet(msgUid, true)', pow),
-      greaterThan(loop),
+  group('a send that runs', () {
+    late Directory dir;
+    late _Wire wire;
+    late File file;
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      FlutterSecureStorage.setMockInitialValues({});
+      dir = Directory.systemTemp.createTempSync('photo-wait');
+      file = File(p.join(dir.path, 'notes.bin'))
+        ..writeAsBytesSync(List.filled(3 * 12288, 7));
+      wire = _Wire();
+      useEngineForTest(wire);
+      final mem = MemDb();
+      await mem.insert('contacts', {
+        'halo_id': _peer,
+        'onion': '',
+        'xpub': 'ab' * 32,
+        'first_seen': 1,
+        'last_seen': 1,
+        'accepted': 1,
+        'back_paired': 1,
+        // its phone fetches from the files service
+        'caps': kCapDrops,
+      });
+      final db = _Rows(mem);
+      useDatabasesForTest(db, Session(db));
+      appState
+        ..myId = 'me-who-sends'
+        ..sendModeForTest = 'fast';
+    });
+    tearDown(() {
+      for (final c in wire.sends) {
+        if (!c.isCompleted) c.complete('error: gone');
+      }
+      appState.sendModeForTest = 'fast';
+      dir.deleteSync(recursive: true);
+    });
+
+    Future<String> send(String uid, {bool pow = false, String caption = ''}) =>
+        sendChunkedMediaTo(
+          peerId: _peer,
+          peerOnion: '',
+          peerXPub: 'ab' * 32,
+          backPaired: true,
+          needPow: pow,
+          path: file.path,
+          msgUid: uid,
+          caption: caption,
+          fileName: 'notes.bin',
+          sender: asSender('me-who-sends'),
+          progressKey: _peer,
+        );
+
+    test(
+      'connecting while the connection is not up, gone when it ends',
+      () async {
+        appState.sendModeForTest = 'private';
+        expect(appState.torReady, isFalse);
+        final going = send('w1');
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        expect(mediaWaitingNet, contains('w1'));
+        expect(sendProgressText('w1'), l10n.bridgesConnectingDots);
+        cancelMediaSend('w1');
+        expect(await going.timeout(const Duration(seconds: 2)), 'cancelled');
+        expect(mediaWaitingNet, isNot(contains('w1')));
+        expect(sendProgressText('w1'), isNull);
+        expect(wire.sends, isEmpty);
+      },
     );
+
+    test('a stranger\'s proof is ground while the file goes up, not '
+        'after', () async {
+      final caption = 'early-${DateTime.now().microsecondsSinceEpoch}';
+      final key = sha256.convert(utf8.encode(caption)).toString();
+      final going = send('w2', pow: true, caption: caption);
+      await _until(() => wire.sends.isNotEmpty);
+      // the upload has begun, and the grind with it
+      expect(wire.keptAtUpload, contains(key));
+      cancelMediaSend('w2');
+      wire.sends.single.complete('error: cancelled');
+      expect(await going.timeout(const Duration(seconds: 5)), 'cancelled');
+      // the grind ends on its own and is kept for the next send
+      await mediaPow(caption);
+    });
   });
 
   // the steps before the upload, timed: what a phone does before a byte
@@ -115,6 +247,8 @@ void main() {
     await mediaPow(seed);
     final keptMs = w.elapsedMilliseconds;
     // ignore: avoid_print
-    print('time pow $powBits bits: grind ${grindMs}ms, first and kept ${keptMs}ms');
+    print(
+      'time pow $powBits bits: grind ${grindMs}ms, first and kept ${keptMs}ms',
+    );
   }, skip: _noCorpus);
 }

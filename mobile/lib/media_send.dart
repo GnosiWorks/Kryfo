@@ -257,6 +257,12 @@ Future<String> _sendChunkedMediaInner({
   }
   if (mediaCancelled.contains(msgUid)) return 'cancelled';
   if (!appState.torReady) return 'error: tor not ready';
+  // the proof a stranger's gate asks is ground while the photo is cleaned
+  // and goes up, so the label never steps back to preparing after the
+  // upload. a send that ends early leaves it kept for the next
+  var powDone = false;
+  final powF = needPow ? mediaPow(caption) : null;
+  powF?.then<void>((_) => powDone = true, onError: (Object _) {});
   // a gif or a voice note shows no share on either side: it just appears
   final gif = quietMedia(path, fileName: fileName, voice: voice);
   // a photo is cleaned on every send, retries and the outbox included
@@ -328,11 +334,11 @@ Future<String> _sendChunkedMediaInner({
     );
   }
   int? pow;
-  if (needPow) {
-    // the proof a stranger's gate asks: preparing, not 0%
-    mediaPreparingSet(msgUid, true);
+  if (powF != null) {
+    // a proof still being ground: preparing, not 0%
+    if (!powDone) mediaPreparingSet(msgUid, true);
     try {
-      pow = await mediaPow(caption);
+      pow = await powF;
     } finally {
       mediaPreparingSet(msgUid, false);
     }
