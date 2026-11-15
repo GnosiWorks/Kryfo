@@ -200,11 +200,39 @@ void main() {
     }, skip: skip);
 
     test('a search hit; another sender\'s twin keeps its words', () async {
-      final hits = await d.searchMessages('Bruce', SearchKind.all);
+      final hits = await d.searchMessages('killer', SearchKind.all);
       final byPeer = {for (final h in hits) h['peer_id']: h['plaintext']};
       expect(byPeer['bob'], _hidden);
       expect(byPeer['alice'], _hidden);
       expect(byPeer['mallory'], _said);
+      // a word only under a spoiler finds nothing there
+      final bruce = await d.searchMessages('Bruce', SearchKind.all);
+      expect([for (final h in bruce) h['peer_id']], ['mallory']);
+    }, skip: skip);
+
+    test('hits left out still leave a full page', () async {
+      // the newest match is a spoiler's alone: the page goes on past it
+      await db.insert('messages', {
+        'id': 4,
+        'peer_id': 'bob',
+        'direction': 'in',
+        'msg_uid': 'u4',
+        'plaintext': _said,
+        'sent_at': 4,
+        'written_at': 4,
+      });
+      await db.insert('msg_fts', {'rowid': 4, 'body': _said});
+      await saveFormatOn(d, (uid: 'u4', chat: 'bob', from: 'bob'), _bruce);
+      final one = await d.searchMessages('Bruce', SearchKind.all, limit: 1);
+      expect([for (final h in one) h['peer_id']], ['mallory']);
+      expect(
+        await chatHitsIn(db, '"bruce"*', peerId: 'bob', limit: 1),
+        isEmpty,
+      );
+      expect(
+        await chatHitsIn(db, '"killer"*', peerId: 'bob', limit: 2),
+        hasLength(2),
+      );
     }, skip: skip);
 
     test('in-chat search finds no word inside a spoiler', () async {

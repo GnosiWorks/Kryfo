@@ -49,11 +49,23 @@ mixin _SearchRows {
     int limit = 300,
   }) async {
     final db = await open();
-    // a hit shows no spoiler's words
-    final rows = await maskSpoilerRows(
-      db,
-      await runSearchQuery(db, match, kind, limit: limit),
-    );
+    // a hit shows no spoiler's words, and none is found by them alone. page
+    // on past the ones left out, so a full page still comes
+    final rows = <Map<String, Object?>>[];
+    int? below;
+    while (rows.length < limit) {
+      final want = limit - rows.length;
+      final page = await runSearchQuery(
+        db,
+        match,
+        kind,
+        limit: want,
+        below: below,
+      );
+      rows.addAll(await spoilerFree(db, page, match));
+      if (page.length < want || match == null) break;
+      below = (page.last['id'] as num).toInt();
+    }
     // the newest that came, shown in the chats' order
     return [...rows]..sort(
       (a, b) => byWritten(
@@ -115,6 +127,8 @@ Future<List<Map<String, Object?>>> runSearchQuery(
   String? match,
   SearchKind kind, {
   int limit = 300,
+  // only rows older than this one, for the next page of a match
+  int? below,
 }) async {
   final where = <String>[
     'm.peer_id NOT IN (SELECT halo_id FROM contacts WHERE blocked = 1)',
@@ -139,6 +153,10 @@ Future<List<Map<String, Object?>>> runSearchQuery(
     from = 'msg_fts JOIN messages m ON m.id = msg_fts.rowid';
     where.insert(0, 'msg_fts MATCH ?');
     args.add(match);
+    if (below != null) {
+      where.add('msg_fts.rowid < ?');
+      args.add(below);
+    }
     order = 'msg_fts.rowid DESC';
   } else {
     if (kind == SearchKind.all) return const [];
@@ -207,32 +225,24 @@ Future<List<ChatHit>> chatHitsIn(
       "NOT (m.direction = 'in' AND (m.media_path IS NOT NULL OR "
           'm.file_path IS NOT NULL OR m.file_name IS NOT NULL))',
   ];
-  final found = await db.rawQuery(
-    'SELECT m.id, m.written_at, m.sent_at, m.msg_uid, m.peer_id, '
-    'm.group_id, m.direction, m.plaintext FROM msg_fts '
-    'JOIN messages m ON m.id = msg_fts.rowid WHERE ${where.join(' AND ')} '
-    'ORDER BY msg_fts.rowid DESC LIMIT ?',
-    [match, key, DateTime.now().millisecondsSinceEpoch, limit],
-  );
   // a word found only inside a spoiler is not a hit: the hit would show
-  // the spoiler's words are there
-  final masked = await maskSpoilerRows(db, found);
-  final words = [
-    for (final w
-        in match.replaceAll(RegExp(r'["*()]'), ' ').split(RegExp(r'\s+')))
-      if (w.isNotEmpty && w != 'AND' && w != 'OR' && w != 'NOT') indexText(w),
-  ];
-  final rows = [
-    for (var i = 0; i < found.length; i++)
-      if (identical(masked, found) ||
-          masked[i]['plaintext'] == found[i]['plaintext'] ||
-          words.every(
-            (w) => indexText(
-              masked[i]['plaintext'] as String? ?? '',
-            ).contains(w.trim()),
-          ))
-        found[i],
-  ];
+  // the spoiler's words are there. paged on past those, so a full page comes
+  final rows = <Map<String, Object?>>[];
+  int? below;
+  while (rows.length < limit) {
+    final want = limit - rows.length;
+    final page = await db.rawQuery(
+      'SELECT m.id, m.written_at, m.sent_at, m.msg_uid, m.peer_id, '
+      'm.group_id, m.direction, m.plaintext FROM msg_fts '
+      'JOIN messages m ON m.id = msg_fts.rowid WHERE ${where.join(' AND ')}'
+      '${below == null ? '' : ' AND msg_fts.rowid < $below'} '
+      'ORDER BY msg_fts.rowid DESC LIMIT ?',
+      [match, key, DateTime.now().millisecondsSinceEpoch, want],
+    );
+    rows.addAll(await spoilerFree(db, page, match));
+    if (page.length < want) break;
+    below = (page.last['id'] as num).toInt();
+  }
   return [
     for (final r in rows) (id: (r['id'] as num).toInt(), at: rowWrittenAt(r)),
   ]..sort((a, b) => byWritten(a.at, a.id, b.at, b.id));
@@ -297,4 +307,28 @@ Future<ChatHit?> chatEndIn(
   if (down.length <= after) return null;
   final r = down[after - 1];
   return (id: (r['id'] as num).toInt(), at: rowWrittenAt(r));
+}
+
+/// [found] (messages rows as searched: plaintext, and poll, file_name and
+/// preview where there) with their spoilers masked, less any the match
+/// [match] found only by words inside a spoiler
+Future<List<Map<String, Object?>>> spoilerFree(
+  DatabaseExecutor db,
+  List<Map<String, Object?>> found,
+  String? match,
+) async {
+  final masked = await maskSpoilerRows(db, found);
+  if (match == null || identical(masked, found)) return masked;
+  final words = [
+    for (final w
+        in match.replaceAll(RegExp(r'["*()]'), ' ').split(RegExp(r'\s+')))
+      if (w.isNotEmpty && w != 'AND' && w != 'OR' && w != 'NOT')
+        indexText(w).trim(),
+  ];
+  return [
+    for (var i = 0; i < found.length; i++)
+      if (masked[i]['plaintext'] == found[i]['plaintext'] ||
+          words.every((w) => indexText(searchBody(masked[i])).contains(w)))
+        masked[i],
+  ];
 }
