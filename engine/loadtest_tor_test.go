@@ -429,6 +429,12 @@ func TestLoadTor(t *testing.T) {
 		t.Fail()
 	}
 	note("n=%d private relay=%s jam=%s jam circuits %s within=%s", n, bin, jamFor, tr.ms, within)
+	// LT_NOHEAL=1: the route watch as dev-062 has it, none of torhealth's steps
+	if os.Getenv("LT_NOHEAL") == "1" {
+		torStallFails, onionStuckFails = 1<<30, 1<<30
+		torHungDials = 1 << 30
+		note("torhealth steps off (dev-062's route watch)")
+	}
 
 	// the same addresses and backlog as TestLoadRelay
 	me := testMain()
@@ -668,9 +674,6 @@ func TestLoadTor(t *testing.T) {
 	// that gets new guard connections does). LT_NOHEAL=1: without the
 	// stall rule, as dev-062 decides
 	if os.Getenv("LT_STALL") != "0" {
-		if os.Getenv("LT_NOHEAL") == "1" {
-			torStallFails = 1 << 30
-		}
 		statusMu.Lock()
 		torStatus, bootstrapPct = "reachable", 100
 		statusMu.Unlock()

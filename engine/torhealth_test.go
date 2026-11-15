@@ -69,27 +69,70 @@ func TestCalledOffDialSaysNothing(t *testing.T) {
 	}
 }
 
-func TestOnionLookupStuckOnlyWhileOtherStreamsOpen(t *testing.T) {
+func TestOnionSpellKinds(t *testing.T) {
 	torHealthClear()
 	defer torHealthClear()
 	t0 := time.Now()
-	notFound := errors.New("socks connect tcp a->b: unknown error unknown code: 240")
-	torDialNoteAt("a.onion:80", notFound, t0)
-	torDialNoteAt("b.onion:80", notFound, t0.Add(time.Second))
-	// nothing else opens either: that is the path, not the bookkeeping
-	if d := onionLookupStuckAt(t0.Add(time.Hour)); d != 0 {
-		t.Fatalf("onion stuck with no other stream through")
+	introFailed := errors.New("socks connect tcp a->b: unknown error unknown code: 242")
+	timeout := errors.New("read tcp a->b: i/o timeout")
+	for i := 0; i < onionStuckFails; i++ {
+		torDialNoteAt("a.onion:80", introFailed, t0)
 	}
-	torDialNoteAt("public.example:443", nil, t0.Add(2*time.Second))
-	if d := onionLookupStuckAt(t0.Add(onionStuckFor - time.Second)); d != 0 {
-		t.Fatalf("stuck before onionStuckFor")
+	// nothing else opens either: that is a stalled tor, not an onion spell
+	if s := onionSpellAt(t0.Add(time.Hour)); s != "" {
+		t.Fatalf("onion spell %q with no other stream through", s)
 	}
-	if d := onionLookupStuckAt(t0.Add(onionStuckFor)); d == 0 {
-		t.Fatalf("not stuck: descriptors refused for %s while other streams open", onionStuckFor)
+	torDialNoteAt("public.example:443", nil, t0.Add(time.Second))
+	if s := onionSpellAt(t0.Add(onionStuckFor - time.Second)); s != "" {
+		t.Fatalf("spell before onionStuckFor")
+	}
+	if s := onionSpellAt(t0.Add(onionStuckFor)); s != "onion" {
+		t.Fatalf("intro failures while others open read %q", s)
 	}
 	torDialNoteAt("a.onion:80", nil, t0.Add(2*time.Minute))
-	if d := onionLookupStuckAt(t0.Add(time.Hour)); d != 0 {
-		t.Fatalf("still stuck after an onion stream opened")
+	if s := onionSpellAt(t0.Add(time.Hour)); s != "" {
+		t.Fatalf("still a spell after an onion stream opened")
+	}
+	t1 := t0.Add(3 * time.Minute)
+	for i := 0; i < onionStuckFails; i++ {
+		torDialNoteAt("b.onion:80", timeout, t1)
+	}
+	torDialNoteAt("public.example:443", nil, t1.Add(time.Second))
+	if s := onionSpellAt(t1.Add(onionStuckFor)); s != "guard" {
+		t.Fatalf("onion timeouts while others open read %q", s)
+	}
+}
+
+// the guard step at most once in its gap; tor's onion bookkeeping gets none
+func TestOnionStepsKeepTheirGaps(t *testing.T) {
+	torHealthClear()
+	defer torHealthClear()
+	onionSteps.Lock()
+	onionSteps.swapAt = time.Time{}
+	onionSteps.Unlock()
+	t0 := time.Now()
+	for i := 0; i < onionStuckFails; i++ {
+		torDialNoteAt("a.onion:80", errors.New("unknown error unknown code: 242"), t0)
+	}
+	torDialNoteAt("public.example:443", nil, t0.Add(time.Second))
+	if w := onionStepWhy(t0.Add(onionStuckFor)); w != "" {
+		t.Fatalf("a step for tor's onion bookkeeping: %q", w)
+	}
+	torDialNoteAt("a.onion:80", nil, t0.Add(2*time.Minute))
+	t1 := t0.Add(3 * time.Minute)
+	for i := 0; i < onionStuckFails; i++ {
+		torDialNoteAt("a.onion:80", errors.New("i/o timeout"), t1)
+	}
+	torDialNoteAt("public.example:443", nil, t1.Add(time.Second))
+	at := t1.Add(onionStuckFor)
+	if w := onionStepWhy(at); !strings.HasPrefix(w, guardSwapWhy) {
+		t.Fatalf("first step %q", w)
+	}
+	if w := onionStepWhy(at.Add(10 * time.Second)); w != "" {
+		t.Fatalf("again inside the gap: %q", w)
+	}
+	if w := onionStepWhy(at.Add(guardOutGap)); !strings.HasPrefix(w, guardSwapWhy) {
+		t.Fatalf("not again after the gap: %q", w)
 	}
 }
 
@@ -124,6 +167,11 @@ func TestRouteWatchBouncesAStalledTor(t *testing.T) {
 	}
 	if why := routeNeedsRescue(t0.Add(2*torStallFor + time.Second)); why != "" {
 		t.Fatalf("bounced again inside the gap: %s", why)
+	}
+	// past the gap, the stall outlived the bounce: the guard step
+	why = routeNeedsRescue(t0.Add(torStallFor + rescueGap(1)*2))
+	if !strings.HasPrefix(why, guardWhy) {
+		t.Fatalf("a stall after a bounce got %q", why)
 	}
 }
 
@@ -208,4 +256,78 @@ func torHealthClear() {
 	torHealth.inFlight = nil
 	torHealth.Unlock()
 	torHealthReset()
+}
+
+func TestPrimaryGuardIsTheFirstUp(t *testing.T) {
+	a, b := strings.Repeat("A", 40), strings.Repeat("B", 40)
+	v := "$" + a + "~one down\n$" + b + "~two up\n$" + strings.Repeat("C", 40) + "~three up"
+	if g := primaryGuard(v); g != b {
+		t.Fatalf("got %q", g)
+	}
+	if g := primaryGuard("$" + a + "~one never-connected"); g != "" {
+		t.Fatalf("got %q from none up", g)
+	}
+}
+
+// a stall that outlives a bounce takes the guard out for a while, once in
+// guardOutGap, never over someone else's exclusion, and a new network
+// brings it back
+func TestStallAfterABounceTakesTheGuardOut(t *testing.T) {
+	f := newFakeControl(t, 100)
+	fakeTor(t, f.port())
+	g := strings.Repeat("D", 40)
+	f.mu.Lock()
+	f.guards = "$" + g + "~d up"
+	f.mu.Unlock()
+	guardOut.Lock()
+	guardOut.at, guardOut.fp = time.Time{}, ""
+	guardOut.Unlock()
+	t.Cleanup(func() {
+		guardOut.Lock()
+		guardOut.at, guardOut.fp = time.Time{}, ""
+		if guardOut.timer != nil {
+			guardOut.timer.Stop()
+		}
+		guardOut.Unlock()
+	})
+	guardTakeOut()
+	f.mu.Lock()
+	x := f.excl
+	f.mu.Unlock()
+	if x != "$"+g {
+		t.Fatalf("ExcludeNodes %q after the step", x)
+	}
+	// once in the gap
+	f.mu.Lock()
+	f.excl = ""
+	f.mu.Unlock()
+	guardTakeOut()
+	f.mu.Lock()
+	x = f.excl
+	f.excl = "$" + g
+	f.mu.Unlock()
+	if x != "" {
+		t.Fatalf("taken out twice in the gap")
+	}
+	guardBack()
+	f.mu.Lock()
+	x = f.excl
+	f.mu.Unlock()
+	if x != "" {
+		t.Fatalf("not back: %q", x)
+	}
+	// someone else's exclusion is left alone
+	guardOut.Lock()
+	guardOut.at = time.Time{}
+	guardOut.Unlock()
+	f.mu.Lock()
+	f.excl = "{de}"
+	f.mu.Unlock()
+	guardTakeOut()
+	f.mu.Lock()
+	x = f.excl
+	f.mu.Unlock()
+	if x != "{de}" {
+		t.Fatalf("someone else's exclusion became %q", x)
+	}
 }

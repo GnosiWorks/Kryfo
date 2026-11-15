@@ -243,13 +243,15 @@ func TestSickGuardTruth(t *testing.T) {
 	time.Sleep(sickPhase("A", 5*time.Minute))
 	stopProbe()
 
-	lg.f(t, "B: DisableNetwork 1 then 0, the guard still sick")
-	cc.SetConf(control.KeyVals("DisableNetwork", "1")...)
-	time.Sleep(500 * time.Millisecond)
-	cc.SetConf(control.KeyVals("DisableNetwork", "0")...)
-	probes("B bounced")
-	time.Sleep(sickPhase("B", 2*time.Minute))
-	stopProbe()
+	if os.Getenv("HALO_SICK_SKIPB") == "" {
+		lg.f(t, "B: DisableNetwork 1 then 0, the guard still sick")
+		cc.SetConf(control.KeyVals("DisableNetwork", "1")...)
+		time.Sleep(500 * time.Millisecond)
+		cc.SetConf(control.KeyVals("DisableNetwork", "0")...)
+		probes("B bounced")
+		time.Sleep(sickPhase("B", 2*time.Minute))
+		stopProbe()
+	}
 
 	if guardFP != "" {
 		lg.f(t, "C: ExcludeNodes the guard, still sick")
@@ -268,6 +270,9 @@ func TestSickGuardTruth(t *testing.T) {
 	time.Sleep(sickPhase("D", 4*time.Minute))
 	stopProbe()
 
+	if os.Getenv("HALO_SICK_SKIPE") != "" {
+		return
+	}
 	lg.f(t, "E: SIGNAL NEWNYM")
 	cc.Signal("NEWNYM")
 	probes("E newnym")

@@ -424,6 +424,13 @@ func routeWatch() {
 		case strings.HasPrefix(why, circuitsWhy):
 			log.Printf("halo: route rescue: %s", why)
 			go rescueCircuits()
+		case strings.HasPrefix(why, guardSwapWhy):
+			log.Printf("halo: route rescue: %s", why)
+			go guardSwap()
+		case strings.HasPrefix(why, guardWhy):
+			log.Printf("halo: route rescue: %s", why)
+			atomic.StoreInt64(&lastTorRestart, 0)
+			go guardStep(whyRelays)
 		case strings.HasPrefix(why, probeWhy):
 			// every live socket asks its probe, waiting runners dial now
 			log.Printf("halo: route rescue: %s", why)
@@ -470,6 +477,10 @@ func routeNeedsRescue(now time.Time) string {
 	live := netValidated()
 	since := netSince()
 	stallWhy := torStallWhy(now)
+	onionStep := ""
+	if stallWhy == "" && (st == "bootstrapped" || st == "publishing" || st == "reachable") {
+		onionStep = onionStepWhy(now)
+	}
 
 	routeMu.Lock()
 	defer routeMu.Unlock()
@@ -492,8 +503,16 @@ func routeNeedsRescue(now time.Time) string {
 			if !gapOver {
 				return ""
 			}
+			// a bounce in this spell did not help: the guard is the trouble
+			if rescues > 0 {
+				why = guardWhy + why
+			}
 			noteRescue(now, live)
 			return why
+		}
+		// tor carries, our onions do not: tor's onion state or its guard
+		if onionStep != "" {
+			return onionStep
 		}
 		dead := deadWait
 		if dead == 0 {
@@ -940,6 +959,8 @@ func networkChanged() {
 	}
 	// a snowflake client keeps the nat type it found on the old network
 	dropSnowflakeClients()
+	// a new address and path: a guard taken out on the old one comes back
+	go guardBack()
 	routeFreshNetwork()
 	// what proved the old network proves nothing about this one
 	routeBump()
