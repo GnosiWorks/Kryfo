@@ -223,6 +223,19 @@ void main() {
     skip: skip,
   );
 
+  test('an edit before it went leaves the old ranges off the wire', () {
+    final cache = FormatCache(read: (_) async => {});
+    cache.put(
+      (uid: 's1', chat: 'bob', from: ''),
+      'hello world',
+      const [FormatSpan(Fmt.spoiler, 6, 11)],
+    );
+    expect(cache.peek('s1', 'hello world'), const [
+      FormatSpan(Fmt.spoiler, 6, 11),
+    ]);
+    expect(cache.peek('s1', 'hi, world is edited'), isNull);
+  });
+
   test('at most the newest kReplayMost are kept', () async {
     for (var i = 0; i < kReplayMost + 5; i++) {
       await noteReplay(d, 'm$i', 'bob', '🔥', big: true);
