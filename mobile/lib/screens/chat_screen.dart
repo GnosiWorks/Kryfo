@@ -3353,6 +3353,7 @@ class _ChatScreenState extends State<ChatScreen>
                     hint: holdHint
                         ? ReactHoldHint(bar: barKey, closing: closing)
                         : null,
+                    onHintShown: reactHintSeen,
                     card: MenuPop(
                       fromRight: alignRight,
                       closing: closing,

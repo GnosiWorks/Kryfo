@@ -11,9 +11,9 @@ import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/once_told.dart';
 
-/// whether the pill is shown over a bar at [barTop]: once per identity,
-/// with motion, with room under the status bar and no card over the bar.
-/// showing it spends it
+/// whether the pill may go over a bar at [barTop]: until it has been
+/// seen once per identity, with motion, with room under the status bar and
+/// no card over the bar. only [reactHintSeen] spends it
 bool reactHintNow({
   required bool still,
   required double barTop,
@@ -22,10 +22,11 @@ bool reactHintNow({
 }) {
   // the menu's card over the bar takes the pill's place
   if (still || cardAbove || barTop - kReactHintRise < safeTop) return false;
-  if (OnceTold.told(kReactHoldTold)) return false;
-  OnceTold.tell(kReactHoldTold);
-  return true;
+  return !OnceTold.told(kReactHoldTold);
 }
+
+/// the menu really drew the pill: it is not offered again
+void reactHintSeen() => OnceTold.tell(kReactHoldTold);
 
 /// from the pill's top to the bar's: its 24 px and an 8 px gap
 const kReactHintRise = 32.0;

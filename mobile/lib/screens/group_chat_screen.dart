@@ -4168,6 +4168,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                                   ReactHoldHint(bar: barKey, closing: c),
                             )
                           : null,
+                      onHintShown: reactHintSeen,
                       card: KeyedSubtree(
                         key: const ValueKey('group-menu-actions'),
                         child: fading(

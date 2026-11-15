@@ -8,6 +8,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 enum MenuSlot { bar, hint, card }
@@ -44,6 +45,9 @@ class MenuPlace extends StatelessWidget {
 
   /// the first-time pill, a full-width row of [kHintHeight] over the bar
   final Widget? hint;
+
+  /// once, after the first frame the pill is really drawn in
+  final VoidCallback? onHintShown;
   final Widget card;
 
   const MenuPlace({
@@ -53,6 +57,7 @@ class MenuPlace extends StatelessWidget {
     required this.card,
     this.bar,
     this.hint,
+    this.onHintShown,
     this.barSlot = 54,
     this.rise = 14,
   });
@@ -70,6 +75,7 @@ class MenuPlace extends StatelessWidget {
     dir: Directionality.of(context),
     bar: bar,
     hint: hint,
+    onHintShown: onHintShown,
     card: card,
   );
 }
@@ -83,6 +89,7 @@ class _Place extends SlottedMultiChildRenderObjectWidget<MenuSlot, RenderBox> {
   final TextDirection dir;
   final Widget? bar;
   final Widget? hint;
+  final VoidCallback? onHintShown;
   final Widget card;
 
   const _Place({
@@ -94,6 +101,7 @@ class _Place extends SlottedMultiChildRenderObjectWidget<MenuSlot, RenderBox> {
     required this.dir,
     required this.bar,
     required this.hint,
+    required this.onHintShown,
     required this.card,
   });
 
@@ -115,6 +123,7 @@ class _Place extends SlottedMultiChildRenderObjectWidget<MenuSlot, RenderBox> {
     rise: rise,
     safe: safe,
     dir: dir,
+    onHintShown: onHintShown,
   );
 
   @override
@@ -124,7 +133,8 @@ class _Place extends SlottedMultiChildRenderObjectWidget<MenuSlot, RenderBox> {
     ..barSlot = barSlot
     ..rise = rise
     ..safe = safe
-    ..dir = dir;
+    ..dir = dir
+    ..onHintShown = onHintShown;
 }
 
 class RenderMenuPlace extends RenderBox
@@ -136,6 +146,7 @@ class RenderMenuPlace extends RenderBox
     required double rise,
     required EdgeInsets safe,
     required TextDirection dir,
+    this.onHintShown,
   }) : _bubble = bubble,
        _atEnd = atEnd,
        _barSlot = barSlot,
@@ -187,6 +198,8 @@ class RenderMenuPlace extends RenderBox
 
   // the pill shows only over a bar with the card under it, and room
   bool _hintShown = false;
+  bool _hintSaid = false;
+  VoidCallback? onHintShown;
 
   /// the card sits over the bar: the pill's place is taken
   bool cardAbove = false;
@@ -296,6 +309,12 @@ class RenderMenuPlace extends RenderBox
         bar != null &&
         !cardAbove &&
         barTop - MenuPlace.kHintRise >= s.top;
+    if (_hintShown && !_hintSaid) {
+      _hintSaid = true;
+      SchedulerBinding.instance.addPostFrameCallback(
+        (_) => onHintShown?.call(),
+      );
+    }
     if (hint != null) {
       hint.layout(
         BoxConstraints.tight(Size(size.width, MenuPlace.kHintHeight)),

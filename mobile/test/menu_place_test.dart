@@ -93,6 +93,7 @@ Future<void> _pump(
   TextDirection dir = TextDirection.ltr,
   double scale = 1,
   bool hint = false,
+  VoidCallback? onHintShown,
 }) async {
   const ratio = 2.0;
   t.view.physicalSize = s.size * ratio;
@@ -144,6 +145,7 @@ Future<void> _pump(
                   ),
                 ),
                 hint: hint ? ReactHoldHint(bar: barKey, closing: false) : null,
+                onHintShown: onHintShown,
                 card: MenuPop(
                   fromRight: atEnd,
                   child: MessageMenuCard(actions: _rows()),
@@ -278,6 +280,35 @@ void main() {
     expect(pill, findsOneWidget);
     expect(t.getRect(pill).top, greaterThanOrEqualTo(24));
     await t.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('the pill is spent only when it is drawn', (t) async {
+    var seen = 0;
+    // a bubble low on a small screen: the card goes over the bar
+    await _pump(
+      t,
+      _small,
+      (s) => Rect.fromLTWH(12, s.height - 140, 200, 60),
+      hint: true,
+      onHintShown: () => seen++,
+    );
+    var bar = t.getRect(find.byType(ReactionPicker));
+    expect(t.getRect(find.byType(MessageMenuCard)).bottom, lessThan(bar.top));
+    expect(seen, 0);
+    await t.pump(const Duration(seconds: 3));
+    await t.pumpWidget(const SizedBox());
+    // with room the pill shows, and says so once
+    await _pump(
+      t,
+      _phone,
+      (s) => Rect.fromLTWH(12, s.height / 3, 200, 60),
+      hint: true,
+      onHintShown: () => seen++,
+    );
+    bar = t.getRect(find.byType(ReactionPicker));
+    expect(t.getRect(find.byType(MessageMenuCard)).top, greaterThan(bar.top));
+    await t.pump(const Duration(seconds: 3));
+    expect(seen, 1);
   });
 
   testWidgets('a card over the bar takes the pill\'s place', (t) async {
