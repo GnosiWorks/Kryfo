@@ -1140,11 +1140,7 @@ class _Pdf {
         f == const PName('DCTDecode') ||
         (f is List && f.length == 1 && f.first == const PName('DCTDecode'));
     if (!dct) {
-      // a jpeg packed again (flate over dct) keeps its exif out of reach:
-      // asked about rather than sent as clean
-      if (f is List && f.contains(const PName('DCTDecode'))) {
-        throw const DocRefused();
-      }
+      if (f is List && f.contains(const PName('DCTDecode'))) _wrapped(s, f);
       return;
     }
     final raw = _raw(s);
@@ -1155,6 +1151,95 @@ class _Pdf {
     s.data = c;
     s.len = c.length;
     removed.add(DocTrace.photoDetails);
+  }
+
+  // a jpeg packed again (ascii85, hex or flate over dct) hides its exif
+  // from a plain look: unpacked, stripped, and written as a plain jpeg.
+  // any other packing is asked about rather than sent as clean
+  void _wrapped(PStream s, List f) {
+    if (f.last != const PName('DCTDecode')) throw const DocRefused();
+    var b = _raw(s);
+    for (final x in f.sublist(0, f.length - 1)) {
+      if (x == const PName('FlateDecode')) {
+        b = _inflate(b, _mostDecoded - _decoded);
+      } else if (x == const PName('ASCII85Decode')) {
+        b = _a85(b);
+      } else if (x == const PName('ASCIIHexDecode')) {
+        b = _ahx(b);
+      } else {
+        throw const DocRefused();
+      }
+      _decoded += b.length;
+      if (_decoded > _mostDecoded) throw const DocRefused(DocFail.tooBig);
+    }
+    if (pictureKind(b) != PictureKind.jpeg) throw const DocRefused();
+    final c = stripPictureBytes(b);
+    if (c == null) throw const DocRefused();
+    if (c.length == b.length) return;
+    final parms = s.dict['DecodeParms'];
+    s.dict.m.remove('DecodeParms');
+    if (parms is List && parms.isNotEmpty && parms.last is PDict) {
+      s.dict.m['DecodeParms'] = parms.last as PDict;
+    }
+    s.dict.m['Filter'] = const PName('DCTDecode');
+    s.data = c;
+    s.len = c.length;
+    removed.add(DocTrace.photoDetails);
+  }
+
+  static Uint8List _a85(Uint8List b) {
+    final out = BytesBuilder(copy: false);
+    final g = <int>[];
+    void flush(int n) {
+      var v = 0;
+      for (var i = 0; i < 5; i++) {
+        v = v * 85 + (i < g.length ? g[i] : 84);
+      }
+      if (v > 0xffffffff) throw const FormatException('a85');
+      final four = [v >> 24 & 0xff, v >> 16 & 0xff, v >> 8 & 0xff, v & 0xff];
+      out.add(four.sublist(0, n));
+      g.clear();
+    }
+
+    var i = 0;
+    if (b.length >= 2 && b[0] == 0x3c && b[1] == 0x7e) i = 2;
+    for (; i < b.length; i++) {
+      final c = b[i];
+      if (c == 0x7e) break;
+      if (_isWs(c)) continue;
+      if (c == 0x7a && g.isEmpty) {
+        out.add(const [0, 0, 0, 0]);
+        continue;
+      }
+      if (c < 0x21 || c > 0x75) throw const FormatException('a85');
+      g.add(c - 0x21);
+      if (g.length == 5) flush(4);
+    }
+    if (g.length == 1) throw const FormatException('a85');
+    if (g.isNotEmpty) flush(g.length - 1);
+    return out.takeBytes();
+  }
+
+  static Uint8List _ahx(Uint8List b) {
+    final out = BytesBuilder(copy: false);
+    int? hi;
+    for (final c in b) {
+      if (c == 0x3e) break;
+      if (_isWs(c)) continue;
+      final v = c >= 48 && c <= 57
+          ? c - 48
+          : (c | 0x20) >= 97 && (c | 0x20) <= 102
+          ? (c | 0x20) - 87
+          : throw const FormatException('hex');
+      if (hi == null) {
+        hi = v;
+      } else {
+        out.addByte(hi << 4 | v);
+        hi = null;
+      }
+    }
+    if (hi != null) out.addByte(hi << 4);
+    return out.takeBytes();
   }
 
   void _write(Bw w, Object o, Map<int, int> renum, [int depth = 0]) {

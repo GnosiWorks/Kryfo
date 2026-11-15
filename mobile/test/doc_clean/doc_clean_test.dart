@@ -504,20 +504,44 @@ void main() {
       expect(cut.removed, containsAll({DocTrace.paths, DocTrace.dates}));
     });
 
-    test('a jpeg packed again with flate is asked about', () {
-      final b = latin1.encode(
-        latin1
-            .decode(_pdf())
-            .replaceFirst(
-              '<< /Length 26 >>',
-              '<< /Length 26 /Filter [/FlateDecode /DCTDecode] >>',
-            ),
+    test('a jpeg packed again is unpacked and stripped, or asked about', () {
+      List<int> seg(int marker, List<int> body) => [
+        0xFF,
+        marker,
+        (body.length + 2) >> 8,
+        (body.length + 2) & 0xFF,
+        ...body,
+      ];
+      final jpeg = [
+        0xFF, 0xD8, //
+        ...seg(0xE1, 'Exif\x00\x00GPSLatitude=52.52'.codeUnits),
+        ...seg(0xDB, List.filled(65, 3)),
+        ...seg(0xDA, [1, 1, 0, 0, 63, 0]),
+        0x12, 0x34, 0xFF, 0xD9, //
+      ];
+      final hex = '${_hexOf(jpeg)}>';
+      String wrap(String filters, String data) => latin1
+          .decode(_pdf())
+          .replaceFirst(
+            '<< /Length 26 >>\nstream\nBT /F1 12 Tf (Hello) Tj ET',
+            '<< /Length ${data.length} /Filter [$filters] >>\nstream\n$data',
+          );
+      final hb = Uint8List.fromList(
+        latin1.encode(wrap('/ASCIIHexDecode /DCTDecode', hex)),
       );
-      expect(latin1.decode(b), contains('[/FlateDecode /DCTDecode]'));
-      expect(
-        _clean(DocKind.pdf, Uint8List.fromList(b)).fail,
-        DocFail.unreadable,
+      expect(latin1.decode(hb), contains('/ASCIIHexDecode /DCTDecode'));
+      final cut = _clean(DocKind.pdf, hb);
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+      final out = latin1.decode(cut.out!.toBytes(MemorySource(hb)));
+      expect(out.contains('GPSLatitude'), isFalse);
+      expect(out.contains('ASCIIHexDecode'), isFalse);
+      expect(out, contains('/Filter /DCTDecode'));
+      expect(cut.removed, contains(DocTrace.photoDetails));
+      // a packing it cannot undo
+      final lzw = Uint8List.fromList(
+        latin1.encode(wrap('/LZWDecode /DCTDecode', hex)),
       );
+      expect(_clean(DocKind.pdf, lzw).fail, DocFail.unreadable);
     });
 
     test('a locked pdf is refused as locked, a signed one as signed', () {
@@ -1047,3 +1071,6 @@ Uint8List _objStmPdf(int n) {
 
 String _hex(String t) =>
     t.codeUnits.map((c) => c.toRadixString(16).padLeft(2, '0')).join();
+
+String _hexOf(List<int> b) =>
+    b.map((c) => c.toRadixString(16).padLeft(2, '0')).join();
