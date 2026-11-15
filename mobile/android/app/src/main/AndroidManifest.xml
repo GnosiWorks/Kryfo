@@ -42,9 +42,10 @@
              one instance only: the engine attaches to one screen, and a
              tap, link or share arriving while a picker or the camera is on
              top would otherwise stack a second, blank copy above it.
-             portrait on a phone here too, turning on a tablet (values and
-             values-sw600dp): the engine outlives this screen, and a lock
-             asked for from dart before it was attached never reaches it.
+             portrait here too: the engine outlives this screen, and a lock
+             asked for from dart before it was attached never reaches it. a
+             tablet turns from onCreate on (Turn.kt): android reads this
+             value with no screen size, so a sw600dp resource never applies.
              no filter of its own: the launcher entries below are its way
              in, and only one of them is on at a time (AppIcon.kt) -->
         <activity
@@ -52,7 +53,7 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:taskAffinity=""
-            android:screenOrientation="@integer/kryfo_orientation"
+            android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity,DiscouragedApi"
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|locale|layoutDirection|fontScale|uiMode|density"

@@ -398,6 +398,8 @@ open class MainActivity : FlutterFragmentActivity() {
             true to true
         }
         shield.start(kept.first, kept.second)
+        // the manifest says portrait; a tablet turns from the start (Turn)
+        setRequestedOrientation(Turn.atStart(shortSideDp()))
         super.onCreate(savedInstanceState)
         // added after the fragment's, so it is asked first while it is on
         onBackPressedDispatcher.addCallback(this, backSwipe)
@@ -475,6 +477,8 @@ open class MainActivity : FlutterFragmentActivity() {
     }
 
     // a player belongs to the screen that showed it
+    private fun shortSideDp(): Int = resources.configuration.smallestScreenWidthDp
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         videos?.releaseAll()
         pdfs?.releaseAll()

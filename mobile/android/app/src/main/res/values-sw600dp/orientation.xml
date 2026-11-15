@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- a tablet turns with the device, within the rotation lock (fullUser) -->
-<resources>
-    <integer name="kryfo_orientation">13</integer>
-</resources>

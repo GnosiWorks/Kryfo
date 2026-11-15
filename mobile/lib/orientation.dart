@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 /// a screen this many dp across its short side is a tablet's. the same line
-/// as res/values-sw600dp, which the manifest reads before dart runs
+/// as Turn.kt, which turns a tablet's screen before dart runs
 const kTabletSide = 600.0;
 
 /// whether a screen may be a tablet's at all: the android app sets it in
@@ -73,7 +73,7 @@ class OrientationAsk with WidgetsBindingObserver {
   @override
   void didChangeMetrics() => askAppOrientations();
 
-  // a screen made again over the running engine starts from the manifest:
+  // a screen made again over the running engine starts from Turn.kt:
   // dart's word stands
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
