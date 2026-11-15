@@ -155,7 +155,13 @@ class _WideHomeState extends State<WideHome> {
   @override
   Widget build(BuildContext context) {
     final pane = _paneView;
-    final list = KeyedSubtree(key: _listKey, child: widget.tabs);
+    // the list's faces fly to nothing here (the pane has its own
+    // navigator), and a page over the whole window would find them twice,
+    // once in the list and once in the pane's open chat
+    final list = KeyedSubtree(
+      key: _listKey,
+      child: HeroMode(enabled: false, child: widget.tabs),
+    );
     final body = Scaffold(
       backgroundColor: HaloColors.surface,
       body: LayoutBuilder(

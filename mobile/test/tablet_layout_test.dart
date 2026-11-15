@@ -177,25 +177,22 @@ void main() {
   testWidgets('the camera from a chat in the pane covers the whole screen', (
     t,
   ) async {
+    // the other chat: the turn test leaves a draft in this one's composer
     await _home(t, _landscape);
-    await t.tap(find.text(tabA).first);
+    await t.tap(find.text(tabB).first);
     await tabletSettle(t);
     cam.plugin(t);
-    await t.tap(
-      find
-          .descendant(
-            of: _chat(tabA),
-            matching: find.byIcon(Icons.photo_camera_outlined),
-          )
-          .first,
-    );
+    final sem = t.ensureSemantics();
+    await t.pump();
+    await t.tap(find.bySemanticsLabel(l10n.chatOpenTheCamera).hitTestable());
     await tabletSettle(t);
     expect(find.byType(CameraScreen), findsOneWidget);
     expect(t.getRect(find.byType(CameraScreen)), Offset.zero & _landscape);
     await t.tap(find.bySemanticsLabel(l10n.cameraClose));
     await tabletSettle(t);
     expect(find.byType(CameraScreen), findsNothing);
-    expect(_chat(tabA), findsOneWidget);
+    expect(_chat(tabB), findsOneWidget);
+    sem.dispose();
     await tabletClose(t);
   });
 
