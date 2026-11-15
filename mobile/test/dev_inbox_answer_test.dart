@@ -1371,6 +1371,24 @@ void main() {
         if (r['u'] == u) r['x'] as String?,
     ];
 
+    test('behind the decoy a computer half sends four at most too', () async {
+      app.quietMarkedForTest = true;
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', part('u-d$i', 0)), isTrue);
+      }
+      expect(await answer('p:$old', part('u-d4', 0)), isFalse);
+      expect(heard('u-d4'), [kAnswerTooMany]);
+      // a whole one is no half sent one
+      expect(
+        await answer('p:$old', {
+          'u': 'u-dw',
+          'i': base64Encode([0xFF, 0xD8, 0xFF, 0xE0]),
+        }),
+        isTrue,
+      );
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
     test('behind the decoy a held picture\'s later slices leave words their '
         'room', () async {
       app.quietMarkedForTest = true;

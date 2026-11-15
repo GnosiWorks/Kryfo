@@ -574,12 +574,16 @@ extension AppStateAnswers on AppState {
         return false;
       }
     }
+    // so many half sent per device, refused before they count: a new one,
+    // or one whose slices went
+    final fresh =
+        owner == null ||
+        (!everydayHeld && await live.mediaChunkSender(m.uid) == null);
+    if (m.total > 1 && fresh && await _ownMediaUnfinished(d, label, m.uid)) {
+      await _ownMediaNo(chat, m.uid, kAnswerTooMany);
+      return false;
+    }
     if (owner == null) {
-      // so many half sent per device, refused before they count
-      if (m.total > 1 && await _ownMediaUnfinished(d, label, m.uid)) {
-        await _ownMediaNo(chat, m.uid, kAnswerTooMany);
-        return false;
-      }
       if (!await _ownAnswerCounted(d, from)) {
         await _ownManyAnswers(d, from);
         await _ownMediaNo(chat, m.uid, kAnswerTooMany);
@@ -631,6 +635,13 @@ extension AppStateAnswers on AppState {
       text = stickerText(w, m.caption, lib);
       sticker = w.value;
     } else {
+      // released from the decoy's hold: the same cap as a slice that came
+      if (m.total > 1 &&
+          await live.mediaChunkSender(m.uid) == null &&
+          await _ownMediaUnfinished(d, label, m.uid)) {
+        await _ownMediaNo(chat, m.uid, kAnswerTooMany);
+        return false;
+      }
       final path = await _ownMediaWhole(label, m);
       if (path == null) return true;
       if (path.isEmpty) {
@@ -767,18 +778,30 @@ extension AppStateAnswers on AppState {
     await live.dropMediaChunks(uid, from: label);
   }
 
-  // whether [label] has its most pictures and files half sent, [uid] aside
+  // whether [label] has its most pictures and files half sent, [uid] aside:
+  // slices gathered, and slices held behind the decoy
   Future<bool> _ownMediaUnfinished(Database d, String label, String uid) async {
-    final n =
-        Sqflite.firstIntValue(
-          await d.rawQuery(
-            'SELECT COUNT(DISTINCT media_id) FROM media_chunks '
-            'WHERE sender = ? AND media_id != ?',
-            [label, uid],
-          ),
-        ) ??
-        0;
-    return n >= kOwnMediaUnfinishedMost;
+    final ids = {
+      for (final r in await d.query(
+        'media_chunks',
+        distinct: true,
+        columns: ['media_id'],
+        where: 'sender = ? AND media_id != ?',
+        whereArgs: [label, uid],
+      ))
+        r['media_id'] as String,
+    };
+    if (ids.length >= kOwnMediaUnfinishedMost) return true;
+    for (final r in await d.query(
+      'own_answers_held',
+      columns: ['frame', 'dev', 'dkey'],
+    )) {
+      if (_answerLabel(r['dev'], r['dkey']) != label) continue;
+      final m = ownMediaOf(r['frame'] as String);
+      if (m != null && m.total > 1 && m.uid != uid) ids.add(m.uid);
+      if (ids.length >= kOwnMediaUnfinishedMost) return true;
+    }
+    return false;
   }
 
   // the device hears its picture, sticker or file did not go, once
