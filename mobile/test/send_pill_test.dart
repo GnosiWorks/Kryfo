@@ -189,6 +189,23 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a pill switched from 1 hop to 3 hops takes the 3-hop pace', (
+    t,
+  ) async {
+    Widget pill(PrivacyMode m) =>
+        bare(Scaffold(body: Center(child: SendPill(mode: m))));
+    await t.pumpWidget(pill(PrivacyMode.normal));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.pumpWidget(pill(PrivacyMode.private));
+    await t.pump(const Duration(milliseconds: 1000));
+    final a = hop(t).c;
+    await t.pump(const Duration(milliseconds: 100));
+    final b = hop(t).c;
+    // 100 ms of clock is 100 ms of hop, not 175
+    expect((b - a) % OnionHopPainter.run, closeTo(100, 10));
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('3 hops with reduced motion: the onions rest full', (t) async {
     await t.pumpWidget(
       bare(

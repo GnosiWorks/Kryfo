@@ -854,11 +854,12 @@ class _SendPillState extends State<SendPill>
       vsync: this,
       // one hop turns faster than three. the pace is the difference you feel
       // before you read the label.
-      duration: Duration(
-        milliseconds: widget.mode == PrivacyMode.private ? 1400 : 800,
-      ),
+      duration: _paceOf(widget.mode),
     );
   }
+
+  static Duration _paceOf(PrivacyMode m) =>
+      Duration(milliseconds: m == PrivacyMode.private ? 1400 : 800);
 
   // with reduced motion the onions and the trail rest on a middle frame
   @override
@@ -870,6 +871,11 @@ class _SendPillState extends State<SendPill>
   @override
   void didUpdateWidget(SendPill old) {
     super.didUpdateWidget(old);
+    if (old.mode != widget.mode) {
+      // a mode switch mid-send takes the new pace; repeat() keeps the old one
+      _ctl.duration = _paceOf(widget.mode);
+      if (_ctl.isAnimating) _ctl.repeat();
+    }
     if (old.waiting != widget.waiting) _pace();
   }
 
