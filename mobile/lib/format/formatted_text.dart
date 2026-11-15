@@ -51,6 +51,11 @@ class FormattedBody extends StatelessWidget {
     listenable: formatCache,
     builder: (context, _) {
       final k = fkey;
+      // until its ranges are read no spoiler is known: the words keep their
+      // place but are not drawn or read out, so none shows for a frame
+      if (!formatCache.known(k, text)) {
+        return ExcludeSemantics(child: Opacity(opacity: 0, child: plain));
+      }
       final spans = formatCache.of(k, text);
       if (spans.isEmpty) return plain;
       return FormattedText(
