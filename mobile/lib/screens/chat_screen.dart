@@ -2801,12 +2801,23 @@ class _ChatScreenState extends State<ChatScreen>
     // theirs in a language the person does not read
     final trKey = trKeyOf(target.msgUid, target.came);
     final translation = _translation;
+    // the words it is made from: no spoiler's, as the bubble's line
+    final trText = formatCache.masked(
+      bubbleFormatKey(
+        target.msgUid,
+        widget.peerHaloId,
+        out: target.direction == 'out',
+        from: widget.peerHaloId,
+      ),
+      target.text,
+    );
     final trOffer =
         translation != null &&
+            trText != null &&
             !welcome &&
             target.direction == 'in' &&
             target.sticker == null
-        ? translation.offer(target.text)
+        ? translation.offer(trText)
         : null;
     final canTranslate = translation != null && trOffer != null;
     // a voice note copies its words while they show, as a text would
@@ -2984,11 +2995,11 @@ class _ChatScreenState extends State<ChatScreen>
       if (canTranslate)
         MenuAction(
           icon: Icons.translate_rounded,
-          label: translation.shown(trKey, target.text)
+          label: translation.shown(trKey, trText!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () => dismiss(
-            then: () => askTranslate(context, translation, trKey, target.text),
+            then: () => askTranslate(context, translation, trKey, trText),
           ),
         ),
       // the translate line's own menu, in rows of their
@@ -9945,6 +9956,8 @@ class _Bubble extends StatelessWidget {
     // a caption is the words of a text bubble; under a photo there is no
     // amber behind them
     final base = HaloType.message(onAmber: isOut && !image);
+    // a translation is drawn plain: the ranges were put on other words
+    final fkey = words == null ? _fkey : null;
     if (query.isEmpty && plainLinks) {
       return ListenableBuilder(
         listenable: formatCache,
@@ -9960,12 +9973,7 @@ class _Bubble extends StatelessWidget {
           ? HaloColors.onAmber
           : HaloColors.amber;
       return FormattedBody(
-        fkey: bubbleFormatKey(
-          msg.msgUid,
-          chat,
-          out: msg.direction == 'out',
-          from: chat,
-        ),
+        fkey: fkey,
         text: words ?? msg.text,
         style: base,
         onAmber: isOut && !image,
@@ -10684,31 +10692,37 @@ class _Bubble extends StatelessWidget {
                                                   onTap: onReveal,
                                                   child: writtenStart(
                                                     msg.text,
-                                                    TranslatedBody(
-                                                      chat: translation,
-                                                      msgKey: trKeyOf(
-                                                        msg.msgUid,
-                                                        msg.came,
-                                                      ),
-                                                      came: msg.came,
-                                                      text: msg.text,
-                                                      enabled:
-                                                          !isOut &&
-                                                          query.isEmpty &&
-                                                          msg.sticker == null &&
-                                                          !msg.welcome,
-                                                      original: _body(
-                                                        isOut,
-                                                        image:
-                                                            msg.mediaPath !=
-                                                            null,
-                                                      ),
-                                                      translated: (t) => _body(
-                                                        isOut,
-                                                        image:
-                                                            msg.mediaPath !=
-                                                            null,
-                                                        words: t,
+                                                    spoilerFree(
+                                                      _fkey,
+                                                      msg.text,
+                                                      (src) => TranslatedBody(
+                                                        chat: translation,
+                                                        msgKey: trKeyOf(
+                                                          msg.msgUid,
+                                                          msg.came,
+                                                        ),
+                                                        came: msg.came,
+                                                        text: src ?? msg.text,
+                                                        enabled:
+                                                            src != null &&
+                                                            !isOut &&
+                                                            query.isEmpty &&
+                                                            msg.sticker ==
+                                                                null &&
+                                                            !msg.welcome,
+                                                        original: _body(
+                                                          isOut,
+                                                          image:
+                                                              msg.mediaPath !=
+                                                              null,
+                                                        ),
+                                                        translated: (t) => _body(
+                                                          isOut,
+                                                          image:
+                                                              msg.mediaPath !=
+                                                              null,
+                                                          words: t,
+                                                        ),
                                                       ),
                                                     ),
                                                   ),

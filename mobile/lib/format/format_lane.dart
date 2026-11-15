@@ -2,6 +2,8 @@
 // what the chat screens take from formatting, in one import
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
+
 import 'format_controller.dart';
 import 'format_spans.dart';
 import 'format_store.dart';
@@ -50,3 +52,15 @@ void keepFormat(
   final chat = group ? formatChatOf('', chatId) : chatId;
   unawaited(keepSentFormat(chatId, chat, uid, f.text, f.spans));
 }
+
+/// what [build] draws with the words of [k] a translation is made from:
+/// [text] with its spoilers hidden, so none goes through the translator and
+/// comes back in the open. null while they are not read yet
+Widget spoilerFree(
+  FormatKey? k,
+  String text,
+  Widget Function(String? source) build,
+) => ListenableBuilder(
+  listenable: formatCache,
+  builder: (context, _) => build(formatCache.masked(k, text)),
+);

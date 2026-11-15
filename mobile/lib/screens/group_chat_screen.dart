@@ -4232,8 +4232,22 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final tr = _translation;
     if (tr == null || t.direction == 'out' || t.sticker != null) return null;
     if (t.text.isEmpty) return null;
-    return tr.offer(t.text);
+    final words = _trText(t);
+    return words == null ? null : tr.offer(words);
   }
+
+  // the words a translation is made from: no spoiler's, as the bubble's line.
+  // null while they are not read
+  String? _trText(_GMsg t) => formatCache.masked(
+    bubbleFormatKey(
+      t.msgUid,
+      widget.groupId,
+      out: t.direction == 'out',
+      from: t.sender,
+      group: true,
+    ),
+    t.text,
+  );
 
   // what the menu can do, the phone's card and the computer's menu alike
   List<MenuAction> _menuActions(
@@ -4355,12 +4369,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (translation != null && trOffer != null) ...[
         MenuAction(
           icon: Icons.translate_rounded,
-          label: translation.shown(trKey, target.text)
+          label: translation.shown(trKey, _trText(target)!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () {
             dismiss();
-            unawaited(askTranslate(context, translation, trKey, target.text));
+            unawaited(
+              askTranslate(context, translation, trKey, _trText(target)!),
+            );
           },
         ),
         // the translate line's own menu, in rows of their own here
@@ -7755,25 +7771,34 @@ class _GroupBubble extends StatelessWidget {
                                                       : () => onLongPress!(ctx),
                                                   child: writtenStart(
                                                     m.text,
-                                                    TranslatedBody(
-                                                      chat: translation,
-                                                      msgKey: trKeyOf(
-                                                        m.msgUid,
-                                                        m.came,
+                                                    spoilerFree(
+                                                      _fkey,
+                                                      m.text,
+                                                      (src) => TranslatedBody(
+                                                        chat: translation,
+                                                        msgKey: trKeyOf(
+                                                          m.msgUid,
+                                                          m.came,
+                                                        ),
+                                                        came: m.came,
+                                                        text: src ?? m.text,
+                                                        // theirs only, and not while a search marks its hits
+                                                        enabled:
+                                                            src != null &&
+                                                            !isOut &&
+                                                            query.isEmpty &&
+                                                            m.sticker == null,
+                                                        original: _words(
+                                                          m.text,
+                                                          isOut,
+                                                        ),
+                                                        translated: (t) =>
+                                                            _words(
+                                                              t,
+                                                              isOut,
+                                                              translated: true,
+                                                            ),
                                                       ),
-                                                      came: m.came,
-                                                      text: m.text,
-                                                      // theirs only, and not while a search marks its hits
-                                                      enabled:
-                                                          !isOut &&
-                                                          query.isEmpty &&
-                                                          m.sticker == null,
-                                                      original: _words(
-                                                        m.text,
-                                                        isOut,
-                                                      ),
-                                                      translated: (t) =>
-                                                          _words(t, isOut),
                                                     ),
                                                   ),
                                                 ),
