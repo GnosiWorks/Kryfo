@@ -539,6 +539,48 @@ void main() {
     expect(released, ['b.pdf']);
   });
 
+  testWidgets('the lock closes a photo opened from the tray, and the sheet', (
+    t,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('tray-lock');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final f = File('${dir.path}/a.png')
+      ..writeAsBytesSync(
+        base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEElEQVR4nGP4Oo8bjhhwcgCFmhNpSPXr6AAAAABJRU5ErkJggg==',
+        ),
+      );
+    final a = SendPick(
+      path: f.path,
+      name: 'a.png',
+      size: 100,
+      from: SendTab.gallery,
+      media: true,
+      when: DateTime.now(),
+      release: () async => released.add('a.png'),
+    );
+    await open(t, gallery: [a]);
+    await t.tap(find.text(l10n.sendSheetChoosePhotos));
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      await t.tap(
+        find
+            .descendant(of: find.byType(SendTray), matching: find.byType(Image))
+            .first,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    });
+    await t.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsOneWidget);
+    locked = true;
+    guard.locking();
+    await t.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsNothing);
+    expect(find.byType(SendSheet), findsNothing);
+    expect(released, ['a.png']);
+    expect(find.text('open'), findsOneWidget);
+  });
+
   testWidgets('large text and right to left cut nothing', (t) async {
     await open(
       t,

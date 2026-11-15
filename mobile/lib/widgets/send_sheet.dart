@@ -274,8 +274,14 @@ class SendSheetState extends State<SendSheet> {
     super.initState();
     _unguard = sendSheetGuard.closeOnLock(() {
       _unguard = null;
-      // the lock takes it down whatever was picked: no question first
-      if (mounted) Navigator.of(context).pop();
+      // the lock takes it down whatever was picked: no question first. a
+      // photo opened from the tray sits above it and goes with it
+      if (!mounted) return;
+      final me = ModalRoute.of(context);
+      if (me == null || !me.isActive) return;
+      final nav = Navigator.of(context);
+      nav.popUntil((r) => r == me);
+      nav.pop();
     });
     widget.recent().then(
       (r) {
