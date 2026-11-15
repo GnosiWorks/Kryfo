@@ -1700,9 +1700,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatOpenTheCamera => 'Kamerayı aç';
 
   @override
-  String get chatAttachAPhoto => 'Fotoğraf ekle';
-
-  @override
   String get chatMessage => 'Mesaj';
 
   @override
@@ -2539,13 +2536,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupChatReplyingToYou => 'Kendine yanıt veriyorsun';
 
   @override
-  String get groupChatTimedMessages => 'Süreli mesajlar';
-
-  @override
   String get groupChatOpenTheCamera => 'Kamerayı aç';
-
-  @override
-  String get groupChatAttachAPhoto => 'Fotoğraf ekle';
 
   @override
   String get groupChatMessage => 'Mesaj';
@@ -2963,6 +2954,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeKeepWaiting => 'Beklemeye devam et';
 
   @override
+  String get homeFirstRunBridgeHint => 'Hâlâ bağlanıyor mu? Bir kez VPN üzerinden bağlan ya da köprü yapıştır.';
+
+  @override
   String get homeOffline => 'Çevrimdışı';
 
   @override
@@ -3220,6 +3214,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return '12 grubun hepsini $peerName ile yüz yüze ya da güvendiğin bir aramada karşılaştır. Her grup aynıysa aranızda kimse yoktur ve mesajlarınız yalnızca ikinize özeldir.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Yazılı olarak da karşılaştırabilirsin: Kryfo dışında bir kanaldan gönder, örneğin e-postayla ya da başka bir mesajlaşma uygulamasıyla.';
 
   @override
   String get keyVerificationVerified => 'Doğrulandı';
@@ -3543,13 +3540,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Bu bağlantı istemediğin bir yere düşerse ayarlardan sıfırla. O zaman ona sahip herkesin yenisine ihtiyacı olur.';
 
   @override
+  String get myKryfoWayQr => 'QR kodu göster';
+
+  @override
+  String get myKryfoWayQrLine => 'Yan yanayken en iyisi';
+
+  @override
+  String get myKryfoWayCode => 'Bir kod oku';
+
+  @override
+  String get myKryfoWayCodeLine => 'Sekiz rakam, on dakika';
+
+  @override
+  String get myKryfoWayLink => 'Bağlantı gönder';
+
+  @override
+  String get myKryfoWayLinkLine => 'Herhangi bir mesajlaşma uygulamasında';
+
+  @override
+  String get myKryfoWayIntro => 'Biri tanıştırsın';
+
+  @override
+  String get myKryfoWayIntroLine => 'İkinizin de tanıdığı biri';
+
+  @override
+  String get myKryfoWayName => '@adını yaz';
+
+  @override
+  String get myKryfoWayNameLine => 'Bir tane aldıysa çalışır';
+
+  @override
+  String get myKryfoMakeACode => 'Kod oluştur';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Kryfo’da ortak bir arkadaşınız mı var? O, kendi sohbetinden ikinizi tanıştırabilir, siz de istek adımını atlarsınız.';
 
   @override
   String get myKryfoHandleCopied => 'Kullanıcı adı kopyalandı';
-
-  @override
-  String get myKryfoTheyReHereWith => 'O şu an yanımda';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Telefonlarınızı birbirine doğrult. Hiçbir şey bir sunucudan geçmez.';
@@ -3562,12 +3589,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Sana bir kod okuyor';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Başka bir yerde';
-
-  @override
-  String get myKryfoSendThemALink => 'Ona bir bağlantı gönder. Doğrudan ekleme ekranında açılır.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Çevrimiçi olunca bağlantın burada görünür';
@@ -3589,12 +3610,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Kişi dosyası';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Kullanıcı adını biliyorum';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Sana verdiği @adı yaz. Bir tane aldıysa çalışır.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Arama yalnızca o adı gönderir, senin hakkında hiçbir şey göndermez. İlk mesajın yine de ona istek olarak ulaşır.';
@@ -4752,6 +4767,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Bir Kryfo QR koduna tut · hiçbir şey telefonundan çıkmaz';
+
+  @override
+  String get scanFromGallery => 'Galeriden seç';
+
+  @override
+  String get scanChoosePicture => 'Resim seç';
+
+  @override
+  String get scanQrFound => 'QR kodu bulundu';
+
+  @override
+  String get scanPictureNoCode => 'Bu resimde QR kodu yok. Başka bir resim dene';
+
+  @override
+  String get scanPictureNotKryfo => 'Bu bir QR kodu ama Kryfo\'nun değil';
 
   @override
   String get seenWhatWeCanSee => 'Neleri görebiliyoruz';
@@ -7089,6 +7119,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get languageLaterLine => 'Bunu istediğin zaman ayarlardan değiştirebilirsin.';
 
   @override
+  String get plusAdd => 'Sohbete ekle';
+
+  @override
+  String get plusPhotos => 'Fotoğraf ve video';
+
+  @override
+  String get plusFile => 'Dosya';
+
+  @override
+  String get plusIntroduce => 'Birini tanıştır';
+
+  @override
+  String get plusSendFile => 'Dosya gönder';
+
+  @override
   String get pollAttach => 'Anket';
 
   @override
@@ -8415,10 +8460,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Bu dosya olduğu gibi gider. Kryfo yalnızca JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 ve MOV dosyalarını temizler.';
+  String get fileGoesAsItIs => 'Bu dosya olduğu gibi gider. Kryfo fotoğrafları, videoları, PDF, Office ve OpenDocument dosyalarını ve sesi temizler.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Fotoğraflar ve videolar temizlenir. Diğer dosyalar olduğu gibi gönderilir.';
+  String get fileSomeGoAsTheyAre => 'Fotoğraflar, videolar, belgeler ve ses temizlenir. Diğer dosyalar olduğu gibi gönderilir.';
 
   @override
   String get voiceStoppedAtLimit => 'Sesli mesajlar 30 dakikada durur. Dinle, sonra gönder.';
@@ -10013,6 +10058,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Grup fotoğrafı';
+
+  @override
+  String get groupPhotoLine => 'Gruptaki herkes görür, uçtan uca şifreli.';
+
+  @override
   String get historyChatStaysShots => 'Bu sohbet telefonunda kalır, çünkü içinde ekran görüntüsü engelli.';
 
   @override
@@ -10725,6 +10776,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'Bunu telefonundan yap.';
+
+  @override
+  String get linkedAskSent => 'Telefonuna gönderildi. Telefonun ekleyince burada görünür.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name artık kişilerinde.';
+  }
 
   @override
   String get tipsTitle => 'Kryfo’yu destekle';
@@ -11636,6 +11695,78 @@ class AppLocalizationsTr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Favori GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Gruptaki herkes görür';
+
+  @override
+  String get groupPhotoYouChanged => 'Grup fotoğrafını değiştirdin';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name grup fotoğrafını değiştirdi';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Grup fotoğrafını kaldırdın';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name grup fotoğrafını kaldırdı';
+  }
+
+  @override
+  String get docTraceNames => 'yazar adları';
+
+  @override
+  String get docTraceDates => 'tarihler';
+
+  @override
+  String get docTraceApp => 'uygulama ve cihaz adları';
+
+  @override
+  String get docTraceHistory => 'düzenleme geçmişi';
+
+  @override
+  String get docTracePaths => 'klasör yolları';
+
+  @override
+  String get docTracePreview => 'önizleme resmi';
+
+  @override
+  String get docTraceTags => 'şarkı bilgileri';
+
+  @override
+  String get docTracePhotoDetails => 'fotoğraf bilgileri';
+
+  @override
+  String get docTraceOther => 'diğer gizli bilgiler';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Göndermeden önce temizlendi: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Olduğu gibi gönderilsin mi?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo bu dosyayı temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanLocked => 'Parolayla korunuyor, bu yüzden Kryfo onu temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanSigned => 'İmzalı ve temizlemek imzayı bozar. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo bu fotoğrafı temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docSendAsItIs => 'Olduğu gibi gönder';
 
   @override
   String get reactHeart => 'Kalp';

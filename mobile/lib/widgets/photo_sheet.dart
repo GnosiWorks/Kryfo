@@ -25,6 +25,8 @@ Future<PhotoChoice?> showPhotoSheet(
   required bool has,
   bool? look,
   bool faces = false,
+  // drawn in place of the seed's face: a group's tile
+  Widget? face,
 }) => showHaloSheet<PhotoChoice>(
   context,
   builder: (ctx) => SafeArea(
@@ -38,7 +40,7 @@ Future<PhotoChoice?> showPhotoSheet(
           const SizedBox(height: 14),
           Row(
             children: [
-              KryfoAvatar(seed: seed, size: 52, choice: choice),
+              face ?? KryfoAvatar(seed: seed, size: 52, choice: choice),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

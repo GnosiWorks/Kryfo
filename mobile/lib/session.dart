@@ -387,6 +387,8 @@ class Session {
   Future<bool> keyChanged(String haloId) => _ofPeer(haloId).keyChanged(haloId);
   Future<List<Map<String, Object?>>> mediaFor(String peerId) =>
       _ofPeer(peerId).mediaFor(peerId);
+  Future<List<Map<String, Object?>>> groupMediaFor(String groupId) =>
+      _ofGroup(groupId).groupMediaFor(groupId);
   Future<List<Map<String, Object?>>> messagesAfter(
     String peerId,
     int afterRowid,

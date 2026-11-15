@@ -11,8 +11,10 @@ import 'chat_shots.dart' show ShotsWord, kShotsWire;
 import 'dlog.dart';
 import 'file_drop.dart' show DropFrame, kDropWire;
 import 'format/format_spans.dart';
+import 'group_photo.dart' show GroupPhotoFrame, kGroupPhotoVerWire;
 import 'group_shots.dart' show GroupShotsWord, kGroupNudgeWire, kGroupShotsWire;
 import 'media_resend.dart';
+import 'pow_grind.dart';
 import 'profile_photo.dart' show PhotoFrame, kPhotoWire;
 import 'stickers/sticker_wire.dart' show StickerWire;
 import 'typing.dart' show capsFromWire, kCapsWire, kTypingWire, myGroupCaps;
@@ -85,6 +87,8 @@ class UnwrappedMessage {
   final ShotsWord? shots; // 'ss': a 1:1 chat's screenshot block (chat_shots)
   // 'gs': the admin's word on the group's screenshot block (group_shots)
   final GroupShotsWord? groupShots;
+  // 'gpv': the version of the group's photo its admin holds (group_photo)
+  final int? groupPhotoVer;
   // 'gu': the admin's words for versions that cannot block in groups. they
   // show it as a message, this version never keeps it
   final bool shotsNudge;
@@ -168,6 +172,7 @@ class UnwrappedMessage {
     this.supportMarker,
     this.shots,
     this.groupShots,
+    this.groupPhotoVer,
     this.shotsNudge = false,
     this.album,
     this.spoiler = false,
@@ -192,7 +197,8 @@ class GroupControl {
   // 'create' | 'add' | 'remove' | 'rename' | 'leave' | 'end' | 'shots' |
   // 'caps' | 'ri' (a member's roster invite to the admin) | 'roster' (the
   // admin's roster invites to the members) | 'pair' (a member pair's first
-  // frame, and its answer)
+  // frame, and its answer) | 'photo' (a slice of the group's photo, or its
+  // take-back) | 'photo_ask' (a member's ask for it, 'v' the version)
   final String type;
   final String? name; // present on 'create' and 'rename'
   final List<String>?
@@ -217,6 +223,8 @@ class GroupControl {
   // on 'ri': the sender's roster invite, a KIN4 in base64. a participant's
   // 'ri' is the same, on 'create', 'add' and 'roster'
   final String? invite;
+  // on 'photo': the slice or the take-back (group_photo.dart)
+  final GroupPhotoFrame? photo;
   const GroupControl({
     required this.type,
     this.name,
@@ -227,6 +235,7 @@ class GroupControl {
     this.lateUids,
     this.shots,
     this.invite,
+    this.photo,
   });
 
   Map<String, dynamic> toWire() => {
@@ -239,6 +248,7 @@ class GroupControl {
     'lu': ?lateUids,
     'ss': ?shots?.toWire(),
     'ri': ?invite,
+    'ph': ?photo?.toWire(),
   };
 
   static GroupControl? fromWire(Object? raw) {
@@ -278,6 +288,7 @@ class GroupControl {
       lateUids: late.isEmpty ? null : late,
       shots: GroupShotsWord.fromWire(raw['ss']),
       invite: raw['ri'] is String ? raw['ri'] as String : null,
+      photo: GroupPhotoFrame.fromWire(raw['ph']),
     );
   }
 
@@ -437,14 +448,7 @@ int _leadingZeroBits(List<int> hash) {
 }
 
 // runs on the caller's isolate: wrap it in compute() to keep the ui smooth
-int grindPow(String seed, int bits) {
-  var nonce = 0;
-  while (true) {
-    final h = sha256.convert(utf8.encode('$seed$nonce')).bytes;
-    if (_leadingZeroBits(h) >= bits) return nonce;
-    nonce++;
-  }
-}
+int grindPow(String seed, int bits) => grindPowFast(seed, bits);
 
 bool verifyPow(String seed, int nonce, int bits) {
   final h = sha256.convert(utf8.encode('$seed$nonce')).bytes;
@@ -490,6 +494,8 @@ Future<String> wrapMessage(
   int? supportMarker,
   bool endNotice = false,
   GroupShotsWord? groupShots,
+  // the admin's: the version of the group's photo it holds, 0 never sent
+  int? groupPhotoVer,
   bool shotsNudge = false,
   AlbumTag? album,
   // a spoiler photo, on every slice too
@@ -578,6 +584,10 @@ Future<String> wrapMessage(
   if (roster != null) body['rs'] = roster;
   if (rosterParticipants != null) body['rp'] = rosterParticipants;
   if (groupShots != null) body['gs'] = groupShots.toWire();
+  if (groupPhotoVer != null && groupPhotoVer > 0) {
+    // kGroupPhotoVerWire
+    body['gpv'] = groupPhotoVer;
+  }
   if (powNonce != null) body['pw'] = powNonce;
   if (powBitsUsed != null) body['pb'] = powBitsUsed;
   if (supporterBadge != null) body['bg'] = supporterBadge;
@@ -747,6 +757,10 @@ UnwrappedMessage unwrapMessage(String wrapped) {
       },
       shots: ShotsWord.fromWire(json[kShotsWire]),
       groupShots: GroupShotsWord.fromWire(json[kGroupShotsWire]),
+      groupPhotoVer: switch (json[kGroupPhotoVerWire]) {
+        final int v when v > 0 => v,
+        _ => null,
+      },
       shotsNudge: json[kGroupNudgeWire] == 1,
       album:
           AlbumTag.fromWire(json['al']) ??

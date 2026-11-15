@@ -38,16 +38,18 @@ import 'package:flutter/services.dart';
 import '../theme.dart';
 import '../invite_share.dart' show shareInvite;
 import '../desktop/desktop_mode.dart' show canShareOut, computerLock, onDesktop;
+import '../orientation.dart' show tabletSized;
 import '../wide/wide_home.dart';
 import '../wide/wide_pane.dart';
 import 'backup_screen.dart';
 import '../rooms.dart' show looksLikeRoomKey, roomTag;
 import '../widgets/room_countdown.dart';
 import '../widgets/room_join.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import 'notes_screen.dart';
 import 'bridges_screen.dart';
-import 'bridge_sheets.dart' show showTorBlockedSheet;
+import 'bridge_sheets.dart' show showFriendLinesSheet, showTorBlockedSheet;
 import '../bridge_mode.dart';
 import 'archived_screen.dart';
 import '../miui_autostart.dart';
@@ -381,7 +383,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final tabs = Builder(
       builder: (context) => MediaQuery.removePadding(
         context: context,
-        removeBottom: true,
+        // the bar takes the bottom; beside a pane there is none
+        removeBottom: !WideList.within(context),
         child: Stack(
           children: [
             for (final t in HaloTab.values)
@@ -413,12 +416,16 @@ class _HomeScreenState extends State<HomeScreen> {
         onMeLongPress: kDebugMode ? widget.onOpenDev : null,
       ),
     );
+    // a tablet lays out as a computer's window does: list and chat side by
+    // side in landscape, the phone's page in portrait, and a turn keeps both
+    final wide = onDesktop || tabletSized(MediaQuery.sizeOf(context));
     return PopScope(
       canPop: _tab == HaloTab.chats,
       onPopInvokedWithResult: (done, _) {
-        if (!done) _pick(HaloTab.chats);
+        // a page in the tablet's pane goes back first (WideHome)
+        if (!done && (widePane?.depth.value ?? 0) == 0) _pick(HaloTab.chats);
       },
-      child: onDesktop
+      child: wide
           ? WideHome(
               tab: _tab,
               onPick: _pick,
@@ -950,8 +957,13 @@ class _HomeHead extends StatelessWidget {
         // between the rounds
         SearchDoor(onTap: onSearch),
         _GearButton(onTap: onSettings),
-        // people are added on the phone a device is linked to
-        if (!linkedRole) _AddScanButton(onTap: onAdd),
+        // a linked device adds people through its phone, once the phone
+        // said it does that; before, they are added on the phone alone
+        ListenableBuilder(
+          listenable: phoneAdds,
+          builder: (_, _) =>
+              addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
+        ),
         const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
         TorHalo(label: true),
       ],
@@ -1330,7 +1342,13 @@ class _OfflineCardState extends State<OfflineCard> {
         final busy = stage == ValveStage.working || stage == ValveStage.cooling;
         final restart = stage == ValveStage.restart;
         return _HomeCard(
-          show: appState.looksOffline && !quiet,
+          // no network has its own strip, a sign-in page its own card:
+          // neither is tor failing to connect
+          show:
+              appState.looksOffline &&
+              appState.online &&
+              !appState.captiveWait &&
+              !quiet,
           id: 'offline',
           tint: HaloColors.rose,
           title: l10n.homeKryfoIsOffline,
@@ -1782,7 +1800,8 @@ class _RouteMergedCard extends StatelessWidget {
 }
 
 // automatic is past the usual way or gave up: its own line, and the way
-// to the details
+// to the details. on a first run with nothing through yet it also says one
+// way out first or a pasted bridge gets in
 class _AutoStrip extends StatelessWidget {
   const _AutoStrip();
 
@@ -1791,8 +1810,16 @@ class _AutoStrip extends StatelessWidget {
     return ListenableBuilder(
       listenable: appState,
       builder: (context, _) {
-        final line = shownBridgeLine();
+        // fast uses no bridge: only the sign-in line is its
+        final line = appState.fastCaptive
+            ? bridgeStatusLine(const BridgeStatus(phase: 'captive'))
+            : shownBridgeLine();
         final a = line.action;
+        final first = appState.firstAutoStuck;
+        final said = [
+          if (line.detail?.isNotEmpty ?? false) line.detail!,
+          if (first) l10n.homeFirstRunBridgeHint,
+        ].join('\n');
         // fast quiet, after the bridge way: this network sees it
         final relay = CardAction(
           label: l10n.homeUseFast,
@@ -1806,7 +1833,7 @@ class _AutoStrip extends StatelessWidget {
               ? HaloColors.rose
               : HaloColors.amber,
           title: line.head,
-          line: line.detail ?? '',
+          line: said,
           actions: [
             // nothing got through: the bridge way, then fast
             if (a != null)
@@ -1822,6 +1849,13 @@ class _AutoStrip extends StatelessWidget {
                 },
                 fill: HaloColors.amber,
                 ink: HaloColors.onAmber,
+              ),
+            if (first)
+              CardAction(
+                label: l10n.bridgesPasteABridge,
+                onTap: () => showFriendLinesSheet(context),
+                fill: a == null ? HaloColors.amber : null,
+                ink: a == null ? HaloColors.onAmber : HaloColors.amberText,
               ),
             if (line.offerRelay) relay,
             CardAction(
@@ -2825,43 +2859,49 @@ class _GroupRow extends StatelessWidget {
                   // an ended group's tile goes quiet, as a closed room's link
                   HaloHero(
                     tag: 'group-${g.groupId}',
-                    child: AnimatedContainer(
-                      duration: motionStill(context)
-                          ? Duration.zero
-                          : const Duration(milliseconds: 260),
-                      curve: Curves.easeOutCubic,
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: g.ended
-                            ? HaloColors.surface2
-                            : g.isRoom
-                            ? HaloColors.violet.withValues(alpha: 0.14)
-                            : HaloColors.amberSoft,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
+                    child: GroupFace(
+                      groupId: g.groupId,
+                      size: 36,
+                      radius: 10,
+                      on: !g.ended && !g.isRoom,
+                      child: AnimatedContainer(
+                        duration: motionStill(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 260),
+                        curve: Curves.easeOutCubic,
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
                           color: g.ended
-                              ? HaloColors.line2
-                              : (g.isRoom
-                                        ? HaloColors.violet
-                                        : HaloColors.amber)
-                                    .withValues(alpha: 0.35),
-                          width: 0.6,
-                        ),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        g.name.isEmpty
-                            ? '·'
-                            : g.name.characters.first.toUpperCase(),
-                        style: HaloType.serif(
-                          size: 18,
-                          italic: true,
-                          color: g.ended
-                              ? HaloColors.text2
+                              ? HaloColors.surface2
                               : g.isRoom
-                              ? HaloColors.violetText
-                              : HaloColors.amberText,
+                              ? HaloColors.violet.withValues(alpha: 0.14)
+                              : HaloColors.amberSoft,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: g.ended
+                                ? HaloColors.line2
+                                : (g.isRoom
+                                          ? HaloColors.violet
+                                          : HaloColors.amber)
+                                      .withValues(alpha: 0.35),
+                            width: 0.6,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          g.name.isEmpty
+                              ? '·'
+                              : g.name.characters.first.toUpperCase(),
+                          style: HaloType.serif(
+                            size: 18,
+                            italic: true,
+                            color: g.ended
+                                ? HaloColors.text2
+                                : g.isRoom
+                                ? HaloColors.violetText
+                                : HaloColors.amberText,
+                          ),
                         ),
                       ),
                     ),

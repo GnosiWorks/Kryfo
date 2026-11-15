@@ -455,6 +455,10 @@ extension AppStateOutbox on AppState {
     unawaited(_ownHeldGo());
     // and the answers a computer handed it meanwhile
     if (linkedDevicesOn) unawaited(_ownAnswersHeldGo());
+    // and, no device listed, their timed answers' clocks
+    if (linkedDevicesOn) unawaited(answersUnseenGo());
+    // and the people a computer asked it to add
+    if (linkedDevicesOn) unawaited(_ownAsksHeldGo());
     unawaited(_drainEdits());
     unawaited(_drainPins());
     unawaited(_drainFrames());
@@ -482,6 +486,10 @@ extension AppStateOutbox on AppState {
     _outboxNextAt.removeWhere((k, _) => !waiting.contains(k));
     _outboxPeer.removeWhere((k, _) => !waiting.contains(k));
     final blocked = _blockedInPass();
+    // a linked device: rows its phone sends for it
+    final handed = linkedRole
+        ? await ownHandedUids(await live.open())
+        : const <String>{};
     // the sends this pass starts, and the 1:1 chats they are in
     final going = <Future<void>>[];
     final chats = <String>{};
@@ -523,6 +531,9 @@ extension AppStateOutbox on AppState {
           await answersViaPhone(to)) {
         continue;
       }
+      // one handed to the phone in a chat it passes on is the phone's,
+      // even once this device reaches them: it never goes twice
+      if (handed.contains(uid)) continue;
       // a send fired seconds ago still has its own future running; leave it be.
       final now = outboxClock().millisecondsSinceEpoch;
       final age = now - (r['sent_at'] as int);
@@ -1194,7 +1205,10 @@ extension AppStateOutbox on AppState {
     if (everydayHeld) return false;
     // a linked device sends on its device sessions alone
     if (linkedDevicesOn && linkedRole) {
-      return await _sendFromDevice(memberId, wrapped) == _DeviceSend.sent;
+      final r = await _sendFromDevice(memberId, wrapped);
+      // a message handed to the phone waits for the phone's copy: its row
+      // is not sent yet, and the phone's refusal can still say so
+      return r == _DeviceSend.sent || (r == _DeviceSend.handed && !message);
     }
     try {
       final to = await _reach(memberId);

@@ -23,9 +23,13 @@ import (
 	"time"
 )
 
-// how many contact addresses keep a live socket on each public relay.
-// under liveMu, a var for the tests
-var publicLiveCap = 24
+// how many contact addresses keep a live socket on each public relay: the
+// pinned and latest heard chats, where an answer is due. each sits on its
+// batch's socket, so this is up to as many sockets through tor on each of
+// the four public relays; 24 was up to 96 in all. every address past the
+// cap still reads each public relay every sweep round, every 10 min while
+// ours is down, and listens live on ours. under liveMu, a var for the tests
+var publicLiveCap = 8
 
 // how often an address past the cap reads each public relay. our relay
 // carries it live meanwhile, so this only matters while ours is down.

@@ -78,6 +78,8 @@ class _Io extends ArrivalIo {
 class _Engine implements HaloEngine {
   List<Map<String, Object?>> relays = [];
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': relays};
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);

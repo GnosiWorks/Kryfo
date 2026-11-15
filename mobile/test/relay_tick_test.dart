@@ -10,6 +10,8 @@ import 'package:kryfo/main.dart'
 class _Engine implements HaloEngine {
   List<Map<String, dynamic>> relays = const [];
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': relays};
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);

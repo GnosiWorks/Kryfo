@@ -7,7 +7,9 @@
 // one never undoes a newer; 'of' (phone only) a contact's frame that could
 // not reach my devices; 'ob' a device's daily word after a person unlocked
 // it; 'oa' (to the phone only) a device's answer in the developer's inbox,
-// which the phone sends as its own. each is answered by a receipt and sent again until it comes. none is
+// which the phone sends as its own; 'oq' (to the phone only) a device's ask
+// to add someone (own_ask.dart), which the phone alone does. each is
+// answered by a receipt and sent again until it comes. none is
 // ever taken from a contact's session, from a hidden chat or in the decoy,
 // and nothing here runs with the switch off
 import 'dart:async';
@@ -20,10 +22,11 @@ import '../device_sessions.dart' show kOwnDevices;
 import '../message_envelope.dart' show kEnvelopePrefix;
 import 'device_send.dart';
 import 'device_state.dart';
+import 'own_ask.dart';
 import 'own_device_store.dart' show ownPhoneFresh;
 
 /// the own words
-const kOwnWords = {'oc', 'os', 'of', 'ob', 'oa'};
+const kOwnWords = {'oc', 'os', 'of', 'ob', 'oa', 'oq'};
 
 /// the most a frame inside an own copy or a forward may be, in characters:
 /// a slice of a file is about 22k, and the copy's wrap must still fit the
@@ -53,6 +56,10 @@ const kOwnOps = {
   'profile': 'st',
   // the phone's word that it did not send an answer of a device's
   'answer': '',
+  // the phone's word on a device's ask
+  'asked': '',
+  // a piece of a group's photo set on the phone, or its removal
+  'gph': '',
 };
 
 /// the ops that end a chat on my other devices: kept until each device
@@ -283,6 +290,9 @@ abstract class OwnApply {
   /// on my phone: [from]'s answer [frame] in [chat] of the developer's
   /// inbox, for my phone to send as its own
   Future<bool> answer(int ident, OwnPeer from, OwnChat chat, String frame);
+
+  /// on my phone: [from] asks for someone to be added
+  Future<bool> ask(int ident, OwnPeer from, OwnAsk ask);
 }
 
 class OwnSync {
@@ -332,18 +342,23 @@ class OwnSync {
 
   // ---- sending ----
 
-  /// a state op to every other device of mine. false when there is none
+  /// a state op to every other device of mine. false when there is none.
+  /// [only]: to that device of mine alone, when it is still on my list
   Future<bool> op(
     int ident,
     String kind,
     OwnChat? chat,
-    Map<String, Object?> a,
-  ) async {
+    Map<String, Object?> a, {
+    OwnPeer? only,
+  }) async {
     if (!linkedDevicesOn || !kOwnOps.containsKey(kind)) return false;
     final m = await me(ident);
     if (m == null) return false;
     if (m.device != 1 && !kOwnOpsFromDevice.contains(kind)) return false;
-    final to = await others(ident);
+    final to = [
+      for (final p in await others(ident))
+        if (only == null || (p.id == only.id && p.key == only.key)) p,
+    ];
     if (to.isEmpty) return false;
     final n = await _next(ident);
     final body = {
@@ -443,11 +458,67 @@ class OwnSync {
     return true;
   }
 
+  /// a linked device's ask to its phone: device only, to the phone alone,
+  /// and only when the engine says this device may ask (on my list with
+  /// its phone, nothing held)
+  Future<bool> ask(int ident, OwnAsk ask) async {
+    if (!linkedDevicesOn ||
+        !kOwnAskKinds.contains(ask.kind) ||
+        ask.text.trim().isEmpty ||
+        ask.text.length > kOwnAskTextMost) {
+      return false;
+    }
+    final m = await me(ident);
+    if (m == null || m.device == 1) return false;
+    final Map<String, dynamic> j;
+    try {
+      j = await state.call(await db(), 'own_ask', {'ident': ident});
+    } on DevRefused {
+      return false;
+    }
+    final asked = [
+      for (final e in (j['devices'] as List? ?? const []))
+        if (e is Map && e['id'] == 1 && e['key'] is String) e['key'] as String,
+    ];
+    // the phone as my list names it, and as the engine does
+    final phone = [
+      for (final p in await others(ident))
+        if (p.id == 1 && asked.contains(p.key)) p,
+    ];
+    if (phone.isEmpty) return false;
+    await _toAll(
+      m,
+      phone,
+      '$kEnvelopePrefix${jsonEncode({'u': ownAskUid(ask), 'oq': ownAskBody(ask)})}',
+    );
+    return true;
+  }
+
+  /// on my phone: whether [from] is a device whose ask it answers, by the
+  /// engine's word: on my signed list, on that key, not one being removed
+  Future<bool> asker(int ident, OwnPeer from) async {
+    if (!linkedDevicesOn) return false;
+    final m = await me(ident);
+    if (m == null || m.device != 1 || from.id == 1) return false;
+    try {
+      await state.call(await db(), 'own_asked', {
+        'ident': ident,
+        'device': from.id,
+        'key': from.key,
+      });
+      return true;
+    } on DevRefused {
+      return false;
+    }
+  }
+
   /// a linked device's word to its phone that a person uses it: at most
   /// once a [kOwnBeatEvery], after an unlock, or now when [now] (its first
-  /// start on a version that shows the developer's inbox). it says the
-  /// device takes the inbox's waiting chats. true when one went
-  Future<bool> beat(int ident, {bool now = false}) async {
+  /// start on a version that shows the developer's inbox, [mark] telling
+  /// such words of one day apart). it says the device takes the inbox's
+  /// waiting chats, and that it asks its phone to add people. true when
+  /// one went
+  Future<bool> beat(int ident, {bool now = false, String mark = 'n'}) async {
     if (!linkedDevicesOn) return false;
     final m = await me(ident);
     if (m == null || m.device == 1) return false;
@@ -468,8 +539,8 @@ class OwnSync {
       m,
       phone,
       '$kEnvelopePrefix${jsonEncode({
-        'u': 'ob:${m.device}:$day${now ? ':n' : ''}',
-        'ob': {'t': at, 'in': 1},
+        'u': 'ob:${m.device}:$day${now ? ':$mark' : ''}',
+        'ob': {'t': at, 'in': 1, 'aq': 1},
       })}',
     );
     return true;
@@ -510,6 +581,13 @@ class OwnSync {
 
   String _inboxMeta(int ident, OwnPeer p) =>
       'own_inbox_dev:$ident/${p.id}/${p.key}';
+
+  /// on my phone: whether my device [p] said it asks its phone to add
+  /// people (a version that does)
+  Future<bool> deviceAsks(int ident, OwnPeer p) async =>
+      await _meta(await db(), ownAsksDevMeta(ident, p.id, p.key)) == '1';
+
+  String _asksMeta(int ident, OwnPeer p) => ownAsksDevMeta(ident, p.id, p.key);
 
   // ---- taking ----
 
@@ -627,12 +705,27 @@ class OwnSync {
       }
       return apply.answer(m.ident, from, chat, f);
     }
+    final oq = j['oq'];
+    if (oq is Map && u.startsWith('oq:')) {
+      // only my phone adds, and only a device asks
+      if (m.device != 1 || from.id == 1) return false;
+      final ask = ownAskOf(oq, u);
+      if (ask == null) return false;
+      // a device my list no longer names, or names on another key, asks
+      // nothing
+      if (!await asker(m.ident, from)) return false;
+      return apply.ask(m.ident, from, ask);
+    }
     final ob = j['ob'];
     if (ob is Map && u.startsWith('ob:')) {
       if (m.device != 1 || from.id == 1) return false;
       // a device that shows the developer's inbox says so
       if (ob['in'] == 1) {
         await _putMeta(await db(), _inboxMeta(m.ident, from), '1');
+      }
+      // and one that asks its phone to add people
+      if (ob['aq'] == 1) {
+        await _putMeta(await db(), _asksMeta(m.ident, from), '1');
       }
       await apply.heard(m.ident, from.id, from.key, _clock());
       return true;
@@ -691,7 +784,13 @@ bool _ownUid(String u) =>
         u.startsWith('os:') ||
         u.startsWith('of:') ||
         u.startsWith('ob:') ||
-        u.startsWith('oa:'));
+        u.startsWith('oa:') ||
+        u.startsWith('oq:'));
+
+/// on my phone, signal_meta: '1' once my device [id] on [key] said it asks
+/// its phone to add people
+String ownAsksDevMeta(int ident, int id, String key) =>
+    'own_asks_dev:$ident/$id/$key';
 
 /// the hash an own frame's uid carries
 String ownHash(String s) =>

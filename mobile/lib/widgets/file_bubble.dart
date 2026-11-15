@@ -180,7 +180,7 @@ class _FileCardState extends State<FileCard> {
         // one of a set waiting its turn: its ring is there, empty, so the
         // row does not change shape when it starts
         if (v == null) {
-          return widget.queued
+          return widget.queued || mediaWaitingNet.contains(uid)
               ? _card(context, (uid, -1))
               : _card(context, null);
         }
@@ -458,7 +458,11 @@ class _FileCardState extends State<FileCard> {
   }
 
   String _goingLine(String uid, double v) {
-    if (v < 0) return l10n.chatWaitsToSend;
+    if (v < 0) {
+      return mediaWaitingNet.contains(uid)
+          ? l10n.bridgesConnectingDots
+          : l10n.chatWaitsToSend;
+    }
     // preparing until a byte goes, then sending: never "0 b" first
     if (mediaPreparing.contains(uid) || v == 0) {
       return l10n.mediaProgressPreparingNow;

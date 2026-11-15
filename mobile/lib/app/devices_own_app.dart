@@ -53,12 +53,18 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
       if (linkedRole) {
         await _ownDevInboxLoad(await live.open());
         await _ownDevAnswersLoad(await live.open());
+        await _ownPassOnLoad(await live.open());
+        await _ownMediaOnLoad(await live.open());
+        await _ownPhoneAsksLoad(await live.open());
         unawaited(_ownSayInbox());
+        unawaited(_ownSayAsks());
       }
       // a linked device that never heard my phone's name asks for it
       if (linkedRole && _ownPhoneId == null) unawaited(_ownBeat());
       // whether the vault keeps what went too, before its first delete
       await _ownGoneOn(await live.open(), live.container);
+      // a computer's timed answers a missed last removal left unstarted
+      if (!linkedRole) await _madeApp?.answersUnseenGo();
       await _madeApp?._ownPass();
     } catch (e) {
       dlog('own: not started (${e.runtimeType})');
@@ -160,6 +166,32 @@ Future<void> _ownSayInbox() async {
 
 /// on a linked device, signal_meta: its phone was told it shows the inbox
 const kOwnInboxToldMeta = 'own_inbox_told';
+
+/// on a linked device, signal_meta: its phone was told it asks for adds
+const kOwnAsksToldMeta = 'own_asks_told';
+
+/// on a phone, signal_meta 'own_me_aq:' and a device: my profile was told
+/// again once that device said it asks for adds
+const kOwnMeAsksMeta = 'own_me_aq:';
+
+// a linked device on a version that asks its phone to add people says so
+// once, at once: a phone that takes asks answers with its profile, which
+// says it does
+Future<void> _ownSayAsks() async {
+  final own = _ownSync;
+  if (own == null || !_ownSends || !linkedRole) return;
+  try {
+    final d = await live.open();
+    if (await devMeta(d, kOwnAsksToldMeta) != null) return;
+    if (!await own.beat(kMainIdent, now: true, mark: 'q')) return;
+    await d.insert('signal_meta', {
+      'k': kOwnAsksToldMeta,
+      'v': '1',
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  } catch (e) {
+    dlog('own: asks word not sent (${e.runtimeType})');
+  }
+}
 
 // on his phone: every device of mine shows the inbox, so a waiting chat
 // may go to them
@@ -413,6 +445,13 @@ class _AppOwn implements OwnApply {
   }
 
   @override
+  Future<bool> ask(int ident, OwnPeer from, OwnAsk ask) async {
+    final app = _madeApp;
+    if (app == null) return false;
+    return app._ownAskIn(ident, from, ask);
+  }
+
+  @override
   Future<void> heard(int ident, int device, String key, int at) async {
     final d = await live.open();
     await ownDeviceHeard(d, ident: ident, dev: device, key: key, at: at);
@@ -426,14 +465,27 @@ class _AppOwn implements OwnApply {
       whereArgs: [k],
       limit: 1,
     );
-    if (told.isNotEmpty) return;
+    // a device that now asks for adds hears my profile once more: the one
+    // it was told before its update said nothing of that
+    final ka = '$kOwnMeAsksMeta$ident/$device/$key';
+    final asks = await devMeta(d, ownAsksDevMeta(ident, device, key)) == '1';
+    final toldAsks = !asks || await devMeta(d, ka) != null;
+    if (told.isNotEmpty && toldAsks) return;
     // kept as told only once it went: a decoy open now or a send that
     // failed tells it again at the next word
     if (await _madeApp?._ownTellMe() != true) return;
-    await d.insert('signal_meta', {
-      'k': k,
-      'v': '$at',
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    if (told.isEmpty) {
+      await d.insert('signal_meta', {
+        'k': k,
+        'v': '$at',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    if (asks) {
+      await d.insert('signal_meta', {
+        'k': ka,
+        'v': '$at',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
   }
 }
 
@@ -449,7 +501,8 @@ class DeviceCannotReach implements Exception {
   final String peer;
 }
 
-enum _DeviceSend { sent, cannot, failed }
+// handed: its phone sends it (DeviceHanded), not sent from here yet
+enum _DeviceSend { sent, handed, cannot, failed }
 
 /// a send this linked device could not make: its phone answers that chat
 const kNotFromDevice = 'error: not from this device';
@@ -556,6 +609,8 @@ extension AppStateOwn on AppState {
   Future<_DeviceSend> _sendFromDevice(String peer, String wrapped) async {
     try {
       await _io.seal(peer, wrapped);
+    } on DeviceHanded {
+      return _DeviceSend.handed;
     } on DeviceSent {
       return _DeviceSend.sent;
     } on DeviceCannotReach {
@@ -1175,6 +1230,8 @@ extension AppStateOwn on AppState {
   ) async {
     if (!linkedDevicesOn) return false;
     if (kind == 'profile') return _ownProfile(a);
+    // my phone's word on an ask of this device's
+    if (kind == 'asked') return _ownAsked(a);
     if (chat == null) return false;
     // my phone sent no answer of this device's
     if (kind == 'answer') return _ownAnswerRefused(chat, a);
@@ -1273,6 +1330,8 @@ extension AppStateOwn on AppState {
       case 'group':
         if (!chat.group || !linkedRole) return false;
         return _ownGroup(chat.id, a);
+      case 'gph':
+        return _ownGroupPhotoIn(chat, a);
       case 'ungroup':
         if (!chat.group || !linkedRole) return false;
         if (await live.getGroup(chat.id) == null) return false;
@@ -1522,6 +1581,10 @@ extension AppStateOwn on AppState {
     final had = _ownDevInbox;
     await _ownDevInboxPut(d, a['dv']);
     await _ownDevAnswersPut(d, a['oa']);
+    await _ownPassOnPut(d, a['po']);
+    await _ownMediaOnPut(d, a['om']);
+    // my phone adds people this device asks for
+    await _ownPhoneAsksPut(d, a['aq']);
     await _ownMarkPass(null);
     // the word often lands after the history copy's last refresh: home
     // swaps the developer row for the inbox now, not at the next start
@@ -1566,6 +1629,11 @@ extension AppStateOwn on AppState {
         'bg': await _ownBadge(),
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
+        'aq': true,
+        // the phone passes on a device's words it cannot send itself
+        'po': true,
+        // and its pictures, stickers and files, which it looks at first
+        'om': true,
       };
       final sent = await own.op(kMainIdent, 'profile', null, me);
       await _ownKept('me', ownDigest(me));
@@ -1793,6 +1861,11 @@ extension AppStateOwn on AppState {
         'bg': await _ownBadge(),
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
+        'aq': true,
+        // the phone passes on a device's words it cannot send itself
+        'po': true,
+        // and its pictures, stickers and files, which it looks at first
+        'om': true,
       };
       out['me'] = (digest: ownDigest(me), op: me);
     }

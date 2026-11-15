@@ -1201,6 +1201,8 @@ class _ScreenRows extends ArrivalRows {
   Future<List<Map<String, Object?>>> loadGroupMessages(String groupId) async =>
       [];
   @override
+  Future<List<Map<String, Object?>>> groupMediaFor(String groupId) async => [];
+  @override
   Future<String?> getGroupAtmosphere(String groupId) async => null;
 }
 

@@ -31,6 +31,7 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         useEngineForTest,
         linkedRoleForTest,
+        phoneAddsForTest,
         AppStateRoute,
         AppStateBridges,
         AppStateDelivery,
@@ -136,6 +137,8 @@ class _Db implements HaloDb {
 // the transport, as relay mode reads it: every relay failing, or not
 class _Engine implements HaloEngine {
   bool relayDown = false;
+  @override
+  List? relayRows() => transportState()['relays'] as List?;
   @override
   Map<String, dynamic> transportState() => {
     'relays': [
@@ -590,6 +593,41 @@ void main() {
     expect(find.text(l10n.homeNoKryfosYet), findsNothing);
     expect(find.text(l10n.homeGroups), findsOneWidget);
     expect(find.text(l10n.homeRoom), findsOneWidget);
+    await drain(t);
+  });
+
+  testWidgets('a linked computer shows the add button only once its phone '
+      'said it adds for it, and then its header is a phone\'s', (t) async {
+    phone(t);
+    final add = find.bySemanticsLabel(l10n.homeAddAContact);
+    final gear = find.bySemanticsLabel(l10n.commonSettings);
+    await t.pumpWidget(framed(_home(contacts: [_chat('wren-oak-lamp')])));
+    await t.pump(const Duration(seconds: 1));
+    expect(add, findsOneWidget);
+    // where a phone has its buttons
+    final phoneGear = t.getTopLeft(gear);
+    final phoneAdd = t.getTopLeft(add);
+    linkedRoleForTest = true;
+    phoneAddsForTest = false;
+    addTearDown(() {
+      linkedRoleForTest = false;
+      phoneAddsForTest = false;
+    });
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(framed(_home(contacts: [_chat('wren-oak-lamp')])));
+    await t.pump(const Duration(seconds: 1));
+    expect(add, findsNothing);
+    // its phone's word comes while home is open: the button comes with it,
+    // and the header is laid out as a phone's, nothing new in it
+    phoneAddsForTest = true;
+    await t.pump();
+    expect(add, findsOneWidget);
+    expect(t.getTopLeft(add), phoneAdd);
+    expect(t.getTopLeft(gear), phoneGear);
+    phoneAddsForTest = false;
+    await t.pump();
+    expect(add, findsNothing);
+    await t.pump(const Duration(seconds: 5));
     await drain(t);
   });
 

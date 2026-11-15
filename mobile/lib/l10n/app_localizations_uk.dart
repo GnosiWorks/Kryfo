@@ -1731,9 +1731,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatOpenTheCamera => 'Відкрити камеру';
 
   @override
-  String get chatAttachAPhoto => 'Прикріпити фото';
-
-  @override
   String get chatMessage => 'Повідомлення';
 
   @override
@@ -2582,13 +2579,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupChatReplyingToYou => 'Відповідь собі';
 
   @override
-  String get groupChatTimedMessages => 'Зникаючі повідомлення';
-
-  @override
   String get groupChatOpenTheCamera => 'Відкрити камеру';
-
-  @override
-  String get groupChatAttachAPhoto => 'Прикріпити фото';
 
   @override
   String get groupChatMessage => 'Повідомлення';
@@ -3018,6 +3009,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get homeKeepWaiting => 'Чекати далі';
 
   @override
+  String get homeFirstRunBridgeHint => 'Досі підключається? Підключись один раз через VPN або встав мости.';
+
+  @override
   String get homeOffline => 'Офлайн';
 
   @override
@@ -3282,6 +3276,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Звір усі 12 груп із $peerName особисто або під час дзвінка, якому ти довіряєш. Якщо збігається кожна група, між вами нікого немає і ваші повідомлення лише для вас двох.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Звірити можна й письмово: надішли його каналом поза Kryfo, наприклад поштою або в іншому месенджері.';
 
   @override
   String get keyVerificationVerified => 'Звірено';
@@ -3605,13 +3602,43 @@ class AppLocalizationsUk extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Якщо це посилання опиниться не там, де треба, скинь його в налаштуваннях. Тоді всім, у кого воно є, знадобиться нове.';
 
   @override
+  String get myKryfoWayQr => 'Показати QR-код';
+
+  @override
+  String get myKryfoWayQrLine => 'Найкраще, коли ви поруч';
+
+  @override
+  String get myKryfoWayCode => 'Продиктувати код';
+
+  @override
+  String get myKryfoWayCodeLine => 'Вісім цифр, десять хвилин';
+
+  @override
+  String get myKryfoWayLink => 'Надіслати посилання';
+
+  @override
+  String get myKryfoWayLinkLine => 'У будь-якому месенджері';
+
+  @override
+  String get myKryfoWayIntro => 'Нехай вас познайомлять';
+
+  @override
+  String get myKryfoWayIntroLine => 'Спільний знайомий';
+
+  @override
+  String get myKryfoWayName => 'Ввести @ім’я';
+
+  @override
+  String get myKryfoWayNameLine => 'Спрацює, якщо в людини воно є';
+
+  @override
+  String get myKryfoMakeACode => 'Створити код';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Є спільний друг у Kryfo? Нехай познайомить вас у своєму чаті - і запит не знадобиться.';
 
   @override
   String get myKryfoHandleCopied => 'Ім’я скопійовано';
-
-  @override
-  String get myKryfoTheyReHereWith => 'Людина поруч зі мною';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Наведіть телефони один на одного. Ніщо не йде через сервер.';
@@ -3624,12 +3651,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Тобі диктують код';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Людина деінде';
-
-  @override
-  String get myKryfoSendThemALink => 'Надішли посилання. Воно відкриється одразу на додаванні.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Твоє посилання з’явиться, щойно ти підключишся';
@@ -3651,12 +3672,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Файл контакту';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Я знаю ім’я користувача';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Введи @ім’я, яке тобі дали. Спрацює, якщо в людини воно є.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Пошук надсилає лише це одне ім’я і нічого про тебе. Твоє перше повідомлення все одно надійде як запит.';
@@ -4816,6 +4831,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Наведи на QR Kryfo · ніщо не залишає твій телефон';
+
+  @override
+  String get scanFromGallery => 'Вибрати з галереї';
+
+  @override
+  String get scanChoosePicture => 'Вибрати зображення';
+
+  @override
+  String get scanQrFound => 'QR-код знайдено';
+
+  @override
+  String get scanPictureNoCode => 'На цьому зображенні немає QR-коду. Спробуй інше';
+
+  @override
+  String get scanPictureNotKryfo => 'Це QR-код, але не від Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Що ми можемо бачити';
@@ -7184,6 +7214,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get languageLaterLine => 'Мову можна будь-коли змінити в налаштуваннях.';
 
   @override
+  String get plusAdd => 'Додати до чату';
+
+  @override
+  String get plusPhotos => 'Фото й відео';
+
+  @override
+  String get plusFile => 'Файл';
+
+  @override
+  String get plusIntroduce => 'Познайомити з кимось';
+
+  @override
+  String get plusSendFile => 'Надіслати файл';
+
+  @override
   String get pollAttach => 'Опитування';
 
   @override
@@ -8525,10 +8570,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Цей файл піде як є. Kryfo очищує лише JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 і MOV.';
+  String get fileGoesAsItIs => 'Цей файл піде як є. Kryfo очищує фото, відео, файли PDF, Office і OpenDocument, а також аудіо.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Фото й відео очищуються. Інші файли надсилаються як є.';
+  String get fileSomeGoAsTheyAre => 'Фото, відео, документи й аудіо очищуються. Інші файли надсилаються як є.';
 
   @override
   String get voiceStoppedAtLimit => 'Голосові повідомлення зупиняються на 30 хвилинах. Прослухай і надішли.';
@@ -10129,6 +10174,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Фото групи';
+
+  @override
+  String get groupPhotoLine => 'Його бачать усі в групі, з наскрізним шифруванням.';
+
+  @override
   String get historyChatStaysShots => 'Цей чат лишається на твоєму телефоні, бо в ньому заблоковано знімки екрана.';
 
   @override
@@ -10855,6 +10906,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'Зробіть це на телефоні.';
+
+  @override
+  String get linkedAskSent => 'Надіслано на телефон. Людина з’явиться тут, щойно телефон її додасть.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name тепер у контактах.';
+  }
 
   @override
   String get tipsTitle => 'Підтримати Kryfo';
@@ -11779,6 +11838,78 @@ class AppLocalizationsUk extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Обраний GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Його бачать усі в групі';
+
+  @override
+  String get groupPhotoYouChanged => 'Ви змінили фото групи';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name змінив(-ла) фото групи';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Ви прибрали фото групи';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name прибрав(-ла) фото групи';
+  }
+
+  @override
+  String get docTraceNames => 'імена авторів';
+
+  @override
+  String get docTraceDates => 'дати';
+
+  @override
+  String get docTraceApp => 'назви застосунків і пристроїв';
+
+  @override
+  String get docTraceHistory => 'історія редагувань';
+
+  @override
+  String get docTracePaths => 'шляхи до тек';
+
+  @override
+  String get docTracePreview => 'зображення попереднього перегляду';
+
+  @override
+  String get docTraceTags => 'дані треку';
+
+  @override
+  String get docTracePhotoDetails => 'дані фото';
+
+  @override
+  String get docTraceOther => 'інші приховані дані';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Очищено перед надсиланням: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Надіслати як є?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo не може очистити цей файл. Він піде як є.';
+
+  @override
+  String get docCantCleanLocked => 'Він захищений паролем, тож Kryfo не може його очистити. Він піде як є.';
+
+  @override
+  String get docCantCleanSigned => 'Він підписаний, і очищення зламало б підпис. Він піде як є.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo не може очистити це фото. Воно піде як є.';
+
+  @override
+  String get docSendAsItIs => 'Надіслати як є';
 
   @override
   String get reactHeart => 'Серце';

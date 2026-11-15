@@ -31,11 +31,14 @@ class PairCodePanel extends StatefulWidget {
   // the add went through: its line (empty when a chat opening is the
   // answer)
   final void Function(String status)? onAdded;
+  // what the make button says where "or" has nothing before it
+  final String? makeLabel;
   const PairCodePanel({
     super.key,
     this.compact = false,
     this.hooks,
     this.onAdded,
+    this.makeLabel,
   });
   @override
   State<PairCodePanel> createState() => _PairCodePanelState();
@@ -194,7 +197,7 @@ class _PairCodePanelState extends State<PairCodePanel> {
           HaloGhostButton(
             label: busy
                 ? l10n.pairCodePanelWorking
-                : l10n.pairCodePanelOrMakeACode,
+                : widget.makeLabel ?? l10n.pairCodePanelOrMakeACode,
             onTap: busy ? null : _make,
           )
         else

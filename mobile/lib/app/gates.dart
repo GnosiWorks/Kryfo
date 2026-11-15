@@ -141,7 +141,7 @@ class _LocaleScopeState extends State<_LocaleScope>
       // a new navigator, home only
       renewRootNavigator();
     } else {
-      rootNavKey.currentState?.popUntil((r) => r.isFirst);
+      homeOnly();
     }
     setState(() {});
     if (!reduceMotion(context)) _fade.forward(from: 0);

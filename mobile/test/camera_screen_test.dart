@@ -13,7 +13,7 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/l10n/numbers.dart' show twoDigits, whole;
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/open_file.dart' show videoInfoNow;
-import 'package:kryfo/orientation.dart' show appOrientations;
+import 'package:kryfo/orientation.dart' show appOrientations, tabletsTurn;
 import 'package:kryfo/screens/camera_screen.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/clip_preview.dart';
@@ -712,6 +712,39 @@ void main() {
     ]);
     // the sensor is let go with the screen
     expect(tiltOut, isNull);
+  });
+
+  testWidgets('a tablet is upright while it is open and turns again after', (
+    t,
+  ) async {
+    tabletsTurn = true;
+    addTearDown(() => tabletsTurn = false);
+    t.view.physicalSize = const Size(2560, 1600);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    plugin(t);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: buildHaloTheme(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (ctx) => TextButton(
+            onPressed: () => Navigator.of(ctx).push(
+              MaterialPageRoute<void>(builder: (_) => const CameraScreen()),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('open'));
+    await settle(t);
+    expect(orientationsAsked(), ['DeviceOrientation.portraitUp']);
+    await t.tap(find.bySemanticsLabel(l10n.cameraClose));
+    await settle(t);
+    expect(orientationsAsked().last, appOrientations.join(','));
+    expect(orientationsAsked().last.split(','), hasLength(4));
   });
 
   for (final still in [false, true]) {

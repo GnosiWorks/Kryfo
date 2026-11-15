@@ -318,6 +318,7 @@
   "filesTypeDocs",
   "filesTypeAudio",
   "filesTypeArchives",
+  "docTraceDates",
   "fmtCode",
   "fmtSpoiler",
   "fmtCodeLabel"
@@ -431,6 +432,7 @@
   "traySpoiler",
   "filesTypeAudio",
   "filesTypeVideo",
+  "plusFile",
   "fmtSpoiler"
  ],
  "it": [
@@ -529,6 +531,7 @@
   "traySpoiler",
   "filesTypeAudio",
   "filesTypeVideo",
+  "plusFile",
   "fmtSpoiler",
   "fmtLink"
  ],

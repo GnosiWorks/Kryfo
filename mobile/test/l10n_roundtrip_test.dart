@@ -832,7 +832,11 @@ void main() {
     expect(l.chatMessagesBurnAfter("<humanBurn>"), "burn after <humanBurn>");
     expect(l.chatTimedMessages, "Timed messages");
     expect(l.chatOpenTheCamera, "Open the camera");
-    expect(l.chatAttachAPhoto, "Attach a photo");
+    expect(l.plusAdd, "Add to the chat");
+    expect(l.plusPhotos, "Photos & videos");
+    expect(l.plusFile, "File");
+    expect(l.plusIntroduce, "Introduce someone");
+    expect(l.plusSendFile, "Send a file");
     expect(l.chatMessage, "Message");
     expect(l.commonSend, "Send");
     expect(l.chatSecurityCodeChanged, "Security code changed");
@@ -1220,9 +1224,7 @@ void main() {
     expect(l.groupChatSearchThisChat, "Search this chat");
     expect(l.groupChatReplyingTo("<name>"), "Replying to <name>");
     expect(l.groupChatReplyingToYou, "Replying to you");
-    expect(l.groupChatTimedMessages, "Timed messages");
     expect(l.groupChatOpenTheCamera, "Open the camera");
-    expect(l.groupChatAttachAPhoto, "Attach a photo");
     expect(l.groupChatMessage, "Message");
     expect(l.groupChatSupporter, "Supporter");
     expect(l.groupChatEdited, "Edited");
@@ -1389,6 +1391,10 @@ void main() {
     expect(l.homeTurnThemOn, "Turn them on");
     expect(l.homeLeaveThemOff, "Leave them off");
     expect(l.homeKeepWaiting, "Keep waiting");
+    expect(
+      l.homeFirstRunBridgeHint,
+      "Still connecting? Connect once through a VPN, or paste bridges.",
+    );
     expect(l.homeOffline, "Offline");
     expect(l.homeWaiting, "Waiting");
     expect(l.homeNothingWaitingToSend, "Nothing waiting to send");
@@ -1724,19 +1730,24 @@ void main() {
       l.myKryfoAlreadyShareAFriend,
       "Already share a friend on Kryfo? They can introduce you both from their chat, and you skip the request.",
     );
+    expect(l.myKryfoWayQr, "Show a QR code");
+    expect(l.myKryfoWayQrLine, "Best when you're together");
+    expect(l.myKryfoWayCode, "Read out a code");
+    expect(l.myKryfoWayCodeLine, "Eight digits, ten minutes");
+    expect(l.myKryfoWayLink, "Send a link");
+    expect(l.myKryfoWayLinkLine, "In any messenger");
+    expect(l.myKryfoWayIntro, "Get introduced");
+    expect(l.myKryfoWayIntroLine, "A friend you both know");
+    expect(l.myKryfoWayName, "Type their @name");
+    expect(l.myKryfoWayNameLine, "Works if they claimed one");
+    expect(l.myKryfoMakeACode, "Make a code");
     expect(l.myKryfoHandleCopied, "Handle copied");
-    expect(l.myKryfoTheyReHereWith, "They're here with me");
     expect(
       l.myKryfoPointYourPhonesAt,
       "Point your phones at each other. Nothing goes through a server.",
     );
     expect(l.myKryfoScanTheirsInstead, "Scan theirs instead");
     expect(l.myKryfoTheyReadYouA, "They read you a code");
-    expect(l.myKryfoTheyReSomewhereElse, "They're somewhere else");
-    expect(
-      l.myKryfoSendThemALink,
-      "Send them a link. It opens straight into add.",
-    );
     expect(
       l.myKryfoYourLinkAppearsOnce,
       "Your link appears once you are connected",
@@ -1750,11 +1761,6 @@ void main() {
     expect(l.myKryfoAnImageWithThe, "An image with the qr");
     expect(l.myKryfoAsAFile, "As a file");
     expect(l.myKryfoContactFile, "Contact file");
-    expect(l.myKryfoIKnowTheirHandle, "I know their handle");
-    expect(
-      l.myKryfoTypeTheNameThey,
-      "Type the @name they gave you. Works if they claimed one.",
-    );
     expect(
       l.myKryfoTheLookupAsksFor,
       "The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.",
@@ -3602,7 +3608,7 @@ void main() {
     );
     expect(
       l.fileGoesAsItIs,
-      "This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.",
+      "This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.",
     );
     expect(
       l.voiceStoppedAtLimit,

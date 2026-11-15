@@ -1699,9 +1699,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatOpenTheCamera => 'कैमरा खोलें';
 
   @override
-  String get chatAttachAPhoto => 'फ़ोटो जोड़ें';
-
-  @override
   String get chatMessage => 'मैसेज';
 
   @override
@@ -2537,13 +2534,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get groupChatReplyingToYou => 'आपको जवाब';
 
   @override
-  String get groupChatTimedMessages => 'मिटने वाले मैसेज';
-
-  @override
   String get groupChatOpenTheCamera => 'कैमरा खोलें';
-
-  @override
-  String get groupChatAttachAPhoto => 'फ़ोटो जोड़ें';
 
   @override
   String get groupChatMessage => 'मैसेज';
@@ -2961,6 +2952,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeKeepWaiting => 'इंतज़ार करते रहें';
 
   @override
+  String get homeFirstRunBridgeHint => 'अभी भी कनेक्ट हो रहा है? एक बार VPN से कनेक्ट करें, या ब्रिज पेस्ट करें।';
+
+  @override
   String get homeOffline => 'ऑफ़लाइन';
 
   @override
@@ -3217,6 +3211,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'सभी 12 समूह $peerName के साथ मिलाएँ, आमने-सामने या किसी भरोसेमंद कॉल पर। अगर हर समूह मेल खाता है, तो बीच में कोई नहीं है और आपके मैसेज सिर्फ़ आप दोनों के लिए हैं।';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'लिखकर मिलाना भी ठीक है: इसे Kryfo के अलावा किसी और रास्ते से भेजें, जैसे ईमेल या कोई दूसरा मैसेंजर।';
 
   @override
   String get keyVerificationVerified => 'पुष्टि हुई';
@@ -3540,13 +3537,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'अगर यह लिंक कहीं ऐसी जगह पहुँच जाए जहाँ आप नहीं चाहते थे, तो सेटिंग में इसे रीसेट करें। तब जिसके पास भी यह है, उसे नया लिंक चाहिए होगा।';
 
   @override
+  String get myKryfoWayQr => 'QR कोड दिखाएँ';
+
+  @override
+  String get myKryfoWayQrLine => 'जब आप साथ हों, तब सबसे अच्छा';
+
+  @override
+  String get myKryfoWayCode => 'कोड पढ़कर सुनाएँ';
+
+  @override
+  String get myKryfoWayCodeLine => 'आठ अंक, दस मिनट';
+
+  @override
+  String get myKryfoWayLink => 'लिंक भेजें';
+
+  @override
+  String get myKryfoWayLinkLine => 'किसी भी मैसेंजर में';
+
+  @override
+  String get myKryfoWayIntro => 'किसी से मिलवाने को कहें';
+
+  @override
+  String get myKryfoWayIntroLine => 'एक दोस्त जिसे आप दोनों जानते हैं';
+
+  @override
+  String get myKryfoWayName => 'उनका @name लिखें';
+
+  @override
+  String get myKryfoWayNameLine => 'अगर उन्होंने कोई लिया है, तो काम करेगा';
+
+  @override
+  String get myKryfoMakeACode => 'कोड बनाएँ';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Kryfo पर कोई साझा दोस्त है? वे अपनी चैट से आप दोनों को मिलवा सकते हैं, और अनुरोध की ज़रूरत नहीं पड़ती।';
 
   @override
   String get myKryfoHandleCopied => 'यूज़रनेम कॉपी हुआ';
-
-  @override
-  String get myKryfoTheyReHereWith => 'वे मेरे पास हैं';
 
   @override
   String get myKryfoPointYourPhonesAt => 'अपने फ़ोन एक-दूसरे की ओर करें। कुछ भी किसी सर्वर से होकर नहीं जाता।';
@@ -3559,12 +3586,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'वे आपको एक कोड पढ़कर सुनाते हैं';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'वे कहीं और हैं';
-
-  @override
-  String get myKryfoSendThemALink => 'उन्हें लिंक भेजें। यह सीधे जोड़ने वाली स्क्रीन में खुलता है।';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'जुड़ने के बाद आपका लिंक दिखेगा';
@@ -3586,12 +3607,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'संपर्क फ़ाइल';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'मुझे उनका यूज़रनेम पता है';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'उनका दिया @name लिखें। अगर उन्होंने कोई लिया है, तो काम करेगा।';
 
   @override
   String get myKryfoTheLookupAsksFor => 'खोज सिर्फ़ वही एक नाम भेजती है, आपके बारे में कुछ नहीं। उन्हें आपका पहला मैसेज फिर भी अनुरोध की तरह पहुँचता है।';
@@ -4746,6 +4761,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Kryfo QR की ओर करें · कुछ भी आपके फ़ोन से बाहर नहीं जाता';
+
+  @override
+  String get scanFromGallery => 'गैलरी से चुनें';
+
+  @override
+  String get scanChoosePicture => 'तस्वीर चुनें';
+
+  @override
+  String get scanQrFound => 'QR कोड मिल गया';
+
+  @override
+  String get scanPictureNoCode => 'इस तस्वीर में कोई QR कोड नहीं है। कोई और तस्वीर आज़माएँ';
+
+  @override
+  String get scanPictureNotKryfo => 'यह QR कोड है, पर Kryfo का नहीं';
 
   @override
   String get seenWhatWeCanSee => 'हम क्या देख सकते हैं';
@@ -7082,6 +7112,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get languageLaterLine => 'आप इसे कभी भी सेटिंग में बदल सकते हैं।';
 
   @override
+  String get plusAdd => 'चैट में जोड़ें';
+
+  @override
+  String get plusPhotos => 'फ़ोटो और वीडियो';
+
+  @override
+  String get plusFile => 'फ़ाइल';
+
+  @override
+  String get plusIntroduce => 'किसी को मिलवाएँ';
+
+  @override
+  String get plusSendFile => 'फ़ाइल भेजें';
+
+  @override
   String get pollAttach => 'पोल';
 
   @override
@@ -8408,10 +8453,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'यह फ़ाइल बिल्कुल जैसी है वैसी जाती है। Kryfo सिर्फ़ JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 और MOV साफ़ करता है।';
+  String get fileGoesAsItIs => 'यह फ़ाइल बिल्कुल जैसी है वैसी जाती है। Kryfo फ़ोटो, वीडियो, PDF, Office और OpenDocument फ़ाइलें, और ऑडियो साफ़ करता है।';
 
   @override
-  String get fileSomeGoAsTheyAre => 'फ़ोटो और वीडियो साफ़ किए जाते हैं। बाकी फ़ाइलें जैसी हैं वैसी ही जाती हैं।';
+  String get fileSomeGoAsTheyAre => 'फ़ोटो, वीडियो, दस्तावेज़ और ऑडियो साफ़ किए जाते हैं। बाकी फ़ाइलें जैसी हैं वैसी ही जाती हैं।';
 
   @override
   String get voiceStoppedAtLimit => 'वॉइस नोट 30 मिनट पर रुक जाते हैं। इसे सुनें, फिर भेजें।';
@@ -10006,6 +10051,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'ग्रुप फ़ोटो';
+
+  @override
+  String get groupPhotoLine => 'इसे ग्रुप में सभी देखते हैं, एंड-टू-एंड एन्क्रिप्टेड।';
+
+  @override
   String get historyChatStaysShots => 'यह चैट आपके फ़ोन पर ही रहती है, क्योंकि इसमें स्क्रीनशॉट रोके गए हैं।';
 
   @override
@@ -10722,6 +10773,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'यह अपने फ़ोन पर करें।';
+
+  @override
+  String get linkedAskSent => 'आपके फ़ोन पर भेजा गया। फ़ोन के जोड़ते ही वे यहाँ दिखेंगे।';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name अब आपके संपर्कों में हैं।';
+  }
 
   @override
   String get tipsTitle => 'Kryfo का सहयोग करें';
@@ -11638,6 +11697,78 @@ class AppLocalizationsHi extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'पसंदीदा GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'इसे ग्रुप में सभी देखते हैं';
+
+  @override
+  String get groupPhotoYouChanged => 'आपने ग्रुप फ़ोटो बदली';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name ने ग्रुप फ़ोटो बदली';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'आपने ग्रुप फ़ोटो हटाई';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name ने ग्रुप फ़ोटो हटाई';
+  }
+
+  @override
+  String get docTraceNames => 'लेखक के नाम';
+
+  @override
+  String get docTraceDates => 'तारीख़ें';
+
+  @override
+  String get docTraceApp => 'ऐप और डिवाइस के नाम';
+
+  @override
+  String get docTraceHistory => 'बदलावों का इतिहास';
+
+  @override
+  String get docTracePaths => 'फ़ोल्डर के पाथ';
+
+  @override
+  String get docTracePreview => 'प्रीव्यू तस्वीर';
+
+  @override
+  String get docTraceTags => 'गाने की जानकारी';
+
+  @override
+  String get docTracePhotoDetails => 'फ़ोटो की जानकारी';
+
+  @override
+  String get docTraceOther => 'बाकी छिपी जानकारी';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'भेजने से पहले साफ़ किया: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'जैसी है वैसी भेजें?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo यह फ़ाइल साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanLocked => 'यह पासवर्ड से सुरक्षित है, इसलिए Kryfo इसे साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanSigned => 'इस पर हस्ताक्षर हैं, और साफ़ करने से हस्ताक्षर टूट जाएगा। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo यह फ़ोटो साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docSendAsItIs => 'जैसी है वैसी भेजें';
 
   @override
   String get reactHeart => 'दिल';

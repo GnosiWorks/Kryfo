@@ -58,6 +58,7 @@ import '../file_save.dart' show saveReceivedFile;
 import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
 import '../widgets/send_sheet.dart';
+import '../widgets/plus_sheet.dart';
 import '../widgets/file_viewer_parts.dart' show openWithAside;
 import '../widgets/file_actions.dart'
     show
@@ -107,6 +108,7 @@ import '../stickers/sticker_wire.dart' show StickerWire;
 import '../main.dart'
     show
         ChatHit,
+        GroupPhotoLine,
         typeLeaf,
         linkedRole,
         appState,
@@ -148,7 +150,10 @@ import '../widgets/earlier_chip.dart';
 import '../group_send_watch.dart';
 import '../media_send.dart' show cancelMediaSend, mediaInflight;
 import '../clean_media.dart';
+import '../doc_clean/doc_kinds.dart' show DocTrace;
+import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import '../widgets/burn_fade.dart';
 import '../seen_timers.dart';
@@ -665,6 +670,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // its screenshot block, and this screen's hold on the window's flag:
   // from the list before the first frame, a room's or a group's
   GroupShots _shots = const GroupShots();
+  // where the group's photo last changed, for its quiet line
+  GroupPhotoLine? _photoLine;
   late final _shotsHold = ShotsPacer(appState.forceSecure);
   // who its lines name: the admin on record
   String? _adminId;
@@ -1410,6 +1417,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         if (n != null && n.isNotEmpty) nickById[c.haloId] = n;
         faceById[c.haloId] = c.avatar;
       }
+      // a room has none. a store that cannot say shows none
+      GroupPhotoLine? photoLine;
+      if (g['room_pub'] == null) {
+        try {
+          photoLine = await session
+              .groupDb(widget.groupId)
+              .groupPhotoLineOf(widget.groupId);
+        } catch (_) {
+          photoLine = null;
+        }
+      }
       _mentionable = mentionable(
         members,
         me: _me,
@@ -1436,6 +1454,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _needUpdate = needUpdate;
         _end = groupEndOf(g);
         _shots = GroupShots.ofRow(g, quiet: sessionQuiet);
+        _photoLine = photoLine;
         _adminId = g['admin_id'] as String?;
         _reach = reach;
         // a reload rebuilds every row; the retry count rides across, or a
@@ -2224,7 +2243,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       mainAxisSize: MainAxisSize.min,
       children: [
         if (showDate) _dateDivider(m.when, row.msgUid ?? 'r${row.rowid}'),
-        ?_shotsLineAt(i, below: false),
+        ..._linesAt(i, below: false),
         // the bubble alone: what says it has been read
         RowAnchor(
           anchors: _anchors,
@@ -2374,7 +2393,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             ),
           ),
         ),
-        ?_shotsLineAt(i, below: true),
+        ..._linesAt(i, below: true),
       ],
     );
   }
@@ -2793,7 +2812,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   // what goes into the group, in one sheet: the gallery, the phone's
   // files, and files already in this container's chats
-  Future<void> _showAttachSheet() async {
+  Future<void> _showAttachSheet({SendTab start = SendTab.gallery}) async {
     if (_nobodyToRead()) return;
     FocusManager.instance.primaryFocus?.unfocus();
     final most = await appState.fileLimitForGroup(widget.groupId);
@@ -2804,6 +2823,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       most: most,
       spoilers: spoilers,
       to: _groupName,
+      start: start,
       pickGallery: galleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () =>
@@ -2887,8 +2907,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   }
 
   // a poll goes out like a message: timed when the chat is, into a room as
-  // into a group
+  // into a group. nobody to read it, or a room still letting us in: no
+  // sheet, from any way in
   Future<void> _newPoll() async {
+    if (_nobodyToRead()) return;
     final d = await showNewPollSheet(context);
     if (d == null || !mounted) return;
     final uid = newMsgUid();
@@ -3422,8 +3444,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // preview; the clip's private copy is shredded once it is done with
   Future<void> _openGroupCamera() async {
     if (_nobodyToRead()) return;
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     if (r.photo != null) {
@@ -3464,9 +3488,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       return;
     }
     final ready = <_GReady>[];
+    final cleaned = <DocTrace>{};
     for (final (path, name) in files) {
       if (!mounted || lockState.locked) break;
-      if (await _readyGroupFile(path, name) case final r?) {
+      if (await _readyGroupFile(path, name, cleaned: cleaned) case final r?) {
         ready.add(
           spoilers.contains(path)
               ? _GReady(r.uid, r.path, fileName: r.fileName, spoiler: true)
@@ -3480,10 +3505,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       return;
     }
+    if (ready.isNotEmpty) _sayCleaned(cleaned);
     for (final x in albumPlan(ready, caption, files: true)) {
       if (!mounted) break;
       await _sendGroupReady(x.item, x.caption, album: x.album);
     }
+  }
+
+  // the one toast for what came off a file, or a set of them
+  void _sayCleaned(Set<DocTrace> removed) {
+    final line = docCleanedLine(removed);
+    if (line != null && mounted) showHaloToast(context, line);
   }
 
   // true when it went. [caption]: the words under it
@@ -3506,6 +3538,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     String picked, {
     // its bubble's, when it shows before it is ready
     String? uid,
+    // one of a set: what came off is gathered here for one toast after
+    Set<DocTrace>? cleaned,
   }) async {
     final name = sentFileName(picked);
     final int size;
@@ -3525,8 +3559,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (mounted) showHaloToast(context, fileTooBigLine(size, most));
       return null;
     }
-    // a picture the lane cannot clean is drawn again as a clean jpeg, or
-    // goes as it is, never asked about (copyForSend)
+    // a picture the lane cannot clean is drawn again as a clean jpeg
+    // (copyForSend)
     final raw = (await readFileFactsFresh(src, name))?.raw ?? false;
     // ended while it was picked: nothing is copied
     if (!await _stillHere()) return null;
@@ -3540,7 +3574,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // one that cannot be read through, or still reads as anything after,
     // is not sent. a raw picture is never walked as a video. the copy is
     // made and cleaned out of the media folder and only moved in clean
-    final done = await copyForSend(src, dest.path, name: name, raw: raw);
+    var done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // a document, a song or a picture that cannot be cleaned goes only
+    // when asked
+    if (done.asks) {
+      if (!mounted ||
+          !await askSendAsItIs(context, done.fail, photo: done.photo)) {
+        return null;
+      }
+      if (!await _stillHere()) return null;
+      done = await copyForSend(src, dest.path, name: name, asItIs: true);
+    }
     final at = done.path;
     if (at == null) {
       if (mounted) {
@@ -3552,6 +3596,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         );
       }
       return null;
+    }
+    if (cleaned != null) {
+      cleaned.addAll(done.removed);
+    } else {
+      _sayCleaned(done.removed);
     }
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
@@ -4206,6 +4255,51 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       key: const ValueKey('shots-line'),
       on: s.on && s.line != kGroupLinePaused,
       text: text,
+    );
+  }
+
+  // the quiet lines over row [ix], or under it, the older first
+  List<Widget> _linesAt(int ix, {required bool below}) {
+    final shots = _shotsLineAt(ix, below: below);
+    final photo = _photoLineAt(ix, below: below);
+    if (photo == null) return [?shots];
+    if (shots == null) return [photo];
+    return _shots.when <= _photoLine!.at ? [shots, photo] : [photo, shots];
+  }
+
+  // where its admin last set or took back the group's photo, placed as
+  // the screenshot line is. a room has none, an ended group says so alone
+  Widget? _photoLineAt(int ix, {required bool below}) {
+    final p = _photoLine;
+    if (_isRoom || p == null || p.at <= 0) return null;
+    if (_messages.isEmpty || _end != null) return null;
+    final at = DateTime.fromMillisecondsSinceEpoch(p.at);
+    final run = _albums.runOf(_messages[ix]);
+    final here = run == null
+        ? _shotsLineBy(ix, at, below: below)
+        : run.present.any(
+            (x) => _shotsLineBy(
+              _messages.lastIndexWhere((m) => identical(m, x)),
+              at,
+              below: below,
+            ),
+          );
+    if (!here) return null;
+    final admin = _adminId;
+    final who = admin == null ? '' : _nameOf(admin);
+    return ShotsLine(
+      key: const ValueKey('photo-line'),
+      on: true,
+      icon: p.removed
+          ? Icons.hide_image_outlined
+          : Icons.add_photo_alternate_outlined,
+      text: p.removed
+          ? (p.mine
+                ? l10n.groupPhotoYouRemoved
+                : l10n.groupPhotoTheyRemoved(who))
+          : (p.mine
+                ? l10n.groupPhotoYouChanged
+                : l10n.groupPhotoTheyChanged(who)),
     );
   }
 
@@ -6015,11 +6109,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                                 ghost: _ghost,
                                 burnSeconds: _burnSeconds,
                                 disguise: _disguise,
-                                onToggleGhost: _showBurnPicker,
-                                onLongPressGhost: _showBurnPicker,
+                                onTimer: _showBurnPicker,
                                 onSend: _send,
                                 onSendSilent: () => _send(silent: true),
                                 onAttach: _showAttachSheet,
+                                onFile: () =>
+                                    _showAttachSheet(start: SendTab.files),
+                                onPoll: _newPoll,
                                 onStickers: _showStickers,
                                 onCamera: _openGroupCamera,
                                 onVoice: _onVoice,
@@ -6295,31 +6391,38 @@ class _Header extends StatelessWidget {
                     // flies from: known from that list before the load
                     HaloHero(
                       tag: 'group-$groupId',
-                      child: Container(
-                        width: onDesktop ? 40 : 36,
-                        height: onDesktop ? 40 : 36,
-                        decoration: BoxDecoration(
-                          color: room
-                              ? HaloColors.violet.withValues(alpha: 0.14)
-                              : HaloColors.amberSoft,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: (room ? HaloColors.violet : HaloColors.amber)
-                                .withValues(alpha: 0.35),
-                            width: 0.6,
-                          ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          name.isEmpty
-                              ? '·'
-                              : name.characters.first.toUpperCase(),
-                          style: HaloType.serif(
-                            size: onDesktop ? 20 : 18,
-                            italic: true,
+                      child: GroupFace(
+                        groupId: groupId,
+                        size: onDesktop ? 40 : 36,
+                        radius: 10,
+                        on: !room && !ended,
+                        child: Container(
+                          width: onDesktop ? 40 : 36,
+                          height: onDesktop ? 40 : 36,
+                          decoration: BoxDecoration(
                             color: room
-                                ? HaloColors.violetText
-                                : HaloColors.amberText,
+                                ? HaloColors.violet.withValues(alpha: 0.14)
+                                : HaloColors.amberSoft,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color:
+                                  (room ? HaloColors.violet : HaloColors.amber)
+                                      .withValues(alpha: 0.35),
+                              width: 0.6,
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            name.isEmpty
+                                ? '·'
+                                : name.characters.first.toUpperCase(),
+                            style: HaloType.serif(
+                              size: onDesktop ? 20 : 18,
+                              italic: true,
+                              color: room
+                                  ? HaloColors.violetText
+                                  : HaloColors.amberText,
+                            ),
                           ),
                         ),
                       ),
@@ -6525,12 +6628,15 @@ class _Composer extends StatelessWidget {
   final bool ghost;
   final int burnSeconds;
   final bool disguise;
-  final VoidCallback onToggleGhost;
-  final VoidCallback onLongPressGhost;
+  final VoidCallback onTimer;
   final VoidCallback onSend;
   // held send: posted without sound on the members' phones
   final VoidCallback? onSendSilent;
+  // photos and videos: the send sheet on its gallery
   final VoidCallback onAttach;
+  // the send sheet on its files
+  final VoidCallback onFile;
+  final VoidCallback onPoll;
   final VoidCallback onStickers;
   final VoidCallback onCamera;
   final void Function(VoiceTake take) onVoice;
@@ -6548,11 +6654,12 @@ class _Composer extends StatelessWidget {
     required this.ghost,
     this.burnSeconds = 300,
     required this.disguise,
-    required this.onToggleGhost,
-    required this.onLongPressGhost,
+    required this.onTimer,
     required this.onSend,
     this.onSendSilent,
     required this.onAttach,
+    required this.onFile,
+    required this.onPoll,
     required this.onStickers,
     required this.onCamera,
     required this.onVoice,
@@ -6567,7 +6674,19 @@ class _Composer extends StatelessWidget {
     return LinkHeldSwap(child: Builder(builder: _composer));
   }
 
-  Widget _composer(BuildContext context) {
+  Widget _composer(BuildContext context) => PlusBar(child: _bar(context));
+
+  // what the + sheet holds in a group
+  List<PlusTile> _tiles() => [
+    for (final k in plusKinds(group: true, desktop: onDesktop))
+      PlusTile(k, switch (k) {
+        PlusKind.photos => onAttach,
+        PlusKind.file => onFile,
+        _ => onPoll,
+      }),
+  ];
+
+  Widget _bar(BuildContext context) {
     final still = motionStill(context);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -6632,76 +6751,56 @@ class _Composer extends StatelessWidget {
           _MentionPicker(controller: controller, members: members),
           Row(
             children: [
-              PressScale(
-                label: ghost
-                    ? '${l10n.groupChatTimedMessages}, ${burnShort(burnSeconds)}'
-                    : l10n.groupChatTimedMessages,
-                onTap: onToggleGhost,
-                onLongPress: onLongPressGhost,
-                scale: 0.88,
-                child: SizedBox(
-                  width: 38,
-                  height: 38,
-                  child: Center(
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: ghost ? HaloColors.amber : HaloColors.surface3,
-                        boxShadow: ghost
-                            ? [
-                                BoxShadow(
-                                  color: HaloColors.amber.withValues(
-                                    alpha: 0.45,
-                                  ),
-                                  blurRadius: 12,
-                                  spreadRadius: 1,
-                                ),
-                              ]
-                            : null,
-                      ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        Icons.local_fire_department_outlined,
-                        size: 18,
-                        color: ghost ? HaloColors.onAmber : HaloColors.text2,
-                      ),
-                    ),
+              // the + takes the flame's circle: a tap opens its sheet, a
+              // hold the timer
+              SizedBox(
+                width: 38,
+                height: 38,
+                child: Center(
+                  child: ComposerPlus(
+                    timerOn: ghost,
+                    secs: burnSeconds,
+                    onTimer: onTimer,
+                    tiles: _tiles,
                   ),
                 ),
               ),
-              // how long, beside the flame while it is on
+              // how long, beside the + while a timer is on
               FlameTime(on: ghost, secs: burnSeconds),
               const SizedBox(width: 4),
-              // the camera that keeps its photos inside kryfo
-              if (!onDesktop)
-                PressScale(
-                  label: l10n.groupChatOpenTheCamera,
-                  onTap: onCamera,
-                  scale: 0.86,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 10),
-                    child: Icon(
-                      Icons.photo_camera_outlined,
-                      size: 22,
-                      color: HaloColors.text2,
-                    ),
-                  ),
-                ),
-              PressScale(
-                label: l10n.groupChatAttachAPhoto,
-                onTap: onAttach,
-                scale: 0.86,
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 10),
-                  child: Icon(
-                    Icons.add_photo_alternate_outlined,
-                    size: 22,
-                    color: HaloColors.text2,
-                  ),
-                ),
+              // the camera that keeps its photos inside kryfo. a computer
+              // has none: its file button sits here. either folds away
+              // while typing
+              FoldWhileTyping(
+                controller: controller,
+                child: onDesktop
+                    ? PressScale(
+                        label: l10n.plusSendFile,
+                        onTap: onFile,
+                        scale: 0.86,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: StrokeIcon(
+                            plusFileGlyph,
+                            size: 22,
+                            stroke: 1.9,
+                            color: HaloColors.text2,
+                          ),
+                        ),
+                      )
+                    : PressScale(
+                        label: l10n.groupChatOpenTheCamera,
+                        onTap: onCamera,
+                        scale: 0.86,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: Icon(
+                            Icons.photo_camera_outlined,
+                            size: 22,
+                            color: HaloColors.text2,
+                          ),
+                        ),
+                      ),
               ),
               Expanded(
                 child: Container(

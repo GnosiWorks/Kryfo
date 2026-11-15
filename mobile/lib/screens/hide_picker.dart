@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../dlog.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import '../widgets/motion.dart' show houseSpring;
 import '../widgets/ease_size.dart';
@@ -305,7 +306,12 @@ class _PickRow extends StatelessWidget {
               child: Row(
                 children: [
                   c.group
-                      ? _GroupFace(name: c.name)
+                      ? GroupFace(
+                          groupId: c.id,
+                          size: 40,
+                          radius: 11,
+                          child: _GroupFace(name: c.name),
+                        )
                       : KryfoAvatar(seed: c.id, size: 40, choice: c.avatar),
                   const SizedBox(width: 14),
                   Expanded(

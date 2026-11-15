@@ -1,0 +1,764 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// a linked computer adds someone by asking its phone, which alone adds.
+// the phone runs an ask only from a device its list still names, only on
+// the main identity, once per ask, so many an hour per computer, never one
+// that is old or made ahead of its clock, and never while the decoy or a
+// vault is open: that one waits, says nothing, and is dropped if its
+// computer was removed meanwhile. its word goes to the computer that asked
+// and no other. the computer asks only once its phone said it adds, never
+// while its start check holds it, and never for a room or its own invite;
+// the phone's word is said once, for an ask that waits there
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/devices/device_send.dart';
+import 'package:kryfo/devices/device_state.dart';
+import 'package:kryfo/devices/device_store.dart' show deviceTables;
+import 'package:kryfo/devices/link_check.dart';
+import 'package:kryfo/devices/own_ask.dart';
+import 'package:kryfo/devices/own_device_store.dart' show devMeta;
+import 'package:kryfo/devices/own_sync.dart';
+import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/lock_state.dart' show lockState;
+import 'package:kryfo/main.dart'
+    show
+        AppState,
+        HaloDb,
+        HaloEngine,
+        RemoteAdd,
+        addsHere,
+        askClock,
+        askDoor,
+        askSaid,
+        buildHaloUri,
+        handleHaloUriAdded,
+        kOwnAsksHeldMeta,
+        kOwnAsksMeta,
+        kOwnPhoneAsksMeta,
+        linkCheckResetForTest,
+        linkedRoleForTest,
+        ownApplyForTest,
+        ownAsksHeldGoForTest,
+        ownPassForTest,
+        ownSyncForTest,
+        ownTellMeForTest,
+        phoneAdds,
+        phoneAddsForTest,
+        searchTables,
+        useDatabasesForTest,
+        useEngineForTest,
+        AppStateAsks,
+        AppStateOutbox,
+        AppStateRoute;
+import 'package:kryfo/restore_undo.dart' show takenTables;
+import 'package:kryfo/rooms.dart' show RoomLink;
+import 'package:kryfo/router.dart';
+import 'package:kryfo/session.dart';
+import 'package:kryfo/theme.dart' show showHaloToastAnywhere;
+import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
+
+import 'arrival_fakes.dart';
+import 'sqlite_ffi.dart';
+
+class _Rows extends HaloDb {
+  _Rows(this.s);
+  final SqliteMem s;
+  @override
+  Future<Database> open() async => s;
+}
+
+class _Engine implements HaloEngine {
+  @override
+  String myXPubkey() => 'x-me';
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class _NoState implements DeviceState {
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class _NoSend implements DeviceSend {
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+const OwnPeer _desk = (id: 4, key: 'k4', reg: 1);
+const OwnPeer _lap = (id: 5, key: 'k5', reg: 2);
+
+// own sync with my devices as the engine would name them, each frame it
+// would send noted
+class _Told extends OwnSync {
+  _Told()
+    : super(
+        state: _NoState(),
+        db: () async => throw StateError('no own rows here'),
+        send: _NoSend(),
+        me: (_) async => null,
+        apply: ownApplyForTest,
+      );
+
+  /// the devices my list names now
+  final listed = <OwnPeer>{_desk, _lap};
+
+  /// whether the engine lets this device ask (a linked one, not held)
+  var mayAsk = true;
+
+  final ops = <(String, Map<String, Object?>, OwnPeer?)>[];
+  final asks = <OwnAsk>[];
+  final askerCalls = <OwnPeer>[];
+
+  @override
+  Future<List<OwnPeer>> others(int ident) async => [...listed];
+
+  @override
+  Future<bool> asker(int ident, OwnPeer from) async {
+    askerCalls.add(from);
+    return ident == 0 &&
+        listed.any((d) => d.id == from.id && d.key == from.key);
+  }
+
+  @override
+  Future<bool> ask(int ident, OwnAsk ask) async {
+    if (!mayAsk) return false;
+    asks.add(ask);
+    return true;
+  }
+
+  @override
+  Future<bool> op(
+    int ident,
+    String kind,
+    OwnChat? chat,
+    Map<String, Object?> a, {
+    OwnPeer? only,
+  }) async {
+    ops.add((kind, a, only));
+    return true;
+  }
+
+  @override
+  Future<bool> copy(
+    int ident,
+    OwnChat chat,
+    String frame, {
+    List<String> notReached = const [],
+    OwnPeer? only,
+  }) async => true;
+
+  /// the words on asks: the ask, the outcome, who, and the one device told
+  List<(String, String, String?, OwnPeer?)> get said => [
+    for (final (k, a, to) in ops)
+      if (k == 'asked')
+        (a['a'] as String, a['x'] as String, a['h'] as String?, to),
+  ];
+}
+
+String _id(int n) => n.toRadixString(16).padLeft(32, '0');
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final skip = SqliteMem.open() == null ? 'no sqlite on this host' : null;
+  late Directory docs;
+  late SqliteMem s;
+  late _Rows db;
+  late AppState app;
+  late _Told told;
+  // what the door was asked to add
+  final doors = <String>[];
+  // what the door answers with
+  var doorSays = (kAskSent, 'cat-old-oak');
+  var doorThrows = false;
+  var now = 1_780_000_000_000;
+  // what the computer said once its phone answered
+  final said = <String>[];
+
+  OwnAsk ask(int n, {String? text, int? at, String kind = kAskAdd}) =>
+      (id: _id(n), kind: kind, text: text ?? '@wren$n', at: at ?? now);
+
+  Future<bool> take(OwnAsk a, {OwnPeer from = _desk, int ident = 0}) =>
+      ownApplyForTest.ask(ident, from, a);
+
+  Future<Map<String, dynamic>> meta(String k) async {
+    final v = await devMeta(s, k);
+    return v == null ? {} : (jsonDecode(v) as Map).cast<String, dynamic>();
+  }
+
+  setUp(() async {
+    if (skip != null) return;
+    docs = Directory.systemTemp.createTempSync('linked_add');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (call) async => docs.path,
+        );
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+    useEngineForTest(_Engine());
+    linkedDevicesForTest = true;
+    linkedRoleForTest = false;
+    linkCheckResetForTest();
+    phoneAddsForTest = false;
+    s = SqliteMem.open(path: p.join(docs.path, 'halo.db'))!;
+    await appSchemaOn(s);
+    await takenTables(s);
+    await searchTables(s, fresh: true);
+    await deviceTables(s, (d, sql) async {
+      try {
+        await d.execute(sql);
+      } catch (_) {
+        // a column the schema has already
+      }
+    });
+    db = _Rows(s);
+    final router = VaultRouter(ArrivalStore(), ArrivalSeal());
+    await router.load();
+    useDatabasesForTest(db, Session(db));
+    app = AppState(io: ArrivalIo(), router: router)
+      ..myId = 'me'
+      ..sendModeForTest = 'fast';
+    told = _Told();
+    ownSyncForTest(told);
+    doors.clear();
+    said.clear();
+    doorSays = (kAskSent, 'cat-old-oak');
+    doorThrows = false;
+    now = 1_780_000_000_000;
+    askClock = () => now;
+    askDoor = (raw, out, a) async {
+      doors.add(raw);
+      if (doorThrows) throw StateError('the door fell over');
+      out
+        ..outcome = doorSays.$1
+        ..who = doorSays.$2.isEmpty ? null : doorSays.$2;
+      return ('', true);
+    };
+    askSaid = said.add;
+  });
+
+  tearDown(() async {
+    if (skip != null) return;
+    ownSyncForTest(null);
+    linkedDevicesForTest = false;
+    linkedRoleForTest = false;
+    linkCheckResetForTest();
+    phoneAddsForTest = false;
+    lockState.inVault = false;
+    askClock = () => DateTime.now().millisecondsSinceEpoch;
+    askDoor = (raw, out, a) => handleHaloUriAdded(raw, remote: out, app: a);
+    askSaid = showHaloToastAnywhere;
+    await s.close();
+    docs.deleteSync(recursive: true);
+  });
+
+  group('my phone', () {
+    test('runs a listed computer\'s ask through the door once, and its '
+        'word goes to that computer alone', () async {
+      final a = ask(1, text: 'kryfo://share?id=cat-old-oak&onion=o&xpub=ab');
+      expect(await take(a), isTrue);
+      expect(doors, [a.text]);
+      expect(told.said, [(a.id, kAskSent, 'cat-old-oak', _desk)]);
+      // the same ask again, from the same or another wrap: nothing more
+      expect(await take(a), isTrue);
+      expect(await take(a, from: _lap), isTrue);
+      expect(doors, hasLength(1));
+      expect(told.said, hasLength(1));
+      // the same id under another text is the ask already taken
+      expect(await take(ask(1, text: '@someone_else')), isTrue);
+      expect(doors, hasLength(1));
+    }, skip: skip);
+
+    test('someone it added reaches every device of mine as any contact of '
+        'the phone\'s does, before the computer hears the word', () async {
+      // the first pass keeps what is there and tells nothing
+      await ownPassForTest();
+      told.ops.clear();
+      askDoor = (raw, out, a) async {
+        await s.insert('contacts', {
+          'halo_id': 'cat-old-oak',
+          'onion': '',
+          'xpub': 'ab' * 32,
+          'first_seen': 1,
+          'last_seen': 1,
+          'accepted': 1,
+          'ident': 0,
+        });
+        out
+          ..outcome = kAskSent
+          ..who = 'cat-old-oak';
+        return ('', true);
+      };
+      final a = ask(5);
+      expect(await take(a), isTrue);
+      final kinds = [for (final (k, _, _) in told.ops) k];
+      expect(kinds, ['contact', 'asked']);
+      // the row goes to all of them, the word to the one that asked
+      expect(told.ops.first.$3, isNull);
+      expect((told.ops.first.$2['r'] as Map)['accepted'], 1);
+      expect(told.ops.last.$3, _desk);
+    }, skip: skip);
+
+    test('says what the door said, and names no one it did not '
+        'add', () async {
+      for (final (i, (x, who)) in [
+        (kAskOk, 'cat-old-oak'),
+        (kAskHave, 'cat-old-oak'),
+        (kAskBad, ''),
+        (kAskOwn, ''),
+        (kAskNobody, ''),
+        (kAskRegistry, ''),
+        (kAskOnPhone, ''),
+      ].indexed) {
+        doorSays = (x, who);
+        expect(await take(ask(10 + i)), isTrue);
+        expect(told.said.last, (
+          _id(10 + i),
+          x,
+          who.isEmpty ? null : who,
+          _desk,
+        ));
+        // no word names someone when the door named none
+        expect(told.ops.last.$2.containsKey('h'), who.isNotEmpty);
+      }
+    }, skip: skip);
+
+    test('a computer my list no longer names gets no add and no word, '
+        'whatever it asks and however often', () async {
+      told.listed.remove(_desk);
+      for (var i = 0; i < 3; i++) {
+        expect(await take(ask(20 + i)), isFalse);
+      }
+      // the desk's id on another key is no device of mine either
+      expect(await take(ask(23), from: (id: 5, key: 'k4', reg: 1)), isFalse);
+      expect(await take(ask(24), from: (id: 9, key: 'k9', reg: 1)), isFalse);
+      expect(doors, isEmpty);
+      expect(told.ops, isEmpty);
+      // nothing of it is kept: not as taken, not as waiting, not counted
+      expect(await s.query('own_answers_seen'), isEmpty);
+      expect(await meta(kOwnAsksHeldMeta), isEmpty);
+      expect(
+        await s.query('signal_meta', where: "k LIKE 'own_asks:%'"),
+        isEmpty,
+      );
+      // the laptop, still listed, goes on
+      expect(await take(ask(25), from: _lap), isTrue);
+      expect(doors, hasLength(1));
+      expect(told.said.single.$4, _lap);
+    }, skip: skip);
+
+    test('only a phone adds, only on the main identity, only an '
+        'add', () async {
+      expect(await take(ask(30), ident: 2), isFalse);
+      expect(await take(ask(31, kind: 'group')), isFalse);
+      expect(await take(ask(32, kind: 'accept')), isFalse);
+      linkedRoleForTest = true;
+      expect(await take(ask(33)), isFalse);
+      linkedRoleForTest = false;
+      linkedDevicesForTest = false;
+      expect(await take(ask(34)), isFalse);
+      linkedDevicesForTest = true;
+      ownSyncForTest(null);
+      expect(await take(ask(35)), isFalse);
+      ownSyncForTest(told);
+      expect(doors, isEmpty);
+      expect(told.ops, isEmpty);
+    }, skip: skip);
+
+    test('an ask older than three days, or made ahead of the clock, adds '
+        'no one and is answered as one for the phone', () async {
+      final old = ask(40, at: now - kOwnAskFor.inMilliseconds - 1);
+      final ahead = ask(41, at: now + kOwnAskAhead.inMilliseconds + 1);
+      expect(await take(old), isFalse);
+      expect(await take(ahead), isFalse);
+      expect(doors, isEmpty);
+      expect(told.said, [
+        (old.id, kAskOnPhone, null, _desk),
+        (ahead.id, kAskOnPhone, null, _desk),
+      ]);
+      // sent again it is not run either, and not answered twice
+      expect(await take(old), isTrue);
+      expect(doors, isEmpty);
+      expect(told.said, hasLength(2));
+      // one at the edge of both still goes
+      expect(await take(ask(42, at: now - kOwnAskFor.inMilliseconds)), isTrue);
+      expect(
+        await take(ask(43, at: now + kOwnAskAhead.inMilliseconds)),
+        isTrue,
+      );
+      expect(doors, hasLength(2));
+    }, skip: skip);
+
+    test('adds ten an hour for one computer: the eleventh adds no one, '
+        'another computer has its own hour, and the hour passes', () async {
+      for (var i = 0; i < kOwnAsksAnHour; i++) {
+        expect(await take(ask(50 + i)), isTrue);
+      }
+      expect(doors, hasLength(kOwnAsksAnHour));
+      final over = ask(70);
+      expect(await take(over), isFalse);
+      expect(doors, hasLength(kOwnAsksAnHour));
+      expect(told.said.last, (over.id, kAskOnPhone, null, _desk));
+      // the laptop is not held by the desk's count
+      expect(await take(ask(71), from: _lap), isTrue);
+      expect(doors, hasLength(kOwnAsksAnHour + 1));
+      // the one turned away does not go later by being sent again
+      now += 3600001;
+      expect(await take(over), isTrue);
+      expect(doors, hasLength(kOwnAsksAnHour + 1));
+      // a new one does, the hour over
+      expect(await take(ask(72)), isTrue);
+      expect(doors, hasLength(kOwnAsksAnHour + 2));
+    }, skip: skip);
+
+    test('a count that does not read starts again and still '
+        'holds', () async {
+      await s.insert('signal_meta', {
+        'k': 'own_asks:${_desk.id}:${_desk.key}',
+        'v': 'not json',
+      });
+      for (var i = 0; i < kOwnAsksAnHour; i++) {
+        expect(await take(ask(80 + i)), isTrue);
+      }
+      expect(await take(ask(99)), isFalse);
+      expect(doors, hasLength(kOwnAsksAnHour));
+    }, skip: skip);
+
+    test('while the decoy is open an ask waits and says nothing; it runs '
+        'once the everyday side is open again', () async {
+      app.quietMarkedForTest = true;
+      final a = ask(100);
+      expect(await take(a), isTrue);
+      expect(doors, isEmpty);
+      expect(told.ops, isEmpty);
+      expect((await meta(kOwnAsksHeldMeta)).keys, [a.id]);
+      // sent again meanwhile it does not wait twice
+      expect(await take(a), isTrue);
+      expect(await meta(kOwnAsksHeldMeta), hasLength(1));
+      // a pass while the decoy is still open moves nothing
+      await ownAsksHeldGoForTest();
+      expect(doors, isEmpty);
+      app.quietMarkedForTest = false;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      expect(doors, [a.text]);
+      expect(told.said, [(a.id, kAskSent, 'cat-old-oak', _desk)]);
+      expect(await meta(kOwnAsksHeldMeta), isEmpty);
+      // and not again at the next pass
+      await ownAsksHeldGoForTest();
+      expect(doors, hasLength(1));
+    }, skip: skip);
+
+    test('while a vault is open an ask waits the same way', () async {
+      lockState.inVault = true;
+      final a = ask(110);
+      expect(await take(a), isTrue);
+      expect(doors, isEmpty);
+      expect(told.ops, isEmpty);
+      await ownAsksHeldGoForTest();
+      expect(doors, isEmpty);
+      lockState.inVault = false;
+      await ownAsksHeldGoForTest();
+      expect(doors, [a.text]);
+    }, skip: skip);
+
+    test('a held ask of a computer removed meanwhile is dropped unsaid, '
+        'one too old by then adds no one, and at most sixteen '
+        'wait', () async {
+      app.quietMarkedForTest = true;
+      final gone = ask(120);
+      final stale = ask(121, at: now - kOwnAskFor.inMilliseconds + 1000);
+      final fine = ask(122);
+      expect(await take(gone, from: _lap), isTrue);
+      expect(await take(stale), isTrue);
+      expect(await take(fine), isTrue);
+      for (var i = 0; i < kOwnAsksHeldMost - 3; i++) {
+        expect(await take(ask(130 + i)), isTrue);
+      }
+      expect(await meta(kOwnAsksHeldMeta), hasLength(kOwnAsksHeldMost));
+      // the seventeenth is not kept: it ends there, unsaid
+      final late = ask(160);
+      expect(await take(late), isFalse);
+      expect(await meta(kOwnAsksHeldMeta), hasLength(kOwnAsksHeldMost));
+      // the laptop is removed while the decoy is open
+      told.listed.remove(_lap);
+      now += 2000;
+      app.quietMarkedForTest = false;
+      await ownAsksHeldGoForTest();
+      expect(doors, isNot(contains(gone.text)));
+      expect(doors, isNot(contains(stale.text)));
+      expect(doors, contains(fine.text));
+      expect(told.said.where((w) => w.$4 == _lap), isEmpty);
+      expect(told.said.where((w) => w.$1 == gone.id), isEmpty);
+      expect(told.said.where((w) => w.$1 == stale.id).single.$2, kAskOnPhone);
+      expect(await meta(kOwnAsksHeldMeta), isEmpty);
+      // the hour's cap holds for what waited too
+      expect(doors.length, lessThanOrEqualTo(kOwnAsksAnHour));
+    }, skip: skip);
+
+    test('held rows that do not read are dropped', () async {
+      await s.insert('signal_meta', {
+        'k': kOwnAsksHeldMeta,
+        'v': jsonEncode({
+          _id(200): 'not a map',
+          _id(201): {'l': 7, 't': now, 'dev': 4, 'dkey': 'k4'},
+          _id(202): {'l': '@wren', 't': 'soon', 'dev': 4, 'dkey': 'k4'},
+          _id(203): {'l': '@wren', 't': now, 'dev': '4', 'dkey': 'k4'},
+          _id(204): {'l': '@wren', 't': now, 'dev': 4},
+        }),
+      });
+      await ownAsksHeldGoForTest();
+      expect(doors, isEmpty);
+      expect(told.ops, isEmpty);
+      expect(await meta(kOwnAsksHeldMeta), isEmpty);
+      await s.insert('signal_meta', {'k': kOwnAsksHeldMeta, 'v': '{{'});
+      await ownAsksHeldGoForTest();
+      expect(doors, isEmpty);
+    }, skip: skip);
+
+    test('a door that fails answers as one for the phone', () async {
+      doorThrows = true;
+      final a = ask(210);
+      expect(await take(a), isTrue);
+      expect(told.said, [(a.id, kAskOnPhone, null, _desk)]);
+    }, skip: skip);
+
+    test('its profile says it adds for its computers', () async {
+      await ownTellMeForTest();
+      final me = told.ops.singleWhere((o) => o.$1 == 'profile').$2;
+      expect(me, containsPair('aq', true));
+    }, skip: skip);
+
+    test('takes no word on an ask: that is a computer\'s to hear', () async {
+      expect(
+        await ownApplyForTest.op(0, null, 'asked', {
+          'a': _id(1),
+          'x': kAskOk,
+          'h': 'cat-old-oak',
+        }),
+        isFalse,
+      );
+      expect(said, isEmpty);
+    }, skip: skip);
+  });
+
+  group('a linked computer', () {
+    setUp(() {
+      if (skip != null) return;
+      linkedRoleForTest = true;
+      phoneAddsForTest = true;
+    });
+
+    Future<bool> word(Map<String, dynamic> a) =>
+        ownApplyForTest.op(0, null, 'asked', a);
+
+    final card = buildHaloUri('cat-old-oak', 'o.onion', 'ab' * 32);
+
+    test('hands the link to its phone and keeps the ask; the same one '
+        'again is not asked twice', () async {
+      expect(await app.askPhoneToAdd('  $card\n'), l10n.linkedAskSent);
+      final a = told.asks.single;
+      expect((a.kind, a.text, a.at), (kAskAdd, card, now));
+      expect(RegExp(r'^[0-9a-f]{32}$').hasMatch(a.id), isTrue);
+      expect(await meta(kOwnAsksMeta), {
+        a.id: {'l': card, 't': now},
+      });
+      expect(await app.askPhoneToAdd(card), l10n.linkedAskSent);
+      expect(told.asks, hasLength(1));
+      // a name goes as a name
+      expect(await app.askPhoneToAdd('@Wren_01'), l10n.linkedAskSent);
+      expect(told.asks.last.text, '@wren_01');
+      // nothing was added here
+      expect(await s.query('contacts'), isEmpty);
+    }, skip: skip);
+
+    test('the door on a computer asks the phone and adds nothing '
+        'here', () async {
+      expect(await handleHaloUriAdded(card, app: app), (
+        l10n.linkedAskSent,
+        false,
+      ));
+      expect(told.asks.single.text, card);
+      expect(await s.query('contacts'), isEmpty);
+      // a computer never runs an ask of another device's
+      final out = RemoteAdd();
+      expect(await handleHaloUriAdded(card, remote: out, app: app), (
+        l10n.linkedDoOnPhone,
+        false,
+      ));
+      expect(out.outcome, kAskOnPhone);
+      expect(told.asks, hasLength(1));
+    }, skip: skip);
+
+    test('asks nothing before its phone said it adds, and shows no add '
+        'button', () async {
+      phoneAddsForTest = false;
+      expect(addsHere, isFalse);
+      expect(await app.askPhoneToAdd(card), l10n.linkedAddOnPhone);
+      expect(told.asks, isEmpty);
+      expect(await meta(kOwnAsksMeta), isEmpty);
+      // the phone's profile turns it on, and off again
+      expect(
+        await ownApplyForTest.op(0, null, 'profile', {'h': 'me', 'aq': true}),
+        isTrue,
+      );
+      expect(phoneAdds.value, isTrue);
+      expect(addsHere, isTrue);
+      expect(await devMeta(s, kOwnPhoneAsksMeta), '1');
+      expect(await app.askPhoneToAdd(card), l10n.linkedAskSent);
+      for (final off in [
+        {'h': 'me'},
+        {'h': 'me', 'aq': 1},
+        {'h': 'me', 'aq': 'true'},
+        {'h': 'me', 'aq': false},
+      ]) {
+        phoneAddsForTest = true;
+        await ownApplyForTest.op(0, null, 'profile', off);
+        expect(phoneAdds.value, isFalse, reason: '$off');
+        expect(await devMeta(s, kOwnPhoneAsksMeta), '0');
+      }
+    }, skip: skip);
+
+    test('asks nothing while its start check holds it, and keeps nothing '
+        'for later', () async {
+      for (final stage in LinkCheckStage.values) {
+        linkCheck.value = stage;
+        expect(await app.askPhoneToAdd(card), l10n.linkCheckWaitLine);
+      }
+      expect(told.asks, isEmpty);
+      expect(await meta(kOwnAsksMeta), isEmpty);
+      linkCheck.value = null;
+      expect(await app.askPhoneToAdd(card), l10n.linkedAskSent);
+    }, skip: skip);
+
+    test('an ask the engine does not let out is not kept as '
+        'waiting', () async {
+      told.mayAsk = false;
+      expect(await app.askPhoneToAdd(card), l10n.linkedAddOnPhone);
+      expect(await meta(kOwnAsksMeta), isEmpty);
+    }, skip: skip);
+
+    test('a room, its own invite, text that is no link and a link too '
+        'long never leave it', () async {
+      final room = RoomLink(
+        roomId: 'room-one',
+        name: 'Night shift',
+        expiresAt: DateTime.now()
+            .add(const Duration(hours: 2))
+            .millisecondsSinceEpoch,
+        creatorPub: 'a' * 64,
+        fcPk: 'b' * 64,
+      ).encode();
+      expect(await app.askPhoneToAdd(room), l10n.linkedLinkOnPhone);
+      expect(await app.askPhoneToAdd('hello there'), l10n.appInvalidUri);
+      expect(await app.askPhoneToAdd(''), l10n.appInvalidUri);
+      expect(await app.askPhoneToAdd('@x'), l10n.appInvalidUri);
+      expect(
+        await app.askPhoneToAdd('kryfo://share?id=only-an-id'),
+        l10n.appInvalidUri,
+      );
+      expect(
+        await app.askPhoneToAdd(
+          buildHaloUri('cat-old-oak', 'o' * kOwnAskTextMost, 'ab' * 32),
+        ),
+        l10n.appInvalidUri,
+      );
+      // the phone's own id, as its profile told it
+      await ownApplyForTest.op(0, null, 'profile', {
+        'h': 'my-phone-words',
+        'aq': true,
+      });
+      expect(
+        await app.askPhoneToAdd(
+          buildHaloUri('my-phone-words', 'o.onion', 'ab' * 32),
+        ),
+        l10n.appYourOwnInvite,
+      );
+      expect(told.asks, isEmpty);
+      expect(await meta(kOwnAsksMeta), isEmpty);
+    }, skip: skip);
+
+    test('keeps at most sixteen asks waiting, and lets go of one its phone '
+        'never answered in three days', () async {
+      for (var i = 0; i < kOwnAsksWaitMost; i++) {
+        expect(await app.askPhoneToAdd('@wren_$i'), l10n.linkedAskSent);
+      }
+      expect(await app.askPhoneToAdd('@one_more'), l10n.linkedDoOnPhone);
+      expect(told.asks, hasLength(kOwnAsksWaitMost));
+      now += kOwnAskFor.inMilliseconds + 1;
+      expect(await app.askPhoneToAdd('@one_more'), l10n.linkedAskSent);
+      expect((await meta(kOwnAsksMeta)).values.single['l'], '@one_more');
+    }, skip: skip);
+
+    test('says the phone\'s word once, for an ask that waits here; a word '
+        'on any other ask is not said', () async {
+      await app.askPhoneToAdd(card);
+      final a = told.asks.single;
+      // an ask that is not this computer's, and a word that does not read
+      expect(await word({'a': _id(999), 'x': kAskOk, 'h': 'x'}), isFalse);
+      expect(await word({'a': a.id, 'x': 'verified'}), isFalse);
+      expect(await word({'a': a.id}), isFalse);
+      expect(await word({'x': kAskOk}), isFalse);
+      expect(said, isEmpty);
+      expect(await meta(kOwnAsksMeta), hasLength(1));
+      expect(await word({'a': a.id, 'x': kAskOk, 'h': 'cat-old-oak'}), isTrue);
+      expect(said, [l10n.linkedAskAdded('cat-old-oak')]);
+      expect(await meta(kOwnAsksMeta), isEmpty);
+      // the same word again
+      expect(await word({'a': a.id, 'x': kAskOk, 'h': 'cat-old-oak'}), isFalse);
+      expect(said, hasLength(1));
+      // the word adds no one here: their row comes as a contact op
+      expect(await s.query('contacts'), isEmpty);
+    }, skip: skip);
+
+    test('each word reads as its own line', () async {
+      final lines = <String, String>{
+        kAskOk: l10n.linkedAskAdded('cat-old-oak'),
+        kAskHave: l10n.appAlreadySaved('cat-old-oak'),
+        kAskSent: l10n.helloSent,
+        kAskBad: l10n.appInvalidUri,
+        kAskOwn: l10n.appYourOwnInvite,
+        kAskNobody: l10n.handleNobodyHasClaimed('@wren'),
+        kAskRegistry: l10n.handleRegistryFailed,
+        kAskOnPhone: l10n.linkedDoOnPhone,
+      };
+      expect(lines.keys.toSet(), kOwnAskOutcomes);
+      for (final e in lines.entries) {
+        said.clear();
+        await app.askPhoneToAdd('@wren');
+        expect(
+          await word({'a': told.asks.last.id, 'x': e.key, 'h': 'cat-old-oak'}),
+          isTrue,
+        );
+        expect(said, [e.value], reason: e.key);
+      }
+      // added or saved without saying who: nothing to name
+      for (final x in [kAskOk, kAskHave]) {
+        said.clear();
+        await app.askPhoneToAdd('@wren');
+        expect(await word({'a': told.asks.last.id, 'x': x}), isTrue);
+        expect(said, [l10n.linkedDoOnPhone]);
+      }
+    }, skip: skip);
+
+    test('runs no ask itself and answers none', () async {
+      expect(await take(ask(300)), isFalse);
+      expect(doors, isEmpty);
+      expect(told.ops, isEmpty);
+      await ownAsksHeldGoForTest();
+      expect(doors, isEmpty);
+    }, skip: skip);
+  });
+
+  test('a phone asks no one: the add stays its own', () async {
+    if (skip != null) return;
+    expect(addsHere, isTrue);
+    expect(await app.askPhoneToAdd('@wren'), l10n.linkedDoOnPhone);
+    expect(told.asks, isEmpty);
+  }, skip: skip);
+}

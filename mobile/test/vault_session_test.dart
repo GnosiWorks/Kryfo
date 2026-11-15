@@ -671,6 +671,13 @@ class _Db implements HaloDb {
   }
 
   @override
+  Future<({int at, int to})> fillFileIndex({int batch = 2000}) async =>
+      _hit('fillFileIndex', null, (at: 0, to: 0));
+  @override
+  Future<int?> sizeFileIndex({int after = 0, int limit = 100}) async =>
+      _hit('sizeFileIndex', null, null);
+
+  @override
   Future<List<Map<String, Object?>>> unsentOutbox({
     Set<String> skip = const {},
   }) async => _hit('unsentOutbox', null, [

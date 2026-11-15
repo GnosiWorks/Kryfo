@@ -1,0 +1,647 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//go:build loadtest
+
+package main
+
+// the tor load test: private, every socket through a tor stand-in that
+// jams the way a guard path does, our two stores behind their onions and
+// the first one's clearnet name, the real relay-live behind each. one
+// phone with LT_N contacts, the same addresses and backlog as
+// TestLoadRelay (its seeded store is used again).
+//
+//	scripts/loadtest-tor.sh [-e ref] [-n 500,2000]
+//
+// phases:
+//  1. cold start: every address in. then a settle, and the streams through
+//     tor counted by where they go.
+//  2. guard jam: every stream cut, and for LT_JAM_S (60) seconds tor builds
+//     at most 32 circuits at a time, each taking LT_JAM_MS (8000) ms; what
+//     waits past that waits in tor, as a client's pending circuits do.
+//     then tor is well again and one wrap goes to every address: all in
+//     within the bound (120 s at 500, 300 s at 2,000) of the jam's end.
+//
+// measured per phase: stream connects asked of tor (all, peak in one
+// second, peak in ten), streams open at most, process cpu, open fds and
+// goroutines at most. a redial wave is the peak connects; a jam the app
+// feeds is connects that never finish.
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io"
+	"log"
+	"math/rand"
+	"net"
+	"net/http"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strconv"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"syscall"
+	"testing"
+	"time"
+
+	"fiatjaf.com/nostr"
+	nostr2 "github.com/nbd-wtf/go-nostr"
+)
+
+// a tor stand-in with a guard that can jam, onions routed to local ports
+type ltJamTor struct {
+	ln    net.Listener
+	route map[string]string
+	errs  atomic.Int64
+
+	mu      sync.Mutex
+	clients map[net.Conn]string
+	// connects asked per second, since the counter was reset
+	perSec  map[int64]int
+	askedBy map[string]int
+	asked   int
+	done    int
+	failed  int
+	open    int
+	peak    int
+
+	jam      atomic.Bool
+	jamDelay time.Duration
+	// circuits being built while jammed
+	pending chan struct{}
+}
+
+func (s *ltJamTor) serve(c net.Conn) {
+	defer c.Close()
+	br := bufio.NewReader(c)
+	read := func(n int) []byte {
+		b := make([]byte, n)
+		if _, err := io.ReadFull(br, b); err != nil {
+			return nil
+		}
+		return b
+	}
+	h := read(2)
+	if h == nil || h[0] != 5 {
+		return
+	}
+	methods := read(int(h[1]))
+	if bytes.IndexByte(methods, 2) >= 0 {
+		c.Write([]byte{5, 2})
+		v := read(2)
+		if v == nil || read(int(v[1])) == nil {
+			return
+		}
+		pl := read(1)
+		if pl == nil || read(int(pl[0])) == nil {
+			return
+		}
+		c.Write([]byte{1, 0})
+	} else {
+		c.Write([]byte{5, 0})
+	}
+	req := read(4)
+	if req == nil {
+		return
+	}
+	var host string
+	switch req[3] {
+	case 1:
+		host = net.IP(read(4)).String()
+	case 3:
+		l := read(1)
+		if l == nil {
+			return
+		}
+		host = string(read(int(l[0])))
+	case 4:
+		host = net.IP(read(16)).String()
+	}
+	p := read(2)
+	if p == nil {
+		return
+	}
+	target := net.JoinHostPort(host, strconv.Itoa(int(p[0])<<8|int(p[1])))
+	kind := "clearnet"
+	if to, ok := s.route[host]; ok {
+		target, kind = to, host[:6]
+	}
+	s.mu.Lock()
+	s.asked++
+	s.perSec[time.Now().Unix()]++
+	if s.askedBy == nil {
+		s.askedBy = map[string]int{}
+	}
+	s.askedBy[kind]++
+	s.mu.Unlock()
+	if s.jam.Load() {
+		// a circuit through a jammed guard: one of tor's pending slots, for
+		// as long as the guard takes
+		s.pending <- struct{}{}
+		time.Sleep(s.jamDelay/2 + time.Duration(rand.Int63n(int64(s.jamDelay))))
+		<-s.pending
+	}
+	up, err := net.DialTimeout("tcp", target, 5*time.Second)
+	if err != nil {
+		s.mu.Lock()
+		s.failed++
+		s.mu.Unlock()
+		c.Write([]byte{5, 5, 0, 1, 0, 0, 0, 0, 0, 0})
+		return
+	}
+	defer up.Close()
+	if _, err := c.Write([]byte{5, 0, 0, 1, 0, 0, 0, 0, 0, 0}); err != nil {
+		return
+	}
+	s.mu.Lock()
+	s.done++
+	s.open++
+	s.peak = max(s.peak, s.open)
+	s.clients[c] = kind
+	s.mu.Unlock()
+	defer func() {
+		s.mu.Lock()
+		s.open--
+		delete(s.clients, c)
+		s.mu.Unlock()
+	}()
+	fin := make(chan struct{}, 2)
+	go func() { io.Copy(up, br); fin <- struct{}{} }()
+	go func() { io.Copy(c, up); fin <- struct{}{} }()
+	<-fin
+}
+
+// every stream drops, as when the guard connection goes
+func (s *ltJamTor) cut() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for c := range s.clients {
+		c.Close()
+	}
+}
+
+// streams open now, by where they go
+func (s *ltJamTor) byKind() map[string]int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := map[string]int{}
+	for _, k := range s.clients {
+		out[k]++
+	}
+	return out
+}
+
+// the stand-in in a process of its own: two of the three descriptors a
+// stream holds are its, and this one may hold 4,096 at most
+type ltJamChild struct {
+	cmd  *exec.Cmd
+	sock int
+	ctl  string
+	ms   time.Duration
+}
+
+func startLtJamChild(t *testing.T, route map[string]string) *ltJamChild {
+	ctlPort, sockPort := freePort(t), freePort(t)
+	var rs []string
+	for k, v := range route {
+		rs = append(rs, k+"="+v)
+	}
+	cmd := exec.Command(os.Args[0], "-test.run=^TestLtJamChild$")
+	cmd.Env = append(os.Environ(), "LT_JAM_CHILD=1", "LT_JAM_CTL="+strconv.Itoa(ctlPort),
+		"LT_JAM_SOCKS="+strconv.Itoa(sockPort), "LT_JAM_ROUTE="+strings.Join(rs, ","))
+	cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
+	if err := cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { cmd.Process.Kill(); cmd.Wait() })
+	c := &ltJamChild{cmd: cmd, sock: sockPort, ctl: "http://127.0.0.1:" + strconv.Itoa(ctlPort), ms: time.Duration(ltEnv("LT_JAM_MS", 8000)) * time.Millisecond}
+	for i := 0; ; i++ {
+		if _, err := http.Get(c.ctl + "/kind"); err == nil {
+			break
+		}
+		if i > 100 {
+			t.Fatal("the tor stand-in did not start")
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+	return c
+}
+
+func (c *ltJamChild) port() int { return c.sock }
+
+// the stand-in can run out of descriptors under an app that keeps too many
+// sockets: a call to it gives up instead of holding the test
+var ltCtl = &http.Client{Timeout: 10 * time.Second}
+
+func (c *ltJamChild) get(path string, out any) {
+	r, err := ltCtl.Get(c.ctl + path)
+	if err != nil {
+		return
+	}
+	defer r.Body.Close()
+	if out != nil {
+		json.NewDecoder(r.Body).Decode(out)
+	}
+}
+
+func (c *ltJamChild) setJam(on bool) {
+	if on {
+		c.get("/jam?on=1", nil)
+	} else {
+		c.get("/jam?on=0", nil)
+	}
+}
+func (c *ltJamChild) cut() { c.get("/cut", nil) }
+func (c *ltJamChild) byKind() map[string]int {
+	m := map[string]int{}
+	c.get("/kind", &m)
+	return m
+}
+func (c *ltJamChild) take() ltTorTally {
+	var v ltTorTally
+	c.get("/take", &v)
+	return v
+}
+
+// the stand-in's own process, started by startLtJamChild
+func TestLtJamChild(t *testing.T) {
+	if os.Getenv("LT_JAM_CHILD") == "" {
+		t.Skip("the tor stand-in's process only")
+	}
+	route := map[string]string{}
+	for _, kv := range strings.Split(os.Getenv("LT_JAM_ROUTE"), ",") {
+		if k, v, ok := strings.Cut(kv, "="); ok {
+			route[k] = v
+		}
+	}
+	ln, err := net.Listen("tcp", "127.0.0.1:"+os.Getenv("LT_JAM_SOCKS"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &ltJamTor{ln: ln, route: route, clients: map[net.Conn]string{}, perSec: map[int64]int{},
+		jamDelay: time.Duration(ltEnv("LT_JAM_MS", 8000)) * time.Millisecond, pending: make(chan struct{}, 32)}
+	go ltAccept(ln, &s.errs, s.serve)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/jam", func(w http.ResponseWriter, r *http.Request) { s.jam.Store(r.URL.Query().Get("on") == "1") })
+	mux.HandleFunc("/cut", func(w http.ResponseWriter, r *http.Request) { s.cut() })
+	mux.HandleFunc("/kind", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.byKind()) })
+	mux.HandleFunc("/take", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.take()) })
+	http.ListenAndServe("127.0.0.1:"+os.Getenv("LT_JAM_CTL"), mux)
+}
+
+type ltTorTally struct {
+	Asked, Done, Failed, Peak, Peak1, Peak10 int
+	Kinds                                    map[string]int
+}
+
+func (s *ltJamTor) take() ltTorTally {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	v := ltTorTally{Asked: s.asked, Done: s.done, Failed: s.failed, Peak: s.peak, Kinds: s.askedBy}
+	s.askedBy = map[string]int{}
+	for sec, n := range s.perSec {
+		v.Peak1 = max(v.Peak1, n)
+		w := 0
+		for i := int64(0); i < 10; i++ {
+			w += s.perSec[sec+i]
+		}
+		v.Peak10 = max(v.Peak10, w)
+	}
+	s.asked, s.done, s.failed, s.peak = 0, 0, 0, s.open
+	s.perSec = map[int64]int{}
+	return v
+}
+
+// this process's cpu time
+func ltCPU() time.Duration {
+	var ru syscall.Rusage
+	syscall.Getrusage(syscall.RUSAGE_SELF, &ru)
+	return time.Duration(ru.Utime.Nano() + ru.Stime.Nano())
+}
+
+func ltFDs() int {
+	es, _ := os.ReadDir("/proc/self/fd")
+	return len(es)
+}
+
+// the most fds and goroutines seen while it runs
+type ltPeaks struct {
+	fds, gor atomic.Int64
+}
+
+func (p *ltPeaks) watch(ctx context.Context) {
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(time.Second):
+		}
+		if n := int64(ltFDs()); n > p.fds.Load() {
+			p.fds.Store(n)
+		}
+		if n := int64(runtime.NumGoroutine()); n > p.gor.Load() {
+			p.gor.Store(n)
+		}
+	}
+}
+
+func (p *ltPeaks) take() (fds, gor int64) { return p.fds.Swap(0), p.gor.Swap(0) }
+
+func TestLoadTor(t *testing.T) {
+	bin := os.Getenv("LT_RELAY_BIN")
+	if bin == "" {
+		t.Skip("LT_RELAY_BIN not set")
+	}
+	n := ltEnv("LT_N", 500)
+	jamFor := time.Duration(ltEnv("LT_JAM_S", 60)) * time.Second
+	within := 120 * time.Second
+	if n > 500 {
+		within = 300 * time.Second
+	}
+	logPath := filepath.Join(t.TempDir(), "engine.log")
+	if p := os.Getenv("LT_OUT"); p != "" {
+		logPath = strings.TrimSuffix(p, ".txt") + ".engine.log"
+	}
+	logFile, err := os.Create(logPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	logBuf := bufio.NewWriterSize(logFile, 1<<20)
+	elog := &ltLog{w: logBuf, hits: map[string]int{}}
+	log.SetOutput(elog)
+	defer func() {
+		log.SetOutput(os.Stderr)
+		elog.mu.Lock()
+		logBuf.Flush()
+		elog.mu.Unlock()
+		logFile.Close()
+	}()
+
+	r1 := newLtRelay(t, "relay1", bin, 0)
+	r2 := newLtRelay(t, "relay2", bin, 0)
+	// straight to the relays, past their fronts: three descriptors a
+	// socket in this process, under the 4,096 it may hold at 2,000 contacts
+	tr := startLtJamChild(t, map[string]string{
+		ownOnionHost:    strings.TrimPrefix(r1.direct(), "ws://"),
+		secondOnionHost: strings.TrimPrefix(r2.direct(), "ws://"),
+	})
+	ltUse(t, tr.port(), r1.direct(), r2.direct())
+	transportMode.Store(modePrivate)
+	// private's list: our stores' onions, the first one's clearnet name
+	setRelays([]string{"ws://" + ownOnionHost, "ws://" + secondOnionHost, r1.direct()})
+	ltProd(t)
+	freshInbox(t)
+	freshBatches(t)
+
+	var report []string
+	note := func(f string, a ...any) {
+		s := fmt.Sprintf(f, a...)
+		report = append(report, s)
+		t.Log(s)
+	}
+	fail := func(f string, a ...any) {
+		note("FAIL "+f, a...)
+		t.Fail()
+	}
+	note("n=%d private relay=%s jam=%s jam circuits %s within=%s", n, bin, jamFor, tr.ms, within)
+
+	// the same addresses and backlog as TestLoadRelay
+	me := testMain()
+	var addrs []ltAddr
+	type start struct {
+		key string
+		run func(ctx context.Context)
+	}
+	var starts []start
+	hiddenOf := map[string]bool{}
+	var contactPeers []xid
+	for i := 0; i < n; i++ {
+		p := ltXid("contact " + strconv.Itoa(i))
+		hidden := i%20 == 7
+		ph := hex.EncodeToString(p.pub[:])
+		contactPeers = append(contactPeers, p)
+		hiddenOf[ph] = hidden
+		kind := "contact"
+		if hidden {
+			kind = "hidden"
+		}
+		addrs = append(addrs, ltAddr{kind: kind, tor: true, make: func(t *testing.T, body string, at time.Time) nostr.Event {
+			return wrapToAt(t, p, me.pub, body, at)
+		}})
+	}
+	rk := ltXid("room")
+	lane := roomLane(hex.EncodeToString(rk.pub[:]))
+	for i := 0; i < 49; i++ {
+		rp := ltXid("member " + strconv.Itoa(i))
+		_, rcv, err := nip17RcvAddressAs(rk, rp.pub)
+		if err != nil {
+			t.Fatal(err)
+		}
+		key := roomSubKey(rk, hex.EncodeToString(rp.pub[:]))
+		addrs = append(addrs, ltAddr{kind: "room", tor: true, make: func(t *testing.T, body string, at time.Time) nostr.Event {
+			return wrapToAt(t, rp, rk.pub, body, at)
+		}})
+		starts = append(starts, start{key, func(ctx context.Context) {
+			nostrSubscribeRunnerFn(shareOn(ctx, "room"), lane, key, rcv, func(gw nostr2.Event) (string, error) {
+				return nip17UnwrapAs(rk, rp.pub, gw)
+			})
+		}})
+	}
+	fcSk, fcPk, err := nip17FirstContactKeysAs(me, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	addrs = append(addrs, ltAddr{kind: "fc", tor: true, make: func(t *testing.T, body string, at time.Time) nostr.Event {
+		return openerTo(t, newXid(t), fcPk, body)
+	}})
+	starts = append(starts, start{"firstcontact", func(ctx context.Context) {
+		nostrSubscribeRunnerFc(ctx, "firstcontact", fcSk, fcPk)
+	}})
+
+	now := time.Now()
+	var seqN atomic.Int64
+	mark := func() string { return "LT:" + strconv.FormatInt(seqN.Add(1), 10) }
+	var want []string
+	var jobs []func() nostr.Event
+	kindOf := map[string]string{}
+	rng := rand.New(rand.NewSource(1))
+	back := func() time.Time { return now.Add(-time.Duration(rng.Int63n(int64(36 * time.Hour)))) }
+	for i, a := range addrs {
+		k := 1
+		switch {
+		case a.kind == "room":
+			k = 20
+		case a.kind == "fc":
+			k = 1000
+		case i%20 == 3:
+			k = 2000
+		case i%5 == 1:
+			k = 100 + rng.Intn(201)
+		}
+		for j := 0; j < k; j++ {
+			// the stamp drawn here, in TestLoadRelay's order, so the
+			// markers are the seeded store's
+			m, at := mark(), back()
+			kindOf[m] = a.kind
+			want = append(want, m)
+			jobs = append(jobs, func() nostr.Event { return a.make(t, m, at) })
+		}
+	}
+	cache := filepath.Join(os.Getenv("LT_CACHE"), "lt-"+strconv.Itoa(n)+"-v1")
+	if os.Getenv("LT_CACHE") == "" {
+		cache = ""
+	}
+	if st, err := os.Stat(filepath.Join(cache, "data")); cache != "" && err == nil && time.Since(st.ModTime()) < 24*time.Hour {
+		note("seed: %d wraps from %s", len(jobs), cache)
+	} else {
+		t0 := time.Now()
+		evs := ltWraps(t, jobs)
+		r1.start()
+		ltSeed(t, evs, r1.direct())
+		r1.kill()
+		note("seed: %d wraps stored in %s", len(evs), time.Since(t0).Round(time.Second))
+		if cache != "" {
+			os.RemoveAll(cache)
+			os.MkdirAll(cache, 0o700)
+			if out, err := exec.Command("cp", "-a", filepath.Join(r1.dir, "data"), cache+"/").CombinedOutput(); err != nil {
+				t.Fatalf("cache: %v %s", err, out)
+			}
+		} else {
+			cache = r1.dir
+		}
+	}
+	jobs = nil
+	for _, r := range []*ltRelay{r1, r2} {
+		if filepath.Join(cache, "data") != filepath.Join(r.dir, "data") {
+			os.RemoveAll(filepath.Join(r.dir, "data"))
+			if out, err := exec.Command("cp", "-a", filepath.Join(cache, "data"), r.dir+"/").CombinedOutput(); err != nil {
+				t.Fatalf("copy: %v %s", err, out)
+			}
+		}
+		r.start()
+		r.selfCheck(t)
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	in := &ltInbox{seen: map[string]time.Time{}}
+	go in.poll(ctx)
+	peaks := &ltPeaks{}
+	go peaks.watch(ctx)
+
+	waitIn := func(phase string, from time.Time, marks []string) {
+		end := from.Add(within)
+		for {
+			left := in.missing(marks)
+			if left == 0 {
+				note("%s: all %d in after %s", phase, len(marks), time.Since(from).Round(100*time.Millisecond))
+				return
+			}
+			if time.Now().After(end) {
+				by := map[string]int{}
+				in.mu.Lock()
+				for _, m := range marks {
+					if _, ok := in.seen[m]; !ok {
+						by[kindOf[m]]++
+					}
+				}
+				in.mu.Unlock()
+				fail("%s: %d of %d not in after %s %v", phase, left, len(marks), within, by)
+				for time.Now().Before(end.Add(within)) && in.missing(marks) > 0 {
+					time.Sleep(time.Second)
+				}
+				note("%s: %d still not in after twice the bound", phase, in.missing(marks))
+				return
+			}
+			time.Sleep(200 * time.Millisecond)
+		}
+	}
+	cpu0, wall0 := ltCPU(), time.Now()
+	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {15, 120}}
+	tally := func(phase string) {
+		v := tr.take()
+		fds, gor := peaks.take()
+		cpu, wall := ltCPU()-cpu0, time.Since(wall0)
+		cpu0, wall0 = ltCPU(), time.Now()
+		note("%s: tor connects %d (%d through, %d failed), peak %d in 1 s, %d in 10 s; streams open at most %d", phase, v.Asked, v.Done, v.Failed, v.Peak1, v.Peak10, v.Peak)
+		note("%s: tor connects by where: %v", phase, v.Kinds)
+		// a redial wave: while the guard is jammed every connect is a
+		// circuit on it, after it the backlog must not come at once.
+		// hotfix-0611 asked 148 in 10 s while jammed
+		if lim, ok := waveLimit[phase]; ok && (v.Peak1 > lim[0] || v.Peak10 > lim[1]) {
+			fail("%s: a redial wave, %d connects in 1 s and %d in 10 s (at most %d and %d)", phase, v.Peak1, v.Peak10, lim[0], lim[1])
+		}
+		note("%s: cpu %.0f s over %.0f s (%.0f%% of a core, the relays apart); fds at most %d, goroutines at most %d",
+			phase, cpu.Seconds(), wall.Seconds(), 100*cpu.Seconds()/wall.Seconds(), fds, gor)
+		for _, r := range []*ltRelay{r1, r2} {
+			// past the fronts these two are not seen; the engine log's are
+			rl, tm, cut := r.rateLimited.Swap(0), r.tooMany.Swap(0), r.cut.Swap(0)
+			s := fmt.Sprintf("%s: %s %d rate-limited, %d too many subs, peak rss %d MB",
+				phase, r.name, rl, tm, r.peakKB.Load()>>10)
+			if rl > 0 || tm > 0 || cut > 0 {
+				fail("%s", s)
+			} else {
+				note("%s", s)
+			}
+		}
+		elog.mu.Lock()
+		note("%s: engine log: %v", phase, elog.hits)
+		clear(elog.hits)
+		elog.mu.Unlock()
+	}
+	someOf := func(every int) (marks []string, evs []nostr.Event) {
+		var js []func() nostr.Event
+		for i, a := range addrs {
+			if i%every == 0 {
+				m := mark()
+				kindOf[m] = a.kind
+				js = append(js, func() nostr.Event { return a.make(t, m, time.Now()) })
+				marks = append(marks, m)
+			}
+		}
+		return marks, ltWraps(t, js)
+	}
+
+	// 1: cold start
+	t1 := time.Now()
+	for i, p := range contactPeers {
+		ph := hex.EncodeToString(p.pub[:])
+		if r := nostrSubscribeAs(mainIdent, ph, false, hiddenOf[ph]); r != "ok" {
+			t.Fatalf("contact %d: %s", i, r)
+		}
+	}
+	for _, s := range starts {
+		startSub(s.key, s.run)
+	}
+	waitIn("1 cold start", t1, want)
+	time.Sleep(60 * time.Second)
+	note("1 cold start: streams through tor after a minute's settle, by where: %v", tr.byKind())
+	tally("1 cold start")
+
+	// 2: the guard jams
+	tr.setJam(true)
+	tr.cut()
+	t2 := time.Now()
+	time.Sleep(jamFor)
+	note("2 jam: streams open at the jam's end, by where: %v", tr.byKind())
+	tr.setJam(false)
+	tally("2a while jammed")
+	t2b := time.Now()
+	marks, evs := someOf(1)
+	ltSeed(t, evs, r1.direct(), r2.direct())
+	waitIn("2 jam over, every address", t2b, marks)
+	note("2 jam: %s from the jam's start", time.Since(t2).Round(time.Second))
+	time.Sleep(30 * time.Second)
+	note("2 jam: streams through tor after the settle, by where: %v", tr.byKind())
+	tally("2b after the jam")
+	cancel()
+
+	if p := os.Getenv("LT_OUT"); p != "" {
+		os.WriteFile(p, []byte(strings.Join(report, "\n")+"\n"), 0o644)
+	}
+}

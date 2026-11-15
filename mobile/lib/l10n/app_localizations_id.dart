@@ -1684,9 +1684,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatOpenTheCamera => 'Buka kamera';
 
   @override
-  String get chatAttachAPhoto => 'Lampirkan foto';
-
-  @override
   String get chatMessage => 'Pesan';
 
   @override
@@ -2520,13 +2517,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get groupChatReplyingToYou => 'Membalas kamu';
 
   @override
-  String get groupChatTimedMessages => 'Pesan berwaktu';
-
-  @override
   String get groupChatOpenTheCamera => 'Buka kamera';
-
-  @override
-  String get groupChatAttachAPhoto => 'Lampirkan foto';
 
   @override
   String get groupChatMessage => 'Pesan';
@@ -2938,6 +2929,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeKeepWaiting => 'Tunggu lagi';
 
   @override
+  String get homeFirstRunBridgeHint => 'Masih menyambung? Sambungkan sekali lewat VPN, atau tempel jembatan.';
+
+  @override
   String get homeOffline => 'Offline';
 
   @override
@@ -3190,6 +3184,9 @@ class AppLocalizationsId extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Bandingkan ke-12 kelompok dengan $peerName, secara tatap muka atau lewat panggilan yang kamu percaya. Kalau semua kelompok sama, tidak ada orang di tengah dan pesan kalian hanya untuk kalian berdua.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Membandingkan lewat tulisan juga bisa: kirim lewat saluran selain Kryfo, misalnya email atau aplikasi pesan lain.';
 
   @override
   String get keyVerificationVerified => 'Terverifikasi';
@@ -3513,13 +3510,43 @@ class AppLocalizationsId extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Kalau tautan ini sampai ke tempat yang tidak kamu maksud, reset di pengaturan. Setelah itu, semua yang memilikinya butuh tautan baru.';
 
   @override
+  String get myKryfoWayQr => 'Tampilkan kode QR';
+
+  @override
+  String get myKryfoWayQrLine => 'Paling pas saat kalian bersama';
+
+  @override
+  String get myKryfoWayCode => 'Bacakan kode';
+
+  @override
+  String get myKryfoWayCodeLine => 'Delapan angka, sepuluh menit';
+
+  @override
+  String get myKryfoWayLink => 'Kirim tautan';
+
+  @override
+  String get myKryfoWayLinkLine => 'Lewat aplikasi pesan apa pun';
+
+  @override
+  String get myKryfoWayIntro => 'Minta diperkenalkan';
+
+  @override
+  String get myKryfoWayIntroLine => 'Teman yang kalian berdua kenal';
+
+  @override
+  String get myKryfoWayName => 'Ketik @nama dia';
+
+  @override
+  String get myKryfoWayNameLine => 'Bisa kalau dia sudah mengklaimnya';
+
+  @override
+  String get myKryfoMakeACode => 'Buat kode';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Punya teman yang sama di Kryfo? Dia bisa memperkenalkan kalian dari obrolannya, dan kalian tidak perlu lewat permintaan.';
 
   @override
   String get myKryfoHandleCopied => 'Nama pengguna disalin';
-
-  @override
-  String get myKryfoTheyReHereWith => 'Dia ada di sini bersamaku';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Arahkan ponsel kalian satu sama lain. Tidak ada yang lewat server.';
@@ -3532,12 +3559,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Dia membacakan kode';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Dia ada di tempat lain';
-
-  @override
-  String get myKryfoSendThemALink => 'Kirimi dia tautan. Tautannya langsung membuka layar tambah.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Tautanmu muncul setelah kamu terhubung';
@@ -3559,12 +3580,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'File kontak';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Aku tahu nama penggunanya';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Ketik @nama yang dia berikan. Bisa kalau dia sudah mengklaimnya.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Pencarian hanya mengirim nama itu dan tidak ada apa pun tentang kamu. Pesan pertamamu tetap sampai sebagai permintaan.';
@@ -4718,6 +4733,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Arahkan ke QR Kryfo · tidak ada yang keluar dari ponselmu';
+
+  @override
+  String get scanFromGallery => 'Pilih dari galeri';
+
+  @override
+  String get scanChoosePicture => 'Pilih gambar';
+
+  @override
+  String get scanQrFound => 'Kode QR ditemukan';
+
+  @override
+  String get scanPictureNoCode => 'Tidak ada kode QR di gambar ini. Coba gambar lain';
+
+  @override
+  String get scanPictureNotKryfo => 'Itu kode QR, tapi bukan dari Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Apa yang bisa kami lihat';
@@ -7042,6 +7072,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get languageLaterLine => 'Kamu bisa mengubahnya kapan saja di pengaturan.';
 
   @override
+  String get plusAdd => 'Tambahkan ke obrolan';
+
+  @override
+  String get plusPhotos => 'Foto dan video';
+
+  @override
+  String get plusFile => 'File';
+
+  @override
+  String get plusIntroduce => 'Perkenalkan seseorang';
+
+  @override
+  String get plusSendFile => 'Kirim file';
+
+  @override
   String get pollAttach => 'Polling';
 
   @override
@@ -8361,10 +8406,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'File ini dikirim apa adanya. Kryfo hanya membersihkan JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4, dan MOV.';
+  String get fileGoesAsItIs => 'File ini dikirim apa adanya. Kryfo membersihkan foto, video, file PDF, Office, dan OpenDocument, serta audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Foto dan video dibersihkan. File lain dikirim apa adanya.';
+  String get fileSomeGoAsTheyAre => 'Foto, video, dokumen, dan audio dibersihkan. File lain dikirim apa adanya.';
 
   @override
   String get voiceStoppedAtLimit => 'Pesan suara berhenti di 30 menit. Dengarkan dulu, lalu kirim.';
@@ -9957,6 +10002,12 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Foto grup';
+
+  @override
+  String get groupPhotoLine => 'Semua anggota grup melihatnya, terenkripsi ujung ke ujung.';
+
+  @override
   String get historyChatStaysShots => 'Obrolan ini tetap di ponselmu karena tangkapan layar diblokir di sini.';
 
   @override
@@ -10669,6 +10720,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'Lakukan ini di ponselmu.';
+
+  @override
+  String get linkedAskSent => 'Dikirim ke ponselmu. Mereka muncul di sini setelah ponselmu menambahkannya.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name sekarang ada di kontakmu.';
+  }
 
   @override
   String get tipsTitle => 'Dukung Kryfo';
@@ -11580,6 +11639,78 @@ class AppLocalizationsId extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorit $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Semua anggota grup melihatnya';
+
+  @override
+  String get groupPhotoYouChanged => 'Anda mengganti foto grup';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name mengganti foto grup';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Anda menghapus foto grup';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name menghapus foto grup';
+  }
+
+  @override
+  String get docTraceNames => 'nama penulis';
+
+  @override
+  String get docTraceDates => 'tanggal';
+
+  @override
+  String get docTraceApp => 'nama aplikasi dan perangkat';
+
+  @override
+  String get docTraceHistory => 'riwayat edit';
+
+  @override
+  String get docTracePaths => 'jalur folder';
+
+  @override
+  String get docTracePreview => 'gambar pratinjau';
+
+  @override
+  String get docTraceTags => 'detail lagu';
+
+  @override
+  String get docTracePhotoDetails => 'detail foto';
+
+  @override
+  String get docTraceOther => 'detail tersembunyi lainnya';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Dibersihkan sebelum dikirim: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Kirim apa adanya?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo tidak bisa membersihkan file ini. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanLocked => 'File ini dilindungi kata sandi, jadi Kryfo tidak bisa membersihkannya. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanSigned => 'File ini ditandatangani, dan membersihkannya akan merusak tanda tangannya. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo tidak bisa membersihkan foto ini. Foto ini dikirim apa adanya.';
+
+  @override
+  String get docSendAsItIs => 'Kirim apa adanya';
 
   @override
   String get reactHeart => 'Hati';

@@ -198,7 +198,7 @@ func (c *hubConn) dial(client *http.Client) {
 	}
 	pcancel()
 	noteRelayDial(c.url)
-	opts := relayOptionsFor(c.url)
+	opts := relayOptionsFor(c.lane, c.url)
 	if c.paced {
 		opts.ClosedHandler = func(reason string) {
 			if tooFast(reason) {
@@ -210,6 +210,7 @@ func (c *hubConn) dial(client *http.Client) {
 	rctx, rcancel := onRoute(c.ctx, c.routeC)
 	dctx, dcancel := relayDialCtx(rctx, c.url)
 	err = r.ConnectWithClient(dctx, client)
+	c.place.done()
 	dcancel()
 	rcancel()
 	if err == nil && c.ctx.Err() != nil {
@@ -905,15 +906,18 @@ func relayJoin(conn context.Context, k hubKey, addr string, client *http.Client,
 			rcancel()
 			return nil, false, at, err
 		}
-		r := nostr.NewRelay(conn, k.url, relayOptionsFor(k.url))
+		r := nostr.NewRelay(conn, k.url, relayOptionsFor(k.lane, k.url))
 		noteRelayDial(k.url)
 		dctx, dcancel := relayDialCtx(rctx, k.url)
 		err = r.ConnectWithClient(dctx, client)
+		t.done()
 		dcancel()
 		rcancel()
 		if err != nil {
 			return nil, false, at, err
 		}
+		soloUp.Add(1)
+		context.AfterFunc(r.Context(), func() { soloUp.Add(-1) })
 		return soloLink{conn, r}, true, at, nil
 	}
 	m, dialed, at, err := hubJoin(conn, k, addr, client, routeC, paced, rank)
@@ -950,6 +954,12 @@ func hiddenOf(ctx context.Context) bool {
 
 // the group of an identity's addresses on a lane
 func identGroup(ident int) string { return "i" + strconv.Itoa(ident) }
+
+// sockets of their own up now
+var soloUp atomic.Int64
+
+// relay sockets up now, shared ones counted once
+func liveSockets() int { return hubSockets() + int(soloUp.Load()) }
 
 // sockets open now, shared ones counted once, for the tests
 func hubSockets() int {

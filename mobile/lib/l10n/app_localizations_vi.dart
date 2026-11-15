@@ -1684,9 +1684,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatOpenTheCamera => 'Mở máy ảnh';
 
   @override
-  String get chatAttachAPhoto => 'Đính kèm ảnh';
-
-  @override
   String get chatMessage => 'Tin nhắn';
 
   @override
@@ -2520,13 +2517,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupChatReplyingToYou => 'Đang trả lời bạn';
 
   @override
-  String get groupChatTimedMessages => 'Tin nhắn tự hủy';
-
-  @override
   String get groupChatOpenTheCamera => 'Mở máy ảnh';
-
-  @override
-  String get groupChatAttachAPhoto => 'Đính kèm ảnh';
 
   @override
   String get groupChatMessage => 'Tin nhắn';
@@ -2938,6 +2929,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homeKeepWaiting => 'Tiếp tục chờ';
 
   @override
+  String get homeFirstRunBridgeHint => 'Vẫn đang kết nối? Hãy kết nối một lần qua VPN, hoặc dán cầu nối.';
+
+  @override
   String get homeOffline => 'Ngoại tuyến';
 
   @override
@@ -3190,6 +3184,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'So sánh cả 12 nhóm số với $peerName, trực tiếp hoặc qua một cuộc gọi bạn tin tưởng. Nếu nhóm nào cũng khớp, không ai đứng giữa và tin nhắn chỉ dành cho hai người.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'So sánh bằng văn bản cũng được: hãy gửi qua một kênh ngoài Kryfo, chẳng hạn email hoặc ứng dụng nhắn tin khác.';
 
   @override
   String get keyVerificationVerified => 'Đã xác minh';
@@ -3513,13 +3510,43 @@ class AppLocalizationsVi extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Nếu liên kết này lọt tới nơi bạn không định, hãy đặt lại nó trong cài đặt. Khi đó, mọi người đã có liên kết sẽ cần liên kết mới.';
 
   @override
+  String get myKryfoWayQr => 'Hiện mã QR';
+
+  @override
+  String get myKryfoWayQrLine => 'Tốt nhất khi hai người ở cạnh nhau';
+
+  @override
+  String get myKryfoWayCode => 'Đọc to một mã';
+
+  @override
+  String get myKryfoWayCodeLine => 'Tám chữ số, mười phút';
+
+  @override
+  String get myKryfoWayLink => 'Gửi một liên kết';
+
+  @override
+  String get myKryfoWayLinkLine => 'Qua bất kỳ ứng dụng nhắn tin nào';
+
+  @override
+  String get myKryfoWayIntro => 'Nhờ giới thiệu';
+
+  @override
+  String get myKryfoWayIntroLine => 'Một người bạn cả hai cùng quen';
+
+  @override
+  String get myKryfoWayName => 'Nhập @tên của họ';
+
+  @override
+  String get myKryfoWayNameLine => 'Dùng được nếu họ đã đăng ký một tên';
+
+  @override
+  String get myKryfoMakeACode => 'Tạo mã';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Đã có bạn chung trên Kryfo? Người đó có thể giới thiệu hai bạn từ cuộc trò chuyện của họ, và bạn không cần gửi yêu cầu.';
 
   @override
   String get myKryfoHandleCopied => 'Đã sao chép tên người dùng';
-
-  @override
-  String get myKryfoTheyReHereWith => 'Họ đang ở cạnh tôi';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Hướng hai điện thoại vào nhau. Không có gì đi qua máy chủ.';
@@ -3532,12 +3559,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Họ đọc mã cho bạn';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Họ đang ở nơi khác';
-
-  @override
-  String get myKryfoSendThemALink => 'Gửi cho họ một liên kết. Liên kết mở thẳng vào màn hình thêm liên hệ.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Liên kết của bạn sẽ hiện khi đã kết nối';
@@ -3559,12 +3580,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Tệp liên hệ';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Tôi biết tên người dùng của họ';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Nhập @tên họ đưa cho bạn. Dùng được nếu họ đã đăng ký một tên.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Việc tra cứu chỉ gửi đúng tên đó và không gì về bạn. Tin nhắn đầu tiên của bạn vẫn đến họ dưới dạng yêu cầu.';
@@ -4718,6 +4733,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Hướng vào mã QR Kryfo · không có gì rời khỏi điện thoại của bạn';
+
+  @override
+  String get scanFromGallery => 'Chọn từ thư viện';
+
+  @override
+  String get scanChoosePicture => 'Chọn ảnh';
+
+  @override
+  String get scanQrFound => 'Đã tìm thấy mã QR';
+
+  @override
+  String get scanPictureNoCode => 'Ảnh này không có mã QR. Hãy thử ảnh khác';
+
+  @override
+  String get scanPictureNotKryfo => 'Đó là mã QR, nhưng không phải của Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Chúng tôi thấy được gì';
@@ -7042,6 +7072,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get languageLaterLine => 'Bạn có thể đổi bất cứ lúc nào trong cài đặt.';
 
   @override
+  String get plusAdd => 'Thêm vào cuộc trò chuyện';
+
+  @override
+  String get plusPhotos => 'Ảnh và video';
+
+  @override
+  String get plusFile => 'Tệp';
+
+  @override
+  String get plusIntroduce => 'Giới thiệu ai đó';
+
+  @override
+  String get plusSendFile => 'Gửi tệp';
+
+  @override
   String get pollAttach => 'Bình chọn';
 
   @override
@@ -8361,10 +8406,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Tệp này được gửi đi nguyên trạng. Kryfo chỉ làm sạch JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 và MOV.';
+  String get fileGoesAsItIs => 'Tệp này được gửi đi nguyên trạng. Kryfo làm sạch ảnh, video, tệp PDF, Office, OpenDocument và âm thanh.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Ảnh và video được làm sạch. Các tệp khác được gửi nguyên trạng.';
+  String get fileSomeGoAsTheyAre => 'Ảnh, video, tài liệu và âm thanh được làm sạch. Các tệp khác được gửi nguyên trạng.';
 
   @override
   String get voiceStoppedAtLimit => 'Tin nhắn thoại dừng ở 30 phút. Hãy nghe lại rồi gửi đi.';
@@ -9957,6 +10002,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Ảnh nhóm';
+
+  @override
+  String get groupPhotoLine => 'Mọi người trong nhóm đều thấy, được mã hóa đầu cuối.';
+
+  @override
   String get historyChatStaysShots => 'Cuộc trò chuyện này ở lại trên điện thoại của bạn vì đã chặn chụp màn hình trong đó.';
 
   @override
@@ -10669,6 +10720,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'Hãy làm việc này trên điện thoại của bạn.';
+
+  @override
+  String get linkedAskSent => 'Đã gửi tới điện thoại của bạn. Họ sẽ hiện ở đây khi điện thoại thêm xong.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name đã có trong danh sách liên hệ của bạn.';
+  }
 
   @override
   String get tipsTitle => 'Ủng hộ Kryfo';
@@ -11580,6 +11639,78 @@ class AppLocalizationsVi extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF yêu thích $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Mọi người trong nhóm đều thấy';
+
+  @override
+  String get groupPhotoYouChanged => 'Bạn đã đổi ảnh nhóm';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name đã đổi ảnh nhóm';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Bạn đã gỡ ảnh nhóm';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name đã gỡ ảnh nhóm';
+  }
+
+  @override
+  String get docTraceNames => 'tên tác giả';
+
+  @override
+  String get docTraceDates => 'ngày giờ';
+
+  @override
+  String get docTraceApp => 'tên ứng dụng và thiết bị';
+
+  @override
+  String get docTraceHistory => 'lịch sử chỉnh sửa';
+
+  @override
+  String get docTracePaths => 'đường dẫn thư mục';
+
+  @override
+  String get docTracePreview => 'ảnh xem trước';
+
+  @override
+  String get docTraceTags => 'thông tin bài hát';
+
+  @override
+  String get docTracePhotoDetails => 'thông tin ảnh';
+
+  @override
+  String get docTraceOther => 'thông tin ẩn khác';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Đã làm sạch trước khi gửi: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Gửi nguyên trạng?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo không làm sạch được tệp này. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanLocked => 'Tệp được bảo vệ bằng mật khẩu nên Kryfo không làm sạch được. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanSigned => 'Tệp có chữ ký số, làm sạch sẽ làm hỏng chữ ký. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo không làm sạch được ảnh này. Ảnh sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docSendAsItIs => 'Gửi nguyên trạng';
 
   @override
   String get reactHeart => 'Trái tim';

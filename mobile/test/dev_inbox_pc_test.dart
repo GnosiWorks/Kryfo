@@ -101,8 +101,9 @@ class _Told extends OwnSync {
     int ident,
     String kind,
     OwnChat? chat,
-    Map<String, Object?> a,
-  ) async {
+    Map<String, Object?> a, {
+    OwnPeer? only,
+  }) async {
     ops.add((kind, chat == null ? null : ownChatName(chat), a));
     return true;
   }

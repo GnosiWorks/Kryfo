@@ -375,6 +375,9 @@ const _mayLack = {
   'contact_photos',
   'photo_parts',
   'photo_peers',
+  'group_photos',
+  'group_photo_parts',
+  'group_photo_line',
   'roster_invites',
   'heal_lines',
   'heal_nonces',
@@ -418,6 +421,10 @@ const _groupRows = {
   'drafts': "chat = 'group:' || ?1",
   'msg_format': "chat = 'group:' || ?1",
   'fx_owed': 'msg_uid IN {uids}',
+  // its photo, the slices of one coming in, the line where it changed
+  'group_photos': 'group_id = ?1',
+  'group_photo_parts': 'group_id = ?1',
+  'group_photo_line': 'group_id = ?1',
 };
 
 // every table a chat's rows sit in. msg_fts and polls_gone follow its

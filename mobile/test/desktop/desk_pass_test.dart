@@ -335,11 +335,17 @@ void main() {
       for (final k in keys) {
         final at = s.indexOf('l10n.$k');
         expect(at, greaterThan(0), reason: '$f $k');
+        // the send sheet's shortcut is left out; the bar's camera gives
+        // its place to the file button
         expect(
-          s.substring(at - 400, at),
-          contains('if (!onDesktop'),
+          s.substring(at - 900, at),
+          anyOf(contains('if (!onDesktop'), contains('child: onDesktop')),
           reason: '$f $k',
         );
+        if (k.contains('OpenTheCamera')) {
+          final file = s.lastIndexOf('l10n.plusSendFile', at);
+          expect(file, greaterThan(at - 900), reason: '$f $k');
+        }
       }
     }
   });

@@ -2923,12 +2923,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get chatAttachAPhoto;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Message'**
   String get chatMessage;
 
@@ -4339,20 +4333,8 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Timed messages'**
-  String get groupChatTimedMessages;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Open the camera'**
   String get groupChatOpenTheCamera;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get groupChatAttachAPhoto;
 
   /// screens/group_chat_screen.dart
   ///
@@ -5002,6 +4984,12 @@ abstract class AppLocalizations {
   /// **'Keep waiting'**
   String get homeKeepWaiting;
 
+  /// screens/home_screen.dart: automatic bridges on a first run, nothing through yet
+  ///
+  /// In en, this message translates to:
+  /// **'Still connecting? Connect once through a VPN, or paste bridges.'**
+  String get homeFirstRunBridgeHint;
+
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
@@ -5349,6 +5337,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compare all 12 groups with {peerName}, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.'**
   String keyVerificationCompareAll(Object peerName);
+
+  /// screens/key_verification_screen.dart: under the compare line. the number may also be compared as text, sent outside Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.'**
+  String get keyVerificationOtherChannel;
 
   /// screens/key_verification_screen.dart
   ///
@@ -5956,6 +5950,72 @@ abstract class AppLocalizations {
   /// **'If this link ends up somewhere you did not mean, reset it in settings. Everyone who has it needs a new one then.'**
   String get myKryfoIfThisLinkEnds;
 
+  /// screens/my_kryfo_screen.dart: title of the first row on the Add someone screen: unfolds your own QR code for the other person to scan
+  ///
+  /// In en, this message translates to:
+  /// **'Show a QR code'**
+  String get myKryfoWayQr;
+
+  /// screens/my_kryfo_screen.dart: hint under "Show a QR code" on the Add someone screen: this way suits two people in the same place
+  ///
+  /// In en, this message translates to:
+  /// **'Best when you\'re together'**
+  String get myKryfoWayQrLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: make an eight digit code and read it aloud to the other person
+  ///
+  /// In en, this message translates to:
+  /// **'Read out a code'**
+  String get myKryfoWayCode;
+
+  /// screens/my_kryfo_screen.dart: hint under "Read out a code" on the Add someone screen: the code has eight digits and lasts ten minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Eight digits, ten minutes'**
+  String get myKryfoWayCodeLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: send your invite link
+  ///
+  /// In en, this message translates to:
+  /// **'Send a link'**
+  String get myKryfoWayLink;
+
+  /// screens/my_kryfo_screen.dart: hint under "Send a link" on the Add someone screen: the link can go through any messaging app
+  ///
+  /// In en, this message translates to:
+  /// **'In any messenger'**
+  String get myKryfoWayLinkLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: a shared friend introduces the two of you
+  ///
+  /// In en, this message translates to:
+  /// **'Get introduced'**
+  String get myKryfoWayIntro;
+
+  /// screens/my_kryfo_screen.dart: hint under "Get introduced" on the Add someone screen
+  ///
+  /// In en, this message translates to:
+  /// **'A friend you both know'**
+  String get myKryfoWayIntroLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: type the public @name of the other person
+  ///
+  /// In en, this message translates to:
+  /// **'Type their @name'**
+  String get myKryfoWayName;
+
+  /// screens/my_kryfo_screen.dart: hint under "Type their @name" on the Add someone screen: it works only when the other person claimed a public name
+  ///
+  /// In en, this message translates to:
+  /// **'Works if they claimed one'**
+  String get myKryfoWayNameLine;
+
+  /// screens/my_kryfo_screen.dart: button in the "Read out a code" row of the Add someone screen: makes the eight digit code
+  ///
+  /// In en, this message translates to:
+  /// **'Make a code'**
+  String get myKryfoMakeACode;
+
   /// screens/my_kryfo_screen.dart
   ///
   /// In en, this message translates to:
@@ -5967,12 +6027,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Handle copied'**
   String get myKryfoHandleCopied;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'They\'re here with me'**
-  String get myKryfoTheyReHereWith;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -5997,18 +6051,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They read you a code'**
   String get myKryfoTheyReadYouA;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'They\'re somewhere else'**
-  String get myKryfoTheyReSomewhereElse;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Send them a link. It opens straight into add.'**
-  String get myKryfoSendThemALink;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -6051,18 +6093,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact file'**
   String get myKryfoContactFile;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'I know their handle'**
-  String get myKryfoIKnowTheirHandle;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Type the @name they gave you. Works if they claimed one.'**
-  String get myKryfoTypeTheNameThey;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -8163,6 +8193,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Point at a Kryfo QR · nothing leaves your phone'**
   String get scanPointAtAKryfo;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get scanFromGallery;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get scanChoosePicture;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'QR code found'**
+  String get scanQrFound;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'No QR code in this picture. Try another one'**
+  String get scanPictureNoCode;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a QR code, but not a Kryfo one'**
+  String get scanPictureNotKryfo;
 
   /// screens/seen_screen.dart
   ///
@@ -12196,6 +12256,36 @@ abstract class AppLocalizations {
   /// **'You can change this any time in settings.'**
   String get languageLaterLine;
 
+  /// widgets/plus_sheet.dart: screen reader label of the + button at the start of the message bar, and the name of the sheet it opens
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chat'**
+  String get plusAdd;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking photos and videos to send
+  ///
+  /// In en, this message translates to:
+  /// **'Photos & videos'**
+  String get plusPhotos;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking a file to send. a noun
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get plusFile;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet of a chat with one person: introduce this person to another Kryfo contact
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce someone'**
+  String get plusIntroduce;
+
+  /// screen reader label of the file button beside the + on a linked computer
+  ///
+  /// In en, this message translates to:
+  /// **'Send a file'**
+  String get plusSendFile;
+
   /// the poll item in the attach sheet of a group chat
   ///
   /// In en, this message translates to:
@@ -14521,13 +14611,13 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart: second line on the send sheet for a big file of a kind Kryfo does not clean (anything but photos and videos)
   ///
   /// In en, this message translates to:
-  /// **'This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.'**
+  /// **'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.'**
   String get fileGoesAsItIs;
 
   /// screens/chat_screen.dart: second line on the question before a big send of several files, some of a kind Kryfo does not clean
   ///
   /// In en, this message translates to:
-  /// **'Photos and videos are cleaned. Other files go as they are.'**
+  /// **'Photos, videos, documents and audio are cleaned. Other files go as they are.'**
   String get fileSomeGoAsTheyAre;
 
   /// widgets/voice_mic.dart: toast when a recording reaches the longest a voice note may be (kVoiceMax, 30 minutes) and stops into the preview by itself
@@ -17446,6 +17536,18 @@ abstract class AppLocalizations {
   /// **'Photo of {name}'**
   String photoOf(Object name);
 
+  /// screens/group_info_screen.dart: title of the sheet for the group's photo, which only its admin sets
+  ///
+  /// In en, this message translates to:
+  /// **'Group photo'**
+  String get groupPhotoTitle;
+
+  /// screens/group_info_screen.dart: who sees the group's photo
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it, end to end encrypted.'**
+  String get groupPhotoLine;
+
   /// devices/history_import.dart: on a newly linked device, for a chat that stayed on the phone because screenshot blocking is on in it
   ///
   /// In en, this message translates to:
@@ -18627,6 +18729,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do this on your phone.'**
   String get linkedDoOnPhone;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast after the person pasted a link or typed an @name to add someone. the computer handed it to its phone, which adds them; the contact shows on the computer once the phone has
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. They show up here once it adds them.'**
+  String get linkedAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast once its phone added the person it was asked to add. name is their three words
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your contacts now.'**
+  String linkedAskAdded(String name);
 
   /// screens/tip_screen.dart: the play build support tab title and the section on me
   ///
@@ -20121,6 +20235,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favourite GIF {number}'**
   String gifFavTileA11y(String number);
+
+  /// screens/group_info_screen.dart: hint under the admin's "Set a photo" row on group info
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it'**
+  String get groupPhotoRowHint;
+
+  /// screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin set a new group photo
+  ///
+  /// In en, this message translates to:
+  /// **'You changed the group photo'**
+  String get groupPhotoYouChanged;
+
+  /// screens/group_chat_screen.dart: the same line on a member's phone, name is the admin
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the group photo'**
+  String groupPhotoTheyChanged(String name);
+
+  /// screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin took the group photo away
+  ///
+  /// In en, this message translates to:
+  /// **'You removed the group photo'**
+  String get groupPhotoYouRemoved;
+
+  /// screens/group_chat_screen.dart: the same line on a member's phone, name is the admin
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed the group photo'**
+  String groupPhotoTheyRemoved(String name);
+
+  /// doc_clean/doc_words.dart: one item of the list after "Cleaned before sending:": the author, editors, comment authors and company were removed from a document
+  ///
+  /// In en, this message translates to:
+  /// **'author names'**
+  String get docTraceNames;
+
+  /// doc_clean/doc_words.dart: list item: created, saved and printed dates were removed
+  ///
+  /// In en, this message translates to:
+  /// **'dates'**
+  String get docTraceDates;
+
+  /// doc_clean/doc_words.dart: list item: the app, printer, device or encoder names were removed
+  ///
+  /// In en, this message translates to:
+  /// **'app and device names'**
+  String get docTraceApp;
+
+  /// doc_clean/doc_words.dart: list item: revision ids, older saved versions, editing time and document ids were removed
+  ///
+  /// In en, this message translates to:
+  /// **'edit history'**
+  String get docTraceHistory;
+
+  /// doc_clean/doc_words.dart: list item: folder and template paths (which can hold a user name) were removed
+  ///
+  /// In en, this message translates to:
+  /// **'folder paths'**
+  String get docTracePaths;
+
+  /// doc_clean/doc_words.dart: list item: the small preview picture of the first page was removed
+  ///
+  /// In en, this message translates to:
+  /// **'preview picture'**
+  String get docTracePreview;
+
+  /// doc_clean/doc_words.dart: list item: title, artist, album, cover and comments of an audio file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'song details'**
+  String get docTraceTags;
+
+  /// doc_clean/doc_words.dart: list item: location and camera details of photos inside a document were removed
+  ///
+  /// In en, this message translates to:
+  /// **'photo details'**
+  String get docTracePhotoDetails;
+
+  /// doc_clean/doc_words.dart: list item: custom properties and other details an app or a person put in a file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'other hidden details'**
+  String get docTraceOther;
+
+  /// doc_clean/doc_words.dart: what goes between two items of the list, with its space
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get docListSep;
+
+  /// screens/chat_screen.dart: toast after a document or audio file was cleaned before sending. list is the items above, joined by docListSep
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaned before sending: {list}'**
+  String docCleanedLine(String list);
+
+  /// screens/chat_screen.dart: title of the sheet when a document or audio file could not be cleaned
+  ///
+  /// In en, this message translates to:
+  /// **'Send it as it is?'**
+  String get docSendAsItIsTitle;
+
+  /// screens/chat_screen.dart: line on that sheet, any reason
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this file. It goes exactly as it is.'**
+  String get docCantCleanLine;
+
+  /// screens/chat_screen.dart: line on that sheet when the file is password protected
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.'**
+  String get docCantCleanLocked;
+
+  /// screens/chat_screen.dart: line on that sheet when the file carries a digital signature
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.'**
+  String get docCantCleanSigned;
+
+  /// screens/chat_screen.dart: line on the send-as-it-is sheet when a picture can be neither cleaned nor drawn again
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this photo. It goes exactly as it is.'**
+  String get docCantCleanPhoto;
+
+  /// screens/chat_screen.dart: the button on that sheet that sends the file unchanged
+  ///
+  /// In en, this message translates to:
+  /// **'Send as it is'**
+  String get docSendAsItIs;
 
   /// reactions/reaction_kinds.dart: screen reader name of the heart reaction
   ///
