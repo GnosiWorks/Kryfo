@@ -3278,6 +3278,9 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'Звірити можна й письмово: надішли його каналом поза Kryfo, наприклад поштою або в іншому месенджері.';
+
+  @override
   String get keyVerificationVerified => 'Звірено';
 
   @override

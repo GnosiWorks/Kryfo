@@ -5197,8 +5197,10 @@ class _ChatScreenState extends State<ChatScreen>
   // preview as a pick does; the clip's private copy is shredded once it is
   // done with, sent or not
   Future<void> _openCamera() async {
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     if (r.photo != null) {

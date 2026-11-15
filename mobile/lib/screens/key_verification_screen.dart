@@ -9,6 +9,7 @@ import '../widgets/press_scale.dart';
 import '../widgets/swap.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/not_them.dart';
+import '../widgets/copied_mark.dart';
 import '../devchat/dev_gate.dart' show isDevId;
 import '../widgets/motion.dart' show kHouseCurve, motionStill;
 import '../main.dart' show session, appState, AppStateOutbox, AppStateRefresh;
@@ -219,7 +220,18 @@ class _KeyVerificationScreenState extends State<KeyVerificationScreen> {
                             ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  // the number as it reads, to send over another channel
+                  EaseSize(
+                    child: _read1 && !none
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: _CopyNumber(number: groups.join(' ')),
+                            ),
+                          )
+                        : const SizedBox(width: double.infinity, height: 24),
+                  ),
                   if (!none)
                     StaggerIn(
                       index: 4,
@@ -229,6 +241,21 @@ class _KeyVerificationScreenState extends State<KeyVerificationScreen> {
                           size: 13,
                           color: HaloColors.text,
                           height: 1.5,
+                        ),
+                      ),
+                    ),
+                  if (!none)
+                    StaggerIn(
+                      index: 5,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text(
+                          l10n.keyVerificationOtherChannel,
+                          style: HaloType.sans(
+                            size: 13,
+                            color: HaloColors.text,
+                            height: 1.5,
+                          ),
                         ),
                       ),
                     ),
@@ -388,6 +415,80 @@ class _SafetyNumberCardState extends State<SafetyNumberCard>
           ),
         );
       },
+    );
+  }
+}
+
+// copy, as the me tab's rows have it: the glyph turns to a tick for a moment
+class _CopyNumber extends StatefulWidget {
+  final String number;
+  const _CopyNumber({required this.number});
+  @override
+  State<_CopyNumber> createState() => _CopyNumberState();
+}
+
+class _CopyNumberState extends State<_CopyNumber> {
+  int _copies = 0;
+  bool _down = false;
+
+  void _set(bool v) {
+    if (_down != v) setState(() => _down = v);
+  }
+
+  void _copy() {
+    copySensitive(widget.number);
+    HapticFeedback.selectionClick();
+    setState(() => _copies++);
+    showHaloToast(
+      context,
+      l10n.profileCopied(l10n.keyVerificationSafetyNumber),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      button: true,
+      label: l10n.commonCopy,
+      onTap: _copy,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => _set(true),
+        onTapUp: (_) => _set(false),
+        onTapCancel: () => _set(false),
+        onTap: _copy,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: AnimatedContainer(
+            duration: still
+                ? Duration.zero
+                : Duration(milliseconds: _down ? 60 : 220),
+            curve: Curves.easeOut,
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 12, 6),
+            decoration: BoxDecoration(
+              color: HaloColors.amber.withValues(alpha: _down ? 0.07 : 0),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CopiedMark(copies: _copies),
+                const SizedBox(width: 6),
+                Text(
+                  l10n.commonCopy,
+                  style: HaloType.sans(
+                    size: 13,
+                    weight: FontWeight.w500,
+                    color: HaloColors.text,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

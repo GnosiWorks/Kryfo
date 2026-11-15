@@ -977,6 +977,7 @@
   "keyVerificationNoKeyYet": "还没有 {peerName} 的密钥。对方给你发消息后，安全码就会显示在这里。",
   "keyVerificationWith": "与 {peerName}",
   "keyVerificationCompareAll": "和 {peerName} 核对全部 12 组数字，当面或通过你信任的通话。每一组都一致，就说明中间没有别人，你们的消息只属于你们两个人。",
+  "keyVerificationOtherChannel": "也可以用文字核对：通过 Kryfo 以外的渠道发送，比如邮件或其他聊天软件。",
   "keyVerificationVerified": "已验证",
   "keyVerificationMarkAsVerified": "标记为已验证",
   "lockFileThatPasswordDoesNot": "这个密码打不开它。",

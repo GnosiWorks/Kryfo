@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the desktop's home: on a wide window a rail of tabs, the list beside it
-// and the chat pane, with a divider between list and pane that drags; on a
-// narrow one the phone's single page, the pane over the list. the pane
-// keeps its pages when the window crosses from one to the other
+// the desktop's and a tablet's home: on a wide window a rail of tabs, the
+// list beside it and the chat pane, with a divider between list and pane
+// that drags; on a narrow one the phone's single page, the pane over the
+// list. the pane keeps its pages when the window crosses from one to the
+// other, or the tablet turns
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show DragStartBehavior;
@@ -11,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../back_on_top.dart';
+import '../desktop/desktop_mode.dart' show onDesktop;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/empty_chat.dart';
@@ -153,7 +155,40 @@ class _WideHomeState extends State<WideHome> {
   @override
   Widget build(BuildContext context) {
     final pane = _paneView;
-    final list = KeyedSubtree(key: _listKey, child: widget.tabs);
+    // the list's faces fly to nothing here (the pane has its own
+    // navigator), and a page over the whole window would find them twice,
+    // once in the list and once in the pane's open chat
+    final list = KeyedSubtree(
+      key: _listKey,
+      child: HeroMode(enabled: false, child: widget.tabs),
+    );
+    final body = Scaffold(
+      backgroundColor: HaloColors.surface,
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final wide = wideAt(box.maxWidth, was: _wide);
+          _setWide(wide);
+          return wide
+              ? _wideLayout(context, box, list, pane)
+              : _narrowLayout(list, pane);
+        },
+      ),
+    );
+    if (!onDesktop) {
+      // a tablet: android's back closes the pane's page first. no keys of
+      // the computer's, no focus taken
+      return ValueListenableBuilder<int>(
+        valueListenable: _pane.depth,
+        builder: (_, depth, child) => PopScope(
+          canPop: depth == 0,
+          onPopInvokedWithResult: (done, _) {
+            if (!done) _pane.back();
+          },
+          child: child!,
+        ),
+        child: body,
+      );
+    }
     return Shortcuts(
       shortcuts: const {
         SingleActivator(LogicalKeyboardKey.escape): _BackIntent(),
@@ -185,21 +220,7 @@ class _WideHomeState extends State<WideHome> {
             },
           ),
         },
-        child: Focus(
-          autofocus: true,
-          child: Scaffold(
-            backgroundColor: HaloColors.surface,
-            body: LayoutBuilder(
-              builder: (context, box) {
-                final wide = wideAt(box.maxWidth, was: _wide);
-                _setWide(wide);
-                return wide
-                    ? _wideLayout(context, box, list, pane)
-                    : _narrowLayout(list, pane);
-              },
-            ),
-          ),
-        ),
+        child: Focus(autofocus: true, child: body),
       ),
     );
   }
@@ -241,11 +262,19 @@ class _WideHomeState extends State<WideHome> {
 
   Widget _wideLayout(
     BuildContext context,
-    BoxConstraints box,
+    BoxConstraints outer,
     Widget list,
     Widget pane,
   ) {
-    final mq = MediaQuery.of(context);
+    // a side inset (a cutout, android's bar on a side) is taken once: the
+    // start's before the rail, the end's by the pane. a computer has none
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final whole = MediaQuery.of(context);
+    final start = rtl ? whole.padding.right : whole.padding.left;
+    final mq = whole.removePadding(removeLeft: !rtl, removeRight: rtl);
+    final box = BoxConstraints.tight(
+      Size(outer.maxWidth - start, outer.maxHeight),
+    );
     final rail = FocusTraversalGroup(
       child: WideRail(
         tab: widget.tab,
@@ -254,12 +283,18 @@ class _WideHomeState extends State<WideHome> {
       ),
     );
     final side = Expanded(child: FocusTraversalGroup(child: pane));
-    return ValueListenableBuilder<double>(
-      valueListenable: _asked,
-      builder: (context, asked, _) {
-        final w = listWidthIn(box.maxWidth, asked);
-        return _wideRow(box, mq, w, rail, list, side);
-      },
+    return Padding(
+      padding: EdgeInsetsDirectional.only(start: start),
+      child: MediaQuery(
+        data: mq,
+        child: ValueListenableBuilder<double>(
+          valueListenable: _asked,
+          builder: (context, asked, _) {
+            final w = listWidthIn(box.maxWidth, asked);
+            return _wideRow(box, mq, w, rail, list, side);
+          },
+        ),
+      ),
     );
   }
 
@@ -283,8 +318,10 @@ class _WideHomeState extends State<WideHome> {
               height: box.maxHeight,
               child: FocusTraversalGroup(
                 child: MediaQuery(
-                  data: mq.copyWith(size: Size(w, box.maxHeight)),
-                  child: list,
+                  data: mq
+                      .removePadding(removeLeft: true, removeRight: true)
+                      .copyWith(size: Size(w, box.maxHeight)),
+                  child: WideList(child: list),
                 ),
               ),
             ),
@@ -307,6 +344,18 @@ class _WideHomeState extends State<WideHome> {
       ],
     );
   }
+}
+
+/// marks the list beside the pane: no bar under it, so it keeps the room
+/// for android's own bar at the bottom (a tablet; a computer has none)
+class WideList extends InheritedWidget {
+  const WideList({super.key, required super.child});
+
+  static bool within(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<WideList>() != null;
+
+  @override
+  bool updateShouldNotify(WideList old) => false;
 }
 
 // the pane's navigator, the size of its own box: what it shows reads the
@@ -399,7 +448,11 @@ class WideRail extends StatelessWidget {
           end: BorderSide(color: HaloColors.line, width: 0.5),
         ),
       ),
+      // its side's inset is taken before it (WideHome), the far one is the
+      // pane's
       child: SafeArea(
+        left: false,
+        right: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(

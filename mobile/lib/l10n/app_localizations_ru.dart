@@ -3281,6 +3281,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'Сверить можно и письменно: отправь его по каналу вне Kryfo, например по почте или в другом мессенджере.';
+
+  @override
   String get keyVerificationVerified => 'Проверено';
 
   @override

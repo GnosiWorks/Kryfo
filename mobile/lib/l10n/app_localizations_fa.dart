@@ -3213,6 +3213,9 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'مقایسه‌ی نوشتاری هم ممکن است: آن را از راهی جز Kryfo بفرستید، مثلاً ایمیل یا پیام‌رسانی دیگر.';
+
+  @override
   String get keyVerificationVerified => 'تأییدشده';
 
   @override

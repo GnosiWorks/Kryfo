@@ -977,6 +977,7 @@
   "keyVerificationNoKeyYet": "Chưa có khóa của {peerName}. Số sẽ hiện ở đây khi họ nhắn cho bạn.",
   "keyVerificationWith": "Với {peerName}",
   "keyVerificationCompareAll": "So sánh cả 12 nhóm số với {peerName}, trực tiếp hoặc qua một cuộc gọi bạn tin tưởng. Nếu nhóm nào cũng khớp, không ai đứng giữa và tin nhắn chỉ dành cho hai người.",
+  "keyVerificationOtherChannel": "So sánh bằng văn bản cũng được: hãy gửi qua một kênh ngoài Kryfo, chẳng hạn email hoặc ứng dụng nhắn tin khác.",
   "keyVerificationVerified": "Đã xác minh",
   "keyVerificationMarkAsVerified": "Đánh dấu đã xác minh",
   "lockFileThatPasswordDoesNot": "Mật khẩu đó không mở được tệp.",

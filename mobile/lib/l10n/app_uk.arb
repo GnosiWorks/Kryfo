@@ -977,6 +977,7 @@
   "keyVerificationNoKeyYet": "Ключа від {peerName} ще немає. Номер з’явиться тут, щойно {peerName} тобі напише.",
   "keyVerificationWith": "Контакт: {peerName}",
   "keyVerificationCompareAll": "Звір усі 12 груп із {peerName} особисто або під час дзвінка, якому ти довіряєш. Якщо збігається кожна група, між вами нікого немає і ваші повідомлення лише для вас двох.",
+  "keyVerificationOtherChannel": "Звірити можна й письмово: надішли його каналом поза Kryfo, наприклад поштою або в іншому месенджері.",
   "keyVerificationVerified": "Звірено",
   "keyVerificationMarkAsVerified": "Позначити як звірений",
   "lockFileThatPasswordDoesNot": "Цей пароль його не відкриває.",

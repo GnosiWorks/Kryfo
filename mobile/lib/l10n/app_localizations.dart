@@ -5338,6 +5338,12 @@ abstract class AppLocalizations {
   /// **'Compare all 12 groups with {peerName}, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.'**
   String keyVerificationCompareAll(Object peerName);
 
+  /// screens/key_verification_screen.dart: under the compare line. the number may also be compared as text, sent outside Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.'**
+  String get keyVerificationOtherChannel;
+
   /// screens/key_verification_screen.dart
   ///
   /// In en, this message translates to:

@@ -977,6 +977,7 @@
   "keyVerificationNoKeyYet": "Ключа от {peerName} пока нет. Код появится здесь, как только {peerName} тебе напишет.",
   "keyVerificationWith": "Собеседник: {peerName}",
   "keyVerificationCompareAll": "Сверь все 12 групп с {peerName} лично или по звонку, которому ты доверяешь. Если совпадает каждая группа, между вами никого нет и ваши сообщения только для вас двоих.",
+  "keyVerificationOtherChannel": "Сверить можно и письменно: отправь его по каналу вне Kryfo, например по почте или в другом мессенджере.",
   "keyVerificationVerified": "Проверено",
   "keyVerificationMarkAsVerified": "Отметить как проверенный",
   "lockFileThatPasswordDoesNot": "Этот пароль его не открывает.",

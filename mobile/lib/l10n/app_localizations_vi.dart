@@ -3186,6 +3186,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'So sánh bằng văn bản cũng được: hãy gửi qua một kênh ngoài Kryfo, chẳng hạn email hoặc ứng dụng nhắn tin khác.';
+
+  @override
   String get keyVerificationVerified => 'Đã xác minh';
 
   @override

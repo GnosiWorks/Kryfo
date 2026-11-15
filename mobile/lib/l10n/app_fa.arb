@@ -977,6 +977,7 @@
   "keyVerificationNoKeyYet": "هنوز کلیدی از ⁨{peerName}⁩ نیست. وقتی به شما پیام بدهد، شماره این‌جا نشان داده می‌شود.",
   "keyVerificationWith": "با ⁨{peerName}⁩",
   "keyVerificationCompareAll": "هر ۱۲ گروه را با ⁨{peerName}⁩ مقایسه کنید، حضوری یا در تماسی که به آن اعتماد دارید. اگر همه‌ی گروه‌ها یکی باشند، کسی در میان نیست و پیام‌های شما فقط برای شما دو نفر است.",
+  "keyVerificationOtherChannel": "مقایسه‌ی نوشتاری هم ممکن است: آن را از راهی جز Kryfo بفرستید، مثلاً ایمیل یا پیام‌رسانی دیگر.",
   "keyVerificationVerified": "تأییدشده",
   "keyVerificationMarkAsVerified": "ثبت به‌عنوان تأییدشده",
   "lockFileThatPasswordDoesNot": "این گذرواژه آن را باز نمی‌کند.",

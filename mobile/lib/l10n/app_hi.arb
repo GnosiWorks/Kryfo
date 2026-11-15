@@ -869,6 +869,7 @@
   "keyVerificationNoKeyYet": "अभी {peerName} की कोई कुंजी नहीं। उनके आपको लिखने के बाद उनका नंबर यहाँ दिखेगा।",
   "keyVerificationWith": "{peerName} के साथ",
   "keyVerificationCompareAll": "सभी 12 समूह {peerName} के साथ मिलाएँ, आमने-सामने या किसी भरोसेमंद कॉल पर। अगर हर समूह मेल खाता है, तो बीच में कोई नहीं है और आपके मैसेज सिर्फ़ आप दोनों के लिए हैं।",
+  "keyVerificationOtherChannel": "लिखकर मिलाना भी ठीक है: इसे Kryfo के अलावा किसी और रास्ते से भेजें, जैसे ईमेल या कोई दूसरा मैसेंजर।",
   "keyVerificationVerified": "पुष्टि हुई",
   "keyVerificationMarkAsVerified": "पुष्टि हुई मानें",
   "lockFileThatPasswordDoesNot": "यह पासवर्ड इसे नहीं खोलता।",

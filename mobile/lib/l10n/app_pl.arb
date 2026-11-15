@@ -869,6 +869,7 @@
   "keyVerificationNoKeyYet": "Jeszcze brak klucza od {peerName}. Numer pojawi się tutaj, gdy ta osoba do ciebie napisze.",
   "keyVerificationWith": "Z {peerName}",
   "keyVerificationCompareAll": "Porównaj wszystkie 12 grup z {peerName} osobiście lub podczas zaufanej rozmowy. Jeśli każda grupa się zgadza, nikt nie znajduje się pośrodku, a twoje wiadomości są przeznaczone tylko dla was dwojga.",
+  "keyVerificationOtherChannel": "Możesz też porównać go na piśmie: wyślij go innym kanałem niż Kryfo, na przykład e-mailem lub w innym komunikatorze.",
   "keyVerificationVerified": "Zweryfikowano",
   "keyVerificationMarkAsVerified": "Oznacz jako zweryfikowane",
   "lockFileThatPasswordDoesNot": "To hasło go nie otwiera.",

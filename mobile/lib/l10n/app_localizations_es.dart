@@ -3216,6 +3216,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get keyVerificationOtherChannel => 'También puedes compararlo por escrito: envíalo por un canal distinto de Kryfo, como el correo u otra app de mensajería.';
+
+  @override
   String get keyVerificationVerified => 'Verificado';
 
   @override
