@@ -1361,6 +1361,33 @@ void main() {
       addTearDown(() => appState.sendModeForTest = was);
     }
 
+    test('a computer\'s real photo is cleaned on the phone\'s own send, its '
+        'tags and place left behind', () async {
+      sends();
+      final raw = File('test/fixtures/gallery_gps.jpg').readAsBytesSync();
+      const traces = ['samsung', 'SM-S918B', 'GPSLatitude', 'xmpmeta'];
+      bool holds(List<int> b) {
+        final t = latin1.decode(b, allowInvalid: true);
+        return traces.any(t.contains) ||
+            t.contains('\x01\x00\x02\x00\x02\x00\x00\x00N\x00');
+      }
+
+      expect(holds(raw), isTrue);
+      expect(
+        await answer('p:$old', {'u': 'u-real', 'i': base64Encode(raw)}),
+        isTrue,
+      );
+      final f = File((await rows('u-real')).single['media_path'] as String);
+      expect(p.basename(f.path), endsWith('.jpg'));
+      for (var i = 0; i < 50 && holds(await f.readAsBytes()); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      final b = await f.readAsBytes();
+      expect(holds(b), isFalse);
+      expect(b.take(2), [0xFF, 0xD8]);
+      expect(refusals(), isEmpty);
+    }, skip: skip);
+
     test('a computer\'s gif is kept and sent as a gif', () async {
       sends();
       final gif = img.encodeGif(img.Image(width: 4, height: 4));
