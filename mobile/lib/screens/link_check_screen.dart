@@ -14,16 +14,24 @@ import '../theme.dart';
 import '../widgets/halo_buttons.dart';
 import '../widgets/motion.dart' show BreathDot;
 import '../widgets/stagger_in.dart';
+import '../dlog.dart';
+import '../lock_state.dart';
 import '../main.dart' show ownDevicesSource;
 
 // the same local unlink as settings' "Unlink this computer"
 Future<void> _leaveHere() async => (await ownDevicesSource()).leaveHere();
+
+// this screen stands where the lock would: the unlink, which erases, is
+// offered only when no pin guards the app (settings' sits behind it)
+bool _noPin() =>
+    lockState.loaded && !lockState.enabled && !lockState.unreadable;
 
 class LinkCheckScreen extends StatefulWidget {
   const LinkCheckScreen({
     super.key,
     this.slowAfter = kLinkGateSlow,
     this.unlink,
+    this.unlinkOffered,
   });
 
   /// when the slow line and its two ways out show
@@ -31,6 +39,9 @@ class LinkCheckScreen extends StatefulWidget {
 
   /// the unlink, settings' own (the devices page's leave); a test's stand-in
   final Future<void> Function()? unlink;
+
+  /// whether the unlink shows; no app pin set. a test's stand-in
+  final bool Function()? unlinkOffered;
 
   @override
   State<LinkCheckScreen> createState() => _LinkCheckScreenState();
@@ -62,6 +73,10 @@ class _LinkCheckScreenState extends State<LinkCheckScreen> {
     HapticFeedback.mediumImpact();
     try {
       await (widget.unlink ?? _leaveHere)();
+    } catch (e) {
+      // the slow part again: the check goes on, open anyway still there
+      dlog('link check: unlink failed (${e.runtimeType})');
+      if (mounted) setState(() => _asking = false);
     } finally {
       if (mounted) setState(() => _unlinking = false);
     }
@@ -75,7 +90,7 @@ class _LinkCheckScreenState extends State<LinkCheckScreen> {
 
   // the slow line and its two ways out, or the unlink's own question
   Widget _slowPart() {
-    if (_asking) {
+    if (_asking && (widget.unlinkOffered ?? _noPin)()) {
       return Column(
         key: const ValueKey('ask'),
         mainAxisSize: MainAxisSize.min,
@@ -113,14 +128,20 @@ class _LinkCheckScreenState extends State<LinkCheckScreen> {
           label: l10n.linkCheckOpenAnyway,
           onTap: linkCheckOpenAnyway,
         ),
-        const SizedBox(height: 6),
-        HaloGhostButton(
-          label: l10n.settingsUnlinkComputer,
-          onTap: () => setState(() => _asking = true),
-        ),
+        if ((widget.unlinkOffered ?? _noPin)()) ...[
+          const SizedBox(height: 6),
+          HaloGhostButton(
+            label: l10n.settingsUnlinkComputer,
+            onTap: () => setState(() => _asking = true),
+          ),
+        ],
       ],
     );
   }
+
+  // the pin can be set or read while the screen shows
+  Widget _slowWatched() =>
+      ListenableBuilder(listenable: lockState, builder: (_, _) => _slowPart());
 
   @override
   Widget build(BuildContext context) {
@@ -176,12 +197,12 @@ class _LinkCheckScreenState extends State<LinkCheckScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 26),
                         child: still
-                            ? _slowPart()
+                            ? _slowWatched()
                             : StaggerIn(
                                 index: 0,
                                 child: AnimatedSwitcher(
                                   duration: const Duration(milliseconds: 220),
-                                  child: _slowPart(),
+                                  child: _slowWatched(),
                                 ),
                               ),
                       ),
