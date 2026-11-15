@@ -567,7 +567,7 @@ extension AppStateAnswers on AppState {
           await _answerSeen(d, _answerKey('mx', chat, m.uid)) == null &&
           (owner == null
               ? n + m.total <= kOwnAnswersHeldMost - kOwnAnswersHeldWords
-              : n < kOwnAnswersHeldMost);
+              : n < kOwnAnswersHeldMost - kOwnAnswersHeldWords);
       if (!room) {
         await _ownHeldMediaDrop(d, chat, label, m.uid);
         await _ownMediaNo(chat, m.uid, kAnswerNotInbox);

@@ -1354,6 +1354,42 @@ void main() {
       app.quietMarkedForTest = false;
     }, skip: skip);
 
+    // a slice of [u] in [ct] parts, of a small jpeg
+    Map<String, Object?> part(String u, int i, {int ct = 2}) {
+      final jpeg = [0xFF, 0xD8, 0xFF, 0xE0, ...List.filled(ct * 4, 7)];
+      return {
+        'u': u,
+        'i': base64Encode(jpeg.sublist(i * 4, i == ct - 1 ? null : i * 4 + 4)),
+        'mid': u,
+        'ci': i,
+        'ct': ct,
+      };
+    }
+
+    List<String?> heard(String u) => [
+      for (final r in refusals())
+        if (r['u'] == u) r['x'] as String?,
+    ];
+
+    test('behind the decoy a held picture\'s later slices leave words their '
+        'room', () async {
+      app.quietMarkedForTest = true;
+      expect(await answer('p:$old', part('u-w', 0, ct: 3)), isTrue);
+      for (var i = 1; i < 448; i++) {
+        await s.insert('own_answers_held', {
+          'uid': 'w$i',
+          'chat': 'p:bob',
+          'frame': '{}',
+          'dev': 4,
+          'dkey': 'k',
+        });
+      }
+      expect(await answer('p:$old', part('u-w', 1, ct: 3)), isFalse);
+      expect(heard('u-w'), [kAnswerNotInbox]);
+      expect(await answer('p:$old', {'u': 'u-words', 'm': 'still'}), isTrue);
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
     // the phone's own send runs as the outbox's does: tor up here
     void sends() {
       final was = appState.sendMode;
