@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/devices/device_send.dart' show kOwnPassOnKeys;
 import 'package:kryfo/format/format_rows.dart';
 import 'package:kryfo/format/format_spans.dart';
 import 'package:kryfo/format/format_store.dart';
@@ -96,6 +97,12 @@ void main() {
         '${kSpoilerMask}b',
       );
     });
+  });
+
+  test('a group message from my computer goes on with its formatting', () {
+    // the phone passes only these keys on as its own; without the ranges the
+    // members would read a spoiler typed on the computer in plain words
+    expect(kOwnPassOnKeys, contains(kFormatWire));
   });
 
   test('the cache says nothing until it has read, then hides', () async {
