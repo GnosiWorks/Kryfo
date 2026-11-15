@@ -732,7 +732,13 @@ extension AppStateAnswers on AppState {
     // named by its bytes, as a contact's is: a gif goes as one ('gf')
     if (picture && ext != 'jpg' && out.path.endsWith('.jpg')) {
       final at = out.path.substring(0, out.path.length - 4);
-      return (await out.rename('$at.$ext')).path;
+      try {
+        return (await out.rename('$at.$ext')).path;
+      } catch (e) {
+        dlog('answers: a picture not named (${e.runtimeType})');
+        await shredFile(out.path);
+        return '';
+      }
     }
     return out.path;
   }
