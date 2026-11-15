@@ -78,7 +78,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
-import 'image_strip.dart' show cleanSavedPhoto, photoToSendOffUi, pictureKind;
+import 'image_strip.dart'
+    show cleanSavedPhoto, photoToSendOffUi, pictureExt, pictureKind;
 import 'picture_gate.dart' show kindMayDecode, pictureHeadOf;
 import 'package:path_provider/path_provider.dart';
 import 'notifications.dart';

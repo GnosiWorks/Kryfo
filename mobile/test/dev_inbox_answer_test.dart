@@ -12,6 +12,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart' show sha256;
 
 import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devices/device_send.dart';
@@ -54,6 +55,8 @@ import 'package:kryfo/main.dart'
         AppStateFiles,
         kOwnHandedMeta,
         ownHandedUids;
+import 'package:kryfo/image_strip.dart' show cleanSavedPhoto;
+import 'package:kryfo/media_progress.dart' show quietMedia;
 import 'package:kryfo/media_send.dart' show sendChunkedMediaTo;
 import 'package:kryfo/message_envelope.dart' show SenderInfo;
 import 'package:kryfo/restore_undo.dart' show takenTables;
@@ -1349,6 +1352,29 @@ void main() {
       expect(await s.query('own_answers_held'), hasLength(510));
       expect(refusals(), hasLength(2));
       app.quietMarkedForTest = false;
+    }, skip: skip);
+
+    // the phone's own send runs as the outbox's does: tor up here
+    void sends() {
+      final was = appState.sendMode;
+      appState.sendModeForTest = 'fast';
+      addTearDown(() => appState.sendModeForTest = was);
+    }
+
+    test('a computer\'s gif is kept and sent as a gif', () async {
+      sends();
+      final gif = img.encodeGif(img.Image(width: 4, height: 4));
+      expect(
+        await answer('p:$old', {'u': 'u-gif', 'i': base64Encode(gif)}),
+        isTrue,
+      );
+      final path = (await rows('u-gif')).single['media_path'] as String;
+      expect(p.basename(path), endsWith('.gif'));
+      // the send reads 'gf' from the name
+      expect(quietMedia(path), isTrue);
+      expect(await cleanSavedPhoto(path), isNotNull);
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      expect((await File(path).readAsBytes()).take(3), utf8.encode('GIF'));
     }, skip: skip);
 
     test('my phone tells my devices it passes on', () async {

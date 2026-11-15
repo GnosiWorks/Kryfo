@@ -719,12 +719,20 @@ extension AppStateAnswers on AppState {
     final most = picture ? kAnswerPictureBytes : kAnswerFileBytes;
     var fits = size > 0 && size <= most;
     // a picture is a jpeg, a png or a gif by its first bytes, nothing else
+    var ext = 'jpg';
     if (fits && picture) {
-      fits = kindMayDecode(pictureKind(await pictureHeadOf(out.path)));
+      final head = await pictureHeadOf(out.path);
+      fits = kindMayDecode(pictureKind(head));
+      ext = pictureExt(head);
     }
     if (!fits) {
       await shredFile(out.path);
       return '';
+    }
+    // named by its bytes, as a contact's is: a gif goes as one ('gf')
+    if (picture && ext != 'jpg' && out.path.endsWith('.jpg')) {
+      final at = out.path.substring(0, out.path.length - 4);
+      return (await out.rename('$at.$ext')).path;
     }
     return out.path;
   }
