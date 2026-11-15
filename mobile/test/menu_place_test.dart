@@ -3,7 +3,11 @@
 // of the screen the status bar, the navigation bar, a cutout and the
 // keyboard leave: on every screen size, at the top and the bottom, for a
 // message taller than the screen, right to left and in large text
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
@@ -93,6 +97,8 @@ Future<void> _pump(
   TextDirection dir = TextDirection.ltr,
   double scale = 1,
   bool hint = false,
+  bool noBar = false,
+  bool drawn = false,
   VoidCallback? onHintShown,
 }) async {
   const ratio = 2.0;
@@ -129,21 +135,36 @@ Future<void> _pump(
       home: Builder(
         builder: (c) => Stack(
           children: [
+            // the held bubble, drawn for a shot
+            if (drawn)
+              Positioned.fill(child: ColoredBox(color: HaloColors.surface)),
+            if (drawn)
+              Positioned.fromRect(
+                rect: bubble(MediaQuery.sizeOf(c)),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: HaloColors.surface3,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+              ),
             Positioned.fill(
               child: MenuPlace(
                 bubble: bubble(MediaQuery.sizeOf(c)),
                 atEnd: atEnd,
-                bar: MenuPop(
-                  key: barKey,
-                  fromRight: atEnd,
-                  child: ReactionPicker(
-                    replyLabel: 'Reply',
-                    emojis: kQuickReactions,
-                    selected: null,
-                    onPick: (_) {},
-                    onReply: () {},
-                  ),
-                ),
+                bar: noBar
+                    ? null
+                    : MenuPop(
+                        key: barKey,
+                        fromRight: atEnd,
+                        child: ReactionPicker(
+                          replyLabel: 'Reply',
+                          emojis: kQuickReactions,
+                          selected: null,
+                          onPick: (_) {},
+                          onReply: () {},
+                        ),
+                      ),
                 hint: hint ? ReactHoldHint(bar: barKey, closing: false) : null,
                 onHintShown: onHintShown,
                 card: MenuPop(
@@ -265,6 +286,75 @@ void main() {
     expect(bar.top, b.top - 54 - 14);
     expect(card.top, b.bottom + 10);
     expect(card.left, 12);
+  });
+
+  // no reaction bar (welcome, or no reactions here): no room is kept for
+  // it, the card takes the bar's place by the bubble
+  group('no bar', () {
+    Future<Rect> card(
+      WidgetTester t,
+      Screen s,
+      Rect Function(Size) b, {
+      bool drawn = false,
+    }) async {
+      await _pump(t, s, b, noBar: true, drawn: drawn);
+      expect(find.byType(ReactionPicker), findsNothing);
+      return t.getRect(find.byType(MessageMenuCard));
+    }
+
+    for (final s in [_small, _phone]) {
+      testWidgets('${s.name}, top: the card 10 under the bubble', (t) async {
+        final b = Rect.fromLTWH(12, 80, 200, 60);
+        expect((await card(t, s, (_) => b)).top, b.bottom + 10);
+      });
+
+      testWidgets('${s.name}, bottom: the card 14 over the bubble', (t) async {
+        late Rect b;
+        final r = await card(t, s, (room) {
+          b = Rect.fromLTWH(12, room.height - 140, 200, 60);
+          return b;
+        });
+        expect(r.bottom, b.top - 14);
+        expect(r.top, greaterThanOrEqualTo(s.bars.top + kMenuSafeTop));
+      });
+    }
+
+    testWidgets('small phone, middle: the card stays inside', (t) async {
+      final r = await card(
+        t,
+        _small,
+        (room) => Rect.fromLTWH(12, room.height / 2 - 30, 200, 60),
+      );
+      final room = t.view.physicalSize / t.view.devicePixelRatio;
+      expect(r.top, greaterThanOrEqualTo(_small.bars.top + kMenuSafeTop));
+      expect(
+        r.bottom,
+        lessThanOrEqualTo(room.height - _small.bars.bottom - kMenuSafeBottom),
+      );
+    });
+
+    // KRYFO_SHOTS=<dir>: the bottom case on the small phone as a picture
+    testWidgets('shot: no bar', (t) async {
+      final shots = Platform.environment['KRYFO_SHOTS'];
+      if (shots == null) return;
+      await card(
+        t,
+        _small,
+        (room) => Rect.fromLTWH(12, room.height - 140, 200, 60),
+        drawn: true,
+      );
+      final layer = t.binding.renderViews.first.debugLayer! as OffsetLayer;
+      await t.runAsync(() async {
+        final img = await layer.toImage(
+          Offset.zero & t.view.physicalSize,
+          pixelRatio: 1,
+        );
+        final png = await img.toByteData(format: ui.ImageByteFormat.png);
+        Directory(shots).createSync(recursive: true);
+        final name = Platform.environment['KRYFO_SHOT_NAME'] ?? 'nobar';
+        File('$shots/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+      });
+    });
   });
 
   testWidgets('the pill shows over a bar with room, inside the screen', (

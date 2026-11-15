@@ -236,9 +236,11 @@ class RenderMenuPlace extends RenderBox
         ? Size.zero
         : (bar..layout(BoxConstraints(maxWidth: wide), parentUsesSize: true))
               .size;
-    final slot = math.max(_barSlot, barSize.height);
+    // no bar: no room kept for one, the card takes its place
+    final slot = bar == null ? 0.0 : math.max(_barSlot, barSize.height);
+    final gap = bar == null ? 0.0 : _barGap;
     final card = _card;
-    final most = math.max(0.0, s.height - slot - _barGap);
+    final most = math.max(0.0, s.height - slot - gap);
     card?.layout(
       BoxConstraints(maxWidth: wide, maxHeight: most),
       parentUsesSize: true,
@@ -252,12 +254,12 @@ class RenderMenuPlace extends RenderBox
     // each way the two can go: the bar's top, the card's room
     final ways = <(double, double, double, bool)>[
       if (aboveFits) (aboveTop, underTop, s.bottom - underTop, false),
-      if (aboveFits) (aboveTop, s.top, aboveTop - _barGap - s.top, true),
+      if (aboveFits) (aboveTop, s.top, aboveTop - gap - s.top, true),
       if (underFits)
         (
           underTop,
-          underTop + slot + _barGap,
-          s.bottom - (underTop + slot + _barGap),
+          underTop + slot + gap,
+          s.bottom - (underTop + slot + gap),
           false,
         ),
     ];
@@ -269,7 +271,7 @@ class RenderMenuPlace extends RenderBox
       final w = fits.first;
       barTop = w.$1;
       cardAbove = w.$4;
-      cardTop = cardAbove ? w.$1 - _barGap - ch : w.$2;
+      cardTop = cardAbove ? w.$1 - gap - ch : w.$2;
     } else {
       final roomy = ways.isEmpty
           ? null
@@ -283,12 +285,12 @@ class RenderMenuPlace extends RenderBox
         final h = card?.size.height ?? 0;
         barTop = roomy.$1;
         cardAbove = roomy.$4;
-        cardTop = cardAbove ? roomy.$1 - _barGap - h : roomy.$2;
+        cardTop = cardAbove ? roomy.$1 - gap - h : roomy.$2;
       } else {
         // a bubble taller than the screen: the card keeps to the bottom
         // and the bar sits on it, over the bubble
         cardTop = s.bottom - ch;
-        barTop = cardTop - _barGap - slot;
+        barTop = cardTop - gap - slot;
       }
     }
     if (bar != null) {
