@@ -104,6 +104,10 @@ func TestTheFirstChatsBatchGoesFirst(t *testing.T) {
 		runnersGone(t)
 		subSpread, ownStartSpread = old, oldOwn
 	})
+	// the order of the start, not the cap: every address here is live on
+	// the public relay (eleven, past the app's cap of 8, which ranks by
+	// heard and these were all heard alike)
+	setLiveCap(t, 24, time.Hour)
 
 	// seats as a start before this one gave them: batch 0 full, batch 1 two
 	var peers []xid
