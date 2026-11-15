@@ -675,6 +675,8 @@ void main() {
       );
       await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
       await t.pump(const Duration(seconds: 1));
+      // the quote's words show once its spoilers are known: a frame later
+      await t.pump();
       final field = t.widget<TextField>(find.byType(TextField));
       expect(field.controller!.text, 'that one, yes');
       expect(db.quoteReads, 1);
@@ -977,6 +979,8 @@ void main() {
       appState.contacts = [_contact(_anna, nick: 'Anna')];
       await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
       await t.pump(const Duration(seconds: 1));
+      // the quotes' words show once their spoilers are known: a frame later
+      await t.pump();
       for (final word in ['ok', 'Yeah']) {
         final w = t.getRect(find.text(word));
         final q = find
