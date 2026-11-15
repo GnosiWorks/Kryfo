@@ -217,8 +217,11 @@ var sweepWaitHook func()
 // dispatches a fake eose after 7s when a relay stays silent, which would
 // make every probe pass, so that is disabled here: only the relay's own
 // eose counts, or its refusal, which is an answer too.
+// how long a probe waits for its answer. a var for the tests
+var probeWait = 30 * time.Second
+
 func relayResponds(ctx context.Context, r *nostr.Relay, rcvPk string) bool {
-	pctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	pctx, cancel := context.WithTimeout(ctx, probeWait)
 	defer cancel()
 	sub, err := r.Subscribe(pctx, probeFilter(rcvPk, time.Now()),
 		nostr.SubscriptionOptions{MaxWaitForEOSE: time.Duration(math.MaxInt64)})
@@ -2471,10 +2474,17 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				probe := func() bool {
 					asked = time.Now()
 					if !probeProves(u, func() bool { return r.probe(conn, rcvPk) }) {
+						// an onion that stops answering on an open socket:
+						// its clearnet name comes in now, not after the
+						// pings close it
+						myWay.set(wayDown)
 						return false
 					}
 					noteRelayMs(u, time.Since(asked))
 					aliveNow()
+					if covered.Load() {
+						myWay.set(wayUp)
+					}
 					return true
 				}
 				caught := func() {

@@ -311,3 +311,52 @@ func TestRouteAskFewSocketsProbeAtOnce(t *testing.T) {
 		return n >= 2
 	})
 }
+
+// private: the onion socket stays open but stops answering (a dead
+// rendezvous circuit). the first failed probe brings the clearnet name in,
+// not three late pings minutes later; an answering onion sends it back
+func TestAStalledOnionGetsItsClearnetAtTheFirstProbe(t *testing.T) {
+	socks := newSocksStandIn(t)
+	onionRelay := newRelayStandIn(t, 0)
+	clearRelay := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks)
+	onion := "ownstall.onion"
+	socks.mu.Lock()
+	socks.route[onion] = strings.TrimPrefix(onionRelay.url(), "ws://")
+	socks.mu.Unlock()
+	otherFirstHosts.Store(strings.ToLower(strings.TrimPrefix(clearRelay.url(), "ws://")), true)
+	setRelays([]string{"ws://" + onion, clearRelay.url()})
+	oldGrace, oldWait := clearnetGrace, probeWait
+	clearnetGrace, probeWait = time.Hour, 2*time.Second
+	t.Cleanup(func() { clearnetGrace, probeWait = oldGrace, oldWait })
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	peer := newXid(t)
+	rcv := mustRcv(t, peer)
+	go nostrSubscribeRunner(alone(ctx), hex.EncodeToString(peer.pub[:]), mainPair(peer.pub), rcv)
+	waitFor(t, "caught up on the onion", 30*time.Second, func() bool {
+		catchupMu.Lock()
+		defer catchupMu.Unlock()
+		_, done := catchupLast[catchupKey("ws://"+onion, rcv)]
+		return done
+	})
+	time.Sleep(500 * time.Millisecond)
+	if len(clearRelay.snapshot()) != 0 {
+		t.Fatal("the clearnet name dialled while the onion carried")
+	}
+	// the onion stops answering on its open socket; the route is asked
+	onionRelay.mu.Lock()
+	onionRelay.probesQuiet = true
+	onionRelay.mu.Unlock()
+	asked := time.Now()
+	routeAskLive()
+	waitFor(t, "the clearnet name listening", probeWait+10*time.Second, func() bool {
+		return clearRelay.listening()[rcv] > 0
+	})
+	if d := time.Since(asked); d > probeWait+8*time.Second {
+		t.Fatalf("the clearnet name came %s after the ask", d)
+	}
+	if len(onionRelay.snapshot()) != 1 {
+		t.Fatalf("the onion's socket was cycled %d times before its clearnet came", len(onionRelay.snapshot())-1)
+	}
+}
