@@ -683,9 +683,10 @@ class LockCounters {
   );
 
   // after a reboot the uptime clock starts from zero: the whole hold starts
-  // again from the first check that sees the new boot
+  // again from the first check that sees the new boot, or that sees the
+  // clock behind where the hold began (a computer has no boot count)
   LockCounters rebased(int uptime, int boot) {
-    if (holdLen <= 0 || boot == holdBoot) return this;
+    if (holdLen <= 0 || (boot == holdBoot && uptime >= holdStart)) return this;
     return _with(holdStart: uptime, holdBoot: boot);
   }
 
@@ -2070,7 +2071,15 @@ class LockState extends ChangeNotifier {
     if (c.answered) base = base.answered();
     final kind = (r['k'] as num?)?.toInt() ?? 0;
     if (kind == PinKind.wipe || r['lw'] == true) return PinResult.panic;
-    if (base.holdLeft(uptime, boot) > 0) return PinResult.throttled;
+    if (base.holdLeft(uptime, boot) > 0) {
+      // a hold started again after a reboot is kept, as the lock screen does
+      if (base.encode() != _counters.encode()) {
+        _counters = base;
+        await _store.write(_kState, _counters.encode());
+        await _refreshHoldForScreen();
+      }
+      return PinResult.throttled;
+    }
     final primary = _inDecoy
         ? kind == PinKind.decoy
         : kind == PinKind.everyday || r['la'] == true;

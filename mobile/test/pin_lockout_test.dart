@@ -37,7 +37,7 @@ class DesktopClock implements LockClock {
   @override
   Future<int> uptimeMs() async => host.uptimeMs();
   @override
-  Future<int> bootCount() async => -1;
+  Future<int> bootCount() async => host.bootCount();
   void pass(int ms) => sys = sys! + ms;
 }
 
@@ -196,6 +196,36 @@ void main() {
         expect(pinNotTakenLine(l.state), contains('tries'));
       });
 
+      test(
+        'the decoy\'s hidden chats pin on the check keeps the budget',
+        () async {
+          final l = await makeLock({
+            PinSlot.app: (appPin, PinKind.everyday),
+            PinSlot.decoy: (decoyPin, PinKind.decoy),
+            PinSlot.decoyVault: (decoyVaultPin, PinKind.vault),
+          }, clock: clock());
+          l.state.lock();
+          for (var i = 0; i < 3; i++) {
+            await l.state.verifyPin('0000');
+          }
+          expect(await l.state.verifyPin(decoyVaultPin), PinResult.decoy);
+          l.state.inDecoy = true;
+          l.state.inVault = true;
+          expect(await l.state.setupPanicPin('7777'), isTrue);
+          expect(
+            await l.state.confirmPin(decoyVaultPin, changesVault: true),
+            PinResult.normal,
+          );
+          final c = counters(l);
+          expect(c['r'], 0);
+          expect(c['b'], 4);
+          expect(c['q'], isTrue);
+          // the everyday pin is a miss there, as on the lock screen
+          expect(await l.state.confirmPin(appPin), PinResult.invalid);
+          expect(counters(l)['b'], 5);
+        },
+      );
+
       test('the decoy pin on the check keeps the budget', () async {
         final l = await makeLock({
           PinSlot.app: (appPin, PinKind.everyday),
@@ -257,6 +287,62 @@ void main() {
       c.pass(3600001);
       expect(await l.state.verifyPin(appPin), PinResult.normal);
     });
+
+    // a computer has no boot count: a clock behind where the hold began
+    // means a restart, and the whole hold starts again from there
+    Future<Lock> heldAt(DesktopClock c) async {
+      final l = await makeLock(appOnly, clock: c);
+      l.state.lock();
+      for (var i = 0; i < 5; i++) {
+        await l.state.verifyPin('0000');
+      }
+      expect(await l.state.verifyPin(appPin), PinResult.throttled);
+      return l;
+    }
+
+    test('a restart during a hold starts it again, and it ends', () async {
+      final c = DesktopClock(tmp)..sys = 10 * 86400000;
+      final l = await heldAt(c);
+      c.sys = 3600000;
+      final again = await makeLock(null, clock: c, stored: Map.of(l.store.m));
+      expect(await again.state.confirmPin(appPin), PinResult.throttled);
+      // the hold started again is written down at once
+      expect(counters(again)['hs'], 3600000);
+      c.pass(29000);
+      expect(await again.state.verifyPin(appPin), PinResult.throttled);
+      c.pass(2000);
+      expect(await again.state.verifyPin(appPin), PinResult.normal);
+    });
+
+    test(
+      'a hold that ran out before a restart lasts one hold more at most',
+      () async {
+        final c = DesktopClock(tmp)..sys = 10 * 86400000;
+        final l = await heldAt(c);
+        c.pass(60000);
+        c.sys = 3600000;
+        final again = await makeLock(null, clock: c, stored: Map.of(l.store.m));
+        c.pass(31000);
+        expect(await again.state.verifyPin(appPin), PinResult.throttled);
+        c.pass(31000);
+        expect(await again.state.verifyPin(appPin), PinResult.normal);
+      },
+    );
+
+    test(
+      'a hold timed on the process clock starts again on the system\'s',
+      () async {
+        final c = DesktopClock(tmp)..sys = null;
+        final l = await heldAt(c);
+        expect(counters(l)['hb'], -2);
+        c.sys = 3600000;
+        expect(await l.state.verifyPin(appPin), PinResult.throttled);
+        c.pass(29000);
+        expect(await l.state.verifyPin(appPin), PinResult.throttled);
+        c.pass(2000);
+        expect(await l.state.verifyPin(appPin), PinResult.normal);
+      },
+    );
 
     test(
       'a computer whose uptime is unknown counts the process time',

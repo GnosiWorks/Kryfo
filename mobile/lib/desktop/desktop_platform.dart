@@ -248,6 +248,15 @@ class DesktopHost {
     return t != null && t > 0 ? t : _since.elapsedMilliseconds;
   }
 
+  bool get _systemSays {
+    final t = systemUptime();
+    return t != null && t > 0;
+  }
+
+  /// no boot count here: -1 on the system's uptime, -2 on this process's,
+  /// so a hold timed on one clock starts again when read on the other
+  int bootCount() => _systemSays ? -1 : -2;
+
   int processUptimeMs() => _since.elapsedMilliseconds;
 
   /// free bytes where the app keeps its files, null when unread
@@ -324,8 +333,7 @@ Map<String, DesktopAnswer> desktopAnswers(
     'openWifiSettings' ||
     'openAutostartSettings' => false,
     'uptimeMs' => host.uptimeMs(),
-    // no boot counter: unknown, as on a phone that does not say
-    'bootCount' => -1,
+    'bootCount' => host.bootCount(),
     'bootedAtMs' => DateTime.now().millisecondsSinceEpoch - host.uptimeMs(),
     'processUptimeMs' => host.processUptimeMs(),
     'lastExit' => null,
