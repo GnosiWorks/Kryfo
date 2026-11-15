@@ -933,6 +933,10 @@ extension AppStateArrivals on AppState {
     if (isGroup && heard != null && !support.on) {
       await _takeGroupShots(env.groupId!, senderHaloId, heard, db);
     }
+    // and its photo's version: one missed here is asked for
+    if (isGroup && !support.on) {
+      await _groupPhotoHeard(senderHaloId, env, db);
+    }
     // stranger lock + proof-of-work gate (1:1 only, unaccepted senders).
     // a sender a friend introduced is not a stranger: no pow, no cap. they
     // still land in requests and still need an accept to get a reply.

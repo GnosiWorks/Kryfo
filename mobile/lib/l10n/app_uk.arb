@@ -2867,6 +2867,8 @@
   "photoOnlyHereLine": "Його бачите лише ви. Воно залишається на цьому телефоні.",
   "photoOnlyHereLineDesk": "Його бачите лише ви. Воно залишається на цьому комп’ютері.",
   "photoOf": "Фото {name}",
+  "groupPhotoTitle": "Фото групи",
+  "groupPhotoLine": "Його бачать усі в групі, з наскрізним шифруванням.",
   "historyChatStaysShots": "Цей чат лишається на твоєму телефоні, бо в ньому заблоковано знімки екрана.",
   "chatDeviceOlderKryfo": "{name} користується старішою версією Kryfo. Відповідай з телефона до оновлення.",
   "chatDeviceNotYet": "{name} поки не може отримувати повідомлення з цього комп’ютера. Відповідай з телефона.",
@@ -3314,5 +3316,10 @@
   "gifFavEmptyLine": "Утримуй GIF у чаті або у вкладці GIF, щоб додати його сюди.",
   "gifFavMoveEarlier": "Перемістити раніше",
   "gifFavMoveLater": "Перемістити пізніше",
-  "gifFavTileA11y": "Обраний GIF {number}"
+  "gifFavTileA11y": "Обраний GIF {number}",
+  "groupPhotoRowHint": "Його бачать усі в групі",
+  "groupPhotoYouChanged": "Ви змінили фото групи",
+  "groupPhotoTheyChanged": "{name} змінив(-ла) фото групи",
+  "groupPhotoYouRemoved": "Ви прибрали фото групи",
+  "groupPhotoTheyRemoved": "{name} прибрав(-ла) фото групи"
 }

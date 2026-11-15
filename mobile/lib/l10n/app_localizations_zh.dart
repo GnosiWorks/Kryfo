@@ -9981,6 +9981,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => '群组照片';
+
+  @override
+  String get groupPhotoLine => '群组里的每个人都能看到，端到端加密。';
+
+  @override
   String get historyChatStaysShots => '此聊天禁止截屏，所以只留在你的手机上。';
 
   @override
@@ -11611,6 +11617,25 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => '群组里的每个人都能看到';
+
+  @override
+  String get groupPhotoYouChanged => '你更换了群组照片';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name 更换了群组照片';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => '你移除了群组照片';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name 移除了群组照片';
   }
 }
 
@@ -21473,6 +21498,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get groupPhotoTitle => '群組照片';
+
+  @override
+  String get groupPhotoLine => '群組裡的每個人都看得到，端對端加密。';
+
+  @override
   String get historyChatStaysShots => '此聊天禁止截圖，所以只留在你的手機上。';
 
   @override
@@ -23103,5 +23134,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => '群組裡的每個人都看得到';
+
+  @override
+  String get groupPhotoYouChanged => '你更換了群組照片';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name 更換了群組照片';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => '你移除了群組照片';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name 移除了群組照片';
   }
 }

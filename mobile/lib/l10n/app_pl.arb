@@ -2867,6 +2867,8 @@
   "photoOnlyHereLine": "Widzisz je tylko ty. Zostaje na tym telefonie.",
   "photoOnlyHereLineDesk": "Widzisz je tylko ty. Zostaje na tym komputerze.",
   "photoOf": "Zdjęcie: {name}",
+  "groupPhotoTitle": "Zdjęcie grupy",
+  "groupPhotoLine": "Widzą je wszyscy w grupie, szyfrowane end-to-end.",
   "historyChatStaysShots": "Ten czat zostaje na twoim telefonie, bo zrzuty ekranu są w nim zablokowane.",
   "chatDeviceOlderKryfo": "{name} używa starszej wersji Kryfo. Odpowiadaj z telefonu, dopóki nie zaktualizuje.",
   "chatDeviceNotYet": "{name} nie może jeszcze odbierać wiadomości z tego komputera. Odpowiedz z telefonu.",
@@ -3314,5 +3316,10 @@
   "gifFavEmptyLine": "Przytrzymaj GIF w czacie lub w GIF-ach, aby dodać go tutaj.",
   "gifFavMoveEarlier": "Przesuń wcześniej",
   "gifFavMoveLater": "Przesuń później",
-  "gifFavTileA11y": "Ulubiony GIF {number}"
+  "gifFavTileA11y": "Ulubiony GIF {number}",
+  "groupPhotoRowHint": "Widzą je wszyscy w grupie",
+  "groupPhotoYouChanged": "Zmieniasz zdjęcie grupy",
+  "groupPhotoTheyChanged": "{name} zmienia zdjęcie grupy",
+  "groupPhotoYouRemoved": "Usuwasz zdjęcie grupy",
+  "groupPhotoTheyRemoved": "{name} usuwa zdjęcie grupy"
 }

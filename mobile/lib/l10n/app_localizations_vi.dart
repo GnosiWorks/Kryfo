@@ -9981,6 +9981,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Ảnh nhóm';
+
+  @override
+  String get groupPhotoLine => 'Mọi người trong nhóm đều thấy, được mã hóa đầu cuối.';
+
+  @override
   String get historyChatStaysShots => 'Cuộc trò chuyện này ở lại trên điện thoại của bạn vì đã chặn chụp màn hình trong đó.';
 
   @override
@@ -11611,5 +11617,24 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return 'GIF yêu thích $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => 'Mọi người trong nhóm đều thấy';
+
+  @override
+  String get groupPhotoYouChanged => 'Bạn đã đổi ảnh nhóm';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name đã đổi ảnh nhóm';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Bạn đã gỡ ảnh nhóm';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name đã gỡ ảnh nhóm';
   }
 }

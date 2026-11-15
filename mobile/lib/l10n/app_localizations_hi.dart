@@ -10030,6 +10030,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'ग्रुप फ़ोटो';
+
+  @override
+  String get groupPhotoLine => 'इसे ग्रुप में सभी देखते हैं, एंड-टू-एंड एन्क्रिप्टेड।';
+
+  @override
   String get historyChatStaysShots => 'यह चैट आपके फ़ोन पर ही रहती है, क्योंकि इसमें स्क्रीनशॉट रोके गए हैं।';
 
   @override
@@ -11669,5 +11675,24 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return 'पसंदीदा GIF $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => 'इसे ग्रुप में सभी देखते हैं';
+
+  @override
+  String get groupPhotoYouChanged => 'आपने ग्रुप फ़ोटो बदली';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name ने ग्रुप फ़ोटो बदली';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'आपने ग्रुप फ़ोटो हटाई';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name ने ग्रुप फ़ोटो हटाई';
   }
 }

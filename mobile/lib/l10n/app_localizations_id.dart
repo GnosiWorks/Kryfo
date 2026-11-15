@@ -9981,6 +9981,12 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Foto grup';
+
+  @override
+  String get groupPhotoLine => 'Semua anggota grup melihatnya, terenkripsi ujung ke ujung.';
+
+  @override
   String get historyChatStaysShots => 'Obrolan ini tetap di ponselmu karena tangkapan layar diblokir di sini.';
 
   @override
@@ -11611,5 +11617,24 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return 'GIF favorit $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => 'Semua anggota grup melihatnya';
+
+  @override
+  String get groupPhotoYouChanged => 'Anda mengganti foto grup';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name mengganti foto grup';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Anda menghapus foto grup';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name menghapus foto grup';
   }
 }

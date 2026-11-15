@@ -44,6 +44,14 @@ extension AppStatePhotos on AppState {
       for (final d in [s.primary, ?s.vault]) {
         book.addAll(await d.contactPhotos());
       }
+      // a group's photos that will not read cost only those
+      for (final d in [s.primary, ?s.vault]) {
+        try {
+          book.addAll(await d.groupPhotos());
+        } catch (e) {
+          dlog('photo: groups not read (${e.runtimeType})');
+        }
+      }
       book.removeWhere((id, _) => isDevId(id));
       final mine = (await s.primary.myPhoto())?.photo;
       if (mine != null && me.isNotEmpty) book[me] = mine;
@@ -214,6 +222,11 @@ extension AppStatePhotos on AppState {
       unawaited(photoTakeWaiting());
       for (final d in _photoHomes) {
         await d.dropStalePhotoParts(now: now);
+        try {
+          await d.dropStaleGroupPhotoParts(now: now);
+        } catch (e) {
+          dlog('photo: group slices not swept (${e.runtimeType})');
+        }
         for (final (:facts, :peer) in await d.photoPeople()) {
           final want = photoTarget(
             sent: peer.held,

@@ -10156,6 +10156,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Фото группы';
+
+  @override
+  String get groupPhotoLine => 'Его видят все в группе, со сквозным шифрованием.';
+
+  @override
   String get historyChatStaysShots => 'Этот чат остаётся на твоём телефоне, потому что в нём запрещены скриншоты.';
 
   @override
@@ -11813,5 +11819,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return 'Избранный GIF $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => 'Его видят все в группе';
+
+  @override
+  String get groupPhotoYouChanged => 'Вы сменили фото группы';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name сменил(а) фото группы';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Вы убрали фото группы';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name убрал(а) фото группы';
   }
 }

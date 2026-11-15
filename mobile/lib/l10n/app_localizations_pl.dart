@@ -10182,6 +10182,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Zdjęcie grupy';
+
+  @override
+  String get groupPhotoLine => 'Widzą je wszyscy w grupie, szyfrowane end-to-end.';
+
+  @override
   String get historyChatStaysShots => 'Ten czat zostaje na twoim telefonie, bo zrzuty ekranu są w nim zablokowane.';
 
   @override
@@ -11847,5 +11853,24 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return 'Ulubiony GIF $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => 'Widzą je wszyscy w grupie';
+
+  @override
+  String get groupPhotoYouChanged => 'Zmieniasz zdjęcie grupy';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name zmienia zdjęcie grupy';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Usuwasz zdjęcie grupy';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name usuwa zdjęcie grupy';
   }
 }

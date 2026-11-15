@@ -2867,6 +2867,8 @@
   "photoOnlyHereLine": "فقط خودتان آن را می‌بینید. روی این گوشی می‌ماند.",
   "photoOnlyHereLineDesk": "فقط خودتان آن را می‌بینید. روی این رایانه می‌ماند.",
   "photoOf": "عکس {name}",
+  "groupPhotoTitle": "عکس گروه",
+  "groupPhotoLine": "همه اعضای گروه آن را می‌بینند، با رمزگذاری سرتاسری.",
   "historyChatStaysShots": "این گفت‌وگو روی گوشی شما می‌ماند، چون اسکرین‌شات در آن مسدود است.",
   "chatDeviceOlderKryfo": "{name} از نسخهٔ قدیمی‌تر Kryfo استفاده می‌کند. تا وقتی به‌روزرسانی کند، از گوشی خود پاسخ دهید.",
   "chatDeviceNotYet": "{name} هنوز نمی‌تواند از این رایانه پیام بگیرد. از گوشی خود پاسخ دهید.",
@@ -3314,5 +3316,10 @@
   "gifFavEmptyLine": "برای افزودن به اینجا، یک GIF را در گفتگو یا در GIFها نگه دارید.",
   "gifFavMoveEarlier": "جابه‌جایی به قبل",
   "gifFavMoveLater": "جابه‌جایی به بعد",
-  "gifFavTileA11y": "GIF برگزیده {number}"
+  "gifFavTileA11y": "GIF برگزیده {number}",
+  "groupPhotoRowHint": "همه اعضای گروه آن را می‌بینند",
+  "groupPhotoYouChanged": "عکس گروه را عوض کردید",
+  "groupPhotoTheyChanged": "⁨{name}⁩ عکس گروه را عوض کرد",
+  "groupPhotoYouRemoved": "عکس گروه را برداشتید",
+  "groupPhotoTheyRemoved": "⁨{name}⁩ عکس گروه را برداشت"
 }

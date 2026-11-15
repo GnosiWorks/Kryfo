@@ -2867,6 +2867,8 @@
   "photoOnlyHereLine": "Toi seul la vois. Elle reste sur ce téléphone.",
   "photoOnlyHereLineDesk": "Toi seul la vois. Elle reste sur cet ordinateur.",
   "photoOf": "Photo de {name}",
+  "groupPhotoTitle": "Photo du groupe",
+  "groupPhotoLine": "Tout le groupe la voit, chiffrée de bout en bout.",
   "historyChatStaysShots": "Cette discussion reste sur votre téléphone, car les captures d’écran y sont bloquées.",
   "chatDeviceOlderKryfo": "{name} utilise une version plus ancienne de Kryfo. Répondez depuis votre téléphone jusqu'à sa mise à jour.",
   "chatDeviceNotYet": "{name} ne peut pas encore recevoir de messages depuis cet ordinateur. Répondez depuis votre téléphone.",
@@ -3314,5 +3316,10 @@
   "gifFavEmptyLine": "Maintenez un GIF dans une discussion ou dans GIF pour l’ajouter ici.",
   "gifFavMoveEarlier": "Avancer",
   "gifFavMoveLater": "Reculer",
-  "gifFavTileA11y": "GIF favori {number}"
+  "gifFavTileA11y": "GIF favori {number}",
+  "groupPhotoRowHint": "Tout le groupe la voit",
+  "groupPhotoYouChanged": "Vous avez changé la photo du groupe",
+  "groupPhotoTheyChanged": "{name} a changé la photo du groupe",
+  "groupPhotoYouRemoved": "Vous avez retiré la photo du groupe",
+  "groupPhotoTheyRemoved": "{name} a retiré la photo du groupe"
 }

@@ -10252,6 +10252,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'صورة المجموعة';
+
+  @override
+  String get groupPhotoLine => 'يراها كل من في المجموعة، مشفّرة من طرف إلى طرف.';
+
+  @override
   String get historyChatStaysShots => 'تبقى هذه المحادثة على هاتفك لأن لقطات الشاشة محظورة فيها.';
 
   @override
@@ -11921,5 +11927,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return 'صورة GIF مفضلة $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => 'يراها كل من في المجموعة';
+
+  @override
+  String get groupPhotoYouChanged => 'غيّرت صورة المجموعة';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return 'غيّر ⁨$name⁩ صورة المجموعة';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'أزلت صورة المجموعة';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return 'أزال ⁨$name⁩ صورة المجموعة';
   }
 }

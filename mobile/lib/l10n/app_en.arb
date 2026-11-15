@@ -13553,6 +13553,14 @@
       }
     }
   },
+  "groupPhotoTitle": "Group photo",
+  "@groupPhotoTitle": {
+    "description": "screens/group_info_screen.dart: title of the sheet for the group's photo, which only its admin sets"
+  },
+  "groupPhotoLine": "Everyone in the group sees it, end to end encrypted.",
+  "@groupPhotoLine": {
+    "description": "screens/group_info_screen.dart: who sees the group's photo"
+  },
   "historyChatStaysShots": "This chat stays on your phone because screenshots are blocked in it.",
   "@historyChatStaysShots": {
     "description": "devices/history_import.dart: on a newly linked device, for a chat that stayed on the phone because screenshot blocking is on in it"
@@ -15877,6 +15885,36 @@
     "description": "gifs/gif_fav_panel.dart: screen reader label of a favourite in the grid. number is its place, already formatted",
     "placeholders": {
       "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPhotoRowHint": "Everyone in the group sees it",
+  "@groupPhotoRowHint": {
+    "description": "screens/group_info_screen.dart: hint under the admin's \"Set a photo\" row on group info"
+  },
+  "groupPhotoYouChanged": "You changed the group photo",
+  "@groupPhotoYouChanged": {
+    "description": "screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin set a new group photo"
+  },
+  "groupPhotoTheyChanged": "{name} changed the group photo",
+  "@groupPhotoTheyChanged": {
+    "description": "screens/group_chat_screen.dart: the same line on a member's phone, name is the admin",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPhotoYouRemoved": "You removed the group photo",
+  "@groupPhotoYouRemoved": {
+    "description": "screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin took the group photo away"
+  },
+  "groupPhotoTheyRemoved": "{name} removed the group photo",
+  "@groupPhotoTheyRemoved": {
+    "description": "screens/group_chat_screen.dart: the same line on a member's phone, name is the admin",
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }

@@ -10029,6 +10029,12 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'عکس گروه';
+
+  @override
+  String get groupPhotoLine => 'همه اعضای گروه آن را می‌بینند، با رمزگذاری سرتاسری.';
+
+  @override
   String get historyChatStaysShots => 'این گفت‌وگو روی گوشی شما می‌ماند، چون اسکرین‌شات در آن مسدود است.';
 
   @override
@@ -11661,5 +11667,24 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String gifFavTileA11y(String number) {
     return 'GIF برگزیده $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => 'همه اعضای گروه آن را می‌بینند';
+
+  @override
+  String get groupPhotoYouChanged => 'عکس گروه را عوض کردید';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '⁨$name⁩ عکس گروه را عوض کرد';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'عکس گروه را برداشتید';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '⁨$name⁩ عکس گروه را برداشت';
   }
 }

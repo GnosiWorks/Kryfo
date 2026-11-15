@@ -285,6 +285,18 @@ extension AppStateGroupLanes on AppState {
         final gc = un != null || fr != null || wr != null
             ? null
             : GroupControl.fromWire(AppState._jsonOf(r['ctl']));
+        // a photo's slice waits with no bytes: they are read as it goes,
+        // and one a newer photo or a take-back replaced goes nowhere
+        final GroupControl? sends;
+        if (gc != null && gc.type == kGroupPhotoCtl) {
+          sends = await _groupPhotoFilled(d, groupId, gc);
+          if (sends == null) {
+            await d.dropGroupCtl(id);
+            continue;
+          }
+        } else {
+          sends = gc;
+        }
         // no longer theirs to get: the next one goes. a take-back is kept
         // only where it can still go: members who left, were taken out, or
         // saw us leave or be taken out may hold the message yet, and act
@@ -334,7 +346,7 @@ extension AppStateGroupLanes on AppState {
             await wrapMessage(
               '',
               groupId: groupId,
-              groupControl: gc,
+              groupControl: sends,
               unsend: un,
               edit: edit == null
                   ? null

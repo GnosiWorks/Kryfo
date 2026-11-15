@@ -21,7 +21,8 @@ class HaloDb
         _NotifRows,
         _DraftRows,
         _GroupShotsRows,
-        _PhotoRows
+        _PhotoRows,
+        _GroupPhotoRows
     implements GroupOwedStore {
   HaloDb([this.container = HaloContainer.everyday]);
 
@@ -997,6 +998,8 @@ class HaloDb
     } catch (e) {
       dlog('heal: tables not made (${e.runtimeType})');
     }
+    // a group's photo (group_photo.dart): no version step either
+    await groupPhotoTablesAtOpen(_db!);
     // our unsends and edits kept for a contact's restore (restore_undo.dart)
     try {
       await takenTablesAtOpen(_db!);

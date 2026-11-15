@@ -2867,6 +2867,8 @@
   "photoOnlyHereLine": "इसे सिर्फ़ आप देखते हैं। यह इसी फ़ोन पर रहती है।",
   "photoOnlyHereLineDesk": "इसे सिर्फ़ आप देखते हैं। यह इसी कंप्यूटर पर रहती है।",
   "photoOf": "{name} की फ़ोटो",
+  "groupPhotoTitle": "ग्रुप फ़ोटो",
+  "groupPhotoLine": "इसे ग्रुप में सभी देखते हैं, एंड-टू-एंड एन्क्रिप्टेड।",
   "historyChatStaysShots": "यह चैट आपके फ़ोन पर ही रहती है, क्योंकि इसमें स्क्रीनशॉट रोके गए हैं।",
   "chatDeviceOlderKryfo": "{name} Kryfo का पुराना संस्करण इस्तेमाल करते हैं। उनके अपडेट करने तक अपने फ़ोन से जवाब दें।",
   "chatDeviceNotYet": "{name} अभी इस कंप्यूटर से मैसेज नहीं पा सकते। अपने फ़ोन से जवाब दें।",
@@ -3314,5 +3316,10 @@
   "gifFavEmptyLine": "यहाँ जोड़ने के लिए किसी चैट में या GIF में किसी GIF को दबाकर रखें।",
   "gifFavMoveEarlier": "पहले ले जाएँ",
   "gifFavMoveLater": "बाद में ले जाएँ",
-  "gifFavTileA11y": "पसंदीदा GIF {number}"
+  "gifFavTileA11y": "पसंदीदा GIF {number}",
+  "groupPhotoRowHint": "इसे ग्रुप में सभी देखते हैं",
+  "groupPhotoYouChanged": "आपने ग्रुप फ़ोटो बदली",
+  "groupPhotoTheyChanged": "{name} ने ग्रुप फ़ोटो बदली",
+  "groupPhotoYouRemoved": "आपने ग्रुप फ़ोटो हटाई",
+  "groupPhotoTheyRemoved": "{name} ने ग्रुप फ़ोटो हटाई"
 }

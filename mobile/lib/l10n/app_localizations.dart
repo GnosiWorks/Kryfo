@@ -17494,6 +17494,18 @@ abstract class AppLocalizations {
   /// **'Photo of {name}'**
   String photoOf(Object name);
 
+  /// screens/group_info_screen.dart: title of the sheet for the group's photo, which only its admin sets
+  ///
+  /// In en, this message translates to:
+  /// **'Group photo'**
+  String get groupPhotoTitle;
+
+  /// screens/group_info_screen.dart: who sees the group's photo
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it, end to end encrypted.'**
+  String get groupPhotoLine;
+
   /// devices/history_import.dart: on a newly linked device, for a chat that stayed on the phone because screenshot blocking is on in it
   ///
   /// In en, this message translates to:
@@ -20181,6 +20193,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favourite GIF {number}'**
   String gifFavTileA11y(String number);
+
+  /// screens/group_info_screen.dart: hint under the admin's "Set a photo" row on group info
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it'**
+  String get groupPhotoRowHint;
+
+  /// screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin set a new group photo
+  ///
+  /// In en, this message translates to:
+  /// **'You changed the group photo'**
+  String get groupPhotoYouChanged;
+
+  /// screens/group_chat_screen.dart: the same line on a member's phone, name is the admin
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the group photo'**
+  String groupPhotoTheyChanged(String name);
+
+  /// screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin took the group photo away
+  ///
+  /// In en, this message translates to:
+  /// **'You removed the group photo'**
+  String get groupPhotoYouRemoved;
+
+  /// screens/group_chat_screen.dart: the same line on a member's phone, name is the admin
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed the group photo'**
+  String groupPhotoTheyRemoved(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
