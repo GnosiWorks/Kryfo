@@ -534,7 +534,7 @@ open class MainActivity : FlutterFragmentActivity() {
             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/video")
                 .setMethodCallHandler { call, result -> v.handle(call, result) }
         }
-        pdfs = PdfPages().also { d ->
+        pdfs = PdfPages(applicationContext).also { d ->
             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/pdf")
                 .setMethodCallHandler { call, result -> d.handle(call, result) }
         }

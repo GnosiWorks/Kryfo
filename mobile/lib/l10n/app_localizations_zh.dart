@@ -8157,12 +8157,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => '发送这个文件？';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '发送这 $count 个文件？',
-      one: '发送这个文件？',
     );
     return '$_temp0';
   }
@@ -9365,6 +9367,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devicesNotUsedYet => '还没用过';
 
   @override
+  String get devicesUnlinksToday => '今天不打开就会解除关联';
+
+  @override
+  String get devicesUnlinksTomorrow => '明天不打开就会解除关联';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9373,8 +9381,6 @@ class AppLocalizationsZh extends AppLocalizations {
       days,
       locale: localeName,
       other: '$daysString 天内不打开就会解除关联',
-      one: '明天不打开就会解除关联',
-      zero: '今天不打开就会解除关联',
     );
     return '$_temp0';
   }
@@ -19885,12 +19891,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get shareSendFile => '傳送這個檔案？';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '傳送這 $count 個檔案？',
-      one: '傳送這個檔案？',
     );
     return '$_temp0';
   }
@@ -21093,6 +21101,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devicesNotUsedYet => '還沒用過';
 
   @override
+  String get devicesUnlinksToday => '今天不開啟就會解除連結';
+
+  @override
+  String get devicesUnlinksTomorrow => '明天不開啟就會解除連結';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -21101,8 +21115,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       days,
       locale: localeName,
       other: '$daysString 天內不開啟就會解除連結',
-      one: '明天不開啟就會解除連結',
-      zero: '今天不開啟就會解除連結',
     );
     return '$_temp0';
   }

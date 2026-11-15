@@ -8207,12 +8207,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Diese Datei senden?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Diese $count Dateien senden?',
-      one: 'Diese Datei senden?',
     );
     return '$_temp0';
   }
@@ -9420,6 +9422,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicesNotUsedYet => 'Noch nicht benutzt';
 
   @override
+  String get devicesUnlinksToday => 'Wird heute getrennt, wenn du es nicht öffnest';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Wird morgen getrennt, wenn du es nicht öffnest';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9428,8 +9436,6 @@ class AppLocalizationsDe extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Wird in $daysString Tagen getrennt, wenn du es nicht öffnest',
-      one: 'Wird morgen getrennt, wenn du es nicht öffnest',
-      zero: 'Wird heute getrennt, wenn du es nicht öffnest',
     );
     return '$_temp0';
   }

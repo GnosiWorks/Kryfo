@@ -11,6 +11,18 @@ import android.os.Looper
 import android.os.Process
 import java.io.File
 
+// the name of the process this runs in, "" when it cannot be read
+fun currentProcessName(): String =
+    if (Build.VERSION.SDK_INT >= 28) {
+        Application.getProcessName()
+    } else {
+        try {
+            File("/proc/self/cmdline").readText().substringBefore('\u0000')
+        } catch (e: Exception) {
+            ""
+        }
+    }
+
 // the app's first screen again, in a new process. this screen runs in a
 // process of its own, so it outlives the one it ends: the app's process is
 // killed, its first screen started in a fresh one, and this process goes too
@@ -37,18 +49,7 @@ class ReopenActivity : Activity() {
         }
 
         // the application skips its own start in this process
-        fun inOwnProcess(): Boolean {
-            val name = if (Build.VERSION.SDK_INT >= 28) {
-                Application.getProcessName()
-            } else {
-                try {
-                    File("/proc/self/cmdline").readText().substringBefore('\u0000')
-                } catch (e: Exception) {
-                    ""
-                }
-            }
-            return name.endsWith(PROCESS)
-        }
+        fun inOwnProcess(): Boolean = currentProcessName().endsWith(PROCESS)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
