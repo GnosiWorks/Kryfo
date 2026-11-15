@@ -558,7 +558,7 @@ Future<HistoryOutgoing> exportHistory({
         if (page.isEmpty) break;
         after = page.last['id'] as int;
         // the copy carries plain words only: a spoiler's are not among them
-        final keep = await maskSpoilerRows(db, [
+        final keep = await maskSpoilerRows(db, rethrowErrors: true, [
           for (final m in page)
             // timed messages burn where they are
             if (m['burn_at'] == null &&

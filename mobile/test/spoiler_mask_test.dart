@@ -115,13 +115,20 @@ void main() {
   test(
     'forwarded words come without a spoiler\'s, read first if need be',
     () async {
+      const k = (uid: 'u1', chat: 'bob', from: 'bob');
       final cache = FormatCache(
         read: (keys) async => {for (final k in keys.keys) k: _bruce},
+        readChat: (chat) async => {k: (_said, _bruce)},
       );
-      const k = (uid: 'u1', chat: 'bob', from: 'bob');
       // nothing held yet: it is read before the words go
       expect(await cache.maskedNow(k, _said), _hidden);
       expect(await cache.maskedNow(null, 'plain'), 'plain');
+      // a read that fails sends none of the words
+      final broken = FormatCache(
+        read: (keys) async => {},
+        readChat: (chat) async => null,
+      );
+      expect(await broken.maskedNow(k, _said), kSpoilerMask);
     },
   );
 
@@ -289,6 +296,33 @@ void main() {
       final rows = await db.query('messages', orderBy: 'id');
       final out = await maskSpoilerRows(db, rows);
       expect([for (final r in out) r['plaintext']], [_hidden, _hidden, _said]);
+    }, skip: skip);
+
+    test('a store that fails to say hides the words of every row that could '
+        'have ranges', () async {
+      // a table the reads cannot use: every read of it fails
+      await db.execute('DROP TABLE msg_format');
+      await db.execute('CREATE TABLE msg_format (msg_uid TEXT, chat TEXT)');
+      expect((await d.lastMessages())['bob']!['plaintext'], kSpoilerMask);
+      await db.update('messages', {'saved': 1}, where: "peer_id = 'bob'");
+      expect(
+        [for (final r in await d.savedMessages()) r['plaintext']],
+        [kSpoilerMask],
+      );
+      // a search finds nothing it cannot show
+      expect(await d.searchMessages('killer', SearchKind.all), isEmpty);
+      // a row with no uid carries no ranges: as it is
+      final rows = [
+        {'peer_id': 'bob', 'direction': 'in', 'plaintext': 'plain'},
+        {...(await db.query('messages', where: 'id = 1')).first},
+      ];
+      final out = await maskSpoilerRows(db, rows);
+      expect([for (final r in out) r['plaintext']], ['plain', kSpoilerMask]);
+      // the history copy for a linked computer stops instead
+      await expectLater(
+        maskSpoilerRows(db, rows, rethrowErrors: true),
+        throwsA(anything),
+      );
     }, skip: skip);
 
     test('a store with no formatting yet hands the rows back', () async {

@@ -190,13 +190,23 @@ Future<List<Map<String, Object?>>> maskSpoilerRows(
   List<Map<String, Object?>> rows, {
   String schema = 'main',
   String col = 'plaintext',
+  // a copy that leaves the phone: an error stops it, to be tried again
+  bool rethrowErrors = false,
 }) async {
   try {
     return await _maskRows(db, rows, schema, col);
   } catch (e) {
-    // a store that cannot say: its rows as they are, never a failed list
+    if (rethrowErrors) rethrow;
+    // a store that cannot say: every row that could carry ranges shows
+    // none of its words, the list still loads
     dlog('format: rows not masked (${e.runtimeType})');
-    return rows;
+    return [
+      for (final r in rows)
+        if (formatKeyOfRow(r) != null && r[col] is String)
+          {...r, col: kSpoilerMask}
+        else
+          r,
+    ];
   }
 }
 

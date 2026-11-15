@@ -90,8 +90,11 @@ class FormatCache extends ChangeNotifier {
   Future<String> maskedNow(FormatKey? k, String text) async {
     final now = masked(k, text);
     if (now != null || k == null) return now ?? text;
-    final got = await read({k: text});
-    return maskSpoilers(text, got[k] ?? const []);
+    // the chat's ranges, read as one: a read that fails sends no words of it
+    final got = await readChat(k.chat);
+    if (got == null) return kSpoilerMask;
+    final kept = got[k];
+    return kept != null && kept.$1 == text ? maskSpoilers(text, kept.$2) : text;
   }
 
   /// what a send of ours just kept, so the bubble draws it at once
