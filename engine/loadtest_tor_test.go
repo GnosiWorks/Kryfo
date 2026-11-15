@@ -473,10 +473,12 @@ func TestLoadTor(t *testing.T) {
 			k = 100 + rng.Intn(201)
 		}
 		for j := 0; j < k; j++ {
-			m := mark()
+			// the stamp drawn here, in TestLoadRelay's order, so the
+			// markers are the seeded store's
+			m, at := mark(), back()
 			kindOf[m] = a.kind
 			want = append(want, m)
-			jobs = append(jobs, func() nostr.Event { return a.make(t, m, back()) })
+			jobs = append(jobs, func() nostr.Event { return a.make(t, m, at) })
 		}
 	}
 	cache := filepath.Join(os.Getenv("LT_CACHE"), "lt-"+strconv.Itoa(n)+"-v1")
