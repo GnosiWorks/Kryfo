@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
 
+import '../cjk_locale.dart' show withHan;
 import '../l10n/l10n.dart';
 import '../lock_guard.dart' show LockGuard;
 import '../lock_state.dart' show lockState;
@@ -84,6 +85,13 @@ LockGuard? linkGuardForTest;
 
 enum _Block { text, quote, list, code }
 
+/// past this many code units, or lines, a message's formatting is not drawn
+const kFormatDrawMost = 8000;
+const kFormatLinesMost = 200;
+
+/// the dots one bubble's spoilers draw in a frame, all of them together
+const kSpoilerDotsMost = 1500;
+
 class FormattedText extends StatelessWidget {
   final String text;
   final List<FormatSpan> spans;
@@ -104,6 +112,17 @@ class FormattedText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // a very long one is drawn plain, its spoilers masked: what it costs to
+    // draw stays bounded whatever a contact sends
+    if (text.length > kFormatDrawMost ||
+        '\n'.allMatches(text).length >= kFormatLinesMost) {
+      final shown = maskSpoilers(text, spans);
+      return Text(
+        shown,
+        style: withHan(style, shown),
+        textDirection: writtenDir(shown),
+      );
+    }
     // whole lines, each with the block it is in
     final lines = <(int, int, _Block, FormatSpan?)>[];
     var l = 0;
@@ -245,11 +264,14 @@ class _InlineFormattedState extends State<InlineFormatted>
     with TickerProviderStateMixin {
   final _textKey = GlobalKey();
   final List<GestureRecognizer> _taps = [];
-  // the dots' drift
-  late final AnimationController _drift = AnimationController(
+  // the dots' drift, made only for words with a spoiler
+  AnimationController? _driftC;
+  AnimationController get _drift => _driftC ??= AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
   );
+  // where the closed words sit, worked out once per layout
+  final _boxes = SpoilerBoxes();
   // spoilers opening: start offset to (controller, where the finger was)
   final Map<int, (AnimationController, Offset?)> _opening = {};
 
@@ -268,7 +290,7 @@ class _InlineFormattedState extends State<InlineFormatted>
   void dispose() {
     lockState.removeListener(_lockChanged);
     _drop();
-    _drift.dispose();
+    _driftC?.dispose();
     for (final o in _opening.values) {
       o.$1.dispose();
     }
@@ -378,7 +400,7 @@ class _InlineFormattedState extends State<InlineFormatted>
       textDirection: writtenDir(t.substring(a, b)),
     );
     if (hidden.isEmpty) {
-      if (_drift.isAnimating) _drift.stop();
+      if (_driftC?.isAnimating ?? false) _driftC!.stop();
       return rich;
     }
     final still = motionStill(context);
@@ -387,6 +409,7 @@ class _InlineFormattedState extends State<InlineFormatted>
     return CustomPaint(
       foregroundPainter: SpoilerDots(
         textKey: _textKey,
+        boxes: _boxes,
         ranges: hidden,
         drift: _drift,
         opening: {
@@ -439,8 +462,58 @@ class _InlineFormattedState extends State<InlineFormatted>
 
 /// the dots over closed spoilers: a soft ground and two drifting grids of
 /// dots. one opening clears from the finger outwards
+/// the boxes of a paragraph's closed words, kept while its layout and the
+/// ranges stay the same: a frame of drift never asks the paragraph again
+class SpoilerBoxes {
+  Size? _size;
+  List<(int, int, int)>? _ranges;
+  List<List<TextBox>> _boxes = const [];
+  // the dots each box draws, out of the bubble's kSpoilerDotsMost
+  List<List<int>> _dots = const [];
+
+  void _update(RenderParagraph para, List<(int, int, int)> ranges) {
+    if (_size == para.size &&
+        _ranges != null &&
+        _ranges!.length == ranges.length &&
+        Iterable.generate(
+          ranges.length,
+        ).every((i) => _ranges![i] == ranges[i])) {
+      return;
+    }
+    _size = para.size;
+    _ranges = ranges;
+    _boxes = [
+      for (final (from, to, _) in ranges)
+        para.getBoxesForSelection(
+          TextSelection(baseOffset: from, extentOffset: to),
+        ),
+    ];
+    final want = [
+      for (final bs in _boxes)
+        [
+          for (final b in bs)
+            (b.toRect().inflate(1.5).size.width *
+                    b.toRect().inflate(1.5).size.height /
+                    14)
+                .round()
+                .clamp(4, 400),
+        ],
+    ];
+    final total = want.fold<int>(0, (n, l) => n + l.fold(0, (m, x) => m + x));
+    final scale = total <= kSpoilerDotsMost ? 1.0 : kSpoilerDotsMost / total;
+    _dots = [
+      for (final l in want) [for (final n in l) (n * scale).floor()],
+    ];
+  }
+
+  /// the dots drawn in the last frame, for tests
+  @visibleForTesting
+  int get dots => _dots.fold(0, (n, l) => n + l.fold(0, (m, x) => m + x));
+}
+
 class SpoilerDots extends CustomPainter {
   final GlobalKey textKey;
+  final SpoilerBoxes boxes;
   final List<(int, int, int)> ranges;
   final Animation<double> drift;
   // spoiler start to (how far open, where the finger was)
@@ -449,6 +522,7 @@ class SpoilerDots extends CustomPainter {
   final Color ground;
   SpoilerDots({
     required this.textKey,
+    required this.boxes,
     required this.ranges,
     required this.drift,
     required this.opening,
@@ -463,10 +537,10 @@ class SpoilerDots extends CustomPainter {
     if (ro is! RenderParagraph || !ro.hasSize) return;
     final para = ro;
     final phase = drift.value * 2 * math.pi;
-    for (final (from, to, start) in ranges) {
-      final boxes = para.getBoxesForSelection(
-        TextSelection(baseOffset: from, extentOffset: to),
-      );
+    boxes._update(para, ranges);
+    for (final (ri, (_, _, start)) in ranges.indexed) {
+      final boxes = this.boxes._boxes[ri];
+      final dots = this.boxes._dots[ri];
       final open = opening[start];
       final p = open?.$1 ?? 0;
       Offset? finger = open?.$2;
@@ -500,7 +574,7 @@ class SpoilerDots extends CustomPainter {
           );
         }
         final rnd = math.Random(start * 31 + i);
-        final n = (r.width * r.height / 14).round().clamp(4, 400);
+        final n = dots[i];
         final paint = Paint();
         for (var k = 0; k < n; k++) {
           final bx = r.left + rnd.nextDouble() * r.width;

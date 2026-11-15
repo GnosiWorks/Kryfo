@@ -199,4 +199,42 @@ void main() {
     expect(linkWordsAreAddress('the spot', 'https://osm.org'), isFalse);
     expect(linkWordsAreAddress('bank.com', 'https://evil.example'), isFalse);
   });
+
+  testWidgets('a very long one draws plain, its spoilers masked', (t) async {
+    final lines = [for (var i = 0; i < 300; i++) '• line $i'];
+    final text = lines.join('\n');
+    final spans = [
+      for (var i = 0, at = 0; i < lines.length; at += lines[i].length + 1, i++)
+        FormatSpan(Fmt.list, at, at + lines[i].length),
+      const FormatSpan(Fmt.spoiler, 2, 8),
+    ];
+    await t.pumpWidget(_app(SingleChildScrollView(child: _text(text, spans))));
+    expect(find.byType(InlineFormatted), findsNothing);
+    expect(find.textContaining('line 0'), findsNothing);
+    expect(find.textContaining('• $kSpoilerMask'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('many spoilers draw at most kSpoilerDotsMost dots a frame', (
+    t,
+  ) async {
+    final text = List.filled(200, 'hidden words here').join(' ');
+    final spans = [
+      for (var i = 0; i < 200; i++)
+        FormatSpan(Fmt.spoiler, i * 18, i * 18 + 17),
+    ];
+    await t.pumpWidget(_app(SingleChildScrollView(child: _text(text, spans))));
+    await t.pump(const Duration(milliseconds: 50));
+    final painter = t
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((c) => c.foregroundPainter)
+        .whereType<SpoilerDots>()
+        .single;
+    expect(painter.boxes.dots, greaterThan(0));
+    expect(painter.boxes.dots, lessThanOrEqualTo(kSpoilerDotsMost));
+    // the next frames of drift ask the paragraph for nothing new
+    await t.pump(const Duration(milliseconds: 50));
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
 }
