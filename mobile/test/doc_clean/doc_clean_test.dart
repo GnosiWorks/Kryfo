@@ -361,6 +361,18 @@ void main() {
       expect(docReadsClean(DocKind.pdf, MemorySource(b), out), isTrue);
     });
 
+    test('a page thumbnail goes, the page stays', () {
+      final b = _pdf(thumb: true);
+      expect(latin1.decode(b), contains('before the redaction'));
+      final cut = _clean(DocKind.pdf, b);
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+      final s = latin1.decode(cut.out!.toBytes(MemorySource(b)));
+      expect(s.contains('before the redaction'), isFalse);
+      expect(s.contains('/Thumb'), isFalse);
+      expect(s, contains('BT /F1 12 Tf (Hello) Tj ET'));
+      expect(cut.removed, contains(DocTrace.preview));
+    });
+
     test('a locked pdf is refused as locked, a signed one as signed', () {
       expect(_clean(DocKind.pdf, _pdf(encrypt: true)).fail, DocFail.locked);
       expect(_clean(DocKind.pdf, _pdf(signed: true)).fail, DocFail.signed);
@@ -776,16 +788,18 @@ Uint8List _pdf({
   bool encrypt = false,
   bool signed = false,
   bool badXref = false,
+  bool thumb = false,
 }) {
   final objs = <String>[
     '<< /Type /Catalog /Pages 2 0 R /Metadata 6 0 R${signed ? ' /AcroForm << /Fields [8 0 R] /SigFlags 3 >>' : ''} >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Annots [7 0 R << /Type /Annot /Subtype /Highlight /Rect [1 1 2 2] /T (Jane Inline) /M (D:20260103) >>] '
-        '/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> /LastModified (D:20260102) >>',
+        '/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> /LastModified (D:20260102)${thumb ? ' /Thumb 8 0 R' : ''} >>',
     'STREAM:BT /F1 12 Tf (Hello) Tj ET',
     '<< /Author (Jane Doe) /Creator (Writer) /Producer (LibreOffice) /CreationDate (D:20260102030405) >>',
     'STREAM:<?xpacket begin=""?><x:xmpmeta xmlns:x="adobe:ns:meta/"><dc:creator>Jane Doe</dc:creator></x:xmpmeta><?xpacket end="w"?>',
     '<< /Type /Annot /Subtype /Text /Rect [10 10 20 20] /T (Jane Doe) /M (D:20260102) /Contents (fix this) >>',
+    if (thumb) 'STREAM:the page before the redaction',
     if (signed)
       '<< /FT /Sig /T (sig) /V << /Type /Sig /ByteRange [0 1 2 3] /Contents <00> /Name (Jane Doe) >> >>',
   ];

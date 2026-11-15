@@ -5,7 +5,7 @@
 // producer, dates), every xmp packet, older saved versions appended to the
 // file, unused objects, the linearization hints, app private data. what is
 // changed on the way: comment authors read "Author", comment and page
-// dates go, the document id is new, a jpeg's own exif is stripped. the
+// dates and page thumbnails go, the document id is new, a jpeg's own exif is stripped. the
 // pages, fonts, pictures and forms are copied byte for byte. a locked or
 // signed pdf is refused: the clean would need its key, or break the seal
 import 'dart:convert';
@@ -1049,6 +1049,10 @@ class _Pdf {
     if (meta != null) _readXmp(meta);
     if (m.remove('PieceInfo') != null) removed.add(DocTrace.app);
     if (m.remove('LastModified') != null) removed.add(DocTrace.dates);
+    // a page's thumbnail is a picture of the page as it once was: an edit
+    // or a redaction saved over the file does not draw it again. readers
+    // draw their own
+    if (m.remove('Thumb') != null) removed.add(DocTrace.preview);
     final sub = m['Subtype'];
     if (sub is PName && _markup.contains(sub.v)) {
       final t = deref(m['T']);
