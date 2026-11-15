@@ -85,8 +85,10 @@ void main() {
     });
 
     test('the forger\'s ranges never land on alice\'s or ours', () async {
-      await keepArrivedFormat(d, alice, const [FormatSpan(Fmt.bold, 0, 5)]);
-      await keepArrivedFormat(d, mallory, link);
+      await keepArrivedFormat(d, alice, 'hello world', const [
+        FormatSpan(Fmt.bold, 0, 5),
+      ]);
+      await keepArrivedFormat(d, mallory, 'hello world', link);
       final got = await formatsOn(d, {
         alice: 'hello world',
         ours: 'hello world',
@@ -98,8 +100,10 @@ void main() {
     });
 
     test('the forged twin going takes only its own ranges', () async {
-      await keepArrivedFormat(d, alice, const [FormatSpan(Fmt.bold, 0, 5)]);
-      await keepArrivedFormat(d, mallory, link);
+      await keepArrivedFormat(d, alice, 'hello world', const [
+        FormatSpan(Fmt.bold, 0, 5),
+      ]);
+      await keepArrivedFormat(d, mallory, 'hello world', link);
       await db.delete(
         'messages',
         where: 'msg_uid = ? AND peer_id = ?',
@@ -158,6 +162,25 @@ void main() {
       expect([for (final t in triggers) t['name']], ['msg_format_gone']);
     });
 
+    test(
+      'a chat\'s formatted messages in one read, each with its words',
+      () async {
+        await keepArrivedFormat(d, alice, 'hello world', const [
+          FormatSpan(Fmt.bold, 0, 5),
+        ]);
+        await keepArrivedFormat(d, mallory, 'hello world', link);
+        final got = await chatFormatsOn(d, g);
+        expect(got[alice], ('hello world', const [FormatSpan(Fmt.bold, 0, 5)]));
+        expect(got[mallory]!.$2, link);
+        expect(got.keys.where((k) => k.chat != g), isEmpty);
+        final idx = await db.rawQuery(
+          "SELECT name FROM sqlite_master WHERE type = 'index' "
+          "AND name = 'msg_format_chat'",
+        );
+        expect(idx, hasLength(1));
+      },
+    );
+
     test('two bubbles of one uid read once each, no loop', () async {
       var reads = 0;
       final cache = FormatCache(
@@ -166,7 +189,9 @@ void main() {
           return formatsOn(d, keys);
         },
       );
-      await keepArrivedFormat(d, alice, const [FormatSpan(Fmt.bold, 0, 5)]);
+      await keepArrivedFormat(d, alice, 'hello world', const [
+        FormatSpan(Fmt.bold, 0, 5),
+      ]);
       for (var round = 0; round < 5; round++) {
         cache.of(alice, 'hello world');
         cache.of(mallory, 'hello world');

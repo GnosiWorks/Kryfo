@@ -209,10 +209,17 @@ class OwnUnlink {
     // a list signed before and not kept yet goes first, the same bytes:
     // never a second list at its version
     if (owed != null && listVersionOf(owed.wire) > _versionOf(cur)) {
-      await _sealAndKeep(d, m, ident, [
-        for (final g in out)
-          if (owed.ids.contains(g.dev)) g,
-      ], owed.wire, once: once);
+      await _sealAndKeep(
+        d,
+        m,
+        ident,
+        [
+          for (final g in out)
+            if (owed.ids.contains(g.dev)) g,
+        ],
+        owed.wire,
+        once: once,
+      );
       cur = await state.call(d, 'current', {'ident': ident});
       out = listedOf(cur);
     }

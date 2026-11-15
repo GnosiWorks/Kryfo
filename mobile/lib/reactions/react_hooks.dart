@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import '../dlog.dart';
 import '../format/format_rows.dart';
 import '../format/format_spans.dart';
+import '../format/format_store.dart' show formatCache;
 import '../main.dart' show HaloDb;
 import '../message_envelope.dart' show ReactionFrame;
 import 'replay_rows.dart';
@@ -53,11 +54,18 @@ Future<void> oweReplay(HaloDb db, ReactionFrame r, String reactor) async {
 Future<void> keepArrivedFormat(
   HaloDb db,
   FormatKey? k,
+  String text,
   List<FormatSpan> spans,
 ) async {
   if (k == null || spans.isEmpty) return;
   try {
     await saveFormatOn(db, k, spans);
+    // an open chat draws it at once, with no wait
+    formatCache.arrived(
+      k,
+      text,
+      spansWhole(normalizeSpans(spans, text.length), text),
+    );
   } catch (e) {
     dlog('format: not kept (${e.runtimeType})');
   }

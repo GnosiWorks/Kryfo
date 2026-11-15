@@ -12,12 +12,20 @@ import 'format_rows.dart';
 import 'format_spans.dart';
 
 class FormatCache extends ChangeNotifier {
-  FormatCache({this.read = formatsFor});
+  FormatCache({this.read = formatsFor, this.readChat = chatFormatsFor});
 
   // the session's rows for these messages and their words. a test may put
   // its own in
   Future<Map<FormatKey, List<FormatSpan>>> Function(Map<FormatKey, String>)
   read;
+
+  // a chat's formatted messages, read in one go; null when it could not be
+  Future<Map<FormatKey, (String, List<FormatSpan>)>?> Function(String chat)
+  readChat;
+
+  // chats whose every formatted message is held: a message of theirs not
+  // held has none, and never waits
+  final Set<String> _whole = {};
 
   // by message and the words it was read against: two bubbles that ask with
   // other words each keep theirs, so neither makes the other ask again
@@ -36,6 +44,7 @@ class FormatCache extends ChangeNotifier {
     if (k == null || text.isEmpty) return const [];
     final got = _kept[(k, text)];
     if (got != null) return got;
+    if (_whole.contains(k.chat)) return const [];
     if (_want.add((k, text))) _ask();
     return const [];
   }
@@ -44,6 +53,7 @@ class FormatCache extends ChangeNotifier {
   /// known, and what shows its words waits
   bool known(FormatKey? k, String text) {
     if (k == null || text.isEmpty || _kept.containsKey((k, text))) return true;
+    if (_whole.contains(k.chat)) return true;
     _waits = true;
     of(k, text);
     return false;
@@ -53,6 +63,27 @@ class FormatCache extends ChangeNotifier {
   /// they are not read yet
   String? masked(FormatKey? k, String text) =>
       known(k, text) ? maskSpoilers(text, of(k, text)) : null;
+
+  /// reads every formatted message of [chat] at once, as it opens: from
+  /// then on only those wait for nothing either
+  Future<void> loadChat(String chat) async {
+    if (_whole.contains(chat)) return;
+    _watch();
+    final got = await readChat(chat);
+    if (got == null) return;
+    for (final e in got.entries) {
+      _kept[(e.key, e.value.$1)] = e.value.$2;
+    }
+    _whole.add(chat);
+    notifyListeners();
+  }
+
+  /// a message that came with ranges, as it was filed
+  void arrived(FormatKey k, String text, List<FormatSpan> spans) {
+    _watch();
+    _kept[(k, text)] = spans;
+    notifyListeners();
+  }
 
   /// what a send of ours just kept, so the bubble draws it at once
   void put(FormatKey k, String text, List<FormatSpan> spans) {
@@ -109,7 +140,10 @@ class FormatCache extends ChangeNotifier {
   }
 
   void clear() {
-    if (_kept.isEmpty && _want.isEmpty && _sent.isEmpty) return;
+    if (_kept.isEmpty && _want.isEmpty && _sent.isEmpty && _whole.isEmpty) {
+      return;
+    }
+    _whole.clear();
     _kept.clear();
     _want.clear();
     _sent.clear();

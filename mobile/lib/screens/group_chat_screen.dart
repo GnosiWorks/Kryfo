@@ -1308,6 +1308,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     try {
       _dayKeys.clear();
       _dayMsOf.clear();
+      // its formatted messages with its first page: no other bubble waits
+      await formatCache.loadChat(formatChatOf('', widget.groupId));
       final g = await session.getGroup(widget.groupId);
       // a room that ended, or a group this phone was taken out of, is gone,
       // so is the screen

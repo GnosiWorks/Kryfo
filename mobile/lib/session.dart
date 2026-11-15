@@ -806,6 +806,7 @@ class Session {
     uid,
     group: groupId,
   )).closePollRow(uid, spec, finals, groupId);
+
   /// a file that came in, its downloaded copy shredded to free the space:
   /// the message stays, with no file
   Future<void> removeDownload(String msgUid) async {

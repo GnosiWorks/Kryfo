@@ -816,6 +816,7 @@ extension AppStateOwn on AppState {
       await keepArrivedFormat(
         db,
         formatKey(uid, formatChatOf(chat.id, group), from: ''),
+        shown,
         env.format,
       );
     }

@@ -1436,6 +1436,7 @@ extension AppStateArrivals on AppState {
           formatChatOf(senderHaloId, env.groupId),
           from: senderHaloId,
         ),
+        text,
         env.format,
       );
     }

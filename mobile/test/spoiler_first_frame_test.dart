@@ -13,8 +13,12 @@ void main() {
 
   setUp(() {
     final was = formatCache.read;
+    final wasChat = formatCache.readChat;
     formatCache
       ..clear()
+      ..readChat = ((chat) async => {
+        if (chat == k.chat) k: (said, const [FormatSpan(Fmt.spoiler, 14, 19)]),
+      })
       ..read = (keys) async => {
         for (final e in keys.keys)
           if (e == k) e: const [FormatSpan(Fmt.spoiler, 14, 19)],
@@ -22,6 +26,7 @@ void main() {
     addTearDown(() {
       formatCache
         ..read = was
+        ..readChat = wasChat
         ..clear();
     });
   });
@@ -56,14 +61,50 @@ void main() {
         ),
       ),
     );
-    // the very first frame, before the read lands
+    // the very first frame, before the read lands: undrawn, and no tap
+    // reaches a link in it
     expect(drawn(t, 'Bruce'), isFalse);
+    expect(
+      find.ancestor(
+        of: find.textContaining('Bruce'),
+        matching: find.byType(IgnorePointer),
+      ),
+      findsWidgets,
+    );
     expect(find.bySemanticsLabel(RegExp('Bruce')), findsNothing);
     final first = t.getSize(find.byType(FormattedBody));
     await t.pump();
     await t.pump();
     expect(find.byType(FormattedText), findsOneWidget);
     expect(t.getSize(find.byType(FormattedBody)).height, first.height);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  Widget body(FormatKey key, String words) => FormattedBody(
+    fkey: key,
+    text: words,
+    style: const TextStyle(fontSize: 15),
+    onAmber: false,
+    linkColor: Colors.orange,
+    plain: Text(words, style: const TextStyle(fontSize: 15)),
+  );
+
+  testWidgets('a chat read as it opens: no bubble of it waits', (t) async {
+    await formatCache.loadChat('bob');
+    const other = (uid: 'u2', chat: 'bob', from: 'bob');
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [body(k, said), body(other, 'just words here')],
+          ),
+        ),
+      ),
+    );
+    // the first frame: the plain one drawn, the formatted one with its dots
+    expect(drawn(t, 'just words here'), isTrue);
+    expect(drawn(t, 'Bruce'), isFalse);
+    expect(find.byType(FormattedText), findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 }

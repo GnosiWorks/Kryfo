@@ -57,6 +57,10 @@ Future<void> makeFormatTable(
     );
     await db.execute('DROP TABLE $schema.msg_format_v1');
   }
+  // a chat's formatted messages, read in one go when it opens
+  await db.execute(
+    'CREATE INDEX IF NOT EXISTS $schema.msg_format_chat ON msg_format (chat)',
+  );
   await db.execute(
     'CREATE TRIGGER IF NOT EXISTS $schema.msg_format_gone AFTER DELETE ON '
     'messages WHEN old.msg_uid IS NOT NULL BEGIN '
@@ -230,5 +234,54 @@ String _masked(String text, String f) {
     return maskSpoilers(text, spansFromWire(jsonDecode(f), text));
   } catch (_) {
     return text;
+  }
+}
+
+/// every formatted message of [chat] in [d], with the words its ranges were
+/// kept for: what a chat reads once as it opens
+Future<Map<FormatKey, (String, List<FormatSpan>)>> chatFormatsOn(
+  HaloDb d,
+  String chat,
+) async {
+  final db = await _open(d);
+  final out = <FormatKey, (String, List<FormatSpan>)>{};
+  for (final r in await db.rawQuery(
+    'SELECT f.msg_uid, f.sender, f.f, m.plaintext FROM msg_format f '
+    'JOIN messages m ON m.msg_uid = f.msg_uid AND ${_chatSql('m')} = f.chat '
+    'AND ${_fromSql('m')} = f.sender WHERE f.chat = ?',
+    [chat],
+  )) {
+    final text = r['plaintext'] as String? ?? '';
+    try {
+      final spans = spansFromWire(jsonDecode(r['f'] as String), text);
+      if (spans.isEmpty) continue;
+      out[(
+        uid: r['msg_uid'] as String,
+        chat: chat,
+        from: r['sender'] as String,
+      )] = (
+        text,
+        spans,
+      );
+    } catch (e) {
+      dlog('format: unreadable row (${e.runtimeType})');
+    }
+  }
+  return out;
+}
+
+/// the session's, every container: a chat's formatted messages
+Future<Map<FormatKey, (String, List<FormatSpan>)>?> chatFormatsFor(
+  String chat,
+) async {
+  try {
+    final out = <FormatKey, (String, List<FormatSpan>)>{};
+    for (final d in sessionDbs()) {
+      out.addAll(await chatFormatsOn(d, chat));
+    }
+    return out;
+  } catch (e) {
+    dlog('format: chat not read (${e.runtimeType})');
+    return null;
   }
 }

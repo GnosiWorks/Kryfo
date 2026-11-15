@@ -3768,6 +3768,8 @@ class _ChatScreenState extends State<ChatScreen>
 
   Future<void> _loadMessagesInner() async {
     await session.purgeExpiredBurns();
+    // its formatted messages with its first page: no other bubble waits
+    await formatCache.loadChat(widget.peerHaloId);
     if (_isDev) {
       _devChat = await session.devChat.load();
       _syncDev();
