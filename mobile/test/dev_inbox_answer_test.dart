@@ -1419,6 +1419,46 @@ void main() {
       expect(await rows('u-g'), hasLength(1));
     }, skip: skip);
 
+    test('a computer\'s half sent one a trim takes is told, and a try '
+        'again goes', () async {
+      // half gathered from my computer, the oldest unfinished file here
+      await s.insert('media_chunks', {
+        'media_id': 'u-lost',
+        'idx': 0,
+        'slice': '/9j/4A==',
+        'total': 2,
+        'at': 0,
+        'sender': 'oa:4:k',
+      });
+      await s.insert('signal_meta', {
+        'k': 'own_media_open:u-lost',
+        'v': 'p:$old',
+      });
+      for (var i = 0; i < 500; i++) {
+        await s.insert('media_chunks', {
+          'media_id': 'c-$i',
+          'idx': 0,
+          'slice': 'AAAA',
+          'total': 2,
+          'at': 10 + i,
+          'sender': 'bob',
+        });
+      }
+      expect(await answer('p:$old', part('u-next', 0)), isTrue);
+      expect(
+        await s.query('media_chunks', where: "media_id = 'u-lost'"),
+        isEmpty,
+      );
+      expect(heard('u-lost'), [kAnswerNotInbox]);
+      expect(await answer('p:$old', part('u-lost', 0)), isTrue);
+      expect(await answer('p:$old', part('u-lost', 1)), isTrue);
+      expect(await rows('u-lost'), hasLength(1));
+      expect(
+        await s.query('signal_meta', where: "k LIKE 'own_media_open:%'"),
+        hasLength(1),
+      );
+    }, skip: skip);
+
     test('behind the decoy a computer half sends four at most too', () async {
       app.quietMarkedForTest = true;
       for (var i = 0; i < 4; i++) {

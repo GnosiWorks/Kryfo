@@ -1097,6 +1097,8 @@ extension AppStateArrivals on AppState {
         // what waits unfinished has a ceiling: past it the file whose last
         // slice came longest ago goes, this one too if it alone is past it
         final gone = await db.trimUnfinishedMedia(keep: _inflightUids);
+        // a computer's half sent one among them hears so
+        if (gone.isNotEmpty && linkedDevicesOn) unawaited(_ownMediaLost());
         if (gone.contains(mid)) {
           incomingMediaDone(progressKey);
           return to;

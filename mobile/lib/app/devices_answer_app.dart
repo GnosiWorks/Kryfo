@@ -21,6 +21,10 @@ const kOwnMediaUnfinishedMost = 4;
 /// of those, the room a picture or file held whole leaves for words
 const kOwnAnswersHeldWords = 64;
 
+/// signal_meta, on his phone: the chat of a computer's picture or file
+/// half gathered, by uid, so one lost to a trim or a sweep is told
+const kOwnMediaOpenMeta = 'own_media_open:';
+
 /// how long the phone keeps what it took of a computer's answers
 const kOwnAnswersKeptFor = Duration(days: 30);
 
@@ -723,12 +727,27 @@ extension AppStateAnswers on AppState {
           m.burn,
           from: label,
         );
+        final open = '$kOwnMediaOpenMeta${m.uid}';
         if (have < m.total) {
+          // its chat noted, so a trim or a sweep that takes it is told
+          await (await live.open()).insert('signal_meta', {
+            'k': open,
+            'v': ownChatName(chat),
+          }, conflictAlgorithm: ConflictAlgorithm.replace);
           // what waits unfinished has the contacts' ceiling: this one stays
-          await live.trimUnfinishedMedia(keep: {..._inflightUids, m.uid});
+          final gone = await live.trimUnfinishedMedia(
+            keep: {..._inflightUids, m.uid},
+          );
+          if (gone.isNotEmpty) await _ownMediaLost();
           return null;
         }
         await saveSlices(out, m.total, (i) => live.mediaChunkSlice(m.uid, i));
+        // joined: no longer lost when its slices go
+        await (await live.open()).delete(
+          'signal_meta',
+          where: 'k = ?',
+          whereArgs: [open],
+        );
         await live.dropMediaChunks(m.uid, from: label);
       }
     } catch (e) {
@@ -789,9 +808,15 @@ extension AppStateAnswers on AppState {
     await live.dropMediaChunks(uid, from: label);
   }
 
-  // a refused one is owned by none: a try again starts afresh
-  Future<void> _ownMediaForget(Database d, OwnChat chat, String uid) =>
-      _answerForget(d, _answerKey('m', chat, uid));
+  // a refused or lost one is owned by none and waits no more
+  Future<void> _ownMediaForget(Database d, OwnChat chat, String uid) async {
+    await _answerForget(d, _answerKey('m', chat, uid));
+    await d.delete(
+      'signal_meta',
+      where: 'k = ?',
+      whereArgs: ['$kOwnMediaOpenMeta$uid'],
+    );
+  }
 
   // whether [label] has its most pictures and files half sent, [uid] aside:
   // slices gathered, and slices held behind the decoy
@@ -817,6 +842,32 @@ extension AppStateAnswers on AppState {
       if (ids.length >= kOwnMediaUnfinishedMost) return true;
     }
     return false;
+  }
+
+  // on his phone: a computer's half gathered picture or file whose slices a
+  // trim or a sweep took is told once, and owned by none, so a try again
+  // starts afresh
+  Future<void> _ownMediaLost() async {
+    if (linkedRole) return;
+    try {
+      final d = await live.open();
+      for (final r in await d.query(
+        'signal_meta',
+        columns: ['k', 'v'],
+        where: 'k LIKE ?',
+        whereArgs: ['$kOwnMediaOpenMeta%'],
+      )) {
+        final k = r['k'] as String;
+        final uid = k.substring(kOwnMediaOpenMeta.length);
+        if (await live.mediaChunkSender(uid) != null) continue;
+        await d.delete('signal_meta', where: 'k = ?', whereArgs: [k]);
+        final chat = ownChatOf(r['v']);
+        if (chat == null || await live.messageExists(uid)) continue;
+        await _ownMediaNo(chat, uid, kAnswerNotInbox);
+      }
+    } catch (e) {
+      dlog('answers: lost ones not told (${e.runtimeType})');
+    }
   }
 
   // the device hears its picture, sticker or file did not go, once
