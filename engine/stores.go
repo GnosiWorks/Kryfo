@@ -141,7 +141,8 @@ func storeLead(urls []string, u string) bool {
 // into one store, so the clearnet name of an address stands by while that
 // address's onion of the same store carries: it caught up on a live socket.
 // it comes in when the onion fails a dial, or has not caught up within
-// clearnetGrace of trying, and leaves again once the onion carries. a
+// clearnetGrace of trying with the tor line empty, and leaves again once
+// the onion carries. a
 // friend on an older relay mode publishes to the clearnet name only, which
 // is the same store, so the onion reads that too
 const (
@@ -229,7 +230,13 @@ func (w *onionWay) standBy(ctx context.Context, routeC <-chan struct{}) bool {
 		case wayTrying:
 			left := clearnetGrace - time.Since(since)
 			if left <= 0 {
-				return waited
+				// an onion dial still waiting in the tor line after a
+				// wave is slow, not failing: one that fails says so. so
+				// the grace waits while the line drains
+				if _, waiting := torLineCounts(); waiting == 0 {
+					return waited
+				}
+				left = clearnetGrace / 4
 			}
 			tm = time.NewTimer(left)
 			grace = tm.C

@@ -234,8 +234,12 @@ func startLtJamChild(t *testing.T, route map[string]string) *ltJamChild {
 
 func (c *ltJamChild) port() int { return c.sock }
 
+// the stand-in can run out of descriptors under an app that keeps too many
+// sockets: a call to it gives up instead of holding the test
+var ltCtl = &http.Client{Timeout: 10 * time.Second}
+
 func (c *ltJamChild) get(path string, out any) {
-	r, err := http.Get(c.ctl + path)
+	r, err := ltCtl.Get(c.ctl + path)
 	if err != nil {
 		return
 	}
