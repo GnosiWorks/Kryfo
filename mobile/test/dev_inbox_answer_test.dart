@@ -57,7 +57,8 @@ import 'package:kryfo/main.dart'
         ownHandedUids;
 import 'package:kryfo/image_strip.dart' show cleanSavedPhoto;
 import 'package:kryfo/media_progress.dart' show quietMedia;
-import 'package:kryfo/media_send.dart' show sendChunkedMediaTo;
+import 'package:kryfo/media_send.dart'
+    show chunkDone, chunkDoneAt, sendChunkedMediaTo;
 import 'package:kryfo/message_envelope.dart' show SenderInfo;
 import 'package:kryfo/restore_undo.dart' show takenTables;
 import 'package:kryfo/router.dart';
@@ -967,6 +968,28 @@ void main() {
       // a word on a row that went, or another chat's, changes nothing
       expect(await op('answer', 'p:answered', {'u': 'u-s'}), isFalse);
       expect(await op('answer', 'p:bob', {'u': 'u-n'}), isFalse);
+    }, skip: skip);
+
+    test('a picture the phone refused goes whole when tried again: none of '
+        'its slices count as landed', () async {
+      devDesk();
+      await inbox('answered', 'open');
+      await s.insert('messages', {
+        'peer_id': 'answered',
+        'direction': 'out',
+        'plaintext': '',
+        'sent_at': 1,
+        'msg_uid': 'u-pr',
+        'sent': 0,
+      });
+      chunkDone['u-pr'] = {0, 2};
+      chunkDoneAt['u-pr'] = 1;
+      expect(
+        await op('answer', 'p:answered', {'u': 'u-pr', 'x': 'many'}),
+        isTrue,
+      );
+      expect(chunkDone.containsKey('u-pr'), isFalse);
+      expect(chunkDoneAt.containsKey('u-pr'), isFalse);
     }, skip: skip);
 
     test(

@@ -277,6 +277,9 @@ extension AppStateAnswers on AppState {
     if (u is! String) return false;
     // a tap sends it again, from here or through the phone as it stands
     await _ownHandedDrop(await live.open(), u);
+    // every slice of it again: the phone kept none of the refused try
+    chunkDone.remove(u);
+    chunkDoneAt.remove(u);
     final n = await (await live.open()).update(
       'messages',
       {'sent': kNotSent},
