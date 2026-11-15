@@ -239,6 +239,11 @@ void main() {
         reason: stale,
       );
       expect(opus.licence, 'BSD-3-Clause');
+      // the qr reader's file: gozxing's own mit, then zxing's apache
+      final qr = e.parts.singleWhere(
+        (p) => p.name == 'github.com/makiuchi-d/gozxing',
+      );
+      expect(qr.licence, 'MIT AND Apache-2.0');
       for (final p in e.parts) {
         expect(p.texts, isNotEmpty, reason: p.name);
         expect(p.licence, isNotEmpty, reason: p.name);

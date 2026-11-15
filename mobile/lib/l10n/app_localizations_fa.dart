@@ -10636,6 +10636,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get linkCheckWaitLine => 'ارسال منتظر می‌ماند تا پیوند این رایانه تأیید شود.';
 
   @override
+  String get linkCheckOpenAnyway => 'به هر حال باز کن';
+
+  @override
   String get unlinkedTitle => 'این دستگاه جدا شد';
 
   @override
@@ -11761,4 +11764,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'همان‌طور که هست بفرست';
+
+  @override
+  String get deskBarMinimize => 'کوچک کردن';
+
+  @override
+  String get deskBarMaximize => 'بزرگ کردن';
+
+  @override
+  String get deskBarRestore => 'بازگردانی اندازه';
+
+  @override
+  String get appearanceSystemBar => 'استفاده از نوار عنوان سیستم';
+
+  @override
+  String get appearanceSystemBarHint => 'از اجرای بعدی Kryfo اعمال می‌شود';
 }

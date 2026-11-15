@@ -3031,6 +3031,7 @@
   "linkCheckTitle": "Đang kiểm tra máy tính này vẫn được liên kết",
   "linkCheckLine": "Kryfo đọc danh sách thiết bị mới nhất từ điện thoại của bạn trước. Các cuộc trò chuyện mở ngay sau đó.",
   "linkCheckWaitLine": "Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.",
+  "linkCheckOpenAnyway": "Vẫn mở",
   "unlinkedTitle": "Thiết bị này đã hủy liên kết",
   "unlinkedRemovedLine": "Điện thoại của bạn đã gỡ thiết bị này khỏi tài khoản, nên Kryfo đã xóa mọi thứ nó lưu ở đây.",
   "unlinkedUnusedLine": "Thiết bị này không được mở trong 30 ngày, nên Kryfo đã xóa mọi thứ nó lưu ở đây.",
@@ -3345,5 +3346,10 @@
   "docCantCleanLocked": "Tệp được bảo vệ bằng mật khẩu nên Kryfo không làm sạch được. Tệp sẽ được gửi nguyên trạng.",
   "docCantCleanSigned": "Tệp có chữ ký số, làm sạch sẽ làm hỏng chữ ký. Tệp sẽ được gửi nguyên trạng.",
   "docCantCleanPhoto": "Kryfo không làm sạch được ảnh này. Ảnh sẽ được gửi nguyên trạng.",
-  "docSendAsItIs": "Gửi nguyên trạng"
+  "docSendAsItIs": "Gửi nguyên trạng",
+  "deskBarMinimize": "Thu nhỏ",
+  "deskBarMaximize": "Phóng to",
+  "deskBarRestore": "Khôi phục kích thước",
+  "appearanceSystemBar": "Dùng thanh tiêu đề của hệ thống",
+  "appearanceSystemBarHint": "Có hiệu lực từ lần mở Kryfo tiếp theo"
 }

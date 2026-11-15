@@ -3031,6 +3031,7 @@
   "linkCheckTitle": "On vérifie que cet ordinateur est toujours associé",
   "linkCheckLine": "Kryfo lit d’abord la dernière liste d’appareils de votre téléphone. Vos discussions s’ouvrent juste après.",
   "linkCheckWaitLine": "L’envoi attend la confirmation que cet ordinateur est associé.",
+  "linkCheckOpenAnyway": "Ouvrir quand même",
   "unlinkedTitle": "Cet appareil est dissocié",
   "unlinkedRemovedLine": "Votre téléphone l’a retiré de votre compte, donc Kryfo a effacé tout ce qu’il gardait ici.",
   "unlinkedUnusedLine": "Il n’a pas été ouvert pendant 30 jours, donc Kryfo a effacé tout ce qu’il gardait ici.",
@@ -3345,5 +3346,10 @@
   "docCantCleanLocked": "Il est protégé par un mot de passe, Kryfo ne peut donc pas le nettoyer. Il part tel quel.",
   "docCantCleanSigned": "Il est signé, et le nettoyer casserait la signature. Il part tel quel.",
   "docCantCleanPhoto": "Kryfo ne peut pas nettoyer cette photo. Elle part telle quelle.",
-  "docSendAsItIs": "Envoyer tel quel"
+  "docSendAsItIs": "Envoyer tel quel",
+  "deskBarMinimize": "Réduire",
+  "deskBarMaximize": "Agrandir",
+  "deskBarRestore": "Niveau inférieur",
+  "appearanceSystemBar": "Utiliser la barre de titre du système",
+  "appearanceSystemBarHint": "S'applique au prochain démarrage de Kryfo"
 }

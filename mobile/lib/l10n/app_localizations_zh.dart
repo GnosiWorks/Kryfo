@@ -10588,6 +10588,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkCheckWaitLine => '确认这台电脑仍已关联后，才会发送。';
 
   @override
+  String get linkCheckOpenAnyway => '仍然打开';
+
+  @override
   String get unlinkedTitle => '这台设备已解除关联';
 
   @override
@@ -11711,6 +11714,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get docSendAsItIs => '按原样发送';
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '向下还原';
+
+  @override
+  String get appearanceSystemBar => '使用系统标题栏';
+
+  @override
+  String get appearanceSystemBarHint => '下次启动 Kryfo 时生效';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -22179,6 +22197,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get linkCheckWaitLine => '確認這台電腦仍已連結後，才會傳送。';
 
   @override
+  String get linkCheckOpenAnyway => '仍然開啟';
+
+  @override
   String get unlinkedTitle => '這台裝置已解除連結';
 
   @override
@@ -23302,4 +23323,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get docSendAsItIs => '按原樣傳送';
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '往下還原';
+
+  @override
+  String get appearanceSystemBar => '使用系統標題列';
+
+  @override
+  String get appearanceSystemBarHint => '下次啟動 Kryfo 時生效';
 }

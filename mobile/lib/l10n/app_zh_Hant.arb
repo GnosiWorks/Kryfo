@@ -3031,6 +3031,7 @@
   "linkCheckTitle": "正在確認這台電腦仍已連結",
   "linkCheckLine": "Kryfo 會先讀取你手機上最新的裝置列表，隨後立即打開你的聊天。",
   "linkCheckWaitLine": "確認這台電腦仍已連結後，才會傳送。",
+  "linkCheckOpenAnyway": "仍然開啟",
   "unlinkedTitle": "這台裝置已解除連結",
   "unlinkedRemovedLine": "你的手機已把它從帳號中移除，所以 Kryfo 抹除了它在這裡保存的一切。",
   "unlinkedUnusedLine": "它 30 天沒被開啟，所以 Kryfo 抹除了它在這裡保存的一切。",
@@ -3345,5 +3346,10 @@
   "docCantCleanLocked": "它有密碼保護，所以 Kryfo 無法清理。它會原樣送出。",
   "docCantCleanSigned": "它帶有簽章，清理會破壞簽章。它會原樣送出。",
   "docCantCleanPhoto": "Kryfo 無法清理這張照片。它會原樣送出。",
-  "docSendAsItIs": "按原樣傳送"
+  "docSendAsItIs": "按原樣傳送",
+  "deskBarMinimize": "最小化",
+  "deskBarMaximize": "最大化",
+  "deskBarRestore": "往下還原",
+  "appearanceSystemBar": "使用系統標題列",
+  "appearanceSystemBarHint": "下次啟動 Kryfo 時生效"
 }

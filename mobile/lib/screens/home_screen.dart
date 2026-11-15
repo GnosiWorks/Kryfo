@@ -30,6 +30,7 @@ import '../desktop/row_drop.dart' show RowDrop;
 import '../desktop/attach_tray.dart' show clipboardFiles;
 import '../desktop/clip_picture.dart' show clipboardPicture;
 import '../desktop/drag_in.dart' show draggedFiles;
+import '../desktop/title_bar.dart' show DeskSection;
 import '../lock_guard.dart' show lockGuard;
 import '../lock_state.dart';
 import '../store.dart';
@@ -426,15 +427,18 @@ class _HomeScreenState extends State<HomeScreen> {
         if (!done && (widePane?.depth.value ?? 0) == 0) _pick(HaloTab.chats);
       },
       child: wide
-          ? WideHome(
-              tab: _tab,
-              onPick: _pick,
-              onMeLongPress: kDebugMode ? widget.onOpenDev : null,
-              tabs: tabs,
-              bar: bar,
-              onSearch: () => deskPush(context, searchRoute(context)),
-              onAdd: widget.onAddContact,
-              onSettings: widget.onOpenSettingsDirect,
+          ? DeskSection(
+              name: navTabLabel(_tab),
+              child: WideHome(
+                tab: _tab,
+                onPick: _pick,
+                onMeLongPress: kDebugMode ? widget.onOpenDev : null,
+                tabs: tabs,
+                bar: bar,
+                onSearch: () => deskPush(context, searchRoute(context)),
+                onAdd: widget.onAddContact,
+                onSettings: widget.onOpenSettingsDirect,
+              ),
             )
           : Scaffold(
               backgroundColor: HaloColors.surface,

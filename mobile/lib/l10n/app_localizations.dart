@@ -18478,6 +18478,12 @@ abstract class AppLocalizations {
   /// **'Sending waits until this computer is confirmed as linked.'**
   String get linkCheckWaitLine;
 
+  /// screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms
+  ///
+  /// In en, this message translates to:
+  /// **'Open anyway'**
+  String get linkCheckOpenAnyway;
+
   /// screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself
   ///
   /// In en, this message translates to:
@@ -20367,6 +20373,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send as it is'**
   String get docSendAsItIs;
+
+  /// desktop/title_bar.dart: a screen reader's name for the window's minimize button
+  ///
+  /// In en, this message translates to:
+  /// **'Minimize'**
+  String get deskBarMinimize;
+
+  /// desktop/title_bar.dart: a screen reader's name for the window's maximize button
+  ///
+  /// In en, this message translates to:
+  /// **'Maximize'**
+  String get deskBarMaximize;
+
+  /// desktop/title_bar.dart: the maximize button's name while the window is maximized, windows' own words
+  ///
+  /// In en, this message translates to:
+  /// **'Restore down'**
+  String get deskBarRestore;
+
+  /// screens/appearance_screen.dart: linux, the switch that hands the window's title bar back to the desktop
+  ///
+  /// In en, this message translates to:
+  /// **'Use the system title bar'**
+  String get appearanceSystemBar;
+
+  /// screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect
+  ///
+  /// In en, this message translates to:
+  /// **'Takes effect the next time Kryfo starts'**
+  String get appearanceSystemBarHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

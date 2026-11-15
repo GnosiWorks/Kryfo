@@ -10644,6 +10644,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkCheckWaitLine => 'Gönderme, bu bilgisayarın bağlı olduğu doğrulanana kadar bekler.';
 
   @override
+  String get linkCheckOpenAnyway => 'Yine de aç';
+
+  @override
   String get unlinkedTitle => 'Bu cihazın bağlantısı kesildi';
 
   @override
@@ -11767,4 +11770,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Olduğu gibi gönder';
+
+  @override
+  String get deskBarMinimize => 'Küçült';
+
+  @override
+  String get deskBarMaximize => 'Büyüt';
+
+  @override
+  String get deskBarRestore => 'Önceki boyut';
+
+  @override
+  String get appearanceSystemBar => 'Sistemin başlık çubuğunu kullan';
+
+  @override
+  String get appearanceSystemBarHint => 'Kryfo bir sonraki açılışında geçerli olur';
 }

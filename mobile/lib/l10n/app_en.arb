@@ -14424,6 +14424,10 @@
   "@linkCheckWaitLine": {
     "description": "widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet"
   },
+  "linkCheckOpenAnyway": "Open anyway",
+  "@linkCheckOpenAnyway": {
+    "description": "screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms"
+  },
   "unlinkedTitle": "This device is unlinked",
   "@unlinkedTitle": {
     "description": "screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself"
@@ -16019,5 +16023,25 @@
   "docSendAsItIs": "Send as it is",
   "@docSendAsItIs": {
     "description": "screens/chat_screen.dart: the button on that sheet that sends the file unchanged"
+  },
+  "deskBarMinimize": "Minimize",
+  "@deskBarMinimize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's minimize button"
+  },
+  "deskBarMaximize": "Maximize",
+  "@deskBarMaximize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's maximize button"
+  },
+  "deskBarRestore": "Restore down",
+  "@deskBarRestore": {
+    "description": "desktop/title_bar.dart: the maximize button's name while the window is maximized, windows' own words"
+  },
+  "appearanceSystemBar": "Use the system title bar",
+  "@appearanceSystemBar": {
+    "description": "screens/appearance_screen.dart: linux, the switch that hands the window's title bar back to the desktop"
+  },
+  "appearanceSystemBarHint": "Takes effect the next time Kryfo starts",
+  "@appearanceSystemBarHint": {
+    "description": "screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect"
   }
 }

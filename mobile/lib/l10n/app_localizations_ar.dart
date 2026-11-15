@@ -10878,6 +10878,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get linkCheckWaitLine => 'ينتظر الإرسال حتى يتأكد أن هذا الحاسوب ما زال مرتبطًا.';
 
   @override
+  String get linkCheckOpenAnyway => 'افتح على أي حال';
+
+  @override
   String get unlinkedTitle => 'فُصل هذا الجهاز';
 
   @override
@@ -12021,4 +12024,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'إرسال كما هو';
+
+  @override
+  String get deskBarMinimize => 'تصغير';
+
+  @override
+  String get deskBarMaximize => 'تكبير';
+
+  @override
+  String get deskBarRestore => 'استعادة الحجم';
+
+  @override
+  String get appearanceSystemBar => 'استخدام شريط عنوان النظام';
+
+  @override
+  String get appearanceSystemBarHint => 'يسري عند تشغيل Kryfo في المرة القادمة';
 }

@@ -303,6 +303,30 @@ bool FlutterWindow::OnCreate() {
       const auto* dark = std::get_if<bool>(call.arguments());
       if (dark) SetDarkTitle(*dark);
       result->Success();
+    } else if (call.method_name() == "windowState") {
+      result->Success(FrameState());
+    } else if (call.method_name() == "titleBar") {
+      // dart's bar as laid out: height, the maximize button's left, top,
+      // right and bottom, then the buttons' left and right, in pixels
+      const auto* list = std::get_if<flutter::EncodableList>(call.arguments());
+      int v[7] = {0, 0, 0, 0, 0, 0, 0};
+      if (list && list->size() == 7) {
+        for (size_t i = 0; i < 7; ++i) {
+          if (const auto* n = std::get_if<int32_t>(&(*list)[i])) v[i] = *n;
+        }
+      }
+      SetBar(v[0], RECT{v[1], v[2], v[3], v[4]}, v[5], v[6]);
+      result->Success();
+    } else if (call.method_name() == "windowMin") {
+      Minimize();
+      result->Success();
+    } else if (call.method_name() == "windowMax") {
+      ToggleMaximize();
+      result->Success();
+    } else if (call.method_name() == "windowClose") {
+      // as the system's own close: to the tray while it is up
+      ::PostMessageW(GetHandle(), WM_CLOSE, 0, 0);
+      result->Success();
     } else if (call.method_name() == "show") {
       ShowAndRaise();
       result->Success();
@@ -361,6 +385,34 @@ void FlutterWindow::ShowAndRaise() {
   if (joined) ::AttachThreadInput(mine, theirs, FALSE);
   // what was drawn while hidden is stale: one new frame
   FrameNow();
+}
+
+flutter::EncodableValue FlutterWindow::FrameState() {
+  HWND w = GetHandle();
+  return flutter::EncodableValue(flutter::EncodableMap{
+      {flutter::EncodableValue("custom"), flutter::EncodableValue(custom_frame())},
+      {flutter::EncodableValue("max"), flutter::EncodableValue(w && ::IsZoomed(w) != FALSE)},
+      {flutter::EncodableValue("active"), flutter::EncodableValue(active())},
+      {flutter::EncodableValue("style"), flutter::EncodableValue(std::string("windows"))},
+  });
+}
+
+void FlutterWindow::OnFrameChanged() {
+  if (!desktop_) return;
+  // every step of a live resize lands here: dart hears only a change
+  HWND w = GetHandle();
+  int said = (custom_frame() ? 1 : 0) | (w && ::IsZoomed(w) ? 2 : 0) |
+             (active() ? 4 : 0);
+  if (said == said_frame_) return;
+  said_frame_ = said;
+  desktop_->InvokeMethod("window",
+                         std::make_unique<flutter::EncodableValue>(FrameState()));
+}
+
+void FlutterWindow::OnMaxButton(int state) {
+  if (!desktop_) return;
+  desktop_->InvokeMethod("maxButton",
+                         std::make_unique<flutter::EncodableValue>(state));
 }
 
 void FlutterWindow::AskFrame() {

@@ -17,6 +17,7 @@ import 'desktop_start.dart' show DesktopStop;
 import 'desktop_trace.dart';
 import 'desktop_vault.dart';
 import 'system_seal.dart';
+import 'title_bar.dart' show deskFramed;
 
 class DesktopLockScreen extends StatefulWidget {
   const DesktopLockScreen({
@@ -471,6 +472,7 @@ class DesktopLockApp extends StatelessWidget {
     locale: l10nLocale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
+    builder: (_, child) => deskFramed(child ?? const SizedBox.shrink()),
     home: DesktopLockScreen(vault: vault, onOpen: onOpen, seal: seal),
   );
 }
@@ -489,6 +491,7 @@ class DesktopStopApp extends StatelessWidget {
     locale: l10nLocale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
+    builder: (_, child) => deskFramed(child ?? const SizedBox.shrink()),
     home: Scaffold(
       backgroundColor: HaloColors.surface,
       body: SafeArea(

@@ -10588,6 +10588,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get linkCheckWaitLine => 'Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.';
 
   @override
+  String get linkCheckOpenAnyway => 'Vẫn mở';
+
+  @override
   String get unlinkedTitle => 'Thiết bị này đã hủy liên kết';
 
   @override
@@ -11711,4 +11714,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Gửi nguyên trạng';
+
+  @override
+  String get deskBarMinimize => 'Thu nhỏ';
+
+  @override
+  String get deskBarMaximize => 'Phóng to';
+
+  @override
+  String get deskBarRestore => 'Khôi phục kích thước';
+
+  @override
+  String get appearanceSystemBar => 'Dùng thanh tiêu đề của hệ thống';
+
+  @override
+  String get appearanceSystemBarHint => 'Có hiệu lực từ lần mở Kryfo tiếp theo';
 }

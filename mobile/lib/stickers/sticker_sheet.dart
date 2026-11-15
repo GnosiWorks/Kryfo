@@ -29,6 +29,7 @@ import 'sticker_pack.dart';
 import 'sticker_recents.dart';
 import 'sticker_view.dart';
 import '../widgets/entrance.dart';
+import '../desktop/title_bar.dart' show deskBoxRect, deskToApp;
 
 // a sticker: a rounded square with its corner peeled, and a smile
 const stickerGlyph = [
@@ -498,9 +499,7 @@ class StickerSheetState extends State<StickerSheet>
     );
     final pick = StickerPick(
       ref,
-      from: drawn == null
-          ? Rect.zero
-          : drawn.localToGlobal(Offset.zero) & drawn.size,
+      from: drawn == null ? Rect.zero : deskBoxRect(drawn),
       at: drawn?.time ?? -1.0,
     );
     _closePreviewNow();
@@ -537,7 +536,7 @@ class StickerSheetState extends State<StickerSheet>
   Rect? _cellRect(String key) {
     final box = _keys[key]?.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.attached || !box.hasSize) return null;
-    return box.localToGlobal(Offset.zero) & box.size;
+    return deskBoxRect(box);
   }
 
   void _openPreview(_Shown s, {required bool held}) {
@@ -570,7 +569,7 @@ class StickerSheetState extends State<StickerSheet>
     for (final e in _keys.entries) {
       if (e.key == cur.key) continue;
       final r = _cellRect(e.key);
-      if (r == null || !r.contains(global)) continue;
+      if (r == null || !r.contains(deskToApp(global))) continue;
       final s = _shownFor(e.key);
       if (s == null) return;
       HapticFeedback.selectionClick();

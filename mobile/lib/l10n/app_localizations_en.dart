@@ -10647,6 +10647,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkCheckWaitLine => 'Sending waits until this computer is confirmed as linked.';
 
   @override
+  String get linkCheckOpenAnyway => 'Open anyway';
+
+  @override
   String get unlinkedTitle => 'This device is unlinked';
 
   @override
@@ -11776,4 +11779,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Send as it is';
+
+  @override
+  String get deskBarMinimize => 'Minimize';
+
+  @override
+  String get deskBarMaximize => 'Maximize';
+
+  @override
+  String get deskBarRestore => 'Restore down';
+
+  @override
+  String get appearanceSystemBar => 'Use the system title bar';
+
+  @override
+  String get appearanceSystemBarHint => 'Takes effect the next time Kryfo starts';
 }

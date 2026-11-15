@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import 'chat_parts.dart' show kQuickReactions;
 import 'motion.dart';
+import '../desktop/title_bar.dart' show deskToApp;
 
 /// the reaction a double tap puts on
 String get kDoubleTapReaction => kQuickReactions.first;
@@ -72,7 +73,7 @@ class _ReactTapsState extends State<ReactTaps> {
       if (!react()) {
         HapticFeedback.lightImpact();
       } else if (mounted && !motionStill(context)) {
-        _popHeart(context, d.globalPosition);
+        _popHeart(context, deskToApp(d.globalPosition));
       }
       return;
     }

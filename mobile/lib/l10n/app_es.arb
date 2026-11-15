@@ -3031,6 +3031,7 @@
   "linkCheckTitle": "Comprobando que este ordenador sigue vinculado",
   "linkCheckLine": "Kryfo lee primero la lista de dispositivos más reciente de tu teléfono. Tus chats se abren justo después.",
   "linkCheckWaitLine": "El envío espera hasta confirmar que este ordenador está vinculado.",
+  "linkCheckOpenAnyway": "Abrir de todos modos",
   "unlinkedTitle": "Este dispositivo está desvinculado",
   "unlinkedRemovedLine": "Tu teléfono lo quitó de tu cuenta, así que Kryfo borró todo lo que guardaba aquí.",
   "unlinkedUnusedLine": "No se abrió en 30 días, así que Kryfo borró todo lo que guardaba aquí.",
@@ -3345,5 +3346,10 @@
   "docCantCleanLocked": "Está protegido con contraseña, así que Kryfo no puede limpiarlo. Sale tal cual.",
   "docCantCleanSigned": "Está firmado, y limpiarlo rompería la firma. Sale tal cual.",
   "docCantCleanPhoto": "Kryfo no puede limpiar esta foto. Sale tal cual.",
-  "docSendAsItIs": "Enviar tal cual"
+  "docSendAsItIs": "Enviar tal cual",
+  "deskBarMinimize": "Minimizar",
+  "deskBarMaximize": "Maximizar",
+  "deskBarRestore": "Restaurar",
+  "appearanceSystemBar": "Usar la barra de título del sistema",
+  "appearanceSystemBarHint": "Se aplica la próxima vez que se inicie Kryfo"
 }

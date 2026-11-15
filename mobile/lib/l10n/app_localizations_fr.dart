@@ -10652,6 +10652,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkCheckWaitLine => 'L’envoi attend la confirmation que cet ordinateur est associé.';
 
   @override
+  String get linkCheckOpenAnyway => 'Ouvrir quand même';
+
+  @override
   String get unlinkedTitle => 'Cet appareil est dissocié';
 
   @override
@@ -11781,4 +11784,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Envoyer tel quel';
+
+  @override
+  String get deskBarMinimize => 'Réduire';
+
+  @override
+  String get deskBarMaximize => 'Agrandir';
+
+  @override
+  String get deskBarRestore => 'Niveau inférieur';
+
+  @override
+  String get appearanceSystemBar => 'Utiliser la barre de titre du système';
+
+  @override
+  String get appearanceSystemBarHint => 'S\'applique au prochain démarrage de Kryfo';
 }

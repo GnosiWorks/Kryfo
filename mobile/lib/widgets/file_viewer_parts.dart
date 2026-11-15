@@ -21,6 +21,7 @@ import 'message_menu.dart' show AsideNote;
 import 'motion.dart' show kHouseCurve, motionStill;
 import 'press_scale.dart';
 import 'text_ground.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// the tag a file's tile shares with its viewer's head, so it flies between
 /// them. [id] tells the chat's copy from the files tab's
@@ -55,7 +56,7 @@ Future<void> openFileViewer(
     // where it opens from: the bubble the tap was in, when it is on screen
     final box = context.findRenderObject();
     final tapped = box is RenderBox && box.attached && box.hasSize
-        ? box.localToGlobal(Offset.zero) & box.size
+        ? deskBoxRect(box)
         : null;
     final shown = landing == null ? null : shownAt?.call(tapped);
     final from = shown ?? tapped;
@@ -238,7 +239,7 @@ Rect? _laidOut(GlobalKey landing) {
   final ro = landing.currentContext?.findRenderObject();
   if (ro is! RenderBox || !ro.attached || !ro.hasSize) return null;
   try {
-    return ro.localToGlobal(Offset.zero) & ro.size;
+    return deskBoxRect(ro);
   } catch (_) {
     return null;
   }

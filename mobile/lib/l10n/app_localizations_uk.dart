@@ -10774,6 +10774,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get linkCheckWaitLine => 'Надсилання чекає, доки не підтвердиться, що цей комп’ютер пов’язаний.';
 
   @override
+  String get linkCheckOpenAnyway => 'Усе одно відкрити';
+
+  @override
   String get unlinkedTitle => 'Цей пристрій відв’язано';
 
   @override
@@ -11910,4 +11913,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Надіслати як є';
+
+  @override
+  String get deskBarMinimize => 'Згорнути';
+
+  @override
+  String get deskBarMaximize => 'Розгорнути';
+
+  @override
+  String get deskBarRestore => 'Відновити вниз';
+
+  @override
+  String get appearanceSystemBar => 'Системний рядок заголовка';
+
+  @override
+  String get appearanceSystemBarHint => 'Спрацює під час наступного запуску Kryfo';
 }

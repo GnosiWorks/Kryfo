@@ -10777,6 +10777,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get linkCheckWaitLine => 'Отправка ждёт, пока не подтвердится, что этот компьютер связан.';
 
   @override
+  String get linkCheckOpenAnyway => 'Всё равно открыть';
+
+  @override
   String get unlinkedTitle => 'Это устройство отвязано';
 
   @override
@@ -11913,4 +11916,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Отправить как есть';
+
+  @override
+  String get deskBarMinimize => 'Свернуть';
+
+  @override
+  String get deskBarMaximize => 'Развернуть';
+
+  @override
+  String get deskBarRestore => 'Свернуть в окно';
+
+  @override
+  String get appearanceSystemBar => 'Системная строка заголовка';
+
+  @override
+  String get appearanceSystemBarHint => 'Сработает при следующем запуске Kryfo';
 }

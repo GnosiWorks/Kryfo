@@ -30,6 +30,7 @@ import 'key_ring.dart';
 import 'press_scale.dart';
 import 'say.dart';
 import 'voice_parts.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// a note as the mic hands it on. [path] is the raw take, the sender's to
 /// shred. [masked] is the file of the disguised one made for the preview,
@@ -365,7 +366,7 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
         _keyboardInset = view.viewInsets.bottom;
         final box = context.findRenderObject();
         if (box is RenderBox && box.hasSize) {
-          _micAt = box.localToGlobal(Offset.zero) & box.size;
+          _micAt = deskBoxRect(box);
         }
       }
       _overlay = RecordBarEntry(_bar);

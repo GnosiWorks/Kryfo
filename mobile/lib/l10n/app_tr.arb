@@ -3031,6 +3031,7 @@
   "linkCheckTitle": "Bu bilgisayarın hâlâ bağlı olduğu kontrol ediliyor",
   "linkCheckLine": "Kryfo önce telefonunun en yeni cihaz listesini okur. Sohbetlerin hemen ardından açılır.",
   "linkCheckWaitLine": "Gönderme, bu bilgisayarın bağlı olduğu doğrulanana kadar bekler.",
+  "linkCheckOpenAnyway": "Yine de aç",
   "unlinkedTitle": "Bu cihazın bağlantısı kesildi",
   "unlinkedRemovedLine": "Telefonun onu hesabından kaldırdı, bu yüzden Kryfo burada tuttuğu her şeyi sildi.",
   "unlinkedUnusedLine": "30 gün boyunca açılmadı, bu yüzden Kryfo burada tuttuğu her şeyi sildi.",
@@ -3345,5 +3346,10 @@
   "docCantCleanLocked": "Parolayla korunuyor, bu yüzden Kryfo onu temizleyemiyor. Olduğu gibi gider.",
   "docCantCleanSigned": "İmzalı ve temizlemek imzayı bozar. Olduğu gibi gider.",
   "docCantCleanPhoto": "Kryfo bu fotoğrafı temizleyemiyor. Olduğu gibi gider.",
-  "docSendAsItIs": "Olduğu gibi gönder"
+  "docSendAsItIs": "Olduğu gibi gönder",
+  "deskBarMinimize": "Küçült",
+  "deskBarMaximize": "Büyüt",
+  "deskBarRestore": "Önceki boyut",
+  "appearanceSystemBar": "Sistemin başlık çubuğunu kullan",
+  "appearanceSystemBarHint": "Kryfo bir sonraki açılışında geçerli olur"
 }

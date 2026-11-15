@@ -13,6 +13,9 @@ import '../widgets/kryfo_avatar.dart';
 import '../widgets/motion.dart' show kHouseCurve, motionStill;
 import '../widgets/press_scale.dart';
 import '../l10n/l10n.dart';
+import '../desktop/desktop_mode.dart' show onDesktop;
+import '../wide/read_width.dart' show DeskPage;
+import '../widgets/halo_buttons.dart' show HaloPrimaryButton;
 
 /// the shape, colour and turn controls under a live preview. reports the
 /// packed choice, or null for the initial your id already draws.
@@ -23,17 +26,25 @@ class AvatarChoiceEditor extends StatefulWidget {
   final String? caption;
   // scrolls with the editor, so a large text size never pushes it off
   final Widget? header;
+  // under the last row, as the header
+  final Widget? footer;
   const AvatarChoiceEditor({
     super.key,
     required this.onChanged,
     this.padding = const EdgeInsets.fromLTRB(20, 4, 20, 32),
     this.caption,
     this.header,
+    this.footer,
   });
 
   @override
   State<AvatarChoiceEditor> createState() => _AvatarChoiceEditorState();
 }
+
+// a computer gets a bigger face and circles a mouse hits easily
+double get _face => onDesktop ? 144 : 96;
+double get _dot => onDesktop ? 56 : 50;
+double get _gap => onDesktop ? 14 : 12;
 
 class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
   // null shape means the initial your id already draws
@@ -86,7 +97,7 @@ class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
         photo: false,
         key: ValueKey(_choice),
         seed: id,
-        size: 96,
+        size: _face,
         choice: _choice,
       ),
     );
@@ -114,11 +125,11 @@ class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
                 child: KryfoAvatar(
                   photo: false,
                   seed: id,
-                  size: 50,
+                  size: _dot,
                   choice: _pal * markCount * rotCount + shape * rotCount + r,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: _gap),
             ],
           ],
         ),
@@ -152,14 +163,14 @@ class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
           _Label(l10n.avatarPickerShape),
           const SizedBox(height: 10),
           Wrap(
-            spacing: 12,
-            runSpacing: 12,
+            spacing: _gap,
+            runSpacing: _gap,
             children: [
               _Swatch(
                 selected: _shape == null,
                 label: l10n.avatarPickerYourInitial,
                 onTap: () => _pick(() => _shape = null),
-                child: KryfoAvatar(seed: id, size: 50, photo: false),
+                child: KryfoAvatar(seed: id, size: _dot, photo: false),
               ),
               for (var m = 0; m < markCount; m++)
                 _Swatch(
@@ -173,7 +184,7 @@ class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
                   child: KryfoAvatar(
                     photo: false,
                     seed: id,
-                    size: 50,
+                    size: _dot,
                     choice: _pal * markCount * rotCount + m * rotCount + _rot,
                   ),
                 ),
@@ -184,8 +195,8 @@ class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
           _Label(l10n.avatarPickerColour),
           const SizedBox(height: 10),
           Wrap(
-            spacing: 12,
-            runSpacing: 12,
+            spacing: _gap,
+            runSpacing: _gap,
             children: [
               for (var p = 0; p < avatarPaletteCount; p++)
                 _Swatch(
@@ -199,7 +210,7 @@ class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
                   child: KryfoAvatar(
                     photo: false,
                     seed: id,
-                    size: 50,
+                    size: _dot,
                     choice:
                         p * markCount * rotCount +
                         (_shape ?? 0) * rotCount +
@@ -225,6 +236,7 @@ class _AvatarChoiceEditorState extends State<AvatarChoiceEditor> {
               firstChild: const SizedBox(width: double.infinity),
               secondChild: _turnRow(id),
             ),
+          ?widget.footer,
         ]),
       ],
     );
@@ -260,21 +272,41 @@ class _AvatarPickerScreenState extends State<AvatarPickerScreen> {
         backgroundColor: HaloColors.surface,
         elevation: 0,
         title: Text(l10n.avatarPickerPickAFace, style: HaloType.pageTitle()),
+        // a computer has its save under the picker
         actions: [
-          TextButton(
-            onPressed: _save,
-            child: Text(
-              l10n.commonSave,
-              style: HaloType.mono(
-                size: 12.5,
-                color: HaloColors.amberText,
-                weight: FontWeight.w600,
+          if (!onDesktop)
+            TextButton(
+              onPressed: _save,
+              child: Text(
+                l10n.commonSave,
+                style: HaloType.mono(
+                  size: 12.5,
+                  color: HaloColors.amberText,
+                  weight: FontWeight.w600,
+                ),
               ),
             ),
-          ),
         ],
       ),
-      body: AvatarChoiceEditor(onChanged: (c) => _choice = c),
+      body: onDesktop
+          ? DeskPage(
+              child: AvatarChoiceEditor(
+                onChanged: (c) => _choice = c,
+                footer: Padding(
+                  padding: const EdgeInsets.only(top: 32),
+                  child: Center(
+                    child: SizedBox(
+                      width: 280,
+                      child: HaloPrimaryButton(
+                        label: l10n.commonSave,
+                        onTap: _save,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : AvatarChoiceEditor(onChanged: (c) => _choice = c),
     );
   }
 }

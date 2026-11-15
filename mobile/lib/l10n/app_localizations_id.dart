@@ -10588,6 +10588,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get linkCheckWaitLine => 'Pengiriman menunggu sampai komputer ini dipastikan tertaut.';
 
   @override
+  String get linkCheckOpenAnyway => 'Tetap buka';
+
+  @override
   String get unlinkedTitle => 'Perangkat ini sudah terlepas';
 
   @override
@@ -11711,4 +11714,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Kirim apa adanya';
+
+  @override
+  String get deskBarMinimize => 'Kecilkan';
+
+  @override
+  String get deskBarMaximize => 'Besarkan';
+
+  @override
+  String get deskBarRestore => 'Pulihkan ukuran';
+
+  @override
+  String get appearanceSystemBar => 'Gunakan bilah judul sistem';
+
+  @override
+  String get appearanceSystemBarHint => 'Berlaku saat Kryfo dibuka lagi';
 }

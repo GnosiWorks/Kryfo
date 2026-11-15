@@ -285,6 +285,7 @@ import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../wide/read_width.dart';
 import '../wide/wide_pane.dart' show PaneBack, PaneFind;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 // the chats open in the stack, by id: shared words land in the one on top
 // rather than in a second copy of it
@@ -2788,7 +2789,7 @@ class _ChatScreenState extends State<ChatScreen>
     if (ModalRoute.isCurrentOf(context) == false) return;
     final box = bubbleContext.findRenderObject() as RenderBox?;
     if (box == null) return;
-    final offset = box.localToGlobal(Offset.zero);
+    final offset = deskBoxRect(box).topLeft;
     final bubbleSize = box.size;
     const pickerH = 54.0;
     // theirs in a language the person does not read
@@ -4794,7 +4795,7 @@ class _ChatScreenState extends State<ChatScreen>
   Rect? _landingGuess(bool rtl) {
     final box = _listKey.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
-    final r = box.localToGlobal(Offset.zero) & box.size;
+    final r = deskBoxRect(box);
     const side = kStickerBubble, pad = 16.0;
     return Rect.fromLTWH(
       rtl ? r.left + pad : r.right - pad - side,

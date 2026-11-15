@@ -10641,6 +10641,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get linkCheckWaitLine => 'भेजना तब तक रुका है जब तक पुष्टि न हो जाए कि यह कंप्यूटर जुड़ा है।';
 
   @override
+  String get linkCheckOpenAnyway => 'फिर भी खोलें';
+
+  @override
   String get unlinkedTitle => 'यह डिवाइस अलग हो गया है';
 
   @override
@@ -11769,4 +11772,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'जैसी है वैसी भेजें';
+
+  @override
+  String get deskBarMinimize => 'छोटा करें';
+
+  @override
+  String get deskBarMaximize => 'बड़ा करें';
+
+  @override
+  String get deskBarRestore => 'पहले का आकार';
+
+  @override
+  String get appearanceSystemBar => 'सिस्टम की टाइटल बार इस्तेमाल करें';
+
+  @override
+  String get appearanceSystemBarHint => 'Kryfo के अगली बार खुलने पर लागू होगा';
 }

@@ -10811,6 +10811,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get linkCheckWaitLine => 'Wysyłanie czeka, aż potwierdzi się, że ten komputer jest połączony.';
 
   @override
+  String get linkCheckOpenAnyway => 'Otwórz mimo to';
+
+  @override
   String get unlinkedTitle => 'To urządzenie jest rozłączone';
 
   @override
@@ -11947,4 +11950,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Wyślij bez zmian';
+
+  @override
+  String get deskBarMinimize => 'Minimalizuj';
+
+  @override
+  String get deskBarMaximize => 'Maksymalizuj';
+
+  @override
+  String get deskBarRestore => 'Przywróć w dół';
+
+  @override
+  String get appearanceSystemBar => 'Używaj systemowego paska tytułu';
+
+  @override
+  String get appearanceSystemBarHint => 'Zadziała przy następnym uruchomieniu Kryfo';
 }

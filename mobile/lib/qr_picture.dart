@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a qr code read from a picture the person picks. all of it happens on the
 // device: the picture is drawn by dart's own decoders (memory-safe) in a
-// throwaway isolate with caps on bytes and pixels, and zxing-cpp only ever
-// sees plain grey pixels, never the file. readQrPicture is the one door, so
-// the decode can move into the isolated parse helper later
+// throwaway isolate with caps on bytes and pixels, and the reader only ever
+// sees plain grey pixels, never the file: zxing-cpp on a phone, the
+// engine's pure go reader on windows and linux. readQrPicture is the one
+// door, so the decode can move into the isolated parse helper later
 import 'dart:async';
+import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math' as math;
 
+import 'package:ffi/ffi.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show MethodChannel;
@@ -18,9 +21,11 @@ import 'package:image_picker/image_picker.dart';
 
 import 'desktop/desktop_mode.dart' show onDesktop;
 import 'dlog.dart';
+import 'engine_strings.dart' show engineTake;
 import 'l10n/l10n.dart';
 import 'lock_guard.dart' show LockDropped;
 import 'lock_state.dart';
+import 'native_libs.dart' show haloLibrary;
 import 'picked.dart' show shredPickedImages;
 
 const _platform = MethodChannel('halo/platform');
@@ -38,8 +43,9 @@ const _edges = [1200, 2400];
 // what dart draws on every platform; others go through the phone first
 const _desktopTypes = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'];
 
-/// windows ships no qr reader library, so it reads no pictures either
-bool get qrPictureHere => !Platform.isWindows;
+// a computer's reader: the engine's, the same on windows and linux. by the
+// platform, not onDesktop: this runs in a fresh isolate
+bool get _engineReads => Platform.isWindows || Platform.isLinux;
 
 @visibleForTesting
 Future<Uint8List?> Function()? qrPicturePickForTest;
@@ -90,6 +96,10 @@ Future<Uint8List?> pickQrPicture() async {
 /// grows, or a link to an endless one, never fills the memory
 @visibleForTesting
 Future<Uint8List> readAtMost(String path, int most) async {
+  // a fifo or a device named like a picture would block the read forever
+  if (FileSystemEntity.typeSync(path) != FileSystemEntityType.file) {
+    return Uint8List(0);
+  }
   final f = await File(path).open();
   try {
     final b = await f.read(most + 1);
@@ -211,7 +221,7 @@ String? readQrPictureHere(Uint8List bytes) {
   return null;
 }
 
-/// one picture's grey pixels through zxing
+/// one picture's grey pixels through the reader
 @visibleForTesting
 String? readGrey(img.Image pic) {
   final w = pic.width, h = pic.height;
@@ -223,6 +233,7 @@ String? readGrey(img.Image pic) {
     final l = img.getLuminanceRgb(p.r, p.g, p.b) / p.maxChannelValue * 255;
     grey[i++] = (l * a + 255 * (1 - a)).round().clamp(0, 255);
   }
+  if (_engineReads) return engineQrGrey(grey, w, h);
   final code = zx.readBarcode(
     grey,
     DecodeParams(
@@ -326,5 +337,30 @@ bool pngDataFits(Uint8List bytes) {
   } catch (_) {
     // past the size, or data zlib will not take
     return false;
+  }
+}
+
+typedef _QrGreyC = Pointer<Utf8> Function(Pointer<Uint8>, Int32, Int32);
+typedef _QrGrey = Pointer<Utf8> Function(Pointer<Uint8>, int, int);
+
+/// the engine's longest side; dart shrinks to it before
+const kQrGreyEdgeMost = 2400;
+
+/// [grey] (w x h, row by row) through the engine's go reader: the text of
+/// the first code, or null
+@visibleForTesting
+String? engineQrGrey(Uint8List grey, int w, int h) {
+  if (w <= 0 || h <= 0 || w > kQrGreyEdgeMost || h > kQrGreyEdgeMost) {
+    return null;
+  }
+  if (grey.length != w * h) return null;
+  final read = haloLibrary().lookupFunction<_QrGreyC, _QrGrey>('HaloQrGrey');
+  final p = malloc<Uint8>(grey.length);
+  try {
+    p.asTypedList(grey.length).setAll(0, grey);
+    final t = engineTake(read(p, w, h));
+    return t.isEmpty ? null : t;
+  } finally {
+    malloc.free(p);
   }
 }

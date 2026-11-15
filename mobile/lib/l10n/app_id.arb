@@ -3031,6 +3031,7 @@
   "linkCheckTitle": "Memeriksa komputer ini masih tertaut",
   "linkCheckLine": "Kryfo membaca daftar perangkat terbaru dari ponselmu dulu. Obrolanmu terbuka tepat setelahnya.",
   "linkCheckWaitLine": "Pengiriman menunggu sampai komputer ini dipastikan tertaut.",
+  "linkCheckOpenAnyway": "Tetap buka",
   "unlinkedTitle": "Perangkat ini sudah terlepas",
   "unlinkedRemovedLine": "Ponselmu menghapusnya dari akunmu, jadi Kryfo menghapus semua yang disimpannya di sini.",
   "unlinkedUnusedLine": "Perangkat ini tidak dibuka selama 30 hari, jadi Kryfo menghapus semua yang disimpannya di sini.",
@@ -3345,5 +3346,10 @@
   "docCantCleanLocked": "File ini dilindungi kata sandi, jadi Kryfo tidak bisa membersihkannya. File ini dikirim apa adanya.",
   "docCantCleanSigned": "File ini ditandatangani, dan membersihkannya akan merusak tanda tangannya. File ini dikirim apa adanya.",
   "docCantCleanPhoto": "Kryfo tidak bisa membersihkan foto ini. Foto ini dikirim apa adanya.",
-  "docSendAsItIs": "Kirim apa adanya"
+  "docSendAsItIs": "Kirim apa adanya",
+  "deskBarMinimize": "Kecilkan",
+  "deskBarMaximize": "Besarkan",
+  "deskBarRestore": "Pulihkan ukuran",
+  "appearanceSystemBar": "Gunakan bilah judul sistem",
+  "appearanceSystemBarHint": "Berlaku saat Kryfo dibuka lagi"
 }
