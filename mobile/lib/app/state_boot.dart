@@ -305,7 +305,11 @@ extension AppStateBoot on AppState {
     unawaited(_loadFileWaits());
     await _loadBridges();
     // drop week-old partial transfers nobody ever completed.
-    unawaited(live.sweepMediaChunks());
+    unawaited(() async {
+      await live.sweepMediaChunks();
+      // a computer's half sent ones the sweep took hear so
+      if (linkedDevicesOn) await _ownMediaLost();
+    }());
     _deliveryMode = await loadDeliveryMode();
     // drafts an older version wrote down for a restart, into their rows
     await restoreKeptDrafts(live).catchError((Object e) {

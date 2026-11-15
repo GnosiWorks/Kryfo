@@ -9,7 +9,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart' show sha256;
+
 import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devices/device_send.dart';
@@ -45,8 +48,18 @@ import 'package:kryfo/main.dart'
         kAnswerUnseenBurn,
         AppStateAnswers,
         passOnForTest,
+        mediaOnForTest,
+        ownGroupPhotoTake,
+        AppStateOwnGroupPhoto,
+        appState,
+        AppStateFiles,
         kOwnHandedMeta,
         ownHandedUids;
+import 'package:kryfo/image_strip.dart' show cleanSavedPhoto;
+import 'package:kryfo/media_progress.dart' show quietMedia;
+import 'package:kryfo/media_send.dart'
+    show chunkDone, chunkDoneAt, sendChunkedMediaTo;
+import 'package:kryfo/message_envelope.dart' show SenderInfo;
 import 'package:kryfo/restore_undo.dart' show takenTables;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
@@ -305,6 +318,7 @@ void main() {
     devInboxForTest = false;
     devAnswersForTest = false;
     passOnForTest = false;
+    mediaOnForTest = false;
     answerClock = () => DateTime.now().millisecondsSinceEpoch;
   });
 
@@ -521,15 +535,19 @@ void main() {
       expect((await rows('u-again')).single['plaintext'], 'later');
     }, skip: skip);
 
-    test('never a file, a picture, a voice note, a sticker, a poll or an '
-        'introduction', () async {
+    test('never a voice note, a file on the files service, a poll, an '
+        'introduction, a preview picture or a group word', () async {
       devPhone();
       await inbox('answered', 'open');
       for (final j in <Map<String, Object?>>[
-        {'u': 'u-1', 'm': 'a file', 'f': 'AAAA', 'fn': 'x.pdf'},
-        {'u': 'u-2', 'm': '', 'i': 'AAAA'},
         {'u': 'u-3', 'm': 'note', 'vo': 1, 'mid': 'm1', 'ci': 0, 'ct': 1},
-        {'u': 'u-4', 'm': 'hi', 'st': 'fokia:1'},
+        {'u': 'u-1', 'm': 'a note', 'f': 'AAAA', 'fn': 'x.opus', 'vo': 1},
+        {
+          'u': 'u-2',
+          'm': '',
+          'fn': 'x.zip',
+          'bl': {'h': 'f1'},
+        },
         {'u': 'u-5', 'm': 'poll', 'pl': {}},
         {
           'u': 'u-6',
@@ -553,6 +571,33 @@ void main() {
         expect(await rows(j['u'] as String), isEmpty);
       }
       expect(io.sent, isEmpty);
+    }, skip: skip);
+
+    test('a file from his computer in his inbox is kept as his own, sent '
+        'from here, and takes a waiting chat on', () async {
+      devPhone();
+      await inbox('waiting', 'open', accepted: 0);
+      final pdf = utf8.encode('%PDF-1.4 the form');
+      expect(
+        await answer('p:waiting', {
+          'u': 'u-doc',
+          'm': 'the form',
+          'f': base64Encode(pdf),
+          'fn': 'form.pdf',
+          'w': 1,
+          'h': 'desk',
+        }),
+        isTrue,
+      );
+      final r = (await rows('u-doc')).single;
+      expect(r['direction'], 'out');
+      expect(r['plaintext'], 'the form');
+      expect(r['file_name'], 'form.pdf');
+      expect(r['sent'], 0);
+      expect(await File(r['file_path'] as String).readAsBytes(), pdf);
+      expect(p.basename(r['file_path'] as String), startsWith('in_'));
+      final c = await s.query('contacts', where: "halo_id = 'waiting'");
+      expect(c.single['accepted'], 1);
     }, skip: skip);
 
     test('a device no longer on my list hands nothing', () async {
@@ -792,6 +837,54 @@ void main() {
       expect(lit, inInclusiveRange(now + 3590 * 1000, now + 3600 * 1000));
     }, skip: skip);
 
+    test('with no device listed a chat open asks nothing, and the last '
+        'removal starts every waiting clock', () async {
+      devPhone();
+      await inbox('answered', 'open');
+      expect(
+        await answer('p:answered', {'u': 'u-t2', 'm': 'an hour', 'b': 3600}),
+        isTrue,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect((await rows('u-t2')).single['burn_at'], kAnswerUnseenBurn);
+      // a device still listed: the removal of another starts nothing
+      await app.answersUnseenGo();
+      expect((await rows('u-t2')).single['burn_at'], kAnswerUnseenBurn);
+      told.listed = const [];
+      await app.answersSeen('answered');
+      expect((await rows('u-t2')).single['burn_at'], kAnswerUnseenBurn);
+      await app.answersUnseenGo();
+      final lit = (await rows('u-t2')).single['burn_at'] as int;
+      final now = DateTime.now().millisecondsSinceEpoch;
+      expect(lit, inInclusiveRange(now + 3590 * 1000, now + 3600 * 1000));
+    }, skip: skip);
+
+    test('a timed answer a missed removal left unstarted starts once the '
+        'decoy closes with no device listed', () async {
+      devPhone();
+      await inbox('answered', 'open');
+      expect(
+        await answer('p:answered', {'u': 'u-t3', 'm': 'an hour', 'b': 3600}),
+        isTrue,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      // a device still listed: it waits for the chat to be opened
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect((await rows('u-t3')).single['burn_at'], kAnswerUnseenBurn);
+      told.listed = const [];
+      app.quietMarkedForTest = true;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect((await rows('u-t3')).single['burn_at'], kAnswerUnseenBurn);
+      app.quietMarkedForTest = false;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      final lit = (await rows('u-t3')).single['burn_at'] as int;
+      final now = DateTime.now().millisecondsSinceEpoch;
+      expect(lit, inInclusiveRange(now + 3590 * 1000, now + 3600 * 1000));
+    }, skip: skip);
+
     test('a device lifts no block on his phone', () async {
       devPhone();
       await inbox('blocked', 'open');
@@ -875,6 +968,28 @@ void main() {
       // a word on a row that went, or another chat's, changes nothing
       expect(await op('answer', 'p:answered', {'u': 'u-s'}), isFalse);
       expect(await op('answer', 'p:bob', {'u': 'u-n'}), isFalse);
+    }, skip: skip);
+
+    test('a picture the phone refused goes whole when tried again: none of '
+        'its slices count as landed', () async {
+      devDesk();
+      await inbox('answered', 'open');
+      await s.insert('messages', {
+        'peer_id': 'answered',
+        'direction': 'out',
+        'plaintext': '',
+        'sent_at': 1,
+        'msg_uid': 'u-pr',
+        'sent': 0,
+      });
+      chunkDone['u-pr'] = {0, 2};
+      chunkDoneAt['u-pr'] = 1;
+      expect(
+        await op('answer', 'p:answered', {'u': 'u-pr', 'x': 'many'}),
+        isTrue,
+      );
+      expect(chunkDone.containsKey('u-pr'), isFalse);
+      expect(chunkDoneAt.containsKey('u-pr'), isFalse);
     }, skip: skip);
 
     test(
@@ -1014,24 +1129,27 @@ void main() {
       expect(refusals().map((r) => r['x']).toSet(), {kAnswerNotInbox});
     }, skip: skip);
 
-    test(
-      'never a file, a picture, a voice note, a sticker or a poll',
-      () async {
-        for (final j in <Map<String, Object?>>[
-          {'u': 'u-1', 'm': 'a file', 'f': 'AAAA', 'fn': 'x.pdf'},
-          {'u': 'u-2', 'm': '', 'i': 'AAAA'},
-          {'u': 'u-3', 'm': 'note', 'vo': 1, 'mid': 'm1', 'ci': 0, 'ct': 1},
-          {'u': 'u-4', 'm': 'hi', 'st': 'fokia:1'},
-          {'u': 'u-5', 'm': 'poll', 'pl': {}},
-          {'u': 'u-6', 'm': 'short', 'b': 30},
-        ]) {
-          expect(await answer('p:$old', j), isFalse, reason: '${j['u']}');
-          expect(await rows(j['u'] as String), isEmpty);
-        }
-        expect(io.sent, isEmpty);
-      },
-      skip: skip,
-    );
+    test('never a voice note, a file on the files service, a poll or a timer '
+        'under an hour', () async {
+      for (final j in <Map<String, Object?>>[
+        {'u': 'u-1', 'm': 'a note', 'f': 'AAAA', 'fn': 'x.opus', 'vo': 1},
+        {
+          'u': 'u-2',
+          'm': '',
+          'fn': 'x.zip',
+          'bl': {'h': 'f1'},
+        },
+        {'u': 'u-3', 'm': 'note', 'vo': 1, 'mid': 'm1', 'ci': 0, 'ct': 1},
+        {'u': 'u-4', 'm': 'hi', 'st': 'fokia:1'},
+        {'u': 'u-5', 'm': 'poll', 'pl': {}},
+        {'u': 'u-6', 'm': 'short', 'b': 30},
+        {'u': 'u-7', 'm': '', 'i': 'AAAA', 'b': 30},
+      ]) {
+        expect(await answer('p:$old', j), isFalse, reason: '${j['u']}');
+        expect(await rows(j['u'] as String), isEmpty);
+      }
+      expect(io.sent, isEmpty);
+    }, skip: skip);
 
     test('past 120 an hour none goes, and the computer hears so', () async {
       final now = 1_800_000_000_000;
@@ -1066,10 +1184,462 @@ void main() {
       expect(io.sent.where((x) => x.$2.contains('u-h1')), isEmpty);
     }, skip: skip);
 
+    test('a computer\'s picture in slices is gathered, looked at and kept '
+        'as mine; another device\'s slice does not join it; it counts '
+        'once', () async {
+      final jpeg = [0xFF, 0xD8, 0xFF, 0xE0, ...List.filled(20, 7)];
+      Map<String, Object?> sl(int i, List<int> d) => {
+        'u': 'u-pic',
+        'm': 'look',
+        'i': base64Encode(d),
+        'mid': 'u-pic',
+        'ci': i,
+        'ct': 2,
+        'cr': 1,
+        'b': 3600,
+        'w': 1,
+        'h': 'desk',
+      };
+      expect(await answer('p:$old', sl(0, jpeg.sublist(0, 12))), isTrue);
+      expect(await rows('u-pic'), isEmpty);
+      const other = (id: 5, key: 'k5', reg: 1);
+      told.listed = const [desk, other];
+      expect(
+        await answer('p:$old', sl(1, jpeg.sublist(12)), from: other),
+        isFalse,
+      );
+      expect(await rows('u-pic'), isEmpty);
+      expect(await answer('p:$old', sl(1, jpeg.sublist(12))), isTrue);
+      final r = (await rows('u-pic')).single;
+      expect(r['direction'], 'out');
+      expect(r['plaintext'], 'look');
+      expect(r['sent'], 0);
+      expect(r['burn_at'], kAnswerUnseenBurn);
+      expect(await File(r['media_path'] as String).readAsBytes(), jpeg);
+      expect(p.basename(r['media_path'] as String), startsWith('in_'));
+      expect(await s.query('media_chunks'), isEmpty);
+      final n = await s.query('signal_meta', where: "k = 'own_answers:4:k'");
+      expect(jsonDecode(n.single['v'] as String) as List, hasLength(1));
+      // sent again: nothing more
+      expect(await answer('p:$old', sl(1, jpeg.sublist(12))), isTrue);
+      expect(await rows('u-pic'), hasLength(1));
+      expect(refusals(), isEmpty);
+    }, skip: skip);
+
+    test('refused, with one word back: a picture that is no jpeg, png or '
+        'gif, a sticker of a pack this phone lacks, any picture where words '
+        'are refused', () async {
+      expect(
+        await answer('p:$old', {
+          'u': 'u-svg',
+          'i': base64Encode(utf8.encode('<svg>a picture</svg>')),
+        }),
+        isFalse,
+      );
+      expect(await rows('u-svg'), isEmpty);
+      expect(
+        await answer('p:$old', {'u': 'u-st', 'm': '', 'st': 'zz:9:1'}),
+        isFalse,
+      );
+      expect(await rows('u-st'), isEmpty);
+      for (final (i, d) in ['AAAA', 'AAAB'].indexed) {
+        expect(
+          await answer('p:carol', {
+            'u': 'u-c',
+            'i': d,
+            'mid': 'u-c',
+            'ci': i,
+            'ct': 2,
+          }),
+          isFalse,
+        );
+      }
+      expect(await rows('u-c'), isEmpty);
+      expect(await s.query('media_chunks'), isEmpty);
+      expect(refusals(), [
+        {'c': 'p:$old', 'u': 'u-svg', 'x': kAnswerNotInbox},
+        {'c': 'p:$old', 'u': 'u-st', 'x': kAnswerNotInbox},
+        {'c': 'p:carol', 'u': 'u-c', 'x': kAnswerNotInbox},
+      ]);
+      expect(io.sent, isEmpty);
+    }, skip: skip);
+
+    test('a computer half sends four at most, the fifth refused before it '
+        'counts; what waits unfinished keeps the contacts\' ceiling', () async {
+      Map<String, Object?> first(String u) => {
+        'u': u,
+        'i': base64Encode([0xFF, 0xD8, 0xFF, 0xE0]),
+        'mid': u,
+        'ci': 0,
+        'ct': 2,
+      };
+      // a contact's files left unfinished, the oldest long ago
+      for (var i = 0; i < 500; i++) {
+        await s.insert('media_chunks', {
+          'media_id': 'old-$i',
+          'idx': 0,
+          'slice': 'AAAA',
+          'total': 2,
+          'at': i,
+          'sender': 'bob',
+        });
+      }
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', first('u-half$i')), isTrue);
+      }
+      expect(await answer('p:$old', first('u-half4')), isFalse);
+      expect(refusals().single['u'], 'u-half4');
+      expect(refusals().single['x'], kAnswerTooMany);
+      final n = await s.query('signal_meta', where: "k = 'own_answers:4:k'");
+      expect(jsonDecode(n.single['v'] as String) as List, hasLength(4));
+      final ids = {
+        for (final r in await s.query('media_chunks', columns: ['media_id']))
+          r['media_id'],
+      };
+      expect(ids.length, 500);
+      for (var i = 0; i < 4; i++) {
+        expect(ids, contains('u-half$i'));
+        expect(ids, isNot(contains('old-$i')));
+      }
+      expect(ids, isNot(contains('u-half4')));
+      // another device has its own four
+      const other = (id: 5, key: 'k5', reg: 1);
+      told.listed = const [desk, other];
+      expect(await answer('p:$old', first('u-else'), from: other), isTrue);
+    }, skip: skip);
+
+    test('a picture that comes while the decoy is open waits, and is kept '
+        'once the pin opens the everyday side', () async {
+      final jpeg = [0xFF, 0xD8, 0xFF, 0xE0, ...List.filled(8, 1)];
+      app.quietMarkedForTest = true;
+      expect(
+        await answer('p:$old', {'u': 'u-held', 'i': base64Encode(jpeg)}),
+        isTrue,
+      );
+      expect(await rows('u-held'), isEmpty);
+      expect(await s.query('own_answers_held'), hasLength(1));
+      app.quietMarkedForTest = false;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      expect(await rows('u-held'), hasLength(1));
+      expect(await s.query('own_answers_held'), isEmpty);
+    }, skip: skip);
+
+    test('while the decoy is open a picture is held whole or refused, '
+        'never left waiting, and words keep their room', () async {
+      Map<String, Object?> sl(String u, int i) => {
+        'u': u,
+        'i': base64Encode([0xFF, 0xD8, 0xFF, 0xE0]),
+        'mid': u,
+        'ci': i,
+        'ct': 100,
+      };
+      Future<void> fill(int to) async {
+        final n = (await s.query('own_answers_held')).length;
+        for (var i = n; i < to; i++) {
+          await s.insert('own_answers_held', {
+            'uid': 'w$to-$i',
+            'chat': 'p:bob',
+            'frame': '{}',
+            'dev': 4,
+            'dkey': 'k',
+          });
+        }
+      }
+
+      app.quietMarkedForTest = true;
+      // 400 held: 100 slices more would leave words too little room
+      await fill(400);
+      expect(await answer('p:$old', sl('u-big', 0)), isFalse);
+      expect(refusals().single['u'], 'u-big');
+      expect(refusals().single['x'], kAnswerNotInbox);
+      expect(
+        await s.query('signal_meta', where: "k = 'own_answers:4:k'"),
+        isEmpty,
+      );
+      expect(await s.query('own_answers_held'), hasLength(400));
+      // room for it whole: held, until words fill the hold anyway
+      await s.delete('own_answers_held', where: "uid LIKE 'w400-3%'");
+      expect(await answer('p:$old', sl('u-fits', 0)), isTrue);
+      expect(await answer('p:$old', sl('u-fits', 1)), isTrue);
+      await fill(512);
+      expect(await answer('p:$old', sl('u-fits', 2)), isFalse);
+      expect(refusals().map((r) => r['u']), ['u-big', 'u-fits']);
+      final held = [
+        for (final r in await s.query('own_answers_held'))
+          if (r['frame'] != '{}') r,
+      ];
+      expect(held, isEmpty);
+      // refused stays refused while the decoy is open, though room came
+      expect(await answer('p:$old', sl('u-fits', 3)), isFalse);
+      expect(await s.query('own_answers_held'), hasLength(510));
+      expect(refusals(), hasLength(2));
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
+    // a slice of [u] in [ct] parts, of a small jpeg
+    Map<String, Object?> part(String u, int i, {int ct = 2}) {
+      final jpeg = [0xFF, 0xD8, 0xFF, 0xE0, ...List.filled(ct * 4, 7)];
+      return {
+        'u': u,
+        'i': base64Encode(jpeg.sublist(i * 4, i == ct - 1 ? null : i * 4 + 4)),
+        'mid': u,
+        'ci': i,
+        'ct': ct,
+      };
+    }
+
+    List<String?> heard(String u) => [
+      for (final r in refusals())
+        if (r['u'] == u) r['x'] as String?,
+    ];
+
+    test('a try again after a refusal goes, and each refused try hears '
+        'once', () async {
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', part('u-r$i', 0)), isTrue);
+      }
+      expect(await answer('p:$old', part('u-r4', 0)), isFalse);
+      // the rest of that try: refused with no more words
+      expect(await answer('p:$old', part('u-r4', 1)), isFalse);
+      expect(heard('u-r4'), [kAnswerTooMany]);
+      // tried again while the four still go: refused, and told again
+      expect(await answer('p:$old', part('u-r4', 0)), isFalse);
+      expect(heard('u-r4'), [kAnswerTooMany, kAnswerTooMany]);
+      // one of the four done: the try again goes whole
+      expect(await answer('p:$old', part('u-r0', 1)), isTrue);
+      expect(await rows('u-r0'), hasLength(1));
+      expect(await answer('p:$old', part('u-r4', 0)), isTrue);
+      expect(await answer('p:$old', part('u-r4', 1)), isTrue);
+      expect(await rows('u-r4'), hasLength(1));
+    }, skip: skip);
+
+    test('a try again whose slice 1 comes before slice 0 goes; within two '
+        'minutes of a refusal a later slice is still its rest', () async {
+      var now = 1_800_000_000_000;
+      answerClock = () => now;
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', part('u-o$i', 0)), isTrue);
+      }
+      expect(await answer('p:$old', part('u-o4', 0)), isFalse);
+      now += 60000;
+      expect(await answer('p:$old', part('u-o4', 1)), isFalse);
+      expect(await answer('p:$old', part('u-o0', 1)), isTrue);
+      // the refused try's last slice a minute ago: past the gap, a new try
+      now += 3 * 60000;
+      expect(await answer('p:$old', part('u-o4', 1)), isTrue);
+      expect(await answer('p:$old', part('u-o4', 0)), isTrue);
+      expect(await rows('u-o4'), hasLength(1));
+      expect(heard('u-o4'), [kAnswerTooMany]);
+    }, skip: skip);
+
+    test(
+      'a try again that never sends slice 0 hears its refusal too',
+      () async {
+        var now = 1_800_000_000_000;
+        answerClock = () => now;
+        for (var i = 0; i < 4; i++) {
+          expect(await answer('p:$old', part('u-v$i', 0)), isTrue);
+        }
+        expect(await answer('p:$old', part('u-v4', 0, ct: 3)), isFalse);
+        now += 3 * 60000;
+        // resumed from the slices it thought landed: 1 and 2 alone
+        expect(await answer('p:$old', part('u-v4', 1, ct: 3)), isFalse);
+        expect(await answer('p:$old', part('u-v4', 2, ct: 3)), isFalse);
+        expect(heard('u-v4'), [kAnswerTooMany, kAnswerTooMany]);
+      },
+      skip: skip,
+    );
+
+    test('a picture dropped behind the decoy goes when tried again after '
+        'it', () async {
+      app.quietMarkedForTest = true;
+      expect(await answer('p:$old', part('u-g', 0, ct: 3)), isTrue);
+      expect(await answer('p:$old', part('u-g', 1, ct: 3)), isTrue);
+      for (var i = 2; i < 520; i++) {
+        await s.insert('own_answers_held', {
+          'uid': 'w$i',
+          'chat': 'p:bob',
+          'frame': '{}',
+          'dev': 4,
+          'dkey': 'k',
+        });
+      }
+      expect(await answer('p:$old', part('u-g', 2, ct: 3)), isFalse);
+      expect(heard('u-g'), [kAnswerNotInbox]);
+      await s.delete('own_answers_held', where: "frame = '{}'");
+      app.quietMarkedForTest = false;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      expect(await rows('u-g'), isEmpty);
+      // the same frames again: gathered, not taken for seen
+      for (var i = 0; i < 3; i++) {
+        expect(await answer('p:$old', part('u-g', i, ct: 3)), isTrue);
+      }
+      expect(await rows('u-g'), hasLength(1));
+    }, skip: skip);
+
+    test('a computer\'s half sent one a trim takes is told, and a try '
+        'again goes', () async {
+      // half gathered from my computer, the oldest unfinished file here
+      await s.insert('media_chunks', {
+        'media_id': 'u-lost',
+        'idx': 0,
+        'slice': '/9j/4A==',
+        'total': 2,
+        'at': 0,
+        'sender': 'oa:4:k',
+      });
+      await s.insert('signal_meta', {
+        'k': 'own_media_open:u-lost',
+        'v': 'p:$old',
+      });
+      for (var i = 0; i < 500; i++) {
+        await s.insert('media_chunks', {
+          'media_id': 'c-$i',
+          'idx': 0,
+          'slice': 'AAAA',
+          'total': 2,
+          'at': 10 + i,
+          'sender': 'bob',
+        });
+      }
+      expect(await answer('p:$old', part('u-next', 0)), isTrue);
+      expect(
+        await s.query('media_chunks', where: "media_id = 'u-lost'"),
+        isEmpty,
+      );
+      expect(heard('u-lost'), [kAnswerNotInbox]);
+      expect(await answer('p:$old', part('u-lost', 0)), isTrue);
+      expect(await answer('p:$old', part('u-lost', 1)), isTrue);
+      expect(await rows('u-lost'), hasLength(1));
+      expect(
+        await s.query('signal_meta', where: "k LIKE 'own_media_open:%'"),
+        hasLength(1),
+      );
+    }, skip: skip);
+
+    test('a refusal drops only the refused computer\'s held slices', () async {
+      app.quietMarkedForTest = true;
+      expect(await answer('p:$old', part('u-own', 0)), isTrue);
+      // another device's row of the same uid, as no path writes it now
+      await s.insert('own_answers_held', {
+        'uid': 'other-row',
+        'chat': 'p:$old',
+        'frame': _f(part('u-own', 1)),
+        'dev': 5,
+        'dkey': 'k5',
+      });
+      for (var i = 0; i < 446; i++) {
+        await s.insert('own_answers_held', {
+          'uid': 'w$i',
+          'chat': 'p:bob',
+          'frame': '{}',
+          'dev': 4,
+          'dkey': 'k',
+        });
+      }
+      expect(await answer('p:$old', part('u-own', 1)), isFalse);
+      final left = [
+        for (final r in await s.query('own_answers_held'))
+          if (r['frame'] != '{}') r['uid'],
+      ];
+      expect(left, ['other-row']);
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
+    test('behind the decoy a computer half sends four at most too', () async {
+      app.quietMarkedForTest = true;
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', part('u-d$i', 0)), isTrue);
+      }
+      expect(await answer('p:$old', part('u-d4', 0)), isFalse);
+      expect(heard('u-d4'), [kAnswerTooMany]);
+      // a whole one is no half sent one
+      expect(
+        await answer('p:$old', {
+          'u': 'u-dw',
+          'i': base64Encode([0xFF, 0xD8, 0xFF, 0xE0]),
+        }),
+        isTrue,
+      );
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
+    test('behind the decoy a held picture\'s later slices leave words their '
+        'room', () async {
+      app.quietMarkedForTest = true;
+      expect(await answer('p:$old', part('u-w', 0, ct: 3)), isTrue);
+      for (var i = 1; i < 448; i++) {
+        await s.insert('own_answers_held', {
+          'uid': 'w$i',
+          'chat': 'p:bob',
+          'frame': '{}',
+          'dev': 4,
+          'dkey': 'k',
+        });
+      }
+      expect(await answer('p:$old', part('u-w', 1, ct: 3)), isFalse);
+      expect(heard('u-w'), [kAnswerNotInbox]);
+      expect(await answer('p:$old', {'u': 'u-words', 'm': 'still'}), isTrue);
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
+    // the phone's own send runs as the outbox's does: tor up here
+    void sends() {
+      final was = appState.sendMode;
+      appState.sendModeForTest = 'fast';
+      addTearDown(() => appState.sendModeForTest = was);
+    }
+
+    test('a computer\'s real photo is cleaned on the phone\'s own send, its '
+        'tags and place left behind', () async {
+      sends();
+      final raw = File('test/fixtures/gallery_gps.jpg').readAsBytesSync();
+      const traces = ['samsung', 'SM-S918B', 'GPSLatitude', 'xmpmeta'];
+      bool holds(List<int> b) {
+        final t = latin1.decode(b, allowInvalid: true);
+        return traces.any(t.contains) ||
+            t.contains('\x01\x00\x02\x00\x02\x00\x00\x00N\x00');
+      }
+
+      expect(holds(raw), isTrue);
+      expect(
+        await answer('p:$old', {'u': 'u-real', 'i': base64Encode(raw)}),
+        isTrue,
+      );
+      final f = File((await rows('u-real')).single['media_path'] as String);
+      expect(p.basename(f.path), endsWith('.jpg'));
+      for (var i = 0; i < 50 && holds(await f.readAsBytes()); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      final b = await f.readAsBytes();
+      expect(holds(b), isFalse);
+      expect(b.take(2), [0xFF, 0xD8]);
+      expect(refusals(), isEmpty);
+    }, skip: skip);
+
+    test('a computer\'s gif is kept and sent as a gif', () async {
+      sends();
+      final gif = img.encodeGif(img.Image(width: 4, height: 4));
+      expect(
+        await answer('p:$old', {'u': 'u-gif', 'i': base64Encode(gif)}),
+        isTrue,
+      );
+      final path = (await rows('u-gif')).single['media_path'] as String;
+      expect(p.basename(path), endsWith('.gif'));
+      // the send reads 'gf' from the name
+      expect(quietMedia(path), isTrue);
+      expect(await cleanSavedPhoto(path), isNotNull);
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      expect((await File(path).readAsBytes()).take(3), utf8.encode('GIF'));
+    }, skip: skip);
+
     test('my phone tells my devices it passes on', () async {
       await ownTellMeForTest();
       final me = told.ops.where((o) => o.$1 == 'profile').single.$3;
       expect(me['po'], isTrue);
+      expect(me['om'], isTrue);
       expect(me.containsKey('oa'), isFalse);
     }, skip: skip);
   });
@@ -1178,6 +1748,86 @@ void main() {
     );
 
     test(
+      'a picture, a sticker and a file go to a phone that takes them, '
+      'as they came; never to one that does not, never a voice note',
+      () async {
+        desk();
+        const pic =
+            'halo/1:{"m":"","w":1,"u":"u-p1","i":"AAAA","mid":"u-p1",'
+            '"ci":0,"ct":2,"h":"me"}';
+        expect(await seal(old, pic), isA<DeviceCannotReach>());
+        expect(told.answers, isEmpty);
+        mediaOnForTest = true;
+        expect(await seal(old, pic), isA<DeviceHanded>());
+        expect(told.answers.single, ('p:$old', pic));
+        expect(await ownHandedUids(s), {'u-p1'});
+        const st = 'halo/1:{"m":"","u":"u-s1","st":"fokia:3:1"}';
+        expect(await seal(old, st), isA<DeviceHanded>());
+        const voice =
+            'halo/1:{"m":"","u":"u-v1","f":"AAAA","fn":"v.opus","vo":1}';
+        expect(await seal(old, voice), isA<DeviceCannotReach>());
+        expect(told.answers, hasLength(2));
+        // his inbox too, when his phone takes them
+        devInboxForTest = true;
+        devAnswersForTest = true;
+        await inbox('answered', 'open');
+        expect(await seal('answered', pic), isA<DeviceHanded>());
+      },
+      skip: skip,
+    );
+
+    test('no file goes through the files service from here in a chat the '
+        'phone sends for: it goes whole to the phone', () async {
+      await person('dropper', caps: 'dv,pq,ty,fb');
+      expect(await app.dropsFor('dropper'), isTrue);
+      desk();
+      expect(await app.handsToPhone('dropper'), isTrue);
+      expect(await app.dropsFor('dropper'), isFalse);
+      desk(passes: false);
+      expect(await app.handsToPhone('dropper'), isFalse);
+    }, skip: skip);
+
+    test('a picture sent from here ends parked, every slice handed as the '
+        'real wrap made it, the row waiting for the phone\'s copy', () async {
+      desk();
+      mediaOnForTest = true;
+      appState.sendModeForTest = 'fast';
+      final f = File(p.join(docs.path, 'note.pdf'))
+        ..writeAsBytesSync(List.filled(20000, 65));
+      final r = await sendChunkedMediaTo(
+        peerId: old,
+        peerOnion: '',
+        backPaired: true,
+        needPow: false,
+        path: f.path,
+        msgUid: 'u-send',
+        fileName: 'note.pdf',
+        sender: const SenderInfo(
+          haloId: 'me',
+          edPub: 'e',
+          onion: 'o',
+          xPub: 'x',
+        ),
+        progressKey: old,
+      );
+      expect(r, 'parked');
+      expect(told.answers, hasLength(2));
+      for (final (_, w) in told.answers) {
+        expect(w, contains('"fn":"note.pdf"'));
+      }
+      expect(await ownHandedUids(s), {'u-send'});
+    }, skip: skip);
+
+    test('the phone\'s profile says whether it takes pictures and files; '
+        'one before it never does', () async {
+      linkedRoleForTest = true;
+      await op('profile', null, {'h': 'scare-raven-rare', 'om': true});
+      expect(app.phoneTakesMedia, isTrue);
+      await op('profile', null, {'h': 'scare-raven-rare'});
+      expect(app.phoneTakesMedia, isFalse);
+    }, skip: skip);
+
+    test(
       'a handed row the phone never speaks of is let go after 30 days',
       () async {
         desk();
@@ -1205,6 +1855,84 @@ void main() {
       expect(await app.passesOnHere('quiet'), isFalse);
       await op('profile', null, {'h': 'scare-raven-rare'});
       expect(await app.passesOnHere(old), isFalse);
+    }, skip: skip);
+  });
+
+  group('a group photo from my phone', () {
+    tearDown(() => ownGroupPhotoTake = null);
+    final photo = Uint8List.fromList([for (var i = 0; i < 20000; i++) i % 251]);
+    final h = sha256.convert(photo).toString();
+
+    test('my phone tells it to my devices in pieces, a removal in one '
+        'word, and nothing of a group it does not hold', () async {
+      expect(await app.ownGroupPhotoTell('g1', 7, photo), isTrue);
+      final ps = [
+        for (final o in told.ops)
+          if (o.$1 == 'gph') o,
+      ];
+      expect(ps, hasLength(3));
+      expect(ps.every((o) => o.$2 == 'g:g1'), isTrue);
+      expect([for (final o in ps) o.$3['i']], [0, 1, 2]);
+      expect(ps.first.$3['h'], h);
+      expect(ps.first.$3['n'], 3);
+      final back = <int>[
+        for (final o in ps) ...base64Decode(o.$3['d'] as String),
+      ];
+      expect(back, photo);
+      told.ops.clear();
+      expect(await app.ownGroupPhotoTell('g1', 8, null), isTrue);
+      expect(told.ops.single.$3, {'v': 8, 'x': 1});
+      told.ops.clear();
+      expect(await app.ownGroupPhotoTell('nowhere', 9, photo), isFalse);
+      expect(told.ops, isEmpty);
+    }, skip: skip);
+
+    test('a device joins the pieces, checks the hash and keeps only a newer '
+        'one; never on the phone, never of a group it does not hold', () async {
+      final kept = <(String, int, Uint8List?)>[];
+      ownGroupPhotoTake = (g, v, b) async {
+        kept.add((g, v, b));
+        return true;
+      };
+      Map<String, Object?> piece(int i, {int v = 7}) => {
+        'v': v,
+        'h': h,
+        'n': 3,
+        'i': i,
+        'd': base64Encode(
+          photo.sublist(i * 8192, i == 2 ? photo.length : (i + 1) * 8192),
+        ),
+      };
+      // the phone takes none
+      expect(await op('gph', 'g:g1', piece(0)), isFalse);
+      linkedRoleForTest = true;
+      expect(await op('gph', 'g:g1', piece(2)), isTrue);
+      expect(await op('gph', 'g:g1', piece(0)), isTrue);
+      expect(kept, isEmpty);
+      expect(await op('gph', 'g:g1', piece(1)), isTrue);
+      expect(kept.single.$1, 'g1');
+      expect(kept.single.$2, 7);
+      expect(kept.single.$3, photo);
+      // the same version again: nothing new
+      expect(await op('gph', 'g:g1', piece(0)), isTrue);
+      expect(kept, hasLength(1));
+      // pieces that do not hash to what they say: kept nowhere
+      expect(
+        await op('gph', 'g:g1', {
+          'v': 9,
+          'h': '0' * 64,
+          'n': 1,
+          'i': 0,
+          'd': 'AAAA',
+        }),
+        isFalse,
+      );
+      expect(kept, hasLength(1));
+      expect(await op('gph', 'g:g1', {'v': 10, 'x': 1}), isTrue);
+      expect(kept.last.$3, isNull);
+      expect(await op('gph', 'g:g1', {'v': 6, 'x': 1}), isTrue);
+      expect(kept, hasLength(2));
+      expect(await op('gph', 'g:nowhere', {'v': 11, 'x': 1}), isFalse);
     }, skip: skip);
   });
 }

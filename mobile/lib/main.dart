@@ -78,7 +78,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
-import 'image_strip.dart' show cleanSavedPhoto, photoToSendOffUi;
+import 'image_strip.dart'
+    show cleanSavedPhoto, photoToSendOffUi, pictureExt, pictureKind;
+import 'picture_gate.dart' show kindMayDecode, pictureHeadOf;
 import 'package:path_provider/path_provider.dart';
 import 'notifications.dart';
 import 'orientation.dart' show appOrientations;
@@ -269,6 +271,7 @@ part 'app/devices_answer_app.dart';
 part 'app/devices_ask_app.dart';
 part 'app/devices_app.dart';
 part 'app/devices_check_app.dart';
+part 'app/devices_group_photo_app.dart';
 part 'app/devices_inbox_app.dart';
 part 'app/devices_own_app.dart';
 part 'app/devices_receive_app.dart';
