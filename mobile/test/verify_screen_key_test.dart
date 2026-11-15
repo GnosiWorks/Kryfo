@@ -7,6 +7,7 @@
 // own tables, kept in maps
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -176,5 +177,17 @@ void main() {
       findsOneWidget,
     );
     await t.pump(const Duration(seconds: 70));
+
+    // a screen reader hears it as a button, and can press it
+    final h = t.ensureSemantics();
+    copied = null;
+    final node = t.getSemantics(find.bySemanticsLabel(l10n.commonCopy).first);
+    expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    t.semantics.tap(find.semantics.byLabel(l10n.commonCopy));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(copied, number);
+    await t.pump(const Duration(seconds: 70));
+    h.dispose();
   });
 }

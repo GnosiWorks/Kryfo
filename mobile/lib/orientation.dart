@@ -72,6 +72,13 @@ class OrientationAsk with WidgetsBindingObserver {
   const OrientationAsk();
   @override
   void didChangeMetrics() => askAppOrientations();
+
+  // a screen made again over the running engine starts from the manifest:
+  // dart's word stands
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) askAppOrientations(again: true);
+  }
 }
 
 const _tilt = EventChannel('kryfo/tilt');

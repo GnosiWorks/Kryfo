@@ -128,6 +128,9 @@ Future<void> tabletWorld(
     () => bin.setMockMethodCallHandler(SystemChannels.platform, null),
   );
   setL10nLocale(const Locale('en'));
+  // the list's head says the day: one fixed day, so a picture of it holds
+  homeClock = () => DateTime(2026, 10, 29, 12);
+  addTearDown(() => homeClock = DateTime.now);
 }
 
 Future<void> tabletClose(WidgetTester t) async {

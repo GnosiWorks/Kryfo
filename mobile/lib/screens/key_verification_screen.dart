@@ -451,6 +451,7 @@ class _CopyNumberState extends State<_CopyNumber> {
     return Semantics(
       button: true,
       label: l10n.commonCopy,
+      onTap: _copy,
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

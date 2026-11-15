@@ -139,7 +139,7 @@ void main() {
     await t.binding.handlePopRoute();
     await tabletSettle(t);
     expect(find.byType(SettingsScreen), findsNothing);
-    expect(find.byTooltip(l10n.commonSettings).hitTestable(), findsWidgets);
+    expect(find.text(l10n.profileProfile).hitTestable(), findsOneWidget);
     await tabletClose(t);
   });
 
