@@ -195,11 +195,15 @@ class _MessageMenuCardState extends State<MessageMenuCard>
             ),
           ],
         ),
+        // given less height than its rows (a small screen, large text),
+        // it scrolls
         child: IntrinsicWidth(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: rows,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: rows,
+            ),
           ),
         ),
       ),
