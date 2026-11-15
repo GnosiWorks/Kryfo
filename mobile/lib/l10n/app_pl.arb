@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "Kod",
   "fmtCopy": "Kopiuj",
   "fmtCopied": "Skopiowano",
-  "fmtCopyCode": "Kopiuj kod"
+  "fmtCopyCode": "Kopiuj kod",
+  "reactHoldPill": "Przytrzymaj ❤️ 🔥 😂 lub Fokia, by zobaczyć duży efekt",
+  "fmtTipLead": "Zaznacz tekst, by go sformatować, albo wpisz",
+  "fmtTipSamples": "**pogrubienie** _kursywa_ ||spoiler||"
 }

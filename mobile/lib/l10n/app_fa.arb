@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "کد",
   "fmtCopy": "کپی",
   "fmtCopied": "کپی شد",
-  "fmtCopyCode": "کپی کد"
+  "fmtCopyCode": "کپی کد",
+  "reactHoldPill": "برای جلوه بزرگ، ❤️ 🔥 😂 یا Fokia را نگه دارید",
+  "fmtTipLead": "متن را برای قالب‌بندی انتخاب کنید، یا بنویسید",
+  "fmtTipSamples": "**پررنگ** _کج_ ||پنهان||"
 }

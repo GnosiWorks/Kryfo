@@ -11690,4 +11690,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'Sao chép mã';
+
+  @override
+  String get reactHoldPill => 'Giữ ❤️ 🔥 😂 hoặc Fokia để có hiệu ứng lớn';
+
+  @override
+  String get fmtTipLead => 'Chọn chữ để định dạng, hoặc gõ';
+
+  @override
+  String get fmtTipSamples => '**đậm** _nghiêng_ ||tiết lộ||';
 }

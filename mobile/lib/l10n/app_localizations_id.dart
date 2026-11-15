@@ -11690,4 +11690,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'Salin kode';
+
+  @override
+  String get reactHoldPill => 'Tahan ❤️ 🔥 😂 atau Fokia untuk efek besar';
+
+  @override
+  String get fmtTipLead => 'Pilih teks untuk memformatnya, atau ketik';
+
+  @override
+  String get fmtTipSamples => '**tebal** _miring_ ||spoiler||';
 }

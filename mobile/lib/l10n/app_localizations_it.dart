@@ -11762,4 +11762,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'Copia il codice';
+
+  @override
+  String get reactHoldPill => 'Tieni premuto ❤️ 🔥 😂 o Fokia per l’effetto grande';
+
+  @override
+  String get fmtTipLead => 'Seleziona il testo per formattarlo, o scrivi';
+
+  @override
+  String get fmtTipSamples => '**grassetto** _corsivo_ ||spoiler||';
 }

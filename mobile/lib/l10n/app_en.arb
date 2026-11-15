@@ -15997,5 +15997,17 @@
   "fmtCopyCode": "Copy code",
   "@fmtCopyCode": {
     "description": "format/formatted_text.dart: screen reader label of the code block's copy button"
+  },
+  "reactHoldPill": "Hold ❤️ 🔥 😂 or Fokia for the big effect",
+  "@reactHoldPill": {
+    "description": "reactions/react_hint.dart: a pill shown once over the reaction bar the first time the hold menu opens. ❤️ 🔥 😂 are the emoji themselves: keep them. Fokia is a name: keep it"
+  },
+  "fmtTipLead": "Select text to format it, or type",
+  "@fmtTipLead": {
+    "description": "format/format_toolbar.dart: the first-time tip over the composer, followed by three samples of the markdown it takes (fmtTipSamples)"
+  },
+  "fmtTipSamples": "**bold** _italic_ ||spoiler||",
+  "@fmtTipSamples": {
+    "description": "format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside"
   }
 }

@@ -12000,4 +12000,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'نسخ الرمز';
+
+  @override
+  String get reactHoldPill => 'اضغط مطولًا على ❤️ 🔥 😂 أو Fokia للتأثير الكبير';
+
+  @override
+  String get fmtTipLead => 'حدّد النص لتنسيقه، أو اكتب';
+
+  @override
+  String get fmtTipSamples => '**عريض** _مائل_ ||مخفي||';
 }

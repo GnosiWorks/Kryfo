@@ -11746,4 +11746,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'Kodu kopyala';
+
+  @override
+  String get reactHoldPill => 'Büyük efekt için ❤️ 🔥 😂 ya da Fokia’yı basılı tutun';
+
+  @override
+  String get fmtTipLead => 'Biçimlendirmek için metni seçin ya da yazın';
+
+  @override
+  String get fmtTipSamples => '**kalın** _italik_ ||spoiler||';
 }

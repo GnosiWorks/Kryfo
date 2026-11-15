@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "Mã",
   "fmtCopy": "Sao chép",
   "fmtCopied": "Đã sao chép",
-  "fmtCopyCode": "Sao chép mã"
+  "fmtCopyCode": "Sao chép mã",
+  "reactHoldPill": "Giữ ❤️ 🔥 😂 hoặc Fokia để có hiệu ứng lớn",
+  "fmtTipLead": "Chọn chữ để định dạng, hoặc gõ",
+  "fmtTipSamples": "**đậm** _nghiêng_ ||tiết lộ||"
 }

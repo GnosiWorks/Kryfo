@@ -11740,4 +11740,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'کپی کد';
+
+  @override
+  String get reactHoldPill => 'برای جلوه بزرگ، ❤️ 🔥 😂 یا Fokia را نگه دارید';
+
+  @override
+  String get fmtTipLead => 'متن را برای قالب‌بندی انتخاب کنید، یا بنویسید';
+
+  @override
+  String get fmtTipSamples => '**پررنگ** _کج_ ||پنهان||';
 }

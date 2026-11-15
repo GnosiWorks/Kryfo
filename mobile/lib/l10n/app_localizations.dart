@@ -20325,6 +20325,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy code'**
   String get fmtCopyCode;
+
+  /// reactions/react_hint.dart: a pill shown once over the reaction bar the first time the hold menu opens. ❤️ 🔥 😂 are the emoji themselves: keep them. Fokia is a name: keep it
+  ///
+  /// In en, this message translates to:
+  /// **'Hold ❤️ 🔥 😂 or Fokia for the big effect'**
+  String get reactHoldPill;
+
+  /// format/format_toolbar.dart: the first-time tip over the composer, followed by three samples of the markdown it takes (fmtTipSamples)
+  ///
+  /// In en, this message translates to:
+  /// **'Select text to format it, or type'**
+  String get fmtTipLead;
+
+  /// format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside
+  ///
+  /// In en, this message translates to:
+  /// **'**bold** _italic_ ||spoiler||'**
+  String get fmtTipSamples;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "代码",
   "fmtCopy": "复制",
   "fmtCopied": "已复制",
-  "fmtCopyCode": "复制代码"
+  "fmtCopyCode": "复制代码",
+  "reactHoldPill": "长按 ❤️ 🔥 😂 或 Fokia 播放大特效",
+  "fmtTipLead": "选中文字即可设置格式，或输入",
+  "fmtTipSamples": "**粗体** _斜体_ ||剧透||"
 }

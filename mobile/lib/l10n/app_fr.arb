@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "Code",
   "fmtCopy": "Copier",
   "fmtCopied": "Copié",
-  "fmtCopyCode": "Copier le code"
+  "fmtCopyCode": "Copier le code",
+  "reactHoldPill": "Maintenez ❤️ 🔥 😂 ou Fokia pour le grand effet",
+  "fmtTipLead": "Sélectionnez du texte pour le mettre en forme, ou tapez",
+  "fmtTipSamples": "**gras** _italique_ ||spoiler||"
 }

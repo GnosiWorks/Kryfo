@@ -11748,4 +11748,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'कोड कॉपी करें';
+
+  @override
+  String get reactHoldPill => 'बड़े इफ़ेक्ट के लिए ❤️ 🔥 😂 या Fokia को दबाकर रखें';
+
+  @override
+  String get fmtTipLead => 'फ़ॉर्मैट करने के लिए टेक्स्ट चुनें, या लिखें';
+
+  @override
+  String get fmtTipSamples => '**बोल्ड** _इटैलिक_ ||स्पॉइलर||';
 }

@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "Kod",
   "fmtCopy": "Kopyala",
   "fmtCopied": "Kopyalandı",
-  "fmtCopyCode": "Kodu kopyala"
+  "fmtCopyCode": "Kodu kopyala",
+  "reactHoldPill": "Büyük efekt için ❤️ 🔥 😂 ya da Fokia’yı basılı tutun",
+  "fmtTipLead": "Biçimlendirmek için metni seçin ya da yazın",
+  "fmtTipSamples": "**kalın** _italik_ ||spoiler||"
 }

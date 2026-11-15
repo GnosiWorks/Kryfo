@@ -278,6 +278,8 @@ import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
 import '../format/format_lane.dart';
+import '../reactions/react_hint.dart';
+import '../widgets/once_told.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../wide/read_width.dart';
@@ -1751,6 +1753,8 @@ class _ChatScreenState extends State<ChatScreen>
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
+    // the hold menu's first-time pill asks without waiting
+    OnceTold.warm(kReactHoldTold);
     _memo = session.chatKey(widget.peerHaloId);
     _tray.addListener(_trayMoved);
     chatShown(widget.peerHaloId);
@@ -2873,6 +2877,17 @@ class _ChatScreenState extends State<ChatScreen>
     // pin the bar to the message's side so it never runs off the edge
     final alignRight = target.direction == 'out';
     final still = motionStill(context);
+    // the first time, with room: the pill over the bar
+    final barKey = GlobalKey();
+    final holdHint =
+        !welcome &&
+        _canReact &&
+        reactHintNow(
+          still: still,
+          barTop: reactTop,
+          safeTop: safeTop,
+          cardAbove: menuBottom != null,
+        );
 
     // what the menu can do, the phone's card and the computer's menu alike.
     // [dismiss] takes the menu down first, then runs what it is given
@@ -3249,6 +3264,7 @@ class _ChatScreenState extends State<ChatScreen>
                     start: alignRight ? null : 12,
                     end: alignRight ? 12 : null,
                     child: MenuPop(
+                      key: barKey,
                       fromRight: alignRight,
                       closing: closing,
                       child: ReactionPicker(
@@ -3277,6 +3293,14 @@ class _ChatScreenState extends State<ChatScreen>
                         ),
                       ),
                     ),
+                  ),
+                if (holdHint)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: reactTop - kReactHintRise,
+                    height: 24,
+                    child: ReactHoldHint(bar: barKey, closing: closing),
                   ),
                 PositionedDirectional(
                   top: menuTop,

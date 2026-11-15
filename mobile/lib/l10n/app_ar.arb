@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "رمز برمجي",
   "fmtCopy": "نسخ",
   "fmtCopied": "تم النسخ",
-  "fmtCopyCode": "نسخ الرمز"
+  "fmtCopyCode": "نسخ الرمز",
+  "reactHoldPill": "اضغط مطولًا على ❤️ 🔥 😂 أو Fokia للتأثير الكبير",
+  "fmtTipLead": "حدّد النص لتنسيقه، أو اكتب",
+  "fmtTipSamples": "**عريض** _مائل_ ||مخفي||"
 }

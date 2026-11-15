@@ -5,14 +5,17 @@
 // 0.98 with a fade on the house spring and goes in 120 ms, 4 px down. a
 // button presses to 0.9 and fills amber while its style is on. the link
 // button turns the bar into an address field with ✓ and ✕. on a computer
-// the keys follow Telegram Desktop
+// the keys follow Telegram Desktop. the first time the composer takes the
+// focus, a tip over it says how (FormatTip): once per identity
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/motion.dart';
+import '../widgets/once_told.dart';
 import 'format_controller.dart';
 import 'format_spans.dart';
 
@@ -34,8 +37,13 @@ class FormatBarAnchor extends StatefulWidget {
 }
 
 class _FormatBarAnchorState extends State<FormatBarAnchor>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   OverlayEntry? _entry;
+  // the first-time tip: in on the house spring, out in 160 ms, by itself
+  // after 6 s
+  OverlayEntry? _tip;
+  late final AnimationController _tipShow;
+  Timer? _tipTimer;
   // made in initState: a lazy one would first be made in dispose
   late final AnimationController _show;
   bool _linking = false;
@@ -52,9 +60,15 @@ class _FormatBarAnchorState extends State<FormatBarAnchor>
       duration: kHouseTime,
       reverseDuration: const Duration(milliseconds: 120),
     );
+    _tipShow = AnimationController(
+      vsync: this,
+      duration: kHouseTime,
+      reverseDuration: const Duration(milliseconds: 160),
+    );
     _c.addListener(_changed);
     widget.focusNode.addListener(_changed);
     HardwareKeyboard.instance.addHandler(_key);
+    OnceTold.warm(kFormatTipTold);
   }
 
   @override
@@ -77,6 +91,10 @@ class _FormatBarAnchorState extends State<FormatBarAnchor>
     widget.focusNode.removeListener(_changed);
     _entry?.remove();
     _entry = null;
+    _tipTimer?.cancel();
+    _tip?.remove();
+    _tip = null;
+    _tipShow.dispose();
     _show.dispose();
     super.dispose();
   }
@@ -91,6 +109,14 @@ class _FormatBarAnchorState extends State<FormatBarAnchor>
   void _changed() {
     if (!mounted) return;
     final want = _wanted;
+    // the tip and the bar never show together: words selected, the bar wins
+    if (want) {
+      _tipBye();
+    } else if (widget.focusNode.hasFocus &&
+        _tip == null &&
+        !OnceTold.told(kFormatTipTold)) {
+      _tipIn();
+    }
     if (want && _entry == null) {
       final o = Overlay.maybeOf(context);
       if (o == null) return;
@@ -113,6 +139,62 @@ class _FormatBarAnchorState extends State<FormatBarAnchor>
       _show.forward();
     }
     _entry?.markNeedsBuild();
+  }
+
+  void _tipIn() {
+    final o = Overlay.maybeOf(context);
+    if (o == null) return;
+    OnceTold.tell(kFormatTipTold);
+    _tip = OverlayEntry(
+      builder: (_) => Material(
+        type: MaterialType.transparency,
+        child: _Follow(
+          field: _field,
+          side: 12,
+          child: Builder(
+            builder: (context) {
+              final still = motionStill(context);
+              return AnimatedBuilder(
+                animation: _tipShow,
+                builder: (_, child) {
+                  final going = _tipShow.status == AnimationStatus.reverse;
+                  final t = going || still
+                      ? _tipShow.value
+                      : kHouseCurve.transform(_tipShow.value);
+                  final dy = still || going ? 0.0 : 8 * (1 - t);
+                  return Opacity(
+                    opacity: t.clamp(0.0, 1.0),
+                    child: Transform.translate(
+                      offset: Offset(0, dy),
+                      child: child,
+                    ),
+                  );
+                },
+                child: FormatTip(onDone: _tipBye),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    o.insert(_tip!);
+    final still = motionStill(context);
+    _tipShow.duration = still ? const Duration(milliseconds: 120) : kHouseTime;
+    _tipShow.forward(from: 0);
+    _tipTimer = Timer(const Duration(seconds: 6), _tipBye);
+  }
+
+  void _tipBye() {
+    _tipTimer?.cancel();
+    _tipTimer = null;
+    final tip = _tip;
+    if (tip == null || _tipShow.status == AnimationStatus.reverse) return;
+    _tipShow.reverse().whenComplete(() {
+      if (identical(_tip, tip)) {
+        tip.remove();
+        _tip = null;
+      }
+    });
   }
 
   void _do(String type) {
@@ -219,28 +301,47 @@ class _FormatBarAnchorState extends State<FormatBarAnchor>
 class _Follow extends StatefulWidget {
   final Rect? Function() field;
   final Widget child;
-  const _Follow({required this.field, required this.child});
+  // in from the screen's edges
+  final double side;
+  const _Follow({required this.field, required this.child, this.side = 8});
 
   @override
   State<_Follow> createState() => _FollowState();
 }
 
-class _FollowState extends State<_Follow> with SingleTickerProviderStateMixin {
-  late final Ticker _tick = createTicker((_) {
-    final r = widget.field();
-    if (r != _at) setState(() => _at = r);
-  })..start();
+class _FollowState extends State<_Follow> with WidgetsBindingObserver {
+  // the keyboard moving the composer changes the window's metrics: the
+  // place is read again once that frame is laid out. no ticker, so a
+  // screen with the bar up still settles
   Rect? _at;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _read());
+  }
+
+  @override
+  void didChangeMetrics() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _read());
+  }
+
+  void _read() {
+    if (!mounted) return;
+    final r = widget.field();
+    if (r != _at) setState(() => _at = r);
+  }
+
+  @override
   void dispose() {
-    _tick.dispose();
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final r = _at ?? widget.field();
+    final r = widget.field() ?? _at;
     if (r == null) return const SizedBox.shrink();
     final overlay = context.findAncestorRenderObjectOfType<RenderBox>();
     final top = overlay == null || !overlay.hasSize
@@ -251,12 +352,71 @@ class _FollowState extends State<_Follow> with SingleTickerProviderStateMixin {
       builder: (context, box) => Stack(
         children: [
           Positioned(
-            left: 8,
-            right: 8,
+            left: widget.side,
+            right: widget.side,
             bottom: box.maxHeight - top + 14,
             child: widget.child,
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// the first-time tip over the composer: "select text to format it, or
+/// type" and three samples in mono amber, with "got it"
+class FormatTip extends StatelessWidget {
+  final VoidCallback onDone;
+  const FormatTip({super.key, required this.onDone});
+
+  @override
+  Widget build(BuildContext context) {
+    final words = HaloType.sans(size: 12.5, color: HaloColors.text);
+    final code = HaloType.mono(size: 11.5, color: HaloColors.amberText);
+    final samples = l10n.fmtTipSamples.split(' ').where((w) => w.isNotEmpty);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        decoration: BoxDecoration(
+          color: HaloColors.surface2,
+          border: Border.all(color: HaloColors.line2, width: 1),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  style: words,
+                  children: [
+                    TextSpan(text: l10n.fmtTipLead),
+                    for (final w in samples) ...[
+                      const TextSpan(text: ' '),
+                      TextSpan(text: w, style: code),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Semantics(
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onDone,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 2,
+                  ),
+                  child: Text(l10n.homeMergedGotIt, style: words),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

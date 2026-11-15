@@ -219,6 +219,8 @@ import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
 import '../format/format_lane.dart';
+import '../reactions/react_hint.dart';
+import '../widgets/once_told.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../desktop/desktop_mode.dart' show canShareOut, onDesktop;
@@ -817,6 +819,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
+    // the hold menu's first-time pill asks without waiting
+    OnceTold.warm(kReactHoldTold);
     _memo = session.chatKey(widget.groupId);
     _tray.addListener(_trayMoved);
     chatShown(widget.groupId);
@@ -3930,6 +3934,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       reactTop = math.max(safeTop, math.min(reactTop, menuTop - pickerH - 8));
     }
     final still = motionStill(context);
+    // the first time, with room: the pill over the bar
+    final barKey = GlobalKey();
+    final holdHint = reactHintNow(
+      still: still,
+      barTop: reactTop,
+      safeTop: safeTop,
+      cardAbove: menuBottom != null,
+    );
     final overlay = Overlay.of(context);
     HapticFeedback.selectionClick();
     if (mounted) setState(() => _liftedUid = target.msgUid);
@@ -4037,6 +4049,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                     top: reactTop,
                     child: fading(
                       MenuPop(
+                        key: barKey,
                         fromRight: isOut,
                         child: ReactionPicker(
                           replyLabel: l10n.groupChatReply,
@@ -4064,6 +4077,18 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       ),
                     ),
                   ),
+                  if (holdHint)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: reactTop - kReactHintRise,
+                      height: 24,
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: closing,
+                        builder: (_, c, _) =>
+                            ReactHoldHint(bar: barKey, closing: c),
+                      ),
+                    ),
                   PositionedDirectional(
                     key: const ValueKey('group-menu-actions'),
                     start: isOut ? null : 12,

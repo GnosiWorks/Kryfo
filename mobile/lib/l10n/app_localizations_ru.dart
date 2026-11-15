@@ -11892,4 +11892,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'Копировать код';
+
+  @override
+  String get reactHoldPill => 'Удерживайте ❤️ 🔥 😂 или Fokia для большого эффекта';
+
+  @override
+  String get fmtTipLead => 'Выделите текст, чтобы оформить его, или наберите';
+
+  @override
+  String get fmtTipSamples => '**жирный** _курсив_ ||спойлер||';
 }

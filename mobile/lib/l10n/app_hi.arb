@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "कोड",
   "fmtCopy": "कॉपी",
   "fmtCopied": "कॉपी हो गया",
-  "fmtCopyCode": "कोड कॉपी करें"
+  "fmtCopyCode": "कोड कॉपी करें",
+  "reactHoldPill": "बड़े इफ़ेक्ट के लिए ❤️ 🔥 😂 या Fokia को दबाकर रखें",
+  "fmtTipLead": "फ़ॉर्मैट करने के लिए टेक्स्ट चुनें, या लिखें",
+  "fmtTipSamples": "**बोल्ड** _इटैलिक_ ||स्पॉइलर||"
 }

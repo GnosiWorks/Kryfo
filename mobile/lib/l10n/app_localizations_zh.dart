@@ -11690,6 +11690,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fmtCopyCode => '复制代码';
+
+  @override
+  String get reactHoldPill => '长按 ❤️ 🔥 😂 或 Fokia 播放大特效';
+
+  @override
+  String get fmtTipLead => '选中文字即可设置格式，或输入';
+
+  @override
+  String get fmtTipSamples => '**粗体** _斜体_ ||剧透||';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23260,4 +23269,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fmtCopyCode => '複製程式碼';
+
+  @override
+  String get reactHoldPill => '長按 ❤️ 🔥 😂 或 Fokia 播放大特效';
+
+  @override
+  String get fmtTipLead => '選取文字即可設定格式，或輸入';
+
+  @override
+  String get fmtTipSamples => '**粗體** _斜體_ ||劇透||';
 }

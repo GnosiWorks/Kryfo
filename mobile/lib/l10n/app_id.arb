@@ -3338,5 +3338,8 @@
   "fmtCodeLabel": "Kode",
   "fmtCopy": "Salin",
   "fmtCopied": "Disalin",
-  "fmtCopyCode": "Salin kode"
+  "fmtCopyCode": "Salin kode",
+  "reactHoldPill": "Tahan ❤️ 🔥 😂 atau Fokia untuk efek besar",
+  "fmtTipLead": "Pilih teks untuk memformatnya, atau ketik",
+  "fmtTipSamples": "**tebal** _miring_ ||spoiler||"
 }

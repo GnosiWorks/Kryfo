@@ -11926,4 +11926,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get fmtCopyCode => 'Kopiuj kod';
+
+  @override
+  String get reactHoldPill => 'Przytrzymaj ❤️ 🔥 😂 lub Fokia, by zobaczyć duży efekt';
+
+  @override
+  String get fmtTipLead => 'Zaznacz tekst, by go sformatować, albo wpisz';
+
+  @override
+  String get fmtTipSamples => '**pogrubienie** _kursywa_ ||spoiler||';
 }
