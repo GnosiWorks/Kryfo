@@ -2952,6 +2952,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get homeKeepWaiting => 'منتظر ماندن';
 
   @override
+  String get homeFirstRunBridgeHint => 'هنوز در حال اتصال است؟ یک بار از طریق VPN وصل شوید، یا پل بچسبانید.';
+
+  @override
   String get homeOffline => 'آفلاین';
 
   @override
@@ -3208,6 +3211,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'هر ۱۲ گروه را با ⁨$peerName⁩ مقایسه کنید، حضوری یا در تماسی که به آن اعتماد دارید. اگر همه‌ی گروه‌ها یکی باشند، کسی در میان نیست و پیام‌های شما فقط برای شما دو نفر است.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'مقایسه‌ی نوشتاری هم ممکن است: آن را از راهی جز Kryfo بفرستید، مثلاً ایمیل یا پیام‌رسانی دیگر.';
 
   @override
   String get keyVerificationVerified => 'تأییدشده';
@@ -4755,6 +4761,21 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'رو به یک کد Kryfo بگیرید · چیزی از گوشی‌تان بیرون نمی‌رود';
+
+  @override
+  String get scanFromGallery => 'انتخاب از گالری';
+
+  @override
+  String get scanChoosePicture => 'انتخاب تصویر';
+
+  @override
+  String get scanQrFound => 'کد QR پیدا شد';
+
+  @override
+  String get scanPictureNoCode => 'در این تصویر کد QR نیست. تصویر دیگری را امتحان کنید';
+
+  @override
+  String get scanPictureNotKryfo => 'این یک کد QR است، اما مال Kryfo نیست';
 
   @override
   String get seenWhatWeCanSee => 'آنچه ما می‌بینیم';
@@ -8432,10 +8453,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo فقط فایل‌های JPEG، PNG، WebP، HEIC، AVIF، GIF، MP4 و MOV را تمیز می‌کند.';
+  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo عکس‌ها، ویدیوها، فایل‌های PDF، Office و OpenDocument و صدا را تمیز می‌کند.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'عکس‌ها و ویدیوها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
+  String get fileSomeGoAsTheyAre => 'عکس‌ها، ویدیوها، سندها و صداها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
 
   @override
   String get voiceStoppedAtLimit => 'پیام‌های صوتی در ۳۰ دقیقه متوقف می‌شوند. گوش کنید و بعد بفرستید.';
@@ -10615,6 +10636,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get linkCheckWaitLine => 'ارسال منتظر می‌ماند تا پیوند این رایانه تأیید شود.';
 
   @override
+  String get linkCheckOpenAnyway => 'به هر حال باز کن';
+
+  @override
   String get unlinkedTitle => 'این دستگاه جدا شد';
 
   @override
@@ -11687,4 +11711,72 @@ class AppLocalizationsFa extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '⁨$name⁩ عکس گروه را برداشت';
   }
+
+  @override
+  String get docTraceNames => 'نام نویسندگان';
+
+  @override
+  String get docTraceDates => 'تاریخ‌ها';
+
+  @override
+  String get docTraceApp => 'نام برنامه و دستگاه';
+
+  @override
+  String get docTraceHistory => 'تاریخچهٔ ویرایش';
+
+  @override
+  String get docTracePaths => 'مسیر پوشه‌ها';
+
+  @override
+  String get docTracePreview => 'تصویر پیش‌نمایش';
+
+  @override
+  String get docTraceTags => 'اطلاعات آهنگ';
+
+  @override
+  String get docTracePhotoDetails => 'اطلاعات عکس‌ها';
+
+  @override
+  String get docTraceOther => 'جزئیات پنهان دیگر';
+
+  @override
+  String get docListSep => '، ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'پیش از فرستادن تمیز شد: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'همان‌طور که هست فرستاده شود؟';
+
+  @override
+  String get docCantCleanLine => 'Kryfo نمی‌تواند این فایل را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanLocked => 'با رمز محافظت شده است، پس Kryfo نمی‌تواند آن را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanSigned => 'امضا شده است و تمیز کردنش امضا را می‌شکند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo نمی‌تواند این عکس را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docSendAsItIs => 'همان‌طور که هست بفرست';
+
+  @override
+  String get deskBarMinimize => 'کوچک کردن';
+
+  @override
+  String get deskBarMaximize => 'بزرگ کردن';
+
+  @override
+  String get deskBarRestore => 'بازگردانی اندازه';
+
+  @override
+  String get appearanceSystemBar => 'استفاده از نوار عنوان سیستم';
+
+  @override
+  String get appearanceSystemBarHint => 'از اجرای بعدی Kryfo اعمال می‌شود';
 }

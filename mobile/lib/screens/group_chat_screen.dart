@@ -150,6 +150,8 @@ import '../widgets/earlier_chip.dart';
 import '../group_send_watch.dart';
 import '../media_send.dart' show cancelMediaSend, mediaInflight;
 import '../clean_media.dart';
+import '../doc_clean/doc_kinds.dart' show DocTrace;
+import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
 import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
@@ -228,6 +230,7 @@ import '../desktop/attach_tray.dart';
 import '../desktop/drag_in.dart' show DragInZone;
 import '../wide/read_width.dart';
 import '../wide/wide_pane.dart' show PaneBack, PaneFind;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 // our nickname for a member, or nothing so the id shows. a room member is a
 // key, not a person we know, so it gets the short tag instead.
@@ -2752,7 +2755,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   Rect? _landingGuess(bool rtl) {
     final box = _listKey.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
-    final r = box.localToGlobal(Offset.zero) & box.size;
+    final r = deskBoxRect(box);
     const side = kStickerBubble, pad = 14.0;
     return Rect.fromLTWH(
       rtl ? r.left + pad : r.right - pad - side,
@@ -3396,8 +3399,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // preview; the clip's private copy is shredded once it is done with
   Future<void> _openGroupCamera() async {
     if (_nobodyToRead()) return;
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     if (r.photo != null) {
@@ -3438,9 +3443,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       return;
     }
     final ready = <_GReady>[];
+    final cleaned = <DocTrace>{};
     for (final (path, name) in files) {
       if (!mounted || lockState.locked) break;
-      if (await _readyGroupFile(path, name) case final r?) {
+      if (await _readyGroupFile(path, name, cleaned: cleaned) case final r?) {
         ready.add(
           spoilers.contains(path)
               ? _GReady(r.uid, r.path, fileName: r.fileName, spoiler: true)
@@ -3454,10 +3460,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       return;
     }
+    if (ready.isNotEmpty) _sayCleaned(cleaned);
     for (final x in albumPlan(ready, caption, files: true)) {
       if (!mounted) break;
       await _sendGroupReady(x.item, x.caption, album: x.album);
     }
+  }
+
+  // the one toast for what came off a file, or a set of them
+  void _sayCleaned(Set<DocTrace> removed) {
+    final line = docCleanedLine(removed);
+    if (line != null && mounted) showHaloToast(context, line);
   }
 
   // true when it went. [caption]: the words under it
@@ -3480,6 +3493,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     String picked, {
     // its bubble's, when it shows before it is ready
     String? uid,
+    // one of a set: what came off is gathered here for one toast after
+    Set<DocTrace>? cleaned,
   }) async {
     final name = sentFileName(picked);
     final int size;
@@ -3499,8 +3514,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (mounted) showHaloToast(context, fileTooBigLine(size, most));
       return null;
     }
-    // a picture the lane cannot clean is drawn again as a clean jpeg, or
-    // goes as it is, never asked about (copyForSend)
+    // a picture the lane cannot clean is drawn again as a clean jpeg
+    // (copyForSend)
     final raw = (await readFileFactsFresh(src, name))?.raw ?? false;
     // ended while it was picked: nothing is copied
     if (!await _stillHere()) return null;
@@ -3514,7 +3529,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // one that cannot be read through, or still reads as anything after,
     // is not sent. a raw picture is never walked as a video. the copy is
     // made and cleaned out of the media folder and only moved in clean
-    final done = await copyForSend(src, dest.path, name: name, raw: raw);
+    var done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // a document, a song or a picture that cannot be cleaned goes only
+    // when asked
+    if (done.asks) {
+      if (!mounted ||
+          !await askSendAsItIs(context, done.fail, photo: done.photo)) {
+        return null;
+      }
+      if (!await _stillHere()) return null;
+      done = await copyForSend(src, dest.path, name: name, asItIs: true);
+    }
     final at = done.path;
     if (at == null) {
       if (mounted) {
@@ -3526,6 +3551,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         );
       }
       return null;
+    }
+    if (cleaned != null) {
+      cleaned.addAll(done.removed);
+    } else {
+      _sayCleaned(done.removed);
     }
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
@@ -3881,13 +3911,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       );
       return;
     }
-    final pos = renderBox.localToGlobal(Offset.zero);
+    final pos = deskBoxRect(renderBox).topLeft;
     final size = renderBox.size;
     // the row that holds the bubble, avatar and sender line: the lifted copy
     // is drawn over it at the same width so it lines up exactly
     final rowBox = bubbleCtx
         .findAncestorRenderObjectOfType<RenderRepaintBoundary>();
-    final rowPos = rowBox?.localToGlobal(Offset.zero) ?? pos;
+    final rowPos = rowBox == null ? pos : deskBoxRect(rowBox).topLeft;
     final rowW = rowBox?.size.width ?? size.width;
     final isOut = target.direction == 'out';
     final mq = MediaQuery.of(context);

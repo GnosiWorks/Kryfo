@@ -2952,6 +2952,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeKeepWaiting => 'इंतज़ार करते रहें';
 
   @override
+  String get homeFirstRunBridgeHint => 'अभी भी कनेक्ट हो रहा है? एक बार VPN से कनेक्ट करें, या ब्रिज पेस्ट करें।';
+
+  @override
   String get homeOffline => 'ऑफ़लाइन';
 
   @override
@@ -3208,6 +3211,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'सभी 12 समूह $peerName के साथ मिलाएँ, आमने-सामने या किसी भरोसेमंद कॉल पर। अगर हर समूह मेल खाता है, तो बीच में कोई नहीं है और आपके मैसेज सिर्फ़ आप दोनों के लिए हैं।';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'लिखकर मिलाना भी ठीक है: इसे Kryfo के अलावा किसी और रास्ते से भेजें, जैसे ईमेल या कोई दूसरा मैसेंजर।';
 
   @override
   String get keyVerificationVerified => 'पुष्टि हुई';
@@ -4755,6 +4761,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Kryfo QR की ओर करें · कुछ भी आपके फ़ोन से बाहर नहीं जाता';
+
+  @override
+  String get scanFromGallery => 'गैलरी से चुनें';
+
+  @override
+  String get scanChoosePicture => 'तस्वीर चुनें';
+
+  @override
+  String get scanQrFound => 'QR कोड मिल गया';
+
+  @override
+  String get scanPictureNoCode => 'इस तस्वीर में कोई QR कोड नहीं है। कोई और तस्वीर आज़माएँ';
+
+  @override
+  String get scanPictureNotKryfo => 'यह QR कोड है, पर Kryfo का नहीं';
 
   @override
   String get seenWhatWeCanSee => 'हम क्या देख सकते हैं';
@@ -8432,10 +8453,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'यह फ़ाइल बिल्कुल जैसी है वैसी जाती है। Kryfo सिर्फ़ JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 और MOV साफ़ करता है।';
+  String get fileGoesAsItIs => 'यह फ़ाइल बिल्कुल जैसी है वैसी जाती है। Kryfo फ़ोटो, वीडियो, PDF, Office और OpenDocument फ़ाइलें, और ऑडियो साफ़ करता है।';
 
   @override
-  String get fileSomeGoAsTheyAre => 'फ़ोटो और वीडियो साफ़ किए जाते हैं। बाकी फ़ाइलें जैसी हैं वैसी ही जाती हैं।';
+  String get fileSomeGoAsTheyAre => 'फ़ोटो, वीडियो, दस्तावेज़ और ऑडियो साफ़ किए जाते हैं। बाकी फ़ाइलें जैसी हैं वैसी ही जाती हैं।';
 
   @override
   String get voiceStoppedAtLimit => 'वॉइस नोट 30 मिनट पर रुक जाते हैं। इसे सुनें, फिर भेजें।';
@@ -10620,6 +10641,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get linkCheckWaitLine => 'भेजना तब तक रुका है जब तक पुष्टि न हो जाए कि यह कंप्यूटर जुड़ा है।';
 
   @override
+  String get linkCheckOpenAnyway => 'फिर भी खोलें';
+
+  @override
   String get unlinkedTitle => 'यह डिवाइस अलग हो गया है';
 
   @override
@@ -11695,4 +11719,72 @@ class AppLocalizationsHi extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name ने ग्रुप फ़ोटो हटाई';
   }
+
+  @override
+  String get docTraceNames => 'लेखक के नाम';
+
+  @override
+  String get docTraceDates => 'तारीख़ें';
+
+  @override
+  String get docTraceApp => 'ऐप और डिवाइस के नाम';
+
+  @override
+  String get docTraceHistory => 'बदलावों का इतिहास';
+
+  @override
+  String get docTracePaths => 'फ़ोल्डर के पाथ';
+
+  @override
+  String get docTracePreview => 'प्रीव्यू तस्वीर';
+
+  @override
+  String get docTraceTags => 'गाने की जानकारी';
+
+  @override
+  String get docTracePhotoDetails => 'फ़ोटो की जानकारी';
+
+  @override
+  String get docTraceOther => 'बाकी छिपी जानकारी';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'भेजने से पहले साफ़ किया: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'जैसी है वैसी भेजें?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo यह फ़ाइल साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanLocked => 'यह पासवर्ड से सुरक्षित है, इसलिए Kryfo इसे साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanSigned => 'इस पर हस्ताक्षर हैं, और साफ़ करने से हस्ताक्षर टूट जाएगा। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo यह फ़ोटो साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
+  String get docSendAsItIs => 'जैसी है वैसी भेजें';
+
+  @override
+  String get deskBarMinimize => 'छोटा करें';
+
+  @override
+  String get deskBarMaximize => 'बड़ा करें';
+
+  @override
+  String get deskBarRestore => 'पहले का आकार';
+
+  @override
+  String get appearanceSystemBar => 'सिस्टम की टाइटल बार इस्तेमाल करें';
+
+  @override
+  String get appearanceSystemBarHint => 'Kryfo के अगली बार खुलने पर लागू होगा';
 }

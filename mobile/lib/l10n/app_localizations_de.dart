@@ -2955,6 +2955,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeKeepWaiting => 'Weiter warten';
 
   @override
+  String get homeFirstRunBridgeHint => 'Noch nicht verbunden? Verbinde dich einmal über ein VPN oder füge Brücken ein.';
+
+  @override
   String get homeOffline => 'Offline';
 
   @override
@@ -3212,6 +3215,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Vergleich alle 12 Gruppen mit $peerName, persönlich oder in einem Anruf, dem du vertraust. Wenn jede Gruppe gleich ist, sitzt niemand dazwischen und eure Nachrichten gehören nur euch beiden.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Ein Vergleich per Text geht auch: Schick sie über einen anderen Weg als Kryfo, etwa per E-Mail oder einen anderen Messenger.';
 
   @override
   String get keyVerificationVerified => 'Verifiziert';
@@ -4760,6 +4766,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Auf einen Kryfo-QR richten · nichts verlässt dein Handy';
+
+  @override
+  String get scanFromGallery => 'Aus der Galerie wählen';
+
+  @override
+  String get scanChoosePicture => 'Bild auswählen';
+
+  @override
+  String get scanQrFound => 'QR-Code gefunden';
+
+  @override
+  String get scanPictureNoCode => 'In diesem Bild ist kein QR-Code. Probier ein anderes';
+
+  @override
+  String get scanPictureNotKryfo => 'Das ist ein QR-Code, aber keiner von Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Was wir sehen können';
@@ -8437,10 +8458,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Diese Datei geht genau so raus, wie sie ist. Kryfo bereinigt nur JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 und MOV.';
+  String get fileGoesAsItIs => 'Diese Datei geht genau so raus, wie sie ist. Kryfo bereinigt Fotos, Videos, PDF-, Office- und OpenDocument-Dateien sowie Audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Fotos und Videos werden bereinigt. Andere Dateien gehen unverändert raus.';
+  String get fileSomeGoAsTheyAre => 'Fotos, Videos, Dokumente und Audio werden bereinigt. Andere Dateien gehen unverändert raus.';
 
   @override
   String get voiceStoppedAtLimit => 'Sprachnachrichten enden nach 30 Minuten. Hör sie dir an und sende sie dann.';
@@ -10632,6 +10653,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkCheckWaitLine => 'Senden wartet, bis bestätigt ist, dass dieser Computer verknüpft ist.';
 
   @override
+  String get linkCheckOpenAnyway => 'Trotzdem öffnen';
+
+  @override
   String get unlinkedTitle => 'Dieses Gerät ist getrennt';
 
   @override
@@ -11707,4 +11731,72 @@ class AppLocalizationsDe extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name hat das Gruppenfoto entfernt';
   }
+
+  @override
+  String get docTraceNames => 'Autorennamen';
+
+  @override
+  String get docTraceDates => 'Datumsangaben';
+
+  @override
+  String get docTraceApp => 'App- und Gerätenamen';
+
+  @override
+  String get docTraceHistory => 'Bearbeitungsverlauf';
+
+  @override
+  String get docTracePaths => 'Ordnerpfade';
+
+  @override
+  String get docTracePreview => 'Vorschaubild';
+
+  @override
+  String get docTraceTags => 'Songangaben';
+
+  @override
+  String get docTracePhotoDetails => 'Fotoangaben';
+
+  @override
+  String get docTraceOther => 'weitere versteckte Angaben';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Vor dem Senden bereinigt: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'So senden, wie sie ist?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo kann diese Datei nicht bereinigen. Sie geht genau so raus, wie sie ist.';
+
+  @override
+  String get docCantCleanLocked => 'Sie ist mit einem Passwort geschützt, daher kann Kryfo sie nicht bereinigen. Sie geht genau so raus, wie sie ist.';
+
+  @override
+  String get docCantCleanSigned => 'Sie ist signiert, und das Bereinigen würde die Signatur brechen. Sie geht genau so raus, wie sie ist.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo kann dieses Foto nicht bereinigen. Es geht genau so raus, wie es ist.';
+
+  @override
+  String get docSendAsItIs => 'So senden';
+
+  @override
+  String get deskBarMinimize => 'Minimieren';
+
+  @override
+  String get deskBarMaximize => 'Maximieren';
+
+  @override
+  String get deskBarRestore => 'Verkleinern';
+
+  @override
+  String get appearanceSystemBar => 'Titelleiste des Systems verwenden';
+
+  @override
+  String get appearanceSystemBarHint => 'Gilt ab dem nächsten Start von Kryfo';
 }

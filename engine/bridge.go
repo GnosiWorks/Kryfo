@@ -83,6 +83,9 @@ func HaloSetDebug(on C.int) {
 		v = 1
 	}
 	atomic.StoreInt32(&debugOn, v)
+	if v == 1 {
+		torCountsWatch()
+	}
 	mu.Lock()
 	dbg := debugTorWriter
 	mu.Unlock()

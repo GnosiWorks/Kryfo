@@ -245,8 +245,8 @@ void main() {
       expect(File(src).readAsBytesSync(), rawBytes);
     });
 
-    test('a raw one that cannot be drawn goes as it is, nothing asked of '
-        'the person', () async {
+    test('a raw one that cannot be drawn goes only when the person says '
+        'so, as it is', () async {
       final src = put('IMG_2.dng', rawBytes);
       final r = await copyForSend(
         src,
@@ -256,12 +256,24 @@ void main() {
         cache: cache,
       );
       expect(asked, 1);
-      expect(r.path, '${tmp.path}/f_2.dng');
-      expect(r.name, 'IMG_2.dng');
-      expect(File(r.path!).readAsBytesSync(), rawBytes);
+      expect(r.path, isNull);
+      expect(r.photo, isTrue);
+      expect(r.doc, isFalse);
+      expect(r.asks, isTrue);
+      expect(File('${tmp.path}/f_2.dng').existsSync(), isFalse);
+      final yes = await copyForSend(
+        src,
+        '${tmp.path}/f_2.dng',
+        name: 'IMG_2.dng',
+        asItIs: true,
+        cache: cache,
+      );
+      expect(yes.path, '${tmp.path}/f_2.dng');
+      expect(yes.name, 'IMG_2.dng');
+      expect(File(yes.path!).readAsBytesSync(), rawBytes);
     });
 
-    test('one the cleaner refuses is drawn again, or goes as it is', () async {
+    test('one the cleaner refuses is drawn again, or asks', () async {
       final whole = jpeg(tiff: cameraTiff());
       final cut = whole.sublist(0, whole.length - 3);
       final src = put('c.jpg', cut);
@@ -282,8 +294,11 @@ void main() {
         name: 'c.jpg',
         cache: cache,
       );
-      expect(b.path, '${tmp.path}/f_4.jpg');
-      expect(File(b.path!).readAsBytesSync(), cut);
+      expect(b.path, isNull);
+      expect(b.asks, isTrue);
+      expect(b.photo, isTrue);
+      expect(File('${tmp.path}/f_4.jpg').existsSync(), isFalse);
+      expect(File(src).readAsBytesSync(), cut);
     });
 
     test('a video the cleaner refuses still does not go, and is never '
@@ -297,6 +312,7 @@ void main() {
       );
       expect(r.path, isNull);
       expect(r.video, isTrue);
+      expect(r.asks, isFalse);
       expect(asked, 0);
       expect(File('${tmp.path}/f_5.mp4').existsSync(), isFalse);
     });
@@ -316,6 +332,8 @@ void main() {
           cache: Directory(full.path),
         );
         expect(r.path, isNull);
+        // nothing to ask: it would go with all it holds
+        expect(r.asks, isFalse);
         expect(File('${tmp.path}/f_8.jpg').existsSync(), isFalse);
       },
     );
@@ -351,8 +369,8 @@ void main() {
       expect(asked, 0);
     });
 
-    test('a computer asks no platform, and one it cannot draw goes as it '
-        'is', () async {
+    test('a computer asks no platform, and one it cannot draw asks the '
+        'person', () async {
       onDesktop = true;
       drawn = photo;
       final src = put('IMG_7.dng', rawBytes);
@@ -364,7 +382,9 @@ void main() {
         cache: cache,
       );
       expect(asked, 0);
-      expect(File(r.path!).readAsBytesSync(), rawBytes);
+      expect(r.path, isNull);
+      expect(r.asks, isTrue);
+      expect(File('${tmp.path}/f_7.dng').existsSync(), isFalse);
     });
   });
 

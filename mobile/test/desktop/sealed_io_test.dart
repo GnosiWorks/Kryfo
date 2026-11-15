@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the seam every desktop reader goes through: dart's own file api reads the
 // plaintext, the disk holds none
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -228,6 +230,45 @@ void main() {
         IOOverrides.global = null;
       }
     });
+  });
+
+  test('a timed isolate reads through the same seal', () async {
+    final path = p.join(docs, 'media', 'iso2');
+    await sealed(() async {
+      File(path).writeAsStringSync('timed');
+      IOOverrides.global = io;
+      try {
+        final got = await runSealedFor(
+          () => File(path).readAsStringSync(),
+          const Duration(seconds: 20),
+        );
+        expect(got, 'timed');
+      } finally {
+        IOOverrides.global = null;
+      }
+    });
+  });
+
+  test('a timed isolate that runs too long is killed', () async {
+    final sw = Stopwatch()..start();
+    await expectLater(
+      runSealedFor(() {
+        var x = 0;
+        while (x >= 0) {
+          x = (x + 1) & 0xffff;
+        }
+        return x;
+      }, const Duration(milliseconds: 300)),
+      throwsA(isA<TimeoutException>()),
+    );
+    expect(sw.elapsed, lessThan(const Duration(seconds: 5)));
+    await expectLater(
+      runSealedFor<int>(
+        () => throw StateError('x'),
+        const Duration(seconds: 5),
+      ),
+      throwsA(isA<RemoteError>()),
+    );
   });
 
   test(

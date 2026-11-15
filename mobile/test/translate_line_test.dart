@@ -5,9 +5,11 @@
 // one tap away, the translation marked as one, a pack's size and no fetch
 // without a tap, translation off, and how it reads in 16 languages, right
 // to left, with reduced motion and to a screen reader
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/translate/chat_translation.dart';
@@ -166,6 +168,31 @@ void main() {
     await open(t, f, {'u1': _zh});
     await t.longPress(_rich(l10n.translateAction));
     await t.pumpAndSettle();
+    expect(find.text(l10n.translateAlwaysChat), findsOneWidget);
+  });
+
+  testWidgets('on a computer a right click on the line opens it, on a phone '
+      'it does nothing', (t) async {
+    final f = fakeHub(installed: true);
+    await open(t, f, {'u1': _zh});
+    Future<void> rightClick() async {
+      final g = await t.startGesture(
+        t.getCenter(_rich(l10n.translateAction)),
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryMouseButton,
+      );
+      await g.up();
+      await t.pumpAndSettle();
+    }
+
+    await rightClick();
+    expect(find.text(l10n.translateAlwaysChat), findsNothing);
+    onDesktop = true;
+    addTearDown(() => onDesktop = false);
+    // the line is built again with the computer's right click
+    await t.pumpWidget(const SizedBox());
+    await open(t, f, {'u1': _zh});
+    await rightClick();
     expect(find.text(l10n.translateAlwaysChat), findsOneWidget);
   });
 

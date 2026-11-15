@@ -3062,6 +3062,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeKeepWaiting => 'مواصلة الانتظار';
 
   @override
+  String get homeFirstRunBridgeHint => 'ما زال الاتصال جاريًا؟ اتصل مرة واحدة عبر VPN، أو الصق جسورًا.';
+
+  @override
   String get homeOffline => 'غير متصل';
 
   @override
@@ -3334,6 +3337,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'قارن المجموعات الاثنتي عشرة كلها مع ⁨$peerName⁩، وجهًا لوجه أو عبر مكالمة تثق بها. إن تطابقت كل مجموعة، فلا أحد بينكما ورسائلكما لكما وحدكما.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'المقارنة كتابةً ممكنة أيضًا: أرسله عبر قناة غير Kryfo، مثل البريد الإلكتروني أو تطبيق مراسلة آخر.';
 
   @override
   String get keyVerificationVerified => 'تم التحقق';
@@ -4885,6 +4891,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'وجّه نحو رمز QR من Kryfo · لا شيء يغادر هاتفك';
+
+  @override
+  String get scanFromGallery => 'اختر من المعرض';
+
+  @override
+  String get scanChoosePicture => 'اختر صورة';
+
+  @override
+  String get scanQrFound => 'تم العثور على رمز QR';
+
+  @override
+  String get scanPictureNoCode => 'لا يوجد رمز QR في هذه الصورة. جرّب صورة أخرى';
+
+  @override
+  String get scanPictureNotKryfo => 'هذا رمز QR، لكنه ليس من Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'ما يمكننا رؤيته';
@@ -8643,10 +8664,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'سيُرسل هذا الملف كما هو تمامًا. ينظّف Kryfo ملفات JPEG وPNG وWebP وHEIC وAVIF وGIF وMP4 وMOV فقط.';
+  String get fileGoesAsItIs => 'سيُرسل هذا الملف كما هو تمامًا. ينظّف Kryfo الصور والفيديوهات وملفات PDF وOffice وOpenDocument والصوت.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'تُنظَّف الصور والفيديوهات. تُرسَل الملفات الأخرى كما هي.';
+  String get fileSomeGoAsTheyAre => 'تُنظَّف الصور والفيديوهات والمستندات والصوت. تُرسَل الملفات الأخرى كما هي.';
 
   @override
   String get voiceStoppedAtLimit => 'تتوقف الرسائل الصوتية عند ٣٠ دقيقة. استمع إليها ثم أرسلها.';
@@ -10857,6 +10878,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get linkCheckWaitLine => 'ينتظر الإرسال حتى يتأكد أن هذا الحاسوب ما زال مرتبطًا.';
 
   @override
+  String get linkCheckOpenAnyway => 'افتح على أي حال';
+
+  @override
   String get unlinkedTitle => 'فُصل هذا الجهاز';
 
   @override
@@ -11947,4 +11971,72 @@ class AppLocalizationsAr extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return 'أزال ⁨$name⁩ صورة المجموعة';
   }
+
+  @override
+  String get docTraceNames => 'أسماء المؤلفين';
+
+  @override
+  String get docTraceDates => 'التواريخ';
+
+  @override
+  String get docTraceApp => 'أسماء التطبيقات والأجهزة';
+
+  @override
+  String get docTraceHistory => 'سجل التعديلات';
+
+  @override
+  String get docTracePaths => 'مسارات المجلدات';
+
+  @override
+  String get docTracePreview => 'صورة المعاينة';
+
+  @override
+  String get docTraceTags => 'بيانات الأغنية';
+
+  @override
+  String get docTracePhotoDetails => 'بيانات الصور';
+
+  @override
+  String get docTraceOther => 'تفاصيل مخفية أخرى';
+
+  @override
+  String get docListSep => '، ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'نُظّف قبل الإرسال: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'إرساله كما هو؟';
+
+  @override
+  String get docCantCleanLine => 'لا يستطيع Kryfo تنظيف هذا الملف. سيُرسل كما هو تمامًا.';
+
+  @override
+  String get docCantCleanLocked => 'إنه محمي بكلمة مرور، لذا لا يستطيع Kryfo تنظيفه. سيُرسل كما هو تمامًا.';
+
+  @override
+  String get docCantCleanSigned => 'إنه موقّع، وتنظيفه سيكسر التوقيع. سيُرسل كما هو تمامًا.';
+
+  @override
+  String get docCantCleanPhoto => 'لا يستطيع Kryfo تنظيف هذه الصورة. ستُرسل كما هي تمامًا.';
+
+  @override
+  String get docSendAsItIs => 'إرسال كما هو';
+
+  @override
+  String get deskBarMinimize => 'تصغير';
+
+  @override
+  String get deskBarMaximize => 'تكبير';
+
+  @override
+  String get deskBarRestore => 'استعادة الحجم';
+
+  @override
+  String get appearanceSystemBar => 'استخدام شريط عنوان النظام';
+
+  @override
+  String get appearanceSystemBarHint => 'يسري عند تشغيل Kryfo في المرة القادمة';
 }

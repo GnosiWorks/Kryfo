@@ -293,7 +293,7 @@ func knockTorClient(lane string) (*http.Client, error) {
 	if err != nil {
 		return nil, fmt.Errorf("tor dialer: %v", err)
 	}
-	c := torLaneClient(d.DialContext)
+	c := torLaneClient(torDialCtx(d))
 	cachedNostrClients[key] = c
 	return c, nil
 }

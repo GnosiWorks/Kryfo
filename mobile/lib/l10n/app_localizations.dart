@@ -4984,6 +4984,12 @@ abstract class AppLocalizations {
   /// **'Keep waiting'**
   String get homeKeepWaiting;
 
+  /// screens/home_screen.dart: automatic bridges on a first run, nothing through yet
+  ///
+  /// In en, this message translates to:
+  /// **'Still connecting? Connect once through a VPN, or paste bridges.'**
+  String get homeFirstRunBridgeHint;
+
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
@@ -5331,6 +5337,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compare all 12 groups with {peerName}, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.'**
   String keyVerificationCompareAll(Object peerName);
+
+  /// screens/key_verification_screen.dart: under the compare line. the number may also be compared as text, sent outside Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.'**
+  String get keyVerificationOtherChannel;
 
   /// screens/key_verification_screen.dart
   ///
@@ -8181,6 +8193,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Point at a Kryfo QR · nothing leaves your phone'**
   String get scanPointAtAKryfo;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get scanFromGallery;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get scanChoosePicture;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'QR code found'**
+  String get scanQrFound;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'No QR code in this picture. Try another one'**
+  String get scanPictureNoCode;
+
+  /// screens/scan_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a QR code, but not a Kryfo one'**
+  String get scanPictureNotKryfo;
 
   /// screens/seen_screen.dart
   ///
@@ -14569,13 +14611,13 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart: second line on the send sheet for a big file of a kind Kryfo does not clean (anything but photos and videos)
   ///
   /// In en, this message translates to:
-  /// **'This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.'**
+  /// **'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.'**
   String get fileGoesAsItIs;
 
   /// screens/chat_screen.dart: second line on the question before a big send of several files, some of a kind Kryfo does not clean
   ///
   /// In en, this message translates to:
-  /// **'Photos and videos are cleaned. Other files go as they are.'**
+  /// **'Photos, videos, documents and audio are cleaned. Other files go as they are.'**
   String get fileSomeGoAsTheyAre;
 
   /// widgets/voice_mic.dart: toast when a recording reaches the longest a voice note may be (kVoiceMax, 30 minutes) and stops into the preview by itself
@@ -18436,6 +18478,12 @@ abstract class AppLocalizations {
   /// **'Sending waits until this computer is confirmed as linked.'**
   String get linkCheckWaitLine;
 
+  /// screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms
+  ///
+  /// In en, this message translates to:
+  /// **'Open anyway'**
+  String get linkCheckOpenAnyway;
+
   /// screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself
   ///
   /// In en, this message translates to:
@@ -20223,6 +20271,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} removed the group photo'**
   String groupPhotoTheyRemoved(String name);
+
+  /// doc_clean/doc_words.dart: one item of the list after "Cleaned before sending:": the author, editors, comment authors and company were removed from a document
+  ///
+  /// In en, this message translates to:
+  /// **'author names'**
+  String get docTraceNames;
+
+  /// doc_clean/doc_words.dart: list item: created, saved and printed dates were removed
+  ///
+  /// In en, this message translates to:
+  /// **'dates'**
+  String get docTraceDates;
+
+  /// doc_clean/doc_words.dart: list item: the app, printer, device or encoder names were removed
+  ///
+  /// In en, this message translates to:
+  /// **'app and device names'**
+  String get docTraceApp;
+
+  /// doc_clean/doc_words.dart: list item: revision ids, older saved versions, editing time and document ids were removed
+  ///
+  /// In en, this message translates to:
+  /// **'edit history'**
+  String get docTraceHistory;
+
+  /// doc_clean/doc_words.dart: list item: folder and template paths (which can hold a user name) were removed
+  ///
+  /// In en, this message translates to:
+  /// **'folder paths'**
+  String get docTracePaths;
+
+  /// doc_clean/doc_words.dart: list item: the small preview picture of the first page was removed
+  ///
+  /// In en, this message translates to:
+  /// **'preview picture'**
+  String get docTracePreview;
+
+  /// doc_clean/doc_words.dart: list item: title, artist, album, cover and comments of an audio file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'song details'**
+  String get docTraceTags;
+
+  /// doc_clean/doc_words.dart: list item: location and camera details of photos inside a document were removed
+  ///
+  /// In en, this message translates to:
+  /// **'photo details'**
+  String get docTracePhotoDetails;
+
+  /// doc_clean/doc_words.dart: list item: custom properties and other details an app or a person put in a file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'other hidden details'**
+  String get docTraceOther;
+
+  /// doc_clean/doc_words.dart: what goes between two items of the list, with its space
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get docListSep;
+
+  /// screens/chat_screen.dart: toast after a document or audio file was cleaned before sending. list is the items above, joined by docListSep
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaned before sending: {list}'**
+  String docCleanedLine(String list);
+
+  /// screens/chat_screen.dart: title of the sheet when a document or audio file could not be cleaned
+  ///
+  /// In en, this message translates to:
+  /// **'Send it as it is?'**
+  String get docSendAsItIsTitle;
+
+  /// screens/chat_screen.dart: line on that sheet, any reason
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this file. It goes exactly as it is.'**
+  String get docCantCleanLine;
+
+  /// screens/chat_screen.dart: line on that sheet when the file is password protected
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.'**
+  String get docCantCleanLocked;
+
+  /// screens/chat_screen.dart: line on that sheet when the file carries a digital signature
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.'**
+  String get docCantCleanSigned;
+
+  /// screens/chat_screen.dart: line on the send-as-it-is sheet when a picture can be neither cleaned nor drawn again
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this photo. It goes exactly as it is.'**
+  String get docCantCleanPhoto;
+
+  /// screens/chat_screen.dart: the button on that sheet that sends the file unchanged
+  ///
+  /// In en, this message translates to:
+  /// **'Send as it is'**
+  String get docSendAsItIs;
+
+  /// desktop/title_bar.dart: a screen reader's name for the window's minimize button
+  ///
+  /// In en, this message translates to:
+  /// **'Minimize'**
+  String get deskBarMinimize;
+
+  /// desktop/title_bar.dart: a screen reader's name for the window's maximize button
+  ///
+  /// In en, this message translates to:
+  /// **'Maximize'**
+  String get deskBarMaximize;
+
+  /// desktop/title_bar.dart: the maximize button's name while the window is maximized, windows' own words
+  ///
+  /// In en, this message translates to:
+  /// **'Restore down'**
+  String get deskBarRestore;
+
+  /// screens/appearance_screen.dart: linux, the switch that hands the window's title bar back to the desktop
+  ///
+  /// In en, this message translates to:
+  /// **'Use the system title bar'**
+  String get appearanceSystemBar;
+
+  /// screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect
+  ///
+  /// In en, this message translates to:
+  /// **'Takes effect the next time Kryfo starts'**
+  String get appearanceSystemBarHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

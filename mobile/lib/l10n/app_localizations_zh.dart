@@ -2929,6 +2929,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeKeepWaiting => '继续等待';
 
   @override
+  String get homeFirstRunBridgeHint => '还在连接？先通过 VPN 连接一次，或粘贴网桥。';
+
+  @override
   String get homeOffline => '离线';
 
   @override
@@ -3181,6 +3184,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return '和 $peerName 核对全部 12 组数字，当面或通过你信任的通话。每一组都一致，就说明中间没有别人，你们的消息只属于你们两个人。';
   }
+
+  @override
+  String get keyVerificationOtherChannel => '也可以用文字核对：通过 Kryfo 以外的渠道发送，比如邮件或其他聊天软件。';
 
   @override
   String get keyVerificationVerified => '已验证';
@@ -4727,6 +4733,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => '对准 Kryfo QR 码 · 什么都不会离开你的手机';
+
+  @override
+  String get scanFromGallery => '从相册选择';
+
+  @override
+  String get scanChoosePicture => '选择图片';
+
+  @override
+  String get scanQrFound => '已找到二维码';
+
+  @override
+  String get scanPictureNoCode => '这张图片里没有二维码。换一张试试';
+
+  @override
+  String get scanPictureNotKryfo => '这是二维码，但不是 Kryfo 的';
 
   @override
   String get seenWhatWeCanSee => '我们能看到什么';
@@ -8385,10 +8406,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => '这个文件会原样发出。Kryfo 只清理 JPEG、PNG、WebP、HEIC、AVIF、GIF、MP4 和 MOV。';
+  String get fileGoesAsItIs => '这个文件会原样发出。Kryfo 会清理照片、视频、PDF、Office 和 OpenDocument 文件以及音频。';
 
   @override
-  String get fileSomeGoAsTheyAre => '照片和视频会被清理。其他文件按原样发送。';
+  String get fileSomeGoAsTheyAre => '照片、视频、文档和音频会被清理。其他文件按原样发送。';
 
   @override
   String get voiceStoppedAtLimit => '语音消息最长 30 分钟，已自动停止。听一遍后再发送。';
@@ -10567,6 +10588,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkCheckWaitLine => '确认这台电脑仍已关联后，才会发送。';
 
   @override
+  String get linkCheckOpenAnyway => '仍然打开';
+
+  @override
   String get unlinkedTitle => '这台设备已解除关联';
 
   @override
@@ -11637,6 +11661,74 @@ class AppLocalizationsZh extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name 移除了群组照片';
   }
+
+  @override
+  String get docTraceNames => '作者姓名';
+
+  @override
+  String get docTraceDates => '日期';
+
+  @override
+  String get docTraceApp => '应用和设备名称';
+
+  @override
+  String get docTraceHistory => '编辑记录';
+
+  @override
+  String get docTracePaths => '文件夹路径';
+
+  @override
+  String get docTracePreview => '预览图';
+
+  @override
+  String get docTraceTags => '歌曲信息';
+
+  @override
+  String get docTracePhotoDetails => '照片信息';
+
+  @override
+  String get docTraceOther => '其他隐藏信息';
+
+  @override
+  String get docListSep => '、';
+
+  @override
+  String docCleanedLine(String list) {
+    return '发送前已清理：$list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => '按原样发送？';
+
+  @override
+  String get docCantCleanLine => 'Kryfo 无法清理这个文件。它会原样发出。';
+
+  @override
+  String get docCantCleanLocked => '它有密码保护，所以 Kryfo 无法清理。它会原样发出。';
+
+  @override
+  String get docCantCleanSigned => '它带有签名，清理会破坏签名。它会原样发出。';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo 无法清理这张照片。它会原样发出。';
+
+  @override
+  String get docSendAsItIs => '按原样发送';
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '向下还原';
+
+  @override
+  String get appearanceSystemBar => '使用系统标题栏';
+
+  @override
+  String get appearanceSystemBarHint => '下次启动 Kryfo 时生效';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14564,6 +14656,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeKeepWaiting => '繼續等待';
 
   @override
+  String get homeFirstRunBridgeHint => '還在連線？先透過 VPN 連線一次，或貼上橋接。';
+
+  @override
   String get homeOffline => '離線';
 
   @override
@@ -14816,6 +14911,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String keyVerificationCompareAll(Object peerName) {
     return '和 $peerName 核對全部 12 組數字，當面或透過你信任的通話。每一組都一致，就代表中間沒有別人，你們的訊息只屬於你們兩個人。';
   }
+
+  @override
+  String get keyVerificationOtherChannel => '也可以用文字核對：透過 Kryfo 以外的管道傳送，例如電子郵件或其他通訊軟體。';
 
   @override
   String get keyVerificationVerified => '已驗證';
@@ -16362,6 +16460,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get scanPointAtAKryfo => '對準 Kryfo QR 碼 · 不會有任何東西離開你的手機';
+
+  @override
+  String get scanFromGallery => '從相簿選擇';
+
+  @override
+  String get scanChoosePicture => '選擇圖片';
+
+  @override
+  String get scanQrFound => '已找到 QR 碼';
+
+  @override
+  String get scanPictureNoCode => '這張圖片裡沒有 QR 碼。換一張試試';
+
+  @override
+  String get scanPictureNotKryfo => '這是 QR 碼，但不是 Kryfo 的';
 
   @override
   String get seenWhatWeCanSee => '我們看得到什麼';
@@ -19902,10 +20015,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get fileGoesAsItIs => '這個檔案會原樣送出。Kryfo 只清理 JPEG、PNG、WebP、HEIC、AVIF、GIF、MP4 和 MOV。';
+  String get fileGoesAsItIs => '這個檔案會原樣送出。Kryfo 會清理照片、影片、PDF、Office 和 OpenDocument 檔案以及音訊。';
 
   @override
-  String get fileSomeGoAsTheyAre => '照片和影片會被清理。其他檔案按原樣傳送。';
+  String get fileSomeGoAsTheyAre => '照片、影片、文件和音訊會被清理。其他檔案按原樣傳送。';
 
   @override
   String get voiceStoppedAtLimit => '語音訊息最長 30 分鐘，已自動停止。聽一遍後再傳送。';
@@ -22084,6 +22197,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get linkCheckWaitLine => '確認這台電腦仍已連結後，才會傳送。';
 
   @override
+  String get linkCheckOpenAnyway => '仍然開啟';
+
+  @override
   String get unlinkedTitle => '這台裝置已解除連結';
 
   @override
@@ -23154,4 +23270,72 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String groupPhotoTheyRemoved(String name) {
     return '$name 移除了群組照片';
   }
+
+  @override
+  String get docTraceNames => '作者姓名';
+
+  @override
+  String get docTraceDates => '日期';
+
+  @override
+  String get docTraceApp => 'App 和裝置名稱';
+
+  @override
+  String get docTraceHistory => '編輯記錄';
+
+  @override
+  String get docTracePaths => '資料夾路徑';
+
+  @override
+  String get docTracePreview => '預覽圖';
+
+  @override
+  String get docTraceTags => '歌曲資訊';
+
+  @override
+  String get docTracePhotoDetails => '照片資訊';
+
+  @override
+  String get docTraceOther => '其他隱藏資訊';
+
+  @override
+  String get docListSep => '、';
+
+  @override
+  String docCleanedLine(String list) {
+    return '傳送前已清理：$list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => '按原樣傳送？';
+
+  @override
+  String get docCantCleanLine => 'Kryfo 無法清理這個檔案。它會原樣送出。';
+
+  @override
+  String get docCantCleanLocked => '它有密碼保護，所以 Kryfo 無法清理。它會原樣送出。';
+
+  @override
+  String get docCantCleanSigned => '它帶有簽章，清理會破壞簽章。它會原樣送出。';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo 無法清理這張照片。它會原樣送出。';
+
+  @override
+  String get docSendAsItIs => '按原樣傳送';
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '往下還原';
+
+  @override
+  String get appearanceSystemBar => '使用系統標題列';
+
+  @override
+  String get appearanceSystemBarHint => '下次啟動 Kryfo 時生效';
 }

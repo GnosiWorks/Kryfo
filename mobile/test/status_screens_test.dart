@@ -37,6 +37,8 @@ import 'dev_chat_fakes.dart' show devHome, devWorld;
 class _Engine implements HaloEngine {
   int retries = 0;
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': const []};
   @override
   String setTransportMode(String mode) => mode;

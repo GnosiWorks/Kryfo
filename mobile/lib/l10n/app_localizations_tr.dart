@@ -2954,6 +2954,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeKeepWaiting => 'Beklemeye devam et';
 
   @override
+  String get homeFirstRunBridgeHint => 'Hâlâ bağlanıyor mu? Bir kez VPN üzerinden bağlan ya da köprü yapıştır.';
+
+  @override
   String get homeOffline => 'Çevrimdışı';
 
   @override
@@ -3211,6 +3214,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return '12 grubun hepsini $peerName ile yüz yüze ya da güvendiğin bir aramada karşılaştır. Her grup aynıysa aranızda kimse yoktur ve mesajlarınız yalnızca ikinize özeldir.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Yazılı olarak da karşılaştırabilirsin: Kryfo dışında bir kanaldan gönder, örneğin e-postayla ya da başka bir mesajlaşma uygulamasıyla.';
 
   @override
   String get keyVerificationVerified => 'Doğrulandı';
@@ -4761,6 +4767,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Bir Kryfo QR koduna tut · hiçbir şey telefonundan çıkmaz';
+
+  @override
+  String get scanFromGallery => 'Galeriden seç';
+
+  @override
+  String get scanChoosePicture => 'Resim seç';
+
+  @override
+  String get scanQrFound => 'QR kodu bulundu';
+
+  @override
+  String get scanPictureNoCode => 'Bu resimde QR kodu yok. Başka bir resim dene';
+
+  @override
+  String get scanPictureNotKryfo => 'Bu bir QR kodu ama Kryfo\'nun değil';
 
   @override
   String get seenWhatWeCanSee => 'Neleri görebiliyoruz';
@@ -8439,10 +8460,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Bu dosya olduğu gibi gider. Kryfo yalnızca JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 ve MOV dosyalarını temizler.';
+  String get fileGoesAsItIs => 'Bu dosya olduğu gibi gider. Kryfo fotoğrafları, videoları, PDF, Office ve OpenDocument dosyalarını ve sesi temizler.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Fotoğraflar ve videolar temizlenir. Diğer dosyalar olduğu gibi gönderilir.';
+  String get fileSomeGoAsTheyAre => 'Fotoğraflar, videolar, belgeler ve ses temizlenir. Diğer dosyalar olduğu gibi gönderilir.';
 
   @override
   String get voiceStoppedAtLimit => 'Sesli mesajlar 30 dakikada durur. Dinle, sonra gönder.';
@@ -10623,6 +10644,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkCheckWaitLine => 'Gönderme, bu bilgisayarın bağlı olduğu doğrulanana kadar bekler.';
 
   @override
+  String get linkCheckOpenAnyway => 'Yine de aç';
+
+  @override
   String get unlinkedTitle => 'Bu cihazın bağlantısı kesildi';
 
   @override
@@ -11693,4 +11717,72 @@ class AppLocalizationsTr extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name grup fotoğrafını kaldırdı';
   }
+
+  @override
+  String get docTraceNames => 'yazar adları';
+
+  @override
+  String get docTraceDates => 'tarihler';
+
+  @override
+  String get docTraceApp => 'uygulama ve cihaz adları';
+
+  @override
+  String get docTraceHistory => 'düzenleme geçmişi';
+
+  @override
+  String get docTracePaths => 'klasör yolları';
+
+  @override
+  String get docTracePreview => 'önizleme resmi';
+
+  @override
+  String get docTraceTags => 'şarkı bilgileri';
+
+  @override
+  String get docTracePhotoDetails => 'fotoğraf bilgileri';
+
+  @override
+  String get docTraceOther => 'diğer gizli bilgiler';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Göndermeden önce temizlendi: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Olduğu gibi gönderilsin mi?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo bu dosyayı temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanLocked => 'Parolayla korunuyor, bu yüzden Kryfo onu temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanSigned => 'İmzalı ve temizlemek imzayı bozar. Olduğu gibi gider.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo bu fotoğrafı temizleyemiyor. Olduğu gibi gider.';
+
+  @override
+  String get docSendAsItIs => 'Olduğu gibi gönder';
+
+  @override
+  String get deskBarMinimize => 'Küçült';
+
+  @override
+  String get deskBarMaximize => 'Büyüt';
+
+  @override
+  String get deskBarRestore => 'Önceki boyut';
+
+  @override
+  String get appearanceSystemBar => 'Sistemin başlık çubuğunu kullan';
+
+  @override
+  String get appearanceSystemBarHint => 'Kryfo bir sonraki açılışında geçerli olur';
 }

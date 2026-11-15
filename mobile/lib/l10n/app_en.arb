@@ -3877,6 +3877,10 @@
   "@homeKeepWaiting": {
     "description": "screens/home_screen.dart"
   },
+  "homeFirstRunBridgeHint": "Still connecting? Connect once through a VPN, or paste bridges.",
+  "@homeFirstRunBridgeHint": {
+    "description": "screens/home_screen.dart: automatic bridges on a first run, nothing through yet"
+  },
   "homeOffline": "Offline",
   "@homeOffline": {
     "description": "screens/home_screen.dart"
@@ -4221,6 +4225,10 @@
         "type": "Object"
       }
     }
+  },
+  "keyVerificationOtherChannel": "Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.",
+  "@keyVerificationOtherChannel": {
+    "description": "screens/key_verification_screen.dart: under the compare line. the number may also be compared as text, sent outside Kryfo"
   },
   "keyVerificationVerified": "Verified",
   "@keyVerificationVerified": {
@@ -6317,6 +6325,26 @@
   },
   "scanPointAtAKryfo": "Point at a Kryfo QR · nothing leaves your phone",
   "@scanPointAtAKryfo": {
+    "description": "screens/scan_screen.dart"
+  },
+  "scanFromGallery": "Choose from gallery",
+  "@scanFromGallery": {
+    "description": "screens/scan_screen.dart"
+  },
+  "scanChoosePicture": "Choose a picture",
+  "@scanChoosePicture": {
+    "description": "screens/scan_screen.dart"
+  },
+  "scanQrFound": "QR code found",
+  "@scanQrFound": {
+    "description": "screens/scan_screen.dart"
+  },
+  "scanPictureNoCode": "No QR code in this picture. Try another one",
+  "@scanPictureNoCode": {
+    "description": "screens/scan_screen.dart"
+  },
+  "scanPictureNotKryfo": "That's a QR code, but not a Kryfo one",
+  "@scanPictureNotKryfo": {
     "description": "screens/scan_screen.dart"
   },
   "seenWhatWeCanSee": "What we can see",
@@ -11319,11 +11347,11 @@
       }
     }
   },
-  "fileGoesAsItIs": "This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.",
+  "fileGoesAsItIs": "This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.",
   "@fileGoesAsItIs": {
     "description": "screens/chat_screen.dart: second line on the send sheet for a big file of a kind Kryfo does not clean (anything but photos and videos)"
   },
-  "fileSomeGoAsTheyAre": "Photos and videos are cleaned. Other files go as they are.",
+  "fileSomeGoAsTheyAre": "Photos, videos, documents and audio are cleaned. Other files go as they are.",
   "@fileSomeGoAsTheyAre": {
     "description": "screens/chat_screen.dart: second line on the question before a big send of several files, some of a kind Kryfo does not clean"
   },
@@ -14396,6 +14424,10 @@
   "@linkCheckWaitLine": {
     "description": "widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet"
   },
+  "linkCheckOpenAnyway": "Open anyway",
+  "@linkCheckOpenAnyway": {
+    "description": "screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms"
+  },
   "unlinkedTitle": "This device is unlinked",
   "@unlinkedTitle": {
     "description": "screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself"
@@ -15918,5 +15950,98 @@
         "type": "String"
       }
     }
+  },
+  "docTraceNames": "author names",
+  "@docTraceNames": {
+    "description": "doc_clean/doc_words.dart: one item of the list after \"Cleaned before sending:\": the author, editors, comment authors and company were removed from a document"
+  },
+  "docTraceDates": "dates",
+  "@docTraceDates": {
+    "description": "doc_clean/doc_words.dart: list item: created, saved and printed dates were removed"
+  },
+  "docTraceApp": "app and device names",
+  "@docTraceApp": {
+    "description": "doc_clean/doc_words.dart: list item: the app, printer, device or encoder names were removed"
+  },
+  "docTraceHistory": "edit history",
+  "@docTraceHistory": {
+    "description": "doc_clean/doc_words.dart: list item: revision ids, older saved versions, editing time and document ids were removed"
+  },
+  "docTracePaths": "folder paths",
+  "@docTracePaths": {
+    "description": "doc_clean/doc_words.dart: list item: folder and template paths (which can hold a user name) were removed"
+  },
+  "docTracePreview": "preview picture",
+  "@docTracePreview": {
+    "description": "doc_clean/doc_words.dart: list item: the small preview picture of the first page was removed"
+  },
+  "docTraceTags": "song details",
+  "@docTraceTags": {
+    "description": "doc_clean/doc_words.dart: list item: title, artist, album, cover and comments of an audio file were removed"
+  },
+  "docTracePhotoDetails": "photo details",
+  "@docTracePhotoDetails": {
+    "description": "doc_clean/doc_words.dart: list item: location and camera details of photos inside a document were removed"
+  },
+  "docTraceOther": "other hidden details",
+  "@docTraceOther": {
+    "description": "doc_clean/doc_words.dart: list item: custom properties and other details an app or a person put in a file were removed"
+  },
+  "docListSep": ", ",
+  "@docListSep": {
+    "description": "doc_clean/doc_words.dart: what goes between two items of the list, with its space"
+  },
+  "docCleanedLine": "Cleaned before sending: {list}",
+  "@docCleanedLine": {
+    "description": "screens/chat_screen.dart: toast after a document or audio file was cleaned before sending. list is the items above, joined by docListSep",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "docSendAsItIsTitle": "Send it as it is?",
+  "@docSendAsItIsTitle": {
+    "description": "screens/chat_screen.dart: title of the sheet when a document or audio file could not be cleaned"
+  },
+  "docCantCleanLine": "Kryfo can't clean this file. It goes exactly as it is.",
+  "@docCantCleanLine": {
+    "description": "screens/chat_screen.dart: line on that sheet, any reason"
+  },
+  "docCantCleanLocked": "It's protected with a password, so Kryfo can't clean it. It goes exactly as it is.",
+  "@docCantCleanLocked": {
+    "description": "screens/chat_screen.dart: line on that sheet when the file is password protected"
+  },
+  "docCantCleanSigned": "It's signed, and cleaning it would break the signature. It goes exactly as it is.",
+  "@docCantCleanSigned": {
+    "description": "screens/chat_screen.dart: line on that sheet when the file carries a digital signature"
+  },
+  "docCantCleanPhoto": "Kryfo can't clean this photo. It goes exactly as it is.",
+  "@docCantCleanPhoto": {
+    "description": "screens/chat_screen.dart: line on the send-as-it-is sheet when a picture can be neither cleaned nor drawn again"
+  },
+  "docSendAsItIs": "Send as it is",
+  "@docSendAsItIs": {
+    "description": "screens/chat_screen.dart: the button on that sheet that sends the file unchanged"
+  },
+  "deskBarMinimize": "Minimize",
+  "@deskBarMinimize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's minimize button"
+  },
+  "deskBarMaximize": "Maximize",
+  "@deskBarMaximize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's maximize button"
+  },
+  "deskBarRestore": "Restore down",
+  "@deskBarRestore": {
+    "description": "desktop/title_bar.dart: the maximize button's name while the window is maximized, windows' own words"
+  },
+  "appearanceSystemBar": "Use the system title bar",
+  "@appearanceSystemBar": {
+    "description": "screens/appearance_screen.dart: linux, the switch that hands the window's title bar back to the desktop"
+  },
+  "appearanceSystemBarHint": "Takes effect the next time Kryfo starts",
+  "@appearanceSystemBarHint": {
+    "description": "screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect"
   }
 }

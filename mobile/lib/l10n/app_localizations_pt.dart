@@ -2955,6 +2955,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeKeepWaiting => 'Esperar';
 
   @override
+  String get homeFirstRunBridgeHint => 'Ainda conectando? Conecte uma vez por uma VPN ou cole pontes.';
+
+  @override
   String get homeOffline => 'Offline';
 
   @override
@@ -3211,6 +3214,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Compare os 12 grupos com $peerName, pessoalmente ou numa ligação de confiança. Se todos os grupos baterem, não há ninguém no meio e suas mensagens são só de vocês dois.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Também dá para comparar por escrito: envie por um canal diferente do Kryfo, como e-mail ou outro mensageiro.';
 
   @override
   String get keyVerificationVerified => 'Verificado';
@@ -4760,6 +4766,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Aponte para um QR do Kryfo · nada sai do seu celular';
+
+  @override
+  String get scanFromGallery => 'Escolher da galeria';
+
+  @override
+  String get scanChoosePicture => 'Escolher uma imagem';
+
+  @override
+  String get scanQrFound => 'Código QR encontrado';
+
+  @override
+  String get scanPictureNoCode => 'Não há código QR nesta imagem. Tente outra';
+
+  @override
+  String get scanPictureNotKryfo => 'É um código QR, mas não do Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'O que conseguimos ver';
@@ -8437,10 +8458,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Este arquivo vai exatamente como está. O Kryfo só limpa JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 e MOV.';
+  String get fileGoesAsItIs => 'Este arquivo vai exatamente como está. O Kryfo limpa fotos, vídeos, arquivos PDF, Office e OpenDocument, e áudio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Fotos e vídeos são limpos. Os outros arquivos vão como estão.';
+  String get fileSomeGoAsTheyAre => 'Fotos, vídeos, documentos e áudio são limpos. Os outros arquivos vão como estão.';
 
   @override
   String get voiceStoppedAtLimit => 'As mensagens de voz param aos 30 minutos. Ouça e depois envie.';
@@ -10631,6 +10652,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get linkCheckWaitLine => 'O envio espera até confirmar que este computador está conectado.';
 
   @override
+  String get linkCheckOpenAnyway => 'Abrir mesmo assim';
+
+  @override
   String get unlinkedTitle => 'Este aparelho foi desconectado';
 
   @override
@@ -11707,4 +11731,72 @@ class AppLocalizationsPt extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name removeu a foto do grupo';
   }
+
+  @override
+  String get docTraceNames => 'nomes de autor';
+
+  @override
+  String get docTraceDates => 'datas';
+
+  @override
+  String get docTraceApp => 'nomes de app e aparelho';
+
+  @override
+  String get docTraceHistory => 'histórico de edição';
+
+  @override
+  String get docTracePaths => 'caminhos de pastas';
+
+  @override
+  String get docTracePreview => 'imagem de prévia';
+
+  @override
+  String get docTraceTags => 'dados da música';
+
+  @override
+  String get docTracePhotoDetails => 'dados das fotos';
+
+  @override
+  String get docTraceOther => 'outros dados ocultos';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Limpo antes de enviar: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Enviar como está?';
+
+  @override
+  String get docCantCleanLine => 'O Kryfo não consegue limpar este arquivo. Ele vai exatamente como está.';
+
+  @override
+  String get docCantCleanLocked => 'Ele é protegido por senha, então o Kryfo não consegue limpá-lo. Ele vai exatamente como está.';
+
+  @override
+  String get docCantCleanSigned => 'Ele é assinado, e limpá-lo quebraria a assinatura. Ele vai exatamente como está.';
+
+  @override
+  String get docCantCleanPhoto => 'O Kryfo não consegue limpar esta foto. Ela vai exatamente como está.';
+
+  @override
+  String get docSendAsItIs => 'Enviar como está';
+
+  @override
+  String get deskBarMinimize => 'Minimizar';
+
+  @override
+  String get deskBarMaximize => 'Maximizar';
+
+  @override
+  String get deskBarRestore => 'Restaurar';
+
+  @override
+  String get appearanceSystemBar => 'Usar a barra de título do sistema';
+
+  @override
+  String get appearanceSystemBarHint => 'Vale a partir do próximo início do Kryfo';
 }

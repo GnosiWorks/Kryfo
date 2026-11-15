@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show BackupError;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/delivery_mode.dart' show deliveryModeName;
+import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
+import 'package:kryfo/desktop/title_bar.dart' show deskSection;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
@@ -104,6 +106,8 @@ class _OutboxDb extends DevTestDb {
 
 // the transport page's engine, quiet
 class _TransportEngine implements HaloEngine {
+  @override
+  List? relayRows() => transportState()['relays'] as List?;
   @override
   Map<String, dynamic> transportState() => {
     'relays': [
@@ -370,6 +374,36 @@ void main() {
       expect(find.text(l10n.chatBlockScreenshots), findsNothing);
       // and no line for them in your protections
       expect(find.text('Screenshots'), findsNothing);
+      await devClose(t);
+    });
+
+    testWidgets('a computer\'s bar says Settings in the language just set', (
+      t,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        'battery_opt_prompt_seen': true,
+        'miui_autostart_prompt_seen': true,
+      });
+      await devWorld();
+      onDesktop = true;
+      const en = Locale('en');
+      setL10nLocale(en);
+      addTearDown(() {
+        onDesktop = false;
+        setL10nLocale(en);
+      });
+      t.view.physicalSize = const Size(1000, 6000);
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(devApp(const SettingsScreen(), locale: en));
+      await t.pump(const Duration(seconds: 1));
+      expect(deskSection.value, 'Settings');
+      const de = Locale('de');
+      setL10nLocale(de);
+      await t.pumpWidget(devApp(const SettingsScreen(), locale: de));
+      await t.pump(const Duration(seconds: 1));
+      expect(deskSection.value, lookupAppLocalizations(de).commonSettings);
+      expect(deskSection.value, isNot('Settings'));
       await devClose(t);
     });
   });

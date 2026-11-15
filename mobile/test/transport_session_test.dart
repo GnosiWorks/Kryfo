@@ -44,6 +44,8 @@ class _Engine implements HaloEngine {
   _Engine([this.more = const {}]);
   final Map<String, dynamic> more;
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {
     'relays': [
       {'url': 'wss://relay.example', 'fails': 0},

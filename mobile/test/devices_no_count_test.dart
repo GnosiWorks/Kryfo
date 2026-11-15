@@ -21,6 +21,8 @@ const _owner = {
   'lib/devices/own_unlink.dart',
   'lib/devices/linked_lock.dart',
   'lib/main.dart',
+  // a linked computer's own start check, its unlink there
+  'lib/screens/link_check_screen.dart',
   // the notice card, shown only to the owner, never on a contact's page
   'lib/screens/home_screen.dart',
 };

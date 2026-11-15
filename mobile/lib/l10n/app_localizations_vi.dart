@@ -2929,6 +2929,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homeKeepWaiting => 'Tiếp tục chờ';
 
   @override
+  String get homeFirstRunBridgeHint => 'Vẫn đang kết nối? Hãy kết nối một lần qua VPN, hoặc dán cầu nối.';
+
+  @override
   String get homeOffline => 'Ngoại tuyến';
 
   @override
@@ -3181,6 +3184,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'So sánh cả 12 nhóm số với $peerName, trực tiếp hoặc qua một cuộc gọi bạn tin tưởng. Nếu nhóm nào cũng khớp, không ai đứng giữa và tin nhắn chỉ dành cho hai người.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'So sánh bằng văn bản cũng được: hãy gửi qua một kênh ngoài Kryfo, chẳng hạn email hoặc ứng dụng nhắn tin khác.';
 
   @override
   String get keyVerificationVerified => 'Đã xác minh';
@@ -4727,6 +4733,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Hướng vào mã QR Kryfo · không có gì rời khỏi điện thoại của bạn';
+
+  @override
+  String get scanFromGallery => 'Chọn từ thư viện';
+
+  @override
+  String get scanChoosePicture => 'Chọn ảnh';
+
+  @override
+  String get scanQrFound => 'Đã tìm thấy mã QR';
+
+  @override
+  String get scanPictureNoCode => 'Ảnh này không có mã QR. Hãy thử ảnh khác';
+
+  @override
+  String get scanPictureNotKryfo => 'Đó là mã QR, nhưng không phải của Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Chúng tôi thấy được gì';
@@ -8385,10 +8406,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Tệp này được gửi đi nguyên trạng. Kryfo chỉ làm sạch JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 và MOV.';
+  String get fileGoesAsItIs => 'Tệp này được gửi đi nguyên trạng. Kryfo làm sạch ảnh, video, tệp PDF, Office, OpenDocument và âm thanh.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Ảnh và video được làm sạch. Các tệp khác được gửi nguyên trạng.';
+  String get fileSomeGoAsTheyAre => 'Ảnh, video, tài liệu và âm thanh được làm sạch. Các tệp khác được gửi nguyên trạng.';
 
   @override
   String get voiceStoppedAtLimit => 'Tin nhắn thoại dừng ở 30 phút. Hãy nghe lại rồi gửi đi.';
@@ -10567,6 +10588,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get linkCheckWaitLine => 'Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.';
 
   @override
+  String get linkCheckOpenAnyway => 'Vẫn mở';
+
+  @override
   String get unlinkedTitle => 'Thiết bị này đã hủy liên kết';
 
   @override
@@ -11637,4 +11661,72 @@ class AppLocalizationsVi extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name đã gỡ ảnh nhóm';
   }
+
+  @override
+  String get docTraceNames => 'tên tác giả';
+
+  @override
+  String get docTraceDates => 'ngày giờ';
+
+  @override
+  String get docTraceApp => 'tên ứng dụng và thiết bị';
+
+  @override
+  String get docTraceHistory => 'lịch sử chỉnh sửa';
+
+  @override
+  String get docTracePaths => 'đường dẫn thư mục';
+
+  @override
+  String get docTracePreview => 'ảnh xem trước';
+
+  @override
+  String get docTraceTags => 'thông tin bài hát';
+
+  @override
+  String get docTracePhotoDetails => 'thông tin ảnh';
+
+  @override
+  String get docTraceOther => 'thông tin ẩn khác';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Đã làm sạch trước khi gửi: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Gửi nguyên trạng?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo không làm sạch được tệp này. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanLocked => 'Tệp được bảo vệ bằng mật khẩu nên Kryfo không làm sạch được. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanSigned => 'Tệp có chữ ký số, làm sạch sẽ làm hỏng chữ ký. Tệp sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo không làm sạch được ảnh này. Ảnh sẽ được gửi nguyên trạng.';
+
+  @override
+  String get docSendAsItIs => 'Gửi nguyên trạng';
+
+  @override
+  String get deskBarMinimize => 'Thu nhỏ';
+
+  @override
+  String get deskBarMaximize => 'Phóng to';
+
+  @override
+  String get deskBarRestore => 'Khôi phục kích thước';
+
+  @override
+  String get appearanceSystemBar => 'Dùng thanh tiêu đề của hệ thống';
+
+  @override
+  String get appearanceSystemBarHint => 'Có hiệu lực từ lần mở Kryfo tiếp theo';
 }

@@ -28,6 +28,8 @@ class FlutterWindow : public Win32Window {
   void OnDestroy() override;
   LRESULT MessageHandler(HWND window, UINT const message, WPARAM const wparam,
                          LPARAM const lparam) noexcept override;
+  void OnFrameChanged() override;
+  void OnMaxButton(int state) override;
 
  private:
   // The project to run.
@@ -55,6 +57,11 @@ class FlutterWindow : public Win32Window {
   // came up or forward: coalesced, sent from the message loop
   bool frame_asked_ = false;
   void AskFrame();
+
+  // the window's frame for dart's title bar, and the last one dart heard
+  // unasked (custom 1, maximized 2, active 4)
+  flutter::EncodableValue FrameState();
+  int said_frame_ = -1;
   void FrameNow();
 
   void ShowAndRaise();

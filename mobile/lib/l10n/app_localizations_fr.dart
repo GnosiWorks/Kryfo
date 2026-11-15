@@ -2954,6 +2954,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeKeepWaiting => 'Attendre encore';
 
   @override
+  String get homeFirstRunBridgeHint => 'Toujours en connexion ? Connectez-vous une fois via un VPN, ou collez des ponts.';
+
+  @override
   String get homeOffline => 'Hors ligne';
 
   @override
@@ -3210,6 +3213,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Comparez les 12 groupes avec $peerName, en personne ou lors d’un appel de confiance. Si chaque groupe correspond, personne ne s’est glissé entre vous et vos messages ne sont que pour vous deux.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Vous pouvez aussi le comparer par écrit : envoyez-le par un autre canal que Kryfo, comme un e-mail ou une autre messagerie.';
 
   @override
   String get keyVerificationVerified => 'Vérifié';
@@ -4759,6 +4765,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Visez un QR Kryfo · rien ne quitte votre téléphone';
+
+  @override
+  String get scanFromGallery => 'Choisir dans la galerie';
+
+  @override
+  String get scanChoosePicture => 'Choisir une image';
+
+  @override
+  String get scanQrFound => 'Code QR trouvé';
+
+  @override
+  String get scanPictureNoCode => 'Aucun code QR dans cette image. Essayez-en une autre';
+
+  @override
+  String get scanPictureNotKryfo => 'C’est un code QR, mais pas un code Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Ce que nous pouvons voir';
@@ -8437,10 +8458,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Ce fichier part tel quel. Kryfo ne nettoie que les JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 et MOV.';
+  String get fileGoesAsItIs => 'Ce fichier part tel quel. Kryfo nettoie les photos, les vidéos, les fichiers PDF, Office et OpenDocument, et l’audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Les photos et les vidéos sont nettoyées. Les autres fichiers partent tels quels.';
+  String get fileSomeGoAsTheyAre => 'Les photos, les vidéos, les documents et l’audio sont nettoyés. Les autres fichiers partent tels quels.';
 
   @override
   String get voiceStoppedAtLimit => 'Les messages vocaux s’arrêtent à 30 minutes. Écoutez-le, puis envoyez-le.';
@@ -10631,6 +10652,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkCheckWaitLine => 'L’envoi attend la confirmation que cet ordinateur est associé.';
 
   @override
+  String get linkCheckOpenAnyway => 'Ouvrir quand même';
+
+  @override
   String get unlinkedTitle => 'Cet appareil est dissocié';
 
   @override
@@ -11707,4 +11731,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name a retiré la photo du groupe';
   }
+
+  @override
+  String get docTraceNames => 'noms d\'auteur';
+
+  @override
+  String get docTraceDates => 'dates';
+
+  @override
+  String get docTraceApp => 'noms d\'app et d\'appareil';
+
+  @override
+  String get docTraceHistory => 'historique des modifications';
+
+  @override
+  String get docTracePaths => 'chemins de dossiers';
+
+  @override
+  String get docTracePreview => 'image d\'aperçu';
+
+  @override
+  String get docTraceTags => 'infos du morceau';
+
+  @override
+  String get docTracePhotoDetails => 'infos des photos';
+
+  @override
+  String get docTraceOther => 'autres détails cachés';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Nettoyé avant envoi : $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Envoyer tel quel ?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo ne peut pas nettoyer ce fichier. Il part tel quel.';
+
+  @override
+  String get docCantCleanLocked => 'Il est protégé par un mot de passe, Kryfo ne peut donc pas le nettoyer. Il part tel quel.';
+
+  @override
+  String get docCantCleanSigned => 'Il est signé, et le nettoyer casserait la signature. Il part tel quel.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo ne peut pas nettoyer cette photo. Elle part telle quelle.';
+
+  @override
+  String get docSendAsItIs => 'Envoyer tel quel';
+
+  @override
+  String get deskBarMinimize => 'Réduire';
+
+  @override
+  String get deskBarMaximize => 'Agrandir';
+
+  @override
+  String get deskBarRestore => 'Niveau inférieur';
+
+  @override
+  String get appearanceSystemBar => 'Utiliser la barre de titre du système';
+
+  @override
+  String get appearanceSystemBarHint => 'S\'applique au prochain démarrage de Kryfo';
 }

@@ -3009,6 +3009,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get homeKeepWaiting => 'Чекати далі';
 
   @override
+  String get homeFirstRunBridgeHint => 'Досі підключається? Підключись один раз через VPN або встав мости.';
+
+  @override
   String get homeOffline => 'Офлайн';
 
   @override
@@ -3273,6 +3276,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Звір усі 12 груп із $peerName особисто або під час дзвінка, якому ти довіряєш. Якщо збігається кожна група, між вами нікого немає і ваші повідомлення лише для вас двох.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Звірити можна й письмово: надішли його каналом поза Kryfo, наприклад поштою або в іншому месенджері.';
 
   @override
   String get keyVerificationVerified => 'Звірено';
@@ -4825,6 +4831,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Наведи на QR Kryfo · ніщо не залишає твій телефон';
+
+  @override
+  String get scanFromGallery => 'Вибрати з галереї';
+
+  @override
+  String get scanChoosePicture => 'Вибрати зображення';
+
+  @override
+  String get scanQrFound => 'QR-код знайдено';
+
+  @override
+  String get scanPictureNoCode => 'На цьому зображенні немає QR-коду. Спробуй інше';
+
+  @override
+  String get scanPictureNotKryfo => 'Це QR-код, але не від Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Що ми можемо бачити';
@@ -8549,10 +8570,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Цей файл піде як є. Kryfo очищує лише JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 і MOV.';
+  String get fileGoesAsItIs => 'Цей файл піде як є. Kryfo очищує фото, відео, файли PDF, Office і OpenDocument, а також аудіо.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Фото й відео очищуються. Інші файли надсилаються як є.';
+  String get fileSomeGoAsTheyAre => 'Фото, відео, документи й аудіо очищуються. Інші файли надсилаються як є.';
 
   @override
   String get voiceStoppedAtLimit => 'Голосові повідомлення зупиняються на 30 хвилинах. Прослухай і надішли.';
@@ -10753,6 +10774,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get linkCheckWaitLine => 'Надсилання чекає, доки не підтвердиться, що цей комп’ютер пов’язаний.';
 
   @override
+  String get linkCheckOpenAnyway => 'Усе одно відкрити';
+
+  @override
   String get unlinkedTitle => 'Цей пристрій відв’язано';
 
   @override
@@ -11836,4 +11860,72 @@ class AppLocalizationsUk extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name прибрав(-ла) фото групи';
   }
+
+  @override
+  String get docTraceNames => 'імена авторів';
+
+  @override
+  String get docTraceDates => 'дати';
+
+  @override
+  String get docTraceApp => 'назви застосунків і пристроїв';
+
+  @override
+  String get docTraceHistory => 'історія редагувань';
+
+  @override
+  String get docTracePaths => 'шляхи до тек';
+
+  @override
+  String get docTracePreview => 'зображення попереднього перегляду';
+
+  @override
+  String get docTraceTags => 'дані треку';
+
+  @override
+  String get docTracePhotoDetails => 'дані фото';
+
+  @override
+  String get docTraceOther => 'інші приховані дані';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Очищено перед надсиланням: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Надіслати як є?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo не може очистити цей файл. Він піде як є.';
+
+  @override
+  String get docCantCleanLocked => 'Він захищений паролем, тож Kryfo не може його очистити. Він піде як є.';
+
+  @override
+  String get docCantCleanSigned => 'Він підписаний, і очищення зламало б підпис. Він піде як є.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo не може очистити це фото. Воно піде як є.';
+
+  @override
+  String get docSendAsItIs => 'Надіслати як є';
+
+  @override
+  String get deskBarMinimize => 'Згорнути';
+
+  @override
+  String get deskBarMaximize => 'Розгорнути';
+
+  @override
+  String get deskBarRestore => 'Відновити вниз';
+
+  @override
+  String get appearanceSystemBar => 'Системний рядок заголовка';
+
+  @override
+  String get appearanceSystemBarHint => 'Спрацює під час наступного запуску Kryfo';
 }

@@ -312,7 +312,8 @@
   "traySpoiler",
   "filesTypeDocs",
   "filesTypeAudio",
-  "filesTypeArchives"
+  "filesTypeArchives",
+  "docTraceDates"
  ],
  "hi": [
   "appTor",

@@ -2,10 +2,14 @@
 // the accent the app wears, picked over a small chat that shows it at once,
 // one choice for the whole phone like the theme; and the wallpaper every
 // chat without one of its own shows, this identity's own
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../atmosphere.dart';
+import '../desktop/title_bar.dart'
+    show setSystemBar, systemBarAsked, systemBarOffered;
 import '../l10n/l10n.dart';
 import '../main.dart' show appState, kPhotoWall, session, AppStatePrefs;
 import '../theme.dart';
@@ -99,6 +103,9 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
     _readDefault();
   }
 
+  // the system's title bar asked for, read once the page shows
+  bool? _systemBar;
+
   Future<void> _pick(HaloAccent a) async {
     if (a == HaloColors.accent) return;
     HapticFeedback.selectionClick();
@@ -174,6 +181,28 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                 style: HaloType.sans(size: 12.5, color: HaloColors.text),
               ),
             ),
+            // linux: the window's bar back to the desktop, from the next
+            // start
+            if (systemBarOffered) ...[
+              const SizedBox(height: 18),
+              HaloGroup(
+                children: [
+                  HaloRow(
+                    key: const ValueKey('systemBarRow'),
+                    icon: Icons.web_asset_outlined,
+                    label: l10n.appearanceSystemBar,
+                    hint: l10n.appearanceSystemBarHint,
+                    toggled: _systemBar ??= systemBarAsked(),
+                    onTap: () {
+                      final to = !(_systemBar ?? false);
+                      HapticFeedback.selectionClick();
+                      setState(() => _systemBar = to);
+                      unawaited(setSystemBar(to));
+                    },
+                  ),
+                ],
+              ),
+            ],
           ]),
         ),
       ),

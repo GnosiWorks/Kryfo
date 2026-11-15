@@ -2929,6 +2929,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeKeepWaiting => 'Tunggu lagi';
 
   @override
+  String get homeFirstRunBridgeHint => 'Masih menyambung? Sambungkan sekali lewat VPN, atau tempel jembatan.';
+
+  @override
   String get homeOffline => 'Offline';
 
   @override
@@ -3181,6 +3184,9 @@ class AppLocalizationsId extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Bandingkan ke-12 kelompok dengan $peerName, secara tatap muka atau lewat panggilan yang kamu percaya. Kalau semua kelompok sama, tidak ada orang di tengah dan pesan kalian hanya untuk kalian berdua.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Membandingkan lewat tulisan juga bisa: kirim lewat saluran selain Kryfo, misalnya email atau aplikasi pesan lain.';
 
   @override
   String get keyVerificationVerified => 'Terverifikasi';
@@ -4727,6 +4733,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Arahkan ke QR Kryfo · tidak ada yang keluar dari ponselmu';
+
+  @override
+  String get scanFromGallery => 'Pilih dari galeri';
+
+  @override
+  String get scanChoosePicture => 'Pilih gambar';
+
+  @override
+  String get scanQrFound => 'Kode QR ditemukan';
+
+  @override
+  String get scanPictureNoCode => 'Tidak ada kode QR di gambar ini. Coba gambar lain';
+
+  @override
+  String get scanPictureNotKryfo => 'Itu kode QR, tapi bukan dari Kryfo';
 
   @override
   String get seenWhatWeCanSee => 'Apa yang bisa kami lihat';
@@ -8385,10 +8406,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'File ini dikirim apa adanya. Kryfo hanya membersihkan JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4, dan MOV.';
+  String get fileGoesAsItIs => 'File ini dikirim apa adanya. Kryfo membersihkan foto, video, file PDF, Office, dan OpenDocument, serta audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Foto dan video dibersihkan. File lain dikirim apa adanya.';
+  String get fileSomeGoAsTheyAre => 'Foto, video, dokumen, dan audio dibersihkan. File lain dikirim apa adanya.';
 
   @override
   String get voiceStoppedAtLimit => 'Pesan suara berhenti di 30 menit. Dengarkan dulu, lalu kirim.';
@@ -10567,6 +10588,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get linkCheckWaitLine => 'Pengiriman menunggu sampai komputer ini dipastikan tertaut.';
 
   @override
+  String get linkCheckOpenAnyway => 'Tetap buka';
+
+  @override
   String get unlinkedTitle => 'Perangkat ini sudah terlepas';
 
   @override
@@ -11637,4 +11661,72 @@ class AppLocalizationsId extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name menghapus foto grup';
   }
+
+  @override
+  String get docTraceNames => 'nama penulis';
+
+  @override
+  String get docTraceDates => 'tanggal';
+
+  @override
+  String get docTraceApp => 'nama aplikasi dan perangkat';
+
+  @override
+  String get docTraceHistory => 'riwayat edit';
+
+  @override
+  String get docTracePaths => 'jalur folder';
+
+  @override
+  String get docTracePreview => 'gambar pratinjau';
+
+  @override
+  String get docTraceTags => 'detail lagu';
+
+  @override
+  String get docTracePhotoDetails => 'detail foto';
+
+  @override
+  String get docTraceOther => 'detail tersembunyi lainnya';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Dibersihkan sebelum dikirim: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Kirim apa adanya?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo tidak bisa membersihkan file ini. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanLocked => 'File ini dilindungi kata sandi, jadi Kryfo tidak bisa membersihkannya. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanSigned => 'File ini ditandatangani, dan membersihkannya akan merusak tanda tangannya. File ini dikirim apa adanya.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo tidak bisa membersihkan foto ini. Foto ini dikirim apa adanya.';
+
+  @override
+  String get docSendAsItIs => 'Kirim apa adanya';
+
+  @override
+  String get deskBarMinimize => 'Kecilkan';
+
+  @override
+  String get deskBarMaximize => 'Besarkan';
+
+  @override
+  String get deskBarRestore => 'Pulihkan ukuran';
+
+  @override
+  String get appearanceSystemBar => 'Gunakan bilah judul sistem';
+
+  @override
+  String get appearanceSystemBarHint => 'Berlaku saat Kryfo dibuka lagi';
 }

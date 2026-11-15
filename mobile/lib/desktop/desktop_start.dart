@@ -29,6 +29,7 @@ import '../dlog.dart';
 import '../l10n/app_locale.dart' show loadAppLocale;
 import '../l10n/l10n.dart';
 import 'desk_frames.dart';
+import 'title_bar.dart';
 import 'desktop_audio.dart';
 import '../container.dart' show HaloContainer, kOldDecoyKeyName;
 import 'desktop_channels.dart';
@@ -416,8 +417,11 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
     if (call.method == 'sessionLock') heardSessionLock(call.arguments);
     if (call.method == 'screenLock') heardScreenLock(call.arguments);
     if (call.method == 'frame') deskWindowFrame(call.arguments);
+    if (call.method == 'window') deskWindow.heard(call.arguments);
+    if (call.method == 'maxButton') deskWindow.heardMaxButton(call.arguments);
     return null;
   });
+  unawaited(deskWindowBegin());
   // toasts go neutral while the session is locked
   if (Platform.isWindows) unawaited(readSessionLock(_desktopChannel));
   if (Platform.isLinux) unawaited(readScreenLock(_desktopChannel));

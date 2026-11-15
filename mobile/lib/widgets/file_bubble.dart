@@ -35,6 +35,7 @@ import 'archive_glance.dart' show ArchiveGlanceOf, zipGlanceKept;
 import '../zip_glance.dart' show zipGlanced;
 import 'swap.dart';
 import 'media_bubbles.dart' show humanFileSize, splitFileName;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 final _rtlStart = RegExp(
   '^[^A-Za-z]*[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]',
@@ -180,7 +181,7 @@ class _FileCardState extends State<FileCard> {
         // one of a set waiting its turn: its ring is there, empty, so the
         // row does not change shape when it starts
         if (v == null) {
-          return widget.queued
+          return widget.queued || mediaWaitingNet.contains(uid)
               ? _card(context, (uid, -1))
               : _card(context, null);
         }
@@ -458,7 +459,11 @@ class _FileCardState extends State<FileCard> {
   }
 
   String _goingLine(String uid, double v) {
-    if (v < 0) return l10n.chatWaitsToSend;
+    if (v < 0) {
+      return mediaWaitingNet.contains(uid)
+          ? l10n.bridgesConnectingDots
+          : l10n.chatWaitsToSend;
+    }
     // preparing until a byte goes, then sending: never "0 b" first
     if (mediaPreparing.contains(uid) || v == 0) {
       return l10n.mediaProgressPreparingNow;
@@ -875,7 +880,7 @@ Rect? pdfGlanceRect(String path, Rect? tapped) {
   for (final c in _glancesShown[path] ?? const <BuildContext>[]) {
     final b = c.findRenderObject();
     if (b is! RenderBox || !b.attached || !b.hasSize) continue;
-    final r = b.localToGlobal(Offset.zero) & b.size;
+    final r = deskBoxRect(b);
     if (tapped == null || tapped.overlaps(r)) return r;
     any ??= r;
   }

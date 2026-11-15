@@ -50,7 +50,7 @@ import 'desktop/desktop_mode.dart'
         takeDeskLaunchLink,
         withNativeFiles;
 import 'store.dart' show kPlayBuild, playBuild;
-import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush;
+import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';
@@ -83,7 +83,7 @@ import 'image_strip.dart'
 import 'picture_gate.dart' show kindMayDecode, pictureHeadOf;
 import 'package:path_provider/path_provider.dart';
 import 'notifications.dart';
-import 'orientation.dart' show appOrientations;
+import 'orientation.dart' show OrientationAsk, askAppOrientations, tabletsTurn;
 import 'backup.dart'
     show backupRunning, identityReplaced, restoreRunning, sweepBackupLeftovers;
 import 'picked.dart'
@@ -371,9 +371,12 @@ void main() async {
   unawaited(_sweepPlaintextLeftovers());
   // what a backup or a restore cut short left, before either can run again
   unawaited(sweepBackupLeftovers());
-  // not awaited: this is a platform call, and with no activity attached it
-  // never answers
-  unawaited(SystemChrome.setPreferredOrientations(appOrientations));
+  // a phone stays upright, a tablet turns: asked once the screen has a size,
+  // and again when it changes (a fold). not awaited: with no activity
+  // attached the call never answers
+  tabletsTurn = Platform.isAndroid && !onDesktop;
+  askAppOrientations();
+  WidgetsBinding.instance.addObserver(const OrientationAsk());
   // drawn under the bars on android 10 to 14 too, as 15 and later force.
   // older versions ignore it. android keeps this on the screen, which the
   // engine outlives: asked before one was attached, or of one since

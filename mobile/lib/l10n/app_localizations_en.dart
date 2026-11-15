@@ -2952,6 +2952,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeKeepWaiting => 'Keep waiting';
 
   @override
+  String get homeFirstRunBridgeHint => 'Still connecting? Connect once through a VPN, or paste bridges.';
+
+  @override
   String get homeOffline => 'Offline';
 
   @override
@@ -3208,6 +3211,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Compare all 12 groups with $peerName, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.';
 
   @override
   String get keyVerificationVerified => 'Verified';
@@ -4755,6 +4761,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanPointAtAKryfo => 'Point at a Kryfo QR · nothing leaves your phone';
+
+  @override
+  String get scanFromGallery => 'Choose from gallery';
+
+  @override
+  String get scanChoosePicture => 'Choose a picture';
+
+  @override
+  String get scanQrFound => 'QR code found';
+
+  @override
+  String get scanPictureNoCode => 'No QR code in this picture. Try another one';
+
+  @override
+  String get scanPictureNotKryfo => 'That\'s a QR code, but not a Kryfo one';
 
   @override
   String get seenWhatWeCanSee => 'What we can see';
@@ -8432,10 +8453,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.';
+  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Photos and videos are cleaned. Other files go as they are.';
+  String get fileSomeGoAsTheyAre => 'Photos, videos, documents and audio are cleaned. Other files go as they are.';
 
   @override
   String get voiceStoppedAtLimit => 'Voice notes stop at 30 minutes. Listen to it, then send it.';
@@ -10626,6 +10647,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkCheckWaitLine => 'Sending waits until this computer is confirmed as linked.';
 
   @override
+  String get linkCheckOpenAnyway => 'Open anyway';
+
+  @override
   String get unlinkedTitle => 'This device is unlinked';
 
   @override
@@ -11702,4 +11726,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String groupPhotoTheyRemoved(String name) {
     return '$name removed the group photo';
   }
+
+  @override
+  String get docTraceNames => 'author names';
+
+  @override
+  String get docTraceDates => 'dates';
+
+  @override
+  String get docTraceApp => 'app and device names';
+
+  @override
+  String get docTraceHistory => 'edit history';
+
+  @override
+  String get docTracePaths => 'folder paths';
+
+  @override
+  String get docTracePreview => 'preview picture';
+
+  @override
+  String get docTraceTags => 'song details';
+
+  @override
+  String get docTracePhotoDetails => 'photo details';
+
+  @override
+  String get docTraceOther => 'other hidden details';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Cleaned before sending: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Send it as it is?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo can\'t clean this file. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanLocked => 'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanSigned => 'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo can\'t clean this photo. It goes exactly as it is.';
+
+  @override
+  String get docSendAsItIs => 'Send as it is';
+
+  @override
+  String get deskBarMinimize => 'Minimize';
+
+  @override
+  String get deskBarMaximize => 'Maximize';
+
+  @override
+  String get deskBarRestore => 'Restore down';
+
+  @override
+  String get appearanceSystemBar => 'Use the system title bar';
+
+  @override
+  String get appearanceSystemBarHint => 'Takes effect the next time Kryfo starts';
 }

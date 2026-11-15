@@ -1391,6 +1391,10 @@ void main() {
     expect(l.homeTurnThemOn, "Turn them on");
     expect(l.homeLeaveThemOff, "Leave them off");
     expect(l.homeKeepWaiting, "Keep waiting");
+    expect(
+      l.homeFirstRunBridgeHint,
+      "Still connecting? Connect once through a VPN, or paste bridges.",
+    );
     expect(l.homeOffline, "Offline");
     expect(l.homeWaiting, "Waiting");
     expect(l.homeNothingWaitingToSend, "Nothing waiting to send");
@@ -3604,7 +3608,7 @@ void main() {
     );
     expect(
       l.fileGoesAsItIs,
-      "This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.",
+      "This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.",
     );
     expect(
       l.voiceStoppedAtLimit,
@@ -3977,5 +3981,10 @@ void main() {
     expect(l.bridgesCopyBridge, "Copy bridge");
     expect(l.bridgesBridgeCopied, "Bridge copied");
     expect(l.bridgesSendBridgeTo, "Send the bridge to");
+    expect(l.deskBarMinimize, "Minimize");
+    expect(l.deskBarMaximize, "Maximize");
+    expect(l.deskBarRestore, "Restore down");
+    expect(l.appearanceSystemBar, "Use the system title bar");
+    expect(l.appearanceSystemBarHint, "Takes effect the next time Kryfo starts");
   });
 }
