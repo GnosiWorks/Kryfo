@@ -171,4 +171,51 @@ void main() {
     );
     expect(c.text, '**x**');
   });
+
+  // a paste of 8000 units, then one more key: the time that key costs
+  int keyCost(String pasted, String key) {
+    var best = 1 << 30;
+    // the best of a few runs: other work on the machine only adds
+    for (var run = 0; run < 5; run++) {
+      final c = FormatController();
+      c.value = TextEditingValue(
+        text: pasted,
+        selection: TextSelection.collapsed(offset: pasted.length),
+      );
+      final w = Stopwatch()..start();
+      _type(c, key);
+      w.stop();
+      if (w.elapsedMicroseconds < best) best = w.elapsedMicroseconds;
+    }
+    return best;
+  }
+
+  test('a keystroke on 8000 units of fences and marks stays quick', () {
+    final heads = {
+      'fences': ('```a b c ' * 900).substring(0, 8000),
+      'brackets': ('[' * 8000),
+      'brackets and a link start': '${'[a' * 3998}](',
+      'stars': ('*a ' * 2700).substring(0, 8000),
+      'underscores': (' _a' * 2700).substring(0, 8000),
+      'bars': ('|a ' * 2700).substring(0, 8000),
+    };
+    for (final e in heads.entries) {
+      for (final key in ['`', ')', '*', '_', '|', ' ', 'x']) {
+        final us = keyCost(e.value, key);
+        expect(us, lessThan(20000), reason: '${e.key} + $key: $us us');
+      }
+    }
+  });
+
+  test('a fence closes on the nearest opening, past a long text', () {
+    final c = FormatController();
+    final long = 'x' * 9000;
+    c.value = TextEditingValue(
+      text: '$long ```code``',
+      selection: TextSelection.collapsed(offset: long.length + 11),
+    );
+    _type(c, '`');
+    expect(c.text, '$long code');
+    expect(c.spans.single.type, Fmt.codeBlock);
+  });
 }

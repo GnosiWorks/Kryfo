@@ -220,16 +220,62 @@ class FormatController extends TextEditingController {
 
   // ---- markdown as it is typed ----
 
-  static final _inline = <(RegExp, String)>[
-    (RegExp(r'```([\s\S]*?\S[\s\S]*?)```$'), Fmt.codeBlock),
-    (RegExp(r'\*\*([^*\n]+)\*\*$'), Fmt.bold),
-    (RegExp(r'__([^_\n]+)__$'), Fmt.italic),
-    (RegExp(r'(?:^|(?<=\s))_([^_\n]+)_$'), Fmt.italic),
-    (RegExp(r'~~([^~\n]+)~~$'), Fmt.strike),
-    (RegExp(r'(?<!`)`([^`\n]+)`$'), Fmt.code),
-    (RegExp(r'\|\|([^|\n]+)\|\|$'), Fmt.spoiler),
-    (RegExp(r'\[([^\]\n]+)\]\((\S+)\)$'), Fmt.link),
+  // the marks typed inline, each with the mark that closes it. a pattern
+  // only runs when the words end with its mark, and only over the line's
+  // last kInlineWindow units: a keystroke costs the same on a long text
+  static final _inline = <(String, RegExp, String)>[
+    ('**', RegExp(r'\*\*([^*\n]+)\*\*$'), Fmt.bold),
+    ('__', RegExp(r'__([^_\n]+)__$'), Fmt.italic),
+    ('_', RegExp(r'(?:^|(?<=\s))_([^_\n]+)_$'), Fmt.italic),
+    ('~~', RegExp(r'~~([^~\n]+)~~$'), Fmt.strike),
+    ('`', RegExp(r'(?<!`)`([^`\n]+)`$'), Fmt.code),
+    ('||', RegExp(r'\|\|([^|\n]+)\|\|$'), Fmt.spoiler),
   ];
+
+  /// how far back a closing mark looks for its opening one
+  static const kInlineWindow = 4096;
+
+  // the marks [head] ends with: where they start, the words inside, the
+  // type and a link's address as typed. null when none close here
+  static (int, String, String, String?)? _closing(String head) {
+    final n = head.length;
+    // a code block: the nearest opening fence, words between
+    if (head.endsWith('```')) {
+      final o = head.lastIndexOf('```', n - 6);
+      if (o >= 0 && n - o <= kInlineWindow) {
+        final inner = head.substring(o + 3, n - 3);
+        if (inner.trim().isNotEmpty) return (o, inner, Fmt.codeBlock, null);
+      }
+    }
+    final line = head.lastIndexOf('\n') + 1;
+    final from = n - line > kInlineWindow ? n - kInlineWindow : line;
+    for (final (mark, re, type) in _inline) {
+      if (!head.endsWith(mark)) continue;
+      final m = re.firstMatch(head.substring(from));
+      if (m != null) return (from + m.start, m.group(1)!, type, null);
+    }
+    // [words](address): the nearest "](", the words back to the line's
+    // start or a "]", the address with no spaces
+    if (head.endsWith(')')) {
+      final p = head.lastIndexOf('](', n - 2);
+      if (p > from) {
+        final url = head.substring(p + 2, n - 1);
+        if (url.isNotEmpty && !url.contains(RegExp(r'\s'))) {
+          var a = p - 1;
+          while (a >= from &&
+              head.codeUnitAt(a) != 0x5D &&
+              head.codeUnitAt(a) != 0x0A) {
+            a--;
+          }
+          final open = head.indexOf('[', a + 1);
+          if (open >= 0 && open < p - 1) {
+            return (open, head.substring(open + 1, p), Fmt.link, url);
+          }
+        }
+      }
+    }
+    return null;
+  }
 
   TextEditingValue? _shape(String before, TextEditingValue v) {
     final t = v.text;
@@ -294,20 +340,23 @@ class FormatController extends TextEditingController {
       if (caret > 0 && t.codeUnitAt(caret - 1) == 0x20) caret - 1,
     ]) {
       final head = t.substring(0, at);
-      for (final (re, type) in _inline) {
-        final m = re.firstMatch(head);
-        if (m == null) continue;
-        final inner = m.group(1)!;
-        String? url;
-        if (type == Fmt.link) {
-          url = linkUrlOk(m.group(2)!);
-          if (url == null) continue;
-        }
-        final whole = m.group(0)!;
-        final start = at - whole.length;
-        final open = whole.indexOf(inner);
-        return _wrapMarks(t, start, at, open, inner, type, url, caret);
+      final c = _closing(head);
+      if (c == null) continue;
+      final (start, inner, type, typed) = c;
+      String? url;
+      if (type == Fmt.link) {
+        url = linkUrlOk(typed!);
+        if (url == null) continue;
       }
+      // the opening mark's length: the words start right after it
+      final open = switch (type) {
+        Fmt.codeBlock => 3,
+        Fmt.link || Fmt.code => 1,
+        Fmt.italic when head.startsWith('__', start) => 2,
+        Fmt.italic => 1,
+        _ => 2,
+      };
+      return _wrapMarks(t, start, at, open, inner, type, url, caret);
     }
     return null;
   }
