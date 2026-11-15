@@ -345,18 +345,20 @@ class IncomingMediaBanner extends StatelessWidget {
             still: still,
           );
         }
+        final shown = KeyedSubtree(
+          key: ValueKey(v == null ? 'none' : (outUid == null ? 'in' : 'out')),
+          child: strip,
+        );
+        // an AnimatedSize given no time trips over its own layout when the
+        // width changes (a tablet turning): still, it is left out
+        if (still) return shown;
         return AnimatedSize(
-          duration: still ? Duration.zero : const Duration(milliseconds: 220),
+          duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
           alignment: Alignment.bottomCenter,
           child: AnimatedSwitcher(
-            duration: still ? Duration.zero : const Duration(milliseconds: 180),
-            child: KeyedSubtree(
-              key: ValueKey(
-                v == null ? 'none' : (outUid == null ? 'in' : 'out'),
-              ),
-              child: strip,
-            ),
+            duration: const Duration(milliseconds: 180),
+            child: shown,
           ),
         );
       },

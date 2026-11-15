@@ -38,6 +38,7 @@ import 'package:flutter/services.dart';
 import '../theme.dart';
 import '../invite_share.dart' show shareInvite;
 import '../desktop/desktop_mode.dart' show canShareOut, computerLock, onDesktop;
+import '../orientation.dart' show tabletSized;
 import '../wide/wide_home.dart';
 import '../wide/wide_pane.dart';
 import 'backup_screen.dart';
@@ -381,7 +382,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final tabs = Builder(
       builder: (context) => MediaQuery.removePadding(
         context: context,
-        removeBottom: true,
+        // the bar takes the bottom; beside a pane there is none
+        removeBottom: !WideList.within(context),
         child: Stack(
           children: [
             for (final t in HaloTab.values)
@@ -413,12 +415,16 @@ class _HomeScreenState extends State<HomeScreen> {
         onMeLongPress: kDebugMode ? widget.onOpenDev : null,
       ),
     );
+    // a tablet lays out as a computer's window does: list and chat side by
+    // side in landscape, the phone's page in portrait, and a turn keeps both
+    final wide = onDesktop || tabletSized(MediaQuery.sizeOf(context));
     return PopScope(
       canPop: _tab == HaloTab.chats,
       onPopInvokedWithResult: (done, _) {
-        if (!done) _pick(HaloTab.chats);
+        // a page in the tablet's pane goes back first (WideHome)
+        if (!done && (widePane?.depth.value ?? 0) == 0) _pick(HaloTab.chats);
       },
-      child: onDesktop
+      child: wide
           ? WideHome(
               tab: _tab,
               onPick: _pick,
