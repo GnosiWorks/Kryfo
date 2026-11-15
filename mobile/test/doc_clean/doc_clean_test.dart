@@ -219,6 +219,33 @@ void main() {
       expect(docReadsClean(DocKind.ooxml, MemorySource(b), out), isTrue);
     });
 
+    test('properties not named in the rels, or named with ./, are cleaned', () {
+      final rels = _rels
+          .replaceAll(RegExp(r'<Relationship Id="rId2"[^>]*/>'), '')
+          .replaceAll(
+            'Target="docProps/app.xml"',
+            'Target="./docProps/app.xml"',
+          );
+      for (final r in [
+        rels,
+        _rels.replaceAll('Target="docProps/', 'Target="./docProps/'),
+      ]) {
+        final b = _zip({
+          '[Content_Types].xml': _ct,
+          '_rels/.rels': r,
+          'docProps/core.xml': _core,
+          'docProps/app.xml': _app,
+          'word/document.xml': _doc,
+        });
+        final cut = _clean(DocKind.ooxml, b);
+        expect(cut.ok, isTrue, reason: '${cut.fail}');
+        final all = _all(cut.out!.toBytes(MemorySource(b)));
+        for (final gone in ['Jane Doe', 'John Roe', 'Acme Corp']) {
+          expect(all.contains(gone), isFalse, reason: gone);
+        }
+      }
+    });
+
     test('a part with a doctype is refused, entities could hide a name', () {
       final b = _docx(
         core:

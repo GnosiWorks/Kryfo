@@ -10,6 +10,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:path/path.dart' as p;
+
 import '../image_strip.dart' show PictureKind, pictureKind, stripPictureBytes;
 import '../meta/byte_source.dart';
 import 'doc_kinds.dart';
@@ -61,7 +63,11 @@ class _Office {
       throw const DocRefused(DocFail.signed);
     }
     final drop = <String>{};
-    String? core, app, custom;
+    // the properties by their usual names too: a generator that leaves one
+    // out of _rels/.rels still writes it, and readers still show it
+    final core = {'docProps/core.xml'},
+        app = {'docProps/app.xml'},
+        custom = {'docProps/custom.xml'};
     if (odf) {
       final man = zip.find('META-INF/manifest.xml');
       if (man != null && _text(zip.read(man)).contains('encryption-data')) {
@@ -74,10 +80,10 @@ class _Office {
       final rels = zip.find('_rels/.rels');
       if (rels == null) throw const DocRefused();
       for (final r in _relsOf(_text(zip.read(rels)))) {
-        final t = r.target.startsWith('/') ? r.target.substring(1) : r.target;
-        if (r.type.endsWith('/metadata/core-properties')) core = t;
-        if (r.type.endsWith('/extended-properties')) app = t;
-        if (r.type.endsWith('/custom-properties')) custom = t;
+        final t = _relTarget('_rels/.rels', r.target);
+        if (r.type.endsWith('/metadata/core-properties')) core.add(t);
+        if (r.type.endsWith('/extended-properties')) app.add(t);
+        if (r.type.endsWith('/custom-properties')) custom.add(t);
         if (r.type.endsWith('/metadata/thumbnail')) drop.add(t);
       }
     }
@@ -98,11 +104,11 @@ class _Office {
         z.copy(e);
         continue;
       }
-      if (n == core) {
+      if (!odf && core.contains(n)) {
         fresh = _bytes(_core(_text(zip.read(e))));
-      } else if (n == app) {
+      } else if (!odf && app.contains(n)) {
         fresh = _bytes(_app(_text(zip.read(e))));
-      } else if (n == custom) {
+      } else if (!odf && custom.contains(n)) {
         fresh = _bytes(_custom(_text(zip.read(e))));
       } else if (odf && n == 'meta.xml') {
         fresh = _bytes(_odfMeta(_text(zip.read(e))));
@@ -269,11 +275,10 @@ class _Office {
           removed.add(DocTrace.paths);
           return '';
         }
-        for (final d in drop) {
-          if (head.contains('Target="$d"') || head.contains('Target="/$d"')) {
-            return '';
-          }
-        }
+        final t = RegExp(
+          r'\sTarget\s*=\s*"([^"]*)"',
+        ).firstMatch(head)?.group(1);
+        if (t != null && drop.contains(_relTarget(name, t))) return '';
         return null;
       });
     }
@@ -616,6 +621,15 @@ bool _pathLike(String v) =>
       r'\.(docx?|xlsx?|pptx?|od[tsp]|pdf|rtf|txt)\s*$',
       caseSensitive: false,
     ).hasMatch(v);
+
+/// the part a relationship in [rels] points at: from the package root
+/// when it starts with '/', else from the folder above the rels' _rels/
+String _relTarget(String rels, String target) {
+  if (target.startsWith('/')) return p.posix.normalize(target.substring(1));
+  final at = rels.lastIndexOf('_rels/');
+  final base = at < 0 ? '' : rels.substring(0, at);
+  return p.posix.normalize('$base$target');
+}
 
 class _Rel {
   final String type;
