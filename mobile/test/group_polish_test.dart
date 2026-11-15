@@ -227,6 +227,11 @@ class _Db implements HaloDb {
         r,
   ];
 
+  // the shared page's read: the thread newest first
+  @override
+  Future<List<Map<String, Object?>>> groupMediaFor(String groupId) async =>
+      (await loadGroupMessages(groupId)).reversed.toList();
+
   @override
   Future<List<Map<String, Object?>>> loadGroupMessages(String groupId) async {
     await _wait();

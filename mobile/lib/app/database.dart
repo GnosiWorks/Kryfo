@@ -22,7 +22,8 @@ class HaloDb
         _DraftRows,
         _GroupShotsRows,
         _PhotoRows,
-        _GroupPhotoRows
+        _GroupPhotoRows,
+        _FileRows
     implements GroupOwedStore {
   HaloDb([this.container = HaloContainer.everyday]);
 
@@ -98,6 +99,7 @@ class HaloDb
     _given = null;
     _unfinished = null;
     _strandedLit = false;
+    _filesReady = false;
     await d?.close();
   }
 
@@ -1018,6 +1020,12 @@ class HaloDb
       await silentColumnAtOpen(_db!);
     } catch (e) {
       dlog('silent: column not made (${e.runtimeType})');
+    }
+    // the files library's index: no version step, so any file gets it
+    try {
+      await fileIndexTables(_db!);
+    } catch (e) {
+      dlog('files index: not made (${e.runtimeType})');
     }
     // folders by number and files under names that say nothing, before a
     // row is read; then the phone seals what is still plain

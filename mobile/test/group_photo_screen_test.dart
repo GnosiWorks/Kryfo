@@ -192,6 +192,11 @@ class _Db implements HaloDb {
     return [...rows];
   }
 
+  // the shared page reads through the files index now, the same history
+  @override
+  Future<List<Map<String, Object?>>> groupMediaFor(String groupId) =>
+      loadGroupMessages(groupId);
+
   @override
   Future<List<Map<String, Object?>>> groupMessagesAfter(
     String groupId,
