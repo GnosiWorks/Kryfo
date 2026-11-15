@@ -148,6 +148,25 @@ void main() {
       }
     });
 
+    test('a document whose clean dies is asked about as a document', () async {
+      final was = docCleanLimit;
+      docCleanLimit = (_) => throw StateError('the isolate is gone');
+      try {
+        final src = File('${tmp.path}/in.pdf')..writeAsBytesSync(_pdf());
+        final r = await copyForSend(
+          src.path,
+          '${tmp.path}/out.pdf',
+          name: 'a.pdf',
+          cache: tmp,
+        );
+        expect(r.asks, isTrue);
+        expect(r.doc, isTrue);
+        expect(r.photo, isFalse);
+      } finally {
+        docCleanLimit = was;
+      }
+    });
+
     test('a file of no kind it knows goes as it is, nothing asked', () async {
       final src = File('${tmp.path}/a.txt')..writeAsStringSync('by Jane Doe');
       final r = await copyForSend(

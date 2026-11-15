@@ -8,7 +8,6 @@
 // documents and songs (doc_clean/). a picture that cannot be drawn, and a
 // document or a song that cannot be cleaned, do not go unless the user
 // says they may, as they are
-import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
@@ -81,10 +80,11 @@ Future<MediaCleaned> cleanMediaFile(
   try {
     final limit = docCleanLimit(await File(path).length());
     return await runSealedFor(() => cleanDocHere(path, name), limit);
-  } on TimeoutException {
-    return const MediaCleaned(MediaClean.refused, doc: true);
   } catch (_) {
-    return const MediaCleaned(MediaClean.refused);
+    // past its time, or the isolate died (out of memory on a big pdf): it
+    // was on its way to the document cleaner, so it is asked about as a
+    // document, never with a photo's words
+    return const MediaCleaned(MediaClean.refused, doc: true);
   }
 }
 
