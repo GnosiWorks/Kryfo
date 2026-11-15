@@ -3229,6 +3229,7 @@ class _ChatScreenState extends State<ChatScreen>
                         child: Material(
                           type: MaterialType.transparency,
                           child: _Bubble(
+                            chat: widget.peerHaloId,
                             msg: target,
                             newestOut: switch (_newestOut()) {
                               final n? =>
@@ -6713,6 +6714,7 @@ class _ChatScreenState extends State<ChatScreen>
         // back with no fade: the menu's copy has just landed right on it
         duration: lifted ? const Duration(milliseconds: 300) : Duration.zero,
         child: _Bubble(
+          chat: widget.peerHaloId,
           msg: m,
           openMedia: _openChatMedia,
           newestOut: switch (_newestOut()) {
@@ -9787,6 +9789,8 @@ class _Bubble extends StatelessWidget {
   // replay it
   static final Set<String> _entered = {};
   final _Msg msg;
+  // the peer's id: whose chat it is, for the formatting's key
+  final String chat;
   final void Function(_Msg)? onRetry;
   // a file's ring: stops it on its way
   final void Function(_Msg)? onStop;
@@ -9850,7 +9854,7 @@ class _Bubble extends StatelessWidget {
   // the newest of ours: the only one that spells Delivered
   final bool newestOut;
   const _Bubble({
-    required this.msg,
+    this.chat = '',    required this.msg,
     this.newestOut = false,
     this.translation,
     this.transcripts,
@@ -9906,7 +9910,12 @@ class _Bubble extends StatelessWidget {
           ? HaloColors.onAmber
           : HaloColors.amber;
       return FormattedBody(
-        uid: msg.msgUid,
+        fkey: bubbleFormatKey(
+          msg.msgUid,
+          chat,
+          out: msg.direction == 'out',
+          from: chat,
+        ),
         text: words ?? msg.text,
         style: base,
         onAmber: isOut && !image,

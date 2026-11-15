@@ -27,7 +27,9 @@ import 'link_sheet.dart';
 /// a bubble's words: formatted when the cache holds ranges for them, else
 /// [plain], as the bubble drew them before
 class FormattedBody extends StatelessWidget {
-  final String? uid;
+  // whose ranges: the message's uid, chat and sender (format_lane's
+  // bubbleFormatKey)
+  final FormatKey? fkey;
   final String text;
   final TextStyle style;
   final bool onAmber;
@@ -35,7 +37,7 @@ class FormattedBody extends StatelessWidget {
   final Widget plain;
   const FormattedBody({
     super.key,
-    required this.uid,
+    required this.fkey,
     required this.text,
     required this.style,
     required this.onAmber,
@@ -47,7 +49,8 @@ class FormattedBody extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: formatCache,
     builder: (context, _) {
-      final spans = formatCache.of(uid, text);
+      final k = fkey;
+      final spans = formatCache.of(k, text);
       if (spans.isEmpty) return plain;
       return FormattedText(
         text: text,
@@ -55,7 +58,7 @@ class FormattedBody extends StatelessWidget {
         style: style,
         onAmber: onAmber,
         linkColor: linkColor,
-        revealKey: uid,
+        revealKey: k == null ? null : '${k.uid}|${k.chat}|${k.from}',
       );
     },
   );

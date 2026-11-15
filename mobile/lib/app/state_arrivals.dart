@@ -1429,7 +1429,15 @@ extension AppStateArrivals on AppState {
     );
     // its formatting, when it came with some and its words are as sent
     if (sticker == null && text == env.message) {
-      await keepArrivedFormat(db, env.msgUid, text, env.format);
+      await keepArrivedFormat(
+        db,
+        formatKey(
+          env.msgUid,
+          formatChatOf(senderHaloId, env.groupId),
+          from: senderHaloId,
+        ),
+        env.format,
+      );
     }
     changed();
     if (sliced != null) await db.dropMediaChunks(sliced);

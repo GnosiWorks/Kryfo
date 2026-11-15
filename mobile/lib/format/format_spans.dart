@@ -66,6 +66,30 @@ class FormatSpan {
   String toString() => '$type[$start,$end${url == null ? '' : ' $url'}]';
 }
 
+/// whose ranges they are: a message's uid, its chat (a peer's id, or
+/// 'group:' and the group's) and who wrote it ('' for ours). a uid alone is
+/// not enough: another sender can send one that is already here
+typedef FormatKey = ({String uid, String chat, String from});
+
+/// the key of a message drawn in [chat]; null without a uid
+FormatKey? formatKey(String? uid, String chat, {required String from}) =>
+    uid == null || uid.isEmpty ? null : (uid: uid, chat: chat, from: from);
+
+/// the chat a row sits in, as a key names it
+String formatChatOf(String peer, String? group) =>
+    group == null ? peer : 'group:$group';
+
+/// the key of a messages row (msg_uid, peer_id, group_id, direction)
+FormatKey? formatKeyOfRow(Map<String, Object?> r) {
+  final uid = r['msg_uid'], peer = r['peer_id'];
+  if (uid is! String || uid.isEmpty || peer is! String) return null;
+  return (
+    uid: uid,
+    chat: formatChatOf(peer, r['group_id'] as String?),
+    from: r['direction'] == 'out' ? '' : peer,
+  );
+}
+
 /// an address a link may carry: http or https with a host, nothing else
 String? linkUrlOk(String raw) {
   final s = raw.trim();

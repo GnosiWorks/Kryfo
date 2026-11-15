@@ -240,6 +240,7 @@ import 'typing.dart';
 import 'profile_photo.dart';
 import 'reactions/react_hooks.dart';
 import 'format/format_store.dart' show hookFormatWire;
+import 'format/format_spans.dart' show formatKey, formatChatOf;
 
 part 'app/arrivals.dart';
 part 'app/boot.dart';

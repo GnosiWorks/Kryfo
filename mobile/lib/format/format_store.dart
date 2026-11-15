@@ -14,37 +14,47 @@ import 'format_spans.dart';
 class FormatCache extends ChangeNotifier {
   FormatCache({this.read = formatsFor});
 
-  // the session's rows for these uids and their words
-  final Future<Map<String, List<FormatSpan>>> Function(Map<String, String>)
+  // the session's rows for these messages and their words
+  final Future<Map<FormatKey, List<FormatSpan>>> Function(
+    Map<FormatKey, String>,
+  )
   read;
 
-  final Map<String, (String, List<FormatSpan>)> _kept = {};
-  final Map<String, String> _want = {};
+  // by message and the words it was read against: two bubbles that ask with
+  // other words each keep theirs, so neither makes the other ask again
+  final Map<(FormatKey, String), List<FormatSpan>> _kept = {};
+  final Set<(FormatKey, String)> _want = {};
+  // ours as they went, by uid, for the wire
+  final Map<String, (String, List<FormatSpan>)> _sent = {};
   bool _asking = false;
   bool _watching = false;
+  // something that shows words waits on a read: it is told when it lands
+  bool _waits = false;
 
-  /// the ranges for [uid] as drawn over [text], or none. a first ask reads
-  /// them, and the cache tells its listeners when they are in
-  List<FormatSpan> of(String? uid, String text) {
-    if (uid == null || uid.isEmpty || text.isEmpty) return const [];
-    final k = _kept[uid];
-    if (k != null && k.$1 == text) return k.$2;
-    if (k == null || k.$1 != text) {
-      _want[uid] = text;
-      _ask();
-    }
+  /// the ranges for the message [k] as drawn over [text], or none. a first
+  /// ask reads them, and the cache tells its listeners when they are in
+  List<FormatSpan> of(FormatKey? k, String text) {
+    if (k == null || text.isEmpty) return const [];
+    final got = _kept[(k, text)];
+    if (got != null) return got;
+    if (_want.add((k, text))) _ask();
     return const [];
   }
 
   /// what a send of ours just kept, so the bubble draws it at once
-  void put(String uid, String text, List<FormatSpan> spans) {
+  void put(FormatKey k, String text, List<FormatSpan> spans) {
     _watch();
-    _kept[uid] = (text, spans);
+    _kept[(k, text)] = spans;
+    _sent[k.uid] = (text, spans);
     notifyListeners();
   }
 
-  /// the ranges of a message of ours, for the wire
-  List<FormatSpan>? peek(String uid) => _kept[uid]?.$2;
+  /// the ranges of a message of ours, for the wire: only while it still has
+  /// the words they were put on (an edit before it went changes them)
+  List<FormatSpan>? peek(String uid, String text) {
+    final s = _sent[uid];
+    return s != null && s.$1 == text ? s.$2 : null;
+  }
 
   void _ask() {
     if (_asking) return;
@@ -53,17 +63,19 @@ class FormatCache extends ChangeNotifier {
     scheduleMicrotask(() async {
       try {
         while (_want.isNotEmpty) {
-          final batch = Map<String, String>.of(_want);
-          _want.clear();
+          // one text per message in a batch; another waits for the next
+          final batch = <FormatKey, String>{};
+          for (final w in _want) {
+            batch.putIfAbsent(w.$1, () => w.$2);
+          }
+          _want.removeWhere((w) => batch[w.$1] == w.$2);
           final got = await read(batch);
-          var changed = false;
+          var changed = _waits;
+          _waits = false;
           for (final e in batch.entries) {
             final spans = got[e.key] ?? const <FormatSpan>[];
-            final had = _kept[e.key];
-            _kept[e.key] = (e.value, spans);
-            if (spans.isNotEmpty || (had != null && had.$2.isNotEmpty)) {
-              changed = true;
-            }
+            _kept[(e.key, e.value)] = spans;
+            if (spans.isNotEmpty) changed = true;
           }
           if (changed) notifyListeners();
         }
@@ -84,9 +96,10 @@ class FormatCache extends ChangeNotifier {
   }
 
   void clear() {
-    if (_kept.isEmpty && _want.isEmpty) return;
+    if (_kept.isEmpty && _want.isEmpty && _sent.isEmpty) return;
     _kept.clear();
     _want.clear();
+    _sent.clear();
     notifyListeners();
   }
 }
@@ -95,20 +108,24 @@ final formatCache = FormatCache();
 
 /// the wire's look-up of a message's ranges: the cache, else the row
 void hookFormatWire() {
-  formatForWire = (uid) async => formatCache.peek(uid) ?? await formatOf(uid);
+  formatForWire = (uid, text) async =>
+      formatCache.peek(uid, text) ?? await formatOf(uid, text);
 }
 
 /// keeps the formatting of a message we send, in the cache and on its row
 Future<void> keepSentFormat(
   String chatId,
+  String chat,
   String uid,
   String text,
   List<FormatSpan> spans,
 ) async {
   if (spans.isEmpty) return;
-  formatCache.put(uid, text, spans);
+  // ours: no sender, and the chat as its rows name it
+  final k = (uid: uid, chat: chat, from: '');
+  formatCache.put(k, text, spans);
   try {
-    await saveFormat(chatId, uid, spans);
+    await saveFormat(chatId, k, spans);
   } catch (_) {}
 }
 

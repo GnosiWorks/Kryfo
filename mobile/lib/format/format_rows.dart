@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// a message's formatting, kept beside its row by uid. the table is made on
-// first use and goes with its message: a delete, a burn or an unsend takes
-// it, and an edit, which only carries plain words, drops it
+// a message's formatting, kept beside its row by uid, chat and sender. the
+// table is made on first use and goes with its message: a delete, a burn or
+// an unsend takes it, and an edit, which only carries plain words, drops it
 import 'dart:convert';
 
 import 'package:sqflite_sqlcipher/sqflite.dart';
@@ -18,19 +18,53 @@ Future<Database> _open(HaloDb d) async {
   return db;
 }
 
-Future<void> _make(Database db) async {
+// the chat and sender of a messages row, in sql: what a key names
+String _chatSql(String r) =>
+    "CASE WHEN $r.group_id IS NULL THEN $r.peer_id ELSE 'group:' || $r.group_id END";
+String _fromSql(String r) =>
+    "CASE WHEN $r.direction = 'out' THEN '' ELSE $r.peer_id END";
+
+/// the table and the trigger that takes a row's ranges with it, in [schema]
+Future<void> makeFormatTable(
+  DatabaseExecutor db, {
+  String schema = 'main',
+}) async {
+  // the first shape kept ranges by uid alone (062-react before the review):
+  // its trigger goes, and so does any row a second sender's uid makes unsure
+  final cols = await db.rawQuery('PRAGMA $schema.table_info(msg_format)');
+  final old = cols.isNotEmpty && !cols.any((c) => c['name'] == 'chat');
+  await db.execute('DROP TRIGGER IF EXISTS $schema.msg_format_follow');
+  if (old) {
+    await db.execute('ALTER TABLE $schema.msg_format RENAME TO msg_format_v1');
+  }
   await db.execute('''
-    CREATE TABLE IF NOT EXISTS msg_format (
-      msg_uid TEXT PRIMARY KEY,
-      f TEXT NOT NULL
+    CREATE TABLE IF NOT EXISTS $schema.msg_format (
+      msg_uid TEXT NOT NULL,
+      chat TEXT NOT NULL,
+      sender TEXT NOT NULL,
+      f TEXT NOT NULL,
+      PRIMARY KEY (msg_uid, chat, sender)
     )
   ''');
+  if (old) {
+    await db.execute(
+      'INSERT OR IGNORE INTO $schema.msg_format (msg_uid, chat, sender, f) '
+      'SELECT o.msg_uid, ${_chatSql('m')}, ${_fromSql('m')}, o.f '
+      'FROM $schema.msg_format_v1 o JOIN $schema.messages m '
+      'ON m.msg_uid = o.msg_uid WHERE (SELECT COUNT(*) FROM '
+      '$schema.messages x WHERE x.msg_uid = o.msg_uid) = 1',
+    );
+    await db.execute('DROP TABLE $schema.msg_format_v1');
+  }
   await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS msg_format_follow AFTER DELETE ON '
+    'CREATE TRIGGER IF NOT EXISTS $schema.msg_format_gone AFTER DELETE ON '
     'messages WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM msg_format WHERE msg_uid = old.msg_uid; END',
+    'DELETE FROM msg_format WHERE msg_uid = old.msg_uid '
+    'AND chat = ${_chatSql('old')} AND sender = ${_fromSql('old')}; END',
   );
 }
+
+Future<void> _make(Database db) => db.transaction((t) => makeFormatTable(t));
 
 // the container the uid's row lives in: the vault's when it holds it
 Future<HaloDb> _ofUid(String uid) async {
@@ -41,44 +75,56 @@ Future<HaloDb> _ofUid(String uid) async {
   return all.first;
 }
 
-/// keeps [spans] for [uid] in [d], or drops what was kept when none
-Future<void> saveFormatOn(HaloDb d, String uid, List<FormatSpan> spans) async {
+/// keeps [spans] for the message [k] in [d], or drops what was kept when none
+Future<void> saveFormatOn(HaloDb d, FormatKey k, List<FormatSpan> spans) async {
   final db = await _open(d);
   if (spans.isEmpty) {
-    await db.delete('msg_format', where: 'msg_uid = ?', whereArgs: [uid]);
+    await db.delete(
+      'msg_format',
+      where: 'msg_uid = ? AND chat = ? AND sender = ?',
+      whereArgs: [k.uid, k.chat, k.from],
+    );
     return;
   }
   await db.insert('msg_format', {
-    'msg_uid': uid,
+    'msg_uid': k.uid,
+    'chat': k.chat,
+    'sender': k.from,
     'f': jsonEncode(spansToWire(spans)),
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 }
 
-Future<void> dropFormatOn(HaloDb d, String uid) =>
-    saveFormatOn(d, uid, const []);
+Future<void> dropFormatOn(HaloDb d, FormatKey k) =>
+    saveFormatOn(d, k, const []);
 
-/// what is kept for [uids], read in parts; a row whose text no longer fits
-/// its ranges is left out
-Future<Map<String, List<FormatSpan>>> formatsOn(
+/// what is kept for the messages [keys], each with its words, read in parts.
+/// a row whose words no longer fit its ranges is left out
+Future<Map<FormatKey, List<FormatSpan>>> formatsOn(
   HaloDb d,
-  Map<String, String> uids,
+  Map<FormatKey, String> keys,
 ) async {
-  final out = <String, List<FormatSpan>>{};
-  if (uids.isEmpty) return out;
+  final out = <FormatKey, List<FormatSpan>>{};
+  if (keys.isEmpty) return out;
   final db = await _open(d);
-  final all = uids.keys.toList();
-  for (var i = 0; i < all.length; i += 400) {
-    final part = all.sublist(i, i + 400 > all.length ? all.length : i + 400);
+  final uids = {for (final k in keys.keys) k.uid}.toList();
+  for (var i = 0; i < uids.length; i += 400) {
+    final part = uids.sublist(i, i + 400 > uids.length ? uids.length : i + 400);
     final rows = await db.query(
       'msg_format',
       where: 'msg_uid IN (${List.filled(part.length, '?').join(',')})',
       whereArgs: part,
     );
     for (final r in rows) {
-      final uid = r['msg_uid'] as String;
+      final k = (
+        uid: r['msg_uid'] as String,
+        chat: r['chat'] as String,
+        from: r['sender'] as String,
+      );
+      final text = keys[k];
+      if (text == null) continue;
       try {
-        final spans = spansFromWire(jsonDecode(r['f'] as String), uids[uid]!);
-        if (spans.isNotEmpty) out[uid] = spans;
+        final spans = spansFromWire(jsonDecode(r['f'] as String), text);
+        if (spans.isNotEmpty) out[k] = spans;
       } catch (e) {
         dlog('format: unreadable row (${e.runtimeType})');
       }
@@ -87,44 +133,43 @@ Future<Map<String, List<FormatSpan>>> formatsOn(
   return out;
 }
 
-/// the session's: kept for [uid] in the container that holds [chatId]
+/// the session's: kept for the message [k] in the container that holds
+/// [chatId]
 Future<void> saveFormat(
   String chatId,
-  String uid,
+  FormatKey k,
   List<FormatSpan> spans,
 ) async {
-  await saveFormatOn(sessionDbOf(chatId), uid, spans);
+  await saveFormatOn(sessionDbOf(chatId), k, spans);
 }
 
-/// what the session keeps for [uid], unchecked against any text
-Future<List<FormatSpan>?> formatOf(String uid) async {
+/// what the session keeps for a message of ours, [uid], over [text]: only
+/// our own rows, never what someone else sent under the same uid
+Future<List<FormatSpan>?> formatOf(String uid, String text) async {
   try {
     final db = await _open(await _ofUid(uid));
     final rows = await db.query(
       'msg_format',
-      where: 'msg_uid = ?',
+      where: "msg_uid = ? AND sender = ''",
       whereArgs: [uid],
       limit: 1,
     );
     if (rows.isEmpty) return null;
-    final raw = jsonDecode(rows.first['f'] as String);
-    if (raw is! List) return null;
-    // the text is ours and was checked when it was kept
-    return spansFromWireLen(raw, 1 << 30);
+    return spansFromWire(jsonDecode(rows.first['f'] as String), text);
   } catch (e) {
     dlog('format: not read (${e.runtimeType})');
     return null;
   }
 }
 
-/// the session's, for the uids of one chat with their words
-Future<Map<String, List<FormatSpan>>> formatsFor(
-  Map<String, String> uids,
+/// the session's, for messages with their words
+Future<Map<FormatKey, List<FormatSpan>>> formatsFor(
+  Map<FormatKey, String> keys,
 ) async {
-  final out = <String, List<FormatSpan>>{};
+  final out = <FormatKey, List<FormatSpan>>{};
   try {
     for (final d in sessionDbs()) {
-      out.addAll(await formatsOn(d, uids));
+      out.addAll(await formatsOn(d, keys));
     }
   } catch (e) {
     dlog('format: chat not read (${e.runtimeType})');

@@ -19,16 +19,16 @@ Future<void> oweReplay(HaloDb db, ReactionFrame r, String reactor) async {
   }
 }
 
-/// a message came in with formatting: kept beside its row
+/// a message came in with formatting: kept beside its row, under its
+/// sender's key [k] alone
 Future<void> keepArrivedFormat(
   HaloDb db,
-  String? uid,
-  String text,
+  FormatKey? k,
   List<FormatSpan> spans,
 ) async {
-  if (uid == null || uid.isEmpty || spans.isEmpty) return;
+  if (k == null || spans.isEmpty) return;
   try {
-    await saveFormatOn(db, uid, spans);
+    await saveFormatOn(db, k, spans);
   } catch (e) {
     dlog('format: not kept (${e.runtimeType})');
   }

@@ -22,13 +22,29 @@ void keepComposerFormat(
   keepFormat(chatId, uid, sent, c.forSend());
 }
 
+/// the key a bubble in [chat] reads its ranges by: [from] is the sender's
+/// id, or empty for ours. [group] names a group's chat
+FormatKey? bubbleFormatKey(
+  String? uid,
+  String chat, {
+  required bool out,
+  required String from,
+  bool group = false,
+}) => formatKey(
+  uid,
+  group ? formatChatOf('', chat) : chat,
+  from: out ? '' : from,
+);
+
 /// the same, with what the composer held taken before it was cleared
 void keepFormat(
   String chatId,
   String uid,
   String sent,
-  ({String text, List<FormatSpan> spans}) f,
-) {
+  ({String text, List<FormatSpan> spans}) f, {
+  bool group = false,
+}) {
   if (f.text != sent || f.spans.isEmpty) return;
-  unawaited(keepSentFormat(chatId, uid, f.text, f.spans));
+  final chat = group ? formatChatOf('', chatId) : chatId;
+  unawaited(keepSentFormat(chatId, chat, uid, f.text, f.spans));
 }

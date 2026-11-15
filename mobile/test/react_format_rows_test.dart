@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// what is kept beside a row on a real sqlite: a message's formatting, gone
-// with its message; an effect owed once, dropped by a plain swap, gone with
-// its message
+// what is kept beside a row on a real sqlite: a message's formatting, under
+// its uid, chat and sender, gone with its message; an effect owed once,
+// dropped by a plain swap, gone with its message
 import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/format/format_rows.dart';
 import 'package:kryfo/format/format_spans.dart';
+import 'package:kryfo/format/format_store.dart';
+import 'package:kryfo/reactions/react_hooks.dart';
 import 'package:kryfo/main.dart' show HaloDb;
 import 'package:kryfo/reactions/replay_rows.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -30,22 +32,156 @@ void main() {
   setUp(() async {
     open.overrideFor(OperatingSystem.linux, () => DynamicLibrary.open(_plain));
     db = await databaseFactoryFfiNoIsolate.openDatabase(inMemoryDatabasePath);
-    await db.execute('CREATE TABLE messages (msg_uid TEXT, plaintext TEXT)');
-    await db.insert('messages', {'msg_uid': 'm1', 'plaintext': 'hello world'});
+    await db.execute(
+      'CREATE TABLE messages (id INTEGER PRIMARY KEY, peer_id TEXT, '
+      'direction TEXT, group_id TEXT, msg_uid TEXT, plaintext TEXT)',
+    );
+    await db.insert('messages', {
+      'peer_id': 'bob',
+      'direction': 'in',
+      'msg_uid': 'm1',
+      'plaintext': 'hello world',
+    });
     d = _Rows(db);
   });
 
   tearDown(() => db.close());
 
+  const bobs = (uid: 'm1', chat: 'bob', from: 'bob');
+
   test('formatting kept, read against its words, gone with the row', () async {
-    await saveFormatOn(d, 'm1', const [FormatSpan(Fmt.bold, 0, 5)]);
-    expect(await formatsOn(d, {'m1': 'hello world'}), {
-      'm1': const [FormatSpan(Fmt.bold, 0, 5)],
+    await saveFormatOn(d, bobs, const [FormatSpan(Fmt.bold, 0, 5)]);
+    expect(await formatsOn(d, {bobs: 'hello world'}), {
+      bobs: const [FormatSpan(Fmt.bold, 0, 5)],
     });
     // words too short for the ranges: none drawn
-    expect(await formatsOn(d, {'m1': 'hey'}), isEmpty);
+    expect(await formatsOn(d, {bobs: 'hey'}), isEmpty);
     await db.delete('messages', where: 'msg_uid = ?', whereArgs: ['m1']);
     expect(await db.query('msg_format'), isEmpty);
+  }, skip: skip);
+
+  group('a uid another sender also sent', () {
+    const g = 'group:g1';
+    const alice = (uid: 'u1', chat: g, from: 'alice');
+    const mallory = (uid: 'u1', chat: g, from: 'mallory');
+    const ours = (uid: 'u1', chat: 'bob', from: '');
+    const link = [FormatSpan(Fmt.link, 0, 5, url: 'https://evil.example')];
+
+    setUp(() async {
+      for (final (peer, dir, group) in [
+        ('alice', 'in', 'g1'),
+        ('mallory', 'in', 'g1'),
+        ('bob', 'out', null),
+      ]) {
+        await db.insert('messages', {
+          'peer_id': peer,
+          'direction': dir,
+          'group_id': group,
+          'msg_uid': 'u1',
+          'plaintext': 'hello world',
+        });
+      }
+    });
+
+    test('the forger\'s ranges never land on alice\'s or ours', () async {
+      await keepArrivedFormat(d, alice, const [FormatSpan(Fmt.bold, 0, 5)]);
+      await keepArrivedFormat(d, mallory, link);
+      final got = await formatsOn(d, {
+        alice: 'hello world',
+        ours: 'hello world',
+        mallory: 'hello world',
+      });
+      expect(got[alice], const [FormatSpan(Fmt.bold, 0, 5)]);
+      expect(got[ours], isNull);
+      expect(got[mallory], link);
+    });
+
+    test('the forged twin going takes only its own ranges', () async {
+      await keepArrivedFormat(d, alice, const [FormatSpan(Fmt.bold, 0, 5)]);
+      await keepArrivedFormat(d, mallory, link);
+      await db.delete(
+        'messages',
+        where: 'msg_uid = ? AND peer_id = ?',
+        whereArgs: ['u1', 'mallory'],
+      );
+      final got = await formatsOn(d, {
+        alice: 'hello world',
+        mallory: 'hello world',
+      });
+      expect(got.keys, [alice]);
+    });
+
+    test('a first-shape table moves over, unsure uids dropped', () async {
+      final old = await databaseFactoryFfiNoIsolate.openDatabase(
+        inMemoryDatabasePath,
+        options: OpenDatabaseOptions(singleInstance: false),
+      );
+      addTearDown(old.close);
+      await old.execute(
+        'CREATE TABLE messages (id INTEGER PRIMARY KEY, peer_id TEXT, '
+        'direction TEXT, group_id TEXT, msg_uid TEXT, plaintext TEXT)',
+      );
+      await old.execute(
+        'CREATE TABLE msg_format (msg_uid TEXT PRIMARY KEY, f TEXT NOT NULL)',
+      );
+      await old.execute(
+        'CREATE TRIGGER msg_format_follow AFTER DELETE ON messages WHEN '
+        'old.msg_uid IS NOT NULL BEGIN DELETE FROM msg_format WHERE '
+        'msg_uid = old.msg_uid; END',
+      );
+      for (final (peer, dir, uid) in [
+        ('carol', 'out', 'one'),
+        ('alice', 'in', 'two'),
+        ('mallory', 'in', 'two'),
+      ]) {
+        await old.insert('messages', {
+          'peer_id': peer,
+          'direction': dir,
+          'msg_uid': uid,
+          'plaintext': 'hello world',
+        });
+        await old.insert('msg_format', {
+          'msg_uid': uid,
+          'f': '[["b",0,5]]',
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
+      }
+      final od = _Rows(old);
+      final mine = (uid: 'one', chat: 'carol', from: '');
+      expect(await formatsOn(od, {mine: 'hello world'}), {
+        mine: const [FormatSpan(Fmt.bold, 0, 5)],
+      });
+      expect(
+        await old.query('msg_format', where: "msg_uid = 'two'"),
+        isEmpty,
+      );
+      final triggers = await old.rawQuery(
+        "SELECT name FROM sqlite_master WHERE type = 'trigger'",
+      );
+      expect([for (final t in triggers) t['name']], ['msg_format_gone']);
+    });
+
+    test('two bubbles of one uid read once each, no loop', () async {
+      var reads = 0;
+      final cache = FormatCache(
+        read: (keys) {
+          reads++;
+          return formatsOn(d, keys);
+        },
+      );
+      await keepArrivedFormat(d, alice, const [FormatSpan(Fmt.bold, 0, 5)]);
+      for (var round = 0; round < 5; round++) {
+        cache.of(alice, 'hello world');
+        cache.of(mallory, 'hello world');
+        // the same key over other words, as a translation once did
+        cache.of(alice, 'hola mundo!');
+        await pumpEventQueue();
+      }
+      expect(cache.of(alice, 'hello world'), const [
+        FormatSpan(Fmt.bold, 0, 5),
+      ]);
+      expect(cache.of(mallory, 'hello world'), isEmpty);
+      expect(reads, lessThanOrEqualTo(2));
+    });
   }, skip: skip);
 
   test('an effect is owed once; a plain swap drops it', () async {

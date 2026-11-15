@@ -519,7 +519,12 @@ mixin _MessageRows {
     // an edit carries plain words: the old formatting does not fit them
     // (format_rows.dart makes the table on first use)
     try {
-      await db.delete('msg_format', where: 'msg_uid = ?', whereArgs: [msgUid]);
+      // only the edited row's: another sender's twin of the uid keeps its own
+      await db.delete(
+        'msg_format',
+        where: from == null ? 'msg_uid = ?' : 'msg_uid = ? AND sender = ?',
+        whereArgs: [msgUid, ?from],
+      );
     } catch (_) {
       // a store without the table yet has nothing to drop
     }

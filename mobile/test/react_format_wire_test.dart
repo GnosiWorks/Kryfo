@@ -80,7 +80,7 @@ void main() {
 
   group('formatting', () {
     test('the words go plain, the ranges beside them', () async {
-      formatForWire = (uid) async =>
+      formatForWire = (uid, _) async =>
           uid == 'm1' ? const [FormatSpan(Fmt.bold, 0, 5)] : null;
       final w = await wrapMessage('hello world', msgUid: 'm1');
       final b = _body(w);
@@ -94,7 +94,7 @@ void main() {
     });
 
     test('nothing rides a reaction or an edit', () async {
-      formatForWire = (_) async => const [FormatSpan(Fmt.bold, 0, 1)];
+      formatForWire = (_, _) async => const [FormatSpan(Fmt.bold, 0, 1)];
       final r = await wrapMessage(
         'x',
         msgUid: 'm1',
@@ -141,7 +141,7 @@ void main() {
     });
 
     test('an older app sees clean words: no marks in m', () async {
-      formatForWire = (_) async => const [
+      formatForWire = (_, _) async => const [
         FormatSpan(Fmt.spoiler, 0, 6),
         FormatSpan(Fmt.code, 7, 11),
       ];

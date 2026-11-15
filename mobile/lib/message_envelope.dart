@@ -339,9 +339,11 @@ String reactBody(String emoji, {bool big = false}) =>
     ? (body.substring(0, body.length - _bigMark.length), true)
     : (body, false);
 
-/// the ranges a message of ours goes with, by its uid: set by the app, so
-/// a retry from the outbox carries them too. null in tests and tools
-Future<List<FormatSpan>?> Function(String msgUid)? formatForWire;
+/// the ranges a message of ours goes with, by its uid and the words it
+/// goes with: set by the app, so a retry from the outbox carries them too.
+/// null in tests and tools
+Future<List<FormatSpan>?> Function(String msgUid, String text)?
+formatForWire;
 
 // a vote on a poll. choices are option numbers; none takes the vote back.
 // seq only goes up for one voter on one poll: the highest one held wins.
@@ -537,7 +539,7 @@ Future<String> wrapMessage(
       reaction == null &&
       edit == null &&
       unsend == null) {
-    final fm = spansToWire(await fmLook(msgUid) ?? const []);
+    final fm = spansToWire(await fmLook(msgUid, plain) ?? const []);
     if (fm != null) body[kFormatWire] = fm;
   }
   if (pin != null) {

@@ -2221,6 +2221,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       opacity: lifted ? 0.0 : 1.0,
                       child: _GroupBubble(
                         m: m,
+                        groupId: widget.groupId,
                         transcripts: _transcripts,
                         translation: _translation,
                         album: run,
@@ -2440,7 +2441,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // took the field's focus
     if (onDesktop) _composerFocus.requestFocus();
     final uid = newMsgUid();
-    keepFormat(widget.groupId, uid, text, format);
+    keepFormat(widget.groupId, uid, text, format, group: true);
     final replyToUid = _takeQuote(words: true);
     final burnSeconds = _ghost ? _burnSeconds : null;
     final url = firstUrl(text);
@@ -4020,6 +4021,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                             type: MaterialType.transparency,
                             child: _GroupBubble(
                               m: target,
+                              groupId: widget.groupId,
                               transcripts: _transcripts,
                               translation: _translation,
                               album: album,
@@ -6896,6 +6898,8 @@ class _MentionPicker extends StatelessWidget {
 
 class _GroupBubble extends StatelessWidget {
   final _GMsg m;
+  // the group's id, for the formatting's key
+  final String groupId;
   final bool showSender;
   final String? senderBadge;
   final String? quotedText;
@@ -6955,6 +6959,7 @@ class _GroupBubble extends StatelessWidget {
   final ChatTranslation? translation;
   const _GroupBubble({
     required this.m,
+    this.groupId = '',
     this.lastInRun = true,
     this.transcripts,
     this.translation,
@@ -8058,7 +8063,13 @@ class _GroupBubble extends StatelessWidget {
               textDirection: writtenDir(text),
             )
           : FormattedBody(
-              uid: m.msgUid,
+              fkey: bubbleFormatKey(
+                m.msgUid,
+                groupId,
+                out: m.direction == 'out',
+                from: m.sender,
+                group: true,
+              ),
               text: text,
               style: _bodyStyle(isOut),
               onAmber: onAmberText,
