@@ -446,6 +446,20 @@ void main() {
       await t.pumpWidget(const SizedBox());
     }
   });
+
+  testWidgets('the scanner clears the bars at every edge size', (t) async {
+    final sem = t.ensureSemantics();
+    for (final s in edgeSizesNoKeyboard) {
+      barsEdge(t, s);
+      listen(t);
+      await t.pumpWidget(framed(still: true));
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text(l10n.scanPointAtAKryfo), findsOneWidget);
+      expectClearOfBars(t, reason: s.name);
+      await t.pumpWidget(const SizedBox());
+    }
+    sem.dispose();
+  });
 }
 
 // counts each reader made, as the real one asks for the camera once per life

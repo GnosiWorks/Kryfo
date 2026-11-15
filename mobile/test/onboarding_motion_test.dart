@@ -339,6 +339,27 @@ void main() {
       await t.pump(const Duration(seconds: 1));
     }
   });
+
+  testWidgets('every step clears the bars at every edge size', (t) async {
+    quiet(t);
+    final sem = t.ensureSemantics();
+    for (final s in edgeSizes) {
+      barsEdge(t, s);
+      await t.pumpWidget(onboarding(still: true));
+      await t.pump(const Duration(seconds: 6));
+      final pos = pages(t).position;
+      final count = (pos.maxScrollExtent / pos.viewportDimension).round() + 1;
+      for (var i = 0; i < count; i++) {
+        pages(t).jumpToPage(i);
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+        expectClearOfBars(t, reason: 'step $i, ${s.name}');
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+    }
+    sem.dispose();
+  });
 }
 
 class _Db implements HaloDb {
