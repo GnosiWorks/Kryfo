@@ -32,6 +32,7 @@ import '../widgets/ease_size.dart';
 import '../widgets/motion.dart' show haloRoute, kHouseCurve, kHouseTime;
 import '../widgets/copied_mark.dart';
 import '../widgets/halo_rows.dart';
+import '../widgets/key_ring.dart' show hoverWash;
 import '../widgets/press_scale.dart';
 import '../widgets/unfold.dart';
 import '../l10n/l10n.dart';
@@ -155,10 +156,12 @@ class _ProfileScreenState extends State<ProfileScreen>
           style: HaloType.serif(size: 18, italic: true, color: HaloColors.text),
         ),
         actions: [
-          IconButton(
-            tooltip: l10n.commonSettings,
-            icon: Icon(Icons.settings_outlined, color: HaloColors.text2),
-            onPressed: () => deskPush(context, haloRoute(SettingsScreen())),
+          // 6 in from the end: the round keeps about 8 px off the edge
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: kGearInset),
+            child: _GearButton(
+              onPressed: () => deskPush(context, haloRoute(SettingsScreen())),
+            ),
           ),
         ],
       ),
@@ -716,6 +719,43 @@ class _Section extends StatelessWidget {
         label,
         style: HaloType.mono(size: 10, color: HaloColors.text),
       ),
+    );
+  }
+}
+
+/// the settings gear's round ground on a touch screen, and its glyph
+const kGearRound = 44.0;
+const kGearIcon = 28.0;
+
+/// how far the gear sits in from the bar's end
+const kGearInset = 6.0;
+
+/// the header's gear in the words' full colour on a soft round, like a
+/// header button. the box around it keeps the plain icon button's 48, so
+/// the bar keeps its height: a 44 round on a touch screen, 40 under a
+/// computer's compact density
+class _GearButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  const _GearButton({required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    final d = Theme.of(context).visualDensity.baseSizeAdjustment.dx;
+    final ink = HaloColors.text;
+    return IconButton(
+      tooltip: l10n.commonSettings,
+      iconSize: kGearIcon,
+      padding: EdgeInsets.zero,
+      style: IconButton.styleFrom(
+        fixedSize: Size.square(kGearRound + d / 2),
+        backgroundColor: HaloColors.surface3,
+        foregroundColor: ink,
+        highlightColor: ink.withValues(alpha: 0.12),
+        hoverColor: hoverWash(),
+        focusColor: ink.withValues(alpha: 0.12),
+      ),
+      icon: Icon(Icons.settings_outlined, color: ink),
+      onPressed: onPressed,
     );
   }
 }
