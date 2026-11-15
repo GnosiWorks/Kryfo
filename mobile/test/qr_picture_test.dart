@@ -2,41 +2,36 @@
 // a qr code read from a picture: found in a screenshot and in a photo that
 // is big, turned and grainy, nothing in a picture without one, nothing
 // from bytes that are no picture, and no huge picture is drawn at all.
-// the reads need zxing built for this computer (LD_LIBRARY_PATH to
-// libflutter_zxing.so); without it those cases skip.
-import 'dart:ffi';
-import 'dart:io' show Directory, File, Platform, ZLibEncoder;
+// on a computer the engine's go reader reads the grey pixels: the reads
+// need it built for this one (tool/host_engine.sh); without it they skip.
+import 'dart:io' show Directory, File, Platform, Process, ZLibEncoder;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_zxing/flutter_zxing.dart';
 import 'package:image/image.dart' as img;
 import 'package:kryfo/qr_picture.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
-bool get _reader {
-  try {
-    DynamicLibrary.open('libflutter_zxing.so');
-    return true;
-  } catch (_) {
-    return false;
-  }
-}
+import 'host_engine.dart';
 
 const _link = 'kryfo://add/k1?n=Mira&v=4&d=OBNXk2c2Fj0Lw1mZ8Vt3QpR7yHs9';
 
-// the code as zxing draws it, grey on a white margin
+// the code as the app draws it, black on a white margin
 img.Image _code(int side) {
-  final e = zx.encodeBarcode(
-    contents: _link,
-    params: EncodeParams(width: side, height: side, margin: 16),
+  final qr = QrImage(
+    QrCode.fromData(data: _link, errorCorrectLevel: QrErrorCorrectLevel.L),
   );
-  final grey = e.data!;
+  final n = qr.moduleCount;
+  final margin = side ~/ 8;
   final out = img.Image(width: side, height: side);
-  for (var y = 0; y < side; y++) {
-    for (var x = 0; x < side; x++) {
-      final v = grey[y * side + x];
-      out.setPixelRgb(x, y, v, v, v);
+  img.fill(out, color: img.ColorRgb8(255, 255, 255));
+  final cell = (side - 2 * margin) / n;
+  for (var y = 0; y < side - 2 * margin; y++) {
+    for (var x = 0; x < side - 2 * margin; x++) {
+      if (qr.isDark(y ~/ cell, x ~/ cell)) {
+        out.setPixelRgb(x + margin, y + margin, 0, 0, 0);
+      }
     }
   }
   return out;
@@ -60,7 +55,7 @@ img.Image _photo() {
 }
 
 void main() {
-  final skip = _reader ? null : 'no zxing for this computer';
+  final skip = loadHostEngine() ? null : 'no engine built for this computer';
 
   test('a screenshot of a code reads', () async {
     final shot = img.Image(width: 1080, height: 2340);
@@ -84,6 +79,27 @@ void main() {
         ..b = r.nextInt(256);
     }
     expect(await readQrPicture(img.encodePng(pic)), isNull);
+  }, skip: skip);
+
+  test('the engine is handed no pixels past its sizes', () {
+    expect(engineQrGrey(Uint8List(0), 0, 0), isNull);
+    expect(engineQrGrey(Uint8List(10), 5, 3), isNull);
+    expect(engineQrGrey(Uint8List(2401 * 2), 2401, 2), isNull);
+    expect(engineQrGrey(Uint8List(2 * 2401), 2, 2401), isNull);
+  });
+
+  test('grey pixels of a code read in the engine, nothing in blank ones', () {
+    final code = _code(400);
+    final grey = Uint8List(400 * 400);
+    var i = 0;
+    for (final p in code) {
+      grey[i++] = p.r.toInt();
+    }
+    expect(engineQrGrey(grey, 400, 400), _link);
+    expect(
+      engineQrGrey(Uint8List(400 * 400)..fillRange(0, 160000, 255), 400, 400),
+      isNull,
+    );
   }, skip: skip);
 
   test('bytes that are no picture read as none', () async {
@@ -226,6 +242,19 @@ void main() {
     if (File('/dev/zero').existsSync()) {
       expect(await readAtMost('/dev/zero', 1 << 20), isEmpty);
     }
+    // a fifo named like a picture: refused before it is opened
+    if (Platform.isLinux || Platform.isMacOS) {
+      final fifo = '${dir.path}/pipe.png';
+      final made = await Process.run('mkfifo', [fifo]);
+      expect(made.exitCode, 0);
+      expect(
+        await readAtMost(fifo, 1 << 20).timeout(const Duration(seconds: 5)),
+        isEmpty,
+      );
+    }
+    // a folder named like one too
+    final folder = Directory('${dir.path}/dir.png')..createSync();
+    expect(await readAtMost(folder.path, 1 << 20), isEmpty);
   });
 
   // real phone and camera files stay outside the repo: KRYFO_CORPUS names

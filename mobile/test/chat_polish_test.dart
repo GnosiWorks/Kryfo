@@ -831,4 +831,28 @@ void main() {
       expect(g, closeTo(gaps.first, 0.5), reason: 'gaps $gaps');
     }
   });
+
+  testWidgets('the chat clears the bars at every edge size', (t) async {
+    await world(text: geo);
+    final m = t.binding.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+    addTearDown(
+      () => m.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    setL10nLocale(const Locale('en'));
+    final sem = t.ensureSemantics();
+    for (final s in edgeSizes) {
+      barsEdge(t, s);
+      await t.pumpWidget(devApp(chat()));
+      await t.pump(const Duration(seconds: 1));
+      expect(find.byType(PlaceStub), findsOneWidget);
+      expectClearOfBars(t, reason: s.name);
+      expect(
+        gapAboveBottom(t, find.byType(TextField).last),
+        greaterThanOrEqualTo(0),
+      );
+      await devClose(t);
+    }
+    sem.dispose();
+  });
 }

@@ -114,7 +114,11 @@
   "filesTypeVideo",
   "mediaBubblesB",
   "mediaBubblesKb",
-  "mediaBubblesMb"
+  "mediaBubblesMb",
+  "fmtCode",
+  "fmtSpoiler",
+  "fmtLink",
+  "fmtCodeLabel"
  ],
  "es": [
   "a11yVideoOn",
@@ -211,7 +215,8 @@
   "videoBubbleVideo",
   "voiceSpeedLabel",
   "traySpoiler",
-  "filesTypeAudio"
+  "filesTypeAudio",
+  "fmtSpoiler"
  ],
  "fa": [
   "appTor",
@@ -313,7 +318,10 @@
   "filesTypeDocs",
   "filesTypeAudio",
   "filesTypeArchives",
-  "docTraceDates"
+  "docTraceDates",
+  "fmtCode",
+  "fmtSpoiler",
+  "fmtCodeLabel"
  ],
  "hi": [
   "appTor",
@@ -424,7 +432,8 @@
   "traySpoiler",
   "filesTypeAudio",
   "filesTypeVideo",
-  "plusFile"
+  "plusFile",
+  "fmtSpoiler"
  ],
  "it": [
   "sharedTabMedia",
@@ -522,7 +531,9 @@
   "traySpoiler",
   "filesTypeAudio",
   "filesTypeVideo",
-  "plusFile"
+  "plusFile",
+  "fmtSpoiler",
+  "fmtLink"
  ],
  "pl": [
   "albumQuoted",
@@ -545,7 +556,9 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "mediaBubblesB",
-  "mediaBubblesMb"
+  "mediaBubblesMb",
+  "fmtSpoiler",
+  "fmtLink"
  ],
  "pt": [
   "sharedTabLinks",
@@ -629,7 +642,9 @@
   "videoBubbleKb",
   "videoBubbleMb",
   "voiceSpeedLabel",
-  "traySpoiler"
+  "traySpoiler",
+  "fmtSpoiler",
+  "fmtLink"
  ],
  "ru": [
   "appTor",
@@ -698,7 +713,8 @@
   "videoBubbleMb",
   "videoBubbleVideo",
   "voiceSpeedLabel",
-  "traySpoiler"
+  "traySpoiler",
+  "fmtSpoiler"
  ],
  "uk": [
   "appTor",

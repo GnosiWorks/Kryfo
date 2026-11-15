@@ -191,6 +191,52 @@ void main() {
     expect(mem.rows('messages').single['sent'], 1);
   });
 
+  test('open anyway: the chats read only, every send still held, and a '
+      'removal read later still wipes', () async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    await queued();
+    linkCheck.value = LinkCheckStage.checking;
+    engineSendHold(true);
+    final heldBefore = engineHeld.length;
+    linkCheckOpenAnyway();
+    expect(linkCheck.value, LinkCheckStage.readOnly);
+    expect(linkSendsHeld, isTrue);
+    expect(app.everydayHeld, isTrue);
+    // the engine's hold is not let go by it
+    expect(engineHeld.skip(heldBefore), everyElement(isTrue));
+    await app.drainOutbox();
+    await app.receiptForTest(_bob, 'm1');
+    await settle();
+    expect(io.sent, isEmpty);
+    expect(await const AppIo().relaySend(0, 'x', 'c'), 'error: held');
+    // it never undoes a confirm or turns a confirmed start back
+    linkCheck.value = null;
+    linkCheckOpenAnyway();
+    expect(linkCheck.value, isNull);
+
+    // the check goes on behind it: a removal it reads wipes
+    linkCheck.value = LinkCheckStage.checking;
+    linkCheckOpenAnyway();
+    final removed = <LinkedEnd>[];
+    var turns = 0;
+    await LinkCheck(
+      stage: linkCheck,
+      standing: () async => ++turns >= 3 ? LinkedEnd.removed : null,
+      caught: () async => LinkCaught.none,
+      drained: () async => false,
+      removed: (why) async => removed.add(why),
+      confirmed: () => fail('not confirmed'),
+      over: () => false,
+      online: () => true,
+      routeUp: () => true,
+      wait: (_) async {},
+    ).run();
+    expect(removed, [LinkedEnd.removed]);
+    expect(linkCheck.value, LinkCheckStage.readOnly);
+    expect(linkSendsHeld, isTrue);
+  });
+
   test('the wire turns down every send while held, typing too', () async {
     const wire = AppIo();
     linkCheck.value = LinkCheckStage.checking;

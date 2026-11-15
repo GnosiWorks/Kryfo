@@ -10,6 +10,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devchat/dev_chat.dart' show devChatTables;
+import 'package:kryfo/format/format_spans.dart';
+import 'package:kryfo/format/format_store.dart' show formatCache;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/main.dart'
@@ -355,6 +357,60 @@ void main() {
     await t.tap(gone);
     await frames(t, 20);
     expect(find.text(l10n.chatMessageGone), findsOneWidget);
+    await frames(t, 120);
+  });
+
+  // a spoiler over a quoted message's word and a found one's: their words
+  // stay hidden in the quote and in the hit
+  void spoilers() {
+    final was = formatCache.read;
+    formatCache
+      ..clear()
+      ..read = (keys) async => {
+        for (final k in keys.keys)
+          if (k.uid == 'u5' && k.from == _peer)
+            k: const [FormatSpan(Fmt.spoiler, 8, 15)]
+          else if (k.uid == 'u$_late' && k.from == '')
+            k: const [FormatSpan(Fmt.spoiler, 0, 7)],
+      };
+    addTearDown(() {
+      formatCache
+        ..read = was
+        ..clear();
+    });
+  }
+
+  testWidgets('a quote shows no spoiler\'s words', (t) async {
+    spoilers();
+    await t.pumpWidget(devApp(chat()));
+    await frames(t);
+    expect(
+      find.textContaining('the old pelican', findRichText: true),
+      findsNothing,
+    );
+    expect(
+      find.textContaining('the old $kSpoilerMask story', findRichText: true),
+      findsOneWidget,
+    );
+    await frames(t, 120);
+  });
+
+  testWidgets('a search hit shows no spoiler\'s words', (t) async {
+    spoilers();
+    await t.pumpWidget(devApp(chat()));
+    await frames(t);
+    await t.tap(find.byTooltip(l10n.chatSearchThisChat));
+    await frames(t, 20);
+    await t.enterText(find.byType(TextField).first, 'last');
+    await frames(t);
+    expect(
+      find.textContaining('pelican, last one', findRichText: true),
+      findsNothing,
+    );
+    expect(
+      find.textContaining('$kSpoilerMask, last one', findRichText: true),
+      findsOneWidget,
+    );
     await frames(t, 120);
   });
 }

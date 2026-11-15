@@ -452,8 +452,9 @@ mixin _MessageRows {
       orderBy: _kNewestFirst,
       limit: 500,
     );
+    // the saved list shows no spoiler's words
     return [
-      for (final r in rows)
+      for (final r in await maskSpoilerRows(db, rows))
         if (!burnWaitsRow(r)) r,
     ];
   }
@@ -516,6 +517,18 @@ mixin _MessageRows {
       where: 'msg_uid = ? AND sticker IS NULL$only',
       whereArgs: args,
     );
+    // an edit carries plain words: the old formatting does not fit them
+    // (format_rows.dart makes the table on first use)
+    try {
+      // only the edited row's: another sender's twin of the uid keeps its own
+      await db.delete(
+        'msg_format',
+        where: from == null ? 'msg_uid = ?' : 'msg_uid = ? AND sender = ?',
+        whereArgs: [msgUid, ?from],
+      );
+    } catch (_) {
+      // a store without the table yet has nothing to drop
+    }
     // an opener that goes again goes as it reads now
     await db.update(
       'opener_again',
@@ -897,7 +910,7 @@ mixin _MessageRows {
     final rows = await db.rawQuery('''
       SELECT m.peer_id, m.direction, m.plaintext, m.media_path, m.file_name,
              m.sent_at, m.written_at, m.sticker, m.burn_secs, m.burn_at,
-             m.burn_unseen
+             m.burn_unseen, m.msg_uid, m.group_id
       FROM messages m
       WHERE m.id IN (
         SELECT (
@@ -908,7 +921,9 @@ mixin _MessageRows {
         FROM (SELECT DISTINCT peer_id FROM messages WHERE group_id IS NULL) p
       )
     ''');
-    return {for (final r in rows) r['peer_id'] as String: r};
+    // the line on home shows no spoiler's words
+    final shown = await maskSpoilerRows(db, rows);
+    return {for (final r in shown) r['peer_id'] as String: r};
   }
 
   // the newest row per group, for its row on home: who wrote it and what.
@@ -918,7 +933,7 @@ mixin _MessageRows {
     final rows = await db.rawQuery('''
       SELECT m.group_id, m.peer_id, m.direction, m.plaintext, m.media_path,
              m.file_name, m.sent_at, m.written_at, m.sticker, m.burn_secs,
-             m.burn_at, m.burn_unseen, m.poll
+             m.burn_at, m.burn_unseen, m.poll, m.msg_uid
       FROM messages m
       WHERE m.id IN (
         SELECT (
@@ -930,7 +945,8 @@ mixin _MessageRows {
               WHERE group_id IS NOT NULL) g
       )
     ''');
-    return {for (final r in rows) r['group_id'] as String: r};
+    final shown = await maskSpoilerRows(db, rows);
+    return {for (final r in shown) r['group_id'] as String: r};
   }
 
   /// the files that came or went lately, any chat in this container, the

@@ -9,8 +9,10 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
+import '../reactions/reaction_fx.dart' show reactionPulse;
 import 'chat_parts.dart' show kQuickReactions;
 import 'motion.dart';
+import '../desktop/title_bar.dart' show deskToApp;
 
 /// the reaction a double tap puts on
 String get kDoubleTapReaction => kQuickReactions.first;
@@ -68,11 +70,25 @@ class _ReactTapsState extends State<ReactTaps> {
       _wait!.cancel();
       _wait = null;
       _first = null;
+      // the heart pops at the finger, then flies into its chip
+      final still = !mounted || motionStill(context);
+      if (!still) {
+        reactionPulse.send(
+          kDoubleTapReaction,
+          from: Rect.fromCenter(
+            center: d.globalPosition,
+            width: 44,
+            height: 44,
+          ),
+          after: _heartPop,
+        );
+      }
       // one going on rings with the bubble's flash; one coming off here
       if (!react()) {
+        reactionPulse.drop(kDoubleTapReaction);
         HapticFeedback.lightImpact();
-      } else if (mounted && !motionStill(context)) {
-        _popHeart(context, d.globalPosition);
+      } else if (!still && mounted) {
+        _popHeart(context, deskToApp(d.globalPosition));
       }
       return;
     }
@@ -110,7 +126,11 @@ class _ReactTapsState extends State<ReactTaps> {
   }
 }
 
-/// the reaction pops at [at], rises and fades: gone in 400 ms
+// the heart's pop at the finger, before it flies
+const _heartPop = Duration(milliseconds: 200);
+
+/// the reaction pops at [at], 0 to 1.2 to 1 in 200 ms: then its chip flies
+/// it in from there
 void _popHeart(BuildContext context, Offset at) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
@@ -137,18 +157,14 @@ class _HeartPopState extends State<_HeartPop>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 400),
+    duration: _heartPop,
   )..forward().whenComplete(widget.done);
 
-  // 0 to 1.2 and back to 1 on the house spring, then it rises and goes
+  // 0 to 1.2 and back to 1, ease-out
   late final Animation<double> _scale = TweenSequence([
-    TweenSequenceItem(
-      tween: Tween(begin: 0.0, end: 1.2).chain(CurveTween(curve: kHouseCurve)),
-      weight: 45,
-    ),
-    TweenSequenceItem(tween: Tween(begin: 1.2, end: 1.0), weight: 20),
-    TweenSequenceItem(tween: ConstantTween(1.0), weight: 35),
-  ]).animate(_c);
+    TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.2), weight: 60),
+    TweenSequenceItem(tween: Tween(begin: 1.2, end: 1.0), weight: 40),
+  ]).animate(CurvedAnimation(parent: _c, curve: Curves.easeOut));
 
   @override
   void dispose() {
@@ -162,25 +178,17 @@ class _HeartPopState extends State<_HeartPop>
     return IgnorePointer(
       child: AnimatedBuilder(
         animation: _c,
-        builder: (_, child) {
-          final t = _c.value;
-          final rise = Curves.easeOutCubic.transform(t) * 24;
-          final fade = t < 0.55 ? 1.0 : 1 - (t - 0.55) / 0.45;
-          return Stack(
-            children: [
-              Positioned(
-                left: widget.at.dx - size / 2,
-                top: widget.at.dy - size / 2 - rise,
-                width: size,
-                height: size,
-                child: Opacity(
-                  opacity: fade.clamp(0.0, 1.0),
-                  child: Transform.scale(scale: _scale.value, child: child),
-                ),
-              ),
-            ],
-          );
-        },
+        builder: (_, child) => Stack(
+          children: [
+            Positioned(
+              left: widget.at.dx - size / 2,
+              top: widget.at.dy - size / 2,
+              width: size,
+              height: size,
+              child: Transform.scale(scale: _scale.value, child: child),
+            ),
+          ],
+        ),
         child: Center(
           child: Text(
             kDoubleTapReaction,

@@ -849,6 +849,8 @@ void main() {
       expect(find.textContaining(_dev), findsNothing);
       // typed, chosen twice, typed again
       await _type(t, 'hello, a bug report');
+      // the note sits over the composer: no formatting tip on top of it
+      expect(find.textContaining(l10n.fmtTipLead), findsNothing);
       await _chooseAnon(t);
       await t.tap(find.text(l10n.devUseMyWords));
       await _beat(t);

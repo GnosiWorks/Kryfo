@@ -10588,6 +10588,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get linkCheckWaitLine => 'Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.';
 
   @override
+  String get linkCheckOpenAnyway => 'Vẫn mở';
+
+  @override
   String get unlinkedTitle => 'Thiết bị này đã hủy liên kết';
 
   @override
@@ -11711,4 +11714,138 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Gửi nguyên trạng';
+
+  @override
+  String get deskBarMinimize => 'Thu nhỏ';
+
+  @override
+  String get deskBarMaximize => 'Phóng to';
+
+  @override
+  String get deskBarRestore => 'Khôi phục kích thước';
+
+  @override
+  String get appearanceSystemBar => 'Dùng thanh tiêu đề của hệ thống';
+
+  @override
+  String get appearanceSystemBarHint => 'Có hiệu lực từ lần mở Kryfo tiếp theo';
+
+  @override
+  String get reactHeart => 'Trái tim';
+
+  @override
+  String get reactThumbsUp => 'Thích';
+
+  @override
+  String get reactLaughing => 'Cười';
+
+  @override
+  String get reactSurprised => 'Ngạc nhiên';
+
+  @override
+  String get reactSad => 'Buồn';
+
+  @override
+  String get reactFire => 'Lửa';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, của bạn';
+  }
+
+  @override
+  String get reactHoldHint => 'Phát hiệu ứng lớn';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, có của bạn. Chạm để gỡ';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. Chạm để thêm của bạn';
+  }
+
+  @override
+  String get fmtBarLabel => 'Định dạng';
+
+  @override
+  String get fmtBold => 'Đậm';
+
+  @override
+  String get fmtItalic => 'Nghiêng';
+
+  @override
+  String get fmtUnderline => 'Gạch chân';
+
+  @override
+  String get fmtStrike => 'Gạch ngang';
+
+  @override
+  String get fmtCode => 'Mã';
+
+  @override
+  String get fmtSpoiler => 'Ẩn nội dung';
+
+  @override
+  String get fmtLink => 'Liên kết';
+
+  @override
+  String get fmtQuote => 'Trích dẫn';
+
+  @override
+  String get fmtList => 'Danh sách';
+
+  @override
+  String get fmtLinkHint => 'Dán hoặc nhập liên kết';
+
+  @override
+  String get fmtLinkAdd => 'Thêm liên kết';
+
+  @override
+  String get fmtLinkCancel => 'Giữ nguyên chữ';
+
+  @override
+  String get fmtLinkSheetTitle => 'Mở liên kết này?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'Chữ hiển thị là “$words”. Liên kết thật sự dẫn tới:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'Mở';
+
+  @override
+  String get fmtLinkCopy => 'Sao chép địa chỉ';
+
+  @override
+  String get fmtLinkCopied => 'Đã sao chép địa chỉ';
+
+  @override
+  String get fmtSpoilerHidden => 'Chữ bị ẩn, chạm để xem';
+
+  @override
+  String get fmtCodeLabel => 'Mã';
+
+  @override
+  String get fmtCopy => 'Sao chép';
+
+  @override
+  String get fmtCopied => 'Đã sao chép';
+
+  @override
+  String get fmtCopyCode => 'Sao chép mã';
+
+  @override
+  String get reactHoldPill => 'Giữ ❤️ 🔥 😂 hoặc Fokia để có hiệu ứng lớn';
+
+  @override
+  String get fmtTipLead => 'Chọn chữ để định dạng, hoặc gõ';
+
+  @override
+  String get fmtTipSamples => '**đậm** _nghiêng_ ||tiết lộ||';
 }

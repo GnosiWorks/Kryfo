@@ -243,6 +243,10 @@ import 'widgets/shift_tap_guard.dart';
 import 'wire_pad.dart';
 import 'typing.dart';
 import 'profile_photo.dart';
+import 'reactions/react_hooks.dart';
+import 'format/format_store.dart' show hookFormatWire;
+import 'format/format_rows.dart' show maskSpoilerRows;
+import 'format/format_spans.dart' show formatKey, formatChatOf, maskSpoilers;
 
 part 'app/arrivals.dart';
 part 'app/boot.dart';
@@ -359,6 +363,8 @@ void main() async {
   bannerOpens = (chat) =>
       lockGuard.afterUnlock(() => openNotifChat(chat, null), key: 'chat:$chat');
   haloClearBanner = clearInAppBanner;
+  // a message's formatting rides its retries too
+  hookFormatWire();
   // an unlock opens its session under the lock screen, before it lifts
   lockState.onOutcome = appState.sessionFor;
   lockState.sessionsReady = appState.containersReady;

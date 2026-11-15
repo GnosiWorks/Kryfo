@@ -9,6 +9,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/format/format_rows.dart' show makeFormatTable;
+import 'package:kryfo/reactions/replay_rows.dart' show makeReplayTable;
 import 'package:kryfo/devices/device_state.dart'
     show DeviceEngine, DeviceState, linkedDevicesForTest;
 import 'package:kryfo/main.dart'
@@ -59,7 +61,8 @@ Future<void> _tables(SqliteMem db, String s) async {
     'CREATE TABLE $s.group_members (group_id TEXT, halo_id TEXT, '
         'PRIMARY KEY (group_id, halo_id))',
     'CREATE TABLE $s.messages (id INTEGER PRIMARY KEY, msg_uid TEXT, '
-        'peer_id TEXT, group_id TEXT, plaintext TEXT, poll TEXT, '
+        'peer_id TEXT, group_id TEXT, direction TEXT, plaintext TEXT, '
+        'poll TEXT, '
         'file_name TEXT, preview TEXT, sticker TEXT, media_path TEXT, '
         'file_path TEXT)',
     'CREATE TABLE $s.msg_fts (body TEXT)',
@@ -157,6 +160,46 @@ Future<List<String>> _rows(SqliteMem db, String s, String who) async => [
 void main() {
   final skip = SqliteMem.open() == null ? 'no sqlite on this host' : null;
   const group = ChatRef(_g, group: true);
+
+  test(
+    'a hidden chat\'s formatting and owed effects go with it and back',
+    () async {
+      final db = await _world();
+      await makeFormatTable(db);
+      await makeReplayTable(db);
+      await db.execute(
+        'INSERT INTO main.messages (msg_uid, peer_id, group_id, direction) '
+        "VALUES ('gm', '$_f', '$_g', 'in'), ('f2', '$_f', NULL, 'in')",
+      );
+      await db.execute(
+        'INSERT INTO main.msg_format (msg_uid, chat, sender, f) VALUES '
+        "('gm', 'group:$_g', '$_f', '[[\"sp\",0,1]]'), "
+        "('f2', '$_f', '$_f', '[[\"b\",0,1]]')",
+      );
+      await db.execute(
+        'INSERT INTO main.fx_owed (msg_uid, reactor, emoji, at) VALUES '
+        "('gm', '$_f', 'x', 1), ('f2', '$_f', 'x', 1)",
+      );
+      Future<List<Object?>> kept(String s, String table) async => [
+        for (final r in await db.rawQuery(
+          'SELECT msg_uid FROM $s.$table ORDER BY msg_uid',
+        ))
+          r['msg_uid'],
+      ];
+      final mover = SqlChatMover(_NoDb(), _NoDb());
+      await mover.moveRowsOn(db, group, intoVault: true);
+      expect(await kept('v', 'msg_format'), ['gm']);
+      expect(await kept('v', 'fx_owed'), ['gm']);
+      // her own chat's stay where it is
+      expect(await kept('main', 'msg_format'), ['f2']);
+      expect(await kept('main', 'fx_owed'), ['f2']);
+      await mover.moveRowsOn(db, group, intoVault: false);
+      expect(await kept('v', 'msg_format'), isEmpty);
+      expect(await kept('main', 'msg_format'), ['f2', 'gm']);
+      expect(await kept('main', 'fx_owed'), ['f2', 'gm']);
+    },
+    skip: skip,
+  );
 
   test('a group into the vault takes its blocked member\'s spans and drops, '
       'and leaves none of them behind', () async {

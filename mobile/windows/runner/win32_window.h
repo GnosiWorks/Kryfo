@@ -59,7 +59,29 @@ class Win32Window {
   // has said which it is
   void SetDarkTitle(bool dark);
 
+  // the app draws the title bar and the window keeps no caption. false
+  // with a contrast theme on: the system draws its own bar then
+  bool custom_frame() const { return custom_frame_; }
+  bool active() const { return active_; }
+
+  // what dart's bar laid out, in client pixels: its height, the maximize
+  // button, and where the run of the three buttons starts and ends. a
+  // height of 0: no bar drawn, the top strip still drags the window
+  void SetBar(int height, const RECT& max_button, int buttons_left,
+              int buttons_right);
+
+  // the bar's own buttons
+  void Minimize();
+  void ToggleMaximize();
+
  protected:
+  // maximized, restored, active or not, or the caption handed back
+  virtual void OnFrameChanged() {}
+
+  // the pointer on the maximize button, which the view never sees:
+  // 0 away, 1 over it, 2 held down
+  virtual void OnMaxButton(int state) {}
+
   // Processes and route salient window messages for mouse handling,
   // size change and DPI. Delegates handling of these to member overloads that
   // inheriting classes can handle.
@@ -93,6 +115,29 @@ class Win32Window {
 
   // Update the window frame's theme to match the app's, else the system's.
   void UpdateTheme(HWND const window);
+
+  // the bar's part under a point of the client area, as a hit test code.
+  // HTNOWHERE below the bar
+  int BarHit(POINT client);
+
+  // the view's own window lets the bar's drag area, its top edge and the
+  // maximize button through to this one
+  static LRESULT CALLBACK ChildProc(HWND window, UINT message, WPARAM wparam,
+                                    LPARAM lparam) noexcept;
+  WNDPROC child_proc_ = nullptr;
+
+  // the caption given up or taken back as the contrast theme says
+  void CheckContrast();
+  void SetMaxState(int state);
+
+  bool custom_frame_ = true;
+  bool active_ = true;
+  int bar_height_ = 0;
+  RECT max_rect_ = {0, 0, 0, 0};
+  int buttons_left_ = 0;
+  int buttons_right_ = 0;
+  int max_state_ = 0;
+  bool max_tracked_ = false;
 
   // -1 until the app says, then 0 light or 1 dark
   int app_dark_ = -1;

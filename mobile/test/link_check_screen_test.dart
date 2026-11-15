@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devices/link_check.dart';
 import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/screens/link_check_screen.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/link_wait_strip.dart';
@@ -28,8 +29,10 @@ Widget _app(Widget home, {Locale locale = const Locale('en')}) => MaterialApp(
 );
 
 void main() {
+  setUp(() => lockState.openForTest());
   tearDown(() {
     linkCheck.value = null;
+    lockState.openForTest();
     setL10nLocale(const Locale('en'));
   });
 
@@ -62,6 +65,112 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('after 10 s it says it is slow and offers the chats read only '
+      'or the unlink, in every language', (t) async {
+    final en = <String>{};
+    for (final loc in AppLocalizations.supportedLocales) {
+      setL10nLocale(loc);
+      linkCheck.value = LinkCheckStage.checking;
+      await t.pumpWidget(
+        _app(LinkCheckScreen(key: ValueKey('slow $loc')), locale: loc),
+      );
+      await t.pump(const Duration(seconds: 9));
+      expect(find.text(l10n.linkCheckOpenAnyway), findsNothing);
+      await t.pump(const Duration(seconds: 1, milliseconds: 600));
+      expect(find.text(l10n.torBootSplashTakingLonger), findsOneWidget);
+      expect(find.text(l10n.linkCheckWaitLine), findsOneWidget);
+      expect(find.text(l10n.linkCheckOpenAnyway), findsOneWidget);
+      expect(find.text(l10n.settingsUnlinkComputer), findsOneWidget);
+      expect(t.takeException(), isNull, reason: '$loc');
+      final w = l10n.linkCheckOpenAnyway;
+      if (loc.languageCode == 'en') {
+        en.add(w);
+        expect(w, 'Open anyway');
+      } else {
+        expect(en.contains(w), isFalse, reason: '$loc $w');
+      }
+      // open anyway: the chats read only, the check goes on
+      await t.tap(find.text(l10n.linkCheckOpenAnyway));
+      expect(linkCheck.value, LinkCheckStage.readOnly);
+    }
+  });
+
+  testWidgets('unlink asks first, cancel goes back, yes is the local unlink', (
+    t,
+  ) async {
+    linkCheck.value = LinkCheckStage.checking;
+    var unlinked = 0;
+    await t.pumpWidget(
+      _app(
+        LinkCheckScreen(
+          slowAfter: Duration.zero,
+          unlink: () async => unlinked++,
+        ),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(find.text(l10n.settingsUnlinkComputer));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.settingsUnlinkComputerTitle), findsOneWidget);
+    expect(find.text(l10n.settingsUnlinkComputerLine), findsOneWidget);
+    expect(unlinked, 0);
+    await t.tap(find.text(l10n.commonCancel));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.linkCheckOpenAnyway), findsOneWidget);
+    await t.tap(find.text(l10n.settingsUnlinkComputer));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(find.text(l10n.devicesLeaveYes));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(unlinked, 1);
+    // nothing was opened on the way
+    expect(linkCheck.value, LinkCheckStage.checking);
+  });
+
+  testWidgets('with an app pin it offers only open anyway: the unlink sits '
+      'behind the lock, as in settings', (t) async {
+    linkCheck.value = LinkCheckStage.checking;
+    lockState.openForTest(enabled: true);
+    await t.pumpWidget(_app(const LinkCheckScreen(slowAfter: Duration.zero)));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.linkCheckOpenAnyway), findsOneWidget);
+    expect(find.text(l10n.settingsUnlinkComputer), findsNothing);
+    // a lock not read yet counts as one set
+    lockState.unloadForTest();
+    await t.pumpWidget(_app(const LinkCheckScreen(slowAfter: Duration.zero)));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.settingsUnlinkComputer), findsNothing);
+    // read, no pin: the unlink comes
+    lockState.openForTest();
+    await t.pumpWidget(
+      _app(const LinkCheckScreen(key: ValueKey(2), slowAfter: Duration.zero)),
+    );
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text(l10n.settingsUnlinkComputer), findsOneWidget);
+    // and open anyway with a pin leads to the lock, not past it
+    await t.tap(find.text(l10n.linkCheckOpenAnyway));
+    expect(linkCheck.value, LinkCheckStage.readOnly);
+  });
+
+  testWidgets('an unlink that fails goes back to the two ways out', (t) async {
+    linkCheck.value = LinkCheckStage.checking;
+    await t.pumpWidget(
+      _app(
+        LinkCheckScreen(
+          slowAfter: Duration.zero,
+          unlink: () async => throw StateError('wipe failed'),
+        ),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(find.text(l10n.settingsUnlinkComputer));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(find.text(l10n.devicesLeaveYes));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(t.takeException(), isNull);
+    expect(find.text(l10n.linkCheckOpenAnyway), findsOneWidget);
+    expect(find.text(l10n.settingsUnlinkComputerTitle), findsNothing);
   });
 
   testWidgets('big text in a small window does not clip, and reduced motion '

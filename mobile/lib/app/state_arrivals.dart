@@ -729,6 +729,7 @@ extension AppStateArrivals on AppState {
       } else {
         await db.addReaction(r.targetUid, senderHaloId, r.emoji, at: arrivedAt);
       }
+      await oweReplay(db, r, senderHaloId);
       changed();
       return to;
     }
@@ -1432,6 +1433,19 @@ extension AppStateArrivals on AppState {
             accepted: senderAccepted,
           ),
     );
+    // its formatting, when it came with some and its words are as sent
+    if (sticker == null && text == env.message) {
+      await keepArrivedFormat(
+        db,
+        formatKey(
+          env.msgUid,
+          formatChatOf(senderHaloId, env.groupId),
+          from: senderHaloId,
+        ),
+        text,
+        env.format,
+      );
+    }
     changed();
     if (sliced != null) await db.dropMediaChunks(sliced);
     // an end filed while this one was: it goes with the rest
@@ -1506,7 +1520,8 @@ extension AppStateArrivals on AppState {
     // the face a banner in the app may show: none for a line naming no one
     String? face;
     var request = false;
-    final shownText = edited ?? env.message;
+    // a spoiler's words never reach the shade, a banner or a toast
+    final shownText = edited ?? maskSpoilers(env.message, env.format);
     // the name given to them here. android keeps titles in its history, so
     // with none given it says someone, never their id
     final them = await db.getContact(senderHaloId);

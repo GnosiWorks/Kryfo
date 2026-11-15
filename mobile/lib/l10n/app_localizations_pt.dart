@@ -10652,6 +10652,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get linkCheckWaitLine => 'O envio espera até confirmar que este computador está conectado.';
 
   @override
+  String get linkCheckOpenAnyway => 'Abrir mesmo assim';
+
+  @override
   String get unlinkedTitle => 'Este aparelho foi desconectado';
 
   @override
@@ -11781,4 +11784,138 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get docSendAsItIs => 'Enviar como está';
+
+  @override
+  String get deskBarMinimize => 'Minimizar';
+
+  @override
+  String get deskBarMaximize => 'Maximizar';
+
+  @override
+  String get deskBarRestore => 'Restaurar';
+
+  @override
+  String get appearanceSystemBar => 'Usar a barra de título do sistema';
+
+  @override
+  String get appearanceSystemBarHint => 'Vale a partir do próximo início do Kryfo';
+
+  @override
+  String get reactHeart => 'Coração';
+
+  @override
+  String get reactThumbsUp => 'Joinha';
+
+  @override
+  String get reactLaughing => 'Risada';
+
+  @override
+  String get reactSurprised => 'Surpresa';
+
+  @override
+  String get reactSad => 'Tristeza';
+
+  @override
+  String get reactFire => 'Fogo';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, a sua';
+  }
+
+  @override
+  String get reactHoldHint => 'Reproduzir o efeito grande';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, incluindo a sua. Toque para retirar';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. Toque para adicionar a sua';
+  }
+
+  @override
+  String get fmtBarLabel => 'Formatação';
+
+  @override
+  String get fmtBold => 'Negrito';
+
+  @override
+  String get fmtItalic => 'Itálico';
+
+  @override
+  String get fmtUnderline => 'Sublinhado';
+
+  @override
+  String get fmtStrike => 'Tachado';
+
+  @override
+  String get fmtCode => 'Código';
+
+  @override
+  String get fmtSpoiler => 'Spoiler';
+
+  @override
+  String get fmtLink => 'Link';
+
+  @override
+  String get fmtQuote => 'Citação';
+
+  @override
+  String get fmtList => 'Lista';
+
+  @override
+  String get fmtLinkHint => 'Cole ou digite um link';
+
+  @override
+  String get fmtLinkAdd => 'Adicionar link';
+
+  @override
+  String get fmtLinkCancel => 'Manter as palavras como estão';
+
+  @override
+  String get fmtLinkSheetTitle => 'Abrir este link?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'O texto diz “$words”. É para cá que ele leva de verdade:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'Abrir';
+
+  @override
+  String get fmtLinkCopy => 'Copiar o endereço';
+
+  @override
+  String get fmtLinkCopied => 'Endereço copiado';
+
+  @override
+  String get fmtSpoilerHidden => 'Palavras ocultas, toque para ver';
+
+  @override
+  String get fmtCodeLabel => 'Código';
+
+  @override
+  String get fmtCopy => 'Copiar';
+
+  @override
+  String get fmtCopied => 'Copiado';
+
+  @override
+  String get fmtCopyCode => 'Copiar código';
+
+  @override
+  String get reactHoldPill => 'Segure ❤️ 🔥 😂 ou Fokia para o efeito grande';
+
+  @override
+  String get fmtTipLead => 'Selecione o texto para formatá-lo, ou digite';
+
+  @override
+  String get fmtTipSamples => '**negrito** _itálico_ ||spoiler||';
 }

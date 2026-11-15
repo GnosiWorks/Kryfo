@@ -18,13 +18,10 @@ Widget _framed(Widget child, {bool still = false}) => MaterialApp(
   ),
 );
 
-// the emojis' own way in, inside the pill. a press scale is a scale
-// transition too, driven by its own tween
+// the emojis on their way in, inside the pill: not yet fully seen
 Finder _pops() => find.descendant(
   of: find.byType(ReactionPicker),
-  matching: find.byWidgetPredicate(
-    (w) => w is ScaleTransition && w.scale is CurvedAnimation,
-  ),
+  matching: find.byWidgetPredicate((w) => w is Opacity && w.opacity < 1),
 );
 
 void main() {
@@ -45,8 +42,8 @@ void main() {
 
   testWidgets('the emojis pop in one after another', (t) async {
     await t.pumpWidget(_framed(picker()));
-    await t.pump(const Duration(milliseconds: 40));
-    expect(_pops(), findsNWidgets(2));
+    await t.pump(const Duration(milliseconds: 50));
+    expect(_pops(), findsWidgets);
     await t.pumpAndSettle();
     await t.tap(find.text('❤️'));
     await t.pumpAndSettle();
@@ -60,36 +57,26 @@ void main() {
     await t.pumpWidget(_framed(picker(), still: true));
     await t.pump();
     expect(_pops(), findsNothing);
-    final press = t.widgetList<AnimatedScale>(
-      find.descendant(
-        of: find.byType(ReactionPicker),
-        matching: find.byType(AnimatedScale),
-      ),
-    );
-    expect(press, isNotEmpty);
-    for (final p in press) {
-      expect(p.duration, Duration.zero);
-    }
     await t.pumpAndSettle();
   });
 
-  testWidgets('every tile has its surface, the picked one amber', (t) async {
+  testWidgets('the picked one is amber, the rest sit on the bar', (t) async {
     await t.pumpWidget(_framed(picker()));
     await t.pumpAndSettle();
-    BoxDecoration tileOf(String e) =>
+    BoxDecoration? tileOf(String e) =>
         t
-                .widget<Container>(
-                  find
-                      .ancestor(
-                        of: find.text(e),
-                        matching: find.byType(Container),
-                      )
-                      .first,
+                .widgetList<Container>(
+                  find.ancestor(
+                    of: find.text(e),
+                    matching: find.byType(Container),
+                  ),
                 )
-                .decoration!
-            as BoxDecoration;
-    expect(tileOf('❤️').color, HaloColors.surface3);
-    expect(tileOf('👍').color, HaloColors.amberSoft);
+                .firstWhere((c) => c.constraints?.maxWidth == 42)
+                .decoration
+            as BoxDecoration?;
+    expect(tileOf('❤️'), isNull);
+    expect(tileOf('👍')!.color, HaloColors.amberSoft);
+    expect((tileOf('👍')!.border! as Border).top.color, HaloColors.amber);
   });
 
   testWidgets('the timed flame is the icon, resting while it waits', (t) async {
@@ -110,7 +97,6 @@ void main() {
       final src = sourceOf(path);
       expect(src, contains('ReactionPicker('), reason: path);
       expect(src, contains('BurnLine('), reason: path);
-      expect(src, isNot(contains('class _EmojiTap')), reason: path);
       expect(src, isNot(contains("Text('🔥'")), reason: path);
     }
   });

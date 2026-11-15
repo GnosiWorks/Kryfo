@@ -27,6 +27,19 @@ const kLinkGateFetch = Duration(seconds: 20);
 /// the longest the gate shows: tor's start and the fetch together
 const kLinkGateMost = Duration(seconds: 45);
 
+/// past this the gate says it is slow and offers its two ways out
+const kLinkGateSlow = Duration(seconds: 10);
+
+/// the person opens the chats before the check is done: read only, as the
+/// gate gives way by itself later. sending stays held and the check goes
+/// on, so a removal still wipes the moment it is read. never past a
+/// removal or a confirm
+void linkCheckOpenAnyway() {
+  if (linkCheck.value == LinkCheckStage.checking) {
+    linkCheck.value = LinkCheckStage.readOnly;
+  }
+}
+
 /// how far my phone's pair was walked: by none of our stores, by some, or
 /// by all of them with every line it brought opened
 enum LinkCaught { none, some, all }

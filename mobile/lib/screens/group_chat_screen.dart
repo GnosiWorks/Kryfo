@@ -223,6 +223,9 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../format/format_lane.dart';
+import '../reactions/react_hint.dart';
+import '../widgets/once_told.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../desktop/desktop_mode.dart' show canShareOut, onDesktop;
@@ -230,6 +233,7 @@ import '../desktop/attach_tray.dart';
 import '../desktop/drag_in.dart' show DragInZone;
 import '../wide/read_width.dart';
 import '../wide/wide_pane.dart' show PaneBack, PaneFind;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 // our nickname for a member, or nothing so the id shows. a room member is a
 // key, not a person we know, so it gets the short tag instead.
@@ -480,7 +484,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         WidgetsBindingObserver,
         BackOnTop<GroupChatScreen>,
         HeldMenu<GroupChatScreen> {
-  final _msgCtrl = TextEditingController();
+  final _msgCtrl = FormatController();
   // the people @ can offer, refreshed with the roster
   List<MentionCandidate> _mentionable = const [];
   final _scrollCtrl = HoldScrollController();
@@ -819,10 +823,38 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     showHaloToast(context, captureLine(what));
   }
 
+  // a quote's words wait for its spoilers to be read: shown once they are
+  bool _formatsWait = false;
+  void _formatsIn() {
+    if (!_formatsWait || !mounted) return;
+    _formatsWait = false;
+    setState(() {});
+  }
+
+  // the lock let go of every range: read the chat's again at once, so its
+  // bubbles do not wait one by one
+  void _formatsAgain() {
+    if (!lockState.locked && mounted) {
+      unawaited(formatCache.loadChat(formatChatOf('', widget.groupId)));
+    }
+  }
+
+  // [text] of [m] with its spoilers hidden, or a wait until they are read
+  String _spoilerSafe(FormatKey? k, String text) {
+    final shown = formatCache.masked(k, text);
+    if (shown != null) return shown;
+    _formatsWait = true;
+    return '\u2026';
+  }
+
   @override
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
+    // the hold menu's first-time pill asks without waiting
+    OnceTold.warm(kReactHoldTold);
+    formatCache.addListener(_formatsIn);
+    lockState.addListener(_formatsAgain);
     _memo = session.chatKey(widget.groupId);
     _tray.addListener(_trayMoved);
     chatShown(widget.groupId);
@@ -1293,6 +1325,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     try {
       _dayKeys.clear();
       _dayMsOf.clear();
+      // its formatted messages with its first page: no other bubble waits
+      await formatCache.loadChat(formatChatOf('', widget.groupId));
       final g = await session.getGroup(widget.groupId);
       // a room that ended, or a group this phone was taken out of, is gone,
       // so is the screen
@@ -2148,7 +2182,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       } else if (orig.poll != null) {
         quoted = l10n.pollPreview(orig.text);
       } else if (orig.text.isNotEmpty) {
-        quoted = orig.text;
+        quoted = _spoilerSafe(
+          bubbleFormatKey(
+            orig.msgUid,
+            widget.groupId,
+            out: orig.direction == 'out',
+            from: orig.sender,
+            group: true,
+          ),
+          orig.text,
+        );
       } else if (_albums.runOf(orig) != null) {
         quoted = l10n.albumQuoted;
       } else if (orig.mediaPath != null) {
@@ -2235,6 +2278,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       opacity: lifted ? 0.0 : 1.0,
                       child: _GroupBubble(
                         m: m,
+                        groupId: widget.groupId,
                         transcripts: _transcripts,
                         translation: _translation,
                         album: run,
@@ -2447,11 +2491,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // the words stay in the field until someone is here
     if (_nobodyToRead()) return;
     setState(() => _sending = true);
+    // its formatting, before the composer is cleared
+    final format = _msgCtrl.forSend();
     _msgCtrl.clear();
     // a computer: the next words go straight on, the send button's click
     // took the field's focus
     if (onDesktop) _composerFocus.requestFocus();
     final uid = newMsgUid();
+    keepFormat(widget.groupId, uid, text, format, group: true);
     final replyToUid = _takeQuote(words: true);
     final burnSeconds = _ghost ? _burnSeconds : null;
     final url = firstUrl(text);
@@ -2754,7 +2801,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   Rect? _landingGuess(bool rtl) {
     final box = _listKey.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
-    final r = box.localToGlobal(Offset.zero) & box.size;
+    final r = deskBoxRect(box);
     const side = kStickerBubble, pad = 14.0;
     return Rect.fromLTWH(
       rtl ? r.left + pad : r.right - pad - side,
@@ -3804,10 +3851,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
   }
 
-  Future<void> _toggleReaction(_GMsg target, String emoji) async {
+  // [big]: held for its effect, which the others play once. it puts the
+  // reaction on, never takes it off
+  Future<void> _toggleReaction(
+    _GMsg target,
+    String emoji, {
+    bool big = false,
+  }) async {
     if (target.msgUid == null) return;
     final current = target.reactions[''];
-    final isUnreact = current == emoji;
+    final isUnreact = current == emoji && !big;
     final newEmoji = isUnreact ? '' : emoji;
     // land the chip now, not after the db write and the send come back
     // through a full reload. '' is our own reaction slot.
@@ -3818,7 +3871,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         target.reactions[''] = newEmoji;
       }
     });
-    await appState.reactInGroup(widget.groupId, target.msgUid!, newEmoji);
+    await appState.reactInGroup(
+      widget.groupId,
+      target.msgUid!,
+      newEmoji,
+      big: big,
+    );
   }
 
   // the flame: a tap picks how long, and while one is set "Off" is on top.
@@ -3910,13 +3968,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       );
       return;
     }
-    final pos = renderBox.localToGlobal(Offset.zero);
+    final pos = deskBoxRect(renderBox).topLeft;
     final size = renderBox.size;
     // the row that holds the bubble, avatar and sender line: the lifted copy
     // is drawn over it at the same width so it lines up exactly
     final rowBox = bubbleCtx
         .findAncestorRenderObjectOfType<RenderRepaintBoundary>();
-    final rowPos = rowBox?.localToGlobal(Offset.zero) ?? pos;
+    final rowPos = rowBox == null ? pos : deskBoxRect(rowBox).topLeft;
     final rowW = rowBox?.size.width ?? size.width;
     final isOut = target.direction == 'out';
     final mq = MediaQuery.of(context);
@@ -3964,6 +4022,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       reactTop = math.max(safeTop, math.min(reactTop, menuTop - pickerH - 8));
     }
     final still = motionStill(context);
+    // the first time, with room: the pill over the bar
+    final barKey = GlobalKey();
+    final holdHint = reactHintNow(
+      still: still,
+      barTop: reactTop,
+      safeTop: safeTop,
+      cardAbove: menuBottom != null,
+    );
     final overlay = Overlay.of(context);
     HapticFeedback.selectionClick();
     if (mounted) setState(() => _liftedUid = target.msgUid);
@@ -4042,6 +4108,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                             type: MaterialType.transparency,
                             child: _GroupBubble(
                               m: target,
+                              groupId: widget.groupId,
                               transcripts: _transcripts,
                               translation: _translation,
                               album: album,
@@ -4071,6 +4138,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                     top: reactTop,
                     child: fading(
                       MenuPop(
+                        key: barKey,
                         fromRight: isOut,
                         child: ReactionPicker(
                           replyLabel: l10n.groupChatReply,
@@ -4082,6 +4150,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                             _toggleReaction(reactOn, e);
                             if (added) _flashReaction(reactOn);
                           },
+                          // held for its big effect: it stays on
+                          onHold: (e) {
+                            dismiss();
+                            _toggleReaction(reactOn, e, big: true);
+                            _flashReaction(reactOn);
+                          },
                           onReply: () {
                             dismiss();
                             _hiddenQuote = null;
@@ -4092,6 +4166,18 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       ),
                     ),
                   ),
+                  if (holdHint)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: reactTop - kReactHintRise,
+                      height: 24,
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: closing,
+                        builder: (_, c, _) =>
+                            ReactHoldHint(bar: barKey, closing: c),
+                      ),
+                    ),
                   PositionedDirectional(
                     key: const ValueKey('group-menu-actions'),
                     start: isOut ? null : 12,
@@ -4252,8 +4338,22 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final tr = _translation;
     if (tr == null || t.direction == 'out' || t.sticker != null) return null;
     if (t.text.isEmpty) return null;
-    return tr.offer(t.text);
+    final words = _trText(t);
+    return words == null ? null : tr.offer(words);
   }
+
+  // the words a translation is made from: no spoiler's, as the bubble's line.
+  // null while they are not read
+  String? _trText(_GMsg t) => formatCache.masked(
+    bubbleFormatKey(
+      t.msgUid,
+      widget.groupId,
+      out: t.direction == 'out',
+      from: t.sender,
+      group: true,
+    ),
+    t.text,
+  );
 
   // what the menu can do, the phone's card and the computer's menu alike
   List<MenuAction> _menuActions(
@@ -4375,12 +4475,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (translation != null && trOffer != null) ...[
         MenuAction(
           icon: Icons.translate_rounded,
-          label: translation.shown(trKey, target.text)
+          label: translation.shown(trKey, _trText(target)!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () {
             dismiss();
-            unawaited(askTranslate(context, translation, trKey, target.text));
+            unawaited(
+              askTranslate(context, translation, trKey, _trText(target)!),
+            );
           },
         ),
         // the translate line's own menu, in rows of their own here
@@ -4843,10 +4945,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     if (id == null || !mounted) return;
     setState(_picked.clear);
     if (words) {
-      final route = await wordsRoute(
-        id,
-        rows.map((x) => x.text.trim()).join('\n\n'),
-      );
+      final text = [
+        for (final x in rows) (await _forwardWords(x)).trim(),
+      ].join('\n\n');
+      if (!mounted) return;
+      final route = await wordsRoute(id, text);
       if (route == null || !mounted) return;
       await Navigator.of(context).push(route);
       return;
@@ -5145,10 +5248,25 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       dev: devForwardTarget,
     );
     if (id == null || !mounted) return;
-    final route = await wordsRoute(id, m.text);
+    // its words go on plain: a spoiler's stay hidden
+    final words = await _forwardWords(m);
+    if (!mounted) return;
+    final route = await wordsRoute(id, words);
     if (route == null || !mounted) return;
     Navigator.of(context).push(route);
   }
+
+  // [m]'s words as they go on to another chat: no spoiler's
+  Future<String> _forwardWords(_GMsg m) => formatCache.maskedNow(
+    bubbleFormatKey(
+      m.msgUid,
+      widget.groupId,
+      out: m.direction == 'out',
+      from: m.sender,
+      group: true,
+    ),
+    m.text,
+  );
 
   // a page title only while the words still lead with its link: an edit
   // to another link leaves it behind
@@ -5496,6 +5614,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   @override
   void dispose() {
+    formatCache.removeListener(_formatsIn);
+    lockState.removeListener(_formatsAgain);
     chatGone(widget.groupId);
     showInChat.removeListener(_showAsked);
     _slow.dispose();
@@ -5920,6 +6040,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 child: _replyTo != null
                     ? _ReplyQuoteBar(
                         target: _replyTo!,
+                        shown: _spoilerSafe(
+                          bubbleFormatKey(
+                            _replyTo!.msgUid,
+                            widget.groupId,
+                            out: _replyTo!.direction == 'out',
+                            from: _replyTo!.sender,
+                            group: true,
+                          ),
+                          _replyTo!.text,
+                        ),
                         onCancel: () {
                           setState(() => _replyTo = null);
                           _keepDraft();
@@ -5964,6 +6094,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             TrayStrip(tray: _tray),
+                            FormatBarAnchor(
+                              controller: _msgCtrl,
+                              focusNode: _composerFocus,
+                            ),
                             PasteFiles(
                               onFiles: _stage,
                               onPicture: _stagePicture,
@@ -6427,7 +6561,13 @@ class _Header extends StatelessWidget {
 class _ReplyQuoteBar extends StatelessWidget {
   final _GMsg target;
   final VoidCallback onCancel;
-  const _ReplyQuoteBar({required this.target, required this.onCancel});
+  // its words as they may show: no spoiler's
+  final String? shown;
+  const _ReplyQuoteBar({
+    required this.target,
+    required this.onCancel,
+    this.shown,
+  });
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -6463,7 +6603,7 @@ class _ReplyQuoteBar extends StatelessWidget {
                   )
                 else
                   Text(
-                    target.text,
+                    shown ?? target.text,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.sans(size: 12.5, color: HaloColors.text),
@@ -6945,6 +7085,17 @@ class _MentionPicker extends StatelessWidget {
 
 class _GroupBubble extends StatelessWidget {
   final _GMsg m;
+  // the group's id, for the formatting's key
+  final String groupId;
+
+  // whose ranges the words are drawn with
+  FormatKey? get _fkey => bubbleFormatKey(
+    m.msgUid,
+    groupId,
+    out: m.direction == 'out',
+    from: m.sender,
+    group: true,
+  );
   final bool showSender;
   final String? senderBadge;
   final String? quotedText;
@@ -7004,6 +7155,7 @@ class _GroupBubble extends StatelessWidget {
   final ChatTranslation? translation;
   const _GroupBubble({
     required this.m,
+    this.groupId = '',
     this.lastInRun = true,
     this.transcripts,
     this.translation,
@@ -7747,25 +7899,34 @@ class _GroupBubble extends StatelessWidget {
                                                       : () => onLongPress!(ctx),
                                                   child: writtenStart(
                                                     m.text,
-                                                    TranslatedBody(
-                                                      chat: translation,
-                                                      msgKey: trKeyOf(
-                                                        m.msgUid,
-                                                        m.came,
+                                                    spoilerFree(
+                                                      _fkey,
+                                                      m.text,
+                                                      (src) => TranslatedBody(
+                                                        chat: translation,
+                                                        msgKey: trKeyOf(
+                                                          m.msgUid,
+                                                          m.came,
+                                                        ),
+                                                        came: m.came,
+                                                        text: src ?? m.text,
+                                                        // theirs only, and not while a search marks its hits
+                                                        enabled:
+                                                            src != null &&
+                                                            !isOut &&
+                                                            query.isEmpty &&
+                                                            m.sticker == null,
+                                                        original: _words(
+                                                          m.text,
+                                                          isOut,
+                                                        ),
+                                                        translated: (t) =>
+                                                            _words(
+                                                              t,
+                                                              isOut,
+                                                              translated: true,
+                                                            ),
                                                       ),
-                                                      came: m.came,
-                                                      text: m.text,
-                                                      // theirs only, and not while a search marks its hits
-                                                      enabled:
-                                                          !isOut &&
-                                                          query.isEmpty &&
-                                                          m.sticker == null,
-                                                      original: _words(
-                                                        m.text,
-                                                        isOut,
-                                                      ),
-                                                      translated: (t) =>
-                                                          _words(t, isOut),
                                                     ),
                                                   ),
                                                 ),
@@ -8089,8 +8250,11 @@ class _GroupBubble extends StatelessWidget {
   }
 
   // the words of a message, or of its translation in their place
-  Widget _words(String text, bool isOut) {
+  // [translated]: the words of a translation, drawn plain, as the ranges
+  // were put on other words
+  Widget _words(String text, bool isOut, {bool translated = false}) {
     final onAmberText = isOut && m.mediaPath == null;
+    final fkey = translated ? null : _fkey;
     return Padding(
       padding: m.mediaPath != null
           ? const EdgeInsets.fromLTRB(4, 6, 4, 0)
@@ -8099,31 +8263,45 @@ class _GroupBubble extends StatelessWidget {
       // a kryfo link is drawn as one,
       // otherwise @three-words in amber
       child: query.isNotEmpty
-          ? Text.rich(
-              TextSpan(
-                style: withHan(_bodyStyle(isOut), text),
-                children: searchLit(text, query, onAmber: onAmberText),
-              ),
-              textDirection: writtenDir(text),
+          ? ListenableBuilder(
+              listenable: formatCache,
+              builder: (context, _) {
+                // a hit shows no spoiler's words
+                final shown = formatCache.masked(fkey, text) ?? '';
+                return Text.rich(
+                  TextSpan(
+                    style: withHan(_bodyStyle(isOut), shown),
+                    children: searchLit(shown, query, onAmber: onAmberText),
+                  ),
+                  textDirection: writtenDir(shown),
+                );
+              },
             )
-          : text.contains('kryfo://')
-          ? KryfoLinkText(
+          : FormattedBody(
+              fkey: fkey,
               text: text,
               style: _bodyStyle(isOut),
-              onAmber: isOut && m.mediaPath == null,
-              linkColor: (isOut && m.mediaPath == null)
-                  ? HaloColors.onAmber
-                  : HaloColors.amber,
-            )
-          : Text.rich(
-              mentionRich(
-                text,
-                withHan(_bodyStyle(isOut), text),
-                accent: (isOut && m.mediaPath == null)
-                    ? HaloColors.onAmber
-                    : null,
-              ),
-              textDirection: writtenDir(text),
+              onAmber: onAmberText,
+              linkColor: onAmberText ? HaloColors.onAmber : HaloColors.amber,
+              plain: text.contains('kryfo://')
+                  ? KryfoLinkText(
+                      text: text,
+                      style: _bodyStyle(isOut),
+                      onAmber: isOut && m.mediaPath == null,
+                      linkColor: (isOut && m.mediaPath == null)
+                          ? HaloColors.onAmber
+                          : HaloColors.amber,
+                    )
+                  : Text.rich(
+                      mentionRich(
+                        text,
+                        withHan(_bodyStyle(isOut), text),
+                        accent: (isOut && m.mediaPath == null)
+                            ? HaloColors.onAmber
+                            : null,
+                      ),
+                      textDirection: writtenDir(text),
+                    ),
             ),
     );
   }
@@ -8425,7 +8603,7 @@ class _GroupBubble extends StatelessWidget {
       ),
       child: !reacted
           ? const SizedBox.shrink(key: ValueKey('no-chips'))
-          : Wrap(
+          : ReactionChipWrap(
               key: const ValueKey('chips'),
               spacing: 3,
               children: _buildReactionChips(m),

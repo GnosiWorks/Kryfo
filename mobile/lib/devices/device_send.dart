@@ -2248,6 +2248,8 @@ const kOwnPassOnKeys = {
   'm', 'w', 'op', 'bl', 'st', 'pl', 'vt', 'pc', 'u', 'r', 'pn', 'ed', 'q', //
   'i', 'un', 'cr', 'f', 'fn', 'vo', 'vd', 'pv', 'mid', 'ci', 'ct', 'b', 'g',
   'sc', 'al', 'gf', 'fa', 'sv', 'zg',
+  // its formatting: a spoiler typed on a computer stays one for the members
+  'fm',
 };
 
 Uint8List _bytes(String hex) => Uint8List.fromList([

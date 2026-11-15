@@ -17,10 +17,12 @@ import 'package:sqflite_sqlcipher/sqflite.dart';
 import 'container.dart';
 import 'devices/device_state.dart' show linkedDevicesOn;
 import 'devices/own_sync.dart' show frameOfGroup, ownFrameNames;
+import 'format/format_rows.dart' show makeFormatTable;
 import 'heal.dart' show vaultMadeAfterRestore;
 import 'lock_state.dart' show LockState, lockState;
 import 'main.dart' show HaloDb, deviceState, engine, shredFile;
 import 'notifications.dart' show clearAllNotifications, clearNotificationsFor;
+import 'reactions/replay_rows.dart' show makeReplayTable;
 import 'chat_shots.dart' show ShotsWord;
 import 'router.dart';
 import 'search.dart' show searchBody;
@@ -298,6 +300,9 @@ const _peerRows = {
   'frame_order': 'msg_uid IN {uids}',
   'wallpapers': 'chat = ?1',
   'drafts': 'chat = ?1',
+  // a message's formatting and the effects it still owes, made on first use
+  'msg_format': 'chat = ?1',
+  'fx_owed': 'msg_uid IN {uids}',
   // a photo set for them or theirs, and what they hold of ours
   'contact_photos': 'halo_id = ?1',
   'photo_parts': 'halo_id = ?1',
@@ -362,6 +367,8 @@ const _blockRows = ['block_spans', 'blocked_drops'];
 // made after the chat tables, the drafts' in a try of its own: one side
 // may lack them, and a move then goes on without their rows
 const _mayLack = {
+  'msg_format',
+  'fx_owed',
   'taken_out',
   'wallpapers',
   'drafts',
@@ -412,6 +419,8 @@ const _groupRows = {
   'gone_in': "substr(peer_id, 1, length(?1) + 7) = 'group:' || ?1 || ':'",
   'wallpapers': "chat = 'group:' || ?1",
   'drafts': "chat = 'group:' || ?1",
+  'msg_format': "chat = 'group:' || ?1",
+  'fx_owed': 'msg_uid IN {uids}',
   // its photo, the slices of one coming in, the line where it changed
   'group_photos': 'group_id = ?1',
   'group_photo_parts': 'group_id = ?1',
@@ -582,6 +591,22 @@ class SqlChatMover implements ChatMover {
     );
   }
 
+  // formatting and owed effects are made on first use: where this side
+  // has them, the other gets the tables before their rows come
+  Future<void> _besideRows(DatabaseExecutor t, String src, String dst) async {
+    if ((await _cols(t, src, 'msg_format')).isNotEmpty) {
+      await makeFormatTable(t, schema: src);
+      await makeFormatTable(t, schema: dst);
+      _colsOf
+        ..remove('$src.msg_format')
+        ..remove('$dst.msg_format');
+    }
+    if ((await _cols(t, src, 'fx_owed')).isNotEmpty) {
+      await makeReplayTable(t, schema: dst);
+      _colsOf.remove('$dst.fx_owed');
+    }
+  }
+
   // a chat's rows from one database into the other, its messages as new
   // rows with their search words, paths moved to the other's folders
   Future<void> _copy(
@@ -631,6 +656,7 @@ class SqlChatMover implements ChatMover {
         to,
       );
     }
+    await _besideRows(t, src, dst);
     final top =
         Sqflite.firstIntValue(
           await t.rawQuery('SELECT IFNULL(MAX(id), 0) FROM $dst.messages'),
