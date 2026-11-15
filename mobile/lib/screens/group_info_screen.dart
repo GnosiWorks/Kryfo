@@ -841,6 +841,20 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                   // the same switch as "always translate this chat" in it
                   if (translationHubIfOn() case final hub? when hub.on)
                     AutoTranslateRow(chatId: widget.groupId, hub: hub),
+                  // its admin's: a photo for everyone in it, as the
+                  // contact page sets one. the tile's tap does the same
+                  if (_photoRow)
+                    ListenableBuilder(
+                      listenable: photoBook,
+                      builder: (context, _) => HaloRow(
+                        icon: Icons.add_a_photo_outlined,
+                        label: photoBook.has(_photoKey)
+                            ? l10n.photoChangeTheirs
+                            : l10n.photoSetTheirs,
+                        hint: l10n.groupPhotoRowHint,
+                        onTap: _photoTapped,
+                      ),
+                    ),
                   // a group's: its admin's switch, read only for the rest
                   if (!_isRoom && !_roomAtOpen) _shotsRow(),
                   // always on in a room, on every phone in it
@@ -1090,6 +1104,12 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       !_isRoom &&
       !_roomAtOpen &&
       photoAddOffered(desktop: onDesktop);
+
+  // the row on the page: the admin's, where a photo can be set, or one
+  // set already can be changed or taken back
+  bool get _photoRow =>
+      _photoAdds ||
+      (_changes && !_isRoom && !_roomAtOpen && photoBook.has(_photoKey));
 
   bool get _photoTaps =>
       _photoAdds || (!_isRoom && !_ended && faceOpens(_photoKey));

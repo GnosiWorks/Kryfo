@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "اضغط مطولًا على صورة GIF في محادثة أو في صور GIF لإضافتها هنا.",
   "gifFavMoveEarlier": "نقل إلى الأمام",
   "gifFavMoveLater": "نقل إلى الخلف",
-  "gifFavTileA11y": "صورة GIF مفضلة {number}"
+  "gifFavTileA11y": "صورة GIF مفضلة {number}",
+  "groupPhotoRowHint": "يراها كل من في المجموعة",
+  "groupPhotoYouChanged": "غيّرت صورة المجموعة",
+  "groupPhotoTheyChanged": "غيّر ⁨{name}⁩ صورة المجموعة",
+  "groupPhotoYouRemoved": "أزلت صورة المجموعة",
+  "groupPhotoTheyRemoved": "أزال ⁨{name}⁩ صورة المجموعة"
 }

@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "Maintenez un GIF dans une discussion ou dans GIF pour l’ajouter ici.",
   "gifFavMoveEarlier": "Avancer",
   "gifFavMoveLater": "Reculer",
-  "gifFavTileA11y": "GIF favori {number}"
+  "gifFavTileA11y": "GIF favori {number}",
+  "groupPhotoRowHint": "Tout le groupe la voit",
+  "groupPhotoYouChanged": "Vous avez changé la photo du groupe",
+  "groupPhotoTheyChanged": "{name} a changé la photo du groupe",
+  "groupPhotoYouRemoved": "Vous avez retiré la photo du groupe",
+  "groupPhotoTheyRemoved": "{name} a retiré la photo du groupe"
 }

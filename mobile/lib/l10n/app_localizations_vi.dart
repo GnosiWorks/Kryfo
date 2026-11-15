@@ -11586,4 +11586,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF yêu thích $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Mọi người trong nhóm đều thấy';
+
+  @override
+  String get groupPhotoYouChanged => 'Bạn đã đổi ảnh nhóm';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name đã đổi ảnh nhóm';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Bạn đã gỡ ảnh nhóm';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name đã gỡ ảnh nhóm';
+  }
 }

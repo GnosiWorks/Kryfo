@@ -11785,4 +11785,23 @@ class AppLocalizationsUk extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Обраний GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Його бачать усі в групі';
+
+  @override
+  String get groupPhotoYouChanged => 'Ви змінили фото групи';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name змінив(-ла) фото групи';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Ви прибрали фото групи';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name прибрав(-ла) фото групи';
+  }
 }

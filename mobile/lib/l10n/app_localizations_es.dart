@@ -11657,4 +11657,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorito $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'La ven todos en el grupo';
+
+  @override
+  String get groupPhotoYouChanged => 'Cambiaste la foto del grupo';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name cambió la foto del grupo';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Quitaste la foto del grupo';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name quitó la foto del grupo';
+  }
 }

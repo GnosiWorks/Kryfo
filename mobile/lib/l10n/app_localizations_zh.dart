@@ -11586,6 +11586,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => '群组里的每个人都能看到';
+
+  @override
+  String get groupPhotoYouChanged => '你更换了群组照片';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name 更换了群组照片';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => '你移除了群组照片';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name 移除了群组照片';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23051,5 +23070,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
+  }
+
+  @override
+  String get groupPhotoRowHint => '群組裡的每個人都看得到';
+
+  @override
+  String get groupPhotoYouChanged => '你更換了群組照片';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name 更換了群組照片';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => '你移除了群組照片';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name 移除了群組照片';
   }
 }

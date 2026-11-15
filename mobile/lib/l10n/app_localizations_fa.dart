@@ -11636,4 +11636,23 @@ class AppLocalizationsFa extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF برگزیده $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'همه اعضای گروه آن را می‌بینند';
+
+  @override
+  String get groupPhotoYouChanged => 'عکس گروه را عوض کردید';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '⁨$name⁩ عکس گروه را عوض کرد';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'عکس گروه را برداشتید';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '⁨$name⁩ عکس گروه را برداشت';
+  }
 }

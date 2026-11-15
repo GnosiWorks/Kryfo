@@ -7,6 +7,17 @@ part of '../main.dart';
 
 typedef GroupPhotoHeld = ({int ver, Uint8List? photo, String? hash});
 
+/// where a group's photo last changed, for the quiet line in its chat: when
+/// this phone took it, whether its own admin made it, and a take-back
+typedef GroupPhotoLine = ({int at, bool mine, bool removed});
+
+/// a member's phone makes no line for a photo older than its own place in
+/// the group: a new member's first photo is the group's, not a change.
+/// [slack] covers the minute the version is cut to and a clock a bit off
+const kGroupPhotoLineSlack = Duration(minutes: 2);
+bool groupPhotoLineFor(int ver, int joinedAt) =>
+    ver + kGroupPhotoLineSlack.inMilliseconds >= joinedAt;
+
 mixin _GroupPhotoRows {
   // what these rows take from the rest of HaloDb
   Future<Database> open();
@@ -192,6 +203,53 @@ mixin _GroupPhotoRows {
     });
   }
 
+  /// the line [groupId]'s chat shows, or null for none
+  Future<GroupPhotoLine?> groupPhotoLineOf(String groupId) async {
+    try {
+      final db = await open();
+      final r = await db.query(
+        'group_photo_line',
+        columns: ['at', 'mine', 'removed'],
+        where: 'group_id = ?',
+        whereArgs: [groupId],
+        limit: 1,
+      );
+      if (r.isEmpty) return null;
+      return (
+        at: r.first['at'] as int? ?? 0,
+        mine: r.first['mine'] == 1,
+        removed: r.first['removed'] == 1,
+      );
+    } catch (e) {
+      dlog('group photo: line not read (${e.runtimeType})');
+      return null;
+    }
+  }
+
+  /// the photo of [groupId] changed here at [at]: the one line replaces
+  /// the last, as a chat's screenshot line does
+  Future<void> putGroupPhotoLine(
+    String groupId, {
+    required int at,
+    required bool mine,
+    required bool removed,
+  }) async {
+    try {
+      final db = await open();
+      await db.transaction((t) async {
+        if (!await _groupHere(t, groupId)) return;
+        await t.insert('group_photo_line', {
+          'group_id': groupId,
+          'at': at,
+          'mine': mine ? 1 : 0,
+          'removed': removed ? 1 : 0,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
+      });
+    } catch (e) {
+      dlog('group photo: line not kept (${e.runtimeType})');
+    }
+  }
+
   static Future<int> _heldVer(DatabaseExecutor t, String groupId) async {
     final r = await t.query(
       'group_photos',
@@ -338,7 +396,8 @@ mixin _GroupPhotoRows {
   }
 }
 
-// a group's photo and the slices of one coming in, made at every open: no
+// a group's photo, the slices of one coming in and the line where it last
+// changed, made at every open: no
 // version step, so a file that took a later number without them gets them
 // too. one that will not make costs only the photos
 Future<void> groupPhotoTablesAtOpen(DatabaseExecutor db) async {
@@ -348,9 +407,11 @@ Future<void> groupPhotoTablesAtOpen(DatabaseExecutor db) async {
       "SELECT name FROM sqlite_master WHERE name IN ("
       "'group_photos', 'group_photo_parts', "
       "'group_photos_group_gone', 'group_photo_parts_group_gone', "
-      "'group_photos_group_ended', 'group_photo_parts_group_ended')",
+      "'group_photos_group_ended', 'group_photo_parts_group_ended', "
+      "'group_photo_line', 'group_photo_line_group_gone', "
+      "'group_photo_line_group_ended')",
     );
-    if (have.length == 6) return;
+    if (have.length == 9) return;
     await db.execute('''
       CREATE TABLE IF NOT EXISTS group_photos (
         group_id TEXT PRIMARY KEY,
@@ -373,8 +434,21 @@ Future<void> groupPhotoTablesAtOpen(DatabaseExecutor db) async {
         PRIMARY KEY (group_id, idx)
       )
     ''');
+    // where it last changed, for the chat's line
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS group_photo_line (
+        group_id TEXT PRIMARY KEY,
+        at INTEGER NOT NULL,
+        mine INTEGER NOT NULL DEFAULT 0,
+        removed INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
     // a group gone or ended takes its photo with it
-    for (final t in const ['group_photos', 'group_photo_parts']) {
+    for (final t in const [
+      'group_photos',
+      'group_photo_parts',
+      'group_photo_line',
+    ]) {
       await db.execute(
         'CREATE TRIGGER IF NOT EXISTS ${t}_group_gone AFTER DELETE ON '
         'groups BEGIN DELETE FROM $t WHERE group_id = old.group_id; END',

@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "Buraya eklemek için bir sohbette ya da GIF’lerde bir GIF’e basılı tut.",
   "gifFavMoveEarlier": "Öne al",
   "gifFavMoveLater": "Arkaya al",
-  "gifFavTileA11y": "Favori GIF {number}"
+  "gifFavTileA11y": "Favori GIF {number}",
+  "groupPhotoRowHint": "Gruptaki herkes görür",
+  "groupPhotoYouChanged": "Grup fotoğrafını değiştirdin",
+  "groupPhotoTheyChanged": "{name} grup fotoğrafını değiştirdi",
+  "groupPhotoYouRemoved": "Grup fotoğrafını kaldırdın",
+  "groupPhotoTheyRemoved": "{name} grup fotoğrafını kaldırdı"
 }

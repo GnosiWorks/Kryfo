@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "برای افزودن به اینجا، یک GIF را در گفتگو یا در GIFها نگه دارید.",
   "gifFavMoveEarlier": "جابه‌جایی به قبل",
   "gifFavMoveLater": "جابه‌جایی به بعد",
-  "gifFavTileA11y": "GIF برگزیده {number}"
+  "gifFavTileA11y": "GIF برگزیده {number}",
+  "groupPhotoRowHint": "همه اعضای گروه آن را می‌بینند",
+  "groupPhotoYouChanged": "عکس گروه را عوض کردید",
+  "groupPhotoTheyChanged": "⁨{name}⁩ عکس گروه را عوض کرد",
+  "groupPhotoYouRemoved": "عکس گروه را برداشتید",
+  "groupPhotoTheyRemoved": "⁨{name}⁩ عکس گروه را برداشت"
 }

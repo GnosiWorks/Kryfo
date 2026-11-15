@@ -24,6 +24,8 @@ import 'package:kryfo/main.dart'
     show
         AppState,
         GroupPhotoHeld,
+        groupPhotoLineFor,
+        kGroupPhotoLineSlack,
         HaloDb,
         HaloEngine,
         groupPhotoNow,
@@ -255,6 +257,14 @@ void main() {
 
   final ver = DateTime.now().millisecondsSinceEpoch - 60000;
 
+  test('a line for a photo made while in the group, or just before', () {
+    const join = 1000000000;
+    final slack = kGroupPhotoLineSlack.inMilliseconds;
+    expect(groupPhotoLineFor(join + 1, join), isTrue);
+    expect(groupPhotoLineFor(join - slack, join), isTrue);
+    expect(groupPhotoLineFor(join - slack - 1, join), isFalse);
+  });
+
   group('the wire', () {
     test('a slice goes and comes back whole; its description has no '
         'bytes', () {
@@ -385,6 +395,42 @@ void main() {
       skip: skip,
     );
 
+    test('a set and a take-back each leave one line in the chat here, '
+        'and nothing more goes', () async {
+      expect(await db.groupPhotoLineOf(_mine), isNull);
+      groupPhotoNow = () => ver + 60000;
+      await app.setGroupPhoto(_mine, _clean);
+      await app.ctlPassForTest;
+      expect(await db.groupPhotoLineOf(_mine), (
+        at: ver + 60000,
+        mine: true,
+        removed: false,
+      ));
+      // only the slices went: no message, no other control
+      expect(await messages(), 0);
+      for (final m in ['bob', 'carol']) {
+        expect(
+          io.to(m).every((x) => x.groupControl?.type == kGroupPhotoCtl),
+          isTrue,
+          reason: m,
+        );
+      }
+      groupPhotoNow = () => ver + 180000;
+      await app.setGroupPhoto(_mine, null);
+      expect(await db.groupPhotoLineOf(_mine), (
+        at: ver + 180000,
+        mine: true,
+        removed: true,
+      ));
+      // none to take back: the line stays as it was
+      groupPhotoNow = () => ver + 300000;
+      await app.setGroupPhoto(_mine, null);
+      expect((await db.groupPhotoLineOf(_mine))!.at, ver + 180000);
+      // the group gone takes its line with it
+      await s.delete('groups', where: 'group_id = ?', whereArgs: [_mine]);
+      expect(await db.groupPhotoLineOf(_mine), isNull);
+    }, skip: skip);
+
     test('a member cannot set the group\'s photo', () async {
       expect(await app.setGroupPhoto(_theirs, _clean), isFalse);
       await app.ctlPassForTest;
@@ -470,6 +516,70 @@ void main() {
       expect((await held(_theirs)).photo, isNull);
     }, skip: skip);
 
+    test('a new photo and its take-back each leave a line naming the '
+        'admin\'s change; slices that did not take leave none', () async {
+      groupPhotoNow = () => ver + 90000;
+      await slicesFrom('carol', _clean, ver);
+      expect(await db.groupPhotoLineOf(_theirs), isNull);
+      await slicesFrom('bob', _clean, ver, hash: 'ab' * 32);
+      expect(await db.groupPhotoLineOf(_theirs), isNull);
+      await slicesFrom('bob', _clean, ver);
+      expect(await db.groupPhotoLineOf(_theirs), (
+        at: ver + 90000,
+        mine: false,
+        removed: false,
+      ));
+      // the same version again changes nothing
+      groupPhotoNow = () => ver + 100000;
+      await slicesFrom('bob', _clean, ver);
+      expect((await db.groupPhotoLineOf(_theirs))!.at, ver + 90000);
+      await comes(
+        'bob',
+        await ctl(
+          GroupControl(
+            type: kGroupPhotoCtl,
+            photo: GroupPhotoFrame.drop(ver + 1),
+          ),
+        ),
+      );
+      expect(await db.groupPhotoLineOf(_theirs), (
+        at: ver + 100000,
+        mine: false,
+        removed: true,
+      ));
+      // a take-back of none shown says nothing
+      groupPhotoNow = () => ver + 200000;
+      await comes(
+        'bob',
+        await ctl(
+          GroupControl(
+            type: kGroupPhotoCtl,
+            photo: GroupPhotoFrame.drop(ver + 2),
+          ),
+        ),
+      );
+      expect((await db.groupPhotoLineOf(_theirs))!.at, ver + 100000);
+      expect(await messages(), 0);
+    }, skip: skip);
+
+    test('a new member\'s first photo, older than its place in the group, '
+        'shows with no line', () async {
+      await s.update(
+        'groups',
+        {'created_at': ver + const Duration(minutes: 10).inMilliseconds},
+        where: 'group_id = ?',
+        whereArgs: [_theirs],
+      );
+      await slicesFrom('bob', _clean, ver);
+      expect((await held(_theirs)).photo, isNotNull);
+      expect(await db.groupPhotoLineOf(_theirs), isNull);
+      // the next one, made while it is in, says so
+      final next = ver + const Duration(minutes: 20).inMilliseconds;
+      await slicesFrom('bob', _clean, next);
+      expect((await held(_theirs)).ver, next);
+      expect(await db.groupPhotoLineOf(_theirs), isNotNull);
+    }, skip: skip);
+
     test('drops slices that do not join to their hash', () async {
       await slicesFrom('bob', _clean, ver, hash: 'ab' * 32);
       expect((await held(_theirs)).photo, isNull);
@@ -527,9 +637,11 @@ void main() {
       await app.ctlPassForTest;
       expect(io.ctls('bob', kGroupPhotoAskCtl), hasLength(1));
       expect(io.ctls('carol', kGroupPhotoAskCtl), isEmpty);
-      // once it holds the version, nothing more
+      // once it holds the version, nothing more. it changed meanwhile,
+      // and the chat says so
       await slicesFrom('bob', _clean, ver);
       expect((await held(_theirs)).ver, ver);
+      expect((await db.groupPhotoLineOf(_theirs))?.removed, isFalse);
     }, skip: skip);
   });
 

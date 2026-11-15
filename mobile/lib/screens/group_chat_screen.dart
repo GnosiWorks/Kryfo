@@ -107,6 +107,7 @@ import '../stickers/sticker_wire.dart' show StickerWire;
 import '../main.dart'
     show
         ChatHit,
+        GroupPhotoLine,
         typeLeaf,
         linkedRole,
         appState,
@@ -663,6 +664,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // its screenshot block, and this screen's hold on the window's flag:
   // from the list before the first frame, a room's or a group's
   GroupShots _shots = const GroupShots();
+  // where the group's photo last changed, for its quiet line
+  GroupPhotoLine? _photoLine;
   late final _shotsHold = ShotsPacer(appState.forceSecure);
   // who its lines name: the admin on record
   String? _adminId;
@@ -1378,6 +1381,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         if (n != null && n.isNotEmpty) nickById[c.haloId] = n;
         faceById[c.haloId] = c.avatar;
       }
+      // a room has none. a store that cannot say shows none
+      GroupPhotoLine? photoLine;
+      if (g['room_pub'] == null) {
+        try {
+          photoLine = await session
+              .groupDb(widget.groupId)
+              .groupPhotoLineOf(widget.groupId);
+        } catch (_) {
+          photoLine = null;
+        }
+      }
       _mentionable = mentionable(
         members,
         me: _me,
@@ -1404,6 +1418,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _needUpdate = needUpdate;
         _end = groupEndOf(g);
         _shots = GroupShots.ofRow(g, quiet: sessionQuiet);
+        _photoLine = photoLine;
         _adminId = g['admin_id'] as String?;
         _reach = reach;
         // a reload rebuilds every row; the retry count rides across, or a
@@ -2183,7 +2198,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       mainAxisSize: MainAxisSize.min,
       children: [
         if (showDate) _dateDivider(m.when, row.msgUid ?? 'r${row.rowid}'),
-        ?_shotsLineAt(i, below: false),
+        ..._linesAt(i, below: false),
         // the bubble alone: what says it has been read
         RowAnchor(
           anchors: _anchors,
@@ -2332,7 +2347,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             ),
           ),
         ),
-        ?_shotsLineAt(i, below: true),
+        ..._linesAt(i, below: true),
       ],
     );
   }
@@ -4122,6 +4137,51 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       key: const ValueKey('shots-line'),
       on: s.on && s.line != kGroupLinePaused,
       text: text,
+    );
+  }
+
+  // the quiet lines over row [ix], or under it, the older first
+  List<Widget> _linesAt(int ix, {required bool below}) {
+    final shots = _shotsLineAt(ix, below: below);
+    final photo = _photoLineAt(ix, below: below);
+    if (photo == null) return [?shots];
+    if (shots == null) return [photo];
+    return _shots.when <= _photoLine!.at ? [shots, photo] : [photo, shots];
+  }
+
+  // where its admin last set or took back the group's photo, placed as
+  // the screenshot line is. a room has none, an ended group says so alone
+  Widget? _photoLineAt(int ix, {required bool below}) {
+    final p = _photoLine;
+    if (_isRoom || p == null || p.at <= 0) return null;
+    if (_messages.isEmpty || _end != null) return null;
+    final at = DateTime.fromMillisecondsSinceEpoch(p.at);
+    final run = _albums.runOf(_messages[ix]);
+    final here = run == null
+        ? _shotsLineBy(ix, at, below: below)
+        : run.present.any(
+            (x) => _shotsLineBy(
+              _messages.lastIndexWhere((m) => identical(m, x)),
+              at,
+              below: below,
+            ),
+          );
+    if (!here) return null;
+    final admin = _adminId;
+    final who = admin == null ? '' : _nameOf(admin);
+    return ShotsLine(
+      key: const ValueKey('photo-line'),
+      on: true,
+      icon: p.removed
+          ? Icons.hide_image_outlined
+          : Icons.add_photo_alternate_outlined,
+      text: p.removed
+          ? (p.mine
+                ? l10n.groupPhotoYouRemoved
+                : l10n.groupPhotoTheyRemoved(who))
+          : (p.mine
+                ? l10n.groupPhotoYouChanged
+                : l10n.groupPhotoTheyChanged(who)),
     );
   }
 

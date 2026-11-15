@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "Tahan GIF di chat atau di GIF untuk menambahkannya di sini.",
   "gifFavMoveEarlier": "Pindah ke depan",
   "gifFavMoveLater": "Pindah ke belakang",
-  "gifFavTileA11y": "GIF favorit {number}"
+  "gifFavTileA11y": "GIF favorit {number}",
+  "groupPhotoRowHint": "Semua anggota grup melihatnya",
+  "groupPhotoYouChanged": "Anda mengganti foto grup",
+  "groupPhotoTheyChanged": "{name} mengganti foto grup",
+  "groupPhotoYouRemoved": "Anda menghapus foto grup",
+  "groupPhotoTheyRemoved": "{name} menghapus foto grup"
 }

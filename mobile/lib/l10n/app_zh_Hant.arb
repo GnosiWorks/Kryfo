@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "在聊天或 GIF 中長按一個 GIF，即可加入這裡。",
   "gifFavMoveEarlier": "往前移",
   "gifFavMoveLater": "往後移",
-  "gifFavTileA11y": "收藏的 GIF {number}"
+  "gifFavTileA11y": "收藏的 GIF {number}",
+  "groupPhotoRowHint": "群組裡的每個人都看得到",
+  "groupPhotoYouChanged": "你更換了群組照片",
+  "groupPhotoTheyChanged": "{name} 更換了群組照片",
+  "groupPhotoYouRemoved": "你移除了群組照片",
+  "groupPhotoTheyRemoved": "{name} 移除了群組照片"
 }

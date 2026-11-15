@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "Giữ một GIF trong cuộc trò chuyện hoặc trong GIF để thêm vào đây.",
   "gifFavMoveEarlier": "Chuyển lên trước",
   "gifFavMoveLater": "Chuyển ra sau",
-  "gifFavTileA11y": "GIF yêu thích {number}"
+  "gifFavTileA11y": "GIF yêu thích {number}",
+  "groupPhotoRowHint": "Mọi người trong nhóm đều thấy",
+  "groupPhotoYouChanged": "Bạn đã đổi ảnh nhóm",
+  "groupPhotoTheyChanged": "{name} đã đổi ảnh nhóm",
+  "groupPhotoYouRemoved": "Bạn đã gỡ ảnh nhóm",
+  "groupPhotoTheyRemoved": "{name} đã gỡ ảnh nhóm"
 }

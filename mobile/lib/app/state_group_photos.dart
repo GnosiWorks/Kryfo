@@ -38,6 +38,13 @@ extension AppStateGroupPhotos on AppState {
     if (fit == null && held.photo == null) return true;
     final ver = photoStamp(held.ver, groupPhotoNow());
     if (!await d.putGroupPhoto(groupId, ver, fit)) return false;
+    // the quiet line in the chat, on this phone only: nothing on the wire
+    await d.putGroupPhotoLine(
+      groupId,
+      at: groupPhotoNow(),
+      mine: true,
+      removed: fit == null,
+    );
     await reloadPhotos();
     _bumpChatRev('group:$groupId');
     notifyListeners();
@@ -146,6 +153,19 @@ extension AppStateGroupPhotos on AppState {
         moved = await db.takeGroupPhotoWhole(groupId, f.version, fit);
       }
       if (!moved) return;
+      // the line in the chat: a take-back of one shown, or a new photo
+      // made while this phone was in the group (a new member's first one,
+      // older than its place there, is the group's and says nothing). one
+      // missed and asked for later says so too: it changed meanwhile
+      final joined = row?['created_at'] as int? ?? 0;
+      if (f.drop || groupPhotoLineFor(f.version, joined)) {
+        await db.putGroupPhotoLine(
+          groupId,
+          at: groupPhotoNow(),
+          mine: false,
+          removed: f.drop,
+        );
+      }
       // only the book of a session that shows this container
       final s = session;
       if (identical(s.primary, db) || identical(s.vault, db)) {

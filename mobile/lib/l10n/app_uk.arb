@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "Утримуй GIF у чаті або у вкладці GIF, щоб додати його сюди.",
   "gifFavMoveEarlier": "Перемістити раніше",
   "gifFavMoveLater": "Перемістити пізніше",
-  "gifFavTileA11y": "Обраний GIF {number}"
+  "gifFavTileA11y": "Обраний GIF {number}",
+  "groupPhotoRowHint": "Його бачать усі в групі",
+  "groupPhotoYouChanged": "Ви змінили фото групи",
+  "groupPhotoTheyChanged": "{name} змінив(-ла) фото групи",
+  "groupPhotoYouRemoved": "Ви прибрали фото групи",
+  "groupPhotoTheyRemoved": "{name} прибрав(-ла) фото групи"
 }

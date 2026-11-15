@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "Segure um GIF em uma conversa ou em GIFs para adicionar aqui.",
   "gifFavMoveEarlier": "Mover para antes",
   "gifFavMoveLater": "Mover para depois",
-  "gifFavTileA11y": "GIF favorito {number}"
+  "gifFavTileA11y": "GIF favorito {number}",
+  "groupPhotoRowHint": "Todos no grupo veem",
+  "groupPhotoYouChanged": "Você mudou a foto do grupo",
+  "groupPhotoTheyChanged": "{name} mudou a foto do grupo",
+  "groupPhotoYouRemoved": "Você removeu a foto do grupo",
+  "groupPhotoTheyRemoved": "{name} removeu a foto do grupo"
 }

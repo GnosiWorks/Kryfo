@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "Przytrzymaj GIF w czacie lub w GIF-ach, aby dodać go tutaj.",
   "gifFavMoveEarlier": "Przesuń wcześniej",
   "gifFavMoveLater": "Przesuń później",
-  "gifFavTileA11y": "Ulubiony GIF {number}"
+  "gifFavTileA11y": "Ulubiony GIF {number}",
+  "groupPhotoRowHint": "Widzą je wszyscy w grupie",
+  "groupPhotoYouChanged": "Zmieniasz zdjęcie grupy",
+  "groupPhotoTheyChanged": "{name} zmienia zdjęcie grupy",
+  "groupPhotoYouRemoved": "Usuwasz zdjęcie grupy",
+  "groupPhotoTheyRemoved": "{name} usuwa zdjęcie grupy"
 }

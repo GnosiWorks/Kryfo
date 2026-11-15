@@ -3306,5 +3306,10 @@
   "gifFavEmptyLine": "यहाँ जोड़ने के लिए किसी चैट में या GIF में किसी GIF को दबाकर रखें।",
   "gifFavMoveEarlier": "पहले ले जाएँ",
   "gifFavMoveLater": "बाद में ले जाएँ",
-  "gifFavTileA11y": "पसंदीदा GIF {number}"
+  "gifFavTileA11y": "पसंदीदा GIF {number}",
+  "groupPhotoRowHint": "इसे ग्रुप में सभी देखते हैं",
+  "groupPhotoYouChanged": "आपने ग्रुप फ़ोटो बदली",
+  "groupPhotoTheyChanged": "{name} ने ग्रुप फ़ोटो बदली",
+  "groupPhotoYouRemoved": "आपने ग्रुप फ़ोटो हटाई",
+  "groupPhotoTheyRemoved": "{name} ने ग्रुप फ़ोटो हटाई"
 }
