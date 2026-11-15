@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // what arrivals hand to the reactions and formatting kept beside a row
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../dlog.dart';
 import '../format/format_rows.dart';
 import '../format/format_spans.dart';
@@ -8,12 +10,39 @@ import '../message_envelope.dart' show ReactionFrame;
 import 'replay_rows.dart';
 import 'replay_store.dart';
 
+/// one big effect from a reactor in this long: held ones past it are taps,
+/// so swapping held reactions never keeps the chat covered
+const kBigEffectGap = Duration(seconds: 10);
+
+// when each reactor's last big effect was owed
+final _lastBig = <String, int>{};
+
+@visibleForTesting
+int Function() bigEffectClock = () => DateTime.now().millisecondsSinceEpoch;
+
+@visibleForTesting
+void forgetBigEffects() => _lastBig.clear();
+
+bool _bigAllowed(String reactor) {
+  final now = bigEffectClock();
+  final last = _lastBig[reactor];
+  if (last != null &&
+      now - last >= 0 &&
+      now - last < kBigEffectGap.inMilliseconds) {
+    return false;
+  }
+  if (_lastBig.length > 500) _lastBig.clear();
+  _lastBig[reactor] = now;
+  return true;
+}
+
 /// a reaction came in: a held one is owed one play of its effect, anything
 /// else drops what [reactor] owed on that message
 Future<void> oweReplay(HaloDb db, ReactionFrame r, String reactor) async {
   try {
-    await noteReplay(db, r.targetUid, reactor, r.emoji, big: r.big);
-    if (r.big && r.emoji.isNotEmpty) replayStore.owe(r.targetUid, r.emoji);
+    final big = r.big && r.emoji.isNotEmpty && _bigAllowed(reactor);
+    await noteReplay(db, r.targetUid, reactor, r.emoji, big: big);
+    if (big) replayStore.owe(r.targetUid, r.emoji);
   } catch (e) {
     dlog('replay: not kept (${e.runtimeType})');
   }

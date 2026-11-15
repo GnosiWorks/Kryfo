@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/format/format_rows.dart';
 import 'package:kryfo/format/format_spans.dart';
 import 'package:kryfo/format/format_store.dart';
+import 'package:kryfo/message_envelope.dart' show ReactionFrame;
 import 'package:kryfo/reactions/react_hooks.dart';
 import 'package:kryfo/main.dart' show HaloDb;
 import 'package:kryfo/reactions/replay_rows.dart';
@@ -150,10 +151,7 @@ void main() {
       expect(await formatsOn(od, {mine: 'hello world'}), {
         mine: const [FormatSpan(Fmt.bold, 0, 5)],
       });
-      expect(
-        await old.query('msg_format', where: "msg_uid = 'two'"),
-        isEmpty,
-      );
+      expect(await old.query('msg_format', where: "msg_uid = 'two'"), isEmpty);
       final triggers = await old.rawQuery(
         "SELECT name FROM sqlite_master WHERE type = 'trigger'",
       );
@@ -193,6 +191,37 @@ void main() {
     await db.delete('messages', where: 'msg_uid = ?', whereArgs: ['m1']);
     expect(await db.query('fx_owed'), isEmpty);
   }, skip: skip);
+
+  test(
+    'one big effect a reactor every ten seconds, the rest are taps',
+    () async {
+      var now = 1000000;
+      bigEffectClock = () => now;
+      forgetBigEffects();
+      addTearDown(() {
+        bigEffectClock = () => DateTime.now().millisecondsSinceEpoch;
+        forgetBigEffects();
+      });
+      Future<void> held(String uid, String who) => oweReplay(
+        d,
+        ReactionFrame(targetUid: uid, emoji: '\u2764\uFE0F', big: true),
+        who,
+      );
+      Future<List<Object?>> owed() async => [
+        for (final r in await db.query('fx_owed', orderBy: 'msg_uid'))
+          '${r['msg_uid']}/${r['reactor']}',
+      ];
+      await held('m1', 'bob');
+      await held('m2', 'bob');
+      // someone else's own is theirs
+      await held('m3', 'carol');
+      expect(await owed(), ['m1/bob', 'm3/carol']);
+      now += kBigEffectGap.inMilliseconds;
+      await held('m4', 'bob');
+      expect(await owed(), ['m1/bob', 'm3/carol', 'm4/bob']);
+    },
+    skip: skip,
+  );
 
   test('at most the newest kReplayMost are kept', () async {
     for (var i = 0; i < kReplayMost + 5; i++) {
