@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.3] - unreleased
+
+### Added
+- tap a photo you picked to see it full size before you send it.
+
+### Fixed
+- a photo or file waiting for the connection says "Connecting…" instead of showing only a clock.
+
 ## [0.6.2] - unreleased
 
 ### Added
