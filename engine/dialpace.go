@@ -593,9 +593,12 @@ func (t *paceTicket) waitTor(ctx context.Context) error {
 	case <-t.ok:
 		return nil
 	case <-ctx.Done():
-		t.done()
+		// out of the line and its place given back under one lock: a
+		// place freed in between must not grant it after it left
 		torLine.Lock()
 		torLine.q = slices.DeleteFunc(torLine.q, func(x *paceTicket) bool { return x == t })
+		t.releaseLocked()
+		torRunLocked()
 		torLine.Unlock()
 		return ctx.Err()
 	case <-bound:
@@ -631,14 +634,23 @@ func (t *paceTicket) done() {
 		return
 	}
 	torLine.Lock()
-	if t.held {
-		t.held = false
-		if t.gen == torLine.gen {
-			torLine.out--
-			torRunLocked()
-		}
+	if t.releaseLocked() {
+		torRunLocked()
 	}
 	torLine.Unlock()
+}
+
+// under torLine: t's place no longer counts. true when it did
+func (t *paceTicket) releaseLocked() bool {
+	if !t.held {
+		return false
+	}
+	t.held = false
+	if t.gen != torLine.gen {
+		return false
+	}
+	torLine.out--
+	return true
 }
 
 // the open chat joining a tor dial still in line: it goes now

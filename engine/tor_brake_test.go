@@ -380,3 +380,35 @@ func TestTorLineDrainsAWaveGapped(t *testing.T) {
 		t.Fatal("the gap outlived its backlog")
 	}
 }
+
+// waits cancelled while places free: every place comes back, none is held
+// by a ticket that left (each cancel leaves the line and gives its place
+// back under one lock)
+func TestTorLineCancelsGiveEveryPlaceBack(t *testing.T) {
+	useStandIns(t, modePrivate, nil)
+	torCapOn(t, 1)
+	own := "wss://relay.kryfo.app"
+	setRelays([]string{own})
+	clearTestHosts.Clear()
+	for i := 0; i < 5000; i++ {
+		holder := paceJoin(batchLaneForTest(1), own, paceRest)
+		if err := holder.wait(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		ctx, cancel := context.WithCancel(context.Background())
+		w := paceJoin(batchLaneForTest(2), own, paceRest)
+		errc := make(chan error, 1)
+		go func() { errc <- w.wait(ctx) }()
+		// the holder's place frees as the waiter's runner ends
+		freed := make(chan struct{})
+		go func() { holder.done(); close(freed) }()
+		cancel()
+		if err := <-errc; err == nil {
+			w.done()
+		}
+		<-freed
+		if out, waiting := torLineCounts(); out != 0 || waiting != 0 {
+			t.Fatalf("round %d: %d out, %d waiting after every dial ended", i, out, waiting)
+		}
+	}
+}
