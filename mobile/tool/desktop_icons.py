@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # writes the desktop icons from the scalable seal,
 # linux/icons/hicolor/scalable/apps/app.kryfo.Kryfo.svg: windows'
-# runner/resources/app_icon.ico (16 to 256, the taskbar, tray, setup and
-# uninstall all use it), the hicolor pngs and linux/kryfo.png (window, tray).
+# runner/resources/app_icon.ico (16 to 256, 20 and 40 for 125%; the taskbar,
+# tray, setup and uninstall all use it), the hicolor pngs and linux/kryfo.png
+# (window, tray).
 # small sizes get a bigger seal and bigger drops so both still read; the
 # groove ring goes at 24 px and below. needs pillow.
 #
@@ -27,7 +28,7 @@ HICOLOR = os.path.join(MOBILE, 'linux', 'icons', 'hicolor', '%dx%d', 'apps', 'ap
 TRAY = os.path.join(MOBILE, 'linux', 'kryfo.png')
 NS = '{http://www.w3.org/2000/svg}'
 
-ICO_SIZES = [16, 24, 32, 48, 64, 128, 256]
+ICO_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 HICOLOR_SIZES = [16, 22, 24, 32, 48, 64, 128, 256, 512]
 
 # per size: seal scale, an up-left shift (svg units after the seal scale) to
@@ -37,9 +38,11 @@ HICOLOR_SIZES = [16, 22, 24, 32, 48, 64, 128, 256, 512]
 # a pixel corner, the small one's on a pixel centre. 64 and up is the master.
 TUNE = {
     16: dict(scale=0.74, shift=(-1.2, -1.2), ring=False, drop=2.4, push=2.8, spread=5.0, snap=True),
+    20: dict(scale=0.78, shift=(-1.0, -1.0), ring=False, drop=1.9, push=3.0, spread=4.5, snap=True),
     22: dict(scale=0.78, shift=(-1.0, -1.0), ring=False, drop=1.8, push=3.0, spread=4.5, snap=True),
     24: dict(scale=0.78, shift=(-1.0, -1.0), ring=False, drop=1.9, push=2.8, spread=4.5, snap=True),
     32: dict(scale=0.74, ring=True, drop=1.5, push=2.2, spread=3.0, snap=True),
+    40: dict(scale=0.74, ring=True, drop=1.35, push=1.8, spread=2.2, snap=True),
     48: dict(scale=0.74, ring=True, drop=1.25, push=1.4, spread=1.5, snap=True),
 }
 MASTER = dict(scale=None, ring=True, drop=1.0, push=0.0, spread=0.0)
