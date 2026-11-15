@@ -25,6 +25,8 @@ const kText2 = Color(0xFFC8BFB2);
 const kText3 = Color(0xFF948A7E);
 const kAmber = Color(0xFFE58A2B);
 const kAmberSoft = Color(0x24E58A2B);
+// the tor graph's not-ready state is a status: it keeps the gold
+const kWarmGold = Color(0xFFF59E0B);
 const kGreen = Color(0xFF34D399);
 // the onion route's own colour, so three hops read differently from one
 const kViolet = Color(0xFFA78BFA);
@@ -566,7 +568,7 @@ class _ZigZagWarmupPainter extends CustomPainter {
     canvas.translate(dx, dy);
     canvas.scale(scale);
 
-    final accent = green ? kGreen : kAmber;
+    final accent = green ? kGreen : kWarmGold;
     final path = _curve();
 
     // base dim curve
@@ -628,7 +630,7 @@ class _ZigZagWarmupPainter extends CustomPainter {
   void _drawOnion(Canvas canvas, Offset c, int i) {
     final isActive = i == activeIdx;
     final isLit = lit.contains(i);
-    final accent = green ? kGreen : kAmber;
+    final accent = green ? kGreen : kWarmGold;
 
     final on = isActive ? glow : 0.0;
     if (on > 0) {
@@ -1217,5 +1219,5 @@ Color warmupLabelInk({required bool green, required bool on}) {
     return green ? HaloColors.greenText : HaloColors.warnText;
   }
   if (!on) return kText3;
-  return (green ? kGreen : kAmber).withValues(alpha: 0.7);
+  return (green ? kGreen : kWarmGold).withValues(alpha: 0.7);
 }
