@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import '../widgets/send_hold.dart';
 import '../widgets/hops.dart';
+import '../widgets/onion_peel.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
 import '../capture_watch.dart';
@@ -826,6 +827,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     _unwatchCaptures = captureWatch.watch(_captured);
     _memo = session.chatKey(widget.groupId);
     _tray.addListener(_trayMoved);
+    FirstOnion.warm(session.container.key(kOnionShownKey));
     chatShown(widget.groupId);
     showInChat.addListener(_showAsked);
     // a computer: the chat opens ready to type
@@ -2471,6 +2473,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     )..fresh = true;
     optimistic.preview = preview;
     Hops.sent(uid);
+    FirstOnion.sent(uid, session.container.key(kOnionShownKey));
     setState(() {
       _messages.add(optimistic);
       _normaliseMessages();
@@ -8068,6 +8071,8 @@ class _GroupBubble extends StatelessWidget {
                           ),
                         ),
                       ),
+                      // an identity's first send: its onion, beside
+                      if (isOut && Hops.due(m.msgUid)) onionBeside(m.msgUid!),
                       // hangs at the bubble's bottom edge on the sender's side
                       PositionedDirectional(
                         bottom: 0,

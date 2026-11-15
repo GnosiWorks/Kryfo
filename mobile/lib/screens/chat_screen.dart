@@ -30,6 +30,7 @@ import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
 import '../album.dart';
 import '../widgets/hops.dart';
+import '../widgets/onion_peel.dart';
 import '../widgets/file_stack.dart';
 import '../widgets/spoiler_cover.dart';
 import '../show_in_chat.dart';
@@ -1769,6 +1770,7 @@ class _ChatScreenState extends State<ChatScreen>
     _memo = session.chatKey(widget.peerHaloId);
     _tray.addListener(_trayMoved);
     chatShown(widget.peerHaloId);
+    FirstOnion.warm(session.container.key(kOnionShownKey));
     showInChat.addListener(_showAsked);
     if (onDesktop) DeskTrays.handedIn.addListener(_takeHandedIn);
     // a computer: the chat opens ready to type. the field takes it as soon
@@ -6049,6 +6051,7 @@ class _ChatScreenState extends State<ChatScreen>
       );
       msg.preview = preview;
       Hops.sent(msgUid);
+      FirstOnion.sent(msgUid, session.container.key(kOnionShownKey));
       onRow?.call(msg);
       void sealing(bool on) => _sealing += on ? 1 : -1;
 
@@ -10994,6 +10997,9 @@ class _Bubble extends StatelessWidget {
                                   ),
                                 ),
                               ),
+                            // an identity's first send: its onion, beside
+                            if (isOut && Hops.due(msg.msgUid))
+                              onionBeside(msg.msgUid!),
                           ],
                         ),
                       ),
