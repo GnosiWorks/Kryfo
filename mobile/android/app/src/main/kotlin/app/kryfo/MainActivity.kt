@@ -479,6 +479,24 @@ open class MainActivity : FlutterFragmentActivity() {
     // a player belongs to the screen that showed it
     private fun shortSideDp(): Int = resources.configuration.smallestScreenWidthDp
 
+    // what dart asks passes through Turn: a phone stays upright whatever
+    // size dart thinks it has
+    override fun setRequestedOrientation(requestedOrientation: Int) {
+        super.setRequestedOrientation(Turn.clamp(shortSideDp(), requestedOrientation))
+    }
+
+    // a fold closing is a size change this screen takes itself: no new
+    // onCreate, so the phone's upright is asked again here. dart asks for
+    // a tablet's turn from its own metrics
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!Turn.tablet(newConfig.smallestScreenWidthDp) &&
+            requestedOrientation != android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        ) {
+            super.setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+        }
+    }
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         videos?.releaseAll()
         pdfs?.releaseAll()
