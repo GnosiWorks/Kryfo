@@ -258,10 +258,34 @@ Future<T?> showDeskMenu<T>(
 }
 
 /// where a menu of [menu] goes in [area]: from the point down and to the
-/// end, flipped where the window ends, never past [pad] from an edge. a key
-/// opens it under the item, or over it where there is no room below
+/// end, flipped where the window ends, never past [pad] from an edge or
+/// into [safe] (a system bar, a cutout, a keyboard). a key opens it under
+/// the item, or over it where there is no room below
 @visibleForTesting
 Offset deskMenuSpot({
+  required Size area,
+  required Size menu,
+  Offset? point,
+  Rect? rect,
+  TextDirection dir = TextDirection.ltr,
+  double pad = 8,
+  EdgeInsets safe = EdgeInsets.zero,
+}) {
+  final o = _spotIn(
+    area: Size(
+      math.max(0, area.width - safe.horizontal),
+      math.max(0, area.height - safe.vertical),
+    ),
+    menu: menu,
+    point: point?.translate(-safe.left, -safe.top),
+    rect: rect?.shift(Offset(-safe.left, -safe.top)),
+    dir: dir,
+    pad: pad,
+  );
+  return o.translate(safe.left, safe.top);
+}
+
+Offset _spotIn({
   required Size area,
   required Size menu,
   Offset? point,
@@ -290,6 +314,18 @@ Offset deskMenuSpot({
   y = y.clamp(pad, math.max(pad, area.height - pad - menu.height));
   return Offset(x, y);
 }
+
+/// what a computer's menu keeps clear of: the system's bars and cutouts,
+/// and a keyboard on a touch screen
+EdgeInsets deskMenuSafe(MediaQueryData mq) => EdgeInsets.fromLTRB(
+  math.max(mq.padding.left, mq.viewPadding.left),
+  math.max(mq.padding.top, mq.viewPadding.top),
+  math.max(mq.padding.right, mq.viewPadding.right),
+  math.max(
+    math.max(mq.padding.bottom, mq.viewPadding.bottom),
+    mq.viewInsets.bottom,
+  ),
+);
 
 class _DeskMenuRoute<T> extends PopupRoute<T> {
   final Offset? point;
@@ -355,6 +391,7 @@ class _DeskMenuRoute<T> extends PopupRoute<T> {
             point: point,
             rect: rect,
             dir: Directionality.of(context),
+            safe: deskMenuSafe(MediaQuery.of(context)),
           ),
           child: DeskMenu(
             label: label,
@@ -395,7 +432,13 @@ class _Place extends SingleChildLayoutDelegate {
   final Offset? point;
   final Rect? rect;
   final TextDirection dir;
-  const _Place({required this.point, required this.rect, required this.dir});
+  final EdgeInsets safe;
+  const _Place({
+    required this.point,
+    required this.rect,
+    required this.dir,
+    this.safe = EdgeInsets.zero,
+  });
 
   static const pad = 8.0;
 
@@ -403,8 +446,8 @@ class _Place extends SingleChildLayoutDelegate {
   BoxConstraints getConstraintsForChild(BoxConstraints c) =>
       BoxConstraints.loose(
         Size(
-          math.max(0, c.maxWidth - 2 * pad),
-          math.max(0, c.maxHeight - 2 * pad),
+          math.max(0, c.maxWidth - 2 * pad - safe.horizontal),
+          math.max(0, c.maxHeight - 2 * pad - safe.vertical),
         ),
       );
 
@@ -416,11 +459,15 @@ class _Place extends SingleChildLayoutDelegate {
     rect: rect,
     dir: dir,
     pad: pad,
+    safe: safe,
   );
 
   @override
   bool shouldRelayout(_Place old) =>
-      old.point != point || old.rect != rect || old.dir != dir;
+      old.point != point ||
+      old.rect != rect ||
+      old.dir != dir ||
+      old.safe != safe;
 }
 
 /// the card itself: the reactions on top, the groups under them with a

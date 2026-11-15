@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../dlog.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import '../widgets/text_ground.dart';
 import '../widgets/fit_column.dart';
 import '../widgets/halo_buttons.dart';
 import '../widgets/motion.dart';
@@ -472,7 +473,8 @@ class DesktopLockApp extends StatelessWidget {
     locale: l10nLocale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    builder: (_, child) => deskFramed(child ?? const SizedBox.shrink()),
+    builder: (_, child) =>
+        AppTextGround(child: deskFramed(child ?? const SizedBox.shrink())),
     home: DesktopLockScreen(vault: vault, onOpen: onOpen, seal: seal),
   );
 }
@@ -491,7 +493,8 @@ class DesktopStopApp extends StatelessWidget {
     locale: l10nLocale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    builder: (_, child) => deskFramed(child ?? const SizedBox.shrink()),
+    builder: (_, child) =>
+        AppTextGround(child: deskFramed(child ?? const SizedBox.shrink())),
     home: Scaffold(
       backgroundColor: HaloColors.surface,
       body: SafeArea(
