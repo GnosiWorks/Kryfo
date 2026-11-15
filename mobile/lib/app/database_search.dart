@@ -207,12 +207,32 @@ Future<List<ChatHit>> chatHitsIn(
       "NOT (m.direction = 'in' AND (m.media_path IS NOT NULL OR "
           'm.file_path IS NOT NULL OR m.file_name IS NOT NULL))',
   ];
-  final rows = await db.rawQuery(
-    'SELECT m.id, m.written_at, m.sent_at FROM msg_fts '
+  final found = await db.rawQuery(
+    'SELECT m.id, m.written_at, m.sent_at, m.msg_uid, m.peer_id, '
+    'm.group_id, m.direction, m.plaintext FROM msg_fts '
     'JOIN messages m ON m.id = msg_fts.rowid WHERE ${where.join(' AND ')} '
     'ORDER BY msg_fts.rowid DESC LIMIT ?',
     [match, key, DateTime.now().millisecondsSinceEpoch, limit],
   );
+  // a word found only inside a spoiler is not a hit: the hit would show
+  // the spoiler's words are there
+  final masked = await maskSpoilerRows(db, found);
+  final words = [
+    for (final w
+        in match.replaceAll(RegExp(r'["*()]'), ' ').split(RegExp(r'\s+')))
+      if (w.isNotEmpty && w != 'AND' && w != 'OR' && w != 'NOT') indexText(w),
+  ];
+  final rows = [
+    for (var i = 0; i < found.length; i++)
+      if (identical(masked, found) ||
+          masked[i]['plaintext'] == found[i]['plaintext'] ||
+          words.every(
+            (w) => indexText(
+              masked[i]['plaintext'] as String? ?? '',
+            ).contains(w.trim()),
+          ))
+        found[i],
+  ];
   return [
     for (final r in rows) (id: (r['id'] as num).toInt(), at: rowWrittenAt(r)),
   ]..sort((a, b) => byWritten(a.at, a.id, b.at, b.id));

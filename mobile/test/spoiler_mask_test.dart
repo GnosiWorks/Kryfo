@@ -13,7 +13,13 @@ import 'package:kryfo/format/format_rows.dart';
 import 'package:kryfo/format/format_spans.dart';
 import 'package:kryfo/format/format_store.dart';
 import 'package:kryfo/main.dart'
-    show AppState, HaloDb, useDatabasesForTest, AppStateReceive, AppStateRoute;
+    show
+        AppState,
+        HaloDb,
+        useDatabasesForTest,
+        AppStateReceive,
+        AppStateRoute,
+        chatHitsIn;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/search.dart' show SearchKind;
@@ -199,6 +205,13 @@ void main() {
       expect(byPeer['bob'], _hidden);
       expect(byPeer['alice'], _hidden);
       expect(byPeer['mallory'], _said);
+    }, skip: skip);
+
+    test('in-chat search finds no word inside a spoiler', () async {
+      expect(await chatHitsIn(db, '"bruce"*', peerId: 'bob'), isEmpty);
+      expect(await chatHitsIn(db, '"killer"*', peerId: 'bob'), hasLength(1));
+      // another sender's twin has no spoiler: found
+      expect(await chatHitsIn(db, '"bruce"*', groupId: 'g1'), hasLength(1));
     }, skip: skip);
 
     test('the rows a linked computer\'s history copy takes', () async {
