@@ -16,6 +16,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
 import '../container.dart';
+import '../format/format_rows.dart' show maskSpoilerRows;
 import '../router.dart' show hiddenChatIds;
 import '../voice_format.dart' show isVoiceName;
 import 'history_ffi.dart';
@@ -556,14 +557,15 @@ Future<HistoryOutgoing> exportHistory({
         );
         if (page.isEmpty) break;
         after = page.last['id'] as int;
-        final keep = [
+        // the copy carries plain words only: a spoiler's are not among them
+        final keep = await maskSpoilerRows(db, [
           for (final m in page)
             // timed messages burn where they are
             if (m['burn_at'] == null &&
                 m['burn_secs'] == null &&
                 (m['burn_unseen'] ?? 0) == 0)
               m,
-        ];
+        ]);
         final uids = [
           for (final m in keep)
             if (m['msg_uid'] case final String u) u,

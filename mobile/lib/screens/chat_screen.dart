@@ -1749,12 +1749,29 @@ class _ChatScreenState extends State<ChatScreen>
     showHaloToast(context, captureLine(what));
   }
 
+  // a quote's words wait for its spoilers to be read: shown once they are
+  bool _formatsWait = false;
+  void _formatsIn() {
+    if (!_formatsWait || !mounted) return;
+    _formatsWait = false;
+    setState(() {});
+  }
+
+  // [text] of [m] with its spoilers hidden, or a wait until they are read
+  String _spoilerSafe(FormatKey? k, String text) {
+    final shown = formatCache.masked(k, text);
+    if (shown != null) return shown;
+    _formatsWait = true;
+    return '\u2026';
+  }
+
   @override
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
     // the hold menu's first-time pill asks without waiting
     OnceTold.warm(kReactHoldTold);
+    formatCache.addListener(_formatsIn);
     _memo = session.chatKey(widget.peerHaloId);
     _tray.addListener(_trayMoved);
     chatShown(widget.peerHaloId);
@@ -6659,7 +6676,15 @@ class _ChatScreenState extends State<ChatScreen>
           quoted = l10n.stickerLabel;
           quotedSticker = original.sticker;
         } else if (original.text.isNotEmpty) {
-          quoted = original.text;
+          quoted = _spoilerSafe(
+            bubbleFormatKey(
+              original.msgUid,
+              widget.peerHaloId,
+              out: original.direction == 'out',
+              from: widget.peerHaloId,
+            ),
+            original.text,
+          );
         } else if (_albums.runOf(original) != null) {
           quoted = l10n.albumQuoted;
         } else if (original.mediaPath != null) {
@@ -6904,6 +6929,7 @@ class _ChatScreenState extends State<ChatScreen>
 
   @override
   void dispose() {
+    formatCache.removeListener(_formatsIn);
     // a sound of this chat stops with it
     final playing = SoundPlayer.instance.item?.path;
     if (playing != null && _messages.any((m) => m.filePath == playing)) {
@@ -8609,6 +8635,15 @@ class _ChatScreenState extends State<ChatScreen>
                 child: _replyTo != null && !_blocked
                     ? _ReplyQuoteBar(
                         target: _replyTo!,
+                        shown: _spoilerSafe(
+                          bubbleFormatKey(
+                            _replyTo!.msgUid,
+                            widget.peerHaloId,
+                            out: _replyTo!.direction == 'out',
+                            from: widget.peerHaloId,
+                          ),
+                          _replyTo!.text,
+                        ),
                         onCancel: () {
                           setState(() => _replyTo = null);
                           _keepDraft();
@@ -9791,6 +9826,14 @@ class _Bubble extends StatelessWidget {
   final _Msg msg;
   // the peer's id: whose chat it is, for the formatting's key
   final String chat;
+
+  // whose ranges the words are drawn with
+  FormatKey? get _fkey => bubbleFormatKey(
+    msg.msgUid,
+    chat,
+    out: msg.direction == 'out',
+    from: chat,
+  );
   final void Function(_Msg)? onRetry;
   // a file's ring: stops it on its way
   final void Function(_Msg)? onStop;
@@ -9854,7 +9897,8 @@ class _Bubble extends StatelessWidget {
   // the newest of ours: the only one that spells Delivered
   final bool newestOut;
   const _Bubble({
-    this.chat = '',    required this.msg,
+    this.chat = '',
+    required this.msg,
     this.newestOut = false,
     this.translation,
     this.transcripts,
@@ -9902,8 +9946,14 @@ class _Bubble extends StatelessWidget {
     // amber behind them
     final base = HaloType.message(onAmber: isOut && !image);
     if (query.isEmpty && plainLinks) {
-      final t = words ?? msg.text;
-      return Text(t, style: withHan(base, t), textDirection: writtenDir(t));
+      return ListenableBuilder(
+        listenable: formatCache,
+        builder: (context, _) {
+          // drawn plain, but a spoiler's words stay hidden
+          final t = words ?? formatCache.masked(_fkey, msg.text) ?? '';
+          return Text(t, style: withHan(base, t), textDirection: writtenDir(t));
+        },
+      );
     }
     if (query.isEmpty) {
       final linkColor = (isOut && !image)
@@ -9928,13 +9978,19 @@ class _Bubble extends StatelessWidget {
         ),
       );
     }
-    final text = msg.text;
-    return Text.rich(
-      TextSpan(
-        style: withHan(base, text),
-        children: searchLit(text, query, onAmber: isOut && !image),
-      ),
-      textDirection: writtenDir(text),
+    return ListenableBuilder(
+      listenable: formatCache,
+      builder: (context, _) {
+        // a hit shows no spoiler's words
+        final text = formatCache.masked(_fkey, msg.text) ?? '';
+        return Text.rich(
+          TextSpan(
+            style: withHan(base, text),
+            children: searchLit(text, query, onAmber: isOut && !image),
+          ),
+          textDirection: writtenDir(text),
+        );
+      },
     );
   }
 
@@ -11424,7 +11480,13 @@ const kCaptionCorner = 10.0;
 class _ReplyQuoteBar extends StatelessWidget {
   final _Msg target;
   final VoidCallback onCancel;
-  const _ReplyQuoteBar({required this.target, required this.onCancel});
+  // its words as they may show: no spoiler's
+  final String? shown;
+  const _ReplyQuoteBar({
+    required this.target,
+    required this.onCancel,
+    this.shown,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -11473,7 +11535,7 @@ class _ReplyQuoteBar extends StatelessWidget {
                   )
                 else
                   Text(
-                    target.text,
+                    shown ?? target.text,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.sans(

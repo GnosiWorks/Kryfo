@@ -811,6 +811,14 @@ extension AppStateOwn on AppState {
       sentAt: now,
       writtenAt: written,
     );
+    // its formatting, as my other device sent it: a spoiler stays hidden here
+    if (sticker == null && shown == env.message) {
+      await keepArrivedFormat(
+        db,
+        formatKey(uid, formatChatOf(chat.id, group), from: ''),
+        env.format,
+      );
+    }
     if (sliced) await db.dropMediaChunks(uid);
     return true;
   }

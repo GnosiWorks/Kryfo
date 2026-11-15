@@ -1513,7 +1513,8 @@ extension AppStateArrivals on AppState {
     // the face a banner in the app may show: none for a line naming no one
     String? face;
     var request = false;
-    final shownText = edited ?? env.message;
+    // a spoiler's words never reach the shade, a banner or a toast
+    final shownText = edited ?? maskSpoilers(env.message, env.format);
     // the name given to them here. android keeps titles in its history, so
     // with none given it says someone, never their id
     final them = await db.getContact(senderHaloId);

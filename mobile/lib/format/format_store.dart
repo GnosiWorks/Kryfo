@@ -14,10 +14,9 @@ import 'format_spans.dart';
 class FormatCache extends ChangeNotifier {
   FormatCache({this.read = formatsFor});
 
-  // the session's rows for these messages and their words
-  final Future<Map<FormatKey, List<FormatSpan>>> Function(
-    Map<FormatKey, String>,
-  )
+  // the session's rows for these messages and their words. a test may put
+  // its own in
+  Future<Map<FormatKey, List<FormatSpan>>> Function(Map<FormatKey, String>)
   read;
 
   // by message and the words it was read against: two bubbles that ask with
@@ -40,6 +39,20 @@ class FormatCache extends ChangeNotifier {
     if (_want.add((k, text))) _ask();
     return const [];
   }
+
+  /// whether [k] over [text] was read: until then a spoiler in it is not
+  /// known, and what shows its words waits
+  bool known(FormatKey? k, String text) {
+    if (k == null || text.isEmpty || _kept.containsKey((k, text))) return true;
+    _waits = true;
+    of(k, text);
+    return false;
+  }
+
+  /// [text] with the spoilers of [k] hidden (maskSpoilers), or null while
+  /// they are not read yet
+  String? masked(FormatKey? k, String text) =>
+      known(k, text) ? maskSpoilers(text, of(k, text)) : null;
 
   /// what a send of ours just kept, so the bubble draws it at once
   void put(FormatKey k, String text, List<FormatSpan> spans) {

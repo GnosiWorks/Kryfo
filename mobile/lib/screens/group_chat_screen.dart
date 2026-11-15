@@ -815,12 +815,29 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     showHaloToast(context, captureLine(what));
   }
 
+  // a quote's words wait for its spoilers to be read: shown once they are
+  bool _formatsWait = false;
+  void _formatsIn() {
+    if (!_formatsWait || !mounted) return;
+    _formatsWait = false;
+    setState(() {});
+  }
+
+  // [text] of [m] with its spoilers hidden, or a wait until they are read
+  String _spoilerSafe(FormatKey? k, String text) {
+    final shown = formatCache.masked(k, text);
+    if (shown != null) return shown;
+    _formatsWait = true;
+    return '\u2026';
+  }
+
   @override
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
     // the hold menu's first-time pill asks without waiting
     OnceTold.warm(kReactHoldTold);
+    formatCache.addListener(_formatsIn);
     _memo = session.chatKey(widget.groupId);
     _tray.addListener(_trayMoved);
     chatShown(widget.groupId);
@@ -2134,7 +2151,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       } else if (orig.poll != null) {
         quoted = l10n.pollPreview(orig.text);
       } else if (orig.text.isNotEmpty) {
-        quoted = orig.text;
+        quoted = _spoilerSafe(
+          bubbleFormatKey(
+            orig.msgUid,
+            widget.groupId,
+            out: orig.direction == 'out',
+            from: orig.sender,
+            group: true,
+          ),
+          orig.text,
+        );
       } else if (_albums.runOf(orig) != null) {
         quoted = l10n.albumQuoted;
       } else if (orig.mediaPath != null) {
@@ -5450,6 +5476,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   @override
   void dispose() {
+    formatCache.removeListener(_formatsIn);
     chatGone(widget.groupId);
     showInChat.removeListener(_showAsked);
     _slow.dispose();
@@ -5874,6 +5901,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 child: _replyTo != null
                     ? _ReplyQuoteBar(
                         target: _replyTo!,
+                        shown: _spoilerSafe(
+                          bubbleFormatKey(
+                            _replyTo!.msgUid,
+                            widget.groupId,
+                            out: _replyTo!.direction == 'out',
+                            from: _replyTo!.sender,
+                            group: true,
+                          ),
+                          _replyTo!.text,
+                        ),
                         onCancel: () {
                           setState(() => _replyTo = null);
                           _keepDraft();
@@ -6376,7 +6413,13 @@ class _Header extends StatelessWidget {
 class _ReplyQuoteBar extends StatelessWidget {
   final _GMsg target;
   final VoidCallback onCancel;
-  const _ReplyQuoteBar({required this.target, required this.onCancel});
+  // its words as they may show: no spoiler's
+  final String? shown;
+  const _ReplyQuoteBar({
+    required this.target,
+    required this.onCancel,
+    this.shown,
+  });
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -6412,7 +6455,7 @@ class _ReplyQuoteBar extends StatelessWidget {
                   )
                 else
                   Text(
-                    target.text,
+                    shown ?? target.text,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.sans(size: 12.5, color: HaloColors.text),
@@ -6900,6 +6943,15 @@ class _GroupBubble extends StatelessWidget {
   final _GMsg m;
   // the group's id, for the formatting's key
   final String groupId;
+
+  // whose ranges the words are drawn with
+  FormatKey? get _fkey => bubbleFormatKey(
+    m.msgUid,
+    groupId,
+    out: m.direction == 'out',
+    from: m.sender,
+    group: true,
+  );
   final bool showSender;
   final String? senderBadge;
   final String? quotedText;
@@ -8045,8 +8097,11 @@ class _GroupBubble extends StatelessWidget {
   }
 
   // the words of a message, or of its translation in their place
-  Widget _words(String text, bool isOut) {
+  // [translated]: the words of a translation, drawn plain, as the ranges
+  // were put on other words
+  Widget _words(String text, bool isOut, {bool translated = false}) {
     final onAmberText = isOut && m.mediaPath == null;
+    final fkey = translated ? null : _fkey;
     return Padding(
       padding: m.mediaPath != null
           ? const EdgeInsets.fromLTRB(4, 6, 4, 0)
@@ -8055,21 +8110,22 @@ class _GroupBubble extends StatelessWidget {
       // a kryfo link is drawn as one,
       // otherwise @three-words in amber
       child: query.isNotEmpty
-          ? Text.rich(
-              TextSpan(
-                style: withHan(_bodyStyle(isOut), text),
-                children: searchLit(text, query, onAmber: onAmberText),
-              ),
-              textDirection: writtenDir(text),
+          ? ListenableBuilder(
+              listenable: formatCache,
+              builder: (context, _) {
+                // a hit shows no spoiler's words
+                final shown = formatCache.masked(fkey, text) ?? '';
+                return Text.rich(
+                  TextSpan(
+                    style: withHan(_bodyStyle(isOut), shown),
+                    children: searchLit(shown, query, onAmber: onAmberText),
+                  ),
+                  textDirection: writtenDir(shown),
+                );
+              },
             )
           : FormattedBody(
-              fkey: bubbleFormatKey(
-                m.msgUid,
-                groupId,
-                out: m.direction == 'out',
-                from: m.sender,
-                group: true,
-              ),
+              fkey: fkey,
               text: text,
               style: _bodyStyle(isOut),
               onAmber: onAmberText,

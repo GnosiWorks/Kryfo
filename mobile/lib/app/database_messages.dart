@@ -909,7 +909,7 @@ mixin _MessageRows {
     final rows = await db.rawQuery('''
       SELECT m.peer_id, m.direction, m.plaintext, m.media_path, m.file_name,
              m.sent_at, m.written_at, m.sticker, m.burn_secs, m.burn_at,
-             m.burn_unseen
+             m.burn_unseen, m.msg_uid, m.group_id
       FROM messages m
       WHERE m.id IN (
         SELECT (
@@ -920,7 +920,9 @@ mixin _MessageRows {
         FROM (SELECT DISTINCT peer_id FROM messages WHERE group_id IS NULL) p
       )
     ''');
-    return {for (final r in rows) r['peer_id'] as String: r};
+    // the line on home shows no spoiler's words
+    final shown = await maskSpoilerRows(db, rows);
+    return {for (final r in shown) r['peer_id'] as String: r};
   }
 
   // the newest row per group, for its row on home: who wrote it and what.
@@ -930,7 +932,7 @@ mixin _MessageRows {
     final rows = await db.rawQuery('''
       SELECT m.group_id, m.peer_id, m.direction, m.plaintext, m.media_path,
              m.file_name, m.sent_at, m.written_at, m.sticker, m.burn_secs,
-             m.burn_at, m.burn_unseen, m.poll
+             m.burn_at, m.burn_unseen, m.poll, m.msg_uid
       FROM messages m
       WHERE m.id IN (
         SELECT (
@@ -942,7 +944,8 @@ mixin _MessageRows {
               WHERE group_id IS NOT NULL) g
       )
     ''');
-    return {for (final r in rows) r['group_id'] as String: r};
+    final shown = await maskSpoilerRows(db, rows);
+    return {for (final r in shown) r['group_id'] as String: r};
   }
 
   // what a 1:1 chat shared, newest first: its photos, files, voice notes and

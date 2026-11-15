@@ -90,6 +90,44 @@ FormatKey? formatKeyOfRow(Map<String, Object?> r) {
   );
 }
 
+/// what stands for a spoiler's words where they cannot be drawn hidden: a
+/// notification, a chat's line on home, a quote, a search hit. the same
+/// length for any words, so it does not tell how long they were
+const kSpoilerMask = '\u2592\u2592\u2592\u2592';
+
+bool _lowAt(String t, int i) =>
+    i > 0 &&
+    i < t.length &&
+    (t.codeUnitAt(i) & 0xFC00) == 0xDC00 &&
+    (t.codeUnitAt(i - 1) & 0xFC00) == 0xD800;
+
+/// [text] with each of its spoilers' words swapped for kSpoilerMask. an edge
+/// inside an emoji's pair moves out, so no half of one shows
+String maskSpoilers(String text, List<FormatSpan> spans) {
+  final hidden = [
+    for (final s in spans)
+      if (s.type == Fmt.spoiler && s.start < text.length) s,
+  ]..sort((a, b) => a.start.compareTo(b.start));
+  if (hidden.isEmpty) return text;
+  final out = StringBuffer();
+  var at = 0;
+  for (final s in hidden) {
+    var a = s.start, b = s.end > text.length ? text.length : s.end;
+    if (_lowAt(text, a)) a--;
+    if (_lowAt(text, b)) b++;
+    if (a < at) {
+      if (b > at) at = b;
+      continue;
+    }
+    out
+      ..write(text.substring(at, a))
+      ..write(kSpoilerMask);
+    at = b;
+  }
+  out.write(text.substring(at));
+  return out.toString();
+}
+
 /// an address a link may carry: http or https with a host, nothing else
 String? linkUrlOk(String raw) {
   final s = raw.trim();

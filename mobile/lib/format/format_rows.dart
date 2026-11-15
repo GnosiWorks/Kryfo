@@ -3,6 +3,7 @@
 // table is made on first use and goes with its message: a delete, a burn or
 // an unsend takes it, and an edit, which only carries plain words, drops it
 import 'dart:convert';
+import 'dart:math' show min;
 
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
@@ -175,4 +176,59 @@ Future<Map<FormatKey, List<FormatSpan>>> formatsFor(
     dlog('format: chat not read (${e.runtimeType})');
   }
   return out;
+}
+
+/// [rows] of messages (msg_uid, peer_id, group_id, direction and [col]) with
+/// their spoilers hidden in [col], as kept in [schema] of [db]. a row with
+/// none comes back as it was; a store with no formatting yet has none
+Future<List<Map<String, Object?>>> maskSpoilerRows(
+  DatabaseExecutor db,
+  List<Map<String, Object?>> rows, {
+  String schema = 'main',
+  String col = 'plaintext',
+}) async {
+  final keys = <FormatKey>{for (final r in rows) ?formatKeyOfRow(r)};
+  if (keys.isEmpty) return rows;
+  final has = await db.rawQuery(
+    "SELECT 1 FROM $schema.sqlite_master WHERE type = 'table' "
+    "AND name = 'msg_format'",
+  );
+  if (has.isEmpty) return rows;
+  final cols = await db.rawQuery('PRAGMA $schema.table_info(msg_format)');
+  // the first shape is moved over on first use; until then nothing is sure
+  if (!cols.any((c) => c['name'] == 'chat')) return rows;
+  final kept = <FormatKey, Object?>{};
+  final uids = {for (final k in keys) k.uid}.toList();
+  for (var i = 0; i < uids.length; i += 400) {
+    final part = uids.sublist(i, min(i + 400, uids.length));
+    for (final r in await db.rawQuery(
+      'SELECT msg_uid, chat, sender, f FROM $schema.msg_format '
+      "WHERE f LIKE '%\"${Fmt.spoiler}\"%' AND msg_uid IN "
+      '(${List.filled(part.length, '?').join(',')})',
+      part,
+    )) {
+      kept[(
+            uid: r['msg_uid'] as String,
+            chat: r['chat'] as String,
+            from: r['sender'] as String,
+          )] =
+          r['f'];
+    }
+  }
+  if (kept.isEmpty) return rows;
+  return [
+    for (final r in rows)
+      if (kept[formatKeyOfRow(r)] case final String f when r[col] is String)
+        {...r, col: _masked(r[col] as String, f)}
+      else
+        r,
+  ];
+}
+
+String _masked(String text, String f) {
+  try {
+    return maskSpoilers(text, spansFromWire(jsonDecode(f), text));
+  } catch (_) {
+    return text;
+  }
 }

@@ -7,6 +7,8 @@ import 'format_spans.dart';
 import 'format_store.dart';
 
 export 'format_controller.dart' show FormatController;
+export 'format_store.dart' show formatCache;
+export 'format_spans.dart' show FormatKey;
 export 'format_toolbar.dart' show FormatBarAnchor;
 export 'formatted_text.dart' show FormattedBody;
 

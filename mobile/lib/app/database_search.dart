@@ -48,7 +48,12 @@ mixin _SearchRows {
     SearchKind kind, {
     int limit = 300,
   }) async {
-    final rows = await runSearchQuery(await open(), match, kind, limit: limit);
+    final db = await open();
+    // a hit shows no spoiler's words
+    final rows = await maskSpoilerRows(
+      db,
+      await runSearchQuery(db, match, kind, limit: limit),
+    );
     // the newest that came, shown in the chats' order
     return [...rows]..sort(
       (a, b) => byWritten(
