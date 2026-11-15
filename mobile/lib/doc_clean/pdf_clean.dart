@@ -198,9 +198,9 @@ class _Lex {
     if (w == 'true') return true;
     if (w == 'false') return false;
     if (w == 'null') return const PNull();
-    if (RegExp(r'^[+-]?(\d+\.?\d*|\.\d+)$').hasMatch(w)) {
+    if (_isNumber(w)) {
       // an integer may be the start of a reference: n g R
-      if (RegExp(r'^\d+$').hasMatch(w)) {
+      if (_isDigits(w, 0)) {
         final save = p;
         skipWs();
         final s2 = p;
@@ -222,6 +222,34 @@ class _Lex {
       return PNum(w);
     }
     throw FormatException('token $w');
+  }
+
+  // [+-]?(\d+\.?\d*|\.\d+) by hand: the regex backtracks quadratically on
+  // a long word of digits that is no number
+  static bool _isNumber(String w) {
+    var i = 0;
+    if (i < w.length && (w.codeUnitAt(i) == 43 || w.codeUnitAt(i) == 45)) i++;
+    var digits = 0, dots = 0;
+    for (; i < w.length; i++) {
+      final c = w.codeUnitAt(i);
+      if (c >= 48 && c <= 57) {
+        digits++;
+      } else if (c == 46 && dots == 0) {
+        dots++;
+      } else {
+        return false;
+      }
+    }
+    return digits > 0;
+  }
+
+  static bool _isDigits(String w, int from) {
+    if (w.length <= from) return false;
+    for (var i = from; i < w.length; i++) {
+      final c = w.codeUnitAt(i);
+      if (c < 48 || c > 57) return false;
+    }
+    return true;
   }
 
   PName _name() {
@@ -327,7 +355,8 @@ class _Pdf {
   final Map<int, _Entry> xref = {};
   PDict trailer = PDict({});
   final Map<int, Object> _cache = {};
-  final Map<int, List<(int, int)>> _objStmIndex = {};
+  final Map<int, Map<int, int>> _objStmIndex = {};
+  List<int>? _endstreams;
   final Map<int, Uint8List> _objStmData = {};
   Map<int, int>? _scanned;
   int _decoded = 0;
@@ -513,13 +542,35 @@ class _Pdf {
         _endstreamNear(s + len)) {
       return len;
     }
-    // a wrong length: the data runs up to the endstream keyword
-    final e = _find('endstream', s);
+    // a wrong length: the data runs up to the endstream keyword. found in
+    // one walk over the file, not once per stream
+    final e = _endstreamFrom(s);
     if (e < 0) throw const FormatException('endstream');
     var end = e;
     if (end > s && b[end - 1] == 10) end--;
     if (end > s && b[end - 1] == 13) end--;
     return end - s;
+  }
+
+  int _endstreamFrom(int s) {
+    final all = _endstreams ??= [
+      for (
+        var at = _find('endstream', 0);
+        at >= 0;
+        at = _find('endstream', at + 9)
+      )
+        at,
+    ];
+    var lo = 0, hi = all.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (all[mid] < s) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    return lo < all.length ? all[lo] : -1;
   }
 
   bool _endstreamNear(int at) {
@@ -654,19 +705,19 @@ class _Pdf {
         throw const FormatException('objstm');
       }
       final l = _Lex(data, 0);
-      idx = <(int, int)>[];
+      // by number, the first one wins as a reader takes it
+      idx = <int, int>{};
       for (var i = 0; i < count; i++) {
         final num = int.parse(l.word());
         final off = int.parse(l.word());
-        idx.add((num, first + off));
+        idx.putIfAbsent(num, () => first + off);
       }
       _objStmIndex[stm] = idx;
       _objStmData[stm] = data;
     }
-    for (final (num, off) in idx) {
-      if (num == n) return _Lex(data, off).obj();
-    }
-    return const PNull();
+    final off = idx[n];
+    if (off == null) return const PNull();
+    return _Lex(data, off).obj();
   }
 
   Uint8List _raw(PStream s) =>

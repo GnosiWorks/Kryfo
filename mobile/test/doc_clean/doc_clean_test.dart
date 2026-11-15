@@ -126,6 +126,28 @@ void main() {
       },
     );
 
+    test('a clean past its time is killed and asks, nothing left', () async {
+      final was = docCleanLimit;
+      docCleanLimit = (_) => Duration.zero;
+      try {
+        final src = File('${tmp.path}/in.pdf')..writeAsBytesSync(_pdf());
+        final dest = '${tmp.path}/out.pdf';
+        final r = await copyForSend(src.path, dest, name: 'a.pdf', cache: tmp);
+        expect(r.path, isNull);
+        expect(r.asks, isTrue);
+        expect(r.doc, isTrue);
+        expect(r.photo, isFalse);
+        expect(File(dest).existsSync(), isFalse);
+        final copies = Directory('${tmp.path}/$kSaveCopies');
+        expect(
+          copies.existsSync() ? copies.listSync(recursive: true) : const [],
+          isEmpty,
+        );
+      } finally {
+        docCleanLimit = was;
+      }
+    });
+
     test('a file of no kind it knows goes as it is, nothing asked', () async {
       final src = File('${tmp.path}/a.txt')..writeAsStringSync('by Jane Doe');
       final r = await copyForSend(
@@ -562,6 +584,93 @@ void main() {
     });
   });
 
+  group('hostile time', () {
+    // each of these took minutes to hours before the walks were linear
+    Duration took(void Function() f) {
+      final sw = Stopwatch()..start();
+      f();
+      return sw.elapsed;
+    }
+
+    const quick = Duration(seconds: 5);
+
+    test('a long run of spaces in a part cleans in time', () {
+      final b = _zip({
+        '[Content_Types].xml': _ct,
+        '_rels/.rels': _rels,
+        'word/document.xml':
+            '<w:document xmlns:w="w"><w:body><w:p><w:r><w:t>a${' ' * 400000}b</w:t></w:r></w:p></w:body></w:document>',
+      });
+      late DocCut cut;
+      expect(took(() => cut = _clean(DocKind.ooxml, b)), lessThan(quick));
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+    });
+
+    test('openings that never close end fast, cleaned or refused', () {
+      final rels = _zip({
+        '[Content_Types].xml': _ct,
+        '_rels/.rels': '<Relationships>${'<Relationship ' * 100000}',
+        'word/document.xml': _doc,
+      });
+      late DocCut cut;
+      expect(took(() => cut = _clean(DocKind.ooxml, rels)), lessThan(quick));
+      expect(cut.fail, DocFail.unreadable);
+      final rsids = _zip({
+        '[Content_Types].xml': _ct,
+        '_rels/.rels': _rels,
+        'word/document.xml': _doc,
+        'word/settings.xml': '<w:settings>${'<w:rsids>' * 100000}',
+      });
+      expect(took(() => cut = _clean(DocKind.ooxml, rsids)), lessThan(quick));
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+      final props = _zip({
+        '[Content_Types].xml': _ct,
+        '_rels/.rels': _rels,
+        'docProps/core.xml': '<cp:coreProperties>${'<dc:title>' * 100000}',
+        'word/document.xml': _doc,
+      });
+      expect(took(() => cut = _clean(DocKind.ooxml, props)), lessThan(quick));
+    });
+
+    test('streams with wrong lengths find their end in one walk', () {
+      const n = 20000;
+      final b = StringBuffer('%PDF-1.4\n');
+      b.write('1 0 obj\n<< /Type /Catalog /Pages 2 0 R /Foo [');
+      for (var i = 0; i < n; i++) {
+        b.write('${i + 4} 0 R ');
+      }
+      b.write('] >>\nendobj\n');
+      b.write('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+      b.write('3 0 obj\n<< /Type /Page /Parent 2 0 R >>\nendobj\n');
+      for (var i = 0; i < n; i++) {
+        b.write('${i + 4} 0 obj\n<< /Length 999999999 >>\nstream\nab\n');
+      }
+      b.write('endstream\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n');
+      final pdf = Uint8List.fromList(latin1.encode(b.toString()));
+      expect(took(() => _clean(DocKind.pdf, pdf)), lessThan(quick));
+    });
+
+    test('an object stream with many entries is looked up by number', () {
+      const n = 100000;
+      final pdf = _objStmPdf(n);
+      late DocCut cut;
+      expect(took(() => cut = _clean(DocKind.pdf, pdf)), lessThan(quick));
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+      expect(pdfPageCount(cut.out!.toBytes(MemorySource(pdf))), 1);
+    });
+
+    test('a long word of digits is no number, and no wait', () {
+      final pdf = Uint8List.fromList(
+        latin1.encode(
+          '%PDF-1.4\n1 0 obj\n${'1' * 300000}x\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n',
+        ),
+      );
+      late DocCut cut;
+      expect(took(() => cut = _clean(DocKind.pdf, pdf)), lessThan(quick));
+      expect(cut.ok, isFalse);
+    });
+  });
+
   test('the ask names a photo as a photo, and the toast lists each once', () {
     expect(docCantCleanLine(null, photo: true), l10n.docCantCleanPhoto);
     expect(
@@ -709,5 +818,64 @@ Uint8List _pdf({
     '${encrypt ? ' /Encrypt << /Filter /Standard /V 1 /R 2 >>' : ''} >>\nstartxref\n$xrefAt\n%%EOF\n',
   );
   expect(old, greaterThan(0));
+  return b.takeBytes();
+}
+
+/// a pdf whose objects 10.. sit in one object stream of [n] entries, all
+/// reached from the catalog, with an xref stream
+Uint8List _objStmPdf(int n) {
+  final b = BytesBuilder();
+  void put(String s) => b.add(latin1.encode(s));
+  final offs = <int, int>{};
+  put('%PDF-1.5\n');
+  final refs = StringBuffer();
+  for (var i = 0; i < n; i++) {
+    refs.write('${i + 10} 0 R ');
+  }
+  offs[1] = b.length;
+  put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R /Foo [$refs] >>\nendobj\n');
+  offs[2] = b.length;
+  put('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  offs[3] = b.length;
+  put('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 9 9] >>\nendobj\n');
+  final head = StringBuffer();
+  for (var i = 0; i < n; i++) {
+    head.write('${i + 10} ${i * 2} ');
+  }
+  final body = '1 ' * n;
+  final data = '$head$body';
+  offs[5] = b.length;
+  put(
+    '5 0 obj\n<< /Type /ObjStm /N $n /First ${head.length} /Length ${data.length} >>\nstream\n$data\nendstream\nendobj\n',
+  );
+  final x = BytesBuilder();
+  void row(int t, int a, int c) => x.add([
+    t,
+    a >> 24 & 0xff,
+    a >> 16 & 0xff,
+    a >> 8 & 0xff,
+    a & 0xff,
+    c >> 8 & 0xff,
+    c & 0xff,
+  ]);
+  final xrefAt = b.length;
+  for (var k = 0; k < 7; k++) {
+    if (k == 6) {
+      row(1, xrefAt, 0);
+    } else if (offs[k] != null) {
+      row(1, offs[k]!, 0);
+    } else {
+      row(0, 0, 0);
+    }
+  }
+  for (var i = 0; i < n; i++) {
+    row(2, 5, i);
+  }
+  final xs = x.takeBytes();
+  put(
+    '6 0 obj\n<< /Type /XRef /Size ${n + 10} /W [1 4 2] /Index [0 7 10 $n] /Root 1 0 R /Length ${xs.length} >>\nstream\n',
+  );
+  b.add(xs);
+  put('\nendstream\nendobj\nstartxref\n$xrefAt\n%%EOF\n');
   return b.takeBytes();
 }

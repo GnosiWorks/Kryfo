@@ -8,6 +8,7 @@
 // documents and songs (doc_clean/). a picture that cannot be drawn, and a
 // document or a song that cannot be cleaned, do not go unless the user
 // says they may, as they are
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
@@ -24,6 +25,7 @@ import 'meta/meta_reader.dart';
 import 'mp4_strip.dart';
 import 'shred.dart';
 import 'desktop/desktop_mode.dart' show onDesktop, runIsolated;
+import 'desktop/sealed_io.dart' show runSealedFor;
 import 'picture_convert.dart' show cleanJpegOf, kConvertMost, kDeskConvertMost;
 
 enum MediaClean { clean, notMedia, refused }
@@ -65,12 +67,42 @@ Future<MediaCleaned> cleanMediaFile(
   bool raw = false,
   bool docs = false,
 }) async {
+  final MediaCleaned media;
   try {
-    return await runIsolated(
-      () => cleanMediaFileHere(path, name: name, raw: raw, docs: docs),
+    media = await runIsolated(
+      () => cleanMediaFileHere(path, name: name, raw: raw),
     );
   } catch (_) {
     return MediaCleaned(MediaClean.refused, video: videoNameNeedsStrip(name));
+  }
+  if (!docs || raw || media.how != MediaClean.notMedia) return media;
+  // a document or a song in an isolate of its own, killed past its time:
+  // a crafted file must not keep the send (and a core) busy for hours
+  try {
+    final limit = docCleanLimit(await File(path).length());
+    return await runSealedFor(() => cleanDocHere(path, name), limit);
+  } on TimeoutException {
+    return const MediaCleaned(MediaClean.refused, doc: true);
+  } catch (_) {
+    return const MediaCleaned(MediaClean.refused);
+  }
+}
+
+/// how long a document or a song may take to clean: 20 s, and a second
+/// more for each MB. past it the clean is refused and the user asked
+@visibleForTesting
+Duration Function(int bytes) docCleanLimit = (bytes) =>
+    Duration(seconds: 20 + (bytes >> 20));
+
+/// the document and song part of a clean, as cleanMediaFileHere does it
+/// with docs, for a file that is no picture or video. never throws
+Future<MediaCleaned> cleanDocHere(String path, String name) async {
+  try {
+    return await _docPart(path, name);
+  } on FileSystemException {
+    return const MediaCleaned(MediaClean.refused, io: true, doc: true);
+  } catch (_) {
+    return const MediaCleaned(MediaClean.refused, doc: true);
   }
 }
 
@@ -108,7 +140,19 @@ Future<MediaCleaned> _clean(
       video: true,
     );
   }
-  if (docs && !raw && await bytesSayIsoAudio(path)) {
+  if (docs && !raw && await bytesSayIsoAudio(path)) return _docPart(path, name);
+  final ok = await stripPictureFile(path);
+  if (ok == null) return const MediaCleaned(MediaClean.refused);
+  if (!ok) {
+    return docs
+        ? _docPart(path, name)
+        : const MediaCleaned(MediaClean.notMedia);
+  }
+  return MediaCleaned(readsClean(path) ? MediaClean.clean : MediaClean.refused);
+}
+
+Future<MediaCleaned> _docPart(String path, String name) async {
+  if (await bytesSayIsoAudio(path)) {
     // an m4a is an mp4 with sound alone: the video cleaner walks it
     final had = mp4MetadataCountSync(path);
     final ok = stripMp4Sync(path) == true && mp4MetadataCountSync(path) == 0;
@@ -118,12 +162,7 @@ Future<MediaCleaned> _clean(
       removed: ok && had != null && had > 0 ? const {DocTrace.tags} : const {},
     );
   }
-  final ok = await stripPictureFile(path);
-  if (ok == null) return const MediaCleaned(MediaClean.refused);
-  if (!ok) {
-    return docs ? _doc(path, name) : const MediaCleaned(MediaClean.notMedia);
-  }
-  return MediaCleaned(readsClean(path) ? MediaClean.clean : MediaClean.refused);
+  return _doc(path, name);
 }
 
 MediaCleaned _doc(String path, String name) {

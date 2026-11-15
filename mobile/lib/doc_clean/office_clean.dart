@@ -211,17 +211,15 @@ class _Office {
     // word's revision session ids tie the file to the machine's edits
     s = _dropAttr(
       s,
+      // one space before it, not a run: \s+ in front is quadratic on a
+      // long run of spaces
       RegExp(
-        r'\s+w:rsid[A-Za-z]*\s*=\s*(?:"[^"]*"|'
+        r'\sw:rsid[A-Za-z]*\s*=\s*(?:"[^"]*"|'
         "'[^']*')",
       ),
       DocTrace.history,
     );
-    s = _dropElement(
-      s,
-      RegExp(r'<w:rsids\b[^>]*/>|<w:rsids\b[^>]*>.*?</w:rsids>', dotAll: true),
-      DocTrace.history,
-    );
+    s = _dropAll(s, 'w:rsids', DocTrace.history);
     // where a person signs in (an email, an account id)
     s = _dropElement(s, RegExp(r'<w15:presenceInfo\b[^>]*/>'), DocTrace.names);
     s = _dropElement(
@@ -266,25 +264,26 @@ class _Office {
     }
     if (name.endsWith('.rels')) {
       // the template a document was made from, by its path on the machine
-      s = _dropElement(
-        s,
-        RegExp(r'<Relationship\b[^>]*attachedTemplate[^>]*/>'),
-        DocTrace.paths,
-      );
-      for (final d in drop) {
-        s = s.replaceAll(
-          RegExp('<Relationship\\b[^>]*Target="/?${RegExp.escape(d)}"[^>]*/>'),
-          '',
-        );
-      }
+      s = _editAll(s, 'Relationship', (el, head) {
+        if (head.contains('attachedTemplate')) {
+          removed.add(DocTrace.paths);
+          return '';
+        }
+        for (final d in drop) {
+          if (head.contains('Target="$d"') || head.contains('Target="/$d"')) {
+            return '';
+          }
+        }
+        return null;
+      });
     }
     if (name == '[Content_Types].xml') {
-      for (final d in drop) {
-        s = s.replaceAll(
-          RegExp('<Override\\b[^>]*PartName="/${RegExp.escape(d)}"[^>]*/>'),
-          '',
-        );
-      }
+      s = _editAll(s, 'Override', (el, head) {
+        for (final d in drop) {
+          if (head.contains('PartName="/$d"')) return '';
+        }
+        return null;
+      });
     }
     return s;
   }
@@ -339,7 +338,7 @@ class _Office {
     s = _text1(s, 'dc:date', _when, DocTrace.dates);
     s = _dropAttr(
       s,
-      RegExp(r'\s+officeooo:(?:paragraph-)?rsid\s*=\s*"[^"]*"'),
+      RegExp(r'\sofficeooo:(?:paragraph-)?rsid\s*=\s*"[^"]*"'),
       DocTrace.history,
     );
     if (name == 'settings.xml') {
@@ -351,40 +350,43 @@ class _Office {
         s = _configBlank(s, item);
       }
       for (final item in const ['Rsid', 'RsidRoot']) {
-        s = s.replaceAllMapped(
-          RegExp(
-            '(<config:config-item\\b[^>]*config:name="$item"[^>]*>)(\\d+)(</config:config-item>)',
-          ),
-          (m) {
-            if (m.group(2) != '0') removed.add(DocTrace.history);
-            return '${m.group(1)}0${m.group(3)}';
-          },
-        );
+        s = _editAll(s, 'config:config-item', (el, head) {
+          if (el.length == head.length) return null;
+          if (!head.contains('config:name="$item"')) return null;
+          final v = el.substring(head.length, el.length - _configClose.length);
+          if (!RegExp(r'^\d+$').hasMatch(v)) return null;
+          if (v != '0') removed.add(DocTrace.history);
+          return '${head}0$_configClose';
+        });
       }
     }
     if (name == 'META-INF/manifest.xml') {
-      for (final d in drop) {
-        s = s.replaceAll(
-          RegExp(
-            '<manifest:file-entry\\b[^>]*manifest:full-path="${RegExp.escape(d)}"[^>]*/>',
-          ),
-          '',
-        );
-      }
+      s = _editAll(s, 'manifest:file-entry', (el, head) {
+        for (final d in drop) {
+          if (head.contains('manifest:full-path="$d"')) return '';
+        }
+        return null;
+      });
     }
     return s;
   }
 
-  String _configBlank(String s, String item) => s.replaceAllMapped(
-    RegExp(
-      '(<config:config-item\\b[^>]*config:name="$item"[^>]*>)([^<]*)(</config:config-item>)',
-    ),
-    (m) {
-      if (m.group(2)!.trim().isEmpty) return m.group(0)!;
-      removed.add(DocTrace.app);
-      return '${m.group(1)}${m.group(3)}';
-    },
-  );
+  String _configBlank(String s, String item) =>
+      _editAll(s, 'config:config-item', (el, head) {
+        if (el.length == head.length) return null;
+        if (!head.contains('config:name="$item"')) return null;
+        final v = el.substring(head.length, el.length - _configClose.length);
+        if (v.contains('<') || v.trim().isEmpty) return null;
+        removed.add(DocTrace.app);
+        return '$head$_configClose';
+      });
+
+  /// every [tag] element dropped
+  String _dropAll(String s, String tag, DocTrace t) =>
+      _editAll(s, tag, (el, head) {
+        removed.add(t);
+        return '';
+      });
 
   // ---- shared
 
@@ -481,6 +483,7 @@ String _text(Uint8List b) {
   if (s.contains('<!DOCTYPE') || s.contains('<!ENTITY')) {
     throw const DocRefused();
   }
+  _wellTagged(s);
   return s;
 }
 
@@ -491,10 +494,108 @@ String? _element(String x, String tag) {
   return e.isEmpty ? null : e.first;
 }
 
-Iterable<String> _elements(String x, String tag) => RegExp(
-  '<${RegExp.escape(tag)}(?:\\s[^>]*)?(?:/>|>.*?</${RegExp.escape(tag)}>)',
-  dotAll: true,
-).allMatches(x).map((m) => m.group(0)!);
+Iterable<String> _elements(String x, String tag) =>
+    _spans(x, tag).map((e) => x.substring(e.$1, e.$3));
+
+const _configClose = '</config:config-item>';
+
+// the walks below are linear: _text refuses a part where a tag runs into
+// the next one, and each element is found by indexOf, its start tag, then
+// its close. the regexes left read at most to the end of the tag they
+// start in
+
+/// refuses [s] where a '<' comes before the last one's '>' (outside
+/// comments and cdata): no office app writes that
+void _wellTagged(String s) {
+  var i = s.indexOf('<');
+  while (i >= 0) {
+    if (s.startsWith('<!--', i)) {
+      final e = s.indexOf('-->', i + 4);
+      if (e < 0) throw const DocRefused();
+      i = s.indexOf('<', e + 3);
+      continue;
+    }
+    if (s.startsWith('<![CDATA[', i)) {
+      final e = s.indexOf(']]>', i + 9);
+      if (e < 0) throw const DocRefused();
+      i = s.indexOf('<', e + 3);
+      continue;
+    }
+    final next = s.indexOf('<', i + 1);
+    final close = s.indexOf('>', i + 1);
+    if (close < 0 || (next >= 0 && next < close)) throw const DocRefused();
+    i = next;
+  }
+}
+
+/// where the tag that starts before [from] ends ('>' outside quotes), or
+/// -1 when a '<' comes first
+int _tagEnd(String s, int from) {
+  var q = 0;
+  for (var k = from; k < s.length; k++) {
+    final c = s.codeUnitAt(k);
+    if (c == 0x3c) return -1;
+    if (q != 0) {
+      if (c == q) q = 0;
+    } else if (c == 0x22 || c == 0x27) {
+      q = c;
+    } else if (c == 0x3e) {
+      return k;
+    }
+  }
+  return -1;
+}
+
+bool _nameEnds(int c) =>
+    c == 0x20 || c == 0x09 || c == 0x0a || c == 0x0d || c == 0x2f || c == 0x3e;
+
+/// every [tag] element in [s]: its start, the end of its start tag, its
+/// end. one with no close ends the walk (none after it closes either)
+Iterable<(int, int, int)> _spans(String s, String tag) sync* {
+  final open = '<$tag';
+  final close = '</$tag>';
+  var i = s.indexOf(open);
+  while (i >= 0) {
+    final after = i + open.length;
+    if (after >= s.length || !_nameEnds(s.codeUnitAt(after))) {
+      i = s.indexOf(open, after);
+      continue;
+    }
+    final gt = _tagEnd(s, after);
+    if (gt < 0) throw const DocRefused();
+    if (s.codeUnitAt(gt - 1) == 0x2f) {
+      yield (i, gt + 1, gt + 1);
+      i = s.indexOf(open, gt + 1);
+      continue;
+    }
+    final c = s.indexOf(close, gt + 1);
+    if (c < 0) return;
+    yield (i, gt + 1, c + close.length);
+    i = s.indexOf(open, c + close.length);
+  }
+}
+
+/// every [tag] element replaced by what [f] gives for it (the element and
+/// its start tag), or kept where it gives null
+String _editAll(
+  String s,
+  String tag,
+  String? Function(String el, String head) f,
+) {
+  StringBuffer? out;
+  var last = 0;
+  for (final (a, h, e) in _spans(s, tag)) {
+    final r = f(s.substring(a, e), s.substring(a, h));
+    if (r == null) continue;
+    (out ??= StringBuffer())
+      ..write(s.substring(last, a))
+      ..write(r);
+    last = e;
+  }
+  if (out == null) return s;
+  out.write(s.substring(last));
+  return out.toString();
+}
 
 String _inner(String el) {
   final a = el.indexOf('>');
