@@ -7467,7 +7467,7 @@ class _ChatScreenState extends State<ChatScreen>
 
   Future<void> _declineRequestPeer() async {
     HapticFeedback.selectionClick();
-    await session.declineRequest(widget.peerHaloId);
+    await appState.declineRequest(widget.peerHaloId);
     await appState.refreshContacts();
     if (mounted) Navigator.pop(context);
   }
@@ -10971,7 +10971,14 @@ class _Bubble extends StatelessWidget {
                                                 ))))) ...[
                                   SendProgressLabel(msgUid: msg.msgUid!),
                                   const SizedBox(width: 6),
-                                ],
+                                ] else if (album != null && msg.msgUid != null)
+                                  // its tiles show the share: only why it waits
+                                  SendProgressLabel(
+                                    msgUid: msg.msgUid!,
+                                    album: [
+                                      for (final m in album!.present) ?m.msgUid,
+                                    ],
+                                  ),
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
                                   waiting: waitsAccept,

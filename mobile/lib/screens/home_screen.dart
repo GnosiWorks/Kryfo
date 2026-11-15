@@ -48,7 +48,7 @@ import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import 'notes_screen.dart';
 import 'bridges_screen.dart';
-import 'bridge_sheets.dart' show showTorBlockedSheet;
+import 'bridge_sheets.dart' show showFriendLinesSheet, showTorBlockedSheet;
 import '../bridge_mode.dart';
 import 'archived_screen.dart';
 import '../miui_autostart.dart';
@@ -1336,7 +1336,13 @@ class _OfflineCardState extends State<OfflineCard> {
         final busy = stage == ValveStage.working || stage == ValveStage.cooling;
         final restart = stage == ValveStage.restart;
         return _HomeCard(
-          show: appState.looksOffline && !quiet,
+          // no network has its own strip, a sign-in page its own card:
+          // neither is tor failing to connect
+          show:
+              appState.looksOffline &&
+              appState.online &&
+              !appState.captiveWait &&
+              !quiet,
           id: 'offline',
           tint: HaloColors.rose,
           title: l10n.homeKryfoIsOffline,
@@ -1788,7 +1794,8 @@ class _RouteMergedCard extends StatelessWidget {
 }
 
 // automatic is past the usual way or gave up: its own line, and the way
-// to the details
+// to the details. on a first run with nothing through yet it also says one
+// way out first or a pasted bridge gets in
 class _AutoStrip extends StatelessWidget {
   const _AutoStrip();
 
@@ -1797,8 +1804,16 @@ class _AutoStrip extends StatelessWidget {
     return ListenableBuilder(
       listenable: appState,
       builder: (context, _) {
-        final line = shownBridgeLine();
+        // fast uses no bridge: only the sign-in line is its
+        final line = appState.fastCaptive
+            ? bridgeStatusLine(const BridgeStatus(phase: 'captive'))
+            : shownBridgeLine();
         final a = line.action;
+        final first = appState.firstAutoStuck;
+        final said = [
+          if (line.detail?.isNotEmpty ?? false) line.detail!,
+          if (first) l10n.homeFirstRunBridgeHint,
+        ].join('\n');
         // fast quiet, after the bridge way: this network sees it
         final relay = CardAction(
           label: l10n.homeUseFast,
@@ -1812,7 +1827,7 @@ class _AutoStrip extends StatelessWidget {
               ? HaloColors.rose
               : HaloColors.amber,
           title: line.head,
-          line: line.detail ?? '',
+          line: said,
           actions: [
             // nothing got through: the bridge way, then fast
             if (a != null)
@@ -1828,6 +1843,13 @@ class _AutoStrip extends StatelessWidget {
                 },
                 fill: HaloColors.amber,
                 ink: HaloColors.onAmber,
+              ),
+            if (first)
+              CardAction(
+                label: l10n.bridgesPasteABridge,
+                onTap: () => showFriendLinesSheet(context),
+                fill: a == null ? HaloColors.amber : null,
+                ink: a == null ? HaloColors.onAmber : HaloColors.amberText,
               ),
             if (line.offerRelay) relay,
             CardAction(
