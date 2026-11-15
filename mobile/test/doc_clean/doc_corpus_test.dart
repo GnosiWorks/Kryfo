@@ -7,6 +7,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/clean_media.dart' show copyForSend;
 import 'package:kryfo/doc_clean/doc_clean.dart';
 import 'package:kryfo/meta/byte_source.dart';
 import 'package:kryfo/mp4_strip.dart';
@@ -80,5 +81,31 @@ void main() {
     },
     skip: dir == null || !dir.existsSync() ? 'no corpus' : false,
     timeout: const Timeout(Duration(minutes: 5)),
+  );
+
+  test(
+    'a song in an mp4 goes through the whole send lane clean',
+    () async {
+      final tmp = Directory.systemTemp.createTempSync('m4a');
+      try {
+        for (final f in dir!.listSync(recursive: true).whereType<File>()) {
+          final name = f.uri.pathSegments.last;
+          if (!RegExp(r'\.(m4a|m4b)$').hasMatch(name)) continue;
+          final r = await copyForSend(
+            f.path,
+            '${tmp.path}/out',
+            name: name,
+            cache: tmp,
+          );
+          expect(r.path, isNotNull, reason: name);
+          expect(r.doc, isTrue, reason: name);
+          expect(mp4MetadataCountSync(r.path!), 0, reason: name);
+          File(r.path!).deleteSync();
+        }
+      } finally {
+        tmp.deleteSync(recursive: true);
+      }
+    },
+    skip: dir == null || !dir.existsSync() ? 'no corpus' : false,
   );
 }
