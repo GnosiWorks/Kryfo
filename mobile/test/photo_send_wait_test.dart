@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart' show sha256;
+import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/image_strip.dart' show cleanSavedPhoto;
@@ -25,6 +26,7 @@ import 'package:kryfo/media_send.dart';
 import 'package:kryfo/message_envelope.dart' show grindPow, powBits;
 import 'package:kryfo/session.dart';
 import 'package:kryfo/typing.dart' show kCapDrops;
+import 'package:kryfo/widgets/file_bubble.dart' show FileCard, FileSendRing;
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
@@ -125,6 +127,54 @@ void main() {
     mediaWaitingNetSet('w3', true);
     mediaProgressEnd('w3');
     expect(mediaWaitingNet, isNot(contains('w3')));
+  });
+
+  testWidgets('the photo\'s label says connecting, then its share', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: SendProgressLabel(msgUid: 'w1')),
+      ),
+    );
+    expect(find.byType(Text), findsNothing);
+    mediaWaitingNetSet('w1', true);
+    await t.pump();
+    expect(find.text(l10n.bridgesConnectingDots), findsOneWidget);
+    mediaWaitingNetSet('w1', false);
+    mediaProgressStart('w1', bytes: 3000000);
+    mediaProgressUpdate('w1', 0.42);
+    await t.pump();
+    expect(find.text(l10n.bridgesConnectingDots), findsNothing);
+    expect(find.text('42%'), findsOneWidget);
+  });
+
+  testWidgets('the file card says connecting with its ring, then '
+      'preparing', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: FileCard(
+            path: null,
+            name: 'route.pdf',
+            isOut: true,
+            sendingUid: 'w2',
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    expect(find.byType(FileSendRing), findsNothing);
+    mediaWaitingNetSet('w2', true);
+    await t.pump();
+    expect(find.byType(FileSendRing), findsOneWidget);
+    expect(find.text(l10n.bridgesConnectingDots), findsOneWidget);
+    expect(find.text(l10n.chatWaitsToSend), findsNothing);
+    mediaWaitingNetSet('w2', false);
+    mediaProgressStart('w2', bytes: 3000000);
+    await t.pump();
+    expect(find.text(l10n.bridgesConnectingDots), findsNothing);
+    expect(find.text(l10n.mediaProgressPreparingNow), findsOneWidget);
+    mediaProgressEnd('w2');
+    await t.pumpAndSettle();
   });
 
   group('a send that runs', () {
