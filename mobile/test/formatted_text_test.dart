@@ -256,8 +256,11 @@ void main() {
     );
     (_spanOf(t, words)!.recognizer! as TapGestureRecognizer).onTap!();
     await t.pumpAndSettle();
-    final line = t.widget<Text>(find.textContaining('long words long'));
-    expect(line.maxLines, 3);
+    // the sheet's line, beside the bubble's own words
+    final lines = t
+        .widgetList<Text>(find.textContaining('long words long'))
+        .where((x) => x.maxLines == 3);
+    expect(lines, hasLength(1));
     expect(find.text('Open'), findsOneWidget);
     expect(t.getRect(find.text('Open')).bottom, lessThanOrEqualTo(600));
     expect(t.takeException(), isNull);
