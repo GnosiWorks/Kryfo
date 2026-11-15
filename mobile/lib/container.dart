@@ -469,8 +469,6 @@ const containerKeys = {
   'kept_drafts',
   // when this identity last handed a backup out (last_backup.dart)
   'kryfo.backup.last',
-  // its first send has shown the onion (widgets/onion_peel.dart)
-  'kryfo.hops.onion',
 };
 
 // the phone's, and the everyday identity's working keys that only the

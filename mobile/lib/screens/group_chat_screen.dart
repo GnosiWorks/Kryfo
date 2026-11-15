@@ -5,8 +5,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 import '../widgets/send_hold.dart';
-import '../widgets/hops.dart';
-import '../widgets/onion_peel.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
 import '../capture_watch.dart';
@@ -827,7 +825,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     _unwatchCaptures = captureWatch.watch(_captured);
     _memo = session.chatKey(widget.groupId);
     _tray.addListener(_trayMoved);
-    FirstOnion.warm(session.container.key(kOnionShownKey));
     chatShown(widget.groupId);
     showInChat.addListener(_showAsked);
     // a computer: the chat opens ready to type
@@ -2472,8 +2469,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       burnSecs: burnSeconds,
     )..fresh = true;
     optimistic.preview = preview;
-    Hops.sent(uid);
-    FirstOnion.sent(uid, session.container.key(kOnionShownKey));
     setState(() {
       _messages.add(optimistic);
       _normaliseMessages();
@@ -7096,13 +7091,6 @@ class _GroupBubble extends StatelessWidget {
     final roomTime = motionStill(context) ? Duration.zero : kHouseTime;
     // the time is drawn on a run's last bubble; a file, a timer or an edit
     // keeps its own
-    // a text sent from this phone plays its hops once beside its time
-    final hops =
-        isOut &&
-        !frameless &&
-        !m.edited &&
-        !m.looksFailed &&
-        Hops.due(m.msgUid);
     final timeHere =
         lastInRun ||
         m.mediaPath != null ||
@@ -7874,94 +7862,6 @@ class _GroupBubble extends StatelessWidget {
                                                           const SizedBox.shrink(),
                                                     )
                                                   else if (!(frameless &&
-                                                          m.text.isEmpty &&
-                                                          !m.looksFailed) &&
-                                                      hops)
-                                                    HopsSlot(
-                                                      uid: m.msgUid,
-                                                      ink: HaloColors.onAmber,
-                                                      gap: 0,
-                                                      time: Text(
-                                                        _fmtTime(m.when),
-                                                        style: HaloType.mono(
-                                                          size: 9.5,
-                                                          // out photo bubble is transparent:
-                                                          // onAmber (dark) vanishes there
-                                                          color:
-                                                              (isOut &&
-                                                                  !frameless)
-                                                              ? HaloColors
-                                                                    .onAmber
-                                                              : isOut
-                                                              ? HaloColors.text2
-                                                              : HaloColors
-                                                                    .text3,
-                                                        ),
-                                                      ),
-                                                      // groups have no clock: the hops land on the time alone
-                                                      end:
-                                                          const SizedBox.shrink(),
-                                                      mark: AnimatedSwitcher(
-                                                        duration:
-                                                            motionStill(context)
-                                                            ? Duration.zero
-                                                            : const Duration(
-                                                                milliseconds:
-                                                                    260,
-                                                              ),
-                                                        transitionBuilder:
-                                                            (
-                                                              c,
-                                                              a,
-                                                            ) => FadeTransition(
-                                                              opacity: a,
-                                                              child:
-                                                                  ScaleTransition(
-                                                                    scale: Tween(
-                                                                      begin:
-                                                                          0.4,
-                                                                      end: 1.0,
-                                                                    ).animate(a),
-                                                                    child: c,
-                                                                  ),
-                                                            ),
-                                                        child:
-                                                            !m.pending &&
-                                                                !m.looksFailed &&
-                                                                !(frameless &&
-                                                                    m
-                                                                        .text
-                                                                        .isEmpty)
-                                                            ? Padding(
-                                                                key:
-                                                                    const ValueKey(
-                                                                      'tick',
-                                                                    ),
-                                                                padding:
-                                                                    const EdgeInsetsDirectional.only(
-                                                                      start: 3,
-                                                                    ),
-                                                                child: TickMark(
-                                                                  color:
-                                                                      m.mediaPath !=
-                                                                          null
-                                                                      ? HaloColors
-                                                                            .text2
-                                                                      : HaloColors
-                                                                            .onAmber
-                                                                            .withValues(
-                                                                              alpha: 0.7,
-                                                                            ),
-                                                                ),
-                                                              )
-                                                            : const SizedBox.shrink(
-                                                                key: ValueKey(
-                                                                  'no-tick',
-                                                                ),
-                                                              ),
-                                                      ),
-                                                    )
-                                                  else if (!(frameless &&
                                                       m.text.isEmpty &&
                                                       !m.looksFailed))
                                                     Text(
@@ -7985,7 +7885,7 @@ class _GroupBubble extends StatelessWidget {
                                                   // takes a readable colour.
                                                   // it pops in when the send ends
                                                   // with the chat open
-                                                  if (isOut && !hops)
+                                                  if (isOut)
                                                     AnimatedSwitcher(
                                                       duration:
                                                           motionStill(context)
@@ -8071,8 +7971,6 @@ class _GroupBubble extends StatelessWidget {
                           ),
                         ),
                       ),
-                      // an identity's first send: its onion, beside
-                      if (isOut && Hops.due(m.msgUid)) onionBeside(m.msgUid!),
                       // hangs at the bubble's bottom edge on the sender's side
                       PositionedDirectional(
                         bottom: 0,

@@ -29,8 +29,6 @@ import '../picture_convert.dart' show photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
 import '../album.dart';
-import '../widgets/hops.dart';
-import '../widgets/onion_peel.dart';
 import '../widgets/file_stack.dart';
 import '../widgets/spoiler_cover.dart';
 import '../show_in_chat.dart';
@@ -1770,7 +1768,6 @@ class _ChatScreenState extends State<ChatScreen>
     _memo = session.chatKey(widget.peerHaloId);
     _tray.addListener(_trayMoved);
     chatShown(widget.peerHaloId);
-    FirstOnion.warm(session.container.key(kOnionShownKey));
     showInChat.addListener(_showAsked);
     if (onDesktop) DeskTrays.handedIn.addListener(_takeHandedIn);
     // a computer: the chat opens ready to type. the field takes it as soon
@@ -6050,8 +6047,6 @@ class _ChatScreenState extends State<ChatScreen>
         burnAt: null,
       );
       msg.preview = preview;
-      Hops.sent(msgUid);
-      FirstOnion.sent(msgUid, session.container.key(kOnionShownKey));
       onRow?.call(msg);
       void sealing(bool on) => _sealing += on ? 1 : -1;
 
@@ -9995,14 +9990,6 @@ class _Bubble extends StatelessWidget {
         msg.edited ||
         parked ||
         unconfirmed;
-    // a text sent from this phone plays its hops once in the time's slot
-    final hops =
-        isOut &&
-        timeHere &&
-        !msg.edited &&
-        !parked &&
-        !frameless &&
-        Hops.due(msg.msgUid);
     // ours kept until it can go says so in its bubble: its time and a clock
     final showStamp = (showTime || (isOut && parked)) && !frameless;
     // a set of files shows each row's own ring: no pill under it
@@ -10722,52 +10709,6 @@ class _Bubble extends StatelessWidget {
                                                                 child:
                                                                     const SizedBox.shrink(),
                                                               )
-                                                            else if (hops)
-                                                              HopsSlot(
-                                                                uid: msg.msgUid,
-                                                                ink: metaColor,
-                                                                gap: 3,
-                                                                time: Text(
-                                                                  _fmtTime(
-                                                                    msg.when,
-                                                                  ),
-                                                                  style: TextStyle(
-                                                                    fontFamily:
-                                                                        HaloType
-                                                                            .monoFamily,
-                                                                    fontFamilyFallback:
-                                                                        HaloType
-                                                                            .monoFallbackNow,
-                                                                    fontSize: 9,
-                                                                    color:
-                                                                        metaColor,
-                                                                    letterSpacing:
-                                                                        track(
-                                                                          0.4,
-                                                                        ),
-                                                                  ),
-                                                                ),
-                                                                // the hops land on the clock: the tick comes with the receipt
-                                                                end: Icon(
-                                                                  Icons
-                                                                      .schedule_rounded,
-                                                                  size: 10,
-                                                                  color:
-                                                                      metaColor,
-                                                                ),
-                                                                mark: _outMark(
-                                                                  context,
-                                                                  msg,
-                                                                  unconfirmed:
-                                                                      unconfirmed ||
-                                                                      waitsAck,
-                                                                  waits: parked,
-                                                                  color:
-                                                                      metaColor,
-                                                                  word:
-                                                                      newestOut,
-                                                                ),
-                                                              )
                                                             else
                                                               Text(
                                                                 _fmtTime(
@@ -10815,8 +10756,7 @@ class _Bubble extends StatelessWidget {
                                                                 ),
                                                               ),
                                                             ],
-                                                            if (isOut &&
-                                                                !hops) ...[
+                                                            if (isOut) ...[
                                                               if (timeHere ||
                                                                   msg.edited ||
                                                                   msg.secure)
@@ -10997,9 +10937,6 @@ class _Bubble extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                            // an identity's first send: its onion, beside
-                            if (isOut && Hops.due(msg.msgUid))
-                              onionBeside(msg.msgUid!),
                           ],
                         ),
                       ),
