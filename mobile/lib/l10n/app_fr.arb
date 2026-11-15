@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo ne peut pas nettoyer ce fichier. Il part tel quel.",
   "docCantCleanLocked": "Il est protégé par un mot de passe, Kryfo ne peut donc pas le nettoyer. Il part tel quel.",
   "docCantCleanSigned": "Il est signé, et le nettoyer casserait la signature. Il part tel quel.",
+  "docCantCleanPhoto": "Kryfo ne peut pas nettoyer cette photo. Elle part telle quelle.",
   "docSendAsItIs": "Envoyer tel quel"
 }

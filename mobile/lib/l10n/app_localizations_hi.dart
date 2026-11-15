@@ -11687,5 +11687,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get docCantCleanSigned => 'इस पर हस्ताक्षर हैं, और साफ़ करने से हस्ताक्षर टूट जाएगा। यह बिल्कुल जैसी है वैसी जाती है।';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo यह फ़ोटो साफ़ नहीं कर सकता। यह बिल्कुल जैसी है वैसी जाती है।';
+
+  @override
   String get docSendAsItIs => 'जैसी है वैसी भेजें';
 }

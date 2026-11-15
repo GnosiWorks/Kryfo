@@ -11629,6 +11629,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get docCantCleanSigned => '它带有签名，清理会破坏签名。它会原样发出。';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo 无法清理这张照片。它会原样发出。';
+
+  @override
   String get docSendAsItIs => '按原样发送';
 }
 
@@ -23137,6 +23140,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get docCantCleanSigned => '它帶有簽章，清理會破壞簽章。它會原樣送出。';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo 無法清理這張照片。它會原樣送出。';
 
   @override
   String get docSendAsItIs => '按原樣傳送';

@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo non può ripulire questo file. Parte così com'è.",
   "docCantCleanLocked": "È protetto da password, quindi Kryfo non può ripulirlo. Parte così com'è.",
   "docCantCleanSigned": "È firmato, e ripulirlo romperebbe la firma. Parte così com'è.",
+  "docCantCleanPhoto": "Kryfo non può ripulire questa foto. Parte così com'è.",
   "docSendAsItIs": "Invia così com'è"
 }

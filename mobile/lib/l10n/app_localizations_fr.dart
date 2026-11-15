@@ -11699,5 +11699,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docCantCleanSigned => 'Il est signé, et le nettoyer casserait la signature. Il part tel quel.';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo ne peut pas nettoyer cette photo. Elle part telle quelle.';
+
+  @override
   String get docSendAsItIs => 'Envoyer tel quel';
 }

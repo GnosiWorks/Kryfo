@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo nie może wyczyścić tego pliku. Pójdzie dokładnie taki, jaki jest.",
   "docCantCleanLocked": "Jest chroniony hasłem, więc Kryfo nie może go wyczyścić. Pójdzie dokładnie taki, jaki jest.",
   "docCantCleanSigned": "Jest podpisany, a czyszczenie złamałoby podpis. Pójdzie dokładnie taki, jaki jest.",
+  "docCantCleanPhoto": "Kryfo nie może wyczyścić tego zdjęcia. Pójdzie dokładnie takie, jakie jest.",
   "docSendAsItIs": "Wyślij bez zmian"
 }

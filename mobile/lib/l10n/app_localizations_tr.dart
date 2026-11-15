@@ -11685,5 +11685,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get docCantCleanSigned => 'İmzalı ve temizlemek imzayı bozar. Olduğu gibi gider.';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo bu fotoğrafı temizleyemiyor. Olduğu gibi gider.';
+
+  @override
   String get docSendAsItIs => 'Olduğu gibi gönder';
 }

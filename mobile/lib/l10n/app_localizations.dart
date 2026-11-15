@@ -20212,6 +20212,12 @@ abstract class AppLocalizations {
   /// **'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.'**
   String get docCantCleanSigned;
 
+  /// screens/chat_screen.dart: line on the send-as-it-is sheet when a picture can be neither cleaned nor drawn again
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this photo. It goes exactly as it is.'**
+  String get docCantCleanPhoto;
+
   /// screens/chat_screen.dart: the button on that sheet that sends the file unchanged
   ///
   /// In en, this message translates to:

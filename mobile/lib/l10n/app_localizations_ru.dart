@@ -11831,5 +11831,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get docCantCleanSigned => 'Он подписан, и очистка сломала бы подпись. Он уйдёт как есть.';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo не может очистить это фото. Оно уйдёт как есть.';
+
+  @override
   String get docSendAsItIs => 'Отправить как есть';
 }

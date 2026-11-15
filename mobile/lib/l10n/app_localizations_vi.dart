@@ -11629,5 +11629,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get docCantCleanSigned => 'Tệp có chữ ký số, làm sạch sẽ làm hỏng chữ ký. Tệp sẽ được gửi nguyên trạng.';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo không làm sạch được ảnh này. Ảnh sẽ được gửi nguyên trạng.';
+
+  @override
   String get docSendAsItIs => 'Gửi nguyên trạng';
 }

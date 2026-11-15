@@ -11699,5 +11699,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get docCantCleanSigned => 'Sie ist signiert, und das Bereinigen würde die Signatur brechen. Sie geht genau so raus, wie sie ist.';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo kann dieses Foto nicht bereinigen. Es geht genau so raus, wie es ist.';
+
+  @override
   String get docSendAsItIs => 'So senden';
 }

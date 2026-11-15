@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo không làm sạch được tệp này. Tệp sẽ được gửi nguyên trạng.",
   "docCantCleanLocked": "Tệp được bảo vệ bằng mật khẩu nên Kryfo không làm sạch được. Tệp sẽ được gửi nguyên trạng.",
   "docCantCleanSigned": "Tệp có chữ ký số, làm sạch sẽ làm hỏng chữ ký. Tệp sẽ được gửi nguyên trạng.",
+  "docCantCleanPhoto": "Kryfo không làm sạch được ảnh này. Ảnh sẽ được gửi nguyên trạng.",
   "docSendAsItIs": "Gửi nguyên trạng"
 }

@@ -11939,5 +11939,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get docCantCleanSigned => 'إنه موقّع، وتنظيفه سيكسر التوقيع. سيُرسل كما هو تمامًا.';
 
   @override
+  String get docCantCleanPhoto => 'لا يستطيع Kryfo تنظيف هذه الصورة. ستُرسل كما هي تمامًا.';
+
+  @override
   String get docSendAsItIs => 'إرسال كما هو';
 }

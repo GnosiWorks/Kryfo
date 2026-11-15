@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo kann diese Datei nicht bereinigen. Sie geht genau so raus, wie sie ist.",
   "docCantCleanLocked": "Sie ist mit einem Passwort geschützt, daher kann Kryfo sie nicht bereinigen. Sie geht genau so raus, wie sie ist.",
   "docCantCleanSigned": "Sie ist signiert, und das Bereinigen würde die Signatur brechen. Sie geht genau so raus, wie sie ist.",
+  "docCantCleanPhoto": "Kryfo kann dieses Foto nicht bereinigen. Es geht genau so raus, wie es ist.",
   "docSendAsItIs": "So senden"
 }

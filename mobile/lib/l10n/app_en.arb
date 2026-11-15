@@ -15901,6 +15901,10 @@
   "@docCantCleanSigned": {
     "description": "screens/chat_screen.dart: line on that sheet when the file carries a digital signature"
   },
+  "docCantCleanPhoto": "Kryfo can't clean this photo. It goes exactly as it is.",
+  "@docCantCleanPhoto": {
+    "description": "screens/chat_screen.dart: line on the send-as-it-is sheet when a picture can be neither cleaned nor drawn again"
+  },
   "docSendAsItIs": "Send as it is",
   "@docSendAsItIs": {
     "description": "screens/chat_screen.dart: the button on that sheet that sends the file unchanged"

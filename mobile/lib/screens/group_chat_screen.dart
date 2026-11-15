@@ -148,6 +148,7 @@ import '../widgets/earlier_chip.dart';
 import '../group_send_watch.dart';
 import '../media_send.dart' show cancelMediaSend, mediaInflight;
 import '../clean_media.dart';
+import '../doc_clean/doc_kinds.dart' show DocTrace;
 import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
 import '../widgets/kryfo_avatar.dart';
@@ -3419,9 +3420,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       return;
     }
     final ready = <_GReady>[];
+    final cleaned = <DocTrace>{};
     for (final (path, name) in files) {
       if (!mounted || lockState.locked) break;
-      if (await _readyGroupFile(path, name) case final r?) {
+      if (await _readyGroupFile(path, name, cleaned: cleaned) case final r?) {
         ready.add(
           spoilers.contains(path)
               ? _GReady(r.uid, r.path, fileName: r.fileName, spoiler: true)
@@ -3435,10 +3437,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       return;
     }
+    if (ready.isNotEmpty) _sayCleaned(cleaned);
     for (final x in albumPlan(ready, caption, files: true)) {
       if (!mounted) break;
       await _sendGroupReady(x.item, x.caption, album: x.album);
     }
+  }
+
+  // the one toast for what came off a file, or a set of them
+  void _sayCleaned(Set<DocTrace> removed) {
+    final line = docCleanedLine(removed);
+    if (line != null && mounted) showHaloToast(context, line);
   }
 
   // true when it went. [caption]: the words under it
@@ -3461,6 +3470,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     String picked, {
     // its bubble's, when it shows before it is ready
     String? uid,
+    // one of a set: what came off is gathered here for one toast after
+    Set<DocTrace>? cleaned,
   }) async {
     final name = sentFileName(picked);
     final int size;
@@ -3480,8 +3491,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (mounted) showHaloToast(context, fileTooBigLine(size, most));
       return null;
     }
-    // a picture the lane cannot clean is drawn again as a clean jpeg, or
-    // goes as it is, never asked about (copyForSend)
+    // a picture the lane cannot clean is drawn again as a clean jpeg
+    // (copyForSend)
     final raw = (await readFileFactsFresh(src, name))?.raw ?? false;
     // ended while it was picked: nothing is copied
     if (!await _stillHere()) return null;
@@ -3496,9 +3507,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // is not sent. a raw picture is never walked as a video. the copy is
     // made and cleaned out of the media folder and only moved in clean
     var done = await copyForSend(src, dest.path, name: name, raw: raw);
-    // a document or a song that cannot be cleaned goes only when asked
-    if (done.path == null && done.doc) {
-      if (!mounted || !await askSendAsItIs(context, done.fail)) return null;
+    // a document, a song or a picture that cannot be cleaned goes only
+    // when asked
+    if (done.asks) {
+      if (!mounted ||
+          !await askSendAsItIs(context, done.fail, photo: done.photo)) {
+        return null;
+      }
       if (!await _stillHere()) return null;
       done = await copyForSend(src, dest.path, name: name, asItIs: true);
     }
@@ -3514,8 +3529,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       return null;
     }
-    final cleaned = docCleanedLine(done.removed);
-    if (cleaned != null && mounted) showHaloToast(context, cleaned);
+    if (cleaned != null) {
+      cleaned.addAll(done.removed);
+    } else {
+      _sayCleaned(done.removed);
+    }
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
     if (mounted) await warmSentPreview(context, at, done.name);

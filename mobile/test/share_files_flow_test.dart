@@ -7,6 +7,7 @@
 // copied, and every copy goes once done with. android is a stand-in
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -34,6 +35,7 @@ import 'package:kryfo/screens/share_files_sheet.dart'
 import 'package:kryfo/session.dart';
 import 'package:kryfo/picture_convert.dart' show kConvertMost;
 import 'package:kryfo/share_files.dart';
+import 'package:kryfo/theme.dart' show HaloColors;
 import 'package:kryfo/tools/tools_bridge.dart' show PickedFile;
 import 'package:kryfo/widgets/media_bubbles.dart'
     show fileTooBigLine, humanFileSize;
@@ -44,6 +46,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
 import 'mem_db.dart';
+import 'narrow_settings.dart' show loadAppFonts;
 
 const _amber = 'amber-long-thread';
 const _cedar = 'cedar-quiet-fox';
@@ -302,11 +305,19 @@ class _Android {
         final dir = Directory(
           p.join(cache.path, 'tools_in', 'c${copies.length}'),
         )..createSync(recursive: true);
-        final name = uri.endsWith('.pdf') ? 'a.pdf' : 'p.png';
+        final name = uri.endsWith('.pdf')
+            ? 'a.pdf'
+            : uri.endsWith('.jfif')
+            ? 'b.jfif'
+            : 'p.png';
         final f = File(p.join(dir.path, name))
           ..writeAsBytesSync(
             uri.contains('broken')
                 ? _brokenPdf
+                : uri.contains('dated')
+                ? _datedPdf
+                : uri.endsWith('.jfif')
+                ? _brokenJpeg
                 : uri.endsWith('.pdf')
                 ? _pdfBytes
                 : _png,
@@ -353,6 +364,30 @@ final _pdfBytes = Uint8List.fromList(
           'trailer<</Root 1 0 R/Info 4 0 R>>\n%%EOF\n')
       .codeUnits,
 );
+
+// a pdf with one page and a date only
+final _datedPdf = Uint8List.fromList(
+  ('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n'
+          '2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n'
+          '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 10 10]>>endobj\n'
+          '4 0 obj<</CreationDate(D:20260101120000)>>endobj\n'
+          'trailer<</Root 1 0 R/Info 4 0 R>>\n%%EOF\n')
+      .codeUnits,
+);
+
+// a jpeg cut short in its exif, under a name that makes it a file:
+// neither cleaned nor drawn again
+final _brokenJpeg = Uint8List.fromList([
+  0xFF, 0xD8, 0xFF, 0xE1, 0x01, 0x00, //
+  ...'Exif'.codeUnits, 0, 0, ...'MM'.codeUnits, 0, 42, 0, 0, 0, 8,
+]);
+
+Map<String, Object?> _jpgFile() => {
+  'uri': 'content://downloads/1/b.jfif',
+  'mime': 'application/octet-stream',
+  'name': 'b.jfif',
+  'size': _brokenJpeg.length,
+};
 
 // one the cleaner cannot read through: it goes only when asked
 final _brokenPdf = Uint8List.fromList(
@@ -1019,4 +1054,138 @@ void main() {
     expect(dir.existsSync(), isFalse);
     expect(mine.existsSync(), isTrue);
   });
+
+  // a set of documents says once what came off all of them
+  testWidgets('two pdfs cleaned together say so in one toast', (t) async {
+    await home(t);
+    final dated = {..._pdf(), 'uri': 'content://downloads/2/dated.pdf'};
+    await android.share(t, 'f62', [_pdf(), dated]);
+    await settle(t);
+    await pick(t, _amber);
+    final said = <String>[];
+    void look() {
+      for (final e in find.textContaining('Cleaned').evaluate()) {
+        final w = e.widget;
+        if (w is Text && !said.contains(w.data)) said.add(w.data!);
+      }
+    }
+
+    await t.tap(find.text(l10n.chatSendIt));
+    for (var i = 0; i < 100; i++) {
+      await settle(t, 1);
+      look();
+    }
+    expect(db.saved, hasLength(2));
+    final both = [l10n.docTraceNames, l10n.docTraceDates].join(l10n.docListSep);
+    expect(said, [l10n.docCleanedLine(both)]);
+    await settle(t, 40);
+    await devClose(t);
+  });
+
+  testWidgets('a photo that cannot be cleaned goes only when asked', (t) async {
+    await home(t);
+    await android.share(t, 'f63', [_jpgFile()]);
+    await settle(t);
+    await pick(t, _amber);
+    await t.tap(find.text(l10n.chatSendIt));
+    await settle(t, 100);
+    expect(find.text(l10n.docSendAsItIsTitle), findsOneWidget);
+    expect(find.text(l10n.docCantCleanPhoto), findsOneWidget);
+    nothingSent();
+    await t.tap(find.text(l10n.docSendAsItIs));
+    await settle(t, 100);
+    expect(db.saved, ['b.jfif']);
+    expect(android.allGone(), isTrue);
+    await devClose(t);
+  });
+
+  testWidgets('a photo that cannot be cleaned, cancelled, sends nothing', (
+    t,
+  ) async {
+    await home(t);
+    await android.share(t, 'f64', [_jpgFile()]);
+    await settle(t);
+    await pick(t, _amber);
+    await t.tap(find.text(l10n.chatSendIt));
+    await settle(t, 100);
+    await t.tap(find.text(l10n.commonCancel).last);
+    await settle(t, 100);
+    nothingSent();
+    expect(android.allGone(), isTrue);
+    await devClose(t);
+  });
+
+  // before/after pictures of the two follow-ups, kept only with KRYFO_SHOTS:
+  // a set of pdfs and its toast, a photo that cannot be cleaned
+  final shots = Platform.environment['KRYFO_SHOTS'];
+  if (shots != null) {
+    Future<void> shoot(WidgetTester t, String name) async {
+      await t.runAsync(() async {
+        final img = await captureImage(
+          find.byType(MaterialApp).evaluate().first,
+        );
+        final png = await img.toByteData(format: ui.ImageByteFormat.png);
+        Directory(shots).createSync(recursive: true);
+        File('$shots/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+      });
+    }
+
+    Future<void> phone(WidgetTester t, bool light) async {
+      await t.runAsync(loadAppFonts);
+      await t.runAsync(() async {
+        final icons = File(
+          '${Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['HOME']}/flutter'}'
+          '/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+        );
+        if (icons.existsSync()) {
+          final f = FontLoader('MaterialIcons')
+            ..addFont(
+              Future.value(ByteData.sublistView(icons.readAsBytesSync())),
+            );
+          await f.load();
+        }
+      });
+      WidgetsApp.debugAllowBannerOverride = false;
+      addTearDown(() => WidgetsApp.debugAllowBannerOverride = true);
+      HaloColors.setLight(light);
+      addTearDown(() => HaloColors.setLight(false));
+      await devOpen(t, devHome(), size: const Size(1080, 2340), ratio: 3);
+      await settle(t, 3);
+    }
+
+    for (final light in [true, false]) {
+      final look = light ? 'light' : 'dark';
+      testWidgets('shot: toast for a set, $look', (t) async {
+        await phone(t, light);
+        final dated = {..._pdf(), 'uri': 'content://downloads/2/dated.pdf'};
+        await android.share(t, 's1$look', [_pdf(), dated]);
+        await settle(t);
+        await pick(t, _amber);
+        await t.tap(find.text(l10n.chatSendIt));
+        for (var i = 0; i < 100; i++) {
+          await settle(t, 1);
+          if (db.saved.length == 2) break;
+        }
+        await settle(t, 4);
+        await shoot(t, 'meta_toast_$look');
+        await settle(t, 40);
+        await devClose(t);
+      });
+
+      testWidgets('shot: photo that cannot be cleaned, $look', (t) async {
+        await phone(t, light);
+        await android.share(t, 's2$look', [_jpgFile()]);
+        await settle(t);
+        await pick(t, _amber);
+        await t.tap(find.text(l10n.chatSendIt));
+        await settle(t, 60);
+        await shoot(t, 'meta_photo_ask_$look');
+        if (find.text(l10n.docSendAsItIs).evaluate().isNotEmpty) {
+          await t.tap(find.text(l10n.commonCancel).last);
+          await settle(t, 20);
+        }
+        await devClose(t);
+      });
+    }
+  }
 }

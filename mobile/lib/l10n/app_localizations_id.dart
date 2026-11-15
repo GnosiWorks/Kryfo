@@ -11629,5 +11629,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get docCantCleanSigned => 'File ini ditandatangani, dan membersihkannya akan merusak tanda tangannya. File ini dikirim apa adanya.';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo tidak bisa membersihkan foto ini. Foto ini dikirim apa adanya.';
+
+  @override
   String get docSendAsItIs => 'Kirim apa adanya';
 }

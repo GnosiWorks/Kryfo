@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo bu dosyayı temizleyemiyor. Olduğu gibi gider.",
   "docCantCleanLocked": "Parolayla korunuyor, bu yüzden Kryfo onu temizleyemiyor. Olduğu gibi gider.",
   "docCantCleanSigned": "İmzalı ve temizlemek imzayı bozar. Olduğu gibi gider.",
+  "docCantCleanPhoto": "Kryfo bu fotoğrafı temizleyemiyor. Olduğu gibi gider.",
   "docSendAsItIs": "Olduğu gibi gönder"
 }

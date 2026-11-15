@@ -29,21 +29,25 @@ String? docCleanedLine(Set<DocTrace> removed) {
   return l10n.docCleanedLine(words.join(l10n.docListSep));
 }
 
-/// the line under "Send it as it is?"
-String docCantCleanLine(DocFail? why) => switch (why) {
+/// the line under "Send it as it is?"; [photo]: a picture
+String docCantCleanLine(DocFail? why, {bool photo = false}) => switch (why) {
+  _ when photo => l10n.docCantCleanPhoto,
   DocFail.locked => l10n.docCantCleanLocked,
   DocFail.signed => l10n.docCantCleanSigned,
   _ => l10n.docCantCleanLine,
 };
 
-/// the question before a document or a song that could not be cleaned goes
-/// as it is. true: send it unchanged
-Future<bool> askSendAsItIs(BuildContext context, DocFail? why) =>
-    showConfirmSheet(
-      context,
-      title: l10n.docSendAsItIsTitle,
-      line: docCantCleanLine(why),
-      yes: l10n.docSendAsItIs,
-      keep: l10n.commonCancel,
-      rose: false,
-    );
+/// the question before a document, a song or a picture that could not be
+/// cleaned goes as it is. true: send it unchanged
+Future<bool> askSendAsItIs(
+  BuildContext context,
+  DocFail? why, {
+  bool photo = false,
+}) => showConfirmSheet(
+  context,
+  title: l10n.docSendAsItIsTitle,
+  line: docCantCleanLine(why, photo: photo),
+  yes: l10n.docSendAsItIs,
+  keep: l10n.commonCancel,
+  rose: false,
+);

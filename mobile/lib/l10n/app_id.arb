@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo tidak bisa membersihkan file ini. File ini dikirim apa adanya.",
   "docCantCleanLocked": "File ini dilindungi kata sandi, jadi Kryfo tidak bisa membersihkannya. File ini dikirim apa adanya.",
   "docCantCleanSigned": "File ini ditandatangani, dan membersihkannya akan merusak tanda tangannya. File ini dikirim apa adanya.",
+  "docCantCleanPhoto": "Kryfo tidak bisa membersihkan foto ini. Foto ini dikirim apa adanya.",
   "docSendAsItIs": "Kirim apa adanya"
 }

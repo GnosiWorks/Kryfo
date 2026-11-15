@@ -12,6 +12,8 @@ import 'package:kryfo/clean_media.dart';
 import 'package:kryfo/doc_clean/doc_clean.dart';
 import 'package:kryfo/doc_clean/doc_kinds.dart';
 import 'package:kryfo/doc_clean/doc_out.dart';
+import 'package:kryfo/doc_clean/doc_words.dart';
+import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/doc_clean/pdf_clean.dart';
 import 'package:kryfo/doc_clean/zip_pack.dart';
 import 'package:kryfo/meta/byte_source.dart';
@@ -558,6 +560,27 @@ void main() {
       expect(out.length, 12 + fmt.length + data.length);
       expect(cut.removed, {DocTrace.tags, DocTrace.app});
     });
+  });
+
+  test('the ask names a photo as a photo, and the toast lists each once', () {
+    expect(docCantCleanLine(null, photo: true), l10n.docCantCleanPhoto);
+    expect(
+      docCantCleanLine(DocFail.locked, photo: true),
+      l10n.docCantCleanPhoto,
+    );
+    expect(docCantCleanLine(DocFail.locked), l10n.docCantCleanLocked);
+    expect(docCantCleanLine(null), l10n.docCantCleanLine);
+    // a set: what came off each, gathered, said once in the fixed order
+    final set = <DocTrace>{}
+      ..addAll({DocTrace.dates})
+      ..addAll({DocTrace.names, DocTrace.dates});
+    expect(
+      docCleanedLine(set),
+      l10n.docCleanedLine(
+        [l10n.docTraceNames, l10n.docTraceDates].join(l10n.docListSep),
+      ),
+    );
+    expect(docCleanedLine({}), isNull);
   });
 }
 

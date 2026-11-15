@@ -816,8 +816,9 @@ class _Pdf {
           if (!renum.containsKey(x.n)) {
             final e = xref[x.n];
             if (e == null || e.type == 0) continue;
-            if (renum.length >= _mostObjects)
+            if (renum.length >= _mostObjects) {
               throw const DocRefused(DocFail.tooBig);
+            }
             renum[x.n] = renum.length + 1;
             order.add(x.n);
             todo.add(x.n);
@@ -1030,8 +1031,9 @@ class _Pdf {
         s.contains('pdf:Author')) {
       removed.add(DocTrace.names);
     }
-    if (s.contains('CreatorTool') || s.contains('pdf:Producer'))
+    if (s.contains('CreatorTool') || s.contains('pdf:Producer')) {
       removed.add(DocTrace.app);
+    }
     if (s.contains('CreateDate') ||
         s.contains('ModifyDate') ||
         s.contains('MetadataDate')) {
@@ -1042,10 +1044,12 @@ class _Pdf {
         s.contains('stEvt:')) {
       removed.add(DocTrace.history);
     }
-    if (s.contains('exif:GPS') || s.contains('tiff:Make'))
+    if (s.contains('exif:GPS') || s.contains('tiff:Make')) {
       removed.add(DocTrace.photoDetails);
-    if (removed.length == had && s.contains('rdf:Description'))
+    }
+    if (removed.length == had && s.contains('rdf:Description')) {
       removed.add(DocTrace.other);
+    }
   }
 
   // a photo placed as it was taken keeps its exif inside the pdf

@@ -3320,5 +3320,6 @@
   "docCantCleanLine": "Kryfo 无法清理这个文件。它会原样发出。",
   "docCantCleanLocked": "它有密码保护，所以 Kryfo 无法清理。它会原样发出。",
   "docCantCleanSigned": "它带有签名，清理会破坏签名。它会原样发出。",
+  "docCantCleanPhoto": "Kryfo 无法清理这张照片。它会原样发出。",
   "docSendAsItIs": "按原样发送"
 }

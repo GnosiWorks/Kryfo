@@ -11701,5 +11701,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get docCantCleanSigned => 'È firmato, e ripulirlo romperebbe la firma. Parte così com\'è.';
 
   @override
+  String get docCantCleanPhoto => 'Kryfo non può ripulire questa foto. Parte così com\'è.';
+
+  @override
   String get docSendAsItIs => 'Invia così com\'è';
 }

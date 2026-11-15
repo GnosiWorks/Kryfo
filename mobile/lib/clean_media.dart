@@ -4,10 +4,10 @@
 // in place on our own copy and then read again. what still reads as
 // anything is refused, never passed on half clean. anything else is not
 // media and is left exactly as it is. a send or a note (copyForSend) draws
-// a picture the cleaner refuses again as a clean jpeg, and sends one that
-// cannot be drawn as it is, never asking. a send also cleans documents and
-// songs (doc_clean/); one of those that cannot be cleaned does not go
-// unless the user says it may, as it is
+// a picture the cleaner refuses again as a clean jpeg. a send also cleans
+// documents and songs (doc_clean/). a picture that cannot be drawn, and a
+// document or a song that cannot be cleaned, do not go unless the user
+// says they may, as they are
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
@@ -120,8 +120,9 @@ Future<MediaCleaned> _clean(
   }
   final ok = await stripPictureFile(path);
   if (ok == null) return const MediaCleaned(MediaClean.refused);
-  if (!ok)
+  if (!ok) {
     return docs ? _doc(path, name) : const MediaCleaned(MediaClean.notMedia);
+  }
   return MediaCleaned(readsClean(path) ? MediaClean.clean : MediaClean.refused);
 }
 
@@ -254,22 +255,30 @@ Future<MediaCleaned> copyClean(
 /// a file made ready to send or keep: its copy at [path] under [name], or
 /// no path when it cannot go (a video the cleaner refuses, a read that
 /// fails; [video] says which). [doc]: a document or a song that could not
-/// be cleaned, which goes only when the user says so (asItIs). [removed]:
-/// what came off a document or a song, [fail] why one could not be cleaned
+/// be cleaned, [photo]: a picture that could be neither cleaned nor drawn;
+/// either goes only when the user says so (asItIs). [removed]: what came
+/// off a document or a song, [fail] why one could not be cleaned
 typedef ReadyCopy = ({
   String? path,
   String name,
   bool video,
   bool doc,
+  bool photo,
   Set<DocTrace> removed,
   DocFail? fail,
 });
+
+extension ReadyCopyAsk on ReadyCopy {
+  /// not made, but it may go as it is if the user says so
+  bool get asks => path == null && (doc || photo);
+}
 
 ReadyCopy _ready(
   String? path,
   String name, {
   bool video = false,
   bool doc = false,
+  bool photo = false,
   Set<DocTrace> removed = const {},
   DocFail? fail,
 }) => (
@@ -277,6 +286,7 @@ ReadyCopy _ready(
   name: name,
   video: video,
   doc: doc,
+  photo: photo,
   removed: removed,
   fail: fail,
 );
@@ -284,10 +294,10 @@ ReadyCopy _ready(
 /// [src] copied to [dest] for a send or a note, under [name]. media is
 /// cleaned on our copy (copyClean). a picture the cleaner cannot clean, a
 /// [raw] one first of all, is drawn again as a clean jpeg (cleanJpegOf)
-/// and goes as a .jpg; one that cannot be drawn goes as it is, never asked
-/// about. a video that cannot be cleaned does not go. a document or a song
-/// is cleaned too; one that cannot be does not go, unless [asItIs]: the
-/// user chose to send it unchanged
+/// and goes as a .jpg. a video that cannot be cleaned does not go. a
+/// document or a song is cleaned too. a picture that cannot be drawn, and
+/// a document or a song that cannot be cleaned, do not go unless [asItIs]:
+/// the user chose to send it unchanged
 Future<ReadyCopy> copyForSend(
   String src,
   String dest, {
@@ -326,7 +336,8 @@ Future<ReadyCopy> copyForSend(
       } catch (_) {}
     }
   }
-  // a raw one the cleaner may still take part of, else as it is
+  // a raw one the cleaner may still clean. one it does not know would go
+  // with all it holds: asked about, like any picture it cannot clean
   if (raw) {
     final done = await copyClean(
       src,
@@ -335,13 +346,20 @@ Future<ReadyCopy> copyForSend(
       raw: true,
       cache: cache,
     );
-    if (done.how != MediaClean.refused) return _ready(dest, name);
+    if (done.how == MediaClean.clean) return _ready(dest, name);
+    if (done.how == MediaClean.notMedia) {
+      try {
+        await shredFile(dest);
+      } catch (_) {
+        return _ready(null, name);
+      }
+    }
     io = done.io;
   }
   // a clean the disk stopped is no picture the cleaner cannot read: it
   // would go with all it holds
   if (io) return _ready(null, name);
-  return _plainCopy(src, dest, name);
+  return _ready(null, name, photo: true);
 }
 
 Future<ReadyCopy> _plainCopy(String src, String dest, String name) async {
