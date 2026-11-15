@@ -206,6 +206,8 @@ func routeNoteFailFrom(u string, began time.Time) {
 var (
 	routeAskGap  = time.Minute
 	routeAskWait = 15 * time.Second
+	// each socket probes at a moment drawn in this, well inside the wait
+	routeAskSpread = newDur(5 * time.Second)
 	// the last ask, under routeMu
 	routeAskAt time.Time
 	routeAsk   = struct {
@@ -213,6 +215,18 @@ var (
 		c chan struct{}
 	}{c: make(chan struct{})}
 )
+
+// the moment a socket probes when n are live: a few probe at once, as
+// they did, so a small phone keeps the whole verdict wait for the answer
+func routeAskSpreadFor(n int) time.Duration {
+	if d := routeAskSpread.Load(); d > 0 && n >= routeAskSpreadFrom {
+		return time.Duration(mrand.Int64N(d + 1))
+	}
+	return 0
+}
+
+// the fewest live sockets the probes are spread for
+const routeAskSpreadFrom = 4
 
 // closed at the next ask
 func routeAskChan() <-chan struct{} {
@@ -669,6 +683,9 @@ func networkChangedTo(online bool) {
 		return
 	}
 	was := setOffline(!online)
+	if online {
+		paceNetChanged()
+	}
 	networkChanged()
 	if !online {
 		// at once, not after the quiet window: every guard tor tries with

@@ -217,8 +217,11 @@ var sweepWaitHook func()
 // dispatches a fake eose after 7s when a relay stays silent, which would
 // make every probe pass, so that is disabled here: only the relay's own
 // eose counts, or its refusal, which is an answer too.
+// how long a probe waits for its answer. a var for the tests
+var probeWait = 30 * time.Second
+
 func relayResponds(ctx context.Context, r *nostr.Relay, rcvPk string) bool {
-	pctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	pctx, cancel := context.WithTimeout(ctx, probeWait)
 	defer cancel()
 	sub, err := r.Subscribe(pctx, probeFilter(rcvPk, time.Now()),
 		nostr.SubscriptionOptions{MaxWaitForEOSE: time.Duration(math.MaxInt64)})
@@ -469,6 +472,43 @@ func slowestCatchupLocked(u string) (slow catchupRun, ok bool, subs, dropped int
 		}
 	}
 	return
+}
+
+// each relay's slowest catch-up of its last round, and its subscriptions
+// and drops, as slowestCatchupLocked, in two walks for every relay at once
+type catchupAgg struct {
+	slow          catchupRun
+	newest        time.Time
+	subs, dropped int
+}
+
+func catchupByRelay() map[string]catchupAgg {
+	catchupMu.Lock()
+	defer catchupMu.Unlock()
+	out := map[string]catchupAgg{}
+	for k, r := range catchupLast {
+		u := relayOfKey(k)
+		if a := out[u]; r.At.After(a.newest) {
+			a.newest = r.At
+			out[u] = a
+		}
+	}
+	for k, r := range catchupLast {
+		u := relayOfKey(k)
+		a := out[u]
+		if a.newest.Sub(r.At) > catchupRound {
+			continue
+		}
+		a.subs++
+		if r.Dropped {
+			a.dropped++
+		}
+		if a.subs == 1 || (r.Dropped && !a.slow.Dropped) || (r.Dropped == a.slow.Dropped && r.Ms > a.slow.Ms) {
+			a.slow = r
+		}
+		out[u] = a
+	}
+	return out
 }
 
 // what the slowest catch-up on a relay covered: connect ms, pages, events,
@@ -1424,7 +1464,7 @@ func torClientFor(lane string) (*http.Client, error) {
 	if err != nil {
 		return nil, fmt.Errorf("tor dialer: %v", err)
 	}
-	c := torLaneClient(d.DialContext)
+	c := torLaneClient(torDialCtx(d))
 	cachedNostrClients[key] = c
 	log.Printf("nostr: %s client built over tor's socks listener", laneKind(lane))
 	return c, nil
@@ -1909,6 +1949,8 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 		}
 	}
 
+	// private: a store's clearnet name stands by while its onion carries
+	ways := onionWays(urls)
 	for _, url := range append(slices.Clone(urls), backups...) {
 		// the first entry of each of our stores carries its traffic: heal
 		// it hard
@@ -1929,6 +1971,17 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 			}
 			loadLast := func() int64 { return loadLast(anchorKey) }
 			saveLast := func(ts int64) { saveLast(anchorKey, ts) }
+			// an onion says whether it carries; a clearnet name of the same
+			// store stands by while it does
+			var myWay, standOn *onionWay
+			if w := ways[anchorKey]; w != nil && ownEntry && !backup {
+				if isOnion(u) {
+					myWay = w
+					defer w.set(wayDown)
+				} else {
+					standOn = w
+				}
+			}
 			// the keys of this relay's store: a pass on one lets only these go
 			storeKeys := []string(nil)
 			if ownEntry {
@@ -2164,6 +2217,10 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					}
 					continue
 				}
+				if standOn != nil && standOn.standBy(ctx, routeC) {
+					turn.fresh = nil
+					continue
+				}
 				// at the start, a dial through tor waits for tor to be up:
 				// its turn is drawn from there, not held in tor with the rest
 				if g := startGateChan(); g != nil && relayOverTor(lane, u) {
@@ -2230,6 +2287,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				}
 				if !goDial {
 					turn.dialed(false)
+					myWay.set(wayDown)
 					nap(relayRetryAfter(row, retryFor(u, retry, own), own))
 					continue
 				}
@@ -2261,6 +2319,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				if err != nil {
 					connDone()
 					log.Printf("nostr: subscribe-connect %s: %v", u, err)
+					myWay.set(wayDown)
 					ownMiss(dialAt)
 					if relayAnswered(err) {
 						// turned away at the door, through a route that works
@@ -2290,6 +2349,15 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					nap(rejoin)
 					continue
 				default:
+				}
+				// the onion came to carry while this clearnet name dialled:
+				// it stands by again, nothing asked
+				if standOn != nil {
+					if st, _, _ := standOn.get(); st == wayUp {
+						r.close()
+						connDone()
+						continue
+					}
 				}
 				// wall clock, like lastAlive: a connection that lived through a
 				// night asleep lived
@@ -2369,6 +2437,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				if err != nil {
 					log.Printf("nostr: subscribe %s: %v", u, err)
 					connDone()
+					myWay.set(wayDown)
 					ownMiss(dialAt)
 					relayFailed(row, dialAt)
 					nap(relayRetryAfterN(row, retry, own, dialFailed()))
@@ -2405,14 +2474,22 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				probe := func() bool {
 					asked = time.Now()
 					if !probeProves(u, func() bool { return r.probe(conn, rcvPk) }) {
+						// an onion that stops answering on an open socket:
+						// its clearnet name comes in now, not after the
+						// pings close it
+						myWay.set(wayDown)
 						return false
 					}
 					noteRelayMs(u, time.Since(asked))
 					aliveNow()
+					if covered.Load() {
+						myWay.set(wayUp)
+					}
 					return true
 				}
 				caught := func() {
 					covered.Store(true)
+					myWay.set(wayUp)
 					noteHeard(conn, u, rcvPk, time.Now(), true)
 					if ownEntry {
 						noteAddrCaught(rcvPk, anchorKey, tag)
@@ -2493,9 +2570,16 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				if backup {
 					backupWake = liveWakeChan()
 				}
+				// a clearnet name leaves once its onion carries again
+				var standC <-chan struct{}
+				if standOn != nil {
+					_, _, standC = standOn.get()
+				}
 				// the route in doubt (private): this socket says whether
 				// it carries
 				routeAsk := routeAskChan()
+				// the probe the ask makes, each socket at its own moment
+				var askC <-chan time.Time
 				// a read closes once what it asked by ids is answered too, or
 				// the ask gave up on its own quiet: the held ones may be on
 				// this relay alone
@@ -2712,6 +2796,17 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						stopKick()
 						r.close()
 						goto reconnect
+					case <-standC:
+						var st int
+						st, _, standC = standOn.get()
+						if st != wayUp {
+							continue
+						}
+						log.Printf("nostr: the onion carries addr %s... again, %s stands by", rcvPk[:12], u)
+						idle.Stop()
+						stopKick()
+						r.close()
+						goto reconnect
 					case <-sweptC:
 						sweptC = nil
 						log.Printf("nostr: %s read for addr %s..., closed until the next round", u, rcvPk[:12])
@@ -2740,6 +2835,13 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						goto reconnect
 					case <-routeAsk:
 						routeAsk = routeAskChan()
+						// every live socket at once would be hundreds of
+						// probes through a guard that is likely jammed
+						if askC == nil {
+							askC = time.After(routeAskSpreadFor(liveSockets()))
+						}
+					case <-askC:
+						askC = nil
 						// an answer proves the route (probeProves). no answer
 						// is left to the quiet timer: a doubt is no drop
 						if probe() {
@@ -2821,6 +2923,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					}
 				}
 			reconnect:
+				myWay.dropped()
 				turn.lost()
 				ccancel()
 				settled()
@@ -3900,7 +4003,7 @@ func torOnlyHTTP() (*http.Client, error) {
 	}
 	return &http.Client{
 		Transport: &http.Transport{
-			DialContext:           d.DialContext,
+			DialContext:           torDialCtx(d),
 			DisableKeepAlives:     true,
 			TLSHandshakeTimeout:   10 * time.Second,
 			ResponseHeaderTimeout: 10 * time.Second,

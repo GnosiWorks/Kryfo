@@ -7,8 +7,10 @@
 
 ### Fixed
 - a photo or file waiting for the connection says "Connecting…" instead of showing only a clock.
+- with many contacts, Private keeps a third fewer connections through Tor, and reconnects a dozen at a time when Tor has a hard spell. after a network change, Fast has every chat back sooner.
+- a first message to someone who has not added you yet is ready to send much sooner.
 
-## [0.6.2] - unreleased
+## [0.6.2] - 2026-11-15
 
 ### Added
 - on a first start where automatic bridges have not connected yet, a short tip: connecting once through a VPN, or pasting bridges, helps.

@@ -764,6 +764,8 @@ func useStandIns(t *testing.T, mode string, socks *socksStandIn, relays ...*rela
 		wakeReset()
 	})
 
+	// places in the tor line a test before this one left held
+	torLineReset()
 	// addresses a test before this one left registered would crowd the cap
 	liveReset()
 	wakeReset()

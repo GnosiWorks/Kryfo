@@ -251,7 +251,7 @@ func doorDial(ctx context.Context, t *tor.Tor, onion string) (net.Conn, error) {
 	if err != nil {
 		return nil, fmt.Errorf("dialer: %v", err)
 	}
-	conn, err := dialer.DialContext(ctx, "tcp", onion+":80")
+	conn, err := torDialCtx(dialer)(ctx, "tcp", onion+":80")
 	if err != nil {
 		return nil, fmt.Errorf("dial: %v", err)
 	}

@@ -73,6 +73,7 @@ class HaloEngine {
   late final CStrFnDart _nostrPoll;
   late final IdentCounterFnDart _fcPk;
   late final CStrFnDart _txState;
+  late final CStrFnDart _relayRows;
   late final int Function() _torPaused;
   late final CStrFnDart _restartTor;
   late final OneArgFnDart _setMode;
@@ -117,6 +118,7 @@ class HaloEngine {
       'HaloFirstContactPk',
     );
     _txState = _lib.lookupFunction<CStrFn, CStrFnDart>('HaloTransportState');
+    _relayRows = _lib.lookupFunction<CStrFn, CStrFnDart>('HaloRelayRows');
     _torPaused = _lib.lookupFunction<Int32 Function(), int Function()>(
       'HaloTorPaused',
     );
@@ -741,6 +743,17 @@ class HaloEngine {
       return jsonDecode(engineTake(_txState())) as Map<String, dynamic>;
     } catch (_) {
       return const {};
+    }
+  }
+
+  // the relay rows alone, as in transportState()['relays'] without the
+  // catch-ups: the samplers read these every few seconds, and the full
+  // state walks every address
+  List? relayRows() {
+    try {
+      return jsonDecode(engineTake(_relayRows())) as List?;
+    } catch (_) {
+      return null;
     }
   }
 
