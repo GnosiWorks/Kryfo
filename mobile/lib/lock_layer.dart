@@ -2,8 +2,7 @@
 // the app lock, drawn above the navigator from the app's builder, so every
 // screen, sheet, dialog, menu and toast is under it. while it is up the app
 // is not painted, touched, focused, read out or animated.
-import 'package:flutter/foundation.dart'
-    show TargetPlatform, defaultTargetPlatform;
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';

@@ -21,15 +21,7 @@ class ArtRect extends ArtShape {
   final int color;
   // outlined at this width when set, filled when null
   final double? stroke;
-  const ArtRect(
-    this.x,
-    this.y,
-    this.w,
-    this.h,
-    this.r,
-    this.color, {
-    this.stroke,
-  });
+  const ArtRect(this.x, this.y, this.w, this.h, this.r, this.color, {this.stroke});
 }
 
 // round ends at both points

@@ -644,7 +644,11 @@ class _PhotoPageState extends State<_PhotoPage>
   @override
   Widget build(BuildContext context) {
     final px = screenPx(context, times: 2);
-    final image = ResizeImage.resizeIfNeeded(px, null, pictureOf(widget.path));
+    final image = ResizeImage.resizeIfNeeded(
+      px,
+      null,
+      pictureOf(widget.path),
+    );
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       // a tap on a zoomed photo brings the whole of it back
