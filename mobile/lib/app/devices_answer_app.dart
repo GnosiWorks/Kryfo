@@ -811,10 +811,12 @@ extension AppStateAnswers on AppState {
   ) async {
     for (final r in await d.query(
       'own_answers_held',
-      columns: ['uid', 'frame'],
+      columns: ['uid', 'frame', 'dev', 'dkey'],
       where: 'chat = ?',
       whereArgs: [ownChatName(chat)],
     )) {
+      // only the refused computer's own
+      if (_answerLabel(r['dev'], r['dkey']) != label) continue;
       if (ownMediaOf(r['frame'] as String)?.uid != uid) continue;
       await d.delete(
         'own_answers_held',

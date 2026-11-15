@@ -1519,6 +1519,35 @@ void main() {
       );
     }, skip: skip);
 
+    test('a refusal drops only the refused computer\'s held slices', () async {
+      app.quietMarkedForTest = true;
+      expect(await answer('p:$old', part('u-own', 0)), isTrue);
+      // another device's row of the same uid, as no path writes it now
+      await s.insert('own_answers_held', {
+        'uid': 'other-row',
+        'chat': 'p:$old',
+        'frame': _f(part('u-own', 1)),
+        'dev': 5,
+        'dkey': 'k5',
+      });
+      for (var i = 0; i < 446; i++) {
+        await s.insert('own_answers_held', {
+          'uid': 'w$i',
+          'chat': 'p:bob',
+          'frame': '{}',
+          'dev': 4,
+          'dkey': 'k',
+        });
+      }
+      expect(await answer('p:$old', part('u-own', 1)), isFalse);
+      final left = [
+        for (final r in await s.query('own_answers_held'))
+          if (r['frame'] != '{}') r['uid'],
+      ];
+      expect(left, ['other-row']);
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
     test('behind the decoy a computer half sends four at most too', () async {
       app.quietMarkedForTest = true;
       for (var i = 0; i < 4; i++) {
