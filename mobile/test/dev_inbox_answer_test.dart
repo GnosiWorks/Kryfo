@@ -1371,6 +1371,54 @@ void main() {
         if (r['u'] == u) r['x'] as String?,
     ];
 
+    test('a try again after a refusal goes, and each refused try hears '
+        'once', () async {
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', part('u-r$i', 0)), isTrue);
+      }
+      expect(await answer('p:$old', part('u-r4', 0)), isFalse);
+      // the rest of that try: refused with no more words
+      expect(await answer('p:$old', part('u-r4', 1)), isFalse);
+      expect(heard('u-r4'), [kAnswerTooMany]);
+      // tried again while the four still go: refused, and told again
+      expect(await answer('p:$old', part('u-r4', 0)), isFalse);
+      expect(heard('u-r4'), [kAnswerTooMany, kAnswerTooMany]);
+      // one of the four done: the try again goes whole
+      expect(await answer('p:$old', part('u-r0', 1)), isTrue);
+      expect(await rows('u-r0'), hasLength(1));
+      expect(await answer('p:$old', part('u-r4', 0)), isTrue);
+      expect(await answer('p:$old', part('u-r4', 1)), isTrue);
+      expect(await rows('u-r4'), hasLength(1));
+    }, skip: skip);
+
+    test('a picture dropped behind the decoy goes when tried again after '
+        'it', () async {
+      app.quietMarkedForTest = true;
+      expect(await answer('p:$old', part('u-g', 0, ct: 3)), isTrue);
+      expect(await answer('p:$old', part('u-g', 1, ct: 3)), isTrue);
+      for (var i = 2; i < 520; i++) {
+        await s.insert('own_answers_held', {
+          'uid': 'w$i',
+          'chat': 'p:bob',
+          'frame': '{}',
+          'dev': 4,
+          'dkey': 'k',
+        });
+      }
+      expect(await answer('p:$old', part('u-g', 2, ct: 3)), isFalse);
+      expect(heard('u-g'), [kAnswerNotInbox]);
+      await s.delete('own_answers_held', where: "frame = '{}'");
+      app.quietMarkedForTest = false;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      expect(await rows('u-g'), isEmpty);
+      // the same frames again: gathered, not taken for seen
+      for (var i = 0; i < 3; i++) {
+        expect(await answer('p:$old', part('u-g', i, ct: 3)), isTrue);
+      }
+      expect(await rows('u-g'), hasLength(1));
+    }, skip: skip);
+
     test('behind the decoy a computer half sends four at most too', () async {
       app.quietMarkedForTest = true;
       for (var i = 0; i < 4; i++) {

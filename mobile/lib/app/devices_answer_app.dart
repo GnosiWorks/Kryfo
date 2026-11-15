@@ -356,6 +356,9 @@ extension AppStateAnswers on AppState {
   String _answerKey(String kind, OwnChat chat, String of) =>
       ownHash('$kind\n${ownChatName(chat)}\n$of');
 
+  Future<void> _answerForget(Database d, String k) =>
+      d.delete('own_answers_seen', where: 'k = ?', whereArgs: [k]);
+
   // a kept key: null when not kept, else its words ('' for none)
   Future<String?> _answerSeen(Database d, String k) async {
     final r = await d.query(
@@ -544,12 +547,22 @@ extension AppStateAnswers on AppState {
     final m = ownMediaOf(frame);
     if (m == null) return false;
     final d = await live.open();
+    final sliced = m.total > 1;
+    // a whole one taken goes no more. slices of one unfinished are not
+    // noted: a try again after a drop gathers them again
     final fk = _answerKey('f', chat, frame);
-    if (await _answerSeen(d, fk) != null) return true;
+    if (!sliced && await _answerSeen(d, fk) != null) return true;
     // sent whole already, here or from another device
     if (await live.messageExists(m.uid)) return true;
-    // the first slice of it counts as one answer, and names its device
     final label = _answerLabel(from.id, from.key);
+    // refused: the rest of that try is refused with no more words; its
+    // first slice is a try again, and hears again if refused again
+    final xk = _answerKey('mx', chat, m.uid);
+    if (await _answerSeen(d, xk) != null) {
+      if (m.index > 0) return false;
+      await _answerForget(d, xk);
+    }
+    // the first slice of it counts as one answer, and names its device
     final mk = _answerKey('m', chat, m.uid);
     final owner = await _answerSeen(d, mk);
     if (owner != null && owner != label) return false;
@@ -562,15 +575,9 @@ extension AppStateAnswers on AppState {
             await d.rawQuery('SELECT COUNT(*) FROM own_answers_held'),
           ) ??
           0;
-      // one refused stays refused while the decoy is open
-      final room =
-          await _answerSeen(d, _answerKey('mx', chat, m.uid)) == null &&
-          (owner == null
-              ? n + m.total <= kOwnAnswersHeldMost - kOwnAnswersHeldWords
-              : n < kOwnAnswersHeldMost - kOwnAnswersHeldWords);
-      if (!room) {
-        await _ownHeldMediaDrop(d, chat, label, m.uid);
-        await _ownMediaNo(chat, m.uid, kAnswerNotInbox);
+      final most = kOwnAnswersHeldMost - kOwnAnswersHeldWords;
+      if (owner == null ? n + m.total > most : n >= most) {
+        await _ownMediaNo(chat, m.uid, kAnswerNotInbox, label: label);
         return false;
       }
     }
@@ -579,14 +586,14 @@ extension AppStateAnswers on AppState {
     final fresh =
         owner == null ||
         (!everydayHeld && await live.mediaChunkSender(m.uid) == null);
-    if (m.total > 1 && fresh && await _ownMediaUnfinished(d, label, m.uid)) {
-      await _ownMediaNo(chat, m.uid, kAnswerTooMany);
+    if (sliced && fresh && await _ownMediaUnfinished(d, label, m.uid)) {
+      await _ownMediaNo(chat, m.uid, kAnswerTooMany, label: label);
       return false;
     }
     if (owner == null) {
       if (!await _ownAnswerCounted(d, from)) {
         await _ownManyAnswers(d, from);
-        await _ownMediaNo(chat, m.uid, kAnswerTooMany);
+        await _ownMediaNo(chat, m.uid, kAnswerTooMany, label: label);
         return false;
       }
       await _answerNote(d, mk, label);
@@ -599,11 +606,11 @@ extension AppStateAnswers on AppState {
         'dev': from.id,
         'dkey': from.key,
       }, conflictAlgorithm: ConflictAlgorithm.ignore);
-      await _answerNote(d, fk);
+      if (!sliced) await _answerNote(d, fk);
       return true;
     }
     if (!await _ownMediaGo(chat, label, m)) return false;
-    await _answerNote(d, fk);
+    if (!sliced) await _answerNote(d, fk);
     return true;
   }
 
@@ -611,12 +618,16 @@ extension AppStateAnswers on AppState {
     final id = chat.id;
     final inbox = await _answerableHere(chat);
     if (inbox == null) {
-      await live.dropMediaChunks(m.uid, from: label);
-      await _ownMediaNo(chat, m.uid, kAnswerNotInbox);
+      await _ownMediaNo(chat, m.uid, kAnswerNotInbox, label: label);
       return false;
     }
     if (await live.messageExists(m.uid)) return true;
     final d = await live.open();
+    // the rest of a try refused meanwhile, held behind the decoy: none of it
+    if (m.index > 0 &&
+        await _answerSeen(d, _answerKey('mx', chat, m.uid)) != null) {
+      return false;
+    }
     // taken back on the computer before it came: it never goes
     if (await _answerSeen(d, _answerKey('un', chat, m.uid)) != null) {
       await live.dropMediaChunks(m.uid, from: label);
@@ -639,13 +650,13 @@ extension AppStateAnswers on AppState {
       if (m.total > 1 &&
           await live.mediaChunkSender(m.uid) == null &&
           await _ownMediaUnfinished(d, label, m.uid)) {
-        await _ownMediaNo(chat, m.uid, kAnswerTooMany);
+        await _ownMediaNo(chat, m.uid, kAnswerTooMany, label: label);
         return false;
       }
-      final path = await _ownMediaWhole(label, m);
+      final path = await _ownMediaWhole(chat, label, m);
       if (path == null) return true;
       if (path.isEmpty) {
-        await _ownMediaNo(chat, m.uid, kAnswerNotInbox);
+        await _ownMediaNo(chat, m.uid, kAnswerNotInbox, label: label);
         return false;
       }
       if (m.kind == MediaKind.picture) {
@@ -692,7 +703,7 @@ extension AppStateAnswers on AppState {
   // a device's picture or file whole on disk under a received name: its
   // path, null while slices are still to come, '' for one refused (not a
   // jpeg, png or gif, too big, slices that do not join)
-  Future<String?> _ownMediaWhole(String label, OwnMedia m) async {
+  Future<String?> _ownMediaWhole(OwnChat chat, String label, OwnMedia m) async {
     final picture = m.kind == MediaKind.picture;
     final c = live.container;
     final out = picture
@@ -756,7 +767,7 @@ extension AppStateAnswers on AppState {
 
   // what was held or gathered of a refused picture or file goes, so none of
   // it waits unfinished
-  Future<void> _ownHeldMediaDrop(
+  Future<void> _ownMediaDrop(
     Database d,
     OwnChat chat,
     String label,
@@ -777,6 +788,10 @@ extension AppStateAnswers on AppState {
     }
     await live.dropMediaChunks(uid, from: label);
   }
+
+  // a refused one is owned by none: a try again starts afresh
+  Future<void> _ownMediaForget(Database d, OwnChat chat, String uid) =>
+      _answerForget(d, _answerKey('m', chat, uid));
 
   // whether [label] has its most pictures and files half sent, [uid] aside:
   // slices gathered, and slices held behind the decoy
@@ -805,9 +820,16 @@ extension AppStateAnswers on AppState {
   }
 
   // the device hears its picture, sticker or file did not go, once
-  Future<void> _ownMediaNo(OwnChat chat, String uid, String why) async {
+  Future<void> _ownMediaNo(
+    OwnChat chat,
+    String uid,
+    String why, {
+    String? label,
+  }) async {
     try {
       final d = await live.open();
+      if (label != null) await _ownMediaDrop(d, chat, label, uid);
+      await _ownMediaForget(d, chat, uid);
       final k = _answerKey('mx', chat, uid);
       if (await _answerSeen(d, k) != null) return;
       await _answerNote(d, k);
