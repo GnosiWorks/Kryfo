@@ -237,4 +237,29 @@ void main() {
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });
+
+  testWidgets('a link over a very long text keeps Open on the sheet', (
+    t,
+  ) async {
+    final words = List.filled(400, 'long words').join(' ');
+    await t.pumpWidget(
+      _app(
+        _text(words, [
+          FormatSpan(
+            Fmt.link,
+            0,
+            words.length,
+            url: 'https://www.openstreetmap.org/x',
+          ),
+        ]),
+      ),
+    );
+    (_spanOf(t, words)!.recognizer! as TapGestureRecognizer).onTap!();
+    await t.pumpAndSettle();
+    final line = t.widget<Text>(find.textContaining('long words long'));
+    expect(line.maxLines, 3);
+    expect(find.text('Open'), findsOneWidget);
+    expect(t.getRect(find.text('Open')).bottom, lessThanOrEqualTo(600));
+    expect(t.takeException(), isNull);
+  });
 }

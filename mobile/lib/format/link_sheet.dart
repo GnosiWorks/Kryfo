@@ -73,8 +73,12 @@ Future<bool?> showLinkSheet(
                 style: HaloType.serif(size: 20, color: HaloColors.text),
               ),
               const SizedBox(height: 8),
+              // a link over a long text: its first lines, so Open and Copy
+              // stay on the sheet
               Text(
                 l10n.fmtLinkSheetLine(words.trim()),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
                 style: HaloType.sans(
                   size: 13,
                   color: HaloColors.text,
