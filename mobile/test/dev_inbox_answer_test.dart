@@ -1299,6 +1299,58 @@ void main() {
       expect(await s.query('own_answers_held'), isEmpty);
     }, skip: skip);
 
+    test('while the decoy is open a picture is held whole or refused, '
+        'never left waiting, and words keep their room', () async {
+      Map<String, Object?> sl(String u, int i) => {
+        'u': u,
+        'i': base64Encode([0xFF, 0xD8, 0xFF, 0xE0]),
+        'mid': u,
+        'ci': i,
+        'ct': 100,
+      };
+      Future<void> fill(int to) async {
+        final n = (await s.query('own_answers_held')).length;
+        for (var i = n; i < to; i++) {
+          await s.insert('own_answers_held', {
+            'uid': 'w$to-$i',
+            'chat': 'p:bob',
+            'frame': '{}',
+            'dev': 4,
+            'dkey': 'k',
+          });
+        }
+      }
+
+      app.quietMarkedForTest = true;
+      // 400 held: 100 slices more would leave words too little room
+      await fill(400);
+      expect(await answer('p:$old', sl('u-big', 0)), isFalse);
+      expect(refusals().single['u'], 'u-big');
+      expect(refusals().single['x'], kAnswerNotInbox);
+      expect(
+        await s.query('signal_meta', where: "k = 'own_answers:4:k'"),
+        isEmpty,
+      );
+      expect(await s.query('own_answers_held'), hasLength(400));
+      // room for it whole: held, until words fill the hold anyway
+      await s.delete('own_answers_held', where: "uid LIKE 'w400-3%'");
+      expect(await answer('p:$old', sl('u-fits', 0)), isTrue);
+      expect(await answer('p:$old', sl('u-fits', 1)), isTrue);
+      await fill(512);
+      expect(await answer('p:$old', sl('u-fits', 2)), isFalse);
+      expect(refusals().map((r) => r['u']), ['u-big', 'u-fits']);
+      final held = [
+        for (final r in await s.query('own_answers_held'))
+          if (r['frame'] != '{}') r,
+      ];
+      expect(held, isEmpty);
+      // refused stays refused while the decoy is open, though room came
+      expect(await answer('p:$old', sl('u-fits', 3)), isFalse);
+      expect(await s.query('own_answers_held'), hasLength(510));
+      expect(refusals(), hasLength(2));
+      app.quietMarkedForTest = false;
+    }, skip: skip);
+
     test('my phone tells my devices it passes on', () async {
       await ownTellMeForTest();
       final me = told.ops.where((o) => o.$1 == 'profile').single.$3;

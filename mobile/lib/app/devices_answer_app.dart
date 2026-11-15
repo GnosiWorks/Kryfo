@@ -18,6 +18,9 @@ const kOwnAnswersHeldMost = 512;
 /// the most pictures or files a computer has half sent to the phone at once
 const kOwnMediaUnfinishedMost = 4;
 
+/// of those, the room a picture or file held whole leaves for words
+const kOwnAnswersHeldWords = 64;
+
 /// how long the phone keeps what it took of a computer's answers
 const kOwnAnswersKeptFor = Duration(days: 30);
 
@@ -550,6 +553,27 @@ extension AppStateAnswers on AppState {
     final mk = _answerKey('m', chat, m.uid);
     final owner = await _answerSeen(d, mk);
     if (owner != null && owner != label) return false;
+    // while the decoy is open a picture or file is held whole or not at
+    // all: refused at its first slice when all of it does not fit, before
+    // it counts, and words keep their room
+    if (everydayHeld) {
+      final n =
+          Sqflite.firstIntValue(
+            await d.rawQuery('SELECT COUNT(*) FROM own_answers_held'),
+          ) ??
+          0;
+      // one refused stays refused while the decoy is open
+      final room =
+          await _answerSeen(d, _answerKey('mx', chat, m.uid)) == null &&
+          (owner == null
+              ? n + m.total <= kOwnAnswersHeldMost - kOwnAnswersHeldWords
+              : n < kOwnAnswersHeldMost);
+      if (!room) {
+        await _ownHeldMediaDrop(d, chat, label, m.uid);
+        await _ownMediaNo(chat, m.uid, kAnswerNotInbox);
+        return false;
+      }
+    }
     if (owner == null) {
       // so many half sent per device, refused before they count
       if (m.total > 1 && await _ownMediaUnfinished(d, label, m.uid)) {
@@ -564,12 +588,6 @@ extension AppStateAnswers on AppState {
       await _answerNote(d, mk, label);
     }
     if (everydayHeld) {
-      final n =
-          Sqflite.firstIntValue(
-            await d.rawQuery('SELECT COUNT(*) FROM own_answers_held'),
-          ) ??
-          0;
-      if (n >= kOwnAnswersHeldMost) return false;
       await d.insert('own_answers_held', {
         'uid': fk,
         'chat': ownChatName(chat),
@@ -709,6 +727,30 @@ extension AppStateAnswers on AppState {
       return '';
     }
     return out.path;
+  }
+
+  // what was held or gathered of a refused picture or file goes, so none of
+  // it waits unfinished
+  Future<void> _ownHeldMediaDrop(
+    Database d,
+    OwnChat chat,
+    String label,
+    String uid,
+  ) async {
+    for (final r in await d.query(
+      'own_answers_held',
+      columns: ['uid', 'frame'],
+      where: 'chat = ?',
+      whereArgs: [ownChatName(chat)],
+    )) {
+      if (ownMediaOf(r['frame'] as String)?.uid != uid) continue;
+      await d.delete(
+        'own_answers_held',
+        where: 'uid = ?',
+        whereArgs: [r['uid']],
+      );
+    }
+    await live.dropMediaChunks(uid, from: label);
   }
 
   // whether [label] has its most pictures and files half sent, [uid] aside
