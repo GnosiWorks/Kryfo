@@ -905,6 +905,7 @@ class _Pdf {
     head.ascii('\n');
     out.add(head.take());
     final offsets = <int>[];
+    var copied = 0;
     for (final n in order) {
       offsets.add(out.length);
       final o = made[n]!;
@@ -918,6 +919,10 @@ class _Pdf {
         if (data != null) {
           out.add(data);
         } else {
+          // streams of a real file never overlap: more than the file means
+          // lengths that all run to one shared end, gigabytes written
+          copied += o.len;
+          if (copied > b.length) throw const DocRefused();
           out.copy(o.at, o.at + o.len);
         }
         out.add(latin1.encode('\nendstream\nendobj\n'));

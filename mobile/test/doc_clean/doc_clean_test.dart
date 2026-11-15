@@ -903,7 +903,10 @@ void main() {
       }
       b.write('endstream\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n');
       final pdf = Uint8List.fromList(latin1.encode(b.toString()));
-      expect(took(() => _clean(DocKind.pdf, pdf)), lessThan(quick));
+      late DocCut cut;
+      expect(took(() => cut = _clean(DocKind.pdf, pdf)), lessThan(quick));
+      // and no gigabytes out: every stream runs to the one shared end
+      expect(cut.ok, isFalse);
     });
 
     test('an object stream with many entries is looked up by number', () {
