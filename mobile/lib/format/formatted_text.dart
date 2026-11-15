@@ -92,6 +92,9 @@ const kFormatLinesMost = 200;
 /// the dots one bubble's spoilers draw in a frame, all of them together
 const kSpoilerDotsMost = 1500;
 
+/// lines with a spoiler one bubble draws with dots; past it, plain and masked
+const kSpoilerRunsMost = 8;
+
 class FormattedText extends StatelessWidget {
   final String text;
   final List<FormatSpan> spans;
@@ -116,12 +119,7 @@ class FormattedText extends StatelessWidget {
     // draw stays bounded whatever a contact sends
     if (text.length > kFormatDrawMost ||
         '\n'.allMatches(text).length >= kFormatLinesMost) {
-      final shown = maskSpoilers(text, spans);
-      return Text(
-        shown,
-        style: withHan(style, shown),
-        textDirection: writtenDir(shown),
-      );
+      return _plainMasked();
     }
     // whole lines, each with the block it is in
     final lines = <(int, int, _Block, FormatSpan?)>[];
@@ -161,9 +159,21 @@ class FormattedText extends StatelessWidget {
       }
       runs.add(ln);
     }
+    // lines that hold a spoiler share the bubble's dots: past a few, each
+    // with its own drift, the bubble draws plain with its spoilers masked
+    final dusted = [
+      for (final r in runs)
+        if (r.$3 != _Block.code &&
+            spans.any(
+              (x) => x.type == Fmt.spoiler && x.start < r.$2 && x.end > r.$1,
+            ))
+          r,
+    ].length;
+    if (dusted > kSpoilerRunsMost) return _plainMasked();
+    final budget = kSpoilerDotsMost ~/ math.max(1, dusted);
     final kids = <Widget>[];
     for (final r in runs) {
-      kids.add(_run(context, r.$1, r.$2, r.$3));
+      kids.add(_run(context, r.$1, r.$2, r.$3, budget));
     }
     if (kids.length == 1) return kids.first;
     return Column(
@@ -173,7 +183,16 @@ class FormattedText extends StatelessWidget {
     );
   }
 
-  Widget _inline(int a, int b) => InlineFormatted(
+  Widget _plainMasked() {
+    final shown = maskSpoilers(text, spans);
+    return Text(
+      shown,
+      style: withHan(style, shown),
+      textDirection: writtenDir(shown),
+    );
+  }
+
+  Widget _inline(int a, int b, int budget) => InlineFormatted(
     text: text,
     from: a,
     to: b,
@@ -182,12 +201,13 @@ class FormattedText extends StatelessWidget {
     onAmber: onAmber,
     linkColor: linkColor,
     revealKey: revealKey,
+    dotBudget: budget,
   );
 
-  Widget _run(BuildContext context, int a, int b, _Block kind) {
+  Widget _run(BuildContext context, int a, int b, _Block kind, int budget) {
     switch (kind) {
       case _Block.text:
-        return _inline(a, b);
+        return _inline(a, b, budget);
       case _Block.quote:
         final bar = onAmber ? HaloColors.onAmber : HaloColors.amber;
         return Container(
@@ -205,7 +225,7 @@ class FormattedText extends StatelessWidget {
             ).resolve(Directionality.of(context)),
             border: BorderDirectional(start: BorderSide(color: bar, width: 3)),
           ),
-          child: _inline(a, b),
+          child: _inline(a, b, budget),
         );
       case _Block.list:
         // the bullet the words carry hangs in the margin
@@ -220,7 +240,7 @@ class FormattedText extends StatelessWidget {
                 width: 20,
                 child: Text('•', style: style, textAlign: TextAlign.center),
               ),
-              Flexible(child: _inline(from, b)),
+              Flexible(child: _inline(from, b, budget)),
             ],
           ),
         );
@@ -244,6 +264,8 @@ class InlineFormatted extends StatefulWidget {
   final bool onAmber;
   final Color linkColor;
   final String? revealKey;
+  // the dots these words' spoilers may draw in a frame
+  final int dotBudget;
   const InlineFormatted({
     super.key,
     required this.text,
@@ -254,6 +276,7 @@ class InlineFormatted extends StatefulWidget {
     required this.onAmber,
     required this.linkColor,
     this.revealKey,
+    this.dotBudget = kSpoilerDotsMost,
   });
 
   @override
@@ -410,6 +433,7 @@ class _InlineFormattedState extends State<InlineFormatted>
       foregroundPainter: SpoilerDots(
         textKey: _textKey,
         boxes: _boxes,
+        budget: w.dotBudget,
         ranges: hidden,
         drift: _drift,
         opening: {
@@ -471,8 +495,11 @@ class SpoilerBoxes {
   // the dots each box draws, out of the bubble's kSpoilerDotsMost
   List<List<int>> _dots = const [];
 
-  void _update(RenderParagraph para, List<(int, int, int)> ranges) {
+  int _budget = kSpoilerDotsMost;
+
+  void _update(RenderParagraph para, List<(int, int, int)> ranges, int most) {
     if (_size == para.size &&
+        _budget == most &&
         _ranges != null &&
         _ranges!.length == ranges.length &&
         Iterable.generate(
@@ -482,6 +509,7 @@ class SpoilerBoxes {
     }
     _size = para.size;
     _ranges = ranges;
+    _budget = most;
     _boxes = [
       for (final (from, to, _) in ranges)
         para.getBoxesForSelection(
@@ -500,7 +528,7 @@ class SpoilerBoxes {
         ],
     ];
     final total = want.fold<int>(0, (n, l) => n + l.fold(0, (m, x) => m + x));
-    final scale = total <= kSpoilerDotsMost ? 1.0 : kSpoilerDotsMost / total;
+    final scale = total <= most ? 1.0 : most / total;
     _dots = [
       for (final l in want) [for (final n in l) (n * scale).floor()],
     ];
@@ -514,6 +542,7 @@ class SpoilerBoxes {
 class SpoilerDots extends CustomPainter {
   final GlobalKey textKey;
   final SpoilerBoxes boxes;
+  final int budget;
   final List<(int, int, int)> ranges;
   final Animation<double> drift;
   // spoiler start to (how far open, where the finger was)
@@ -523,6 +552,7 @@ class SpoilerDots extends CustomPainter {
   SpoilerDots({
     required this.textKey,
     required this.boxes,
+    this.budget = kSpoilerDotsMost,
     required this.ranges,
     required this.drift,
     required this.opening,
@@ -537,7 +567,7 @@ class SpoilerDots extends CustomPainter {
     if (ro is! RenderParagraph || !ro.hasSize) return;
     final para = ro;
     final phase = drift.value * 2 * math.pi;
-    boxes._update(para, ranges);
+    boxes._update(para, ranges, budget);
     for (final (ri, (_, _, start)) in ranges.indexed) {
       final boxes = this.boxes._boxes[ri];
       final dots = this.boxes._dots[ri];

@@ -262,4 +262,46 @@ void main() {
     expect(t.getRect(find.text('Open')).bottom, lessThanOrEqualTo(600));
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('spoilers on many lines share one budget, or draw plain', (
+    t,
+  ) async {
+    List<FormatSpan> listWith(List<String> lines) => [
+      for (
+        var i = 0, at = 0;
+        i < lines.length;
+        at += lines[i].length + 1, i++
+      ) ...[
+        FormatSpan(Fmt.list, at, at + lines[i].length),
+        FormatSpan(Fmt.spoiler, at + 2, at + lines[i].length),
+      ],
+    ];
+    // six lines: dots on each, all of them within one bubble's budget
+    final six = [for (var i = 0; i < 6; i++) '• ${'secret ' * 20}$i'];
+    await t.pumpWidget(
+      _app(SingleChildScrollView(child: _text(six.join('\n'), listWith(six)))),
+    );
+    await t.pump(const Duration(milliseconds: 50));
+    final painters = t
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((c) => c.foregroundPainter)
+        .whereType<SpoilerDots>()
+        .toList();
+    expect(painters, hasLength(6));
+    final dots = painters.fold<int>(0, (n, p) => n + p.boxes.dots);
+    expect(dots, greaterThan(0));
+    expect(dots, lessThanOrEqualTo(kSpoilerDotsMost));
+    // 150 lines: no dots at all, the words masked
+    final many = [for (var i = 0; i < 150; i++) '• hidden $i'];
+    await t.pumpWidget(
+      _app(
+        SingleChildScrollView(child: _text(many.join('\n'), listWith(many))),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 50));
+    expect(find.byType(InlineFormatted), findsNothing);
+    expect(find.textContaining('hidden'), findsNothing);
+    expect(find.textContaining(kSpoilerMask), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
 }
