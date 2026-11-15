@@ -11785,4 +11785,123 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appearanceSystemBarHint => 'Kryfo bir sonraki açılışında geçerli olur';
+
+  @override
+  String get reactHeart => 'Kalp';
+
+  @override
+  String get reactThumbsUp => 'Beğeni';
+
+  @override
+  String get reactLaughing => 'Kahkaha';
+
+  @override
+  String get reactSurprised => 'Şaşkınlık';
+
+  @override
+  String get reactSad => 'Hüzün';
+
+  @override
+  String get reactFire => 'Ateş';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, sizin';
+  }
+
+  @override
+  String get reactHoldHint => 'Büyük efekti oynat';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, sizinki de var. Geri almak için dokunun';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. Kendinizinkini eklemek için dokunun';
+  }
+
+  @override
+  String get fmtBarLabel => 'Biçimlendirme';
+
+  @override
+  String get fmtBold => 'Kalın';
+
+  @override
+  String get fmtItalic => 'İtalik';
+
+  @override
+  String get fmtUnderline => 'Altı çizili';
+
+  @override
+  String get fmtStrike => 'Üstü çizili';
+
+  @override
+  String get fmtCode => 'Kod';
+
+  @override
+  String get fmtSpoiler => 'Spoiler';
+
+  @override
+  String get fmtLink => 'Bağlantı';
+
+  @override
+  String get fmtQuote => 'Alıntı';
+
+  @override
+  String get fmtList => 'Liste';
+
+  @override
+  String get fmtLinkHint => 'Bağlantı yapıştırın ya da yazın';
+
+  @override
+  String get fmtLinkAdd => 'Bağlantıyı ekle';
+
+  @override
+  String get fmtLinkCancel => 'Kelimeleri olduğu gibi bırak';
+
+  @override
+  String get fmtLinkSheetTitle => 'Bu bağlantı açılsın mı?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'Metin “$words” diyor. Gerçekte buraya gidiyor:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'Aç';
+
+  @override
+  String get fmtLinkCopy => 'Adresi kopyala';
+
+  @override
+  String get fmtLinkCopied => 'Adres kopyalandı';
+
+  @override
+  String get fmtSpoilerHidden => 'Gizli kelimeler, göstermek için dokunun';
+
+  @override
+  String get fmtCodeLabel => 'Kod';
+
+  @override
+  String get fmtCopy => 'Kopyala';
+
+  @override
+  String get fmtCopied => 'Kopyalandı';
+
+  @override
+  String get fmtCopyCode => 'Kodu kopyala';
+
+  @override
+  String get reactHoldPill => 'Büyük efekt için ❤️ 🔥 😂 ya da Fokia’yı basılı tutun';
+
+  @override
+  String get fmtTipLead => 'Biçimlendirmek için metni seçin ya da yazın';
+
+  @override
+  String get fmtTipSamples => '**kalın** _italik_ ||spoiler||';
 }

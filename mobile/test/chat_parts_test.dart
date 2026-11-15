@@ -281,19 +281,28 @@ void main() {
   });
 
   group('reaction chip', () {
-    testWidgets('springs once per reaction, then is still', (t) async {
+    // how seen the chip is, and how big: its way in is a fade and a scale
+    (double, double) seen(WidgetTester t) {
+      final o = t.widget<Opacity>(under<Opacity>(ReactionChip).first);
+      final m = t.widget<Transform>(under<Transform>(ReactionChip).first);
+      return (o.opacity, m.transform.storage[0]);
+    }
+
+    testWidgets('comes in once per reaction, then is still', (t) async {
       Widget chip(int n) => host(
-        ReactionChip(emoji: '❤️', count: n, popKey: 'uid-a:❤️', mine: true),
+        ReactionChip(emoji: '❤️', count: n, popKey: 'uid-a:❤️'),
       );
       await t.pumpWidget(chip(1));
-      await t.pump(const Duration(milliseconds: 150));
-      final s = t.widget<ScaleTransition>(under<ScaleTransition>(ReactionChip));
-      expect(s.scale.value, greaterThan(1.0));
+      await t.pump(const Duration(milliseconds: 60));
+      final (o, s) = seen(t);
+      expect(o, lessThan(1));
+      expect(s, lessThan(1));
       await settles(t);
-      // built again elsewhere: no second pop
+      // built again elsewhere: no second way in
       await t.pumpWidget(host(const SizedBox()));
       await t.pumpWidget(chip(1));
-      await still(t);
+      await t.pump();
+      expect(seen(t).$1, 1);
       // a second person picks the same: the count rolls in
       await t.pumpWidget(chip(2));
       await t.pump(const Duration(milliseconds: 40));
@@ -309,7 +318,7 @@ void main() {
         ),
       );
       await t.pump(const Duration(milliseconds: 40));
-      expect(under<ScaleTransition>(ReactionChip), findsNothing);
+      expect(seen(t).$2, 1);
       await settles(t);
     });
   });

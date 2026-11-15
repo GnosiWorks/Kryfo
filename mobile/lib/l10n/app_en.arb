@@ -16043,5 +16043,179 @@
   "appearanceSystemBarHint": "Takes effect the next time Kryfo starts",
   "@appearanceSystemBarHint": {
     "description": "screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect"
+  },
+  "reactHeart": "Heart",
+  "@reactHeart": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the heart reaction"
+  },
+  "reactThumbsUp": "Thumbs up",
+  "@reactThumbsUp": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the thumbs up reaction"
+  },
+  "reactLaughing": "Laughing",
+  "@reactLaughing": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the laughing reaction"
+  },
+  "reactSurprised": "Surprised",
+  "@reactSurprised": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the surprised reaction"
+  },
+  "reactSad": "Sad",
+  "@reactSad": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the sad reaction"
+  },
+  "reactFire": "Fire",
+  "@reactFire": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the fire reaction"
+  },
+  "reactFokia": "Fokia",
+  "@reactFokia": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the Fokia reaction, the app's monk seal pup. Fokia is a name: keep it"
+  },
+  "reactYours": "{name}, yours",
+  "@reactYours": {
+    "description": "reactions/reaction_bar.dart: screen reader label of the reaction in the bar that is already yours. name is the reaction's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reactHoldHint": "Play the big effect",
+  "@reactHoldHint": {
+    "description": "reactions/reaction_bar.dart: screen reader hint for a long press on ❤️ 🔥 😂 or Fokia in the reaction bar, which plays its big effect"
+  },
+  "reactChipYours": "{name}, {count}, yours. Tap to take it back",
+  "@reactChipYours": {
+    "description": "reactions/reaction_chip.dart: screen reader label of a reaction chip under a message that includes yours. name is the reaction, count how many, already formatted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reactChipTheirs": "{name}, {count}. Tap to add yours",
+  "@reactChipTheirs": {
+    "description": "reactions/reaction_chip.dart: screen reader label of a reaction chip under a message without yours. name is the reaction, count how many, already formatted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fmtBarLabel": "Formatting",
+  "@fmtBarLabel": {
+    "description": "format/format_toolbar.dart: screen reader name of the formatting bar over the composer"
+  },
+  "fmtBold": "Bold",
+  "@fmtBold": {
+    "description": "format/format_toolbar.dart: formatting button, bold"
+  },
+  "fmtItalic": "Italic",
+  "@fmtItalic": {
+    "description": "format/format_toolbar.dart: formatting button, italic"
+  },
+  "fmtUnderline": "Underline",
+  "@fmtUnderline": {
+    "description": "format/format_toolbar.dart: formatting button, underline"
+  },
+  "fmtStrike": "Strikethrough",
+  "@fmtStrike": {
+    "description": "format/format_toolbar.dart: formatting button, strikethrough"
+  },
+  "fmtCode": "Code",
+  "@fmtCode": {
+    "description": "format/format_toolbar.dart: formatting button, code: monospace words, or a code block over several lines"
+  },
+  "fmtSpoiler": "Spoiler",
+  "@fmtSpoiler": {
+    "description": "format/format_toolbar.dart: formatting button, spoiler: words hidden under dots until tapped"
+  },
+  "fmtLink": "Link",
+  "@fmtLink": {
+    "description": "format/format_toolbar.dart: formatting button, link: puts a web address on the selected words"
+  },
+  "fmtQuote": "Quote",
+  "@fmtQuote": {
+    "description": "format/format_toolbar.dart: formatting button, quote"
+  },
+  "fmtList": "List",
+  "@fmtList": {
+    "description": "format/format_toolbar.dart: formatting button, a bulleted list"
+  },
+  "fmtLinkHint": "Paste or type a link",
+  "@fmtLinkHint": {
+    "description": "format/format_toolbar.dart: the empty link field in the formatting bar"
+  },
+  "fmtLinkAdd": "Add link",
+  "@fmtLinkAdd": {
+    "description": "format/format_toolbar.dart: screen reader label of the ✓ that puts the typed link on the words"
+  },
+  "fmtLinkCancel": "Keep the words as they are",
+  "@fmtLinkCancel": {
+    "description": "format/format_toolbar.dart: screen reader label of the ✕ that closes the link field and keeps the words as they were"
+  },
+  "fmtLinkSheetTitle": "Open this link?",
+  "@fmtLinkSheetTitle": {
+    "description": "format/link_sheet.dart: title of the sheet a link opens when its words are not its address"
+  },
+  "fmtLinkSheetLine": "The text says “{words}”. This is where it really goes:",
+  "@fmtLinkSheetLine": {
+    "description": "format/link_sheet.dart: the line over the full address. words are the link's words in the message",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "fmtLinkOpen": "Open",
+  "@fmtLinkOpen": {
+    "description": "format/link_sheet.dart: the button that opens the link in another app"
+  },
+  "fmtLinkCopy": "Copy the address",
+  "@fmtLinkCopy": {
+    "description": "format/link_sheet.dart: the button that copies the full address instead of opening it"
+  },
+  "fmtLinkCopied": "Address copied",
+  "@fmtLinkCopied": {
+    "description": "format/link_sheet.dart: toast after the address was copied"
+  },
+  "fmtSpoilerHidden": "Hidden words, tap to show",
+  "@fmtSpoilerHidden": {
+    "description": "format/formatted_text.dart: what a screen reader says for words hidden as a spoiler"
+  },
+  "fmtCodeLabel": "Code",
+  "@fmtCodeLabel": {
+    "description": "format/formatted_text.dart: the small label at the top of a code block in a message"
+  },
+  "fmtCopy": "Copy",
+  "@fmtCopy": {
+    "description": "format/formatted_text.dart: the button on a code block that copies it"
+  },
+  "fmtCopied": "Copied",
+  "@fmtCopied": {
+    "description": "format/formatted_text.dart: the code block's button for 1.6 s after it copied"
+  },
+  "fmtCopyCode": "Copy code",
+  "@fmtCopyCode": {
+    "description": "format/formatted_text.dart: screen reader label of the code block's copy button"
+  },
+  "reactHoldPill": "Hold ❤️ 🔥 😂 or Fokia for the big effect",
+  "@reactHoldPill": {
+    "description": "reactions/react_hint.dart: a pill shown once over the reaction bar the first time the hold menu opens. ❤️ 🔥 😂 are the emoji themselves: keep them. Fokia is a name: keep it"
+  },
+  "fmtTipLead": "Select text to format it, or type",
+  "@fmtTipLead": {
+    "description": "format/format_toolbar.dart: the first-time tip over the composer, followed by three samples of the markdown it takes (fmtTipSamples)"
+  },
+  "fmtTipSamples": "**bold** _italic_ ||spoiler||",
+  "@fmtTipSamples": {
+    "description": "format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside"
   }
 }

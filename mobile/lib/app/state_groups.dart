@@ -865,8 +865,10 @@ extension AppStateGroups on AppState {
   Future<void> reactInGroup(
     String groupId,
     String targetMsgUid,
-    String emoji,
-  ) async {
+    String emoji, {
+    // held for its effect, which the others play once
+    bool big = false,
+  }) async {
     if (groupEndOf(await session.getGroup(groupId)) != null) return;
     if (emoji.isEmpty) {
       await session.removeReaction(targetMsgUid, '');
@@ -877,7 +879,10 @@ extension AppStateGroups on AppState {
     notifyListeners();
     // a quiet session keeps it on this phone: nothing leaves
     if (sessionQuiet) return;
-    await _queueGroupFrame(groupId, groupReactRow(targetMsgUid, emoji));
+    await _queueGroupFrame(
+      groupId,
+      groupReactRow(targetMsgUid, reactBody(emoji, big: big)),
+    );
   }
 
   // an edit or a reaction of ours in a group: each member's lane keeps it

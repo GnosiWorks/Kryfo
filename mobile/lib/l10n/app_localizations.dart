@@ -20403,6 +20403,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Takes effect the next time Kryfo starts'**
   String get appearanceSystemBarHint;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the heart reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get reactHeart;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the thumbs up reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs up'**
+  String get reactThumbsUp;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the laughing reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Laughing'**
+  String get reactLaughing;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the surprised reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Surprised'**
+  String get reactSurprised;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the sad reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get reactSad;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the fire reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get reactFire;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the Fokia reaction, the app's monk seal pup. Fokia is a name: keep it
+  ///
+  /// In en, this message translates to:
+  /// **'Fokia'**
+  String get reactFokia;
+
+  /// reactions/reaction_bar.dart: screen reader label of the reaction in the bar that is already yours. name is the reaction's name
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, yours'**
+  String reactYours(String name);
+
+  /// reactions/reaction_bar.dart: screen reader hint for a long press on ❤️ 🔥 😂 or Fokia in the reaction bar, which plays its big effect
+  ///
+  /// In en, this message translates to:
+  /// **'Play the big effect'**
+  String get reactHoldHint;
+
+  /// reactions/reaction_chip.dart: screen reader label of a reaction chip under a message that includes yours. name is the reaction, count how many, already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count}, yours. Tap to take it back'**
+  String reactChipYours(String name, String count);
+
+  /// reactions/reaction_chip.dart: screen reader label of a reaction chip under a message without yours. name is the reaction, count how many, already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count}. Tap to add yours'**
+  String reactChipTheirs(String name, String count);
+
+  /// format/format_toolbar.dart: screen reader name of the formatting bar over the composer
+  ///
+  /// In en, this message translates to:
+  /// **'Formatting'**
+  String get fmtBarLabel;
+
+  /// format/format_toolbar.dart: formatting button, bold
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get fmtBold;
+
+  /// format/format_toolbar.dart: formatting button, italic
+  ///
+  /// In en, this message translates to:
+  /// **'Italic'**
+  String get fmtItalic;
+
+  /// format/format_toolbar.dart: formatting button, underline
+  ///
+  /// In en, this message translates to:
+  /// **'Underline'**
+  String get fmtUnderline;
+
+  /// format/format_toolbar.dart: formatting button, strikethrough
+  ///
+  /// In en, this message translates to:
+  /// **'Strikethrough'**
+  String get fmtStrike;
+
+  /// format/format_toolbar.dart: formatting button, code: monospace words, or a code block over several lines
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get fmtCode;
+
+  /// format/format_toolbar.dart: formatting button, spoiler: words hidden under dots until tapped
+  ///
+  /// In en, this message translates to:
+  /// **'Spoiler'**
+  String get fmtSpoiler;
+
+  /// format/format_toolbar.dart: formatting button, link: puts a web address on the selected words
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get fmtLink;
+
+  /// format/format_toolbar.dart: formatting button, quote
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get fmtQuote;
+
+  /// format/format_toolbar.dart: formatting button, a bulleted list
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get fmtList;
+
+  /// format/format_toolbar.dart: the empty link field in the formatting bar
+  ///
+  /// In en, this message translates to:
+  /// **'Paste or type a link'**
+  String get fmtLinkHint;
+
+  /// format/format_toolbar.dart: screen reader label of the ✓ that puts the typed link on the words
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get fmtLinkAdd;
+
+  /// format/format_toolbar.dart: screen reader label of the ✕ that closes the link field and keeps the words as they were
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the words as they are'**
+  String get fmtLinkCancel;
+
+  /// format/link_sheet.dart: title of the sheet a link opens when its words are not its address
+  ///
+  /// In en, this message translates to:
+  /// **'Open this link?'**
+  String get fmtLinkSheetTitle;
+
+  /// format/link_sheet.dart: the line over the full address. words are the link's words in the message
+  ///
+  /// In en, this message translates to:
+  /// **'The text says “{words}”. This is where it really goes:'**
+  String fmtLinkSheetLine(String words);
+
+  /// format/link_sheet.dart: the button that opens the link in another app
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get fmtLinkOpen;
+
+  /// format/link_sheet.dart: the button that copies the full address instead of opening it
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the address'**
+  String get fmtLinkCopy;
+
+  /// format/link_sheet.dart: toast after the address was copied
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied'**
+  String get fmtLinkCopied;
+
+  /// format/formatted_text.dart: what a screen reader says for words hidden as a spoiler
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden words, tap to show'**
+  String get fmtSpoilerHidden;
+
+  /// format/formatted_text.dart: the small label at the top of a code block in a message
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get fmtCodeLabel;
+
+  /// format/formatted_text.dart: the button on a code block that copies it
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get fmtCopy;
+
+  /// format/formatted_text.dart: the code block's button for 1.6 s after it copied
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get fmtCopied;
+
+  /// format/formatted_text.dart: screen reader label of the code block's copy button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get fmtCopyCode;
+
+  /// reactions/react_hint.dart: a pill shown once over the reaction bar the first time the hold menu opens. ❤️ 🔥 😂 are the emoji themselves: keep them. Fokia is a name: keep it
+  ///
+  /// In en, this message translates to:
+  /// **'Hold ❤️ 🔥 😂 or Fokia for the big effect'**
+  String get reactHoldPill;
+
+  /// format/format_toolbar.dart: the first-time tip over the composer, followed by three samples of the markdown it takes (fmtTipSamples)
+  ///
+  /// In en, this message translates to:
+  /// **'Select text to format it, or type'**
+  String get fmtTipLead;
+
+  /// format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside
+  ///
+  /// In en, this message translates to:
+  /// **'**bold** _italic_ ||spoiler||'**
+  String get fmtTipSamples;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

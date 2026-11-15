@@ -281,6 +281,9 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../format/format_lane.dart';
+import '../reactions/react_hint.dart';
+import '../widgets/once_told.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../wide/read_width.dart';
@@ -825,7 +828,7 @@ int Function(String seed)? grindPowForTest;
 
 class _ChatScreenState extends State<ChatScreen>
     with WidgetsBindingObserver, BackOnTop<ChatScreen>, HeldMenu<ChatScreen> {
-  final _msgCtrl = TextEditingController();
+  final _msgCtrl = FormatController();
   // a reply raises the keyboard at once, like a tap on the field
   final _composerFocus = FocusNode();
   // the newest row held when the chat was last left: what came after it is
@@ -1762,10 +1765,38 @@ class _ChatScreenState extends State<ChatScreen>
     showHaloToast(context, captureLine(what));
   }
 
+  // a quote's words wait for its spoilers to be read: shown once they are
+  bool _formatsWait = false;
+  void _formatsIn() {
+    if (!_formatsWait || !mounted) return;
+    _formatsWait = false;
+    setState(() {});
+  }
+
+  // the lock let go of every range: read the chat's again at once, so its
+  // bubbles do not wait one by one
+  void _formatsAgain() {
+    if (!lockState.locked && mounted) {
+      unawaited(formatCache.loadChat(widget.peerHaloId));
+    }
+  }
+
+  // [text] of [m] with its spoilers hidden, or a wait until they are read
+  String _spoilerSafe(FormatKey? k, String text) {
+    final shown = formatCache.masked(k, text);
+    if (shown != null) return shown;
+    _formatsWait = true;
+    return '\u2026';
+  }
+
   @override
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
+    // the hold menu's first-time pill asks without waiting
+    OnceTold.warm(kReactHoldTold);
+    formatCache.addListener(_formatsIn);
+    lockState.addListener(_formatsAgain);
     _memo = session.chatKey(widget.peerHaloId);
     _tray.addListener(_trayMoved);
     chatShown(widget.peerHaloId);
@@ -2795,12 +2826,23 @@ class _ChatScreenState extends State<ChatScreen>
     // theirs in a language the person does not read
     final trKey = trKeyOf(target.msgUid, target.came);
     final translation = _translation;
+    // the words it is made from: no spoiler's, as the bubble's line
+    final trText = formatCache.masked(
+      bubbleFormatKey(
+        target.msgUid,
+        widget.peerHaloId,
+        out: target.direction == 'out',
+        from: widget.peerHaloId,
+      ),
+      target.text,
+    );
     final trOffer =
         translation != null &&
+            trText != null &&
             !welcome &&
             target.direction == 'in' &&
             target.sticker == null
-        ? translation.offer(target.text)
+        ? translation.offer(trText)
         : null;
     final canTranslate = translation != null && trOffer != null;
     // a voice note copies its words while they show, as a text would
@@ -2888,6 +2930,17 @@ class _ChatScreenState extends State<ChatScreen>
     // pin the bar to the message's side so it never runs off the edge
     final alignRight = target.direction == 'out';
     final still = motionStill(context);
+    // the first time, with room: the pill over the bar
+    final barKey = GlobalKey();
+    final holdHint =
+        !welcome &&
+        _canReact &&
+        reactHintNow(
+          still: still,
+          barTop: reactTop,
+          safeTop: safeTop,
+          cardAbove: menuBottom != null,
+        );
 
     // what the menu can do, the phone's card and the computer's menu alike.
     // [dismiss] takes the menu down first, then runs what it is given
@@ -2967,11 +3020,11 @@ class _ChatScreenState extends State<ChatScreen>
       if (canTranslate)
         MenuAction(
           icon: Icons.translate_rounded,
-          label: translation.shown(trKey, target.text)
+          label: translation.shown(trKey, trText!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () => dismiss(
-            then: () => askTranslate(context, translation, trKey, target.text),
+            then: () => askTranslate(context, translation, trKey, trText),
           ),
         ),
       // the translate line's own menu, in rows of their
@@ -3229,6 +3282,7 @@ class _ChatScreenState extends State<ChatScreen>
                         child: Material(
                           type: MaterialType.transparency,
                           child: _Bubble(
+                            chat: widget.peerHaloId,
                             msg: target,
                             newestOut: switch (_newestOut()) {
                               final n? =>
@@ -3264,6 +3318,7 @@ class _ChatScreenState extends State<ChatScreen>
                     start: alignRight ? null : 12,
                     end: alignRight ? 12 : null,
                     child: MenuPop(
+                      key: barKey,
                       fromRight: alignRight,
                       closing: closing,
                       child: ReactionPicker(
@@ -3277,6 +3332,13 @@ class _ChatScreenState extends State<ChatScreen>
                             if (added) _flashReaction(reactOn);
                           },
                         ),
+                        // held for its big effect: it stays on
+                        onHold: (e) => dismiss(
+                          then: () {
+                            _toggleReaction(reactOn, e, big: true);
+                            _flashReaction(reactOn);
+                          },
+                        ),
                         // no reply bar or keyboard over the lock
                         onReply: () => dismiss(
                           then: () {
@@ -3285,6 +3347,14 @@ class _ChatScreenState extends State<ChatScreen>
                         ),
                       ),
                     ),
+                  ),
+                if (holdHint)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: reactTop - kReactHintRise,
+                    height: 24,
+                    child: ReactHoldHint(bar: barKey, closing: closing),
                   ),
                 PositionedDirectional(
                   top: menuTop,
@@ -3648,7 +3718,9 @@ class _ChatScreenState extends State<ChatScreen>
 
   // toggle a reaction on a message. tap same emoji again to remove.
   // tap a different emoji to replace.
-  Future<void> _toggleReaction(_Msg m, String emoji) async {
+  // [big]: held for its effect, which the far side plays once. it puts
+  // the reaction on, never takes it off
+  Future<void> _toggleReaction(_Msg m, String emoji, {bool big = false}) async {
     // read before anything is written: a block this screen has not seen yet
     // keeps the reaction off both sides
     if (await appState.blockedAnywhere(widget.peerHaloId)) return;
@@ -3658,7 +3730,7 @@ class _ChatScreenState extends State<ChatScreen>
       await session.assignUidIfMissing(widget.peerHaloId, m.came, uid);
     }
     final current = m.reactions[''];
-    final remove = current == emoji; // tapping same emoji = unreact
+    final remove = current == emoji && !big; // tapping same emoji = unreact
     final newEmoji = remove ? '' : emoji;
     setState(() {
       if (remove) {
@@ -3673,7 +3745,12 @@ class _ChatScreenState extends State<ChatScreen>
       await session.addReaction(m.msgUid!, '', emoji);
     }
     // queued first, sent now: if the route is down the outbox carries it
-    await appState.reactInChat(widget.peerHaloId, m.msgUid!, newEmoji);
+    await appState.reactInChat(
+      widget.peerHaloId,
+      m.msgUid!,
+      newEmoji,
+      big: big,
+    );
   }
 
   final Set<String> _seenUids = <String>{};
@@ -3716,6 +3793,8 @@ class _ChatScreenState extends State<ChatScreen>
 
   Future<void> _loadMessagesInner() async {
     await session.purgeExpiredBurns();
+    // its formatted messages with its first page: no other bubble waits
+    await formatCache.loadChat(widget.peerHaloId);
     if (_isDev) {
       _devChat = await session.devChat.load();
       _syncDev();
@@ -4160,7 +4239,10 @@ class _ChatScreenState extends State<ChatScreen>
     if (id == null || !mounted) return;
     setState(_picked.clear);
     if (words) {
-      final text = rows.map((x) => x.text.trim()).join('\n\n');
+      final text = [
+        for (final x in rows) (await _forwardWords(x)).trim(),
+      ].join('\n\n');
+      if (!mounted) return;
       if (id == widget.peerHaloId) return _takeWords(text);
       final route = await wordsRoute(id, text);
       if (route == null || !mounted) return;
@@ -6022,6 +6104,8 @@ class _ChatScreenState extends State<ChatScreen>
     if (!mounted) return;
     final typed = sticker == null && fromComposer;
     final msgUid = newMsgUid();
+    // its formatting goes with it, before the composer is cleared
+    if (typed) keepComposerFormat(widget.peerHaloId, msgUid, text, _msgCtrl);
     // claimed from the start: a reload while it grinds or seals keeps it
     // sending, and no retry sends it alongside
     appState.claimSend(msgUid);
@@ -6660,7 +6744,15 @@ class _ChatScreenState extends State<ChatScreen>
           quoted = l10n.stickerLabel;
           quotedSticker = original.sticker;
         } else if (original.text.isNotEmpty) {
-          quoted = original.text;
+          quoted = _spoilerSafe(
+            bubbleFormatKey(
+              original.msgUid,
+              widget.peerHaloId,
+              out: original.direction == 'out',
+              from: widget.peerHaloId,
+            ),
+            original.text,
+          );
         } else if (_albums.runOf(original) != null) {
           quoted = l10n.albumQuoted;
         } else if (original.mediaPath != null) {
@@ -6715,6 +6807,7 @@ class _ChatScreenState extends State<ChatScreen>
         // back with no fade: the menu's copy has just landed right on it
         duration: lifted ? const Duration(milliseconds: 300) : Duration.zero,
         child: _Bubble(
+          chat: widget.peerHaloId,
           msg: m,
           openMedia: _openChatMedia,
           newestOut: switch (_newestOut()) {
@@ -6904,6 +6997,8 @@ class _ChatScreenState extends State<ChatScreen>
 
   @override
   void dispose() {
+    formatCache.removeListener(_formatsIn);
+    lockState.removeListener(_formatsAgain);
     // a sound of this chat stops with it
     final playing = SoundPlayer.instance.item?.path;
     if (playing != null && _messages.any((m) => m.filePath == playing)) {
@@ -7574,16 +7669,30 @@ class _ChatScreenState extends State<ChatScreen>
       dev: _isDev ? null : devForwardTarget,
     );
     if (id == null || !mounted) return;
+    // its words go on plain: a spoiler's stay hidden
+    final words = await _forwardWords(m);
+    if (!mounted) return;
     // to this very chat: under what its composer holds, never a second
     // copy of it on top
     if (id == widget.peerHaloId) {
-      _takeWords(m.text);
+      _takeWords(words);
       return;
     }
-    final route = await wordsRoute(id, m.text);
+    final route = await wordsRoute(id, words);
     if (route == null || !mounted) return;
     Navigator.of(context).push(route);
   }
+
+  // [m]'s words as they go on to another chat: no spoiler's
+  Future<String> _forwardWords(_Msg m) => formatCache.maskedNow(
+    bubbleFormatKey(
+      m.msgUid,
+      widget.peerHaloId,
+      out: m.direction == 'out',
+      from: widget.peerHaloId,
+    ),
+    m.text,
+  );
 
   // words shared from another app, under what the composer holds
   void _takeWords(String words) =>
@@ -8614,6 +8723,15 @@ class _ChatScreenState extends State<ChatScreen>
                 child: _replyTo != null && !_blocked
                     ? _ReplyQuoteBar(
                         target: _replyTo!,
+                        shown: _spoilerSafe(
+                          bubbleFormatKey(
+                            _replyTo!.msgUid,
+                            widget.peerHaloId,
+                            out: _replyTo!.direction == 'out',
+                            from: widget.peerHaloId,
+                          ),
+                          _replyTo!.text,
+                        ),
                         onCancel: () {
                           setState(() => _replyTo = null);
                           _keepDraft();
@@ -8727,6 +8845,11 @@ class _ChatScreenState extends State<ChatScreen>
                               ),
                             ),
                             TrayStrip(tray: _tray),
+                            FormatBarAnchor(
+                              controller: _msgCtrl,
+                              focusNode: _composerFocus,
+                              tip: !_isDev,
+                            ),
                             PasteFiles(
                               onFiles: _stage,
                               onPicture: _stagePicture,
@@ -9799,6 +9922,16 @@ class _Bubble extends StatelessWidget {
   // replay it
   static final Set<String> _entered = {};
   final _Msg msg;
+  // the peer's id: whose chat it is, for the formatting's key
+  final String chat;
+
+  // whose ranges the words are drawn with
+  FormatKey? get _fkey => bubbleFormatKey(
+    msg.msgUid,
+    chat,
+    out: msg.direction == 'out',
+    from: chat,
+  );
   final void Function(_Msg)? onRetry;
   // a file's ring: stops it on its way
   final void Function(_Msg)? onStop;
@@ -9862,6 +9995,7 @@ class _Bubble extends StatelessWidget {
   // the newest of ours: the only one that spells Delivered
   final bool newestOut;
   const _Bubble({
+    this.chat = '',
     required this.msg,
     this.newestOut = false,
     this.translation,
@@ -9909,25 +10043,49 @@ class _Bubble extends StatelessWidget {
     // a caption is the words of a text bubble; under a photo there is no
     // amber behind them
     final base = HaloType.message(onAmber: isOut && !image);
+    // a translation is drawn plain: the ranges were put on other words
+    final fkey = words == null ? _fkey : null;
     if (query.isEmpty && plainLinks) {
-      final t = words ?? msg.text;
-      return Text(t, style: withHan(base, t), textDirection: writtenDir(t));
+      return ListenableBuilder(
+        listenable: formatCache,
+        builder: (context, _) {
+          // drawn plain, but a spoiler's words stay hidden
+          final t = words ?? formatCache.masked(_fkey, msg.text) ?? '';
+          return Text(t, style: withHan(base, t), textDirection: writtenDir(t));
+        },
+      );
     }
     if (query.isEmpty) {
-      return KryfoLinkText(
+      final linkColor = (isOut && !image)
+          ? HaloColors.onAmber
+          : HaloColors.amber;
+      return FormattedBody(
+        fkey: fkey,
         text: words ?? msg.text,
         style: base,
         onAmber: isOut && !image,
-        linkColor: (isOut && !image) ? HaloColors.onAmber : HaloColors.amber,
+        linkColor: linkColor,
+        plain: KryfoLinkText(
+          text: words ?? msg.text,
+          style: base,
+          onAmber: isOut && !image,
+          linkColor: linkColor,
+        ),
       );
     }
-    final text = msg.text;
-    return Text.rich(
-      TextSpan(
-        style: withHan(base, text),
-        children: searchLit(text, query, onAmber: isOut && !image),
-      ),
-      textDirection: writtenDir(text),
+    return ListenableBuilder(
+      listenable: formatCache,
+      builder: (context, _) {
+        // a hit shows no spoiler's words
+        final text = formatCache.masked(_fkey, msg.text) ?? '';
+        return Text.rich(
+          TextSpan(
+            style: withHan(base, text),
+            children: searchLit(text, query, onAmber: isOut && !image),
+          ),
+          textDirection: writtenDir(text),
+        );
+      },
     );
   }
 
@@ -10621,31 +10779,37 @@ class _Bubble extends StatelessWidget {
                                                   onTap: onReveal,
                                                   child: writtenStart(
                                                     msg.text,
-                                                    TranslatedBody(
-                                                      chat: translation,
-                                                      msgKey: trKeyOf(
-                                                        msg.msgUid,
-                                                        msg.came,
-                                                      ),
-                                                      came: msg.came,
-                                                      text: msg.text,
-                                                      enabled:
-                                                          !isOut &&
-                                                          query.isEmpty &&
-                                                          msg.sticker == null &&
-                                                          !msg.welcome,
-                                                      original: _body(
-                                                        isOut,
-                                                        image:
-                                                            msg.mediaPath !=
-                                                            null,
-                                                      ),
-                                                      translated: (t) => _body(
-                                                        isOut,
-                                                        image:
-                                                            msg.mediaPath !=
-                                                            null,
-                                                        words: t,
+                                                    spoilerFree(
+                                                      _fkey,
+                                                      msg.text,
+                                                      (src) => TranslatedBody(
+                                                        chat: translation,
+                                                        msgKey: trKeyOf(
+                                                          msg.msgUid,
+                                                          msg.came,
+                                                        ),
+                                                        came: msg.came,
+                                                        text: src ?? msg.text,
+                                                        enabled:
+                                                            src != null &&
+                                                            !isOut &&
+                                                            query.isEmpty &&
+                                                            msg.sticker ==
+                                                                null &&
+                                                            !msg.welcome,
+                                                        original: _body(
+                                                          isOut,
+                                                          image:
+                                                              msg.mediaPath !=
+                                                              null,
+                                                        ),
+                                                        translated: (t) => _body(
+                                                          isOut,
+                                                          image:
+                                                              msg.mediaPath !=
+                                                              null,
+                                                          words: t,
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
@@ -11374,7 +11538,7 @@ class _Bubble extends StatelessWidget {
       ),
       child: !reacted
           ? const SizedBox.shrink(key: ValueKey('no-chips'))
-          : Wrap(
+          : ReactionChipWrap(
               key: const ValueKey('chips'),
               spacing: 3,
               children: _buildReactionChips(msg),
@@ -11424,7 +11588,13 @@ const kCaptionCorner = 10.0;
 class _ReplyQuoteBar extends StatelessWidget {
   final _Msg target;
   final VoidCallback onCancel;
-  const _ReplyQuoteBar({required this.target, required this.onCancel});
+  // its words as they may show: no spoiler's
+  final String? shown;
+  const _ReplyQuoteBar({
+    required this.target,
+    required this.onCancel,
+    this.shown,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -11473,7 +11643,7 @@ class _ReplyQuoteBar extends StatelessWidget {
                   )
                 else
                   Text(
-                    target.text,
+                    shown ?? target.text,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.sans(

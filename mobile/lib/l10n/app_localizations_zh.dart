@@ -11729,6 +11729,125 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appearanceSystemBarHint => '下次启动 Kryfo 时生效';
+
+  @override
+  String get reactHeart => '爱心';
+
+  @override
+  String get reactThumbsUp => '点赞';
+
+  @override
+  String get reactLaughing => '大笑';
+
+  @override
+  String get reactSurprised => '惊讶';
+
+  @override
+  String get reactSad => '难过';
+
+  @override
+  String get reactFire => '火';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name，你的';
+  }
+
+  @override
+  String get reactHoldHint => '播放大特效';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name，$count 个，含你的。轻点即可撤回';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name，$count 个。轻点加上你的';
+  }
+
+  @override
+  String get fmtBarLabel => '格式';
+
+  @override
+  String get fmtBold => '粗体';
+
+  @override
+  String get fmtItalic => '斜体';
+
+  @override
+  String get fmtUnderline => '下划线';
+
+  @override
+  String get fmtStrike => '删除线';
+
+  @override
+  String get fmtCode => '代码';
+
+  @override
+  String get fmtSpoiler => '剧透';
+
+  @override
+  String get fmtLink => '链接';
+
+  @override
+  String get fmtQuote => '引用';
+
+  @override
+  String get fmtList => '列表';
+
+  @override
+  String get fmtLinkHint => '粘贴或输入链接';
+
+  @override
+  String get fmtLinkAdd => '添加链接';
+
+  @override
+  String get fmtLinkCancel => '保留原文';
+
+  @override
+  String get fmtLinkSheetTitle => '打开这个链接？';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return '文字写的是“$words”。它真正指向这里：';
+  }
+
+  @override
+  String get fmtLinkOpen => '打开';
+
+  @override
+  String get fmtLinkCopy => '复制地址';
+
+  @override
+  String get fmtLinkCopied => '地址已复制';
+
+  @override
+  String get fmtSpoilerHidden => '隐藏的文字，轻点显示';
+
+  @override
+  String get fmtCodeLabel => '代码';
+
+  @override
+  String get fmtCopy => '复制';
+
+  @override
+  String get fmtCopied => '已复制';
+
+  @override
+  String get fmtCopyCode => '复制代码';
+
+  @override
+  String get reactHoldPill => '长按 ❤️ 🔥 😂 或 Fokia 播放大特效';
+
+  @override
+  String get fmtTipLead => '选中文字即可设置格式，或输入';
+
+  @override
+  String get fmtTipSamples => '**粗体** _斜体_ ||剧透||';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23338,4 +23457,123 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get appearanceSystemBarHint => '下次啟動 Kryfo 時生效';
+
+  @override
+  String get reactHeart => '愛心';
+
+  @override
+  String get reactThumbsUp => '讚';
+
+  @override
+  String get reactLaughing => '大笑';
+
+  @override
+  String get reactSurprised => '驚訝';
+
+  @override
+  String get reactSad => '難過';
+
+  @override
+  String get reactFire => '火';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name，你的';
+  }
+
+  @override
+  String get reactHoldHint => '播放大特效';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name，$count 個，含你的。輕點即可收回';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name，$count 個。輕點加上你的';
+  }
+
+  @override
+  String get fmtBarLabel => '格式';
+
+  @override
+  String get fmtBold => '粗體';
+
+  @override
+  String get fmtItalic => '斜體';
+
+  @override
+  String get fmtUnderline => '底線';
+
+  @override
+  String get fmtStrike => '刪除線';
+
+  @override
+  String get fmtCode => '程式碼';
+
+  @override
+  String get fmtSpoiler => '劇透';
+
+  @override
+  String get fmtLink => '連結';
+
+  @override
+  String get fmtQuote => '引用';
+
+  @override
+  String get fmtList => '清單';
+
+  @override
+  String get fmtLinkHint => '貼上或輸入連結';
+
+  @override
+  String get fmtLinkAdd => '加入連結';
+
+  @override
+  String get fmtLinkCancel => '保留原文';
+
+  @override
+  String get fmtLinkSheetTitle => '開啟這個連結？';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return '文字寫的是「$words」。它真正指向這裡：';
+  }
+
+  @override
+  String get fmtLinkOpen => '開啟';
+
+  @override
+  String get fmtLinkCopy => '複製網址';
+
+  @override
+  String get fmtLinkCopied => '網址已複製';
+
+  @override
+  String get fmtSpoilerHidden => '隱藏的文字，輕點顯示';
+
+  @override
+  String get fmtCodeLabel => '程式碼';
+
+  @override
+  String get fmtCopy => '複製';
+
+  @override
+  String get fmtCopied => '已複製';
+
+  @override
+  String get fmtCopyCode => '複製程式碼';
+
+  @override
+  String get reactHoldPill => '長按 ❤️ 🔥 😂 或 Fokia 播放大特效';
+
+  @override
+  String get fmtTipLead => '選取文字即可設定格式，或輸入';
+
+  @override
+  String get fmtTipSamples => '**粗體** _斜體_ ||劇透||';
 }

@@ -11800,4 +11800,123 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearanceSystemBarHint => 'Se aplica la próxima vez que se inicie Kryfo';
+
+  @override
+  String get reactHeart => 'Corazón';
+
+  @override
+  String get reactThumbsUp => 'Pulgar arriba';
+
+  @override
+  String get reactLaughing => 'Risa';
+
+  @override
+  String get reactSurprised => 'Sorpresa';
+
+  @override
+  String get reactSad => 'Tristeza';
+
+  @override
+  String get reactFire => 'Fuego';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, la tuya';
+  }
+
+  @override
+  String get reactHoldHint => 'Reproducir el efecto grande';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, incluida la tuya. Toca para quitarla';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. Toca para añadir la tuya';
+  }
+
+  @override
+  String get fmtBarLabel => 'Formato';
+
+  @override
+  String get fmtBold => 'Negrita';
+
+  @override
+  String get fmtItalic => 'Cursiva';
+
+  @override
+  String get fmtUnderline => 'Subrayado';
+
+  @override
+  String get fmtStrike => 'Tachado';
+
+  @override
+  String get fmtCode => 'Código';
+
+  @override
+  String get fmtSpoiler => 'Spoiler';
+
+  @override
+  String get fmtLink => 'Enlace';
+
+  @override
+  String get fmtQuote => 'Cita';
+
+  @override
+  String get fmtList => 'Lista';
+
+  @override
+  String get fmtLinkHint => 'Pega o escribe un enlace';
+
+  @override
+  String get fmtLinkAdd => 'Añadir enlace';
+
+  @override
+  String get fmtLinkCancel => 'Dejar las palabras como están';
+
+  @override
+  String get fmtLinkSheetTitle => '¿Abrir este enlace?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'El texto dice «$words». Aquí es adonde lleva de verdad:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'Abrir';
+
+  @override
+  String get fmtLinkCopy => 'Copiar la dirección';
+
+  @override
+  String get fmtLinkCopied => 'Dirección copiada';
+
+  @override
+  String get fmtSpoilerHidden => 'Palabras ocultas, toca para verlas';
+
+  @override
+  String get fmtCodeLabel => 'Código';
+
+  @override
+  String get fmtCopy => 'Copiar';
+
+  @override
+  String get fmtCopied => 'Copiado';
+
+  @override
+  String get fmtCopyCode => 'Copiar código';
+
+  @override
+  String get reactHoldPill => 'Mantén ❤️ 🔥 😂 o Fokia para el efecto grande';
+
+  @override
+  String get fmtTipLead => 'Selecciona texto para darle formato, o escribe';
+
+  @override
+  String get fmtTipSamples => '**negrita** _cursiva_ ||spoiler||';
 }
