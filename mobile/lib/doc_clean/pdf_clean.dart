@@ -1053,6 +1053,32 @@ class _Pdf {
     // or a redaction saved over the file does not draw it again. readers
     // draw their own
     if (m.remove('Thumb') != null) removed.add(DocTrace.preview);
+    // an attached file by the path it had on the sender's computer: its
+    // name alone stays. a link to a web address is left as it is
+    if ((m['Type'] == const PName('Filespec') || m['EF'] != null) &&
+        m['FS'] != const PName('URL')) {
+      for (final k in const ['F', 'UF', 'DOS', 'Unix', 'Mac']) {
+        final v = m[k];
+        if (v is! PStr) continue;
+        final t = _pdfText(v.v);
+        final cut = t.lastIndexOf(RegExp(r'[\\/:]'));
+        if (cut < 0) continue;
+        m[k] = _pdfStrOf(t.substring(cut + 1), wide: _isWide(v.v));
+        removed.add(DocTrace.paths);
+      }
+    }
+    // an embedded file's own dates
+    final params = m['Params'];
+    if (params is PDict) {
+      final pm = Map.of(params.m);
+      final had = pm.length;
+      pm.remove('CreationDate');
+      pm.remove('ModDate');
+      if (pm.length != had) {
+        m['Params'] = PDict(pm);
+        removed.add(DocTrace.dates);
+      }
+    }
     final sub = m['Subtype'];
     if (sub is PName && _markup.contains(sub.v)) {
       final t = deref(m['T']);
@@ -1193,6 +1219,21 @@ String _pdfText(Uint8List v) {
     return String.fromCharCodes(cu);
   }
   return latin1.decode(v);
+}
+
+bool _isWide(Uint8List v) => v.length >= 2 && v[0] == 0xfe && v[1] == 0xff;
+
+PStr _pdfStrOf(String t, {required bool wide}) {
+  if (!wide && t.codeUnits.every((c) => c < 256)) {
+    return PStr(Uint8List.fromList(t.codeUnits));
+  }
+  final out = <int>[0xfe, 0xff];
+  for (final c in t.codeUnits) {
+    out
+      ..add(c >> 8)
+      ..add(c & 0xff);
+  }
+  return PStr(Uint8List.fromList(out));
 }
 
 bool _pathLike(String v) =>

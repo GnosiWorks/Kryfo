@@ -300,6 +300,25 @@ void main() {
       expect(_clean(DocKind.ooxml, b).fail, DocFail.unreadable);
     });
 
+    test('a picture described by its path on the computer loses it', () {
+      final doc = _doc.replaceAll(
+        '</w:p>',
+        '<w:drawing><wp:docPr id="1" name="Picture 1" descr="C:\\Users\\janedoe\\Pictures\\IMG_0042.JPG"/>'
+            '<pic:cNvPr id="2" name="Logo" descr="Our logo, 2024/2025"/></w:drawing></w:p>',
+      );
+      final b = _zip({
+        '[Content_Types].xml': _ct,
+        '_rels/.rels': _rels,
+        'word/document.xml': doc,
+      });
+      final cut = _clean(DocKind.ooxml, b);
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+      final all = _all(cut.out!.toBytes(MemorySource(b)));
+      expect(all.contains('janedoe'), isFalse);
+      expect(all, contains('descr="Our logo, 2024/2025"'));
+      expect(cut.removed, contains(DocTrace.paths));
+    });
+
     test('a part with a doctype is refused, entities could hide a name', () {
       final b = _docx(
         core:
@@ -471,6 +490,18 @@ void main() {
       expect(s.contains('/Thumb'), isFalse);
       expect(s, contains('BT /F1 12 Tf (Hello) Tj ET'));
       expect(cut.removed, contains(DocTrace.preview));
+    });
+
+    test('an attachment keeps its name, not its path or dates', () {
+      final b = _pdf(attach: true);
+      final cut = _clean(DocKind.pdf, b);
+      expect(cut.ok, isTrue, reason: '${cut.fail}');
+      final s = latin1.decode(cut.out!.toBytes(MemorySource(b)));
+      expect(s.contains('janedoe-home'), isFalse);
+      expect(s.contains('D:20250607'), isFalse);
+      expect(s, contains(_hex('plan.xlsx')));
+      expect(s, contains('/Size 3'));
+      expect(cut.removed, containsAll({DocTrace.paths, DocTrace.dates}));
     });
 
     test('a locked pdf is refused as locked, a signed one as signed', () {
@@ -889,17 +920,21 @@ Uint8List _pdf({
   bool signed = false,
   bool badXref = false,
   bool thumb = false,
+  bool attach = false,
 }) {
   final objs = <String>[
     '<< /Type /Catalog /Pages 2 0 R /Metadata 6 0 R${signed ? ' /AcroForm << /Fields [8 0 R] /SigFlags 3 >>' : ''} >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Annots [7 0 R << /Type /Annot /Subtype /Highlight /Rect [1 1 2 2] /T (Jane Inline) /M (D:20260103) >>] '
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Annots [7 0 R${attach ? ' 8 0 R' : ''} << /Type /Annot /Subtype /Highlight /Rect [1 1 2 2] /T (Jane Inline) /M (D:20260103) >>] '
         '/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> /LastModified (D:20260102)${thumb ? ' /Thumb 8 0 R' : ''} >>',
     'STREAM:BT /F1 12 Tf (Hello) Tj ET',
     '<< /Author (Jane Doe) /Creator (Writer) /Producer (LibreOffice) /CreationDate (D:20260102030405) >>',
     'STREAM:<?xpacket begin=""?><x:xmpmeta xmlns:x="adobe:ns:meta/"><dc:creator>Jane Doe</dc:creator></x:xmpmeta><?xpacket end="w"?>',
     '<< /Type /Annot /Subtype /Text /Rect [10 10 20 20] /T (Jane Doe) /M (D:20260102) /Contents (fix this) >>',
     if (thumb) 'STREAM:the page before the redaction',
+    if (attach)
+      '<< /Type /Annot /Subtype /FileAttachment /Rect [1 1 2 2] /FS << /Type /Filespec /F (/Users/janedoe-home/plan.xlsx) /UF (/Users/janedoe-home/plan.xlsx) /EF << /F 9 0 R >> >> >>',
+    if (attach) 'STREAM:abc',
     if (signed)
       '<< /FT /Sig /T (sig) /V << /Type /Sig /ByteRange [0 1 2 3] /Contents <00> /Name (Jane Doe) >> >>',
   ];
@@ -916,7 +951,7 @@ Uint8List _pdf({
     if (o.startsWith('STREAM:')) {
       final data = o.substring(7);
       put(
-        '${i + 1} 0 obj\n<< /Length ${data.length}${i == 5 ? ' /Type /Metadata /Subtype /XML' : ''} >>\nstream\n$data\nendstream\nendobj\n',
+        '${i + 1} 0 obj\n<< /Length ${data.length}${i == 5 ? ' /Type /Metadata /Subtype /XML' : ''}${attach && i == 8 ? ' /Type /EmbeddedFile /Params << /Size 3 /CreationDate (D:20250607) >>' : ''} >>\nstream\n$data\nendstream\nendobj\n',
       );
     } else {
       put('${i + 1} 0 obj\n$o\nendobj\n');
@@ -993,3 +1028,6 @@ Uint8List _objStmPdf(int n) {
   put('\nendstream\nendobj\nstartxref\n$xrefAt\n%%EOF\n');
   return b.takeBytes();
 }
+
+String _hex(String t) =>
+    t.codeUnits.map((c) => c.toRadixString(16).padLeft(2, '0')).join();

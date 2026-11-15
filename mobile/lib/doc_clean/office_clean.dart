@@ -246,6 +246,13 @@ class _Office {
     s = _dropAll(s, 'w:rsids', DocTrace.history);
     // where a person signs in (an email, an account id)
     s = _dropElement(s, RegExp(r'<w15:presenceInfo\b[^>]*/>'), DocTrace.names);
+    // older word wrote the inserted picture's full path, the user's folder
+    // name in it, as its description
+    s = s.replaceAllMapped(RegExp(r'(\sdescr\s*=\s*)"([^"]*)"'), (m) {
+      if (!_filePath(m.group(2)!)) return m.group(0)!;
+      removed.add(DocTrace.paths);
+      return '${m.group(1)}""';
+    });
     // one id per document, the same in every copy made from it
     if (name == 'word/settings.xml') {
       s = _dropAll(s, 'w14:docId', DocTrace.history);
@@ -656,6 +663,12 @@ String _relTarget(String rels, String target) {
   final base = at < 0 ? '' : rels.substring(0, at);
   return p.posix.normalize('$base$target');
 }
+
+/// a file's place on a computer or a phone, not a word with a slash in it
+bool _filePath(String v) => RegExp(
+  r'^\s*(?:[A-Za-z]:[\\/]|\\\\|file:|/(?:Users|home|private|var|tmp|Volumes|mnt|media|storage|sdcard|data)/)',
+  caseSensitive: false,
+).hasMatch(v);
 
 class _Rel {
   final String type;
