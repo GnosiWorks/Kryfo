@@ -218,4 +218,28 @@ void main() {
     expect(c.text, '$long code');
     expect(c.spans.single.type, Fmt.codeBlock);
   });
+
+  test('a range never holds half of an emoji', () {
+    // bold over the second, the first taken back: the second stays whole
+    final c = FormatController()
+      ..setFormatted('\u{1F600}\u{1F601}', const [FormatSpan(Fmt.bold, 2, 4)]);
+    c.value = const TextEditingValue(
+      text: '\u{1F601}',
+      selection: TextSelection.collapsed(offset: 0),
+    );
+    expect(c.spans, const [FormatSpan(Fmt.bold, 0, 2)]);
+    // from the wire: a range on one half takes all of it
+    expect(
+      spansFromWire([
+        ['b', 1, 1],
+      ], 'a\u{1F600}b'),
+      const [FormatSpan(Fmt.bold, 1, 3)],
+    );
+    expect(
+      spansFromWire([
+        ['sp', 0, 2],
+      ], 'a\u{1F600}b'),
+      const [FormatSpan(Fmt.spoiler, 0, 3)],
+    );
+  });
 }

@@ -154,7 +154,27 @@ List<Object>? spansToWire(List<FormatSpan> spans) {
 /// the ranges a frame carried, checked against its text. anything out of
 /// bounds, unknown or malformed is left out; too many and none are kept
 List<FormatSpan> spansFromWire(Object? raw, String text) =>
-    spansFromWireLen(raw, text.length);
+    spansWhole(spansFromWireLen(raw, text.length), text);
+
+/// [spans] with no edge inside an emoji's surrogate pair: an edge between
+/// its halves moves out, so a range never draws half of one
+List<FormatSpan> spansWhole(List<FormatSpan> spans, String text) {
+  var moved = false;
+  final out = [
+    for (final s in spans)
+      if (_lowAt(text, s.start) || _lowAt(text, s.end))
+        () {
+          moved = true;
+          return s.moved(
+            _lowAt(text, s.start) ? s.start - 1 : s.start,
+            _lowAt(text, s.end) ? s.end + 1 : s.end,
+          );
+        }()
+      else
+        s,
+  ];
+  return moved ? normalizeSpans(out, text.length) : spans;
+}
 
 /// the same, for a text of [length] code units
 List<FormatSpan> spansFromWireLen(Object? raw, int length) {
@@ -274,7 +294,7 @@ List<FormatSpan> spansAfterEdit(
     }
     if (b > a) out.add(s.moved(a, b));
   }
-  return normalizeSpans(out, after.length);
+  return spansWhole(normalizeSpans(out, after.length), after);
 }
 
 /// the ranges for a part of the text, [from] to [to], measured from [from]
