@@ -26,10 +26,15 @@ import 'format_spans.dart';
 class FormatBarAnchor extends StatefulWidget {
   final FormatController controller;
   final FocusNode focusNode;
+
+  /// false where something else sits over the composer, the developer
+  /// chat's note: no first-time tip there
+  final bool tip;
   const FormatBarAnchor({
     super.key,
     required this.controller,
     required this.focusNode,
+    this.tip = true,
   });
 
   @override
@@ -112,7 +117,8 @@ class _FormatBarAnchorState extends State<FormatBarAnchor>
     // the tip and the bar never show together: words selected, the bar wins
     if (want) {
       _tipBye();
-    } else if (widget.focusNode.hasFocus &&
+    } else if (widget.tip &&
+        widget.focusNode.hasFocus &&
         _tip == null &&
         !OnceTold.told(kFormatTipTold)) {
       _tipIn();

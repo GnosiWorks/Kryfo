@@ -8723,6 +8723,7 @@ class _ChatScreenState extends State<ChatScreen>
                             FormatBarAnchor(
                               controller: _msgCtrl,
                               focusNode: _composerFocus,
+                              tip: !_isDev,
                             ),
                             PasteFiles(
                               onFiles: _stage,
