@@ -16,6 +16,7 @@ import 'package:kryfo/doc_clean/doc_words.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/doc_clean/pdf_clean.dart';
 import 'package:kryfo/doc_clean/zip_pack.dart';
+import 'package:kryfo/file_kind.dart' show sendLaneCleans;
 import 'package:kryfo/meta/byte_source.dart';
 
 Uint8List _zip(Map<String, String> parts, {bool storedFirst = false}) {
@@ -166,6 +167,78 @@ void main() {
         docCleanLimit = was;
       }
     });
+
+    test(
+      'binary excel and aiff are asked about, an mp3 by any name is cleaned',
+      () async {
+        final xlsb = _zip({
+          '[Content_Types].xml': '<Types/>',
+          '_rels/.rels': '<Relationships/>',
+          'docProps/core.xml': _core,
+          'xl/workbook.bin': 'binary',
+        });
+        expect(
+          docKindOfSource(MemorySource(xlsb), 'a.xlsb'),
+          DocKind.uncleanable,
+        );
+        final src = File('${tmp.path}/a.xlsb')..writeAsBytesSync(xlsb);
+        final r = await copyForSend(
+          src.path,
+          '${tmp.path}/o.xlsb',
+          name: 'a.xlsb',
+          cache: tmp,
+        );
+        expect(r.asks, isTrue);
+        expect(r.doc, isTrue);
+        expect(r.photo, isFalse);
+        expect(await sendLaneCleans(src.path, 'a.xlsb'), isFalse);
+
+        final aiff = Uint8List.fromList([
+          ...latin1.encode('FORM'),
+          0,
+          0,
+          0,
+          4,
+          ...latin1.encode('AIFF'),
+        ]);
+        expect(docKindOf(aiff, 'a.bin'), DocKind.uncleanable);
+        // a plain zip and plain text still go without a word
+        expect(
+          docKindOfSource(MemorySource(_zip({'a.txt': 'x'})), 'a.zip'),
+          isNull,
+        );
+
+        final frame = Uint8List(417)..setAll(0, [0xff, 0xfb, 0x90, 0x00]);
+        final tag = Uint8List(128)
+          ..setAll(0, latin1.encode('TAG'))
+          ..setAll(3, latin1.encode('Secret Song'));
+        final mp3 = Uint8List.fromList([
+          ...frame,
+          ...frame,
+          ...frame,
+          ...frame,
+          ...tag,
+        ]);
+        expect(docKindOf(mp3, 'voice note'), DocKind.mpeg);
+        final f = File('${tmp.path}/voice')..writeAsBytesSync(mp3);
+        final m = await copyForSend(
+          f.path,
+          '${tmp.path}/o',
+          name: 'voice note',
+          cache: tmp,
+        );
+        expect(m.path, isNotNull);
+        expect(m.removed, contains(DocTrace.tags));
+        expect(
+          latin1.decode(File(m.path!).readAsBytesSync()).contains('Secret'),
+          isFalse,
+        );
+        // random bytes that start like a frame are no mp3
+        final junk = Uint8List(4096)..setAll(0, [0xff, 0xfb, 0x90, 0x00]);
+        junk[417] = 0x41;
+        expect(docKindOf(junk, 'a.bin'), isNull);
+      },
+    );
 
     test('a file of no kind it knows goes as it is, nothing asked', () async {
       final src = File('${tmp.path}/a.txt')..writeAsStringSync('by Jane Doe');

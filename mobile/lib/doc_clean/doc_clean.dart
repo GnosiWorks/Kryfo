@@ -26,6 +26,7 @@ DocCut cleanDoc(DocKind kind, ByteSource src) => switch (kind) {
   DocKind.flac => cleanFlac(src),
   DocKind.ogg => cleanOgg(src),
   DocKind.wav => cleanWav(src),
+  DocKind.uncleanable => DocCut.no(DocFail.unreadable),
 };
 
 /// the kind of what [src] holds, by its first bytes and, for a zip, the

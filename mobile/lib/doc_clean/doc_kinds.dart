@@ -8,7 +8,9 @@ import 'dart:typed_data';
 import '../meta/byte_source.dart';
 import 'doc_out.dart';
 
-enum DocKind { pdf, ooxml, odf, mpeg, flac, ogg, wav }
+/// [uncleanable]: a document or a song this lane knows by its bytes but
+/// has no cleaner for (binary excel, aiff): refused, so the user is asked
+enum DocKind { pdf, ooxml, odf, mpeg, flac, ogg, wav, uncleanable }
 
 /// what came off, as the toast names it
 enum DocTrace {
@@ -111,6 +113,12 @@ DocKind? docKindOf(Uint8List head, String name, {List<String>? zipNames}) {
             z.contains('ppt/presentation.xml'))) {
       return DocKind.ooxml;
     }
+    // an office package with no part we clean (binary excel, visio...):
+    // its properties name the author all the same
+    if (z.contains('[Content_Types].xml') &&
+        z.any((e) => e.startsWith('docProps/'))) {
+      return DocKind.uncleanable;
+    }
     return null;
   }
   if (at(0, 'fLaC')) return DocKind.flac;
@@ -128,7 +136,76 @@ DocKind? docKindOf(Uint8List head, String name, {List<String>? zipNames}) {
       head[1] & 0xe0 == 0xe0) {
     return DocKind.mpeg;
   }
+  // an mp3 by any name: its frames, one after another. a tag at its end
+  // only (id3v1, ape) leaves nothing at the front to tell it by
+  if (_mpegFrames(head)) return DocKind.mpeg;
+  // aiff keeps names, authors and id3 in chunks of its own
+  if (at(0, 'FORM') && (at(8, 'AIFF') || at(8, 'AIFC'))) {
+    return DocKind.uncleanable;
+  }
   return null;
+}
+
+const _br1 = [
+  32,
+  64,
+  96,
+  128,
+  160,
+  192,
+  224,
+  256,
+  288,
+  320,
+  352,
+  384,
+  416,
+  448,
+];
+const _br12 = [32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384];
+const _br13 = [32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+const _br21 = [32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256];
+const _br22 = [8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+
+/// the length of the mpeg audio or adts frame whose header is at [i], or 0
+int _frameAt(Uint8List h, int i) {
+  if (i + 6 > h.length || h[i] != 0xff || h[i + 1] & 0xe0 != 0xe0) return 0;
+  final b1 = h[i + 1], b2 = h[i + 2];
+  if (b1 & 0xf6 == 0xf0) {
+    // adts (aac): its own length field
+    final n = (h[i + 3] & 3) << 11 | h[i + 4] << 3 | h[i + 5] >> 5;
+    return n >= 7 ? n : 0;
+  }
+  final ver = b1 >> 3 & 3, layer = b1 >> 1 & 3;
+  final bi = b2 >> 4, si = b2 >> 2 & 3, pad = b2 >> 1 & 1;
+  if (ver == 1 || layer == 0 || bi == 0 || bi == 15 || si == 3) return 0;
+  final v1 = ver == 3;
+  final br =
+      (v1
+          ? (layer == 3
+                ? _br1
+                : layer == 2
+                ? _br12
+                : _br13)
+          : (layer == 3 ? _br21 : _br22))[bi - 1] *
+      1000;
+  final sr = const [44100, 48000, 32000][si] >> (v1 ? 0 : (ver == 2 ? 1 : 2));
+  if (layer == 3) return (12 * br ~/ sr + pad) * 4;
+  if (layer == 1 && !v1) return 72 * br ~/ sr + pad;
+  return 144 * br ~/ sr + pad;
+}
+
+/// frames that follow one another from the start: three, or two when the
+/// third starts past what was read
+bool _mpegFrames(Uint8List h) {
+  var at = 0, n = 0;
+  while (n < 3) {
+    final len = _frameAt(h, at);
+    if (len == 0) return n >= 2 && at + 6 > h.length;
+    n++;
+    at += len;
+  }
+  return true;
 }
 
 int _pdfStart(Uint8List head) {

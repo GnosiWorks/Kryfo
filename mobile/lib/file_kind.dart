@@ -9,7 +9,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show ValueNotifier;
 
-import 'doc_clean/doc_clean.dart' show docKindOfFile;
+import 'doc_clean/doc_clean.dart' show DocKind, docKindOfFile;
 import 'file_drop.dart' show kFreeFileBytes;
 import 'file_name.dart';
 import 'image_strip.dart' show PictureKind, pictureHead, pictureKind;
@@ -623,7 +623,8 @@ Future<bool> sendLaneCleans(
   if (f.iso && f.kind == FileKind.video) return true;
   if (!docs) return false;
   if (f.iso && f.kind == FileKind.audio) return true;
-  return await runIsolated(() => docKindOfFile(path, name)) != null;
+  final kind = await runIsolated(() => docKindOfFile(path, name));
+  return kind != null && kind != DocKind.uncleanable;
 }
 
 /// an installer by its name, or by its bytes once they have been read
