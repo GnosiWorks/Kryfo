@@ -561,8 +561,10 @@ func torArgs() []string {
 	a = append(a, censorTorArgs()...)
 	// an explicit socks port, so a DisableNetwork bounce reopens the same one
 	// and a dialer built before it keeps working. see socksport.go.
+	// ExtendedErrors: an onion that fails says why (descriptor, intro,
+	// rendezvous) instead of a general failure, which torhealth reads
 	if p := socksPin(); p != 0 {
-		a = append(a, "--SocksPort", strconv.Itoa(p))
+		a = append(a, "--SocksPort", strconv.Itoa(p)+" ExtendedErrors")
 	}
 	return append(a, bridgeTorArgs()...)
 }
