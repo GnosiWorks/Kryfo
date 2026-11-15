@@ -96,6 +96,10 @@ Future<Uint8List?> pickQrPicture() async {
 /// grows, or a link to an endless one, never fills the memory
 @visibleForTesting
 Future<Uint8List> readAtMost(String path, int most) async {
+  // a fifo or a device named like a picture would block the read forever
+  if (FileSystemEntity.typeSync(path) != FileSystemEntityType.file) {
+    return Uint8List(0);
+  }
   final f = await File(path).open();
   try {
     final b = await f.read(most + 1);

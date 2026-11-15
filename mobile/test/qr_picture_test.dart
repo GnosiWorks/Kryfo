@@ -4,7 +4,7 @@
 // from bytes that are no picture, and no huge picture is drawn at all.
 // on a computer the engine's go reader reads the grey pixels: the reads
 // need it built for this one (tool/host_engine.sh); without it they skip.
-import 'dart:io' show Directory, File, Platform, ZLibEncoder;
+import 'dart:io' show Directory, File, Platform, Process, ZLibEncoder;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -242,6 +242,19 @@ void main() {
     if (File('/dev/zero').existsSync()) {
       expect(await readAtMost('/dev/zero', 1 << 20), isEmpty);
     }
+    // a fifo named like a picture: refused before it is opened
+    if (Platform.isLinux || Platform.isMacOS) {
+      final fifo = '${dir.path}/pipe.png';
+      final made = await Process.run('mkfifo', [fifo]);
+      expect(made.exitCode, 0);
+      expect(
+        await readAtMost(fifo, 1 << 20).timeout(const Duration(seconds: 5)),
+        isEmpty,
+      );
+    }
+    // a folder named like one too
+    final folder = Directory('${dir.path}/dir.png')..createSync();
+    expect(await readAtMost(folder.path, 1 << 20), isEmpty);
   });
 
   // real phone and camera files stay outside the repo: KRYFO_CORPUS names
