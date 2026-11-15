@@ -170,7 +170,8 @@ void main() {
         ]);
         await keepArrivedFormat(d, mallory, 'hello world', link);
         final got = await chatFormatsOn(d, g);
-        expect(got[alice], ('hello world', const [FormatSpan(Fmt.bold, 0, 5)]));
+        expect(got[alice]!.$1, 'hello world');
+        expect(got[alice]!.$2, const [FormatSpan(Fmt.bold, 0, 5)]);
         expect(got[mallory]!.$2, link);
         expect(got.keys.where((k) => k.chat != g), isEmpty);
         final idx = await db.rawQuery(
