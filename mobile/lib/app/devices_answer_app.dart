@@ -25,6 +25,10 @@ const kOwnAnswersHeldWords = 64;
 /// half gathered, by uid, so one lost to a trim or a sweep is told
 const kOwnMediaOpenMeta = 'own_media_open:';
 
+/// how long after a refusal, or the last slice of the refused try, a slice
+/// is still taken for that try's rest
+const kOwnRefusedTry = Duration(minutes: 2);
+
 /// how long the phone keeps what it took of a computer's answers
 const kOwnAnswersKeptFor = Duration(days: 30);
 
@@ -563,12 +567,9 @@ extension AppStateAnswers on AppState {
     if (await live.messageExists(m.uid)) return true;
     final label = _answerLabel(from.id, from.key);
     // refused: the rest of that try is refused with no more words; its
-    // first slice is a try again, and hears again if refused again
-    final xk = _answerKey('mx', chat, m.uid);
-    if (await _answerSeen(d, xk) != null) {
-      if (m.index > 0) return false;
-      await _answerForget(d, xk);
-    }
+    // first slice, or any slice after a gap, is a try again, and hears
+    // again if refused again
+    if (await _ownRefusedTry(d, chat, m)) return false;
     // the first slice of it counts as one answer, and names its device
     final mk = _answerKey('m', chat, m.uid);
     final owner = await _answerSeen(d, mk);
@@ -631,10 +632,7 @@ extension AppStateAnswers on AppState {
     if (await live.messageExists(m.uid)) return true;
     final d = await live.open();
     // the rest of a try refused meanwhile, held behind the decoy: none of it
-    if (m.index > 0 &&
-        await _answerSeen(d, _answerKey('mx', chat, m.uid)) != null) {
-      return false;
-    }
+    if (await _ownRefusedTry(d, chat, m)) return false;
     // taken back on the computer before it came: it never goes
     if (await _answerSeen(d, _answerKey('un', chat, m.uid)) != null) {
       await live.dropMediaChunks(m.uid, from: label);
@@ -787,6 +785,22 @@ extension AppStateAnswers on AppState {
     return out.path;
   }
 
+  // whether [m] is the rest of a refused try: a later slice within the gap,
+  // which keeps the gap open. else the refusal is forgotten
+  Future<bool> _ownRefusedTry(Database d, OwnChat chat, OwnMedia m) async {
+    final xk = _answerKey('mx', chat, m.uid);
+    final x = await _answerSeen(d, xk);
+    if (x == null) return false;
+    final now = answerClock();
+    final at = int.tryParse(x) ?? 0;
+    if (m.index > 0 && now - at < kOwnRefusedTry.inMilliseconds) {
+      await _answerNote(d, xk, '$now');
+      return true;
+    }
+    await _answerForget(d, xk);
+    return false;
+  }
+
   // what was held or gathered of a refused picture or file goes, so none of
   // it waits unfinished
   Future<void> _ownMediaDrop(
@@ -886,7 +900,8 @@ extension AppStateAnswers on AppState {
       await _ownMediaForget(d, chat, uid);
       final k = _answerKey('mx', chat, uid);
       if (await _answerSeen(d, k) != null) return;
-      await _answerNote(d, k);
+      // when, so a slice past the gap starts a try again
+      await _answerNote(d, k, '${answerClock()}');
       await _ownSync?.op(kMainIdent, 'answer', chat, {'u': uid, 'x': why});
     } catch (e) {
       dlog('answers: refusal not told (${e.runtimeType})');

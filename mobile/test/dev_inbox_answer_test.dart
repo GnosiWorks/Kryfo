@@ -1414,6 +1414,43 @@ void main() {
       expect(await rows('u-r4'), hasLength(1));
     }, skip: skip);
 
+    test('a try again whose slice 1 comes before slice 0 goes; within two '
+        'minutes of a refusal a later slice is still its rest', () async {
+      var now = 1_800_000_000_000;
+      answerClock = () => now;
+      for (var i = 0; i < 4; i++) {
+        expect(await answer('p:$old', part('u-o$i', 0)), isTrue);
+      }
+      expect(await answer('p:$old', part('u-o4', 0)), isFalse);
+      now += 60000;
+      expect(await answer('p:$old', part('u-o4', 1)), isFalse);
+      expect(await answer('p:$old', part('u-o0', 1)), isTrue);
+      // the refused try's last slice a minute ago: past the gap, a new try
+      now += 3 * 60000;
+      expect(await answer('p:$old', part('u-o4', 1)), isTrue);
+      expect(await answer('p:$old', part('u-o4', 0)), isTrue);
+      expect(await rows('u-o4'), hasLength(1));
+      expect(heard('u-o4'), [kAnswerTooMany]);
+    }, skip: skip);
+
+    test(
+      'a try again that never sends slice 0 hears its refusal too',
+      () async {
+        var now = 1_800_000_000_000;
+        answerClock = () => now;
+        for (var i = 0; i < 4; i++) {
+          expect(await answer('p:$old', part('u-v$i', 0)), isTrue);
+        }
+        expect(await answer('p:$old', part('u-v4', 0, ct: 3)), isFalse);
+        now += 3 * 60000;
+        // resumed from the slices it thought landed: 1 and 2 alone
+        expect(await answer('p:$old', part('u-v4', 1, ct: 3)), isFalse);
+        expect(await answer('p:$old', part('u-v4', 2, ct: 3)), isFalse);
+        expect(heard('u-v4'), [kAnswerTooMany, kAnswerTooMany]);
+      },
+      skip: skip,
+    );
+
     test('a picture dropped behind the decoy goes when tried again after '
         'it', () async {
       app.quietMarkedForTest = true;
