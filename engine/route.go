@@ -216,12 +216,17 @@ var (
 	}{c: make(chan struct{})}
 )
 
-func routeAskSpreadDraw() time.Duration {
-	if d := routeAskSpread.Load(); d > 0 {
+// the moment a socket probes when n are live: a few probe at once, as
+// they did, so a small phone keeps the whole verdict wait for the answer
+func routeAskSpreadFor(n int) time.Duration {
+	if d := routeAskSpread.Load(); d > 0 && n >= routeAskSpreadFrom {
 		return time.Duration(mrand.Int64N(d + 1))
 	}
 	return 0
 }
+
+// the fewest live sockets the probes are spread for
+const routeAskSpreadFrom = 4
 
 // closed at the next ask
 func routeAskChan() <-chan struct{} {

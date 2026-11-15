@@ -2828,7 +2828,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						// every live socket at once would be hundreds of
 						// probes through a guard that is likely jammed
 						if askC == nil {
-							askC = time.After(routeAskSpreadDraw())
+							askC = time.After(routeAskSpreadFor(liveSockets()))
 						}
 					case <-askC:
 						askC = nil

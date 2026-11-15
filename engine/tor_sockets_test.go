@@ -264,3 +264,50 @@ func TestTorCountsDebugOnly(t *testing.T) {
 		t.Fatalf("debug state %+v", c)
 	}
 }
+
+// two live sockets: they probe at once, the verdict's whole wait is left
+// for their answers
+func TestRouteAskFewSocketsProbeAtOnce(t *testing.T) {
+	socks := newSocksStandIn(t)
+	relay := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, relay)
+	old := routeAskSpread.Load()
+	routeAskSpread.Store(int64(5 * time.Second))
+	t.Cleanup(func() { routeAskSpread.Store(old) })
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	var rcvs []string
+	for i := 0; i < 2; i++ {
+		peer := newXid(t)
+		rcv := mustRcv(t, peer)
+		rcvs = append(rcvs, rcv)
+		go nostrSubscribeRunner(alone(ctx), hex.EncodeToString(peer.pub[:]), mainPair(peer.pub), rcv)
+	}
+	waitFor(t, "both sockets up", 30*time.Second, func() bool {
+		catchupMu.Lock()
+		defer catchupMu.Unlock()
+		for _, r := range rcvs {
+			if _, done := catchupLast[catchupKey(relay.url(), r)]; !done {
+				return false
+			}
+		}
+		return true
+	})
+	if n := liveSockets(); n < 2 || n >= routeAskSpreadFrom {
+		t.Fatalf("%d live sockets", n)
+	}
+	time.Sleep(300 * time.Millisecond)
+	asked := time.Now()
+	routeAskLive()
+	waitFor(t, "both probed at once", time.Second, func() bool {
+		n := 0
+		for _, c := range relay.snapshot() {
+			for _, q := range c.reqs {
+				if q.at.After(asked) && q.filter.LimitZero {
+					n++
+				}
+			}
+		}
+		return n >= 2
+	})
+}
