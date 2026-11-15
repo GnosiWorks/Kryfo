@@ -63,6 +63,8 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
       if (linkedRole && _ownPhoneId == null) unawaited(_ownBeat());
       // whether the vault keeps what went too, before its first delete
       await _ownGoneOn(await live.open(), live.container);
+      // a computer's timed answers a missed last removal left unstarted
+      if (!linkedRole) await _madeApp?.answersUnseenGo();
       await _madeApp?._ownPass();
     } catch (e) {
       dlog('own: not started (${e.runtimeType})');

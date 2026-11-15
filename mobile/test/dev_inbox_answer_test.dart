@@ -855,6 +855,32 @@ void main() {
       expect(lit, inInclusiveRange(now + 3590 * 1000, now + 3600 * 1000));
     }, skip: skip);
 
+    test('a timed answer a missed removal left unstarted starts once the '
+        'decoy closes with no device listed', () async {
+      devPhone();
+      await inbox('answered', 'open');
+      expect(
+        await answer('p:answered', {'u': 'u-t3', 'm': 'an hour', 'b': 3600}),
+        isTrue,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      // a device still listed: it waits for the chat to be opened
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect((await rows('u-t3')).single['burn_at'], kAnswerUnseenBurn);
+      told.listed = const [];
+      app.quietMarkedForTest = true;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect((await rows('u-t3')).single['burn_at'], kAnswerUnseenBurn);
+      app.quietMarkedForTest = false;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      final lit = (await rows('u-t3')).single['burn_at'] as int;
+      final now = DateTime.now().millisecondsSinceEpoch;
+      expect(lit, inInclusiveRange(now + 3590 * 1000, now + 3600 * 1000));
+    }, skip: skip);
+
     test('a device lifts no block on his phone', () async {
       devPhone();
       await inbox('blocked', 'open');

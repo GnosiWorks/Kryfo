@@ -455,6 +455,8 @@ extension AppStateOutbox on AppState {
     unawaited(_ownHeldGo());
     // and the answers a computer handed it meanwhile
     if (linkedDevicesOn) unawaited(_ownAnswersHeldGo());
+    // and, no device listed, their timed answers' clocks
+    if (linkedDevicesOn) unawaited(answersUnseenGo());
     // and the people a computer asked it to add
     if (linkedDevicesOn) unawaited(_ownAsksHeldGo());
     unawaited(_drainEdits());
