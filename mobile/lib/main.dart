@@ -50,7 +50,7 @@ import 'desktop/desktop_mode.dart'
         takeDeskLaunchLink,
         withNativeFiles;
 import 'store.dart' show kPlayBuild, playBuild;
-import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush;
+import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';

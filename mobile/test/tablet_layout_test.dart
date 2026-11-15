@@ -9,7 +9,7 @@ import 'package:flutter/material.dart' hide LockState;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/l10n.dart';
-import 'package:kryfo/main.dart' show AppStateRefresh, appState;
+import 'package:kryfo/main.dart' show AppStateRefresh, appState, homeOnly;
 import 'package:kryfo/orientation.dart';
 import 'package:kryfo/screens/camera_screen.dart';
 import 'package:kryfo/screens/chat_screen.dart';
@@ -118,6 +118,19 @@ void main() {
       expect(_chat(tabA), findsOneWidget);
       expect(t.widget<TextField>(_composer).controller?.text, 'half a thought');
     }
+    await tabletClose(t);
+  });
+
+  testWidgets('the chat list (a plain notification, a new language) closes '
+      'the pane\'s chat too', (t) async {
+    await _home(t, _portrait);
+    await t.tap(find.text(tabA).first);
+    await tabletSettle(t);
+    expect(_chat(tabA), findsOneWidget);
+    homeOnly();
+    await tabletSettle(t);
+    expect(_chat(tabA), findsNothing);
+    expect(find.text(tabA).hitTestable(), findsWidgets);
     await tabletClose(t);
   });
 
