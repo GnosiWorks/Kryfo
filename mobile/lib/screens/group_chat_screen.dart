@@ -3380,8 +3380,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // preview; the clip's private copy is shredded once it is done with
   Future<void> _openGroupCamera() async {
     if (_nobodyToRead()) return;
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     if (r.photo != null) {

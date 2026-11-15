@@ -80,7 +80,8 @@ Future<PhotoPicked> pickProfilePhoto(
   required bool camera,
   required void Function(Uint8List photo) got,
 }) async {
-  final nav = Navigator.of(context);
+  // the camera over the whole app, as on a phone: never in a tablet's pane
+  final nav = Navigator.of(context, rootNavigator: true);
   Uint8List? raw;
   if (camera) {
     final r = await nav.push<CaptureResult>(

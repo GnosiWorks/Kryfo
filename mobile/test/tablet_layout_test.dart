@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/main.dart' show AppStateRefresh, appState;
 import 'package:kryfo/orientation.dart';
+import 'package:kryfo/screens/camera_screen.dart';
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/screens/lock_screen.dart';
 import 'package:kryfo/screens/onboarding_screen.dart';
@@ -19,6 +20,7 @@ import 'package:kryfo/wide/wide_home.dart';
 import 'package:kryfo/widgets/nav_bar.dart';
 
 import 'a11y_fakes.dart' show bare;
+import 'camera_screen_test.dart' as cam;
 import 'pin_flow_fakes.dart';
 import 'tablet_fakes.dart';
 
@@ -116,6 +118,31 @@ void main() {
       expect(_chat(tabA), findsOneWidget);
       expect(t.widget<TextField>(_composer).controller?.text, 'half a thought');
     }
+    await tabletClose(t);
+  });
+
+  testWidgets('the camera from a chat in the pane covers the whole screen', (
+    t,
+  ) async {
+    await _home(t, _landscape);
+    await t.tap(find.text(tabA).first);
+    await tabletSettle(t);
+    cam.plugin(t);
+    await t.tap(
+      find
+          .descendant(
+            of: _chat(tabA),
+            matching: find.byIcon(Icons.photo_camera_outlined),
+          )
+          .first,
+    );
+    await tabletSettle(t);
+    expect(find.byType(CameraScreen), findsOneWidget);
+    expect(t.getRect(find.byType(CameraScreen)), Offset.zero & _landscape);
+    await t.tap(find.bySemanticsLabel(l10n.cameraClose));
+    await tabletSettle(t);
+    expect(find.byType(CameraScreen), findsNothing);
+    expect(_chat(tabA), findsOneWidget);
     await tabletClose(t);
   });
 
