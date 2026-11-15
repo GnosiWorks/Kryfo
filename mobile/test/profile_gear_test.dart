@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the me tab's gear: 28 px in the words' full colour on a soft round, the
-// tap box and its centre where the plain icon button had them
+// the me tab gear: 28 px in the words full colour on a soft round, its
+// tap box 48 as the plain icon button had it, 6 px in from the end
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/l10n.dart';
@@ -44,7 +44,7 @@ void main() {
       expect(t.getSize(button), const Size.square(48));
       expect(t.getSize(round.first), const Size.square(kGearRound));
       expect(t.getCenter(round.first), t.getCenter(button));
-      expect(t.getCenter(gear), const Offset(390 - 24, 28));
+      expect(t.getCenter(gear), const Offset(390 - 24 - kGearInset, 28));
       expect(t.widget<Material>(round.first).color, HaloColors.surface3);
       // the words a screen reader and a long press give
       expect(find.byTooltip(l10n.commonSettings), findsOneWidget);
@@ -60,7 +60,7 @@ void main() {
       expect(t.getSize(button), const Size.square(48));
       expect(t.getSize(round.first), const Size.square(40));
       expect(t.getSize(gear), const Size.square(kGearIcon));
-      expect(t.getCenter(gear), const Offset(390 - 24, 28));
+      expect(t.getCenter(gear), const Offset(390 - 24 - kGearInset, 28));
       await devClose(t);
     },
     variant: TargetPlatformVariant.only(TargetPlatform.linux),

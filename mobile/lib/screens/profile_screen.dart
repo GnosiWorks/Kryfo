@@ -156,8 +156,12 @@ class _ProfileScreenState extends State<ProfileScreen>
           style: HaloType.serif(size: 18, italic: true, color: HaloColors.text),
         ),
         actions: [
-          _GearButton(
-            onPressed: () => deskPush(context, haloRoute(SettingsScreen())),
+          // 6 in from the end: the round keeps about 8 px off the edge
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: kGearInset),
+            child: _GearButton(
+              onPressed: () => deskPush(context, haloRoute(SettingsScreen())),
+            ),
           ),
         ],
       ),
@@ -723,10 +727,13 @@ class _Section extends StatelessWidget {
 const kGearRound = 44.0;
 const kGearIcon = 28.0;
 
+/// how far the gear sits in from the bar's end
+const kGearInset = 6.0;
+
 /// the header's gear in the words' full colour on a soft round, like a
-/// header button. the box around it keeps the plain icon button's size, so
-/// its centre and the bar stay where they were: 44 in 48 on a phone, 40 in
-/// 40 under a computer's compact density
+/// header button. the box around it keeps the plain icon button's 48, so
+/// the bar keeps its height: a 44 round on a touch screen, 40 under a
+/// computer's compact density
 class _GearButton extends StatelessWidget {
   final VoidCallback onPressed;
   const _GearButton({required this.onPressed});
