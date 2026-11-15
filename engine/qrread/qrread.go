@@ -10,6 +10,7 @@ package qrread
 import (
 	"errors"
 	"fmt"
+	"sync/atomic"
 
 	"github.com/makiuchi-d/gozxing"
 	"github.com/makiuchi-d/gozxing/qrcode"
@@ -43,9 +44,6 @@ func Read(grey []byte, w, h int) (text string, err error) {
 	if err != nil {
 		return "", ErrSize
 	}
-	hints := map[gozxing.DecodeHintType]interface{}{
-		gozxing.DecodeHintType_TRY_HARDER: true,
-	}
 	reader := qrcode.NewQRCodeReader()
 	for _, s := range []gozxing.LuminanceSource{src, src.Invert()} {
 		for _, bin := range []gozxing.Binarizer{
@@ -56,17 +54,56 @@ func Read(grey []byte, w, h int) (text string, err error) {
 			if err != nil {
 				continue
 			}
-			res, err := reader.Decode(bmp, hints)
+			t, ok := once(reader, bmp)
 			reader.Reset()
-			if err != nil || res == nil {
-				continue
+			if ok {
+				return t, nil
 			}
-			t := res.GetText()
-			if t == "" || len(t) > TextMost {
-				continue
-			}
-			return t, nil
 		}
 	}
 	return "", ErrNone
+}
+
+// PointsMost: the finder candidates one attempt may report. a code has
+// three plus an alignment pattern; a picture tiled with finder shapes
+// makes the finder's search cubic in them (minutes to hours at 2400 px),
+// and a call into go cannot be stopped from dart, so it ends here
+const PointsMost = 100
+
+type tooManyPoints struct{}
+
+// attempts cut off at PointsMost, for the tests
+var cuts atomic.Int64
+
+// one decode, cut off past PointsMost points: false is no code
+func once(reader gozxing.Reader, bmp *gozxing.BinaryBitmap) (text string, ok bool) {
+	defer func() {
+		if r := recover(); r != nil {
+			if _, cut := r.(tooManyPoints); !cut {
+				panic(r)
+			}
+			cuts.Add(1)
+			text, ok = "", false
+		}
+	}()
+	points := 0
+	hints := map[gozxing.DecodeHintType]interface{}{
+		gozxing.DecodeHintType_TRY_HARDER: true,
+		gozxing.DecodeHintType_NEED_RESULT_POINT_CALLBACK: gozxing.ResultPointCallback(
+			func(gozxing.ResultPoint) {
+				if points++; points > PointsMost {
+					panic(tooManyPoints{})
+				}
+			},
+		),
+	}
+	res, err := reader.Decode(bmp, hints)
+	if err != nil || res == nil {
+		return "", false
+	}
+	t := res.GetText()
+	if t == "" || len(t) > TextMost {
+		return "", false
+	}
+	return t, true
 }

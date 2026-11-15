@@ -163,6 +163,56 @@ func TestTheBiggestPictureIsQuick(t *testing.T) {
 	}
 }
 
+// finder shapes (1:1:3:1:1) tiled at module sizes 1, 2 and 3 px: without
+// the points cap the finder's search is cubic in them, 72 s at 1200 px
+func tiledFinders(side int) pic {
+	p := blank(side, side, 255)
+	y0, row := 0, 0
+	for y0 < side {
+		m := row%3 + 1
+		for x0, col := 0, 0; x0 < side; col++ {
+			mm := (row+col)%3 + 1
+			for dy := 0; dy < 7*mm && y0+dy < side; dy++ {
+				for dx := 0; dx < 7*mm && x0+dx < side; dx++ {
+					ry, rx := dy/mm, dx/mm
+					ring := min(min(ry, 6-ry), min(rx, 6-rx))
+					if ring != 1 {
+						p.p[(y0+dy)*side+x0+dx] = 0
+					}
+				}
+			}
+			x0 += 7*mm + mm
+		}
+		y0 += 7*m*3/2 + m
+		row++
+	}
+	return p
+}
+
+func TestTiledFindersEndQuickly(t *testing.T) {
+	for _, side := range []int{300, 1200, EdgeMost} {
+		p := tiledFinders(side)
+		before := cuts.Load()
+		start := time.Now()
+		got, err := Read(p.p, p.w, p.h)
+		if d := time.Since(start); d > 5*time.Second {
+			t.Fatalf("%d px took %v", side, d)
+		}
+		if err == nil {
+			t.Fatalf("%d px read %q", side, got)
+		}
+		// the cap is what ended it, not a quick miss
+		if cuts.Load() == before {
+			t.Fatalf("%d px: no attempt was cut off", side)
+		}
+	}
+	// a real code still reads after the cap was hit on another attempt
+	c := code(t, link, 400)
+	if got, err := Read(c.p, c.w, c.h); err != nil || got != link {
+		t.Fatalf("got %q, %v", got, err)
+	}
+}
+
 // random pixels and pieces of real codes: an error or a text, never a
 // panic out of Read or a hang
 func FuzzRead(f *testing.F) {
