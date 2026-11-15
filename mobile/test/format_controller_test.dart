@@ -242,4 +242,12 @@ void main() {
       const [FormatSpan(Fmt.spoiler, 0, 3)],
     );
   });
+
+  test('first keys in an empty composer never throw', () {
+    for (final keys in ['```', ')', '\n', 'a```', '](', '[', '`']) {
+      final c = FormatController();
+      _type(c, keys);
+      expect(c.text, keys, reason: keys);
+    }
+  });
 }

@@ -241,7 +241,7 @@ class FormatController extends TextEditingController {
     final n = head.length;
     // a code block: the nearest opening fence, words between
     if (head.endsWith('```')) {
-      final o = head.lastIndexOf('```', n - 6);
+      final o = n < 6 ? -1 : head.lastIndexOf('```', n - 6);
       if (o >= 0 && n - o <= kInlineWindow) {
         final inner = head.substring(o + 3, n - 3);
         if (inner.trim().isNotEmpty) return (o, inner, Fmt.codeBlock, null);
@@ -257,7 +257,7 @@ class FormatController extends TextEditingController {
     // [words](address): the nearest "](", the words back to the line's
     // start or a "]", the address with no spaces
     if (head.endsWith(')')) {
-      final p = head.lastIndexOf('](', n - 2);
+      final p = n < 2 ? -1 : head.lastIndexOf('](', n - 2);
       if (p > from) {
         final url = head.substring(p + 2, n - 1);
         if (url.isNotEmpty && !url.contains(RegExp(r'\s'))) {
@@ -291,7 +291,7 @@ class FormatController extends TextEditingController {
     if (t.length > before.length &&
         caret > 0 &&
         t.codeUnitAt(caret - 1) == 0x0A) {
-      final line = t.lastIndexOf('\n', caret - 2) + 1;
+      final line = caret < 2 ? 0 : t.lastIndexOf('\n', caret - 2) + 1;
       if (t.startsWith(kListMark, line)) {
         final lineEnd = caret - 1;
         if (lineEnd - line == kListMark.length) {
