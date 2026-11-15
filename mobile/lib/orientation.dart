@@ -48,8 +48,33 @@ List<DeviceOrientation> get appOrientations {
   return s == null ? _phone : orientationsFor(s);
 }
 
-/// set while the camera holds the screen upright
-bool orientationHeld = false;
+// cameras holding the screen upright: one may open over another, and each
+// lets go once
+int _holds = 0;
+
+/// whether something holds the screen upright now
+bool get orientationHeld => _holds > 0;
+
+/// the screen upright until [letGoUpright], whatever the device
+void holdUpright() {
+  _holds++;
+  unawaited(SystemChrome.setPreferredOrientations(_phone));
+}
+
+/// asked again on return while held: a screen made again starts from the
+/// app's own sides
+void reaskUpright() {
+  if (_holds > 0) {
+    unawaited(SystemChrome.setPreferredOrientations(_phone));
+  }
+}
+
+/// one hold less; the last gives the app's sides back
+void letGoUpright() {
+  if (_holds == 0) return;
+  _holds--;
+  if (_holds == 0) askAppOrientations(again: true);
+}
 
 List<DeviceOrientation>? _asked;
 

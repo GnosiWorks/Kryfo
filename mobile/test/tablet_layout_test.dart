@@ -66,6 +66,46 @@ void main() {
     expect(tabletSized(_landscape), isFalse);
   });
 
+  testWidgets('two upright holds: the screen turns again after the last', (
+    t,
+  ) async {
+    t.view.physicalSize = _landscape * 2;
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    final asked = <String>[];
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (c) async {
+        if (c.method == 'SystemChrome.setPreferredOrientations') {
+          asked.add((c.arguments as List).join(','));
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    const up = 'DeviceOrientation.portraitUp';
+    holdUpright();
+    holdUpright();
+    expect(orientationHeld, isTrue);
+    letGoUpright();
+    // the other still holds: nothing turns, a size change asks nothing
+    askAppOrientations(again: true);
+    reaskUpright();
+    expect(orientationHeld, isTrue);
+    expect(asked, [up, up, up]);
+    letGoUpright();
+    expect(orientationHeld, isFalse);
+    expect(asked.last.split(','), hasLength(4));
+    // a let-go too many changes nothing
+    letGoUpright();
+    expect(asked, hasLength(4));
+  });
+
   testWidgets('a phone keeps its own page', (t) async {
     await _home(t, const Size(390, 844));
     expect(find.byType(WideHome), findsNothing);
