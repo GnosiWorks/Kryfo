@@ -1699,9 +1699,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatOpenTheCamera => 'باز کردن دوربین';
 
   @override
-  String get chatAttachAPhoto => 'پیوست عکس';
-
-  @override
   String get chatMessage => 'پیام';
 
   @override
@@ -2537,13 +2534,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatReplyingToYou => 'پاسخ به شما';
 
   @override
-  String get groupChatTimedMessages => 'پیام‌های زمان‌دار';
-
-  @override
   String get groupChatOpenTheCamera => 'باز کردن دوربین';
-
-  @override
-  String get groupChatAttachAPhoto => 'پیوست عکس';
 
   @override
   String get groupChatMessage => 'پیام';
@@ -2961,6 +2952,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get homeKeepWaiting => 'منتظر ماندن';
 
   @override
+  String get homeFirstRunBridgeHint => 'هنوز در حال اتصال است؟ یک بار از طریق VPN وصل شوید، یا پل بچسبانید.';
+
+  @override
   String get homeOffline => 'آفلاین';
 
   @override
@@ -3217,6 +3211,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'هر ۱۲ گروه را با ⁨$peerName⁩ مقایسه کنید، حضوری یا در تماسی که به آن اعتماد دارید. اگر همه‌ی گروه‌ها یکی باشند، کسی در میان نیست و پیام‌های شما فقط برای شما دو نفر است.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'مقایسه‌ی نوشتاری هم ممکن است: آن را از راهی جز Kryfo بفرستید، مثلاً ایمیل یا پیام‌رسانی دیگر.';
 
   @override
   String get keyVerificationVerified => 'تأییدشده';
@@ -3540,13 +3537,43 @@ class AppLocalizationsFa extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'اگر این پیوند جایی رفت که نمی‌خواستید، در تنظیمات بازنشانی‌اش کنید. آن وقت هر کس آن را دارد به پیوندی تازه نیاز دارد.';
 
   @override
+  String get myKryfoWayQr => 'نمایش کد QR';
+
+  @override
+  String get myKryfoWayQrLine => 'بهترین راه وقتی کنار هم هستید';
+
+  @override
+  String get myKryfoWayCode => 'خواندن یک کد';
+
+  @override
+  String get myKryfoWayCodeLine => 'هشت رقم، ده دقیقه';
+
+  @override
+  String get myKryfoWayLink => 'ارسال پیوند';
+
+  @override
+  String get myKryfoWayLinkLine => 'در هر پیام‌رسانی';
+
+  @override
+  String get myKryfoWayIntro => 'معرفی از طرف یک دوست';
+
+  @override
+  String get myKryfoWayIntroLine => 'دوستی که هر دو می‌شناسید';
+
+  @override
+  String get myKryfoWayName => 'تایپ نام کاربری او';
+
+  @override
+  String get myKryfoWayNameLine => 'اگر یکی ثبت کرده باشد، کار می‌کند';
+
+  @override
+  String get myKryfoMakeACode => 'ساختن کد';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'دوست مشترکی در Kryfo دارید؟ او می‌تواند از گفت‌وگوی خودش شما دو نفر را به هم معرفی کند، و دیگر درخواست لازم نیست.';
 
   @override
   String get myKryfoHandleCopied => 'نام کاربری کپی شد';
-
-  @override
-  String get myKryfoTheyReHereWith => 'کنار من است';
 
   @override
   String get myKryfoPointYourPhonesAt => 'گوشی‌هایتان را رو به هم بگیرید. هیچ چیز از سروری عبور نمی‌کند.';
@@ -3559,12 +3586,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'او یک کد برایتان می‌خواند';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'جای دیگری است';
-
-  @override
-  String get myKryfoSendThemALink => 'برایش پیوند بفرستید. مستقیم در صفحه‌ی افزودن باز می‌شود.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'پیوند شما وقتی وصل شوید نمایش داده می‌شود';
@@ -3586,12 +3607,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'فایل مخاطب';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'نام کاربری‌اش را می‌دانم';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'نام کاربری‌ای را که به شما داده تایپ کنید. اگر یکی ثبت کرده باشد، کار می‌کند.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'جست‌وجو فقط همان یک نام را می‌فرستد و هیچ چیزی درباره‌ی شما نمی‌فرستد. اولین پیام شما همچنان به‌صورت درخواست به دستش می‌رسد.';
@@ -7097,6 +7112,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get languageLaterLine => 'هر وقت خواستید می‌توانید این را در تنظیمات تغییر دهید.';
 
   @override
+  String get plusAdd => 'افزودن به گفت‌وگو';
+
+  @override
+  String get plusPhotos => 'عکس و ویدیو';
+
+  @override
+  String get plusFile => 'فایل';
+
+  @override
+  String get plusIntroduce => 'معرفی یک نفر';
+
+  @override
+  String get plusSendFile => 'ارسال فایل';
+
+  @override
   String get pollAttach => 'نظرسنجی';
 
   @override
@@ -8423,10 +8453,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo فقط فایل‌های JPEG، PNG، WebP، HEIC، AVIF، GIF، MP4 و MOV را تمیز می‌کند.';
+  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo عکس‌ها، ویدیوها، فایل‌های PDF، Office و OpenDocument و صدا را تمیز می‌کند.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'عکس‌ها و ویدیوها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
+  String get fileSomeGoAsTheyAre => 'عکس‌ها، ویدیوها، سندها و صداها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
 
   @override
   String get voiceStoppedAtLimit => 'پیام‌های صوتی در ۳۰ دقیقه متوقف می‌شوند. گوش کنید و بعد بفرستید.';
@@ -10020,6 +10050,12 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'عکس گروه';
+
+  @override
+  String get groupPhotoLine => 'همه اعضای گروه آن را می‌بینند، با رمزگذاری سرتاسری.';
+
+  @override
   String get historyChatStaysShots => 'این گفت‌وگو روی گوشی شما می‌ماند، چون اسکرین‌شات در آن مسدود است.';
 
   @override
@@ -10735,6 +10771,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'این کار را روی گوشی‌تان انجام دهید.';
+
+  @override
+  String get linkedAskSent => 'به گوشی‌تان فرستاده شد. وقتی گوشی اضافه‌شان کند، اینجا نشان داده می‌شوند.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '⁨$name⁩ اکنون در مخاطبان شماست.';
+  }
 
   @override
   String get tipsTitle => 'حمایت از Kryfo';
@@ -11648,6 +11692,78 @@ class AppLocalizationsFa extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF برگزیده $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'همه اعضای گروه آن را می‌بینند';
+
+  @override
+  String get groupPhotoYouChanged => 'عکس گروه را عوض کردید';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '⁨$name⁩ عکس گروه را عوض کرد';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'عکس گروه را برداشتید';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '⁨$name⁩ عکس گروه را برداشت';
+  }
+
+  @override
+  String get docTraceNames => 'نام نویسندگان';
+
+  @override
+  String get docTraceDates => 'تاریخ‌ها';
+
+  @override
+  String get docTraceApp => 'نام برنامه و دستگاه';
+
+  @override
+  String get docTraceHistory => 'تاریخچهٔ ویرایش';
+
+  @override
+  String get docTracePaths => 'مسیر پوشه‌ها';
+
+  @override
+  String get docTracePreview => 'تصویر پیش‌نمایش';
+
+  @override
+  String get docTraceTags => 'اطلاعات آهنگ';
+
+  @override
+  String get docTracePhotoDetails => 'اطلاعات عکس‌ها';
+
+  @override
+  String get docTraceOther => 'جزئیات پنهان دیگر';
+
+  @override
+  String get docListSep => '، ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'پیش از فرستادن تمیز شد: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'همان‌طور که هست فرستاده شود؟';
+
+  @override
+  String get docCantCleanLine => 'Kryfo نمی‌تواند این فایل را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanLocked => 'با رمز محافظت شده است، پس Kryfo نمی‌تواند آن را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanSigned => 'امضا شده است و تمیز کردنش امضا را می‌شکند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo نمی‌تواند این عکس را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docSendAsItIs => 'همان‌طور که هست بفرست';
 
   @override
   String get deskBarMinimize => 'کوچک کردن';

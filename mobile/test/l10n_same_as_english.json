@@ -312,7 +312,8 @@
   "traySpoiler",
   "filesTypeDocs",
   "filesTypeAudio",
-  "filesTypeArchives"
+  "filesTypeArchives",
+  "docTraceDates"
  ],
  "hi": [
   "appTor",
@@ -422,7 +423,8 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "filesTypeAudio",
-  "filesTypeVideo"
+  "filesTypeVideo",
+  "plusFile"
  ],
  "it": [
   "sharedTabMedia",
@@ -519,7 +521,8 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "filesTypeAudio",
-  "filesTypeVideo"
+  "filesTypeVideo",
+  "plusFile"
  ],
  "pl": [
   "albumQuoted",

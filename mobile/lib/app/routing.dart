@@ -113,8 +113,13 @@ Future<void> openChatForNotif(String? tag, [int? id]) async {
 @visibleForTesting
 Future<void> Function() openNotifList = _openChatList;
 
-Future<void> _openChatList() async {
+Future<void> _openChatList() async => homeOnly();
+
+/// the home and nothing over it: the app's pages go, and so do the pane's
+/// on a computer or a tablet
+void homeOnly() {
   rootNavKey.currentState?.popUntil((r) => r.isFirst);
+  widePane?.nav?.popUntil((r) => r.isFirst);
 }
 
 // what a resolved tap opens, on the message it rang for. tests watch it

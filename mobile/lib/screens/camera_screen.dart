@@ -131,11 +131,8 @@ class _CameraScreenState extends State<CameraScreen>
     _unguard = lockGuard.closeOnLock(_closeForLock);
     // portrait however the phone is held, as other camera apps are. the
     // icons turn instead, and the capture is told the real way up
-    unawaited(
-      SystemChrome.setPreferredOrientations(const [
-        DeviceOrientation.portraitUp,
-      ]),
-    );
+    // a tablet too: the preview and the tilt are worked out for upright
+    holdUpright();
     _tilt = tilts().listen(_tilted);
     _setup();
   }
@@ -278,6 +275,7 @@ class _CameraScreenState extends State<CameraScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) reaskUpright();
     // let the camera go when the app is in the background; take it back on
     // return. a capture in flight is dropped, nothing of it is kept.
     if (state == AppLifecycleState.inactive ||
@@ -298,7 +296,7 @@ class _CameraScreenState extends State<CameraScreen>
     _unguard?.call();
     _recTick?.cancel();
     _tilt?.cancel();
-    unawaited(SystemChrome.setPreferredOrientations(appOrientations));
+    letGoUpright();
     WidgetsBinding.instance.removeObserver(this);
     _cam?.dispose();
     // a clip that was never used is shredded on the way out

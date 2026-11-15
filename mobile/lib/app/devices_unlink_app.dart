@@ -53,7 +53,11 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     historyEnd: _historyUnlinked,
     allowed: () => _ownSends && !linkedRole,
     // the push book lets the removed devices' addresses go at its next round
-    removed: (_, _) => _madeApp?._helperSoon(),
+    // and with the last device gone no answer waits for its chat to open
+    removed: (_, _) {
+      _madeApp?._helperSoon();
+      unawaited(_madeApp?.answersUnseenGo());
+    },
   );
   recv.ownLeft = (ident, device, key, why) async =>
       _ownUnlink?.left(ident, device, key);

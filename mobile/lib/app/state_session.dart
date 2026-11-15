@@ -672,6 +672,7 @@ extension AppStateSession on AppState {
       // and what its shelf still holds for people it accepted
       unawaited(letHeldIn(v));
       unawaited(_fillSearch(v));
+      unawaited(_fillFiles(v));
       // what was typed in it and never went, and files half arrived
       unawaited(drainOutbox());
       unawaited(askForMissingSlices());

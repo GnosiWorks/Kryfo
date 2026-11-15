@@ -21,6 +21,7 @@ import 'devices/history_open.dart' show endHistoryCopies;
 import 'devices/link_calls.dart' show EngineLinkCalls;
 import 'devices/link_flow.dart';
 import 'devices/own_answer.dart';
+import 'devices/own_ask.dart';
 import 'devices/own_device_store.dart';
 import 'devices/own_gone.dart';
 import 'devices/own_sync.dart';
@@ -49,7 +50,7 @@ import 'desktop/desktop_mode.dart'
         takeDeskLaunchLink,
         withNativeFiles;
 import 'store.dart' show kPlayBuild, playBuild;
-import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush;
+import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';
@@ -77,10 +78,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
-import 'image_strip.dart' show cleanSavedPhoto, photoToSendOffUi;
+import 'image_strip.dart'
+    show cleanSavedPhoto, photoToSendOffUi, pictureExt, pictureKind;
+import 'picture_gate.dart' show kindMayDecode, pictureHeadOf;
 import 'package:path_provider/path_provider.dart';
 import 'notifications.dart';
-import 'orientation.dart' show appOrientations;
+import 'orientation.dart' show OrientationAsk, askAppOrientations, tabletsTurn;
 import 'backup.dart'
     show backupRunning, identityReplaced, restoreRunning, sweepBackupLeftovers;
 import 'picked.dart'
@@ -92,6 +95,7 @@ import 'phone_seal.dart' show fileKeyOf, openPhoneSeal;
 import 'theme.dart';
 import 'wipe.dart';
 import 'group_end.dart';
+import 'group_photo.dart';
 import 'group_shots.dart';
 import 'group_media_send.dart';
 import 'media_names.dart' show mediaNamesAtOpen;
@@ -179,6 +183,7 @@ import 'chat_shots.dart';
 import 'message_envelope.dart';
 import 'polls.dart';
 import 'open_file.dart' show nameSaysVideo, shareGoesWithLock;
+import 'files_index.dart';
 import 'search.dart';
 import 'search_bench.dart';
 import 'session.dart';
@@ -247,6 +252,7 @@ part 'app/database_chat_settings.dart';
 part 'app/database_contacts.dart';
 part 'app/database_deletes.dart';
 part 'app/database_drafts.dart';
+part 'app/database_files.dart';
 part 'app/database_group_shots.dart';
 part 'app/database_first_contact.dart';
 part 'app/database_group_owed.dart';
@@ -256,13 +262,16 @@ part 'app/database_messages.dart';
 part 'app/database_notifications.dart';
 part 'app/database_outbox.dart';
 part 'app/database_photos.dart';
+part 'app/database_group_photos.dart';
 part 'app/database_polls.dart';
 part 'app/database_rooms.dart';
 part 'app/database_search.dart';
 part 'app/dev_screen.dart';
 part 'app/devices_answer_app.dart';
+part 'app/devices_ask_app.dart';
 part 'app/devices_app.dart';
 part 'app/devices_check_app.dart';
+part 'app/devices_group_photo_app.dart';
 part 'app/devices_inbox_app.dart';
 part 'app/devices_own_app.dart';
 part 'app/devices_receive_app.dart';
@@ -305,6 +314,7 @@ part 'app/state_messages.dart';
 part 'app/state_outbox.dart';
 part 'app/state_pairing.dart';
 part 'app/state_photos.dart';
+part 'app/state_group_photos.dart';
 part 'app/state_prefs.dart';
 part 'app/state_profile.dart';
 part 'app/state_receive.dart';
@@ -361,9 +371,12 @@ void main() async {
   unawaited(_sweepPlaintextLeftovers());
   // what a backup or a restore cut short left, before either can run again
   unawaited(sweepBackupLeftovers());
-  // not awaited: this is a platform call, and with no activity attached it
-  // never answers
-  unawaited(SystemChrome.setPreferredOrientations(appOrientations));
+  // a phone stays upright, a tablet turns: asked once the screen has a size,
+  // and again when it changes (a fold). not awaited: with no activity
+  // attached the call never answers
+  tabletsTurn = Platform.isAndroid && !onDesktop;
+  askAppOrientations();
+  WidgetsBinding.instance.addObserver(const OrientationAsk());
   // drawn under the bars on android 10 to 14 too, as 15 and later force.
   // older versions ignore it. android keeps this on the screen, which the
   // engine outlives: asked before one was attached, or of one since

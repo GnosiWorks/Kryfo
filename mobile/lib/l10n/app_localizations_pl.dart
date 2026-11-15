@@ -1734,9 +1734,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatOpenTheCamera => 'Otwórz aparat';
 
   @override
-  String get chatAttachAPhoto => 'Dołącz zdjęcie';
-
-  @override
   String get chatMessage => 'Wiadomość';
 
   @override
@@ -2588,13 +2585,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupChatReplyingToYou => 'Odpowiedź do ciebie';
 
   @override
-  String get groupChatTimedMessages => 'Wiadomości czasowe';
-
-  @override
   String get groupChatOpenTheCamera => 'Otwórz aparat';
-
-  @override
-  String get groupChatAttachAPhoto => 'Dołącz zdjęcie';
 
   @override
   String get groupChatMessage => 'Wiadomość';
@@ -3024,6 +3015,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeKeepWaiting => 'Czekaj dalej';
 
   @override
+  String get homeFirstRunBridgeHint => 'Nadal się łączy? Połącz się raz przez VPN albo wklej mostki.';
+
+  @override
   String get homeOffline => 'Offline';
 
   @override
@@ -3291,6 +3285,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Porównaj wszystkie 12 grup z $peerName osobiście lub podczas zaufanej rozmowy. Jeśli każda grupa się zgadza, nikt nie znajduje się pośrodku, a twoje wiadomości są przeznaczone tylko dla was dwojga.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Możesz też porównać go na piśmie: wyślij go innym kanałem niż Kryfo, na przykład e-mailem lub w innym komunikatorze.';
 
   @override
   String get keyVerificationVerified => 'Zweryfikowano';
@@ -3614,13 +3611,43 @@ class AppLocalizationsPl extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'Jeśli ten link trafi gdzieś, gdzie nie chcesz, zresetuj go w ustawieniach. Każdy, kto go ma, będzie wtedy potrzebować nowego.';
 
   @override
+  String get myKryfoWayQr => 'Pokaż kod QR';
+
+  @override
+  String get myKryfoWayQrLine => 'Najlepiej, gdy jesteście razem';
+
+  @override
+  String get myKryfoWayCode => 'Przeczytaj kod na głos';
+
+  @override
+  String get myKryfoWayCodeLine => 'Osiem cyfr, dziesięć minut';
+
+  @override
+  String get myKryfoWayLink => 'Wyślij link';
+
+  @override
+  String get myKryfoWayLinkLine => 'W dowolnym komunikatorze';
+
+  @override
+  String get myKryfoWayIntro => 'Daj się przedstawić';
+
+  @override
+  String get myKryfoWayIntroLine => 'Ktoś, kogo oboje znacie';
+
+  @override
+  String get myKryfoWayName => 'Wpisz @nazwę tej osoby';
+
+  @override
+  String get myKryfoWayNameLine => 'Działa, jeśli ta osoba ją zajęła';
+
+  @override
+  String get myKryfoMakeACode => 'Zrób kod';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Macie już wspólnego znajomego w Kryfo? Może was przedstawić ze swojego czatu, a wtedy pomijacie prośbę.';
 
   @override
   String get myKryfoHandleCopied => 'Nazwa użytkownika skopiowana';
-
-  @override
-  String get myKryfoTheyReHereWith => 'Ta osoba jest obok mnie';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Skierujcie telefony na siebie. Nic nie przechodzi przez serwer.';
@@ -3633,12 +3660,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'Ta osoba czyta ci kod';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'Ta osoba jest gdzie indziej';
-
-  @override
-  String get myKryfoSendThemALink => 'Wyślij link. Otwiera się prosto w dodawaniu.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Twój link pojawi się po połączeniu';
@@ -3660,12 +3681,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'Plik kontaktu';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'Znam nazwę użytkownika';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Wpisz @nazwę, którą ci podano. Działa, jeśli ta osoba ją zajęła.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'Wyszukiwanie wysyła tylko tę jedną nazwę i nic o tobie. Twoja pierwsza wiadomość i tak dotrze jako prośba.';
@@ -7217,6 +7232,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get languageLaterLine => 'Możesz to zmienić w każdej chwili w ustawieniach.';
 
   @override
+  String get plusAdd => 'Dodaj do czatu';
+
+  @override
+  String get plusPhotos => 'Zdjęcia i filmy';
+
+  @override
+  String get plusFile => 'Plik';
+
+  @override
+  String get plusIntroduce => 'Przedstaw kogoś';
+
+  @override
+  String get plusSendFile => 'Wyślij plik';
+
+  @override
   String get pollAttach => 'Ankieta';
 
   @override
@@ -8558,10 +8588,10 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'Ten plik pójdzie dokładnie taki, jaki jest. Kryfo czyści tylko JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 i MOV.';
+  String get fileGoesAsItIs => 'Ten plik pójdzie dokładnie taki, jaki jest. Kryfo czyści zdjęcia, filmy, pliki PDF, Office i OpenDocument oraz audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Zdjęcia i filmy są czyszczone. Pozostałe pliki idą bez zmian.';
+  String get fileSomeGoAsTheyAre => 'Zdjęcia, filmy, dokumenty i audio są czyszczone. Pozostałe pliki idą bez zmian.';
 
   @override
   String get voiceStoppedAtLimit => 'Wiadomości głosowe kończą się po 30 minutach. Odsłuchaj ją, a potem wyślij.';
@@ -10173,6 +10203,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'Zdjęcie grupy';
+
+  @override
+  String get groupPhotoLine => 'Widzą je wszyscy w grupie, szyfrowane end-to-end.';
+
+  @override
   String get historyChatStaysShots => 'Ten czat zostaje na twoim telefonie, bo zrzuty ekranu są w nim zablokowane.';
 
   @override
@@ -10910,6 +10946,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'Zrób to na telefonie.';
+
+  @override
+  String get linkedAskSent => 'Wysłano na telefon. Ta osoba pojawi się tutaj, gdy telefon ją doda.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name jest teraz w twoich kontaktach.';
+  }
 
   @override
   String get tipsTitle => 'Wesprzyj Kryfo';
@@ -11834,6 +11878,78 @@ class AppLocalizationsPl extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Ulubiony GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Widzą je wszyscy w grupie';
+
+  @override
+  String get groupPhotoYouChanged => 'Zmieniasz zdjęcie grupy';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name zmienia zdjęcie grupy';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'Usuwasz zdjęcie grupy';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name usuwa zdjęcie grupy';
+  }
+
+  @override
+  String get docTraceNames => 'nazwiska autorów';
+
+  @override
+  String get docTraceDates => 'daty';
+
+  @override
+  String get docTraceApp => 'nazwy aplikacji i urządzeń';
+
+  @override
+  String get docTraceHistory => 'historia edycji';
+
+  @override
+  String get docTracePaths => 'ścieżki folderów';
+
+  @override
+  String get docTracePreview => 'obraz podglądu';
+
+  @override
+  String get docTraceTags => 'dane utworu';
+
+  @override
+  String get docTracePhotoDetails => 'dane zdjęć';
+
+  @override
+  String get docTraceOther => 'inne ukryte dane';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Wyczyszczono przed wysłaniem: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Wysłać bez zmian?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo nie może wyczyścić tego pliku. Pójdzie dokładnie taki, jaki jest.';
+
+  @override
+  String get docCantCleanLocked => 'Jest chroniony hasłem, więc Kryfo nie może go wyczyścić. Pójdzie dokładnie taki, jaki jest.';
+
+  @override
+  String get docCantCleanSigned => 'Jest podpisany, a czyszczenie złamałoby podpis. Pójdzie dokładnie taki, jaki jest.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo nie może wyczyścić tego zdjęcia. Pójdzie dokładnie takie, jakie jest.';
+
+  @override
+  String get docSendAsItIs => 'Wyślij bez zmian';
 
   @override
   String get deskBarMinimize => 'Minimalizuj';

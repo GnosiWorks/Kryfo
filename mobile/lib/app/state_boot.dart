@@ -305,7 +305,11 @@ extension AppStateBoot on AppState {
     unawaited(_loadFileWaits());
     await _loadBridges();
     // drop week-old partial transfers nobody ever completed.
-    unawaited(live.sweepMediaChunks());
+    unawaited(() async {
+      await live.sweepMediaChunks();
+      // a computer's half sent ones the sweep took hear so
+      if (linkedDevicesOn) await _ownMediaLost();
+    }());
     _deliveryMode = await loadDeliveryMode();
     // drafts an older version wrote down for a restart, into their rows
     await restoreKeptDrafts(live).catchError((Object e) {
@@ -486,6 +490,7 @@ extension AppStateBoot on AppState {
     unawaited(notifPlugin.cancel(id: 0x7ffffffe).catchError((_) {}));
 
     unawaited(_fillSearch());
+    unawaited(_fillFiles());
     if (kDebugMode) unawaited(maybeRunSearchBench());
     // periodic sweep: delete messages whose burn_at has passed. a sweep
     // that keeps failing means burned messages are staying, which the

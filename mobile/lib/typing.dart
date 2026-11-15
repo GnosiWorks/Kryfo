@@ -31,6 +31,8 @@ const kCapPhotos = 'pp';
 const kCapPqRestart = 'pq';
 // 'sv': it blurs a photo sent as a spoiler (spoiler_cover.dart)
 const kCapSpoilers = 'sv';
+// 'gp': it takes a group's photo (group_photo.dart)
+const kCapGroupPhoto = 'gp';
 
 /// the word of a phone that reads device lists and per-device copies
 /// (linked devices). never in [kMyCaps]: [myCaps] adds it with the switch on
@@ -42,6 +44,7 @@ const kKnownCaps = {
   kCapPhotos,
   kCapPqRestart,
   kCapSpoilers,
+  kCapGroupPhoto,
 };
 const kMyCaps = [
   kCapGroupShots,
@@ -50,6 +53,7 @@ const kMyCaps = [
   kCapPhotos,
   kCapPqRestart,
   kCapSpoilers,
+  kCapGroupPhoto,
 ];
 
 // a list longer than this is no phone's, and is read as none

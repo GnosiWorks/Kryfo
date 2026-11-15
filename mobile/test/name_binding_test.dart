@@ -12,8 +12,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/devchat/dev_key.dart';
 import 'package:kryfo/devchat/support.dart';
+import 'package:kryfo/devices/own_ask.dart';
 import 'package:kryfo/first_contact.dart' show firstFails;
 import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/main.dart'
     show
         AppIo,
@@ -31,6 +33,7 @@ import 'package:kryfo/main.dart'
         handleHaloUriAdded,
         hasSessionWith,
         openAddedChatLater,
+        RemoteAdd,
         linkKinOf,
         makePreKeyBundleB64,
         processPeerBundle,
@@ -45,6 +48,7 @@ import 'package:kryfo/main.dart'
         AppStateDevchat,
         AppStateReceive;
 import 'package:kryfo/message_envelope.dart';
+import 'package:kryfo/rooms.dart' show RoomLink;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/scam_shield.dart' show ShieldFlag;
 import 'package:kryfo/session.dart';
@@ -1102,6 +1106,237 @@ void main() {
       expect(engineAsked.where(_sends.contains), isEmpty);
     });
 
+    // an add a linked computer asked its phone for (devices_ask_app.dart)
+    group('asked for by my computer', () {
+      final took = <String>[];
+      setUp(() {
+        took.clear();
+        final was = askTakeName;
+        askTakeName =
+            (id, {required chat, deleted = false, tombed = false}) async {
+              took.add(id);
+              return true;
+            };
+        addTearDown(() => askTakeName = was);
+      });
+
+      Future<String> cardOf(String id, _Phone p) async => haloUriV3(
+        id,
+        'o-$id',
+        Uri.encodeQueryComponent(await makePreKeyBundleB64(p.ss)),
+        'ab' * 32,
+      );
+
+      test('someone new is added as on the phone: a request goes, their '
+          'chat asks for the number, and no chat opens here', () async {
+        const fresh = 'fresh-from-desk';
+        final them = await _phone();
+        final out = RemoteAdd();
+        expect(
+          await handleHaloUriAdded(await cardOf(fresh, them), remote: out),
+          (_sent, true),
+        );
+        expect((out.outcome, out.who), (kAskSent, fresh));
+        expect(appState.contacts.where((c) => c.haloId == fresh), hasLength(1));
+        expect(live.people[fresh], containsPair('accepted', 1));
+        // a computer's add never counts as read side by side
+        expect(nameCheckOf(live.people[fresh]) & kNameAsk, kNameAsk);
+        expect(opened, isEmpty);
+        expect(took, isEmpty);
+        await helloGoesTo(them, fresh);
+        // nothing went to them beyond what the phone's own add sends
+        expect(engineAsked.where(_sends.contains), isEmpty);
+      });
+
+      test('someone here already is said to be, and nothing opens', () async {
+        final out = RemoteAdd();
+        expect(
+          await handleHaloUriAdded(
+            buildHaloUri(_amber, 'o-amber', amber.xPub),
+            remote: out,
+          ),
+          (l10n.appAlreadySaved(_amber), true),
+        );
+        expect((out.outcome, out.who), (kAskHave, _amber));
+        expect(opened, isEmpty);
+      });
+
+      test('my own card, a card that does not read and text that is no '
+          'link each say so and add no one', () async {
+        final mine = RemoteAdd();
+        expect(
+          await handleHaloUriAdded(
+            await cardOf(_me, await _phone()),
+            remote: mine,
+          ),
+          (l10n.appYourOwnInvite, false),
+        );
+        expect((mine.outcome, mine.who), (kAskOwn, null));
+        for (final raw in [
+          'not a link at all',
+          'kryfo://share?id=only-an-id',
+          buildHaloUri('new-name-here', 'o', 'zz'),
+          buildHaloUri('new-name-here', 'o', ''),
+        ]) {
+          final out = RemoteAdd();
+          expect(await handleHaloUriAdded(raw, remote: out), (
+            l10n.appInvalidUri,
+            false,
+          ), reason: raw);
+          expect((out.outcome, out.who), (kAskBad, null), reason: raw);
+        }
+        expect(live.people.containsKey('new-name-here'), isFalse);
+        expect(live.people.containsKey(_me), isFalse);
+        expect(live.rowWrites, isEmpty);
+        expect(opened, isEmpty);
+      });
+
+      test('a name held here on another key stays theirs: the computer '
+          'hears "on your phone" and nothing changes', () async {
+        final other = await _phone();
+        final out = RemoteAdd();
+        expect(
+          await handleHaloUriAdded(await cardOf(_amber, other), remote: out),
+          (l10n.appLinkWordsTaken(_amber), false),
+        );
+        expect((out.outcome, out.who), (kAskOnPhone, null));
+        expect(live.people[_amber], containsPair('xpub', amber.xPub));
+        final next = await signalSession.encryptTo(_amber, 'still amber');
+        expect(await _reads(other.ss, next), isNull);
+        expect(await _reads(amber.ss, next), 'still amber');
+        expect(took, isEmpty);
+      });
+
+      test('someone blocked stays blocked, and a blocked key takes no '
+          'link', () async {
+        const blocked = 'blocked-before-asked';
+        final them = await _phone();
+        live.person(blocked, accepted: 0);
+        live.people[blocked]!['blocked'] = 1;
+        final out = RemoteAdd();
+        expect(
+          await handleHaloUriAdded(await cardOf(blocked, them), remote: out),
+          (l10n.appTheyAreBlocked(blocked), false),
+        );
+        expect((out.outcome, out.who), (kAskOnPhone, null));
+        expect(live.people[blocked], containsPair('accepted', 0));
+        expect(live.people[blocked], containsPair('blocked', 1));
+        expect(live.rowWrites, isEmpty);
+        expect(opened, isEmpty);
+      });
+
+      test('someone a shut vault holds reads as anyone the phone turns '
+          'away: no row, no session, and no word that tells them '
+          'apart', () async {
+        const shut = 'shut-away-friend';
+        final held = await _phone();
+        await world(hiddenMembers: [RouterCard(shut, 'o-s', held.xPub)]);
+        await processPeerBundle(shut, await makePreKeyBundleB64(held.ss));
+        final before = await signalSession.sessionStore.load(shut);
+        for (final p in [held, await _phone()]) {
+          final out = RemoteAdd();
+          expect(
+            await handleHaloUriAdded(
+              await cardOf(shut, p),
+              hidden: app.hiddenWhileShut,
+              remote: out,
+            ),
+            (l10n.appInvalidUri, false),
+          );
+          // the same word a blocked or a name-held one gets
+          expect((out.outcome, out.who), (kAskOnPhone, null));
+        }
+        expect(live.people.containsKey(shut), isFalse);
+        expect(await signalSession.sessionStore.load(shut), before);
+        expect(opened, isEmpty);
+      });
+
+      test('a room is never joined for a computer', () async {
+        final room = RoomLink(
+          roomId: 'room-from-desk',
+          name: 'Night shift',
+          expiresAt: DateTime.now()
+              .add(const Duration(hours: 2))
+              .millisecondsSinceEpoch,
+          creatorPub: 'a' * 64,
+          fcPk: 'b' * 64,
+        ).encode();
+        engineAsked.clear();
+        final out = RemoteAdd();
+        expect(await handleHaloUriAdded(room, remote: out), ('', false));
+        expect((out.outcome, out.who), (kAskOnPhone, null));
+        expect(engineAsked, isEmpty);
+        expect(live.rowWrites, isEmpty);
+      });
+
+      test('never as scanned, never in the decoy, never while a vault is '
+          'open: nothing is added and nothing is said', () async {
+        const fresh = 'fresh-but-held';
+        final them = await _phone();
+        final card = await cardOf(fresh, them);
+        // a computer has no camera on the person beside it
+        final scanned = RemoteAdd();
+        expect(await handleHaloUriAdded(card, scanned: true, remote: scanned), (
+          '',
+          false,
+        ));
+        expect((scanned.outcome, scanned.who), (kAskOnPhone, null));
+        // the decoy keeps its own people: a computer's ask is not one
+        final decoy = ArrivalRows(HaloContainer.decoy);
+        useDatabasesForTest(live, Session(decoy));
+        final quiet = RemoteAdd();
+        expect(await handleHaloUriAdded(card, remote: quiet), ('', false));
+        expect((quiet.outcome, quiet.who), (kAskOnPhone, null));
+        expect(decoy.people.containsKey(fresh), isFalse);
+        useDatabasesForTest(live, Session(live));
+        // an open vault's people would read as saved already
+        lockState.inVault = true;
+        addTearDown(() => lockState.inVault = false);
+        final vault = RemoteAdd();
+        expect(await handleHaloUriAdded(card, remote: vault), ('', false));
+        expect((vault.outcome, vault.who), (kAskOnPhone, null));
+        lockState.inVault = false;
+        expect(live.people.containsKey(fresh), isFalse);
+        expect(live.hellosOwed, isEmpty);
+        expect(opened, isEmpty);
+      });
+
+      test('on his phone, someone in the inbox is added without the '
+          'question coming up', () async {
+        const inInbox = 'wrote-his-desk';
+        final rows = _InboxRows();
+        live = rows;
+        useDatabasesForTest(rows, Session(rows));
+        await rows.support.file(inInbox);
+        final asked = <String>[];
+        final was = askInboxMove;
+        askInboxMove = asked.add;
+        final x = 'ab' * 32;
+        useDevKeysForTest([
+          DevKey(keyId: 'm1', threeWords: 'a-b-c', xPub: x, bundle: '', fc: ''),
+        ]);
+        addTearDown(() {
+          askInboxMove = was;
+          useDevKeysForTest(null);
+          appState.myXPub = '';
+        });
+        appState.myXPub = x;
+        final out = RemoteAdd();
+        final got = await handleHaloUriAdded(
+          await cardOf(inInbox, await _phone()),
+          remote: out,
+        );
+        expect(
+          got.$2,
+          isTrue,
+          reason: '${got.$1} / ${out.outcome} / ${lockState.inVault}',
+        );
+        expect(out.who, inInbox);
+        expect(asked, isEmpty);
+        expect(opened, isEmpty);
+      });
+    });
+
     test('one declined before is added again, not already saved', () async {
       const parked = 'declined-once-before';
       final them = await _phone();
@@ -1464,6 +1699,22 @@ void main() {
       expect(asked, [(words, false)]);
       expect(live.people[words], containsPair('accepted', 0));
       expect(live.msgs.where((m) => m['peer_id'] == words), hasLength(1));
+      await sessionIsWith(mallory, alice);
+    });
+
+    test('a computer\'s ask never takes a name over: nobody is asked, the '
+        'request stays, and the computer hears "on your phone"', () async {
+      await squat();
+      final out = RemoteAdd();
+      expect(await handleHaloUriAdded(await link(alice), remote: out), (
+        '',
+        false,
+      ));
+      expect((out.outcome, out.who), (kAskOnPhone, null));
+      expect(asked, isEmpty);
+      expect(live.people[words], containsPair('accepted', 0));
+      expect(live.msgs.where((m) => m['peer_id'] == words), hasLength(1));
+      expect(dropped, isNot(contains(mallory.xPub)));
       await sessionIsWith(mallory, alice);
     });
 

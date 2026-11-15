@@ -64,6 +64,8 @@ extension AppStateGroupShots on AppState {
     // blocking from now: what the shade still shows of the group goes
     if (!was && on) unawaited(_io.unnotify('group:$groupId'));
     _bumpChatRev('group:$groupId');
+    // a group that blocks shows its tile, not its photo
+    if (was != on) unawaited(_groupPhotoShotsMoved());
     await refreshGroups();
     // a quiet session keeps it on this phone: nothing leaves
     if (quiet || sessionQuiet) return;
@@ -136,6 +138,7 @@ extension AppStateGroupShots on AppState {
       // blocking from now: what the shade still shows of the group goes
       if (!was && s.blocking) unawaited(_io.unnotify('group:$groupId'));
       _bumpChatRev('group:$groupId');
+      if (was != s.blocking) unawaited(_groupPhotoShotsMoved());
       notifyListeners();
       await refreshGroups();
       if (groupShotsOwesCaps(s)) {

@@ -117,8 +117,9 @@ class _Told extends OwnSync {
     int ident,
     String kind,
     OwnChat? chat,
-    Map<String, Object?> a,
-  ) async {
+    Map<String, Object?> a, {
+    OwnPeer? only,
+  }) async {
     ops.add((kind, chat == null ? null : ownChatName(chat), a));
     return true;
   }
@@ -671,6 +672,29 @@ void main() {
     },
     skip: skip,
   );
+
+  test('a device that says it asks for adds hears my profile once more, '
+      'and it says my phone adds', () async {
+    await ownApplyForTest.heard(0, 2, 'k2', 1000);
+    expect(told.ops, hasLength(1));
+    // its word after its update: it asks its phone to add people
+    await s.insert('signal_meta', {'k': ownAsksDevMeta(0, 2, 'k2'), 'v': '1'});
+    await ownApplyForTest.heard(0, 2, 'k2', 2000);
+    expect(told.ops.map((o) => o.$1), ['profile', 'profile']);
+    expect(told.ops.last.$3, containsPair('aq', true));
+    // once: its later words tell nothing again
+    await ownApplyForTest.heard(0, 2, 'k2', 3000);
+    expect(told.ops, hasLength(2));
+    // another device that never said so is told nothing more
+    await ownApplyForTest.heard(0, 3, 'k9', 4000);
+    await ownApplyForTest.heard(0, 3, 'k9', 5000);
+    expect(told.ops, hasLength(3));
+    // one that says so at its first word is told once, not twice
+    await s.insert('signal_meta', {'k': ownAsksDevMeta(0, 4, 'k4'), 'v': '1'});
+    await ownApplyForTest.heard(0, 4, 'k4', 6000);
+    await ownApplyForTest.heard(0, 4, 'k4', 7000);
+    expect(told.ops, hasLength(4));
+  }, skip: skip);
 
   test(
     'a profile not told at a first word, the decoy open, goes at the next',

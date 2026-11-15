@@ -123,3 +123,16 @@ func torDialerAs(ctx context.Context, t *tor.Tor, name string) (*tor.Dialer, err
 	}
 	return t.Dialer(ctx, conf)
 }
+
+// the dial of a tor dialer, over when ctx ends. bine's DialContext returns
+// on ctx but leaves its dial parked on tor's socks reply, holding its fd,
+// for as long as tor takes: a tor that takes the connection and never
+// answers leaks one per redial, and runs every stale connect once it
+// answers. x/net's socks dialer puts ctx's deadline on the connection and
+// cuts it when ctx ends
+func torDialCtx(d *tor.Dialer) func(ctx context.Context, network, addr string) (net.Conn, error) {
+	if cd, ok := d.Dialer.(proxy.ContextDialer); ok {
+		return cd.DialContext
+	}
+	return d.DialContext
+}

@@ -310,6 +310,7 @@ extern char* HaloTranslateCancel(char* cLang);
 extern char* HaloTranslateInstalled(char* cLang, char* cDir);
 extern char* HaloTranslateRemove(char* cLang, char* cDir);
 extern char* HaloTranslateConfig(char* cFrom, char* cTo, char* cDir);
+extern char* HaloRelayRows(void);
 extern char* HaloTransportState(void);
 extern char* HaloNostrFirst(char* cTag);
 extern char* HaloUpdateGet(char* cUrl);

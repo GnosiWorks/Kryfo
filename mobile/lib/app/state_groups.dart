@@ -437,6 +437,14 @@ extension AppStateGroups on AppState {
         // phone runs take it as it came. this one counts again here too
         await _shotsRecount(db, groupId: groupId);
         break;
+      case kGroupPhotoCtl:
+        final f = gc.photo;
+        if (f == null || !fromAdmin) return;
+        await _takeGroupPhoto(groupId, senderHaloId, f, db);
+        break;
+      case kGroupPhotoAskCtl:
+        await _answerGroupPhotoAsk(groupId, senderHaloId, db);
+        break;
     }
   }
 
@@ -534,6 +542,9 @@ extension AppStateGroups on AppState {
     final shots = amAdmin
         ? await _groupShotsOnWire(_ownerOf(groupId), groupId)
         : null;
+    final photoVer = amAdmin
+        ? await _groupPhotoVerOnWire(_ownerOf(groupId), groupId)
+        : null;
     final wrapped = await wrapMessage(
       plain,
       msgUid: msgUid,
@@ -544,6 +555,7 @@ extension AppStateGroups on AppState {
       roster: amAdmin ? members : null,
       rosterParticipants: rosterParts,
       groupShots: shots,
+      groupPhotoVer: photoVer,
       supporterBadge: await sharedBadge(),
       sender: _mySender(),
       poll: poll?.toWire(),
@@ -1221,6 +1233,8 @@ extension AppStateGroups on AppState {
       shots: await _groupShotsOnWire(d, groupId),
     );
     await _queueControl(groupId, createGc, to: newHaloIds, on: d);
+    // the group's photo after its create, to the ones just come
+    await _queueGroupPhoto(d, groupId, to: newHaloIds);
     // someone whose app cannot block pauses it, for everyone
     await _shotsRecount(d, groupId: groupId);
     await refreshGroups();

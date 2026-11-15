@@ -13,6 +13,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../orientation.dart' show tabletSized;
 import '../widgets/press_scale.dart';
 import '../widgets/fit_column.dart';
 import '../theme.dart';
@@ -231,6 +232,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         backgroundColor: HaloColors.ink,
         body: SafeArea(
           child: _deskColumn(
+            MediaQuery.sizeOf(context),
             Column(
               children: [
                 _StepBar(pages: _ctrl, step: _to, count: count, onBack: _back),
@@ -265,9 +267,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-// a computer's window is wide: the steps keep a phone's column, centred,
-// so no line or button runs edge to edge
-Widget _deskColumn(Widget child) => !onDesktop
+// a computer's window and a tablet are wide: the steps keep a phone's
+// column, centred, so no line or button runs edge to edge
+Widget _deskColumn(Size screen, Widget child) =>
+    !onDesktop && !tabletSized(screen)
     ? child
     : Center(
         child: ConstrainedBox(

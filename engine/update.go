@@ -36,7 +36,7 @@ var updateDial = func(name string) (dialFn, error) {
 	if err != nil {
 		return nil, err
 	}
-	return d.DialContext, nil
+	return torDialCtx(d), nil
 }
 
 var (

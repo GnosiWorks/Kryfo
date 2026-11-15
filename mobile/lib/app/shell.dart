@@ -112,8 +112,9 @@ class _RootShellState extends State<RootShell> {
 }
 
 Future<void> showAddContact(BuildContext context) async {
-  // a linked device adds no one: its contacts come from its phone
-  if (linkedRole) {
+  // a linked device adds no one itself: it asks its phone, once the phone
+  // said it adds for it. until then its contacts come from the phone alone
+  if (!addsHere) {
     showHaloToast(context, l10n.linkedAddOnPhone);
     return;
   }
@@ -372,82 +373,84 @@ class _AddSheetState extends State<_AddSheet>
                 ),
               ),
             ),
-            const SizedBox(height: 18),
             // the page with every way in: your own code, a link to send,
-            // handles, introductions
-            _Pressable(
-              onTap: () => Navigator.pop(sheetCtx, 'mine'),
-              // the door most people need, so it gets the amber edge and glow
-              // the jump button uses
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 15,
-                ),
-                decoration: BoxDecoration(
-                  color: HaloColors.surface2,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: HaloColors.amber.withValues(alpha: 0.5),
-                    width: 1,
+            // handles, introductions. a linked device has no code of its
+            // own to show: they are its phone's
+            if (!linkedRole) const SizedBox(height: 18),
+            if (!linkedRole)
+              _Pressable(
+                onTap: () => Navigator.pop(sheetCtx, 'mine'),
+                // the door most people need, so it gets the amber edge and glow
+                // the jump button uses
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 15,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: HaloColors.amber.withValues(alpha: 0.16),
-                      blurRadius: 16,
-                      spreadRadius: -2,
+                  decoration: BoxDecoration(
+                    color: HaloColors.surface2,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: HaloColors.amber.withValues(alpha: 0.5),
+                      width: 1,
                     ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: HaloColors.amberSoft,
-                        borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: HaloColors.amber.withValues(alpha: 0.16),
+                        blurRadius: 16,
+                        spreadRadius: -2,
                       ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        Icons.qr_code_2,
-                        size: 20,
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: HaloColors.amberSoft,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          Icons.qr_code_2,
+                          size: 20,
+                          color: HaloColors.amber,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.appEveryWayToAdd,
+                              style: HaloType.sans(
+                                size: 14.5,
+                                weight: FontWeight.w600,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              l10n.appShowYourCodeSend,
+                              style: HaloType.sans(
+                                size: 11.5,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right,
+                        size: 18,
                         color: HaloColors.amber,
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.appEveryWayToAdd,
-                            style: HaloType.sans(
-                              size: 14.5,
-                              weight: FontWeight.w600,
-                              color: HaloColors.text,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            l10n.appShowYourCodeSend,
-                            style: HaloType.sans(
-                              size: 11.5,
-                              color: HaloColors.text,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(
-                      Icons.chevron_right,
-                      size: 18,
-                      color: HaloColors.amber,
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
             const SizedBox(height: 4),
           ],
         ),

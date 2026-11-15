@@ -6,12 +6,17 @@
 // forward comes from my phone alone; a linked device asks its phone only
 // what a device may; a device's daily word reaches its phone; every own
 // frame is answered and a state op goes again until it is, past the week
-// a copy is kept; an own word from a contact's device is never taken.
+// a copy is kept; an own word from a contact's device is never taken; a
+// device's ask to add someone goes to its phone alone, and the phone takes
+// one only from a device its list names, whose uid names what is asked.
 // with the switch off nothing here runs. host shim and host engine
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
+
+import 'package:ffi/ffi.dart' show Utf8;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -22,6 +27,7 @@ import 'package:kryfo/devchat/dev_key.dart';
 import 'package:kryfo/devices/device_receive.dart';
 import 'package:kryfo/devices/device_send.dart';
 import 'package:kryfo/devices/device_state.dart';
+import 'package:kryfo/devices/own_ask.dart';
 import 'package:kryfo/devices/own_sync.dart';
 import 'package:kryfo/identities.dart';
 import 'package:kryfo/invites.dart' show bundleBlock;
@@ -118,6 +124,13 @@ class _Apply implements OwnApply {
   final answers = <(int, String, String)>[];
   final ops = <(OwnChat?, String, int)>[];
   final beats = <int>[];
+  final asks = <(int, OwnAsk)>[];
+
+  @override
+  Future<bool> ask(int ident, OwnPeer from, OwnAsk ask) async {
+    asks.add((from.id, ask));
+    return true;
+  }
 
   @override
   Future<bool> copy(
@@ -744,6 +757,244 @@ void main() {
     expect(w.apply.copies.single.$3, ['hidden-one', 'old-one']);
   });
 
+  // an ask as a device seals it
+  String oq(OwnAsk a, {String? u, Map<String, Object?>? body}) =>
+      _frame({'u': u ?? ownAskUid(a), 'oq': body ?? ownAskBody(a)});
+  const OwnAsk askA = (
+    id: '000102030405060708090a0b0c0d0e0f',
+    kind: kAskAdd,
+    text: 'kryfo://share?id=cat-old-oak&onion=o&xpub=ab',
+    at: 1_780_000_000_000,
+  );
+
+  test('my phone takes an ask only from a device, when its uid names what '
+      'is asked, and asks no one itself', () async {
+    if (skip()) return;
+    final p = await phone();
+    // a phone asks no one
+    expect(await p.own.ask(kMainIdent, askA), isFalse);
+    expect(await p.db.query('dev_out', where: 'own = 1'), isEmpty);
+    Future<void> take(String x) async =>
+        p.recv.receive(p.deskTag(opener: true), await p.seal(x));
+    await take(oq(askA));
+    expect(p.apply.asks, [(4, askA)]);
+    // answered on its session, so it never comes again
+    await p.settle(1);
+    expect(p.wire.sent, isNotEmpty);
+    // another text under the same uid, or the uid of another id
+    final other = (id: askA.id, kind: kAskAdd, text: '@wren', at: askA.at);
+    await take(oq(other, u: ownAskUid(askA)));
+    await take(
+      oq(
+        askA,
+        u: ownAskUid((
+          id: 'ff' * 16,
+          kind: askA.kind,
+          text: askA.text,
+          at: askA.at,
+        )),
+      ),
+    );
+    // a kind no device may ask, an id that is none, no text, too much
+    // text, no time, a word too many
+    for (final b in <Map<String, Object?>>[
+      {...ownAskBody(askA), 'k': 'group'},
+      {...ownAskBody(askA), 'k': 'accept'},
+      {...ownAskBody(askA), 'a': 'short'},
+      {...ownAskBody(askA), 'a': 'ZZ' * 16},
+      {...ownAskBody(askA), 'l': ''},
+      {...ownAskBody(askA), 'l': '   '},
+      {...ownAskBody(askA), 'l': 7},
+      {...ownAskBody(askA), 't': 0},
+      {...ownAskBody(askA), 't': '1'},
+      {...ownAskBody(askA), 'scanned': true},
+      {'k': kAskAdd},
+    ]) {
+      final a = (
+        id: b['a'] is String ? b['a'] as String : askA.id,
+        kind: b['k'] is String ? b['k'] as String : kAskAdd,
+        text: b['l'] is String ? b['l'] as String : askA.text,
+        at: askA.at,
+      );
+      await take(oq(a, body: b));
+    }
+    expect(p.apply.asks, hasLength(1));
+    // the phone's word on an ask is the phone's alone, to the asker alone
+    expect(
+      await p.own.op(
+        kMainIdent,
+        'asked',
+        null,
+        {'a': askA.id, 'x': kAskOk},
+        only: (id: 4, key: devHex(p.deskStore.identity.public), reg: 0),
+      ),
+      isTrue,
+    );
+    // to a device my list does not name, or names on another key: none
+    for (final OwnPeer gone in [
+      (id: 9, key: devHex(p.deskStore.identity.public), reg: 0),
+      (id: 4, key: devHex(p.bob.identity.public), reg: 0),
+    ]) {
+      expect(
+        await p.own.op(kMainIdent, 'asked', null, {
+          'a': askA.id,
+          'x': kAskOk,
+        }, only: gone),
+        isFalse,
+      );
+    }
+    // a device never says what came of an ask
+    await take(_op(4, 9, 'asked', 'p:x', {'a': askA.id, 'x': kAskOk}));
+    await take(
+      _frame({
+        'u': 'os:4:10',
+        'os': {'n': 10, 'k': 'asked', 'a': askA.id, 'x': kAskOk},
+      }),
+    );
+    expect(p.apply.ops.where((o) => o.$2 == 'asked'), isEmpty);
+  });
+
+  test('my phone answers an ask only for a device its list names on that '
+      'key: the engine says who', () async {
+    if (skip()) return;
+    final p = await phone();
+    final deskKey = devHex(p.deskStore.identity.public);
+    expect(await p.own.asker(kMainIdent, (id: 4, key: deskKey, reg: 0)), true);
+    // an id the list does not name, the desk's id on another key, the
+    // phone itself, an identity that is not mine
+    final bobKey = devHex(p.bob.identity.public);
+    expect(await p.own.asker(kMainIdent, (id: 9, key: deskKey, reg: 0)), false);
+    expect(await p.own.asker(kMainIdent, (id: 4, key: bobKey, reg: 0)), false);
+    expect(
+      await p.own.asker(kMainIdent, (
+        id: 1,
+        key: devHex(p.ana.identity.public),
+        reg: 0,
+      )),
+      false,
+    );
+    expect(await p.own.asker(7, (id: 4, key: deskKey, reg: 0)), false);
+    for (final r in [
+      for (final a in [
+        {'ident': kMainIdent, 'device': 9, 'key': deskKey},
+        {'ident': kMainIdent, 'device': 4, 'key': bobKey},
+        {'ident': kMainIdent, 'device': 1, 'key': deskKey},
+        {'ident': kMainIdent, 'device': 0, 'key': deskKey},
+        {'ident': kMainIdent, 'device': 4, 'key': ''},
+      ])
+        p.ds.call(p.db, 'own_asked', a),
+    ]) {
+      await expectLater(r, throwsA(isA<DevRefused>()));
+    }
+  });
+
+  test('a desk hands an ask to its phone alone, never takes one, hears '
+      'the word on it from its phone alone, and asks nothing while '
+      'held', () async {
+    if (skip()) return;
+    final w = await desk();
+    expect(await w.own.ask(kMainIdent, askA), isTrue);
+    final sent = await w.db.query('dev_out', where: 'own = 1');
+    expect(sent.single['device'], 1);
+    final j = _json(sent.single['plain'] as String);
+    expect(j['u'], ownAskUid(askA));
+    expect(j['oq'], ownAskBody(askA));
+    // nothing of the ask but its four words, and no key of any kind
+    expect((j['oq'] as Map).keys.toSet(), {'k', 'a', 'l', 't'});
+    // a kind that is none, no text, too much text: nothing goes
+    Future<List<Map<String, Object?>>> asksOut() =>
+        w.db.query('dev_out', where: "own = 1 AND uid LIKE 'oq:%'");
+    for (final OwnAsk bad in [
+      (id: askA.id, kind: 'group', text: askA.text, at: askA.at),
+      (id: askA.id, kind: kAskAdd, text: ' ', at: askA.at),
+      (id: askA.id, kind: kAskAdd, text: 'x' * (kOwnAskTextMost + 1), at: 1),
+    ]) {
+      expect(await w.own.ask(kMainIdent, bad), isFalse);
+    }
+    expect(await asksOut(), hasLength(1));
+    // a desk never takes an ask: one from its phone is no device's
+    await w.recv.receive(w.tag(opener: true), await w.seal(oq(askA)));
+    expect(w.apply.asks, isEmpty);
+    // nor does it answer for its phone
+    expect(
+      await w.own.op(kMainIdent, 'asked', null, {'a': askA.id, 'x': kAskOk}),
+      isFalse,
+    );
+    expect(await w.own.asker(kMainIdent, (id: 4, key: 'k', reg: 0)), isFalse);
+    // the phone's word on it reaches the app
+    await w.recv.receive(
+      w.tag(opener: true),
+      await w.seal(
+        _frame({
+          'u': 'os:1:3',
+          'os': {'n': 3, 'k': 'asked', 'a': askA.id, 'x': kAskSent},
+        }),
+      ),
+    );
+    expect(w.apply.ops.map((o) => o.$2), ['asked']);
+    // held (its start check, or a removal taken): the engine lets no ask
+    // out, and none is queued for later
+    final held = DynamicLibrary.process()
+        .lookupFunction<
+          Pointer<Utf8> Function(Int32),
+          Pointer<Utf8> Function(int)
+        >('HaloSendHold');
+    void hold(bool on) => held(on ? 1 : 0);
+    hold(true);
+    addTearDown(() => hold(false));
+    final later = (id: 'aa' * 16, kind: kAskAdd, text: '@wren', at: askA.at);
+    expect(await w.own.ask(kMainIdent, later), isFalse);
+    expect(await asksOut(), hasLength(1));
+    await expectLater(
+      w.ds.call(w.db, 'own_ask', {'ident': kMainIdent}),
+      throwsA(isA<DevRefused>().having((e) => e.why, 'why', 'held')),
+    );
+    hold(false);
+    expect(await w.own.ask(kMainIdent, later), isTrue);
+    expect(await asksOut(), hasLength(2));
+  });
+
+  test('a desk\'s word says it asks its phone to add people, and my phone '
+      'keeps it per device', () async {
+    if (skip()) return;
+    final p = await phone();
+    final OwnPeer d4 = (
+      id: 4,
+      key: devHex(p.deskStore.identity.public),
+      reg: p.deskStore.registrationId,
+    );
+    expect(await p.own.deviceAsks(kMainIdent, d4), isFalse);
+    Future<void> take(String x) async =>
+        p.recv.receive(p.deskTag(opener: true), await p.seal(x));
+    // an older desk's word says nothing of asks
+    await take(
+      _frame({
+        'u': 'ob:4:1',
+        'ob': {'t': 1, 'in': 1},
+      }),
+    );
+    expect(await p.own.deviceAsks(kMainIdent, d4), isFalse);
+    await take(
+      _frame({
+        'u': 'ob:4:2:q',
+        'ob': {'t': 1, 'in': 1, 'aq': 1},
+      }),
+    );
+    expect(await p.own.deviceAsks(kMainIdent, d4), isTrue);
+    // another key on that id was never heard
+    expect(
+      await p.own.deviceAsks(kMainIdent, (id: 4, key: 'other', reg: 0)),
+      isFalse,
+    );
+    // the desk says so on every word of its own
+    final w = await desk();
+    expect(await w.own.beat(kMainIdent, now: true, mark: 'q'), isTrue);
+    final sent = await w.db.query('dev_out', where: 'own = 1');
+    final ob = _json(sent.single['plain'] as String);
+    expect(ob['ob'], containsPair('aq', 1));
+    expect(ob['u'], endsWith(':q'));
+  });
+
   test('an own word from a contact\'s device is never taken', () async {
     if (skip()) return;
     final w = await phone();
@@ -762,6 +1013,7 @@ void main() {
       'oc': {'i': 0, 'c': 'p:bob-quiet-river', 'f': 'halo/1:{"u":"u-x"}'},
       'os': {'n': 1, 'k': 'gone', 'c': 'p:bob-quiet-river'},
       'of': {'h': 'cat', 't': 1, 'f': 'halo/1:{}'},
+      'oq': ownAskBody(askA),
     });
     final c = await w.b5.seal('ana', 1, f, w.ana.identity.public);
     final bobX = devHex(w.bob.identity.public).substring(2);
@@ -775,6 +1027,12 @@ void main() {
     expect(w.apply.copies, isEmpty);
     expect(w.apply.ops, isEmpty);
     expect(w.apply.forwards, isEmpty);
+    expect(w.apply.asks, isEmpty);
+    // nor an ask under its own uid, as a device of mine would send one
+    final c2 = await w.b5.seal('ana', 1, oq(askA), w.ana.identity.public);
+    final got2 = await w.recv.receive('$bobX/5/1', c2);
+    expect(got2 == null || !_json(got2.frame).containsKey('oq'), isTrue);
+    expect(w.apply.asks, isEmpty);
   });
 
   test('a state op waits for its receipt and goes again past the week a '

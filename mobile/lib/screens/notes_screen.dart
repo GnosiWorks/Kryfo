@@ -451,8 +451,10 @@ class _NotesScreenState extends State<NotesScreen> {
 
   // the in-app camera: a stripped photo, or a clip cleaned as a file
   Future<void> _camera() async {
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     final photo = r.photo;

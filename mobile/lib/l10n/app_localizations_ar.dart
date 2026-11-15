@@ -1763,9 +1763,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatOpenTheCamera => 'فتح الكاميرا';
 
   @override
-  String get chatAttachAPhoto => 'إرفاق صورة';
-
-  @override
   String get chatMessage => 'رسالة';
 
   @override
@@ -2624,13 +2621,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupChatReplyingToYou => 'ردًا عليك';
 
   @override
-  String get groupChatTimedMessages => 'الرسائل المؤقتة';
-
-  @override
   String get groupChatOpenTheCamera => 'فتح الكاميرا';
-
-  @override
-  String get groupChatAttachAPhoto => 'إرفاق صورة';
 
   @override
   String get groupChatMessage => 'رسالة';
@@ -3071,6 +3062,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeKeepWaiting => 'مواصلة الانتظار';
 
   @override
+  String get homeFirstRunBridgeHint => 'ما زال الاتصال جاريًا؟ اتصل مرة واحدة عبر VPN، أو الصق جسورًا.';
+
+  @override
   String get homeOffline => 'غير متصل';
 
   @override
@@ -3343,6 +3337,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'قارن المجموعات الاثنتي عشرة كلها مع ⁨$peerName⁩، وجهًا لوجه أو عبر مكالمة تثق بها. إن تطابقت كل مجموعة، فلا أحد بينكما ورسائلكما لكما وحدكما.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'المقارنة كتابةً ممكنة أيضًا: أرسله عبر قناة غير Kryfo، مثل البريد الإلكتروني أو تطبيق مراسلة آخر.';
 
   @override
   String get keyVerificationVerified => 'تم التحقق';
@@ -3666,13 +3663,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'إن وصل هذا الرابط إلى مكان لم تقصده، فأعد تعيينه من الإعدادات. وعندها سيحتاج كل من لديه إلى رابط جديد.';
 
   @override
+  String get myKryfoWayQr => 'عرض رمز QR';
+
+  @override
+  String get myKryfoWayQrLine => 'الأفضل عندما تكونان معًا';
+
+  @override
+  String get myKryfoWayCode => 'قراءة رمز بصوت عالٍ';
+
+  @override
+  String get myKryfoWayCodeLine => 'ثمانية أرقام، عشر دقائق';
+
+  @override
+  String get myKryfoWayLink => 'إرسال رابط';
+
+  @override
+  String get myKryfoWayLinkLine => 'عبر أي تطبيق مراسلة';
+
+  @override
+  String get myKryfoWayIntro => 'طلب تعريف';
+
+  @override
+  String get myKryfoWayIntroLine => 'صديق تعرفانه كلاكما';
+
+  @override
+  String get myKryfoWayName => 'كتابة @اسمه';
+
+  @override
+  String get myKryfoWayNameLine => 'يعمل إن كان قد حجز اسمًا';
+
+  @override
+  String get myKryfoMakeACode => 'إنشاء رمز';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'لديكما صديق مشترك على Kryfo؟ يمكنه أن يعرّفكما على بعضكما من محادثته، فتتخطيان الطلب.';
 
   @override
   String get myKryfoHandleCopied => 'نُسخ اسم المستخدم';
-
-  @override
-  String get myKryfoTheyReHereWith => 'معي هنا';
 
   @override
   String get myKryfoPointYourPhonesAt => 'وجّه الهاتفين أحدهما نحو الآخر. لا يمر شيء عبر أي خادم.';
@@ -3685,12 +3712,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'يقرأ عليك رمزًا';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'في مكان آخر';
-
-  @override
-  String get myKryfoSendThemALink => 'أرسل له رابطًا. يفتح مباشرة على شاشة الإضافة.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'يظهر رابطك بمجرد اتصالك';
@@ -3712,12 +3733,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'ملف جهة اتصال';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'أعرف اسم مستخدمه';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'اكتب @الاسم الذي أعطاك إياه. يعمل إن كان قد حجز اسمًا.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'يرسل البحث ذلك الاسم وحده ولا شيء عنك. وتصله رسالتك الأولى كطلب.';
@@ -7282,6 +7297,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageLaterLine => 'يمكنك تغيير هذا في أي وقت من الإعدادات.';
 
   @override
+  String get plusAdd => 'إضافة إلى المحادثة';
+
+  @override
+  String get plusPhotos => 'صور ومقاطع فيديو';
+
+  @override
+  String get plusFile => 'ملف';
+
+  @override
+  String get plusIntroduce => 'تعريف بشخص';
+
+  @override
+  String get plusSendFile => 'إرسال ملف';
+
+  @override
   String get pollAttach => 'استطلاع';
 
   @override
@@ -8634,10 +8664,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'سيُرسل هذا الملف كما هو تمامًا. ينظّف Kryfo ملفات JPEG وPNG وWebP وHEIC وAVIF وGIF وMP4 وMOV فقط.';
+  String get fileGoesAsItIs => 'سيُرسل هذا الملف كما هو تمامًا. ينظّف Kryfo الصور والفيديوهات وملفات PDF وOffice وOpenDocument والصوت.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'تُنظَّف الصور والفيديوهات. تُرسَل الملفات الأخرى كما هي.';
+  String get fileSomeGoAsTheyAre => 'تُنظَّف الصور والفيديوهات والمستندات والصوت. تُرسَل الملفات الأخرى كما هي.';
 
   @override
   String get voiceStoppedAtLimit => 'تتوقف الرسائل الصوتية عند ٣٠ دقيقة. استمع إليها ثم أرسلها.';
@@ -10243,6 +10273,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get groupPhotoTitle => 'صورة المجموعة';
+
+  @override
+  String get groupPhotoLine => 'يراها كل من في المجموعة، مشفّرة من طرف إلى طرف.';
+
+  @override
   String get historyChatStaysShots => 'تبقى هذه المحادثة على هاتفك لأن لقطات الشاشة محظورة فيها.';
 
   @override
@@ -10977,6 +11013,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'افعل هذا من هاتفك.';
+
+  @override
+  String get linkedAskSent => 'أُرسل إلى هاتفك. سيظهرون هنا بعد أن يضيفهم.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '⁨$name⁩ الآن ضمن جهات اتصالك.';
+  }
 
   @override
   String get tipsTitle => 'ادعم Kryfo';
@@ -11908,6 +11952,78 @@ class AppLocalizationsAr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'صورة GIF مفضلة $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'يراها كل من في المجموعة';
+
+  @override
+  String get groupPhotoYouChanged => 'غيّرت صورة المجموعة';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return 'غيّر ⁨$name⁩ صورة المجموعة';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'أزلت صورة المجموعة';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return 'أزال ⁨$name⁩ صورة المجموعة';
+  }
+
+  @override
+  String get docTraceNames => 'أسماء المؤلفين';
+
+  @override
+  String get docTraceDates => 'التواريخ';
+
+  @override
+  String get docTraceApp => 'أسماء التطبيقات والأجهزة';
+
+  @override
+  String get docTraceHistory => 'سجل التعديلات';
+
+  @override
+  String get docTracePaths => 'مسارات المجلدات';
+
+  @override
+  String get docTracePreview => 'صورة المعاينة';
+
+  @override
+  String get docTraceTags => 'بيانات الأغنية';
+
+  @override
+  String get docTracePhotoDetails => 'بيانات الصور';
+
+  @override
+  String get docTraceOther => 'تفاصيل مخفية أخرى';
+
+  @override
+  String get docListSep => '، ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'نُظّف قبل الإرسال: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'إرساله كما هو؟';
+
+  @override
+  String get docCantCleanLine => 'لا يستطيع Kryfo تنظيف هذا الملف. سيُرسل كما هو تمامًا.';
+
+  @override
+  String get docCantCleanLocked => 'إنه محمي بكلمة مرور، لذا لا يستطيع Kryfo تنظيفه. سيُرسل كما هو تمامًا.';
+
+  @override
+  String get docCantCleanSigned => 'إنه موقّع، وتنظيفه سيكسر التوقيع. سيُرسل كما هو تمامًا.';
+
+  @override
+  String get docCantCleanPhoto => 'لا يستطيع Kryfo تنظيف هذه الصورة. ستُرسل كما هي تمامًا.';
+
+  @override
+  String get docSendAsItIs => 'إرسال كما هو';
 
   @override
   String get deskBarMinimize => 'تصغير';

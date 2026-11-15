@@ -227,6 +227,11 @@ class _Db implements HaloDb {
         r,
   ];
 
+  // the shared page's read: the thread newest first
+  @override
+  Future<List<Map<String, Object?>>> groupMediaFor(String groupId) async =>
+      (await loadGroupMessages(groupId)).reversed.toList();
+
   @override
   Future<List<Map<String, Object?>>> loadGroupMessages(String groupId) async {
     await _wait();
@@ -1014,7 +1019,7 @@ void main() {
       await t.pump(const Duration(seconds: 1));
       expect(_stripFactor(t), 0);
 
-      await t.longPress(find.bySemanticsLabel(l10n.groupChatTimedMessages));
+      await t.longPress(find.byKey(const ValueKey('plus')));
       await t.pump(const Duration(seconds: 1));
       await t.tap(find.text(l10n.chat5Minutes));
       await t.pump();
@@ -1029,8 +1034,8 @@ void main() {
       _use(t, _Db());
       await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
       await t.pump(const Duration(seconds: 1));
-      // the flame opens its picker; a time turns timed messages on
-      await t.tap(find.bySemanticsLabel(l10n.groupChatTimedMessages));
+      // a hold on the + opens the picker; a time turns timed messages on
+      await t.longPress(find.byKey(const ValueKey('plus')));
       await t.pump();
       await t.pump(const Duration(seconds: 1));
       await t.tap(find.text(l10n.chat30Seconds));
@@ -1048,7 +1053,7 @@ void main() {
         app(const GroupChatScreen(groupId: _group), still: true),
       );
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.bySemanticsLabel(l10n.groupChatTimedMessages));
+      await t.longPress(find.byKey(const ValueKey('plus')));
       await t.pump();
       await t.pump(const Duration(seconds: 1));
       await t.tap(find.text(l10n.chat30Seconds));

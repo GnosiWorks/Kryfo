@@ -37,6 +37,8 @@ class _Engine implements HaloEngine {
   @override
   String nostrInit(String relaysCSV) => 'ok';
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': const []};
   @override
   dynamic noSuchMethod(Invocation i) =>
