@@ -351,7 +351,11 @@ class _VideoViewerState extends State<_VideoViewer>
       // close
       PositionedDirectional(
         top: pad.top + 8,
-        start: 12,
+        start:
+            12 +
+            (Directionality.of(context) == TextDirection.rtl
+                ? pad.right
+                : pad.left),
         child: _Fade(
           visible: visible,
           opacity: fade,
@@ -400,7 +404,12 @@ class _VideoViewerState extends State<_VideoViewer>
           child: Directionality(
             textDirection: TextDirection.ltr,
             child: Container(
-              padding: EdgeInsets.fromLTRB(8, 28, 16, pad.bottom + 12),
+              padding: EdgeInsets.fromLTRB(
+                8 + pad.left,
+                28,
+                16 + pad.right,
+                pad.bottom + 12,
+              ),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,

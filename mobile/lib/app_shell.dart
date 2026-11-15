@@ -54,19 +54,35 @@ MaterialApp haloAppShell({
           windowTitleDark(!HaloColors.isLight);
           // bar icons by theme, for screens without an app bar. read again on
           // every theme switch, as the whole app rebuilds then
+          // a cutout or the buttons at a side (on its side, edge to edge):
+          // everything stays clear of them, with the page colour behind.
+          // always in the tree, so a turn keeps every state
+          final side = EdgeInsets.only(
+            left: mq.padding.left,
+            right: mq.padding.right,
+          );
           return AnnotatedRegion<SystemUiOverlayStyle>(
             value: haloOverlayStyle(underNav: mq.viewPadding.bottom > 0),
-            child: MediaQuery(
-              data: mq.copyWith(
-                textScaler: mq.textScaler.clamp(
-                  minScaleFactor: 0.85,
-                  maxScaleFactor: 2.0,
+            child: ColoredBox(
+              color: HaloColors.surface,
+              child: Padding(
+                padding: side,
+                child: MediaQuery(
+                  data: mq
+                      .removePadding(removeLeft: true, removeRight: true)
+                      .removeViewPadding(removeLeft: true, removeRight: true)
+                      .copyWith(
+                        textScaler: mq.textScaler.clamp(
+                          minScaleFactor: 0.85,
+                          maxScaleFactor: 2.0,
+                        ),
+                      ),
+                  // the lock sits here, above the navigator, so it covers
+                  // every screen, sheet, menu and toast. nothing may go
+                  // between this MediaQuery and the lock.
+                  child: lock(child ?? const SizedBox.shrink()),
                 ),
               ),
-              // the lock sits here, above the navigator, so it covers every
-              // screen, sheet, menu and toast. nothing may go between this
-              // MediaQuery and the lock.
-              child: lock(child ?? const SizedBox.shrink()),
             ),
           );
         },
