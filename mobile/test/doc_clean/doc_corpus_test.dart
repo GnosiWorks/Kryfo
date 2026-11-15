@@ -7,7 +7,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kryfo/clean_media.dart' show copyForSend;
+import 'package:kryfo/clean_media.dart' show copyForSend, ReadyCopyAsk;
 import 'package:kryfo/doc_clean/doc_clean.dart';
 import 'package:kryfo/meta/byte_source.dart';
 import 'package:kryfo/mp4_strip.dart';
@@ -97,8 +97,13 @@ void main() {
             name: name,
             cache: tmp,
           );
-          expect(r.path, isNotNull, reason: name);
-          expect(r.doc, isTrue, reason: name);
+          if (r.path == null) {
+            // one the mp4 walk cannot take (nero chapters) never goes
+            // unclean: asked about, or refused as a video
+            expect(r.asks || r.video, isTrue, reason: name);
+            continue;
+          }
+          // one with a plain iso brand is walked as a video: clean all the same
           expect(mp4MetadataCountSync(r.path!), 0, reason: name);
           File(r.path!).deleteSync();
         }
