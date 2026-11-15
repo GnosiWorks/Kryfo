@@ -1139,7 +1139,14 @@ class _Pdf {
     final dct =
         f == const PName('DCTDecode') ||
         (f is List && f.length == 1 && f.first == const PName('DCTDecode'));
-    if (!dct) return;
+    if (!dct) {
+      // a jpeg packed again (flate over dct) keeps its exif out of reach:
+      // asked about rather than sent as clean
+      if (f is List && f.contains(const PName('DCTDecode'))) {
+        throw const DocRefused();
+      }
+      return;
+    }
     final raw = _raw(s);
     if (pictureKind(raw) != PictureKind.jpeg) return;
     final c = stripPictureBytes(raw);

@@ -504,6 +504,22 @@ void main() {
       expect(cut.removed, containsAll({DocTrace.paths, DocTrace.dates}));
     });
 
+    test('a jpeg packed again with flate is asked about', () {
+      final b = latin1.encode(
+        latin1
+            .decode(_pdf())
+            .replaceFirst(
+              '<< /Length 26 >>',
+              '<< /Length 26 /Filter [/FlateDecode /DCTDecode] >>',
+            ),
+      );
+      expect(latin1.decode(b), contains('[/FlateDecode /DCTDecode]'));
+      expect(
+        _clean(DocKind.pdf, Uint8List.fromList(b)).fail,
+        DocFail.unreadable,
+      );
+    });
+
     test('a locked pdf is refused as locked, a signed one as signed', () {
       expect(_clean(DocKind.pdf, _pdf(encrypt: true)).fail, DocFail.locked);
       expect(_clean(DocKind.pdf, _pdf(signed: true)).fail, DocFail.signed);
