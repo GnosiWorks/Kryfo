@@ -889,6 +889,18 @@ class _SendPillState extends State<SendPill>
     super.dispose();
   }
 
+  // the hop's place in its run: none until the bubble has landed, then
+  // every 1400 ms while it waits
+  bool _looped = false;
+  double _last = 0;
+  double _cycle() {
+    final ms = _ctl.value * OnionHopPainter.run;
+    if (ms < _last) _looped = true;
+    _last = ms;
+    if (!_looped && ms < OnionHopPainter.lead) return -1;
+    return (ms - OnionHopPainter.lead) % OnionHopPainter.run;
+  }
+
   int get _onionCount {
     if (widget.waiting && !widget.delivered) return 0;
     switch (widget.mode) {
@@ -976,24 +988,24 @@ class _SendPillState extends State<SendPill>
             ),
           ] else if (_onionCount > 0) ...[
             const SizedBox(width: 7),
-            for (int i = 0; i < _onionCount; i++) ...[
-              if (i > 0) const SizedBox(width: 4),
-              SizedBox(
-                width: 10,
-                height: 10,
-                child: AnimatedBuilder(
-                  animation: _ctl,
-                  builder: (ctx, _) => CustomPaint(
-                    painter: _OnionSpinPainter(
-                      t: _ctl.value,
-                      phase: i * (1.0 / _onionCount),
-                      color: _color,
-                    ),
-                    size: Size.infinite,
+            // three onions, 10 px and 4 apart, a pip hopping across them
+            SizedBox(
+              width: 38,
+              height: 10,
+              child: AnimatedBuilder(
+                animation: _ctl,
+                builder: (ctx, _) => CustomPaint(
+                  key: const ValueKey('onion-hop'),
+                  painter: OnionHopPainter(
+                    c: motionStill(ctx) ? OnionHopPainter.rest : _cycle(),
+                    color: _color,
+                    cut: HaloColors.ink,
+                    rtl: Directionality.of(ctx) == TextDirection.rtl,
                   ),
+                  size: Size.infinite,
                 ),
               ),
-            ],
+            ),
           ],
         ],
       ),
@@ -1001,66 +1013,129 @@ class _SendPillState extends State<SendPill>
   }
 }
 
-class _OnionSpinPainter extends CustomPainter {
-  final double t;
-  final double phase;
-  final Color color;
-  _OnionSpinPainter({
-    required this.t,
-    required this.phase,
+// our onion: a wide bulb, two skin lines top to bottom, a sprout with one
+// leaf, in a 10 px box around its centre (the three-hops mockup)
+final Path _bulb = Path()
+  ..moveTo(0, -3.4)
+  ..cubicTo(2.6, -1.9, 4.5, -0.2, 4.5, 2.3)
+  ..cubicTo(4.5, 4.7, 2.5, 6, 0, 6)
+  ..cubicTo(-2.5, 6, -4.5, 4.7, -4.5, 2.3)
+  ..cubicTo(-4.5, -0.2, -2.6, -1.9, 0, -3.4)
+  ..close();
+final Path _skins = Path()
+  ..moveTo(-0.6, -2.2)
+  ..cubicTo(-2.6, 0, -2.7, 3.6, -0.9, 5.3)
+  ..moveTo(0.6, -2.2)
+  ..cubicTo(2.6, 0, 2.7, 3.6, 0.9, 5.3);
+final Path _sprout = Path()
+  ..moveTo(0, -3.4)
+  ..lineTo(0, -5.6)
+  ..moveTo(0, -4.6)
+  ..cubicTo(0.6, -5.9, 1.6, -6.3, 2.6, -6);
+
+/// the 3 hops pill's marks: a pip comes in, hops across three onions
+/// filling each, leaves, and they empty for the next run. [c] is ms into
+/// a 1400 ms run, below 0 before the first; [rest] is all three full
+class OnionHopPainter extends CustomPainter {
+  final double c;
+  final Color color, cut;
+  final bool rtl;
+  const OnionHopPainter({
+    required this.c,
     required this.color,
+    required this.cut,
+    this.rtl = false,
   });
+
+  static const run = 1400;
+  // the first run waits for the bubble to land
+  static const lead = 300;
+  static const rest = 1150.0;
+  static const _xs = [5.0, 19.0, 33.0];
+  static const _stops = [-4.0, 5.0, 19.0, 33.0, 42.0];
+  static const _legs = [(0, 180), (260, 440), (520, 700), (760, 940)];
+
+  static double _seg(double t, num a, num b) =>
+      ((t - a) / (b - a)).clamp(0.0, 1.0);
+
+  /// how full onion [i] is
+  double fill(int i) {
+    if (c < 0) return 0;
+    return Curves.easeOutCubic.transform(
+          _seg(c, _legs[i].$2 - 40, _legs[i].$2 + 80),
+        ) *
+        (1 - _seg(c, 1150, 1300));
+  }
+
+  /// how much of the pip shows
+  double get pip =>
+      c < 0 || c == rest ? 0 : _seg(c, 0, 80) * (1 - _seg(c, 800, 940));
 
   @override
   void paint(Canvas canvas, Size size) {
-    final c = Offset(size.width / 2, size.height / 2);
-    final r = size.width / 2;
-    // 3 static rings + filled core
-    canvas.drawCircle(
-      c,
-      r * 0.85,
-      Paint()
-        ..color = color.withValues(alpha: 0.3)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5,
-    );
-    canvas.drawCircle(
-      c,
-      r * 0.55,
-      Paint()
-        ..color = color.withValues(alpha: 0.5)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5,
-    );
-    canvas.drawCircle(
-      c,
-      r * 0.32,
-      Paint()
-        ..color = color.withValues(alpha: 0.7)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5,
-    );
-    canvas.drawCircle(c, r * 0.17, Paint()..color = color);
-
-    // rotating arc (90deg) on the outer ring
-    final p = ((t + phase) % 1.0) * 2 * math.pi;
-    final rect = Rect.fromCircle(center: c, radius: r * 0.85);
-    canvas.drawArc(
-      rect,
-      p,
-      math.pi / 2,
-      false,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..strokeCap = StrokeCap.round,
-    );
+    canvas.save();
+    if (rtl) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round
+      ..color = color;
+    final skin = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.8
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 3; i++) {
+      canvas.save();
+      canvas.translate(_xs[i], 5);
+      canvas.scale(0.8);
+      canvas.translate(0, -0.1);
+      canvas.drawPath(_bulb, line);
+      canvas.drawPath(_skins, skin..color = color);
+      canvas.drawPath(_sprout, line);
+      final f = fill(i);
+      if (f > 0) {
+        canvas.drawPath(
+          _bulb,
+          Paint()..color = color.withValues(alpha: color.a * f),
+        );
+        canvas.drawPath(
+          _bulb,
+          line..color = color.withValues(alpha: color.a * f),
+        );
+        canvas.drawPath(_skins, skin..color = cut.withValues(alpha: cut.a * f));
+        line.color = color;
+      }
+      canvas.restore();
+    }
+    final p = pip;
+    if (p > 0) {
+      var x = _stops[0];
+      for (var k = 0; k < _legs.length; k++) {
+        if (c >= _legs[k].$1) {
+          x =
+              _stops[k] +
+              (_stops[k + 1] - _stops[k]) *
+                  Curves.easeInOutSine.transform(
+                    _seg(c, _legs[k].$1, _legs[k].$2),
+                  );
+        }
+      }
+      canvas.drawCircle(
+        Offset(x, 6),
+        1.8,
+        Paint()..color = color.withValues(alpha: color.a * p),
+      );
+    }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_OnionSpinPainter old) =>
-      old.t != t || old.phase != phase || old.color != color;
+  bool shouldRepaint(OnionHopPainter old) =>
+      old.c != c || old.color != color || old.cut != cut || old.rtl != rtl;
 }
 
 // ---- status dot ----
