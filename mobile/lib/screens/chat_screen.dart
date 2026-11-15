@@ -1757,6 +1757,14 @@ class _ChatScreenState extends State<ChatScreen>
     setState(() {});
   }
 
+  // the lock let go of every range: read the chat's again at once, so its
+  // bubbles do not wait one by one
+  void _formatsAgain() {
+    if (!lockState.locked && mounted) {
+      unawaited(formatCache.loadChat(widget.peerHaloId));
+    }
+  }
+
   // [text] of [m] with its spoilers hidden, or a wait until they are read
   String _spoilerSafe(FormatKey? k, String text) {
     final shown = formatCache.masked(k, text);
@@ -1772,6 +1780,7 @@ class _ChatScreenState extends State<ChatScreen>
     // the hold menu's first-time pill asks without waiting
     OnceTold.warm(kReactHoldTold);
     formatCache.addListener(_formatsIn);
+    lockState.addListener(_formatsAgain);
     _memo = session.chatKey(widget.peerHaloId);
     _tray.addListener(_trayMoved);
     chatShown(widget.peerHaloId);
@@ -6946,6 +6955,7 @@ class _ChatScreenState extends State<ChatScreen>
   @override
   void dispose() {
     formatCache.removeListener(_formatsIn);
+    lockState.removeListener(_formatsAgain);
     // a sound of this chat stops with it
     final playing = SoundPlayer.instance.item?.path;
     if (playing != null && _messages.any((m) => m.filePath == playing)) {

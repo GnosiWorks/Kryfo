@@ -823,6 +823,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     setState(() {});
   }
 
+  // the lock let go of every range: read the chat's again at once, so its
+  // bubbles do not wait one by one
+  void _formatsAgain() {
+    if (!lockState.locked && mounted) {
+      unawaited(formatCache.loadChat(formatChatOf('', widget.groupId)));
+    }
+  }
+
   // [text] of [m] with its spoilers hidden, or a wait until they are read
   String _spoilerSafe(FormatKey? k, String text) {
     final shown = formatCache.masked(k, text);
@@ -838,6 +846,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // the hold menu's first-time pill asks without waiting
     OnceTold.warm(kReactHoldTold);
     formatCache.addListener(_formatsIn);
+    lockState.addListener(_formatsAgain);
     _memo = session.chatKey(widget.groupId);
     _tray.addListener(_trayMoved);
     chatShown(widget.groupId);
@@ -5511,6 +5520,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   @override
   void dispose() {
     formatCache.removeListener(_formatsIn);
+    lockState.removeListener(_formatsAgain);
     chatGone(widget.groupId);
     showInChat.removeListener(_showAsked);
     _slow.dispose();
