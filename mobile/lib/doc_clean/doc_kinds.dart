@@ -9,7 +9,8 @@ import '../meta/byte_source.dart';
 import 'doc_out.dart';
 
 /// [uncleanable]: a document or a song this lane knows by its bytes but
-/// has no cleaner for (binary excel, aiff): refused, so the user is asked
+/// has no cleaner for (binary excel, aiff, old and locked office files):
+/// refused, so the user is asked
 enum DocKind { pdf, ooxml, odf, mpeg, flac, ogg, wav, uncleanable }
 
 /// what came off, as the toast names it
@@ -139,6 +140,19 @@ DocKind? docKindOf(Uint8List head, String name, {List<String>? zipNames}) {
   // an mp3 by any name: its frames, one after another. a tag at its end
   // only (id3v1, ape) leaves nothing at the front to tell it by
   if (_mpegFrames(head)) return DocKind.mpeg;
+  // an ole file: word, excel and powerpoint before 2007, and any office
+  // file with a password. its summary names the author and last editor
+  if (head.length >= 8 &&
+      head[0] == 0xd0 &&
+      head[1] == 0xcf &&
+      head[2] == 0x11 &&
+      head[3] == 0xe0 &&
+      head[4] == 0xa1 &&
+      head[5] == 0xb1 &&
+      head[6] == 0x1a &&
+      head[7] == 0xe1) {
+    return DocKind.uncleanable;
+  }
   // aiff keeps names, authors and id3 in chunks of its own
   if (at(0, 'FORM') && (at(8, 'AIFF') || at(8, 'AIFC'))) {
     return DocKind.uncleanable;

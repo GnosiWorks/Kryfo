@@ -202,6 +202,18 @@ void main() {
           ...latin1.encode('AIFF'),
         ]);
         expect(docKindOf(aiff, 'a.bin'), DocKind.uncleanable);
+        final ole = Uint8List.fromList([
+          0xd0,
+          0xcf,
+          0x11,
+          0xe0,
+          0xa1,
+          0xb1,
+          0x1a,
+          0xe1,
+          ...List.filled(504, 0),
+        ]);
+        expect(docKindOf(ole, 'report.doc'), DocKind.uncleanable);
         // a plain zip and plain text still go without a word
         expect(
           docKindOfSource(MemorySource(_zip({'a.txt': 'x'})), 'a.zip'),
