@@ -85,6 +85,15 @@ class FormatCache extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// [text] of [k] with its spoilers masked, read first when not held:
+  /// what goes on to another chat
+  Future<String> maskedNow(FormatKey? k, String text) async {
+    final now = masked(k, text);
+    if (now != null || k == null) return now ?? text;
+    final got = await read({k: text});
+    return maskSpoilers(text, got[k] ?? const []);
+  }
+
   /// what a send of ours just kept, so the bubble draws it at once
   void put(FormatKey k, String text, List<FormatSpan> spans) {
     _watch();

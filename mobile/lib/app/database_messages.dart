@@ -452,8 +452,9 @@ mixin _MessageRows {
       orderBy: _kNewestFirst,
       limit: 500,
     );
+    // the saved list shows no spoiler's words
     return [
-      for (final r in rows)
+      for (final r in await maskSpoilerRows(db, rows))
         if (!burnWaitsRow(r)) r,
     ];
   }

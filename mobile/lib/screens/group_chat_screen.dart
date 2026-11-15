@@ -4841,10 +4841,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     if (id == null || !mounted) return;
     setState(_picked.clear);
     if (words) {
-      final route = await wordsRoute(
-        id,
-        rows.map((x) => x.text.trim()).join('\n\n'),
-      );
+      final text = [
+        for (final x in rows) (await _forwardWords(x)).trim(),
+      ].join('\n\n');
+      if (!mounted) return;
+      final route = await wordsRoute(id, text);
       if (route == null || !mounted) return;
       await Navigator.of(context).push(route);
       return;
@@ -5143,10 +5144,25 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       dev: devForwardTarget,
     );
     if (id == null || !mounted) return;
-    final route = await wordsRoute(id, m.text);
+    // its words go on plain: a spoiler's stay hidden
+    final words = await _forwardWords(m);
+    if (!mounted) return;
+    final route = await wordsRoute(id, words);
     if (route == null || !mounted) return;
     Navigator.of(context).push(route);
   }
+
+  // [m]'s words as they go on to another chat: no spoiler's
+  Future<String> _forwardWords(_GMsg m) => formatCache.maskedNow(
+    bubbleFormatKey(
+      m.msgUid,
+      widget.groupId,
+      out: m.direction == 'out',
+      from: m.sender,
+      group: true,
+    ),
+    m.text,
+  );
 
   // a page title only while the words still lead with its link: an edit
   // to another link leaves it behind

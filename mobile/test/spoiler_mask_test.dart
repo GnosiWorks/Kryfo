@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devices/device_send.dart' show kOwnPassOnKeys;
+import 'package:kryfo/format/format_lane.dart' show bubbleFormatKey;
 import 'package:kryfo/format/format_rows.dart';
 import 'package:kryfo/format/format_spans.dart';
 import 'package:kryfo/format/format_store.dart';
@@ -111,6 +112,41 @@ void main() {
     expect(kOwnPassOnKeys, contains(kFormatWire));
   });
 
+  test(
+    'forwarded words come without a spoiler\'s, read first if need be',
+    () async {
+      final cache = FormatCache(
+        read: (keys) async => {for (final k in keys.keys) k: _bruce},
+      );
+      const k = (uid: 'u1', chat: 'bob', from: 'bob');
+      // nothing held yet: it is read before the words go
+      expect(await cache.maskedNow(k, _said), _hidden);
+      expect(await cache.maskedNow(null, 'plain'), 'plain');
+    },
+  );
+
+  test('a room keeps its formatting: its frame carries the ranges, and they '
+      'are kept under the key its bubble reads', () async {
+    const room = 'room0000000001';
+    formatForWire = (_, _) async => _bruce;
+    addTearDown(() => formatForWire = null);
+    final env = unwrapMessage(
+      await wrapMessage(
+        _said,
+        msgUid: 'r1',
+        groupId: room,
+        sender: asSender('sam'),
+      ),
+    );
+    expect(env.groupId, room);
+    expect(env.format, _bruce);
+    // the arrival files it as state_arrivals does, for any group or room
+    expect(
+      formatKey(env.msgUid, formatChatOf('sam', env.groupId), from: 'sam'),
+      bubbleFormatKey('r1', room, out: false, from: 'sam', group: true),
+    );
+  });
+
   test('the cache says nothing until it has read, then hides', () async {
     var reads = 0;
     final cache = FormatCache(
@@ -148,7 +184,8 @@ void main() {
           plaintext TEXT, media_path TEXT, file_path TEXT, file_name TEXT,
           sent_at INTEGER, written_at INTEGER, sticker TEXT,
           burn_secs INTEGER, burn_at INTEGER, burn_unseen INTEGER DEFAULT 0,
-          msg_uid TEXT, group_id TEXT, poll TEXT, preview TEXT
+          msg_uid TEXT, group_id TEXT, poll TEXT, preview TEXT,
+          saved INTEGER DEFAULT 0
         )
       ''');
       await db.execute(
@@ -240,6 +277,12 @@ void main() {
       expect(await chatHitsIn(db, '"killer"*', peerId: 'bob'), hasLength(1));
       // another sender's twin has no spoiler: found
       expect(await chatHitsIn(db, '"bruce"*', groupId: 'g1'), hasLength(1));
+    }, skip: skip);
+
+    test('the saved list', () async {
+      await db.update('messages', {'saved': 1}, where: "peer_id = 'bob'");
+      final saved = await d.savedMessages();
+      expect([for (final r in saved) r['plaintext']], [_hidden]);
     }, skip: skip);
 
     test('the rows a linked computer\'s history copy takes', () async {

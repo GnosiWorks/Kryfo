@@ -4214,7 +4214,10 @@ class _ChatScreenState extends State<ChatScreen>
     if (id == null || !mounted) return;
     setState(_picked.clear);
     if (words) {
-      final text = rows.map((x) => x.text.trim()).join('\n\n');
+      final text = [
+        for (final x in rows) (await _forwardWords(x)).trim(),
+      ].join('\n\n');
+      if (!mounted) return;
       if (id == widget.peerHaloId) return _takeWords(text);
       final route = await wordsRoute(id, text);
       if (route == null || !mounted) return;
@@ -7610,16 +7613,30 @@ class _ChatScreenState extends State<ChatScreen>
       dev: _isDev ? null : devForwardTarget,
     );
     if (id == null || !mounted) return;
+    // its words go on plain: a spoiler's stay hidden
+    final words = await _forwardWords(m);
+    if (!mounted) return;
     // to this very chat: under what its composer holds, never a second
     // copy of it on top
     if (id == widget.peerHaloId) {
-      _takeWords(m.text);
+      _takeWords(words);
       return;
     }
-    final route = await wordsRoute(id, m.text);
+    final route = await wordsRoute(id, words);
     if (route == null || !mounted) return;
     Navigator.of(context).push(route);
   }
+
+  // [m]'s words as they go on to another chat: no spoiler's
+  Future<String> _forwardWords(_Msg m) => formatCache.maskedNow(
+    bubbleFormatKey(
+      m.msgUid,
+      widget.peerHaloId,
+      out: m.direction == 'out',
+      from: widget.peerHaloId,
+    ),
+    m.text,
+  );
 
   // words shared from another app, under what the composer holds
   void _takeWords(String words) =>
