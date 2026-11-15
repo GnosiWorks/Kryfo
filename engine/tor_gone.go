@@ -11,6 +11,7 @@ package main
 import (
 	"log"
 	"sync/atomic"
+	"time"
 
 	"github.com/cretz/bine/tor"
 )
@@ -19,8 +20,26 @@ import (
 // the end of the one running now
 var torProcGen atomic.Int64
 
-// the new tor's start, a var for the tests
-var torGoneRestart = func() { reconnectTorFor(whyTorOff) }
+// the new tor's start, a var for the tests. forced past the reconnect
+// floor, and tried again with a growing wait while no tor came: a second
+// death right after the first must not leave the app without one
+var torGoneRestart = func() {
+	wait := 15 * time.Second
+	for try := 0; try < 6; try++ {
+		if torIsPaused() {
+			return
+		}
+		reconnectTorAs(true, whyTorOff)
+		mu.Lock()
+		up := torNode != nil
+		mu.Unlock()
+		if up {
+			return
+		}
+		time.Sleep(wait)
+		wait *= 2
+	}
+}
 
 // the tor process of generation gen ended. if it is the one running, what
 // pointed at it goes and a new one starts, unless tor is asleep on purpose

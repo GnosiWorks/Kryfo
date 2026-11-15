@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
-// tor's health as our own streams see it: every dial through tor ends in a
-// stream opened or a failure, and that needs no control port, so it still
-// speaks when the port is wedged. kept in memory only, times and counts,
-// never a target: what a stream failed on is a socks code. the route watch
-// reads it (routeNeedsRescue): a tor that opens no stream at all while
-// streams are asked of it is a tor that stalled, whatever our relays say,
-// and an onion that tor will not even look up while other streams open is
-// tor's onion bookkeeping, not the network.
+// tor's health as the streams to our own relays see it: every dial through
+// tor to one of them ends in a stream opened or a failure, and a relay that
+// answers on a live socket says tor carries. none of it needs the control
+// port, so it still speaks when the port is wedged. a peer's door, a knock,
+// a public relay or an update do not count: an offline contact must not be
+// able to bounce our tor. kept in memory only, times and counts, never a
+// target: what a stream failed on is a socks code. the route watch reads it
+// (routeNeedsRescue): a tor that opens no stream to our relays while they
+// are asked of it is a tor that stalled.
 
 import (
 	"context"
 	"errors"
-	"log"
+	"net"
+	"net/url"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
-
-	"github.com/cretz/bine/control"
 )
 
 var torHealth struct {
@@ -94,12 +94,35 @@ const (
 	socksOnionLast  = 0xF7
 )
 
+// x/net's words for the standard socks replies
+var socksTexts = map[int]string{
+	1: "general SOCKS server failure",
+	2: "connection not allowed by ruleset",
+	3: "network unreachable",
+	4: "host unreachable",
+	5: "connection refused",
+	6: "TTL expired",
+}
+
+// a reply that says tor reached as far as it could and got an answer: the
+// relay refused, the onion has no descriptor or turned the introduction
+// down. those are about the far end, not about tor carrying; a timeout
+// (no code, 6 TTL expired, 0xF6/0xF7 intro or rendezvous timed out) is
+func socksFarEnd(code int) bool {
+	return code != 0 && code != 6 && code != 0xF6 && code != 0xF7
+}
+
 // a socks reply code in x/net's error, 0 when there is none
 func socksCode(err error) int {
 	if err == nil {
 		return 0
 	}
 	s := err.Error()
+	for code, text := range socksTexts {
+		if strings.HasSuffix(s, "unknown error "+text) {
+			return code
+		}
+	}
 	i := strings.LastIndex(s, "unknown code: ")
 	if i < 0 {
 		return 0
@@ -113,12 +136,43 @@ func socksCode(err error) int {
 }
 
 // one dial through tor ended. a dial the caller called off says nothing
-// about tor; one that ran out of time does
+// about tor; one that ran out of time does. the caller asks only for our
+// relays (ownRelayAddr)
 func torDialNote(addr string, err error, ctx context.Context) {
 	if err != nil && ctx.Err() == context.Canceled && errors.Is(err, context.Canceled) {
 		return
 	}
 	torDialNoteAt(addr, err, time.Now())
+}
+
+// addr (host:port) is one of our relay's entries in the list now set
+func ownRelayAddr(addr string) bool {
+	host := addr
+	if h, _, err := net.SplitHostPort(addr); err == nil {
+		host = h
+	}
+	nostrMu.Lock()
+	urls := nostrRelays
+	nostrMu.Unlock()
+	for _, o := range ownRelays(urls) {
+		if p, err := url.Parse(o); err == nil && strings.EqualFold(p.Hostname(), host) {
+			return true
+		}
+	}
+	return false
+}
+
+// relay u answered on a live socket through tor: tor carries
+func torHealthAlive(u string) {
+	torHealthAliveAt(u, time.Now())
+}
+
+func torHealthAliveAt(u string, now time.Time) {
+	host := u
+	if p, err := url.Parse(u); err == nil && p.Hostname() != "" {
+		host = p.Hostname()
+	}
+	torDialNoteAt(host+":0", nil, now)
 }
 
 func torDialNoteAt(addr string, err error, now time.Time) {
@@ -147,6 +201,10 @@ func torDialNoteAt(addr string, err error, now time.Time) {
 		if code := socksCode(err); code >= socksOnionFirst && code <= socksOnionLast {
 			torHealth.onionCoded++
 		}
+	}
+	// the far end answered through tor: tor carried that far
+	if socksFarEnd(socksCode(err)) {
+		return
 	}
 	if torHealth.fails == 0 {
 		torHealth.firstFail = now
@@ -204,7 +262,10 @@ func torStalledAt(now time.Time) time.Duration {
 //     that test); taking it out of use does.
 //
 // so after onionStuckFor of it: "onion" when most failures carried an onion
-// reason, "guard" when they timed out, "" when it is not so
+// reason, "guard" when they timed out, "" when it is not so. no step acts on
+// it yet: the real-tor run that showed it probed an onion served by the same
+// tor behind the same guard, so service and client are not apart. the debug
+// counts say it, for a phone to measure
 var (
 	onionStuckFor   = 60 * time.Second
 	onionStuckFails = 3
@@ -240,183 +301,35 @@ func torStallWhy(now time.Time) string {
 	return "tor opened no stream for " + d.Round(time.Second).String()
 }
 
-// a guard that will not carry us. a bounce gives tor new connections, but
-// to the same guard: one that refuses our circuits (its DoS defence marks
-// an address for an hour once it builds circuits fast over two connections:
-// consensus DoSCircuitCreation rate 2/s, burst 60) or whose path stays
-// jammed is picked again. so a stall that outlives a bounce on this network
-// takes the guard out of use for a while (ExcludeNodes, never with bridges,
-// never over an exclusion of anyone else's) and bounces again: tor goes on
-// with its next primary guard, and the first comes back later. kept in
-// memory only, the fingerprint never said anywhere
-var (
-	guardOut struct {
-		sync.Mutex
-		fp    string
-		at    time.Time
-		timer *time.Timer
-	}
-	// how long a guard stays out, and the least time between two
-	guardOutFor = 2 * time.Hour
-	guardOutGap = 30 * time.Minute
-)
-
-// what the route watch says for a stall that outlived a bounce
-const guardWhy = "guard: "
-
-// the guard step: the guard out if it may go, then the bounce either way
-var guardStep = func(why string) {
-	guardTakeOut()
-	rescueBounce(why)
-}
-
-func guardTakeOut() {
-	if bridgesEnabled() || torIsPaused() {
-		return
-	}
-	guardOut.Lock()
-	recent := !guardOut.at.IsZero() && time.Since(guardOut.at) < guardOutGap
-	guardOut.Unlock()
-	if recent {
-		return
-	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil || t.Control == nil {
-		return
-	}
-	var fp string
-	err := ctrlDo(t, "GETINFO entry-guards", func(c *control.Conn) error {
-		kv, err := c.GetInfo("entry-guards")
-		if err != nil {
-			return err
-		}
-		if len(kv) > 0 {
-			fp = primaryGuard(kv[0].Val)
-		}
-		if fp == "" {
-			return nil
-		}
-		// someone else's exclusion stays as it is
-		cur, err := c.GetConf("ExcludeNodes")
-		if err != nil {
-			return err
-		}
-		for _, k := range cur {
-			if k.Val != "" {
-				fp = ""
-				return nil
-			}
-		}
-		return c.SetConf(control.KeyVals("ExcludeNodes", "$"+fp)...)
-	})
-	if err != nil || fp == "" {
-		return
-	}
-	log.Println("halo: a guard that carries nothing is out of use for a while")
-	guardOut.Lock()
-	guardOut.fp, guardOut.at = fp, time.Now()
-	if guardOut.timer != nil {
-		guardOut.timer.Stop()
-	}
-	guardOut.timer = time.AfterFunc(guardOutFor, guardBack)
-	guardOut.Unlock()
-}
-
-// the guard taken out comes back: its time is over, or a new network came
-// (a new address, a new path)
-func guardBack() {
-	guardOut.Lock()
-	fp := guardOut.fp
-	guardOut.fp = ""
-	if guardOut.timer != nil {
-		guardOut.timer.Stop()
-		guardOut.timer = nil
-	}
-	guardOut.Unlock()
-	if fp == "" {
-		return
-	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil || t.Control == nil {
-		return
-	}
-	_ = ctrlDo(t, "RESETCONF ExcludeNodes", func(c *control.Conn) error {
-		cur, err := c.GetConf("ExcludeNodes")
-		if err != nil {
-			return err
-		}
-		// changed since by someone else: theirs stays
-		for _, k := range cur {
-			if k.Val != "$"+fp {
-				return nil
-			}
-		}
-		return c.ResetConf(&control.KeyVal{Key: "ExcludeNodes"})
-	})
-}
-
-// the guard tor builds on: the first of entry-guards that is up
-func primaryGuard(v string) string {
-	for _, line := range strings.Split(v, "\n") {
-		f := strings.Fields(line)
-		if len(f) < 2 || f[1] != "up" {
-			continue
-		}
-		fp := strings.TrimPrefix(f[0], "$")
-		if i := strings.IndexAny(fp, "~="); i >= 0 {
-			fp = fp[:i]
-		}
-		if len(fp) == 40 {
-			return fp
-		}
-	}
-	return ""
-}
-
-// the route watch's words for the onion step
-const guardSwapWhy = "guard swap: "
-
-// the step's own clock: a guard taken out once in guardOutGap
-var onionSteps struct {
+// fast's bounces for a stalled tor, with gaps of their own: private's route
+// watch counts relay answers that fast never gives it. the gap doubles with
+// each bounce no stream opened after, from rescueGap(0)
+var fastStall struct {
 	sync.Mutex
-	swapAt time.Time
+	at time.Time
+	n  int
 }
 
-// the onion step the route watch takes now, "" for none. records it.
-// tor's own onion bookkeeping (most failures with an onion reason) gets no
-// step: it clears by itself in about two minutes, and SIGNAL NEWNYM, the
-// one thing that purges it, left the onion unreachable for more than two
-// minutes more on a real tor (TOR-BULLETPROOF.md, run 1 phase E)
-func onionStepWhy(now time.Time) string {
-	if onionSpellAt(now) != "guard" || bridgesEnabled() {
-		return ""
-	}
-	onionSteps.Lock()
-	defer onionSteps.Unlock()
-	if !onionSteps.swapAt.IsZero() && now.Sub(onionSteps.swapAt) < guardOutGap {
-		return ""
-	}
-	onionSteps.swapAt = now
-	return guardSwapWhy + "every onion times out while other streams open"
-}
-
-// the guard out of use, no bounce: streams that carry keep their circuits,
-// new circuits take the next guard
-var guardSwap = func() {
-	guardTakeOut()
-	torOnionSpellOver()
-	relayClearBenches()
-	kickRelays()
-}
-
-// an onion step was taken: the next verdict counts from now
-func torOnionSpellOver() {
+func fastStallDue(now time.Time) bool {
 	torHealth.Lock()
-	torHealth.onionFails, torHealth.onionCoded = 0, 0
-	torHealth.firstOnionFail = time.Time{}
+	lastOK := torHealth.lastOK
 	torHealth.Unlock()
+	fastStall.Lock()
+	defer fastStall.Unlock()
+	if !fastStall.at.IsZero() && lastOK.After(fastStall.at) {
+		fastStall.n = 0
+	}
+	if !fastStall.at.IsZero() && now.Sub(fastStall.at) < rescueGap(fastStall.n) {
+		return false
+	}
+	fastStall.at = now
+	fastStall.n++
+	return true
+}
+
+// tor opened a stream to one of our relays within d of now
+func torCarriedWithin(now time.Time, d time.Duration) bool {
+	torHealth.Lock()
+	defer torHealth.Unlock()
+	return !torHealth.lastOK.IsZero() && now.Sub(torHealth.lastOK) < d
 }

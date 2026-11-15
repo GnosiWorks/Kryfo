@@ -92,6 +92,7 @@ func routeAliveOn(gen int64, u string) {
 	if !modeNeedsTor() || atomic.LoadInt32(&bounceOff) == 1 {
 		return
 	}
+	torHealthAlive(u)
 	if routeNoteOKAt(gen) {
 		routeAnswered(u, gen)
 		txMu.Lock()
@@ -424,13 +425,6 @@ func routeWatch() {
 		case strings.HasPrefix(why, circuitsWhy):
 			log.Printf("halo: route rescue: %s", why)
 			go rescueCircuits()
-		case strings.HasPrefix(why, guardSwapWhy):
-			log.Printf("halo: route rescue: %s", why)
-			go guardSwap()
-		case strings.HasPrefix(why, guardWhy):
-			log.Printf("halo: route rescue: %s", why)
-			atomic.StoreInt64(&lastTorRestart, 0)
-			go guardStep(whyRelays)
 		case strings.HasPrefix(why, probeWhy):
 			// every live socket asks its probe, waiting runners dial now
 			log.Printf("halo: route rescue: %s", why)
@@ -454,7 +448,11 @@ func init() { rescueBounce = func(why string) { reconnectTorFor(why) } }
 func routeNeedsRescue(now time.Time) string {
 	// a spell from before a sleep is not judged on
 	wakeCheck()
-	if !modeNeedsTor() || torIsPaused() {
+	// fast keeps tor for its rooms, hidden chats, first contact and public
+	// relays: a tor that stalls there gets the stall rule's bounce, and
+	// nothing else of private's watch
+	fast := !modeNeedsTor()
+	if torIsPaused() {
 		return ""
 	}
 	// no network: nothing can get through, and a rescue then only spends
@@ -475,11 +473,22 @@ func routeNeedsRescue(now time.Time) string {
 	// before routeMu: it takes mu
 	up := st == "off" && torUp()
 	live := netValidated()
+	// a network android validated, no bridges: there, or where the route
+	// carried lately, a stall may be judged fast. a cold start on a
+	// censored or a bridged network keeps the slower rules
+	valid := live
 	since := netSince()
 	stallWhy := torStallWhy(now)
-	onionStep := ""
-	if stallWhy == "" && (st == "bootstrapped" || st == "publishing" || st == "reachable") {
-		onionStep = onionStepWhy(now)
+	carried := torCarriedWithin(now, time.Minute)
+	ready := st == "bootstrapped" || st == "publishing" || st == "reachable"
+	if fast {
+		if stallWhy == "" || !ready || !valid || !torUp() {
+			return ""
+		}
+		if !fastStallDue(now) {
+			return ""
+		}
+		return stallWhy
 	}
 
 	routeMu.Lock()
@@ -499,20 +508,12 @@ func routeNeedsRescue(now time.Time) string {
 		// rule waits on two relays failing and a minute, and its first
 		// step, new circuits, builds them on the same stuck guard path.
 		// straight to the bounce, under the same gaps
-		if why := stallWhy; why != "" {
+		if why := stallWhy; why != "" && (valid || provenHereLately(now, since)) {
 			if !gapOver {
 				return ""
 			}
-			// a bounce in this spell did not help: the guard is the trouble
-			if rescues > 0 {
-				why = guardWhy + why
-			}
 			noteRescue(now, live)
 			return why
-		}
-		// tor carries, our onions do not: tor's onion state or its guard
-		if onionStep != "" {
-			return onionStep
 		}
 		dead := deadWait
 		if dead == 0 {
@@ -543,6 +544,13 @@ func routeNeedsRescue(now time.Time) string {
 			}
 		}
 		if !gapOver {
+			return ""
+		}
+		// tor opened streams to our relays within the last minute: it
+		// carries, and what fails is past it. a bounce cannot mend that,
+		// and on a real tor it turned a guard that half worked into one
+		// that carried nothing for two minutes (TOR-BULLETPROOF.md)
+		if carried {
 			return ""
 		}
 		why := "tor says ready but every relay has failed for " + failing
@@ -959,8 +967,6 @@ func networkChanged() {
 	}
 	// a snowflake client keeps the nat type it found on the old network
 	dropSnowflakeClients()
-	// a new address and path: a guard taken out on the old one comes back
-	go guardBack()
 	routeFreshNetwork()
 	// what proved the old network proves nothing about this one
 	routeBump()

@@ -680,14 +680,22 @@ func TestLoadTor(t *testing.T) {
 		routeNoteOK()
 		var bounceAt atomic.Int64
 		t3 := time.Now()
+		// LT_STICKY=1: the guard stays bad across the bounce, as on a real
+		// tor (TOR-BULLETPROOF run 1 phase B): the bounce cuts what was
+		// open, and tor finds the next guard by itself 2 min later
+		sticky := os.Getenv("LT_STICKY") == "1"
 		rescueBounce = func(why string) {
 			if !bounceAt.CompareAndSwap(0, time.Now().UnixNano()) {
 				return
 			}
-			note("3 stall: bounce (%s) %s after the stall began", why, time.Since(t3).Round(time.Second))
+			note("3 stall: bounce (%s) %s after the stall began, sticky %t", why, time.Since(t3).Round(time.Second), sticky)
 			routeBump()
-			tr.setHole(false)
 			tr.cut()
+			if sticky {
+				time.AfterFunc(2*time.Minute, func() { tr.setHole(false) })
+			} else {
+				tr.setHole(false)
+			}
 			relayClearBenches()
 			kickRelays()
 		}

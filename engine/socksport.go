@@ -136,12 +136,18 @@ func torDialCtx(d *tor.Dialer) func(ctx context.Context, network, addr string) (
 	if cd, ok := d.Dialer.(proxy.ContextDialer); ok {
 		dial = cd.DialContext
 	}
-	// every stream's outcome goes to torhealth
+	// the outcome of every stream to our relays goes to torhealth
 	return func(ctx context.Context, network, addr string) (net.Conn, error) {
-		id := torDialBegin(time.Now())
+		own := ownRelayAddr(addr)
+		var id int64
+		if own {
+			id = torDialBegin(time.Now())
+		}
 		c, err := dial(ctx, network, addr)
-		torDialEnd(id)
-		torDialNote(addr, err, ctx)
+		if own {
+			torDialEnd(id)
+			torDialNote(addr, err, ctx)
+		}
 		return c, err
 	}
 }

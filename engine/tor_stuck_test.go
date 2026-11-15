@@ -35,9 +35,6 @@ type fakeControl struct {
 	circ atomic.Int32
 	mu   sync.Mutex
 	cmds []string
-	// entry-guards' answer, and ExcludeNodes as set
-	guards string
-	excl   string
 }
 
 // the setconf and resetconf lines it was sent, in order
@@ -85,20 +82,6 @@ func (f *fakeControl) handle(c net.Conn) {
 			fmt.Fprint(c, "250-PROTOCOLINFO 1\r\n250-AUTH METHODS=NULL\r\n250-VERSION Tor=\"0.4.9.5\"\r\n250 OK\r\n")
 		case strings.HasPrefix(cmd, "GETINFO STATUS/CIRCUIT-ESTABLISHED"):
 			fmt.Fprintf(c, "250-status/circuit-established=%d\r\n250 OK\r\n", f.circ.Load())
-		case strings.HasPrefix(cmd, "GETINFO ENTRY-GUARDS"):
-			f.mu.Lock()
-			g := f.guards
-			f.mu.Unlock()
-			fmt.Fprintf(c, "250+entry-guards=\r\n%s\r\n.\r\n250 OK\r\n", g)
-		case strings.HasPrefix(cmd, "GETCONF EXCLUDENODES"):
-			f.mu.Lock()
-			x := f.excl
-			f.mu.Unlock()
-			if x == "" {
-				fmt.Fprint(c, "250 ExcludeNodes\r\n")
-			} else {
-				fmt.Fprintf(c, "250 ExcludeNodes=%s\r\n", x)
-			}
 		case strings.HasPrefix(cmd, "GETINFO STATUS/BOOTSTRAP-PHASE"):
 			f.polls.Add(1)
 			fmt.Fprintf(c, "250-status/bootstrap-phase=NOTICE BOOTSTRAP PROGRESS=%d TAG=x SUMMARY=\"x\"\r\n250 OK\r\n", f.pct.Load())
@@ -106,12 +89,6 @@ func (f *fakeControl) handle(c net.Conn) {
 			if strings.HasPrefix(cmd, "SETCONF") || strings.HasPrefix(cmd, "RESETCONF") || strings.HasPrefix(cmd, "SIGNAL") {
 				f.mu.Lock()
 				f.cmds = append(f.cmds, cmd)
-				if strings.HasPrefix(cmd, "SETCONF EXCLUDENODES=") {
-					f.excl = strings.TrimSpace(line)[len("SETCONF ExcludeNodes="):]
-				}
-				if strings.HasPrefix(cmd, "RESETCONF EXCLUDENODES") {
-					f.excl = ""
-				}
 				f.mu.Unlock()
 			}
 			if strings.Contains(cmd, "BRIDGE") {

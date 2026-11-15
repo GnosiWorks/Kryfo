@@ -19,7 +19,8 @@ func TestSocksCodeReadsTorsExtendedErrors(t *testing.T) {
 		{nil, 0},
 		{errors.New("socks connect tcp 127.0.0.1:9050->x.onion:80: unknown error unknown code: 240"), 0xF0},
 		{errors.New("socks connect tcp a->b: unknown error unknown code: 247"), 0xF7},
-		{errors.New("socks connect tcp a->b: unknown error host unreachable"), 0},
+		{errors.New("socks connect tcp a->b: unknown error host unreachable"), 4},
+		{errors.New("socks connect tcp a->b: unknown error TTL expired"), 6},
 		{context.DeadlineExceeded, 0},
 	} {
 		if got := socksCode(c.err); got != c.want {
@@ -103,46 +104,11 @@ func TestOnionSpellKinds(t *testing.T) {
 	}
 }
 
-// the guard step at most once in its gap; tor's onion bookkeeping gets none
-func TestOnionStepsKeepTheirGaps(t *testing.T) {
-	torHealthClear()
-	defer torHealthClear()
-	onionSteps.Lock()
-	onionSteps.swapAt = time.Time{}
-	onionSteps.Unlock()
-	t0 := time.Now()
-	for i := 0; i < onionStuckFails; i++ {
-		torDialNoteAt("a.onion:80", errors.New("unknown error unknown code: 242"), t0)
-	}
-	torDialNoteAt("public.example:443", nil, t0.Add(time.Second))
-	if w := onionStepWhy(t0.Add(onionStuckFor)); w != "" {
-		t.Fatalf("a step for tor's onion bookkeeping: %q", w)
-	}
-	torDialNoteAt("a.onion:80", nil, t0.Add(2*time.Minute))
-	t1 := t0.Add(3 * time.Minute)
-	for i := 0; i < onionStuckFails; i++ {
-		torDialNoteAt("a.onion:80", errors.New("i/o timeout"), t1)
-	}
-	torDialNoteAt("public.example:443", nil, t1.Add(time.Second))
-	at := t1.Add(onionStuckFor)
-	if w := onionStepWhy(at); !strings.HasPrefix(w, guardSwapWhy) {
-		t.Fatalf("first step %q", w)
-	}
-	if w := onionStepWhy(at.Add(10 * time.Second)); w != "" {
-		t.Fatalf("again inside the gap: %q", w)
-	}
-	if w := onionStepWhy(at.Add(guardOutGap)); !strings.HasPrefix(w, guardSwapWhy) {
-		t.Fatalf("not again after the gap: %q", w)
-	}
-}
-
-// a tor that opens no stream is bounced from the route watch at once, not
-// after the relays' spell and its new-circuits step, and only under the
-// rescue gaps: a second stall in the same gap waits
 func TestRouteWatchBouncesAStalledTor(t *testing.T) {
 	useStandIns(t, modePrivate, nil)
 	setRelays([]string{ownOnion, "wss://pub1.example"})
 	resetRoute(t, "reachable", 100)
+	validWifi(t)
 	routeBump()
 	defer torHealthReset()
 	t0 := time.Now()
@@ -167,11 +133,6 @@ func TestRouteWatchBouncesAStalledTor(t *testing.T) {
 	}
 	if why := routeNeedsRescue(t0.Add(2*torStallFor + time.Second)); why != "" {
 		t.Fatalf("bounced again inside the gap: %s", why)
-	}
-	// past the gap, the stall outlived the bounce: the guard step
-	why = routeNeedsRescue(t0.Add(torStallFor + rescueGap(1)*2))
-	if !strings.HasPrefix(why, guardWhy) {
-		t.Fatalf("a stall after a bounce got %q", why)
 	}
 }
 
@@ -258,76 +219,121 @@ func torHealthClear() {
 	torHealthReset()
 }
 
-func TestPrimaryGuardIsTheFirstUp(t *testing.T) {
-	a, b := strings.Repeat("A", 40), strings.Repeat("B", 40)
-	v := "$" + a + "~one down\n$" + b + "~two up\n$" + strings.Repeat("C", 40) + "~three up"
-	if g := primaryGuard(v); g != b {
-		t.Fatalf("got %q", g)
+func TestFastBouncesAStalledTor(t *testing.T) {
+	useStandIns(t, modeBalanced, nil)
+	resetRoute(t, "reachable", 100)
+	validWifi(t)
+	mu.Lock()
+	oldNode, oldAddr := torNode, myAddr
+	torNode, myAddr = &tor.Tor{}, "abc.onion"
+	mu.Unlock()
+	t.Cleanup(func() {
+		mu.Lock()
+		torNode, myAddr = oldNode, oldAddr
+		mu.Unlock()
+	})
+	torHealthClear()
+	defer torHealthClear()
+	fastStall.Lock()
+	fastStall.at, fastStall.n = time.Time{}, 0
+	fastStall.Unlock()
+	t0 := time.Now()
+	fail := errors.New("i/o timeout")
+	for i := 0; i < torStallFails; i++ {
+		torDialNoteAt("ours.onion:80", fail, t0)
 	}
-	if g := primaryGuard("$" + a + "~one never-connected"); g != "" {
-		t.Fatalf("got %q from none up", g)
+	if why := routeNeedsRescue(t0.Add(torStallFor)); !strings.HasPrefix(why, "tor opened no stream") {
+		t.Fatalf("fast, stalled tor: %q", why)
+	}
+	if why := routeNeedsRescue(t0.Add(torStallFor + 30*time.Second)); why != "" {
+		t.Fatalf("again inside the gap: %q", why)
+	}
+	if why := routeNeedsRescue(t0.Add(torStallFor + rescueGap(1))); why == "" {
+		t.Fatalf("not again after the gap")
 	}
 }
 
-// a stall that outlives a bounce takes the guard out for a while, once in
-// guardOutGap, never over someone else's exclusion, and a new network
-// brings it back
-func TestStallAfterABounceTakesTheGuardOut(t *testing.T) {
-	f := newFakeControl(t, 100)
-	fakeTor(t, f.port())
-	g := strings.Repeat("D", 40)
-	f.mu.Lock()
-	f.guards = "$" + g + "~d up"
-	f.mu.Unlock()
-	guardOut.Lock()
-	guardOut.at, guardOut.fp = time.Time{}, ""
-	guardOut.Unlock()
-	t.Cleanup(func() {
-		guardOut.Lock()
-		guardOut.at, guardOut.fp = time.Time{}, ""
-		if guardOut.timer != nil {
-			guardOut.timer.Stop()
+// only our relays speak for tor: a peer's door, a public relay or a far end
+// that answered (refused, no descriptor) say nothing; a relay that answers on
+// a live socket says tor carries
+func TestOnlyOurRelaysSpeakForTor(t *testing.T) {
+	useStandIns(t, modePrivate, nil)
+	setRelays([]string{"ws://ours.onion", "wss://pub1.example"})
+	torHealthClear()
+	defer torHealthClear()
+	if !ownRelayAddr("ours.onion:80") || ownRelayAddr("peerdoor.onion:80") {
+		t.Fatalf("own relay hosts misread")
+	}
+	t0 := time.Now()
+	refused := errors.New("socks connect tcp a->b: unknown error connection refused")
+	noDesc := errors.New("socks connect tcp a->b: unknown error unknown code: 240")
+	for i := 0; i < 10; i++ {
+		torDialNoteAt("ours.onion:80", refused, t0)
+		torDialNoteAt("ours.onion:80", noDesc, t0)
+	}
+	if d := torStalledAt(t0.Add(time.Hour)); d != 0 {
+		t.Fatalf("far-end answers read as a stalled tor")
+	}
+	ttl := errors.New("socks connect tcp a->b: unknown error TTL expired")
+	for i := 0; i < torStallFails; i++ {
+		torDialNoteAt("ours.onion:80", ttl, t0)
+	}
+	if d := torStalledAt(t0.Add(torStallFor)); d == 0 {
+		t.Fatalf("tor's own timeouts not read as a stall")
+	}
+	torHealthAliveAt("ws://ours.onion", t0.Add(time.Second))
+	if d := torStalledAt(t0.Add(time.Hour)); d != 0 {
+		t.Fatalf("a live socket's answer did not end it")
+	}
+}
+
+// every relay failing while tor opened a stream to one of ours within the
+// minute: no bounce, which would only cut what still carries
+func TestNoRelaySpellBounceWhileTorCarries(t *testing.T) {
+	useStandIns(t, modePrivate, nil)
+	setRelays([]string{ownOnion, "wss://pub1.example", "wss://pub2.example"})
+	resetRoute(t, "publishing", 100)
+	routeBump()
+	t0 := time.Now()
+	for now := t0; now.Before(t0.Add(30 * time.Minute)); now = now.Add(10 * time.Second) {
+		for _, u := range []string{ownOnion, "wss://pub1.example", "wss://pub2.example"} {
+			failAtClock(now, u)
 		}
-		guardOut.Unlock()
-	})
-	guardTakeOut()
-	f.mu.Lock()
-	x := f.excl
-	f.mu.Unlock()
-	if x != "$"+g {
-		t.Fatalf("ExcludeNodes %q after the step", x)
+		torDialNoteAt("ours.onion:80", nil, now)
+		why := routeNeedsRescue(now)
+		if why != "" && !strings.HasPrefix(why, circuitsWhy) && !strings.HasPrefix(why, probeWhy) {
+			t.Fatalf("bounced while tor carried: %s", why)
+		}
 	}
-	// once in the gap
-	f.mu.Lock()
-	f.excl = ""
-	f.mu.Unlock()
-	guardTakeOut()
-	f.mu.Lock()
-	x = f.excl
-	f.excl = "$" + g
-	f.mu.Unlock()
-	if x != "" {
-		t.Fatalf("taken out twice in the gap")
+}
+
+// a wifi android validated, put back after the test
+func validWifi(t *testing.T) {
+	t.Helper()
+	netInfoMu.Lock()
+	old := netInfoNow
+	netInfoMu.Unlock()
+	setNetDetailForTest(netInfo{On: true, Validated: true, Kind: "wifi", Net: 7, known: true})
+	t.Cleanup(func() { setNetDetailForTest(old) })
+}
+
+// a network android has not validated (a cold start somewhere censored, a
+// sign-in page) keeps the slower rules: no fast stall bounce
+func TestNoStallBounceOffAValidatedNetwork(t *testing.T) {
+	useStandIns(t, modePrivate, nil)
+	setRelays([]string{ownOnion})
+	resetRoute(t, "reachable", 100)
+	netInfoMu.Lock()
+	old := netInfoNow
+	netInfoMu.Unlock()
+	setNetDetailForTest(netInfo{On: true, Validated: false, Kind: "wifi", Net: 7, known: true})
+	t.Cleanup(func() { setNetDetailForTest(old) })
+	routeBump()
+	t0 := time.Now()
+	for i := 0; i < torStallFails; i++ {
+		torDialNoteAt("ours.onion:80", errors.New("i/o timeout"), t0)
 	}
-	guardBack()
-	f.mu.Lock()
-	x = f.excl
-	f.mu.Unlock()
-	if x != "" {
-		t.Fatalf("not back: %q", x)
-	}
-	// someone else's exclusion is left alone
-	guardOut.Lock()
-	guardOut.at = time.Time{}
-	guardOut.Unlock()
-	f.mu.Lock()
-	f.excl = "{de}"
-	f.mu.Unlock()
-	guardTakeOut()
-	f.mu.Lock()
-	x = f.excl
-	f.mu.Unlock()
-	if x != "{de}" {
-		t.Fatalf("someone else's exclusion became %q", x)
+	if why := routeNeedsRescue(t0.Add(torStallFor)); strings.HasPrefix(why, "tor opened no stream") {
+		t.Fatalf("stall bounce on a network nobody validated: %s", why)
 	}
 }
