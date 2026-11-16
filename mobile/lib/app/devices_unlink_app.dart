@@ -301,8 +301,9 @@ Completer<void>? _linkedClosed;
 /// this linked device ends: its last word to the phone sealed first (but
 /// for a removal, which the phone made), then everything erased, then the
 /// word handed to a relay until one takes it, and the page says what
-/// happened
-Future<void> _linkedEnds(LinkedEnd why) async {
+/// happened. [page] false: no page, the app ends once the word went (the
+/// settings wipe on a linked computer)
+Future<void> _linkedEnds(LinkedEnd why, {bool page = true}) async {
   // a removal holds every send at once, a second end too
   if (why == LinkedEnd.removed && linkedRole) _linkRemovedNow();
   if (!linkedRole || haloWiping || deviceUnlinked.value != null) return;
@@ -322,22 +323,23 @@ Future<void> _linkedEnds(LinkedEnd why) async {
   }
   _linkedTimer?.cancel();
   _onlineTimer?.cancel();
-  deviceUnlinked.value = why;
+  if (page) deviceUnlinked.value = why;
   final told = last;
   final closed = _linkedClosed = Completer<void>();
+  final wait = page ? kLinkedWordWait : kWipeTellWait;
   final fake = linkedWipeForTest;
   final wipe = fake != null
       ? fake()
       : wipeHalo(
-          stay: true,
-          tellWait: kLinkedWordWait,
+          stay: page,
+          tellWait: wait,
           afterErase: told == null || send == null
               ? null
               : () async {
                   final went = await send.handLastUntil(
                     kMainIdent,
                     told,
-                    most: kLinkedWordWait,
+                    most: wait,
                     stop: closed.future,
                   );
                   if (!went) dlog('devices: the last word did not go');
@@ -346,6 +348,10 @@ Future<void> _linkedEnds(LinkedEnd why) async {
   _linkedWipe = wipe;
   await wipe;
 }
+
+/// a linked computer's wipe from settings: the same last word as its own
+/// unlink, then the erase, and the app ends as a wipe does
+Future<void> linkedWipeHere() => _linkedEnds(LinkedEnd.self, page: false);
 
 // a send loop for a linked device's last word alone: no listens, no pump
 DeviceSend _wordSend(DeviceState ds) {
