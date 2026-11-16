@@ -6721,6 +6721,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bridgesThroughABridge => 'از راه یک پل';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'در حال درخواست یک پل تازه از پروژه‌ی Tor';
+
+  @override
   String get bridgesBuiltIn => 'داخلی';
 
   @override

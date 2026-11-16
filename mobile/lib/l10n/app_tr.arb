@@ -371,6 +371,7 @@
   "transportBridgePhase": "Aşama",
   "bridgesAsleepBetweenCheckIns": "Kontroller arasında uykuda",
   "bridgesThroughABridge": "Bir köprü üzerinden",
+  "bridgesAskingForAFreshBridge": "Tor Projesinden yeni bir köprü isteniyor",
   "bridgesBuiltIn": "yerleşik",
   "transportBridgeMethod": "Yöntem",
   "bridgesPointAtTheBridge": "Kamerayı köprünün QR koduna tut",

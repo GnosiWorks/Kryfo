@@ -6682,6 +6682,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get bridgesThroughABridge => 'Lewat jembatan';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Meminta jembatan baru ke Tor Project';
+
+  @override
   String get bridgesBuiltIn => 'bawaan';
 
   @override

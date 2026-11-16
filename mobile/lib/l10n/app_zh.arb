@@ -371,6 +371,7 @@
   "transportBridgePhase": "阶段",
   "bridgesAsleepBetweenCheckIns": "两次查收之间休眠中",
   "bridgesThroughABridge": "经由网桥",
+  "bridgesAskingForAFreshBridge": "正在向 Tor 项目请求新的网桥",
   "bridgesBuiltIn": "内置",
   "transportBridgeMethod": "方式",
   "bridgesPointAtTheBridge": "对准网桥的 QR 码",

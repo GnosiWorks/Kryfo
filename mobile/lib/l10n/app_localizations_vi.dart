@@ -6682,6 +6682,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bridgesThroughABridge => 'Qua cầu nối';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Đang xin Dự án Tor một cầu nối mới';
+
+  @override
   String get bridgesBuiltIn => 'có sẵn';
 
   @override

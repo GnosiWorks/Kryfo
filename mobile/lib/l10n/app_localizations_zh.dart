@@ -6682,6 +6682,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bridgesThroughABridge => '经由网桥';
 
   @override
+  String get bridgesAskingForAFreshBridge => '正在向 Tor 项目请求新的网桥';
+
+  @override
   String get bridgesBuiltIn => '内置';
 
   @override
@@ -18526,6 +18529,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get bridgesThroughABridge => '透過橋接';
+
+  @override
+  String get bridgesAskingForAFreshBridge => '正在向 Tor 專案請求新的橋接';
 
   @override
   String get bridgesBuiltIn => '內建';

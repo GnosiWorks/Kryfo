@@ -6821,6 +6821,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bridgesThroughABridge => 'Через мост';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Просим у проекта Tor новый мост';
+
+  @override
   String get bridgesBuiltIn => 'встроенный';
 
   @override

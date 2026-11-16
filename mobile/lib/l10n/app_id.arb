@@ -371,6 +371,7 @@
   "transportBridgePhase": "Fase",
   "bridgesAsleepBetweenCheckIns": "Tidur di antara pengecekan",
   "bridgesThroughABridge": "Lewat jembatan",
+  "bridgesAskingForAFreshBridge": "Meminta jembatan baru ke Tor Project",
   "bridgesBuiltIn": "bawaan",
   "transportBridgeMethod": "Metode",
   "bridgesPointAtTheBridge": "Arahkan ke kode QR jembatan",

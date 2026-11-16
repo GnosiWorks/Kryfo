@@ -11548,6 +11548,12 @@ abstract class AppLocalizations {
   /// **'Through a bridge'**
   String get bridgesThroughABridge;
 
+  /// bridge_mode.dart: tor connected, asking moat for fresh webtunnel lines
+  ///
+  /// In en, this message translates to:
+  /// **'Asking the Tor Project for a fresh bridge'**
+  String get bridgesAskingForAFreshBridge;
+
   /// screens/bridges_screen.dart
   ///
   /// In en, this message translates to:

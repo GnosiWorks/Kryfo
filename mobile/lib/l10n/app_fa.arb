@@ -371,6 +371,7 @@
   "transportBridgePhase": "مرحله",
   "bridgesAsleepBetweenCheckIns": "در خواب، بین سرکشی‌ها",
   "bridgesThroughABridge": "از راه یک پل",
+  "bridgesAskingForAFreshBridge": "در حال درخواست یک پل تازه از پروژه‌ی Tor",
   "bridgesBuiltIn": "داخلی",
   "transportBridgeMethod": "روش",
   "bridgesPointAtTheBridge": "دوربین را رو به کد QR پل بگیرید",

@@ -371,6 +371,7 @@
   "transportBridgePhase": "Phase",
   "bridgesAsleepBetweenCheckIns": "En veille entre deux relevés",
   "bridgesThroughABridge": "Par un pont",
+  "bridgesAskingForAFreshBridge": "Kryfo demande un nouveau pont au Projet Tor",
   "bridgesBuiltIn": "intégré",
   "transportBridgeMethod": "Méthode",
   "bridgesPointAtTheBridge": "Visez le code QR du pont",

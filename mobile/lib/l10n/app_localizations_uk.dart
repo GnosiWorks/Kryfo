@@ -6818,6 +6818,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get bridgesThroughABridge => 'Через міст';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Просимо в проєкту Tor новий міст';
+
+  @override
   String get bridgesBuiltIn => 'вбудований';
 
   @override

@@ -371,6 +371,7 @@
   "transportBridgePhase": "المرحلة",
   "bridgesAsleepBetweenCheckIns": "نائم بين مرات التفقّد",
   "bridgesThroughABridge": "عبر جسر",
+  "bridgesAskingForAFreshBridge": "جارٍ طلب جسر جديد من مشروع Tor",
   "bridgesBuiltIn": "مدمج",
   "transportBridgeMethod": "الطريقة",
   "bridgesPointAtTheBridge": "وجّه الكاميرا إلى رمز QR الخاص بالجسر",

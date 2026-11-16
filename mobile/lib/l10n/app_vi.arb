@@ -371,6 +371,7 @@
   "transportBridgePhase": "Giai đoạn",
   "bridgesAsleepBetweenCheckIns": "Đang nghỉ giữa các lần kiểm tra",
   "bridgesThroughABridge": "Qua cầu nối",
+  "bridgesAskingForAFreshBridge": "Đang xin Dự án Tor một cầu nối mới",
   "bridgesBuiltIn": "có sẵn",
   "transportBridgeMethod": "Phương thức",
   "bridgesPointAtTheBridge": "Hướng camera vào mã QR của cầu nối",
