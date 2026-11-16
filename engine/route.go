@@ -92,7 +92,6 @@ func routeAliveOn(gen int64, u string) {
 	if !modeNeedsTor() || atomic.LoadInt32(&bounceOff) == 1 {
 		return
 	}
-	torHealthAlive(u)
 	if routeNoteOKAt(gen) {
 		routeAnswered(u, gen)
 		txMu.Lock()
@@ -479,7 +478,6 @@ func routeNeedsRescue(now time.Time) string {
 	valid := live
 	since := netSince()
 	stallWhy := torStallWhy(now)
-	carried := torCarriedWithin(now, time.Minute)
 	ready := st == "bootstrapped" || st == "publishing" || st == "reachable"
 	if fast {
 		if stallWhy == "" || !ready || !valid || !torUp() {
@@ -544,13 +542,6 @@ func routeNeedsRescue(now time.Time) string {
 			}
 		}
 		if !gapOver {
-			return ""
-		}
-		// tor opened streams to our relays within the last minute: it
-		// carries, and what fails is past it. a bounce cannot mend that,
-		// and on a real tor it turned a guard that half worked into one
-		// that carried nothing for two minutes (TOR-BULLETPROOF.md)
-		if carried {
 			return ""
 		}
 		why := "tor says ready but every relay has failed for " + failing

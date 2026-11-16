@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
-// tor's health as the streams to our own relays see it: every dial through
-// tor to one of them ends in a stream opened or a failure, and a relay that
-// answers on a live socket says tor carries. none of it needs the control
-// port, so it still speaks when the port is wedged. a peer's door, a knock,
+// tor's health as the new streams to our own relays see it: every dial
+// through tor to one of them ends in a stream opened or a failure. live
+// sockets answering prove only the circuits tor built before: on a real tor
+// whose guard went bad the old circuits kept carrying while no new one
+// opened, for as long as we watched. none of it needs the control port, so
+// it still speaks when the port is wedged. a peer's door, a knock,
 // a public relay or an update do not count: an offline contact must not be
 // able to bounce our tor. kept in memory only, times and counts, never a
 // target: what a stream failed on is a socks code. the route watch reads it
@@ -39,6 +41,8 @@ var torHealth struct {
 	nextID   int64
 	// the route's start: a dial begun before it went on the old route
 	since time.Time
+	// the last kick for a tor that carried again
+	lastBackKick time.Time
 }
 
 // a dial through tor begins; its id ends it
@@ -162,19 +166,6 @@ func ownRelayAddr(addr string) bool {
 	return false
 }
 
-// relay u answered on a live socket through tor: tor carries
-func torHealthAlive(u string) {
-	torHealthAliveAt(u, time.Now())
-}
-
-func torHealthAliveAt(u string, now time.Time) {
-	host := u
-	if p, err := url.Parse(u); err == nil && p.Hostname() != "" {
-		host = p.Hostname()
-	}
-	torDialNoteAt(host+":0", nil, now)
-}
-
 func torDialNoteAt(addr string, err error, now time.Time) {
 	host := addr
 	if h, _, ok := strings.Cut(addr, ":"); ok {
@@ -184,6 +175,12 @@ func torDialNoteAt(addr string, err error, now time.Time) {
 	torHealth.Lock()
 	defer torHealth.Unlock()
 	if err == nil {
+		// tor carries again after a stall: the runners backing off from
+		// it dial now, not when their naps end
+		if torHealth.fails >= torStallFails && now.Sub(torHealth.lastBackKick) >= time.Minute {
+			torHealth.lastBackKick = now
+			go torCarriesAgain()
+		}
 		torHealth.lastOK = now
 		torHealth.fails, torHealth.firstFail = 0, time.Time{}
 		if onion {
@@ -327,9 +324,8 @@ func fastStallDue(now time.Time) bool {
 	return true
 }
 
-// tor opened a stream to one of our relays within d of now
-func torCarriedWithin(now time.Time, d time.Duration) bool {
-	torHealth.Lock()
-	defer torHealth.Unlock()
-	return !torHealth.lastOK.IsZero() && now.Sub(torHealth.lastOK) < d
+// a var for the tests
+var torCarriesAgain = func() {
+	relayClearBenches()
+	kickRelays()
 }

@@ -215,6 +215,7 @@ func torHealthClear() {
 	torHealth.Lock()
 	torHealth.lastOK, torHealth.lastOnionOK = time.Time{}, time.Time{}
 	torHealth.inFlight = nil
+	torHealth.lastBackKick = time.Time{}
 	torHealth.Unlock()
 	torHealthReset()
 }
@@ -254,8 +255,8 @@ func TestFastBouncesAStalledTor(t *testing.T) {
 }
 
 // only our relays speak for tor: a peer's door, a public relay or a far end
-// that answered (refused, no descriptor) say nothing; a relay that answers on
-// a live socket says tor carries
+// that answered (refused, no descriptor) say nothing; a new stream says tor
+// carries
 func TestOnlyOurRelaysSpeakForTor(t *testing.T) {
 	useStandIns(t, modePrivate, nil)
 	setRelays([]string{"ws://ours.onion", "wss://pub1.example"})
@@ -281,29 +282,9 @@ func TestOnlyOurRelaysSpeakForTor(t *testing.T) {
 	if d := torStalledAt(t0.Add(torStallFor)); d == 0 {
 		t.Fatalf("tor's own timeouts not read as a stall")
 	}
-	torHealthAliveAt("ws://ours.onion", t0.Add(time.Second))
+	torDialNoteAt("ours.onion:80", nil, t0.Add(time.Second))
 	if d := torStalledAt(t0.Add(time.Hour)); d != 0 {
-		t.Fatalf("a live socket's answer did not end it")
-	}
-}
-
-// every relay failing while tor opened a stream to one of ours within the
-// minute: no bounce, which would only cut what still carries
-func TestNoRelaySpellBounceWhileTorCarries(t *testing.T) {
-	useStandIns(t, modePrivate, nil)
-	setRelays([]string{ownOnion, "wss://pub1.example", "wss://pub2.example"})
-	resetRoute(t, "publishing", 100)
-	routeBump()
-	t0 := time.Now()
-	for now := t0; now.Before(t0.Add(30 * time.Minute)); now = now.Add(10 * time.Second) {
-		for _, u := range []string{ownOnion, "wss://pub1.example", "wss://pub2.example"} {
-			failAtClock(now, u)
-		}
-		torDialNoteAt("ours.onion:80", nil, now)
-		why := routeNeedsRescue(now)
-		if why != "" && !strings.HasPrefix(why, circuitsWhy) && !strings.HasPrefix(why, probeWhy) {
-			t.Fatalf("bounced while tor carried: %s", why)
-		}
+		t.Fatalf("a new stream did not end it")
 	}
 }
 
@@ -335,5 +316,37 @@ func TestNoStallBounceOffAValidatedNetwork(t *testing.T) {
 	}
 	if why := routeNeedsRescue(t0.Add(torStallFor)); strings.HasPrefix(why, "tor opened no stream") {
 		t.Fatalf("stall bounce on a network nobody validated: %s", why)
+	}
+}
+
+// tor carrying again after a stall kicks the waiting runners, once a minute
+func TestTorBackKicksTheRunners(t *testing.T) {
+	torHealthClear()
+	defer torHealthClear()
+	kicks := make(chan struct{}, 4)
+	old := torCarriesAgain
+	torCarriesAgain = func() { kicks <- struct{}{} }
+	t.Cleanup(func() { torCarriesAgain = old })
+	torHealth.Lock()
+	torHealth.lastBackKick = time.Time{}
+	torHealth.Unlock()
+	t0 := time.Now()
+	for i := 0; i < torStallFails; i++ {
+		torDialNoteAt("ours.onion:80", errors.New("i/o timeout"), t0)
+	}
+	torDialNoteAt("ours.onion:80", nil, t0.Add(time.Second))
+	select {
+	case <-kicks:
+	case <-time.After(5 * time.Second):
+		t.Fatal("no kick when tor carried again")
+	}
+	for i := 0; i < torStallFails; i++ {
+		torDialNoteAt("ours.onion:80", errors.New("i/o timeout"), t0.Add(2*time.Second))
+	}
+	torDialNoteAt("ours.onion:80", nil, t0.Add(3*time.Second))
+	select {
+	case <-kicks:
+		t.Fatal("kicked twice in a minute")
+	case <-time.After(200 * time.Millisecond):
 	}
 }
