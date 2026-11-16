@@ -75,13 +75,14 @@ Future<void> get wipeShredding => _shredding;
 // settings. a wipe from the lock screen or from a quiet session makes no
 // network call at all. [afterErase] runs once the keys, prefs and files are
 // gone and before the engine is taken off the network (a linked device's
-// last word to its phone, sealed before the wipe began), a few seconds at
+// last word to its phone, sealed before the wipe began), [tellWait] at
 // most. [stay]: the process lives on for a page that says what happened,
 // and android's erase and the exit wait for [wipeFinish]. [thenLink]: a
 // computer's next run starts at onboarding's link to a phone
 Future<void> wipeHalo({
   bool releaseHandle = false,
   Future<void> Function()? afterErase,
+  Duration tellWait = kWipeTellWait,
   bool stay = false,
   bool thenLink = false,
 }) async {
@@ -134,7 +135,7 @@ Future<void> wipeHalo({
   final after = afterErase;
   if (after != null) {
     try {
-      await Future.any([after(), Future<void>.delayed(kWipeTellWait)]);
+      await Future.any([after(), Future<void>.delayed(tellWait)]);
     } catch (e) {
       dlog('wipe: the last word not sent (${e.runtimeType})');
     }

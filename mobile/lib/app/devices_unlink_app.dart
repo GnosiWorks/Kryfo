@@ -234,6 +234,7 @@ void linkedEndResetForTest() {
   _linkRemoved = false;
   _linkedEnding = false;
   _linkedWipe = null;
+  _linkedClosed = null;
   deviceUnlinked.value = null;
 }
 
@@ -289,9 +290,18 @@ Future<void>? _linkedWipe;
 /// goes on without it
 const kLinkedWordMost = Duration(seconds: 2);
 
+/// how long a linked device's last word is handed again, the erase done,
+/// until a relay takes it: at a start tor is often not up yet. the page's
+/// close cuts it short
+const kLinkedWordWait = Duration(seconds: 60);
+
+// completed by the unlinked page's close: the last word waits no more
+Completer<void>? _linkedClosed;
+
 /// this linked device ends: its last word to the phone sealed first (but
 /// for a removal, which the phone made), then everything erased, then the
-/// word handed to the relay, and the page says what happened
+/// word handed to a relay until one takes it, and the page says what
+/// happened
 Future<void> _linkedEnds(LinkedEnd why) async {
   // a removal holds every send at once, a second end too
   if (why == LinkedEnd.removed && linkedRole) _linkRemovedNow();
@@ -314,15 +324,23 @@ Future<void> _linkedEnds(LinkedEnd why) async {
   _onlineTimer?.cancel();
   deviceUnlinked.value = why;
   final told = last;
+  final closed = _linkedClosed = Completer<void>();
   final fake = linkedWipeForTest;
   final wipe = fake != null
       ? fake()
       : wipeHalo(
           stay: true,
+          tellWait: kLinkedWordWait,
           afterErase: told == null || send == null
               ? null
               : () async {
-                  await send.handLast(kMainIdent, told);
+                  final went = await send.handLastUntil(
+                    kMainIdent,
+                    told,
+                    most: kLinkedWordWait,
+                    stop: closed.future,
+                  );
+                  if (!went) dlog('devices: the last word did not go');
                 },
         );
   _linkedWipe = wipe;
@@ -344,6 +362,8 @@ DeviceSend _wordSend(DeviceState ds) {
 
 /// the page's close: once the erase is done, the app ends
 Future<void> _closeUnlinked() async {
+  final c = _linkedClosed;
+  if (c != null && !c.isCompleted) c.complete();
   try {
     await _linkedWipe;
   } catch (_) {

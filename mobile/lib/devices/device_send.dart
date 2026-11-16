@@ -1134,6 +1134,27 @@ class DeviceSend {
     }
   }
 
+  /// [last] handed again every [gap] until a relay took it, [most] at
+  /// most or until [stop] completes: true when it went
+  Future<bool> handLastUntil(
+    int ident,
+    DevLast last, {
+    Duration gap = const Duration(seconds: 3),
+    Duration most = const Duration(seconds: 60),
+    Future<void>? stop,
+  }) async {
+    final from = Stopwatch()..start();
+    var stopped = false;
+    unawaited(stop?.then((_) => stopped = true));
+    while (true) {
+      if (await handLast(ident, last)) return true;
+      final left = most - from.elapsed;
+      if (stopped || left <= Duration.zero) return false;
+      await Future.any([Future<void>.delayed(gap < left ? gap : left), ?stop]);
+      if (stopped) return false;
+    }
+  }
+
   /// my own [device] of [ident] is being removed: [frame] (my list without
   /// it) sealed on its session now and kept with where it goes, then handed
   /// to the relay until it took it, and again now and then until
