@@ -376,7 +376,7 @@ void main() {
 
   // ana's phone with her desk (4) on her list: the desk holds a session to
   // the phone, built from its KDB1
-  Future<_Phone> phone() async {
+  Future<_Phone> phone({bool second = false}) async {
     final lib = shim!;
     final db = await open();
     final anaKp = testKeyPair();
@@ -411,6 +411,12 @@ void main() {
       kMainIdent,
       _list(anaId, ana.registrationId, 4000, [
         (dev: 4, key: deskStore.identity.public, reg: deskStore.registrationId),
+        if (second)
+          (
+            dev: 5,
+            key: (await testStore()).identity.public,
+            reg: deskStore.registrationId + 1,
+          ),
       ]),
     );
     // bob's list names his computer (5), taken from his phone
@@ -755,6 +761,39 @@ void main() {
     const g = 'halo/1:{"u":"u-g","m":"hi all","g":"g1"}';
     await take(_oc('g:g1', g, n: ['hidden-one', 'old-one']));
     expect(w.apply.copies.single.$3, ['hidden-one', 'old-one']);
+  });
+
+  // linked audit S1: a read, a burn clock or a delete on one computer
+  // reaches my other computer through my phone, never back to the first
+  test('my phone passes a device\'s read, burn and delete on to my other '
+      'devices', () async {
+    if (skip()) return;
+    final w = await phone(second: true);
+    Future<void> take(String f) async =>
+        w.recv.receive(w.deskTag(opener: true), await w.seal(f));
+    await take(_op(4, 1, 'read', 'p:bob-quiet-river', {'t': 5}));
+    await take(
+      _op(4, 2, 'del', 'p:bob-quiet-river', {
+        'u': ['u-1'],
+      }),
+    );
+    expect(w.apply.ops.map((o) => o.$2), ['read', 'del']);
+    final out = [
+      for (final r in await w.db.query('dev_out', where: 'own = 1'))
+        (
+          r['device'],
+          jsonDecode((r['plain'] as String).split(':').skip(1).join(':')),
+        ),
+    ];
+    final to5 = [
+      for (final (d, j) in out)
+        if (d == 5 && j is Map && j['os'] is Map) (j['os'] as Map)['k'],
+    ];
+    expect(to5, ['read', 'del']);
+    expect([
+      for (final (d, j) in out)
+        if (d == 4 && j is Map && j['os'] is Map) j,
+    ], isEmpty);
   });
 
   // an ask as a device seals it
