@@ -1071,8 +1071,10 @@ void main() {
     var now = DateTime.fromMillisecondsSinceEpoch(ph.now);
     final w = _World(ph, d)..deviceClock = (() => now);
     w.startPhone();
+    var off = false;
     w.wire.before = (i) {
-      if (i == 8) {
+      if (i == 8 && !off) {
+        off = true;
         w.wire.up = false;
         now = now.add(const Duration(days: 15));
       }
