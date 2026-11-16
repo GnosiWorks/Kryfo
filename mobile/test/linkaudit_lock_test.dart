@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the linked audit's lock findings (0.6.3 LINKED-AUDIT.md L1, L2, L3): two
 // calls at once, a write or a read that fails, a clock that steps
+import 'dart:convert';
 import 'dart:io';
+
+import 'package:crypto/crypto.dart' show Hmac, sha256;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devices/linked_lock.dart';
@@ -109,5 +112,83 @@ void main() {
     // ntp sets it right: an hour back
     now = t0 + _hour + 60_000;
     expect(await l.check(), isNull, reason: 'a corrected clock wiped it');
+  });
+
+  // a start with the clock behind (a dead cmos battery, the other system of
+  // a dual boot wrote the rtc), then the fix forward: no end, and the count
+  // takes only the time that really passed
+  test('L3 a start with the clock behind, then the fix', () async {
+    final t0 = now;
+    await lock().start();
+    now = t0 + 2 * _hour;
+    final l = lock();
+    // the next start, hours behind
+    now = t0 - 5 * _hour;
+    expect(await l.check(), isNull);
+    now = t0 + 3 * _hour;
+    expect(await l.check(), isNull);
+    // a start years behind, then the fix
+    final l2 = lock();
+    now = DateTime.utc(2015).millisecondsSinceEpoch;
+    expect(await l2.check(), isNull);
+    now = t0 + 4 * _hour;
+    expect(await l2.check(), isNull);
+    // and 30 days later it still ends
+    now = t0 + 31 * Duration.millisecondsPerDay;
+    expect(await l2.check(), LinkedEnd.unused);
+  });
+
+  // the thief: offline, the clock set back at a restart to buy time. the
+  // steady clock counts while it runs, so the 30 days still end
+  test('L3 a clock set back at a start buys no time', () async {
+    const day = Duration.millisecondsPerDay;
+    var steady = 0;
+    LinkedLock run() => LinkedLock(
+      dir: () async => dir.path,
+      readKey: (k) async => keys[k],
+      writeKey: (k, v) async => keys[k] = v,
+      clock: () => now,
+      steady: () => steady,
+    );
+    final t0 = now;
+    await run().start();
+    now = t0 + 29 * day;
+    expect(await run().check(), isNull);
+    // a restart with the clock at day 1, then two days running
+    final l = run();
+    now = t0 + day;
+    expect(await l.check(), isNull);
+    now += 2 * day;
+    steady += 2 * day;
+    expect(await l.check(), LinkedEnd.unused);
+  });
+
+  test('L3 a clock set back by days while it runs still ends it', () async {
+    final l = lock();
+    await l.start();
+    final t0 = now;
+    now = t0 + 10 * Duration.millisecondsPerDay;
+    expect(await l.check(), isNull);
+    now = t0 + 2 * Duration.millisecondsPerDay;
+    expect(await l.check(), LinkedEnd.clock);
+  });
+
+  // a state the earlier version wrote still reads, under its own mac
+  test('the first form of the state still reads', () async {
+    final l = lock();
+    await l.start();
+    final f = File('${dir.path}/$kLinkedLockFile');
+    final key = base64Decode(keys[kLinkedLockKey]!);
+    final u = now, h = now + _hour;
+    final m = Hmac(
+      sha256,
+      key,
+    ).convert(utf8.encode('kryfo-linked-lock-v1|$u|$h'));
+    f.writeAsStringSync(
+      jsonEncode({'u': u, 'h': h, 'm': base64Encode(m.bytes)}),
+    );
+    now = h + _hour;
+    expect(await lock().check(), isNull);
+    expect((jsonDecode(f.readAsStringSync()) as Map)['v'], 2);
   });
 }
