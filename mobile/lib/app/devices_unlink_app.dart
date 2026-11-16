@@ -30,6 +30,7 @@ LinkedLock get linkedLock => _linkedLock ??= LinkedLock(
   dir: () async => (await getApplicationSupportDirectory()).path,
   readKey: (k) => secureStore.read(key: k),
   writeKey: (k, v) => secureStore.write(key: k, value: v),
+  log: dlog,
 );
 
 @visibleForTesting
@@ -189,8 +190,10 @@ void linkedUsed() {
     final LinkedEnd? end;
     try {
       end = await linkedLock.check();
-    } catch (_) {
-      return _linkedEnds(LinkedEnd.broken);
+    } catch (e) {
+      // not read for now: never an end, the next check asks again
+      dlog('devices: the lock state waits (${e.runtimeType})');
+      return;
     }
     if (end != null) return _linkedEnds(end);
     try {
@@ -207,8 +210,10 @@ Future<LinkedEnd?> _linkedPeek() async {
   if (!linkedRole) return null;
   try {
     return await _linkedStanding() ?? await linkedLock.check();
-  } catch (_) {
-    return LinkedEnd.broken;
+  } catch (e) {
+    // not read for now: the start goes on, the hourly check asks again
+    dlog('devices: the lock state waits (${e.runtimeType})');
+    return null;
   }
 }
 
@@ -266,8 +271,9 @@ Future<void> _linkedCheck() async {
   final LinkedEnd? end;
   try {
     end = await _linkedStanding() ?? await linkedLock.check();
-  } catch (_) {
-    return _linkedEnds(LinkedEnd.broken);
+  } catch (e) {
+    dlog('devices: the lock state waits (${e.runtimeType})');
+    return;
   }
   if (end != null) await _linkedEnds(end);
 }

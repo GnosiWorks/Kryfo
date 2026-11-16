@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// repros for the linked audit (0.6.3 LINKED-AUDIT.md L1, L2, L3). these
-// fail on purpose while the bugs stand: each names what a fixed lock does
+// the linked audit's lock findings (0.6.3 LINKED-AUDIT.md L1, L2, L3): two
+// calls at once, a write or a read that fails, a clock that steps
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -54,19 +54,47 @@ void main() {
   });
 
   // L2: a write that fails (disk full, a file another program holds) is not
-  // a lock state that does not read: check() throws and the caller wipes
+  // a lock state that does not read: nothing throws, nothing ends, and the
+  // next check that can write does
   test('L2 a write that fails is no end', () async {
     final l = lock();
     await l.start();
-    // a folder where the write's file goes: the write fails, the read works
-    Directory('${dir.path}/$kLinkedLockFile.new').createSync();
-    Object? got;
-    try {
-      got = await l.check();
-    } catch (e) {
-      got = e;
-    }
-    expect(got, isNull);
+    // the folder read only: every write fails, the read works
+    Process.runSync('chmod', ['a-w', dir.path]);
+    addTearDown(() => Process.runSync('chmod', ['u+w', dir.path]));
+    now += _hour;
+    expect(await l.check(), isNull);
+    await l.used();
+    expect(await l.check(), isNull);
+    Process.runSync('chmod', ['u+w', dir.path]);
+    now += _hour;
+    expect(await l.check(), isNull);
+    // written, and nothing a failed write left behind
+    expect(dir.listSync().map((e) => e.uri.pathSegments.last).toList(), [
+      kLinkedLockFile,
+    ]);
+  });
+
+  test('L2 a read that throws is held, not an end', () async {
+    var fail = false;
+    final logged = <String>[];
+    final l = LinkedLock(
+      dir: () async => dir.path,
+      readKey: (k) async {
+        if (fail) throw const FileSystemException('locked keyring');
+        return keys[k];
+      },
+      writeKey: (k, v) async => keys[k] = v,
+      clock: () => now++,
+      log: logged.add,
+      retryGap: Duration.zero,
+    );
+    await l.start();
+    fail = true;
+    await expectLater(l.check(), throwsA(isA<LinkedLockUnread>()));
+    expect(logged, hasLength(3));
+    fail = false;
+    expect(await l.check(), isNull);
   });
 
   // L3: one start with the clock ahead (a dual boot reading local time as
