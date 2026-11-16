@@ -659,8 +659,24 @@ void main() {
       await t.pump(_tick * 2);
       await f.match();
       expect(f.value.end, LinkEnd.full);
-      expect(c.said, isNot(contains('list')));
+      expect(c.said, isNot(contains('sign')));
       expect(h.signed, isEmpty);
+      f.dispose();
+    }
+    // linked audit A6: at the limit with this computer listed already (a
+    // leftover row): it says so, not "full"
+    {
+      final c = _Calls()
+        ..answers['link_start'] = {'link': 'L1'}
+        ..answers['list'] = {'err': 'duplicate'};
+      final h = _Phone()..isFull = true;
+      final f = PhoneLinkFlow(c, code: 'kryfo-link:x', hooks: h, poll: _tick);
+      f.start();
+      await t.pump();
+      c.state = {'st': 'digits', 'sas': '123456'};
+      await t.pump(_tick * 2);
+      await f.match();
+      expect(f.value.end, LinkEnd.linkedAlready);
       f.dispose();
     }
     {
