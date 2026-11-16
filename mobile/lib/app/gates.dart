@@ -68,7 +68,11 @@ class _OnboardingGateState extends State<_OnboardingGate> {
           before = OnboardingScreen(
             key: _onboardingKey,
             appState: appState,
-            onComplete: () => appState.markOnboardingComplete(),
+            onComplete: () async {
+              // a fresh phone: home says once to make a backup now and then
+              if (!onDesktop) await OnceTold.owe(kBackupTipTold);
+              await appState.markOnboardingComplete();
+            },
           );
         } else {
           // the onboarding fades out over home, once

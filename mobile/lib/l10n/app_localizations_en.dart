@@ -10475,10 +10475,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo could not keep its key with your Windows account, so the passphrase stays.';
 
   @override
-  String get desktopBackupCardTitle => 'Keep a Kryfo backup';
+  String get desktopBackupCardTitle => 'Make a backup now and then';
 
   @override
-  String get desktopBackupCardLine => 'Your Windows account on this computer keeps Kryfo\'s key. A Kryfo backup brings everything back if the computer or the account is ever reset.';
+  String get desktopBackupCardLine => 'In case anything happens, a backup brings everything back.';
 
   @override
   String get desktopBackupHint => 'Brings everything back if this computer is ever reset.';
@@ -11919,4 +11919,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**bold** _italic_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Make a backup every now and then, in case anything happens';
 }

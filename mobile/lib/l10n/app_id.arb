@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "Kryfo belum bisa menjangkau kuncinya di chip keamanan komputer ini. Coba lagi sebentar lagi.",
   "desktopLockAccountRefused": "Kryfo tidak bisa menyimpan kuncinya dengan akun Windows-mu. Tambahkan frasa sandi sebagai gantinya.",
   "desktopPassStaysWindows": "Kryfo tidak bisa menyimpan kuncinya dengan akun Windows-mu, jadi frasa sandinya tetap.",
-  "desktopBackupCardTitle": "Simpan cadangan Kryfo",
-  "desktopBackupCardLine": "Akun Windows-mu di komputer ini menyimpan kunci Kryfo. Cadangan Kryfo mengembalikan semuanya kalau suatu saat komputer atau akunnya direset.",
+  "desktopBackupCardTitle": "Sesekali buat cadangan",
+  "desktopBackupCardLine": "Kalau terjadi sesuatu, cadangan mengembalikan semuanya.",
   "desktopBackupHint": "Mengembalikan semuanya kalau suatu saat komputer ini direset.",
   "chatHealRestored": "{name} memasang Kryfo lagi",
   "chatHealNewSession": "Perangkat {name} memulai sesi aman yang baru",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "Salin kode",
   "reactHoldPill": "Tahan ❤️ 🔥 😂 atau Fokia untuk efek besar",
   "fmtTipLead": "Pilih teks untuk memformatnya, atau ketik",
-  "fmtTipSamples": "**tebal** _miring_ ||spoiler||"
+  "fmtTipSamples": "**tebal** _miring_ ||spoiler||",
+  "backupTipPill": "Sesekali buat cadangan, untuk jaga-jaga kalau terjadi sesuatu"
 }

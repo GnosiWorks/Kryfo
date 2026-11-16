@@ -54,6 +54,7 @@ import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';
+import 'widgets/once_told.dart' show OnceTold, kBackupTipTold;
 import 'widgets/tor_boot_splash.dart';
 import 'widgets/tor_wait_line.dart';
 import 'widgets/theme_refresh.dart';

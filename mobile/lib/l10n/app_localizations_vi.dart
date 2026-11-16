@@ -10422,10 +10422,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo không lưu được khóa của mình bằng tài khoản Windows của bạn, nên cụm mật khẩu vẫn giữ nguyên.';
 
   @override
-  String get desktopBackupCardTitle => 'Giữ một bản sao lưu Kryfo';
+  String get desktopBackupCardTitle => 'Thỉnh thoảng sao lưu';
 
   @override
-  String get desktopBackupCardLine => 'Tài khoản Windows của bạn trên máy tính này giữ khóa của Kryfo. Bản sao lưu Kryfo mang mọi thứ trở lại nếu có lúc máy tính hoặc tài khoản bị đặt lại.';
+  String get desktopBackupCardLine => 'Phòng khi có chuyện gì, bản sao lưu mang mọi thứ trở lại.';
 
   @override
   String get desktopBackupHint => 'Mang mọi thứ trở lại nếu có lúc máy tính này bị đặt lại.';
@@ -11854,4 +11854,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**đậm** _nghiêng_ ||tiết lộ||';
+
+  @override
+  String get backupTipPill => 'Thỉnh thoảng hãy sao lưu, phòng khi có chuyện gì xảy ra';
 }

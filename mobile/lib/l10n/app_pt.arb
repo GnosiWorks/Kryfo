@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "O Kryfo não consegue chegar à chave no chip de segurança deste computador agora. Tente de novo daqui a pouco.",
   "desktopLockAccountRefused": "O Kryfo não conseguiu guardar a chave com a sua conta do Windows. Adicione uma frase-senha no lugar.",
   "desktopPassStaysWindows": "O Kryfo não conseguiu guardar a chave com a sua conta do Windows, então a frase-senha fica.",
-  "desktopBackupCardTitle": "Tenha um backup do Kryfo",
-  "desktopBackupCardLine": "A sua conta do Windows neste computador guarda a chave do Kryfo. Um backup do Kryfo traz tudo de volta se o computador ou a conta forem redefinidos.",
+  "desktopBackupCardTitle": "Um backup de vez em quando",
+  "desktopBackupCardLine": "Se algo acontecer, um backup traz tudo de volta.",
   "desktopBackupHint": "Traz tudo de volta se este computador for redefinido.",
   "chatHealRestored": "{name} configurou o Kryfo de novo",
   "chatHealNewSession": "O aparelho de {name} iniciou uma nova sessão segura",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "Copiar código",
   "reactHoldPill": "Segure ❤️ 🔥 😂 ou Fokia para o efeito grande",
   "fmtTipLead": "Selecione o texto para formatá-lo, ou digite",
-  "fmtTipSamples": "**negrito** _itálico_ ||spoiler||"
+  "fmtTipSamples": "**negrito** _itálico_ ||spoiler||",
+  "backupTipPill": "Faça um backup de vez em quando, caso algo aconteça"
 }

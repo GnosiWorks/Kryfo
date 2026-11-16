@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "Kryfo nie może teraz dostać się do swojego klucza w układzie zabezpieczeń tego komputera. Spróbuj za chwilę.",
   "desktopLockAccountRefused": "Kryfo nie mogło zapisać klucza na twoim koncie Windows. Dodaj zamiast tego hasło.",
   "desktopPassStaysWindows": "Kryfo nie mogło zapisać klucza na twoim koncie Windows, więc hasło zostaje.",
-  "desktopBackupCardTitle": "Miej kopię zapasową Kryfo",
-  "desktopBackupCardLine": "Klucz Kryfo trzyma twoje konto Windows na tym komputerze. Kopia zapasowa Kryfo przywróci wszystko, jeśli komputer albo konto zostaną kiedyś zresetowane.",
+  "desktopBackupCardTitle": "Kopia zapasowa od czasu do czasu",
+  "desktopBackupCardLine": "Gdyby coś się stało, kopia zapasowa przywróci wszystko.",
   "desktopBackupHint": "Przywraca wszystko, jeśli ten komputer zostanie kiedyś zresetowany.",
   "chatHealRestored": "{name} konfiguruje Kryfo od nowa",
   "chatHealNewSession": "Urządzenie kontaktu {name} zaczyna nową bezpieczną sesję",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "Kopiuj kod",
   "reactHoldPill": "Przytrzymaj ❤️ 🔥 😂 lub Fokia, by zobaczyć duży efekt",
   "fmtTipLead": "Zaznacz tekst, by go sformatować, albo wpisz",
-  "fmtTipSamples": "**pogrubienie** _kursywa_ ||spoiler||"
+  "fmtTipSamples": "**pogrubienie** _kursywa_ ||spoiler||",
+  "backupTipPill": "Rób czasem kopię zapasową, na wypadek gdyby coś się stało"
 }

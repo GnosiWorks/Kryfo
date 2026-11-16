@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "Lúc này Kryfo không lấy được khóa của mình trong chip bảo mật của máy tính này. Hãy thử lại sau giây lát.",
   "desktopLockAccountRefused": "Kryfo không lưu được khóa của mình bằng tài khoản Windows của bạn. Hãy thêm cụm mật khẩu thay vào đó.",
   "desktopPassStaysWindows": "Kryfo không lưu được khóa của mình bằng tài khoản Windows của bạn, nên cụm mật khẩu vẫn giữ nguyên.",
-  "desktopBackupCardTitle": "Giữ một bản sao lưu Kryfo",
-  "desktopBackupCardLine": "Tài khoản Windows của bạn trên máy tính này giữ khóa của Kryfo. Bản sao lưu Kryfo mang mọi thứ trở lại nếu có lúc máy tính hoặc tài khoản bị đặt lại.",
+  "desktopBackupCardTitle": "Thỉnh thoảng sao lưu",
+  "desktopBackupCardLine": "Phòng khi có chuyện gì, bản sao lưu mang mọi thứ trở lại.",
   "desktopBackupHint": "Mang mọi thứ trở lại nếu có lúc máy tính này bị đặt lại.",
   "chatHealRestored": "{name} đã cài đặt lại Kryfo",
   "chatHealNewSession": "Thiết bị của {name} đã bắt đầu một phiên bảo mật mới",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "Sao chép mã",
   "reactHoldPill": "Giữ ❤️ 🔥 😂 hoặc Fokia để có hiệu ứng lớn",
   "fmtTipLead": "Chọn chữ để định dạng, hoặc gõ",
-  "fmtTipSamples": "**đậm** _nghiêng_ ||tiết lộ||"
+  "fmtTipSamples": "**đậm** _nghiêng_ ||tiết lộ||",
+  "backupTipPill": "Thỉnh thoảng hãy sao lưu, phòng khi có chuyện gì xảy ra"
 }
