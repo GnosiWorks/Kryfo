@@ -390,22 +390,22 @@ func TestOneRelayDownIsNoStall(t *testing.T) {
 	}
 }
 
-// tor back after a stall drains the redials through the line a gap apart
+// tor back after a stall drains the redials through the line a gap apart,
+// also when they join an empty line one by one
 func TestTorBackDrainsTheLine(t *testing.T) {
 	torLine.Lock()
-	was := torLine.waving
-	torLine.waving = false
+	torLine.drainTill = time.Time{}
 	torLine.Unlock()
 	t.Cleanup(func() {
 		torLine.Lock()
-		torLine.waving = was
+		torLine.drainTill = time.Time{}
 		torLine.Unlock()
 	})
 	torLineDrain()
 	torLine.Lock()
-	on := torLine.waving
+	till := torLine.drainTill
 	torLine.Unlock()
-	if !on {
-		t.Fatal("the line does not drain")
+	if left := time.Until(till); left < torDrainFor-time.Second {
+		t.Fatalf("drain for %s", left)
 	}
 }
