@@ -30,7 +30,7 @@ final _han = RegExp(
 );
 final _upper = RegExp(r'^[\p{Lu}\p{Lt}]', unicode: true);
 final _lower = RegExp(r'^\p{Ll}', unicode: true);
-final _ends = RegExp(r'''[.!?…。！？‼⁉]["'”’»」』）)\]]*$''');
+final _ends = RegExp(r'''[.!?…。！？‼⁉؟۔।]["'”’»」』）)\]]*$''');
 final _goesOn = RegExp(r'[,，、;；:：\-\u2013\u2014(（]$');
 final _bullet = RegExp(r'^(?:[-*•·]|\d+[.)])\s');
 final _space = RegExp(r'\s');

@@ -7114,6 +7114,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get languageNamePl => 'Polonês';
 
   @override
+  String get languageNameJa => 'Japonês';
+
+  @override
+  String get languageNameKo => 'Coreano';
+
+  @override
+  String get languageNameBn => 'Bengali';
+
+  @override
+  String get languageNameMy => 'Birmanês';
+
+  @override
+  String get languageNameUr => 'Urdu';
+
+  @override
+  String get languageNameAm => 'Amárico';
+
+  @override
   String get languageLaterLine => 'Você pode mudar isso quando quiser nas configurações.';
 
   @override
@@ -11054,6 +11072,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return 'Aguardando Wi-Fi · $language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return 'Tradução de mensagens ainda não disponível · $language';
   }
 
   @override

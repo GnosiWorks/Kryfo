@@ -3730,6 +3730,10 @@ void main() {
       "Waiting for Wi-Fi to download <language>",
     );
     expect(
+      l.translateLineNotYet("<language>"),
+      "Message translation not available yet for <language>",
+    );
+    expect(
       l.translateWaitsWifi,
       "Waiting for Wi-Fi. The download starts by itself once this phone is on Wi-Fi.",
     );
@@ -3985,6 +3989,9 @@ void main() {
     expect(l.deskBarMaximize, "Maximize");
     expect(l.deskBarRestore, "Restore down");
     expect(l.appearanceSystemBar, "Use the system title bar");
-    expect(l.appearanceSystemBarHint, "Takes effect the next time Kryfo starts");
+    expect(
+      l.appearanceSystemBarHint,
+      "Takes effect the next time Kryfo starts",
+    );
   });
 }

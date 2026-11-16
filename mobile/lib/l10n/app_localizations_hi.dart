@@ -7109,6 +7109,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get languageNamePl => 'पोलिश';
 
   @override
+  String get languageNameJa => 'जापानी';
+
+  @override
+  String get languageNameKo => 'कोरियाई';
+
+  @override
+  String get languageNameBn => 'बांग्ला';
+
+  @override
+  String get languageNameMy => 'बर्मी';
+
+  @override
+  String get languageNameUr => 'उर्दू';
+
+  @override
+  String get languageNameAm => 'अम्हारी';
+
+  @override
   String get languageLaterLine => 'आप इसे कभी भी सेटिंग में बदल सकते हैं।';
 
   @override
@@ -11043,6 +11061,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return '$language डाउनलोड करने के लिए Wi-Fi का इंतज़ार';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return '$language के लिए संदेश अनुवाद अभी उपलब्ध नहीं है';
   }
 
   @override

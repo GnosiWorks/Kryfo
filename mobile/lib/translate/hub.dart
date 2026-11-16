@@ -111,6 +111,16 @@ class TranslationHub extends ChangeNotifier {
     return o;
   }
 
+  // a foreign message in a language there is no pack for yet: its guess,
+  // for the line that says so. the same rules as an offer otherwise
+  String? notYetOf(LangGuess g, String text) {
+    if (!on || !wordyEnough(text) || !isForeign(g, mine)) return null;
+    final from = baseLang(g.lang);
+    if (_settings.never.contains(from)) return null;
+    if (catalog.packsOf(from).isNotEmpty) return null;
+    return g.lang;
+  }
+
   // the packs an offer needs that are not on the phone yet
   List<LangBundle> missing(Offer o) => catalog.bundlesFor(
     catalog.route(o.from, o.to) ?? const [],

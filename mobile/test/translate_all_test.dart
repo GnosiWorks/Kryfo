@@ -344,11 +344,25 @@ void main() {
       expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
       expect(find.byKey(const ValueKey('tr-idle')), findsNothing);
       expect(find.byIcon(Icons.translate_rounded), findsNothing);
-      // a language with no pack at all, the same
-      final g = _reader(lang: 'ja');
-      await open(t, g, 'これは日本語の文章です、また明日');
-      expect(find.byIcon(Icons.translate_rounded), findsNothing);
       expect(f.backend.started, isEmpty);
+    });
+
+    testWidgets('a language with no pack yet: a quiet line that says so', (
+      t,
+    ) async {
+      final g = _reader(lang: 'am');
+      await open(t, g, 'ሰላም ነህ? ነገ እንገናኛለን በቤቱ ውስጥ');
+      expect(find.byKey(const ValueKey('tr-not-yet')), findsOneWidget);
+      expect(_rich(l10n.translateLineNotYet(langName('am'))), findsOneWidget);
+      expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
+      // nothing to tap
+      await t.tap(find.byKey(const ValueKey('tr-not-yet')));
+      await t.pumpAndSettle();
+      expect(g.backend.started, isEmpty);
+      // a language the person reads: nothing
+      final h = _reader(lang: 'am', app: 'am');
+      await open(t, h, 'ሰላም ነህ? ነገ እንገናኛለን በቤቱ ውስጥ');
+      expect(find.byKey(const ValueKey('tr-not-yet')), findsNothing);
     });
 
     testWidgets('wi-fi only: waits with a plain line, then goes by itself', (

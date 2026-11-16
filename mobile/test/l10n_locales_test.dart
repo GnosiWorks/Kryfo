@@ -3146,6 +3146,11 @@ final _calls = <_Call>[
     ["⟨language⟩"],
     (l) => l.translateLineWaitsWifi("⟨language⟩"),
   ),
+  (
+    'translateLineNotYet',
+    ["⟨language⟩"],
+    (l) => l.translateLineNotYet("⟨language⟩"),
+  ),
   ('translateWaitsWifi', [], (l) => l.translateWaitsWifi),
   ('translateWaitsWifiDesk', [], (l) => l.translateWaitsWifiDesk),
   ('translateWaitsWifiShort', [], (l) => l.translateWaitsWifiShort),
