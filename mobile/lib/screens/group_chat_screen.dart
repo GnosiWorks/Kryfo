@@ -4383,6 +4383,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
+    // a photo or video saved to the device as the viewer saves it
+    final mediaSave = kept || shareOn == null || !_isMedia(shareOn)
+        ? null
+        : _mediaSave(shareOn);
     // a gif, anyone's, can be kept in the favourites, never one under the
     // group's rules
     final gifPath = shareOn?.mediaPath;
@@ -4520,13 +4524,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing a room keeps leaves it
-        onTap:
-            (kept ||
-                shareOn == null ||
-                shareOn.filePath == null ||
-                shareOn.fileName == null ||
-                isVoiceName(shareOn.fileName))
+        // in an album, the one held. nothing a room keeps leaves it. a
+        // photo or video goes as the viewer saves it
+        onTap: mediaSave != null
+            ? () {
+                dismiss();
+                mediaSave();
+              }
+            : (kept ||
+                  shareOn == null ||
+                  _isMedia(shareOn) ||
+                  shareOn.filePath == null ||
+                  shareOn.fileName == null ||
+                  isVoiceName(shareOn.fileName))
             ? null
             : () {
                 dismiss();
@@ -4967,6 +4977,35 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               !isVoiceName(m.fileName) &&
               fileShapeNow(m.filePath, m.fileName) == FileShape.video));
 
+  // a photo or video of the group as itself, not a voice note, a sticker
+  // or a poll: what the viewer shows once it is here
+  bool _isMedia(_GMsg m) =>
+      m.sticker == null &&
+      m.poll == null &&
+      (m.mediaPath != null ||
+          (m.filePath != null &&
+              !isVoiceName(m.fileName) &&
+              fileShapeNow(m.filePath, m.fileName) == FileShape.video));
+
+  // a photo or video saved to the device, from the viewer or a long press:
+  // only one the viewer shows, under its rules (viewer_rules.dart)
+  VoidCallback? _mediaSave(_GMsg x) {
+    if (!_swipes(x) || _blocked.contains(x.sender)) return null;
+    final out = mediaSaveOf(
+      mediaPath: x.mediaPath,
+      filePath: x.filePath,
+      fileName: x.fileName,
+      when: x.when,
+      blocking: _shots.blocking,
+      room: _isRoom,
+      timed: x.burnSecs != null,
+      spoiler: x.spoiler,
+      hidden: session.isHidden(widget.groupId),
+    );
+    if (out == null) return null;
+    return () => saveReceivedFile(context, out.path, out.name);
+  }
+
   // every photo and video of the group in the viewer, from [m], with save,
   // forward and unsend where the group lets them leave (viewer_rules.dart)
   bool _openGroupMedia(BuildContext c, _GMsg m, Object? tag) {
@@ -4999,16 +5038,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       start: at,
       secure: _isRoom || _shots.blocking,
       actions: ViewerActions(
-        save: (i) {
-          final x = rows[i];
-          if (!leaves(x)) return null;
-          final path = x.mediaPath ?? x.filePath!;
-          return () => saveReceivedFile(
-            context,
-            path,
-            x.fileName ?? savedPhotoName(path, x.when),
-          );
-        },
+        save: (i) => _mediaSave(rows[i]),
         forward: (i) {
           final x = rows[i];
           if (!leaves(x)) return null;
