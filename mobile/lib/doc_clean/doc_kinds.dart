@@ -151,6 +151,8 @@ DocKind? docKindOf(Uint8List head, String name, {List<String>? zipNames}) {
       head[5] == 0xb1 &&
       head[6] == 0x1a &&
       head[7] == 0xe1) {
+    // outlook mails and windows installers go as they are, nothing asked
+    if (n.endsWith('.msg') || n.endsWith('.msi')) return null;
     return DocKind.uncleanable;
   }
   // aiff keeps names, authors and id3 in chunks of its own
