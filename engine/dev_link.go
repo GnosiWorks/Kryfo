@@ -381,6 +381,13 @@ func (r *linkRun) await(ctx context.Context, seed [32]byte, magic string, seen m
 			r.mu.Lock()
 			r.heard = true
 			r.mu.Unlock()
+			// an end anywhere in what came wins over what came before it:
+			// an accept the phone ended already is never answered
+			for _, m := range msgs {
+				if len(m) >= 4 && string(m[:4]) == linkEndMagic && !seen[string(m)] {
+					return nil, errLinkEnded
+				}
+			}
 			for _, m := range msgs {
 				k := string(m)
 				if seen[k] || len(m) < 4 {

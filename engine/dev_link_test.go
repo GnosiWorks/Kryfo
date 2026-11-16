@@ -717,3 +717,40 @@ func TestALateAcceptEndsTheJoiner(t *testing.T) {
 		t.Fatalf("a late accept: %+v", s)
 	}
 }
+
+// linked audit A2: the phone's first try was cut off after its accept, and
+// its end came with it: the joiner never answers that accept, its code ends
+// and the app makes a new one
+func TestAnAcceptAlreadyEndedIsNeverAnswered(t *testing.T) {
+	w := newLinkWorld(t)
+	j := link(t, "join_start", map[string]any{"key": hexKey(w.devKey.pub), "reg": 4321})
+	waitState(t, j.Link, lsOffer)
+	raw, _ := devices.ParseOfferText(j.Offer)
+	toJ, toP, _ := devices.Rendezvous(raw)
+	_, accept, err := devices.AcceptOffer(raw, w.phone.id.pub, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	end := make([]byte, 4+16)
+	copy(end, linkEndMagic)
+	// both at once, the accept first: one fetch reads them together
+	var evs []nostr.Event
+	for _, m := range [][]byte{accept, end} {
+		ev, _, err := linkEvent(toJ, m, time.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		evs = append(evs, ev)
+	}
+	w.relay.mu.Lock()
+	pk := evs[0].Tags.Find("p")[1]
+	w.relay.evs[pk] = append(w.relay.evs[pk], evs...)
+	w.relay.mu.Unlock()
+	if s := waitState(t, j.Link, lsFailed, lsDigits); s.St != lsFailed || s.Why != lsWhyGone {
+		t.Fatalf("an accept ended already: %+v", s)
+	}
+	if k := w.relay.kinds(t, toP); strings.Contains(k, "KLR2") {
+		t.Fatalf("a reveal went for it: %s", k)
+	}
+}
+

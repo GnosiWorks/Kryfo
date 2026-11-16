@@ -20,13 +20,15 @@ class _Calls implements LinkCalls {
   final said = <String>[];
   final args = <String, Map<String, Object?>>{};
   Map<String, dynamic> state = {'st': 'accept'};
+  // a state of its own per link, when set
+  Map<String, dynamic>? Function(Object? link)? stateOf;
   final answers = <String, Map<String, dynamic>>{};
 
   @override
   Map<String, dynamic> call(String op, Map<String, Object?> a) {
     if (op != 'state') said.add(op);
     args[op] = a;
-    if (op == 'state') return state;
+    if (op == 'state') return stateOf?.call(a['link']) ?? state;
     return answers[op] ?? {};
   }
 }
@@ -563,6 +565,26 @@ void main() {
     now = now.add(kJoinCodeFor);
     await t.pump(_tick * 3);
     expect(c.said, ['join_start', 'end', 'join_start']);
+    expect(f.value.step, LinkStep.showing);
+    expect(f.value.offer, 'kryfo-link:def');
+    f.dispose();
+  });
+
+  // linked audit A2: a phone's try that ended before the digits spends the
+  // code: a new one shows, not a failure
+  testWidgets('a code a phone\'s try ended is made afresh', (t) async {
+    final c = _Calls()
+      ..answers['join_start'] = {'link': 'J1', 'offer': 'kryfo-link:abc'};
+    c.state = {'st': 'offer', 'ready': true};
+    final f = JoinLinkFlow(c, hooks: _Join(), poll: _tick);
+    f.start();
+    await t.pump(_tick * 2);
+    expect(f.value.offer, 'kryfo-link:abc');
+    c.answers['join_start'] = {'link': 'J2', 'offer': 'kryfo-link:def'};
+    c.stateOf = (l) => l == 'J1' ? {'st': 'failed', 'why': 'gone'} : null;
+    await t.pump(_tick * 3);
+    expect(c.said, ['join_start', 'end', 'join_start']);
+    expect(f.value.end, isNull);
     expect(f.value.step, LinkStep.showing);
     expect(f.value.offer, 'kryfo-link:def');
     f.dispose();

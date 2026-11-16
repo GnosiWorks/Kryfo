@@ -654,6 +654,14 @@ class JoinLinkFlow extends _EngineFlow {
         }
         finish(LinkStage(LinkStep.done, keyNumber: p.keyNumber));
       case 'failed':
+        // a phone's try ended before the digits: its code is spent, a new
+        // one shows in its place
+        if (s['why'] == 'gone' &&
+            (value.step == LinkStep.showing ||
+                value.step == LinkStep.preparing)) {
+          show(const LinkStage(LinkStep.preparing));
+          return _again();
+        }
         fail(linkEndOf(s['why'] as String?));
     }
   }
