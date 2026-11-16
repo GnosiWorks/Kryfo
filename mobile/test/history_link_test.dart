@@ -1027,6 +1027,28 @@ void main() {
     await w.phoneRun;
   }, skip: skip);
 
+  // linked audit H1: a disk that takes nothing (full, a folder held) pauses
+  // the copy; once it takes again the copy goes on and ends whole
+  test('a disk that takes nothing pauses the copy, then it goes on', () async {
+    final ph = await _phone();
+    final d = await _device(ph);
+    // where the files are written while they come: a plain file, so every
+    // write there fails
+    final block = File(p.join(d.media, '.history'))
+      ..createSync(recursive: true);
+    final w = _World(ph, d)..startPhone();
+    w.startDevice();
+    for (var i = 0; i < 2000; i++) {
+      if (w.device!.stage.value.step == HistoryCopyStep.paused) break;
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+    }
+    expect(w.device!.stage.value.step, HistoryCopyStep.paused);
+    block.deleteSync();
+    await w.settle();
+    expect(w.device!.stage.value.step, HistoryCopyStep.whole);
+    expect(await _count(d.db, 'SELECT COUNT(*) FROM messages'), ph.sent);
+  }, skip: skip);
+
   test('a copy ended after it landed takes back every row it made', () async {
     final ph = await _phone();
     final d = await _device(ph);

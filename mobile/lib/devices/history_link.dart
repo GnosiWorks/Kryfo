@@ -9,6 +9,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
+import 'dart:io' show FileSystemException;
 import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
@@ -1023,6 +1024,23 @@ class DeviceHistoryCopy {
     return false;
   }
 
+  // a write this computer could not make (its disk full, a file held): not
+  // the copy's fault, never its end
+  bool _spaceOrDisk(Exception e) =>
+      e is FileSystemException || e is DatabaseException;
+
+  // paused a while, then the hello again and the copy opened from where it
+  // stands
+  Future<bool> _diskPause(HistoryImport? imp) async {
+    try {
+      imp?.close();
+    } catch (_) {}
+    _imp = null;
+    stage.value = stage.value.moved(HistoryCopyStep.paused);
+    await _sleep.wait(pause);
+    return false;
+  }
+
   // one generation's copy. true when this run is over, false when the phone
   // made it again and the hello comes first
   Future<bool> _take(HistoryHello h) async {
@@ -1040,6 +1058,10 @@ class DeviceHistoryCopy {
     } on HistoryRefused {
       await _end(const HistoryCopyStage(HistoryCopyStep.failed));
       return true;
+    } on Exception catch (e) {
+      if (!_spaceOrDisk(e)) rethrow;
+      // a full disk, a folder held: paused, opened again after a while
+      return _diskPause(null);
     }
     void show(HistoryCopyStep step) {
       final head = imp.head;
@@ -1118,6 +1140,12 @@ class DeviceHistoryCopy {
       } on HistoryRefused {
         if (await _waitPhone()) return _lateTake();
         continue;
+      } on Exception catch (e) {
+        if (!_spaceOrDisk(e)) rethrow;
+        // the record is taken again from where the copy stands, as after
+        // a restart
+        show(HistoryCopyStep.paused);
+        return _diskPause(imp);
       }
       if (_stopped) return true;
       await _answered();
