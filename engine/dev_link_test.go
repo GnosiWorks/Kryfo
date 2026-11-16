@@ -754,3 +754,41 @@ func TestAnAcceptAlreadyEndedIsNeverAnswered(t *testing.T) {
 	}
 }
 
+// the door with a sender that writes a line slowly, piece by piece: a
+// slow bridge
+func slowDoor(piece int, gap time.Duration) linkDialer {
+	return func(ctx context.Context, onion, line string) error {
+		c, s := net.Pipe()
+		go handleConn(s)
+		defer c.Close()
+		c.SetDeadline(time.Now().Add(linkKeptWait + 5*time.Second))
+		b := []byte(line + "\n")
+		for len(b) > 0 {
+			k := min(piece, len(b))
+			if _, err := c.Write(b[:k]); err != nil {
+				return err
+			}
+			b = b[k:]
+			time.Sleep(gap)
+		}
+		ack := make([]byte, len(doorAck))
+		if _, err := io.ReadFull(c, ack); err != nil || string(ack) != doorAck {
+			return fmt.Errorf("no ack: %v", err)
+		}
+		return nil
+	}
+}
+
+// linked audit A5: a bundles line that takes longer than a message's wait
+// to come through still lands while the link waits for it
+func TestASlowBundlesLineStillLands(t *testing.T) {
+	w := newLinkWorld(t)
+	oldFirst := doorFirstLine
+	doorFirstLine = 40 * time.Millisecond
+	linkDialNow = slowDoor(512, 10*time.Millisecond)
+	t.Cleanup(func() { doorFirstLine = oldFirst })
+	jid, pid, _ := w.toDigits(t)
+	waitState(t, jid, lsDigits)
+	waitState(t, pid, lsDigits)
+	w.toBundles(t, jid, pid)
+}

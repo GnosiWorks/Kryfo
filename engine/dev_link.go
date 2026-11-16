@@ -99,6 +99,25 @@ const linkChunksMost = devices.BundlesSizeMax/linkChunk + 1
 
 const linkLinePrefix = "KLB1 "
 
+// how long the door reads one KLB1 line while a link waits for it: ~87 KB
+// at a slow bridge's few KB a second. the stream's minute still caps it
+var linkLineWait = 50 * time.Second
+
+// a phone side waits for its bundles: the door gives their lines time
+func linkWaiting() bool {
+	linkMu.Lock()
+	defer linkMu.Unlock()
+	for _, o := range linkRuns {
+		o.mu.Lock()
+		w := o.p != nil && o.waiting
+		o.mu.Unlock()
+		if w {
+			return true
+		}
+	}
+	return false
+}
+
 type linkRun struct {
 	mu     sync.Mutex
 	st     string
