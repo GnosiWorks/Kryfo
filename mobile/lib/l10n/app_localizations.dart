@@ -18199,13 +18199,13 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart: windows without a passphrase, card title suggesting a backup
   ///
   /// In en, this message translates to:
-  /// **'Keep a Kryfo backup'**
+  /// **'Make a backup now and then'**
   String get desktopBackupCardTitle;
 
   /// screens/home_screen.dart: windows without a passphrase, the card's line
   ///
   /// In en, this message translates to:
-  /// **'Your Windows account on this computer keeps Kryfo\'s key. A Kryfo backup brings everything back if the computer or the account is ever reset.'**
+  /// **'In case anything happens, a backup brings everything back.'**
   String get desktopBackupCardLine;
 
   /// screens/settings_screen.dart: windows without a passphrase, under Back up identity
@@ -20643,6 +20643,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'**bold** _italic_ ||spoiler||'**
   String get fmtTipSamples;
+
+  /// widgets/backup_tip.dart: a soft pill shown once on the phone's home after a fresh start; a tap opens the backup page. calm, no warning tone
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup every now and then, in case anything happens'**
+  String get backupTipPill;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -10478,10 +10478,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo anahtarını Windows hesabında tutamadı, bu yüzden parola ifadesi kalıyor.';
 
   @override
-  String get desktopBackupCardTitle => 'Bir Kryfo yedeği tut';
+  String get desktopBackupCardTitle => 'Ara sıra bir yedek';
 
   @override
-  String get desktopBackupCardLine => 'Bu bilgisayardaki Windows hesabın Kryfo\'nun anahtarını tutuyor. Bilgisayar ya da hesap bir gün sıfırlanırsa, bir Kryfo yedeği her şeyi geri getirir.';
+  String get desktopBackupCardLine => 'Bir şey olursa, bir yedek her şeyi geri getirir.';
 
   @override
   String get desktopBackupHint => 'Bu bilgisayar bir gün sıfırlanırsa her şeyi geri getirir.';
@@ -11910,4 +11910,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**kalın** _italik_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Ara sıra bir yedek al, bir şey olursa diye';
 }

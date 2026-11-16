@@ -10422,10 +10422,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo tidak bisa menyimpan kuncinya dengan akun Windows-mu, jadi frasa sandinya tetap.';
 
   @override
-  String get desktopBackupCardTitle => 'Simpan cadangan Kryfo';
+  String get desktopBackupCardTitle => 'Sesekali buat cadangan';
 
   @override
-  String get desktopBackupCardLine => 'Akun Windows-mu di komputer ini menyimpan kunci Kryfo. Cadangan Kryfo mengembalikan semuanya kalau suatu saat komputer atau akunnya direset.';
+  String get desktopBackupCardLine => 'Kalau terjadi sesuatu, cadangan mengembalikan semuanya.';
 
   @override
   String get desktopBackupHint => 'Mengembalikan semuanya kalau suatu saat komputer ini direset.';
@@ -11854,4 +11854,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**tebal** _miring_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Sesekali buat cadangan, untuk jaga-jaga kalau terjadi sesuatu';
 }

@@ -10475,10 +10475,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo अपनी कुंजी आपके Windows अकाउंट के साथ नहीं रख पाया, इसलिए पासफ़्रेज़ बना रहेगा।';
 
   @override
-  String get desktopBackupCardTitle => 'Kryfo बैकअप रखें';
+  String get desktopBackupCardTitle => 'समय-समय पर बैकअप';
 
   @override
-  String get desktopBackupCardLine => 'इस कंप्यूटर पर आपका Windows अकाउंट Kryfo की कुंजी रखता है। अगर कभी कंप्यूटर या अकाउंट रीसेट हो, तो Kryfo बैकअप सब कुछ वापस ले आता है।';
+  String get desktopBackupCardLine => 'अगर कुछ हो जाए, तो बैकअप सब कुछ वापस ले आता है।';
 
   @override
   String get desktopBackupHint => 'अगर कभी यह कंप्यूटर रीसेट हो, तो सब कुछ वापस ले आता है।';
@@ -11912,4 +11912,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**बोल्ड** _इटैलिक_ ||स्पॉइलर||';
+
+  @override
+  String get backupTipPill => 'समय-समय पर बैकअप बना लें, ताकि कुछ हो जाए तो काम आए';
 }

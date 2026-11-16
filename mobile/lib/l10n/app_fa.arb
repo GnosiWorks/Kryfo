@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "Kryfo الان به کلیدش در تراشه‌ی امنیتی این رایانه دسترسی ندارد. کمی بعد دوباره تلاش کنید.",
   "desktopLockAccountRefused": "Kryfo نتوانست کلیدش را با حساب Windows شما نگه دارد. به جای آن یک عبارت عبور بیفزایید.",
   "desktopPassStaysWindows": "Kryfo نتوانست کلیدش را با حساب Windows شما نگه دارد، پس عبارت عبور می‌ماند.",
-  "desktopBackupCardTitle": "یک نسخه‌ی پشتیبان Kryfo نگه دارید",
-  "desktopBackupCardLine": "حساب Windows شما روی این رایانه کلید Kryfo را نگه می‌دارد. اگر روزی رایانه یا حساب بازنشانی شود، نسخه‌ی پشتیبان Kryfo همه چیز را برمی‌گرداند.",
+  "desktopBackupCardTitle": "هر از گاهی یک پشتیبان",
+  "desktopBackupCardLine": "اگر اتفاقی بیفتد، نسخه‌ی پشتیبان همه چیز را برمی‌گرداند.",
   "desktopBackupHint": "اگر روزی این رایانه بازنشانی شود، همه چیز را برمی‌گرداند.",
   "chatHealRestored": "⁨{name}⁩ دوباره Kryfo را راه‌اندازی کرد",
   "chatHealNewSession": "دستگاه ⁨{name}⁩ یک نشست امن تازه شروع کرد",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "کپی کد",
   "reactHoldPill": "برای جلوه بزرگ، ❤️ 🔥 😂 یا Fokia را نگه دارید",
   "fmtTipLead": "متن را برای قالب‌بندی انتخاب کنید، یا بنویسید",
-  "fmtTipSamples": "**پررنگ** _کج_ ||پنهان||"
+  "fmtTipSamples": "**پررنگ** _کج_ ||پنهان||",
+  "backupTipPill": "هر از گاهی یک نسخه‌ی پشتیبان بگیرید، برای وقتی که اتفاقی بیفتد"
 }

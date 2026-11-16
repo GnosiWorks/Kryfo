@@ -10637,10 +10637,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo nie mogło zapisać klucza na twoim koncie Windows, więc hasło zostaje.';
 
   @override
-  String get desktopBackupCardTitle => 'Miej kopię zapasową Kryfo';
+  String get desktopBackupCardTitle => 'Kopia zapasowa od czasu do czasu';
 
   @override
-  String get desktopBackupCardLine => 'Klucz Kryfo trzyma twoje konto Windows na tym komputerze. Kopia zapasowa Kryfo przywróci wszystko, jeśli komputer albo konto zostaną kiedyś zresetowane.';
+  String get desktopBackupCardLine => 'Gdyby coś się stało, kopia zapasowa przywróci wszystko.';
 
   @override
   String get desktopBackupHint => 'Przywraca wszystko, jeśli ten komputer zostanie kiedyś zresetowany.';
@@ -12090,4 +12090,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**pogrubienie** _kursywa_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Rób czasem kopię zapasową, na wypadek gdyby coś się stało';
 }

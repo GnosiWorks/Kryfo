@@ -10614,10 +10614,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo не смог сохранить свой ключ в вашей учётной записи Windows, поэтому парольная фраза остаётся.';
 
   @override
-  String get desktopBackupCardTitle => 'Держите резервную копию Kryfo';
+  String get desktopBackupCardTitle => 'Резервная копия время от времени';
 
   @override
-  String get desktopBackupCardLine => 'Ключ Kryfo хранит ваша учётная запись Windows на этом компьютере. Резервная копия Kryfo вернёт всё, если компьютер или учётную запись когда-нибудь сбросят.';
+  String get desktopBackupCardLine => 'Если что-то случится, резервная копия вернёт всё.';
 
   @override
   String get desktopBackupHint => 'Вернёт всё, если этот компьютер когда-нибудь сбросят.';
@@ -12059,4 +12059,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**жирный** _курсив_ ||спойлер||';
+
+  @override
+  String get backupTipPill => 'Время от времени делайте резервную копию, на всякий случай';
 }
