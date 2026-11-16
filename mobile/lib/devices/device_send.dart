@@ -804,10 +804,37 @@ class DeviceSend {
   Future<void> pump() {
     if (!linkedDevicesOn) return Future.value();
     final run = _pumping;
-    if (run != null) return run;
-    final next = _pump().whenComplete(() => _pumping = null);
+    if (run != null) {
+      // a row queued while it runs goes in a pass right after, not at the
+      // next tick
+      _pumpAgain = true;
+      return run;
+    }
+    final next = () async {
+      do {
+        _pumpAgain = false;
+        await _pump();
+      } while (_pumpAgain);
+    }().whenComplete(() => _pumping = null);
     _pumping = next;
     return next;
+  }
+
+  bool _pumpAgain = false;
+
+  /// the route came back (tor up, a relay answering, a new network, the
+  /// app in front): copies the relay failed go now, not when their gap
+  /// runs out. their tries stay, so a route that flaps keeps its gap
+  Future<void> routeBack() async {
+    if (!linkedDevicesOn) return;
+    final now = _clock();
+    await (await db()).update(
+      'dev_out',
+      {'next_at': now},
+      where: "state = 'go' AND next_at > ?",
+      whereArgs: [now],
+    );
+    await pump();
   }
 
   Future<void> _pump() async {

@@ -623,6 +623,35 @@ void main() {
     expect(wrapOf(r.phone!.length), wrapOf(w.wire.sent.single.cipher.length));
   });
 
+  // linked smoothness: a copy the relay failed goes as soon as the route is
+  // back, not when its gap (up to six hours) runs out; its tries stay
+  test('a failed copy goes when the route comes back', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final w = await world(desk: false);
+    w.wire.fail[17] = 3;
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      phone: phoneOf(w.ana, 'bob-quiet-river'),
+    );
+    await settle(w.wire, 1);
+    // twice more at its gaps: the next one is ten minutes away
+    for (final g in [31, 121]) {
+      w.wait(Duration(seconds: g));
+      await w.send.pump();
+    }
+    var row = (await w.db.query('dev_out', where: 'device = 17')).single;
+    expect(row['tries'], 3);
+    await w.send.pump();
+    expect([for (final s in w.wire.sent) s.device], [5]);
+    await w.send.routeBack();
+    expect([for (final s in w.wire.sent) s.device], [5, 17]);
+    row = (await w.db.query('dev_out', where: 'device = 17')).single;
+    expect(row['state'], 'sent');
+  });
+
   test('a copy the relay failed goes again alone, the same wire to the '
       'same address; receipts from two devices count once', () async {
     if (skip()) return;

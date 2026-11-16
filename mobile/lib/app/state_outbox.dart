@@ -611,7 +611,8 @@ extension AppStateOutbox on AppState {
     }
     final now = outboxClock().millisecondsSinceEpoch;
     final last = _outboxKickAt;
-    if (last == null || now - last >= kOutboxKickGap || now < last) {
+    final kick = last == null || now - last >= kOutboxKickGap || now < last;
+    if (kick) {
       _outboxKickAt = now;
       // one waiting on their card keeps the ask's time
       _outboxNextAt.removeWhere(
@@ -623,6 +624,14 @@ extension AppStateOutbox on AppState {
         (Object e) => dlog('outbox: route back (${e.runtimeType})'),
       ),
     );
+    // the copies to devices too, mine and a contact's, at the same gap
+    if (kick) {
+      unawaited(
+        _deviceSend?.routeBack().catchError(
+          (Object e) => dlog('devices: route back (${e.runtimeType})'),
+        ),
+      );
+    }
   }
 
   // a contact verified under another key than they hold now: nothing goes
