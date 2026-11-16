@@ -389,3 +389,23 @@ func TestOneRelayDownIsNoStall(t *testing.T) {
 		t.Fatalf("one relay down read as a stalled tor")
 	}
 }
+
+// tor back after a stall drains the redials through the line a gap apart
+func TestTorBackDrainsTheLine(t *testing.T) {
+	torLine.Lock()
+	was := torLine.waving
+	torLine.waving = false
+	torLine.Unlock()
+	t.Cleanup(func() {
+		torLine.Lock()
+		torLine.waving = was
+		torLine.Unlock()
+	})
+	torLineDrain()
+	torLine.Lock()
+	on := torLine.waving
+	torLine.Unlock()
+	if !on {
+		t.Fatal("the line does not drain")
+	}
+}

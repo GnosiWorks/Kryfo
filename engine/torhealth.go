@@ -334,8 +334,12 @@ func fastStallDue(now time.Time) bool {
 }
 
 // a var for the tests
-// the benches stay: a row still failing keeps its one dial at a time, and
-// the tor line paces the rest
+// the benches go, so every runner dials now, and the line drains them a
+// gap apart: without the clear a 2,000-contact phone took 11 min to have
+// every address back after a stall; with it and no drain, 126 dials went
+// in one second (tor load test)
 var torCarriesAgain = func() {
+	torLineDrain()
+	relayClearBenches()
 	kickRelays()
 }

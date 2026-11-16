@@ -466,6 +466,14 @@ func torWaveLocked(now time.Time) bool {
 	return n >= torWaveFrom
 }
 
+// tor carries again after a stall: the redials that follow drain through
+// the line a gap apart (torDrainGap, ~8 a second), as a jam's backlog does
+func torLineDrain() {
+	torLine.Lock()
+	torLine.waving = true
+	torLine.Unlock()
+}
+
 // a wake, a new network, a mode switch: what was lost before says nothing
 // of the route now
 func torBrakeClear() {
