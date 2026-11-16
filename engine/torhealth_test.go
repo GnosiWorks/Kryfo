@@ -350,3 +350,42 @@ func TestTorBackKicksTheRunners(t *testing.T) {
 	case <-time.After(200 * time.Millisecond):
 	}
 }
+
+// live sockets answering hold off the stall rule: redials that hang while
+// old circuits carry are a slow or half-working tor, not a dead one
+func TestLiveAnswersHoldOffTheStall(t *testing.T) {
+	torHealthClear()
+	defer torHealthClear()
+	t0 := time.Now()
+	var ids []int64
+	for i := 0; i < torHungDials; i++ {
+		ids = append(ids, torDialBegin(t0))
+	}
+	defer func() {
+		for _, id := range ids {
+			torDialEnd(id)
+		}
+	}()
+	time.Sleep(time.Millisecond)
+	torHealthAlive("ws://ours.onion")
+	if d := torStalledAt(t0.Add(torHungFor + time.Minute)); d != 0 {
+		t.Fatalf("stalled while a live socket answered")
+	}
+}
+
+// one of our relays timing out while the other answers on a live socket:
+// no stall
+func TestOneRelayDownIsNoStall(t *testing.T) {
+	torHealthClear()
+	defer torHealthClear()
+	t0 := time.Now()
+	for i := 0; i < 3*torStallFails; i++ {
+		torDialNoteAt("ours.onion:80", errors.New("i/o timeout"), t0.Add(time.Duration(i)*10*time.Second))
+		if i%3 == 2 {
+			torHealthAlive("ws://second.onion")
+		}
+	}
+	if d := torStalledAt(time.Now().Add(torStallFor / 2)); d != 0 {
+		t.Fatalf("one relay down read as a stalled tor")
+	}
+}

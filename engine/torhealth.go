@@ -1,12 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
-// tor's health as the new streams to our own relays see it: every dial
-// through tor to one of them ends in a stream opened or a failure. live
-// sockets answering prove only the circuits tor built before: on a real tor
-// whose guard went bad the old circuits kept carrying while no new one
-// opened, for as long as we watched. none of it needs the control port, so
-// it still speaks when the port is wedged. a peer's door, a knock,
+// tor's health as the streams to our own relays see it: every dial through
+// tor to one of them ends in a stream opened or a failure, and a relay that
+// answers on a live socket says tor carries. none of it needs the control
+// port, so it still speaks when the port is wedged. a peer's door, a knock,
 // a public relay or an update do not count: an offline contact must not be
 // able to bounce our tor. kept in memory only, times and counts, never a
 // target: what a stream failed on is a socks code. the route watch reads it
@@ -15,7 +13,6 @@ package main
 
 import (
 	"context"
-	"errors"
 	"net"
 	"net/url"
 	"strconv"
@@ -63,12 +60,13 @@ func torDialEnd(id int64) {
 	torHealth.Unlock()
 }
 
-// a dial out this long with nothing opened since it began is a tor that
-// builds no circuit: a healthy onion opens in 1-3 s, a cold one (descriptor,
-// intro, rendezvous) well inside 15. with torHungDials of them this says
-// so long before their own timeouts (20 s, 45 s) fail them. vars for tests
+// a dial out this long with nothing opened or answered since it began is a
+// tor that builds no circuit: a warm onion opens in 1-3 s, a cold one
+// (descriptor, intro, rendezvous) took up to 42 s on a real tor. with
+// torHungDials of them this says so before the onion timeout (45 s) fails
+// them. vars for tests
 var (
-	torHungFor   = 25 * time.Second
+	torHungFor   = 40 * time.Second
 	torHungDials = 3
 )
 
@@ -143,7 +141,7 @@ func socksCode(err error) int {
 // about tor; one that ran out of time does. the caller asks only for our
 // relays (ownRelayAddr)
 func torDialNote(addr string, err error, ctx context.Context) {
-	if err != nil && ctx.Err() == context.Canceled && errors.Is(err, context.Canceled) {
+	if err != nil && ctx.Err() == context.Canceled {
 		return
 	}
 	torDialNoteAt(addr, err, time.Now())
@@ -164,6 +162,17 @@ func ownRelayAddr(addr string) bool {
 		}
 	}
 	return false
+}
+
+// relay u answered on a live socket through tor: tor carries what it
+// built. it holds off the stall rule's bounce, which would cut that socket
+// with every other: a tor whose new streams hang while old ones carry is
+// slow or half working, and a bounce turns that into nothing for minutes
+func torHealthAlive(u string) {
+	torHealth.Lock()
+	torHealth.lastOK = time.Now()
+	torHealth.fails, torHealth.firstFail = 0, time.Time{}
+	torHealth.Unlock()
 }
 
 func torDialNoteAt(addr string, err error, now time.Time) {
@@ -325,7 +334,8 @@ func fastStallDue(now time.Time) bool {
 }
 
 // a var for the tests
+// the benches stay: a row still failing keeps its one dial at a time, and
+// the tor line paces the rest
 var torCarriesAgain = func() {
-	relayClearBenches()
 	kickRelays()
 }

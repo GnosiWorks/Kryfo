@@ -590,7 +590,7 @@ func TestLoadTor(t *testing.T) {
 		}
 	}
 	cpu0, wall0 := ltCPU(), time.Now()
-	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {15, 120}}
+	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {15, 120}, "3 stall": {15, 120}}
 	tally := func(phase string) {
 		v := tr.take()
 		fds, gor := peaks.take()
@@ -703,6 +703,26 @@ func TestLoadTor(t *testing.T) {
 		startRouteWatch()
 		tr.setHole(true)
 		tr.cut()
+		// the cut must take before the clock means anything: the stand-in's
+		// control can lag at 2,000
+		for i := 0; ; i++ {
+			open := 0
+			for k, n := range tr.byKind() {
+				if k != "held" {
+					open += n
+				}
+			}
+			if open == 0 {
+				break
+			}
+			if i >= 30 {
+				fail("3 stall: %d streams still open after the cut", open)
+				break
+			}
+			tr.cut()
+			time.Sleep(time.Second)
+		}
+		t3 = time.Now()
 		// the pill as the app reads it, every second
 		var notOK, okBefore atomic.Int64
 		var firstIn, okAgain atomic.Int64

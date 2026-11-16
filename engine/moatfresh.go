@@ -11,7 +11,7 @@ package main
 // direct). at most once in moatFreshGap, only with the person's yes, never
 // from a decoy, the country with it when the person picked one. the lines
 // go into moat's cache, at most moatKeepWebtunnel of them, the dead ones
-// out first, so the next pass tries them before snowflake's long wait.
+// out once fresh ones came.
 
 import (
 	"log"
@@ -22,11 +22,12 @@ import (
 var (
 	moatFresh struct {
 		sync.Mutex
-		at      time.Time
-		running bool
+		at, failAt time.Time
+		running    bool
 	}
 	// the least time between two asks, and how many webtunnel lines are kept
 	moatFreshGap      = 6 * time.Hour
+	moatFreshRetry    = 30 * time.Minute
 	moatKeepWebtunnel = 3
 	// how long the ask waits for tor's status to say ready before meek
 	moatFreshTorWait = time.Minute
@@ -42,11 +43,13 @@ func moatRefreshAfter(opts modeOpts, need bool) bool {
 		return false
 	}
 	moatFresh.Lock()
-	if moatFresh.running || (!moatFresh.at.IsZero() && autoNow().Sub(moatFresh.at) < moatFreshGap) {
+	now := autoNow()
+	if moatFresh.running || (!moatFresh.at.IsZero() && now.Sub(moatFresh.at) < moatFreshGap) ||
+		(!moatFresh.failAt.IsZero() && now.Sub(moatFresh.failAt) < moatFreshRetry) {
 		moatFresh.Unlock()
 		return false
 	}
-	moatFresh.running, moatFresh.at = true, autoNow()
+	moatFresh.running = true
 	moatFresh.Unlock()
 	moatFreshGo(func() {
 		defer func() {
@@ -57,8 +60,20 @@ func moatRefreshAfter(opts modeOpts, need bool) bool {
 		}()
 		stSet(func() { autoSt.refreshing = true })
 		s, err := moatFreshAsk(opts)
+		moatFresh.Lock()
+		if err != nil {
+			// a failed ask waits the shorter gap, not the 6 h
+			moatFresh.failAt = autoNow()
+		} else {
+			moatFresh.at = autoNow()
+		}
+		moatFresh.Unlock()
 		if err != nil {
 			log.Printf("auto: fresh webtunnel lines: %v", err)
+			return
+		}
+		// a decoy opened meanwhile keeps nothing
+		if !decoyClosed() {
 			return
 		}
 		n := moatMergeFresh(s)
@@ -104,6 +119,33 @@ func moatMergeFresh(fresh []moatSetting) int {
 		seen[ln] = true
 		wt = append(wt, ln)
 	}
+	freshWT := false
+	for _, s := range fresh {
+		freshWT = freshWT || (s.Type == "webtunnel" && len(s.Lines) > 0)
+	}
+	// no fresh webtunnel line: the old ones stay as they are, dead or not,
+	// since a line that failed once may be the only one that gets in
+	if !freshWT {
+		var out []moatSetting
+		for _, s := range old {
+			if s.Type == "webtunnel" {
+				out = append(out, s)
+			}
+		}
+		for _, s := range fresh {
+			out = append(out, s)
+		}
+		if len(out) > 0 {
+			cacheMoatSettings(out)
+		}
+		n := 0
+		for _, s := range old {
+			if s.Type == "webtunnel" {
+				n += len(s.Lines)
+			}
+		}
+		return n
+	}
 	var out []moatSetting
 	for _, s := range fresh {
 		if s.Type == "webtunnel" {
@@ -129,38 +171,4 @@ func moatMergeFresh(fresh []moatSetting) int {
 		cacheMoatSettings(out)
 	}
 	return len(wt)
-}
-
-// a step of moat's lines that did not get through: those lines go from the
-// cache, so the next pass does not spend their time again
-func moatForgetLines(method string, lines []string) {
-	gone := map[string]bool{}
-	for _, ln := range lines {
-		gone[ln] = true
-	}
-	old := moatSettingsCached()
-	if len(old) == 0 {
-		return
-	}
-	var out []moatSetting
-	for _, s := range old {
-		if s.Type != method {
-			out = append(out, s)
-			continue
-		}
-		var keep []string
-		for _, ln := range s.Lines {
-			if !gone[ln] {
-				keep = append(keep, ln)
-			}
-		}
-		if len(keep) > 0 {
-			out = append(out, moatSetting{Type: s.Type, Source: s.Source, Lines: keep})
-		}
-	}
-	if len(out) == 0 {
-		dropMoatSettings()
-		return
-	}
-	cacheMoatSettings(out)
 }

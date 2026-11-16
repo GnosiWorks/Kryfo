@@ -878,12 +878,10 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 		if s.Method == "direct" && v != seenOK {
 			autoDirectOK.Store(false)
 		}
-		// moat's lines that did not get through are not tried again
-		if s.Source == "moat" && v != seenOK && v != passInterrupted {
-			moatForgetLines(s.Method, s.Lines)
-			if s.Method == "webtunnel" {
-				wtDied = true
-			}
+		// moat's webtunnel lines that did not get through: fresh ones are
+		// asked for once the pass gets in; these stay until they come
+		if s.Source == "moat" && s.Method == "webtunnel" && v != seenOK && v != passInterrupted {
+			wtDied = true
 		}
 		switch v {
 		case seenOK:

@@ -92,6 +92,7 @@ func routeAliveOn(gen int64, u string) {
 	if !modeNeedsTor() || atomic.LoadInt32(&bounceOff) == 1 {
 		return
 	}
+	torHealthAlive(u)
 	if routeNoteOKAt(gen) {
 		routeAnswered(u, gen)
 		txMu.Lock()

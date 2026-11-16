@@ -26,13 +26,13 @@ func syncMoatFresh(t *testing.T) {
 	old := moatFreshGo
 	moatFreshGo = func(f func()) { f() }
 	moatFresh.Lock()
-	moatFresh.at, moatFresh.running = time.Time{}, false
+	moatFresh.at, moatFresh.failAt, moatFresh.running = time.Time{}, time.Time{}, false
 	moatFresh.Unlock()
 	dropMoatSettings()
 	t.Cleanup(func() {
 		moatFreshGo = old
 		moatFresh.Lock()
-		moatFresh.at, moatFresh.running = time.Time{}, false
+		moatFresh.at, moatFresh.failAt, moatFresh.running = time.Time{}, time.Time{}, false
 		moatFresh.Unlock()
 		dropMoatSettings()
 	})
@@ -72,14 +72,14 @@ func TestMoatMissedIsAskedAgainThroughTor(t *testing.T) {
 			setTestStatus("bootstrapped", 100)
 		}
 	}
-	if r := pass(t, modeOpts{Consent: "yes", Country: "ir"}); r != seenOK {
+	if r := pass(t, modeOpts{Consent: "yes", Country: "zz"}); r != seenOK {
 		t.Fatalf("pass %s, tried %v", r, f.applied)
 	}
 	if len(calls) != 2 {
 		t.Fatalf("moat calls %+v", calls)
 	}
 	o := calls[1]
-	if o.Via != viaTor || o.Country != "ir" || !o.Consent || !o.Automatic || len(o.Transports) == 0 || o.Transports[0] != "webtunnel" {
+	if o.Via != viaTor || o.Country != "zz" || !o.Consent || !o.Automatic || len(o.Transports) == 0 || o.Transports[0] != "webtunnel" {
 		t.Fatalf("the fresh ask %+v", o)
 	}
 	s := moatSettingsCached()
@@ -94,7 +94,7 @@ func TestMoatMissedIsAskedAgainThroughTor(t *testing.T) {
 	resetAuto(t)
 	setNetInfo(wifi())
 	n := len(calls)
-	pass(t, modeOpts{Consent: "yes", Country: "ir"})
+	pass(t, modeOpts{Consent: "yes", Country: "zz"})
 	if len(calls) != n+1 {
 		t.Fatalf("asked again inside the gap: %d calls", len(calls)-n)
 	}
@@ -114,13 +114,14 @@ func TestMoatFreshNeedsTheYes(t *testing.T) {
 	}
 }
 
-// moat's webtunnel line that did not get through leaves the cache, and
-// fresh ones are asked for
-func TestDeadMoatWebtunnelIsForgottenAndRefreshed(t *testing.T) {
+// moat's webtunnel line that did not get through brings an ask for fresh
+// ones; the fresh one goes first, the old one stays behind it until tor
+// counts it dead
+func TestFailedMoatWebtunnelIsRefreshed(t *testing.T) {
 	f := useFakeAuto(t, wifi())
 	syncMoatFresh(t)
-	dead, fresh := webtunnelLineN(t, 2), webtunnelLineN(t, 3)
-	cacheMoatSettings([]moatSetting{{Type: "webtunnel", Source: "bridgedb", Lines: []string{dead}}})
+	old, fresh := webtunnelLineN(t, 2), webtunnelLineN(t, 3)
+	cacheMoatSettings([]moatSetting{{Type: "webtunnel", Source: "bridgedb", Lines: []string{old}}})
 	f.script["direct"] = resetByCensor
 	f.script["webtunnel"] = never
 	f.script["obfs4"] = never
@@ -137,14 +138,40 @@ func TestDeadMoatWebtunnelIsForgottenAndRefreshed(t *testing.T) {
 		t.Fatalf("the cached line was not tried: %v", f.applied)
 	}
 	if len(calls) == 0 {
-		t.Fatal("no fresh ask after the line died")
+		t.Fatal("no fresh ask after the line failed")
 	}
-	for _, s := range moatSettingsCached() {
-		for _, ln := range s.Lines {
-			if ln == dead {
-				t.Fatal("the dead line is still cached")
-			}
-		}
+	s := moatSettingsCached()
+	if len(s) == 0 || strings.Join(s[0].Lines, "|") != fresh+"|"+old {
+		t.Fatalf("cache %+v", s)
+	}
+}
+
+// the only line failed once and moat cannot be reached: the line is still
+// there for the next pass, and the failed ask waits the short gap only
+func TestTheOnlyLineSurvivesAFailedAsk(t *testing.T) {
+	f := useFakeAuto(t, wifi())
+	syncMoatFresh(t)
+	only := webtunnelLineN(t, 4)
+	cacheMoatSettings([]moatSetting{{Type: "webtunnel", Source: "bridgedb", Lines: []string{only}}})
+	f.script["direct"] = resetByCensor
+	f.script["webtunnel"] = never
+	f.script["obfs4"] = never
+	f.script["snowflake"] = worksAfter(5 * time.Second)
+	calls := 0
+	autoW.moat = func(o moatOpts) ([]moatSetting, error) { calls++; return nil, errMoatUnreachable }
+	pass(t, modeOpts{Consent: "yes"})
+	if calls == 0 {
+		t.Fatal("no ask")
+	}
+	s := moatSettingsCached()
+	if len(s) == 0 || len(s[0].Lines) != 1 || s[0].Lines[0] != only {
+		t.Fatalf("the only line went: %+v", s)
+	}
+	moatFresh.Lock()
+	at, failAt := moatFresh.at, moatFresh.failAt
+	moatFresh.Unlock()
+	if !at.IsZero() || failAt.IsZero() {
+		t.Fatalf("a failed ask took the long gap: at %v fail %v", at, failAt)
 	}
 }
 
