@@ -25,7 +25,9 @@ import 'package:kryfo/devices/own_devices.dart' show DeviceKind;
 import 'package:kryfo/main.dart'
     show
         addColumn,
+        deviceCopyRunsForTest,
         historyCopyShown,
+        linkedRoleForTest,
         resumeHistoryCopies,
         searchTables,
         startDeviceHistoryCopy,
@@ -1291,6 +1293,18 @@ void main() {
     expect(back.left.single.files, 2);
     expect(back.leftChats, 1);
     expect(HistoryCopyStage.fromJson('{"st":"nope"}'), isNull);
+  });
+
+  // linked audit H11: the link's end and the start's resume ask at once
+  test('a linked device starts one copy run however many ask', () async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    addTearDown(() => linkedRoleForTest = false);
+    final before = deviceCopyRunsForTest;
+    startDeviceHistoryCopy();
+    startDeviceHistoryCopy();
+    expect(deviceCopyRunsForTest - before, 1);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
   });
 
   test('with the switch off no copy starts on either side', () async {
