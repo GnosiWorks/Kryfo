@@ -339,7 +339,8 @@ func fastStallDue(now time.Time) bool {
 // every address back after a stall; with it and no drain, 126 dials went
 // in one second (tor load test)
 var torCarriesAgain = func() {
-	torLineDrain()
 	relayClearBenches()
+	// after the clear, which ends any wave: the redials drain a gap apart
+	torLineDrain()
 	kickRelays()
 }
