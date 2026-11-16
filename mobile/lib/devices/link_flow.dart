@@ -659,6 +659,7 @@ class JoinLinkFlow extends _EngineFlow {
         // a phone's try ended before the digits: its code is spent, a new
         // one shows in its place
         if (s['why'] == 'gone' &&
+            _place == null &&
             (value.step == LinkStep.showing ||
                 value.step == LinkStep.preparing)) {
           show(const LinkStage(LinkStep.preparing));

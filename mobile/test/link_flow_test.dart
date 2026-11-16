@@ -715,7 +715,7 @@ void main() {
     g.start();
     await t.pump(_tick * 2);
     expect(g.value.offer, 'kryfo-link:def');
-    c.state = {'st': 'failed', 'why': 'gone'};
+    c.state = {'st': 'failed', 'why': 'refused'};
     await t.pump(_tick * 2);
     expect(g.value.end, LinkEnd.interrupted);
     g.dispose();

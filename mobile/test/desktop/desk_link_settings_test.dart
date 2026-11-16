@@ -261,7 +261,12 @@ void main() {
       await t.pumpWidget(devApp(const SettingsScreen(), still: true));
       await _settle(t);
       final row = find.text(l10n.settingsWipeKryfoFromThisShown);
-      await t.ensureVisible(row);
+      await t.scrollUntilVisible(
+        row,
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await _settle(t);
       await t.tap(row);
       await _settle(t);
       await t.tap(find.text(l10n.commonContinue));
