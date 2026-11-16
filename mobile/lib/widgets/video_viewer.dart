@@ -21,6 +21,7 @@ import 'key_ring.dart' show HoverTip;
 import 'motion.dart' show kText2, motionStill;
 import 'press_scale.dart';
 import 'sealed_picture.dart';
+import 'side_band.dart';
 import 'text_ground.dart';
 import '../l10n/l10n.dart';
 import 'shots_line.dart' show KeptIn, keptOpenLine;
@@ -276,45 +277,48 @@ class _VideoViewerState extends State<_VideoViewer>
         // light bar icons while the black is behind them. the swipe down
         // wraps everything, buttons included: a pull that starts on the
         // play mark still pulls
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: dark > 0.5
-              ? haloOverlayOnDark
-              : haloOverlayStyle(
-                  underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
-                ),
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onVerticalDragUpdate: _dragUpdate,
-            onVerticalDragEnd: _dragEnd,
-            child: Stack(
-              children: [
-                // the dark behind it thins as it is pulled down
-                Positioned.fill(
-                  child: GestureDetector(
-                    onTap: _tapVideo,
-                    child: ColoredBox(
-                      color: Colors.black.withValues(alpha: dark),
+        return SideTint(
+          amount: dark,
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: dark > 0.5
+                ? haloOverlayOnDark
+                : haloOverlayStyle(
+                    underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
+                  ),
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onVerticalDragUpdate: _dragUpdate,
+              onVerticalDragEnd: _dragEnd,
+              child: Stack(
+                children: [
+                  // the dark behind it thins as it is pulled down
+                  Positioned.fill(
+                    child: GestureDetector(
+                      onTap: _tapVideo,
+                      child: ColoredBox(
+                        color: Colors.black.withValues(alpha: dark),
+                      ),
                     ),
                   ),
-                ),
-                Positioned.fill(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.translucent,
-                    onTap: _tapVideo,
-                    onDoubleTap: _failed ? null : _toggle,
-                    child: Transform.translate(
-                      offset: Offset(0, _drag),
-                      child: Transform.scale(
-                        scale: 1 - pulled * 0.12,
-                        child: Center(
-                          child: _failed ? _cannotPlay() : _video(),
+                  Positioned.fill(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onTap: _tapVideo,
+                      onDoubleTap: _failed ? null : _toggle,
+                      child: Transform.translate(
+                        offset: Offset(0, _drag),
+                        child: Transform.scale(
+                          scale: 1 - pulled * 0.12,
+                          child: Center(
+                            child: _failed ? _cannotPlay() : _video(),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                if (!_failed) ..._chrome(pad, shown * (1 - pulled)),
-              ],
+                  if (!_failed) ..._chrome(pad, shown * (1 - pulled)),
+                ],
+              ),
             ),
           ),
         );

@@ -23,6 +23,7 @@ import 'decode_px.dart';
 import 'halo_hero.dart';
 import 'motion.dart' show houseSpring, kHouseCurve, kText2, motionStill;
 import 'sealed_picture.dart';
+import 'side_band.dart';
 import 'text_ground.dart';
 import 'video_frame.dart';
 import 'video_viewer.dart' show ViewerRound, ViewerScrubber, ViewerTime;
@@ -337,28 +338,31 @@ class AlbumViewerState extends State<AlbumViewer>
       animation: widget.route,
       builder: (context, child) {
         final dark = widget.route.value * (1 - pulled * 0.75);
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: dark > 0.5
-              ? haloOverlayOnDark
-              : haloOverlayStyle(
-                  underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
-                ),
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onVerticalDragUpdate: _zoomed ? null : _dragUpdate,
-            onVerticalDragEnd: _zoomed ? null : _dragEnd,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: ColoredBox(
-                    color: Colors.black.withValues(alpha: dark),
+        return SideTint(
+          amount: dark,
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: dark > 0.5
+                ? haloOverlayOnDark
+                : haloOverlayStyle(
+                    underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
                   ),
-                ),
-                Positioned.fill(child: child!),
-                ..._top(pad, widget.route.value * (1 - pulled)),
-                ..._sides(widget.route.value * (1 - pulled)),
-                ..._bottom(pad, widget.route.value * (1 - pulled)),
-              ],
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onVerticalDragUpdate: _zoomed ? null : _dragUpdate,
+              onVerticalDragEnd: _zoomed ? null : _dragEnd,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: Colors.black.withValues(alpha: dark),
+                    ),
+                  ),
+                  Positioned.fill(child: child!),
+                  ..._top(pad, widget.route.value * (1 - pulled)),
+                  ..._sides(widget.route.value * (1 - pulled)),
+                  ..._bottom(pad, widget.route.value * (1 - pulled)),
+                ],
+              ),
             ),
           ),
         );
@@ -644,11 +648,7 @@ class _PhotoPageState extends State<_PhotoPage>
   @override
   Widget build(BuildContext context) {
     final px = screenPx(context, times: 2);
-    final image = ResizeImage.resizeIfNeeded(
-      px,
-      null,
-      pictureOf(widget.path),
-    );
+    final image = ResizeImage.resizeIfNeeded(px, null, pictureOf(widget.path));
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       // a tap on a zoomed photo brings the whole of it back

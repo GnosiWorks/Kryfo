@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../widgets/motion.dart' show kHouseCurve, kHouseTime, motionStill;
 import '../widgets/press_scale.dart';
 import '../widgets/pictures_gate.dart' show PicturesGate;
+import '../widgets/side_band.dart';
 
 /// the square a crop chose, in the picture's pixels
 typedef PhotoSquare = ({int left, int top, int side});
@@ -213,29 +214,31 @@ class _PhotoCropScreenState extends State<PhotoCropScreen>
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: haloOverlayOnDark,
-      child: Scaffold(
-        backgroundColor: Colors.black,
-        body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.photoCropTitle,
-                    textAlign: TextAlign.center,
-                    style: HaloType.sans(
-                      size: 17,
-                      weight: FontWeight.w600,
-                      color: Colors.white,
+      child: SideTint(
+        child: Scaffold(
+          backgroundColor: Colors.black,
+          body: SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.photoCropTitle,
+                      textAlign: TextAlign.center,
+                      style: HaloType.sans(
+                        size: 17,
+                        weight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Expanded(child: _stage()),
-              _bar(),
-            ],
+                Expanded(child: _stage()),
+                _bar(),
+              ],
+            ),
           ),
         ),
       ),
