@@ -10774,16 +10774,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get voiceNotNow => 'Не зараз';
 
   @override
-  String get linkCheckTitle => 'Перевіряємо, що цей комп’ютер досі пов’язаний';
-
-  @override
-  String get linkCheckLine => 'Kryfo спершу читає найновіший список пристроїв з вашого телефона. Одразу після цього відкриються ваші чати.';
-
-  @override
   String get linkCheckWaitLine => 'Надсилання чекає, доки не підтвердиться, що цей комп’ютер пов’язаний.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Усе одно відкрити';
 
   @override
   String get unlinkedTitle => 'Цей пристрій відв’язано';
@@ -12056,4 +12047,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**жирний** _курсив_ ||спойлер||';
+
+  @override
+  String get linkCheckPillChecking => 'Перевірка зв’язку…';
+
+  @override
+  String get linkCheckPillRetrying => 'Не вдалося перевірити, повторюємо';
 }

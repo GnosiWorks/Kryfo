@@ -3031,10 +3031,7 @@
   "voiceKeptNote": "Transkrypcje są przechowywane przy swoim czacie, zaszyfrowane na tym telefonie, i usuwane razem z nim.",
   "voiceKeptNoteDesk": "Transkrypcje są przechowywane przy swoim czacie, zaszyfrowane na tym komputerze, i usuwane razem z nim.",
   "voiceNotNow": "Nie teraz",
-  "linkCheckTitle": "Sprawdzanie, czy ten komputer jest nadal połączony",
-  "linkCheckLine": "Kryfo najpierw odczytuje najnowszą listę urządzeń z twojego telefonu. Zaraz potem otwierają się twoje czaty.",
   "linkCheckWaitLine": "Wysyłanie czeka, aż potwierdzi się, że ten komputer jest połączony.",
-  "linkCheckOpenAnyway": "Otwórz mimo to",
   "unlinkedTitle": "To urządzenie jest rozłączone",
   "unlinkedRemovedLine": "Twój telefon usunął je z konta, więc Kryfo wymazał wszystko, co tu przechowywał.",
   "unlinkedUnusedLine": "Nie było otwierane przez 30 dni, więc Kryfo wymazał wszystko, co tu przechowywał.",
@@ -3391,5 +3388,7 @@
   "fmtCopyCode": "Kopiuj kod",
   "reactHoldPill": "Przytrzymaj ❤️ 🔥 😂 lub Fokia, by zobaczyć duży efekt",
   "fmtTipLead": "Zaznacz tekst, by go sformatować, albo wpisz",
-  "fmtTipSamples": "**pogrubienie** _kursywa_ ||spoiler||"
+  "fmtTipSamples": "**pogrubienie** _kursywa_ ||spoiler||",
+  "linkCheckPillChecking": "Sprawdzanie połączenia…",
+  "linkCheckPillRetrying": "Nie udało się sprawdzić, ponawianie"
 }

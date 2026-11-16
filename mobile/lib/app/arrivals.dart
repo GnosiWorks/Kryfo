@@ -158,8 +158,9 @@ class AppIo {
     bool request = false,
   }) async {
     if (await quietNow()) return;
-    // a linked computer's gate is up: no chat shows yet, here either
-    if (linkCheck.value == LinkCheckStage.checking) return;
+    // a linked computer not confirmed yet: what came lands in its chat,
+    // nothing pops up for it
+    if (linkSendsHeld) return;
     final id = await showMessageNotification(
       request: request,
       title: title,
@@ -193,7 +194,7 @@ class AppIo {
   }) async {
     // a message request pops up only with its switch on, here too
     if (request && !await loadRequestPopups()) return false;
-    if (linkCheck.value == LinkCheckStage.checking) return false;
+    if (linkSendsHeld) return false;
     final fits = bannerFits(
       inFront:
           WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,

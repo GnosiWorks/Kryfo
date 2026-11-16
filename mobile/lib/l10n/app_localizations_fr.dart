@@ -10649,16 +10649,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get voiceNotNow => 'Pas maintenant';
 
   @override
-  String get linkCheckTitle => 'On vérifie que cet ordinateur est toujours associé';
-
-  @override
-  String get linkCheckLine => 'Kryfo lit d’abord la dernière liste d’appareils de votre téléphone. Vos discussions s’ouvrent juste après.';
-
-  @override
   String get linkCheckWaitLine => 'L’envoi attend la confirmation que cet ordinateur est associé.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Ouvrir quand même';
 
   @override
   String get unlinkedTitle => 'Cet appareil est dissocié';
@@ -11924,4 +11915,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**gras** _italique_ ||spoiler||';
+
+  @override
+  String get linkCheckPillChecking => 'Vérification de l’association…';
+
+  @override
+  String get linkCheckPillRetrying => 'Vérification impossible, nouvel essai';
 }

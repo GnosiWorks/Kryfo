@@ -166,7 +166,6 @@ import 'lock_layer.dart';
 import 'screens/lock_screen.dart';
 import 'screens/lock_setup_screen.dart';
 import 'screens/moved_screen.dart';
-import 'screens/link_check_screen.dart';
 import 'screens/unlinked_screen.dart';
 import 'screens/restore_screen.dart' show RestoreScreen;
 import 'pin_gate.dart';

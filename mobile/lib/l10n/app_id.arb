@@ -3031,10 +3031,7 @@
   "voiceKeptNote": "Transkrip disimpan terenkripsi bersama chatnya di ponsel ini dan dihapus bersamanya.",
   "voiceKeptNoteDesk": "Transkrip disimpan terenkripsi bersama chatnya di komputer ini dan dihapus bersamanya.",
   "voiceNotNow": "Nanti saja",
-  "linkCheckTitle": "Memeriksa komputer ini masih tertaut",
-  "linkCheckLine": "Kryfo membaca daftar perangkat terbaru dari ponselmu dulu. Obrolanmu terbuka tepat setelahnya.",
   "linkCheckWaitLine": "Pengiriman menunggu sampai komputer ini dipastikan tertaut.",
-  "linkCheckOpenAnyway": "Tetap buka",
   "unlinkedTitle": "Perangkat ini sudah terlepas",
   "unlinkedRemovedLine": "Ponselmu menghapusnya dari akunmu, jadi Kryfo menghapus semua yang disimpannya di sini.",
   "unlinkedUnusedLine": "Perangkat ini tidak dibuka selama 30 hari, jadi Kryfo menghapus semua yang disimpannya di sini.",
@@ -3391,5 +3388,7 @@
   "fmtCopyCode": "Salin kode",
   "reactHoldPill": "Tahan ❤️ 🔥 😂 atau Fokia untuk efek besar",
   "fmtTipLead": "Pilih teks untuk memformatnya, atau ketik",
-  "fmtTipSamples": "**tebal** _miring_ ||spoiler||"
+  "fmtTipSamples": "**tebal** _miring_ ||spoiler||",
+  "linkCheckPillChecking": "Memeriksa tautan…",
+  "linkCheckPillRetrying": "Tidak bisa memeriksa, mencoba lagi"
 }

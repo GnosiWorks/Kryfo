@@ -14424,21 +14424,9 @@
   "@voiceNotNow": {
     "description": "closes the model download sheet without downloading"
   },
-  "linkCheckTitle": "Checking this computer is still linked",
-  "@linkCheckTitle": {
-    "description": "screens/link_check_screen.dart: the title while a linked computer checks at its start that its phone still lists it"
-  },
-  "linkCheckLine": "Kryfo reads your phone's latest list of devices first. Your chats open right after.",
-  "@linkCheckLine": {
-    "description": "screens/link_check_screen.dart: the line under the title: what it waits for, and that the chats open next"
-  },
   "linkCheckWaitLine": "Sending waits until this computer is confirmed as linked.",
   "@linkCheckWaitLine": {
-    "description": "widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet"
-  },
-  "linkCheckOpenAnyway": "Open anyway",
-  "@linkCheckOpenAnyway": {
-    "description": "screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms"
+    "description": "devices_ask_app.dart: said when a linked computer asks its phone for something before it is confirmed as linked"
   },
   "unlinkedTitle": "This device is unlinked",
   "@unlinkedTitle": {
@@ -16229,5 +16217,13 @@
   "fmtTipSamples": "**bold** _italic_ ||spoiler||",
   "@fmtTipSamples": {
     "description": "format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside"
+  },
+  "linkCheckPillChecking": "Checking link…",
+  "@linkCheckPillChecking": {
+    "description": "widgets/link_check_pill.dart: the small pill in a linked computer's title bar while it checks with its phone that it is still linked; the chats are open meanwhile, sending waits"
+  },
+  "linkCheckPillRetrying": "Couldn't check, retrying",
+  "@linkCheckPillRetrying": {
+    "description": "widgets/link_check_pill.dart: the same pill when the check could not finish yet (offline, a slow relay); it keeps trying by itself"
   }
 }
