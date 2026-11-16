@@ -291,11 +291,16 @@ class _Wire implements HistoryWire {
   FutureOr<void> Function()? beforeGone;
   final asked = <int>[];
   int hellos = 0;
+  // runs at every try that does not reach the phone
+  void Function()? down;
 
   _Serve _s() {
     final s = door.serves['t'];
     // no copy open: the door reads the ask as junk and shuts
-    if (!up || s == null) throw const HistoryUnreached();
+    if (!up || s == null) {
+      down?.call();
+      throw const HistoryUnreached();
+    }
     return s;
   }
 
@@ -1011,6 +1016,8 @@ void main() {
         now = now.add(const Duration(days: 15));
       }
     };
+    // the tries go on for an hour of this run before it lets go
+    w.wire.down = () => now = now.add(const Duration(minutes: 7));
     w.startDevice();
     await w.deviceRun!.timeout(const Duration(seconds: 20));
     expect(w.device!.stage.value.step, HistoryCopyStep.failed);
@@ -1044,6 +1051,28 @@ void main() {
     }
     expect(w.device!.stage.value.step, HistoryCopyStep.paused);
     block.deleteSync();
+    await w.settle();
+    expect(w.device!.stage.value.step, HistoryCopyStep.whole);
+    expect(await _count(d.db, 'SELECT COUNT(*) FROM messages'), ph.sent);
+  }, skip: skip);
+
+  // linked audit H4: a computer off for 15 days mid-copy starts before tor
+  // is up: its first try fails, the next reaches the phone, the copy goes on
+  test('a device off for two weeks keeps its copy when its phone answers '
+      'again', () async {
+    final ph = await _phone();
+    final d = await _device(ph);
+    var now = DateTime.fromMillisecondsSinceEpoch(ph.now);
+    final w = _World(ph, d)..clock = (() => now);
+    w.startPhone();
+    w.wire.before = (i) {
+      if (i == 8) {
+        w.wire.up = false;
+        now = now.add(const Duration(days: 15));
+      }
+    };
+    w.wire.down = () => w.wire.up = true;
+    w.startDevice();
     await w.settle();
     expect(w.device!.stage.value.step, HistoryCopyStep.whole);
     expect(await _count(d.db, 'SELECT COUNT(*) FROM messages'), ph.sent);

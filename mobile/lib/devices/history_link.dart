@@ -731,6 +731,10 @@ const kHistoryCopyMeta = 'history_copy';
 /// then it lets the copy go, as the phone does
 const kHistoryDeviceFor = Duration(days: 14);
 
+/// how long one run tries a phone past [kHistoryDeviceFor] before it lets
+/// the copy go
+const kHistoryMissesFor = Duration(hours: 1);
+
 /// the device's copy: asked for record by record over the phone's onion,
 /// taken in, counted, and the tally sent back. [landed] runs once every
 /// record is in, with the lists the phone held, before the tally goes;
@@ -814,6 +818,7 @@ class DeviceHistoryCopy {
   // the phone answered: the wait starts again, kept a minute apart at most
   Future<void> _answered() async {
     _misses = 0;
+    _missFrom = null;
     final now = _now;
     _heard = now;
     if (now - _heardKept >= const Duration(minutes: 1).inMilliseconds) {
@@ -822,10 +827,17 @@ class DeviceHistoryCopy {
   }
 
   // tries in a row the phone could not be reached: further apart, to a
-  // minute. true once it has not answered for kHistoryDeviceFor
+  // minute. true once it has not answered for kHistoryDeviceFor, and this
+  // run tried for kHistoryMissesFor: a computer off for weeks starts before
+  // tor is up, and its first try alone never ends the copy
   int _misses = 0;
+  int? _missFrom;
   Future<bool> _waitPhone({bool show = true}) async {
-    if (_now - _heard > kHistoryDeviceFor.inMilliseconds) return true;
+    final from = _missFrom ??= _now;
+    if (_now - _heard > kHistoryDeviceFor.inMilliseconds &&
+        _now - from >= kHistoryMissesFor.inMilliseconds) {
+      return true;
+    }
     _misses++;
     if (show) stage.value = stage.value.moved(HistoryCopyStep.waiting);
     final s = retry * (1 << (_misses - 1).clamp(0, 4));
