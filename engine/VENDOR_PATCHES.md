@@ -50,10 +50,10 @@ on a 32-bit phone, settings > transport: tor leaves "starting" and reaches
 
 reported upstream to alexballas/go-libtor.
 
-## go-libtor: tor 0.4.9.15
+## go-libtor: tor 0.4.9.17
 
 go-libtor v1.0.8 ships tor 0.4.9.12. `vendor-patches/tor.patch` moves its
-tor to tor-0.4.9.15 (4d8efff53a86670bcda1847b5ab28d2701e6034f, the signed
+tor to tor-0.4.9.17 (a00b3e0bd288e9ae8eada8af2258a3002dfab6ff, the signed
 tag's commit), and vendor.sh applies it after go-libtor.patch. it changes
 `linux/tor/src/**`, the version strings in `tor_config/orconfig.*.h`,
 `tor_config/micro-revision.i`, the tor line of `lock.json` and the readme's
