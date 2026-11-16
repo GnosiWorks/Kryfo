@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, mapEquals;
 import 'package:path_provider/path_provider.dart';
 
+import '../contact_name.dart';
 import '../dlog.dart';
 import '../handle_search.dart';
 import '../l10n/dates.dart';
@@ -307,10 +308,7 @@ class _SearchScreenState extends State<SearchScreen> {
   String _nameOfPeer(String id) {
     if (isDevChat(id)) return l10n.devRowTitle;
     for (final c in appState.contacts) {
-      if (c.haloId == id) {
-        final n = c.nickname;
-        return n != null && n.isNotEmpty ? n : id;
-      }
+      if (c.haloId == id) return contactName(id, c.nickname).main;
     }
     return looksLikeRoomKey(id) ? roomTag(id) : id;
   }
@@ -381,12 +379,11 @@ class _SearchScreenState extends State<SearchScreen> {
       }
       for (final c in appState.contacts) {
         if (c.blocked || c.archived) continue;
-        final n = c.nickname;
-        if (fold(n ?? '').contains(needle) || fold(c.haloId).contains(needle)) {
+        if (contactMatches(q, c.haloId, c.nickname)) {
           names.add(
             _Name(
               peer: c.haloId,
-              name: n != null && n.isNotEmpty ? n : c.haloId,
+              name: contactName(c.haloId, c.nickname).main,
               sub: c.haloId,
               avatar: c.avatar,
             ),

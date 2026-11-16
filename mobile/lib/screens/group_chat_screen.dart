@@ -4,6 +4,7 @@
 
 import 'dart:async';
 import 'dart:math' as math;
+import '../contact_name.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
@@ -631,8 +632,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   String _nameOf(String id) {
     for (final c in appState.contacts) {
-      final n = c.nickname;
-      if (c.haloId == id && n != null && n.isNotEmpty) return n;
+      final n = contactName(id, c.nickname);
+      if (c.haloId == id && n.named) return n.main;
     }
     return _senderLabel(const {}, id) ?? id;
   }
