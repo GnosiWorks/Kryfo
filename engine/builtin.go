@@ -174,6 +174,8 @@ func acceptRefreshed(fresh map[string][]string) (map[string][]string, int) {
 		if builtinArgs[t] == nil {
 			continue
 		}
+		// moat lists some lines twice
+		seen := map[string]bool{}
 		for _, ln := range lines {
 			b, ok := builtinLineOK(ln)
 			if !ok || b.transport != t || !bundledMatch(b) {
@@ -181,6 +183,10 @@ func acceptRefreshed(fresh map[string][]string) (map[string][]string, int) {
 				continue
 			}
 			fixed, _ := normaliseBridgeLine(ln)
+			if seen[fixed] {
+				continue
+			}
+			seen[fixed] = true
 			kept[t] = append(kept[t], fixed)
 		}
 	}
