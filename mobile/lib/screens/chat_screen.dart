@@ -2914,6 +2914,10 @@ class _ChatScreenState extends State<ChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
+    // a photo or video saved to the device as the viewer saves it
+    final mediaSave = kept || shareOn == null || !_isMedia(shareOn)
+        ? null
+        : _mediaSave(shareOn);
     // a gif, theirs or mine, can be kept in the favourites. nothing kept
     // to this chat leaves it, so not one under its rules
     final gifPath = shareOn?.mediaPath;
@@ -3078,14 +3082,19 @@ class _ChatScreenState extends State<ChatScreen>
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
         // in an album, the one held. nothing kept to this
-        // chat leaves it
-        onTap:
-            kept ||
-                shareOn == null ||
-                _keptHere(shareOn) ||
-                shareOn.filePath == null ||
-                shareOn.fileName == null ||
-                isVoiceName(shareOn.fileName)
+        // chat leaves it. a photo or video goes as the viewer saves it
+        onTap: mediaSave != null
+            ? () {
+                dismiss(now: true);
+                mediaSave();
+              }
+            : kept ||
+                  shareOn == null ||
+                  _isMedia(shareOn) ||
+                  _keptHere(shareOn) ||
+                  shareOn.filePath == null ||
+                  shareOn.fileName == null ||
+                  isVoiceName(shareOn.fileName)
             ? null
             : () {
                 dismiss(now: true);
@@ -4280,6 +4289,34 @@ class _ChatScreenState extends State<ChatScreen>
               !isVoiceName(m.fileName) &&
               fileShapeNow(m.filePath, m.fileName) == FileShape.video));
 
+  // a photo or video of the chat as itself, not a voice note or a sticker:
+  // what the viewer shows once it is here
+  bool _isMedia(_Msg m) =>
+      m.sticker == null &&
+      (m.mediaPath != null ||
+          (m.filePath != null &&
+              !isVoiceName(m.fileName) &&
+              fileShapeNow(m.filePath, m.fileName) == FileShape.video));
+
+  // a photo or video saved to the device, from the viewer or a long press:
+  // only one the viewer shows, under its rules (viewer_rules.dart)
+  VoidCallback? _mediaSave(_Msg x) {
+    if (!_swipes(x)) return null;
+    final out = mediaSaveOf(
+      mediaPath: x.mediaPath,
+      filePath: x.filePath,
+      fileName: x.fileName,
+      when: x.when,
+      blocking: _shots.blocking,
+      timed: x.burnSecs != null,
+      marked: x.secure,
+      spoiler: x.spoiler,
+      hidden: session.isHidden(widget.peerHaloId),
+    );
+    if (out == null) return null;
+    return () => saveReceivedFile(context, out.path, out.name);
+  }
+
   // every photo and video of the chat in the viewer, from [m], with save,
   // forward and unsend where the chat lets them leave (viewer_rules.dart)
   bool _openChatMedia(BuildContext c, _Msg m, Object? tag) {
@@ -4312,16 +4349,7 @@ class _ChatScreenState extends State<ChatScreen>
       start: at,
       secure: _shots.blocking,
       actions: ViewerActions(
-        save: (i) {
-          final x = rows[i];
-          if (!leaves(x)) return null;
-          final path = x.mediaPath ?? x.filePath!;
-          return () => saveReceivedFile(
-            context,
-            path,
-            x.fileName ?? savedPhotoName(path, x.when),
-          );
-        },
+        save: (i) => _mediaSave(rows[i]),
         forward: (i) {
           final x = rows[i];
           if (!leaves(x) || _isDev) return null;
