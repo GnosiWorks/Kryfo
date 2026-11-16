@@ -14,6 +14,7 @@ import 'package:path/path.dart' as p;
 import '../l10n/l10n.dart';
 
 import 'desktop_channels.dart';
+import 'desktop_clock.dart';
 import 'desktop_db.dart';
 import 'desktop_mode.dart' show kLinkNextEnv;
 import 'desktop_posix.dart' show execSelf, setEnvHere;
@@ -172,7 +173,11 @@ class DesktopHost {
     this.relaunch = _relaunch,
     this.relaunchLink = _relaunchLink,
     this.destroyKeys,
+    this.systemUptime = systemUptimeMs,
   });
+
+  /// the system's time since boot, null when it does not say
+  final int? Function() systemUptime;
 
   final String dataDir;
   final void Function(int) exit;
@@ -235,15 +240,22 @@ class DesktopHost {
     );
   }
 
-  /// time since boot, suspend included, as android's elapsedRealtime
+  /// time since boot, suspend included, as android's elapsedRealtime. a
+  /// system that does not say gets this process's time, which still moves:
+  /// a clock stuck at zero held the pin pad for good
   int uptimeMs() {
-    try {
-      final s = File('/proc/uptime').readAsStringSync().split(' ').first;
-      return (double.parse(s) * 1000).round();
-    } catch (_) {
-      return 0;
-    }
+    final t = systemUptime();
+    return t != null && t > 0 ? t : _since.elapsedMilliseconds;
   }
+
+  bool get _systemSays {
+    final t = systemUptime();
+    return t != null && t > 0;
+  }
+
+  /// no boot count here: -1 on the system's uptime, -2 on this process's,
+  /// so a hold timed on one clock starts again when read on the other
+  int bootCount() => _systemSays ? -1 : -2;
 
   int processUptimeMs() => _since.elapsedMilliseconds;
 
@@ -321,8 +333,7 @@ Map<String, DesktopAnswer> desktopAnswers(
     'openWifiSettings' ||
     'openAutostartSettings' => false,
     'uptimeMs' => host.uptimeMs(),
-    // no boot counter: unknown, as on a phone that does not say
-    'bootCount' => -1,
+    'bootCount' => host.bootCount(),
     'bootedAtMs' => DateTime.now().millisecondsSinceEpoch - host.uptimeMs(),
     'processUptimeMs' => host.processUptimeMs(),
     'lastExit' => null,
