@@ -1135,6 +1135,12 @@ class DeviceHistoryCopy {
           imp.resume();
         }
         continue;
+      } on Exception catch (e) {
+        if (!_spaceOrDisk(e)) rethrow;
+        // the record is taken again from where the copy stands, as after
+        // a restart
+        show(HistoryCopyStep.paused);
+        return _diskPause(imp);
       }
       if (ev.kind == 'chat' || ev.kind == 'messages') rowsIn?.call();
       show(HistoryCopyStep.copying);
@@ -1152,12 +1158,6 @@ class DeviceHistoryCopy {
       } on HistoryRefused {
         if (await _waitPhone()) return _lateTake();
         continue;
-      } on Exception catch (e) {
-        if (!_spaceOrDisk(e)) rethrow;
-        // the record is taken again from where the copy stands, as after
-        // a restart
-        show(HistoryCopyStep.paused);
-        return _diskPause(imp);
       }
       if (_stopped) return true;
       await _answered();
