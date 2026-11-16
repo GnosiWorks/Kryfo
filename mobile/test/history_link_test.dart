@@ -382,6 +382,8 @@ class _World {
   Future<void>? deviceRun;
   HaloContainer container = HaloContainer.everyday;
   DateTime Function()? clock;
+  // the device's own, when it differs from the phone's
+  DateTime Function()? deviceClock;
   final takenBack = <String>[];
   HistoryWire? wireOver;
 
@@ -434,7 +436,7 @@ class _World {
       },
       unlanded: (ids) async => takenBack.addAll(ids),
       forgetKey: () => forgetLinkStream(d.db),
-      clock: clock,
+      clock: deviceClock ?? clock,
     );
     deviceRun = c.run();
   }
@@ -1064,8 +1066,10 @@ void main() {
       'again', () async {
     final ph = await _phone();
     final d = await _device(ph);
+    // the computer's clock moves on 15 days; the phone kept its copy
+    // waiting meanwhile (its own 14 days are H5's)
     var now = DateTime.fromMillisecondsSinceEpoch(ph.now);
-    final w = _World(ph, d)..clock = (() => now);
+    final w = _World(ph, d)..deviceClock = (() => now);
     w.startPhone();
     w.wire.before = (i) {
       if (i == 8) {
