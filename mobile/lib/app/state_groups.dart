@@ -830,7 +830,7 @@ extension AppStateGroups on AppState {
     final members = await session.getGroupMembers(groupId);
     await _toMembers(groupId, [
       for (final memberId in members)
-        if (memberId != myId) memberId,
+        if (memberId != myId && memberId != _meAsMember) memberId,
     ], wrapped);
   }
 
@@ -906,9 +906,15 @@ extension AppStateGroups on AppState {
 
   // who this phone is in a chat. in a room it is the room key, never the
   // kryfo id: a vote, or the final count a close carries, would otherwise
-  // put the real id in front of the room.
+  // put the real id in front of the room. a linked computer is its phone:
+  // its own container's id is no member anywhere
   Future<String> meIn(String groupId) async =>
-      (await _roomOf(groupId, session.primary))?.pub ?? sessionId;
+      (await _roomOf(groupId, session.primary))?.pub ?? _meAsMember;
+
+  String get _meAsMember {
+    final phone = linkedRole && !sessionQuiet ? _ownPhoneId : null;
+    return phone == null || phone.isEmpty ? sessionId : phone;
+  }
 
   // a vote goes out like a reaction: shown here at once, then to every
   // member. choosing nothing takes the vote back.

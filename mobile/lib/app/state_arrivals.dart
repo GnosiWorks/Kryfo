@@ -1498,7 +1498,8 @@ extension AppStateArrivals on AppState {
     } else if (env.groupId != null) {
       if (!reading) {
         await db.bumpGroupUnread(env.groupId!);
-        if (mentionsMe(said, myId)) {
+        if (mentionsMe(said, myId) ||
+            (_meAsMember != myId && mentionsMe(said, _meAsMember))) {
           await db.setGroupMentioned(env.groupId!);
         }
       } else {
