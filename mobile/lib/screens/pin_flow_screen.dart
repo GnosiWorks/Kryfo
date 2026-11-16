@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart' hide LockState;
 import 'package:flutter/services.dart';
 
+import '../contact_name.dart';
 import '../backup.dart' show sealRestoredHidden;
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../l10n/l10n.dart';
@@ -82,7 +83,7 @@ class PinsHost {
       if (!c.blocked && !session.isHidden(c.haloId))
         HideChoice(
           id: c.haloId,
-          name: c.nickname ?? c.haloId,
+          name: contactName(c.haloId, c.nickname).main,
           avatar: c.avatar,
         ),
   ];

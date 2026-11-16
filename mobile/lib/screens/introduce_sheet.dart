@@ -2,6 +2,7 @@
 // "introduce <B> to...": pick an accepted contact, add a line if you like,
 // and both get the other's card. a sheet, not a screen: one decision made
 // from inside a conversation.
+import '../contact_name.dart';
 import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:math' as math;
 
@@ -91,7 +92,7 @@ class _IntroduceSheetState extends State<_IntroduceSheet> {
 
   String _nameOf(String id) {
     for (final c in appState.contacts) {
-      if (c.haloId == id) return c.nickname ?? id;
+      if (c.haloId == id) return contactName(id, c.nickname).main;
     }
     return id;
   }
