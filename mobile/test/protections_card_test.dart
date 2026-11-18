@@ -14,6 +14,7 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/last_backup.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/screens/backup_screen.dart';
+import 'package:kryfo/screens/pins_screen.dart';
 import 'package:kryfo/screens/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -231,6 +232,16 @@ void main() {
           await t.tap(find.byKey(const ValueKey('backupLine')));
           await _settle(t);
           expect(find.byType(BackupScreen), findsOneWidget);
+          await devClose(t);
+        });
+
+        testWidgets('the app lock line opens App lock', (t) async {
+          await _world(t, lockOn: true);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          await t.tap(find.byKey(const ValueKey('appLockLine')));
+          await _settle(t);
+          expect(find.byType(PinsScreen), findsOneWidget);
           await devClose(t);
         });
 
