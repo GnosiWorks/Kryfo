@@ -306,9 +306,14 @@ class OwnSync {
     required this.me,
     required this.apply,
     int Function()? clock,
+    this.passOnOk,
   }) : _clock = clock ?? (() => DateTime.now().millisecondsSinceEpoch);
 
   final DeviceState state;
+
+  /// on my phone: whether a device's op may be passed on to my other
+  /// devices now, as the own pass asks (never from the decoy)
+  final bool Function()? passOnOk;
 
   /// the everyday container: my list, the counters, the order kept
   final Future<Database> Function() db;
@@ -698,7 +703,10 @@ class OwnSync {
       final took = await apply.op(m.ident, chat, k, os.cast<String, dynamic>());
       // my phone passes a device's read, burn clock or delete on to my
       // other devices: they take state from the phone alone
-      if (took && m.device == 1 && kOwnPassOn.contains(k)) {
+      if (took &&
+          m.device == 1 &&
+          kOwnPassOn.contains(k) &&
+          (passOnOk?.call() ?? true)) {
         final a = <String, Object?>{
           for (final e in os.entries)
             if (e.key != 'n' && e.key != 'k' && e.key != 'c')

@@ -32,6 +32,7 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     send: send,
     me: _devMeOf,
     apply: const _AppOwn(),
+    passOnOk: () => _ownSends,
   );
   _ownSync = own;
   recv.ownSync = own;

@@ -481,6 +481,7 @@ void main() {
       me: (_) async => me,
       apply: w.apply,
       clock: () => w.clock,
+      passOnOk: () => w.passOn,
     );
     w.recv.ownSync = w.own;
     w.deskDs = DeviceSessions(deskStore, linked: true);
@@ -794,6 +795,15 @@ void main() {
       for (final (d, j) in out)
         if (d == 4 && j is Map && j['os'] is Map) j,
     ], isEmpty);
+
+    // review R7: the pass-on asks the own-sends rule first (the decoy)
+    Future<int> to5Rows() async =>
+        (await w.db.query('dev_out', where: 'own = 1 AND device = 5')).length;
+    final before = await to5Rows();
+    w.passOn = false;
+    await take(_op(4, 3, 'read', 'p:bob-quiet-river', {'t': 9}));
+    expect(w.apply.ops.map((o) => o.$2), ['read', 'del', 'read']);
+    expect(await to5Rows(), before);
   });
 
   // an ask as a device seals it
@@ -1352,6 +1362,8 @@ class _Phone {
   final wire = _Wire();
   final apply = _Apply();
   int clock = 1_780_000_000_000;
+  // the app's own-sends rule: off while the decoy is open
+  bool passOn = true;
   late DeviceSend send;
   late DeviceReceive recv;
   late OwnSync own;
