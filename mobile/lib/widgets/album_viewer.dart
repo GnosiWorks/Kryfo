@@ -306,6 +306,10 @@ class AlbumViewerState extends State<AlbumViewer>
       },
       itemBuilder: (_, i) {
         final item = widget.items[i];
+        // only the page in view flies home: a neighbour half built while
+        // a swipe settles must not
+        final fly = widget.flight && i == _at;
+        final tag = item.heroTag ?? albumHeroTag(item.path);
         final Widget page = item.video
             ? _VideoPage(
                 key: ValueKey('v${item.path}'),
@@ -321,12 +325,12 @@ class AlbumViewerState extends State<AlbumViewer>
                 path: item.path,
                 onZoom: _zoom,
                 onTap: () => setState(() => _chrome = !_chrome),
+                hero: fly ? tag : null,
               );
-        // only the page in view flies home: a neighbour half built while
-        // a swipe settles must not
-        if (!widget.flight || i != _at) return page;
+        // a photo flies as the photo, not as the page around it
+        if (!fly || !item.video) return page;
         return HaloHero(
-          tag: item.heroTag ?? albumHeroTag(item.path),
+          tag: tag,
           flightShuttleBuilder: (_, a, _, _, _) =>
               albumFlight(a, item.path, video: item.video, radius: 4),
           child: page,
@@ -563,11 +567,14 @@ class _PhotoPage extends StatefulWidget {
   final String path;
   final ValueChanged<bool> onZoom;
   final VoidCallback onTap;
+  // the tag it flies under, to and from its tile
+  final Object? hero;
   const _PhotoPage({
     super.key,
     required this.path,
     required this.onZoom,
     required this.onTap,
+    this.hero,
   });
   @override
   State<_PhotoPage> createState() => _PhotoPageState();
@@ -644,11 +651,31 @@ class _PhotoPageState extends State<_PhotoPage>
   @override
   Widget build(BuildContext context) {
     final px = screenPx(context, times: 2);
-    final image = ResizeImage.resizeIfNeeded(
-      px,
-      null,
-      pictureOf(widget.path),
+    final image = ResizeImage.resizeIfNeeded(px, null, pictureOf(widget.path));
+    final viewer = InteractiveViewer(
+      key: _box,
+      transformationController: _zoom,
+      minScale: 1,
+      maxScale: 4,
+      panEnabled: _zoomed,
+      onInteractionStart: (_) => _ease.stop(),
+      onInteractionEnd: (_) => _set(_zoom.value.getMaxScaleOnAxis() > 1.01),
+      child: Semantics(
+        image: true,
+        label: l10n.appPhoto,
+        // its blur, the photo fading up over it once decoded
+        child: SealedPicture(
+          path: widget.path,
+          image: image,
+          shaped: true,
+          decodeWidth: px,
+          fit: BoxFit.contain,
+          errorBuilder: (_, _, _) =>
+              Icon(Icons.image_not_supported_outlined, size: 28, color: kText2),
+        ),
+      ),
     );
+    final hero = widget.hero;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       // a tap on a zoomed photo brings the whole of it back
@@ -657,33 +684,14 @@ class _PhotoPageState extends State<_PhotoPage>
       onDoubleTap: _doubleTap,
       child: SafeArea(
         child: Center(
-          child: InteractiveViewer(
-            key: _box,
-            transformationController: _zoom,
-            minScale: 1,
-            maxScale: 4,
-            panEnabled: _zoomed,
-            onInteractionStart: (_) => _ease.stop(),
-            onInteractionEnd: (_) =>
-                _set(_zoom.value.getMaxScaleOnAxis() > 1.01),
-            child: Semantics(
-              image: true,
-              label: l10n.appPhoto,
-              // its blur, the photo fading up over it once decoded
-              child: SealedPicture(
-                path: widget.path,
-                image: image,
-                shaped: true,
-                decodeWidth: px,
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) => Icon(
-                  Icons.image_not_supported_outlined,
-                  size: 28,
-                  color: kText2,
+          child: hero == null
+              ? viewer
+              : HaloHero(
+                  tag: hero,
+                  flightShuttleBuilder: (_, a, _, _, _) =>
+                      albumFlight(a, widget.path, video: false, radius: 4),
+                  child: viewer,
                 ),
-              ),
-            ),
-          ),
         ),
       ),
     );
