@@ -1090,3 +1090,50 @@ func TestFirstContactFollowsTheRoute(t *testing.T) {
 	torNode = node
 	mu.Unlock()
 }
+
+// private with tor down: a hello, an opener and a handle lookup are
+// refused, and none of them reaches our relay or the registry straight
+func TestPrivateAddsNeverGoStraight(t *testing.T) {
+	socks := newSocksStandIn(t)
+	r := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, r)
+	svc := newServiceStandIn(t)
+	oldBase, oldSvc := handleBase, servicesWait
+	handleBase = svc.srv.URL
+	servicesWait = 600 * time.Millisecond
+	defer func() { handleBase, servicesWait = oldBase, oldSvc }()
+	mu.Lock()
+	node := torNode
+	torNode = nil
+	mu.Unlock()
+	defer func() {
+		mu.Lock()
+		torNode = node
+		mu.Unlock()
+	}()
+	nostrResetClient()
+	a, b := newXid(t), newXid(t)
+	_, aFc, err := fcKeysFrom(a.priv, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, bFc, err := fcKeysFrom(b.priv, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res := nostrSendHello(mainIdent, hex.EncodeToString(a.pub[:]), aFc, "hi"); res == "ok" {
+		t.Fatal("a hello went on private with tor down")
+	}
+	if res := nostrSendFirstContact(mainIdent, hex.EncodeToString(b.pub[:]), bFc, "hi"); res == "ok" {
+		t.Fatal("an opener went on private with tor down")
+	}
+	if res := torGetJSON(svc.srv.URL + "/.well-known/kryfo.json?name=bob"); !strings.HasPrefix(res, "error") {
+		t.Fatalf("a handle lookup on private with tor down: %s", res)
+	}
+	if n := len(connsOn(r.snapshot(), []string{aFc, bFc})); n != 0 {
+		t.Fatalf("%d first contacts reached the relay with tor down", n)
+	}
+	if n := len(svc.remotes()); n != 0 {
+		t.Fatalf("%d lookups reached the registry with tor down", n)
+	}
+}
