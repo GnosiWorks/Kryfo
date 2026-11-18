@@ -1050,13 +1050,22 @@ func TestFirstContactFollowsTheRoute(t *testing.T) {
 		t.Fatalf("%d streams through socks on fast", n)
 	}
 
-	// to private: the app sets the list again and starts the runners anew
-	cancel()
+	// to private: the switch itself closes the straight socket. the app
+	// then sets the list again and starts the runners anew
 	switchMode(modePrivate)
 	mu.Lock()
 	torNode = node
 	mu.Unlock()
 	setRelays([]string{r.url()})
+	waitFor(t, "the straight first-contact socket closed by the switch", 15*time.Second, func() bool {
+		for _, c := range connsOn(r.snapshot(), []string{fcPk}) {
+			if _, ok := socks.nameOf(c.remote); !ok && c.closed.IsZero() {
+				return false
+			}
+		}
+		return true
+	})
+	cancel()
 	ctx2, cancel2 := context.WithCancel(context.Background())
 	defer cancel2()
 	go nostrSubscribeRunnerFc(ctx2, "firstcontact", fcSk, fcPk)
@@ -1068,6 +1077,11 @@ func TestFirstContactFollowsTheRoute(t *testing.T) {
 		}
 		return false
 	})
+	for _, c := range connsOn(r.snapshot(), []string{fcPk}) {
+		if _, ok := socks.nameOf(c.remote); !ok && c.closed.IsZero() {
+			t.Fatal("a straight first-contact socket outlived the switch to private")
+		}
+	}
 
 	// private with tor down: the first contact does not go, least of all
 	// straight
