@@ -59,7 +59,7 @@ void main() {
         t,
       ) async {
         setL10nLocale(locale);
-        final rtl = const {'ar', 'fa'}.contains(locale.languageCode);
+        final rtl = const {'ar', 'fa', 'ur'}.contains(locale.languageCode);
         for (final kind in LinkKind.values) {
           final v = LinkView(
             kind: kind,

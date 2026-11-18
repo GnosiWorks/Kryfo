@@ -800,8 +800,8 @@ void main() {
       expect(shown(), real);
     });
 
-    test('in all 17 languages, each its own and in sentence case', () {
-      expect(arbs, hasLength(17));
+    test('in all 23 languages, each its own and in sentence case', () {
+      expect(arbs, hasLength(23));
       final added = [
         for (final k in keys) '${k}Desk',
         'bridgesThisNetworkWantsADesk',

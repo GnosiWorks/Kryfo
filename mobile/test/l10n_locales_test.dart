@@ -3399,8 +3399,8 @@ void main() {
       ]) {
         // the words stay english; the digits are the language's own
         String plain(String s) => s.replaceAllMapped(
-          RegExp('[۰-۹٠-٩]'),
-          (m) => '${'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩'.indexOf(m[0]!) % 10}',
+          RegExp('[۰-۹٠-٩০-৯၀-၉]'),
+          (m) => '${'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩০১২৩৪৫৬৭৮৯၀၁၂၃၄၅၆၇၈၉'.indexOf(m[0]!) % 10}',
         );
         expect(plain(call(l)), call(en), reason: '$locale');
       }

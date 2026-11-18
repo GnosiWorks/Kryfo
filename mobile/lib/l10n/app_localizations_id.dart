@@ -7078,13 +7078,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get languageNameKo => 'Korea';
 
   @override
-  String get languageNameBn => 'Bengali';
+  String get languageNameBn => 'Bahasa Bengali';
 
   @override
   String get languageNameMy => 'Myanmar';
 
   @override
-  String get languageNameUr => 'Urdu';
+  String get languageNameUr => 'Bahasa Urdu';
 
   @override
   String get languageNameAm => 'Amharik';

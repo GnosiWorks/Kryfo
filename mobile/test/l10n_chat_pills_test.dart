@@ -21,13 +21,13 @@ void main() {
   ).listSync().whereType<File>().where((f) => f.path.endsWith('.arb')).toList();
 
   test('every language is here', () {
-    expect(arbs.length, 17);
+    expect(arbs.length, 23);
   });
 
   for (final f in arbs) {
     test('${f.uri.pathSegments.last} pills end without a full stop', () {
       final arb = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-      final stop = RegExp(r'[.。।۔]$');
+      final stop = RegExp(r'[.。।۔።။]$');
       final bad = [
         for (final k in _pills)
           if (stop.hasMatch((arb[k] as String).trim())) k,

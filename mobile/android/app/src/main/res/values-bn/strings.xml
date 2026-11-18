@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- written by tool/arb_android.py from lib/l10n/app_bn.arb -->
+<resources>
+    <string name="service_title">Kryfo চালু আছে</string>
+    <string name="service_text">আপনার এনক্রিপ্ট করা লাইন খোলা থাকে, যাতে মেসেজ আসে</string>
+    <string name="channel_name">যুক্ত থাকা</string>
+    <string name="channel_description">Kryfo-কে যুক্ত রাখে, যাতে বন্ধ থাকলেও এনক্রিপ্ট করা মেসেজ আসে। এটি বন্ধ করলে মেসেজ আসা বন্ধ হবে।</string>
+    <string name="icon_notes">নোট</string>
+    <string name="icon_weather">আবহাওয়া</string>
+    <string name="icon_tasks">কাজ</string>
+    <string name="icon_news">খবর</string>
+    <string name="service_title_plain">চালু</string>
+</resources>

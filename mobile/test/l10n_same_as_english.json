@@ -1,4 +1,10 @@
 {
+ "am": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "voiceSpeedLabel",
+  "handleHintName"
+ ],
  "ar": [
   "appTor",
   "donateBitcoin",
@@ -14,6 +20,13 @@
   "qrSms",
   "qrWiFi",
   "voiceSpeedLabel"
+ ],
+ "bn": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "serversMs",
+  "voiceSpeedLabel",
+  "handleHintName"
  ],
  "de": [
   "sharedTabLinks",
@@ -118,7 +131,8 @@
   "fmtCode",
   "fmtSpoiler",
   "fmtLink",
-  "fmtCodeLabel"
+  "fmtCodeLabel",
+  "languageNameUr"
  ],
  "es": [
   "a11yVideoOn",
@@ -216,7 +230,8 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "filesTypeAudio",
-  "fmtSpoiler"
+  "fmtSpoiler",
+  "languageNameUr"
  ],
  "fa": [
   "appTor",
@@ -321,7 +336,8 @@
   "docTraceDates",
   "fmtCode",
   "fmtSpoiler",
-  "fmtCodeLabel"
+  "fmtCodeLabel",
+  "languageNameBn"
  ],
  "hi": [
   "appTor",
@@ -533,7 +549,8 @@
   "filesTypeVideo",
   "plusFile",
   "fmtSpoiler",
-  "fmtLink"
+  "fmtLink",
+  "languageNameUr"
  ],
  "ja": [
   "gifPoweredBy",
@@ -547,6 +564,13 @@
   "handleHintName",
   "notesExportMarkdown",
   "voiceSpeedLabel"
+ ],
+ "my": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "serversMs",
+  "voiceSpeedLabel",
+  "handleHintName"
  ],
  "pl": [
   "albumQuoted",
@@ -571,7 +595,8 @@
   "mediaBubblesB",
   "mediaBubblesMb",
   "fmtSpoiler",
-  "fmtLink"
+  "fmtLink",
+  "languageNameUr"
  ],
  "pt": [
   "sharedTabLinks",
@@ -657,7 +682,9 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "fmtSpoiler",
-  "fmtLink"
+  "fmtLink",
+  "languageNameBn",
+  "languageNameUr"
  ],
  "ru": [
   "appTor",
@@ -749,6 +776,13 @@
   "qrSms",
   "qrWiFi",
   "voiceSpeedLabel"
+ ],
+ "ur": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "serversMs",
+  "voiceSpeedLabel",
+  "handleHintName"
  ],
  "vi": [
   "a11yVideoOn",

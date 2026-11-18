@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- written by tool/arb_android.py from lib/l10n/app_ko.arb -->
+<resources>
+    <string name="service_title">Kryfo 켜짐</string>
+    <string name="service_text">메시지가 도착하도록 암호화된 연결을 열어 두고 있어요</string>
+    <string name="channel_name">연결 유지</string>
+    <string name="channel_description">Kryfo를 닫아도 암호화된 메시지가 도착하도록 연결을 유지해요. 이 기능을 끄면 메시지를 받지 못해요.</string>
+    <string name="icon_notes">메모</string>
+    <string name="icon_weather">날씨</string>
+    <string name="icon_tasks">할 일</string>
+    <string name="icon_news">뉴스</string>
+    <string name="service_title_plain">실행 중</string>
+</resources>

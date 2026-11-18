@@ -9,144 +9,144 @@ class AppLocalizationsAm extends AppLocalizations {
   AppLocalizationsAm([String locale = 'am']) : super(locale);
 
   @override
-  String get atmosphereNone => 'None';
+  String get atmosphereNone => 'ምንም';
 
   @override
-  String get atmosphereEmber => 'Ember';
+  String get atmosphereEmber => 'ፍም';
 
   @override
-  String get atmosphereDusk => 'Dusk';
+  String get atmosphereDusk => 'ምሽት';
 
   @override
-  String get atmosphereMoss => 'Moss';
+  String get atmosphereMoss => 'ሙዝ';
 
   @override
-  String get atmosphereRose => 'Rose';
+  String get atmosphereRose => 'ጽጌረዳ';
 
   @override
-  String get atmosphereDots => 'Dots';
+  String get atmosphereDots => 'ነጥቦች';
 
   @override
-  String get atmosphereGrid => 'Grid';
+  String get atmosphereGrid => 'ፍርግርግ';
 
   @override
-  String get atmosphereWaves => 'Waves';
+  String get atmosphereWaves => 'ማዕበሎች';
 
   @override
-  String get atmosphereRain => 'Rain';
+  String get atmosphereRain => 'ዝናብ';
 
   @override
-  String get atmosphereLateNight => 'Late night';
+  String get atmosphereLateNight => 'እኩለ ሌሊት';
 
   @override
-  String get atmosphereWarmAfternoon => 'Warm afternoon';
+  String get atmosphereWarmAfternoon => 'ሞቃት ከሰዓት';
 
   @override
-  String get atmosphereSnow => 'Snow';
+  String get atmosphereSnow => 'በረዶ';
 
   @override
-  String get atmosphereDesert => 'Desert';
+  String get atmosphereDesert => 'በረሃ';
 
   @override
-  String get atmospherePaper => 'Paper';
+  String get atmospherePaper => 'ወረቀት';
 
   @override
-  String get accentYellow => 'Yellow';
+  String get accentYellow => 'ቢጫ';
 
   @override
-  String get accentGrey => 'Grey';
+  String get accentGrey => 'ግራጫ';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'ወይን ጠጅ';
 
   @override
-  String get accentLime => 'Lime';
+  String get accentLime => 'ሎሚ';
 
   @override
-  String get accentVelvet => 'Velvet';
+  String get accentVelvet => 'ቬልቬት';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'ሰማያዊ';
 
   @override
-  String get appearancePreview => 'Preview of your chats in this colour';
+  String get appearancePreview => 'በዚህ ቀለም ውይይቶችዎ ምን እንደሚመስሉ';
 
   @override
-  String get appearanceSampleIn => 'Still on for tonight?';
+  String get appearanceSampleIn => 'ዛሬ ማታ አሁንም ይሆናል?';
 
   @override
-  String get appearanceSampleOut => 'Yes. Eight, the usual place.';
+  String get appearanceSampleOut => 'አዎ። ስምንት ሰዓት፣ በተለመደው ቦታ።';
 
   @override
-  String get appearanceSampleButton => 'Reply';
+  String get appearanceSampleButton => 'መልስ';
 
   @override
-  String get appearanceAccentHint => 'Buttons, your own messages and links wear it. The app icon stays yellow.';
+  String get appearanceAccentHint => 'አዝራሮች፣ የራስዎ መልእክቶች እና ሊንኮች ይህን ቀለም ይይዛሉ። የመተግበሪያው አዶ ቢጫ ሆኖ ይቀራል።';
 
   @override
-  String get appearanceChatWallpaper => 'Chat wallpaper';
+  String get appearanceChatWallpaper => 'የውይይት ልጣፍ';
 
   @override
-  String get appearanceEveryChat => 'Every chat';
+  String get appearanceEveryChat => 'ሁሉም ውይይቶች';
 
   @override
-  String get appearanceWallpaperHint => 'A chat\'s own wallpaper, set from its menu, comes first. Photos stay on this phone, encrypted with your chats.';
+  String get appearanceWallpaperHint => 'ከውይይቱ ምናሌ የተዘጋጀ የራሱ ልጣፍ ይቀድማል። ፎቶዎች በዚህ ስልክ ላይ ከውይይቶችዎ ጋር ተመስጥረው ይቀመጣሉ።';
 
   @override
-  String get appearanceWallpaperHintDesk => 'A chat\'s own wallpaper, set from its menu, comes first. Photos stay on this computer, encrypted with your chats.';
+  String get appearanceWallpaperHintDesk => 'ከውይይቱ ምናሌ የተዘጋጀ የራሱ ልጣፍ ይቀድማል። ፎቶዎች በዚህ ኮምፒውተር ላይ ከውይይቶችዎ ጋር ተመስጥረው ይቀመጣሉ።';
 
   @override
-  String get backupThatPassphraseDoesNot => 'That passphrase does not open this file';
+  String get backupThatPassphraseDoesNot => 'ያ የይለፍ ሐረግ ይህን ፋይል አይከፍትም';
 
   @override
-  String get backupThatFileIsNot => 'That file is not a Kryfo backup';
+  String get backupThatFileIsNot => 'ያ ፋይል የKryfo ምትኬ አይደለም';
 
   @override
-  String get backupThisBackupIsFrom => 'This backup is from a newer Kryfo. Update the app, then try again';
+  String get backupThisBackupIsFrom => 'ይህ ምትኬ ከአዲስ የKryfo ስሪት ነው። መተግበሪያውን ያዘምኑ፣ ከዚያ እንደገና ይሞክሩ';
 
   @override
-  String get backupThisFileIsDamaged => 'This file is damaged and cannot be read';
+  String get backupThisFileIsDamaged => 'ይህ ፋይል ተበላሽቷል፣ ሊነበብ አይችልም';
 
   @override
-  String get backupTheRestoreStoppedPartway => 'The restore stopped partway';
+  String get backupTheRestoreStoppedPartway => 'መመለሱ በግማሽ መንገድ ቆሟል';
 
   @override
-  String get backupCouldNotMakeThe => 'Could not make the key';
+  String get backupCouldNotMakeThe => 'ቁልፉን መፍጠር አልተቻለም';
 
   @override
-  String get contactCardMessageMeOn => 'Message me on';
+  String get contactCardMessageMeOn => 'መልእክት ይላኩልኝ በ';
 
   @override
-  String get contactCardScanToAdd => 'Scan it with Kryfo to add me.\nThis card knows nothing about you beyond that.';
+  String get contactCardScanToAdd => 'እኔን ለማከል በKryfo ይቃኙት።\nይህ ካርድ ከዚህ ውጪ ስለእርስዎ ምንም አያውቅም።';
 
   @override
   String contactCardMessageMeOnKryfo(Object haloId) {
-    return 'Message me on Kryfo · $haloId';
+    return 'በKryfo መልእክት ይላኩልኝ · $haloId';
   }
 
   @override
-  String get contactStatusBlocked => 'Blocked';
+  String get contactStatusBlocked => 'ታግዷል';
 
   @override
-  String get contactStatusKeysVerifiedInPerson => 'Keys verified in person';
+  String get contactStatusKeysVerifiedInPerson => 'ቁልፎች በአካል ተረጋግጠዋል';
 
   @override
-  String get contactStatusWaitingInRequests => 'Waiting in requests';
+  String get contactStatusWaitingInRequests => 'በጥያቄዎች ውስጥ እየጠበቀ';
 
   @override
-  String get deliveryModeAlwaysOn => 'Always on';
+  String get deliveryModeAlwaysOn => 'ሁልጊዜ በርቷል';
 
   @override
-  String get deliveryModeCheckIns => 'Check-ins';
+  String get deliveryModeCheckIns => 'ወቅታዊ ፍተሻዎች';
 
   @override
-  String get deliveryModeThroughAHelperApp => 'Through a helper app';
+  String get deliveryModeThroughAHelperApp => 'በአጋዥ መተግበሪያ በኩል';
 
   @override
-  String get deliveryModeNotYet => 'not yet';
+  String get deliveryModeNotYet => 'ገና ነው';
 
   @override
-  String get deliveryModeJustNow => 'just now';
+  String get deliveryModeJustNow => 'አሁን';
 
   @override
   String deliveryModeMinAgo(int count) {
@@ -156,7 +156,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString min ago',
+      other: 'ከ$countString ደቂቃ በፊት',
     );
     return '$_temp0';
   }
@@ -169,14 +169,14 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString hours ago',
-      one: '$countString hour ago',
+      other: 'ከ$countString ሰዓታት በፊት',
+      one: 'ከ$countString ሰዓት በፊት',
     );
     return '$_temp0';
   }
 
   @override
-  String get deliveryModeYesterday => 'yesterday';
+  String get deliveryModeYesterday => 'ትናንት';
 
   @override
   String deliveryModeDaysAgo(int count) {
@@ -186,65 +186,65 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days ago',
-      one: '$countString day ago',
+      other: 'ከ$countString ቀናት በፊት',
+      one: 'ከ$countString ቀን በፊት',
     );
     return '$_temp0';
   }
 
   @override
-  String get deliveryModeConnected => 'Connected';
+  String get deliveryModeConnected => 'ተገናኝቷል';
 
   @override
-  String get deliveryModeConnecting => 'Connecting';
+  String get deliveryModeConnecting => 'በመገናኘት ላይ';
 
   @override
-  String get deliveryModeNotConnected => 'Not connected';
+  String get deliveryModeNotConnected => 'አልተገናኘም';
 
   @override
-  String get deliveryModeCheckingNow => 'Checking now';
+  String get deliveryModeCheckingNow => 'አሁን በመፈተሽ ላይ';
 
   @override
   String deliveryModeLastCheckIn(Object agoLine) {
-    return 'last check-in $agoLine';
+    return 'የመጨረሻ ፍተሻ $agoLine';
   }
 
   @override
-  String get deliveryModeNoCheckInYet => 'no check-in yet';
+  String get deliveryModeNoCheckInYet => 'ገና ፍተሻ የለም';
 
   @override
   String deliveryModeConnectedNow(Object last) {
-    return 'Connected now · $last';
+    return 'አሁን ተገናኝቷል · $last';
   }
 
   @override
   String deliveryModeConnecting2(Object last) {
-    return 'Connecting · $last';
+    return 'በመገናኘት ላይ · $last';
   }
 
   @override
-  String get deliveryModeNoCheckInYet2 => 'No check-in yet';
+  String get deliveryModeNoCheckInYet2 => 'ገና ፍተሻ የለም';
 
   @override
   String deliveryModeLastChecked(Object agoLine) {
-    return 'Last checked $agoLine';
+    return 'ለመጨረሻ ጊዜ የተፈተሸው $agoLine';
   }
 
   @override
-  String get deliveryModeAHelperApp => 'a helper app';
+  String get deliveryModeAHelperApp => 'አጋዥ መተግበሪያ';
 
   @override
   String deliveryModeWokenByNoWake(Object who) {
-    return 'Woken by $who · no wake-up yet';
+    return 'የሚያነቃው $who · ገና አላነቃም';
   }
 
   @override
   String deliveryModeWokenByLastWake(Object who, Object agoLine) {
-    return 'Woken by $who · last wake-up $agoLine';
+    return 'የሚያነቃው $who · የመጨረሻ መንቃት $agoLine';
   }
 
   @override
-  String get introBudgetTomorrow => 'tomorrow';
+  String get introBudgetTomorrow => 'ነገ';
 
   @override
   String introBudgetInDays(int count) {
@@ -254,14 +254,14 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $countString days',
-      one: 'in $countString day',
+      other: 'በ$countString ቀናት ውስጥ',
+      one: 'በ$countString ቀን ውስጥ',
     );
     return '$_temp0';
   }
 
   @override
-  String get introBudgetInAnHour => 'in an hour';
+  String get introBudgetInAnHour => 'በአንድ ሰዓት ውስጥ';
 
   @override
   String introBudgetInHours(int count) {
@@ -271,34 +271,34 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $countString hours',
-      one: 'in $countString hour',
+      other: 'በ$countString ሰዓታት ውስጥ',
+      one: 'በ$countString ሰዓት ውስጥ',
     );
     return '$_temp0';
   }
 
   @override
-  String get introBudgetInAFewMinutes => 'in a few minutes';
+  String get introBudgetInAFewMinutes => 'በጥቂት ደቂቃዎች ውስጥ';
 
   @override
-  String get lockStateUnlockKryfo => 'Unlock Kryfo';
+  String get lockStateUnlockKryfo => 'Kryfoን ይክፈቱ';
 
   @override
-  String get appInvalidUri => 'Invalid uri';
+  String get appInvalidUri => 'ልክ ያልሆነ uri';
 
   @override
   String appBundleError(Object e) {
-    return 'Bundle error: $e';
+    return 'የጥቅል ስህተት፦ $e';
   }
 
   @override
   String appAlreadySaved(Object parsed) {
-    return 'Already saved: $parsed';
+    return 'አስቀድሞ ተቀምጧል፦ $parsed';
   }
 
   @override
   String appLongWindow(Object line) {
-    return '$line long window';
+    return '$line ረጅም ጊዜ';
   }
 
   @override
@@ -315,16 +315,16 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       p,
       locale: localeName,
-      other: '$pString pages',
-      one: '$pString page',
+      other: '$pString ገጾች',
+      one: '$pString ገጽ',
     );
     String _temp1 = intl.Intl.pluralLogic(
       e,
       locale: localeName,
-      other: '$eString events',
-      one: '$eString event',
+      other: '$eString ክስተቶች',
+      one: '$eString ክስተት',
     );
-    return '$line ($heldString of $subsString, connect ${c}s, $_temp0, $_temp1)';
+    return '$line ($heldString ከ$subsString፣ ግንኙነት $c ሰ፣ $_temp0፣ $_temp1)';
   }
 
   @override
@@ -337,48 +337,48 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       p,
       locale: localeName,
-      other: '$pString pages',
-      one: '$pString page',
+      other: '$pString ገጾች',
+      one: '$pString ገጽ',
     );
     String _temp1 = intl.Intl.pluralLogic(
       e,
       locale: localeName,
-      other: '$eString events',
-      one: '$eString event',
+      other: '$eString ክስተቶች',
+      one: '$eString ክስተት',
     );
-    return '$line (connect ${c}s, $_temp0, $_temp1)';
+    return '$line (ግንኙነት $c ሰ፣ $_temp0፣ $_temp1)';
   }
 
   @override
   String appSDropped(Object host, Object secs) {
-    return '$host ${secs}s dropped';
+    return '$host $secs ሰከንድ ተቋርጧል';
   }
 
   @override
   String appS(Object host, Object secs) {
-    return '$host ${secs}s';
+    return '$host $secs ሰከንድ';
   }
 
   @override
-  String get appTorWouldNotWake => 'Tor would not wake';
+  String get appTorWouldNotWake => 'Tor አልነቃም';
 
   @override
-  String get appCheckStarted => 'Started';
+  String get appCheckStarted => 'ተጀምሯል';
 
   @override
-  String get appTorNotReadyIn => 'Tor not ready in 75s';
+  String get appTorNotReadyIn => 'Tor በ75 ሰከንድ ውስጥ ዝግጁ አልሆነም';
 
   @override
-  String get appOk => 'OK';
+  String get appOk => 'እሺ';
 
   @override
-  String get appOkNoRelayBegan => 'OK, no relay began';
+  String get appOkNoRelayBegan => 'እሺ፣ ምንም አስተላላፊ አልጀመረም';
 
   @override
-  String get appNoRelayReached => 'No relay reached';
+  String get appNoRelayReached => 'ምንም አስተላላፊ አልተደረሰም';
 
   @override
-  String get appOkCapped => 'OK, capped';
+  String get appOkCapped => 'እሺ፣ በገደብ ቆሟል';
 
   @override
   String appSBy(Object how, int secs, String why) {
@@ -388,419 +388,419 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       why,
       {
-        'push': '$how, ${secsString}s, by push',
-        'other': '$how, ${secsString}s, by job',
+        'push': '$how፣ $secsString ሰከንድ፣ በpush',
+        'other': '$how፣ $secsString ሰከንድ፣ በjob',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get appAnAttachmentCouldNot => 'An attachment could not be saved on this phone';
+  String get appAnAttachmentCouldNot => 'አንድ አባሪ በዚህ ስልክ ላይ ሊቀመጥ አልቻለም';
 
   @override
-  String get appAnAttachmentCouldNotDesk => 'An attachment could not be saved on this computer';
+  String get appAnAttachmentCouldNotDesk => 'አንድ አባሪ በዚህ ኮምፒውተር ላይ ሊቀመጥ አልቻለም';
 
   @override
-  String get appGroup2 => 'Group';
+  String get appGroup2 => 'ቡድን';
 
   @override
-  String get appVoiceMessage => 'Voice message';
+  String get appVoiceMessage => 'የድምፅ መልእክት';
 
   @override
-  String get appPhoto => 'Photo';
+  String get appPhoto => 'ፎቶ';
 
   @override
-  String get appNewRequest => 'New request';
+  String get appNewRequest => 'አዲስ ጥያቄ';
 
   @override
-  String get appSomeoneYouHaveNot => 'Someone you have not added wrote to you';
+  String get appSomeoneYouHaveNot => 'ያላከሉት ሰው ጽፎልዎታል';
 
   @override
-  String get appSettingUpYourKeys => 'Setting up your keys';
+  String get appSettingUpYourKeys => 'ቁልፎችዎን በማዘጋጀት ላይ';
 
   @override
-  String get appOpeningYourChats => 'Opening your chats';
+  String get appOpeningYourChats => 'ውይይቶችዎን በመክፈት ላይ';
 
   @override
-  String get appStartingTor => 'Starting Tor';
+  String get appStartingTor => 'Torን በማስጀመር ላይ';
 
   @override
-  String get appTimedMessagesAreNot => 'Timed messages are not clearing. Restart Kryfo';
+  String get appTimedMessagesAreNot => 'ጊዜ ያላቸው መልእክቶች እየጠፉ አይደሉም። Kryfoን እንደገና ያስጀምሩ';
 
   @override
-  String get appVoiceMessage2 => 'Voice message';
+  String get appVoiceMessage2 => 'የድምፅ መልእክት';
 
   @override
   String appYou(Object body) {
-    return 'You: $body';
+    return 'እርስዎ፦ $body';
   }
 
   @override
-  String get appThisRoomHasAlready => 'This room has already expired';
+  String get appThisRoomHasAlready => 'የዚህ ክፍል ጊዜ አስቀድሞ አልፏል';
 
   @override
-  String get appYouAreAlreadyIn => 'You are already in this room';
+  String get appYouAreAlreadyIn => 'አስቀድመው በዚህ ክፍል ውስጥ ነዎት';
 
   @override
-  String get appCouldNotMakeA => 'Could not make a room key';
+  String get appCouldNotMakeA => 'የክፍል ቁልፍ መፍጠር አልተቻለም';
 
   @override
   String appJoined(Object linkName) {
-    return 'Joined $linkName';
+    return '$linkNameን ተቀላቅለዋል';
   }
 
   @override
-  String get roomJoinWaitingToJoin => 'Waiting to join';
+  String get roomJoinWaitingToJoin => 'ለመቀላቀል በመጠበቅ ላይ';
 
   @override
-  String get roomJoinNotAnswering => 'Not answering';
+  String get roomJoinNotAnswering => 'ምላሽ እየሰጠ አይደለም';
 
   @override
   String roomJoinWaitingFor(Object room) {
-    return 'Waiting for $room to let you in…';
+    return '$room እንዲያስገባዎት በመጠበቅ ላይ…';
   }
 
   @override
-  String get roomJoinWaitingLine => 'You can write here once you are in.';
+  String get roomJoinWaitingLine => 'ከገቡ በኋላ እዚህ መጻፍ ይችላሉ።';
 
   @override
-  String get roomJoinNoAnswer => 'This room isn\'t answering.';
+  String get roomJoinNoAnswer => 'ይህ ክፍል ምላሽ እየሰጠ አይደለም።';
 
   @override
-  String get roomJoinMayHaveEnded => 'It may have ended.';
+  String get roomJoinMayHaveEnded => 'አብቅቶ ሊሆን ይችላል።';
 
   @override
-  String get roomJoinFullShort => 'Room full';
+  String get roomJoinFullShort => 'ክፍሉ ሞልቷል';
 
   @override
-  String get roomJoinFull => 'This room is full.';
+  String get roomJoinFull => 'ይህ ክፍል ሞልቷል።';
 
   @override
-  String get roomJoinFullLine => 'No seat is free right now. Try again later, or ask whoever shared the link.';
+  String get roomJoinFullLine => 'አሁን ምንም ቦታ ክፍት የለም። በኋላ እንደገና ይሞክሩ፣ ወይም ሊንኩን ያጋራውን ሰው ይጠይቁ።';
 
   @override
-  String get appBooting => 'Booting...';
+  String get appBooting => 'በማስጀመር ላይ...';
 
   @override
-  String get appSettingUpYourIdentity => 'Setting up your identity...';
+  String get appSettingUpYourIdentity => 'ማንነትዎን በማዘጋጀት ላይ...';
 
   @override
-  String get appAddSomeone => 'Add someone';
+  String get appAddSomeone => 'ሰው ያክሉ';
 
   @override
-  String get appScanTheirCodeOr => 'Scan their code, or paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOr => 'ኮዳቸውን ይቃኙ፣ ወይም የሰጡዎትን ይለጥፉ፦ ሊንክ፣ @የተጠቃሚ ስም፣ ወይም የክፍል ሊንክ።';
 
   @override
-  String get appScanTheirCodeOrDesk => 'Paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOrDesk => 'የሰጡዎትን ይለጥፉ፦ ሊንክ፣ @የተጠቃሚ ስም፣ ወይም የክፍል ሊንክ።';
 
   @override
-  String get appScanTheirCode => 'Scan their code';
+  String get appScanTheirCode => 'ኮዳቸውን ይቃኙ';
 
   @override
-  String get appAKryfoLinkA => 'A Kryfo link, a room link or @name';
+  String get appAKryfoLinkA => 'የKryfo ሊንክ፣ የክፍል ሊንክ ወይም @name';
 
   @override
-  String get appAddThem => 'Add them';
+  String get appAddThem => 'ያክሏቸው';
 
   @override
-  String get appEveryWayToAdd => 'Every way to add someone';
+  String get appEveryWayToAdd => 'ሰው ለማከል ሁሉም መንገዶች';
 
   @override
-  String get appShowYourCodeSend => 'Show your code, send a link, claim a handle';
+  String get appShowYourCodeSend => 'ኮድዎን ያሳዩ፣ ሊንክ ይላኩ፣ የተጠቃሚ ስም ይያዙ';
 
   @override
-  String get appHelloFromTheOther => 'Hello from the other side';
+  String get appHelloFromTheOther => 'ከሌላው ወገን ሰላም';
 
   @override
-  String get appIdentityRestored => 'Identity restored';
+  String get appIdentityRestored => 'ማንነት ተመልሷል';
 
   @override
-  String get appIdentityCreated => 'Identity created';
+  String get appIdentityCreated => 'ማንነት ተፈጥሯል';
 
   @override
-  String get appStartingTor30s => 'Starting Tor (~30s)...';
+  String get appStartingTor30s => 'Torን በማስጀመር ላይ (~30 ሰከንድ)...';
 
   @override
-  String get appScanOrImportA => 'Scan or import a peer first';
+  String get appScanOrImportA => 'መጀመሪያ peer ይቃኙ ወይም ያስገቡ';
 
   @override
-  String get appEncryptingSending30s => 'Encrypting + sending (~30s)...';
+  String get appEncryptingSending30s => 'በማመስጠርና በመላክ ላይ (~30 ሰከንድ)...';
 
   @override
-  String get appTapStartListeningFirst => 'Tap start listening first';
+  String get appTapStartListeningFirst => 'መጀመሪያ ማዳመጥ ጀምር የሚለውን መታ ያድርጉ';
 
   @override
-  String get appYourKryfo => 'Your Kryfo';
+  String get appYourKryfo => 'የእርስዎ Kryfo';
 
   @override
-  String get appUriCopied => 'Uri copied';
+  String get appUriCopied => 'uri ተቀድቷል';
 
   @override
-  String get appCopyUri => 'Copy uri';
+  String get appCopyUri => 'uri ይቅዱ';
 
   @override
-  String get appAddAKryfo => 'Add a Kryfo';
+  String get appAddAKryfo => 'Kryfo ያክሉ';
 
   @override
-  String get appScanQr => 'Scan qr';
+  String get appScanQr => 'QR ይቃኙ';
 
   @override
-  String get appPairingCode => 'Pairing code';
+  String get appPairingCode => 'የማጣመሪያ ኮድ';
 
   @override
-  String get appOrPaste => '- Or paste -';
+  String get appOrPaste => '- ወይም ይለጥፉ -';
 
   @override
-  String get commonCancel => 'Cancel';
+  String get commonCancel => 'ይቅር';
 
   @override
-  String get appImport => 'Import';
+  String get appImport => 'አስገባ';
 
   @override
-  String get appDev => 'Dev';
+  String get appDev => 'ገንቢ';
 
   @override
-  String get appYourKryfo2 => 'Your Kryfo:';
+  String get appYourKryfo2 => 'የእርስዎ Kryfo፦';
 
   @override
-  String get appRestoredFromDisk => 'Restored from disk';
+  String get appRestoredFromDisk => 'ከዲስክ ተመልሷል';
 
   @override
-  String get appStartListening => 'Start listening';
+  String get appStartListening => 'ማዳመጥ ጀምር';
 
   @override
-  String get appListening => 'Listening';
+  String get appListening => 'በማዳመጥ ላይ';
 
   @override
-  String get appShowMyQr => 'Show my qr';
+  String get appShowMyQr => 'የእኔን QR አሳይ';
 
   @override
-  String get appImportPeer => 'Import peer';
+  String get appImportPeer => 'peer አስገባ';
 
   @override
-  String get appPeer => 'Peer:';
+  String get appPeer => 'peer፦';
 
   @override
-  String get appMessageWillBeEncrypted => 'Message (will be encrypted)';
+  String get appMessageWillBeEncrypted => 'መልእክት (ይመሰጠራል)';
 
   @override
-  String get appEncryptSend => 'Encrypt + send';
+  String get appEncryptSend => 'አመስጥረው ይላኩ';
 
   @override
   String appStatus(Object status) {
-    return 'Status: $status';
+    return 'ሁኔታ፦ $status';
   }
 
   @override
-  String get appSpeedPrivacy => 'Speed & privacy →';
+  String get appSpeedPrivacy => 'ፍጥነት እና ግላዊነት →';
 
   @override
-  String get appDisableAppLock => 'Disable app lock?';
+  String get appDisableAppLock => 'የመተግበሪያ መቆለፊያን ያጥፉ?';
 
   @override
-  String get appThePinWillBe => 'The PIN will be removed. Anyone with your phone will see Kryfo when they open it.';
+  String get appThePinWillBe => 'PINኑ ይወገዳል። ስልክዎን የያዘ ማንኛውም ሰው ሲከፍተው Kryfoን ያያል።';
 
   @override
-  String get appDisable => 'Disable';
+  String get appDisable => 'አጥፋ';
 
   @override
-  String get appAppLockOn => 'App lock · on →';
+  String get appAppLockOn => 'የመተግበሪያ መቆለፊያ · በርቷል →';
 
   @override
-  String get appAppLockOff => 'App lock · off →';
+  String get appAppLockOff => 'የመተግበሪያ መቆለፊያ · ጠፍቷል →';
 
   @override
-  String get appTorIsOff => 'Tor is off';
+  String get appTorIsOff => 'Tor ጠፍቷል';
 
   @override
-  String get appConnectedRoutedThrough3 => 'Connected · routed through 3 relays';
+  String get appConnectedRoutedThrough3 => 'ተገናኝቷል · በ3 አስተላላፊዎች በኩል';
 
   @override
-  String get appReadyToChatAddressFinishing => 'Ready to chat · address finishing';
+  String get appReadyToChatAddressFinishing => 'ለውይይት ዝግጁ · አድራሻው እየተጠናቀቀ ነው';
 
   @override
   String get appTor => 'Tor';
 
   @override
-  String get appTorIsOffTurn => 'Tor is off. Turn it on to connect privately.';
+  String get appTorIsOffTurn => 'Tor ጠፍቷል። በግል ለመገናኘት ያብሩት።';
 
   @override
-  String get appTheFirstConnectionTakes => 'The first connection takes a minute or two while Tor builds a private route. After that it is cached, so opening Kryfo later is much faster.';
+  String get appTheFirstConnectionTakes => 'Tor የግል መንገድ ሲገነባ የመጀመሪያው ግንኙነት አንድ ወይም ሁለት ደቂቃ ይወስዳል። ከዚያ በኋላ ይታወሳል፣ ስለዚህ Kryfoን በኋላ መክፈት በጣም ፈጣን ነው።';
 
   @override
-  String get appTorNoRelayYet => 'Tor is up, but no relay is answering yet. Kryfo keeps trying, and messages wait here until one does.';
+  String get appTorNoRelayYet => 'Tor በርቷል፣ ግን ገና ምንም አስተላላፊ ምላሽ እየሰጠ አይደለም። Kryfo መሞከሩን ይቀጥላል፣ አንዱ እስኪመልስ ድረስ መልእክቶች እዚህ ይጠብቃሉ።';
 
   @override
-  String get appRelayAndFastModes => 'Fast skips Tor and is quicker. It is in settings, under speed & privacy, and says what it costs.';
+  String get appRelayAndFastModes => 'ፈጣን Torን ያልፋል እና ፈጣን ነው። በቅንብሮች፣ በፍጥነት እና ግላዊነት ስር ይገኛል፣ እና ዋጋውን ይነግርዎታል።';
 
   @override
-  String get appOffline => 'Offline';
+  String get appOffline => 'ከመስመር ውጪ';
 
   @override
-  String get appTorOff => 'Tor off';
+  String get appTorOff => 'Tor ጠፍቷል';
 
   @override
-  String get appTorReady => 'Tor ready';
+  String get appTorReady => 'Tor ዝግጁ ነው';
 
   @override
-  String get appConnecting2 => 'Connecting';
+  String get appConnecting2 => 'በመገናኘት ላይ';
 
   @override
-  String get appWaitingForARelay => 'Waiting for a relay';
+  String get appWaitingForARelay => 'አስተላላፊ በመጠበቅ ላይ';
 
   @override
   String appStartingTorPct(Object pct) {
-    return 'Starting Tor · $pct';
+    return 'Torን በማስጀመር ላይ · $pct';
   }
 
   @override
-  String get appGettingNewMessages => 'Getting new messages';
+  String get appGettingNewMessages => 'አዲስ መልእክቶችን በማምጣት ላይ';
 
   @override
   String mediaProgressPausedOfWaitingFor(Object count, Object count2) {
-    return 'Paused · $count of $count2 · waiting for the rest';
+    return 'ቆሟል · $count ከ$count2 · ቀሪውን በመጠበቅ ላይ';
   }
 
   @override
   String mediaProgressReceivingMedia(Object v) {
-    return 'Receiving media · $v';
+    return 'ሚዲያ በመቀበል ላይ · $v';
   }
 
   @override
-  String get mediaProgressCancelSending => 'Cancel sending';
+  String get mediaProgressCancelSending => 'መላኩን ይሰርዙ';
 
   @override
-  String get metaReaderEndsBeforeItShould => 'ends before it should';
+  String get metaReaderEndsBeforeItShould => 'ከሚገባው ቀድሞ ያበቃል';
 
   @override
-  String get metaReaderCouldNotBeRead => 'could not be read';
+  String get metaReaderCouldNotBeRead => 'ሊነበብ አልቻለም';
 
   @override
-  String get metaReaderExifThatCannotBe => 'exif that cannot be read';
+  String get metaReaderExifThatCannotBe => 'ሊነበብ የማይችል EXIF';
 
   @override
-  String get metaReaderSamsungTrailer => 'samsung trailer';
+  String get metaReaderSamsungTrailer => 'የsamsung ተጨማሪ';
 
   @override
   String metaReaderChunk(Object type) {
-    return 'chunk $type';
+    return 'ክፍል $type';
   }
 
   @override
-  String get metaReaderExifFlagSet => 'exif flag set';
+  String get metaReaderExifFlagSet => 'የEXIF ምልክት አለ';
 
   @override
-  String get metaReaderXmpFlagSet => 'xmp flag set';
+  String get metaReaderXmpFlagSet => 'የXMP ምልክት አለ';
 
   @override
   String metaReaderAppBlock(Object id) {
-    return 'app block $id';
+    return 'የመተግበሪያ ብሎክ $id';
   }
 
   @override
-  String get metaReaderUuidBox => 'uuid box';
+  String get metaReaderUuidBox => 'uuid ሳጥን';
 
   @override
   String metaReaderBox(Object printable) {
-    return '$printable box';
+    return '$printable ሳጥን';
   }
 
   @override
-  String get metaReaderAttachedData => 'attached data';
+  String get metaReaderAttachedData => 'የተያያዘ ውሂብ';
 
   @override
   String metaReaderItem(Object printable) {
-    return '$printable item';
+    return '$printable ንጥል';
   }
 
   @override
-  String get miuiAutostartAlreadyAllowedToRun => 'Already allowed to run in the background';
+  String get miuiAutostartAlreadyAllowedToRun => 'በዳራ እንዲሠራ አስቀድሞ ተፈቅዷል';
 
   @override
-  String get miuiAutostartLetKryfoRunIn => 'Let Kryfo run in the background';
+  String get miuiAutostartLetKryfoRunIn => 'Kryfo በዳራ እንዲሠራ ይፍቀዱ';
 
   @override
-  String get miuiAutostartYourPhonePausesApps => 'Your phone pauses apps to save battery. Without an exception, Kryfo cannot receive messages while it is closed.';
+  String get miuiAutostartYourPhonePausesApps => 'ስልክዎ ባትሪ ለመቆጠብ መተግበሪያዎችን ያቆማል። ልዩ ፈቃድ ከሌለ Kryfo ተዘግቶ እያለ መልእክቶችን መቀበል አይችልም።';
 
   @override
-  String get commonAllow => 'Allow';
+  String get commonAllow => 'ፍቀድ';
 
   @override
-  String get commonSkip => 'Skip';
+  String get commonSkip => 'ዝለል';
 
   @override
-  String get miuiAutostartOpenSettings => 'Open settings';
+  String get miuiAutostartOpenSettings => 'ቅንብሮችን ይክፈቱ';
 
   @override
-  String get miuiAutostartCouldnTOpenIt => 'Couldn\'t open it. Look for autostart in phone settings';
+  String get miuiAutostartCouldnTOpenIt => 'ሊከፈት አልቻለም። በስልኩ ቅንብሮች ውስጥ autostartን ይፈልጉ';
 
   @override
-  String get batteryGuideHuawei => 'Huawei and Honor close apps they manage themselves. On the next screen, find Kryfo, turn off Manage automatically, and leave Auto-launch, Secondary launch and Run in background on.';
+  String get batteryGuideHuawei => 'Huawei እና Honor ራሳቸው የሚያስተዳድሯቸውን መተግበሪያዎች ይዘጋሉ። በሚቀጥለው ማያ Kryfoን ያግኙ፣ Manage automaticallyን ያጥፉ፣ እና Auto-launch፣ Secondary launch እና Run in backgroundን እንደበሩ ይተዉ።';
 
   @override
-  String get batteryGuideOppo => 'Oppo and Realme stop apps in the background. On the next screen, find Kryfo and allow Auto launch. Under Battery, allow background activity for it too.';
+  String get batteryGuideOppo => 'Oppo እና Realme በዳራ ያሉ መተግበሪያዎችን ያቆማሉ። በሚቀጥለው ማያ Kryfoን አግኝተው Auto launchን ይፍቀዱ። በBattery ስርም የዳራ እንቅስቃሴ ይፍቀዱለት።';
 
   @override
-  String get batteryGuideVivo => 'Vivo stops apps in the background. On the next screen, find Kryfo and allow it to start in the background. Under Battery, allow high background power use for it too.';
+  String get batteryGuideVivo => 'Vivo በዳራ ያሉ መተግበሪያዎችን ያቆማል። በሚቀጥለው ማያ Kryfoን አግኝተው በዳራ እንዲጀምር ይፍቀዱ። በBattery ስርም ከፍተኛ የዳራ ኃይል አጠቃቀም ይፍቀዱለት።';
 
   @override
-  String get batteryGuideSamsung => 'Samsung puts apps it thinks are unused to sleep. On the next screen, open Background usage limits and add Kryfo to Never sleeping apps.';
+  String get batteryGuideSamsung => 'Samsung ጥቅም ላይ ያልዋሉ ብሎ የሚያስባቸውን መተግበሪያዎች ያስተኛል። በሚቀጥለው ማያ Background usage limitsን ከፍተው Kryfoን ወደ Never sleeping apps ያክሉ።';
 
   @override
-  String get batteryGuideOnePlus => 'OnePlus stops apps in the background. On the next screen, find Kryfo and allow Auto launch. Under Battery, set it to Don\'t optimize.';
+  String get batteryGuideOnePlus => 'OnePlus በዳራ ያሉ መተግበሪያዎችን ያቆማል። በሚቀጥለው ማያ Kryfoን አግኝተው Auto launchን ይፍቀዱ። በBattery ስር ወደ Don\'t optimize ያዘጋጁት።';
 
   @override
-  String get batteryGuideXiaomiTitle => 'Keep Kryfo running';
+  String get batteryGuideXiaomiTitle => 'Kryfo እንዲሠራ ያድርጉ';
 
   @override
-  String get batteryGuideXiaomi => 'Xiaomi stops apps in the background, even with autostart on. To keep messages coming:';
+  String get batteryGuideXiaomi => 'Xiaomi autostart በርቶ እንኳ በዳራ ያሉ መተግበሪያዎችን ያቆማል። መልእክቶች እንዲመጡ፦';
 
   @override
-  String get batteryGuideXiaomiStep1 => 'Autostart: turn it on for Kryfo.';
+  String get batteryGuideXiaomiStep1 => 'Autostart፦ ለKryfo ያብሩት።';
 
   @override
-  String get batteryGuideXiaomiStep2 => 'Battery saver: set Kryfo to No restrictions.';
+  String get batteryGuideXiaomiStep2 => 'Battery saver፦ Kryfoን ወደ No restrictions ያዘጋጁ።';
 
   @override
-  String get batteryGuideXiaomiStep3 => 'Recent apps: press and hold Kryfo and tap the lock, so Clear all and the phone\'s cleanup leave it running.';
+  String get batteryGuideXiaomiStep3 => 'Recent apps፦ Kryfoን ተጭነው ይያዙና መቆለፊያውን መታ ያድርጉ፣ Clear all እና የስልኩ ማጽዳት እንዲተዉት።';
 
   @override
-  String get batteryGuideXiaomiAfter => 'If your phone stops Kryfo anyway, nothing arrives until you open it again.';
+  String get batteryGuideXiaomiAfter => 'ስልክዎ ቢሆንም Kryfoን ካቆመ፣ እንደገና እስኪከፍቱት ድረስ ምንም አይደርስም።';
 
   @override
-  String get notificationsNewEncryptedMessagesFrom => 'New encrypted messages from your contacts';
+  String get notificationsNewEncryptedMessagesFrom => 'ከእውቂያዎችዎ አዲስ የተመሰጠሩ መልእክቶች';
 
   @override
-  String get notificationsNewMessage => 'New message';
+  String get notificationsNewMessage => 'አዲስ መልእክት';
 
   @override
-  String get notificationsNewEncryptedMessagesFromYourContacts => 'New encrypted messages from your contacts';
+  String get notificationsNewEncryptedMessagesFromYourContacts => 'ከእውቂያዎችዎ አዲስ የተመሰጠሩ መልእክቶች';
 
   @override
-  String get notificationsNewMessage2 => 'New message';
+  String get notificationsNewMessage2 => 'አዲስ መልእክት';
 
   @override
-  String get notificationsSomeone => 'Someone';
+  String get notificationsSomeone => 'አንድ ሰው';
 
   @override
-  String get notificationsEncrypted => 'Encrypted';
+  String get notificationsEncrypted => 'የተመሰጠረ';
 
   @override
-  String get rooms24h => '24h';
+  String get rooms24h => '24 ሰ';
 
   @override
   String roomsD(Object inDays) {
-    return '${inDays}d';
+    return '$inDays ቀ';
   }
 
   @override
   String roomsH(Object inHours) {
-    return '${inHours}h';
+    return '$inHours ሰ';
   }
 
   @override
-  String get rooms24Hours => '24 hours';
+  String get rooms24Hours => '24 ሰዓታት';
 
   @override
   String roomsDays(int count) {
@@ -810,17 +810,17 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days',
-      one: '$countString day',
+      other: '$countString ቀናት',
+      one: '$countString ቀን',
     );
     return '$_temp0';
   }
 
   @override
-  String get roomsAnHour => 'an hour';
+  String get roomsAnHour => 'አንድ ሰዓት';
 
   @override
-  String get roomsAboutAnHour => 'about an hour';
+  String get roomsAboutAnHour => 'ወደ አንድ ሰዓት ገደማ';
 
   @override
   String roomsHours(int count) {
@@ -830,8 +830,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString hours',
-      one: '$countString hour',
+      other: '$countString ሰዓታት',
+      one: '$countString ሰዓት',
     );
     return '$_temp0';
   }
@@ -844,8 +844,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'about $countString hours',
-      one: 'about $countString hour',
+      other: 'ወደ $countString ሰዓታት ገደማ',
+      one: 'ወደ $countString ሰዓት ገደማ',
     );
     return '$_temp0';
   }
@@ -858,285 +858,285 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString minutes',
-      one: '$countString minute',
+      other: '$countString ደቂቃዎች',
+      one: '$countString ደቂቃ',
     );
     return '$_temp0';
   }
 
   @override
-  String get roomsAMinute => 'a minute';
+  String get roomsAMinute => 'አንድ ደቂቃ';
 
   @override
-  String get roomsExpired => 'Expired';
+  String get roomsExpired => 'ጊዜው አልፏል';
 
   @override
   String roomsDH(Object inDays, Object h) {
-    return '${inDays}d ${h}h';
+    return '$inDays ቀ $h ሰ';
   }
 
   @override
   String roomsHM(Object inHours, Object m) {
-    return '${inHours}h ${m}m';
+    return '$inHours ሰ $m ደ';
   }
 
   @override
   String roomsM(Object inMinutes) {
-    return '${inMinutes}m';
+    return '$inMinutes ደ';
   }
 
   @override
   String scamShieldGivesUsedName(Object shown) {
-    return 'Says it is $shown, a name someone here already goes by';
+    return 'ራሱን $shown ይላል፣ እዚህ ያለ ሰው የሚጠራበት ስም ነው';
   }
 
   @override
   String scamShieldWarning(Object noticed) {
-    return '$noticed. Don\'t send money or codes to people you haven\'t met.';
+    return '$noticed። ላላገኟቸው ሰዎች ገንዘብ ወይም ኮድ አይላኩ።';
   }
 
   @override
-  String get scamShieldAsksForSecret => 'Asks for a code, PIN or recovery words';
+  String get scamShieldAsksForSecret => 'ኮድ፣ PIN ወይም የመልሶ ማግኛ ቃላትን ይጠይቃል';
 
   @override
-  String get scamShieldAsksForMoneyFast => 'Asks for money in a hurry';
+  String get scamShieldAsksForMoneyFast => 'ገንዘብ በችኮላ ይጠይቃል';
 
   @override
-  String get scamShieldPromisesProfit => 'Promises easy profit';
+  String get scamShieldPromisesProfit => 'ቀላል ትርፍ ቃል ይገባል';
 
   @override
-  String get scamShieldClaimsSupport => 'Says it is from Kryfo or a support team';
+  String get scamShieldClaimsSupport => 'ከKryfo ወይም ከድጋፍ ቡድን ነኝ ይላል';
 
   @override
-  String get scamShieldDismiss => 'Dismiss';
+  String get scamShieldDismiss => 'አሰናብት';
 
   @override
   String scamShieldNameMatchesYourContact(Object shown) {
-    return 'Name matches your contact $shown';
+    return 'ስሙ ከእውቂያዎ $shown ጋር ይመሳሰላል';
   }
 
   @override
-  String get scamShieldLinksToALookalike => 'Links to a lookalike of a well-known site';
+  String get scamShieldLinksToALookalike => 'የታወቀ ድረ ገጽ ወደሚመስል ገጽ ይወስዳል';
 
   @override
-  String get commonBack => 'Back';
+  String get commonBack => 'ተመለስ';
 
   @override
-  String get archivedArchived => 'Archived';
+  String get archivedArchived => 'በማህደር';
 
   @override
-  String get archivedCount0 => 'No';
+  String get archivedCount0 => 'ምንም';
 
   @override
-  String get archivedCount1 => 'One';
+  String get archivedCount1 => 'አንድ';
 
   @override
-  String get archivedCount2 => 'Two';
+  String get archivedCount2 => 'ሁለት';
 
   @override
-  String get archivedCount3 => 'Three';
+  String get archivedCount3 => 'ሦስት';
 
   @override
-  String get archivedCount4 => 'Four';
+  String get archivedCount4 => 'አራት';
 
   @override
-  String get archivedCount5 => 'Five';
+  String get archivedCount5 => 'አምስት';
 
   @override
-  String get archivedCount6 => 'Six';
+  String get archivedCount6 => 'ስድስት';
 
   @override
-  String get archivedCount7 => 'Seven';
+  String get archivedCount7 => 'ሰባት';
 
   @override
-  String get archivedCount8 => 'Eight';
+  String get archivedCount8 => 'ስምንት';
 
   @override
-  String get archivedCount9 => 'Nine';
+  String get archivedCount9 => 'ዘጠኝ';
 
   @override
-  String get archivedCount10 => 'Ten';
+  String get archivedCount10 => 'አሥር';
 
   @override
-  String get archivedChatRestingHereIt => 'Chat resting here. It stays quiet until they write, then comes back to the top.';
+  String get archivedChatRestingHereIt => 'ውይይቱ እዚህ እያረፈ ነው። እስኪጽፉ ድረስ ጸጥ ይላል፣ ከዚያ ወደ ላይ ይመለሳል።';
 
   @override
-  String get archivedChatsRestingHere => 'Chats resting here. They stay quiet until someone writes, then come back to the top.';
+  String get archivedChatsRestingHere => 'ውይይቶች እዚህ እያረፉ ናቸው። አንድ ሰው እስኪጽፍ ድረስ ጸጥ ይላሉ፣ ከዚያ ወደ ላይ ይመለሳሉ።';
 
   @override
-  String get archivedNothingArchived => 'Nothing archived';
+  String get archivedNothingArchived => 'በማህደር ምንም የለም';
 
   @override
-  String get archivedArchivedChatsAreStill => 'Archived chats are still end-to-end encrypted';
+  String get archivedArchivedChatsAreStill => 'በማህደር ያሉ ውይይቶች አሁንም ከጫፍ እስከ ጫፍ የተመሰጠሩ ናቸው';
 
   @override
-  String get archivedUnarchive => 'Unarchive';
+  String get archivedUnarchive => 'ከማህደር አውጣ';
 
   @override
-  String get avatarPickerThePeopleYouMessage => 'The people you message see this too';
+  String get avatarPickerThePeopleYouMessage => 'መልእክት የሚልኩላቸው ሰዎችም ይህን ያያሉ';
 
   @override
-  String get avatarPickerBackToYourInitial => 'Back to your initial';
+  String get avatarPickerBackToYourInitial => 'ወደ መነሻ ፊደልዎ ይመለሱ';
 
   @override
-  String get avatarPickerThatOneIsYours => 'That one is yours';
+  String get avatarPickerThatOneIsYours => 'ያ የእርስዎ ነው';
 
   @override
-  String get avatarPickerPickAFace => 'Pick a face';
+  String get avatarPickerPickAFace => 'ፊት ይምረጡ';
 
   @override
-  String get commonSave => 'Save';
+  String get commonSave => 'አስቀምጥ';
 
   @override
-  String get backupPassphraseMustBeAt => 'Passphrase must be at least 12 characters';
+  String get backupPassphraseMustBeAt => 'የይለፍ ሐረጉ ቢያንስ 12 ቁምፊዎች መሆን አለበት';
 
   @override
-  String get backupPassphrasesDonTMatch => 'Passphrases don\'t match';
+  String get backupPassphrasesDonTMatch => 'የይለፍ ሐረጎቹ አይዛመዱም';
 
   @override
-  String get backupBackupSavedKeepThe => 'Backup saved · keep the passphrase safe';
+  String get backupBackupSavedKeepThe => 'ምትኬ ተቀምጧል · የይለፍ ሐረጉን በጥንቃቄ ይያዙ';
 
   @override
-  String get backupKryfoBackup => 'Kryfo backup';
+  String get backupKryfoBackup => 'የKryfo ምትኬ';
 
   @override
-  String get backupYourEncryptedKryfoBackup => 'Your encrypted Kryfo backup. Keep this file and your passphrase safe. You need both to restore.';
+  String get backupYourEncryptedKryfoBackup => 'የተመሰጠረው የKryfo ምትኬዎ። ይህን ፋይል እና የይለፍ ሐረግዎን በጥንቃቄ ይያዙ። ለመመለስ ሁለቱም ያስፈልጋሉ።';
 
   @override
-  String get backupBackUpKryfo => 'Back up Kryfo';
+  String get backupBackUpKryfo => 'የKryfo ምትኬ ይያዙ';
 
   @override
-  String get backupBackUp => 'Back up';
+  String get backupBackUp => 'ምትኬ ይያዙ';
 
   @override
-  String get backupACopyToKeep => 'A copy to keep. This phone carries on as it is.';
+  String get backupACopyToKeep => 'የሚቀመጥ ቅጂ። ይህ ስልክ እንዳለ ይቀጥላል።';
 
   @override
-  String get backupACopyToKeepDesk => 'A copy to keep. This computer carries on as it is.';
+  String get backupACopyToKeepDesk => 'የሚቀመጥ ቅጂ። ይህ ኮምፒውተር እንዳለ ይቀጥላል።';
 
   @override
-  String get backupMoveToAnotherDevice => 'Move to another device';
+  String get backupMoveToAnotherDevice => 'ወደ ሌላ መሣሪያ ያዛውሩ';
 
   @override
-  String get backupTheFileTakesThis => 'The file takes this identity with it. Once it is made, this phone stops: nothing new arrives here, and nothing sent from here reaches anyone.';
+  String get backupTheFileTakesThis => 'ፋይሉ ይህን ማንነት ይዞ ይሄዳል። ከተፈጠረ በኋላ ይህ ስልክ ይቆማል፦ አዲስ ነገር እዚህ አይደርስም፣ ከዚህ የተላከም ለማንም አይደርስም።';
 
   @override
-  String get backupTheFileTakesThisDesk => 'The file takes this identity with it. Once it is made, this computer stops: nothing new arrives here, and nothing sent from here reaches anyone.';
+  String get backupTheFileTakesThisDesk => 'ፋይሉ ይህን ማንነት ይዞ ይሄዳል። ከተፈጠረ በኋላ ይህ ኮምፒውተር ይቆማል፦ አዲስ ነገር እዚህ አይደርስም፣ ከዚህ የተላከም ለማንም አይደርስም።';
 
   @override
-  String get backupOneEncryptedFileYour => 'One encrypted file: your identity, your contacts, every message, and every photo, voice note and file. Import it on the other device with the passphrase. Until you do, you can still change your mind and stay on this phone.';
+  String get backupOneEncryptedFileYour => 'አንድ የተመሰጠረ ፋይል፦ ማንነትዎ፣ እውቂያዎችዎ፣ እያንዳንዱ መልእክት፣ እና እያንዳንዱ ፎቶ፣ የድምፅ ማስታወሻ እና ፋይል። በሌላው መሣሪያ ላይ በይለፍ ሐረጉ ያስገቡት። እስኪያስገቡት ድረስ ሐሳብዎን ቀይረው በዚህ ስልክ መቆየት ይችላሉ።';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYour => 'One encrypted file: your identity, your contacts, every message, and every photo, voice note and file on this phone right now. Anything said after today is not in it, so make another when it matters. To restore you need the file and the passphrase, both.';
+  String get backupOneEncryptedFileYourIdentityYour => 'አንድ የተመሰጠረ ፋይል፦ ማንነትዎ፣ እውቂያዎችዎ፣ እያንዳንዱ መልእክት፣ እና አሁን በዚህ ስልክ ላይ ያለ እያንዳንዱ ፎቶ፣ የድምፅ ማስታወሻ እና ፋይል። ከዛሬ በኋላ የሚባለው አይካተትም፣ ስለዚህ ሲያስፈልግ ሌላ ይፍጠሩ። ለመመለስ ፋይሉ እና የይለፍ ሐረጉ ሁለቱም ያስፈልጋሉ።';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYourDesk => 'One encrypted file: your identity, your contacts, every message, and every photo, voice note and file on this computer right now. Anything said after today is not in it, so make another when it matters. To restore you need the file and the passphrase, both.';
+  String get backupOneEncryptedFileYourIdentityYourDesk => 'አንድ የተመሰጠረ ፋይል፦ ማንነትዎ፣ እውቂያዎችዎ፣ እያንዳንዱ መልእክት፣ እና አሁን በዚህ ኮምፒውተር ላይ ያለ እያንዳንዱ ፎቶ፣ የድምፅ ማስታወሻ እና ፋይል። ከዛሬ በኋላ የሚባለው አይካተትም፣ ስለዚህ ሲያስፈልግ ሌላ ይፍጠሩ። ለመመለስ ፋይሉ እና የይለፍ ሐረጉ ሁለቱም ያስፈልጋሉ።';
 
   @override
-  String get backupPassphrase => 'Passphrase';
+  String get backupPassphrase => 'የይለፍ ሐረግ';
 
   @override
-  String get backupConfirmPassphrase => 'Confirm passphrase';
+  String get backupConfirmPassphrase => 'የይለፍ ሐረጉን ያረጋግጡ';
 
   @override
   String backupWriting(Object progress) {
-    return 'Writing… $progress';
+    return 'በመጻፍ ላይ… $progress';
   }
 
   @override
-  String get backupSaveComesAfter => 'When it\'s ready, you\'ll choose where to save it.';
+  String get backupSaveComesAfter => 'ሲዘጋጅ የት እንደሚያስቀምጡት ይመርጣሉ።';
 
   @override
-  String get backupSaving => 'Saving…';
+  String get backupSaving => 'በማስቀመጥ ላይ…';
 
   @override
   String backupSavedIn(String place) {
-    return 'Backup saved in $place · keep the passphrase safe';
+    return 'ምትኬ በ$place ተቀምጧል · የይለፍ ሐረጉን በጥንቃቄ ይያዙ';
   }
 
   @override
-  String get backupNotSaved => 'The backup wasn\'t saved. The file is still here.';
+  String get backupNotSaved => 'ምትኬው አልተቀመጠም። ፋይሉ አሁንም እዚህ አለ።';
 
   @override
-  String get backupNotSavedNoSpace => 'There wasn\'t enough space where you chose to save it. The file is still here, so pick another place or free up space.';
+  String get backupNotSavedNoSpace => 'ለማስቀመጥ በመረጡት ቦታ በቂ ቦታ አልነበረም። ፋይሉ አሁንም እዚህ ስላለ ሌላ ቦታ ይምረጡ ወይም ቦታ ያስለቅቁ።';
 
   @override
-  String get backupShareInstead => 'Share instead';
+  String get backupShareInstead => 'በምትኩ ያጋሩ';
 
   @override
-  String get backupSavedUnchecked => 'Backup saved, but Kryfo couldn\'t check the copy';
+  String get backupSavedUnchecked => 'ምትኬ ተቀምጧል፣ ግን Kryfo ቅጂውን ማረጋገጥ አልቻለም';
 
   @override
-  String get backupHandedOver => 'Backup handed to the app you picked · check that it arrived';
+  String get backupHandedOver => 'ምትኬ ለመረጡት መተግበሪያ ተሰጥቷል · መድረሱን ያረጋግጡ';
 
   @override
-  String get backupMoveReachedTitle => 'Did the file reach your new phone?';
+  String get backupMoveReachedTitle => 'ፋይሉ አዲሱ ስልክዎ ደርሷል?';
 
   @override
-  String get backupMoveReachedTitleDesk => 'Did the file reach your new device?';
+  String get backupMoveReachedTitleDesk => 'ፋይሉ አዲሱ መሣሪያዎ ደርሷል?';
 
   @override
-  String get backupMoveReachedLine => 'Keep this phone until you\'ve opened it there.';
+  String get backupMoveReachedLine => 'እዚያ እስኪከፍቱት ድረስ ይህን ስልክ ይያዙ።';
 
   @override
-  String get backupMoveReachedLineDesk => 'Keep this computer until you\'ve opened it there.';
+  String get backupMoveReachedLineDesk => 'እዚያ እስኪከፍቱት ድረስ ይህን ኮምፒውተር ይያዙ።';
 
   @override
-  String get backupFinishTheMove => 'Finish the move';
+  String get backupFinishTheMove => 'ዝውውሩን ያጠናቅቁ';
 
   @override
-  String get backupNotYet => 'Not yet';
+  String get backupNotYet => 'ገና ነው';
 
   @override
-  String get backupCreating => 'Creating…';
+  String get backupCreating => 'በመፍጠር ላይ…';
 
   @override
-  String get backupMakeTheFileAnd => 'Make the file and move';
+  String get backupMakeTheFileAnd => 'ፋይሉን ፈጥረው ያዛውሩ';
 
   @override
-  String get backupCreateBackup => 'Create backup';
+  String get backupCreateBackup => 'ምትኬ ይፍጠሩ';
 
   @override
-  String get backupNotMade => 'The backup could not be made. Try again.';
+  String get backupNotMade => 'ምትኬው ሊፈጠር አልቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String get backupNoSpace => 'There isn\'t enough free space on this phone to make the backup. Free up some space and try again.';
+  String get backupNoSpace => 'ምትኬውን ለመፍጠር በዚህ ስልክ ላይ በቂ ነጻ ቦታ የለም። ቦታ አስለቅቀው እንደገና ይሞክሩ።';
 
   @override
-  String get backupNoSpaceDesk => 'There isn\'t enough free space on this computer to make the backup. Free up some space and try again.';
+  String get backupNoSpaceDesk => 'ምትኬውን ለመፍጠር በዚህ ኮምፒውተር ላይ በቂ ነጻ ቦታ የለም። ቦታ አስለቅቀው እንደገና ይሞክሩ።';
 
   @override
-  String get backupHiddenNotIn => 'Hidden chats are not in it.';
+  String get backupHiddenNotIn => 'የተደበቁ ውይይቶች በውስጡ የሉም።';
 
   @override
-  String get backupHiddenIncluded => 'Your hidden chats are in it too.';
+  String get backupHiddenIncluded => 'የተደበቁ ውይይቶችዎም በውስጡ አሉ።';
 
   @override
-  String get backupMoveHiddenStay => 'Hidden chats stay on this phone and are wiped with it.';
+  String get backupMoveHiddenStay => 'የተደበቁ ውይይቶች በዚህ ስልክ ላይ ይቀራሉ፣ ከእሱ ጋርም ይጠፋሉ።';
 
   @override
-  String get backupMoveHiddenStayDesk => 'Hidden chats stay on this computer and are wiped with it.';
+  String get backupMoveHiddenStayDesk => 'የተደበቁ ውይይቶች በዚህ ኮምፒውተር ላይ ይቀራሉ፣ ከእሱ ጋርም ይጠፋሉ።';
 
   @override
-  String get backupHiddenGone => 'Your hidden chats closed when Kryfo locked. Open them with their PIN and back up from there.';
+  String get backupHiddenGone => 'Kryfo ሲቆለፍ የተደበቁ ውይይቶችዎ ተዘግተዋል። በPINናቸው ከፍተው ከዚያ ምትኬ ይያዙ።';
 
   @override
-  String get blockedBlocked => 'Blocked';
+  String get blockedBlocked => 'የታገዱ';
 
   @override
-  String get blockedNoOneIsBlocked => 'No one is blocked';
+  String get blockedNoOneIsBlocked => 'ማንም አልታገደም';
 
   @override
-  String get commonUnblock => 'Unblock';
+  String get commonUnblock => 'እገዳ አንሳ';
 
   @override
-  String get bridgesConnected => 'Connected';
+  String get bridgesConnected => 'ተገናኝቷል';
 
   @override
-  String get bridgesFromTheTorProject => 'From the Tor Project';
+  String get bridgesFromTheTorProject => 'ከTor Project';
 
   @override
-  String get bridgesPasteFromClipboard => 'Paste from clipboard';
+  String get bridgesPasteFromClipboard => 'ከቅንጥብ ሰሌዳ ይለጥፉ';
 
   @override
   String bridges1LineSaved(int count) {
@@ -1146,121 +1146,121 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString lines saved',
-      one: '$countString line saved',
+      other: '$countString መስመሮች ተቀምጠዋል',
+      one: '$countString መስመር ተቀምጧል',
     );
     return '$_temp0';
   }
 
   @override
-  String get bridgesWhenYouAskFor => 'When you ask for bridges, the Tor Project sees your address. That\'s normal: it\'s how Tor Browser and every Tor app get bridges, and all it tells them is that someone asked for bridges. Nothing about your chats.';
+  String get bridgesWhenYouAskFor => 'ድልድዮችን ሲጠይቁ Tor Project አድራሻዎን ያያል። ይህ የተለመደ ነው፦ Tor Browser እና እያንዳንዱ የTor መተግበሪያ ድልድዮችን የሚያገኙት እንዲህ ነው፣ የሚነግራቸውም አንድ ሰው ድልድዮችን እንደጠየቀ ብቻ ነው። ስለ ውይይቶችዎ ምንም አይደለም።';
 
   @override
-  String get cameraNoCameraOnThis => 'No camera on this phone';
+  String get cameraNoCameraOnThis => 'በዚህ ስልክ ላይ ካሜራ የለም';
 
   @override
-  String get cameraCameraNotAvailable => 'Camera not available';
+  String get cameraCameraNotAvailable => 'ካሜራ አይገኝም';
 
   @override
-  String get cameraCameraPermissionIsOff => 'Camera permission is off';
+  String get cameraCameraPermissionIsOff => 'የካሜራ ፈቃድ ጠፍቷል';
 
   @override
-  String get cameraOpenSettings => 'Open settings';
+  String get cameraOpenSettings => 'ቅንብሮችን ይክፈቱ';
 
   @override
-  String get cameraCouldNotStripThat => 'Could not strip that photo, dropped it';
+  String get cameraCouldNotStripThat => 'ከዚያ ፎቶ መረጃውን ማስወገድ አልተቻለም፣ ስለዚህ ተትቷል';
 
   @override
-  String get cameraNoPhotoCameOut => 'No photo came out';
+  String get cameraNoPhotoCameOut => 'ምንም ፎቶ አልወጣም';
 
   @override
-  String get cameraCouldNotStartRecording => 'Could not start recording';
+  String get cameraCouldNotStartRecording => 'መቅረጽ መጀመር አልተቻለም';
 
   @override
-  String get cameraTheRecordingWasLost => 'The recording was lost';
+  String get cameraTheRecordingWasLost => 'ቀረጻው ጠፍቷል';
 
   @override
-  String get cameraACopyIsIn => 'A copy is in your photos';
+  String get cameraACopyIsIn => 'ቅጂ በፎቶዎችዎ ውስጥ አለ';
 
   @override
-  String get cameraCouldNotSaveA => 'Could not save a copy on this phone';
+  String get cameraCouldNotSaveA => 'በዚህ ስልክ ላይ ቅጂ ማስቀመጥ አልተቻለም';
 
   @override
-  String get cameraTooLongForA => 'Too long for a message · 50 MB max';
+  String get cameraTooLongForA => 'ለመልእክት በጣም ረጅም ነው · ቢበዛ 50 MB';
 
   @override
-  String get cameraNeverSavedToYour => 'Never saved to your photos';
+  String get cameraNeverSavedToYour => 'በፎቶዎችዎ ውስጥ በጭራሽ አይቀመጥም';
 
   @override
-  String get cameraNoExifNeverSaved => 'No EXIF, never saved to your photos';
+  String get cameraNoExifNeverSaved => 'EXIF የለም፣ በፎቶዎችዎ ውስጥ በጭራሽ አይቀመጥም';
 
   @override
-  String get cameraRec => 'Rec';
+  String get cameraRec => 'ቀረጻ';
 
   @override
-  String get cameraSwitchCamera => 'Switch camera';
+  String get cameraSwitchCamera => 'ካሜራ ይቀይሩ';
 
   @override
-  String get cameraStopRecording => 'Stop recording';
+  String get cameraStopRecording => 'መቅረጽ ያቁሙ';
 
   @override
-  String get cameraStartRecording => 'Start recording';
+  String get cameraStartRecording => 'መቅረጽ ይጀምሩ';
 
   @override
-  String get cameraTakeAPhoto => 'Take a photo';
+  String get cameraTakeAPhoto => 'ፎቶ ያንሱ';
 
   @override
-  String get cameraKeepACopy => 'Keep a copy';
+  String get cameraKeepACopy => 'ቅጂ ያስቀምጡ';
 
   @override
-  String get cameraUseThis => 'Use this';
+  String get cameraUseThis => 'ይህን ይጠቀሙ';
 
   @override
-  String get chatYouAreOfflineThis => 'You are offline · this sends itself when you reconnect';
+  String get chatYouAreOfflineThis => 'ከመስመር ውጪ ነዎት · እንደገና ሲገናኙ ይህ በራሱ ይላካል';
 
   @override
-  String get chatStillConnectingToTor => 'Still connecting to Tor · it\'ll go out on its own';
+  String get chatStillConnectingToTor => 'አሁንም ከTor ጋር በመገናኘት ላይ · በራሱ ይላካል';
 
   @override
   String chatS(Object seconds) {
-    return '${seconds}s';
+    return '$seconds ሰከ';
   }
 
   @override
   String chatM(Object seconds) {
-    return '${seconds}m';
+    return '$seconds ደ';
   }
 
   @override
   String chatH(Object seconds) {
-    return '${seconds}h';
+    return '$seconds ሰ';
   }
 
   @override
   String chatD(Object seconds) {
-    return '${seconds}d';
+    return '$seconds ቀ';
   }
 
   @override
-  String get chat0s => '0s';
+  String get chat0s => '0 ሰከ';
 
   @override
   String chatHM(Object h, Object m) {
-    return '${h}h ${m}m';
+    return '$h ሰ $m ደ';
   }
 
   @override
   String chatMS(Object m, Object s) {
-    return '${m}m ${s}s';
+    return '$m ደ $s ሰከ';
   }
 
   @override
   String chatS2(Object s) {
-    return '${s}s';
+    return '$s ሰከ';
   }
 
   @override
-  String get chatNewMessages => 'New messages';
+  String get chatNewMessages => 'አዲስ መልእክቶች';
 
   @override
   String chatEarlierMessagesArrived(int count) {
@@ -1270,53 +1270,53 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString earlier messages arrived',
-      one: '$countString earlier message arrived',
+      other: '$countString ቀደም ያሉ መልእክቶች ደርሰዋል',
+      one: '$countString ቀደም ያለ መልእክት ደርሷል',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatUnsave => 'Unsave';
+  String get chatUnsave => 'ከተቀመጡት አስወግድ';
 
   @override
-  String get chatForward => 'Forward';
+  String get chatForward => 'አስተላልፍ';
 
   @override
-  String get commonShare => 'Share';
+  String get commonShare => 'አጋራ';
 
   @override
-  String get commonCopied => 'Copied';
+  String get commonCopied => 'ተቀድቷል';
 
   @override
-  String get commonCopy => 'Copy';
+  String get commonCopy => 'ቅዳ';
 
   @override
-  String get chatUnpin => 'Unpin';
+  String get chatUnpin => 'ንቀል';
 
   @override
-  String get chatPin => 'Pin';
+  String get chatPin => 'ሰካ';
 
   @override
-  String get chatStopSending => 'Stop sending';
+  String get chatStopSending => 'መላክ አቁም';
 
   @override
-  String get chatUnsend => 'Unsend';
+  String get chatUnsend => 'መልስ';
 
   @override
-  String get commonEdit => 'Edit';
+  String get commonEdit => 'አርትዕ';
 
   @override
-  String get chatYou => 'You';
+  String get chatYou => 'እርስዎ';
 
   @override
-  String get chatUnsendMessage => 'Unsend message';
+  String get chatUnsendMessage => 'መልእክቱን ይመልሱ';
 
   @override
-  String get chatItDisappearsWithNo => 'It will be removed from both phones, unless it has already been saved. This can\'t be undone.';
+  String get chatItDisappearsWithNo => 'አስቀድሞ ካልተቀመጠ በስተቀር ከሁለቱም ስልኮች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get chatItDisappearsWithNoDesk => 'It will be removed from both devices, unless it has already been saved. This can\'t be undone.';
+  String get chatItDisappearsWithNoDesk => 'አስቀድሞ ካልተቀመጠ በስተቀር ከሁለቱም መሣሪያዎች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -1326,290 +1326,290 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'This chat has $countString pins already',
-      one: 'This chat has $countString pin already',
+      other: 'ይህ ውይይት አስቀድሞ $countString የተሰኩ አሉት',
+      one: 'ይህ ውይይት አስቀድሞ $countString የተሰካ አለው',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatUnpinThisMessage => 'Unpin this message?';
+  String get chatUnpinThisMessage => 'ይህን መልእክት ይንቀሉ?';
 
   @override
-  String get chatPinThisMessage => 'Pin this message?';
+  String get chatPinThisMessage => 'ይህን መልእክት ይሰኩ?';
 
   @override
-  String get chatItLeavesThePinned => 'It leaves the pinned list for both of you.';
+  String get chatItLeavesThePinned => 'ለሁለታችሁም ከተሰኩት ዝርዝር ይወጣል።';
 
   @override
-  String get chatItGoesUnderThe => 'It goes under the pin at the top of the chat, for both of you.';
+  String get chatItGoesUnderThe => 'ለሁለታችሁም በውይይቱ አናት ባለው ሰካ ስር ይገባል።';
 
   @override
-  String get chatPinIt => 'Pin it';
+  String get chatPinIt => 'ይሰኩት';
 
   @override
-  String get chatNotNow => 'Not now';
+  String get chatNotNow => 'አሁን አይደለም';
 
   @override
-  String get chatEditMessage => 'Edit message';
+  String get chatEditMessage => 'መልእክት ያርትዑ';
 
   @override
-  String get chat30Seconds => '30 seconds';
+  String get chat30Seconds => '30 ሰከንድ';
 
   @override
-  String get chat1Minute => '1 minute';
+  String get chat1Minute => '1 ደቂቃ';
 
   @override
-  String get chat5Minutes => '5 minutes';
+  String get chat5Minutes => '5 ደቂቃ';
 
   @override
-  String get chat1Hour => '1 hour';
+  String get chat1Hour => '1 ሰዓት';
 
   @override
-  String get chat24Hours => '24 hours';
+  String get chat24Hours => '24 ሰዓት';
 
   @override
-  String get chatGhostTimer => 'Timed messages';
+  String get chatGhostTimer => 'ጊዜ ያላቸው መልእክቶች';
 
   @override
-  String get chatHowLongAfterReading => 'How long after they\'re read do messages burn? Yours count from when you send them.';
+  String get chatHowLongAfterReading => 'ከተነበቡ ከምን ያህል ጊዜ በኋላ መልእክቶች ይጥፉ? የእርስዎ ከላኩበት ጊዜ ይቆጠራሉ።';
 
   @override
-  String get chatCamera => 'Camera';
+  String get chatCamera => 'ካሜራ';
 
   @override
-  String get chatNoExifNeverSaved => 'No exif, never saved to your photos';
+  String get chatNoExifNeverSaved => 'EXIF የለም፣ በፎቶዎችዎ ውስጥ በጭራሽ አይቀመጥም';
 
   @override
-  String get chatGallery => 'Gallery';
+  String get chatGallery => 'ማዕከለ ስዕላት';
 
   @override
-  String get chatVideo => 'Video';
+  String get chatVideo => 'ቪዲዮ';
 
   @override
-  String get chatGifFromPhone => 'Gif from phone';
+  String get chatGifFromPhone => 'GIF ከስልክ';
 
   @override
-  String get chatGifFromPhoneDesk => 'Gif from computer';
+  String get chatGifFromPhoneDesk => 'GIF ከኮምፒውተር';
 
   @override
-  String get chatFile2 => 'File';
+  String get chatFile2 => 'ፋይል';
 
   @override
   String chatSendThis(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Send these files?',
-      one: 'Send this file?',
+      other: 'እነዚህን ፋይሎች ይላኩ?',
+      one: 'እነዚህን ፋይሎች ይላኩ?',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatSendIt => 'Send it';
+  String get chatSendIt => 'ላክ';
 
   @override
-  String get chatCouldNotReadThat => 'Could not read that file';
+  String get chatCouldNotReadThat => 'ያንን ፋይል ማንበብ አልተቻለም';
 
   @override
-  String get chatCouldNotCleanThat => 'Could not clean that video';
+  String get chatCouldNotCleanThat => 'ያንን ቪዲዮ ማጽዳት አልተቻለም';
 
   @override
-  String get chatGifTooBig8 => 'Gif too big · 8 mb max';
+  String get chatGifTooBig8 => 'GIF በጣም ትልቅ ነው · ቢበዛ 8 MB';
 
   @override
-  String get chatCouldNotCleanThatGif => 'Could not clean that gif';
+  String get chatCouldNotCleanThatGif => 'ያንን GIF ማጽዳት አልተቻለም';
 
   @override
-  String get chatTorIsNotUp => 'Tor isn\'t connected yet · no link preview';
+  String get chatTorIsNotUp => 'Tor ገና አልተገናኘም · የሊንክ ቅድመ እይታ የለም';
 
   @override
-  String get chatCouldnTReachIt => 'Couldn\'t reach the page · no link preview';
+  String get chatCouldnTReachIt => 'ገጹ ሊደረስ አልቻለም · የሊንክ ቅድመ እይታ የለም';
 
   @override
-  String get chatNoTitleCameBack => 'That page has no title · no link preview';
+  String get chatNoTitleCameBack => 'ያ ገጽ ርዕስ የለውም · የሊንክ ቅድመ እይታ የለም';
 
   @override
-  String get chatCouldnTFetchIt => 'Couldn\'t load a preview';
+  String get chatCouldnTFetchIt => 'ቅድመ እይታ መጫን አልተቻለም';
 
   @override
-  String get chatNoSignalSessionRe => 'No signal session: pair again';
+  String get chatNoSignalSessionRe => 'የSignal ክፍለ ጊዜ የለም፦ እንደገና ያጣምሩ';
 
   @override
-  String get chatMessageUnavailable => 'Message unavailable';
+  String get chatMessageUnavailable => 'መልእክቱ አይገኝም';
 
   @override
-  String get chatYou2 => 'You';
+  String get chatYou2 => 'እርስዎ';
 
   @override
-  String get chatThem => 'Them';
+  String get chatThem => 'እነሱ';
 
   @override
-  String get chatVoiceMessage => 'Voice message';
+  String get chatVoiceMessage => 'የድምፅ መልእክት';
 
   @override
-  String get chatQuotedPhoto => 'Photo';
+  String get chatQuotedPhoto => 'ፎቶ';
 
   @override
-  String get chatViewContact => 'View contact';
+  String get chatViewContact => 'እውቂያ ይመልከቱ';
 
   @override
-  String get chatUnmuteNotifications => 'Unmute notifications';
+  String get chatUnmuteNotifications => 'ማሳወቂያዎችን ድምፅ ያብሩ';
 
   @override
-  String get chatMuteNotifications => 'Mute notifications';
+  String get chatMuteNotifications => 'ማሳወቂያዎችን ድምፅ ያጥፉ';
 
   @override
-  String get chatArchiveChat => 'Archive chat';
+  String get chatArchiveChat => 'ውይይቱን በማህደር ያስቀምጡ';
 
   @override
-  String get chatWallpaper => 'Wallpaper';
+  String get chatWallpaper => 'ልጣፍ';
 
   @override
-  String get chatClearConversation => 'Clear conversation';
+  String get chatClearConversation => 'ውይይቱን ያጽዱ';
 
   @override
-  String get chatNoteOnThisContact => 'Note on this contact';
+  String get chatNoteOnThisContact => 'ስለዚህ እውቂያ ማስታወሻ';
 
   @override
-  String get chatPinToTop => 'Pin to top';
+  String get chatPinToTop => 'ወደ ላይ ይሰኩ';
 
   @override
-  String get chatBlockContact => 'Block contact';
+  String get chatBlockContact => 'እውቂያውን ያግዱ';
 
   @override
-  String get chatUnpinned => 'Unpinned';
+  String get chatUnpinned => 'ተነቅሏል';
 
   @override
-  String get chatPinnedToTop => 'Pinned to top';
+  String get chatPinnedToTop => 'ወደ ላይ ተሰክቷል';
 
   @override
-  String get chatJustForYouNever => 'Just for you. Never sent, never leaves this phone.';
+  String get chatJustForYouNever => 'ለእርስዎ ብቻ። በጭራሽ አይላክም፣ ከዚህ ስልክ በጭራሽ አይወጣም።';
 
   @override
-  String get chatJustForYouNeverDesk => 'Just for you. Never sent, never leaves this computer.';
+  String get chatJustForYouNeverDesk => 'ለእርስዎ ብቻ። በጭራሽ አይላክም፣ ከዚህ ኮምፒውተር በጭራሽ አይወጣም።';
 
   @override
-  String get chatAQuietReminder => 'A quiet reminder…';
+  String get chatAQuietReminder => 'ጸጥ ያለ ማስታወሻ…';
 
   @override
-  String get chatNoteSaved => 'Note saved';
+  String get chatNoteSaved => 'ማስታወሻ ተቀምጧል';
 
   @override
-  String get chatClearThisConversation => 'Clear this conversation?';
+  String get chatClearThisConversation => 'ይህን ውይይት ያጽዱ?';
 
   @override
-  String get chatEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy. It does not touch their device.';
+  String get chatEveryMessageHereIs => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ስልክ ይሰረዛል። ይህ የእርስዎን ቅጂ ብቻ ያጸዳል። መሣሪያቸውን አይነካም።';
 
   @override
-  String get chatEveryMessageHereIsDesk => 'Every message here is erased from this computer. This only clears your copy. It does not touch their device.';
+  String get chatEveryMessageHereIsDesk => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ኮምፒውተር ይሰረዛል። ይህ የእርስዎን ቅጂ ብቻ ያጸዳል። መሣሪያቸውን አይነካም።';
 
   @override
-  String get chatClear => 'Clear';
+  String get chatClear => 'አጽዳ';
 
   @override
-  String get chatBlockThisContact => 'Block this contact?';
+  String get chatBlockThisContact => 'ይህን እውቂያ ያግዱ?';
 
   @override
-  String get chatTheirMessagesStopArriving => 'Their messages stop arriving and they disappear from your chats. They\'re never told. You can unblock anytime from settings.';
+  String get chatTheirMessagesStopArriving => 'መልእክቶቻቸው መድረስ ያቆማሉ፣ ከውይይቶችዎም ይጠፋሉ። በጭራሽ አይነገራቸውም። ከቅንብሮች በማንኛውም ጊዜ እገዳውን ማንሳት ይችላሉ።';
 
   @override
-  String get commonBlock => 'Block';
+  String get commonBlock => 'አግድ';
 
   @override
-  String get chatSaved => 'Saved';
+  String get chatSaved => 'የተቀመጡ';
 
   @override
-  String get chatRemovedFromSaved => 'Removed from saved';
+  String get chatRemovedFromSaved => 'ከተቀመጡት ተወግዷል';
 
   @override
-  String get chatForwardTo => 'Forward to';
+  String get chatForwardTo => 'አስተላልፍ ለ';
 
   @override
-  String get chatNoContactsToForward => 'No contacts to forward to';
+  String get chatNoContactsToForward => 'የሚያስተላልፉለት እውቂያ የለም';
 
   @override
-  String get chatToday => 'Today';
+  String get chatToday => 'ዛሬ';
 
   @override
-  String get chatYesterday => 'Yesterday';
+  String get chatYesterday => 'ትናንት';
 
   @override
-  String get chatThisMessageCanT => 'This message can\'t be shown';
+  String get chatThisMessageCanT => 'ይህ መልእክት ሊታይ አይችልም';
 
   @override
-  String get chatJumpToTheNewest => 'Jump to the newest';
+  String get chatJumpToTheNewest => 'ወደ አዲሱ ይሂዱ';
 
   @override
-  String get chatBuildingAPrivateRoute => 'Building a private route · first connect is the slow one, later ones are quick. Anything you send now is queued and delivers itself.';
+  String get chatBuildingAPrivateRoute => 'የግል መንገድ በመገንባት ላይ · የመጀመሪያው ግንኙነት ቀርፋፋ ነው፣ በኋላ ያሉት ፈጣን ናቸው። አሁን የሚልኩት ይሰለፋል፣ በራሱም ይደርሳል።';
 
   @override
-  String get chatTheNextPhotoYou => 'The next photo you send opens protected · Kryfo blocks screenshots of it';
+  String get chatTheNextPhotoYou => 'የሚልኩት ቀጣዩ ፎቶ ተጠብቆ ይከፈታል · Kryfo ስክሪንሾቱን ያግዳል';
 
   @override
-  String get chatPhotoProtectionOff => 'Photo protection off';
+  String get chatPhotoProtectionOff => 'የፎቶ ጥበቃ ጠፍቷል';
 
   @override
-  String get chatAcceptToReplyThey => 'Accept to reply. Until you do, they can send one more message.';
+  String get chatAcceptToReplyThey => 'ለመመለስ ይቀበሉ። እስኪቀበሉ ድረስ አንድ ተጨማሪ መልእክት መላክ ይችላሉ።';
 
   @override
   String chatIntroducedYouAcceptTo(Object introducer) {
-    return '$introducer introduced you. Accept to reply.';
+    return '$introducer አስተዋውቀዎታል። ለመመለስ ይቀበሉ።';
   }
 
   @override
   String chatIntroducedYouSayHello(Object vouchNames) {
-    return '$vouchNames introduced you. Say hello. They got your card too.';
+    return '$vouchNames አስተዋውቀዎታል። ሰላም ይበሉ። እነሱም ካርድዎን አግኝተዋል።';
   }
 
   @override
-  String get chatIntroduceTo => 'Introduce to...';
+  String get chatIntroduceTo => 'ያስተዋውቁ ለ...';
 
   @override
-  String get chatAcceptThemFirst => 'Accept them first';
+  String get chatAcceptThemFirst => 'መጀመሪያ ይቀበሏቸው';
 
   @override
-  String get chatMessageRequest => 'Message request';
+  String get chatMessageRequest => 'የመልእክት ጥያቄ';
 
   @override
-  String get chatTheyNeedToAccept => 'They need to accept before you can keep chatting.';
+  String get chatTheyNeedToAccept => 'ውይይቱን ለመቀጠል መቀበል አለባቸው።';
 
   @override
-  String get chatWaitingForThemTo => 'Waiting for them to accept your request';
+  String get chatWaitingForThemTo => 'ጥያቄዎን እንዲቀበሉ በመጠበቅ ላይ';
 
   @override
-  String get chatWaitsToSend => 'Waiting to send';
+  String get chatWaitsToSend => 'ለመላክ በመጠበቅ ላይ';
 
   @override
-  String get chatTheyMayNotKnow => 'They may not know you accepted';
+  String get chatTheyMayNotKnow => 'እንደተቀበሉ ላያውቁ ይችላሉ';
 
   @override
-  String get chatYouBlockedThisContact => 'You blocked this contact';
+  String get chatYouBlockedThisContact => 'ይህን እውቂያ አግደዋል';
 
   @override
-  String get chatSupporter => 'Supporter';
+  String get chatSupporter => 'ደጋፊ';
 
   @override
-  String get chatEncryptedDirect => 'Encrypted · direct';
+  String get chatEncryptedDirect => 'የተመሰጠረ · በቀጥታ';
 
   @override
-  String get chatEncryptedOverTor => 'Encrypted · over Tor';
+  String get chatEncryptedOverTor => 'የተመሰጠረ · በTor';
 
   @override
-  String get chatSearchThisChat => 'Search this chat';
+  String get chatSearchThisChat => 'በዚህ ውይይት ይፈልጉ';
 
   @override
-  String get chatContactOptions => 'Contact options';
+  String get chatContactOptions => 'የእውቂያ አማራጮች';
 
   @override
-  String get commonClose => 'Close';
+  String get commonClose => 'ዝጋ';
 
   @override
-  String get chatFindInConversation => 'Find in conversation';
+  String get chatFindInConversation => 'በውይይቱ ውስጥ ይፈልጉ';
 
   @override
-  String get chatNoMatches => 'No matches';
+  String get chatNoMatches => 'ምንም አልተገኘም';
 
   @override
   String chatOf(int count, int pos) {
@@ -1621,389 +1621,390 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '*$posString* of $countString matches',
-      one: '*$posString* of $countString match',
+      other: '*$posString* ከ$countString',
+      one: '*$posString* ከ$countString',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatPreviousMatch => 'Previous match';
+  String get chatPreviousMatch => 'ቀዳሚ ውጤት';
 
   @override
-  String get chatNextMatch => 'Next match';
+  String get chatNextMatch => 'ቀጣይ ውጤት';
 
   @override
-  String get chatPhotoUnavailable => 'Photo unavailable';
+  String get chatPhotoUnavailable => 'ፎቶው አይገኝም';
 
   @override
-  String get chatDelivered => 'Delivered';
+  String get chatDelivered => 'ደርሷል';
 
   @override
-  String get chatEdited => 'Edited';
+  String get chatEdited => 'ተስተካክሏል';
 
   @override
-  String get chatFailedTapToRetry => 'Failed · tap to retry';
+  String get chatFailedTapToRetry => 'አልተሳካም · እንደገና ለመሞከር መታ ያድርጉ';
 
   @override
-  String get chatReplyingTo => 'Replying to them';
+  String get chatReplyingTo => 'ለእነሱ በመመለስ ላይ';
 
   @override
-  String get chatReplyingToYourself => 'Replying to yourself';
+  String get chatReplyingToYourself => 'ለራስዎ በመመለስ ላይ';
 
   @override
-  String get chatReply => 'Reply';
+  String get chatReply => 'መልስ';
 
   @override
-  String get chatSayHi => 'Say hi.';
+  String get chatSayHi => 'ሰላም ይበሉ።';
 
   @override
-  String get chatJustTheTwoOf => 'Just the two of you, end-to-end encrypted.';
+  String get chatJustTheTwoOf => 'እርስዎ ሁለታችሁ ብቻ፣ ከጫፍ እስከ ጫፍ የተመሰጠረ።';
 
   @override
-  String get chatSayHiSoThey => 'Say hi so they see you';
+  String get chatSayHiSoThey => 'እንዲያዩዎት ሰላም ይበሉ';
 
   @override
-  String get chatTheyWonTKnow => 'They won\'t know you added them until your first message arrives.';
+  String get chatTheyWonTKnow => 'የመጀመሪያ መልእክትዎ እስኪደርስ ድረስ እንዳከሏቸው አያውቁም።';
 
   @override
-  String get chatWave => 'Wave';
+  String get chatWave => 'እጅ ያውለብልቡ';
 
   @override
-  String get chatMicPermissionNeeded => 'Mic permission needed';
+  String get chatMicPermissionNeeded => 'የማይክሮፎን ፈቃድ ያስፈልጋል';
 
   @override
-  String get chatTheMicWouldNot => 'The mic would not start. Try again';
+  String get chatTheMicWouldNot => 'ማይክሮፎኑ አልጀመረም። እንደገና ይሞክሩ';
 
   @override
-  String get chatReleaseToCancel => 'Release to cancel';
+  String get chatReleaseToCancel => 'ለመሰረዝ ይልቀቁ';
 
   @override
-  String get chatVoiceHiddenSlideTo => 'Voice hidden · slide to cancel';
+  String get chatVoiceHiddenSlideTo => 'ድምፅ ተቀይሯል · ለመሰረዝ ያንሸራትቱ';
 
   @override
-  String get chatSlideToCancel => 'Slide to cancel';
+  String get chatSlideToCancel => 'ለመሰረዝ ያንሸራትቱ';
 
   @override
-  String get chatGhostMode => 'Timed messages';
+  String get chatGhostMode => 'ጊዜ ያላቸው መልእክቶች';
 
   @override
   String chatMessagesBurnAfter(Object humanBurn) {
-    return 'burn after $humanBurn';
+    return 'ከ$humanBurn በኋላ ይጠፋሉ';
   }
 
   @override
-  String get chatTimedMessages => 'Timed messages';
+  String get chatTimedMessages => 'ጊዜ ያላቸው መልእክቶች';
 
   @override
-  String get chatOpenTheCamera => 'Open the camera';
+  String get chatOpenTheCamera => 'ካሜራውን ይክፈቱ';
 
   @override
-  String get chatMessage => 'Message';
+  String get chatMessage => 'መልእክት';
 
   @override
-  String get commonSend => 'Send';
+  String get commonSend => 'ላክ';
 
   @override
-  String get chatHoldToRecord => 'Hold to record a voice note';
+  String get chatHoldToRecord => 'የድምፅ ማስታወሻ ለመቅረጽ ተጭነው ይያዙ';
 
   @override
-  String get chatSecurityCodeChanged => 'Security code changed';
+  String get chatSecurityCodeChanged => 'የደህንነት ኮድ ተቀይሯል';
 
   @override
-  String get chatCompareTitle => 'Compare the safety number';
+  String get chatCompareTitle => 'የደህንነት ቁጥሩን ያነጻጽሩ';
 
   @override
   String chatCompareLine(Object peerName) {
-    return 'Three words can be copied. To know this chat is really with $peerName, compare the safety number with them, in person or on a call.';
+    return 'ሦስት ቃላት ሊቀዱ ይችላሉ። ይህ ውይይት በእርግጥ ከ$peerName ጋር መሆኑን ለማወቅ፣ በአካል ወይም በጥሪ የደህንነት ቁጥሩን ከእነሱ ጋር ያነጻጽሩ።';
   }
 
   @override
-  String get chatCompareLater => 'Later';
+  String get chatCompareLater => 'በኋላ';
 
   @override
-  String get chatCompareNow => 'Compare';
+  String get chatCompareNow => 'አነጻጽር';
 
   @override
   String chatKeyHeldLine(Object peerName) {
-    return 'You verified $peerName before. Nothing is sent until you check the new number or accept the new key. Their messages still arrive.';
+    return 'ከዚህ በፊት $peerNameን አረጋግጠዋል። አዲሱን ቁጥር እስኪያረጋግጡ ወይም አዲሱን ቁልፍ እስኪቀበሉ ድረስ ምንም አይላክም። መልእክቶቻቸው አሁንም ይደርሳሉ።';
   }
 
   @override
-  String get chatCheckTheNumber => 'Check the number';
+  String get chatCheckTheNumber => 'ቁጥሩን ያረጋግጡ';
 
   @override
-  String get chatAcceptNewKey => 'Accept new key';
+  String get chatAcceptNewKey => 'አዲሱን ቁልፍ ይቀበሉ';
 
   @override
-  String get chatAcceptNewKeyTitle => 'Accept their new key?';
+  String get chatAcceptNewKeyTitle => 'አዲሱን ቁልፋቸውን ይቀበሉ?';
 
   @override
   String chatAcceptNewKeyLine(Object peerName) {
-    return 'Kryfo then sends to the new key without a check, and $peerName is no longer marked verified. You can verify them again any time.';
+    return 'ከዚያ Kryfo ያለ ማረጋገጫ ወደ አዲሱ ቁልፍ ይልካል፣ $peerNameም የተረጋገጠ ተብሎ አይመዘገብም። በማንኛውም ጊዜ እንደገና ማረጋገጥ ይችላሉ።';
   }
 
   @override
   String chatMayHaveReinstalledOr(Object peerName) {
-    return '$peerName may have reinstalled, or someone could be impersonating them. Compare safety numbers to be sure.';
+    return '$peerName እንደገና ጭነው ሊሆን ይችላል፣ ወይም አንድ ሰው እነሱን እያስመሰለ ሊሆን ይችላል። እርግጠኛ ለመሆን የደህንነት ቁጥሮችን ያነጻጽሩ።';
   }
 
   @override
-  String get chatOk => 'Ok';
+  String get chatOk => 'እሺ';
 
   @override
-  String get chatVerify => 'Verify';
+  String get chatVerify => 'አረጋግጥ';
 
   @override
-  String get cleanKryfoCanTClean => 'Kryfo can’t clean this kind of file yet.';
+  String get cleanKryfoCanTClean => 'Kryfo ይህን አይነት ፋይል ገና ማጽዳት አይችልም።';
 
   @override
-  String get cleanThisIsAMotion => 'This is a motion photo.';
+  String get cleanThisIsAMotion => 'ይህ የሚንቀሳቀስ ፎቶ ነው።';
 
   @override
-  String get cleanThisPictureIsToo => 'This picture is too large to clean here.';
+  String get cleanThisPictureIsToo => 'ይህ ምስል እዚህ ለማጽዳት በጣም ትልቅ ነው።';
 
   @override
-  String get cleanThisFileIsDamaged => 'This file is damaged or cut short.';
+  String get cleanThisFileIsDamaged => 'ይህ ፋይል ተበላሽቷል ወይም ተቆርጧል።';
 
   @override
-  String get cleanKryfoCouldNotMake => 'Kryfo could not make this one clean.';
+  String get cleanKryfoCouldNotMake => 'Kryfo ይህን ማጽዳት አልቻለም።';
 
   @override
-  String get cleanNotEnoughRoomOn => 'Not enough room on the phone.';
+  String get cleanNotEnoughRoomOn => 'በስልኩ ላይ በቂ ቦታ የለም።';
 
   @override
-  String get cleanNotEnoughRoomOnDesk => 'Not enough room on the computer.';
+  String get cleanNotEnoughRoomOnDesk => 'በኮምፒውተሩ ላይ በቂ ቦታ የለም።';
 
   @override
-  String get cleanKryfoCouldNotOpen => 'Kryfo could not open that file.';
+  String get cleanKryfoCouldNotOpen => 'Kryfo ያንን ፋይል መክፈት አልቻለም።';
 
   @override
-  String get cleanItCleansJpegPng => 'It cleans JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV. Nothing was changed.';
+  String get cleanItCleansJpegPng => 'JPEG፣ PNG፣ WebP፣ HEIC፣ AVIF፣ GIF፣ MP4 እና MOVን ያጸዳል። ምንም አልተቀየረም።';
 
   @override
-  String get cleanItHoldsAShort => 'It holds a short video beside the picture, and Kryfo can’t clean that part yet. Turn motion off in your camera, or send a screenshot of it.';
+  String get cleanItHoldsAShort => 'ከምስሉ አጠገብ አጭር ቪዲዮ ይዟል፣ Kryfo ደግሞ ያንን ክፍል ገና ማጽዳት አይችልም። በካሜራዎ ውስጥ እንቅስቃሴን ያጥፉ፣ ወይም ስክሪንሾቱን ይላኩ።';
 
   @override
-  String get cleanPicturesOver64Mb => 'Pictures over 64 MB are not cleaned on the phone. Nothing was changed.';
+  String get cleanPicturesOver64Mb => 'ከ64 MB በላይ የሆኑ ምስሎች በስልኩ ላይ አይጸዱም። ምንም አልተቀየረም።';
 
   @override
-  String get cleanPicturesOver64MbDesk => 'Pictures over 64 MB are not cleaned on a computer. Nothing was changed.';
+  String get cleanPicturesOver64MbDesk => 'ከ64 MB በላይ የሆኑ ምስሎች በኮምፒውተር ላይ አይጸዱም። ምንም አልተቀየረም።';
 
   @override
-  String get cleanKryfoCouldNotRead => 'Kryfo could not read it to the end, so it won’t call it clean. No copy was made.';
+  String get cleanKryfoCouldNotRead => 'Kryfo እስከ መጨረሻው ማንበብ ስላልቻለ ንጹህ አይለውም። ምንም ቅጂ አልተፈጠረም።';
 
   @override
-  String get cleanSomethingInsideIsOf => 'Something inside is of a kind it does not know how to remove, so no copy was made.';
+  String get cleanSomethingInsideIsOf => 'ውስጡ እንዴት እንደሚያስወግደው የማያውቀው አይነት ነገር አለ፣ ስለዚህ ምንም ቅጂ አልተፈጠረም።';
 
   @override
-  String get cleanFreeSomeSpaceAnd => 'Free some space and try again. Nothing was changed.';
+  String get cleanFreeSomeSpaceAnd => 'ቦታ አስለቅቀው እንደገና ይሞክሩ። ምንም አልተቀየረም።';
 
   @override
-  String get cleanTheAppThatShared => 'The app that shared it may have taken it back. Try sharing it again.';
+  String get cleanTheAppThatShared => 'ያጋራው መተግበሪያ መልሶ ወስዶት ሊሆን ይችላል። እንደገና ለማጋራት ይሞክሩ።';
 
   @override
-  String get cleanTheAppThatSharedDesk => 'It may have moved, or another app may hold it. Try picking it again.';
+  String get cleanTheAppThatSharedDesk => 'ተዛውሮ ሊሆን ይችላል፣ ወይም ሌላ መተግበሪያ ይዞት ሊሆን ይችላል። እንደገና ለመምረጥ ይሞክሩ።';
 
   @override
-  String get cleanNoAppOnThis => 'No app on this phone took the file.';
+  String get cleanNoAppOnThis => 'በዚህ ስልክ ላይ ያለ ምንም መተግበሪያ ፋይሉን አልወሰደም።';
 
   @override
-  String get cleanCouldNotSaveIt => 'Could not save it. Check the phone has room.';
+  String get cleanCouldNotSaveIt => 'ማስቀመጥ አልተቻለም። ስልኩ ቦታ እንዳለው ያረጋግጡ።';
 
   @override
-  String get cleanCouldNotSaveItDesk => 'Could not save it. Check the computer has room.';
+  String get cleanCouldNotSaveItDesk => 'ማስቀመጥ አልተቻለም። ኮምፒውተሩ ቦታ እንዳለው ያረጋግጡ።';
 
   @override
-  String get cleanTheOriginalIsGone => 'The original is gone. The clean copy stays.';
+  String get cleanTheOriginalIsGone => 'ዋናው ጠፍቷል። ንጹሁ ቅጂ ይቀራል።';
 
   @override
-  String get cleanAndroidWouldNotDelete => 'Android would not delete it. Remove it from the gallery by hand.';
+  String get cleanAndroidWouldNotDelete => 'Android አልሰረዘውም። ከማዕከለ ስዕላቱ በእጅዎ ያስወግዱት።';
 
   @override
-  String get cleanCleanCopy => 'Clean copy';
+  String get cleanCleanCopy => 'ንጹህ ቅጂ';
 
   @override
-  String get cleanShareCleanCopy => 'Share clean copy';
+  String get cleanShareCleanCopy => 'ንጹህ ቅጂ ያጋሩ';
 
   @override
-  String get cleanSaveToGallery => 'Save to gallery';
+  String get cleanSaveToGallery => 'ወደ ማዕከለ ስዕላት ያስቀምጡ';
 
   @override
-  String get cleanSaveToGalleryDesk => 'Save clean copy';
+  String get cleanSaveToGalleryDesk => 'ንጹህ ቅጂ ያስቀምጡ';
 
   @override
-  String get commonStop => 'Stop';
+  String get commonStop => 'አቁም';
 
   @override
-  String get cleanReadingTheFile => 'Reading the file';
+  String get cleanReadingTheFile => 'ፋይሉን በማንበብ ላይ';
 
   @override
-  String get cleanCleaning => 'Cleaning';
+  String get cleanCleaning => 'በማጽዳት ላይ';
 
   @override
   String cleanOf(Object prettySize, Object prettySize2) {
-    return '$prettySize of $prettySize2';
+    return '$prettySize ከ$prettySize2';
   }
 
   @override
-  String get cleanEverythingStaysOnThis => 'Everything stays on this phone.';
+  String get cleanEverythingStaysOnThis => 'ሁሉም ነገር በዚህ ስልክ ላይ ይቀራል።';
 
   @override
-  String get cleanEverythingStaysOnThisDesk => 'Everything stays on this computer.';
+  String get cleanEverythingStaysOnThisDesk => 'ሁሉም ነገር በዚህ ኮምፒውተር ላይ ይቀራል።';
 
   @override
-  String get cleanAlreadyClean => 'Already clean.';
+  String get cleanAlreadyClean => 'አስቀድሞ ንጹህ ነው።';
 
   @override
-  String get cleanClean => 'Clean.';
+  String get cleanClean => 'ንጹህ።';
 
   @override
-  String get cleanThereWasNothingTo => 'There was nothing to find.';
+  String get cleanThereWasNothingTo => 'የሚገኝ ምንም ነገር አልነበረም።';
 
   @override
-  String get cleanNothingLeftToFind => 'Nothing left to find.';
+  String get cleanNothingLeftToFind => 'የሚገኝ ምንም አልቀረም።';
 
   @override
-  String get cleanSameVideoSameQuality => 'Same video, same quality';
+  String get cleanSameVideoSameQuality => 'ያው ቪዲዮ፣ ያው ጥራት';
 
   @override
-  String get cleanSamePictureSameQuality => 'Same picture, same quality';
+  String get cleanSamePictureSameQuality => 'ያው ምስል፣ ያው ጥራት';
 
   @override
-  String get cleanSamePicture => 'Same picture';
+  String get cleanSamePicture => 'ያው ምስል';
 
   @override
   String cleanRemoved(Object label) {
-    return '$label, removed';
+    return '$label፣ ተወግዷል';
   }
 
   @override
-  String get cleanRemoved2 => 'REMOVED';
+  String get cleanRemoved2 => 'ተወግዷል';
 
   @override
-  String get cleanWithTheLocationInside => 'with the location inside. Anyone who gets that one gets your street.';
+  String get cleanWithTheLocationInside => 'አካባቢው በውስጡ እያለ። ያንን የሚያገኝ ሰው መንገድዎን ያገኛል።';
 
   @override
-  String get cleanWithEverythingItKnew => 'with everything it knew still inside.';
+  String get cleanWithEverythingItKnew => 'የሚያውቀው ሁሉ አሁንም በውስጡ እያለ።';
 
   @override
-  String get cleanOriginal => 'ORIGINAL';
+  String get cleanOriginal => 'ዋናው';
 
   @override
-  String get cleanClean2 => 'CLEAN';
+  String get cleanClean2 => 'ንጹህ';
 
   @override
-  String get cleanSavedToYourGallery => 'Saved to your gallery.';
+  String get cleanSavedToYourGallery => 'ወደ ማዕከለ ስዕላትዎ ተቀምጧል።';
 
   @override
-  String get cleanSavedToYourGalleryDesk => 'Saved where you picked.';
+  String get cleanSavedToYourGalleryDesk => 'በመረጡት ቦታ ተቀምጧል።';
 
   @override
   String cleanTheOriginalIsStill(Object what) {
-    return 'The original is still there too, $what';
+    return 'ዋናውም አሁንም አለ፣ $what';
   }
 
   @override
   String cleanTheOriginalIsStillWhereIt(Object what) {
-    return 'The original is still where it was, $what Kryfo can’t remove it from here, so delete it in the app it came from.';
+    return 'ዋናው አሁንም በነበረበት አለ፣ $what Kryfo ከዚህ ሊያስወግደው አይችልም፣ ስለዚህ በመጣበት መተግበሪያ ውስጥ ይሰርዙት።';
   }
 
   @override
-  String get cleanDeleteTheOriginal => 'Delete the original';
+  String get cleanDeleteTheOriginal => 'ዋናውን ይሰርዙ';
 
   @override
-  String get cleanKeepBoth => 'Keep both';
+  String get cleanKeepBoth => 'ሁለቱንም ያስቀምጡ';
 
   @override
-  String get commonDone => 'Done';
+  String get commonDone => 'ተጠናቋል';
 
   @override
-  String get cleanAndroidWillAskYou => 'ANDROID WILL ASK YOU TO CONFIRM';
+  String get cleanAndroidWillAskYou => 'ANDROID እንዲያረጋግጡ ይጠይቅዎታል';
 
   @override
-  String get contactYourNameForThem => 'Your name for them';
+  String get contactYourNameForThem => 'ለእነሱ የሰጡት ስም';
 
   @override
-  String get contactStaysOnThisPhone => 'Stays on this phone. They never see it.';
+  String get contactStaysOnThisPhone => 'በዚህ ስልክ ላይ ይቀራል። እነሱ በጭራሽ አያዩትም።';
 
   @override
-  String get contactStaysOnThisPhoneDesk => 'Stays on this computer. They never see it.';
+  String get contactStaysOnThisPhoneDesk => 'በዚህ ኮምፒውተር ላይ ይቀራል። እነሱ በጭራሽ አያዩትም።';
 
   @override
-  String get contactClear => 'Clear';
+  String get contactClear => 'አጽዳ';
 
   @override
-  String get contactMessage => 'Message';
+  String get contactMessage => 'መልእክት';
 
   @override
-  String get contactKeysVerified => 'Keys verified';
+  String get contactKeysVerified => 'ቁልፎች ተረጋግጠዋል';
 
   @override
-  String get contactVerifyKeys => 'Verify keys';
+  String get contactVerifyKeys => 'ቁልፎችን ያረጋግጡ';
 
   @override
-  String get contactVouches => 'Vouches';
+  String get contactVouches => 'ምስክርነቶች';
 
   @override
-  String get contactUnmute => 'Unmute';
+  String get contactUnmute => 'ድምፅ አብራ';
 
   @override
-  String get contactMute => 'Mute';
+  String get contactMute => 'ድምፅ አጥፋ';
 
   @override
-  String get contactUnpin => 'Unpin';
+  String get contactUnpin => 'ንቀል';
 
   @override
-  String get contactPinToTop => 'Pin to top';
+  String get contactPinToTop => 'ወደ ላይ ይሰኩ';
 
   @override
-  String get contactArchive => 'Archive';
+  String get contactArchive => 'ማህደር';
 
   @override
-  String get contactOutOfTheList => 'Out of the list until they write again';
+  String get contactOutOfTheList => 'እንደገና እስኪጽፉ ድረስ ከዝርዝሩ ውጪ';
 
   @override
   String contactBlock(Object name) {
-    return 'Block $name?';
+    return '$nameን ያግዱ?';
   }
 
   @override
-  String get contactTheirMessagesStopArriving => 'Their messages stop arriving. They are not told.';
+  String get contactTheirMessagesStopArriving => 'መልእክቶቻቸው መድረስ ያቆማሉ። አይነገራቸውም።';
 
   @override
-  String get contactDeleteChat => 'Delete chat';
+  String get contactDeleteChat => 'ውይይቱን ይሰርዙ';
 
   @override
-  String get contactMessagesAndContactGone => 'Messages and contact, gone from this phone';
+  String get contactMessagesAndContactGone => 'መልእክቶችና እውቂያው፣ ከዚህ ስልክ ይጠፋሉ';
 
   @override
-  String get contactMessagesAndContactGoneDesk => 'Messages and contact, gone from this computer';
+  String get contactMessagesAndContactGoneDesk => 'መልእክቶችና እውቂያው፣ ከዚህ ኮምፒውተር ይጠፋሉ';
 
   @override
-  String get contactDeleteThisChat => 'Delete this chat?';
+  String get contactDeleteThisChat => 'ይህን ውይይት ይሰርዙ?';
 
   @override
-  String get contactEveryMessageAndThe => 'Every message and the contact, gone from this phone. Nothing is sent to them.';
+  String get contactEveryMessageAndThe => 'እያንዳንዱ መልእክትና እውቂያው ከዚህ ስልክ ይጠፋሉ። ለእነሱ ምንም አይላክም።';
 
   @override
-  String get contactEveryMessageAndTheDesk => 'Every message and the contact, gone from this computer. Nothing is sent to them.';
+  String get contactEveryMessageAndTheDesk => 'እያንዳንዱ መልእክትና እውቂያው ከዚህ ኮምፒውተር ይጠፋሉ። ለእነሱ ምንም አይላክም።';
 
   @override
-  String get commonDelete => 'Delete';
+  String get commonDelete => 'ሰርዝ';
 
   @override
-  String get contactDeleted => 'Deleted';
+  String get contactDeleted => 'ተሰርዟል';
 
   @override
-  String get contactToday => 'Today';
+  String get contactToday => 'ዛሬ';
 
   @override
   String contactD(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '${count}d',
+      other: '$count ቀ',
+      one: '$count ቀ',
     );
     return '$_temp0';
   }
@@ -2013,7 +2014,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '${count}mo',
+      other: '$count ወራት',
+      one: '$count ወር',
     );
     return '$_temp0';
   }
@@ -2023,23 +2025,24 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '${count}y',
+      other: '$count ዓመታት',
+      one: '$count ዓመት',
     );
     return '$_temp0';
   }
 
   @override
-  String get contactVerified => 'Verified';
+  String get contactVerified => 'ተረጋግጧል';
 
   @override
-  String get contactChatting => 'Chatting';
+  String get contactChatting => 'ውይይት';
 
   @override
-  String get contactNothingSharedYet => 'Nothing shared yet';
+  String get contactNothingSharedYet => 'ገና ምንም አልተጋራም';
 
   @override
   String contactSharedMedia(Object count) {
-    return 'Shared media · $count';
+    return 'የተጋራ ሚዲያ · $count';
   }
 
   @override
@@ -2049,13 +2052,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get donateText => '₿';
 
   @override
-  String get donateBadgeUnlocks => 'Badge unlocks';
+  String get donateBadgeUnlocks => 'ባጅ ያስገኛል';
 
   @override
   String get donateMonero => 'Monero';
 
   @override
-  String get donateManualNoBadge => 'Manual · no badge';
+  String get donateManualNoBadge => 'በእጅ · ባጅ የለም';
 
   @override
   String get donateSolana => 'Solana';
@@ -2071,143 +2074,143 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Your earlier bitcoin payment was seen · supporter badge unlocked',
-        'patron': 'Your earlier bitcoin payment was seen · patron badge unlocked',
-        'guardian': 'Your earlier bitcoin payment was seen · guardian badge unlocked',
-        'other': 'Your earlier bitcoin payment was seen · supporter badge unlocked',
+        'supporter': 'ቀደም ሲል ያደረጉት የbitcoin ክፍያ ታይቷል · የደጋፊ ባጅ ተከፍቷል',
+        'patron': 'ቀደም ሲል ያደረጉት የbitcoin ክፍያ ታይቷል · የባለውለታ ባጅ ተከፍቷል',
+        'guardian': 'ቀደም ሲል ያደረጉት የbitcoin ክፍያ ታይቷል · የጠባቂ ባጅ ተከፍቷል',
+        'other': 'ቀደም ሲል ያደረጉት የbitcoin ክፍያ ታይቷል · የደጋፊ ባጅ ተከፍቷል',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get donateSupport => 'Support';
+  String get donateSupport => 'ይደግፉ';
 
   @override
-  String get donateKeepKryfo => 'Keep Kryfo *independent*';
+  String get donateKeepKryfo => 'Kryfoን *ነጻ* ያድርጉት';
 
   @override
-  String get donateNoAdsNoInvestors => 'No ads, no investors, nothing to sell. It runs on what backers give.';
+  String get donateNoAdsNoInvestors => 'ማስታወቂያ የለም፣ ባለሀብት የለም፣ የሚሸጥ ነገር የለም። የሚሠራው ደጋፊዎች በሚሰጡት ነው።';
 
   @override
-  String get donateBackItAnonymouslyBadge => 'Back it anonymously. Badge opt-in.\n*Every privacy feature is free.*';
+  String get donateBackItAnonymouslyBadge => 'ማንነትዎን ሳያሳውቁ ይደግፉ። ባጁ በፍላጎትዎ።\n*እያንዳንዱ የግላዊነት ባህሪ ነጻ ነው።*';
 
   @override
-  String get donateAuditTitle => 'Help fund a security audit';
+  String get donateAuditTitle => 'የደህንነት ኦዲትን ለመደገፍ ይርዱ';
 
   @override
-  String get donateAuditLine => 'Donations here count toward an independent audit. The full report will be public.';
+  String get donateAuditLine => 'እዚህ የሚደረጉ ልገሳዎች ለገለልተኛ ኦዲት ይውላሉ። ሙሉ ሪፖርቱ ለሕዝብ ይፋ ይሆናል።';
 
   @override
-  String get donateCard => 'Card';
+  String get donateCard => 'ካርድ';
 
   @override
-  String get donateCardOneTime => 'A one-time donation in your browser. You choose the amount.';
+  String get donateCardOneTime => 'በአሳሽዎ ውስጥ የአንድ ጊዜ ልገሳ። መጠኑን እርስዎ ይመርጣሉ።';
 
   @override
-  String get donateCardMarios => 'Card payments go to Marios directly until our fiscal host is set up.';
+  String get donateCardMarios => 'የፋይናንስ አስተናጋጃችን እስኪዘጋጅ ድረስ የካርድ ክፍያዎች በቀጥታ ወደ Marios ይሄዳሉ።';
 
   @override
-  String get donateCardSeesName => 'The payment company sees your name. Crypto is the private way.';
+  String get donateCardSeesName => 'የክፍያ ኩባንያው ስምዎን ያያል። crypto የግል መንገዱ ነው።';
 
   @override
-  String get donateCardPay => 'Pay by card';
+  String get donateCardPay => 'በካርድ ይክፈሉ';
 
   @override
-  String get donateNoBitcoinCard => 'No bitcoin? Pay by card';
+  String get donateNoBitcoinCard => 'bitcoin የለዎትም? በካርድ ይክፈሉ';
 
   @override
-  String get donateCardNoBadge => 'Card donations don\'t unlock a badge.';
+  String get donateCardNoBadge => 'የካርድ ልገሳዎች ባጅ አያስገኙም።';
 
   @override
   String donateAddressCheckItAgainst(Object coinName) {
-    return '$coinName address · check it against your wallet';
+    return 'የ$coinName አድራሻ · ከኪስ ቦርሳዎ ጋር ያረጋግጡት';
   }
 
   @override
-  String get donateAddressCopiedClearsIn => 'Address copied · clears in 60s';
+  String get donateAddressCopiedClearsIn => 'አድራሻ ተቀድቷል · በ60 ሰከንድ ይጠፋል';
 
   @override
-  String get donateCopyAddress => 'Copy address';
+  String get donateCopyAddress => 'አድራሻውን ይቅዱ';
 
   @override
-  String get donateBitcoinIsVerifiedBy => 'Bitcoin is verified by our own node, so your badge unlocks by itself once the payment lands.';
+  String get donateBitcoinIsVerifiedBy => 'bitcoin በራሳችን node ይረጋገጣል፣ ስለዚህ ክፍያው እንደደረሰ ባጅዎ በራሱ ይከፈታል።';
 
   @override
-  String get donateWeCanTVerify => 'We can\'t verify this chain without asking an outside service about you, so we don\'t. Send it if you like. It won\'t unlock a badge.';
+  String get donateWeCanTVerify => 'ስለእርስዎ የውጭ አገልግሎት ሳንጠይቅ ይህን chain ማረጋገጥ አንችልም፣ ስለዚህ አናደርገውም። ከፈለጉ ይላኩ። ባጅ አያስገኝም።';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin badges need onion mode';
+  String get donateBitcoinBadgesNeedOnion => 'የbitcoin ባጆች የOnion ሁነታ ያስፈልጋቸዋል';
 
   @override
-  String get donateSwitchToOnion => 'Switch to onion';
+  String get donateSwitchToOnion => 'ወደ Onion ይቀይሩ';
 
   @override
-  String get donatePayWithBitcoin => 'Pay with bitcoin  →';
+  String get donatePayWithBitcoin => 'በbitcoin ይክፈሉ  →';
 
   @override
-  String get donateBadgesStartAt20 => 'Badges start at \$20';
+  String get donateBadgesStartAt20 => 'ባጆች ከ\$20 ይጀምራሉ';
 
   @override
-  String get donateShowTheAddress => 'Show the address';
+  String get donateShowTheAddress => 'አድራሻውን አሳይ';
 
   @override
   String donateReviewAmount(String amount) {
-    return '$amount in bitcoin';
+    return '$amount በbitcoin';
   }
 
   @override
-  String get donateWhatTheBadgeGives => 'What the badge gives';
+  String get donateWhatTheBadgeGives => 'ባጁ የሚሰጠው';
 
   @override
-  String get donateGivesMark => 'A mark by your name. You choose who sees it, if anyone.';
+  String get donateGivesMark => 'ከስምዎ አጠገብ ምልክት። ማን እንደሚያየው፣ ማንም ቢሆን፣ እርስዎ ይመርጣሉ።';
 
   @override
-  String get donateGivesReceipt => 'A signed receipt kept on this phone. It proves the badge with no account.';
+  String get donateGivesReceipt => 'በዚህ ስልክ ላይ የተቀመጠ የተፈረመ ደረሰኝ። ያለ መለያ ባጁን ያረጋግጣል።';
 
   @override
-  String get donateGivesReceiptDesk => 'A signed receipt kept on this computer. It proves the badge with no account.';
+  String get donateGivesReceiptDesk => 'በዚህ ኮምፒውተር ላይ የተቀመጠ የተፈረመ ደረሰኝ። ያለ መለያ ባጁን ያረጋግጣል።';
 
   @override
-  String get donateGivesFree => 'Every privacy feature stays free, badge or not.';
+  String get donateGivesFree => 'ባጅ ቢኖርም ባይኖርም እያንዳንዱ የግላዊነት ባህሪ ነጻ ሆኖ ይቀራል።';
 
   @override
-  String get donateAddressOnTap => 'The address is made when you tap below. It stays yours for an hour, so coming back gives you the same one.';
+  String get donateAddressOnTap => 'ከታች መታ ሲያደርጉ አድራሻው ይፈጠራል። ለአንድ ሰዓት የእርስዎ ሆኖ ይቆያል፣ ስለዚህ ሲመለሱ ያንኑ ያገኛሉ።';
 
   @override
-  String get donateBitcoinBusy => 'Bitcoin is busy right now. Try again later or pay by card.';
+  String get donateBitcoinBusy => 'bitcoin አሁን ተጨናንቋል። በኋላ እንደገና ይሞክሩ ወይም በካርድ ይክፈሉ።';
 
   @override
-  String get donateBusyPlainAddress => 'You can still send bitcoin to the address below. It gives no badge.';
+  String get donateBusyPlainAddress => 'አሁንም ወደ ታችኛው አድራሻ bitcoin መላክ ይችላሉ። ባጅ አያስገኝም።';
 
   @override
-  String get donateSameAddressAgain => 'This is the address you opened earlier. If you already sent, wait here.';
+  String get donateSameAddressAgain => 'ይህ ቀደም ሲል የከፈቱት አድራሻ ነው። አስቀድመው ልከው ከሆነ እዚህ ይጠብቁ።';
 
   @override
-  String get donateReachingThePaymentService => 'Reaching the payment service over Tor…';
+  String get donateReachingThePaymentService => 'በTor በኩል የክፍያ አገልግሎቱን በመድረስ ላይ…';
 
   @override
-  String get donateThisCanTakeUp => 'This can take a minute or two';
+  String get donateThisCanTakeUp => 'ይህ አንድ ወይም ሁለት ደቂቃ ሊወስድ ይችላል';
 
   @override
   String donateSThisCanTake(Object waited) {
-    return '${waited}s · this can take a minute or two';
+    return '$waited ሰከንድ · ይህ አንድ ወይም ሁለት ደቂቃ ሊወስድ ይችላል';
   }
 
   @override
-  String get donateUseTheAddressInstead => 'Use the address instead';
+  String get donateUseTheAddressInstead => 'በምትኩ አድራሻውን ይጠቀሙ';
 
   @override
-  String get donateThePaymentServiceIs => 'The payment service is an onion, and only onion mode can reach it. Nothing was sent.';
+  String get donateThePaymentServiceIs => 'የክፍያ አገልግሎቱ Onion ነው፣ የሚደርሰውም በOnion ሁነታ ብቻ ነው። ምንም አልተላከም።';
 
   @override
-  String get donateTorWasSlowTo => 'Tor was slow to reach the payment service. You can donate to the address below, but your badge won\'t unlock automatically. Try again later for the badge.';
+  String get donateTorWasSlowTo => 'Tor የክፍያ አገልግሎቱን ለመድረስ ዘገየ። ወደ ታችኛው አድራሻ መለገስ ይችላሉ፣ ግን ባጅዎ በራሱ አይከፈትም። ለባጁ በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get donateThePaymentServiceIsHavingTrouble => 'The payment service is having trouble right now. You can still donate to the address below, but your badge won\'t unlock automatically. Try again later for the badge.';
+  String get donateThePaymentServiceIsHavingTrouble => 'የክፍያ አገልግሎቱ አሁን ችግር አለበት። አሁንም ወደ ታችኛው አድራሻ መለገስ ይችላሉ፣ ግን ባጅዎ በራሱ አይከፈትም። ለባጁ በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get commonTryAgain => 'Try again';
+  String get commonTryAgain => 'እንደገና ይሞክሩ';
 
   @override
   String donateBtc(Object btc) {
@@ -2216,54 +2219,54 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String donateSendExactlyThisAmount(Object fmtLeft) {
-    return 'Send exactly this amount · expires in $fmtLeft';
+    return 'በትክክል ይህን መጠን ይላኩ · በ$fmtLeft ጊዜው ያልፋል';
   }
 
   @override
-  String get donateOpenWallet => 'Open wallet';
+  String get donateOpenWallet => 'ኪስ ቦርሳ ይክፈቱ';
 
   @override
-  String get donateThisScreenUpdatesItself => 'This screen updates itself the moment your payment is seen.\nKeep it open. Nothing is stored and nothing identifies you.';
+  String get donateThisScreenUpdatesItself => 'ክፍያዎ እንደታየ ይህ ማያ በራሱ ይዘምናል።\nክፍት ያድርጉት። ምንም አይቀመጥም፣ ምንም አይለይዎትም።';
 
   @override
-  String get donateWatchingTheChainFor => 'Watching the chain for your payment';
+  String get donateWatchingTheChainFor => 'ክፍያዎን በchain ላይ በመከታተል ላይ';
 
   @override
-  String get donateThisInvoiceExpired => 'This invoice expired';
+  String get donateThisInvoiceExpired => 'የዚህ ደረሰኝ ጊዜ አልፏል';
 
   @override
-  String get donateInvoicesTimeOutIf => 'Invoices time out. If you already sent the payment, keep this open: we ask the service again every minute for a while, and the next time you open support. Start a fresh one whenever you like.';
+  String get donateInvoicesTimeOutIf => 'ደረሰኞች ጊዜያቸው ያልፋል። ክፍያውን አስቀድመው ልከው ከሆነ ይህን ክፍት ያድርጉ፦ ለተወሰነ ጊዜ በየደቂቃው አገልግሎቱን እንደገና እንጠይቃለን፣ ቀጣዩን ጊዜ ድጋፍን ሲከፍቱም። በፈለጉ ጊዜ አዲስ ይጀምሩ።';
 
   @override
-  String get donateNewInvoice => 'New invoice';
+  String get donateNewInvoice => 'አዲስ ደረሰኝ';
 
   @override
-  String get donateIPaidCheckAgain => 'I paid, check again';
+  String get donateIPaidCheckAgain => 'ከፍያለሁ፣ እንደገና ያረጋግጡ';
 
   @override
-  String get donateNoWallet => 'No wallet app here opens bitcoin links. Copy the address instead.';
+  String get donateNoWallet => 'እዚህ የbitcoin ሊንኮችን የሚከፍት የኪስ ቦርሳ መተግበሪያ የለም። በምትኩ አድራሻውን ይቅዱ።';
 
   @override
-  String get donateChecking => 'Checking…';
+  String get donateChecking => 'በማረጋገጥ ላይ…';
 
   @override
-  String get donateNotSeenYet => 'Not seen yet. A payment can take a few minutes to show.';
+  String get donateNotSeenYet => 'ገና አልታየም። ክፍያ ለመታየት ጥቂት ደቂቃዎች ሊወስድ ይችላል።';
 
   @override
-  String get donatePaymentConfirmed => 'Payment confirmed';
+  String get donatePaymentConfirmed => 'ክፍያ ተረጋግጧል';
 
   @override
-  String get donateThankYouForKeeping => 'Thank you for keeping Kryfo independent.';
+  String get donateThankYouForKeeping => 'Kryfoን ነጻ ስላደረጉ እናመሰግናለን።';
 
   @override
   String donateVerifiedOnChainYou(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Verified on-chain. You\'re a supporter now. No one can take that off you.',
-        'patron': 'Verified on-chain. You\'re a patron now. No one can take that off you.',
-        'guardian': 'Verified on-chain. You\'re a guardian now. No one can take that off you.',
-        'other': 'Verified on-chain. You\'re a supporter now. No one can take that off you.',
+        'supporter': 'በchain ላይ ተረጋግጧል። አሁን ደጋፊ ነዎት። ይህን ማንም ሊወስድብዎ አይችልም።',
+        'patron': 'በchain ላይ ተረጋግጧል። አሁን ባለውለታ ነዎት። ይህን ማንም ሊወስድብዎ አይችልም።',
+        'guardian': 'በchain ላይ ተረጋግጧል። አሁን ጠባቂ ነዎት። ይህን ማንም ሊወስድብዎ አይችልም።',
+        'other': 'በchain ላይ ተረጋግጧል። አሁን ደጋፊ ነዎት። ይህን ማንም ሊወስድብዎ አይችልም።',
       },
     );
     return '$_temp0';
@@ -2274,113 +2277,113 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Verified on-chain. Thank you for giving again. You keep your supporter badge.',
-        'patron': 'Verified on-chain. Thank you for giving again. You keep your patron badge.',
-        'guardian': 'Verified on-chain. Thank you for giving again. You keep your guardian badge.',
-        'other': 'Verified on-chain. Thank you for giving again. You keep your supporter badge.',
+        'supporter': 'በchain ላይ ተረጋግጧል። እንደገና ስለሰጡ እናመሰግናለን። የደጋፊ ባጅዎ ይቀራል።',
+        'patron': 'በchain ላይ ተረጋግጧል። እንደገና ስለሰጡ እናመሰግናለን። የባለውለታ ባጅዎ ይቀራል።',
+        'guardian': 'በchain ላይ ተረጋግጧል። እንደገና ስለሰጡ እናመሰግናለን። የጠባቂ ባጅዎ ይቀራል።',
+        'other': 'በchain ላይ ተረጋግጧል። እንደገና ስለሰጡ እናመሰግናለን። የደጋፊ ባጅዎ ይቀራል።',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get donateWearMyBadge => 'Wear my badge';
+  String get donateWearMyBadge => 'ባጄን አሳይ';
 
   @override
-  String get donateJustGladToHelp => 'Just glad to help';
+  String get donateJustGladToHelp => 'በመርዳቴ ብቻ ደስተኛ ነኝ';
 
   @override
-  String get gettingMessagesAlwaysOn => 'Always on';
+  String get gettingMessagesAlwaysOn => 'ሁልጊዜ በርቷል';
 
   @override
-  String get gettingMessagesMostPrivate => 'Most private';
+  String get gettingMessagesMostPrivate => 'እጅግ ግላዊ';
 
   @override
-  String get gettingMessagesMessagesArriveInstantlyNothing => 'Uses the most battery.\nInstant, and nothing leaves Tor.';
+  String get gettingMessagesMessagesArriveInstantlyNothing => 'ብዙውን ባትሪ ይጠቀማል።\nወዲያውኑ ይደርሳል፣ ምንም ከTor አይወጣም።';
 
   @override
-  String get gettingMessagesArriveInstantlyFast => 'Uses the most battery.\nInstant on Fast.';
+  String get gettingMessagesArriveInstantlyFast => 'ብዙውን ባትሪ ይጠቀማል።\nበፈጣን ላይ ወዲያውኑ ይደርሳል።';
 
   @override
-  String get gettingMessagesCheckIns => 'Check-ins';
+  String get gettingMessagesCheckIns => 'ወቅታዊ ፍተሻዎች';
 
   @override
-  String get gettingMessagesLightest => 'Lightest';
+  String get gettingMessagesLightest => 'እጅግ ቀላል';
 
   @override
-  String get gettingMessagesKryfoLooksForMessages => 'Kryfo checks every 15 minutes, so messages can be late.\nEasy on battery.';
+  String get gettingMessagesKryfoLooksForMessages => 'Kryfo በየ15 ደቂቃው ይፈትሻል፣ ስለዚህ መልእክቶች ሊዘገዩ ይችላሉ።\nባትሪ ይቆጥባል።';
 
   @override
-  String get gettingMessagesAGenericAlertWith => 'A generic alert, with no sender and no message text';
+  String get gettingMessagesAGenericAlertWith => 'ላኪ እና የመልእክት ጽሑፍ የሌለው አጠቃላይ ማንቂያ';
 
   @override
-  String get gettingMessagesShowsMessageTextIn => 'Shows message text in notifications, even while Kryfo is locked.';
+  String get gettingMessagesShowsMessageTextIn => 'Kryfo ተቆልፎ እያለም በማሳወቂያዎች ውስጥ የመልእክት ጽሑፍን ያሳያል።';
 
   @override
-  String get gettingMessagesWhenThePhoneSits => 'When the phone sits still, Android spaces check-ins further apart. The line above shows the real last one. While Kryfo is open it stays connected.';
+  String get gettingMessagesWhenThePhoneSits => 'ስልኩ ሳይንቀሳቀስ ሲቆይ Android ፍተሻዎችን ያራርቃል። ከላይ ያለው መስመር ትክክለኛውን የመጨረሻ ፍተሻ ያሳያል። Kryfo ክፍት እያለ እንደተገናኘ ይቆያል።';
 
   @override
-  String get groupChatJumpToTheNewest => 'Jump to the newest';
+  String get groupChatJumpToTheNewest => 'ወደ አዲሱ ይሂዱ';
 
   @override
-  String get groupChatYou => 'You';
+  String get groupChatYou => 'እርስዎ';
 
   @override
-  String get groupChatVoiceMessage => 'Voice message';
+  String get groupChatVoiceMessage => 'የድምፅ መልእክት';
 
   @override
-  String get groupChatQuotedPhoto => 'Photo';
+  String get groupChatQuotedPhoto => 'ፎቶ';
 
   @override
-  String get groupChatMessageUnavailable => 'Message unavailable';
+  String get groupChatMessageUnavailable => 'መልእክቱ አይገኝም';
 
   @override
-  String get groupChatTorIsNotUp => 'Tor isn\'t connected yet · no link preview';
+  String get groupChatTorIsNotUp => 'Tor ገና አልተገናኘም · የሊንክ ቅድመ እይታ የለም';
 
   @override
-  String get groupChatCouldnTReachIt => 'Couldn\'t reach the page · no link preview';
+  String get groupChatCouldnTReachIt => 'ገጹ ሊደረስ አልቻለም · የሊንክ ቅድመ እይታ የለም';
 
   @override
-  String get groupChatNoTitleCameBack => 'That page has no title · no link preview';
+  String get groupChatNoTitleCameBack => 'ያ ገጽ ርዕስ የለውም · የሊንክ ቅድመ እይታ የለም';
 
   @override
-  String get groupChatCouldnTFetchIt => 'Couldn\'t load a preview';
+  String get groupChatCouldnTFetchIt => 'ቅድመ እይታ መጫን አልተቻለም';
 
   @override
-  String get groupChatCamera => 'Camera';
+  String get groupChatCamera => 'ካሜራ';
 
   @override
-  String get groupChatGallery => 'Gallery';
+  String get groupChatGallery => 'ማዕከለ ስዕላት';
 
   @override
-  String get groupChatVideo => 'Video';
+  String get groupChatVideo => 'ቪዲዮ';
 
   @override
-  String get groupChatGifFromPhone => 'Gif from phone';
+  String get groupChatGifFromPhone => 'GIF ከስልክ';
 
   @override
-  String get groupChatGifFromPhoneDesk => 'Gif from computer';
+  String get groupChatGifFromPhoneDesk => 'GIF ከኮምፒውተር';
 
   @override
-  String get groupChatCouldNotReadThat => 'Could not read that file';
+  String get groupChatCouldNotReadThat => 'ያንን ፋይል ማንበብ አልተቻለም';
 
   @override
-  String get groupChatGifTooBig8 => 'Gif too big · 8 mb max';
+  String get groupChatGifTooBig8 => 'GIF በጣም ትልቅ ነው · ቢበዛ 8 MB';
 
   @override
-  String get groupChatCouldNotCleanThat => 'Could not clean that gif';
+  String get groupChatCouldNotCleanThat => 'ያንን GIF ማጽዳት አልተቻለም';
 
   @override
-  String get groupChatCouldNotCleanThatVideo => 'Could not clean that video';
+  String get groupChatCouldNotCleanThatVideo => 'ያንን ቪዲዮ ማጽዳት አልተቻለም';
 
   @override
-  String get groupChatToday => 'Today';
+  String get groupChatToday => 'ዛሬ';
 
   @override
-  String get groupChatYesterday => 'Yesterday';
+  String get groupChatYesterday => 'ትናንት';
 
   @override
-  String get groupChatYou2 => 'You';
+  String get groupChatYou2 => 'እርስዎ';
 
   @override
   String groupChatThisChatHasPins(int count) {
@@ -2390,109 +2393,109 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'This chat has $countString pins already',
-      one: 'This chat has $countString pin already',
+      other: 'ይህ ውይይት አስቀድሞ $countString የተሰኩ አሉት',
+      one: 'ይህ ውይይት አስቀድሞ $countString የተሰካ አለው',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupChatUnpinThisMessage => 'Unpin this message?';
+  String get groupChatUnpinThisMessage => 'ይህን መልእክት ይንቀሉ?';
 
   @override
-  String get groupChatPinThisMessage => 'Pin this message?';
+  String get groupChatPinThisMessage => 'ይህን መልእክት ይሰኩ?';
 
   @override
-  String get groupChatItLeavesThePinned => 'It leaves the pinned list for everyone here.';
+  String get groupChatItLeavesThePinned => 'እዚህ ላለ ሁሉ ከተሰኩት ዝርዝር ይወጣል።';
 
   @override
-  String get groupChatItGoesUnderThe => 'It goes under the pin at the top of the chat, for everyone here.';
+  String get groupChatItGoesUnderThe => 'እዚህ ላለ ሁሉ በውይይቱ አናት ባለው ሰካ ስር ይገባል።';
 
   @override
-  String get groupChatUnpin => 'Unpin';
+  String get groupChatUnpin => 'ንቀል';
 
   @override
-  String get groupChatPinIt => 'Pin it';
+  String get groupChatPinIt => 'ይሰኩት';
 
   @override
-  String get groupChatNotNow => 'Not now';
+  String get groupChatNotNow => 'አሁን አይደለም';
 
   @override
-  String get groupChatSaved => 'Saved';
+  String get groupChatSaved => 'የተቀመጡ';
 
   @override
-  String get groupChatRemovedFromSaved => 'Removed from saved';
+  String get groupChatRemovedFromSaved => 'ከተቀመጡት ተወግዷል';
 
   @override
-  String get groupChatForwardTo => 'Forward to';
+  String get groupChatForwardTo => 'አስተላልፍ ለ';
 
   @override
-  String get groupChatNoContactsToForward => 'No contacts to forward to';
+  String get groupChatNoContactsToForward => 'የሚያስተላልፉለት እውቂያ የለም';
 
   @override
-  String get groupChatEditMessage => 'Edit message';
+  String get groupChatEditMessage => 'መልእክት ያርትዑ';
 
   @override
-  String get groupChatUnsendMessage => 'Unsend message';
+  String get groupChatUnsendMessage => 'መልእክቱን ይመልሱ';
 
   @override
-  String get groupChatItDisappearsWithNo => 'It will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
+  String get groupChatItDisappearsWithNo => 'አስቀድሞ ካልተቀመጠ በስተቀር ከሁሉም ሰው ስልኮች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get groupChatItDisappearsWithNoDesk => 'It will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatItDisappearsWithNoDesk => 'አስቀድሞ ካልተቀመጠ በስተቀር ከሁሉም ሰው መሣሪያዎች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get groupChatUnsend => 'Unsend';
+  String get groupChatUnsend => 'መልስ';
 
   @override
   String groupChatThisRoomAndEverything(Object expiryWords) {
-    return 'This room and everything in it disappears in $expiryWords';
+    return 'ይህ ክፍልና በውስጡ ያለው ሁሉ በ$expiryWords ውስጥ ይጠፋል';
   }
 
   @override
   String groupChatGhostModeOnBurns(Object fmtBurn) {
-    return 'Timed messages · burn after $fmtBurn';
+    return 'ጊዜ ያላቸው መልእክቶች · ከ$fmtBurn በኋላ ይጠፋሉ';
   }
 
   @override
-  String get groupChatGroupCreatedSayHi => 'Group created. Say hi.';
+  String get groupChatGroupCreatedSayHi => 'ቡድን ተፈጥሯል። ሰላም ይበሉ።';
 
   @override
-  String get groupChatNoMessagesYet => 'No messages yet.';
+  String get groupChatNoMessagesYet => 'ገና መልእክቶች የሉም።';
 
   @override
-  String get groupChatEveryoneHereReads => 'Everyone here reads what you write.';
+  String get groupChatEveryoneHereReads => 'እዚህ ያለ ሁሉ የሚጽፉትን ያነባል።';
 
   @override
-  String get groupChatNobodyHereYet => 'Nobody is here yet.';
+  String get groupChatNobodyHereYet => 'ገና እዚህ ማንም የለም።';
 
   @override
-  String get groupChatShareTheRoomLink => 'Share the room link. Whoever joins reads what is written from then on.';
+  String get groupChatShareTheRoomLink => 'የክፍሉን ሊንክ ያጋሩ። የሚቀላቀል ሁሉ ከዚያ በኋላ የሚጻፈውን ያነባል።';
 
   @override
-  String get groupChatNobodyToReadIt => 'Nobody else is here to read it.';
+  String get groupChatNobodyToReadIt => 'የሚያነበው ሌላ ሰው እዚህ የለም።';
 
   @override
-  String get groupChatThisMessageCanT => 'This message can\'t be shown';
+  String get groupChatThisMessageCanT => 'ይህ መልእክት ሊታይ አይችልም';
 
   @override
   String groupChatS(Object s) {
-    return '${s}s';
+    return '$s ሰከ';
   }
 
   @override
   String groupChatM(Object s) {
-    return '${s}m';
+    return '$s ደ';
   }
 
   @override
   String groupChatH(Object s) {
-    return '${s}h';
+    return '$s ሰ';
   }
 
   @override
   String groupChatD(Object s) {
-    return '${s}d';
+    return '$s ቀ';
   }
 
   @override
@@ -2503,7 +2506,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$time · $countString here',
+      other: '$time · $countString እዚህ',
     );
     return '$_temp0';
   }
@@ -2516,37 +2519,37 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString members',
-      one: '$countString member',
+      other: '$countString አባላት',
+      one: '$countString አባል',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupChatSearchThisChat => 'Search this chat';
+  String get groupChatSearchThisChat => 'በዚህ ውይይት ይፈልጉ';
 
   @override
   String groupChatReplyingTo(Object name) {
-    return 'Replying to $name';
+    return 'ለ$name በመመለስ ላይ';
   }
 
   @override
-  String get groupChatReplyingToYou => 'Replying to you';
+  String get groupChatReplyingToYou => 'ለእርስዎ በመመለስ ላይ';
 
   @override
-  String get groupChatOpenTheCamera => 'Open the camera';
+  String get groupChatOpenTheCamera => 'ካሜራውን ይክፈቱ';
 
   @override
-  String get groupChatMessage => 'Message';
+  String get groupChatMessage => 'መልእክት';
 
   @override
-  String get groupChatSupporter => 'Supporter';
+  String get groupChatSupporter => 'ደጋፊ';
 
   @override
-  String get groupChatEdited => 'Edited';
+  String get groupChatEdited => 'ተስተካክሏል';
 
   @override
-  String get groupChatTapToRetry => '! Tap to retry';
+  String get groupChatTapToRetry => '! እንደገና ለመሞከር መታ ያድርጉ';
 
   @override
   String groupChatFileReach(int have, int count) {
@@ -2558,9 +2561,9 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       have,
       locale: localeName,
-      other: 'Sent · $haveString of $countString have it',
-      one: 'Sent · $haveString of $countString has it',
-      zero: 'Sent · on its way',
+      other: 'ተልኳል · $haveString ከ$countString ደርሷቸዋል',
+      one: 'ተልኳል · $haveString ከ$countString ደርሶታል',
+      zero: 'ተልኳል · በመንገድ ላይ',
     );
     return '$_temp0';
   }
@@ -2573,67 +2576,67 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Sent · $countString didn\'t get it',
-      one: 'Sent · $countString didn\'t get it',
+      other: 'ተልኳል · $countString አልደረሳቸውም',
+      one: 'ተልኳል · $countString አልደረሰውም',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupChatReply => 'Reply';
+  String get groupChatReply => 'መልስ';
 
   @override
-  String get groupChatPin => 'Pin';
+  String get groupChatPin => 'ሰካ';
 
   @override
-  String get groupChatUnsave => 'Unsave';
+  String get groupChatUnsave => 'ከተቀመጡት አስወግድ';
 
   @override
-  String get groupChatForward => 'Forward';
+  String get groupChatForward => 'አስተላልፍ';
 
   @override
-  String get groupInfoGroup => 'Group';
+  String get groupInfoGroup => 'ቡድን';
 
   @override
-  String get groupInfoRenameGroup => 'Rename group';
+  String get groupInfoRenameGroup => 'ቡድኑን እንደገና ይሰይሙ';
 
   @override
-  String get groupInfoRename => 'Rename';
+  String get groupInfoRename => 'እንደገና ሰይም';
 
   @override
-  String get groupInfoNoContactsToAdd => 'No contacts to add';
+  String get groupInfoNoContactsToAdd => 'የሚታከል እውቂያ የለም';
 
   @override
-  String get groupInfoCouldNotAdd => 'Could not add';
+  String get groupInfoCouldNotAdd => 'ማከል አልተቻለም';
 
   @override
   String groupInfoRemove(Object haloId) {
-    return 'Remove $haloId?';
+    return '$haloIdን ያስወግዱ?';
   }
 
   @override
-  String get groupInfoTheyWillStopReceiving => 'They will stop receiving messages from this group.';
+  String get groupInfoTheyWillStopReceiving => 'ከዚህ ቡድን መልእክቶችን መቀበል ያቆማሉ።';
 
   @override
-  String get groupInfoResetLink => 'Reset link';
+  String get groupInfoResetLink => 'ሊንኩን ዳግም አስጀምር';
 
   @override
-  String get groupInfoResetTheRoomLink => 'Reset the room link?';
+  String get groupInfoResetTheRoomLink => 'የክፍሉን ሊንክ ዳግም ያስጀምሩ?';
 
   @override
-  String get groupInfoResetLinkLine => 'The old link stops working. People in the room stay and get the new link.';
+  String get groupInfoResetLinkLine => 'አሮጌው ሊንክ መሥራት ያቆማል። በክፍሉ ያሉ ሰዎች ይቀራሉ፣ አዲሱንም ሊንክ ያገኛሉ።';
 
   @override
-  String get groupInfoRemoveRoomLine => 'They can join again with the room link. Reset the link to keep them out. People still in the room get the new one.';
+  String get groupInfoRemoveRoomLine => 'በክፍሉ ሊንክ እንደገና መቀላቀል ይችላሉ። እንዳይገቡ ሊንኩን ዳግም ያስጀምሩ። አሁንም በክፍሉ ያሉ ሰዎች አዲሱን ያገኛሉ።';
 
   @override
-  String get groupInfoRemoveAndResetLink => 'Remove and reset link';
+  String get groupInfoRemoveAndResetLink => 'አስወግድ እና ሊንኩን ዳግም አስጀምር';
 
   @override
-  String get groupInfoCouldNotResetLink => 'Could not reset the link';
+  String get groupInfoCouldNotResetLink => 'ሊንኩን ዳግም ማስጀመር አልተቻለም';
 
   @override
-  String get roomLinkNewLinkTheOld => 'New link. The old one no longer works.';
+  String get roomLinkNewLinkTheOld => 'አዲስ ሊንክ። አሮጌው ከአሁን በኋላ አይሠራም።';
 
   @override
   String appGroupHoldsUpTo(int count) {
@@ -2643,70 +2646,70 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'A group holds up to $countString people',
-      one: 'A group holds up to $countString person',
+      other: 'አንድ ቡድን እስከ $countString ሰዎች ይይዛል',
+      one: 'አንድ ቡድን እስከ $countString ሰው ይይዛል',
     );
     return '$_temp0';
   }
 
   @override
-  String get commonRemove => 'Remove';
+  String get commonRemove => 'አስወግድ';
 
   @override
-  String get groupInfoClearThisConversation => 'Clear this conversation?';
+  String get groupInfoClearThisConversation => 'ይህን ውይይት ያጽዱ?';
 
   @override
-  String get groupInfoEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy, other members keep theirs.';
+  String get groupInfoEveryMessageHereIs => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ስልክ ይሰረዛል። ይህ የእርስዎን ቅጂ ብቻ ያጸዳል፣ ሌሎች አባላት የራሳቸውን ይይዛሉ።';
 
   @override
-  String get groupInfoEveryMessageHereIsDesk => 'Every message here is erased from this computer. This only clears your copy, other members keep theirs.';
+  String get groupInfoEveryMessageHereIsDesk => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ኮምፒውተር ይሰረዛል። ይህ የእርስዎን ቅጂ ብቻ ያጸዳል፣ ሌሎች አባላት የራሳቸውን ይይዛሉ።';
 
   @override
-  String get groupInfoClear => 'Clear';
+  String get groupInfoClear => 'አጽዳ';
 
   @override
-  String get groupInfoConversationCleared => 'Conversation cleared';
+  String get groupInfoConversationCleared => 'ውይይቱ ጸድቷል';
 
   @override
-  String get groupInfoLeaveRoom => 'Leave room?';
+  String get groupInfoLeaveRoom => 'ክፍሉን ይልቀቁ?';
 
   @override
-  String get groupInfoLeaveGroup => 'Leave group?';
+  String get groupInfoLeaveGroup => 'ቡድኑን ይልቀቁ?';
 
   @override
-  String get groupInfoEverythingInItIs => 'Everything in it is wiped from this phone now, and the key you used here is gone for good.';
+  String get groupInfoEverythingInItIs => 'በውስጡ ያለው ሁሉ አሁን ከዚህ ስልክ ይጠፋል፣ እዚህ የተጠቀሙበት ቁልፍም ለዘለቄታው ይጠፋል።';
 
   @override
-  String get groupInfoEverythingInItIsDesk => 'Everything in it is wiped from this computer now, and the key you used here is gone for good.';
+  String get groupInfoEverythingInItIsDesk => 'በውስጡ ያለው ሁሉ አሁን ከዚህ ኮምፒውተር ይጠፋል፣ እዚህ የተጠቀሙበት ቁልፍም ለዘለቄታው ይጠፋል።';
 
   @override
   String groupChatYouWereRemovedFrom(Object name) {
-    return 'You were removed from $name';
+    return 'ከ$name ተወግደዋል';
   }
 
   @override
-  String get groupInfoLeaveGroupLine => 'You will stop receiving its messages, and everything in it is wiped from this phone.';
+  String get groupInfoLeaveGroupLine => 'የእሱን መልእክቶች መቀበል ያቆማሉ፣ በውስጡ ያለው ሁሉም ከዚህ ስልክ ይጠፋል።';
 
   @override
-  String get groupInfoLeaveGroupLineDesk => 'You will stop receiving its messages, and everything in it is wiped from this computer.';
+  String get groupInfoLeaveGroupLineDesk => 'የእሱን መልእክቶች መቀበል ያቆማሉ፣ በውስጡ ያለው ሁሉም ከዚህ ኮምፒውተር ይጠፋል።';
 
   @override
-  String get groupInfoLeaveGroupAdmin => 'You will stop receiving its messages, and everything in it is wiped from this phone. You are its admin, so once you leave no one can change who is in it or rename it.';
+  String get groupInfoLeaveGroupAdmin => 'የእሱን መልእክቶች መቀበል ያቆማሉ፣ በውስጡ ያለው ሁሉም ከዚህ ስልክ ይጠፋል። እርስዎ አስተዳዳሪው ስለሆኑ ከለቀቁ በኋላ አባላቱን ወይም ስሙን ማንም መቀየር አይችልም።';
 
   @override
-  String get groupInfoLeaveGroupAdminDesk => 'You will stop receiving its messages, and everything in it is wiped from this computer. You are its admin, so once you leave no one can change who is in it or rename it.';
+  String get groupInfoLeaveGroupAdminDesk => 'የእሱን መልእክቶች መቀበል ያቆማሉ፣ በውስጡ ያለው ሁሉም ከዚህ ኮምፒውተር ይጠፋል። እርስዎ አስተዳዳሪው ስለሆኑ ከለቀቁ በኋላ አባላቱን ወይም ስሙን ማንም መቀየር አይችልም።';
 
   @override
-  String get groupInfoLeaveRoomMaker => 'Everything in it is wiped from this phone now, and the key you used here is gone for good. You made this room, so its link stops letting anyone in.';
+  String get groupInfoLeaveRoomMaker => 'በውስጡ ያለው ሁሉ አሁን ከዚህ ስልክ ይጠፋል፣ እዚህ የተጠቀሙበት ቁልፍም ለዘለቄታው ይጠፋል። ይህን ክፍል የፈጠሩት እርስዎ ስለሆኑ ሊንኩ ማንንም ማስገባት ያቆማል።';
 
   @override
-  String get groupInfoLeaveRoomMakerDesk => 'Everything in it is wiped from this computer now, and the key you used here is gone for good. You made this room, so its link stops letting anyone in.';
+  String get groupInfoLeaveRoomMakerDesk => 'በውስጡ ያለው ሁሉ አሁን ከዚህ ኮምፒውተር ይጠፋል፣ እዚህ የተጠቀሙበት ቁልፍም ለዘለቄታው ይጠፋል። ይህን ክፍል የፈጠሩት እርስዎ ስለሆኑ ሊንኩ ማንንም ማስገባት ያቆማል።';
 
   @override
-  String get groupInfoLeave => 'Leave';
+  String get groupInfoLeave => 'ልቀቅ';
 
   @override
-  String get groupInfoGroupInfo => 'Group info';
+  String get groupInfoGroupInfo => 'የቡድን መረጃ';
 
   @override
   String groupInfo1Member(int count) {
@@ -2716,162 +2719,162 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString members',
-      one: '$countString member',
+      other: '$countString አባላት',
+      one: '$countString አባል',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupInfoAdmin => 'Admin';
+  String get groupInfoAdmin => 'አስተዳዳሪ';
 
   @override
-  String get groupInfoMembers2 => 'Members';
+  String get groupInfoMembers2 => 'አባላት';
 
   @override
-  String get groupInfoInvite => 'Invite';
+  String get groupInfoInvite => 'ጋብዝ';
 
   @override
-  String get commonAdd => 'Add';
+  String get commonAdd => 'አክል';
 
   @override
-  String get groupInfoYou => 'You';
+  String get groupInfoYou => 'እርስዎ';
 
   @override
-  String get groupInfoRemoveFromGroup => 'Remove from group';
+  String get groupInfoRemoveFromGroup => 'ከቡድኑ ያስወግዱ';
 
   @override
-  String get groupInfoWallpaper => 'Wallpaper';
+  String get groupInfoWallpaper => 'ልጣፍ';
 
   @override
-  String get groupInfoSharedMedia => 'Shared media';
+  String get groupInfoSharedMedia => 'የተጋራ ሚዲያ';
 
   @override
-  String get groupInfoClearConversation => 'Clear conversation';
+  String get groupInfoClearConversation => 'ውይይቱን ያጽዱ';
 
   @override
-  String get groupInfoLeaveRoom2 => 'Leave room';
+  String get groupInfoLeaveRoom2 => 'ክፍሉን ይልቀቁ';
 
   @override
-  String get groupInfoLeaveGroup2 => 'Leave group';
+  String get groupInfoLeaveGroup2 => 'ቡድኑን ይልቀቁ';
 
   @override
-  String get groupInfoAddMembers => 'Add members';
+  String get groupInfoAddMembers => 'አባላትን ያክሉ';
 
   @override
   String groupInfoAdd(Object pickedLength) {
-    return 'Add $pickedLength';
+    return '$pickedLength ያክሉ';
   }
 
   @override
   String handleYouAre(Object h) {
-    return 'You are @$h';
+    return 'እርስዎ @$h ነዎት';
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Handle deleted · the page is gone';
+  String get handleHandleDeletedThePage => 'የተጠቃሚ ስሙ ተሰርዟል · ገጹ ጠፍቷል';
 
   @override
-  String get handlePublicHandle => 'Public handle';
+  String get handlePublicHandle => 'ይፋዊ የተጠቃሚ ስም';
 
   @override
-  String get handleOptionalYourThreeWords => 'Optional. Your three words keep working either way.';
+  String get handleOptionalYourThreeWords => 'አማራጭ ነው። ሦስቱ ቃላትዎ በማንኛውም ሁኔታ መሥራታቸውን ይቀጥላሉ።';
 
   @override
   String get handleHintName => 'name';
 
   @override
-  String get handleALineAboutYou => 'A line about you · optional';
+  String get handleALineAboutYou => 'ስለእርስዎ አንድ መስመር · አማራጭ';
 
   @override
-  String get handleClaiming => 'Claiming…';
+  String get handleClaiming => 'በመያዝ ላይ…';
 
   @override
-  String get handleClaimThisHandle => 'Claim this handle';
+  String get handleClaimThisHandle => 'ይህን የተጠቃሚ ስም ይያዙ';
 
   @override
-  String get handleAnyoneWithThisLink => 'Anyone with this link can start a private chat with you. It carries your invite and nothing else.';
+  String get handleAnyoneWithThisLink => 'ይህ ሊንክ ያለው ማንኛውም ሰው ከእርስዎ ጋር የግል ውይይት መጀመር ይችላል። ከግብዣዎ በቀር ምንም አይይዝም።';
 
   @override
-  String get handleLinkCopied => 'Link copied';
+  String get handleLinkCopied => 'ሊንኩ ተቀድቷል';
 
   @override
-  String get handleDeleteThisHandle => 'Delete this handle';
+  String get handleDeleteThisHandle => 'ይህን የተጠቃሚ ስም ይሰርዙ';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Delete @$handle?';
+    return '@$handleን ይሰርዙ?';
   }
 
   @override
-  String get handleDeleteLine => 'Your public page goes away and anyone can claim the name. Chats you already have stay as they are.';
+  String get handleDeleteLine => 'ይፋዊ ገጽዎ ይጠፋል፣ ማንኛውም ሰው ስሙን መያዝ ይችላል። ያሉዎት ውይይቶች እንዳሉ ይቀራሉ።';
 
   @override
-  String get handleDeleteYes => 'Delete handle';
+  String get handleDeleteYes => 'የተጠቃሚ ስሙን ይሰርዙ';
 
   @override
-  String get handleDeleting => 'Deleting…';
+  String get handleDeleting => 'በመሰረዝ ላይ…';
 
   @override
-  String get handleChecking => 'Checking…';
+  String get handleChecking => 'በማረጋገጥ ላይ…';
 
   @override
-  String get handleAvailable => 'Available';
+  String get handleAvailable => 'ይገኛል';
 
   @override
-  String get handleAlreadyTaken => 'Already taken';
+  String get handleAlreadyTaken => 'አስቀድሞ ተይዟል';
 
   @override
-  String get handleNameRule => '3 to 20 characters: a-z, 0-9 or _';
+  String get handleNameRule => 'ከ3 እስከ 20 ቁምፊዎች፦ a-z፣ 0-9 ወይም _';
 
   @override
-  String get handleWhatAHandleDoes => 'What a handle does';
+  String get handleWhatAHandleDoes => 'የተጠቃሚ ስም የሚሠራው';
 
   @override
-  String get handleAnyoneWhoKnowsIt => 'Anyone who knows it can ask to message you. The page holds your invite and the line you wrote, nothing else, and keeps no record of who reads it. You can delete it whenever you like.';
+  String get handleAnyoneWhoKnowsIt => 'የሚያውቀው ማንኛውም ሰው መልእክት ለመላክ መጠየቅ ይችላል። ገጹ ግብዣዎን እና የጻፉትን መስመር ብቻ ይይዛል፣ ማን እንደሚያነበውም አይመዘግብም። በፈለጉ ጊዜ መሰረዝ ይችላሉ።';
 
   @override
   String handleIsNotYoursOn(Object handle) {
-    return '@$handle is not yours on this phone';
+    return '@$handle በዚህ ስልክ ላይ የእርስዎ አይደለም';
   }
 
   @override
   String handleIsNotYoursOnDesk(Object handle) {
-    return '@$handle is not yours on this computer';
+    return '@$handle በዚህ ኮምፒውተር ላይ የእርስዎ አይደለም';
   }
 
   @override
   String handleTheRegistryHoldsIt(Object handle) {
-    return 'The registry holds it under a different key, most likely an identity this phone had before a restore. People who add @$handle are not reaching you. It cannot be released or updated from here. Pick another name.';
+    return 'መዝገቡ በሌላ ቁልፍ ይዞታል፣ ምናልባትም ከመመለሱ በፊት ይህ ስልክ የነበረው ማንነት ነው። @$handleን የሚያክሉ ሰዎች እርስዎን አይደርሱም። ከዚህ ሊለቀቅ ወይም ሊዘመን አይችልም። ሌላ ስም ይምረጡ።';
   }
 
   @override
   String handleTheRegistryHoldsItDesk(Object handle) {
-    return 'The registry holds it under a different key, most likely an identity this computer had before a restore. People who add @$handle are not reaching you. It cannot be released or updated from here. Pick another name.';
+    return 'መዝገቡ በሌላ ቁልፍ ይዞታል፣ ምናልባትም ከመመለሱ በፊት ይህ ኮምፒውተር የነበረው ማንነት ነው። @$handleን የሚያክሉ ሰዎች እርስዎን አይደርሱም። ከዚህ ሊለቀቅ ወይም ሊዘመን አይችልም። ሌላ ስም ይምረጡ።';
   }
 
   @override
-  String get handleForgetItOnThis => 'Forget it on this phone';
+  String get handleForgetItOnThis => 'በዚህ ስልክ ላይ ይርሱት';
 
   @override
-  String get handleForgetItOnThisDesk => 'Forget it on this computer';
+  String get handleForgetItOnThisDesk => 'በዚህ ኮምፒውተር ላይ ይርሱት';
 
   @override
-  String get homeAddAContact => 'Add a contact';
+  String get homeAddAContact => 'እውቂያ ያክሉ';
 
   @override
-  String get commonSettings => 'Settings';
+  String get commonSettings => 'ቅንብሮች';
 
   @override
-  String get homeYourKryfo => 'Your Kryfo';
+  String get homeYourKryfo => 'የእርስዎ Kryfo';
 
   @override
   String homeDateWeekday(Object weekday) {
-    return '$weekday,';
+    return '$weekday፣';
   }
 
   @override
-  String get homeAnHour => 'an hour';
+  String get homeAnHour => 'አንድ ሰዓት';
 
   @override
   String homeHours(int count) {
@@ -2881,8 +2884,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString hours',
-      one: '$countString hour',
+      other: '$countString ሰዓታት',
+      one: '$countString ሰዓት',
     );
     return '$_temp0';
   }
@@ -2895,73 +2898,73 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString minutes',
-      one: '$countString minute',
+      other: '$countString ደቂቃዎች',
+      one: '$countString ደቂቃ',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeKryfoIsOffline => 'Kryfo is offline';
+  String get homeKryfoIsOffline => 'Kryfo ከመስመር ውጪ ነው';
 
   @override
   String homeTorHasNotBeen(Object howLong) {
-    return 'Tor has not been able to connect for $howLong. Nothing can arrive or leave until it does.';
+    return 'Tor ለ$howLong መገናኘት አልቻለም። እስኪገናኝ ድረስ ምንም ሊደርስም ሊወጣም አይችልም።';
   }
 
   @override
-  String get homeReconnecting => 'Reconnecting';
+  String get homeReconnecting => 'እንደገና በመገናኘት ላይ';
 
   @override
-  String get homeReconnect => 'Reconnect';
+  String get homeReconnect => 'እንደገና ተገናኝ';
 
   @override
-  String get homeWhatIsWrong => 'What is wrong';
+  String get homeWhatIsWrong => 'ምን ችግር አለ';
 
   @override
-  String get homeKryfoWillCheckIn => 'Kryfo will check in every 15 minutes';
+  String get homeKryfoWillCheckIn => 'Kryfo በየ15 ደቂቃው ይፈትሻል';
 
   @override
-  String get homeYourPhoneKeepsStopping => 'Your phone keeps stopping Kryfo';
+  String get homeYourPhoneKeepsStopping => 'ስልክዎ Kryfoን ደጋግሞ እያቆመ ነው';
 
   @override
-  String get homeItHasClosedKryfo => 'It has closed Kryfo three times today, so messages were late or waited. Check-ins survive that: Kryfo wakes every 15 minutes instead of staying connected.';
+  String get homeItHasClosedKryfo => 'ዛሬ Kryfoን ሦስት ጊዜ ዘግቷል፣ ስለዚህ መልእክቶች ዘግይተዋል ወይም ጠብቀዋል። ወቅታዊ ፍተሻዎች ይህን ይቋቋማሉ፦ Kryfo ተገናኝቶ ከመቆየት ይልቅ በየ15 ደቂቃው ይነቃል።';
 
   @override
-  String get homeSwitchToCheckIns => 'Switch to check-ins';
+  String get homeSwitchToCheckIns => 'ወደ ወቅታዊ ፍተሻዎች ይቀይሩ';
 
   @override
-  String get homeNotNow => 'Not now';
+  String get homeNotNow => 'አሁን አይደለም';
 
   @override
-  String get homeNotificationsAreOff => 'Notifications are off';
+  String get homeNotificationsAreOff => 'ማሳወቂያዎች ጠፍተዋል';
 
   @override
-  String get homeAndroidIsBlockingThem => 'Android is blocking them, so nothing reaches you while Kryfo is closed. Messages still arrive when you open it.';
+  String get homeAndroidIsBlockingThem => 'Android እያገዳቸው ነው፣ ስለዚህ Kryfo ተዘግቶ እያለ ምንም አይደርስዎትም። ሲከፍቱት መልእክቶች አሁንም ይደርሳሉ።';
 
   @override
-  String get homeCouldnTOpenIt => 'Couldn\'t open it. Look for Kryfo in phone settings';
+  String get homeCouldnTOpenIt => 'ሊከፈት አልቻለም። በስልኩ ቅንብሮች ውስጥ Kryfoን ይፈልጉ';
 
   @override
-  String get homeTurnThemOn => 'Turn them on';
+  String get homeTurnThemOn => 'ያብሯቸው';
 
   @override
-  String get homeLeaveThemOff => 'Leave them off';
+  String get homeLeaveThemOff => 'እንደጠፉ ይተዉ';
 
   @override
-  String get homeKeepWaiting => 'Keep waiting';
+  String get homeKeepWaiting => 'መጠበቁን ይቀጥሉ';
 
   @override
-  String get homeFirstRunBridgeHint => 'Still connecting? Connect once through a VPN, or paste bridges.';
+  String get homeFirstRunBridgeHint => 'አሁንም እየተገናኘ ነው? አንድ ጊዜ በVPN በኩል ይገናኙ፣ ወይም ድልድዮችን ይለጥፉ።';
 
   @override
-  String get homeOffline => 'Offline';
+  String get homeOffline => 'ከመስመር ውጪ';
 
   @override
-  String get homeWaiting => 'Waiting';
+  String get homeWaiting => 'በመጠበቅ ላይ';
 
   @override
-  String get homeNothingWaitingToSend => 'Nothing waiting to send';
+  String get homeNothingWaitingToSend => 'ለመላክ የሚጠብቅ ምንም የለም';
 
   @override
   String homeWaitingSendsWhenYou(int count) {
@@ -2971,25 +2974,25 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString waiting · sends when you\'re back',
+      other: '$countString በመጠበቅ ላይ · ሲመለሱ ይላካሉ',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeNoKryfosYet => 'No Kryfos yet.';
+  String get homeNoKryfosYet => 'ገና Kryfo የለም።';
 
   @override
-  String get homeScanTheirCodeSend => 'Scan their code, send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSend => 'ኮዳቸውን ይቃኙ፣ ሊንክ ይላኩላቸው፣ ወይም የሰጡዎትን @የተጠቃሚ ስም ይተይቡ።';
 
   @override
-  String get homeScanTheirCodeSendDesk => 'Send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSendDesk => 'ሊንክ ይላኩላቸው፣ ወይም የሰጡዎትን @የተጠቃሚ ስም ይተይቡ።';
 
   @override
-  String get homeAddSomeone => 'Add someone';
+  String get homeAddSomeone => 'ሰው ያክሉ';
 
   @override
-  String get homeArchived => 'Archived';
+  String get homeArchived => 'በማህደር';
 
   @override
   String home1Chat(int count) {
@@ -2999,28 +3002,28 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString chats',
-      one: '$countString chat',
+      other: '$countString ውይይቶች',
+      one: '$countString ውይይት',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeGroups => 'Groups';
+  String get homeGroups => 'ቡድኖች';
 
   @override
-  String get homeRoom => 'Room';
+  String get homeRoom => 'ክፍል';
 
   @override
-  String get homeNew => 'New';
+  String get homeNew => 'አዲስ';
 
   @override
   String homeRoomExpired(Object expiredRoomName) {
-    return '$expiredRoomName · room expired';
+    return '$expiredRoomName · የክፍሉ ጊዜ አልፏል';
   }
 
   @override
-  String get homeMentionedYou => 'Mentioned you';
+  String get homeMentionedYou => 'ጠቅሰዎታል';
 
   @override
   String homeMembers(int count) {
@@ -3030,93 +3033,93 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString members',
-      one: '$countString member',
+      other: '$countString አባላት',
+      one: '$countString አባል',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeSupporter => 'Supporter';
+  String get homeSupporter => 'ደጋፊ';
 
   @override
-  String get homeUnmute => 'Unmute';
+  String get homeUnmute => 'ድምፅ አብራ';
 
   @override
-  String get homeMute => 'Mute';
+  String get homeMute => 'ድምፅ አጥፋ';
 
   @override
-  String get homeArchive => 'Archive';
+  String get homeArchive => 'ማህደር';
 
   @override
-  String get homeDeleteChat => 'Delete chat';
+  String get homeDeleteChat => 'ውይይቱን ይሰርዙ';
 
   @override
-  String get homeMessagesAndContactGone => 'Messages and contact, gone from this phone';
+  String get homeMessagesAndContactGone => 'መልእክቶችና እውቂያው፣ ከዚህ ስልክ ይጠፋሉ';
 
   @override
-  String get homeMessagesAndContactGoneDesk => 'Messages and contact, gone from this computer';
+  String get homeMessagesAndContactGoneDesk => 'መልእክቶችና እውቂያው፣ ከዚህ ኮምፒውተር ይጠፋሉ';
 
   @override
-  String get homeDeleteThisChat => 'Delete this chat?';
+  String get homeDeleteThisChat => 'ይህን ውይይት ይሰርዙ?';
 
   @override
   String homeEveryMessageWithGoes(Object c) {
-    return 'Every message with $c goes, and they stop being a contact. It only clears this phone. Their copy stays with them. If they message again it lands in requests.';
+    return 'ከ$c ጋር ያለ እያንዳንዱ መልእክት ይጠፋል፣ እውቂያም መሆናቸው ያበቃል። ይህ ይህን ስልክ ብቻ ያጸዳል። የእነሱ ቅጂ ከእነሱ ጋር ይቀራል። እንደገና መልእክት ከላኩ ወደ ጥያቄዎች ይገባል።';
   }
 
   @override
   String homeEveryMessageWithGoesDesk(Object c) {
-    return 'Every message with $c goes, and they stop being a contact. It only clears this computer. Their copy stays with them. If they message again it lands in requests.';
+    return 'ከ$c ጋር ያለ እያንዳንዱ መልእክት ይጠፋል፣ እውቂያም መሆናቸው ያበቃል። ይህ ይህን ኮምፒውተር ብቻ ያጸዳል። የእነሱ ቅጂ ከእነሱ ጋር ይቀራል። እንደገና መልእክት ከላኩ ወደ ጥያቄዎች ይገባል።';
   }
 
   @override
-  String get homeQueued => 'Queued';
+  String get homeQueued => 'ተሰልፏል';
 
   @override
-  String get homeBlocked => 'Blocked';
+  String get homeBlocked => 'ታግዷል';
 
   @override
-  String get homeRoomInvite => 'Room invite';
+  String get homeRoomInvite => 'የክፍል ግብዣ';
 
   @override
-  String get homeNow => 'Now';
+  String get homeNow => 'አሁን';
 
   @override
   String homeM(Object inMinutes) {
-    return '${inMinutes}m';
+    return '$inMinutes ደ';
   }
 
   @override
   String homeH(Object inHours) {
-    return '${inHours}h';
+    return '$inHours ሰ';
   }
 
   @override
-  String get homeYesterday => 'Yesterday';
+  String get homeYesterday => 'ትናንት';
 
   @override
   String homeD(Object inDays) {
-    return '${inDays}d';
+    return '$inDays ቀ';
   }
 
   @override
-  String get homeNoteToSelf => 'Note to self';
+  String get homeNoteToSelf => 'ለራስ ማስታወሻ';
 
   @override
-  String get homeOnlyOnThisPhone => 'Only on this phone';
+  String get homeOnlyOnThisPhone => 'በዚህ ስልክ ላይ ብቻ';
 
   @override
-  String get homeOnlyOnThisPhoneDesk => 'Only on this computer';
+  String get homeOnlyOnThisPhoneDesk => 'በዚህ ኮምፒውተር ላይ ብቻ';
 
   @override
-  String get homeSaved => 'Saved';
+  String get homeSaved => 'የተቀመጡ';
 
   @override
-  String get homeKeptFromEveryChat => 'Kept from every chat';
+  String get homeKeptFromEveryChat => 'ከእያንዳንዱ ውይይት የተቀመጡ';
 
   @override
-  String get homeRequests => 'Requests';
+  String get homeRequests => 'ጥያቄዎች';
 
   @override
   String home1PersonWantsTo(int count) {
@@ -3126,43 +3129,43 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString people want to reach you',
-      one: '$countString person wants to reach you',
+      other: '$countString ሰዎች ሊያገኙዎት ይፈልጋሉ',
+      one: '$countString ሰው ሊያገኝዎት ይፈልጋል',
     );
     return '$_temp0';
   }
 
   @override
   String introduceGotItButCould(Object b, Object c) {
-    return '$b got it, but $c could not be reached';
+    return '$b አግኝተዋል፣ ግን $c ሊደረሱ አልቻሉም';
   }
 
   @override
   String introduceGotItButCouldNotBe(Object c, Object b) {
-    return '$c got it, but $b could not be reached';
+    return '$c አግኝተዋል፣ ግን $b ሊደረሱ አልቻሉም';
   }
 
   @override
   String introduceIntroduced(Object b, Object c) {
-    return '$b and $c now have each other\'s card';
+    return '$b እና $c አሁን የእርስ በርሳቸውን ካርድ አላቸው';
   }
 
   @override
-  String get introduceCouldNotReachEither => 'Could not reach either of them. Try again later';
+  String get introduceCouldNotReachEither => 'ሁለቱንም መድረስ አልተቻለም። በኋላ እንደገና ይሞክሩ';
 
   @override
   String introduceIntroduceTo(Object peerName) {
-    return 'Introduce $peerName to...';
+    return '$peerNameን ያስተዋውቁ ለ...';
   }
 
   @override
-  String get introduceBothOfThemGet => 'Both of them get the other\'s card. Neither sees your name for the other.';
+  String get introduceBothOfThemGet => 'ሁለቱም የሌላውን ካርድ ያገኛሉ። አንዳቸውም ለሌላው የሰጡትን ስም አያዩም።';
 
   @override
-  String get introduceNoOneElseTo => 'No one else to introduce yet. Add another contact first.';
+  String get introduceNoOneElseTo => 'ገና የሚያስተዋውቁት ሌላ ሰው የለም። መጀመሪያ ሌላ እውቂያ ያክሉ።';
 
   @override
-  String get introduceANoteLikeMy => 'A note, like \"my cousin\" (optional)';
+  String get introduceANoteLikeMy => 'ማስታወሻ፣ እንደ «የአጎቴ ልጅ» (አማራጭ)';
 
   @override
   String introduceOfIntroductionsLeftThis(int max, int left) {
@@ -3174,481 +3177,481 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       max,
       locale: localeName,
-      other: '$leftString of $maxString introductions left this week',
-      one: '$leftString of $maxString introduction left this week',
+      other: 'በዚህ ሳምንት ከ$maxString ማስተዋወቂያዎች $leftString ቀርተዋል',
+      one: 'በዚህ ሳምንት ከ$maxString ማስተዋወቂያ $leftString ቀርቷል',
     );
     return '$_temp0';
   }
 
   @override
   String introduceNoIntroductionsLeftNext(Object refillPhrase) {
-    return 'No introductions left. Next one frees up $refillPhrase';
+    return 'ምንም ማስተዋወቂያ አልቀረም። ቀጣዩ $refillPhrase ይገኛል';
   }
 
   @override
-  String get introduceIntroduce => 'Introduce';
+  String get introduceIntroduce => 'አስተዋውቅ';
 
   @override
-  String get keyVerificationSafetyNumber => 'Safety number';
+  String get keyVerificationSafetyNumber => 'የደህንነት ቁጥር';
 
   @override
-  String get keyVerificationNewNumber => 'Their security code changed while this was open. This is the new number: compare it again.';
+  String get keyVerificationNewNumber => 'ይህ ክፍት እያለ የደህንነት ኮዳቸው ተቀይሯል። ይህ አዲሱ ቁጥር ነው፦ እንደገና ያነጻጽሩት።';
 
   @override
-  String get keyVerificationKeyMoved => 'Their security code just changed. Compare the new number.';
+  String get keyVerificationKeyMoved => 'የደህንነት ኮዳቸው አሁን ተቀይሯል። አዲሱን ቁጥር ያነጻጽሩ።';
 
   @override
   String keyVerificationNoKeyYet(Object peerName) {
-    return 'No key from $peerName yet. Their number shows here once they have written to you.';
+    return 'ገና ከ$peerName ቁልፍ የለም። ቁጥራቸው ሲጽፉልዎት እዚህ ይታያል።';
   }
 
   @override
   String keyVerificationWith(Object peerName) {
-    return 'With $peerName';
+    return 'ከ$peerName ጋር';
   }
 
   @override
   String keyVerificationCompareAll(Object peerName) {
-    return 'Compare all 12 groups with $peerName, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.';
+    return 'ሁሉንም 12 ቡድኖች ከ$peerName ጋር በአካል ወይም በሚያምኑት ጥሪ ያነጻጽሩ። እያንዳንዱ ቡድን ከተዛመደ መካከል ማንም የለም፣ መልእክቶችዎም ለሁለታችሁ ብቻ ናቸው።';
   }
 
   @override
-  String get keyVerificationOtherChannel => 'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.';
+  String get keyVerificationOtherChannel => 'በጽሑፍ ማነጻጸርም ይሠራል፦ ከKryfo ውጪ በሌላ መንገድ ይላኩት፣ እንደ ኢሜይል ወይም ሌላ የመልእክት መተግበሪያ።';
 
   @override
-  String get keyVerificationVerified => 'Verified';
+  String get keyVerificationVerified => 'ተረጋግጧል';
 
   @override
-  String get keyVerificationMarkAsVerified => 'Mark as verified';
+  String get keyVerificationMarkAsVerified => 'እንደተረጋገጠ ምልክት ያድርጉ';
 
   @override
-  String get lockFileThatPasswordDoesNot => 'That password does not open it.';
+  String get lockFileThatPasswordDoesNot => 'ያ የይለፍ ቃል አይከፍተውም።';
 
   @override
-  String get lockFileThisFileIsDamaged => 'This file is damaged.';
+  String get lockFileThisFileIsDamaged => 'ይህ ፋይል ተበላሽቷል።';
 
   @override
-  String get lockFileThisFileWasLocked => 'This file was locked to a key, not a password.';
+  String get lockFileThisFileWasLocked => 'ይህ ፋይል የተቆለፈው በይለፍ ቃል ሳይሆን በቁልፍ ነው።';
 
   @override
-  String get lockFileThisIsNotA => 'This is not a locked file.';
+  String get lockFileThisIsNotA => 'ይህ የተቆለፈ ፋይል አይደለም።';
 
   @override
-  String get lockFileNotEnoughFreeMemory => 'Not enough free memory right now.';
+  String get lockFileNotEnoughFreeMemory => 'አሁን በቂ ነጻ ማህደረ ትውስታ የለም።';
 
   @override
-  String get lockFileStopped => 'Stopped.';
+  String get lockFileStopped => 'ቆሟል።';
 
   @override
-  String get lockFileItNeedsAPassword => 'It needs a password.';
+  String get lockFileItNeedsAPassword => 'የይለፍ ቃል ያስፈልገዋል።';
 
   @override
-  String get lockFileKryfoCouldNotRead => 'Kryfo could not read or write the file.';
+  String get lockFileKryfoCouldNotRead => 'Kryfo ፋይሉን ማንበብ ወይም መጻፍ አልቻለም።';
 
   @override
-  String get lockFileCheckCapitalsAndSpaces => 'Check capitals and spaces. Nobody can reset it.';
+  String get lockFileCheckCapitalsAndSpaces => 'ትልልቅ ፊደላትን እና ክፍተቶችን ያረጋግጡ። ማንም ዳግም ሊያስጀምረው አይችልም።';
 
   @override
-  String get lockFileItMayHaveBeen => 'It may have been cut short on the way. Ask for it to be sent again. Nothing was saved.';
+  String get lockFileItMayHaveBeen => 'በመንገድ ላይ ተቆርጦ ሊሆን ይችላል። እንደገና እንዲላክ ይጠይቁ። ምንም አልተቀመጠም።';
 
   @override
-  String get lockFileItOpensWithThe => 'It opens with the key file of the person it was made for, in the age tool on a computer. Kryfo opens the password kind.';
+  String get lockFileItOpensWithThe => 'የሚከፈተው በተዘጋጀለት ሰው የቁልፍ ፋይል፣ በኮምፒውተር ላይ ባለው age መሣሪያ ውስጥ ነው። Kryfo የይለፍ ቃል ዓይነቱን ይከፍታል።';
 
   @override
-  String get lockFileKryfoOpensFilesLocked => 'Kryfo opens files locked with age. Those usually end in .age.';
+  String get lockFileKryfoOpensFilesLocked => 'Kryfo በage የተቆለፉ ፋይሎችን ይከፍታል። ብዙውን ጊዜ በ.age ያበቃሉ።';
 
   @override
-  String get lockFileCloseAFewApps => 'Close a few apps and try again. The password check needs a few hundred megabytes for a moment.';
+  String get lockFileCloseAFewApps => 'ጥቂት መተግበሪያዎችን ዘግተው እንደገና ይሞክሩ። የይለፍ ቃል ማረጋገጫው ለአፍታ በመቶዎች የሚቆጠሩ ሜጋባይቶች ያስፈልገዋል።';
 
   @override
-  String get lockFileNothingWasSaved => 'Nothing was saved.';
+  String get lockFileNothingWasSaved => 'ምንም አልተቀመጠም።';
 
   @override
-  String get lockFileTypeOneOrLet => 'Type one, or let Kryfo suggest four words.';
+  String get lockFileTypeOneOrLet => 'አንድ ይተይቡ፣ ወይም Kryfo አራት ቃላትን እንዲጠቁም ያድርጉ።';
 
   @override
-  String get lockFileTheAppThatHolds => 'The app that holds it may have taken it back. Pick it again.';
+  String get lockFileTheAppThatHolds => 'የያዘው መተግበሪያ መልሶ ወስዶት ሊሆን ይችላል። እንደገና ይምረጡት።';
 
   @override
-  String get lockFileHidePassword => 'Hide password';
+  String get lockFileHidePassword => 'የይለፍ ቃሉን ደብቅ';
 
   @override
-  String get lockFileShowPassword => 'Show password';
+  String get lockFileShowPassword => 'የይለፍ ቃሉን አሳይ';
 
   @override
-  String get lockFileChangeFile => 'Change file';
+  String get lockFileChangeFile => 'ፋይል ቀይር';
 
   @override
-  String get lockFileChange => 'Change';
+  String get lockFileChange => 'ቀይር';
 
   @override
   String lockFileOf(Object prettySize, Object prettySize2) {
-    return '$prettySize of $prettySize2';
+    return '$prettySize ከ$prettySize2';
   }
 
   @override
-  String get lockFileEverythingStaysOnThis => 'Everything stays on this phone.';
+  String get lockFileEverythingStaysOnThis => 'ሁሉም ነገር በዚህ ስልክ ላይ ይቀራል።';
 
   @override
-  String get lockFileEverythingStaysOnThisDesk => 'Everything stays on this computer.';
+  String get lockFileEverythingStaysOnThisDesk => 'ሁሉም ነገር በዚህ ኮምፒውተር ላይ ይቀራል።';
 
   @override
-  String get lockFileCouldNotMakeOne => 'Could not make one. Type your own.';
+  String get lockFileCouldNotMakeOne => 'መፍጠር አልተቻለም። የራስዎን ይተይቡ።';
 
   @override
-  String get lockFileWriteItDownBefore => 'Write it down before you lock the file';
+  String get lockFileWriteItDownBefore => 'ፋይሉን ከመቆለፍዎ በፊት ይጻፉት';
 
   @override
-  String get lockFileNoAppOnThis => 'No app on this phone took the file.';
+  String get lockFileNoAppOnThis => 'በዚህ ስልክ ላይ ያለ ምንም መተግበሪያ ፋይሉን አልወሰደም።';
 
   @override
-  String get linkNoAppOpens => 'No app on this phone opens this link.';
+  String get linkNoAppOpens => 'በዚህ ስልክ ላይ ያለ ምንም መተግበሪያ ይህን ሊንክ አይከፍትም።';
 
   @override
-  String get linkNoAppOpensDesk => 'No app on this computer opens this link.';
+  String get linkNoAppOpensDesk => 'በዚህ ኮምፒውተር ላይ ያለ ምንም መተግበሪያ ይህን ሊንክ አይከፍትም።';
 
   @override
-  String get placeStubLocation => 'Location';
+  String get placeStubLocation => 'አካባቢ';
 
   @override
-  String get lockFileSaved => 'Saved';
+  String get lockFileSaved => 'ተቀምጧል';
 
   @override
-  String get lockFileCouldNotSaveIt => 'Could not save it there. Try another folder.';
+  String get lockFileCouldNotSaveIt => 'እዚያ ማስቀመጥ አልተቻለም። ሌላ አቃፊ ይሞክሩ።';
 
   @override
-  String get lockFileLocked => 'Locked';
+  String get lockFileLocked => 'ተቆልፏል';
 
   @override
-  String get lockFileLockAFile => 'Lock a file';
+  String get lockFileLockAFile => 'ፋይል ይቆልፉ';
 
   @override
-  String get lockFileMixingThePassword => 'Mixing the password';
+  String get lockFileMixingThePassword => 'የይለፍ ቃሉን በማደባለቅ ላይ';
 
   @override
-  String get lockFileLocking => 'Locking';
+  String get lockFileLocking => 'በመቆለፍ ላይ';
 
   @override
-  String get lockFileSaveToFiles => 'Save to Files';
+  String get lockFileSaveToFiles => 'ወደ Files ያስቀምጡ';
 
   @override
-  String get lockFileSaveToFilesDesk => 'Save file';
+  String get lockFileSaveToFilesDesk => 'ፋይል ያስቀምጡ';
 
   @override
-  String get lockFileLockFile => 'Lock file';
+  String get lockFileLockFile => 'ፋይል ቆልፍ';
 
   @override
-  String get lockFileOnePassword => 'One password.';
+  String get lockFileOnePassword => 'አንድ የይለፍ ቃል።';
 
   @override
-  String get lockFileNothingElseOpensIt => 'Nothing else opens it.';
+  String get lockFileNothingElseOpensIt => 'ሌላ ምንም አይከፍተውም።';
 
   @override
-  String get lockFileFile => 'File';
+  String get lockFileFile => 'ፋይል';
 
   @override
   String lockFileFromFiles(Object prettySize) {
-    return '$prettySize · from Files';
+    return '$prettySize · ከFiles';
   }
 
   @override
-  String get lockFileFromFiles2 => 'From Files';
+  String get lockFileFromFiles2 => 'ከFiles';
 
   @override
-  String get lockFilePassword => 'Password';
+  String get lockFilePassword => 'የይለፍ ቃል';
 
   @override
-  String get lockFileSuggestFourWords => 'Suggest four words';
+  String get lockFileSuggestFourWords => 'አራት ቃላት ጠቁም';
 
   @override
-  String get lockFileTypeItAgain => 'Type it again';
+  String get lockFileTypeItAgain => 'እንደገና ይተይቡ';
 
   @override
-  String get lockFileTheTwoDoNot => 'The two do not match yet.';
+  String get lockFileTheTwoDoNot => 'ሁለቱ ገና አይዛመዱም።';
 
   @override
-  String get lockFileHideTheFileName => 'Hide the file name';
+  String get lockFileHideTheFileName => 'የፋይሉን ስም ደብቅ';
 
   @override
   String lockFileItWillBeCalled(Object name) {
-    return 'It will be called “$name”. Tell them what kind of file it is.';
+    return '«$name» ተብሎ ይጠራል። ምን አይነት ፋይል እንደሆነ ይንገሯቸው።';
   }
 
   @override
-  String get lockFileTheNameAloneCan => 'The name alone can say what is inside.';
+  String get lockFileTheNameAloneCan => 'ስሙ ብቻውን በውስጡ ያለውን ሊናገር ይችላል።';
 
   @override
-  String get lockFileAnyoneWithThePassword => 'Anyone with the password can open it, in Kryfo or on any computer with the free tool age. Forget it and the file is gone for good. Nobody can reset it.';
+  String get lockFileAnyoneWithThePassword => 'የይለፍ ቃሉ ያለው ማንኛውም ሰው በKryfo ወይም ነጻው age መሣሪያ ባለው በማንኛውም ኮምፒውተር ሊከፍተው ይችላል። ከረሱት ፋይሉ ለዘለቄታው ይጠፋል። ማንም ዳግም ሊያስጀምረው አይችልም።';
 
   @override
-  String get lockFileLocked2 => 'Locked.';
+  String get lockFileLocked2 => 'ተቆልፏል።';
 
   @override
-  String get lockFileOnlyThePasswordOpens => 'Only the password opens it.';
+  String get lockFileOnlyThePasswordOpens => 'የሚከፍተው የይለፍ ቃሉ ብቻ ነው።';
 
   @override
   String lockFileSafeToEmailOr(Object prettySize) {
-    return '$prettySize · safe to email or put on a USB stick';
+    return '$prettySize · በኢሜይል ለመላክ ወይም በUSB ለማስቀመጥ ይቻላል';
   }
 
   @override
-  String get lockFileNoKryfoOnThe => 'No Kryfo on the other side? On a computer:';
+  String get lockFileNoKryfoOnThe => 'በሌላው ወገን Kryfo የለም? በኮምፒውተር ላይ፦';
 
   @override
-  String get lockFileItAsksForThe => 'It asks for the password. age is free at age-encryption.org';
+  String get lockFileItAsksForThe => 'የይለፍ ቃሉን ይጠይቃል። age በage-encryption.org ነጻ ነው';
 
   @override
   String lockTooManyTriesS(Object lockState) {
-    return 'Too many tries · ${lockState}s';
+    return 'በጣም ብዙ ሙከራዎች · $lockState ሰከንድ';
   }
 
   @override
-  String get lockNotIt => 'Not it';
+  String get lockNotIt => 'ትክክል አይደለም';
 
   @override
-  String get lockYourPin => 'Your PIN';
+  String get lockYourPin => 'የእርስዎ PIN';
 
   @override
-  String get lockUseFingerprint => 'Use fingerprint';
+  String get lockUseFingerprint => 'የጣት አሻራ ይጠቀሙ';
 
   @override
-  String get lockSetupUnlockWithFingerprint => 'Unlock with fingerprint?';
+  String get lockSetupUnlockWithFingerprint => 'በጣት አሻራ ይክፈቱ?';
 
   @override
-  String get lockSetupThePinStillWorks => 'The PIN still works whenever you want it. This is just faster.';
+  String get lockSetupThePinStillWorks => 'PINኑ በፈለጉ ጊዜ አሁንም ይሠራል። ይህ ፈጣን ብቻ ነው።';
 
   @override
-  String get lockSetupUseFingerprint => 'Use fingerprint';
+  String get lockSetupUseFingerprint => 'የጣት አሻራ ይጠቀሙ';
 
   @override
-  String get lockSetupTurningOn => 'Turning on…';
+  String get lockSetupTurningOn => 'በማብራት ላይ…';
 
   @override
-  String get lockSetupPinOnly => 'PIN only';
+  String get lockSetupPinOnly => 'PIN ብቻ';
 
   @override
-  String get lockSetupOnceMore => 'Once more';
+  String get lockSetupOnceMore => 'አንድ ጊዜ ደግሞ';
 
   @override
-  String get lockSetupSetAPin => 'Set a PIN';
+  String get lockSetupSetAPin => 'PIN ያዘጋጁ';
 
   @override
-  String get lockSetupThoseWereDifferentFrom => 'Those were different. From the top.';
+  String get lockSetupThoseWereDifferentFrom => 'እነዚያ የተለያዩ ነበሩ። ከመጀመሪያው።';
 
   @override
-  String get lockSetupTheSameFourDigits => 'The same digits again';
+  String get lockSetupTheSameFourDigits => 'ያንኑ አሃዞች እንደገና';
 
   @override
-  String get lockSetupFourDigitsAnythingYou => 'Four digits or more, anything you will remember';
+  String get lockSetupFourDigitsAnythingYou => 'አራት አሃዞች ወይም ከዚያ በላይ፣ የሚያስታውሱት ማንኛውም';
 
   @override
-  String get modesFast => 'Fast';
+  String get modesFast => 'ፈጣን';
 
   @override
-  String get modesNotChanged => 'The mode didn\'t change. Try again.';
+  String get modesNotChanged => 'ሁነታው አልተቀየረም። እንደገና ይሞክሩ።';
 
   @override
-  String get modesSwitching => 'Switching…';
+  String get modesSwitching => 'በመቀየር ላይ…';
 
   @override
-  String get modesSpeed => 'Speed';
+  String get modesSpeed => 'ፍጥነት';
 
   @override
-  String get modesPrivacy => '& privacy';
+  String get modesPrivacy => 'እና ግላዊነት';
 
   @override
-  String get movedWipeThisPhone => 'Wipe Kryfo from this phone?';
+  String get movedWipeThisPhone => 'Kryfoን ከዚህ ስልክ ሙሉ በሙሉ ያጥፉ?';
 
   @override
-  String get movedWipeThisPhoneDesk => 'Wipe Kryfo from this computer?';
+  String get movedWipeThisPhoneDesk => 'Kryfoን ከዚህ ኮምፒውተር ሙሉ በሙሉ ያጥፉ?';
 
   @override
-  String get movedEverythingKryfoHoldsHere => 'Everything Kryfo holds here goes: the messages, the contacts, the keys. The other device keeps all of it. This cannot be undone.';
+  String get movedEverythingKryfoHoldsHere => 'Kryfo እዚህ የያዘው ሁሉ ይጠፋል፦ መልእክቶቹ፣ እውቂያዎቹ፣ ቁልፎቹ። ሌላው መሣሪያ ሁሉንም ይይዛል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get movedWipeIt => 'Wipe it';
+  String get movedWipeIt => 'ሙሉ በሙሉ ያጥፉት';
 
   @override
-  String get movedNotMovingAfterAll => 'Not moving after all?';
+  String get movedNotMovingAfterAll => 'ለካ አይዛወሩም?';
 
   @override
-  String get movedOnlyDoThisIf => 'Only do this if the backup was never imported anywhere. If it was, two devices now hold one identity, and messages will start going missing on both.';
+  String get movedOnlyDoThisIf => 'ይህን የሚያደርጉት ምትኬው የትም ካልገባ ብቻ ነው። ገብቶ ከሆነ አሁን ሁለት መሣሪያዎች አንድ ማንነት ይዘዋል፣ በሁለቱም ላይ መልእክቶች መጥፋት ይጀምራሉ።';
 
   @override
-  String get movedIMStayingHere => 'I\'m staying here';
+  String get movedIMStayingHere => 'እዚሁ እቆያለሁ';
 
   @override
-  String get movedStayingHere => 'Staying here';
+  String get movedStayingHere => 'እዚሁ መቆየት';
 
   @override
   String movedKryfoWillCloseNow(Object myId) {
-    return 'Kryfo will close now. Tap the icon to reopen as $myId.';
+    return 'Kryfo አሁን ይዘጋል። እንደ $myId እንደገና ለመክፈት አዶውን መታ ያድርጉ።';
   }
 
   @override
   String movedKryfoWillCloseNowDesk(Object myId) {
-    return 'Kryfo will close now. Start it again to open as $myId.';
+    return 'Kryfo አሁን ይዘጋል። እንደ $myId ለመክፈት እንደገና ያስጀምሩት።';
   }
 
   @override
-  String get movedReopenKryfo => 'Reopen Kryfo';
+  String get movedReopenKryfo => 'Kryfoን እንደገና ይክፈቱ';
 
   @override
-  String get movedThisKryfoHasMoved => 'This Kryfo has moved';
+  String get movedThisKryfoHasMoved => 'ይህ Kryfo ተዛውሯል';
 
   @override
   String movedIsNowOnAnother(Object myId) {
-    return '$myId is now on another device. This phone can still show what was here, but nothing new will arrive on it, and anything you send from here won\'t reach anyone.';
+    return '$myId አሁን በሌላ መሣሪያ ላይ ነው። ይህ ስልክ እዚህ የነበረውን አሁንም ማሳየት ይችላል፣ ግን አዲስ ነገር አይደርሰውም፣ ከዚህ የሚልኩትም ለማንም አይደርስም።';
   }
 
   @override
   String movedIsNowOnAnotherDesk(Object myId) {
-    return '$myId is now on another device. This computer can still show what was here, but nothing new will arrive on it, and anything you send from here won\'t reach anyone.';
+    return '$myId አሁን በሌላ መሣሪያ ላይ ነው። ይህ ኮምፒውተር እዚህ የነበረውን አሁንም ማሳየት ይችላል፣ ግን አዲስ ነገር አይደርሰውም፣ ከዚህ የሚልኩትም ለማንም አይደርስም።';
   }
 
   @override
-  String get movedKeepItToRead => 'Keep it to read';
+  String get movedKeepItToRead => 'ለማንበብ ያስቀምጡት';
 
   @override
-  String get movedWipeThisPhone2 => 'Wipe Kryfo from this phone';
+  String get movedWipeThisPhone2 => 'Kryfoን ከዚህ ስልክ ሙሉ በሙሉ ያጥፉ';
 
   @override
-  String get movedWipeThisPhone2Desk => 'Wipe Kryfo from this computer';
+  String get movedWipeThisPhone2Desk => 'Kryfoን ከዚህ ኮምፒውተር ሙሉ በሙሉ ያጥፉ';
 
   @override
-  String get movedIMNotMoving => 'I\'m not moving after all';
+  String get movedIMNotMoving => 'ለካ አልዛወርም';
 
   @override
-  String get myKryfoAHandleIs3 => 'A handle is 3 to 20 letters, digits or _';
+  String get myKryfoAHandleIs3 => 'የተጠቃሚ ስም ከ3 እስከ 20 ፊደላት፣ አሃዞች ወይም _ ነው';
 
   @override
-  String get myKryfoInviteCopiedClearsIn => 'Invite copied · clears in 60s';
+  String get myKryfoInviteCopiedClearsIn => 'ግብዣ ተቀድቷል · በ60 ሰከንድ ይጠፋል';
 
   @override
-  String get myKryfoAddMeOnKryfo2 => 'Add me on Kryfo';
+  String get myKryfoAddMeOnKryfo2 => 'በKryfo ያክሉኝ';
 
   @override
-  String get myKryfoAddSomeone => 'Add someone';
+  String get myKryfoAddSomeone => 'ሰው ያክሉ';
 
   @override
-  String get myKryfoKryfoDoesnTScan => 'Kryfo doesn\'t scan your contacts, that\'s the point.';
+  String get myKryfoKryfoDoesnTScan => 'Kryfo እውቂያዎችዎን አይቃኝም፣ ዋናው ነጥብም ይህ ነው።';
 
   @override
-  String get myKryfoIfThisLinkEnds => 'If this link ends up somewhere you did not mean, reset it in settings. Everyone who has it needs a new one then.';
+  String get myKryfoIfThisLinkEnds => 'ይህ ሊንክ ያላሰቡት ቦታ ከደረሰ በቅንብሮች ውስጥ ዳግም ያስጀምሩት። ከዚያ ያለው ሁሉ አዲስ ያስፈልገዋል።';
 
   @override
-  String get myKryfoWayQr => 'Show a QR code';
+  String get myKryfoWayQr => 'QR ኮድ ያሳዩ';
 
   @override
-  String get myKryfoWayQrLine => 'Best when you\'re together';
+  String get myKryfoWayQrLine => 'አብራችሁ ስትሆኑ ምርጥ';
 
   @override
-  String get myKryfoWayCode => 'Read out a code';
+  String get myKryfoWayCode => 'ኮድ ያንብቡ';
 
   @override
-  String get myKryfoWayCodeLine => 'Eight digits, ten minutes';
+  String get myKryfoWayCodeLine => 'ስምንት አሃዞች፣ አሥር ደቂቃዎች';
 
   @override
-  String get myKryfoWayLink => 'Send a link';
+  String get myKryfoWayLink => 'ሊንክ ይላኩ';
 
   @override
-  String get myKryfoWayLinkLine => 'In any messenger';
+  String get myKryfoWayLinkLine => 'በማንኛውም የመልእክት መተግበሪያ';
 
   @override
-  String get myKryfoWayIntro => 'Get introduced';
+  String get myKryfoWayIntro => 'ይተዋወቁ';
 
   @override
-  String get myKryfoWayIntroLine => 'A friend you both know';
+  String get myKryfoWayIntroLine => 'ሁለታችሁም የምታውቁት ጓደኛ';
 
   @override
-  String get myKryfoWayName => 'Type their @name';
+  String get myKryfoWayName => '@nameቸውን ይተይቡ';
 
   @override
-  String get myKryfoWayNameLine => 'Works if they claimed one';
+  String get myKryfoWayNameLine => 'አንድ ከያዙ ይሠራል';
 
   @override
-  String get myKryfoMakeACode => 'Make a code';
+  String get myKryfoMakeACode => 'ኮድ ፍጠር';
 
   @override
-  String get myKryfoAlreadyShareAFriend => 'Already share a friend on Kryfo? They can introduce you both from their chat, and you skip the request.';
+  String get myKryfoAlreadyShareAFriend => 'በKryfo የጋራ ጓደኛ አለዎት? ከውይይታቸው ሁለታችሁንም ሊያስተዋውቁ ይችላሉ፣ ጥያቄውም አያስፈልግም።';
 
   @override
-  String get myKryfoHandleCopied => 'Handle copied';
+  String get myKryfoHandleCopied => 'የተጠቃሚ ስሙ ተቀድቷል';
 
   @override
-  String get myKryfoPointYourPhonesAt => 'Point your phones at each other. Nothing goes through a server.';
+  String get myKryfoPointYourPhonesAt => 'ስልኮቻችሁን እርስ በርስ ያቅኑ። ምንም በአገልጋይ በኩል አያልፍም።';
 
   @override
-  String get myKryfoPointYourPhonesAtDesk => 'They scan this code with their phone. Nothing goes through a server.';
+  String get myKryfoPointYourPhonesAtDesk => 'ይህን ኮድ በስልካቸው ይቃኛሉ። ምንም በአገልጋይ በኩል አያልፍም።';
 
   @override
-  String get myKryfoScanTheirsInstead => 'Scan theirs instead';
+  String get myKryfoScanTheirsInstead => 'በምትኩ የእነሱን ይቃኙ';
 
   @override
-  String get myKryfoTheyReadYouA => 'They read you a code';
+  String get myKryfoTheyReadYouA => 'ኮድ ያነቡልዎታል';
 
   @override
-  String get myKryfoYourLinkAppearsOnce => 'Your link appears once you are connected';
+  String get myKryfoYourLinkAppearsOnce => 'ሲገናኙ ሊንክዎ ይታያል';
 
   @override
-  String get myKryfoTheLinkCarriesYour => 'The link carries your three words, your address and the keys to start a chat. It works until you reset it in settings.';
+  String get myKryfoTheLinkCarriesYour => 'ሊንኩ ሦስቱን ቃላትዎን፣ አድራሻዎን እና ውይይት ለመጀመር የሚያስፈልጉ ቁልፎችን ይይዛል። በቅንብሮች ዳግም እስኪያስጀምሩት ድረስ ይሠራል።';
 
   @override
-  String get myKryfoSendTheLink => 'Send the link';
+  String get myKryfoSendTheLink => 'ሊንኩን ይላኩ';
 
   @override
-  String get myKryfoAsACard => 'As a card';
+  String get myKryfoAsACard => 'እንደ ካርድ';
 
   @override
-  String get myKryfoAnImageWithThe => 'An image with the qr';
+  String get myKryfoAnImageWithThe => 'QR ያለበት ምስል';
 
   @override
-  String get myKryfoAsAFile => 'As a file';
+  String get myKryfoAsAFile => 'እንደ ፋይል';
 
   @override
-  String get myKryfoContactFile => 'Contact file';
+  String get myKryfoContactFile => 'የእውቂያ ፋይል';
 
   @override
-  String get myKryfoTheLookupAsksFor => 'The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.';
+  String get myKryfoTheLookupAsksFor => 'ፍለጋው ያንን አንድ ስም ብቻ ይልካል፣ ስለእርስዎ ምንም አይልክም። ለእነሱ የሚልኩት የመጀመሪያ መልእክት አሁንም እንደ ጥያቄ ይደርሳል።';
 
   @override
-  String get myKryfoLooking => 'Looking…';
+  String get myKryfoLooking => 'በመፈለግ ላይ…';
 
   @override
-  String get myKryfoFindThem => 'Find them';
+  String get myKryfoFindThem => 'ያግኟቸው';
 
   @override
-  String get myKryfoYourAddressAppearsOnce => 'Your address appears once you are connected';
+  String get myKryfoYourAddressAppearsOnce => 'ሲገናኙ አድራሻዎ ይታያል';
 
   @override
-  String get myKryfoAPublicHandle => 'A public handle';
+  String get myKryfoAPublicHandle => 'ይፋዊ የተጠቃሚ ስም';
 
   @override
-  String get myKryfoPutItInA => 'Put it in a bio. Anyone who knows it can find you.';
+  String get myKryfoPutItInA => 'በbio ውስጥ ያስቀምጡት። የሚያውቀው ማንኛውም ሰው ሊያገኝዎት ይችላል።';
 
   @override
-  String get myKryfoANamePeopleCan => 'A name people can find you by. Off until you claim one.';
+  String get myKryfoANamePeopleCan => 'ሰዎች የሚያገኙዎት ስም። እስኪይዙ ድረስ ጠፍቷል።';
 
   @override
-  String get newGroupCouldNotCreate => 'Could not create';
+  String get newGroupCouldNotCreate => 'መፍጠር አልተቻለም';
 
   @override
-  String get newGroupNewGroup => 'New group';
+  String get newGroupNewGroup => 'አዲስ ቡድን';
 
   @override
-  String get newGroupCreating => 'Creating…';
+  String get newGroupCreating => 'በመፍጠር ላይ…';
 
   @override
-  String get newGroupCreate => 'Create';
+  String get newGroupCreate => 'ፍጠር';
 
   @override
-  String get newGroupGroupName => 'Group name';
+  String get newGroupGroupName => 'የቡድን ስም';
 
   @override
-  String get newGroupMembers => 'Members';
+  String get newGroupMembers => 'አባላት';
 
   @override
-  String get newGroupPickAtLeastOne => 'Pick at least one';
+  String get newGroupPickAtLeastOne => 'ቢያንስ አንድ ይምረጡ';
 
   @override
   String newGroupSelected(int count) {
@@ -3658,88 +3661,88 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString selected',
+      other: '$countString ተመርጠዋል',
     );
     return '$_temp0';
   }
 
   @override
-  String get newGroupAddAtLeastOne => 'Add at least one contact first before creating a group.';
+  String get newGroupAddAtLeastOne => 'ቡድን ከመፍጠርዎ በፊት ቢያንስ አንድ እውቂያ ያክሉ።';
 
   @override
-  String get newGroupNeedsContacts => 'Groups are made with your contacts';
+  String get newGroupNeedsContacts => 'ቡድኖች የሚፈጠሩት ከእውቂያዎችዎ ጋር ነው';
 
   @override
-  String get newGroupAddSomeoneFirst => 'Add someone first. A room needs no contacts: anyone with its link can join.';
+  String get newGroupAddSomeoneFirst => 'መጀመሪያ ሰው ያክሉ። ክፍል እውቂያ አያስፈልገውም፦ ሊንኩ ያለው ማንኛውም ሰው መቀላቀል ይችላል።';
 
   @override
-  String get notesDeleteThisNote => 'Delete this note?';
+  String get notesDeleteThisNote => 'ይህን ማስታወሻ ይሰርዙ?';
 
   @override
-  String get notesHoldHint => 'Hold a note to copy or delete it.';
+  String get notesHoldHint => 'ለመቅዳት ወይም ለመሰረዝ ማስታወሻውን ተጭነው ይያዙ።';
 
   @override
-  String get notesMenu => 'Notes menu';
+  String get notesMenu => 'የማስታወሻዎች ምናሌ';
 
   @override
-  String get notesDeleteAll => 'Delete all notes';
+  String get notesDeleteAll => 'ሁሉንም ማስታወሻዎች ይሰርዙ';
 
   @override
-  String get notesDeleteAllTitle => 'Delete all notes?';
+  String get notesDeleteAllTitle => 'ሁሉንም ማስታወሻዎች ይሰርዙ?';
 
   @override
-  String get notesDeleteAllLine => 'Every note on this phone goes, for good.';
+  String get notesDeleteAllLine => 'በዚህ ስልክ ላይ ያለ እያንዳንዱ ማስታወሻ ለዘለቄታው ይጠፋል።';
 
   @override
-  String get notesDeleteAllLineDesk => 'Every note on this computer goes, for good.';
+  String get notesDeleteAllLineDesk => 'በዚህ ኮምፒውተር ላይ ያለ እያንዳንዱ ማስታወሻ ለዘለቄታው ይጠፋል።';
 
   @override
-  String get notesDeleteAllYes => 'Delete all';
+  String get notesDeleteAllYes => 'ሁሉንም ሰርዝ';
 
   @override
-  String get notesThisWeek => 'This week';
+  String get notesThisWeek => 'በዚህ ሳምንት';
 
   @override
-  String get notesShowMore => 'Show more';
+  String get notesShowMore => 'ተጨማሪ አሳይ';
 
   @override
-  String get notesShowLess => 'Show less';
+  String get notesShowLess => 'ያነሰ አሳይ';
 
   @override
-  String get notesGoneFromThisPhone => 'It is gone from this phone for good.';
+  String get notesGoneFromThisPhone => 'ከዚህ ስልክ ለዘለቄታው ጠፍቷል።';
 
   @override
-  String get notesGoneFromThisPhoneDesk => 'It is gone from this computer for good.';
+  String get notesGoneFromThisPhoneDesk => 'ከዚህ ኮምፒውተር ለዘለቄታው ጠፍቷል።';
 
   @override
-  String get notesNoteToSelf => 'Note to self';
+  String get notesNoteToSelf => 'ለራስ ማስታወሻ';
 
   @override
-  String get notesOnlyOnThisPhone => 'Only on this phone';
+  String get notesOnlyOnThisPhone => 'በዚህ ስልክ ላይ ብቻ';
 
   @override
-  String get notesOnlyOnThisPhoneDesk => 'Only on this computer';
+  String get notesOnlyOnThisPhoneDesk => 'በዚህ ኮምፒውተር ላይ ብቻ';
 
   @override
-  String get notesAQuietPlace => 'A quiet place';
+  String get notesAQuietPlace => 'ጸጥ ያለ ቦታ';
 
   @override
-  String get notesJotAnythingDownIt => 'Jot anything down. It stays on this phone and never leaves.';
+  String get notesJotAnythingDownIt => 'ማንኛውንም ነገር ይጻፉ። በዚህ ስልክ ላይ ይቀራል፣ በጭራሽ አይወጣም።';
 
   @override
-  String get notesJotAnythingDownItDesk => 'Jot anything down. It stays on this computer and never leaves.';
+  String get notesJotAnythingDownItDesk => 'ማንኛውንም ነገር ይጻፉ። በዚህ ኮምፒውተር ላይ ይቀራል፣ በጭራሽ አይወጣም።';
 
   @override
-  String get notesJotSomethingDown => 'Jot something down…';
+  String get notesJotSomethingDown => 'አንድ ነገር ይጻፉ…';
 
   @override
-  String get notesExportNotes => 'Export notes';
+  String get notesExportNotes => 'ማስታወሻዎችን ወደ ውጪ ይላኩ';
 
   @override
-  String get notesExport => 'Export';
+  String get notesExport => 'ወደ ውጪ ላክ';
 
   @override
-  String get notesExportWorking => 'Exporting…';
+  String get notesExportWorking => 'ወደ ውጪ በመላክ ላይ…';
 
   @override
   String notesExportCount(int count) {
@@ -3749,771 +3752,771 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString notes, oldest first.',
-      one: 'One note, oldest first.',
+      other: '$countString ማስታወሻዎች፣ ከአሮጌው ጀምሮ።',
+      one: '$countString ማስታወሻ፣ ከአሮጌው ጀምሮ።',
     );
     return '$_temp0';
   }
 
   @override
-  String get notesExportZip => 'Photos and voice notes go in a zip with them.';
+  String get notesExportZip => 'ፎቶዎች እና የድምፅ ማስታወሻዎች ከእነሱ ጋር በzip ውስጥ ይገባሉ።';
 
   @override
-  String get notesExportText => 'Plain text';
+  String get notesExportText => 'ተራ ጽሑፍ';
 
   @override
-  String get notesExportTextLine => 'A .txt file that opens anywhere';
+  String get notesExportTextLine => 'በየትኛውም ቦታ የሚከፈት .txt ፋይል';
 
   @override
   String get notesExportMarkdown => 'Markdown';
 
   @override
-  String get notesExportMarkdownLine => 'A .md file with headings, for note apps';
+  String get notesExportMarkdownLine => 'ርዕሶች ያሉት .md ፋይል፣ ለማስታወሻ መተግበሪያዎች';
 
   @override
-  String get notesExportLock => 'Lock with a passphrase';
+  String get notesExportLock => 'በይለፍ ሐረግ ይቆልፉ';
 
   @override
-  String get notesExportLockLine => 'Open it in Tools with “Open a locked file”, or with age on a computer';
+  String get notesExportLockLine => 'በመሣሪያዎች ውስጥ «የተቆለፈ ፋይል ይክፈቱ» ይክፈቱት፣ ወይም በኮምፒውተር ላይ በage';
 
   @override
-  String get notesExportPlainTitle => 'Export without a passphrase?';
+  String get notesExportPlainTitle => 'ያለ የይለፍ ሐረግ ወደ ውጪ ይላኩ?';
 
   @override
-  String get notesExportPlainLine => 'Anyone who gets this file can read it.';
+  String get notesExportPlainLine => 'ይህን ፋይል የሚያገኝ ማንኛውም ሰው ሊያነበው ይችላል።';
 
   @override
-  String get notesExportPlainYes => 'Export without one';
+  String get notesExportPlainYes => 'ያለ እሱ ወደ ውጪ ይላኩ';
 
   @override
-  String get notesExportKeepLock => 'Keep the passphrase';
+  String get notesExportKeepLock => 'የይለፍ ሐረጉን ይያዙ';
 
   @override
-  String get notesExportNotSaved => 'The notes weren\'t saved. The file is still here.';
+  String get notesExportNotSaved => 'ማስታወሻዎቹ አልተቀመጡም። ፋይሉ አሁንም እዚህ አለ።';
 
   @override
-  String get notesExportGone => 'The file was cleared when Kryfo locked. Export again to make a new one.';
+  String get notesExportGone => 'Kryfo ሲቆለፍ ፋይሉ ጸድቷል። አዲስ ለመፍጠር እንደገና ወደ ውጪ ይላኩ።';
 
   @override
-  String get notesExportHoldsInstaller => 'This export holds an app installer, so it can\'t be shared. Save it to your phone instead.';
+  String get notesExportHoldsInstaller => 'ይህ ወደ ውጪ የተላከው የመተግበሪያ መጫኛ ይዟል፣ ስለዚህ ሊጋራ አይችልም። በምትኩ ወደ ስልክዎ ያስቀምጡት።';
 
   @override
-  String get notesExportHoldsInstallerDesk => 'This export holds an app installer, so it can\'t be shared. Save it to this computer instead.';
+  String get notesExportHoldsInstallerDesk => 'ይህ ወደ ውጪ የተላከው የመተግበሪያ መጫኛ ይዟል፣ ስለዚህ ሊጋራ አይችልም። በምትኩ ወደዚህ ኮምፒውተር ያስቀምጡት።';
 
   @override
-  String get notesExportSaved => 'Notes saved';
+  String get notesExportSaved => 'ማስታወሻዎች ተቀምጠዋል';
 
   @override
   String notesExportSavedIn(String place) {
-    return 'Notes saved in $place';
+    return 'ማስታወሻዎች በ$place ተቀምጠዋል';
   }
 
   @override
-  String get notesExportSavedUnchecked => 'Notes saved, but Kryfo couldn\'t check the copy';
+  String get notesExportSavedUnchecked => 'ማስታወሻዎች ተቀምጠዋል፣ ግን Kryfo ቅጂውን ማረጋገጥ አልቻለም';
 
   @override
-  String get notesExportFailed => 'Couldn\'t export the notes. Nothing was saved.';
+  String get notesExportFailed => 'ማስታወሻዎቹን ወደ ውጪ መላክ አልተቻለም። ምንም አልተቀመጠም።';
 
   @override
-  String get notesExportTooLarge => 'Too large to export. The photos and voice notes come to 4 GB or more.';
+  String get notesExportTooLarge => 'ወደ ውጪ ለመላክ በጣም ትልቅ ነው። ፎቶዎቹ እና የድምፅ ማስታወሻዎቹ 4 GB ወይም ከዚያ በላይ ናቸው።';
 
   @override
-  String get notesExportSubject => 'Kryfo notes';
+  String get notesExportSubject => 'የKryfo ማስታወሻዎች';
 
   @override
-  String get onboardingPrivateByDefault => 'Private by default';
+  String get onboardingPrivateByDefault => 'ከመጀመሪያው ግላዊ';
 
   @override
-  String get onboardingPrivateMessaging => 'Private messaging,\n*without the catch*.';
+  String get onboardingPrivateMessaging => 'የግል መልእክት፣\n*ያለ ድብቅ ዋጋ*።';
 
   @override
-  String get onboardingYourNameIsThree => '*Your name is three words.*\nNo phone, no email, no address book.';
+  String get onboardingYourNameIsThree => '*ስምዎ ሦስት ቃላት ነው።*\nስልክ ቁጥር የለም፣ ኢሜይል የለም፣ የአድራሻ ደብተር የለም።';
 
   @override
-  String get onboardingNobodyGetsInUnless => '*Nobody gets in unless you let them.*\nWithout a public @name, nobody can look you up.\nStrangers can only knock.';
+  String get onboardingNobodyGetsInUnless => '*ካልፈቀዱ ማንም አይገባም።*\nይፋዊ @name ከሌለ ማንም ሊፈልግዎ አይችልም።\nእንግዶች ማንኳኳት ብቻ ይችላሉ።';
 
   @override
-  String get onboardingTheFirstConnectionTakes => '*The first connection takes a minute.*\nKryfo builds a private route first. Then it\'s quick.';
+  String get onboardingTheFirstConnectionTakes => '*የመጀመሪያው ግንኙነት አንድ ደቂቃ ይወስዳል።*\nKryfo መጀመሪያ የግል መንገድ ይገነባል። ከዚያ ፈጣን ነው።';
 
   @override
-  String get onboardingBegin => 'Begin';
+  String get onboardingBegin => 'ጀምር';
 
   @override
-  String get onboardingHaveABackupRestore => 'Have a backup? Restore →';
+  String get onboardingHaveABackupRestore => 'ምትኬ አለዎት? ይመልሱ →';
 
   @override
-  String get onboardingKryfoIsOpenSource => 'Kryfo is open source';
+  String get onboardingKryfoIsOpenSource => 'Kryfo ክፍት ምንጭ ነው';
 
   @override
-  String get onboardingYourKryfoId => 'Your name';
+  String get onboardingYourKryfoId => 'ስምዎ';
 
   @override
-  String get onboardingGeneratedFromAKey => 'Made from a key only this phone holds.\n*No one else has these words.*';
+  String get onboardingGeneratedFromAKey => 'ይህ ስልክ ብቻ ከያዘው ቁልፍ የተሠራ።\n*እነዚህ ቃላት ለሌላ ማንም የሉም።*';
 
   @override
-  String get onboardingGeneratedFromAKeyDesk => 'Made from a key only this computer holds.\n*No one else has these words.*';
+  String get onboardingGeneratedFromAKeyDesk => 'ይህ ኮምፒውተር ብቻ ከያዘው ቁልፍ የተሠራ።\n*እነዚህ ቃላት ለሌላ ማንም የሉም።*';
 
   @override
-  String get onboardingTryAnother => 'Try another';
+  String get onboardingTryAnother => 'ሌላ ይሞክሩ';
 
   @override
-  String get onboardingUseThisName => 'Use this name →';
+  String get onboardingUseThisName => 'ይህን ስም ይጠቀሙ →';
 
   @override
-  String get onboardingThreeWords => 'Three words. *Yours alone.*';
+  String get onboardingThreeWords => 'ሦስት ቃላት። *የእርስዎ ብቻ።*';
 
   @override
-  String get onboardingContinue => 'Continue →';
+  String get onboardingContinue => 'ቀጥል →';
 
   @override
-  String get onboardingKryfoBuildsAPrivateRouteBefore => 'Kryfo builds a private route before it sends anything. While you are offline, messages wait and arrive when you are back.';
+  String get onboardingKryfoBuildsAPrivateRouteBefore => 'Kryfo ማንኛውንም ነገር ከመላኩ በፊት የግል መንገድ ይገነባል። ከመስመር ውጪ ሲሆኑ መልእክቶች ይጠብቃሉ፣ ሲመለሱም ይደርሳሉ።';
 
   @override
-  String get onboardingYourIdentityLivesOn => 'Your identity lives on this phone.\nBack it up in Settings when you\'re ready.';
+  String get onboardingYourIdentityLivesOn => 'ማንነትዎ በዚህ ስልክ ላይ ይኖራል።\nሲዘጋጁ በቅንብሮች ውስጥ ምትኬ ይያዙለት።';
 
   @override
-  String get onboardingYourIdentityLivesOnDesk => 'Your identity lives on this computer.\nBack it up in Settings when you\'re ready.';
+  String get onboardingYourIdentityLivesOnDesk => 'ማንነትዎ በዚህ ኮምፒውተር ላይ ይኖራል።\nሲዘጋጁ በቅንብሮች ውስጥ ምትኬ ይያዙለት።';
 
   @override
-  String get onboardingSilentAndAtThe => 'Silent, at the bottom of the shade';
+  String get onboardingSilentAndAtThe => 'ጸጥ ያለ፣ በማሳወቂያ ዝርዝሩ ታች';
 
   @override
-  String get onboardingItNeverBuzzesTurn => 'It never buzzes.\nTurn it off and messages wait until you open Kryfo.';
+  String get onboardingItNeverBuzzesTurn => 'በጭራሽ አይንዘረዘርም።\nካጠፉት Kryfoን እስኪከፍቱ ድረስ መልእክቶች ይጠብቃሉ።';
 
   @override
-  String get onboardingGotIt => 'Got it →';
+  String get onboardingGotIt => 'ገባኝ →';
 
   @override
-  String get onboardingEveryWayToAdd => 'Every way to add someone';
+  String get onboardingEveryWayToAdd => 'ሰው ለማከል ሁሉም መንገዶች';
 
   @override
-  String get onboardingShowYourCodeSend => 'Show your code, share a link, or type their @name.';
+  String get onboardingShowYourCodeSend => 'ኮድዎን ያሳዩ፣ ሊንክ ያጋሩ፣ ወይም @nameቸውን ይተይቡ።';
 
   @override
-  String get onboardingScanTheirs => 'Scan theirs';
+  String get onboardingScanTheirs => 'የእነሱን ይቃኙ';
 
   @override
-  String get onboardingPointTheCameraAt => 'Point the camera at their code';
+  String get onboardingPointTheCameraAt => 'ካሜራውን ወደ ኮዳቸው ያቅኑ';
 
   @override
-  String get onboardingNotNowAddPeople => 'Not now · add people later';
+  String get onboardingNotNowAddPeople => 'አሁን አይደለም · ሰዎችን በኋላ ያክሉ';
 
   @override
-  String get openLockedOpened => 'Opened';
+  String get openLockedOpened => 'ተከፍቷል';
 
   @override
-  String get openLockedOpenALockedFile => 'Open a locked file';
+  String get openLockedOpenALockedFile => 'የተቆለፈ ፋይል ይክፈቱ';
 
   @override
-  String get openLockedCheckingThePassword => 'Checking the password';
+  String get openLockedCheckingThePassword => 'የይለፍ ቃሉን በማረጋገጥ ላይ';
 
   @override
-  String get openLockedOpening => 'Opening';
+  String get openLockedOpening => 'በመክፈት ላይ';
 
   @override
-  String get openLockedFile => 'File';
+  String get openLockedFile => 'ፋይል';
 
   @override
-  String get openLockedOpenFile => 'Open file';
+  String get openLockedOpenFile => 'ፋይል ክፈት';
 
   @override
-  String get openLockedTypeThePassword => 'Type the password.';
+  String get openLockedTypeThePassword => 'የይለፍ ቃሉን ይተይቡ።';
 
   @override
-  String get openLockedItOpensOnThis => 'It opens on this phone.';
+  String get openLockedItOpensOnThis => 'በዚህ ስልክ ላይ ይከፈታል።';
 
   @override
-  String get openLockedItOpensOnThisDesk => 'It opens on this computer.';
+  String get openLockedItOpensOnThisDesk => 'በዚህ ኮምፒውተር ላይ ይከፈታል።';
 
   @override
-  String get openLockedLockedFile => 'Locked file';
+  String get openLockedLockedFile => 'የተቆለፈ ፋይል';
 
   @override
   String openLockedFromFiles(Object prettySize) {
-    return '$prettySize · from Files';
+    return '$prettySize · ከFiles';
   }
 
   @override
-  String get openLockedFromFiles2 => 'From Files';
+  String get openLockedFromFiles2 => 'ከFiles';
 
   @override
-  String get openLockedPassword => 'Password';
+  String get openLockedPassword => 'የይለፍ ቃል';
 
   @override
-  String get openLockedThePasswordIsChecked => 'The password is checked first. Only then does Kryfo ask where to put the opened file, and it goes straight there.';
+  String get openLockedThePasswordIsChecked => 'የይለፍ ቃሉ መጀመሪያ ይረጋገጣል። ከዚያ በኋላ ብቻ Kryfo የተከፈተውን ፋይል የት እንደሚያስቀምጥ ይጠይቃል፣ በቀጥታም ወደዚያ ይሄዳል።';
 
   @override
-  String get openLockedOpened2 => 'Opened.';
+  String get openLockedOpened2 => 'ተከፍቷል።';
 
   @override
-  String get openLockedSavedWhereYouChose => 'Saved where you chose.';
+  String get openLockedSavedWhereYouChose => 'በመረጡት ቦታ ተቀምጧል።';
 
   @override
-  String get pairCodePairingCode => 'Pairing code';
+  String get pairCodePairingCode => 'የማጣመሪያ ኮድ';
 
   @override
-  String get pairCodeShowACode => 'Show a code';
+  String get pairCodeShowACode => 'ኮድ አሳይ';
 
   @override
-  String get pairCodeEnterOne => 'Enter one';
+  String get pairCodeEnterOne => 'ኮድ ያስገቡ';
 
   @override
-  String get pairCodeLooking => 'Looking…';
+  String get pairCodeLooking => 'በመፈለግ ላይ…';
 
   @override
-  String get pairCodeNothingThereYetTrying => 'Nothing there yet · trying again';
+  String get pairCodeNothingThereYetTrying => 'ገና ምንም የለም · እንደገና በመሞከር ላይ';
 
   @override
-  String get pairCodeNothingAtThatCode => 'Nothing at that code. It may have burned, or they have not shared it yet.';
+  String get pairCodeNothingAtThatCode => 'በዚያ ኮድ ምንም የለም። ጊዜው አልፎ ሊሆን ይችላል፣ ወይም ገና አላጋሩትም።';
 
   @override
-  String get pairCodeUnreached => 'Couldn\'t reach the relays. Try again in a moment.';
+  String get pairCodeUnreached => 'አስተላላፊዎቹን መድረስ አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get fastRoomsWaitForTor => 'Rooms, pairing codes and first contacts always go through Tor, also on Fast. They work as soon as Tor connects.';
+  String get fastRoomsWaitForTor => 'ክፍሎች፣ የማጣመሪያ ኮዶች እና የመጀመሪያ ግንኙነቶች ሁልጊዜ በTor ያልፋሉ፣ በፈጣን ላይም ቢሆን። Tor እንደተገናኘ ይሠራሉ።';
 
   @override
-  String get pairCodeFailed => 'That didn\'t work. Try again.';
+  String get pairCodeFailed => 'አልሠራም። እንደገና ይሞክሩ።';
 
   @override
-  String get pairCodeAddThem => 'Add them';
+  String get pairCodeAddThem => 'ያክሏቸው';
 
   @override
-  String get pairCodeKeyNumber => 'Key number';
+  String get pairCodeKeyNumber => 'የቁልፍ ቁጥር';
 
   @override
-  String get pairCodeNotAdded => 'Not added. Ask them for a new code.';
+  String get pairCodeNotAdded => 'አልታከለም። አዲስ ኮድ ይጠይቋቸው።';
 
   @override
-  String get pairCodeEightDigits => 'Eight digits';
+  String get pairCodeEightDigits => 'ስምንት አሃዞች';
 
   @override
-  String get pairCodeTypeTheEightDigits => 'Type the eight digits they read out.';
+  String get pairCodeTypeTheEightDigits => 'ያነበቡልዎትን ስምንት አሃዞች ይተይቡ።';
 
   @override
-  String get pairCodeOldCode => 'That code is from an older Kryfo. Both phones need Kryfo 0.6 or newer.';
+  String get pairCodeOldCode => 'ያ ኮድ ከአሮጌ የKryfo ስሪት ነው። ሁለቱም ስልኮች Kryfo 0.6 ወይም አዲስ ያስፈልጋቸዋል።';
 
   @override
-  String get pairCodeOldCodeDesk => 'That code is from an older Kryfo. Both devices need Kryfo 0.6 or newer.';
+  String get pairCodeOldCodeDesk => 'ያ ኮድ ከአሮጌ የKryfo ስሪት ነው። ሁለቱም መሣሪያዎች Kryfo 0.6 ወይም አዲስ ያስፈልጋቸዋል።';
 
   @override
-  String get pairCodeBothNeed06 => 'Both phones need Kryfo 0.6 or newer.';
+  String get pairCodeBothNeed06 => 'ሁለቱም ስልኮች Kryfo 0.6 ወይም አዲስ ያስፈልጋቸዋል።';
 
   @override
-  String get pairCodeBothNeed06Desk => 'Both devices need Kryfo 0.6 or newer.';
+  String get pairCodeBothNeed06Desk => 'ሁለቱም መሣሪያዎች Kryfo 0.6 ወይም አዲስ ያስፈልጋቸዋል።';
 
   @override
-  String get pairCodeWaitingForThem => 'Waiting for them…';
+  String get pairCodeWaitingForThem => 'እነሱን በመጠበቅ ላይ…';
 
   @override
-  String get pairCodeStillWaiting => 'Still waiting. If their screen says a wrong code was typed, check the digits together.';
+  String get pairCodeStillWaiting => 'አሁንም በመጠበቅ ላይ። ማያቸው የተሳሳተ ኮድ ተተይቧል ካለ አሃዞቹን አብራችሁ ያረጋግጡ።';
 
   @override
-  String get pairCodeUnanswered => 'No answer came. Check the code with them and type it again.';
+  String get pairCodeUnanswered => 'ምንም ምላሽ አልመጣም። ኮዱን ከእነሱ ጋር አረጋግጠው እንደገና ይተይቡ።';
 
   @override
-  String get pairCodeTooManyTries => 'This code was tried three times. Ask them for a new one.';
+  String get pairCodeTooManyTries => 'ይህ ኮድ ሦስት ጊዜ ተሞክሯል። አዲስ ይጠይቋቸው።';
 
   @override
-  String get pairCodeRanOut => 'That code ran out. Ask them for a new one.';
+  String get pairCodeRanOut => 'የዚያ ኮድ ጊዜ አልፏል። አዲስ ይጠይቋቸው።';
 
   @override
-  String get pairCodeMatched => 'The code matched. Add each other?';
+  String get pairCodeMatched => 'ኮዱ ተዛምዷል። እርስ በርሳችሁ ትጨማመራላችሁ?';
 
   @override
-  String get pairCodeNotThem => 'Not them';
+  String get pairCodeNotThem => 'እነሱ አይደሉም';
 
   @override
-  String get pairCodePanelReadEightDigitsOut => 'Read eight digits out loud and you add each other. Nothing else needs to change hands.';
+  String get pairCodePanelReadEightDigitsOut => 'ስምንት አሃዞችን ጮክ ብለው ያንብቡ፣ እርስ በርሳችሁ ትጨማመራላችሁ። ሌላ ምንም መለዋወጥ አያስፈልግም።';
 
   @override
-  String get pairCodePanelOrMakeACode => 'Or make a code to read out';
+  String get pairCodePanelOrMakeACode => 'ወይም ለማንበብ ኮድ ይፍጠሩ';
 
   @override
-  String get pairCodePanelTheyOpenKryfoEight => 'They open Kryfo, tap add, choose pairing code and type these eight digits. Make a new one for the next person.';
+  String get pairCodePanelTheyOpenKryfoEight => 'Kryfoን ከፍተው፣ አክል የሚለውን መታ አድርገው፣ የማጣመሪያ ኮድ መርጠው እነዚህን ስምንት አሃዞች ይተይባሉ። ለቀጣዩ ሰው አዲስ ይፍጠሩ።';
 
   @override
-  String get pairCodePanelWrongTyped => 'A wrong code was typed. Read it out again, slowly.';
+  String get pairCodePanelWrongTyped => 'የተሳሳተ ኮድ ተተይቧል። ቀስ ብለው እንደገና ያንብቡት።';
 
   @override
-  String get pairCodePanelThreeWrong => 'A wrong code was typed three times, so this one stopped. Make a new one.';
+  String get pairCodePanelThreeWrong => 'የተሳሳተ ኮድ ሦስት ጊዜ ተተይቧል፣ ስለዚህ ይህ ቆሟል። አዲስ ይፍጠሩ።';
 
   @override
-  String get pairCodePanelNotAdded => 'Not added. Make a new code when they\'re ready.';
+  String get pairCodePanelNotAdded => 'አልታከለም። ሲዘጋጁ አዲስ ኮድ ይፍጠሩ።';
 
   @override
-  String get panicSetupThoseWereDifferentFrom => 'Those were different. From the top.';
+  String get panicSetupThoseWereDifferentFrom => 'እነዚያ የተለያዩ ነበሩ። ከመጀመሪያው።';
 
   @override
-  String get panicSetupOnceMore => 'Once more';
+  String get panicSetupOnceMore => 'አንድ ጊዜ ደግሞ';
 
   @override
-  String get panicSetupTheSameFourDigits => 'The same digits again';
+  String get panicSetupTheSameFourDigits => 'ያንኑ አሃዞች እንደገና';
 
   @override
-  String get photoKnowsEverythingInside => 'Everything inside';
+  String get photoKnowsEverythingInside => 'በውስጡ ያለው ሁሉ';
 
   @override
-  String get photoKnowsVideo => 'Video';
+  String get photoKnowsVideo => 'ቪዲዮ';
 
   @override
-  String get photoKnowsPhoto => 'Photo';
+  String get photoKnowsPhoto => 'ፎቶ';
 
   @override
-  String get photoKnowsVideoCleaner => 'Video cleaner';
+  String get photoKnowsVideoCleaner => 'የቪዲዮ ማጽጃ';
 
   @override
-  String get photoKnowsPhotoCleaner => 'Photo cleaner';
+  String get photoKnowsPhotoCleaner => 'የፎቶ ማጽጃ';
 
   @override
-  String get photoKnowsRemoveAllOfIt => 'Remove all of it';
+  String get photoKnowsRemoveAllOfIt => 'ሁሉንም አስወግድ';
 
   @override
-  String get photoKnowsKeepItAsIt => 'Keep it as it is';
+  String get photoKnowsKeepItAsIt => 'እንዳለ ያስቀምጡት';
 
   @override
-  String get photoKnowsReadingTheFile => 'Reading the file';
+  String get photoKnowsReadingTheFile => 'ፋይሉን በማንበብ ላይ';
 
   @override
   String photoKnowsOf(Object prettySize, Object prettySize2) {
-    return '$prettySize of $prettySize2';
+    return '$prettySize ከ$prettySize2';
   }
 
   @override
-  String get photoKnowsEverythingStaysOnThis => 'Everything stays on this phone.';
+  String get photoKnowsEverythingStaysOnThis => 'ሁሉም ነገር በዚህ ስልክ ላይ ይቀራል።';
 
   @override
-  String get photoKnowsEverythingStaysOnThisDesk => 'Everything stays on this computer.';
+  String get photoKnowsEverythingStaysOnThisDesk => 'ሁሉም ነገር በዚህ ኮምፒውተር ላይ ይቀራል።';
 
   @override
   String photoKnowsMapWithAPin(Object place) {
-    return 'Map with a pin. $place';
+    return 'ምልክት ያለበት ካርታ። $place';
   }
 
   @override
-  String get photoKnowsDrawnOffline => 'DRAWN OFFLINE';
+  String get photoKnowsDrawnOffline => 'ከመስመር ውጪ የተሳለ';
 
   @override
   String photoKnowsShowEverything(Object title) {
-    return '$title. Show everything';
+    return '$title። ሁሉንም አሳይ';
   }
 
   @override
-  String get pinsAppLock => 'App lock';
+  String get pinsAppLock => 'የመተግበሪያ መቆለፊያ';
 
   @override
-  String get pinsYourPin => 'Your PIN';
+  String get pinsYourPin => 'የእርስዎ PIN';
 
   @override
-  String get commonOn => 'On';
+  String get commonOn => 'በርቷል';
 
   @override
-  String get commonOff => 'Off';
+  String get commonOff => 'ጠፍቷል';
 
   @override
-  String get pinsOpensKryfoFourDigits => 'Opens Kryfo. Asked for when it comes to the front.';
+  String get pinsOpensKryfoFourDigits => 'Kryfoን ይከፍታል። ወደ ፊት ሲመጣ ይጠየቃል።';
 
   @override
-  String get pinsChangePin => 'Change PIN';
+  String get pinsChangePin => 'PIN ቀይር';
 
   @override
-  String get pinsSetAPin => 'Set a PIN';
+  String get pinsSetAPin => 'PIN ያዘጋጁ';
 
   @override
-  String get pinsTurnOff => 'Turn off';
+  String get pinsTurnOff => 'አጥፋ';
 
   @override
-  String get pinsTurnOffTheApp => 'Turn off the app lock?';
+  String get pinsTurnOffTheApp => 'የመተግበሪያ መቆለፊያን ያጥፉ?';
 
   @override
-  String get pinsThePinGoesAnd => 'The PIN goes, and the wipe PIN and any hidden chats with it. Anyone holding your phone opens Kryfo as you.';
+  String get pinsThePinGoesAnd => 'PINኑ ይጠፋል፣ ከእሱም ጋር የማጥፊያ PINኑ እና ማንኛውም የተደበቀ ውይይት። ስልክዎን የያዘ ማንኛውም ሰው Kryfoን እንደ እርስዎ ይከፍታል።';
 
   @override
-  String get pinsThePinGoesAndDesk => 'The PIN goes, and the wipe PIN and any hidden chats with it. Anyone at your computer opens Kryfo as you.';
+  String get pinsThePinGoesAndDesk => 'PINኑ ይጠፋል፣ ከእሱም ጋር የማጥፊያ PINኑ እና ማንኛውም የተደበቀ ውይይት። በኮምፒውተርዎ ላይ ያለ ማንኛውም ሰው Kryfoን እንደ እርስዎ ይከፍታል።';
 
   @override
-  String get pinsUnlockWithFingerprint => 'Unlock with fingerprint';
+  String get pinsUnlockWithFingerprint => 'በጣት አሻራ ይክፈቱ';
 
   @override
-  String get pinsFingerOpensDecoy => 'Off while a decoy PIN is set: a finger opens only the decoy.';
+  String get pinsFingerOpensDecoy => 'የማታለያ PIN ሲኖር ጠፍቷል፦ ጣት የሚከፍተው ማታለያውን ብቻ ነው።';
 
   @override
-  String get pinsWipePin => 'Wipe PIN';
+  String get pinsWipePin => 'የማጥፊያ PIN';
 
   @override
-  String get pinsNeedsAPinFirst => 'Needs a PIN first';
+  String get pinsNeedsAPinFirst => 'መጀመሪያ PIN ያስፈልጋል';
 
   @override
-  String get pinsSet => 'Set';
+  String get pinsSet => 'አዘጋጅ';
 
   @override
-  String get pinsChangeWipePin => 'Change wipe PIN';
+  String get pinsChangeWipePin => 'የማጥፊያ PIN ቀይር';
 
   @override
-  String get pinsRemove => 'Remove';
+  String get pinsRemove => 'አስወግድ';
 
   @override
-  String get pinsRemoveTheWipePin => 'Remove the wipe PIN?';
+  String get pinsRemoveTheWipePin => 'የማጥፊያ PINኑን ያስወግዱ?';
 
   @override
-  String get pinsTheLockScreenKeeps => 'The lock screen keeps your PIN. The wipe PIN stops doing anything.';
+  String get pinsTheLockScreenKeeps => 'የመቆለፊያ ማያው PINዎን ይይዛል። የማጥፊያ PINኑ ምንም አያደርግም።';
 
   @override
   String profileCopied(Object what) {
-    return '$what copied';
+    return '$what ተቀድቷል';
   }
 
   @override
-  String get profileProfile => 'Profile';
+  String get profileProfile => 'መገለጫ';
 
   @override
-  String get profileKryfoId => 'Your name';
+  String get profileKryfoId => 'ስምዎ';
 
   @override
-  String get profileOnionAddress => 'Onion address';
+  String get profileOnionAddress => 'የOnion አድራሻ';
 
   @override
-  String get profileSupporterBadge => 'Supporter badge';
+  String get profileSupporterBadge => 'የደጋፊ ባጅ';
 
   @override
   String profileYouAreAThank(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'You are a supporter. Thank you.',
-        'patron': 'You are a patron. Thank you.',
-        'guardian': 'You are a guardian. Thank you.',
-        'other': 'You are a supporter. Thank you.',
+        'supporter': 'ደጋፊ ነዎት። እናመሰግናለን።',
+        'patron': 'ባለውለታ ነዎት። እናመሰግናለን።',
+        'guardian': 'ጠባቂ ነዎት። እናመሰግናለን።',
+        'other': 'ደጋፊ ነዎት። እናመሰግናለን።',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get profileShowMyBadge => 'Show my badge';
+  String get profileShowMyBadge => 'ባጄን አሳይ';
 
   @override
-  String get profileOnMyOwnScreens => 'On my own screens';
+  String get profileOnMyOwnScreens => 'በራሴ ማያዎች ላይ';
 
   @override
-  String get profileLetContactsSeeIt => 'Let contacts see it';
+  String get profileLetContactsSeeIt => 'እውቂያዎች እንዲያዩት ፍቀድ';
 
   @override
-  String get profileOffByDefault => 'Off by default';
+  String get profileOffByDefault => 'በነባሪ ጠፍቷል';
 
   @override
-  String get profileShareConnect => 'Share & connect';
+  String get profileShareConnect => 'ያጋሩ እና ይገናኙ';
 
   @override
-  String get profileMyKryfoCode => 'My Kryfo code';
+  String get profileMyKryfoCode => 'የእኔ Kryfo ኮድ';
 
   @override
-  String get profileAddContact => 'Add contact';
+  String get profileAddContact => 'እውቂያ ያክሉ';
 
   @override
-  String get profileGiveAgain => 'Give again';
+  String get profileGiveAgain => 'እንደገና ይስጡ';
 
   @override
-  String get profileSupportKryfo => 'Support Kryfo';
+  String get profileSupportKryfo => 'Kryfoን ይደግፉ';
 
   @override
-  String get profileKryfoRunsOnWhat => 'Kryfo runs on what people give';
+  String get profileKryfoRunsOnWhat => 'Kryfo ሰዎች በሚሰጡት ይሠራል';
 
   @override
-  String get profileKeepKryfoIndependent => 'Keep Kryfo independent';
+  String get profileKeepKryfoIndependent => 'Kryfoን ነጻ ያድርጉት';
 
   @override
-  String get qrLink => 'Link';
+  String get qrLink => 'ሊንክ';
 
   @override
-  String get qrYourLinkAsTyped => 'Your link as typed · no tracking redirect';
+  String get qrYourLinkAsTyped => 'ሊንክዎ እንደተተየበ · የመከታተያ ማዛወሪያ የለም';
 
   @override
-  String get qrText => 'Text';
+  String get qrText => 'ጽሑፍ';
 
   @override
-  String get qrStaysInTheCode => 'Stays in the code · no server holds it';
+  String get qrStaysInTheCode => 'በኮዱ ውስጥ ይቀራል · ምንም አገልጋይ አይይዘውም';
 
   @override
   String get qrWiFi => 'Wi-Fi';
 
   @override
-  String get qrMadeOnThisPhone => 'Made on this phone · no website saw the password';
+  String get qrMadeOnThisPhone => 'በዚህ ስልክ የተሠራ · ምንም ድረ ገጽ የይለፍ ቃሉን አላየም';
 
   @override
-  String get qrMadeOnThisPhoneDesk => 'Made on this computer · no website saw the password';
+  String get qrMadeOnThisPhoneDesk => 'በዚህ ኮምፒውተር የተሠራ · ምንም ድረ ገጽ የይለፍ ቃሉን አላየም';
 
   @override
-  String get qrNetworkName => 'Network name';
+  String get qrNetworkName => 'የአውታረ መረብ ስም';
 
   @override
-  String get qrPassword => 'Password';
+  String get qrPassword => 'የይለፍ ቃል';
 
   @override
-  String get qrContact => 'Contact';
+  String get qrContact => 'እውቂያ';
 
   @override
-  String get qrOnlyWhatYouType => 'Only what you type · nothing from your contacts';
+  String get qrOnlyWhatYouType => 'የሚተይቡት ብቻ · ከእውቂያዎችዎ ምንም';
 
   @override
-  String get qrName => 'Name';
+  String get qrName => 'ስም';
 
   @override
-  String get qrPhone => 'Phone';
+  String get qrPhone => 'ስልክ';
 
   @override
-  String get qrEmail => 'Email';
+  String get qrEmail => 'ኢሜይል';
 
   @override
-  String get qrOpensTheirMailApp => 'Opens their mail app · nothing sent from here';
+  String get qrOpensTheirMailApp => 'የኢሜይል መተግበሪያቸውን ይከፍታል · ከዚህ ምንም አይላክም';
 
   @override
-  String get qrTo => 'To';
+  String get qrTo => 'ለ';
 
   @override
-  String get qrSubject => 'Subject';
+  String get qrSubject => 'ርዕስ';
 
   @override
-  String get qrANumberNothingElse => 'A number · nothing else';
+  String get qrANumberNothingElse => 'ቁጥር · ሌላ ምንም';
 
   @override
-  String get qrNumber => 'Number';
+  String get qrNumber => 'ቁጥር';
 
   @override
   String get qrSms => 'SMS';
 
   @override
-  String get qrOpensTheirMessagesApp => 'Opens their messages app · nothing sent from here';
+  String get qrOpensTheirMessagesApp => 'የመልእክት መተግበሪያቸውን ይከፍታል · ከዚህ ምንም አይላክም';
 
   @override
-  String get qrMessage => 'Message';
+  String get qrMessage => 'መልእክት';
 
   @override
-  String get qrLocation => 'Location';
+  String get qrLocation => 'አካባቢ';
 
   @override
-  String get qrCoordinatesOnlyNoMap => 'Coordinates only · no map service asked';
+  String get qrCoordinatesOnlyNoMap => 'መጋጠሚያዎች ብቻ · ምንም የካርታ አገልግሎት አልተጠየቀም';
 
   @override
-  String get qrLatitude => 'Latitude';
+  String get qrLatitude => 'ኬክሮስ';
 
   @override
-  String get qrLongitude => 'Longitude';
+  String get qrLongitude => 'ኬንትሮስ';
 
   @override
   String get qrBitcoin => 'Bitcoin';
 
   @override
-  String get qrAddressAndAmountNo => 'Address and amount · no payment site in between';
+  String get qrAddressAndAmountNo => 'አድራሻ እና መጠን · በመካከል የክፍያ ጣቢያ የለም';
 
   @override
-  String get qrAddress => 'Address';
+  String get qrAddress => 'አድራሻ';
 
   @override
-  String get qrAmountInBtc => 'Amount in BTC';
+  String get qrAmountInBtc => 'መጠን በBTC';
 
   @override
-  String get qrInk => 'Ink';
+  String get qrInk => 'ቀለም';
 
   @override
-  String get qrAmber => 'Amber';
+  String get qrAmber => 'አምበር';
 
   @override
-  String get qrViolet => 'Violet';
+  String get qrViolet => 'ሐምራዊ';
 
   @override
-  String get qrCouldNotDrawThe => 'Could not draw the image.';
+  String get qrCouldNotDrawThe => 'ምስሉን መሳል አልተቻለም።';
 
   @override
-  String get qrSavedToYourGallery => 'Saved to your gallery';
+  String get qrSavedToYourGallery => 'ወደ ማዕከለ ስዕላትዎ ተቀምጧል';
 
   @override
-  String get qrCouldNotSaveIt => 'Could not save it. Check the phone has room.';
+  String get qrCouldNotSaveIt => 'ማስቀመጥ አልተቻለም። ስልኩ ቦታ እንዳለው ያረጋግጡ።';
 
   @override
-  String get qrCouldNotSaveItDesk => 'Could not save it. Check the computer has room.';
+  String get qrCouldNotSaveItDesk => 'ማስቀመጥ አልተቻለም። ኮምፒውተሩ ቦታ እንዳለው ያረጋግጡ።';
 
   @override
-  String get qrNoAppOnThis => 'No app on this phone took the image.';
+  String get qrNoAppOnThis => 'በዚህ ስልክ ላይ ያለ ምንም መተግበሪያ ምስሉን አልወሰደም።';
 
   @override
-  String get qrTooMuchForOne => 'Too much for one code. Make it shorter.';
+  String get qrTooMuchForOne => 'ለአንድ ኮድ በጣም ብዙ ነው። ያሳጥሩት።';
 
   @override
-  String get qrThisIsALot => 'This is a lot for one code. Older cameras may not read it.';
+  String get qrThisIsALot => 'ይህ ለአንድ ኮድ ብዙ ነው። አሮጌ ካሜራዎች ላያነቡት ይችላሉ።';
 
   @override
-  String get qrPrivateQrCode => 'Private QR code';
+  String get qrPrivateQrCode => 'የግል QR ኮድ';
 
   @override
-  String get qrColour => 'Colour';
+  String get qrColour => 'ቀለም';
 
   @override
-  String get qrCopiedItLeavesThe => 'Copied. It leaves the clipboard in a minute';
+  String get qrCopiedItLeavesThe => 'ተቀድቷል። በአንድ ደቂቃ ውስጥ ከቅንጥብ ሰሌዳው ይወጣል';
 
   @override
-  String get qrSecurity => 'Security';
+  String get qrSecurity => 'ደህንነት';
 
   @override
-  String get qrNone => 'None';
+  String get qrNone => 'ምንም';
 
   @override
-  String get qrSaveImage => 'Save image';
+  String get qrSaveImage => 'ምስል አስቀምጥ';
 
   @override
   String qrColour2(Object name) {
-    return '$name colour';
+    return '$name ቀለም';
   }
 
   @override
-  String get qrTypeBelowAndThe => 'Type below and the\ncode draws itself';
+  String get qrTypeBelowAndThe => 'ከታች ይተይቡ፣\nኮዱ በራሱ ይሳላል';
 
   @override
-  String get qrQrCode => 'QR code';
+  String get qrQrCode => 'QR ኮድ';
 
   @override
-  String get qrHidePassword => 'Hide password';
+  String get qrHidePassword => 'የይለፍ ቃሉን ደብቅ';
 
   @override
-  String get qrShowPassword => 'Show password';
+  String get qrShowPassword => 'የይለፍ ቃሉን አሳይ';
 
   @override
-  String get qrCopyPassword => 'Copy password';
+  String get qrCopyPassword => 'የይለፍ ቃሉን ቅዳ';
 
   @override
-  String get requestsSentAnAttachment => 'Sent an attachment';
+  String get requestsSentAnAttachment => 'አባሪ ልከዋል';
 
   @override
-  String get requestsWantsToConnect => 'Wants to connect';
+  String get requestsWantsToConnect => 'መገናኘት ይፈልጋሉ';
 
   @override
-  String get requestsAccepted => 'Accepted';
+  String get requestsAccepted => 'ተቀባይነት አግኝቷል';
 
   @override
   String requestsBlock(Object id) {
-    return 'Block $id?';
+    return '$idን ያግዱ?';
   }
 
   @override
-  String get requestsNothingMoreFromThem => 'Nothing more from them reaches you. Their request and its messages go.';
+  String get requestsNothingMoreFromThem => 'ከእነሱ ምንም ተጨማሪ አይደርስዎትም። ጥያቄያቸውና መልእክቶቹ ይጠፋሉ።';
 
   @override
-  String get requestsRequests => 'Requests';
+  String get requestsRequests => 'ጥያቄዎች';
 
   @override
-  String get requestsNoRequests => 'No requests';
+  String get requestsNoRequests => 'ምንም ጥያቄ የለም';
 
   @override
-  String get requestsMessagesFromPeopleYou => 'Messages from people you have not added show up here first.';
+  String get requestsMessagesFromPeopleYou => 'ካላከሏቸው ሰዎች የሚመጡ መልእክቶች መጀመሪያ እዚህ ይታያሉ።';
 
   @override
-  String get commonAccept => 'Accept';
+  String get commonAccept => 'ተቀበል';
 
   @override
-  String get requestsDecline => 'Decline';
+  String get requestsDecline => 'አትቀበል';
 
   @override
-  String get restoreThatFileIsNot => 'That file is not a Kryfo backup';
+  String get restoreThatFileIsNot => 'ያ ፋይል የKryfo ምትኬ አይደለም';
 
   @override
-  String get restoreThisFileIsDamaged => 'This file is damaged and cannot be read';
+  String get restoreThisFileIsDamaged => 'ይህ ፋይል ተበላሽቷል፣ ሊነበብ አይችልም';
 
   @override
-  String get restoreTypeThePassphraseThe => 'Type the passphrase the file was made with';
+  String get restoreTypeThePassphraseThe => 'ፋይሉ የተሠራበትን የይለፍ ሐረግ ይተይቡ';
 
   @override
-  String get restoreReplaceTheAccountOn => 'Replace the account on this phone?';
+  String get restoreReplaceTheAccountOn => 'በዚህ ስልክ ላይ ያለውን መለያ ይተኩ?';
 
   @override
-  String get restoreReplaceTheAccountOnDesk => 'Replace the account on this computer?';
+  String get restoreReplaceTheAccountOnDesk => 'በዚህ ኮምፒውተር ላይ ያለውን መለያ ይተኩ?';
 
   @override
-  String get restoreWhatIsHereNow => 'What is here now, its identity, contacts and messages, goes. The file takes its place. This cannot be undone.';
+  String get restoreWhatIsHereNow => 'አሁን እዚህ ያለው፣ ማንነቱ፣ እውቂያዎቹ እና መልእክቶቹ ይጠፋሉ። ፋይሉ ቦታውን ይይዛል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get restoreReplaceIt => 'Replace it';
+  String get restoreReplaceIt => 'ተካው';
 
   @override
   String restoreCouldNotBeReleased(Object mine) {
-    return '@$mine could not be released';
+    return '@$mine ሊለቀቅ አልቻለም';
   }
 
   @override
   String restoreTheRegistryDidNot(Object mine) {
-    return 'The registry did not answer. If you go on, @$mine stays pointed at the identity this phone is about to lose. Anyone who adds it will be writing to nobody, and the name cannot be claimed again. Better to get online and try once more.';
+    return 'መዝገቡ ምላሽ አልሰጠም። ከቀጠሉ @$mine ይህ ስልክ ሊያጣው ወዳለው ማንነት እያመለከተ ይቀራል። የሚያክለው ማንኛውም ሰው ለማንም አይጽፍም፣ ስሙም እንደገና ሊያዝ አይችልም። መስመር ላይ ወጥተው አንድ ጊዜ ቢሞክሩ ይሻላል።';
   }
 
   @override
   String restoreTheRegistryDidNotDesk(Object mine) {
-    return 'The registry did not answer. If you go on, @$mine stays pointed at the identity this computer is about to lose. Anyone who adds it will be writing to nobody, and the name cannot be claimed again. Better to get online and try once more.';
+    return 'መዝገቡ ምላሽ አልሰጠም። ከቀጠሉ @$mine ይህ ኮምፒውተር ሊያጣው ወዳለው ማንነት እያመለከተ ይቀራል። የሚያክለው ማንኛውም ሰው ለማንም አይጽፍም፣ ስሙም እንደገና ሊያዝ አይችልም። መስመር ላይ ወጥተው አንድ ጊዜ ቢሞክሩ ይሻላል።';
   }
 
   @override
-  String get restoreRestoreAnyway => 'Restore anyway';
+  String get restoreRestoreAnyway => 'ቢሆንም ይመልሱ';
 
   @override
-  String get restoreNotYet => 'Not yet';
+  String get restoreNotYet => 'ገና ነው';
 
   @override
-  String get restoreRestored => 'Restored';
+  String get restoreRestored => 'ተመልሷል';
 
   @override
   String restoreKryfoWillCloseNow(Object haloId) {
-    return 'Kryfo will close now. Tap the icon to reopen as $haloId.';
+    return 'Kryfo አሁን ይዘጋል። እንደ $haloId እንደገና ለመክፈት አዶውን መታ ያድርጉ።';
   }
 
   @override
   String restoreKryfoWillCloseNowDesk(Object haloId) {
-    return 'Kryfo will close now. Start it again to open as $haloId.';
+    return 'Kryfo አሁን ይዘጋል። እንደ $haloId ለመክፈት እንደገና ያስጀምሩት።';
   }
 
   @override
-  String get restorePrivacyKept => 'Your privacy settings come back with it. PINs never travel: set them again in Settings.';
+  String get restorePrivacyKept => 'የግላዊነት ቅንብሮችዎ አብረው ይመለሳሉ። PINዎች በጭራሽ አይዛወሩም፦ በቅንብሮች እንደገና ያዘጋጇቸው።';
 
   @override
-  String get restoreCheckProtections => 'Settings aren\'t kept in a backup. Once Kryfo reopens, check Your protections in Settings.';
+  String get restoreCheckProtections => 'ቅንብሮች በምትኬ ውስጥ አይቀመጡም። Kryfo እንደገና ሲከፈት በቅንብሮች ውስጥ ጥበቃዎችዎን ያረጋግጡ።';
 
   @override
-  String get restoreReopenKryfo => 'Reopen Kryfo';
+  String get restoreReopenKryfo => 'Kryfoን እንደገና ይክፈቱ';
 
   @override
-  String get restoreTheRestoreDidNot => 'The restore did not finish. Nothing was changed';
+  String get restoreTheRestoreDidNot => 'መመለሱ አልተጠናቀቀም። ምንም አልተቀየረም';
 
   @override
-  String get restoreKryfoClosesRestoreAgain => 'Part of what was here is already replaced. Kryfo will close now. Open it again and restore the file once more.';
+  String get restoreKryfoClosesRestoreAgain => 'እዚህ የነበረው ከፊሉ አስቀድሞ ተተክቷል። Kryfo አሁን ይዘጋል። እንደገና ከፍተው ፋይሉን አንድ ጊዜ ደግሞ ይመልሱ።';
 
   @override
-  String get restoreThisIdentity => 'this identity';
+  String get restoreThisIdentity => 'ይህ ማንነት';
 
   @override
-  String get restoreMoveYourKryfoHere => 'Move your Kryfo here';
+  String get restoreMoveYourKryfoHere => 'Kryfoዎን ወደዚህ ያዛውሩ';
 
   @override
   String restoreThisBackupIsRestoring(Object name) {
-    return 'This backup is $name. Restoring it moves that identity to this device.';
+    return 'ይህ ምትኬ $name ነው። መመለሱ ያንን ማንነት ወደዚህ መሣሪያ ያዛውራል።';
   }
 
   @override
   String restoreThisBackupMadeOn(Object name, Object date, Object time) {
-    return 'This backup is $name, made on $date at $time. Restoring it moves that identity to this device.';
+    return 'ይህ ምትኬ $name ነው፣ በ$date በ$time የተሠራ። መመለሱ ያንን ማንነት ወደዚህ መሣሪያ ያዛውራል።';
   }
 
   @override
   String restoreItHoldsOfPhotos(Object mb) {
-    return 'It holds $mb of photos, voice notes and files. This may take a few minutes. Keep the app open.';
+    return '$mb ፎቶዎች፣ የድምፅ ማስታወሻዎች እና ፋይሎች ይዟል። ይህ ጥቂት ደቂቃዎች ሊወስድ ይችላል። መተግበሪያውን ክፍት ያድርጉት።';
   }
 
   @override
-  String get restoreWhatFollows => 'What follows';
+  String get restoreWhatFollows => 'አብሮ የሚመጣው';
 
   @override
-  String get restoreYourNameYourCode => 'Your name, your code, and every contact.';
+  String get restoreYourNameYourCode => 'ስምዎ፣ ኮድዎ እና እያንዳንዱ እውቂያ።';
 
   @override
-  String get restoreEveryConversationBackTo => 'Every conversation, back to the start.';
+  String get restoreEveryConversationBackTo => 'እያንዳንዱ ውይይት፣ ከመጀመሪያው።';
 
   @override
-  String get restoreYourPhotosVoiceNotes => 'Your photos, voice notes and files.';
+  String get restoreYourPhotosVoiceNotes => 'ፎቶዎችዎ፣ የድምፅ ማስታወሻዎችዎ እና ፋይሎችዎ።';
 
   @override
   String restoreYourPhotosVoiceNotesCount(int count) {
@@ -4523,111 +4526,111 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Your photos, voice notes and files · $countString.',
+      other: 'ፎቶዎችዎ፣ የድምፅ ማስታወሻዎችዎ እና ፋይሎችዎ · $countString።',
     );
     return '$_temp0';
   }
 
   @override
-  String get restoreYourOnionAddressSo => 'Your onion address, so people who reach you directly keep reaching you.';
+  String get restoreYourOnionAddressSo => 'የOnion አድራሻዎ፣ በቀጥታ የሚደርሱዎት ሰዎች መድረሳቸውን እንዲቀጥሉ።';
 
   @override
-  String get restoreAnythingSentToYou => 'Anything sent to you while the old phone was off, for fourteen days after it was sent.';
+  String get restoreAnythingSentToYou => 'አሮጌው ስልክ ጠፍቶ እያለ የተላከልዎት ማንኛውም ነገር፣ ከተላከ በኋላ እስከ አሥራ አራት ቀናት።';
 
   @override
-  String get restoreAnythingSentToYouDesk => 'Anything sent to you while the old device was off, for fourteen days after it was sent.';
+  String get restoreAnythingSentToYouDesk => 'አሮጌው መሣሪያ ጠፍቶ እያለ የተላከልዎት ማንኛውም ነገር፣ ከተላከ በኋላ እስከ አሥራ አራት ቀናት።';
 
   @override
-  String get restoreYourSupporterBadgeIf => 'Your supporter badge, if you have one.';
+  String get restoreYourSupporterBadgeIf => 'የደጋፊ ባጅዎ፣ ካለዎት።';
 
   @override
-  String get restoreWhatDoesnT => 'What doesn\'t';
+  String get restoreWhatDoesnT => 'የማይመጣው';
 
   @override
-  String get restoreTheOldPhoneStops => 'The old phone stops receiving the moment you send anything from here. The first message you send from this device is the last one the old phone can follow, and anything that reaches it after that is unreadable there and isn\'t waiting for you here either.';
+  String get restoreTheOldPhoneStops => 'ከዚህ ማንኛውንም ነገር እንደላኩ አሮጌው ስልክ መቀበል ያቆማል። ከዚህ መሣሪያ የሚልኩት የመጀመሪያ መልእክት አሮጌው ስልክ ሊከተለው የሚችለው የመጨረሻው ነው፣ ከዚያ በኋላ የሚደርሰው እዚያ ሊነበብ አይችልም፣ እዚህም አይጠብቅዎትም።';
 
   @override
-  String get restoreTheOldPhoneStopsDesk => 'The old device stops receiving the moment you send anything from here. The first message you send from this computer is the last one the old device can follow, and anything that reaches it after that is unreadable there and isn\'t waiting for you here either.';
+  String get restoreTheOldPhoneStopsDesk => 'ከዚህ ማንኛውንም ነገር እንደላኩ አሮጌው መሣሪያ መቀበል ያቆማል። ከዚህ ኮምፒውተር የሚልኩት የመጀመሪያ መልእክት አሮጌው መሣሪያ ሊከተለው የሚችለው የመጨረሻው ነው፣ ከዚያ በኋላ የሚደርሰው እዚያ ሊነበብ አይችልም፣ እዚህም አይጠብቅዎትም።';
 
   @override
-  String get restoreIfThePhoneThis => 'If the phone this file came from is still in use, stop using Kryfo on it before you carry on. Two phones on one Kryfo lose messages on both.';
+  String get restoreIfThePhoneThis => 'ይህ ፋይል የመጣበት ስልክ አሁንም ጥቅም ላይ ከሆነ ከመቀጠልዎ በፊት በእሱ ላይ Kryfoን መጠቀም ያቁሙ። በአንድ Kryfo ላይ ሁለት ስልኮች በሁለቱም ላይ መልእክቶችን ያጣሉ።';
 
   @override
-  String get restoreIfThePhoneThisDesk => 'If the device this file came from is still in use, stop using Kryfo on it before you carry on. Two devices on one Kryfo lose messages on both.';
+  String get restoreIfThePhoneThisDesk => 'ይህ ፋይል የመጣበት መሣሪያ አሁንም ጥቅም ላይ ከሆነ ከመቀጠልዎ በፊት በእሱ ላይ Kryfoን መጠቀም ያቁሙ። በአንድ Kryfo ላይ ሁለት መሣሪያዎች በሁለቱም ላይ መልእክቶችን ያጣሉ።';
 
   @override
-  String get restoreNotificationsNeedSettingUp => 'Notifications need setting up again on this device.';
+  String get restoreNotificationsNeedSettingUp => 'በዚህ መሣሪያ ላይ ማሳወቂያዎች እንደገና መዘጋጀት አለባቸው።';
 
   @override
-  String get restoreDeletedComeBack => 'Chats you deleted after this backup was made come back with it, and those contacts may see that you set up Kryfo again.';
+  String get restoreDeletedComeBack => 'ይህ ምትኬ ከተሠራ በኋላ የሰረዟቸው ውይይቶች አብረው ይመለሳሉ፣ እነዚያ እውቂያዎችም Kryfoን እንደገና እንዳዘጋጁ ሊያዩ ይችላሉ።';
 
   @override
-  String get restoreRoomsMayShow => 'Burner rooms may show messages that were removed, for a few days.';
+  String get restoreRoomsMayShow => 'ጊዜያዊ ክፍሎች የተወገዱ መልእክቶችን ለጥቂት ቀናት ሊያሳዩ ይችላሉ።';
 
   @override
-  String get restoreMoveItHere => 'Move it here';
+  String get restoreMoveItHere => 'ወደዚህ ያዛውሩት';
 
   @override
-  String get restoreNotNow => 'Not now';
+  String get restoreNotNow => 'አሁን አይደለም';
 
   @override
-  String get restoreRestore => 'Restore';
+  String get restoreRestore => 'መልስ';
 
   @override
-  String get restoreFromABackupFile => 'From a backup file';
+  String get restoreFromABackupFile => 'ከምትኬ ፋይል';
 
   @override
-  String get restoreABackupBringsBack => 'A backup brings back your identity and your contacts, and the messages that were on the phone when the file was made. Anything said since is not in it.';
+  String get restoreABackupBringsBack => 'ምትኬ ማንነትዎን፣ እውቂያዎችዎን እና ፋይሉ ሲሠራ በስልኩ ላይ የነበሩትን መልእክቶች ይመልሳል። ከዚያ በኋላ የተባለው በውስጡ የለም።';
 
   @override
-  String get restoreABackupBringsBackDesk => 'A backup brings back your identity and your contacts, and the messages that were on the device when the file was made. Anything said since is not in it.';
+  String get restoreABackupBringsBackDesk => 'ምትኬ ማንነትዎን፣ እውቂያዎችዎን እና ፋይሉ ሲሠራ በመሣሪያው ላይ የነበሩትን መልእክቶች ይመልሳል። ከዚያ በኋላ የተባለው በውስጡ የለም።';
 
   @override
-  String get restoreTheFile => 'The file';
+  String get restoreTheFile => 'ፋይሉ';
 
   @override
-  String get restorePickTheBackupFile => 'Pick the backup file';
+  String get restorePickTheBackupFile => 'የምትኬ ፋይሉን ይምረጡ';
 
   @override
-  String get restoreThePassphrase => 'The passphrase';
+  String get restoreThePassphrase => 'የይለፍ ሐረጉ';
 
   @override
-  String get restoreTheOneTheFile => 'The one the file was made with';
+  String get restoreTheOneTheFile => 'ፋይሉ የተሠራበት';
 
   @override
-  String get restoreWhatComesBack => 'What comes back';
+  String get restoreWhatComesBack => 'የሚመለሰው';
 
   @override
-  String get restoreChecking => 'Checking…';
+  String get restoreChecking => 'በማረጋገጥ ላይ…';
 
   @override
-  String get restoreCheckTheFile => 'Check the file';
+  String get restoreCheckTheFile => 'ፋይሉን አረጋግጥ';
 
   @override
-  String get restoreReleasingYourHandle => 'Releasing your handle…';
+  String get restoreReleasingYourHandle => 'የተጠቃሚ ስምዎን በመልቀቅ ላይ…';
 
   @override
   String restoreMoving(Object progress) {
-    return 'Moving… $progress';
+    return 'በማዛወር ላይ… $progress';
   }
 
   @override
-  String get restoreRestoring => 'Restoring…';
+  String get restoreRestoring => 'በመመለስ ላይ…';
 
   @override
-  String get restoreNotThisOne => 'Not this one';
+  String get restoreNotThisOne => 'ይህ አይደለም';
 
   @override
-  String get restoreStopRestore => 'Stop the restore';
+  String get restoreStopRestore => 'መመለሱን አቁም';
 
   @override
-  String get restoreDateUnknown => 'Date unknown';
+  String get restoreDateUnknown => 'ቀኑ አይታወቅም';
 
   @override
-  String get restoreAnIdentity => 'An identity';
+  String get restoreAnIdentity => 'አንድ ማንነት';
 
   @override
-  String get restoreMessagesSentOrReceived => 'Messages sent or received after that date are not in this file.';
+  String get restoreMessagesSentOrReceived => 'ከዚያ ቀን በኋላ የተላኩ ወይም የደረሱ መልእክቶች በዚህ ፋይል ውስጥ የሉም።';
 
   @override
   String restoreGb(Object bytes) {
@@ -4640,25 +4643,25 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get roomCreateCouldNotCreateThe => 'Could not create the room';
+  String get roomCreateCouldNotCreateThe => 'ክፍሉን መፍጠር አልተቻለም';
 
   @override
-  String get roomCreateBurnerRoom => 'Burner room';
+  String get roomCreateBurnerRoom => 'ጊዜያዊ ክፍል';
 
   @override
-  String get roomCreateARoomThatEnds => 'A room that ends. Everyone joins under a key made for it, and when it ends nothing is left on any phone.';
+  String get roomCreateARoomThatEnds => 'የሚያበቃ ክፍል። ሁሉም ለእሱ በተሠራ ቁልፍ ይቀላቀላሉ፣ ሲያበቃም በማንኛውም ስልክ ላይ ምንም አይቀርም።';
 
   @override
-  String get roomCreateARoomThatEndsDesk => 'A room that ends. Everyone joins under a key made for it, and when it ends nothing is left on any device.';
+  String get roomCreateARoomThatEndsDesk => 'የሚያበቃ ክፍል። ሁሉም ለእሱ በተሠራ ቁልፍ ይቀላቀላሉ፣ ሲያበቃም በማንኛውም መሣሪያ ላይ ምንም አይቀርም።';
 
   @override
-  String get roomCreateRoomName => 'Room name';
+  String get roomCreateRoomName => 'የክፍል ስም';
 
   @override
-  String get roomCreateEndsAfter => 'Ends after';
+  String get roomCreateEndsAfter => 'የሚያበቃው ከ';
 
   @override
-  String get roomCreateMemberCap => 'Member cap';
+  String get roomCreateMemberCap => 'የአባላት ገደብ';
 
   @override
   String roomCreateNoOnePastThe(int count) {
@@ -4668,7 +4671,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'No one past the first $countString',
+      other: 'ከመጀመሪያዎቹ $countString በኋላ ማንም',
     );
     return '$_temp0';
   }
@@ -4681,534 +4684,534 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Off. Anyone with the link, up to $countString',
+      other: 'ጠፍቷል። ሊንኩ ያለው ማንኛውም ሰው፣ እስከ $countString',
     );
     return '$_temp0';
   }
 
   @override
   String roomCreateThisRoomAndEverything(Object expiryWords) {
-    return 'This room and everything in it disappears in $expiryWords';
+    return 'ይህ ክፍልና በውስጡ ያለው ሁሉ በ$expiryWords ውስጥ ይጠፋል';
   }
 
   @override
-  String get roomCreateCreating => 'Creating...';
+  String get roomCreateCreating => 'በመፍጠር ላይ...';
 
   @override
-  String get roomCreateCreateRoom => 'Create room';
+  String get roomCreateCreateRoom => 'ክፍል ፍጠር';
 
   @override
-  String get roomLinkSendTheRoomTo => 'Send the room to';
+  String get roomLinkSendTheRoomTo => 'ክፍሉን ይላኩ ለ';
 
   @override
-  String get roomLinkTheyWillKnowThis => 'They will know this room came from you. Inside it they are a key like everyone else.';
+  String get roomLinkTheyWillKnowThis => 'ይህ ክፍል ከእርስዎ እንደመጣ ያውቃሉ። በውስጡ እንደሌሎች ሁሉ አንድ ቁልፍ ናቸው።';
 
   @override
-  String get roomLinkNoContactsYet => 'No contacts yet';
+  String get roomLinkNoContactsYet => 'ገና እውቂያዎች የሉም';
 
   @override
   String roomLinkEndsIn(Object time) {
-    return 'Ends in $time';
+    return 'በ$time ውስጥ ያበቃል';
   }
 
   @override
-  String get roomLinkAnyoneWithThisCan => 'Anyone with this can join until the room ends. They come in under a key made for this room, and see nothing sent before they arrived.';
+  String get roomLinkAnyoneWithThisCan => 'ይህ ያለው ማንኛውም ሰው ክፍሉ እስኪያበቃ ድረስ መቀላቀል ይችላል። ለዚህ ክፍል በተሠራ ቁልፍ ይገባሉ፣ ከመምጣታቸው በፊት የተላከውን ምንም አያዩም።';
 
   @override
-  String get roomLinkRoomLinkCopied => 'Room link copied';
+  String get roomLinkRoomLinkCopied => 'የክፍሉ ሊንክ ተቀድቷል';
 
   @override
-  String get roomLinkSendToAContact => 'Send to a contact';
+  String get roomLinkSendToAContact => 'ለእውቂያ ይላኩ';
 
   @override
-  String get roomLinkCopyRoomLink => 'Copy room link';
+  String get roomLinkCopyRoomLink => 'የክፍሉን ሊንክ ቅዳ';
 
   @override
-  String get savedVoiceNote => 'Voice note';
+  String get savedVoiceNote => 'የድምፅ ማስታወሻ';
 
   @override
-  String get savedPhoto => 'Photo';
+  String get savedPhoto => 'ፎቶ';
 
   @override
-  String get savedSaved => 'Saved';
+  String get savedSaved => 'የተቀመጡ';
 
   @override
-  String get savedNothingSavedYet => 'Nothing saved yet';
+  String get savedNothingSavedYet => 'ገና ምንም አልተቀመጠም';
 
   @override
-  String get savedChatGone => 'That chat is no longer on this phone';
+  String get savedChatGone => 'ያ ውይይት ከአሁን በኋላ በዚህ ስልክ ላይ የለም';
 
   @override
-  String get savedChatGoneDesk => 'That chat is no longer on this computer';
+  String get savedChatGoneDesk => 'ያ ውይይት ከአሁን በኋላ በዚህ ኮምፒውተር ላይ የለም';
 
   @override
-  String get savedLongPressAnyMessage => 'Long-press any message and tap save to keep it here.';
+  String get savedLongPressAnyMessage => 'እዚህ ለማስቀመጥ ማንኛውንም መልእክት ተጭነው ይያዙና አስቀምጥ የሚለውን መታ ያድርጉ።';
 
   @override
-  String get savedViewInChat => 'View in chat';
+  String get savedViewInChat => 'በውይይቱ ውስጥ ይመልከቱ';
 
   @override
-  String get savedPhoto2 => 'Photo';
+  String get savedPhoto2 => 'ፎቶ';
 
   @override
-  String get scanThatSNotA => 'That\'s not a Kryfo QR · keep pointing';
+  String get scanThatSNotA => 'ያ የKryfo QR አይደለም · ማቅናቱን ይቀጥሉ';
 
   @override
-  String get scanScanAKryfoQr => 'Scan a Kryfo QR';
+  String get scanScanAKryfoQr => 'የKryfo QR ይቃኙ';
 
   @override
-  String get scanFlash => 'Flash';
+  String get scanFlash => 'ብልጭታ';
 
   @override
-  String get scanPointAtAKryfo => 'Point at a Kryfo QR · nothing leaves your phone';
+  String get scanPointAtAKryfo => 'ወደ Kryfo QR ያቅኑ · ከስልክዎ ምንም አይወጣም';
 
   @override
-  String get scanFromGallery => 'Choose from gallery';
+  String get scanFromGallery => 'ከማዕከለ ስዕላት ይምረጡ';
 
   @override
-  String get scanChoosePicture => 'Choose a picture';
+  String get scanChoosePicture => 'ምስል ይምረጡ';
 
   @override
-  String get scanQrFound => 'QR code found';
+  String get scanQrFound => 'QR ኮድ ተገኝቷል';
 
   @override
-  String get scanPictureNoCode => 'No QR code in this picture. Try another one';
+  String get scanPictureNoCode => 'በዚህ ምስል ውስጥ QR ኮድ የለም። ሌላ ይሞክሩ';
 
   @override
-  String get scanPictureNotKryfo => 'That\'s a QR code, but not a Kryfo one';
+  String get scanPictureNotKryfo => 'ያ QR ኮድ ነው፣ ግን የKryfo አይደለም';
 
   @override
-  String get seenWhatWeCanSee => 'What we can see';
+  String get seenWhatWeCanSee => 'እኛ ማየት የምንችለው';
 
   @override
-  String get seenEveryMessengerClaimsPrivacy => 'Here is the list, by route, including the weak spots. Tap a row for the why.';
+  String get seenEveryMessengerClaimsPrivacy => 'ዝርዝሩ ይኸው፣ በመንገድ፣ ደካማ ጎኖቹን ጨምሮ። ምክንያቱን ለማየት አንድ ረድፍ መታ ያድርጉ።';
 
   @override
-  String get seenHonestAboutTheLast => 'The last rows are what the app lock, the wipe PIN and encrypted storage are for, and no tool saves you from someone holding your open phone. The full threat model is in THREAT_MODEL.md in the repo, written against LINDDUN. The code is open, so you can check all of this yourself.';
+  String get seenHonestAboutTheLast => 'የመጨረሻዎቹ ረድፎች የመተግበሪያ መቆለፊያ፣ የማጥፊያ PIN እና የተመሰጠረ ማከማቻ የተሠሩላቸው ናቸው፣ ክፍት ስልክዎን ከያዘ ሰው የሚያድንዎት ምንም መሣሪያ የለም። ሙሉው የስጋት ሞዴል በrepo ውስጥ በTHREAT_MODEL.md አለ፣ በLINDDUN መሠረት የተጻፈ። ኮዱ ክፍት ነው፣ ስለዚህ ይህን ሁሉ ራስዎ ማረጋገጥ ይችላሉ።';
 
   @override
-  String get seenHonestAboutTheLastDesk => 'The last rows are what the app lock, the wipe PIN and encrypted storage are for, and no tool saves you from someone sitting at your unlocked computer. The full threat model is in THREAT_MODEL.md in the repo, written against LINDDUN. The code is open, so you can check all of this yourself.';
+  String get seenHonestAboutTheLastDesk => 'የመጨረሻዎቹ ረድፎች የመተግበሪያ መቆለፊያ፣ የማጥፊያ PIN እና የተመሰጠረ ማከማቻ የተሠሩላቸው ናቸው፣ ክፍት በሆነው ኮምፒውተርዎ ላይ ከተቀመጠ ሰው የሚያድንዎት ምንም መሣሪያ የለም። ሙሉው የስጋት ሞዴል በrepo ውስጥ በTHREAT_MODEL.md አለ፣ በLINDDUN መሠረት የተጻፈ። ኮዱ ክፍት ነው፣ ስለዚህ ይህን ሁሉ ራስዎ ማረጋገጥ ይችላሉ።';
 
   @override
-  String get seenHidden => 'Hidden';
+  String get seenHidden => 'የተደበቀ';
 
   @override
-  String get seenNever => 'Never';
+  String get seenNever => 'በጭራሽ';
 
   @override
-  String get seenOnDevice => 'On device';
+  String get seenOnDevice => 'በመሣሪያው ላይ';
 
   @override
-  String get seenYours => 'Yours';
+  String get seenYours => 'የእርስዎ';
 
   @override
-  String get seenUnaudited => 'Unaudited';
+  String get seenUnaudited => 'ኦዲት አልተደረገም';
 
   @override
-  String get seenWhoYouTalkTo => 'Who you talk to';
+  String get seenWhoYouTalkTo => 'ከማን ጋር እንደሚያወሩ';
 
   @override
-  String get seenEachConversationGetsIts => 'Each conversation gets its own address, derived from both keys. A relay sees unrelated drop boxes, not a pair of people. On Fast our servers see your IP address on the drop boxes you use, and when both people in a chat use Fast, that two IP addresses share one.';
+  String get seenEachConversationGetsIts => 'እያንዳንዱ ውይይት ከሁለቱም ቁልፎች የተገኘ የራሱ አድራሻ ያገኛል። አስተላላፊው የሚያየው የማይገናኙ የማስቀመጫ ሳጥኖችን እንጂ የሁለት ሰዎች ጥንድን አይደለም። በፈጣን ላይ አገልጋዮቻችን በሚጠቀሙባቸው ሳጥኖች ላይ የIP አድራሻዎን ያያሉ፣ በአንድ ውይይት ያሉ ሁለቱም ፈጣንን ሲጠቀሙ ደግሞ ሁለት የIP አድራሻዎች አንድ ሳጥን እንደሚጋሩ ያያሉ።';
 
   @override
-  String get seenWhatYouSay => 'What you say';
+  String get seenWhatYouSay => 'የሚሉት';
 
   @override
-  String get seenEndToEndEncrypted => 'End to end encrypted with the signal double ratchet, then sealed again inside a gift wrap. We cannot read it.';
+  String get seenEndToEndEncrypted => 'በSignal double ratchet ከጫፍ እስከ ጫፍ የተመሰጠረ፣ ከዚያ በgift wrap ውስጥ እንደገና የታሸገ። ልናነበው አንችልም።';
 
   @override
-  String get seenYourIpAddress => 'Your ip address';
+  String get seenYourIpAddress => 'የIP አድራሻዎ';
 
   @override
-  String get seenYourContactGraph => 'Your contact graph';
+  String get seenYourContactGraph => 'የእውቂያዎችዎ ትስስር';
 
   @override
-  String get seenKryfoDoesNotScan => 'Kryfo does not scan your contacts. No phone number exists here to leak. On Fast our servers could piece some of it together from which IP addresses share drop boxes. They keep no record of it.';
+  String get seenKryfoDoesNotScan => 'Kryfo እውቂያዎችዎን አይቃኝም። እዚህ የሚያፈስ ስልክ ቁጥር የለም። በፈጣን ላይ አገልጋዮቻችን የትኞቹ የIP አድራሻዎች ሳጥኖችን እንደሚጋሩ በማየት ከፊሉን ሊያገናኙ ይችሉ ነበር። ምንም መዝገብ አይይዙም።';
 
   @override
-  String get seenIntroducer => 'Introducer';
+  String get seenIntroducer => 'አስተዋዋቂ';
 
   @override
-  String get seenWhenAContactIntroduces => 'When a contact introduces you to someone, that contact learns the two of you are now connected. Nobody else does. The relay sees ciphertext, and no server ever sees the graph.';
+  String get seenWhenAContactIntroduces => 'አንድ እውቂያ ከአንድ ሰው ጋር ሲያስተዋውቅዎት ያ እውቂያ ሁለታችሁ አሁን እንደተገናኛችሁ ያውቃል። ሌላ ማንም አያውቅም። አስተላላፊው የሚያየው የተመሰጠረ ጽሑፍ ብቻ ነው፣ ምንም አገልጋይ ትስስሩን በጭራሽ አያይም።';
 
   @override
-  String get seenTheScamShield => 'The scam shield';
+  String get seenTheScamShield => 'የማጭበርበር መከላከያ';
 
   @override
-  String get seenScamShieldRequestsOnly => 'Runs on your phone with rules that ship in the app. No network, no list downloads. It reads only message requests from strangers, never what a contact or a group sends you.';
+  String get seenScamShieldRequestsOnly => 'ከመተግበሪያው ጋር በሚመጡ ደንቦች በስልክዎ ላይ ይሠራል። አውታረ መረብ የለም፣ የዝርዝር ማውረድ የለም። የሚያነበው ከእንግዶች የሚመጡ የመልእክት ጥያቄዎችን ብቻ ነው፣ እውቂያ ወይም ቡድን የሚልክልዎትን በጭራሽ።';
 
   @override
-  String get seenScamShieldRequestsOnlyDesk => 'Runs on your computer with rules that ship in the app. No network, no list downloads. It reads only message requests from strangers, never what a contact or a group sends you.';
+  String get seenScamShieldRequestsOnlyDesk => 'ከመተግበሪያው ጋር በሚመጡ ደንቦች በኮምፒውተርዎ ላይ ይሠራል። አውታረ መረብ የለም፣ የዝርዝር ማውረድ የለም። የሚያነበው ከእንግዶች የሚመጡ የመልእክት ጥያቄዎችን ብቻ ነው፣ እውቂያ ወይም ቡድን የሚልክልዎትን በጭራሽ።';
 
   @override
-  String get seenBurnerRooms => 'Burner rooms';
+  String get seenBurnerRooms => 'ጊዜያዊ ክፍሎች';
 
   @override
-  String get seenRoomKeys => 'Room keys';
+  String get seenRoomKeys => 'የክፍል ቁልፎች';
 
   @override
-  String get seenYouJoinARoom => 'You join a room under a key made for it, so the people inside learn nothing that works elsewhere. Late joiners get no history. At expiry the keys, the messages and the media are destroyed.';
+  String get seenYouJoinARoom => 'ክፍልን የሚቀላቀሉት ለእሱ በተሠራ ቁልፍ ነው፣ ስለዚህ በውስጡ ያሉ ሰዎች ሌላ ቦታ የሚሠራ ምንም አያውቁም። ዘግይተው የሚገቡ ታሪክ አያገኙም። ጊዜው ሲያልፍ ቁልፎቹ፣ መልእክቶቹ እና ሚዲያው ይወድማሉ።';
 
   @override
-  String get seenLinkPreviews => 'Link previews';
+  String get seenLinkPreviews => 'የሊንክ ቅድመ እይታዎች';
 
   @override
-  String get seenOverTor => 'Over Tor';
+  String get seenOverTor => 'በTor';
 
   @override
-  String get seenAPreviewIsFetched => 'A preview is fetched by the sender, over Tor, and travels inside the encrypted message. The receiving phone makes no request. The website learns that someone using Tor asked for a page, and nothing else. No image is ever loaded, and a stranger\'s link stays plain text.';
+  String get seenAPreviewIsFetched => 'ቅድመ እይታ በላኪው በTor ይመጣል፣ በተመሰጠረው መልእክት ውስጥም ይጓዛል። የሚቀበለው ስልክ ምንም ጥያቄ አያቀርብም። ድረ ገጹ የሚያውቀው Tor የሚጠቀም ሰው ገጽ እንደጠየቀ ብቻ ነው። ምንም ምስል በጭራሽ አይጫንም፣ የእንግዳ ሊንክም ተራ ጽሑፍ ሆኖ ይቀራል።';
 
   @override
-  String get seenAPreviewIsFetchedDesk => 'A preview is fetched by the sender, over Tor, and travels inside the encrypted message. The receiving device makes no request. The website learns that someone using Tor asked for a page, and nothing else. No image is ever loaded, and a stranger\'s link stays plain text.';
+  String get seenAPreviewIsFetchedDesk => 'ቅድመ እይታ በላኪው በTor ይመጣል፣ በተመሰጠረው መልእክት ውስጥም ይጓዛል። የሚቀበለው መሣሪያ ምንም ጥያቄ አያቀርብም። ድረ ገጹ የሚያውቀው Tor የሚጠቀም ሰው ገጽ እንደጠየቀ ብቻ ነው። ምንም ምስል በጭራሽ አይጫንም፣ የእንግዳ ሊንክም ተራ ጽሑፍ ሆኖ ይቀራል።';
 
   @override
-  String get seenASeizedUnlockedPhone => 'A seized unlocked phone';
+  String get seenASeizedUnlockedPhone => 'የተያዘ ክፍት ስልክ';
 
   @override
-  String get seenASeizedUnlockedPhoneDesk => 'A seized unlocked computer';
+  String get seenASeizedUnlockedPhoneDesk => 'የተያዘ ክፍት ኮምፒውተር';
 
   @override
-  String get seenIfSomeoneHoldsYour => 'If someone holds your phone open, they read your messages. The app lock, wipe PIN and encrypted storage help before that point, not after it.';
+  String get seenIfSomeoneHoldsYour => 'አንድ ሰው ስልክዎን ክፍት አድርጎ ከያዘ መልእክቶችዎን ያነባል። የመተግበሪያ መቆለፊያ፣ የማጥፊያ PIN እና የተመሰጠረ ማከማቻ የሚረዱት ከዚያ በፊት ነው፣ በኋላ አይደለም።';
 
   @override
-  String get seenIfSomeoneHoldsYourDesk => 'If someone sits at your unlocked computer, they read your messages. The app lock, wipe PIN and encrypted storage help before that point, not after it.';
+  String get seenIfSomeoneHoldsYourDesk => 'አንድ ሰው ክፍት በሆነው ኮምፒውተርዎ ላይ ከተቀመጠ መልእክቶችዎን ያነባል። የመተግበሪያ መቆለፊያ፣ የማጥፊያ PIN እና የተመሰጠረ ማከማቻ የሚረዱት ከዚያ በፊት ነው፣ በኋላ አይደለም።';
 
   @override
-  String get seenTheCryptoItself => 'The crypto itself';
+  String get seenTheCryptoItself => 'ምስጠራው ራሱ';
 
   @override
-  String get seenTheRatchetAndStorage => 'The ratchet and storage layers are standard. The layer joining them is ours and no one independent has reviewed it. It is alpha software.';
+  String get seenTheRatchetAndStorage => 'የratchet እና የማከማቻ ንብርብሮቹ መደበኛ ናቸው። እነሱን የሚያገናኘው ንብርብር የእኛ ነው፣ ምንም ገለልተኛ አካል አልገመገመውም። የአልፋ ሶፍትዌር ነው።';
 
   @override
-  String get seenFast => 'Fast';
+  String get seenFast => 'ፈጣን';
 
   @override
-  String get settingsWipeKryfo => 'Wipe Kryfo?';
+  String get settingsWipeKryfo => 'Kryfoን ሙሉ በሙሉ ያጥፉ?';
 
   @override
-  String get settingsIdentityMessagesContactsAnd => 'Identity, messages, contacts and settings on this phone. Gone for good unless you have a backup.';
+  String get settingsIdentityMessagesContactsAnd => 'በዚህ ስልክ ላይ ያሉ ማንነት፣ መልእክቶች፣ እውቂያዎች እና ቅንብሮች። ምትኬ ከሌለዎት ለዘለቄታው ይጠፋሉ።';
 
   @override
-  String get settingsIdentityMessagesContactsAndDesk => 'Identity, messages, contacts and settings on this computer. Gone for good unless you have a backup.';
+  String get settingsIdentityMessagesContactsAndDesk => 'በዚህ ኮምፒውተር ላይ ያሉ ማንነት፣ መልእክቶች፣ እውቂያዎች እና ቅንብሮች። ምትኬ ከሌለዎት ለዘለቄታው ይጠፋሉ።';
 
   @override
-  String get commonContinue => 'Continue';
+  String get commonContinue => 'ቀጥል';
 
   @override
   String settingsTypeWipeToConfirm(Object word) {
-    return 'Type \'$word\' to confirm';
+    return 'ለማረጋገጥ \'$word\' ብለው ይተይቡ';
   }
 
   @override
-  String get settingsTheLastStepNothing => 'The last step. Nothing survives it.';
+  String get settingsTheLastStepNothing => 'የመጨረሻው ደረጃ። ምንም አይተርፍም።';
 
   @override
-  String get settingsWipeWord => 'wipe';
+  String get settingsWipeWord => 'አጥፋ';
 
   @override
-  String get settingsWipeKryfo2 => 'Wipe Kryfo';
+  String get settingsWipeKryfo2 => 'Kryfoን ሙሉ በሙሉ ያጥፉ';
 
   @override
-  String get settingsYourProtections => 'Your protections';
+  String get settingsYourProtections => 'ጥበቃዎችዎ';
 
   @override
-  String get settingsTorRouting => 'Tor routing';
+  String get settingsTorRouting => 'የTor መስመር';
 
   @override
-  String get settingsOffFastMode => 'Off · fast mode';
+  String get settingsOffFastMode => 'ጠፍቷል · ፈጣን ሁነታ';
 
   @override
-  String get settingsAppLock => 'App lock';
+  String get settingsAppLock => 'የመተግበሪያ መቆለፊያ';
 
   @override
-  String get settingsBlockedByAndroid => 'Blocked by Android';
+  String get settingsBlockedByAndroid => 'በAndroid ታግዷል';
 
   @override
-  String get settingsSpeedPrivacy => 'Speed & privacy';
+  String get settingsSpeedPrivacy => 'ፍጥነት እና ግላዊነት';
 
   @override
-  String get settingsFast => 'Fast';
+  String get settingsFast => 'ፈጣን';
 
   @override
-  String get settingsOnion3Hops => 'Onion · 3 hops';
+  String get settingsOnion3Hops => 'Onion · 3 እርከኖች';
 
   @override
   String settingsPreviewHidden(Object deliveryModeName) {
-    return '$deliveryModeName · preview hidden';
+    return '$deliveryModeName · ቅድመ እይታ ተደብቋል';
   }
 
   @override
   String settingsPreviewShown(Object deliveryModeName) {
-    return '$deliveryModeName · preview shown';
+    return '$deliveryModeName · ቅድመ እይታ ይታያል';
   }
 
   @override
-  String get settingsRunInBackground => 'Run in background';
+  String get settingsRunInBackground => 'በዳራ ይሥራ';
 
   @override
-  String get settingsSoMessagesArrive => 'So messages arrive';
+  String get settingsSoMessagesArrive => 'መልእክቶች እንዲደርሱ';
 
   @override
-  String get settingsTransport => 'Transport';
+  String get settingsTransport => 'ትራንስፖርት';
 
   @override
-  String get settingsWhatTheNetworkIs => 'What the network is doing';
+  String get settingsWhatTheNetworkIs => 'አውታረ መረቡ የሚያደርገው';
 
   @override
-  String get settingsBlocked => 'Blocked';
+  String get settingsBlocked => 'የታገዱ';
 
   @override
-  String get settingsAcceptIntroductions => 'Accept introductions';
+  String get settingsAcceptIntroductions => 'ማስተዋወቂያዎችን ተቀበል';
 
   @override
-  String get settingsFriendsCanIntroduceYou => 'Friends can introduce you to theirs';
+  String get settingsFriendsCanIntroduceYou => 'ጓደኞች ከሚያውቋቸው ጋር ሊያስተዋውቁዎት ይችላሉ';
 
   @override
-  String get settingsScamShield => 'Scam shield';
+  String get settingsScamShield => 'የማጭበርበር መከላከያ';
 
   @override
-  String get settingsScamShieldHint => 'Checked only on your phone, nothing leaves it';
+  String get settingsScamShieldHint => 'በስልክዎ ላይ ብቻ ይፈተሻል፣ ምንም አይወጣም';
 
   @override
-  String get settingsScamShieldHintDesk => 'Checked only on your computer, nothing leaves it';
+  String get settingsScamShieldHintDesk => 'በኮምፒውተርዎ ላይ ብቻ ይፈተሻል፣ ምንም አይወጣም';
 
   @override
-  String get typingNow => 'Typing';
+  String get typingNow => 'እየጻፉ ነው';
 
   @override
-  String get settingsTypingIndicator => 'Typing indicator';
+  String get settingsTypingIndicator => 'የመጻፍ አመልካች';
 
   @override
-  String get settingsTypingIndicatorHint => 'You both see when the other is typing. It goes straight to them over Tor, never through a relay.';
+  String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
 
   @override
-  String get settingsTypingOnionOnly => 'Available on the Onion route';
+  String get settingsTypingOnionOnly => 'በOnion መንገድ ይገኛል';
 
   @override
-  String get settingsTypingBridgesOff => 'Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.';
+  String get settingsTypingBridgesOff => 'ድልድዮች ሲጠቀሙ ጠፍቷል፦ ግንኙነትዎን የሚከታተል ሰው የመጻፍ ምልክቶቹን ሊያዛምድ ይችላል። ድልድዮች ሲጠፉ በራሱ ይመለሳል።';
 
   @override
-  String get settingsLightTheme => 'Light theme';
+  String get settingsLightTheme => 'ፈካ ያለ ገጽታ';
 
   @override
-  String get settingsSameProtectionBrighter => 'Same protection, brighter';
+  String get settingsSameProtectionBrighter => 'ያው ጥበቃ፣ የበለጠ ብሩህ';
 
   @override
-  String get settingsAppearance => 'Appearance';
+  String get settingsAppearance => 'መልክ';
 
   @override
-  String get settingsAccentColour => 'Accent colour';
+  String get settingsAccentColour => 'የትኩረት ቀለም';
 
   @override
-  String get settingsColoursAndWallpaper => 'Colours and wallpaper';
+  String get settingsColoursAndWallpaper => 'ቀለሞች እና ልጣፍ';
 
   @override
-  String get settingsAppLock2 => 'App lock';
+  String get settingsAppLock2 => 'የመተግበሪያ መቆለፊያ';
 
   @override
-  String get settingsYourPinAndA => 'Your PIN and Advanced protection';
+  String get settingsYourPinAndA => 'PINዎ እና የላቀ ጥበቃ';
 
   @override
-  String get settingsPinWipePin => 'PIN · wipe PIN';
+  String get settingsPinWipePin => 'PIN · የማጥፊያ PIN';
 
   @override
-  String get settingsBackUpIdentity => 'Back up identity';
+  String get settingsBackUpIdentity => 'ለማንነት ምትኬ ይያዙ';
 
   @override
-  String get settingsEncryptedFile => 'Encrypted file';
+  String get settingsEncryptedFile => 'የተመሰጠረ ፋይል';
 
   @override
-  String get settingsRestoreFromBackup => 'Restore from backup';
+  String get settingsRestoreFromBackup => 'ከምትኬ ይመልሱ';
 
   @override
-  String get settingsReplaceCurrent => 'Replace current';
+  String get settingsReplaceCurrent => 'ያለውን ይተካል';
 
   @override
-  String get settingsWhyKryfo => 'Why Kryfo';
+  String get settingsWhyKryfo => 'ለምን Kryfo';
 
   @override
-  String get settingsHowItProtectsYou => 'How it protects you';
+  String get settingsHowItProtectsYou => 'እንዴት እንደሚጠብቅዎት';
 
   @override
-  String get settingsResetMyInviteLink => 'Reset my invite link';
+  String get settingsResetMyInviteLink => 'የግብዣ ሊንኬን ዳግም አስጀምር';
 
   @override
-  String get settingsOldLinksAndCodes => 'Old links and codes stop working, for everyone';
+  String get settingsOldLinksAndCodes => 'አሮጌ ሊንኮች እና ኮዶች ለሁሉም መሥራት ያቆማሉ';
 
   @override
-  String get settingsResetInviteLink => 'Reset invite link?';
+  String get settingsResetInviteLink => 'የግብዣ ሊንኩን ዳግም ያስጀምሩ?';
 
   @override
-  String get settingsAnyoneWithAnOld => 'Anyone with an old code or link stops being able to reach you, on every route. People who have it but never used it will need a new one from you. Contacts, chats and history stay.';
+  String get settingsAnyoneWithAnOld => 'አሮጌ ኮድ ወይም ሊንክ ያለው ማንኛውም ሰው በየትኛውም መንገድ ሊደርስዎ አይችልም። ኖሯቸው ያልተጠቀሙበት ሰዎች ከእርስዎ አዲስ ያስፈልጋቸዋል። እውቂያዎች፣ ውይይቶች እና ታሪክ ይቀራሉ።';
 
   @override
-  String get settingsReset => 'Reset';
+  String get settingsReset => 'ዳግም አስጀምር';
 
   @override
-  String get settingsInviteResetShareThe => 'Invite reset · share the new code';
+  String get settingsInviteResetShareThe => 'ግብዣ ዳግም ተጀምሯል · አዲሱን ኮድ ያጋሩ';
 
   @override
-  String get settingsWhatWeCanSee => 'What we can see';
+  String get settingsWhatWeCanSee => 'እኛ ማየት የምንችለው';
 
   @override
-  String get settingsTheHonestList => 'The honest list';
+  String get settingsTheHonestList => 'ሐቀኛው ዝርዝር';
 
   @override
-  String get settingsVersion => 'Version';
+  String get settingsVersion => 'ስሪት';
 
   @override
-  String get settingsReportAnIssue => 'Report an issue';
+  String get settingsReportAnIssue => 'ችግር ያሳውቁ';
 
   @override
-  String get settingsReportInKryfo => 'Write in Kryfo';
+  String get settingsReportInKryfo => 'በKryfo ይጻፉ';
 
   @override
-  String get settingsReportInKryfoSub => 'The chat with Marios. You can write anonymously.';
+  String get settingsReportInKryfoSub => 'ከMarios ጋር ያለው ውይይት። ማንነትዎን ሳያሳውቁ መጻፍ ይችላሉ።';
 
   @override
-  String get settingsReportByEmail => 'Send an email';
+  String get settingsReportByEmail => 'ኢሜይል ይላኩ';
 
   @override
-  String get settingsReportByEmailSub => 'gnosiworks@proton.me, from your mail app';
+  String get settingsReportByEmailSub => 'gnosiworks@proton.me፣ ከኢሜይል መተግበሪያዎ';
 
   @override
-  String get settingsBugOrSecurityFlaw => 'Bug or security flaw';
+  String get settingsBugOrSecurityFlaw => 'ስህተት ወይም የደህንነት ጉድለት';
 
   @override
-  String get settingsOpenSource => 'Open source';
+  String get settingsOpenSource => 'ክፍት ምንጭ';
 
   @override
-  String get settingsLinkCopied => 'Link copied';
+  String get settingsLinkCopied => 'ሊንኩ ተቀድቷል';
 
   @override
-  String get settingsTheOfflineMapIn => 'The offline map in Tools is drawn from Natural Earth (public domain). Town names are from GeoNames, geonames.org, under CC BY 4.0.';
+  String get settingsTheOfflineMapIn => 'በመሣሪያዎች ውስጥ ያለው ከመስመር ውጪ ካርታ ከNatural Earth (የሕዝብ ንብረት) የተሳለ ነው። የከተማ ስሞች ከGeoNames፣ geonames.org፣ በCC BY 4.0 ስር ናቸው።';
 
   @override
-  String get settingsNotIndependentlyAuditedPre => 'Not independently audited. Alpha: good for testing, not yet for high-stakes use.';
+  String get settingsNotIndependentlyAuditedPre => 'በገለልተኛ ወገን ኦዲት አልተደረገም። አልፋ፦ ለሙከራ ጥሩ፣ ለከፍተኛ አደጋ አጠቃቀም ገና አይደለም።';
 
   @override
-  String get settingsFollowTitle => 'Follow GnosiWorks (developer)';
+  String get settingsFollowTitle => 'GnosiWorksን (ገንቢውን) ይከተሉ';
 
   @override
-  String get settingsFollowBrowserNote => 'Opens in your browser, outside Kryfo.';
+  String get settingsFollowBrowserNote => 'በአሳሽዎ ውስጥ፣ ከKryfo ውጪ ይከፈታል።';
 
   @override
-  String get settingsFollowOpen => 'Open';
+  String get settingsFollowOpen => 'ክፈት';
 
   @override
   String settingsFollowOn(Object name) {
-    return 'Follow on $name, outside Kryfo';
+    return 'በ$name ይከተሉ፣ ከKryfo ውጪ';
   }
 
   @override
-  String get settingsDangerZone => 'Danger zone';
+  String get settingsDangerZone => 'የአደጋ ቀጠና';
 
   @override
-  String get settingsWipeKryfoFromThis => 'Wipe Kryfo from this phone';
+  String get settingsWipeKryfoFromThis => 'Kryfoን ከዚህ ስልክ ሙሉ በሙሉ ያጥፉ';
 
   @override
-  String get settingsWipeKryfoFromThisDesk => 'Wipe Kryfo from this computer';
+  String get settingsWipeKryfoFromThisDesk => 'Kryfoን ከዚህ ኮምፒውተር ሙሉ በሙሉ ያጥፉ';
 
   @override
-  String get toolsMoreTools => 'More tools';
+  String get toolsMoreTools => 'ተጨማሪ መሣሪያዎች';
 
   @override
-  String get toolsMakeAPrivateQr => 'Make a private QR code';
+  String get toolsMakeAPrivateQr => 'የግል QR ኮድ ይሥሩ';
 
   @override
-  String get toolsLinksWiFiContacts => 'Links, Wi-Fi, contacts and more. Made offline';
+  String get toolsLinksWiFiContacts => 'ሊንኮች፣ Wi-Fi፣ እውቂያዎች እና ሌሎችም። ከመስመር ውጪ የሚሠሩ';
 
   @override
-  String get toolsLockAFile => 'Lock a file';
+  String get toolsLockAFile => 'ፋይል ይቆልፉ';
 
   @override
-  String get toolsWithAPasswordOpens => 'With a password. Opens anywhere with age';
+  String get toolsWithAPasswordOpens => 'በይለፍ ቃል። በage የትም ይከፈታል';
 
   @override
-  String get toolsOpenALockedFile => 'Open a locked file';
+  String get toolsOpenALockedFile => 'የተቆለፈ ፋይል ይክፈቱ';
 
   @override
-  String get toolsAnyAgeFileSomeone => 'Any .age file someone sent you';
+  String get toolsAnyAgeFileSomeone => 'አንድ ሰው የላከልዎት ማንኛውም .age ፋይል';
 
   @override
-  String get toolsWorksOfflineNoContacts => 'Works offline · no contacts needed';
+  String get toolsWorksOfflineNoContacts => 'ከመስመር ውጪ ይሠራል · እውቂያ አያስፈልግም';
 
   @override
-  String get toolsUsefulFrom => 'Useful from';
+  String get toolsUsefulFrom => 'ጠቃሚ ከ';
 
   @override
-  String get toolsTheFirstMinute => 'the first minute.';
+  String get toolsTheFirstMinute => 'የመጀመሪያው ደቂቃ ጀምሮ።';
 
   @override
-  String get toolsEverythingHereHappensOn => 'Everything here happens on this phone. Nothing is uploaded, and nobody else has to be on Kryfo.';
+  String get toolsEverythingHereHappensOn => 'እዚህ ያለው ሁሉ በዚህ ስልክ ላይ ይከናወናል። ምንም አይሰቀልም፣ ሌላ ማንም Kryfo ላይ መሆን አያስፈልገውም።';
 
   @override
-  String get toolsEverythingHereHappensOnDesk => 'Everything here happens on this computer. Nothing is uploaded, and nobody else has to be on Kryfo.';
+  String get toolsEverythingHereHappensOnDesk => 'እዚህ ያለው ሁሉ በዚህ ኮምፒውተር ላይ ይከናወናል። ምንም አይሰቀልም፣ ሌላ ማንም Kryfo ላይ መሆን አያስፈልገውም።';
 
   @override
-  String get toolsPhotoCleaner => 'Photo cleaner';
+  String get toolsPhotoCleaner => 'የፎቶ ማጽጃ';
 
   @override
-  String get toolsRemovesHiddenInfo => 'Removes hidden info (metadata) like place, time and phone model';
+  String get toolsRemovesHiddenInfo => 'እንደ ቦታ፣ ሰዓት እና የስልክ ሞዴል ያሉ የተደበቀ መረጃዎችን (ሜታዳታ) ያስወግዳል';
 
   @override
-  String get toolsPickAPhotoAnd => 'Pick a photo or video to see what it gives away, then remove all of it with one tap. You can also share one to Kryfo from your gallery.';
+  String get toolsPickAPhotoAnd => 'የሚገልጠውን ለማየት ፎቶ ወይም ቪዲዮ ይምረጡ፣ ከዚያ በአንድ መታ ሁሉንም ያስወግዱ። ከማዕከለ ስዕላትዎም ወደ Kryfo ማጋራት ይችላሉ።';
 
   @override
-  String get toolsPickAPhotoAndDesk => 'Pick a photo or video to see what it gives away, then remove all of it with one click. You can also drop one here, or paste it.';
+  String get toolsPickAPhotoAndDesk => 'የሚገልጠውን ለማየት ፎቶ ወይም ቪዲዮ ይምረጡ፣ ከዚያ በአንድ ጠቅታ ሁሉንም ያስወግዱ። እዚህ መጣልም ወይም መለጠፍም ይችላሉ።';
 
   @override
-  String get toolsPickAPhoto => 'Pick a photo';
+  String get toolsPickAPhoto => 'ፎቶ ይምረጡ';
 
   @override
-  String get toolsVideo => 'Video';
+  String get toolsVideo => 'ቪዲዮ';
 
   @override
-  String get transportTransport => 'Transport';
+  String get transportTransport => 'ትራንስፖርት';
 
   @override
-  String get transportNothingHereLeavesThe => 'Nothing here leaves the phone. It is the same state the engine uses to decide what to do.';
+  String get transportNothingHereLeavesThe => 'እዚህ ያለ ምንም ነገር ከስልኩ አይወጣም። ሞተሩ ምን እንደሚያደርግ ለመወሰን የሚጠቀምበት ያው ሁኔታ ነው።';
 
   @override
-  String get transportNothingHereLeavesTheDesk => 'Nothing here leaves the computer. It is the same state the engine uses to decide what to do.';
+  String get transportNothingHereLeavesTheDesk => 'እዚህ ያለ ምንም ነገር ከኮምፒውተሩ አይወጣም። ሞተሩ ምን እንደሚያደርግ ለመወሰን የሚጠቀምበት ያው ሁኔታ ነው።';
 
   @override
-  String get transportStayingAlive => 'Staying alive';
+  String get transportStayingAlive => 'ንቁ ሆኖ መቆየት';
 
   @override
-  String get transportCanSend => 'Can send';
+  String get transportCanSend => 'መላክ ይችላል';
 
   @override
-  String get commonYes => 'Yes';
+  String get commonYes => 'አዎ';
 
   @override
-  String get transportNotYet => 'Not yet';
+  String get transportNotYet => 'ገና ነው';
 
   @override
-  String get transportOnline => 'Online';
+  String get transportOnline => 'በመስመር ላይ';
 
   @override
-  String get transportOffline => 'Offline';
+  String get transportOffline => 'ከመስመር ውጪ';
 
   @override
-  String get transportQueuedToSend => 'Queued to send';
+  String get transportQueuedToSend => 'ለመላክ ተሰልፏል';
 
   @override
-  String get transportOnionPublished => 'Onion published';
+  String get transportOnionPublished => 'Onion ታትሟል';
 
   @override
   String transportYes(Object uploads) {
-    return 'Yes ($uploads)';
+    return 'አዎ ($uploads)';
   }
 
   @override
   String transportTryingS(Object pubFor) {
-    return 'Trying ${pubFor}s';
+    return 'በመሞከር ላይ $pubFor ሰከንድ';
   }
 
   @override
   String transportBenchedS(Object r) {
-    return 'Benched ${r}s';
+    return 'ለ$r ሰከንድ ቆሟል';
   }
 
   @override
@@ -5219,109 +5222,109 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString fails',
-      one: '$countString fail',
+      other: '$countString ውድቀቶች',
+      one: '$countString ውድቀት',
     );
     return '$_temp0';
   }
 
   @override
-  String get transportOk => 'OK';
+  String get transportOk => 'እሺ';
 
   @override
-  String get transportRelaySubscriptions => 'Relay subscriptions';
+  String get transportRelaySubscriptions => 'የአስተላላፊ ምዝገባዎች';
 
   @override
-  String get transportLastSent => 'Last sent';
+  String get transportLastSent => 'ለመጨረሻ ጊዜ የተላከ';
 
   @override
-  String get transportNever => 'Never';
+  String get transportNever => 'በጭራሽ';
 
   @override
   String transportSAgo(Object sx) {
-    return '${sx}s ago';
+    return 'ከ$sx ሰከንድ በፊት';
   }
 
   @override
-  String get transportLastReceived => 'Last received';
+  String get transportLastReceived => 'ለመጨረሻ ጊዜ የደረሰ';
 
   @override
   String transportSAgo2(Object rx) {
-    return '${rx}s ago';
+    return 'ከ$rx ሰከንድ በፊት';
   }
 
   @override
-  String get transportWithNoContactsThe => 'With no contacts the app subscribes to no relay addresses, so no message can reach you. Scan someone to fix it.';
+  String get transportWithNoContactsThe => 'እውቂያ ከሌለ መተግበሪያው ለምንም የአስተላላፊ አድራሻ አይመዘገብም፣ ስለዚህ ምንም መልእክት ሊደርስዎ አይችልም። ለማስተካከል አንድ ሰው ይቃኙ።';
 
   @override
-  String get transportWithNoContactsTheDesk => 'With no contacts the app subscribes to no relay addresses, so no message can reach you. Add someone to fix it.';
+  String get transportWithNoContactsTheDesk => 'እውቂያ ከሌለ መተግበሪያው ለምንም የአስተላላፊ አድራሻ አይመዘገብም፣ ስለዚህ ምንም መልእክት ሊደርስዎ አይችልም። ለማስተካከል አንድ ሰው ያክሉ።';
 
   @override
-  String get transportSendAnythingWaitingNow => 'Send anything waiting, now';
+  String get transportSendAnythingWaitingNow => 'የሚጠብቀውን ሁሉ አሁን ላክ';
 
   @override
-  String get transportSending => 'Sending…';
+  String get transportSending => 'በመላክ ላይ…';
 
   @override
-  String get transportNothingLeftWaiting => 'Nothing left waiting';
+  String get transportNothingLeftWaiting => 'የሚጠብቅ ምንም አልቀረም';
 
   @override
   String transportStillWaiting(Object count) {
-    return 'Still waiting: $count';
+    return 'አሁንም በመጠበቅ ላይ፦ $count';
   }
 
   @override
-  String get transportOff => 'Off';
+  String get transportOff => 'ጠፍቷል';
 
   @override
-  String get transportStarting => 'Starting';
+  String get transportStarting => 'በመጀመር ላይ';
 
   @override
-  String get transportBootstrapped => 'Bootstrapped';
+  String get transportBootstrapped => 'ተጀምሯል';
 
   @override
-  String get transportPublishingAddress => 'Publishing address';
+  String get transportPublishingAddress => 'አድራሻ በማሳተም ላይ';
 
   @override
-  String get transportReachable => 'Reachable';
+  String get transportReachable => 'ሊደረስ ይችላል';
 
   @override
-  String get transportOurRelayOnion => 'Our relay (onion)';
+  String get transportOurRelayOnion => 'የእኛ አስተላላፊ (Onion)';
 
   @override
-  String get transportNever2 => 'never';
+  String get transportNever2 => 'በጭራሽ';
 
   @override
-  String get transportJustNow => 'Just now';
+  String get transportJustNow => 'አሁን';
 
   @override
   String transportMAgo(Object inMinutes) {
-    return '${inMinutes}m ago';
+    return 'ከ$inMinutes ደ በፊት';
   }
 
   @override
   String transportHAgo(Object inHours) {
-    return '${inHours}h ago';
+    return 'ከ$inHours ሰ በፊት';
   }
 
   @override
   String transportDAgo(Object inDays) {
-    return '${inDays}d ago';
+    return 'ከ$inDays ቀ በፊት';
   }
 
   @override
   String transportM(Object inMinutes) {
-    return '${inMinutes}m';
+    return '$inMinutes ደ';
   }
 
   @override
   String transportHM(Object inHours, Object d) {
-    return '${inHours}h ${d}m';
+    return '$inHours ሰ $d ደ';
   }
 
   @override
   String transportD(Object inDays) {
-    return '${inDays}d';
+    return '$inDays ቀ';
   }
 
   @override
@@ -5330,134 +5333,134 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get transportYesCheckedJustNow => 'Yes · checked just now';
+  String get transportYesCheckedJustNow => 'አዎ · አሁን ተፈትሿል';
 
   @override
   String transportNoLast(Object ago) {
-    return 'No · last $ago';
+    return 'አይ · የመጨረሻ $ago';
   }
 
   @override
-  String get transportLastMessageIn => 'Last message in';
+  String get transportLastMessageIn => 'የመጨረሻው የገባ መልእክት';
 
   @override
-  String get transportBatteryExemption => 'Battery exemption';
+  String get transportBatteryExemption => 'የባትሪ ልዩ ፈቃድ';
 
   @override
-  String get transportUnknown => 'Unknown';
+  String get transportUnknown => 'አይታወቅም';
 
   @override
-  String get transportExempt => 'Exempt';
+  String get transportExempt => 'ልዩ ፈቃድ አለው';
 
   @override
-  String get transportNotExemptTapTo => 'Not exempt · tap to fix';
+  String get transportNotExemptTapTo => 'ልዩ ፈቃድ የለውም · ለማስተካከል መታ ያድርጉ';
 
   @override
-  String get transportProcessUp => 'Process up';
+  String get transportProcessUp => 'ሂደቱ እየሠራ ነው';
 
   @override
-  String get transportLastStop => 'Last stop';
+  String get transportLastStop => 'የመጨረሻ ማቆም';
 
   @override
-  String get transportStopKilled => 'Killed by the system';
+  String get transportStopKilled => 'በሥርዓቱ ተዘግቷል';
 
   @override
-  String get transportStopLowMemory => 'Low memory';
+  String get transportStopLowMemory => 'ማህደረ ትውስታ አንሷል';
 
   @override
-  String get transportStopCrashed => 'Crashed';
+  String get transportStopCrashed => 'ተበላሽቷል';
 
   @override
-  String get transportStopNotResponding => 'Not responding';
+  String get transportStopNotResponding => 'ምላሽ እየሰጠ አይደለም';
 
   @override
-  String get transportStopByYou => 'Stopped by you';
+  String get transportStopByYou => 'በእርስዎ ቆሟል';
 
   @override
-  String get transportStopByPhone => 'Stopped by the phone';
+  String get transportStopByPhone => 'በስልኩ ቆሟል';
 
   @override
-  String get transportStopBySecurityApp => 'Stopped by the security app';
+  String get transportStopBySecurityApp => 'በደህንነት መተግበሪያ ቆሟል';
 
   @override
-  String get transportStopUpdated => 'Updated';
+  String get transportStopUpdated => 'ተዘምኗል';
 
   @override
-  String get transportStopBySystem => 'Stopped by the system';
+  String get transportStopBySystem => 'በሥርዓቱ ቆሟል';
 
   @override
-  String get transportStopTooMuch => 'Used too much';
+  String get transportStopTooMuch => 'ከልክ በላይ ተጠቅሟል';
 
   @override
-  String get transportStopPermission => 'Permission changed';
+  String get transportStopPermission => 'ፈቃድ ተቀይሯል';
 
   @override
-  String get transportStopClosedItself => 'Closed itself';
+  String get transportStopClosedItself => 'ራሱን ዘግቷል';
 
   @override
-  String get transportStopOther => 'Stopped';
+  String get transportStopOther => 'ቆሟል';
 
   @override
   String transportEngine(Object mb, Object mb2) {
-    return '$mb · engine $mb2';
+    return '$mb · ሞተር $mb2';
   }
 
   @override
-  String get transportLastRelayArrival => 'Last relay arrival';
+  String get transportLastRelayArrival => 'ከአስተላላፊ የመጨረሻ መድረስ';
 
   @override
-  String get transportLastCheckIn => 'Last check-in';
+  String get transportLastCheckIn => 'የመጨረሻ ፍተሻ';
 
   @override
-  String get transportNoneYet => 'None yet';
+  String get transportNoneYet => 'ገና የለም';
 
   @override
-  String get transportLastTorReconnect => 'Last Tor reconnect';
+  String get transportLastTorReconnect => 'የTor የመጨረሻ ዳግም ግንኙነት';
 
   @override
-  String get transportCatchUpByRelay => 'Catch-up by relay';
+  String get transportCatchUpByRelay => 'በአስተላላፊ ማካካሻ';
 
   @override
-  String get transportControlPort => 'Control port';
+  String get transportControlPort => 'የቁጥጥር port';
 
   @override
-  String get transportReconnects => 'Reconnects';
+  String get transportReconnects => 'ዳግም ግንኙነቶች';
 
   @override
-  String get transportWhyNetwork => 'Network change';
+  String get transportWhyNetwork => 'የአውታረ መረብ ለውጥ';
 
   @override
-  String get transportWhyHand => 'By hand';
+  String get transportWhyHand => 'በእጅ';
 
   @override
-  String get transportWhyRelays => 'No relay answered';
+  String get transportWhyRelays => 'ምንም አስተላላፊ አልመለሰም';
 
   @override
-  String get transportWhyStall => 'Start stalled';
+  String get transportWhyStall => 'ጅምሩ ቆሟል';
 
   @override
-  String get transportWhyTorOff => 'Tor was off';
+  String get transportWhyTorOff => 'Tor ጠፍቶ ነበር';
 
   @override
-  String get transportWhyDialer => 'No relay for 3 minutes';
+  String get transportWhyDialer => 'ለ3 ደቂቃዎች አስተላላፊ የለም';
 
   @override
-  String get transportWhyOnion => 'Back on onion';
+  String get transportWhyOnion => 'ወደ Onion ተመልሷል';
 
   @override
-  String get transportWhyBridges => 'Bridge change';
+  String get transportWhyBridges => 'የድልድይ ለውጥ';
 
   @override
-  String get transportWhyAuto => 'Automatic';
+  String get transportWhyAuto => 'ራስ-ሰር';
 
   @override
-  String get transportWhyOffline => 'No network';
+  String get transportWhyOffline => 'አውታረ መረብ የለም';
 
   @override
-  String get transportWhyCircuits => 'New circuits';
+  String get transportWhyCircuits => 'አዲስ ሰርኪቶች';
 
   @override
-  String get transportWhyOther => 'Other';
+  String get transportWhyOther => 'ሌላ';
 
   @override
   String transportDialsTimeouts(int dials, int timeouts) {
@@ -5469,51 +5472,51 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       dials,
       locale: localeName,
-      other: '$dialsString dials',
-      one: '$dialsString dial',
+      other: '$dialsString ሙከራዎች',
+      one: '$dialsString ሙከራ',
     );
     String _temp1 = intl.Intl.pluralLogic(
       timeouts,
       locale: localeName,
-      other: '$timeoutsString timeouts',
-      one: '$timeoutsString timeout',
+      other: '$timeoutsString ጊዜ ማለፎች',
+      one: '$timeoutsString ጊዜ ማለፍ',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get transportJobRuns => 'Job runs';
+  String get transportJobRuns => 'የjob ሩጫዎች';
 
   @override
   String transportLast(Object jobRuns, Object ago) {
-    return '$jobRuns · last $ago';
+    return '$jobRuns · የመጨረሻ $ago';
   }
 
   @override
-  String get transportQuietStretches => 'Quiet stretches';
+  String get transportQuietStretches => 'ጸጥ ያሉ ጊዜያት';
 
   @override
-  String get transportNone => 'None';
+  String get transportNone => 'የለም';
 
   @override
-  String get transportClearThisRecord => 'Clear this record';
+  String get transportClearThisRecord => 'ይህን መዝገብ አጽዳ';
 
   @override
-  String get transportNothingYetThisProcess => 'Nothing yet this process';
+  String get transportNothingYetThisProcess => 'በዚህ ሂደት ገና ምንም የለም';
 
   @override
   String transportM2(Object mins) {
-    return '${mins}m';
+    return '$mins ደ';
   }
 
   @override
   String transportHM2(Object mins, Object mins2) {
-    return '${mins}h ${mins2}m';
+    return '$mins ሰ $mins2 ደ';
   }
 
   @override
   String transportTo(Object t, Object t2) {
-    return '$t to $t2';
+    return '$t እስከ $t2';
   }
 
   @override
@@ -5524,110 +5527,110 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Vouched by $countString',
-      one: 'Vouched by',
+      other: '$countString የመሰከሩለት',
+      one: 'የመሰከሩለት',
     );
     return '$_temp0';
   }
 
   @override
-  String get wallpaperAtmosphere => 'Atmosphere';
+  String get wallpaperAtmosphere => 'ድባብ';
 
   @override
-  String get wallpaperJustForYouThey => 'Just for you. They see their own.';
+  String get wallpaperJustForYouThey => 'ለእርስዎ ብቻ። እነሱ የራሳቸውን ያያሉ።';
 
   @override
-  String get wallpaperYourPhoto => 'Your photo';
+  String get wallpaperYourPhoto => 'የእርስዎ ፎቶ';
 
   @override
-  String get wallpaperDefault => 'Default';
+  String get wallpaperDefault => 'ነባሪ';
 
   @override
-  String get wallpaperDim => 'Dim wallpaper';
+  String get wallpaperDim => 'ልጣፉን አደብዝዝ';
 
   @override
-  String get wallpaperNotSet => 'The wallpaper was not set. Try again.';
+  String get wallpaperNotSet => 'ልጣፉ አልተዘጋጀም። እንደገና ይሞክሩ።';
 
   @override
-  String get wallpaperFromYourPhotos => 'From your photos';
+  String get wallpaperFromYourPhotos => 'ከፎቶዎችዎ';
 
   @override
-  String get wallpaperKeepIt => 'Keep it';
+  String get wallpaperKeepIt => 'ያስቀምጡት';
 
   @override
-  String get whyKryfoWhyKryfo => 'Why Kryfo';
+  String get whyKryfoWhyKryfo => 'ለምን Kryfo';
 
   @override
-  String get whyKryfoKryfoKreeFoGreek => 'Kryfo · KREE-fo · greek for hidden.\nA quiet place to talk, built so no one is watching.';
+  String get whyKryfoKryfoKreeFoGreek => 'Kryfo · ክሪ-ፎ · በግሪክኛ «የተደበቀ»።\nማንም እንዳይከታተል ተደርጎ የተሠራ የጸጥታ መወያያ ቦታ።';
 
   @override
-  String get whyKryfoRoutedThroughTor => 'Routed through Tor';
+  String get whyKryfoRoutedThroughTor => 'በTor በኩል';
 
   @override
-  String get whyKryfoByDefaultEveryMessage => 'By default every message travels through Tor, a chain of relays. No one, not us and not your network, can see who you talk to or where you are.';
+  String get whyKryfoByDefaultEveryMessage => 'በነባሪ እያንዳንዱ መልእክት በTor፣ በአስተላላፊዎች ሰንሰለት በኩል ይጓዛል። ማንም፣ እኛም ሆንን አውታረ መረብዎ፣ ከማን ጋር እንደሚያወሩ ወይም የት እንዳሉ ማየት አይችልም።';
 
   @override
-  String get whyKryfoEndToEndEncrypted => 'End-to-end encrypted';
+  String get whyKryfoEndToEndEncrypted => 'ከጫፍ እስከ ጫፍ የተመሰጠረ';
 
   @override
-  String get whyKryfoMessagesAreSealedWith => 'Messages are sealed with keys only you and the person you are talking to hold. We cannot read them.';
+  String get whyKryfoMessagesAreSealedWith => 'መልእክቶች እርስዎ እና የሚያወሩት ሰው ብቻ በያዟቸው ቁልፎች ይታሸጋሉ። ልናነባቸው አንችልም።';
 
   @override
-  String get whyKryfoNoServersHoldingYour => 'No servers holding your life';
+  String get whyKryfoNoServersHoldingYour => 'ሕይወትዎን የሚይዙ አገልጋዮች የሉም';
 
   @override
-  String get whyKryfoNoAccountNoPhone => 'No account, no phone number, no central server storing your chats. They live on this phone, encrypted at rest.';
+  String get whyKryfoNoAccountNoPhone => 'መለያ የለም፣ ስልክ ቁጥር የለም፣ ውይይቶችዎን የሚያከማች ማዕከላዊ አገልጋይ የለም። በዚህ ስልክ ላይ ተመስጥረው ይኖራሉ።';
 
   @override
-  String get whyKryfoNoAccountNoPhoneDesk => 'No account, no phone number, no central server storing your chats. They live on this computer, encrypted at rest.';
+  String get whyKryfoNoAccountNoPhoneDesk => 'መለያ የለም፣ ስልክ ቁጥር የለም፣ ውይይቶችዎን የሚያከማች ማዕከላዊ አገልጋይ የለም። በዚህ ኮምፒውተር ላይ ተመስጥረው ይኖራሉ።';
 
   @override
-  String get whyKryfoNothingLeaks => 'Nothing leaks';
+  String get whyKryfoNothingLeaks => 'ምንም አያፈስም';
 
   @override
-  String get whyKryfoNoReceiptsTyping => 'No read receipts, no contact list uploaded. Typing shows only to the person you write to, straight over Tor, never through a server. Most apps leak metadata. Kryfo is built not to.';
+  String get whyKryfoNoReceiptsTyping => 'የንባብ ደረሰኝ የለም፣ የእውቂያ ዝርዝር አይሰቀልም። መጻፍዎ የሚታየው ለሚጽፉለት ሰው ብቻ ነው፣ በቀጥታ በTor፣ በአገልጋይ በጭራሽ። አብዛኞቹ መተግበሪያዎች ሜታዳታ ያፈሳሉ። Kryfo እንዳያፈስ ተደርጎ ተሠርቷል።';
 
   @override
-  String get whyKryfoVerifyItIsReally => 'Verify it is really them';
+  String get whyKryfoVerifyItIsReally => 'በእርግጥ እነሱ መሆናቸውን ያረጋግጡ';
 
   @override
-  String get whyKryfoCompareASafetyNumber => 'Compare a safety number in person or over a channel you trust, so you know no one is impersonating your contact.';
+  String get whyKryfoCompareASafetyNumber => 'ማንም እውቂያዎን እንደማያስመስል ለማወቅ የደህንነት ቁጥርን በአካል ወይም በሚያምኑት መንገድ ያነጻጽሩ።';
 
   @override
-  String get whyKryfoTheHonestPart => 'The honest part';
+  String get whyKryfoTheHonestPart => 'ሐቀኛው ክፍል';
 
   @override
-  String get whyKryfoKryfoIsPreAlpha => 'Kryfo is in alpha and has not been audited. The crypto is real but no outside expert has checked it yet, so do not rely on it yet where your safety depends on it.';
+  String get whyKryfoKryfoIsPreAlpha => 'Kryfo በአልፋ ደረጃ ላይ ነው፣ ኦዲትም አልተደረገም። ምስጠራው እውነተኛ ነው ግን ገና ማንም የውጭ ባለሙያ አላረጋገጠውም፣ ስለዚህ ደህንነትዎ በእሱ ላይ በሚመሠረትበት ቦታ ገና አይታመኑበት።';
 
   @override
-  String get cleanerLocation => 'Location';
+  String get cleanerLocation => 'አካባቢ';
 
   @override
-  String get cleanerAlreadyBlankedByAndroid => 'already blanked by Android';
+  String get cleanerAlreadyBlankedByAndroid => 'በAndroid አስቀድሞ ባዶ ተደርጓል';
 
   @override
-  String get cleanerPhoneModel => 'Phone model';
+  String get cleanerPhoneModel => 'የስልክ ሞዴል';
 
   @override
-  String get cleanerTimeTaken => 'Time taken';
+  String get cleanerTimeTaken => 'የተነሳበት ጊዜ';
 
   @override
-  String get cleanerSerialNumber => 'Serial number';
+  String get cleanerSerialNumber => 'መለያ ቁጥር';
 
   @override
-  String get cleanerOwnerName => 'Owner name';
+  String get cleanerOwnerName => 'የባለቤቱ ስም';
 
   @override
-  String get cleanerHiddenThumbnail => 'Hidden thumbnail';
+  String get cleanerHiddenThumbnail => 'የተደበቀ ትንሽ ምስል';
 
   @override
-  String get cleanerContentCredentials => 'Content credentials';
+  String get cleanerContentCredentials => 'የይዘት ማረጋገጫዎች';
 
   @override
-  String get cleanerHdrLayer => 'HDR layer';
+  String get cleanerHdrLayer => 'የHDR ንብርብር';
 
   @override
-  String get cleanerDataAfterThePicture => 'Data after the picture';
+  String get cleanerDataAfterThePicture => 'ከምስሉ በኋላ ያለ ውሂብ';
 
   @override
   String cleaner1OtherField(int count) {
@@ -5637,14 +5640,14 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString other fields',
-      one: '$countString other field',
+      other: '$countString ሌሎች መስኮች',
+      one: '$countString ሌላ መስክ',
     );
     return '$_temp0';
   }
 
   @override
-  String get lockWordsFourRandomWordsBeat => 'Four random words beat one clever one.';
+  String get lockWordsFourRandomWordsBeat => 'አራት የዘፈቀደ ቃላት ከአንድ ብልህ ቃል ይበልጣሉ።';
 
   @override
   String lockWordsTooShortAtLeast(int count) {
@@ -5654,24 +5657,24 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Too short. At least $countString characters.',
-      one: 'Too short. At least $countString character.',
+      other: 'በጣም አጭር። ቢያንስ $countString ቁምፊዎች።',
+      one: 'በጣም አጭር። ቢያንስ $countString ቁምፊ።',
     );
     return '$_temp0';
   }
 
   @override
-  String get lockWordsWeakWhoeverGetsThe => 'Weak. Whoever gets the file can guess as fast as they like.';
+  String get lockWordsWeakWhoeverGetsThe => 'ደካማ። ፋይሉን ያገኘ ማንኛውም ሰው የፈለገውን ያህል በፍጥነት መገመት ይችላል።';
 
   @override
-  String get lockWordsFairLongerIsStronger => 'Fair. Longer is stronger.';
+  String get lockWordsFairLongerIsStronger => 'መካከለኛ። ረዘም ያለ ጠንካራ ነው።';
 
   @override
-  String get lockWordsStrongFourRandomWords => 'Strong. Four random words beat one clever one.';
+  String get lockWordsStrongFourRandomWords => 'ጠንካራ። አራት የዘፈቀደ ቃላት ከአንድ ብልህ ቃል ይበልጣሉ።';
 
   @override
   String photoStoryKm(Object m) {
-    return '$m km';
+    return '$m ኪ.ሜ';
   }
 
   @override
@@ -5682,71 +5685,71 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString metres',
-      one: '$countString metre',
+      other: '$countString ሜትር',
+      one: '$countString ሜትር',
     );
     return '$_temp0';
   }
 
   @override
-  String get photoStoryFarFromAnyTown => 'Far from any town';
+  String get photoStoryFarFromAnyTown => 'ከማንኛውም ከተማ የራቀ';
 
   @override
   String photoStoryNear(Object where) {
-    return 'Near $where';
+    return 'በ$where አቅራቢያ';
   }
 
   @override
   String photoStoryAboutKmFrom(Object near, Object where) {
-    return 'About $near km from $where';
+    return 'ከ$where ወደ $near ኪ.ሜ ገደማ';
   }
 
   @override
   String photoStoryS(Object s) {
-    return '$s s';
+    return '$s ሰከንድ';
   }
 
   @override
   String photoStory1S(Object s) {
-    return '1/$s s';
+    return '1/$s ሰከንድ';
   }
 
   @override
-  String get photoStoryNotAKindKryfo => 'Not a kind Kryfo can read.';
+  String get photoStoryNotAKindKryfo => 'Kryfo ሊያነበው የማይችል ዓይነት።';
 
   @override
-  String get photoStorySoItWillNot => 'So it will not guess.';
+  String get photoStorySoItWillNot => 'ስለዚህ አይገምትም።';
 
   @override
-  String get photoStoryThisFileIsDamaged => 'This file is damaged or cut short.';
+  String get photoStoryThisFileIsDamaged => 'ይህ ፋይል ተበላሽቷል ወይም ተቆርጧል።';
 
   @override
-  String get photoStoryKryfoCouldNotRead => 'Kryfo could not read it to the end.';
+  String get photoStoryKryfoCouldNotRead => 'Kryfo እስከ መጨረሻው ማንበብ አልቻለም።';
 
   @override
-  String get photoStoryWhereItWasRecorded => 'Where it was recorded';
+  String get photoStoryWhereItWasRecorded => 'የተቀረጸበት ቦታ';
 
   @override
-  String get photoStoryWhereItWasTaken => 'Where it was taken';
+  String get photoStoryWhereItWasTaken => 'የተነሳበት ቦታ';
 
   @override
   String photoStoryLocation(Object coordsLine) {
-    return 'Location: $coordsLine';
+    return 'አካባቢ፦ $coordsLine';
   }
 
   @override
   String photoStoryHeightAboveTheSea(Object fix) {
-    return 'Height above the sea: $fix m';
+    return 'ከባሕር ጠለል በላይ ከፍታ፦ $fix ሜ';
   }
 
   @override
-  String get photoStoryLocationHiddenByAndroid => 'Location hidden by Android';
+  String get photoStoryLocationHiddenByAndroid => 'አካባቢው በAndroid ተደብቋል';
 
   @override
-  String get photoStoryAndroidBlanksItWhen => 'Android blanks it when a photo is picked this way. Sharing it to Kryfo from your gallery often keeps it. The one in your gallery may still have it.';
+  String get photoStoryAndroidBlanksItWhen => 'ፎቶ በዚህ መንገድ ሲመረጥ Android ባዶ ያደርገዋል። ከማዕከለ ስዕላትዎ ወደ Kryfo ማጋራት ብዙውን ጊዜ ያስቀረዋል። በማዕከለ ስዕላትዎ ያለው አሁንም ሊይዘው ይችላል።';
 
   @override
-  String get photoStoryLocationBlankedByAndroid => 'Location: blanked by Android before Kryfo saw it';
+  String get photoStoryLocationBlankedByAndroid => 'አካባቢ፦ Kryfo ከማየቱ በፊት በAndroid ባዶ ተደርጓል';
 
   @override
   String photoStoryF(Object r) {
@@ -5754,118 +5757,118 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get photoStoryWhatTookIt => 'What took it';
+  String get photoStoryWhatTookIt => 'ምን አነሳው';
 
   @override
   String photoStoryPhoneOrCamera(Object phone) {
-    return 'Phone or camera: $phone';
+    return 'ስልክ ወይም ካሜራ፦ $phone';
   }
 
   @override
-  String get photoStoryWhenItWasRecorded => 'When it was recorded';
+  String get photoStoryWhenItWasRecorded => 'የተቀረጸበት ጊዜ';
 
   @override
-  String get photoStoryToTheSecondWith => 'To the second, with the time zone';
+  String get photoStoryToTheSecondWith => 'እስከ ሰከንድ፣ ከሰዓት ዞኑ ጋር';
 
   @override
-  String get photoStoryToTheSecond => 'To the second';
+  String get photoStoryToTheSecond => 'እስከ ሰከንድ';
 
   @override
   String photoStoryTime(Object dateFormat) {
-    return 'Time: $dateFormat';
+    return 'ሰዓት፦ $dateFormat';
   }
 
   @override
-  String get photoStoryLens => 'Lens';
+  String get photoStoryLens => 'ሌንስ';
 
   @override
   String photoStoryLens2(Object lens) {
-    return 'Lens: $lens';
+    return 'ሌንስ፦ $lens';
   }
 
   @override
-  String get photoStorySoftware => 'Software';
+  String get photoStorySoftware => 'ሶፍትዌር';
 
   @override
   String photoStorySoftware2(Object software) {
-    return 'Software: $software';
+    return 'ሶፍትዌር፦ $software';
   }
 
   @override
-  String get photoStorySerialNumber => 'Serial number';
+  String get photoStorySerialNumber => 'መለያ ቁጥር';
 
   @override
   String photoStorySerialNumber2(Object serial) {
-    return 'Serial number: $serial';
+    return 'መለያ ቁጥር፦ $serial';
   }
 
   @override
-  String get photoStoryOwnerName => 'Owner name';
+  String get photoStoryOwnerName => 'የባለቤቱ ስም';
 
   @override
   String photoStoryOwner(Object r) {
-    return 'Owner: $r';
+    return 'ባለቤት፦ $r';
   }
 
   @override
-  String get photoStoryHiddenThumbnail => 'Hidden thumbnail';
+  String get photoStoryHiddenThumbnail => 'የተደበቀ ትንሽ ምስል';
 
   @override
-  String get photoStoryASmallCopyOf => 'A small copy of the picture inside the file. It can show what a crop removed';
+  String get photoStoryASmallCopyOf => 'በፋይሉ ውስጥ ያለ የምስሉ ትንሽ ቅጂ። መከርከም ያስወገደውን ሊያሳይ ይችላል';
 
   @override
-  String get photoStoryMakerNotes => 'Maker notes';
+  String get photoStoryMakerNotes => 'የአምራች ማስታወሻዎች';
 
   @override
-  String get photoStoryMakerNotesABlock => 'Maker notes: a block only the maker can read';
+  String get photoStoryMakerNotesABlock => 'የአምራች ማስታወሻዎች፦ አምራቹ ብቻ ሊያነበው የሚችል ክፍል';
 
   @override
-  String get photoStoryEditingHistory => 'Editing history';
+  String get photoStoryEditingHistory => 'የአርትዖት ታሪክ';
 
   @override
-  String get photoStoryXmpEditingHistoryAnd => 'XMP: editing history and tags';
+  String get photoStoryXmpEditingHistoryAnd => 'XMP፦ የአርትዖት ታሪክ እና መለያዎች';
 
   @override
-  String get photoStoryCaptions => 'Captions';
+  String get photoStoryCaptions => 'መግለጫዎች';
 
   @override
-  String get photoStoryIptcCaptionsAndCredits => 'IPTC: captions and credits';
+  String get photoStoryIptcCaptionsAndCredits => 'IPTC፦ መግለጫዎች እና ምስጋናዎች';
 
   @override
-  String get photoStoryComment => 'Comment';
+  String get photoStoryComment => 'አስተያየት';
 
   @override
-  String get photoStoryAWrittenComment => 'A written comment';
+  String get photoStoryAWrittenComment => 'የተጻፈ አስተያየት';
 
   @override
-  String get photoStoryContentCredentials => 'Content credentials';
+  String get photoStoryContentCredentials => 'የይዘት ማረጋገጫዎች';
 
   @override
-  String get photoStorySecondPicture => 'Second picture';
+  String get photoStorySecondPicture => 'ሁለተኛ ምስል';
 
   @override
-  String get photoStoryASecondPictureInside => 'A second picture inside the file';
+  String get photoStoryASecondPictureInside => 'በፋይሉ ውስጥ ሁለተኛ ምስል';
 
   @override
-  String get photoStoryMotionVideo => 'Motion video';
+  String get photoStoryMotionVideo => 'የእንቅስቃሴ ቪዲዮ';
 
   @override
-  String get photoStoryAShortVideoInside => 'A short video inside the file';
+  String get photoStoryAShortVideoInside => 'በፋይሉ ውስጥ አጭር ቪዲዮ';
 
   @override
-  String get photoStorySaveTime => 'Save time';
+  String get photoStorySaveTime => 'የተቀመጠበት ጊዜ';
 
   @override
-  String get photoStoryTheTimeItWas => 'The time it was last saved';
+  String get photoStoryTheTimeItWas => 'ለመጨረሻ ጊዜ የተቀመጠበት ጊዜ';
 
   @override
-  String get photoStoryTimeStamps => 'Time stamps';
+  String get photoStoryTimeStamps => 'የጊዜ ማህተሞች';
 
   @override
-  String get photoStoryCreationTimeStamps => 'Creation time stamps';
+  String get photoStoryCreationTimeStamps => 'የፍጥረት ጊዜ ማህተሞች';
 
   @override
-  String get photoStoryDataAfterThePicture => 'Data after the picture';
+  String get photoStoryDataAfterThePicture => 'ከምስሉ በኋላ ያለ ውሂብ';
 
   @override
   String photoStoryDataAfterTheEnd(int count) {
@@ -5875,25 +5878,25 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Data after the end of the picture: $countString bytes',
-      one: 'Data after the end of the picture: $countString byte',
+      other: 'ከምስሉ መጨረሻ በኋላ ያለ ውሂብ፦ $countString ባይቶች',
+      one: 'ከምስሉ መጨረሻ በኋላ ያለ ውሂብ፦ $countString ባይት',
     );
     return '$_temp0';
   }
 
   @override
   String photoStoryTextField(Object k) {
-    return 'Text field: $k';
+    return 'የጽሑፍ መስክ፦ $k';
   }
 
   @override
   String photoStoryVideoTag(Object k) {
-    return 'Video tag: $k';
+    return 'የቪዲዮ መለያ፦ $k';
   }
 
   @override
   String photoStoryAlso(Object k) {
-    return 'Also: $k';
+    return 'እንዲሁም፦ $k';
   }
 
   @override
@@ -5904,8 +5907,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString camera settings (flash, focus, exposure)',
-      one: '$countString camera setting (flash, focus, exposure)',
+      other: '$countString የካሜራ ቅንብሮች (ብልጭታ፣ ትኩረት፣ ተጋላጭነት)',
+      one: '$countString የካሜራ ቅንብር (ብልጭታ፣ ትኩረት፣ ተጋላጭነት)',
     );
     return '$_temp0';
   }
@@ -5918,111 +5921,111 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString more fields',
-      one: '$countString more field',
+      other: '$countString ተጨማሪ መስኮች',
+      one: '$countString ተጨማሪ መስክ',
     );
     return '$_temp0';
   }
 
   @override
-  String get photoStoryCameraSettings => 'Camera settings';
+  String get photoStoryCameraSettings => 'የካሜራ ቅንብሮች';
 
   @override
   String photoStoryAccurateToAbout(Object metres) {
-    return 'Accurate to about $metres.';
+    return 'እስከ $metres ገደማ ትክክለኛ።';
   }
 
   @override
-  String get photoStoryEnoughToFindThe => 'Enough to find the door.';
+  String get photoStoryEnoughToFindThe => 'በሩን ለማግኘት በቂ ነው።';
 
   @override
-  String get photoStoryEnoughToFindTheStreet => 'Enough to find the street.';
+  String get photoStoryEnoughToFindTheStreet => 'መንገዱን ለማግኘት በቂ ነው።';
 
   @override
-  String get photoStoryEnoughToFindTheArea => 'Enough to find the area.';
+  String get photoStoryEnoughToFindTheArea => 'አካባቢውን ለማግኘት በቂ ነው።';
 
   @override
-  String get photoStoryItKnowsWhereYou => 'It knows where you were.';
+  String get photoStoryItKnowsWhereYou => 'የት እንደነበሩ ያውቃል።';
 
   @override
-  String get photoStoryDownToTheBuilding => 'Down to the building.';
+  String get photoStoryDownToTheBuilding => 'እስከ ሕንጻው ድረስ።';
 
   @override
-  String get photoStoryAndroidHidTheLocation => 'Android hid the location.';
+  String get photoStoryAndroidHidTheLocation => 'Android አካባቢውን ደብቋል።';
 
   @override
-  String get photoStoryTheOriginalMayStill => 'The original may still carry it.';
+  String get photoStoryTheOriginalMayStill => 'ዋናው አሁንም ሊይዘው ይችላል።';
 
   @override
-  String get photoStoryNoLocationInThis => 'No location in this one.';
+  String get photoStoryNoLocationInThis => 'በዚህ ውስጥ አካባቢ የለም።';
 
   @override
-  String get photoStoryItStillSaysPlenty => 'It still says plenty.';
+  String get photoStoryItStillSaysPlenty => 'አሁንም ብዙ ይናገራል።';
 
   @override
-  String get photoStoryThisOneKnowsNothing => 'This one knows nothing.';
+  String get photoStoryThisOneKnowsNothing => 'ይህ ምንም አያውቅም።';
 
   @override
-  String get photoStoryNothingToRemove => 'Nothing to remove.';
+  String get photoStoryNothingToRemove => 'የሚወገድ ምንም የለም።';
 
   @override
-  String get qrPayloadOpensALink => 'OPENS A LINK';
+  String get qrPayloadOpensALink => 'ሊንክ ይከፍታል';
 
   @override
   String qrPayloadOpens(Object host) {
-    return 'OPENS $host';
+    return '$hostን ይከፍታል';
   }
 
   @override
-  String get qrPayloadShowsANote => 'SHOWS A NOTE';
+  String get qrPayloadShowsANote => 'ማስታወሻ ያሳያል';
 
   @override
-  String get qrPayloadScanToJoin => 'SCAN TO JOIN';
+  String get qrPayloadScanToJoin => 'ለመቀላቀል ይቃኙ';
 
   @override
   String qrPayloadScanToJoin2(Object oneLine) {
-    return 'SCAN TO JOIN · $oneLine';
+    return 'ለመቀላቀል ይቃኙ · $oneLine';
   }
 
   @override
-  String get qrPayloadANetworkNameIs => 'A network name is 32 characters at most.';
+  String get qrPayloadANetworkNameIs => 'የአውታረ መረብ ስም ቢበዛ 32 ቁምፊዎች ነው።';
 
   @override
-  String get qrPayloadAWiFiPassword => 'A Wi-Fi password has at least 8 characters.';
+  String get qrPayloadAWiFiPassword => 'የWi-Fi የይለፍ ቃል ቢያንስ 8 ቁምፊዎች አሉት።';
 
   @override
-  String get qrPayloadSavesAContact => 'SAVES A CONTACT';
+  String get qrPayloadSavesAContact => 'እውቂያ ያስቀምጣል';
 
   @override
-  String get qrPayloadWritesAnEmail => 'WRITES AN EMAIL';
+  String get qrPayloadWritesAnEmail => 'ኢሜይል ይጽፋል';
 
   @override
-  String get qrPayloadThatDoesNotLook => 'That does not look like an email address.';
+  String get qrPayloadThatDoesNotLook => 'ያ የኢሜይል አድራሻ አይመስልም።';
 
   @override
-  String get qrPayloadCallsANumber => 'CALLS A NUMBER';
+  String get qrPayloadCallsANumber => 'ቁጥር ይደውላል';
 
   @override
-  String get qrPayloadWritesAText => 'WRITES A TEXT';
+  String get qrPayloadWritesAText => 'SMS ይጽፋል';
 
   @override
-  String get qrPayloadOpensAMap => 'OPENS A MAP';
+  String get qrPayloadOpensAMap => 'ካርታ ይከፍታል';
 
   @override
-  String get qrPayloadLatitudeRunsFrom90 => 'Latitude runs from -90 to 90, longitude from -180 to 180.';
+  String get qrPayloadLatitudeRunsFrom90 => 'ኬክሮስ ከ-90 እስከ 90፣ ኬንትሮስ ከ-180 እስከ 180 ነው።';
 
   @override
-  String get qrPayloadPayThisAddress => 'PAY THIS ADDRESS';
+  String get qrPayloadPayThisAddress => 'ለዚህ አድራሻ ይክፈሉ';
 
   @override
-  String get qrPayloadABitcoinAddressIs => 'A bitcoin address is letters and digits only.';
+  String get qrPayloadABitcoinAddressIs => 'የbitcoin አድራሻ ፊደላትና አሃዞች ብቻ ነው።';
 
   @override
-  String get qrPayloadTheAmountIsIn => 'The amount is in BTC, with up to 8 decimals.';
+  String get qrPayloadTheAmountIsIn => 'መጠኑ በBTC ነው፣ እስከ 8 የአስርዮሽ ቦታዎች።';
 
   @override
   String vouchTextAnd(Object names, Object names2) {
-    return '$names and $names2';
+    return '$names እና $names2';
   }
 
   @override
@@ -6033,126 +6036,126 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       rest,
       locale: localeName,
-      other: '$restString others',
-      one: '$restString other',
+      other: '$restString ሌሎች',
+      one: '$restString ሌላ',
     );
-    return '$names, $names2 and $_temp0 you know';
+    return '$names፣ $names2 እና የሚያውቋቸው $_temp0';
   }
 
   @override
   String vouchTextVouchedBy(Object vouchNames) {
-    return 'Vouched by $vouchNames';
+    return '$vouchNames መስክረዋል';
   }
 
   @override
   String vouchTextIntroducedBy(Object vouchNames) {
-    return 'Introduced by $vouchNames';
+    return 'በ$vouchNames የተዋወቀ';
   }
 
   @override
   String vouchTextThisSharesSAddress(Object a, Object b) {
-    return 'This shares $a\'s address with $b';
+    return 'ይህ የ$aን አድራሻ ለ$b ያጋራል';
   }
 
   @override
-  String get bootFailedKryfoCouldNotStart => 'Kryfo could not start';
+  String get bootFailedKryfoCouldNotStart => 'Kryfo መጀመር አልቻለም';
 
   @override
-  String get bootFailedThisIsAFault => 'This is a fault on this device, not the network. Tor is not involved.';
+  String get bootFailedThisIsAFault => 'ይህ የዚህ መሣሪያ ችግር ነው፣ የአውታረ መረቡ አይደለም። Tor አልተሳተፈም።';
 
   @override
-  String get bootFailedKeysDidNotAnswer => 'Your phone\'s key storage stopped answering. Closing and reopening Kryfo usually fixes this.';
+  String get bootFailedKeysDidNotAnswer => 'የስልክዎ የቁልፍ ማከማቻ ምላሽ መስጠት አቆመ። Kryfoን ዘግቶ እንደገና መክፈት ብዙውን ጊዜ ያስተካክለዋል።';
 
   @override
-  String get bootFailedKeysDidNotAnswerDesk => 'This computer\'s key storage stopped answering. Closing and reopening Kryfo usually fixes this.';
+  String get bootFailedKeysDidNotAnswerDesk => 'የዚህ ኮምፒውተር የቁልፍ ማከማቻ ምላሽ መስጠት አቆመ። Kryfoን ዘግቶ እንደገና መክፈት ብዙውን ጊዜ ያስተካክለዋል።';
 
   @override
-  String get bootFailedCloseAndReopen => 'Close and reopen Kryfo';
+  String get bootFailedCloseAndReopen => 'Kryfoን ዘግተው እንደገና ይክፈቱ';
 
   @override
-  String get bootFailedStillStuck => 'If trying again does not help';
+  String get bootFailedStillStuck => 'እንደገና መሞከር ካልረዳ';
 
   @override
-  String get bootFailedRestoreBackup => 'Restore a backup';
+  String get bootFailedRestoreBackup => 'ምትኬ ይመልሱ';
 
   @override
-  String get bootFailedStartFresh => 'Start fresh';
+  String get bootFailedStartFresh => 'እንደ አዲስ ይጀምሩ';
 
   @override
-  String get bootFailedStartFreshTitle => 'Start fresh?';
+  String get bootFailedStartFreshTitle => 'እንደ አዲስ ይጀምሩ?';
 
   @override
-  String get bootFailedStartFreshLine => 'This deletes everything Kryfo keeps on this phone: chats, contacts, media, hidden chats and your three words. A backup file saved somewhere else is not touched.';
+  String get bootFailedStartFreshLine => 'ይህ Kryfo በዚህ ስልክ ላይ የያዘውን ሁሉ ይሰርዛል፦ ውይይቶች፣ እውቂያዎች፣ ሚዲያ፣ የተደበቁ ውይይቶች እና ሦስቱ ቃላትዎ። ሌላ ቦታ የተቀመጠ የምትኬ ፋይል አይነካም።';
 
   @override
-  String get bootFailedStartFreshLineDesk => 'This deletes everything Kryfo keeps on this computer: chats, contacts, media, hidden chats and your three words. A backup file saved somewhere else is not touched.';
+  String get bootFailedStartFreshLineDesk => 'ይህ Kryfo በዚህ ኮምፒውተር ላይ የያዘውን ሁሉ ይሰርዛል፦ ውይይቶች፣ እውቂያዎች፣ ሚዲያ፣ የተደበቁ ውይይቶች እና ሦስቱ ቃላትዎ። ሌላ ቦታ የተቀመጠ የምትኬ ፋይል አይነካም።';
 
   @override
-  String get bootFailedStartFreshNext => 'Continue';
+  String get bootFailedStartFreshNext => 'ቀጥል';
 
   @override
-  String get bootFailedStartFreshSure => 'Delete everything on this phone?';
+  String get bootFailedStartFreshSure => 'በዚህ ስልክ ላይ ያለውን ሁሉ ይሰርዙ?';
 
   @override
-  String get bootFailedStartFreshSureDesk => 'Delete everything on this computer?';
+  String get bootFailedStartFreshSureDesk => 'በዚህ ኮምፒውተር ላይ ያለውን ሁሉ ይሰርዙ?';
 
   @override
-  String get bootFailedStartFreshSureLine => 'This cannot be undone. Kryfo closes and opens again as a new install.';
+  String get bootFailedStartFreshSureLine => 'ይህ ሊቀለበስ አይችልም። Kryfo ተዘግቶ እንደ አዲስ ጭነት ይከፈታል።';
 
   @override
-  String get bootFailedStartFreshYes => 'Delete and start fresh';
+  String get bootFailedStartFreshYes => 'ሰርዘው እንደ አዲስ ይጀምሩ';
 
   @override
-  String get kryfoLinkTextThatLinkIsNot => 'That link is not one Kryfo can read';
+  String get kryfoLinkTextThatLinkIsNot => 'ያ ሊንክ Kryfo ሊያነበው የሚችል አይደለም';
 
   @override
   String kryfoLinkTextAdd(Object who) {
-    return 'Add $who?';
+    return '$whoን ያክሉ?';
   }
 
   @override
   String kryfoLinkTextThisIsAnInvite(Object who) {
-    return 'This is an invite to talk to $who. Add them only if you know where the link came from.';
+    return 'ይህ ከ$who ጋር ለመነጋገር ግብዣ ነው። ሊንኩ ከየት እንደመጣ ካወቁ ብቻ ያክሏቸው።';
   }
 
   @override
-  String get kryfoLinkTextAddThem => 'Add them';
+  String get kryfoLinkTextAddThem => 'ያክሏቸው';
 
   @override
-  String get kryfoLinkTextNotNow => 'Not now';
+  String get kryfoLinkTextNotNow => 'አሁን አይደለም';
 
   @override
   String kryfoLinkTextYouAlreadyHave(Object who) {
-    return 'You already have $who';
+    return '$who አስቀድመው አለዎት';
   }
 
   @override
   String kryfoLinkTextSomeoneElse(Object who) {
-    return 'You call someone in your chats $who. This link is from someone else. Add them only if you know where it came from.';
+    return 'በውይይቶችዎ ውስጥ አንድን ሰው $who ብለው ይጠሩታል። ይህ ሊንክ ከሌላ ሰው ነው። ከየት እንደመጣ ካወቁ ብቻ ያክሏቸው።';
   }
 
   @override
   String kryfoLinkTextJoin(Object roomName) {
-    return 'Join $roomName';
+    return '$roomNameን ይቀላቀሉ';
   }
 
   @override
-  String get kryfoLinkTextKryfoLink => 'Kryfo link';
+  String get kryfoLinkTextKryfoLink => 'የKryfo ሊንክ';
 
   @override
   String kryfoLinkTextAdd2(Object who) {
-    return 'Add $who';
+    return '$whoን ያክሉ';
   }
 
   @override
-  String get kryfoLinkTextBurnerRoom => 'Burner room';
+  String get kryfoLinkTextBurnerRoom => 'ጊዜያዊ ክፍል';
 
   @override
-  String get kryfoLinkTextThisRoomHasClosed => 'This room has closed';
+  String get kryfoLinkTextThisRoomHasClosed => 'ይህ ክፍል ተዘግቷል';
 
   @override
   String kryfoLinkTextClosesIn(Object time) {
-    return 'Closes in $time';
+    return 'በ$time ውስጥ ይዘጋል';
   }
 
   @override
@@ -6163,22 +6166,22 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       cap,
       locale: localeName,
-      other: 'Closes in $time · up to $capString',
+      other: 'በ$time ውስጥ ይዘጋል · እስከ $capString',
     );
     return '$_temp0';
   }
 
   @override
-  String get kryfoLinkTextJoin2 => 'Join';
+  String get kryfoLinkTextJoin2 => 'ተቀላቀል';
 
   @override
-  String get kryfoLinkTextYouJoinUnderA => 'You join under a key made for this room. Nobody in it sees your three words.';
+  String get kryfoLinkTextYouJoinUnderA => 'ለዚህ ክፍል በተሠራ ቁልፍ ይቀላቀላሉ። በውስጡ ማንም ሦስቱን ቃላትዎን አያይም።';
 
   @override
-  String get linkStubFetchedOverTorBy => 'Fetched over Tor · by your device';
+  String get linkStubFetchedOverTorBy => 'በTor የመጣ · በመሣሪያዎ';
 
   @override
-  String get linkStubFetchedOverTorByTheirDevice => 'Fetched over Tor · by their device';
+  String get linkStubFetchedOverTorByTheirDevice => 'በTor የመጣ · በመሣሪያቸው';
 
   @override
   String mediaBubblesB(Object bytes) {
@@ -6196,190 +6199,190 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get mediaBubblesFile => 'FILE';
+  String get mediaBubblesFile => 'ፋይል';
 
   @override
-  String get mediaBubblesAudioUnavailable => 'Audio unavailable';
+  String get mediaBubblesAudioUnavailable => 'ድምፁ አይገኝም';
 
   @override
-  String get mediaBubblesHidden => 'Hidden';
+  String get mediaBubblesHidden => 'የተደበቀ';
 
   @override
-  String get mediaBubblesPlaying => 'Playing';
+  String get mediaBubblesPlaying => 'በመጫወት ላይ';
 
   @override
-  String get mediaBubblesSendPhoto => 'Send photo';
+  String get mediaBubblesSendPhoto => 'ፎቶ ላክ';
 
   @override
-  String get mediaBubblesAddACaption => 'Add a caption…';
+  String get mediaBubblesAddACaption => 'መግለጫ ያክሉ…';
 
   @override
-  String get motionStandby => 'STANDBY';
+  String get motionStandby => 'በተጠባባቂ';
 
   @override
-  String get motionConnecting => 'CONNECTING';
+  String get motionConnecting => 'በመገናኘት ላይ';
 
   @override
-  String get motionBuilding => 'BUILDING';
+  String get motionBuilding => 'በመገንባት ላይ';
 
   @override
-  String get motionPublishing => 'PUBLISHING';
+  String get motionPublishing => 'በማሳተም ላይ';
 
   @override
-  String get motionReady => 'READY';
+  String get motionReady => 'ዝግጁ';
 
   @override
-  String get motionPreparingToConnect => 'Preparing to connect';
+  String get motionPreparingToConnect => 'ለመገናኘት በመዘጋጀት ላይ';
 
   @override
-  String get motionFindingAPrivatePath => 'Finding a private path';
+  String get motionFindingAPrivatePath => 'የግል መንገድ በመፈለግ ላይ';
 
   @override
-  String get motionCarvingThePath => 'Carving the path';
+  String get motionCarvingThePath => 'መንገዱን በመቅረጽ ላይ';
 
   @override
-  String get motionAnnouncingYourArrival => 'Announcing your arrival';
+  String get motionAnnouncingYourArrival => 'መድረስዎን በማሳወቅ ላይ';
 
   @override
-  String get motionYouReAnonymous => 'You\'re anonymous';
+  String get motionYouReAnonymous => 'ማንነትዎ አይታወቅም';
 
   @override
-  String get motionReadyToChat => 'Ready to chat';
+  String get motionReadyToChat => 'ለውይይት ዝግጁ';
 
   @override
-  String get motionTorIsStartingIn => 'Tor is starting in the background. This graph lights up as the connection forms.';
+  String get motionTorIsStartingIn => 'Tor በዳራ እየጀመረ ነው። ግንኙነቱ ሲፈጠር ይህ ግራፍ ይበራል።';
 
   @override
-  String get motionMakingAFreshRoute => 'Making a fresh route through anonymous relays.';
+  String get motionMakingAFreshRoute => 'ማንነታቸው በማይታወቅ አስተላላፊዎች በኩል አዲስ መንገድ በመሥራት ላይ።';
 
   @override
-  String get motionBouncingThroughRelaysSo => 'Bouncing through relays so no one can trace this back to you.';
+  String get motionBouncingThroughRelaysSo => 'ማንም ይህን ወደ እርስዎ መልሶ እንዳይከታተል በአስተላላፊዎች በኩል በመዘዋወር ላይ።';
 
   @override
-  String get motionTellingTheNetworkYou => 'Telling the network you\'re online, without revealing where.';
+  String get motionTellingTheNetworkYou => 'የት እንዳሉ ሳይገለጥ በመስመር ላይ መሆንዎን ለአውታረ መረቡ በማሳወቅ ላይ።';
 
   @override
-  String get motionYourIpIsHidden => 'Your ip is hidden. Only people with your Kryfo can reach you.';
+  String get motionYourIpIsHidden => 'የIP አድራሻዎ ተደብቋል። ሊደርሱዎት የሚችሉት የእርስዎ Kryfo ያላቸው ብቻ ናቸው።';
 
   @override
-  String get motionAddressFinishing => 'Messages already go out through Tor. Your private address finishes in the background.';
+  String get motionAddressFinishing => 'መልእክቶች አስቀድመው በTor ይወጣሉ። የግል አድራሻዎ በዳራ እየተጠናቀቀ ነው።';
 
   @override
-  String get motionBuilding2 => 'building';
+  String get motionBuilding2 => 'በመገንባት ላይ';
 
   @override
-  String get motionOpen => 'open';
+  String get motionOpen => 'ክፍት';
 
   @override
-  String get motionLive => 'live';
+  String get motionLive => 'ቀጥታ';
 
   @override
   String motionCircuit(Object circuit) {
-    return 'Circuit · *$circuit*';
+    return 'ሰርኪት · *$circuit*';
   }
 
   @override
-  String get motionDelivered => 'Delivered';
+  String get motionDelivered => 'ደርሷል';
 
   @override
-  String get motionSent => 'Sent';
+  String get motionSent => 'ተልኳል';
 
   @override
-  String get motion1Hop => '1 hop';
+  String get motion1Hop => '1 እርከን';
 
   @override
-  String get motion3Hops => '3 hops';
+  String get motion3Hops => '3 እርከኖች';
 
   @override
-  String get movedStripThisKryfoHasMoved => 'This Kryfo has moved to another device. Nothing sent from here reaches anyone.';
+  String get movedStripThisKryfoHasMoved => 'ይህ Kryfo ወደ ሌላ መሣሪያ ተዛውሯል። ከዚህ የተላከ ምንም ነገር ለማንም አይደርስም።';
 
   @override
-  String get navBarChats => 'Chats';
+  String get navBarChats => 'ውይይቶች';
 
   @override
-  String get navBarTools => 'Tools';
+  String get navBarTools => 'መሣሪያዎች';
 
   @override
-  String get navBarSupport => 'Support';
+  String get navBarSupport => 'ይደግፉ';
 
   @override
-  String get navBarMe => 'Me';
+  String get navBarMe => 'እኔ';
 
   @override
-  String get pairCodePanelPuttingYourInviteIn => 'Putting your invite in place';
+  String get pairCodePanelPuttingYourInviteIn => 'ግብዣዎን በቦታው በማስቀመጥ ላይ';
 
   @override
-  String get pairCodePanelYourInviteIsNot => 'Your invite is not ready yet';
+  String get pairCodePanelYourInviteIsNot => 'ግብዣዎ ገና ዝግጁ አይደለም';
 
   @override
-  String get pairCodePanelWorking => 'Working';
+  String get pairCodePanelWorking => 'በመሥራት ላይ';
 
   @override
-  String get pairCodePanelBurned => 'That code burned. Make a new one when they\'re ready.';
+  String get pairCodePanelBurned => 'የዚያ ኮድ ጊዜ አልፏል። ሲዘጋጁ አዲስ ይፍጠሩ።';
 
   @override
-  String get pairCodePanelCodeCopied => 'Code copied';
+  String get pairCodePanelCodeCopied => 'ኮዱ ተቀድቷል';
 
   @override
   String pairCodePanelBurnsIn(Object mm, Object ss) {
-    return 'Burns in $mm:$ss';
+    return 'በ$mm:$ss ውስጥ ይጠፋል';
   }
 
   @override
-  String get pairCodePanelTheyTapAddChoose => 'They tap add, choose code, and type these.';
+  String get pairCodePanelTheyTapAddChoose => 'አክል የሚለውን መታ አድርገው፣ ኮድ መርጠው፣ እነዚህን ይተይባሉ።';
 
   @override
   String pinsPinnedMessages(Object count) {
-    return 'Pinned messages · $count';
+    return 'የተሰኩ መልእክቶች · $count';
   }
 
   @override
-  String get pinsPinnedMessages2 => 'Pinned messages';
+  String get pinsPinnedMessages2 => 'የተሰኩ መልእክቶች';
 
   @override
-  String get pinsPhoto => 'Photo';
+  String get pinsPhoto => 'ፎቶ';
 
   @override
-  String get pinsVoiceMessage => 'Voice message';
+  String get pinsVoiceMessage => 'የድምፅ መልእክት';
 
   @override
-  String get pinsMessage => 'Message';
+  String get pinsMessage => 'መልእክት';
 
   @override
   String pinsToday(Object hm) {
-    return 'Today · $hm';
+    return 'ዛሬ · $hm';
   }
 
   @override
-  String get pinsPinned => 'Pinned';
+  String get pinsPinned => 'ተሰክቷል';
 
   @override
   String pinsOf(Object pinsLength, Object kMaxPins) {
-    return '$pinsLength of $kMaxPins';
+    return '$pinsLength ከ$kMaxPins';
   }
 
   @override
-  String get pinsNothingPinnedHereYet => 'Nothing pinned here yet. Hold a message and choose Pin, and it waits here for everyone in the chat.';
+  String get pinsNothingPinnedHereYet => 'እዚህ ገና ምንም አልተሰካም። መልእክት ተጭነው ይያዙና ሰካ የሚለውን ይምረጡ፣ በውይይቱ ላለ ሁሉ እዚህ ይጠብቃል።';
 
   @override
-  String get pinsJump => 'Jump';
+  String get pinsJump => 'ሂድ';
 
   @override
-  String get pinsUnpin => 'Unpin';
+  String get pinsUnpin => 'ንቀል';
 
   @override
   String previewStripFetchedOverTor(Object domainOf) {
-    return '$domainOf · fetched over Tor';
+    return '$domainOf · በTor የመጣ';
   }
 
   @override
-  String get previewStripDropThePreview => 'Drop the preview';
+  String get previewStripDropThePreview => 'ቅድመ እይታውን ተው';
 
   @override
-  String get previewStripAddPreview => 'Add preview';
+  String get previewStripAddPreview => 'ቅድመ እይታ አክል';
 
   @override
-  String get previewStripFetchingOverTor => 'Fetching over Tor…';
+  String get previewStripFetchingOverTor => 'በTor በማምጣት ላይ…';
 
   @override
   String toolPartsB(Object bytes) {
@@ -6397,34 +6400,34 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get torBootSplashNoShortcutsNoTraces => 'No shortcuts, no traces';
+  String get torBootSplashNoShortcutsNoTraces => 'አቋራጭ የለም፣ ዱካ የለም';
 
   @override
-  String get torBootSplashTheNetworkThatKeeps => 'The network that keeps you private is warming up';
+  String get torBootSplashTheNetworkThatKeeps => 'እርስዎን ግላዊ የሚያደርገው አውታረ መረብ እየተዘጋጀ ነው';
 
   @override
-  String get torBootSplashMadeOnThisPhone => 'Made on this phone. Nothing is sent anywhere.';
+  String get torBootSplashMadeOnThisPhone => 'በዚህ ስልክ የተሠራ። ምንም ወደየትም አይላክም።';
 
   @override
-  String get torBootSplashMadeOnThisPhoneDesk => 'Made on this computer. Nothing is sent anywhere.';
+  String get torBootSplashMadeOnThisPhoneDesk => 'በዚህ ኮምፒውተር የተሠራ። ምንም ወደየትም አይላክም።';
 
   @override
-  String get torBootSplashFirstLaunchTakesA => 'First launch takes a moment · only on startup';
+  String get torBootSplashFirstLaunchTakesA => 'የመጀመሪያው ጅምር ትንሽ ጊዜ ይወስዳል · በጅምር ብቻ';
 
   @override
-  String get torBootSplashTakingLonger => 'This is taking longer than usual';
+  String get torBootSplashTakingLonger => 'ከተለመደው በላይ እየወሰደ ነው';
 
   @override
-  String get torBootSplashHopEntry => 'Entry';
+  String get torBootSplashHopEntry => 'መግቢያ';
 
   @override
-  String get torBootSplashHopMiddle => 'Middle';
+  String get torBootSplashHopMiddle => 'መካከል';
 
   @override
-  String get torBootSplashHopExit => 'Exit';
+  String get torBootSplashHopExit => 'መውጫ';
 
   @override
-  String get videoBubbleNothingHereOpensThat => 'Nothing here opens that · sharing instead';
+  String get videoBubbleNothingHereOpensThat => 'እዚህ ያንን የሚከፍት የለም · በምትኩ በማጋራት ላይ';
 
   @override
   String videoBubbleMb(Object b) {
@@ -6437,94 +6440,94 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get videoBubbleVideo => 'Video';
+  String get videoBubbleVideo => 'ቪዲዮ';
 
   @override
-  String get notificationsChannelName => 'Messages';
+  String get notificationsChannelName => 'መልእክቶች';
 
   @override
-  String get cameraClose => 'Close';
+  String get cameraClose => 'ዝጋ';
 
   @override
-  String get cameraFlash => 'Flash';
+  String get cameraFlash => 'ብልጭታ';
 
   @override
-  String get cameraPhoto => 'Photo';
+  String get cameraPhoto => 'ፎቶ';
 
   @override
-  String get cameraVideo => 'Video';
+  String get cameraVideo => 'ቪዲዮ';
 
   @override
-  String get cameraRetake => 'Retake';
+  String get cameraRetake => 'እንደገና አንሳ';
 
   @override
-  String get seenIntroductions => 'Introductions';
+  String get seenIntroductions => 'ማስተዋወቂያዎች';
 
   @override
-  String get donateAddress => 'Address';
+  String get donateAddress => 'አድራሻ';
 
   @override
-  String get donateCopy => 'Copy';
+  String get donateCopy => 'ቅዳ';
 
   @override
-  String get donateDone => 'Done';
+  String get donateDone => 'ተጠናቋል';
 
   @override
-  String get donateTierSupporter => 'Supporter';
+  String get donateTierSupporter => 'ደጋፊ';
 
   @override
-  String get donateTierPatron => 'Patron';
+  String get donateTierPatron => 'ባለውለታ';
 
   @override
-  String get donateTierGuardian => 'Guardian';
+  String get donateTierGuardian => 'ጠባቂ';
 
   @override
-  String get chatBlock => 'Block';
+  String get chatBlock => 'አግድ';
 
   @override
-  String get chatDecline => 'Decline';
+  String get chatDecline => 'አትቀበል';
 
   @override
-  String get chatAccept => 'Accept';
+  String get chatAccept => 'ተቀበል';
 
   @override
-  String get bridgesConnecting => 'Connecting';
+  String get bridgesConnecting => 'በመገናኘት ላይ';
 
   @override
-  String get restoreMade => 'Made';
+  String get restoreMade => 'የተሠራው';
 
   @override
-  String get restoreContacts => 'Contacts';
+  String get restoreContacts => 'እውቂያዎች';
 
   @override
-  String get restoreMessages => 'Messages';
+  String get restoreMessages => 'መልእክቶች';
 
   @override
-  String get restoreAttachments => 'Attachments';
+  String get restoreAttachments => 'አባሪዎች';
 
   @override
-  String get restoreHiddenChats => 'Hidden chats';
+  String get restoreHiddenChats => 'የተደበቁ ውይይቶች';
 
   @override
-  String get restoreHiddenFollow => 'Your hidden chats, under a new hidden chats PIN you choose at the end.';
+  String get restoreHiddenFollow => 'የተደበቁ ውይይቶችዎ፣ በመጨረሻ በሚመርጡት አዲስ የተደበቁ ውይይቶች PIN ስር።';
 
   @override
-  String get restoreChooseHiddenPin => 'This backup holds hidden chats. Choose a hidden chats PIN for them.';
+  String get restoreChooseHiddenPin => 'ይህ ምትኬ የተደበቁ ውይይቶችን ይዟል። ለእነሱ የተደበቁ ውይይቶች PIN ይምረጡ።';
 
   @override
-  String get restoreHiddenLockFirst => 'Hidden chats need the app lock, so Kryfo gets a PIN of its own first.';
+  String get restoreHiddenLockFirst => 'የተደበቁ ውይይቶች የመተግበሪያ መቆለፊያ ያስፈልጋቸዋል፣ ስለዚህ Kryfo መጀመሪያ የራሱን PIN ያገኛል።';
 
   @override
-  String get profileIdentity => 'Identity';
+  String get profileIdentity => 'ማንነት';
 
   @override
-  String get avatarPickerShape => 'Shape';
+  String get avatarPickerShape => 'ቅርጽ';
 
   @override
-  String get avatarPickerColour => 'Colour';
+  String get avatarPickerColour => 'ቀለም';
 
   @override
-  String get avatarPickerTurn => 'Turn';
+  String get avatarPickerTurn => 'አዙር';
 
   @override
   String avatarPickerOption(String what, int n, int count) {
@@ -6533,302 +6536,302 @@ class AppLocalizationsAm extends AppLocalizations {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$what, $nString of $countString';
+    return '$what፣ $nString ከ$countString';
   }
 
   @override
-  String get avatarPickerYourInitial => 'Your initial';
+  String get avatarPickerYourInitial => 'የመነሻ ፊደልዎ';
 
   @override
-  String get transportStatus => 'Status';
+  String get transportStatus => 'ሁኔታ';
 
   @override
-  String get transportBootstrap => 'Bootstrap';
+  String get transportBootstrap => 'ጅምር';
 
   @override
-  String get transportNetwork => 'Network';
+  String get transportNetwork => 'አውታረ መረብ';
 
   @override
-  String get transportConnectivity => 'Connectivity';
+  String get transportConnectivity => 'ግንኙነት';
 
   @override
-  String get transportRelays => 'Relays';
+  String get transportRelays => 'አስተላላፊዎች';
 
   @override
-  String get transportTraffic => 'Traffic';
+  String get transportTraffic => 'ትራፊክ';
 
   @override
-  String get transportContacts => 'Contacts';
+  String get transportContacts => 'እውቂያዎች';
 
   @override
-  String get transportKnown => 'Known';
+  String get transportKnown => 'የሚታወቁ';
 
   @override
-  String get transportListening => 'Listening';
+  String get transportListening => 'በማዳመጥ ላይ';
 
   @override
-  String get transportMemory => 'Memory';
+  String get transportMemory => 'ማህደረ ትውስታ';
 
   @override
-  String get settingsConnected => 'Connected';
+  String get settingsConnected => 'ተገናኝቷል';
 
   @override
-  String get settingsOn => 'On';
+  String get settingsOn => 'በርቷል';
 
   @override
-  String get settingsOff => 'Off';
+  String get settingsOff => 'ጠፍቷል';
 
   @override
-  String get settingsNotifications => 'Notifications';
+  String get settingsNotifications => 'ማሳወቂያዎች';
 
   @override
-  String get settingsPrivacy => 'Privacy';
+  String get settingsPrivacy => 'ግላዊነት';
 
   @override
-  String get settingsSecurity => 'Security';
+  String get settingsSecurity => 'ደህንነት';
 
   @override
-  String get settingsBackup => 'Backup';
+  String get settingsBackup => 'ምትኬ';
 
   @override
-  String get settingsProtectBackup => 'Backup';
+  String get settingsProtectBackup => 'ምትኬ';
 
   @override
-  String get settingsBackupNotYet => 'Not yet';
+  String get settingsBackupNotYet => 'ገና ነው';
 
   @override
-  String get settingsBackupToday => 'Today';
+  String get settingsBackupToday => 'ዛሬ';
 
   @override
-  String get settingsBackupYesterday => 'Yesterday';
+  String get settingsBackupYesterday => 'ትናንት';
 
   @override
   String settingsBackupDaysAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days ago',
-      one: '$count day ago',
+      other: 'ከ$count ቀናት በፊት',
+      one: 'ከ$count ቀን በፊት',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsVoice => 'Voice';
+  String get settingsVoice => 'ድምፅ';
 
   @override
-  String get settingsAbout => 'About';
+  String get settingsAbout => 'ስለ Kryfo';
 
   @override
-  String get wallpaperGradients => 'Gradients';
+  String get wallpaperGradients => 'ቅልመቶች';
 
   @override
-  String get wallpaperPatterns => 'Patterns';
+  String get wallpaperPatterns => 'ንድፎች';
 
   @override
-  String get wallpaperMoods => 'Moods';
+  String get wallpaperMoods => 'ስሜቶች';
 
   @override
-  String get confirmSheetKeep => 'Keep';
+  String get confirmSheetKeep => 'አቆይ';
 
   @override
-  String get confirmSheetSave => 'Save';
+  String get confirmSheetSave => 'አስቀምጥ';
 
   @override
-  String get confirmSheetCancel => 'Cancel';
+  String get confirmSheetCancel => 'ይቅር';
 
   @override
-  String get bridgesFoundAVolunteer => 'Found a volunteer, connecting';
+  String get bridgesFoundAVolunteer => 'በጎ ፈቃደኛ ተገኝቷል፣ በመገናኘት ላይ';
 
   @override
-  String get bridgesScanABridgeCode => 'Scan a bridge code';
+  String get bridgesScanABridgeCode => 'የድልድይ ኮድ ይቃኙ';
 
   @override
-  String get settingsBridgesForNetworksThat => 'Bridges, for networks that block Tor';
+  String get settingsBridgesForNetworksThat => 'ድልድዮች፣ Torን ለሚያግዱ አውታረ መረቦች';
 
   @override
-  String get bridgesCouldNotReachTheTor => 'Couldn\'t reach the Tor Project';
+  String get bridgesCouldNotReachTheTor => 'Tor Projectን መድረስ አልተቻለም';
 
   @override
-  String get torBootSplashConnect => 'Connect';
+  String get torBootSplashConnect => 'ይገናኙ';
 
   @override
-  String get bridgesOffline => 'Offline';
+  String get bridgesOffline => 'ከመስመር ውጪ';
 
   @override
-  String get bridgesNothingGotThrough => 'Nothing got through';
+  String get bridgesNothingGotThrough => 'ምንም ማለፍ አልቻለም';
 
   @override
-  String get bridgesPasteABridge => 'Paste a bridge';
+  String get bridgesPasteABridge => 'ድልድይ ይለጥፉ';
 
   @override
-  String get bridgesKryfoCanAskThe => 'Kryfo can ask the Tor Project for a bridge to get around it.';
+  String get bridgesKryfoCanAskThe => 'Kryfo ይህን ለማለፍ Tor Projectን ድልድይ ሊጠይቅ ይችላል።';
 
   @override
-  String get bridgesNotNeededRightNow => 'Not needed right now';
+  String get bridgesNotNeededRightNow => 'አሁን አያስፈልግም';
 
   @override
-  String get bridgesBuiltInBridges => 'Built-in bridges';
+  String get bridgesBuiltInBridges => 'አብሮ የተሠሩ ድልድዮች';
 
   @override
-  String get bridgesKryfoCanGetAround => 'Kryfo can get around Tor blocks now';
+  String get bridgesKryfoCanGetAround => 'Kryfo አሁን የTor እገዳዎችን ማለፍ ይችላል';
 
   @override
-  String get bridgesThatSNotABridge => 'That\'s not a bridge line';
+  String get bridgesThatSNotABridge => 'ያ የድልድይ መስመር አይደለም';
 
   @override
-  String get transportBridgeError => 'Last error';
+  String get transportBridgeError => 'የመጨረሻ ስህተት';
 
   @override
-  String get bridgesDirect => 'Direct';
+  String get bridgesDirect => 'ቀጥታ';
 
   @override
-  String get bridgesAskingTheTorProject => 'Asking the Tor Project what works here…';
+  String get bridgesAskingTheTorProject => 'እዚህ የሚሠራውን Tor Projectን በመጠየቅ ላይ…';
 
   @override
-  String get bridgesNoneOfTheseAre => 'None of these are bridge lines Kryfo understands.';
+  String get bridgesNoneOfTheseAre => 'ከእነዚህ ውስጥ Kryfo የሚረዳው የድልድይ መስመር የለም።';
 
   @override
-  String get bridgesAutomatic => 'Automatic';
+  String get bridgesAutomatic => 'ራስ-ሰር';
 
   @override
-  String get bridgesStraightToTor => 'Straight to Tor, no bridge needed';
+  String get bridgesStraightToTor => 'በቀጥታ ወደ Tor፣ ድልድይ አያስፈልግም';
 
   @override
-  String get bridgesKryfoConnectsAsSoon => 'Kryfo connects as soon as you\'re back online.';
+  String get bridgesKryfoConnectsAsSoon => 'ወደ መስመር እንደተመለሱ Kryfo ይገናኛል።';
 
   @override
-  String get bridgesMore => 'More';
+  String get bridgesMore => 'ተጨማሪ';
 
   @override
   String bridgesTryingAnotherWayOf(String attempt, String attempts) {
-    return 'Trying another way… ($attempt of $attempts)';
+    return 'ሌላ መንገድ በመሞከር ላይ… ($attempt ከ$attempts)';
   }
 
   @override
-  String get bridgesLookingForAVolunteer => 'Looking for a volunteer';
+  String get bridgesLookingForAVolunteer => 'በጎ ፈቃደኛ በመፈለግ ላይ';
 
   @override
-  String get bridgesFastestWhereTorIsnt => 'Fastest where Tor isn\'t blocked. Kryfo never connects outside Tor.';
+  String get bridgesFastestWhereTorIsnt => 'Tor ባልታገደበት ቦታ ፈጣኑ። Kryfo ከTor ውጪ በጭራሽ አይገናኝም።';
 
   @override
-  String get transportBridgePhase => 'Phase';
+  String get transportBridgePhase => 'ደረጃ';
 
   @override
-  String get bridgesAsleepBetweenCheckIns => 'Asleep between check-ins';
+  String get bridgesAsleepBetweenCheckIns => 'በፍተሻዎች መካከል ተኝቷል';
 
   @override
-  String get bridgesThroughABridge => 'Through a bridge';
+  String get bridgesThroughABridge => 'በድልድይ በኩል';
 
   @override
-  String get bridgesAskingForAFreshBridge => 'Asking the Tor Project for a fresh bridge';
+  String get bridgesAskingForAFreshBridge => 'Tor Projectን አዲስ ድልድይ በመጠየቅ ላይ';
 
   @override
-  String get bridgesBuiltIn => 'built-in';
+  String get bridgesBuiltIn => 'አብሮ የተሠራ';
 
   @override
-  String get bridgesPasteOrScanALineDesk => 'Paste a line from the Tor Project or someone you trust.';
+  String get bridgesPasteOrScanALineDesk => 'ከTor Project ወይም ከሚያምኑት ሰው የተገኘ መስመር ይለጥፉ።';
 
   @override
-  String get bridgesDetails => 'Details';
+  String get bridgesDetails => 'ዝርዝሮች';
 
   @override
-  String get transportBridgeMode => 'Bridges';
+  String get transportBridgeMode => 'ድልድዮች';
 
   @override
-  String get bridgesYourBridgeCouldNot => 'Your bridge couldn\'t start';
+  String get bridgesYourBridgeCouldNot => 'ድልድይዎ መጀመር አልቻለም';
 
   @override
-  String get bridgesKryfoStaysOfflineRather => 'Kryfo stays offline rather than connect without it.';
+  String get bridgesKryfoStaysOfflineRather => 'Kryfo ያለ እሱ ከመገናኘት ይልቅ ከመስመር ውጪ ይቆያል።';
 
   @override
-  String get bridgesSignInToThisWifi => 'Sign in to this Wi-Fi';
+  String get bridgesSignInToThisWifi => 'ወደዚህ Wi-Fi ይግቡ';
 
   @override
-  String get bridgesThisNetworkWantsA => 'This network wants a sign-in first. Once you\'re in, Kryfo connects.';
+  String get bridgesThisNetworkWantsA => 'ይህ አውታረ መረብ መጀመሪያ መግባትን ይፈልጋል። እንደገቡ Kryfo ይገናኛል።';
 
   @override
-  String get bridgesThisNetworkWantsADesk => 'This network wants a sign-in first. Sign in from your browser, or check the computer\'s network connection. Once you\'re in, Kryfo connects.';
+  String get bridgesThisNetworkWantsADesk => 'ይህ አውታረ መረብ መጀመሪያ መግባትን ይፈልጋል። ከአሳሽዎ ይግቡ፣ ወይም የኮምፒውተሩን የአውታረ መረብ ግንኙነት ያረጋግጡ። እንደገቡ Kryfo ይገናኛል።';
 
   @override
-  String get bridgesWaitingForWifiSignIn => 'Waiting for Wi-Fi sign-in';
+  String get bridgesWaitingForWifiSignIn => 'የWi-Fi መግቢያን በመጠበቅ ላይ';
 
   @override
-  String get bridgesOpenWifiSettings => 'Open Wi-Fi settings';
+  String get bridgesOpenWifiSettings => 'የWi-Fi ቅንብሮችን ይክፈቱ';
 
   @override
-  String get bridgesUsingBuiltIn => 'Using built-in bridges';
+  String get bridgesUsingBuiltIn => 'አብሮ የተሠሩ ድልድዮችን በመጠቀም ላይ';
 
   @override
-  String get bridgesUsingSnowflake => 'Using Snowflake';
+  String get bridgesUsingSnowflake => 'Snowflakeን በመጠቀም ላይ';
 
   @override
-  String get bridgesUsingTorProject => 'Using bridges from the Tor Project';
+  String get bridgesUsingTorProject => 'የTor Project ድልድዮችን በመጠቀም ላይ';
 
   @override
-  String get bridgesBridgeRemoved => 'Bridge removed';
+  String get bridgesBridgeRemoved => 'ድልድዩ ተወግዷል';
 
   @override
-  String get bridgesUndo => 'Undo';
+  String get bridgesUndo => 'ቀልብስ';
 
   @override
   String bridgesRemoveBridgeN(String n) {
-    return 'Remove bridge $n';
+    return 'ድልድይ $nን አስወግድ';
   }
 
   @override
-  String get bridgesTurnOnAutomatic => 'Turn on automatic';
+  String get bridgesTurnOnAutomatic => 'ራስ-ሰርን አብራ';
 
   @override
-  String get bridgesPasteABridgeLine => 'Paste a bridge line';
+  String get bridgesPasteABridgeLine => 'የድልድይ መስመር ይለጥፉ';
 
   @override
-  String get bridgesInUse => 'In use';
+  String get bridgesInUse => 'በጥቅም ላይ';
 
   @override
-  String get bridgesPasteTheLineThey => 'Paste a bridge line, or scan its code. Take lines from the Tor Project or from people you know.';
+  String get bridgesPasteTheLineThey => 'የድልድይ መስመር ይለጥፉ፣ ወይም ኮዱን ይቃኙ። መስመሮችን ከTor Project ወይም ከሚያውቋቸው ሰዎች ይውሰዱ።';
 
   @override
-  String get bridgesYouReOnAMode => 'Your mode doesn\'t use Tor. These choices apply when you switch back.';
+  String get bridgesYouReOnAMode => 'ሁነታዎ Torን አይጠቀምም። እነዚህ ምርጫዎች ሲመለሱ ይሠራሉ።';
 
   @override
-  String get bridgesPasteOrScanALine => 'Paste or scan a line from the Tor Project or someone you trust.';
+  String get bridgesPasteOrScanALine => 'ከTor Project ወይም ከሚያምኑት ሰው የተገኘ መስመር ይለጥፉ ወይም ይቃኙ።';
 
   @override
-  String get bridgesNothingYet => 'Nothing yet';
+  String get bridgesNothingYet => 'ገና ምንም የለም';
 
   @override
-  String get torBootSplashIfTorIsBlocked => 'If Tor is blocked or watched where you are, Kryfo can start through a bridge instead.';
+  String get torBootSplashIfTorIsBlocked => 'ባሉበት Tor ከታገደ ወይም ክትትል ካለበት Kryfo በምትኩ በድልድይ በኩል ሊጀምር ይችላል።';
 
   @override
-  String get bridgesScanACode => 'Scan a code';
+  String get bridgesScanACode => 'ኮድ ይቃኙ';
 
   @override
-  String get bridgesSwitchToAutomatic => 'Switch to automatic';
+  String get bridgesSwitchToAutomatic => 'ወደ ራስ-ሰር ይቀይሩ';
 
   @override
-  String get torBootSplashTorIsBlockedHere => 'Tor is blocked or watched here';
+  String get torBootSplashTorIsBlockedHere => 'Tor እዚህ ታግዷል ወይም ክትትል አለበት';
 
   @override
-  String get torBootSplashStartThroughABridge => 'Start through a bridge';
+  String get torBootSplashStartThroughABridge => 'በድልድይ በኩል ይጀምሩ';
 
   @override
-  String get torBootSplashNeverTriesTorPlainly => 'Kryfo never tries Tor plainly here. It finds a bridge that works, or you can pick your own next.';
+  String get torBootSplashNeverTriesTorPlainly => 'እዚህ Kryfo Torን በቀጥታ በጭራሽ አይሞክርም። የሚሠራ ድልድይ ያገኛል፣ ወይም በሚቀጥለው ደረጃ የራስዎን መምረጥ ይችላሉ።';
 
   @override
-  String get bridgesTryingAnotherWay => 'Trying another way…';
+  String get bridgesTryingAnotherWay => 'ሌላ መንገድ በመሞከር ላይ…';
 
   @override
-  String get bridgesFindingAWayIn => 'Finding a way in…';
+  String get bridgesFindingAWayIn => 'የመግቢያ መንገድ በመፈለግ ላይ…';
 
   @override
-  String get bridgesGoesThroughAVolunteer => 'Goes through a volunteer\'s computer. Hard to block, slow to start.';
+  String get bridgesGoesThroughAVolunteer => 'በበጎ ፈቃደኛ ኮምፒውተር በኩል ያልፋል። ለማገድ ከባድ፣ ለመጀመር ቀርፋፋ።';
 
   @override
-  String get bridgesTorSeemsBlocked => 'Tor seems blocked on this network';
+  String get bridgesTorSeemsBlocked => 'Tor በዚህ አውታረ መረብ ላይ የታገደ ይመስላል';
 
   @override
-  String get bridgesTorIsBlockedOnThis => 'Tor is blocked on this network';
+  String get bridgesTorIsBlockedOnThis => 'Tor በዚህ አውታረ መረብ ላይ ታግዷል';
 
   @override
   String bridgesKryfoCouldNotRead(int count) {
@@ -6838,56 +6841,56 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Kryfo couldn\'t read $countString of these lines',
-      one: 'Kryfo couldn\'t read $countString of these lines',
+      other: 'Kryfo ከእነዚህ መስመሮች $countStringን ማንበብ አልቻለም',
+      one: 'Kryfo ከእነዚህ መስመሮች $countStringን ማንበብ አልቻለም',
     );
     return '$_temp0';
   }
 
   @override
-  String get bridgesTorNoBridge => 'Tor, no bridge';
+  String get bridgesTorNoBridge => 'Tor፣ ያለ ድልድይ';
 
   @override
-  String get bridgesKryfoFindsAWay => 'Kryfo finds a way that works where you are.';
+  String get bridgesKryfoFindsAWay => 'Kryfo ባሉበት የሚሠራ መንገድ ያገኛል።';
 
   @override
-  String get bridgesTorVpnLine => 'Inside a Tor VPN like Orbot, Kryfo starts on a bridge.';
+  String get bridgesTorVpnLine => 'እንደ Orbot ባለ Tor VPN ውስጥ Kryfo በድልድይ ይጀምራል።';
 
   @override
-  String get bridgesThisBridgeIsnTGetting => 'This bridge isn\'t getting through';
+  String get bridgesThisBridgeIsnTGetting => 'ይህ ድልድይ ማለፍ አልቻለም';
 
   @override
-  String get bridgesBridgesTheTorProject => 'Bridges the Tor Project gave you earlier.';
+  String get bridgesBridgesTheTorProject => 'Tor Project ቀደም ሲል የሰጠዎት ድልድዮች።';
 
   @override
-  String get bridgesConnectingDots => 'Connecting…';
+  String get bridgesConnectingDots => 'በመገናኘት ላይ…';
 
   @override
-  String get bridgesNotNow => 'Not now';
+  String get bridgesNotNow => 'አሁን አይደለም';
 
   @override
-  String get bridgesObfs4BridgesThatCome => 'Bridges that come with Kryfo (obfs4). Quick to try, often blocked.';
+  String get bridgesObfs4BridgesThatCome => 'ከKryfo ጋር የሚመጡ ድልድዮች (obfs4)። ለመሞከር ፈጣን፣ ብዙ ጊዜ የታገዱ።';
 
   @override
-  String get bridgesYourNetworkMayBe => 'Your network may be limited';
+  String get bridgesYourNetworkMayBe => 'አውታረ መረብዎ የተገደበ ሊሆን ይችላል';
 
   @override
-  String get bridgesCheckingForMessages => 'Checking for messages…';
+  String get bridgesCheckingForMessages => 'መልእክቶችን በመፈተሽ ላይ…';
 
   @override
-  String get bridgesSavedLines => 'Saved lines';
+  String get bridgesSavedLines => 'የተቀመጡ መስመሮች';
 
   @override
-  String get bridgesPasteTheLineTheyDesk => 'Paste a bridge line. Take lines from the Tor Project or from people you know.';
+  String get bridgesPasteTheLineTheyDesk => 'የድልድይ መስመር ይለጥፉ። መስመሮችን ከTor Project ወይም ከሚያውቋቸው ሰዎች ይውሰዱ።';
 
   @override
-  String get bridgesPastedLower => 'pasted';
+  String get bridgesPastedLower => 'የተለጠፈ';
 
   @override
-  String get bridgesAlmostThere => 'Almost there';
+  String get bridgesAlmostThere => 'ሊደርስ ነው';
 
   @override
-  String get bridgesUseThisBridge => 'Use this bridge';
+  String get bridgesUseThisBridge => 'ይህን ድልድይ ይጠቀሙ';
 
   @override
   String bridgesUseTheseBridges(int count) {
@@ -6897,219 +6900,219 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Use these $countString bridges',
+      other: 'እነዚህን $countString ድልድዮች ይጠቀሙ',
     );
     return '$_temp0';
   }
 
   @override
-  String get transportBridgeMethod => 'Method';
+  String get transportBridgeMethod => 'ዘዴ';
 
   @override
-  String get bridgesPointAtTheBridge => 'Point at the bridge\'s QR code';
+  String get bridgesPointAtTheBridge => 'ወደ ድልድዩ QR ኮድ ያቅኑ';
 
   @override
-  String get bridgesConnectingThroughYourBridge => 'Connecting through your bridge…';
+  String get bridgesConnectingThroughYourBridge => 'በድልድይዎ በኩል በመገናኘት ላይ…';
 
   @override
-  String get bridgesThisLineIsTooLong => 'This line is too long for Tor to use.';
+  String get bridgesThisLineIsTooLong => 'ይህ መስመር Tor እንዲጠቀምበት በጣም ረጅም ነው።';
 
   @override
-  String get bridgesAutomaticFindsAWay => 'Automatic finds a way by itself when Tor is blocked. To find a bridge, Kryfo may ask the Tor Project, if you agree.';
+  String get bridgesAutomaticFindsAWay => 'Tor ሲታገድ ራስ-ሰር በራሱ መንገድ ያገኛል። ድልድይ ለማግኘት፣ ከተስማሙ Kryfo Tor Projectን ሊጠይቅ ይችላል።';
 
   @override
-  String get bridgesFromTheTorProjectLower => 'from the Tor Project';
+  String get bridgesFromTheTorProjectLower => 'ከTor Project';
 
   @override
-  String get bridgesBridgesGoDeadWithout => 'Bridges can stop working without warning. Automatic can find another way.';
+  String get bridgesBridgesGoDeadWithout => 'ድልድዮች ያለ ማስጠንቀቂያ መሥራት ሊያቆሙ ይችላሉ። ራስ-ሰር ሌላ መንገድ ሊያገኝ ይችላል።';
 
   @override
-  String get bridgesWhenTorIsBlockedAutomatic => 'When Tor is blocked, Automatic asks the Tor Project what works in your country.';
+  String get bridgesWhenTorIsBlockedAutomatic => 'Tor ሲታገድ ራስ-ሰር በአገርዎ የሚሠራውን Tor Projectን ይጠይቃል።';
 
   @override
-  String get bridgesPlainAdvice => 'Kryfo picks bridges automatically. Snowflake and WebTunnel work in most places. If one doesn\'t connect, try another, get a private bridge from the Tor Project, or ask a friend for a bridge line.';
+  String get bridgesPlainAdvice => 'Kryfo ድልድዮችን በራሱ ይመርጣል። Snowflake እና WebTunnel በአብዛኛው ቦታ ይሠራሉ። አንዱ ካልተገናኘ ሌላ ይሞክሩ፣ ከTor Project የግል ድልድይ ያግኙ፣ ወይም ጓደኛን የድልድይ መስመር ይጠይቁ።';
 
   @override
-  String get bridgesPrivateHint => 'Can\'t connect automatically? Get a private bridge from the Tor Project, then paste it below.';
+  String get bridgesPrivateHint => 'በራሱ መገናኘት አልተቻለም? ከTor Project የግል ድልድይ ያግኙ፣ ከዚያ ከታች ይለጥፉት።';
 
   @override
-  String get bridgesPrivateWebsite => 'Website';
+  String get bridgesPrivateWebsite => 'ድረ ገጽ';
 
   @override
-  String get bridgesPrivateEmail => 'Email';
+  String get bridgesPrivateEmail => 'ኢሜይል';
 
   @override
-  String get bridgesPrivateEmailFrom => 'Send it from Gmail or Riseup';
+  String get bridgesPrivateEmailFrom => 'ከGmail ወይም ከRiseup ይላኩት';
 
   @override
   String bridgesPrivateCopy(Object what) {
-    return 'Copy $what';
+    return '$what ቅዳ';
   }
 
   @override
   String bridgesPrivateCopied(Object what) {
-    return '$what copied';
+    return '$what ተቀድቷል';
   }
 
   @override
   String bridgesPrivateOpen(Object what) {
-    return 'Open $what';
+    return '$what ክፈት';
   }
 
   @override
-  String get bridgesWatchedTitle => 'My network is watched';
+  String get bridgesWatchedTitle => 'አውታረ መረቤ ክትትል አለበት';
 
   @override
-  String get bridgesWatchedLine => 'Kryfo never tries Tor without a bridge.';
+  String get bridgesWatchedLine => 'Kryfo ያለ ድልድይ Torን በጭራሽ አይሞክርም።';
 
   @override
-  String get bridgesWatchedFastCost => 'Your network can see you use Kryfo.';
+  String get bridgesWatchedFastCost => 'አውታረ መረብዎ Kryfoን እንደሚጠቀሙ ማየት ይችላል።';
 
   @override
-  String get bridgesWatchedDirectCost => 'Your network can see you use Tor.';
+  String get bridgesWatchedDirectCost => 'አውታረ መረብዎ Torን እንደሚጠቀሙ ማየት ይችላል።';
 
   @override
-  String get bridgesWatchedNowAuto => 'Now on Automatic, so Tor always starts on a bridge';
+  String get bridgesWatchedNowAuto => 'አሁን በራስ-ሰር ላይ ነው፣ ስለዚህ Tor ሁልጊዜ በድልድይ ይጀምራል';
 
   @override
-  String get bridgesAskTorProject => 'Ask the Tor Project';
+  String get bridgesAskTorProject => 'Tor Projectን ይጠይቁ';
 
   @override
-  String get bridgesTooLongForTor => 'Too long for Tor to use';
+  String get bridgesTooLongForTor => 'ለTor በጣም ረጅም';
 
   @override
   String bridgesMethodFrom(String method, String from) {
-    return '$method, $from';
+    return '$method፣ $from';
   }
 
   @override
-  String get bridgesKryfoCanTUseThis => 'Kryfo can\'t use this line';
+  String get bridgesKryfoCanTUseThis => 'Kryfo ይህን መስመር መጠቀም አይችልም';
 
   @override
-  String get bridgesTryAutomatic => 'Try automatic';
+  String get bridgesTryAutomatic => 'ራስ-ሰርን ይሞክሩ';
 
   @override
-  String get bridgesNoInternet => 'No internet';
+  String get bridgesNoInternet => 'ኢንተርኔት የለም';
 
   @override
-  String get bridgesConnection => 'Connection';
+  String get bridgesConnection => 'ግንኙነት';
 
   @override
-  String get bridgesGetABridge => 'Get a bridge';
+  String get bridgesGetABridge => 'ድልድይ ያግኙ';
 
   @override
-  String get languageTitle => 'Language';
+  String get languageTitle => 'ቋንቋ';
 
   @override
-  String get languageMatchPhone => 'Match phone';
+  String get languageMatchPhone => 'እንደ ስልኩ';
 
   @override
-  String get languageMatchPhoneDesk => 'Match system';
+  String get languageMatchPhoneDesk => 'እንደ ሥርዓቱ';
 
   @override
   String languageMatchPhoneValue(Object language) {
-    return 'Match phone ($language)';
+    return 'እንደ ስልኩ ($language)';
   }
 
   @override
   String languageMatchPhoneValueDesk(Object language) {
-    return 'Match system ($language)';
+    return 'እንደ ሥርዓቱ ($language)';
   }
 
   @override
-  String get languageRedrawLine => 'Kryfo redraws in the new language and opens on your chats.';
+  String get languageRedrawLine => 'Kryfo በአዲሱ ቋንቋ እንደገና ይሳላል፣ በውይይቶችዎም ይከፈታል።';
 
   @override
   String languageButton(Object language) {
-    return 'Language: $language';
+    return 'ቋንቋ፦ $language';
   }
 
   @override
-  String get androidServiceTitle => 'Kryfo is on';
+  String get androidServiceTitle => 'Kryfo በርቷል';
 
   @override
-  String get androidServiceText => 'Your encrypted line stays open so messages arrive';
+  String get androidServiceText => 'መልእክቶች እንዲደርሱ የተመሰጠረው መስመርዎ ክፍት ሆኖ ይቆያል';
 
   @override
-  String get androidChannelName => 'Staying connected';
+  String get androidChannelName => 'ተገናኝቶ መቆየት';
 
   @override
-  String get androidChannelDescription => 'Keeps Kryfo connected so encrypted messages arrive while it is closed. Turning this off stops delivery.';
+  String get androidChannelDescription => 'Kryfo ተዘግቶ እያለ የተመሰጠሩ መልእክቶች እንዲደርሱ እንደተገናኘ ያቆየዋል። ይህን ማጥፋት መድረስን ያቆማል።';
 
   @override
-  String get videoViewerPlay => 'Play';
+  String get videoViewerPlay => 'አጫውት';
 
   @override
-  String get videoViewerPause => 'Pause';
+  String get videoViewerPause => 'ለአፍታ አቁም';
 
   @override
-  String get videoViewerPlayAgain => 'Play again';
+  String get videoViewerPlayAgain => 'እንደገና አጫውት';
 
   @override
-  String get videoViewerCannotPlay => 'This phone can\'t play this video here.';
+  String get videoViewerCannotPlay => 'ይህ ስልክ ይህን ቪዲዮ እዚህ ማጫወት አይችልም።';
 
   @override
-  String get videoViewerCannotPlayDesk => 'This computer can\'t play this video here.';
+  String get videoViewerCannotPlayDesk => 'ይህ ኮምፒውተር ይህን ቪዲዮ እዚህ ማጫወት አይችልም።';
 
   @override
-  String get videoViewerOpenElsewhere => 'Open in another app';
+  String get videoViewerOpenElsewhere => 'በሌላ መተግበሪያ ይክፈቱ';
 
   @override
-  String get photoKnowsLookedFor => 'Looked for';
+  String get photoKnowsLookedFor => 'የተፈለገው';
 
   @override
-  String get photoKnowsNotInIt => 'Not in it';
+  String get photoKnowsNotInIt => 'በውስጡ የለም';
 
   @override
-  String get languageNameEn => 'English';
+  String get languageNameEn => 'እንግሊዝኛ';
 
   @override
-  String get languageNameDe => 'German';
+  String get languageNameDe => 'ጀርመንኛ';
 
   @override
-  String get languageNameFr => 'French';
+  String get languageNameFr => 'ፈረንሳይኛ';
 
   @override
-  String get languageNameEs => 'Spanish';
+  String get languageNameEs => 'ስፓኒሽ';
 
   @override
-  String get languageNamePt => 'Portuguese (Brazil)';
+  String get languageNamePt => 'ፖርቱጋልኛ (ብራዚል)';
 
   @override
-  String get languageNameIt => 'Italian';
+  String get languageNameIt => 'ጣሊያንኛ';
 
   @override
-  String get languageNameRu => 'Russian';
+  String get languageNameRu => 'ሩስያኛ';
 
   @override
-  String get languageNameUk => 'Ukrainian';
+  String get languageNameUk => 'ዩክሬንኛ';
 
   @override
-  String get languageNameTr => 'Turkish';
+  String get languageNameTr => 'ቱርክኛ';
 
   @override
-  String get languageNameZh => 'Chinese (Simplified)';
+  String get languageNameZh => 'ቻይንኛ (ቀላል)';
 
   @override
-  String get languageNameZhHant => 'Chinese (Traditional)';
+  String get languageNameZhHant => 'ቻይንኛ (ባሕላዊ)';
 
   @override
-  String get languageNameVi => 'Vietnamese';
+  String get languageNameVi => 'ቬትናምኛ';
 
   @override
-  String get languageNameId => 'Indonesian';
+  String get languageNameId => 'ኢንዶኔዥኛ';
 
   @override
-  String get languageNameFa => 'Persian';
+  String get languageNameFa => 'ፋርስኛ';
 
   @override
-  String get languageNameAr => 'Arabic';
+  String get languageNameAr => 'ዓረብኛ';
 
   @override
-  String get languageNameHi => 'Hindi';
+  String get languageNameHi => 'ሂንዲ';
 
   @override
-  String get languageNamePl => 'Polish';
+  String get languageNamePl => 'ፖሊሽኛ';
 
   @override
   String get languageNameJa => 'ጃፓንኛ';
@@ -7130,165 +7133,165 @@ class AppLocalizationsAm extends AppLocalizations {
   String get languageNameAm => 'አማርኛ';
 
   @override
-  String get languageLaterLine => 'You can change this any time in settings.';
+  String get languageLaterLine => 'በቅንብሮች ውስጥ በማንኛውም ጊዜ ይህን መቀየር ይችላሉ።';
 
   @override
-  String get plusAdd => 'Add to the chat';
+  String get plusAdd => 'ወደ ውይይቱ ያክሉ';
 
   @override
-  String get plusPhotos => 'Photos & videos';
+  String get plusPhotos => 'ፎቶዎች እና ቪዲዮዎች';
 
   @override
-  String get plusFile => 'File';
+  String get plusFile => 'ፋይል';
 
   @override
-  String get plusIntroduce => 'Introduce someone';
+  String get plusIntroduce => 'ሰው ያስተዋውቁ';
 
   @override
-  String get plusSendFile => 'Send a file';
+  String get plusSendFile => 'ፋይል ይላኩ';
 
   @override
-  String get pollAttach => 'Poll';
+  String get pollAttach => 'የድምፅ መስጫ';
 
   @override
-  String get pollNewTitle => 'New poll';
+  String get pollNewTitle => 'አዲስ የድምፅ መስጫ';
 
   @override
-  String get pollQuestionHint => 'Ask the group something';
+  String get pollQuestionHint => 'ቡድኑን አንድ ነገር ይጠይቁ';
 
   @override
-  String get pollOptionsLabel => 'Options';
+  String get pollOptionsLabel => 'አማራጮች';
 
   @override
   String pollOptionHint(Object n) {
-    return 'Option $n';
+    return 'አማራጭ $n';
   }
 
   @override
-  String get pollAddOption => 'Add an option';
+  String get pollAddOption => 'አማራጭ ያክሉ';
 
   @override
-  String get pollMaxLine => 'Twelve options at most.';
+  String get pollMaxLine => 'ቢበዛ አሥራ ሁለት አማራጮች።';
 
   @override
-  String get pollMultiple => 'Several answers';
+  String get pollMultiple => 'በርካታ መልሶች';
 
   @override
-  String get pollMultipleLine => 'People can pick more than one.';
+  String get pollMultipleLine => 'ሰዎች ከአንድ በላይ መምረጥ ይችላሉ።';
 
   @override
-  String get pollSend => 'Send poll';
+  String get pollSend => 'የድምፅ መስጫ ይላኩ';
 
   @override
-  String get pollKind => 'Poll';
+  String get pollKind => 'የድምፅ መስጫ';
 
   @override
-  String get pollKindMulti => 'Poll · several answers';
+  String get pollKindMulti => 'የድምፅ መስጫ · በርካታ መልሶች';
 
   @override
-  String get pollKindClosed => 'Final result';
+  String get pollKindClosed => 'የመጨረሻ ውጤት';
 
   @override
   String pollVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count votes',
-      one: '$count vote',
-      zero: 'No votes yet',
+      other: '$count ድምፆች',
+      one: '$count ድምፅ',
+      zero: 'ገና ድምፅ የለም',
     );
     return '$_temp0';
   }
 
   @override
-  String get pollVote => 'Vote';
+  String get pollVote => 'ድምፅ ይስጡ';
 
   @override
-  String get pollTakeBack => 'Take my vote back';
+  String get pollTakeBack => 'ድምፄን መልስ';
 
   @override
-  String get pollClose => 'Close poll';
+  String get pollClose => 'የድምፅ መስጫውን ዝጋ';
 
   @override
-  String get pollCloseTitle => 'Close this poll?';
+  String get pollCloseTitle => 'ይህን የድምፅ መስጫ ይዝጉ?';
 
   @override
-  String get pollCloseLine => 'Everyone sees the final result, and nobody can vote after this.';
+  String get pollCloseLine => 'ሁሉም የመጨረሻውን ውጤት ያያሉ፣ ከዚህ በኋላም ማንም ድምፅ መስጠት አይችልም።';
 
   @override
-  String get pollCloseYes => 'Close it';
+  String get pollCloseYes => 'ዝጋው';
 
   @override
   String pollPreview(Object question) {
-    return 'Poll: $question';
+    return 'የድምፅ መስጫ፦ $question';
   }
 
   @override
-  String get pollWhoVoted => 'Who voted';
+  String get pollWhoVoted => 'ድምፅ የሰጡ';
 
   @override
-  String get pollNobody => 'Nobody yet';
+  String get pollNobody => 'ገና ማንም';
 
   @override
-  String get pollYou => 'You';
+  String get pollYou => 'እርስዎ';
 
   @override
   String pollOptionA11y(Object option, Object share) {
-    return '$option, $share';
+    return '$option፣ $share';
   }
 
   @override
-  String get pollPickOne => 'Pick one';
+  String get pollPickOne => 'አንድ ይምረጡ';
 
   @override
-  String get pollPickSeveral => 'Pick one or more';
+  String get pollPickSeveral => 'አንድ ወይም ከዚያ በላይ ይምረጡ';
 
   @override
-  String get searchHint => 'Search chats and messages';
+  String get searchHint => 'ውይይቶችንና መልእክቶችን ይፈልጉ';
 
   @override
-  String get searchFilterAll => 'All';
+  String get searchFilterAll => 'ሁሉም';
 
   @override
-  String get searchFilterPhotos => 'Photos';
+  String get searchFilterPhotos => 'ፎቶዎች';
 
   @override
-  String get searchFilterVideos => 'Videos';
+  String get searchFilterVideos => 'ቪዲዮዎች';
 
   @override
-  String get searchFilterFiles => 'Files';
+  String get searchFilterFiles => 'ፋይሎች';
 
   @override
-  String get searchFilterLinks => 'Links';
+  String get searchFilterLinks => 'ሊንኮች';
 
   @override
-  String get searchChats => 'Chats';
+  String get searchChats => 'ውይይቶች';
 
   @override
-  String get searchMessages => 'Messages';
+  String get searchMessages => 'መልእክቶች';
 
   @override
-  String get searchIntroTitle => 'Search your chats';
+  String get searchIntroTitle => 'ውይይቶችዎን ይፈልጉ';
 
   @override
-  String get searchIntroLine => 'Names, words, photos, files and links. The search runs on this phone and sends nothing anywhere.';
+  String get searchIntroLine => 'ስሞች፣ ቃላት፣ ፎቶዎች፣ ፋይሎች እና ሊንኮች። ፍለጋው በዚህ ስልክ ላይ ይሠራል፣ ምንም ወደየትም አይልክም።';
 
   @override
-  String get searchIntroLineDesk => 'Names, words, photos, files and links. The search runs on this computer and sends nothing anywhere.';
+  String get searchIntroLineDesk => 'ስሞች፣ ቃላት፣ ፎቶዎች፣ ፋይሎች እና ሊንኮች። ፍለጋው በዚህ ኮምፒውተር ላይ ይሠራል፣ ምንም ወደየትም አይልክም።';
 
   @override
-  String get searchNothing => 'Nothing found';
+  String get searchNothing => 'ምንም አልተገኘም';
 
   @override
-  String get searchNothingLine => 'Try another word, or another filter.';
+  String get searchNothingLine => 'ሌላ ቃል ወይም ሌላ ማጣሪያ ይሞክሩ።';
 
   @override
   String searchMatches(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count matches',
-      one: '$count match',
+      other: '$count ውጤቶች',
+      one: '$count ውጤት',
     );
     return '$_temp0';
   }
@@ -7298,338 +7301,338 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more',
-      one: '$count more',
+      other: '$count ተጨማሪ',
+      one: '$count ተጨማሪ',
     );
     return '$_temp0';
   }
 
   @override
   String searchFilling(Object share) {
-    return 'Adding older messages · $share';
+    return 'የቆዩ መልእክቶችን በማከል ላይ · $share';
   }
 
   @override
-  String get searchClear => 'Clear';
+  String get searchClear => 'አጽዳ';
 
   @override
-  String get handleShowInSearch => 'Show me in search';
+  String get handleShowInSearch => 'በፍለጋ ላይ አሳየኝ';
 
   @override
-  String get handleShowInSearchLine => 'Anyone can find this handle and message you.';
+  String get handleShowInSearchLine => 'ማንኛውም ሰው ይህን የተጠቃሚ ስም አግኝቶ መልእክት ሊልክልዎ ይችላል።';
 
   @override
   String handleShownAs(Object name) {
-    return 'Shown as $name';
+    return 'እንደ $name ይታያል';
   }
 
   @override
-  String get handleNameInSearch => 'Name in search';
+  String get handleNameInSearch => 'በፍለጋ ላይ ስም';
 
   @override
-  String get handleNameInSearchLine => 'Optional. It shows next to your handle when someone searches. Anyone can find this handle and message you.';
+  String get handleNameInSearchLine => 'አማራጭ። አንድ ሰው ሲፈልግ ከተጠቃሚ ስምዎ አጠገብ ይታያል። ማንኛውም ሰው ይህን የተጠቃሚ ስም አግኝቶ መልእክት ሊልክልዎ ይችላል።';
 
   @override
-  String get handleNameHint => 'Your name, or leave it empty';
+  String get handleNameHint => 'ስምዎ፣ ወይም ባዶ ይተዉት';
 
   @override
-  String get handleShowMe => 'Show me';
+  String get handleShowMe => 'አሳየኝ';
 
   @override
-  String get handleSearchOff => 'You\'re out of search';
+  String get handleSearchOff => 'ከፍለጋ ወጥተዋል';
 
   @override
   String handleSearchOn(Object handle) {
-    return 'You\'re in search as @$handle';
+    return 'በፍለጋ ላይ እንደ @$handle አሉ';
   }
 
   @override
-  String get handleRegistryFailed => 'Couldn\'t reach the registry.\nTry again in a minute.';
+  String get handleRegistryFailed => 'መዝገቡን መድረስ አልተቻለም።\nከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get handleStillReaching => 'Still reaching the registry.\nOver Tor this can take a while.';
+  String get handleStillReaching => 'አሁንም መዝገቡን በመድረስ ላይ።\nበTor ይህ ትንሽ ጊዜ ሊወስድ ይችላል።';
 
   @override
-  String get handleSearchNeedsTor => 'Handle search needs Tor. Add by QR or link meanwhile.';
+  String get handleSearchNeedsTor => 'የተጠቃሚ ስም ፍለጋ Tor ያስፈልገዋል። እስከዚያ በQR ወይም በሊንክ ያክሉ።';
 
   @override
-  String get handleNeedsTor => 'Handles go over Tor.\nThey work once Tor connects.';
+  String get handleNeedsTor => 'የተጠቃሚ ስሞች በTor ይሄዳሉ።\nTor እንደተገናኘ ይሠራሉ።';
 
   @override
-  String get handleRegistryBusy => 'The registry is busy.\nTry again in a minute.';
+  String get handleRegistryBusy => 'መዝገቡ ተጨናንቋል።\nከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get handleRefusedFull => 'The registry said no: it\'s full right now.';
+  String get handleRefusedFull => 'መዝገቡ እምቢ አለ፦ አሁን ሞልቷል።';
 
   @override
-  String get handleRefusedOlder => 'The registry said no: it already has a newer change.\nCheck the clock and try again.';
+  String get handleRefusedOlder => 'መዝገቡ እምቢ አለ፦ አስቀድሞ አዲስ ለውጥ አለው።\nሰዓቱን አረጋግጠው እንደገና ይሞክሩ።';
 
   @override
-  String get handleRefusedBadInvite => 'The registry said no: it couldn\'t read your invite.';
+  String get handleRefusedBadInvite => 'መዝገቡ እምቢ አለ፦ ግብዣዎን ማንበብ አልቻለም።';
 
   @override
-  String get handleRefusedNotYourInvite => 'The registry said no: the invite isn\'t from your key.';
+  String get handleRefusedNotYourInvite => 'መዝገቡ እምቢ አለ፦ ግብዣው ከቁልፍዎ አይደለም።';
 
   @override
-  String get handleRefusedUpdate => 'The registry said no: this version of Kryfo is too old.\nUpdate Kryfo to use handles.';
+  String get handleRefusedUpdate => 'መዝገቡ እምቢ አለ፦ ይህ የKryfo ስሪት በጣም አሮጌ ነው።\nየተጠቃሚ ስሞችን ለመጠቀም Kryfoን ያዘምኑ።';
 
   @override
-  String get handleRefused => 'The registry said no.';
+  String get handleRefused => 'መዝገቡ እምቢ አለ።';
 
   @override
-  String get handleGetABridge => 'Get a bridge';
+  String get handleGetABridge => 'ድልድይ ያግኙ';
 
   @override
-  String get handleCheckClock => 'Check the phone\'s date and time, then try again.';
+  String get handleCheckClock => 'የስልኩን ቀን እና ሰዓት አረጋግጠው እንደገና ይሞክሩ።';
 
   @override
-  String get handleCheckClockDesk => 'Check the computer\'s date and time, then try again.';
+  String get handleCheckClockDesk => 'የኮምፒውተሩን ቀን እና ሰዓት አረጋግጠው እንደገና ይሞክሩ።';
 
   @override
-  String get searchPeople => 'People';
+  String get searchPeople => 'ሰዎች';
 
   @override
   String searchPeopleAsk(Object query) {
-    return 'Look for “$query” among public handles';
+    return 'በይፋዊ የተጠቃሚ ስሞች መካከል «$query»ን ይፈልጉ';
   }
 
   @override
-  String get searchPeopleLine => 'Asked over Tor. The registry keeps no record of it.';
+  String get searchPeopleLine => 'በTor ይጠየቃል። መዝገቡ ምንም አይመዘግብም።';
 
   @override
-  String get searchPeopleNone => 'No public handle matches';
+  String get searchPeopleNone => 'የሚዛመድ ይፋዊ የተጠቃሚ ስም የለም';
 
   @override
-  String get searchPeopleOffline => 'Tor isn\'t ready yet';
+  String get searchPeopleOffline => 'Tor ገና ዝግጁ አይደለም';
 
   @override
-  String get searchPeopleBusy => 'Too many searches right now. Try again in a moment.';
+  String get searchPeopleBusy => 'አሁን በጣም ብዙ ፍለጋዎች አሉ። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get searchPeopleUnreachable => 'Couldn\'t reach the registry';
+  String get searchPeopleUnreachable => 'መዝገቡን መድረስ አልተቻለም';
 
   @override
-  String get peopleVerified => 'Verified handle';
+  String get peopleVerified => 'የተረጋገጠ የተጠቃሚ ስም';
 
   @override
-  String get peopleAdd => 'Add';
+  String get peopleAdd => 'አክል';
 
   @override
   String peopleFingerprint(Object fp) {
-    return 'Key fingerprint · $fp';
+    return 'የቁልፍ አሻራ · $fp';
   }
 
   @override
-  String get peopleFingerprintLine => 'Check it matches what they see in their app.';
+  String get peopleFingerprintLine => 'በመተግበሪያቸው ከሚያዩት ጋር መዛመዱን ያረጋግጡ።';
 
   @override
-  String get peopleAdding => 'Adding…';
+  String get peopleAdding => 'በማከል ላይ…';
 
   @override
   String handleNobodyHasClaimed(Object handle) {
-    return 'Nobody has claimed $handle';
+    return 'ማንም $handleን አልያዘም';
   }
 
   @override
-  String get handleThatHandleIsTaken => 'That handle is taken';
+  String get handleThatHandleIsTaken => 'ያ የተጠቃሚ ስም ተይዟል';
 
   @override
-  String get pinPickDifferent => 'Pick a different PIN';
+  String get pinPickDifferent => 'ሌላ PIN ይምረጡ';
 
   @override
-  String get lockFingerAfterPin => 'Type your PIN once to use your fingerprint again.';
+  String get lockFingerAfterPin => 'የጣት አሻራዎን እንደገና ለመጠቀም PINዎን አንድ ጊዜ ይተይቡ።';
 
   @override
-  String get lockFingerLockedOut => 'Too many tries with your fingerprint. Use your PIN, or unlock your phone once with its own screen lock to use the fingerprint again.';
+  String get lockFingerLockedOut => 'በጣት አሻራ በጣም ብዙ ሙከራዎች። PINዎን ይጠቀሙ፣ ወይም የጣት አሻራውን እንደገና ለመጠቀም ስልክዎን በራሱ የማያ መቆለፊያ አንድ ጊዜ ይክፈቱ።';
 
   @override
-  String get lockFingerRefused => 'Your phone would not keep fingerprint unlock for Kryfo, so it is off. Your PIN still works.';
+  String get lockFingerRefused => 'ስልክዎ ለKryfo የጣት አሻራ መክፈቻን አላስቀመጠም፣ ስለዚህ ጠፍቷል። PINዎ አሁንም ይሠራል።';
 
   @override
-  String get lockFingerTryAgain => 'Your phone was busy just then. Try your fingerprint again, or use your PIN.';
+  String get lockFingerTryAgain => 'ስልክዎ በዚያ ጊዜ ተጠምዶ ነበር። የጣት አሻራዎን እንደገና ይሞክሩ፣ ወይም PINዎን ይጠቀሙ።';
 
   @override
-  String get pinsFingerRefused => 'Your phone would not turn on fingerprint unlock for Kryfo. Your PIN still works.';
+  String get pinsFingerRefused => 'ስልክዎ ለKryfo የጣት አሻራ መክፈቻን አላበራም። PINዎ አሁንም ይሠራል።';
 
   @override
-  String get pinsAdvanced => 'Advanced protection';
+  String get pinsAdvanced => 'የላቀ ጥበቃ';
 
   @override
-  String get pinsAdvancedLine => 'For when someone makes you unlock your phone.';
+  String get pinsAdvancedLine => 'አንድ ሰው ስልክዎን እንዲከፍቱ ሲያስገድድዎት።';
 
   @override
-  String get pinsAdvancedLineDesk => 'For when someone makes you unlock your computer.';
+  String get pinsAdvancedLineDesk => 'አንድ ሰው ኮምፒውተርዎን እንዲከፍቱ ሲያስገድድዎት።';
 
   @override
-  String get pinsWipeLine => 'Typed on the lock screen, it wipes Kryfo from this phone.';
+  String get pinsWipeLine => 'በመቆለፊያ ማያው ላይ ሲተየብ Kryfoን ከዚህ ስልክ ሙሉ በሙሉ ያጠፋል።';
 
   @override
-  String get pinsWipeLineDesk => 'Typed on the lock screen, it wipes Kryfo from this computer.';
+  String get pinsWipeLineDesk => 'በመቆለፊያ ማያው ላይ ሲተየብ Kryfoን ከዚህ ኮምፒውተር ሙሉ በሙሉ ያጠፋል።';
 
   @override
-  String get pinsDecoyPin => 'Decoy PIN';
+  String get pinsDecoyPin => 'የማታለያ PIN';
 
   @override
-  String get pinsDecoyLine => 'Opens an empty Kryfo, as if just installed.';
+  String get pinsDecoyLine => 'ልክ እንደተጫነ ባዶ Kryfo ይከፍታል።';
 
   @override
-  String get pinsChangeDecoyPin => 'Change decoy PIN';
+  String get pinsChangeDecoyPin => 'የማታለያ PIN ቀይር';
 
   @override
-  String get pinsRemoveTheDecoyPin => 'Remove the decoy PIN?';
+  String get pinsRemoveTheDecoyPin => 'የማታለያ PINኑን ያስወግዱ?';
 
   @override
-  String get pinsTheDecoyGoes => 'The empty Kryfo it opens goes with it.';
+  String get pinsTheDecoyGoes => 'የሚከፍተው ባዶ Kryfo አብሮ ይጠፋል።';
 
   @override
-  String get pinsTurnOffWithDecoy => 'Every PIN goes, the decoy and its Kryfo and any hidden chats with them. Anyone holding your phone opens Kryfo as you.';
+  String get pinsTurnOffWithDecoy => 'እያንዳንዱ PIN ይጠፋል፣ ማታለያው እና የእሱ Kryfo እና ማንኛውም የተደበቀ ውይይት አብረው። ስልክዎን የያዘ ማንኛውም ሰው Kryfoን እንደ እርስዎ ይከፍታል።';
 
   @override
-  String get pinsTurnOffWithDecoyDesk => 'Every PIN goes, the decoy and its Kryfo and any hidden chats with them. Anyone at your computer opens Kryfo as you.';
+  String get pinsTurnOffWithDecoyDesk => 'እያንዳንዱ PIN ይጠፋል፣ ማታለያው እና የእሱ Kryfo እና ማንኛውም የተደበቀ ውይይት አብረው። በኮምፒውተርዎ ላይ ያለ ማንኛውም ሰው Kryfoን እንደ እርስዎ ይከፍታል።';
 
   @override
-  String get pinsHowThisWorks => 'How this works';
+  String get pinsHowThisWorks => 'ይህ እንዴት እንደሚሠራ';
 
   @override
-  String get flowEnterYourPin => 'Enter your PIN';
+  String get flowEnterYourPin => 'PINዎን ያስገቡ';
 
   @override
-  String get flowEnterYourPinLine => 'The one that opens Kryfo.';
+  String get flowEnterYourPinLine => 'Kryfoን የሚከፍተው።';
 
   @override
-  String get flowWipeTitle => 'A wipe PIN';
+  String get flowWipeTitle => 'የማጥፊያ PIN';
 
   @override
-  String get flowWipe1 => 'Typed on the lock screen instead of your PIN, it wipes Kryfo from this phone and closes it. To whoever is watching, the app just stopped.';
+  String get flowWipe1 => 'በመቆለፊያ ማያው ላይ በPINዎ ምትክ ሲተየብ Kryfoን ከዚህ ስልክ ሙሉ በሙሉ አጥፍቶ ይዘጋዋል። ለሚመለከተው ሰው መተግበሪያው ዝም ብሎ የቆመ ይመስላል።';
 
   @override
-  String get flowWipe1Desk => 'Typed on the lock screen instead of your PIN, it wipes Kryfo from this computer and closes it. To whoever is watching, the app just stopped.';
+  String get flowWipe1Desk => 'በመቆለፊያ ማያው ላይ በPINዎ ምትክ ሲተየብ Kryfoን ከዚህ ኮምፒውተር ሙሉ በሙሉ አጥፍቶ ይዘጋዋል። ለሚመለከተው ሰው መተግበሪያው ዝም ብሎ የቆመ ይመስላል።';
 
   @override
-  String get flowWipe2 => 'It takes every chat and your identity with it, and the decoy if you have one.';
+  String get flowWipe2 => 'እያንዳንዱን ውይይት እና ማንነትዎን ይዞ ይሄዳል፣ ማታለያም ካለዎት እሱንም።';
 
   @override
-  String get flowWipeChoose => 'Choose a wipe PIN';
+  String get flowWipeChoose => 'የማጥፊያ PIN ይምረጡ';
 
   @override
-  String get flowWipeDone => 'Wipe PIN set';
+  String get flowWipeDone => 'የማጥፊያ PIN ተዘጋጅቷል';
 
   @override
-  String get flowWipeDoneLine => 'Nothing on the lock screen shows it is there.';
+  String get flowWipeDoneLine => 'በመቆለፊያ ማያው ላይ መኖሩን የሚያሳይ ምንም የለም።';
 
   @override
-  String get flowDecoyTitle => 'A decoy PIN';
+  String get flowDecoyTitle => 'የማታለያ PIN';
 
   @override
-  String get flowDecoy1 => 'Opens an empty Kryfo, as if just installed.';
+  String get flowDecoy1 => 'ልክ እንደተጫነ ባዶ Kryfo ይከፍታል።';
 
   @override
-  String get flowDecoyFinger => 'While a decoy PIN is set, this app opens with your PIN only. If fingerprint is on in the decoy, a finger opens the decoy, never this app.';
+  String get flowDecoyFinger => 'የማታለያ PIN እስካለ ድረስ ይህ መተግበሪያ በPINዎ ብቻ ይከፈታል። በማታለያው ውስጥ የጣት አሻራ ከበራ ጣት ማታለያውን ይከፍታል፣ ይህን መተግበሪያ በጭራሽ።';
 
   @override
-  String get flowDecoyDigits => 'Use the same number of digits as your PIN, because anyone watching can count the dots.';
+  String get flowDecoyDigits => 'የሚመለከተው ሰው ነጥቦቹን መቁጠር ስለሚችል ከPINዎ ጋር እኩል የአሃዝ ብዛት ይጠቀሙ።';
 
   @override
-  String get flowDecoyShade => 'Notifications already in the shade were already seen. While the decoy is open, no new ones show.';
+  String get flowDecoyShade => 'በማሳወቂያ ዝርዝሩ ያሉ ማሳወቂያዎች አስቀድመው ታይተዋል። ማታለያው ክፍት እያለ አዲስ አይታዩም።';
 
   @override
-  String get flowDecoyShadeDesk => 'Notifications already on the screen were already seen. While the decoy is open, no new ones show.';
+  String get flowDecoyShadeDesk => 'በማያው ላይ ያሉ ማሳወቂያዎች አስቀድመው ታይተዋል። ማታለያው ክፍት እያለ አዲስ አይታዩም።';
 
   @override
-  String get flowDecoyChoose => 'Choose a decoy PIN';
+  String get flowDecoyChoose => 'የማታለያ PIN ይምረጡ';
 
   @override
-  String get flowDecoyDone => 'Decoy PIN set';
+  String get flowDecoyDone => 'የማታለያ PIN ተዘጋጅቷል';
 
   @override
-  String get flowDecoyDoneLine => 'Type it on the lock screen to open the empty Kryfo. To leave it, switch away and enter your PIN.';
+  String get flowDecoyDoneLine => 'ባዶውን Kryfo ለመክፈት በመቆለፊያ ማያው ላይ ይተይቡት። ለመውጣት ወደ ሌላ ይቀይሩና PINዎን ያስገቡ።';
 
   @override
-  String get flowLaw => 'In some countries, refusing to unlock a phone or hiding data from officials is an offence in itself. Know the law where you travel.';
+  String get flowLaw => 'በአንዳንድ አገሮች ስልክ ለመክፈት እምቢ ማለት ወይም ከባለሥልጣናት ውሂብ መደበቅ በራሱ ወንጀል ነው። በሚጓዙበት ቦታ ያለውን ሕግ ይወቁ።';
 
   @override
-  String get flowLawDesk => 'In some countries, refusing to unlock a device or hiding data from officials is an offence in itself. Know the law where you travel.';
+  String get flowLawDesk => 'በአንዳንድ አገሮች መሣሪያ ለመክፈት እምቢ ማለት ወይም ከባለሥልጣናት ውሂብ መደበቅ በራሱ ወንጀል ነው። በሚጓዙበት ቦታ ያለውን ሕግ ይወቁ።';
 
   @override
-  String get howWipe => 'Typed on the lock screen, the wipe PIN wipes every chat, your identity and any decoy, then closes Kryfo. It works even while the pad is held after wrong tries.';
+  String get howWipe => 'በመቆለፊያ ማያው ላይ ሲተየብ የማጥፊያ PIN እያንዳንዱን ውይይት፣ ማንነትዎን እና ማንኛውንም ማታለያ ያጠፋል፣ ከዚያ Kryfoን ይዘጋል። ከተሳሳቱ ሙከራዎች በኋላ ሰሌዳው ታግዶ እያለም ይሠራል።';
 
   @override
-  String get howDecoy => 'The decoy PIN opens a second, empty Kryfo with three words of its own. Messages to your real Kryfo keep arriving underneath, silently. To leave the decoy, switch away and enter your PIN.';
+  String get howDecoy => 'የማታለያ PIN የራሱ ሦስት ቃላት ያሉት ሁለተኛ ባዶ Kryfo ይከፍታል። ወደ እውነተኛው Kryfoዎ የሚመጡ መልእክቶች ከስር በጸጥታ መድረሳቸውን ይቀጥላሉ። ከማታለያው ለመውጣት ወደ ሌላ ይቀይሩና PINዎን ያስገቡ።';
 
   @override
-  String get flowNotSet => 'Could not set it. Try again.';
+  String get flowNotSet => 'ማዘጋጀት አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String get pinsHiddenChats => 'Hidden chats';
+  String get pinsHiddenChats => 'የተደበቁ ውይይቶች';
 
   @override
-  String get pinsHiddenLine => 'Chosen chats stay out of sight until you enter your hidden chats PIN: not in the list, not in search, no notifications.';
+  String get pinsHiddenLine => 'የተመረጡ ውይይቶች የተደበቁ ውይይቶች PINዎን እስኪያስገቡ ድረስ ከእይታ ውጪ ይቆያሉ፦ በዝርዝሩ የሉም፣ በፍለጋ የሉም፣ ማሳወቂያ የለም።';
 
   @override
-  String get pinsSetUp => 'Set up';
+  String get pinsSetUp => 'አዘጋጅ';
 
   @override
-  String get pinsChangeHiddenPin => 'Change hidden chats PIN';
+  String get pinsChangeHiddenPin => 'የተደበቁ ውይይቶች PIN ቀይር';
 
   @override
-  String get pinsHideMoreChats => 'Hide more chats';
+  String get pinsHideMoreChats => 'ተጨማሪ ውይይቶችን ደብቅ';
 
   @override
-  String get pinsRemoveHiddenChats => 'Remove hidden chats';
+  String get pinsRemoveHiddenChats => 'የተደበቁ ውይይቶችን አስወግድ';
 
   @override
-  String get pinsRemoveHiddenTitle => 'Remove hidden chats?';
+  String get pinsRemoveHiddenTitle => 'የተደበቁ ውይይቶችን ያስወግዱ?';
 
   @override
-  String get pinsRemoveHiddenLine => 'They come back to your chat list, and the hidden chats PIN stops opening anything.';
+  String get pinsRemoveHiddenLine => 'ወደ ውይይት ዝርዝርዎ ይመለሳሉ፣ የተደበቁ ውይይቶች PINም ምንም መክፈት ያቆማል።';
 
   @override
-  String get pinsTurnOffHiddenFirst => 'Hidden chats need the app lock. Remove them first, and they come back to your chat list.';
+  String get pinsTurnOffHiddenFirst => 'የተደበቁ ውይይቶች የመተግበሪያ መቆለፊያ ያስፈልጋቸዋል። መጀመሪያ ያስወግዷቸው፣ ወደ ውይይት ዝርዝርዎም ይመለሳሉ።';
 
   @override
-  String get flowVaultTitle => 'Hidden chats';
+  String get flowVaultTitle => 'የተደበቁ ውይይቶች';
 
   @override
-  String get flowVault1 => 'Pick chats and groups to hide. Your PIN opens Kryfo without them. A hidden chats PIN opens everything, hidden chats included.';
+  String get flowVault1 => 'የሚደበቁ ውይይቶችንና ቡድኖችን ይምረጡ። PINዎ ያለ እነሱ Kryfoን ይከፍታል። የተደበቁ ውይይቶች PIN የተደበቁትን ጨምሮ ሁሉንም ይከፍታል።';
 
   @override
-  String get flowVault2 => 'While out of sight, they never notify or show a badge. Their messages keep arriving and wait, sealed, for your hidden chats PIN.';
+  String get flowVault2 => 'ከእይታ ውጪ እያሉ በጭራሽ ማሳወቂያ ወይም ባጅ አያሳዩም። መልእክቶቻቸው መድረሳቸውን ይቀጥላሉ፣ ታሽገውም የተደበቁ ውይይቶች PINዎን ይጠብቃሉ።';
 
   @override
-  String get flowVaultFinger => 'Your fingerprint opens Kryfo without hidden chats.';
+  String get flowVaultFinger => 'የጣት አሻራዎ ያለ የተደበቁ ውይይቶች Kryfoን ይከፍታል።';
 
   @override
-  String get flowVaultDigits => 'Give your PIN six digits or more too, because anyone watching can count the dots.';
+  String get flowVaultDigits => 'የሚመለከተው ሰው ነጥቦቹን መቁጠር ስለሚችል PINዎንም ስድስት አሃዝ ወይም ከዚያ በላይ ያድርጉት።';
 
   @override
-  String get flowVaultReplace => 'This replaces any hidden chats this phone already holds.';
+  String get flowVaultReplace => 'ይህ ስልክ አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
 
   @override
-  String get flowVaultReplaceDesk => 'This replaces any hidden chats this computer already holds.';
+  String get flowVaultReplaceDesk => 'ይህ ኮምፒውተር አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
 
   @override
-  String get flowVaultChoose => 'Choose a hidden chats PIN';
+  String get flowVaultChoose => 'የተደበቁ ውይይቶች PIN ይምረጡ';
 
   @override
-  String get flowVaultChooseLine => 'Six digits or more.';
+  String get flowVaultChooseLine => 'ስድስት አሃዝ ወይም ከዚያ በላይ።';
 
   @override
-  String get flowEnterHiddenPinLine => 'The one that opens your hidden chats.';
+  String get flowEnterHiddenPinLine => 'የተደበቁ ውይይቶችዎን የሚከፍተው።';
 
   @override
-  String get flowVaultForgetTitle => 'Remember this PIN';
+  String get flowVaultForgetTitle => 'ይህን PIN ያስታውሱ';
 
   @override
-  String get flowVaultForget => 'If you forget this PIN, your hidden chats are gone for good. Nobody can get them back.';
+  String get flowVaultForget => 'ይህን PIN ከረሱት የተደበቁ ውይይቶችዎ ለዘለቄታው ይጠፋሉ። ማንም ሊመልሳቸው አይችልም።';
 
   @override
-  String get flowVaultForgetOk => 'I understand';
+  String get flowVaultForgetOk => 'ገብቶኛል';
 
   @override
-  String get flowVaultPickTitle => 'Choose chats to hide';
+  String get flowVaultPickTitle => 'የሚደበቁ ውይይቶችን ይምረጡ';
 
   @override
-  String get flowVaultPickLine => 'They leave your chat list now. Your hidden chats PIN brings them back into view.';
+  String get flowVaultPickLine => 'አሁን ከውይይት ዝርዝርዎ ይወጣሉ። የተደበቁ ውይይቶች PINዎ እንደገና ያሳያቸዋል።';
 
   @override
   String flowVaultPickButton(int count) {
@@ -7639,136 +7642,136 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Hide $countString chats',
-      one: 'Hide 1 chat',
-      zero: 'Hide nothing yet',
+      other: '$countString ውይይቶችን ደብቅ',
+      one: '$countString ውይይት ደብቅ',
+      zero: 'ገና ምንም አይደብቁ',
     );
     return '$_temp0';
   }
 
   @override
-  String get flowVaultPickEmpty => 'No chats to hide yet.';
+  String get flowVaultPickEmpty => 'ገና የሚደበቅ ውይይት የለም።';
 
   @override
-  String get flowVaultBackupTitle => 'Make a backup now?';
+  String get flowVaultBackupTitle => 'አሁን ምትኬ ይያዙ?';
 
   @override
-  String get flowVaultBackupLine => 'A backup made now holds your hidden chats too, under a passphrase of its own. If you forget the hidden chats PIN, it is the only way back to them.';
+  String get flowVaultBackupLine => 'አሁን የተሠራ ምትኬ የተደበቁ ውይይቶችዎንም በራሱ የይለፍ ሐረግ ስር ይይዛል። የተደበቁ ውይይቶች PINን ከረሱ ወደ እነሱ የሚመለሱበት ብቸኛው መንገድ ይህ ነው።';
 
   @override
-  String get flowVaultBackupNow => 'Make a backup';
+  String get flowVaultBackupNow => 'ምትኬ ይያዙ';
 
   @override
-  String get flowVaultNotNow => 'Not now';
+  String get flowVaultNotNow => 'አሁን አይደለም';
 
   @override
-  String get flowVaultDone => 'Hidden chats set up';
+  String get flowVaultDone => 'የተደበቁ ውይይቶች ተዘጋጅተዋል';
 
   @override
-  String get flowVaultDoneLine => 'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.';
+  String get flowVaultDoneLine => 'እነሱን ለማየት በመቆለፊያ ማያው ላይ የተደበቁ ውይይቶች PINዎን ይተይቡ። ወደ ሌላ ሲቀይሩ እንደገና ከእይታ ውጪ ይሆናሉ።';
 
   @override
-  String get flowVaultChanged => 'Hidden chats PIN changed';
+  String get flowVaultChanged => 'የተደበቁ ውይይቶች PIN ተቀይሯል';
 
   @override
-  String get flowVaultChangedLine => 'Your hidden chats open with the new one. The old one opens nothing now.';
+  String get flowVaultChangedLine => 'የተደበቁ ውይይቶችዎ በአዲሱ ይከፈታሉ። አሮጌው አሁን ምንም አይከፍትም።';
 
   @override
-  String get howVault => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVault => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ እና የጣት አሻራዎ ያለ እነሱ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ስልክ የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
 
   @override
-  String get howVaultDesk => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVaultDesk => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ ያለ እነሱ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ኮምፒውተር የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
 
   @override
-  String get chatHide => 'Hide chat';
+  String get chatHide => 'ውይይቱን ደብቅ';
 
   @override
-  String get groupHide => 'Hide group';
+  String get groupHide => 'ቡድኑን ደብቅ';
 
   @override
-  String get chatHidden => 'Hidden';
+  String get chatHidden => 'የተደበቀ';
 
   @override
-  String get chatHiddenToast => 'Hidden from your chat list';
+  String get chatHiddenToast => 'ከውይይት ዝርዝርዎ ተደብቋል';
 
   @override
-  String get chatShowInList => 'Show in chat list';
+  String get chatShowInList => 'በውይይት ዝርዝሩ አሳይ';
 
   @override
-  String get stickerOpen => 'Stickers';
+  String get stickerOpen => 'ተለጣፊዎች';
 
   @override
-  String get stickerRecent => 'Recent';
+  String get stickerRecent => 'የቅርብ ጊዜ';
 
   @override
   String stickerA11y(String emoji) {
-    return 'Sticker $emoji';
+    return 'ተለጣፊ $emoji';
   }
 
   @override
-  String get stickerRemoveRecent => 'Remove from recent';
+  String get stickerRemoveRecent => 'ከቅርብ ጊዜ አስወግድ';
 
   @override
-  String get stickerCouldNotLoad => 'Stickers could not be loaded';
+  String get stickerCouldNotLoad => 'ተለጣፊዎች ሊጫኑ አልቻሉም';
 
   @override
-  String get stickerLabel => 'Sticker';
+  String get stickerLabel => 'ተለጣፊ';
 
   @override
-  String get timedMessageLabel => 'Timed message';
+  String get timedMessageLabel => 'ጊዜ ያለው መልእክት';
 
   @override
-  String get stickerNewer => 'From a newer Kryfo';
+  String get stickerNewer => 'ከአዲስ የKryfo ስሪት';
 
   @override
-  String get devLinkMismatch => 'This link says it is Marios, but its key does not match. It was not added.';
+  String get devLinkMismatch => 'ይህ ሊንክ Marios ነኝ ይላል፣ ግን ቁልፉ አይዛመድም። አልታከለም።';
 
   @override
   String get devName => 'Marios';
 
   @override
-  String get devRowTitle => 'Marios · built Kryfo';
+  String get devRowTitle => 'Marios · Kryfoን የሠራው';
 
   @override
-  String get devWelcome => 'Hi, I\'m Marios, I build Kryfo. Tell me anything: bugs, ideas, questions. I read everything.';
+  String get devWelcome => 'ሰላም፣ Marios ነኝ፣ Kryfoን እሠራለሁ። ማንኛውንም ነገር ይንገሩኝ፦ ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች። ሁሉንም አነባለሁ።';
 
   @override
-  String get devPinned => 'Pinned in Kryfo';
+  String get devPinned => 'በKryfo ውስጥ የተሰካ';
 
   @override
-  String get devAnonymous => 'Anonymous';
+  String get devAnonymous => 'ማንነት ያልታወቀ';
 
   @override
-  String get devAboutLine => 'Marios\'s key is built into Kryfo. Every message from him is checked against it, so nobody else can write as him.';
+  String get devAboutLine => 'የMarios ቁልፍ በKryfo ውስጥ ተሠርቷል። ከእሱ የሚመጣ እያንዳንዱ መልእክት ከእሱ ጋር ይረጋገጣል፣ ስለዚህ ሌላ ማንም እንደ እሱ ሊጽፍ አይችልም።';
 
   @override
-  String get devKeyLabel => 'His key';
+  String get devKeyLabel => 'የእሱ ቁልፍ';
 
   @override
-  String get devDeleteLine => 'Every message goes, and the chat will not come back.';
+  String get devDeleteLine => 'እያንዳንዱ መልእክት ይጠፋል፣ ውይይቱም አይመለስም።';
 
   @override
-  String get devDeleteLineAnon => 'Every message and the name made for this chat go, and the chat will not come back.';
+  String get devDeleteLineAnon => 'እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም።';
 
   @override
-  String get devDeleteLineBack => 'Every message goes, and the chat will not come back. What you sent is taken back from Marios\'s phone too.';
+  String get devDeleteLineBack => 'እያንዳንዱ መልእክት ይጠፋል፣ ውይይቱም አይመለስም። የላኩት ከMarios ስልክም ይመለሳል።';
 
   @override
-  String get devDeleteLineAnonBack => 'Every message and the name made for this chat go, and the chat will not come back. What you sent is taken back from Marios\'s phone too.';
+  String get devDeleteLineAnonBack => 'እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም። የላኩት ከMarios ስልክም ይመለሳል።';
 
   @override
   String devDeleteNotTakenBack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages could not be taken back from Marios\'s phone',
-      one: '$count message could not be taken back from Marios\'s phone',
+      other: '$count መልእክቶች ከMarios ስልክ ሊመለሱ አልቻሉም',
+      one: '$count መልእክት ከMarios ስልክ ሊመለስ አልቻለም',
     );
     return '$_temp0';
   }
 
   @override
-  String get devDeleteFailed => 'The chat could not be deleted. Try again.';
+  String get devDeleteFailed => 'ውይይቱ ሊሰረዝ አልቻለም። እንደገና ይሞክሩ።';
 
   @override
   String get supportTitle => 'Inbox';
@@ -7889,282 +7892,282 @@ class AppLocalizationsAm extends AppLocalizations {
   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
 
   @override
-  String get settingsWriteToMarios => 'Write to Marios';
+  String get settingsWriteToMarios => 'ለMarios ይጻፉ';
 
   @override
-  String get settingsWriteToMariosHint => 'Bugs, ideas, questions';
+  String get settingsWriteToMariosHint => 'ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች';
 
   @override
-  String get seenDevChat => 'The Marios chat';
+  String get seenDevChat => 'የMarios ውይይት';
 
   @override
-  String get seenDevChatCell => 'If you write';
+  String get seenDevChatCell => 'ከጻፉ';
 
   @override
-  String get seenDevChatLine => 'Nothing until you write. Then what you send, and your three words unless you write anonymously.';
+  String get seenDevChatLine => 'እስኪጽፉ ድረስ ምንም። ከዚያ የሚልኩት፣ እና ማንነትዎን ሳያሳውቁ ካልጻፉ ሦስቱ ቃላትዎ።';
 
   @override
-  String get devWriteAnonymously => 'Write anonymously';
+  String get devWriteAnonymously => 'ማንነቴን ሳላሳውቅ ልጻፍ';
 
   @override
-  String get devUseMyWords => 'Use my three words';
+  String get devUseMyWords => 'ሦስቱን ቃላቴን ተጠቀም';
 
   @override
-  String get devWhoSeesWhat => 'How this works';
+  String get devWhoSeesWhat => 'ይህ እንዴት እንደሚሠራ';
 
   @override
-  String get devWhoWords => 'With your three words, it is a chat like any other: Marios can write back, and your face and supporter badge stay with you.';
+  String get devWhoWords => 'በሦስቱ ቃላትዎ እንደማንኛውም ውይይት ነው፦ Marios መልሶ ሊጽፍ ይችላል፣ ፊትዎ እና የደጋፊ ባጅዎ ከእርስዎ ጋር ይቆያሉ።';
 
   @override
-  String get devWhoAnon => 'Anonymously, Kryfo makes a new name and keys for this chat only. They stay on this phone and are never used anywhere else.';
+  String get devWhoAnon => 'ማንነትዎን ሳያሳውቁ ሲሆን Kryfo ለዚህ ውይይት ብቻ አዲስ ስም እና ቁልፎች ይሠራል። በዚህ ስልክ ላይ ይቆያሉ፣ ሌላ ቦታም በጭራሽ አይውሉም።';
 
   @override
-  String get devWhoAnonDesk => 'Anonymously, Kryfo makes a new name and keys for this chat only. They stay on this computer and are never used anywhere else.';
+  String get devWhoAnonDesk => 'ማንነትዎን ሳያሳውቁ ሲሆን Kryfo ለዚህ ውይይት ብቻ አዲስ ስም እና ቁልፎች ይሠራል። በዚህ ኮምፒውተር ላይ ይቆያሉ፣ ሌላ ቦታም በጭራሽ አይውሉም።';
 
   @override
-  String get devWhoNothingYet => 'Nothing leaves your phone until you send your first message.';
+  String get devWhoNothingYet => 'የመጀመሪያ መልእክትዎን እስኪልኩ ድረስ ምንም ከስልክዎ አይወጣም።';
 
   @override
-  String get devWhoNothingYetDesk => 'Nothing leaves your computer until you send your first message.';
+  String get devWhoNothingYetDesk => 'የመጀመሪያ መልእክትዎን እስኪልኩ ድረስ ምንም ከኮምፒውተርዎ አይወጣም።';
 
   @override
-  String get devWhoChoiceStays => 'Your choice stays with this chat.';
+  String get devWhoChoiceStays => 'ምርጫዎ ከዚህ ውይይት ጋር ይቆያል።';
 
   @override
-  String get devUpdateToWrite => 'Update Kryfo to message Marios.';
+  String get devUpdateToWrite => 'ለMarios መልእክት ለመላክ Kryfoን ያዘምኑ።';
 
   @override
-  String get devKeyCheckFailed => 'Could not check Marios\'s key. Nothing was sent.';
+  String get devKeyCheckFailed => 'የMarios ቁልፍ ሊረጋገጥ አልቻለም። ምንም አልተላከም።';
 
   @override
-  String get devLockLine => 'Marios will read these. You can write more once he replies.';
+  String get devLockLine => 'Marios እነዚህን ያነባል። ሲመልስ ተጨማሪ መጻፍ ይችላሉ።';
 
   @override
-  String get devNewKey => 'Marios has a new key';
+  String get devNewKey => 'Marios አዲስ ቁልፍ አለው';
 
   @override
-  String get devStartNewChat => 'Start a new chat';
+  String get devStartNewChat => 'አዲስ ውይይት ጀምር';
 
   @override
-  String get devKeyRetired => 'This key was retired. Nothing more can be sent or received here.';
+  String get devKeyRetired => 'ይህ ቁልፍ ጡረታ ወጥቷል። እዚህ ምንም ተጨማሪ መላክም መቀበልም አይቻልም።';
 
   @override
-  String get devNamelessLine => 'The name made for this chat stays on the phone it was made on, so here it can only be read.';
+  String get devNamelessLine => 'ለዚህ ውይይት የተሠራው ስም በተሠራበት ስልክ ላይ ይቆያል፣ ስለዚህ እዚህ ማንበብ ብቻ ይቻላል።';
 
   @override
-  String get devNamelessLineDesk => 'The name made for this chat stays on the device it was made on, so here it can only be read.';
+  String get devNamelessLineDesk => 'ለዚህ ውይይት የተሠራው ስም በተሠራበት መሣሪያ ላይ ይቆያል፣ ስለዚህ እዚህ ማንበብ ብቻ ይቻላል።';
 
   @override
-  String get devStartNewLine => 'Every message here goes, and a fresh chat opens.';
+  String get devStartNewLine => 'እዚህ ያለ እያንዳንዱ መልእክት ይጠፋል፣ አዲስ ውይይትም ይከፈታል።';
 
   @override
-  String get devVoiceDisguised => 'Your voice is disguised in this chat';
+  String get devVoiceDisguised => 'በዚህ ውይይት ድምፅዎ ተቀይሯል';
 
   @override
-  String get devChatOptions => 'Chat options';
+  String get devChatOptions => 'የውይይት አማራጮች';
 
   @override
-  String get requestsSomeoneNew => 'Someone new';
+  String get requestsSomeoneNew => 'አዲስ ሰው';
 
   @override
-  String get nameTakenTitle => 'Someone else uses these words';
+  String get nameTakenTitle => 'ሌላ ሰው እነዚህን ቃላት ይጠቀማል';
 
   @override
-  String get nameTakenLine => 'Someone here got these words from a request, an introduction or a group, with a different key, and nobody checked them. Words can be copied. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenLine => 'እዚህ ያለ አንድ ሰው እነዚህን ቃላት ከጥያቄ፣ ከማስተዋወቂያ ወይም ከቡድን በሌላ ቁልፍ አግኝቷል፣ ማንም አላረጋገጣቸውም። ቃላት ሊቀዱ ይችላሉ። ይህ ሊንክ ከሚያውቁት ሰው ከመጣ ይጠቀሙበት፣ ከዚያ የደህንነት ቁጥሩን ከእነሱ ጋር ያነጻጽሩ።';
 
   @override
-  String get nameTakenChatLine => 'Your chat under these words came from a request, an introduction or a group, with a different key, and nobody checked it. Words can be copied. If this link came from the person you know, use it: that chat is deleted, and you compare the safety number in the new one. Not sure where the link came from? Keep the one you have.';
+  String get nameTakenChatLine => 'በእነዚህ ቃላት ያለው ውይይትዎ ከጥያቄ፣ ከማስተዋወቂያ ወይም ከቡድን በሌላ ቁልፍ መጥቷል፣ ማንም አላረጋገጠውም። ቃላት ሊቀዱ ይችላሉ። ይህ ሊንክ ከሚያውቁት ሰው ከመጣ ይጠቀሙበት፦ ያ ውይይት ይሰረዛል፣ በአዲሱም የደህንነት ቁጥሩን ያነጻጽራሉ። ሊንኩ ከየት እንደመጣ እርግጠኛ አይደሉም? ያለዎትን ይያዙ።';
 
   @override
-  String get nameTakenDeletedLine => 'You deleted a chat under these words, which ran on a different key. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenDeletedLine => 'በእነዚህ ቃላት በሌላ ቁልፍ የሚሠራ ውይይት ሰርዘዋል። ይህ ሊንክ ከሚያውቁት ሰው ከመጣ ይጠቀሙበት፣ ከዚያ የደህንነት ቁጥሩን ከእነሱ ጋር ያነጻጽሩ።';
 
   @override
-  String get nameTakenTombLine => 'You took someone off this phone under these words because they were not who they said. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenTombLine => 'በእነዚህ ቃላት የነበረን ሰው የሚሉት ስላልሆኑ ከዚህ ስልክ አስወግደዋል። ይህ ሊንክ ከሚያውቁት ሰው ከመጣ ይጠቀሙበት፣ ከዚያ የደህንነት ቁጥሩን ከእነሱ ጋር ያነጻጽሩ።';
 
   @override
-  String get nameTakenTombLineDesk => 'You took someone off this computer under these words because they were not who they said. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenTombLineDesk => 'በእነዚህ ቃላት የነበረን ሰው የሚሉት ስላልሆኑ ከዚህ ኮምፒውተር አስወግደዋል። ይህ ሊንክ ከሚያውቁት ሰው ከመጣ ይጠቀሙበት፣ ከዚያ የደህንነት ቁጥሩን ከእነሱ ጋር ያነጻጽሩ።';
 
   @override
-  String get nameTakenUse => 'Use this link';
+  String get nameTakenUse => 'ይህን ሊንክ ይጠቀሙ';
 
   @override
-  String get nameTakenKeep => 'Keep the one I have';
+  String get nameTakenKeep => 'ያለኝን ያቆዩ';
 
   @override
-  String get appYourOwnInvite => 'This is your own invite. Share it with someone else to connect.';
+  String get appYourOwnInvite => 'ይህ የራስዎ ግብዣ ነው። ለመገናኘት ለሌላ ሰው ያጋሩት።';
 
   @override
   String appLinkNeedsUpdate(Object id) {
-    return '$id needs to update Kryfo before you can add each other.';
+    return 'እርስ በርሳችሁ ከመጨማመራችሁ በፊት $id Kryfoን ማዘመን አለባቸው።';
   }
 
   @override
   String appLinkWordsTaken(Object id) {
-    return 'Someone here already goes by $id, with a different key. Compare the safety number with them to know who is who. Nothing was added.';
+    return 'እዚህ ያለ ሰው አስቀድሞ $id በሚል በሌላ ቁልፍ ይጠራል። ማን ማን እንደሆነ ለማወቅ የደህንነት ቁጥሩን ከእነሱ ጋር ያነጻጽሩ። ምንም አልታከለም።';
   }
 
   @override
   String appLinkWordsVerified(Object id) {
-    return 'You verified $id with a different key. Nothing was added.';
+    return '$idን በሌላ ቁልፍ አረጋግጠዋል። ምንም አልታከለም።';
   }
 
   @override
   String appTheyAreBlocked(Object id) {
-    return 'You blocked $id. Unblock them under Blocked in Settings to add them again.';
+    return '$idን አግደዋል። እንደገና ለማከል በቅንብሮች ውስጥ በየታገዱ ስር እገዳውን ያንሱ።';
   }
 
   @override
-  String get notThemNumbersDiffer => 'The numbers are different';
+  String get notThemNumbersDiffer => 'ቁጥሮቹ የተለያዩ ናቸው';
 
   @override
-  String get notThemLine => 'If the numbers really differ, someone else may be using their name or sitting between you.';
+  String get notThemLine => 'ቁጥሮቹ በእርግጥ ከተለያዩ ሌላ ሰው ስማቸውን እየተጠቀመ ወይም በመካከላችሁ እየተቀመጠ ሊሆን ይችላል።';
 
   @override
-  String get notThemButton => 'This isn\'t them';
+  String get notThemButton => 'እነሱ አይደሉም';
 
   @override
-  String get notThemSheetTitle => 'Remove this contact and block its key?';
+  String get notThemSheetTitle => 'ይህን እውቂያ አስወግደው ቁልፉን ያግዱ?';
 
   @override
-  String get notThemSheetLine => 'The chat, its messages and its files go from this phone. Only a link or code you add takes their three words again. Compare the safety number with whoever you add.';
+  String get notThemSheetLine => 'ውይይቱ፣ መልእክቶቹ እና ፋይሎቹ ከዚህ ስልክ ይጠፋሉ። ሦስቱን ቃላታቸውን እንደገና የሚወስደው እርስዎ የሚያክሉት ሊንክ ወይም ኮድ ብቻ ነው። ከሚያክሉት ሰው ጋር የደህንነት ቁጥሩን ያነጻጽሩ።';
 
   @override
-  String get notThemSheetLineDesk => 'The chat, its messages and its files go from this computer. Only a link or code you add takes their three words again. Compare the safety number with whoever you add.';
+  String get notThemSheetLineDesk => 'ውይይቱ፣ መልእክቶቹ እና ፋይሎቹ ከዚህ ኮምፒውተር ይጠፋሉ። ሦስቱን ቃላታቸውን እንደገና የሚወስደው እርስዎ የሚያክሉት ሊንክ ወይም ኮድ ብቻ ነው። ከሚያክሉት ሰው ጋር የደህንነት ቁጥሩን ያነጻጽሩ።';
 
   @override
-  String get notThemRemove => 'Remove and block';
+  String get notThemRemove => 'አስወግድ እና አግድ';
 
   @override
-  String get notThemDone => 'Removed, and their key is blocked';
+  String get notThemDone => 'ተወግዷል፣ ቁልፋቸውም ታግዷል';
 
   @override
-  String get groupAdminGoneLine => 'Its admin was removed from this phone. Group changes no longer reach you.';
+  String get groupAdminGoneLine => 'አስተዳዳሪው ከዚህ ስልክ ተወግዷል። የቡድን ለውጦች ከአሁን በኋላ አይደርሱዎትም።';
 
   @override
-  String get groupAdminGoneLineDesk => 'Its admin was removed from this computer. Group changes no longer reach you.';
+  String get groupAdminGoneLineDesk => 'አስተዳዳሪው ከዚህ ኮምፒውተር ተወግዷል። የቡድን ለውጦች ከአሁን በኋላ አይደርሱዎትም።';
 
   @override
-  String get blockedKey => 'Blocked key';
+  String get blockedKey => 'የታገደ ቁልፍ';
 
   @override
-  String get appKeyBlocked => 'You blocked this key. Unblock it under Blocked in Settings to add it.';
+  String get appKeyBlocked => 'ይህን ቁልፍ አግደዋል። ለማከል በቅንብሮች ውስጥ በየታገዱ ስር እገዳውን ያንሱ።';
 
   @override
-  String get devLinkGone => 'You deleted the chat with Marios. To start a new one, tap Write to Marios in Settings.';
+  String get devLinkGone => 'ከMarios ጋር ያለውን ውይይት ሰርዘዋል። አዲስ ለመጀመር በቅንብሮች ውስጥ ለMarios ይጻፉ የሚለውን መታ ያድርጉ።';
 
   @override
   String lockTooManyTriesFor(Object left) {
-    return 'Too many tries · $left';
+    return 'በጣም ብዙ ሙከራዎች · $left';
   }
 
   @override
   String get gifBadge => 'GIF';
 
   @override
-  String get gifPlay => 'Play GIF';
+  String get gifPlay => 'GIF አጫውት';
 
   @override
-  String get gifSentInside => 'Sent inside your message';
+  String get gifSentInside => 'በመልእክትዎ ውስጥ ይላካል';
 
   @override
-  String get gifOptInTitle => 'Search GIFs, privately';
+  String get gifOptInTitle => 'GIFዎችን በግል ይፈልጉ';
 
   @override
-  String get gifOptInLead => 'GIF search needs the internet, so it stays off until you want it.';
+  String get gifOptInLead => 'የGIF ፍለጋ ኢንተርኔት ያስፈልገዋል፣ ስለዚህ እስኪፈልጉት ድረስ ጠፍቶ ይቆያል።';
 
   @override
-  String get gifOptInOverTor => 'Searched over Tor';
+  String get gifOptInOverTor => 'በTor ይፈለጋል';
 
   @override
-  String get gifOptInThroughKryfo => 'Searched through Kryfo';
+  String get gifOptInThroughKryfo => 'በKryfo በኩል ይፈለጋል';
 
   @override
-  String get gifOptInAsksForYou => 'Kryfo\'s server asks the GIF service for you. The service never sees you, and the server keeps no record of what you searched.';
+  String get gifOptInAsksForYou => 'የKryfo አገልጋይ በእርስዎ ምትክ የGIF አገልግሎቱን ይጠይቃል። አገልግሎቱ በጭራሽ አያይዎትም፣ አገልጋዩም የፈለጉትን አይመዘግብም።';
 
   @override
-  String get gifOptInAsksForYouFast => 'Kryfo\'s server asks the GIF service for you, so the service never sees you. On Fast our server sees your IP address while you search, and keeps no record of it or of what you searched.';
+  String get gifOptInAsksForYouFast => 'የKryfo አገልጋይ በእርስዎ ምትክ የGIF አገልግሎቱን ይጠይቃል፣ ስለዚህ አገልግሎቱ በጭራሽ አያይዎትም። በፈጣን ላይ ሲፈልጉ አገልጋያችን የIP አድራሻዎን ያያል፣ እሱንም ሆነ የፈለጉትን አይመዘግብም።';
 
   @override
-  String get gifOptInLikeAPhoto => 'The GIF travels encrypted, like a photo. Your friend\'s phone fetches nothing.';
+  String get gifOptInLikeAPhoto => 'GIF እንደ ፎቶ ተመስጥሮ ይጓዛል። የጓደኛዎ ስልክ ምንም አያመጣም።';
 
   @override
-  String get gifOptInOffWhenever => 'Off whenever you like';
+  String get gifOptInOffWhenever => 'በፈለጉ ጊዜ ያጥፉት';
 
   @override
-  String get gifOptInWhereToTurnOff => 'Settings, Privacy, GIF search. GIFs on your phone always work without it.';
+  String get gifOptInWhereToTurnOff => 'ቅንብሮች፣ ግላዊነት፣ የGIF ፍለጋ። በስልክዎ ላይ ያሉ GIFዎች ያለ እሱ ሁልጊዜ ይሠራሉ።';
 
   @override
-  String get gifOptInWhereToTurnOffDesk => 'Settings, Privacy, GIF search. GIFs on your computer always work without it.';
+  String get gifOptInWhereToTurnOffDesk => 'ቅንብሮች፣ ግላዊነት፣ የGIF ፍለጋ። በኮምፒውተርዎ ላይ ያሉ GIFዎች ያለ እሱ ሁልጊዜ ይሠራሉ።';
 
   @override
-  String get gifTurnOn => 'Turn on GIF search';
+  String get gifTurnOn => 'የGIF ፍለጋን ያብሩ';
 
   @override
-  String get gifNotNow => 'Not now';
+  String get gifNotNow => 'አሁን አይደለም';
 
   @override
   String gifAskOverTor(String brand) {
-    return 'GIF search goes through Kryfo\'s server over Tor. $brand never sees you. Turn it on?';
+    return 'የGIF ፍለጋ በTor በKryfo አገልጋይ በኩል ያልፋል። $brand በጭራሽ አያይዎትም። ይብራ?';
   }
 
   @override
   String gifAskThroughKryfo(String brand) {
-    return 'GIF search goes straight to Kryfo\'s server, which sees your IP address on Fast. $brand never sees you. Turn it on?';
+    return 'የGIF ፍለጋ በቀጥታ ወደ Kryfo አገልጋይ ይሄዳል፣ እሱም በፈጣን ላይ የIP አድራሻዎን ያያል። $brand በጭራሽ አያይዎትም። ይብራ?';
   }
 
   @override
-  String get gifAskTurnOn => 'Turn on';
+  String get gifAskTurnOn => 'አብራ';
 
   @override
-  String get gifSearchOff => 'GIF search is off';
+  String get gifSearchOff => 'የGIF ፍለጋ ጠፍቷል';
 
   @override
-  String get gifSavedOnPhone => 'GIFs saved on your phone are in *On this phone*.';
+  String get gifSavedOnPhone => 'በስልክዎ ላይ የተቀመጡ GIFዎች በ*በዚህ ስልክ* ውስጥ ናቸው።';
 
   @override
-  String get gifSavedOnPhoneDesk => 'GIFs saved on your computer are in *On this computer*.';
+  String get gifSavedOnPhoneDesk => 'በኮምፒውተርዎ ላይ የተቀመጡ GIFዎች በ*በዚህ ኮምፒውተር* ውስጥ ናቸው።';
 
   @override
-  String get gifTab => 'GIFs';
+  String get gifTab => 'GIFዎች';
 
   @override
-  String get gifPhoneTab => 'On this phone';
+  String get gifPhoneTab => 'በዚህ ስልክ';
 
   @override
-  String get gifPhoneTabDesk => 'On this computer';
+  String get gifPhoneTabDesk => 'በዚህ ኮምፒውተር';
 
   @override
-  String get gifSearchHint => 'Search GIFs';
+  String get gifSearchHint => 'GIFዎችን ይፈልጉ';
 
   @override
-  String get gifClear => 'Clear search';
+  String get gifClear => 'ፍለጋውን አጽዳ';
 
   @override
-  String get gifServiceNeverSeesYou => 'The GIF service never sees you';
+  String get gifServiceNeverSeesYou => 'የGIF አገልግሎቱ በጭራሽ አያይዎትም';
 
   @override
-  String get gifTrending => 'Trending';
+  String get gifTrending => 'ተወዳጅ';
 
   @override
-  String get gifOffline => 'Tor is still connecting. GIFs come once it is up.';
+  String get gifOffline => 'Tor አሁንም እየተገናኘ ነው። እንደተገናኘ GIFዎች ይመጣሉ።';
 
   @override
-  String get gifBusy => 'A lot of searches right now. Try again in a moment.';
+  String get gifBusy => 'አሁን ብዙ ፍለጋዎች አሉ። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get gifUnreachable => 'Couldn\'t reach Kryfo\'s GIF service.';
+  String get gifUnreachable => 'የKryfo GIF አገልግሎትን መድረስ አልተቻለም።';
 
   @override
-  String get gifNothingFound => 'No GIFs found. Try other words.';
+  String get gifNothingFound => 'ምንም GIF አልተገኘም። ሌሎች ቃላትን ይሞክሩ።';
 
   @override
-  String get gifCouldNotLoadMore => 'Couldn\'t load more';
+  String get gifCouldNotLoadMore => 'ተጨማሪ መጫን አልተቻለም';
 
   @override
-  String get gifLoading => 'Loading GIFs';
+  String get gifLoading => 'GIFዎችን በመጫን ላይ';
 
   @override
-  String get gifCouldNotGet => 'Couldn\'t get that GIF. Try again.';
+  String get gifCouldNotGet => 'ያንን GIF ማግኘት አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
   String gifPoweredBy(String brand) {
@@ -8173,7 +8176,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gifNeverSeesYou(String brand) {
-    return 'Searched through Kryfo, $brand never sees you.';
+    return 'በKryfo በኩል ይፈለጋል፣ $brand በጭራሽ አያይዎትም።';
   }
 
   @override
@@ -8182,133 +8185,133 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gifPhoneLine => 'GIFs saved on this phone. Nothing goes online.';
+  String get gifPhoneLine => 'በዚህ ስልክ ላይ የተቀመጡ GIFዎች። ምንም ወደ መስመር አይወጣም።';
 
   @override
-  String get gifPhoneLineDesk => 'GIFs saved on this computer. Nothing goes online.';
+  String get gifPhoneLineDesk => 'በዚህ ኮምፒውተር ላይ የተቀመጡ GIFዎች። ምንም ወደ መስመር አይወጣም።';
 
   @override
-  String get gifPhoneChoose => 'Choose a GIF';
+  String get gifPhoneChoose => 'GIF ይምረጡ';
 
   @override
-  String get settingsGifSearch => 'GIF search';
+  String get settingsGifSearch => 'የGIF ፍለጋ';
 
   @override
-  String get settingsGifSearchHint => 'Off until you turn it on. Kryfo\'s server searches for you, so the GIF service never sees you.';
+  String get settingsGifSearchHint => 'እስኪያበሩት ድረስ ጠፍቷል። የKryfo አገልጋይ በእርስዎ ምትክ ይፈልጋል፣ ስለዚህ የGIF አገልግሎቱ በጭራሽ አያይዎትም።';
 
   @override
-  String get shareChooseChat => 'Choose a chat';
+  String get shareChooseChat => 'ውይይት ይምረጡ';
 
   @override
-  String get shareNoChats => 'No chats yet';
+  String get shareNoChats => 'ገና ውይይቶች የሉም';
 
   @override
-  String get shareNoOne => 'No one to share with';
+  String get shareNoOne => 'የሚያጋሩለት ማንም የለም';
 
   @override
-  String get shareCheckPhoto => 'Check this photo';
+  String get shareCheckPhoto => 'ይህን ፎቶ ያረጋግጡ';
 
   @override
-  String get shareCheckVideo => 'Check this video';
+  String get shareCheckVideo => 'ይህን ቪዲዮ ያረጋግጡ';
 
   @override
-  String get shareSendCleanLine => 'Its hidden details come off first';
+  String get shareSendCleanLine => 'የተደበቁ ዝርዝሮቹ መጀመሪያ ይወገዳሉ';
 
   @override
-  String get shareCheckLine => 'See what it carries, right on this phone';
+  String get shareCheckLine => 'የያዘውን በዚሁ ስልክ ላይ ይመልከቱ';
 
   @override
   String shareFileOverLimit(String max) {
-    return 'Files can be up to $max. This one is bigger.';
+    return 'ፋይሎች እስከ $max ሊሆኑ ይችላሉ። ይህ የበለጠ ትልቅ ነው።';
   }
 
   @override
-  String get shareSendFile => 'Send this file?';
+  String get shareSendFile => 'ይህን ፋይል ይላኩ?';
 
   @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Send these $count files?',
+      other: 'እነዚህን $count ፋይሎች ይላኩ?',
     );
     return '$_temp0';
   }
 
   @override
   String sharePhotoTooBig(String size, String max) {
-    return 'This photo is $size. Kryfo makes photos ready up to $max.';
+    return 'ይህ ፎቶ $size ነው። Kryfo እስከ $max ያሉ ፎቶዎችን ያዘጋጃል።';
   }
 
   @override
   String sharePhotoOverLimit(String size, String max) {
-    return 'This photo is still $size made smaller. Files in this chat can be up to $max.';
+    return 'ይህ ፎቶ ከተቀነሰም በኋላ $size ነው። በዚህ ውይይት ፋይሎች እስከ $max ሊሆኑ ይችላሉ።';
   }
 
   @override
-  String get valveStillConnecting => 'Still connecting… Your messages go out as soon as the connection is back.';
+  String get valveStillConnecting => 'አሁንም በመገናኘት ላይ… ግንኙነቱ እንደተመለሰ መልእክቶችዎ ይወጣሉ።';
 
   @override
-  String get valveCouldNotReconnect => 'Kryfo could not reconnect. Restarting it fixes this and keeps your messages.';
+  String get valveCouldNotReconnect => 'Kryfo እንደገና መገናኘት አልቻለም። እንደገና ማስጀመር ያስተካክለዋል፣ መልእክቶችዎንም ያቆያል።';
 
   @override
-  String get valveRestartKryfo => 'Restart Kryfo';
+  String get valveRestartKryfo => 'Kryfoን እንደገና አስጀምር';
 
   @override
-  String get updateAvailable => 'Update available';
+  String get updateAvailable => 'ዝማኔ አለ';
 
   @override
   String updateReady(String version) {
-    return 'Kryfo $version is ready to download';
+    return 'Kryfo $version ለማውረድ ዝግጁ ነው';
   }
 
   @override
-  String get settingsCheckForUpdates => 'Check for updates';
+  String get settingsCheckForUpdates => 'ዝማኔዎችን ይፈትሹ';
 
   @override
-  String get settingsCheckForUpdatesHint => 'Once a day over Tor. Asks kryfo.app for the newest version and sends nothing about you.';
+  String get settingsCheckForUpdatesHint => 'በቀን አንድ ጊዜ በTor። kryfo.appን አዲሱን ስሪት ይጠይቃል፣ ስለእርስዎ ምንም አይልክም።';
 
   @override
-  String get settingsCheckNow => 'Check now';
+  String get settingsCheckNow => 'አሁን ያረጋግጡ';
 
   @override
-  String get settingsCheckNowBusy => 'Checking…';
+  String get settingsCheckNowBusy => 'በማረጋገጥ ላይ…';
 
   @override
-  String get updateOpenPage => 'Open the download page';
+  String get updateOpenPage => 'የማውረጃ ገጹን ይክፈቱ';
 
   @override
-  String get updateNewest => 'You have the newest Kryfo';
+  String get updateNewest => 'አዲሱ Kryfo አለዎት';
 
   @override
-  String get updateCouldNotCheck => 'Couldn\'t check. Try again later.';
+  String get updateCouldNotCheck => 'ማረጋገጥ አልተቻለም። በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get voiceDisguiseHere => 'Disguise my voice here';
+  String get voiceDisguiseHere => 'እዚህ ድምፄን ቀይር';
 
   @override
-  String get chatBlockScreenshots => 'Block screenshots';
+  String get chatBlockScreenshots => 'ስክሪንሾቶችን አግድ';
 
   @override
-  String get chatShotsWhenTheyUpdate => 'Available when they use the latest Kryfo on a phone';
+  String get chatShotsWhenTheyUpdate => 'በስልክ ላይ አዲሱን Kryfo ሲጠቀሙ ይገኛል';
 
   @override
-  String get chatShotsWhenTheyUpdateDesk => 'Available in Kryfo for Android';
+  String get chatShotsWhenTheyUpdateDesk => 'በAndroid Kryfo ውስጥ ይገኛል';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBothPhones => 'Kryfo በሁለቱም ስልኮች ላይ የዚህን ውይይት ስክሪንሾቶች እና የማያ ቀረጻ ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
 
   @override
-  String get chatShotsBlocksBoth => 'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBlocksBoth => 'በሁለቱም ስልኮች ላይ ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
 
   @override
-  String get chatShotsBlockedHere => 'Kryfo blocks screenshots in this chat';
+  String get chatShotsBlockedHere => 'Kryfo በዚህ ውይይት ስክሪንሾቶችን ያግዳል';
 
   @override
-  String get chatShotsMenuNote => 'Copying, forwarding and saving their messages is off in this chat';
+  String get chatShotsMenuNote => 'በዚህ ውይይት የእነሱን መልእክቶች መቅዳት፣ ማስተላለፍ እና ማስቀመጥ ጠፍቷል';
 
   @override
-  String get chatShotsKeptOpen => 'Opening their files in other apps is off in this chat';
+  String get chatShotsKeptOpen => 'በዚህ ውይይት የእነሱን ፋይሎች በሌሎች መተግበሪያዎች መክፈት ጠፍቷል';
 
   @override
   String searchKeptMatches(int count) {
@@ -8318,66 +8321,66 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString matches · open the chat to see them',
-      one: '$countString match · open the chat to see it',
+      other: '$countString ውጤቶች · ለማየት ውይይቱን ይክፈቱ',
+      one: '$countString ውጤት · ለማየት ውይይቱን ይክፈቱ',
     );
     return '$_temp0';
   }
 
   @override
-  String get savedKeptInChat => 'Saved from a chat that blocks screenshots · open the chat to see it';
+  String get savedKeptInChat => 'ስክሪንሾቶችን ከሚያግድ ውይይት የተቀመጠ · ለማየት ውይይቱን ይክፈቱ';
 
   @override
-  String get roomShotsMenuNote => 'Copying, forwarding and saving others’ messages is off in this room';
+  String get roomShotsMenuNote => 'በዚህ ክፍል የሌሎችን መልእክቶች መቅዳት፣ ማስተላለፍ እና ማስቀመጥ ጠፍቷል';
 
   @override
-  String get roomShotsKeptOpen => 'Opening others’ files in other apps is off in this room';
+  String get roomShotsKeptOpen => 'በዚህ ክፍል የሌሎችን ፋይሎች በሌሎች መተግበሪያዎች መክፈት ጠፍቷል';
 
   @override
-  String get chatShotsYouTurnedOn => 'You turned on screenshot blocking. Copying, forwarding and saving each other’s messages is off too.';
+  String get chatShotsYouTurnedOn => 'የስክሪንሾት እገዳን አብርተዋል። የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥም ጠፍቷል።';
 
   @override
-  String get chatShotsYouTurnedOff => 'You turned off screenshot blocking';
+  String get chatShotsYouTurnedOff => 'የስክሪንሾት እገዳን አጥፍተዋል';
 
   @override
-  String get chatNowPostQuantum => 'Messages in this chat now use post-quantum encryption';
+  String get chatNowPostQuantum => 'በዚህ ውይይት ያሉ መልእክቶች አሁን ድኅረ-ኳንተም ምስጠራ ይጠቀማሉ';
 
   @override
   String chatShotsTheyTurnedOn(String name) {
-    return '$name turned on screenshot blocking. Copying, forwarding and saving each other’s messages is off too.';
+    return '$name የስክሪንሾት እገዳን አብርተዋል። የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥም ጠፍቷል።';
   }
 
   @override
   String chatShotsTheyTurnedOff(String name) {
-    return '$name turned off screenshot blocking';
+    return '$name የስክሪንሾት እገዳን አጥፍተዋል';
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get roomShotsBlocked => 'Kryfo በዚህ ክፍል ባለ እያንዳንዱ ስልክ ላይ የክፍሉን ስክሪንሾቶች እና የማያ ቀረጻ ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
 
   @override
-  String get roomShotsBlockedDesk => 'Copying, forwarding and saving each other’s messages is off in this room. Kryfo for Android also blocks screenshots and screen recording of it.';
+  String get roomShotsBlockedDesk => 'በዚህ ክፍል የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥ ጠፍቷል። የAndroid Kryfo ስክሪንሾቶቹን እና የማያ ቀረጻውንም ያግዳል።';
 
   @override
-  String get roomShotsAlwaysOn => 'Always on in a room, on every phone in it';
+  String get roomShotsAlwaysOn => 'በክፍል ውስጥ ሁልጊዜ በርቷል፣ በእያንዳንዱ ስልክ ላይ';
 
   @override
-  String get roomShotsAlwaysOnDesk => 'Always on in a room, in Kryfo for Android';
+  String get roomShotsAlwaysOnDesk => 'በክፍል ውስጥ ሁልጊዜ በርቷል፣ በAndroid Kryfo';
 
   @override
-  String get homeShotsPerChat => 'Screenshot blocking is now per chat.';
+  String get homeShotsPerChat => 'የስክሪንሾት እገዳ አሁን በየውይይቱ ነው።';
 
   @override
-  String get homeShotsTurnOnForAll => 'Turn it on for all your chats?';
+  String get homeShotsTurnOnForAll => 'ለሁሉም ውይይቶችዎ ይብራ?';
 
   @override
-  String get homeShotsTurnOn => 'Turn on for all';
+  String get homeShotsTurnOn => 'ለሁሉም አብራ';
 
   @override
-  String get homeShotsLeaveOff => 'Leave them off';
+  String get homeShotsLeaveOff => 'እንደጠፉ ይተዉ';
 
   @override
-  String get homeShotsTheySeeIt => 'Kryfo blocks them on the other phone too, and copying, forwarding and saving each other’s messages turns off. They’ll see that you turned it on.';
+  String get homeShotsTheySeeIt => 'Kryfo በሌላው ስልክ ላይም ያግዳቸዋል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥም ይጠፋል። እንዳበሩት ያያሉ።';
 
   @override
   String homeShotsTurnedOn(int count) {
@@ -8387,512 +8390,512 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Kryfo now blocks screenshots in $countString chats',
-      one: 'Kryfo now blocks screenshots in $countString chat',
+      other: 'Kryfo አሁን በ$countString ውይይቶች ስክሪንሾቶችን ያግዳል',
+      one: 'Kryfo አሁን በ$countString ውይይት ስክሪንሾቶችን ያግዳል',
     );
     return '$_temp0';
   }
 
   @override
-  String get voiceDisguisedHere => 'Your voice is disguised in this chat';
+  String get voiceDisguisedHere => 'በዚህ ውይይት ድምፅዎ ተቀይሯል';
 
   @override
-  String get voiceSlideUpToLock => 'Slide up to lock';
+  String get voiceSlideUpToLock => 'ለመቆለፍ ወደ ላይ ያንሸራትቱ';
 
   @override
-  String get voiceStopRecording => 'Stop recording';
+  String get voiceStopRecording => 'መቅረጽ አቁም';
 
   @override
-  String get voiceDeleteNote => 'Delete voice note';
+  String get voiceDeleteNote => 'የድምፅ ማስታወሻውን ሰርዝ';
 
   @override
-  String get voiceDisguised => 'Disguised';
+  String get voiceDisguised => 'ተቀይሯል';
 
   @override
-  String get voiceYourVoice => 'Your voice';
+  String get voiceYourVoice => 'ድምፅዎ';
 
   @override
-  String get voiceDisguiseThisNote => 'Disguise this note';
+  String get voiceDisguiseThisNote => 'የዚህን ማስታወሻ ድምፅ ቀይር';
 
   @override
-  String get voiceNotDisguised => 'This note could not be disguised, so it was not sent';
+  String get voiceNotDisguised => 'የዚህ ማስታወሻ ድምፅ ሊቀየር አልቻለም፣ ስለዚህ አልተላከም';
 
   @override
-  String get voiceNoRoom => 'Not enough free space on this phone. Free up some space and try again.';
+  String get voiceNoRoom => 'በዚህ ስልክ ላይ በቂ ነጻ ቦታ የለም። ቦታ አስለቅቀው እንደገና ይሞክሩ።';
 
   @override
-  String get voiceNoRoomDesk => 'Not enough free space on this computer. Free up some space and try again.';
+  String get voiceNoRoomDesk => 'በዚህ ኮምፒውተር ላይ በቂ ነጻ ቦታ የለም። ቦታ አስለቅቀው እንደገና ይሞክሩ።';
 
   @override
-  String get voiceNoRoomNotSent => 'There was not enough free space to disguise this note, so it was not sent';
+  String get voiceNoRoomNotSent => 'የዚህን ማስታወሻ ድምፅ ለመቀየር በቂ ነጻ ቦታ አልነበረም፣ ስለዚህ አልተላከም';
 
   @override
-  String get voiceDisguising => 'Disguising';
+  String get voiceDisguising => 'ድምፅ በመቀየር ላይ';
 
   @override
-  String get voiceLockedNotSent => 'Kryfo locked before your voice note went out, so it was not sent';
+  String get voiceLockedNotSent => 'የድምፅ ማስታወሻዎ ከመውጣቱ በፊት Kryfo ተቆልፏል፣ ስለዚህ አልተላከም';
 
   @override
-  String get voiceNotSent => 'Your voice note was not sent';
+  String get voiceNotSent => 'የድምፅ ማስታወሻዎ አልተላከም';
 
   @override
-  String get settingsDisguiseByDefault => 'Disguise my voice by default';
+  String get settingsDisguiseByDefault => 'በነባሪ ድምፄን ቀይር';
 
   @override
-  String get settingsDisguiseByDefaultHint => 'Each chat can change it in its menu';
+  String get settingsDisguiseByDefaultHint => 'እያንዳንዱ ውይይት በምናሌው ሊቀይረው ይችላል';
 
   @override
-  String get fileInstallerLine => 'This is an app installer. Only install apps from people you trust.';
+  String get fileInstallerLine => 'ይህ የመተግበሪያ መጫኛ ነው። ከሚያምኗቸው ሰዎች የሚመጡ መተግበሪያዎችን ብቻ ይጫኑ።';
 
   @override
-  String get fileAppInstaller => 'App installer';
+  String get fileAppInstaller => 'የመተግበሪያ መጫኛ';
 
   @override
-  String get fileSaveToDevice => 'Save to device';
+  String get fileSaveToDevice => 'ወደ መሣሪያ አስቀምጥ';
 
   @override
-  String get fileOpenHint => 'Opens in another app';
+  String get fileOpenHint => 'በሌላ መተግበሪያ ይከፈታል';
 
   @override
-  String get fileSaved => 'Saved';
+  String get fileSaved => 'ተቀምጧል';
 
   @override
   String fileSavedIn(String place) {
-    return 'Saved in $place';
+    return 'በ$place ተቀምጧል';
   }
 
   @override
-  String get fileSavedUnchecked => 'Saved, but Kryfo couldn\'t check the copy';
+  String get fileSavedUnchecked => 'ተቀምጧል፣ ግን Kryfo ቅጂውን ማረጋገጥ አልቻለም';
 
   @override
-  String get fileNotSaved => 'Could not save the file';
+  String get fileNotSaved => 'ፋይሉን ማስቀመጥ አልተቻለም';
 
   @override
-  String get fileNotSavedNoSpace => 'Not saved: there isn\'t enough space there';
+  String get fileNotSavedNoSpace => 'አልተቀመጠም፦ እዚያ በቂ ቦታ የለም';
 
   @override
   String fileTooBig(String size, String max) {
-    return 'This file is $size. Files can be up to $max.';
+    return 'ይህ ፋይል $size ነው። ፋይሎች እስከ $max ሊሆኑ ይችላሉ።';
   }
 
   @override
-  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.';
+  String get fileGoesAsItIs => 'ይህ ፋይል በትክክል እንዳለ ይሄዳል። Kryfo ፎቶዎችን፣ ቪዲዮዎችን፣ PDFን፣ የOffice እና OpenDocument ፋይሎችን እና ድምፅን ያጸዳል።';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Photos, videos, documents and audio are cleaned. Other files go as they are.';
+  String get fileSomeGoAsTheyAre => 'ፎቶዎች፣ ቪዲዮዎች፣ ሰነዶች እና ድምፅ ይጸዳሉ። ሌሎች ፋይሎች እንዳሉ ይሄዳሉ።';
 
   @override
-  String get voiceStoppedAtLimit => 'Voice notes stop at 30 minutes. Listen to it, then send it.';
+  String get voiceStoppedAtLimit => 'የድምፅ ማስታወሻዎች በ30 ደቂቃ ይቆማሉ። ያዳምጡት፣ ከዚያ ይላኩት።';
 
   @override
-  String get gettingMessagesHelperBody => 'Its server sees your IP address and when messages come.\nNever what they say. Instant and light.';
+  String get gettingMessagesHelperBody => 'አገልጋዩ የIP አድራሻዎን እና መልእክቶች የሚመጡበትን ጊዜ ያያል።\nምን እንደሚሉ በጭራሽ። ፈጣን እና ቀላል።';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Switch to Onion';
+  String get gettingMessagesHelperUseOnion => 'ወደ Onion ይቀይሩ';
 
   @override
-  String get gettingMessagesHelperSetUp => 'Set up';
+  String get gettingMessagesHelperSetUp => 'አዘጋጅ';
 
   @override
-  String get gettingMessagesHelperNote => 'Fake wake-ups are mixed in, which makes it harder for the helper\'s server to tell when real messages arrive. A helper server of your own tells our relay its address. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.';
+  String get gettingMessagesHelperNote => 'የሐሰት ማንቂያዎች ይደባለቃሉ፣ ይህም የአጋዡ አገልጋይ እውነተኛ መልእክቶች መቼ እንደሚደርሱ እንዲለይ ያከብደዋል። የራስዎ አጋዥ አገልጋይ አድራሻውን ለአስተላላፊያችን ይነግራል። የተደበቁ ውይይቶች፣ ከመጀመሪያዎቹ ጥቂቶች በኋላ ያሉ ክፍሎች፣ እና አልፎ አልፎ አንድ ተራ እውቂያ፣ ከአምስት ወር አንድ ወር ገደማ፣ Kryfo አሁንም በየ15 ደቂቃው የሚያደርገውን ፍተሻ ይጠብቃሉ።';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Needs the Private route';
+  String get gettingMessagesHelperOnionOnly => 'የግላዊ መንገድ ያስፈልገዋል';
 
   @override
-  String get gettingMessagesHelperChecking => 'Checking…';
+  String get gettingMessagesHelperChecking => 'በማረጋገጥ ላይ…';
 
   @override
-  String get gettingMessagesHelperRelayNotYet => 'Our relay does not offer this yet';
+  String get gettingMessagesHelperRelayNotYet => 'አስተላላፊያችን ይህን ገና አያቀርብም';
 
   @override
-  String get helperSheetNeedTitle => 'You need a helper app';
+  String get helperSheetNeedTitle => 'አጋዥ መተግበሪያ ያስፈልግዎታል';
 
   @override
-  String get helperSheetNeedLine => 'A helper app keeps one light connection for all your apps and wakes Kryfo when something arrives. Any UnifiedPush helper works, ntfy is a good start.';
+  String get helperSheetNeedLine => 'አጋዥ መተግበሪያ ለሁሉም መተግበሪያዎችዎ አንድ ቀላል ግንኙነት ይይዛል፣ አንድ ነገር ሲመጣም Kryfoን ያነቃል። ማንኛውም የUnifiedPush አጋዥ ይሠራል፣ ntfy ጥሩ መነሻ ነው።';
 
   @override
-  String get helperSheetGetNtfy => 'Get ntfy';
+  String get helperSheetGetNtfy => 'ntfy ያግኙ';
 
   @override
-  String get helperSheetOtherApps => 'Other helper apps';
+  String get helperSheetOtherApps => 'ሌሎች አጋዥ መተግበሪያዎች';
 
   @override
-  String get helperSheetPickTitle => 'Choose a helper app';
+  String get helperSheetPickTitle => 'አጋዥ መተግበሪያ ይምረጡ';
 
   @override
-  String get helperSheetPickLine => 'Kryfo only asks it to wake the app. Your messages never pass through it.';
+  String get helperSheetPickLine => 'Kryfo መተግበሪያውን እንዲያነቃ ብቻ ይጠይቀዋል። መልእክቶችዎ በእሱ በኩል በጭራሽ አያልፉም።';
 
   @override
   String helperSheetSetUp(Object name) {
-    return '$name is set up';
+    return '$name ተዘጋጅቷል';
   }
 
   @override
   String helperSheetNoAnswer(Object name) {
-    return '$name did not answer. Try again.';
+    return '$name አልመለሰም። እንደገና ይሞክሩ።';
   }
 
   @override
-  String get homeHelperGoneTitle => 'Your helper app is gone';
+  String get homeHelperGoneTitle => 'አጋዥ መተግበሪያዎ የለም';
 
   @override
-  String get homeHelperGoneLine => 'Kryfo checks in every 15 minutes until you choose another way.';
+  String get homeHelperGoneLine => 'ሌላ መንገድ እስኪመርጡ ድረስ Kryfo በየ15 ደቂቃው ይፈትሻል።';
 
   @override
-  String get homeHelperGoneChoose => 'Choose another way';
+  String get homeHelperGoneChoose => 'ሌላ መንገድ ይምረጡ';
 
   @override
-  String get homeHelperRelayTitle => 'The relay stopped waking Kryfo';
+  String get homeHelperRelayTitle => 'አስተላላፊው Kryfoን ማንቃት አቁሟል';
 
   @override
-  String get gettingMessagesHelperRefused => 'Our relay is not taking some of this phone\'s registrations at the moment. Those chats arrive with the check-in every 15 minutes, and Kryfo keeps trying. Choosing another helper app or server can help too.';
+  String get gettingMessagesHelperRefused => 'አስተላላፊያችን በአሁኑ ጊዜ የዚህን ስልክ አንዳንድ ምዝገባዎች አይቀበልም። እነዚያ ውይይቶች በየ15 ደቂቃው ፍተሻ ይደርሳሉ፣ Kryfoም መሞከሩን ይቀጥላል። ሌላ አጋዥ መተግበሪያ ወይም አገልጋይ መምረጥም ሊረዳ ይችላል።';
 
   @override
   String albumLabel(Object count) {
-    return 'Album, $count items';
+    return 'አልበም፣ $count ንጥሎች';
   }
 
   @override
   String albumCounter(Object at, Object total) {
-    return '$at of $total';
+    return '$at ከ$total';
   }
 
   @override
   String albumMore(Object count) {
-    return '$count more';
+    return '$count ተጨማሪ';
   }
 
   @override
-  String get albumOnItsWay => 'On its way';
+  String get albumOnItsWay => 'በመንገድ ላይ';
 
   @override
-  String get albumQuoted => 'Album';
+  String get albumQuoted => 'አልበም';
 
   @override
-  String get albumUnsendTitle => 'Unsend this album?';
+  String get albumUnsendTitle => 'ይህን አልበም ይመልሱ?';
 
   @override
-  String get mediaSendAddMore => 'Add more';
+  String get mediaSendAddMore => 'ተጨማሪ አክል';
 
   @override
-  String get mediaSendRemove => 'Remove';
+  String get mediaSendRemove => 'አስወግድ';
 
   @override
-  String get mediaSendProtect => 'Protect from screenshots';
+  String get mediaSendProtect => 'ከስክሪንሾት ጠብቅ';
 
   @override
-  String get mediaSendProtectedOn => 'Protected · screenshots are blocked';
+  String get mediaSendProtectedOn => 'ተጠብቋል · ስክሪንሾቶች ታግደዋል';
 
   @override
   String mediaSendUpTo(Object count) {
-    return 'Up to $count at a time';
+    return 'በአንድ ጊዜ እስከ $count';
   }
 
   @override
-  String get mediaSendVideo => 'Send video';
+  String get mediaSendVideo => 'ቪዲዮ ላክ';
 
   @override
-  String get requestSenderMediaLater => 'Photos and files unlock after they accept you, to keep you both safe.';
+  String get requestSenderMediaLater => 'ሁለታችሁንም ደህንነታችሁን ለመጠበቅ ፎቶዎች እና ፋይሎች የሚከፈቱት ከተቀበሉዎት በኋላ ነው።';
 
   @override
-  String get requestReceiverMediaLater => 'Photos and files unlock after you accept them, to keep you safe.';
+  String get requestReceiverMediaLater => 'ደህንነትዎን ለመጠበቅ ፎቶዎች እና ፋይሎች የሚከፈቱት እርስዎ ከተቀበሏቸው በኋላ ነው።';
 
   @override
-  String get groupEndedYou => 'You ended this group';
+  String get groupEndedYou => 'ይህን ቡድን አብቅተዋል';
 
   @override
   String groupEndedBy(Object name) {
-    return '$name ended this group';
+    return '$name ይህን ቡድን አብቅተዋል';
   }
 
   @override
-  String get groupEndedBar => 'This group has ended';
+  String get groupEndedBar => 'ይህ ቡድን አብቅቷል';
 
   @override
-  String get groupInfoEndGroup => 'End group';
+  String get groupInfoEndGroup => 'ቡድኑን አብቃ';
 
   @override
-  String get groupInfoEndThisGroup => 'End this group for everyone?';
+  String get groupInfoEndThisGroup => 'ይህን ቡድን ለሁሉም ያብቁ?';
 
   @override
-  String get groupInfoEndGroupLine => 'It\'s deleted for everyone: its messages and media are removed from every updated member\'s phone.';
+  String get groupInfoEndGroupLine => 'ለሁሉም ይሰረዛል፦ መልእክቶቹ እና ሚዲያው ከእያንዳንዱ የተዘመነ አባል ስልክ ይወገዳሉ።';
 
   @override
-  String get groupInfoEndGroupLineDesk => 'It\'s deleted for everyone: its messages and media are removed from every updated member\'s device.';
+  String get groupInfoEndGroupLineDesk => 'ለሁሉም ይሰረዛል፦ መልእክቶቹ እና ሚዲያው ከእያንዳንዱ የተዘመነ አባል መሣሪያ ይወገዳሉ።';
 
   @override
-  String get groupInfoDeleteGroup => 'Delete group';
+  String get groupInfoDeleteGroup => 'ቡድኑን ሰርዝ';
 
   @override
-  String get groupInfoDeleteThisGroup => 'Delete this group?';
+  String get groupInfoDeleteThisGroup => 'ይህን ቡድን ይሰርዙ?';
 
   @override
-  String get groupInfoDeleteGroupLine => 'The ended group goes from your chat list.';
+  String get groupInfoDeleteGroupLine => 'ያበቃው ቡድን ከውይይት ዝርዝርዎ ይወጣል።';
 
   @override
-  String get groupEndedOldNotice => 'I ended this group, so no one can send in it anymore. Update Kryfo to see it as ended.';
+  String get groupEndedOldNotice => 'ይህን ቡድን አብቅቻለሁ፣ ስለዚህ ማንም እዚህ ከአሁን በኋላ መላክ አይችልም። እንዳበቃ ለማየት Kryfoን ያዘምኑ።';
 
   @override
-  String get groupInfoEndGroupDetail => 'Kryfo removes it from every member\'s phone that has the update.';
+  String get groupInfoEndGroupDetail => 'Kryfo ዝማኔው ካለው እያንዳንዱ አባል ስልክ ያስወግደዋል።';
 
   @override
-  String get groupInfoEndGroupDetailDesk => 'Kryfo removes it from every member\'s device that has the update.';
+  String get groupInfoEndGroupDetailDesk => 'Kryfo ዝማኔው ካለው እያንዳንዱ አባል መሣሪያ ያስወግደዋል።';
 
   @override
-  String get translateAction => 'Translate';
+  String get translateAction => 'ተርጉም';
 
   @override
-  String get translateShowOriginal => 'Show original';
+  String get translateShowOriginal => 'ዋናውን አሳይ';
 
   @override
   String translateBarTo(Object language) {
-    return 'Translate to $language';
+    return 'ወደ $language ተርጉም';
   }
 
   @override
-  String get translateBarMore => 'Translation options';
+  String get translateBarMore => 'የትርጉም አማራጮች';
 
   @override
   String translateBarNever(Object language) {
-    return 'Never offer for $language';
+    return 'ለ$language በጭራሽ አታቅርብ';
   }
 
   @override
-  String get translateBarHide => 'Hide in this chat';
+  String get translateBarHide => 'በዚህ ውይይት ደብቅ';
 
   @override
-  String get translateWorking => 'Translating…';
+  String get translateWorking => 'በመተርጎም ላይ…';
 
   @override
-  String get translateFailed => 'Couldn\'t translate';
+  String get translateFailed => 'መተርጎም አልተቻለም';
 
   @override
   String translateFrom(Object language) {
-    return 'Translated from $language';
+    return 'ከ$language የተተረጎመ';
   }
 
   @override
-  String get translateLangZh => 'Chinese';
+  String get translateLangZh => 'ቻይንኛ';
 
   @override
   String translatePackTitle(Object language) {
-    return 'Translate $language on this phone';
+    return '$languageን በዚህ ስልክ ላይ ይተርጉሙ';
   }
 
   @override
   String translatePackTitleDesk(Object language) {
-    return 'Translate $language on this computer';
+    return '$languageን በዚህ ኮምፒውተር ላይ ይተርጉሙ';
   }
 
   @override
   String translatePackLine(Object language, Object size) {
-    return 'Messages are translated on this phone and never leave it. That needs the $language language pack, about $size, downloaded once over Tor.';
+    return 'መልእክቶች በዚህ ስልክ ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language የቋንቋ ጥቅል ያስፈልጋል፣ ወደ $size ገደማ፣ በTor አንድ ጊዜ የሚወርድ።';
   }
 
   @override
   String translatePackLineDesk(Object language, Object size) {
-    return 'Messages are translated on this computer and never leave it. That needs the $language language pack, about $size, downloaded once over Tor.';
+    return 'መልእክቶች በዚህ ኮምፒውተር ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language የቋንቋ ጥቅል ያስፈልጋል፣ ወደ $size ገደማ፣ በTor አንድ ጊዜ የሚወርድ።';
   }
 
   @override
-  String get translatePackNoLib => 'Translation doesn\'t work on this phone.';
+  String get translatePackNoLib => 'በዚህ ስልክ ላይ ትርጉም አይሠራም።';
 
   @override
-  String get translatePackNoLibDesk => 'Translation doesn\'t work on this computer.';
+  String get translatePackNoLibDesk => 'በዚህ ኮምፒውተር ላይ ትርጉም አይሠራም።';
 
   @override
   String translateDownload(Object size) {
-    return 'Download · about $size';
+    return 'አውርድ · ወደ $size ገደማ';
   }
 
   @override
-  String get translateDownloadAnyway => 'Download now anyway';
+  String get translateDownloadAnyway => 'ቢሆንም አሁን አውርድ';
 
   @override
-  String get translateResume => 'Resume download';
+  String get translateResume => 'ማውረዱን ቀጥል';
 
   @override
   String translateProgress(Object done, Object total) {
-    return '$done of $total';
+    return '$done ከ$total';
   }
 
   @override
-  String get translateFinishing => 'Checking the files…';
+  String get translateFinishing => 'ፋይሎቹን በማረጋገጥ ላይ…';
 
   @override
   String translateInstalled(Object size) {
-    return 'On this phone · $size';
+    return 'በዚህ ስልክ ላይ · $size';
   }
 
   @override
   String translateInstalledDesk(Object size) {
-    return 'On this computer · $size';
+    return 'በዚህ ኮምፒውተር ላይ · $size';
   }
 
   @override
-  String get translateNeedsWifi => 'Wi-Fi only is on, and this phone isn\'t on Wi-Fi.';
+  String get translateNeedsWifi => 'Wi-Fi ብቻ በርቷል፣ ይህ ስልክ ደግሞ Wi-Fi ላይ አይደለም።';
 
   @override
-  String get translateNeedsWifiDesk => 'Wi-Fi only is on, and this computer isn\'t on Wi-Fi.';
+  String get translateNeedsWifiDesk => 'Wi-Fi ብቻ በርቷል፣ ይህ ኮምፒውተር ደግሞ Wi-Fi ላይ አይደለም።';
 
   @override
-  String get translateFailNoTor => 'Tor isn\'t connected yet. Packs download over Tor only, so try again once it is.';
+  String get translateFailNoTor => 'Tor ገና አልተገናኘም። ጥቅሎች የሚወርዱት በTor ብቻ ነው፣ ስለዚህ ሲገናኝ እንደገና ይሞክሩ።';
 
   @override
-  String get translateFailNetwork => 'The download stopped. Try again and it picks up where it left off.';
+  String get translateFailNetwork => 'ማውረዱ ቆሟል። እንደገና ይሞክሩ፣ ካቆመበት ይቀጥላል።';
 
   @override
-  String get translateFailBadFile => 'A file didn\'t match what Kryfo expects, so it was thrown away. Try again.';
+  String get translateFailBadFile => 'አንድ ፋይል Kryfo ከሚጠብቀው ጋር አልተዛመደም፣ ስለዚህ ተጥሏል። እንደገና ይሞክሩ።';
 
   @override
-  String get translateFailNoEngine => 'Language packs can\'t be downloaded on this phone.';
+  String get translateFailNoEngine => 'በዚህ ስልክ ላይ የቋንቋ ጥቅሎች ሊወርዱ አይችሉም።';
 
   @override
-  String get translateFailNoEngineDesk => 'Language packs can\'t be downloaded on this computer.';
+  String get translateFailNoEngineDesk => 'በዚህ ኮምፒውተር ላይ የቋንቋ ጥቅሎች ሊወርዱ አይችሉም።';
 
   @override
   String translatePaused(Object size) {
-    return 'Paused · $size so far';
+    return 'ቆሟል · እስካሁን $size';
   }
 
   @override
-  String get translateSettingsTitle => 'Translation';
+  String get translateSettingsTitle => 'ትርጉም';
 
   @override
-  String get translateSettingsRow => 'Translate messages';
+  String get translateSettingsRow => 'መልእክቶችን ተርጉም';
 
   @override
-  String get translateSettingsHint => 'On this phone, never on a server';
+  String get translateSettingsHint => 'በዚህ ስልክ ላይ፣ በአገልጋይ በጭራሽ';
 
   @override
-  String get translateSettingsHintDesk => 'On this computer, never on a server';
+  String get translateSettingsHintDesk => 'በዚህ ኮምፒውተር ላይ፣ በአገልጋይ በጭራሽ';
 
   @override
-  String get translatePacksSection => 'Language packs';
+  String get translatePacksSection => 'የቋንቋ ጥቅሎች';
 
   @override
   String translateNotDownloaded(Object size) {
-    return 'Not downloaded · about $size';
+    return 'አልወረደም · ወደ $size ገደማ';
   }
 
   @override
-  String get translateDownloading => 'Downloading over Tor';
+  String get translateDownloading => 'በTor በማውረድ ላይ';
 
   @override
-  String get translateLanguagesSection => 'Languages';
+  String get translateLanguagesSection => 'ቋንቋዎች';
 
   @override
-  String get translateMyLanguages => 'Languages I read';
+  String get translateMyLanguages => 'የማነባቸው ቋንቋዎች';
 
   @override
-  String get translateMyLanguagesHint => 'Messages in these aren\'t offered for translation. The app\'s language is always one of them.';
+  String get translateMyLanguagesHint => 'በእነዚህ ያሉ መልእክቶች ለትርጉም አይቀርቡም። የመተግበሪያው ቋንቋ ሁልጊዜ ከእነሱ አንዱ ነው።';
 
   @override
-  String get translateInto => 'Translate into';
+  String get translateInto => 'ተርጉም ወደ';
 
   @override
-  String get translateAppLanguage => 'The app\'s language';
+  String get translateAppLanguage => 'የመተግበሪያው ቋንቋ';
 
   @override
-  String get translateBehaviourSection => 'Downloads and chats';
+  String get translateBehaviourSection => 'ማውረዶች እና ውይይቶች';
 
   @override
-  String get translateAutoDefault => 'Translate chats automatically';
+  String get translateAutoDefault => 'ውይይቶችን በራስ-ሰር ተርጉም';
 
   @override
-  String get translateAutoDefaultHint => 'For chats you haven\'t set yourself. Each chat can turn it on or off.';
+  String get translateAutoDefaultHint => 'ራስዎ ላላዘጋጇቸው ውይይቶች። እያንዳንዱ ውይይት ሊያበራው ወይም ሊያጠፋው ይችላል።';
 
   @override
-  String get translateWifiOnly => 'Download packs on Wi-Fi only';
+  String get translateWifiOnly => 'ጥቅሎችን በWi-Fi ብቻ አውርድ';
 
   @override
-  String get translatePrivacyTitle => 'What stays private';
+  String get translatePrivacyTitle => 'ግላዊ የሚቆየው';
 
   @override
-  String get translatePrivacyNote => 'Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.';
+  String get translatePrivacyNote => 'ትርጉም የሚከናወነው በዚህ ስልክ ላይ ነው። ምንም መልእክት ለትርጉም ወደየትም በጭራሽ አይላክም። ጥቅል ማውረድ ለአስተናጋጁ የትኛው ጥቅል እንደሆነ ይነግረዋል። በTor ስለሚመጣ አስተናጋጁ ማን እንደጠየቀ አያውቅም።';
 
   @override
-  String get translatePrivacyNoteDesk => 'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.';
+  String get translatePrivacyNoteDesk => 'ትርጉም የሚከናወነው በዚህ ኮምፒውተር ላይ ነው። ምንም መልእክት ለትርጉም ወደየትም በጭራሽ አይላክም። ጥቅል ማውረድ ለአስተናጋጁ የትኛው ጥቅል እንደሆነ ይነግረዋል። በTor ስለሚመጣ አስተናጋጁ ማን እንደጠየቀ አያውቅም።';
 
   @override
-  String get translateAutoInChat => 'Translate automatically';
+  String get translateAutoInChat => 'በራስ-ሰር ተርጉም';
 
   @override
-  String get translateAutoInChatHint => 'Messages in other languages show translated. The original is one tap away.';
+  String get translateAutoInChatHint => 'በሌሎች ቋንቋዎች ያሉ መልእክቶች ተተርጉመው ይታያሉ። ዋናው በአንድ መታ ይገኛል።';
 
   @override
-  String get translateAlwaysChat => 'Always translate this chat';
+  String get translateAlwaysChat => 'ይህን ውይይት ሁልጊዜ ተርጉም';
 
   @override
   String translateNeverDone(Object language) {
-    return 'Messages in $language stay as they are';
+    return 'በ$language ያሉ መልእክቶች እንዳሉ ይቆያሉ';
   }
 
   @override
-  String get translateUndo => 'Undo';
+  String get translateUndo => 'ቀልብስ';
 
   @override
-  String get translateNeverSection => 'Never offered';
+  String get translateNeverSection => 'በጭራሽ የማይቀርቡ';
 
   @override
-  String get translateOfferAllAgain => 'Offer all again';
+  String get translateOfferAllAgain => 'ሁሉንም እንደገና አቅርብ';
 
   @override
-  String get translateOfferAgain => 'Offer again';
+  String get translateOfferAgain => 'እንደገና አቅርብ';
 
   @override
-  String get translateOnHint => 'Offered under messages in other languages';
+  String get translateOnHint => 'በሌሎች ቋንቋዎች ካሉ መልእክቶች ስር ይቀርባል';
 
   @override
-  String get translatePrivacyKept => 'Translations are kept with their chat, encrypted on this phone, and deleted with it.';
+  String get translatePrivacyKept => 'ትርጉሞች ከውይይታቸው ጋር በዚህ ስልክ ላይ ተመስጥረው ይቀመጣሉ፣ ከእሱም ጋር ይሰረዛሉ።';
 
   @override
-  String get translatePrivacyKeptDesk => 'Translations are kept with their chat, encrypted on this computer, and deleted with it.';
+  String get translatePrivacyKeptDesk => 'ትርጉሞች ከውይይታቸው ጋር በዚህ ኮምፒውተር ላይ ተመስጥረው ይቀመጣሉ፣ ከእሱም ጋር ይሰረዛሉ።';
 
   @override
-  String get translateOffDeletes => 'Turning this off deletes saved translations.';
+  String get translateOffDeletes => 'ይህን ማጥፋት የተቀመጡ ትርጉሞችን ይሰርዛል።';
 
   @override
-  String get bridgesNoneUntilOnion => 'None until onion is on';
+  String get bridgesNoneUntilOnion => 'Onion እስኪበራ ድረስ የለም';
 
   @override
-  String get bridgesRelayThisNetworkSees => 'Fast gets through where Tor is blocked, but this network can see you connect to Kryfo.';
+  String get bridgesRelayThisNetworkSees => 'Tor በታገደበት ፈጣን ያልፋል፣ ግን ይህ አውታረ መረብ ከKryfo ጋር እንደሚገናኙ ማየት ይችላል።';
 
   @override
-  String get settingsLicences => 'Licences';
+  String get settingsLicences => 'ፈቃዶች';
 
   @override
-  String get settingsLicencesValue => 'What Kryfo is built on';
+  String get settingsLicencesValue => 'Kryfo የተገነባበት';
 
   @override
-  String get licencesKryfoLine => 'Kryfo is free software under the GNU General Public License, version 3 or later. Anyone can read, change and share its code.';
+  String get licencesKryfoLine => 'Kryfo በGNU General Public License ስሪት 3 ወይም ከዚያ በኋላ ስር ነጻ ሶፍትዌር ነው። ማንኛውም ሰው ኮዱን ማንበብ፣ መቀየር እና ማጋራት ይችላል።';
 
   @override
-  String get licencesSourceCode => 'Source code';
+  String get licencesSourceCode => 'የምንጭ ኮድ';
 
   @override
-  String get licencesSignalTitle => 'Signal protocol';
+  String get licencesSignalTitle => 'የSignal ፕሮቶኮል';
 
   @override
   String licencesSignalLine(String version) {
-    return 'Kryfo includes libsignal $version, made by Signal, under the GNU Affero General Public License, version 3. Its source code is at github.com/signalapp/libsignal and beside every Kryfo release.';
+    return 'Kryfo በSignal የተሠራውን libsignal $versionን በGNU Affero General Public License ስሪት 3 ስር ያካትታል። የምንጭ ኮዱ በgithub.com/signalapp/libsignal እና ከእያንዳንዱ የKryfo ልቀት አጠገብ ይገኛል።';
   }
 
   @override
-  String get licencesAgplText => 'GNU AGPL 3.0, full text';
+  String get licencesAgplText => 'GNU AGPL 3.0፣ ሙሉ ጽሑፍ';
 
   @override
-  String get licencesSignalSource => 'libsignal source code';
+  String get licencesSignalSource => 'የlibsignal የምንጭ ኮድ';
 
   @override
-  String get licencesParts => 'Open source parts';
+  String get licencesParts => 'የክፍት ምንጭ ክፍሎች';
 
   @override
-  String get licencesInSignal => 'In the Signal library';
+  String get licencesInSignal => 'በSignal ቤተ መጽሐፍት ውስጥ';
 
   @override
-  String get licencesInApp => 'In the app';
+  String get licencesInApp => 'በመተግበሪያው ውስጥ';
 
   @override
   String licencesPartCount(int count) {
@@ -8902,47 +8905,47 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString parts',
-      one: '$countString part',
+      other: '$countString ክፍሎች',
+      one: '$countString ክፍል',
     );
     return '$_temp0';
   }
 
   @override
-  String get licencesGplText => 'GNU GPL 3.0, full text';
+  String get licencesGplText => 'GNU GPL 3.0፣ ሙሉ ጽሑፍ';
 
   @override
-  String get licencesInEngine => 'In the network engine';
+  String get licencesInEngine => 'በአውታረ መረብ ሞተሩ ውስጥ';
 
   @override
-  String get licencesLoadFailed => 'Could not load';
+  String get licencesLoadFailed => 'መጫን አልተቻለም';
 
   @override
-  String get licencesInVoice => 'In voice transcription';
+  String get licencesInVoice => 'በድምፅ ወደ ጽሑፍ ውስጥ';
 
   @override
-  String get licencesInTranslation => 'In message translation';
+  String get licencesInTranslation => 'በመልእክት ትርጉም ውስጥ';
 
   @override
-  String get settingsCopyLinkHint => 'Copy link';
+  String get settingsCopyLinkHint => 'ሊንክ ቅዳ';
 
   @override
-  String get motionNoRelayYet => 'NO RELAY YET';
+  String get motionNoRelayYet => 'ገና አስተላላፊ የለም';
 
   @override
-  String get motionTheRouteIsUp => 'The route is up';
+  String get motionTheRouteIsUp => 'መንገዱ ተዘርግቷል';
 
   @override
-  String get motionMessagesGoOnceARelay => 'Messages go out as soon as a relay answers through this route.';
+  String get motionMessagesGoOnceARelay => 'በዚህ መንገድ አንድ አስተላላፊ እንደመለሰ መልእክቶች ይወጣሉ።';
 
   @override
-  String get motionOffline => 'OFFLINE';
+  String get motionOffline => 'ከመስመር ውጪ';
 
   @override
-  String get motionNoNetwork => 'No network';
+  String get motionNoNetwork => 'አውታረ መረብ የለም';
 
   @override
-  String get motionTorPicksUpAgain => 'Nothing goes out without a network. Tor picks up again when one is back.';
+  String get motionTorPicksUpAgain => 'ያለ አውታረ መረብ ምንም አይወጣም። አውታረ መረብ ሲመለስ Tor እንደገና ይቀጥላል።';
 
   @override
   String deliveryModeStateLast(String state, Object last) {
@@ -8954,367 +8957,367 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count waiting · $state',
+      other: '$count በመጠበቅ ላይ · $state',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsIconAndNotifications => 'Icon and notifications';
+  String get settingsIconAndNotifications => 'አዶ እና ማሳወቂያዎች';
 
   @override
   String iconSettingsValue(String icon) {
-    return '$icon, plain notifications';
+    return '$icon፣ ቀላል ማሳወቂያዎች';
   }
 
   @override
-  String get iconSectionTitle => 'App icon';
+  String get iconSectionTitle => 'የመተግበሪያ አዶ';
 
   @override
-  String get iconHint => 'Your home screen and app list show this icon and name instead of Kryfo.';
+  String get iconHint => 'የመነሻ ማያዎ እና የመተግበሪያ ዝርዝርዎ በKryfo ምትክ ይህን አዶ እና ስም ያሳያሉ።';
 
   @override
-  String get iconHintKryfo => 'Pick an everyday icon and name for your home screen and app list.';
+  String get iconHintKryfo => 'ለመነሻ ማያዎ እና ለመተግበሪያ ዝርዝርዎ የተለመደ አዶ እና ስም ይምረጡ።';
 
   @override
-  String get iconWhatChanges => 'What this changes';
+  String get iconWhatChanges => 'ይህ የሚቀይረው';
 
   @override
   String iconConfirmTitle(String name) {
-    return 'Change the icon to $name?';
+    return 'አዶውን ወደ $name ይቀይሩ?';
   }
 
   @override
   String iconConfirmLine(String name) {
-    return 'Kryfo closes and opens again. If the icon leaves your home screen, find $name in your apps and place it again.';
+    return 'Kryfo ተዘግቶ እንደገና ይከፈታል። አዶው ከመነሻ ማያዎ ከጠፋ በመተግበሪያዎችዎ ውስጥ $nameን አግኝተው እንደገና ያስቀምጡት።';
   }
 
   @override
-  String get iconConfirmButton => 'Change icon';
+  String get iconConfirmButton => 'አዶ ቀይር';
 
   @override
-  String get iconNoPinLine => 'Anyone who taps it sees Kryfo. Set an app PIN so they see a PIN pad instead.';
+  String get iconNoPinLine => 'መታ የሚያደርገው ማንኛውም ሰው Kryfoን ያያል። በምትኩ የPIN ሰሌዳ እንዲያዩ የመተግበሪያ PIN ያዘጋጁ።';
 
   @override
-  String get iconSetPin => 'Set a PIN';
+  String get iconSetPin => 'PIN ያዘጋጁ';
 
   @override
   String iconChanged(String name) {
-    return 'Icon changed to $name';
+    return 'አዶው ወደ $name ተቀይሯል';
   }
 
   @override
   String iconPreviewLabel(String name) {
-    return 'Your home screen will show $name';
+    return 'የመነሻ ማያዎ $nameን ያሳያል';
   }
 
   @override
   String iconButtonLabel(String name) {
-    return '$name, app icon';
+    return '$name፣ የመተግበሪያ አዶ';
   }
 
   @override
-  String get notifShowAll => 'Name and message';
+  String get notifShowAll => 'ስም እና መልእክት';
 
   @override
-  String get notifShowNew => 'Only “New message”';
+  String get notifShowNew => '«አዲስ መልእክት» ብቻ';
 
   @override
-  String get notifShowPlain => 'Plain';
+  String get notifShowPlain => 'ቀላል';
 
   @override
-  String get notifPlainHint => 'No name, no message, no Kryfo colours. A neutral icon and one line.';
+  String get notifPlainHint => 'ስም የለም፣ መልእክት የለም፣ የKryfo ቀለሞች የሉም። ገለልተኛ አዶ እና አንድ መስመር።';
 
   @override
-  String get notifPlainLine => 'Something new';
+  String get notifPlainLine => 'አዲስ ነገር';
 
   @override
-  String get notifPlainChannel => 'Alerts';
+  String get notifPlainChannel => 'ማንቂያዎች';
 
   @override
-  String get notifHeaderLimit => 'The top of each notification still says Kryfo. Android does not let an app change that.';
+  String get notifHeaderLimit => 'የእያንዳንዱ ማሳወቂያ አናት አሁንም Kryfo ይላል። Android መተግበሪያዎች ይህን እንዲቀይሩ አይፈቅድም።';
 
   @override
-  String get gettingMessagesWhatShows => 'What notifications show';
+  String get gettingMessagesWhatShows => 'ማሳወቂያዎች የሚያሳዩት';
 
   @override
-  String get iconSheetChangesTitle => 'What changes';
+  String get iconSheetChangesTitle => 'የሚቀየረው';
 
   @override
-  String get iconSheetChanges => 'The icon and name on your home screen and in your app list, the share menu and the app switcher. With Plain, what notifications show.';
+  String get iconSheetChanges => 'በመነሻ ማያዎ፣ በመተግበሪያ ዝርዝርዎ፣ በማጋሪያ ምናሌው እና በመተግበሪያ መቀየሪያው ያለው አዶ እና ስም። በቀላል፣ ማሳወቂያዎች የሚያሳዩትም።';
 
   @override
-  String get iconSheetStaysTitle => 'What stays Kryfo';
+  String get iconSheetStaysTitle => 'Kryfo ሆኖ የሚቀረው';
 
   @override
-  String get iconSheetStays => 'The top line of every notification, your phone’s settings and battery pages, the app store, and Kryfo itself when someone opens it.';
+  String get iconSheetStays => 'የእያንዳንዱ ማሳወቂያ የላይኛው መስመር፣ የስልክዎ ቅንብሮች እና የባትሪ ገጾች፣ የመተግበሪያ መደብሩ፣ እና አንድ ሰው ሲከፍተው Kryfo ራሱ።';
 
   @override
-  String get iconSheetGlance => 'It holds up to a glance at your home screen. It does not hide Kryfo from someone who looks through your phone’s settings.';
+  String get iconSheetGlance => 'የመነሻ ማያን በጨረፍታ ለሚያይ ይቋቋማል። የስልክዎን ቅንብሮች ከሚመረምር ሰው Kryfoን አይደብቅም።';
 
   @override
-  String get iconSheetPrivateSpace => 'Your phone may have its own way to hide apps: private space, in its settings.';
+  String get iconSheetPrivateSpace => 'ስልክዎ መተግበሪያዎችን የሚደብቅበት የራሱ መንገድ ሊኖረው ይችላል፦ በቅንብሮቹ ውስጥ private space።';
 
   @override
-  String get iconSheetSecureFolder => 'Your phone may have its own way to hide apps: Secure Folder, in its settings.';
+  String get iconSheetSecureFolder => 'ስልክዎ መተግበሪያዎችን የሚደብቅበት የራሱ መንገድ ሊኖረው ይችላል፦ በቅንብሮቹ ውስጥ Secure Folder።';
 
   @override
-  String get iconSheetXiaomi => 'Your phone may have its own way to hide apps: hidden apps, in its settings.';
+  String get iconSheetXiaomi => 'ስልክዎ መተግበሪያዎችን የሚደብቅበት የራሱ መንገድ ሊኖረው ይችላል፦ በቅንብሮቹ ውስጥ hidden apps።';
 
   @override
-  String get androidIconNotes => 'Notes';
+  String get androidIconNotes => 'ማስታወሻዎች';
 
   @override
-  String get androidIconWeather => 'Weather';
+  String get androidIconWeather => 'የአየር ሁኔታ';
 
   @override
-  String get androidIconTasks => 'Tasks';
+  String get androidIconTasks => 'ተግባራት';
 
   @override
-  String get androidIconNews => 'News';
+  String get androidIconNews => 'ዜና';
 
   @override
-  String get androidServiceTitlePlain => 'Active';
+  String get androidServiceTitlePlain => 'ንቁ';
 
   @override
-  String get lockStateUnlockPlain => 'Unlock';
+  String get lockStateUnlockPlain => 'ክፈት';
 
   @override
-  String get iconSheetOthers => 'Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.';
+  String get iconSheetOthers => 'በስልክዎ ያሉ መተግበሪያዎች Kryfo እንደተጫነ አሁንም ማየት ይችላሉ፣ የAndroid የራሱ መገናኛዎች እና ጥያቄዎችም ስሙን ሊያሳዩ ይችላሉ።';
 
   @override
-  String get iconSheetSaves => 'While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.';
+  String get iconSheetSaves => 'ቀላል አዶ በርቶ እያለ አዲስ ፎቶዎች፣ ቪዲዮዎች እና ፋይሎች በተራ ስሞች በስልክዎ የተለመዱ አቃፊዎች ይቀመጣሉ። ከዚህ በፊት የተቀመጠው ባለበት ይቆያል።';
 
   @override
-  String get deliveryModeGooglePush => 'Google push';
+  String get deliveryModeGooglePush => 'Google ፑሽ';
 
   @override
   String get deliveryModeGoogle => 'Google';
 
   @override
-  String get notificationsLead => 'How new messages reach this phone, how they sound and what they show. You can change it whenever you like.';
+  String get notificationsLead => 'አዲስ መልእክቶች እንዴት ወደዚህ ስልክ እንደሚደርሱ፣ እንዴት እንደሚጮሁ እና ምን እንደሚያሳዩ። በፈለጉ ጊዜ መቀየር ይችላሉ።';
 
   @override
-  String get notificationsLeadDesk => 'How new messages reach this computer, how they sound and what they show. You can change it whenever you like.';
+  String get notificationsLeadDesk => 'አዲስ መልእክቶች እንዴት ወደዚህ ኮምፒውተር እንደሚደርሱ፣ እንዴት እንደሚጮሁ እና ምን እንደሚያሳዩ። በፈለጉ ጊዜ መቀየር ይችላሉ።';
 
   @override
-  String get notificationsHowTheyReachYou => 'How messages reach you';
+  String get notificationsHowTheyReachYou => 'መልእክቶች እንዴት እንደሚደርሱዎት';
 
   @override
-  String get notificationsRecommended => 'Recommended';
+  String get notificationsRecommended => 'የሚመከር';
 
   @override
-  String get notificationsGoogleBody => 'Google sees when your phone wakes up.\nNever who wrote or what was said.\nInstant and light on battery.';
+  String get notificationsGoogleBody => 'Google ስልክዎ መቼ እንደሚነቃ ያያል።\nማን እንደጻፈ ወይም ምን እንደተባለ በጭራሽ።\nፈጣን እና ባትሪ ቆጣቢ።';
 
   @override
-  String get notificationsGoogleOnFast => 'On Fast, our servers see your IP while they wake your phone, but we never keep it.';
+  String get notificationsGoogleOnFast => 'በፈጣን ላይ ስልክዎን ሲያነቁ አገልጋዮቻችን የIP አድራሻዎን ያያሉ፣ ግን በጭራሽ አናስቀምጠውም።';
 
   @override
-  String get notificationsGoogleStarting => 'Turning on…';
+  String get notificationsGoogleStarting => 'በማብራት ላይ…';
 
   @override
-  String get notificationsGoogleNoStart => 'Google push could not start. Check the connection and try again.';
+  String get notificationsGoogleNoStart => 'Google ፑሽ መጀመር አልቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።';
 
   @override
-  String get notificationsGoogleNote => 'Fake wake-ups are mixed in, which makes it harder for Google to tell when real messages arrive. Our relay only stores addresses it cannot link together. The push service runs on our second server. The two servers together could link them, and with Google\'s help to your Google account. Seizing one is not enough, but we run both, so we could. If that matters to you, pick another way. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.';
+  String get notificationsGoogleNote => 'የሐሰት ማንቂያዎች ይደባለቃሉ፣ ይህም Google እውነተኛ መልእክቶች መቼ እንደሚደርሱ እንዲለይ ያከብደዋል። አስተላላፊያችን የሚያከማቸው ሊያገናኛቸው የማይችላቸውን አድራሻዎች ብቻ ነው። የፑሽ አገልግሎቱ በሁለተኛው አገልጋያችን ላይ ይሠራል። ሁለቱ አገልጋዮች አብረው ሊያገናኟቸው ይችሉ ነበር፣ በGoogle እርዳታ ደግሞ ከGoogle መለያዎ ጋር። አንዱን መያዝ በቂ አይደለም፣ ግን ሁለቱንም የምናስተዳድረው እኛ ስለሆንን እኛ እንችል ነበር። ይህ ለእርስዎ አስፈላጊ ከሆነ ሌላ መንገድ ይምረጡ። የተደበቁ ውይይቶች፣ ከመጀመሪያዎቹ ጥቂቶች በኋላ ያሉ ክፍሎች፣ እና አልፎ አልፎ አንድ ተራ እውቂያ፣ ከአምስት ወር አንድ ወር ገደማ፣ Kryfo አሁንም በየ15 ደቂቃው የሚያደርገውን ፍተሻ ይጠብቃሉ።';
 
   @override
-  String get notificationsGoogleRefused => 'Our relay is not taking some of this phone\'s registrations at the moment. Those chats arrive with the check-in every 15 minutes, and Kryfo keeps trying.';
+  String get notificationsGoogleRefused => 'አስተላላፊያችን በአሁኑ ጊዜ የዚህን ስልክ አንዳንድ ምዝገባዎች አይቀበልም። እነዚያ ውይይቶች በየ15 ደቂቃው ፍተሻ ይደርሳሉ፣ Kryfoም መሞከሩን ይቀጥላል።';
 
   @override
-  String get notificationsSoundAndVibration => 'Sound and vibration';
+  String get notificationsSoundAndVibration => 'ድምፅ እና ንዝረት';
 
   @override
-  String get notificationsSoundHint => 'Set in Android’s own settings';
+  String get notificationsSoundHint => 'በAndroid የራሱ ቅንብሮች ውስጥ ይዘጋጃል';
 
   @override
-  String get notificationsEachShows => 'Each notification shows';
+  String get notificationsEachShows => 'እያንዳንዱ ማሳወቂያ የሚያሳየው';
 
   @override
-  String get notificationsBatteryTips => 'Battery tips';
+  String get notificationsBatteryTips => 'የባትሪ ምክሮች';
 
   @override
-  String get notificationsBatteryAllowed => 'Allowed';
+  String get notificationsBatteryAllowed => 'ተፈቅዷል';
 
   @override
-  String get notificationsBatteryNotYet => 'Not allowed';
+  String get notificationsBatteryNotYet => 'አልተፈቀደም';
 
   @override
-  String get notificationsMakerSwitch => 'Your phone maker’s switch';
+  String get notificationsMakerSwitch => 'የስልክዎ አምራች ማብሪያ';
 
   @override
-  String get onboardingHowYourMessages => 'How your messages *travel*.';
+  String get onboardingHowYourMessages => 'መልእክቶችዎ እንዴት *እንደሚጓዙ*።';
 
   @override
-  String get onboardingRouteLead => 'You can change it any time in Settings.';
+  String get onboardingRouteLead => 'በቅንብሮች ውስጥ በማንኛውም ጊዜ መቀየር ይችላሉ።';
 
   @override
-  String get onboardingRoutePrivateCost => 'Over Tor. A message takes a few seconds.';
+  String get onboardingRoutePrivateCost => 'በTor። አንድ መልእክት ጥቂት ሰከንዶች ይወስዳል።';
 
   @override
-  String get onboardingRoutePrivateGain => 'Nobody learns your IP address, not even our servers.';
+  String get onboardingRoutePrivateGain => 'ማንም የIP አድራሻዎን አያውቅም፣ አገልጋዮቻችንም ቢሆኑ።';
 
   @override
-  String get onboardingRouteFastCost => 'Our servers see your IP address while you\'re connected.\nYour network can see you use Kryfo.';
+  String get onboardingRouteFastCost => 'ተገናኝተው እያሉ አገልጋዮቻችን የIP አድራሻዎን ያያሉ።\nአውታረ መረብዎ Kryfoን እንደሚጠቀሙ ማየት ይችላል።';
 
   @override
-  String get onboardingRouteFastGain => 'Skips Tor: quicker and easier on battery.';
+  String get onboardingRouteFastGain => 'Torን ያልፋል፦ ፈጣን እና ባትሪ ቆጣቢ።';
 
   @override
-  String get onboardingRouteBlockedLead => 'Kryfo stays on Tor, through a bridge when needed.\nFast is in Settings if you need it.';
+  String get onboardingRouteBlockedLead => 'Kryfo በTor ላይ ይቆያል፣ ሲያስፈልግ በድልድይ በኩል።\nካስፈለገዎት ፈጣን በቅንብሮች ውስጥ አለ።';
 
   @override
-  String get onboardingRouteBlockedGain => 'Finds a way around blocks by itself.';
+  String get onboardingRouteBlockedGain => 'እገዳዎችን የሚያልፍበትን መንገድ በራሱ ያገኛል።';
 
   @override
-  String get onboardingDeliveryHeadline => 'When messages *arrive*.';
+  String get onboardingDeliveryHeadline => 'መልእክቶች መቼ *እንደሚደርሱ*።';
 
   @override
-  String get onboardingDeliveryLead => 'You can change this any time in Notifications.';
+  String get onboardingDeliveryLead => 'በማሳወቂያዎች ውስጥ በማንኛውም ጊዜ ይህን መቀየር ይችላሉ።';
 
   @override
-  String get homeGoogleTitle => 'Google push is here';
+  String get homeGoogleTitle => 'Google ፑሽ መጥቷል';
 
   @override
-  String get homeGoogleLine => 'Instant and easy on the battery. Google can see when your phone is woken, never who wrote or what was said.';
+  String get homeGoogleLine => 'ፈጣን እና ባትሪ ቆጣቢ። Google ስልክዎ መቼ እንደሚነቃ ማየት ይችላል፣ ማን እንደጻፈ ወይም ምን እንደተባለ በጭራሽ።';
 
   @override
-  String get homeGoogleUse => 'Use it';
+  String get homeGoogleUse => 'ይጠቀሙበት';
 
   @override
-  String get homeGoogleOn => 'Google push is on';
+  String get homeGoogleOn => 'Google ፑሽ በርቷል';
 
   @override
-  String get homeGoogleGoneTitle => 'Google push is not available';
+  String get homeGoogleGoneTitle => 'Google ፑሽ አይገኝም';
 
   @override
-  String get appNotificationsLink => 'Notifications →';
+  String get appNotificationsLink => 'ማሳወቂያዎች →';
 
   @override
   String devGooglePushes(int got, int low) {
-    return 'Google pushes $got · lowered $low';
+    return 'የGoogle ፑሾች $got · የተቀነሱ $low';
   }
 
   @override
-  String get passFieldLabel => 'Passphrase';
+  String get passFieldLabel => 'የይለፍ ሐረግ';
 
   @override
-  String get padUseLetters => 'Use letters';
+  String get padUseLetters => 'ፊደላትን ተጠቀም';
 
   @override
-  String get padUseDigits => 'Use digits';
+  String get padUseDigits => 'አሃዞችን ተጠቀም';
 
   @override
-  String get passWeak => 'Weak';
+  String get passWeak => 'ደካማ';
 
   @override
-  String get passFair => 'Fair';
+  String get passFair => 'መካከለኛ';
 
   @override
-  String get passStrong => 'Strong';
+  String get passStrong => 'ጠንካራ';
 
   @override
   String passStrengthIs(Object level) {
-    return 'Strength: $level';
+    return 'ጥንካሬ፦ $level';
   }
 
   @override
-  String get lockKeyBusy => 'The phone\'s security chip is busy. Try again in a moment.';
+  String get lockKeyBusy => 'የስልኩ የደህንነት ቺፕ ተጠምዷል። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get lockKeyLocked => 'Unlock your phone with its own PIN once, then try again.';
+  String get lockKeyLocked => 'ስልክዎን በራሱ PIN አንድ ጊዜ ይክፈቱ፣ ከዚያ እንደገና ይሞክሩ።';
 
   @override
-  String get lockKeyWaiting => 'Still checking with the phone\'s security chip';
+  String get lockKeyWaiting => 'አሁንም ከስልኩ የደህንነት ቺፕ ጋር በማረጋገጥ ላይ';
 
   @override
-  String get lockKeyLost => 'This phone lost the key that checks your PINs, so some PINs may not open. Kryfo can be reset and a backup restored.';
+  String get lockKeyLost => 'ይህ ስልክ PINዎችዎን የሚያረጋግጠውን ቁልፍ አጥቷል፣ ስለዚህ አንዳንድ PINዎች ላይከፍቱ ይችላሉ። Kryfoን ዳግም አስጀምረው ምትኬ መመለስ ይቻላል።';
 
   @override
-  String get lockKeyReset => 'Reset Kryfo';
+  String get lockKeyReset => 'Kryfoን ዳግም አስጀምር';
 
   @override
-  String get lockKeyResetTitle => 'Reset Kryfo?';
+  String get lockKeyResetTitle => 'Kryfoን ዳግም ያስጀምሩ?';
 
   @override
-  String get lockKeyResetLine => 'Everything in Kryfo on this phone is deleted and Kryfo closes. Then you can restore a backup. Hidden chats come back only from a backup made while they were open.';
+  String get lockKeyResetLine => 'በዚህ ስልክ ላይ በKryfo ያለው ሁሉ ይሰረዛል፣ Kryfoም ይዘጋል። ከዚያ ምትኬ መመለስ ይችላሉ። የተደበቁ ውይይቶች የሚመለሱት ክፍት እያሉ ከተሠራ ምትኬ ብቻ ነው።';
 
   @override
-  String get lockKeyResetSureTitle => 'This cannot be undone';
+  String get lockKeyResetSureTitle => 'ይህ ሊቀለበስ አይችልም';
 
   @override
-  String get lockKeyResetSureLine => 'All chats, keys and settings in Kryfo on this phone go now.';
+  String get lockKeyResetSureLine => 'በዚህ ስልክ ላይ በKryfo ያሉ ሁሉም ውይይቶች፣ ቁልፎች እና ቅንብሮች አሁን ይጠፋሉ።';
 
   @override
-  String get lockKeyResetSure => 'Delete everything';
+  String get lockKeyResetSure => 'ሁሉንም ሰርዝ';
 
   @override
-  String get flowVaultPassLine => 'At least 12 characters. The phone\'s keyboard sees what you type, so use one that does not learn or sync words.';
+  String get flowVaultPassLine => 'ቢያንስ 12 ቁምፊዎች። የስልኩ ቁልፍ ሰሌዳ የሚተይቡትን ያያል፣ ስለዚህ ቃላትን የማይማር ወይም የማያመሳስል ይጠቀሙ።';
 
   @override
-  String get flowVaultPassLineDesk => 'At least 12 characters. Pick one you use nowhere else.';
+  String get flowVaultPassLineDesk => 'ቢያንስ 12 ቁምፊዎች። ሌላ ቦታ የማይጠቀሙበትን ይምረጡ።';
 
   @override
-  String get flowVaultPassAgain => 'The same passphrase again';
+  String get flowVaultPassAgain => 'ያው የይለፍ ሐረግ እንደገና';
 
   @override
-  String get cardTitle => 'Finish the security update';
+  String get cardTitle => 'የደህንነት ዝማኔውን ያጠናቅቁ';
 
   @override
-  String get cardLine => 'If you use other PINs, type them once here.';
+  String get cardLine => 'ሌሎች PINዎችን የሚጠቀሙ ከሆነ እዚህ አንድ ጊዜ ይተይቧቸው።';
 
   @override
-  String get cardType => 'Type a PIN';
+  String get cardType => 'PIN ይተይቡ';
 
   @override
-  String get cardAnswer => 'Done. Type another, or tap Done when you are finished.';
+  String get cardAnswer => 'ተጠናቋል። ሌላ ይተይቡ፣ ወይም ሲጨርሱ ተጠናቋል የሚለውን መታ ያድርጉ።';
 
   @override
-  String get keyLine => 'Your PINs only work on this phone. If the phone ever loses the key that checks them, you will have to reset Kryfo and restore a backup. Hidden chats come back only from a backup made while they were open.';
+  String get keyLine => 'PINዎችዎ የሚሠሩት በዚህ ስልክ ላይ ብቻ ነው። ስልኩ እነሱን የሚያረጋግጠውን ቁልፍ ቢያጣ Kryfoን ዳግም አስጀምረው ምትኬ መመለስ ይኖርብዎታል። የተደበቁ ውይይቶች የሚመለሱት ክፍት እያሉ ከተሠራ ምትኬ ብቻ ነው።';
 
   @override
-  String get keyLineUnlocked => 'Your PINs only work on this phone, and only while it is unlocked. If the phone ever loses the key that checks them, you will have to reset Kryfo and restore a backup. Hidden chats come back only from a backup made while they were open.';
+  String get keyLineUnlocked => 'PINዎችዎ የሚሠሩት በዚህ ስልክ ላይ ብቻ ነው፣ እሱም ሲከፈት ብቻ። ስልኩ እነሱን የሚያረጋግጠውን ቁልፍ ቢያጣ Kryfoን ዳግም አስጀምረው ምትኬ መመለስ ይኖርብዎታል። የተደበቁ ውይይቶች የሚመለሱት ክፍት እያሉ ከተሠራ ምትኬ ብቻ ነው።';
 
   @override
-  String get keyLineScreenLock => 'Set a screen lock on your phone so this protection holds when it is locked.';
+  String get keyLineScreenLock => 'ስልኩ ሲቆለፍ ይህ ጥበቃ እንዲቆይ በስልክዎ ላይ የማያ መቆለፊያ ያዘጋጁ።';
 
   @override
-  String get fileServerTryLater => 'The file server is full for now. Try again a little later.';
+  String get fileServerTryLater => 'የፋይል አገልጋዩ ለጊዜው ሞልቷል። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
   String fileTooBigUntilUpdate(String size, String max) {
-    return 'This file is $size. This chat takes files up to $max until everyone in it updates Kryfo.';
+    return 'ይህ ፋይል $size ነው። በዚህ ውይይት ያለ ሁሉ Kryfoን እስኪያዘምን ድረስ ይህ ውይይት እስከ $max ያሉ ፋይሎችን ይቀበላል።';
   }
 
   @override
-  String get fileDayLimit => 'You have sent a lot of big files today. Try again tomorrow.';
+  String get fileDayLimit => 'ዛሬ ብዙ ትልልቅ ፋይሎችን ልከዋል። ነገ እንደገና ይሞክሩ።';
 
   @override
-  String get groupShotsBlocksAll => 'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get groupShotsBlocksAll => 'በዚህ ቡድን ባለ እያንዳንዱ ስልክ ላይ ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
 
   @override
-  String get groupShotsBlocksAllDesk => 'Turns off copying, forwarding and saving each other’s messages here. Kryfo for Android also blocks screenshots and screen recording.';
+  String get groupShotsBlocksAllDesk => 'እዚህ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥን ያጠፋል። የAndroid Kryfo ስክሪንሾቶችን እና የማያ ቀረጻንም ያግዳል።';
 
   @override
-  String get groupShotsStartsWhenAll => 'Waiting until everyone here can block screenshots on their device';
+  String get groupShotsStartsWhenAll => 'እዚህ ያለ ሁሉ በመሣሪያው ስክሪንሾቶችን ማገድ እስኪችል በመጠበቅ ላይ';
 
   @override
-  String get groupShotsOnForAll => 'On for everyone here';
+  String get groupShotsOnForAll => 'እዚህ ላለ ሁሉ በርቷል';
 
   @override
-  String get groupShotsOnForAllDesk => 'On in Kryfo for Android';
+  String get groupShotsOnForAllDesk => 'በAndroid Kryfo በርቷል';
 
   @override
-  String get groupShotsOffAdminOnly => 'Off. Only the admin can change this';
+  String get groupShotsOffAdminOnly => 'ጠፍቷል። ይህን መቀየር የሚችለው አስተዳዳሪው ብቻ ነው';
 
   @override
-  String get groupShotsWaitAdminOnly => 'Waiting until everyone here can block screenshots on their device. Only the admin can change this';
+  String get groupShotsWaitAdminOnly => 'እዚህ ያለ ሁሉ በመሣሪያው ስክሪንሾቶችን ማገድ እስኪችል በመጠበቅ ላይ። ይህን መቀየር የሚችለው አስተዳዳሪው ብቻ ነው';
 
   @override
-  String get groupShotsOnAdminOnly => 'On for everyone here. Only the admin can change this';
+  String get groupShotsOnAdminOnly => 'እዚህ ላለ ሁሉ በርቷል። ይህን መቀየር የሚችለው አስተዳዳሪው ብቻ ነው';
 
   @override
-  String get groupShotsOnAdminOnlyDesk => 'On in Kryfo for Android. Only the admin can change this';
+  String get groupShotsOnAdminOnlyDesk => 'በAndroid Kryfo በርቷል። ይህን መቀየር የሚችለው አስተዳዳሪው ብቻ ነው';
 
   @override
   String groupShotsWaitingFor(int count) {
@@ -9324,123 +9327,123 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Waiting for $countString people',
-      one: 'Waiting for $countString person',
+      other: '$countString ሰዎችን በመጠበቅ ላይ',
+      one: '$countString ሰው በመጠበቅ ላይ',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupShotsWaitingTitle => 'Not covered yet';
+  String get groupShotsWaitingTitle => 'ገና አልተካተቱም';
 
   @override
-  String get groupShotsWaitingHint => 'Screenshot blocking covers everyone once these people’s devices can block screenshots. Tap someone to remove them from the group.';
+  String get groupShotsWaitingHint => 'የእነዚህ ሰዎች መሣሪያዎች ስክሪንሾቶችን ማገድ ሲችሉ የስክሪንሾት እገዳ ሁሉንም ያካትታል። ከቡድኑ ለማስወገድ አንድ ሰው መታ ያድርጉ።';
 
   @override
-  String get groupShotsNeedsUpdate => 'Can’t block screenshots on their device yet, or hasn’t been online since';
+  String get groupShotsNeedsUpdate => 'በመሣሪያቸው ገና ስክሪንሾቶችን ማገድ አይችሉም፣ ወይም ከዚያ ወዲህ በመስመር ላይ አልነበሩም';
 
   @override
-  String get groupShotsBlockedByYou => 'Blocked by you';
+  String get groupShotsBlockedByYou => 'በእርስዎ ታግዷል';
 
   @override
-  String get groupShotsYouTurnedOnWait => 'You turned on screenshot blocking. It covers everyone once all here can block screenshots on their device.';
+  String get groupShotsYouTurnedOnWait => 'የስክሪንሾት እገዳን አብርተዋል። እዚህ ያለ ሁሉ በመሣሪያው ስክሪንሾቶችን ማገድ ሲችል ሁሉንም ያካትታል።';
 
   @override
   String groupShotsTheyTurnedOnWait(String name) {
-    return '$name turned on screenshot blocking. It covers everyone once all here can block screenshots on their device.';
+    return '$name የስክሪንሾት እገዳን አብርተዋል። እዚህ ያለ ሁሉ በመሣሪያው ስክሪንሾቶችን ማገድ ሲችል ሁሉንም ያካትታል።';
   }
 
   @override
-  String get groupShotsStarted => 'Screenshot blocking is on for everyone here. Copying, forwarding and saving each other’s messages is off too.';
+  String get groupShotsStarted => 'የስክሪንሾት እገዳ እዚህ ላለ ሁሉ በርቷል። የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥም ጠፍቷል።';
 
   @override
-  String get groupShotsStartedDesk => 'Screenshot blocking is on in Kryfo for Android. Copying, forwarding and saving each other’s messages is off too.';
+  String get groupShotsStartedDesk => 'የስክሪንሾት እገዳ በAndroid Kryfo በርቷል። የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥም ጠፍቷል።';
 
   @override
-  String get groupShotsPaused => 'Someone here can’t block screenshots on their device yet. It covers everyone again once they can.';
+  String get groupShotsPaused => 'እዚህ ያለ አንድ ሰው በመሣሪያው ገና ስክሪንሾቶችን ማገድ አይችልም። ሲችሉ እንደገና ሁሉንም ያካትታል።';
 
   @override
-  String get groupShotsCantYet => 'Can’t block screenshots yet';
+  String get groupShotsCantYet => 'ገና ስክሪንሾቶችን ማገድ አይችልም';
 
   @override
-  String get groupShotsAddTitle => 'Add anyway?';
+  String get groupShotsAddTitle => 'ቢሆንም ያክሉ?';
 
   @override
-  String get groupShotsAddPauses => 'Screenshot blocking won’t cover everyone here until they can block screenshots on their device.';
+  String get groupShotsAddPauses => 'በመሣሪያቸው ስክሪንሾቶችን ማገድ እስኪችሉ ድረስ የስክሪንሾት እገዳ እዚህ ያሉትን ሁሉ አያካትትም።';
 
   @override
-  String get groupShotsLeaveStays => 'Screenshot blocking stays as it is.';
+  String get groupShotsLeaveStays => 'የስክሪንሾት እገዳ እንዳለ ይቆያል።';
 
   @override
-  String get groupShotsBlockedHere => 'Kryfo blocks screenshots in this group';
+  String get groupShotsBlockedHere => 'Kryfo በዚህ ቡድን ስክሪንሾቶችን ያግዳል';
 
   @override
-  String get groupShotsBlockedHereDesk => 'Copying, forwarding and saving is off in this group';
+  String get groupShotsBlockedHereDesk => 'በዚህ ቡድን መቅዳት፣ ማስተላለፍ እና ማስቀመጥ ጠፍቷል';
 
   @override
-  String get groupShotsMenuNote => 'Copying, forwarding and saving others’ messages is off in this group';
+  String get groupShotsMenuNote => 'በዚህ ቡድን የሌሎችን መልእክቶች መቅዳት፣ ማስተላለፍ እና ማስቀመጥ ጠፍቷል';
 
   @override
-  String get groupShotsKeptOpen => 'Opening others’ files in other apps is off in this group';
+  String get groupShotsKeptOpen => 'በዚህ ቡድን የሌሎችን ፋይሎች በሌሎች መተግበሪያዎች መክፈት ጠፍቷል';
 
   @override
-  String get groupShotsOldNotice => 'I turned on screenshot blocking in this group. Your Kryfo can’t do it yet, so please update.';
+  String get groupShotsOldNotice => 'በዚህ ቡድን የስክሪንሾት እገዳን አብርቻለሁ። የእርስዎ Kryfo ገና ይህን ማድረግ አይችልም፣ ስለዚህ እባክዎ ያዘምኑ።';
 
   @override
-  String get captureShotTaken => 'Screenshot taken. Nobody else was told.';
+  String get captureShotTaken => 'ስክሪንሾት ተነስቷል። ለሌላ ማንም አልተነገረም።';
 
   @override
-  String get captureRecording => 'This screen is being recorded. Nobody else was told.';
+  String get captureRecording => 'ይህ ማያ እየተቀረጸ ነው። ለሌላ ማንም አልተነገረም።';
 
   @override
-  String get settingsDevices => 'Devices';
+  String get settingsDevices => 'መሣሪያዎች';
 
   @override
-  String get devicesLinkedDevices => 'Linked devices';
+  String get devicesLinkedDevices => 'የተገናኙ መሣሪያዎች';
 
   @override
-  String get devicesThisPhoneOnly => 'This phone only';
+  String get devicesThisPhoneOnly => 'ይህ ስልክ ብቻ';
 
   @override
-  String get devicesThisPhoneOnlyDesk => 'This computer only';
+  String get devicesThisPhoneOnlyDesk => 'ይህ ኮምፒውተር ብቻ';
 
   @override
-  String get devicesNameSeparator => ', ';
+  String get devicesNameSeparator => '፣ ';
 
   @override
-  String get devicesThisPhone => 'This phone';
+  String get devicesThisPhone => 'ይህ ስልክ';
 
   @override
-  String get devicesThisPhoneDesk => 'This computer';
+  String get devicesThisPhoneDesk => 'ይህ ኮምፒውተር';
 
   @override
-  String get devicesOnlyThisPhone => 'Only this phone can link or remove devices';
+  String get devicesOnlyThisPhone => 'መሣሪያዎችን ማገናኘት ወይም ማስወገድ የሚችለው ይህ ስልክ ብቻ ነው';
 
   @override
-  String get devicesOnlyThisPhoneDesk => 'Only this computer can link or remove devices';
+  String get devicesOnlyThisPhoneDesk => 'መሣሪያዎችን ማገናኘት ወይም ማስወገድ የሚችለው ይህ ኮምፒውተር ብቻ ነው';
 
   @override
   String devicesLinkedOn(Object date) {
-    return 'Linked $date';
+    return '$date ተገናኝቷል';
   }
 
   @override
-  String get devicesUsedToday => 'Used today';
+  String get devicesUsedToday => 'ዛሬ ጥቅም ላይ ውሏል';
 
   @override
-  String get devicesUsedThisWeek => 'Used this week';
+  String get devicesUsedThisWeek => 'በዚህ ሳምንት ጥቅም ላይ ውሏል';
 
   @override
-  String get devicesUsedThisMonth => 'Used this month';
+  String get devicesUsedThisMonth => 'በዚህ ወር ጥቅም ላይ ውሏል';
 
   @override
-  String get devicesNotUsedYet => 'Not used yet';
+  String get devicesNotUsedYet => 'ገና ጥቅም ላይ አልዋለም';
 
   @override
-  String get devicesUnlinksToday => 'Unlinks today unless you open it';
+  String get devicesUnlinksToday => 'ካልከፈቱት ዛሬ ይለያያል';
 
   @override
-  String get devicesUnlinksTomorrow => 'Unlinks tomorrow unless you open it';
+  String get devicesUnlinksTomorrow => 'ካልከፈቱት ነገ ይለያያል';
 
   @override
   String devicesUnlinksSoon(int days) {
@@ -9450,729 +9453,729 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Unlinks in $daysString days unless you open it',
+      other: 'ካልከፈቱት በ$daysString ቀናት ውስጥ ይለያያል',
     );
     return '$_temp0';
   }
 
   @override
-  String get devicesEmptyTitle => 'Kryfo on your computer';
+  String get devicesEmptyTitle => 'Kryfo በኮምፒውተርዎ ላይ';
 
   @override
-  String get devicesEmptyLine => 'Link a computer to read and send your messages there.';
+  String get devicesEmptyLine => 'መልእክቶችዎን እዚያ ለማንበብና ለመላክ ኮምፒውተር ያገናኙ።';
 
   @override
-  String get devicesContactsSeeNothing => 'Your contacts\' apps don\'t show your devices.';
+  String get devicesContactsSeeNothing => 'የእውቂያዎችዎ መተግበሪያዎች መሣሪያዎችዎን አያሳዩም።';
 
   @override
-  String get devicesUnusedRule => 'A device you don\'t open for 30 days unlinks itself and wipes your chats from it.';
+  String get devicesUnusedRule => 'ለ30 ቀናት ያልከፈቱት መሣሪያ ራሱን ይለያል፣ ውይይቶችዎንም ከራሱ ያጠፋል።';
 
   @override
-  String get devicesFull => 'All your device spots are in use. Remove one to link another.';
+  String get devicesFull => 'ሁሉም የመሣሪያ ቦታዎችዎ በጥቅም ላይ ናቸው። ሌላ ለማገናኘት አንዱን ያስወግዱ።';
 
   @override
-  String get devicesLinkADevice => 'Link a device';
+  String get devicesLinkADevice => 'መሣሪያ ያገናኙ';
 
   @override
-  String get devicesRemoveAll => 'Remove all other devices';
+  String get devicesRemoveAll => 'ሌሎች መሣሪያዎችን ሁሉ አስወግድ';
 
   @override
-  String get devicesRemoveAllTitle => 'Remove all other devices?';
+  String get devicesRemoveAllTitle => 'ሌሎች መሣሪያዎችን ሁሉ ያስወግዱ?';
 
   @override
-  String get devicesRemoveAllLine => 'Once your contacts\' apps get the change, they stop getting new messages and can\'t send as you. This phone keeps everything.';
+  String get devicesRemoveAllLine => 'የእውቂያዎችዎ መተግበሪያዎች ለውጡን እንዳገኙ አዲስ መልእክቶችን ማግኘት ያቆማሉ፣ እንደ እርስዎም መላክ አይችሉም። ይህ ስልክ ሁሉንም ያቆያል።';
 
   @override
-  String get devicesRemoveAllYes => 'Remove all';
+  String get devicesRemoveAllYes => 'ሁሉንም አስወግድ';
 
   @override
-  String get devicesRemovedAll => 'Only this phone now';
+  String get devicesRemovedAll => 'አሁን ይህ ስልክ ብቻ';
 
   @override
   String devicesRemoveTitle(Object name) {
-    return 'Remove $name?';
+    return '$nameን ያስወግዱ?';
   }
 
   @override
-  String get devicesRemoveLine => 'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online. A device someone has tampered with may keep what it already has.';
+  String get devicesRemoveLine => 'የእውቂያዎችዎ መተግበሪያዎች ለውጡን እንዳገኙ አዲስ መልእክቶችን ማግኘት ያቆማል፣ እንደ እርስዎም መላክ አይችልም። በሚቀጥለው ጊዜ በመስመር ላይ ሲሆን ውይይቶችዎን ከራሱ ያጠፋል። አንድ ሰው የነካካው መሣሪያ ያለውን ሊያቆይ ይችላል።';
 
   @override
-  String get devicesRemove => 'Remove';
+  String get devicesRemove => 'አስወግድ';
 
   @override
   String devicesRemoved(Object name) {
-    return '$name removed';
+    return '$name ተወግዷል';
   }
 
   @override
-  String get devicesRename => 'Rename';
+  String get devicesRename => 'እንደገና ሰይም';
 
   @override
   String devicesRenameTitle(Object name) {
-    return 'Rename $name';
+    return '$nameን እንደገና ይሰይሙ';
   }
 
   @override
-  String get devicesRenameLine => 'Only you see this name. Your contacts never do.';
+  String get devicesRenameLine => 'ይህን ስም የሚያዩት እርስዎ ብቻ ነዎት። እውቂያዎችዎ በጭራሽ አያዩትም።';
 
   @override
-  String get devicesNameComputer => 'Computer';
+  String get devicesNameComputer => 'ኮምፒውተር';
 
   @override
-  String get devicesDeviceCode => 'Device code';
+  String get devicesDeviceCode => 'የመሣሪያ ኮድ';
 
   @override
-  String get devicesDeviceCodeLine => 'The same code shows on the device itself, in Settings.';
+  String get devicesDeviceCodeLine => 'ያው ኮድ በመሣሪያው ራሱ ላይ፣ በቅንብሮች ውስጥ ይታያል።';
 
   @override
-  String get devicesLinkStep1 => 'Open Kryfo on your computer. It shows a code.';
+  String get devicesLinkStep1 => 'በኮምፒውተርዎ ላይ Kryfoን ይክፈቱ። ኮድ ያሳያል።';
 
   @override
-  String get devicesLinkStep2 => 'Scan the code with this phone.';
+  String get devicesLinkStep2 => 'ኮዱን በዚህ ስልክ ይቃኙ።';
 
   @override
-  String get devicesLinkStep3 => 'Check that both screens show the same six numbers.';
+  String get devicesLinkStep3 => 'ሁለቱም ማያዎች ተመሳሳይ ስድስት ቁጥሮች እንደሚያሳዩ ያረጋግጡ።';
 
   @override
-  String get devicesHistory => 'History';
+  String get devicesHistory => 'ታሪክ';
 
   @override
-  String get devicesHistoryCopy => 'Copy my chats';
+  String get devicesHistoryCopy => 'ውይይቶቼን ቅዳ';
 
   @override
-  String get devicesHistoryCopyHint => 'Your messages, with photos, videos and voice notes from the last 30 days.';
+  String get devicesHistoryCopyHint => 'መልእክቶችዎ፣ ካለፉት 30 ቀናት ፎቶዎች፣ ቪዲዮዎች እና የድምፅ ማስታወሻዎች ጋር።';
 
   @override
-  String get devicesHistoryNone => 'Contacts and groups only';
+  String get devicesHistoryNone => 'እውቂያዎች እና ቡድኖች ብቻ';
 
   @override
-  String get devicesHistoryNoneHint => 'They come over without any messages.';
+  String get devicesHistoryNoneHint => 'ያለ ምንም መልእክት ይመጣሉ።';
 
   @override
-  String get devicesSkipMedia => 'Skip photos and videos';
+  String get devicesSkipMedia => 'ፎቶዎችንና ቪዲዮዎችን ዝለል';
 
   @override
-  String get devicesSkipMediaHint => 'Only the text comes over. Quicker, and less to keep on the device.';
+  String get devicesSkipMediaHint => 'ጽሑፉ ብቻ ይመጣል። ፈጣን ነው፣ በመሣሪያው ላይ የሚቀመጠውም ያነሰ ነው።';
 
   @override
-  String get devicesHiddenStay => 'Hidden chats and the decoy stay on this phone.';
+  String get devicesHiddenStay => 'የተደበቁ ውይይቶች እና ማታለያው በዚህ ስልክ ላይ ይቆያሉ።';
 
   @override
-  String get devicesHiddenStayDesk => 'Hidden chats and the decoy stay on this computer.';
+  String get devicesHiddenStayDesk => 'የተደበቁ ውይይቶች እና ማታለያው በዚህ ኮምፒውተር ላይ ይቆያሉ።';
 
   @override
-  String get devicesScanCode => 'Scan the code';
+  String get devicesScanCode => 'ኮዱን ይቃኙ';
 
   @override
-  String get devicesLinkReaching => 'Reaching the device';
+  String get devicesLinkReaching => 'መሣሪያውን በመድረስ ላይ';
 
   @override
-  String get devicesLinkReachingLine => 'Keep Kryfo open on both. Over Tor this can take a minute.';
+  String get devicesLinkReachingLine => 'Kryfoን በሁለቱም ላይ ክፍት ያድርጉ። በTor ይህ አንድ ደቂቃ ሊወስድ ይችላል።';
 
   @override
-  String get devicesLinkCompare => 'Do the numbers match?';
+  String get devicesLinkCompare => 'ቁጥሮቹ ይዛመዳሉ?';
 
   @override
-  String get devicesLinkCompareLine => 'The new device shows six numbers too. Link it only if they are the same.';
+  String get devicesLinkCompareLine => 'አዲሱ መሣሪያም ስድስት ቁጥሮች ያሳያል። ተመሳሳይ ከሆኑ ብቻ ያገናኙት።';
 
   @override
-  String get devicesLinkMatch => 'They match';
+  String get devicesLinkMatch => 'ይዛመዳሉ';
 
   @override
-  String get devicesLinkNoMatch => 'They don\'t match';
+  String get devicesLinkNoMatch => 'አይዛመዱም';
 
   @override
-  String get devicesLinkLinking => 'Linking';
+  String get devicesLinkLinking => 'በማገናኘት ላይ';
 
   @override
-  String get devicesLinkLinkingLine => 'Setting up the new device. Keep both open.';
+  String get devicesLinkLinkingLine => 'አዲሱን መሣሪያ በማዘጋጀት ላይ። ሁለቱንም ክፍት ያድርጉ።';
 
   @override
-  String get devicesLinkDone => 'Device linked';
+  String get devicesLinkDone => 'መሣሪያው ተገናኝቷል';
 
   @override
-  String get devicesLinkDoneLine => 'It shows in Linked devices, where you can rename or remove it.';
+  String get devicesLinkDoneLine => 'በየተገናኙ መሣሪያዎች ውስጥ ይታያል፣ እዚያም እንደገና መሰየም ወይም ማስወገድ ይችላሉ።';
 
   @override
-  String get devicesLinkUnreached => 'Couldn\'t reach the device';
+  String get devicesLinkUnreached => 'መሣሪያውን መድረስ አልተቻለም';
 
   @override
-  String get devicesLinkUnreachedLine => 'Check that Kryfo is open on the new device and shows its code, then try again.';
+  String get devicesLinkUnreachedLine => 'Kryfo በአዲሱ መሣሪያ ላይ ክፍት ሆኖ ኮዱን እንደሚያሳይ ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።';
 
   @override
-  String get devicesLinkStopped => 'Nothing was linked';
+  String get devicesLinkStopped => 'ምንም አልተገናኘም';
 
   @override
-  String get devicesLinkStoppedLine => 'The numbers have to match. Start again with a new code.';
+  String get devicesLinkStoppedLine => 'ቁጥሮቹ መዛመድ አለባቸው። በአዲስ ኮድ እንደገና ይጀምሩ።';
 
   @override
-  String get devicesLinkInterruptedLine => 'Something interrupted the link. Start again with a new code.';
+  String get devicesLinkInterruptedLine => 'አንድ ነገር ግንኙነቱን አቋርጧል። በአዲስ ኮድ እንደገና ይጀምሩ።';
 
   @override
-  String get devicesLinkAlreadyLine => 'This computer is linked already. Remove it in Linked devices, then link it again.';
+  String get devicesLinkAlreadyLine => 'ይህ ኮምፒውተር አስቀድሞ ተገናኝቷል። በየተገናኙ መሣሪያዎች ውስጥ ያስወግዱት፣ ከዚያ እንደገና ያገናኙት።';
 
   @override
-  String get scanLinkTitle => 'Scan the device\'s code';
+  String get scanLinkTitle => 'የመሣሪያውን ኮድ ይቃኙ';
 
   @override
-  String get scanLinkPoint => 'Point at the code on the new device';
+  String get scanLinkPoint => 'በአዲሱ መሣሪያ ላይ ወዳለው ኮድ ያቅኑ';
 
   @override
-  String get scanLinkNotOne => 'That\'s not a link code';
+  String get scanLinkNotOne => 'ያ የማገናኛ ኮድ አይደለም';
 
   @override
-  String get onboardingLinkToMyPhone => 'Link to my phone';
+  String get onboardingLinkToMyPhone => 'ከስልኬ ጋር አገናኝ';
 
   @override
-  String get joinTitle => 'Link to your phone';
+  String get joinTitle => 'ከስልክዎ ጋር ያገናኙ';
 
   @override
-  String get joinStep1 => 'Open Kryfo on your phone.';
+  String get joinStep1 => 'በስልክዎ ላይ Kryfoን ይክፈቱ።';
 
   @override
-  String get joinStep2 => 'Go to Settings, then Linked devices, then Link a device.';
+  String get joinStep2 => 'ወደ ቅንብሮች፣ ከዚያ የተገናኙ መሣሪያዎች፣ ከዚያ መሣሪያ ያገናኙ ይሂዱ።';
 
   @override
-  String get joinStep3 => 'Scan this code with your phone.';
+  String get joinStep3 => 'ይህን ኮድ በስልክዎ ይቃኙ።';
 
   @override
-  String get joinWaiting => 'Waiting for your phone';
+  String get joinWaiting => 'ስልክዎን በመጠበቅ ላይ';
 
   @override
-  String get joinPreparing => 'Getting your code ready';
+  String get joinPreparing => 'ኮድዎን በማዘጋጀት ላይ';
 
   @override
-  String get joinPreparingLine => 'Kryfo is connecting. Your code shows as soon as this computer is online.';
+  String get joinPreparingLine => 'Kryfo እየተገናኘ ነው። ይህ ኮምፒውተር በመስመር ላይ እንደሆነ ኮድዎ ይታያል።';
 
   @override
-  String get joinPreparingSlow => 'The first start can take a minute or two while Tor connects.';
+  String get joinPreparingSlow => 'Tor ሲገናኝ የመጀመሪያው ጅምር አንድ ወይም ሁለት ደቂቃ ሊወስድ ይችላል።';
 
   @override
-  String get homeLinkedChatsComing => 'Your chats are still coming from your phone.';
+  String get homeLinkedChatsComing => 'ውይይቶችዎ አሁንም ከስልክዎ እየመጡ ነው።';
 
   @override
-  String get joinCodeLife => 'The code works for ten minutes.';
+  String get joinCodeLife => 'ኮዱ ለአሥር ደቂቃዎች ይሠራል።';
 
   @override
-  String get joinCompareLine => 'Your phone shows six numbers too. Go on only if they are the same.';
+  String get joinCompareLine => 'ስልክዎም ስድስት ቁጥሮች ያሳያል። ተመሳሳይ ከሆኑ ብቻ ይቀጥሉ።';
 
   @override
-  String get joinLinking => 'Linking to your phone';
+  String get joinLinking => 'ከስልክዎ ጋር በማገናኘት ላይ';
 
   @override
-  String get joinLinkingLine => 'Keep Kryfo open on your phone until this is done.';
+  String get joinLinkingLine => 'ይህ እስኪጠናቀቅ ድረስ Kryfoን በስልክዎ ላይ ክፍት ያድርጉ።';
 
   @override
-  String get joinDone => 'Linked to your phone';
+  String get joinDone => 'ከስልክዎ ጋር ተገናኝቷል';
 
   @override
-  String get joinDoneLine => 'New messages reach this device too. Your account\'s key number:';
+  String get joinDoneLine => 'አዲስ መልእክቶች ወደዚህ መሣሪያም ይደርሳሉ። የመለያዎ የቁልፍ ቁጥር፦';
 
   @override
-  String get joinOpen => 'Open Kryfo';
+  String get joinOpen => 'Kryfoን ክፈት';
 
   @override
-  String get joinUnreached => 'Couldn\'t reach your phone';
+  String get joinUnreached => 'ስልክዎን መድረስ አልተቻለም';
 
   @override
-  String get joinUnreachedLine => 'Check that your phone is online with Kryfo open, then try a new code.';
+  String get joinUnreachedLine => 'ስልክዎ Kryfo ክፍት ሆኖ በመስመር ላይ እንዳለ ያረጋግጡ፣ ከዚያ አዲስ ኮድ ይሞክሩ።';
 
   @override
-  String get devicesNewNotice => 'New device linked';
+  String get devicesNewNotice => 'አዲስ መሣሪያ ተገናኝቷል';
 
   @override
   String devicesNewNoticeLine(Object name, Object date) {
-    return '$name was linked to your account on $date. Open Linked devices to see it.';
+    return '$name በ$date ከመለያዎ ጋር ተገናኝቷል። ለማየት የተገናኙ መሣሪያዎችን ይክፈቱ።';
   }
 
   @override
-  String get devicesNewNoticeMany => 'New devices linked';
+  String get devicesNewNoticeMany => 'አዲስ መሣሪያዎች ተገናኝተዋል';
 
   @override
   String devicesNewNoticeManyLine(Object names) {
-    return '$names were linked to your account. Open Linked devices to see them.';
+    return '$names ከመለያዎ ጋር ተገናኝተዋል። ለማየት የተገናኙ መሣሪያዎችን ይክፈቱ።';
   }
 
   @override
-  String get devicesNewNoticeOpen => 'Open';
+  String get devicesNewNoticeOpen => 'ክፈት';
 
   @override
-  String get settingsLinkedToLine => 'Linked to your phone. Backups and invites stay on the phone.';
+  String get settingsLinkedToLine => 'ከስልክዎ ጋር ተገናኝቷል። ምትኬዎች እና ግብዣዎች በስልኩ ላይ ይቆያሉ።';
 
   @override
-  String get devicesYourPhone => 'Your phone';
+  String get devicesYourPhone => 'ስልክዎ';
 
   @override
-  String get desktopLockTitle => 'Kryfo is locked';
+  String get desktopLockTitle => 'Kryfo ተቆልፏል';
 
   @override
-  String get desktopLockBody => 'Type the passphrase for this computer.';
+  String get desktopLockBody => 'የዚህን ኮምፒውተር የይለፍ ሐረግ ይተይቡ።';
 
   @override
-  String get desktopLockNewTitle => 'Lock Kryfo on this computer';
+  String get desktopLockNewTitle => 'በዚህ ኮምፒውተር ላይ Kryfoን ይቆልፉ';
 
   @override
-  String get desktopLockNewBody => 'Kryfo asks for this passphrase every time it starts. It locks your messages, photos, voice notes, files, contacts and keys on this computer.';
+  String get desktopLockNewBody => 'Kryfo በጀመረ ቁጥር ይህን የይለፍ ሐረግ ይጠይቃል። በዚህ ኮምፒውተር ላይ ያሉ መልእክቶችዎን፣ ፎቶዎችዎን፣ የድምፅ ማስታወሻዎችዎን፣ ፋይሎችዎን፣ እውቂያዎችዎን እና ቁልፎችዎን ይቆልፋል።';
 
   @override
-  String get desktopLockHonest => 'Someone who copies Kryfo\'s folder can try passphrases on their own computer, as fast as it allows. Four or more random words hold up. A short passphrase does not.';
+  String get desktopLockHonest => 'የKryfoን አቃፊ የሚቀዳ ሰው በራሱ ኮምፒውተር ላይ ኮምፒውተሩ በሚፈቅደው ፍጥነት የይለፍ ሐረጎችን መሞከር ይችላል። አራት ወይም ከዚያ በላይ የዘፈቀደ ቃላት ይቋቋማሉ። አጭር የይለፍ ሐረግ አይቋቋምም።';
 
   @override
-  String get desktopLockForgot => 'Without the passphrase none of your messages, files or keys here can be opened, not even by us.';
+  String get desktopLockForgot => 'ያለ የይለፍ ሐረጉ እዚህ ያሉ መልእክቶችዎ፣ ፋይሎችዎ ወይም ቁልፎችዎ አንዳቸውም ሊከፈቱ አይችሉም፣ በእኛም ቢሆን።';
 
   @override
-  String get desktopLockField => 'Passphrase';
+  String get desktopLockField => 'የይለፍ ሐረግ';
 
   @override
-  String get desktopLockRepeat => 'The same passphrase again';
+  String get desktopLockRepeat => 'ያው የይለፍ ሐረግ እንደገና';
 
   @override
-  String get desktopLockSet => 'Lock with this passphrase';
+  String get desktopLockSet => 'በዚህ የይለፍ ሐረግ ቆልፍ';
 
   @override
-  String get desktopLockOpen => 'Open Kryfo';
+  String get desktopLockOpen => 'Kryfoን ክፈት';
 
   @override
   String desktopLockShort(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return 'At least $countString characters';
+    return 'ቢያንስ $countString ቁምፊዎች';
   }
 
   @override
-  String get desktopLockMismatch => 'The two passphrases are not the same';
+  String get desktopLockMismatch => 'ሁለቱ የይለፍ ሐረጎች ተመሳሳይ አይደሉም';
 
   @override
-  String get desktopLockWrong => 'That is not the passphrase';
+  String get desktopLockWrong => 'ያ የይለፍ ሐረጉ አይደለም';
 
   @override
-  String get desktopLockFailed => 'Kryfo could not open its lock here. Try starting it again.';
+  String get desktopLockFailed => 'Kryfo እዚህ መቆለፊያውን መክፈት አልቻለም። እንደገና ለማስጀመር ይሞክሩ።';
 
   @override
-  String get desktopTrayQuit => 'Quit Kryfo';
+  String get desktopTrayQuit => 'ከKryfo ውጣ';
 
   @override
-  String get desktopTrayTip => 'Kryfo is running and receiving messages';
+  String get desktopTrayTip => 'Kryfo እየሠራ ነው፣ መልእክቶችንም እየተቀበለ ነው';
 
   @override
-  String get desktopTrayLockedTip => 'Open Kryfo to start receiving messages';
+  String get desktopTrayLockedTip => 'መልእክቶችን መቀበል ለመጀመር Kryfoን ይክፈቱ';
 
   @override
-  String get desktopTrayStillRunning => 'Kryfo is still running in the tray. Quit from the tray icon.';
+  String get desktopTrayStillRunning => 'Kryfo አሁንም በtray ውስጥ እየሠራ ነው። ከtray አዶው ይውጡ።';
 
   @override
-  String get desktopRunSection => 'On this computer';
+  String get desktopRunSection => 'በዚህ ኮምፒውተር ላይ';
 
   @override
-  String get desktopTrayRow => 'Keep running in the tray';
+  String get desktopTrayRow => 'በtray ውስጥ መሥራቱን ይቀጥል';
 
   @override
-  String get desktopTrayHint => 'Messages keep arriving with the window closed.';
+  String get desktopTrayHint => 'መስኮቱ ተዘግቶ እያለም መልእክቶች መድረሳቸውን ይቀጥላሉ።';
 
   @override
-  String get desktopTrayOffLine => 'Closing the window quits Kryfo.\nMessages arrive when you open it again.';
+  String get desktopTrayOffLine => 'መስኮቱን መዝጋት ከKryfo ያስወጣል።\nእንደገና ሲከፍቱት መልእክቶች ይደርሳሉ።';
 
   @override
-  String get desktopTrayNoneLine => 'This desktop has no tray icon.\nClosing the window quits Kryfo.';
+  String get desktopTrayNoneLine => 'ይህ ዴስክቶፕ የtray አዶ የለውም።\nመስኮቱን መዝጋት ከKryfo ያስወጣል።';
 
   @override
-  String get desktopStartRow => 'Start with my computer';
+  String get desktopStartRow => 'ከኮምፒውተሬ ጋር ጀምር';
 
   @override
-  String get desktopStartHint => 'Kryfo starts in the tray when you sign in to this computer.';
+  String get desktopStartHint => 'ወደዚህ ኮምፒውተር ሲገቡ Kryfo በtray ውስጥ ይጀምራል።';
 
   @override
-  String get desktopStartRefused => 'This computer didn\'t let Kryfo start with it.\nKryfo opens when you start it yourself.';
+  String get desktopStartRefused => 'ይህ ኮምፒውተር Kryfo አብሮት እንዲጀምር አልፈቀደም።\nራስዎ ሲጀምሩት Kryfo ይከፈታል።';
 
   @override
-  String get desktopStartHeldOff => 'Windows has Kryfo off in its startup apps.\nTurn it on in Windows Settings, Apps, Startup.';
+  String get desktopStartHeldOff => 'Windows Kryfoን በጅምር መተግበሪያዎቹ ውስጥ አጥፍቶታል።\nበWindows Settings፣ Apps፣ Startup ውስጥ ያብሩት።';
 
   @override
-  String get desktopMicBlocked => 'Kryfo can record once Windows lets desktop apps use the microphone, in Settings, Privacy and security, Microphone.';
+  String get desktopMicBlocked => 'Windows የዴስክቶፕ መተግበሪያዎች ማይክሮፎኑን እንዲጠቀሙ በSettings፣ Privacy and security፣ Microphone ውስጥ ሲፈቅድ Kryfo መቅረጽ ይችላል።';
 
   @override
-  String get desktopMicNone => 'Connect a microphone to record a voice note.';
+  String get desktopMicNone => 'የድምፅ ማስታወሻ ለመቅረጽ ማይክሮፎን ያገናኙ።';
 
   @override
-  String get desktopNoCamera => 'Kryfo cannot use a camera on this computer yet. Use the link or the code instead.';
+  String get desktopNoCamera => 'Kryfo በዚህ ኮምፒውተር ላይ ገና ካሜራ መጠቀም አይችልም። በምትኩ ሊንኩን ወይም ኮዱን ይጠቀሙ።';
 
   @override
-  String get desktopAlreadyOpen => 'Kryfo is already open on this computer.';
+  String get desktopAlreadyOpen => 'Kryfo በዚህ ኮምፒውተር ላይ አስቀድሞ ክፍት ነው።';
 
   @override
-  String get desktopFolderNotYours => 'Kryfo\'s folder belongs to another account on this computer, so Kryfo will not open it.';
+  String get desktopFolderNotYours => 'የKryfo አቃፊ በዚህ ኮምፒውተር ላይ የሌላ መለያ ነው፣ ስለዚህ Kryfo አይከፍተውም።';
 
   @override
-  String get desktopFolderNotPrivate => 'Kryfo could not make its folder private to you, so it will not open.';
+  String get desktopFolderNotPrivate => 'Kryfo አቃፊውን ለእርስዎ ብቻ ማድረግ አልቻለም፣ ስለዚህ አይከፈትም።';
 
   @override
-  String get desktopLockOtherVersion => 'This lock was made by another version of Kryfo, which this one cannot read.';
+  String get desktopLockOtherVersion => 'ይህ መቆለፊያ ይህኛው ሊያነበው በማይችለው በሌላ የKryfo ስሪት ነው የተሠራው።';
 
   @override
-  String get desktopNoMemoryFolder => 'Kryfo needs a private folder in memory while it runs, and this computer offers none, so it will not open.';
+  String get desktopNoMemoryFolder => 'Kryfo በሚሠራበት ጊዜ በማህደረ ትውስታ ውስጥ የግል አቃፊ ያስፈልገዋል፣ ይህ ኮምፒውተር ደግሞ አያቀርብም፣ ስለዚህ አይከፈትም።';
 
   @override
-  String get inviteNotYet => 'This invite isn\'t valid yet. Check the time on your phone.';
+  String get inviteNotYet => 'ይህ ግብዣ ገና አይሠራም። በስልክዎ ላይ ያለውን ሰዓት ያረጋግጡ።';
 
   @override
-  String get inviteNotYetDesk => 'This invite isn\'t valid yet. Check the time on your computer.';
+  String get inviteNotYetDesk => 'ይህ ግብዣ ገና አይሠራም። በኮምፒውተርዎ ላይ ያለውን ሰዓት ያረጋግጡ።';
 
   @override
-  String get inviteExpired => 'This invite has expired. Ask for a new one.';
+  String get inviteExpired => 'የዚህ ግብዣ ጊዜ አልፏል። አዲስ ይጠይቁ።';
 
   @override
-  String get inviteDamaged => 'This invite is damaged. Ask for a new one.';
+  String get inviteDamaged => 'ይህ ግብዣ ተበላሽቷል። አዲስ ይጠይቁ።';
 
   @override
-  String get helloSent => 'Request sent. They\'ll see it when they\'re online.';
+  String get helloSent => 'ጥያቄው ተልኳል። በመስመር ላይ ሲሆኑ ያዩታል።';
 
   @override
-  String get inviteNeeds06 => 'Needs Kryfo 0.6 or newer.';
+  String get inviteNeeds06 => 'Kryfo 0.6 ወይም ከዚያ በኋላ ያስፈልገዋል።';
 
   @override
-  String get helloSentOld => 'Request sent. If they use an older Kryfo, they\'ll need to update first.';
+  String get helloSentOld => 'ጥያቄው ተልኳል። የቆየ Kryfo የሚጠቀሙ ከሆነ መጀመሪያ ማዘመን አለባቸው።';
 
   @override
-  String get modesPickHow => 'Pick how your messages travel. You can change it any time.';
+  String get modesPickHow => 'መልእክቶችዎ እንዴት እንደሚጓዙ ይምረጡ። በማንኛውም ጊዜ መቀየር ይችላሉ።';
 
   @override
-  String get modesPrivate => 'Private';
+  String get modesPrivate => 'ግላዊ';
 
   @override
-  String get modesPrivateTag => 'Tor · bridges when needed';
+  String get modesPrivateTag => 'Tor · ሲያስፈልግ ድልድዮች';
 
   @override
-  String get modesPrivateLine => 'Nobody learns your IP address or who you are, not even our servers. Finds a way around blocks by itself.';
+  String get modesPrivateLine => 'ማንም የIP አድራሻዎን ወይም ማን እንደሆኑ አያውቅም፣ አገልጋዮቻችንም ቢሆኑ። እገዳዎችን የሚያልፍበትን መንገድ በራሱ ያገኛል።';
 
   @override
-  String get modesDefault => 'Default';
+  String get modesDefault => 'ነባሪ';
 
   @override
-  String get modesFastTag => 'Straight to our servers';
+  String get modesFastTag => 'በቀጥታ ወደ አገልጋዮቻችን';
 
   @override
-  String get modesFastLine => 'Skips Tor, so messages arrive quicker and use less battery. Our servers see your IP address only while you\'re connected, and never log or keep it. Your contacts never see it. Your network can see that you connect to Kryfo.';
+  String get modesFastLine => 'Torን ያልፋል፣ ስለዚህ መልእክቶች ፈጥነው ይደርሳሉ፣ ባትሪም ያነሰ ይጠቀማሉ። አገልጋዮቻችን የIP አድራሻዎን የሚያዩት ተገናኝተው እያሉ ብቻ ነው፣ በጭራሽም አይመዘግቡትም ወይም አያስቀምጡትም። እውቂያዎችዎ በጭራሽ አያዩትም። አውታረ መረብዎ ከKryfo ጋር እንደሚገናኙ ማየት ይችላል።';
 
   @override
-  String get modesFastConnected => 'Fast · connected';
+  String get modesFastConnected => 'ፈጣን · ተገናኝቷል';
 
   @override
-  String get modesFastConnecting => 'Fast · connecting';
+  String get modesFastConnecting => 'ፈጣን · በመገናኘት ላይ';
 
   @override
-  String get modesFastDown => 'Fast · our servers aren\'t answering';
+  String get modesFastDown => 'ፈጣን · አገልጋዮቻችን እየመለሱ አይደሉም';
 
   @override
-  String get modesBackupReady => 'A backup is always ready, so you stay connected even if one goes down.';
+  String get modesBackupReady => 'ምትኬ ሁልጊዜ ዝግጁ ነው፣ ስለዚህ አንዱ ቢቋረጥም እንደተገናኙ ይቆያሉ።';
 
   @override
-  String get modesDetails => 'Details';
+  String get modesDetails => 'ዝርዝሮች';
 
   @override
-  String get modesBothLine => 'Both keep every message end-to-end encrypted. Only who can see your IP address changes.';
+  String get modesBothLine => 'ሁለቱም እያንዳንዱን መልእክት ከጫፍ እስከ ጫፍ ተመስጥሮ ያቆያሉ። የሚቀየረው የIP አድራሻዎን ማን ማየት እንደሚችል ብቻ ነው።';
 
   @override
-  String get modesConnectionBridges => 'Connection and bridges';
+  String get modesConnectionBridges => 'ግንኙነት እና ድልድዮች';
 
   @override
-  String get modesWhatServersSee => 'What our servers can see';
+  String get modesWhatServersSee => 'አገልጋዮቻችን ሊያዩ የሚችሉት';
 
   @override
-  String get serversTitle => 'Fast servers';
+  String get serversTitle => 'ፈጣን አገልጋዮች';
 
   @override
-  String get serversLine => 'Every message goes to both servers at once. Whichever answers first carries it, and the other takes over if one stops.';
+  String get serversLine => 'እያንዳንዱ መልእክት በአንድ ጊዜ ወደ ሁለቱም አገልጋዮች ይሄዳል። መጀመሪያ የመለሰው ይሸከመዋል፣ አንዱ ቢቆም ሌላኛው ይረከባል።';
 
   @override
-  String get serversOne => 'Server 1';
+  String get serversOne => 'አገልጋይ 1';
 
   @override
-  String get serversTwo => 'Server 2 · second provider';
+  String get serversTwo => 'አገልጋይ 2 · ሁለተኛ አቅራቢ';
 
   @override
-  String get serversConnected => 'Connected';
+  String get serversConnected => 'ተገናኝቷል';
 
   @override
-  String get serversConnecting => 'Connecting';
+  String get serversConnecting => 'በመገናኘት ላይ';
 
   @override
-  String get serversNotAnswering => 'Not answering';
+  String get serversNotAnswering => 'እየመለሰ አይደለም';
 
   @override
   String serversMs(int ms) {
-    return '$ms ms';
+    return '$ms ሚሴ';
   }
 
   @override
-  String get serversQuicker => 'Quicker';
+  String get serversQuicker => 'ፈጣኑ';
 
   @override
-  String get serversBackups => 'Public relays';
+  String get serversBackups => 'ይፋዊ አስተላላፊዎች';
 
   @override
-  String get serversBackupsLine => 'Used while Server 1 is down, and only through Tor, so they never see your IP address.';
+  String get serversBackupsLine => 'አገልጋይ 1 ሲቋረጥ ብቻ፣ በTor በኩል ብቻ ይጠቀማሉ፣ ስለዚህ የIP አድራሻዎን በጭራሽ አያዩም።';
 
   @override
-  String get serversStandingBy => 'Standing by';
+  String get serversStandingBy => 'በተጠባባቂ';
 
   @override
-  String get serversInUse => 'In use';
+  String get serversInUse => 'በጥቅም ላይ';
 
   @override
-  String get homeMergedTitle => 'Relay and Fast are one now';
+  String get homeMergedTitle => 'አስተላላፊ እና ፈጣን አሁን አንድ ናቸው';
 
   @override
-  String get homeMergedLine => 'You\'re on Fast. A backup server is always ready, so you stay connected even if one goes down. Our servers see your IP address, never what you say.';
+  String get homeMergedLine => 'በፈጣን ላይ ነዎት። ተጠባባቂ አገልጋይ ሁልጊዜ ዝግጁ ነው፣ ስለዚህ አንዱ ቢቋረጥም እንደተገናኙ ይቆያሉ። አገልጋዮቻችን የIP አድራሻዎን ያያሉ፣ የሚሉትን በጭራሽ።';
 
   @override
-  String get homeMergedGotIt => 'Got it';
+  String get homeMergedGotIt => 'ገብቶኛል';
 
   @override
-  String get homeMergedUsePrivate => 'Use Private instead';
+  String get homeMergedUsePrivate => 'በምትኩ ግላዊን ይጠቀሙ';
 
   @override
-  String get homeOursDownTitle => 'Our servers aren\'t answering';
+  String get homeOursDownTitle => 'አገልጋዮቻችን እየመለሱ አይደሉም';
 
   @override
-  String get homeOursDownLine => 'After a few minutes, when Tor gets through, messages also go through public relays, and back through our servers as soon as one answers.';
+  String get homeOursDownLine => 'ከጥቂት ደቂቃዎች በኋላ Tor ሲያልፍ መልእክቶች በይፋዊ አስተላላፊዎችም ይሄዳሉ፣ አንዱ እንደመለሰም እንደገና በአገልጋዮቻችን በኩል።';
 
   @override
-  String get homeUsePrivate => 'Use Private';
+  String get homeUsePrivate => 'ግላዊን ይጠቀሙ';
 
   @override
-  String get homeSwitchedToPrivate => 'Switched to Private';
+  String get homeSwitchedToPrivate => 'ወደ ግላዊ ተቀይሯል';
 
   @override
-  String get homeUseFast => 'Use Fast';
+  String get homeUseFast => 'ፈጣንን ይጠቀሙ';
 
   @override
-  String get homeSwitchedToFastRoute => 'Switched to Fast';
+  String get homeSwitchedToFastRoute => 'ወደ ፈጣን ተቀይሯል';
 
   @override
-  String get bridgesBridgeFirstFastSeen => 'Let Kryfo find a bridge that gets through. Fast works too, but this network can see you connect to Kryfo.';
+  String get bridgesBridgeFirstFastSeen => 'Kryfo የሚያልፍ ድልድይ እንዲያገኝ ይፍቀዱለት። ፈጣንም ይሠራል፣ ግን ይህ አውታረ መረብ ከKryfo ጋር እንደሚገናኙ ማየት ይችላል።';
 
   @override
-  String get appServersNotAnswering => 'Servers not answering';
+  String get appServersNotAnswering => 'አገልጋዮች እየመለሱ አይደሉም';
 
   @override
-  String get settingsPrivateTor => 'Private · Tor';
+  String get settingsPrivateTor => 'ግላዊ · Tor';
 
   @override
-  String get seenOurServers => 'Our servers';
+  String get seenOurServers => 'አገልጋዮቻችን';
 
   @override
-  String get seenOurServersCould => 'Our servers could';
+  String get seenOurServersCould => 'አገልጋዮቻችን ሊያዩ የሚችሉት';
 
   @override
-  String get seenIpWhy => 'On Private everything leaves through Tor and our servers see an exit node, never you. On Fast the connection goes straight to our two servers: they see your IP address while you\'re connected and keep no record of it. While the first one is down, Fast also uses public relays, only through Tor.';
+  String get seenIpWhy => 'በግላዊ ላይ ሁሉም ነገር በTor በኩል ይወጣል፣ አገልጋዮቻችንም የሚያዩት የመውጫ node ነው፣ እርስዎን በጭራሽ። በፈጣን ላይ ግንኙነቱ በቀጥታ ወደ ሁለቱ አገልጋዮቻችን ይሄዳል፦ ተገናኝተው እያሉ የIP አድራሻዎን ያያሉ፣ ምንም መዝገብም አያስቀምጡም። የመጀመሪያው ሲቋረጥ ፈጣን ይፋዊ አስተላላፊዎችንም ይጠቀማል፣ በTor በኩል ብቻ።';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'This album will be removed from both phones, unless it has already been saved. This can\'t be undone.';
+  String get chatAlbumItDisappearsWithNo => 'ይህ አልበም አስቀድሞ ካልተቀመጠ በስተቀር ከሁለቱም ስልኮች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'This album will be removed from both devices, unless it has already been saved. This can\'t be undone.';
+  String get chatAlbumItDisappearsWithNoDesk => 'ይህ አልበም አስቀድሞ ካልተቀመጠ በስተቀር ከሁለቱም መሣሪያዎች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get groupChatAlbumItDisappearsWithNo => 'This album will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
+  String get groupChatAlbumItDisappearsWithNo => 'ይህ አልበም አስቀድሞ ካልተቀመጠ በስተቀር ከሁሉም ሰው ስልኮች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'This album will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatAlbumItDisappearsWithNoDesk => 'ይህ አልበም አስቀድሞ ካልተቀመጠ በስተቀር ከሁሉም ሰው መሣሪያዎች ይወገዳል። ይህ ሊቀለበስ አይችልም።';
 
   @override
-  String get homeInviteSomeone => 'Invite someone';
+  String get homeInviteSomeone => 'ሰው ይጋብዙ';
 
   @override
-  String get onboardingNameHeadline => 'A public *@name*, if you like.';
+  String get onboardingNameHeadline => 'ከፈለጉ ይፋዊ *@ስም*።';
 
   @override
-  String get onboardingNameLine => 'A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.';
+  String get onboardingNameLine => 'ይፋዊ @ስም ሰዎች እንዲያገኙዎት ያስችላል።\nመዝለል የበለጠ ግላዊ ያደርግዎታል።\nበኋላ ማከል ይችላሉ።';
 
   @override
-  String get onboardingNameSkip => 'Skip for now →';
+  String get onboardingNameSkip => 'ለአሁን ዝለል →';
 
   @override
   String onboardingNameClaim(Object handle) {
-    return 'Claim @$handle →';
+    return '@$handleን ይያዙ →';
   }
 
   @override
-  String get onboardingInviteHeadline => 'Now, *invite someone*.';
+  String get onboardingInviteHeadline => 'አሁን *ሰው ይጋብዙ*።';
 
   @override
-  String get onboardingInviteLead => 'Send a link in any messenger.\nIt opens Kryfo, or shows where to get it.';
+  String get onboardingInviteLead => 'በማንኛውም መልእክተኛ ሊንክ ይላኩ።\nKryfoን ይከፍታል፣ ወይም ከየት እንደሚገኝ ያሳያል።';
 
   @override
-  String get onboardingInviteSomeone => 'Invite someone →';
+  String get onboardingInviteSomeone => 'ሰው ይጋብዙ →';
 
   @override
-  String get onboardingInviteGettingReady => 'Getting your link ready…';
+  String get onboardingInviteGettingReady => 'ሊንክዎን በማዘጋጀት ላይ…';
 
   @override
   String inviteShareText(Object myId, Object link, Object download) {
-    return 'Add me on Kryfo. My name there is $myId\n\nTap to add me:\n$link\n\nNo Kryfo yet? Get it here:\n$download\n\nKryfo is a private messenger. No phone number, no email.';
+    return 'በKryfo ላይ ያክሉኝ። እዚያ ስሜ $myId ነው\n\nለማከል መታ ያድርጉ፦\n$link\n\nገና Kryfo የለዎትም? እዚህ ያግኙት፦\n$download\n\nKryfo ግላዊ መልእክተኛ ነው። ስልክ ቁጥር የለም፣ ኢሜይል የለም።';
   }
 
   @override
-  String get inviteNotReady => 'Your link is almost ready. Try again in a moment.';
+  String get inviteNotReady => 'ሊንክዎ ሊዘጋጅ ነው። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get photoCropTitle => 'Move and scale';
+  String get photoCropTitle => 'ያንቀሳቅሱ እና ያስተካክሉ';
 
   @override
-  String get photoCropUse => 'Use photo';
+  String get photoCropUse => 'ፎቶውን ተጠቀም';
 
   @override
-  String get photoCropLabel => 'Your photo in the circle. Pinch to zoom, drag to move';
+  String get photoCropLabel => 'ፎቶዎ በክቡ ውስጥ። ለማጉላት ይቆንጥጡ፣ ለማንቀሳቀስ ይጎትቱ';
 
   @override
-  String get photoCouldNotUse => 'Try another photo. This one could not be read.';
+  String get photoCouldNotUse => 'ሌላ ፎቶ ይሞክሩ። ይህ ሊነበብ አልቻለም።';
 
   @override
-  String get photoTake => 'Take a photo';
+  String get photoTake => 'ፎቶ አንሳ';
 
   @override
-  String get photoChoose => 'Choose from gallery';
+  String get photoChoose => 'ከማዕከለ ስዕላት ምረጥ';
 
   @override
-  String get photoPickFace => 'Pick a face';
+  String get photoPickFace => 'ፊት ምረጥ';
 
   @override
-  String get photoView => 'View photo';
+  String get photoView => 'ፎቶውን እይ';
 
   @override
-  String get photoRemove => 'Remove photo';
+  String get photoRemove => 'ፎቶውን አስወግድ';
 
   @override
-  String get photoYourPhoto => 'Your photo';
+  String get photoYourPhoto => 'ፎቶዎ';
 
   @override
-  String get photoYourPhotoLine => 'Only your contacts see it, end to end encrypted.';
+  String get photoYourPhotoLine => 'የሚያዩት እውቂያዎችዎ ብቻ ናቸው፣ ከጫፍ እስከ ጫፍ የተመሰጠረ።';
 
   @override
-  String get photoSetTheirs => 'Set a photo';
+  String get photoSetTheirs => 'ፎቶ ያዘጋጁ';
 
   @override
-  String get photoChangeTheirs => 'Change photo';
+  String get photoChangeTheirs => 'ፎቶ ቀይር';
 
   @override
-  String get photoOnlyHere => 'Only on this phone';
+  String get photoOnlyHere => 'በዚህ ስልክ ላይ ብቻ';
 
   @override
-  String get photoOnlyHereDesk => 'Only on this computer';
+  String get photoOnlyHereDesk => 'በዚህ ኮምፒውተር ላይ ብቻ';
 
   @override
   String photoForThem(Object name) {
-    return 'A photo for $name';
+    return 'ለ$name ፎቶ';
   }
 
   @override
-  String get photoOnlyHereLine => 'Only you see it. It stays on this phone.';
+  String get photoOnlyHereLine => 'የሚያዩት እርስዎ ብቻ ነዎት። በዚህ ስልክ ላይ ይቆያል።';
 
   @override
-  String get photoOnlyHereLineDesk => 'Only you see it. It stays on this computer.';
+  String get photoOnlyHereLineDesk => 'የሚያዩት እርስዎ ብቻ ነዎት። በዚህ ኮምፒውተር ላይ ይቆያል።';
 
   @override
   String photoOf(Object name) {
-    return 'Photo of $name';
+    return 'የ$name ፎቶ';
   }
 
   @override
-  String get groupPhotoTitle => 'Group photo';
+  String get groupPhotoTitle => 'የቡድን ፎቶ';
 
   @override
-  String get groupPhotoLine => 'Everyone in the group sees it, end to end encrypted.';
+  String get groupPhotoLine => 'በቡድኑ ያለ ሁሉ ያየዋል፣ ከጫፍ እስከ ጫፍ የተመሰጠረ።';
 
   @override
-  String get historyChatStaysShots => 'This chat stays on your phone because screenshots are blocked in it.';
+  String get historyChatStaysShots => 'በዚህ ውይይት ስክሪንሾቶች ስለታገዱ ውይይቱ በስልክዎ ላይ ይቆያል።';
 
   @override
   String chatDeviceOlderKryfo(String name) {
-    return '$name uses an older Kryfo. Reply from your phone until they update.';
+    return '$name የቆየ Kryfo ይጠቀማሉ። እስኪያዘምኑ ድረስ ከስልክዎ ይመልሱ።';
   }
 
   @override
   String chatDeviceNotYet(String name) {
-    return '$name can\'t get messages from this computer yet. Reply from your phone.';
+    return '$name ገና ከዚህ ኮምፒውተር መልእክቶችን ማግኘት አይችሉም። ከስልክዎ ይመልሱ።';
   }
 
   @override
   String chatDeviceWaitingForApp(String name) {
-    return 'Waiting for $name\'s app to see this computer. Reply from your phone for now.';
+    return 'የ$name መተግበሪያ ይህን ኮምፒውተር እስኪያይ በመጠበቅ ላይ። ለአሁን ከስልክዎ ይመልሱ።';
   }
 
   @override
   String chatDeviceQuietAWhile(String name) {
-    return '$name hasn\'t written in a while. Reply from your phone for now.';
+    return '$name ለተወሰነ ጊዜ አልጻፉም። ለአሁን ከስልክዎ ይመልሱ።';
   }
 
   @override
-  String get linkedClearHereOnly => 'Every message here is erased from this computer only. Your phone keeps them.';
+  String get linkedClearHereOnly => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ኮምፒውተር ብቻ ይጠፋል። ስልክዎ ያቆያቸዋል።';
 
   @override
-  String get linkedDeleteHereOnly => 'Every message and the contact go from this computer only. Your phone keeps the chat.';
+  String get linkedDeleteHereOnly => 'እያንዳንዱ መልእክት እና እውቂያው ከዚህ ኮምፒውተር ብቻ ይጠፋሉ። ስልክዎ ውይይቱን ያቆያል።';
 
   @override
-  String get linkedBlockHereOnly => 'Their messages stop arriving on this computer. They are not told. Block them on your phone to stop them there too.';
+  String get linkedBlockHereOnly => 'መልእክቶቻቸው በዚህ ኮምፒውተር ላይ መድረስ ያቆማሉ። አይነገራቸውም። እዚያም ለማስቆም በስልክዎ ላይ ያግዷቸው።';
 
   @override
-  String get historyCopyTitle => 'Chat history';
+  String get historyCopyTitle => 'የውይይት ታሪክ';
 
   @override
-  String get historyCopyMaking => 'Getting your chats ready';
+  String get historyCopyMaking => 'ውይይቶችዎን በማዘጋጀት ላይ';
 
   @override
-  String get historyCopyMakingLine => 'Your phone gathers what to copy. It starts in a moment.';
+  String get historyCopyMakingLine => 'ስልክዎ የሚቀዳውን ይሰበስባል። በቅርቡ ይጀምራል።';
 
   @override
-  String get historyCopyGoing => 'Copying your chats';
+  String get historyCopyGoing => 'ውይይቶችዎን በመቅዳት ላይ';
 
   @override
-  String get historyCopyGoingLine => 'Keep both devices online until it\'s done.';
+  String get historyCopyGoingLine => 'እስኪጠናቀቅ ድረስ ሁለቱንም መሣሪያዎች በመስመር ላይ ያቆዩ።';
 
   @override
   String historyCopySize(Object size) {
-    return '$size in all';
+    return 'በአጠቃላይ $size';
   }
 
   @override
-  String get historyCopyWaiting => 'Waiting for the other device';
+  String get historyCopyWaiting => 'ሌላውን መሣሪያ በመጠበቅ ላይ';
 
   @override
-  String get historyCopyWaitingLine => 'The copy goes on by itself when both devices are online.';
+  String get historyCopyWaitingLine => 'ሁለቱም መሣሪያዎች በመስመር ላይ ሲሆኑ መቅዳቱ በራሱ ይቀጥላል።';
 
   @override
-  String get historyCopyPaused => 'The copy takes a short break';
+  String get historyCopyPaused => 'መቅዳቱ አጭር ዕረፍት ይወስዳል';
 
   @override
-  String get historyCopyPausedLine => 'It goes on in a minute.';
+  String get historyCopyPausedLine => 'በአንድ ደቂቃ ውስጥ ይቀጥላል።';
 
   @override
-  String get historyCopyWhole => 'Every message and file came over';
+  String get historyCopyWhole => 'እያንዳንዱ መልእክት እና ፋይል መጥቷል';
 
   @override
-  String get historyCopyWholeLine => 'Nothing is missing.';
+  String get historyCopyWholeLine => 'ምንም የጎደለ የለም።';
 
   @override
-  String get historyCopyRows => 'Your contacts and groups came over';
+  String get historyCopyRows => 'እውቂያዎችዎ እና ቡድኖችዎ መጥተዋል';
 
   @override
-  String get historyCopyRowsLine => 'They came without any messages. New messages show on the device from now on.';
+  String get historyCopyRowsLine => 'ያለ ምንም መልእክት መጥተዋል። ከአሁን ጀምሮ አዲስ መልእክቶች በመሣሪያው ላይ ይታያሉ።';
 
   @override
-  String get historyCopyGaps => 'Most of your chats came over';
+  String get historyCopyGaps => 'አብዛኞቹ ውይይቶችዎ መጥተዋል';
 
   @override
-  String get historyCopyGapsLine => 'These chats have less on the new device than on your phone.';
+  String get historyCopyGapsLine => 'እነዚህ ውይይቶች በአዲሱ መሣሪያ ላይ ከስልክዎ ያነሰ አላቸው።';
 
   @override
   String historyCopyGapMessages(Object got, Object want) {
-    return 'Messages: $got of $want';
+    return 'መልእክቶች፦ $got ከ$want';
   }
 
   @override
   String historyCopyGapFiles(Object got, Object want) {
-    return 'Files: $got of $want';
+    return 'ፋይሎች፦ $got ከ$want';
   }
 
   @override
@@ -10183,14 +10186,14 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString items stayed on your phone',
-      one: '1 item stayed on your phone',
+      other: '$countString ንጥሎች በስልክዎ ላይ ቀርተዋል',
+      one: '$countString ንጥል በስልክዎ ላይ ቀርቷል',
     );
     return '$_temp0';
   }
 
   @override
-  String get historyCopyLeftWhy => 'Too big or unreadable to copy.';
+  String get historyCopyLeftWhy => 'ለመቅዳት በጣም ትልቅ ወይም የማይነበብ።';
 
   @override
   String historyCopyLeftChats(num count) {
@@ -10200,29 +10203,29 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString chats stayed on your phone',
-      one: '1 chat stayed on your phone',
+      other: '$countString ውይይቶች በስልክዎ ላይ ቀርተዋል',
+      one: '$countString ውይይት በስልክዎ ላይ ቀርቷል',
     );
     return '$_temp0';
   }
 
   @override
-  String get historyCopyEnded => 'The copy stopped';
+  String get historyCopyEnded => 'መቅዳቱ ቆሟል';
 
   @override
-  String get historyCopyEndedLine => 'Nothing more comes over. Link the device again for a fresh copy.';
+  String get historyCopyEndedLine => 'ከዚህ በኋላ ምንም አይመጣም። ለአዲስ ቅጂ መሣሪያውን እንደገና ያገናኙ።';
 
   @override
-  String get historyCopyFailed => 'The copy couldn\'t finish';
+  String get historyCopyFailed => 'መቅዳቱ ሊጠናቀቅ አልቻለም';
 
   @override
-  String get historyCopyFailedLine => 'Link the device again for a fresh copy.';
+  String get historyCopyFailedLine => 'ለአዲስ ቅጂ መሣሪያውን እንደገና ያገናኙ።';
 
   @override
-  String get historyCopyStays => 'Stayed on your phone';
+  String get historyCopyStays => 'በስልክዎ ላይ የቀረ';
 
   @override
-  String get historyCopySee => 'See the copy';
+  String get historyCopySee => 'ቅጂውን እይ';
 
   @override
   String a11yPinDigits(int count) {
@@ -10232,9 +10235,9 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString digits',
-      one: '1 digit',
-      zero: 'No digits',
+      other: '$countString አሃዞች',
+      one: '$countString አሃዝ',
+      zero: 'አሃዝ የለም',
     );
     return '$_temp0';
   }
@@ -10247,55 +10250,55 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString characters',
-      one: '1 character',
-      zero: 'No characters',
+      other: '$countString ቁምፊዎች',
+      one: '$countString ቁምፊ',
+      zero: 'ቁምፊ የለም',
     );
     return '$_temp0';
   }
 
   @override
-  String get a11yBackupProgress => 'Backup progress';
+  String get a11yBackupProgress => 'የምትኬ ሂደት';
 
   @override
-  String get a11yRestoreProgress => 'Restore progress';
+  String get a11yRestoreProgress => 'የመመለስ ሂደት';
 
   @override
-  String get a11yExportProgress => 'Export progress';
+  String get a11yExportProgress => 'የመላክ ሂደት';
 
   @override
-  String get a11yLockFileProgress => 'Locking progress';
+  String get a11yLockFileProgress => 'የመቆለፍ ሂደት';
 
   @override
-  String get a11yCleanProgress => 'Cleaning progress';
+  String get a11yCleanProgress => 'የማጽዳት ሂደት';
 
   @override
-  String get a11yMessageActions => 'Message actions';
+  String get a11yMessageActions => 'የመልእክት ድርጊቶች';
 
   @override
-  String get a11yRecordVoiceNote => 'Record a voice note';
+  String get a11yRecordVoiceNote => 'የድምፅ ማስታወሻ ቅረጽ';
 
   @override
-  String get a11yRecording => 'Recording';
+  String get a11yRecording => 'በመቅረጽ ላይ';
 
   @override
   String a11yPhotoOn(String date) {
-    return 'Photo, $date';
+    return 'ፎቶ፣ $date';
   }
 
   @override
   String a11yPhotoFrom(String name, String date) {
-    return 'Photo from $name, $date';
+    return 'ከ$name የመጣ ፎቶ፣ $date';
   }
 
   @override
   String a11yVideoOn(String date) {
-    return 'Video, $date';
+    return 'ቪዲዮ፣ $date';
   }
 
   @override
   String a11yVideoFrom(String name, String date) {
-    return 'Video from $name, $date';
+    return 'ከ$name የመጣ ቪዲዮ፣ $date';
   }
 
   @override
@@ -10306,24 +10309,24 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString new messages',
-      one: 'New message',
+      other: '$countString አዲስ መልእክቶች',
+      one: '$countString አዲስ መልእክት',
     );
     return '$_temp0';
   }
 
   @override
-  String get wideSelectChat => 'Select a chat';
+  String get wideSelectChat => 'ውይይት ይምረጡ';
 
   @override
-  String get wideSelectChatLine => 'Pick a chat from the list to start writing.';
+  String get wideSelectChatLine => 'መጻፍ ለመጀመር ከዝርዝሩ ውይይት ይምረጡ።';
 
   @override
-  String get wideListWidth => 'Chat list width';
+  String get wideListWidth => 'የውይይት ዝርዝር ስፋት';
 
   @override
   String transferDoneOf(String done, String total) {
-    return '$done of $total';
+    return '$done ከ$total';
   }
 
   @override
@@ -10332,55 +10335,55 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get transferLeftSoon => 'less than a minute left';
+  String get transferLeftSoon => 'ከአንድ ደቂቃ ያነሰ ቀርቷል';
 
   @override
   String transferLeftMinutes(String n) {
-    return 'about $n min left';
+    return 'ወደ $n ደቂቃ ገደማ ቀርቷል';
   }
 
   @override
   String transferLeftHours(String n) {
-    return 'about $n h left';
+    return 'ወደ $n ሰዓት ገደማ ቀርቷል';
   }
 
   @override
   String transferSending(String detail) {
-    return 'Sending · $detail';
+    return 'በመላክ ላይ · $detail';
   }
 
   @override
   String transferReceiving(String detail) {
-    return 'Receiving · $detail';
+    return 'በመቀበል ላይ · $detail';
   }
 
   @override
   String transferBoth(String detail) {
-    return 'Sending and receiving · $detail';
+    return 'በመላክ እና በመቀበል ላይ · $detail';
   }
 
   @override
-  String get transferPause => 'Pause';
+  String get transferPause => 'ለአፍታ አቁም';
 
   @override
-  String get transferPauseDownload => 'Pause the download';
+  String get transferPauseDownload => 'ማውረዱን ለአፍታ አቁም';
 
   @override
-  String get transferDownload => 'Download';
+  String get transferDownload => 'አውርድ';
 
   @override
-  String get transferResume => 'Resume';
+  String get transferResume => 'ቀጥል';
 
   @override
-  String get transferOnWifi => 'Downloads on Wi-Fi';
+  String get transferOnWifi => 'በWi-Fi ይወርዳል';
 
   @override
   String transferPausedAt(String detail) {
-    return 'Paused · $detail';
+    return 'ቆሟል · $detail';
   }
 
   @override
-  String get transferTapToDownload => 'Tap to get it';
+  String get transferTapToDownload => 'ለማግኘት መታ ያድርጉ';
 
   @override
   String transferSizeLine(String size, String state) {
@@ -10388,156 +10391,156 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get transferNoteTitle => 'File transfer';
+  String get transferNoteTitle => 'የፋይል ዝውውር';
 
   @override
-  String get transferChannel => 'File transfers';
+  String get transferChannel => 'የፋይል ዝውውሮች';
 
   @override
-  String get transferChannelLine => 'Shows while files send or download. It never names a chat or a file.';
+  String get transferChannelLine => 'ፋይሎች ሲላኩ ወይም ሲወርዱ ይታያል። ውይይትን ወይም ፋይልን በጭራሽ በስም አይጠቅስም።';
 
   @override
-  String get autoGetTitle => 'Automatic download';
+  String get autoGetTitle => 'ራስ-ሰር ማውረድ';
 
   @override
-  String get autoGetLine => 'Files come without a tap as set here. One that waits stays on the file server for you, a week at most.';
+  String get autoGetLine => 'ፋይሎች እዚህ እንደተዘጋጀው ያለ መታ ይመጣሉ። የሚጠብቅ ፋይል በፋይል አገልጋዩ ላይ ይጠብቅዎታል፣ ቢበዛ አንድ ሳምንት።';
 
   @override
-  String get autoGetPhotos => 'Photos';
+  String get autoGetPhotos => 'ፎቶዎች';
 
   @override
-  String get autoGetVideos => 'Videos';
+  String get autoGetVideos => 'ቪዲዮዎች';
 
   @override
-  String get autoGetFiles => 'Files';
+  String get autoGetFiles => 'ፋይሎች';
 
   @override
-  String get autoGetAlways => 'On Wi-Fi and mobile data';
+  String get autoGetAlways => 'በWi-Fi እና በሞባይል ዳታ';
 
   @override
-  String get autoGetWifi => 'On Wi-Fi only';
+  String get autoGetWifi => 'በWi-Fi ብቻ';
 
   @override
-  String get autoGetNever => 'Never, I tap to download';
+  String get autoGetNever => 'በጭራሽ፣ ለማውረድ መታ አደርጋለሁ';
 
   @override
-  String get autoGetVoice => 'Voice notes always download.';
+  String get autoGetVoice => 'የድምፅ ማስታወሻዎች ሁልጊዜ ይወርዳሉ።';
 
   @override
-  String get settingsFiles => 'Files';
+  String get settingsFiles => 'ፋይሎች';
 
   @override
-  String get desktopLockAccountBody => 'Everything Kryfo keeps on this computer is encrypted. It opens with your computer account.';
+  String get desktopLockAccountBody => 'Kryfo በዚህ ኮምፒውተር ላይ የሚያስቀምጠው ሁሉ ተመስጥሯል። በኮምፒውተር መለያዎ ይከፈታል።';
 
   @override
-  String get desktopLockAddPassphrase => 'Add a passphrase';
+  String get desktopLockAddPassphrase => 'የይለፍ ሐረግ ያክሉ';
 
   @override
-  String get desktopLockWithoutPassphrase => 'Without it, anyone using your computer account can open Kryfo.';
+  String get desktopLockWithoutPassphrase => 'ያለ እሱ የኮምፒውተር መለያዎን የሚጠቀም ማንኛውም ሰው Kryfoን መክፈት ይችላል።';
 
   @override
-  String get desktopLockKeyringRefused => 'Kryfo could not keep its key in this computer\'s keyring. Add a passphrase instead.';
+  String get desktopLockKeyringRefused => 'Kryfo ቁልፉን በዚህ ኮምፒውተር keyring ውስጥ ማስቀመጥ አልቻለም። በምትኩ የይለፍ ሐረግ ያክሉ።';
 
   @override
-  String get desktopKeyMissing => 'This computer account does not have the key to Kryfo\'s data. A Kryfo backup brings everything back. If you moved Kryfo\'s folder, add a passphrase on the computer account it came from, then copy it again.';
+  String get desktopKeyMissing => 'ይህ የኮምፒውተር መለያ የKryfo ውሂብ ቁልፍ የለውም። የKryfo ምትኬ ሁሉንም ይመልሳል። የKryfoን አቃፊ ካንቀሳቀሱት በመጣበት የኮምፒውተር መለያ ላይ የይለፍ ሐረግ ያክሉ፣ ከዚያ እንደገና ይቅዱት።';
 
   @override
-  String get desktopKeyUnreachable => 'Kryfo cannot reach its key on this computer right now. Unlock your keyring if your computer asks, then try again.';
+  String get desktopKeyUnreachable => 'Kryfo አሁን በዚህ ኮምፒውተር ላይ ቁልፉን መድረስ አይችልም። ኮምፒውተርዎ ከጠየቀ keyringዎን ይክፈቱ፣ ከዚያ እንደገና ይሞክሩ።';
 
   @override
-  String get desktopPassRow => 'Passphrase on this computer';
+  String get desktopPassRow => 'በዚህ ኮምፒውተር ላይ የይለፍ ሐረግ';
 
   @override
-  String get desktopPassWindowsAccount => 'Locked by your Windows account';
+  String get desktopPassWindowsAccount => 'በWindows መለያዎ ተቆልፏል';
 
   @override
-  String get desktopPassKeyring => 'Locked by your keyring';
+  String get desktopPassKeyring => 'በkeyringዎ ተቆልፏል';
 
   @override
-  String get desktopPassOffBody => 'Kryfo opens with your computer account.';
+  String get desktopPassOffBody => 'Kryfo በኮምፒውተር መለያዎ ይከፈታል።';
 
   @override
-  String get desktopPassOnBody => 'Kryfo asks for this passphrase every time it starts.';
+  String get desktopPassOnBody => 'Kryfo በጀመረ ቁጥር ይህን የይለፍ ሐረግ ይጠይቃል።';
 
   @override
-  String get desktopPassChange => 'Change the passphrase';
+  String get desktopPassChange => 'የይለፍ ሐረጉን ቀይር';
 
   @override
-  String get desktopPassRemove => 'Remove the passphrase';
+  String get desktopPassRemove => 'የይለፍ ሐረጉን አስወግድ';
 
   @override
-  String get desktopPassCurrent => 'Current passphrase';
+  String get desktopPassCurrent => 'የአሁኑ የይለፍ ሐረግ';
 
   @override
-  String get desktopPassNew => 'New passphrase';
+  String get desktopPassNew => 'አዲስ የይለፍ ሐረግ';
 
   @override
-  String get desktopPassStays => 'This computer has no keyring Kryfo can use, so the passphrase stays.';
+  String get desktopPassStays => 'ይህ ኮምፒውተር Kryfo ሊጠቀምበት የሚችል keyring የለውም፣ ስለዚህ የይለፍ ሐረጉ ይቆያል።';
 
   @override
-  String get desktopPassAdded => 'Passphrase added';
+  String get desktopPassAdded => 'የይለፍ ሐረግ ታክሏል';
 
   @override
-  String get desktopPassRemoved => 'Passphrase removed';
+  String get desktopPassRemoved => 'የይለፍ ሐረጉ ተወግዷል';
 
   @override
-  String get desktopPassChanged => 'Passphrase changed';
+  String get desktopPassChanged => 'የይለፍ ሐረጉ ተቀይሯል';
 
   @override
-  String get desktopPassRemoveBody => 'Type your passphrase to remove it. Kryfo then opens with your computer account.';
+  String get desktopPassRemoveBody => 'ለማስወገድ የይለፍ ሐረግዎን ይተይቡ። ከዚያ Kryfo በኮምፒውተር መለያዎ ይከፈታል።';
 
   @override
-  String get desktopKeyUnreachableWindows => 'Kryfo cannot reach its key in this computer\'s security chip right now. Try again in a moment.';
+  String get desktopKeyUnreachableWindows => 'Kryfo አሁን በዚህ ኮምፒውተር የደህንነት ቺፕ ውስጥ ያለውን ቁልፉን መድረስ አይችልም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get desktopLockAccountRefused => 'Kryfo could not keep its key with your Windows account. Add a passphrase instead.';
+  String get desktopLockAccountRefused => 'Kryfo ቁልፉን ከWindows መለያዎ ጋር ማስቀመጥ አልቻለም። በምትኩ የይለፍ ሐረግ ያክሉ።';
 
   @override
-  String get desktopPassStaysWindows => 'Kryfo could not keep its key with your Windows account, so the passphrase stays.';
+  String get desktopPassStaysWindows => 'Kryfo ቁልፉን ከWindows መለያዎ ጋር ማስቀመጥ አልቻለም፣ ስለዚህ የይለፍ ሐረጉ ይቆያል።';
 
   @override
-  String get desktopBackupCardTitle => 'Make a backup now and then';
+  String get desktopBackupCardTitle => 'በየጊዜው ምትኬ ይያዙ';
 
   @override
-  String get desktopBackupCardLine => 'In case anything happens, a backup brings everything back.';
+  String get desktopBackupCardLine => 'ማንኛውም ነገር ቢከሰት ምትኬ ሁሉንም ይመልሳል።';
 
   @override
-  String get desktopBackupHint => 'Brings everything back if this computer is ever reset.';
+  String get desktopBackupHint => 'ይህ ኮምፒውተር ዳግም ቢጀመር ሁሉንም ይመልሳል።';
 
   @override
   String chatHealRestored(Object name) {
-    return '$name set up Kryfo again';
+    return '$name Kryfoን እንደገና አዘጋጅተዋል';
   }
 
   @override
   String chatHealNewSession(Object name) {
-    return '$name\'s device started a new secure session';
+    return 'የ$name መሣሪያ አዲስ ደህንነቱ የተጠበቀ ክፍለ ጊዜ ጀምሯል';
   }
 
   @override
   String chatHealHeldLine(Object name) {
-    return 'You verified $name before. Nothing is sent until you check the number or keep chatting. Their messages still arrive.';
+    return 'ከዚህ በፊት $nameን አረጋግጠዋል። ቁጥሩን እስኪያረጋግጡ ወይም ውይይቱን እስኪቀጥሉ ድረስ ምንም አይላክም። መልእክቶቻቸው አሁንም ይደርሳሉ።';
   }
 
   @override
-  String get chatKeepChatting => 'Keep chatting';
+  String get chatKeepChatting => 'ውይይቱን ቀጥል';
 
   @override
   String chatNeedsUpdateToChat(Object name) {
-    return '$name needs to update Kryfo to keep chatting';
+    return 'ውይይቱን ለመቀጠል $name Kryfoን ማዘመን አለባቸው';
   }
 
   @override
-  String get restoreOlderTitle => 'Some chats will pause';
+  String get restoreOlderTitle => 'አንዳንድ ውይይቶች ይቆማሉ';
 
   @override
   String restoreOlderOne(Object name) {
-    return '$name uses an older Kryfo. Your chat with them will pause until they update.';
+    return '$name የቆየ Kryfo ይጠቀማሉ። እስኪያዘምኑ ድረስ ከእነሱ ጋር ያለው ውይይትዎ ይቆማል።';
   }
 
   @override
   String restoreOlderTwo(Object first, Object second) {
-    return '$first and $second use an older Kryfo. Your chats with them will pause until they update.';
+    return '$first እና $second የቆየ Kryfo ይጠቀማሉ። እስኪያዘምኑ ድረስ ከእነሱ ጋር ያሉ ውይይቶችዎ ይቆማሉ።';
   }
 
   @override
@@ -10545,344 +10548,344 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count others',
-      one: '1 other',
+      other: '$count ሌሎች',
+      one: '$count ሌላ',
     );
-    return '$first, $second and $_temp0 use an older Kryfo. Your chats with them will pause until they update.';
+    return '$first፣ $second እና $_temp0 የቆየ Kryfo ይጠቀማሉ። እስኪያዘምኑ ድረስ ከእነሱ ጋር ያሉ ውይይቶችዎ ይቆማሉ።';
   }
 
   @override
   String settingsVersionAlpha(String version) {
-    return '$version · alpha';
+    return '$version · አልፋ';
   }
 
   @override
-  String get settingsDeskInTray => 'Running in the tray';
+  String get settingsDeskInTray => 'በtray ውስጥ እየሠራ';
 
   @override
-  String get settingsDeskWhileOpen => 'While Kryfo is open';
+  String get settingsDeskWhileOpen => 'Kryfo ክፍት እስካለ ድረስ';
 
   @override
-  String get onboardingDeskRunTitle => 'Kryfo keeps *running*.';
+  String get onboardingDeskRunTitle => 'Kryfo *መሥራቱን ይቀጥላል*።';
 
   @override
-  String get onboardingDeskRunLead => 'Close the window and Kryfo waits in the tray.\nMessages keep arriving.\nYou can change both in Settings, Notifications.';
+  String get onboardingDeskRunLead => 'መስኮቱን ይዝጉ፣ Kryfo በtray ውስጥ ይጠብቃል።\nመልእክቶች መድረሳቸውን ይቀጥላሉ።\nሁለቱንም በቅንብሮች፣ ማሳወቂያዎች ውስጥ መቀየር ይችላሉ።';
 
   @override
-  String get savedLongPressAnyMessageDesk => 'Right-click any message and choose save to keep it here.';
+  String get savedLongPressAnyMessageDesk => 'እዚህ ለማቆየት በማንኛውም መልእክት ላይ በቀኝ ጠቅ አድርገው አስቀምጥን ይምረጡ።';
 
   @override
-  String get chatFailedTapToRetryDesk => 'Failed · click to retry';
+  String get chatFailedTapToRetryDesk => 'አልተሳካም · እንደገና ለመሞከር ጠቅ ያድርጉ';
 
   @override
-  String get groupChatTapToRetryDesk => '! Click to retry';
+  String get groupChatTapToRetryDesk => '! እንደገና ለመሞከር ጠቅ ያድርጉ';
 
   @override
-  String get chatDropHereToSend => 'Drop here to send';
+  String get chatDropHereToSend => 'ለመላክ እዚህ ይጣሉ';
 
   @override
-  String get chatDropHereToAdd => 'Drop here to add';
+  String get chatDropHereToAdd => 'ለማከል እዚህ ይጣሉ';
 
   @override
   String trayRemove(String name) {
-    return 'Remove $name';
+    return '$nameን አስወግድ';
   }
 
   @override
   String trayReadyToSend(Object count) {
-    return 'Ready to send: $count';
+    return 'ለመላክ ዝግጁ፦ $count';
   }
 
   @override
-  String get trayPastedPicture => 'Pasted picture';
+  String get trayPastedPicture => 'የተለጠፈ ምስል';
 
   @override
-  String get voiceSeeTranscription => 'See transcription';
+  String get voiceSeeTranscription => 'ግልባጩን እይ';
 
   @override
-  String get voiceTranscribing => 'Transcribing…';
+  String get voiceTranscribing => 'በመገልበጥ ላይ…';
 
   @override
-  String get voiceHideTranscription => 'Hide';
+  String get voiceHideTranscription => 'ደብቅ';
 
   @override
-  String get voiceShowOriginalOnly => 'Show original only';
+  String get voiceShowOriginalOnly => 'ዋናውን ብቻ አሳይ';
 
   @override
-  String get voiceCouldNotTranscribe => 'Couldn\'t make out the words';
+  String get voiceCouldNotTranscribe => 'ቃላቱን መለየት አልተቻለም';
 
   @override
-  String get voiceNoSpeech => 'No speech in this message';
+  String get voiceNoSpeech => 'በዚህ መልእክት ንግግር የለም';
 
   @override
-  String get voiceTxNoMemory => 'Not enough free memory right now';
+  String get voiceTxNoMemory => 'አሁን በቂ ነጻ ማህደረ ትውስታ የለም';
 
   @override
-  String get voiceTranscriptLabel => 'Transcription';
+  String get voiceTranscriptLabel => 'ግልባጭ';
 
   @override
-  String get voiceSettingsTitle => 'Voice transcription';
+  String get voiceSettingsTitle => 'የድምፅ ግልባጭ';
 
   @override
-  String get voiceOnRow => 'Transcribe voice messages';
+  String get voiceOnRow => 'የድምፅ መልእክቶችን ገልብጥ';
 
   @override
-  String get voiceOnHint => 'Offered under every voice message';
+  String get voiceOnHint => 'ከእያንዳንዱ የድምፅ መልእክት ስር ይቀርባል';
 
   @override
-  String get voiceOffDeletes => 'Turning this off deletes saved transcripts.';
+  String get voiceOffDeletes => 'ይህን ማጥፋት የተቀመጡ ግልባጮችን ይሰርዛል።';
 
   @override
-  String get voiceModelTitle => 'Speech model';
+  String get voiceModelTitle => 'የንግግር ሞዴል';
 
   @override
   String voiceModelLine(Object size) {
-    return 'One download of about $size, for every language.';
+    return 'ወደ $size ገደማ አንድ ጊዜ ማውረድ፣ ለሁሉም ቋንቋዎች።';
   }
 
   @override
-  String get voiceModelPrivacy => 'Downloaded over Tor and kept on this phone. Your voice messages never leave it.';
+  String get voiceModelPrivacy => 'በTor የወረደ፣ በዚህ ስልክ ላይም የሚቀመጥ። የድምፅ መልእክቶችዎ በጭራሽ ከእሱ አይወጡም።';
 
   @override
-  String get voiceModelPrivacyDesk => 'Downloaded over Tor and kept on this computer. Your voice messages never leave it.';
+  String get voiceModelPrivacyDesk => 'በTor የወረደ፣ በዚህ ኮምፒውተር ላይም የሚቀመጥ። የድምፅ መልእክቶችዎ በጭራሽ ከእሱ አይወጡም።';
 
   @override
-  String get voiceModelFailNoTor => 'Tor isn\'t connected yet. The model downloads over Tor only, so try again once it is.';
+  String get voiceModelFailNoTor => 'Tor ገና አልተገናኘም። ሞዴሉ የሚወርደው በTor ብቻ ነው፣ ስለዚህ ሲገናኝ እንደገና ይሞክሩ።';
 
   @override
-  String get voiceModelRemoveTitle => 'Remove the speech model?';
+  String get voiceModelRemoveTitle => 'የንግግር ሞዴሉን ያስወግዱ?';
 
   @override
-  String get voiceModelRemoveLine => 'Transcripts already made stay. New ones need the model again.';
+  String get voiceModelRemoveLine => 'አስቀድመው የተሠሩ ግልባጮች ይቆያሉ። አዲሶቹ ሞዴሉን እንደገና ያስፈልጋቸዋል።';
 
   @override
-  String get voiceKeptNote => 'Transcripts are kept with their chat, encrypted on this phone, and deleted with it.';
+  String get voiceKeptNote => 'ግልባጮች ከውይይታቸው ጋር በዚህ ስልክ ላይ ተመስጥረው ይቀመጣሉ፣ ከእሱም ጋር ይሰረዛሉ።';
 
   @override
-  String get voiceKeptNoteDesk => 'Transcripts are kept with their chat, encrypted on this computer, and deleted with it.';
+  String get voiceKeptNoteDesk => 'ግልባጮች ከውይይታቸው ጋር በዚህ ኮምፒውተር ላይ ተመስጥረው ይቀመጣሉ፣ ከእሱም ጋር ይሰረዛሉ።';
 
   @override
-  String get voiceNotNow => 'Not now';
+  String get voiceNotNow => 'አሁን አይደለም';
 
   @override
-  String get linkCheckWaitLine => 'Sending waits until this computer is confirmed as linked.';
+  String get linkCheckWaitLine => 'ይህ ኮምፒውተር መገናኘቱ እስኪረጋገጥ ድረስ መላክ ይጠብቃል።';
 
   @override
-  String get unlinkedTitle => 'This device is unlinked';
+  String get unlinkedTitle => 'ይህ መሣሪያ ተለያይቷል';
 
   @override
-  String get unlinkedRemovedLine => 'Your phone removed it from your account, so Kryfo erased everything it kept here.';
+  String get unlinkedRemovedLine => 'ስልክዎ ከመለያዎ አስወግዶታል፣ ስለዚህ Kryfo እዚህ ያስቀመጠውን ሁሉ አጥፍቷል።';
 
   @override
-  String get unlinkedUnusedLine => 'It wasn\'t opened for 30 days, so Kryfo erased everything it kept here.';
+  String get unlinkedUnusedLine => 'ለ30 ቀናት አልተከፈተም፣ ስለዚህ Kryfo እዚህ ያስቀመጠውን ሁሉ አጥፍቷል።';
 
   @override
-  String get unlinkedSilentLine => 'It heard nothing from your phone for 30 days, so Kryfo erased everything it kept here.';
+  String get unlinkedSilentLine => 'ለ30 ቀናት ከስልክዎ ምንም አልሰማም፣ ስለዚህ Kryfo እዚህ ያስቀመጠውን ሁሉ አጥፍቷል።';
 
   @override
-  String get unlinkedClockLine => 'Its clock was set back, so Kryfo erased everything it kept here to keep your chats safe.';
+  String get unlinkedClockLine => 'ሰዓቱ ወደ ኋላ ተመልሷል፣ ስለዚህ Kryfo ውይይቶችዎን ለመጠበቅ እዚህ ያስቀመጠውን ሁሉ አጥፍቷል።';
 
   @override
-  String get unlinkedBrokenLine => 'Kryfo couldn\'t tell when it was last opened, so it erased everything it kept here to keep your chats safe.';
+  String get unlinkedBrokenLine => 'Kryfo መቼ ለመጨረሻ ጊዜ እንደተከፈተ ማወቅ አልቻለም፣ ስለዚህ ውይይቶችዎን ለመጠበቅ እዚህ ያስቀመጠውን ሁሉ አጥፍቷል።';
 
   @override
-  String get unlinkedSelfLine => 'You unlinked it, so Kryfo erased everything it kept here.';
+  String get unlinkedSelfLine => 'እርስዎ ለይተውታል፣ ስለዚህ Kryfo እዚህ ያስቀመጠውን ሁሉ አጥፍቷል።';
 
   @override
-  String get unlinkedAgainLine => 'Your phone keeps your chats. To use Kryfo here again, link this device to your phone.';
+  String get unlinkedAgainLine => 'ስልክዎ ውይይቶችዎን ያቆያል። Kryfoን እዚህ እንደገና ለመጠቀም ይህን መሣሪያ ከስልክዎ ጋር ያገናኙ።';
 
   @override
-  String get unlinkedClose => 'Close Kryfo';
+  String get unlinkedClose => 'Kryfoን ዝጋ';
 
   @override
-  String get devicesLeave => 'Unlink this device';
+  String get devicesLeave => 'ይህን መሣሪያ ለይ';
 
   @override
-  String get devicesLeaveTitle => 'Unlink this device?';
+  String get devicesLeaveTitle => 'ይህን መሣሪያ ይለዩ?';
 
   @override
-  String get devicesLeaveLine => 'Kryfo tells your phone and erases everything it keeps here. Your phone keeps your chats.';
+  String get devicesLeaveLine => 'Kryfo ለስልክዎ ይነግራል፣ እዚህ ያስቀመጠውንም ሁሉ ያጠፋል። ስልክዎ ውይይቶችዎን ያቆያል።';
 
   @override
-  String get devicesLeaveYes => 'Unlink and erase';
+  String get devicesLeaveYes => 'ለይ እና አጥፋ';
 
   @override
-  String get devicesGoneNotice => 'Device removed';
+  String get devicesGoneNotice => 'መሣሪያው ተወግዷል';
 
   @override
   String devicesGoneRemovedLine(Object name, Object date) {
-    return '$name was removed from your account on $date.';
+    return '$name በ$date ከመለያዎ ተወግዷል።';
   }
 
   @override
   String devicesGoneUnusedLine(Object name, Object date) {
-    return '$name wasn\'t used for 30 days, so it was removed from your account on $date.';
+    return '$name ለ30 ቀናት ጥቅም ላይ አልዋለም፣ ስለዚህ በ$date ከመለያዎ ተወግዷል።';
   }
 
   @override
   String devicesGoneItselfLine(Object name, Object date) {
-    return '$name unlinked itself on $date and erased what it kept.';
+    return '$name በ$date ራሱን ለይቷል፣ ያስቀመጠውንም አጥፍቷል።';
   }
 
   @override
-  String get devicesChangedNotice => 'Your devices changed';
+  String get devicesChangedNotice => 'መሣሪያዎችዎ ተቀይረዋል';
 
   @override
-  String get devicesChangedLine => 'Open Linked devices to see what changed.';
+  String get devicesChangedLine => 'ምን እንደተቀየረ ለማየት የተገናኙ መሣሪያዎችን ይክፈቱ።';
 
   @override
-  String get devicesUnknownNotice => 'Device linked elsewhere';
+  String get devicesUnknownNotice => 'መሣሪያ በሌላ ቦታ ተገናኝቷል';
 
   @override
-  String get devicesUnknownLine => 'Another copy of Kryfo linked a device to your account. This phone took it off your list.';
+  String get devicesUnknownLine => 'ሌላ የKryfo ቅጂ ከመለያዎ ጋር መሣሪያ አገናኝቷል። ይህ ስልክ ከዝርዝርዎ አስወግዶታል።';
 
   @override
-  String get albumPrevious => 'Previous';
+  String get albumPrevious => 'ቀዳሚ';
 
   @override
-  String get albumNext => 'Next';
+  String get albumNext => 'ቀጣይ';
 
   @override
-  String get notesHoldHintDesk => 'Right-click a note to copy or delete it.';
+  String get notesHoldHintDesk => 'ማስታወሻን ለመቅዳት ወይም ለመሰረዝ በቀኝ ጠቅ ያድርጉ።';
 
   @override
-  String get pinsNothingPinnedHereYetDesk => 'Nothing pinned here yet. Right-click a message and choose Pin, and it waits here for everyone in the chat.';
+  String get pinsNothingPinnedHereYetDesk => 'እዚህ ገና ምንም አልተሰካም። በመልእክት ላይ በቀኝ ጠቅ አድርገው ሰካ የሚለውን ይምረጡ፣ በውይይቱ ላለ ሁሉ እዚህ ይጠብቃል።';
 
   @override
-  String get chatGalleryDesk => 'Pictures';
+  String get chatGalleryDesk => 'ምስሎች';
 
   @override
-  String get groupChatGalleryDesk => 'Pictures';
+  String get groupChatGalleryDesk => 'ምስሎች';
 
   @override
-  String get photoChooseDesk => 'Choose a picture file';
+  String get photoChooseDesk => 'የምስል ፋይል ይምረጡ';
 
   @override
-  String get wallpaperFromYourPhotosDesk => 'From a picture file';
+  String get wallpaperFromYourPhotosDesk => 'ከምስል ፋይል';
 
   @override
-  String get notificationsSoundAndVibrationDesk => 'Sound';
+  String get notificationsSoundAndVibrationDesk => 'ድምፅ';
 
   @override
-  String get notificationsPlaySound => 'Play a sound';
+  String get notificationsPlaySound => 'ድምፅ አጫውት';
 
   @override
-  String get notificationsPlaySoundHint => 'With each notification on this computer';
+  String get notificationsPlaySoundHint => 'በዚህ ኮምፒውተር ላይ ከእያንዳንዱ ማሳወቂያ ጋር';
 
   @override
   String bridgesShareBridgeN(String n) {
-    return 'Share bridge $n';
+    return 'ድልድይ $nን አጋራ';
   }
 
   @override
-  String get bridgesShareThisBridge => 'Share this bridge';
+  String get bridgesShareThisBridge => 'ይህን ድልድይ አጋራ';
 
   @override
-  String get bridgesShareItPrivately => 'Share it privately, with people you trust. A bridge kept off public pages keeps working for longer.';
+  String get bridgesShareItPrivately => 'በግል፣ ለሚያምኗቸው ሰዎች ያጋሩት። ከይፋዊ ገጾች የራቀ ድልድይ ረዘም ላለ ጊዜ ይሠራል።';
 
   @override
-  String get bridgesCopyBridge => 'Copy bridge';
+  String get bridgesCopyBridge => 'ድልድዩን ቅዳ';
 
   @override
-  String get bridgesBridgeCopied => 'Bridge copied';
+  String get bridgesBridgeCopied => 'ድልድዩ ተቀድቷል';
 
   @override
-  String get bridgesSendBridgeTo => 'Send the bridge to';
+  String get bridgesSendBridgeTo => 'ድልድዩን ላክ ለ';
 
   @override
-  String get linkedAddOnPhone => 'Add people on your phone. They show up here too.';
+  String get linkedAddOnPhone => 'ሰዎችን በስልክዎ ላይ ያክሉ። እዚህም ይታያሉ።';
 
   @override
-  String get linkedGroupOnPhone => 'Create groups on your phone. They show up here too.';
+  String get linkedGroupOnPhone => 'ቡድኖችን በስልክዎ ላይ ይፍጠሩ። እዚህም ይታያሉ።';
 
   @override
-  String get linkedLinkOnPhone => 'Open this link on your phone.';
+  String get linkedLinkOnPhone => 'ይህን ሊንክ በስልክዎ ላይ ይክፈቱ።';
 
   @override
-  String get linkedDoOnPhone => 'Do this on your phone.';
+  String get linkedDoOnPhone => 'ይህን በስልክዎ ላይ ያድርጉ።';
 
   @override
-  String get linkedAskSent => 'Sent to your phone. They show up here once it adds them.';
+  String get linkedAskSent => 'ወደ ስልክዎ ተልኳል። ስልኩ ሲያክላቸው እዚህ ይታያሉ።';
 
   @override
   String linkedAskAdded(String name) {
-    return '$name is in your contacts now.';
+    return '$name አሁን በእውቂያዎችዎ ውስጥ ናቸው።';
   }
 
   @override
-  String get tipsTitle => 'Support Kryfo';
+  String get tipsTitle => 'Kryfoን ይደግፉ';
 
   @override
-  String get tipsHeadline => 'Keep Kryfo *free for everyone*';
+  String get tipsHeadline => 'Kryfoን *ለሁሉም ነጻ* ያቆዩ';
 
   @override
-  String get tipsLine => 'No ads, no investors, no accounts. A tip helps pay for the servers and the work on Kryfo.';
+  String get tipsLine => 'ማስታወቂያ የለም፣ ባለሀብቶች የሉም፣ መለያዎች የሉም። ስጦታ ለአገልጋዮቹ እና በKryfo ላይ ለሚሠራው ሥራ ለመክፈል ይረዳል።';
 
   @override
-  String get tipsLeave => 'Leave a tip';
+  String get tipsLeave => 'ስጦታ ይስጡ';
 
   @override
-  String get tipsYours => 'Yours';
+  String get tipsYours => 'የእርስዎ';
 
   @override
-  String get tipsAsking => 'Asking Google Play for the prices';
+  String get tipsAsking => 'Google Playን ዋጋዎቹን በመጠየቅ ላይ';
 
   @override
-  String get tipsBadgeOnly => 'A tip gives you a supporter badge and nothing else. Everything in Kryfo stays free for everyone, with or without one.';
+  String get tipsBadgeOnly => 'ስጦታ የደጋፊ ባጅ ብቻ ይሰጥዎታል፣ ሌላ ምንም። በKryfo ውስጥ ያለው ሁሉ ከባጅም ሆነ ያለ ባጅ ለሁሉም ነጻ ሆኖ ይቆያል።';
 
   @override
-  String get tipsThroughPlay => 'Payment goes through Google Play. We never see your card details or your name.';
+  String get tipsThroughPlay => 'ክፍያው በGoogle Play በኩል ያልፋል። የካርድ ዝርዝሮችዎን ወይም ስምዎን በጭራሽ አናይም።';
 
   @override
-  String get tipsBadgeStays => 'The badge lives on this phone. In Me you choose whether it shows and whether your contacts see it.';
+  String get tipsBadgeStays => 'ባጁ በዚህ ስልክ ላይ ይኖራል። በእኔ ውስጥ መታየቱን እና እውቂያዎችዎ ማየታቸውን ይመርጣሉ።';
 
   @override
-  String get tipsRestore => 'Restore my badge';
+  String get tipsRestore => 'ባጄን መልስ';
 
   @override
-  String get tipsRestoreLine => 'Tipped before? Your badge comes back on any phone signed in to the same Google account.';
+  String get tipsRestoreLine => 'ከዚህ በፊት ስጦታ ሰጥተዋል? በዚያው የGoogle መለያ በገባ ማንኛውም ስልክ ላይ ባጅዎ ይመለሳል።';
 
   @override
   String tipsRestored(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Your supporter badge is back',
-        'patron': 'Your patron badge is back',
-        'guardian': 'Your guardian badge is back',
-        'other': 'Your supporter badge is back',
+        'supporter': 'የደጋፊ ባጅዎ ተመልሷል',
+        'patron': 'የባለውለታ ባጅዎ ተመልሷል',
+        'guardian': 'የጠባቂ ባጅዎ ተመልሷል',
+        'other': 'የደጋፊ ባጅዎ ተመልሷል',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get tipsNothingToRestore => 'No tip on this Google account yet';
+  String get tipsNothingToRestore => 'በዚህ የGoogle መለያ ገና ስጦታ የለም';
 
   @override
-  String get tipsUnavailable => 'Tips go through Google Play. They show here once Google Play works on this phone.';
+  String get tipsUnavailable => 'ስጦታዎች በGoogle Play በኩል ያልፋሉ። Google Play በዚህ ስልክ ላይ ሲሠራ እዚህ ይታያሉ።';
 
   @override
-  String get tipsSoon => 'Tips open here soon.';
+  String get tipsSoon => 'ስጦታዎች በቅርቡ እዚህ ይከፈታሉ።';
 
   @override
-  String get tipsPending => 'Google Play is still finishing your payment. Your badge comes as soon as it goes through.';
+  String get tipsPending => 'Google Play አሁንም ክፍያዎን በማጠናቀቅ ላይ ነው። እንዳለፈ ባጅዎ ይመጣል።';
 
   @override
-  String get tipsFailed => 'Google Play did not finish the payment. Try again in a moment.';
+  String get tipsFailed => 'Google Play ክፍያውን አላጠናቀቀም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get tipsThanks => 'Thank you';
+  String get tipsThanks => 'እናመሰግናለን';
 
   @override
   String tipsGranted(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'You now have the supporter badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
-        'patron': 'You now have the patron badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
-        'guardian': 'You now have the guardian badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
-        'other': 'You now have the supporter badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
+        'supporter': 'አሁን የደጋፊ ባጅ አለዎት። ሌላ ምንም አይከፍትም፦ በKryfo ውስጥ ያለው ሁሉ ለሁሉም ነጻ ሆኖ ይቆያል።',
+        'patron': 'አሁን የባለውለታ ባጅ አለዎት። ሌላ ምንም አይከፍትም፦ በKryfo ውስጥ ያለው ሁሉ ለሁሉም ነጻ ሆኖ ይቆያል።',
+        'guardian': 'አሁን የጠባቂ ባጅ አለዎት። ሌላ ምንም አይከፍትም፦ በKryfo ውስጥ ያለው ሁሉ ለሁሉም ነጻ ሆኖ ይቆያል።',
+        'other': 'አሁን የደጋፊ ባጅ አለዎት። ሌላ ምንም አይከፍትም፦ በKryfo ውስጥ ያለው ሁሉ ለሁሉም ነጻ ሆኖ ይቆያል።',
       },
     );
     return '$_temp0';
@@ -10893,174 +10896,174 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Thank you for the tip. You keep your supporter badge, the higher one.',
-        'patron': 'Thank you for the tip. You keep your patron badge, the higher one.',
-        'guardian': 'Thank you for the tip. You keep your guardian badge, the higher one.',
-        'other': 'Thank you for the tip. You keep your supporter badge, the higher one.',
+        'supporter': 'ለስጦታው እናመሰግናለን። ከፍ ያለውን የደጋፊ ባጅዎን ያቆያሉ።',
+        'patron': 'ለስጦታው እናመሰግናለን። ከፍ ያለውን የባለውለታ ባጅዎን ያቆያሉ።',
+        'guardian': 'ለስጦታው እናመሰግናለን። ከፍ ያለውን የጠባቂ ባጅዎን ያቆያሉ።',
+        'other': 'ለስጦታው እናመሰግናለን። ከፍ ያለውን የደጋፊ ባጅዎን ያቆያሉ።',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get tipsProfileCard => 'Leave a tip to keep Kryfo independent';
+  String get tipsProfileCard => 'Kryfo ነጻ ሆኖ እንዲቀጥል ስጦታ ይስጡ';
 
   @override
   String chatDeviceLinked(Object name) {
-    return '$name linked a new device';
+    return '$name አዲስ መሣሪያ አገናኝተዋል';
   }
 
   @override
   String chatDeviceRemoved(Object name) {
-    return '$name removed a device';
+    return '$name መሣሪያ አስወግደዋል';
   }
 
   @override
   String chatDeviceListUnchecked(Object name) {
-    return '$name\'s device list could not be checked';
+    return 'የ$name የመሣሪያ ዝርዝር ሊረጋገጥ አልቻለም';
   }
 
   @override
-  String get notesDropToKeep => 'Drop here to keep it';
+  String get notesDropToKeep => 'ለማቆየት እዚህ ይጣሉ';
 
   @override
-  String get notesOnAllDevices => 'On all your devices';
+  String get notesOnAllDevices => 'በሁሉም መሣሪያዎችዎ ላይ';
 
   @override
-  String get notesKeepAnything => 'Keep words, photos and files here. They show on all your devices.';
+  String get notesKeepAnything => 'ቃላትን፣ ፎቶዎችን እና ፋይሎችን እዚህ ያቆዩ። በሁሉም መሣሪያዎችዎ ላይ ይታያሉ።';
 
   @override
-  String get notesGoneEverywhere => 'It goes from all your devices, for good.';
+  String get notesGoneEverywhere => 'ከሁሉም መሣሪያዎችዎ ለዘለቄታው ይጠፋል።';
 
   @override
-  String get notesDeleteAllEverywhere => 'Every note goes from all your devices, for good.';
+  String get notesDeleteAllEverywhere => 'እያንዳንዱ ማስታወሻ ከሁሉም መሣሪያዎችዎ ለዘለቄታው ይጠፋል።';
 
   @override
-  String get notesDeleteAllHereOnly => 'Every note goes from this device only. Your phone keeps them.';
+  String get notesDeleteAllHereOnly => 'እያንዳንዱ ማስታወሻ ከዚህ መሣሪያ ብቻ ይጠፋል። ስልክዎ ያቆያቸዋል።';
 
   @override
-  String get notesAddItem => 'Add a photo or a file';
+  String get notesAddItem => 'ፎቶ ወይም ፋይል ያክሉ';
 
   @override
-  String get notesVoiceNotKept => 'Your voice note was not kept';
+  String get notesVoiceNotKept => 'የድምፅ ማስታወሻዎ አልተቀመጠም';
 
   @override
-  String get handleOlderKryfo => 'They use an older Kryfo. Ask them to update, then add them.';
+  String get handleOlderKryfo => 'የቆየ Kryfo ይጠቀማሉ። እንዲያዘምኑ ይጠይቋቸው፣ ከዚያ ያክሏቸው።';
 
   @override
   String groupMemberNeedsUpdate(Object name) {
-    return '$name uses an older Kryfo. They\'ll need to update to get messages here.';
+    return '$name የቆየ Kryfo ይጠቀማሉ። እዚህ መልእክቶችን ለማግኘት ማዘመን አለባቸው።';
   }
 
   @override
-  String get groupMembersNeedUpdate => 'Some members use an older Kryfo. They\'ll need to update to get messages here.';
+  String get groupMembersNeedUpdate => 'አንዳንድ አባላት የቆየ Kryfo ይጠቀማሉ። እዚህ መልእክቶችን ለማግኘት ማዘመን አለባቸው።';
 
   @override
-  String get onboardingAlwaysOnNotice => 'Android needs one silent notification that stays, so messages arrive when Kryfo is closed.';
+  String get onboardingAlwaysOnNotice => 'Kryfo ተዘግቶ እያለ መልእክቶች እንዲደርሱ Android የሚቆይ አንድ ጸጥ ያለ ማሳወቂያ ያስፈልገዋል።';
 
   @override
-  String get toolsSendToAChat => 'Send to a chat';
+  String get toolsSendToAChat => 'ወደ ውይይት ላክ';
 
   @override
-  String get toolsOneFileAtATime => 'One file at a time';
+  String get toolsOneFileAtATime => 'በአንድ ጊዜ አንድ ፋይል';
 
   @override
-  String get toolsLockThisFile => 'Lock this file';
+  String get toolsLockThisFile => 'ይህን ፋይል ቆልፍ';
 
   @override
-  String get toolsLockThisFileLine => 'Kryfo can lock it with a password, so only someone who knows it can open it.';
+  String get toolsLockThisFileLine => 'Kryfo በይለፍ ቃል ሊቆልፈው ይችላል፣ ስለዚህ የሚያውቀው ብቻ ሊከፍተው ይችላል።';
 
   @override
-  String get toolsDropHere => 'Drop a file here to open it in a tool';
+  String get toolsDropHere => 'በመሣሪያ ለመክፈት ፋይል እዚህ ይጣሉ';
 
   @override
-  String get toolsCopyPicture => 'Copy picture';
+  String get toolsCopyPicture => 'ምስሉን ቅዳ';
 
   @override
-  String get toolsPictureCopied => 'Picture copied';
+  String get toolsPictureCopied => 'ምስሉ ተቀድቷል';
 
   @override
-  String get toolsCouldNotCopy => 'Could not copy the picture';
+  String get toolsCouldNotCopy => 'ምስሉን መቅዳት አልተቻለም';
 
   @override
-  String get cleanNotYetHere => 'This picture can\'t be cleaned here yet';
+  String get cleanNotYetHere => 'ይህ ምስል ገና እዚህ ሊጸዳ አይችልም';
 
   @override
-  String get cleanNotYetHereLine => 'A coming update cleans pictures like this one on a computer. Your picture is just as it was.';
+  String get cleanNotYetHereLine => 'የሚመጣ ዝማኔ እንደዚህ ያሉ ምስሎችን በኮምፒውተር ላይ ያጸዳል። ምስልዎ እንደነበረ ነው።';
 
   @override
-  String get deskLinkRowHint => 'Use the Kryfo on your phone here';
+  String get deskLinkRowHint => 'በስልክዎ ያለውን Kryfo እዚህ ይጠቀሙ';
 
   @override
-  String get deskLinkHead => 'Use your phone\'s Kryfo here';
+  String get deskLinkHead => 'የስልክዎን Kryfo እዚህ ይጠቀሙ';
 
   @override
-  String get deskLinkLine => 'This computer then shows the chats and contacts on your phone and sends as you.';
+  String get deskLinkLine => 'ከዚያ ይህ ኮምፒውተር በስልክዎ ያሉ ውይይቶችን እና እውቂያዎችን ያሳያል፣ እንደ እርስዎም ይልካል።';
 
   @override
-  String get deskLinkGoesTitle => 'First, this computer is erased';
+  String get deskLinkGoesTitle => 'መጀመሪያ ይህ ኮምፒውተር ይጠፋል';
 
   @override
-  String get deskLinkGoesLine => 'Its own identity, its chats and its contacts on this computer are removed. Hidden chats, the decoy and Note to self go too. Files you saved to your own folders stay.';
+  String get deskLinkGoesLine => 'በዚህ ኮምፒውተር ላይ ያለው የራሱ ማንነት፣ ውይይቶቹ እና እውቂያዎቹ ይወገዳሉ። የተደበቁ ውይይቶች፣ ማታለያው እና ለራሴ ማስታወሻም ይሄዳሉ። በራስዎ አቃፊዎች ያስቀመጧቸው ፋይሎች ይቆያሉ።';
 
   @override
-  String get deskLinkBackupRow => 'Back up first';
+  String get deskLinkBackupRow => 'መጀመሪያ ምትኬ ይያዙ';
 
   @override
-  String get deskLinkBackupHint => 'Keeps this computer\'s chats in a file, under a passphrase of 12 characters or more';
+  String get deskLinkBackupHint => 'የዚህን ኮምፒውተር ውይይቶች 12 ወይም ከዚያ በላይ ቁምፊዎች ባሉት የይለፍ ሐረግ ስር በፋይል ያቆያል';
 
   @override
-  String get deskLinkConfirmLine => 'This computer\'s identity and chats are erased. Then Kryfo opens again with the code to scan.';
+  String get deskLinkConfirmLine => 'የዚህ ኮምፒውተር ማንነት እና ውይይቶች ይጠፋሉ። ከዚያ Kryfo የሚቃኘውን ኮድ ይዞ እንደገና ይከፈታል።';
 
   @override
-  String get deskLinkConfirmYes => 'Erase and link';
+  String get deskLinkConfirmYes => 'አጥፋ እና አገናኝ';
 
   @override
-  String get deskLinkReplace => 'Replace this computer\'s identity';
+  String get deskLinkReplace => 'የዚህን ኮምፒውተር ማንነት ይተኩ';
 
   @override
-  String get deskLinkErasing => 'Erasing this computer';
+  String get deskLinkErasing => 'ይህን ኮምፒውተር በማጥፋት ላይ';
 
   @override
-  String get deskLinkErasingLine => 'Kryfo opens again in a moment with the code to scan.';
+  String get deskLinkErasingLine => 'Kryfo የሚቃኘውን ኮድ ይዞ በቅርቡ እንደገና ይከፈታል።';
 
   @override
-  String get deskLinkNotStarted => 'Couldn\'t start the link. Try again later.';
+  String get deskLinkNotStarted => 'ግንኙነቱን መጀመር አልተቻለም። በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get settingsLinkedToYourPhone => 'Linked to your phone';
+  String get settingsLinkedToYourPhone => 'ከስልክዎ ጋር ተገናኝቷል';
 
   @override
-  String get settingsLinkedPhoneHint => 'Backups and invites stay on the phone';
+  String get settingsLinkedPhoneHint => 'ምትኬዎች እና ግብዣዎች በስልኩ ላይ ይቆያሉ';
 
   @override
-  String get settingsUnlinkComputer => 'Unlink this computer';
+  String get settingsUnlinkComputer => 'ይህን ኮምፒውተር ለይ';
 
   @override
-  String get settingsUnlinkComputerTitle => 'Unlink this computer?';
+  String get settingsUnlinkComputerTitle => 'ይህን ኮምፒውተር ይለዩ?';
 
   @override
-  String get settingsUnlinkComputerLine => 'The chats on this computer are removed. Your phone keeps everything.';
+  String get settingsUnlinkComputerLine => 'በዚህ ኮምፒውተር ላይ ያሉ ውይይቶች ይወገዳሉ። ስልክዎ ሁሉንም ያቆያል።';
 
   @override
-  String get metaReaderColourProfileName => 'colour profile name';
+  String get metaReaderColourProfileName => 'የቀለም መገለጫ ስም';
 
   @override
-  String get cleanPixelMarksStay => 'Marks hidden in the pixels themselves, like the watermarks image generators hide there, and anything you can see in the picture stay as they are.';
+  String get cleanPixelMarksStay => 'በፒክሰሎቹ ውስጥ የተደበቁ ምልክቶች፣ ለምሳሌ የምስል አመንጪዎች እዚያ የሚደብቋቸው የውሃ ምልክቶች፣ እና በምስሉ ላይ የሚያዩት ማንኛውም ነገር እንዳሉ ይቆያሉ።';
 
   @override
   String translateOfferDownload(Object language, Object size) {
-    return 'Download $language ($size)?';
+    return '$languageን ያውርዱ ($size)?';
   }
 
   @override
   String translateLineDownloading(Object language) {
-    return 'Downloading $language…';
+    return '$languageን በማውረድ ላይ…';
   }
 
   @override
   String translateLineWaitsWifi(Object language) {
-    return 'Waiting for Wi-Fi to download $language';
+    return '$languageን ለማውረድ Wi-Fiን በመጠበቅ ላይ';
   }
 
   @override
@@ -11069,102 +11072,102 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get translateWaitsWifi => 'Waiting for Wi-Fi. The download starts by itself once this phone is on Wi-Fi.';
+  String get translateWaitsWifi => 'Wi-Fiን በመጠበቅ ላይ። ይህ ስልክ Wi-Fi ላይ እንደሆነ ማውረዱ በራሱ ይጀምራል።';
 
   @override
-  String get translateWaitsWifiDesk => 'Waiting for Wi-Fi. The download starts by itself once this computer is on Wi-Fi.';
+  String get translateWaitsWifiDesk => 'Wi-Fiን በመጠበቅ ላይ። ይህ ኮምፒውተር Wi-Fi ላይ እንደሆነ ማውረዱ በራሱ ይጀምራል።';
 
   @override
-  String get translateWaitsWifiShort => 'Waiting for Wi-Fi';
+  String get translateWaitsWifiShort => 'Wi-Fiን በመጠበቅ ላይ';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {
-    return 'Messages are translated on this phone and never leave it. That needs the $language and $other language packs, about $size together, downloaded once over Tor.';
+    return 'መልእክቶች በዚህ ስልክ ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language እና የ$other የቋንቋ ጥቅሎች ያስፈልጋሉ፣ በአንድ ላይ ወደ $size ገደማ፣ በTor አንድ ጊዜ የሚወርዱ።';
   }
 
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
-    return 'Messages are translated on this computer and never leave it. That needs the $language and $other language packs, about $size together, downloaded once over Tor.';
+    return 'መልእክቶች በዚህ ኮምፒውተር ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language እና የ$other የቋንቋ ጥቅሎች ያስፈልጋሉ፣ በአንድ ላይ ወደ $size ገደማ፣ በTor አንድ ጊዜ የሚወርዱ።';
   }
 
   @override
-  String get translateLanguagesHint => 'Each one downloads once, then translates on this phone';
+  String get translateLanguagesHint => 'እያንዳንዱ አንድ ጊዜ ይወርዳል፣ ከዚያ በዚህ ስልክ ላይ ይተረጉማል';
 
   @override
-  String get translateLanguagesHintDesk => 'Each one downloads once, then translates on this computer';
+  String get translateLanguagesHintDesk => 'እያንዳንዱ አንድ ጊዜ ይወርዳል፣ ከዚያ በዚህ ኮምፒውተር ላይ ይተረጉማል';
 
   @override
-  String get translateSuggested => 'Suggested';
+  String get translateSuggested => 'የሚመከሩ';
 
   @override
-  String get translateMoreLanguages => 'More languages';
+  String get translateMoreLanguages => 'ተጨማሪ ቋንቋዎች';
 
   @override
-  String get translateWaysBoth => 'To and from English';
+  String get translateWaysBoth => 'ወደ እንግሊዝኛ እና ከእንግሊዝኛ';
 
   @override
-  String get translateWaysInto => 'Translates into English only';
+  String get translateWaysInto => 'ወደ እንግሊዝኛ ብቻ ይተረጉማል';
 
   @override
-  String get translateWaysFrom => 'Translates from English only';
+  String get translateWaysFrom => 'ከእንግሊዝኛ ብቻ ይተረጉማል';
 
   @override
-  String get translateGet => 'Download';
+  String get translateGet => 'አውርድ';
 
   @override
-  String get translateRemove => 'Remove';
+  String get translateRemove => 'አስወግድ';
 
   @override
   String translateRemoveTitle(Object language) {
-    return 'Remove $language?';
+    return '$languageን ያስወግዱ?';
   }
 
   @override
   String translateRemoveLine(Object size) {
-    return 'This frees $size. Translations saved with it are deleted too. You can download it again any time.';
+    return 'ይህ $size ያስለቅቃል። ከእሱ ጋር የተቀመጡ ትርጉሞችም ይሰረዛሉ። በማንኛውም ጊዜ እንደገና ማውረድ ይችላሉ።';
   }
 
   @override
-  String get translateResumeShort => 'Resume';
+  String get translateResumeShort => 'ቀጥል';
 
   @override
-  String get translateTagApp => 'App language';
+  String get translateTagApp => 'የመተግበሪያው ቋንቋ';
 
   @override
-  String get translateTagRead => 'You read it';
+  String get translateTagRead => 'ያነቡታል';
 
   @override
-  String get chatInboxAnswerFromPhone => 'Answer this chat from your phone.';
+  String get chatInboxAnswerFromPhone => 'ይህን ውይይት ከስልክዎ ይመልሱ።';
 
   @override
-  String get chatInboxSendsWhenPhoneOnline => 'Sends when your phone is online.';
+  String get chatInboxSendsWhenPhoneOnline => 'ስልክዎ በመስመር ላይ ሲሆን ይላካል።';
 
   @override
-  String get chatInboxFilesFromPhone => 'Send files from your phone.';
+  String get chatInboxFilesFromPhone => 'ፋይሎችን ከስልክዎ ይላኩ።';
 
   @override
-  String get devicesManyAnswersNotice => 'Check your computer';
+  String get devicesManyAnswersNotice => 'ኮምፒውተርዎን ያረጋግጡ';
 
   @override
   String devicesManyAnswersLine(String name, String count) {
-    return '$name tried to send more than $count answers in an hour. If that wasn\'t you, remove it.';
+    return '$name በአንድ ሰዓት ውስጥ ከ$count በላይ መልሶችን ለመላክ ሞክሯል። እርስዎ ካልነበሩ ያስወግዱት።';
   }
 
   @override
-  String get fileViewInKryfo => 'View in Kryfo';
+  String get fileViewInKryfo => 'በKryfo ውስጥ እይ';
 
   @override
-  String get fileOpenWith => 'Open with…';
+  String get fileOpenWith => 'በ… ክፈት';
 
   @override
-  String get fileOpenWithNote => 'The other app can see this file. Kryfo keeps it encrypted until then.';
+  String get fileOpenWithNote => 'ሌላኛው መተግበሪያ ይህን ፋይል ማየት ይችላል። እስከዚያ Kryfo ተመስጥሮ ያቆየዋል።';
 
   @override
-  String get fileOtherAppKeepsCopy => 'The other app keeps a copy.';
+  String get fileOtherAppKeepsCopy => 'ሌላኛው መተግበሪያ ቅጂ ያቆያል።';
 
   @override
   String fileFrom(String name) {
-    return 'From $name';
+    return 'ከ$name';
   }
 
   @override
@@ -11172,18 +11175,18 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n lines',
-      one: '$n line',
+      other: '$n መስመሮች',
+      one: '$n መስመር',
     );
     return '$_temp0';
   }
 
   @override
-  String get fileNotWords => 'This file isn\'t text. You can save it or open it with another app.';
+  String get fileNotWords => 'ይህ ፋይል ጽሑፍ አይደለም። ማስቀመጥ ወይም በሌላ መተግበሪያ መክፈት ይችላሉ።';
 
   @override
   String fileShowsFirst(String size) {
-    return 'This shows the first $size. Save the file to read all of it.';
+    return 'ይህ የመጀመሪያውን $size ያሳያል። ሁሉንም ለማንበብ ፋይሉን ያስቀምጡ።';
   }
 
   @override
@@ -11191,8 +11194,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n pages',
-      one: '$n page',
+      other: '$n ገጾች',
+      one: '$n ገጽ',
     );
     return '$_temp0';
   }
@@ -11204,141 +11207,141 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String filePage(String page) {
-    return 'Page $page';
+    return 'ገጽ $page';
   }
 
   @override
-  String get fileSearchIn => 'Search in file';
+  String get fileSearchIn => 'በፋይሉ ውስጥ ፈልግ';
 
   @override
-  String get fileSearchHint => 'Find words in this PDF';
+  String get fileSearchHint => 'በዚህ PDF ውስጥ ቃላትን ያግኙ';
 
   @override
-  String get fileZoomIn => 'Zoom in';
+  String get fileZoomIn => 'አጉላ';
 
   @override
-  String get fileZoomOut => 'Zoom out';
+  String get fileZoomOut => 'አሳንስ';
 
   @override
-  String get filePdfLocked => 'This PDF has a password. Open it with another app to read it.';
+  String get filePdfLocked => 'ይህ PDF የይለፍ ቃል አለው። ለማንበብ በሌላ መተግበሪያ ይክፈቱት።';
 
   @override
-  String get filePdfUnreadable => 'Kryfo can\'t draw this PDF. You can save it or open it with another app.';
+  String get filePdfUnreadable => 'Kryfo ይህን PDF ማሳየት አይችልም። ማስቀመጥ ወይም በሌላ መተግበሪያ መክፈት ይችላሉ።';
 
   @override
-  String get soundOpenPlayer => 'Opens the player';
+  String get soundOpenPlayer => 'ማጫወቻውን ይከፍታል';
 
   @override
-  String get soundSpeed => 'Playback speed';
+  String get soundSpeed => 'የማጫወት ፍጥነት';
 
   @override
-  String get soundClosePlayer => 'Close player';
+  String get soundClosePlayer => 'ማጫወቻውን ዝጋ';
 
   @override
-  String get soundPlayingInKryfo => 'Playing in Kryfo';
+  String get soundPlayingInKryfo => 'በKryfo ውስጥ በመጫወት ላይ';
 
   @override
-  String get soundBack15 => 'Back 15 seconds';
+  String get soundBack15 => '15 ሰከንድ ወደ ኋላ';
 
   @override
-  String get soundForward15 => 'Forward 15 seconds';
+  String get soundForward15 => '15 ሰከንድ ወደ ፊት';
 
   @override
-  String get soundRepeat => 'Repeat';
+  String get soundRepeat => 'ድገም';
 
   @override
-  String get soundUpNext => 'Up next';
+  String get soundUpNext => 'ቀጣዩ';
 
   @override
   String soundVoiceFrom(String name) {
-    return 'Voice message from $name';
+    return 'ከ$name የመጣ የድምፅ መልእክት';
   }
 
   @override
-  String get sendSheetTo => 'Send to';
+  String get sendSheetTo => 'ላክ ለ';
 
   @override
-  String get sendSheetCleaned => 'Cleaned before sending';
+  String get sendSheetCleaned => 'ከመላኩ በፊት ጸድቷል';
 
   @override
-  String get sendSheetCleanedSome => 'Photos and videos are cleaned';
+  String get sendSheetCleanedSome => 'ፎቶዎች እና ቪዲዮዎች ይጸዳሉ';
 
   @override
-  String get sendSheetFiles => 'Files';
+  String get sendSheetFiles => 'ፋይሎች';
 
   @override
-  String get sendSheetRecent => 'Recent';
+  String get sendSheetRecent => 'የቅርብ ጊዜ';
 
   @override
-  String get sendSheetChoosePhotos => 'Choose photos and videos';
+  String get sendSheetChoosePhotos => 'ፎቶዎችንና ቪዲዮዎችን ይምረጡ';
 
   @override
-  String get sendSheetBrowseFiles => 'Browse all files on this phone';
+  String get sendSheetBrowseFiles => 'በዚህ ስልክ ላይ ያሉ ፋይሎችን ሁሉ ያስሱ';
 
   @override
-  String get sendSheetNoRecent => 'Files you send and get in your chats show up here.';
+  String get sendSheetNoRecent => 'በውይይቶችዎ የሚልኳቸው እና የሚያገኟቸው ፋይሎች እዚህ ይታያሉ።';
 
   @override
   String sendSheetChosen(String n) {
-    return 'Chosen, number $n';
+    return 'ተመርጧል፣ ቁጥር $n';
   }
 
   @override
-  String get sendSheetAsFile => 'Send as file';
+  String get sendSheetAsFile => 'እንደ ፋይል ላክ';
 
   @override
-  String get sendSheetAsFileLine => 'Original quality, no compression';
+  String get sendSheetAsFileLine => 'ዋናው ጥራት፣ ያለ ማመቅ';
 
   @override
   String sendSheetSend(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Send $n',
-      one: 'Send $n',
+      other: '$n ላክ',
+      one: '$n ላክ',
     );
     return '$_temp0';
   }
 
   @override
   String sharedWith(String name) {
-    return 'Shared with $name';
+    return 'ከ$name ጋር የተጋራ';
   }
 
   @override
   String sharedIn(String name) {
-    return 'Shared in $name';
+    return 'በ$name የተጋራ';
   }
 
   @override
-  String get sharedTabMedia => 'Media';
+  String get sharedTabMedia => 'ሚዲያ';
 
   @override
-  String get sharedTabFiles => 'Files';
+  String get sharedTabFiles => 'ፋይሎች';
 
   @override
-  String get sharedTabVoice => 'Voice';
+  String get sharedTabVoice => 'ድምፅ';
 
   @override
-  String get sharedTabLinks => 'Links';
+  String get sharedTabLinks => 'ሊንኮች';
 
   @override
-  String get sharedNoPhotos => 'Photos sent in this chat show up here.';
+  String get sharedNoPhotos => 'በዚህ ውይይት የተላኩ ፎቶዎች እዚህ ይታያሉ።';
 
   @override
-  String get sharedNoFiles => 'Files sent in this chat show up here.';
+  String get sharedNoFiles => 'በዚህ ውይይት የተላኩ ፋይሎች እዚህ ይታያሉ።';
 
   @override
-  String get sharedNoVoice => 'Voice messages sent in this chat show up here.';
+  String get sharedNoVoice => 'በዚህ ውይይት የተላኩ የድምፅ መልእክቶች እዚህ ይታያሉ።';
 
   @override
-  String get sharedNoLinks => 'Links sent in this chat show up here.';
+  String get sharedNoLinks => 'በዚህ ውይይት የተላኩ ሊንኮች እዚህ ይታያሉ።';
 
   @override
-  String get sharedYourVoice => 'Your voice message';
+  String get sharedYourVoice => 'የእርስዎ የድምፅ መልእክት';
 
   @override
-  String get sharedOpensLink => 'Opens the link in another app';
+  String get sharedOpensLink => 'ሊንኩን በሌላ መተግበሪያ ይከፍታል';
 
   @override
   String voiceSpeedLabel(String speed) {
@@ -11347,53 +11350,53 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String voiceSpeedA11y(String speed) {
-    return 'Playback speed $speed';
+    return 'የማጫወት ፍጥነት $speed';
   }
 
   @override
   String voiceSeekValue(String at, String total) {
-    return '$at of $total';
+    return '$at ከ$total';
   }
 
   @override
-  String get chatReactHeart => 'React with a heart';
+  String get chatReactHeart => 'በልብ ምላሽ ይስጡ';
 
   @override
-  String get homeDraftLabel => 'Draft:';
+  String get homeDraftLabel => 'ረቂቅ፦';
 
   @override
   String homeDraftA11y(String text) {
-    return 'Draft: $text';
+    return 'ረቂቅ፦ $text';
   }
 
   @override
   String handleSuggestFree(String handle) {
-    return '@$handle is free, use it';
+    return '@$handle ነጻ ነው፣ ይጠቀሙበት';
   }
 
   @override
-  String get notifRequestsChannel => 'Message requests';
+  String get notifRequestsChannel => 'የመልእክት ጥያቄዎች';
 
   @override
-  String get notifRequestsChannelLine => 'First messages from people you have not added yet';
+  String get notifRequestsChannelLine => 'ገና ካላከሏቸው ሰዎች የሚመጡ የመጀመሪያ መልእክቶች';
 
   @override
-  String get notifRequestPopups => 'Pop-ups for message requests';
+  String get notifRequestPopups => 'ለመልእክት ጥያቄዎች ብቅ-ባዮች';
 
   @override
-  String get notifRequestPopupsHint => 'On, a new request pops up with a sound. Off, it waits quietly in your notifications.';
+  String get notifRequestPopupsHint => 'ሲበራ አዲስ ጥያቄ በድምፅ ብቅ ይላል። ሲጠፋ በማሳወቂያዎችዎ ውስጥ በጸጥታ ይጠብቃል።';
 
   @override
   String homeGroupLine(String name, String preview) {
-    return '$name: $preview';
+    return '$name፦ $preview';
   }
 
   @override
-  String get bannerOpen => 'Open the chat';
+  String get bannerOpen => 'ውይይቱን ክፈት';
 
   @override
   String bannerOpenWith(String name) {
-    return 'Open the chat with $name';
+    return 'ከ$name ጋር ያለውን ውይይት ክፈት';
   }
 
   @override
@@ -11404,37 +11407,37 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString new messages',
-      one: '$countString new message',
+      other: '$countString አዲስ መልእክቶች',
+      one: '$countString አዲስ መልእክት',
     );
     return '$_temp0';
   }
 
   @override
-  String get composerSendSilent => 'Send without sound';
+  String get composerSendSilent => 'ያለ ድምፅ ላክ';
 
   @override
-  String get composerSendHoldHint => 'Hold for more options';
+  String get composerSendHoldHint => 'ለተጨማሪ አማራጮች ተጭነው ይያዙ';
 
   @override
-  String get homeGroupShotsLine => 'Message';
+  String get homeGroupShotsLine => 'መልእክት';
 
   @override
-  String get autoGetFilesWait => 'Files download when you tap them.';
+  String get autoGetFilesWait => 'ፋይሎች መታ ሲያደርጓቸው ይወርዳሉ።';
 
   @override
   String fileSetGetAll(String size) {
-    return 'Get all · $size';
+    return 'ሁሉንም አግኝ · $size';
   }
 
   @override
   String fileSetGetting(String done, String total) {
-    return 'Getting $done of $total';
+    return '$done ከ$total በማግኘት ላይ';
   }
 
   @override
   String fileUntil(String date) {
-    return 'until $date';
+    return 'እስከ $date';
   }
 
   @override
@@ -11442,507 +11445,507 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n to send',
+      other: 'የሚላኩ $n',
     );
     return '$_temp0';
   }
 
   @override
-  String get trayHint => 'Hold a file to rename it. Every file is cleaned before sending.';
+  String get trayHint => 'ፋይልን እንደገና ለመሰየም ተጭነው ይያዙ። እያንዳንዱ ፋይል ከመላኩ በፊት ይጸዳል።';
 
   @override
-  String get trayHintSome => 'Hold a file to rename it. Photos and videos are cleaned. Other files go as they are.';
+  String get trayHintSome => 'ፋይልን እንደገና ለመሰየም ተጭነው ይያዙ። ፎቶዎች እና ቪዲዮዎች ይጸዳሉ። ሌሎች ፋይሎች እንዳሉ ይሄዳሉ።';
 
   @override
-  String get trayTimeSoon => 'Under a minute over Tor';
+  String get trayTimeSoon => 'በTor ከአንድ ደቂቃ በታች';
 
   @override
   String trayTimeMinutes(String n) {
-    return 'About $n min over Tor';
+    return 'በTor ወደ $n ደቂቃ ገደማ';
   }
 
   @override
   String trayMost(String size) {
-    return 'up to $size per file';
+    return 'በአንድ ፋይል እስከ $size';
   }
 
   @override
-  String get trayTooBig => 'Too big to send';
+  String get trayTooBig => 'ለመላክ በጣም ትልቅ';
 
   @override
-  String get trayRenameHint => 'Hold to rename';
+  String get trayRenameHint => 'እንደገና ለመሰየም ተጭነው ይያዙ';
 
   @override
-  String get trayRenameTitle => 'Rename file';
+  String get trayRenameTitle => 'ፋይሉን እንደገና ሰይም';
 
   @override
-  String get traySpoiler => 'Spoiler';
+  String get traySpoiler => 'የተሸፈነ';
 
   @override
-  String get filesSearchHint => 'Search files by name';
+  String get filesSearchHint => 'ፋይሎችን በስም ይፈልጉ';
 
   @override
-  String get filesClearSearch => 'Clear search';
+  String get filesClearSearch => 'ፍለጋውን አጽዳ';
 
   @override
-  String get filesAllTypes => 'All types';
+  String get filesAllTypes => 'ሁሉም ዓይነቶች';
 
   @override
-  String get filesTypeTitle => 'Show files of type';
+  String get filesTypeTitle => 'የዚህን ዓይነት ፋይሎች አሳይ';
 
   @override
-  String get filesTypeDocs => 'Documents';
+  String get filesTypeDocs => 'ሰነዶች';
 
   @override
-  String get filesTypeCode => 'Code and text';
+  String get filesTypeCode => 'ኮድ እና ጽሑፍ';
 
   @override
-  String get filesTypeAudio => 'Audio';
+  String get filesTypeAudio => 'ድምፅ';
 
   @override
-  String get filesTypeVideo => 'Videos';
+  String get filesTypeVideo => 'ቪዲዮዎች';
 
   @override
-  String get filesTypeArchives => 'Archives';
+  String get filesTypeArchives => 'ማህደሮች';
 
   @override
-  String get filesTypeOther => 'Other files';
+  String get filesTypeOther => 'ሌሎች ፋይሎች';
 
   @override
-  String get filesFromAnyone => 'From anyone';
+  String get filesFromAnyone => 'ከማንኛውም ሰው';
 
   @override
   String filesFrom(String name) {
-    return 'From: $name';
+    return 'ከ፦ $name';
   }
 
   @override
-  String get filesFromTitle => 'Show files from';
+  String get filesFromTitle => 'ፋይሎችን አሳይ ከ';
 
   @override
-  String get filesSomeone => 'A member';
+  String get filesSomeone => 'አንድ አባል';
 
   @override
-  String get filesNewest => 'Newest';
+  String get filesNewest => 'አዲሱ';
 
   @override
-  String get filesOldest => 'Oldest';
+  String get filesOldest => 'የቆየው';
 
   @override
-  String get filesLargest => 'Largest';
+  String get filesLargest => 'ትልቁ';
 
   @override
-  String get filesOrderTitle => 'Order files by';
+  String get filesOrderTitle => 'ፋይሎችን ደርድር በ';
 
   @override
-  String get filesOnPhone => 'On this phone';
+  String get filesOnPhone => 'በዚህ ስልክ ላይ';
 
   @override
   String filesCount(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n files',
-      one: '$n file',
+      other: '$n ፋይሎች',
+      one: '$n ፋይል',
     );
     return '$_temp0';
   }
 
   @override
-  String get filesNoMatch => 'Try another name or filter.';
+  String get filesNoMatch => 'ሌላ ስም ወይም ማጣሪያ ይሞክሩ።';
 
   @override
-  String get filesOpen => 'Open';
+  String get filesOpen => 'ክፈት';
 
   @override
-  String get filesShowInChat => 'Show in chat';
+  String get filesShowInChat => 'በውይይቱ ውስጥ አሳይ';
 
   @override
-  String get spoilerLabel => 'Spoiler photo';
+  String get spoilerLabel => 'የተሸፈነ ፎቶ';
 
   @override
-  String get spoilerTapToSee => 'Tap to see';
+  String get spoilerTapToSee => 'ለማየት መታ ያድርጉ';
 
   @override
-  String get selectStart => 'Select';
+  String get selectStart => 'ምረጥ';
 
   @override
-  String get selectDone => 'Stop selecting';
+  String get selectDone => 'መምረጥ አቁም';
 
   @override
   String selectCount(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n selected',
+      other: '$n ተመርጠዋል',
     );
     return '$_temp0';
   }
 
   @override
-  String get filesRemoveDownload => 'Remove download';
+  String get filesRemoveDownload => 'የወረደውን አስወግድ';
 
   @override
-  String get filesRemoveDownloadLine => 'This frees its space on this phone. The message stays. The file can\'t be downloaded again: ask for it to be sent again if you need it.';
+  String get filesRemoveDownloadLine => 'ይህ በዚህ ስልክ ላይ ቦታውን ያስለቅቃል። መልእክቱ ይቆያል። ፋይሉ እንደገና ሊወርድ አይችልም፦ ካስፈለገዎት እንደገና እንዲላክ ይጠይቁ።';
 
   @override
-  String get filesRemoveDownloadYes => 'Remove';
+  String get filesRemoveDownloadYes => 'አስወግድ';
 
   @override
-  String get fileNotHere => 'Removed from this phone';
+  String get fileNotHere => 'ከዚህ ስልክ ተወግዷል';
 
   @override
   String sendSheetDiscardTitle(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Discard $n files?',
-      one: 'Discard 1 file?',
+      other: '$n ፋይሎች ይጣሉ?',
+      one: '$n ፋይል ይጣል?',
     );
     return '$_temp0';
   }
 
   @override
-  String get sendSheetDiscardLine => 'Nothing has been sent yet.';
+  String get sendSheetDiscardLine => 'ገና ምንም አልተላከም።';
 
   @override
-  String get sendSheetDiscard => 'Discard';
+  String get sendSheetDiscard => 'ጣል';
 
   @override
-  String get sendSheetKeep => 'Keep them';
+  String get sendSheetKeep => 'ያቆዩአቸው';
 
   @override
-  String get fileDocUnreadable => 'This document can\'t be shown here. You can save it or open it with another app.';
+  String get fileDocUnreadable => 'ይህ ሰነድ እዚህ ሊታይ አይችልም። ማስቀመጥ ወይም በሌላ መተግበሪያ መክፈት ይችላሉ።';
 
   @override
-  String get fileDocCut => 'The rest of this document is too long to show here.';
+  String get fileDocCut => 'የዚህ ሰነድ ቀሪ ክፍል እዚህ ለማሳየት በጣም ረጅም ነው።';
 
   @override
-  String get mediaProgressPreparingNow => 'Preparing';
+  String get mediaProgressPreparingNow => 'በማዘጋጀት ላይ';
 
   @override
-  String get mediaProgressFinishing => 'Finishing';
+  String get mediaProgressFinishing => 'በማጠናቀቅ ላይ';
 
   @override
   String archiveMore(String n) {
-    return '+ $n more';
+    return '+ $n ተጨማሪ';
   }
 
   @override
   String archiveUnpacked(String size) {
-    return '$size unpacked';
+    return 'ሲፈታ $size';
   }
 
   @override
-  String get archiveProtected => 'Protected';
+  String get archiveProtected => 'የተጠበቀ';
 
   @override
-  String get settingsShareMenu => 'Show chats in the share menu';
+  String get settingsShareMenu => 'ውይይቶችን በማጋሪያ ምናሌው አሳይ';
 
   @override
-  String get settingsShareMenuHint => 'Your latest chats appear by name when you share from another app.';
+  String get settingsShareMenuHint => 'ከሌላ መተግበሪያ ሲያጋሩ የቅርብ ጊዜ ውይይቶችዎ በስም ይታያሉ።';
 
   @override
-  String get settingsShareMenuHintLocked => 'Your latest chats appear by name in other apps\' share menus only while Kryfo is unlocked.';
+  String get settingsShareMenuHintLocked => 'የቅርብ ጊዜ ውይይቶችዎ በሌሎች መተግበሪያዎች የማጋሪያ ምናሌዎች በስም የሚታዩት Kryfo ተከፍቶ እያለ ብቻ ነው።';
 
   @override
-  String get settingsShareMenuDisguised => 'Your chats stay out of the share menu while Kryfo wears another icon.';
+  String get settingsShareMenuDisguised => 'Kryfo ሌላ አዶ ለብሶ እያለ ውይይቶችዎ ከማጋሪያ ምናሌው ውጪ ይቆያሉ።';
 
   @override
-  String get connCheckTitle => 'Check my connection';
+  String get connCheckTitle => 'ግንኙነቴን ፈትሽ';
 
   @override
-  String get connCheckLine => 'This is everything that would be shared: how Tor gets out here, how long it took and what did not get through. No IP address, no location, no bridge lines, nothing that names your device. Nothing leaves until you copy or send it.';
+  String get connCheckLine => 'የሚጋራው ሁሉ ይህ ነው፦ Tor እዚህ እንዴት እንደሚወጣ፣ ምን ያህል ጊዜ እንደወሰደ እና ምን እንዳላለፈ። የIP አድራሻ የለም፣ አካባቢ የለም፣ የድልድይ መስመሮች የሉም፣ መሣሪያዎን የሚጠቅስ ምንም የለም። እስኪቀዱት ወይም እስኪልኩት ድረስ ምንም አይወጣም።';
 
   @override
-  String get connCheckEnglish => 'The check is in English, so it reads the same everywhere.';
+  String get connCheckEnglish => 'ፍተሻው በእንግሊዝኛ ነው፣ ስለዚህ በሁሉም ቦታ በተመሳሳይ ይነበባል።';
 
   @override
-  String get connCheckAgain => 'Check again';
+  String get connCheckAgain => 'እንደገና ፈትሽ';
 
   @override
-  String get connCheckSend => 'Send to Marios';
+  String get connCheckSend => 'ለMarios ላክ';
 
   @override
-  String get storyRow => 'Share your story';
+  String get storyRow => 'ታሪክዎን ያጋሩ';
 
   @override
-  String get storyHint => 'Why you use Kryfo, in your own words. Stories are shared only with your consent.';
+  String get storyHint => 'Kryfoን ለምን እንደሚጠቀሙ፣ በራስዎ ቃላት። ታሪኮች የሚጋሩት በፈቃድዎ ብቻ ነው።';
 
   @override
-  String get storyHintAnon => 'Why you use Kryfo, in your own words. You can write anonymously, and stories are shared only with your consent.';
+  String get storyHintAnon => 'Kryfoን ለምን እንደሚጠቀሙ፣ በራስዎ ቃላት። ማንነትዎን ሳያሳውቁ መጻፍ ይችላሉ፣ ታሪኮችም የሚጋሩት በፈቃድዎ ብቻ ነው።';
 
   @override
-  String get storyTemplate => 'Why I use Kryfo:\n\nWhat is blocked where I live:\n\nRegion (optional):\n';
+  String get storyTemplate => 'Kryfoን የምጠቀመው ለምን እንደሆነ፦\n\nበምኖርበት ቦታ የታገደው፦\n\nክልል (አማራጭ)፦\n';
 
   @override
-  String get chatFindingMessage => 'Finding the message';
+  String get chatFindingMessage => 'መልእክቱን በመፈለግ ላይ';
 
   @override
-  String get chatMessageGone => 'That message is gone.';
+  String get chatMessageGone => 'ያ መልእክት የለም።';
 
   @override
-  String get gifFavTab => 'Favourites';
+  String get gifFavTab => 'ተወዳጆች';
 
   @override
-  String get gifFavAdd => 'Add to favourites';
+  String get gifFavAdd => 'ወደ ተወዳጆች አክል';
 
   @override
-  String get gifFavAdded => 'Added to favourites';
+  String get gifFavAdded => 'ወደ ተወዳጆች ታክሏል';
 
   @override
-  String get gifFavCouldNotAdd => 'Couldn\'t add it to favourites. Try again.';
+  String get gifFavCouldNotAdd => 'ወደ ተወዳጆች ማከል አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String get gifFavRemove => 'Remove from favourites';
+  String get gifFavRemove => 'ከተወዳጆች አስወግድ';
 
   @override
-  String get gifFavRemoved => 'Removed from favourites';
+  String get gifFavRemoved => 'ከተወዳጆች ተወግዷል';
 
   @override
-  String get gifFavEdit => 'Edit favourites';
+  String get gifFavEdit => 'ተወዳጆችን አርትዕ';
 
   @override
-  String get gifFavEditTitle => 'Your *favourites*';
+  String get gifFavEditTitle => 'የእርስዎ *ተወዳጆች*';
 
   @override
-  String get gifFavEditHint => 'Hold and drag to reorder. Tap the cross to remove.';
+  String get gifFavEditHint => 'ቅደም ተከተሉን ለመቀየር ተጭነው ይጎትቱ። ለማስወገድ መስቀሉን መታ ያድርጉ።';
 
   @override
-  String get gifFavKept => 'Kept on this phone, encrypted. Works without GIF search.';
+  String get gifFavKept => 'በዚህ ስልክ ላይ ተመስጥሮ ይቀመጣል። ያለ GIF ፍለጋ ይሠራል።';
 
   @override
-  String get gifFavKeptDesk => 'Kept on this computer, encrypted. Works without GIF search.';
+  String get gifFavKeptDesk => 'በዚህ ኮምፒውተር ላይ ተመስጥሮ ይቀመጣል። ያለ GIF ፍለጋ ይሠራል።';
 
   @override
-  String get gifFavEmptyTitle => 'No favourites yet';
+  String get gifFavEmptyTitle => 'ገና ተወዳጆች የሉም';
 
   @override
-  String get gifFavEmptyLine => 'Hold a GIF in a chat or in GIFs to add it here.';
+  String get gifFavEmptyLine => 'እዚህ ለማከል በውይይት ወይም በGIFዎች ውስጥ GIF ተጭነው ይያዙ።';
 
   @override
-  String get gifFavMoveEarlier => 'Move earlier';
+  String get gifFavMoveEarlier => 'ወደ ፊት አንቀሳቅስ';
 
   @override
-  String get gifFavMoveLater => 'Move later';
+  String get gifFavMoveLater => 'ወደ ኋላ አንቀሳቅስ';
 
   @override
   String gifFavTileA11y(String number) {
-    return 'Favourite GIF $number';
+    return 'ተወዳጅ GIF $number';
   }
 
   @override
-  String get groupPhotoRowHint => 'Everyone in the group sees it';
+  String get groupPhotoRowHint => 'በቡድኑ ያለ ሁሉ ያየዋል';
 
   @override
-  String get groupPhotoYouChanged => 'You changed the group photo';
+  String get groupPhotoYouChanged => 'የቡድኑን ፎቶ ቀይረዋል';
 
   @override
   String groupPhotoTheyChanged(String name) {
-    return '$name changed the group photo';
+    return '$name የቡድኑን ፎቶ ቀይረዋል';
   }
 
   @override
-  String get groupPhotoYouRemoved => 'You removed the group photo';
+  String get groupPhotoYouRemoved => 'የቡድኑን ፎቶ አስወግደዋል';
 
   @override
   String groupPhotoTheyRemoved(String name) {
-    return '$name removed the group photo';
+    return '$name የቡድኑን ፎቶ አስወግደዋል';
   }
 
   @override
-  String get docTraceNames => 'author names';
+  String get docTraceNames => 'የደራሲ ስሞች';
 
   @override
-  String get docTraceDates => 'dates';
+  String get docTraceDates => 'ቀናት';
 
   @override
-  String get docTraceApp => 'app and device names';
+  String get docTraceApp => 'የመተግበሪያ እና የመሣሪያ ስሞች';
 
   @override
-  String get docTraceHistory => 'edit history';
+  String get docTraceHistory => 'የአርትዖት ታሪክ';
 
   @override
-  String get docTracePaths => 'folder paths';
+  String get docTracePaths => 'የአቃፊ መንገዶች';
 
   @override
-  String get docTracePreview => 'preview picture';
+  String get docTracePreview => 'የቅድመ እይታ ምስል';
 
   @override
-  String get docTraceTags => 'song details';
+  String get docTraceTags => 'የዘፈን ዝርዝሮች';
 
   @override
-  String get docTracePhotoDetails => 'photo details';
+  String get docTracePhotoDetails => 'የፎቶ ዝርዝሮች';
 
   @override
-  String get docTraceOther => 'other hidden details';
+  String get docTraceOther => 'ሌሎች የተደበቁ ዝርዝሮች';
 
   @override
-  String get docListSep => ', ';
+  String get docListSep => '፣ ';
 
   @override
   String docCleanedLine(String list) {
-    return 'Cleaned before sending: $list';
+    return 'ከመላኩ በፊት የጸዳ፦ $list';
   }
 
   @override
-  String get docSendAsItIsTitle => 'Send it as it is?';
+  String get docSendAsItIsTitle => 'እንዳለ ይላክ?';
 
   @override
-  String get docCantCleanLine => 'Kryfo can\'t clean this file. It goes exactly as it is.';
+  String get docCantCleanLine => 'Kryfo ይህን ፋይል ማጽዳት አይችልም። በትክክል እንዳለ ይሄዳል።';
 
   @override
-  String get docCantCleanLocked => 'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.';
+  String get docCantCleanLocked => 'በይለፍ ቃል የተጠበቀ ስለሆነ Kryfo ሊያጸዳው አይችልም። በትክክል እንዳለ ይሄዳል።';
 
   @override
-  String get docCantCleanSigned => 'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.';
+  String get docCantCleanSigned => 'ተፈርሟል፣ ማጽዳቱም ፊርማውን ያበላሻል። በትክክል እንዳለ ይሄዳል።';
 
   @override
-  String get docCantCleanPhoto => 'Kryfo can\'t clean this photo. It goes exactly as it is.';
+  String get docCantCleanPhoto => 'Kryfo ይህን ፎቶ ማጽዳት አይችልም። በትክክል እንዳለ ይሄዳል።';
 
   @override
-  String get docSendAsItIs => 'Send as it is';
+  String get docSendAsItIs => 'እንዳለ ላክ';
 
   @override
-  String get deskBarMinimize => 'Minimize';
+  String get deskBarMinimize => 'አሳንስ';
 
   @override
-  String get deskBarMaximize => 'Maximize';
+  String get deskBarMaximize => 'አስፋ';
 
   @override
-  String get deskBarRestore => 'Restore down';
+  String get deskBarRestore => 'ወደ ቀድሞ መጠን መልስ';
 
   @override
-  String get appearanceSystemBar => 'Use the system title bar';
+  String get appearanceSystemBar => 'የሥርዓቱን የርዕስ አሞሌ ተጠቀም';
 
   @override
-  String get appearanceSystemBarHint => 'Takes effect the next time Kryfo starts';
+  String get appearanceSystemBarHint => 'Kryfo በሚቀጥለው ጊዜ ሲጀምር ይሠራል';
 
   @override
-  String get reactHeart => 'Heart';
+  String get reactHeart => 'ልብ';
 
   @override
-  String get reactThumbsUp => 'Thumbs up';
+  String get reactThumbsUp => 'አውራ ጣት ወደ ላይ';
 
   @override
-  String get reactLaughing => 'Laughing';
+  String get reactLaughing => 'መሳቅ';
 
   @override
-  String get reactSurprised => 'Surprised';
+  String get reactSurprised => 'መገረም';
 
   @override
-  String get reactSad => 'Sad';
+  String get reactSad => 'ማዘን';
 
   @override
-  String get reactFire => 'Fire';
+  String get reactFire => 'እሳት';
 
   @override
   String get reactFokia => 'Fokia';
 
   @override
   String reactYours(String name) {
-    return '$name, yours';
+    return '$name፣ የእርስዎ';
   }
 
   @override
-  String get reactHoldHint => 'Play the big effect';
+  String get reactHoldHint => 'ትልቁን ውጤት አጫውት';
 
   @override
   String reactChipYours(String name, String count) {
-    return '$name, $count, yours. Tap to take it back';
+    return '$name፣ $count፣ የእርስዎ። ለመመለስ መታ ያድርጉ';
   }
 
   @override
   String reactChipTheirs(String name, String count) {
-    return '$name, $count. Tap to add yours';
+    return '$name፣ $count። የእርስዎን ለማከል መታ ያድርጉ';
   }
 
   @override
-  String get fmtBarLabel => 'Formatting';
+  String get fmtBarLabel => 'ቅርጸት';
 
   @override
-  String get fmtBold => 'Bold';
+  String get fmtBold => 'ደማቅ';
 
   @override
-  String get fmtItalic => 'Italic';
+  String get fmtItalic => 'ሰያፍ';
 
   @override
-  String get fmtUnderline => 'Underline';
+  String get fmtUnderline => 'ከስር አስምር';
 
   @override
-  String get fmtStrike => 'Strikethrough';
+  String get fmtStrike => 'በላዩ ላይ አስምር';
 
   @override
-  String get fmtCode => 'Code';
+  String get fmtCode => 'ኮድ';
 
   @override
-  String get fmtSpoiler => 'Spoiler';
+  String get fmtSpoiler => 'የተሸፈነ';
 
   @override
-  String get fmtLink => 'Link';
+  String get fmtLink => 'ሊንክ';
 
   @override
-  String get fmtQuote => 'Quote';
+  String get fmtQuote => 'ጥቅስ';
 
   @override
-  String get fmtList => 'List';
+  String get fmtList => 'ዝርዝር';
 
   @override
-  String get fmtLinkHint => 'Paste or type a link';
+  String get fmtLinkHint => 'ሊንክ ይለጥፉ ወይም ይተይቡ';
 
   @override
-  String get fmtLinkAdd => 'Add link';
+  String get fmtLinkAdd => 'ሊንክ አክል';
 
   @override
-  String get fmtLinkCancel => 'Keep the words as they are';
+  String get fmtLinkCancel => 'ቃላቱን እንዳሉ ተዋቸው';
 
   @override
-  String get fmtLinkSheetTitle => 'Open this link?';
+  String get fmtLinkSheetTitle => 'ይህን ሊንክ ይክፈቱ?';
 
   @override
   String fmtLinkSheetLine(String words) {
-    return 'The text says “$words”. This is where it really goes:';
+    return 'ጽሑፉ «$words» ይላል። በእርግጥ የሚሄደው እዚህ ነው፦';
   }
 
   @override
-  String get fmtLinkOpen => 'Open';
+  String get fmtLinkOpen => 'ክፈት';
 
   @override
-  String get fmtLinkCopy => 'Copy the address';
+  String get fmtLinkCopy => 'አድራሻውን ቅዳ';
 
   @override
-  String get fmtLinkCopied => 'Address copied';
+  String get fmtLinkCopied => 'አድራሻው ተቀድቷል';
 
   @override
-  String get fmtSpoilerHidden => 'Hidden words, tap to show';
+  String get fmtSpoilerHidden => 'የተደበቁ ቃላት፣ ለማሳየት መታ ያድርጉ';
 
   @override
-  String get fmtCodeLabel => 'Code';
+  String get fmtCodeLabel => 'ኮድ';
 
   @override
-  String get fmtCopy => 'Copy';
+  String get fmtCopy => 'ቅዳ';
 
   @override
-  String get fmtCopied => 'Copied';
+  String get fmtCopied => 'ተቀድቷል';
 
   @override
-  String get fmtCopyCode => 'Copy code';
+  String get fmtCopyCode => 'ኮዱን ቅዳ';
 
   @override
-  String get reactHoldPill => 'Hold ❤️ 🔥 😂 or Fokia for the big effect';
+  String get reactHoldPill => 'ለትልቁ ውጤት ❤️ 🔥 😂 ወይም Fokiaን ተጭነው ይያዙ';
 
   @override
-  String get fmtTipLead => 'Select text to format it, or type';
+  String get fmtTipLead => 'ለመቅረጽ ጽሑፍ ይምረጡ፣ ወይም ይተይቡ';
 
   @override
-  String get fmtTipSamples => '**bold** _italic_ ||spoiler||';
+  String get fmtTipSamples => '**ደማቅ** _ሰያፍ_ ||የተሸፈነ||';
 
   @override
-  String get backupTipPill => 'Make a backup every now and then, in case anything happens';
+  String get backupTipPill => 'ማንኛውም ነገር ቢከሰት በየጊዜው ምትኬ ይያዙ';
 
   @override
-  String get linkCheckPillChecking => 'Checking link…';
+  String get linkCheckPillChecking => 'ሊንኩን በማረጋገጥ ላይ…';
 
   @override
-  String get linkCheckPillRetrying => 'Couldn\'t check, retrying';
+  String get linkCheckPillRetrying => 'ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ';
 }

@@ -227,6 +227,12 @@ void main() {
       'ar': r'تبرع|تبرّع',
       'fa': r'اهدا|کمک مالی',
       'hi': r'दान',
+      'bn': r'দান|অনুদান',
+      'ur': r'عطیہ|چندہ',
+      'my': r'လှူ',
+      'am': r'ልገሳ|መዋጮ',
+      'ja': r'寄付',
+      'ko': r'기부',
     };
     final en =
         jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
@@ -241,7 +247,7 @@ void main() {
         .whereType<File>()
         .where((f) => RegExp(r'app_\w+\.arb$').hasMatch(f.path))
         .toList();
-    expect(files, hasLength(17));
+    expect(files, hasLength(23));
     for (final f in files) {
       final lang = RegExp(r'app_(\w+)\.arb$').firstMatch(f.path)![1]!;
       final d = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
