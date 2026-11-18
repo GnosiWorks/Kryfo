@@ -131,14 +131,17 @@ func routeGone(routeC <-chan struct{}) bool {
 }
 
 // a mode switch: every relay connection closes, and nothing is dialled off
-// the old mode's list until setRelays brings the new one
-func endRoute() {
+// the old mode's list until setRelays brings the new one. [then] runs
+// before a new route can be taken: whoever takes it reads the mode [then]
+// stores
+func endRouteThen(then func()) {
 	nostrMu.Lock()
 	nostrRelaysStale = true
 	nostrMu.Unlock()
 	routeEndMu.Lock()
 	close(routeEnd)
 	routeEnd = make(chan struct{})
+	then()
 	routeEndMu.Unlock()
 }
 
