@@ -826,11 +826,14 @@ class HaloEngine {
     String fcPk,
     String msg,
   ) =>
-      _identFfiOnIsolate('HaloNostrSendHello', ident, [
-        ownerXHex,
-        fcPk,
-        padRumor(msg),
-      ]).timeout(
+      _identFfiOnIsolate(
+        // a hidden chat's person: over tor on every route
+        hiddenSendPeer(ownerXHex)
+            ? 'HaloNostrSendHelloHidden'
+            : 'HaloNostrSendHello',
+        ident,
+        [ownerXHex, fcPk, padRumor(msg)],
+      ).timeout(
         const Duration(seconds: 60),
         onTimeout: () => 'error: relay timeout',
       );
@@ -1029,7 +1032,14 @@ class HaloEngine {
       ident,
       peerXPubHex,
       (pair) =>
-          _fcSendOnIsolate(ident, pair, fcPk, padRumor(b64Cipher)).timeout(
+          _fcSendOnIsolate(
+            ident,
+            pair,
+            fcPk,
+            padRumor(b64Cipher),
+            // a hidden chat's person: over tor on every route
+            hidden: hiddenSendPeer(peerXPubHex),
+          ).timeout(
             const Duration(seconds: 60),
             onTimeout: () => 'error: relay timeout',
           ),
@@ -1684,12 +1694,13 @@ Future<String> _fcSendOnIsolate(
   int ident,
   String peerXPub,
   String fcPk,
-  String msg,
-) {
+  String msg, {
+  bool hidden = false,
+}) {
   return Isolate.run(() {
     final lib = haloLibrary();
     final fn = lib.lookupFunction<IdentThreeFn, IdentThreeFnDart>(
-      'HaloNostrSendFirstContact',
+      hidden ? 'HaloNostrSendFirstContactHidden' : 'HaloNostrSendFirstContact',
     );
     final a = peerXPub.toNativeUtf8();
     final b = fcPk.toNativeUtf8();
