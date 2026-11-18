@@ -226,6 +226,14 @@ class _PinFlowScreenState extends State<PinFlowScreen>
     setState(() => _pin = _pin.substring(0, _pin.length - 1));
   }
 
+  // a phrase under the minimum: the reason, where the hint was
+  void _short() {
+    if (_busy) return;
+    HapticFeedback.heavyImpact();
+    setState(() => _error = l10n.lockWordsTooShortAtLeast(kPassMin));
+    if (!_still) _shake.forward(from: 0);
+  }
+
   void _onText(String t) {
     if (_busy) return;
     setState(() {
@@ -636,6 +644,7 @@ class _PinFlowScreenState extends State<PinFlowScreen>
             onEnter: _submit,
             canEnter: passLength(_pin) >= _min,
             enabled: !_busy,
+            onShort: _choosingPhrase ? _short : null,
           )
         else
           PinPad(
