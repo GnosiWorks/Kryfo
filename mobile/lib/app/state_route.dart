@@ -322,7 +322,6 @@ extension AppStateRoute on AppState {
     final rok = parseRouteOK(raw);
     final rgen = parseRouteGen(raw);
     var changed = false;
-    final carried = _torCarries;
     if (st != _torStatus ||
         pct != _bootstrapPct ||
         rok != _routeOK ||
@@ -344,9 +343,6 @@ extension AppStateRoute on AppState {
       changed = true;
       // a repoint waiting on tor goes once tor carries
       if (_torCarries) _maybeRepoint();
-      // and the hellos owed: they go through tor on every route, and on
-      // fast nothing else starts a pass when it comes back
-      if (_torCarries && !carried) unawaited(sendHellosOwed());
     }
     if (fresh) _torTryingSince = torReady ? null : at;
     // a change asked for and no new generation after a while: the engine

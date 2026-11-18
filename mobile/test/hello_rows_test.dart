@@ -1429,49 +1429,6 @@ void main() {
       expect(await hellosOf('old', p.keyHex), isEmpty);
     });
 
-    test('on fast with tor not connected a qr add says its request waits for '
-        'tor, never sent, and tor coming up sends it', () async {
-      app.sendModeForTest = 'balanced';
-      app.takeTorStatus('starting|40|0|1|0');
-      final p = await _Phone.make('qr-waits-tor', 121);
-      final main = await p.mainInvite();
-      final fc = _hex(readInvite(p.ss.lib, main.qr!).firstContact);
-      // no tor: the hello lane reaches no relay
-      engine.helloAnswers[fc] = 'error: no relays accepted';
-      final qr = inviteLink(main.qr!);
-      expect(await handleHaloUriAdded(qr, app: app), (
-        l10n.fastRoomsWaitForTor,
-        true,
-      ));
-      // the add's own pass, joined and over: it reached no relay
-      await _settle();
-      await app.sendHellosOwed();
-      expect(engine.hellos, isNot(contains(p.x)));
-      expect(await hellosOf('want', p.keyHex), hasLength(1));
-      // tor carries: the owed hello goes now, not on the next outbox tick
-      engine.helloAnswers.remove(fc);
-      app.takeTorStatus('bootstrapped|100|0|1|0');
-      // the pass grinds its work first: waited for, never started here
-      for (var i = 0; i < 600 && !engine.hellos.contains(p.x); i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 100));
-      }
-      expect(engine.hellos, contains(p.x));
-    });
-
-    test('on fast with tor connected, and on private, the qr add says the '
-        'request is sent', () async {
-      app.sendModeForTest = 'balanced';
-      app.takeTorStatus('bootstrapped|100|0|1|0');
-      final p = await _Phone.make('qr-fast-tor', 123);
-      final qr = inviteLink((await p.mainInvite()).qr!);
-      expect(await handleHaloUriAdded(qr, app: app), (l10n.helloSent, true));
-      app.sendModeForTest = 'private';
-      app.takeTorStatus('starting|40|0|0|0');
-      final q = await _Phone.make('qr-private-add', 125);
-      final qr2 = inviteLink((await q.mainInvite()).qr!);
-      expect(await handleHaloUriAdded(qr2, app: app), (l10n.helloSent, true));
-    });
-
     test('a handle still on a 0.5.x card says so on the add and adds no '
         'one; one on a card with the prekey is added', () async {
       app.setTorStatusForTest(TorStatus.bootstrapped);

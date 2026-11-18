@@ -237,9 +237,8 @@ void main() {
       'says so when it does not', () async {
     app.sendModeForTest = 'balanced';
     app.setTorStatusForTest(TorStatus.off);
-    // on fast a qr or link waits for tor too: the line says that
     expect(await handleHaloUriAdded('@wren', app: app), (
-      l10n.fastRoomsWaitForTor,
+      l10n.handleSearchNeedsTor,
       false,
     ));
     expect(engine.lookups, isEmpty);

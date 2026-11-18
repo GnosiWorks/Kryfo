@@ -250,13 +250,7 @@ void main() {
       test('adding by a handle with tor down says the line', () async {
         tor(false, route: mode != 'private');
         final (line, added) = await handleHaloUriAdded('@wren');
-        // off private a qr or a link waits for tor too: the line says so
-        expect(
-          line,
-          mode == 'private'
-              ? l10n.handleSearchNeedsTor
-              : l10n.fastRoomsWaitForTor,
-        );
+        expect(line, l10n.handleSearchNeedsTor);
         expect(added, isFalse);
         expect(engine.asks, isEmpty);
       });
