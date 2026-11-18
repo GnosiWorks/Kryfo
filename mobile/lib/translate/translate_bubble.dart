@@ -2,7 +2,8 @@
 // a bubble's words with a translate line under them, and the translation
 // in their place once made, marked as one. the line is there only for a
 // message in a language the person does not read, guessed with confidence,
-// with a few words to it. no chat handed in, no change
+// with a few words to it, or one the menu translated. no chat handed in, no
+// change
 import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:async';
 
@@ -17,7 +18,7 @@ import '../widgets/motion.dart' show kHouseCurve, kHouseTime, motionStill;
 import 'catalog.dart' show LangBundle;
 import 'chat_translation.dart';
 import 'downloads.dart' show DlPhase;
-import 'foreign.dart' show baseLang;
+import 'foreign.dart' show Offer, baseLang;
 import 'lang_names.dart';
 import 'pack_sheet.dart';
 import 'translate_menu.dart';
@@ -28,9 +29,11 @@ Future<void> askTranslate(
   BuildContext context,
   ChatTranslation chat,
   String key,
-  String text,
-) async {
-  final need = await chat.toggle(key, text);
+  String text, {
+  // the menu's, for a message that offers nothing by itself
+  Offer? asked,
+}) async {
+  final need = await chat.toggle(key, text, asked: asked);
   if (need == null || !context.mounted) return;
   await showPackSheet(
     context,
@@ -42,7 +45,7 @@ Future<void> askTranslate(
   if (!context.mounted) return;
   // the pack came while the sheet was up: the message the tap was for
   if (await chat.hub.blockFor(need.offer) == null) {
-    await chat.toggle(key, text);
+    await chat.toggle(key, text, asked: need.offer);
   }
 }
 
@@ -54,8 +57,12 @@ class TranslatedBody extends StatefulWidget {
   // when it came: the download offer shows only under the newest message
   // in its language. none, and every one offers
   final int? came;
-  // false for our own, a sticker, a search: the words as they are
+  // false for a sticker, a search: the words as they are
   final bool enabled;
+  // false for our own: a line only once the menu translated it
+  final bool offers;
+  // the line drawn for our own amber bubble
+  final bool onAmber;
   final Widget original;
   final Widget Function(String translated) translated;
   const TranslatedBody({
@@ -67,6 +74,8 @@ class TranslatedBody extends StatefulWidget {
     required this.original,
     required this.translated,
     this.enabled = true,
+    this.offers = true,
+    this.onAmber = false,
   });
 
   @override
@@ -86,11 +95,14 @@ class _TranslatedBodyState extends State<TranslatedBody> {
       builder: (context, _) {
         final key = widget.msgKey, text = widget.text;
         final m = chat.of(key, text);
-        final now = chat.offer(text);
+        final now = chat.offerAt(key, text, offers: widget.offers);
         final o = now == null ? null : (m.offer ?? now);
         if (o == null && !_hadFoot) return widget.original;
         _hadFoot = true;
-        if (o != null && m.phase == MsgPhase.idle && chat.autoOn(o)) {
+        if (o != null &&
+            widget.offers &&
+            m.phase == MsgPhase.idle &&
+            chat.autoOn(o)) {
           scheduleMicrotask(() => chat.autoFor(key, text));
         }
         final shown = o != null && m.phase == MsgPhase.shown && m.text != null;
@@ -135,6 +147,7 @@ class _TranslatedBodyState extends State<TranslatedBody> {
             ? null
             : switch (m.phase) {
                 MsgPhase.shown => _Foot(
+                  onAmber: widget.onAmber,
                   key: const ValueKey('tr-shown'),
                   icon: true,
                   lead: l10n.translateFrom(langName(o.seen)),
@@ -143,10 +156,12 @@ class _TranslatedBodyState extends State<TranslatedBody> {
                   onMenu: menu,
                 ),
                 MsgPhase.working => _Foot(
+                  onAmber: widget.onAmber,
                   key: const ValueKey('tr-working'),
                   lead: l10n.translateWorking,
                 ),
                 MsgPhase.failed => _Foot(
+                  onAmber: widget.onAmber,
                   key: const ValueKey('tr-failed'),
                   lead: l10n.translateFailed,
                   action: l10n.commonTryAgain,
@@ -156,6 +171,7 @@ class _TranslatedBodyState extends State<TranslatedBody> {
                 MsgPhase.idle when !here => null,
                 // the packs it needs are coming, or wait for wi-fi
                 MsgPhase.idle when got != null && got.busy => _Foot(
+                  onAmber: widget.onAmber,
                   key: const ValueKey('tr-getting'),
                   icon: true,
                   lead: l10n.translateLineDownloading(name),
@@ -163,6 +179,7 @@ class _TranslatedBodyState extends State<TranslatedBody> {
                   onMenu: menu,
                 ),
                 MsgPhase.idle when got?.phase == DlPhase.wifiNeeded => _Foot(
+                  onAmber: widget.onAmber,
                   key: const ValueKey('tr-wifi'),
                   icon: true,
                   lead: l10n.translateLineWaitsWifi(name),
@@ -171,6 +188,7 @@ class _TranslatedBodyState extends State<TranslatedBody> {
                 ),
                 // packs to fetch first: the offer says what and how much
                 MsgPhase.idle when size > 0 => _Foot(
+                  onAmber: widget.onAmber,
                   key: const ValueKey('tr-offer'),
                   icon: true,
                   action: l10n.translateOfferDownload(name, packSize(size)),
@@ -184,6 +202,7 @@ class _TranslatedBodyState extends State<TranslatedBody> {
                   closeLabel: l10n.translateBarNever(langName(o.seen)),
                 ),
                 MsgPhase.idle => _Foot(
+                  onAmber: widget.onAmber,
                   key: const ValueKey('tr-idle'),
                   icon: true,
                   action: l10n.translateAction,
@@ -252,8 +271,11 @@ class _Foot extends StatelessWidget {
   final VoidCallback? onMenu;
   final VoidCallback? onClose;
   final String? closeLabel;
+  // on our own amber bubble
+  final bool onAmber;
   const _Foot({
     super.key,
+    this.onAmber = false,
     this.lead,
     this.action,
     this.icon = false,
@@ -265,15 +287,16 @@ class _Foot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tint = onAmber ? HaloColors.onAmber : HaloColors.amberText;
     final quiet = HaloType.sans(
       size: 11.5,
-      color: HaloColors.text,
+      color: onAmber ? HaloColors.onAmber : HaloColors.text,
       height: 1.3,
     );
     final act = HaloType.sans(
       size: 11.5,
       weight: FontWeight.w600,
-      color: HaloColors.amberText,
+      color: tint,
       height: 1.3,
     );
     final row = Text.rich(
@@ -284,11 +307,7 @@ class _Foot extends StatelessWidget {
               alignment: PlaceholderAlignment.middle,
               child: Padding(
                 padding: const EdgeInsetsDirectional.only(end: 4),
-                child: Icon(
-                  Icons.translate_rounded,
-                  size: 13,
-                  color: HaloColors.amberText,
-                ),
+                child: Icon(Icons.translate_rounded, size: 13, color: tint),
               ),
             ),
           if (lead != null) TextSpan(text: lead, style: quiet),
@@ -342,11 +361,7 @@ class _Foot extends StatelessWidget {
             onTap: close,
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(10, 5, 6, 1),
-              child: Icon(
-                Icons.close_rounded,
-                size: 14,
-                color: HaloColors.amberText,
-              ),
+              child: Icon(Icons.close_rounded, size: 14, color: tint),
             ),
           ),
         ),

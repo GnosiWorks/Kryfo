@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the real chat screen: translate under their bubble and in its menu, none
-// on ours. the translator is a stand-in
+// the real chat screen: translate under their bubble, and in the menu of
+// every message, ours too. the translator is a stand-in
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -171,9 +171,66 @@ void main() {
     await settle(t, 10);
     expect(find.text(_zh), findsOneWidget);
 
-    // ours has no such entry
+    // ours has it too: english into english for this reader, which says so
     await openMenu(t, _ours);
-    expect(find.text(l10n.translateAction), findsNothing);
+    expect(find.text(l10n.translateAction), findsOneWidget);
+    expect(find.text(l10n.translateAlwaysChat), findsNothing);
+    await t.tap(find.text(l10n.translateAction));
+    await settle(t, 10);
+    expect(find.text(l10n.translateFailed), findsOneWidget);
+    expect(find.text(_ours), findsOneWidget);
+    await devClose(t);
+  });
+
+  testWidgets('a short message reads as the chat\'s language, from the menu, '
+      'and back', (t) async {
+    await m.insert('messages', {
+      'peer_id': _peer,
+      'direction': 'in',
+      'plaintext': '好的',
+      'msg_uid': 'u-short',
+      'sent_at': 3,
+    });
+    await open(t);
+    // too short to offer by itself: only the long one has a line
+    expect(rich(l10n.translateAction), findsOneWidget);
+    await openMenu(t, '好的');
+    expect(find.text(l10n.translateAction), findsOneWidget);
+    // the always and never rows stay with what offers by itself
+    expect(find.text(l10n.translateAlwaysChat), findsNothing);
+    await t.tap(find.text(l10n.translateAction));
+    await settle(t, 10);
+    expect(find.text('[en] 好的'), findsOneWidget);
+    expect(rich(l10n.translateFrom(l10n.translateLangZh)), findsOneWidget);
+    await t.tap(rich(l10n.translateShowOriginal));
+    await settle(t, 10);
+    expect(find.text('好的'), findsOneWidget);
+    // the menu again: translated again at once
+    await openMenu(t, '好的');
+    await t.tap(find.text(l10n.translateAction));
+    await settle(t, 10);
+    expect(find.text('[en] 好的'), findsOneWidget);
+    await devClose(t);
+  });
+
+  testWidgets('one of ours in another language translates from the menu, '
+      'on our own bubble', (t) async {
+    await m.insert('messages', {
+      'peer_id': _peer,
+      'direction': 'out',
+      'plaintext': _zhSoon,
+      'msg_uid': 'u-ours-zh',
+      'sent_at': 4,
+      'delivered': 1,
+    });
+    await open(t);
+    // ours offers nothing under it by itself
+    expect(rich(l10n.translateAction), findsOneWidget);
+    await openMenu(t, _zhSoon);
+    await t.tap(find.text(l10n.translateAction));
+    await settle(t, 10);
+    expect(find.text(_enSoon), findsOneWidget);
+    expect(rich(l10n.translateFrom(l10n.translateLangZh)), findsOneWidget);
     await devClose(t);
   });
 

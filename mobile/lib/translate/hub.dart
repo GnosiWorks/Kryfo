@@ -111,6 +111,27 @@ class TranslationHub extends ChangeNotifier {
     return o;
   }
 
+  // a message in [lang] the person asked to have translated from the menu:
+  // into the language they chose, or english when that is the message's
+  // own. null when translation is off or no model reads it into another
+  Offer? askedOffer(String lang) {
+    if (!on || lang.isEmpty) return null;
+    final from = baseLang(lang);
+    var to = targetFor(
+      lang,
+      catalog,
+      appLang: appLang(),
+      chosen: _settings.target,
+      mine: mine,
+    );
+    if (to == null && from != 'en' && catalog.route(from, 'en') != null) {
+      to = 'en';
+    }
+    if (to == null) return null;
+    final want = _settings.target.isEmpty ? appLang() : _settings.target;
+    return Offer(from, to, lang, to == 'zh' ? hantForm(want) : HantForm.none);
+  }
+
   // the packs an offer needs that are not on the phone yet
   List<LangBundle> missing(Offer o) => catalog.bundlesFor(
     catalog.route(o.from, o.to) ?? const [],

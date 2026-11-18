@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the real group screen: translate under their bubble and in its menu, none
-// on ours, the group's own always switch. the translator is a stand-in
+// the real group screen: translate under their bubble and in the menu of
+// every message, the group's own always switch. the translator is a stand-in
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -234,9 +234,9 @@ void main() {
     await settle(t);
     expect(f.store.settings.never, ['zh']);
 
-    // ours has none of them
+    // ours has Translate only
     await openMenu(t, _ours);
-    expect(find.text(l10n.translateAction), findsNothing);
+    expect(find.text(l10n.translateAction), findsOneWidget);
     expect(find.text(l10n.translateAlwaysChat), findsNothing);
     await close(t);
   });

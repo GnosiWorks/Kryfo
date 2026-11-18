@@ -2850,6 +2850,16 @@ class _ChatScreenState extends State<ChatScreen>
         ? translation.offer(trText)
         : null;
     final canTranslate = translation != null && trOffer != null;
+    // any message with words, ours too, while translation runs: Translate
+    // is always there for it
+    final canAsk =
+        translation != null &&
+        trText != null &&
+        trText.trim().isNotEmpty &&
+        !welcome &&
+        target.sticker == null &&
+        translation.hub.on &&
+        !translation.hub.locked;
     // a voice note copies its words while they show, as a text would
     final heard = target.msgUid != null && isVoiceName(target.fileName)
         ? _transcripts?.shownText(target.msgUid!)
@@ -2861,7 +2871,11 @@ class _ChatScreenState extends State<ChatScreen>
     final rows = welcome
         ? 1
         // the rows, Select among them
-        : (canTranslate ? 7 : 4) +
+        : (canTranslate
+                  ? 7
+                  : canAsk
+                  ? 5
+                  : 4) +
               (target.text.isNotEmpty && target.sticker == null ? 1 : 0) +
               (target.sticker == null ? 1 : 0) +
               (target.filePath != null && !isVoiceName(target.fileName)
@@ -3018,14 +3032,14 @@ class _ChatScreenState extends State<ChatScreen>
             _pick(target);
           },
         ),
-      if (canTranslate)
+      if (canTranslate || canAsk)
         MenuAction(
           icon: Icons.translate_rounded,
           label: translation.shown(trKey, trText!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () => dismiss(
-            then: () => askTranslate(context, translation, trKey, trText),
+            then: () => _translateAsked(translation, target, trKey, trText),
           ),
         ),
       // the translate line's own menu, in rows of their
@@ -3473,6 +3487,27 @@ class _ChatScreenState extends State<ChatScreen>
     if (mounted) setState(() => _messages.remove(m));
     unawaited(appState.refreshContacts());
     unawaited(_sendUnsendFrame(uid));
+  }
+
+  // the menu's Translate: a short message reads as the language its side
+  // of the chat mostly writes in
+  Future<void> _translateAsked(
+    ChatTranslation tr,
+    _Msg t,
+    String key,
+    String words,
+  ) async {
+    if (tr.shown(key, words)) return askTranslate(context, tr, key, words);
+    final side = [
+      for (final m in _messages)
+        if (m.direction == t.direction && m.sticker == null) m.text,
+    ];
+    final o = tr.menuOffer(words, side);
+    if (o == null) {
+      showHaloToast(context, l10n.translateFailed);
+      return;
+    }
+    await askTranslate(context, tr, key, words, asked: o);
   }
 
   Future<void> _unsendMessage(_Msg m) async {
@@ -10813,11 +10848,15 @@ class _Bubble extends StatelessWidget {
                                                         text: src ?? msg.text,
                                                         enabled:
                                                             src != null &&
-                                                            !isOut &&
                                                             query.isEmpty &&
                                                             msg.sticker ==
                                                                 null &&
                                                             !msg.welcome,
+                                                        offers: !isOut,
+                                                        onAmber:
+                                                            isOut &&
+                                                            msg.mediaPath ==
+                                                                null,
                                                         original: _body(
                                                           isOut,
                                                           image:

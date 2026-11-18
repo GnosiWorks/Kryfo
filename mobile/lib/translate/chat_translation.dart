@@ -80,6 +80,7 @@ class ChatTranslation extends ChangeNotifier {
     _autoTried.clear();
     _burnt.clear();
     _offerAt.clear();
+    _asked.clear();
     _kept = {};
     _keptRead = false;
   }
@@ -241,6 +242,7 @@ class ChatTranslation extends ChangeNotifier {
       _keptRead = false;
       _msgs.clear();
       _byAuto.clear();
+      _asked.clear();
     }
     if (!_keptRead && !hub.locked) unawaited(_readKept());
     final now = hub.chatAutoNow(chatId);
@@ -327,6 +329,7 @@ class ChatTranslation extends ChangeNotifier {
     _keptOriginal.remove(key);
     _autoTried.remove(key);
     _guesses.remove(was);
+    _asked.remove(key);
     _unkeep(key);
   }
 
@@ -341,6 +344,54 @@ class ChatTranslation extends ChangeNotifier {
     return hub.offerOf(_guesses[text] ??= hub.guess(text), text);
   }
 
+  // ones translated from the menu that would offer nothing by themselves:
+  // short, mixed, in a language the person reads, or their own
+  final Map<String, Offer> _asked = {};
+
+  // the menu's Translate, on any message with words: what it offers by
+  // itself, else its language when the guess is sure, else the language
+  // most of [side] is in. null when nothing reads it into another language
+  Offer? menuOffer(String text, Iterable<String> side) {
+    if (text.trim().isEmpty || hub.locked || !hub.on) return null;
+    final now = offer(text);
+    if (now != null) return now;
+    final lang = _sure(text) ?? mainLanguage(side);
+    return lang == null ? null : hub.askedOffer(lang);
+  }
+
+  // the language of [text] when there are words enough to tell
+  String? _sure(String text) {
+    if (!wordyEnough(text)) return null;
+    final g = _guesses[text] ??= hub.guess(text);
+    return g.lang.isEmpty || g.share < kForeignShare ? null : g.lang;
+  }
+
+  // the language most of [texts] are in, of those that say
+  String? mainLanguage(Iterable<String> texts) {
+    final counts = <String, int>{};
+    for (final t in texts) {
+      if (t.trim().isEmpty) continue;
+      final l = _sure(t);
+      if (l != null) counts[l] = (counts[l] ?? 0) + 1;
+    }
+    String? best;
+    var most = 0;
+    counts.forEach((l, n) {
+      if (n > most) {
+        best = l;
+        most = n;
+      }
+    });
+    return best;
+  }
+
+  // what the bubble shows a line for: the offer, or the one the menu took.
+  // [offers] false for their own: only what the menu took
+  Offer? offerAt(String key, String text, {bool offers = true}) {
+    if (hub.locked || !hub.on) return null;
+    return (offers ? offer(text) : null) ?? _asked[key];
+  }
+
   bool shown(String key, [String? text]) =>
       of(key, text).phase == MsgPhase.shown;
 
@@ -352,6 +403,7 @@ class ChatTranslation extends ChangeNotifier {
     _autoTried.remove(key);
     _guesses.remove(text);
     _burnt.add(key);
+    _asked.remove(key);
     _source.remove(key);
     _unkeep(key);
     if (_msgs.remove(key) != null && !_gone) notifyListeners();
@@ -371,7 +423,7 @@ class ChatTranslation extends ChangeNotifier {
 
   // the bubble's action and the menu's: translate, or back to the original.
   // what it needs first when a pack or the library is not there
-  Future<PackNeed?> toggle(String key, String text) async {
+  Future<PackNeed?> toggle(String key, String text, {Offer? asked}) async {
     if (hub.locked) return null;
     _byAuto.remove(key);
     final now = of(key, text);
@@ -385,8 +437,10 @@ class ChatTranslation extends ChangeNotifier {
       return null;
     }
     if (now.phase == MsgPhase.working) return null;
-    final o = offer(text);
+    final o = offer(text) ?? asked ?? _asked[key];
     if (o == null) return null;
+    // the menu's: our own bubbles show only these
+    if (asked != null || offer(text) == null) _asked[key] = o;
     _keptOriginal.remove(key);
     // made before and turned back: shown again at once
     if (now.text != null && now.offer == o) {
@@ -458,6 +512,7 @@ class ChatTranslation extends ChangeNotifier {
     _msgs.clear();
     _source.clear();
     _burnt.clear();
+    _asked.clear();
     _kept = {};
     hub.removeListener(_hubChanged);
     super.dispose();
