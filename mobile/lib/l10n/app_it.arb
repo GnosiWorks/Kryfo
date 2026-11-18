@@ -371,6 +371,7 @@
   "transportBridgePhase": "Fase",
   "bridgesAsleepBetweenCheckIns": "In pausa tra un controllo e l'altro",
   "bridgesThroughABridge": "Tramite un bridge",
+  "bridgesAskingForAFreshBridge": "Chiedo al Progetto Tor un nuovo bridge",
   "bridgesBuiltIn": "integrato",
   "transportBridgeMethod": "Metodo",
   "bridgesPointAtTheBridge": "Inquadra il codice QR del bridge",

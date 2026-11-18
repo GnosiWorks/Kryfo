@@ -371,6 +371,7 @@
   "transportBridgePhase": "Етап",
   "bridgesAsleepBetweenCheckIns": "Спить між перевірками",
   "bridgesThroughABridge": "Через міст",
+  "bridgesAskingForAFreshBridge": "Просимо в проєкту Tor новий міст",
   "bridgesBuiltIn": "вбудований",
   "transportBridgeMethod": "Спосіб",
   "bridgesPointAtTheBridge": "Наведи камеру на QR-код моста",

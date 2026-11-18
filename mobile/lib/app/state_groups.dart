@@ -21,8 +21,8 @@ extension AppStateGroups on AppState {
   // where a member list seats each of its people. one whose words are held
   // here on another key than the list gives them is someone else, on an id
   // of their own as a first contact under those words would be: whoever
-  // holds the words keeps their row and gets no seat from the list. a room
-  // seats keys, not words
+  // holds the words keeps their row and gets no seat from the list, and so
+  // does the decoy. a room seats keys, not words
   Future<Map<String, String>> _seats(
     List<Map<String, String>>? people,
     HaloDb db, {
@@ -41,7 +41,8 @@ extension AppStateGroups on AppState {
         row: db.getContact,
       );
       if ((held != null && !_eqBytes(held, key)) ||
-          (held == null && await _tombedArriving(h))) {
+          (held == null && await _tombedArriving(h)) ||
+          _decoyWords(h)) {
         out[h] = unboundIdOf(key);
       }
     }
@@ -159,6 +160,25 @@ extension AppStateGroups on AppState {
     unawaited(_ctlLane(d, groupId, member, force: true));
   }
 
+  // whether a group's admin word from [sender] is heard: the stranger gate
+  // a 1:1 frame meets, for a group. never my own words, never on a first
+  // contact's opener and never while they wait in requests, unless
+  // accepted or introduced. one met in a group or whose chat was deleted
+  // asked for nothing and is heard
+  Future<bool> _adminMaySay(
+    String sender,
+    HaloDb db, {
+    required bool opener,
+  }) async {
+    if (ownWords(sender)) return false;
+    if (await db.isAccepted(sender) || await db.isVouched(sender)) {
+      return true;
+    }
+    if (opener) return false;
+    if (!await db.askedBefore(sender)) return true;
+    return ((await db.getContact(sender))?['archived'] as int? ?? 0) == 1;
+  }
+
   Future<void> _applyGroupControl(
     String senderHaloId,
     UnwrappedMessage env,
@@ -170,10 +190,15 @@ extension AppStateGroups on AppState {
     final gc = env.groupControl!;
     final groupId = env.groupId;
     if (groupId == null) return;
+    // my own controls never come off the wire
+    if (ownWords(senderHaloId)) return;
     // a group here already takes its controls from its admin alone; a
     // room's admin is its creator's key. leave speaks only for its sender
     final exists = await db.groupExists(groupId);
-    final fromAdmin = exists && senderHaloId == await db.groupAdminId(groupId);
+    final fromAdmin =
+        exists &&
+        senderHaloId == await db.groupAdminId(groupId) &&
+        await _adminMaySay(senderHaloId, db, opener: opener);
     // an admin who left speaks for the group no more
     Future<bool> adminHere() async =>
         (await db.getGroupMembers(groupId)).contains(senderHaloId);

@@ -6899,6 +6899,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bridgesThroughABridge => 'عبر جسر';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'جارٍ طلب جسر جديد من مشروع Tor';
+
+  @override
   String get bridgesBuiltIn => 'مدمج';
 
   @override

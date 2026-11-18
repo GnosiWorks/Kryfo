@@ -6721,6 +6721,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bridgesThroughABridge => 'ब्रिज से होकर';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Tor Project से नया ब्रिज माँग रहे हैं';
+
+  @override
   String get bridgesBuiltIn => 'पहले से मौजूद';
 
   @override

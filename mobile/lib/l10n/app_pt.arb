@@ -371,6 +371,7 @@
   "transportBridgePhase": "Fase",
   "bridgesAsleepBetweenCheckIns": "Em repouso entre consultas",
   "bridgesThroughABridge": "Por uma ponte",
+  "bridgesAskingForAFreshBridge": "Pedindo ao Projeto Tor uma ponte nova",
   "bridgesBuiltIn": "integrada",
   "transportBridgeMethod": "Método",
   "bridgesPointAtTheBridge": "Aponte para o código QR da ponte",

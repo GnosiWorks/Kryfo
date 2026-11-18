@@ -9031,6 +9031,10 @@
     "description": "widgets/tor_boot_splash.dart"
   },
   "bridgesThroughABridge": "Through a bridge",
+  "bridgesAskingForAFreshBridge": "Asking the Tor Project for a fresh bridge",
+  "@bridgesAskingForAFreshBridge": {
+    "description": "bridge_mode.dart: tor connected, asking moat for fresh webtunnel lines"
+  },
   "bridgesBuiltIn": "built-in",
   "@bridgesPasteOrScanALine": {
     "description": "screens/bridges_screen.dart"

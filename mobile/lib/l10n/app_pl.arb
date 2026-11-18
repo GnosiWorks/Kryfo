@@ -1904,6 +1904,7 @@
   "transportBridgePhase": "Faza",
   "bridgesAsleepBetweenCheckIns": "Śpi między sprawdzeniami",
   "bridgesThroughABridge": "Przez mostek",
+  "bridgesAskingForAFreshBridge": "Proszę Tor Project o nowy mostek",
   "bridgesBuiltIn": "wbudowany",
   "bridgesPasteOrScanALineDesk": "Wklej linię od Tor Project albo od kogoś, komu ufasz.",
   "bridgesDetails": "Szczegóły",

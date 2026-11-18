@@ -72,6 +72,8 @@ type ltJamTor struct {
 
 	jam      atomic.Bool
 	jamDelay time.Duration
+	// a stalled tor: a stream asked is taken and never answered
+	hole atomic.Bool
 	// circuits being built while jammed
 	pending chan struct{}
 }
@@ -139,6 +141,16 @@ func (s *ltJamTor) serve(c net.Conn) {
 	}
 	s.askedBy[kind]++
 	s.mu.Unlock()
+	if s.hole.Load() {
+		s.mu.Lock()
+		s.clients[c] = "held"
+		s.mu.Unlock()
+		io.Copy(io.Discard, br)
+		s.mu.Lock()
+		delete(s.clients, c)
+		s.mu.Unlock()
+		return
+	}
 	if s.jam.Load() {
 		// a circuit through a jammed guard: one of tor's pending slots, for
 		// as long as the guard takes
@@ -257,6 +269,13 @@ func (c *ltJamChild) setJam(on bool) {
 	}
 }
 func (c *ltJamChild) cut() { c.get("/cut", nil) }
+func (c *ltJamChild) setHole(on bool) {
+	if on {
+		c.get("/hole?on=1", nil)
+	} else {
+		c.get("/hole?on=0", nil)
+	}
+}
 func (c *ltJamChild) byKind() map[string]int {
 	m := map[string]int{}
 	c.get("/kind", &m)
@@ -288,6 +307,7 @@ func TestLtJamChild(t *testing.T) {
 	go ltAccept(ln, &s.errs, s.serve)
 	mux := http.NewServeMux()
 	mux.HandleFunc("/jam", func(w http.ResponseWriter, r *http.Request) { s.jam.Store(r.URL.Query().Get("on") == "1") })
+	mux.HandleFunc("/hole", func(w http.ResponseWriter, r *http.Request) { s.hole.Store(r.URL.Query().Get("on") == "1") })
 	mux.HandleFunc("/cut", func(w http.ResponseWriter, r *http.Request) { s.cut() })
 	mux.HandleFunc("/kind", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.byKind()) })
 	mux.HandleFunc("/take", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.take()) })
@@ -409,6 +429,12 @@ func TestLoadTor(t *testing.T) {
 		t.Fail()
 	}
 	note("n=%d private relay=%s jam=%s jam circuits %s within=%s", n, bin, jamFor, tr.ms, within)
+	// LT_NOHEAL=1: the route watch as dev-062 has it, none of torhealth's steps
+	if os.Getenv("LT_NOHEAL") == "1" {
+		torStallFails, onionStuckFails = 1<<30, 1<<30
+		torHungDials = 1 << 30
+		note("torhealth steps off (dev-062's route watch)")
+	}
 
 	// the same addresses and backlog as TestLoadRelay
 	me := testMain()
@@ -534,7 +560,9 @@ func TestLoadTor(t *testing.T) {
 	peaks := &ltPeaks{}
 	go peaks.watch(ctx)
 
+	bound := within
 	waitIn := func(phase string, from time.Time, marks []string) {
+		within := bound
 		end := from.Add(within)
 		for {
 			left := in.missing(marks)
@@ -562,7 +590,7 @@ func TestLoadTor(t *testing.T) {
 		}
 	}
 	cpu0, wall0 := ltCPU(), time.Now()
-	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {15, 120}}
+	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {15, 120}, "3 stall": {15, 120}}
 	tally := func(phase string) {
 		v := tr.take()
 		fds, gor := peaks.take()
@@ -639,6 +667,102 @@ func TestLoadTor(t *testing.T) {
 	time.Sleep(30 * time.Second)
 	note("2 jam: streams through tor after the settle, by where: %v", tr.byKind())
 	tally("2b after the jam")
+
+	// 3: tor stalls, the redmi's spell: every stream cut, every new one
+	// taken and never answered, until a bounce. the route watch decides
+	// the bounce (its seam here cuts and heals the stand-in, as a bounce
+	// that gets new guard connections does). LT_NOHEAL=1: without the
+	// stall rule, as dev-062 decides
+	if os.Getenv("LT_STALL") != "0" {
+		statusMu.Lock()
+		torStatus, bootstrapPct = "reachable", 100
+		statusMu.Unlock()
+		routeNoteOK()
+		var bounceAt atomic.Int64
+		t3 := time.Now()
+		// LT_STICKY=1: the guard stays bad across the bounce, as on a real
+		// tor (TOR-BULLETPROOF run 1 phase B): the bounce cuts what was
+		// open, and tor finds the next guard by itself 2 min later
+		sticky := os.Getenv("LT_STICKY") == "1"
+		rescueBounce = func(why string) {
+			if !bounceAt.CompareAndSwap(0, time.Now().UnixNano()) {
+				return
+			}
+			note("3 stall: bounce (%s) %s after the stall began, sticky %t", why, time.Since(t3).Round(time.Second), sticky)
+			routeBump()
+			tr.cut()
+			if sticky {
+				time.AfterFunc(2*time.Minute, func() { tr.setHole(false) })
+			} else {
+				tr.setHole(false)
+			}
+			relayClearBenches()
+			kickRelays()
+		}
+		defer func() { rescueBounce = func(why string) { reconnectTorFor(why) } }()
+		startRouteWatch()
+		tr.setHole(true)
+		tr.cut()
+		// the cut must take before the clock means anything: the stand-in's
+		// control can lag at 2,000
+		for i := 0; ; i++ {
+			open := 0
+			for k, n := range tr.byKind() {
+				if k != "held" {
+					open += n
+				}
+			}
+			if open == 0 {
+				break
+			}
+			if i >= 30 {
+				fail("3 stall: %d streams still open after the cut", open)
+				break
+			}
+			tr.cut()
+			time.Sleep(time.Second)
+		}
+		t3 = time.Now()
+		// the pill as the app reads it, every second
+		var notOK, okBefore atomic.Int64
+		var firstIn, okAgain atomic.Int64
+		pctx, pstop := context.WithCancel(ctx)
+		go func() {
+			for pctx.Err() == nil {
+				time.Sleep(time.Second)
+				ok := routeOK()
+				if !ok {
+					notOK.Add(1)
+				} else if bounceAt.Load() == 0 && time.Since(t3) > 30*time.Second {
+					okBefore.Add(1)
+				}
+				if ok && firstIn.Load() != 0 && okAgain.Load() == 0 {
+					okAgain.Store(time.Now().UnixNano())
+				}
+			}
+		}()
+		marks, evs := someOf(10)
+		ltSeed(t, evs, r1.direct(), r2.direct())
+		bound = 15 * time.Minute
+		go func() {
+			for pctx.Err() == nil && firstIn.Load() == 0 {
+				if in.missing(marks) < len(marks) {
+					firstIn.Store(time.Now().UnixNano())
+				}
+				time.Sleep(200 * time.Millisecond)
+			}
+		}()
+		waitIn("3 stall, every tenth address", t3, marks)
+		pstop()
+		if f := firstIn.Load(); f != 0 {
+			note("3 stall: first message in %s after the stall began", time.Duration(f-t3.UnixNano()).Round(100*time.Millisecond))
+		}
+		if a := okAgain.Load(); a != 0 {
+			note("3 stall: pill ready %s after the first message", time.Duration(a-firstIn.Load()).Round(100*time.Millisecond))
+		}
+		note("3 stall: pill not ready %d s; ready while stalled (past 30 s, before the bounce) %d s", notOK.Load(), okBefore.Load())
+		tally("3 stall")
+	}
 	cancel()
 
 	if p := os.Getenv("LT_OUT"); p != "" {

@@ -1898,6 +1898,7 @@
   "transportBridgePhase": "चरण",
   "bridgesAsleepBetweenCheckIns": "जाँचों के बीच सोया हुआ",
   "bridgesThroughABridge": "ब्रिज से होकर",
+  "bridgesAskingForAFreshBridge": "Tor Project से नया ब्रिज माँग रहे हैं",
   "bridgesBuiltIn": "पहले से मौजूद",
   "bridgesDetails": "विवरण",
   "transportBridgeMode": "ब्रिज",
