@@ -10633,16 +10633,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get voiceNotNow => 'فعلاً نه';
 
   @override
-  String get linkCheckTitle => 'در حال بررسی اینکه این رایانه هنوز پیوند خورده است';
-
-  @override
-  String get linkCheckLine => 'Kryfo اول تازه‌ترین فهرست دستگاه‌های گوشی‌تان را می‌خواند. گفتگوهایتان بلافاصله بعد از آن باز می‌شوند.';
-
-  @override
   String get linkCheckWaitLine => 'ارسال منتظر می‌ماند تا پیوند این رایانه تأیید شود.';
-
-  @override
-  String get linkCheckOpenAnyway => 'به هر حال باز کن';
 
   @override
   String get unlinkedTitle => 'این دستگاه جدا شد';
@@ -11907,4 +11898,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get backupTipPill => 'هر از گاهی یک نسخه‌ی پشتیبان بگیرید، برای وقتی که اتفاقی بیفتد';
+
+  @override
+  String get linkCheckPillChecking => 'در حال بررسی پیوند…';
+
+  @override
+  String get linkCheckPillRetrying => 'بررسی نشد، تلاش دوباره';
 }

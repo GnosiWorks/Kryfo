@@ -2472,7 +2472,7 @@ void main() {
     expect(wipes, 1);
     expect(deviceUnlinked.value, LinkedEnd.removed);
     expect(await linkedStandingForTest(), LinkedEnd.removed);
-    // the gate stood until the wipe, and nothing was let go
+    // checking until the wipe, and nothing was let go
     expect(seen, everyElement(LinkCheckStage.checking));
     expect(linkCheck.value, LinkCheckStage.checking);
     expect(linkSendsHeld, isTrue);

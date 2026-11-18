@@ -1693,8 +1693,8 @@ extension AppStateArrivals on AppState {
     required String body,
     String? msgUid,
   }) async {
-    // a linked computer's gate is up: no chat shows yet, here either
-    if (linkCheck.value == LinkCheckStage.checking) return;
+    // a linked computer not confirmed yet: nothing pops up
+    if (linkSendsHeld) return;
     try {
       // a wipe under way: nothing rings
       if (haloWiping) return;

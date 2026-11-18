@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a linked computer whose start check has not confirmed it sends nothing:
-// its texts, edits, pins, reactions and receipts wait, the gate up or the
-// chats read only, and the wire turns anything else down. confirmed, each
+// its texts, edits, pins, reactions and receipts wait, checking or
+// retrying, and the wire turns anything else down. confirmed, each
 // goes once. a removal holds it all again at once, for good. the database
 // methods are the real ones over rows kept in maps; the wire and signal
 // are stand-ins
@@ -177,8 +177,8 @@ void main() {
 
   int tries(String table) => (mem.rows(table).single['tries'] as int?) ?? 0;
 
-  test('the gate up, then the chats read only: nothing goes and no try is '
-      'used; confirmed, each goes once', () async {
+  test('checking, then retrying: nothing goes and no try is used; '
+      'confirmed, each goes once', () async {
     await queued();
     for (final stage in LinkCheckStage.values) {
       linkCheck.value = stage;
@@ -212,16 +212,15 @@ void main() {
     expect(mem.rows('messages').single['sent'], 1);
   });
 
-  test('open anyway: the chats read only, every send still held, and a '
-      'removal read later still wipes', () async {
+  test('retrying: every send still held, and a removal read later still '
+      'wipes', () async {
     linkedDevicesForTest = true;
     linkedRoleForTest = true;
     await queued();
     linkCheck.value = LinkCheckStage.checking;
     engineSendHold(true);
     final heldBefore = engineHeld.length;
-    linkCheckOpenAnyway();
-    expect(linkCheck.value, LinkCheckStage.readOnly);
+    linkCheck.value = LinkCheckStage.retrying;
     expect(linkSendsHeld, isTrue);
     expect(app.everydayHeld, isTrue);
     // the engine's hold is not let go by it
@@ -231,14 +230,8 @@ void main() {
     await settle();
     expect(io.sent, isEmpty);
     expect(await const AppIo().relaySend(0, 'x', 'c'), 'error: held');
-    // it never undoes a confirm or turns a confirmed start back
-    linkCheck.value = null;
-    linkCheckOpenAnyway();
-    expect(linkCheck.value, isNull);
 
     // the check goes on behind it: a removal it reads wipes
-    linkCheck.value = LinkCheckStage.checking;
-    linkCheckOpenAnyway();
     final removed = <LinkedEnd>[];
     var turns = 0;
     await LinkCheck(
@@ -254,7 +247,7 @@ void main() {
       wait: (_) async {},
     ).run();
     expect(removed, [LinkedEnd.removed]);
-    expect(linkCheck.value, LinkCheckStage.readOnly);
+    expect(linkCheck.value, LinkCheckStage.retrying);
     expect(linkSendsHeld, isTrue);
   });
 
@@ -265,7 +258,7 @@ void main() {
     expect(await wire.onionSend('o', 'c'), 'error: held');
     expect(await wire.typingSend('o', 'c'), 'error: held');
     expect(await wire.firstContactSend(0, 'x', 'f', 'c'), 'error: held');
-    linkCheck.value = LinkCheckStage.readOnly;
+    linkCheck.value = LinkCheckStage.retrying;
     expect(await wire.firstContactSend(0, 'x', 'f', 'c'), 'error: held');
     expect(await wire.relaySend(0, 'x', 'c'), 'error: held');
   });

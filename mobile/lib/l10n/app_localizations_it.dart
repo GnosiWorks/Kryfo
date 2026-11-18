@@ -10651,16 +10651,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get voiceNotNow => 'Non ora';
 
   @override
-  String get linkCheckTitle => 'Verifica che questo computer sia ancora collegato';
-
-  @override
-  String get linkCheckLine => 'Kryfo legge prima l’elenco dei dispositivi più recente del tuo telefono. Le tue chat si aprono subito dopo.';
-
-  @override
   String get linkCheckWaitLine => 'L’invio attende la conferma che questo computer è collegato.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Apri comunque';
 
   @override
   String get unlinkedTitle => 'Questo dispositivo è scollegato';
@@ -11929,4 +11920,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Fai un backup ogni tanto, nel caso succeda qualcosa';
+
+  @override
+  String get linkCheckPillChecking => 'Verifica del collegamento…';
+
+  @override
+  String get linkCheckPillRetrying => 'Verifica non riuscita, nuovo tentativo';
 }

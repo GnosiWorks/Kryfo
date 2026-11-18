@@ -18478,29 +18478,11 @@ abstract class AppLocalizations {
   /// **'Not now'**
   String get voiceNotNow;
 
-  /// screens/link_check_screen.dart: the title while a linked computer checks at its start that its phone still lists it
-  ///
-  /// In en, this message translates to:
-  /// **'Checking this computer is still linked'**
-  String get linkCheckTitle;
-
-  /// screens/link_check_screen.dart: the line under the title: what it waits for, and that the chats open next
-  ///
-  /// In en, this message translates to:
-  /// **'Kryfo reads your phone\'s latest list of devices first. Your chats open right after.'**
-  String get linkCheckLine;
-
-  /// widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet
+  /// devices_ask_app.dart: said when a linked computer asks its phone for something before it is confirmed as linked
   ///
   /// In en, this message translates to:
   /// **'Sending waits until this computer is confirmed as linked.'**
   String get linkCheckWaitLine;
-
-  /// screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms
-  ///
-  /// In en, this message translates to:
-  /// **'Open anyway'**
-  String get linkCheckOpenAnyway;
 
   /// screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself
   ///
@@ -20649,6 +20631,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Make a backup every now and then, in case anything happens'**
   String get backupTipPill;
+
+  /// widgets/link_check_pill.dart: the small pill in a linked computer's title bar while it checks with its phone that it is still linked; the chats are open meanwhile, sending waits
+  ///
+  /// In en, this message translates to:
+  /// **'Checking link…'**
+  String get linkCheckPillChecking;
+
+  /// widgets/link_check_pill.dart: the same pill when the check could not finish yet (offline, a slow relay); it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check, retrying'**
+  String get linkCheckPillRetrying;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

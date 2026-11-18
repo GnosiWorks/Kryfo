@@ -10644,16 +10644,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceNotNow => 'Not now';
 
   @override
-  String get linkCheckTitle => 'Checking this computer is still linked';
-
-  @override
-  String get linkCheckLine => 'Kryfo reads your phone\'s latest list of devices first. Your chats open right after.';
-
-  @override
   String get linkCheckWaitLine => 'Sending waits until this computer is confirmed as linked.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Open anyway';
 
   @override
   String get unlinkedTitle => 'This device is unlinked';
@@ -11922,4 +11913,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Make a backup every now and then, in case anything happens';
+
+  @override
+  String get linkCheckPillChecking => 'Checking link…';
+
+  @override
+  String get linkCheckPillRetrying => 'Couldn\'t check, retrying';
 }

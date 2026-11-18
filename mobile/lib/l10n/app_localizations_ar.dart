@@ -10875,16 +10875,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get voiceNotNow => 'ليس الآن';
 
   @override
-  String get linkCheckTitle => 'نتحقق من أن هذا الحاسوب ما زال مرتبطًا';
-
-  @override
-  String get linkCheckLine => 'يقرأ Kryfo أولًا أحدث قائمة أجهزة من هاتفك، ثم تفتح محادثاتك مباشرة.';
-
-  @override
   String get linkCheckWaitLine => 'ينتظر الإرسال حتى يتأكد أن هذا الحاسوب ما زال مرتبطًا.';
-
-  @override
-  String get linkCheckOpenAnyway => 'افتح على أي حال';
 
   @override
   String get unlinkedTitle => 'فُصل هذا الجهاز';
@@ -12167,4 +12158,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupTipPill => 'اصنع نسخة احتياطية بين حين وآخر، تحسّبًا لأي طارئ';
+
+  @override
+  String get linkCheckPillChecking => 'جارٍ التحقق من الربط…';
+
+  @override
+  String get linkCheckPillRetrying => 'تعذّر التحقق، تُعاد المحاولة';
 }

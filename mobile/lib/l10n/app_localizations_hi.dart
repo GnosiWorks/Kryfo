@@ -10638,16 +10638,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get voiceNotNow => 'अभी नहीं';
 
   @override
-  String get linkCheckTitle => 'जाँच रहे हैं कि यह कंप्यूटर अब भी जुड़ा है';
-
-  @override
-  String get linkCheckLine => 'Kryfo पहले आपके फ़ोन की सबसे नई डिवाइस सूची पढ़ता है। उसके ठीक बाद आपकी चैट खुलती हैं।';
-
-  @override
   String get linkCheckWaitLine => 'भेजना तब तक रुका है जब तक पुष्टि न हो जाए कि यह कंप्यूटर जुड़ा है।';
-
-  @override
-  String get linkCheckOpenAnyway => 'फिर भी खोलें';
 
   @override
   String get unlinkedTitle => 'यह डिवाइस अलग हो गया है';
@@ -11915,4 +11906,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backupTipPill => 'समय-समय पर बैकअप बना लें, ताकि कुछ हो जाए तो काम आए';
+
+  @override
+  String get linkCheckPillChecking => 'लिंक जाँचा जा रहा है…';
+
+  @override
+  String get linkCheckPillRetrying => 'जाँच नहीं हो सकी, फिर से कोशिश';
 }
