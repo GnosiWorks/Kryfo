@@ -17,6 +17,7 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/main.dart' show AppIo, HaloDb;
 import 'package:kryfo/notifications.dart';
 import 'package:kryfo/profile_photo.dart' show photoBook;
+import 'package:kryfo/wipe.dart' show haloWiping;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Shade extends AndroidFlutterLocalNotificationsPlugin {
@@ -156,6 +157,22 @@ void main() {
       msgUid: 'u1',
     );
     expect(shade.shown.single.d.largeIcon, isNull);
+  });
+
+  // review R5: a wipe's last word may wait on the network a while; what
+  // still arrives meanwhile rings nothing
+  test('nothing rings while a wipe runs', () async {
+    final shade = _start(prefs: {'notif_hide_content': false});
+    haloWiping = true;
+    addTearDown(() => haloWiping = false);
+    await const AppIo().notify(
+      title: 'Bob Marsh',
+      body: 'hi',
+      payload: 'bob',
+      on: _Tags(),
+      msgUid: 'u1',
+    );
+    expect(shade.shown, isEmpty);
   });
 
   test('a hidden chat rings without its name or words, previews on', () async {

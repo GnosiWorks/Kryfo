@@ -1696,6 +1696,8 @@ extension AppStateArrivals on AppState {
     // a linked computer's gate is up: no chat shows yet, here either
     if (linkCheck.value == LinkCheckStage.checking) return;
     try {
+      // a wipe under way: nothing rings
+      if (haloWiping) return;
       if (answered) {
         await _bell.chat(
           chatId: id,
