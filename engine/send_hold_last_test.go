@@ -82,3 +82,11 @@ func TestALastWordGoesPastTheHoldAlone(t *testing.T) {
 	}
 	refused("past the most", nostrSendLast(dvA5, phone, "word", false))
 }
+
+// the app checks a word's size against its own copy, kLastWordMost
+// (engine.dart): both say 8192
+func TestLastWordMostIsTheAppsNumber(t *testing.T) {
+	if lastWordMost != 8192 {
+		t.Fatalf("lastWordMost %d: change kLastWordMost in engine.dart too", lastWordMost)
+	}
+}

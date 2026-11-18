@@ -2587,6 +2587,8 @@ void main() {
     // the engine gets it, inside what the engine takes as a last word
     expect(opener, isTrue);
     expect(padRumor(cipher).length, lessThanOrEqualTo(kLastWordMost));
+    // the engine's lastWordMost, as its test names it too
+    expect(kLastWordMost, 8192);
     expect(spy.plain, 0);
     // nothing let go: the check still holds, here and in the engine
     expect(linkCheck.value, LinkCheckStage.checking);
