@@ -729,6 +729,11 @@ extension AppStateArrivals on AppState {
       } else {
         await db.addReaction(r.targetUid, senderHaloId, r.emoji, at: arrivedAt);
       }
+      // a reaction to a message of ours shows it reached them, whether or
+      // not its receipt did
+      if (where.$2 == null) {
+        await db.markDelivered(r.targetUid, from: senderHaloId);
+      }
       await oweReplay(db, r, senderHaloId);
       changed();
       return to;
@@ -1480,6 +1485,12 @@ extension AppStateArrivals on AppState {
     // their own and are handled before any gate on the far side.
     if (!isGroup && !unsealing && uid != null && senderHaloId != myId) {
       unawaited(_sendDeliveryReceipt(senderHaloId, uid));
+    }
+    // and a reply to a message of ours shows that one reached them,
+    // whether or not its receipt did
+    final quoted = env.replyTo;
+    if (!isGroup && quoted != null && senderHaloId != myId) {
+      await db.markDelivered(quoted, from: senderHaloId);
     }
     // notification context: for groups, title = group name and body
     // prefixes the sender. payload uses "group:<id>" so tap-to-open can

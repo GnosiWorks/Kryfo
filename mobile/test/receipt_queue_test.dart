@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a delivery receipt is queued before it goes and dropped once a route took
 // it, so one that found no route (a check-in's tor going back to sleep, a
-// bridge dropping) goes again from the queue. the database methods are the
-// real ones over rows kept in maps; the wire and signal are stand-ins
+// bridge dropping) goes again from the queue. on the sender's side a reply
+// or a reaction to a message of ours ticks it delivered too, whether or not
+// its receipt came. the database methods are the real ones over rows kept
+// in maps; the wire and signal are stand-ins
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -28,6 +30,7 @@ import 'arrival_fakes.dart';
 import 'mem_db.dart';
 
 const _bob = 'bob-who-writes';
+const _carol = 'carol-elsewhere';
 
 class _Rows extends HaloDb {
   _Rows(this.mem);
@@ -51,6 +54,18 @@ Future<void> _person(MemDb mem, String id) => mem.insert('contacts', {
   'blocked': 0,
 });
 
+// a message of ours that went and has no receipt yet
+Future<void> _sent(MemDb mem, String uid, String peer) =>
+    mem.insert('messages', {
+      'peer_id': peer,
+      'direction': 'out',
+      'plaintext': 'text $uid',
+      'sent_at': 1,
+      'msg_uid': uid,
+      'sent': 1,
+      'delivered': 0,
+    });
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory docs;
@@ -72,6 +87,7 @@ void main() {
     db = _Rows(mem);
     io = ArrivalIo();
     await _person(mem, _bob);
+    await _person(mem, _carol);
     final router = VaultRouter(ArrivalStore(), ArrivalSeal());
     await router.load();
     app = AppState(io: io, router: router)
@@ -89,6 +105,11 @@ void main() {
     for (final r in mem.rows('frames_out'))
       if (r['kind'] == kFrameReceipt) r,
   ];
+
+  int delivered(String uid) =>
+      (mem.rows('messages').singleWhere((r) => r['msg_uid'] == uid)['delivered']
+          as int?) ??
+      0;
 
   Future<void> arrive(
     String cipher,
@@ -168,5 +189,41 @@ void main() {
     }
     await db.unsentFrames(now: now);
     expect([for (final r in receipts()) r['msg_uid']], ['r2']);
+  });
+
+  test('a reply to a message of ours ticks it delivered', () async {
+    await _sent(mem, 'o1', _bob);
+    final re = await wrapMessage(
+      'got your photo',
+      msgUid: 'in2',
+      replyTo: 'o1',
+      sender: asSender(_bob),
+    );
+    await arrive('c2', re);
+    expect(delivered('o1'), 1);
+  });
+
+  test('a reaction to a message of ours ticks it delivered', () async {
+    await _sent(mem, 'o2', _bob);
+    final like = await wrapMessage(
+      '',
+      reaction: const ReactionFrame(targetUid: 'o2', emoji: '👍'),
+      sender: asSender(_bob),
+    );
+    await arrive('c3', like);
+    expect(delivered('o2'), 1);
+  });
+
+  test('a reply naming a message that went to someone else ticks '
+      'nothing', () async {
+    await _sent(mem, 'o3', _carol);
+    final re = await wrapMessage(
+      'not yours',
+      msgUid: 'in3',
+      replyTo: 'o3',
+      sender: asSender(_bob),
+    );
+    await arrive('c4', re);
+    expect(delivered('o3'), 0);
   });
 }
