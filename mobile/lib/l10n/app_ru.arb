@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{Пока ничего не скрывать} one{Скрыть {count} чат} few{Скрыть {count} чата} many{Скрыть {count} чатов} other{Скрыть {count} чата}}",
   "flowVaultPickEmpty": "Пока нет чатов, которые можно скрыть.",
   "flowVaultBackupTitle": "Сделать резервную копию сейчас?",
+  "flowBackupFirst": "Сначала сделать резервную копию?",
   "flowVaultBackupLine": "Резервная копия, сделанная сейчас, сохранит и скрытые чаты, под своей парольной фразой. Если ты забудешь PIN-код скрытых чатов, это единственный путь к ним.",
   "flowVaultBackupNow": "Сделать копию",
   "flowVaultNotNow": "Не сейчас",

@@ -7585,6 +7585,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultBackupTitle => '现在备份吗？';
 
   @override
+  String get flowBackupFirst => '先备份一下吗？';
+
+  @override
   String get flowVaultBackupLine => '现在做的备份也包含你的隐藏聊天，用它自己的密码短语保护。如果你忘了隐藏聊天 PIN，这是找回它们的唯一办法。';
 
   @override
@@ -19426,6 +19429,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get flowVaultBackupTitle => '現在備份嗎？';
+
+  @override
+  String get flowBackupFirst => '先備份一下嗎？';
 
   @override
   String get flowVaultBackupLine => '現在做的備份也包含你的隱藏聊天，用它自己的密碼短語保護。如果你忘了隱藏聊天 PIN，這是找回它們的唯一辦法。';

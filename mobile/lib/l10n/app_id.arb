@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{Lewati dulu} other{Sembunyikan {count} obrolan}}",
   "flowVaultPickEmpty": "Belum ada obrolan untuk disembunyikan.",
   "flowVaultBackupTitle": "Buat cadangan sekarang?",
+  "flowBackupFirst": "Buat cadangan dulu?",
   "flowVaultBackupLine": "Cadangan yang dibuat sekarang juga memuat obrolan tersembunyimu, dengan frasa sandi sendiri. Kalau kamu lupa PIN obrolan tersembunyi, hanya itu jalan untuk mendapatkannya kembali.",
   "flowVaultBackupNow": "Buat cadangan",
   "flowVaultNotNow": "Nanti saja",

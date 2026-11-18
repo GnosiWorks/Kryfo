@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{暫不隱藏} other{隱藏 {count} 個聊天}}",
   "flowVaultPickEmpty": "還沒有可以隱藏的聊天。",
   "flowVaultBackupTitle": "現在備份嗎？",
+  "flowBackupFirst": "先備份一下嗎？",
   "flowVaultBackupLine": "現在做的備份也包含你的隱藏聊天，用它自己的密碼短語保護。如果你忘了隱藏聊天 PIN，這是找回它們的唯一辦法。",
   "flowVaultBackupNow": "備份",
   "flowVaultNotNow": "以後再說",

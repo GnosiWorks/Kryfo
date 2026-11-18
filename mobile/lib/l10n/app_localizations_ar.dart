@@ -7828,6 +7828,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get flowVaultBackupTitle => 'إنشاء نسخة احتياطية الآن؟';
 
   @override
+  String get flowBackupFirst => 'إنشاء نسخة احتياطية أولًا؟';
+
+  @override
   String get flowVaultBackupLine => 'النسخة الاحتياطية التي تُنشأ الآن تضم محادثاتك المخفية أيضًا، بعبارة مرور خاصة بها. إن نسيت رمز PIN للمحادثات المخفية، فهي الطريق الوحيد إليها.';
 
   @override

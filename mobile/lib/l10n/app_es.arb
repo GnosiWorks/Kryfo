@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{No ocultar nada por ahora} one{Ocultar {count} chat} other{Ocultar {count} chats}}",
   "flowVaultPickEmpty": "Aún no hay chats para ocultar.",
   "flowVaultBackupTitle": "¿Hacer una copia de seguridad ahora?",
+  "flowBackupFirst": "¿Hacer antes una copia de seguridad?",
   "flowVaultBackupLine": "Una copia hecha ahora también guarda tus chats ocultos, bajo su propia frase de contraseña. Si olvidas el PIN de chats ocultos, es la única forma de recuperarlos.",
   "flowVaultBackupNow": "Hacer una copia",
   "flowVaultNotNow": "Ahora no",

@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{Não ocultar nada por enquanto} one{Ocultar {count} conversa} other{Ocultar {count} conversas}}",
   "flowVaultPickEmpty": "Ainda não há conversas para ocultar.",
   "flowVaultBackupTitle": "Fazer um backup agora?",
+  "flowBackupFirst": "Fazer um backup antes?",
   "flowVaultBackupLine": "Um backup feito agora guarda também suas conversas ocultas, com uma frase-senha própria. Se você esquecer o PIN das conversas ocultas, ele é o único caminho de volta até elas.",
   "flowVaultBackupNow": "Fazer um backup",
   "flowVaultNotNow": "Agora não",

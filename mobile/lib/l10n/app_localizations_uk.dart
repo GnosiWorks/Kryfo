@@ -7739,6 +7739,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get flowVaultBackupTitle => 'Зробити резервну копію зараз?';
 
   @override
+  String get flowBackupFirst => 'Спершу зробити резервну копію?';
+
+  @override
   String get flowVaultBackupLine => 'Резервна копія, зроблена зараз, збереже й приховані чати, під власною парольною фразою. Якщо ти забудеш PIN-код прихованих чатів, це єдиний шлях до них.';
 
   @override

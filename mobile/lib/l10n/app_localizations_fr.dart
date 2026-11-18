@@ -7634,6 +7634,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flowVaultBackupTitle => 'Faire une sauvegarde maintenant ?';
 
   @override
+  String get flowBackupFirst => 'Faire d’abord une sauvegarde ?';
+
+  @override
   String get flowVaultBackupLine => 'Une sauvegarde faite maintenant contient aussi vos discussions masquées, sous sa propre phrase secrète. Si vous oubliez le code des discussions masquées, c’est le seul moyen de les retrouver.';
 
   @override

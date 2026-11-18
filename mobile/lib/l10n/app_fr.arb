@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{Ne rien masquer pour l’instant} one{Masquer {count} discussion} other{Masquer {count} discussions}}",
   "flowVaultPickEmpty": "Aucune discussion à masquer pour l’instant.",
   "flowVaultBackupTitle": "Faire une sauvegarde maintenant ?",
+  "flowBackupFirst": "Faire d’abord une sauvegarde ?",
   "flowVaultBackupLine": "Une sauvegarde faite maintenant contient aussi vos discussions masquées, sous sa propre phrase secrète. Si vous oubliez le code des discussions masquées, c’est le seul moyen de les retrouver.",
   "flowVaultBackupNow": "Faire une sauvegarde",
   "flowVaultNotNow": "Pas maintenant",

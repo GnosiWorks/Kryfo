@@ -7757,6 +7757,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultBackupTitle => 'Zrobić teraz kopię zapasową?';
 
   @override
+  String get flowBackupFirst => 'Najpierw zrobić kopię zapasową?';
+
+  @override
   String get flowVaultBackupLine => 'Kopia zrobiona teraz zawiera też ukryte czaty, pod własnym hasłem. Jeśli zapomnisz PIN ukrytych czatów, to jedyna droga, żeby je odzyskać.';
 
   @override

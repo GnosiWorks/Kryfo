@@ -7629,6 +7629,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get flowVaultBackupTitle => 'अभी बैकअप बनाएँ?';
 
   @override
+  String get flowBackupFirst => 'पहले बैकअप बनाएँ?';
+
+  @override
   String get flowVaultBackupLine => 'अभी बना बैकअप आपकी छिपी चैट भी रखता है, अपने अलग पासफ़्रेज़ के साथ। अगर आप छिपी चैट PIN भूल जाएँ, तो उन तक लौटने का यही एक रास्ता है।';
 
   @override

@@ -13180,6 +13180,12 @@ abstract class AppLocalizations {
   /// **'Make a backup now?'**
   String get flowVaultBackupTitle;
 
+  /// a soft line on the intro of the decoy, wipe and hidden chats PIN setup when no backup was ever made; a tap opens Backup
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup first?'**
+  String get flowBackupFirst;
+
   /// the hidden chats setup flow: the backup offer
   ///
   /// In en, this message translates to:

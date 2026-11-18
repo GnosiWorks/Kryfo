@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{Şimdilik hiçbir şey gizleme} one{{count} sohbeti gizle} other{{count} sohbeti gizle}}",
   "flowVaultPickEmpty": "Henüz gizlenecek sohbet yok.",
   "flowVaultBackupTitle": "Şimdi yedek alınsın mı?",
+  "flowBackupFirst": "Önce yedek alınsın mı?",
   "flowVaultBackupLine": "Şimdi alınan bir yedek, kendi parola ifadesiyle gizli sohbetlerini de içerir. Gizli sohbet PIN’ini unutursan onlara dönmenin tek yolu budur.",
   "flowVaultBackupNow": "Yedek al",
   "flowVaultNotNow": "Şimdi değil",

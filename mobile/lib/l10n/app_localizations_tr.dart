@@ -7636,6 +7636,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flowVaultBackupTitle => 'Şimdi yedek alınsın mı?';
 
   @override
+  String get flowBackupFirst => 'Önce yedek alınsın mı?';
+
+  @override
   String get flowVaultBackupLine => 'Şimdi alınan bir yedek, kendi parola ifadesiyle gizli sohbetlerini de içerir. Gizli sohbet PIN’ini unutursan onlara dönmenin tek yolu budur.';
 
   @override

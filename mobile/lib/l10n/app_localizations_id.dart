@@ -7585,6 +7585,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get flowVaultBackupTitle => 'Buat cadangan sekarang?';
 
   @override
+  String get flowBackupFirst => 'Buat cadangan dulu?';
+
+  @override
   String get flowVaultBackupLine => 'Cadangan yang dibuat sekarang juga memuat obrolan tersembunyimu, dengan frasa sandi sendiri. Kalau kamu lupa PIN obrolan tersembunyi, hanya itu jalan untuk mendapatkannya kembali.';
 
   @override

@@ -7635,6 +7635,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get flowVaultBackupTitle => '¿Hacer una copia de seguridad ahora?';
 
   @override
+  String get flowBackupFirst => '¿Hacer antes una copia de seguridad?';
+
+  @override
   String get flowVaultBackupLine => 'Una copia hecha ahora también guarda tus chats ocultos, bajo su propia frase de contraseña. Si olvidas el PIN de chats ocultos, es la única forma de recuperarlos.';
 
   @override

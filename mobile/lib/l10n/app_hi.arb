@@ -2170,6 +2170,7 @@
   "flowVaultPickButton": "{count, plural, =0{अभी कुछ न छिपाएँ} one{{count} चैट छिपाएँ} other{{count} चैट छिपाएँ}}",
   "flowVaultPickEmpty": "छिपाने के लिए अभी कोई चैट नहीं।",
   "flowVaultBackupTitle": "अभी बैकअप बनाएँ?",
+  "flowBackupFirst": "पहले बैकअप बनाएँ?",
   "flowVaultBackupLine": "अभी बना बैकअप आपकी छिपी चैट भी रखता है, अपने अलग पासफ़्रेज़ के साथ। अगर आप छिपी चैट PIN भूल जाएँ, तो उन तक लौटने का यही एक रास्ता है।",
   "flowVaultBackupNow": "बैकअप बनाएँ",
   "flowVaultNotNow": "अभी नहीं",

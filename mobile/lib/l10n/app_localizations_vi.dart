@@ -7585,6 +7585,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultBackupTitle => 'Tạo bản sao lưu ngay bây giờ?';
 
   @override
+  String get flowBackupFirst => 'Tạo bản sao lưu trước?';
+
+  @override
   String get flowVaultBackupLine => 'Bản sao lưu tạo lúc này cũng chứa trò chuyện ẩn của bạn, với cụm mật khẩu riêng. Nếu bạn quên mã PIN trò chuyện ẩn, đó là cách duy nhất để lấy lại chúng.';
 
   @override

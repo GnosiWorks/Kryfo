@@ -495,6 +495,48 @@ void main() {
       expect(dots().children.length, 6);
     });
 
+    testWidgets('with no backup the intro asks once, softly, and a tap '
+        'opens backup', (t) async {
+      phone(t);
+      for (final flow in PinFlow.values) {
+        final lock = await makeLock(appOnly);
+        final host = FakeHost(lock: lock.state)..made = false;
+        await t.pumpWidget(
+          app(PinFlowScreen(flow: flow, lock: lock.state, host: host)),
+        );
+        await t.pumpAndSettle();
+        expect(
+          find.text(l10n.flowBackupFirst),
+          findsOneWidget,
+          reason: '$flow',
+        );
+        await press(t, find.text(l10n.flowBackupFirst));
+        await t.pumpAndSettle();
+        expect(host.calls, ['backupFirst']);
+        // made now: the line goes, and the flow goes on as before
+        expect(find.text(l10n.flowBackupFirst), findsNothing);
+        expect(find.text(l10n.commonContinue), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+      }
+      // a backup made before, or a change of a pin: never asked
+      for (final skip in [false, true]) {
+        final lock = await makeLock(appOnly);
+        await t.pumpWidget(
+          app(
+            PinFlowScreen(
+              flow: PinFlow.decoy,
+              skipIntro: skip,
+              lock: lock.state,
+              host: FakeHost(lock: lock.state)..made = !skip,
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.text(l10n.flowBackupFirst), findsNothing);
+        await t.pumpWidget(const SizedBox());
+      }
+    });
+
     testWidgets('a letters phrase under twelve says why, and a long one '
         'goes on', (t) async {
       phone(t);

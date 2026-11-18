@@ -7629,6 +7629,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultBackupTitle => 'نسخه‌ی پشتیبان همین حالا گرفته شود؟';
 
   @override
+  String get flowBackupFirst => 'اول نسخه‌ی پشتیبان گرفته شود؟';
+
+  @override
   String get flowVaultBackupLine => 'نسخه‌ی پشتیبانی که حالا گرفته شود، گفت‌وگوهای پنهان شما را هم با عبارت عبور خودش در بر دارد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، تنها راه بازگشت به آن‌هاست.';
 
   @override

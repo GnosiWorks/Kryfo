@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{Chưa ẩn gì cả} other{Ẩn {count} cuộc trò chuyện}}",
   "flowVaultPickEmpty": "Chưa có cuộc trò chuyện nào để ẩn.",
   "flowVaultBackupTitle": "Tạo bản sao lưu ngay bây giờ?",
+  "flowBackupFirst": "Tạo bản sao lưu trước?",
   "flowVaultBackupLine": "Bản sao lưu tạo lúc này cũng chứa trò chuyện ẩn của bạn, với cụm mật khẩu riêng. Nếu bạn quên mã PIN trò chuyện ẩn, đó là cách duy nhất để lấy lại chúng.",
   "flowVaultBackupNow": "Tạo bản sao lưu",
   "flowVaultNotNow": "Để sau",

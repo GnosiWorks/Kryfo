@@ -388,6 +388,17 @@ class FakeHost extends PinsHost {
   @override
   Future<void> backup(BuildContext context) async => calls.add('backup');
 
+  // a backup made before: tests that ask for none say so
+  bool made = true;
+  @override
+  Future<bool> backedUp() async => made;
+
+  @override
+  Future<void> backupFirst(BuildContext context) async {
+    calls.add('backupFirst');
+    made = true;
+  }
+
   // what changes chats: a change of pin calls none of these
   List<String> get moves => [
     for (final c in calls)

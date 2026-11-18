@@ -10250,6 +10250,10 @@
   "@flowVaultBackupTitle": {
     "description": "the hidden chats setup flow: the backup offer, after the chats are picked"
   },
+  "flowBackupFirst": "Make a backup first?",
+  "@flowBackupFirst": {
+    "description": "a soft line on the intro of the decoy, wipe and hidden chats PIN setup when no backup was ever made; a tap opens Backup"
+  },
   "flowVaultBackupLine": "A backup made now holds your hidden chats too, under a passphrase of its own. If you forget the hidden chats PIN, it is the only way back to them.",
   "@flowVaultBackupLine": {
     "description": "the hidden chats setup flow: the backup offer"

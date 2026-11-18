@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, zero{لا تُخفِ شيئًا الآن} one{إخفاء محادثة واحدة} two{إخفاء محادثتين} few{إخفاء ⁨{count}⁩ محادثات} many{إخفاء ⁨{count}⁩ محادثة} other{إخفاء ⁨{count}⁩ محادثة}}",
   "flowVaultPickEmpty": "لا توجد محادثات لإخفائها بعد.",
   "flowVaultBackupTitle": "إنشاء نسخة احتياطية الآن؟",
+  "flowBackupFirst": "إنشاء نسخة احتياطية أولًا؟",
   "flowVaultBackupLine": "النسخة الاحتياطية التي تُنشأ الآن تضم محادثاتك المخفية أيضًا، بعبارة مرور خاصة بها. إن نسيت رمز PIN للمحادثات المخفية، فهي الطريق الوحيد إليها.",
   "flowVaultBackupNow": "إنشاء نسخة احتياطية",
   "flowVaultNotNow": "ليس الآن",

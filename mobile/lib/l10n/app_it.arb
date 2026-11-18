@@ -2176,6 +2176,7 @@
   "flowVaultPickButton": "{count, plural, =0{Non nascondere niente per ora} one{Nascondi {count} chat} other{Nascondi {count} chat}}",
   "flowVaultPickEmpty": "Ancora nessuna chat da nascondere.",
   "flowVaultBackupTitle": "Fare un backup adesso?",
+  "flowBackupFirst": "Fare prima un backup?",
   "flowVaultBackupLine": "Un backup fatto adesso contiene anche le tue chat nascoste, con una passphrase tutta sua. Se dimentichi il PIN delle chat nascoste, è l'unico modo per ritrovarle.",
   "flowVaultBackupNow": "Fai un backup",
   "flowVaultNotNow": "Non ora",
