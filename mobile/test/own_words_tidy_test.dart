@@ -246,6 +246,31 @@ Future<void> _everyday(Database db) async {
     'sender': _me,
     'group_id': 'g-mine',
   });
+  // what hangs on my group message by its uid alone, and on alice's
+  await db.insert('frame_order', {
+    'msg_uid': 'g-1',
+    'sender': _alice,
+    'kind': 'react',
+    'w': 1,
+  });
+  await db.insert('notif_rings', {'chat': _alice, 'msg_uid': 'u-1', 'at': 1});
+  // the group's own under my words, which a one to one tidy never takes
+  await db.insert('file_fetches', {
+    'msg_uid': 'f-g',
+    'sender': _me,
+    'group_id': 'g-bob',
+    'wire': 'w',
+    'size': 1,
+    'path': 'p',
+    'at': 1,
+  });
+  await db.insert('taken_out', {
+    'msg_uid': 'g-1',
+    'kind': 'unsend',
+    'peer_id': _me,
+    'group_id': 'g-mine',
+    'at': 1,
+  });
 }
 
 // what waits to go to [who], and what was kept beside their chat
@@ -321,14 +346,30 @@ Future<void> _kept(Database db, String who) async {
 }
 
 // what a phone reached before the check keeps under its own words: a
-// request on carol's key, its messages (one going by alice's uid), a
+// request on carol's key, its messages (two going by the uids of alice's
+// message and of my group message), a
 // reply of mine still waiting, its sessions on both identities, its
 // device's, and everything kept or queued for it
 Future<void> _underMyWords(Database db) async {
   await _person(db, _me, accepted: 0, xpub: _sharedX);
   await _msg(db, _me, 'p-1');
   await _msg(db, _me, 'u-1');
+  await _msg(db, _me, 'g-1');
   await _msg(db, _me, 'p-2', dir: 'out', sent: 0);
+  await db.insert('file_fetches', {
+    'msg_uid': 'f-p',
+    'sender': _me,
+    'wire': 'w',
+    'size': 1,
+    'path': 'p',
+    'at': 1,
+  });
+  await db.insert('taken_out', {
+    'msg_uid': 'p-2',
+    'kind': 'edit',
+    'peer_id': _me,
+    'at': 1,
+  });
   await db.insert('reactions', {
     'msg_uid': 'p-1',
     'reactor': _me,

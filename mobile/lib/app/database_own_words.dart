@@ -79,9 +79,17 @@ mixin _OwnWordsRows {
         where: _kOneToOne,
         whereArgs: [me],
       );
+      // a uid is its sender's to pick. one that a message elsewhere also
+      // goes by is let go first: the triggers that follow a message out by
+      // its uid alone then leave that message's rows
+      await t.rawUpdate(
+        'UPDATE messages SET msg_uid = NULL WHERE $_kOneToOne AND msg_uid IN '
+        '(SELECT msg_uid FROM messages WHERE msg_uid IS NOT NULL AND '
+        'NOT ($_kOneToOne))',
+        [me, me],
+      );
       await t.delete('messages', where: _kOneToOne, whereArgs: [me]);
-      // a uid is its sender's to pick: what a message left elsewhere also
-      // goes by keeps its reactions and votes
+      // and keeps its reactions and votes
       for (final u in {for (final r in gone) ?r['msg_uid'] as String?}) {
         final kept = await t.query(
           'messages',
