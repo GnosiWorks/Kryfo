@@ -16,6 +16,7 @@ import 'halo_hero.dart';
 import 'motion.dart' show houseSpring, motionStill;
 import 'pictures_gate.dart' show PicturesGate;
 import 'sealed_picture.dart';
+import 'side_band.dart';
 import 'text_ground.dart';
 import 'video_bubble.dart' show openReceivedFile;
 
@@ -304,29 +305,32 @@ class _PhotoViewerState extends State<PhotoViewer>
       builder: (context, child) {
         final dark = widget.route.value * (1 - pulled * 0.75);
         // light bar icons while the black is behind them
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: dark > 0.5
-              ? haloOverlayOnDark
-              : haloOverlayStyle(
-                  underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
-                ),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _tap,
-            onDoubleTapDown: (d) => _tapAt = d.globalPosition,
-            onDoubleTap: _doubleTap,
-            // a zoomed photo pans instead
-            onVerticalDragUpdate: _zoomed ? null : _dragUpdate,
-            onVerticalDragEnd: _zoomed ? null : _dragEnd,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: ColoredBox(
-                    color: Colors.black.withValues(alpha: dark),
+        return SideTint(
+          amount: dark,
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: dark > 0.5
+                ? haloOverlayOnDark
+                : haloOverlayStyle(
+                    underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
                   ),
-                ),
-                Positioned.fill(child: child!),
-              ],
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _tap,
+              onDoubleTapDown: (d) => _tapAt = d.globalPosition,
+              onDoubleTap: _doubleTap,
+              // a zoomed photo pans instead
+              onVerticalDragUpdate: _zoomed ? null : _dragUpdate,
+              onVerticalDragEnd: _zoomed ? null : _dragEnd,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: Colors.black.withValues(alpha: dark),
+                    ),
+                  ),
+                  Positioned.fill(child: child!),
+                ],
+              ),
             ),
           ),
         );

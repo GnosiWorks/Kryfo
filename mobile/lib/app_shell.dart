@@ -11,6 +11,7 @@ import 'l10n/app_localizations.dart';
 import 'lock_layer.dart';
 import 'lock_state.dart' show lockState;
 import 'theme.dart';
+import 'widgets/side_band.dart';
 
 MaterialApp haloAppShell({
   required GlobalKey<NavigatorState> navigatorKey,
@@ -55,16 +56,18 @@ MaterialApp haloAppShell({
           // bar icons by theme, for screens without an app bar. read again on
           // every theme switch, as the whole app rebuilds then
           // a cutout or the buttons at a side (on its side, edge to edge):
-          // everything stays clear of them, with the page colour behind.
-          // always in the tree, so a turn keeps every state
+          // everything stays clear of them, with the page colour behind, or
+          // the black of a viewer in front. always in the tree, so a turn
+          // keeps every state
           final side = EdgeInsets.only(
             left: mq.padding.left,
             right: mq.padding.right,
           );
           return AnnotatedRegion<SystemUiOverlayStyle>(
             value: haloOverlayStyle(underNav: mq.viewPadding.bottom > 0),
-            child: ColoredBox(
-              color: HaloColors.surface,
+            child: SideBandPaint(
+              page: HaloColors.surface,
+              side: side,
               child: Padding(
                 padding: side,
                 child: MediaQuery(
