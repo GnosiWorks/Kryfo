@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "Kryfo 现在无法取得这台电脑安全芯片中的密钥。请稍后重试。",
   "desktopLockAccountRefused": "Kryfo 无法用你的 Windows 账户保存它的密钥。请改为添加密码短语。",
   "desktopPassStaysWindows": "Kryfo 无法用你的 Windows 账户保存它的密钥，所以密码短语会保留。",
-  "desktopBackupCardTitle": "留一份 Kryfo 备份",
-  "desktopBackupCardLine": "这台电脑上的 Windows 账户保管着 Kryfo 的密钥。如果电脑或账户被重置，Kryfo 备份能找回一切。",
+  "desktopBackupCardTitle": "不时备份一下",
+  "desktopBackupCardLine": "万一出了什么事，备份能找回一切。",
   "desktopBackupHint": "如果这台电脑被重置，它能找回一切。",
   "chatHealRestored": "{name} 重新设置了 Kryfo",
   "chatHealNewSession": "{name} 的设备开始了新的安全会话",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "复制代码",
   "reactHoldPill": "长按 ❤️ 🔥 😂 或 Fokia 播放大特效",
   "fmtTipLead": "选中文字即可设置格式，或输入",
-  "fmtTipSamples": "**粗体** _斜体_ ||剧透||"
+  "fmtTipSamples": "**粗体** _斜体_ ||剧透||",
+  "backupTipPill": "不时做一次备份，以防万一"
 }

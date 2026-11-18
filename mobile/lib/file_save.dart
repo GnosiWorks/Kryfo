@@ -36,11 +36,16 @@ String? saveAnswerLine(SaveAnswer a) => switch (a.state) {
   SaveState.full => l10n.fileNotSavedNoSpace,
 };
 
+/// a test's stand-in for the whole save
+@visibleForTesting
+Future<void> Function(String path, String? name)? saveReceivedFileForTest;
+
 Future<void> saveReceivedFile(
   BuildContext context,
   String path,
   String? name,
 ) async {
+  if (saveReceivedFileForTest case final f?) return f(path, name);
   if (savingFiles.value.contains(path)) return;
   _saving(path, true);
   SaveAnswer? answer;

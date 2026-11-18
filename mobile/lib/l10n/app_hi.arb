@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "Kryfo अभी इस कंप्यूटर की सुरक्षा चिप में अपनी कुंजी तक नहीं पहुँच पा रहा। थोड़ी देर में दोबारा कोशिश करें।",
   "desktopLockAccountRefused": "Kryfo अपनी कुंजी आपके Windows अकाउंट के साथ नहीं रख पाया। इसकी जगह पासफ़्रेज़ जोड़ें।",
   "desktopPassStaysWindows": "Kryfo अपनी कुंजी आपके Windows अकाउंट के साथ नहीं रख पाया, इसलिए पासफ़्रेज़ बना रहेगा।",
-  "desktopBackupCardTitle": "Kryfo बैकअप रखें",
-  "desktopBackupCardLine": "इस कंप्यूटर पर आपका Windows अकाउंट Kryfo की कुंजी रखता है। अगर कभी कंप्यूटर या अकाउंट रीसेट हो, तो Kryfo बैकअप सब कुछ वापस ले आता है।",
+  "desktopBackupCardTitle": "समय-समय पर बैकअप",
+  "desktopBackupCardLine": "अगर कुछ हो जाए, तो बैकअप सब कुछ वापस ले आता है।",
   "desktopBackupHint": "अगर कभी यह कंप्यूटर रीसेट हो, तो सब कुछ वापस ले आता है।",
   "chatHealRestored": "{name} ने Kryfo फिर से सेट किया",
   "chatHealNewSession": "{name} के डिवाइस ने एक नया सुरक्षित सेशन शुरू किया",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "कोड कॉपी करें",
   "reactHoldPill": "बड़े इफ़ेक्ट के लिए ❤️ 🔥 😂 या Fokia को दबाकर रखें",
   "fmtTipLead": "फ़ॉर्मैट करने के लिए टेक्स्ट चुनें, या लिखें",
-  "fmtTipSamples": "**बोल्ड** _इटैलिक_ ||स्पॉइलर||"
+  "fmtTipSamples": "**बोल्ड** _इटैलिक_ ||स्पॉइलर||",
+  "backupTipPill": "समय-समय पर बैकअप बना लें, ताकि कुछ हो जाए तो काम आए"
 }

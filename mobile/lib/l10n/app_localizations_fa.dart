@@ -10470,10 +10470,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo نتوانست کلیدش را با حساب Windows شما نگه دارد، پس عبارت عبور می‌ماند.';
 
   @override
-  String get desktopBackupCardTitle => 'یک نسخه‌ی پشتیبان Kryfo نگه دارید';
+  String get desktopBackupCardTitle => 'هر از گاهی یک پشتیبان';
 
   @override
-  String get desktopBackupCardLine => 'حساب Windows شما روی این رایانه کلید Kryfo را نگه می‌دارد. اگر روزی رایانه یا حساب بازنشانی شود، نسخه‌ی پشتیبان Kryfo همه چیز را برمی‌گرداند.';
+  String get desktopBackupCardLine => 'اگر اتفاقی بیفتد، نسخه‌ی پشتیبان همه چیز را برمی‌گرداند.';
 
   @override
   String get desktopBackupHint => 'اگر روزی این رایانه بازنشانی شود، همه چیز را برمی‌گرداند.';
@@ -11904,4 +11904,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**پررنگ** _کج_ ||پنهان||';
+
+  @override
+  String get backupTipPill => 'هر از گاهی یک نسخه‌ی پشتیبان بگیرید، برای وقتی که اتفاقی بیفتد';
 }

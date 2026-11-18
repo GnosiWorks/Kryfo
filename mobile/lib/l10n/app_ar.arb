@@ -2984,8 +2984,8 @@
   "desktopKeyUnreachableWindows": "لا يستطيع Kryfo الوصول إلى مفتاحه في شريحة الأمان على هذا الحاسوب الآن. أعد المحاولة بعد لحظة.",
   "desktopLockAccountRefused": "تعذّر على Kryfo حفظ مفتاحه مع حسابك على Windows. أضف عبارة مرور بدلًا من ذلك.",
   "desktopPassStaysWindows": "تعذّر على Kryfo حفظ مفتاحه مع حسابك على Windows، لذا تبقى عبارة المرور.",
-  "desktopBackupCardTitle": "احتفظ بنسخة Kryfo الاحتياطية",
-  "desktopBackupCardLine": "حسابك على Windows في هذا الحاسوب يحفظ مفتاح Kryfo. نسخة Kryfo الاحتياطية تعيد كل شيء إن أُعيد ضبط الحاسوب أو الحساب يومًا.",
+  "desktopBackupCardTitle": "نسخة احتياطية بين حين وآخر",
+  "desktopBackupCardLine": "إن حدث أي طارئ، تعيد النسخة الاحتياطية كل شيء.",
   "desktopBackupHint": "تعيد كل شيء إن أُعيد ضبط هذا الحاسوب يومًا.",
   "chatHealRestored": "أعاد ⁨{name}⁩ إعداد Kryfo",
   "chatHealNewSession": "بدأ جهاز ⁨{name}⁩ جلسة آمنة جديدة",
@@ -3391,5 +3391,6 @@
   "fmtCopyCode": "نسخ الرمز",
   "reactHoldPill": "اضغط مطولًا على ❤️ 🔥 😂 أو Fokia للتأثير الكبير",
   "fmtTipLead": "حدّد النص لتنسيقه، أو اكتب",
-  "fmtTipSamples": "**عريض** _مائل_ ||مخفي||"
+  "fmtTipSamples": "**عريض** _مائل_ ||مخفي||",
+  "backupTipPill": "اصنع نسخة احتياطية بين حين وآخر، تحسّبًا لأي طارئ"
 }
