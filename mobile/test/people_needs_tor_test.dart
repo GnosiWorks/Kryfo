@@ -349,10 +349,15 @@ void main() {
     expect(decoy, contains('servicesTorClientAs(decoyLane())'));
     expect(decoy, contains('registryClientOf('));
     // the route decides only off private: private takes tor's client, never
-    // a direct one
+    // a direct one. the direct one is bound to the route taken before the
+    // mode is read
     final route = fn(services, 'func registryClientOf(');
     expect(route, contains('if !modeNeedsTor() {'));
-    expect(route, contains('return registryDirectClient(), nil'));
+    expect(
+      route.indexOf('routeC := routeEnded()'),
+      allOf(isNonNegative, lessThan(route.indexOf('if !modeNeedsTor() {'))),
+    );
+    expect(route, contains('routeBound{registryDirect(), routeC}'));
     expect(route, contains('return of(ctx)'));
     expect(fn(services, 'func searchClient('), contains('registryClientOf('));
     // the own handle on its lane, each search on a socks name of its own
