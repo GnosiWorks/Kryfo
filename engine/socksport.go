@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/cretz/bine/control"
 	"github.com/cretz/bine/tor"
@@ -131,8 +132,22 @@ func torDialerAs(ctx context.Context, t *tor.Tor, name string) (*tor.Dialer, err
 // answers. x/net's socks dialer puts ctx's deadline on the connection and
 // cuts it when ctx ends
 func torDialCtx(d *tor.Dialer) func(ctx context.Context, network, addr string) (net.Conn, error) {
+	dial := d.DialContext
 	if cd, ok := d.Dialer.(proxy.ContextDialer); ok {
-		return cd.DialContext
+		dial = cd.DialContext
 	}
-	return d.DialContext
+	// the outcome of every stream to our relays goes to torhealth
+	return func(ctx context.Context, network, addr string) (net.Conn, error) {
+		own := ownRelayAddr(addr)
+		var id int64
+		if own {
+			id = torDialBegin(time.Now())
+		}
+		c, err := dial(ctx, network, addr)
+		if own {
+			torDialEnd(id)
+			torDialNote(addr, err, ctx)
+		}
+		return c, err
+	}
 }

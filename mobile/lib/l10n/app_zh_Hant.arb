@@ -371,6 +371,7 @@
   "transportBridgePhase": "階段",
   "bridgesAsleepBetweenCheckIns": "兩次查收之間休眠中",
   "bridgesThroughABridge": "透過橋接",
+  "bridgesAskingForAFreshBridge": "正在向 Tor 專案請求新的橋接",
   "bridgesBuiltIn": "內建",
   "transportBridgeMethod": "方式",
   "bridgesPointAtTheBridge": "對準橋接的 QR 碼",
@@ -3037,10 +3038,7 @@
   "voiceKeptNote": "文字內容與所屬聊天一起加密保存在這支手機上，並隨聊天一起刪除。",
   "voiceKeptNoteDesk": "文字內容與所屬聊天一起加密保存在這台電腦上，並隨聊天一起刪除。",
   "voiceNotNow": "以後再說",
-  "linkCheckTitle": "正在確認這台電腦仍已連結",
-  "linkCheckLine": "Kryfo 會先讀取你手機上最新的裝置列表，隨後立即打開你的聊天。",
   "linkCheckWaitLine": "確認這台電腦仍已連結後，才會傳送。",
-  "linkCheckOpenAnyway": "仍然開啟",
   "unlinkedTitle": "這台裝置已解除連結",
   "unlinkedRemovedLine": "你的手機已把它從帳號中移除，所以 Kryfo 抹除了它在這裡保存的一切。",
   "unlinkedUnusedLine": "它 30 天沒被開啟，所以 Kryfo 抹除了它在這裡保存的一切。",
@@ -3399,5 +3397,7 @@
   "reactHoldPill": "長按 ❤️ 🔥 😂 或 Fokia 播放大特效",
   "fmtTipLead": "選取文字即可設定格式，或輸入",
   "fmtTipSamples": "**粗體** _斜體_ ||劇透||",
-  "backupTipPill": "不時做一次備份，以防萬一"
+  "backupTipPill": "不時做一次備份，以防萬一",
+  "linkCheckPillChecking": "正在檢查連結…",
+  "linkCheckPillRetrying": "無法檢查，正在重試"
 }

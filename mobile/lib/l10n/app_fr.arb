@@ -371,6 +371,7 @@
   "transportBridgePhase": "Phase",
   "bridgesAsleepBetweenCheckIns": "En veille entre deux relevés",
   "bridgesThroughABridge": "Par un pont",
+  "bridgesAskingForAFreshBridge": "Kryfo demande un nouveau pont au Projet Tor",
   "bridgesBuiltIn": "intégré",
   "transportBridgeMethod": "Méthode",
   "bridgesPointAtTheBridge": "Visez le code QR du pont",
@@ -3037,10 +3038,7 @@
   "voiceKeptNote": "Les transcriptions sont gardées chiffrées avec leur discussion sur ce téléphone et supprimées avec elle.",
   "voiceKeptNoteDesk": "Les transcriptions sont gardées chiffrées avec leur discussion sur cet ordinateur et supprimées avec elle.",
   "voiceNotNow": "Pas maintenant",
-  "linkCheckTitle": "On vérifie que cet ordinateur est toujours associé",
-  "linkCheckLine": "Kryfo lit d’abord la dernière liste d’appareils de votre téléphone. Vos discussions s’ouvrent juste après.",
   "linkCheckWaitLine": "L’envoi attend la confirmation que cet ordinateur est associé.",
-  "linkCheckOpenAnyway": "Ouvrir quand même",
   "unlinkedTitle": "Cet appareil est dissocié",
   "unlinkedRemovedLine": "Votre téléphone l’a retiré de votre compte, donc Kryfo a effacé tout ce qu’il gardait ici.",
   "unlinkedUnusedLine": "Il n’a pas été ouvert pendant 30 jours, donc Kryfo a effacé tout ce qu’il gardait ici.",
@@ -3399,5 +3397,7 @@
   "reactHoldPill": "Maintenez ❤️ 🔥 😂 ou Fokia pour le grand effet",
   "fmtTipLead": "Sélectionnez du texte pour le mettre en forme, ou tapez",
   "fmtTipSamples": "**gras** _italique_ ||spoiler||",
-  "backupTipPill": "Faites une sauvegarde de temps en temps, au cas où"
+  "backupTipPill": "Faites une sauvegarde de temps en temps, au cas où",
+  "linkCheckPillChecking": "Vérification de l’association…",
+  "linkCheckPillRetrying": "Vérification impossible, nouvel essai"
 }

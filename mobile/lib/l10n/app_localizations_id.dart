@@ -6682,6 +6682,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get bridgesThroughABridge => 'Lewat jembatan';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Meminta jembatan baru ke Tor Project';
+
+  @override
   String get bridgesBuiltIn => 'bawaan';
 
   @override
@@ -10603,16 +10606,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get voiceNotNow => 'Nanti saja';
 
   @override
-  String get linkCheckTitle => 'Memeriksa komputer ini masih tertaut';
-
-  @override
-  String get linkCheckLine => 'Kryfo membaca daftar perangkat terbaru dari ponselmu dulu. Obrolanmu terbuka tepat setelahnya.';
-
-  @override
   String get linkCheckWaitLine => 'Pengiriman menunggu sampai komputer ini dipastikan tertaut.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Tetap buka';
 
   @override
   String get unlinkedTitle => 'Perangkat ini sudah terlepas';
@@ -11880,4 +11874,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Sesekali buat cadangan, untuk jaga-jaga kalau terjadi sesuatu';
+
+  @override
+  String get linkCheckPillChecking => 'Memeriksa tautan…';
+
+  @override
+  String get linkCheckPillRetrying => 'Tidak bisa memeriksa, mencoba lagi';
 }

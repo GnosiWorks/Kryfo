@@ -3055,6 +3055,11 @@ func sendLane(c convPair, peerHex string, hidden bool) string {
 }
 
 func nostrSendOn(c convPair, msg, lane string) string {
+	return nostrSendWrap(c, msg, lane, false)
+}
+
+// [last]: the wrap is a linked device's last word (send_hold.go)
+func nostrSendWrap(c convPair, msg, lane string, last bool) string {
 	if lane == "" {
 		return "error: wrap: no lane for a hidden chat"
 	}
@@ -3074,6 +3079,9 @@ func nostrSendOn(c convPair, msg, lane string) string {
 		nostrSentIDs = map[string]bool{}
 	}
 	nostrMu.Unlock()
+	if last {
+		lastWordWrap(ev.ID.Hex())
+	}
 
 	paceNoteSent(c)
 	ctx, cancel := context.WithTimeout(context.Background(), publishWait)

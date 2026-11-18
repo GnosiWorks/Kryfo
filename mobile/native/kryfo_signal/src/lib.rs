@@ -124,6 +124,8 @@ pub unsafe fn call(
         unsafe { std::slice::from_raw_parts(inp, len) }
     };
     match catch_unwind(AssertUnwindSafe(|| op(input))) {
+        // an empty output stays null: an empty box's pointer is no address
+        Ok(Ok(v)) if v.is_empty() => 0,
         Ok(Ok(v)) => {
             let b = v.into_boxed_slice();
             let n = b.len();

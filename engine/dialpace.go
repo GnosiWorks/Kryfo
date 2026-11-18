@@ -436,6 +436,8 @@ var torLine struct {
 	gen int
 	// a wave is on, or its backlog still waits
 	waving bool
+	// tor carried again after a stall: places a drain gap apart till then
+	drainTill time.Time
 	// lane|url -> when the socket through tor was lost
 	lost map[string]time.Time
 }
@@ -466,6 +468,18 @@ func torWaveLocked(now time.Time) bool {
 	return n >= torWaveFrom
 }
 
+// tor carries again after a stall: the redials that follow drain through
+// the line a gap apart (torDrainGap, ~8 a second), as a jam's backlog does
+func torLineDrain() {
+	torLine.Lock()
+	torLine.drainTill = time.Now().Add(torDrainFor)
+	torLine.Unlock()
+}
+
+// how long the redials after a stall go a drain gap apart. the runners join
+// one by one as their kicks land, so the line may be empty in between
+var torDrainFor = 30 * time.Second
+
 // a wake, a new network, a mode switch: what was lost before says nothing
 // of the route now
 func torBrakeClear() {
@@ -473,6 +487,7 @@ func torBrakeClear() {
 	torLine.lost = nil
 	torLine.next = time.Time{}
 	torLine.waving = false
+	torLine.drainTill = time.Time{}
 	torLine.Unlock()
 	torLineRun()
 }
@@ -533,7 +548,7 @@ func torRunLocked() {
 		if fresh {
 			torLine.waving = true
 		}
-		wave := torBrakeGap.Load() > 0 && torLine.waving
+		wave := torBrakeGap.Load() > 0 && (torLine.waving || now.Before(torLine.drainTill))
 		if wave {
 			if wait := torLine.next.Sub(now); wait > 0 {
 				if torLine.timer == nil {
@@ -672,6 +687,7 @@ func torLineReset() {
 	torLine.Lock()
 	torLine.gen++
 	torLine.q, torLine.out, torLine.next, torLine.due, torLine.lost, torLine.waving = nil, 0, time.Time{}, time.Time{}, nil, false
+	torLine.drainTill = time.Time{}
 	torLine.Unlock()
 }
 

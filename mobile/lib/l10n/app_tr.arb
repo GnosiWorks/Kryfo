@@ -371,6 +371,7 @@
   "transportBridgePhase": "Aşama",
   "bridgesAsleepBetweenCheckIns": "Kontroller arasında uykuda",
   "bridgesThroughABridge": "Bir köprü üzerinden",
+  "bridgesAskingForAFreshBridge": "Tor Projesinden yeni bir köprü isteniyor",
   "bridgesBuiltIn": "yerleşik",
   "transportBridgeMethod": "Yöntem",
   "bridgesPointAtTheBridge": "Kamerayı köprünün QR koduna tut",
@@ -3037,10 +3038,7 @@
   "voiceKeptNote": "Metinler bu telefonda sohbetleriyle birlikte şifreli tutulur ve sohbetle birlikte silinir.",
   "voiceKeptNoteDesk": "Metinler bu bilgisayarda sohbetleriyle birlikte şifreli tutulur ve sohbetle birlikte silinir.",
   "voiceNotNow": "Şimdi değil",
-  "linkCheckTitle": "Bu bilgisayarın hâlâ bağlı olduğu kontrol ediliyor",
-  "linkCheckLine": "Kryfo önce telefonunun en yeni cihaz listesini okur. Sohbetlerin hemen ardından açılır.",
   "linkCheckWaitLine": "Gönderme, bu bilgisayarın bağlı olduğu doğrulanana kadar bekler.",
-  "linkCheckOpenAnyway": "Yine de aç",
   "unlinkedTitle": "Bu cihazın bağlantısı kesildi",
   "unlinkedRemovedLine": "Telefonun onu hesabından kaldırdı, bu yüzden Kryfo burada tuttuğu her şeyi sildi.",
   "unlinkedUnusedLine": "30 gün boyunca açılmadı, bu yüzden Kryfo burada tuttuğu her şeyi sildi.",
@@ -3399,5 +3397,7 @@
   "reactHoldPill": "Büyük efekt için ❤️ 🔥 😂 ya da Fokia’yı basılı tutun",
   "fmtTipLead": "Biçimlendirmek için metni seçin ya da yazın",
   "fmtTipSamples": "**kalın** _italik_ ||spoiler||",
-  "backupTipPill": "Ara sıra bir yedek al, bir şey olursa diye"
+  "backupTipPill": "Ara sıra bir yedek al, bir şey olursa diye",
+  "linkCheckPillChecking": "Bağlantı denetleniyor…",
+  "linkCheckPillRetrying": "Denetlenemedi, yeniden deneniyor"
 }

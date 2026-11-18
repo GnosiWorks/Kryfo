@@ -371,6 +371,7 @@
   "transportBridgePhase": "Fase",
   "bridgesAsleepBetweenCheckIns": "En reposo entre consultas",
   "bridgesThroughABridge": "A través de un puente",
+  "bridgesAskingForAFreshBridge": "Pidiendo al Proyecto Tor un puente nuevo",
   "bridgesBuiltIn": "integrado",
   "transportBridgeMethod": "Método",
   "bridgesPointAtTheBridge": "Apunta al código QR del puente",
@@ -3037,10 +3038,7 @@
   "voiceKeptNote": "Las transcripciones se guardan cifradas con su chat en este teléfono y se borran con él.",
   "voiceKeptNoteDesk": "Las transcripciones se guardan cifradas con su chat en este ordenador y se borran con él.",
   "voiceNotNow": "Ahora no",
-  "linkCheckTitle": "Comprobando que este ordenador sigue vinculado",
-  "linkCheckLine": "Kryfo lee primero la lista de dispositivos más reciente de tu teléfono. Tus chats se abren justo después.",
   "linkCheckWaitLine": "El envío espera hasta confirmar que este ordenador está vinculado.",
-  "linkCheckOpenAnyway": "Abrir de todos modos",
   "unlinkedTitle": "Este dispositivo está desvinculado",
   "unlinkedRemovedLine": "Tu teléfono lo quitó de tu cuenta, así que Kryfo borró todo lo que guardaba aquí.",
   "unlinkedUnusedLine": "No se abrió en 30 días, así que Kryfo borró todo lo que guardaba aquí.",
@@ -3399,5 +3397,7 @@
   "reactHoldPill": "Mantén ❤️ 🔥 😂 o Fokia para el efecto grande",
   "fmtTipLead": "Selecciona texto para darle formato, o escribe",
   "fmtTipSamples": "**negrita** _cursiva_ ||spoiler||",
-  "backupTipPill": "Haz una copia de seguridad de vez en cuando, por si pasa algo"
+  "backupTipPill": "Haz una copia de seguridad de vez en cuando, por si pasa algo",
+  "linkCheckPillChecking": "Comprobando vínculo…",
+  "linkCheckPillRetrying": "No se pudo comprobar, reintentando"
 }

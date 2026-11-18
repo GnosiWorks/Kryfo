@@ -88,6 +88,7 @@ class _Told extends OwnSync {
     OwnChat? chat,
     Map<String, Object?> a, {
     OwnPeer? only,
+    OwnPeer? except,
   }) async => true;
 
   @override

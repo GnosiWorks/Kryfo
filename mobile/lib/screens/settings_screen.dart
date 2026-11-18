@@ -19,6 +19,7 @@ import '../main.dart'
         AppStateDevchat,
         LinkViewBuilder,
         linkedRole,
+        linkedWipeHere,
         ownDevicesSource;
 import '../app_version.dart';
 import '../wide/read_width.dart';
@@ -340,6 +341,11 @@ Future<void> Function({bool releaseHandle, bool thenLink}) deskLinkErase =
 Future<void> Function() deskUnlinkHere = () async =>
     (await ownDevicesSource()).leaveHere();
 
+/// a linked computer's wipe: its unlink's last word first, so its phone
+/// lists it no more. a stand-in in tests
+@visibleForTesting
+Future<void> Function() deskWipeHere = linkedWipeHere;
+
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
   @override
@@ -373,6 +379,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       save: l10n.settingsWipeKryfo2,
     ));
     if (isWipeWord(typed, l10n.settingsWipeWord)) {
+      // a linked computer tells its phone on the way, as its unlink does. a
+      // quiet session and the decoy reach nobody
+      if (linkedRole && !sessionQuiet && !lockState.inDecoy) {
+        return deskWipeHere();
+      }
       // a quiet session holds no handle, and gives none back
       await wipeHalo(releaseHandle: !sessionQuiet);
     }

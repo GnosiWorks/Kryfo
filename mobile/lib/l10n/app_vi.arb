@@ -371,6 +371,7 @@
   "transportBridgePhase": "Giai đoạn",
   "bridgesAsleepBetweenCheckIns": "Đang nghỉ giữa các lần kiểm tra",
   "bridgesThroughABridge": "Qua cầu nối",
+  "bridgesAskingForAFreshBridge": "Đang xin Dự án Tor một cầu nối mới",
   "bridgesBuiltIn": "có sẵn",
   "transportBridgeMethod": "Phương thức",
   "bridgesPointAtTheBridge": "Hướng camera vào mã QR của cầu nối",
@@ -3037,10 +3038,7 @@
   "voiceKeptNote": "Bản chép lời được lưu mã hóa cùng cuộc trò chuyện trên điện thoại này và bị xóa cùng nó.",
   "voiceKeptNoteDesk": "Bản chép lời được lưu mã hóa cùng cuộc trò chuyện trên máy tính này và bị xóa cùng nó.",
   "voiceNotNow": "Để sau",
-  "linkCheckTitle": "Đang kiểm tra máy tính này vẫn được liên kết",
-  "linkCheckLine": "Kryfo đọc danh sách thiết bị mới nhất từ điện thoại của bạn trước. Các cuộc trò chuyện mở ngay sau đó.",
   "linkCheckWaitLine": "Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.",
-  "linkCheckOpenAnyway": "Vẫn mở",
   "unlinkedTitle": "Thiết bị này đã hủy liên kết",
   "unlinkedRemovedLine": "Điện thoại của bạn đã gỡ thiết bị này khỏi tài khoản, nên Kryfo đã xóa mọi thứ nó lưu ở đây.",
   "unlinkedUnusedLine": "Thiết bị này không được mở trong 30 ngày, nên Kryfo đã xóa mọi thứ nó lưu ở đây.",
@@ -3399,5 +3397,7 @@
   "reactHoldPill": "Giữ ❤️ 🔥 😂 hoặc Fokia để có hiệu ứng lớn",
   "fmtTipLead": "Chọn chữ để định dạng, hoặc gõ",
   "fmtTipSamples": "**đậm** _nghiêng_ ||tiết lộ||",
-  "backupTipPill": "Thỉnh thoảng hãy sao lưu, phòng khi có chuyện gì xảy ra"
+  "backupTipPill": "Thỉnh thoảng hãy sao lưu, phòng khi có chuyện gì xảy ra",
+  "linkCheckPillChecking": "Đang kiểm tra liên kết…",
+  "linkCheckPillRetrying": "Không kiểm tra được, đang thử lại"
 }

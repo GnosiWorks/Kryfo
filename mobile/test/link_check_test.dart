@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a linked computer's start check on stand-ins: a removal the walk brings
-// wipes before the gate gives way, a list that names it opens it, no
-// network shows the chats read only after the gate's time and goes on
-// until it can tell, and a removal that comes then still wipes
+// wipes, a list that names it lets sending go, no network says it is
+// retrying after its time and goes on until it can tell, and a removal
+// that comes then still wipes
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devices/link_check.dart';
@@ -104,8 +104,8 @@ void main() {
     expect(w.turns, 6);
   });
 
-  test('offline: the chats show read only after the gate\'s time, sending '
-      'held, and it opens once the list comes', () async {
+  test('offline: it says retrying after its time, sending held, and lets '
+      'sending go once the list comes', () async {
     final w = _World()..online = false;
     w.at[90] = () {
       w.online = true;
@@ -114,45 +114,45 @@ void main() {
     w.at[100] = () => w.caught = true;
     final run = w.check().run();
     await run;
-    // read only from the twentieth second on, never before
-    final first = w.seen.indexOf(LinkCheckStage.readOnly);
-    expect(first, kLinkGateLeast.inSeconds);
+    // retrying from the twentieth second on, never before
+    final first = w.seen.indexOf(LinkCheckStage.retrying);
+    expect(first, kLinkStuckLeast.inSeconds);
     expect(w.seen.take(first), everyElement(LinkCheckStage.checking));
-    expect(w.seen.skip(first), everyElement(LinkCheckStage.readOnly));
+    expect(w.seen.skip(first), everyElement(LinkCheckStage.retrying));
     expect(w.stage.value, isNull);
     expect(w.confirmed, 1);
     expect(w.removed, isEmpty);
   });
 
-  test('read only, then the removal comes: it wipes', () async {
+  test('retrying, then the removal comes: it wipes', () async {
     final w = _World()..online = false;
     w.at[200] = () {
       w.caught = true;
       w.standing = LinkedEnd.removed;
     };
     await w.check().run();
-    expect(w.seen[150], LinkCheckStage.readOnly);
+    expect(w.seen[150], LinkCheckStage.retrying);
     expect(w.removed, [LinkedEnd.removed]);
     expect(w.confirmed, 0);
-    expect(w.stage.value, LinkCheckStage.readOnly);
+    expect(w.stage.value, LinkCheckStage.retrying);
     // after two minutes it looks every five seconds
     expect(w.since, greaterThan(const Duration(minutes: 2)));
   });
 
-  test('tor coming up late: the gate waits for it and the fetch, up to its '
-      'most', () async {
-    // the route up at 15 s: read only at 35 s
+  test('tor coming up late: it says checking through tor\'s start and the '
+      'fetch, up to its most', () async {
+    // the route up at 15 s: retrying at 35 s
     final w = _World();
     w.at[15] = () => w.routeUp = true;
     w.at[60] = () => w.caught = true;
     await w.check().run();
-    expect(w.seen.indexOf(LinkCheckStage.readOnly), 35);
+    expect(w.seen.indexOf(LinkCheckStage.retrying), 35);
 
-    // never up: read only at the most
+    // never up: retrying at the most
     final n = _World();
     n.at[80] = () => n.caught = true;
     await n.check().run();
-    expect(n.seen.indexOf(LinkCheckStage.readOnly), kLinkGateMost.inSeconds);
+    expect(n.seen.indexOf(LinkCheckStage.retrying), kLinkStuckMost.inSeconds);
   });
 
   test('a wipe under way ends the check, nothing let go', () async {
@@ -186,16 +186,44 @@ void main() {
     expect(w.confirmed, 1);
   });
 
+  test('a turn that throws every time, with the route up: retrying after '
+      'its least, never confirmed, sending held', () async {
+    final w = _World()..routeUp = true;
+    final seen = <LinkCheckStage?>[];
+    var turns = 0;
+    final c = LinkCheck(
+      stage: w.stage,
+      standing: () async => null,
+      caught: () async => throw StateError('no phone pair'),
+      drained: () async => true,
+      removed: (_) async {},
+      confirmed: () => w.confirmed++,
+      over: () => turns >= 60,
+      online: () => true,
+      routeUp: () => true,
+      clock: () => w.now,
+      wait: (d) async {
+        seen.add(w.stage.value);
+        w.now = w.now.add(d);
+        turns++;
+      },
+    );
+    await c.run();
+    expect(w.confirmed, 0);
+    expect(seen.indexOf(LinkCheckStage.retrying), kLinkStuckLeast.inSeconds);
+    expect(w.stage.value, LinkCheckStage.retrying);
+  });
+
   test('one store walked, the other not: still checking until its time, '
       'and the removal it brings then still wipes', () async {
     final w = _World()
       ..routeUp = true
       ..some = true;
     await w.check().run();
-    // read only at the gate's most, sending held until two minutes
+    // retrying 20 s after the route, sending held until two minutes
     expect(w.confirmed, 1);
     expect(w.since, kLinkOneStore);
-    expect(w.seen.indexOf(LinkCheckStage.readOnly), 20);
+    expect(w.seen.indexOf(LinkCheckStage.retrying), 20);
 
     // the second store brings the removal before that
     final r = _World()
@@ -210,12 +238,17 @@ void main() {
     expect(r.removed, [LinkedEnd.removed]);
   });
 
-  test('the gate\'s time', () {
-    bool ends(int s, {bool online = true, int? up}) => linkGateEnds(
-      since: Duration(seconds: s),
-      online: online,
-      routeUpFor: up == null ? null : Duration(seconds: up),
-    );
+  test('when it says retrying', () {
+    bool ends(int s, {bool online = true, int? up, bool failed = false}) =>
+        linkCheckStuck(
+          since: Duration(seconds: s),
+          online: online,
+          routeUpFor: up == null ? null : Duration(seconds: up),
+          failed: failed,
+        );
+    expect(ends(19, failed: true), isFalse);
+    expect(ends(20, failed: true), isTrue);
+    expect(ends(20, up: 5, failed: true), isTrue);
     expect(ends(19, online: false), isFalse);
     expect(ends(20, online: false), isTrue);
     expect(ends(20, up: 19), isFalse);

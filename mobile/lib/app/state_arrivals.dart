@@ -217,6 +217,12 @@ extension AppStateArrivals on AppState {
     // typing rides the onion door alone (receiveOnion): on any other lane,
     // or sealed for later, it is dropped unseen
     if (env.typing) return RouteTo.dropped;
+    // nothing is someone else's under this phone's own words: my own
+    // devices' copies come on their own pairs
+    if (ownWords(senderHaloId)) {
+      dlog('recv: under my own words, dropped');
+      return RouteTo.dropped;
+    }
     // the dev chat takes a frame only while it runs, and only what his
     // chat may carry, said by his pinned key. the rest is dropped unseen
     if (isDevId(senderHaloId)) {
@@ -729,6 +735,19 @@ extension AppStateArrivals on AppState {
       } else {
         await db.addReaction(r.targetUid, senderHaloId, r.emoji, at: arrivedAt);
       }
+      // a reaction to a message of ours shows it reached them, whether or
+      // not its receipt did
+      if (where.$2 == null && env.groupId == null) {
+        try {
+          await db.markDelivered(
+            r.targetUid,
+            from: senderHaloId,
+            oneToOne: true,
+          );
+        } catch (e) {
+          dlog('reaction: no tick (${e.runtimeType})');
+        }
+      }
       await oweReplay(db, r, senderHaloId);
       changed();
       return to;
@@ -883,7 +902,8 @@ extension AppStateArrivals on AppState {
       final fromAdmin =
           adminId != null &&
           senderHaloId == adminId &&
-          roster.contains(adminId);
+          roster.contains(adminId) &&
+          await _adminMaySay(senderHaloId, db, opener: fromBackPair);
       // the admin's own list without this phone: taken out, as a remove
       // naming it says, and that remove may never come
       if (fromAdmin && !isRoom && !roster.contains(myId)) {
@@ -931,7 +951,10 @@ extension AppStateArrivals on AppState {
     // the admin's word on the group's screenshot block heals as the
     // roster does, from the admin alone
     final heard = env.groupShots;
-    if (isGroup && heard != null && !support.on) {
+    if (isGroup &&
+        heard != null &&
+        !support.on &&
+        await _adminMaySay(senderHaloId, db, opener: fromBackPair)) {
       await _takeGroupShots(env.groupId!, senderHaloId, heard, db);
     }
     // and its photo's version: one missed here is asked for
@@ -1481,6 +1504,16 @@ extension AppStateArrivals on AppState {
     if (!isGroup && !unsealing && uid != null && senderHaloId != myId) {
       unawaited(_sendDeliveryReceipt(senderHaloId, uid));
     }
+    // and a reply to a message of ours shows that one reached them,
+    // whether or not its receipt did
+    final quoted = env.replyTo;
+    if (!isGroup && quoted != null && senderHaloId != myId) {
+      try {
+        await db.markDelivered(quoted, from: senderHaloId, oneToOne: true);
+      } catch (e) {
+        dlog('reply: no tick (${e.runtimeType})');
+      }
+    }
     // notification context: for groups, title = group name and body
     // prefixes the sender. payload uses "group:<id>" so tap-to-open can
     // route to the right screen.
@@ -1498,7 +1531,8 @@ extension AppStateArrivals on AppState {
     } else if (env.groupId != null) {
       if (!reading) {
         await db.bumpGroupUnread(env.groupId!);
-        if (mentionsMe(said, myId)) {
+        if (mentionsMe(said, myId) ||
+            (_meAsMember != myId && mentionsMe(said, _meAsMember))) {
           await db.setGroupMentioned(env.groupId!);
         }
       } else {
@@ -1692,9 +1726,11 @@ extension AppStateArrivals on AppState {
     required String body,
     String? msgUid,
   }) async {
-    // a linked computer's gate is up: no chat shows yet, here either
-    if (linkCheck.value == LinkCheckStage.checking) return;
+    // a linked computer not confirmed yet: nothing pops up
+    if (linkSendsHeld) return;
     try {
+      // a wipe under way: nothing rings
+      if (haloWiping) return;
       if (answered) {
         await _bell.chat(
           chatId: id,

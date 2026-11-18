@@ -6821,6 +6821,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bridgesThroughABridge => 'Через мост';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Просим у проекта Tor новый мост';
+
+  @override
   String get bridgesBuiltIn => 'встроенный';
 
   @override
@@ -10795,16 +10798,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get voiceNotNow => 'Не сейчас';
 
   @override
-  String get linkCheckTitle => 'Проверяем, что этот компьютер всё ещё связан';
-
-  @override
-  String get linkCheckLine => 'Kryfo сначала читает последний список устройств с вашего телефона. Сразу после этого откроются ваши чаты.';
-
-  @override
   String get linkCheckWaitLine => 'Отправка ждёт, пока не подтвердится, что этот компьютер связан.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Всё равно открыть';
 
   @override
   String get unlinkedTitle => 'Это устройство отвязано';
@@ -12085,4 +12079,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Время от времени делайте резервную копию, на всякий случай';
+
+  @override
+  String get linkCheckPillChecking => 'Проверка связи…';
+
+  @override
+  String get linkCheckPillRetrying => 'Не удалось проверить, повтор';
 }

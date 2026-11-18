@@ -359,4 +359,16 @@ func TestAStalledOnionGetsItsClearnetAtTheFirstProbe(t *testing.T) {
 	if len(onionRelay.snapshot()) != 1 {
 		t.Fatalf("the onion's socket was cycled %d times before its clearnet came", len(onionRelay.snapshot())-1)
 	}
+	// the onion answers again: the next answered probe sends the clearnet
+	// name back to stand by
+	onionRelay.mu.Lock()
+	onionRelay.probesQuiet = false
+	onionRelay.mu.Unlock()
+	routeAskLive()
+	waitFor(t, "the clearnet name standing by again", probeWait+10*time.Second, func() bool {
+		return clearRelay.listening()[rcv] == 0
+	})
+	if len(onionRelay.snapshot()) != 1 {
+		t.Fatalf("the onion's socket was cycled %d times on the way back", len(onionRelay.snapshot())-1)
+	}
 }
