@@ -14,6 +14,31 @@ extension AppStateSession on AppState {
   String get sessionEdPub =>
       sessionQuiet ? (_quiet?.edPub ?? '') : engine.myEdPubkey();
   String get pairBox => (_session.vault ?? _session.primary).container.id;
+
+  /// whether [h] is this phone's own words or [ed] its own ed key. they
+  /// only ever go out from here: a frame, card or list from anyone else
+  /// that gives them is never filed under them. other identities have no
+  /// words and no ed key (identities.dart)
+  bool ownWords(String? h, [String? ed]) {
+    if (h != null && h.isNotEmpty && h == myId) return true;
+    if (ed == null || ed.isEmpty) return false;
+    try {
+      final mine = engine.myEdPubkey();
+      return mine.isNotEmpty && mine.toLowerCase() == ed.toLowerCase();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // the decoy's words: it never goes online, so nobody writes as it. on
+  // the everyday side they are a name held elsewhere, and whoever gives
+  // them goes on an id of their own, as for any name held on another key.
+  // a refusal would tell a sender the two live on one phone
+  bool _decoyWords(String h) {
+    final d = _decoyId?.id;
+    return d != null && d.isNotEmpty && h == d;
+  }
+
   // the link and QR code that say who you are
   Future<String> sessionInvite() async =>
       sessionQuiet ? (_quiet?.invite ?? '') : _everydayInvite();

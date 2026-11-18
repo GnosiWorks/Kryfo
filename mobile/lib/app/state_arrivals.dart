@@ -217,6 +217,12 @@ extension AppStateArrivals on AppState {
     // typing rides the onion door alone (receiveOnion): on any other lane,
     // or sealed for later, it is dropped unseen
     if (env.typing) return RouteTo.dropped;
+    // nothing is someone else's under this phone's own words: my own
+    // devices' copies come on their own pairs
+    if (ownWords(senderHaloId)) {
+      dlog('recv: under my own words, dropped');
+      return RouteTo.dropped;
+    }
     // the dev chat takes a frame only while it runs, and only what his
     // chat may carry, said by his pinned key. the rest is dropped unseen
     if (isDevId(senderHaloId)) {
@@ -883,7 +889,8 @@ extension AppStateArrivals on AppState {
       final fromAdmin =
           adminId != null &&
           senderHaloId == adminId &&
-          roster.contains(adminId);
+          roster.contains(adminId) &&
+          await _adminMaySay(senderHaloId, db, opener: fromBackPair);
       // the admin's own list without this phone: taken out, as a remove
       // naming it says, and that remove may never come
       if (fromAdmin && !isRoom && !roster.contains(myId)) {
@@ -931,7 +938,10 @@ extension AppStateArrivals on AppState {
     // the admin's word on the group's screenshot block heals as the
     // roster does, from the admin alone
     final heard = env.groupShots;
-    if (isGroup && heard != null && !support.on) {
+    if (isGroup &&
+        heard != null &&
+        !support.on &&
+        await _adminMaySay(senderHaloId, db, opener: fromBackPair)) {
       await _takeGroupShots(env.groupId!, senderHaloId, heard, db);
     }
     // and its photo's version: one missed here is asked for
