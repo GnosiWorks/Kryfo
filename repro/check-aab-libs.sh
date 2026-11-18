@@ -13,7 +13,7 @@ fi
 AAB=$1
 shift
 
-libs() { unzip -Z1 "$1" | grep -E "^$2[^/]+/[^/]+\.so$" | sed "s#^$2##" | sort -u; }
+libs() { unzip -Z1 "$1" | { grep -E "^$2[^/]+/[^/]+\.so$" || true; } | sed "s#^$2##" | sort -u; }
 
 have=$(libs "$AAB" base/lib/)
 [ -n "$have" ] || echo "$AAB: no native libraries at all" >&2

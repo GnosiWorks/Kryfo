@@ -1181,12 +1181,20 @@ void main() {
         }
         expect(_live.marked.toSet(), {'b0', 'b1', 'b2'});
         expect(_io.sent, hasLength(words.length));
-        // his phone files them all under the one name the first made
+        // as his phone opens each: in the first-contact slot, then filed
+        // under the name the first made
         final who = 'who-${_n++}';
+        final ss = _marios.ss;
         final read = <String>[];
         for (final s in _io.sent) {
           expect(s.$1, 'fc ${_m1.xPub} ${_m1.fc}');
-          read.add((await _hisRead(who, s.$2))['m'] as String);
+          await ss.sessionStore.delete(kFirstContactSlot);
+          read.add((await _hisRead(kFirstContactSlot, s.$2))['m'] as String);
+          await ss.keepOpenedSession(
+            who,
+            (await ss.sessionStore.load(kFirstContactSlot))!,
+          );
+          await ss.sessionStore.delete(kFirstContactSlot);
         }
         expect(read.toSet(), words.toSet());
       });

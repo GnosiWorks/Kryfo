@@ -105,11 +105,12 @@ both builds have to pass: MATCH at f-droid's path, SAME at another one. no
 
 ## play bundle
 
-the play flavor is built on the host, from a clean worktree at the tag:
+the play flavor is built on the host, from a clean worktree at the tag,
+given the foss apks release.sh left in the release checkout's repro/out/:
 
-    repro/play.sh repro/out/app-arm64-v8a-release.apk \
-        repro/out/app-armeabi-v7a-release.apk repro/out/app-x86_64-release.apk \
-        repro/out/app-universal-release.apk
+    repro/play.sh <out>/app-arm64-v8a-release.apk \
+        <out>/app-armeabi-v7a-release.apk <out>/app-x86_64-release.apk \
+        <out>/app-universal-release.apk
 
 it builds the engine, the signal shim, the translation and the voice
 libraries into jniLibs, then the bundle, and checks it against the foss apks
