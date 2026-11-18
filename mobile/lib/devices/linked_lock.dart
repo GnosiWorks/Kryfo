@@ -8,9 +8,8 @@
 // the count, one that steps back adds nothing, and while the app runs the
 // count goes on by the process's own steady clock whatever the wall clock
 // does. so a thief who sets the clock back buys no time, and a clock fixed
-// by the network (a dual boot, a bad rtc, a vm restored) ends nothing. a
-// step back of more than a day while the app runs is a hand on the clock:
-// that still ends it. a write that fails, or a read that fails for a
+// by the network (a dual boot, a bad rtc, a vm restored) ends nothing, by
+// any amount. a write that fails, or a read that fails for a
 // reason other than what is in the file, ends nothing: tried again later
 import 'dart:convert';
 import 'dart:io';
@@ -22,7 +21,8 @@ import 'package:crypto/crypto.dart' show Hmac, sha256;
 import 'own_devices.dart' show kUnusedDays;
 
 /// what ends a linked device: its phone removed it, it was not used for
-/// 30 days, its clock was set back while it ran, its lock state did not
+/// 30 days, its clock was set back while it ran (no longer an end here: an
+/// older version's word still names it), its lock state did not
 /// read, the person unlinked it there, or it heard nothing from its phone
 /// for 30 days of its own time in touch with a relay (a restore cut it off,
 /// or its last word expired at the relays while it was away)
@@ -41,10 +41,6 @@ String? linkedEndWord(LinkedEnd e) => switch (e) {
 
 /// unused this long by its own count, a linked device wipes
 const kLinkedUnused = Duration(days: kUnusedDays);
-
-/// a step back this big while the app runs is no time fix: the clock was
-/// set back by hand, and the device ends
-const kClockSetBack = Duration(days: 1);
 
 /// the secret store's name for the lock state's mac key
 const kLinkedLockKey = 'linked_lock_key';
@@ -109,9 +105,8 @@ class LinkedLock {
   // one call at a time: two at once wrote through one temp file
   Future<void> _turn = Future<void>.value();
 
-  // this process's last reading of both clocks, null before the first
+  // this process's last reading of the steady clock, null before the first
   int? _lastSteady;
-  int? _lastWall;
 
   static int Function() _stopwatch() {
     final w = Stopwatch()..start();
@@ -134,7 +129,6 @@ class LinkedLock {
     await writeKey(kLinkedLockKey, base64Encode(key));
     final now = _clock();
     _lastSteady = _steady();
-    _lastWall = now;
     await _write((key: key, used: now, count: now, wall: now));
   });
 
@@ -142,10 +136,8 @@ class LinkedLock {
   Future<void> used() => _one(() async {
     final s = await _read();
     if (s == null) return;
-    final (:moved, :back) = _advance(s);
-    // a clock set back is no use: the check ends it
-    if (back) return;
-    // nor is a use past the 30 days: it ends, it never comes back
+    final moved = _advance(s);
+    // a use past the 30 days: it ends, it never comes back
     if (moved.count - moved.used > kLinkedUnused.inMilliseconds) {
       return _keep(moved, s);
     }
@@ -163,8 +155,7 @@ class LinkedLock {
   Future<LinkedEnd?> check() => _one(() async {
     final s = await _read();
     if (s == null) return LinkedEnd.broken;
-    final (:moved, :back) = _advance(s);
-    if (back) return LinkedEnd.clock;
+    final moved = _advance(s);
     if (moved.count - moved.used > kLinkedUnused.inMilliseconds) {
       return LinkedEnd.unused;
     }
@@ -174,25 +165,19 @@ class LinkedLock {
 
   // the count moved on: by the wall clock past the highest it showed, or by
   // the steady clock since the last check in this process, whichever is
-  // more. back: the wall clock went back by more than a day while it ran
-  ({_State moved, bool back}) _advance(_State s) {
+  // more. a wall clock set back while it runs ends nothing: the steady
+  // clock counts on, so it buys no time
+  _State _advance(_State s) {
     final now = _clock(), steady = _steady();
-    final lastS = _lastSteady, lastW = _lastWall;
+    final lastS = _lastSteady;
     final ran = lastS == null ? 0 : max(0, steady - lastS);
-    final back =
-        lastW != null && lastW + ran - now > kClockSetBack.inMilliseconds;
-    if (back) return (moved: s, back: true);
     _lastSteady = steady;
-    _lastWall = now;
     final step = max(ran, now - s.wall);
     return (
-      moved: (
-        key: s.key,
-        used: s.used,
-        count: s.count + max(0, step),
-        wall: max(s.wall, now),
-      ),
-      back: false,
+      key: s.key,
+      used: s.used,
+      count: s.count + max(0, step),
+      wall: max(s.wall, now),
     );
   }
 

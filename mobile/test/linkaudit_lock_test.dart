@@ -182,15 +182,57 @@ void main() {
     expect(await l.check(), LinkedEnd.unused);
   });
 
-  test('L3 a clock set back by days while it runs still ends it', () async {
-    final l = lock();
+  // R10: a clock set back by days while it runs ends nothing either: the
+  // steady clock counts on, so the 30 days still end on time
+  test('L3 a clock set back by days while it runs ends nothing', () async {
+    const day = Duration.millisecondsPerDay;
+    var steady = 0;
+    final l = LinkedLock(
+      dir: () async => dir.path,
+      readKey: (k) async => keys[k],
+      writeKey: (k, v) async => keys[k] = v,
+      clock: () => now,
+      steady: () => steady,
+    );
     await l.start();
     final t0 = now;
-    now = t0 + 10 * Duration.millisecondsPerDay;
+    now = t0 + 10 * day;
+    steady += 10 * day;
     expect(await l.check(), isNull);
-    now = t0 + 2 * Duration.millisecondsPerDay;
-    expect(await l.check(), LinkedEnd.clock);
+    now = t0 + 2 * day;
+    expect(await l.check(), isNull);
+    // a use counts, and 30 days of running after it end it
+    await l.used();
+    steady += 29 * day;
+    now += 29 * day;
+    expect(await l.check(), isNull);
+    steady += 2 * day;
+    now += 2 * day;
+    expect(await l.check(), LinkedEnd.unused);
   });
+
+  // R10: a start with the wall clock days ahead, fixed by the network a
+  // minute later, ends nothing (it was "clock" past one day); 20 hours the
+  // same
+  for (final ahead in [20 * _hour, 2 * Duration.millisecondsPerDay]) {
+    test('L3 a start ${ahead ~/ _hour} h ahead, then the fix', () async {
+      var steady = 0;
+      LinkedLock run() => LinkedLock(
+        dir: () async => dir.path,
+        readKey: (k) async => keys[k],
+        writeKey: (k, v) async => keys[k] = v,
+        clock: () => now,
+        steady: () => steady,
+      );
+      await run().start();
+      final l = run();
+      now += ahead;
+      expect(await l.check(), isNull);
+      steady += 60 * 1000;
+      now -= ahead - 60 * 1000;
+      expect(await l.check(), isNull, reason: 'the fix wiped it');
+    });
+  }
 
   // a state the earlier version wrote still reads, under its own mac
   test('the first form of the state still reads', () async {
