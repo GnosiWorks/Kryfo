@@ -16,6 +16,7 @@ import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/qr_picture.dart';
 import 'package:kryfo/screens/scan_screen.dart';
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/widgets/side_band.dart' show sideBands;
 
 import 'bars_check.dart';
 
@@ -114,6 +115,20 @@ void main() {
       () => m.setMockMethodCallHandler(SystemChannels.platform, null),
     );
   }
+
+  testWidgets('black to the edge in the light theme too', (t) async {
+    listen(t);
+    HaloColors.setLight(true);
+    addTearDown(() => HaloColors.setLight(false));
+    await t.pumpWidget(framed(still: true));
+    await t.pump(const Duration(milliseconds: 500));
+    final scaffold = t.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, const Color(0xFF000000));
+    expect(sideBands.tint?.$1, const Color(0xFF000000));
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(milliseconds: 500));
+    expect(sideBands.tint, isNull);
+  });
 
   testWidgets('camera denied: says so, offers settings, and tries again', (
     t,
