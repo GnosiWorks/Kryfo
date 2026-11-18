@@ -60,7 +60,7 @@ extension AppStateProfile on AppState {
           _torStatus == TorStatus.reachable);
   void _maybeRepoint() {
     if (_myHandle == null || myOnion.isEmpty || !_fcLoaded) return;
-    if (!_repoint.want(torUp: _torCarries)) return;
+    if (!_repoint.want(torUp: registryReady)) return;
     _repoint.going();
     _repointTimer?.cancel();
     _repointTimer = Timer(
@@ -321,9 +321,9 @@ extension AppStateProfile on AppState {
       _repoint.putBack();
       return;
     }
-    // a decoy open, or tor gone back to sleep: armed again once it is
-    // left, or once tor is up
-    if (everydayHeld || !_torCarries) {
+    // a decoy open, or tor gone back to sleep on private: armed again once
+    // it is left, or once tor is up
+    if (everydayHeld || !registryReady) {
       _repoint.putBack();
       return;
     }

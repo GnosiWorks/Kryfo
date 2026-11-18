@@ -342,7 +342,7 @@ extension AppStateRoute on AppState {
       _noteTorProgress(at);
       changed = true;
       // a repoint waiting on tor goes once tor carries
-      if (_torCarries) _maybeRepoint();
+      if (registryReady) _maybeRepoint();
     }
     if (fresh) _torTryingSince = torReady ? null : at;
     // a change asked for and no new generation after a while: the engine
@@ -469,11 +469,15 @@ extension AppStateRoute on AppState {
       (_torStatus == TorStatus.bootstrapped ||
           _torStatus == TorStatus.publishing ||
           _torStatus == TorStatus.reachable);
-  // tor can carry the services lane: the registry, people search and the
-  // badges go over it on every route. on onion the route's verdict is about
-  // tor and counts; elsewhere it is about the direct route, so tor's own
-  // word, and not held asleep, is what there is
+  // tor can carry the services lane: the badges and the files go over it on
+  // every route. on onion the route's verdict is about tor and counts;
+  // elsewhere it is about the direct route, so tor's own word, and not held
+  // asleep, is what there is
   bool get servicesReady => _torCarries && (_sendMode != 'private' || _routeOK);
+  // the registry and people search can be asked: over tor on private, so
+  // tor must carry there. fast runs no tor and asks them straight, as the
+  // messages go
+  bool get registryReady => _sendMode != 'private' || servicesReady;
   // tor itself is connected and not held asleep, whatever the direct route
   bool get torCarries => _torCarries;
   int get bootstrapPct => _bootstrapPct;
