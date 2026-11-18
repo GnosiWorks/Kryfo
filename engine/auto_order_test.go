@@ -155,7 +155,51 @@ func TestBounceAfterPassIsNotAlmostThere(t *testing.T) {
 	}
 }
 
-// relay and fast mode use no bridge: nothing is in use, whatever tor keeps
+// fast sends and reads first contacts, rooms, pair codes and hidden chats
+// through tor (laneKeepsTor), and claims and looks up handles through it:
+// automatic finds tor its way there too, or none of them ever goes. a
+// start on fast with automatic left tor off the network for good
+func TestFastFindsAWayForTheTorLanes(t *testing.T) {
+	f := useFakeAuto(t, wifi())
+	transportMode.Store(modeBalanced)
+	// where tor gets through: direct, and nothing holds tor back
+	f.script["direct"] = worksAfter(2 * time.Second)
+	if r := pass(t, modeOpts{}); r != seenOK {
+		t.Fatalf("a pass on fast ended %s", r)
+	}
+	if h := networkHold(); h != "" {
+		t.Fatalf("tor still held off the network on fast: %s", h)
+	}
+	// where tor is blocked: a bridge, as on private
+	resetAuto(t)
+	transportMode.Store(modeBalanced)
+	f.applied = nil
+	f.script["direct"] = resetByCensor
+	f.script["obfs4"] = never
+	f.script["snowflake"] = worksAfter(5 * time.Second)
+	if r := pass(t, modeOpts{}); r != seenOK {
+		t.Fatalf("a blocked pass on fast ended %s", r)
+	}
+	if got := strings.Join(f.applied, " "); got != "direct/ snowflake/builtin" {
+		t.Fatalf("tried %s", got)
+	}
+	bridgeMu.Lock()
+	on, n := bridgeOn, len(bridgeList)
+	bridgeMu.Unlock()
+	if !on || n == 0 {
+		t.Fatal("no bridge in place for fast's tor lanes")
+	}
+	// and the loop starts one by itself on fast
+	calls := runLoop(t, f, func(n int, why string) string {
+		stopLoop()
+		return seenOK
+	})
+	if len(calls) != 1 {
+		t.Fatalf("passes on fast %v", calls)
+	}
+}
+
+// relay and fast mode show no bridge: nothing is in use, whatever tor keeps
 func TestNotTorModeHasNothingInUse(t *testing.T) {
 	f := useFakeAuto(t, wifi())
 	memBlocked("wifi", dayOf(f.now))

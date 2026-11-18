@@ -721,10 +721,11 @@ func inCheckIn() bool {
 
 // why a pass cannot run now, or "". behind a captive portal nothing gets
 // out until someone signs in, so nothing is tried and nothing is learned.
+// passes run on every route: fast sends and reads first contacts, handles,
+// rooms, pair codes and hidden chats through tor (laneKeepsTor), and
+// automatic holds tor off the network until a pass finds it a way
 func autoIdleWhy() string {
 	switch {
-	case !modeNeedsTor():
-		return "not_tor_mode"
 	case torIsPaused(), inCheckIn():
 		return "paused"
 	case !currentNet().On:
@@ -1666,8 +1667,12 @@ func bridgeStatus() bridgeStatusView {
 	if c := holdCode(); c != "" && v.ErrorCode == "" && (phase != "connected" || (c == codeWait && !v.CanSend)) {
 		v.ErrorCode = c
 	}
-	switch why := autoIdleWhy(); {
-	// relay and fast use no bridge, whatever tor keeps for later
+	why := autoIdleWhy()
+	// relay and fast show no bridge, whatever their tor lanes go through
+	if !modeNeedsTor() {
+		why = "not_tor_mode"
+	}
+	switch {
 	case why == "not_tor_mode":
 		phase, v.ErrorCode = why, why
 		method, source = "", ""
