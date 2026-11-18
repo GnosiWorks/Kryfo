@@ -6,6 +6,7 @@
 - tap a photo you picked to see it full size before you send it.
 
 ### Fixed
+- adding someone on Fast works again: on automatic bridges Tor never connected on Fast, and first contacts, @names and handle claims go through Tor on every route. a scan or a link on Fast while Tor connects now says the request waits for Tor, not that it was sent.
 - a photo or file waiting for the connection says "Connecting…" instead of showing only a clock.
 - with many contacts, Private keeps a third fewer connections through Tor, and reconnects a dozen at a time when Tor has a hard spell. after a network change, Fast has every chat back sooner.
 - a first message to someone who has not added you yet is ready to send much sooner.
