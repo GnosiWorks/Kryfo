@@ -17,6 +17,10 @@ class _PhotoPace {
 
 final _photoPaces = Expando<_PhotoPace>();
 
+// top level: a closure made in the extension could take the app state along
+Future<Uint8List?> _photoFitOff(Uint8List picked) =>
+    Isolate.run(() => photoFit(picked));
+
 extension AppStatePhotos on AppState {
   _PhotoPace get _photoPace => _photoPaces[this] ??= _PhotoPace();
 
@@ -122,7 +126,7 @@ extension AppStatePhotos on AppState {
     if (isDevId(id)) return false;
     Uint8List? fit;
     if (picked != null) {
-      fit = await Isolate.run(() => photoFit(picked));
+      fit = await _photoFitOff(picked);
       if (fit == null) return false;
     }
     final kept = await session.draftsOf(id).setMinePhoto(id, fit);
