@@ -8654,6 +8654,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get translateFailed => 'Çevrilemedi';
 
   @override
+  String translateNotAvailable(String language) {
+    return '$language için çeviri henüz yok';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Çeviri · $language';
   }

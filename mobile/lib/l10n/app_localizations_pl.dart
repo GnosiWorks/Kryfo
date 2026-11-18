@@ -8782,6 +8782,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get translateFailed => 'Nie udało się przetłumaczyć';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'Tłumaczenie dla języka $language nie jest jeszcze dostępne';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Przetłumaczono z: $language';
   }

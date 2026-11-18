@@ -2445,6 +2445,7 @@
   "translateBarHide": "Bu sohbette gizle",
   "translateWorking": "Çevriliyor…",
   "translateFailed": "Çevrilemedi",
+  "translateNotAvailable": "{language} için çeviri henüz yok",
   "translateFrom": "Çeviri · {language}",
   "translateLangZh": "Çince",
   "translatePackTitle": "Bu telefonda çeviri: {language}",

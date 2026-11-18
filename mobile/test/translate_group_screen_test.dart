@@ -25,6 +25,8 @@ const _group = 'g1';
 const _zh = '你好，我们明天见吧';
 const _en = 'Hello, see you tomorrow';
 const _ours = 'see you at the station then';
+const _de = 'Wir sehen uns dann morgen um drei Uhr am Bahnhof';
+const _enIn = 'see you at the station tomorrow then, okay';
 
 Finder rich(String s) => find.textContaining(s, findRichText: true);
 
@@ -153,11 +155,12 @@ void main() {
     }
   }
 
-  Future<void> open(WidgetTester t) async {
+  Future<void> open(WidgetTester t, {List<String> more = const []}) async {
     phone(t);
     final db = _GroupDb()
       ..said(_zh)
       ..said(_ours, ours: true);
+    more.forEach(db.said);
     useDatabasesForTest(db, Session(db));
     final m = t.binding.defaultBinaryMessenger;
     m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
@@ -234,10 +237,28 @@ void main() {
     await settle(t);
     expect(f.store.settings.never, ['zh']);
 
-    // ours has Translate only
+    // ours is in english, the language translations go into: no row
     await openMenu(t, _ours);
-    expect(find.text(l10n.translateAction), findsOneWidget);
+    expect(find.text(l10n.translateAction), findsNothing);
     expect(find.text(l10n.translateAlwaysChat), findsNothing);
+    await close(t);
+  });
+
+  testWidgets('no model for theirs: Translate says so; theirs in my '
+      'language has none', (t) async {
+    await open(t, more: [_de, _enIn]);
+    await openMenu(t, _de);
+    expect(find.text(l10n.translateAction), findsOneWidget);
+    await t.tap(find.text(l10n.translateAction));
+    await settle(t);
+    expect(
+      find.text('Translation not available for German yet'),
+      findsOneWidget,
+    );
+    expect(rich(_de), findsOneWidget);
+    await t.pump(const Duration(seconds: 4));
+    await openMenu(t, _enIn);
+    expect(find.text(l10n.translateAction), findsNothing);
     await close(t);
   });
 

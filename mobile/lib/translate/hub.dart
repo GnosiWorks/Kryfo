@@ -89,6 +89,10 @@ class TranslationHub extends ChangeNotifier {
 
   Set<String> get mine => readLangs(appLang(), _settings.mine);
 
+  // the language translations go into
+  String get into =>
+      baseLang(_settings.target.isEmpty ? appLang() : _settings.target);
+
   // translation offered at all
   bool get on => _settings.on;
 

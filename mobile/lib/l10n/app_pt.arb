@@ -2445,6 +2445,7 @@
   "translateBarHide": "Ocultar nesta conversa",
   "translateWorking": "Traduzindo…",
   "translateFailed": "Não foi possível traduzir",
+  "translateNotAvailable": "Tradução ainda não disponível para {language}",
   "translateFrom": "Traduzido · {language}",
   "translateLangZh": "Chinês",
   "translatePackTitle": "Tradução neste celular: {language}",

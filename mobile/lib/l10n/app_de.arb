@@ -2445,6 +2445,7 @@
   "translateBarHide": "In diesem Chat ausblenden",
   "translateWorking": "Wird übersetzt…",
   "translateFailed": "Konnte nicht übersetzt werden",
+  "translateNotAvailable": "Übersetzung für {language} noch nicht verfügbar",
   "translateFrom": "Übersetzt aus {language}",
   "translateLangZh": "Chinesisch",
   "translatePackTitle": "{language} auf diesem Handy übersetzen",

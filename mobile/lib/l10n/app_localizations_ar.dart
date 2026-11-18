@@ -8858,6 +8858,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translateFailed => 'تعذّرت الترجمة';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'الترجمة غير متاحة للغة $language بعد';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'تُرجمت من $language';
   }

@@ -2445,6 +2445,7 @@
   "translateBarHide": "Ukryj w tym czacie",
   "translateWorking": "Tłumaczę…",
   "translateFailed": "Nie udało się przetłumaczyć",
+  "translateNotAvailable": "Tłumaczenie dla języka {language} nie jest jeszcze dostępne",
   "translateFrom": "Przetłumaczono z: {language}",
   "translateLangZh": "chiński",
   "translatePackTitle": "Tłumacz {language} na tym telefonie",

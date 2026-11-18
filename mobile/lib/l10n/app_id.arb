@@ -2445,6 +2445,7 @@
   "translateBarHide": "Sembunyikan di chat ini",
   "translateWorking": "Menerjemahkan…",
   "translateFailed": "Tidak bisa diterjemahkan",
+  "translateNotAvailable": "Terjemahan untuk {language} belum tersedia",
   "translateFrom": "Diterjemahkan dari {language}",
   "translateLangZh": "Tionghoa",
   "translatePackTitle": "Terjemahan di ponsel ini: {language}",

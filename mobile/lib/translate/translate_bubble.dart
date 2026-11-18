@@ -49,6 +49,15 @@ Future<void> askTranslate(
   }
 }
 
+// what the menu's Translate says when nothing reads the message: its
+// language when the app has a name for it
+String notTranslated(String? lang) {
+  final name = lang == null ? null : langName(lang);
+  return name == null || name == lang
+      ? l10n.translateFailed
+      : l10n.translateNotAvailable(name);
+}
+
 class TranslatedBody extends StatefulWidget {
   final ChatTranslation? chat;
   // what the chat knows the message by

@@ -2445,6 +2445,7 @@
   "translateBarHide": "Ẩn trong cuộc trò chuyện này",
   "translateWorking": "Đang dịch…",
   "translateFailed": "Không dịch được",
+  "translateNotAvailable": "Chưa có bản dịch cho {language}",
   "translateFrom": "Đã dịch từ {language}",
   "translateLangZh": "Tiếng Trung",
   "translatePackTitle": "Dịch trên điện thoại này: {language}",

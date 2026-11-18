@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the real chat screen: translate under their bubble, and in the menu of
-// every message, ours too. the translator is a stand-in
+// every message not already in the reader's language. the translator is
+// a stand-in
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -38,6 +39,8 @@ const _en = 'Hello, see you tomorrow';
 const _ours = 'see you at the station then';
 const _zhSoon = '三点在车站等我';
 const _enSoon = 'Wait for me at the station at three';
+const _de = 'Wir sehen uns dann morgen um drei Uhr am Bahnhof';
+const _enIn = 'see you at the station tomorrow then, okay';
 
 Finder rich(String s) => find.textContaining(s, findRichText: true);
 
@@ -171,14 +174,47 @@ void main() {
     await settle(t, 10);
     expect(find.text(_zh), findsOneWidget);
 
-    // ours has it too: english into english for this reader, which says so
+    // ours is in english, the language translations go into: no row
     await openMenu(t, _ours);
-    expect(find.text(l10n.translateAction), findsOneWidget);
+    expect(find.text(l10n.translateAction), findsNothing);
     expect(find.text(l10n.translateAlwaysChat), findsNothing);
+    await devClose(t);
+  });
+
+  testWidgets('a language with no model: the menu has Translate, and the '
+      'tap says it is not there yet', (t) async {
+    await m.insert('messages', {
+      'peer_id': _peer,
+      'direction': 'in',
+      'plaintext': _de,
+      'msg_uid': 'u-de',
+      'sent_at': 3,
+    });
+    await open(t);
+    await openMenu(t, _de);
+    expect(find.text(l10n.translateAction), findsOneWidget);
     await t.tap(find.text(l10n.translateAction));
     await settle(t, 10);
-    expect(find.text(l10n.translateFailed), findsOneWidget);
-    expect(find.text(_ours), findsOneWidget);
+    expect(
+      find.text('Translation not available for German yet'),
+      findsOneWidget,
+    );
+    expect(find.text(_de), findsOneWidget);
+    await devClose(t);
+  });
+
+  testWidgets('theirs in my language: no Translate in the menu', (t) async {
+    await m.insert('messages', {
+      'peer_id': _peer,
+      'direction': 'in',
+      'plaintext': _enIn,
+      'msg_uid': 'u-en-in',
+      'sent_at': 3,
+    });
+    await open(t);
+    await openMenu(t, _enIn);
+    expect(find.text(l10n.commonCopy), findsWidgets);
+    expect(find.text(l10n.translateAction), findsNothing);
     await devClose(t);
   });
 
