@@ -463,7 +463,8 @@ class _SearchScreenState extends State<SearchScreen> {
             query: pq,
             asked: _peopleAsked == pq,
             busy: _peopleBusy,
-            slow: _peopleSlow,
+            // the slow line speaks of tor: fast asks the registry straight
+            slow: _peopleSlow && appState.sendMode == 'private',
             torDown: !_torUp,
             people: _people,
             error: _peopleErr,

@@ -210,6 +210,27 @@ void main() {
     await close(t);
   });
 
+  for (final mode in ['balanced', 'fast']) {
+    testWidgets(
+      'a slow search on $mode keeps the bar and says nothing of tor',
+      (t) async {
+        appState.sendModeForTest = mode;
+        tor(true);
+        engine.held = Completer<String>();
+        await open(t);
+        await ask(t);
+        await t.pump(const Duration(seconds: 10));
+        await t.pump(const Duration(milliseconds: 300));
+        expect(find.byType(HaloBar), findsOneWidget);
+        expect(find.text(l10n.handleStillReaching), findsNothing);
+        engine.held!.complete('{"results":[{"handle":"wren","name":"Wren"}]}');
+        await rest(t);
+        expect(find.text('@wren'), findsWidgets);
+        await close(t);
+      },
+    );
+  }
+
   testWidgets('tor ready: it searches as before', (t) async {
     tor(true);
     await open(t);
@@ -322,7 +343,10 @@ void main() {
     expect(nostr, contains('return torPostOn(url, body, servicesClient) }'));
     final get = fn(nostr, 'func torGetJSON(');
     expect(get, contains('if registryURL(url) {'));
-    expect(get, contains('torGetJSONOn(url, registryClientOf(servicesClient))'));
+    expect(
+      get,
+      contains('torGetJSONOn(url, registryClientOf(servicesClient))'),
+    );
     expect(get, contains('return torGetJSONOn(url, servicesClient)'));
     for (final head in ['func torPostOn(', 'func torGetJSONOn(']) {
       final body = fn(nostr, head);
