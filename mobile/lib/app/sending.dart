@@ -3,8 +3,8 @@
 
 part of '../main.dart';
 
-// tries a queued reaction gets before it is let go: about a day at the
-// longest wait
+// tries a queued reaction or receipt gets before it is let go: about a
+// day at the longest wait
 const kFrameTries = 150;
 
 // the wait after [tries] tries of a queued row or frame: doubling from

@@ -166,8 +166,8 @@ mixin _OutboxRows {
 
   // the oldest rows that can go now: none of the [waiting] peers', whose
   // seals wait on their card, and none still waiting out its gap. a
-  // receipt or a reaction a week old, or a reaction past its tries, has
-  // no one left to reach, and goes. a take-back stays
+  // receipt or a reaction a week old, or one past its tries, has no one
+  // left to reach, and goes. a take-back stays
   Future<List<Map<String, Object?>>> unsentFrames({
     Iterable<String> waiting = const [],
     int? now,
@@ -182,7 +182,7 @@ mixin _OutboxRows {
         whereArgs: [kind, old],
       );
     }
-    for (final kind in const [kFrameReaction, kFrameShots]) {
+    for (final kind in const [kFrameReceipt, kFrameReaction, kFrameShots]) {
       await db.delete(
         'frames_out',
         where: 'kind = ? AND tries > ?',
