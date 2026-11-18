@@ -103,6 +103,21 @@ bytes. see repro/README.md.
 both builds have to pass: MATCH at f-droid's path, SAME at another one. no
 `--no-cross` or `--cache` for a release.
 
+## play bundle
+
+the play flavor is built on the host, from a clean worktree at the tag,
+given the foss apks release.sh left in the release checkout's repro/out/:
+
+    repro/play.sh <out>/app-arm64-v8a-release.apk \
+        <out>/app-armeabi-v7a-release.apk <out>/app-x86_64-release.apk \
+        <out>/app-universal-release.apk
+
+it builds the engine, the signal shim, the translation and the voice
+libraries into jniLibs, then the bundle, and checks it against the foss apks
+of the same tag: `repro/check-aab-libs.sh <aab> <apk>...` fails when any
+lib/<abi>/*.so of an apk is not at base/lib/<abi>/ in the bundle. gradle
+signs it with key.properties when there is one.
+
 ## tag and push
 
     git tag vX.Y.Z

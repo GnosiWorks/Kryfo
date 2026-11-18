@@ -1157,6 +1157,50 @@ void main() {
     }
   });
 
+  group('before he answers', () {
+    for (final anon in [false, true]) {
+      test('${anon ? 'anonymous' : 'three words'}: a new chat\'s unanswered '
+          'messages all go, each to his first-contact address', () async {
+        await _app.devBegin(anon: anon);
+        const words = ['hi', 'it crashes', 'on a photo'];
+        for (var i = 0; i < words.length; i++) {
+          await _mem.insert('messages', {
+            'peer_id': _dev,
+            'direction': 'out',
+            'plaintext': words[i],
+            'sent_at': DateTime.now().millisecondsSinceEpoch - 60000 + i,
+            'msg_uid': 'b$i',
+            'sent': 0,
+            'pow_nonce': grindPow(words[i], powBits),
+          });
+        }
+        _app.sendModeForTest = 'fast';
+        await _app.drainOutbox();
+        for (var i = 0; i < 100 && _live.marked.length < words.length; i++) {
+          await _settle();
+        }
+        expect(_live.marked.toSet(), {'b0', 'b1', 'b2'});
+        expect(_io.sent, hasLength(words.length));
+        // as his phone opens each: in the first-contact slot, then filed
+        // under the name the first made
+        final who = 'who-${_n++}';
+        final ss = _marios.ss;
+        final read = <String>[];
+        for (final s in _io.sent) {
+          expect(s.$1, 'fc ${_m1.xPub} ${_m1.fc}');
+          await ss.sessionStore.delete(kFirstContactSlot);
+          read.add((await _hisRead(kFirstContactSlot, s.$2))['m'] as String);
+          await ss.keepOpenedSession(
+            who,
+            (await ss.sessionStore.load(kFirstContactSlot))!,
+          );
+          await ss.sessionStore.delete(kFirstContactSlot);
+        }
+        expect(read.toSet(), words.toSet());
+      });
+    }
+  });
+
   group('the lane is listened to only once started', () {
     Future<List<String>> resubscribed() async {
       _io.listened.clear();
