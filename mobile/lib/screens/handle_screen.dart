@@ -9,7 +9,12 @@ import 'package:flutter/services.dart';
 
 import '../handle_repoint.dart' show handleRefusalLine;
 import '../main.dart'
-    show appState, sessionQuiet, AppStateProfile, AppStateSession;
+    show
+        appState,
+        sessionQuiet,
+        AppStateProfile,
+        AppStateRoute,
+        AppStateSession;
 import 'bridge_sheets.dart' show showFriendLinesSheet;
 import '../handle_claim.dart';
 import '../theme.dart';
@@ -484,6 +489,10 @@ class _ClaimedCardState extends State<_ClaimedCard> {
   }
 }
 
+// the slow line speaks of tor: said only where the registry is asked over
+// it. fast asks it straight
+bool get _registryOverTor => appState.sendMode == 'private';
+
 // a registry call that is taking its time. it opens its room
 // and fades in, and folds away when the answer comes
 class HandleSlowLine extends StatelessWidget {
@@ -496,7 +505,7 @@ class HandleSlowLine extends StatelessWidget {
       duration: motionStill(context)
           ? Duration.zero
           : const Duration(milliseconds: 220),
-      child: show
+      child: show && _registryOverTor
           ? Padding(
               key: const ValueKey('slow'),
               padding: const EdgeInsetsDirectional.only(top: 10, start: 2),
@@ -539,7 +548,9 @@ class HandleAvailability extends StatelessWidget {
     late final String txt;
     late final Color c;
     if (state == 'checking') {
-      txt = slow ? l10n.handleStillReaching : l10n.handleChecking;
+      txt = slow && _registryOverTor
+          ? l10n.handleStillReaching
+          : l10n.handleChecking;
       c = HaloColors.text;
     } else if (state == 'free') {
       txt = l10n.handleAvailable;

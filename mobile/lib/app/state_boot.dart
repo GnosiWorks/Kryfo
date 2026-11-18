@@ -221,6 +221,8 @@ extension AppStateBoot on AppState {
       await live.saveIdentity(myId, _mainKeys!.ed, _mainKeys!.x);
     }
     myXPub = engine.myXPubkey();
+    // before the chats are read, listened on or sent to
+    await tidyOwnWords();
     dlog('boot identity +${bsw.elapsedMilliseconds}ms');
     desk_trace.trace('boot identity +${bsw.elapsedMilliseconds}ms');
     bootPhase = l10n.appOpeningYourChats;

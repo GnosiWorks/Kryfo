@@ -12664,19 +12664,19 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach the registry.\nTry again in a minute.'**
   String get handleRegistryFailed;
 
-  /// handle page, while a registry call has taken more than a few seconds
+  /// handle page and people search, while a registry call has taken more than a few seconds. shown on private only, where the call goes over tor
   ///
   /// In en, this message translates to:
   /// **'Still reaching the registry.\nOver Tor this can take a while.'**
   String get handleStillReaching;
 
-  /// screens/search_screen.dart and adding by handle: tor cannot connect, so the registry is not asked. handle search never goes without tor
+  /// screens/search_screen.dart and adding by handle: on private tor cannot connect, so the registry is not asked. on private handle search never goes without tor; fast asks the registry straight
   ///
   /// In en, this message translates to:
   /// **'Handle search needs Tor. Add by QR or link meanwhile.'**
   String get handleSearchNeedsTor;
 
-  /// handle page: tor does not carry yet, so the registry is not asked. handles go over tor on every route
+  /// handle page: on private tor does not carry yet, so the registry is not asked. handles go over tor on private and straight on fast
   ///
   /// In en, this message translates to:
   /// **'Handles go over Tor.\nThey work once Tor connects.'**

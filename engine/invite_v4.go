@@ -124,7 +124,19 @@ func HaloNostrSendHello(cIdent C.int, cOwnerHex, cFcPk, cMsg *C.char) *C.char {
 	return C.CString(nostrSendHello(identArg(cIdent), goStr(cOwnerHex), goStr(cFcPk), goStr(cMsg)))
 }
 
+// as HaloNostrSendHello, to a hidden chat's person: over tor on every route
+// (helloLane)
+//
+//export HaloNostrSendHelloHidden
+func HaloNostrSendHelloHidden(cIdent C.int, cOwnerHex, cFcPk, cMsg *C.char) *C.char {
+	return C.CString(nostrSendHelloAs(identArg(cIdent), goStr(cOwnerHex), goStr(cFcPk), goStr(cMsg), true))
+}
+
 func nostrSendHello(ident int, ownerHex, fcPk, msg string) string {
+	return nostrSendHelloAs(ident, ownerHex, fcPk, msg, false)
+}
+
+func nostrSendHelloAs(ident int, ownerHex, fcPk, msg string, hidden bool) string {
 	owner, err := peerArr(ownerHex)
 	if err != nil {
 		return "error: bad peer pubkey"
@@ -152,7 +164,7 @@ func nostrSendHello(ident int, ownerHex, fcPk, msg string) string {
 	nostrMu.Unlock()
 	ctx, cancel := context.WithTimeout(context.Background(), publishWait)
 	defer cancel()
-	if nostrPublishMulti(ctx, laneHello, ev) == 0 {
+	if nostrPublishMulti(ctx, helloLane(ident, ownerHex, fcPk, hidden), ev) == 0 {
 		return "error: no relays accepted"
 	}
 	log.Printf("nostr: sent a v4 first contact to addr %s...", fcPk[:12])

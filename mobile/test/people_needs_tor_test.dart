@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// people search goes over tor or not at all, on every route. with tor not
-// up a plain line takes the place of the wait or the error and leads to the
-// qr and link ways in; tor coming up asks again. a slow but working tor
-// says it is still reaching the registry, and a ready one searches as
-// before. on balanced and fast it is tor that counts, not the direct route.
-// nothing in the app or the engine reaches the registry any other way
+// people search goes over tor or not at all on private. with tor not up a
+// plain line takes the place of the wait or the error and leads to the qr
+// and link ways in; tor coming up asks again. a slow but working tor says
+// it is still reaching the registry, and a ready one searches as before.
+// fast runs no tor: there the registry is asked straight, as the messages
+// go, tor up or not. nothing in the app or the engine reaches the registry
+// any other way
 import 'dart:async';
 import 'dart:io';
 
@@ -18,6 +19,7 @@ import 'package:kryfo/main.dart'
         HaloDb,
         HaloEngine,
         appState,
+        handleFetchForTest,
         handleHaloUriAdded,
         useDatabasesForTest,
         useEngineForTest,
@@ -208,6 +210,27 @@ void main() {
     await close(t);
   });
 
+  for (final mode in ['balanced', 'fast']) {
+    testWidgets(
+      'a slow search on $mode keeps the bar and says nothing of tor',
+      (t) async {
+        appState.sendModeForTest = mode;
+        tor(true);
+        engine.held = Completer<String>();
+        await open(t);
+        await ask(t);
+        await t.pump(const Duration(seconds: 10));
+        await t.pump(const Duration(milliseconds: 300));
+        expect(find.byType(HaloBar), findsOneWidget);
+        expect(find.text(l10n.handleStillReaching), findsNothing);
+        engine.held!.complete('{"results":[{"handle":"wren","name":"Wren"}]}');
+        await rest(t);
+        expect(find.text('@wren'), findsWidgets);
+        await close(t);
+      },
+    );
+  }
+
   testWidgets('tor ready: it searches as before', (t) async {
     tor(true);
     await open(t);
@@ -220,20 +243,31 @@ void main() {
   });
 
   for (final mode in ['private', 'balanced', 'fast']) {
+    final onTor = mode == 'private';
     group('on $mode', () {
       setUp(() => appState.sendModeForTest = mode);
 
-      testWidgets('tor down shows the plain line, the direct route up or not', (
-        t,
-      ) async {
-        // off onion the route's relays can be up with tor still starting
-        tor(false, route: mode != 'private');
-        await open(t);
-        await ask(t);
-        expect(find.text(l10n.handleSearchNeedsTor), findsOneWidget);
-        expect(engine.asks, isEmpty);
-        await close(t);
-      });
+      testWidgets(
+        onTor
+            ? 'tor down shows the plain line'
+            : 'tor down searches straight, as the messages go',
+        (t) async {
+          // off onion the route's relays can be up with tor still starting
+          tor(false, route: !onTor);
+          await open(t);
+          await ask(t);
+          if (onTor) {
+            expect(find.text(l10n.handleSearchNeedsTor), findsOneWidget);
+            expect(engine.asks, isEmpty);
+          } else {
+            await asked(t);
+            expect(engine.asks.single, endsWith('/handle/search'));
+            expect(find.text(l10n.handleSearchNeedsTor), findsNothing);
+            expect(find.text('@wren'), findsWidgets);
+          }
+          await close(t);
+        },
+      );
 
       testWidgets('tor up searches, the direct route up or not', (t) async {
         // off onion tor carries the search while the direct route is down
@@ -247,17 +281,29 @@ void main() {
         await close(t);
       });
 
-      test('adding by a handle with tor down says the line', () async {
-        tor(false, route: mode != 'private');
-        final (line, added) = await handleHaloUriAdded('@wren');
-        expect(line, l10n.handleSearchNeedsTor);
-        expect(added, isFalse);
-        expect(engine.asks, isEmpty);
-      });
+      test(
+        onTor
+            ? 'adding by a handle with tor down says the line'
+            : 'adding by a handle with tor down asks the registry straight',
+        () async {
+          tor(false, route: !onTor);
+          handleFetchForTest = engine.torGetJson;
+          addTearDown(() => handleFetchForTest = null);
+          final (line, added) = await handleHaloUriAdded('@wren');
+          expect(added, isFalse);
+          if (onTor) {
+            expect(line, l10n.handleSearchNeedsTor);
+            expect(engine.asks, isEmpty);
+          } else {
+            expect(line, isNot(l10n.handleSearchNeedsTor));
+            expect(engine.asks.single, contains('wren'));
+          }
+        },
+      );
     });
   }
 
-  test('nothing reaches the registry but through tor', () {
+  test('nothing reaches the registry but through the engine', () {
     // no http of its own anywhere in the app: every request is the engine's
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
@@ -284,8 +330,9 @@ void main() {
         '      idOf:',
       ),
     );
-    // in the engine the registry, search and badge calls take the services
-    // client, built from tor's socks port whatever the route
+    // in the engine the badge calls take the services client, built from
+    // tor's socks port whatever the route. the registry and search take it
+    // on private and a direct one on fast only (registryClientOf)
     String fn(String src, String head) {
       final at = src.indexOf(head);
       expect(at, isNonNegative, reason: head);
@@ -294,7 +341,13 @@ void main() {
 
     final nostr = File('../engine/nostr.go').readAsStringSync();
     expect(nostr, contains('return torPostOn(url, body, servicesClient) }'));
-    expect(nostr, contains('return torGetJSONOn(url, servicesClient) }'));
+    final get = fn(nostr, 'func torGetJSON(');
+    expect(get, contains('if registryURL(url) {'));
+    expect(
+      get,
+      contains('torGetJSONOn(url, registryClientOf(servicesClient))'),
+    );
+    expect(get, contains('return torGetJSONOn(url, servicesClient)'));
     for (final head in ['func torPostOn(', 'func torGetJSONOn(']) {
       final body = fn(nostr, head);
       expect(body, contains('clientOf(ctx)'), reason: head);
@@ -316,16 +369,29 @@ void main() {
     );
     // the decoy's lookups on the same tor client, under their own name
     final quiet = File('../engine/quiet.go').readAsStringSync();
+    final decoy = fn(quiet, 'func decoyClient(');
+    expect(decoy, contains('servicesTorClientAs(decoyLane())'));
+    expect(decoy, contains('registryClientOf('));
+    // the route decides only off private: private takes tor's client, never
+    // a direct one. the direct one is bound to the route taken before the
+    // mode is read
+    final route = fn(services, 'func registryClientOf(');
+    expect(route, contains('if !modeNeedsTor() {'));
     expect(
-      fn(quiet, 'func decoyClient('),
-      contains('servicesTorClientAs(decoyLane())'),
+      route.indexOf('routeC := routeEnded()'),
+      allOf(isNonNegative, lessThan(route.indexOf('if !modeNeedsTor() {'))),
     );
+    expect(route, contains('routeBound{registryDirect(), routeC}'));
+    expect(route, contains('return of(ctx)'));
+    expect(fn(services, 'func searchClient('), contains('registryClientOf('));
     // the own handle on its lane, each search on a socks name of its own
+    final own = fn(services, 'func ownHandleClient(');
     expect(
-      fn(services, 'func ownHandleClient('),
+      own,
       contains('servicesTorClientAs(laneOwnHandle, laneName(laneOwnHandle))'),
     );
-    final perSearch = fn(services, 'func searchClient(');
+    expect(own, contains('registryClientOf('));
+    final perSearch = fn(services, 'func searchTorClient(');
     expect(perSearch, contains('freshSocksName()'));
     expect(perSearch, contains('torDialerAs('));
     expect(perSearch, contains('DisableKeepAlives = true'));

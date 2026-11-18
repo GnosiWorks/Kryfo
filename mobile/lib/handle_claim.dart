@@ -149,12 +149,12 @@ class HandleClaimer extends ChangeNotifier {
   void _waitForTor(bool on) {
     if (on == _torWatch || _gone) return;
     _torWatch = on;
-    _torWas = appState.servicesReady;
+    _torWas = appState.registryReady;
     on ? appState.addListener(_torMoved) : appState.removeListener(_torMoved);
   }
 
   void _torMoved() {
-    final up = appState.servicesReady;
+    final up = appState.registryReady;
     final cameUp = up && !_torWas;
     _torWas = up;
     if (!cameUp || state != kNoTor) return;
@@ -167,9 +167,10 @@ class HandleClaimer extends ChangeNotifier {
   Future<String> _check(String h) async {
     final test = handleCheckForTest;
     if (test != null) return test(h);
-    // the registry is reached over tor on every route: without it nothing
-    // goes, and the line says tor rather than the registry
-    if (!appState.servicesReady) return kNoTor;
+    // the registry is reached over tor on private: without it nothing goes
+    // there, and the line says tor rather than the registry. fast asks it
+    // straight
+    if (!appState.registryReady) return kNoTor;
     return !sessionQuiet
         ? await engine.handleCheck(h)
         : kDecoyLooksUp

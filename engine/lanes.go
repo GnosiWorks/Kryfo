@@ -171,8 +171,8 @@ func subscribeRelayOptions() nostr.RelayOptions {
 }
 
 // the same for a socket of lane to relay u: whatever goes through tor gets
-// tor's on every route. on fast the lanes that keep tor (rooms, pairs, first
-// contact, hello, hidden), the backups and the public relays reach theirs
+// tor's on every route. on fast the lanes that keep tor (rooms, pairs,
+// hidden), the backups and the public relays reach theirs
 // through tor too, and the library's 800ms closed them about once a minute
 func relayOptionsFor(lane, u string) nostr.RelayOptions {
 	if modeNeedsTor() || relayOverTor(lane, u) {

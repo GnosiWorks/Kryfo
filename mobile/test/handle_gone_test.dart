@@ -180,31 +180,67 @@ void main() {
     expect(await secureStore.read(key: kHandleClaimedKey), isNotNull);
   });
 
-  testWidgets('a slow claim says the registry is still being reached, and '
-      'the line goes with the answer', (t) async {
-    _phone(t);
-    registry();
-    await devWorld();
-    addTearDown(() => appState.setMyHandle(null));
-    await t.pumpWidget(_app());
-    await t.tap(find.text('open'));
-    await _rest(t);
-    await t.enterText(find.byType(TextField).first, 'wren');
-    await t.pump();
-    await _rest(t);
-    await t.ensureVisible(find.text(l10n.handleClaimThisHandle));
-    await t.tap(find.text(l10n.handleClaimThisHandle));
-    await _rest(t, 5);
-    expect(find.text(l10n.handleStillReaching), findsNothing);
-    await _rest(t, 6);
-    expect(find.text(l10n.handleStillReaching), findsOneWidget);
-    reg.claim.complete('ok');
-    await _rest(t);
-    expect(find.text(l10n.handleStillReaching), findsNothing);
-    expect(appState.myHandle, 'wren');
-    await t.pumpWidget(const SizedBox());
-    await _rest(t);
-  });
+  for (final mode in ['private', 'balanced']) {
+    final onTor = mode == 'private';
+    testWidgets(
+      onTor
+          ? 'a slow claim says the registry is still being reached, and '
+                'the line goes with the answer'
+          : 'a slow claim on $mode says nothing of tor, as the registry is '
+                'asked straight',
+      (t) async {
+        appState.sendModeForTest = mode;
+        _phone(t);
+        registry();
+        await devWorld();
+        addTearDown(() => appState.setMyHandle(null));
+        await t.pumpWidget(_app());
+        await t.tap(find.text('open'));
+        await _rest(t);
+        await t.enterText(find.byType(TextField).first, 'wren');
+        await t.pump();
+        await _rest(t);
+        await t.ensureVisible(find.text(l10n.handleClaimThisHandle));
+        await t.tap(find.text(l10n.handleClaimThisHandle));
+        await _rest(t, 5);
+        expect(find.text(l10n.handleStillReaching), findsNothing);
+        await _rest(t, 6);
+        expect(
+          find.text(l10n.handleStillReaching),
+          onTor ? findsOneWidget : findsNothing,
+        );
+        reg.claim.complete('ok');
+        await _rest(t);
+        expect(find.text(l10n.handleStillReaching), findsNothing);
+        expect(appState.myHandle, 'wren');
+        await t.pumpWidget(const SizedBox());
+        await _rest(t);
+      },
+    );
+  }
+
+  for (final mode in ['private', 'balanced']) {
+    testWidgets('a slow check on $mode', (t) async {
+      appState.sendModeForTest = mode;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: buildHaloTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: HandleAvailability(state: 'checking', slow: true),
+          ),
+        ),
+      );
+      await t.pump(const Duration(seconds: 1));
+      expect(
+        find.text(
+          mode == 'private' ? l10n.handleStillReaching : l10n.handleChecking,
+        ),
+        findsOneWidget,
+      );
+    });
+  }
 
   test('the app waits on the registry past the engine\'s own bound', () {
     final go = File('../engine/handle.go').readAsStringSync();
