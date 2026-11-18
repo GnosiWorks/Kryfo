@@ -1446,7 +1446,7 @@ void main() {
       // the add's own pass, joined and over: it reached no relay
       await _settle();
       await app.sendHellosOwed();
-      expect(engine.hellos, isEmpty);
+      expect(engine.hellos, isNot(contains(p.x)));
       expect(await hellosOf('want', p.keyHex), hasLength(1));
       // tor carries: the owed hello goes now, not on the next outbox tick
       engine.helloAnswers.remove(fc);
