@@ -225,6 +225,9 @@ class BridgeStatus {
   final String snowflake;
   final String errorCode;
   final bool askConsent;
+  // tor connected, the tor project asked for fresh webtunnel lines (the
+  // engine's refreshing)
+  final bool refreshing;
   // tor runs on bridge lines now, in any phase (the engine's on_bridge)
   final bool onBridge;
   // a tor vpn such as orbot seems to carry the network: automatic starts
@@ -246,6 +249,7 @@ class BridgeStatus {
     this.snowflake = '',
     this.errorCode = '',
     this.askConsent = false,
+    this.refreshing = false,
     this.onBridge = false,
     this.torVpn = false,
   });
@@ -275,6 +279,7 @@ class BridgeStatus {
         snowflake: s('snowflake'),
         errorCode: s('error_code'),
         askConsent: b('ask_consent'),
+        refreshing: b('refreshing'),
         onBridge: b('on_bridge'),
         torVpn: b('tor_vpn'),
       );
@@ -305,6 +310,7 @@ class BridgeStatus {
     snowflake: snowflake,
     errorCode: errorCode,
     askConsent: askConsent,
+    refreshing: refreshing,
     onBridge: onBridge,
     torVpn: torVpn,
   );
@@ -341,6 +347,7 @@ class BridgeStatus {
       other.snowflake == snowflake &&
       other.errorCode == errorCode &&
       other.askConsent == askConsent &&
+      other.refreshing == refreshing &&
       other.onBridge == onBridge &&
       other.torVpn == torVpn;
 
@@ -358,6 +365,7 @@ class BridgeStatus {
     snowflake,
     errorCode,
     askConsent,
+    refreshing,
     onBridge,
     torVpn,
   );
@@ -502,6 +510,15 @@ BridgeLine bridgeStatusLine(
   }
   if (s.phase == 'connected' && s.canSend) {
     final bridge = s.method.isNotEmpty && s.method != 'direct';
+    // in, and fresh webtunnel lines on their way for next time
+    if (s.refreshing) {
+      return BridgeLine(
+        head: l10n.bridgesConnected,
+        detail: l10n.bridgesAskingForAFreshBridge,
+        detailKind: 'fresh',
+        tone: BridgeTone.green,
+      );
+    }
     return BridgeLine(
       head: l10n.bridgesConnected,
       detail: bridge ? l10n.bridgesThroughABridge : l10n.bridgesStraightToTor,

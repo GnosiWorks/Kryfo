@@ -6821,6 +6821,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bridgesThroughABridge => 'Через мост';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Просим у проекта Tor новый мост';
+
+  @override
   String get bridgesBuiltIn => 'встроенный';
 
   @override
@@ -10614,10 +10617,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo не смог сохранить свой ключ в вашей учётной записи Windows, поэтому парольная фраза остаётся.';
 
   @override
-  String get desktopBackupCardTitle => 'Держите резервную копию Kryfo';
+  String get desktopBackupCardTitle => 'Резервная копия время от времени';
 
   @override
-  String get desktopBackupCardLine => 'Ключ Kryfo хранит ваша учётная запись Windows на этом компьютере. Резервная копия Kryfo вернёт всё, если компьютер или учётную запись когда-нибудь сбросят.';
+  String get desktopBackupCardLine => 'Если что-то случится, резервная копия вернёт всё.';
 
   @override
   String get desktopBackupHint => 'Вернёт всё, если этот компьютер когда-нибудь сбросят.';
@@ -10777,16 +10780,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get voiceNotNow => 'Не сейчас';
 
   @override
-  String get linkCheckTitle => 'Проверяем, что этот компьютер всё ещё связан';
-
-  @override
-  String get linkCheckLine => 'Kryfo сначала читает последний список устройств с вашего телефона. Сразу после этого откроются ваши чаты.';
-
-  @override
   String get linkCheckWaitLine => 'Отправка ждёт, пока не подтвердится, что этот компьютер связан.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Всё равно открыть';
 
   @override
   String get unlinkedTitle => 'Это устройство отвязано';
@@ -12059,4 +12053,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**жирный** _курсив_ ||спойлер||';
+
+  @override
+  String get backupTipPill => 'Время от времени делайте резервную копию, на всякий случай';
+
+  @override
+  String get linkCheckPillChecking => 'Проверка связи…';
+
+  @override
+  String get linkCheckPillRetrying => 'Не удалось проверить, повтор';
 }

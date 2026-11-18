@@ -75,9 +75,9 @@ const repointApart = Duration(milliseconds: 1100);
 Duration repointRetry(int n) =>
     Duration(minutes: min(15, 1 << min(max(n, 1) - 1, 4)));
 
-/// when the phone puts its handle's invite to the registry: only while tor
-/// carries traffic, since the registry is reached over tor on every route,
-/// and until the registry has answered. a try that got no answer is never
+/// when the phone puts its handle's invite to the registry: on private only
+/// while tor carries traffic, since the registry is reached over tor there
+/// (fast asks it straight), and until the registry has answered. a try that got no answer is never
 /// taken as done
 class RepointGate {
   bool _done = false;

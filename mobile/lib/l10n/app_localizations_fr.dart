@@ -6726,6 +6726,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bridgesThroughABridge => 'Par un pont';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Kryfo demande un nouveau pont au Projet Tor';
+
+  @override
   String get bridgesBuiltIn => 'intégré';
 
   @override
@@ -10480,10 +10483,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo n’a pas pu garder sa clé avec votre compte Windows, la phrase secrète reste donc en place.';
 
   @override
-  String get desktopBackupCardTitle => 'Gardez une sauvegarde Kryfo';
+  String get desktopBackupCardTitle => 'Une sauvegarde de temps en temps';
 
   @override
-  String get desktopBackupCardLine => 'Votre compte Windows sur cet ordinateur garde la clé de Kryfo. Une sauvegarde Kryfo ramène tout si l’ordinateur ou le compte est un jour réinitialisé.';
+  String get desktopBackupCardLine => 'Au cas où, une sauvegarde ramène tout.';
 
   @override
   String get desktopBackupHint => 'Ramène tout si cet ordinateur est un jour réinitialisé.';
@@ -10649,16 +10652,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get voiceNotNow => 'Pas maintenant';
 
   @override
-  String get linkCheckTitle => 'On vérifie que cet ordinateur est toujours associé';
-
-  @override
-  String get linkCheckLine => 'Kryfo lit d’abord la dernière liste d’appareils de votre téléphone. Vos discussions s’ouvrent juste après.';
-
-  @override
   String get linkCheckWaitLine => 'L’envoi attend la confirmation que cet ordinateur est associé.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Ouvrir quand même';
 
   @override
   String get unlinkedTitle => 'Cet appareil est dissocié';
@@ -11924,4 +11918,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**gras** _italique_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Faites une sauvegarde de temps en temps, au cas où';
+
+  @override
+  String get linkCheckPillChecking => 'Vérification de l’association…';
+
+  @override
+  String get linkCheckPillRetrying => 'Vérification impossible, nouvel essai';
 }

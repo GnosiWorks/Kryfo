@@ -22,7 +22,7 @@ func TestATorRowWaitsNoLongerThanOurRelayDown(t *testing.T) {
 	setRelays([]string{own, second})
 	clearTestHosts.Clear()
 	tor := torRowPrefix + own
-	if healthKey(laneFirstContact, own) != tor {
+	if healthKey(roomLane("ab"), own) != tor {
 		t.Fatal("no tor row on fast")
 	}
 	// the other store answers: our first store's direct row may wait long

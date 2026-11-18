@@ -155,6 +155,52 @@ func TestBounceAfterPassIsNotAlmostThere(t *testing.T) {
 	}
 }
 
+// fast runs no tor: adding people and handles go direct there, like the
+// messages. automatic starts no pass on fast, so tor is never put on the
+// network for it
+func TestFastRunsNoPass(t *testing.T) {
+	f := useFakeAuto(t, wifi())
+	transportMode.Store(modeBalanced)
+	if why := autoIdleWhy(); why != "not_tor_mode" {
+		t.Fatalf("a pass may run on fast: %q", why)
+	}
+	// the loop idles on fast: it is stopped from outside
+	stop := time.AfterFunc(300*time.Millisecond, func() {
+		autoMu.Lock()
+		autoGenN++
+		autoMu.Unlock()
+	})
+	defer stop.Stop()
+	calls := runLoop(t, f, func(n int, why string) string {
+		stopLoop()
+		return seenOK
+	})
+	if len(calls) != 0 {
+		t.Fatalf("passes on fast %v", calls)
+	}
+	if len(f.applied) != 0 {
+		t.Fatalf("tried on fast %v", f.applied)
+	}
+}
+
+// on fast our servers answer on direct sockets, and that proves nothing of
+// tor: a step there is judged by tor's circuits alone, or a blocked direct
+// would pass on the strength of the fast route
+func TestFastRouteProvesNoTorStep(t *testing.T) {
+	useFakeAuto(t, wifi())
+	w := liveWorld()
+	transportMode.Store(modeBalanced)
+	routeNoteOK()
+	if w.proven(routeGeneration()) {
+		t.Fatal("a direct socket on fast proved a tor step")
+	}
+	transportMode.Store(modePrivate)
+	routeNoteOK()
+	if !w.proven(routeGeneration()) {
+		t.Fatal("a relay through tor no longer proves the step on private")
+	}
+}
+
 // relay and fast mode use no bridge: nothing is in use, whatever tor keeps
 func TestNotTorModeHasNothingInUse(t *testing.T) {
 	f := useFakeAuto(t, wifi())

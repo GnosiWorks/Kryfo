@@ -164,8 +164,9 @@ Future<(String, bool)> handleHaloUriAdded(
   // take says so as a lookup that failed, which any lookup can
   final viaHandle = h != null;
   if (h != null) {
-    // tor not up: nothing goes to the registry, nor another way
-    if (!appState.servicesReady) {
+    // tor not up on private: nothing goes to the registry, nor another way.
+    // fast asks it straight
+    if (!appState.registryReady) {
       remote?.outcome = kAskRegistry;
       return (l10n.handleSearchNeedsTor, false);
     }

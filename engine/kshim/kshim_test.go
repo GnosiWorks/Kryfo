@@ -10,7 +10,9 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/halo/engine/devices"
@@ -243,4 +245,68 @@ func TestOpenRefusesWhatIsNotTheShim(t *testing.T) {
 	if _, err := kshim.Open("libc.so.6"); err == nil {
 		t.Fatal("libc taken as the shim")
 	}
+}
+
+// the first good vector: a call that answers ok with no output
+func goodVector(t *testing.T, l *kshim.Lib) (pub []byte, context string, msg, sig []byte) {
+	t.Helper()
+	keys, lines := sigVectors(t)
+	for _, s := range lines {
+		if s.kind == "good" {
+			p := identity(t, l, keys[s.f[0]]).pub
+			return p[:], s.f[1], unhex(t, s.f[2]), unhex(t, s.f[4])
+		}
+	}
+	t.Fatal("no good vector")
+	return
+}
+
+//go:noinline
+func deep(n int, f func()) {
+	if n == 0 {
+		f()
+		return
+	}
+	deep(n-1, f)
+}
+
+// an empty output while the stack moves: grown at each depth on a fresh
+// goroutine, and shrunk by collections while a grown stack sits in a call
+func TestEmptyOutputAcrossStackMoves(t *testing.T) {
+	l := openShim(t)
+	pub, context, msg, sig := goodVector(t, l)
+	var bad sync.Once
+	check := func() {
+		if err := l.Verify(pub, context, msg, sig); err != nil {
+			bad.Do(func() { t.Error(err) })
+		}
+	}
+	for d := 0; d < 1500; d++ {
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			deep(d, check)
+		}()
+		<-done
+	}
+	stop := make(chan struct{})
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		for {
+			select {
+			case <-stop:
+				return
+			default:
+				runtime.GC()
+			}
+		}
+	}()
+	for i := 0; i < 3000; i++ {
+		deep(4000, func() {})
+		check()
+	}
+	close(stop)
+	wg.Wait()
 }

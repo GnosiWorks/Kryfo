@@ -611,7 +611,8 @@ extension AppStateOutbox on AppState {
     }
     final now = outboxClock().millisecondsSinceEpoch;
     final last = _outboxKickAt;
-    if (last == null || now - last >= kOutboxKickGap || now < last) {
+    final kick = last == null || now - last >= kOutboxKickGap || now < last;
+    if (kick) {
       _outboxKickAt = now;
       // one waiting on their card keeps the ask's time
       _outboxNextAt.removeWhere(
@@ -623,6 +624,14 @@ extension AppStateOutbox on AppState {
         (Object e) => dlog('outbox: route back (${e.runtimeType})'),
       ),
     );
+    // the copies to devices too, mine and a contact's, at the same gap
+    if (kick) {
+      unawaited(
+        _deviceSend?.routeBack().catchError(
+          (Object e) => dlog('devices: route back (${e.runtimeType})'),
+        ),
+      );
+    }
   }
 
   // a contact verified under another key than they hold now: nothing goes
@@ -1092,6 +1101,21 @@ extension AppStateOutbox on AppState {
       // goes unsent, as any queued receipt or reaction does
       final held = everydayHeld;
       if (!held) {
+        // queued before it goes and dropped once a route took it: a send
+        // cut short (a check-in's tor going back to sleep, a bridge
+        // dropping) goes again with the queued frames, for up to
+        // kReceiptKeptFor. the queue also covers the waits below
+        final on = await _receiptQueued(toHaloId, uid);
+        if (on != null) {
+          final key = '$kFrameReceipt $uid';
+          if (!_framesInflight.add(key)) return;
+          try {
+            await _sendFrame(toHaloId, uid, kFrameReceipt, '', on: on);
+          } finally {
+            _framesInflight.remove(key);
+          }
+          return;
+        }
         final wrapped = await wrapMessage(
           '',
           deliveredUid: uid,
@@ -1125,6 +1149,19 @@ extension AppStateOutbox on AppState {
       }
     } catch (e) {
       dlog('receipt for $uid failed: $e');
+    }
+  }
+
+  // the container a receipt was queued in, or null when it was not: a shut
+  // vault's chat, or a write that failed. then it goes as it did before
+  Future<HaloDb?> _receiptQueued(String to, String uid) async {
+    try {
+      final on = (await _reach(to))?.on;
+      await on?.queueFrame(uid, kFrameReceipt, to, '');
+      return on;
+    } catch (e) {
+      dlog('receipt: not queued (${e.runtimeType})');
+      return null;
     }
   }
 

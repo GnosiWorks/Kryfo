@@ -33,11 +33,12 @@ import (
 // next line, so the sender is the one to close it.
 var doorKeep = 5 * time.Second
 
-// how long the door waits for the next line on a stream, and how long one
-// stream may hold a slot at all
+// how long the door waits for a stream's first line, for the next line on
+// it, and how long one stream may hold a slot at all
 var (
-	doorNextLine = 10 * time.Second
-	doorLife     = time.Minute
+	doorFirstLine = 10 * time.Second
+	doorNextLine  = 10 * time.Second
+	doorLife      = time.Minute
 )
 
 // lines one stream may carry before the door closes it

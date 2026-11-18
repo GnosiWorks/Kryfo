@@ -11548,6 +11548,12 @@ abstract class AppLocalizations {
   /// **'Through a bridge'**
   String get bridgesThroughABridge;
 
+  /// bridge_mode.dart: tor connected, asking moat for fresh webtunnel lines
+  ///
+  /// In en, this message translates to:
+  /// **'Asking the Tor Project for a fresh bridge'**
+  String get bridgesAskingForAFreshBridge;
+
   /// screens/bridges_screen.dart
   ///
   /// In en, this message translates to:
@@ -12610,19 +12616,19 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach the registry.\nTry again in a minute.'**
   String get handleRegistryFailed;
 
-  /// handle page, while a registry call has taken more than a few seconds
+  /// handle page and people search, while a registry call has taken more than a few seconds. shown on private only, where the call goes over tor
   ///
   /// In en, this message translates to:
   /// **'Still reaching the registry.\nOver Tor this can take a while.'**
   String get handleStillReaching;
 
-  /// screens/search_screen.dart and adding by handle: tor cannot connect, so the registry is not asked. handle search never goes without tor
+  /// screens/search_screen.dart and adding by handle: on private tor cannot connect, so the registry is not asked. on private handle search never goes without tor; fast asks the registry straight
   ///
   /// In en, this message translates to:
   /// **'Handle search needs Tor. Add by QR or link meanwhile.'**
   String get handleSearchNeedsTor;
 
-  /// handle page: tor does not carry yet, so the registry is not asked. handles go over tor on every route
+  /// handle page: on private tor does not carry yet, so the registry is not asked. handles go over tor on private and straight on fast
   ///
   /// In en, this message translates to:
   /// **'Handles go over Tor.\nThey work once Tor connects.'**
@@ -18199,13 +18205,13 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart: windows without a passphrase, card title suggesting a backup
   ///
   /// In en, this message translates to:
-  /// **'Keep a Kryfo backup'**
+  /// **'Make a backup now and then'**
   String get desktopBackupCardTitle;
 
   /// screens/home_screen.dart: windows without a passphrase, the card's line
   ///
   /// In en, this message translates to:
-  /// **'Your Windows account on this computer keeps Kryfo\'s key. A Kryfo backup brings everything back if the computer or the account is ever reset.'**
+  /// **'In case anything happens, a backup brings everything back.'**
   String get desktopBackupCardLine;
 
   /// screens/settings_screen.dart: windows without a passphrase, under Back up identity
@@ -18478,29 +18484,11 @@ abstract class AppLocalizations {
   /// **'Not now'**
   String get voiceNotNow;
 
-  /// screens/link_check_screen.dart: the title while a linked computer checks at its start that its phone still lists it
-  ///
-  /// In en, this message translates to:
-  /// **'Checking this computer is still linked'**
-  String get linkCheckTitle;
-
-  /// screens/link_check_screen.dart: the line under the title: what it waits for, and that the chats open next
-  ///
-  /// In en, this message translates to:
-  /// **'Kryfo reads your phone\'s latest list of devices first. Your chats open right after.'**
-  String get linkCheckLine;
-
-  /// widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet
+  /// devices_ask_app.dart: said when a linked computer asks its phone for something before it is confirmed as linked
   ///
   /// In en, this message translates to:
   /// **'Sending waits until this computer is confirmed as linked.'**
   String get linkCheckWaitLine;
-
-  /// screens/link_check_screen.dart: button after about 10 s of a linked computer's start check: shows the chats read only, sending stays held until the phone confirms
-  ///
-  /// In en, this message translates to:
-  /// **'Open anyway'**
-  String get linkCheckOpenAnyway;
 
   /// screens/unlinked_screen.dart: the title once a linked device unlinked and erased itself
   ///
@@ -20643,6 +20631,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'**bold** _italic_ ||spoiler||'**
   String get fmtTipSamples;
+
+  /// widgets/backup_tip.dart: a soft pill shown once on the phone's home after a fresh start; a tap opens the backup page. calm, no warning tone
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup every now and then, in case anything happens'**
+  String get backupTipPill;
+
+  /// widgets/link_check_pill.dart: the small pill in a linked computer's title bar while it checks with its phone that it is still linked; the chats are open meanwhile, sending waits
+  ///
+  /// In en, this message translates to:
+  /// **'Checking link…'**
+  String get linkCheckPillChecking;
+
+  /// widgets/link_check_pill.dart: the same pill when the check could not finish yet (offline, a slow relay); it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check, retrying'**
+  String get linkCheckPillRetrying;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
