@@ -680,10 +680,13 @@ func TestRelayOptionsByLane(t *testing.T) {
 	}
 	for _, m := range []string{modeBalanced, modeFast} {
 		transportMode.Store(m)
-		if o := relayOptionsFor(laneEveryday, own); o.PingInterval != 0 || o.PongTimeout != 0 {
-			t.Errorf("%s everyday to ours, direct: %+v", m, o)
+		// the first contacts go straight on fast, as the everyday sends do
+		for _, lane := range []string{laneEveryday, laneFirstContact, laneHello} {
+			if o := relayOptionsFor(lane, own); o.PingInterval != 0 || o.PongTimeout != 0 {
+				t.Errorf("%s %s to ours, direct: %+v", m, laneKind(lane), o)
+			}
 		}
-		for _, lane := range []string{laneFirstContact, laneHello, roomLane("ab"), pairLane("cd"), laneHidden + ":x"} {
+		for _, lane := range []string{roomLane("ab"), pairLane("cd"), laneHidden + ":x"} {
 			if o := relayOptionsFor(lane, own); !isTor(o) {
 				t.Errorf("%s %s to ours goes through tor and got %+v", m, laneKind(lane), o)
 			}
