@@ -51,6 +51,11 @@ extension AppStateSession on AppState {
     final me = myId;
     if (me.isEmpty || linkedRole) return;
     try {
+      final mine = _xIdentity(myXPub.toLowerCase());
+      if (mine != null && await live.ownWordsOnOwnKey(me, mine)) {
+        dlog('own words: a chat with oneself, kept');
+        return;
+      }
       // the first-contact keys kept for it, as they are on disk: neither
       // list is read this early
       final fc = await secureStore.read(key: 'peer_fc');

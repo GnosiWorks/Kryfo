@@ -52,6 +52,32 @@ mixin _OwnWordsRows {
   Future<void> _scrubMedia(List<Map<String, Object?>> rows);
   Future<void> _dropPhotos(Iterable<Object?> atmospheres);
 
+  /// whether what is under [me] is on this phone's own key [mine]: a chat
+  /// with oneself, from before one's own card was turned away. it is the
+  /// person's own and stays. every key held for it must be [mine]
+  Future<bool> ownWordsOnOwnKey(String me, List<int> mine) async {
+    final db = await open();
+    final keys = [
+      for (final r in await db.query(
+        'peer_identities',
+        columns: ['identity_key'],
+        where: 'address = ?',
+        whereArgs: [me],
+      ))
+        r['identity_key'] as List<int>,
+    ];
+    final rows = await db.query(
+      'contacts',
+      columns: ['xpub', 'peer_bundle'],
+      where: 'halo_id = ?',
+      whereArgs: [me],
+      limit: 1,
+    );
+    final row = _rowIdentity(rows.isEmpty ? null : rows.first);
+    if (row != null) keys.add(row);
+    return keys.isNotEmpty && keys.every((k) => listEquals(k, mine));
+  }
+
   /// what was filed here under this phone's own words [me], in one write
   /// with the mark that it ran: the row and its one to one messages, what
   /// of theirs was held or coming, what was queued to it, and its sessions

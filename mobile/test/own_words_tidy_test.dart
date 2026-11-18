@@ -21,7 +21,8 @@ import 'package:kryfo/main.dart'
         kOwnWordsTidied,
         linkedRoleForTest,
         useDatabasesForTest,
-        AppStateSession;
+        AppStateSession,
+        AppStateDevchat;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/secure_store.dart';
 import 'package:kryfo/session.dart';
@@ -47,17 +48,18 @@ Uint8List _blob(int b) => Uint8List.fromList([b, b, b]);
 
 // every table, row by row, but the search index's own and the marks
 Future<Map<String, List<String>>> _dump(Database db) async {
-  final names = [
-    for (final r in await db.rawQuery(
-      "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
-    ))
-      r['name'] as String,
-  ]..removeWhere(
-      (n) =>
-          n.startsWith('sqlite_') ||
-          n.startsWith('msg_fts') ||
-          n == 'vault_meta',
-    );
+  final names =
+      [
+        for (final r in await db.rawQuery(
+          "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
+        ))
+          r['name'] as String,
+      ]..removeWhere(
+        (n) =>
+            n.startsWith('sqlite_') ||
+            n.startsWith('msg_fts') ||
+            n == 'vault_meta',
+      );
   return {
     for (final n in names)
       n: [for (final r in await db.query(n)) jsonEncode(r)]..sort(),
@@ -521,6 +523,58 @@ void main() {
     expect(await _mark(db), '1');
   });
 
+  test('a chat with oneself from before own cards were turned away '
+      'stays', () async {
+    if (skip()) return;
+    final myX = 'c7' * 32;
+    final mine = Uint8List.fromList([5, for (var i = 0; i < 32; i++) 0xc7]);
+    app.myXPub = myX;
+    await _everyday(db);
+    await _person(db, _me, xpub: myX);
+    await _msg(db, _me, 's-1', dir: 'out');
+    await _msg(db, _me, 's-2');
+    await db.insert('sessions', {
+      'ident': 0,
+      'address': _me,
+      'device_id': 1,
+      'record': _blob(7),
+    });
+    await db.insert('peer_identities', {
+      'ident': 0,
+      'address': _me,
+      'identity_key': mine,
+    });
+    final kept = await _dump(db);
+    await app.tidyOwnWords();
+    expect(await _dump(db), kept);
+    expect(await _mark(db), isNull);
+    expect(
+      (jsonDecode((await secureStore.read(key: 'peer_fc'))!) as Map).keys,
+      contains(_me),
+    );
+    // one key held for it that is not mine: it goes, as any other row
+    await db.update(
+      'peer_identities',
+      {'identity_key': _blob(7)},
+      where: 'address = ?',
+      whereArgs: [_me],
+    );
+    await app.tidyOwnWords();
+    expect(await _mark(db), '1');
+    expect(
+      await db.query('contacts', where: 'halo_id = ?', whereArgs: [_me]),
+      isEmpty,
+    );
+    expect(
+      await db.query(
+        'messages',
+        where: 'peer_id = ? AND group_id IS NULL',
+        whereArgs: [_me],
+      ),
+      isEmpty,
+    );
+  });
+
   test('a linked computer runs none of it', () async {
     if (skip()) return;
     linkedDevicesForTest = true;
@@ -535,10 +589,7 @@ void main() {
 
   test('the start runs it before the chats are read, listened on or sent '
       'to', () {
-    final boot = bodyOf(
-      sourceOf('lib/app/state.dart'),
-      'Future<void> _boot(',
-    );
+    final boot = bodyOf(sourceOf('lib/app/state.dart'), 'Future<void> _boot(');
     final at = boot.indexOf('await tidyOwnWords();');
     expect(at, greaterThan(boot.indexOf('myId = ')));
     for (final later in [
