@@ -695,6 +695,83 @@ static void unwatch_screen_lock(MyApplication* self) {
   g_clear_object(&self->lock_bus);
 }
 
+// do not disturb, for kryfo's own message sound. read where the desktop
+// lets it be read: gnome's show-banners through gsettings (outside a
+// flatpak; inside one gsettings is the app's own), kde's Inhibited on the
+// notification server (allowed by the flatpak's talk-name), xfce's
+// /do-not-disturb through xfconf. anything that cannot be read plays
+static const gchar* kNotifyName = "org.freedesktop.Notifications";
+static const gchar* kNotifyPath = "/org/freedesktop/Notifications";
+static const gchar* kProps = "org.freedesktop.DBus.Properties";
+
+static gboolean gnome_banners_off() {
+  GSettingsSchemaSource* source = g_settings_schema_source_get_default();
+  if (source == nullptr) return FALSE;
+  g_autoptr(GSettingsSchema) schema = g_settings_schema_source_lookup(
+      source, "org.gnome.desktop.notifications", TRUE);
+  if (schema == nullptr || !g_settings_schema_has_key(schema, "show-banners")) {
+    return FALSE;
+  }
+  g_autoptr(GSettings) settings = g_settings_new_full(schema, nullptr, nullptr);
+  return !g_settings_get_boolean(settings, "show-banners");
+}
+
+static void quiet_answer(FlMethodCall* call, gboolean quiet) {
+  g_autoptr(FlValue) v = fl_value_new_bool(quiet);
+  fl_method_call_respond_success(call, v, nullptr);
+  g_object_unref(call);
+}
+
+// a boolean in a (v) reply, false for anything else
+static gboolean reply_bool(GVariant* reply) {
+  if (reply == nullptr) return FALSE;
+  g_autoptr(GVariant) inner = nullptr;
+  g_variant_get(reply, "(v)", &inner);
+  return inner != nullptr && g_variant_is_of_type(inner, G_VARIANT_TYPE_BOOLEAN) &&
+         g_variant_get_boolean(inner);
+}
+
+static void xfce_quiet_cb(GObject* source, GAsyncResult* res,
+                          gpointer user_data) {
+  g_autoptr(GVariant) reply = g_dbus_connection_call_finish(
+      G_DBUS_CONNECTION(source), res, nullptr);
+  quiet_answer(FL_METHOD_CALL(user_data), reply_bool(reply));
+}
+
+static void kde_quiet_cb(GObject* source, GAsyncResult* res,
+                         gpointer user_data) {
+  GDBusConnection* bus = G_DBUS_CONNECTION(source);
+  g_autoptr(GVariant) reply = g_dbus_connection_call_finish(bus, res, nullptr);
+  if (reply_bool(reply)) {
+    quiet_answer(FL_METHOD_CALL(user_data), TRUE);
+    return;
+  }
+  g_dbus_connection_call(
+      bus, "org.xfce.Xfconf", "/org/xfce/Xfconf", "org.xfce.Xfconf",
+      "GetProperty",
+      g_variant_new("(ss)", "xfce4-notifyd", "/do-not-disturb"),
+      G_VARIANT_TYPE("(v)"), G_DBUS_CALL_FLAGS_NO_AUTO_START, 500, nullptr,
+      xfce_quiet_cb, user_data);
+}
+
+static void ask_notify_quiet(MyApplication* self, FlMethodCall* call) {
+  if (gnome_banners_off()) {
+    g_autoptr(FlValue) v = fl_value_new_bool(TRUE);
+    fl_method_call_respond_success(call, v, nullptr);
+    return;
+  }
+  if (self->lock_bus == nullptr) {
+    g_autoptr(FlValue) v = fl_value_new_bool(FALSE);
+    fl_method_call_respond_success(call, v, nullptr);
+    return;
+  }
+  g_dbus_connection_call(
+      self->lock_bus, kNotifyName, kNotifyPath, kProps, "Get",
+      g_variant_new("(ss)", kNotifyName, "Inhibited"), G_VARIANT_TYPE("(v)"),
+      G_DBUS_CALL_FLAGS_NO_AUTO_START, 500, nullptr, kde_quiet_cb,
+      g_object_ref(call));
+}
+
 // the window's frame for dart's title bar: who draws it, maximized, in
 // front, and the buttons the person's gtk settings ask for
 static FlValue* window_state(MyApplication* self) {
@@ -888,6 +965,9 @@ static void desktop_call_cb(FlMethodChannel* channel, FlMethodCall* call,
                                     ? fl_value_new_null()
                                     : fl_value_new_bool(self->screen_locked);
     response = FL_METHOD_RESPONSE(fl_method_success_response_new(locked));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "notifyQuiet") == 0) {
+    ask_notify_quiet(self, call);
+    return;
   } else if (g_strcmp0(fl_method_call_get_name(call), "windowState") == 0) {
     g_autoptr(FlValue) state = window_state(self);
     response = FL_METHOD_RESPONSE(fl_method_success_response_new(state));
