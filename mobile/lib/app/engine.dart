@@ -1552,6 +1552,10 @@ class _FirstWaits implements Exception {
   const _FirstWaits();
 }
 
+/// the most a last word's padded cipher may be: the engine's lastWordMost
+/// (send_hold.go), the same number
+const kLastWordMost = 8192;
+
 /// a device pair [arg] the dev gate turns down: one naming a pinned key
 /// that is not my identity [ident]. the dev chat has no devices, but the
 /// developer's own phone and computers pair like anyone's

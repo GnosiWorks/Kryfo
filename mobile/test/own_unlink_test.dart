@@ -59,6 +59,7 @@ import 'package:kryfo/main.dart'
         engineDeviceWireForTest,
         engineSendHold,
         HaloEngine,
+        kLastWordMost,
         useEngineForTest,
         linkedWipeHandsForTest,
         linkCheckForTest,
@@ -77,7 +78,7 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/session.dart' show Session;
 import 'package:kryfo/signal_ffi/kryfo_signal.dart';
 import 'package:kryfo/signal_session.dart';
-import 'package:kryfo/wire_pad.dart' show unpad;
+import 'package:kryfo/wire_pad.dart' show padRumor, unpad;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
@@ -2582,6 +2583,10 @@ void main() {
     expect(spy.words, hasLength(1));
     final (arg, cipher, opener) = spy.words.single;
     expect(arg, startsWith('${w.anaX}/1/4.'));
+    // the first word on the pair is its opener, the largest form: padded as
+    // the engine gets it, inside what the engine takes as a last word
+    expect(opener, isTrue);
+    expect(padRumor(cipher).length, lessThanOrEqualTo(kLastWordMost));
     expect(spy.plain, 0);
     // nothing let go: the check still holds, here and in the engine
     expect(linkCheck.value, LinkCheckStage.checking);
