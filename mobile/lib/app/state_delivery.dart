@@ -917,7 +917,12 @@ extension AppStateDelivery on AppState {
           walked: true,
         ).timeout(const Duration(seconds: 3), onTimeout: () {});
       }
-      for (var i = 0; i < 5 && _q.n > 0 && !everydayHeld; i++) {
+      // receipts on their way count too: one cut off by tor's sleep waits
+      // queued for the next check-in
+      bool going() =>
+          _q.n > 0 ||
+          _framesInflight.any((k) => k.startsWith('$kFrameReceipt '));
+      for (var i = 0; i < 5 && going() && !everydayHeld; i++) {
         await Future.delayed(const Duration(seconds: 1));
       }
       if (late) {
