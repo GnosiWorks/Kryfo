@@ -80,7 +80,7 @@ The Windows build runs in public on GitHub Actions (.github/workflows/windows.ym
 
 ## Languages
 
-17 languages: English, Arabic, Chinese (simplified and traditional), French, German, Hindi, Indonesian, Italian, Persian, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese. Corrections from native speakers are welcome, see CONTRIBUTING.md.
+23 languages: English, Amharic, Arabic, Bengali, Burmese, Chinese (simplified and traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Persian, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian, Urdu and Vietnamese. Corrections from native speakers are welcome, see CONTRIBUTING.md.
 
 ## Contributing and security
 
