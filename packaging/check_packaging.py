@@ -120,6 +120,7 @@ def flatpak(repo, app):
     for rel in ["lib/kryfo/lib/libhalo.so",
                 "lib/kryfo/lib/libkryfo_signal.so",
                 "lib/kryfo/data/icudtl.dat",
+                "lib/kryfo/data/message.wav",
                 "share/applications/app.kryfo.Kryfo.desktop",
                 "share/metainfo/app.kryfo.Kryfo.metainfo.xml",
                 "share/icons/hicolor/512x512/apps/app.kryfo.Kryfo.png"]:

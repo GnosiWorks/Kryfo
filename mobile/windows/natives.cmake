@@ -27,3 +27,6 @@ foreach(f tor.exe openssl.cnf)
 endforeach()
 install(DIRECTORY "${KRYFO_TOR_DIR}/" DESTINATION "${CMAKE_INSTALL_PREFIX}/tor"
   COMPONENT Runtime)
+# kryfo's own message sound, played by the app beside a silent toast
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../sounds/message.wav"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}/data" COMPONENT Runtime)
