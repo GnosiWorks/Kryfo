@@ -9,7 +9,6 @@
 // and the next start runs it whole. the database runs on the host's sqlite
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
