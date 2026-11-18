@@ -505,7 +505,9 @@ const deviceKeys = {
   'wide_list_width',
   // what the share menu's chat ids are made with (share_targets.dart)
   'kryfo.share_menu.salt',
-  // the computer's notification sound, one for every identity on it
+  // the computer's notification sound, one for every identity on it; the
+  // old switch's key is read once and dropped
+  'desk_sound_kind',
   'desk_sound',
   'bridge_lines',
   'bridges_on',
