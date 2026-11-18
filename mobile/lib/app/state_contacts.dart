@@ -20,7 +20,7 @@ extension AppStateContacts on AppState {
       return;
     }
     final h = card.haloId;
-    if (h == myId || h == senderHaloId) return;
+    if (ownWords(h) || h == senderHaloId) return;
     if (!wireIdShaped(h, room: false)) {
       dlog('intro: not an id, dropped');
       return;
