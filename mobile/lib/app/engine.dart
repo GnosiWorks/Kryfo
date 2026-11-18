@@ -934,6 +934,28 @@ class HaloEngine {
     );
   }
 
+  // a linked computer's sealed last word to its own phone, [arg] as
+  // nostrSendDevice's: the one send the engine lets past its hold, the
+  // first cipher handed and no other (send_hold.go)
+  Future<String> nostrSendLast(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) {
+    if (devPairRefused(ident, arg)) {
+      return Future.value(kDevRefused);
+    }
+    return _identFfiOnIsolate('HaloNostrSendLast', ident, [
+      arg,
+      padRumor(b64Cipher),
+      opener ? 'opener' : '',
+    ]).timeout(
+      const Duration(seconds: 60),
+      onTimeout: () => 'error: relay timeout',
+    );
+  }
+
   // an eight digit pair code (pair_flow.dart): a run in the engine named by
   // its handle. share puts the offer up and gives the code to show; join
   // takes the typed code as bytes, zeroed once the engine read them; step
@@ -1529,6 +1551,10 @@ class _KnockWaits implements Exception {
 class _FirstWaits implements Exception {
   const _FirstWaits();
 }
+
+/// the most a last word's padded cipher may be: the engine's lastWordMost
+/// (send_hold.go), the same number
+const kLastWordMost = 8192;
 
 /// a device pair [arg] the dev gate turns down: one naming a pinned key
 /// that is not my identity [ident]. the dev chat has no devices, but the

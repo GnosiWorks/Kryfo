@@ -8,6 +8,7 @@
 // without the devices word and no device of mine get today's single copy,
 // and with the switch off nothing here runs. host shim and host engine,
 // containers in one process
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -620,6 +621,35 @@ void main() {
     final p = unpad(utf8.decode(await w.cat.open('ana-words', t, b)));
     expect(p, frame);
     expect(wrapOf(r.phone!.length), wrapOf(w.wire.sent.single.cipher.length));
+  });
+
+  // linked smoothness: a copy the relay failed goes as soon as the route is
+  // back, not when its gap (up to six hours) runs out; its tries stay
+  test('a failed copy goes when the route comes back', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final w = await world(desk: false);
+    w.wire.fail[17] = 3;
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      phone: phoneOf(w.ana, 'bob-quiet-river'),
+    );
+    await settle(w.wire, 1);
+    // twice more at its gaps: the next one is ten minutes away
+    for (final g in [31, 121]) {
+      w.wait(Duration(seconds: g));
+      await w.send.pump();
+    }
+    var row = (await w.db.query('dev_out', where: 'device = 17')).single;
+    expect(row['tries'], 3);
+    await w.send.pump();
+    expect([for (final s in w.wire.sent) s.device], [5]);
+    await w.send.routeBack();
+    expect([for (final s in w.wire.sent) s.device], [5, 17]);
+    row = (await w.db.query('dev_out', where: 'device = 17')).single;
+    expect(row['state'], 'sent');
   });
 
   test('a copy the relay failed goes again alone, the same wire to the '
@@ -1626,6 +1656,46 @@ void main() {
     expect(order.toSet(), {1, 2});
     final grouped = [...order]..sort();
     expect(order, isNot(grouped), reason: 'one identity after the other');
+  });
+
+  // linked audit L5: a linked computer's last word at a start, tor not up
+  // yet: handed again until a relay takes it, or the page closes
+  test('a last word is handed again until a relay takes it', () async {
+    final wire = _Wire()..fail[1] = 2;
+    final send = DeviceSend(
+      state: DeviceState(_NoEngine()),
+      db: () async => throw StateError('no db'),
+      sessions: (_) async => throw StateError('no sessions'),
+      wire: wire,
+    );
+    const last = (arg: 'ab/1/4.00', wire: 'AA==', opener: false);
+    expect(
+      await send.handLastUntil(kMainIdent, last, gap: Duration.zero),
+      isTrue,
+    );
+    expect(wire.sent, hasLength(1));
+    // never taken: it gives up at the most, or at once when stopped
+    wire.fail[1] = 1 << 30;
+    expect(
+      await send.handLastUntil(
+        kMainIdent,
+        last,
+        gap: const Duration(milliseconds: 5),
+        most: const Duration(milliseconds: 40),
+      ),
+      isFalse,
+    );
+    final stop = Completer<void>();
+    final went = send.handLastUntil(
+      kMainIdent,
+      last,
+      gap: const Duration(hours: 1),
+      most: const Duration(hours: 1),
+      stop: stop.future,
+    );
+    stop.complete();
+    expect(await went, isFalse);
+    expect(wire.sent, hasLength(1));
   });
 }
 

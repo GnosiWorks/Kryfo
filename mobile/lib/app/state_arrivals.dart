@@ -1498,7 +1498,8 @@ extension AppStateArrivals on AppState {
     } else if (env.groupId != null) {
       if (!reading) {
         await db.bumpGroupUnread(env.groupId!);
-        if (mentionsMe(said, myId)) {
+        if (mentionsMe(said, myId) ||
+            (_meAsMember != myId && mentionsMe(said, _meAsMember))) {
           await db.setGroupMentioned(env.groupId!);
         }
       } else {
@@ -1695,6 +1696,8 @@ extension AppStateArrivals on AppState {
     // a linked computer's gate is up: no chat shows yet, here either
     if (linkCheck.value == LinkCheckStage.checking) return;
     try {
+      // a wipe under way: nothing rings
+      if (haloWiping) return;
       if (answered) {
         await _bell.chat(
           chatId: id,

@@ -157,6 +157,8 @@ class AppIo {
     bool silent = false,
     bool request = false,
   }) async {
+    // a wipe under way: its last word may wait on the network a while
+    if (haloWiping) return;
     if (await quietNow()) return;
     // a linked computer's gate is up: no chat shows yet, here either
     if (linkCheck.value == LinkCheckStage.checking) return;
@@ -191,6 +193,7 @@ class AppIo {
     required bool hidden,
     bool request = false,
   }) async {
+    if (haloWiping) return false;
     // a message request pops up only with its switch on, here too
     if (request && !await loadRequestPopups()) return false;
     if (linkCheck.value == LinkCheckStage.checking) return false;

@@ -31,6 +31,28 @@ class _EngineDeviceWire implements DeviceWire {
       _held ? 'held' : engine.nostrSendDevice(ident, arg, cipher, opener: true);
 }
 
+// a linked computer's last word to its phone, as it ends: the start check's
+// hold does not hold it (the end may come before the check could pass), the
+// decoy's and a removal's do. only while an end runs, and the engine takes
+// one sealed message on this path, to my own phone alone
+class _LastWordWire implements DeviceWire {
+  static bool get _held =>
+      !_linkedEnding ||
+      _linkRemoved ||
+      sessionQuiet ||
+      (_madeApp?._quietMarked ?? false);
+
+  @override
+  Future<String> send(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendLast(ident, arg, cipher);
+  @override
+  Future<String> sendOpener(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendLast(ident, arg, cipher, opener: true);
+}
+
+@visibleForTesting
+DeviceWire get lastWordWireForTest => _LastWordWire();
+
 // the device sessions the send and receive loops use. on a linked device
 // a contact's phone, and mine, are devices here: built as the phone's own
 // identity they would be refused, and nothing from device 1 would open

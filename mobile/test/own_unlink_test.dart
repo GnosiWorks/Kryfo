@@ -55,7 +55,13 @@ import 'package:kryfo/main.dart'
         deviceReceive,
         deviceUnlinked,
         devicesBootedForTest,
+        engine,
+        engineDeviceWireForTest,
         engineSendHold,
+        HaloEngine,
+        kLastWordMost,
+        useEngineForTest,
+        linkedWipeHandsForTest,
         linkCheckForTest,
         linkCheckResetForTest,
         linkSendsHeld,
@@ -72,7 +78,7 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/session.dart' show Session;
 import 'package:kryfo/signal_ffi/kryfo_signal.dart';
 import 'package:kryfo/signal_session.dart';
-import 'package:kryfo/wire_pad.dart' show unpad;
+import 'package:kryfo/wire_pad.dart' show padRumor, unpad;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
@@ -144,6 +150,42 @@ class _Wire implements DeviceWire {
   Future<String> sendOpener(int ident, String arg, String cipher) {
     openers.add(arg);
     return send(ident, arg, cipher);
+  }
+}
+
+// a second container's file as an everyday side, for one process standing
+// in for both a phone and its computer
+class _AsEveryday extends HaloDb {
+  _AsEveryday(this.file) : super(HaloContainer.everyday);
+  final HaloDb file;
+  @override
+  Future<Database> open() => file.open();
+}
+
+// the engine as it is, but a last word is noted and taken, as a relay would
+class _LastSpy extends HaloEngine {
+  final words = <(String, String, bool)>[];
+  int plain = 0;
+  @override
+  Future<String> nostrSendLast(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) async {
+    words.add((arg, b64Cipher, opener));
+    return 'ok';
+  }
+
+  @override
+  Future<String> nostrSendDevice(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) async {
+    plain++;
+    return 'ok';
   }
 }
 
@@ -2438,6 +2480,127 @@ void main() {
     expect(engineHeld.first, isFalse);
     expect(engineHeld.skip(1), isNotEmpty);
     expect(engineHeld.skip(1), everyElement(isTrue));
+  });
+
+  // review R1: an end found at a start, the start check still holding
+  // every send: its last word goes all the same, on its own wire, and my
+  // phone takes it. the everyday wire stays held
+  test('a computer past its 30 days at a start, the check not done: its '
+      'last word reaches my phone, nothing else leaves', () async {
+    if (skip()) return;
+    final w = await phone();
+    final anaHex = devHex(w.ana.identity.public);
+    final shimPath = KryfoSignal.loadedFrom!;
+    final phoneList = await currentList(w);
+    final deskHome = HaloDb(HaloContainer.decoy);
+    opened.add(deskHome);
+    final deskDb = await deskHome.open();
+    await putMainIdentity(deskDb, w.deskKp.privateKey.serialize());
+    final deskState = DeviceState(DeviceEngine());
+    await deskState.load(deskDb, [
+      (
+        ident: kMainIdent,
+        identity: w.ana.identity.public,
+        key: w.desk.identity.public,
+        dev: 4,
+      ),
+    ], shimPath: shimPath);
+    List<dynamic> linkRows = const [];
+    try {
+      await deskDb.transaction((t) async {
+        final j = await deskState.session(t, 'own_set', {
+          'ident': kMainIdent,
+          'identity': anaHex,
+          'list': base64Encode(phoneList),
+        }, SessionRemote.opened(w.ana.identity.public));
+        linkRows = j['rows'] as List;
+        throw StateError('kept for the join');
+      });
+    } on StateError {
+      // rolled back: the join writes them
+    }
+    await joinedRows(
+      deskDb,
+      identity: w.ana.identity.public,
+      device: 4,
+      rows: linkRows,
+      stream: Uint8List(32),
+    );
+    // the computer's own everyday side: no quiet session holds the word
+    final deskLive = _AsEveryday(deskHome);
+    useDatabasesForTest(deskLive, Session(deskLive));
+    linkedRoleForTest = true;
+    final lockDir = Directory('${docs.path}/lock')..createSync();
+    final keys = <String, String>{};
+    var lockNow = DateTime(2026, 10, 1).millisecondsSinceEpoch;
+    linkedLockForTest = LinkedLock(
+      dir: () async => lockDir.path,
+      readKey: (k) async => keys[k],
+      writeKey: (k, v) async => keys[k] = v,
+      clock: () => lockNow,
+    );
+    await linkedLock.start();
+    final spy = _LastSpy();
+    final was = engine;
+    useEngineForTest(spy);
+    final engineHeld = <bool>[];
+    final hold = engineSendHold;
+    engineSendHold = engineHeld.add;
+    // the send loop as the app runs it: the everyday wire
+    deviceSendForTest(
+      DeviceSend(
+        state: deskState,
+        db: () async => deskDb,
+        sessions: (_) async => w.deskDs,
+        wire: engineDeviceWireForTest,
+      ),
+    );
+    var wipes = 0;
+    linkedWipeHandsForTest = (hand) async {
+      await hand?.call();
+      wipes++;
+    };
+    linkedEndResetForTest();
+    linkCheckResetForTest();
+    addTearDown(() {
+      useEngineForTest(was);
+      engineSendHold = hold;
+      deviceSendForTest(null);
+      linkedRoleForTest = false;
+      linkedWipeHandsForTest = null;
+      linkedLockForTest = null;
+      linkedEndResetForTest();
+      linkCheckResetForTest();
+    });
+    // the start: held, and the lock says 31 days unused
+    linkCheck.value = LinkCheckStage.checking;
+    engineSendHold(true);
+    lockNow += 31 * _day;
+    await bootDevices();
+    expect(deviceUnlinked.value, LinkedEnd.unused);
+    expect(wipes, 1);
+    // one word, to my phone, on the last word's wire alone
+    expect(spy.words, hasLength(1));
+    final (arg, cipher, opener) = spy.words.single;
+    expect(arg, startsWith('${w.anaX}/1/4.'));
+    // the first word on the pair is its opener, the largest form: padded as
+    // the engine gets it, inside what the engine takes as a last word
+    expect(opener, isTrue);
+    expect(padRumor(cipher).length, lessThanOrEqualTo(kLastWordMost));
+    // the engine's lastWordMost, as its test names it too
+    expect(kLastWordMost, 8192);
+    expect(spy.plain, 0);
+    // nothing let go: the check still holds, here and in the engine
+    expect(linkCheck.value, LinkCheckStage.checking);
+    expect(linkSendsHeld, isTrue);
+    expect(engineHeld, everyElement(isTrue));
+    expect(await engineDeviceWireForTest.send(kMainIdent, arg, cipher), 'held');
+    // my phone takes it: the computer is gone, and why
+    await DeviceState(
+      DeviceEngine(),
+    ).load(w.db, await devMineOf(w.db, shim!), shimPath: shimPath);
+    await w.recv.receive(w.deskTag(opener: opener), cipher);
+    expect(w.left, [(4, w.deskKey, 'unused')]);
   });
 
   test('a removal whose phone has no relay for hours is tried on, goes once '

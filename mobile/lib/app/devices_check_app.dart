@@ -63,6 +63,8 @@ Future<void> _linkHoldAtStart() async {
     return;
   }
   _linkCheckStart();
+  // who it is in its groups, before any chat shows
+  await _ownPhoneIdRead();
 }
 
 // the check, once per process, on a linked computer only
