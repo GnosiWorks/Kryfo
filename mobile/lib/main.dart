@@ -266,6 +266,7 @@ part 'app/database_media.dart';
 part 'app/database_messages.dart';
 part 'app/database_notifications.dart';
 part 'app/database_outbox.dart';
+part 'app/database_own_words.dart';
 part 'app/database_photos.dart';
 part 'app/database_group_photos.dart';
 part 'app/database_polls.dart';
