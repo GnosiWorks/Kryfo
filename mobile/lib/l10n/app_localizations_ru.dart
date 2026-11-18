@@ -10870,7 +10870,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Звук';
 
   @override
-  String get notificationsPlaySound => 'Воспроизводить звук';
+  String get notificationsDeskSound => 'Звук уведомлений';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Звуки Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Системный звук';
 
   @override
   String get notificationsPlaySoundHint => 'При каждом уведомлении на этом компьютере';

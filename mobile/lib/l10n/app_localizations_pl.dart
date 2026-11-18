@@ -10901,7 +10901,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Dźwięk';
 
   @override
-  String get notificationsPlaySound => 'Odtwarzaj dźwięk';
+  String get notificationsDeskSound => 'Dźwięk powiadomień';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Dźwięki Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Dźwięk systemowy';
 
   @override
   String get notificationsPlaySoundHint => 'Przy każdym powiadomieniu na tym komputerze';

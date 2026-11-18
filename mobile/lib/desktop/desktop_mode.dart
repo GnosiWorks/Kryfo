@@ -210,25 +210,37 @@ const kComputerDecoyNote = 'computer_lock';
 /// writes the decoy's note into the open decoy's database, set by the app
 Future<void> Function(String note)? keepComputerDecoyNote;
 
-/// a computer's notifications make their sound. on unless turned off on
-/// the notifications page; each post reads it as it goes
-final deskSound = ValueNotifier<bool>(true);
+/// what a computer's notifications sound like: kryfo's own knock played
+/// by the app with the toast silent, the system's toast sound, or none
+enum DeskSound { kryfo, system, off }
 
-const _deskSoundKey = 'desk_sound';
+/// read by each post as it goes
+final deskSound = ValueNotifier<DeskSound>(DeskSound.kryfo);
+
+const _deskSoundKey = 'desk_sound_kind';
+// the switch before there were three: off stays off
+const _oldDeskSoundKey = 'desk_sound';
 
 /// the sound as it was left, read once the vault is open
 Future<void> readDeskSound() async {
   try {
     final p = await SharedPreferences.getInstance();
-    deskSound.value = p.getBool(_deskSoundKey) ?? true;
+    final name = p.getString(_deskSoundKey);
+    deskSound.value = DeskSound.values.firstWhere(
+      (s) => s.name == name,
+      orElse: () => p.getBool(_oldDeskSoundKey) == false
+          ? DeskSound.off
+          : DeskSound.kryfo,
+    );
   } catch (_) {}
 }
 
-Future<void> setDeskSound(bool on) async {
-  deskSound.value = on;
+Future<void> setDeskSound(DeskSound s) async {
+  deskSound.value = s;
   try {
     final p = await SharedPreferences.getInstance();
-    await p.setBool(_deskSoundKey, on);
+    await p.setString(_deskSoundKey, s.name);
+    await p.remove(_oldDeskSoundKey);
   } catch (_) {}
 }
 

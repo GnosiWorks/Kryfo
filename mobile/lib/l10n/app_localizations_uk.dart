@@ -10867,7 +10867,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Звук';
 
   @override
-  String get notificationsPlaySound => 'Відтворювати звук';
+  String get notificationsDeskSound => 'Звук сповіщень';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Звуки Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Системний звук';
 
   @override
   String get notificationsPlaySoundHint => 'З кожним сповіщенням на цьому комп’ютері';

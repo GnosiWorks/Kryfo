@@ -10678,7 +10678,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Âm thanh';
 
   @override
-  String get notificationsPlaySound => 'Phát âm thanh';
+  String get notificationsDeskSound => 'Âm thanh thông báo';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Âm thanh Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Âm thanh hệ thống';
 
   @override
   String get notificationsPlaySoundHint => 'Với mỗi thông báo trên máy tính này';

@@ -61,7 +61,7 @@ else
   mkdir -p "$LB/lib" "$LB/data/flutter_assets"
   printf '#!/bin/sh\n' > "$LB/kryfo" && chmod +x "$LB/kryfo"
   touch "$LB/lib/libapp.so" "$LB/lib/libflutter_linux_gtk.so" "$LB/lib/libhalo.so" "$LB/lib/libsqlcipher.so.0" \
-    "$LB/lib/libkryfo_signal.so" "$LB/lib/libflutter_zxing.so" "$LB/data/icudtl.dat" "$LB/data/kryfo.png" \
+    "$LB/lib/libkryfo_signal.so" "$LB/lib/libflutter_zxing.so" "$LB/data/icudtl.dat" "$LB/data/kryfo.png" "$LB/data/message.wav" \
     "$LB/data/flutter_assets/AssetManifest.bin"
   cp -a "$ROOT/mobile/linux/icons" "$LB/data/"
 fi
@@ -69,7 +69,7 @@ fi
 WB="$R/mobile/build/windows/x64/runner/Release"
 mkdir -p "$WB/data/flutter_assets"
 touch "$WB/kryfo.exe" "$WB/flutter_windows.dll" "$WB/flutter_secure_storage_windows_plugin.dll" \
-  "$WB/data/app.so" "$WB/data/icudtl.dat" "$WB/data/flutter_assets/AssetManifest.bin"
+  "$WB/data/app.so" "$WB/data/icudtl.dat" "$WB/data/message.wav" "$WB/data/flutter_assets/AssetManifest.bin"
 SD="$R/mobile/native/kryfo_signal/target/x86_64-pc-windows-gnu/release"
 mkdir -p "$SD" && touch "$SD/kryfo_signal.dll"
 

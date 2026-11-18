@@ -622,12 +622,12 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
-    testWidgets('a computer: a sound switch, kept, read by every post', (
+    testWidgets('a computer: kryfo, system or no sound, kept, read by posts', (
       t,
     ) async {
       await _world(t);
       onDesktop = true;
-      addTearDown(() => deskSound.value = true);
+      addTearDown(() => deskSound.value = DeskSound.kryfo);
       desktopRun = _run(_Kv(), _Tray(), _Place());
       await t.pumpWidget(devApp(const NotificationsScreen(), still: true));
       await _settle(t);
@@ -635,24 +635,53 @@ void main() {
         find.text(l10n.notificationsSoundAndVibrationDesk),
         findsOneWidget,
       );
-      expect(find.text(l10n.notificationsPlaySound), findsOneWidget);
+      // kryfo's own by default: the post itself stays silent
+      expect(find.text(l10n.notificationsDeskSound), findsOneWidget);
+      expect(find.text(l10n.notificationsDeskSoundKryfo), findsOneWidget);
       expect(find.text(l10n.notificationsPlaySoundHint), findsOneWidget);
-      expect(quietDetails().suppressSound, isFalse);
-      await t.tap(find.text(l10n.notificationsPlaySound));
-      await _settle(t);
-      expect(deskSound.value, isFalse);
       expect(quietDetails().suppressSound, isTrue);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool('desk_sound'), isFalse);
+      Future<void> pick(String now, String to) async {
+        await t.tap(find.text(now));
+        await _settle(t);
+        await t.tap(find.text(to).last);
+        await _settle(t);
+      }
+
+      await pick(
+        l10n.notificationsDeskSoundKryfo,
+        l10n.notificationsDeskSoundSystem,
+      );
+      expect(deskSound.value, DeskSound.system);
+      expect(quietDetails().suppressSound, isFalse);
+      expect(prefs.getString('desk_sound_kind'), 'system');
+      await pick(l10n.notificationsDeskSoundSystem, l10n.commonOff);
+      expect(deskSound.value, DeskSound.off);
+      expect(quietDetails().suppressSound, isTrue);
       // the next start reads it back
-      deskSound.value = true;
+      deskSound.value = DeskSound.kryfo;
       await readDeskSound();
-      expect(deskSound.value, isFalse);
-      await t.tap(find.text(l10n.notificationsPlaySound));
-      await _settle(t);
-      expect(deskSound.value, isTrue);
-      expect(prefs.getBool('desk_sound'), isTrue);
+      expect(deskSound.value, DeskSound.off);
       await t.pumpWidget(const SizedBox());
+    });
+
+    test('the old switch turned off stays off, on becomes kryfo', () async {
+      addTearDown(() => deskSound.value = DeskSound.kryfo);
+      SharedPreferences.setMockInitialValues({'desk_sound': false});
+      await readDeskSound();
+      expect(deskSound.value, DeskSound.off);
+      SharedPreferences.setMockInitialValues({'desk_sound': true});
+      await readDeskSound();
+      expect(deskSound.value, DeskSound.kryfo);
+      SharedPreferences.setMockInitialValues({});
+      await readDeskSound();
+      expect(deskSound.value, DeskSound.kryfo);
+      // a pick drops the old key
+      SharedPreferences.setMockInitialValues({'desk_sound': false});
+      await setDeskSound(DeskSound.system);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('desk_sound'), isNull);
+      expect(prefs.getString('desk_sound_kind'), 'system');
     });
 
     testWidgets('the phone: the modes, sound and battery, no tray', (t) async {
@@ -664,7 +693,7 @@ void main() {
       }
       expect(find.text(l10n.desktopRunSection), findsNothing);
       expect(find.text(l10n.desktopTrayRow), findsNothing);
-      expect(find.text(l10n.notificationsPlaySound), findsNothing);
+      expect(find.text(l10n.notificationsDeskSound), findsNothing);
       await t.pumpWidget(const SizedBox());
     });
   });
@@ -911,7 +940,8 @@ void main() {
 
   group('linux tray on gnome', () {
     final cc = File('linux/runner/my_application.cc').readAsStringSync();
-    final cmake = File('linux/runner/CMakeLists.txt').readAsStringSync() +
+    final cmake =
+        File('linux/runner/CMakeLists.txt').readAsStringSync() +
         File('linux/CMakeLists.txt').readAsStringSync();
 
     test('a statusnotifieritem comes first, the status icon after', () {
@@ -920,8 +950,7 @@ void main() {
       final status = cc.indexOf('gtk_status_icon_new_from_file', make);
       expect(indicated, greaterThan(make));
       expect(status, greaterThan(indicated));
-      expect(cc.indexOf('if (indicated) return;', indicated),
-          lessThan(status));
+      expect(cc.indexOf('if (indicated) return;', indicated), lessThan(status));
     });
 
     test('the indicator library is opened at run time, never linked', () {
@@ -935,16 +964,20 @@ void main() {
       final shown = cc.indexOf('static gboolean tray_shown(');
       expect(cc.indexOf('return sni_host();', shown), greaterThan(shown));
       final make = cc.indexOf('static gboolean make_indicator(');
-      expect(cc.indexOf('if (!sni_host()) return FALSE;', make),
-          greaterThan(make));
+      expect(
+        cc.indexOf('if (!sni_host()) return FALSE;', make),
+        greaterThan(make),
+      );
     });
 
     test('the tray switch off and the end drop the indicator', () {
       final drop = cc.indexOf('static void drop_tray(');
       expect(cc.indexOf('drop_indicator(self);', drop), greaterThan(drop));
       final dispose = cc.indexOf('static void my_application_dispose(');
-      expect(cc.indexOf('drop_indicator(self);', dispose),
-          greaterThan(dispose));
+      expect(
+        cc.indexOf('drop_indicator(self);', dispose),
+        greaterThan(dispose),
+      );
     });
   });
 }

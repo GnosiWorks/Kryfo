@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 import '../battery_brand.dart' show BrandGuide;
 import '../delivery_mode.dart';
 import '../desktop/desktop_mode.dart'
-    show deskSound, desktopRun, onDesktop, setDeskSound;
+    show DeskSound, deskSound, desktopRun, onDesktop, setDeskSound;
 import '../lock_state.dart';
 import '../main.dart'
     show
@@ -34,6 +34,7 @@ import 'helper_sheet.dart';
 import 'icon_screen.dart'
     show IconScreen, NotifShow, notifShowName, notifShowOf;
 import '../widgets/card_action.dart';
+import '../widgets/confirm_sheet.dart' show SheetChoice, showChoiceSheet;
 import '../widgets/motion.dart';
 import '../widgets/halo_rows.dart' show HaloGroup, HaloRow, HaloSection;
 import '../widgets/press_scale.dart';
@@ -222,6 +223,22 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             () async =>
                 openNotificationSettings(channel: await messageChannelId()))();
     if (!opened && mounted) showHaloToast(context, l10n.homeCouldnTOpenIt);
+  }
+
+  // a computer's sound: kryfo's own, the system's, or none
+  Future<void> _pickDeskSound(DeskSound now) async {
+    final picked = await showChoiceSheet<DeskSound>(
+      context,
+      title: l10n.notificationsDeskSound,
+      line: l10n.notificationsPlaySoundHint,
+      current: now,
+      choices: [
+        for (final s in DeskSound.values) SheetChoice(s, deskSoundName(s)),
+      ],
+    );
+    if (picked == null || picked == now) return;
+    HapticFeedback.selectionClick();
+    await setDeskSound(picked);
   }
 
   Widget _note(String text, {bool open = true}) => Unfold(
@@ -506,20 +523,17 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                     child: HaloGroup(
                       children: [
-                        ValueListenableBuilder<bool>(
+                        ValueListenableBuilder<DeskSound>(
                           valueListenable: deskSound,
-                          builder: (_, on, _) => HaloRow(
+                          builder: (_, sound, _) => HaloRow(
                             key: const ValueKey('deskSoundRow'),
-                            icon: on
-                                ? Icons.volume_up_outlined
-                                : Icons.volume_off_outlined,
-                            label: l10n.notificationsPlaySound,
+                            icon: sound == DeskSound.off
+                                ? Icons.volume_off_outlined
+                                : Icons.volume_up_outlined,
+                            label: l10n.notificationsDeskSound,
                             hint: l10n.notificationsPlaySoundHint,
-                            toggled: on,
-                            onTap: () {
-                              HapticFeedback.selectionClick();
-                              setDeskSound(!on);
-                            },
+                            value: deskSoundName(sound),
+                            onTap: () => _pickDeskSound(sound),
                           ),
                         ),
                       ],
@@ -811,3 +825,10 @@ class _ModeCard extends StatelessWidget {
     );
   }
 }
+
+/// a computer's sound, as the row and its sheet say it
+String deskSoundName(DeskSound s) => switch (s) {
+  DeskSound.kryfo => l10n.notificationsDeskSoundKryfo,
+  DeskSound.system => l10n.notificationsDeskSoundSystem,
+  DeskSound.off => l10n.commonOff,
+};

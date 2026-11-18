@@ -10968,7 +10968,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'الصوت';
 
   @override
-  String get notificationsPlaySound => 'تشغيل صوت';
+  String get notificationsDeskSound => 'صوت الإشعارات';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'أصوات Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'صوت النظام';
 
   @override
   String get notificationsPlaySoundHint => 'مع كل إشعار على هذا الحاسوب';

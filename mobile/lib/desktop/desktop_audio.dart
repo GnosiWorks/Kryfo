@@ -554,12 +554,13 @@ class DesktopPlayer extends AudioPlayerPlatform {
 
 /// just_audio's linux side
 class DesktopAudio extends JustAudioPlatform {
-  DesktopAudio({AudioPipe Function()? pipe}) : _pipe = pipe ?? _gstPipe;
+  DesktopAudio({AudioPipe Function()? pipe}) : _pipe = pipe ?? gstPipe;
 
   final AudioPipe Function() _pipe;
   final _players = <String, DesktopPlayer>{};
 
-  static AudioPipe _gstPipe() {
+  /// a gstreamer pipeline, linux only
+  static AudioPipe gstPipe() {
     final g = Gst.instance;
     if (g == null || !Platform.isLinux) {
       throw StateError('no gstreamer here');

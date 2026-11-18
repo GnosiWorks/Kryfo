@@ -10742,7 +10742,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Son';
 
   @override
-  String get notificationsPlaySound => 'Jouer un son';
+  String get notificationsDeskSound => 'Son des notifications';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Sons de Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Son du système';
 
   @override
   String get notificationsPlaySoundHint => 'À chaque notification sur cet ordinateur';

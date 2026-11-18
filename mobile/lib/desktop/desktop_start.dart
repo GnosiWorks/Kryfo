@@ -29,6 +29,7 @@ import '../dlog.dart';
 import '../l10n/app_locale.dart' show loadAppLocale;
 import '../l10n/l10n.dart';
 import 'desk_frames.dart';
+import 'desk_knock.dart';
 import 'title_bar.dart';
 import 'desktop_audio.dart';
 import '../container.dart' show HaloContainer, kOldDecoyKeyName;
@@ -114,8 +115,17 @@ class QuietLinuxNotifications extends LinuxFlutterLocalNotificationsPlugin {
       named ? title : 'Kryfo',
       named ? body : l10n.notificationsNewMessage,
     );
+    // one sent without sound, or said by the banner already, stays quiet
+    final quiet = notificationDetails?.suppressSound ?? false;
+    knockWith(quiet: quiet);
     return _inTurn(
-      () => post(id: id, title: t ?? 'Kryfo', body: b, payload: payload),
+      () => post(
+        id: id,
+        title: t ?? 'Kryfo',
+        body: b,
+        payload: payload,
+        quiet: quiet,
+      ),
     );
   }
 
@@ -151,11 +161,12 @@ class QuietLinuxNotifications extends LinuxFlutterLocalNotificationsPlugin {
     required String title,
     required String body,
     String? payload,
+    bool quiet = false,
   }) => super.show(
     id: id,
     title: title,
     body: body,
-    notificationDetails: quietDetails(),
+    notificationDetails: quietDetails(quiet: quiet),
     payload: payload,
   );
 }
@@ -164,10 +175,11 @@ class QuietLinuxNotifications extends LinuxFlutterLocalNotificationsPlugin {
 @visibleForTesting
 Duration deskCallLimit = const Duration(seconds: 5);
 
-/// a post's details: its sound as the notifications page's switch has it
+/// a post's details: the server's sound only with the system sound picked,
+/// suppressed otherwise; kryfo's knock plays beside a silent one
 @visibleForTesting
-LinuxNotificationDetails quietDetails() =>
-    LinuxNotificationDetails(suppressSound: !deskSound.value);
+LinuxNotificationDetails quietDetails({bool quiet = false}) =>
+    LinuxNotificationDetails(suppressSound: !toastSounds(quiet: quiet));
 
 /// no camera plugin for desktop yet: none to offer, so the scan and the
 /// camera screens say so instead of waiting on a reader that never starts
@@ -359,6 +371,7 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
     FlutterLocalNotificationsPlatform.instance = QuietLinuxNotifications();
     Gst.registryDir = (await paths.getApplicationCachePath())!;
     JustAudioPlatform.instance = DesktopAudio();
+    deskKnock = DeskKnock(pipe: DesktopAudio.gstPipe, quiet: systemQuiet);
     // record_linux encodes through ffmpeg, which ubuntu does not ship
     RecordPlatform.instance = WinRecord(ProcessMic.here());
   }
@@ -370,11 +383,11 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
     // seal as it comes, a note played from memory
     final audio = await WinAudioCalls.fetch();
     RecordPlatform.instance = WinRecord(audio?.mic);
-    JustAudioPlatform.instance = DesktopAudio(
-      pipe: () => audio == null
-          ? throw StateError('no audio calls here')
-          : WasapiPipe(audio.speaker()),
-    );
+    AudioPipe speakers() => audio == null
+        ? throw StateError('no audio calls here')
+        : WasapiPipe(audio.speaker());
+    JustAudioPlatform.instance = DesktopAudio(pipe: speakers);
+    deskKnock = DeskKnock(pipe: speakers, quiet: systemQuiet);
   }
   CameraPlatform.instance = NoCameras();
   assertVaultOnly();

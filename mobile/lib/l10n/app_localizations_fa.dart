@@ -10726,7 +10726,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'صدا';
 
   @override
-  String get notificationsPlaySound => 'پخش صدا';
+  String get notificationsDeskSound => 'صدای اعلان';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'صداهای Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'صدای سیستم';
 
   @override
   String get notificationsPlaySoundHint => 'با هر اعلان روی این رایانه';

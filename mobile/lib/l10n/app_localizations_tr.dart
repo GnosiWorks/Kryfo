@@ -10734,7 +10734,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Ses';
 
   @override
-  String get notificationsPlaySound => 'Ses çal';
+  String get notificationsDeskSound => 'Bildirim sesi';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo sesleri';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Sistem sesi';
 
   @override
   String get notificationsPlaySoundHint => 'Bu bilgisayardaki her bildirimde';
