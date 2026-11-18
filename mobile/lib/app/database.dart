@@ -23,7 +23,8 @@ class HaloDb
         _GroupShotsRows,
         _PhotoRows,
         _GroupPhotoRows,
-        _FileRows
+        _FileRows,
+        _OwnWordsRows
     implements GroupOwedStore {
   HaloDb([this.container = HaloContainer.everyday]);
 

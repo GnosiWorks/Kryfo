@@ -39,6 +39,48 @@ extension AppStateSession on AppState {
     return d != null && d.isNotEmpty && h == d;
   }
 
+  /// once per database, at start: what a first contact filed under this
+  /// phone's own words before ownWords kept them for it: the row, its
+  /// sessions, the keys kept for it and what was queued to it
+  /// (dropOwnWordsRow). groups, rooms, notes, own devices and every other
+  /// row stay. a linked computer's words are its own and nothing is filed
+  /// under them there. a stop half way leaves the mark off, and the next
+  /// start runs it again
+  @visibleForTesting
+  Future<void> tidyOwnWords() async {
+    final me = myId;
+    if (me.isEmpty || linkedRole) return;
+    try {
+      // the first-contact keys kept for it, as they are on disk: neither
+      // list is read this early
+      final fc = await secureStore.read(key: 'peer_fc');
+      Map<String, Object?>? fcs;
+      try {
+        if (fc != null && fc.isNotEmpty) {
+          fcs = Map<String, Object?>.from(jsonDecode(fc) as Map);
+        }
+      } catch (e) {
+        dlog('own words: first-contact keys unreadable, kept as they are');
+      }
+      if (fcs != null && fcs.remove(me) != null) {
+        await secureStore.write(key: 'peer_fc', value: jsonEncode(fcs));
+      }
+      _peerFc.remove(me);
+      await _forgetPairSeen({me});
+      final tags = await live.dropOwnWordsRow(me);
+      if (tags == null) return;
+      _xPubToHaloId.removeWhere((_, id) => id == me);
+      if (tags.isNotEmpty) {
+        unawaited(
+          cancelWithRetry(() => _io.unnotifyGone(me, tags), 'own words shade'),
+        );
+      }
+      dlog('own words: tidied');
+    } catch (e) {
+      dlog('own words: left for the next start (${e.runtimeType})');
+    }
+  }
+
   // the link and QR code that say who you are
   Future<String> sessionInvite() async =>
       sessionQuiet ? (_quiet?.invite ?? '') : _everydayInvite();
