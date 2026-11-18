@@ -1341,10 +1341,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatUnsendMessage => 'Відкликати повідомлення';
 
   @override
-  String get chatItDisappearsWithNo => 'Воно зникне з обох телефонів, якщо його ще не зберегли. Цю дію не можна скасувати.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Воно зникне з обох пристроїв, якщо його ще не зберегли. Цю дію не можна скасувати.';
+  String get chatItDisappearsWithNo => 'Буде видалено для всіх.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2479,10 +2476,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupChatUnsendMessage => 'Відкликати повідомлення';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Воно зникне з телефонів усіх учасників, якщо його ще не зберегли. Цю дію не можна скасувати.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Воно зникне з пристроїв усіх учасників, якщо його ще не зберегли. Цю дію не можна скасувати.';
+  String get groupChatItDisappearsWithNo => 'Буде видалено для всіх.';
 
   @override
   String get groupChatUnsend => 'Відкликати';
@@ -7745,6 +7739,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get flowVaultBackupTitle => 'Зробити резервну копію зараз?';
 
   @override
+  String get flowBackupFirst => 'Спершу зробити резервну копію?';
+
+  @override
   String get flowVaultBackupLine => 'Резервна копія, зроблена зараз, збереже й приховані чати, під власною парольною фразою. Якщо ти забудеш PIN-код прихованих чатів, це єдиний шлях до них.';
 
   @override
@@ -10076,16 +10073,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get seenIpWhy => 'У режимі «Приватний» усе йде через Tor, і наші сервери бачать вихідний вузол, а не тебе. У режимі «Швидкий» з’єднання йде напряму до двох наших серверів: вони бачать твою IP-адресу, поки ти підключений, і нічого про неї не зберігають. Поки перший недоступний, «Швидкий» використовує ще й публічні ретранслятори, лише через Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'Альбом зникне з обох телефонів, якщо його ще не зберегли. Цю дію не можна скасувати.';
+  String get chatAlbumItDisappearsWithNo => 'Буде видалено для всіх.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'Альбом зникне з обох пристроїв, якщо його ще не зберегли. Цю дію не можна скасувати.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'Альбом зникне з телефонів усіх учасників, якщо його ще не зберегли. Цю дію не можна скасувати.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'Альбом зникне з пристроїв усіх учасників, якщо його ще не зберегли. Цю дію не можна скасувати.';
+  String get groupChatAlbumItDisappearsWithNo => 'Буде видалено для всіх.';
 
   @override
   String get homeInviteSomeone => 'Запросити';

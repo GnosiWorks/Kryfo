@@ -1299,10 +1299,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatUnsendMessage => '撤回消息';
 
   @override
-  String get chatItDisappearsWithNo => '它会从双方的手机上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get chatItDisappearsWithNoDesk => '它会从双方的设备上删除，除非已被保存。此操作无法撤销。';
+  String get chatItDisappearsWithNo => '将为所有人删除。';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2420,10 +2417,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupChatUnsendMessage => '撤回消息';
 
   @override
-  String get groupChatItDisappearsWithNo => '它会从所有人的手机上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => '它会从所有人的设备上删除，除非已被保存。此操作无法撤销。';
+  String get groupChatItDisappearsWithNo => '将为所有人删除。';
 
   @override
   String get groupChatUnsend => '撤回';
@@ -7591,6 +7585,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultBackupTitle => '现在备份吗？';
 
   @override
+  String get flowBackupFirst => '先备份一下吗？';
+
+  @override
   String get flowVaultBackupLine => '现在做的备份也包含你的隐藏聊天，用它自己的密码短语保护。如果你忘了隐藏聊天 PIN，这是找回它们的唯一办法。';
 
   @override
@@ -9901,16 +9898,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get seenIpWhy => '私密模式下一切都经 Tor 发出，我们的服务器看到的是出口节点，永远不是你。快速模式下连接直达我们的两台服务器：你连接期间它们能看到你的 IP 地址，但不留任何记录。第一台停摆期间，快速模式也会使用公共中继，而且只经 Tor 连接。';
 
   @override
-  String get chatAlbumItDisappearsWithNo => '这个相册会从双方的手机上删除，除非已被保存。此操作无法撤销。';
+  String get chatAlbumItDisappearsWithNo => '将为所有人删除。';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => '这个相册会从双方的设备上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => '这个相册会从所有人的手机上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => '这个相册会从所有人的设备上删除，除非已被保存。此操作无法撤销。';
+  String get groupChatAlbumItDisappearsWithNo => '将为所有人删除。';
 
   @override
   String get homeInviteSomeone => '邀请一个人';
@@ -13154,10 +13145,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatUnsendMessage => '收回訊息';
 
   @override
-  String get chatItDisappearsWithNo => '訊息會從雙方的手機上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get chatItDisappearsWithNoDesk => '訊息會從雙方的裝置上刪除，除非已被儲存。這個動作無法復原。';
+  String get chatItDisappearsWithNo => '將為所有人刪除。';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -14275,10 +14263,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupChatUnsendMessage => '收回訊息';
 
   @override
-  String get groupChatItDisappearsWithNo => '訊息會從所有人的手機上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => '訊息會從所有人的裝置上刪除，除非已被儲存。這個動作無法復原。';
+  String get groupChatItDisappearsWithNo => '將為所有人刪除。';
 
   @override
   String get groupChatUnsend => '收回';
@@ -19446,6 +19431,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultBackupTitle => '現在備份嗎？';
 
   @override
+  String get flowBackupFirst => '先備份一下嗎？';
+
+  @override
   String get flowVaultBackupLine => '現在做的備份也包含你的隱藏聊天，用它自己的密碼短語保護。如果你忘了隱藏聊天 PIN，這是找回它們的唯一辦法。';
 
   @override
@@ -21638,16 +21626,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get seenIpWhy => '私密模式下一切都經 Tor 送出，我們的伺服器看到的是出口節點，永遠不是你。快速模式下連線直達我們的兩台伺服器：你連線期間它們能看到你的 IP 位址，但不留任何紀錄。第一台停擺期間，快速模式也會使用公共中繼，而且只經 Tor 連線。';
 
   @override
-  String get chatAlbumItDisappearsWithNo => '這個相簿會從雙方的手機上刪除，除非已被儲存。這個動作無法復原。';
+  String get chatAlbumItDisappearsWithNo => '將為所有人刪除。';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => '這個相簿會從雙方的裝置上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => '這個相簿會從所有人的手機上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => '這個相簿會從所有人的裝置上刪除，除非已被儲存。這個動作無法復原。';
+  String get groupChatAlbumItDisappearsWithNo => '將為所有人刪除。';
 
   @override
   String get homeInviteSomeone => '邀請一個人';

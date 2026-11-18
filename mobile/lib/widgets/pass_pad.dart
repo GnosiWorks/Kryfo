@@ -31,6 +31,7 @@ class PassPad extends StatefulWidget {
     this.onEnter,
     this.canEnter = false,
     this.enabled = true,
+    this.onShort,
   });
 
   // letters now, as the screen keeps it: false whenever a screen opens
@@ -45,6 +46,9 @@ class PassPad extends StatefulWidget {
   final VoidCallback? onEnter;
   final bool canEnter;
   final bool enabled;
+  // done on a phrase too short to take: the screen says why, the phrase
+  // stays for more
+  final VoidCallback? onShort;
 
   @override
   State<PassPad> createState() => _PassPadState();
@@ -81,7 +85,11 @@ class _PassPadState extends State<PassPad> {
   }
 
   void _enter() {
-    if (!widget.enabled || !widget.canEnter) return;
+    if (!widget.enabled) return;
+    if (!widget.canEnter) {
+      if (_field.text.isNotEmpty) widget.onShort?.call();
+      return;
+    }
     HapticFeedback.selectionClick();
     widget.onEnter?.call();
     // the phrase leaves the field as soon as it is handed on
@@ -193,7 +201,12 @@ class _PassPadState extends State<PassPad> {
                 : const Duration(milliseconds: 160),
             child: PressScale(
               label: l10n.commonDone,
-              onTap: widget.enabled && widget.canEnter ? _enter : null,
+              onTap:
+                  widget.enabled &&
+                      (widget.canEnter ||
+                          (widget.onShort != null && _field.text.isNotEmpty))
+                  ? _enter
+                  : null,
               scale: 0.9,
               child: SizedBox(
                 width: 52,

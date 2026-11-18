@@ -1742,13 +1742,9 @@
   "@chatUnsendMessage": {
     "description": "screens/chat_screen.dart"
   },
-  "chatItDisappearsWithNo": "It will be removed from both phones, unless it has already been saved. This can't be undone.",
+  "chatItDisappearsWithNo": "Deleted for everyone.",
   "@chatItDisappearsWithNo": {
     "description": "screens/chat_screen.dart"
-  },
-  "chatItDisappearsWithNoDesk": "It will be removed from both devices, unless it has already been saved. This can't be undone.",
-  "@chatItDisappearsWithNoDesk": {
-    "description": "chatItDisappearsWithNo as a computer shows it (linux and windows)"
   },
   "chatThisChatHasPins": "{count, plural, one{This chat has {count} pin already} other{This chat has {count} pins already}}",
   "@chatThisChatHasPins": {
@@ -3212,13 +3208,9 @@
   "@groupChatUnsendMessage": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatItDisappearsWithNo": "It will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
+  "groupChatItDisappearsWithNo": "Deleted for everyone.",
   "@groupChatItDisappearsWithNo": {
     "description": "screens/group_chat_screen.dart"
-  },
-  "groupChatItDisappearsWithNoDesk": "It will be removed from everyone's devices, unless it has already been saved. This can't be undone.",
-  "@groupChatItDisappearsWithNoDesk": {
-    "description": "groupChatItDisappearsWithNo as a computer shows it (linux and windows)"
   },
   "groupChatUnsend": "Unsend",
   "@groupChatUnsend": {
@@ -10258,6 +10250,10 @@
   "@flowVaultBackupTitle": {
     "description": "the hidden chats setup flow: the backup offer, after the chats are picked"
   },
+  "flowBackupFirst": "Make a backup first?",
+  "@flowBackupFirst": {
+    "description": "a soft line on the intro of the decoy, wipe and hidden chats PIN setup when no backup was ever made; a tap opens Backup"
+  },
   "flowVaultBackupLine": "A backup made now holds your hidden chats too, under a passphrase of its own. If you forget the hidden chats PIN, it is the only way back to them.",
   "@flowVaultBackupLine": {
     "description": "the hidden chats setup flow: the backup offer"
@@ -13435,21 +13431,13 @@
   "@seenIpWhy": {
     "description": "what we can see table, why for the IP address row"
   },
-  "chatAlbumItDisappearsWithNo": "This album will be removed from both phones, unless it has already been saved. This can't be undone.",
+  "chatAlbumItDisappearsWithNo": "Deleted for everyone.",
   "@chatAlbumItDisappearsWithNo": {
     "description": "screens/chat_screen.dart"
   },
-  "chatAlbumItDisappearsWithNoDesk": "This album will be removed from both devices, unless it has already been saved. This can't be undone.",
-  "@chatAlbumItDisappearsWithNoDesk": {
-    "description": "chatAlbumItDisappearsWithNo as a computer shows it (linux and windows)"
-  },
-  "groupChatAlbumItDisappearsWithNo": "This album will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
+  "groupChatAlbumItDisappearsWithNo": "Deleted for everyone.",
   "@groupChatAlbumItDisappearsWithNo": {
     "description": "screens/group_chat_screen.dart"
-  },
-  "groupChatAlbumItDisappearsWithNoDesk": "This album will be removed from everyone's devices, unless it has already been saved. This can't be undone.",
-  "@groupChatAlbumItDisappearsWithNoDesk": {
-    "description": "groupChatAlbumItDisappearsWithNo as a computer shows it (linux and windows)"
   },
   "homeInviteSomeone": "Invite someone",
   "@homeInviteSomeone": {

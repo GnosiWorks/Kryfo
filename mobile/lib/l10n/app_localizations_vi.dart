@@ -1299,10 +1299,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatUnsendMessage => 'Thu hồi tin nhắn';
 
   @override
-  String get chatItDisappearsWithNo => 'Tin nhắn sẽ bị xóa khỏi cả hai điện thoại, trừ khi đã được lưu. Không thể hoàn tác việc này.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Tin nhắn sẽ bị xóa khỏi cả hai thiết bị, trừ khi đã được lưu. Không thể hoàn tác việc này.';
+  String get chatItDisappearsWithNo => 'Sẽ bị xóa với mọi người.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2420,10 +2417,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupChatUnsendMessage => 'Thu hồi tin nhắn';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Tin nhắn sẽ bị xóa khỏi điện thoại của mọi người, trừ khi đã được lưu. Không thể hoàn tác việc này.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Tin nhắn sẽ bị xóa khỏi thiết bị của mọi người, trừ khi đã được lưu. Không thể hoàn tác việc này.';
+  String get groupChatItDisappearsWithNo => 'Sẽ bị xóa với mọi người.';
 
   @override
   String get groupChatUnsend => 'Thu hồi';
@@ -7591,6 +7585,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultBackupTitle => 'Tạo bản sao lưu ngay bây giờ?';
 
   @override
+  String get flowBackupFirst => 'Tạo bản sao lưu trước?';
+
+  @override
   String get flowVaultBackupLine => 'Bản sao lưu tạo lúc này cũng chứa trò chuyện ẩn của bạn, với cụm mật khẩu riêng. Nếu bạn quên mã PIN trò chuyện ẩn, đó là cách duy nhất để lấy lại chúng.';
 
   @override
@@ -9901,16 +9898,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get seenIpWhy => 'Với Riêng tư, mọi thứ đi qua Tor và máy chủ của chúng tôi chỉ thấy một nút thoát, không bao giờ thấy bạn. Với Nhanh, kết nối đi thẳng tới hai máy chủ của chúng tôi: chúng thấy địa chỉ IP của bạn khi bạn đang kết nối và không lưu lại gì. Khi máy chủ đầu tiên ngừng, Nhanh dùng thêm relay công cộng, chỉ qua Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'Album sẽ bị xóa khỏi cả hai điện thoại, trừ khi đã được lưu. Không thể hoàn tác việc này.';
+  String get chatAlbumItDisappearsWithNo => 'Sẽ bị xóa với mọi người.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'Album sẽ bị xóa khỏi cả hai thiết bị, trừ khi đã được lưu. Không thể hoàn tác việc này.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'Album sẽ bị xóa khỏi điện thoại của mọi người, trừ khi đã được lưu. Không thể hoàn tác việc này.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'Album sẽ bị xóa khỏi thiết bị của mọi người, trừ khi đã được lưu. Không thể hoàn tác việc này.';
+  String get groupChatAlbumItDisappearsWithNo => 'Sẽ bị xóa với mọi người.';
 
   @override
   String get homeInviteSomeone => 'Mời một người';

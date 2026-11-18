@@ -420,6 +420,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 
+  Future<void> _openAppLock() =>
+      Navigator.of(context).push(haloRoute(const PinsScreen()));
+
   Future<void> _openBackup() async {
     await Navigator.of(context).push(haloRoute(const BackupScreen()));
     if (mounted) _readLastBackup();
@@ -684,6 +687,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             l10n.settingsAppLock,
                             lock,
                             lock ? l10n.settingsOn : l10n.settingsOff,
+                            key: const ValueKey('appLockLine'),
+                            onTap: _openAppLock,
                           )
                         else
                           ProtectionLine(

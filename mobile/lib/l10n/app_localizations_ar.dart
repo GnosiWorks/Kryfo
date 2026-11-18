@@ -1369,10 +1369,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatUnsendMessage => 'سحب الرسالة';
 
   @override
-  String get chatItDisappearsWithNo => 'ستُحذف من الهاتفين، إلا إذا كانت قد حُفظت. لا يمكن التراجع عن هذا.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'ستُحذف من الجهازين، إلا إذا كانت قد حُفظت. لا يمكن التراجع عن هذا.';
+  String get chatItDisappearsWithNo => 'تُحذف للجميع.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2519,10 +2516,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupChatUnsendMessage => 'سحب الرسالة';
 
   @override
-  String get groupChatItDisappearsWithNo => 'ستُحذف من هواتف الجميع، إلا إذا كانت قد حُفظت. لا يمكن التراجع عن هذا.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'ستُحذف من أجهزة الجميع، إلا إذا كانت قد حُفظت. لا يمكن التراجع عن هذا.';
+  String get groupChatItDisappearsWithNo => 'تُحذف للجميع.';
 
   @override
   String get groupChatUnsend => 'سحب';
@@ -7834,6 +7828,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get flowVaultBackupTitle => 'إنشاء نسخة احتياطية الآن؟';
 
   @override
+  String get flowBackupFirst => 'إنشاء نسخة احتياطية أولًا؟';
+
+  @override
   String get flowVaultBackupLine => 'النسخة الاحتياطية التي تُنشأ الآن تضم محادثاتك المخفية أيضًا، بعبارة مرور خاصة بها. إن نسيت رمز PIN للمحادثات المخفية، فهي الطريق الوحيد إليها.';
 
   @override
@@ -10172,16 +10169,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seenIpWhy => 'في الخاص يخرج كل شيء عبر Tor وترى خوادمنا عقدة خروج، لا أنت أبدًا. في السريع يذهب الاتصال مباشرة إلى خادمينا: يريان عنوان IP الخاص بك أثناء اتصالك ولا يحتفظان بأي سجل له. أثناء توقف الأول يستخدم السريع أيضًا مُرحِّلات عامة، عبر Tor فقط.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'سيُحذف الألبوم من الهاتفين، إلا إذا كان قد حُفظ. لا يمكن التراجع عن هذا.';
+  String get chatAlbumItDisappearsWithNo => 'يُحذف للجميع.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'سيُحذف الألبوم من الجهازين، إلا إذا كان قد حُفظ. لا يمكن التراجع عن هذا.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'سيُحذف الألبوم من هواتف الجميع، إلا إذا كان قد حُفظ. لا يمكن التراجع عن هذا.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'سيُحذف الألبوم من أجهزة الجميع، إلا إذا كان قد حُفظ. لا يمكن التراجع عن هذا.';
+  String get groupChatAlbumItDisappearsWithNo => 'يُحذف للجميع.';
 
   @override
   String get homeInviteSomeone => 'ادعُ شخصًا';

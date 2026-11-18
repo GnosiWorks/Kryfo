@@ -3992,7 +3992,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final rows =
         3 +
         (words ? 2 : 0) +
-        (_trOffer(target) != null ? 3 : 0) +
+        (_trOffer(target) != null
+            ? 3
+            : _canAsk(target)
+            ? 1
+            : 0) +
         (target.filePath != null && !isVoiceName(target.fileName) ? 5 : 0) +
         (isOut ? (words ? 2 : 1) : 0);
     final rowH = 20 + math.max(17.0, mq.textScaler.scale(13.5) * 1.3);
@@ -4331,6 +4335,34 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     return words == null ? null : tr.offer(words);
   }
 
+  // any message with words, ours too, while translation runs: the menu's
+  // Translate is always there for it
+  bool _canAsk(_GMsg t) {
+    final tr = _translation;
+    if (tr == null || t.sticker != null || t.text.isEmpty) return false;
+    if (!tr.hub.on || tr.hub.locked) return false;
+    final w = _trText(t);
+    return w != null && w.trim().isNotEmpty;
+  }
+
+  // the menu's Translate: a short message reads as the language its
+  // sender mostly writes here
+  Future<void> _translateAsked(ChatTranslation tr, _GMsg t, String key) async {
+    final words = _trText(t);
+    if (words == null) return;
+    if (tr.shown(key, words)) return askTranslate(context, tr, key, words);
+    final side = [
+      for (final m in _messages)
+        if (m.direction == t.direction && m.sender == t.sender) ?_trText(m),
+    ];
+    final o = tr.menuOffer(words, side);
+    if (o == null) {
+      showHaloToast(context, l10n.translateFailed);
+      return;
+    }
+    await askTranslate(context, tr, key, words, asked: o);
+  }
+
   // the words a translation is made from: no spoiler's, as the bubble's line.
   // null while they are not read
   String? _trText(_GMsg t) => formatCache.masked(
@@ -4465,7 +4497,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           _pick(target);
         },
       ),
-      if (translation != null && trOffer != null) ...[
+      if (translation != null && (trOffer != null || _canAsk(target)))
         MenuAction(
           icon: Icons.translate_rounded,
           label: translation.shown(trKey, _trText(target)!)
@@ -4473,11 +4505,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               : l10n.translateAction,
           onTap: () {
             dismiss();
-            unawaited(
-              askTranslate(context, translation, trKey, _trText(target)!),
-            );
+            unawaited(_translateAsked(translation, target, trKey));
           },
         ),
+      if (translation != null && trOffer != null) ...[
         // the translate line's own menu, in rows of their own here
         MenuAction(
           icon: Icons.all_inclusive_rounded,
@@ -5366,8 +5397,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
               child: Text(
                 album
-                    ? l10n.groupChatAlbumItDisappearsWithNoShown
-                    : l10n.groupChatItDisappearsWithNoShown,
+                    ? l10n.groupChatAlbumItDisappearsWithNo
+                    : l10n.groupChatItDisappearsWithNo,
                 style: HaloType.sans(size: 13, color: HaloColors.text),
               ),
             ),
@@ -7930,12 +7961,16 @@ class _GroupBubble extends StatelessWidget {
                                                         ),
                                                         came: m.came,
                                                         text: src ?? m.text,
-                                                        // theirs only, and not while a search marks its hits
+                                                        // not while a search marks its hits
                                                         enabled:
                                                             src != null &&
-                                                            !isOut &&
                                                             query.isEmpty &&
                                                             m.sticker == null,
+                                                        // ours only once the menu asked
+                                                        offers: !isOut,
+                                                        onAmber:
+                                                            isOut &&
+                                                            m.mediaPath == null,
                                                         original: _words(
                                                           m.text,
                                                           isOut,

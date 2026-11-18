@@ -308,8 +308,9 @@ void main() {
     await t.tap(find.text(l10n.groupChatUnsend).last);
     await frames(t, 4);
     expect(find.text(l10n.albumUnsendTitle), findsOneWidget);
+    expect(find.text(l10n.groupChatUnsendMessage), findsNothing);
     expect(find.text(l10n.groupChatAlbumItDisappearsWithNo), findsOneWidget);
-    expect(find.text(l10n.groupChatItDisappearsWithNo), findsNothing);
+    expect(find.textContaining('saved'), findsNothing);
     await close(t);
   });
 

@@ -658,11 +658,11 @@ void main() {
     expect(l.chatUnsendMessage, "Unsend message");
     expect(
       l.chatItDisappearsWithNo,
-      "It will be removed from both phones, unless it has already been saved. This can't be undone.",
+      "Deleted for everyone.",
     );
     expect(
       l.chatAlbumItDisappearsWithNo,
-      "This album will be removed from both phones, unless it has already been saved. This can't be undone.",
+      "Deleted for everyone.",
     );
     expect(l.chatThisChatHasPins(0), "This chat has 0 pins already");
     expect(l.chatThisChatHasPins(1), "This chat has 1 pin already");
@@ -1191,11 +1191,11 @@ void main() {
     expect(l.groupChatUnsendMessage, "Unsend message");
     expect(
       l.groupChatItDisappearsWithNo,
-      "It will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
+      "Deleted for everyone.",
     );
     expect(
       l.groupChatAlbumItDisappearsWithNo,
-      "This album will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
+      "Deleted for everyone.",
     );
     expect(l.groupChatUnsend, "Unsend");
     expect(

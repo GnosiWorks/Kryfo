@@ -1344,10 +1344,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatUnsendMessage => 'Cofnij wysłanie wiadomości';
 
   @override
-  String get chatItDisappearsWithNo => 'Zostanie usunięta z obu telefonów, chyba że już ją zapisano. Tego nie da się cofnąć.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Zostanie usunięta z obu urządzeń, chyba że już ją zapisano. Tego nie da się cofnąć.';
+  String get chatItDisappearsWithNo => 'Zostanie usunięta dla wszystkich.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2482,10 +2479,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupChatUnsendMessage => 'Cofnąć wysłanie?';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Zostanie usunięta z telefonów wszystkich osób, chyba że już ją zapisano. Tego nie da się cofnąć.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Zostanie usunięta z urządzeń wszystkich osób, chyba że już ją zapisano. Tego nie da się cofnąć.';
+  String get groupChatItDisappearsWithNo => 'Zostanie usunięta dla wszystkich.';
 
   @override
   String get groupChatUnsend => 'Cofnij wysłanie';
@@ -7763,6 +7757,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultBackupTitle => 'Zrobić teraz kopię zapasową?';
 
   @override
+  String get flowBackupFirst => 'Najpierw zrobić kopię zapasową?';
+
+  @override
   String get flowVaultBackupLine => 'Kopia zrobiona teraz zawiera też ukryte czaty, pod własnym hasłem. Jeśli zapomnisz PIN ukrytych czatów, to jedyna droga, żeby je odzyskać.';
 
   @override
@@ -10102,16 +10099,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get seenIpWhy => 'W trybie Prywatny wszystko wychodzi przez Tor, a nasze serwery widzą węzeł wyjściowy, nigdy ciebie. W trybie Szybki połączenie idzie prosto do naszych dwóch serwerów: widzą twój adres IP podczas połączenia i nie zapisują go. Gdy pierwszy nie działa, tryb Szybki używa też publicznych przekaźników, tylko przez Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'Ten album zostanie usunięty z obu telefonów, chyba że już go zapisano. Tego nie da się cofnąć.';
+  String get chatAlbumItDisappearsWithNo => 'Zostanie usunięty dla wszystkich.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'Ten album zostanie usunięty z obu urządzeń, chyba że już go zapisano. Tego nie da się cofnąć.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'Ten album zostanie usunięty z telefonów wszystkich osób, chyba że już go zapisano. Tego nie da się cofnąć.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'Ten album zostanie usunięty z urządzeń wszystkich osób, chyba że już go zapisano. Tego nie da się cofnąć.';
+  String get groupChatAlbumItDisappearsWithNo => 'Zostanie usunięty dla wszystkich.';
 
   @override
   String get homeInviteSomeone => 'Zaproś kogoś';

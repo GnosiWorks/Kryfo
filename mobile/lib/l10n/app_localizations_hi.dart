@@ -1313,10 +1313,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatUnsendMessage => 'मैसेज वापस लें';
 
   @override
-  String get chatItDisappearsWithNo => 'यह दोनों फ़ोन से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'यह दोनों डिवाइस से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
+  String get chatItDisappearsWithNo => 'यह सबके लिए डिलीट हो जाएगा।';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2436,10 +2433,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get groupChatUnsendMessage => 'मैसेज वापस लें';
 
   @override
-  String get groupChatItDisappearsWithNo => 'यह सबके फ़ोन से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'यह सबके डिवाइस से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
+  String get groupChatItDisappearsWithNo => 'यह सबके लिए डिलीट हो जाएगा।';
 
   @override
   String get groupChatUnsend => 'वापस लें';
@@ -7635,6 +7629,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get flowVaultBackupTitle => 'अभी बैकअप बनाएँ?';
 
   @override
+  String get flowBackupFirst => 'पहले बैकअप बनाएँ?';
+
+  @override
   String get flowVaultBackupLine => 'अभी बना बैकअप आपकी छिपी चैट भी रखता है, अपने अलग पासफ़्रेज़ के साथ। अगर आप छिपी चैट PIN भूल जाएँ, तो उन तक लौटने का यही एक रास्ता है।';
 
   @override
@@ -9950,16 +9947,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get seenIpWhy => 'प्राइवेट पर सब कुछ Tor से निकलता है और हमारे सर्वर एक एग्ज़िट नोड देखते हैं, आपको कभी नहीं। तेज़ पर कनेक्शन सीधे हमारे दो सर्वर तक जाता है: जब तक आप जुड़े हैं वे आपका IP पता देखते हैं और उसका कोई रिकॉर्ड नहीं रखते। जब पहला बंद हो, तेज़ सार्वजनिक रिले भी इस्तेमाल करता है, सिर्फ़ Tor से।';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'यह एल्बम दोनों फ़ोन से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
+  String get chatAlbumItDisappearsWithNo => 'यह सबके लिए डिलीट हो जाएगा।';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'यह एल्बम दोनों डिवाइस से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'यह एल्बम सबके फ़ोन से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'यह एल्बम सबके डिवाइस से हट जाएगा, अगर पहले ही सेव न किया गया हो। इसे पलटा नहीं जा सकता।';
+  String get groupChatAlbumItDisappearsWithNo => 'यह सबके लिए डिलीट हो जाएगा।';
 
   @override
   String get homeInviteSomeone => 'किसी को बुलाएँ';

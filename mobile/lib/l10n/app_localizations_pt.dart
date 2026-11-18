@@ -1313,10 +1313,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatUnsendMessage => 'Desfazer envio';
 
   @override
-  String get chatItDisappearsWithNo => 'Ela será removida dos dois celulares, a menos que já tenha sido salva. Isso não pode ser desfeito.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Ela será removida dos dois aparelhos, a menos que já tenha sido salva. Isso não pode ser desfeito.';
+  String get chatItDisappearsWithNo => 'Será excluída para todos.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2439,10 +2436,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get groupChatUnsendMessage => 'Desfazer envio';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Ela será removida dos celulares de todos, a menos que já tenha sido salva. Isso não pode ser desfeito.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Ela será removida dos aparelhos de todos, a menos que já tenha sido salva. Isso não pode ser desfeito.';
+  String get groupChatItDisappearsWithNo => 'Será excluída para todos.';
 
   @override
   String get groupChatUnsend => 'Desfazer envio';
@@ -7640,6 +7634,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flowVaultBackupTitle => 'Fazer um backup agora?';
 
   @override
+  String get flowBackupFirst => 'Fazer um backup antes?';
+
+  @override
   String get flowVaultBackupLine => 'Um backup feito agora guarda também suas conversas ocultas, com uma frase-senha própria. Se você esquecer o PIN das conversas ocultas, ele é o único caminho de volta até elas.';
 
   @override
@@ -9955,16 +9952,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get seenIpWhy => 'No Privado tudo sai pelo Tor e nossos servidores veem um nó de saída, nunca você. No Rápido a conexão vai direto para nossos dois servidores: eles veem seu endereço IP enquanto você está conectado e não guardam registro. Enquanto o primeiro está fora, o Rápido também usa retransmissores públicos, só pelo Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'O álbum será removido dos dois celulares, a menos que já tenha sido salvo. Isso não pode ser desfeito.';
+  String get chatAlbumItDisappearsWithNo => 'Será excluído para todos.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'O álbum será removido dos dois aparelhos, a menos que já tenha sido salvo. Isso não pode ser desfeito.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'O álbum será removido dos celulares de todos, a menos que já tenha sido salvo. Isso não pode ser desfeito.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'O álbum será removido dos aparelhos de todos, a menos que já tenha sido salvo. Isso não pode ser desfeito.';
+  String get groupChatAlbumItDisappearsWithNo => 'Será excluído para todos.';
 
   @override
   String get homeInviteSomeone => 'Convidar alguém';

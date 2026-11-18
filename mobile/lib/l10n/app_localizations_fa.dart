@@ -1313,10 +1313,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatUnsendMessage => 'پس گرفتن پیام';
 
   @override
-  String get chatItDisappearsWithNo => 'از هر دو گوشی پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'از هر دو دستگاه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get chatItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2436,10 +2433,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatUnsendMessage => 'پس گرفتن پیام';
 
   @override
-  String get groupChatItDisappearsWithNo => 'از گوشی همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'از دستگاه همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get groupChatItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
   String get groupChatUnsend => 'پس گرفتن';
@@ -7635,6 +7629,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultBackupTitle => 'نسخه‌ی پشتیبان همین حالا گرفته شود؟';
 
   @override
+  String get flowBackupFirst => 'اول نسخه‌ی پشتیبان گرفته شود؟';
+
+  @override
   String get flowVaultBackupLine => 'نسخه‌ی پشتیبانی که حالا گرفته شود، گفت‌وگوهای پنهان شما را هم با عبارت عبور خودش در بر دارد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، تنها راه بازگشت به آن‌هاست.';
 
   @override
@@ -9949,16 +9946,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get seenIpWhy => 'در خصوصی همه‌چیز از راه Tor خارج می‌شود و سرورهای ما یک گره خروجی می‌بینند، نه شما را. در سریع اتصال مستقیم به دو سرور ما می‌رود: تا وقتی وصل هستید آدرس IP شما را می‌بینند و هیچ سابقه‌ای از آن نگه نمی‌دارند. تا وقتی اولی از کار افتاده، سریع از رله‌های عمومی هم استفاده می‌کند، فقط از راه Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'این آلبوم از هر دو گوشی پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get chatAlbumItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'این آلبوم از هر دو دستگاه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'این آلبوم از گوشی همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'این آلبوم از دستگاه همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get groupChatAlbumItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
   String get homeInviteSomeone => 'دعوت از یک نفر';

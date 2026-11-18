@@ -1313,10 +1313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatUnsendMessage => 'Unsend message';
 
   @override
-  String get chatItDisappearsWithNo => 'It will be removed from both phones, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'It will be removed from both devices, unless it has already been saved. This can\'t be undone.';
+  String get chatItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2436,10 +2433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupChatUnsendMessage => 'Unsend message';
 
   @override
-  String get groupChatItDisappearsWithNo => 'It will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'It will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
   String get groupChatUnsend => 'Unsend';
@@ -7635,6 +7629,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultBackupTitle => 'Make a backup now?';
 
   @override
+  String get flowBackupFirst => 'Make a backup first?';
+
+  @override
   String get flowVaultBackupLine => 'A backup made now holds your hidden chats too, under a passphrase of its own. If you forget the hidden chats PIN, it is the only way back to them.';
 
   @override
@@ -9950,16 +9947,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seenIpWhy => 'On Private everything leaves through Tor and our servers see an exit node, never you. On Fast the connection goes straight to our two servers: they see your IP address while you\'re connected and keep no record of it. While the first one is down, Fast also uses public relays, only through Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'This album will be removed from both phones, unless it has already been saved. This can\'t be undone.';
+  String get chatAlbumItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'This album will be removed from both devices, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'This album will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'This album will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatAlbumItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
   String get homeInviteSomeone => 'Invite someone';

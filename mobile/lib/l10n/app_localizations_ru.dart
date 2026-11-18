@@ -1341,10 +1341,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatUnsendMessage => 'Отозвать сообщение';
 
   @override
-  String get chatItDisappearsWithNo => 'Оно удалится с обоих телефонов, если его ещё не сохранили. Это нельзя отменить.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Оно удалится с обоих устройств, если его ещё не сохранили. Это нельзя отменить.';
+  String get chatItDisappearsWithNo => 'Удалится у всех.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2479,10 +2476,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupChatUnsendMessage => 'Отозвать сообщение';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Оно удалится с телефонов всех участников, если его ещё не сохранили. Это нельзя отменить.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Оно удалится с устройств всех участников, если его ещё не сохранили. Это нельзя отменить.';
+  String get groupChatItDisappearsWithNo => 'Удалится у всех.';
 
   @override
   String get groupChatUnsend => 'Отозвать';
@@ -7748,6 +7742,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flowVaultBackupTitle => 'Сделать резервную копию сейчас?';
 
   @override
+  String get flowBackupFirst => 'Сначала сделать резервную копию?';
+
+  @override
   String get flowVaultBackupLine => 'Резервная копия, сделанная сейчас, сохранит и скрытые чаты, под своей парольной фразой. Если ты забудешь PIN-код скрытых чатов, это единственный путь к ним.';
 
   @override
@@ -10079,16 +10076,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get seenIpWhy => 'В режиме «Приватный» всё уходит через Tor, и наши серверы видят выходной узел, а не тебя. В режиме «Быстрый» соединение идёт напрямую к двум нашим серверам: они видят твой IP-адрес, пока ты подключён, и ничего о нём не хранят. Пока первый недоступен, «Быстрый» использует ещё и публичные ретрансляторы, только через Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'Альбом удалится с обоих телефонов, если его ещё не сохранили. Это нельзя отменить.';
+  String get chatAlbumItDisappearsWithNo => 'Удалится у всех.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'Альбом удалится с обоих устройств, если его ещё не сохранили. Это нельзя отменить.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'Альбом удалится с телефонов всех участников, если его ещё не сохранили. Это нельзя отменить.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'Альбом удалится с устройств всех участников, если его ещё не сохранили. Это нельзя отменить.';
+  String get groupChatAlbumItDisappearsWithNo => 'Удалится у всех.';
 
   @override
   String get homeInviteSomeone => 'Пригласить';

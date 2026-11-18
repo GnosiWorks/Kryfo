@@ -1314,10 +1314,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatUnsendMessage => 'Mesajı geri çek';
 
   @override
-  String get chatItDisappearsWithNo => 'Daha önce kaydedilmediyse iki telefondan da silinecek. Bu geri alınamaz.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Daha önce kaydedilmediyse iki cihazdan da silinecek. Bu geri alınamaz.';
+  String get chatItDisappearsWithNo => 'Herkes için silinir.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2437,10 +2434,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupChatUnsendMessage => 'Mesajı geri çek';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Daha önce kaydedilmediyse herkesin telefonundan silinecek. Bu geri alınamaz.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Daha önce kaydedilmediyse herkesin cihazından silinecek. Bu geri alınamaz.';
+  String get groupChatItDisappearsWithNo => 'Herkes için silinir.';
 
   @override
   String get groupChatUnsend => 'Geri çek';
@@ -7642,6 +7636,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flowVaultBackupTitle => 'Şimdi yedek alınsın mı?';
 
   @override
+  String get flowBackupFirst => 'Önce yedek alınsın mı?';
+
+  @override
   String get flowVaultBackupLine => 'Şimdi alınan bir yedek, kendi parola ifadesiyle gizli sohbetlerini de içerir. Gizli sohbet PIN’ini unutursan onlara dönmenin tek yolu budur.';
 
   @override
@@ -9957,16 +9954,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get seenIpWhy => 'Özel’de her şey Tor üzerinden çıkar ve sunucularımız seni değil, bir çıkış düğümünü görür. Hızlı’da bağlantı doğrudan iki sunucumuza gider: bağlıyken IP adresini görürler ve hiçbir kaydını tutmazlar. İlki çalışmadığı sürece Hızlı herkese açık aktarıcıları da kullanır, yalnızca Tor üzerinden.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'Daha önce kaydedilmediyse albüm iki telefondan da silinecek. Bu geri alınamaz.';
+  String get chatAlbumItDisappearsWithNo => 'Herkes için silinir.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'Daha önce kaydedilmediyse albüm iki cihazdan da silinecek. Bu geri alınamaz.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'Daha önce kaydedilmediyse albüm herkesin telefonundan silinecek. Bu geri alınamaz.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'Daha önce kaydedilmediyse albüm herkesin cihazından silinecek. Bu geri alınamaz.';
+  String get groupChatAlbumItDisappearsWithNo => 'Herkes için silinir.';
 
   @override
   String get homeInviteSomeone => 'Birini davet et';
