@@ -51,8 +51,8 @@ extension AppStateProfile on AppState {
     return r;
   }
 
-  // the registry is reached over tor on every route: tor stopped between
-  // check-ins, or still starting, is waited for (_noteTorStatus arms it)
+  // tor carries: stopped between check-ins, or still starting, it is waited
+  // for. the registry needs it on private only (registryReady)
   bool get _torCarries =>
       !_torHeld &&
       (_torStatus == TorStatus.bootstrapped ||
