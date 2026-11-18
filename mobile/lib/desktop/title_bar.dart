@@ -18,6 +18,7 @@ import 'package:path/path.dart' as p;
 
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import '../widgets/link_check_pill.dart';
 import 'bar_seal.dart';
 import 'desktop_mode.dart' show onDesktop;
 import 'desktop_paths.dart' show desktopDataDir;
@@ -352,6 +353,8 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
         final gnome = w.style == DeskBarStyle.gnome;
         SchedulerBinding.instance.addPostFrameCallback((_) => _sayRects());
         final name = _name();
+        // a linked computer's start check, never over the lock
+        final plain = widget.plain?.call() ?? false;
         final ink = w.active ? HaloColors.text : HaloColors.text3;
         final middle = ExcludeSemantics(
           child: Row(
@@ -397,6 +400,7 @@ class _DeskTitleBarState extends State<DeskTitleBar> {
                   ),
                 ),
               ),
+              if (!plain) Flexible(child: LinkCheckPill(small: !gnome, gap: 8)),
             ],
           ),
         );

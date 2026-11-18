@@ -804,10 +804,37 @@ class DeviceSend {
   Future<void> pump() {
     if (!linkedDevicesOn) return Future.value();
     final run = _pumping;
-    if (run != null) return run;
-    final next = _pump().whenComplete(() => _pumping = null);
+    if (run != null) {
+      // a row queued while it runs goes in a pass right after, not at the
+      // next tick
+      _pumpAgain = true;
+      return run;
+    }
+    final next = () async {
+      do {
+        _pumpAgain = false;
+        await _pump();
+      } while (_pumpAgain);
+    }().whenComplete(() => _pumping = null);
     _pumping = next;
     return next;
+  }
+
+  bool _pumpAgain = false;
+
+  /// the route came back (tor up, a relay answering, a new network, the
+  /// app in front): copies the relay failed go now, not when their gap
+  /// runs out. their tries stay, so a route that flaps keeps its gap
+  Future<void> routeBack() async {
+    if (!linkedDevicesOn) return;
+    final now = _clock();
+    await (await db()).update(
+      'dev_out',
+      {'next_at': now},
+      where: "state = 'go' AND next_at > ?",
+      whereArgs: [now],
+    );
+    await pump();
   }
 
   Future<void> _pump() async {
@@ -1122,15 +1149,38 @@ class DeviceSend {
     }
   }
 
-  /// [last] to the relay now: true when it took it
-  Future<bool> handLast(int ident, DevLast last) async {
+  /// [last] to the relay now, on [via] when given: true when it took it
+  Future<bool> handLast(int ident, DevLast last, {DeviceWire? via}) async {
+    final w = via ?? wire;
     try {
       final r = last.opener
-          ? await wire.sendOpener(ident, last.arg, last.wire)
-          : await wire.send(ident, last.arg, last.wire);
+          ? await w.sendOpener(ident, last.arg, last.wire)
+          : await w.send(ident, last.arg, last.wire);
       return r == 'ok';
     } on Object {
       return false;
+    }
+  }
+
+  /// [last] handed again every [gap] until a relay took it, [most] at
+  /// most or until [stop] completes: true when it went
+  Future<bool> handLastUntil(
+    int ident,
+    DevLast last, {
+    Duration gap = const Duration(seconds: 3),
+    Duration most = const Duration(seconds: 60),
+    Future<void>? stop,
+    DeviceWire? via,
+  }) async {
+    final from = Stopwatch()..start();
+    var stopped = false;
+    unawaited(stop?.then((_) => stopped = true));
+    while (true) {
+      if (await handLast(ident, last, via: via)) return true;
+      final left = most - from.elapsed;
+      if (stopped || left <= Duration.zero) return false;
+      await Future.any([Future<void>.delayed(gap < left ? gap : left), ?stop]);
+      if (stopped) return false;
     }
   }
 
