@@ -7,6 +7,7 @@ package main
 // chat's hellos and openers.
 
 import (
+	"context"
 	"encoding/hex"
 	"io"
 	"net"
@@ -241,6 +242,18 @@ func TestDecoyPairLookKeepsTorOnFast(t *testing.T) {
 	}
 }
 
+type who struct{ hex, fc string }
+
+// someone to meet: their key and their first-contact address
+func newWho(t *testing.T) who {
+	x := newXid(t)
+	_, fc, err := fcKeysFrom(x.priv, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return who{hex.EncodeToString(x.pub[:]), fc}
+}
+
 // on fast a hidden chat's person is still met over tor: a hello or an
 // opener to someone the app calls hidden, or listened on as hidden, never
 // goes straight
@@ -248,15 +261,7 @@ func TestHiddenAddsKeepTorOnFast(t *testing.T) {
 	r := newRelayStandIn(t, 0)
 	useStandIns(t, modeFast, newSocksStandIn(t), r)
 	torDown(t)
-	type who struct{ hex, fc string }
-	mk := func() who {
-		x := newXid(t)
-		_, fc, err := fcKeysFrom(x.priv, 0)
-		if err != nil {
-			t.Fatal(err)
-		}
-		return who{hex.EncodeToString(x.pub[:]), fc}
-	}
+	mk := func() who { return newWho(t) }
 	a, b, c, d, e := mk(), mk(), mk(), mk(), mk()
 	nostrMu.Lock()
 	nostrHiddenSubs[subKey(mainIdent, b.hex)] = true
@@ -286,5 +291,106 @@ func TestHiddenAddsKeepTorOnFast(t *testing.T) {
 	// everyone else's go straight on fast, as before
 	if res := nostrSendFirstContact(mainIdent, e.hex, e.fc, "hi"); res != "ok" {
 		t.Fatalf("an everyday opener on fast: %s", res)
+	}
+}
+
+// a call that takes the route while a switch to private is under way gets
+// the old route with the old mode or the new with the new: never a straight
+// client on a route the switch does not end
+func TestRegistryRouteAndModeTogether(t *testing.T) {
+	useStandIns(t, modeFast, newSocksStandIn(t))
+	torClient := &http.Client{}
+	of := registryClientOf(func(context.Context) (*http.Client, error) { return torClient, nil })
+	stop := make(chan struct{})
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		for {
+			select {
+			case <-stop:
+				return
+			default:
+			}
+			switchMode(modePrivate)
+			switchMode(modeFast)
+		}
+	}()
+	defer func() {
+		close(stop)
+		wg.Wait()
+	}()
+	end := time.Now().Add(3 * time.Second)
+	for time.Now().Before(end) {
+		c, err := of(context.Background())
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, ok := c.Transport.(routeBound)
+		if !ok {
+			continue
+		}
+		// a straight client's route ends before private lands
+		if currentMode() == modePrivate && !routeGone(b.routeC) {
+			// the switch back to fast may have come in between
+			if currentMode() == modePrivate && !routeGone(b.routeC) {
+				t.Fatal("a straight client on a live route with private landed")
+			}
+		}
+	}
+}
+
+// with tor up the decoy's look on fast reaches our relay, through tor
+func TestDecoyPairLookOverTorOnFast(t *testing.T) {
+	pairFast(t)
+	r := newRelayStandIn(t, 0)
+	r.keep = true
+	socks := newSocksStandIn(t)
+	useStandIns(t, modeFast, socks, r)
+	if res := decoyPairLook("07"); res != "look" {
+		t.Fatalf("the decoy's look on fast with tor up: %q", res)
+	}
+	conns := r.snapshot()
+	if len(conns) == 0 {
+		t.Fatal("the look reached nothing")
+	}
+	for _, c := range conns {
+		if _, ok := socks.nameOf(c.remote); !ok {
+			t.Fatal("the decoy's look went straight")
+		}
+	}
+}
+
+// with tor up a hidden chat's person's hello and opener arrive on fast,
+// through tor
+func TestHiddenAddsArriveOverTorOnFast(t *testing.T) {
+	r := newRelayStandIn(t, 0)
+	socks := newSocksStandIn(t)
+	useStandIns(t, modeFast, socks, r)
+	a, b := newWho(t), newWho(t)
+	nostrMu.Lock()
+	nostrHiddenSubs[subKey(mainIdent, b.hex)] = true
+	nostrMu.Unlock()
+	t.Cleanup(func() {
+		nostrMu.Lock()
+		delete(nostrHiddenSubs, subKey(mainIdent, b.hex))
+		nostrMu.Unlock()
+	})
+	if res := nostrSendHelloAs(mainIdent, a.hex, a.fc, "hi", true); res != "ok" {
+		t.Fatalf("a hidden hello on fast with tor up: %s", res)
+	}
+	if res := nostrSendFirstContact(mainIdent, b.hex, b.fc, "hi"); res != "ok" {
+		t.Fatalf("a hidden opener on fast with tor up: %s", res)
+	}
+	for _, fc := range []string{a.fc, b.fc} {
+		conns := connsOn(r.snapshot(), []string{fc})
+		if len(conns) == 0 {
+			t.Fatal("a hidden first contact never arrived")
+		}
+		for _, c := range conns {
+			if _, ok := socks.nameOf(c.remote); !ok {
+				t.Fatal("a hidden first contact went straight")
+			}
+		}
 	}
 }
