@@ -1157,6 +1157,42 @@ void main() {
     }
   });
 
+  group('before he answers', () {
+    for (final anon in [false, true]) {
+      test('${anon ? 'anonymous' : 'three words'}: a new chat\'s unanswered '
+          'messages all go, each to his first-contact address', () async {
+        await _app.devBegin(anon: anon);
+        const words = ['hi', 'it crashes', 'on a photo'];
+        for (var i = 0; i < words.length; i++) {
+          await _mem.insert('messages', {
+            'peer_id': _dev,
+            'direction': 'out',
+            'plaintext': words[i],
+            'sent_at': DateTime.now().millisecondsSinceEpoch - 60000 + i,
+            'msg_uid': 'b$i',
+            'sent': 0,
+            'pow_nonce': grindPow(words[i], powBits),
+          });
+        }
+        _app.sendModeForTest = 'fast';
+        await _app.drainOutbox();
+        for (var i = 0; i < 100 && _live.marked.length < words.length; i++) {
+          await _settle();
+        }
+        expect(_live.marked.toSet(), {'b0', 'b1', 'b2'});
+        expect(_io.sent, hasLength(words.length));
+        // his phone files them all under the one name the first made
+        final who = 'who-${_n++}';
+        final read = <String>[];
+        for (final s in _io.sent) {
+          expect(s.$1, 'fc ${_m1.xPub} ${_m1.fc}');
+          read.add((await _hisRead(who, s.$2))['m'] as String);
+        }
+        expect(read.toSet(), words.toSet());
+      });
+    }
+  });
+
   group('the lane is listened to only once started', () {
     Future<List<String>> resubscribed() async {
       _io.listened.clear();

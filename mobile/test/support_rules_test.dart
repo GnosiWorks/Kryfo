@@ -783,6 +783,26 @@ void main() {
       expect(held.where((p) => p == _r), hasLength(5));
     });
 
+    test('a new person\'s unanswered messages all come as openers, and five '
+        'of them land', () async {
+      // before he answers every message goes to his first-contact address
+      // (routeText), each with its own proof of work
+      final w = await _World.make();
+      for (var i = 0; i < 7; i++) {
+        final text = 'support $i';
+        await w.firstContact(
+          _s,
+          await w.frame(text, from: _s, pow: grindPow(text, powBits)),
+        );
+      }
+      expect(w.phone.filed, {_s});
+      expect(
+        [for (final m in w.phone.msgs(_s)) m['plaintext']],
+        [for (var i = 0; i < kSupportCap; i++) 'support $i'],
+      );
+      expect(w.app.pendingCount, 0);
+    });
+
     test('a message brings a done chat back', () async {
       final w = await _World.make();
       await w.stranger(_s);
