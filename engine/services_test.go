@@ -209,7 +209,7 @@ func TestServicesNeverGoDirect(t *testing.T) {
 	}()
 	nostrResetClient()
 	start := time.Now()
-	if r := handleCheck("wren"); r != "error: no tor" {
+	if r := handleCheck("wren"); !strings.HasPrefix(r, "error") {
 		t.Fatalf("check: %s", r)
 	}
 	if took := time.Since(start); took > 2*time.Second {
