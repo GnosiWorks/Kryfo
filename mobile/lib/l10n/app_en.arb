@@ -9855,15 +9855,15 @@
   },
   "handleStillReaching": "Still reaching the registry.\nOver Tor this can take a while.",
   "@handleStillReaching": {
-    "description": "handle page, while a registry call has taken more than a few seconds"
+    "description": "handle page and people search, while a registry call has taken more than a few seconds. shown on private only, where the call goes over tor"
   },
   "handleSearchNeedsTor": "Handle search needs Tor. Add by QR or link meanwhile.",
   "@handleSearchNeedsTor": {
-    "description": "screens/search_screen.dart and adding by handle: tor cannot connect, so the registry is not asked. handle search never goes without tor"
+    "description": "screens/search_screen.dart and adding by handle: on private tor cannot connect, so the registry is not asked. on private handle search never goes without tor; fast asks the registry straight"
   },
   "handleNeedsTor": "Handles go over Tor.\nThey work once Tor connects.",
   "@handleNeedsTor": {
-    "description": "handle page: tor does not carry yet, so the registry is not asked. handles go over tor on every route"
+    "description": "handle page: on private tor does not carry yet, so the registry is not asked. handles go over tor on private and straight on fast"
   },
   "handleRegistryBusy": "The registry is busy.\nTry again in a minute.",
   "@handleRegistryBusy": {

@@ -896,7 +896,7 @@ const ownRelayCeiling = 20 * time.Second
 const ownUpRecent = 10 * time.Minute
 
 // the health rows are keyed by the way in. off the private route a lane that
-// keeps tor (room, pair, first contact, hello, hidden) reaches our clearnet
+// keeps tor (room, pair, hidden) reaches our clearnet
 // names through tor, and tor having a bad spell says nothing of our relay:
 // those attempts count on a row of their own, "tor|" + u, which the app
 // never reads as our servers. the plain url is the direct way
@@ -3496,8 +3496,42 @@ func HaloNostrSendFirstContact(cIdent C.int, cPeerXPubHex, cFcPk, cMsg *C.char) 
 	return C.CString(nostrSendFirstContact(identArg(cIdent), goStr(cPeerXPubHex), goStr(cFcPk), goStr(cMsg)))
 }
 
+// as HaloNostrSendFirstContact, to a hidden chat's person: over tor on
+// every route (helloLane)
+//
+//export HaloNostrSendFirstContactHidden
+func HaloNostrSendFirstContactHidden(cIdent C.int, cPeerXPubHex, cFcPk, cMsg *C.char) *C.char {
+	return C.CString(nostrSendFirstContactAs(identArg(cIdent), goStr(cPeerXPubHex), goStr(cFcPk), goStr(cMsg), true))
+}
+
+// the lane a hello or an opener to [ident]'s [peerHex] goes on. a hidden
+// chat's person is met over tor on every route, on a lane of the
+// first-contact address's own, when the app says so or a pair of theirs is
+// listened on as hidden. everyone else on the hello lane
+func helloLane(ident int, peerHex, fcPk string, hidden bool) string {
+	if !hidden {
+		key := subKey(ident, peerHex)
+		nostrMu.Lock()
+		for k := range nostrHiddenSubs {
+			if k == key || strings.HasPrefix(k, key+"/") {
+				hidden = true
+				break
+			}
+		}
+		nostrMu.Unlock()
+	}
+	if hidden {
+		return hiddenLane(fcPk)
+	}
+	return laneHello
+}
+
 func nostrSendFirstContact(ident int, peerArg, fcPk, msg string) string {
-	c, _, err := pairArg(ident, peerArg)
+	return nostrSendFirstContactAs(ident, peerArg, fcPk, msg, false)
+}
+
+func nostrSendFirstContactAs(ident int, peerArg, fcPk, msg string, hidden bool) string {
+	c, peerHex, err := pairArg(ident, peerArg)
 	if errors.Is(err, errBadPeer) {
 		return "error: bad peer pubkey"
 	}
@@ -3526,7 +3560,7 @@ func nostrSendFirstContact(ident int, peerArg, fcPk, msg string) string {
 
 	ctx, cancel := context.WithTimeout(context.Background(), publishWait)
 	defer cancel()
-	ok := nostrPublishMulti(ctx, laneHello, ev)
+	ok := nostrPublishMulti(ctx, helloLane(ident, peerHex, fcPk, hidden), ev)
 	if ok == 0 {
 		return "error: no relays accepted"
 	}
@@ -4126,8 +4160,14 @@ func HaloTorGetJSON(cUrl *C.char) *C.char {
 }
 
 // others' handle lookups and badge receipts: the services lane, as above.
+// a lookup follows the route (registryClientOf), a badge call keeps tor.
 // the own handle's lookup has its own (ownHandleGetJSON)
-func torGetJSON(url string) string { return torGetJSONOn(url, servicesClient) }
+func torGetJSON(url string) string {
+	if registryURL(url) {
+		return torGetJSONOn(url, registryClientOf(servicesClient))
+	}
+	return torGetJSONOn(url, servicesClient)
+}
 
 func torGetJSONOn(url string, clientOf func(context.Context) (*http.Client, error)) string {
 	if url == "" {

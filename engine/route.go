@@ -448,9 +448,9 @@ func init() { rescueBounce = func(why string) { reconnectTorFor(why) } }
 func routeNeedsRescue(now time.Time) string {
 	// a spell from before a sleep is not judged on
 	wakeCheck()
-	// fast keeps tor for its rooms, hidden chats, first contact and public
-	// relays: a tor that stalls there gets the stall rule's bounce, and
-	// nothing else of private's watch
+	// fast keeps tor for its rooms, hidden chats and public relays: a tor
+	// that stalls there gets the stall rule's bounce, and nothing else of
+	// private's watch
 	fast := !modeNeedsTor()
 	if torIsPaused() {
 		return ""

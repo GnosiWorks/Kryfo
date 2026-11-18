@@ -141,7 +141,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Timer? _peopleSlowTimer;
   static const peopleSlowAfter = Duration(seconds: 10);
   // tor as last seen: people search waits for it, never goes round
-  bool _torUp = appState.servicesReady;
+  bool _torUp = appState.registryReady;
 
   @override
   void initState() {
@@ -153,7 +153,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   // tor back: what it could not ask before is asked again
   void _torMoved() {
-    final up = appState.servicesReady;
+    final up = appState.registryReady;
     if (up == _torUp || !mounted) return;
     setState(() => _torUp = up);
     final q = peopleQuery(_ctrl.text);
@@ -240,7 +240,7 @@ class _SearchScreenState extends State<SearchScreen> {
     _peopleSlowTimer?.cancel();
     // tor not up: nothing goes out, nor another way. the line says how to
     // add someone meanwhile
-    if (!appState.servicesReady) {
+    if (!appState.registryReady) {
       setState(() {
         _torUp = false;
         _peopleAsked = q;
@@ -463,7 +463,8 @@ class _SearchScreenState extends State<SearchScreen> {
             query: pq,
             asked: _peopleAsked == pq,
             busy: _peopleBusy,
-            slow: _peopleSlow,
+            // the slow line speaks of tor: fast asks the registry straight
+            slow: _peopleSlow && appState.sendMode == 'private',
             torDown: !_torUp,
             people: _people,
             error: _peopleErr,
