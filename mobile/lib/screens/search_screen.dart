@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, mapEquals;
 import 'package:path_provider/path_provider.dart';
 
+import '../contact_name.dart';
 import '../dlog.dart';
 import '../handle_search.dart';
 import '../l10n/dates.dart';
@@ -140,7 +141,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Timer? _peopleSlowTimer;
   static const peopleSlowAfter = Duration(seconds: 10);
   // tor as last seen: people search waits for it, never goes round
-  bool _torUp = appState.servicesReady;
+  bool _torUp = appState.registryReady;
 
   @override
   void initState() {
@@ -152,7 +153,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   // tor back: what it could not ask before is asked again
   void _torMoved() {
-    final up = appState.servicesReady;
+    final up = appState.registryReady;
     if (up == _torUp || !mounted) return;
     setState(() => _torUp = up);
     final q = peopleQuery(_ctrl.text);
@@ -239,7 +240,7 @@ class _SearchScreenState extends State<SearchScreen> {
     _peopleSlowTimer?.cancel();
     // tor not up: nothing goes out, nor another way. the line says how to
     // add someone meanwhile
-    if (!appState.servicesReady) {
+    if (!appState.registryReady) {
       setState(() {
         _torUp = false;
         _peopleAsked = q;
@@ -307,10 +308,7 @@ class _SearchScreenState extends State<SearchScreen> {
   String _nameOfPeer(String id) {
     if (isDevChat(id)) return l10n.devRowTitle;
     for (final c in appState.contacts) {
-      if (c.haloId == id) {
-        final n = c.nickname;
-        return n != null && n.isNotEmpty ? n : id;
-      }
+      if (c.haloId == id) return contactName(id, c.nickname).main;
     }
     return looksLikeRoomKey(id) ? roomTag(id) : id;
   }
@@ -381,12 +379,11 @@ class _SearchScreenState extends State<SearchScreen> {
       }
       for (final c in appState.contacts) {
         if (c.blocked || c.archived) continue;
-        final n = c.nickname;
-        if (fold(n ?? '').contains(needle) || fold(c.haloId).contains(needle)) {
+        if (contactMatches(q, c.haloId, c.nickname)) {
           names.add(
             _Name(
               peer: c.haloId,
-              name: n != null && n.isNotEmpty ? n : c.haloId,
+              name: contactName(c.haloId, c.nickname).main,
               sub: c.haloId,
               avatar: c.avatar,
             ),
@@ -466,7 +463,8 @@ class _SearchScreenState extends State<SearchScreen> {
             query: pq,
             asked: _peopleAsked == pq,
             busy: _peopleBusy,
-            slow: _peopleSlow,
+            // the slow line speaks of tor: fast asks the registry straight
+            slow: _peopleSlow && appState.sendMode == 'private',
             torDown: !_torUp,
             people: _people,
             error: _peopleErr,

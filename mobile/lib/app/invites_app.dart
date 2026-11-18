@@ -1000,13 +1000,18 @@ extension AppStateInvites on AppState {
 
   // where a hello from [key] giving [fields] is filed, as a first contact
   // is (_openFirst): the words of their face, unless they are bound here to
-  // another key or let go by "this isn't them", then an id of its own. null
-  // drops it: the developer's words or key, a key blocked here or by a shut
-  // vault, someone blocked, and anyone a vault keeps, shut or open, who is
-  // never filed on the everyday side
+  // another key, let go by "this isn't them" or the decoy's, then an id of
+  // its own. null drops it: my own words, the developer's words or key, a
+  // key blocked here or by a shut vault, someone blocked, and anyone a
+  // vault keeps, shut or open, who is never filed on the everyday side
   Future<String?> _helloIdOf(List<int> key, Map<String, String> fields) async {
     final said = fields['id']!;
     if (devCardClaim(id: said, xPub: fields['xpub'])) {
+      firstFails.note('claim');
+      return null;
+    }
+    // this phone's own words only ever go out from here
+    if (ownWords(said)) {
       firstFails.note('claim');
       return null;
     }
@@ -1021,7 +1026,8 @@ extension AppStateInvites on AppState {
       row: live.getContact,
     );
     if ((bound != null && !_eqBytes(bound, key)) ||
-        (bound == null && await _tombedArriving(said))) {
+        (bound == null && await _tombedArriving(said)) ||
+        _decoyWords(said)) {
       id = unboundIdOf(key);
       final held = await _boundIdentity(
         id,
@@ -1041,6 +1047,10 @@ extension AppStateInvites on AppState {
     }
     return id;
   }
+
+  @visibleForTesting
+  Future<String?> helloIdOfForTest(List<int> key, Map<String, String> fields) =>
+      _helloIdOf(key, fields);
 
   /// the person accepted [haloId]: a hello of theirs waiting here is
   /// answered, the session started from the one-time invite inside it and

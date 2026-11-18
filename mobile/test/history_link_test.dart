@@ -25,7 +25,9 @@ import 'package:kryfo/devices/own_devices.dart' show DeviceKind;
 import 'package:kryfo/main.dart'
     show
         addColumn,
+        deviceCopyRunsForTest,
         historyCopyShown,
+        linkedRoleForTest,
         resumeHistoryCopies,
         searchTables,
         startDeviceHistoryCopy,
@@ -291,11 +293,16 @@ class _Wire implements HistoryWire {
   FutureOr<void> Function()? beforeGone;
   final asked = <int>[];
   int hellos = 0;
+  // runs at every try that does not reach the phone
+  void Function()? down;
 
   _Serve _s() {
     final s = door.serves['t'];
     // no copy open: the door reads the ask as junk and shuts
-    if (!up || s == null) throw const HistoryUnreached();
+    if (!up || s == null) {
+      down?.call();
+      throw const HistoryUnreached();
+    }
     return s;
   }
 
@@ -375,6 +382,8 @@ class _World {
   Future<void>? deviceRun;
   HaloContainer container = HaloContainer.everyday;
   DateTime Function()? clock;
+  // the device's own, when it differs from the phone's
+  DateTime Function()? deviceClock;
   final takenBack = <String>[];
   HistoryWire? wireOver;
 
@@ -427,7 +436,7 @@ class _World {
       },
       unlanded: (ids) async => takenBack.addAll(ids),
       forgetKey: () => forgetLinkStream(d.db),
-      clock: clock,
+      clock: deviceClock ?? clock,
     );
     deviceRun = c.run();
   }
@@ -1011,6 +1020,8 @@ void main() {
         now = now.add(const Duration(days: 15));
       }
     };
+    // the tries go on for an hour of this run before it lets go
+    w.wire.down = () => now = now.add(const Duration(minutes: 7));
     w.startDevice();
     await w.deviceRun!.timeout(const Duration(seconds: 20));
     expect(w.device!.stage.value.step, HistoryCopyStep.failed);
@@ -1025,6 +1036,54 @@ void main() {
     );
     w.phone!.stop();
     await w.phoneRun;
+  }, skip: skip);
+
+  // linked audit H1: a disk that takes nothing (full, a folder held) pauses
+  // the copy; once it takes again the copy goes on and ends whole
+  test('a disk that takes nothing pauses the copy, then it goes on', () async {
+    final ph = await _phone();
+    final d = await _device(ph);
+    // where the files are written while they come: a plain file, so every
+    // write there fails
+    final block = File(p.join(d.media, '.history'))
+      ..createSync(recursive: true);
+    final w = _World(ph, d)..startPhone();
+    w.startDevice();
+    for (var i = 0; i < 2000; i++) {
+      if (w.device!.stage.value.step == HistoryCopyStep.paused) break;
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+    }
+    expect(w.device!.stage.value.step, HistoryCopyStep.paused);
+    block.deleteSync();
+    await w.settle();
+    expect(w.device!.stage.value.step, HistoryCopyStep.whole);
+    expect(await _count(d.db, 'SELECT COUNT(*) FROM messages'), ph.sent);
+  }, skip: skip);
+
+  // linked audit H4: a computer off for 15 days mid-copy starts before tor
+  // is up: its first try fails, the next reaches the phone, the copy goes on
+  test('a device off for two weeks keeps its copy when its phone answers '
+      'again', () async {
+    final ph = await _phone();
+    final d = await _device(ph);
+    // the computer's clock moves on 15 days; the phone kept its copy
+    // waiting meanwhile (its own 14 days are H5's)
+    var now = DateTime.fromMillisecondsSinceEpoch(ph.now);
+    final w = _World(ph, d)..deviceClock = (() => now);
+    w.startPhone();
+    var off = false;
+    w.wire.before = (i) {
+      if (i == 8 && !off) {
+        off = true;
+        w.wire.up = false;
+        now = now.add(const Duration(days: 15));
+      }
+    };
+    w.wire.down = () => w.wire.up = true;
+    w.startDevice();
+    await w.settle();
+    expect(w.device!.stage.value.step, HistoryCopyStep.whole);
+    expect(await _count(d.db, 'SELECT COUNT(*) FROM messages'), ph.sent);
   }, skip: skip);
 
   test('a copy ended after it landed takes back every row it made', () async {
@@ -1240,6 +1299,18 @@ void main() {
     expect(back.left.single.files, 2);
     expect(back.leftChats, 1);
     expect(HistoryCopyStage.fromJson('{"st":"nope"}'), isNull);
+  });
+
+  // linked audit H11: the link's end and the start's resume ask at once
+  test('a linked device starts one copy run however many ask', () async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    addTearDown(() => linkedRoleForTest = false);
+    final before = deviceCopyRunsForTest;
+    startDeviceHistoryCopy();
+    startDeviceHistoryCopy();
+    expect(deviceCopyRunsForTest - before, 1);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
   });
 
   test('with the switch off no copy starts on either side', () async {

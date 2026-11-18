@@ -22,6 +22,7 @@ import '../main.dart'
         AppStateSession,
         AppStateRooms;
 import '../atmosphere.dart' show Atmo;
+import '../contact_name.dart';
 import '../theme.dart';
 import '../widgets/halo_hero.dart';
 import '../desktop/desktop_mode.dart' show onDesktop;
@@ -77,9 +78,8 @@ String memberLabel(String id) => looksLikeRoomKey(id) ? roomTag(id) : id;
 String endedLine(GroupEnd end) {
   String name = memberLabel(end.by);
   for (final c in appState.contacts) {
-    if (c.haloId == end.by && (c.nickname?.isNotEmpty ?? false)) {
-      name = c.nickname!;
-    }
+    final n = contactName(end.by, c.nickname);
+    if (c.haloId == end.by && n.named) name = n.main;
   }
   return endLine(end, me: appState.sessionId, name: name);
 }
@@ -280,8 +280,8 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       for (final m in groupShotsWaitsFor(_members, appState.sessionId, _caps))
         ShotsWaiter(
           id: m,
-          name: _contactOf(m)?.nickname ?? memberLabel(m),
-          named: _contactOf(m)?.nickname != null,
+          name: _nameOf(m),
+          named: contactName(m, _contactOf(m)?.nickname).named,
           face: _contactOf(m)?.avatar,
           blocked: _blockedHere.contains(m),
         ),
@@ -328,6 +328,12 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
     });
   }
 
+  // your name for a member, else their three words or the room's tag
+  String _nameOf(String id) {
+    final n = contactName(id, _contactOf(id)?.nickname);
+    return n.named ? n.main : memberLabel(id);
+  }
+
   ContactPreview? _contactOf(String id) {
     for (final c in appState.contacts) {
       if (c.haloId == id) return c;
@@ -337,7 +343,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
 
   // a held member: the notice and its two ways out
   Future<void> _openHeld(String id) async {
-    final name = _contactOf(id)?.nickname ?? memberLabel(id);
+    final name = _nameOf(id);
     await showKeyHeldSheet(context, id, name);
     await _load();
   }
@@ -436,9 +442,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
   }
 
   Future<void> _confirmRemove(String haloId) async {
-    final title = l10n.groupInfoRemove(
-      _contactOf(haloId)?.nickname ?? memberLabel(haloId),
-    );
+    final title = l10n.groupInfoRemove(_nameOf(haloId));
     if (!_isRoom) {
       final ok = await showConfirmSheet(
         context,
@@ -551,8 +555,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
     blocking:
         _isRoom || _shots.blocking || appState.shotsBlocksGroup(widget.groupId),
     room: _isRoom,
-    nameOf: (id) =>
-        id == null ? null : _contactOf(id)?.nickname ?? memberLabel(id),
+    nameOf: (id) => id == null ? null : _nameOf(id),
   );
 
   Future<void> _confirmClear() async {
@@ -1344,8 +1347,8 @@ class _MembersCardState extends State<MembersCard> {
     final me = widget.isMe(m);
     final room = looksLikeRoomKey(m);
     final c = me || room ? null : widget.contactOf?.call(m);
-    final nick = c?.nickname;
-    final name = nick != null && nick.isNotEmpty ? nick : null;
+    final cn = contactName(m, c?.nickname);
+    final name = cn.named ? cn.main : null;
     final held = !me && !room && widget.held.contains(m);
     final onHeld = widget.onHeld;
     final open = held && onHeld != null

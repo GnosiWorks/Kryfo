@@ -592,6 +592,7 @@ class _Mem implements HaloDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {
     _hit('markDelivered', msgUid, null);
     delivered.add(msgUid);

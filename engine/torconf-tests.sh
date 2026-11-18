@@ -13,6 +13,7 @@ tests=(
 	TestSleepWakeThenModeSwitch
 	TestReconnect
 	TestRegistryOverTor
+	TestHelloOverTorLive
 	TestClaimAfterNetworkBounce
 	TestOneShotsSurviveBounce
 	TestControlPortNeverAnswers

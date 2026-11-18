@@ -231,6 +231,20 @@ void main() {
       expect(b.detail, isNot(contains('obfs4')));
     });
 
+    test('connected and asking for a fresh bridge says so, still green', () {
+      final l = line(
+        BridgeStatus.parse(
+          '{"mode":"auto","phase":"connected","method":"snowflake",'
+          '"can_send":true,"refreshing":true}',
+        ),
+      );
+      expect(l.head, l10n.bridgesConnected);
+      expect(l.detail, l10n.bridgesAskingForAFreshBridge);
+      expect(l.detailKind, 'fresh');
+      expect(l.tone, BridgeTone.green);
+      expect(l.moving, isFalse);
+    });
+
     test('tor through but nothing sent yet is almost there', () {
       final l = line(
         const BridgeStatus(mode: 'auto', phase: 'connected', method: 'direct'),

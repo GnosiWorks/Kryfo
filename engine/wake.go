@@ -129,6 +129,10 @@ func wokeLocked(slept time.Duration) {
 	if wakeOwnFresh && liveSlept() {
 		wakeOwnFresh = false
 	}
+	// a socket that lived through the sleep but went mute is asked now, not
+	// when its quiet timer runs out (75 s ours, 4 min public): the kick
+	// probes first and keeps one that answers
+	kickRelaysAs(appFront.Load())
 }
 
 // our relay answered: the next wake may cut its failing span again

@@ -51,8 +51,8 @@ func fastRunners(t *testing.T, ctx context.Context, own *relayStandIn, socks *so
 }
 
 // fast, the 2026-11-14 redmi: tor cannot build a circuit while the direct
-// sockets carry. the hidden, first-contact and hello lanes fail through tor
-// on every try, and our relay's row stays clean: no "not answering", no
+// sockets carry. the hidden lanes fail through tor on every try (the
+// first contacts go straight there), and our relay's row stays clean: no "not answering", no
 // public relays read for an outage that is not there
 func TestTorFailingOnFastLeavesOurRowClean(t *testing.T) {
 	socks := newSocksStandIn(t)
@@ -74,8 +74,8 @@ func TestTorFailingOnFastLeavesOurRowClean(t *testing.T) {
 	}
 	pctx, pcancel := context.WithTimeout(ctx, 5*time.Second)
 	defer pcancel()
-	if n := nostrPublishMulti(pctx, laneHello, wrapTo(t, me, newXid(t).pub, "hi")); n != 0 {
-		t.Fatalf("a hello went out %d times with tor refusing", n)
+	if n := nostrPublishMulti(pctx, hiddenLane("ef56"), wrapTo(t, me, newXid(t).pub, "hi")); n != 0 {
+		t.Fatalf("a hidden send went out %d times with tor refusing", n)
 	}
 
 	u := own.url()
@@ -216,13 +216,17 @@ func TestHealthKeyByRoute(t *testing.T) {
 	// with no tor stand-in pinned the hook takes these as clear; the app
 	// has none
 	clearTestHosts.Clear()
-	for _, lane := range []string{laneFirstContact, laneHello, "room:x", "pair:x", laneHidden + ":x"} {
+	for _, lane := range []string{"room:x", "pair:x", laneHidden + ":x"} {
 		if k := healthKey(lane, own); k != torRowPrefix+own {
 			t.Fatalf("fast %s: row %q", lane, k)
 		}
 	}
-	if k := healthKey(laneEveryday, own); k != own {
-		t.Fatalf("fast everyday: row %q", k)
+	// fast runs no tor for the first contacts: they go straight as the
+	// everyday sends do
+	for _, lane := range []string{laneEveryday, laneFirstContact, laneHello} {
+		if k := healthKey(lane, own); k != own {
+			t.Fatalf("fast %s: row %q", lane, k)
+		}
 	}
 	if k := healthKey(laneFirstContact, "wss://public.example"); k != "wss://public.example" {
 		t.Fatalf("a public relay: row %q", k)

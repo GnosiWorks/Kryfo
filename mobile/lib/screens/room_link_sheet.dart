@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import '../contact_name.dart';
 import '../rooms.dart';
 import '../theme.dart';
 import '../widgets/room_countdown.dart';
@@ -103,7 +104,7 @@ class _RoomLinkSheetState extends State<_RoomLinkSheet> {
                   index: i,
                   child: PressScale(
                     scale: 0.98,
-                    label: c.nickname ?? c.haloId,
+                    label: contactName(c.haloId, c.nickname).main,
                     onTap: () => Navigator.pop(ctx, c.haloId),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -120,7 +121,7 @@ class _RoomLinkSheetState extends State<_RoomLinkSheet> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              c.nickname ?? c.haloId,
+                              contactName(c.haloId, c.nickname).main,
                               semanticsLabel: '',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,

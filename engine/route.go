@@ -92,6 +92,7 @@ func routeAliveOn(gen int64, u string) {
 	if !modeNeedsTor() || atomic.LoadInt32(&bounceOff) == 1 {
 		return
 	}
+	torHealthAlive(u)
 	if routeNoteOKAt(gen) {
 		routeAnswered(u, gen)
 		txMu.Lock()
@@ -244,6 +245,7 @@ func routeAskLive() {
 
 // the phone slept: a dead spell begun before it starts again from the wake
 func routeSlept() {
+	torHealthReset()
 	routeMu.Lock()
 	for k := range failedSinceOK {
 		delete(failedSinceOK, k)
@@ -255,6 +257,7 @@ func routeSlept() {
 
 // the route is about to be torn down on purpose. returns the new generation.
 func routeBump() int64 {
+	torHealthReset()
 	routeMu.Lock()
 	routeGen++
 	g := routeGen
@@ -429,17 +432,27 @@ func routeWatch() {
 		default:
 			log.Printf("halo: route rescue: %s", why)
 			atomic.StoreInt64(&lastTorRestart, 0)
-			go reconnectTorFor(rescueKind(why))
+			go rescueBounce(rescueKind(why))
 		}
 	}
 }
+
+// the route watch's bounce. a var: the load test's tor stand-in has no
+// control port and bounces itself
+var rescueBounce func(why string)
+
+func init() { rescueBounce = func(why string) { reconnectTorFor(why) } }
 
 // the decision, apart from the loop so it can be tested with a clock. "" when
 // nothing should happen, otherwise the reason. records the rescue it allows.
 func routeNeedsRescue(now time.Time) string {
 	// a spell from before a sleep is not judged on
 	wakeCheck()
-	if !modeNeedsTor() || torIsPaused() {
+	// fast keeps tor for its rooms, hidden chats and public relays: a tor
+	// that stalls there gets the stall rule's bounce, and nothing else of
+	// private's watch
+	fast := !modeNeedsTor()
+	if torIsPaused() {
 		return ""
 	}
 	// no network: nothing can get through, and a rescue then only spends
@@ -460,7 +473,22 @@ func routeNeedsRescue(now time.Time) string {
 	// before routeMu: it takes mu
 	up := st == "off" && torUp()
 	live := netValidated()
+	// a network android validated, no bridges: there, or where the route
+	// carried lately, a stall may be judged fast. a cold start on a
+	// censored or a bridged network keeps the slower rules
+	valid := live
 	since := netSince()
+	stallWhy := torStallWhy(now)
+	ready := st == "bootstrapped" || st == "publishing" || st == "reachable"
+	if fast {
+		if stallWhy == "" || !ready || !valid || !torUp() {
+			return ""
+		}
+		if !fastStallDue(now) {
+			return ""
+		}
+		return stallWhy
+	}
 
 	routeMu.Lock()
 	defer routeMu.Unlock()
@@ -475,6 +503,17 @@ func routeNeedsRescue(now time.Time) string {
 	gapOver := lastRescue.IsZero() || now.Sub(lastRescue) >= rescueWait
 	switch {
 	case st == "bootstrapped" || st == "publishing" || st == "reachable":
+		// tor itself opens no stream, whatever the relays: their spell
+		// rule waits on two relays failing and a minute, and its first
+		// step, new circuits, builds them on the same stuck guard path.
+		// straight to the bounce, under the same gaps
+		if why := stallWhy; why != "" && (valid || provenHereLately(now, since)) {
+			if !gapOver {
+				return ""
+			}
+			noteRescue(now, live)
+			return why
+		}
 		dead := deadWait
 		if dead == 0 {
 			dead = deadFor

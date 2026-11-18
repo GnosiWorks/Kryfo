@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a linked computer's start check in the app (link_check.dart): held from
 // the moment its role is read, before the home paints, until its phone's
-// pair was read to the bottom and opened. a removal found wipes it, a
-// list that still names it lets everything held go. on a phone nothing
-// here runs
+// pair was read to the bottom and opened. the chats show meanwhile, what
+// is sent waits. a removal found wipes it, a list that still names it
+// lets everything held go. on a phone nothing here runs
 
 part of '../main.dart';
 
@@ -63,6 +63,8 @@ Future<void> _linkHoldAtStart() async {
     return;
   }
   _linkCheckStart();
+  // who it is in its groups, before any chat shows
+  await _ownPhoneIdRead();
 }
 
 // the check, once per process, on a linked computer only
@@ -142,7 +144,9 @@ Future<List<String>> _phonePairArgs() async {
 Future<LinkCaught> _phonePairCaught() async {
   if (!_devicesBooted || _deviceReceive == null) return LinkCaught.none;
   final args = await _phonePairArgs();
-  if (args.isEmpty) return LinkCaught.none;
+  // the device state is in but names no pair: the check cannot tell, and
+  // says so
+  if (args.isEmpty) throw StateError('no phone pair');
   final got = [for (final a in args) engine.addrCaught(kMainIdent, a)];
   if (got.every((g) => g == '1')) return LinkCaught.all;
   if (got.every((g) => g == '1' || g == 'p')) return LinkCaught.some;

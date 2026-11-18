@@ -6728,6 +6728,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bridgesThroughABridge => 'Bir köprü üzerinden';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Tor Projesinden yeni bir köprü isteniyor';
+
+  @override
   String get bridgesBuiltIn => 'yerleşik';
 
   @override
@@ -10478,10 +10481,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo anahtarını Windows hesabında tutamadı, bu yüzden parola ifadesi kalıyor.';
 
   @override
-  String get desktopBackupCardTitle => 'Bir Kryfo yedeği tut';
+  String get desktopBackupCardTitle => 'Ara sıra bir yedek';
 
   @override
-  String get desktopBackupCardLine => 'Bu bilgisayardaki Windows hesabın Kryfo\'nun anahtarını tutuyor. Bilgisayar ya da hesap bir gün sıfırlanırsa, bir Kryfo yedeği her şeyi geri getirir.';
+  String get desktopBackupCardLine => 'Bir şey olursa, bir yedek her şeyi geri getirir.';
 
   @override
   String get desktopBackupHint => 'Bu bilgisayar bir gün sıfırlanırsa her şeyi geri getirir.';
@@ -10641,16 +10644,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get voiceNotNow => 'Şimdi değil';
 
   @override
-  String get linkCheckTitle => 'Bu bilgisayarın hâlâ bağlı olduğu kontrol ediliyor';
-
-  @override
-  String get linkCheckLine => 'Kryfo önce telefonunun en yeni cihaz listesini okur. Sohbetlerin hemen ardından açılır.';
-
-  @override
   String get linkCheckWaitLine => 'Gönderme, bu bilgisayarın bağlı olduğu doğrulanana kadar bekler.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Yine de aç';
 
   @override
   String get unlinkedTitle => 'Bu cihazın bağlantısı kesildi';
@@ -11910,4 +11904,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**kalın** _italik_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Ara sıra bir yedek al, bir şey olursa diye';
+
+  @override
+  String get linkCheckPillChecking => 'Bağlantı denetleniyor…';
+
+  @override
+  String get linkCheckPillRetrying => 'Denetlenemedi, yeniden deneniyor';
 }

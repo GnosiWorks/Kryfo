@@ -4,8 +4,9 @@
  * every call takes and gives framed fields: each field is a u32 little
  * endian length and its bytes, one after another. an empty field is an
  * absent one ("?" below); numbers are u32 (4 bytes) or u64 (8 bytes), little
- * endian. on 0 the output is in *out and must go back through ks_free; on
- * an error *out is null. nothing is kept between calls.
+ * endian. on 0 the output is in *out and must go back through ks_free; an
+ * empty output and an error leave *out null and *out_len 0. nothing is kept
+ * between calls.
  *
  * identity: a serialized IdentityKeyPair whose public half is its private
  * key's. pub: a curve key in its one form: 33 bytes, 0x05 first, u below

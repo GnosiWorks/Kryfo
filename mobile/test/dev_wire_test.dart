@@ -155,6 +155,58 @@ class _Phone extends DevTestDb {
   @override
   Future<Map<String, Object?>?> getContact(String haloId) async =>
       _contact(haloId);
+
+  // the frame queue, as the app keeps it, over the same rows
+  @override
+  Future<void> queueFrame(
+    String msgUid,
+    String kind,
+    String peerId,
+    String body,
+  ) async {
+    await dropFrame(msgUid, kind, peerId, body);
+    await mem.insert('frames_out', {
+      'msg_uid': msgUid,
+      'kind': kind,
+      'peer_id': peerId,
+      'body': body,
+      'at': DateTime.now().millisecondsSinceEpoch,
+    });
+  }
+
+  @override
+  Future<List<Map<String, Object?>>> unsentFrames({
+    Iterable<String> waiting = const [],
+    int? now,
+  }) async => [
+    for (final r in mem.rows('frames_out'))
+      if (!waiting.contains(r['peer_id'])) r,
+  ];
+
+  @override
+  Future<void> triedFrame(
+    String msgUid,
+    String kind,
+    String peerId,
+    String body,
+    int tries,
+    int now,
+  ) async {}
+
+  @override
+  Future<void> dropFrame(
+    String msgUid,
+    String kind,
+    String peerId,
+    String body,
+  ) async {
+    await mem.delete(
+      'frames_out',
+      where: 'msg_uid = ? AND kind = ? AND peer_id = ? AND body = ?',
+      whereArgs: [msgUid, kind, peerId, body],
+    );
+  }
+
   @override
   Future<bool> isAccepted(String haloId) async => _flag(haloId, 'accepted');
   @override
@@ -198,6 +250,7 @@ class _Phone extends DevTestDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {}
   // what the outbox took as sent
   final marked = <String>[];
@@ -210,14 +263,6 @@ class _Phone extends DevTestDb {
   ];
   @override
   Future<void> markSent(String msgUid) async => marked.add(msgUid);
-  // a frame that went: nothing queued here to drop
-  @override
-  Future<void> dropFrame(
-    String msgUid,
-    String kind,
-    String peerId,
-    String body,
-  ) async {}
   @override
   Future<bool> messageExists(String msgUid) async =>
       mem.rows('messages').any((r) => r['msg_uid'] == msgUid);
@@ -318,8 +363,12 @@ class _Io extends AppIo {
   String edPub() => _myEd;
   @override
   String xPub() => _myX;
+  // no route: every send is turned down
+  var down = false;
+
   @override
   Future<String> relaySend(int ident, String xPub, String cipher) async {
+    if (down) return 'error: down';
     sent.add(('relay $xPub', cipher));
     return 'ok';
   }
@@ -427,6 +476,7 @@ Future<void> _world() async {
   for (final t in [
     'contacts',
     'messages',
+    'frames_out',
     'devchat',
     'sessions',
     'peer_identities',
@@ -943,6 +993,30 @@ void main() {
       final tick = _io.sent.single;
       expect(tick.$1, 'relay ${_m1.xPub}');
       expect((await _hisRead(s.who, tick.$2))['h'], _myWords);
+    });
+
+    test('three words: a tick that found no route waits queued and goes '
+        'once the route is back', () async {
+      final s = await started(false);
+      final answer = await _hisAnswer(s.who, 'on it', 'r9');
+      _io.down = true;
+      try {
+        await _app.receiveRelay([(peer: s.tag!, cipher: answer)]);
+        await _settle();
+      } finally {
+        _io.down = false;
+      }
+      expect(_inbox(), ['on it']);
+      expect(_io.sent, isEmpty);
+      final q = _mem.rows('frames_out').single;
+      expect((q['msg_uid'], q['kind'], q['peer_id']), ('r9', 'receipt', _dev));
+      _app.sendModeForTest = 'fast';
+      await _app.drainOutbox();
+      await _settle();
+      final tick = _io.sent.single;
+      expect(tick.$1, 'relay ${_m1.xPub}');
+      expect((await _hisRead(s.who, tick.$2))['dr'], 'r9');
+      expect(_mem.rows('frames_out'), isEmpty);
     });
 
     test('an answer that opened and did not go in lands when it comes '

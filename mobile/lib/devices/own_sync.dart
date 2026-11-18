@@ -82,6 +82,9 @@ const kOwnOpsFromDevice = {
   if (kOwnChatEndsBothWays) ...['clear', 'gone'],
 };
 
+/// the ops of a linked device my phone passes on to my other devices
+const kOwnPassOn = {'read', 'lit', 'del'};
+
 /// a chat as own frames name it: 'p:' and a contact's kryfo id, or 'g:'
 /// and a group's id
 typedef OwnChat = ({String id, bool group});
@@ -350,6 +353,7 @@ class OwnSync {
     OwnChat? chat,
     Map<String, Object?> a, {
     OwnPeer? only,
+    OwnPeer? except,
   }) async {
     if (!linkedDevicesOn || !kOwnOps.containsKey(kind)) return false;
     final m = await me(ident);
@@ -357,7 +361,9 @@ class OwnSync {
     if (m.device != 1 && !kOwnOpsFromDevice.contains(kind)) return false;
     final to = [
       for (final p in await others(ident))
-        if (only == null || (p.id == only.id && p.key == only.key)) p,
+        if ((only == null || (p.id == only.id && p.key == only.key)) &&
+            (except == null || p.id != except.id || p.key != except.key))
+          p,
     ];
     if (to.isEmpty) return false;
     final n = await _next(ident);
@@ -689,7 +695,19 @@ class OwnSync {
           )) {
         return false;
       }
-      return apply.op(m.ident, chat, k, os.cast<String, dynamic>());
+      final took = await apply.op(m.ident, chat, k, os.cast<String, dynamic>());
+      // my phone passes a device's read, burn clock or delete on to my
+      // other devices: they take state from the phone alone. in the decoy
+      // the rows wait in dev_out until the everyday side opens
+      if (took && m.device == 1 && kOwnPassOn.contains(k)) {
+        final a = <String, Object?>{
+          for (final e in os.entries)
+            if (e.key != 'n' && e.key != 'k' && e.key != 'c')
+              e.key as String: e.value,
+        };
+        await op(m.ident, k, chat, a, except: from);
+      }
+      return took;
     }
     final oa = j['oa'];
     if (oa is Map && u.startsWith('oa:')) {

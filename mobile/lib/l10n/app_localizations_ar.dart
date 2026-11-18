@@ -6899,6 +6899,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bridgesThroughABridge => 'عبر جسر';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'جارٍ طلب جسر جديد من مشروع Tor';
+
+  @override
   String get bridgesBuiltIn => 'مدمج';
 
   @override
@@ -10712,10 +10715,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get desktopPassStaysWindows => 'تعذّر على Kryfo حفظ مفتاحه مع حسابك على Windows، لذا تبقى عبارة المرور.';
 
   @override
-  String get desktopBackupCardTitle => 'احتفظ بنسخة Kryfo الاحتياطية';
+  String get desktopBackupCardTitle => 'نسخة احتياطية بين حين وآخر';
 
   @override
-  String get desktopBackupCardLine => 'حسابك على Windows في هذا الحاسوب يحفظ مفتاح Kryfo. نسخة Kryfo الاحتياطية تعيد كل شيء إن أُعيد ضبط الحاسوب أو الحساب يومًا.';
+  String get desktopBackupCardLine => 'إن حدث أي طارئ، تعيد النسخة الاحتياطية كل شيء.';
 
   @override
   String get desktopBackupHint => 'تعيد كل شيء إن أُعيد ضبط هذا الحاسوب يومًا.';
@@ -10875,16 +10878,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get voiceNotNow => 'ليس الآن';
 
   @override
-  String get linkCheckTitle => 'نتحقق من أن هذا الحاسوب ما زال مرتبطًا';
-
-  @override
-  String get linkCheckLine => 'يقرأ Kryfo أولًا أحدث قائمة أجهزة من هاتفك، ثم تفتح محادثاتك مباشرة.';
-
-  @override
   String get linkCheckWaitLine => 'ينتظر الإرسال حتى يتأكد أن هذا الحاسوب ما زال مرتبطًا.';
-
-  @override
-  String get linkCheckOpenAnyway => 'افتح على أي حال';
 
   @override
   String get unlinkedTitle => 'فُصل هذا الجهاز';
@@ -12164,4 +12158,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**عريض** _مائل_ ||مخفي||';
+
+  @override
+  String get backupTipPill => 'اصنع نسخة احتياطية بين حين وآخر، تحسّبًا لأي طارئ';
+
+  @override
+  String get linkCheckPillChecking => 'جارٍ التحقق من الربط…';
+
+  @override
+  String get linkCheckPillRetrying => 'تعذّر التحقق، تُعاد المحاولة';
 }
