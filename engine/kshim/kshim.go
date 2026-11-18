@@ -10,6 +10,7 @@ package kshim
 #cgo !windows LDFLAGS: -ldl
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 #ifdef _WIN32
 #include <windows.h>
 // path is utf-8. a full path loads from its own folder and system32 only,
@@ -49,10 +50,20 @@ typedef int32_t (*ks_call_fn)(const uint8_t *, size_t, uint8_t **, size_t *);
 typedef void (*ks_free_fn)(uint8_t *, size_t);
 typedef uint32_t (*ks_abi_fn)(void);
 
-static int32_t ks_run(void *fn, const uint8_t *in, size_t n, uint8_t **out, size_t *on) {
-	return ((ks_call_fn)fn)(in, n, out, on);
+// the output comes back as a number: a c pointer never sits in a go
+// pointer type, and an empty one is never read
+static int32_t ks_run(void *fn, const uint8_t *in, size_t n, uintptr_t *out, size_t *on) {
+	uint8_t *p = NULL;
+	size_t l = 0;
+	int32_t r = ((ks_call_fn)fn)(in, n, &p, &l);
+	*out = (uintptr_t)p;
+	*on = p == NULL ? 0 : l;
+	return r;
 }
-static void ks_release(void *fn, uint8_t *p, size_t n) { ((ks_free_fn)fn)(p, n); }
+static void ks_copy(uint8_t *dst, uintptr_t src, size_t n) { memcpy(dst, (const void *)src, n); }
+static void ks_release(void *fn, uintptr_t p, size_t n) {
+	if (p != 0) ((ks_free_fn)fn)((uint8_t *)p, n);
+}
 static uint32_t ks_abi(void *fn) { return ((ks_abi_fn)fn)(); }
 */
 import "C"
@@ -70,6 +81,9 @@ const (
 	MinABI = 4
 
 	errOK = 0
+
+	// no call answers with more than this
+	maxOut = 1 << 30
 )
 
 var (
@@ -177,13 +191,22 @@ func (l *Lib) Call(name string, fields ...[]byte) ([][]byte, int32, error) {
 	if len(in) > 0 {
 		copy(unsafe.Slice((*byte)(cin), len(in)), in)
 	}
-	var out *C.uint8_t
+	var out C.uintptr_t
 	var on C.size_t
 	code := int32(C.ks_run(fn, (*C.uint8_t)(cin), C.size_t(len(in)), &out, &on))
-	if out == nil {
+	if out == 0 {
 		return nil, code, nil
 	}
-	b := C.GoBytes(unsafe.Pointer(out), C.int(on))
+	// an empty output is no fields, its pointer is never read
+	var b []byte
+	if code == errOK && on > 0 {
+		if uint64(on) > maxOut {
+			C.ks_release(l.free, out, on)
+			return nil, code, ErrCall
+		}
+		b = make([]byte, int(on))
+		C.ks_copy((*C.uint8_t)(unsafe.Pointer(&b[0])), out, on)
+	}
 	C.ks_release(l.free, out, on)
 	if code != errOK {
 		return nil, code, nil
