@@ -57,6 +57,8 @@ Future<void> _linkHoldAtStart() async {
   if (!linkedDevicesOn) return;
   try {
     _linkedRole = await linkedRoleOf(await live.open());
+    // who it is in its groups, before any chat shows
+    await _ownPhoneIdRead();
   } catch (e) {
     // read again before tor and by the device state; checked from there
     dlog('linked: role not read at the start (${e.runtimeType})');

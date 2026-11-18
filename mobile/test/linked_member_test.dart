@@ -4,7 +4,28 @@
 // the phone's id, never the computer's own container id
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/main.dart'
-    show appState, linkedRoleForTest, meAsMemberForTest, ownPhoneIdForTest;
+    show
+        AppStateGroups,
+        HaloDb,
+        appState,
+        kOwnPhoneIdMeta,
+        linkedRoleForTest,
+        meAsMemberForTest,
+        ownPhoneIdForTest,
+        useDatabasesForTest;
+import 'package:kryfo/session.dart';
+import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
+
+import 'mem_db.dart';
+
+class _Db extends HaloDb {
+  _Db(this.mem);
+  final MemDb mem;
+  @override
+  Future<Database> open() async => mem;
+  @override
+  Future<Map<String, Object?>?> getGroup(String id) async => null;
+}
 
 void main() {
   tearDown(() {
@@ -32,4 +53,21 @@ void main() {
       expect(meAsMemberForTest(), 'desk-container-id');
     },
   );
+
+  // review R6: the chats show from the first second, before the own sync
+  // loaded the phone's id; a vote then still goes as the phone
+  test('a vote before the own sync loaded reads the phone\'s id', () async {
+    final mem = MemDb();
+    await mem.insert('signal_meta', {
+      'k': kOwnPhoneIdMeta,
+      'v': 'ana-quiet-river',
+    });
+    final db = _Db(mem);
+    useDatabasesForTest(db, Session(db));
+    appState.myId = 'desk-container-id';
+    linkedRoleForTest = true;
+    expect(meAsMemberForTest(), 'desk-container-id');
+    expect(await appState.meIn('g1'), 'ana-quiet-river');
+    expect(meAsMemberForTest(), 'ana-quiet-river');
+  });
 }

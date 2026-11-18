@@ -908,8 +908,12 @@ extension AppStateGroups on AppState {
   // kryfo id: a vote, or the final count a close carries, would otherwise
   // put the real id in front of the room. a linked computer is its phone:
   // its own container's id is no member anywhere
-  Future<String> meIn(String groupId) async =>
-      (await _roomOf(groupId, session.primary))?.pub ?? _meAsMember;
+  Future<String> meIn(String groupId) async {
+    final room = await _roomOf(groupId, session.primary);
+    if (room != null) return room.pub;
+    await _ownPhoneIdRead();
+    return _meAsMember;
+  }
 
   String get _meAsMember {
     final phone = linkedRole && !sessionQuiet ? _ownPhoneId : null;
