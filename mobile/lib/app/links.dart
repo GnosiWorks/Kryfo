@@ -164,10 +164,12 @@ Future<(String, bool)> handleHaloUriAdded(
   // take says so as a lookup that failed, which any lookup can
   final viaHandle = h != null;
   if (h != null) {
-    // tor not up: nothing goes to the registry, nor another way
+    // tor not up: nothing goes to the registry, nor another way. on fast a
+    // qr or a link waits for tor as well, so the line does not send the
+    // person there
     if (!appState.servicesReady) {
       remote?.outcome = kAskRegistry;
-      return (l10n.handleSearchNeedsTor, false);
+      return (torWaitLine(appState) ?? l10n.handleSearchNeedsTor, false);
     }
     // a quiet session looks up as the everyday one does (kDecoyLooksUp),
     // or answers as an unreachable registry would
@@ -487,7 +489,16 @@ Future<(String, bool)> handleHaloUriAdded(
     remote
       ?..who = id
       ..outcome = already ? kAskHave : kAskOk;
-    return (already ? l10n.appAlreadySaved(id) : '', true);
+    // the first message goes to their invite's address, through tor on
+    // every route: on fast with tor not connected the chat waits for it
+    return (
+      already
+          ? l10n.appAlreadySaved(id)
+          : settled
+          ? ''
+          : torWaitLine(appState) ?? '',
+      true,
+    );
   }
   if (helloFc != null) {
     // a card that does not read at all is no link of theirs; a 0.5.x one
@@ -709,9 +720,7 @@ Future<(String, bool)> _addV3ByHello(
     return (
       already
           ? l10n.appAlreadySaved(id)
-          : answers == null
-          ? l10n.helloSentOld
-          : l10n.helloSent,
+          : _helloLine(appState, old: answers == null),
       true,
     );
   }
@@ -782,13 +791,19 @@ Future<(String, bool)> _addV3ByHello(
         : kAskOk;
   return (
     !settled && !theirs
-        ? (answers == null ? l10n.helloSentOld : l10n.helloSent)
+        ? _helloLine(appState, old: answers == null)
         : already
         ? l10n.appAlreadySaved(id)
         : '',
     true,
   );
 }
+
+// what an add whose hello waits says. the hello goes through tor on every
+// route (engine laneKeepsTor): on fast with tor not connected it has not
+// gone, and "sent" would be the one thing the person reads
+String _helloLine(AppState app, {required bool old}) =>
+    torWaitLine(app) ?? (old ? l10n.helloSentOld : l10n.helloSent);
 
 String buildHaloUri(String id, String onion, String xpub) {
   return 'kryfo://share?id=$id&onion=$onion&xpub=$xpub';
