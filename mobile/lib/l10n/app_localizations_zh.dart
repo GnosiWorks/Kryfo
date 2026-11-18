@@ -10588,16 +10588,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceNotNow => '暂不';
 
   @override
-  String get linkCheckTitle => '正在确认这台电脑仍已关联';
-
-  @override
-  String get linkCheckLine => 'Kryfo 会先读取你手机上最新的设备列表，随后立即打开你的聊天。';
-
-  @override
   String get linkCheckWaitLine => '确认这台电脑仍已关联后，才会发送。';
-
-  @override
-  String get linkCheckOpenAnyway => '仍然打开';
 
   @override
   String get unlinkedTitle => '这台设备已解除关联';
@@ -11860,6 +11851,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupTipPill => '不时做一次备份，以防万一';
+
+  @override
+  String get linkCheckPillChecking => '正在检查关联…';
+
+  @override
+  String get linkCheckPillRetrying => '无法检查，正在重试';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -22328,16 +22325,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get voiceNotNow => '以後再說';
 
   @override
-  String get linkCheckTitle => '正在確認這台電腦仍已連結';
-
-  @override
-  String get linkCheckLine => 'Kryfo 會先讀取你手機上最新的裝置列表，隨後立即打開你的聊天。';
-
-  @override
   String get linkCheckWaitLine => '確認這台電腦仍已連結後，才會傳送。';
-
-  @override
-  String get linkCheckOpenAnyway => '仍然開啟';
 
   @override
   String get unlinkedTitle => '這台裝置已解除連結';
@@ -23600,4 +23588,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get backupTipPill => '不時做一次備份，以防萬一';
+
+  @override
+  String get linkCheckPillChecking => '正在檢查連結…';
+
+  @override
+  String get linkCheckPillRetrying => '無法檢查，正在重試';
 }

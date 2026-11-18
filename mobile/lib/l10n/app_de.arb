@@ -3032,10 +3032,7 @@
   "voiceKeptNote": "Transkripte bleiben verschlüsselt bei ihrem Chat auf diesem Handy und werden mit ihm gelöscht.",
   "voiceKeptNoteDesk": "Transkripte bleiben verschlüsselt bei ihrem Chat auf diesem Computer und werden mit ihm gelöscht.",
   "voiceNotNow": "Nicht jetzt",
-  "linkCheckTitle": "Wird geprüft, ob dieser Computer noch verknüpft ist",
-  "linkCheckLine": "Kryfo liest zuerst die neueste Geräteliste deines Handys. Gleich danach öffnen sich deine Chats.",
   "linkCheckWaitLine": "Senden wartet, bis bestätigt ist, dass dieser Computer verknüpft ist.",
-  "linkCheckOpenAnyway": "Trotzdem öffnen",
   "unlinkedTitle": "Dieses Gerät ist getrennt",
   "unlinkedRemovedLine": "Dein Handy hat es aus deinem Konto entfernt, deshalb hat Kryfo alles gelöscht, was es hier gespeichert hatte.",
   "unlinkedUnusedLine": "Es wurde 30 Tage nicht geöffnet, deshalb hat Kryfo alles gelöscht, was es hier gespeichert hatte.",
@@ -3393,5 +3390,7 @@
   "reactHoldPill": "❤️ 🔥 😂 oder Fokia gedrückt halten für den großen Effekt",
   "fmtTipLead": "Text auswählen zum Formatieren, oder eingeben",
   "fmtTipSamples": "**fett** _kursiv_ ||Spoiler||",
-  "backupTipPill": "Mach ab und zu ein Backup, falls mal etwas passiert"
+  "backupTipPill": "Mach ab und zu ein Backup, falls mal etwas passiert",
+  "linkCheckPillChecking": "Verknüpfung wird geprüft…",
+  "linkCheckPillRetrying": "Prüfung nicht möglich, neuer Versuch"
 }

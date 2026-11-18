@@ -10644,16 +10644,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get voiceNotNow => 'Şimdi değil';
 
   @override
-  String get linkCheckTitle => 'Bu bilgisayarın hâlâ bağlı olduğu kontrol ediliyor';
-
-  @override
-  String get linkCheckLine => 'Kryfo önce telefonunun en yeni cihaz listesini okur. Sohbetlerin hemen ardından açılır.';
-
-  @override
   String get linkCheckWaitLine => 'Gönderme, bu bilgisayarın bağlı olduğu doğrulanana kadar bekler.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Yine de aç';
 
   @override
   String get unlinkedTitle => 'Bu cihazın bağlantısı kesildi';
@@ -11916,4 +11907,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Ara sıra bir yedek al, bir şey olursa diye';
+
+  @override
+  String get linkCheckPillChecking => 'Bağlantı denetleniyor…';
+
+  @override
+  String get linkCheckPillRetrying => 'Denetlenemedi, yeniden deneniyor';
 }

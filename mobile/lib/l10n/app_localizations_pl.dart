@@ -10811,16 +10811,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get voiceNotNow => 'Nie teraz';
 
   @override
-  String get linkCheckTitle => 'Sprawdzanie, czy ten komputer jest nadal połączony';
-
-  @override
-  String get linkCheckLine => 'Kryfo najpierw odczytuje najnowszą listę urządzeń z twojego telefonu. Zaraz potem otwierają się twoje czaty.';
-
-  @override
   String get linkCheckWaitLine => 'Wysyłanie czeka, aż potwierdzi się, że ten komputer jest połączony.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Otwórz mimo to';
 
   @override
   String get unlinkedTitle => 'To urządzenie jest rozłączone';
@@ -12096,4 +12087,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Rób czasem kopię zapasową, na wypadek gdyby coś się stało';
+
+  @override
+  String get linkCheckPillChecking => 'Sprawdzanie połączenia…';
+
+  @override
+  String get linkCheckPillRetrying => 'Nie udało się sprawdzić, ponawianie';
 }

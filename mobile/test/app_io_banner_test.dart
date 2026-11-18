@@ -14,6 +14,7 @@ import 'package:kryfo/notifications.dart' show setHideNotifContent;
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/in_app_banner.dart';
 import 'package:kryfo/widgets/kryfo_avatar.dart';
+import 'package:kryfo/wipe.dart' show haloWiping;
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _nav = GlobalKey<NavigatorState>();
@@ -66,6 +67,17 @@ void main() {
     expect(find.text('Lena'), findsOneWidget);
     expect(find.text('See you at nine'), findsOneWidget);
     expect(find.byType(KryfoAvatar), findsOneWidget);
+  });
+
+  // review R5: nothing pops up while a wipe runs
+  testWidgets('a wipe under way shows nothing', (t) async {
+    await app(t);
+    await setHideNotifContent(false);
+    haloWiping = true;
+    addTearDown(() => haloWiping = false);
+    expect(await const AppIo().banner(_lena, hidden: false), isFalse);
+    await t.pumpAndSettle();
+    expect(find.text('Lena'), findsNothing);
   });
 
   testWidgets('a request follows its pop-ups switch', (t) async {

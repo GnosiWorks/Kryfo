@@ -103,6 +103,31 @@ Future<void> _ownPhoneBlockPut(Database d, String id, int b) => d.insert(
 
 String? _ownPhoneId;
 
+// a linked device's phone id from its meta, when not held yet: a vote or a
+// close before the own sync loaded it never goes as this container's id
+Future<void> _ownPhoneIdRead() async {
+  if (_ownPhoneId != null || !linkedRole || sessionQuiet) return;
+  try {
+    final r = await (await live.open()).query(
+      'signal_meta',
+      columns: ['v'],
+      where: 'k = ?',
+      whereArgs: [kOwnPhoneIdMeta],
+      limit: 1,
+    );
+    if (r.isNotEmpty) _ownPhoneId ??= r.first['v'] as String?;
+  } catch (e) {
+    dlog('own: the phone id not read (${e.runtimeType})');
+  }
+}
+
+@visibleForTesting
+set ownPhoneIdForTest(String? id) => _ownPhoneId = id;
+
+/// who this device is as a group member: its phone on a linked computer
+@visibleForTesting
+String meAsMemberForTest() => appState._meAsMember;
+
 /// a linked device's phone not heard this long: its chats may still be on
 /// their way, and the home says so
 const kLinkedComingQuiet = Duration(days: 1);
