@@ -9,144 +9,144 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get atmosphereNone => 'None';
+  String get atmosphereNone => '없음';
 
   @override
-  String get atmosphereEmber => 'Ember';
+  String get atmosphereEmber => '불씨';
 
   @override
-  String get atmosphereDusk => 'Dusk';
+  String get atmosphereDusk => '황혼';
 
   @override
-  String get atmosphereMoss => 'Moss';
+  String get atmosphereMoss => '이끼';
 
   @override
-  String get atmosphereRose => 'Rose';
+  String get atmosphereRose => '장미';
 
   @override
-  String get atmosphereDots => 'Dots';
+  String get atmosphereDots => '점';
 
   @override
-  String get atmosphereGrid => 'Grid';
+  String get atmosphereGrid => '격자';
 
   @override
-  String get atmosphereWaves => 'Waves';
+  String get atmosphereWaves => '물결';
 
   @override
-  String get atmosphereRain => 'Rain';
+  String get atmosphereRain => '비';
 
   @override
-  String get atmosphereLateNight => 'Late night';
+  String get atmosphereLateNight => '깊은 밤';
 
   @override
-  String get atmosphereWarmAfternoon => 'Warm afternoon';
+  String get atmosphereWarmAfternoon => '따뜻한 오후';
 
   @override
-  String get atmosphereSnow => 'Snow';
+  String get atmosphereSnow => '눈';
 
   @override
-  String get atmosphereDesert => 'Desert';
+  String get atmosphereDesert => '사막';
 
   @override
-  String get atmospherePaper => 'Paper';
+  String get atmospherePaper => '종이';
 
   @override
-  String get accentYellow => 'Yellow';
+  String get accentYellow => '노랑';
 
   @override
-  String get accentGrey => 'Grey';
+  String get accentGrey => '회색';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => '보라';
 
   @override
-  String get accentLime => 'Lime';
+  String get accentLime => '라임';
 
   @override
-  String get accentVelvet => 'Velvet';
+  String get accentVelvet => '벨벳';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => '파랑';
 
   @override
-  String get appearancePreview => 'Preview of your chats in this colour';
+  String get appearancePreview => '이 색으로 본 내 채팅 미리보기';
 
   @override
-  String get appearanceSampleIn => 'Still on for tonight?';
+  String get appearanceSampleIn => '오늘 밤 약속 그대로지?';
 
   @override
-  String get appearanceSampleOut => 'Yes. Eight, the usual place.';
+  String get appearanceSampleOut => '응. 8시, 늘 가던 데서.';
 
   @override
-  String get appearanceSampleButton => 'Reply';
+  String get appearanceSampleButton => '답장';
 
   @override
-  String get appearanceAccentHint => 'Buttons, your own messages and links wear it. The app icon stays yellow.';
+  String get appearanceAccentHint => '버튼, 내가 보낸 메시지, 링크에 이 색이 쓰여요. 앱 아이콘은 노란색 그대로예요.';
 
   @override
-  String get appearanceChatWallpaper => 'Chat wallpaper';
+  String get appearanceChatWallpaper => '채팅 배경';
 
   @override
-  String get appearanceEveryChat => 'Every chat';
+  String get appearanceEveryChat => '모든 채팅';
 
   @override
-  String get appearanceWallpaperHint => 'A chat\'s own wallpaper, set from its menu, comes first. Photos stay on this phone, encrypted with your chats.';
+  String get appearanceWallpaperHint => '채팅 메뉴에서 따로 정한 배경이 먼저 적용돼요. 사진은 이 휴대폰에만 있고, 채팅과 함께 암호화돼요.';
 
   @override
-  String get appearanceWallpaperHintDesk => 'A chat\'s own wallpaper, set from its menu, comes first. Photos stay on this computer, encrypted with your chats.';
+  String get appearanceWallpaperHintDesk => '채팅 메뉴에서 따로 정한 배경이 먼저 적용돼요. 사진은 이 컴퓨터에만 있고, 채팅과 함께 암호화돼요.';
 
   @override
-  String get backupThatPassphraseDoesNot => 'That passphrase does not open this file';
+  String get backupThatPassphraseDoesNot => '이 암호 문구로는 이 파일을 열 수 없어요';
 
   @override
-  String get backupThatFileIsNot => 'That file is not a Kryfo backup';
+  String get backupThatFileIsNot => '이 파일은 Kryfo 백업이 아니에요';
 
   @override
-  String get backupThisBackupIsFrom => 'This backup is from a newer Kryfo. Update the app, then try again';
+  String get backupThisBackupIsFrom => '더 새로운 Kryfo에서 만든 백업이에요. 앱을 업데이트한 뒤 다시 시도하세요';
 
   @override
-  String get backupThisFileIsDamaged => 'This file is damaged and cannot be read';
+  String get backupThisFileIsDamaged => '파일이 손상되어 읽을 수 없어요';
 
   @override
-  String get backupTheRestoreStoppedPartway => 'The restore stopped partway';
+  String get backupTheRestoreStoppedPartway => '복원이 도중에 멈췄어요';
 
   @override
-  String get backupCouldNotMakeThe => 'Could not make the key';
+  String get backupCouldNotMakeThe => '키를 만들 수 없어요';
 
   @override
-  String get contactCardMessageMeOn => 'Message me on';
+  String get contactCardMessageMeOn => '메시지는 여기로';
 
   @override
-  String get contactCardScanToAdd => 'Scan it with Kryfo to add me.\nThis card knows nothing about you beyond that.';
+  String get contactCardScanToAdd => 'Kryfo로 스캔하면 나를 추가할 수 있어요.\n이 카드는 그 밖에 나에 대해 아무것도 몰라요.';
 
   @override
   String contactCardMessageMeOnKryfo(Object haloId) {
-    return 'Message me on Kryfo · $haloId';
+    return 'Kryfo에서 메시지 보내 줘 · $haloId';
   }
 
   @override
-  String get contactStatusBlocked => 'Blocked';
+  String get contactStatusBlocked => '차단됨';
 
   @override
-  String get contactStatusKeysVerifiedInPerson => 'Keys verified in person';
+  String get contactStatusKeysVerifiedInPerson => '직접 만나 키 확인함';
 
   @override
-  String get contactStatusWaitingInRequests => 'Waiting in requests';
+  String get contactStatusWaitingInRequests => '요청에서 대기 중';
 
   @override
-  String get deliveryModeAlwaysOn => 'Always on';
+  String get deliveryModeAlwaysOn => '항상 켜짐';
 
   @override
-  String get deliveryModeCheckIns => 'Check-ins';
+  String get deliveryModeCheckIns => '정기 확인';
 
   @override
-  String get deliveryModeThroughAHelperApp => 'Through a helper app';
+  String get deliveryModeThroughAHelperApp => '도우미 앱 사용';
 
   @override
-  String get deliveryModeNotYet => 'not yet';
+  String get deliveryModeNotYet => '아직 없음';
 
   @override
-  String get deliveryModeJustNow => 'just now';
+  String get deliveryModeJustNow => '방금';
 
   @override
   String deliveryModeMinAgo(int count) {
@@ -156,7 +156,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString min ago',
+      other: '$countString분 전',
     );
     return '$_temp0';
   }
@@ -169,14 +169,13 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString hours ago',
-      one: '$countString hour ago',
+      other: '$countString시간 전',
     );
     return '$_temp0';
   }
 
   @override
-  String get deliveryModeYesterday => 'yesterday';
+  String get deliveryModeYesterday => '어제';
 
   @override
   String deliveryModeDaysAgo(int count) {
@@ -186,65 +185,64 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days ago',
-      one: '$countString day ago',
+      other: '$countString일 전',
     );
     return '$_temp0';
   }
 
   @override
-  String get deliveryModeConnected => 'Connected';
+  String get deliveryModeConnected => '연결됨';
 
   @override
-  String get deliveryModeConnecting => 'Connecting';
+  String get deliveryModeConnecting => '연결 중';
 
   @override
-  String get deliveryModeNotConnected => 'Not connected';
+  String get deliveryModeNotConnected => '연결 안 됨';
 
   @override
-  String get deliveryModeCheckingNow => 'Checking now';
+  String get deliveryModeCheckingNow => '확인 중';
 
   @override
   String deliveryModeLastCheckIn(Object agoLine) {
-    return 'last check-in $agoLine';
+    return '마지막 확인 $agoLine';
   }
 
   @override
-  String get deliveryModeNoCheckInYet => 'no check-in yet';
+  String get deliveryModeNoCheckInYet => '아직 확인 안 함';
 
   @override
   String deliveryModeConnectedNow(Object last) {
-    return 'Connected now · $last';
+    return '지금 연결됨 · $last';
   }
 
   @override
   String deliveryModeConnecting2(Object last) {
-    return 'Connecting · $last';
+    return '연결 중 · $last';
   }
 
   @override
-  String get deliveryModeNoCheckInYet2 => 'No check-in yet';
+  String get deliveryModeNoCheckInYet2 => '아직 확인 안 함';
 
   @override
   String deliveryModeLastChecked(Object agoLine) {
-    return 'Last checked $agoLine';
+    return '마지막 확인 $agoLine';
   }
 
   @override
-  String get deliveryModeAHelperApp => 'a helper app';
+  String get deliveryModeAHelperApp => '도우미 앱';
 
   @override
   String deliveryModeWokenByNoWake(Object who) {
-    return 'Woken by $who · no wake-up yet';
+    return '깨우는 앱: $who · 아직 깨운 적 없음';
   }
 
   @override
   String deliveryModeWokenByLastWake(Object who, Object agoLine) {
-    return 'Woken by $who · last wake-up $agoLine';
+    return '깨우는 앱: $who · 마지막으로 깨움 $agoLine';
   }
 
   @override
-  String get introBudgetTomorrow => 'tomorrow';
+  String get introBudgetTomorrow => '내일';
 
   @override
   String introBudgetInDays(int count) {
@@ -254,14 +252,13 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $countString days',
-      one: 'in $countString day',
+      other: '$countString일 후',
     );
     return '$_temp0';
   }
 
   @override
-  String get introBudgetInAnHour => 'in an hour';
+  String get introBudgetInAnHour => '1시간 후';
 
   @override
   String introBudgetInHours(int count) {
@@ -271,34 +268,33 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $countString hours',
-      one: 'in $countString hour',
+      other: '$countString시간 후',
     );
     return '$_temp0';
   }
 
   @override
-  String get introBudgetInAFewMinutes => 'in a few minutes';
+  String get introBudgetInAFewMinutes => '몇 분 후';
 
   @override
-  String get lockStateUnlockKryfo => 'Unlock Kryfo';
+  String get lockStateUnlockKryfo => 'Kryfo 잠금 해제';
 
   @override
-  String get appInvalidUri => 'Invalid uri';
+  String get appInvalidUri => '잘못된 uri';
 
   @override
   String appBundleError(Object e) {
-    return 'Bundle error: $e';
+    return '번들 오류: $e';
   }
 
   @override
   String appAlreadySaved(Object parsed) {
-    return 'Already saved: $parsed';
+    return '이미 저장됨: $parsed';
   }
 
   @override
   String appLongWindow(Object line) {
-    return '$line long window';
+    return '$line 긴 구간';
   }
 
   @override
@@ -315,16 +311,14 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       p,
       locale: localeName,
-      other: '$pString pages',
-      one: '$pString page',
+      other: '$pString페이지',
     );
     String _temp1 = intl.Intl.pluralLogic(
       e,
       locale: localeName,
-      other: '$eString events',
-      one: '$eString event',
+      other: '이벤트 $eString개',
     );
-    return '$line ($heldString of $subsString, connect ${c}s, $_temp0, $_temp1)';
+    return '$line ($heldString/$subsString, 연결 $c초, $_temp0, $_temp1)';
   }
 
   @override
@@ -337,48 +331,46 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       p,
       locale: localeName,
-      other: '$pString pages',
-      one: '$pString page',
+      other: '$pString페이지',
     );
     String _temp1 = intl.Intl.pluralLogic(
       e,
       locale: localeName,
-      other: '$eString events',
-      one: '$eString event',
+      other: '이벤트 $eString개',
     );
-    return '$line (connect ${c}s, $_temp0, $_temp1)';
+    return '$line (연결 $c초, $_temp0, $_temp1)';
   }
 
   @override
   String appSDropped(Object host, Object secs) {
-    return '$host ${secs}s dropped';
+    return '$host $secs초 후 끊김';
   }
 
   @override
   String appS(Object host, Object secs) {
-    return '$host ${secs}s';
+    return '$host $secs초';
   }
 
   @override
-  String get appTorWouldNotWake => 'Tor would not wake';
+  String get appTorWouldNotWake => 'Tor가 깨어나지 않음';
 
   @override
-  String get appCheckStarted => 'Started';
+  String get appCheckStarted => '시작됨';
 
   @override
-  String get appTorNotReadyIn => 'Tor not ready in 75s';
+  String get appTorNotReadyIn => 'Tor가 75초 안에 준비되지 않음';
 
   @override
   String get appOk => 'OK';
 
   @override
-  String get appOkNoRelayBegan => 'OK, no relay began';
+  String get appOkNoRelayBegan => 'OK, 응답한 릴레이 없음';
 
   @override
-  String get appNoRelayReached => 'No relay reached';
+  String get appNoRelayReached => '연결된 릴레이 없음';
 
   @override
-  String get appOkCapped => 'OK, capped';
+  String get appOkCapped => 'OK, 시간 제한';
 
   @override
   String appSBy(Object how, int secs, String why) {
@@ -388,419 +380,419 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       why,
       {
-        'push': '$how, ${secsString}s, by push',
-        'other': '$how, ${secsString}s, by job',
+        'push': '$how, $secsString초, 푸시로 깨움',
+        'other': '$how, $secsString초, 백그라운드 작업',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get appAnAttachmentCouldNot => 'An attachment could not be saved on this phone';
+  String get appAnAttachmentCouldNot => '첨부 파일 하나를 이 휴대폰에 저장할 수 없었어요';
 
   @override
-  String get appAnAttachmentCouldNotDesk => 'An attachment could not be saved on this computer';
+  String get appAnAttachmentCouldNotDesk => '첨부 파일 하나를 이 컴퓨터에 저장할 수 없었어요';
 
   @override
-  String get appGroup2 => 'Group';
+  String get appGroup2 => '그룹';
 
   @override
-  String get appVoiceMessage => 'Voice message';
+  String get appVoiceMessage => '음성 메시지';
 
   @override
-  String get appPhoto => 'Photo';
+  String get appPhoto => '사진';
 
   @override
-  String get appNewRequest => 'New request';
+  String get appNewRequest => '새 요청';
 
   @override
-  String get appSomeoneYouHaveNot => 'Someone you have not added wrote to you';
+  String get appSomeoneYouHaveNot => '추가하지 않은 사람이 메시지를 보냈어요';
 
   @override
-  String get appSettingUpYourKeys => 'Setting up your keys';
+  String get appSettingUpYourKeys => '키 설정 중';
 
   @override
-  String get appOpeningYourChats => 'Opening your chats';
+  String get appOpeningYourChats => '채팅 여는 중';
 
   @override
-  String get appStartingTor => 'Starting Tor';
+  String get appStartingTor => 'Tor 시작 중';
 
   @override
-  String get appTimedMessagesAreNot => 'Timed messages are not clearing. Restart Kryfo';
+  String get appTimedMessagesAreNot => '시한 메시지가 지워지지 않고 있어요. Kryfo를 다시 시작하세요';
 
   @override
-  String get appVoiceMessage2 => 'Voice message';
+  String get appVoiceMessage2 => '음성 메시지';
 
   @override
   String appYou(Object body) {
-    return 'You: $body';
+    return '나: $body';
   }
 
   @override
-  String get appThisRoomHasAlready => 'This room has already expired';
+  String get appThisRoomHasAlready => '이미 만료된 방이에요';
 
   @override
-  String get appYouAreAlreadyIn => 'You are already in this room';
+  String get appYouAreAlreadyIn => '이미 이 방에 있어요';
 
   @override
-  String get appCouldNotMakeA => 'Could not make a room key';
+  String get appCouldNotMakeA => '방 키를 만들 수 없어요';
 
   @override
   String appJoined(Object linkName) {
-    return 'Joined $linkName';
+    return '참여함: $linkName';
   }
 
   @override
-  String get roomJoinWaitingToJoin => 'Waiting to join';
+  String get roomJoinWaitingToJoin => '참여 대기 중';
 
   @override
-  String get roomJoinNotAnswering => 'Not answering';
+  String get roomJoinNotAnswering => '응답 없음';
 
   @override
   String roomJoinWaitingFor(Object room) {
-    return 'Waiting for $room to let you in…';
+    return '$room에서 들여보내 주기를 기다리는 중…';
   }
 
   @override
-  String get roomJoinWaitingLine => 'You can write here once you are in.';
+  String get roomJoinWaitingLine => '들어가면 여기에 글을 쓸 수 있어요.';
 
   @override
-  String get roomJoinNoAnswer => 'This room isn\'t answering.';
+  String get roomJoinNoAnswer => '이 방이 응답하지 않아요.';
 
   @override
-  String get roomJoinMayHaveEnded => 'It may have ended.';
+  String get roomJoinMayHaveEnded => '끝났을 수도 있어요.';
 
   @override
-  String get roomJoinFullShort => 'Room full';
+  String get roomJoinFullShort => '방 꽉 참';
 
   @override
-  String get roomJoinFull => 'This room is full.';
+  String get roomJoinFull => '방이 꽉 찼어요.';
 
   @override
-  String get roomJoinFullLine => 'No seat is free right now. Try again later, or ask whoever shared the link.';
+  String get roomJoinFullLine => '지금은 빈자리가 없어요. 나중에 다시 시도하거나 링크를 공유한 사람에게 물어보세요.';
 
   @override
-  String get appBooting => 'Booting...';
+  String get appBooting => '시작 중...';
 
   @override
-  String get appSettingUpYourIdentity => 'Setting up your identity...';
+  String get appSettingUpYourIdentity => '내 정보 설정 중...';
 
   @override
-  String get appAddSomeone => 'Add someone';
+  String get appAddSomeone => '사람 추가';
 
   @override
-  String get appScanTheirCodeOr => 'Scan their code, or paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOr => '상대의 코드를 스캔하거나, 받은 것을 붙여 넣으세요: 링크, @사용자 이름, 방 링크.';
 
   @override
-  String get appScanTheirCodeOrDesk => 'Paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOrDesk => '받은 것을 붙여 넣으세요: 링크, @사용자 이름, 방 링크.';
 
   @override
-  String get appScanTheirCode => 'Scan their code';
+  String get appScanTheirCode => '상대 코드 스캔';
 
   @override
-  String get appAKryfoLinkA => 'A Kryfo link, a room link or @name';
+  String get appAKryfoLinkA => 'Kryfo 링크, 방 링크 또는 @name';
 
   @override
-  String get appAddThem => 'Add them';
+  String get appAddThem => '추가하기';
 
   @override
-  String get appEveryWayToAdd => 'Every way to add someone';
+  String get appEveryWayToAdd => '추가하는 모든 방법';
 
   @override
-  String get appShowYourCodeSend => 'Show your code, send a link, claim a handle';
+  String get appShowYourCodeSend => '내 코드 보여 주기, 링크 보내기, 사용자 이름 정하기';
 
   @override
-  String get appHelloFromTheOther => 'Hello from the other side';
+  String get appHelloFromTheOther => '건너편에서 안녕';
 
   @override
-  String get appIdentityRestored => 'Identity restored';
+  String get appIdentityRestored => '신원 복원됨';
 
   @override
-  String get appIdentityCreated => 'Identity created';
+  String get appIdentityCreated => '신원 생성됨';
 
   @override
-  String get appStartingTor30s => 'Starting Tor (~30s)...';
+  String get appStartingTor30s => 'Tor 시작 중 (~30초)...';
 
   @override
-  String get appScanOrImportA => 'Scan or import a peer first';
+  String get appScanOrImportA => '먼저 상대를 스캔하거나 가져오세요';
 
   @override
-  String get appEncryptingSending30s => 'Encrypting + sending (~30s)...';
+  String get appEncryptingSending30s => '암호화 + 보내는 중 (~30초)...';
 
   @override
-  String get appTapStartListeningFirst => 'Tap start listening first';
+  String get appTapStartListeningFirst => '먼저 ‘수신 시작’을 누르세요';
 
   @override
-  String get appYourKryfo => 'Your Kryfo';
+  String get appYourKryfo => '내 Kryfo';
 
   @override
-  String get appUriCopied => 'Uri copied';
+  String get appUriCopied => 'uri 복사됨';
 
   @override
-  String get appCopyUri => 'Copy uri';
+  String get appCopyUri => 'uri 복사';
 
   @override
-  String get appAddAKryfo => 'Add a Kryfo';
+  String get appAddAKryfo => 'Kryfo 추가';
 
   @override
-  String get appScanQr => 'Scan qr';
+  String get appScanQr => 'QR 스캔';
 
   @override
-  String get appPairingCode => 'Pairing code';
+  String get appPairingCode => '페어링 코드';
 
   @override
-  String get appOrPaste => '- Or paste -';
+  String get appOrPaste => '- 또는 붙여 넣기 -';
 
   @override
-  String get commonCancel => 'Cancel';
+  String get commonCancel => '취소';
 
   @override
-  String get appImport => 'Import';
+  String get appImport => '가져오기';
 
   @override
-  String get appDev => 'Dev';
+  String get appDev => '개발';
 
   @override
-  String get appYourKryfo2 => 'Your Kryfo:';
+  String get appYourKryfo2 => '내 Kryfo:';
 
   @override
-  String get appRestoredFromDisk => 'Restored from disk';
+  String get appRestoredFromDisk => '디스크에서 복원됨';
 
   @override
-  String get appStartListening => 'Start listening';
+  String get appStartListening => '수신 시작';
 
   @override
-  String get appListening => 'Listening';
+  String get appListening => '수신 중';
 
   @override
-  String get appShowMyQr => 'Show my qr';
+  String get appShowMyQr => '내 QR 보기';
 
   @override
-  String get appImportPeer => 'Import peer';
+  String get appImportPeer => '상대 가져오기';
 
   @override
-  String get appPeer => 'Peer:';
+  String get appPeer => '상대:';
 
   @override
-  String get appMessageWillBeEncrypted => 'Message (will be encrypted)';
+  String get appMessageWillBeEncrypted => '메시지 (암호화될 예정)';
 
   @override
-  String get appEncryptSend => 'Encrypt + send';
+  String get appEncryptSend => '암호화 + 보내기';
 
   @override
   String appStatus(Object status) {
-    return 'Status: $status';
+    return '상태: $status';
   }
 
   @override
-  String get appSpeedPrivacy => 'Speed & privacy →';
+  String get appSpeedPrivacy => '속도와 개인정보 →';
 
   @override
-  String get appDisableAppLock => 'Disable app lock?';
+  String get appDisableAppLock => '앱 잠금을 끌까요?';
 
   @override
-  String get appThePinWillBe => 'The PIN will be removed. Anyone with your phone will see Kryfo when they open it.';
+  String get appThePinWillBe => 'PIN이 삭제돼요. 휴대폰을 가진 사람은 누구나 열면 Kryfo를 볼 수 있어요.';
 
   @override
-  String get appDisable => 'Disable';
+  String get appDisable => '끄기';
 
   @override
-  String get appAppLockOn => 'App lock · on →';
+  String get appAppLockOn => '앱 잠금 · 켜짐 →';
 
   @override
-  String get appAppLockOff => 'App lock · off →';
+  String get appAppLockOff => '앱 잠금 · 꺼짐 →';
 
   @override
-  String get appTorIsOff => 'Tor is off';
+  String get appTorIsOff => 'Tor 꺼짐';
 
   @override
-  String get appConnectedRoutedThrough3 => 'Connected · routed through 3 relays';
+  String get appConnectedRoutedThrough3 => '연결됨 · 릴레이 3개를 거침';
 
   @override
-  String get appReadyToChatAddressFinishing => 'Ready to chat · address finishing';
+  String get appReadyToChatAddressFinishing => '채팅 가능 · 주소 마무리 중';
 
   @override
   String get appTor => 'Tor';
 
   @override
-  String get appTorIsOffTurn => 'Tor is off. Turn it on to connect privately.';
+  String get appTorIsOffTurn => 'Tor가 꺼져 있어요. 비공개로 연결하려면 켜세요.';
 
   @override
-  String get appTheFirstConnectionTakes => 'The first connection takes a minute or two while Tor builds a private route. After that it is cached, so opening Kryfo later is much faster.';
+  String get appTheFirstConnectionTakes => '처음 연결할 때는 Tor가 비공개 경로를 만드느라 1~2분 걸려요. 그 뒤로는 저장되어 있어서 다음에 Kryfo를 열 때 훨씬 빨라요.';
 
   @override
-  String get appTorNoRelayYet => 'Tor is up, but no relay is answering yet. Kryfo keeps trying, and messages wait here until one does.';
+  String get appTorNoRelayYet => 'Tor는 켜졌지만 아직 응답하는 릴레이가 없어요. Kryfo가 계속 시도하고, 릴레이가 응답할 때까지 메시지는 여기서 기다려요.';
 
   @override
-  String get appRelayAndFastModes => 'Fast skips Tor and is quicker. It is in settings, under speed & privacy, and says what it costs.';
+  String get appRelayAndFastModes => '빠름 모드는 Tor를 거치지 않아서 더 빨라요. 설정의 속도와 개인정보에 있고, 무엇을 잃는지도 알려 줘요.';
 
   @override
-  String get appOffline => 'Offline';
+  String get appOffline => '오프라인';
 
   @override
-  String get appTorOff => 'Tor off';
+  String get appTorOff => 'Tor 꺼짐';
 
   @override
-  String get appTorReady => 'Tor ready';
+  String get appTorReady => 'Tor 준비됨';
 
   @override
-  String get appConnecting2 => 'Connecting';
+  String get appConnecting2 => '연결 중';
 
   @override
-  String get appWaitingForARelay => 'Waiting for a relay';
+  String get appWaitingForARelay => '릴레이 기다리는 중';
 
   @override
   String appStartingTorPct(Object pct) {
-    return 'Starting Tor · $pct';
+    return 'Tor 시작 중 · $pct';
   }
 
   @override
-  String get appGettingNewMessages => 'Getting new messages';
+  String get appGettingNewMessages => '새 메시지 받는 중';
 
   @override
   String mediaProgressPausedOfWaitingFor(Object count, Object count2) {
-    return 'Paused · $count of $count2 · waiting for the rest';
+    return '일시 중지됨 · $count/$count2 · 나머지 기다리는 중';
   }
 
   @override
   String mediaProgressReceivingMedia(Object v) {
-    return 'Receiving media · $v';
+    return '미디어 받는 중 · $v';
   }
 
   @override
-  String get mediaProgressCancelSending => 'Cancel sending';
+  String get mediaProgressCancelSending => '보내기 취소';
 
   @override
-  String get metaReaderEndsBeforeItShould => 'ends before it should';
+  String get metaReaderEndsBeforeItShould => '예상보다 일찍 끝남';
 
   @override
-  String get metaReaderCouldNotBeRead => 'could not be read';
+  String get metaReaderCouldNotBeRead => '읽을 수 없음';
 
   @override
-  String get metaReaderExifThatCannotBe => 'exif that cannot be read';
+  String get metaReaderExifThatCannotBe => '읽을 수 없는 exif';
 
   @override
-  String get metaReaderSamsungTrailer => 'samsung trailer';
+  String get metaReaderSamsungTrailer => '삼성 트레일러 데이터';
 
   @override
   String metaReaderChunk(Object type) {
-    return 'chunk $type';
+    return '청크 $type';
   }
 
   @override
-  String get metaReaderExifFlagSet => 'exif flag set';
+  String get metaReaderExifFlagSet => 'exif 플래그 설정됨';
 
   @override
-  String get metaReaderXmpFlagSet => 'xmp flag set';
+  String get metaReaderXmpFlagSet => 'xmp 플래그 설정됨';
 
   @override
   String metaReaderAppBlock(Object id) {
-    return 'app block $id';
+    return '앱 블록 $id';
   }
 
   @override
-  String get metaReaderUuidBox => 'uuid box';
+  String get metaReaderUuidBox => 'uuid 박스';
 
   @override
   String metaReaderBox(Object printable) {
-    return '$printable box';
+    return '$printable 박스';
   }
 
   @override
-  String get metaReaderAttachedData => 'attached data';
+  String get metaReaderAttachedData => '첨부된 데이터';
 
   @override
   String metaReaderItem(Object printable) {
-    return '$printable item';
+    return '$printable 항목';
   }
 
   @override
-  String get miuiAutostartAlreadyAllowedToRun => 'Already allowed to run in the background';
+  String get miuiAutostartAlreadyAllowedToRun => '이미 백그라운드 실행이 허용되어 있어요';
 
   @override
-  String get miuiAutostartLetKryfoRunIn => 'Let Kryfo run in the background';
+  String get miuiAutostartLetKryfoRunIn => 'Kryfo가 백그라운드에서 실행되게 하기';
 
   @override
-  String get miuiAutostartYourPhonePausesApps => 'Your phone pauses apps to save battery. Without an exception, Kryfo cannot receive messages while it is closed.';
+  String get miuiAutostartYourPhonePausesApps => '휴대폰이 배터리를 아끼려고 앱을 멈춰요. 예외로 두지 않으면 Kryfo가 닫혀 있는 동안 메시지를 받을 수 없어요.';
 
   @override
-  String get commonAllow => 'Allow';
+  String get commonAllow => '허용';
 
   @override
-  String get commonSkip => 'Skip';
+  String get commonSkip => '건너뛰기';
 
   @override
-  String get miuiAutostartOpenSettings => 'Open settings';
+  String get miuiAutostartOpenSettings => '설정 열기';
 
   @override
-  String get miuiAutostartCouldnTOpenIt => 'Couldn\'t open it. Look for autostart in phone settings';
+  String get miuiAutostartCouldnTOpenIt => '열 수 없었어요. 휴대폰 설정에서 자동 시작을 찾아보세요';
 
   @override
-  String get batteryGuideHuawei => 'Huawei and Honor close apps they manage themselves. On the next screen, find Kryfo, turn off Manage automatically, and leave Auto-launch, Secondary launch and Run in background on.';
+  String get batteryGuideHuawei => 'Huawei와 Honor는 자동으로 관리하는 앱을 닫아요. 다음 화면에서 Kryfo를 찾아 ‘자동으로 관리’를 끄고, ‘자동 실행’, ‘보조 실행’, ‘백그라운드에서 실행’은 켜 두세요.';
 
   @override
-  String get batteryGuideOppo => 'Oppo and Realme stop apps in the background. On the next screen, find Kryfo and allow Auto launch. Under Battery, allow background activity for it too.';
+  String get batteryGuideOppo => 'Oppo와 Realme는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 ‘자동 실행’을 허용하세요. ‘배터리’에서 백그라운드 활동도 허용하세요.';
 
   @override
-  String get batteryGuideVivo => 'Vivo stops apps in the background. On the next screen, find Kryfo and allow it to start in the background. Under Battery, allow high background power use for it too.';
+  String get batteryGuideVivo => 'Vivo는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 백그라운드 시작을 허용하세요. ‘배터리’에서 백그라운드 고전력 사용도 허용하세요.';
 
   @override
-  String get batteryGuideSamsung => 'Samsung puts apps it thinks are unused to sleep. On the next screen, open Background usage limits and add Kryfo to Never sleeping apps.';
+  String get batteryGuideSamsung => '삼성은 쓰지 않는다고 판단한 앱을 절전 상태로 만들어요. 다음 화면에서 ‘백그라운드 사용 제한’을 열고 Kryfo를 ‘절전 예외 앱’에 추가하세요.';
 
   @override
-  String get batteryGuideOnePlus => 'OnePlus stops apps in the background. On the next screen, find Kryfo and allow Auto launch. Under Battery, set it to Don\'t optimize.';
+  String get batteryGuideOnePlus => 'OnePlus는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 ‘자동 실행’을 허용하세요. ‘배터리’에서 ‘최적화 안 함’으로 설정하세요.';
 
   @override
-  String get batteryGuideXiaomiTitle => 'Keep Kryfo running';
+  String get batteryGuideXiaomiTitle => 'Kryfo 계속 실행하기';
 
   @override
-  String get batteryGuideXiaomi => 'Xiaomi stops apps in the background, even with autostart on. To keep messages coming:';
+  String get batteryGuideXiaomi => 'Xiaomi는 자동 시작을 켜 둬도 백그라운드 앱을 멈춰요. 메시지를 계속 받으려면:';
 
   @override
-  String get batteryGuideXiaomiStep1 => 'Autostart: turn it on for Kryfo.';
+  String get batteryGuideXiaomiStep1 => '자동 시작: Kryfo에 켜세요.';
 
   @override
-  String get batteryGuideXiaomiStep2 => 'Battery saver: set Kryfo to No restrictions.';
+  String get batteryGuideXiaomiStep2 => '배터리 세이버: Kryfo를 ‘제한 없음’으로 설정하세요.';
 
   @override
-  String get batteryGuideXiaomiStep3 => 'Recent apps: press and hold Kryfo and tap the lock, so Clear all and the phone\'s cleanup leave it running.';
+  String get batteryGuideXiaomiStep3 => '최근 앱: Kryfo를 길게 누르고 자물쇠를 누르세요. 그러면 ‘모두 지우기’나 휴대폰 정리에도 계속 실행돼요.';
 
   @override
-  String get batteryGuideXiaomiAfter => 'If your phone stops Kryfo anyway, nothing arrives until you open it again.';
+  String get batteryGuideXiaomiAfter => '그래도 휴대폰이 Kryfo를 멈추면, 다시 열 때까지 아무것도 오지 않아요.';
 
   @override
-  String get notificationsNewEncryptedMessagesFrom => 'New encrypted messages from your contacts';
+  String get notificationsNewEncryptedMessagesFrom => '연락처에서 온 새 암호화 메시지';
 
   @override
-  String get notificationsNewMessage => 'New message';
+  String get notificationsNewMessage => '새 메시지';
 
   @override
-  String get notificationsNewEncryptedMessagesFromYourContacts => 'New encrypted messages from your contacts';
+  String get notificationsNewEncryptedMessagesFromYourContacts => '연락처에서 온 새 암호화 메시지';
 
   @override
-  String get notificationsNewMessage2 => 'New message';
+  String get notificationsNewMessage2 => '새 메시지';
 
   @override
-  String get notificationsSomeone => 'Someone';
+  String get notificationsSomeone => '누군가';
 
   @override
-  String get notificationsEncrypted => 'Encrypted';
+  String get notificationsEncrypted => '암호화됨';
 
   @override
-  String get rooms24h => '24h';
+  String get rooms24h => '24시간';
 
   @override
   String roomsD(Object inDays) {
-    return '${inDays}d';
+    return '$inDays일';
   }
 
   @override
   String roomsH(Object inHours) {
-    return '${inHours}h';
+    return '$inHours시간';
   }
 
   @override
-  String get rooms24Hours => '24 hours';
+  String get rooms24Hours => '24시간';
 
   @override
   String roomsDays(int count) {
@@ -810,17 +802,16 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days',
-      one: '$countString day',
+      other: '$countString일',
     );
     return '$_temp0';
   }
 
   @override
-  String get roomsAnHour => 'an hour';
+  String get roomsAnHour => '1시간';
 
   @override
-  String get roomsAboutAnHour => 'about an hour';
+  String get roomsAboutAnHour => '약 1시간';
 
   @override
   String roomsHours(int count) {
@@ -830,8 +821,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString hours',
-      one: '$countString hour',
+      other: '$countString시간',
     );
     return '$_temp0';
   }
@@ -844,8 +834,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'about $countString hours',
-      one: 'about $countString hour',
+      other: '약 $countString시간',
     );
     return '$_temp0';
   }
@@ -858,285 +847,284 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString minutes',
-      one: '$countString minute',
+      other: '$countString분',
     );
     return '$_temp0';
   }
 
   @override
-  String get roomsAMinute => 'a minute';
+  String get roomsAMinute => '1분';
 
   @override
-  String get roomsExpired => 'Expired';
+  String get roomsExpired => '만료됨';
 
   @override
   String roomsDH(Object inDays, Object h) {
-    return '${inDays}d ${h}h';
+    return '$inDays일 $h시간';
   }
 
   @override
   String roomsHM(Object inHours, Object m) {
-    return '${inHours}h ${m}m';
+    return '$inHours시간 $m분';
   }
 
   @override
   String roomsM(Object inMinutes) {
-    return '${inMinutes}m';
+    return '$inMinutes분';
   }
 
   @override
   String scamShieldGivesUsedName(Object shown) {
-    return 'Says it is $shown, a name someone here already goes by';
+    return '자기가 $shown이라고 해요. 여기 이미 그 이름을 쓰는 사람이 있어요';
   }
 
   @override
   String scamShieldWarning(Object noticed) {
-    return '$noticed. Don\'t send money or codes to people you haven\'t met.';
+    return '$noticed. 만난 적 없는 사람에게 돈이나 코드를 보내지 마세요.';
   }
 
   @override
-  String get scamShieldAsksForSecret => 'Asks for a code, PIN or recovery words';
+  String get scamShieldAsksForSecret => '코드, PIN, 복구 단어를 달라고 해요';
 
   @override
-  String get scamShieldAsksForMoneyFast => 'Asks for money in a hurry';
+  String get scamShieldAsksForMoneyFast => '급하게 돈을 달라고 해요';
 
   @override
-  String get scamShieldPromisesProfit => 'Promises easy profit';
+  String get scamShieldPromisesProfit => '쉬운 수익을 약속해요';
 
   @override
-  String get scamShieldClaimsSupport => 'Says it is from Kryfo or a support team';
+  String get scamShieldClaimsSupport => 'Kryfo나 고객 지원팀이라고 해요';
 
   @override
-  String get scamShieldDismiss => 'Dismiss';
+  String get scamShieldDismiss => '닫기';
 
   @override
   String scamShieldNameMatchesYourContact(Object shown) {
-    return 'Name matches your contact $shown';
+    return '내 연락처 $shown의 이름과 같아요';
   }
 
   @override
-  String get scamShieldLinksToALookalike => 'Links to a lookalike of a well-known site';
+  String get scamShieldLinksToALookalike => '유명 사이트를 흉내 낸 곳으로 연결돼요';
 
   @override
-  String get commonBack => 'Back';
+  String get commonBack => '뒤로';
 
   @override
-  String get archivedArchived => 'Archived';
+  String get archivedArchived => '보관됨';
 
   @override
-  String get archivedCount0 => 'No';
+  String get archivedCount0 => '없음';
 
   @override
-  String get archivedCount1 => 'One';
+  String get archivedCount1 => '1개';
 
   @override
-  String get archivedCount2 => 'Two';
+  String get archivedCount2 => '2개';
 
   @override
-  String get archivedCount3 => 'Three';
+  String get archivedCount3 => '3개';
 
   @override
-  String get archivedCount4 => 'Four';
+  String get archivedCount4 => '4개';
 
   @override
-  String get archivedCount5 => 'Five';
+  String get archivedCount5 => '5개';
 
   @override
-  String get archivedCount6 => 'Six';
+  String get archivedCount6 => '6개';
 
   @override
-  String get archivedCount7 => 'Seven';
+  String get archivedCount7 => '7개';
 
   @override
-  String get archivedCount8 => 'Eight';
+  String get archivedCount8 => '8개';
 
   @override
-  String get archivedCount9 => 'Nine';
+  String get archivedCount9 => '9개';
 
   @override
-  String get archivedCount10 => 'Ten';
+  String get archivedCount10 => '10개';
 
   @override
-  String get archivedChatRestingHereIt => 'Chat resting here. It stays quiet until they write, then comes back to the top.';
+  String get archivedChatRestingHereIt => '채팅이 여기서 쉬고 있어요. 상대가 메시지를 보낼 때까지 조용하다가, 그러면 맨 위로 돌아와요.';
 
   @override
-  String get archivedChatsRestingHere => 'Chats resting here. They stay quiet until someone writes, then come back to the top.';
+  String get archivedChatsRestingHere => '채팅들이 여기서 쉬고 있어요. 누군가 메시지를 보낼 때까지 조용하다가, 그러면 맨 위로 돌아와요.';
 
   @override
-  String get archivedNothingArchived => 'Nothing archived';
+  String get archivedNothingArchived => '보관한 채팅 없음';
 
   @override
-  String get archivedArchivedChatsAreStill => 'Archived chats are still end-to-end encrypted';
+  String get archivedArchivedChatsAreStill => '보관한 채팅도 여전히 종단 간 암호화돼요';
 
   @override
-  String get archivedUnarchive => 'Unarchive';
+  String get archivedUnarchive => '보관 해제';
 
   @override
-  String get avatarPickerThePeopleYouMessage => 'The people you message see this too';
+  String get avatarPickerThePeopleYouMessage => '대화하는 사람들도 이걸 봐요';
 
   @override
-  String get avatarPickerBackToYourInitial => 'Back to your initial';
+  String get avatarPickerBackToYourInitial => '이니셜로 되돌리기';
 
   @override
-  String get avatarPickerThatOneIsYours => 'That one is yours';
+  String get avatarPickerThatOneIsYours => '지금 쓰는 그림이에요';
 
   @override
-  String get avatarPickerPickAFace => 'Pick a face';
+  String get avatarPickerPickAFace => '프로필 그림 고르기';
 
   @override
-  String get commonSave => 'Save';
+  String get commonSave => '저장';
 
   @override
-  String get backupPassphraseMustBeAt => 'Passphrase must be at least 12 characters';
+  String get backupPassphraseMustBeAt => '암호 문구는 12자 이상이어야 해요';
 
   @override
-  String get backupPassphrasesDonTMatch => 'Passphrases don\'t match';
+  String get backupPassphrasesDonTMatch => '암호 문구가 서로 달라요';
 
   @override
-  String get backupBackupSavedKeepThe => 'Backup saved · keep the passphrase safe';
+  String get backupBackupSavedKeepThe => '백업 저장됨 · 암호 문구를 안전하게 보관하세요';
 
   @override
-  String get backupKryfoBackup => 'Kryfo backup';
+  String get backupKryfoBackup => 'Kryfo 백업';
 
   @override
-  String get backupYourEncryptedKryfoBackup => 'Your encrypted Kryfo backup. Keep this file and your passphrase safe. You need both to restore.';
+  String get backupYourEncryptedKryfoBackup => '암호화된 Kryfo 백업이에요. 이 파일과 암호 문구를 안전하게 보관하세요. 복원하려면 둘 다 필요해요.';
 
   @override
-  String get backupBackUpKryfo => 'Back up Kryfo';
+  String get backupBackUpKryfo => 'Kryfo 백업';
 
   @override
-  String get backupBackUp => 'Back up';
+  String get backupBackUp => '백업';
 
   @override
-  String get backupACopyToKeep => 'A copy to keep. This phone carries on as it is.';
+  String get backupACopyToKeep => '보관용 사본이에요. 이 휴대폰은 지금처럼 계속 쓸 수 있어요.';
 
   @override
-  String get backupACopyToKeepDesk => 'A copy to keep. This computer carries on as it is.';
+  String get backupACopyToKeepDesk => '보관용 사본이에요. 이 컴퓨터는 지금처럼 계속 쓸 수 있어요.';
 
   @override
-  String get backupMoveToAnotherDevice => 'Move to another device';
+  String get backupMoveToAnotherDevice => '다른 기기로 옮기기';
 
   @override
-  String get backupTheFileTakesThis => 'The file takes this identity with it. Once it is made, this phone stops: nothing new arrives here, and nothing sent from here reaches anyone.';
+  String get backupTheFileTakesThis => '이 파일이 이 신원을 가져가요. 파일을 만들면 이 휴대폰은 멈춰요: 새로운 것은 여기로 오지 않고, 여기서 보낸 것은 아무에게도 닿지 않아요.';
 
   @override
-  String get backupTheFileTakesThisDesk => 'The file takes this identity with it. Once it is made, this computer stops: nothing new arrives here, and nothing sent from here reaches anyone.';
+  String get backupTheFileTakesThisDesk => '이 파일이 이 신원을 가져가요. 파일을 만들면 이 컴퓨터는 멈춰요: 새로운 것은 여기로 오지 않고, 여기서 보낸 것은 아무에게도 닿지 않아요.';
 
   @override
-  String get backupOneEncryptedFileYour => 'One encrypted file: your identity, your contacts, every message, and every photo, voice note and file. Import it on the other device with the passphrase. Until you do, you can still change your mind and stay on this phone.';
+  String get backupOneEncryptedFileYour => '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 모든 사진, 음성 메모, 파일. 다른 기기에서 암호 문구로 가져오세요. 가져오기 전까지는 마음을 바꿔 이 휴대폰에 그대로 있을 수 있어요.';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYour => 'One encrypted file: your identity, your contacts, every message, and every photo, voice note and file on this phone right now. Anything said after today is not in it, so make another when it matters. To restore you need the file and the passphrase, both.';
+  String get backupOneEncryptedFileYourIdentityYour => '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 그리고 지금 이 휴대폰에 있는 모든 사진, 음성 메모, 파일. 오늘 이후의 대화는 들어 있지 않으니, 중요할 때 다시 만드세요. 복원하려면 파일과 암호 문구가 둘 다 필요해요.';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYourDesk => 'One encrypted file: your identity, your contacts, every message, and every photo, voice note and file on this computer right now. Anything said after today is not in it, so make another when it matters. To restore you need the file and the passphrase, both.';
+  String get backupOneEncryptedFileYourIdentityYourDesk => '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 그리고 지금 이 컴퓨터에 있는 모든 사진, 음성 메모, 파일. 오늘 이후의 대화는 들어 있지 않으니, 중요할 때 다시 만드세요. 복원하려면 파일과 암호 문구가 둘 다 필요해요.';
 
   @override
-  String get backupPassphrase => 'Passphrase';
+  String get backupPassphrase => '암호 문구';
 
   @override
-  String get backupConfirmPassphrase => 'Confirm passphrase';
+  String get backupConfirmPassphrase => '암호 문구 확인';
 
   @override
   String backupWriting(Object progress) {
-    return 'Writing… $progress';
+    return '쓰는 중… $progress';
   }
 
   @override
-  String get backupSaveComesAfter => 'When it\'s ready, you\'ll choose where to save it.';
+  String get backupSaveComesAfter => '준비되면 저장할 위치를 고를 수 있어요.';
 
   @override
-  String get backupSaving => 'Saving…';
+  String get backupSaving => '저장 중…';
 
   @override
   String backupSavedIn(String place) {
-    return 'Backup saved in $place · keep the passphrase safe';
+    return '백업 저장 위치: $place · 암호 문구를 안전하게 보관하세요';
   }
 
   @override
-  String get backupNotSaved => 'The backup wasn\'t saved. The file is still here.';
+  String get backupNotSaved => '백업이 저장되지 않았어요. 파일은 아직 여기 있어요.';
 
   @override
-  String get backupNotSavedNoSpace => 'There wasn\'t enough space where you chose to save it. The file is still here, so pick another place or free up space.';
+  String get backupNotSavedNoSpace => '고른 위치에 공간이 부족했어요. 파일은 아직 여기 있으니, 다른 위치를 고르거나 공간을 비우세요.';
 
   @override
-  String get backupShareInstead => 'Share instead';
+  String get backupShareInstead => '대신 공유';
 
   @override
-  String get backupSavedUnchecked => 'Backup saved, but Kryfo couldn\'t check the copy';
+  String get backupSavedUnchecked => '백업은 저장됐지만 Kryfo가 사본을 확인할 수 없었어요';
 
   @override
-  String get backupHandedOver => 'Backup handed to the app you picked · check that it arrived';
+  String get backupHandedOver => '고른 앱에 백업을 넘겼어요 · 잘 도착했는지 확인하세요';
 
   @override
-  String get backupMoveReachedTitle => 'Did the file reach your new phone?';
+  String get backupMoveReachedTitle => '파일이 새 휴대폰에 도착했나요?';
 
   @override
-  String get backupMoveReachedTitleDesk => 'Did the file reach your new device?';
+  String get backupMoveReachedTitleDesk => '파일이 새 기기에 도착했나요?';
 
   @override
-  String get backupMoveReachedLine => 'Keep this phone until you\'ve opened it there.';
+  String get backupMoveReachedLine => '거기서 열어 볼 때까지 이 휴대폰을 갖고 계세요.';
 
   @override
-  String get backupMoveReachedLineDesk => 'Keep this computer until you\'ve opened it there.';
+  String get backupMoveReachedLineDesk => '거기서 열어 볼 때까지 이 컴퓨터를 갖고 계세요.';
 
   @override
-  String get backupFinishTheMove => 'Finish the move';
+  String get backupFinishTheMove => '옮기기 마치기';
 
   @override
-  String get backupNotYet => 'Not yet';
+  String get backupNotYet => '아직이요';
 
   @override
-  String get backupCreating => 'Creating…';
+  String get backupCreating => '만드는 중…';
 
   @override
-  String get backupMakeTheFileAnd => 'Make the file and move';
+  String get backupMakeTheFileAnd => '파일 만들고 옮기기';
 
   @override
-  String get backupCreateBackup => 'Create backup';
+  String get backupCreateBackup => '백업 만들기';
 
   @override
-  String get backupNotMade => 'The backup could not be made. Try again.';
+  String get backupNotMade => '백업을 만들 수 없었어요. 다시 시도하세요.';
 
   @override
-  String get backupNoSpace => 'There isn\'t enough free space on this phone to make the backup. Free up some space and try again.';
+  String get backupNoSpace => '이 휴대폰에 백업을 만들 공간이 부족해요. 공간을 비우고 다시 시도하세요.';
 
   @override
-  String get backupNoSpaceDesk => 'There isn\'t enough free space on this computer to make the backup. Free up some space and try again.';
+  String get backupNoSpaceDesk => '이 컴퓨터에 백업을 만들 공간이 부족해요. 공간을 비우고 다시 시도하세요.';
 
   @override
-  String get backupHiddenNotIn => 'Hidden chats are not in it.';
+  String get backupHiddenNotIn => '숨긴 채팅은 들어 있지 않아요.';
 
   @override
-  String get backupHiddenIncluded => 'Your hidden chats are in it too.';
+  String get backupHiddenIncluded => '숨긴 채팅도 들어 있어요.';
 
   @override
-  String get backupMoveHiddenStay => 'Hidden chats stay on this phone and are wiped with it.';
+  String get backupMoveHiddenStay => '숨긴 채팅은 이 휴대폰에 남고, 휴대폰과 함께 완전히 지워져요.';
 
   @override
-  String get backupMoveHiddenStayDesk => 'Hidden chats stay on this computer and are wiped with it.';
+  String get backupMoveHiddenStayDesk => '숨긴 채팅은 이 컴퓨터에 남고, 컴퓨터와 함께 완전히 지워져요.';
 
   @override
-  String get backupHiddenGone => 'Your hidden chats closed when Kryfo locked. Open them with their PIN and back up from there.';
+  String get backupHiddenGone => 'Kryfo가 잠기면서 숨긴 채팅이 닫혔어요. 숨긴 채팅의 PIN으로 열고 거기서 백업하세요.';
 
   @override
-  String get blockedBlocked => 'Blocked';
+  String get blockedBlocked => '차단됨';
 
   @override
-  String get blockedNoOneIsBlocked => 'No one is blocked';
+  String get blockedNoOneIsBlocked => '차단한 사람 없음';
 
   @override
-  String get commonUnblock => 'Unblock';
+  String get commonUnblock => '차단 해제';
 
   @override
-  String get bridgesConnected => 'Connected';
+  String get bridgesConnected => '연결됨';
 
   @override
-  String get bridgesFromTheTorProject => 'From the Tor Project';
+  String get bridgesFromTheTorProject => 'Tor 프로젝트에서 받음';
 
   @override
-  String get bridgesPasteFromClipboard => 'Paste from clipboard';
+  String get bridgesPasteFromClipboard => '클립보드에서 붙여넣기';
 
   @override
   String bridges1LineSaved(int count) {
@@ -1146,121 +1134,120 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString lines saved',
-      one: '$countString line saved',
+      other: '$countString줄 저장됨',
     );
     return '$_temp0';
   }
 
   @override
-  String get bridgesWhenYouAskFor => 'When you ask for bridges, the Tor Project sees your address. That\'s normal: it\'s how Tor Browser and every Tor app get bridges, and all it tells them is that someone asked for bridges. Nothing about your chats.';
+  String get bridgesWhenYouAskFor => '브리지를 요청하면 Tor 프로젝트에 내 주소가 보여요. 평범한 일이에요. Tor Browser와 모든 Tor 앱이 이렇게 브리지를 받고, 그쪽이 아는 건 누군가 브리지를 요청했다는 것뿐이에요. 내 채팅에 대해서는 아무것도 몰라요.';
 
   @override
-  String get cameraNoCameraOnThis => 'No camera on this phone';
+  String get cameraNoCameraOnThis => '이 휴대폰에는 카메라가 없어요';
 
   @override
-  String get cameraCameraNotAvailable => 'Camera not available';
+  String get cameraCameraNotAvailable => '카메라를 쓸 수 없어요';
 
   @override
-  String get cameraCameraPermissionIsOff => 'Camera permission is off';
+  String get cameraCameraPermissionIsOff => '카메라 권한이 꺼져 있어요';
 
   @override
-  String get cameraOpenSettings => 'Open settings';
+  String get cameraOpenSettings => '설정 열기';
 
   @override
-  String get cameraCouldNotStripThat => 'Could not strip that photo, dropped it';
+  String get cameraCouldNotStripThat => '그 사진의 정보를 지우지 못해서 버렸어요';
 
   @override
-  String get cameraNoPhotoCameOut => 'No photo came out';
+  String get cameraNoPhotoCameOut => '사진이 찍히지 않았어요';
 
   @override
-  String get cameraCouldNotStartRecording => 'Could not start recording';
+  String get cameraCouldNotStartRecording => '녹화를 시작할 수 없어요';
 
   @override
-  String get cameraTheRecordingWasLost => 'The recording was lost';
+  String get cameraTheRecordingWasLost => '녹화한 영상이 사라졌어요';
 
   @override
-  String get cameraACopyIsIn => 'A copy is in your photos';
+  String get cameraACopyIsIn => '사진첩에 사본이 있어요';
 
   @override
-  String get cameraCouldNotSaveA => 'Could not save a copy on this phone';
+  String get cameraCouldNotSaveA => '이 휴대폰에 사본을 저장할 수 없어요';
 
   @override
-  String get cameraTooLongForA => 'Too long for a message · 50 MB max';
+  String get cameraTooLongForA => '메시지로 보내기엔 너무 길어요 · 최대 50 MB';
 
   @override
-  String get cameraNeverSavedToYour => 'Never saved to your photos';
+  String get cameraNeverSavedToYour => '사진첩에 저장되지 않아요';
 
   @override
-  String get cameraNoExifNeverSaved => 'No EXIF, never saved to your photos';
+  String get cameraNoExifNeverSaved => 'EXIF 없음, 사진첩에 저장되지 않아요';
 
   @override
-  String get cameraRec => 'Rec';
+  String get cameraRec => '녹화';
 
   @override
-  String get cameraSwitchCamera => 'Switch camera';
+  String get cameraSwitchCamera => '카메라 전환';
 
   @override
-  String get cameraStopRecording => 'Stop recording';
+  String get cameraStopRecording => '녹화 중지';
 
   @override
-  String get cameraStartRecording => 'Start recording';
+  String get cameraStartRecording => '녹화 시작';
 
   @override
-  String get cameraTakeAPhoto => 'Take a photo';
+  String get cameraTakeAPhoto => '사진 찍기';
 
   @override
-  String get cameraKeepACopy => 'Keep a copy';
+  String get cameraKeepACopy => '사본 남기기';
 
   @override
-  String get cameraUseThis => 'Use this';
+  String get cameraUseThis => '이걸로 하기';
 
   @override
-  String get chatYouAreOfflineThis => 'You are offline · this sends itself when you reconnect';
+  String get chatYouAreOfflineThis => '오프라인이에요 · 다시 연결되면 저절로 보내져요';
 
   @override
-  String get chatStillConnectingToTor => 'Still connecting to Tor · it\'ll go out on its own';
+  String get chatStillConnectingToTor => '아직 Tor에 연결 중이에요 · 연결되면 저절로 보내져요';
 
   @override
   String chatS(Object seconds) {
-    return '${seconds}s';
+    return '$seconds초';
   }
 
   @override
   String chatM(Object seconds) {
-    return '${seconds}m';
+    return '$seconds분';
   }
 
   @override
   String chatH(Object seconds) {
-    return '${seconds}h';
+    return '$seconds시간';
   }
 
   @override
   String chatD(Object seconds) {
-    return '${seconds}d';
+    return '$seconds일';
   }
 
   @override
-  String get chat0s => '0s';
+  String get chat0s => '0초';
 
   @override
   String chatHM(Object h, Object m) {
-    return '${h}h ${m}m';
+    return '$h시간 $m분';
   }
 
   @override
   String chatMS(Object m, Object s) {
-    return '${m}m ${s}s';
+    return '$m분 $s초';
   }
 
   @override
   String chatS2(Object s) {
-    return '${s}s';
+    return '$s초';
   }
 
   @override
-  String get chatNewMessages => 'New messages';
+  String get chatNewMessages => '새 메시지';
 
   @override
   String chatEarlierMessagesArrived(int count) {
@@ -1270,53 +1257,52 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString earlier messages arrived',
-      one: '$countString earlier message arrived',
+      other: '이전 메시지 $countString개가 도착했어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatUnsave => 'Unsave';
+  String get chatUnsave => '저장 취소';
 
   @override
-  String get chatForward => 'Forward';
+  String get chatForward => '전달';
 
   @override
-  String get commonShare => 'Share';
+  String get commonShare => '공유';
 
   @override
-  String get commonCopied => 'Copied';
+  String get commonCopied => '복사됨';
 
   @override
-  String get commonCopy => 'Copy';
+  String get commonCopy => '복사';
 
   @override
-  String get chatUnpin => 'Unpin';
+  String get chatUnpin => '고정 해제';
 
   @override
-  String get chatPin => 'Pin';
+  String get chatPin => '고정';
 
   @override
-  String get chatStopSending => 'Stop sending';
+  String get chatStopSending => '보내기 중지';
 
   @override
-  String get chatUnsend => 'Unsend';
+  String get chatUnsend => '보내기 취소';
 
   @override
-  String get commonEdit => 'Edit';
+  String get commonEdit => '수정';
 
   @override
-  String get chatYou => 'You';
+  String get chatYou => '나';
 
   @override
-  String get chatUnsendMessage => 'Unsend message';
+  String get chatUnsendMessage => '메시지 보내기 취소';
 
   @override
-  String get chatItDisappearsWithNo => 'It will be removed from both phones, unless it has already been saved. This can\'t be undone.';
+  String get chatItDisappearsWithNo => '이미 저장된 경우가 아니면 두 휴대폰에서 모두 지워져요. 되돌릴 수 없어요.';
 
   @override
-  String get chatItDisappearsWithNoDesk => 'It will be removed from both devices, unless it has already been saved. This can\'t be undone.';
+  String get chatItDisappearsWithNoDesk => '이미 저장된 경우가 아니면 두 기기에서 모두 지워져요. 되돌릴 수 없어요.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -1326,290 +1312,289 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'This chat has $countString pins already',
-      one: 'This chat has $countString pin already',
+      other: '이 채팅에는 이미 고정된 메시지가 $countString개 있어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatUnpinThisMessage => 'Unpin this message?';
+  String get chatUnpinThisMessage => '이 메시지 고정을 해제할까요?';
 
   @override
-  String get chatPinThisMessage => 'Pin this message?';
+  String get chatPinThisMessage => '이 메시지를 고정할까요?';
 
   @override
-  String get chatItLeavesThePinned => 'It leaves the pinned list for both of you.';
+  String get chatItLeavesThePinned => '두 사람 모두의 고정 목록에서 빠져요.';
 
   @override
-  String get chatItGoesUnderThe => 'It goes under the pin at the top of the chat, for both of you.';
+  String get chatItGoesUnderThe => '두 사람 모두에게 채팅 맨 위 고정 영역에 표시돼요.';
 
   @override
-  String get chatPinIt => 'Pin it';
+  String get chatPinIt => '고정';
 
   @override
-  String get chatNotNow => 'Not now';
+  String get chatNotNow => '나중에';
 
   @override
-  String get chatEditMessage => 'Edit message';
+  String get chatEditMessage => '메시지 수정';
 
   @override
-  String get chat30Seconds => '30 seconds';
+  String get chat30Seconds => '30초';
 
   @override
-  String get chat1Minute => '1 minute';
+  String get chat1Minute => '1분';
 
   @override
-  String get chat5Minutes => '5 minutes';
+  String get chat5Minutes => '5분';
 
   @override
-  String get chat1Hour => '1 hour';
+  String get chat1Hour => '1시간';
 
   @override
-  String get chat24Hours => '24 hours';
+  String get chat24Hours => '24시간';
 
   @override
-  String get chatGhostTimer => 'Timed messages';
+  String get chatGhostTimer => '시한 메시지';
 
   @override
-  String get chatHowLongAfterReading => 'How long after they\'re read do messages burn? Yours count from when you send them.';
+  String get chatHowLongAfterReading => '읽고 나서 얼마 뒤에 메시지가 사라질까요? 내 메시지는 보낸 때부터 세요.';
 
   @override
-  String get chatCamera => 'Camera';
+  String get chatCamera => '카메라';
 
   @override
-  String get chatNoExifNeverSaved => 'No exif, never saved to your photos';
+  String get chatNoExifNeverSaved => 'exif 없음, 사진첩에 저장되지 않아요';
 
   @override
-  String get chatGallery => 'Gallery';
+  String get chatGallery => '갤러리';
 
   @override
-  String get chatVideo => 'Video';
+  String get chatVideo => '동영상';
 
   @override
-  String get chatGifFromPhone => 'Gif from phone';
+  String get chatGifFromPhone => '휴대폰의 GIF';
 
   @override
-  String get chatGifFromPhoneDesk => 'Gif from computer';
+  String get chatGifFromPhoneDesk => '컴퓨터의 GIF';
 
   @override
-  String get chatFile2 => 'File';
+  String get chatFile2 => '파일';
 
   @override
   String chatSendThis(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Send these files?',
-      one: 'Send this file?',
+      other: '이 파일들을 보낼까요?',
+      one: '이 파일을 보낼까요?',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatSendIt => 'Send it';
+  String get chatSendIt => '보내기';
 
   @override
-  String get chatCouldNotReadThat => 'Could not read that file';
+  String get chatCouldNotReadThat => '그 파일을 읽을 수 없어요';
 
   @override
-  String get chatCouldNotCleanThat => 'Could not clean that video';
+  String get chatCouldNotCleanThat => '그 동영상을 정리할 수 없어요';
 
   @override
-  String get chatGifTooBig8 => 'Gif too big · 8 mb max';
+  String get chatGifTooBig8 => 'GIF가 너무 커요 · 최대 8 MB';
 
   @override
-  String get chatCouldNotCleanThatGif => 'Could not clean that gif';
+  String get chatCouldNotCleanThatGif => '그 GIF를 정리할 수 없어요';
 
   @override
-  String get chatTorIsNotUp => 'Tor isn\'t connected yet · no link preview';
+  String get chatTorIsNotUp => 'Tor가 아직 연결되지 않았어요 · 링크 미리보기 없음';
 
   @override
-  String get chatCouldnTReachIt => 'Couldn\'t reach the page · no link preview';
+  String get chatCouldnTReachIt => '페이지에 접속할 수 없어요 · 링크 미리보기 없음';
 
   @override
-  String get chatNoTitleCameBack => 'That page has no title · no link preview';
+  String get chatNoTitleCameBack => '그 페이지에는 제목이 없어요 · 링크 미리보기 없음';
 
   @override
-  String get chatCouldnTFetchIt => 'Couldn\'t load a preview';
+  String get chatCouldnTFetchIt => '미리보기를 불러올 수 없어요';
 
   @override
-  String get chatNoSignalSessionRe => 'No signal session: pair again';
+  String get chatNoSignalSessionRe => 'Signal 세션 없음: 다시 페어링하세요';
 
   @override
-  String get chatMessageUnavailable => 'Message unavailable';
+  String get chatMessageUnavailable => '메시지를 볼 수 없어요';
 
   @override
-  String get chatYou2 => 'You';
+  String get chatYou2 => '나';
 
   @override
-  String get chatThem => 'Them';
+  String get chatThem => '상대';
 
   @override
-  String get chatVoiceMessage => 'Voice message';
+  String get chatVoiceMessage => '음성 메시지';
 
   @override
-  String get chatQuotedPhoto => 'Photo';
+  String get chatQuotedPhoto => '사진';
 
   @override
-  String get chatViewContact => 'View contact';
+  String get chatViewContact => '연락처 보기';
 
   @override
-  String get chatUnmuteNotifications => 'Unmute notifications';
+  String get chatUnmuteNotifications => '알림 다시 켜기';
 
   @override
-  String get chatMuteNotifications => 'Mute notifications';
+  String get chatMuteNotifications => '알림 끄기';
 
   @override
-  String get chatArchiveChat => 'Archive chat';
+  String get chatArchiveChat => '채팅 보관';
 
   @override
-  String get chatWallpaper => 'Wallpaper';
+  String get chatWallpaper => '배경화면';
 
   @override
-  String get chatClearConversation => 'Clear conversation';
+  String get chatClearConversation => '대화 비우기';
 
   @override
-  String get chatNoteOnThisContact => 'Note on this contact';
+  String get chatNoteOnThisContact => '이 연락처 메모';
 
   @override
-  String get chatPinToTop => 'Pin to top';
+  String get chatPinToTop => '맨 위에 고정';
 
   @override
-  String get chatBlockContact => 'Block contact';
+  String get chatBlockContact => '연락처 차단';
 
   @override
-  String get chatUnpinned => 'Unpinned';
+  String get chatUnpinned => '고정 해제됨';
 
   @override
-  String get chatPinnedToTop => 'Pinned to top';
+  String get chatPinnedToTop => '맨 위에 고정됨';
 
   @override
-  String get chatJustForYouNever => 'Just for you. Never sent, never leaves this phone.';
+  String get chatJustForYouNever => '나만 봐요. 보내지지 않고, 이 휴대폰 밖으로 나가지 않아요.';
 
   @override
-  String get chatJustForYouNeverDesk => 'Just for you. Never sent, never leaves this computer.';
+  String get chatJustForYouNeverDesk => '나만 봐요. 보내지지 않고, 이 컴퓨터 밖으로 나가지 않아요.';
 
   @override
-  String get chatAQuietReminder => 'A quiet reminder…';
+  String get chatAQuietReminder => '조용한 메모…';
 
   @override
-  String get chatNoteSaved => 'Note saved';
+  String get chatNoteSaved => '메모 저장됨';
 
   @override
-  String get chatClearThisConversation => 'Clear this conversation?';
+  String get chatClearThisConversation => '이 대화를 비울까요?';
 
   @override
-  String get chatEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy. It does not touch their device.';
+  String get chatEveryMessageHereIs => '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 상대 기기에는 영향이 없어요.';
 
   @override
-  String get chatEveryMessageHereIsDesk => 'Every message here is erased from this computer. This only clears your copy. It does not touch their device.';
+  String get chatEveryMessageHereIsDesk => '여기 있는 모든 메시지가 이 컴퓨터에서 지워져요. 내 사본만 지워지고, 상대 기기에는 영향이 없어요.';
 
   @override
-  String get chatClear => 'Clear';
+  String get chatClear => '비우기';
 
   @override
-  String get chatBlockThisContact => 'Block this contact?';
+  String get chatBlockThisContact => '이 연락처를 차단할까요?';
 
   @override
-  String get chatTheirMessagesStopArriving => 'Their messages stop arriving and they disappear from your chats. They\'re never told. You can unblock anytime from settings.';
+  String get chatTheirMessagesStopArriving => '상대의 메시지가 더 이상 오지 않고 채팅 목록에서도 사라져요. 상대에게는 알리지 않아요. 설정에서 언제든 차단을 해제할 수 있어요.';
 
   @override
-  String get commonBlock => 'Block';
+  String get commonBlock => '차단';
 
   @override
-  String get chatSaved => 'Saved';
+  String get chatSaved => '저장됨';
 
   @override
-  String get chatRemovedFromSaved => 'Removed from saved';
+  String get chatRemovedFromSaved => '저장됨에서 뺐어요';
 
   @override
-  String get chatForwardTo => 'Forward to';
+  String get chatForwardTo => '전달할 대상';
 
   @override
-  String get chatNoContactsToForward => 'No contacts to forward to';
+  String get chatNoContactsToForward => '전달할 연락처가 없어요';
 
   @override
-  String get chatToday => 'Today';
+  String get chatToday => '오늘';
 
   @override
-  String get chatYesterday => 'Yesterday';
+  String get chatYesterday => '어제';
 
   @override
-  String get chatThisMessageCanT => 'This message can\'t be shown';
+  String get chatThisMessageCanT => '이 메시지는 표시할 수 없어요';
 
   @override
-  String get chatJumpToTheNewest => 'Jump to the newest';
+  String get chatJumpToTheNewest => '최신으로 이동';
 
   @override
-  String get chatBuildingAPrivateRoute => 'Building a private route · first connect is the slow one, later ones are quick. Anything you send now is queued and delivers itself.';
+  String get chatBuildingAPrivateRoute => '비공개 경로를 만드는 중 · 느린 건 첫 연결뿐이고 그다음부턴 빨라요. 지금 보내는 건 대기했다가 저절로 전달돼요.';
 
   @override
-  String get chatTheNextPhotoYou => 'The next photo you send opens protected · Kryfo blocks screenshots of it';
+  String get chatTheNextPhotoYou => '다음에 보내는 사진은 보호된 상태로 열려요 · Kryfo가 스크린샷을 막아요';
 
   @override
-  String get chatPhotoProtectionOff => 'Photo protection off';
+  String get chatPhotoProtectionOff => '사진 보호 꺼짐';
 
   @override
-  String get chatAcceptToReplyThey => 'Accept to reply. Until you do, they can send one more message.';
+  String get chatAcceptToReplyThey => '답장하려면 수락하세요. 수락하기 전까지 상대는 메시지를 하나 더 보낼 수 있어요.';
 
   @override
   String chatIntroducedYouAcceptTo(Object introducer) {
-    return '$introducer introduced you. Accept to reply.';
+    return '$introducer님이 소개했어요. 답장하려면 수락하세요.';
   }
 
   @override
   String chatIntroducedYouSayHello(Object vouchNames) {
-    return '$vouchNames introduced you. Say hello. They got your card too.';
+    return '$vouchNames님이 소개했어요. 인사해 보세요. 상대도 내 명함을 받았어요.';
   }
 
   @override
-  String get chatIntroduceTo => 'Introduce to...';
+  String get chatIntroduceTo => '소개하기…';
 
   @override
-  String get chatAcceptThemFirst => 'Accept them first';
+  String get chatAcceptThemFirst => '먼저 수락하세요';
 
   @override
-  String get chatMessageRequest => 'Message request';
+  String get chatMessageRequest => '메시지 요청';
 
   @override
-  String get chatTheyNeedToAccept => 'They need to accept before you can keep chatting.';
+  String get chatTheyNeedToAccept => '계속 채팅하려면 상대가 수락해야 해요.';
 
   @override
-  String get chatWaitingForThemTo => 'Waiting for them to accept your request';
+  String get chatWaitingForThemTo => '상대가 요청을 수락하기를 기다리는 중';
 
   @override
-  String get chatWaitsToSend => 'Waiting to send';
+  String get chatWaitsToSend => '보내기 대기 중';
 
   @override
-  String get chatTheyMayNotKnow => 'They may not know you accepted';
+  String get chatTheyMayNotKnow => '상대가 내가 수락한 걸 모를 수도 있어요';
 
   @override
-  String get chatYouBlockedThisContact => 'You blocked this contact';
+  String get chatYouBlockedThisContact => '이 연락처를 차단했어요';
 
   @override
-  String get chatSupporter => 'Supporter';
+  String get chatSupporter => '서포터';
 
   @override
-  String get chatEncryptedDirect => 'Encrypted · direct';
+  String get chatEncryptedDirect => '암호화됨 · 직접';
 
   @override
-  String get chatEncryptedOverTor => 'Encrypted · over Tor';
+  String get chatEncryptedOverTor => '암호화됨 · Tor 경유';
 
   @override
-  String get chatSearchThisChat => 'Search this chat';
+  String get chatSearchThisChat => '이 채팅 검색';
 
   @override
-  String get chatContactOptions => 'Contact options';
+  String get chatContactOptions => '연락처 옵션';
 
   @override
-  String get commonClose => 'Close';
+  String get commonClose => '닫기';
 
   @override
-  String get chatFindInConversation => 'Find in conversation';
+  String get chatFindInConversation => '대화에서 찾기';
 
   @override
-  String get chatNoMatches => 'No matches';
+  String get chatNoMatches => '결과 없음';
 
   @override
   String chatOf(int count, int pos) {
@@ -1621,389 +1606,388 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '*$posString* of $countString matches',
-      one: '*$posString* of $countString match',
+      other: '*$posString*/$countString개',
     );
     return '$_temp0';
   }
 
   @override
-  String get chatPreviousMatch => 'Previous match';
+  String get chatPreviousMatch => '이전 결과';
 
   @override
-  String get chatNextMatch => 'Next match';
+  String get chatNextMatch => '다음 결과';
 
   @override
-  String get chatPhotoUnavailable => 'Photo unavailable';
+  String get chatPhotoUnavailable => '사진을 볼 수 없어요';
 
   @override
-  String get chatDelivered => 'Delivered';
+  String get chatDelivered => '전달됨';
 
   @override
-  String get chatEdited => 'Edited';
+  String get chatEdited => '수정됨';
 
   @override
-  String get chatFailedTapToRetry => 'Failed · tap to retry';
+  String get chatFailedTapToRetry => '실패 · 눌러서 다시 시도';
 
   @override
-  String get chatReplyingTo => 'Replying to them';
+  String get chatReplyingTo => '상대에게 답장';
 
   @override
-  String get chatReplyingToYourself => 'Replying to yourself';
+  String get chatReplyingToYourself => '나에게 답장';
 
   @override
-  String get chatReply => 'Reply';
+  String get chatReply => '답장';
 
   @override
-  String get chatSayHi => 'Say hi.';
+  String get chatSayHi => '인사해 보세요.';
 
   @override
-  String get chatJustTheTwoOf => 'Just the two of you, end-to-end encrypted.';
+  String get chatJustTheTwoOf => '두 사람만의 대화, 종단 간 암호화돼요.';
 
   @override
-  String get chatSayHiSoThey => 'Say hi so they see you';
+  String get chatSayHiSoThey => '인사해서 상대에게 알려 주세요';
 
   @override
-  String get chatTheyWonTKnow => 'They won\'t know you added them until your first message arrives.';
+  String get chatTheyWonTKnow => '첫 메시지가 도착할 때까지 상대는 내가 추가한 걸 몰라요.';
 
   @override
-  String get chatWave => 'Wave';
+  String get chatWave => '손 흔들기';
 
   @override
-  String get chatMicPermissionNeeded => 'Mic permission needed';
+  String get chatMicPermissionNeeded => '마이크 권한이 필요해요';
 
   @override
-  String get chatTheMicWouldNot => 'The mic would not start. Try again';
+  String get chatTheMicWouldNot => '마이크를 켤 수 없어요. 다시 시도해 주세요';
 
   @override
-  String get chatReleaseToCancel => 'Release to cancel';
+  String get chatReleaseToCancel => '손을 떼면 취소';
 
   @override
-  String get chatVoiceHiddenSlideTo => 'Voice hidden · slide to cancel';
+  String get chatVoiceHiddenSlideTo => '음성 변조 중 · 밀어서 취소';
 
   @override
-  String get chatSlideToCancel => 'Slide to cancel';
+  String get chatSlideToCancel => '밀어서 취소';
 
   @override
-  String get chatGhostMode => 'Timed messages';
+  String get chatGhostMode => '시한 메시지';
 
   @override
   String chatMessagesBurnAfter(Object humanBurn) {
-    return 'burn after $humanBurn';
+    return '$humanBurn 뒤 사라짐';
   }
 
   @override
-  String get chatTimedMessages => 'Timed messages';
+  String get chatTimedMessages => '시한 메시지';
 
   @override
-  String get chatOpenTheCamera => 'Open the camera';
+  String get chatOpenTheCamera => '카메라 열기';
 
   @override
-  String get chatMessage => 'Message';
+  String get chatMessage => '메시지';
 
   @override
-  String get commonSend => 'Send';
+  String get commonSend => '보내기';
 
   @override
-  String get chatHoldToRecord => 'Hold to record a voice note';
+  String get chatHoldToRecord => '길게 눌러 음성 메모 녹음';
 
   @override
-  String get chatSecurityCodeChanged => 'Security code changed';
+  String get chatSecurityCodeChanged => '보안 코드가 바뀌었어요';
 
   @override
-  String get chatCompareTitle => 'Compare the safety number';
+  String get chatCompareTitle => '안전 번호 비교하기';
 
   @override
   String chatCompareLine(Object peerName) {
-    return 'Three words can be copied. To know this chat is really with $peerName, compare the safety number with them, in person or on a call.';
+    return '세 단어는 따라 할 수 있어요. 이 채팅의 상대가 정말 $peerName님인지 알려면 직접 만나거나 통화로 안전 번호를 비교하세요.';
   }
 
   @override
-  String get chatCompareLater => 'Later';
+  String get chatCompareLater => '나중에';
 
   @override
-  String get chatCompareNow => 'Compare';
+  String get chatCompareNow => '비교';
 
   @override
   String chatKeyHeldLine(Object peerName) {
-    return 'You verified $peerName before. Nothing is sent until you check the new number or accept the new key. Their messages still arrive.';
+    return '전에 $peerName님을 확인했어요. 새 번호를 확인하거나 새 키를 받아들일 때까지 아무것도 보내지 않아요. 상대의 메시지는 계속 와요.';
   }
 
   @override
-  String get chatCheckTheNumber => 'Check the number';
+  String get chatCheckTheNumber => '번호 확인';
 
   @override
-  String get chatAcceptNewKey => 'Accept new key';
+  String get chatAcceptNewKey => '새 키 받아들이기';
 
   @override
-  String get chatAcceptNewKeyTitle => 'Accept their new key?';
+  String get chatAcceptNewKeyTitle => '상대의 새 키를 받아들일까요?';
 
   @override
   String chatAcceptNewKeyLine(Object peerName) {
-    return 'Kryfo then sends to the new key without a check, and $peerName is no longer marked verified. You can verify them again any time.';
+    return '그러면 Kryfo는 확인 없이 새 키로 보내고, $peerName님은 더 이상 확인됨으로 표시되지 않아요. 언제든 다시 확인할 수 있어요.';
   }
 
   @override
   String chatMayHaveReinstalledOr(Object peerName) {
-    return '$peerName may have reinstalled, or someone could be impersonating them. Compare safety numbers to be sure.';
+    return '$peerName님이 앱을 다시 설치했거나, 누군가 그 사람인 척하고 있을 수 있어요. 확실히 하려면 안전 번호를 비교하세요.';
   }
 
   @override
-  String get chatOk => 'Ok';
+  String get chatOk => '확인';
 
   @override
-  String get chatVerify => 'Verify';
+  String get chatVerify => '확인하기';
 
   @override
-  String get cleanKryfoCanTClean => 'Kryfo can’t clean this kind of file yet.';
+  String get cleanKryfoCanTClean => 'Kryfo는 아직 이런 종류의 파일을 정리할 수 없어요.';
 
   @override
-  String get cleanThisIsAMotion => 'This is a motion photo.';
+  String get cleanThisIsAMotion => '모션 사진이에요.';
 
   @override
-  String get cleanThisPictureIsToo => 'This picture is too large to clean here.';
+  String get cleanThisPictureIsToo => '이 사진은 너무 커서 여기서 정리할 수 없어요.';
 
   @override
-  String get cleanThisFileIsDamaged => 'This file is damaged or cut short.';
+  String get cleanThisFileIsDamaged => '이 파일은 손상됐거나 중간에 끊겼어요.';
 
   @override
-  String get cleanKryfoCouldNotMake => 'Kryfo could not make this one clean.';
+  String get cleanKryfoCouldNotMake => 'Kryfo가 이 파일을 깨끗하게 만들지 못했어요.';
 
   @override
-  String get cleanNotEnoughRoomOn => 'Not enough room on the phone.';
+  String get cleanNotEnoughRoomOn => '휴대폰에 공간이 부족해요.';
 
   @override
-  String get cleanNotEnoughRoomOnDesk => 'Not enough room on the computer.';
+  String get cleanNotEnoughRoomOnDesk => '컴퓨터에 공간이 부족해요.';
 
   @override
-  String get cleanKryfoCouldNotOpen => 'Kryfo could not open that file.';
+  String get cleanKryfoCouldNotOpen => 'Kryfo가 그 파일을 열 수 없어요.';
 
   @override
-  String get cleanItCleansJpegPng => 'It cleans JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV. Nothing was changed.';
+  String get cleanItCleansJpegPng => 'JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4, MOV를 정리할 수 있어요. 아무것도 바꾸지 않았어요.';
 
   @override
-  String get cleanItHoldsAShort => 'It holds a short video beside the picture, and Kryfo can’t clean that part yet. Turn motion off in your camera, or send a screenshot of it.';
+  String get cleanItHoldsAShort => '사진 옆에 짧은 동영상이 들어 있는데, Kryfo는 아직 그 부분을 정리할 수 없어요. 카메라에서 모션을 끄거나, 스크린샷을 보내세요.';
 
   @override
-  String get cleanPicturesOver64Mb => 'Pictures over 64 MB are not cleaned on the phone. Nothing was changed.';
+  String get cleanPicturesOver64Mb => '64 MB가 넘는 사진은 휴대폰에서 정리하지 않아요. 아무것도 바꾸지 않았어요.';
 
   @override
-  String get cleanPicturesOver64MbDesk => 'Pictures over 64 MB are not cleaned on a computer. Nothing was changed.';
+  String get cleanPicturesOver64MbDesk => '64 MB가 넘는 사진은 컴퓨터에서 정리하지 않아요. 아무것도 바꾸지 않았어요.';
 
   @override
-  String get cleanKryfoCouldNotRead => 'Kryfo could not read it to the end, so it won’t call it clean. No copy was made.';
+  String get cleanKryfoCouldNotRead => 'Kryfo가 끝까지 읽지 못해서 깨끗하다고 할 수 없어요. 사본은 만들지 않았어요.';
 
   @override
-  String get cleanSomethingInsideIsOf => 'Something inside is of a kind it does not know how to remove, so no copy was made.';
+  String get cleanSomethingInsideIsOf => '안에 지우는 방법을 모르는 종류의 것이 있어서 사본을 만들지 않았어요.';
 
   @override
-  String get cleanFreeSomeSpaceAnd => 'Free some space and try again. Nothing was changed.';
+  String get cleanFreeSomeSpaceAnd => '공간을 확보하고 다시 시도해 주세요. 아무것도 바꾸지 않았어요.';
 
   @override
-  String get cleanTheAppThatShared => 'The app that shared it may have taken it back. Try sharing it again.';
+  String get cleanTheAppThatShared => '공유한 앱이 파일을 다시 가져갔을 수 있어요. 다시 공유해 보세요.';
 
   @override
-  String get cleanTheAppThatSharedDesk => 'It may have moved, or another app may hold it. Try picking it again.';
+  String get cleanTheAppThatSharedDesk => '파일이 옮겨졌거나 다른 앱이 쓰고 있을 수 있어요. 다시 선택해 보세요.';
 
   @override
-  String get cleanNoAppOnThis => 'No app on this phone took the file.';
+  String get cleanNoAppOnThis => '이 휴대폰에서 파일을 받은 앱이 없어요.';
 
   @override
-  String get cleanCouldNotSaveIt => 'Could not save it. Check the phone has room.';
+  String get cleanCouldNotSaveIt => '저장할 수 없어요. 휴대폰에 공간이 있는지 확인하세요.';
 
   @override
-  String get cleanCouldNotSaveItDesk => 'Could not save it. Check the computer has room.';
+  String get cleanCouldNotSaveItDesk => '저장할 수 없어요. 컴퓨터에 공간이 있는지 확인하세요.';
 
   @override
-  String get cleanTheOriginalIsGone => 'The original is gone. The clean copy stays.';
+  String get cleanTheOriginalIsGone => '원본은 지웠어요. 깨끗한 사본은 남아 있어요.';
 
   @override
-  String get cleanAndroidWouldNotDelete => 'Android would not delete it. Remove it from the gallery by hand.';
+  String get cleanAndroidWouldNotDelete => 'Android가 지우지 않았어요. 갤러리에서 직접 지우세요.';
 
   @override
-  String get cleanCleanCopy => 'Clean copy';
+  String get cleanCleanCopy => '깨끗한 사본';
 
   @override
-  String get cleanShareCleanCopy => 'Share clean copy';
+  String get cleanShareCleanCopy => '깨끗한 사본 공유';
 
   @override
-  String get cleanSaveToGallery => 'Save to gallery';
+  String get cleanSaveToGallery => '갤러리에 저장';
 
   @override
-  String get cleanSaveToGalleryDesk => 'Save clean copy';
+  String get cleanSaveToGalleryDesk => '깨끗한 사본 저장';
 
   @override
-  String get commonStop => 'Stop';
+  String get commonStop => '중지';
 
   @override
-  String get cleanReadingTheFile => 'Reading the file';
+  String get cleanReadingTheFile => '파일 읽는 중';
 
   @override
-  String get cleanCleaning => 'Cleaning';
+  String get cleanCleaning => '정리 중';
 
   @override
   String cleanOf(Object prettySize, Object prettySize2) {
-    return '$prettySize of $prettySize2';
+    return '$prettySize / $prettySize2';
   }
 
   @override
-  String get cleanEverythingStaysOnThis => 'Everything stays on this phone.';
+  String get cleanEverythingStaysOnThis => '모든 것이 이 휴대폰 안에 남아요.';
 
   @override
-  String get cleanEverythingStaysOnThisDesk => 'Everything stays on this computer.';
+  String get cleanEverythingStaysOnThisDesk => '모든 것이 이 컴퓨터 안에 남아요.';
 
   @override
-  String get cleanAlreadyClean => 'Already clean.';
+  String get cleanAlreadyClean => '이미 깨끗해요.';
 
   @override
-  String get cleanClean => 'Clean.';
+  String get cleanClean => '깨끗해요.';
 
   @override
-  String get cleanThereWasNothingTo => 'There was nothing to find.';
+  String get cleanThereWasNothingTo => '찾을 게 없었어요.';
 
   @override
-  String get cleanNothingLeftToFind => 'Nothing left to find.';
+  String get cleanNothingLeftToFind => '더 찾을 게 없어요.';
 
   @override
-  String get cleanSameVideoSameQuality => 'Same video, same quality';
+  String get cleanSameVideoSameQuality => '같은 동영상, 같은 화질';
 
   @override
-  String get cleanSamePictureSameQuality => 'Same picture, same quality';
+  String get cleanSamePictureSameQuality => '같은 사진, 같은 화질';
 
   @override
-  String get cleanSamePicture => 'Same picture';
+  String get cleanSamePicture => '같은 사진';
 
   @override
   String cleanRemoved(Object label) {
-    return '$label, removed';
+    return '$label, 제거됨';
   }
 
   @override
-  String get cleanRemoved2 => 'REMOVED';
+  String get cleanRemoved2 => '제거됨';
 
   @override
-  String get cleanWithTheLocationInside => 'with the location inside. Anyone who gets that one gets your street.';
+  String get cleanWithTheLocationInside => '위치가 그대로 들어 있어요. 그걸 받는 사람은 누구든 내가 있던 거리까지 알 수 있어요.';
 
   @override
-  String get cleanWithEverythingItKnew => 'with everything it knew still inside.';
+  String get cleanWithEverythingItKnew => '알던 것이 전부 그대로 들어 있어요.';
 
   @override
-  String get cleanOriginal => 'ORIGINAL';
+  String get cleanOriginal => '원본';
 
   @override
-  String get cleanClean2 => 'CLEAN';
+  String get cleanClean2 => '깨끗함';
 
   @override
-  String get cleanSavedToYourGallery => 'Saved to your gallery.';
+  String get cleanSavedToYourGallery => '갤러리에 저장했어요.';
 
   @override
-  String get cleanSavedToYourGalleryDesk => 'Saved where you picked.';
+  String get cleanSavedToYourGalleryDesk => '고른 곳에 저장했어요.';
 
   @override
   String cleanTheOriginalIsStill(Object what) {
-    return 'The original is still there too, $what';
+    return '원본도 아직 있어요. $what';
   }
 
   @override
   String cleanTheOriginalIsStillWhereIt(Object what) {
-    return 'The original is still where it was, $what Kryfo can’t remove it from here, so delete it in the app it came from.';
+    return '원본은 아직 원래 자리에 있어요. $what Kryfo는 여기서 원본을 지울 수 없으니, 원래 앱에서 지우세요.';
   }
 
   @override
-  String get cleanDeleteTheOriginal => 'Delete the original';
+  String get cleanDeleteTheOriginal => '원본 삭제';
 
   @override
-  String get cleanKeepBoth => 'Keep both';
+  String get cleanKeepBoth => '둘 다 두기';
 
   @override
-  String get commonDone => 'Done';
+  String get commonDone => '완료';
 
   @override
-  String get cleanAndroidWillAskYou => 'ANDROID WILL ASK YOU TO CONFIRM';
+  String get cleanAndroidWillAskYou => 'ANDROID가 확인을 요청해요';
 
   @override
-  String get contactYourNameForThem => 'Your name for them';
+  String get contactYourNameForThem => '내가 붙인 이름';
 
   @override
-  String get contactStaysOnThisPhone => 'Stays on this phone. They never see it.';
+  String get contactStaysOnThisPhone => '이 휴대폰에만 남아요. 상대는 절대 보지 못해요.';
 
   @override
-  String get contactStaysOnThisPhoneDesk => 'Stays on this computer. They never see it.';
+  String get contactStaysOnThisPhoneDesk => '이 컴퓨터에만 남아요. 상대는 절대 보지 못해요.';
 
   @override
-  String get contactClear => 'Clear';
+  String get contactClear => '지우기';
 
   @override
-  String get contactMessage => 'Message';
+  String get contactMessage => '메시지';
 
   @override
-  String get contactKeysVerified => 'Keys verified';
+  String get contactKeysVerified => '키 확인됨';
 
   @override
-  String get contactVerifyKeys => 'Verify keys';
+  String get contactVerifyKeys => '키 확인하기';
 
   @override
-  String get contactVouches => 'Vouches';
+  String get contactVouches => '보증';
 
   @override
-  String get contactUnmute => 'Unmute';
+  String get contactUnmute => '알림 켜기';
 
   @override
-  String get contactMute => 'Mute';
+  String get contactMute => '알림 끄기';
 
   @override
-  String get contactUnpin => 'Unpin';
+  String get contactUnpin => '고정 해제';
 
   @override
-  String get contactPinToTop => 'Pin to top';
+  String get contactPinToTop => '맨 위에 고정';
 
   @override
-  String get contactArchive => 'Archive';
+  String get contactArchive => '보관';
 
   @override
-  String get contactOutOfTheList => 'Out of the list until they write again';
+  String get contactOutOfTheList => '상대가 다시 메시지를 보낼 때까지 목록에서 빠져요';
 
   @override
   String contactBlock(Object name) {
-    return 'Block $name?';
+    return '$name님을 차단할까요?';
   }
 
   @override
-  String get contactTheirMessagesStopArriving => 'Their messages stop arriving. They are not told.';
+  String get contactTheirMessagesStopArriving => '상대의 메시지가 더 이상 오지 않아요. 상대에게는 알리지 않아요.';
 
   @override
-  String get contactDeleteChat => 'Delete chat';
+  String get contactDeleteChat => '채팅 삭제';
 
   @override
-  String get contactMessagesAndContactGone => 'Messages and contact, gone from this phone';
+  String get contactMessagesAndContactGone => '메시지와 연락처가 이 휴대폰에서 사라져요';
 
   @override
-  String get contactMessagesAndContactGoneDesk => 'Messages and contact, gone from this computer';
+  String get contactMessagesAndContactGoneDesk => '메시지와 연락처가 이 컴퓨터에서 사라져요';
 
   @override
-  String get contactDeleteThisChat => 'Delete this chat?';
+  String get contactDeleteThisChat => '이 채팅을 삭제할까요?';
 
   @override
-  String get contactEveryMessageAndThe => 'Every message and the contact, gone from this phone. Nothing is sent to them.';
+  String get contactEveryMessageAndThe => '모든 메시지와 연락처가 이 휴대폰에서 사라져요. 상대에게는 아무것도 보내지 않아요.';
 
   @override
-  String get contactEveryMessageAndTheDesk => 'Every message and the contact, gone from this computer. Nothing is sent to them.';
+  String get contactEveryMessageAndTheDesk => '모든 메시지와 연락처가 이 컴퓨터에서 사라져요. 상대에게는 아무것도 보내지 않아요.';
 
   @override
-  String get commonDelete => 'Delete';
+  String get commonDelete => '삭제';
 
   @override
-  String get contactDeleted => 'Deleted';
+  String get contactDeleted => '삭제됨';
 
   @override
-  String get contactToday => 'Today';
+  String get contactToday => '오늘';
 
   @override
   String contactD(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '${count}d',
+      other: '$count일',
     );
     return '$_temp0';
   }
@@ -2013,7 +1997,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '${count}mo',
+      other: '$count개월',
     );
     return '$_temp0';
   }
@@ -2023,23 +2007,23 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '${count}y',
+      other: '$count년',
     );
     return '$_temp0';
   }
 
   @override
-  String get contactVerified => 'Verified';
+  String get contactVerified => '확인됨';
 
   @override
-  String get contactChatting => 'Chatting';
+  String get contactChatting => '채팅 기간';
 
   @override
-  String get contactNothingSharedYet => 'Nothing shared yet';
+  String get contactNothingSharedYet => '아직 공유한 게 없어요';
 
   @override
   String contactSharedMedia(Object count) {
-    return 'Shared media · $count';
+    return '공유한 미디어 · $count';
   }
 
   @override
@@ -2049,13 +2033,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateText => '₿';
 
   @override
-  String get donateBadgeUnlocks => 'Badge unlocks';
+  String get donateBadgeUnlocks => '배지를 받아요';
 
   @override
   String get donateMonero => 'Monero';
 
   @override
-  String get donateManualNoBadge => 'Manual · no badge';
+  String get donateManualNoBadge => '수동 · 배지 없음';
 
   @override
   String get donateSolana => 'Solana';
@@ -2071,143 +2055,143 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Your earlier bitcoin payment was seen · supporter badge unlocked',
-        'patron': 'Your earlier bitcoin payment was seen · patron badge unlocked',
-        'guardian': 'Your earlier bitcoin payment was seen · guardian badge unlocked',
-        'other': 'Your earlier bitcoin payment was seen · supporter badge unlocked',
+        'supporter': '이전 bitcoin 결제를 확인했어요 · 서포터 배지를 받았어요',
+        'patron': '이전 bitcoin 결제를 확인했어요 · 후원자 배지를 받았어요',
+        'guardian': '이전 bitcoin 결제를 확인했어요 · 수호자 배지를 받았어요',
+        'other': '이전 bitcoin 결제를 확인했어요 · 서포터 배지를 받았어요',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get donateSupport => 'Support';
+  String get donateSupport => '후원';
 
   @override
-  String get donateKeepKryfo => 'Keep Kryfo *independent*';
+  String get donateKeepKryfo => 'Kryfo가 *독립*을 지키도록';
 
   @override
-  String get donateNoAdsNoInvestors => 'No ads, no investors, nothing to sell. It runs on what backers give.';
+  String get donateNoAdsNoInvestors => '광고도, 투자자도, 팔 것도 없어요. 후원자가 보내 주는 것으로 운영돼요.';
 
   @override
-  String get donateBackItAnonymouslyBadge => 'Back it anonymously. Badge opt-in.\n*Every privacy feature is free.*';
+  String get donateBackItAnonymouslyBadge => '익명으로 후원할 수 있어요. 배지는 원할 때만.\n*모든 개인정보 보호 기능은 무료예요.*';
 
   @override
-  String get donateAuditTitle => 'Help fund a security audit';
+  String get donateAuditTitle => '보안 감사 비용을 보태 주세요';
 
   @override
-  String get donateAuditLine => 'Donations here count toward an independent audit. The full report will be public.';
+  String get donateAuditLine => '여기서 하는 기부는 독립 보안 감사에 쓰여요. 보고서 전문은 공개돼요.';
 
   @override
-  String get donateCard => 'Card';
+  String get donateCard => '카드';
 
   @override
-  String get donateCardOneTime => 'A one-time donation in your browser. You choose the amount.';
+  String get donateCardOneTime => '브라우저에서 하는 일회성 기부예요. 금액은 직접 정해요.';
 
   @override
-  String get donateCardMarios => 'Card payments go to Marios directly until our fiscal host is set up.';
+  String get donateCardMarios => '재정 관리 단체가 준비될 때까지 카드 결제는 Marios에게 바로 가요.';
 
   @override
-  String get donateCardSeesName => 'The payment company sees your name. Crypto is the private way.';
+  String get donateCardSeesName => '결제 회사는 내 이름을 볼 수 있어요. 암호화폐가 비공개로 후원하는 방법이에요.';
 
   @override
-  String get donateCardPay => 'Pay by card';
+  String get donateCardPay => '카드로 결제';
 
   @override
-  String get donateNoBitcoinCard => 'No bitcoin? Pay by card';
+  String get donateNoBitcoinCard => 'Bitcoin이 없나요? 카드로 결제';
 
   @override
-  String get donateCardNoBadge => 'Card donations don\'t unlock a badge.';
+  String get donateCardNoBadge => '카드 기부로는 배지를 받을 수 없어요.';
 
   @override
   String donateAddressCheckItAgainst(Object coinName) {
-    return '$coinName address · check it against your wallet';
+    return '$coinName 주소 · 지갑과 맞는지 확인하세요';
   }
 
   @override
-  String get donateAddressCopiedClearsIn => 'Address copied · clears in 60s';
+  String get donateAddressCopiedClearsIn => '주소 복사됨 · 60초 뒤 지워져요';
 
   @override
-  String get donateCopyAddress => 'Copy address';
+  String get donateCopyAddress => '주소 복사';
 
   @override
-  String get donateBitcoinIsVerifiedBy => 'Bitcoin is verified by our own node, so your badge unlocks by itself once the payment lands.';
+  String get donateBitcoinIsVerifiedBy => 'Bitcoin은 우리 노드에서 직접 확인하기 때문에, 결제가 들어오면 배지가 저절로 열려요.';
 
   @override
-  String get donateWeCanTVerify => 'We can\'t verify this chain without asking an outside service about you, so we don\'t. Send it if you like. It won\'t unlock a badge.';
+  String get donateWeCanTVerify => '이 체인은 외부 서비스에 나에 대해 물어보지 않고는 확인할 수 없어서, 확인하지 않아요. 원하면 보내도 돼요. 배지는 받을 수 없어요.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin badges need onion mode';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 배지는 onion 모드가 필요해요';
 
   @override
-  String get donateSwitchToOnion => 'Switch to onion';
+  String get donateSwitchToOnion => 'onion으로 전환';
 
   @override
-  String get donatePayWithBitcoin => 'Pay with bitcoin  →';
+  String get donatePayWithBitcoin => 'bitcoin으로 결제  →';
 
   @override
-  String get donateBadgesStartAt20 => 'Badges start at \$20';
+  String get donateBadgesStartAt20 => '배지는 \$20부터';
 
   @override
-  String get donateShowTheAddress => 'Show the address';
+  String get donateShowTheAddress => '주소 보기';
 
   @override
   String donateReviewAmount(String amount) {
-    return '$amount in bitcoin';
+    return 'bitcoin으로 $amount';
   }
 
   @override
-  String get donateWhatTheBadgeGives => 'What the badge gives';
+  String get donateWhatTheBadgeGives => '배지로 받는 것';
 
   @override
-  String get donateGivesMark => 'A mark by your name. You choose who sees it, if anyone.';
+  String get donateGivesMark => '내 이름 옆에 표시가 붙어요. 누구에게 보여 줄지, 보여 줄지 말지는 내가 정해요.';
 
   @override
-  String get donateGivesReceipt => 'A signed receipt kept on this phone. It proves the badge with no account.';
+  String get donateGivesReceipt => '서명된 영수증이 이 휴대폰에 보관돼요. 계정 없이 배지를 증명해요.';
 
   @override
-  String get donateGivesReceiptDesk => 'A signed receipt kept on this computer. It proves the badge with no account.';
+  String get donateGivesReceiptDesk => '서명된 영수증이 이 컴퓨터에 보관돼요. 계정 없이 배지를 증명해요.';
 
   @override
-  String get donateGivesFree => 'Every privacy feature stays free, badge or not.';
+  String get donateGivesFree => '배지가 있든 없든 모든 개인정보 보호 기능은 계속 무료예요.';
 
   @override
-  String get donateAddressOnTap => 'The address is made when you tap below. It stays yours for an hour, so coming back gives you the same one.';
+  String get donateAddressOnTap => '주소는 아래를 누를 때 만들어져요. 한 시간 동안 내 주소로 유지되니, 다시 와도 같은 주소예요.';
 
   @override
-  String get donateBitcoinBusy => 'Bitcoin is busy right now. Try again later or pay by card.';
+  String get donateBitcoinBusy => '지금은 Bitcoin이 붐벼요. 나중에 다시 시도하거나 카드로 결제하세요.';
 
   @override
-  String get donateBusyPlainAddress => 'You can still send bitcoin to the address below. It gives no badge.';
+  String get donateBusyPlainAddress => '아래 주소로 bitcoin을 보낼 수는 있어요. 배지는 받을 수 없어요.';
 
   @override
-  String get donateSameAddressAgain => 'This is the address you opened earlier. If you already sent, wait here.';
+  String get donateSameAddressAgain => '전에 열었던 주소예요. 이미 보냈다면 여기서 기다리세요.';
 
   @override
-  String get donateReachingThePaymentService => 'Reaching the payment service over Tor…';
+  String get donateReachingThePaymentService => 'Tor를 통해 결제 서비스에 연결하는 중…';
 
   @override
-  String get donateThisCanTakeUp => 'This can take a minute or two';
+  String get donateThisCanTakeUp => '1~2분 걸릴 수 있어요';
 
   @override
   String donateSThisCanTake(Object waited) {
-    return '${waited}s · this can take a minute or two';
+    return '$waited초 · 1~2분 걸릴 수 있어요';
   }
 
   @override
-  String get donateUseTheAddressInstead => 'Use the address instead';
+  String get donateUseTheAddressInstead => '대신 주소 사용';
 
   @override
-  String get donateThePaymentServiceIs => 'The payment service is an onion, and only onion mode can reach it. Nothing was sent.';
+  String get donateThePaymentServiceIs => '결제 서비스는 onion이라서 onion 모드로만 연결할 수 있어요. 아무것도 보내지 않았어요.';
 
   @override
-  String get donateTorWasSlowTo => 'Tor was slow to reach the payment service. You can donate to the address below, but your badge won\'t unlock automatically. Try again later for the badge.';
+  String get donateTorWasSlowTo => 'Tor가 결제 서비스에 연결하는 데 오래 걸렸어요. 아래 주소로 기부할 수는 있지만, 배지가 자동으로 열리지는 않아요. 배지를 받으려면 나중에 다시 시도하세요.';
 
   @override
-  String get donateThePaymentServiceIsHavingTrouble => 'The payment service is having trouble right now. You can still donate to the address below, but your badge won\'t unlock automatically. Try again later for the badge.';
+  String get donateThePaymentServiceIsHavingTrouble => '지금 결제 서비스에 문제가 있어요. 아래 주소로 기부할 수는 있지만, 배지가 자동으로 열리지는 않아요. 배지를 받으려면 나중에 다시 시도하세요.';
 
   @override
-  String get commonTryAgain => 'Try again';
+  String get commonTryAgain => '다시 시도';
 
   @override
   String donateBtc(Object btc) {
@@ -2216,54 +2200,54 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String donateSendExactlyThisAmount(Object fmtLeft) {
-    return 'Send exactly this amount · expires in $fmtLeft';
+    return '정확히 이 금액을 보내세요 · $fmtLeft 뒤 만료';
   }
 
   @override
-  String get donateOpenWallet => 'Open wallet';
+  String get donateOpenWallet => '지갑 열기';
 
   @override
-  String get donateThisScreenUpdatesItself => 'This screen updates itself the moment your payment is seen.\nKeep it open. Nothing is stored and nothing identifies you.';
+  String get donateThisScreenUpdatesItself => '결제가 확인되는 순간 이 화면이 저절로 바뀌어요.\n열어 두세요. 아무것도 저장되지 않고, 나를 알아볼 수 있는 것도 없어요.';
 
   @override
-  String get donateWatchingTheChainFor => 'Watching the chain for your payment';
+  String get donateWatchingTheChainFor => '체인에서 내 결제를 기다리는 중';
 
   @override
-  String get donateThisInvoiceExpired => 'This invoice expired';
+  String get donateThisInvoiceExpired => '이 청구서는 만료됐어요';
 
   @override
-  String get donateInvoicesTimeOutIf => 'Invoices time out. If you already sent the payment, keep this open: we ask the service again every minute for a while, and the next time you open support. Start a fresh one whenever you like.';
+  String get donateInvoicesTimeOutIf => '청구서에는 기한이 있어요. 이미 결제했다면 이 화면을 열어 두세요. 한동안은 1분마다, 그리고 다음에 후원을 열 때도 서비스에 다시 물어봐요. 새 청구서는 언제든 만들 수 있어요.';
 
   @override
-  String get donateNewInvoice => 'New invoice';
+  String get donateNewInvoice => '새 청구서';
 
   @override
-  String get donateIPaidCheckAgain => 'I paid, check again';
+  String get donateIPaidCheckAgain => '결제했어요, 다시 확인';
 
   @override
-  String get donateNoWallet => 'No wallet app here opens bitcoin links. Copy the address instead.';
+  String get donateNoWallet => '여기에는 bitcoin 링크를 여는 지갑 앱이 없어요. 대신 주소를 복사하세요.';
 
   @override
-  String get donateChecking => 'Checking…';
+  String get donateChecking => '확인 중…';
 
   @override
-  String get donateNotSeenYet => 'Not seen yet. A payment can take a few minutes to show.';
+  String get donateNotSeenYet => '아직 보이지 않아요. 결제가 표시되기까지 몇 분 걸릴 수 있어요.';
 
   @override
-  String get donatePaymentConfirmed => 'Payment confirmed';
+  String get donatePaymentConfirmed => '결제 확인됨';
 
   @override
-  String get donateThankYouForKeeping => 'Thank you for keeping Kryfo independent.';
+  String get donateThankYouForKeeping => 'Kryfo의 독립을 지켜 줘서 고마워요.';
 
   @override
   String donateVerifiedOnChainYou(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Verified on-chain. You\'re a supporter now. No one can take that off you.',
-        'patron': 'Verified on-chain. You\'re a patron now. No one can take that off you.',
-        'guardian': 'Verified on-chain. You\'re a guardian now. No one can take that off you.',
-        'other': 'Verified on-chain. You\'re a supporter now. No one can take that off you.',
+        'supporter': '체인에서 확인했어요. 이제 서포터예요. 누구도 이걸 빼앗을 수 없어요.',
+        'patron': '체인에서 확인했어요. 이제 후원자예요. 누구도 이걸 빼앗을 수 없어요.',
+        'guardian': '체인에서 확인했어요. 이제 수호자예요. 누구도 이걸 빼앗을 수 없어요.',
+        'other': '체인에서 확인했어요. 이제 서포터예요. 누구도 이걸 빼앗을 수 없어요.',
       },
     );
     return '$_temp0';
@@ -2274,113 +2258,113 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Verified on-chain. Thank you for giving again. You keep your supporter badge.',
-        'patron': 'Verified on-chain. Thank you for giving again. You keep your patron badge.',
-        'guardian': 'Verified on-chain. Thank you for giving again. You keep your guardian badge.',
-        'other': 'Verified on-chain. Thank you for giving again. You keep your supporter badge.',
+        'supporter': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 서포터 배지는 그대로예요.',
+        'patron': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 후원자 배지는 그대로예요.',
+        'guardian': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 수호자 배지는 그대로예요.',
+        'other': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 서포터 배지는 그대로예요.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get donateWearMyBadge => 'Wear my badge';
+  String get donateWearMyBadge => '배지 달기';
 
   @override
-  String get donateJustGladToHelp => 'Just glad to help';
+  String get donateJustGladToHelp => '도울 수 있어 기뻐요';
 
   @override
-  String get gettingMessagesAlwaysOn => 'Always on';
+  String get gettingMessagesAlwaysOn => '항상 켜짐';
 
   @override
-  String get gettingMessagesMostPrivate => 'Most private';
+  String get gettingMessagesMostPrivate => '가장 비공개';
 
   @override
-  String get gettingMessagesMessagesArriveInstantlyNothing => 'Uses the most battery.\nInstant, and nothing leaves Tor.';
+  String get gettingMessagesMessagesArriveInstantlyNothing => '배터리를 가장 많이 써요.\n바로 오고, Tor 밖으로는 아무것도 나가지 않아요.';
 
   @override
-  String get gettingMessagesArriveInstantlyFast => 'Uses the most battery.\nInstant on Fast.';
+  String get gettingMessagesArriveInstantlyFast => '배터리를 가장 많이 써요.\n빠름에서는 바로 와요.';
 
   @override
-  String get gettingMessagesCheckIns => 'Check-ins';
+  String get gettingMessagesCheckIns => '정기 확인';
 
   @override
-  String get gettingMessagesLightest => 'Lightest';
+  String get gettingMessagesLightest => '가장 가벼움';
 
   @override
-  String get gettingMessagesKryfoLooksForMessages => 'Kryfo checks every 15 minutes, so messages can be late.\nEasy on battery.';
+  String get gettingMessagesKryfoLooksForMessages => 'Kryfo가 15분마다 확인해서 메시지가 늦게 올 수 있어요.\n배터리에 부담이 적어요.';
 
   @override
-  String get gettingMessagesAGenericAlertWith => 'A generic alert, with no sender and no message text';
+  String get gettingMessagesAGenericAlertWith => '보낸 사람도 메시지 내용도 없는 일반 알림';
 
   @override
-  String get gettingMessagesShowsMessageTextIn => 'Shows message text in notifications, even while Kryfo is locked.';
+  String get gettingMessagesShowsMessageTextIn => 'Kryfo가 잠겨 있어도 알림에 메시지 내용을 보여 줘요.';
 
   @override
-  String get gettingMessagesWhenThePhoneSits => 'When the phone sits still, Android spaces check-ins further apart. The line above shows the real last one. While Kryfo is open it stays connected.';
+  String get gettingMessagesWhenThePhoneSits => '휴대폰을 가만히 두면 Android가 정기 확인 간격을 늘려요. 위 줄에 실제 마지막 확인이 표시돼요. Kryfo가 열려 있는 동안은 계속 연결돼 있어요.';
 
   @override
-  String get groupChatJumpToTheNewest => 'Jump to the newest';
+  String get groupChatJumpToTheNewest => '최신으로 이동';
 
   @override
-  String get groupChatYou => 'You';
+  String get groupChatYou => '나';
 
   @override
-  String get groupChatVoiceMessage => 'Voice message';
+  String get groupChatVoiceMessage => '음성 메시지';
 
   @override
-  String get groupChatQuotedPhoto => 'Photo';
+  String get groupChatQuotedPhoto => '사진';
 
   @override
-  String get groupChatMessageUnavailable => 'Message unavailable';
+  String get groupChatMessageUnavailable => '메시지를 볼 수 없어요';
 
   @override
-  String get groupChatTorIsNotUp => 'Tor isn\'t connected yet · no link preview';
+  String get groupChatTorIsNotUp => 'Tor가 아직 연결되지 않았어요 · 링크 미리보기 없음';
 
   @override
-  String get groupChatCouldnTReachIt => 'Couldn\'t reach the page · no link preview';
+  String get groupChatCouldnTReachIt => '페이지에 접속할 수 없어요 · 링크 미리보기 없음';
 
   @override
-  String get groupChatNoTitleCameBack => 'That page has no title · no link preview';
+  String get groupChatNoTitleCameBack => '그 페이지에는 제목이 없어요 · 링크 미리보기 없음';
 
   @override
-  String get groupChatCouldnTFetchIt => 'Couldn\'t load a preview';
+  String get groupChatCouldnTFetchIt => '미리보기를 불러올 수 없어요';
 
   @override
-  String get groupChatCamera => 'Camera';
+  String get groupChatCamera => '카메라';
 
   @override
-  String get groupChatGallery => 'Gallery';
+  String get groupChatGallery => '갤러리';
 
   @override
-  String get groupChatVideo => 'Video';
+  String get groupChatVideo => '동영상';
 
   @override
-  String get groupChatGifFromPhone => 'Gif from phone';
+  String get groupChatGifFromPhone => '휴대폰의 GIF';
 
   @override
-  String get groupChatGifFromPhoneDesk => 'Gif from computer';
+  String get groupChatGifFromPhoneDesk => '컴퓨터의 GIF';
 
   @override
-  String get groupChatCouldNotReadThat => 'Could not read that file';
+  String get groupChatCouldNotReadThat => '그 파일을 읽을 수 없어요';
 
   @override
-  String get groupChatGifTooBig8 => 'Gif too big · 8 mb max';
+  String get groupChatGifTooBig8 => 'GIF가 너무 커요 · 최대 8 MB';
 
   @override
-  String get groupChatCouldNotCleanThat => 'Could not clean that gif';
+  String get groupChatCouldNotCleanThat => '그 GIF를 정리할 수 없어요';
 
   @override
-  String get groupChatCouldNotCleanThatVideo => 'Could not clean that video';
+  String get groupChatCouldNotCleanThatVideo => '그 동영상을 정리할 수 없어요';
 
   @override
-  String get groupChatToday => 'Today';
+  String get groupChatToday => '오늘';
 
   @override
-  String get groupChatYesterday => 'Yesterday';
+  String get groupChatYesterday => '어제';
 
   @override
-  String get groupChatYou2 => 'You';
+  String get groupChatYou2 => '나';
 
   @override
   String groupChatThisChatHasPins(int count) {
@@ -2390,109 +2374,108 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'This chat has $countString pins already',
-      one: 'This chat has $countString pin already',
+      other: '이 채팅에는 이미 고정된 메시지가 $countString개 있어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupChatUnpinThisMessage => 'Unpin this message?';
+  String get groupChatUnpinThisMessage => '이 메시지 고정을 해제할까요?';
 
   @override
-  String get groupChatPinThisMessage => 'Pin this message?';
+  String get groupChatPinThisMessage => '이 메시지를 고정할까요?';
 
   @override
-  String get groupChatItLeavesThePinned => 'It leaves the pinned list for everyone here.';
+  String get groupChatItLeavesThePinned => '여기 있는 모두의 고정 목록에서 빠져요.';
 
   @override
-  String get groupChatItGoesUnderThe => 'It goes under the pin at the top of the chat, for everyone here.';
+  String get groupChatItGoesUnderThe => '여기 있는 모두에게 채팅 맨 위 고정 영역에 표시돼요.';
 
   @override
-  String get groupChatUnpin => 'Unpin';
+  String get groupChatUnpin => '고정 해제';
 
   @override
-  String get groupChatPinIt => 'Pin it';
+  String get groupChatPinIt => '고정';
 
   @override
-  String get groupChatNotNow => 'Not now';
+  String get groupChatNotNow => '나중에';
 
   @override
-  String get groupChatSaved => 'Saved';
+  String get groupChatSaved => '저장됨';
 
   @override
-  String get groupChatRemovedFromSaved => 'Removed from saved';
+  String get groupChatRemovedFromSaved => '저장됨에서 뺐어요';
 
   @override
-  String get groupChatForwardTo => 'Forward to';
+  String get groupChatForwardTo => '전달할 대상';
 
   @override
-  String get groupChatNoContactsToForward => 'No contacts to forward to';
+  String get groupChatNoContactsToForward => '전달할 연락처가 없어요';
 
   @override
-  String get groupChatEditMessage => 'Edit message';
+  String get groupChatEditMessage => '메시지 수정';
 
   @override
-  String get groupChatUnsendMessage => 'Unsend message';
+  String get groupChatUnsendMessage => '메시지 보내기 취소';
 
   @override
-  String get groupChatItDisappearsWithNo => 'It will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
+  String get groupChatItDisappearsWithNo => '이미 저장된 경우가 아니면 모두의 휴대폰에서 지워져요. 되돌릴 수 없어요.';
 
   @override
-  String get groupChatItDisappearsWithNoDesk => 'It will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatItDisappearsWithNoDesk => '이미 저장된 경우가 아니면 모두의 기기에서 지워져요. 되돌릴 수 없어요.';
 
   @override
-  String get groupChatUnsend => 'Unsend';
+  String get groupChatUnsend => '보내기 취소';
 
   @override
   String groupChatThisRoomAndEverything(Object expiryWords) {
-    return 'This room and everything in it disappears in $expiryWords';
+    return '이 방과 그 안의 모든 것은 $expiryWords 뒤에 사라져요';
   }
 
   @override
   String groupChatGhostModeOnBurns(Object fmtBurn) {
-    return 'Timed messages · burn after $fmtBurn';
+    return '시한 메시지 · $fmtBurn 뒤 사라짐';
   }
 
   @override
-  String get groupChatGroupCreatedSayHi => 'Group created. Say hi.';
+  String get groupChatGroupCreatedSayHi => '그룹을 만들었어요. 인사해 보세요.';
 
   @override
-  String get groupChatNoMessagesYet => 'No messages yet.';
+  String get groupChatNoMessagesYet => '아직 메시지가 없어요.';
 
   @override
-  String get groupChatEveryoneHereReads => 'Everyone here reads what you write.';
+  String get groupChatEveryoneHereReads => '여기 있는 모두가 내가 쓴 글을 읽어요.';
 
   @override
-  String get groupChatNobodyHereYet => 'Nobody is here yet.';
+  String get groupChatNobodyHereYet => '아직 아무도 없어요.';
 
   @override
-  String get groupChatShareTheRoomLink => 'Share the room link. Whoever joins reads what is written from then on.';
+  String get groupChatShareTheRoomLink => '방 링크를 공유하세요. 들어온 사람은 그때부터 쓰인 글을 읽어요.';
 
   @override
-  String get groupChatNobodyToReadIt => 'Nobody else is here to read it.';
+  String get groupChatNobodyToReadIt => '여기엔 읽을 다른 사람이 없어요.';
 
   @override
-  String get groupChatThisMessageCanT => 'This message can\'t be shown';
+  String get groupChatThisMessageCanT => '이 메시지는 표시할 수 없어요';
 
   @override
   String groupChatS(Object s) {
-    return '${s}s';
+    return '$s초';
   }
 
   @override
   String groupChatM(Object s) {
-    return '${s}m';
+    return '$s분';
   }
 
   @override
   String groupChatH(Object s) {
-    return '${s}h';
+    return '$s시간';
   }
 
   @override
   String groupChatD(Object s) {
-    return '${s}d';
+    return '$s일';
   }
 
   @override
@@ -2503,7 +2486,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$time · $countString here',
+      other: '$time · $countString명 있음',
     );
     return '$_temp0';
   }
@@ -2516,37 +2499,36 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString members',
-      one: '$countString member',
+      other: '멤버 $countString명',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupChatSearchThisChat => 'Search this chat';
+  String get groupChatSearchThisChat => '이 채팅 검색';
 
   @override
   String groupChatReplyingTo(Object name) {
-    return 'Replying to $name';
+    return '$name님에게 답장';
   }
 
   @override
-  String get groupChatReplyingToYou => 'Replying to you';
+  String get groupChatReplyingToYou => '나에게 답장';
 
   @override
-  String get groupChatOpenTheCamera => 'Open the camera';
+  String get groupChatOpenTheCamera => '카메라 열기';
 
   @override
-  String get groupChatMessage => 'Message';
+  String get groupChatMessage => '메시지';
 
   @override
-  String get groupChatSupporter => 'Supporter';
+  String get groupChatSupporter => '서포터';
 
   @override
-  String get groupChatEdited => 'Edited';
+  String get groupChatEdited => '수정됨';
 
   @override
-  String get groupChatTapToRetry => '! Tap to retry';
+  String get groupChatTapToRetry => '! 눌러서 다시 시도';
 
   @override
   String groupChatFileReach(int have, int count) {
@@ -2558,9 +2540,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       have,
       locale: localeName,
-      other: 'Sent · $haveString of $countString have it',
-      one: 'Sent · $haveString of $countString has it',
-      zero: 'Sent · on its way',
+      other: '보냄 · $countString명 중 $haveString명 받음',
+      zero: '보냄 · 가는 중',
     );
     return '$_temp0';
   }
@@ -2573,67 +2554,66 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Sent · $countString didn\'t get it',
-      one: 'Sent · $countString didn\'t get it',
+      other: '보냄 · $countString명이 받지 못함',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupChatReply => 'Reply';
+  String get groupChatReply => '답장';
 
   @override
-  String get groupChatPin => 'Pin';
+  String get groupChatPin => '고정';
 
   @override
-  String get groupChatUnsave => 'Unsave';
+  String get groupChatUnsave => '저장 취소';
 
   @override
-  String get groupChatForward => 'Forward';
+  String get groupChatForward => '전달';
 
   @override
-  String get groupInfoGroup => 'Group';
+  String get groupInfoGroup => '그룹';
 
   @override
-  String get groupInfoRenameGroup => 'Rename group';
+  String get groupInfoRenameGroup => '그룹 이름 바꾸기';
 
   @override
-  String get groupInfoRename => 'Rename';
+  String get groupInfoRename => '이름 바꾸기';
 
   @override
-  String get groupInfoNoContactsToAdd => 'No contacts to add';
+  String get groupInfoNoContactsToAdd => '추가할 연락처가 없어요';
 
   @override
-  String get groupInfoCouldNotAdd => 'Could not add';
+  String get groupInfoCouldNotAdd => '추가할 수 없어요';
 
   @override
   String groupInfoRemove(Object haloId) {
-    return 'Remove $haloId?';
+    return '$haloId님을 내보낼까요?';
   }
 
   @override
-  String get groupInfoTheyWillStopReceiving => 'They will stop receiving messages from this group.';
+  String get groupInfoTheyWillStopReceiving => '이 그룹의 메시지를 더 이상 받지 않게 돼요.';
 
   @override
-  String get groupInfoResetLink => 'Reset link';
+  String get groupInfoResetLink => '링크 재설정';
 
   @override
-  String get groupInfoResetTheRoomLink => 'Reset the room link?';
+  String get groupInfoResetTheRoomLink => '방 링크를 재설정할까요?';
 
   @override
-  String get groupInfoResetLinkLine => 'The old link stops working. People in the room stay and get the new link.';
+  String get groupInfoResetLinkLine => '이전 링크는 더 이상 쓸 수 없어요. 방에 있는 사람은 그대로 남고 새 링크를 받아요.';
 
   @override
-  String get groupInfoRemoveRoomLine => 'They can join again with the room link. Reset the link to keep them out. People still in the room get the new one.';
+  String get groupInfoRemoveRoomLine => '방 링크가 있으면 다시 들어올 수 있어요. 못 들어오게 하려면 링크를 재설정하세요. 방에 남아 있는 사람은 새 링크를 받아요.';
 
   @override
-  String get groupInfoRemoveAndResetLink => 'Remove and reset link';
+  String get groupInfoRemoveAndResetLink => '내보내고 링크 재설정';
 
   @override
-  String get groupInfoCouldNotResetLink => 'Could not reset the link';
+  String get groupInfoCouldNotResetLink => '링크를 재설정할 수 없어요';
 
   @override
-  String get roomLinkNewLinkTheOld => 'New link. The old one no longer works.';
+  String get roomLinkNewLinkTheOld => '새 링크예요. 이전 링크는 더 이상 안 돼요.';
 
   @override
   String appGroupHoldsUpTo(int count) {
@@ -2643,70 +2623,69 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'A group holds up to $countString people',
-      one: 'A group holds up to $countString person',
+      other: '그룹에는 최대 $countString명까지 들어갈 수 있어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get commonRemove => 'Remove';
+  String get commonRemove => '제거';
 
   @override
-  String get groupInfoClearThisConversation => 'Clear this conversation?';
+  String get groupInfoClearThisConversation => '이 대화를 비울까요?';
 
   @override
-  String get groupInfoEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy, other members keep theirs.';
+  String get groupInfoEveryMessageHereIs => '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
 
   @override
-  String get groupInfoEveryMessageHereIsDesk => 'Every message here is erased from this computer. This only clears your copy, other members keep theirs.';
+  String get groupInfoEveryMessageHereIsDesk => '여기 있는 모든 메시지가 이 컴퓨터에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
 
   @override
-  String get groupInfoClear => 'Clear';
+  String get groupInfoClear => '비우기';
 
   @override
-  String get groupInfoConversationCleared => 'Conversation cleared';
+  String get groupInfoConversationCleared => '대화를 비웠어요';
 
   @override
-  String get groupInfoLeaveRoom => 'Leave room?';
+  String get groupInfoLeaveRoom => '방에서 나갈까요?';
 
   @override
-  String get groupInfoLeaveGroup => 'Leave group?';
+  String get groupInfoLeaveGroup => '그룹에서 나갈까요?';
 
   @override
-  String get groupInfoEverythingInItIs => 'Everything in it is wiped from this phone now, and the key you used here is gone for good.';
+  String get groupInfoEverythingInItIs => '안에 있는 모든 것이 지금 이 휴대폰에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요.';
 
   @override
-  String get groupInfoEverythingInItIsDesk => 'Everything in it is wiped from this computer now, and the key you used here is gone for good.';
+  String get groupInfoEverythingInItIsDesk => '안에 있는 모든 것이 지금 이 컴퓨터에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요.';
 
   @override
   String groupChatYouWereRemovedFrom(Object name) {
-    return 'You were removed from $name';
+    return '$name에서 내보내졌어요';
   }
 
   @override
-  String get groupInfoLeaveGroupLine => 'You will stop receiving its messages, and everything in it is wiped from this phone.';
+  String get groupInfoLeaveGroupLine => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 휴대폰에서 완전히 지워져요.';
 
   @override
-  String get groupInfoLeaveGroupLineDesk => 'You will stop receiving its messages, and everything in it is wiped from this computer.';
+  String get groupInfoLeaveGroupLineDesk => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 컴퓨터에서 완전히 지워져요.';
 
   @override
-  String get groupInfoLeaveGroupAdmin => 'You will stop receiving its messages, and everything in it is wiped from this phone. You are its admin, so once you leave no one can change who is in it or rename it.';
+  String get groupInfoLeaveGroupAdmin => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 휴대폰에서 완전히 지워져요. 내가 관리자라서, 나가면 아무도 멤버를 바꾸거나 이름을 바꿀 수 없어요.';
 
   @override
-  String get groupInfoLeaveGroupAdminDesk => 'You will stop receiving its messages, and everything in it is wiped from this computer. You are its admin, so once you leave no one can change who is in it or rename it.';
+  String get groupInfoLeaveGroupAdminDesk => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 컴퓨터에서 완전히 지워져요. 내가 관리자라서, 나가면 아무도 멤버를 바꾸거나 이름을 바꿀 수 없어요.';
 
   @override
-  String get groupInfoLeaveRoomMaker => 'Everything in it is wiped from this phone now, and the key you used here is gone for good. You made this room, so its link stops letting anyone in.';
+  String get groupInfoLeaveRoomMaker => '안에 있는 모든 것이 지금 이 휴대폰에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요. 내가 만든 방이라서, 그 링크로는 더 이상 아무도 들어올 수 없어요.';
 
   @override
-  String get groupInfoLeaveRoomMakerDesk => 'Everything in it is wiped from this computer now, and the key you used here is gone for good. You made this room, so its link stops letting anyone in.';
+  String get groupInfoLeaveRoomMakerDesk => '안에 있는 모든 것이 지금 이 컴퓨터에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요. 내가 만든 방이라서, 그 링크로는 더 이상 아무도 들어올 수 없어요.';
 
   @override
-  String get groupInfoLeave => 'Leave';
+  String get groupInfoLeave => '나가기';
 
   @override
-  String get groupInfoGroupInfo => 'Group info';
+  String get groupInfoGroupInfo => '그룹 정보';
 
   @override
   String groupInfo1Member(int count) {
@@ -2716,162 +2695,161 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString members',
-      one: '$countString member',
+      other: '멤버 $countString명',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupInfoAdmin => 'Admin';
+  String get groupInfoAdmin => '관리자';
 
   @override
-  String get groupInfoMembers2 => 'Members';
+  String get groupInfoMembers2 => '멤버';
 
   @override
-  String get groupInfoInvite => 'Invite';
+  String get groupInfoInvite => '초대';
 
   @override
-  String get commonAdd => 'Add';
+  String get commonAdd => '추가';
 
   @override
-  String get groupInfoYou => 'You';
+  String get groupInfoYou => '나';
 
   @override
-  String get groupInfoRemoveFromGroup => 'Remove from group';
+  String get groupInfoRemoveFromGroup => '그룹에서 내보내기';
 
   @override
-  String get groupInfoWallpaper => 'Wallpaper';
+  String get groupInfoWallpaper => '배경화면';
 
   @override
-  String get groupInfoSharedMedia => 'Shared media';
+  String get groupInfoSharedMedia => '공유한 미디어';
 
   @override
-  String get groupInfoClearConversation => 'Clear conversation';
+  String get groupInfoClearConversation => '대화 비우기';
 
   @override
-  String get groupInfoLeaveRoom2 => 'Leave room';
+  String get groupInfoLeaveRoom2 => '방 나가기';
 
   @override
-  String get groupInfoLeaveGroup2 => 'Leave group';
+  String get groupInfoLeaveGroup2 => '그룹 나가기';
 
   @override
-  String get groupInfoAddMembers => 'Add members';
+  String get groupInfoAddMembers => '멤버 추가';
 
   @override
   String groupInfoAdd(Object pickedLength) {
-    return 'Add $pickedLength';
+    return '$pickedLength명 추가';
   }
 
   @override
   String handleYouAre(Object h) {
-    return 'You are @$h';
+    return '나는 @$h';
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Handle deleted · the page is gone';
+  String get handleHandleDeletedThePage => '사용자 이름 삭제됨 · 페이지가 사라졌어요';
 
   @override
-  String get handlePublicHandle => 'Public handle';
+  String get handlePublicHandle => '공개 사용자 이름';
 
   @override
-  String get handleOptionalYourThreeWords => 'Optional. Your three words keep working either way.';
+  String get handleOptionalYourThreeWords => '선택 사항이에요. 어느 쪽이든 세 단어는 그대로 쓸 수 있어요.';
 
   @override
   String get handleHintName => 'name';
 
   @override
-  String get handleALineAboutYou => 'A line about you · optional';
+  String get handleALineAboutYou => '나를 소개하는 한 줄 · 선택';
 
   @override
-  String get handleClaiming => 'Claiming…';
+  String get handleClaiming => '등록 중…';
 
   @override
-  String get handleClaimThisHandle => 'Claim this handle';
+  String get handleClaimThisHandle => '이 사용자 이름 등록';
 
   @override
-  String get handleAnyoneWithThisLink => 'Anyone with this link can start a private chat with you. It carries your invite and nothing else.';
+  String get handleAnyoneWithThisLink => '이 링크가 있는 사람은 누구나 나와 비공개 채팅을 시작할 수 있어요. 링크에는 내 초대만 들어 있고 다른 건 없어요.';
 
   @override
-  String get handleLinkCopied => 'Link copied';
+  String get handleLinkCopied => '링크 복사됨';
 
   @override
-  String get handleDeleteThisHandle => 'Delete this handle';
+  String get handleDeleteThisHandle => '이 사용자 이름 삭제';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Delete @$handle?';
+    return '@$handle 삭제할까요?';
   }
 
   @override
-  String get handleDeleteLine => 'Your public page goes away and anyone can claim the name. Chats you already have stay as they are.';
+  String get handleDeleteLine => '공개 페이지가 사라지고, 누구나 그 이름을 등록할 수 있게 돼요. 이미 있는 채팅은 그대로예요.';
 
   @override
-  String get handleDeleteYes => 'Delete handle';
+  String get handleDeleteYes => '사용자 이름 삭제';
 
   @override
-  String get handleDeleting => 'Deleting…';
+  String get handleDeleting => '삭제 중…';
 
   @override
-  String get handleChecking => 'Checking…';
+  String get handleChecking => '확인 중…';
 
   @override
-  String get handleAvailable => 'Available';
+  String get handleAvailable => '사용 가능';
 
   @override
-  String get handleAlreadyTaken => 'Already taken';
+  String get handleAlreadyTaken => '이미 사용 중';
 
   @override
-  String get handleNameRule => '3 to 20 characters: a-z, 0-9 or _';
+  String get handleNameRule => '3~20자: a-z, 0-9, _';
 
   @override
-  String get handleWhatAHandleDoes => 'What a handle does';
+  String get handleWhatAHandleDoes => '사용자 이름으로 할 수 있는 것';
 
   @override
-  String get handleAnyoneWhoKnowsIt => 'Anyone who knows it can ask to message you. The page holds your invite and the line you wrote, nothing else, and keeps no record of who reads it. You can delete it whenever you like.';
+  String get handleAnyoneWhoKnowsIt => '이 이름을 아는 사람은 누구나 나에게 메시지를 보내겠다고 요청할 수 있어요. 페이지에는 내 초대와 내가 쓴 한 줄만 있고 다른 건 없으며, 누가 봤는지 기록하지 않아요. 언제든 삭제할 수 있어요.';
 
   @override
   String handleIsNotYoursOn(Object handle) {
-    return '@$handle is not yours on this phone';
+    return '이 휴대폰에서는 @$handle 이름이 내 것이 아니에요';
   }
 
   @override
   String handleIsNotYoursOnDesk(Object handle) {
-    return '@$handle is not yours on this computer';
+    return '이 컴퓨터에서는 @$handle 이름이 내 것이 아니에요';
   }
 
   @override
   String handleTheRegistryHoldsIt(Object handle) {
-    return 'The registry holds it under a different key, most likely an identity this phone had before a restore. People who add @$handle are not reaching you. It cannot be released or updated from here. Pick another name.';
+    return '등록처에는 다른 키로 등록돼 있어요. 아마 이 휴대폰이 복원 전에 쓰던 신원일 거예요. @$handle 이름을 추가하는 사람은 나에게 닿지 않아요. 여기서는 해제하거나 업데이트할 수 없어요. 다른 이름을 고르세요.';
   }
 
   @override
   String handleTheRegistryHoldsItDesk(Object handle) {
-    return 'The registry holds it under a different key, most likely an identity this computer had before a restore. People who add @$handle are not reaching you. It cannot be released or updated from here. Pick another name.';
+    return '등록처에는 다른 키로 등록돼 있어요. 아마 이 컴퓨터가 복원 전에 쓰던 신원일 거예요. @$handle 이름을 추가하는 사람은 나에게 닿지 않아요. 여기서는 해제하거나 업데이트할 수 없어요. 다른 이름을 고르세요.';
   }
 
   @override
-  String get handleForgetItOnThis => 'Forget it on this phone';
+  String get handleForgetItOnThis => '이 휴대폰에서 잊기';
 
   @override
-  String get handleForgetItOnThisDesk => 'Forget it on this computer';
+  String get handleForgetItOnThisDesk => '이 컴퓨터에서 잊기';
 
   @override
-  String get homeAddAContact => 'Add a contact';
+  String get homeAddAContact => '연락처 추가';
 
   @override
-  String get commonSettings => 'Settings';
+  String get commonSettings => '설정';
 
   @override
-  String get homeYourKryfo => 'Your Kryfo';
+  String get homeYourKryfo => '내 Kryfo';
 
   @override
   String homeDateWeekday(Object weekday) {
-    return '$weekday,';
+    return '$weekday';
   }
 
   @override
-  String get homeAnHour => 'an hour';
+  String get homeAnHour => '1시간';
 
   @override
   String homeHours(int count) {
@@ -2881,8 +2859,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString hours',
-      one: '$countString hour',
+      other: '$countString시간',
     );
     return '$_temp0';
   }
@@ -2895,73 +2872,72 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString minutes',
-      one: '$countString minute',
+      other: '$countString분',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeKryfoIsOffline => 'Kryfo is offline';
+  String get homeKryfoIsOffline => 'Kryfo가 오프라인이에요';
 
   @override
   String homeTorHasNotBeen(Object howLong) {
-    return 'Tor has not been able to connect for $howLong. Nothing can arrive or leave until it does.';
+    return 'Tor가 $howLong 동안 연결되지 못했어요. 연결될 때까지 아무것도 오거나 나갈 수 없어요.';
   }
 
   @override
-  String get homeReconnecting => 'Reconnecting';
+  String get homeReconnecting => '다시 연결 중';
 
   @override
-  String get homeReconnect => 'Reconnect';
+  String get homeReconnect => '다시 연결';
 
   @override
-  String get homeWhatIsWrong => 'What is wrong';
+  String get homeWhatIsWrong => '무엇이 문제인가요';
 
   @override
-  String get homeKryfoWillCheckIn => 'Kryfo will check in every 15 minutes';
+  String get homeKryfoWillCheckIn => 'Kryfo가 15분마다 확인해요';
 
   @override
-  String get homeYourPhoneKeepsStopping => 'Your phone keeps stopping Kryfo';
+  String get homeYourPhoneKeepsStopping => '휴대폰이 Kryfo를 계속 멈춰요';
 
   @override
-  String get homeItHasClosedKryfo => 'It has closed Kryfo three times today, so messages were late or waited. Check-ins survive that: Kryfo wakes every 15 minutes instead of staying connected.';
+  String get homeItHasClosedKryfo => '오늘 휴대폰이 Kryfo를 세 번 닫아서, 메시지가 늦거나 기다려야 했어요. 정기 확인은 그래도 문제없어요. Kryfo가 계속 연결해 두는 대신 15분마다 깨어나요.';
 
   @override
-  String get homeSwitchToCheckIns => 'Switch to check-ins';
+  String get homeSwitchToCheckIns => '정기 확인으로 바꾸기';
 
   @override
-  String get homeNotNow => 'Not now';
+  String get homeNotNow => '나중에';
 
   @override
-  String get homeNotificationsAreOff => 'Notifications are off';
+  String get homeNotificationsAreOff => '알림이 꺼져 있어요';
 
   @override
-  String get homeAndroidIsBlockingThem => 'Android is blocking them, so nothing reaches you while Kryfo is closed. Messages still arrive when you open it.';
+  String get homeAndroidIsBlockingThem => 'Android가 알림을 막고 있어서, Kryfo가 닫혀 있는 동안에는 아무것도 알려 주지 못해요. 열면 메시지는 그대로 와요.';
 
   @override
-  String get homeCouldnTOpenIt => 'Couldn\'t open it. Look for Kryfo in phone settings';
+  String get homeCouldnTOpenIt => '열 수 없어요. 휴대폰 설정에서 Kryfo를 찾아보세요';
 
   @override
-  String get homeTurnThemOn => 'Turn them on';
+  String get homeTurnThemOn => '켜기';
 
   @override
-  String get homeLeaveThemOff => 'Leave them off';
+  String get homeLeaveThemOff => '꺼 두기';
 
   @override
-  String get homeKeepWaiting => 'Keep waiting';
+  String get homeKeepWaiting => '계속 기다리기';
 
   @override
-  String get homeFirstRunBridgeHint => 'Still connecting? Connect once through a VPN, or paste bridges.';
+  String get homeFirstRunBridgeHint => '아직 연결 중인가요? VPN으로 한 번 연결하거나 브리지를 붙여넣으세요.';
 
   @override
-  String get homeOffline => 'Offline';
+  String get homeOffline => '오프라인';
 
   @override
-  String get homeWaiting => 'Waiting';
+  String get homeWaiting => '대기 중';
 
   @override
-  String get homeNothingWaitingToSend => 'Nothing waiting to send';
+  String get homeNothingWaitingToSend => '보낼 대기 항목 없음';
 
   @override
   String homeWaitingSendsWhenYou(int count) {
@@ -2971,25 +2947,25 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString waiting · sends when you\'re back',
+      other: '$countString개 대기 중 · 다시 연결되면 보내요',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeNoKryfosYet => 'No Kryfos yet.';
+  String get homeNoKryfosYet => '아직 Kryfo 연락처가 없어요.';
 
   @override
-  String get homeScanTheirCodeSend => 'Scan their code, send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSend => '상대의 코드를 스캔하거나, 링크를 보내거나, 받은 @사용자 이름을 입력하세요.';
 
   @override
-  String get homeScanTheirCodeSendDesk => 'Send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSendDesk => '상대에게 링크를 보내거나, 받은 @사용자 이름을 입력하세요.';
 
   @override
-  String get homeAddSomeone => 'Add someone';
+  String get homeAddSomeone => '사람 추가';
 
   @override
-  String get homeArchived => 'Archived';
+  String get homeArchived => '보관됨';
 
   @override
   String home1Chat(int count) {
@@ -2999,28 +2975,27 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString chats',
-      one: '$countString chat',
+      other: '채팅 $countString개',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeGroups => 'Groups';
+  String get homeGroups => '그룹';
 
   @override
-  String get homeRoom => 'Room';
+  String get homeRoom => '방';
 
   @override
-  String get homeNew => 'New';
+  String get homeNew => '새로 만들기';
 
   @override
   String homeRoomExpired(Object expiredRoomName) {
-    return '$expiredRoomName · room expired';
+    return '$expiredRoomName · 방 만료됨';
   }
 
   @override
-  String get homeMentionedYou => 'Mentioned you';
+  String get homeMentionedYou => '나를 언급함';
 
   @override
   String homeMembers(int count) {
@@ -3030,93 +3005,92 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString members',
-      one: '$countString member',
+      other: '멤버 $countString명',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeSupporter => 'Supporter';
+  String get homeSupporter => '서포터';
 
   @override
-  String get homeUnmute => 'Unmute';
+  String get homeUnmute => '알림 켜기';
 
   @override
-  String get homeMute => 'Mute';
+  String get homeMute => '알림 끄기';
 
   @override
-  String get homeArchive => 'Archive';
+  String get homeArchive => '보관';
 
   @override
-  String get homeDeleteChat => 'Delete chat';
+  String get homeDeleteChat => '채팅 삭제';
 
   @override
-  String get homeMessagesAndContactGone => 'Messages and contact, gone from this phone';
+  String get homeMessagesAndContactGone => '메시지와 연락처가 이 휴대폰에서 사라져요';
 
   @override
-  String get homeMessagesAndContactGoneDesk => 'Messages and contact, gone from this computer';
+  String get homeMessagesAndContactGoneDesk => '메시지와 연락처가 이 컴퓨터에서 사라져요';
 
   @override
-  String get homeDeleteThisChat => 'Delete this chat?';
+  String get homeDeleteThisChat => '이 채팅을 삭제할까요?';
 
   @override
   String homeEveryMessageWithGoes(Object c) {
-    return 'Every message with $c goes, and they stop being a contact. It only clears this phone. Their copy stays with them. If they message again it lands in requests.';
+    return '$c님과의 모든 메시지가 사라지고, 연락처에서도 빠져요. 이 휴대폰에서만 지워지고, 상대의 사본은 상대에게 남아요. 상대가 다시 메시지를 보내면 요청으로 들어와요.';
   }
 
   @override
   String homeEveryMessageWithGoesDesk(Object c) {
-    return 'Every message with $c goes, and they stop being a contact. It only clears this computer. Their copy stays with them. If they message again it lands in requests.';
+    return '$c님과의 모든 메시지가 사라지고, 연락처에서도 빠져요. 이 컴퓨터에서만 지워지고, 상대의 사본은 상대에게 남아요. 상대가 다시 메시지를 보내면 요청으로 들어와요.';
   }
 
   @override
-  String get homeQueued => 'Queued';
+  String get homeQueued => '대기 중';
 
   @override
-  String get homeBlocked => 'Blocked';
+  String get homeBlocked => '차단됨';
 
   @override
-  String get homeRoomInvite => 'Room invite';
+  String get homeRoomInvite => '방 초대';
 
   @override
-  String get homeNow => 'Now';
+  String get homeNow => '지금';
 
   @override
   String homeM(Object inMinutes) {
-    return '${inMinutes}m';
+    return '$inMinutes분 전';
   }
 
   @override
   String homeH(Object inHours) {
-    return '${inHours}h';
+    return '$inHours시간 전';
   }
 
   @override
-  String get homeYesterday => 'Yesterday';
+  String get homeYesterday => '어제';
 
   @override
   String homeD(Object inDays) {
-    return '${inDays}d';
+    return '$inDays일 전';
   }
 
   @override
-  String get homeNoteToSelf => 'Note to self';
+  String get homeNoteToSelf => '나에게 쓰는 메모';
 
   @override
-  String get homeOnlyOnThisPhone => 'Only on this phone';
+  String get homeOnlyOnThisPhone => '이 휴대폰에만';
 
   @override
-  String get homeOnlyOnThisPhoneDesk => 'Only on this computer';
+  String get homeOnlyOnThisPhoneDesk => '이 컴퓨터에만';
 
   @override
-  String get homeSaved => 'Saved';
+  String get homeSaved => '저장됨';
 
   @override
-  String get homeKeptFromEveryChat => 'Kept from every chat';
+  String get homeKeptFromEveryChat => '모든 채팅에서 저장한 것';
 
   @override
-  String get homeRequests => 'Requests';
+  String get homeRequests => '요청';
 
   @override
   String home1PersonWantsTo(int count) {
@@ -3126,43 +3100,42 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString people want to reach you',
-      one: '$countString person wants to reach you',
+      other: '$countString명이 연락하고 싶어 해요',
     );
     return '$_temp0';
   }
 
   @override
   String introduceGotItButCould(Object b, Object c) {
-    return '$b got it, but $c could not be reached';
+    return '$b님은 받았지만 $c님에게는 연결할 수 없었어요';
   }
 
   @override
   String introduceGotItButCouldNotBe(Object c, Object b) {
-    return '$c got it, but $b could not be reached';
+    return '$c님은 받았지만 $b님에게는 연결할 수 없었어요';
   }
 
   @override
   String introduceIntroduced(Object b, Object c) {
-    return '$b and $c now have each other\'s card';
+    return '$b님과 $c님이 이제 서로의 명함을 가지고 있어요';
   }
 
   @override
-  String get introduceCouldNotReachEither => 'Could not reach either of them. Try again later';
+  String get introduceCouldNotReachEither => '두 사람 모두에게 연결할 수 없었어요. 나중에 다시 시도하세요';
 
   @override
   String introduceIntroduceTo(Object peerName) {
-    return 'Introduce $peerName to...';
+    return '$peerName님을 소개할 사람…';
   }
 
   @override
-  String get introduceBothOfThemGet => 'Both of them get the other\'s card. Neither sees your name for the other.';
+  String get introduceBothOfThemGet => '두 사람 모두 서로의 명함을 받아요. 내가 상대에게 붙인 이름은 누구에게도 보이지 않아요.';
 
   @override
-  String get introduceNoOneElseTo => 'No one else to introduce yet. Add another contact first.';
+  String get introduceNoOneElseTo => '아직 소개할 사람이 없어요. 먼저 다른 연락처를 추가하세요.';
 
   @override
-  String get introduceANoteLikeMy => 'A note, like \"my cousin\" (optional)';
+  String get introduceANoteLikeMy => '메모, 예: “내 사촌” (선택)';
 
   @override
   String introduceOfIntroductionsLeftThis(int max, int left) {
@@ -3174,481 +3147,480 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       max,
       locale: localeName,
-      other: '$leftString of $maxString introductions left this week',
-      one: '$leftString of $maxString introduction left this week',
+      other: '이번 주 소개 $maxString번 중 $leftString번 남음',
     );
     return '$_temp0';
   }
 
   @override
   String introduceNoIntroductionsLeftNext(Object refillPhrase) {
-    return 'No introductions left. Next one frees up $refillPhrase';
+    return '남은 소개가 없어요. 다음 소개는 $refillPhrase 가능해요';
   }
 
   @override
-  String get introduceIntroduce => 'Introduce';
+  String get introduceIntroduce => '소개';
 
   @override
-  String get keyVerificationSafetyNumber => 'Safety number';
+  String get keyVerificationSafetyNumber => '안전 번호';
 
   @override
-  String get keyVerificationNewNumber => 'Their security code changed while this was open. This is the new number: compare it again.';
+  String get keyVerificationNewNumber => '이 화면이 열려 있는 동안 상대의 보안 코드가 바뀌었어요. 이게 새 번호예요. 다시 비교하세요.';
 
   @override
-  String get keyVerificationKeyMoved => 'Their security code just changed. Compare the new number.';
+  String get keyVerificationKeyMoved => '상대의 보안 코드가 방금 바뀌었어요. 새 번호를 비교하세요.';
 
   @override
   String keyVerificationNoKeyYet(Object peerName) {
-    return 'No key from $peerName yet. Their number shows here once they have written to you.';
+    return '아직 $peerName님의 키가 없어요. 상대가 나에게 메시지를 보내면 여기에 번호가 표시돼요.';
   }
 
   @override
   String keyVerificationWith(Object peerName) {
-    return 'With $peerName';
+    return '$peerName님과의 번호';
   }
 
   @override
   String keyVerificationCompareAll(Object peerName) {
-    return 'Compare all 12 groups with $peerName, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.';
+    return '12개 묶음 전부를 $peerName님과 직접 만나거나 믿을 수 있는 통화로 비교하세요. 모든 묶음이 같으면 중간에 아무도 없고, 메시지는 두 사람만의 것이에요.';
   }
 
   @override
-  String get keyVerificationOtherChannel => 'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.';
+  String get keyVerificationOtherChannel => '글로 비교해도 돼요. 이메일이나 다른 메신저처럼 Kryfo가 아닌 경로로 보내세요.';
 
   @override
-  String get keyVerificationVerified => 'Verified';
+  String get keyVerificationVerified => '확인됨';
 
   @override
-  String get keyVerificationMarkAsVerified => 'Mark as verified';
+  String get keyVerificationMarkAsVerified => '확인됨으로 표시';
 
   @override
-  String get lockFileThatPasswordDoesNot => 'That password does not open it.';
+  String get lockFileThatPasswordDoesNot => '그 비밀번호로는 열리지 않아요.';
 
   @override
-  String get lockFileThisFileIsDamaged => 'This file is damaged.';
+  String get lockFileThisFileIsDamaged => '이 파일은 손상됐어요.';
 
   @override
-  String get lockFileThisFileWasLocked => 'This file was locked to a key, not a password.';
+  String get lockFileThisFileWasLocked => '이 파일은 비밀번호가 아니라 키로 잠겨 있어요.';
 
   @override
-  String get lockFileThisIsNotA => 'This is not a locked file.';
+  String get lockFileThisIsNotA => '잠긴 파일이 아니에요.';
 
   @override
-  String get lockFileNotEnoughFreeMemory => 'Not enough free memory right now.';
+  String get lockFileNotEnoughFreeMemory => '지금은 여유 메모리가 부족해요.';
 
   @override
-  String get lockFileStopped => 'Stopped.';
+  String get lockFileStopped => '중지했어요.';
 
   @override
-  String get lockFileItNeedsAPassword => 'It needs a password.';
+  String get lockFileItNeedsAPassword => '비밀번호가 필요해요.';
 
   @override
-  String get lockFileKryfoCouldNotRead => 'Kryfo could not read or write the file.';
+  String get lockFileKryfoCouldNotRead => 'Kryfo가 파일을 읽거나 쓸 수 없었어요.';
 
   @override
-  String get lockFileCheckCapitalsAndSpaces => 'Check capitals and spaces. Nobody can reset it.';
+  String get lockFileCheckCapitalsAndSpaces => '대소문자와 띄어쓰기를 확인하세요. 아무도 재설정할 수 없어요.';
 
   @override
-  String get lockFileItMayHaveBeen => 'It may have been cut short on the way. Ask for it to be sent again. Nothing was saved.';
+  String get lockFileItMayHaveBeen => '오는 도중에 잘렸을 수 있어요. 다시 보내 달라고 하세요. 아무것도 저장하지 않았어요.';
 
   @override
-  String get lockFileItOpensWithThe => 'It opens with the key file of the person it was made for, in the age tool on a computer. Kryfo opens the password kind.';
+  String get lockFileItOpensWithThe => '이 파일은 받는 사람의 키 파일로, 컴퓨터의 age 도구에서 열어요. Kryfo는 비밀번호로 잠긴 종류를 열어요.';
 
   @override
-  String get lockFileKryfoOpensFilesLocked => 'Kryfo opens files locked with age. Those usually end in .age.';
+  String get lockFileKryfoOpensFilesLocked => 'Kryfo는 age로 잠근 파일을 열 수 있어요. 보통 .age로 끝나요.';
 
   @override
-  String get lockFileCloseAFewApps => 'Close a few apps and try again. The password check needs a few hundred megabytes for a moment.';
+  String get lockFileCloseAFewApps => '앱 몇 개를 닫고 다시 시도하세요. 비밀번호 확인에 잠깐 수백 MB가 필요해요.';
 
   @override
-  String get lockFileNothingWasSaved => 'Nothing was saved.';
+  String get lockFileNothingWasSaved => '아무것도 저장하지 않았어요.';
 
   @override
-  String get lockFileTypeOneOrLet => 'Type one, or let Kryfo suggest four words.';
+  String get lockFileTypeOneOrLet => '직접 입력하거나, Kryfo가 네 단어를 제안하게 하세요.';
 
   @override
-  String get lockFileTheAppThatHolds => 'The app that holds it may have taken it back. Pick it again.';
+  String get lockFileTheAppThatHolds => '파일이 있는 앱이 다시 가져갔을 수 있어요. 다시 선택하세요.';
 
   @override
-  String get lockFileHidePassword => 'Hide password';
+  String get lockFileHidePassword => '비밀번호 숨기기';
 
   @override
-  String get lockFileShowPassword => 'Show password';
+  String get lockFileShowPassword => '비밀번호 보기';
 
   @override
-  String get lockFileChangeFile => 'Change file';
+  String get lockFileChangeFile => '파일 바꾸기';
 
   @override
-  String get lockFileChange => 'Change';
+  String get lockFileChange => '바꾸기';
 
   @override
   String lockFileOf(Object prettySize, Object prettySize2) {
-    return '$prettySize of $prettySize2';
+    return '$prettySize / $prettySize2';
   }
 
   @override
-  String get lockFileEverythingStaysOnThis => 'Everything stays on this phone.';
+  String get lockFileEverythingStaysOnThis => '모든 것이 이 휴대폰 안에 남아요.';
 
   @override
-  String get lockFileEverythingStaysOnThisDesk => 'Everything stays on this computer.';
+  String get lockFileEverythingStaysOnThisDesk => '모든 것이 이 컴퓨터 안에 남아요.';
 
   @override
-  String get lockFileCouldNotMakeOne => 'Could not make one. Type your own.';
+  String get lockFileCouldNotMakeOne => '만들 수 없었어요. 직접 입력하세요.';
 
   @override
-  String get lockFileWriteItDownBefore => 'Write it down before you lock the file';
+  String get lockFileWriteItDownBefore => '파일을 잠그기 전에 적어 두세요';
 
   @override
-  String get lockFileNoAppOnThis => 'No app on this phone took the file.';
+  String get lockFileNoAppOnThis => '이 휴대폰에서 파일을 받은 앱이 없어요.';
 
   @override
-  String get linkNoAppOpens => 'No app on this phone opens this link.';
+  String get linkNoAppOpens => '이 휴대폰에는 이 링크를 여는 앱이 없어요.';
 
   @override
-  String get linkNoAppOpensDesk => 'No app on this computer opens this link.';
+  String get linkNoAppOpensDesk => '이 컴퓨터에는 이 링크를 여는 앱이 없어요.';
 
   @override
-  String get placeStubLocation => 'Location';
+  String get placeStubLocation => '위치';
 
   @override
-  String get lockFileSaved => 'Saved';
+  String get lockFileSaved => '저장됨';
 
   @override
-  String get lockFileCouldNotSaveIt => 'Could not save it there. Try another folder.';
+  String get lockFileCouldNotSaveIt => '거기에 저장할 수 없어요. 다른 폴더를 골라 보세요.';
 
   @override
-  String get lockFileLocked => 'Locked';
+  String get lockFileLocked => '잠김';
 
   @override
-  String get lockFileLockAFile => 'Lock a file';
+  String get lockFileLockAFile => '파일 잠그기';
 
   @override
-  String get lockFileMixingThePassword => 'Mixing the password';
+  String get lockFileMixingThePassword => '비밀번호 처리 중';
 
   @override
-  String get lockFileLocking => 'Locking';
+  String get lockFileLocking => '잠그는 중';
 
   @override
-  String get lockFileSaveToFiles => 'Save to Files';
+  String get lockFileSaveToFiles => '‘파일’에 저장';
 
   @override
-  String get lockFileSaveToFilesDesk => 'Save file';
+  String get lockFileSaveToFilesDesk => '파일 저장';
 
   @override
-  String get lockFileLockFile => 'Lock file';
+  String get lockFileLockFile => '파일 잠그기';
 
   @override
-  String get lockFileOnePassword => 'One password.';
+  String get lockFileOnePassword => '비밀번호 하나.';
 
   @override
-  String get lockFileNothingElseOpensIt => 'Nothing else opens it.';
+  String get lockFileNothingElseOpensIt => '다른 건 열 수 없어요.';
 
   @override
-  String get lockFileFile => 'File';
+  String get lockFileFile => '파일';
 
   @override
   String lockFileFromFiles(Object prettySize) {
-    return '$prettySize · from Files';
+    return '$prettySize · ‘파일’에서';
   }
 
   @override
-  String get lockFileFromFiles2 => 'From Files';
+  String get lockFileFromFiles2 => '‘파일’에서';
 
   @override
-  String get lockFilePassword => 'Password';
+  String get lockFilePassword => '비밀번호';
 
   @override
-  String get lockFileSuggestFourWords => 'Suggest four words';
+  String get lockFileSuggestFourWords => '네 단어 추천';
 
   @override
-  String get lockFileTypeItAgain => 'Type it again';
+  String get lockFileTypeItAgain => '한 번 더 입력';
 
   @override
-  String get lockFileTheTwoDoNot => 'The two do not match yet.';
+  String get lockFileTheTwoDoNot => '두 입력이 아직 달라요.';
 
   @override
-  String get lockFileHideTheFileName => 'Hide the file name';
+  String get lockFileHideTheFileName => '파일 이름 숨기기';
 
   @override
   String lockFileItWillBeCalled(Object name) {
-    return 'It will be called “$name”. Tell them what kind of file it is.';
+    return '파일 이름은 “$name”이 돼요. 어떤 파일인지 상대에게 알려 주세요.';
   }
 
   @override
-  String get lockFileTheNameAloneCan => 'The name alone can say what is inside.';
+  String get lockFileTheNameAloneCan => '이름만으로도 안에 뭐가 있는지 드러날 수 있어요.';
 
   @override
-  String get lockFileAnyoneWithThePassword => 'Anyone with the password can open it, in Kryfo or on any computer with the free tool age. Forget it and the file is gone for good. Nobody can reset it.';
+  String get lockFileAnyoneWithThePassword => '비밀번호를 아는 사람은 누구나 Kryfo에서, 또는 무료 도구 age가 있는 어떤 컴퓨터에서든 열 수 있어요. 비밀번호를 잊으면 파일은 영영 열 수 없어요. 아무도 재설정할 수 없어요.';
 
   @override
-  String get lockFileLocked2 => 'Locked.';
+  String get lockFileLocked2 => '잠겼어요.';
 
   @override
-  String get lockFileOnlyThePasswordOpens => 'Only the password opens it.';
+  String get lockFileOnlyThePasswordOpens => '비밀번호로만 열 수 있어요.';
 
   @override
   String lockFileSafeToEmailOr(Object prettySize) {
-    return '$prettySize · safe to email or put on a USB stick';
+    return '$prettySize · 이메일로 보내거나 USB에 담아도 안전해요';
   }
 
   @override
-  String get lockFileNoKryfoOnThe => 'No Kryfo on the other side? On a computer:';
+  String get lockFileNoKryfoOnThe => '상대에게 Kryfo가 없나요? 컴퓨터에서:';
 
   @override
-  String get lockFileItAsksForThe => 'It asks for the password. age is free at age-encryption.org';
+  String get lockFileItAsksForThe => '비밀번호를 물어봐요. age는 age-encryption.org에서 무료로 받을 수 있어요';
 
   @override
   String lockTooManyTriesS(Object lockState) {
-    return 'Too many tries · ${lockState}s';
+    return '시도 횟수 초과 · $lockState초';
   }
 
   @override
-  String get lockNotIt => 'Not it';
+  String get lockNotIt => '아니에요';
 
   @override
-  String get lockYourPin => 'Your PIN';
+  String get lockYourPin => '내 PIN';
 
   @override
-  String get lockUseFingerprint => 'Use fingerprint';
+  String get lockUseFingerprint => '지문 사용';
 
   @override
-  String get lockSetupUnlockWithFingerprint => 'Unlock with fingerprint?';
+  String get lockSetupUnlockWithFingerprint => '지문으로 잠금 해제할까요?';
 
   @override
-  String get lockSetupThePinStillWorks => 'The PIN still works whenever you want it. This is just faster.';
+  String get lockSetupThePinStillWorks => 'PIN은 언제든 그대로 쓸 수 있어요. 지문은 더 빠를 뿐이에요.';
 
   @override
-  String get lockSetupUseFingerprint => 'Use fingerprint';
+  String get lockSetupUseFingerprint => '지문 사용';
 
   @override
-  String get lockSetupTurningOn => 'Turning on…';
+  String get lockSetupTurningOn => '켜는 중…';
 
   @override
-  String get lockSetupPinOnly => 'PIN only';
+  String get lockSetupPinOnly => 'PIN만';
 
   @override
-  String get lockSetupOnceMore => 'Once more';
+  String get lockSetupOnceMore => '한 번 더';
 
   @override
-  String get lockSetupSetAPin => 'Set a PIN';
+  String get lockSetupSetAPin => 'PIN 설정';
 
   @override
-  String get lockSetupThoseWereDifferentFrom => 'Those were different. From the top.';
+  String get lockSetupThoseWereDifferentFrom => '서로 달라요. 처음부터 다시 해요.';
 
   @override
-  String get lockSetupTheSameFourDigits => 'The same digits again';
+  String get lockSetupTheSameFourDigits => '같은 숫자를 한 번 더';
 
   @override
-  String get lockSetupFourDigitsAnythingYou => 'Four digits or more, anything you will remember';
+  String get lockSetupFourDigitsAnythingYou => '네 자리 이상, 기억할 수 있는 숫자로';
 
   @override
-  String get modesFast => 'Fast';
+  String get modesFast => '빠름';
 
   @override
-  String get modesNotChanged => 'The mode didn\'t change. Try again.';
+  String get modesNotChanged => '모드가 바뀌지 않았어요. 다시 시도해 주세요.';
 
   @override
-  String get modesSwitching => 'Switching…';
+  String get modesSwitching => '바꾸는 중…';
 
   @override
-  String get modesSpeed => 'Speed';
+  String get modesSpeed => '속도';
 
   @override
-  String get modesPrivacy => '& privacy';
+  String get modesPrivacy => '와 프라이버시';
 
   @override
-  String get movedWipeThisPhone => 'Wipe Kryfo from this phone?';
+  String get movedWipeThisPhone => '이 휴대폰에서 Kryfo를 완전히 지울까요?';
 
   @override
-  String get movedWipeThisPhoneDesk => 'Wipe Kryfo from this computer?';
+  String get movedWipeThisPhoneDesk => '이 컴퓨터에서 Kryfo를 완전히 지울까요?';
 
   @override
-  String get movedEverythingKryfoHoldsHere => 'Everything Kryfo holds here goes: the messages, the contacts, the keys. The other device keeps all of it. This cannot be undone.';
+  String get movedEverythingKryfoHoldsHere => 'Kryfo가 여기 가진 모든 것이 사라져요: 메시지, 연락처, 키. 다른 기기에는 전부 남아 있어요. 되돌릴 수 없어요.';
 
   @override
-  String get movedWipeIt => 'Wipe it';
+  String get movedWipeIt => '완전히 지우기';
 
   @override
-  String get movedNotMovingAfterAll => 'Not moving after all?';
+  String get movedNotMovingAfterAll => '옮기지 않기로 했나요?';
 
   @override
-  String get movedOnlyDoThisIf => 'Only do this if the backup was never imported anywhere. If it was, two devices now hold one identity, and messages will start going missing on both.';
+  String get movedOnlyDoThisIf => '백업을 어디에서도 가져온 적이 없을 때만 하세요. 가져온 적이 있다면 지금 두 기기가 한 신원을 가지고 있어서, 양쪽 모두에서 메시지가 사라지기 시작해요.';
 
   @override
-  String get movedIMStayingHere => 'I\'m staying here';
+  String get movedIMStayingHere => '여기 남을래요';
 
   @override
-  String get movedStayingHere => 'Staying here';
+  String get movedStayingHere => '여기 남기';
 
   @override
   String movedKryfoWillCloseNow(Object myId) {
-    return 'Kryfo will close now. Tap the icon to reopen as $myId.';
+    return 'Kryfo가 이제 닫혀요. 아이콘을 탭하면 $myId(으)로 다시 열려요.';
   }
 
   @override
   String movedKryfoWillCloseNowDesk(Object myId) {
-    return 'Kryfo will close now. Start it again to open as $myId.';
+    return 'Kryfo가 이제 닫혀요. 다시 실행하면 $myId(으)로 열려요.';
   }
 
   @override
-  String get movedReopenKryfo => 'Reopen Kryfo';
+  String get movedReopenKryfo => 'Kryfo 다시 열기';
 
   @override
-  String get movedThisKryfoHasMoved => 'This Kryfo has moved';
+  String get movedThisKryfoHasMoved => '이 Kryfo는 옮겨졌어요';
 
   @override
   String movedIsNowOnAnother(Object myId) {
-    return '$myId is now on another device. This phone can still show what was here, but nothing new will arrive on it, and anything you send from here won\'t reach anyone.';
+    return '$myId은(는) 이제 다른 기기에 있어요. 이 휴대폰에서 여기 있던 내용은 계속 볼 수 있지만, 새로운 건 아무것도 도착하지 않고 여기서 보내는 건 아무에게도 닿지 않아요.';
   }
 
   @override
   String movedIsNowOnAnotherDesk(Object myId) {
-    return '$myId is now on another device. This computer can still show what was here, but nothing new will arrive on it, and anything you send from here won\'t reach anyone.';
+    return '$myId은(는) 이제 다른 기기에 있어요. 이 컴퓨터에서 여기 있던 내용은 계속 볼 수 있지만, 새로운 건 아무것도 도착하지 않고 여기서 보내는 건 아무에게도 닿지 않아요.';
   }
 
   @override
-  String get movedKeepItToRead => 'Keep it to read';
+  String get movedKeepItToRead => '읽기용으로 두기';
 
   @override
-  String get movedWipeThisPhone2 => 'Wipe Kryfo from this phone';
+  String get movedWipeThisPhone2 => '이 휴대폰에서 Kryfo 완전 삭제';
 
   @override
-  String get movedWipeThisPhone2Desk => 'Wipe Kryfo from this computer';
+  String get movedWipeThisPhone2Desk => '이 컴퓨터에서 Kryfo 완전 삭제';
 
   @override
-  String get movedIMNotMoving => 'I\'m not moving after all';
+  String get movedIMNotMoving => '옮기지 않을래요';
 
   @override
-  String get myKryfoAHandleIs3 => 'A handle is 3 to 20 letters, digits or _';
+  String get myKryfoAHandleIs3 => '사용자 이름은 영문자, 숫자 또는 _ 3~20자예요';
 
   @override
-  String get myKryfoInviteCopiedClearsIn => 'Invite copied · clears in 60s';
+  String get myKryfoInviteCopiedClearsIn => '초대 복사됨 · 60초 후 지워져요';
 
   @override
-  String get myKryfoAddMeOnKryfo2 => 'Add me on Kryfo';
+  String get myKryfoAddMeOnKryfo2 => 'Kryfo에서 나를 추가해 줘';
 
   @override
-  String get myKryfoAddSomeone => 'Add someone';
+  String get myKryfoAddSomeone => '연락처 추가';
 
   @override
-  String get myKryfoKryfoDoesnTScan => 'Kryfo doesn\'t scan your contacts, that\'s the point.';
+  String get myKryfoKryfoDoesnTScan => 'Kryfo는 내 연락처를 훑어보지 않아요. 그게 핵심이에요.';
 
   @override
-  String get myKryfoIfThisLinkEnds => 'If this link ends up somewhere you did not mean, reset it in settings. Everyone who has it needs a new one then.';
+  String get myKryfoIfThisLinkEnds => '이 링크가 원치 않는 곳에 퍼졌다면 설정에서 재설정하세요. 그러면 링크를 가진 모든 사람이 새 링크를 받아야 해요.';
 
   @override
-  String get myKryfoWayQr => 'Show a QR code';
+  String get myKryfoWayQr => 'QR 코드 보여주기';
 
   @override
-  String get myKryfoWayQrLine => 'Best when you\'re together';
+  String get myKryfoWayQrLine => '함께 있을 때 가장 좋아요';
 
   @override
-  String get myKryfoWayCode => 'Read out a code';
+  String get myKryfoWayCode => '코드 읽어 주기';
 
   @override
-  String get myKryfoWayCodeLine => 'Eight digits, ten minutes';
+  String get myKryfoWayCodeLine => '여덟 자리, 10분';
 
   @override
-  String get myKryfoWayLink => 'Send a link';
+  String get myKryfoWayLink => '링크 보내기';
 
   @override
-  String get myKryfoWayLinkLine => 'In any messenger';
+  String get myKryfoWayLinkLine => '어떤 메신저로든';
 
   @override
-  String get myKryfoWayIntro => 'Get introduced';
+  String get myKryfoWayIntro => '소개받기';
 
   @override
-  String get myKryfoWayIntroLine => 'A friend you both know';
+  String get myKryfoWayIntroLine => '둘 다 아는 친구';
 
   @override
-  String get myKryfoWayName => 'Type their @name';
+  String get myKryfoWayName => '상대의 @이름 입력';
 
   @override
-  String get myKryfoWayNameLine => 'Works if they claimed one';
+  String get myKryfoWayNameLine => '상대가 이름을 등록했다면 돼요';
 
   @override
-  String get myKryfoMakeACode => 'Make a code';
+  String get myKryfoMakeACode => '코드 만들기';
 
   @override
-  String get myKryfoAlreadyShareAFriend => 'Already share a friend on Kryfo? They can introduce you both from their chat, and you skip the request.';
+  String get myKryfoAlreadyShareAFriend => 'Kryfo에 함께 아는 친구가 있나요? 그 친구가 채팅에서 두 사람을 소개해 주면 요청 단계를 건너뛸 수 있어요.';
 
   @override
-  String get myKryfoHandleCopied => 'Handle copied';
+  String get myKryfoHandleCopied => '사용자 이름 복사됨';
 
   @override
-  String get myKryfoPointYourPhonesAt => 'Point your phones at each other. Nothing goes through a server.';
+  String get myKryfoPointYourPhonesAt => '휴대폰을 서로 마주 대세요. 서버를 전혀 거치지 않아요.';
 
   @override
-  String get myKryfoPointYourPhonesAtDesk => 'They scan this code with their phone. Nothing goes through a server.';
+  String get myKryfoPointYourPhonesAtDesk => '상대가 휴대폰으로 이 코드를 스캔해요. 서버를 전혀 거치지 않아요.';
 
   @override
-  String get myKryfoScanTheirsInstead => 'Scan theirs instead';
+  String get myKryfoScanTheirsInstead => '상대 코드 스캔하기';
 
   @override
-  String get myKryfoTheyReadYouA => 'They read you a code';
+  String get myKryfoTheyReadYouA => '상대가 코드를 읽어 줘요';
 
   @override
-  String get myKryfoYourLinkAppearsOnce => 'Your link appears once you are connected';
+  String get myKryfoYourLinkAppearsOnce => '연결되면 내 링크가 나타나요';
 
   @override
-  String get myKryfoTheLinkCarriesYour => 'The link carries your three words, your address and the keys to start a chat. It works until you reset it in settings.';
+  String get myKryfoTheLinkCarriesYour => '링크에는 내 세 단어, 내 주소, 채팅을 시작하는 키가 담겨 있어요. 설정에서 재설정할 때까지 계속 쓸 수 있어요.';
 
   @override
-  String get myKryfoSendTheLink => 'Send the link';
+  String get myKryfoSendTheLink => '링크 보내기';
 
   @override
-  String get myKryfoAsACard => 'As a card';
+  String get myKryfoAsACard => '카드로';
 
   @override
-  String get myKryfoAnImageWithThe => 'An image with the qr';
+  String get myKryfoAnImageWithThe => 'QR이 담긴 이미지';
 
   @override
-  String get myKryfoAsAFile => 'As a file';
+  String get myKryfoAsAFile => '파일로';
 
   @override
-  String get myKryfoContactFile => 'Contact file';
+  String get myKryfoContactFile => '연락처 파일';
 
   @override
-  String get myKryfoTheLookupAsksFor => 'The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.';
+  String get myKryfoTheLookupAsksFor => '찾기는 그 이름 하나만 보내고 나에 대해서는 아무것도 보내지 않아요. 상대에게 보내는 첫 메시지는 그래도 요청으로 도착해요.';
 
   @override
-  String get myKryfoLooking => 'Looking…';
+  String get myKryfoLooking => '찾는 중…';
 
   @override
-  String get myKryfoFindThem => 'Find them';
+  String get myKryfoFindThem => '찾기';
 
   @override
-  String get myKryfoYourAddressAppearsOnce => 'Your address appears once you are connected';
+  String get myKryfoYourAddressAppearsOnce => '연결되면 내 주소가 나타나요';
 
   @override
-  String get myKryfoAPublicHandle => 'A public handle';
+  String get myKryfoAPublicHandle => '공개 사용자 이름';
 
   @override
-  String get myKryfoPutItInA => 'Put it in a bio. Anyone who knows it can find you.';
+  String get myKryfoPutItInA => '소개글에 적어 두세요. 이 이름을 아는 사람은 누구나 나를 찾을 수 있어요.';
 
   @override
-  String get myKryfoANamePeopleCan => 'A name people can find you by. Off until you claim one.';
+  String get myKryfoANamePeopleCan => '사람들이 나를 찾을 수 있는 이름이에요. 등록하기 전에는 꺼져 있어요.';
 
   @override
-  String get newGroupCouldNotCreate => 'Could not create';
+  String get newGroupCouldNotCreate => '만들 수 없어요';
 
   @override
-  String get newGroupNewGroup => 'New group';
+  String get newGroupNewGroup => '새 그룹';
 
   @override
-  String get newGroupCreating => 'Creating…';
+  String get newGroupCreating => '만드는 중…';
 
   @override
-  String get newGroupCreate => 'Create';
+  String get newGroupCreate => '만들기';
 
   @override
-  String get newGroupGroupName => 'Group name';
+  String get newGroupGroupName => '그룹 이름';
 
   @override
-  String get newGroupMembers => 'Members';
+  String get newGroupMembers => '멤버';
 
   @override
-  String get newGroupPickAtLeastOne => 'Pick at least one';
+  String get newGroupPickAtLeastOne => '한 명 이상 고르세요';
 
   @override
   String newGroupSelected(int count) {
@@ -3658,88 +3630,88 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString selected',
+      other: '$countString명 선택됨',
     );
     return '$_temp0';
   }
 
   @override
-  String get newGroupAddAtLeastOne => 'Add at least one contact first before creating a group.';
+  String get newGroupAddAtLeastOne => '그룹을 만들기 전에 연락처를 한 명 이상 먼저 추가하세요.';
 
   @override
-  String get newGroupNeedsContacts => 'Groups are made with your contacts';
+  String get newGroupNeedsContacts => '그룹은 내 연락처로 만들어요';
 
   @override
-  String get newGroupAddSomeoneFirst => 'Add someone first. A room needs no contacts: anyone with its link can join.';
+  String get newGroupAddSomeoneFirst => '먼저 연락처를 추가하세요. 방은 연락처가 없어도 돼요: 링크가 있는 사람은 누구나 들어올 수 있어요.';
 
   @override
-  String get notesDeleteThisNote => 'Delete this note?';
+  String get notesDeleteThisNote => '이 메모를 삭제할까요?';
 
   @override
-  String get notesHoldHint => 'Hold a note to copy or delete it.';
+  String get notesHoldHint => '메모를 길게 누르면 복사하거나 삭제할 수 있어요.';
 
   @override
-  String get notesMenu => 'Notes menu';
+  String get notesMenu => '메모 메뉴';
 
   @override
-  String get notesDeleteAll => 'Delete all notes';
+  String get notesDeleteAll => '모든 메모 삭제';
 
   @override
-  String get notesDeleteAllTitle => 'Delete all notes?';
+  String get notesDeleteAllTitle => '모든 메모를 삭제할까요?';
 
   @override
-  String get notesDeleteAllLine => 'Every note on this phone goes, for good.';
+  String get notesDeleteAllLine => '이 휴대폰의 모든 메모가 영영 사라져요.';
 
   @override
-  String get notesDeleteAllLineDesk => 'Every note on this computer goes, for good.';
+  String get notesDeleteAllLineDesk => '이 컴퓨터의 모든 메모가 영영 사라져요.';
 
   @override
-  String get notesDeleteAllYes => 'Delete all';
+  String get notesDeleteAllYes => '모두 삭제';
 
   @override
-  String get notesThisWeek => 'This week';
+  String get notesThisWeek => '이번 주';
 
   @override
-  String get notesShowMore => 'Show more';
+  String get notesShowMore => '더 보기';
 
   @override
-  String get notesShowLess => 'Show less';
+  String get notesShowLess => '접기';
 
   @override
-  String get notesGoneFromThisPhone => 'It is gone from this phone for good.';
+  String get notesGoneFromThisPhone => '이 휴대폰에서 영영 사라져요.';
 
   @override
-  String get notesGoneFromThisPhoneDesk => 'It is gone from this computer for good.';
+  String get notesGoneFromThisPhoneDesk => '이 컴퓨터에서 영영 사라져요.';
 
   @override
-  String get notesNoteToSelf => 'Note to self';
+  String get notesNoteToSelf => '나에게 쓰는 메모';
 
   @override
-  String get notesOnlyOnThisPhone => 'Only on this phone';
+  String get notesOnlyOnThisPhone => '이 휴대폰에만';
 
   @override
-  String get notesOnlyOnThisPhoneDesk => 'Only on this computer';
+  String get notesOnlyOnThisPhoneDesk => '이 컴퓨터에만';
 
   @override
-  String get notesAQuietPlace => 'A quiet place';
+  String get notesAQuietPlace => '조용한 공간';
 
   @override
-  String get notesJotAnythingDownIt => 'Jot anything down. It stays on this phone and never leaves.';
+  String get notesJotAnythingDownIt => '무엇이든 적어 두세요. 이 휴대폰에만 머물고 절대 밖으로 나가지 않아요.';
 
   @override
-  String get notesJotAnythingDownItDesk => 'Jot anything down. It stays on this computer and never leaves.';
+  String get notesJotAnythingDownItDesk => '무엇이든 적어 두세요. 이 컴퓨터에만 머물고 절대 밖으로 나가지 않아요.';
 
   @override
-  String get notesJotSomethingDown => 'Jot something down…';
+  String get notesJotSomethingDown => '뭔가 적어 보세요…';
 
   @override
-  String get notesExportNotes => 'Export notes';
+  String get notesExportNotes => '메모 내보내기';
 
   @override
-  String get notesExport => 'Export';
+  String get notesExport => '내보내기';
 
   @override
-  String get notesExportWorking => 'Exporting…';
+  String get notesExportWorking => '내보내는 중…';
 
   @override
   String notesExportCount(int count) {
@@ -3749,771 +3721,770 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString notes, oldest first.',
-      one: 'One note, oldest first.',
+      other: '메모 $countString개, 오래된 것부터.',
     );
     return '$_temp0';
   }
 
   @override
-  String get notesExportZip => 'Photos and voice notes go in a zip with them.';
+  String get notesExportZip => '사진과 음성 메모는 함께 zip에 담겨요.';
 
   @override
-  String get notesExportText => 'Plain text';
+  String get notesExportText => '일반 텍스트';
 
   @override
-  String get notesExportTextLine => 'A .txt file that opens anywhere';
+  String get notesExportTextLine => '어디서나 열리는 .txt 파일';
 
   @override
   String get notesExportMarkdown => 'Markdown';
 
   @override
-  String get notesExportMarkdownLine => 'A .md file with headings, for note apps';
+  String get notesExportMarkdownLine => '제목이 있는 .md 파일, 메모 앱용';
 
   @override
-  String get notesExportLock => 'Lock with a passphrase';
+  String get notesExportLock => '암호 문구로 잠그기';
 
   @override
-  String get notesExportLockLine => 'Open it in Tools with “Open a locked file”, or with age on a computer';
+  String get notesExportLockLine => '도구에서 ‘잠긴 파일 열기’로 열거나, 컴퓨터에서 age로 여세요';
 
   @override
-  String get notesExportPlainTitle => 'Export without a passphrase?';
+  String get notesExportPlainTitle => '암호 문구 없이 내보낼까요?';
 
   @override
-  String get notesExportPlainLine => 'Anyone who gets this file can read it.';
+  String get notesExportPlainLine => '이 파일을 받은 사람은 누구나 읽을 수 있어요.';
 
   @override
-  String get notesExportPlainYes => 'Export without one';
+  String get notesExportPlainYes => '암호 문구 없이 내보내기';
 
   @override
-  String get notesExportKeepLock => 'Keep the passphrase';
+  String get notesExportKeepLock => '암호 문구 유지';
 
   @override
-  String get notesExportNotSaved => 'The notes weren\'t saved. The file is still here.';
+  String get notesExportNotSaved => '메모가 저장되지 않았어요. 파일은 아직 여기 있어요.';
 
   @override
-  String get notesExportGone => 'The file was cleared when Kryfo locked. Export again to make a new one.';
+  String get notesExportGone => 'Kryfo가 잠기면서 파일이 지워졌어요. 다시 내보내면 새 파일을 만들어요.';
 
   @override
-  String get notesExportHoldsInstaller => 'This export holds an app installer, so it can\'t be shared. Save it to your phone instead.';
+  String get notesExportHoldsInstaller => '이 내보내기에는 앱 설치 파일이 들어 있어서 공유할 수 없어요. 대신 휴대폰에 저장하세요.';
 
   @override
-  String get notesExportHoldsInstallerDesk => 'This export holds an app installer, so it can\'t be shared. Save it to this computer instead.';
+  String get notesExportHoldsInstallerDesk => '이 내보내기에는 앱 설치 파일이 들어 있어서 공유할 수 없어요. 대신 이 컴퓨터에 저장하세요.';
 
   @override
-  String get notesExportSaved => 'Notes saved';
+  String get notesExportSaved => '메모 저장됨';
 
   @override
   String notesExportSavedIn(String place) {
-    return 'Notes saved in $place';
+    return '메모를 $place에 저장했어요';
   }
 
   @override
-  String get notesExportSavedUnchecked => 'Notes saved, but Kryfo couldn\'t check the copy';
+  String get notesExportSavedUnchecked => '메모를 저장했지만 Kryfo가 사본을 확인하지 못했어요';
 
   @override
-  String get notesExportFailed => 'Couldn\'t export the notes. Nothing was saved.';
+  String get notesExportFailed => '메모를 내보내지 못했어요. 아무것도 저장되지 않았어요.';
 
   @override
-  String get notesExportTooLarge => 'Too large to export. The photos and voice notes come to 4 GB or more.';
+  String get notesExportTooLarge => '너무 커서 내보낼 수 없어요. 사진과 음성 메모가 4 GB 이상이에요.';
 
   @override
-  String get notesExportSubject => 'Kryfo notes';
+  String get notesExportSubject => 'Kryfo 메모';
 
   @override
-  String get onboardingPrivateByDefault => 'Private by default';
+  String get onboardingPrivateByDefault => '기본이 비공개';
 
   @override
-  String get onboardingPrivateMessaging => 'Private messaging,\n*without the catch*.';
+  String get onboardingPrivateMessaging => '비공개 메시지,\n*숨은 조건 없이*.';
 
   @override
-  String get onboardingYourNameIsThree => '*Your name is three words.*\nNo phone, no email, no address book.';
+  String get onboardingYourNameIsThree => '*내 이름은 세 단어.*\n전화번호도, 이메일도, 주소록도 필요 없어요.';
 
   @override
-  String get onboardingNobodyGetsInUnless => '*Nobody gets in unless you let them.*\nWithout a public @name, nobody can look you up.\nStrangers can only knock.';
+  String get onboardingNobodyGetsInUnless => '*내가 허락해야만 들어올 수 있어요.*\n공개 @이름이 없으면 아무도 나를 찾을 수 없어요.\n모르는 사람은 노크만 할 수 있어요.';
 
   @override
-  String get onboardingTheFirstConnectionTakes => '*The first connection takes a minute.*\nKryfo builds a private route first. Then it\'s quick.';
+  String get onboardingTheFirstConnectionTakes => '*첫 연결은 1분쯤 걸려요.*\nKryfo가 먼저 비공개 경로를 만들어요. 그다음엔 빨라요.';
 
   @override
-  String get onboardingBegin => 'Begin';
+  String get onboardingBegin => '시작하기';
 
   @override
-  String get onboardingHaveABackupRestore => 'Have a backup? Restore →';
+  String get onboardingHaveABackupRestore => '백업이 있나요? 복원 →';
 
   @override
-  String get onboardingKryfoIsOpenSource => 'Kryfo is open source';
+  String get onboardingKryfoIsOpenSource => 'Kryfo는 오픈 소스예요';
 
   @override
-  String get onboardingYourKryfoId => 'Your name';
+  String get onboardingYourKryfoId => '내 이름';
 
   @override
-  String get onboardingGeneratedFromAKey => 'Made from a key only this phone holds.\n*No one else has these words.*';
+  String get onboardingGeneratedFromAKey => '이 휴대폰에만 있는 키로 만들었어요.\n*이 단어는 다른 누구에게도 없어요.*';
 
   @override
-  String get onboardingGeneratedFromAKeyDesk => 'Made from a key only this computer holds.\n*No one else has these words.*';
+  String get onboardingGeneratedFromAKeyDesk => '이 컴퓨터에만 있는 키로 만들었어요.\n*이 단어는 다른 누구에게도 없어요.*';
 
   @override
-  String get onboardingTryAnother => 'Try another';
+  String get onboardingTryAnother => '다른 걸로';
 
   @override
-  String get onboardingUseThisName => 'Use this name →';
+  String get onboardingUseThisName => '이 이름 쓰기 →';
 
   @override
-  String get onboardingThreeWords => 'Three words. *Yours alone.*';
+  String get onboardingThreeWords => '세 단어. *오직 나만의 것.*';
 
   @override
-  String get onboardingContinue => 'Continue →';
+  String get onboardingContinue => '계속 →';
 
   @override
-  String get onboardingKryfoBuildsAPrivateRouteBefore => 'Kryfo builds a private route before it sends anything. While you are offline, messages wait and arrive when you are back.';
+  String get onboardingKryfoBuildsAPrivateRouteBefore => 'Kryfo는 무엇이든 보내기 전에 비공개 경로를 먼저 만들어요. 오프라인일 때는 메시지가 기다렸다가 돌아오면 도착해요.';
 
   @override
-  String get onboardingYourIdentityLivesOn => 'Your identity lives on this phone.\nBack it up in Settings when you\'re ready.';
+  String get onboardingYourIdentityLivesOn => '내 신원은 이 휴대폰에 있어요.\n준비되면 설정에서 백업하세요.';
 
   @override
-  String get onboardingYourIdentityLivesOnDesk => 'Your identity lives on this computer.\nBack it up in Settings when you\'re ready.';
+  String get onboardingYourIdentityLivesOnDesk => '내 신원은 이 컴퓨터에 있어요.\n준비되면 설정에서 백업하세요.';
 
   @override
-  String get onboardingSilentAndAtThe => 'Silent, at the bottom of the shade';
+  String get onboardingSilentAndAtThe => '무음, 알림창 맨 아래에';
 
   @override
-  String get onboardingItNeverBuzzesTurn => 'It never buzzes.\nTurn it off and messages wait until you open Kryfo.';
+  String get onboardingItNeverBuzzesTurn => '절대 진동하지 않아요.\n끄면 Kryfo를 열 때까지 메시지가 기다려요.';
 
   @override
-  String get onboardingGotIt => 'Got it →';
+  String get onboardingGotIt => '알겠어요 →';
 
   @override
-  String get onboardingEveryWayToAdd => 'Every way to add someone';
+  String get onboardingEveryWayToAdd => '연락처를 추가하는 모든 방법';
 
   @override
-  String get onboardingShowYourCodeSend => 'Show your code, share a link, or type their @name.';
+  String get onboardingShowYourCodeSend => '내 코드를 보여주거나, 링크를 공유하거나, 상대의 @이름을 입력하세요.';
 
   @override
-  String get onboardingScanTheirs => 'Scan theirs';
+  String get onboardingScanTheirs => '상대 코드 스캔';
 
   @override
-  String get onboardingPointTheCameraAt => 'Point the camera at their code';
+  String get onboardingPointTheCameraAt => '카메라를 상대의 코드에 대세요';
 
   @override
-  String get onboardingNotNowAddPeople => 'Not now · add people later';
+  String get onboardingNotNowAddPeople => '나중에 · 사람은 나중에 추가';
 
   @override
-  String get openLockedOpened => 'Opened';
+  String get openLockedOpened => '열림';
 
   @override
-  String get openLockedOpenALockedFile => 'Open a locked file';
+  String get openLockedOpenALockedFile => '잠긴 파일 열기';
 
   @override
-  String get openLockedCheckingThePassword => 'Checking the password';
+  String get openLockedCheckingThePassword => '비밀번호 확인 중';
 
   @override
-  String get openLockedOpening => 'Opening';
+  String get openLockedOpening => '여는 중';
 
   @override
-  String get openLockedFile => 'File';
+  String get openLockedFile => '파일';
 
   @override
-  String get openLockedOpenFile => 'Open file';
+  String get openLockedOpenFile => '파일 열기';
 
   @override
-  String get openLockedTypeThePassword => 'Type the password.';
+  String get openLockedTypeThePassword => '비밀번호를 입력하세요.';
 
   @override
-  String get openLockedItOpensOnThis => 'It opens on this phone.';
+  String get openLockedItOpensOnThis => '이 휴대폰에서 열려요.';
 
   @override
-  String get openLockedItOpensOnThisDesk => 'It opens on this computer.';
+  String get openLockedItOpensOnThisDesk => '이 컴퓨터에서 열려요.';
 
   @override
-  String get openLockedLockedFile => 'Locked file';
+  String get openLockedLockedFile => '잠긴 파일';
 
   @override
   String openLockedFromFiles(Object prettySize) {
-    return '$prettySize · from Files';
+    return '$prettySize · ‘파일’에서';
   }
 
   @override
-  String get openLockedFromFiles2 => 'From Files';
+  String get openLockedFromFiles2 => '‘파일’에서';
 
   @override
-  String get openLockedPassword => 'Password';
+  String get openLockedPassword => '비밀번호';
 
   @override
-  String get openLockedThePasswordIsChecked => 'The password is checked first. Only then does Kryfo ask where to put the opened file, and it goes straight there.';
+  String get openLockedThePasswordIsChecked => '비밀번호를 먼저 확인해요. 그다음에야 Kryfo가 열린 파일을 어디에 둘지 묻고, 파일은 곧장 그곳으로 가요.';
 
   @override
-  String get openLockedOpened2 => 'Opened.';
+  String get openLockedOpened2 => '열렸어요.';
 
   @override
-  String get openLockedSavedWhereYouChose => 'Saved where you chose.';
+  String get openLockedSavedWhereYouChose => '고른 곳에 저장했어요.';
 
   @override
-  String get pairCodePairingCode => 'Pairing code';
+  String get pairCodePairingCode => '페어링 코드';
 
   @override
-  String get pairCodeShowACode => 'Show a code';
+  String get pairCodeShowACode => '코드 보여주기';
 
   @override
-  String get pairCodeEnterOne => 'Enter one';
+  String get pairCodeEnterOne => '코드 입력';
 
   @override
-  String get pairCodeLooking => 'Looking…';
+  String get pairCodeLooking => '찾는 중…';
 
   @override
-  String get pairCodeNothingThereYetTrying => 'Nothing there yet · trying again';
+  String get pairCodeNothingThereYetTrying => '아직 없어요 · 다시 시도 중';
 
   @override
-  String get pairCodeNothingAtThatCode => 'Nothing at that code. It may have burned, or they have not shared it yet.';
+  String get pairCodeNothingAtThatCode => '그 코드에는 아무것도 없어요. 이미 사라졌거나 상대가 아직 공유하지 않았을 수 있어요.';
 
   @override
-  String get pairCodeUnreached => 'Couldn\'t reach the relays. Try again in a moment.';
+  String get pairCodeUnreached => '릴레이에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get fastRoomsWaitForTor => 'Rooms, pairing codes and first contacts always go through Tor, also on Fast. They work as soon as Tor connects.';
+  String get fastRoomsWaitForTor => '방, 페어링 코드, 첫 연락은 빠름 모드에서도 항상 Tor를 거쳐요. Tor가 연결되면 바로 쓸 수 있어요.';
 
   @override
-  String get pairCodeFailed => 'That didn\'t work. Try again.';
+  String get pairCodeFailed => '잘 안 됐어요. 다시 시도해 주세요.';
 
   @override
-  String get pairCodeAddThem => 'Add them';
+  String get pairCodeAddThem => '추가하기';
 
   @override
-  String get pairCodeKeyNumber => 'Key number';
+  String get pairCodeKeyNumber => '키 번호';
 
   @override
-  String get pairCodeNotAdded => 'Not added. Ask them for a new code.';
+  String get pairCodeNotAdded => '추가하지 않았어요. 상대에게 새 코드를 부탁하세요.';
 
   @override
-  String get pairCodeEightDigits => 'Eight digits';
+  String get pairCodeEightDigits => '여덟 자리 숫자';
 
   @override
-  String get pairCodeTypeTheEightDigits => 'Type the eight digits they read out.';
+  String get pairCodeTypeTheEightDigits => '상대가 읽어 준 여덟 자리 숫자를 입력하세요.';
 
   @override
-  String get pairCodeOldCode => 'That code is from an older Kryfo. Both phones need Kryfo 0.6 or newer.';
+  String get pairCodeOldCode => '이전 버전 Kryfo의 코드예요. 두 휴대폰 모두 Kryfo 0.6 이상이 필요해요.';
 
   @override
-  String get pairCodeOldCodeDesk => 'That code is from an older Kryfo. Both devices need Kryfo 0.6 or newer.';
+  String get pairCodeOldCodeDesk => '이전 버전 Kryfo의 코드예요. 두 기기 모두 Kryfo 0.6 이상이 필요해요.';
 
   @override
-  String get pairCodeBothNeed06 => 'Both phones need Kryfo 0.6 or newer.';
+  String get pairCodeBothNeed06 => '두 휴대폰 모두 Kryfo 0.6 이상이 필요해요.';
 
   @override
-  String get pairCodeBothNeed06Desk => 'Both devices need Kryfo 0.6 or newer.';
+  String get pairCodeBothNeed06Desk => '두 기기 모두 Kryfo 0.6 이상이 필요해요.';
 
   @override
-  String get pairCodeWaitingForThem => 'Waiting for them…';
+  String get pairCodeWaitingForThem => '상대를 기다리는 중…';
 
   @override
-  String get pairCodeStillWaiting => 'Still waiting. If their screen says a wrong code was typed, check the digits together.';
+  String get pairCodeStillWaiting => '아직 기다리는 중이에요. 상대 화면에 잘못된 코드가 입력됐다고 나오면 숫자를 함께 확인하세요.';
 
   @override
-  String get pairCodeUnanswered => 'No answer came. Check the code with them and type it again.';
+  String get pairCodeUnanswered => '응답이 없었어요. 상대와 코드를 확인하고 다시 입력하세요.';
 
   @override
-  String get pairCodeTooManyTries => 'This code was tried three times. Ask them for a new one.';
+  String get pairCodeTooManyTries => '이 코드는 세 번 시도됐어요. 상대에게 새 코드를 부탁하세요.';
 
   @override
-  String get pairCodeRanOut => 'That code ran out. Ask them for a new one.';
+  String get pairCodeRanOut => '코드 시간이 끝났어요. 상대에게 새 코드를 부탁하세요.';
 
   @override
-  String get pairCodeMatched => 'The code matched. Add each other?';
+  String get pairCodeMatched => '코드가 맞아요. 서로 추가할까요?';
 
   @override
-  String get pairCodeNotThem => 'Not them';
+  String get pairCodeNotThem => '그 사람이 아님';
 
   @override
-  String get pairCodePanelReadEightDigitsOut => 'Read eight digits out loud and you add each other. Nothing else needs to change hands.';
+  String get pairCodePanelReadEightDigitsOut => '여덟 자리 숫자를 소리 내어 읽어 주면 서로 추가돼요. 다른 건 주고받을 필요가 없어요.';
 
   @override
-  String get pairCodePanelOrMakeACode => 'Or make a code to read out';
+  String get pairCodePanelOrMakeACode => '또는 읽어 줄 코드 만들기';
 
   @override
-  String get pairCodePanelTheyOpenKryfoEight => 'They open Kryfo, tap add, choose pairing code and type these eight digits. Make a new one for the next person.';
+  String get pairCodePanelTheyOpenKryfoEight => '상대가 Kryfo를 열고 추가를 탭한 뒤 페어링 코드를 골라 이 여덟 자리 숫자를 입력해요. 다음 사람에게는 새 코드를 만드세요.';
 
   @override
-  String get pairCodePanelWrongTyped => 'A wrong code was typed. Read it out again, slowly.';
+  String get pairCodePanelWrongTyped => '잘못된 코드가 입력됐어요. 천천히 다시 읽어 주세요.';
 
   @override
-  String get pairCodePanelThreeWrong => 'A wrong code was typed three times, so this one stopped. Make a new one.';
+  String get pairCodePanelThreeWrong => '잘못된 코드가 세 번 입력돼서 이 코드는 멈췄어요. 새 코드를 만드세요.';
 
   @override
-  String get pairCodePanelNotAdded => 'Not added. Make a new code when they\'re ready.';
+  String get pairCodePanelNotAdded => '추가하지 않았어요. 상대가 준비되면 새 코드를 만드세요.';
 
   @override
-  String get panicSetupThoseWereDifferentFrom => 'Those were different. From the top.';
+  String get panicSetupThoseWereDifferentFrom => '서로 달라요. 처음부터 다시 해요.';
 
   @override
-  String get panicSetupOnceMore => 'Once more';
+  String get panicSetupOnceMore => '한 번 더';
 
   @override
-  String get panicSetupTheSameFourDigits => 'The same digits again';
+  String get panicSetupTheSameFourDigits => '같은 숫자를 한 번 더';
 
   @override
-  String get photoKnowsEverythingInside => 'Everything inside';
+  String get photoKnowsEverythingInside => '안에 든 모든 것';
 
   @override
-  String get photoKnowsVideo => 'Video';
+  String get photoKnowsVideo => '동영상';
 
   @override
-  String get photoKnowsPhoto => 'Photo';
+  String get photoKnowsPhoto => '사진';
 
   @override
-  String get photoKnowsVideoCleaner => 'Video cleaner';
+  String get photoKnowsVideoCleaner => '동영상 정리';
 
   @override
-  String get photoKnowsPhotoCleaner => 'Photo cleaner';
+  String get photoKnowsPhotoCleaner => '사진 정리';
 
   @override
-  String get photoKnowsRemoveAllOfIt => 'Remove all of it';
+  String get photoKnowsRemoveAllOfIt => '모두 제거';
 
   @override
-  String get photoKnowsKeepItAsIt => 'Keep it as it is';
+  String get photoKnowsKeepItAsIt => '그대로 두기';
 
   @override
-  String get photoKnowsReadingTheFile => 'Reading the file';
+  String get photoKnowsReadingTheFile => '파일 읽는 중';
 
   @override
   String photoKnowsOf(Object prettySize, Object prettySize2) {
-    return '$prettySize of $prettySize2';
+    return '$prettySize / $prettySize2';
   }
 
   @override
-  String get photoKnowsEverythingStaysOnThis => 'Everything stays on this phone.';
+  String get photoKnowsEverythingStaysOnThis => '모든 것이 이 휴대폰 안에 남아요.';
 
   @override
-  String get photoKnowsEverythingStaysOnThisDesk => 'Everything stays on this computer.';
+  String get photoKnowsEverythingStaysOnThisDesk => '모든 것이 이 컴퓨터 안에 남아요.';
 
   @override
   String photoKnowsMapWithAPin(Object place) {
-    return 'Map with a pin. $place';
+    return '핀이 꽂힌 지도. $place';
   }
 
   @override
-  String get photoKnowsDrawnOffline => 'DRAWN OFFLINE';
+  String get photoKnowsDrawnOffline => '오프라인으로 그림';
 
   @override
   String photoKnowsShowEverything(Object title) {
-    return '$title. Show everything';
+    return '$title. 모두 보기';
   }
 
   @override
-  String get pinsAppLock => 'App lock';
+  String get pinsAppLock => '앱 잠금';
 
   @override
-  String get pinsYourPin => 'Your PIN';
+  String get pinsYourPin => '내 PIN';
 
   @override
-  String get commonOn => 'On';
+  String get commonOn => '켬';
 
   @override
-  String get commonOff => 'Off';
+  String get commonOff => '끔';
 
   @override
-  String get pinsOpensKryfoFourDigits => 'Opens Kryfo. Asked for when it comes to the front.';
+  String get pinsOpensKryfoFourDigits => 'Kryfo를 열어요. 앱이 앞으로 나올 때마다 물어봐요.';
 
   @override
-  String get pinsChangePin => 'Change PIN';
+  String get pinsChangePin => 'PIN 변경';
 
   @override
-  String get pinsSetAPin => 'Set a PIN';
+  String get pinsSetAPin => 'PIN 설정';
 
   @override
-  String get pinsTurnOff => 'Turn off';
+  String get pinsTurnOff => '끄기';
 
   @override
-  String get pinsTurnOffTheApp => 'Turn off the app lock?';
+  String get pinsTurnOffTheApp => '앱 잠금을 끌까요?';
 
   @override
-  String get pinsThePinGoesAnd => 'The PIN goes, and the wipe PIN and any hidden chats with it. Anyone holding your phone opens Kryfo as you.';
+  String get pinsThePinGoesAnd => 'PIN이 없어지고, 삭제 PIN과 숨긴 채팅도 함께 없어져요. 내 휴대폰을 든 사람은 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
-  String get pinsThePinGoesAndDesk => 'The PIN goes, and the wipe PIN and any hidden chats with it. Anyone at your computer opens Kryfo as you.';
+  String get pinsThePinGoesAndDesk => 'PIN이 없어지고, 삭제 PIN과 숨긴 채팅도 함께 없어져요. 내 컴퓨터 앞에 앉은 사람은 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
-  String get pinsUnlockWithFingerprint => 'Unlock with fingerprint';
+  String get pinsUnlockWithFingerprint => '지문으로 잠금 해제';
 
   @override
-  String get pinsFingerOpensDecoy => 'Off while a decoy PIN is set: a finger opens only the decoy.';
+  String get pinsFingerOpensDecoy => '위장 PIN이 설정된 동안은 꺼져 있어요: 지문은 위장만 열어요.';
 
   @override
-  String get pinsWipePin => 'Wipe PIN';
+  String get pinsWipePin => '삭제 PIN';
 
   @override
-  String get pinsNeedsAPinFirst => 'Needs a PIN first';
+  String get pinsNeedsAPinFirst => '먼저 PIN이 필요해요';
 
   @override
-  String get pinsSet => 'Set';
+  String get pinsSet => '설정됨';
 
   @override
-  String get pinsChangeWipePin => 'Change wipe PIN';
+  String get pinsChangeWipePin => '삭제 PIN 변경';
 
   @override
-  String get pinsRemove => 'Remove';
+  String get pinsRemove => '제거';
 
   @override
-  String get pinsRemoveTheWipePin => 'Remove the wipe PIN?';
+  String get pinsRemoveTheWipePin => '삭제 PIN을 제거할까요?';
 
   @override
-  String get pinsTheLockScreenKeeps => 'The lock screen keeps your PIN. The wipe PIN stops doing anything.';
+  String get pinsTheLockScreenKeeps => '잠금 화면은 내 PIN을 그대로 써요. 삭제 PIN은 더 이상 아무 일도 하지 않아요.';
 
   @override
   String profileCopied(Object what) {
-    return '$what copied';
+    return '$what 복사됨';
   }
 
   @override
-  String get profileProfile => 'Profile';
+  String get profileProfile => '프로필';
 
   @override
-  String get profileKryfoId => 'Your name';
+  String get profileKryfoId => '내 이름';
 
   @override
-  String get profileOnionAddress => 'Onion address';
+  String get profileOnionAddress => 'Onion 주소';
 
   @override
-  String get profileSupporterBadge => 'Supporter badge';
+  String get profileSupporterBadge => '서포터 배지';
 
   @override
   String profileYouAreAThank(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'You are a supporter. Thank you.',
-        'patron': 'You are a patron. Thank you.',
-        'guardian': 'You are a guardian. Thank you.',
-        'other': 'You are a supporter. Thank you.',
+        'supporter': '서포터가 되어 주셨어요. 고마워요.',
+        'patron': '후원자가 되어 주셨어요. 고마워요.',
+        'guardian': '수호자가 되어 주셨어요. 고마워요.',
+        'other': '서포터가 되어 주셨어요. 고마워요.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get profileShowMyBadge => 'Show my badge';
+  String get profileShowMyBadge => '내 배지 보이기';
 
   @override
-  String get profileOnMyOwnScreens => 'On my own screens';
+  String get profileOnMyOwnScreens => '내 화면에서';
 
   @override
-  String get profileLetContactsSeeIt => 'Let contacts see it';
+  String get profileLetContactsSeeIt => '연락처에게 보이기';
 
   @override
-  String get profileOffByDefault => 'Off by default';
+  String get profileOffByDefault => '기본은 꺼짐';
 
   @override
-  String get profileShareConnect => 'Share & connect';
+  String get profileShareConnect => '공유하고 추가하기';
 
   @override
-  String get profileMyKryfoCode => 'My Kryfo code';
+  String get profileMyKryfoCode => '내 Kryfo 코드';
 
   @override
-  String get profileAddContact => 'Add contact';
+  String get profileAddContact => '연락처 추가';
 
   @override
-  String get profileGiveAgain => 'Give again';
+  String get profileGiveAgain => '다시 후원하기';
 
   @override
-  String get profileSupportKryfo => 'Support Kryfo';
+  String get profileSupportKryfo => 'Kryfo 후원';
 
   @override
-  String get profileKryfoRunsOnWhat => 'Kryfo runs on what people give';
+  String get profileKryfoRunsOnWhat => 'Kryfo는 사람들의 후원으로 운영돼요';
 
   @override
-  String get profileKeepKryfoIndependent => 'Keep Kryfo independent';
+  String get profileKeepKryfoIndependent => 'Kryfo를 독립적으로 지켜 주세요';
 
   @override
-  String get qrLink => 'Link';
+  String get qrLink => '링크';
 
   @override
-  String get qrYourLinkAsTyped => 'Your link as typed · no tracking redirect';
+  String get qrYourLinkAsTyped => '입력한 링크 그대로 · 추적 리디렉션 없음';
 
   @override
-  String get qrText => 'Text';
+  String get qrText => '텍스트';
 
   @override
-  String get qrStaysInTheCode => 'Stays in the code · no server holds it';
+  String get qrStaysInTheCode => '코드 안에만 담겨요 · 어떤 서버도 보관하지 않아요';
 
   @override
   String get qrWiFi => 'Wi-Fi';
 
   @override
-  String get qrMadeOnThisPhone => 'Made on this phone · no website saw the password';
+  String get qrMadeOnThisPhone => '이 휴대폰에서 만들었어요 · 어떤 웹사이트도 비밀번호를 보지 않았어요';
 
   @override
-  String get qrMadeOnThisPhoneDesk => 'Made on this computer · no website saw the password';
+  String get qrMadeOnThisPhoneDesk => '이 컴퓨터에서 만들었어요 · 어떤 웹사이트도 비밀번호를 보지 않았어요';
 
   @override
-  String get qrNetworkName => 'Network name';
+  String get qrNetworkName => '네트워크 이름';
 
   @override
-  String get qrPassword => 'Password';
+  String get qrPassword => '비밀번호';
 
   @override
-  String get qrContact => 'Contact';
+  String get qrContact => '연락처';
 
   @override
-  String get qrOnlyWhatYouType => 'Only what you type · nothing from your contacts';
+  String get qrOnlyWhatYouType => '입력한 내용만 · 연락처에서는 아무것도 가져오지 않아요';
 
   @override
-  String get qrName => 'Name';
+  String get qrName => '이름';
 
   @override
-  String get qrPhone => 'Phone';
+  String get qrPhone => '전화';
 
   @override
-  String get qrEmail => 'Email';
+  String get qrEmail => '이메일';
 
   @override
-  String get qrOpensTheirMailApp => 'Opens their mail app · nothing sent from here';
+  String get qrOpensTheirMailApp => '상대의 메일 앱을 열어요 · 여기서는 아무것도 보내지 않아요';
 
   @override
-  String get qrTo => 'To';
+  String get qrTo => '받는 사람';
 
   @override
-  String get qrSubject => 'Subject';
+  String get qrSubject => '제목';
 
   @override
-  String get qrANumberNothingElse => 'A number · nothing else';
+  String get qrANumberNothingElse => '번호만 · 다른 건 없음';
 
   @override
-  String get qrNumber => 'Number';
+  String get qrNumber => '번호';
 
   @override
   String get qrSms => 'SMS';
 
   @override
-  String get qrOpensTheirMessagesApp => 'Opens their messages app · nothing sent from here';
+  String get qrOpensTheirMessagesApp => '상대의 메시지 앱을 열어요 · 여기서는 아무것도 보내지 않아요';
 
   @override
-  String get qrMessage => 'Message';
+  String get qrMessage => '메시지';
 
   @override
-  String get qrLocation => 'Location';
+  String get qrLocation => '위치';
 
   @override
-  String get qrCoordinatesOnlyNoMap => 'Coordinates only · no map service asked';
+  String get qrCoordinatesOnlyNoMap => '좌표만 · 지도 서비스에 묻지 않아요';
 
   @override
-  String get qrLatitude => 'Latitude';
+  String get qrLatitude => '위도';
 
   @override
-  String get qrLongitude => 'Longitude';
+  String get qrLongitude => '경도';
 
   @override
   String get qrBitcoin => 'Bitcoin';
 
   @override
-  String get qrAddressAndAmountNo => 'Address and amount · no payment site in between';
+  String get qrAddressAndAmountNo => '주소와 금액 · 중간에 결제 사이트 없음';
 
   @override
-  String get qrAddress => 'Address';
+  String get qrAddress => '주소';
 
   @override
-  String get qrAmountInBtc => 'Amount in BTC';
+  String get qrAmountInBtc => '금액(BTC)';
 
   @override
-  String get qrInk => 'Ink';
+  String get qrInk => '잉크';
 
   @override
-  String get qrAmber => 'Amber';
+  String get qrAmber => '호박색';
 
   @override
-  String get qrViolet => 'Violet';
+  String get qrViolet => '바이올렛';
 
   @override
-  String get qrCouldNotDrawThe => 'Could not draw the image.';
+  String get qrCouldNotDrawThe => '이미지를 만들 수 없어요.';
 
   @override
-  String get qrSavedToYourGallery => 'Saved to your gallery';
+  String get qrSavedToYourGallery => '갤러리에 저장했어요';
 
   @override
-  String get qrCouldNotSaveIt => 'Could not save it. Check the phone has room.';
+  String get qrCouldNotSaveIt => '저장할 수 없어요. 휴대폰에 공간이 있는지 확인하세요.';
 
   @override
-  String get qrCouldNotSaveItDesk => 'Could not save it. Check the computer has room.';
+  String get qrCouldNotSaveItDesk => '저장할 수 없어요. 컴퓨터에 공간이 있는지 확인하세요.';
 
   @override
-  String get qrNoAppOnThis => 'No app on this phone took the image.';
+  String get qrNoAppOnThis => '이 휴대폰에서 이미지를 받은 앱이 없어요.';
 
   @override
-  String get qrTooMuchForOne => 'Too much for one code. Make it shorter.';
+  String get qrTooMuchForOne => '코드 하나에 담기엔 너무 많아요. 줄여 주세요.';
 
   @override
-  String get qrThisIsALot => 'This is a lot for one code. Older cameras may not read it.';
+  String get qrThisIsALot => '코드 하나에 담기엔 많은 편이에요. 오래된 카메라는 못 읽을 수 있어요.';
 
   @override
-  String get qrPrivateQrCode => 'Private QR code';
+  String get qrPrivateQrCode => '비공개 QR 코드';
 
   @override
-  String get qrColour => 'Colour';
+  String get qrColour => '색상';
 
   @override
-  String get qrCopiedItLeavesThe => 'Copied. It leaves the clipboard in a minute';
+  String get qrCopiedItLeavesThe => '복사됨. 1분 뒤 클립보드에서 지워져요';
 
   @override
-  String get qrSecurity => 'Security';
+  String get qrSecurity => '보안';
 
   @override
-  String get qrNone => 'None';
+  String get qrNone => '없음';
 
   @override
-  String get qrSaveImage => 'Save image';
+  String get qrSaveImage => '이미지 저장';
 
   @override
   String qrColour2(Object name) {
-    return '$name colour';
+    return '$name 색';
   }
 
   @override
-  String get qrTypeBelowAndThe => 'Type below and the\ncode draws itself';
+  String get qrTypeBelowAndThe => '아래에 입력하면\n코드가 저절로 그려져요';
 
   @override
-  String get qrQrCode => 'QR code';
+  String get qrQrCode => 'QR 코드';
 
   @override
-  String get qrHidePassword => 'Hide password';
+  String get qrHidePassword => '비밀번호 숨기기';
 
   @override
-  String get qrShowPassword => 'Show password';
+  String get qrShowPassword => '비밀번호 보기';
 
   @override
-  String get qrCopyPassword => 'Copy password';
+  String get qrCopyPassword => '비밀번호 복사';
 
   @override
-  String get requestsSentAnAttachment => 'Sent an attachment';
+  String get requestsSentAnAttachment => '첨부 파일을 보냈어요';
 
   @override
-  String get requestsWantsToConnect => 'Wants to connect';
+  String get requestsWantsToConnect => '연결하고 싶어 해요';
 
   @override
-  String get requestsAccepted => 'Accepted';
+  String get requestsAccepted => '수락됨';
 
   @override
   String requestsBlock(Object id) {
-    return 'Block $id?';
+    return '$id님을 차단할까요?';
   }
 
   @override
-  String get requestsNothingMoreFromThem => 'Nothing more from them reaches you. Their request and its messages go.';
+  String get requestsNothingMoreFromThem => '이 사람에게서는 더 이상 아무것도 오지 않아요. 요청과 그 메시지는 지워져요.';
 
   @override
-  String get requestsRequests => 'Requests';
+  String get requestsRequests => '요청';
 
   @override
-  String get requestsNoRequests => 'No requests';
+  String get requestsNoRequests => '요청 없음';
 
   @override
-  String get requestsMessagesFromPeopleYou => 'Messages from people you have not added show up here first.';
+  String get requestsMessagesFromPeopleYou => '추가하지 않은 사람의 메시지는 먼저 여기에 표시돼요.';
 
   @override
-  String get commonAccept => 'Accept';
+  String get commonAccept => '수락';
 
   @override
-  String get requestsDecline => 'Decline';
+  String get requestsDecline => '거절';
 
   @override
-  String get restoreThatFileIsNot => 'That file is not a Kryfo backup';
+  String get restoreThatFileIsNot => '그 파일은 Kryfo 백업이 아니에요';
 
   @override
-  String get restoreThisFileIsDamaged => 'This file is damaged and cannot be read';
+  String get restoreThisFileIsDamaged => '이 파일은 손상돼서 읽을 수 없어요';
 
   @override
-  String get restoreTypeThePassphraseThe => 'Type the passphrase the file was made with';
+  String get restoreTypeThePassphraseThe => '파일을 만들 때 쓴 암호 문구를 입력하세요';
 
   @override
-  String get restoreReplaceTheAccountOn => 'Replace the account on this phone?';
+  String get restoreReplaceTheAccountOn => '이 휴대폰의 계정을 바꿀까요?';
 
   @override
-  String get restoreReplaceTheAccountOnDesk => 'Replace the account on this computer?';
+  String get restoreReplaceTheAccountOnDesk => '이 컴퓨터의 계정을 바꿀까요?';
 
   @override
-  String get restoreWhatIsHereNow => 'What is here now, its identity, contacts and messages, goes. The file takes its place. This cannot be undone.';
+  String get restoreWhatIsHereNow => '지금 여기 있는 것, 즉 신원과 연락처, 메시지는 사라지고 파일의 내용으로 바뀌어요. 되돌릴 수 없어요.';
 
   @override
-  String get restoreReplaceIt => 'Replace it';
+  String get restoreReplaceIt => '바꾸기';
 
   @override
   String restoreCouldNotBeReleased(Object mine) {
-    return '@$mine could not be released';
+    return '@$mine 이름을 해제할 수 없었어요';
   }
 
   @override
   String restoreTheRegistryDidNot(Object mine) {
-    return 'The registry did not answer. If you go on, @$mine stays pointed at the identity this phone is about to lose. Anyone who adds it will be writing to nobody, and the name cannot be claimed again. Better to get online and try once more.';
+    return '등록처가 응답하지 않았어요. 계속하면 @$mine 이름은 이 휴대폰이 곧 잃게 될 신원을 계속 가리켜요. 그 이름을 추가하는 사람은 아무에게도 닿지 않는 메시지를 쓰게 되고, 그 이름은 다시 등록할 수 없어요. 온라인 상태에서 한 번 더 시도하는 게 좋아요.';
   }
 
   @override
   String restoreTheRegistryDidNotDesk(Object mine) {
-    return 'The registry did not answer. If you go on, @$mine stays pointed at the identity this computer is about to lose. Anyone who adds it will be writing to nobody, and the name cannot be claimed again. Better to get online and try once more.';
+    return '등록처가 응답하지 않았어요. 계속하면 @$mine 이름은 이 컴퓨터가 곧 잃게 될 신원을 계속 가리켜요. 그 이름을 추가하는 사람은 아무에게도 닿지 않는 메시지를 쓰게 되고, 그 이름은 다시 등록할 수 없어요. 온라인 상태에서 한 번 더 시도하는 게 좋아요.';
   }
 
   @override
-  String get restoreRestoreAnyway => 'Restore anyway';
+  String get restoreRestoreAnyway => '그래도 복원';
 
   @override
-  String get restoreNotYet => 'Not yet';
+  String get restoreNotYet => '아직 아니요';
 
   @override
-  String get restoreRestored => 'Restored';
+  String get restoreRestored => '복원됨';
 
   @override
   String restoreKryfoWillCloseNow(Object haloId) {
-    return 'Kryfo will close now. Tap the icon to reopen as $haloId.';
+    return 'Kryfo가 이제 닫혀요. 아이콘을 누르면 $haloId 신원으로 다시 열려요.';
   }
 
   @override
   String restoreKryfoWillCloseNowDesk(Object haloId) {
-    return 'Kryfo will close now. Start it again to open as $haloId.';
+    return 'Kryfo가 이제 닫혀요. 다시 시작하면 $haloId 신원으로 열려요.';
   }
 
   @override
-  String get restorePrivacyKept => 'Your privacy settings come back with it. PINs never travel: set them again in Settings.';
+  String get restorePrivacyKept => '개인정보 설정도 함께 돌아와요. PIN은 옮겨지지 않으니 설정에서 다시 정하세요.';
 
   @override
-  String get restoreCheckProtections => 'Settings aren\'t kept in a backup. Once Kryfo reopens, check Your protections in Settings.';
+  String get restoreCheckProtections => '설정은 백업에 들어 있지 않아요. Kryfo가 다시 열리면 설정에서 ‘내 보호 기능’을 확인하세요.';
 
   @override
-  String get restoreReopenKryfo => 'Reopen Kryfo';
+  String get restoreReopenKryfo => 'Kryfo 다시 열기';
 
   @override
-  String get restoreTheRestoreDidNot => 'The restore did not finish. Nothing was changed';
+  String get restoreTheRestoreDidNot => '복원이 끝나지 않았어요. 아무것도 바뀌지 않았어요';
 
   @override
-  String get restoreKryfoClosesRestoreAgain => 'Part of what was here is already replaced. Kryfo will close now. Open it again and restore the file once more.';
+  String get restoreKryfoClosesRestoreAgain => '여기 있던 것 중 일부는 이미 바뀌었어요. Kryfo가 이제 닫혀요. 다시 열고 파일을 한 번 더 복원하세요.';
 
   @override
-  String get restoreThisIdentity => 'this identity';
+  String get restoreThisIdentity => '이 신원';
 
   @override
-  String get restoreMoveYourKryfoHere => 'Move your Kryfo here';
+  String get restoreMoveYourKryfoHere => '내 Kryfo를 여기로 옮기기';
 
   @override
   String restoreThisBackupIsRestoring(Object name) {
-    return 'This backup is $name. Restoring it moves that identity to this device.';
+    return '이 백업은 $name님의 것이에요. 복원하면 그 신원이 이 기기로 옮겨져요.';
   }
 
   @override
   String restoreThisBackupMadeOn(Object name, Object date, Object time) {
-    return 'This backup is $name, made on $date at $time. Restoring it moves that identity to this device.';
+    return '이 백업은 $name님의 것이고, $date $time에 만들어졌어요. 복원하면 그 신원이 이 기기로 옮겨져요.';
   }
 
   @override
   String restoreItHoldsOfPhotos(Object mb) {
-    return 'It holds $mb of photos, voice notes and files. This may take a few minutes. Keep the app open.';
+    return '사진, 음성 메모, 파일이 $mb 들어 있어요. 몇 분 걸릴 수 있어요. 앱을 열어 두세요.';
   }
 
   @override
-  String get restoreWhatFollows => 'What follows';
+  String get restoreWhatFollows => '옮겨지는 것';
 
   @override
-  String get restoreYourNameYourCode => 'Your name, your code, and every contact.';
+  String get restoreYourNameYourCode => '내 이름, 내 코드, 모든 연락처.';
 
   @override
-  String get restoreEveryConversationBackTo => 'Every conversation, back to the start.';
+  String get restoreEveryConversationBackTo => '모든 대화, 처음부터.';
 
   @override
-  String get restoreYourPhotosVoiceNotes => 'Your photos, voice notes and files.';
+  String get restoreYourPhotosVoiceNotes => '사진, 음성 메모, 파일.';
 
   @override
   String restoreYourPhotosVoiceNotesCount(int count) {
@@ -4523,111 +4494,111 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Your photos, voice notes and files · $countString.',
+      other: '사진, 음성 메모, 파일 · $countString개.',
     );
     return '$_temp0';
   }
 
   @override
-  String get restoreYourOnionAddressSo => 'Your onion address, so people who reach you directly keep reaching you.';
+  String get restoreYourOnionAddressSo => '내 onion 주소. 나에게 직접 연락하는 사람은 계속 나에게 닿아요.';
 
   @override
-  String get restoreAnythingSentToYou => 'Anything sent to you while the old phone was off, for fourteen days after it was sent.';
+  String get restoreAnythingSentToYou => '이전 휴대폰이 꺼져 있는 동안 나에게 온 것. 보낸 뒤 14일까지.';
 
   @override
-  String get restoreAnythingSentToYouDesk => 'Anything sent to you while the old device was off, for fourteen days after it was sent.';
+  String get restoreAnythingSentToYouDesk => '이전 기기가 꺼져 있는 동안 나에게 온 것. 보낸 뒤 14일까지.';
 
   @override
-  String get restoreYourSupporterBadgeIf => 'Your supporter badge, if you have one.';
+  String get restoreYourSupporterBadgeIf => '서포터 배지(있다면).';
 
   @override
-  String get restoreWhatDoesnT => 'What doesn\'t';
+  String get restoreWhatDoesnT => '옮겨지지 않는 것';
 
   @override
-  String get restoreTheOldPhoneStops => 'The old phone stops receiving the moment you send anything from here. The first message you send from this device is the last one the old phone can follow, and anything that reaches it after that is unreadable there and isn\'t waiting for you here either.';
+  String get restoreTheOldPhoneStops => '여기서 무언가를 보내는 순간 이전 휴대폰은 더 이상 받지 않아요. 이 기기에서 처음 보내는 메시지가 이전 휴대폰이 따라갈 수 있는 마지막 메시지이고, 그 뒤에 이전 휴대폰에 오는 것은 거기서 읽을 수 없고 여기서 기다리지도 않아요.';
 
   @override
-  String get restoreTheOldPhoneStopsDesk => 'The old device stops receiving the moment you send anything from here. The first message you send from this computer is the last one the old device can follow, and anything that reaches it after that is unreadable there and isn\'t waiting for you here either.';
+  String get restoreTheOldPhoneStopsDesk => '여기서 무언가를 보내는 순간 이전 기기는 더 이상 받지 않아요. 이 컴퓨터에서 처음 보내는 메시지가 이전 기기가 따라갈 수 있는 마지막 메시지이고, 그 뒤에 이전 기기에 오는 것은 거기서 읽을 수 없고 여기서 기다리지도 않아요.';
 
   @override
-  String get restoreIfThePhoneThis => 'If the phone this file came from is still in use, stop using Kryfo on it before you carry on. Two phones on one Kryfo lose messages on both.';
+  String get restoreIfThePhoneThis => '이 파일을 만든 휴대폰을 아직 쓰고 있다면, 계속하기 전에 그 휴대폰에서 Kryfo 사용을 멈추세요. 하나의 Kryfo를 휴대폰 두 대에서 쓰면 양쪽 모두에서 메시지를 잃어요.';
 
   @override
-  String get restoreIfThePhoneThisDesk => 'If the device this file came from is still in use, stop using Kryfo on it before you carry on. Two devices on one Kryfo lose messages on both.';
+  String get restoreIfThePhoneThisDesk => '이 파일을 만든 기기를 아직 쓰고 있다면, 계속하기 전에 그 기기에서 Kryfo 사용을 멈추세요. 하나의 Kryfo를 기기 두 대에서 쓰면 양쪽 모두에서 메시지를 잃어요.';
 
   @override
-  String get restoreNotificationsNeedSettingUp => 'Notifications need setting up again on this device.';
+  String get restoreNotificationsNeedSettingUp => '이 기기에서 알림을 다시 설정해야 해요.';
 
   @override
-  String get restoreDeletedComeBack => 'Chats you deleted after this backup was made come back with it, and those contacts may see that you set up Kryfo again.';
+  String get restoreDeletedComeBack => '이 백업을 만든 뒤에 삭제한 채팅도 함께 돌아오고, 그 연락처는 내가 Kryfo를 다시 설정한 걸 알 수 있어요.';
 
   @override
-  String get restoreRoomsMayShow => 'Burner rooms may show messages that were removed, for a few days.';
+  String get restoreRoomsMayShow => '일회용 방에는 지워진 메시지가 며칠 동안 보일 수 있어요.';
 
   @override
-  String get restoreMoveItHere => 'Move it here';
+  String get restoreMoveItHere => '여기로 옮기기';
 
   @override
-  String get restoreNotNow => 'Not now';
+  String get restoreNotNow => '나중에';
 
   @override
-  String get restoreRestore => 'Restore';
+  String get restoreRestore => '복원';
 
   @override
-  String get restoreFromABackupFile => 'From a backup file';
+  String get restoreFromABackupFile => '백업 파일에서';
 
   @override
-  String get restoreABackupBringsBack => 'A backup brings back your identity and your contacts, and the messages that were on the phone when the file was made. Anything said since is not in it.';
+  String get restoreABackupBringsBack => '백업으로 돌아오는 건 내 신원과 연락처, 그리고 파일을 만들 때 휴대폰에 있던 메시지예요. 그 뒤에 나눈 이야기는 들어 있지 않아요.';
 
   @override
-  String get restoreABackupBringsBackDesk => 'A backup brings back your identity and your contacts, and the messages that were on the device when the file was made. Anything said since is not in it.';
+  String get restoreABackupBringsBackDesk => '백업으로 돌아오는 건 내 신원과 연락처, 그리고 파일을 만들 때 기기에 있던 메시지예요. 그 뒤에 나눈 이야기는 들어 있지 않아요.';
 
   @override
-  String get restoreTheFile => 'The file';
+  String get restoreTheFile => '파일';
 
   @override
-  String get restorePickTheBackupFile => 'Pick the backup file';
+  String get restorePickTheBackupFile => '백업 파일 선택';
 
   @override
-  String get restoreThePassphrase => 'The passphrase';
+  String get restoreThePassphrase => '암호 문구';
 
   @override
-  String get restoreTheOneTheFile => 'The one the file was made with';
+  String get restoreTheOneTheFile => '파일을 만들 때 쓴 것';
 
   @override
-  String get restoreWhatComesBack => 'What comes back';
+  String get restoreWhatComesBack => '돌아오는 것';
 
   @override
-  String get restoreChecking => 'Checking…';
+  String get restoreChecking => '확인 중…';
 
   @override
-  String get restoreCheckTheFile => 'Check the file';
+  String get restoreCheckTheFile => '파일 확인';
 
   @override
-  String get restoreReleasingYourHandle => 'Releasing your handle…';
+  String get restoreReleasingYourHandle => '사용자 이름 해제 중…';
 
   @override
   String restoreMoving(Object progress) {
-    return 'Moving… $progress';
+    return '옮기는 중… $progress';
   }
 
   @override
-  String get restoreRestoring => 'Restoring…';
+  String get restoreRestoring => '복원 중…';
 
   @override
-  String get restoreNotThisOne => 'Not this one';
+  String get restoreNotThisOne => '이게 아니에요';
 
   @override
-  String get restoreStopRestore => 'Stop the restore';
+  String get restoreStopRestore => '복원 중지';
 
   @override
-  String get restoreDateUnknown => 'Date unknown';
+  String get restoreDateUnknown => '날짜 모름';
 
   @override
-  String get restoreAnIdentity => 'An identity';
+  String get restoreAnIdentity => '신원';
 
   @override
-  String get restoreMessagesSentOrReceived => 'Messages sent or received after that date are not in this file.';
+  String get restoreMessagesSentOrReceived => '그 날짜 뒤에 주고받은 메시지는 이 파일에 없어요.';
 
   @override
   String restoreGb(Object bytes) {
@@ -4640,25 +4611,25 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get roomCreateCouldNotCreateThe => 'Could not create the room';
+  String get roomCreateCouldNotCreateThe => '방을 만들 수 없어요';
 
   @override
-  String get roomCreateBurnerRoom => 'Burner room';
+  String get roomCreateBurnerRoom => '일회용 방';
 
   @override
-  String get roomCreateARoomThatEnds => 'A room that ends. Everyone joins under a key made for it, and when it ends nothing is left on any phone.';
+  String get roomCreateARoomThatEnds => '끝이 있는 방이에요. 모두 이 방만을 위해 만든 키로 들어오고, 방이 끝나면 어느 휴대폰에도 아무것도 남지 않아요.';
 
   @override
-  String get roomCreateARoomThatEndsDesk => 'A room that ends. Everyone joins under a key made for it, and when it ends nothing is left on any device.';
+  String get roomCreateARoomThatEndsDesk => '끝이 있는 방이에요. 모두 이 방만을 위해 만든 키로 들어오고, 방이 끝나면 어느 기기에도 아무것도 남지 않아요.';
 
   @override
-  String get roomCreateRoomName => 'Room name';
+  String get roomCreateRoomName => '방 이름';
 
   @override
-  String get roomCreateEndsAfter => 'Ends after';
+  String get roomCreateEndsAfter => '끝나는 시간';
 
   @override
-  String get roomCreateMemberCap => 'Member cap';
+  String get roomCreateMemberCap => '인원 제한';
 
   @override
   String roomCreateNoOnePastThe(int count) {
@@ -4668,7 +4639,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'No one past the first $countString',
+      other: '처음 $countString명 이후로는 아무도 못 들어와요',
     );
     return '$_temp0';
   }
@@ -4681,534 +4652,534 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Off. Anyone with the link, up to $countString',
+      other: '끔. 링크가 있는 누구나, 최대 $countString명',
     );
     return '$_temp0';
   }
 
   @override
   String roomCreateThisRoomAndEverything(Object expiryWords) {
-    return 'This room and everything in it disappears in $expiryWords';
+    return '이 방과 그 안의 모든 것은 $expiryWords 뒤에 사라져요';
   }
 
   @override
-  String get roomCreateCreating => 'Creating...';
+  String get roomCreateCreating => '만드는 중…';
 
   @override
-  String get roomCreateCreateRoom => 'Create room';
+  String get roomCreateCreateRoom => '방 만들기';
 
   @override
-  String get roomLinkSendTheRoomTo => 'Send the room to';
+  String get roomLinkSendTheRoomTo => '방을 보낼 사람';
 
   @override
-  String get roomLinkTheyWillKnowThis => 'They will know this room came from you. Inside it they are a key like everyone else.';
+  String get roomLinkTheyWillKnowThis => '상대는 이 방이 나에게서 왔다는 걸 알게 돼요. 방 안에서는 상대도 다른 모두처럼 하나의 키예요.';
 
   @override
-  String get roomLinkNoContactsYet => 'No contacts yet';
+  String get roomLinkNoContactsYet => '아직 연락처가 없어요';
 
   @override
   String roomLinkEndsIn(Object time) {
-    return 'Ends in $time';
+    return '$time 뒤 끝나요';
   }
 
   @override
-  String get roomLinkAnyoneWithThisCan => 'Anyone with this can join until the room ends. They come in under a key made for this room, and see nothing sent before they arrived.';
+  String get roomLinkAnyoneWithThisCan => '이게 있는 사람은 누구나 방이 끝날 때까지 들어올 수 있어요. 이 방만을 위해 만든 키로 들어오고, 들어오기 전에 보낸 것은 아무것도 볼 수 없어요.';
 
   @override
-  String get roomLinkRoomLinkCopied => 'Room link copied';
+  String get roomLinkRoomLinkCopied => '방 링크 복사됨';
 
   @override
-  String get roomLinkSendToAContact => 'Send to a contact';
+  String get roomLinkSendToAContact => '연락처에 보내기';
 
   @override
-  String get roomLinkCopyRoomLink => 'Copy room link';
+  String get roomLinkCopyRoomLink => '방 링크 복사';
 
   @override
-  String get savedVoiceNote => 'Voice note';
+  String get savedVoiceNote => '음성 메모';
 
   @override
-  String get savedPhoto => 'Photo';
+  String get savedPhoto => '사진';
 
   @override
-  String get savedSaved => 'Saved';
+  String get savedSaved => '저장됨';
 
   @override
-  String get savedNothingSavedYet => 'Nothing saved yet';
+  String get savedNothingSavedYet => '아직 저장한 게 없어요';
 
   @override
-  String get savedChatGone => 'That chat is no longer on this phone';
+  String get savedChatGone => '그 채팅은 이제 이 휴대폰에 없어요';
 
   @override
-  String get savedChatGoneDesk => 'That chat is no longer on this computer';
+  String get savedChatGoneDesk => '그 채팅은 이제 이 컴퓨터에 없어요';
 
   @override
-  String get savedLongPressAnyMessage => 'Long-press any message and tap save to keep it here.';
+  String get savedLongPressAnyMessage => '메시지를 길게 누르고 저장을 누르면 여기에 남겨 둘 수 있어요.';
 
   @override
-  String get savedViewInChat => 'View in chat';
+  String get savedViewInChat => '채팅에서 보기';
 
   @override
-  String get savedPhoto2 => 'Photo';
+  String get savedPhoto2 => '사진';
 
   @override
-  String get scanThatSNotA => 'That\'s not a Kryfo QR · keep pointing';
+  String get scanThatSNotA => 'Kryfo QR이 아니에요 · 계속 비춰 주세요';
 
   @override
-  String get scanScanAKryfoQr => 'Scan a Kryfo QR';
+  String get scanScanAKryfoQr => 'Kryfo QR 스캔';
 
   @override
-  String get scanFlash => 'Flash';
+  String get scanFlash => '플래시';
 
   @override
-  String get scanPointAtAKryfo => 'Point at a Kryfo QR · nothing leaves your phone';
+  String get scanPointAtAKryfo => 'Kryfo QR에 비춰 주세요 · 휴대폰 밖으로는 아무것도 나가지 않아요';
 
   @override
-  String get scanFromGallery => 'Choose from gallery';
+  String get scanFromGallery => '갤러리에서 선택';
 
   @override
-  String get scanChoosePicture => 'Choose a picture';
+  String get scanChoosePicture => '사진 선택';
 
   @override
-  String get scanQrFound => 'QR code found';
+  String get scanQrFound => 'QR 코드를 찾았어요';
 
   @override
-  String get scanPictureNoCode => 'No QR code in this picture. Try another one';
+  String get scanPictureNoCode => '이 사진에는 QR 코드가 없어요. 다른 사진으로 해 보세요';
 
   @override
-  String get scanPictureNotKryfo => 'That\'s a QR code, but not a Kryfo one';
+  String get scanPictureNotKryfo => 'QR 코드이긴 하지만 Kryfo 코드가 아니에요';
 
   @override
-  String get seenWhatWeCanSee => 'What we can see';
+  String get seenWhatWeCanSee => '우리가 볼 수 있는 것';
 
   @override
-  String get seenEveryMessengerClaimsPrivacy => 'Here is the list, by route, including the weak spots. Tap a row for the why.';
+  String get seenEveryMessengerClaimsPrivacy => '경로별 목록이에요. 약한 부분도 넣었어요. 이유는 각 줄을 눌러 보세요.';
 
   @override
-  String get seenHonestAboutTheLast => 'The last rows are what the app lock, the wipe PIN and encrypted storage are for, and no tool saves you from someone holding your open phone. The full threat model is in THREAT_MODEL.md in the repo, written against LINDDUN. The code is open, so you can check all of this yourself.';
+  String get seenHonestAboutTheLast => '마지막 몇 줄이 앱 잠금, 삭제 PIN, 암호화된 저장소가 있는 이유예요. 그리고 누군가 잠금이 풀린 휴대폰을 손에 쥐고 있다면 어떤 도구도 나를 지켜 줄 수 없어요. 전체 위협 모델은 저장소의 THREAT_MODEL.md에 있고, LINDDUN에 맞춰 썼어요. 코드가 공개되어 있으니 이 모든 걸 직접 확인할 수 있어요.';
 
   @override
-  String get seenHonestAboutTheLastDesk => 'The last rows are what the app lock, the wipe PIN and encrypted storage are for, and no tool saves you from someone sitting at your unlocked computer. The full threat model is in THREAT_MODEL.md in the repo, written against LINDDUN. The code is open, so you can check all of this yourself.';
+  String get seenHonestAboutTheLastDesk => '마지막 몇 줄이 앱 잠금, 삭제 PIN, 암호화된 저장소가 있는 이유예요. 그리고 누군가 잠금이 풀린 내 컴퓨터 앞에 앉아 있다면 어떤 도구도 나를 지켜 줄 수 없어요. 전체 위협 모델은 저장소의 THREAT_MODEL.md에 있고, LINDDUN에 맞춰 썼어요. 코드가 공개되어 있으니 이 모든 걸 직접 확인할 수 있어요.';
 
   @override
-  String get seenHidden => 'Hidden';
+  String get seenHidden => '숨겨짐';
 
   @override
-  String get seenNever => 'Never';
+  String get seenNever => '못 봄';
 
   @override
-  String get seenOnDevice => 'On device';
+  String get seenOnDevice => '기기 안';
 
   @override
-  String get seenYours => 'Yours';
+  String get seenYours => '내 것';
 
   @override
-  String get seenUnaudited => 'Unaudited';
+  String get seenUnaudited => '감사 전';
 
   @override
-  String get seenWhoYouTalkTo => 'Who you talk to';
+  String get seenWhoYouTalkTo => '누구와 이야기하는지';
 
   @override
-  String get seenEachConversationGetsIts => 'Each conversation gets its own address, derived from both keys. A relay sees unrelated drop boxes, not a pair of people. On Fast our servers see your IP address on the drop boxes you use, and when both people in a chat use Fast, that two IP addresses share one.';
+  String get seenEachConversationGetsIts => '대화마다 양쪽 키에서 만든 고유 주소가 있어요. 릴레이에는 서로 관련 없는 드롭이 보일 뿐, 두 사람의 쌍은 보이지 않아요. 빠름에서는 내가 쓰는 드롭에서 내 IP 주소가 우리 서버에 보이고, 채팅의 두 사람이 모두 빠름을 쓰면 두 IP 주소가 드롭 하나를 함께 쓴다는 것도 보여요.';
 
   @override
-  String get seenWhatYouSay => 'What you say';
+  String get seenWhatYouSay => '무슨 말을 하는지';
 
   @override
-  String get seenEndToEndEncrypted => 'End to end encrypted with the signal double ratchet, then sealed again inside a gift wrap. We cannot read it.';
+  String get seenEndToEndEncrypted => 'Signal 더블 래칫으로 종단 간 암호화한 뒤, gift wrap 안에 한 번 더 봉해요. 우리는 읽을 수 없어요.';
 
   @override
-  String get seenYourIpAddress => 'Your ip address';
+  String get seenYourIpAddress => '내 IP 주소';
 
   @override
-  String get seenYourContactGraph => 'Your contact graph';
+  String get seenYourContactGraph => '내 연락 관계';
 
   @override
-  String get seenKryfoDoesNotScan => 'Kryfo does not scan your contacts. No phone number exists here to leak. On Fast our servers could piece some of it together from which IP addresses share drop boxes. They keep no record of it.';
+  String get seenKryfoDoesNotScan => 'Kryfo는 내 연락처를 훑어보지 않아요. 여기에는 새어 나갈 전화번호도 없어요. 빠름에서는 어떤 IP 주소들이 드롭을 함께 쓰는지로 우리 서버가 그 일부를 짜 맞출 수 있어요. 서버는 그 기록을 남기지 않아요.';
 
   @override
-  String get seenIntroducer => 'Introducer';
+  String get seenIntroducer => '소개한 사람';
 
   @override
-  String get seenWhenAContactIntroduces => 'When a contact introduces you to someone, that contact learns the two of you are now connected. Nobody else does. The relay sees ciphertext, and no server ever sees the graph.';
+  String get seenWhenAContactIntroduces => '연락처 중 누군가 나를 다른 사람에게 소개하면, 그 연락처는 두 사람이 이제 연결됐다는 걸 알게 돼요. 다른 누구도 몰라요. 릴레이에는 암호문만 보이고, 어떤 서버도 연락 관계를 보지 못해요.';
 
   @override
-  String get seenTheScamShield => 'The scam shield';
+  String get seenTheScamShield => '사기 방지';
 
   @override
-  String get seenScamShieldRequestsOnly => 'Runs on your phone with rules that ship in the app. No network, no list downloads. It reads only message requests from strangers, never what a contact or a group sends you.';
+  String get seenScamShieldRequestsOnly => '앱에 들어 있는 규칙으로 내 휴대폰 안에서 돌아가요. 네트워크도, 목록 다운로드도 없어요. 모르는 사람의 메시지 요청만 읽고, 연락처나 그룹이 보낸 건 절대 읽지 않아요.';
 
   @override
-  String get seenScamShieldRequestsOnlyDesk => 'Runs on your computer with rules that ship in the app. No network, no list downloads. It reads only message requests from strangers, never what a contact or a group sends you.';
+  String get seenScamShieldRequestsOnlyDesk => '앱에 들어 있는 규칙으로 내 컴퓨터 안에서 돌아가요. 네트워크도, 목록 다운로드도 없어요. 모르는 사람의 메시지 요청만 읽고, 연락처나 그룹이 보낸 건 절대 읽지 않아요.';
 
   @override
-  String get seenBurnerRooms => 'Burner rooms';
+  String get seenBurnerRooms => '일회용 방';
 
   @override
-  String get seenRoomKeys => 'Room keys';
+  String get seenRoomKeys => '방 키';
 
   @override
-  String get seenYouJoinARoom => 'You join a room under a key made for it, so the people inside learn nothing that works elsewhere. Late joiners get no history. At expiry the keys, the messages and the media are destroyed.';
+  String get seenYouJoinARoom => '방에는 그 방만을 위해 만든 키로 들어가서, 안에 있는 사람들은 다른 곳에서 쓸 수 있는 건 아무것도 알 수 없어요. 늦게 들어온 사람은 이전 기록을 받지 못해요. 기한이 끝나면 키, 메시지, 미디어가 파기돼요.';
 
   @override
-  String get seenLinkPreviews => 'Link previews';
+  String get seenLinkPreviews => '링크 미리보기';
 
   @override
-  String get seenOverTor => 'Over Tor';
+  String get seenOverTor => 'Tor 경유';
 
   @override
-  String get seenAPreviewIsFetched => 'A preview is fetched by the sender, over Tor, and travels inside the encrypted message. The receiving phone makes no request. The website learns that someone using Tor asked for a page, and nothing else. No image is ever loaded, and a stranger\'s link stays plain text.';
+  String get seenAPreviewIsFetched => '미리보기는 보내는 사람이 Tor를 통해 가져와서, 암호화된 메시지 안에 넣어 보내요. 받는 휴대폰은 아무 요청도 하지 않아요. 웹사이트는 Tor를 쓰는 누군가가 페이지를 요청했다는 것만 알아요. 이미지는 절대 불러오지 않고, 모르는 사람이 보낸 링크는 일반 텍스트로 남아요.';
 
   @override
-  String get seenAPreviewIsFetchedDesk => 'A preview is fetched by the sender, over Tor, and travels inside the encrypted message. The receiving device makes no request. The website learns that someone using Tor asked for a page, and nothing else. No image is ever loaded, and a stranger\'s link stays plain text.';
+  String get seenAPreviewIsFetchedDesk => '미리보기는 보내는 사람이 Tor를 통해 가져와서, 암호화된 메시지 안에 넣어 보내요. 받는 기기는 아무 요청도 하지 않아요. 웹사이트는 Tor를 쓰는 누군가가 페이지를 요청했다는 것만 알아요. 이미지는 절대 불러오지 않고, 모르는 사람이 보낸 링크는 일반 텍스트로 남아요.';
 
   @override
-  String get seenASeizedUnlockedPhone => 'A seized unlocked phone';
+  String get seenASeizedUnlockedPhone => '잠금이 풀린 채 빼앗긴 휴대폰';
 
   @override
-  String get seenASeizedUnlockedPhoneDesk => 'A seized unlocked computer';
+  String get seenASeizedUnlockedPhoneDesk => '잠금이 풀린 채 빼앗긴 컴퓨터';
 
   @override
-  String get seenIfSomeoneHoldsYour => 'If someone holds your phone open, they read your messages. The app lock, wipe PIN and encrypted storage help before that point, not after it.';
+  String get seenIfSomeoneHoldsYour => '누군가 잠금이 풀린 내 휴대폰을 쥐고 있다면, 그 사람은 내 메시지를 읽어요. 앱 잠금, 삭제 PIN, 암호화된 저장소는 그 전에 도움이 되지, 그 뒤에는 아니에요.';
 
   @override
-  String get seenIfSomeoneHoldsYourDesk => 'If someone sits at your unlocked computer, they read your messages. The app lock, wipe PIN and encrypted storage help before that point, not after it.';
+  String get seenIfSomeoneHoldsYourDesk => '누군가 잠금이 풀린 내 컴퓨터 앞에 앉아 있다면, 그 사람은 내 메시지를 읽어요. 앱 잠금, 삭제 PIN, 암호화된 저장소는 그 전에 도움이 되지, 그 뒤에는 아니에요.';
 
   @override
-  String get seenTheCryptoItself => 'The crypto itself';
+  String get seenTheCryptoItself => '암호 자체';
 
   @override
-  String get seenTheRatchetAndStorage => 'The ratchet and storage layers are standard. The layer joining them is ours and no one independent has reviewed it. It is alpha software.';
+  String get seenTheRatchetAndStorage => '래칫과 저장소 계층은 표준이에요. 둘을 잇는 계층은 우리가 만든 것이고, 독립적인 검토를 받지 않았어요. 알파 버전 소프트웨어예요.';
 
   @override
-  String get seenFast => 'Fast';
+  String get seenFast => '빠름';
 
   @override
-  String get settingsWipeKryfo => 'Wipe Kryfo?';
+  String get settingsWipeKryfo => 'Kryfo를 완전히 지울까요?';
 
   @override
-  String get settingsIdentityMessagesContactsAnd => 'Identity, messages, contacts and settings on this phone. Gone for good unless you have a backup.';
+  String get settingsIdentityMessagesContactsAnd => '이 휴대폰의 신원, 메시지, 연락처, 설정. 백업이 없으면 영영 사라져요.';
 
   @override
-  String get settingsIdentityMessagesContactsAndDesk => 'Identity, messages, contacts and settings on this computer. Gone for good unless you have a backup.';
+  String get settingsIdentityMessagesContactsAndDesk => '이 컴퓨터의 신원, 메시지, 연락처, 설정. 백업이 없으면 영영 사라져요.';
 
   @override
-  String get commonContinue => 'Continue';
+  String get commonContinue => '계속';
 
   @override
   String settingsTypeWipeToConfirm(Object word) {
-    return 'Type \'$word\' to confirm';
+    return '확인하려면 ‘$word’ 입력';
   }
 
   @override
-  String get settingsTheLastStepNothing => 'The last step. Nothing survives it.';
+  String get settingsTheLastStepNothing => '마지막 단계예요. 아무것도 남지 않아요.';
 
   @override
-  String get settingsWipeWord => 'wipe';
+  String get settingsWipeWord => '삭제';
 
   @override
-  String get settingsWipeKryfo2 => 'Wipe Kryfo';
+  String get settingsWipeKryfo2 => 'Kryfo 완전 삭제';
 
   @override
-  String get settingsYourProtections => 'Your protections';
+  String get settingsYourProtections => '내 보호 기능';
 
   @override
-  String get settingsTorRouting => 'Tor routing';
+  String get settingsTorRouting => 'Tor 경로';
 
   @override
-  String get settingsOffFastMode => 'Off · fast mode';
+  String get settingsOffFastMode => '꺼짐 · 빠름 모드';
 
   @override
-  String get settingsAppLock => 'App lock';
+  String get settingsAppLock => '앱 잠금';
 
   @override
-  String get settingsBlockedByAndroid => 'Blocked by Android';
+  String get settingsBlockedByAndroid => 'Android가 차단함';
 
   @override
-  String get settingsSpeedPrivacy => 'Speed & privacy';
+  String get settingsSpeedPrivacy => '속도와 개인정보';
 
   @override
-  String get settingsFast => 'Fast';
+  String get settingsFast => '빠름';
 
   @override
-  String get settingsOnion3Hops => 'Onion · 3 hops';
+  String get settingsOnion3Hops => 'Onion · 3홉';
 
   @override
   String settingsPreviewHidden(Object deliveryModeName) {
-    return '$deliveryModeName · preview hidden';
+    return '$deliveryModeName · 미리보기 숨김';
   }
 
   @override
   String settingsPreviewShown(Object deliveryModeName) {
-    return '$deliveryModeName · preview shown';
+    return '$deliveryModeName · 미리보기 표시';
   }
 
   @override
-  String get settingsRunInBackground => 'Run in background';
+  String get settingsRunInBackground => '백그라운드에서 실행';
 
   @override
-  String get settingsSoMessagesArrive => 'So messages arrive';
+  String get settingsSoMessagesArrive => '메시지가 오도록';
 
   @override
-  String get settingsTransport => 'Transport';
+  String get settingsTransport => '전송';
 
   @override
-  String get settingsWhatTheNetworkIs => 'What the network is doing';
+  String get settingsWhatTheNetworkIs => '네트워크 상태';
 
   @override
-  String get settingsBlocked => 'Blocked';
+  String get settingsBlocked => '차단됨';
 
   @override
-  String get settingsAcceptIntroductions => 'Accept introductions';
+  String get settingsAcceptIntroductions => '소개 받기';
 
   @override
-  String get settingsFriendsCanIntroduceYou => 'Friends can introduce you to theirs';
+  String get settingsFriendsCanIntroduceYou => '친구가 나를 자기 친구에게 소개할 수 있어요';
 
   @override
-  String get settingsScamShield => 'Scam shield';
+  String get settingsScamShield => '사기 방지';
 
   @override
-  String get settingsScamShieldHint => 'Checked only on your phone, nothing leaves it';
+  String get settingsScamShieldHint => '내 휴대폰 안에서만 확인하고, 밖으로는 아무것도 나가지 않아요';
 
   @override
-  String get settingsScamShieldHintDesk => 'Checked only on your computer, nothing leaves it';
+  String get settingsScamShieldHintDesk => '내 컴퓨터 안에서만 확인하고, 밖으로는 아무것도 나가지 않아요';
 
   @override
-  String get typingNow => 'Typing';
+  String get typingNow => '입력 중';
 
   @override
-  String get settingsTypingIndicator => 'Typing indicator';
+  String get settingsTypingIndicator => '입력 중 표시';
 
   @override
-  String get settingsTypingIndicatorHint => 'You both see when the other is typing. It goes straight to them over Tor, never through a relay.';
+  String get settingsTypingIndicatorHint => '상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
 
   @override
-  String get settingsTypingOnionOnly => 'Available on the Onion route';
+  String get settingsTypingOnionOnly => 'Onion 경로에서 쓸 수 있어요';
 
   @override
-  String get settingsTypingBridgesOff => 'Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.';
+  String get settingsTypingBridgesOff => '브리지를 쓰는 동안은 꺼져요. 내 연결을 지켜보는 사람이 입력 신호를 맞춰 볼 수 있기 때문이에요. 브리지를 끄면 저절로 다시 켜져요.';
 
   @override
-  String get settingsLightTheme => 'Light theme';
+  String get settingsLightTheme => '밝은 테마';
 
   @override
-  String get settingsSameProtectionBrighter => 'Same protection, brighter';
+  String get settingsSameProtectionBrighter => '보호는 같고, 더 밝게';
 
   @override
-  String get settingsAppearance => 'Appearance';
+  String get settingsAppearance => '모양';
 
   @override
-  String get settingsAccentColour => 'Accent colour';
+  String get settingsAccentColour => '강조 색상';
 
   @override
-  String get settingsColoursAndWallpaper => 'Colours and wallpaper';
+  String get settingsColoursAndWallpaper => '색상과 배경화면';
 
   @override
-  String get settingsAppLock2 => 'App lock';
+  String get settingsAppLock2 => '앱 잠금';
 
   @override
-  String get settingsYourPinAndA => 'Your PIN and Advanced protection';
+  String get settingsYourPinAndA => '내 PIN과 고급 보호';
 
   @override
-  String get settingsPinWipePin => 'PIN · wipe PIN';
+  String get settingsPinWipePin => 'PIN · 삭제 PIN';
 
   @override
-  String get settingsBackUpIdentity => 'Back up identity';
+  String get settingsBackUpIdentity => '신원 백업';
 
   @override
-  String get settingsEncryptedFile => 'Encrypted file';
+  String get settingsEncryptedFile => '암호화된 파일';
 
   @override
-  String get settingsRestoreFromBackup => 'Restore from backup';
+  String get settingsRestoreFromBackup => '백업에서 복원';
 
   @override
-  String get settingsReplaceCurrent => 'Replace current';
+  String get settingsReplaceCurrent => '지금 것을 바꾸기';
 
   @override
-  String get settingsWhyKryfo => 'Why Kryfo';
+  String get settingsWhyKryfo => '왜 Kryfo인가요';
 
   @override
-  String get settingsHowItProtectsYou => 'How it protects you';
+  String get settingsHowItProtectsYou => '나를 지키는 방법';
 
   @override
-  String get settingsResetMyInviteLink => 'Reset my invite link';
+  String get settingsResetMyInviteLink => '내 초대 링크 재설정';
 
   @override
-  String get settingsOldLinksAndCodes => 'Old links and codes stop working, for everyone';
+  String get settingsOldLinksAndCodes => '이전 링크와 코드는 모두에게 더 이상 안 돼요';
 
   @override
-  String get settingsResetInviteLink => 'Reset invite link?';
+  String get settingsResetInviteLink => '초대 링크를 재설정할까요?';
 
   @override
-  String get settingsAnyoneWithAnOld => 'Anyone with an old code or link stops being able to reach you, on every route. People who have it but never used it will need a new one from you. Contacts, chats and history stay.';
+  String get settingsAnyoneWithAnOld => '이전 코드나 링크를 가진 사람은 어떤 경로로도 나에게 연락할 수 없게 돼요. 갖고 있지만 아직 쓰지 않은 사람은 나에게 새 것을 받아야 해요. 연락처, 채팅, 기록은 그대로예요.';
 
   @override
-  String get settingsReset => 'Reset';
+  String get settingsReset => '재설정';
 
   @override
-  String get settingsInviteResetShareThe => 'Invite reset · share the new code';
+  String get settingsInviteResetShareThe => '초대를 재설정했어요 · 새 코드를 공유하세요';
 
   @override
-  String get settingsWhatWeCanSee => 'What we can see';
+  String get settingsWhatWeCanSee => '우리가 볼 수 있는 것';
 
   @override
-  String get settingsTheHonestList => 'The honest list';
+  String get settingsTheHonestList => '솔직한 목록';
 
   @override
-  String get settingsVersion => 'Version';
+  String get settingsVersion => '버전';
 
   @override
-  String get settingsReportAnIssue => 'Report an issue';
+  String get settingsReportAnIssue => '문제 신고';
 
   @override
-  String get settingsReportInKryfo => 'Write in Kryfo';
+  String get settingsReportInKryfo => 'Kryfo에서 쓰기';
 
   @override
-  String get settingsReportInKryfoSub => 'The chat with Marios. You can write anonymously.';
+  String get settingsReportInKryfoSub => 'Marios와의 채팅이에요. 익명으로 쓸 수 있어요.';
 
   @override
-  String get settingsReportByEmail => 'Send an email';
+  String get settingsReportByEmail => '이메일 보내기';
 
   @override
-  String get settingsReportByEmailSub => 'gnosiworks@proton.me, from your mail app';
+  String get settingsReportByEmailSub => 'gnosiworks@proton.me, 메일 앱에서';
 
   @override
-  String get settingsBugOrSecurityFlaw => 'Bug or security flaw';
+  String get settingsBugOrSecurityFlaw => '버그나 보안 결함';
 
   @override
-  String get settingsOpenSource => 'Open source';
+  String get settingsOpenSource => '오픈 소스';
 
   @override
-  String get settingsLinkCopied => 'Link copied';
+  String get settingsLinkCopied => '링크 복사됨';
 
   @override
-  String get settingsTheOfflineMapIn => 'The offline map in Tools is drawn from Natural Earth (public domain). Town names are from GeoNames, geonames.org, under CC BY 4.0.';
+  String get settingsTheOfflineMapIn => '도구의 오프라인 지도는 Natural Earth(퍼블릭 도메인)로 그렸어요. 지명은 GeoNames(geonames.org)의 것이고 CC BY 4.0으로 제공돼요.';
 
   @override
-  String get settingsNotIndependentlyAuditedPre => 'Not independently audited. Alpha: good for testing, not yet for high-stakes use.';
+  String get settingsNotIndependentlyAuditedPre => '독립 감사를 받지 않았어요. 알파 버전: 테스트에는 좋지만, 위험이 큰 용도에는 아직 이르러요.';
 
   @override
-  String get settingsFollowTitle => 'Follow GnosiWorks (developer)';
+  String get settingsFollowTitle => 'GnosiWorks(개발자) 팔로우';
 
   @override
-  String get settingsFollowBrowserNote => 'Opens in your browser, outside Kryfo.';
+  String get settingsFollowBrowserNote => 'Kryfo 밖, 브라우저에서 열려요.';
 
   @override
-  String get settingsFollowOpen => 'Open';
+  String get settingsFollowOpen => '열기';
 
   @override
   String settingsFollowOn(Object name) {
-    return 'Follow on $name, outside Kryfo';
+    return '$name에서 팔로우, Kryfo 밖에서';
   }
 
   @override
-  String get settingsDangerZone => 'Danger zone';
+  String get settingsDangerZone => '위험 구역';
 
   @override
-  String get settingsWipeKryfoFromThis => 'Wipe Kryfo from this phone';
+  String get settingsWipeKryfoFromThis => '이 휴대폰에서 Kryfo 완전 삭제';
 
   @override
-  String get settingsWipeKryfoFromThisDesk => 'Wipe Kryfo from this computer';
+  String get settingsWipeKryfoFromThisDesk => '이 컴퓨터에서 Kryfo 완전 삭제';
 
   @override
-  String get toolsMoreTools => 'More tools';
+  String get toolsMoreTools => '다른 도구';
 
   @override
-  String get toolsMakeAPrivateQr => 'Make a private QR code';
+  String get toolsMakeAPrivateQr => '비공개 QR 코드 만들기';
 
   @override
-  String get toolsLinksWiFiContacts => 'Links, Wi-Fi, contacts and more. Made offline';
+  String get toolsLinksWiFiContacts => '링크, Wi-Fi, 연락처 등. 오프라인으로 만들어요';
 
   @override
-  String get toolsLockAFile => 'Lock a file';
+  String get toolsLockAFile => '파일 잠그기';
 
   @override
-  String get toolsWithAPasswordOpens => 'With a password. Opens anywhere with age';
+  String get toolsWithAPasswordOpens => '비밀번호로 잠가요. age가 있으면 어디서든 열려요';
 
   @override
-  String get toolsOpenALockedFile => 'Open a locked file';
+  String get toolsOpenALockedFile => '잠긴 파일 열기';
 
   @override
-  String get toolsAnyAgeFileSomeone => 'Any .age file someone sent you';
+  String get toolsAnyAgeFileSomeone => '누군가 보낸 .age 파일 무엇이든';
 
   @override
-  String get toolsWorksOfflineNoContacts => 'Works offline · no contacts needed';
+  String get toolsWorksOfflineNoContacts => '오프라인으로 작동 · 연락처 필요 없음';
 
   @override
-  String get toolsUsefulFrom => 'Useful from';
+  String get toolsUsefulFrom => '처음 1분부터';
 
   @override
-  String get toolsTheFirstMinute => 'the first minute.';
+  String get toolsTheFirstMinute => '쓸모 있어요.';
 
   @override
-  String get toolsEverythingHereHappensOn => 'Everything here happens on this phone. Nothing is uploaded, and nobody else has to be on Kryfo.';
+  String get toolsEverythingHereHappensOn => '여기서 하는 모든 일은 이 휴대폰 안에서 일어나요. 아무것도 업로드되지 않고, 다른 사람이 Kryfo를 쓸 필요도 없어요.';
 
   @override
-  String get toolsEverythingHereHappensOnDesk => 'Everything here happens on this computer. Nothing is uploaded, and nobody else has to be on Kryfo.';
+  String get toolsEverythingHereHappensOnDesk => '여기서 하는 모든 일은 이 컴퓨터 안에서 일어나요. 아무것도 업로드되지 않고, 다른 사람이 Kryfo를 쓸 필요도 없어요.';
 
   @override
-  String get toolsPhotoCleaner => 'Photo cleaner';
+  String get toolsPhotoCleaner => '사진 정리';
 
   @override
-  String get toolsRemovesHiddenInfo => 'Removes hidden info (metadata) like place, time and phone model';
+  String get toolsRemovesHiddenInfo => '장소, 시간, 휴대폰 모델 같은 숨은 정보(메타데이터)를 지워요';
 
   @override
-  String get toolsPickAPhotoAnd => 'Pick a photo or video to see what it gives away, then remove all of it with one tap. You can also share one to Kryfo from your gallery.';
+  String get toolsPickAPhotoAnd => '사진이나 동영상을 고르면 무엇이 드러나는지 보여 주고, 한 번 눌러 전부 지울 수 있어요. 갤러리에서 Kryfo로 공유해도 돼요.';
 
   @override
-  String get toolsPickAPhotoAndDesk => 'Pick a photo or video to see what it gives away, then remove all of it with one click. You can also drop one here, or paste it.';
+  String get toolsPickAPhotoAndDesk => '사진이나 동영상을 고르면 무엇이 드러나는지 보여 주고, 한 번 클릭해 전부 지울 수 있어요. 여기에 끌어다 놓거나 붙여넣어도 돼요.';
 
   @override
-  String get toolsPickAPhoto => 'Pick a photo';
+  String get toolsPickAPhoto => '사진 고르기';
 
   @override
-  String get toolsVideo => 'Video';
+  String get toolsVideo => '동영상';
 
   @override
-  String get transportTransport => 'Transport';
+  String get transportTransport => '전송';
 
   @override
-  String get transportNothingHereLeavesThe => 'Nothing here leaves the phone. It is the same state the engine uses to decide what to do.';
+  String get transportNothingHereLeavesThe => '여기 있는 건 휴대폰 밖으로 나가지 않아요. 엔진이 다음에 무엇을 할지 정할 때 쓰는 바로 그 상태예요.';
 
   @override
-  String get transportNothingHereLeavesTheDesk => 'Nothing here leaves the computer. It is the same state the engine uses to decide what to do.';
+  String get transportNothingHereLeavesTheDesk => '여기 있는 건 컴퓨터 밖으로 나가지 않아요. 엔진이 다음에 무엇을 할지 정할 때 쓰는 바로 그 상태예요.';
 
   @override
-  String get transportStayingAlive => 'Staying alive';
+  String get transportStayingAlive => '계속 실행';
 
   @override
-  String get transportCanSend => 'Can send';
+  String get transportCanSend => '보낼 수 있음';
 
   @override
-  String get commonYes => 'Yes';
+  String get commonYes => '예';
 
   @override
-  String get transportNotYet => 'Not yet';
+  String get transportNotYet => '아직';
 
   @override
-  String get transportOnline => 'Online';
+  String get transportOnline => '온라인';
 
   @override
-  String get transportOffline => 'Offline';
+  String get transportOffline => '오프라인';
 
   @override
-  String get transportQueuedToSend => 'Queued to send';
+  String get transportQueuedToSend => '보내기 대기';
 
   @override
-  String get transportOnionPublished => 'Onion published';
+  String get transportOnionPublished => 'Onion 게시됨';
 
   @override
   String transportYes(Object uploads) {
-    return 'Yes ($uploads)';
+    return '예($uploads)';
   }
 
   @override
   String transportTryingS(Object pubFor) {
-    return 'Trying ${pubFor}s';
+    return '$pubFor초째 시도 중';
   }
 
   @override
   String transportBenchedS(Object r) {
-    return 'Benched ${r}s';
+    return '$r초 쉬는 중';
   }
 
   @override
@@ -5219,109 +5190,108 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString fails',
-      one: '$countString fail',
+      other: '$countString회 실패',
     );
     return '$_temp0';
   }
 
   @override
-  String get transportOk => 'OK';
+  String get transportOk => '정상';
 
   @override
-  String get transportRelaySubscriptions => 'Relay subscriptions';
+  String get transportRelaySubscriptions => '릴레이 구독';
 
   @override
-  String get transportLastSent => 'Last sent';
+  String get transportLastSent => '마지막 보냄';
 
   @override
-  String get transportNever => 'Never';
+  String get transportNever => '없음';
 
   @override
   String transportSAgo(Object sx) {
-    return '${sx}s ago';
+    return '$sx초 전';
   }
 
   @override
-  String get transportLastReceived => 'Last received';
+  String get transportLastReceived => '마지막 받음';
 
   @override
   String transportSAgo2(Object rx) {
-    return '${rx}s ago';
+    return '$rx초 전';
   }
 
   @override
-  String get transportWithNoContactsThe => 'With no contacts the app subscribes to no relay addresses, so no message can reach you. Scan someone to fix it.';
+  String get transportWithNoContactsThe => '연락처가 없으면 앱이 어떤 릴레이 주소도 구독하지 않아서, 어떤 메시지도 나에게 올 수 없어요. 누군가의 코드를 스캔하면 해결돼요.';
 
   @override
-  String get transportWithNoContactsTheDesk => 'With no contacts the app subscribes to no relay addresses, so no message can reach you. Add someone to fix it.';
+  String get transportWithNoContactsTheDesk => '연락처가 없으면 앱이 어떤 릴레이 주소도 구독하지 않아서, 어떤 메시지도 나에게 올 수 없어요. 누군가를 추가하면 해결돼요.';
 
   @override
-  String get transportSendAnythingWaitingNow => 'Send anything waiting, now';
+  String get transportSendAnythingWaitingNow => '대기 중인 것 지금 보내기';
 
   @override
-  String get transportSending => 'Sending…';
+  String get transportSending => '보내는 중…';
 
   @override
-  String get transportNothingLeftWaiting => 'Nothing left waiting';
+  String get transportNothingLeftWaiting => '대기 중인 것이 없어요';
 
   @override
   String transportStillWaiting(Object count) {
-    return 'Still waiting: $count';
+    return '아직 대기 중: $count';
   }
 
   @override
-  String get transportOff => 'Off';
+  String get transportOff => '꺼짐';
 
   @override
-  String get transportStarting => 'Starting';
+  String get transportStarting => '시작 중';
 
   @override
-  String get transportBootstrapped => 'Bootstrapped';
+  String get transportBootstrapped => '시작 완료';
 
   @override
-  String get transportPublishingAddress => 'Publishing address';
+  String get transportPublishingAddress => '주소 게시 중';
 
   @override
-  String get transportReachable => 'Reachable';
+  String get transportReachable => '연결 가능';
 
   @override
-  String get transportOurRelayOnion => 'Our relay (onion)';
+  String get transportOurRelayOnion => '우리 릴레이(onion)';
 
   @override
-  String get transportNever2 => 'never';
+  String get transportNever2 => '없음';
 
   @override
-  String get transportJustNow => 'Just now';
+  String get transportJustNow => '방금';
 
   @override
   String transportMAgo(Object inMinutes) {
-    return '${inMinutes}m ago';
+    return '$inMinutes분 전';
   }
 
   @override
   String transportHAgo(Object inHours) {
-    return '${inHours}h ago';
+    return '$inHours시간 전';
   }
 
   @override
   String transportDAgo(Object inDays) {
-    return '${inDays}d ago';
+    return '$inDays일 전';
   }
 
   @override
   String transportM(Object inMinutes) {
-    return '${inMinutes}m';
+    return '$inMinutes분';
   }
 
   @override
   String transportHM(Object inHours, Object d) {
-    return '${inHours}h ${d}m';
+    return '$inHours시간 $d분';
   }
 
   @override
   String transportD(Object inDays) {
-    return '${inDays}d';
+    return '$inDays일';
   }
 
   @override
@@ -5330,134 +5300,134 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get transportYesCheckedJustNow => 'Yes · checked just now';
+  String get transportYesCheckedJustNow => '예 · 방금 확인함';
 
   @override
   String transportNoLast(Object ago) {
-    return 'No · last $ago';
+    return '아니요 · 마지막 $ago';
   }
 
   @override
-  String get transportLastMessageIn => 'Last message in';
+  String get transportLastMessageIn => '마지막 받은 메시지';
 
   @override
-  String get transportBatteryExemption => 'Battery exemption';
+  String get transportBatteryExemption => '배터리 최적화 예외';
 
   @override
-  String get transportUnknown => 'Unknown';
+  String get transportUnknown => '알 수 없음';
 
   @override
-  String get transportExempt => 'Exempt';
+  String get transportExempt => '예외됨';
 
   @override
-  String get transportNotExemptTapTo => 'Not exempt · tap to fix';
+  String get transportNotExemptTapTo => '예외 아님 · 눌러서 해결';
 
   @override
-  String get transportProcessUp => 'Process up';
+  String get transportProcessUp => '프로세스 실행 시간';
 
   @override
-  String get transportLastStop => 'Last stop';
+  String get transportLastStop => '마지막 중지';
 
   @override
-  String get transportStopKilled => 'Killed by the system';
+  String get transportStopKilled => '시스템이 강제 종료함';
 
   @override
-  String get transportStopLowMemory => 'Low memory';
+  String get transportStopLowMemory => '메모리 부족';
 
   @override
-  String get transportStopCrashed => 'Crashed';
+  String get transportStopCrashed => '비정상 종료';
 
   @override
-  String get transportStopNotResponding => 'Not responding';
+  String get transportStopNotResponding => '응답 없음';
 
   @override
-  String get transportStopByYou => 'Stopped by you';
+  String get transportStopByYou => '내가 중지함';
 
   @override
-  String get transportStopByPhone => 'Stopped by the phone';
+  String get transportStopByPhone => '휴대폰이 중지함';
 
   @override
-  String get transportStopBySecurityApp => 'Stopped by the security app';
+  String get transportStopBySecurityApp => '보안 앱이 중지함';
 
   @override
-  String get transportStopUpdated => 'Updated';
+  String get transportStopUpdated => '업데이트됨';
 
   @override
-  String get transportStopBySystem => 'Stopped by the system';
+  String get transportStopBySystem => '시스템이 중지함';
 
   @override
-  String get transportStopTooMuch => 'Used too much';
+  String get transportStopTooMuch => '너무 많이 사용함';
 
   @override
-  String get transportStopPermission => 'Permission changed';
+  String get transportStopPermission => '권한이 바뀜';
 
   @override
-  String get transportStopClosedItself => 'Closed itself';
+  String get transportStopClosedItself => '스스로 종료함';
 
   @override
-  String get transportStopOther => 'Stopped';
+  String get transportStopOther => '중지됨';
 
   @override
   String transportEngine(Object mb, Object mb2) {
-    return '$mb · engine $mb2';
+    return '$mb · 엔진 $mb2';
   }
 
   @override
-  String get transportLastRelayArrival => 'Last relay arrival';
+  String get transportLastRelayArrival => '마지막 릴레이 수신';
 
   @override
-  String get transportLastCheckIn => 'Last check-in';
+  String get transportLastCheckIn => '마지막 정기 확인';
 
   @override
-  String get transportNoneYet => 'None yet';
+  String get transportNoneYet => '아직 없음';
 
   @override
-  String get transportLastTorReconnect => 'Last Tor reconnect';
+  String get transportLastTorReconnect => '마지막 Tor 재연결';
 
   @override
-  String get transportCatchUpByRelay => 'Catch-up by relay';
+  String get transportCatchUpByRelay => '릴레이로 따라잡기';
 
   @override
-  String get transportControlPort => 'Control port';
+  String get transportControlPort => '제어 포트';
 
   @override
-  String get transportReconnects => 'Reconnects';
+  String get transportReconnects => '재연결';
 
   @override
-  String get transportWhyNetwork => 'Network change';
+  String get transportWhyNetwork => '네트워크 변경';
 
   @override
-  String get transportWhyHand => 'By hand';
+  String get transportWhyHand => '직접';
 
   @override
-  String get transportWhyRelays => 'No relay answered';
+  String get transportWhyRelays => '응답한 릴레이 없음';
 
   @override
-  String get transportWhyStall => 'Start stalled';
+  String get transportWhyStall => '시작이 멈춤';
 
   @override
-  String get transportWhyTorOff => 'Tor was off';
+  String get transportWhyTorOff => 'Tor가 꺼져 있었음';
 
   @override
-  String get transportWhyDialer => 'No relay for 3 minutes';
+  String get transportWhyDialer => '3분 동안 릴레이 없음';
 
   @override
-  String get transportWhyOnion => 'Back on onion';
+  String get transportWhyOnion => 'Onion으로 돌아옴';
 
   @override
-  String get transportWhyBridges => 'Bridge change';
+  String get transportWhyBridges => '브리지 변경';
 
   @override
-  String get transportWhyAuto => 'Automatic';
+  String get transportWhyAuto => '자동';
 
   @override
-  String get transportWhyOffline => 'No network';
+  String get transportWhyOffline => '네트워크 없음';
 
   @override
-  String get transportWhyCircuits => 'New circuits';
+  String get transportWhyCircuits => '새 회선';
 
   @override
-  String get transportWhyOther => 'Other';
+  String get transportWhyOther => '기타';
 
   @override
   String transportDialsTimeouts(int dials, int timeouts) {
@@ -5469,51 +5439,49 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       dials,
       locale: localeName,
-      other: '$dialsString dials',
-      one: '$dialsString dial',
+      other: '연결 $dialsString회',
     );
     String _temp1 = intl.Intl.pluralLogic(
       timeouts,
       locale: localeName,
-      other: '$timeoutsString timeouts',
-      one: '$timeoutsString timeout',
+      other: '시간 초과 $timeoutsString회',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get transportJobRuns => 'Job runs';
+  String get transportJobRuns => '작업 실행';
 
   @override
   String transportLast(Object jobRuns, Object ago) {
-    return '$jobRuns · last $ago';
+    return '$jobRuns · 마지막 $ago';
   }
 
   @override
-  String get transportQuietStretches => 'Quiet stretches';
+  String get transportQuietStretches => '조용했던 시간';
 
   @override
-  String get transportNone => 'None';
+  String get transportNone => '없음';
 
   @override
-  String get transportClearThisRecord => 'Clear this record';
+  String get transportClearThisRecord => '이 기록 지우기';
 
   @override
-  String get transportNothingYetThisProcess => 'Nothing yet this process';
+  String get transportNothingYetThisProcess => '이 프로세스에서는 아직 없음';
 
   @override
   String transportM2(Object mins) {
-    return '${mins}m';
+    return '$mins분';
   }
 
   @override
   String transportHM2(Object mins, Object mins2) {
-    return '${mins}h ${mins2}m';
+    return '$mins시간 $mins2분';
   }
 
   @override
   String transportTo(Object t, Object t2) {
-    return '$t to $t2';
+    return '$t~$t2';
   }
 
   @override
@@ -5524,110 +5492,110 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Vouched by $countString',
-      one: 'Vouched by',
+      other: '보증한 사람 $countString명',
+      one: '보증한 사람',
     );
     return '$_temp0';
   }
 
   @override
-  String get wallpaperAtmosphere => 'Atmosphere';
+  String get wallpaperAtmosphere => '분위기';
 
   @override
-  String get wallpaperJustForYouThey => 'Just for you. They see their own.';
+  String get wallpaperJustForYouThey => '나에게만 보여요. 상대는 자기 배경화면을 봐요.';
 
   @override
-  String get wallpaperYourPhoto => 'Your photo';
+  String get wallpaperYourPhoto => '내 사진';
 
   @override
-  String get wallpaperDefault => 'Default';
+  String get wallpaperDefault => '기본';
 
   @override
-  String get wallpaperDim => 'Dim wallpaper';
+  String get wallpaperDim => '배경화면 어둡게';
 
   @override
-  String get wallpaperNotSet => 'The wallpaper was not set. Try again.';
+  String get wallpaperNotSet => '배경화면을 설정하지 못했어요. 다시 시도해 주세요.';
 
   @override
-  String get wallpaperFromYourPhotos => 'From your photos';
+  String get wallpaperFromYourPhotos => '내 사진에서';
 
   @override
-  String get wallpaperKeepIt => 'Keep it';
+  String get wallpaperKeepIt => '이걸로 하기';
 
   @override
-  String get whyKryfoWhyKryfo => 'Why Kryfo';
+  String get whyKryfoWhyKryfo => '왜 Kryfo인가요';
 
   @override
-  String get whyKryfoKryfoKreeFoGreek => 'Kryfo · KREE-fo · greek for hidden.\nA quiet place to talk, built so no one is watching.';
+  String get whyKryfoKryfoKreeFoGreek => 'Kryfo · 크리포 · 그리스어로 ‘숨겨진’.\n아무도 지켜보지 않도록 만든, 조용히 이야기하는 곳.';
 
   @override
-  String get whyKryfoRoutedThroughTor => 'Routed through Tor';
+  String get whyKryfoRoutedThroughTor => 'Tor를 거쳐요';
 
   @override
-  String get whyKryfoByDefaultEveryMessage => 'By default every message travels through Tor, a chain of relays. No one, not us and not your network, can see who you talk to or where you are.';
+  String get whyKryfoByDefaultEveryMessage => '기본으로 모든 메시지는 릴레이 사슬인 Tor를 거쳐 가요. 우리도, 내 네트워크도, 그 누구도 내가 누구와 이야기하는지, 어디에 있는지 볼 수 없어요.';
 
   @override
-  String get whyKryfoEndToEndEncrypted => 'End-to-end encrypted';
+  String get whyKryfoEndToEndEncrypted => '종단 간 암호화';
 
   @override
-  String get whyKryfoMessagesAreSealedWith => 'Messages are sealed with keys only you and the person you are talking to hold. We cannot read them.';
+  String get whyKryfoMessagesAreSealedWith => '메시지는 나와 대화 상대만 가진 키로 봉해져요. 우리는 읽을 수 없어요.';
 
   @override
-  String get whyKryfoNoServersHoldingYour => 'No servers holding your life';
+  String get whyKryfoNoServersHoldingYour => '내 삶을 쥔 서버는 없어요';
 
   @override
-  String get whyKryfoNoAccountNoPhone => 'No account, no phone number, no central server storing your chats. They live on this phone, encrypted at rest.';
+  String get whyKryfoNoAccountNoPhone => '계정도, 전화번호도, 채팅을 저장하는 중앙 서버도 없어요. 채팅은 이 휴대폰에 암호화되어 저장돼요.';
 
   @override
-  String get whyKryfoNoAccountNoPhoneDesk => 'No account, no phone number, no central server storing your chats. They live on this computer, encrypted at rest.';
+  String get whyKryfoNoAccountNoPhoneDesk => '계정도, 전화번호도, 채팅을 저장하는 중앙 서버도 없어요. 채팅은 이 컴퓨터에 암호화되어 저장돼요.';
 
   @override
-  String get whyKryfoNothingLeaks => 'Nothing leaks';
+  String get whyKryfoNothingLeaks => '아무것도 새지 않아요';
 
   @override
-  String get whyKryfoNoReceiptsTyping => 'No read receipts, no contact list uploaded. Typing shows only to the person you write to, straight over Tor, never through a server. Most apps leak metadata. Kryfo is built not to.';
+  String get whyKryfoNoReceiptsTyping => '읽음 확인도 없고, 연락처 목록을 올리지도 않아요. 입력 중 표시는 대화 상대에게만, 서버를 거치지 않고 Tor로 바로 가요. 대부분의 앱은 메타데이터를 흘려요. Kryfo는 흘리지 않도록 만들었어요.';
 
   @override
-  String get whyKryfoVerifyItIsReally => 'Verify it is really them';
+  String get whyKryfoVerifyItIsReally => '정말 그 사람인지 확인';
 
   @override
-  String get whyKryfoCompareASafetyNumber => 'Compare a safety number in person or over a channel you trust, so you know no one is impersonating your contact.';
+  String get whyKryfoCompareASafetyNumber => '직접 만나거나 믿을 수 있는 경로로 안전 번호를 비교하면, 아무도 내 연락처인 척하고 있지 않다는 걸 알 수 있어요.';
 
   @override
-  String get whyKryfoTheHonestPart => 'The honest part';
+  String get whyKryfoTheHonestPart => '솔직하게 말하면';
 
   @override
-  String get whyKryfoKryfoIsPreAlpha => 'Kryfo is in alpha and has not been audited. The crypto is real but no outside expert has checked it yet, so do not rely on it yet where your safety depends on it.';
+  String get whyKryfoKryfoIsPreAlpha => 'Kryfo는 알파 버전이고 감사를 받지 않았어요. 암호는 진짜지만 아직 외부 전문가가 확인하지 않았으니, 내 안전이 걸린 곳에서는 아직 의지하지 마세요.';
 
   @override
-  String get cleanerLocation => 'Location';
+  String get cleanerLocation => '위치';
 
   @override
-  String get cleanerAlreadyBlankedByAndroid => 'already blanked by Android';
+  String get cleanerAlreadyBlankedByAndroid => 'Android가 이미 지움';
 
   @override
-  String get cleanerPhoneModel => 'Phone model';
+  String get cleanerPhoneModel => '휴대폰 모델';
 
   @override
-  String get cleanerTimeTaken => 'Time taken';
+  String get cleanerTimeTaken => '찍은 시간';
 
   @override
-  String get cleanerSerialNumber => 'Serial number';
+  String get cleanerSerialNumber => '일련번호';
 
   @override
-  String get cleanerOwnerName => 'Owner name';
+  String get cleanerOwnerName => '소유자 이름';
 
   @override
-  String get cleanerHiddenThumbnail => 'Hidden thumbnail';
+  String get cleanerHiddenThumbnail => '숨은 미리보기 이미지';
 
   @override
-  String get cleanerContentCredentials => 'Content credentials';
+  String get cleanerContentCredentials => '콘텐츠 자격 증명';
 
   @override
-  String get cleanerHdrLayer => 'HDR layer';
+  String get cleanerHdrLayer => 'HDR 레이어';
 
   @override
-  String get cleanerDataAfterThePicture => 'Data after the picture';
+  String get cleanerDataAfterThePicture => '사진 뒤의 데이터';
 
   @override
   String cleaner1OtherField(int count) {
@@ -5637,14 +5605,13 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString other fields',
-      one: '$countString other field',
+      other: '다른 항목 $countString개',
     );
     return '$_temp0';
   }
 
   @override
-  String get lockWordsFourRandomWordsBeat => 'Four random words beat one clever one.';
+  String get lockWordsFourRandomWordsBeat => '무작위 단어 네 개가 그럴듯한 단어 하나보다 강해요.';
 
   @override
   String lockWordsTooShortAtLeast(int count) {
@@ -5654,20 +5621,19 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Too short. At least $countString characters.',
-      one: 'Too short. At least $countString character.',
+      other: '너무 짧아요. $countString자 이상이어야 해요.',
     );
     return '$_temp0';
   }
 
   @override
-  String get lockWordsWeakWhoeverGetsThe => 'Weak. Whoever gets the file can guess as fast as they like.';
+  String get lockWordsWeakWhoeverGetsThe => '약함. 파일을 손에 넣은 사람은 원하는 만큼 빠르게 추측할 수 있어요.';
 
   @override
-  String get lockWordsFairLongerIsStronger => 'Fair. Longer is stronger.';
+  String get lockWordsFairLongerIsStronger => '보통. 길수록 강해요.';
 
   @override
-  String get lockWordsStrongFourRandomWords => 'Strong. Four random words beat one clever one.';
+  String get lockWordsStrongFourRandomWords => '강함. 무작위 단어 네 개가 그럴듯한 단어 하나보다 강해요.';
 
   @override
   String photoStoryKm(Object m) {
@@ -5682,71 +5648,70 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString metres',
-      one: '$countString metre',
+      other: '${countString}m',
     );
     return '$_temp0';
   }
 
   @override
-  String get photoStoryFarFromAnyTown => 'Far from any town';
+  String get photoStoryFarFromAnyTown => '어느 마을과도 먼 곳';
 
   @override
   String photoStoryNear(Object where) {
-    return 'Near $where';
+    return '$where 근처';
   }
 
   @override
   String photoStoryAboutKmFrom(Object near, Object where) {
-    return 'About $near km from $where';
+    return '$where에서 약 $near km';
   }
 
   @override
   String photoStoryS(Object s) {
-    return '$s s';
+    return '$s초';
   }
 
   @override
   String photoStory1S(Object s) {
-    return '1/$s s';
+    return '1/$s초';
   }
 
   @override
-  String get photoStoryNotAKindKryfo => 'Not a kind Kryfo can read.';
+  String get photoStoryNotAKindKryfo => 'Kryfo가 읽을 수 있는 종류가 아니에요.';
 
   @override
-  String get photoStorySoItWillNot => 'So it will not guess.';
+  String get photoStorySoItWillNot => '그래서 추측하지 않아요.';
 
   @override
-  String get photoStoryThisFileIsDamaged => 'This file is damaged or cut short.';
+  String get photoStoryThisFileIsDamaged => '이 파일은 손상됐거나 중간에 끊겼어요.';
 
   @override
-  String get photoStoryKryfoCouldNotRead => 'Kryfo could not read it to the end.';
+  String get photoStoryKryfoCouldNotRead => 'Kryfo가 끝까지 읽지 못했어요.';
 
   @override
-  String get photoStoryWhereItWasRecorded => 'Where it was recorded';
+  String get photoStoryWhereItWasRecorded => '녹화한 곳';
 
   @override
-  String get photoStoryWhereItWasTaken => 'Where it was taken';
+  String get photoStoryWhereItWasTaken => '찍은 곳';
 
   @override
   String photoStoryLocation(Object coordsLine) {
-    return 'Location: $coordsLine';
+    return '위치: $coordsLine';
   }
 
   @override
   String photoStoryHeightAboveTheSea(Object fix) {
-    return 'Height above the sea: $fix m';
+    return '해발 고도: $fix m';
   }
 
   @override
-  String get photoStoryLocationHiddenByAndroid => 'Location hidden by Android';
+  String get photoStoryLocationHiddenByAndroid => 'Android가 위치를 숨겼어요';
 
   @override
-  String get photoStoryAndroidBlanksItWhen => 'Android blanks it when a photo is picked this way. Sharing it to Kryfo from your gallery often keeps it. The one in your gallery may still have it.';
+  String get photoStoryAndroidBlanksItWhen => '이 방법으로 사진을 고르면 Android가 위치를 지워요. 갤러리에서 Kryfo로 공유하면 남아 있는 경우가 많아요. 갤러리에 있는 사진에는 아직 있을 수 있어요.';
 
   @override
-  String get photoStoryLocationBlankedByAndroid => 'Location: blanked by Android before Kryfo saw it';
+  String get photoStoryLocationBlankedByAndroid => '위치: Kryfo가 보기 전에 Android가 지움';
 
   @override
   String photoStoryF(Object r) {
@@ -5754,118 +5719,118 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get photoStoryWhatTookIt => 'What took it';
+  String get photoStoryWhatTookIt => '찍은 기기';
 
   @override
   String photoStoryPhoneOrCamera(Object phone) {
-    return 'Phone or camera: $phone';
+    return '휴대폰 또는 카메라: $phone';
   }
 
   @override
-  String get photoStoryWhenItWasRecorded => 'When it was recorded';
+  String get photoStoryWhenItWasRecorded => '녹화한 때';
 
   @override
-  String get photoStoryToTheSecondWith => 'To the second, with the time zone';
+  String get photoStoryToTheSecondWith => '초 단위까지, 시간대 포함';
 
   @override
-  String get photoStoryToTheSecond => 'To the second';
+  String get photoStoryToTheSecond => '초 단위까지';
 
   @override
   String photoStoryTime(Object dateFormat) {
-    return 'Time: $dateFormat';
+    return '시간: $dateFormat';
   }
 
   @override
-  String get photoStoryLens => 'Lens';
+  String get photoStoryLens => '렌즈';
 
   @override
   String photoStoryLens2(Object lens) {
-    return 'Lens: $lens';
+    return '렌즈: $lens';
   }
 
   @override
-  String get photoStorySoftware => 'Software';
+  String get photoStorySoftware => '소프트웨어';
 
   @override
   String photoStorySoftware2(Object software) {
-    return 'Software: $software';
+    return '소프트웨어: $software';
   }
 
   @override
-  String get photoStorySerialNumber => 'Serial number';
+  String get photoStorySerialNumber => '일련번호';
 
   @override
   String photoStorySerialNumber2(Object serial) {
-    return 'Serial number: $serial';
+    return '일련번호: $serial';
   }
 
   @override
-  String get photoStoryOwnerName => 'Owner name';
+  String get photoStoryOwnerName => '소유자 이름';
 
   @override
   String photoStoryOwner(Object r) {
-    return 'Owner: $r';
+    return '소유자: $r';
   }
 
   @override
-  String get photoStoryHiddenThumbnail => 'Hidden thumbnail';
+  String get photoStoryHiddenThumbnail => '숨은 미리보기 이미지';
 
   @override
-  String get photoStoryASmallCopyOf => 'A small copy of the picture inside the file. It can show what a crop removed';
+  String get photoStoryASmallCopyOf => '파일 안에 있는 사진의 작은 사본이에요. 잘라 낸 부분이 보일 수 있어요';
 
   @override
-  String get photoStoryMakerNotes => 'Maker notes';
+  String get photoStoryMakerNotes => '제조사 메모';
 
   @override
-  String get photoStoryMakerNotesABlock => 'Maker notes: a block only the maker can read';
+  String get photoStoryMakerNotesABlock => '제조사 메모: 제조사만 읽을 수 있는 데이터';
 
   @override
-  String get photoStoryEditingHistory => 'Editing history';
+  String get photoStoryEditingHistory => '편집 기록';
 
   @override
-  String get photoStoryXmpEditingHistoryAnd => 'XMP: editing history and tags';
+  String get photoStoryXmpEditingHistoryAnd => 'XMP: 편집 기록과 태그';
 
   @override
-  String get photoStoryCaptions => 'Captions';
+  String get photoStoryCaptions => '캡션';
 
   @override
-  String get photoStoryIptcCaptionsAndCredits => 'IPTC: captions and credits';
+  String get photoStoryIptcCaptionsAndCredits => 'IPTC: 캡션과 저작자 표시';
 
   @override
-  String get photoStoryComment => 'Comment';
+  String get photoStoryComment => '설명';
 
   @override
-  String get photoStoryAWrittenComment => 'A written comment';
+  String get photoStoryAWrittenComment => '적어 둔 설명';
 
   @override
-  String get photoStoryContentCredentials => 'Content credentials';
+  String get photoStoryContentCredentials => '콘텐츠 자격 증명';
 
   @override
-  String get photoStorySecondPicture => 'Second picture';
+  String get photoStorySecondPicture => '두 번째 사진';
 
   @override
-  String get photoStoryASecondPictureInside => 'A second picture inside the file';
+  String get photoStoryASecondPictureInside => '파일 안에 있는 두 번째 사진';
 
   @override
-  String get photoStoryMotionVideo => 'Motion video';
+  String get photoStoryMotionVideo => '모션 동영상';
 
   @override
-  String get photoStoryAShortVideoInside => 'A short video inside the file';
+  String get photoStoryAShortVideoInside => '파일 안에 있는 짧은 동영상';
 
   @override
-  String get photoStorySaveTime => 'Save time';
+  String get photoStorySaveTime => '저장 시간';
 
   @override
-  String get photoStoryTheTimeItWas => 'The time it was last saved';
+  String get photoStoryTheTimeItWas => '마지막으로 저장된 시간';
 
   @override
-  String get photoStoryTimeStamps => 'Time stamps';
+  String get photoStoryTimeStamps => '타임스탬프';
 
   @override
-  String get photoStoryCreationTimeStamps => 'Creation time stamps';
+  String get photoStoryCreationTimeStamps => '생성 시간 타임스탬프';
 
   @override
-  String get photoStoryDataAfterThePicture => 'Data after the picture';
+  String get photoStoryDataAfterThePicture => '사진 뒤의 데이터';
 
   @override
   String photoStoryDataAfterTheEnd(int count) {
@@ -5875,25 +5840,24 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Data after the end of the picture: $countString bytes',
-      one: 'Data after the end of the picture: $countString byte',
+      other: '사진이 끝난 뒤의 데이터: $countString바이트',
     );
     return '$_temp0';
   }
 
   @override
   String photoStoryTextField(Object k) {
-    return 'Text field: $k';
+    return '텍스트 항목: $k';
   }
 
   @override
   String photoStoryVideoTag(Object k) {
-    return 'Video tag: $k';
+    return '동영상 태그: $k';
   }
 
   @override
   String photoStoryAlso(Object k) {
-    return 'Also: $k';
+    return '그 밖에: $k';
   }
 
   @override
@@ -5904,8 +5868,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString camera settings (flash, focus, exposure)',
-      one: '$countString camera setting (flash, focus, exposure)',
+      other: '카메라 설정 $countString개(플래시, 초점, 노출)',
     );
     return '$_temp0';
   }
@@ -5918,111 +5881,110 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString more fields',
-      one: '$countString more field',
+      other: '항목 $countString개 더',
     );
     return '$_temp0';
   }
 
   @override
-  String get photoStoryCameraSettings => 'Camera settings';
+  String get photoStoryCameraSettings => '카메라 설정';
 
   @override
   String photoStoryAccurateToAbout(Object metres) {
-    return 'Accurate to about $metres.';
+    return '정확도 약 $metres.';
   }
 
   @override
-  String get photoStoryEnoughToFindThe => 'Enough to find the door.';
+  String get photoStoryEnoughToFindThe => '현관문까지 찾을 수 있어요.';
 
   @override
-  String get photoStoryEnoughToFindTheStreet => 'Enough to find the street.';
+  String get photoStoryEnoughToFindTheStreet => '거리까지 찾을 수 있어요.';
 
   @override
-  String get photoStoryEnoughToFindTheArea => 'Enough to find the area.';
+  String get photoStoryEnoughToFindTheArea => '동네까지 찾을 수 있어요.';
 
   @override
-  String get photoStoryItKnowsWhereYou => 'It knows where you were.';
+  String get photoStoryItKnowsWhereYou => '내가 어디 있었는지 알고 있어요.';
 
   @override
-  String get photoStoryDownToTheBuilding => 'Down to the building.';
+  String get photoStoryDownToTheBuilding => '건물까지 알 수 있어요.';
 
   @override
-  String get photoStoryAndroidHidTheLocation => 'Android hid the location.';
+  String get photoStoryAndroidHidTheLocation => 'Android가 위치를 숨겼어요.';
 
   @override
-  String get photoStoryTheOriginalMayStill => 'The original may still carry it.';
+  String get photoStoryTheOriginalMayStill => '원본에는 아직 있을 수 있어요.';
 
   @override
-  String get photoStoryNoLocationInThis => 'No location in this one.';
+  String get photoStoryNoLocationInThis => '이 사진에는 위치가 없어요.';
 
   @override
-  String get photoStoryItStillSaysPlenty => 'It still says plenty.';
+  String get photoStoryItStillSaysPlenty => '그래도 많은 걸 말해 줘요.';
 
   @override
-  String get photoStoryThisOneKnowsNothing => 'This one knows nothing.';
+  String get photoStoryThisOneKnowsNothing => '이 사진은 아무것도 몰라요.';
 
   @override
-  String get photoStoryNothingToRemove => 'Nothing to remove.';
+  String get photoStoryNothingToRemove => '지울 게 없어요.';
 
   @override
-  String get qrPayloadOpensALink => 'OPENS A LINK';
+  String get qrPayloadOpensALink => '링크 열기';
 
   @override
   String qrPayloadOpens(Object host) {
-    return 'OPENS $host';
+    return '$host 열기';
   }
 
   @override
-  String get qrPayloadShowsANote => 'SHOWS A NOTE';
+  String get qrPayloadShowsANote => '메모 보여 주기';
 
   @override
-  String get qrPayloadScanToJoin => 'SCAN TO JOIN';
+  String get qrPayloadScanToJoin => '스캔해서 연결';
 
   @override
   String qrPayloadScanToJoin2(Object oneLine) {
-    return 'SCAN TO JOIN · $oneLine';
+    return '스캔해서 연결 · $oneLine';
   }
 
   @override
-  String get qrPayloadANetworkNameIs => 'A network name is 32 characters at most.';
+  String get qrPayloadANetworkNameIs => '네트워크 이름은 최대 32자예요.';
 
   @override
-  String get qrPayloadAWiFiPassword => 'A Wi-Fi password has at least 8 characters.';
+  String get qrPayloadAWiFiPassword => 'Wi-Fi 비밀번호는 8자 이상이에요.';
 
   @override
-  String get qrPayloadSavesAContact => 'SAVES A CONTACT';
+  String get qrPayloadSavesAContact => '연락처 저장';
 
   @override
-  String get qrPayloadWritesAnEmail => 'WRITES AN EMAIL';
+  String get qrPayloadWritesAnEmail => '이메일 쓰기';
 
   @override
-  String get qrPayloadThatDoesNotLook => 'That does not look like an email address.';
+  String get qrPayloadThatDoesNotLook => '이메일 주소 같지 않아요.';
 
   @override
-  String get qrPayloadCallsANumber => 'CALLS A NUMBER';
+  String get qrPayloadCallsANumber => '전화 걸기';
 
   @override
-  String get qrPayloadWritesAText => 'WRITES A TEXT';
+  String get qrPayloadWritesAText => '문자 쓰기';
 
   @override
-  String get qrPayloadOpensAMap => 'OPENS A MAP';
+  String get qrPayloadOpensAMap => '지도 열기';
 
   @override
-  String get qrPayloadLatitudeRunsFrom90 => 'Latitude runs from -90 to 90, longitude from -180 to 180.';
+  String get qrPayloadLatitudeRunsFrom90 => '위도는 -90에서 90, 경도는 -180에서 180까지예요.';
 
   @override
-  String get qrPayloadPayThisAddress => 'PAY THIS ADDRESS';
+  String get qrPayloadPayThisAddress => '이 주소로 결제';
 
   @override
-  String get qrPayloadABitcoinAddressIs => 'A bitcoin address is letters and digits only.';
+  String get qrPayloadABitcoinAddressIs => 'Bitcoin 주소는 영문자와 숫자로만 이루어져요.';
 
   @override
-  String get qrPayloadTheAmountIsIn => 'The amount is in BTC, with up to 8 decimals.';
+  String get qrPayloadTheAmountIsIn => '금액은 BTC 단위이고, 소수점 아래 8자리까지예요.';
 
   @override
   String vouchTextAnd(Object names, Object names2) {
-    return '$names and $names2';
+    return '$names, $names2';
   }
 
   @override
@@ -6033,126 +5995,125 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       rest,
       locale: localeName,
-      other: '$restString others',
-      one: '$restString other',
+      other: '$restString명',
     );
-    return '$names, $names2 and $_temp0 you know';
+    return '$names, $names2 외 내가 아는 $_temp0';
   }
 
   @override
   String vouchTextVouchedBy(Object vouchNames) {
-    return 'Vouched by $vouchNames';
+    return '보증: $vouchNames';
   }
 
   @override
   String vouchTextIntroducedBy(Object vouchNames) {
-    return 'Introduced by $vouchNames';
+    return '소개: $vouchNames';
   }
 
   @override
   String vouchTextThisSharesSAddress(Object a, Object b) {
-    return 'This shares $a\'s address with $b';
+    return '$a님의 주소를 $b님에게 공유해요';
   }
 
   @override
-  String get bootFailedKryfoCouldNotStart => 'Kryfo could not start';
+  String get bootFailedKryfoCouldNotStart => 'Kryfo를 시작할 수 없어요';
 
   @override
-  String get bootFailedThisIsAFault => 'This is a fault on this device, not the network. Tor is not involved.';
+  String get bootFailedThisIsAFault => '이 기기의 문제이고, 네트워크 문제가 아니에요. Tor와는 관계없어요.';
 
   @override
-  String get bootFailedKeysDidNotAnswer => 'Your phone\'s key storage stopped answering. Closing and reopening Kryfo usually fixes this.';
+  String get bootFailedKeysDidNotAnswer => '휴대폰의 키 저장소가 응답하지 않아요. Kryfo를 닫았다가 다시 열면 보통 해결돼요.';
 
   @override
-  String get bootFailedKeysDidNotAnswerDesk => 'This computer\'s key storage stopped answering. Closing and reopening Kryfo usually fixes this.';
+  String get bootFailedKeysDidNotAnswerDesk => '이 컴퓨터의 키 저장소가 응답하지 않아요. Kryfo를 닫았다가 다시 열면 보통 해결돼요.';
 
   @override
-  String get bootFailedCloseAndReopen => 'Close and reopen Kryfo';
+  String get bootFailedCloseAndReopen => 'Kryfo 닫았다가 다시 열기';
 
   @override
-  String get bootFailedStillStuck => 'If trying again does not help';
+  String get bootFailedStillStuck => '다시 해도 안 되면';
 
   @override
-  String get bootFailedRestoreBackup => 'Restore a backup';
+  String get bootFailedRestoreBackup => '백업 복원';
 
   @override
-  String get bootFailedStartFresh => 'Start fresh';
+  String get bootFailedStartFresh => '처음부터 시작';
 
   @override
-  String get bootFailedStartFreshTitle => 'Start fresh?';
+  String get bootFailedStartFreshTitle => '처음부터 시작할까요?';
 
   @override
-  String get bootFailedStartFreshLine => 'This deletes everything Kryfo keeps on this phone: chats, contacts, media, hidden chats and your three words. A backup file saved somewhere else is not touched.';
+  String get bootFailedStartFreshLine => 'Kryfo가 이 휴대폰에 보관한 모든 것이 삭제돼요. 채팅, 연락처, 미디어, 숨긴 채팅, 내 세 단어까지요. 다른 곳에 저장한 백업 파일은 건드리지 않아요.';
 
   @override
-  String get bootFailedStartFreshLineDesk => 'This deletes everything Kryfo keeps on this computer: chats, contacts, media, hidden chats and your three words. A backup file saved somewhere else is not touched.';
+  String get bootFailedStartFreshLineDesk => 'Kryfo가 이 컴퓨터에 보관한 모든 것이 삭제돼요. 채팅, 연락처, 미디어, 숨긴 채팅, 내 세 단어까지요. 다른 곳에 저장한 백업 파일은 건드리지 않아요.';
 
   @override
-  String get bootFailedStartFreshNext => 'Continue';
+  String get bootFailedStartFreshNext => '계속';
 
   @override
-  String get bootFailedStartFreshSure => 'Delete everything on this phone?';
+  String get bootFailedStartFreshSure => '이 휴대폰의 모든 것을 삭제할까요?';
 
   @override
-  String get bootFailedStartFreshSureDesk => 'Delete everything on this computer?';
+  String get bootFailedStartFreshSureDesk => '이 컴퓨터의 모든 것을 삭제할까요?';
 
   @override
-  String get bootFailedStartFreshSureLine => 'This cannot be undone. Kryfo closes and opens again as a new install.';
+  String get bootFailedStartFreshSureLine => '되돌릴 수 없어요. Kryfo가 닫혔다가 새로 설치한 상태로 다시 열려요.';
 
   @override
-  String get bootFailedStartFreshYes => 'Delete and start fresh';
+  String get bootFailedStartFreshYes => '삭제하고 처음부터 시작';
 
   @override
-  String get kryfoLinkTextThatLinkIsNot => 'That link is not one Kryfo can read';
+  String get kryfoLinkTextThatLinkIsNot => 'Kryfo가 읽을 수 있는 링크가 아니에요';
 
   @override
   String kryfoLinkTextAdd(Object who) {
-    return 'Add $who?';
+    return '$who님을 추가할까요?';
   }
 
   @override
   String kryfoLinkTextThisIsAnInvite(Object who) {
-    return 'This is an invite to talk to $who. Add them only if you know where the link came from.';
+    return '$who님과 이야기하자는 초대예요. 링크가 어디서 왔는지 알 때만 추가하세요.';
   }
 
   @override
-  String get kryfoLinkTextAddThem => 'Add them';
+  String get kryfoLinkTextAddThem => '추가하기';
 
   @override
-  String get kryfoLinkTextNotNow => 'Not now';
+  String get kryfoLinkTextNotNow => '나중에';
 
   @override
   String kryfoLinkTextYouAlreadyHave(Object who) {
-    return 'You already have $who';
+    return '$who님은 이미 추가되어 있어요';
   }
 
   @override
   String kryfoLinkTextSomeoneElse(Object who) {
-    return 'You call someone in your chats $who. This link is from someone else. Add them only if you know where it came from.';
+    return '내 채팅에서 $who 이름으로 부르는 사람이 있는데, 이 링크는 다른 사람에게서 왔어요. 어디서 왔는지 알 때만 추가하세요.';
   }
 
   @override
   String kryfoLinkTextJoin(Object roomName) {
-    return 'Join $roomName';
+    return '$roomName 들어가기';
   }
 
   @override
-  String get kryfoLinkTextKryfoLink => 'Kryfo link';
+  String get kryfoLinkTextKryfoLink => 'Kryfo 링크';
 
   @override
   String kryfoLinkTextAdd2(Object who) {
-    return 'Add $who';
+    return '$who님 추가';
   }
 
   @override
-  String get kryfoLinkTextBurnerRoom => 'Burner room';
+  String get kryfoLinkTextBurnerRoom => '일회용 방';
 
   @override
-  String get kryfoLinkTextThisRoomHasClosed => 'This room has closed';
+  String get kryfoLinkTextThisRoomHasClosed => '이 방은 끝났어요';
 
   @override
   String kryfoLinkTextClosesIn(Object time) {
-    return 'Closes in $time';
+    return '$time 뒤 끝나요';
   }
 
   @override
@@ -6163,22 +6124,22 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       cap,
       locale: localeName,
-      other: 'Closes in $time · up to $capString',
+      other: '$time 뒤 끝나요 · 최대 $capString명',
     );
     return '$_temp0';
   }
 
   @override
-  String get kryfoLinkTextJoin2 => 'Join';
+  String get kryfoLinkTextJoin2 => '들어가기';
 
   @override
-  String get kryfoLinkTextYouJoinUnderA => 'You join under a key made for this room. Nobody in it sees your three words.';
+  String get kryfoLinkTextYouJoinUnderA => '이 방만을 위해 만든 키로 들어가요. 방 안의 누구도 내 세 단어를 볼 수 없어요.';
 
   @override
-  String get linkStubFetchedOverTorBy => 'Fetched over Tor · by your device';
+  String get linkStubFetchedOverTorBy => 'Tor로 가져옴 · 내 기기에서';
 
   @override
-  String get linkStubFetchedOverTorByTheirDevice => 'Fetched over Tor · by their device';
+  String get linkStubFetchedOverTorByTheirDevice => 'Tor로 가져옴 · 상대 기기에서';
 
   @override
   String mediaBubblesB(Object bytes) {
@@ -6196,190 +6157,190 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mediaBubblesFile => 'FILE';
+  String get mediaBubblesFile => '파일';
 
   @override
-  String get mediaBubblesAudioUnavailable => 'Audio unavailable';
+  String get mediaBubblesAudioUnavailable => '오디오를 재생할 수 없어요';
 
   @override
-  String get mediaBubblesHidden => 'Hidden';
+  String get mediaBubblesHidden => '숨김';
 
   @override
-  String get mediaBubblesPlaying => 'Playing';
+  String get mediaBubblesPlaying => '재생 중';
 
   @override
-  String get mediaBubblesSendPhoto => 'Send photo';
+  String get mediaBubblesSendPhoto => '사진 보내기';
 
   @override
-  String get mediaBubblesAddACaption => 'Add a caption…';
+  String get mediaBubblesAddACaption => '설명 추가…';
 
   @override
-  String get motionStandby => 'STANDBY';
+  String get motionStandby => '대기';
 
   @override
-  String get motionConnecting => 'CONNECTING';
+  String get motionConnecting => '연결 중';
 
   @override
-  String get motionBuilding => 'BUILDING';
+  String get motionBuilding => '구축 중';
 
   @override
-  String get motionPublishing => 'PUBLISHING';
+  String get motionPublishing => '게시 중';
 
   @override
-  String get motionReady => 'READY';
+  String get motionReady => '준비 완료';
 
   @override
-  String get motionPreparingToConnect => 'Preparing to connect';
+  String get motionPreparingToConnect => '연결 준비 중';
 
   @override
-  String get motionFindingAPrivatePath => 'Finding a private path';
+  String get motionFindingAPrivatePath => '비공개 경로를 찾는 중';
 
   @override
-  String get motionCarvingThePath => 'Carving the path';
+  String get motionCarvingThePath => '경로를 내는 중';
 
   @override
-  String get motionAnnouncingYourArrival => 'Announcing your arrival';
+  String get motionAnnouncingYourArrival => '도착을 알리는 중';
 
   @override
-  String get motionYouReAnonymous => 'You\'re anonymous';
+  String get motionYouReAnonymous => '익명 상태예요';
 
   @override
-  String get motionReadyToChat => 'Ready to chat';
+  String get motionReadyToChat => '채팅할 수 있어요';
 
   @override
-  String get motionTorIsStartingIn => 'Tor is starting in the background. This graph lights up as the connection forms.';
+  String get motionTorIsStartingIn => 'Tor가 백그라운드에서 시작하고 있어요. 연결이 생기면서 이 그림에 불이 켜져요.';
 
   @override
-  String get motionMakingAFreshRoute => 'Making a fresh route through anonymous relays.';
+  String get motionMakingAFreshRoute => '익명 릴레이를 거치는 새 경로를 만드는 중이에요.';
 
   @override
-  String get motionBouncingThroughRelaysSo => 'Bouncing through relays so no one can trace this back to you.';
+  String get motionBouncingThroughRelaysSo => '릴레이를 거쳐 다니기 때문에 아무도 나까지 거슬러 올 수 없어요.';
 
   @override
-  String get motionTellingTheNetworkYou => 'Telling the network you\'re online, without revealing where.';
+  String get motionTellingTheNetworkYou => '어디 있는지는 밝히지 않고, 온라인이라는 걸 네트워크에 알리는 중이에요.';
 
   @override
-  String get motionYourIpIsHidden => 'Your ip is hidden. Only people with your Kryfo can reach you.';
+  String get motionYourIpIsHidden => '내 IP는 숨겨져 있어요. 내 Kryfo를 아는 사람만 나에게 연락할 수 있어요.';
 
   @override
-  String get motionAddressFinishing => 'Messages already go out through Tor. Your private address finishes in the background.';
+  String get motionAddressFinishing => '메시지는 이미 Tor로 나가요. 비공개 주소는 백그라운드에서 마무리돼요.';
 
   @override
-  String get motionBuilding2 => 'building';
+  String get motionBuilding2 => '구축 중';
 
   @override
-  String get motionOpen => 'open';
+  String get motionOpen => '열림';
 
   @override
-  String get motionLive => 'live';
+  String get motionLive => '작동 중';
 
   @override
   String motionCircuit(Object circuit) {
-    return 'Circuit · *$circuit*';
+    return '회선 · *$circuit*';
   }
 
   @override
-  String get motionDelivered => 'Delivered';
+  String get motionDelivered => '전달됨';
 
   @override
-  String get motionSent => 'Sent';
+  String get motionSent => '보냄';
 
   @override
-  String get motion1Hop => '1 hop';
+  String get motion1Hop => '1홉';
 
   @override
-  String get motion3Hops => '3 hops';
+  String get motion3Hops => '3홉';
 
   @override
-  String get movedStripThisKryfoHasMoved => 'This Kryfo has moved to another device. Nothing sent from here reaches anyone.';
+  String get movedStripThisKryfoHasMoved => '이 Kryfo는 다른 기기로 옮겨졌어요. 여기서 보낸 건 아무에게도 닿지 않아요.';
 
   @override
-  String get navBarChats => 'Chats';
+  String get navBarChats => '채팅';
 
   @override
-  String get navBarTools => 'Tools';
+  String get navBarTools => '도구';
 
   @override
-  String get navBarSupport => 'Support';
+  String get navBarSupport => '후원';
 
   @override
-  String get navBarMe => 'Me';
+  String get navBarMe => '나';
 
   @override
-  String get pairCodePanelPuttingYourInviteIn => 'Putting your invite in place';
+  String get pairCodePanelPuttingYourInviteIn => '초대를 준비하는 중';
 
   @override
-  String get pairCodePanelYourInviteIsNot => 'Your invite is not ready yet';
+  String get pairCodePanelYourInviteIsNot => '초대가 아직 준비되지 않았어요';
 
   @override
-  String get pairCodePanelWorking => 'Working';
+  String get pairCodePanelWorking => '처리 중';
 
   @override
-  String get pairCodePanelBurned => 'That code burned. Make a new one when they\'re ready.';
+  String get pairCodePanelBurned => '그 코드는 사라졌어요. 상대가 준비되면 새 코드를 만드세요.';
 
   @override
-  String get pairCodePanelCodeCopied => 'Code copied';
+  String get pairCodePanelCodeCopied => '코드 복사됨';
 
   @override
   String pairCodePanelBurnsIn(Object mm, Object ss) {
-    return 'Burns in $mm:$ss';
+    return '$mm:$ss 뒤 사라져요';
   }
 
   @override
-  String get pairCodePanelTheyTapAddChoose => 'They tap add, choose code, and type these.';
+  String get pairCodePanelTheyTapAddChoose => '상대가 추가를 누르고, 코드를 고른 다음 이걸 입력해요.';
 
   @override
   String pinsPinnedMessages(Object count) {
-    return 'Pinned messages · $count';
+    return '고정된 메시지 · $count';
   }
 
   @override
-  String get pinsPinnedMessages2 => 'Pinned messages';
+  String get pinsPinnedMessages2 => '고정된 메시지';
 
   @override
-  String get pinsPhoto => 'Photo';
+  String get pinsPhoto => '사진';
 
   @override
-  String get pinsVoiceMessage => 'Voice message';
+  String get pinsVoiceMessage => '음성 메시지';
 
   @override
-  String get pinsMessage => 'Message';
+  String get pinsMessage => '메시지';
 
   @override
   String pinsToday(Object hm) {
-    return 'Today · $hm';
+    return '오늘 · $hm';
   }
 
   @override
-  String get pinsPinned => 'Pinned';
+  String get pinsPinned => '고정됨';
 
   @override
   String pinsOf(Object pinsLength, Object kMaxPins) {
-    return '$pinsLength of $kMaxPins';
+    return '$pinsLength/$kMaxPins';
   }
 
   @override
-  String get pinsNothingPinnedHereYet => 'Nothing pinned here yet. Hold a message and choose Pin, and it waits here for everyone in the chat.';
+  String get pinsNothingPinnedHereYet => '아직 고정된 게 없어요. 메시지를 길게 누르고 고정을 고르면, 채팅의 모두를 위해 여기에 놓여요.';
 
   @override
-  String get pinsJump => 'Jump';
+  String get pinsJump => '이동';
 
   @override
-  String get pinsUnpin => 'Unpin';
+  String get pinsUnpin => '고정 해제';
 
   @override
   String previewStripFetchedOverTor(Object domainOf) {
-    return '$domainOf · fetched over Tor';
+    return '$domainOf · Tor로 가져옴';
   }
 
   @override
-  String get previewStripDropThePreview => 'Drop the preview';
+  String get previewStripDropThePreview => '미리보기 빼기';
 
   @override
-  String get previewStripAddPreview => 'Add preview';
+  String get previewStripAddPreview => '미리보기 추가';
 
   @override
-  String get previewStripFetchingOverTor => 'Fetching over Tor…';
+  String get previewStripFetchingOverTor => 'Tor로 가져오는 중…';
 
   @override
   String toolPartsB(Object bytes) {
@@ -6397,34 +6358,34 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get torBootSplashNoShortcutsNoTraces => 'No shortcuts, no traces';
+  String get torBootSplashNoShortcutsNoTraces => '지름길도, 흔적도 없이';
 
   @override
-  String get torBootSplashTheNetworkThatKeeps => 'The network that keeps you private is warming up';
+  String get torBootSplashTheNetworkThatKeeps => '내 사생활을 지켜 주는 네트워크를 준비하고 있어요';
 
   @override
-  String get torBootSplashMadeOnThisPhone => 'Made on this phone. Nothing is sent anywhere.';
+  String get torBootSplashMadeOnThisPhone => '이 휴대폰에서 만들었어요. 어디에도 보내지 않아요.';
 
   @override
-  String get torBootSplashMadeOnThisPhoneDesk => 'Made on this computer. Nothing is sent anywhere.';
+  String get torBootSplashMadeOnThisPhoneDesk => '이 컴퓨터에서 만들었어요. 어디에도 보내지 않아요.';
 
   @override
-  String get torBootSplashFirstLaunchTakesA => 'First launch takes a moment · only on startup';
+  String get torBootSplashFirstLaunchTakesA => '처음 실행할 때는 조금 걸려요 · 시작할 때만';
 
   @override
-  String get torBootSplashTakingLonger => 'This is taking longer than usual';
+  String get torBootSplashTakingLonger => '평소보다 오래 걸리고 있어요';
 
   @override
-  String get torBootSplashHopEntry => 'Entry';
+  String get torBootSplashHopEntry => '입구';
 
   @override
-  String get torBootSplashHopMiddle => 'Middle';
+  String get torBootSplashHopMiddle => '중간';
 
   @override
-  String get torBootSplashHopExit => 'Exit';
+  String get torBootSplashHopExit => '출구';
 
   @override
-  String get videoBubbleNothingHereOpensThat => 'Nothing here opens that · sharing instead';
+  String get videoBubbleNothingHereOpensThat => '여기서 열 수 있는 앱이 없어요 · 대신 공유해요';
 
   @override
   String videoBubbleMb(Object b) {
@@ -6437,94 +6398,94 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get videoBubbleVideo => 'Video';
+  String get videoBubbleVideo => '동영상';
 
   @override
-  String get notificationsChannelName => 'Messages';
+  String get notificationsChannelName => '메시지';
 
   @override
-  String get cameraClose => 'Close';
+  String get cameraClose => '닫기';
 
   @override
-  String get cameraFlash => 'Flash';
+  String get cameraFlash => '플래시';
 
   @override
-  String get cameraPhoto => 'Photo';
+  String get cameraPhoto => '사진';
 
   @override
-  String get cameraVideo => 'Video';
+  String get cameraVideo => '동영상';
 
   @override
-  String get cameraRetake => 'Retake';
+  String get cameraRetake => '다시 찍기';
 
   @override
-  String get seenIntroductions => 'Introductions';
+  String get seenIntroductions => '소개';
 
   @override
-  String get donateAddress => 'Address';
+  String get donateAddress => '주소';
 
   @override
-  String get donateCopy => 'Copy';
+  String get donateCopy => '복사';
 
   @override
-  String get donateDone => 'Done';
+  String get donateDone => '완료';
 
   @override
-  String get donateTierSupporter => 'Supporter';
+  String get donateTierSupporter => '서포터';
 
   @override
-  String get donateTierPatron => 'Patron';
+  String get donateTierPatron => '후원자';
 
   @override
-  String get donateTierGuardian => 'Guardian';
+  String get donateTierGuardian => '수호자';
 
   @override
-  String get chatBlock => 'Block';
+  String get chatBlock => '차단';
 
   @override
-  String get chatDecline => 'Decline';
+  String get chatDecline => '거절';
 
   @override
-  String get chatAccept => 'Accept';
+  String get chatAccept => '수락';
 
   @override
-  String get bridgesConnecting => 'Connecting';
+  String get bridgesConnecting => '연결 중';
 
   @override
-  String get restoreMade => 'Made';
+  String get restoreMade => '만든 날짜';
 
   @override
-  String get restoreContacts => 'Contacts';
+  String get restoreContacts => '연락처';
 
   @override
-  String get restoreMessages => 'Messages';
+  String get restoreMessages => '메시지';
 
   @override
-  String get restoreAttachments => 'Attachments';
+  String get restoreAttachments => '첨부 파일';
 
   @override
-  String get restoreHiddenChats => 'Hidden chats';
+  String get restoreHiddenChats => '숨긴 채팅';
 
   @override
-  String get restoreHiddenFollow => 'Your hidden chats, under a new hidden chats PIN you choose at the end.';
+  String get restoreHiddenFollow => '숨긴 채팅은 마지막에 직접 정하는 새 숨긴 채팅 PIN으로 열려요.';
 
   @override
-  String get restoreChooseHiddenPin => 'This backup holds hidden chats. Choose a hidden chats PIN for them.';
+  String get restoreChooseHiddenPin => '이 백업에는 숨긴 채팅이 있어요. 숨긴 채팅 PIN을 정해 주세요.';
 
   @override
-  String get restoreHiddenLockFirst => 'Hidden chats need the app lock, so Kryfo gets a PIN of its own first.';
+  String get restoreHiddenLockFirst => '숨긴 채팅에는 앱 잠금이 필요해요. 그래서 먼저 Kryfo 전용 PIN을 정해요.';
 
   @override
-  String get profileIdentity => 'Identity';
+  String get profileIdentity => '신원';
 
   @override
-  String get avatarPickerShape => 'Shape';
+  String get avatarPickerShape => '모양';
 
   @override
-  String get avatarPickerColour => 'Colour';
+  String get avatarPickerColour => '색상';
 
   @override
-  String get avatarPickerTurn => 'Turn';
+  String get avatarPickerTurn => '회전';
 
   @override
   String avatarPickerOption(String what, int n, int count) {
@@ -6533,299 +6494,301 @@ class AppLocalizationsKo extends AppLocalizations {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$what, $nString of $countString';
+    return '$what, $countString개 중 $nString번째';
   }
 
   @override
-  String get avatarPickerYourInitial => 'Your initial';
+  String get avatarPickerYourInitial => '내 이니셜';
 
   @override
-  String get transportStatus => 'Status';
+  String get transportStatus => '상태';
 
   @override
-  String get transportBootstrap => 'Bootstrap';
+  String get transportBootstrap => '부트스트랩';
 
   @override
-  String get transportNetwork => 'Network';
+  String get transportNetwork => '네트워크';
 
   @override
-  String get transportConnectivity => 'Connectivity';
+  String get transportConnectivity => '연결성';
 
   @override
-  String get transportRelays => 'Relays';
+  String get transportRelays => '릴레이';
 
   @override
-  String get transportTraffic => 'Traffic';
+  String get transportTraffic => '트래픽';
 
   @override
-  String get transportContacts => 'Contacts';
+  String get transportContacts => '연락처';
 
   @override
-  String get transportKnown => 'Known';
+  String get transportKnown => '알려짐';
 
   @override
-  String get transportListening => 'Listening';
+  String get transportListening => '수신 대기 중';
 
   @override
-  String get transportMemory => 'Memory';
+  String get transportMemory => '메모리';
 
   @override
-  String get settingsConnected => 'Connected';
+  String get settingsConnected => '연결됨';
 
   @override
-  String get settingsOn => 'On';
+  String get settingsOn => '켜짐';
 
   @override
-  String get settingsOff => 'Off';
+  String get settingsOff => '꺼짐';
 
   @override
-  String get settingsNotifications => 'Notifications';
+  String get settingsNotifications => '알림';
 
   @override
-  String get settingsPrivacy => 'Privacy';
+  String get settingsPrivacy => '개인정보';
 
   @override
-  String get settingsSecurity => 'Security';
+  String get settingsSecurity => '보안';
 
   @override
-  String get settingsBackup => 'Backup';
+  String get settingsBackup => '백업';
 
   @override
-  String get settingsProtectBackup => 'Backup';
+  String get settingsProtectBackup => '백업';
 
   @override
-  String get settingsBackupNotYet => 'Not yet';
+  String get settingsBackupNotYet => '아직 없음';
 
   @override
-  String get settingsBackupToday => 'Today';
+  String get settingsBackupToday => '오늘';
 
   @override
-  String get settingsBackupYesterday => 'Yesterday';
+  String get settingsBackupYesterday => '어제';
 
   @override
   String settingsBackupDaysAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days ago',
-      one: '$count day ago',
+      other: '$count일 전',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsVoice => 'Voice';
+  String get settingsVoice => '음성';
 
   @override
-  String get settingsAbout => 'About';
+  String get settingsAbout => '정보';
 
   @override
-  String get wallpaperGradients => 'Gradients';
+  String get wallpaperGradients => '그라데이션';
 
   @override
-  String get wallpaperPatterns => 'Patterns';
+  String get wallpaperPatterns => '패턴';
 
   @override
-  String get wallpaperMoods => 'Moods';
+  String get wallpaperMoods => '분위기';
 
   @override
-  String get confirmSheetKeep => 'Keep';
+  String get confirmSheetKeep => '유지';
 
   @override
-  String get confirmSheetSave => 'Save';
+  String get confirmSheetSave => '저장';
 
   @override
-  String get confirmSheetCancel => 'Cancel';
+  String get confirmSheetCancel => '취소';
 
   @override
-  String get bridgesFoundAVolunteer => 'Found a volunteer, connecting';
+  String get bridgesFoundAVolunteer => '자원봉사자를 찾았어요. 연결 중';
 
   @override
-  String get bridgesScanABridgeCode => 'Scan a bridge code';
+  String get bridgesScanABridgeCode => '브리지 코드 스캔';
 
   @override
-  String get settingsBridgesForNetworksThat => 'Bridges, for networks that block Tor';
+  String get settingsBridgesForNetworksThat => '브리지, Tor를 막는 네트워크용';
 
   @override
-  String get bridgesCouldNotReachTheTor => 'Couldn\'t reach the Tor Project';
+  String get bridgesCouldNotReachTheTor => 'Tor 프로젝트에 연결할 수 없어요';
 
   @override
-  String get torBootSplashConnect => 'Connect';
+  String get torBootSplashConnect => '연결';
 
   @override
-  String get bridgesOffline => 'Offline';
+  String get bridgesOffline => '오프라인';
 
   @override
-  String get bridgesNothingGotThrough => 'Nothing got through';
+  String get bridgesNothingGotThrough => '아무것도 연결되지 않았어요';
 
   @override
-  String get bridgesPasteABridge => 'Paste a bridge';
+  String get bridgesPasteABridge => '브리지 붙여넣기';
 
   @override
-  String get bridgesKryfoCanAskThe => 'Kryfo can ask the Tor Project for a bridge to get around it.';
+  String get bridgesKryfoCanAskThe => 'Kryfo가 Tor 프로젝트에 브리지를 요청해서 차단을 우회할 수 있어요.';
 
   @override
-  String get bridgesNotNeededRightNow => 'Not needed right now';
+  String get bridgesNotNeededRightNow => '지금은 필요 없어요';
 
   @override
-  String get bridgesBuiltInBridges => 'Built-in bridges';
+  String get bridgesBuiltInBridges => '기본 브리지';
 
   @override
-  String get bridgesKryfoCanGetAround => 'Kryfo can get around Tor blocks now';
+  String get bridgesKryfoCanGetAround => '이제 Kryfo가 Tor 차단을 우회할 수 있어요';
 
   @override
-  String get bridgesThatSNotABridge => 'That\'s not a bridge line';
+  String get bridgesThatSNotABridge => '브리지 줄이 아니에요';
 
   @override
-  String get transportBridgeError => 'Last error';
+  String get transportBridgeError => '마지막 오류';
 
   @override
-  String get bridgesDirect => 'Direct';
+  String get bridgesDirect => '직접 연결';
 
   @override
-  String get bridgesAskingTheTorProject => 'Asking the Tor Project what works here…';
+  String get bridgesAskingTheTorProject => '여기서 되는 방법을 Tor 프로젝트에 묻는 중…';
 
   @override
-  String get bridgesNoneOfTheseAre => 'None of these are bridge lines Kryfo understands.';
+  String get bridgesNoneOfTheseAre => 'Kryfo가 읽을 수 있는 브리지 줄이 하나도 없어요.';
 
   @override
-  String get bridgesAutomatic => 'Automatic';
+  String get bridgesAutomatic => '자동';
 
   @override
-  String get bridgesStraightToTor => 'Straight to Tor, no bridge needed';
+  String get bridgesStraightToTor => 'Tor에 바로 연결, 브리지 필요 없음';
 
   @override
-  String get bridgesKryfoConnectsAsSoon => 'Kryfo connects as soon as you\'re back online.';
+  String get bridgesKryfoConnectsAsSoon => '다시 온라인이 되면 Kryfo가 바로 연결해요.';
 
   @override
-  String get bridgesMore => 'More';
+  String get bridgesMore => '더 보기';
 
   @override
   String bridgesTryingAnotherWayOf(String attempt, String attempts) {
-    return 'Trying another way… ($attempt of $attempts)';
+    return '다른 방법을 시도하는 중… ($attempt/$attempts)';
   }
 
   @override
-  String get bridgesLookingForAVolunteer => 'Looking for a volunteer';
+  String get bridgesLookingForAVolunteer => '자원봉사자 찾는 중';
 
   @override
-  String get bridgesFastestWhereTorIsnt => 'Fastest where Tor isn\'t blocked. Kryfo never connects outside Tor.';
+  String get bridgesFastestWhereTorIsnt => 'Tor가 막히지 않은 곳에서 가장 빨라요. Kryfo는 Tor 밖으로는 절대 연결하지 않아요.';
 
   @override
-  String get transportBridgePhase => 'Phase';
+  String get transportBridgePhase => '단계';
 
   @override
-  String get bridgesAsleepBetweenCheckIns => 'Asleep between check-ins';
+  String get bridgesAsleepBetweenCheckIns => '정기 확인 사이 대기 중';
 
   @override
-  String get bridgesThroughABridge => 'Through a bridge';
+  String get bridgesThroughABridge => '브리지 경유';
 
   @override
-  String get bridgesBuiltIn => 'built-in';
+  String get bridgesAskingForAFreshBridge => 'Tor 프로젝트에 새 브리지를 요청하는 중';
 
   @override
-  String get bridgesPasteOrScanALineDesk => 'Paste a line from the Tor Project or someone you trust.';
+  String get bridgesBuiltIn => '기본';
 
   @override
-  String get bridgesDetails => 'Details';
+  String get bridgesPasteOrScanALineDesk => 'Tor 프로젝트나 믿을 수 있는 사람에게 받은 줄을 붙여넣으세요.';
 
   @override
-  String get transportBridgeMode => 'Bridges';
+  String get bridgesDetails => '자세히';
 
   @override
-  String get bridgesYourBridgeCouldNot => 'Your bridge couldn\'t start';
+  String get transportBridgeMode => '브리지';
 
   @override
-  String get bridgesKryfoStaysOfflineRather => 'Kryfo stays offline rather than connect without it.';
+  String get bridgesYourBridgeCouldNot => '브리지를 시작할 수 없어요';
 
   @override
-  String get bridgesSignInToThisWifi => 'Sign in to this Wi-Fi';
+  String get bridgesKryfoStaysOfflineRather => 'Kryfo는 브리지 없이 연결하느니 오프라인으로 있어요.';
 
   @override
-  String get bridgesThisNetworkWantsA => 'This network wants a sign-in first. Once you\'re in, Kryfo connects.';
+  String get bridgesSignInToThisWifi => '이 Wi-Fi에 로그인';
 
   @override
-  String get bridgesThisNetworkWantsADesk => 'This network wants a sign-in first. Sign in from your browser, or check the computer\'s network connection. Once you\'re in, Kryfo connects.';
+  String get bridgesThisNetworkWantsA => '이 네트워크는 먼저 로그인해야 해요. 로그인하면 Kryfo가 연결해요.';
 
   @override
-  String get bridgesWaitingForWifiSignIn => 'Waiting for Wi-Fi sign-in';
+  String get bridgesThisNetworkWantsADesk => '이 네트워크는 먼저 로그인해야 해요. 브라우저에서 로그인하거나 컴퓨터의 네트워크 연결을 확인하세요. 로그인하면 Kryfo가 연결해요.';
 
   @override
-  String get bridgesOpenWifiSettings => 'Open Wi-Fi settings';
+  String get bridgesWaitingForWifiSignIn => 'Wi-Fi 로그인 기다리는 중';
 
   @override
-  String get bridgesUsingBuiltIn => 'Using built-in bridges';
+  String get bridgesOpenWifiSettings => 'Wi-Fi 설정 열기';
 
   @override
-  String get bridgesUsingSnowflake => 'Using Snowflake';
+  String get bridgesUsingBuiltIn => '기본 브리지 사용 중';
 
   @override
-  String get bridgesUsingTorProject => 'Using bridges from the Tor Project';
+  String get bridgesUsingSnowflake => 'Snowflake 사용 중';
 
   @override
-  String get bridgesBridgeRemoved => 'Bridge removed';
+  String get bridgesUsingTorProject => 'Tor 프로젝트의 브리지 사용 중';
 
   @override
-  String get bridgesUndo => 'Undo';
+  String get bridgesBridgeRemoved => '브리지 삭제됨';
+
+  @override
+  String get bridgesUndo => '실행 취소';
 
   @override
   String bridgesRemoveBridgeN(String n) {
-    return 'Remove bridge $n';
+    return '브리지 $n 삭제';
   }
 
   @override
-  String get bridgesTurnOnAutomatic => 'Turn on automatic';
+  String get bridgesTurnOnAutomatic => '자동 켜기';
 
   @override
-  String get bridgesPasteABridgeLine => 'Paste a bridge line';
+  String get bridgesPasteABridgeLine => '브리지 줄 붙여넣기';
 
   @override
-  String get bridgesInUse => 'In use';
+  String get bridgesInUse => '사용 중';
 
   @override
-  String get bridgesPasteTheLineThey => 'Paste a bridge line, or scan its code. Take lines from the Tor Project or from people you know.';
+  String get bridgesPasteTheLineThey => '브리지 줄을 붙여넣거나 코드를 스캔하세요. 줄은 Tor 프로젝트나 아는 사람에게 받으세요.';
 
   @override
-  String get bridgesYouReOnAMode => 'Your mode doesn\'t use Tor. These choices apply when you switch back.';
+  String get bridgesYouReOnAMode => '지금 모드는 Tor를 쓰지 않아요. 다시 바꾸면 이 설정이 적용돼요.';
 
   @override
-  String get bridgesPasteOrScanALine => 'Paste or scan a line from the Tor Project or someone you trust.';
+  String get bridgesPasteOrScanALine => 'Tor 프로젝트나 믿을 수 있는 사람에게 받은 줄을 붙여넣거나 스캔하세요.';
 
   @override
-  String get bridgesNothingYet => 'Nothing yet';
+  String get bridgesNothingYet => '아직 없음';
 
   @override
-  String get torBootSplashIfTorIsBlocked => 'If Tor is blocked or watched where you are, Kryfo can start through a bridge instead.';
+  String get torBootSplashIfTorIsBlocked => '있는 곳에서 Tor가 막혀 있거나 감시당하고 있다면 Kryfo는 브리지를 통해 시작할 수 있어요.';
 
   @override
-  String get bridgesScanACode => 'Scan a code';
+  String get bridgesScanACode => '코드 스캔';
 
   @override
-  String get bridgesSwitchToAutomatic => 'Switch to automatic';
+  String get bridgesSwitchToAutomatic => '자동으로 바꾸기';
 
   @override
-  String get torBootSplashTorIsBlockedHere => 'Tor is blocked or watched here';
+  String get torBootSplashTorIsBlockedHere => '여기서는 Tor가 막혀 있거나 감시당하고 있어요';
 
   @override
-  String get torBootSplashStartThroughABridge => 'Start through a bridge';
+  String get torBootSplashStartThroughABridge => '브리지로 시작';
 
   @override
-  String get torBootSplashNeverTriesTorPlainly => 'Kryfo never tries Tor plainly here. It finds a bridge that works, or you can pick your own next.';
+  String get torBootSplashNeverTriesTorPlainly => '여기서 Kryfo는 Tor에 그대로 연결하지 않아요. 되는 브리지를 찾거나, 다음 단계에서 직접 고를 수 있어요.';
 
   @override
-  String get bridgesTryingAnotherWay => 'Trying another way…';
+  String get bridgesTryingAnotherWay => '다른 방법 시도 중…';
 
   @override
-  String get bridgesFindingAWayIn => 'Finding a way in…';
+  String get bridgesFindingAWayIn => '연결할 방법 찾는 중…';
 
   @override
-  String get bridgesGoesThroughAVolunteer => 'Goes through a volunteer\'s computer. Hard to block, slow to start.';
+  String get bridgesGoesThroughAVolunteer => '자원봉사자의 컴퓨터를 거쳐요. 막기 어렵지만 시작이 느려요.';
 
   @override
-  String get bridgesTorSeemsBlocked => 'Tor seems blocked on this network';
+  String get bridgesTorSeemsBlocked => '이 네트워크에서 Tor가 막힌 것 같아요';
 
   @override
-  String get bridgesTorIsBlockedOnThis => 'Tor is blocked on this network';
+  String get bridgesTorIsBlockedOnThis => '이 네트워크에서 Tor가 막혀 있어요';
 
   @override
   String bridgesKryfoCouldNotRead(int count) {
@@ -6835,56 +6798,55 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Kryfo couldn\'t read $countString of these lines',
-      one: 'Kryfo couldn\'t read $countString of these lines',
+      other: '이 중 $countString개 줄을 Kryfo가 읽을 수 없어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get bridgesTorNoBridge => 'Tor, no bridge';
+  String get bridgesTorNoBridge => 'Tor, 브리지 없음';
 
   @override
-  String get bridgesKryfoFindsAWay => 'Kryfo finds a way that works where you are.';
+  String get bridgesKryfoFindsAWay => 'Kryfo가 지금 있는 곳에서 되는 방법을 찾아요.';
 
   @override
-  String get bridgesTorVpnLine => 'Inside a Tor VPN like Orbot, Kryfo starts on a bridge.';
+  String get bridgesTorVpnLine => 'Orbot 같은 Tor VPN 안에서는 Kryfo가 브리지로 시작해요.';
 
   @override
-  String get bridgesThisBridgeIsnTGetting => 'This bridge isn\'t getting through';
+  String get bridgesThisBridgeIsnTGetting => '이 브리지로는 연결되지 않아요';
 
   @override
-  String get bridgesBridgesTheTorProject => 'Bridges the Tor Project gave you earlier.';
+  String get bridgesBridgesTheTorProject => '전에 Tor 프로젝트에서 받은 브리지예요.';
 
   @override
-  String get bridgesConnectingDots => 'Connecting…';
+  String get bridgesConnectingDots => '연결 중…';
 
   @override
-  String get bridgesNotNow => 'Not now';
+  String get bridgesNotNow => '나중에';
 
   @override
-  String get bridgesObfs4BridgesThatCome => 'Bridges that come with Kryfo (obfs4). Quick to try, often blocked.';
+  String get bridgesObfs4BridgesThatCome => 'Kryfo에 들어 있는 브리지예요(obfs4). 빨리 시도할 수 있지만 자주 막혀요.';
 
   @override
-  String get bridgesYourNetworkMayBe => 'Your network may be limited';
+  String get bridgesYourNetworkMayBe => '네트워크가 제한되어 있을 수 있어요';
 
   @override
-  String get bridgesCheckingForMessages => 'Checking for messages…';
+  String get bridgesCheckingForMessages => '메시지 확인 중…';
 
   @override
-  String get bridgesSavedLines => 'Saved lines';
+  String get bridgesSavedLines => '저장된 줄';
 
   @override
-  String get bridgesPasteTheLineTheyDesk => 'Paste a bridge line. Take lines from the Tor Project or from people you know.';
+  String get bridgesPasteTheLineTheyDesk => '브리지 줄을 붙여넣으세요. 줄은 Tor 프로젝트나 아는 사람에게 받으세요.';
 
   @override
-  String get bridgesPastedLower => 'pasted';
+  String get bridgesPastedLower => '붙여넣음';
 
   @override
-  String get bridgesAlmostThere => 'Almost there';
+  String get bridgesAlmostThere => '거의 다 됐어요';
 
   @override
-  String get bridgesUseThisBridge => 'Use this bridge';
+  String get bridgesUseThisBridge => '이 브리지 사용';
 
   @override
   String bridgesUseTheseBridges(int count) {
@@ -6894,85 +6856,85 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Use these $countString bridges',
+      other: '브리지 $countString개 사용',
     );
     return '$_temp0';
   }
 
   @override
-  String get transportBridgeMethod => 'Method';
+  String get transportBridgeMethod => '방식';
 
   @override
-  String get bridgesPointAtTheBridge => 'Point at the bridge\'s QR code';
+  String get bridgesPointAtTheBridge => '브리지 QR 코드를 비춰 주세요';
 
   @override
-  String get bridgesConnectingThroughYourBridge => 'Connecting through your bridge…';
+  String get bridgesConnectingThroughYourBridge => '내 브리지로 연결 중…';
 
   @override
-  String get bridgesThisLineIsTooLong => 'This line is too long for Tor to use.';
+  String get bridgesThisLineIsTooLong => '이 줄은 너무 길어서 Tor가 쓸 수 없어요.';
 
   @override
-  String get bridgesAutomaticFindsAWay => 'Automatic finds a way by itself when Tor is blocked. To find a bridge, Kryfo may ask the Tor Project, if you agree.';
+  String get bridgesAutomaticFindsAWay => 'Tor가 막히면 자동이 알아서 방법을 찾아요. 브리지를 찾으려고 Kryfo가 Tor 프로젝트에 물어볼 수 있어요. 동의할 때만요.';
 
   @override
-  String get bridgesFromTheTorProjectLower => 'from the Tor Project';
+  String get bridgesFromTheTorProjectLower => 'Tor 프로젝트에서 받음';
 
   @override
-  String get bridgesBridgesGoDeadWithout => 'Bridges can stop working without warning. Automatic can find another way.';
+  String get bridgesBridgesGoDeadWithout => '브리지는 예고 없이 작동을 멈출 수 있어요. 자동이 다른 방법을 찾을 수 있어요.';
 
   @override
-  String get bridgesWhenTorIsBlockedAutomatic => 'When Tor is blocked, Automatic asks the Tor Project what works in your country.';
+  String get bridgesWhenTorIsBlockedAutomatic => 'Tor가 막히면 자동이 내 나라에서 되는 방법을 Tor 프로젝트에 물어봐요.';
 
   @override
-  String get bridgesPlainAdvice => 'Kryfo picks bridges automatically. Snowflake and WebTunnel work in most places. If one doesn\'t connect, try another, get a private bridge from the Tor Project, or ask a friend for a bridge line.';
+  String get bridgesPlainAdvice => 'Kryfo가 브리지를 자동으로 골라요. Snowflake와 WebTunnel은 대부분의 곳에서 작동해요. 하나가 연결되지 않으면 다른 것을 시도하거나, Tor 프로젝트에서 비공개 브리지를 받거나, 친구에게 브리지 줄을 부탁하세요.';
 
   @override
-  String get bridgesPrivateHint => 'Can\'t connect automatically? Get a private bridge from the Tor Project, then paste it below.';
+  String get bridgesPrivateHint => '자동으로 연결되지 않나요? Tor 프로젝트에서 비공개 브리지를 받아 아래에 붙여넣으세요.';
 
   @override
-  String get bridgesPrivateWebsite => 'Website';
+  String get bridgesPrivateWebsite => '웹사이트';
 
   @override
-  String get bridgesPrivateEmail => 'Email';
+  String get bridgesPrivateEmail => '이메일';
 
   @override
-  String get bridgesPrivateEmailFrom => 'Send it from Gmail or Riseup';
+  String get bridgesPrivateEmailFrom => 'Gmail이나 Riseup에서 보내세요';
 
   @override
   String bridgesPrivateCopy(Object what) {
-    return 'Copy $what';
+    return '$what 복사';
   }
 
   @override
   String bridgesPrivateCopied(Object what) {
-    return '$what copied';
+    return '$what 복사됨';
   }
 
   @override
   String bridgesPrivateOpen(Object what) {
-    return 'Open $what';
+    return '$what 열기';
   }
 
   @override
-  String get bridgesWatchedTitle => 'My network is watched';
+  String get bridgesWatchedTitle => '내 네트워크가 감시당하고 있어요';
 
   @override
-  String get bridgesWatchedLine => 'Kryfo never tries Tor without a bridge.';
+  String get bridgesWatchedLine => 'Kryfo는 브리지 없이 Tor를 절대 시도하지 않아요.';
 
   @override
-  String get bridgesWatchedFastCost => 'Your network can see you use Kryfo.';
+  String get bridgesWatchedFastCost => '내가 Kryfo를 쓰는 것을 네트워크가 볼 수 있어요.';
 
   @override
-  String get bridgesWatchedDirectCost => 'Your network can see you use Tor.';
+  String get bridgesWatchedDirectCost => '내가 Tor를 쓰는 것을 네트워크가 볼 수 있어요.';
 
   @override
-  String get bridgesWatchedNowAuto => 'Now on Automatic, so Tor always starts on a bridge';
+  String get bridgesWatchedNowAuto => '이제 자동이에요. Tor는 항상 브리지로 시작해요';
 
   @override
-  String get bridgesAskTorProject => 'Ask the Tor Project';
+  String get bridgesAskTorProject => 'Tor 프로젝트에 묻기';
 
   @override
-  String get bridgesTooLongForTor => 'Too long for Tor to use';
+  String get bridgesTooLongForTor => '너무 길어서 Tor가 쓸 수 없음';
 
   @override
   String bridgesMethodFrom(String method, String from) {
@@ -6980,133 +6942,133 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get bridgesKryfoCanTUseThis => 'Kryfo can\'t use this line';
+  String get bridgesKryfoCanTUseThis => 'Kryfo가 이 줄을 쓸 수 없어요';
 
   @override
-  String get bridgesTryAutomatic => 'Try automatic';
+  String get bridgesTryAutomatic => '자동 시도';
 
   @override
-  String get bridgesNoInternet => 'No internet';
+  String get bridgesNoInternet => '인터넷 없음';
 
   @override
-  String get bridgesConnection => 'Connection';
+  String get bridgesConnection => '연결';
 
   @override
-  String get bridgesGetABridge => 'Get a bridge';
+  String get bridgesGetABridge => '브리지 받기';
 
   @override
-  String get languageTitle => 'Language';
+  String get languageTitle => '언어';
 
   @override
-  String get languageMatchPhone => 'Match phone';
+  String get languageMatchPhone => '휴대폰 설정 따르기';
 
   @override
-  String get languageMatchPhoneDesk => 'Match system';
+  String get languageMatchPhoneDesk => '시스템 설정 따르기';
 
   @override
   String languageMatchPhoneValue(Object language) {
-    return 'Match phone ($language)';
+    return '휴대폰 설정 따르기($language)';
   }
 
   @override
   String languageMatchPhoneValueDesk(Object language) {
-    return 'Match system ($language)';
+    return '시스템 설정 따르기($language)';
   }
 
   @override
-  String get languageRedrawLine => 'Kryfo redraws in the new language and opens on your chats.';
+  String get languageRedrawLine => 'Kryfo가 새 언어로 다시 그려지고 채팅 화면이 열려요.';
 
   @override
   String languageButton(Object language) {
-    return 'Language: $language';
+    return '언어: $language';
   }
 
   @override
-  String get androidServiceTitle => 'Kryfo is on';
+  String get androidServiceTitle => 'Kryfo 켜짐';
 
   @override
-  String get androidServiceText => 'Your encrypted line stays open so messages arrive';
+  String get androidServiceText => '메시지가 도착하도록 암호화된 연결을 열어 두고 있어요';
 
   @override
-  String get androidChannelName => 'Staying connected';
+  String get androidChannelName => '연결 유지';
 
   @override
-  String get androidChannelDescription => 'Keeps Kryfo connected so encrypted messages arrive while it is closed. Turning this off stops delivery.';
+  String get androidChannelDescription => 'Kryfo를 닫아도 암호화된 메시지가 도착하도록 연결을 유지해요. 이 기능을 끄면 메시지를 받지 못해요.';
 
   @override
-  String get videoViewerPlay => 'Play';
+  String get videoViewerPlay => '재생';
 
   @override
-  String get videoViewerPause => 'Pause';
+  String get videoViewerPause => '일시 중지';
 
   @override
-  String get videoViewerPlayAgain => 'Play again';
+  String get videoViewerPlayAgain => '다시 재생';
 
   @override
-  String get videoViewerCannotPlay => 'This phone can\'t play this video here.';
+  String get videoViewerCannotPlay => '이 휴대폰에서는 이 동영상을 여기서 재생할 수 없어요.';
 
   @override
-  String get videoViewerCannotPlayDesk => 'This computer can\'t play this video here.';
+  String get videoViewerCannotPlayDesk => '이 컴퓨터에서는 이 동영상을 여기서 재생할 수 없어요.';
 
   @override
-  String get videoViewerOpenElsewhere => 'Open in another app';
+  String get videoViewerOpenElsewhere => '다른 앱으로 열기';
 
   @override
-  String get photoKnowsLookedFor => 'Looked for';
+  String get photoKnowsLookedFor => '찾아본 항목';
 
   @override
-  String get photoKnowsNotInIt => 'Not in it';
+  String get photoKnowsNotInIt => '없음';
 
   @override
-  String get languageNameEn => 'English';
+  String get languageNameEn => '영어';
 
   @override
-  String get languageNameDe => 'German';
+  String get languageNameDe => '독일어';
 
   @override
-  String get languageNameFr => 'French';
+  String get languageNameFr => '프랑스어';
 
   @override
-  String get languageNameEs => 'Spanish';
+  String get languageNameEs => '스페인어';
 
   @override
-  String get languageNamePt => 'Portuguese (Brazil)';
+  String get languageNamePt => '포르투갈어(브라질)';
 
   @override
-  String get languageNameIt => 'Italian';
+  String get languageNameIt => '이탈리아어';
 
   @override
-  String get languageNameRu => 'Russian';
+  String get languageNameRu => '러시아어';
 
   @override
-  String get languageNameUk => 'Ukrainian';
+  String get languageNameUk => '우크라이나어';
 
   @override
-  String get languageNameTr => 'Turkish';
+  String get languageNameTr => '튀르키예어';
 
   @override
-  String get languageNameZh => 'Chinese (Simplified)';
+  String get languageNameZh => '중국어(간체)';
 
   @override
-  String get languageNameZhHant => 'Chinese (Traditional)';
+  String get languageNameZhHant => '중국어(번체)';
 
   @override
-  String get languageNameVi => 'Vietnamese';
+  String get languageNameVi => '베트남어';
 
   @override
-  String get languageNameId => 'Indonesian';
+  String get languageNameId => '인도네시아어';
 
   @override
-  String get languageNameFa => 'Persian';
+  String get languageNameFa => '페르시아어';
 
   @override
-  String get languageNameAr => 'Arabic';
+  String get languageNameAr => '아랍어';
 
   @override
-  String get languageNameHi => 'Hindi';
+  String get languageNameHi => '힌디어';
 
   @override
-  String get languageNamePl => 'Polish';
+  String get languageNamePl => '폴란드어';
 
   @override
   String get languageNameJa => '일본어';
@@ -7118,7 +7080,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get languageNameBn => '벵골어';
 
   @override
-  String get languageNameMy => '버마어';
+  String get languageNameMy => '미얀마어';
 
   @override
   String get languageNameUr => '우르두어';
@@ -7127,107 +7089,106 @@ class AppLocalizationsKo extends AppLocalizations {
   String get languageNameAm => '암하라어';
 
   @override
-  String get languageLaterLine => 'You can change this any time in settings.';
+  String get languageLaterLine => '설정에서 언제든 바꿀 수 있어요.';
 
   @override
-  String get plusAdd => 'Add to the chat';
+  String get plusAdd => '채팅에 추가';
 
   @override
-  String get plusPhotos => 'Photos & videos';
+  String get plusPhotos => '사진 및 동영상';
 
   @override
-  String get plusFile => 'File';
+  String get plusFile => '파일';
 
   @override
-  String get plusIntroduce => 'Introduce someone';
+  String get plusIntroduce => '누군가 소개하기';
 
   @override
-  String get plusSendFile => 'Send a file';
+  String get plusSendFile => '파일 보내기';
 
   @override
-  String get pollAttach => 'Poll';
+  String get pollAttach => '투표';
 
   @override
-  String get pollNewTitle => 'New poll';
+  String get pollNewTitle => '새 투표';
 
   @override
-  String get pollQuestionHint => 'Ask the group something';
+  String get pollQuestionHint => '그룹에 무엇이든 물어보세요';
 
   @override
-  String get pollOptionsLabel => 'Options';
+  String get pollOptionsLabel => '선택지';
 
   @override
   String pollOptionHint(Object n) {
-    return 'Option $n';
+    return '선택지 $n';
   }
 
   @override
-  String get pollAddOption => 'Add an option';
+  String get pollAddOption => '선택지 추가';
 
   @override
-  String get pollMaxLine => 'Twelve options at most.';
+  String get pollMaxLine => '선택지는 최대 12개예요.';
 
   @override
-  String get pollMultiple => 'Several answers';
+  String get pollMultiple => '복수 선택';
 
   @override
-  String get pollMultipleLine => 'People can pick more than one.';
+  String get pollMultipleLine => '여러 개를 고를 수 있어요.';
 
   @override
-  String get pollSend => 'Send poll';
+  String get pollSend => '투표 보내기';
 
   @override
-  String get pollKind => 'Poll';
+  String get pollKind => '투표';
 
   @override
-  String get pollKindMulti => 'Poll · several answers';
+  String get pollKindMulti => '투표 · 복수 선택';
 
   @override
-  String get pollKindClosed => 'Final result';
+  String get pollKindClosed => '최종 결과';
 
   @override
   String pollVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count votes',
-      one: '$count vote',
-      zero: 'No votes yet',
+      other: '$count표',
+      zero: '아직 투표 없음',
     );
     return '$_temp0';
   }
 
   @override
-  String get pollVote => 'Vote';
+  String get pollVote => '투표하기';
 
   @override
-  String get pollTakeBack => 'Take my vote back';
+  String get pollTakeBack => '내 투표 취소';
 
   @override
-  String get pollClose => 'Close poll';
+  String get pollClose => '투표 종료';
 
   @override
-  String get pollCloseTitle => 'Close this poll?';
+  String get pollCloseTitle => '이 투표를 종료할까요?';
 
   @override
-  String get pollCloseLine => 'Everyone sees the final result, and nobody can vote after this.';
+  String get pollCloseLine => '모두가 최종 결과를 보게 되고, 이후에는 아무도 투표할 수 없어요.';
 
   @override
-  String get pollCloseYes => 'Close it';
+  String get pollCloseYes => '종료';
 
   @override
   String pollPreview(Object question) {
-    return 'Poll: $question';
+    return '투표: $question';
   }
 
   @override
-  String get pollWhoVoted => 'Who voted';
+  String get pollWhoVoted => '투표한 사람';
 
   @override
-  String get pollNobody => 'Nobody yet';
+  String get pollNobody => '아직 아무도 없음';
 
   @override
-  String get pollYou => 'You';
+  String get pollYou => '나';
 
   @override
   String pollOptionA11y(Object option, Object share) {
@@ -7235,57 +7196,56 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get pollPickOne => 'Pick one';
+  String get pollPickOne => '하나 고르기';
 
   @override
-  String get pollPickSeveral => 'Pick one or more';
+  String get pollPickSeveral => '하나 이상 고르기';
 
   @override
-  String get searchHint => 'Search chats and messages';
+  String get searchHint => '채팅과 메시지 검색';
 
   @override
-  String get searchFilterAll => 'All';
+  String get searchFilterAll => '전체';
 
   @override
-  String get searchFilterPhotos => 'Photos';
+  String get searchFilterPhotos => '사진';
 
   @override
-  String get searchFilterVideos => 'Videos';
+  String get searchFilterVideos => '동영상';
 
   @override
-  String get searchFilterFiles => 'Files';
+  String get searchFilterFiles => '파일';
 
   @override
-  String get searchFilterLinks => 'Links';
+  String get searchFilterLinks => '링크';
 
   @override
-  String get searchChats => 'Chats';
+  String get searchChats => '채팅';
 
   @override
-  String get searchMessages => 'Messages';
+  String get searchMessages => '메시지';
 
   @override
-  String get searchIntroTitle => 'Search your chats';
+  String get searchIntroTitle => '내 채팅 검색';
 
   @override
-  String get searchIntroLine => 'Names, words, photos, files and links. The search runs on this phone and sends nothing anywhere.';
+  String get searchIntroLine => '이름, 단어, 사진, 파일, 링크를 찾을 수 있어요. 검색은 이 휴대폰에서 이루어지고 어디에도 아무것도 보내지 않아요.';
 
   @override
-  String get searchIntroLineDesk => 'Names, words, photos, files and links. The search runs on this computer and sends nothing anywhere.';
+  String get searchIntroLineDesk => '이름, 단어, 사진, 파일, 링크를 찾을 수 있어요. 검색은 이 컴퓨터에서 이루어지고 어디에도 아무것도 보내지 않아요.';
 
   @override
-  String get searchNothing => 'Nothing found';
+  String get searchNothing => '결과 없음';
 
   @override
-  String get searchNothingLine => 'Try another word, or another filter.';
+  String get searchNothingLine => '다른 단어나 다른 필터로 시도해 보세요.';
 
   @override
   String searchMatches(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count matches',
-      one: '$count match',
+      other: '$count개 일치',
     );
     return '$_temp0';
   }
@@ -7295,338 +7255,337 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more',
-      one: '$count more',
+      other: '$count개 더 보기',
     );
     return '$_temp0';
   }
 
   @override
   String searchFilling(Object share) {
-    return 'Adding older messages · $share';
+    return '이전 메시지 추가 중 · $share';
   }
 
   @override
-  String get searchClear => 'Clear';
+  String get searchClear => '지우기';
 
   @override
-  String get handleShowInSearch => 'Show me in search';
+  String get handleShowInSearch => '검색에 나 표시';
 
   @override
-  String get handleShowInSearchLine => 'Anyone can find this handle and message you.';
+  String get handleShowInSearchLine => '누구나 이 사용자 이름을 찾아 나에게 메시지를 보낼 수 있어요.';
 
   @override
   String handleShownAs(Object name) {
-    return 'Shown as $name';
+    return '$name(으)로 표시됨';
   }
 
   @override
-  String get handleNameInSearch => 'Name in search';
+  String get handleNameInSearch => '검색에 보일 이름';
 
   @override
-  String get handleNameInSearchLine => 'Optional. It shows next to your handle when someone searches. Anyone can find this handle and message you.';
+  String get handleNameInSearchLine => '선택 사항이에요. 누군가 검색하면 사용자 이름 옆에 표시돼요. 누구나 이 사용자 이름을 찾아 나에게 메시지를 보낼 수 있어요.';
 
   @override
-  String get handleNameHint => 'Your name, or leave it empty';
+  String get handleNameHint => '내 이름, 또는 비워 두기';
 
   @override
-  String get handleShowMe => 'Show me';
+  String get handleShowMe => '표시하기';
 
   @override
-  String get handleSearchOff => 'You\'re out of search';
+  String get handleSearchOff => '검색에서 빠졌어요';
 
   @override
   String handleSearchOn(Object handle) {
-    return 'You\'re in search as @$handle';
+    return '검색에 @$handle(으)로 표시돼요';
   }
 
   @override
-  String get handleRegistryFailed => 'Couldn\'t reach the registry.\nTry again in a minute.';
+  String get handleRegistryFailed => '등록 서버에 연결할 수 없어요.\n잠시 후 다시 시도해 주세요.';
 
   @override
-  String get handleStillReaching => 'Still reaching the registry.\nOver Tor this can take a while.';
+  String get handleStillReaching => '아직 등록 서버에 연결하는 중이에요.\nTor를 거치면 시간이 좀 걸릴 수 있어요.';
 
   @override
-  String get handleSearchNeedsTor => 'Handle search needs Tor. Add by QR or link meanwhile.';
+  String get handleSearchNeedsTor => '사용자 이름 검색에는 Tor가 필요해요. 그동안 QR이나 링크로 추가하세요.';
 
   @override
-  String get handleNeedsTor => 'Handles go over Tor.\nThey work once Tor connects.';
+  String get handleNeedsTor => '사용자 이름은 Tor를 거쳐요.\nTor가 연결되면 쓸 수 있어요.';
 
   @override
-  String get handleRegistryBusy => 'The registry is busy.\nTry again in a minute.';
+  String get handleRegistryBusy => '등록 서버가 바빠요.\n잠시 후 다시 시도해 주세요.';
 
   @override
-  String get handleRefusedFull => 'The registry said no: it\'s full right now.';
+  String get handleRefusedFull => '등록 서버가 거절했어요: 지금은 가득 찼어요.';
 
   @override
-  String get handleRefusedOlder => 'The registry said no: it already has a newer change.\nCheck the clock and try again.';
+  String get handleRefusedOlder => '등록 서버가 거절했어요: 이미 더 최근 변경이 있어요.\n시계를 확인하고 다시 시도해 주세요.';
 
   @override
-  String get handleRefusedBadInvite => 'The registry said no: it couldn\'t read your invite.';
+  String get handleRefusedBadInvite => '등록 서버가 거절했어요: 초대를 읽을 수 없어요.';
 
   @override
-  String get handleRefusedNotYourInvite => 'The registry said no: the invite isn\'t from your key.';
+  String get handleRefusedNotYourInvite => '등록 서버가 거절했어요: 내 키로 만든 초대가 아니에요.';
 
   @override
-  String get handleRefusedUpdate => 'The registry said no: this version of Kryfo is too old.\nUpdate Kryfo to use handles.';
+  String get handleRefusedUpdate => '등록 서버가 거절했어요: 이 Kryfo 버전은 너무 오래됐어요.\n사용자 이름을 쓰려면 Kryfo를 업데이트하세요.';
 
   @override
-  String get handleRefused => 'The registry said no.';
+  String get handleRefused => '등록 서버가 거절했어요.';
 
   @override
-  String get handleGetABridge => 'Get a bridge';
+  String get handleGetABridge => '브리지 받기';
 
   @override
-  String get handleCheckClock => 'Check the phone\'s date and time, then try again.';
+  String get handleCheckClock => '휴대폰의 날짜와 시간을 확인한 뒤 다시 시도해 주세요.';
 
   @override
-  String get handleCheckClockDesk => 'Check the computer\'s date and time, then try again.';
+  String get handleCheckClockDesk => '컴퓨터의 날짜와 시간을 확인한 뒤 다시 시도해 주세요.';
 
   @override
-  String get searchPeople => 'People';
+  String get searchPeople => '사람';
 
   @override
   String searchPeopleAsk(Object query) {
-    return 'Look for “$query” among public handles';
+    return '공개 사용자 이름에서 “$query” 찾기';
   }
 
   @override
-  String get searchPeopleLine => 'Asked over Tor. The registry keeps no record of it.';
+  String get searchPeopleLine => 'Tor로 물어봐요. 등록처는 그 기록을 남기지 않아요.';
 
   @override
-  String get searchPeopleNone => 'No public handle matches';
+  String get searchPeopleNone => '일치하는 공개 사용자 이름이 없어요';
 
   @override
-  String get searchPeopleOffline => 'Tor isn\'t ready yet';
+  String get searchPeopleOffline => 'Tor가 아직 준비되지 않았어요';
 
   @override
-  String get searchPeopleBusy => 'Too many searches right now. Try again in a moment.';
+  String get searchPeopleBusy => '지금은 검색이 너무 많아요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get searchPeopleUnreachable => 'Couldn\'t reach the registry';
+  String get searchPeopleUnreachable => '등록처에 연결할 수 없어요';
 
   @override
-  String get peopleVerified => 'Verified handle';
+  String get peopleVerified => '확인된 사용자 이름';
 
   @override
-  String get peopleAdd => 'Add';
+  String get peopleAdd => '추가';
 
   @override
   String peopleFingerprint(Object fp) {
-    return 'Key fingerprint · $fp';
+    return '키 지문 · $fp';
   }
 
   @override
-  String get peopleFingerprintLine => 'Check it matches what they see in their app.';
+  String get peopleFingerprintLine => '상대 앱에 보이는 것과 같은지 확인하세요.';
 
   @override
-  String get peopleAdding => 'Adding…';
+  String get peopleAdding => '추가하는 중…';
 
   @override
   String handleNobodyHasClaimed(Object handle) {
-    return 'Nobody has claimed $handle';
+    return '$handle 이름을 등록한 사람이 없어요';
   }
 
   @override
-  String get handleThatHandleIsTaken => 'That handle is taken';
+  String get handleThatHandleIsTaken => '그 사용자 이름은 이미 사용 중이에요';
 
   @override
-  String get pinPickDifferent => 'Pick a different PIN';
+  String get pinPickDifferent => '다른 PIN을 고르세요';
 
   @override
-  String get lockFingerAfterPin => 'Type your PIN once to use your fingerprint again.';
+  String get lockFingerAfterPin => '지문을 다시 쓰려면 PIN을 한 번 입력하세요.';
 
   @override
-  String get lockFingerLockedOut => 'Too many tries with your fingerprint. Use your PIN, or unlock your phone once with its own screen lock to use the fingerprint again.';
+  String get lockFingerLockedOut => '지문 시도가 너무 많았어요. PIN을 쓰거나, 휴대폰 자체 화면 잠금으로 한 번 잠금 해제하면 다시 지문을 쓸 수 있어요.';
 
   @override
-  String get lockFingerRefused => 'Your phone would not keep fingerprint unlock for Kryfo, so it is off. Your PIN still works.';
+  String get lockFingerRefused => '휴대폰이 Kryfo의 지문 잠금 해제를 유지하지 못해서 꺼 두었어요. PIN은 그대로 쓸 수 있어요.';
 
   @override
-  String get lockFingerTryAgain => 'Your phone was busy just then. Try your fingerprint again, or use your PIN.';
+  String get lockFingerTryAgain => '방금 휴대폰이 바빴어요. 지문을 다시 시도하거나 PIN을 쓰세요.';
 
   @override
-  String get pinsFingerRefused => 'Your phone would not turn on fingerprint unlock for Kryfo. Your PIN still works.';
+  String get pinsFingerRefused => '휴대폰이 Kryfo의 지문 잠금 해제를 켜지 못했어요. PIN은 그대로 쓸 수 있어요.';
 
   @override
-  String get pinsAdvanced => 'Advanced protection';
+  String get pinsAdvanced => '고급 보호';
 
   @override
-  String get pinsAdvancedLine => 'For when someone makes you unlock your phone.';
+  String get pinsAdvancedLine => '누군가 휴대폰 잠금을 풀라고 강요할 때를 위해.';
 
   @override
-  String get pinsAdvancedLineDesk => 'For when someone makes you unlock your computer.';
+  String get pinsAdvancedLineDesk => '누군가 컴퓨터 잠금을 풀라고 강요할 때를 위해.';
 
   @override
-  String get pinsWipeLine => 'Typed on the lock screen, it wipes Kryfo from this phone.';
+  String get pinsWipeLine => '잠금 화면에서 입력하면 이 휴대폰에서 Kryfo를 완전히 지워요.';
 
   @override
-  String get pinsWipeLineDesk => 'Typed on the lock screen, it wipes Kryfo from this computer.';
+  String get pinsWipeLineDesk => '잠금 화면에서 입력하면 이 컴퓨터에서 Kryfo를 완전히 지워요.';
 
   @override
-  String get pinsDecoyPin => 'Decoy PIN';
+  String get pinsDecoyPin => '위장 PIN';
 
   @override
-  String get pinsDecoyLine => 'Opens an empty Kryfo, as if just installed.';
+  String get pinsDecoyLine => '방금 설치한 것 같은 빈 Kryfo를 열어요.';
 
   @override
-  String get pinsChangeDecoyPin => 'Change decoy PIN';
+  String get pinsChangeDecoyPin => '위장 PIN 바꾸기';
 
   @override
-  String get pinsRemoveTheDecoyPin => 'Remove the decoy PIN?';
+  String get pinsRemoveTheDecoyPin => '위장 PIN을 없앨까요?';
 
   @override
-  String get pinsTheDecoyGoes => 'The empty Kryfo it opens goes with it.';
+  String get pinsTheDecoyGoes => '위장 PIN이 여는 빈 Kryfo도 함께 사라져요.';
 
   @override
-  String get pinsTurnOffWithDecoy => 'Every PIN goes, the decoy and its Kryfo and any hidden chats with them. Anyone holding your phone opens Kryfo as you.';
+  String get pinsTurnOffWithDecoy => '모든 PIN이 사라지고, 위장과 그 Kryfo, 숨긴 채팅도 함께 사라져요. 내 휴대폰을 손에 쥔 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
-  String get pinsTurnOffWithDecoyDesk => 'Every PIN goes, the decoy and its Kryfo and any hidden chats with them. Anyone at your computer opens Kryfo as you.';
+  String get pinsTurnOffWithDecoyDesk => '모든 PIN이 사라지고, 위장과 그 Kryfo, 숨긴 채팅도 함께 사라져요. 내 컴퓨터 앞에 있는 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
-  String get pinsHowThisWorks => 'How this works';
+  String get pinsHowThisWorks => '작동 방식';
 
   @override
-  String get flowEnterYourPin => 'Enter your PIN';
+  String get flowEnterYourPin => 'PIN 입력';
 
   @override
-  String get flowEnterYourPinLine => 'The one that opens Kryfo.';
+  String get flowEnterYourPinLine => 'Kryfo를 여는 PIN이에요.';
 
   @override
-  String get flowWipeTitle => 'A wipe PIN';
+  String get flowWipeTitle => '삭제 PIN';
 
   @override
-  String get flowWipe1 => 'Typed on the lock screen instead of your PIN, it wipes Kryfo from this phone and closes it. To whoever is watching, the app just stopped.';
+  String get flowWipe1 => '잠금 화면에서 PIN 대신 입력하면 이 휴대폰에서 Kryfo를 완전히 지우고 닫아요. 지켜보는 사람에게는 앱이 그냥 멈춘 것처럼 보여요.';
 
   @override
-  String get flowWipe1Desk => 'Typed on the lock screen instead of your PIN, it wipes Kryfo from this computer and closes it. To whoever is watching, the app just stopped.';
+  String get flowWipe1Desk => '잠금 화면에서 PIN 대신 입력하면 이 컴퓨터에서 Kryfo를 완전히 지우고 닫아요. 지켜보는 사람에게는 앱이 그냥 멈춘 것처럼 보여요.';
 
   @override
-  String get flowWipe2 => 'It takes every chat and your identity with it, and the decoy if you have one.';
+  String get flowWipe2 => '모든 채팅과 내 신원, 위장이 있다면 그것까지 함께 지워져요.';
 
   @override
-  String get flowWipeChoose => 'Choose a wipe PIN';
+  String get flowWipeChoose => '삭제 PIN 정하기';
 
   @override
-  String get flowWipeDone => 'Wipe PIN set';
+  String get flowWipeDone => '삭제 PIN 설정됨';
 
   @override
-  String get flowWipeDoneLine => 'Nothing on the lock screen shows it is there.';
+  String get flowWipeDoneLine => '잠금 화면에는 그게 있다는 표시가 전혀 없어요.';
 
   @override
-  String get flowDecoyTitle => 'A decoy PIN';
+  String get flowDecoyTitle => '위장 PIN';
 
   @override
-  String get flowDecoy1 => 'Opens an empty Kryfo, as if just installed.';
+  String get flowDecoy1 => '방금 설치한 것 같은 빈 Kryfo를 열어요.';
 
   @override
-  String get flowDecoyFinger => 'While a decoy PIN is set, this app opens with your PIN only. If fingerprint is on in the decoy, a finger opens the decoy, never this app.';
+  String get flowDecoyFinger => '위장 PIN이 설정된 동안 이 앱은 PIN으로만 열려요. 위장에서 지문을 켜 두면, 지문은 위장만 열고 이 앱은 절대 열지 않아요.';
 
   @override
-  String get flowDecoyDigits => 'Use the same number of digits as your PIN, because anyone watching can count the dots.';
+  String get flowDecoyDigits => 'PIN과 같은 자릿수를 쓰세요. 지켜보는 사람이 점 개수를 셀 수 있으니까요.';
 
   @override
-  String get flowDecoyShade => 'Notifications already in the shade were already seen. While the decoy is open, no new ones show.';
+  String get flowDecoyShade => '이미 알림창에 있던 알림은 이미 보였어요. 위장이 열려 있는 동안에는 새 알림이 나타나지 않아요.';
 
   @override
-  String get flowDecoyShadeDesk => 'Notifications already on the screen were already seen. While the decoy is open, no new ones show.';
+  String get flowDecoyShadeDesk => '이미 화면에 있던 알림은 이미 보였어요. 위장이 열려 있는 동안에는 새 알림이 나타나지 않아요.';
 
   @override
-  String get flowDecoyChoose => 'Choose a decoy PIN';
+  String get flowDecoyChoose => '위장 PIN 정하기';
 
   @override
-  String get flowDecoyDone => 'Decoy PIN set';
+  String get flowDecoyDone => '위장 PIN 설정됨';
 
   @override
-  String get flowDecoyDoneLine => 'Type it on the lock screen to open the empty Kryfo. To leave it, switch away and enter your PIN.';
+  String get flowDecoyDoneLine => '잠금 화면에서 입력하면 빈 Kryfo가 열려요. 나오려면 다른 앱으로 전환한 뒤 PIN을 입력하세요.';
 
   @override
-  String get flowLaw => 'In some countries, refusing to unlock a phone or hiding data from officials is an offence in itself. Know the law where you travel.';
+  String get flowLaw => '어떤 나라에서는 휴대폰 잠금 해제를 거부하거나 당국에 데이터를 숨기는 것 자체가 범죄예요. 가는 곳의 법을 알아 두세요.';
 
   @override
-  String get flowLawDesk => 'In some countries, refusing to unlock a device or hiding data from officials is an offence in itself. Know the law where you travel.';
+  String get flowLawDesk => '어떤 나라에서는 기기 잠금 해제를 거부하거나 당국에 데이터를 숨기는 것 자체가 범죄예요. 가는 곳의 법을 알아 두세요.';
 
   @override
-  String get howWipe => 'Typed on the lock screen, the wipe PIN wipes every chat, your identity and any decoy, then closes Kryfo. It works even while the pad is held after wrong tries.';
+  String get howWipe => '잠금 화면에서 삭제 PIN을 입력하면 모든 채팅, 내 신원, 위장을 완전히 지운 뒤 Kryfo를 닫아요. 잘못 입력해서 키패드가 잠시 멈춰 있는 동안에도 작동해요.';
 
   @override
-  String get howDecoy => 'The decoy PIN opens a second, empty Kryfo with three words of its own. Messages to your real Kryfo keep arriving underneath, silently. To leave the decoy, switch away and enter your PIN.';
+  String get howDecoy => '위장 PIN은 자기만의 세 단어를 가진 두 번째 빈 Kryfo를 열어요. 진짜 Kryfo로 오는 메시지는 뒤에서 조용히 계속 와요. 위장에서 나오려면 다른 앱으로 전환한 뒤 PIN을 입력하세요.';
 
   @override
-  String get flowNotSet => 'Could not set it. Try again.';
+  String get flowNotSet => '설정할 수 없었어요. 다시 시도해 주세요.';
 
   @override
-  String get pinsHiddenChats => 'Hidden chats';
+  String get pinsHiddenChats => '숨긴 채팅';
 
   @override
-  String get pinsHiddenLine => 'Chosen chats stay out of sight until you enter your hidden chats PIN: not in the list, not in search, no notifications.';
+  String get pinsHiddenLine => '고른 채팅은 숨긴 채팅 PIN을 입력할 때까지 보이지 않아요. 목록에도, 검색에도 없고, 알림도 없어요.';
 
   @override
-  String get pinsSetUp => 'Set up';
+  String get pinsSetUp => '설정';
 
   @override
-  String get pinsChangeHiddenPin => 'Change hidden chats PIN';
+  String get pinsChangeHiddenPin => '숨긴 채팅 PIN 바꾸기';
 
   @override
-  String get pinsHideMoreChats => 'Hide more chats';
+  String get pinsHideMoreChats => '채팅 더 숨기기';
 
   @override
-  String get pinsRemoveHiddenChats => 'Remove hidden chats';
+  String get pinsRemoveHiddenChats => '숨긴 채팅 해제';
 
   @override
-  String get pinsRemoveHiddenTitle => 'Remove hidden chats?';
+  String get pinsRemoveHiddenTitle => '숨긴 채팅을 해제할까요?';
 
   @override
-  String get pinsRemoveHiddenLine => 'They come back to your chat list, and the hidden chats PIN stops opening anything.';
+  String get pinsRemoveHiddenLine => '채팅이 채팅 목록으로 돌아오고, 숨긴 채팅 PIN으로는 더 이상 아무것도 열리지 않아요.';
 
   @override
-  String get pinsTurnOffHiddenFirst => 'Hidden chats need the app lock. Remove them first, and they come back to your chat list.';
+  String get pinsTurnOffHiddenFirst => '숨긴 채팅에는 앱 잠금이 필요해요. 먼저 숨긴 채팅을 해제하면 채팅 목록으로 돌아와요.';
 
   @override
-  String get flowVaultTitle => 'Hidden chats';
+  String get flowVaultTitle => '숨긴 채팅';
 
   @override
-  String get flowVault1 => 'Pick chats and groups to hide. Your PIN opens Kryfo without them. A hidden chats PIN opens everything, hidden chats included.';
+  String get flowVault1 => '숨길 채팅과 그룹을 고르세요. 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅 PIN은 숨긴 채팅까지 모두 열어요.';
 
   @override
-  String get flowVault2 => 'While out of sight, they never notify or show a badge. Their messages keep arriving and wait, sealed, for your hidden chats PIN.';
+  String get flowVault2 => '보이지 않는 동안에는 알림도 배지도 없어요. 메시지는 계속 오고, 숨긴 채팅 PIN을 입력할 때까지 봉해진 채 기다려요.';
 
   @override
-  String get flowVaultFinger => 'Your fingerprint opens Kryfo without hidden chats.';
+  String get flowVaultFinger => '지문으로는 숨긴 채팅이 없는 Kryfo가 열려요.';
 
   @override
-  String get flowVaultDigits => 'Give your PIN six digits or more too, because anyone watching can count the dots.';
+  String get flowVaultDigits => '평소 PIN도 6자리 이상으로 하세요. 지켜보는 사람이 점 개수를 셀 수 있으니까요.';
 
   @override
-  String get flowVaultReplace => 'This replaces any hidden chats this phone already holds.';
+  String get flowVaultReplace => '이 휴대폰에 이미 있는 숨긴 채팅은 바뀌어요.';
 
   @override
-  String get flowVaultReplaceDesk => 'This replaces any hidden chats this computer already holds.';
+  String get flowVaultReplaceDesk => '이 컴퓨터에 이미 있는 숨긴 채팅은 바뀌어요.';
 
   @override
-  String get flowVaultChoose => 'Choose a hidden chats PIN';
+  String get flowVaultChoose => '숨긴 채팅 PIN 정하기';
 
   @override
-  String get flowVaultChooseLine => 'Six digits or more.';
+  String get flowVaultChooseLine => '6자리 이상.';
 
   @override
-  String get flowEnterHiddenPinLine => 'The one that opens your hidden chats.';
+  String get flowEnterHiddenPinLine => '숨긴 채팅을 여는 PIN이에요.';
 
   @override
-  String get flowVaultForgetTitle => 'Remember this PIN';
+  String get flowVaultForgetTitle => '이 PIN을 기억하세요';
 
   @override
-  String get flowVaultForget => 'If you forget this PIN, your hidden chats are gone for good. Nobody can get them back.';
+  String get flowVaultForget => '이 PIN을 잊으면 숨긴 채팅은 영영 사라져요. 아무도 되찾을 수 없어요.';
 
   @override
-  String get flowVaultForgetOk => 'I understand';
+  String get flowVaultForgetOk => '알겠어요';
 
   @override
-  String get flowVaultPickTitle => 'Choose chats to hide';
+  String get flowVaultPickTitle => '숨길 채팅 고르기';
 
   @override
-  String get flowVaultPickLine => 'They leave your chat list now. Your hidden chats PIN brings them back into view.';
+  String get flowVaultPickLine => '고른 채팅은 지금 채팅 목록에서 빠져요. 숨긴 채팅 PIN을 입력하면 다시 보여요.';
 
   @override
   String flowVaultPickButton(int count) {
@@ -7636,136 +7595,134 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Hide $countString chats',
-      one: 'Hide 1 chat',
-      zero: 'Hide nothing yet',
+      other: '채팅 $countString개 숨기기',
+      zero: '아직 숨기지 않기',
     );
     return '$_temp0';
   }
 
   @override
-  String get flowVaultPickEmpty => 'No chats to hide yet.';
+  String get flowVaultPickEmpty => '아직 숨길 채팅이 없어요.';
 
   @override
-  String get flowVaultBackupTitle => 'Make a backup now?';
+  String get flowVaultBackupTitle => '지금 백업할까요?';
 
   @override
-  String get flowVaultBackupLine => 'A backup made now holds your hidden chats too, under a passphrase of its own. If you forget the hidden chats PIN, it is the only way back to them.';
+  String get flowVaultBackupLine => '지금 만드는 백업에는 숨긴 채팅도 자체 암호 문구로 들어가요. 숨긴 채팅 PIN을 잊으면 되찾는 방법은 이것뿐이에요.';
 
   @override
-  String get flowVaultBackupNow => 'Make a backup';
+  String get flowVaultBackupNow => '백업하기';
 
   @override
-  String get flowVaultNotNow => 'Not now';
+  String get flowVaultNotNow => '나중에';
 
   @override
-  String get flowVaultDone => 'Hidden chats set up';
+  String get flowVaultDone => '숨긴 채팅 설정됨';
 
   @override
-  String get flowVaultDoneLine => 'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.';
+  String get flowVaultDoneLine => '보려면 잠금 화면에서 숨긴 채팅 PIN을 입력하세요. 다른 앱으로 전환하면 다시 보이지 않아요.';
 
   @override
-  String get flowVaultChanged => 'Hidden chats PIN changed';
+  String get flowVaultChanged => '숨긴 채팅 PIN을 바꿨어요';
 
   @override
-  String get flowVaultChangedLine => 'Your hidden chats open with the new one. The old one opens nothing now.';
+  String get flowVaultChangedLine => '숨긴 채팅은 새 PIN으로 열려요. 이전 PIN으로는 이제 아무것도 열리지 않아요.';
 
   @override
-  String get howVault => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVault => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN과 지문은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 휴대폰에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
-  String get howVaultDesk => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVaultDesk => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 컴퓨터에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
-  String get chatHide => 'Hide chat';
+  String get chatHide => '채팅 숨기기';
 
   @override
-  String get groupHide => 'Hide group';
+  String get groupHide => '그룹 숨기기';
 
   @override
-  String get chatHidden => 'Hidden';
+  String get chatHidden => '숨김';
 
   @override
-  String get chatHiddenToast => 'Hidden from your chat list';
+  String get chatHiddenToast => '채팅 목록에서 숨겼어요';
 
   @override
-  String get chatShowInList => 'Show in chat list';
+  String get chatShowInList => '채팅 목록에 표시';
 
   @override
-  String get stickerOpen => 'Stickers';
+  String get stickerOpen => '스티커';
 
   @override
-  String get stickerRecent => 'Recent';
+  String get stickerRecent => '최근';
 
   @override
   String stickerA11y(String emoji) {
-    return 'Sticker $emoji';
+    return '스티커 $emoji';
   }
 
   @override
-  String get stickerRemoveRecent => 'Remove from recent';
+  String get stickerRemoveRecent => '최근에서 빼기';
 
   @override
-  String get stickerCouldNotLoad => 'Stickers could not be loaded';
+  String get stickerCouldNotLoad => '스티커를 불러올 수 없어요';
 
   @override
-  String get stickerLabel => 'Sticker';
+  String get stickerLabel => '스티커';
 
   @override
-  String get timedMessageLabel => 'Timed message';
+  String get timedMessageLabel => '시한 메시지';
 
   @override
-  String get stickerNewer => 'From a newer Kryfo';
+  String get stickerNewer => '새 버전 Kryfo에서 보냄';
 
   @override
-  String get devLinkMismatch => 'This link says it is Marios, but its key does not match. It was not added.';
+  String get devLinkMismatch => '이 링크는 Marios라고 하지만 키가 맞지 않아요. 추가하지 않았어요.';
 
   @override
   String get devName => 'Marios';
 
   @override
-  String get devRowTitle => 'Marios · built Kryfo';
+  String get devRowTitle => 'Marios · Kryfo 개발자';
 
   @override
-  String get devWelcome => 'Hi, I\'m Marios, I build Kryfo. Tell me anything: bugs, ideas, questions. I read everything.';
+  String get devWelcome => '안녕하세요, Kryfo를 만드는 Marios예요. 버그, 아이디어, 질문, 뭐든 말해 주세요. 전부 읽어요.';
 
   @override
-  String get devPinned => 'Pinned in Kryfo';
+  String get devPinned => 'Kryfo에 내장됨';
 
   @override
-  String get devAnonymous => 'Anonymous';
+  String get devAnonymous => '익명';
 
   @override
-  String get devAboutLine => 'Marios\'s key is built into Kryfo. Every message from him is checked against it, so nobody else can write as him.';
+  String get devAboutLine => 'Marios의 키는 Kryfo에 내장되어 있어요. 그의 모든 메시지를 이 키로 확인하기 때문에, 다른 누구도 그인 척 쓸 수 없어요.';
 
   @override
-  String get devKeyLabel => 'His key';
+  String get devKeyLabel => '그의 키';
 
   @override
-  String get devDeleteLine => 'Every message goes, and the chat will not come back.';
+  String get devDeleteLine => '모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요.';
 
   @override
-  String get devDeleteLineAnon => 'Every message and the name made for this chat go, and the chat will not come back.';
+  String get devDeleteLineAnon => '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요.';
 
   @override
-  String get devDeleteLineBack => 'Every message goes, and the chat will not come back. What you sent is taken back from Marios\'s phone too.';
+  String get devDeleteLineBack => '모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
 
   @override
-  String get devDeleteLineAnonBack => 'Every message and the name made for this chat go, and the chat will not come back. What you sent is taken back from Marios\'s phone too.';
+  String get devDeleteLineAnonBack => '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
 
   @override
   String devDeleteNotTakenBack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages could not be taken back from Marios\'s phone',
-      one: '$count message could not be taken back from Marios\'s phone',
+      other: '메시지 $count개를 Marios의 휴대폰에서 회수하지 못했어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get devDeleteFailed => 'The chat could not be deleted. Try again.';
+  String get devDeleteFailed => '채팅을 삭제할 수 없었어요. 다시 시도해 주세요.';
 
   @override
   String get supportTitle => 'Inbox';
@@ -7886,282 +7843,282 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
 
   @override
-  String get settingsWriteToMarios => 'Write to Marios';
+  String get settingsWriteToMarios => 'Marios에게 쓰기';
 
   @override
-  String get settingsWriteToMariosHint => 'Bugs, ideas, questions';
+  String get settingsWriteToMariosHint => '버그, 아이디어, 질문';
 
   @override
-  String get seenDevChat => 'The Marios chat';
+  String get seenDevChat => 'Marios와의 채팅';
 
   @override
-  String get seenDevChatCell => 'If you write';
+  String get seenDevChatCell => '내가 쓰면';
 
   @override
-  String get seenDevChatLine => 'Nothing until you write. Then what you send, and your three words unless you write anonymously.';
+  String get seenDevChatLine => '쓰기 전까지는 아무것도 못 봐요. 쓴 뒤에는 내가 보낸 것과, 익명으로 쓰지 않는 한 내 세 단어를 봐요.';
 
   @override
-  String get devWriteAnonymously => 'Write anonymously';
+  String get devWriteAnonymously => '익명으로 쓰기';
 
   @override
-  String get devUseMyWords => 'Use my three words';
+  String get devUseMyWords => '내 세 단어 쓰기';
 
   @override
-  String get devWhoSeesWhat => 'How this works';
+  String get devWhoSeesWhat => '작동 방식';
 
   @override
-  String get devWhoWords => 'With your three words, it is a chat like any other: Marios can write back, and your face and supporter badge stay with you.';
+  String get devWhoWords => '내 세 단어를 쓰면 다른 채팅과 똑같아요. Marios가 답장할 수 있고, 내 프로필 그림과 서포터 배지도 그대로예요.';
 
   @override
-  String get devWhoAnon => 'Anonymously, Kryfo makes a new name and keys for this chat only. They stay on this phone and are never used anywhere else.';
+  String get devWhoAnon => '익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 휴대폰에 남고, 다른 곳에서는 절대 쓰이지 않아요.';
 
   @override
-  String get devWhoAnonDesk => 'Anonymously, Kryfo makes a new name and keys for this chat only. They stay on this computer and are never used anywhere else.';
+  String get devWhoAnonDesk => '익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 컴퓨터에 남고, 다른 곳에서는 절대 쓰이지 않아요.';
 
   @override
-  String get devWhoNothingYet => 'Nothing leaves your phone until you send your first message.';
+  String get devWhoNothingYet => '첫 메시지를 보내기 전까지는 휴대폰 밖으로 아무것도 나가지 않아요.';
 
   @override
-  String get devWhoNothingYetDesk => 'Nothing leaves your computer until you send your first message.';
+  String get devWhoNothingYetDesk => '첫 메시지를 보내기 전까지는 컴퓨터 밖으로 아무것도 나가지 않아요.';
 
   @override
-  String get devWhoChoiceStays => 'Your choice stays with this chat.';
+  String get devWhoChoiceStays => '고른 방식은 이 채팅에서 계속 유지돼요.';
 
   @override
-  String get devUpdateToWrite => 'Update Kryfo to message Marios.';
+  String get devUpdateToWrite => 'Marios에게 메시지를 보내려면 Kryfo를 업데이트하세요.';
 
   @override
-  String get devKeyCheckFailed => 'Could not check Marios\'s key. Nothing was sent.';
+  String get devKeyCheckFailed => 'Marios의 키를 확인할 수 없었어요. 아무것도 보내지 않았어요.';
 
   @override
-  String get devLockLine => 'Marios will read these. You can write more once he replies.';
+  String get devLockLine => 'Marios가 이걸 읽을 거예요. 답장이 오면 더 쓸 수 있어요.';
 
   @override
-  String get devNewKey => 'Marios has a new key';
+  String get devNewKey => 'Marios의 키가 새로 바뀌었어요';
 
   @override
-  String get devStartNewChat => 'Start a new chat';
+  String get devStartNewChat => '새 채팅 시작';
 
   @override
-  String get devKeyRetired => 'This key was retired. Nothing more can be sent or received here.';
+  String get devKeyRetired => '이 키는 더 이상 쓰지 않아요. 여기서는 더 이상 아무것도 주고받을 수 없어요.';
 
   @override
-  String get devNamelessLine => 'The name made for this chat stays on the phone it was made on, so here it can only be read.';
+  String get devNamelessLine => '이 채팅을 위해 만든 이름은 그걸 만든 휴대폰에만 있어서, 여기서는 읽기만 할 수 있어요.';
 
   @override
-  String get devNamelessLineDesk => 'The name made for this chat stays on the device it was made on, so here it can only be read.';
+  String get devNamelessLineDesk => '이 채팅을 위해 만든 이름은 그걸 만든 기기에만 있어서, 여기서는 읽기만 할 수 있어요.';
 
   @override
-  String get devStartNewLine => 'Every message here goes, and a fresh chat opens.';
+  String get devStartNewLine => '여기 있는 모든 메시지가 사라지고, 새 채팅이 열려요.';
 
   @override
-  String get devVoiceDisguised => 'Your voice is disguised in this chat';
+  String get devVoiceDisguised => '이 채팅에서는 내 음성이 변조돼요';
 
   @override
-  String get devChatOptions => 'Chat options';
+  String get devChatOptions => '채팅 옵션';
 
   @override
-  String get requestsSomeoneNew => 'Someone new';
+  String get requestsSomeoneNew => '새로운 사람';
 
   @override
-  String get nameTakenTitle => 'Someone else uses these words';
+  String get nameTakenTitle => '다른 사람이 이 단어를 쓰고 있어요';
 
   @override
-  String get nameTakenLine => 'Someone here got these words from a request, an introduction or a group, with a different key, and nobody checked them. Words can be copied. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenLine => '여기 있는 누군가가 요청, 소개, 그룹을 통해 이 단어를 다른 키로 받았고, 아무도 확인하지 않았어요. 단어는 따라 할 수 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
-  String get nameTakenChatLine => 'Your chat under these words came from a request, an introduction or a group, with a different key, and nobody checked it. Words can be copied. If this link came from the person you know, use it: that chat is deleted, and you compare the safety number in the new one. Not sure where the link came from? Keep the one you have.';
+  String get nameTakenChatLine => '이 단어로 된 내 채팅은 요청, 소개, 그룹을 통해 다른 키로 왔고, 아무도 확인하지 않았어요. 단어는 따라 할 수 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하세요. 그 채팅은 삭제되고, 새 채팅에서 안전 번호를 비교하게 돼요. 링크가 어디서 왔는지 모르겠다면 지금 것을 그대로 두세요.';
 
   @override
-  String get nameTakenDeletedLine => 'You deleted a chat under these words, which ran on a different key. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenDeletedLine => '이 단어로 된, 다른 키를 쓰던 채팅을 삭제한 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
-  String get nameTakenTombLine => 'You took someone off this phone under these words because they were not who they said. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenTombLine => '자기가 말한 그 사람이 아니어서 이 단어의 사람을 이 휴대폰에서 지운 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
-  String get nameTakenTombLineDesk => 'You took someone off this computer under these words because they were not who they said. If this link came from the person you know, use it, then compare the safety number with them.';
+  String get nameTakenTombLineDesk => '자기가 말한 그 사람이 아니어서 이 단어의 사람을 이 컴퓨터에서 지운 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
-  String get nameTakenUse => 'Use this link';
+  String get nameTakenUse => '이 링크 사용';
 
   @override
-  String get nameTakenKeep => 'Keep the one I have';
+  String get nameTakenKeep => '지금 것 두기';
 
   @override
-  String get appYourOwnInvite => 'This is your own invite. Share it with someone else to connect.';
+  String get appYourOwnInvite => '내 초대예요. 연결하려면 다른 사람에게 공유하세요.';
 
   @override
   String appLinkNeedsUpdate(Object id) {
-    return '$id needs to update Kryfo before you can add each other.';
+    return '서로 추가하려면 $id님이 Kryfo를 업데이트해야 해요.';
   }
 
   @override
   String appLinkWordsTaken(Object id) {
-    return 'Someone here already goes by $id, with a different key. Compare the safety number with them to know who is who. Nothing was added.';
+    return '여기에 이미 $id 이름을 쓰는 사람이 다른 키로 있어요. 누가 누구인지 알려면 그 사람과 안전 번호를 비교하세요. 아무것도 추가하지 않았어요.';
   }
 
   @override
   String appLinkWordsVerified(Object id) {
-    return 'You verified $id with a different key. Nothing was added.';
+    return '$id님은 다른 키로 확인했어요. 아무것도 추가하지 않았어요.';
   }
 
   @override
   String appTheyAreBlocked(Object id) {
-    return 'You blocked $id. Unblock them under Blocked in Settings to add them again.';
+    return '$id님을 차단했어요. 다시 추가하려면 설정의 ‘차단됨’에서 차단을 해제하세요.';
   }
 
   @override
-  String get notThemNumbersDiffer => 'The numbers are different';
+  String get notThemNumbersDiffer => '번호가 달라요';
 
   @override
-  String get notThemLine => 'If the numbers really differ, someone else may be using their name or sitting between you.';
+  String get notThemLine => '번호가 정말 다르다면, 누군가 상대의 이름을 쓰고 있거나 두 사람 사이에 끼어 있을 수 있어요.';
 
   @override
-  String get notThemButton => 'This isn\'t them';
+  String get notThemButton => '그 사람이 아니에요';
 
   @override
-  String get notThemSheetTitle => 'Remove this contact and block its key?';
+  String get notThemSheetTitle => '이 연락처를 지우고 키를 차단할까요?';
 
   @override
-  String get notThemSheetLine => 'The chat, its messages and its files go from this phone. Only a link or code you add takes their three words again. Compare the safety number with whoever you add.';
+  String get notThemSheetLine => '채팅과 그 메시지, 파일이 이 휴대폰에서 사라져요. 이 세 단어를 다시 쓸 수 있는 건 내가 추가하는 링크나 코드뿐이에요. 추가하는 사람과는 안전 번호를 비교하세요.';
 
   @override
-  String get notThemSheetLineDesk => 'The chat, its messages and its files go from this computer. Only a link or code you add takes their three words again. Compare the safety number with whoever you add.';
+  String get notThemSheetLineDesk => '채팅과 그 메시지, 파일이 이 컴퓨터에서 사라져요. 이 세 단어를 다시 쓸 수 있는 건 내가 추가하는 링크나 코드뿐이에요. 추가하는 사람과는 안전 번호를 비교하세요.';
 
   @override
-  String get notThemRemove => 'Remove and block';
+  String get notThemRemove => '지우고 차단';
 
   @override
-  String get notThemDone => 'Removed, and their key is blocked';
+  String get notThemDone => '지우고 키를 차단했어요';
 
   @override
-  String get groupAdminGoneLine => 'Its admin was removed from this phone. Group changes no longer reach you.';
+  String get groupAdminGoneLine => '이 그룹의 관리자가 이 휴대폰에서 지워졌어요. 그룹 변경 사항은 더 이상 오지 않아요.';
 
   @override
-  String get groupAdminGoneLineDesk => 'Its admin was removed from this computer. Group changes no longer reach you.';
+  String get groupAdminGoneLineDesk => '이 그룹의 관리자가 이 컴퓨터에서 지워졌어요. 그룹 변경 사항은 더 이상 오지 않아요.';
 
   @override
-  String get blockedKey => 'Blocked key';
+  String get blockedKey => '차단한 키';
 
   @override
-  String get appKeyBlocked => 'You blocked this key. Unblock it under Blocked in Settings to add it.';
+  String get appKeyBlocked => '이 키를 차단했어요. 추가하려면 설정의 ‘차단됨’에서 차단을 해제하세요.';
 
   @override
-  String get devLinkGone => 'You deleted the chat with Marios. To start a new one, tap Write to Marios in Settings.';
+  String get devLinkGone => 'Marios와의 채팅을 삭제했어요. 새로 시작하려면 설정에서 ‘Marios에게 쓰기’를 누르세요.';
 
   @override
   String lockTooManyTriesFor(Object left) {
-    return 'Too many tries · $left';
+    return '시도가 너무 많아요 · $left';
   }
 
   @override
   String get gifBadge => 'GIF';
 
   @override
-  String get gifPlay => 'Play GIF';
+  String get gifPlay => 'GIF 재생';
 
   @override
-  String get gifSentInside => 'Sent inside your message';
+  String get gifSentInside => '메시지 안에 넣어서 보내요';
 
   @override
-  String get gifOptInTitle => 'Search GIFs, privately';
+  String get gifOptInTitle => 'GIF를 비공개로 검색';
 
   @override
-  String get gifOptInLead => 'GIF search needs the internet, so it stays off until you want it.';
+  String get gifOptInLead => 'GIF 검색에는 인터넷이 필요해서, 원할 때까지는 꺼져 있어요.';
 
   @override
-  String get gifOptInOverTor => 'Searched over Tor';
+  String get gifOptInOverTor => 'Tor로 검색';
 
   @override
-  String get gifOptInThroughKryfo => 'Searched through Kryfo';
+  String get gifOptInThroughKryfo => 'Kryfo를 통해 검색';
 
   @override
-  String get gifOptInAsksForYou => 'Kryfo\'s server asks the GIF service for you. The service never sees you, and the server keeps no record of what you searched.';
+  String get gifOptInAsksForYou => 'Kryfo 서버가 나 대신 GIF 서비스에 물어봐요. GIF 서비스는 나를 절대 볼 수 없고, 서버는 내가 무엇을 검색했는지 기록하지 않아요.';
 
   @override
-  String get gifOptInAsksForYouFast => 'Kryfo\'s server asks the GIF service for you, so the service never sees you. On Fast our server sees your IP address while you search, and keeps no record of it or of what you searched.';
+  String get gifOptInAsksForYouFast => 'Kryfo 서버가 나 대신 GIF 서비스에 물어봐서, GIF 서비스는 나를 절대 볼 수 없어요. 빠름에서는 검색하는 동안 우리 서버에 내 IP 주소가 보이지만, 그것도 내가 검색한 것도 기록하지 않아요.';
 
   @override
-  String get gifOptInLikeAPhoto => 'The GIF travels encrypted, like a photo. Your friend\'s phone fetches nothing.';
+  String get gifOptInLikeAPhoto => 'GIF는 사진처럼 암호화되어 가요. 친구의 휴대폰은 아무것도 가져오지 않아요.';
 
   @override
-  String get gifOptInOffWhenever => 'Off whenever you like';
+  String get gifOptInOffWhenever => '언제든 끌 수 있어요';
 
   @override
-  String get gifOptInWhereToTurnOff => 'Settings, Privacy, GIF search. GIFs on your phone always work without it.';
+  String get gifOptInWhereToTurnOff => '설정, 개인정보, GIF 검색. 휴대폰에 있는 GIF는 이게 없어도 늘 쓸 수 있어요.';
 
   @override
-  String get gifOptInWhereToTurnOffDesk => 'Settings, Privacy, GIF search. GIFs on your computer always work without it.';
+  String get gifOptInWhereToTurnOffDesk => '설정, 개인정보, GIF 검색. 컴퓨터에 있는 GIF는 이게 없어도 늘 쓸 수 있어요.';
 
   @override
-  String get gifTurnOn => 'Turn on GIF search';
+  String get gifTurnOn => 'GIF 검색 켜기';
 
   @override
-  String get gifNotNow => 'Not now';
+  String get gifNotNow => '나중에';
 
   @override
   String gifAskOverTor(String brand) {
-    return 'GIF search goes through Kryfo\'s server over Tor. $brand never sees you. Turn it on?';
+    return 'GIF 검색은 Tor로 Kryfo 서버를 거쳐요. $brand에서는 나를 절대 볼 수 없어요. 켤까요?';
   }
 
   @override
   String gifAskThroughKryfo(String brand) {
-    return 'GIF search goes straight to Kryfo\'s server, which sees your IP address on Fast. $brand never sees you. Turn it on?';
+    return 'GIF 검색은 Kryfo 서버로 바로 가고, 빠름에서는 서버에 내 IP 주소가 보여요. $brand에서는 나를 절대 볼 수 없어요. 켤까요?';
   }
 
   @override
-  String get gifAskTurnOn => 'Turn on';
+  String get gifAskTurnOn => '켜기';
 
   @override
-  String get gifSearchOff => 'GIF search is off';
+  String get gifSearchOff => 'GIF 검색이 꺼져 있어요';
 
   @override
-  String get gifSavedOnPhone => 'GIFs saved on your phone are in *On this phone*.';
+  String get gifSavedOnPhone => '휴대폰에 저장한 GIF는 *이 휴대폰*에 있어요.';
 
   @override
-  String get gifSavedOnPhoneDesk => 'GIFs saved on your computer are in *On this computer*.';
+  String get gifSavedOnPhoneDesk => '컴퓨터에 저장한 GIF는 *이 컴퓨터*에 있어요.';
 
   @override
-  String get gifTab => 'GIFs';
+  String get gifTab => 'GIF';
 
   @override
-  String get gifPhoneTab => 'On this phone';
+  String get gifPhoneTab => '이 휴대폰';
 
   @override
-  String get gifPhoneTabDesk => 'On this computer';
+  String get gifPhoneTabDesk => '이 컴퓨터';
 
   @override
-  String get gifSearchHint => 'Search GIFs';
+  String get gifSearchHint => 'GIF 검색';
 
   @override
-  String get gifClear => 'Clear search';
+  String get gifClear => '검색 지우기';
 
   @override
-  String get gifServiceNeverSeesYou => 'The GIF service never sees you';
+  String get gifServiceNeverSeesYou => 'GIF 서비스는 나를 절대 볼 수 없어요';
 
   @override
-  String get gifTrending => 'Trending';
+  String get gifTrending => '인기';
 
   @override
-  String get gifOffline => 'Tor is still connecting. GIFs come once it is up.';
+  String get gifOffline => 'Tor가 아직 연결 중이에요. 연결되면 GIF가 나와요.';
 
   @override
-  String get gifBusy => 'A lot of searches right now. Try again in a moment.';
+  String get gifBusy => '지금은 검색이 많아요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get gifUnreachable => 'Couldn\'t reach Kryfo\'s GIF service.';
+  String get gifUnreachable => 'Kryfo의 GIF 서비스에 연결할 수 없어요.';
 
   @override
-  String get gifNothingFound => 'No GIFs found. Try other words.';
+  String get gifNothingFound => 'GIF를 찾지 못했어요. 다른 단어로 해 보세요.';
 
   @override
-  String get gifCouldNotLoadMore => 'Couldn\'t load more';
+  String get gifCouldNotLoadMore => '더 불러올 수 없어요';
 
   @override
-  String get gifLoading => 'Loading GIFs';
+  String get gifLoading => 'GIF 불러오는 중';
 
   @override
-  String get gifCouldNotGet => 'Couldn\'t get that GIF. Try again.';
+  String get gifCouldNotGet => '그 GIF를 가져올 수 없어요. 다시 시도해 주세요.';
 
   @override
   String gifPoweredBy(String brand) {
@@ -8170,7 +8127,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String gifNeverSeesYou(String brand) {
-    return 'Searched through Kryfo, $brand never sees you.';
+    return 'Kryfo를 통해 검색해서 $brand에서는 나를 절대 볼 수 없어요.';
   }
 
   @override
@@ -8179,133 +8136,133 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get gifPhoneLine => 'GIFs saved on this phone. Nothing goes online.';
+  String get gifPhoneLine => '이 휴대폰에 저장한 GIF예요. 온라인으로는 아무것도 나가지 않아요.';
 
   @override
-  String get gifPhoneLineDesk => 'GIFs saved on this computer. Nothing goes online.';
+  String get gifPhoneLineDesk => '이 컴퓨터에 저장한 GIF예요. 온라인으로는 아무것도 나가지 않아요.';
 
   @override
-  String get gifPhoneChoose => 'Choose a GIF';
+  String get gifPhoneChoose => 'GIF 고르기';
 
   @override
-  String get settingsGifSearch => 'GIF search';
+  String get settingsGifSearch => 'GIF 검색';
 
   @override
-  String get settingsGifSearchHint => 'Off until you turn it on. Kryfo\'s server searches for you, so the GIF service never sees you.';
+  String get settingsGifSearchHint => '켜기 전까지는 꺼져 있어요. Kryfo 서버가 나 대신 검색해서, GIF 서비스는 나를 절대 볼 수 없어요.';
 
   @override
-  String get shareChooseChat => 'Choose a chat';
+  String get shareChooseChat => '채팅 고르기';
 
   @override
-  String get shareNoChats => 'No chats yet';
+  String get shareNoChats => '아직 채팅이 없어요';
 
   @override
-  String get shareNoOne => 'No one to share with';
+  String get shareNoOne => '공유할 사람이 없어요';
 
   @override
-  String get shareCheckPhoto => 'Check this photo';
+  String get shareCheckPhoto => '이 사진 확인';
 
   @override
-  String get shareCheckVideo => 'Check this video';
+  String get shareCheckVideo => '이 동영상 확인';
 
   @override
-  String get shareSendCleanLine => 'Its hidden details come off first';
+  String get shareSendCleanLine => '숨은 정보를 먼저 지워요';
 
   @override
-  String get shareCheckLine => 'See what it carries, right on this phone';
+  String get shareCheckLine => '무엇이 들어 있는지 이 휴대폰에서 바로 확인';
 
   @override
   String shareFileOverLimit(String max) {
-    return 'Files can be up to $max. This one is bigger.';
+    return '파일은 최대 $max까지예요. 이 파일은 더 커요.';
   }
 
   @override
-  String get shareSendFile => 'Send this file?';
+  String get shareSendFile => '이 파일을 보낼까요?';
 
   @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Send these $count files?',
+      other: '파일 $count개를 보낼까요?',
     );
     return '$_temp0';
   }
 
   @override
   String sharePhotoTooBig(String size, String max) {
-    return 'This photo is $size. Kryfo makes photos ready up to $max.';
+    return '이 사진은 $size예요. Kryfo는 $max까지의 사진을 준비할 수 있어요.';
   }
 
   @override
   String sharePhotoOverLimit(String size, String max) {
-    return 'This photo is still $size made smaller. Files in this chat can be up to $max.';
+    return '이 사진은 줄여도 $size예요. 이 채팅의 파일은 최대 $max까지예요.';
   }
 
   @override
-  String get valveStillConnecting => 'Still connecting… Your messages go out as soon as the connection is back.';
+  String get valveStillConnecting => '아직 연결 중… 연결이 돌아오면 메시지가 바로 나가요.';
 
   @override
-  String get valveCouldNotReconnect => 'Kryfo could not reconnect. Restarting it fixes this and keeps your messages.';
+  String get valveCouldNotReconnect => 'Kryfo가 다시 연결하지 못했어요. 다시 시작하면 해결되고 메시지도 남아요.';
 
   @override
-  String get valveRestartKryfo => 'Restart Kryfo';
+  String get valveRestartKryfo => 'Kryfo 다시 시작';
 
   @override
-  String get updateAvailable => 'Update available';
+  String get updateAvailable => '업데이트 있음';
 
   @override
   String updateReady(String version) {
-    return 'Kryfo $version is ready to download';
+    return 'Kryfo $version 다운로드 가능';
   }
 
   @override
-  String get settingsCheckForUpdates => 'Check for updates';
+  String get settingsCheckForUpdates => '업데이트 확인';
 
   @override
-  String get settingsCheckForUpdatesHint => 'Once a day over Tor. Asks kryfo.app for the newest version and sends nothing about you.';
+  String get settingsCheckForUpdatesHint => '하루 한 번, Tor로. kryfo.app에 최신 버전만 물어보고, 나에 대해서는 아무것도 보내지 않아요.';
 
   @override
-  String get settingsCheckNow => 'Check now';
+  String get settingsCheckNow => '지금 확인';
 
   @override
-  String get settingsCheckNowBusy => 'Checking…';
+  String get settingsCheckNowBusy => '확인 중…';
 
   @override
-  String get updateOpenPage => 'Open the download page';
+  String get updateOpenPage => '다운로드 페이지 열기';
 
   @override
-  String get updateNewest => 'You have the newest Kryfo';
+  String get updateNewest => '최신 Kryfo를 쓰고 있어요';
 
   @override
-  String get updateCouldNotCheck => 'Couldn\'t check. Try again later.';
+  String get updateCouldNotCheck => '확인할 수 없어요. 나중에 다시 시도해 주세요.';
 
   @override
-  String get voiceDisguiseHere => 'Disguise my voice here';
+  String get voiceDisguiseHere => '여기서 음성 변조';
 
   @override
-  String get chatBlockScreenshots => 'Block screenshots';
+  String get chatBlockScreenshots => '스크린샷 막기';
 
   @override
-  String get chatShotsWhenTheyUpdate => 'Available when they use the latest Kryfo on a phone';
+  String get chatShotsWhenTheyUpdate => '상대가 휴대폰에서 최신 Kryfo를 쓰면 쓸 수 있어요';
 
   @override
-  String get chatShotsWhenTheyUpdateDesk => 'Available in Kryfo for Android';
+  String get chatShotsWhenTheyUpdateDesk => 'Android용 Kryfo에서 쓸 수 있어요';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBothPhones => 'Kryfo는 두 휴대폰 모두에서 이 채팅의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
-  String get chatShotsBlocksBoth => 'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBlocksBoth => '두 휴대폰 모두에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
-  String get chatShotsBlockedHere => 'Kryfo blocks screenshots in this chat';
+  String get chatShotsBlockedHere => '이 채팅에서는 Kryfo가 스크린샷을 막아요';
 
   @override
-  String get chatShotsMenuNote => 'Copying, forwarding and saving their messages is off in this chat';
+  String get chatShotsMenuNote => '이 채팅에서는 상대 메시지의 복사·전달·저장이 꺼져 있어요';
 
   @override
-  String get chatShotsKeptOpen => 'Opening their files in other apps is off in this chat';
+  String get chatShotsKeptOpen => '이 채팅에서는 상대 파일을 다른 앱으로 여는 것이 꺼져 있어요';
 
   @override
   String searchKeptMatches(int count) {
@@ -8315,66 +8272,65 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString matches · open the chat to see them',
-      one: '$countString match · open the chat to see it',
+      other: '$countString개 일치 · 채팅을 열어 확인하세요',
     );
     return '$_temp0';
   }
 
   @override
-  String get savedKeptInChat => 'Saved from a chat that blocks screenshots · open the chat to see it';
+  String get savedKeptInChat => '스크린샷을 막은 채팅에서 저장함 · 채팅을 열어 확인하세요';
 
   @override
-  String get roomShotsMenuNote => 'Copying, forwarding and saving others’ messages is off in this room';
+  String get roomShotsMenuNote => '이 방에서는 다른 사람 메시지의 복사·전달·저장이 꺼져 있어요';
 
   @override
-  String get roomShotsKeptOpen => 'Opening others’ files in other apps is off in this room';
+  String get roomShotsKeptOpen => '이 방에서는 다른 사람 파일을 다른 앱으로 여는 것이 꺼져 있어요';
 
   @override
-  String get chatShotsYouTurnedOn => 'You turned on screenshot blocking. Copying, forwarding and saving each other’s messages is off too.';
+  String get chatShotsYouTurnedOn => '스크린샷 막기를 켰어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
 
   @override
-  String get chatShotsYouTurnedOff => 'You turned off screenshot blocking';
+  String get chatShotsYouTurnedOff => '스크린샷 막기를 껐어요';
 
   @override
-  String get chatNowPostQuantum => 'Messages in this chat now use post-quantum encryption';
+  String get chatNowPostQuantum => '이 채팅의 메시지는 이제 양자 내성 암호화를 써요';
 
   @override
   String chatShotsTheyTurnedOn(String name) {
-    return '$name turned on screenshot blocking. Copying, forwarding and saving each other’s messages is off too.';
+    return '$name님이 스크린샷 막기를 켰어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
   }
 
   @override
   String chatShotsTheyTurnedOff(String name) {
-    return '$name turned off screenshot blocking';
+    return '$name님이 스크린샷 막기를 껐어요';
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get roomShotsBlocked => 'Kryfo는 이 방에 있는 모든 휴대폰에서 이 방의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
-  String get roomShotsBlockedDesk => 'Copying, forwarding and saving each other’s messages is off in this room. Kryfo for Android also blocks screenshots and screen recording of it.';
+  String get roomShotsBlockedDesk => '이 방에서는 서로의 메시지 복사·전달·저장이 꺼져 있어요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
 
   @override
-  String get roomShotsAlwaysOn => 'Always on in a room, on every phone in it';
+  String get roomShotsAlwaysOn => '방에서는 항상 켜짐, 방에 있는 모든 휴대폰에서';
 
   @override
-  String get roomShotsAlwaysOnDesk => 'Always on in a room, in Kryfo for Android';
+  String get roomShotsAlwaysOnDesk => '방에서는 항상 켜짐, Android용 Kryfo에서';
 
   @override
-  String get homeShotsPerChat => 'Screenshot blocking is now per chat.';
+  String get homeShotsPerChat => '스크린샷 막기는 이제 채팅마다 설정해요.';
 
   @override
-  String get homeShotsTurnOnForAll => 'Turn it on for all your chats?';
+  String get homeShotsTurnOnForAll => '모든 채팅에서 켤까요?';
 
   @override
-  String get homeShotsTurnOn => 'Turn on for all';
+  String get homeShotsTurnOn => '모두 켜기';
 
   @override
-  String get homeShotsLeaveOff => 'Leave them off';
+  String get homeShotsLeaveOff => '꺼 두기';
 
   @override
-  String get homeShotsTheySeeIt => 'Kryfo blocks them on the other phone too, and copying, forwarding and saving each other’s messages turns off. They’ll see that you turned it on.';
+  String get homeShotsTheySeeIt => 'Kryfo는 상대 휴대폰에서도 막고, 서로의 메시지 복사·전달·저장도 꺼져요. 내가 켰다는 걸 상대도 보게 돼요.';
 
   @override
   String homeShotsTurnedOn(int count) {
@@ -8384,512 +8340,511 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Kryfo now blocks screenshots in $countString chats',
-      one: 'Kryfo now blocks screenshots in $countString chat',
+      other: 'Kryfo가 이제 채팅 $countString개에서 스크린샷을 막아요',
     );
     return '$_temp0';
   }
 
   @override
-  String get voiceDisguisedHere => 'Your voice is disguised in this chat';
+  String get voiceDisguisedHere => '이 채팅에서는 내 음성이 변조돼요';
 
   @override
-  String get voiceSlideUpToLock => 'Slide up to lock';
+  String get voiceSlideUpToLock => '위로 밀어서 고정';
 
   @override
-  String get voiceStopRecording => 'Stop recording';
+  String get voiceStopRecording => '녹음 중지';
 
   @override
-  String get voiceDeleteNote => 'Delete voice note';
+  String get voiceDeleteNote => '음성 메모 삭제';
 
   @override
-  String get voiceDisguised => 'Disguised';
+  String get voiceDisguised => '변조됨';
 
   @override
-  String get voiceYourVoice => 'Your voice';
+  String get voiceYourVoice => '원래 목소리';
 
   @override
-  String get voiceDisguiseThisNote => 'Disguise this note';
+  String get voiceDisguiseThisNote => '이 메모 음성 변조';
 
   @override
-  String get voiceNotDisguised => 'This note could not be disguised, so it was not sent';
+  String get voiceNotDisguised => '이 음성 메모를 변조할 수 없어서 보내지 않았어요';
 
   @override
-  String get voiceNoRoom => 'Not enough free space on this phone. Free up some space and try again.';
+  String get voiceNoRoom => '이 휴대폰에 여유 공간이 부족해요. 공간을 확보하고 다시 시도해 주세요.';
 
   @override
-  String get voiceNoRoomDesk => 'Not enough free space on this computer. Free up some space and try again.';
+  String get voiceNoRoomDesk => '이 컴퓨터에 여유 공간이 부족해요. 공간을 확보하고 다시 시도해 주세요.';
 
   @override
-  String get voiceNoRoomNotSent => 'There was not enough free space to disguise this note, so it was not sent';
+  String get voiceNoRoomNotSent => '이 음성 메모를 변조할 공간이 부족해서 보내지 않았어요';
 
   @override
-  String get voiceDisguising => 'Disguising';
+  String get voiceDisguising => '변조하는 중';
 
   @override
-  String get voiceLockedNotSent => 'Kryfo locked before your voice note went out, so it was not sent';
+  String get voiceLockedNotSent => '음성 메모가 나가기 전에 Kryfo가 잠겨서 보내지 않았어요';
 
   @override
-  String get voiceNotSent => 'Your voice note was not sent';
+  String get voiceNotSent => '음성 메모를 보내지 않았어요';
 
   @override
-  String get settingsDisguiseByDefault => 'Disguise my voice by default';
+  String get settingsDisguiseByDefault => '기본으로 내 음성 변조';
 
   @override
-  String get settingsDisguiseByDefaultHint => 'Each chat can change it in its menu';
+  String get settingsDisguiseByDefaultHint => '채팅마다 메뉴에서 바꿀 수 있어요';
 
   @override
-  String get fileInstallerLine => 'This is an app installer. Only install apps from people you trust.';
+  String get fileInstallerLine => '앱 설치 파일이에요. 믿을 수 있는 사람이 보낸 앱만 설치하세요.';
 
   @override
-  String get fileAppInstaller => 'App installer';
+  String get fileAppInstaller => '앱 설치 파일';
 
   @override
-  String get fileSaveToDevice => 'Save to device';
+  String get fileSaveToDevice => '기기에 저장';
 
   @override
-  String get fileOpenHint => 'Opens in another app';
+  String get fileOpenHint => '다른 앱에서 열려요';
 
   @override
-  String get fileSaved => 'Saved';
+  String get fileSaved => '저장됨';
 
   @override
   String fileSavedIn(String place) {
-    return 'Saved in $place';
+    return '$place에 저장했어요';
   }
 
   @override
-  String get fileSavedUnchecked => 'Saved, but Kryfo couldn\'t check the copy';
+  String get fileSavedUnchecked => '저장했지만 Kryfo가 사본을 확인하지 못했어요';
 
   @override
-  String get fileNotSaved => 'Could not save the file';
+  String get fileNotSaved => '파일을 저장할 수 없어요';
 
   @override
-  String get fileNotSavedNoSpace => 'Not saved: there isn\'t enough space there';
+  String get fileNotSavedNoSpace => '저장 안 됨: 그곳에 공간이 부족해요';
 
   @override
   String fileTooBig(String size, String max) {
-    return 'This file is $size. Files can be up to $max.';
+    return '이 파일은 $size예요. 파일은 최대 $max까지예요.';
   }
 
   @override
-  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.';
+  String get fileGoesAsItIs => '이 파일은 그대로 보내져요. Kryfo는 사진, 동영상, PDF, Office와 OpenDocument 파일, 오디오를 정리해요.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Photos, videos, documents and audio are cleaned. Other files go as they are.';
+  String get fileSomeGoAsTheyAre => '사진, 동영상, 문서, 오디오는 정리돼요. 다른 파일은 그대로 보내져요.';
 
   @override
-  String get voiceStoppedAtLimit => 'Voice notes stop at 30 minutes. Listen to it, then send it.';
+  String get voiceStoppedAtLimit => '음성 메모는 30분에서 멈춰요. 들어 본 다음 보내세요.';
 
   @override
-  String get gettingMessagesHelperBody => 'Its server sees your IP address and when messages come.\nNever what they say. Instant and light.';
+  String get gettingMessagesHelperBody => '그 서버에는 내 IP 주소와 메시지가 오는 때가 보여요.\n내용은 절대 보이지 않아요. 바로 오고 가벼워요.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Switch to Onion';
+  String get gettingMessagesHelperUseOnion => 'Onion으로 전환';
 
   @override
-  String get gettingMessagesHelperSetUp => 'Set up';
+  String get gettingMessagesHelperSetUp => '설정';
 
   @override
-  String get gettingMessagesHelperNote => 'Fake wake-ups are mixed in, which makes it harder for the helper\'s server to tell when real messages arrive. A helper server of your own tells our relay its address. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.';
+  String get gettingMessagesHelperNote => '가짜 깨우기를 섞어서, 도우미 서버가 진짜 메시지가 언제 오는지 알기 어렵게 해요. 직접 운영하는 도우미 서버는 그 주소가 우리 릴레이에 전달돼요. 숨긴 채팅, 처음 몇 개 이후의 방, 그리고 가끔, 대략 다섯 달 중 한 달은 일반 연락처도, Kryfo가 여전히 15분마다 하는 정기 확인을 기다려요.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Needs the Private route';
+  String get gettingMessagesHelperOnionOnly => '비공개 경로가 필요해요';
 
   @override
-  String get gettingMessagesHelperChecking => 'Checking…';
+  String get gettingMessagesHelperChecking => '확인 중…';
 
   @override
-  String get gettingMessagesHelperRelayNotYet => 'Our relay does not offer this yet';
+  String get gettingMessagesHelperRelayNotYet => '우리 릴레이는 아직 이 기능을 지원하지 않아요';
 
   @override
-  String get helperSheetNeedTitle => 'You need a helper app';
+  String get helperSheetNeedTitle => '도우미 앱이 필요해요';
 
   @override
-  String get helperSheetNeedLine => 'A helper app keeps one light connection for all your apps and wakes Kryfo when something arrives. Any UnifiedPush helper works, ntfy is a good start.';
+  String get helperSheetNeedLine => '도우미 앱은 모든 앱을 위해 가벼운 연결 하나를 유지하고, 무언가 오면 Kryfo를 깨워요. UnifiedPush 도우미라면 무엇이든 되고, ntfy로 시작하면 좋아요.';
 
   @override
-  String get helperSheetGetNtfy => 'Get ntfy';
+  String get helperSheetGetNtfy => 'ntfy 받기';
 
   @override
-  String get helperSheetOtherApps => 'Other helper apps';
+  String get helperSheetOtherApps => '다른 도우미 앱';
 
   @override
-  String get helperSheetPickTitle => 'Choose a helper app';
+  String get helperSheetPickTitle => '도우미 앱 고르기';
 
   @override
-  String get helperSheetPickLine => 'Kryfo only asks it to wake the app. Your messages never pass through it.';
+  String get helperSheetPickLine => 'Kryfo는 앱을 깨워 달라고만 부탁해요. 메시지는 절대 도우미를 거치지 않아요.';
 
   @override
   String helperSheetSetUp(Object name) {
-    return '$name is set up';
+    return '$name 설정 완료';
   }
 
   @override
   String helperSheetNoAnswer(Object name) {
-    return '$name did not answer. Try again.';
+    return '$name에서 응답이 없어요. 다시 시도해 주세요.';
   }
 
   @override
-  String get homeHelperGoneTitle => 'Your helper app is gone';
+  String get homeHelperGoneTitle => '도우미 앱이 사라졌어요';
 
   @override
-  String get homeHelperGoneLine => 'Kryfo checks in every 15 minutes until you choose another way.';
+  String get homeHelperGoneLine => '다른 방법을 고를 때까지 Kryfo가 15분마다 확인해요.';
 
   @override
-  String get homeHelperGoneChoose => 'Choose another way';
+  String get homeHelperGoneChoose => '다른 방법 고르기';
 
   @override
-  String get homeHelperRelayTitle => 'The relay stopped waking Kryfo';
+  String get homeHelperRelayTitle => '릴레이가 Kryfo를 깨우지 않아요';
 
   @override
-  String get gettingMessagesHelperRefused => 'Our relay is not taking some of this phone\'s registrations at the moment. Those chats arrive with the check-in every 15 minutes, and Kryfo keeps trying. Choosing another helper app or server can help too.';
+  String get gettingMessagesHelperRefused => '지금 우리 릴레이가 이 휴대폰의 등록 일부를 받지 않고 있어요. 그 채팅은 15분마다 하는 정기 확인으로 오고, Kryfo는 계속 시도해요. 다른 도우미 앱이나 서버를 고르는 것도 도움이 될 수 있어요.';
 
   @override
   String albumLabel(Object count) {
-    return 'Album, $count items';
+    return '앨범, $count개';
   }
 
   @override
   String albumCounter(Object at, Object total) {
-    return '$at of $total';
+    return '$at/$total';
   }
 
   @override
   String albumMore(Object count) {
-    return '$count more';
+    return '$count개 더';
   }
 
   @override
-  String get albumOnItsWay => 'On its way';
+  String get albumOnItsWay => '가는 중';
 
   @override
-  String get albumQuoted => 'Album';
+  String get albumQuoted => '앨범';
 
   @override
-  String get albumUnsendTitle => 'Unsend this album?';
+  String get albumUnsendTitle => '이 앨범 보내기를 취소할까요?';
 
   @override
-  String get mediaSendAddMore => 'Add more';
+  String get mediaSendAddMore => '더 추가';
 
   @override
-  String get mediaSendRemove => 'Remove';
+  String get mediaSendRemove => '빼기';
 
   @override
-  String get mediaSendProtect => 'Protect from screenshots';
+  String get mediaSendProtect => '스크린샷으로부터 보호';
 
   @override
-  String get mediaSendProtectedOn => 'Protected · screenshots are blocked';
+  String get mediaSendProtectedOn => '보호됨 · 스크린샷이 막혀요';
 
   @override
   String mediaSendUpTo(Object count) {
-    return 'Up to $count at a time';
+    return '한 번에 최대 $count개';
   }
 
   @override
-  String get mediaSendVideo => 'Send video';
+  String get mediaSendVideo => '동영상 보내기';
 
   @override
-  String get requestSenderMediaLater => 'Photos and files unlock after they accept you, to keep you both safe.';
+  String get requestSenderMediaLater => '두 사람의 안전을 위해, 사진과 파일은 상대가 수락한 뒤에 열려요.';
 
   @override
-  String get requestReceiverMediaLater => 'Photos and files unlock after you accept them, to keep you safe.';
+  String get requestReceiverMediaLater => '내 안전을 위해, 사진과 파일은 내가 수락한 뒤에 열려요.';
 
   @override
-  String get groupEndedYou => 'You ended this group';
+  String get groupEndedYou => '이 그룹을 끝냈어요';
 
   @override
   String groupEndedBy(Object name) {
-    return '$name ended this group';
+    return '$name님이 이 그룹을 끝냈어요';
   }
 
   @override
-  String get groupEndedBar => 'This group has ended';
+  String get groupEndedBar => '이 그룹은 끝났어요';
 
   @override
-  String get groupInfoEndGroup => 'End group';
+  String get groupInfoEndGroup => '그룹 끝내기';
 
   @override
-  String get groupInfoEndThisGroup => 'End this group for everyone?';
+  String get groupInfoEndThisGroup => '모두에게 이 그룹을 끝낼까요?';
 
   @override
-  String get groupInfoEndGroupLine => 'It\'s deleted for everyone: its messages and media are removed from every updated member\'s phone.';
+  String get groupInfoEndGroupLine => '모두에게서 삭제돼요. 메시지와 미디어가 업데이트한 모든 멤버의 휴대폰에서 지워져요.';
 
   @override
-  String get groupInfoEndGroupLineDesk => 'It\'s deleted for everyone: its messages and media are removed from every updated member\'s device.';
+  String get groupInfoEndGroupLineDesk => '모두에게서 삭제돼요. 메시지와 미디어가 업데이트한 모든 멤버의 기기에서 지워져요.';
 
   @override
-  String get groupInfoDeleteGroup => 'Delete group';
+  String get groupInfoDeleteGroup => '그룹 삭제';
 
   @override
-  String get groupInfoDeleteThisGroup => 'Delete this group?';
+  String get groupInfoDeleteThisGroup => '이 그룹을 삭제할까요?';
 
   @override
-  String get groupInfoDeleteGroupLine => 'The ended group goes from your chat list.';
+  String get groupInfoDeleteGroupLine => '끝난 그룹이 채팅 목록에서 사라져요.';
 
   @override
-  String get groupEndedOldNotice => 'I ended this group, so no one can send in it anymore. Update Kryfo to see it as ended.';
+  String get groupEndedOldNotice => '이 그룹을 끝냈어요. 이제 아무도 여기에 보낼 수 없어요. 끝난 걸 보려면 Kryfo를 업데이트하세요.';
 
   @override
-  String get groupInfoEndGroupDetail => 'Kryfo removes it from every member\'s phone that has the update.';
+  String get groupInfoEndGroupDetail => 'Kryfo는 업데이트한 모든 멤버의 휴대폰에서 그룹을 지워요.';
 
   @override
-  String get groupInfoEndGroupDetailDesk => 'Kryfo removes it from every member\'s device that has the update.';
+  String get groupInfoEndGroupDetailDesk => 'Kryfo는 업데이트한 모든 멤버의 기기에서 그룹을 지워요.';
 
   @override
-  String get translateAction => 'Translate';
+  String get translateAction => '번역';
 
   @override
-  String get translateShowOriginal => 'Show original';
+  String get translateShowOriginal => '원문 보기';
 
   @override
   String translateBarTo(Object language) {
-    return 'Translate to $language';
+    return '$language로 번역';
   }
 
   @override
-  String get translateBarMore => 'Translation options';
+  String get translateBarMore => '번역 옵션';
 
   @override
   String translateBarNever(Object language) {
-    return 'Never offer for $language';
+    return '$language는 번역 제안 안 함';
   }
 
   @override
-  String get translateBarHide => 'Hide in this chat';
+  String get translateBarHide => '이 채팅에서 숨기기';
 
   @override
-  String get translateWorking => 'Translating…';
+  String get translateWorking => '번역 중…';
 
   @override
-  String get translateFailed => 'Couldn\'t translate';
+  String get translateFailed => '번역할 수 없어요';
 
   @override
   String translateFrom(Object language) {
-    return 'Translated from $language';
+    return '$language에서 번역됨';
   }
 
   @override
-  String get translateLangZh => 'Chinese';
+  String get translateLangZh => '중국어';
 
   @override
   String translatePackTitle(Object language) {
-    return 'Translate $language on this phone';
+    return '이 휴대폰에서 $language 번역';
   }
 
   @override
   String translatePackTitleDesk(Object language) {
-    return 'Translate $language on this computer';
+    return '이 컴퓨터에서 $language 번역';
   }
 
   @override
   String translatePackLine(Object language, Object size) {
-    return 'Messages are translated on this phone and never leave it. That needs the $language language pack, about $size, downloaded once over Tor.';
+    return '메시지는 이 휴대폰 안에서 번역되고 밖으로 나가지 않아요. 그러려면 약 $size의 $language 언어 팩을 Tor로 한 번 다운로드해야 해요.';
   }
 
   @override
   String translatePackLineDesk(Object language, Object size) {
-    return 'Messages are translated on this computer and never leave it. That needs the $language language pack, about $size, downloaded once over Tor.';
+    return '메시지는 이 컴퓨터 안에서 번역되고 밖으로 나가지 않아요. 그러려면 약 $size의 $language 언어 팩을 Tor로 한 번 다운로드해야 해요.';
   }
 
   @override
-  String get translatePackNoLib => 'Translation doesn\'t work on this phone.';
+  String get translatePackNoLib => '이 휴대폰에서는 번역이 작동하지 않아요.';
 
   @override
-  String get translatePackNoLibDesk => 'Translation doesn\'t work on this computer.';
+  String get translatePackNoLibDesk => '이 컴퓨터에서는 번역이 작동하지 않아요.';
 
   @override
   String translateDownload(Object size) {
-    return 'Download · about $size';
+    return '다운로드 · 약 $size';
   }
 
   @override
-  String get translateDownloadAnyway => 'Download now anyway';
+  String get translateDownloadAnyway => '그래도 지금 다운로드';
 
   @override
-  String get translateResume => 'Resume download';
+  String get translateResume => '다운로드 계속';
 
   @override
   String translateProgress(Object done, Object total) {
-    return '$done of $total';
+    return '$done / $total';
   }
 
   @override
-  String get translateFinishing => 'Checking the files…';
+  String get translateFinishing => '파일 확인 중…';
 
   @override
   String translateInstalled(Object size) {
-    return 'On this phone · $size';
+    return '이 휴대폰에 있음 · $size';
   }
 
   @override
   String translateInstalledDesk(Object size) {
-    return 'On this computer · $size';
+    return '이 컴퓨터에 있음 · $size';
   }
 
   @override
-  String get translateNeedsWifi => 'Wi-Fi only is on, and this phone isn\'t on Wi-Fi.';
+  String get translateNeedsWifi => '‘Wi-Fi에서만’이 켜져 있는데, 이 휴대폰이 Wi-Fi에 연결되어 있지 않아요.';
 
   @override
-  String get translateNeedsWifiDesk => 'Wi-Fi only is on, and this computer isn\'t on Wi-Fi.';
+  String get translateNeedsWifiDesk => '‘Wi-Fi에서만’이 켜져 있는데, 이 컴퓨터가 Wi-Fi에 연결되어 있지 않아요.';
 
   @override
-  String get translateFailNoTor => 'Tor isn\'t connected yet. Packs download over Tor only, so try again once it is.';
+  String get translateFailNoTor => 'Tor가 아직 연결되지 않았어요. 팩은 Tor로만 다운로드하니, 연결되면 다시 시도하세요.';
 
   @override
-  String get translateFailNetwork => 'The download stopped. Try again and it picks up where it left off.';
+  String get translateFailNetwork => '다운로드가 멈췄어요. 다시 시도하면 멈춘 곳부터 이어져요.';
 
   @override
-  String get translateFailBadFile => 'A file didn\'t match what Kryfo expects, so it was thrown away. Try again.';
+  String get translateFailBadFile => 'Kryfo가 예상한 것과 다른 파일이 있어서 버렸어요. 다시 시도해 주세요.';
 
   @override
-  String get translateFailNoEngine => 'Language packs can\'t be downloaded on this phone.';
+  String get translateFailNoEngine => '이 휴대폰에서는 언어 팩을 다운로드할 수 없어요.';
 
   @override
-  String get translateFailNoEngineDesk => 'Language packs can\'t be downloaded on this computer.';
+  String get translateFailNoEngineDesk => '이 컴퓨터에서는 언어 팩을 다운로드할 수 없어요.';
 
   @override
   String translatePaused(Object size) {
-    return 'Paused · $size so far';
+    return '일시 중지 · 지금까지 $size';
   }
 
   @override
-  String get translateSettingsTitle => 'Translation';
+  String get translateSettingsTitle => '번역';
 
   @override
-  String get translateSettingsRow => 'Translate messages';
+  String get translateSettingsRow => '메시지 번역';
 
   @override
-  String get translateSettingsHint => 'On this phone, never on a server';
+  String get translateSettingsHint => '이 휴대폰 안에서, 서버는 쓰지 않아요';
 
   @override
-  String get translateSettingsHintDesk => 'On this computer, never on a server';
+  String get translateSettingsHintDesk => '이 컴퓨터 안에서, 서버는 쓰지 않아요';
 
   @override
-  String get translatePacksSection => 'Language packs';
+  String get translatePacksSection => '언어 팩';
 
   @override
   String translateNotDownloaded(Object size) {
-    return 'Not downloaded · about $size';
+    return '다운로드 안 됨 · 약 $size';
   }
 
   @override
-  String get translateDownloading => 'Downloading over Tor';
+  String get translateDownloading => 'Tor로 다운로드 중';
 
   @override
-  String get translateLanguagesSection => 'Languages';
+  String get translateLanguagesSection => '언어';
 
   @override
-  String get translateMyLanguages => 'Languages I read';
+  String get translateMyLanguages => '내가 읽는 언어';
 
   @override
-  String get translateMyLanguagesHint => 'Messages in these aren\'t offered for translation. The app\'s language is always one of them.';
+  String get translateMyLanguagesHint => '이 언어로 된 메시지에는 번역을 제안하지 않아요. 앱의 언어는 항상 포함돼요.';
 
   @override
-  String get translateInto => 'Translate into';
+  String get translateInto => '번역할 언어';
 
   @override
-  String get translateAppLanguage => 'The app\'s language';
+  String get translateAppLanguage => '앱의 언어';
 
   @override
-  String get translateBehaviourSection => 'Downloads and chats';
+  String get translateBehaviourSection => '다운로드와 채팅';
 
   @override
-  String get translateAutoDefault => 'Translate chats automatically';
+  String get translateAutoDefault => '채팅 자동 번역';
 
   @override
-  String get translateAutoDefaultHint => 'For chats you haven\'t set yourself. Each chat can turn it on or off.';
+  String get translateAutoDefaultHint => '따로 설정하지 않은 채팅에 적용돼요. 채팅마다 켜고 끌 수 있어요.';
 
   @override
-  String get translateWifiOnly => 'Download packs on Wi-Fi only';
+  String get translateWifiOnly => 'Wi-Fi에서만 팩 다운로드';
 
   @override
-  String get translatePrivacyTitle => 'What stays private';
+  String get translatePrivacyTitle => '비공개로 지켜지는 것';
 
   @override
-  String get translatePrivacyNote => 'Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.';
+  String get translatePrivacyNote => '번역은 이 휴대폰 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. Tor로 오기 때문에 호스트는 누가 요청했는지 알 수 없어요.';
 
   @override
-  String get translatePrivacyNoteDesk => 'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.';
+  String get translatePrivacyNoteDesk => '번역은 이 컴퓨터 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. Tor로 오기 때문에 호스트는 누가 요청했는지 알 수 없어요.';
 
   @override
-  String get translateAutoInChat => 'Translate automatically';
+  String get translateAutoInChat => '자동 번역';
 
   @override
-  String get translateAutoInChatHint => 'Messages in other languages show translated. The original is one tap away.';
+  String get translateAutoInChatHint => '다른 언어로 된 메시지는 번역해서 보여 줘요. 원문은 한 번 누르면 볼 수 있어요.';
 
   @override
-  String get translateAlwaysChat => 'Always translate this chat';
+  String get translateAlwaysChat => '이 채팅은 항상 번역';
 
   @override
   String translateNeverDone(Object language) {
-    return 'Messages in $language stay as they are';
+    return '$language 메시지는 그대로 둬요';
   }
 
   @override
-  String get translateUndo => 'Undo';
+  String get translateUndo => '실행 취소';
 
   @override
-  String get translateNeverSection => 'Never offered';
+  String get translateNeverSection => '제안하지 않는 언어';
 
   @override
-  String get translateOfferAllAgain => 'Offer all again';
+  String get translateOfferAllAgain => '모두 다시 제안';
 
   @override
-  String get translateOfferAgain => 'Offer again';
+  String get translateOfferAgain => '다시 제안';
 
   @override
-  String get translateOnHint => 'Offered under messages in other languages';
+  String get translateOnHint => '다른 언어로 된 메시지 아래에 제안해요';
 
   @override
-  String get translatePrivacyKept => 'Translations are kept with their chat, encrypted on this phone, and deleted with it.';
+  String get translatePrivacyKept => '번역은 채팅과 함께 이 휴대폰에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
-  String get translatePrivacyKeptDesk => 'Translations are kept with their chat, encrypted on this computer, and deleted with it.';
+  String get translatePrivacyKeptDesk => '번역은 채팅과 함께 이 컴퓨터에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
-  String get translateOffDeletes => 'Turning this off deletes saved translations.';
+  String get translateOffDeletes => '끄면 저장된 번역이 삭제돼요.';
 
   @override
-  String get bridgesNoneUntilOnion => 'None until onion is on';
+  String get bridgesNoneUntilOnion => 'Onion을 켤 때까지 없음';
 
   @override
-  String get bridgesRelayThisNetworkSees => 'Fast gets through where Tor is blocked, but this network can see you connect to Kryfo.';
+  String get bridgesRelayThisNetworkSees => '빠름은 Tor가 막힌 곳에서도 통하지만, 이 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
 
   @override
-  String get settingsLicences => 'Licences';
+  String get settingsLicences => '라이선스';
 
   @override
-  String get settingsLicencesValue => 'What Kryfo is built on';
+  String get settingsLicencesValue => 'Kryfo를 이루는 것';
 
   @override
-  String get licencesKryfoLine => 'Kryfo is free software under the GNU General Public License, version 3 or later. Anyone can read, change and share its code.';
+  String get licencesKryfoLine => 'Kryfo는 GNU 일반 공중 사용 허가서 버전 3 이상으로 배포되는 자유 소프트웨어예요. 누구나 코드를 읽고, 바꾸고, 공유할 수 있어요.';
 
   @override
-  String get licencesSourceCode => 'Source code';
+  String get licencesSourceCode => '소스 코드';
 
   @override
-  String get licencesSignalTitle => 'Signal protocol';
+  String get licencesSignalTitle => 'Signal 프로토콜';
 
   @override
   String licencesSignalLine(String version) {
-    return 'Kryfo includes libsignal $version, made by Signal, under the GNU Affero General Public License, version 3. Its source code is at github.com/signalapp/libsignal and beside every Kryfo release.';
+    return 'Kryfo에는 Signal이 만든 libsignal $version 버전이 GNU Affero 일반 공중 사용 허가서 버전 3으로 들어 있어요. 소스 코드는 github.com/signalapp/libsignal과 모든 Kryfo 릴리스 옆에 있어요.';
   }
 
   @override
-  String get licencesAgplText => 'GNU AGPL 3.0, full text';
+  String get licencesAgplText => 'GNU AGPL 3.0 전문';
 
   @override
-  String get licencesSignalSource => 'libsignal source code';
+  String get licencesSignalSource => 'libsignal 소스 코드';
 
   @override
-  String get licencesParts => 'Open source parts';
+  String get licencesParts => '오픈 소스 구성 요소';
 
   @override
-  String get licencesInSignal => 'In the Signal library';
+  String get licencesInSignal => 'Signal 라이브러리 안';
 
   @override
-  String get licencesInApp => 'In the app';
+  String get licencesInApp => '앱 안';
 
   @override
   String licencesPartCount(int count) {
@@ -8899,47 +8854,46 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString parts',
-      one: '$countString part',
+      other: '구성 요소 $countString개',
     );
     return '$_temp0';
   }
 
   @override
-  String get licencesGplText => 'GNU GPL 3.0, full text';
+  String get licencesGplText => 'GNU GPL 3.0 전문';
 
   @override
-  String get licencesInEngine => 'In the network engine';
+  String get licencesInEngine => '네트워크 엔진 안';
 
   @override
-  String get licencesLoadFailed => 'Could not load';
+  String get licencesLoadFailed => '불러올 수 없어요';
 
   @override
-  String get licencesInVoice => 'In voice transcription';
+  String get licencesInVoice => '음성 받아쓰기 안';
 
   @override
-  String get licencesInTranslation => 'In message translation';
+  String get licencesInTranslation => '메시지 번역 안';
 
   @override
-  String get settingsCopyLinkHint => 'Copy link';
+  String get settingsCopyLinkHint => '링크 복사';
 
   @override
-  String get motionNoRelayYet => 'NO RELAY YET';
+  String get motionNoRelayYet => '릴레이 없음';
 
   @override
-  String get motionTheRouteIsUp => 'The route is up';
+  String get motionTheRouteIsUp => '경로가 생겼어요';
 
   @override
-  String get motionMessagesGoOnceARelay => 'Messages go out as soon as a relay answers through this route.';
+  String get motionMessagesGoOnceARelay => '이 경로로 릴레이가 응답하면 메시지가 바로 나가요.';
 
   @override
-  String get motionOffline => 'OFFLINE';
+  String get motionOffline => '오프라인';
 
   @override
-  String get motionNoNetwork => 'No network';
+  String get motionNoNetwork => '네트워크 없음';
 
   @override
-  String get motionTorPicksUpAgain => 'Nothing goes out without a network. Tor picks up again when one is back.';
+  String get motionTorPicksUpAgain => '네트워크가 없으면 아무것도 나가지 않아요. 네트워크가 돌아오면 Tor가 다시 이어 가요.';
 
   @override
   String deliveryModeStateLast(String state, Object last) {
@@ -8951,367 +8905,367 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count waiting · $state',
+      other: '$count개 대기 중 · $state',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsIconAndNotifications => 'Icon and notifications';
+  String get settingsIconAndNotifications => '아이콘과 알림';
 
   @override
   String iconSettingsValue(String icon) {
-    return '$icon, plain notifications';
+    return '$icon, 간단한 알림';
   }
 
   @override
-  String get iconSectionTitle => 'App icon';
+  String get iconSectionTitle => '앱 아이콘';
 
   @override
-  String get iconHint => 'Your home screen and app list show this icon and name instead of Kryfo.';
+  String get iconHint => '홈 화면과 앱 목록에 Kryfo 대신 이 아이콘과 이름이 보여요.';
 
   @override
-  String get iconHintKryfo => 'Pick an everyday icon and name for your home screen and app list.';
+  String get iconHintKryfo => '홈 화면과 앱 목록에 쓸 평범한 아이콘과 이름을 고르세요.';
 
   @override
-  String get iconWhatChanges => 'What this changes';
+  String get iconWhatChanges => '바뀌는 것';
 
   @override
   String iconConfirmTitle(String name) {
-    return 'Change the icon to $name?';
+    return '아이콘을 $name 아이콘으로 바꿀까요?';
   }
 
   @override
   String iconConfirmLine(String name) {
-    return 'Kryfo closes and opens again. If the icon leaves your home screen, find $name in your apps and place it again.';
+    return 'Kryfo가 닫혔다가 다시 열려요. 아이콘이 홈 화면에서 사라지면 앱 목록에서 $name 앱을 찾아 다시 놓으세요.';
   }
 
   @override
-  String get iconConfirmButton => 'Change icon';
+  String get iconConfirmButton => '아이콘 바꾸기';
 
   @override
-  String get iconNoPinLine => 'Anyone who taps it sees Kryfo. Set an app PIN so they see a PIN pad instead.';
+  String get iconNoPinLine => '누르는 사람은 누구나 Kryfo를 봐요. 앱 PIN을 설정하면 대신 PIN 입력 화면이 보여요.';
 
   @override
-  String get iconSetPin => 'Set a PIN';
+  String get iconSetPin => 'PIN 설정';
 
   @override
   String iconChanged(String name) {
-    return 'Icon changed to $name';
+    return '아이콘을 바꿨어요: $name';
   }
 
   @override
   String iconPreviewLabel(String name) {
-    return 'Your home screen will show $name';
+    return '홈 화면에 $name 표시';
   }
 
   @override
   String iconButtonLabel(String name) {
-    return '$name, app icon';
+    return '$name, 앱 아이콘';
   }
 
   @override
-  String get notifShowAll => 'Name and message';
+  String get notifShowAll => '이름과 메시지';
 
   @override
-  String get notifShowNew => 'Only “New message”';
+  String get notifShowNew => '‘새 메시지’만';
 
   @override
-  String get notifShowPlain => 'Plain';
+  String get notifShowPlain => '간단히';
 
   @override
-  String get notifPlainHint => 'No name, no message, no Kryfo colours. A neutral icon and one line.';
+  String get notifPlainHint => '이름도, 메시지도, Kryfo 색도 없어요. 눈에 띄지 않는 아이콘과 한 줄뿐.';
 
   @override
-  String get notifPlainLine => 'Something new';
+  String get notifPlainLine => '새로운 소식이 있어요';
 
   @override
-  String get notifPlainChannel => 'Alerts';
+  String get notifPlainChannel => '알림';
 
   @override
-  String get notifHeaderLimit => 'The top of each notification still says Kryfo. Android does not let an app change that.';
+  String get notifHeaderLimit => '각 알림의 맨 위에는 여전히 Kryfo가 표시돼요. Android는 앱이 그걸 바꾸지 못하게 해요.';
 
   @override
-  String get gettingMessagesWhatShows => 'What notifications show';
+  String get gettingMessagesWhatShows => '알림에 보이는 것';
 
   @override
-  String get iconSheetChangesTitle => 'What changes';
+  String get iconSheetChangesTitle => '바뀌는 것';
 
   @override
-  String get iconSheetChanges => 'The icon and name on your home screen and in your app list, the share menu and the app switcher. With Plain, what notifications show.';
+  String get iconSheetChanges => '홈 화면과 앱 목록, 공유 메뉴, 앱 전환 화면의 아이콘과 이름. 간단히를 고르면 알림에 보이는 것도.';
 
   @override
-  String get iconSheetStaysTitle => 'What stays Kryfo';
+  String get iconSheetStaysTitle => 'Kryfo로 남는 것';
 
   @override
-  String get iconSheetStays => 'The top line of every notification, your phone’s settings and battery pages, the app store, and Kryfo itself when someone opens it.';
+  String get iconSheetStays => '모든 알림의 맨 윗줄, 휴대폰의 설정과 배터리 페이지, 앱 스토어, 그리고 누군가 열었을 때의 Kryfo 자체.';
 
   @override
-  String get iconSheetGlance => 'It holds up to a glance at your home screen. It does not hide Kryfo from someone who looks through your phone’s settings.';
+  String get iconSheetGlance => '홈 화면을 힐끗 보는 정도는 버텨요. 휴대폰 설정을 뒤져 보는 사람에게서 Kryfo를 숨기지는 못해요.';
 
   @override
-  String get iconSheetPrivateSpace => 'Your phone may have its own way to hide apps: private space, in its settings.';
+  String get iconSheetPrivateSpace => '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘비공개 공간’이에요.';
 
   @override
-  String get iconSheetSecureFolder => 'Your phone may have its own way to hide apps: Secure Folder, in its settings.';
+  String get iconSheetSecureFolder => '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘보안 폴더’예요.';
 
   @override
-  String get iconSheetXiaomi => 'Your phone may have its own way to hide apps: hidden apps, in its settings.';
+  String get iconSheetXiaomi => '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘숨긴 앱’이에요.';
 
   @override
-  String get androidIconNotes => 'Notes';
+  String get androidIconNotes => '메모';
 
   @override
-  String get androidIconWeather => 'Weather';
+  String get androidIconWeather => '날씨';
 
   @override
-  String get androidIconTasks => 'Tasks';
+  String get androidIconTasks => '할 일';
 
   @override
-  String get androidIconNews => 'News';
+  String get androidIconNews => '뉴스';
 
   @override
-  String get androidServiceTitlePlain => 'Active';
+  String get androidServiceTitlePlain => '실행 중';
 
   @override
-  String get lockStateUnlockPlain => 'Unlock';
+  String get lockStateUnlockPlain => '잠금 해제';
 
   @override
-  String get iconSheetOthers => 'Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.';
+  String get iconSheetOthers => '휴대폰의 다른 앱은 여전히 Kryfo가 설치된 걸 볼 수 있고, Android 자체 대화상자나 안내에 그 이름이 나올 수 있어요.';
 
   @override
-  String get iconSheetSaves => 'While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.';
+  String get iconSheetSaves => '평범한 아이콘을 쓰는 동안 새 사진, 동영상, 파일은 평범한 이름으로 휴대폰의 늘 쓰는 폴더에 저장돼요. 전에 저장한 것은 그대로예요.';
 
   @override
-  String get deliveryModeGooglePush => 'Google push';
+  String get deliveryModeGooglePush => 'Google 푸시';
 
   @override
   String get deliveryModeGoogle => 'Google';
 
   @override
-  String get notificationsLead => 'How new messages reach this phone, how they sound and what they show. You can change it whenever you like.';
+  String get notificationsLead => '새 메시지가 이 휴대폰에 어떻게 오는지, 어떤 소리로, 무엇을 보여 주는지. 언제든 바꿀 수 있어요.';
 
   @override
-  String get notificationsLeadDesk => 'How new messages reach this computer, how they sound and what they show. You can change it whenever you like.';
+  String get notificationsLeadDesk => '새 메시지가 이 컴퓨터에 어떻게 오는지, 어떤 소리로, 무엇을 보여 주는지. 언제든 바꿀 수 있어요.';
 
   @override
-  String get notificationsHowTheyReachYou => 'How messages reach you';
+  String get notificationsHowTheyReachYou => '메시지가 오는 방법';
 
   @override
-  String get notificationsRecommended => 'Recommended';
+  String get notificationsRecommended => '추천';
 
   @override
-  String get notificationsGoogleBody => 'Google sees when your phone wakes up.\nNever who wrote or what was said.\nInstant and light on battery.';
+  String get notificationsGoogleBody => 'Google에는 휴대폰이 언제 깨어나는지 보여요.\n누가 썼는지, 무슨 말을 했는지는 절대 보이지 않아요.\n바로 오고 배터리에도 가벼워요.';
 
   @override
-  String get notificationsGoogleOnFast => 'On Fast, our servers see your IP while they wake your phone, but we never keep it.';
+  String get notificationsGoogleOnFast => '빠름에서는 휴대폰을 깨우는 동안 우리 서버에 내 IP가 보이지만, 절대 저장하지 않아요.';
 
   @override
-  String get notificationsGoogleStarting => 'Turning on…';
+  String get notificationsGoogleStarting => '켜는 중…';
 
   @override
-  String get notificationsGoogleNoStart => 'Google push could not start. Check the connection and try again.';
+  String get notificationsGoogleNoStart => 'Google 푸시를 시작할 수 없어요. 연결을 확인하고 다시 시도해 주세요.';
 
   @override
-  String get notificationsGoogleNote => 'Fake wake-ups are mixed in, which makes it harder for Google to tell when real messages arrive. Our relay only stores addresses it cannot link together. The push service runs on our second server. The two servers together could link them, and with Google\'s help to your Google account. Seizing one is not enough, but we run both, so we could. If that matters to you, pick another way. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.';
+  String get notificationsGoogleNote => '가짜 깨우기를 섞어서, Google이 진짜 메시지가 언제 오는지 알기 어렵게 해요. 우리 릴레이는 서로 연결할 수 없는 주소만 저장해요. 푸시 서비스는 우리의 두 번째 서버에서 돌아가요. 두 서버를 합치면 그것들을 연결할 수 있고, Google의 도움이 있으면 내 Google 계정까지 연결할 수 있어요. 한 대를 압수하는 것으로는 부족하지만, 우리가 두 대를 다 운영하니 우리는 할 수 있어요. 그게 신경 쓰인다면 다른 방법을 고르세요. 숨긴 채팅, 처음 몇 개 이후의 방, 그리고 가끔, 대략 다섯 달 중 한 달은 일반 연락처도, Kryfo가 여전히 15분마다 하는 정기 확인을 기다려요.';
 
   @override
-  String get notificationsGoogleRefused => 'Our relay is not taking some of this phone\'s registrations at the moment. Those chats arrive with the check-in every 15 minutes, and Kryfo keeps trying.';
+  String get notificationsGoogleRefused => '지금 우리 릴레이가 이 휴대폰의 등록 일부를 받지 않고 있어요. 그 채팅은 15분마다 하는 정기 확인으로 오고, Kryfo는 계속 시도해요.';
 
   @override
-  String get notificationsSoundAndVibration => 'Sound and vibration';
+  String get notificationsSoundAndVibration => '소리와 진동';
 
   @override
-  String get notificationsSoundHint => 'Set in Android’s own settings';
+  String get notificationsSoundHint => 'Android 자체 설정에서 정해요';
 
   @override
-  String get notificationsEachShows => 'Each notification shows';
+  String get notificationsEachShows => '각 알림에 보이는 것';
 
   @override
-  String get notificationsBatteryTips => 'Battery tips';
+  String get notificationsBatteryTips => '배터리 도움말';
 
   @override
-  String get notificationsBatteryAllowed => 'Allowed';
+  String get notificationsBatteryAllowed => '허용됨';
 
   @override
-  String get notificationsBatteryNotYet => 'Not allowed';
+  String get notificationsBatteryNotYet => '허용 안 됨';
 
   @override
-  String get notificationsMakerSwitch => 'Your phone maker’s switch';
+  String get notificationsMakerSwitch => '휴대폰 제조사의 스위치';
 
   @override
-  String get onboardingHowYourMessages => 'How your messages *travel*.';
+  String get onboardingHowYourMessages => '메시지가 *가는 길*.';
 
   @override
-  String get onboardingRouteLead => 'You can change it any time in Settings.';
+  String get onboardingRouteLead => '설정에서 언제든 바꿀 수 있어요.';
 
   @override
-  String get onboardingRoutePrivateCost => 'Over Tor. A message takes a few seconds.';
+  String get onboardingRoutePrivateCost => 'Tor로 가요. 메시지 하나에 몇 초 걸려요.';
 
   @override
-  String get onboardingRoutePrivateGain => 'Nobody learns your IP address, not even our servers.';
+  String get onboardingRoutePrivateGain => '아무도 내 IP 주소를 몰라요. 우리 서버도요.';
 
   @override
-  String get onboardingRouteFastCost => 'Our servers see your IP address while you\'re connected.\nYour network can see you use Kryfo.';
+  String get onboardingRouteFastCost => '연결된 동안 우리 서버에 내 IP 주소가 보여요.\n내 네트워크에는 내가 Kryfo를 쓰는 게 보여요.';
 
   @override
-  String get onboardingRouteFastGain => 'Skips Tor: quicker and easier on battery.';
+  String get onboardingRouteFastGain => 'Tor를 건너뛰어요: 더 빠르고 배터리에도 가벼워요.';
 
   @override
-  String get onboardingRouteBlockedLead => 'Kryfo stays on Tor, through a bridge when needed.\nFast is in Settings if you need it.';
+  String get onboardingRouteBlockedLead => 'Kryfo는 Tor에 머물고, 필요하면 브리지를 거쳐요.\n빠름이 필요하면 설정에 있어요.';
 
   @override
-  String get onboardingRouteBlockedGain => 'Finds a way around blocks by itself.';
+  String get onboardingRouteBlockedGain => '차단을 피해 가는 길을 스스로 찾아요.';
 
   @override
-  String get onboardingDeliveryHeadline => 'When messages *arrive*.';
+  String get onboardingDeliveryHeadline => '메시지가 *도착하는* 때.';
 
   @override
-  String get onboardingDeliveryLead => 'You can change this any time in Notifications.';
+  String get onboardingDeliveryLead => '알림에서 언제든 바꿀 수 있어요.';
 
   @override
-  String get homeGoogleTitle => 'Google push is here';
+  String get homeGoogleTitle => 'Google 푸시가 생겼어요';
 
   @override
-  String get homeGoogleLine => 'Instant and easy on the battery. Google can see when your phone is woken, never who wrote or what was said.';
+  String get homeGoogleLine => '바로 오고 배터리에도 가벼워요. Google에는 휴대폰이 언제 깨어나는지 보이지만, 누가 썼는지, 무슨 말을 했는지는 절대 보이지 않아요.';
 
   @override
-  String get homeGoogleUse => 'Use it';
+  String get homeGoogleUse => '쓰기';
 
   @override
-  String get homeGoogleOn => 'Google push is on';
+  String get homeGoogleOn => 'Google 푸시가 켜져 있어요';
 
   @override
-  String get homeGoogleGoneTitle => 'Google push is not available';
+  String get homeGoogleGoneTitle => 'Google 푸시를 쓸 수 없어요';
 
   @override
-  String get appNotificationsLink => 'Notifications →';
+  String get appNotificationsLink => '알림 →';
 
   @override
   String devGooglePushes(int got, int low) {
-    return 'Google pushes $got · lowered $low';
+    return 'Google 푸시 $got · 우선순위 낮춤 $low';
   }
 
   @override
-  String get passFieldLabel => 'Passphrase';
+  String get passFieldLabel => '암호 문구';
 
   @override
-  String get padUseLetters => 'Use letters';
+  String get padUseLetters => '문자 쓰기';
 
   @override
-  String get padUseDigits => 'Use digits';
+  String get padUseDigits => '숫자 쓰기';
 
   @override
-  String get passWeak => 'Weak';
+  String get passWeak => '약함';
 
   @override
-  String get passFair => 'Fair';
+  String get passFair => '보통';
 
   @override
-  String get passStrong => 'Strong';
+  String get passStrong => '강함';
 
   @override
   String passStrengthIs(Object level) {
-    return 'Strength: $level';
+    return '강도: $level';
   }
 
   @override
-  String get lockKeyBusy => 'The phone\'s security chip is busy. Try again in a moment.';
+  String get lockKeyBusy => '휴대폰의 보안 칩이 바빠요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get lockKeyLocked => 'Unlock your phone with its own PIN once, then try again.';
+  String get lockKeyLocked => '휴대폰 자체 PIN으로 한 번 잠금을 해제한 뒤 다시 시도해 주세요.';
 
   @override
-  String get lockKeyWaiting => 'Still checking with the phone\'s security chip';
+  String get lockKeyWaiting => '휴대폰의 보안 칩으로 아직 확인 중';
 
   @override
-  String get lockKeyLost => 'This phone lost the key that checks your PINs, so some PINs may not open. Kryfo can be reset and a backup restored.';
+  String get lockKeyLost => '이 휴대폰이 PIN을 확인하는 키를 잃어서, 일부 PIN이 열리지 않을 수 있어요. Kryfo를 초기화하고 백업을 복원할 수 있어요.';
 
   @override
-  String get lockKeyReset => 'Reset Kryfo';
+  String get lockKeyReset => 'Kryfo 초기화';
 
   @override
-  String get lockKeyResetTitle => 'Reset Kryfo?';
+  String get lockKeyResetTitle => 'Kryfo를 초기화할까요?';
 
   @override
-  String get lockKeyResetLine => 'Everything in Kryfo on this phone is deleted and Kryfo closes. Then you can restore a backup. Hidden chats come back only from a backup made while they were open.';
+  String get lockKeyResetLine => '이 휴대폰의 Kryfo 안에 있는 모든 것이 삭제되고 Kryfo가 닫혀요. 그런 다음 백업을 복원할 수 있어요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
 
   @override
-  String get lockKeyResetSureTitle => 'This cannot be undone';
+  String get lockKeyResetSureTitle => '되돌릴 수 없어요';
 
   @override
-  String get lockKeyResetSureLine => 'All chats, keys and settings in Kryfo on this phone go now.';
+  String get lockKeyResetSureLine => '이 휴대폰의 Kryfo에 있는 모든 채팅, 키, 설정이 지금 사라져요.';
 
   @override
-  String get lockKeyResetSure => 'Delete everything';
+  String get lockKeyResetSure => '모두 삭제';
 
   @override
-  String get flowVaultPassLine => 'At least 12 characters. The phone\'s keyboard sees what you type, so use one that does not learn or sync words.';
+  String get flowVaultPassLine => '12자 이상. 휴대폰 키보드는 내가 입력하는 걸 볼 수 있으니, 단어를 학습하거나 동기화하지 않는 키보드를 쓰세요.';
 
   @override
-  String get flowVaultPassLineDesk => 'At least 12 characters. Pick one you use nowhere else.';
+  String get flowVaultPassLineDesk => '12자 이상. 다른 곳에서 쓰지 않는 걸로 고르세요.';
 
   @override
-  String get flowVaultPassAgain => 'The same passphrase again';
+  String get flowVaultPassAgain => '같은 암호 문구 한 번 더';
 
   @override
-  String get cardTitle => 'Finish the security update';
+  String get cardTitle => '보안 업데이트 마무리';
 
   @override
-  String get cardLine => 'If you use other PINs, type them once here.';
+  String get cardLine => '다른 PIN도 쓴다면 여기서 각각 한 번씩 입력하세요.';
 
   @override
-  String get cardType => 'Type a PIN';
+  String get cardType => 'PIN 입력';
 
   @override
-  String get cardAnswer => 'Done. Type another, or tap Done when you are finished.';
+  String get cardAnswer => '완료했어요. 다른 PIN을 입력하거나, 끝났으면 ‘완료’를 누르세요.';
 
   @override
-  String get keyLine => 'Your PINs only work on this phone. If the phone ever loses the key that checks them, you will have to reset Kryfo and restore a backup. Hidden chats come back only from a backup made while they were open.';
+  String get keyLine => '내 PIN은 이 휴대폰에서만 작동해요. 휴대폰이 PIN을 확인하는 키를 잃으면 Kryfo를 초기화하고 백업을 복원해야 해요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
 
   @override
-  String get keyLineUnlocked => 'Your PINs only work on this phone, and only while it is unlocked. If the phone ever loses the key that checks them, you will have to reset Kryfo and restore a backup. Hidden chats come back only from a backup made while they were open.';
+  String get keyLineUnlocked => '내 PIN은 이 휴대폰에서만, 그리고 휴대폰 잠금이 풀려 있을 때만 작동해요. 휴대폰이 PIN을 확인하는 키를 잃으면 Kryfo를 초기화하고 백업을 복원해야 해요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
 
   @override
-  String get keyLineScreenLock => 'Set a screen lock on your phone so this protection holds when it is locked.';
+  String get keyLineScreenLock => '휴대폰이 잠겨 있을 때도 이 보호가 유지되도록 휴대폰에 화면 잠금을 설정하세요.';
 
   @override
-  String get fileServerTryLater => 'The file server is full for now. Try again a little later.';
+  String get fileServerTryLater => '지금은 파일 서버가 가득 찼어요. 조금 뒤에 다시 시도해 주세요.';
 
   @override
   String fileTooBigUntilUpdate(String size, String max) {
-    return 'This file is $size. This chat takes files up to $max until everyone in it updates Kryfo.';
+    return '이 파일은 $size예요. 이 채팅의 모두가 Kryfo를 업데이트할 때까지 파일은 최대 $max까지예요.';
   }
 
   @override
-  String get fileDayLimit => 'You have sent a lot of big files today. Try again tomorrow.';
+  String get fileDayLimit => '오늘 큰 파일을 많이 보냈어요. 내일 다시 시도해 주세요.';
 
   @override
-  String get groupShotsBlocksAll => 'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get groupShotsBlocksAll => '이 그룹의 모든 휴대폰에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
-  String get groupShotsBlocksAllDesk => 'Turns off copying, forwarding and saving each other’s messages here. Kryfo for Android also blocks screenshots and screen recording.';
+  String get groupShotsBlocksAllDesk => '여기서는 서로의 메시지 복사·전달·저장을 꺼요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
 
   @override
-  String get groupShotsStartsWhenAll => 'Waiting until everyone here can block screenshots on their device';
+  String get groupShotsStartsWhenAll => '여기 있는 모두가 자기 기기에서 스크린샷을 막을 수 있을 때까지 기다리는 중';
 
   @override
-  String get groupShotsOnForAll => 'On for everyone here';
+  String get groupShotsOnForAll => '여기 있는 모두에게 켜짐';
 
   @override
-  String get groupShotsOnForAllDesk => 'On in Kryfo for Android';
+  String get groupShotsOnForAllDesk => 'Android용 Kryfo에서 켜짐';
 
   @override
-  String get groupShotsOffAdminOnly => 'Off. Only the admin can change this';
+  String get groupShotsOffAdminOnly => '꺼짐. 관리자만 바꿀 수 있어요';
 
   @override
-  String get groupShotsWaitAdminOnly => 'Waiting until everyone here can block screenshots on their device. Only the admin can change this';
+  String get groupShotsWaitAdminOnly => '여기 있는 모두가 자기 기기에서 스크린샷을 막을 수 있을 때까지 기다리는 중. 관리자만 바꿀 수 있어요';
 
   @override
-  String get groupShotsOnAdminOnly => 'On for everyone here. Only the admin can change this';
+  String get groupShotsOnAdminOnly => '여기 있는 모두에게 켜짐. 관리자만 바꿀 수 있어요';
 
   @override
-  String get groupShotsOnAdminOnlyDesk => 'On in Kryfo for Android. Only the admin can change this';
+  String get groupShotsOnAdminOnlyDesk => 'Android용 Kryfo에서 켜짐. 관리자만 바꿀 수 있어요';
 
   @override
   String groupShotsWaitingFor(int count) {
@@ -9321,123 +9275,122 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Waiting for $countString people',
-      one: 'Waiting for $countString person',
+      other: '$countString명을 기다리는 중',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupShotsWaitingTitle => 'Not covered yet';
+  String get groupShotsWaitingTitle => '아직 적용 안 됨';
 
   @override
-  String get groupShotsWaitingHint => 'Screenshot blocking covers everyone once these people’s devices can block screenshots. Tap someone to remove them from the group.';
+  String get groupShotsWaitingHint => '이 사람들의 기기가 스크린샷을 막을 수 있게 되면 스크린샷 막기가 모두에게 적용돼요. 누군가를 누르면 그룹에서 내보낼 수 있어요.';
 
   @override
-  String get groupShotsNeedsUpdate => 'Can’t block screenshots on their device yet, or hasn’t been online since';
+  String get groupShotsNeedsUpdate => '기기에서 아직 스크린샷을 막을 수 없거나, 그 뒤로 온라인이 아니었어요';
 
   @override
-  String get groupShotsBlockedByYou => 'Blocked by you';
+  String get groupShotsBlockedByYou => '내가 차단함';
 
   @override
-  String get groupShotsYouTurnedOnWait => 'You turned on screenshot blocking. It covers everyone once all here can block screenshots on their device.';
+  String get groupShotsYouTurnedOnWait => '스크린샷 막기를 켰어요. 여기 있는 모두가 자기 기기에서 막을 수 있게 되면 모두에게 적용돼요.';
 
   @override
   String groupShotsTheyTurnedOnWait(String name) {
-    return '$name turned on screenshot blocking. It covers everyone once all here can block screenshots on their device.';
+    return '$name님이 스크린샷 막기를 켰어요. 여기 있는 모두가 자기 기기에서 막을 수 있게 되면 모두에게 적용돼요.';
   }
 
   @override
-  String get groupShotsStarted => 'Screenshot blocking is on for everyone here. Copying, forwarding and saving each other’s messages is off too.';
+  String get groupShotsStarted => '스크린샷 막기가 여기 있는 모두에게 켜졌어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
 
   @override
-  String get groupShotsStartedDesk => 'Screenshot blocking is on in Kryfo for Android. Copying, forwarding and saving each other’s messages is off too.';
+  String get groupShotsStartedDesk => 'Android용 Kryfo에서 스크린샷 막기가 켜졌어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
 
   @override
-  String get groupShotsPaused => 'Someone here can’t block screenshots on their device yet. It covers everyone again once they can.';
+  String get groupShotsPaused => '여기 있는 누군가의 기기에서 아직 스크린샷을 막을 수 없어요. 막을 수 있게 되면 다시 모두에게 적용돼요.';
 
   @override
-  String get groupShotsCantYet => 'Can’t block screenshots yet';
+  String get groupShotsCantYet => '아직 스크린샷을 막을 수 없어요';
 
   @override
-  String get groupShotsAddTitle => 'Add anyway?';
+  String get groupShotsAddTitle => '그래도 추가할까요?';
 
   @override
-  String get groupShotsAddPauses => 'Screenshot blocking won’t cover everyone here until they can block screenshots on their device.';
+  String get groupShotsAddPauses => '이 사람들이 자기 기기에서 스크린샷을 막을 수 있게 될 때까지, 스크린샷 막기가 여기 있는 모두에게 적용되지는 않아요.';
 
   @override
-  String get groupShotsLeaveStays => 'Screenshot blocking stays as it is.';
+  String get groupShotsLeaveStays => '스크린샷 막기는 그대로예요.';
 
   @override
-  String get groupShotsBlockedHere => 'Kryfo blocks screenshots in this group';
+  String get groupShotsBlockedHere => '이 그룹에서는 Kryfo가 스크린샷을 막아요';
 
   @override
-  String get groupShotsBlockedHereDesk => 'Copying, forwarding and saving is off in this group';
+  String get groupShotsBlockedHereDesk => '이 그룹에서는 복사·전달·저장이 꺼져 있어요';
 
   @override
-  String get groupShotsMenuNote => 'Copying, forwarding and saving others’ messages is off in this group';
+  String get groupShotsMenuNote => '이 그룹에서는 다른 사람 메시지의 복사·전달·저장이 꺼져 있어요';
 
   @override
-  String get groupShotsKeptOpen => 'Opening others’ files in other apps is off in this group';
+  String get groupShotsKeptOpen => '이 그룹에서는 다른 사람 파일을 다른 앱으로 여는 것이 꺼져 있어요';
 
   @override
-  String get groupShotsOldNotice => 'I turned on screenshot blocking in this group. Your Kryfo can’t do it yet, so please update.';
+  String get groupShotsOldNotice => '이 그룹에서 스크린샷 막기를 켰어요. 지금 쓰는 Kryfo로는 아직 안 되니 업데이트해 주세요.';
 
   @override
-  String get captureShotTaken => 'Screenshot taken. Nobody else was told.';
+  String get captureShotTaken => '스크린샷을 찍었어요. 다른 누구에게도 알리지 않았어요.';
 
   @override
-  String get captureRecording => 'This screen is being recorded. Nobody else was told.';
+  String get captureRecording => '이 화면이 녹화되고 있어요. 다른 누구에게도 알리지 않았어요.';
 
   @override
-  String get settingsDevices => 'Devices';
+  String get settingsDevices => '기기';
 
   @override
-  String get devicesLinkedDevices => 'Linked devices';
+  String get devicesLinkedDevices => '연결된 기기';
 
   @override
-  String get devicesThisPhoneOnly => 'This phone only';
+  String get devicesThisPhoneOnly => '이 휴대폰만';
 
   @override
-  String get devicesThisPhoneOnlyDesk => 'This computer only';
+  String get devicesThisPhoneOnlyDesk => '이 컴퓨터만';
 
   @override
   String get devicesNameSeparator => ', ';
 
   @override
-  String get devicesThisPhone => 'This phone';
+  String get devicesThisPhone => '이 휴대폰';
 
   @override
-  String get devicesThisPhoneDesk => 'This computer';
+  String get devicesThisPhoneDesk => '이 컴퓨터';
 
   @override
-  String get devicesOnlyThisPhone => 'Only this phone can link or remove devices';
+  String get devicesOnlyThisPhone => '기기를 연결하거나 제거할 수 있는 건 이 휴대폰뿐이에요';
 
   @override
-  String get devicesOnlyThisPhoneDesk => 'Only this computer can link or remove devices';
+  String get devicesOnlyThisPhoneDesk => '기기를 연결하거나 제거할 수 있는 건 이 컴퓨터뿐이에요';
 
   @override
   String devicesLinkedOn(Object date) {
-    return 'Linked $date';
+    return '$date 연결됨';
   }
 
   @override
-  String get devicesUsedToday => 'Used today';
+  String get devicesUsedToday => '오늘 사용함';
 
   @override
-  String get devicesUsedThisWeek => 'Used this week';
+  String get devicesUsedThisWeek => '이번 주 사용함';
 
   @override
-  String get devicesUsedThisMonth => 'Used this month';
+  String get devicesUsedThisMonth => '이번 달 사용함';
 
   @override
-  String get devicesNotUsedYet => 'Not used yet';
+  String get devicesNotUsedYet => '아직 사용 안 함';
 
   @override
-  String get devicesUnlinksToday => 'Unlinks today unless you open it';
+  String get devicesUnlinksToday => '열지 않으면 오늘 연결이 해제돼요';
 
   @override
-  String get devicesUnlinksTomorrow => 'Unlinks tomorrow unless you open it';
+  String get devicesUnlinksTomorrow => '열지 않으면 내일 연결이 해제돼요';
 
   @override
   String devicesUnlinksSoon(int days) {
@@ -9447,729 +9400,729 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Unlinks in $daysString days unless you open it',
+      other: '열지 않으면 $daysString일 뒤 연결이 해제돼요',
     );
     return '$_temp0';
   }
 
   @override
-  String get devicesEmptyTitle => 'Kryfo on your computer';
+  String get devicesEmptyTitle => '컴퓨터에서 쓰는 Kryfo';
 
   @override
-  String get devicesEmptyLine => 'Link a computer to read and send your messages there.';
+  String get devicesEmptyLine => '컴퓨터를 연결하면 거기서 메시지를 읽고 보낼 수 있어요.';
 
   @override
-  String get devicesContactsSeeNothing => 'Your contacts\' apps don\'t show your devices.';
+  String get devicesContactsSeeNothing => '연락처의 앱에는 내 기기가 표시되지 않아요.';
 
   @override
-  String get devicesUnusedRule => 'A device you don\'t open for 30 days unlinks itself and wipes your chats from it.';
+  String get devicesUnusedRule => '30일 동안 열지 않은 기기는 스스로 연결을 해제하고 거기 있는 채팅을 완전히 지워요.';
 
   @override
-  String get devicesFull => 'All your device spots are in use. Remove one to link another.';
+  String get devicesFull => '연결할 수 있는 기기 자리가 모두 찼어요. 다른 기기를 연결하려면 하나를 제거하세요.';
 
   @override
-  String get devicesLinkADevice => 'Link a device';
+  String get devicesLinkADevice => '기기 연결';
 
   @override
-  String get devicesRemoveAll => 'Remove all other devices';
+  String get devicesRemoveAll => '다른 기기 모두 제거';
 
   @override
-  String get devicesRemoveAllTitle => 'Remove all other devices?';
+  String get devicesRemoveAllTitle => '다른 기기를 모두 제거할까요?';
 
   @override
-  String get devicesRemoveAllLine => 'Once your contacts\' apps get the change, they stop getting new messages and can\'t send as you. This phone keeps everything.';
+  String get devicesRemoveAllLine => '연락처의 앱이 이 변경을 받으면, 그 기기들은 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 이 휴대폰에는 모든 게 남아요.';
 
   @override
-  String get devicesRemoveAllYes => 'Remove all';
+  String get devicesRemoveAllYes => '모두 제거';
 
   @override
-  String get devicesRemovedAll => 'Only this phone now';
+  String get devicesRemovedAll => '이제 이 휴대폰만 있어요';
 
   @override
   String devicesRemoveTitle(Object name) {
-    return 'Remove $name?';
+    return '$name 기기를 제거할까요?';
   }
 
   @override
-  String get devicesRemoveLine => 'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online. A device someone has tampered with may keep what it already has.';
+  String get devicesRemoveLine => '연락처의 앱이 이 변경을 받으면, 그 기기는 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 다음에 온라인이 되면 그 기기에서 채팅을 완전히 지워요. 누군가 조작한 기기라면 이미 가진 것을 남겨 둘 수 있어요.';
 
   @override
-  String get devicesRemove => 'Remove';
+  String get devicesRemove => '제거';
 
   @override
   String devicesRemoved(Object name) {
-    return '$name removed';
+    return '$name 기기를 제거했어요';
   }
 
   @override
-  String get devicesRename => 'Rename';
+  String get devicesRename => '이름 바꾸기';
 
   @override
   String devicesRenameTitle(Object name) {
-    return 'Rename $name';
+    return '$name 이름 바꾸기';
   }
 
   @override
-  String get devicesRenameLine => 'Only you see this name. Your contacts never do.';
+  String get devicesRenameLine => '이 이름은 나만 봐요. 연락처는 절대 보지 못해요.';
 
   @override
-  String get devicesNameComputer => 'Computer';
+  String get devicesNameComputer => '컴퓨터';
 
   @override
-  String get devicesDeviceCode => 'Device code';
+  String get devicesDeviceCode => '기기 코드';
 
   @override
-  String get devicesDeviceCodeLine => 'The same code shows on the device itself, in Settings.';
+  String get devicesDeviceCodeLine => '같은 코드가 그 기기의 설정에도 표시돼요.';
 
   @override
-  String get devicesLinkStep1 => 'Open Kryfo on your computer. It shows a code.';
+  String get devicesLinkStep1 => '컴퓨터에서 Kryfo를 여세요. 코드가 표시돼요.';
 
   @override
-  String get devicesLinkStep2 => 'Scan the code with this phone.';
+  String get devicesLinkStep2 => '이 휴대폰으로 코드를 스캔하세요.';
 
   @override
-  String get devicesLinkStep3 => 'Check that both screens show the same six numbers.';
+  String get devicesLinkStep3 => '두 화면에 같은 숫자 여섯 개가 보이는지 확인하세요.';
 
   @override
-  String get devicesHistory => 'History';
+  String get devicesHistory => '기록';
 
   @override
-  String get devicesHistoryCopy => 'Copy my chats';
+  String get devicesHistoryCopy => '내 채팅 복사';
 
   @override
-  String get devicesHistoryCopyHint => 'Your messages, with photos, videos and voice notes from the last 30 days.';
+  String get devicesHistoryCopyHint => '메시지와, 최근 30일의 사진, 동영상, 음성 메모.';
 
   @override
-  String get devicesHistoryNone => 'Contacts and groups only';
+  String get devicesHistoryNone => '연락처와 그룹만';
 
   @override
-  String get devicesHistoryNoneHint => 'They come over without any messages.';
+  String get devicesHistoryNoneHint => '메시지 없이 옮겨져요.';
 
   @override
-  String get devicesSkipMedia => 'Skip photos and videos';
+  String get devicesSkipMedia => '사진과 동영상 건너뛰기';
 
   @override
-  String get devicesSkipMediaHint => 'Only the text comes over. Quicker, and less to keep on the device.';
+  String get devicesSkipMediaHint => '글만 옮겨져요. 더 빠르고, 기기에 둘 것도 적어요.';
 
   @override
-  String get devicesHiddenStay => 'Hidden chats and the decoy stay on this phone.';
+  String get devicesHiddenStay => '숨긴 채팅과 위장은 이 휴대폰에 남아요.';
 
   @override
-  String get devicesHiddenStayDesk => 'Hidden chats and the decoy stay on this computer.';
+  String get devicesHiddenStayDesk => '숨긴 채팅과 위장은 이 컴퓨터에 남아요.';
 
   @override
-  String get devicesScanCode => 'Scan the code';
+  String get devicesScanCode => '코드 스캔';
 
   @override
-  String get devicesLinkReaching => 'Reaching the device';
+  String get devicesLinkReaching => '기기에 연결하는 중';
 
   @override
-  String get devicesLinkReachingLine => 'Keep Kryfo open on both. Over Tor this can take a minute.';
+  String get devicesLinkReachingLine => '양쪽 모두 Kryfo를 열어 두세요. Tor를 거치면 1분쯤 걸릴 수 있어요.';
 
   @override
-  String get devicesLinkCompare => 'Do the numbers match?';
+  String get devicesLinkCompare => '숫자가 같나요?';
 
   @override
-  String get devicesLinkCompareLine => 'The new device shows six numbers too. Link it only if they are the same.';
+  String get devicesLinkCompareLine => '새 기기에도 숫자 여섯 개가 보여요. 같을 때만 연결하세요.';
 
   @override
-  String get devicesLinkMatch => 'They match';
+  String get devicesLinkMatch => '같아요';
 
   @override
-  String get devicesLinkNoMatch => 'They don\'t match';
+  String get devicesLinkNoMatch => '달라요';
 
   @override
-  String get devicesLinkLinking => 'Linking';
+  String get devicesLinkLinking => '연결하는 중';
 
   @override
-  String get devicesLinkLinkingLine => 'Setting up the new device. Keep both open.';
+  String get devicesLinkLinkingLine => '새 기기를 설정하는 중이에요. 양쪽 모두 열어 두세요.';
 
   @override
-  String get devicesLinkDone => 'Device linked';
+  String get devicesLinkDone => '기기 연결됨';
 
   @override
-  String get devicesLinkDoneLine => 'It shows in Linked devices, where you can rename or remove it.';
+  String get devicesLinkDoneLine => '연결된 기기에 표시되고, 거기서 이름을 바꾸거나 제거할 수 있어요.';
 
   @override
-  String get devicesLinkUnreached => 'Couldn\'t reach the device';
+  String get devicesLinkUnreached => '기기에 연결할 수 없어요';
 
   @override
-  String get devicesLinkUnreachedLine => 'Check that Kryfo is open on the new device and shows its code, then try again.';
+  String get devicesLinkUnreachedLine => '새 기기에서 Kryfo가 열려 있고 코드가 보이는지 확인한 뒤 다시 시도하세요.';
 
   @override
-  String get devicesLinkStopped => 'Nothing was linked';
+  String get devicesLinkStopped => '아무것도 연결하지 않았어요';
 
   @override
-  String get devicesLinkStoppedLine => 'The numbers have to match. Start again with a new code.';
+  String get devicesLinkStoppedLine => '숫자가 같아야 해요. 새 코드로 다시 시작하세요.';
 
   @override
-  String get devicesLinkInterruptedLine => 'Something interrupted the link. Start again with a new code.';
+  String get devicesLinkInterruptedLine => '연결이 중간에 끊겼어요. 새 코드로 다시 시작하세요.';
 
   @override
-  String get devicesLinkAlreadyLine => 'This computer is linked already. Remove it in Linked devices, then link it again.';
+  String get devicesLinkAlreadyLine => '이 컴퓨터는 이미 연결되어 있어요. 연결된 기기에서 제거한 뒤 다시 연결하세요.';
 
   @override
-  String get scanLinkTitle => 'Scan the device\'s code';
+  String get scanLinkTitle => '기기의 코드 스캔';
 
   @override
-  String get scanLinkPoint => 'Point at the code on the new device';
+  String get scanLinkPoint => '새 기기의 코드에 비춰 주세요';
 
   @override
-  String get scanLinkNotOne => 'That\'s not a link code';
+  String get scanLinkNotOne => '연결 코드가 아니에요';
 
   @override
-  String get onboardingLinkToMyPhone => 'Link to my phone';
+  String get onboardingLinkToMyPhone => '내 휴대폰에 연결';
 
   @override
-  String get joinTitle => 'Link to your phone';
+  String get joinTitle => '휴대폰에 연결';
 
   @override
-  String get joinStep1 => 'Open Kryfo on your phone.';
+  String get joinStep1 => '휴대폰에서 Kryfo를 여세요.';
 
   @override
-  String get joinStep2 => 'Go to Settings, then Linked devices, then Link a device.';
+  String get joinStep2 => '설정에서 연결된 기기, 그다음 기기 연결로 가세요.';
 
   @override
-  String get joinStep3 => 'Scan this code with your phone.';
+  String get joinStep3 => '휴대폰으로 이 코드를 스캔하세요.';
 
   @override
-  String get joinWaiting => 'Waiting for your phone';
+  String get joinWaiting => '휴대폰을 기다리는 중';
 
   @override
-  String get joinPreparing => 'Getting your code ready';
+  String get joinPreparing => '코드를 준비하는 중';
 
   @override
-  String get joinPreparingLine => 'Kryfo is connecting. Your code shows as soon as this computer is online.';
+  String get joinPreparingLine => 'Kryfo가 연결하는 중이에요. 이 컴퓨터가 온라인이 되면 바로 코드가 보여요.';
 
   @override
-  String get joinPreparingSlow => 'The first start can take a minute or two while Tor connects.';
+  String get joinPreparingSlow => '처음 시작할 때는 Tor가 연결되느라 1~2분 걸릴 수 있어요.';
 
   @override
-  String get homeLinkedChatsComing => 'Your chats are still coming from your phone.';
+  String get homeLinkedChatsComing => '채팅이 아직 휴대폰에서 오는 중이에요.';
 
   @override
-  String get joinCodeLife => 'The code works for ten minutes.';
+  String get joinCodeLife => '코드는 10분 동안 유효해요.';
 
   @override
-  String get joinCompareLine => 'Your phone shows six numbers too. Go on only if they are the same.';
+  String get joinCompareLine => '휴대폰에도 숫자 여섯 개가 보여요. 같을 때만 계속하세요.';
 
   @override
-  String get joinLinking => 'Linking to your phone';
+  String get joinLinking => '휴대폰에 연결하는 중';
 
   @override
-  String get joinLinkingLine => 'Keep Kryfo open on your phone until this is done.';
+  String get joinLinkingLine => '끝날 때까지 휴대폰에서 Kryfo를 열어 두세요.';
 
   @override
-  String get joinDone => 'Linked to your phone';
+  String get joinDone => '휴대폰에 연결됨';
 
   @override
-  String get joinDoneLine => 'New messages reach this device too. Your account\'s key number:';
+  String get joinDoneLine => '새 메시지가 이 기기에도 와요. 내 계정의 키 번호:';
 
   @override
-  String get joinOpen => 'Open Kryfo';
+  String get joinOpen => 'Kryfo 열기';
 
   @override
-  String get joinUnreached => 'Couldn\'t reach your phone';
+  String get joinUnreached => '휴대폰에 연결할 수 없어요';
 
   @override
-  String get joinUnreachedLine => 'Check that your phone is online with Kryfo open, then try a new code.';
+  String get joinUnreachedLine => '휴대폰이 온라인이고 Kryfo가 열려 있는지 확인한 뒤 새 코드로 다시 시도하세요.';
 
   @override
-  String get devicesNewNotice => 'New device linked';
+  String get devicesNewNotice => '새 기기가 연결됐어요';
 
   @override
   String devicesNewNoticeLine(Object name, Object date) {
-    return '$name was linked to your account on $date. Open Linked devices to see it.';
+    return '$date에 $name 기기가 내 계정에 연결됐어요. 연결된 기기를 열어 확인하세요.';
   }
 
   @override
-  String get devicesNewNoticeMany => 'New devices linked';
+  String get devicesNewNoticeMany => '새 기기들이 연결됐어요';
 
   @override
   String devicesNewNoticeManyLine(Object names) {
-    return '$names were linked to your account. Open Linked devices to see them.';
+    return '$names 기기가 내 계정에 연결됐어요. 연결된 기기를 열어 확인하세요.';
   }
 
   @override
-  String get devicesNewNoticeOpen => 'Open';
+  String get devicesNewNoticeOpen => '열기';
 
   @override
-  String get settingsLinkedToLine => 'Linked to your phone. Backups and invites stay on the phone.';
+  String get settingsLinkedToLine => '휴대폰에 연결됨. 백업과 초대는 휴대폰에 남아요.';
 
   @override
-  String get devicesYourPhone => 'Your phone';
+  String get devicesYourPhone => '내 휴대폰';
 
   @override
-  String get desktopLockTitle => 'Kryfo is locked';
+  String get desktopLockTitle => 'Kryfo가 잠겨 있어요';
 
   @override
-  String get desktopLockBody => 'Type the passphrase for this computer.';
+  String get desktopLockBody => '이 컴퓨터의 암호 문구를 입력하세요.';
 
   @override
-  String get desktopLockNewTitle => 'Lock Kryfo on this computer';
+  String get desktopLockNewTitle => '이 컴퓨터에서 Kryfo 잠그기';
 
   @override
-  String get desktopLockNewBody => 'Kryfo asks for this passphrase every time it starts. It locks your messages, photos, voice notes, files, contacts and keys on this computer.';
+  String get desktopLockNewBody => 'Kryfo는 시작할 때마다 이 암호 문구를 물어요. 이 컴퓨터에 있는 메시지, 사진, 음성 메모, 파일, 연락처, 키를 잠가요.';
 
   @override
-  String get desktopLockHonest => 'Someone who copies Kryfo\'s folder can try passphrases on their own computer, as fast as it allows. Four or more random words hold up. A short passphrase does not.';
+  String get desktopLockHonest => 'Kryfo 폴더를 복사한 사람은 자기 컴퓨터에서 가능한 한 빠르게 암호 문구를 시도해 볼 수 있어요. 무작위 단어 네 개 이상이면 버텨요. 짧은 암호 문구는 못 버텨요.';
 
   @override
-  String get desktopLockForgot => 'Without the passphrase none of your messages, files or keys here can be opened, not even by us.';
+  String get desktopLockForgot => '암호 문구가 없으면 여기 있는 메시지, 파일, 키를 아무것도 열 수 없어요. 우리도 못 열어요.';
 
   @override
-  String get desktopLockField => 'Passphrase';
+  String get desktopLockField => '암호 문구';
 
   @override
-  String get desktopLockRepeat => 'The same passphrase again';
+  String get desktopLockRepeat => '같은 암호 문구 한 번 더';
 
   @override
-  String get desktopLockSet => 'Lock with this passphrase';
+  String get desktopLockSet => '이 암호 문구로 잠그기';
 
   @override
-  String get desktopLockOpen => 'Open Kryfo';
+  String get desktopLockOpen => 'Kryfo 열기';
 
   @override
   String desktopLockShort(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return 'At least $countString characters';
+    return '$countString자 이상';
   }
 
   @override
-  String get desktopLockMismatch => 'The two passphrases are not the same';
+  String get desktopLockMismatch => '두 암호 문구가 같지 않아요';
 
   @override
-  String get desktopLockWrong => 'That is not the passphrase';
+  String get desktopLockWrong => '암호 문구가 아니에요';
 
   @override
-  String get desktopLockFailed => 'Kryfo could not open its lock here. Try starting it again.';
+  String get desktopLockFailed => 'Kryfo가 여기서 잠금을 열 수 없었어요. 다시 시작해 보세요.';
 
   @override
-  String get desktopTrayQuit => 'Quit Kryfo';
+  String get desktopTrayQuit => 'Kryfo 종료';
 
   @override
-  String get desktopTrayTip => 'Kryfo is running and receiving messages';
+  String get desktopTrayTip => 'Kryfo가 실행 중이고 메시지를 받고 있어요';
 
   @override
-  String get desktopTrayLockedTip => 'Open Kryfo to start receiving messages';
+  String get desktopTrayLockedTip => '메시지를 받으려면 Kryfo를 여세요';
 
   @override
-  String get desktopTrayStillRunning => 'Kryfo is still running in the tray. Quit from the tray icon.';
+  String get desktopTrayStillRunning => 'Kryfo는 트레이에서 계속 실행 중이에요. 종료하려면 트레이 아이콘을 쓰세요.';
 
   @override
-  String get desktopRunSection => 'On this computer';
+  String get desktopRunSection => '이 컴퓨터에서';
 
   @override
-  String get desktopTrayRow => 'Keep running in the tray';
+  String get desktopTrayRow => '트레이에서 계속 실행';
 
   @override
-  String get desktopTrayHint => 'Messages keep arriving with the window closed.';
+  String get desktopTrayHint => '창을 닫아도 메시지는 계속 와요.';
 
   @override
-  String get desktopTrayOffLine => 'Closing the window quits Kryfo.\nMessages arrive when you open it again.';
+  String get desktopTrayOffLine => '창을 닫으면 Kryfo가 종료돼요.\n다시 열면 메시지가 와요.';
 
   @override
-  String get desktopTrayNoneLine => 'This desktop has no tray icon.\nClosing the window quits Kryfo.';
+  String get desktopTrayNoneLine => '이 데스크톱에는 트레이 아이콘이 없어요.\n창을 닫으면 Kryfo가 종료돼요.';
 
   @override
-  String get desktopStartRow => 'Start with my computer';
+  String get desktopStartRow => '컴퓨터와 함께 시작';
 
   @override
-  String get desktopStartHint => 'Kryfo starts in the tray when you sign in to this computer.';
+  String get desktopStartHint => '이 컴퓨터에 로그인하면 Kryfo가 트레이에서 시작해요.';
 
   @override
-  String get desktopStartRefused => 'This computer didn\'t let Kryfo start with it.\nKryfo opens when you start it yourself.';
+  String get desktopStartRefused => '이 컴퓨터가 Kryfo를 함께 시작하지 못하게 했어요.\n직접 시작하면 Kryfo가 열려요.';
 
   @override
-  String get desktopStartHeldOff => 'Windows has Kryfo off in its startup apps.\nTurn it on in Windows Settings, Apps, Startup.';
+  String get desktopStartHeldOff => 'Windows 시작 앱에서 Kryfo가 꺼져 있어요.\nWindows 설정, 앱, 시작 프로그램에서 켜세요.';
 
   @override
-  String get desktopMicBlocked => 'Kryfo can record once Windows lets desktop apps use the microphone, in Settings, Privacy and security, Microphone.';
+  String get desktopMicBlocked => '설정, 개인 정보 및 보안, 마이크에서 Windows가 데스크톱 앱의 마이크 사용을 허용하면 Kryfo가 녹음할 수 있어요.';
 
   @override
-  String get desktopMicNone => 'Connect a microphone to record a voice note.';
+  String get desktopMicNone => '음성 메모를 녹음하려면 마이크를 연결하세요.';
 
   @override
-  String get desktopNoCamera => 'Kryfo cannot use a camera on this computer yet. Use the link or the code instead.';
+  String get desktopNoCamera => 'Kryfo는 아직 이 컴퓨터에서 카메라를 쓸 수 없어요. 대신 링크나 코드를 쓰세요.';
 
   @override
-  String get desktopAlreadyOpen => 'Kryfo is already open on this computer.';
+  String get desktopAlreadyOpen => 'Kryfo가 이미 이 컴퓨터에서 열려 있어요.';
 
   @override
-  String get desktopFolderNotYours => 'Kryfo\'s folder belongs to another account on this computer, so Kryfo will not open it.';
+  String get desktopFolderNotYours => 'Kryfo 폴더가 이 컴퓨터의 다른 계정 것이라서 Kryfo가 열지 않아요.';
 
   @override
-  String get desktopFolderNotPrivate => 'Kryfo could not make its folder private to you, so it will not open.';
+  String get desktopFolderNotPrivate => 'Kryfo가 자기 폴더를 나만 쓸 수 있게 만들지 못해서 열지 않아요.';
 
   @override
-  String get desktopLockOtherVersion => 'This lock was made by another version of Kryfo, which this one cannot read.';
+  String get desktopLockOtherVersion => '이 잠금은 다른 버전의 Kryfo가 만든 것이라서 이 버전은 읽을 수 없어요.';
 
   @override
-  String get desktopNoMemoryFolder => 'Kryfo needs a private folder in memory while it runs, and this computer offers none, so it will not open.';
+  String get desktopNoMemoryFolder => 'Kryfo는 실행하는 동안 메모리에 비공개 폴더가 필요한데, 이 컴퓨터가 제공하지 않아서 열지 않아요.';
 
   @override
-  String get inviteNotYet => 'This invite isn\'t valid yet. Check the time on your phone.';
+  String get inviteNotYet => '이 초대는 아직 유효하지 않아요. 휴대폰의 시간을 확인하세요.';
 
   @override
-  String get inviteNotYetDesk => 'This invite isn\'t valid yet. Check the time on your computer.';
+  String get inviteNotYetDesk => '이 초대는 아직 유효하지 않아요. 컴퓨터의 시간을 확인하세요.';
 
   @override
-  String get inviteExpired => 'This invite has expired. Ask for a new one.';
+  String get inviteExpired => '이 초대는 만료됐어요. 새 초대를 부탁하세요.';
 
   @override
-  String get inviteDamaged => 'This invite is damaged. Ask for a new one.';
+  String get inviteDamaged => '이 초대는 손상됐어요. 새 초대를 부탁하세요.';
 
   @override
-  String get helloSent => 'Request sent. They\'ll see it when they\'re online.';
+  String get helloSent => '요청을 보냈어요. 상대가 온라인이 되면 보게 돼요.';
 
   @override
-  String get inviteNeeds06 => 'Needs Kryfo 0.6 or newer.';
+  String get inviteNeeds06 => 'Kryfo 0.6 이상이 필요해요.';
 
   @override
-  String get helloSentOld => 'Request sent. If they use an older Kryfo, they\'ll need to update first.';
+  String get helloSentOld => '요청을 보냈어요. 상대가 이전 버전 Kryfo를 쓴다면 먼저 업데이트해야 해요.';
 
   @override
-  String get modesPickHow => 'Pick how your messages travel. You can change it any time.';
+  String get modesPickHow => '메시지가 가는 방법을 고르세요. 언제든 바꿀 수 있어요.';
 
   @override
-  String get modesPrivate => 'Private';
+  String get modesPrivate => '비공개';
 
   @override
-  String get modesPrivateTag => 'Tor · bridges when needed';
+  String get modesPrivateTag => 'Tor · 필요하면 브리지';
 
   @override
-  String get modesPrivateLine => 'Nobody learns your IP address or who you are, not even our servers. Finds a way around blocks by itself.';
+  String get modesPrivateLine => '아무도 내 IP 주소나 내가 누구인지 몰라요. 우리 서버도요. 차단을 피해 가는 길을 스스로 찾아요.';
 
   @override
-  String get modesDefault => 'Default';
+  String get modesDefault => '기본';
 
   @override
-  String get modesFastTag => 'Straight to our servers';
+  String get modesFastTag => '우리 서버로 바로';
 
   @override
-  String get modesFastLine => 'Skips Tor, so messages arrive quicker and use less battery. Our servers see your IP address only while you\'re connected, and never log or keep it. Your contacts never see it. Your network can see that you connect to Kryfo.';
+  String get modesFastLine => 'Tor를 건너뛰어서 메시지가 더 빨리 오고 배터리도 덜 써요. 우리 서버는 연결된 동안에만 내 IP 주소를 보고, 절대 기록하거나 보관하지 않아요. 연락처는 그걸 절대 보지 못해요. 내 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
 
   @override
-  String get modesFastConnected => 'Fast · connected';
+  String get modesFastConnected => '빠름 · 연결됨';
 
   @override
-  String get modesFastConnecting => 'Fast · connecting';
+  String get modesFastConnecting => '빠름 · 연결 중';
 
   @override
-  String get modesFastDown => 'Fast · our servers aren\'t answering';
+  String get modesFastDown => '빠름 · 우리 서버가 응답하지 않아요';
 
   @override
-  String get modesBackupReady => 'A backup is always ready, so you stay connected even if one goes down.';
+  String get modesBackupReady => '예비 서버가 늘 준비되어 있어서, 하나가 멈춰도 연결이 유지돼요.';
 
   @override
-  String get modesDetails => 'Details';
+  String get modesDetails => '자세히';
 
   @override
-  String get modesBothLine => 'Both keep every message end-to-end encrypted. Only who can see your IP address changes.';
+  String get modesBothLine => '둘 다 모든 메시지를 종단 간 암호화해요. 달라지는 건 누가 내 IP 주소를 볼 수 있는지뿐이에요.';
 
   @override
-  String get modesConnectionBridges => 'Connection and bridges';
+  String get modesConnectionBridges => '연결과 브리지';
 
   @override
-  String get modesWhatServersSee => 'What our servers can see';
+  String get modesWhatServersSee => '우리 서버가 볼 수 있는 것';
 
   @override
-  String get serversTitle => 'Fast servers';
+  String get serversTitle => '빠름 서버';
 
   @override
-  String get serversLine => 'Every message goes to both servers at once. Whichever answers first carries it, and the other takes over if one stops.';
+  String get serversLine => '모든 메시지가 두 서버로 동시에 가요. 먼저 응답한 쪽이 전달하고, 하나가 멈추면 다른 쪽이 이어받아요.';
 
   @override
-  String get serversOne => 'Server 1';
+  String get serversOne => '서버 1';
 
   @override
-  String get serversTwo => 'Server 2 · second provider';
+  String get serversTwo => '서버 2 · 다른 업체';
 
   @override
-  String get serversConnected => 'Connected';
+  String get serversConnected => '연결됨';
 
   @override
-  String get serversConnecting => 'Connecting';
+  String get serversConnecting => '연결 중';
 
   @override
-  String get serversNotAnswering => 'Not answering';
+  String get serversNotAnswering => '응답 없음';
 
   @override
   String serversMs(int ms) {
-    return '$ms ms';
+    return '${ms}ms';
   }
 
   @override
-  String get serversQuicker => 'Quicker';
+  String get serversQuicker => '더 빠름';
 
   @override
-  String get serversBackups => 'Public relays';
+  String get serversBackups => '공개 릴레이';
 
   @override
-  String get serversBackupsLine => 'Used while Server 1 is down, and only through Tor, so they never see your IP address.';
+  String get serversBackupsLine => '서버 1이 멈춘 동안에만, 그리고 Tor로만 쓰기 때문에 내 IP 주소를 절대 볼 수 없어요.';
 
   @override
-  String get serversStandingBy => 'Standing by';
+  String get serversStandingBy => '대기 중';
 
   @override
-  String get serversInUse => 'In use';
+  String get serversInUse => '사용 중';
 
   @override
-  String get homeMergedTitle => 'Relay and Fast are one now';
+  String get homeMergedTitle => '릴레이와 빠름이 이제 하나예요';
 
   @override
-  String get homeMergedLine => 'You\'re on Fast. A backup server is always ready, so you stay connected even if one goes down. Our servers see your IP address, never what you say.';
+  String get homeMergedLine => '빠름을 쓰고 있어요. 예비 서버가 늘 준비되어 있어서, 하나가 멈춰도 연결이 유지돼요. 우리 서버에는 내 IP 주소가 보이지만, 내가 하는 말은 절대 보이지 않아요.';
 
   @override
-  String get homeMergedGotIt => 'Got it';
+  String get homeMergedGotIt => '알겠어요';
 
   @override
-  String get homeMergedUsePrivate => 'Use Private instead';
+  String get homeMergedUsePrivate => '대신 비공개 쓰기';
 
   @override
-  String get homeOursDownTitle => 'Our servers aren\'t answering';
+  String get homeOursDownTitle => '우리 서버가 응답하지 않아요';
 
   @override
-  String get homeOursDownLine => 'After a few minutes, when Tor gets through, messages also go through public relays, and back through our servers as soon as one answers.';
+  String get homeOursDownLine => '몇 분 뒤 Tor가 연결되면 메시지는 공개 릴레이로도 가고, 우리 서버 중 하나가 응답하면 바로 다시 그쪽으로 돌아와요.';
 
   @override
-  String get homeUsePrivate => 'Use Private';
+  String get homeUsePrivate => '비공개 쓰기';
 
   @override
-  String get homeSwitchedToPrivate => 'Switched to Private';
+  String get homeSwitchedToPrivate => '비공개로 바꿨어요';
 
   @override
-  String get homeUseFast => 'Use Fast';
+  String get homeUseFast => '빠름 쓰기';
 
   @override
-  String get homeSwitchedToFastRoute => 'Switched to Fast';
+  String get homeSwitchedToFastRoute => '빠름으로 바꿨어요';
 
   @override
-  String get bridgesBridgeFirstFastSeen => 'Let Kryfo find a bridge that gets through. Fast works too, but this network can see you connect to Kryfo.';
+  String get bridgesBridgeFirstFastSeen => '통하는 브리지를 Kryfo가 찾게 하세요. 빠름도 되지만, 이 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
 
   @override
-  String get appServersNotAnswering => 'Servers not answering';
+  String get appServersNotAnswering => '서버가 응답하지 않아요';
 
   @override
-  String get settingsPrivateTor => 'Private · Tor';
+  String get settingsPrivateTor => '비공개 · Tor';
 
   @override
-  String get seenOurServers => 'Our servers';
+  String get seenOurServers => '우리 서버';
 
   @override
-  String get seenOurServersCould => 'Our servers could';
+  String get seenOurServersCould => '우리 서버가 볼 수도 있는 것';
 
   @override
-  String get seenIpWhy => 'On Private everything leaves through Tor and our servers see an exit node, never you. On Fast the connection goes straight to our two servers: they see your IP address while you\'re connected and keep no record of it. While the first one is down, Fast also uses public relays, only through Tor.';
+  String get seenIpWhy => '비공개에서는 모든 것이 Tor로 나가서 우리 서버에는 출구 노드가 보일 뿐, 내가 보이지 않아요. 빠름에서는 우리 두 서버로 바로 연결돼요. 연결된 동안 내 IP 주소를 보지만 기록은 남기지 않아요. 첫 번째 서버가 멈춘 동안에는 빠름도 공개 릴레이를 쓰는데, 그건 Tor로만 써요.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'This album will be removed from both phones, unless it has already been saved. This can\'t be undone.';
+  String get chatAlbumItDisappearsWithNo => '이미 저장된 경우가 아니면 이 앨범은 두 휴대폰에서 모두 지워져요. 되돌릴 수 없어요.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'This album will be removed from both devices, unless it has already been saved. This can\'t be undone.';
+  String get chatAlbumItDisappearsWithNoDesk => '이미 저장된 경우가 아니면 이 앨범은 두 기기에서 모두 지워져요. 되돌릴 수 없어요.';
 
   @override
-  String get groupChatAlbumItDisappearsWithNo => 'This album will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
+  String get groupChatAlbumItDisappearsWithNo => '이미 저장된 경우가 아니면 이 앨범은 모두의 휴대폰에서 지워져요. 되돌릴 수 없어요.';
 
   @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'This album will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatAlbumItDisappearsWithNoDesk => '이미 저장된 경우가 아니면 이 앨범은 모두의 기기에서 지워져요. 되돌릴 수 없어요.';
 
   @override
-  String get homeInviteSomeone => 'Invite someone';
+  String get homeInviteSomeone => '누군가 초대하기';
 
   @override
-  String get onboardingNameHeadline => 'A public *@name*, if you like.';
+  String get onboardingNameHeadline => '원한다면 공개 *@사용자 이름*을.';
 
   @override
-  String get onboardingNameLine => 'A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.';
+  String get onboardingNameLine => '공개 @사용자 이름이 있으면 사람들이 나를 찾을 수 있어요.\n건너뛰면 더 비공개로 지낼 수 있어요.\n나중에 추가해도 돼요.';
 
   @override
-  String get onboardingNameSkip => 'Skip for now →';
+  String get onboardingNameSkip => '지금은 건너뛰기 →';
 
   @override
   String onboardingNameClaim(Object handle) {
-    return 'Claim @$handle →';
+    return '@$handle 등록 →';
   }
 
   @override
-  String get onboardingInviteHeadline => 'Now, *invite someone*.';
+  String get onboardingInviteHeadline => '이제 *누군가 초대*하세요.';
 
   @override
-  String get onboardingInviteLead => 'Send a link in any messenger.\nIt opens Kryfo, or shows where to get it.';
+  String get onboardingInviteLead => '어떤 메신저로든 링크를 보내세요.\nKryfo가 열리거나, 받을 곳을 알려 줘요.';
 
   @override
-  String get onboardingInviteSomeone => 'Invite someone →';
+  String get onboardingInviteSomeone => '누군가 초대하기 →';
 
   @override
-  String get onboardingInviteGettingReady => 'Getting your link ready…';
+  String get onboardingInviteGettingReady => '링크를 준비하는 중…';
 
   @override
   String inviteShareText(Object myId, Object link, Object download) {
-    return 'Add me on Kryfo. My name there is $myId\n\nTap to add me:\n$link\n\nNo Kryfo yet? Get it here:\n$download\n\nKryfo is a private messenger. No phone number, no email.';
+    return 'Kryfo에서 나를 추가해 주세요. Kryfo에서 쓰는 내 이름: $myId\n\n눌러서 추가하기:\n$link\n\n아직 Kryfo가 없다면 여기서 받으세요:\n$download\n\nKryfo는 비공개 메신저예요. 전화번호도, 이메일도 필요 없어요.';
   }
 
   @override
-  String get inviteNotReady => 'Your link is almost ready. Try again in a moment.';
+  String get inviteNotReady => '링크가 거의 준비됐어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get photoCropTitle => 'Move and scale';
+  String get photoCropTitle => '이동 및 크기 조절';
 
   @override
-  String get photoCropUse => 'Use photo';
+  String get photoCropUse => '사진 사용';
 
   @override
-  String get photoCropLabel => 'Your photo in the circle. Pinch to zoom, drag to move';
+  String get photoCropLabel => '원 안의 내 사진. 두 손가락으로 확대·축소, 끌어서 이동';
 
   @override
-  String get photoCouldNotUse => 'Try another photo. This one could not be read.';
+  String get photoCouldNotUse => '다른 사진으로 해 보세요. 이 사진은 읽을 수 없었어요.';
 
   @override
-  String get photoTake => 'Take a photo';
+  String get photoTake => '사진 찍기';
 
   @override
-  String get photoChoose => 'Choose from gallery';
+  String get photoChoose => '갤러리에서 고르기';
 
   @override
-  String get photoPickFace => 'Pick a face';
+  String get photoPickFace => '프로필 그림 고르기';
 
   @override
-  String get photoView => 'View photo';
+  String get photoView => '사진 보기';
 
   @override
-  String get photoRemove => 'Remove photo';
+  String get photoRemove => '사진 삭제';
 
   @override
-  String get photoYourPhoto => 'Your photo';
+  String get photoYourPhoto => '내 사진';
 
   @override
-  String get photoYourPhotoLine => 'Only your contacts see it, end to end encrypted.';
+  String get photoYourPhotoLine => '내 연락처만 볼 수 있고, 종단 간 암호화돼요.';
 
   @override
-  String get photoSetTheirs => 'Set a photo';
+  String get photoSetTheirs => '사진 설정';
 
   @override
-  String get photoChangeTheirs => 'Change photo';
+  String get photoChangeTheirs => '사진 바꾸기';
 
   @override
-  String get photoOnlyHere => 'Only on this phone';
+  String get photoOnlyHere => '이 휴대폰에만';
 
   @override
-  String get photoOnlyHereDesk => 'Only on this computer';
+  String get photoOnlyHereDesk => '이 컴퓨터에만';
 
   @override
   String photoForThem(Object name) {
-    return 'A photo for $name';
+    return '$name님의 사진';
   }
 
   @override
-  String get photoOnlyHereLine => 'Only you see it. It stays on this phone.';
+  String get photoOnlyHereLine => '나만 볼 수 있어요. 이 휴대폰에만 남아요.';
 
   @override
-  String get photoOnlyHereLineDesk => 'Only you see it. It stays on this computer.';
+  String get photoOnlyHereLineDesk => '나만 볼 수 있어요. 이 컴퓨터에만 남아요.';
 
   @override
   String photoOf(Object name) {
-    return 'Photo of $name';
+    return '$name님의 사진';
   }
 
   @override
-  String get groupPhotoTitle => 'Group photo';
+  String get groupPhotoTitle => '그룹 사진';
 
   @override
-  String get groupPhotoLine => 'Everyone in the group sees it, end to end encrypted.';
+  String get groupPhotoLine => '그룹의 모두가 볼 수 있고, 종단 간 암호화돼요.';
 
   @override
-  String get historyChatStaysShots => 'This chat stays on your phone because screenshots are blocked in it.';
+  String get historyChatStaysShots => '이 채팅은 스크린샷이 막혀 있어서 내 휴대폰에 남아요.';
 
   @override
   String chatDeviceOlderKryfo(String name) {
-    return '$name uses an older Kryfo. Reply from your phone until they update.';
+    return '$name님은 이전 버전 Kryfo를 써요. 상대가 업데이트할 때까지 휴대폰에서 답장하세요.';
   }
 
   @override
   String chatDeviceNotYet(String name) {
-    return '$name can\'t get messages from this computer yet. Reply from your phone.';
+    return '$name님은 아직 이 컴퓨터에서 보낸 메시지를 받을 수 없어요. 휴대폰에서 답장하세요.';
   }
 
   @override
   String chatDeviceWaitingForApp(String name) {
-    return 'Waiting for $name\'s app to see this computer. Reply from your phone for now.';
+    return '$name님의 앱이 이 컴퓨터를 알아보기를 기다리는 중이에요. 지금은 휴대폰에서 답장하세요.';
   }
 
   @override
   String chatDeviceQuietAWhile(String name) {
-    return '$name hasn\'t written in a while. Reply from your phone for now.';
+    return '$name님이 한동안 메시지를 보내지 않았어요. 지금은 휴대폰에서 답장하세요.';
   }
 
   @override
-  String get linkedClearHereOnly => 'Every message here is erased from this computer only. Your phone keeps them.';
+  String get linkedClearHereOnly => '여기 있는 모든 메시지가 이 컴퓨터에서만 지워져요. 휴대폰에는 남아요.';
 
   @override
-  String get linkedDeleteHereOnly => 'Every message and the contact go from this computer only. Your phone keeps the chat.';
+  String get linkedDeleteHereOnly => '모든 메시지와 연락처가 이 컴퓨터에서만 사라져요. 휴대폰에는 채팅이 남아요.';
 
   @override
-  String get linkedBlockHereOnly => 'Their messages stop arriving on this computer. They are not told. Block them on your phone to stop them there too.';
+  String get linkedBlockHereOnly => '상대의 메시지가 이 컴퓨터에는 더 이상 오지 않아요. 상대에게는 알리지 않아요. 휴대폰에서도 막으려면 휴대폰에서도 차단하세요.';
 
   @override
-  String get historyCopyTitle => 'Chat history';
+  String get historyCopyTitle => '채팅 기록';
 
   @override
-  String get historyCopyMaking => 'Getting your chats ready';
+  String get historyCopyMaking => '채팅을 준비하는 중';
 
   @override
-  String get historyCopyMakingLine => 'Your phone gathers what to copy. It starts in a moment.';
+  String get historyCopyMakingLine => '휴대폰이 복사할 것을 모으고 있어요. 곧 시작해요.';
 
   @override
-  String get historyCopyGoing => 'Copying your chats';
+  String get historyCopyGoing => '채팅을 복사하는 중';
 
   @override
-  String get historyCopyGoingLine => 'Keep both devices online until it\'s done.';
+  String get historyCopyGoingLine => '끝날 때까지 두 기기 모두 온라인으로 두세요.';
 
   @override
   String historyCopySize(Object size) {
-    return '$size in all';
+    return '모두 $size';
   }
 
   @override
-  String get historyCopyWaiting => 'Waiting for the other device';
+  String get historyCopyWaiting => '다른 기기를 기다리는 중';
 
   @override
-  String get historyCopyWaitingLine => 'The copy goes on by itself when both devices are online.';
+  String get historyCopyWaitingLine => '두 기기가 모두 온라인이 되면 복사가 저절로 이어져요.';
 
   @override
-  String get historyCopyPaused => 'The copy takes a short break';
+  String get historyCopyPaused => '복사가 잠깐 쉬는 중이에요';
 
   @override
-  String get historyCopyPausedLine => 'It goes on in a minute.';
+  String get historyCopyPausedLine => '1분 뒤에 이어져요.';
 
   @override
-  String get historyCopyWhole => 'Every message and file came over';
+  String get historyCopyWhole => '모든 메시지와 파일이 옮겨졌어요';
 
   @override
-  String get historyCopyWholeLine => 'Nothing is missing.';
+  String get historyCopyWholeLine => '빠진 게 없어요.';
 
   @override
-  String get historyCopyRows => 'Your contacts and groups came over';
+  String get historyCopyRows => '연락처와 그룹이 옮겨졌어요';
 
   @override
-  String get historyCopyRowsLine => 'They came without any messages. New messages show on the device from now on.';
+  String get historyCopyRowsLine => '메시지 없이 옮겨졌어요. 이제부터 새 메시지는 이 기기에 표시돼요.';
 
   @override
-  String get historyCopyGaps => 'Most of your chats came over';
+  String get historyCopyGaps => '채팅 대부분이 옮겨졌어요';
 
   @override
-  String get historyCopyGapsLine => 'These chats have less on the new device than on your phone.';
+  String get historyCopyGapsLine => '이 채팅들은 새 기기에 휴대폰보다 적게 있어요.';
 
   @override
   String historyCopyGapMessages(Object got, Object want) {
-    return 'Messages: $got of $want';
+    return '메시지: $got / $want';
   }
 
   @override
   String historyCopyGapFiles(Object got, Object want) {
-    return 'Files: $got of $want';
+    return '파일: $got / $want';
   }
 
   @override
@@ -10180,14 +10133,13 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString items stayed on your phone',
-      one: '1 item stayed on your phone',
+      other: '$countString개 항목이 휴대폰에 남았어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get historyCopyLeftWhy => 'Too big or unreadable to copy.';
+  String get historyCopyLeftWhy => '너무 크거나 읽을 수 없어서 복사할 수 없어요.';
 
   @override
   String historyCopyLeftChats(num count) {
@@ -10197,29 +10149,28 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString chats stayed on your phone',
-      one: '1 chat stayed on your phone',
+      other: '채팅 $countString개가 휴대폰에 남았어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get historyCopyEnded => 'The copy stopped';
+  String get historyCopyEnded => '복사가 멈췄어요';
 
   @override
-  String get historyCopyEndedLine => 'Nothing more comes over. Link the device again for a fresh copy.';
+  String get historyCopyEndedLine => '더 이상 옮겨지지 않아요. 새로 복사하려면 기기를 다시 연결하세요.';
 
   @override
-  String get historyCopyFailed => 'The copy couldn\'t finish';
+  String get historyCopyFailed => '복사를 끝낼 수 없었어요';
 
   @override
-  String get historyCopyFailedLine => 'Link the device again for a fresh copy.';
+  String get historyCopyFailedLine => '새로 복사하려면 기기를 다시 연결하세요.';
 
   @override
-  String get historyCopyStays => 'Stayed on your phone';
+  String get historyCopyStays => '휴대폰에 남은 것';
 
   @override
-  String get historyCopySee => 'See the copy';
+  String get historyCopySee => '복사 상태 보기';
 
   @override
   String a11yPinDigits(int count) {
@@ -10229,9 +10180,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString digits',
-      one: '1 digit',
-      zero: 'No digits',
+      other: '숫자 $countString자리',
+      zero: '숫자 없음',
     );
     return '$_temp0';
   }
@@ -10244,55 +10194,54 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString characters',
-      one: '1 character',
-      zero: 'No characters',
+      other: '$countString자',
+      zero: '문자 없음',
     );
     return '$_temp0';
   }
 
   @override
-  String get a11yBackupProgress => 'Backup progress';
+  String get a11yBackupProgress => '백업 진행률';
 
   @override
-  String get a11yRestoreProgress => 'Restore progress';
+  String get a11yRestoreProgress => '복원 진행률';
 
   @override
-  String get a11yExportProgress => 'Export progress';
+  String get a11yExportProgress => '내보내기 진행률';
 
   @override
-  String get a11yLockFileProgress => 'Locking progress';
+  String get a11yLockFileProgress => '잠금 진행률';
 
   @override
-  String get a11yCleanProgress => 'Cleaning progress';
+  String get a11yCleanProgress => '정리 진행률';
 
   @override
-  String get a11yMessageActions => 'Message actions';
+  String get a11yMessageActions => '메시지 작업';
 
   @override
-  String get a11yRecordVoiceNote => 'Record a voice note';
+  String get a11yRecordVoiceNote => '음성 메모 녹음';
 
   @override
-  String get a11yRecording => 'Recording';
+  String get a11yRecording => '녹음 중';
 
   @override
   String a11yPhotoOn(String date) {
-    return 'Photo, $date';
+    return '사진, $date';
   }
 
   @override
   String a11yPhotoFrom(String name, String date) {
-    return 'Photo from $name, $date';
+    return '$name님이 보낸 사진, $date';
   }
 
   @override
   String a11yVideoOn(String date) {
-    return 'Video, $date';
+    return '동영상, $date';
   }
 
   @override
   String a11yVideoFrom(String name, String date) {
-    return 'Video from $name, $date';
+    return '$name님이 보낸 동영상, $date';
   }
 
   @override
@@ -10303,24 +10252,24 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString new messages',
-      one: 'New message',
+      other: '새 메시지 $countString개',
+      one: '새 메시지',
     );
     return '$_temp0';
   }
 
   @override
-  String get wideSelectChat => 'Select a chat';
+  String get wideSelectChat => '채팅 선택';
 
   @override
-  String get wideSelectChatLine => 'Pick a chat from the list to start writing.';
+  String get wideSelectChatLine => '목록에서 채팅을 골라 쓰기 시작하세요.';
 
   @override
-  String get wideListWidth => 'Chat list width';
+  String get wideListWidth => '채팅 목록 너비';
 
   @override
   String transferDoneOf(String done, String total) {
-    return '$done of $total';
+    return '$done/$total';
   }
 
   @override
@@ -10329,55 +10278,55 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get transferLeftSoon => 'less than a minute left';
+  String get transferLeftSoon => '1분 미만 남음';
 
   @override
   String transferLeftMinutes(String n) {
-    return 'about $n min left';
+    return '약 $n분 남음';
   }
 
   @override
   String transferLeftHours(String n) {
-    return 'about $n h left';
+    return '약 $n시간 남음';
   }
 
   @override
   String transferSending(String detail) {
-    return 'Sending · $detail';
+    return '보내는 중 · $detail';
   }
 
   @override
   String transferReceiving(String detail) {
-    return 'Receiving · $detail';
+    return '받는 중 · $detail';
   }
 
   @override
   String transferBoth(String detail) {
-    return 'Sending and receiving · $detail';
+    return '주고받는 중 · $detail';
   }
 
   @override
-  String get transferPause => 'Pause';
+  String get transferPause => '일시 중지';
 
   @override
-  String get transferPauseDownload => 'Pause the download';
+  String get transferPauseDownload => '다운로드 일시 중지';
 
   @override
-  String get transferDownload => 'Download';
+  String get transferDownload => '다운로드';
 
   @override
-  String get transferResume => 'Resume';
+  String get transferResume => '계속';
 
   @override
-  String get transferOnWifi => 'Downloads on Wi-Fi';
+  String get transferOnWifi => 'Wi-Fi에서 다운로드';
 
   @override
   String transferPausedAt(String detail) {
-    return 'Paused · $detail';
+    return '일시 중지 · $detail';
   }
 
   @override
-  String get transferTapToDownload => 'Tap to get it';
+  String get transferTapToDownload => '눌러서 받기';
 
   @override
   String transferSizeLine(String size, String state) {
@@ -10385,156 +10334,156 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get transferNoteTitle => 'File transfer';
+  String get transferNoteTitle => '파일 전송';
 
   @override
-  String get transferChannel => 'File transfers';
+  String get transferChannel => '파일 전송';
 
   @override
-  String get transferChannelLine => 'Shows while files send or download. It never names a chat or a file.';
+  String get transferChannelLine => '파일을 보내거나 다운로드하는 동안 표시돼요. 채팅이나 파일 이름은 절대 보여 주지 않아요.';
 
   @override
-  String get autoGetTitle => 'Automatic download';
+  String get autoGetTitle => '자동 다운로드';
 
   @override
-  String get autoGetLine => 'Files come without a tap as set here. One that waits stays on the file server for you, a week at most.';
+  String get autoGetLine => '여기 설정대로 파일이 누르지 않아도 와요. 기다리는 파일은 파일 서버에 최대 일주일 동안 남아 있어요.';
 
   @override
-  String get autoGetPhotos => 'Photos';
+  String get autoGetPhotos => '사진';
 
   @override
-  String get autoGetVideos => 'Videos';
+  String get autoGetVideos => '동영상';
 
   @override
-  String get autoGetFiles => 'Files';
+  String get autoGetFiles => '파일';
 
   @override
-  String get autoGetAlways => 'On Wi-Fi and mobile data';
+  String get autoGetAlways => 'Wi-Fi와 모바일 데이터';
 
   @override
-  String get autoGetWifi => 'On Wi-Fi only';
+  String get autoGetWifi => 'Wi-Fi에서만';
 
   @override
-  String get autoGetNever => 'Never, I tap to download';
+  String get autoGetNever => '안 함, 눌러서 다운로드';
 
   @override
-  String get autoGetVoice => 'Voice notes always download.';
+  String get autoGetVoice => '음성 메모는 항상 다운로드돼요.';
 
   @override
-  String get settingsFiles => 'Files';
+  String get settingsFiles => '파일';
 
   @override
-  String get desktopLockAccountBody => 'Everything Kryfo keeps on this computer is encrypted. It opens with your computer account.';
+  String get desktopLockAccountBody => 'Kryfo가 이 컴퓨터에 보관하는 모든 것은 암호화되어 있어요. 컴퓨터 계정으로 열려요.';
 
   @override
-  String get desktopLockAddPassphrase => 'Add a passphrase';
+  String get desktopLockAddPassphrase => '암호 문구 추가';
 
   @override
-  String get desktopLockWithoutPassphrase => 'Without it, anyone using your computer account can open Kryfo.';
+  String get desktopLockWithoutPassphrase => '암호 문구가 없으면 내 컴퓨터 계정을 쓰는 누구나 Kryfo를 열 수 있어요.';
 
   @override
-  String get desktopLockKeyringRefused => 'Kryfo could not keep its key in this computer\'s keyring. Add a passphrase instead.';
+  String get desktopLockKeyringRefused => 'Kryfo가 이 컴퓨터의 키링에 키를 보관할 수 없었어요. 대신 암호 문구를 추가하세요.';
 
   @override
-  String get desktopKeyMissing => 'This computer account does not have the key to Kryfo\'s data. A Kryfo backup brings everything back. If you moved Kryfo\'s folder, add a passphrase on the computer account it came from, then copy it again.';
+  String get desktopKeyMissing => '이 컴퓨터 계정에는 Kryfo 데이터의 키가 없어요. Kryfo 백업이 있으면 모든 걸 되돌릴 수 있어요. Kryfo 폴더를 옮겼다면, 원래 컴퓨터 계정에서 암호 문구를 추가한 뒤 다시 복사하세요.';
 
   @override
-  String get desktopKeyUnreachable => 'Kryfo cannot reach its key on this computer right now. Unlock your keyring if your computer asks, then try again.';
+  String get desktopKeyUnreachable => 'Kryfo가 지금 이 컴퓨터의 키에 접근할 수 없어요. 컴퓨터가 요청하면 키링 잠금을 풀고 다시 시도하세요.';
 
   @override
-  String get desktopPassRow => 'Passphrase on this computer';
+  String get desktopPassRow => '이 컴퓨터의 암호 문구';
 
   @override
-  String get desktopPassWindowsAccount => 'Locked by your Windows account';
+  String get desktopPassWindowsAccount => 'Windows 계정으로 잠김';
 
   @override
-  String get desktopPassKeyring => 'Locked by your keyring';
+  String get desktopPassKeyring => '키링으로 잠김';
 
   @override
-  String get desktopPassOffBody => 'Kryfo opens with your computer account.';
+  String get desktopPassOffBody => 'Kryfo가 컴퓨터 계정으로 열려요.';
 
   @override
-  String get desktopPassOnBody => 'Kryfo asks for this passphrase every time it starts.';
+  String get desktopPassOnBody => 'Kryfo가 시작할 때마다 이 암호 문구를 물어요.';
 
   @override
-  String get desktopPassChange => 'Change the passphrase';
+  String get desktopPassChange => '암호 문구 바꾸기';
 
   @override
-  String get desktopPassRemove => 'Remove the passphrase';
+  String get desktopPassRemove => '암호 문구 없애기';
 
   @override
-  String get desktopPassCurrent => 'Current passphrase';
+  String get desktopPassCurrent => '현재 암호 문구';
 
   @override
-  String get desktopPassNew => 'New passphrase';
+  String get desktopPassNew => '새 암호 문구';
 
   @override
-  String get desktopPassStays => 'This computer has no keyring Kryfo can use, so the passphrase stays.';
+  String get desktopPassStays => '이 컴퓨터에는 Kryfo가 쓸 수 있는 키링이 없어서 암호 문구는 그대로 있어요.';
 
   @override
-  String get desktopPassAdded => 'Passphrase added';
+  String get desktopPassAdded => '암호 문구를 추가했어요';
 
   @override
-  String get desktopPassRemoved => 'Passphrase removed';
+  String get desktopPassRemoved => '암호 문구를 없앴어요';
 
   @override
-  String get desktopPassChanged => 'Passphrase changed';
+  String get desktopPassChanged => '암호 문구를 바꿨어요';
 
   @override
-  String get desktopPassRemoveBody => 'Type your passphrase to remove it. Kryfo then opens with your computer account.';
+  String get desktopPassRemoveBody => '없애려면 암호 문구를 입력하세요. 그다음부터 Kryfo는 컴퓨터 계정으로 열려요.';
 
   @override
-  String get desktopKeyUnreachableWindows => 'Kryfo cannot reach its key in this computer\'s security chip right now. Try again in a moment.';
+  String get desktopKeyUnreachableWindows => 'Kryfo가 지금 이 컴퓨터의 보안 칩에 있는 키에 접근할 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get desktopLockAccountRefused => 'Kryfo could not keep its key with your Windows account. Add a passphrase instead.';
+  String get desktopLockAccountRefused => 'Kryfo가 Windows 계정에 키를 보관할 수 없었어요. 대신 암호 문구를 추가하세요.';
 
   @override
-  String get desktopPassStaysWindows => 'Kryfo could not keep its key with your Windows account, so the passphrase stays.';
+  String get desktopPassStaysWindows => 'Kryfo가 Windows 계정에 키를 보관할 수 없어서 암호 문구는 그대로 있어요.';
 
   @override
-  String get desktopBackupCardTitle => 'Make a backup now and then';
+  String get desktopBackupCardTitle => '가끔 백업하세요';
 
   @override
-  String get desktopBackupCardLine => 'In case anything happens, a backup brings everything back.';
+  String get desktopBackupCardLine => '무슨 일이 생겨도 백업이 있으면 모든 걸 되돌릴 수 있어요.';
 
   @override
-  String get desktopBackupHint => 'Brings everything back if this computer is ever reset.';
+  String get desktopBackupHint => '이 컴퓨터가 초기화되더라도 모든 걸 되돌려요.';
 
   @override
   String chatHealRestored(Object name) {
-    return '$name set up Kryfo again';
+    return '$name님이 Kryfo를 다시 설정했어요';
   }
 
   @override
   String chatHealNewSession(Object name) {
-    return '$name\'s device started a new secure session';
+    return '$name님의 기기가 새 보안 세션을 시작했어요';
   }
 
   @override
   String chatHealHeldLine(Object name) {
-    return 'You verified $name before. Nothing is sent until you check the number or keep chatting. Their messages still arrive.';
+    return '전에 $name님을 확인했어요. 번호를 확인하거나 계속 채팅을 고를 때까지 아무것도 보내지 않아요. 상대의 메시지는 계속 와요.';
   }
 
   @override
-  String get chatKeepChatting => 'Keep chatting';
+  String get chatKeepChatting => '계속 채팅';
 
   @override
   String chatNeedsUpdateToChat(Object name) {
-    return '$name needs to update Kryfo to keep chatting';
+    return '계속 채팅하려면 $name님이 Kryfo를 업데이트해야 해요';
   }
 
   @override
-  String get restoreOlderTitle => 'Some chats will pause';
+  String get restoreOlderTitle => '일부 채팅이 멈춰요';
 
   @override
   String restoreOlderOne(Object name) {
-    return '$name uses an older Kryfo. Your chat with them will pause until they update.';
+    return '$name님은 이전 버전 Kryfo를 써요. 상대가 업데이트할 때까지 그 채팅은 멈춰요.';
   }
 
   @override
   String restoreOlderTwo(Object first, Object second) {
-    return '$first and $second use an older Kryfo. Your chats with them will pause until they update.';
+    return '$first님과 $second님은 이전 버전 Kryfo를 써요. 그 사람들이 업데이트할 때까지 그 채팅은 멈춰요.';
   }
 
   @override
@@ -10542,353 +10491,343 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count others',
-      one: '1 other',
+      other: '$count명',
     );
-    return '$first, $second and $_temp0 use an older Kryfo. Your chats with them will pause until they update.';
+    return '$first님, $second님 외 $_temp0은 이전 버전 Kryfo를 써요. 그 사람들이 업데이트할 때까지 그 채팅은 멈춰요.';
   }
 
   @override
   String settingsVersionAlpha(String version) {
-    return '$version · alpha';
+    return '$version · 알파';
   }
 
   @override
-  String get settingsDeskInTray => 'Running in the tray';
+  String get settingsDeskInTray => '트레이에서 실행 중';
 
   @override
-  String get settingsDeskWhileOpen => 'While Kryfo is open';
+  String get settingsDeskWhileOpen => 'Kryfo가 열려 있는 동안';
 
   @override
-  String get onboardingDeskRunTitle => 'Kryfo keeps *running*.';
+  String get onboardingDeskRunTitle => 'Kryfo는 계속 *실행*돼요.';
 
   @override
-  String get onboardingDeskRunLead => 'Close the window and Kryfo waits in the tray.\nMessages keep arriving.\nYou can change both in Settings, Notifications.';
+  String get onboardingDeskRunLead => '창을 닫으면 Kryfo는 트레이에서 기다려요.\n메시지는 계속 와요.\n둘 다 설정의 알림에서 바꿀 수 있어요.';
 
   @override
-  String get savedLongPressAnyMessageDesk => 'Right-click any message and choose save to keep it here.';
+  String get savedLongPressAnyMessageDesk => '메시지를 오른쪽 클릭하고 저장을 고르면 여기에 남겨 둘 수 있어요.';
 
   @override
-  String get chatFailedTapToRetryDesk => 'Failed · click to retry';
+  String get chatFailedTapToRetryDesk => '실패 · 클릭해서 다시 시도';
 
   @override
-  String get groupChatTapToRetryDesk => '! Click to retry';
+  String get groupChatTapToRetryDesk => '! 클릭해서 다시 시도';
 
   @override
-  String get chatDropHereToSend => 'Drop here to send';
+  String get chatDropHereToSend => '여기에 놓아 보내기';
 
   @override
-  String get chatDropHereToAdd => 'Drop here to add';
+  String get chatDropHereToAdd => '여기에 놓아 추가';
 
   @override
   String trayRemove(String name) {
-    return 'Remove $name';
+    return '$name 빼기';
   }
 
   @override
   String trayReadyToSend(Object count) {
-    return 'Ready to send: $count';
+    return '보낼 준비 완료: $count';
   }
 
   @override
-  String get trayPastedPicture => 'Pasted picture';
+  String get trayPastedPicture => '붙여넣은 사진';
 
   @override
-  String get voiceSeeTranscription => 'See transcription';
+  String get voiceSeeTranscription => '받아쓰기 보기';
 
   @override
-  String get voiceTranscribing => 'Transcribing…';
+  String get voiceTranscribing => '받아쓰는 중…';
 
   @override
-  String get voiceHideTranscription => 'Hide';
+  String get voiceHideTranscription => '숨기기';
 
   @override
-  String get voiceShowOriginalOnly => 'Show original only';
+  String get voiceShowOriginalOnly => '원본만 보기';
 
   @override
-  String get voiceCouldNotTranscribe => 'Couldn\'t make out the words';
+  String get voiceCouldNotTranscribe => '말을 알아들을 수 없었어요';
 
   @override
-  String get voiceNoSpeech => 'No speech in this message';
+  String get voiceNoSpeech => '이 메시지에는 말소리가 없어요';
 
   @override
-  String get voiceTxNoMemory => 'Not enough free memory right now';
+  String get voiceTxNoMemory => '지금은 여유 메모리가 부족해요';
 
   @override
-  String get voiceTranscriptLabel => 'Transcription';
+  String get voiceTranscriptLabel => '받아쓰기';
 
   @override
-  String get voiceSettingsTitle => 'Voice transcription';
+  String get voiceSettingsTitle => '음성 받아쓰기';
 
   @override
-  String get voiceOnRow => 'Transcribe voice messages';
+  String get voiceOnRow => '음성 메시지 받아쓰기';
 
   @override
-  String get voiceOnHint => 'Offered under every voice message';
+  String get voiceOnHint => '모든 음성 메시지 아래에 제안해요';
 
   @override
-  String get voiceOffDeletes => 'Turning this off deletes saved transcripts.';
+  String get voiceOffDeletes => '끄면 저장된 받아쓰기가 삭제돼요.';
 
   @override
-  String get voiceModelTitle => 'Speech model';
+  String get voiceModelTitle => '음성 모델';
 
   @override
   String voiceModelLine(Object size) {
-    return 'One download of about $size, for every language.';
+    return '약 $size 한 번만 다운로드하면 모든 언어에 쓸 수 있어요.';
   }
 
   @override
-  String get voiceModelPrivacy => 'Downloaded over Tor and kept on this phone. Your voice messages never leave it.';
+  String get voiceModelPrivacy => 'Tor로 다운로드해서 이 휴대폰에 보관해요. 음성 메시지는 절대 휴대폰 밖으로 나가지 않아요.';
 
   @override
-  String get voiceModelPrivacyDesk => 'Downloaded over Tor and kept on this computer. Your voice messages never leave it.';
+  String get voiceModelPrivacyDesk => 'Tor로 다운로드해서 이 컴퓨터에 보관해요. 음성 메시지는 절대 컴퓨터 밖으로 나가지 않아요.';
 
   @override
-  String get voiceModelFailNoTor => 'Tor isn\'t connected yet. The model downloads over Tor only, so try again once it is.';
+  String get voiceModelFailNoTor => 'Tor가 아직 연결되지 않았어요. 모델은 Tor로만 다운로드하니, 연결되면 다시 시도하세요.';
 
   @override
-  String get voiceModelRemoveTitle => 'Remove the speech model?';
+  String get voiceModelRemoveTitle => '음성 모델을 없앨까요?';
 
   @override
-  String get voiceModelRemoveLine => 'Transcripts already made stay. New ones need the model again.';
+  String get voiceModelRemoveLine => '이미 만든 받아쓰기는 남아요. 새로 받아쓰려면 모델이 다시 필요해요.';
 
   @override
-  String get voiceKeptNote => 'Transcripts are kept with their chat, encrypted on this phone, and deleted with it.';
+  String get voiceKeptNote => '받아쓰기는 채팅과 함께 이 휴대폰에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
-  String get voiceKeptNoteDesk => 'Transcripts are kept with their chat, encrypted on this computer, and deleted with it.';
+  String get voiceKeptNoteDesk => '받아쓰기는 채팅과 함께 이 컴퓨터에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
-  String get voiceNotNow => 'Not now';
+  String get voiceNotNow => '나중에';
 
   @override
-  String get linkCheckTitle => 'Checking this computer is still linked';
+  String get linkCheckWaitLine => '이 컴퓨터가 연결된 게 확인될 때까지 보내기는 기다려요.';
 
   @override
-  String get linkCheckLine => 'Kryfo reads your phone\'s latest list of devices first. Your chats open right after.';
+  String get unlinkedTitle => '이 기기는 연결이 해제됐어요';
 
   @override
-  String get linkCheckWaitLine => 'Sending waits until this computer is confirmed as linked.';
+  String get unlinkedRemovedLine => '휴대폰이 이 기기를 내 계정에서 제거해서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get linkCheckOpenAnyway => 'Open anyway';
+  String get unlinkedUnusedLine => '30일 동안 열지 않아서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedTitle => 'This device is unlinked';
+  String get unlinkedSilentLine => '30일 동안 휴대폰에서 아무 소식이 없어서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedRemovedLine => 'Your phone removed it from your account, so Kryfo erased everything it kept here.';
+  String get unlinkedClockLine => '시계가 과거로 돌려져서, 채팅을 지키려고 Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedUnusedLine => 'It wasn\'t opened for 30 days, so Kryfo erased everything it kept here.';
+  String get unlinkedBrokenLine => '마지막으로 언제 열었는지 알 수 없어서, 채팅을 지키려고 Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedSilentLine => 'It heard nothing from your phone for 30 days, so Kryfo erased everything it kept here.';
+  String get unlinkedSelfLine => '내가 연결을 해제해서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedClockLine => 'Its clock was set back, so Kryfo erased everything it kept here to keep your chats safe.';
+  String get unlinkedAgainLine => '채팅은 휴대폰에 그대로 있어요. 여기서 다시 Kryfo를 쓰려면 이 기기를 휴대폰에 연결하세요.';
 
   @override
-  String get unlinkedBrokenLine => 'Kryfo couldn\'t tell when it was last opened, so it erased everything it kept here to keep your chats safe.';
+  String get unlinkedClose => 'Kryfo 닫기';
 
   @override
-  String get unlinkedSelfLine => 'You unlinked it, so Kryfo erased everything it kept here.';
+  String get devicesLeave => '이 기기 연결 해제';
 
   @override
-  String get unlinkedAgainLine => 'Your phone keeps your chats. To use Kryfo here again, link this device to your phone.';
+  String get devicesLeaveTitle => '이 기기의 연결을 해제할까요?';
 
   @override
-  String get unlinkedClose => 'Close Kryfo';
+  String get devicesLeaveLine => 'Kryfo가 휴대폰에 알리고 여기 보관하던 모든 걸 완전히 지워요. 채팅은 휴대폰에 남아요.';
 
   @override
-  String get devicesLeave => 'Unlink this device';
+  String get devicesLeaveYes => '연결 해제하고 지우기';
 
   @override
-  String get devicesLeaveTitle => 'Unlink this device?';
-
-  @override
-  String get devicesLeaveLine => 'Kryfo tells your phone and erases everything it keeps here. Your phone keeps your chats.';
-
-  @override
-  String get devicesLeaveYes => 'Unlink and erase';
-
-  @override
-  String get devicesGoneNotice => 'Device removed';
+  String get devicesGoneNotice => '기기가 제거됐어요';
 
   @override
   String devicesGoneRemovedLine(Object name, Object date) {
-    return '$name was removed from your account on $date.';
+    return '$date에 $name 기기가 내 계정에서 제거됐어요.';
   }
 
   @override
   String devicesGoneUnusedLine(Object name, Object date) {
-    return '$name wasn\'t used for 30 days, so it was removed from your account on $date.';
+    return '$name 기기를 30일 동안 쓰지 않아서 $date에 내 계정에서 제거됐어요.';
   }
 
   @override
   String devicesGoneItselfLine(Object name, Object date) {
-    return '$name unlinked itself on $date and erased what it kept.';
+    return '$date에 $name 기기가 스스로 연결을 해제하고 보관하던 걸 지웠어요.';
   }
 
   @override
-  String get devicesChangedNotice => 'Your devices changed';
+  String get devicesChangedNotice => '기기가 바뀌었어요';
 
   @override
-  String get devicesChangedLine => 'Open Linked devices to see what changed.';
+  String get devicesChangedLine => '무엇이 바뀌었는지 연결된 기기에서 확인하세요.';
 
   @override
-  String get devicesUnknownNotice => 'Device linked elsewhere';
+  String get devicesUnknownNotice => '다른 곳에서 연결된 기기';
 
   @override
-  String get devicesUnknownLine => 'Another copy of Kryfo linked a device to your account. This phone took it off your list.';
+  String get devicesUnknownLine => '다른 Kryfo가 내 계정에 기기를 연결했어요. 이 휴대폰이 그 기기를 목록에서 뺐어요.';
 
   @override
-  String get albumPrevious => 'Previous';
+  String get albumPrevious => '이전';
 
   @override
-  String get albumNext => 'Next';
+  String get albumNext => '다음';
 
   @override
-  String get notesHoldHintDesk => 'Right-click a note to copy or delete it.';
+  String get notesHoldHintDesk => '메모를 오른쪽 클릭하면 복사하거나 삭제할 수 있어요.';
 
   @override
-  String get pinsNothingPinnedHereYetDesk => 'Nothing pinned here yet. Right-click a message and choose Pin, and it waits here for everyone in the chat.';
+  String get pinsNothingPinnedHereYetDesk => '아직 고정된 게 없어요. 메시지를 오른쪽 클릭하고 고정을 고르면, 채팅의 모두를 위해 여기에 놓여요.';
 
   @override
-  String get chatGalleryDesk => 'Pictures';
+  String get chatGalleryDesk => '사진';
 
   @override
-  String get groupChatGalleryDesk => 'Pictures';
+  String get groupChatGalleryDesk => '사진';
 
   @override
-  String get photoChooseDesk => 'Choose a picture file';
+  String get photoChooseDesk => '사진 파일 고르기';
 
   @override
-  String get wallpaperFromYourPhotosDesk => 'From a picture file';
+  String get wallpaperFromYourPhotosDesk => '사진 파일에서';
 
   @override
-  String get notificationsSoundAndVibrationDesk => 'Sound';
+  String get notificationsSoundAndVibrationDesk => '소리';
 
   @override
-  String get notificationsPlaySound => 'Play a sound';
+  String get notificationsPlaySound => '소리 내기';
 
   @override
-  String get notificationsPlaySoundHint => 'With each notification on this computer';
+  String get notificationsPlaySoundHint => '이 컴퓨터의 알림마다';
 
   @override
   String bridgesShareBridgeN(String n) {
-    return 'Share bridge $n';
+    return '브리지 $n 공유';
   }
 
   @override
-  String get bridgesShareThisBridge => 'Share this bridge';
+  String get bridgesShareThisBridge => '이 브리지 공유';
 
   @override
-  String get bridgesShareItPrivately => 'Share it privately, with people you trust. A bridge kept off public pages keeps working for longer.';
+  String get bridgesShareItPrivately => '믿을 수 있는 사람에게만 조용히 공유하세요. 공개 페이지에 올리지 않은 브리지가 더 오래 작동해요.';
 
   @override
-  String get bridgesCopyBridge => 'Copy bridge';
+  String get bridgesCopyBridge => '브리지 복사';
 
   @override
-  String get bridgesBridgeCopied => 'Bridge copied';
+  String get bridgesBridgeCopied => '브리지 복사됨';
 
   @override
-  String get bridgesSendBridgeTo => 'Send the bridge to';
+  String get bridgesSendBridgeTo => '브리지를 보낼 사람';
 
   @override
-  String get linkedAddOnPhone => 'Add people on your phone. They show up here too.';
+  String get linkedAddOnPhone => '사람은 휴대폰에서 추가하세요. 여기에도 표시돼요.';
 
   @override
-  String get linkedGroupOnPhone => 'Create groups on your phone. They show up here too.';
+  String get linkedGroupOnPhone => '그룹은 휴대폰에서 만드세요. 여기에도 표시돼요.';
 
   @override
-  String get linkedLinkOnPhone => 'Open this link on your phone.';
+  String get linkedLinkOnPhone => '이 링크는 휴대폰에서 여세요.';
 
   @override
-  String get linkedDoOnPhone => 'Do this on your phone.';
+  String get linkedDoOnPhone => '휴대폰에서 하세요.';
 
   @override
-  String get linkedAskSent => 'Sent to your phone. They show up here once it adds them.';
+  String get linkedAskSent => '휴대폰으로 보냈어요. 휴대폰에서 추가하면 여기에도 표시돼요.';
 
   @override
   String linkedAskAdded(String name) {
-    return '$name is in your contacts now.';
+    return '$name님이 이제 연락처에 있어요.';
   }
 
   @override
-  String get tipsTitle => 'Support Kryfo';
+  String get tipsTitle => 'Kryfo 후원';
 
   @override
-  String get tipsHeadline => 'Keep Kryfo *free for everyone*';
+  String get tipsHeadline => 'Kryfo를 *모두에게 무료*로';
 
   @override
-  String get tipsLine => 'No ads, no investors, no accounts. A tip helps pay for the servers and the work on Kryfo.';
+  String get tipsLine => '광고도, 투자자도, 계정도 없어요. 팁은 서버와 Kryfo 작업 비용에 보태져요.';
 
   @override
-  String get tipsLeave => 'Leave a tip';
+  String get tipsLeave => '팁 보내기';
 
   @override
-  String get tipsYours => 'Yours';
+  String get tipsYours => '보유 중';
 
   @override
-  String get tipsAsking => 'Asking Google Play for the prices';
+  String get tipsAsking => 'Google Play에 가격을 묻는 중';
 
   @override
-  String get tipsBadgeOnly => 'A tip gives you a supporter badge and nothing else. Everything in Kryfo stays free for everyone, with or without one.';
+  String get tipsBadgeOnly => '팁으로 받는 건 서포터 배지뿐이에요. 배지가 있든 없든 Kryfo의 모든 것은 모두에게 계속 무료예요.';
 
   @override
-  String get tipsThroughPlay => 'Payment goes through Google Play. We never see your card details or your name.';
+  String get tipsThroughPlay => '결제는 Google Play로 해요. 우리는 카드 정보도, 이름도 절대 보지 못해요.';
 
   @override
-  String get tipsBadgeStays => 'The badge lives on this phone. In Me you choose whether it shows and whether your contacts see it.';
+  String get tipsBadgeStays => '배지는 이 휴대폰에 있어요. ‘나’에서 배지를 보일지, 연락처에게 보여 줄지 고를 수 있어요.';
 
   @override
-  String get tipsRestore => 'Restore my badge';
+  String get tipsRestore => '내 배지 복원';
 
   @override
-  String get tipsRestoreLine => 'Tipped before? Your badge comes back on any phone signed in to the same Google account.';
+  String get tipsRestoreLine => '전에 팁을 보냈나요? 같은 Google 계정으로 로그인한 휴대폰이라면 어디서든 배지가 돌아와요.';
 
   @override
   String tipsRestored(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Your supporter badge is back',
-        'patron': 'Your patron badge is back',
-        'guardian': 'Your guardian badge is back',
-        'other': 'Your supporter badge is back',
+        'supporter': '서포터 배지가 돌아왔어요',
+        'patron': '후원자 배지가 돌아왔어요',
+        'guardian': '수호자 배지가 돌아왔어요',
+        'other': '서포터 배지가 돌아왔어요',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get tipsNothingToRestore => 'No tip on this Google account yet';
+  String get tipsNothingToRestore => '이 Google 계정으로는 아직 팁이 없어요';
 
   @override
-  String get tipsUnavailable => 'Tips go through Google Play. They show here once Google Play works on this phone.';
+  String get tipsUnavailable => '팁은 Google Play로 보내요. 이 휴대폰에서 Google Play가 작동하면 여기에 나와요.';
 
   @override
-  String get tipsSoon => 'Tips open here soon.';
+  String get tipsSoon => '곧 여기서 팁을 보낼 수 있어요.';
 
   @override
-  String get tipsPending => 'Google Play is still finishing your payment. Your badge comes as soon as it goes through.';
+  String get tipsPending => 'Google Play가 아직 결제를 마무리하고 있어요. 결제가 끝나면 바로 배지가 와요.';
 
   @override
-  String get tipsFailed => 'Google Play did not finish the payment. Try again in a moment.';
+  String get tipsFailed => 'Google Play에서 결제가 끝나지 않았어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get tipsThanks => 'Thank you';
+  String get tipsThanks => '고마워요';
 
   @override
   String tipsGranted(String tier) {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'You now have the supporter badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
-        'patron': 'You now have the patron badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
-        'guardian': 'You now have the guardian badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
-        'other': 'You now have the supporter badge. It unlocks nothing else: everything in Kryfo stays free for everyone.',
+        'supporter': '이제 서포터 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
+        'patron': '이제 후원자 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
+        'guardian': '이제 수호자 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
+        'other': '이제 서포터 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
       },
     );
     return '$_temp0';
@@ -10899,278 +10838,278 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       tier,
       {
-        'supporter': 'Thank you for the tip. You keep your supporter badge, the higher one.',
-        'patron': 'Thank you for the tip. You keep your patron badge, the higher one.',
-        'guardian': 'Thank you for the tip. You keep your guardian badge, the higher one.',
-        'other': 'Thank you for the tip. You keep your supporter badge, the higher one.',
+        'supporter': '팁 고마워요. 더 높은 서포터 배지는 그대로예요.',
+        'patron': '팁 고마워요. 더 높은 후원자 배지는 그대로예요.',
+        'guardian': '팁 고마워요. 더 높은 수호자 배지는 그대로예요.',
+        'other': '팁 고마워요. 더 높은 서포터 배지는 그대로예요.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get tipsProfileCard => 'Leave a tip to keep Kryfo independent';
+  String get tipsProfileCard => '팁으로 Kryfo의 독립을 지켜 주세요';
 
   @override
   String chatDeviceLinked(Object name) {
-    return '$name linked a new device';
+    return '$name님이 새 기기를 연결했어요';
   }
 
   @override
   String chatDeviceRemoved(Object name) {
-    return '$name removed a device';
+    return '$name님이 기기를 제거했어요';
   }
 
   @override
   String chatDeviceListUnchecked(Object name) {
-    return '$name\'s device list could not be checked';
+    return '$name님의 기기 목록을 확인할 수 없었어요';
   }
 
   @override
-  String get notesDropToKeep => 'Drop here to keep it';
+  String get notesDropToKeep => '여기에 놓아 보관';
 
   @override
-  String get notesOnAllDevices => 'On all your devices';
+  String get notesOnAllDevices => '내 모든 기기에';
 
   @override
-  String get notesKeepAnything => 'Keep words, photos and files here. They show on all your devices.';
+  String get notesKeepAnything => '글, 사진, 파일을 여기에 보관하세요. 내 모든 기기에 보여요.';
 
   @override
-  String get notesGoneEverywhere => 'It goes from all your devices, for good.';
+  String get notesGoneEverywhere => '내 모든 기기에서 영영 사라져요.';
 
   @override
-  String get notesDeleteAllEverywhere => 'Every note goes from all your devices, for good.';
+  String get notesDeleteAllEverywhere => '모든 메모가 내 모든 기기에서 영영 사라져요.';
 
   @override
-  String get notesDeleteAllHereOnly => 'Every note goes from this device only. Your phone keeps them.';
+  String get notesDeleteAllHereOnly => '모든 메모가 이 기기에서만 사라져요. 휴대폰에는 남아요.';
 
   @override
-  String get notesAddItem => 'Add a photo or a file';
+  String get notesAddItem => '사진이나 파일 추가';
 
   @override
-  String get notesVoiceNotKept => 'Your voice note was not kept';
+  String get notesVoiceNotKept => '음성 메모가 보관되지 않았어요';
 
   @override
-  String get handleOlderKryfo => 'They use an older Kryfo. Ask them to update, then add them.';
+  String get handleOlderKryfo => '상대가 이전 버전 Kryfo를 써요. 업데이트해 달라고 한 다음 추가하세요.';
 
   @override
   String groupMemberNeedsUpdate(Object name) {
-    return '$name uses an older Kryfo. They\'ll need to update to get messages here.';
+    return '$name님은 이전 버전 Kryfo를 써요. 여기서 메시지를 받으려면 업데이트해야 해요.';
   }
 
   @override
-  String get groupMembersNeedUpdate => 'Some members use an older Kryfo. They\'ll need to update to get messages here.';
+  String get groupMembersNeedUpdate => '이전 버전 Kryfo를 쓰는 멤버가 있어요. 여기서 메시지를 받으려면 업데이트해야 해요.';
 
   @override
-  String get onboardingAlwaysOnNotice => 'Android needs one silent notification that stays, so messages arrive when Kryfo is closed.';
+  String get onboardingAlwaysOnNotice => 'Kryfo가 닫혀 있을 때도 메시지가 오도록, Android에는 계속 떠 있는 무음 알림이 하나 필요해요.';
 
   @override
-  String get toolsSendToAChat => 'Send to a chat';
+  String get toolsSendToAChat => '채팅으로 보내기';
 
   @override
-  String get toolsOneFileAtATime => 'One file at a time';
+  String get toolsOneFileAtATime => '한 번에 파일 하나';
 
   @override
-  String get toolsLockThisFile => 'Lock this file';
+  String get toolsLockThisFile => '이 파일 잠그기';
 
   @override
-  String get toolsLockThisFileLine => 'Kryfo can lock it with a password, so only someone who knows it can open it.';
+  String get toolsLockThisFileLine => 'Kryfo가 비밀번호로 잠글 수 있어서, 비밀번호를 아는 사람만 열 수 있어요.';
 
   @override
-  String get toolsDropHere => 'Drop a file here to open it in a tool';
+  String get toolsDropHere => '파일을 여기에 놓으면 도구에서 열려요';
 
   @override
-  String get toolsCopyPicture => 'Copy picture';
+  String get toolsCopyPicture => '사진 복사';
 
   @override
-  String get toolsPictureCopied => 'Picture copied';
+  String get toolsPictureCopied => '사진 복사됨';
 
   @override
-  String get toolsCouldNotCopy => 'Could not copy the picture';
+  String get toolsCouldNotCopy => '사진을 복사할 수 없어요';
 
   @override
-  String get cleanNotYetHere => 'This picture can\'t be cleaned here yet';
+  String get cleanNotYetHere => '이 사진은 아직 여기서 정리할 수 없어요';
 
   @override
-  String get cleanNotYetHereLine => 'A coming update cleans pictures like this one on a computer. Your picture is just as it was.';
+  String get cleanNotYetHereLine => '곧 나올 업데이트에서 이런 사진도 컴퓨터에서 정리할 수 있게 돼요. 사진은 원래 그대로예요.';
 
   @override
-  String get deskLinkRowHint => 'Use the Kryfo on your phone here';
+  String get deskLinkRowHint => '휴대폰의 Kryfo를 여기서 쓰기';
 
   @override
-  String get deskLinkHead => 'Use your phone\'s Kryfo here';
+  String get deskLinkHead => '휴대폰의 Kryfo를 여기서 쓰기';
 
   @override
-  String get deskLinkLine => 'This computer then shows the chats and contacts on your phone and sends as you.';
+  String get deskLinkLine => '그러면 이 컴퓨터에 휴대폰의 채팅과 연락처가 보이고, 나로서 보내요.';
 
   @override
-  String get deskLinkGoesTitle => 'First, this computer is erased';
+  String get deskLinkGoesTitle => '먼저 이 컴퓨터가 완전히 지워져요';
 
   @override
-  String get deskLinkGoesLine => 'Its own identity, its chats and its contacts on this computer are removed. Hidden chats, the decoy and Note to self go too. Files you saved to your own folders stay.';
+  String get deskLinkGoesLine => '이 컴퓨터의 자체 신원, 채팅, 연락처가 지워져요. 숨긴 채팅, 위장, 나에게 쓰는 메모도 사라져요. 내 폴더에 저장한 파일은 남아요.';
 
   @override
-  String get deskLinkBackupRow => 'Back up first';
+  String get deskLinkBackupRow => '먼저 백업';
 
   @override
-  String get deskLinkBackupHint => 'Keeps this computer\'s chats in a file, under a passphrase of 12 characters or more';
+  String get deskLinkBackupHint => '이 컴퓨터의 채팅을 12자 이상의 암호 문구로 파일에 보관해요';
 
   @override
-  String get deskLinkConfirmLine => 'This computer\'s identity and chats are erased. Then Kryfo opens again with the code to scan.';
+  String get deskLinkConfirmLine => '이 컴퓨터의 신원과 채팅이 완전히 지워져요. 그다음 Kryfo가 스캔할 코드와 함께 다시 열려요.';
 
   @override
-  String get deskLinkConfirmYes => 'Erase and link';
+  String get deskLinkConfirmYes => '지우고 연결';
 
   @override
-  String get deskLinkReplace => 'Replace this computer\'s identity';
+  String get deskLinkReplace => '이 컴퓨터의 신원 바꾸기';
 
   @override
-  String get deskLinkErasing => 'Erasing this computer';
+  String get deskLinkErasing => '이 컴퓨터를 지우는 중';
 
   @override
-  String get deskLinkErasingLine => 'Kryfo opens again in a moment with the code to scan.';
+  String get deskLinkErasingLine => '곧 Kryfo가 스캔할 코드와 함께 다시 열려요.';
 
   @override
-  String get deskLinkNotStarted => 'Couldn\'t start the link. Try again later.';
+  String get deskLinkNotStarted => '연결을 시작할 수 없어요. 나중에 다시 시도해 주세요.';
 
   @override
-  String get settingsLinkedToYourPhone => 'Linked to your phone';
+  String get settingsLinkedToYourPhone => '휴대폰에 연결됨';
 
   @override
-  String get settingsLinkedPhoneHint => 'Backups and invites stay on the phone';
+  String get settingsLinkedPhoneHint => '백업과 초대는 휴대폰에 남아요';
 
   @override
-  String get settingsUnlinkComputer => 'Unlink this computer';
+  String get settingsUnlinkComputer => '이 컴퓨터 연결 해제';
 
   @override
-  String get settingsUnlinkComputerTitle => 'Unlink this computer?';
+  String get settingsUnlinkComputerTitle => '이 컴퓨터의 연결을 해제할까요?';
 
   @override
-  String get settingsUnlinkComputerLine => 'The chats on this computer are removed. Your phone keeps everything.';
+  String get settingsUnlinkComputerLine => '이 컴퓨터의 채팅은 지워져요. 휴대폰에는 모든 게 남아요.';
 
   @override
-  String get metaReaderColourProfileName => 'colour profile name';
+  String get metaReaderColourProfileName => '색 프로필 이름';
 
   @override
-  String get cleanPixelMarksStay => 'Marks hidden in the pixels themselves, like the watermarks image generators hide there, and anything you can see in the picture stay as they are.';
+  String get cleanPixelMarksStay => '이미지 생성기가 숨겨 넣는 워터마크처럼 픽셀 자체에 숨겨진 표시와, 사진에 보이는 것은 그대로 남아요.';
 
   @override
   String translateOfferDownload(Object language, Object size) {
-    return 'Download $language ($size)?';
+    return '$language 다운로드할까요? ($size)';
   }
 
   @override
   String translateLineDownloading(Object language) {
-    return 'Downloading $language…';
+    return '$language 다운로드 중…';
   }
 
   @override
   String translateLineWaitsWifi(Object language) {
-    return 'Waiting for Wi-Fi to download $language';
+    return '$language 다운로드를 위해 Wi-Fi를 기다리는 중';
   }
 
   @override
   String translateLineNotYet(Object language) {
-    return '$language 메시지 번역은 아직 지원되지 않습니다';
+    return '$language 메시지 번역은 아직 지원되지 않아요';
   }
 
   @override
-  String get translateWaitsWifi => 'Waiting for Wi-Fi. The download starts by itself once this phone is on Wi-Fi.';
+  String get translateWaitsWifi => 'Wi-Fi를 기다리는 중이에요. 이 휴대폰이 Wi-Fi에 연결되면 다운로드가 저절로 시작돼요.';
 
   @override
-  String get translateWaitsWifiDesk => 'Waiting for Wi-Fi. The download starts by itself once this computer is on Wi-Fi.';
+  String get translateWaitsWifiDesk => 'Wi-Fi를 기다리는 중이에요. 이 컴퓨터가 Wi-Fi에 연결되면 다운로드가 저절로 시작돼요.';
 
   @override
-  String get translateWaitsWifiShort => 'Waiting for Wi-Fi';
+  String get translateWaitsWifiShort => 'Wi-Fi를 기다리는 중';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {
-    return 'Messages are translated on this phone and never leave it. That needs the $language and $other language packs, about $size together, downloaded once over Tor.';
+    return '메시지는 이 휴대폰 안에서 번역되고 밖으로 나가지 않아요. 그러려면 $language와 $other 언어 팩(합쳐서 약 $size)을 Tor로 한 번 다운로드해야 해요.';
   }
 
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
-    return 'Messages are translated on this computer and never leave it. That needs the $language and $other language packs, about $size together, downloaded once over Tor.';
+    return '메시지는 이 컴퓨터 안에서 번역되고 밖으로 나가지 않아요. 그러려면 $language와 $other 언어 팩(합쳐서 약 $size)을 Tor로 한 번 다운로드해야 해요.';
   }
 
   @override
-  String get translateLanguagesHint => 'Each one downloads once, then translates on this phone';
+  String get translateLanguagesHint => '한 번 다운로드하면 그다음부터 이 휴대폰 안에서 번역해요';
 
   @override
-  String get translateLanguagesHintDesk => 'Each one downloads once, then translates on this computer';
+  String get translateLanguagesHintDesk => '한 번 다운로드하면 그다음부터 이 컴퓨터 안에서 번역해요';
 
   @override
-  String get translateSuggested => 'Suggested';
+  String get translateSuggested => '추천';
 
   @override
-  String get translateMoreLanguages => 'More languages';
+  String get translateMoreLanguages => '다른 언어';
 
   @override
-  String get translateWaysBoth => 'To and from English';
+  String get translateWaysBoth => '영어와 서로 번역';
 
   @override
-  String get translateWaysInto => 'Translates into English only';
+  String get translateWaysInto => '영어로만 번역';
 
   @override
-  String get translateWaysFrom => 'Translates from English only';
+  String get translateWaysFrom => '영어에서만 번역';
 
   @override
-  String get translateGet => 'Download';
+  String get translateGet => '다운로드';
 
   @override
-  String get translateRemove => 'Remove';
+  String get translateRemove => '삭제';
 
   @override
   String translateRemoveTitle(Object language) {
-    return 'Remove $language?';
+    return '$language를 삭제할까요?';
   }
 
   @override
   String translateRemoveLine(Object size) {
-    return 'This frees $size. Translations saved with it are deleted too. You can download it again any time.';
+    return '$size 공간이 비워져요. 이 언어로 저장된 번역도 삭제돼요. 언제든 다시 다운로드할 수 있어요.';
   }
 
   @override
-  String get translateResumeShort => 'Resume';
+  String get translateResumeShort => '계속';
 
   @override
-  String get translateTagApp => 'App language';
+  String get translateTagApp => '앱 언어';
 
   @override
-  String get translateTagRead => 'You read it';
+  String get translateTagRead => '읽는 언어';
 
   @override
-  String get chatInboxAnswerFromPhone => 'Answer this chat from your phone.';
+  String get chatInboxAnswerFromPhone => '이 채팅은 휴대폰에서 답장하세요.';
 
   @override
-  String get chatInboxSendsWhenPhoneOnline => 'Sends when your phone is online.';
+  String get chatInboxSendsWhenPhoneOnline => '휴대폰이 온라인이 되면 보내져요.';
 
   @override
-  String get chatInboxFilesFromPhone => 'Send files from your phone.';
+  String get chatInboxFilesFromPhone => '파일은 휴대폰에서 보내세요.';
 
   @override
-  String get devicesManyAnswersNotice => 'Check your computer';
+  String get devicesManyAnswersNotice => '컴퓨터를 확인하세요';
 
   @override
   String devicesManyAnswersLine(String name, String count) {
-    return '$name tried to send more than $count answers in an hour. If that wasn\'t you, remove it.';
+    return '$name 기기가 한 시간에 $count개가 넘는 답장을 보내려고 했어요. 내가 한 게 아니라면 제거하세요.';
   }
 
   @override
-  String get fileViewInKryfo => 'View in Kryfo';
+  String get fileViewInKryfo => 'Kryfo에서 보기';
 
   @override
-  String get fileOpenWith => 'Open with…';
+  String get fileOpenWith => '다른 앱으로 열기…';
 
   @override
-  String get fileOpenWithNote => 'The other app can see this file. Kryfo keeps it encrypted until then.';
+  String get fileOpenWithNote => '다른 앱이 이 파일을 볼 수 있게 돼요. 그 전까지 Kryfo는 암호화해서 보관해요.';
 
   @override
-  String get fileOtherAppKeepsCopy => 'The other app keeps a copy.';
+  String get fileOtherAppKeepsCopy => '다른 앱에 사본이 남아요.';
 
   @override
   String fileFrom(String name) {
-    return 'From $name';
+    return '보낸 사람: $name';
   }
 
   @override
@@ -11178,18 +11117,17 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n lines',
-      one: '$n line',
+      other: '$n줄',
     );
     return '$_temp0';
   }
 
   @override
-  String get fileNotWords => 'This file isn\'t text. You can save it or open it with another app.';
+  String get fileNotWords => '이 파일은 텍스트가 아니에요. 저장하거나 다른 앱으로 열 수 있어요.';
 
   @override
   String fileShowsFirst(String size) {
-    return 'This shows the first $size. Save the file to read all of it.';
+    return '처음 $size만 보여요. 전부 읽으려면 파일을 저장하세요.';
   }
 
   @override
@@ -11197,8 +11135,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n pages',
-      one: '$n page',
+      other: '$n쪽',
     );
     return '$_temp0';
   }
@@ -11210,141 +11147,140 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String filePage(String page) {
-    return 'Page $page';
+    return '$page쪽';
   }
 
   @override
-  String get fileSearchIn => 'Search in file';
+  String get fileSearchIn => '파일에서 검색';
 
   @override
-  String get fileSearchHint => 'Find words in this PDF';
+  String get fileSearchHint => '이 PDF에서 단어 찾기';
 
   @override
-  String get fileZoomIn => 'Zoom in';
+  String get fileZoomIn => '확대';
 
   @override
-  String get fileZoomOut => 'Zoom out';
+  String get fileZoomOut => '축소';
 
   @override
-  String get filePdfLocked => 'This PDF has a password. Open it with another app to read it.';
+  String get filePdfLocked => '이 PDF에는 비밀번호가 있어요. 읽으려면 다른 앱으로 여세요.';
 
   @override
-  String get filePdfUnreadable => 'Kryfo can\'t draw this PDF. You can save it or open it with another app.';
+  String get filePdfUnreadable => 'Kryfo가 이 PDF를 표시할 수 없어요. 저장하거나 다른 앱으로 열 수 있어요.';
 
   @override
-  String get soundOpenPlayer => 'Opens the player';
+  String get soundOpenPlayer => '플레이어 열기';
 
   @override
-  String get soundSpeed => 'Playback speed';
+  String get soundSpeed => '재생 속도';
 
   @override
-  String get soundClosePlayer => 'Close player';
+  String get soundClosePlayer => '플레이어 닫기';
 
   @override
-  String get soundPlayingInKryfo => 'Playing in Kryfo';
+  String get soundPlayingInKryfo => 'Kryfo에서 재생 중';
 
   @override
-  String get soundBack15 => 'Back 15 seconds';
+  String get soundBack15 => '15초 뒤로';
 
   @override
-  String get soundForward15 => 'Forward 15 seconds';
+  String get soundForward15 => '15초 앞으로';
 
   @override
-  String get soundRepeat => 'Repeat';
+  String get soundRepeat => '반복';
 
   @override
-  String get soundUpNext => 'Up next';
+  String get soundUpNext => '다음 재생';
 
   @override
   String soundVoiceFrom(String name) {
-    return 'Voice message from $name';
+    return '$name님의 음성 메시지';
   }
 
   @override
-  String get sendSheetTo => 'Send to';
+  String get sendSheetTo => '보낼 사람';
 
   @override
-  String get sendSheetCleaned => 'Cleaned before sending';
+  String get sendSheetCleaned => '보내기 전에 정리됨';
 
   @override
-  String get sendSheetCleanedSome => 'Photos and videos are cleaned';
+  String get sendSheetCleanedSome => '사진과 동영상은 정리돼요';
 
   @override
-  String get sendSheetFiles => 'Files';
+  String get sendSheetFiles => '파일';
 
   @override
-  String get sendSheetRecent => 'Recent';
+  String get sendSheetRecent => '최근';
 
   @override
-  String get sendSheetChoosePhotos => 'Choose photos and videos';
+  String get sendSheetChoosePhotos => '사진과 동영상 고르기';
 
   @override
-  String get sendSheetBrowseFiles => 'Browse all files on this phone';
+  String get sendSheetBrowseFiles => '이 휴대폰의 모든 파일 보기';
 
   @override
-  String get sendSheetNoRecent => 'Files you send and get in your chats show up here.';
+  String get sendSheetNoRecent => '채팅에서 주고받은 파일이 여기에 보여요.';
 
   @override
   String sendSheetChosen(String n) {
-    return 'Chosen, number $n';
+    return '선택됨, $n번째';
   }
 
   @override
-  String get sendSheetAsFile => 'Send as file';
+  String get sendSheetAsFile => '파일로 보내기';
 
   @override
-  String get sendSheetAsFileLine => 'Original quality, no compression';
+  String get sendSheetAsFileLine => '원본 화질, 압축 없음';
 
   @override
   String sendSheetSend(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Send $n',
-      one: 'Send $n',
+      other: '$n개 보내기',
     );
     return '$_temp0';
   }
 
   @override
   String sharedWith(String name) {
-    return 'Shared with $name';
+    return '$name님과 공유한 것';
   }
 
   @override
   String sharedIn(String name) {
-    return 'Shared in $name';
+    return '$name에서 공유한 것';
   }
 
   @override
-  String get sharedTabMedia => 'Media';
+  String get sharedTabMedia => '미디어';
 
   @override
-  String get sharedTabFiles => 'Files';
+  String get sharedTabFiles => '파일';
 
   @override
-  String get sharedTabVoice => 'Voice';
+  String get sharedTabVoice => '음성';
 
   @override
-  String get sharedTabLinks => 'Links';
+  String get sharedTabLinks => '링크';
 
   @override
-  String get sharedNoPhotos => 'Photos sent in this chat show up here.';
+  String get sharedNoPhotos => '이 채팅에서 보낸 사진이 여기에 보여요.';
 
   @override
-  String get sharedNoFiles => 'Files sent in this chat show up here.';
+  String get sharedNoFiles => '이 채팅에서 보낸 파일이 여기에 보여요.';
 
   @override
-  String get sharedNoVoice => 'Voice messages sent in this chat show up here.';
+  String get sharedNoVoice => '이 채팅에서 보낸 음성 메시지가 여기에 보여요.';
 
   @override
-  String get sharedNoLinks => 'Links sent in this chat show up here.';
+  String get sharedNoLinks => '이 채팅에서 보낸 링크가 여기에 보여요.';
 
   @override
-  String get sharedYourVoice => 'Your voice message';
+  String get sharedYourVoice => '내 음성 메시지';
 
   @override
-  String get sharedOpensLink => 'Opens the link in another app';
+  String get sharedOpensLink => '다른 앱에서 링크를 열어요';
 
   @override
   String voiceSpeedLabel(String speed) {
@@ -11353,41 +11289,41 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String voiceSpeedA11y(String speed) {
-    return 'Playback speed $speed';
+    return '재생 속도 $speed';
   }
 
   @override
   String voiceSeekValue(String at, String total) {
-    return '$at of $total';
+    return '$at / $total';
   }
 
   @override
-  String get chatReactHeart => 'React with a heart';
+  String get chatReactHeart => '하트로 반응';
 
   @override
-  String get homeDraftLabel => 'Draft:';
+  String get homeDraftLabel => '임시 저장:';
 
   @override
   String homeDraftA11y(String text) {
-    return 'Draft: $text';
+    return '임시 저장: $text';
   }
 
   @override
   String handleSuggestFree(String handle) {
-    return '@$handle is free, use it';
+    return '@$handle 사용 가능, 이걸로 하기';
   }
 
   @override
-  String get notifRequestsChannel => 'Message requests';
+  String get notifRequestsChannel => '메시지 요청';
 
   @override
-  String get notifRequestsChannelLine => 'First messages from people you have not added yet';
+  String get notifRequestsChannelLine => '아직 추가하지 않은 사람의 첫 메시지';
 
   @override
-  String get notifRequestPopups => 'Pop-ups for message requests';
+  String get notifRequestPopups => '메시지 요청 팝업';
 
   @override
-  String get notifRequestPopupsHint => 'On, a new request pops up with a sound. Off, it waits quietly in your notifications.';
+  String get notifRequestPopupsHint => '켜면 새 요청이 소리와 함께 팝업으로 떠요. 끄면 알림 안에서 조용히 기다려요.';
 
   @override
   String homeGroupLine(String name, String preview) {
@@ -11395,11 +11331,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get bannerOpen => 'Open the chat';
+  String get bannerOpen => '채팅 열기';
 
   @override
   String bannerOpenWith(String name) {
-    return 'Open the chat with $name';
+    return '$name님과의 채팅 열기';
   }
 
   @override
@@ -11410,37 +11346,36 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString new messages',
-      one: '$countString new message',
+      other: '새 메시지 $countString개',
     );
     return '$_temp0';
   }
 
   @override
-  String get composerSendSilent => 'Send without sound';
+  String get composerSendSilent => '소리 없이 보내기';
 
   @override
-  String get composerSendHoldHint => 'Hold for more options';
+  String get composerSendHoldHint => '길게 눌러 더 많은 옵션';
 
   @override
-  String get homeGroupShotsLine => 'Message';
+  String get homeGroupShotsLine => '메시지';
 
   @override
-  String get autoGetFilesWait => 'Files download when you tap them.';
+  String get autoGetFilesWait => '파일은 누를 때 다운로드돼요.';
 
   @override
   String fileSetGetAll(String size) {
-    return 'Get all · $size';
+    return '모두 받기 · $size';
   }
 
   @override
   String fileSetGetting(String done, String total) {
-    return 'Getting $done of $total';
+    return '$total개 중 $done개 받는 중';
   }
 
   @override
   String fileUntil(String date) {
-    return 'until $date';
+    return '$date까지';
   }
 
   @override
@@ -11448,501 +11383,505 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n to send',
+      other: '보낼 파일 $n개',
     );
     return '$_temp0';
   }
 
   @override
-  String get trayHint => 'Hold a file to rename it. Every file is cleaned before sending.';
+  String get trayHint => '파일을 길게 누르면 이름을 바꿀 수 있어요. 모든 파일은 보내기 전에 정리돼요.';
 
   @override
-  String get trayHintSome => 'Hold a file to rename it. Photos and videos are cleaned. Other files go as they are.';
+  String get trayHintSome => '파일을 길게 누르면 이름을 바꿀 수 있어요. 사진과 동영상은 정리돼요. 다른 파일은 그대로 보내져요.';
 
   @override
-  String get trayTimeSoon => 'Under a minute over Tor';
+  String get trayTimeSoon => 'Tor로 1분 미만';
 
   @override
   String trayTimeMinutes(String n) {
-    return 'About $n min over Tor';
+    return 'Tor로 약 $n분';
   }
 
   @override
   String trayMost(String size) {
-    return 'up to $size per file';
+    return '파일당 최대 $size';
   }
 
   @override
-  String get trayTooBig => 'Too big to send';
+  String get trayTooBig => '너무 커서 보낼 수 없어요';
 
   @override
-  String get trayRenameHint => 'Hold to rename';
+  String get trayRenameHint => '길게 눌러 이름 바꾸기';
 
   @override
-  String get trayRenameTitle => 'Rename file';
+  String get trayRenameTitle => '파일 이름 바꾸기';
 
   @override
-  String get traySpoiler => 'Spoiler';
+  String get traySpoiler => '스포일러';
 
   @override
-  String get filesSearchHint => 'Search files by name';
+  String get filesSearchHint => '이름으로 파일 검색';
 
   @override
-  String get filesClearSearch => 'Clear search';
+  String get filesClearSearch => '검색 지우기';
 
   @override
-  String get filesAllTypes => 'All types';
+  String get filesAllTypes => '모든 종류';
 
   @override
-  String get filesTypeTitle => 'Show files of type';
+  String get filesTypeTitle => '보여 줄 파일 종류';
 
   @override
-  String get filesTypeDocs => 'Documents';
+  String get filesTypeDocs => '문서';
 
   @override
-  String get filesTypeCode => 'Code and text';
+  String get filesTypeCode => '코드와 텍스트';
 
   @override
-  String get filesTypeAudio => 'Audio';
+  String get filesTypeAudio => '오디오';
 
   @override
-  String get filesTypeVideo => 'Videos';
+  String get filesTypeVideo => '동영상';
 
   @override
-  String get filesTypeArchives => 'Archives';
+  String get filesTypeArchives => '압축 파일';
 
   @override
-  String get filesTypeOther => 'Other files';
+  String get filesTypeOther => '기타 파일';
 
   @override
-  String get filesFromAnyone => 'From anyone';
+  String get filesFromAnyone => '모든 사람';
 
   @override
   String filesFrom(String name) {
-    return 'From: $name';
+    return '보낸 사람: $name';
   }
 
   @override
-  String get filesFromTitle => 'Show files from';
+  String get filesFromTitle => '보낸 사람별로 파일 보기';
 
   @override
-  String get filesSomeone => 'A member';
+  String get filesSomeone => '멤버';
 
   @override
-  String get filesNewest => 'Newest';
+  String get filesNewest => '최신순';
 
   @override
-  String get filesOldest => 'Oldest';
+  String get filesOldest => '오래된순';
 
   @override
-  String get filesLargest => 'Largest';
+  String get filesLargest => '큰 순서';
 
   @override
-  String get filesOrderTitle => 'Order files by';
+  String get filesOrderTitle => '파일 정렬';
 
   @override
-  String get filesOnPhone => 'On this phone';
+  String get filesOnPhone => '이 휴대폰에 있음';
 
   @override
   String filesCount(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n files',
-      one: '$n file',
+      other: '파일 $n개',
     );
     return '$_temp0';
   }
 
   @override
-  String get filesNoMatch => 'Try another name or filter.';
+  String get filesNoMatch => '다른 이름이나 필터로 해 보세요.';
 
   @override
-  String get filesOpen => 'Open';
+  String get filesOpen => '열기';
 
   @override
-  String get filesShowInChat => 'Show in chat';
+  String get filesShowInChat => '채팅에서 보기';
 
   @override
-  String get spoilerLabel => 'Spoiler photo';
+  String get spoilerLabel => '스포일러 사진';
 
   @override
-  String get spoilerTapToSee => 'Tap to see';
+  String get spoilerTapToSee => '눌러서 보기';
 
   @override
-  String get selectStart => 'Select';
+  String get selectStart => '선택';
 
   @override
-  String get selectDone => 'Stop selecting';
+  String get selectDone => '선택 끝내기';
 
   @override
   String selectCount(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n selected',
+      other: '$n개 선택됨',
     );
     return '$_temp0';
   }
 
   @override
-  String get filesRemoveDownload => 'Remove download';
+  String get filesRemoveDownload => '다운로드 삭제';
 
   @override
-  String get filesRemoveDownloadLine => 'This frees its space on this phone. The message stays. The file can\'t be downloaded again: ask for it to be sent again if you need it.';
+  String get filesRemoveDownloadLine => '이 휴대폰의 공간이 비워져요. 메시지는 남아요. 파일은 다시 다운로드할 수 없으니, 필요하면 다시 보내 달라고 하세요.';
 
   @override
-  String get filesRemoveDownloadYes => 'Remove';
+  String get filesRemoveDownloadYes => '삭제';
 
   @override
-  String get fileNotHere => 'Removed from this phone';
+  String get fileNotHere => '이 휴대폰에서 삭제됨';
 
   @override
   String sendSheetDiscardTitle(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Discard $n files?',
-      one: 'Discard 1 file?',
+      other: '파일 $n개를 버릴까요?',
     );
     return '$_temp0';
   }
 
   @override
-  String get sendSheetDiscardLine => 'Nothing has been sent yet.';
+  String get sendSheetDiscardLine => '아직 아무것도 보내지 않았어요.';
 
   @override
-  String get sendSheetDiscard => 'Discard';
+  String get sendSheetDiscard => '버리기';
 
   @override
-  String get sendSheetKeep => 'Keep them';
+  String get sendSheetKeep => '그대로 두기';
 
   @override
-  String get fileDocUnreadable => 'This document can\'t be shown here. You can save it or open it with another app.';
+  String get fileDocUnreadable => '이 문서는 여기서 볼 수 없어요. 저장하거나 다른 앱으로 열 수 있어요.';
 
   @override
-  String get fileDocCut => 'The rest of this document is too long to show here.';
+  String get fileDocCut => '이 문서의 나머지는 너무 길어서 여기서 보여 줄 수 없어요.';
 
   @override
-  String get mediaProgressPreparingNow => 'Preparing';
+  String get mediaProgressPreparingNow => '준비 중';
 
   @override
-  String get mediaProgressFinishing => 'Finishing';
+  String get mediaProgressFinishing => '마무리 중';
 
   @override
   String archiveMore(String n) {
-    return '+ $n more';
+    return '+ $n개 더';
   }
 
   @override
   String archiveUnpacked(String size) {
-    return '$size unpacked';
+    return '압축 해제 시 $size';
   }
 
   @override
-  String get archiveProtected => 'Protected';
+  String get archiveProtected => '보호됨';
 
   @override
-  String get settingsShareMenu => 'Show chats in the share menu';
+  String get settingsShareMenu => '공유 메뉴에 채팅 표시';
 
   @override
-  String get settingsShareMenuHint => 'Your latest chats appear by name when you share from another app.';
+  String get settingsShareMenuHint => '다른 앱에서 공유할 때 최근 채팅이 이름과 함께 보여요.';
 
   @override
-  String get settingsShareMenuHintLocked => 'Your latest chats appear by name in other apps\' share menus only while Kryfo is unlocked.';
+  String get settingsShareMenuHintLocked => '최근 채팅은 Kryfo 잠금이 풀려 있을 때만 다른 앱의 공유 메뉴에 이름과 함께 보여요.';
 
   @override
-  String get settingsShareMenuDisguised => 'Your chats stay out of the share menu while Kryfo wears another icon.';
+  String get settingsShareMenuDisguised => 'Kryfo가 다른 아이콘을 쓰는 동안에는 채팅이 공유 메뉴에 나오지 않아요.';
 
   @override
-  String get connCheckTitle => 'Check my connection';
+  String get connCheckTitle => '내 연결 확인';
 
   @override
-  String get connCheckLine => 'This is everything that would be shared: how Tor gets out here, how long it took and what did not get through. No IP address, no location, no bridge lines, nothing that names your device. Nothing leaves until you copy or send it.';
+  String get connCheckLine => '공유되는 건 이게 전부예요. 여기서 Tor가 어떻게 나가는지, 얼마나 걸렸는지, 무엇이 통하지 않았는지. IP 주소, 위치, 브리지 줄, 내 기기를 알아볼 수 있는 건 없어요. 복사하거나 보내기 전까지는 아무것도 나가지 않아요.';
 
   @override
-  String get connCheckEnglish => 'The check is in English, so it reads the same everywhere.';
+  String get connCheckEnglish => '어디서나 똑같이 읽히도록 확인 결과는 영어로 되어 있어요.';
 
   @override
-  String get connCheckAgain => 'Check again';
+  String get connCheckAgain => '다시 확인';
 
   @override
-  String get connCheckSend => 'Send to Marios';
+  String get connCheckSend => 'Marios에게 보내기';
 
   @override
-  String get storyRow => 'Share your story';
+  String get storyRow => '내 이야기 나누기';
 
   @override
-  String get storyHint => 'Why you use Kryfo, in your own words. Stories are shared only with your consent.';
+  String get storyHint => 'Kryfo를 쓰는 이유를 내 말로. 이야기는 동의가 있을 때만 공유돼요.';
 
   @override
-  String get storyHintAnon => 'Why you use Kryfo, in your own words. You can write anonymously, and stories are shared only with your consent.';
+  String get storyHintAnon => 'Kryfo를 쓰는 이유를 내 말로. 익명으로 써도 되고, 이야기는 동의가 있을 때만 공유돼요.';
 
   @override
-  String get storyTemplate => 'Why I use Kryfo:\n\nWhat is blocked where I live:\n\nRegion (optional):\n';
+  String get storyTemplate => 'Kryfo를 쓰는 이유:\n\n내가 사는 곳에서 막혀 있는 것:\n\n지역(선택):\n';
 
   @override
-  String get chatFindingMessage => 'Finding the message';
+  String get chatFindingMessage => '메시지를 찾는 중';
 
   @override
-  String get chatMessageGone => 'That message is gone.';
+  String get chatMessageGone => '그 메시지는 이제 없어요.';
 
   @override
-  String get gifFavTab => 'Favourites';
+  String get gifFavTab => '즐겨찾기';
 
   @override
-  String get gifFavAdd => 'Add to favourites';
+  String get gifFavAdd => '즐겨찾기에 추가';
 
   @override
-  String get gifFavAdded => 'Added to favourites';
+  String get gifFavAdded => '즐겨찾기에 추가했어요';
 
   @override
-  String get gifFavCouldNotAdd => 'Couldn\'t add it to favourites. Try again.';
+  String get gifFavCouldNotAdd => '즐겨찾기에 추가할 수 없어요. 다시 시도해 주세요.';
 
   @override
-  String get gifFavRemove => 'Remove from favourites';
+  String get gifFavRemove => '즐겨찾기에서 빼기';
 
   @override
-  String get gifFavRemoved => 'Removed from favourites';
+  String get gifFavRemoved => '즐겨찾기에서 뺐어요';
 
   @override
-  String get gifFavEdit => 'Edit favourites';
+  String get gifFavEdit => '즐겨찾기 편집';
 
   @override
-  String get gifFavEditTitle => 'Your *favourites*';
+  String get gifFavEditTitle => '내 *즐겨찾기*';
 
   @override
-  String get gifFavEditHint => 'Hold and drag to reorder. Tap the cross to remove.';
+  String get gifFavEditHint => '길게 눌러 끌면 순서가 바뀌어요. X를 누르면 빠져요.';
 
   @override
-  String get gifFavKept => 'Kept on this phone, encrypted. Works without GIF search.';
+  String get gifFavKept => '이 휴대폰에 암호화되어 보관돼요. GIF 검색 없이도 쓸 수 있어요.';
 
   @override
-  String get gifFavKeptDesk => 'Kept on this computer, encrypted. Works without GIF search.';
+  String get gifFavKeptDesk => '이 컴퓨터에 암호화되어 보관돼요. GIF 검색 없이도 쓸 수 있어요.';
 
   @override
-  String get gifFavEmptyTitle => 'No favourites yet';
+  String get gifFavEmptyTitle => '아직 즐겨찾기가 없어요';
 
   @override
-  String get gifFavEmptyLine => 'Hold a GIF in a chat or in GIFs to add it here.';
+  String get gifFavEmptyLine => '채팅이나 GIF에서 GIF를 길게 누르면 여기에 추가돼요.';
 
   @override
-  String get gifFavMoveEarlier => 'Move earlier';
+  String get gifFavMoveEarlier => '앞으로 이동';
 
   @override
-  String get gifFavMoveLater => 'Move later';
+  String get gifFavMoveLater => '뒤로 이동';
 
   @override
   String gifFavTileA11y(String number) {
-    return 'Favourite GIF $number';
+    return '즐겨찾기 GIF $number';
   }
 
   @override
-  String get groupPhotoRowHint => 'Everyone in the group sees it';
+  String get groupPhotoRowHint => '그룹의 모두가 볼 수 있어요';
 
   @override
-  String get groupPhotoYouChanged => 'You changed the group photo';
+  String get groupPhotoYouChanged => '그룹 사진을 바꿨어요';
 
   @override
   String groupPhotoTheyChanged(String name) {
-    return '$name changed the group photo';
+    return '$name님이 그룹 사진을 바꿨어요';
   }
 
   @override
-  String get groupPhotoYouRemoved => 'You removed the group photo';
+  String get groupPhotoYouRemoved => '그룹 사진을 삭제했어요';
 
   @override
   String groupPhotoTheyRemoved(String name) {
-    return '$name removed the group photo';
+    return '$name님이 그룹 사진을 삭제했어요';
   }
 
   @override
-  String get docTraceNames => 'author names';
+  String get docTraceNames => '작성자 이름';
 
   @override
-  String get docTraceDates => 'dates';
+  String get docTraceDates => '날짜';
 
   @override
-  String get docTraceApp => 'app and device names';
+  String get docTraceApp => '앱과 기기 이름';
 
   @override
-  String get docTraceHistory => 'edit history';
+  String get docTraceHistory => '편집 기록';
 
   @override
-  String get docTracePaths => 'folder paths';
+  String get docTracePaths => '폴더 경로';
 
   @override
-  String get docTracePreview => 'preview picture';
+  String get docTracePreview => '미리보기 사진';
 
   @override
-  String get docTraceTags => 'song details';
+  String get docTraceTags => '노래 정보';
 
   @override
-  String get docTracePhotoDetails => 'photo details';
+  String get docTracePhotoDetails => '사진 정보';
 
   @override
-  String get docTraceOther => 'other hidden details';
+  String get docTraceOther => '기타 숨은 정보';
 
   @override
   String get docListSep => ', ';
 
   @override
   String docCleanedLine(String list) {
-    return 'Cleaned before sending: $list';
+    return '보내기 전에 정리됨: $list';
   }
 
   @override
-  String get docSendAsItIsTitle => 'Send it as it is?';
+  String get docSendAsItIsTitle => '그대로 보낼까요?';
 
   @override
-  String get docCantCleanLine => 'Kryfo can\'t clean this file. It goes exactly as it is.';
+  String get docCantCleanLine => 'Kryfo가 이 파일을 정리할 수 없어요. 원래 그대로 보내져요.';
 
   @override
-  String get docCantCleanLocked => 'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.';
+  String get docCantCleanLocked => '비밀번호로 보호되어 있어서 Kryfo가 정리할 수 없어요. 원래 그대로 보내져요.';
 
   @override
-  String get docCantCleanSigned => 'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.';
+  String get docCantCleanSigned => '서명이 되어 있어서, 정리하면 서명이 깨져요. 원래 그대로 보내져요.';
 
   @override
-  String get docCantCleanPhoto => 'Kryfo can\'t clean this photo. It goes exactly as it is.';
+  String get docCantCleanPhoto => 'Kryfo가 이 사진을 정리할 수 없어요. 원래 그대로 보내져요.';
 
   @override
-  String get docSendAsItIs => 'Send as it is';
+  String get docSendAsItIs => '그대로 보내기';
 
   @override
-  String get deskBarMinimize => 'Minimize';
+  String get deskBarMinimize => '최소화';
 
   @override
-  String get deskBarMaximize => 'Maximize';
+  String get deskBarMaximize => '최대화';
 
   @override
-  String get deskBarRestore => 'Restore down';
+  String get deskBarRestore => '이전 크기로 복원';
 
   @override
-  String get appearanceSystemBar => 'Use the system title bar';
+  String get appearanceSystemBar => '시스템 제목 표시줄 사용';
 
   @override
-  String get appearanceSystemBarHint => 'Takes effect the next time Kryfo starts';
+  String get appearanceSystemBarHint => '다음에 Kryfo를 시작할 때 적용돼요';
 
   @override
-  String get reactHeart => 'Heart';
+  String get reactHeart => '하트';
 
   @override
-  String get reactThumbsUp => 'Thumbs up';
+  String get reactThumbsUp => '좋아요';
 
   @override
-  String get reactLaughing => 'Laughing';
+  String get reactLaughing => '웃음';
 
   @override
-  String get reactSurprised => 'Surprised';
+  String get reactSurprised => '놀람';
 
   @override
-  String get reactSad => 'Sad';
+  String get reactSad => '슬픔';
 
   @override
-  String get reactFire => 'Fire';
+  String get reactFire => '불';
 
   @override
   String get reactFokia => 'Fokia';
 
   @override
   String reactYours(String name) {
-    return '$name, yours';
+    return '$name, 내 반응';
   }
 
   @override
-  String get reactHoldHint => 'Play the big effect';
+  String get reactHoldHint => '큰 효과 재생';
 
   @override
   String reactChipYours(String name, String count) {
-    return '$name, $count, yours. Tap to take it back';
+    return '$name, $count, 내 반응 포함. 누르면 취소';
   }
 
   @override
   String reactChipTheirs(String name, String count) {
-    return '$name, $count. Tap to add yours';
+    return '$name, $count. 누르면 나도 추가';
   }
 
   @override
-  String get fmtBarLabel => 'Formatting';
+  String get fmtBarLabel => '서식';
 
   @override
-  String get fmtBold => 'Bold';
+  String get fmtBold => '굵게';
 
   @override
-  String get fmtItalic => 'Italic';
+  String get fmtItalic => '기울임꼴';
 
   @override
-  String get fmtUnderline => 'Underline';
+  String get fmtUnderline => '밑줄';
 
   @override
-  String get fmtStrike => 'Strikethrough';
+  String get fmtStrike => '취소선';
 
   @override
-  String get fmtCode => 'Code';
+  String get fmtCode => '코드';
 
   @override
-  String get fmtSpoiler => 'Spoiler';
+  String get fmtSpoiler => '스포일러';
 
   @override
-  String get fmtLink => 'Link';
+  String get fmtLink => '링크';
 
   @override
-  String get fmtQuote => 'Quote';
+  String get fmtQuote => '인용';
 
   @override
-  String get fmtList => 'List';
+  String get fmtList => '목록';
 
   @override
-  String get fmtLinkHint => 'Paste or type a link';
+  String get fmtLinkHint => '링크를 붙여넣거나 입력하세요';
 
   @override
-  String get fmtLinkAdd => 'Add link';
+  String get fmtLinkAdd => '링크 추가';
 
   @override
-  String get fmtLinkCancel => 'Keep the words as they are';
+  String get fmtLinkCancel => '글자는 그대로 두기';
 
   @override
-  String get fmtLinkSheetTitle => 'Open this link?';
+  String get fmtLinkSheetTitle => '이 링크를 열까요?';
 
   @override
   String fmtLinkSheetLine(String words) {
-    return 'The text says “$words”. This is where it really goes:';
+    return '글자에는 “$words”라고 쓰여 있어요. 실제로 가는 곳은 여기예요:';
   }
 
   @override
-  String get fmtLinkOpen => 'Open';
+  String get fmtLinkOpen => '열기';
 
   @override
-  String get fmtLinkCopy => 'Copy the address';
+  String get fmtLinkCopy => '주소 복사';
 
   @override
-  String get fmtLinkCopied => 'Address copied';
+  String get fmtLinkCopied => '주소 복사됨';
 
   @override
-  String get fmtSpoilerHidden => 'Hidden words, tap to show';
+  String get fmtSpoilerHidden => '숨겨진 글자, 눌러서 보기';
 
   @override
-  String get fmtCodeLabel => 'Code';
+  String get fmtCodeLabel => '코드';
 
   @override
-  String get fmtCopy => 'Copy';
+  String get fmtCopy => '복사';
 
   @override
-  String get fmtCopied => 'Copied';
+  String get fmtCopied => '복사됨';
 
   @override
-  String get fmtCopyCode => 'Copy code';
+  String get fmtCopyCode => '코드 복사';
 
   @override
-  String get reactHoldPill => 'Hold ❤️ 🔥 😂 or Fokia for the big effect';
+  String get reactHoldPill => '❤️ 🔥 😂 또는 Fokia를 길게 누르면 큰 효과';
 
   @override
-  String get fmtTipLead => 'Select text to format it, or type';
+  String get fmtTipLead => '글자를 선택해 서식을 넣거나, 이렇게 입력하세요';
 
   @override
-  String get fmtTipSamples => '**bold** _italic_ ||spoiler||';
+  String get fmtTipSamples => '**굵게** _기울임_ ||스포일러||';
 
   @override
-  String get backupTipPill => 'Make a backup every now and then, in case anything happens';
+  String get backupTipPill => '무슨 일이 생길 때를 대비해 가끔 백업하세요';
+
+  @override
+  String get linkCheckPillChecking => '연결 확인 중…';
+
+  @override
+  String get linkCheckPillRetrying => '확인 못 함, 다시 시도 중';
 }

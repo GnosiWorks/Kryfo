@@ -535,6 +535,19 @@
   "fmtSpoiler",
   "fmtLink"
  ],
+ "ja": [
+  "gifPoweredBy",
+  "handleHintName",
+  "notesExportMarkdown",
+  "serversMs",
+  "voiceSpeedLabel"
+ ],
+ "ko": [
+  "gifPoweredBy",
+  "handleHintName",
+  "notesExportMarkdown",
+  "voiceSpeedLabel"
+ ],
  "pl": [
   "albumQuoted",
   "appDev",

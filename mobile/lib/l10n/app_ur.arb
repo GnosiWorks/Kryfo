@@ -1904,6 +1904,7 @@
   "transportBridgePhase": "Phase",
   "bridgesAsleepBetweenCheckIns": "Asleep between check-ins",
   "bridgesThroughABridge": "Through a bridge",
+  "bridgesAskingForAFreshBridge": "Asking the Tor Project for a fresh bridge",
   "bridgesBuiltIn": "built-in",
   "bridgesPasteOrScanALineDesk": "Paste a line from the Tor Project or someone you trust.",
   "bridgesDetails": "Details",
@@ -3065,10 +3066,7 @@
   "voiceKeptNote": "Transcripts are kept with their chat, encrypted on this phone, and deleted with it.",
   "voiceKeptNoteDesk": "Transcripts are kept with their chat, encrypted on this computer, and deleted with it.",
   "voiceNotNow": "Not now",
-  "linkCheckTitle": "Checking this computer is still linked",
-  "linkCheckLine": "Kryfo reads your phone's latest list of devices first. Your chats open right after.",
   "linkCheckWaitLine": "Sending waits until this computer is confirmed as linked.",
-  "linkCheckOpenAnyway": "Open anyway",
   "unlinkedTitle": "This device is unlinked",
   "unlinkedRemovedLine": "Your phone removed it from your account, so Kryfo erased everything it kept here.",
   "unlinkedUnusedLine": "It wasn't opened for 30 days, so Kryfo erased everything it kept here.",
@@ -3427,5 +3425,7 @@
   "reactHoldPill": "Hold ❤️ 🔥 😂 or Fokia for the big effect",
   "fmtTipLead": "Select text to format it, or type",
   "fmtTipSamples": "**bold** _italic_ ||spoiler||",
-  "backupTipPill": "Make a backup every now and then, in case anything happens"
+  "backupTipPill": "Make a backup every now and then, in case anything happens",
+  "linkCheckPillChecking": "Checking link…",
+  "linkCheckPillRetrying": "Couldn't check, retrying"
 }

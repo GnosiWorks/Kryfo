@@ -111,7 +111,7 @@ final _same = {
 
 // languages whose words are still being written: every key is there, some
 // still in english. a language leaves this list once it is translated
-const _filling = {'ja', 'ko', 'bn', 'my', 'ur', 'am'};
+const _filling = {'bn', 'my', 'ur', 'am'};
 
 Map<String, dynamic> _arb(String f) =>
     jsonDecode(File('lib/l10n/$f').readAsStringSync()) as Map<String, dynamic>;

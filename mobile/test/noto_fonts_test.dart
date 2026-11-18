@@ -147,7 +147,8 @@ void main() {
       final used = {
         for (final v in arb.values.whereType<String>())
           for (final c in v.runes)
-            if (c >= lo && c <= hi) c,
+            // variation selectors pick the emoji form, the emoji font draws them
+            if (c >= lo && c <= hi && (c < 0xFE00 || c > 0xFE0F)) c,
       };
       expect(maps, isNotEmpty);
       for (final m in maps) {
