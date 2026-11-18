@@ -1313,10 +1313,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatUnsendMessage => 'Nachricht zurückholen';
 
   @override
-  String get chatItDisappearsWithNo => 'Sie wird von beiden Handys entfernt, außer sie wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Sie wird von beiden Geräten entfernt, außer sie wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
+  String get chatItDisappearsWithNo => 'Wird für alle gelöscht.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2439,10 +2436,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupChatUnsendMessage => 'Nachricht zurückholen';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Sie wird von den Handys aller entfernt, außer sie wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Sie wird von den Geräten aller entfernt, außer sie wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
+  String get groupChatItDisappearsWithNo => 'Wird für alle gelöscht.';
 
   @override
   String get groupChatUnsend => 'Zurückholen';
@@ -9956,16 +9950,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get seenIpWhy => 'Bei Privat geht alles über Tor, und unsere Server sehen einen Exit-Knoten, nie dich. Bei Schnell geht die Verbindung direkt zu unseren zwei Servern: Sie sehen deine IP-Adresse, solange du verbunden bist, und halten nichts davon fest. Solange der erste ausfällt, nutzt Schnell zusätzlich öffentliche Relais, nur über Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'Das Album wird von beiden Handys entfernt, außer es wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
+  String get chatAlbumItDisappearsWithNo => 'Wird für alle gelöscht.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'Das Album wird von beiden Geräten entfernt, außer es wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'Das Album wird von den Handys aller entfernt, außer es wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'Das Album wird von den Geräten aller entfernt, außer es wurde schon gespeichert. Das lässt sich nicht rückgängig machen.';
+  String get groupChatAlbumItDisappearsWithNo => 'Wird für alle gelöscht.';
 
   @override
   String get homeInviteSomeone => 'Jemanden einladen';

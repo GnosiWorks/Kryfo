@@ -5366,8 +5366,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
               child: Text(
                 album
-                    ? l10n.groupChatAlbumItDisappearsWithNoShown
-                    : l10n.groupChatItDisappearsWithNoShown,
+                    ? l10n.groupChatAlbumItDisappearsWithNo
+                    : l10n.groupChatItDisappearsWithNo,
                 style: HaloType.sans(size: 13, color: HaloColors.text),
               ),
             ),

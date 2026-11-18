@@ -73,12 +73,6 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.backupMoveHiddenStayDesk,
   ),
   (
-    'chatItDisappearsWithNo',
-    (l) => l.chatItDisappearsWithNoShown,
-    (l) => l.chatItDisappearsWithNo,
-    (l) => l.chatItDisappearsWithNoDesk,
-  ),
-  (
     'chatGifFromPhone',
     (l) => l.chatGifFromPhoneShown,
     (l) => l.chatGifFromPhone,
@@ -95,12 +89,6 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.chatEveryMessageHereIsShown,
     (l) => l.chatEveryMessageHereIs,
     (l) => l.chatEveryMessageHereIsDesk,
-  ),
-  (
-    'chatAlbumItDisappearsWithNo',
-    (l) => l.chatAlbumItDisappearsWithNoShown,
-    (l) => l.chatAlbumItDisappearsWithNo,
-    (l) => l.chatAlbumItDisappearsWithNoDesk,
   ),
   (
     'chatShotsWhenTheyUpdate',
@@ -175,22 +163,10 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.donateGivesReceiptDesk,
   ),
   (
-    'groupChatItDisappearsWithNo',
-    (l) => l.groupChatItDisappearsWithNoShown,
-    (l) => l.groupChatItDisappearsWithNo,
-    (l) => l.groupChatItDisappearsWithNoDesk,
-  ),
-  (
     'groupChatGifFromPhone',
     (l) => l.groupChatGifFromPhoneShown,
     (l) => l.groupChatGifFromPhone,
     (l) => l.groupChatGifFromPhoneDesk,
-  ),
-  (
-    'groupChatAlbumItDisappearsWithNo',
-    (l) => l.groupChatAlbumItDisappearsWithNoShown,
-    (l) => l.groupChatAlbumItDisappearsWithNo,
-    (l) => l.groupChatAlbumItDisappearsWithNoDesk,
   ),
   (
     'groupInfoEveryMessageHereIs',

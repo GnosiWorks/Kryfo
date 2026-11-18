@@ -2227,14 +2227,8 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'It will be removed from both phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get chatItDisappearsWithNo;
-
-  /// chatItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'It will be removed from both devices, unless it has already been saved. This can\'t be undone.'**
-  String get chatItDisappearsWithNoDesk;
 
   /// screens/chat_screen.dart
   ///
@@ -4207,14 +4201,8 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'It will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get groupChatItDisappearsWithNo;
-
-  /// groupChatItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'It will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.'**
-  String get groupChatItDisappearsWithNoDesk;
 
   /// screens/group_chat_screen.dart
   ///
@@ -17359,26 +17347,14 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'This album will be removed from both phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get chatAlbumItDisappearsWithNo;
-
-  /// chatAlbumItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'This album will be removed from both devices, unless it has already been saved. This can\'t be undone.'**
-  String get chatAlbumItDisappearsWithNoDesk;
 
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'This album will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get groupChatAlbumItDisappearsWithNo;
-
-  /// groupChatAlbumItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'This album will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.'**
-  String get groupChatAlbumItDisappearsWithNoDesk;
 
   /// screens/home_screen.dart
   ///

@@ -16,11 +16,9 @@ const deskWordKeys = [
   'backupMoveReachedLine',
   'backupNoSpace',
   'backupMoveHiddenStay',
-  'chatItDisappearsWithNo',
   'chatGifFromPhone',
   'chatJustForYouNever',
   'chatEveryMessageHereIs',
-  'chatAlbumItDisappearsWithNo',
   'chatShotsWhenTheyUpdate',
   'roomShotsBlocked',
   'roomShotsAlwaysOn',
@@ -33,9 +31,7 @@ const deskWordKeys = [
   'contactMessagesAndContactGone',
   'contactEveryMessageAndThe',
   'donateGivesReceipt',
-  'groupChatItDisappearsWithNo',
   'groupChatGifFromPhone',
-  'groupChatAlbumItDisappearsWithNo',
   'groupInfoEveryMessageHereIs',
   'groupInfoEverythingInItIs',
   'groupInfoLeaveGroupLine',
@@ -190,8 +186,6 @@ extension DeskWords on AppLocalizations {
       onDesktop ? backupNoSpaceDesk : backupNoSpace;
   String get backupMoveHiddenStayShown =>
       onDesktop ? backupMoveHiddenStayDesk : backupMoveHiddenStay;
-  String get chatItDisappearsWithNoShown =>
-      onDesktop ? chatItDisappearsWithNoDesk : chatItDisappearsWithNo;
   String get chatGifFromPhoneShown =>
       onDesktop ? chatGifFromPhoneDesk : chatGifFromPhone;
   String get chatJustForYouNeverShown =>
@@ -214,8 +208,6 @@ extension DeskWords on AppLocalizations {
       onDesktop ? groupShotsStartedDesk : groupShotsStarted;
   String get chatShotsWhenTheyUpdateShown =>
       onDesktop ? chatShotsWhenTheyUpdateDesk : chatShotsWhenTheyUpdate;
-  String get chatAlbumItDisappearsWithNoShown =>
-      onDesktop ? chatAlbumItDisappearsWithNoDesk : chatAlbumItDisappearsWithNo;
   String get contactStaysOnThisPhoneShown =>
       onDesktop ? contactStaysOnThisPhoneDesk : contactStaysOnThisPhone;
   String get contactMessagesAndContactGoneShown => onDesktop
@@ -225,13 +217,8 @@ extension DeskWords on AppLocalizations {
       onDesktop ? contactEveryMessageAndTheDesk : contactEveryMessageAndThe;
   String get donateGivesReceiptShown =>
       onDesktop ? donateGivesReceiptDesk : donateGivesReceipt;
-  String get groupChatItDisappearsWithNoShown =>
-      onDesktop ? groupChatItDisappearsWithNoDesk : groupChatItDisappearsWithNo;
   String get groupChatGifFromPhoneShown =>
       onDesktop ? groupChatGifFromPhoneDesk : groupChatGifFromPhone;
-  String get groupChatAlbumItDisappearsWithNoShown => onDesktop
-      ? groupChatAlbumItDisappearsWithNoDesk
-      : groupChatAlbumItDisappearsWithNo;
   String get groupInfoEveryMessageHereIsShown =>
       onDesktop ? groupInfoEveryMessageHereIsDesk : groupInfoEveryMessageHereIs;
   String get groupInfoEverythingInItIsShown =>

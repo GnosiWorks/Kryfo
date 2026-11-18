@@ -1299,10 +1299,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatUnsendMessage => 'Tarik pesan';
 
   @override
-  String get chatItDisappearsWithNo => 'Pesan ini akan dihapus dari kedua ponsel, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Pesan ini akan dihapus dari kedua perangkat, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
+  String get chatItDisappearsWithNo => 'Dihapus untuk semua.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2420,10 +2417,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get groupChatUnsendMessage => 'Tarik pesan';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Pesan ini akan dihapus dari ponsel semua orang, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Pesan ini akan dihapus dari perangkat semua orang, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
+  String get groupChatItDisappearsWithNo => 'Dihapus untuk semua.';
 
   @override
   String get groupChatUnsend => 'Tarik pesan';
@@ -9901,16 +9895,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get seenIpWhy => 'Di Privat semuanya keluar lewat Tor dan server kami melihat node keluar, bukan kamu. Di Cepat koneksi langsung ke dua server kami: mereka melihat alamat IP-mu selama terhubung dan tidak menyimpan catatannya. Selama server pertama mati, Cepat juga memakai relay publik, hanya lewat Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'Album ini akan dihapus dari kedua ponsel, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
+  String get chatAlbumItDisappearsWithNo => 'Dihapus untuk semua.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'Album ini akan dihapus dari kedua perangkat, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'Album ini akan dihapus dari ponsel semua orang, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'Album ini akan dihapus dari perangkat semua orang, kecuali sudah disimpan. Ini tidak bisa dibatalkan.';
+  String get groupChatAlbumItDisappearsWithNo => 'Dihapus untuk semua.';
 
   @override
   String get homeInviteSomeone => 'Undang seseorang';

@@ -1313,10 +1313,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chatUnsendMessage => 'Anular el envío';
 
   @override
-  String get chatItDisappearsWithNo => 'Se borrará de los dos teléfonos, salvo que ya se haya guardado. No se puede deshacer.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Se borrará de los dos dispositivos, salvo que ya se haya guardado. No se puede deshacer.';
+  String get chatItDisappearsWithNo => 'Se elimina para todos.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2439,10 +2436,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get groupChatUnsendMessage => 'Anular el envío';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Se borrará de los teléfonos de todos, salvo que ya se haya guardado. No se puede deshacer.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Se borrará de los dispositivos de todos, salvo que ya se haya guardado. No se puede deshacer.';
+  String get groupChatItDisappearsWithNo => 'Se elimina para todos.';
 
   @override
   String get groupChatUnsend => 'Anular envío';
@@ -9956,16 +9950,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get seenIpWhy => 'En Privado todo sale por Tor y nuestros servidores ven un nodo de salida, nunca a ti. En Rápido la conexión va directa a nuestros dos servidores: ven tu dirección IP mientras estás conectado y no guardan ningún registro. Mientras el primero está caído, Rápido también usa repetidores públicos, solo a través de Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'El álbum se borrará de los dos teléfonos, salvo que ya se haya guardado. No se puede deshacer.';
+  String get chatAlbumItDisappearsWithNo => 'Se elimina para todos.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'El álbum se borrará de los dos dispositivos, salvo que ya se haya guardado. No se puede deshacer.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'El álbum se borrará de los teléfonos de todos, salvo que ya se haya guardado. No se puede deshacer.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'El álbum se borrará de los dispositivos de todos, salvo que ya se haya guardado. No se puede deshacer.';
+  String get groupChatAlbumItDisappearsWithNo => 'Se elimina para todos.';
 
   @override
   String get homeInviteSomeone => 'Invitar a alguien';

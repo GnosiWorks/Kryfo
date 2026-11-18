@@ -1313,10 +1313,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatUnsendMessage => 'Annuler l’envoi du message';
 
   @override
-  String get chatItDisappearsWithNo => 'Il sera supprimé des deux téléphones, sauf s’il a déjà été enregistré. C’est irréversible.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'Il sera supprimé des deux appareils, sauf s’il a déjà été enregistré. C’est irréversible.';
+  String get chatItDisappearsWithNo => 'Supprimé pour tout le monde.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -2438,10 +2435,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupChatUnsendMessage => 'Annuler l’envoi du message';
 
   @override
-  String get groupChatItDisappearsWithNo => 'Il sera supprimé des téléphones de tout le monde, sauf s’il a déjà été enregistré. C’est irréversible.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'Il sera supprimé des appareils de tout le monde, sauf s’il a déjà été enregistré. C’est irréversible.';
+  String get groupChatItDisappearsWithNo => 'Supprimé pour tout le monde.';
 
   @override
   String get groupChatUnsend => 'Annuler l’envoi';
@@ -9955,16 +9949,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get seenIpWhy => 'Sur Privé tout passe par Tor et nos serveurs voient un nœud de sortie, jamais vous. Sur Rapide la connexion va directement vers nos deux serveurs : ils voient votre adresse IP pendant que vous êtes connecté et n\'en gardent aucune trace. Pendant que le premier est en panne, Rapide utilise aussi des relais publics, seulement par Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'L’album sera supprimé des deux téléphones, sauf s’il a déjà été enregistré. C’est irréversible.';
+  String get chatAlbumItDisappearsWithNo => 'Supprimé pour tout le monde.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'L’album sera supprimé des deux appareils, sauf s’il a déjà été enregistré. C’est irréversible.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNo => 'L’album sera supprimé des téléphones de tout le monde, sauf s’il a déjà été enregistré. C’est irréversible.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'L’album sera supprimé des appareils de tout le monde, sauf s’il a déjà été enregistré. C’est irréversible.';
+  String get groupChatAlbumItDisappearsWithNo => 'Supprimé pour tout le monde.';
 
   @override
   String get homeInviteSomeone => 'Inviter quelqu’un';
