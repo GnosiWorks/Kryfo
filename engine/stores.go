@@ -515,11 +515,12 @@ func backupClientFor(lane string) (*http.Client, error) {
 // code's. dialled from this phone's ip, our relay would see one ip on them
 // and on its everyday addresses, so they go through tor on every route.
 // so does a hidden chat's: from this phone's ip our relay would see it
-// beside the everyday addresses. the first-contact lanes follow the route:
-// fast runs no tor, so there they go straight as the messages do
+// beside the everyday addresses. so does the decoy's pair look, as a real
+// one's does: straight it would stand out. the first-contact lanes follow
+// the route: fast runs no tor, so there they go straight as the messages do
 func laneKeepsTor(lane string) bool {
 	switch laneKind(lane) {
-	case "room", "pair", laneHidden:
+	case "room", "pair", laneHidden, "decoy":
 		return true
 	}
 	return false
@@ -528,7 +529,7 @@ func laneKeepsTor(lane string) bool {
 // the client for relay u. off the private route only our own stores'
 // clearnet names are dialled in the clear, and only on a lane of this
 // phone's own: a backup, an onion, any relay that is not ours, and a room,
-// pair code or hidden chat lane always go through tor
+// pair code, hidden chat or decoy lane always go through tor
 func relayClientFor(lane, u string) (*http.Client, error) {
 	if isBackup(u) || (laneKeepsTor(lane) && !clearForTests(u)) {
 		return backupClientFor(lane)

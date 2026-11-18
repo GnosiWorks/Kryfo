@@ -899,9 +899,10 @@ func TestAnOnionGoesThroughTorOnFast(t *testing.T) {
 	}
 }
 
-// on fast a burner room's lane, a pair code's and a hidden chat's still go
-// through tor to our own stores: the relay never sees this phone's ip on
-// them. the first-contact lanes go straight there, as the messages do
+// on fast a burner room's lane, a pair code's, a hidden chat's and the
+// decoy's still go through tor to our own stores: the relay never sees this
+// phone's ip on them. the first-contact lanes go straight there, as the
+// messages do
 func TestRoomAndPairLanesKeepTorOnFast(t *testing.T) {
 	socks := newSocksStandIn(t)
 	useStandIns(t, modeBalanced, socks)
@@ -910,7 +911,8 @@ func TestRoomAndPairLanesKeepTorOnFast(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, lane := range []string{roomLane("ab12"), pairLane("cd34"), hiddenLane("ef56")} {
+	decoy, _ := decoyLane()
+	for _, lane := range []string{roomLane("ab12"), pairLane("cd34"), hiddenLane("ef56"), decoy} {
 		for _, u := range []string{"wss://relay.kryfo.app", "wss://relay2.kryfo.app"} {
 			c, err := relayClientFor(lane, u)
 			if err != nil {
