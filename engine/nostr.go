@@ -896,7 +896,7 @@ const ownRelayCeiling = 20 * time.Second
 const ownUpRecent = 10 * time.Minute
 
 // the health rows are keyed by the way in. off the private route a lane that
-// keeps tor (room, pair, first contact, hello, hidden) reaches our clearnet
+// keeps tor (room, pair, hidden) reaches our clearnet
 // names through tor, and tor having a bad spell says nothing of our relay:
 // those attempts count on a row of their own, "tor|" + u, which the app
 // never reads as our servers. the plain url is the direct way
@@ -4126,8 +4126,14 @@ func HaloTorGetJSON(cUrl *C.char) *C.char {
 }
 
 // others' handle lookups and badge receipts: the services lane, as above.
+// a lookup follows the route (registryClientOf), a badge call keeps tor.
 // the own handle's lookup has its own (ownHandleGetJSON)
-func torGetJSON(url string) string { return torGetJSONOn(url, servicesClient) }
+func torGetJSON(url string) string {
+	if registryURL(url) {
+		return torGetJSONOn(url, registryClientOf(servicesClient))
+	}
+	return torGetJSONOn(url, servicesClient)
+}
 
 func torGetJSONOn(url string, clientOf func(context.Context) (*http.Client, error)) string {
 	if url == "" {

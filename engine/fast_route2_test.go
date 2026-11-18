@@ -899,9 +899,9 @@ func TestAnOnionGoesThroughTorOnFast(t *testing.T) {
 	}
 }
 
-// on fast a burner room's lane, a pair code's and the first-contact lanes
-// still go through tor to our own stores: the relay never sees this phone's
-// ip on them, nor on the address a handle points to
+// on fast a burner room's lane, a pair code's and a hidden chat's still go
+// through tor to our own stores: the relay never sees this phone's ip on
+// them. the first-contact lanes go straight there, as the messages do
 func TestRoomAndPairLanesKeepTorOnFast(t *testing.T) {
 	socks := newSocksStandIn(t)
 	useStandIns(t, modeBalanced, socks)
@@ -910,7 +910,7 @@ func TestRoomAndPairLanesKeepTorOnFast(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, lane := range []string{roomLane("ab12"), pairLane("cd34"), laneFirstContact, laneHello, hiddenLane("ef56")} {
+	for _, lane := range []string{roomLane("ab12"), pairLane("cd34"), hiddenLane("ef56")} {
 		for _, u := range []string{"wss://relay.kryfo.app", "wss://relay2.kryfo.app"} {
 			c, err := relayClientFor(lane, u)
 			if err != nil {
@@ -928,7 +928,7 @@ func TestRoomAndPairLanesKeepTorOnFast(t *testing.T) {
 			}
 		}
 	}
-	for _, lane := range []string{laneEveryday, batchLane(contactSet(mainIdent), 1)} {
+	for _, lane := range []string{laneEveryday, batchLane(contactSet(mainIdent), 1), laneFirstContact, laneHello} {
 		if c, _ := relayClientFor(lane, "wss://relay.kryfo.app"); c != direct {
 			t.Fatalf("%s left the fast route", lane)
 		}
@@ -998,56 +998,95 @@ func TestASealOutlivesARouteThatEndedFirst(t *testing.T) {
 	})
 }
 
-// on fast the first-contact address is read, and a first contact sent,
-// through tor under their own names, while an everyday send goes straight:
-// our relay never sees this phone's ip on the address a handle points to
-func TestFirstContactKeepsTorOnFast(t *testing.T) {
+// fast runs no tor: with tor down the first-contact address is read, and a
+// first contact and a hello sent, straight to our relay, as the messages
+// go. a switch to private moves the address back to tor under its lane's
+// name, and on private with tor down a first contact waits: never straight
+func TestFirstContactFollowsTheRoute(t *testing.T) {
 	socks := newSocksStandIn(t)
 	r := newRelayStandIn(t, 0)
 	useStandIns(t, modeBalanced, socks, r)
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
+	mu.Lock()
+	node := torNode
+	torNode = nil
+	mu.Unlock()
+	nostrResetClient()
 	fcSk, fcPk, err := nip17FirstContactKeysAs(testMain(), 0)
 	if err != nil {
 		t.Fatal(err)
 	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
 	go nostrSubscribeRunnerFc(ctx, "firstcontact", fcSk, fcPk)
 	waitFor(t, "the first-contact address on the relay", 15*time.Second, func() bool {
 		return len(connsOn(r.snapshot(), []string{fcPk})) > 0
 	})
-
-	peer := newXid(t)
-	peerHex := hex.EncodeToString(peer.pub[:])
-	if res := nostrSend(mainIdent, peerHex, "hi"); res != "ok" {
-		t.Fatalf("send: %s", res)
-	}
-	_, sent, err := nip17DeriveRoleAs(testMain(), peer.pub, nip17RcvInfo, peerHex)
-	if err != nil {
-		t.Fatal(err)
-	}
 	stranger := newXid(t)
 	_, strangerFc, err := fcKeysFrom(stranger.priv, 0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if res := nostrSendFirstContact(mainIdent, hex.EncodeToString(stranger.pub[:]), strangerFc, "hi"); res != "ok" {
-		t.Fatalf("first-contact send: %s", res)
+		t.Fatalf("first-contact send on fast with tor down: %s", res)
 	}
-	waitFor(t, "the sends on the relay", 15*time.Second, func() bool {
+	other := newXid(t)
+	_, otherFc, err := fcKeysFrom(other.priv, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res := nostrSendHello(mainIdent, hex.EncodeToString(other.pub[:]), otherFc, "hi"); res != "ok" {
+		t.Fatalf("hello on fast with tor down: %s", res)
+	}
+	waitFor(t, "the first contacts on the relay", 15*time.Second, func() bool {
 		c := r.snapshot()
-		return len(connsOn(c, []string{sent})) > 0 && len(connsOn(c, []string{strangerFc})) > 0
+		return len(connsOn(c, []string{strangerFc})) > 0 && len(connsOn(c, []string{otherFc})) > 0
 	})
-	conns := r.snapshot()
-	for addr, lane := range map[string]string{fcPk: laneFirstContact, strangerFc: laneHello} {
-		for _, c := range connsOn(conns, []string{addr}) {
-			if n, ok := socks.nameOf(c.remote); !ok || n != laneName(lane) {
-				t.Fatalf("%s reached our relay from this phone's ip", lane)
+	for _, c := range connsOn(r.snapshot(), []string{fcPk, strangerFc, otherFc}) {
+		if _, ok := socks.nameOf(c.remote); ok {
+			t.Fatal("a first contact went through tor on fast")
+		}
+	}
+	if n := socks.count(); n != 0 {
+		t.Fatalf("%d streams through socks on fast", n)
+	}
+
+	// to private: the app sets the list again and starts the runners anew
+	cancel()
+	switchMode(modePrivate)
+	mu.Lock()
+	torNode = node
+	mu.Unlock()
+	setRelays([]string{r.url()})
+	ctx2, cancel2 := context.WithCancel(context.Background())
+	defer cancel2()
+	go nostrSubscribeRunnerFc(ctx2, "firstcontact", fcSk, fcPk)
+	waitFor(t, "the first-contact address through tor", 15*time.Second, func() bool {
+		for _, c := range connsOn(r.snapshot(), []string{fcPk}) {
+			if n, ok := socks.nameOf(c.remote); ok && n == laneName(laneFirstContact) {
+				return true
 			}
 		}
+		return false
+	})
+
+	// private with tor down: the first contact does not go, least of all
+	// straight
+	mu.Lock()
+	torNode = nil
+	mu.Unlock()
+	nostrResetClient()
+	late := newXid(t)
+	_, lateFc, err := fcKeysFrom(late.priv, 0)
+	if err != nil {
+		t.Fatal(err)
 	}
-	for _, c := range connsOn(conns, []string{sent}) {
-		if _, ok := socks.nameOf(c.remote); ok {
-			t.Fatal("an everyday send left the fast route")
-		}
+	if res := nostrSendFirstContact(mainIdent, hex.EncodeToString(late.pub[:]), lateFc, "hi"); res == "ok" {
+		t.Fatal("a first contact went on private with tor down")
 	}
+	if n := len(connsOn(r.snapshot(), []string{lateFc})); n != 0 {
+		t.Fatalf("a first contact reached the relay on private with tor down: %d", n)
+	}
+	mu.Lock()
+	torNode = node
+	mu.Unlock()
 }

@@ -721,8 +721,7 @@ func TestShortPongWaitClosesTheSocket(t *testing.T) {
 }
 
 // balanced and fast skip tor: one client for every lane, as before, and
-// nothing but a burner room's addresses and the first-contact address goes
-// near the socks port
+// nothing but a burner room's addresses goes near the socks port
 func TestDirectModesUnchanged(t *testing.T) {
 	for _, m := range []string{modeBalanced, modeFast} {
 		t.Run(m, func(t *testing.T) {
@@ -756,14 +755,14 @@ func TestDirectModesUnchanged(t *testing.T) {
 				}
 				return n == l.sockets()
 			})
-			// only the room's two addresses and the first-contact address
-			// go through tor (laneKeepsTor)
-			want := 1
+			// only the room's two addresses go through tor (laneKeepsTor):
+			// the first-contact address goes straight as the messages do
+			want := 0
 			for _, r := range l.rooms {
 				want += len(r)
 			}
 			if n := socks.count(); n != want {
-				t.Fatalf("%d streams went through socks in %s mode, want the room's and the first-contact address's %d", n, m, want)
+				t.Fatalf("%d streams went through socks in %s mode, want the room's %d", n, m, want)
 			}
 		})
 	}

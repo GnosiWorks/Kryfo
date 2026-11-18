@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
-// the handle registry, people search and the badge service go over tor on
-// every route. the registry runs on our relay's box: asked directly, it
-// could put a handle next to the ip that reads that phone's mailboxes. tor
-// runs on every route for the onion door, so it is there to carry them.
-// the gif lane is not one of these: it follows the route.
+// the badge service goes over tor on every route. the handle registry and
+// people search follow the route: over tor on private, never another way
+// there, and straight on fast, which runs no tor, as the messages go.
+// the gif lane follows the route too.
 
 import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/url"
+	"strings"
+	"sync"
 	"time"
 )
 
@@ -77,16 +79,52 @@ func servicesTorClientAs(lane, name string) (*http.Client, error) {
 	return c, nil
 }
 
-// the own handle's lane: through tor whatever the route, as above
-func ownHandleClient(ctx context.Context) (*http.Client, error) {
-	return servicesClientOf(ctx, func() (*http.Client, error) {
-		return servicesTorClientAs(laneOwnHandle, laneName(laneOwnHandle))
-	})
+// the registry's client on the route: [of]'s tor client on private, and
+// never a direct one there. fast runs no tor: a direct client, as the
+// messages take. asked again at every fetch, so a call begun on private
+// stays on tor
+func registryClientOf(of func(context.Context) (*http.Client, error)) func(context.Context) (*http.Client, error) {
+	return func(ctx context.Context) (*http.Client, error) {
+		if !modeNeedsTor() {
+			return registryDirectClient(), nil
+		}
+		return of(ctx)
+	}
 }
 
-// a client for one people search: a socks name made for it alone and no
-// kept connection, so two searches never share a circuit or a socket
+// one direct client for the registry on fast, apart from the relays'. no
+// kept connection, so nothing of it stays open after a switch to private
+var registryDirectClient = sync.OnceValue(func() *http.Client {
+	c := directNostrClient()
+	c.Transport.(*http.Transport).DisableKeepAlives = true
+	return c
+})
+
+// whether u is the registry's: its lookups follow the route, a badge call
+// on the same entry does not
+func registryURL(u string) bool {
+	p, err := url.Parse(u)
+	b, err2 := url.Parse(handleBase)
+	return err == nil && err2 == nil && p.Host != "" && strings.EqualFold(p.Host, b.Host)
+}
+
+// the own handle's lane: over tor on private, straight on fast
+func ownHandleClient(ctx context.Context) (*http.Client, error) {
+	return registryClientOf(func(ctx context.Context) (*http.Client, error) {
+		return servicesClientOf(ctx, func() (*http.Client, error) {
+			return servicesTorClientAs(laneOwnHandle, laneName(laneOwnHandle))
+		})
+	})(ctx)
+}
+
+// a client for one people search: on private a socks name made for it
+// alone and no kept connection, so two searches never share a circuit or a
+// socket. straight on fast
 func searchClient(ctx context.Context) (*http.Client, error) {
+	return registryClientOf(searchTorClient)(ctx)
+}
+
+func searchTorClient(ctx context.Context) (*http.Client, error) {
 	name := freshSocksName()
 	return servicesClientOf(ctx, func() (*http.Client, error) {
 		mu.Lock()
@@ -105,7 +143,7 @@ func searchClient(ctx context.Context) (*http.Client, error) {
 	})
 }
 
-// people search over tor, a new circuit for each search
+// people search: over tor on private, a new circuit for each search
 //
 //export HaloSearchPost
 func HaloSearchPost(cUrl *C.char, cBody *C.char) *C.char {
