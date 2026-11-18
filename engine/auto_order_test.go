@@ -199,6 +199,24 @@ func TestFastFindsAWayForTheTorLanes(t *testing.T) {
 	}
 }
 
+// on fast our servers answer on direct sockets, and that proves nothing of
+// tor: a step there is judged by tor's circuits alone, or a blocked direct
+// would pass on the strength of the fast route
+func TestFastRouteProvesNoTorStep(t *testing.T) {
+	useFakeAuto(t, wifi())
+	w := liveWorld()
+	transportMode.Store(modeBalanced)
+	routeNoteOK()
+	if w.proven(routeGeneration()) {
+		t.Fatal("a direct socket on fast proved a tor step")
+	}
+	transportMode.Store(modePrivate)
+	routeNoteOK()
+	if !w.proven(routeGeneration()) {
+		t.Fatal("a relay through tor no longer proves the step on private")
+	}
+}
+
 // relay and fast mode show no bridge: nothing is in use, whatever tor keeps
 func TestNotTorModeHasNothingInUse(t *testing.T) {
 	f := useFakeAuto(t, wifi())

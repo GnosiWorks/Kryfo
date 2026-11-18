@@ -639,7 +639,11 @@ func liveWorld() autoWorld {
 		},
 		poll:   livePoll,
 		close:  obsClose,
-		proven: func(gen int64) bool { return routeProven() && routeGeneration() == gen },
+		// off private the route is proven by the direct sockets, which say
+		// nothing of tor: there only tor's own circuits judge a step
+		proven: func(gen int64) bool {
+			return modeNeedsTor() && routeProven() && routeGeneration() == gen
+		},
 		moat: func(o moatOpts) ([]moatSetting, error) {
 			out, err := moatSettingsCall(o)
 			if err == nil && len(out.Settings) == 0 {
