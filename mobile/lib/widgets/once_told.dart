@@ -10,6 +10,8 @@ import '../main.dart' show session;
 const kReactHoldTold = 'react_hold_told';
 // the composer's formatting tip
 const kFormatTipTold = 'format_tip_told';
+// the home's backup tip, owed by a fresh start only
+const kBackupTipTold = 'backup_tip_told';
 
 class OnceTold {
   OnceTold._();
@@ -48,6 +50,32 @@ class OnceTold {
     if (k == null || _told[k] == true) return;
     _told[k] = true;
     SharedPreferences.getInstance().then((p) => p.setBool(k, true));
+  }
+
+  /// a tip owed only once something happened (a fresh start): until then
+  /// it counts as told, whatever [warm] reads
+  static Future<void> owe(String name) async {
+    final k = _key(name);
+    if (k == null) return;
+    _told[k] = false;
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool(k, false);
+    } catch (_) {}
+  }
+
+  /// whether [owe] left it waiting and it is not told yet
+  static Future<bool> owed(String name) async {
+    final k = _key(name);
+    if (k == null) return false;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final v = p.getBool(k);
+      _told[k] = v != false;
+      return v == false;
+    } catch (_) {
+      return false;
+    }
   }
 
   // tests start from a clean phone

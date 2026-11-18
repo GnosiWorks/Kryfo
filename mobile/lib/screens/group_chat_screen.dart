@@ -4,6 +4,7 @@
 
 import 'dart:async';
 import 'dart:math' as math;
+import '../contact_name.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
@@ -195,7 +196,6 @@ import 'camera_screen.dart';
 import '../link_preview.dart' show titleFromHtml, senderPreview, WordLinks;
 import '../widgets/preview_strip.dart';
 import '../widgets/halo_sheet.dart';
-import '../widgets/link_wait_strip.dart';
 import '../widgets/moved_strip.dart';
 import '../widgets/empty_chat.dart';
 import '../widgets/swap.dart' show FadeSwap, RiseSwap;
@@ -631,8 +631,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   String _nameOf(String id) {
     for (final c in appState.contacts) {
-      final n = c.nickname;
-      if (c.haloId == id && n != null && n.isNotEmpty) return n;
+      final n = contactName(id, c.nickname);
+      if (c.haloId == id && n.named) return n.main;
     }
     return _senderLabel(const {}, id) ?? id;
   }
@@ -4383,6 +4383,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
+    // a photo or video saved to the device as the viewer saves it
+    final mediaSave = kept || shareOn == null || !_isMedia(shareOn)
+        ? null
+        : _mediaSave(shareOn);
     // a gif, anyone's, can be kept in the favourites, never one under the
     // group's rules
     final gifPath = shareOn?.mediaPath;
@@ -4520,13 +4524,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing a room keeps leaves it
-        onTap:
-            (kept ||
-                shareOn == null ||
-                shareOn.filePath == null ||
-                shareOn.fileName == null ||
-                isVoiceName(shareOn.fileName))
+        // in an album, the one held. nothing a room keeps leaves it. a
+        // photo or video goes as the viewer saves it
+        onTap: mediaSave != null
+            ? () {
+                dismiss();
+                mediaSave();
+              }
+            : (kept ||
+                  shareOn == null ||
+                  _isMedia(shareOn) ||
+                  shareOn.filePath == null ||
+                  shareOn.fileName == null ||
+                  isVoiceName(shareOn.fileName))
             ? null
             : () {
                 dismiss();
@@ -4967,6 +4977,35 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               !isVoiceName(m.fileName) &&
               fileShapeNow(m.filePath, m.fileName) == FileShape.video));
 
+  // a photo or video of the group as itself, not a voice note, a sticker
+  // or a poll: what the viewer shows once it is here
+  bool _isMedia(_GMsg m) =>
+      m.sticker == null &&
+      m.poll == null &&
+      (m.mediaPath != null ||
+          (m.filePath != null &&
+              !isVoiceName(m.fileName) &&
+              fileShapeNow(m.filePath, m.fileName) == FileShape.video));
+
+  // a photo or video saved to the device, from the viewer or a long press:
+  // only one the viewer shows, under its rules (viewer_rules.dart)
+  VoidCallback? _mediaSave(_GMsg x) {
+    if (!_swipes(x) || _blocked.contains(x.sender)) return null;
+    final out = mediaSaveOf(
+      mediaPath: x.mediaPath,
+      filePath: x.filePath,
+      fileName: x.fileName,
+      when: x.when,
+      blocking: _shots.blocking,
+      room: _isRoom,
+      timed: x.burnSecs != null,
+      spoiler: x.spoiler,
+      hidden: session.isHidden(widget.groupId),
+    );
+    if (out == null) return null;
+    return () => saveReceivedFile(context, out.path, out.name);
+  }
+
   // every photo and video of the group in the viewer, from [m], with save,
   // forward and unsend where the group lets them leave (viewer_rules.dart)
   bool _openGroupMedia(BuildContext c, _GMsg m, Object? tag) {
@@ -4999,16 +5038,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       start: at,
       secure: _isRoom || _shots.blocking,
       actions: ViewerActions(
-        save: (i) {
-          final x = rows[i];
-          if (!leaves(x)) return null;
-          final path = x.mediaPath ?? x.filePath!;
-          return () => saveReceivedFile(
-            context,
-            path,
-            x.fileName ?? savedPhotoName(path, x.when),
-          );
-        },
+        save: (i) => _mediaSave(rows[i]),
         forward: (i) {
           final x = rows[i];
           if (!leaves(x)) return null;
@@ -6660,8 +6690,9 @@ class _Composer extends StatelessWidget {
     // a phone whose identity has moved has no engine running: a message
     // typed here would sit in the outbox for good. nowhere to type it.
     if (appState.movedAway) return const MovedStrip();
-    // a linked computer not confirmed as linked yet sends nothing
-    return LinkHeldSwap(child: Builder(builder: _composer));
+    // a linked computer not confirmed as linked yet types as ever: what is
+    // sent waits in the outbox until it is
+    return Builder(builder: _composer);
   }
 
   Widget _composer(BuildContext context) => PlusBar(child: _bar(context));

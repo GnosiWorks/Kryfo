@@ -473,6 +473,8 @@ var autoSt struct {
 	limited    bool
 	errCode    string
 	askConsent bool
+	// asking moat for fresh webtunnel lines after a pass got through
+	refreshing bool
 	// which attempt of the pass this is, from 1, and how many it plans
 	attempt  int
 	attempts int
@@ -639,7 +641,11 @@ func liveWorld() autoWorld {
 		},
 		poll:   livePoll,
 		close:  obsClose,
-		proven: func(gen int64) bool { return routeProven() && routeGeneration() == gen },
+		// off private the route is proven by the direct sockets, which say
+		// nothing of tor: there only tor's own circuits judge a step
+		proven: func(gen int64) bool {
+			return modeNeedsTor() && routeProven() && routeGeneration() == gen
+		},
 		moat: func(o moatOpts) ([]moatSetting, error) {
 			out, err := moatSettingsCall(o)
 			if err == nil && len(out.Settings) == 0 {
@@ -828,6 +834,11 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 		autoSt.attempt, autoSt.attempts = 0, attemptCount(steps)
 	})
 	moatDone, moatAt := false, -1
+	// the moat step ran and moat was not reached: the pass that gets in
+	// asks it again
+	moatMissed := false
+	// moat's webtunnel lines failed in this pass: fresh ones are wanted
+	wtDied := false
 	// direct was found blocked here lately, or ran out on a network
 	// android could not check: either way tor did not get through as is
 	blocked, reordered := false, false
@@ -856,6 +867,7 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 				if r != "" {
 					return r
 				}
+				moatMissed = len(extra) == 0
 				steps = spliceMoat(steps, i, extra)
 				gateExtend(p.id, passBudget(extra))
 				stSet(func() { autoSt.attempts = autoSt.attempt + attemptCount(steps[i+1:]) })
@@ -870,6 +882,11 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 		if s.Method == "direct" && v != seenOK {
 			autoDirectOK.Store(false)
 		}
+		// moat's webtunnel lines that did not get through: fresh ones are
+		// asked for once the pass gets in; these stay until they come
+		if s.Source == "moat" && s.Method == "webtunnel" && v != seenOK && v != passInterrupted {
+			wtDied = true
+		}
 		switch v {
 		case seenOK:
 			memRemember(kind, s, dayOf(autoNow()))
@@ -880,6 +897,7 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 				autoSt.errCode, autoSt.askConsent = "", false
 			})
 			log.Printf("auto: %s gets through", s.Method)
+			moatRefreshAfter(opts, moatMissed || wtDied)
 			return seenOK
 		case seenBlocked:
 			// with no network said to be there, nothing is learned of it
@@ -1589,6 +1607,8 @@ type bridgeStatusView struct {
 	LastOKDay  int64  `json:"last_ok_day,omitempty"`
 	ErrorCode  string `json:"error_code,omitempty"`
 	AskConsent bool   `json:"ask_consent,omitempty"`
+	// asking the tor project for fresh webtunnel lines, tor connected
+	Refreshing bool   `json:"refreshing,omitempty"`
 	Network    string `json:"network"`
 	VPN        bool   `json:"vpn"`
 	// inside a tor vpn automatic starts on a bridge, and the app says why
@@ -1629,6 +1649,7 @@ func bridgeStatus() bridgeStatusView {
 	autoSt.Lock()
 	phase, method, source, since := autoSt.phase, autoSt.method, autoSt.source, autoSt.since
 	v.Blocked, v.Limited, v.ErrorCode, v.AskConsent = autoSt.blocked, autoSt.limited, autoSt.errCode, autoSt.askConsent
+	v.Refreshing = autoSt.refreshing
 	attempt, attempts := autoSt.attempt, autoSt.attempts
 	autoSt.Unlock()
 

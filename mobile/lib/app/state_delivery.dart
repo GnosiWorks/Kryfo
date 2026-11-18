@@ -3,6 +3,12 @@
 
 part of '../main.dart';
 
+/// a computer's window away this long: back in front, its relays are asked
+const kDeskKickAway = Duration(minutes: 1);
+
+// when the window last left the front
+DateTime? _leftFrontAt;
+
 extension AppStateDelivery on AppState {
   void _beat() {
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -636,6 +642,21 @@ extension AppStateDelivery on AppState {
       unawaited(_lookAtHelper().catchError((Object _) {}));
       unawaited(refreshHelperOffer());
     }
+    // a computer's window back after a minute or more away: its relays are
+    // asked at once (a probe: a socket that answers stays), so what came
+    // meanwhile shows now and not at a mute socket's quiet timer
+    if (!front) {
+      _leftFrontAt = DateTime.now();
+    } else if (onDesktop) {
+      final left = _leftFrontAt;
+      if (left == null || DateTime.now().difference(left) >= kDeskKickAway) {
+        try {
+          engine.nostrKick();
+        } catch (e) {
+          dlog('front: kick (${e.runtimeType})');
+        }
+      }
+    }
     if (front) {
       // what waits goes as the app comes back, not at its gap
       outboxRouteBack();
@@ -896,7 +917,12 @@ extension AppStateDelivery on AppState {
           walked: true,
         ).timeout(const Duration(seconds: 3), onTimeout: () {});
       }
-      for (var i = 0; i < 5 && _q.n > 0 && !everydayHeld; i++) {
+      // receipts on their way count too: one cut off by tor's sleep waits
+      // queued for the next check-in
+      bool going() =>
+          _q.n > 0 ||
+          _framesInflight.any((k) => k.startsWith('$kFrameReceipt '));
+      for (var i = 0; i < 5 && going() && !everydayHeld; i++) {
         await Future.delayed(const Duration(seconds: 1));
       }
       if (late) {

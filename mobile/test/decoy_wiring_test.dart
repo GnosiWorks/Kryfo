@@ -233,9 +233,10 @@ void main() {
     expect(everydayMem.rows('invites'), isEmpty);
   }, skip: needsShim);
 
-  test('its @name lookup goes on the decoy\'s own lane once tor carries, and '
-      'says so when it does not', () async {
-    app.sendModeForTest = 'balanced';
+  test('its @name lookup goes on the decoy\'s own lane once tor carries on '
+      'private, says so when it does not, and goes straight on fast', () async {
+    app.sendModeForTest = 'private';
+    app.setRouteOKForTest(true);
     app.setTorStatusForTest(TorStatus.off);
     expect(await handleHaloUriAdded('@wren', app: app), (
       l10n.handleSearchNeedsTor,
@@ -248,5 +249,14 @@ void main() {
       false,
     ));
     expect(engine.lookups.single, contains('wren'));
+    // fast runs no tor: the lookup goes with tor down
+    app.sendModeForTest = 'balanced';
+    app.setTorStatusForTest(TorStatus.off);
+    expect(await handleHaloUriAdded('@wren', app: app), (
+      l10n.handleNobodyHasClaimed('@wren'),
+      false,
+    ));
+    expect(engine.lookups, hasLength(2));
+    app.setRouteOKForTest(false);
   }, skip: needsShim);
 }

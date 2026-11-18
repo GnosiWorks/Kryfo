@@ -255,6 +255,7 @@ Future<Lock> makeLock(
   Duration revealAfter = Duration.zero,
   Duration sealWait = const Duration(seconds: 30),
   Duration dropWait = const Duration(seconds: 5),
+  LockClock? clock,
 }) async {
   final store = MemStore()..m.addAll(stored);
   if (pins != null) {
@@ -281,7 +282,7 @@ Future<Lock> makeLock(
   final s = LockState(
     store: store,
     engine: MemEngine(),
-    clock: StillClock(),
+    clock: clock ?? StillClock(),
     bio: bio ?? NoBio(),
     revealAfter: revealAfter,
     sealWait: sealWait,

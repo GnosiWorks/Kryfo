@@ -94,14 +94,18 @@ class _Sent {
 
 class _Wire implements DeviceWire {
   final sent = <_Sent>[];
+  // the app's wire while the decoy is open: nothing leaves
+  bool held = false;
   @override
   Future<String> send(int ident, String arg, String cipher) async {
+    if (held) return 'held';
     sent.add(_Sent(arg, cipher));
     return 'ok';
   }
 
   @override
   Future<String> sendOpener(int ident, String arg, String cipher) async {
+    if (held) return 'held';
     sent.add(_Sent(arg, cipher));
     return 'ok';
   }
@@ -376,7 +380,7 @@ void main() {
 
   // ana's phone with her desk (4) on her list: the desk holds a session to
   // the phone, built from its KDB1
-  Future<_Phone> phone() async {
+  Future<_Phone> phone({bool second = false}) async {
     final lib = shim!;
     final db = await open();
     final anaKp = testKeyPair();
@@ -384,6 +388,7 @@ void main() {
     final anaId = lib.identityFromPrivate(anaKp.privateKey.serialize());
     await putMainIdentity(db, anaKp.privateKey.serialize());
     final deskStore = await testStore();
+    final d5Store = second ? await testStore() : null;
     final bobKp = testKeyPair();
     final bobStore = await testStore(keys: bobKp);
     final bobId = lib.identityFromPrivate(bobKp.privateKey.serialize());
@@ -411,6 +416,8 @@ void main() {
       kMainIdent,
       _list(anaId, ana.registrationId, 4000, [
         (dev: 4, key: deskStore.identity.public, reg: deskStore.registrationId),
+        if (d5Store != null)
+          (dev: 5, key: d5Store.identity.public, reg: d5Store.registrationId),
       ]),
     );
     // bob's list names his computer (5), taken from his phone
@@ -434,6 +441,8 @@ void main() {
     w.bob = bobStore;
     w.b5 = b5;
     final anaDs = DeviceSessions(ana);
+    w.anaDs = anaDs;
+    if (d5Store != null) w.d5 = DeviceSessions(d5Store, linked: true);
     w.send = DeviceSend(
       state: ds,
       db: () async => db,
@@ -755,6 +764,99 @@ void main() {
     const g = 'halo/1:{"u":"u-g","m":"hi all","g":"g1"}';
     await take(_oc('g:g1', g, n: ['hidden-one', 'old-one']));
     expect(w.apply.copies.single.$3, ['hidden-one', 'old-one']);
+  });
+
+  // linked audit S1: a read, a burn clock or a delete on one computer
+  // reaches my other computer through my phone, never back to the first
+  test('my phone passes a device\'s read, burn and delete on to my other '
+      'devices', () async {
+    if (skip()) return;
+    final w = await phone(second: true);
+    Future<void> take(String f) async =>
+        w.recv.receive(w.deskTag(opener: true), await w.seal(f));
+    await take(_op(4, 1, 'read', 'p:bob-quiet-river', {'t': 5}));
+    await take(
+      _op(4, 2, 'del', 'p:bob-quiet-river', {
+        'u': ['u-1'],
+      }),
+    );
+    expect(w.apply.ops.map((o) => o.$2), ['read', 'del']);
+    final out = [
+      for (final r in await w.db.query('dev_out', where: 'own = 1'))
+        (
+          r['device'],
+          jsonDecode((r['plain'] as String).split(':').skip(1).join(':')),
+        ),
+    ];
+    final to5 = [
+      for (final (d, j) in out)
+        if (d == 5 && j is Map && j['os'] is Map) (j['os'] as Map)['k'],
+    ];
+    expect(to5, ['read', 'del']);
+    expect([
+      for (final (d, j) in out)
+        if (d == 4 && j is Map && j['os'] is Map) j,
+    ], isEmpty);
+
+    // review R7b: in the decoy the wire holds the pass-on, the row waits,
+    // and it goes once the everyday side opens
+    final d5 = w.d5!;
+    await d5.build(
+      kOwnDevices,
+      1,
+      shim!.parseDeviceBundle(await _phoneKdb1(w.ana), w.ana.identity.public),
+      w.ana.identity.public,
+      w.ana.registrationId,
+    );
+    // my second computer says it is in use: the pair to it is open
+    await w.recv.receive(
+      '${w.anaX}/5/1/opn',
+      await d5.seal(
+        kOwnDevices,
+        1,
+        _seeded(
+          _frame({
+            'u': 'ob:5:1',
+            'ob': {'t': 1},
+          }),
+        ),
+        w.ana.identity.public,
+      ),
+    );
+    expect(w.apply.beats, [5]);
+    await w.send.pump();
+    final before = w.wire.sent.length;
+    w.wire.held = true;
+    await take(_op(4, 3, 'read', 'p:bob-quiet-river', {'t': 9}));
+    await w.send.pump();
+    expect(w.apply.ops.map((o) => o.$2), ['read', 'del', 'read']);
+    Future<int> owed() async => (await w.db.query(
+      'dev_out',
+      where: "own = 1 AND device = 5 AND state = 'go'",
+    )).length;
+    expect(await owed(), 1);
+    expect(w.wire.sent, hasLength(before));
+    // the everyday side open: the row goes at its next try
+    w.wire.held = false;
+    w.clock += const Duration(seconds: 30).inMilliseconds;
+    await w.send.pump();
+    expect(await owed(), 0);
+    final ops = <Object?>[];
+    for (final s5 in w.wire.sent) {
+      if (s5.device != 5) continue;
+      final (t, b) = _wireOf(s5.cipher);
+      final plain = await d5.open(
+        kOwnDevices,
+        1,
+        t,
+        b,
+        w.ana.identity.public,
+        reg: w.ana.registrationId,
+      );
+      final os = _json(unpad(utf8.decode(plain)))['os'];
+      if (os is Map) ops.add((os['k'], os['t']));
+    }
+    expect(ops.last, ('read', 9));
   });
 
   // an ask as a device seals it
@@ -1319,6 +1421,9 @@ class _Phone {
   late DeviceSessions deskDs;
   late SignalSession bob;
   late DeviceSessions b5;
+  late DeviceSessions anaDs;
+  // my second computer, when there is one
+  DeviceSessions? d5;
 
   String get anaX => devHex(ana.identity.public).substring(2);
   String deskTag({bool opener = false}) => '$anaX/4/1${opener ? '/opn' : ''}';

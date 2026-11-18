@@ -5,7 +5,11 @@
 ### Added
 - tap a photo you picked to see it full size before you send it.
 
+### Changed
+- group admins: please check your group member lists once after updating.
+
 ### Fixed
+- adding someone on Fast works again: on Fast, adding people, @names and people search now go straight to our servers, as messages do, instead of waiting for Tor, which never connected there on automatic bridges.
 - a photo or file waiting for the connection says "Connecting…" instead of showing only a clock.
 - with many contacts, Private keeps a third fewer connections through Tor, and reconnects a dozen at a time when Tor has a hard spell. after a network change, Fast has every chat back sooner.
 - a first message to someone who has not added you yet is ready to send much sooner.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the handle page goes to the registry over tor on every route. on fast,
-// with the direct route up and tor still connecting, the check is not sent
-// and the line names tor, not the registry; tor coming up asks again. a
+// the handle page goes to the registry over tor on private. with tor still
+// connecting the check is not sent and the line names tor, not the
+// registry; tor coming up asks again. fast runs no tor and asks straight. a
 // registry at its limit is said as busy, here and in a lookup
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -61,8 +61,8 @@ void main() {
     setL10nLocale(const Locale('en'));
     engine = _Engine();
     useEngineForTest(engine);
-    // fast: the direct route carries, tor is still connecting
-    appState.sendModeForTest = 'balanced';
+    // private: the route was up, tor is still connecting
+    appState.sendModeForTest = 'private';
     appState.setRouteOKForTest(true);
     appState.setTorStatusForTest(TorStatus.starting);
   });
@@ -70,6 +70,7 @@ void main() {
   tearDown(() {
     appState.setTorStatusForTest(TorStatus.off);
     appState.setRouteOKForTest(false);
+    appState.sendModeForTest = 'balanced';
   });
 
   Future<void> answered(WidgetTester t) async {
@@ -87,6 +88,19 @@ void main() {
     await t.pumpWidget(_line(c.state));
     expect(find.text(l10n.handleNeedsTor), findsOneWidget);
     expect(find.text(l10n.handleRegistryFailed), findsNothing);
+    c.dispose();
+  });
+
+  testWidgets('fast runs no tor: the check goes straight, tor down or not', (
+    t,
+  ) async {
+    appState.sendModeForTest = 'balanced';
+    appState.setTorStatusForTest(TorStatus.off);
+    final c = HandleClaimer(TextEditingController(text: 'wren'));
+    c.onTyped('wren');
+    await answered(t);
+    expect(engine.asks, ['wren']);
+    expect(c.state, 'free');
     c.dispose();
   });
 

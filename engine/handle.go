@@ -32,7 +32,7 @@ import (
 import "C"
 
 // the service lives on the same box as the relay, and is reached over tor
-// on every route (services.go). a var so tests can point it at a stand-in.
+// on private, straight on fast (services.go). a var so tests can point it at a stand-in.
 var handleBase = "https://relay.kryfo.app"
 
 // lowercase, digits and underscore, 3-20. no unicode: a handle that can be
@@ -82,8 +82,9 @@ func handleKey() ed25519.PrivateKey {
 }
 
 // the own handle's lane, apart from people search and the circuits that
-// carry the contacts, over tor on every route. a tor still starting is
-// waited for inside the call's bound. a var so the tests can stand in for it
+// carry the contacts: over tor on private, straight on fast. a tor still
+// starting is waited for inside the call's bound. a var so the tests can
+// stand in for it
 var handleHTTP = func() (*http.Client, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), handleWait)
 	defer cancel()
@@ -124,8 +125,8 @@ func handleClient(ctx context.Context) (*http.Client, error) {
 // all, each on a new circuit, all inside handleWait. a var for the tests
 var handleBackoff = []time.Duration{2 * time.Second, 5 * time.Second}
 
-// tor carries, on any route: the registry is reached over it on every one.
-// a call that got no answer while it does not says so. a var for the tests
+// tor carries: the registry is reached over it on private. a call there
+// that got no answer while it does not says so. a var for the tests
 var handleTorUp = torCarriesNow
 
 // the own handle's lane takes a new socks name, so its next streams take a
@@ -146,7 +147,7 @@ var handleNewCircuit = func() {
 // named, since the registry was never asked. "no answer" tells the app a
 // claim may have landed all the same
 func handleNoAnswer(err error) string {
-	if !handleTorUp() {
+	if modeNeedsTor() && !handleTorUp() {
 		return "error: no tor"
 	}
 	return "error: no answer: " + err.Error()

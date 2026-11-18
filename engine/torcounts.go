@@ -69,8 +69,9 @@ func torCountsLoop() {
 		}
 		torCountsSubscribe()
 		v := torCountsRoll()
-		log.Printf("tor counts: circuits %d open %d pending, last minute %d built %d failed %d closed; streams %d open, %d new %d failed; guard conns %d open %d failed; tor line %d out %d waiting",
-			v.CircOpen, v.CircPending, v.CircBuilt, v.CircFailed, v.CircClosed, v.StreamOpen, v.StreamNew, v.StreamFail, v.ORConnOpen, v.ORConnFail, v.LineOut, v.LineWaiting)
+		log.Printf("tor counts: circuits %d open %d pending, last minute %d built %d failed %d closed; streams %d open, %d new %d failed; guard conns %d open %d failed; tor line %d out %d waiting; stalled %s, onion spell %q",
+			v.CircOpen, v.CircPending, v.CircBuilt, v.CircFailed, v.CircClosed, v.StreamOpen, v.StreamNew, v.StreamFail, v.ORConnOpen, v.ORConnFail, v.LineOut, v.LineWaiting,
+			torStalledAt(time.Now()).Round(time.Second), onionSpellAt(time.Now()))
 	}
 }
 

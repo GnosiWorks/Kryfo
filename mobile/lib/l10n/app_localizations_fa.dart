@@ -6721,6 +6721,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bridgesThroughABridge => 'از راه یک پل';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'در حال درخواست یک پل تازه از پروژه‌ی Tor';
+
+  @override
   String get bridgesBuiltIn => 'داخلی';
 
   @override
@@ -10470,10 +10473,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo نتوانست کلیدش را با حساب Windows شما نگه دارد، پس عبارت عبور می‌ماند.';
 
   @override
-  String get desktopBackupCardTitle => 'یک نسخه‌ی پشتیبان Kryfo نگه دارید';
+  String get desktopBackupCardTitle => 'هر از گاهی یک پشتیبان';
 
   @override
-  String get desktopBackupCardLine => 'حساب Windows شما روی این رایانه کلید Kryfo را نگه می‌دارد. اگر روزی رایانه یا حساب بازنشانی شود، نسخه‌ی پشتیبان Kryfo همه چیز را برمی‌گرداند.';
+  String get desktopBackupCardLine => 'اگر اتفاقی بیفتد، نسخه‌ی پشتیبان همه چیز را برمی‌گرداند.';
 
   @override
   String get desktopBackupHint => 'اگر روزی این رایانه بازنشانی شود، همه چیز را برمی‌گرداند.';
@@ -10633,16 +10636,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get voiceNotNow => 'فعلاً نه';
 
   @override
-  String get linkCheckTitle => 'در حال بررسی اینکه این رایانه هنوز پیوند خورده است';
-
-  @override
-  String get linkCheckLine => 'Kryfo اول تازه‌ترین فهرست دستگاه‌های گوشی‌تان را می‌خواند. گفتگوهایتان بلافاصله بعد از آن باز می‌شوند.';
-
-  @override
   String get linkCheckWaitLine => 'ارسال منتظر می‌ماند تا پیوند این رایانه تأیید شود.';
-
-  @override
-  String get linkCheckOpenAnyway => 'به هر حال باز کن';
 
   @override
   String get unlinkedTitle => 'این دستگاه جدا شد';
@@ -11904,4 +11898,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**پررنگ** _کج_ ||پنهان||';
+
+  @override
+  String get backupTipPill => 'هر از گاهی یک نسخه‌ی پشتیبان بگیرید، برای وقتی که اتفاقی بیفتد';
+
+  @override
+  String get linkCheckPillChecking => 'در حال بررسی پیوند…';
+
+  @override
+  String get linkCheckPillRetrying => 'بررسی نشد، تلاش دوباره';
 }

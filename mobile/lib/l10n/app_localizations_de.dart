@@ -6726,6 +6726,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bridgesThroughABridge => 'Über eine Brücke';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Frage das Tor-Projekt nach einer neuen Brücke';
+
+  @override
   String get bridgesBuiltIn => 'eingebaut';
 
   @override
@@ -10481,10 +10484,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo konnte seinen Schlüssel nicht bei deinem Windows-Konto ablegen, daher bleibt die Passphrase.';
 
   @override
-  String get desktopBackupCardTitle => 'Behalte ein Kryfo-Backup';
+  String get desktopBackupCardTitle => 'Mach ab und zu ein Backup';
 
   @override
-  String get desktopBackupCardLine => 'Dein Windows-Konto auf diesem Computer verwahrt den Schlüssel von Kryfo. Ein Kryfo-Backup bringt alles zurück, falls der Computer oder das Konto einmal zurückgesetzt wird.';
+  String get desktopBackupCardLine => 'Falls mal etwas passiert, bringt ein Backup alles zurück.';
 
   @override
   String get desktopBackupHint => 'Bringt alles zurück, falls dieser Computer einmal zurückgesetzt wird.';
@@ -10650,16 +10653,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get voiceNotNow => 'Nicht jetzt';
 
   @override
-  String get linkCheckTitle => 'Wird geprüft, ob dieser Computer noch verknüpft ist';
-
-  @override
-  String get linkCheckLine => 'Kryfo liest zuerst die neueste Geräteliste deines Handys. Gleich danach öffnen sich deine Chats.';
-
-  @override
   String get linkCheckWaitLine => 'Senden wartet, bis bestätigt ist, dass dieser Computer verknüpft ist.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Trotzdem öffnen';
 
   @override
   String get unlinkedTitle => 'Dieses Gerät ist getrennt';
@@ -11924,4 +11918,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**fett** _kursiv_ ||Spoiler||';
+
+  @override
+  String get backupTipPill => 'Mach ab und zu ein Backup, falls mal etwas passiert';
+
+  @override
+  String get linkCheckPillChecking => 'Verknüpfung wird geprüft…';
+
+  @override
+  String get linkCheckPillRetrying => 'Prüfung nicht möglich, neuer Versuch';
 }
