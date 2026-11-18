@@ -14584,9 +14584,17 @@
   "@notificationsSoundAndVibrationDesk": {
     "description": "a computer: the notifications page's section with the sound switch"
   },
-  "notificationsPlaySound": "Play a sound",
-  "@notificationsPlaySound": {
-    "description": "a computer: the switch that lets a notification make its sound"
+  "notificationsDeskSound": "Notification sound",
+  "@notificationsDeskSound": {
+    "description": "a computer: the notifications page row that picks the sound, and its sheet title"
+  },
+  "notificationsDeskSoundKryfo": "Kryfo sounds",
+  "@notificationsDeskSoundKryfo": {
+    "description": "a computer: kryfo's own sound plays with each notification, the toast stays silent"
+  },
+  "notificationsDeskSoundSystem": "System sound",
+  "@notificationsDeskSoundSystem": {
+    "description": "a computer: the system's own notification sound"
   },
   "notificationsPlaySoundHint": "With each notification on this computer",
   "@notificationsPlaySoundHint": {

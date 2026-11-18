@@ -10758,7 +10758,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Ton';
 
   @override
-  String get notificationsPlaySound => 'Ton abspielen';
+  String get notificationsDeskSound => 'Benachrichtigungston';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo-Töne';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Systemton';
 
   @override
   String get notificationsPlaySoundHint => 'Bei jeder Benachrichtigung auf diesem Computer';

@@ -10693,7 +10693,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => '声音';
 
   @override
-  String get notificationsPlaySound => '播放提示音';
+  String get notificationsDeskSound => '通知声音';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo 提示音';
+
+  @override
+  String get notificationsDeskSoundSystem => '系统提示音';
 
   @override
   String get notificationsPlaySoundHint => '这台电脑上的每条通知都会响';
@@ -22430,7 +22436,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notificationsSoundAndVibrationDesk => '聲音';
 
   @override
-  String get notificationsPlaySound => '播放提示音';
+  String get notificationsDeskSound => '通知聲音';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo 提示音';
+
+  @override
+  String get notificationsDeskSoundSystem => '系統提示音';
 
   @override
   String get notificationsPlaySoundHint => '這台電腦上的每則通知都會響';

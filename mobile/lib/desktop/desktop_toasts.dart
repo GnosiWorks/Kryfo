@@ -10,7 +10,7 @@ import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../l10n/l10n.dart';
-import 'desktop_mode.dart' show deskSound;
+import 'desk_knock.dart' show knockWith, toastSounds;
 import 'desktop_trace.dart' show trace;
 import 'seal_windows.dart' show openSystemDll;
 
@@ -141,11 +141,11 @@ class ToastLock {
   void dispose() => locked.removeListener(_changed);
 }
 
-/// a toast's details: silent when the notifications page's sound switch
-/// is off, windows' own sound otherwise
+/// a toast's details: windows' own sound only with the system sound
+/// picked, silent otherwise; kryfo's knock plays beside a silent one
 @visibleForTesting
 WindowsNotificationDetails? toastDetails({bool quiet = false}) =>
-    deskSound.value && !quiet
+    toastSounds(quiet: quiet)
     ? null
     : WindowsNotificationDetails(audio: WindowsNotificationAudio.silent());
 
@@ -219,16 +219,16 @@ class QuietWindowsNotifications extends FlutterLocalNotificationsWindows {
     WindowsNotificationDetails? notificationDetails,
   }) {
     final (t, b) = _lock.words(title, body);
+    // one sent without sound, or said by the banner already, stays quiet
+    // whatever the sound setting
+    final quiet = notificationDetails?.audio != null;
+    knockWith(quiet: quiet);
     return toastBoundary(
       () => super.show(
         id: id,
         title: t,
         body: b,
-        // one sent without sound, or said by the banner already, stays
-        // quiet whatever the sound setting
-        notificationDetails: toastDetails(
-          quiet: notificationDetails?.audio != null,
-        ),
+        notificationDetails: toastDetails(quiet: quiet),
         payload: _payloads.hide(payload),
       ),
     );

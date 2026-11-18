@@ -10746,7 +10746,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'आवाज़';
 
   @override
-  String get notificationsPlaySound => 'आवाज़ चलाएँ';
+  String get notificationsDeskSound => 'सूचना ध्वनि';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo ध्वनियाँ';
+
+  @override
+  String get notificationsDeskSoundSystem => 'सिस्टम ध्वनि';
 
   @override
   String get notificationsPlaySoundHint => 'इस कंप्यूटर पर हर सूचना के साथ';

@@ -18682,11 +18682,23 @@ abstract class AppLocalizations {
   /// **'Sound'**
   String get notificationsSoundAndVibrationDesk;
 
-  /// a computer: the switch that lets a notification make its sound
+  /// a computer: the notifications page row that picks the sound, and its sheet title
   ///
   /// In en, this message translates to:
-  /// **'Play a sound'**
-  String get notificationsPlaySound;
+  /// **'Notification sound'**
+  String get notificationsDeskSound;
+
+  /// a computer: kryfo's own sound plays with each notification, the toast stays silent
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sounds'**
+  String get notificationsDeskSoundKryfo;
+
+  /// a computer: the system's own notification sound
+  ///
+  /// In en, this message translates to:
+  /// **'System sound'**
+  String get notificationsDeskSoundSystem;
 
   /// a computer: the line under the sound switch
   ///

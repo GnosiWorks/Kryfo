@@ -10693,7 +10693,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Suara';
 
   @override
-  String get notificationsPlaySound => 'Putar suara';
+  String get notificationsDeskSound => 'Suara notifikasi';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Suara Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Suara sistem';
 
   @override
   String get notificationsPlaySoundHint => 'Di setiap notifikasi di komputer ini';

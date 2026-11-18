@@ -10759,7 +10759,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Suono';
 
   @override
-  String get notificationsPlaySound => 'Riproduci un suono';
+  String get notificationsDeskSound => 'Suono delle notifiche';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Suoni di Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'Suono di sistema';
 
   @override
   String get notificationsPlaySoundHint => 'A ogni notifica su questo computer';
