@@ -100,6 +100,25 @@ void main() {
     expect(await l.check(), isNull);
   });
 
+  // windows' store reads as empty, not as an error, while another program
+  // holds its file: a key missing a moment beside the lock file ends nothing
+  test('L2 a key that reads as none a moment is no end', () async {
+    var misses = 0;
+    final l = LinkedLock(
+      dir: () async => dir.path,
+      readKey: (k) async => misses-- > 0 ? null : keys[k],
+      writeKey: (k, v) async => keys[k] = v,
+      clock: () => now++,
+      retryGap: Duration.zero,
+    );
+    await l.start();
+    misses = 2;
+    expect(await l.check(), isNull);
+    // gone on every try: still an end
+    misses = 3;
+    expect(await l.check(), LinkedEnd.broken);
+  });
+
   // L3: one start with the clock ahead (a dual boot reading local time as
   // utc, a bad rtc before the network time) and the network fix back ends
   // the device as "clock set back"

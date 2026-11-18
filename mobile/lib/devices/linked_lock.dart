@@ -70,6 +70,10 @@ class _Unread implements Exception {
   final Object cause;
 }
 
+// no key while the lock file is there: windows' store reads as empty when
+// another program holds its file a moment, so it is asked again first
+class _NoKey implements Exception {}
+
 typedef _State = ({Uint8List key, int used, int count, int wall});
 
 class LinkedLock {
@@ -210,6 +214,11 @@ class LinkedLock {
     for (var i = 0; ; i++) {
       try {
         return await _readOnce();
+      } on _NoKey {
+        // still none on the third try: gone, an end
+        if (i >= 2) return null;
+        log?.call('linked lock: no key, asked again');
+        await Future<void>.delayed(retryGap);
       } on _Unread catch (e) {
         log?.call('linked lock: not read (${e.cause.runtimeType})');
         if (i >= 2) throw LinkedLockUnread(e.cause);
@@ -225,11 +234,11 @@ class LinkedLock {
     } catch (e) {
       throw _Unread(e);
     }
-    if (k == null) return null;
     final f = await _file();
     final String text;
     try {
       if (!await f.exists()) return null;
+      if (k == null) throw _NoKey();
       text = await f.readAsString();
     } on FileSystemException catch (e) {
       throw _Unread(e);
