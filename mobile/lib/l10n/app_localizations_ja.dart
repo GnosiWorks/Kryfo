@@ -415,7 +415,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appOpeningYourChats => 'チャットを開いています';
 
   @override
-  String get appStartingTor => 'Torを起動しています';
+  String get appStartingTor => 'Torを起動中';
 
   @override
   String get appTimedMessagesAreNot => '時限メッセージが消えていません。Kryfoを再起動してください';
@@ -647,7 +647,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get appGettingNewMessages => '新着メッセージを受信中';
+  String get appGettingNewMessages => '新着を受信中';
 
   @override
   String mediaProgressPausedOfWaitingFor(Object count, Object count2) {
@@ -2086,7 +2086,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get donateCard => 'カード';
 
   @override
-  String get donateCardOneTime => 'ブラウザで行う1回限りの寄付です。金額は自由に選べます。';
+  String get donateCardOneTime => 'ブラウザで行う一回限りの寄付です。金額は自由に選べます。';
 
   @override
   String get donateCardMarios => '財務管理団体の準備が整うまで、カードでの支払いはMariosに直接届きます。';
@@ -9903,7 +9903,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bridgesBridgeFirstFastSeen => 'つながるブリッジをKryfoに探させてください。高速でもつながりますが、このネットワークにはあなたがKryfoに接続していることが見えます。';
 
   @override
-  String get appServersNotAnswering => 'サーバーが応答していません';
+  String get appServersNotAnswering => 'サーバー応答なし';
 
   @override
   String get settingsPrivateTor => 'プライベート · Tor';

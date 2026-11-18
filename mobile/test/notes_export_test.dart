@@ -533,7 +533,7 @@ void main() {
       expect(at, greaterThan(0), reason: '$locale');
       final before = line.substring(0, at).trimRight();
       expect(
-        '«„“「"'.contains(before[before.length - 1]),
+        '«„“「‘"'.contains(before[before.length - 1]),
         isTrue,
         reason: '$locale: $line',
       );

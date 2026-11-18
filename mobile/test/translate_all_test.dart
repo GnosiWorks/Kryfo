@@ -140,6 +140,22 @@ void main() {
       expect(builtInCatalog.route('ru', 'de'), [('ru', 'en'), ('en', 'de')]);
       expect(builtInCatalog.languages, isNot(contains('zh_hant')));
     });
+
+    test(
+      'an app language is in the shipped catalog both ways or not at all',
+      () {
+        // not at all: its messages get the not-yet line
+        for (final l in AppLocalizations.supportedLocales) {
+          final code = l.scriptCode == 'Hant' ? 'zh_hant' : l.languageCode;
+          if (code == 'en') continue;
+          expect(
+            builtInCatalog.packsOf(code).length,
+            anyOf(0, 2),
+            reason: code,
+          );
+        }
+      },
+    );
   });
 
   group('the languages page', () {
@@ -350,6 +366,24 @@ void main() {
     testWidgets('a language with no pack yet: a quiet line that says so', (
       t,
     ) async {
+      // the six newest app languages, none of them in this catalog
+      const said = {
+        'ja': 'こんにちは、明日駅で会いましょう',
+        'ko': '안녕하세요, 내일 역에서 만나요',
+        'bn': 'হ্যালো, কাল স্টেশনে দেখা হবে',
+        'ur': 'ہیلو، کل اسٹیشن پر ملتے ہیں',
+        'my': 'မင်္ဂလာပါ၊ မနက်ဖြန် ဘူတာမှာ တွေ့ကြမယ်',
+      };
+      for (final e in said.entries) {
+        final r = _reader(lang: e.key);
+        await open(t, r, e.value);
+        expect(
+          _rich(l10n.translateLineNotYet(langName(e.key))),
+          findsOneWidget,
+          reason: e.key,
+        );
+        expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
+      }
       final g = _reader(lang: 'am');
       await open(t, g, 'ሰላም ነህ? ነገ እንገናኛለን በቤቱ ውስጥ');
       expect(find.byKey(const ValueKey('tr-not-yet')), findsOneWidget);

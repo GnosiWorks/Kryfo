@@ -294,7 +294,12 @@ void main() {
 
   test('under a minute says what is left in every language', () {
     // its "left" word is the one the minutes line has: a shared stem, or
-    // the first sign in a language written without spaces
+    // the first sign in a language written without spaces. a hangul
+    // syllable is a whole syllable, so two of them make a stem
+    final hangul = RegExp(r'^[\uAC00-\uD7A3]{2,}$');
+    bool stemmed(String w) =>
+        !w.contains('{') && (w.length >= 4 || hangul.hasMatch(w));
+    String stem(String w) => w.length >= 4 ? w.substring(0, 4) : w;
     for (final f in Directory('lib/l10n').listSync()) {
       final name = f.path.split(Platform.pathSeparator).last;
       if (!name.startsWith('app_') || !name.endsWith('.arb')) continue;
@@ -303,12 +308,12 @@ void main() {
       final mins = j['transferLeftMinutes'] as String;
       final stems = {
         for (final w in mins.split(RegExp(r'\s+')))
-          if (w.length >= 4 && !w.contains('{')) w.substring(0, 4),
+          if (stemmed(w)) stem(w),
       };
       final shares = soon.contains(' ')
           ? soon
                 .split(RegExp(r'\s+'))
-                .any((w) => w.length >= 4 && stems.contains(w.substring(0, 4)))
+                .any((w) => stemmed(w) && stems.contains(stem(w)))
           : soon[0] == mins[0];
       expect(shares, isTrue, reason: '$name: "$soon" beside "$mins"');
     }
