@@ -224,6 +224,11 @@ Future<LinkedEnd?> linkedStandingForTest() => _linkedStanding();
 @visibleForTesting
 Future<void> Function()? linkedWipeForTest;
 
+/// the same, given what the erase hands on its way (the last word)
+@visibleForTesting
+Future<void> Function(Future<void> Function()? afterErase)?
+linkedWipeHandsForTest;
+
 /// a linked device's 5-minute tick, as its timer runs it
 @visibleForTesting
 Future<void> linkedTickForTest() => _quietTick();
@@ -327,24 +332,26 @@ Future<void> _linkedEnds(LinkedEnd why, {bool page = true}) async {
   final told = last;
   final closed = _linkedClosed = Completer<void>();
   final wait = page ? kLinkedWordWait : kWipeTellWait;
+  // on the last word's own wire: the start check's hold lets it by
+  final Future<void> Function()? hand = told == null || send == null
+      ? null
+      : () async {
+          final went = await send.handLastUntil(
+            kMainIdent,
+            told,
+            most: wait,
+            stop: closed.future,
+            via: _LastWordWire(),
+          );
+          if (!went) dlog('devices: the last word did not go');
+        };
   final fake = linkedWipeForTest;
-  final wipe = fake != null
+  final fakeHands = linkedWipeHandsForTest;
+  final wipe = fakeHands != null
+      ? fakeHands(hand)
+      : fake != null
       ? fake()
-      : wipeHalo(
-          stay: page,
-          tellWait: wait,
-          afterErase: told == null || send == null
-              ? null
-              : () async {
-                  final went = await send.handLastUntil(
-                    kMainIdent,
-                    told,
-                    most: wait,
-                    stop: closed.future,
-                  );
-                  if (!went) dlog('devices: the last word did not go');
-                },
-        );
+      : wipeHalo(stay: page, tellWait: wait, afterErase: hand);
   _linkedWipe = wipe;
   await wipe;
 }

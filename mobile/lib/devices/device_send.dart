@@ -1149,12 +1149,13 @@ class DeviceSend {
     }
   }
 
-  /// [last] to the relay now: true when it took it
-  Future<bool> handLast(int ident, DevLast last) async {
+  /// [last] to the relay now, on [via] when given: true when it took it
+  Future<bool> handLast(int ident, DevLast last, {DeviceWire? via}) async {
+    final w = via ?? wire;
     try {
       final r = last.opener
-          ? await wire.sendOpener(ident, last.arg, last.wire)
-          : await wire.send(ident, last.arg, last.wire);
+          ? await w.sendOpener(ident, last.arg, last.wire)
+          : await w.send(ident, last.arg, last.wire);
       return r == 'ok';
     } on Object {
       return false;
@@ -1169,12 +1170,13 @@ class DeviceSend {
     Duration gap = const Duration(seconds: 3),
     Duration most = const Duration(seconds: 60),
     Future<void>? stop,
+    DeviceWire? via,
   }) async {
     final from = Stopwatch()..start();
     var stopped = false;
     unawaited(stop?.then((_) => stopped = true));
     while (true) {
-      if (await handLast(ident, last)) return true;
+      if (await handLast(ident, last, via: via)) return true;
       final left = most - from.elapsed;
       if (stopped || left <= Duration.zero) return false;
       await Future.any([Future<void>.delayed(gap < left ? gap : left), ?stop]);
