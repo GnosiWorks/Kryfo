@@ -252,6 +252,42 @@ void main() {
       },
     );
 
+    test(
+      'an outlook mail or an installer goes as it is, nothing asked',
+      () async {
+        final ole = Uint8List.fromList([
+          0xd0,
+          0xcf,
+          0x11,
+          0xe0,
+          0xa1,
+          0xb1,
+          0x1a,
+          0xe1,
+          ...List.filled(504, 0),
+          ...latin1.encode('by Jane Doe'),
+        ]);
+        for (final name in ['mail.msg', 'Setup.MSI']) {
+          expect(docKindOf(ole, name), isNull);
+          final src = File('${tmp.path}/$name')..writeAsBytesSync(ole);
+          final r = await copyForSend(
+            src.path,
+            '${tmp.path}/o-$name',
+            name: name,
+            cache: tmp,
+          );
+          expect(r.path, isNotNull);
+          expect(r.asks, isFalse);
+          expect(r.doc, isFalse);
+          expect(File(r.path!).readAsBytesSync(), ole);
+          expect(await sendLaneCleans(src.path, name), isFalse);
+        }
+        // the same bytes as an old word file still ask
+        expect(docKindOf(ole, 'report.doc'), DocKind.uncleanable);
+        expect(docKindOf(ole, 'mail.msg.doc'), DocKind.uncleanable);
+      },
+    );
+
     test('a file of no kind it knows goes as it is, nothing asked', () async {
       final src = File('${tmp.path}/a.txt')..writeAsStringSync('by Jane Doe');
       final r = await copyForSend(
