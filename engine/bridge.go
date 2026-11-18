@@ -1584,9 +1584,14 @@ func handleConn(conn net.Conn) {
 		}
 		return time.Now().Add(d)
 	}
-	conn.SetReadDeadline(deadline(10 * time.Second))
+	conn.SetReadDeadline(deadline(doorFirstLine))
 	r := bufio.NewReaderSize(conn, 64<<10)
 	for n := 0; n < doorLinesPerStream; n++ {
+		// a linking device's bundles line is long (~87 KB): over a slow
+		// bridge it gets longer, while a link waits for it
+		if b, err := r.Peek(len(linkLinePrefix)); err == nil && string(b) == linkLinePrefix && linkWaiting() {
+			conn.SetReadDeadline(deadline(linkLineWait))
+		}
 		line, err := readDoorLine(r)
 		if err != nil {
 			if err != io.EOF {

@@ -33,6 +33,60 @@ type airplane struct {
 	// made meanwhile never hears back, even after the wifi is fine again
 	stalled atomic.Bool
 	stallN  atomic.Int64
+	// targets gone sick, old and new connections alike, as a guard whose
+	// path jams stays jammed across a bounce: sickHole carries nothing,
+	// sickSlow a trickle. bytes carried per target, to find the guard
+	sickMu sync.Mutex
+	sick   map[string]int
+	bytes  map[string]int64
+}
+
+const (
+	sickHole = 1
+	sickSlow = 2
+)
+
+// target goes sick (mode) or well again (0)
+func (a *airplane) setSick(target string, mode int) {
+	a.sickMu.Lock()
+	defer a.sickMu.Unlock()
+	if a.sick == nil {
+		a.sick = map[string]int{}
+	}
+	if mode == 0 {
+		delete(a.sick, target)
+		return
+	}
+	a.sick[target] = mode
+}
+
+func (a *airplane) sickOf(target string) int {
+	a.sickMu.Lock()
+	defer a.sickMu.Unlock()
+	return a.sick[target]
+}
+
+func (a *airplane) count(target string, n int) {
+	a.sickMu.Lock()
+	if a.bytes == nil {
+		a.bytes = map[string]int64{}
+	}
+	a.bytes[target] += int64(n)
+	a.sickMu.Unlock()
+}
+
+// the target that carried the most since the last look, the guard
+func (a *airplane) busiest() (string, int64) {
+	a.sickMu.Lock()
+	defer a.sickMu.Unlock()
+	best, n := "", int64(0)
+	for k, v := range a.bytes {
+		if v > n {
+			best, n = k, v
+		}
+	}
+	a.bytes = map[string]int64{}
+	return best, n
 }
 
 func newAirplane(t *testing.T) *airplane {
@@ -68,10 +122,27 @@ func (a *airplane) stall(on bool) {
 
 // carries src to dst until the connection is frozen by a stall begun after
 // it was made: from then on what is sent is lost, and nothing comes back
-func (a *airplane) carry(dst, src net.Conn, made int64) {
+func (a *airplane) carry(dst, src net.Conn, made int64, target string) {
 	buf := make([]byte, 32<<10)
 	for {
 		n, err := src.Read(buf)
+		switch a.sickOf(target) {
+		case sickHole:
+			n = 0
+		case sickSlow:
+			// about 2 kB/s each way, as a lossy path with a full queue
+			for off := 0; off < n && a.stallN.Load() == made; off += 512 {
+				time.Sleep(250 * time.Millisecond)
+				if _, werr := dst.Write(buf[off:min(n, off+512)]); werr != nil {
+					return
+				}
+			}
+			a.count(target, n)
+			n = 0
+		}
+		if n > 0 {
+			a.count(target, n)
+		}
 		if n > 0 && a.stallN.Load() == made {
 			if _, werr := dst.Write(buf[:n]); werr != nil {
 				return
@@ -213,7 +284,7 @@ func (a *airplane) handle(c net.Conn) {
 	reply(0)
 	_ = c.SetDeadline(time.Time{})
 	done := make(chan struct{}, 2)
-	go func() { a.carry(up, c, made); done <- struct{}{} }()
-	go func() { a.carry(c, up, made); done <- struct{}{} }()
+	go func() { a.carry(up, c, made, target); done <- struct{}{} }()
+	go func() { a.carry(c, up, made, target); done <- struct{}{} }()
 	<-done
 }

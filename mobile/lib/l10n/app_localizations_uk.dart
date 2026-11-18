@@ -6818,6 +6818,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get bridgesThroughABridge => 'Через міст';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Просимо в проєкту Tor новий міст';
+
+  @override
   String get bridgesBuiltIn => 'вбудований';
 
   @override
@@ -10774,16 +10777,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get voiceNotNow => 'Не зараз';
 
   @override
-  String get linkCheckTitle => 'Перевіряємо, що цей комп’ютер досі пов’язаний';
-
-  @override
-  String get linkCheckLine => 'Kryfo спершу читає найновіший список пристроїв з вашого телефона. Одразу після цього відкриються ваші чати.';
-
-  @override
   String get linkCheckWaitLine => 'Надсилання чекає, доки не підтвердиться, що цей комп’ютер пов’язаний.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Усе одно відкрити';
 
   @override
   String get unlinkedTitle => 'Цей пристрій відв’язано';
@@ -12065,4 +12059,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Час від часу робіть резервну копію, про всяк випадок';
+
+  @override
+  String get linkCheckPillChecking => 'Перевірка зв’язку…';
+
+  @override
+  String get linkCheckPillRetrying => 'Не вдалося перевірити, повторюємо';
 }

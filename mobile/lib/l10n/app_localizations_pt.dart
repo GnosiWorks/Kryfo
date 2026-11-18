@@ -6726,6 +6726,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get bridgesThroughABridge => 'Por uma ponte';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Pedindo ao Projeto Tor uma ponte nova';
+
+  @override
   String get bridgesBuiltIn => 'integrada';
 
   @override
@@ -10649,16 +10652,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get voiceNotNow => 'Agora não';
 
   @override
-  String get linkCheckTitle => 'Verificando se este computador ainda está conectado';
-
-  @override
-  String get linkCheckLine => 'O Kryfo lê primeiro a lista de aparelhos mais recente do seu celular. Suas conversas abrem logo depois.';
-
-  @override
   String get linkCheckWaitLine => 'O envio espera até confirmar que este computador está conectado.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Abrir mesmo assim';
 
   @override
   String get unlinkedTitle => 'Este aparelho foi desconectado';
@@ -11933,4 +11927,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Faça um backup de vez em quando, caso algo aconteça';
+
+  @override
+  String get linkCheckPillChecking => 'Verificando conexão…';
+
+  @override
+  String get linkCheckPillRetrying => 'Não foi possível verificar, tentando de novo';
 }

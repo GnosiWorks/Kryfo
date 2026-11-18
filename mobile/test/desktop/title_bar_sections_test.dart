@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the window's minimize, maximize and close stay on top in every section:
 // each tab of the rail, settings over them, a linked computer's rail and
-// its start check. nothing a page draws, its own app bar or a surface that
-// fills the window, reaches over the bar or takes its clicks
+// its start check's pill. nothing a page draws, its own app bar or a
+// surface that fills the window, reaches over the bar or takes its clicks
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -10,16 +10,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
 import 'package:kryfo/desktop/title_bar.dart';
 import 'package:kryfo/devices/device_state.dart' show linkedDevicesForTest;
+import 'package:kryfo/devices/link_check.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
     show appState, AppStateRoute, linkedRoleForTest;
 import 'package:kryfo/screens/chat_door.dart';
 import 'package:kryfo/screens/home_screen.dart';
-import 'package:kryfo/screens/link_check_screen.dart';
 import 'package:kryfo/screens/settings_screen.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/wide/wide_home.dart' show WideRail;
+import 'package:kryfo/widgets/link_check_pill.dart';
 import 'package:kryfo/widgets/nav_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -193,21 +194,40 @@ void main() {
       });
     }
 
-    testWidgets('$style: the buttons show over a linked computer\'s start '
-        'check', (t) async {
+    testWidgets('$style: the buttons stay on top beside a linked computer\'s '
+        'start check pill, in a narrow window too', (t) async {
       final handle = t.ensureSemantics();
-      t.view.physicalSize = const Size(1280, 800);
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.reset);
+      SharedPreferences.setMockInitialValues({
+        'battery_opt_prompt_seen': true,
+        'miui_autostart_prompt_seen': true,
+      });
+      FlutterSecureStorage.setMockInitialValues({'send_mode': 'balanced'});
+      appState.sendModeForTest = 'balanced';
+      lockState.openForTest();
+      linkedDevicesForTest = true;
+      linkedRoleForTest = true;
+      await t.runAsync(() => devWorld(chats: [('amber-new-river', 5, false)]));
+      addTearDown(() => linkCheck.value = null);
+      setL10nLocale(const Locale('en'));
       deskWindow.heard({
         'custom': true,
         'style': style,
         'layout': 'appmenu:minimize,maximize,close',
       });
-      await t.pumpWidget(_app(const LinkCheckScreen()));
-      await t.pump(const Duration(seconds: 11));
-      _buttonsOnTop(t, 'link check');
+      for (final width in [1280.0, 640.0]) {
+        t.view.physicalSize = Size(width, 800);
+        t.view.devicePixelRatio = 1;
+        for (final stage in LinkCheckStage.values) {
+          linkCheck.value = stage;
+          await t.pumpWidget(_app(_home()));
+          await _settle(t);
+          expect(find.byType(LinkCheckPill), findsOneWidget);
+          _buttonsOnTop(t, 'link check $stage $width');
+        }
+      }
+      t.view.reset();
       await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 2));
       handle.dispose();
     });
   }

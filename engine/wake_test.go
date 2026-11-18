@@ -592,3 +592,22 @@ func TestOurRelayDownIsFoundThroughLightSleeps(t *testing.T) {
 	}
 	t.Fatal("our relay failing through light sleeps was never down")
 }
+
+// linked smoothness: a computer waking with its sockets still open but
+// mute asks its relays at once, not when their quiet timers run out
+func TestAWakeKicksTheRelays(t *testing.T) {
+	sleep := fakeSleep(t)
+	wakeCheck()
+	kickMu.Lock()
+	kc := kickCh
+	kickMu.Unlock()
+	sleep(2 * time.Hour)
+	if !wakeCheck() {
+		t.Fatal("two hours asleep went unseen")
+	}
+	select {
+	case <-kc:
+	default:
+		t.Fatal("no kick at the wake")
+	}
+}

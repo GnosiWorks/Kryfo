@@ -6682,6 +6682,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bridgesThroughABridge => 'Qua cầu nối';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Đang xin Dự án Tor một cầu nối mới';
+
+  @override
   String get bridgesBuiltIn => 'có sẵn';
 
   @override
@@ -10585,16 +10588,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get voiceNotNow => 'Để sau';
 
   @override
-  String get linkCheckTitle => 'Đang kiểm tra máy tính này vẫn được liên kết';
-
-  @override
-  String get linkCheckLine => 'Kryfo đọc danh sách thiết bị mới nhất từ điện thoại của bạn trước. Các cuộc trò chuyện mở ngay sau đó.';
-
-  @override
   String get linkCheckWaitLine => 'Việc gửi sẽ chờ đến khi xác nhận máy tính này vẫn được liên kết.';
-
-  @override
-  String get linkCheckOpenAnyway => 'Vẫn mở';
 
   @override
   String get unlinkedTitle => 'Thiết bị này đã hủy liên kết';
@@ -11863,4 +11857,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get backupTipPill => 'Thỉnh thoảng hãy sao lưu, phòng khi có chuyện gì xảy ra';
+
+  @override
+  String get linkCheckPillChecking => 'Đang kiểm tra liên kết…';
+
+  @override
+  String get linkCheckPillRetrying => 'Không kiểm tra được, đang thử lại';
 }

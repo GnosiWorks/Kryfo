@@ -412,3 +412,32 @@ func TestTorLineCancelsGiveEveryPlaceBack(t *testing.T) {
 		}
 	}
 }
+
+// tor carried again after a stall: the redials that join the line one by
+// one, with it empty in between, still go a drain gap apart
+func TestTorBackRedialsGoADrainGapApart(t *testing.T) {
+	useStandIns(t, modePrivate, nil)
+	brakeOn(t)
+	torCapOn(t, 12)
+	oldDrain, oldDrainJ := torDrainGap.Load(), torDrainJitter.Load()
+	torDrainGap.Store(int64(40 * time.Millisecond))
+	torDrainJitter.Store(0)
+	t.Cleanup(func() { torDrainGap.Store(oldDrain); torDrainJitter.Store(oldDrainJ) })
+	own := "wss://relay.kryfo.app"
+	setRelays([]string{own})
+	clearTestHosts.Clear()
+	torLineDrain()
+	ctx := context.Background()
+	var r lineRun
+	for i := 0; i < 8; i++ {
+		r.join(t, ctx, batchLaneForTest(300+i), own, paceRest, false)
+		time.Sleep(5 * time.Millisecond)
+	}
+	r.wg.Wait()
+	sort.Slice(r.at, func(i, j int) bool { return r.at[i].Before(r.at[j]) })
+	for i := 1; i < len(r.at); i++ {
+		if gap := r.at[i].Sub(r.at[i-1]); gap < 35*time.Millisecond {
+			t.Fatalf("places %d and %d %s apart, want the drain gap", i-1, i, gap)
+		}
+	}
+}

@@ -1,44 +1,32 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// a linked computer's start: before a chat shows or anything goes out, its
-// phone's pair is read on the relays to the bottom and what came is
-// opened, so a removal sent while it was closed wipes it first. a check
-// that cannot finish lets the chats show read only after a while, sending
-// still held, and goes on until it does
+// a linked computer's start: its chats open at once from what it holds,
+// and its phone's pair is read on the relays to the bottom beside tor's
+// start. what came is opened, so a removal sent while it was closed wipes
+// it. until then nothing leaves and the title bar says it is checking; a
+// check that cannot finish says so there and goes on until it does
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../dlog.dart';
 import 'linked_lock.dart' show LinkedEnd;
 
-/// where a linked computer's start check is: the gate, or the chats read
-/// only while it goes on. null once its phone's list named it, and on a
-/// phone
-enum LinkCheckStage { checking, readOnly }
+/// where a linked computer's start check is: checking, or it could not
+/// tell yet and goes on trying. null once its phone's list named it, and
+/// on a phone
+enum LinkCheckStage { checking, retrying }
 
 /// the check of this start; nothing leaves while it is not null
 final linkCheck = ValueNotifier<LinkCheckStage?>(null);
 
-/// the gate shows at least this long before the chats show read only
-const kLinkGateLeast = Duration(seconds: 20);
+/// the check says it is retrying no sooner than this
+const kLinkStuckLeast = Duration(seconds: 20);
 
 /// once the route is up, the fetch gets this long
-const kLinkGateFetch = Duration(seconds: 20);
+const kLinkStuckFetch = Duration(seconds: 20);
 
-/// the longest the gate shows: tor's start and the fetch together
-const kLinkGateMost = Duration(seconds: 45);
-
-/// past this the gate says it is slow and offers its two ways out
-const kLinkGateSlow = Duration(seconds: 10);
-
-/// the person opens the chats before the check is done: read only, as the
-/// gate gives way by itself later. sending stays held and the check goes
-/// on, so a removal still wipes the moment it is read. never past a
-/// removal or a confirm
-void linkCheckOpenAnyway() {
-  if (linkCheck.value == LinkCheckStage.checking) {
-    linkCheck.value = LinkCheckStage.readOnly;
-  }
-}
+/// past this it says it is retrying whatever happens
+const kLinkStuckMost = Duration(seconds: 45);
 
 /// how far my phone's pair was walked: by none of our stores, by some, or
 /// by all of them with every line it brought opened
@@ -49,18 +37,20 @@ enum LinkCaught { none, some, all }
 /// this one is down or slow
 const kLinkOneStore = Duration(minutes: 2);
 
-/// whether the gate gives way to the chats, read only: never before
-/// [kLinkGateLeast], at once then with no network, else once the route
-/// was up [kLinkGateFetch], and at [kLinkGateMost] whatever happens
-bool linkGateEnds({
+/// whether the check says it could not tell yet: never before
+/// [kLinkStuckLeast], at once then with no network or a turn that failed,
+/// else once the route was up [kLinkStuckFetch], and at [kLinkStuckMost]
+/// whatever happens
+bool linkCheckStuck({
   required Duration since,
   required bool online,
   Duration? routeUpFor,
+  bool failed = false,
 }) {
-  if (since >= kLinkGateMost) return true;
-  if (since < kLinkGateLeast) return false;
-  if (!online) return true;
-  return routeUpFor != null && routeUpFor >= kLinkGateFetch;
+  if (since >= kLinkStuckMost) return true;
+  if (since < kLinkStuckLeast) return false;
+  if (!online || failed) return true;
+  return routeUpFor != null && routeUpFor >= kLinkStuckFetch;
 }
 
 class LinkCheck {
@@ -104,7 +94,7 @@ class LinkCheck {
   final DateTime Function() clock;
   final Future<void> Function(Duration) wait;
 
-  /// how often it looks while the gate shows, and later
+  /// how often it looks at first, and later
   static const every = Duration(seconds: 1);
   static const later = Duration(seconds: 5);
   static const laterAfter = Duration(minutes: 2);
@@ -112,9 +102,11 @@ class LinkCheck {
   Future<void> run() async {
     final start = clock();
     DateTime? routeAt;
+    String? said;
     stage.value ??= LinkCheckStage.checking;
     while (true) {
       if (over()) return;
+      var failed = false;
       try {
         final end = await standing();
         if (end != null) return await removed(end);
@@ -132,8 +124,12 @@ class LinkCheck {
           confirmed();
           return;
         }
-      } catch (_) {
-        // looked at again on the next turn
+      } catch (e) {
+        // looked at again on the next turn; said once a kind
+        failed = true;
+        final why = e.runtimeType.toString();
+        if (why != said) dlog('link check: turn failed ($why)');
+        said = why;
       }
       final now = clock();
       if (routeUp()) {
@@ -142,12 +138,13 @@ class LinkCheck {
         routeAt = null;
       }
       if (stage.value == LinkCheckStage.checking &&
-          linkGateEnds(
+          linkCheckStuck(
             since: now.difference(start),
             online: online(),
             routeUpFor: routeAt == null ? null : now.difference(routeAt),
+            failed: failed,
           )) {
-        stage.value = LinkCheckStage.readOnly;
+        stage.value = LinkCheckStage.retrying;
       }
       await wait(now.difference(start) < laterAfter ? every : later);
     }

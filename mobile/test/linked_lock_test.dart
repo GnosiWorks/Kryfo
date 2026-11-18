@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a linked device's own end: unused for 30 days by
 // its clock it ends, a person's use starts the count again, a clock set
-// back ends it (a thief cannot buy time that way), and a lock state that
+// back ends nothing and buys no time, and a lock state that
 // does not read under its key ends it too. a fake clock and a folder of its
 // own; the secret store is a map
 import 'dart:convert';
@@ -72,8 +72,7 @@ void main() {
     expect(await l.check(), isNull);
   });
 
-  test('a clock set back ends it, a small step back does not, and a use with '
-      'the clock behind counts nothing', () async {
+  test('a clock set back ends nothing and buys no time', () async {
     final l = lock();
     await l.start();
     final t0 = now;
@@ -84,9 +83,8 @@ void main() {
     expect(await l.check(), isNull);
     // back past the highest it saw: a thief buying time
     now = t0 + 5 * _day;
-    await l.used();
-    expect(await l.check(), LinkedEnd.clock);
-    // and the time it wanted: the count went on from the highest clock
+    expect(await l.check(), isNull);
+    // the count went on from the highest clock
     now = t0 + 31 * _day;
     expect(await l.check(), LinkedEnd.unused);
   });
