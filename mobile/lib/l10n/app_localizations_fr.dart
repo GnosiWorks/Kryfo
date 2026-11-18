@@ -8210,12 +8210,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Envoyer ce fichier ?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Envoyer ces $count fichiers ?',
-      one: 'Envoyer ce fichier ?',
     );
     return '$_temp0';
   }
@@ -9422,6 +9424,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicesNotUsedYet => 'Pas encore utilisé';
 
   @override
+  String get devicesUnlinksToday => 'Sera dissocié aujourd’hui si vous ne l’ouvrez pas';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Sera dissocié demain si vous ne l’ouvrez pas';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9430,8 +9438,6 @@ class AppLocalizationsFr extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Sera dissocié dans $daysString jours si vous ne l’ouvrez pas',
-      one: 'Sera dissocié demain si vous ne l’ouvrez pas',
-      zero: 'Sera dissocié aujourd’hui si vous ne l’ouvrez pas',
     );
     return '$_temp0';
   }
@@ -10477,10 +10483,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo n’a pas pu garder sa clé avec votre compte Windows, la phrase secrète reste donc en place.';
 
   @override
-  String get desktopBackupCardTitle => 'Gardez une sauvegarde Kryfo';
+  String get desktopBackupCardTitle => 'Une sauvegarde de temps en temps';
 
   @override
-  String get desktopBackupCardLine => 'Votre compte Windows sur cet ordinateur garde la clé de Kryfo. Une sauvegarde Kryfo ramène tout si l’ordinateur ou le compte est un jour réinitialisé.';
+  String get desktopBackupCardLine => 'Au cas où, une sauvegarde ramène tout.';
 
   @override
   String get desktopBackupHint => 'Ramène tout si cet ordinateur est un jour réinitialisé.';
@@ -11921,4 +11927,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**gras** _italique_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Faites une sauvegarde de temps en temps, au cas où';
 }

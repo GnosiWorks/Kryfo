@@ -8205,12 +8205,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Send this file?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Send these $count files?',
-      one: 'Send this file?',
     );
     return '$_temp0';
   }
@@ -9417,6 +9419,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesNotUsedYet => 'Not used yet';
 
   @override
+  String get devicesUnlinksToday => 'Unlinks today unless you open it';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Unlinks tomorrow unless you open it';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9425,8 +9433,6 @@ class AppLocalizationsEn extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Unlinks in $daysString days unless you open it',
-      one: 'Unlinks tomorrow unless you open it',
-      zero: 'Unlinks today unless you open it',
     );
     return '$_temp0';
   }
@@ -10472,10 +10478,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo could not keep its key with your Windows account, so the passphrase stays.';
 
   @override
-  String get desktopBackupCardTitle => 'Keep a Kryfo backup';
+  String get desktopBackupCardTitle => 'Make a backup now and then';
 
   @override
-  String get desktopBackupCardLine => 'Your Windows account on this computer keeps Kryfo\'s key. A Kryfo backup brings everything back if the computer or the account is ever reset.';
+  String get desktopBackupCardLine => 'In case anything happens, a backup brings everything back.';
 
   @override
   String get desktopBackupHint => 'Brings everything back if this computer is ever reset.';
@@ -11916,4 +11922,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**bold** _italic_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Make a backup every now and then, in case anything happens';
 }

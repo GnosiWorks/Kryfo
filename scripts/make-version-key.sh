@@ -5,7 +5,9 @@
 # and never into a git tree. only the public half is printed: it goes into
 # kVersionPubKeyB64 in mobile/lib/update_check.dart.
 #
-#   scripts/make-version-key.sh ~/offline/kryfo-version.pem
+#   scripts/make-version-key.sh <stick>/kryfo-version.key
+#
+# it is the offline key (kryfo-version.key on the offline stick).
 #
 # KRYFO_VERSION_KEY_PASS in the environment skips the passphrase prompt.
 set -euo pipefail

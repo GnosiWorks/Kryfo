@@ -133,7 +133,7 @@ class HaloListenerService : Service() {
             words.getString(R.string.service_title),
             words.getString(R.string.service_text),
             R.drawable.ic_halo_notification,
-            0xFFF59E0B.toInt()
+            0xFFE58A2B.toInt()
         )
     }
 

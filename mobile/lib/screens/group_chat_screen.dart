@@ -4,6 +4,7 @@
 
 import 'dart:async';
 import 'dart:math' as math;
+import '../contact_name.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
@@ -187,6 +188,7 @@ import '../widgets/enter_sends.dart';
 import '../widgets/shift_tap_guard.dart';
 import '../widgets/held_menu.dart';
 import '../widgets/menu_backdrop.dart';
+import '../widgets/menu_place.dart';
 import '../mentions.dart';
 import '../widgets/link_stub.dart';
 import '../widgets/place_stub.dart';
@@ -630,8 +632,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   String _nameOf(String id) {
     for (final c in appState.contacts) {
-      final n = c.nickname;
-      if (c.haloId == id && n != null && n.isNotEmpty) return n;
+      final n = contactName(id, c.nickname);
+      if (c.haloId == id && n.named) return n.main;
     }
     return _senderLabel(const {}, id) ?? id;
   }
@@ -3968,13 +3970,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       );
       return;
     }
-    final pos = deskBoxRect(renderBox).topLeft;
+    // in the overlay's own terms: the window's bar or a side inset moves
+    // it from the screen's
+    final over = Overlay.of(context).context.findRenderObject();
+    Offset inOverlay(RenderBox b) => over is RenderBox
+        ? b.localToGlobal(Offset.zero, ancestor: over)
+        : deskBoxRect(b).topLeft;
+    final pos = inOverlay(renderBox);
     final size = renderBox.size;
     // the row that holds the bubble, avatar and sender line: the lifted copy
     // is drawn over it at the same width so it lines up exactly
     final rowBox = bubbleCtx
         .findAncestorRenderObjectOfType<RenderRepaintBoundary>();
-    final rowPos = rowBox == null ? pos : deskBoxRect(rowBox).topLeft;
+    final rowPos = rowBox == null ? pos : inOverlay(rowBox);
     final rowW = rowBox?.size.width ?? size.width;
     final isOut = target.direction == 'out';
     final mq = MediaQuery.of(context);
@@ -3999,28 +4007,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         screenH - math.max(mq.padding.bottom, mq.viewInsets.bottom) - 12;
     final bubbleBottom = pos.dy + size.height;
     final aboveTop = pos.dy - pickerH - 10;
-    double reactTop;
-    double? menuTop;
-    double? menuBottom;
-    if (aboveTop >= safeTop && safeBottom - bubbleBottom >= menuH + 10) {
-      reactTop = aboveTop;
-      menuTop = bubbleBottom + 10;
-    } else if (aboveTop >= safeTop) {
-      reactTop = aboveTop;
-      menuBottom = screenH - (reactTop - 8);
-    } else {
-      reactTop = bubbleBottom + 10;
-      menuTop = reactTop + pickerH + 8;
-    }
-    // a bubble taller than the room either side: the card keeps to the
-    // bottom of the screen and the reactions sit on it, over the bubble
-    final menuOffTop =
-        menuBottom != null && screenH - menuBottom - menuH < safeTop;
-    if (menuOffTop || (menuTop != null && menuTop + menuH > safeBottom)) {
-      menuBottom = null;
-      menuTop = math.max(safeTop + pickerH + 8, safeBottom - menuH);
-      reactTop = math.max(safeTop, math.min(reactTop, menuTop - pickerH - 8));
-    }
+    // a first guess at the bar's place, for the pill over it: the bar and
+    // the card themselves are placed from their measured sizes (MenuPlace)
+    final reactTop = aboveTop >= safeTop ? aboveTop : bubbleBottom + 10;
+    final cardAbove =
+        aboveTop >= safeTop && safeBottom - bubbleBottom < menuH + 10;
     final still = motionStill(context);
     // the first time, with room: the pill over the bar
     final barKey = GlobalKey();
@@ -4028,7 +4019,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       still: still,
       barTop: reactTop,
       safeTop: safeTop,
-      cardAbove: menuBottom != null,
+      cardAbove: cardAbove,
     );
     final overlay = Overlay.of(context);
     HapticFeedback.selectionClick();
@@ -4131,70 +4122,69 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       ),
                     ),
                   ),
-                  PositionedDirectional(
-                    key: const ValueKey('group-menu-reactions'),
-                    start: isOut ? null : 12,
-                    end: isOut ? 12 : null,
-                    top: reactTop,
-                    child: fading(
-                      MenuPop(
-                        key: barKey,
-                        fromRight: isOut,
-                        child: ReactionPicker(
-                          replyLabel: l10n.groupChatReply,
-                          emojis: kQuickReactions,
-                          selected: target.reactions[''],
-                          onPick: (e) {
-                            dismiss();
-                            final added = reactOn.reactions[''] != e;
-                            _toggleReaction(reactOn, e);
-                            if (added) _flashReaction(reactOn);
-                          },
-                          // held for its big effect: it stays on
-                          onHold: (e) {
-                            dismiss();
-                            _toggleReaction(reactOn, e, big: true);
-                            _flashReaction(reactOn);
-                          },
-                          onReply: () {
-                            dismiss();
-                            _hiddenQuote = null;
-                            setState(() => _replyTo = anchor);
-                            _keepDraft();
-                          },
+                  // the bar and the card, measured and kept inside the
+                  // safe part of the screen
+                  Positioned.fill(
+                    child: MenuPlace(
+                      bubble: pos & size,
+                      atEnd: isOut,
+                      barSlot: pickerH,
+                      rise: 10,
+                      bar: KeyedSubtree(
+                        key: const ValueKey('group-menu-reactions'),
+                        child: fading(
+                          MenuPop(
+                            key: barKey,
+                            fromRight: isOut,
+                            child: ReactionPicker(
+                              replyLabel: l10n.groupChatReply,
+                              emojis: kQuickReactions,
+                              selected: target.reactions[''],
+                              onPick: (e) {
+                                dismiss();
+                                final added = reactOn.reactions[''] != e;
+                                _toggleReaction(reactOn, e);
+                                if (added) _flashReaction(reactOn);
+                              },
+                              // held for its big effect: it stays on
+                              onHold: (e) {
+                                dismiss();
+                                _toggleReaction(reactOn, e, big: true);
+                                _flashReaction(reactOn);
+                              },
+                              onReply: () {
+                                dismiss();
+                                _hiddenQuote = null;
+                                setState(() => _replyTo = anchor);
+                                _keepDraft();
+                              },
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  if (holdHint)
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      top: reactTop - kReactHintRise,
-                      height: 24,
-                      child: ValueListenableBuilder<bool>(
-                        valueListenable: closing,
-                        builder: (_, c, _) =>
-                            ReactHoldHint(bar: barKey, closing: c),
-                      ),
-                    ),
-                  PositionedDirectional(
-                    key: const ValueKey('group-menu-actions'),
-                    start: isOut ? null : 12,
-                    end: isOut ? 12 : null,
-                    top: menuTop,
-                    bottom: menuBottom,
-                    child: fading(
-                      MenuPop(
-                        fromRight: isOut,
-                        child: Material(
-                          color: Colors.transparent,
-                          child: _menuCard(
-                            target,
-                            isOut,
-                            dismiss,
-                            album: album,
-                            held: held,
+                      hint: holdHint
+                          ? ValueListenableBuilder<bool>(
+                              valueListenable: closing,
+                              builder: (_, c, _) =>
+                                  ReactHoldHint(bar: barKey, closing: c),
+                            )
+                          : null,
+                      onHintShown: reactHintSeen,
+                      card: KeyedSubtree(
+                        key: const ValueKey('group-menu-actions'),
+                        child: fading(
+                          MenuPop(
+                            fromRight: isOut,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: _menuCard(
+                                target,
+                                isOut,
+                                dismiss,
+                                album: album,
+                                held: held,
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -4394,6 +4384,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
+    // a photo or video saved to the device as the viewer saves it
+    final mediaSave = kept || shareOn == null || !_isMedia(shareOn)
+        ? null
+        : _mediaSave(shareOn);
     // a gif, anyone's, can be kept in the favourites, never one under the
     // group's rules
     final gifPath = shareOn?.mediaPath;
@@ -4531,13 +4525,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing a room keeps leaves it
-        onTap:
-            (kept ||
-                shareOn == null ||
-                shareOn.filePath == null ||
-                shareOn.fileName == null ||
-                isVoiceName(shareOn.fileName))
+        // in an album, the one held. nothing a room keeps leaves it. a
+        // photo or video goes as the viewer saves it
+        onTap: mediaSave != null
+            ? () {
+                dismiss();
+                mediaSave();
+              }
+            : (kept ||
+                  shareOn == null ||
+                  _isMedia(shareOn) ||
+                  shareOn.filePath == null ||
+                  shareOn.fileName == null ||
+                  isVoiceName(shareOn.fileName))
             ? null
             : () {
                 dismiss();
@@ -4978,6 +4978,35 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               !isVoiceName(m.fileName) &&
               fileShapeNow(m.filePath, m.fileName) == FileShape.video));
 
+  // a photo or video of the group as itself, not a voice note, a sticker
+  // or a poll: what the viewer shows once it is here
+  bool _isMedia(_GMsg m) =>
+      m.sticker == null &&
+      m.poll == null &&
+      (m.mediaPath != null ||
+          (m.filePath != null &&
+              !isVoiceName(m.fileName) &&
+              fileShapeNow(m.filePath, m.fileName) == FileShape.video));
+
+  // a photo or video saved to the device, from the viewer or a long press:
+  // only one the viewer shows, under its rules (viewer_rules.dart)
+  VoidCallback? _mediaSave(_GMsg x) {
+    if (!_swipes(x) || _blocked.contains(x.sender)) return null;
+    final out = mediaSaveOf(
+      mediaPath: x.mediaPath,
+      filePath: x.filePath,
+      fileName: x.fileName,
+      when: x.when,
+      blocking: _shots.blocking,
+      room: _isRoom,
+      timed: x.burnSecs != null,
+      spoiler: x.spoiler,
+      hidden: session.isHidden(widget.groupId),
+    );
+    if (out == null) return null;
+    return () => saveReceivedFile(context, out.path, out.name);
+  }
+
   // every photo and video of the group in the viewer, from [m], with save,
   // forward and unsend where the group lets them leave (viewer_rules.dart)
   bool _openGroupMedia(BuildContext c, _GMsg m, Object? tag) {
@@ -5010,16 +5039,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       start: at,
       secure: _isRoom || _shots.blocking,
       actions: ViewerActions(
-        save: (i) {
-          final x = rows[i];
-          if (!leaves(x)) return null;
-          final path = x.mediaPath ?? x.filePath!;
-          return () => saveReceivedFile(
-            context,
-            path,
-            x.fileName ?? savedPhotoName(path, x.when),
-          );
-        },
+        save: (i) => _mediaSave(rows[i]),
         forward: (i) {
           final x = rows[i];
           if (!leaves(x)) return null;

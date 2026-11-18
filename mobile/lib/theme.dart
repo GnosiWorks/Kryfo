@@ -83,25 +83,27 @@ class AccentTones {
 
 /// the colour buttons, own bubbles, links and the nav pill wear: chrome
 /// only. a status or a warning never takes it (HaloColors.warn). the app
-/// icon, notifications and the website keep the yellow whatever is picked.
+/// icon and notifications keep the wax whatever is picked.
 /// every tone is held to its contrast, and kept clear of the status
 /// colours, in accent_contrast_test.
 enum HaloAccent {
+  // the brand wax. the name stays yellow: it is what settings saved
   yellow(
     dark: AccentTones(
-      Color(0xFFF59E0B),
-      Color(0xFFD97706),
-      Color(0x24F59E0B),
+      Color(0xFFE58A2B),
+      Color(0xFFC8701A),
+      Color(0x24E58A2B),
       Color(0xFF1A0F04),
-      Color(0xFFF59E0B),
+      Color(0xFFE58A2B),
     ),
-    // a shade under the old b66a07: the cream on it reaches 4.5
+    // the wax itself is ~2.2:1 on the light pages, so light wears its
+    // deeper shade with the cream on it
     light: AccentTones(
-      Color(0xFFA55F06),
-      Color(0xFF8F5205),
-      Color(0x1FA55F06),
+      Color(0xFFA45D14),
+      Color(0xFF8E5011),
+      Color(0x1FA45D14),
       Color(0xFFFFFBF4),
-      Color(0xFF824900),
+      Color(0xFF7E4407),
     ),
   ),
   grey(
@@ -202,6 +204,25 @@ enum HaloAccent {
   }
 }
 
+/// the old yellow: warnings and someone's look (avatars, the gold tier),
+/// never the brand accent
+const _gold = (
+  dark: AccentTones(
+    Color(0xFFF59E0B),
+    Color(0xFFD97706),
+    Color(0x24F59E0B),
+    Color(0xFF1A0F04),
+    Color(0xFFF59E0B),
+  ),
+  light: AccentTones(
+    Color(0xFFA55F06),
+    Color(0xFF8F5205),
+    Color(0x1FA55F06),
+    Color(0xFFFFFBF4),
+    Color(0xFF824900),
+  ),
+);
+
 class HaloColors {
   static const Color amberInk = Color(0xFF1A0F04);
   static const Color qrPaper = Color(0xFFF5F1EA);
@@ -254,7 +275,8 @@ class HaloColors {
 
   // the yellow, whatever the accent: avatars and the gold tier are
   // someone's look, not the app's
-  static AccentTones get _y => HaloAccent.yellow.tones(isLight);
+  static AccentTones get _y => isLight ? _gold.light : _gold.dark;
+  static AccentTones get gold => _y;
   static Color get yellow => _y.accent;
   static Color get yellowDeep => _y.deep;
   static Color get onYellow => _y.on;

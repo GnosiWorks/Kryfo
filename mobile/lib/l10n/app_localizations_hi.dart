@@ -8205,12 +8205,14 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'यह फ़ाइल भेजें?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'ये $count फ़ाइलें भेजें?',
-      one: 'यह फ़ाइल भेजें?',
     );
     return '$_temp0';
   }
@@ -9417,6 +9419,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get devicesNotUsedYet => 'अभी तक इस्तेमाल नहीं हुआ';
 
   @override
+  String get devicesUnlinksToday => 'न खोलने पर आज अलग हो जाएगा';
+
+  @override
+  String get devicesUnlinksTomorrow => 'न खोलने पर कल अलग हो जाएगा';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9425,8 +9433,6 @@ class AppLocalizationsHi extends AppLocalizations {
       days,
       locale: localeName,
       other: 'न खोलने पर $daysString दिन में अलग हो जाएगा',
-      one: 'न खोलने पर कल अलग हो जाएगा',
-      zero: 'न खोलने पर आज अलग हो जाएगा',
     );
     return '$_temp0';
   }
@@ -10472,10 +10478,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo अपनी कुंजी आपके Windows अकाउंट के साथ नहीं रख पाया, इसलिए पासफ़्रेज़ बना रहेगा।';
 
   @override
-  String get desktopBackupCardTitle => 'Kryfo बैकअप रखें';
+  String get desktopBackupCardTitle => 'समय-समय पर बैकअप';
 
   @override
-  String get desktopBackupCardLine => 'इस कंप्यूटर पर आपका Windows अकाउंट Kryfo की कुंजी रखता है। अगर कभी कंप्यूटर या अकाउंट रीसेट हो, तो Kryfo बैकअप सब कुछ वापस ले आता है।';
+  String get desktopBackupCardLine => 'अगर कुछ हो जाए, तो बैकअप सब कुछ वापस ले आता है।';
 
   @override
   String get desktopBackupHint => 'अगर कभी यह कंप्यूटर रीसेट हो, तो सब कुछ वापस ले आता है।';
@@ -11909,4 +11915,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**बोल्ड** _इटैलिक_ ||स्पॉइलर||';
+
+  @override
+  String get backupTipPill => 'समय-समय पर बैकअप बना लें, ताकि कुछ हो जाए तो काम आए';
 }

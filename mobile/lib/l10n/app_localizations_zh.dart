@@ -8160,12 +8160,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => '发送这个文件？';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '发送这 $count 个文件？',
-      one: '发送这个文件？',
     );
     return '$_temp0';
   }
@@ -9368,6 +9370,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devicesNotUsedYet => '还没用过';
 
   @override
+  String get devicesUnlinksToday => '今天不打开就会解除关联';
+
+  @override
+  String get devicesUnlinksTomorrow => '明天不打开就会解除关联';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9376,8 +9384,6 @@ class AppLocalizationsZh extends AppLocalizations {
       days,
       locale: localeName,
       other: '$daysString 天内不打开就会解除关联',
-      one: '明天不打开就会解除关联',
-      zero: '今天不打开就会解除关联',
     );
     return '$_temp0';
   }
@@ -10419,10 +10425,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo 无法用你的 Windows 账户保存它的密钥，所以密码短语会保留。';
 
   @override
-  String get desktopBackupCardTitle => '留一份 Kryfo 备份';
+  String get desktopBackupCardTitle => '不时备份一下';
 
   @override
-  String get desktopBackupCardLine => '这台电脑上的 Windows 账户保管着 Kryfo 的密钥。如果电脑或账户被重置，Kryfo 备份能找回一切。';
+  String get desktopBackupCardLine => '万一出了什么事，备份能找回一切。';
 
   @override
   String get desktopBackupHint => '如果这台电脑被重置，它能找回一切。';
@@ -11851,6 +11857,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**粗体** _斜体_ ||剧透||';
+
+  @override
+  String get backupTipPill => '不时做一次备份，以防万一';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -19891,12 +19900,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get shareSendFile => '傳送這個檔案？';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '傳送這 $count 個檔案？',
-      one: '傳送這個檔案？',
     );
     return '$_temp0';
   }
@@ -21099,6 +21110,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devicesNotUsedYet => '還沒用過';
 
   @override
+  String get devicesUnlinksToday => '今天不開啟就會解除連結';
+
+  @override
+  String get devicesUnlinksTomorrow => '明天不開啟就會解除連結';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -21107,8 +21124,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       days,
       locale: localeName,
       other: '$daysString 天內不開啟就會解除連結',
-      one: '明天不開啟就會解除連結',
-      zero: '今天不開啟就會解除連結',
     );
     return '$_temp0';
   }
@@ -22150,10 +22165,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get desktopPassStaysWindows => 'Kryfo 無法用你的 Windows 帳戶保存它的金鑰，所以密碼短語會保留。';
 
   @override
-  String get desktopBackupCardTitle => '留一份 Kryfo 備份';
+  String get desktopBackupCardTitle => '不時備份一下';
 
   @override
-  String get desktopBackupCardLine => '這台電腦上的 Windows 帳戶保管著 Kryfo 的金鑰。如果電腦或帳戶被重設，Kryfo 備份能找回一切。';
+  String get desktopBackupCardLine => '萬一出了什麼事，備份能找回一切。';
 
   @override
   String get desktopBackupHint => '如果這台電腦被重設，它能找回一切。';
@@ -23582,4 +23597,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fmtTipSamples => '**粗體** _斜體_ ||劇透||';
+
+  @override
+  String get backupTipPill => '不時做一次備份，以防萬一';
 }

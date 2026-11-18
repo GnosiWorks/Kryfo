@@ -1,0 +1,5 @@
+# the rust the shim uses (../kryfo_signal/rust-toolchain.toml), so one
+# toolchain builds everything native
+[toolchain]
+channel = "1.97.0"
+profile = "minimal"

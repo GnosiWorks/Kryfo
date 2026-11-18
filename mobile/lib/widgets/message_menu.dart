@@ -10,6 +10,7 @@ import 'halo_switch.dart';
 import 'motion.dart';
 import 'sheet_handle.dart';
 import 'entrance.dart';
+import 'text_ground.dart';
 
 // one thing a menu can do. no [onTap] leaves it out
 class MenuAction {
@@ -177,25 +178,33 @@ class _MessageMenuCardState extends State<MessageMenuCard>
         ),
       );
     }
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-      decoration: BoxDecoration(
-        color: HaloColors.surface2,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: HaloColors.line, width: 0.5),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.5),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
+    // it sits in an overlay entry: its own ground, or the notes fall back
+    // to flutter's error style
+    return TextGround(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        decoration: BoxDecoration(
+          color: HaloColors.surface2,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: HaloColors.line, width: 0.5),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.5),
+              blurRadius: 24,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        // given less height than its rows (a small screen, large text),
+        // it scrolls
+        child: IntrinsicWidth(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: rows,
+            ),
           ),
-        ],
-      ),
-      child: IntrinsicWidth(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: rows,
         ),
       ),
     );

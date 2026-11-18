@@ -8205,12 +8205,14 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'این فایل فرستاده شود؟';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'این $count فایل فرستاده شوند؟',
-      one: 'این فایل فرستاده شود؟',
     );
     return '$_temp0';
   }
@@ -9416,6 +9418,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get devicesNotUsedYet => 'هنوز استفاده نشده';
 
   @override
+  String get devicesUnlinksToday => 'اگر بازش نکنید امروز جدا می‌شود';
+
+  @override
+  String get devicesUnlinksTomorrow => 'اگر بازش نکنید فردا جدا می‌شود';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9424,8 +9432,6 @@ class AppLocalizationsFa extends AppLocalizations {
       days,
       locale: localeName,
       other: 'اگر بازش نکنید ⁨$daysString⁩ روز دیگر جدا می‌شود',
-      one: 'اگر بازش نکنید فردا جدا می‌شود',
-      zero: 'اگر بازش نکنید امروز جدا می‌شود',
     );
     return '$_temp0';
   }
@@ -10467,10 +10473,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo نتوانست کلیدش را با حساب Windows شما نگه دارد، پس عبارت عبور می‌ماند.';
 
   @override
-  String get desktopBackupCardTitle => 'یک نسخه‌ی پشتیبان Kryfo نگه دارید';
+  String get desktopBackupCardTitle => 'هر از گاهی یک پشتیبان';
 
   @override
-  String get desktopBackupCardLine => 'حساب Windows شما روی این رایانه کلید Kryfo را نگه می‌دارد. اگر روزی رایانه یا حساب بازنشانی شود، نسخه‌ی پشتیبان Kryfo همه چیز را برمی‌گرداند.';
+  String get desktopBackupCardLine => 'اگر اتفاقی بیفتد، نسخه‌ی پشتیبان همه چیز را برمی‌گرداند.';
 
   @override
   String get desktopBackupHint => 'اگر روزی این رایانه بازنشانی شود، همه چیز را برمی‌گرداند.';
@@ -11901,4 +11907,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**پررنگ** _کج_ ||پنهان||';
+
+  @override
+  String get backupTipPill => 'هر از گاهی یک نسخه‌ی پشتیبان بگیرید، برای وقتی که اتفاقی بیفتد';
 }

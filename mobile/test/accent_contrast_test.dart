@@ -193,7 +193,7 @@ void main() {
       HaloColors.setLight(light);
       for (final accent in HaloAccent.values) {
         HaloColors.setAccent(accent);
-        final y = HaloAccent.yellow.tones(light);
+        final y = HaloColors.gold;
         expect(
           (HaloColors.warn, HaloColors.warnText, HaloColors.onWarn),
           (y.accent, y.text, y.on),

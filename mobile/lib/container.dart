@@ -466,6 +466,7 @@ const containerKeys = {
   // first-time tips told once (widgets/once_told.dart)
   'react_hold_told',
   'format_tip_told',
+  'backup_tip_told',
   // how fast received voice notes play (voice_speed.dart)
   'voice_speed',
   // drafts written down for a restart the person asked for, read back once

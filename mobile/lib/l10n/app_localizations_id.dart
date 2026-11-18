@@ -8160,12 +8160,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Kirim file ini?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Kirim $count file ini?',
-      one: 'Kirim file ini?',
     );
     return '$_temp0';
   }
@@ -9368,6 +9370,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get devicesNotUsedYet => 'Belum dipakai';
 
   @override
+  String get devicesUnlinksToday => 'Terlepas hari ini jika tidak kamu buka';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Terlepas besok jika tidak kamu buka';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9376,8 +9384,6 @@ class AppLocalizationsId extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Terlepas dalam $daysString hari jika tidak kamu buka',
-      one: 'Terlepas besok jika tidak kamu buka',
-      zero: 'Terlepas hari ini jika tidak kamu buka',
     );
     return '$_temp0';
   }
@@ -10419,10 +10425,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo tidak bisa menyimpan kuncinya dengan akun Windows-mu, jadi frasa sandinya tetap.';
 
   @override
-  String get desktopBackupCardTitle => 'Simpan cadangan Kryfo';
+  String get desktopBackupCardTitle => 'Sesekali buat cadangan';
 
   @override
-  String get desktopBackupCardLine => 'Akun Windows-mu di komputer ini menyimpan kunci Kryfo. Cadangan Kryfo mengembalikan semuanya kalau suatu saat komputer atau akunnya direset.';
+  String get desktopBackupCardLine => 'Kalau terjadi sesuatu, cadangan mengembalikan semuanya.';
 
   @override
   String get desktopBackupHint => 'Mengembalikan semuanya kalau suatu saat komputer ini direset.';
@@ -11851,4 +11857,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**tebal** _miring_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Sesekali buat cadangan, untuk jaga-jaga kalau terjadi sesuatu';
 }

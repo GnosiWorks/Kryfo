@@ -54,6 +54,7 @@ import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';
+import 'widgets/once_told.dart' show OnceTold, kBackupTipTold;
 import 'widgets/tor_boot_splash.dart';
 import 'widgets/tor_wait_line.dart';
 import 'widgets/theme_refresh.dart';
@@ -205,6 +206,7 @@ import 'stickers/sticker_pack.dart' show StickerLibrary;
 import 'stickers/sticker_wire.dart' show StickerWire, stickerText;
 import 'widgets/in_app_banner.dart';
 import 'widgets/motion.dart';
+import 'widgets/text_ground.dart' show AppTextGround;
 import 'pair_flow.dart';
 import 'widgets/kryfo_link_text.dart'
     show addScanned, askTakeNameSheet, takeOutsideLink, takeOwnLink;
@@ -498,7 +500,9 @@ class HaloApp extends StatelessWidget {
             locale: l10nLocale,
             face: face,
             faceLabel: label,
-            lock: (navigator) => _LockGate(child: navigator),
+            // the house text style under every entry and raw route too
+            lock: (navigator) =>
+                _LockGate(child: AppTextGround(child: navigator)),
             home: _LocaleScope(child: _OnboardingGate(child: RootShell())),
           ),
         ),

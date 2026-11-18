@@ -8210,12 +8210,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Enviar este arquivo?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Enviar estes $count arquivos?',
-      one: 'Enviar este arquivo?',
     );
     return '$_temp0';
   }
@@ -9422,6 +9424,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get devicesNotUsedYet => 'Ainda não usado';
 
   @override
+  String get devicesUnlinksToday => 'Desconecta hoje se você não abrir';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Desconecta amanhã se você não abrir';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9430,8 +9438,6 @@ class AppLocalizationsPt extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Desconecta em $daysString dias se você não abrir',
-      one: 'Desconecta amanhã se você não abrir',
-      zero: 'Desconecta hoje se você não abrir',
     );
     return '$_temp0';
   }
@@ -10477,10 +10483,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get desktopPassStaysWindows => 'O Kryfo não conseguiu guardar a chave com a sua conta do Windows, então a frase-senha fica.';
 
   @override
-  String get desktopBackupCardTitle => 'Tenha um backup do Kryfo';
+  String get desktopBackupCardTitle => 'Um backup de vez em quando';
 
   @override
-  String get desktopBackupCardLine => 'A sua conta do Windows neste computador guarda a chave do Kryfo. Um backup do Kryfo traz tudo de volta se o computador ou a conta forem redefinidos.';
+  String get desktopBackupCardLine => 'Se algo acontecer, um backup traz tudo de volta.';
 
   @override
   String get desktopBackupHint => 'Traz tudo de volta se este computador for redefinido.';
@@ -11921,4 +11927,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**negrito** _itálico_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Faça um backup de vez em quando, caso algo aconteça';
 }

@@ -24,6 +24,7 @@ import 'package:kryfo/main.dart'
         useEngineForTest,
         AppStateRoute,
         AppStateRefresh;
+import 'package:kryfo/reactions/react_hint.dart';
 import 'package:kryfo/reactions/reaction_bar.dart' show ReactionPicker;
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/session.dart';
@@ -361,6 +362,19 @@ void main() {
     expect(pill(), findsNothing);
     await closeMenu(t);
     await devClose(t);
+  });
+
+  testWidgets('asking does not spend the pill, only showing it', (t) async {
+    await t.runAsync(() => OnceTold.warm(kReactHoldTold));
+    bool ask() =>
+        reactHintNow(still: false, barTop: 400, safeTop: 30, cardAbove: false);
+    expect(ask(), isTrue);
+    expect(ask(), isTrue);
+    expect(await told('react_hold_told'), isNot(isTrue));
+    reactHintSeen();
+    expect(ask(), isFalse);
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    expect(await told('react_hold_told'), isTrue);
   });
 
   testWidgets('reduced motion: no pill, and it is not spent', (t) async {

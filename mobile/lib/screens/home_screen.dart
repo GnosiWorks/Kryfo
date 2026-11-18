@@ -60,6 +60,7 @@ import '../main.dart' hide live;
 import '../tor_valve.dart' show ValveStage;
 import '../link_view.dart' show LinkKind;
 import '../widgets/motion.dart';
+import '../widgets/once_told.dart';
 import '../widgets/route_merged_card.dart';
 import '../widgets/halo_hero.dart';
 import '../widgets/shift_in_place.dart';
@@ -582,7 +583,7 @@ class _ChatsTab extends StatelessWidget {
         homeBackgroundAsk(context);
       });
     }
-    return SafeArea(
+    final list = SafeArea(
       bottom: false,
       child: Column(
         children: [
@@ -688,6 +689,182 @@ class _ChatsTab extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+    // the backup tip floats over the list's foot: nothing under it moves
+    return Stack(
+      children: [
+        list,
+        const Positioned(left: 16, right: 16, bottom: 12, child: _BackupTip()),
+      ],
+    );
+  }
+}
+
+/// how long home waits after a fresh start before the backup tip, and how
+/// long it stays when left alone
+const kBackupTipWait = Duration(milliseconds: 1600);
+const kBackupTipStay = Duration(seconds: 12);
+
+// once, after a fresh start on a phone: a soft pill, make a backup now and
+// then. a tap opens the backup page, got it lets it go, and it goes by
+// itself after a while. told the moment it shows, so it never comes back.
+// it waits while a sheet, a page or the lock is over home
+class _BackupTip extends StatefulWidget {
+  const _BackupTip();
+
+  @override
+  State<_BackupTip> createState() => _BackupTipState();
+}
+
+class _BackupTipState extends State<_BackupTip>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _show;
+  bool _on = false;
+  Timer? _wait;
+  Timer? _stay;
+
+  @override
+  void initState() {
+    super.initState();
+    _show = AnimationController(
+      vsync: this,
+      duration: kHouseTime,
+      reverseDuration: const Duration(milliseconds: 160),
+    );
+    // the computer says it in its card; a linked one keeps no backup
+    if (onDesktop || linkedRole) return;
+    OnceTold.owed(kBackupTipTold).then((owed) {
+      if (owed && mounted) _wait = Timer(kBackupTipWait, _try);
+    });
+  }
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    _stay?.cancel();
+    _show.dispose();
+    super.dispose();
+  }
+
+  void _try() {
+    if (!mounted) return;
+    final route = ModalRoute.of(context);
+    final front =
+        (route == null || route.isCurrent) &&
+        TickerMode.valuesOf(context).enabled &&
+        !lockGuard.isLocked();
+    if (!front) {
+      _wait = Timer(const Duration(seconds: 1), _try);
+      return;
+    }
+    final still = motionStill(context);
+    _show.duration = still ? const Duration(milliseconds: 120) : kHouseTime;
+    setState(() => _on = true);
+    _show.forward(from: 0);
+    OnceTold.tell(kBackupTipTold);
+    _stay = Timer(kBackupTipStay, _bye);
+  }
+
+  void _bye() {
+    _stay?.cancel();
+    if (!_on || _show.status == AnimationStatus.reverse) return;
+    _show.reverse().whenComplete(() {
+      if (mounted) setState(() => _on = false);
+    });
+  }
+
+  void _open() {
+    HapticFeedback.selectionClick();
+    _bye();
+    deskPush(context, haloRoute(const BackupScreen()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_on) return const SizedBox.shrink();
+    final words = HaloType.sans(size: 12.5, color: HaloColors.text);
+    final still = motionStill(context);
+    final pill = Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        key: const ValueKey('backup-tip'),
+        constraints: const BoxConstraints(maxWidth: 440),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
+        decoration: BoxDecoration(
+          color: HaloColors.surface2,
+          border: Border.all(color: HaloColors.line2, width: 1),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Semantics(
+                button: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _open,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Text(
+                      l10n.backupTipPill,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: words,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 4),
+            Semantics(
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  _bye();
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    l10n.homeMergedGotIt,
+                    style: HaloType.sans(
+                      size: 12.5,
+                      weight: FontWeight.w600,
+                      color: HaloColors.amberText,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    // in as the composer's first-time tip comes in: it rises 8 and fades,
+    // and only fades with reduced motion
+    return Center(
+      heightFactor: 1,
+      child: AnimatedBuilder(
+        animation: _show,
+        builder: (_, child) {
+          final going = _show.status == AnimationStatus.reverse;
+          final t = going || still
+              ? _show.value
+              : kHouseCurve.transform(_show.value);
+          final dy = still || going ? 0.0 : 8 * (1 - t);
+          return Opacity(
+            opacity: t.clamp(0.0, 1.0),
+            child: Transform.translate(offset: Offset(0, dy), child: child),
+          );
+        },
+        child: pill,
       ),
     );
   }

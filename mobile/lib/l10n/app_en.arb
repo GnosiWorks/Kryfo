@@ -11013,7 +11013,11 @@
       }
     }
   },
-  "shareSendFiles": "{count, plural, =1{Send this file?} other{Send these {count} files?}}",
+  "shareSendFile": "Send this file?",
+  "@shareSendFile": {
+    "description": "screens/share_files_sheet.dart: asked before one shared file goes to the chat picked, above its name"
+  },
+  "shareSendFiles": "{count, plural, other{Send these {count} files?}}",
   "@shareSendFiles": {
     "description": "screens/share_files_sheet.dart: asked before shared files go to the chat picked, above their names",
     "placeholders": {
@@ -12714,7 +12718,15 @@
   "@devicesNotUsedYet": {
     "description": "screens/linked_devices_screen.dart: a linked device that was never opened since"
   },
-  "devicesUnlinksSoon": "{days, plural, =0{Unlinks today unless you open it} =1{Unlinks tomorrow unless you open it} other{Unlinks in {days} days unless you open it}}",
+  "devicesUnlinksToday": "Unlinks today unless you open it",
+  "@devicesUnlinksToday": {
+    "description": "screens/linked_devices_screen.dart: in amber, under a device on its last day of the 30 unused"
+  },
+  "devicesUnlinksTomorrow": "Unlinks tomorrow unless you open it",
+  "@devicesUnlinksTomorrow": {
+    "description": "screens/linked_devices_screen.dart: in amber, under a device one day from the 30 unused"
+  },
+  "devicesUnlinksSoon": "{days, plural, other{Unlinks in {days} days unless you open it}}",
   "@devicesUnlinksSoon": {
     "description": "screens/linked_devices_screen.dart: in amber, under a device close to the 30 days unused",
     "placeholders": {
@@ -14164,11 +14176,11 @@
   "@desktopPassStaysWindows": {
     "description": "desktop/desktop_passphrase_screen.dart: windows, dpapi refused the key when removing the passphrase"
   },
-  "desktopBackupCardTitle": "Keep a Kryfo backup",
+  "desktopBackupCardTitle": "Make a backup now and then",
   "@desktopBackupCardTitle": {
     "description": "screens/home_screen.dart: windows without a passphrase, card title suggesting a backup"
   },
-  "desktopBackupCardLine": "Your Windows account on this computer keeps Kryfo's key. A Kryfo backup brings everything back if the computer or the account is ever reset.",
+  "desktopBackupCardLine": "In case anything happens, a backup brings everything back.",
   "@desktopBackupCardLine": {
     "description": "screens/home_screen.dart: windows without a passphrase, the card's line"
   },
@@ -16221,5 +16233,9 @@
   "fmtTipSamples": "**bold** _italic_ ||spoiler||",
   "@fmtTipSamples": {
     "description": "format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside"
+  },
+  "backupTipPill": "Make a backup every now and then, in case anything happens",
+  "@backupTipPill": {
+    "description": "widgets/backup_tip.dart: a soft pill shown once on the phone's home after a fresh start; a tap opens the backup page. calm, no warning tone"
   }
 }

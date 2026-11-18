@@ -8320,13 +8320,17 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Отправить этот файл?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Отправить эти $count файлов?',
+      other: 'Отправить эти $count файла?',
+      many: 'Отправить эти $count файлов?',
       few: 'Отправить эти $count файла?',
-      one: 'Отправить этот файл?',
+      one: 'Отправить эти $count файл?',
     );
     return '$_temp0';
   }
@@ -9541,6 +9545,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get devicesNotUsedYet => 'Ещё не использовалось';
 
   @override
+  String get devicesUnlinksToday => 'Отвяжется сегодня, если его не открыть';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Отвяжется завтра, если его не открыть';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9551,8 +9561,7 @@ class AppLocalizationsRu extends AppLocalizations {
       other: 'Отвяжется через $daysString дня, если его не открыть',
       many: 'Отвяжется через $daysString дней, если его не открыть',
       few: 'Отвяжется через $daysString дня, если его не открыть',
-      one: 'Отвяжется завтра, если его не открыть',
-      zero: 'Отвяжется сегодня, если его не открыть',
+      one: 'Отвяжется через $daysString день, если его не открыть',
     );
     return '$_temp0';
   }
@@ -10608,10 +10617,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo не смог сохранить свой ключ в вашей учётной записи Windows, поэтому парольная фраза остаётся.';
 
   @override
-  String get desktopBackupCardTitle => 'Держите резервную копию Kryfo';
+  String get desktopBackupCardTitle => 'Резервная копия время от времени';
 
   @override
-  String get desktopBackupCardLine => 'Ключ Kryfo хранит ваша учётная запись Windows на этом компьютере. Резервная копия Kryfo вернёт всё, если компьютер или учётную запись когда-нибудь сбросят.';
+  String get desktopBackupCardLine => 'Если что-то случится, резервная копия вернёт всё.';
 
   @override
   String get desktopBackupHint => 'Вернёт всё, если этот компьютер когда-нибудь сбросят.';
@@ -12053,4 +12062,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**жирный** _курсив_ ||спойлер||';
+
+  @override
+  String get backupTipPill => 'Время от времени делайте резервную копию, на всякий случай';
 }

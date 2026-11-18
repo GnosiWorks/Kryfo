@@ -8211,12 +8211,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => '¿Enviar este archivo?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '¿Enviar estos $count archivos?',
-      one: '¿Enviar este archivo?',
     );
     return '$_temp0';
   }
@@ -9423,6 +9425,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicesNotUsedYet => 'Aún sin usar';
 
   @override
+  String get devicesUnlinksToday => 'Se desvincula hoy si no lo abres';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Se desvincula mañana si no lo abres';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9431,8 +9439,6 @@ class AppLocalizationsEs extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Se desvincula en $daysString días si no lo abres',
-      one: 'Se desvincula mañana si no lo abres',
-      zero: 'Se desvincula hoy si no lo abres',
     );
     return '$_temp0';
   }
@@ -10478,10 +10484,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo no pudo guardar su clave con tu cuenta de Windows, así que la frase de contraseña se queda.';
 
   @override
-  String get desktopBackupCardTitle => 'Guarda una copia de seguridad de Kryfo';
+  String get desktopBackupCardTitle => 'Haz una copia de vez en cuando';
 
   @override
-  String get desktopBackupCardLine => 'Tu cuenta de Windows en este ordenador guarda la clave de Kryfo. Una copia de seguridad de Kryfo lo recupera todo si alguna vez se restablece el ordenador o la cuenta.';
+  String get desktopBackupCardLine => 'Si pasa algo, una copia de seguridad lo recupera todo.';
 
   @override
   String get desktopBackupHint => 'Lo recupera todo si alguna vez se restablece este ordenador.';
@@ -11922,4 +11928,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**negrita** _cursiva_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Haz una copia de seguridad de vez en cuando, por si pasa algo';
 }

@@ -156,6 +156,15 @@ func TestRefreshOnlyReviewedHosts(t *testing.T) {
 	}
 }
 
+// moat hands out one obfs4 line twice: it is kept once
+func TestRefreshDropsRepeats(t *testing.T) {
+	o4 := builtinBundled["obfs4"]
+	kept, ignored := acceptRefreshed(map[string][]string{"obfs4": append(append([]string{}, o4...), o4[0])})
+	if len(kept["obfs4"]) != len(o4) || ignored != 0 {
+		t.Errorf("kept %d of %d, ignored %d", len(kept["obfs4"]), len(o4), ignored)
+	}
+}
+
 func first(s string, _ bool) string { return s }
 
 func TestBridgeCacheRoundTrip(t *testing.T) {

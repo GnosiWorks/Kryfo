@@ -8210,12 +8210,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Diese Datei senden?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Diese $count Dateien senden?',
-      one: 'Diese Datei senden?',
     );
     return '$_temp0';
   }
@@ -9423,6 +9425,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicesNotUsedYet => 'Noch nicht benutzt';
 
   @override
+  String get devicesUnlinksToday => 'Wird heute getrennt, wenn du es nicht öffnest';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Wird morgen getrennt, wenn du es nicht öffnest';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9431,8 +9439,6 @@ class AppLocalizationsDe extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Wird in $daysString Tagen getrennt, wenn du es nicht öffnest',
-      one: 'Wird morgen getrennt, wenn du es nicht öffnest',
-      zero: 'Wird heute getrennt, wenn du es nicht öffnest',
     );
     return '$_temp0';
   }
@@ -10478,10 +10484,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo konnte seinen Schlüssel nicht bei deinem Windows-Konto ablegen, daher bleibt die Passphrase.';
 
   @override
-  String get desktopBackupCardTitle => 'Behalte ein Kryfo-Backup';
+  String get desktopBackupCardTitle => 'Mach ab und zu ein Backup';
 
   @override
-  String get desktopBackupCardLine => 'Dein Windows-Konto auf diesem Computer verwahrt den Schlüssel von Kryfo. Ein Kryfo-Backup bringt alles zurück, falls der Computer oder das Konto einmal zurückgesetzt wird.';
+  String get desktopBackupCardLine => 'Falls mal etwas passiert, bringt ein Backup alles zurück.';
 
   @override
   String get desktopBackupHint => 'Bringt alles zurück, falls dieser Computer einmal zurückgesetzt wird.';
@@ -11921,4 +11927,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**fett** _kursiv_ ||Spoiler||';
+
+  @override
+  String get backupTipPill => 'Mach ab und zu ein Backup, falls mal etwas passiert';
 }

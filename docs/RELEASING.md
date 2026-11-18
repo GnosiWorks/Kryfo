@@ -53,11 +53,13 @@ commit it as `X.Y.Z`. no tag yet.
 ## update notice
 
 copies from the site or github check https://kryfo.app/version.json once a
-day over tor. the file is signed with an ed25519 key kept offline.
+day over tor. the file is signed with an ed25519 key kept offline: the
+offline key (kryfo-version.key on the offline stick). `<stick>` below is
+where that stick is mounted.
 
 once, to make the key (outside any git tree, under a passphrase):
 
-    scripts/make-version-key.sh ~/offline/kryfo-version.pem
+    scripts/make-version-key.sh <stick>/kryfo-version.key
 
 it prints the public key: put it in `kVersionPubKeyB64` in
 mobile/lib/update_check.dart, in place of `kVersionKeyPlaceholder`.
@@ -67,8 +69,8 @@ pinned one.
 
 each release, after site/release.py has the new version in release.json:
 
-    scripts/sign-version.sh X.Y.Z ~/offline/kryfo-version.pem [site folder]
-    scripts/sign-version.sh --pubkey ~/offline/kryfo-version.pem
+    scripts/sign-version.sh X.Y.Z <stick>/kryfo-version.key [site folder]
+    scripts/sign-version.sh --pubkey <stick>/kryfo-version.key
 
 the second line has to print the key the app pins. the first writes
 static/version.json and version.json.sig into the site folder (site/ by
@@ -115,9 +117,10 @@ every crate its Cargo.lock names (libsignal's AGPL-3.0 ones, and the build
 scripts and their dependencies too), vendored with checksums, so it builds
 with `cargo build --offline` and nothing else. its README says how.
 
-release.sh writes SHA256SUMS (`repro/sums.sh`). put the windows installer and zip and the linux
-tarball into repro/out/ too, then `./sums.sh out X.Y.Z` adds SHA256SUMS-windows and
-SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` checks all three. `./sums-test.sh` tests it.
+release.sh writes SHA256SUMS (`repro/sums.sh`). put the windows installer (and the zip, if
+there is one) and the linux tarball into repro/out/ too, then `./sums.sh out X.Y.Z` adds
+SHA256SUMS-windows and SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` checks all three.
+each line is `<sha256>  <file name>`, as sha256sum writes it. `./sums-test.sh` tests it.
 
 ## version codes
 
@@ -167,7 +170,8 @@ it has to agree with the release:
   (whisper.lock's commit, v1.9.5; fdroiddata's `srclibs/whisper.cpp.yml` is `RepoType: git`,
   `Repo: https://github.com/ggml-org/whisper.cpp.git`), in `prebuild:`
   `KV_WHISPER_DIR=$$whisper.cpp$$ bash ../engine/voice/native/fetch-whisper.sh` (it checks the
-  checkout is the pinned commit and clean, then unpacks it with git archive), `scandelete:`
+  checkout holds the pinned commit, unpacks that commit with git archive, replace refs ignored,
+  and checks the files against the tree whisper.lock pins; the build.gradle files f-droid rewrites in the srclib do not matter), `scandelete:`
   `engine/voice/native/.third_party/whisper.cpp-d1be6fde11ac6e0407606b4e42fe72d34add8037/models`,
   `.../examples` and `.../bindings` (the test models, three gradle files and a package.json
   without a lock: fdroid scanner 2.4.5 flags nothing else, and the library builds the same

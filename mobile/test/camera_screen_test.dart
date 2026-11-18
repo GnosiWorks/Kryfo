@@ -948,4 +948,19 @@ void main() {
       await settle(t);
     }
   });
+
+  testWidgets('the camera clears the bars at every edge size', (t) async {
+    final sem = t.ensureSemantics();
+    for (final s in edgeSizesNoKeyboard) {
+      barsEdge(t, s);
+      plugin(t);
+      await t.pumpWidget(framed());
+      await settle(t);
+      expect(find.byType(Texture), findsOneWidget);
+      expectClearOfBars(t, reason: s.name);
+      await t.pumpWidget(const SizedBox());
+      await settle(t);
+    }
+    sem.dispose();
+  });
 }

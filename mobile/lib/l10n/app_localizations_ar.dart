@@ -8408,12 +8408,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'إرسال هذا الملف؟';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'إرسال هذه الملفات ($count)؟',
-      one: 'إرسال هذا الملف؟',
     );
     return '$_temp0';
   }
@@ -9636,6 +9638,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get devicesNotUsedYet => 'لم يُستخدم بعد';
 
   @override
+  String get devicesUnlinksToday => 'يُفصل اليوم إن لم تفتحه';
+
+  @override
+  String get devicesUnlinksTomorrow => 'يُفصل غدًا إن لم تفتحه';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9647,8 +9655,6 @@ class AppLocalizationsAr extends AppLocalizations {
       many: 'يُفصل بعد ⁨$daysString⁩ يومًا إن لم تفتحه',
       few: 'يُفصل بعد ⁨$daysString⁩ أيام إن لم تفتحه',
       two: 'يُفصل بعد يومين إن لم تفتحه',
-      one: 'يُفصل غدًا إن لم تفتحه',
-      zero: 'يُفصل اليوم إن لم تفتحه',
     );
     return '$_temp0';
   }
@@ -10709,10 +10715,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get desktopPassStaysWindows => 'تعذّر على Kryfo حفظ مفتاحه مع حسابك على Windows، لذا تبقى عبارة المرور.';
 
   @override
-  String get desktopBackupCardTitle => 'احتفظ بنسخة Kryfo الاحتياطية';
+  String get desktopBackupCardTitle => 'نسخة احتياطية بين حين وآخر';
 
   @override
-  String get desktopBackupCardLine => 'حسابك على Windows في هذا الحاسوب يحفظ مفتاح Kryfo. نسخة Kryfo الاحتياطية تعيد كل شيء إن أُعيد ضبط الحاسوب أو الحساب يومًا.';
+  String get desktopBackupCardLine => 'إن حدث أي طارئ، تعيد النسخة الاحتياطية كل شيء.';
 
   @override
   String get desktopBackupHint => 'تعيد كل شيء إن أُعيد ضبط هذا الحاسوب يومًا.';
@@ -12161,4 +12167,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fmtTipSamples => '**عريض** _مائل_ ||مخفي||';
+
+  @override
+  String get backupTipPill => 'اصنع نسخة احتياطية بين حين وآخر، تحسّبًا لأي طارئ';
 }
