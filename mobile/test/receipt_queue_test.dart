@@ -17,17 +17,22 @@ import 'package:kryfo/main.dart'
         kFrameReceipt,
         kFrameTries,
         useDatabasesForTest,
+        HaloEngine,
+        searchTables,
+        useEngineForTest,
         AppStateOutbox,
         AppStateRoute,
         AppStateReceive;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
+import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
 
 import 'arrival_fakes.dart';
 import 'mem_db.dart';
+import 'sqlite_ffi.dart';
 
 const _bob = 'bob-who-writes';
 const _carol = 'carol-elsewhere';
@@ -41,6 +46,20 @@ class _Rows extends HaloDb {
   Future<List<Map<String, Object?>>> unsentOutbox({
     Set<String> skip = const {},
   }) async => const [];
+}
+
+class _Sql extends HaloDb {
+  _Sql(this.s);
+  final SqliteMem s;
+  @override
+  Future<Database> open() async => s;
+}
+
+class _Engine implements HaloEngine {
+  @override
+  String myXPubkey() => 'x-me';
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
 Future<void> _person(MemDb mem, String id) => mem.insert('contacts', {
@@ -66,6 +85,18 @@ Future<void> _sent(MemDb mem, String uid, String peer) =>
       'delivered': 0,
     });
 
+// a message of ours in group g1, where bob and carol are members
+Future<void> _sentInGroup(MemDb mem, String uid) => mem.insert('messages', {
+  'peer_id': 'me',
+  'group_id': 'g1',
+  'direction': 'out',
+  'plaintext': 'text $uid',
+  'sent_at': 1,
+  'msg_uid': uid,
+  'sent': 1,
+  'delivered': 0,
+});
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory docs;
@@ -88,6 +119,20 @@ void main() {
     io = ArrivalIo();
     await _person(mem, _bob);
     await _person(mem, _carol);
+    await mem.insert('groups', {
+      'group_id': 'g1',
+      'name': 'Friends',
+      'created_at': 1,
+      'is_admin': 0,
+      'admin_id': 'someone-else',
+    });
+    for (final (i, m) in ['me', _bob, _carol].indexed) {
+      await mem.insert('group_members', {
+        'group_id': 'g1',
+        'halo_id': m,
+        'joined_at': i,
+      });
+    }
     final router = VaultRouter(ArrivalStore(), ArrivalSeal());
     await router.load();
     app = AppState(io: io, router: router)
@@ -225,5 +270,174 @@ void main() {
     );
     await arrive('c4', re);
     expect(delivered('o3'), 0);
+  });
+
+  test('a 1:1 reply naming a group message of ours ticks nothing', () async {
+    await _sentInGroup(mem, 'g-o1');
+    final re = await wrapMessage(
+      'about the group',
+      msgUid: 'in4',
+      replyTo: 'g-o1',
+      sender: asSender(_bob),
+    );
+    await arrive('c5', re);
+    expect(delivered('g-o1'), 0);
+  });
+
+  test('a reaction to a group message of ours ticks nothing', () async {
+    await _sentInGroup(mem, 'g-o2');
+    final like = await wrapMessage(
+      '',
+      reaction: const ReactionFrame(targetUid: 'g-o2', emoji: '👍'),
+      groupId: 'g1',
+      sender: asSender(_bob),
+    );
+    await arrive('c7', like);
+    // it landed, and still no tick
+    expect(mem.rows('reactions'), isNotEmpty);
+    expect(delivered('g-o2'), 0);
+  });
+
+  test('a reaction from someone else to our message to bob ticks '
+      'nothing', () async {
+    await _sent(mem, 'o5', _bob);
+    final like = await wrapMessage(
+      '',
+      reaction: const ReactionFrame(targetUid: 'o5', emoji: '👍'),
+      sender: asSender(_carol),
+    );
+    await arrive('c8', like, from: _carol);
+    expect(delivered('o5'), 0);
+  });
+
+  test('a reply naming their own message changes nothing', () async {
+    final hi = await wrapMessage(
+      'first',
+      msgUid: 'in6',
+      sender: asSender(_bob),
+    );
+    await arrive('c9', hi);
+    final before = {
+      ...mem.rows('messages').singleWhere((r) => r['msg_uid'] == 'in6'),
+    };
+    final re = await wrapMessage(
+      'and second',
+      msgUid: 'in7',
+      replyTo: 'in6',
+      sender: asSender(_bob),
+    );
+    await arrive('c10', re);
+    expect(
+      mem.rows('messages').singleWhere((r) => r['msg_uid'] == 'in6'),
+      before,
+    );
+  });
+
+  // a group message is filed only on sqlite: the map rows lack its queries
+  group('on sqlite', () {
+    final skip = SqliteMem.open() == null ? 'no sqlite on this host' : null;
+    late SqliteMem q;
+
+    setUp(() async {
+      if (skip != null) return;
+      useEngineForTest(_Engine());
+      q = SqliteMem.open(path: p.join(docs.path, 'halo.db'))!;
+      await appSchemaOn(q);
+      await searchTables(q, fresh: true);
+      for (final who in [_bob, _carol]) {
+        await q.insert('contacts', {
+          'halo_id': who,
+          'onion': '',
+          'xpub': 'x-$who',
+          'first_seen': 1,
+          'last_seen': 1,
+          'accepted': 1,
+          'back_paired': 1,
+        });
+      }
+      await q.insert('groups', {
+        'group_id': 'g1',
+        'name': 'Friends',
+        'created_at': 1,
+        'is_admin': 0,
+        'admin_id': 'someone-else',
+      });
+      for (final (i, m) in ['me', _bob, _carol].indexed) {
+        await q.insert('group_members', {
+          'group_id': 'g1',
+          'halo_id': m,
+          'joined_at': i,
+        });
+      }
+      final rows = _Sql(q);
+      useDatabasesForTest(rows, Session(rows));
+      final router = VaultRouter(ArrivalStore(), ArrivalSeal());
+      await router.load();
+      app = AppState(io: io, router: router)
+        ..myId = 'me'
+        ..sendModeForTest = 'fast';
+    });
+
+    tearDown(() async {
+      if (skip != null) return;
+      await q.close();
+    });
+
+    Future<int> tick(String uid) async =>
+        ((await q.rawQuery('SELECT delivered FROM messages WHERE msg_uid = ?', [
+              uid,
+            ])).single['delivered']
+            as int?) ??
+        0;
+
+    test('a group reply naming our 1:1 message ticks nothing', () async {
+      await q.insert('messages', {
+        'peer_id': _bob,
+        'direction': 'out',
+        'plaintext': 'text o4',
+        'sent_at': 1,
+        'msg_uid': 'o4',
+        'sent': 1,
+        'delivered': 0,
+      });
+      final re = await wrapMessage(
+        'in the group',
+        msgUid: 'in5',
+        groupId: 'g1',
+        replyTo: 'o4',
+        sender: asSender(_bob),
+      );
+      io.opens['c6'] = (_bob, re);
+      await app.receiveOnion(['c6']);
+      await settle();
+      // it was filed, so the tick was weighed and turned down
+      expect(
+        await q.rawQuery('SELECT 1 FROM messages WHERE msg_uid = ?', ['in5']),
+        hasLength(1),
+      );
+      expect(await tick('o4'), 0);
+    }, skip: skip);
+
+    test('and a 1:1 reply to it still ticks it', () async {
+      await q.insert('messages', {
+        'peer_id': _bob,
+        'direction': 'out',
+        'plaintext': 'text o6',
+        'sent_at': 1,
+        'msg_uid': 'o6',
+        'sent': 1,
+        'delivered': 0,
+      });
+      final re = await wrapMessage(
+        'got it',
+        msgUid: 'in8',
+        replyTo: 'o6',
+        sender: asSender(_bob),
+      );
+      io.opens['c11'] = (_bob, re);
+      await app.receiveOnion(['c11']);
+      await settle();
+      expect(await tick('o6'), 1);
+    }, skip: skip);
   });
 }

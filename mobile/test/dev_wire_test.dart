@@ -198,6 +198,7 @@ class _Phone extends DevTestDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {}
   // what the outbox took as sent
   final marked = <String>[];

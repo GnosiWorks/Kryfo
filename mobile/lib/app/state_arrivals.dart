@@ -731,8 +731,16 @@ extension AppStateArrivals on AppState {
       }
       // a reaction to a message of ours shows it reached them, whether or
       // not its receipt did
-      if (where.$2 == null) {
-        await db.markDelivered(r.targetUid, from: senderHaloId);
+      if (where.$2 == null && env.groupId == null) {
+        try {
+          await db.markDelivered(
+            r.targetUid,
+            from: senderHaloId,
+            oneToOne: true,
+          );
+        } catch (e) {
+          dlog('reaction: no tick (${e.runtimeType})');
+        }
       }
       await oweReplay(db, r, senderHaloId);
       changed();
@@ -1490,7 +1498,11 @@ extension AppStateArrivals on AppState {
     // whether or not its receipt did
     final quoted = env.replyTo;
     if (!isGroup && quoted != null && senderHaloId != myId) {
-      await db.markDelivered(quoted, from: senderHaloId);
+      try {
+        await db.markDelivered(quoted, from: senderHaloId, oneToOne: true);
+      } catch (e) {
+        dlog('reply: no tick (${e.runtimeType})');
+      }
     }
     // notification context: for groups, title = group name and body
     // prefixes the sender. payload uses "group:<id>" so tap-to-open can

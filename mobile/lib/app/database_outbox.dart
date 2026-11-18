@@ -445,10 +445,12 @@ mixin _OutboxRows {
   // a receipt from [from]: it ticks only a message of ours that went to
   // them, or one in a group they are a member of
   // [before]: only a row written before then
+  // [oneToOne]: only a row of ours in our 1:1 chat with them, never a group's
   Future<void> markDelivered(
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {
     final db = await open();
     final rows = await db.query(
@@ -462,6 +464,7 @@ mixin _OutboxRows {
         continue;
       }
       final g = r['group_id'] as String?;
+      if (oneToOne && g != null && g.isNotEmpty) continue;
       final ok = g == null || g.isEmpty
           ? r['peer_id'] == from
           : (await getGroupMembers(g)).contains(from);
