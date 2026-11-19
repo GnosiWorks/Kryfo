@@ -59,7 +59,7 @@ func TestTranslateCatalog(t *testing.T) {
 	}
 	// our mirror, over its onion
 	if !strings.HasPrefix(c.Base, "http://") || !strings.HasSuffix(c.Base, ".onion/models/") ||
-		len(c.Langs) != 32 {
+		len(c.Langs) != 40 {
 		t.Fatalf("%+v", c)
 	}
 	// one pack per direction, named by it, the size on the wire the padded one

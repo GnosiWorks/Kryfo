@@ -3909,6 +3909,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     String? quotedAuthor,
     StickerWire? quotedSticker,
   }) async {
+    // a menu reads its message's language afresh
+    _asked = null;
     for (final x in album?.present ?? [target]) {
       _touched(x);
     }
@@ -4336,28 +4338,49 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   }
 
   // any message with words, ours too, while translation runs: the menu's
-  // Translate is always there for it
-  bool _canAsk(_GMsg t) {
+  // Translate, hidden for one already in the language translations go into
+  // or in one the person reads
+  bool _canAsk(_GMsg t) => _menuAsk(t) != null;
+
+  // the message the open menu is for, so its size and rows read it once
+  (_GMsg, MenuAsk?)? _asked;
+
+  // a short message reads as the language its sender mostly writes here
+  MenuAsk? _menuAsk(_GMsg t) {
+    final was = _asked;
+    if (was != null && identical(was.$1, t)) return was.$2;
     final tr = _translation;
-    if (tr == null || t.sticker != null || t.text.isEmpty) return false;
-    if (!tr.hub.on || tr.hub.locked) return false;
+    MenuAsk? a;
     final w = _trText(t);
-    return w != null && w.trim().isNotEmpty;
+    if (tr != null &&
+        t.sticker == null &&
+        t.text.isNotEmpty &&
+        tr.hub.on &&
+        !tr.hub.locked &&
+        w != null &&
+        w.trim().isNotEmpty) {
+      a = tr.shown(trKeyOf(t.msgUid, t.came), w)
+          ? const MenuAsk(null, null)
+          : tr.menuAsk(w, [
+              for (final m in _messages)
+                if (m.direction == t.direction && m.sender == t.sender)
+                  ?_trText(m),
+            ]);
+    }
+    _asked = (t, a);
+    return a;
   }
 
-  // the menu's Translate: a short message reads as the language its
-  // sender mostly writes here
+  // the menu's Translate
   Future<void> _translateAsked(ChatTranslation tr, _GMsg t, String key) async {
     final words = _trText(t);
     if (words == null) return;
     if (tr.shown(key, words)) return askTranslate(context, tr, key, words);
-    final side = [
-      for (final m in _messages)
-        if (m.direction == t.direction && m.sender == t.sender) ?_trText(m),
-    ];
-    final o = tr.menuOffer(words, side);
+    final now = tr.offer(words);
+    final ask = _menuAsk(t) ?? MenuAsk(now?.seen, now);
+    final o = ask.offer;
     if (o == null) {
-      showHaloToast(context, l10n.translateFailed);
+      showHaloToast(context, notTranslated(ask.lang));
       return;
     }
     await askTranslate(context, tr, key, words, asked: o);

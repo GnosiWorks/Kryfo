@@ -9578,6 +9578,30 @@
   "@languageNamePl": {
     "description": "the name of Polish in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
   },
+  "languageNameJa": "Japanese",
+  "@languageNameJa": {
+    "description": "the name of Japanese in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameKo": "Korean",
+  "@languageNameKo": {
+    "description": "the name of Korean in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameBn": "Bengali",
+  "@languageNameBn": {
+    "description": "the name of Bengali in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameMy": "Burmese",
+  "@languageNameMy": {
+    "description": "the name of Burmese in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameUr": "Urdu",
+  "@languageNameUr": {
+    "description": "the name of Urdu in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameAm": "Amharic",
+  "@languageNameAm": {
+    "description": "the name of Amharic in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
   "languageLaterLine": "You can change this any time in settings.",
   "@languageLaterLine": {
     "description": "under the title of the language sheet during onboarding: the choice is not final"
@@ -11651,6 +11675,15 @@
   "translateFailed": "Couldn't translate",
   "@translateFailed": {
     "description": "under a message the translation library failed on; Try again follows it"
+  },
+  "translateNotAvailable": "Translation not available for {language} yet",
+  "@translateNotAvailable": {
+    "description": "toast when the menu's Translate is tapped on a message in a language no model reads yet",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
   },
   "translateFrom": "Translated from {language}",
   "@translateFrom": {
@@ -14982,6 +15015,15 @@
   "translateLineWaitsWifi": "Waiting for Wi-Fi to download {language}",
   "@translateLineWaitsWifi": {
     "description": "the line under a message while its packs wait for wi-fi (wi-fi only is on)",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      }
+    }
+  },
+  "translateLineNotYet": "Message translation not available yet for {language}",
+  "@translateLineNotYet": {
+    "description": "the quiet line under a message in a language kryfo can tell but has no translation pack for yet. no tap",
     "placeholders": {
       "language": {
         "type": "Object"

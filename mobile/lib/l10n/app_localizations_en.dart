@@ -7120,6 +7120,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageNamePl => 'Polish';
 
   @override
+  String get languageNameJa => 'Japanese';
+
+  @override
+  String get languageNameKo => 'Korean';
+
+  @override
+  String get languageNameBn => 'Bengali';
+
+  @override
+  String get languageNameMy => 'Burmese';
+
+  @override
+  String get languageNameUr => 'Urdu';
+
+  @override
+  String get languageNameAm => 'Amharic';
+
+  @override
   String get languageLaterLine => 'You can change this any time in settings.';
 
   @override
@@ -8659,6 +8677,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translateFailed => 'Couldn\'t translate';
+
+  @override
+  String translateNotAvailable(String language) {
+    return 'Translation not available for $language yet';
+  }
 
   @override
   String translateFrom(Object language) {
@@ -11054,6 +11077,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return 'Waiting for Wi-Fi to download $language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return 'Message translation not available yet for $language';
   }
 
   @override

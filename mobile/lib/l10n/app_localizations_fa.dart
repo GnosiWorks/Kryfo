@@ -7120,6 +7120,24 @@ class AppLocalizationsFa extends AppLocalizations {
   String get languageNamePl => 'لهستانی';
 
   @override
+  String get languageNameJa => 'ژاپنی';
+
+  @override
+  String get languageNameKo => 'کره‌ای';
+
+  @override
+  String get languageNameBn => 'بنگالی';
+
+  @override
+  String get languageNameMy => 'برمه‌ای';
+
+  @override
+  String get languageNameUr => 'اردو';
+
+  @override
+  String get languageNameAm => 'امهری';
+
+  @override
   String get languageLaterLine => 'هر وقت خواستید می‌توانید این را در تنظیمات تغییر دهید.';
 
   @override
@@ -8659,6 +8677,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get translateFailed => 'ترجمه نشد';
+
+  @override
+  String translateNotAvailable(String language) {
+    return 'ترجمه برای $language هنوز در دسترس نیست';
+  }
 
   @override
   String translateFrom(Object language) {
@@ -11043,6 +11066,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return 'در انتظار Wi-Fi برای دانلود $language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return 'ترجمهٔ پیام از $language هنوز در دسترس نیست';
   }
 
   @override

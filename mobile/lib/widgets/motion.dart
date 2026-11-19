@@ -475,7 +475,7 @@ class _TorWarmupGraphState extends State<TorWarmupGraph>
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: HaloType.sansFamily,
-                  fontFamilyFallback: HaloType.sansFallback,
+                  fontFamilyFallback: HaloType.sansFallbackNow,
                   fontSize: 11.5,
                   color: HaloColors.text,
                   height: 1.55,

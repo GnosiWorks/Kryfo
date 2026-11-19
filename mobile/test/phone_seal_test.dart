@@ -4,6 +4,7 @@
 // of the renaming losing nothing, and code outside dart reading sealed files
 // through memory. with the host engine the crypto is the app's own
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -543,7 +544,10 @@ void main() {
       final at = p.join(docs, 'media', 'vn_z.wav');
       final ogg = p.join(docs, 'media', 'vn_z.ogg');
       File(at).writeAsBytesSync(wav);
-      final ms = await encodeVoiceOgg(at, ogg);
+      // a chat's stop holds its screen, which no isolate can be handed
+      final port = ReceivePort();
+      addTearDown(port.close);
+      final ms = await encodeVoiceOgg(at, ogg, stop: () => port.hashCode == 0);
       expect(ms, greaterThan(1000));
       final disk = _raw(ogg);
       expect(isSealedHead(disk), isTrue);

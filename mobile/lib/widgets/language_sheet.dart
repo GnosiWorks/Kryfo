@@ -40,11 +40,18 @@ String languageNameHere(String tag) => switch (tag) {
   'hi' => l10n.languageNameHi,
   'fa' => l10n.languageNameFa,
   'ar' => l10n.languageNameAr,
+  'ja' => l10n.languageNameJa,
+  'ko' => l10n.languageNameKo,
+  'bn' => l10n.languageNameBn,
+  'my' => l10n.languageNameMy,
+  'ur' => l10n.languageNameUr,
+  'am' => l10n.languageNameAm,
   _ => kLanguageNames[tag] ?? tag,
 };
 
 // a letter each language is known by, drawn like the initial on an avatar.
-// upright where a slant would be faked (chinese, arabic, persian, hindi).
+// upright where a slant would be faked (chinese, japanese, korean, the
+// arabic script, hindi, bengali, burmese, amharic).
 const _glyph = <String, (String, bool)>{
   'en': ('&', true),
   // upright: a slanted ß in fraunces reads as a greek beta
@@ -59,11 +66,17 @@ const _glyph = <String, (String, bool)>{
   'tr': ('ş', true),
   'zh': ('简', false),
   'zh_Hant': ('繁', false),
+  'ja': ('あ', false),
+  'ko': ('한', false),
   'vi': ('ư', true),
   'id': ('ng', true),
   'hi': ('अ', false),
+  'bn': ('অ', false),
+  'my': ('မ', false),
+  'am': ('አ', false),
   'fa': ('پ', false),
   'ar': ('ض', false),
+  'ur': ('ے', false),
 };
 
 /// [fromSettings]: the switch takes the person back to their chats, and the

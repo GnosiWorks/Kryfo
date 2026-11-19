@@ -621,7 +621,7 @@ void main() {
   });
 
   group('big text', () {
-    final rtl = {'ar', 'fa'};
+    final rtl = {'ar', 'fa', 'ur'};
     for (final page in _pages) {
       testWidgets('${page.name}: titles wrap whole in every language', (
         t,

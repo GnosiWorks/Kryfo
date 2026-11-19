@@ -7080,6 +7080,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get languageNamePl => 'Tiếng Ba Lan';
 
   @override
+  String get languageNameJa => 'Tiếng Nhật';
+
+  @override
+  String get languageNameKo => 'Tiếng Hàn';
+
+  @override
+  String get languageNameBn => 'Tiếng Bengal';
+
+  @override
+  String get languageNameMy => 'Tiếng Miến Điện';
+
+  @override
+  String get languageNameUr => 'Tiếng Urdu';
+
+  @override
+  String get languageNameAm => 'Tiếng Amharic';
+
+  @override
   String get languageLaterLine => 'Bạn có thể đổi bất cứ lúc nào trong cài đặt.';
 
   @override
@@ -8612,6 +8630,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get translateFailed => 'Không dịch được';
+
+  @override
+  String translateNotAvailable(String language) {
+    return 'Chưa có bản dịch cho $language';
+  }
 
   @override
   String translateFrom(Object language) {
@@ -10995,6 +11018,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return 'Đang chờ Wi-Fi để tải $language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return 'Chưa hỗ trợ dịch tin nhắn từ $language';
   }
 
   @override

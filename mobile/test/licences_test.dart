@@ -383,6 +383,7 @@ void main() {
               as List<dynamic>;
       const lang = {
         'ar': 'Arabic',
+        'bn': 'Bengali',
         'de': 'German',
         'en': 'English',
         'es': 'Spanish',
@@ -391,11 +392,14 @@ void main() {
         'hi': 'Hindi',
         'id': 'Indonesian',
         'it': 'Italian',
+        'ja': 'Japanese',
+        'ko': 'Korean',
         'pl': 'Polish',
         'pt': 'Portuguese',
         'ru': 'Russian',
         'tr': 'Turkish',
         'uk': 'Ukrainian',
+        'ur': 'Urdu',
         'vi': 'Vietnamese',
         'zh': 'Chinese',
         'zh_hant': 'Traditional Chinese',
@@ -414,7 +418,7 @@ void main() {
       final rows = n.translation
           .where((p) => p.name.startsWith('Translation model, '))
           .toList();
-      expect(rows, hasLength(32));
+      expect(rows, hasLength(40));
       for (final l in lang.keys.where((l) => l != 'en')) {
         for (final name in [
           'Translation model, ${lang[l]} to English',

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- written by tool/arb_android.py from lib/l10n/app_my.arb -->
+<resources>
+    <string name="service_title">Kryfo ဖွင့်ထားသည်</string>
+    <string name="service_text">မက်ဆေ့ချ်များ ရောက်စေရန် သင့်ကုဒ်ဝှက်ထားသော လိုင်း ဖွင့်ထားသည်</string>
+    <string name="channel_name">ချိတ်ဆက်ထားခြင်း</string>
+    <string name="channel_description">ပိတ်ထားစဉ် ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်များ ရောက်စေရန် Kryfo ကို ချိတ်ဆက်ထားသည်။ ၎င်းကို ပိတ်လျှင် မက်ဆေ့ချ်ရောက်ခြင်း ရပ်မည်။</string>
+    <string name="icon_notes">မှတ်စုများ</string>
+    <string name="icon_weather">ရာသီဥတု</string>
+    <string name="icon_tasks">လုပ်ငန်းများ</string>
+    <string name="icon_news">သတင်း</string>
+    <string name="service_title_plain">အသက်ဝင်</string>
+</resources>

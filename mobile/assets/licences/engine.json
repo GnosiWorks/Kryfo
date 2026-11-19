@@ -12,7 +12,7 @@
   }
  ],
  "go": "1.26.9",
- "libtor": "7208897eae1d96552cb000ab1eda4a4ed9de805a2a64bb0af9b4495df5974788",
+ "libtor": "0839f9d5a197dd8b3cd154fc2ab36651e6fce3a455a0032e66bc89b6fd94b36c",
  "licences": [
   {
    "id": "Unlicense",
@@ -996,7 +996,7 @@
     59,
     60
    ],
-   "version": "0.4.9.15"
+   "version": "0.4.9.17"
   },
   {
    "licence": "Zlib",

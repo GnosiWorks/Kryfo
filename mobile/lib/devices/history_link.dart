@@ -174,8 +174,13 @@ class EngineHistoryWire implements HistoryWire {
 
   Future<Map<String, dynamic>> _ask(String op, Map<String, Object?> extra) {
     final args = {'onion': onion, 'key': keyHex, 'bind': bindHex, ...extra};
-    return Isolate.run(() => _call('HaloHistFetch', op, args));
+    return _fetchOff(op, args);
   }
+
+  static Future<Map<String, dynamic>> _fetchOff(
+    String op,
+    Map<String, Object?> args,
+  ) => Isolate.run(() => _call('HaloHistFetch', op, args));
 
   static void _check(Map<String, dynamic> j) {
     final err = j['err'] as String?;

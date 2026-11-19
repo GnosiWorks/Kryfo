@@ -2854,14 +2854,21 @@ class _ChatScreenState extends State<ChatScreen>
     final canTranslate = translation != null && trOffer != null;
     // any message with words, ours too, while translation runs: Translate
     // is always there for it
-    final canAsk =
+    // hidden for one already in the language translations go into, or in
+    // one the person reads
+    final ask =
         translation != null &&
-        trText != null &&
-        trText.trim().isNotEmpty &&
-        !welcome &&
-        target.sticker == null &&
-        translation.hub.on &&
-        !translation.hub.locked;
+            trText != null &&
+            trText.trim().isNotEmpty &&
+            !welcome &&
+            target.sticker == null &&
+            translation.hub.on &&
+            !translation.hub.locked
+        ? (translation.shown(trKey, trText)
+              ? const MenuAsk(null, null)
+              : translation.menuAsk(trText, _sideTexts(target)))
+        : null;
+    final canAsk = ask != null;
     // a voice note copies its words while they show, as a text would
     final heard = target.msgUid != null && isVoiceName(target.fileName)
         ? _transcripts?.shownText(target.msgUid!)
@@ -3034,14 +3041,19 @@ class _ChatScreenState extends State<ChatScreen>
             _pick(target);
           },
         ),
-      if (canTranslate || canAsk)
+      if (translation != null && (canTranslate || canAsk))
         MenuAction(
           icon: Icons.translate_rounded,
           label: translation.shown(trKey, trText!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () => dismiss(
-            then: () => _translateAsked(translation, target, trKey, trText),
+            then: () => _translateAsked(
+              translation,
+              trKey,
+              trText,
+              ask ?? MenuAsk(trOffer?.seen, trOffer),
+            ),
           ),
         ),
       // the translate line's own menu, in rows of their
@@ -3491,22 +3503,24 @@ class _ChatScreenState extends State<ChatScreen>
     unawaited(_sendUnsendFrame(uid));
   }
 
-  // the menu's Translate: a short message reads as the language its side
-  // of the chat mostly writes in
+  // a short message reads as the language its side of the chat mostly
+  // writes in
+  List<String> _sideTexts(_Msg t) => [
+    for (final m in _messages)
+      if (m.direction == t.direction && m.sticker == null) m.text,
+  ];
+
+  // the menu's Translate
   Future<void> _translateAsked(
     ChatTranslation tr,
-    _Msg t,
     String key,
     String words,
+    MenuAsk? ask,
   ) async {
     if (tr.shown(key, words)) return askTranslate(context, tr, key, words);
-    final side = [
-      for (final m in _messages)
-        if (m.direction == t.direction && m.sticker == null) m.text,
-    ];
-    final o = tr.menuOffer(words, side);
+    final o = ask?.offer;
     if (o == null) {
-      showHaloToast(context, l10n.translateFailed);
+      showHaloToast(context, notTranslated(ask?.lang));
       return;
     }
     await askTranslate(context, tr, key, words, asked: o);

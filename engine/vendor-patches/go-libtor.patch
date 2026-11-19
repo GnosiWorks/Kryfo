@@ -1,3 +1,18 @@
+diff -ruN a/build/wrap.go b/build/wrap.go
+--- a/build/wrap.go	2026-11-19 01:59:59.734381200 +0100
++++ b/build/wrap.go	2026-11-19 01:59:59.734381200 +0100
+@@ -721,8 +721,9 @@
+ 	numver := regexp.MustCompile("AC_DEFINE\\(NUMERIC_VERSION, (0x[0-9a-z]{8}),").FindSubmatch(conf)[1]
+ 	strver := regexp.MustCompile("AC_INIT\\(libevent,(.+)\\)").FindSubmatch(conf)[1]
+ 
+-	// Hook the make system and gather the needed sources
+-	maker := exec.Command("make", "--dry-run", "libevent.la")
++	// Hook the make system and gather the needed sources. right after the
++	// install nothing may be stale, so ask what a changed config.h rebuilds
++	maker := exec.Command("make", "--dry-run", "-W", "config.h", "libevent.la")
+ 	maker.Dir = tgtf
+ 
+ 	out, err := maker.CombinedOutput()
 diff -ruN a/builddeps/libevent/usr/local/include/event2/event-config.h b/builddeps/libevent/usr/local/include/event2/event-config.h
 --- a/builddeps/libevent/usr/local/include/event2/event-config.h	2026-09-28 20:18:18.970277200 +0200
 +++ b/builddeps/libevent/usr/local/include/event2/event-config.h	2026-09-28 20:13:01.450277200 +0200

@@ -347,6 +347,15 @@ void main() {
     ];
   }
 
+  // what was held goes on its own after drainOutbox: wait for the hold to
+  // empty, not a fixed time
+  Future<void> heldGone() async {
+    for (var i = 0; i < 500; i++) {
+      if ((await s.query('own_answers_held')).isEmpty) return;
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+  }
+
   List<Map<String, Object?>> refusals() => [
     for (final (k, c, a) in told.ops)
       if (k == 'answer') {'c': c, ...a},
@@ -688,7 +697,7 @@ void main() {
       expect(await s.query('own_answers_held'), hasLength(1));
       app.quietMarkedForTest = false;
       await app.drainOutbox();
-      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await heldGone();
       expect((await rows('u-d')).single['direction'], 'out');
       expect(await s.query('own_answers_held'), isEmpty);
       expect(
@@ -799,7 +808,7 @@ void main() {
       });
       app.quietMarkedForTest = false;
       await app.drainOutbox();
-      await Future<void>.delayed(const Duration(milliseconds: 120));
+      await heldGone();
       expect(await rows('u-gone'), isEmpty);
       final sent = [
         for (final x in await wired('answered'))
@@ -1256,7 +1265,7 @@ void main() {
       app.quietMarkedForTest = false;
       told.listed = const [];
       await app.drainOutbox();
-      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await heldGone();
       expect(await rows('u-h1'), isEmpty);
       expect(await s.query('own_answers_held'), isEmpty);
       told.listed = const [(id: 4, key: 'k', reg: 1)];
@@ -1264,7 +1273,7 @@ void main() {
       expect(await answer('p:bob', {'u': 'u-h2', 'm': 'later'}), isTrue);
       app.quietMarkedForTest = false;
       await app.drainOutbox();
-      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await heldGone();
       expect((await rows('u-h2')).single['direction'], 'out');
       expect(io.sent.where((x) => x.$2.contains('u-h1')), isEmpty);
     }, skip: skip);
@@ -1359,16 +1368,19 @@ void main() {
         'ct': 2,
       };
       // a contact's files left unfinished, the oldest long ago
-      for (var i = 0; i < 500; i++) {
-        await s.insert('media_chunks', {
-          'media_id': 'old-$i',
-          'idx': 0,
-          'slice': 'AAAA',
-          'total': 2,
-          'at': i,
-          'sender': 'bob',
-        });
-      }
+      // one commit for the lot: a file db syncs each one on its own
+      await s.transaction((_) async {
+        for (var i = 0; i < 500; i++) {
+          await s.insert('media_chunks', {
+            'media_id': 'old-$i',
+            'idx': 0,
+            'slice': 'AAAA',
+            'total': 2,
+            'at': i,
+            'sender': 'bob',
+          });
+        }
+      });
       for (var i = 0; i < 4; i++) {
         expect(await answer('p:$old', first('u-half$i')), isTrue);
       }
@@ -1405,7 +1417,7 @@ void main() {
       expect(await s.query('own_answers_held'), hasLength(1));
       app.quietMarkedForTest = false;
       await app.drainOutbox();
-      await Future<void>.delayed(const Duration(milliseconds: 120));
+      await heldGone();
       expect(await rows('u-held'), hasLength(1));
       expect(await s.query('own_answers_held'), isEmpty);
     }, skip: skip);
@@ -1421,15 +1433,17 @@ void main() {
       };
       Future<void> fill(int to) async {
         final n = (await s.query('own_answers_held')).length;
-        for (var i = n; i < to; i++) {
-          await s.insert('own_answers_held', {
-            'uid': 'w$to-$i',
-            'chat': 'p:bob',
-            'frame': '{}',
-            'dev': 4,
-            'dkey': 'k',
-          });
-        }
+        await s.transaction((_) async {
+          for (var i = n; i < to; i++) {
+            await s.insert('own_answers_held', {
+              'uid': 'w$to-$i',
+              'chat': 'p:bob',
+              'frame': '{}',
+              'dev': 4,
+              'dkey': 'k',
+            });
+          }
+        });
       }
 
       app.quietMarkedForTest = true;
@@ -1541,15 +1555,17 @@ void main() {
       app.quietMarkedForTest = true;
       expect(await answer('p:$old', part('u-g', 0, ct: 3)), isTrue);
       expect(await answer('p:$old', part('u-g', 1, ct: 3)), isTrue);
-      for (var i = 2; i < 520; i++) {
-        await s.insert('own_answers_held', {
-          'uid': 'w$i',
-          'chat': 'p:bob',
-          'frame': '{}',
-          'dev': 4,
-          'dkey': 'k',
-        });
-      }
+      await s.transaction((_) async {
+        for (var i = 2; i < 520; i++) {
+          await s.insert('own_answers_held', {
+            'uid': 'w$i',
+            'chat': 'p:bob',
+            'frame': '{}',
+            'dev': 4,
+            'dkey': 'k',
+          });
+        }
+      });
       expect(await answer('p:$old', part('u-g', 2, ct: 3)), isFalse);
       expect(heard('u-g'), [kAnswerNotInbox]);
       await s.delete('own_answers_held', where: "frame = '{}'");
@@ -1579,16 +1595,18 @@ void main() {
         'k': 'own_media_open:u-lost',
         'v': 'p:$old',
       });
-      for (var i = 0; i < 500; i++) {
-        await s.insert('media_chunks', {
-          'media_id': 'c-$i',
-          'idx': 0,
-          'slice': 'AAAA',
-          'total': 2,
-          'at': 10 + i,
-          'sender': 'bob',
-        });
-      }
+      await s.transaction((_) async {
+        for (var i = 0; i < 500; i++) {
+          await s.insert('media_chunks', {
+            'media_id': 'c-$i',
+            'idx': 0,
+            'slice': 'AAAA',
+            'total': 2,
+            'at': 10 + i,
+            'sender': 'bob',
+          });
+        }
+      });
       expect(await answer('p:$old', part('u-next', 0)), isTrue);
       expect(
         await s.query('media_chunks', where: "media_id = 'u-lost'"),
@@ -1615,15 +1633,17 @@ void main() {
         'dev': 5,
         'dkey': 'k5',
       });
-      for (var i = 0; i < 446; i++) {
-        await s.insert('own_answers_held', {
-          'uid': 'w$i',
-          'chat': 'p:bob',
-          'frame': '{}',
-          'dev': 4,
-          'dkey': 'k',
-        });
-      }
+      await s.transaction((_) async {
+        for (var i = 0; i < 446; i++) {
+          await s.insert('own_answers_held', {
+            'uid': 'w$i',
+            'chat': 'p:bob',
+            'frame': '{}',
+            'dev': 4,
+            'dkey': 'k',
+          });
+        }
+      });
       expect(await answer('p:$old', part('u-own', 1)), isFalse);
       final left = [
         for (final r in await s.query('own_answers_held'))
@@ -1655,15 +1675,17 @@ void main() {
         'room', () async {
       app.quietMarkedForTest = true;
       expect(await answer('p:$old', part('u-w', 0, ct: 3)), isTrue);
-      for (var i = 1; i < 448; i++) {
-        await s.insert('own_answers_held', {
-          'uid': 'w$i',
-          'chat': 'p:bob',
-          'frame': '{}',
-          'dev': 4,
-          'dkey': 'k',
-        });
-      }
+      await s.transaction((_) async {
+        for (var i = 1; i < 448; i++) {
+          await s.insert('own_answers_held', {
+            'uid': 'w$i',
+            'chat': 'p:bob',
+            'frame': '{}',
+            'dev': 4,
+            'dkey': 'k',
+          });
+        }
+      });
       expect(await answer('p:$old', part('u-w', 1, ct: 3)), isFalse);
       expect(heard('u-w'), [kAnswerNotInbox]);
       expect(await answer('p:$old', {'u': 'u-words', 'm': 'still'}), isTrue);

@@ -50,10 +50,10 @@ on a 32-bit phone, settings > transport: tor leaves "starting" and reaches
 
 reported upstream to alexballas/go-libtor.
 
-## go-libtor: tor 0.4.9.15
+## go-libtor: tor 0.4.9.17
 
 go-libtor v1.0.8 ships tor 0.4.9.12. `vendor-patches/tor.patch` moves its
-tor to tor-0.4.9.15 (4d8efff53a86670bcda1847b5ab28d2701e6034f, the signed
+tor to tor-0.4.9.17 (a00b3e0bd288e9ae8eada8af2258a3002dfab6ff, the signed
 tag's commit), and vendor.sh applies it after go-libtor.patch. it changes
 `linux/tor/src/**`, the version strings in `tor_config/orconfig.*.h`,
 `tor_config/micro-revision.i`, the tor line of `lock.json` and the readme's
@@ -74,6 +74,21 @@ to redo it for a newer tor, or drop it once go-libtor ships one:
     # copy tor/LICENSE and tor/src/{app,core,ext,feature,lib,trunnel} files
     # that go-libtor vendors over a copy of the module, keep byteorder.h,
     # set the version strings, then diff -ruN against the module
+
+## go-libtor: the generator
+
+go-libtor.patch also changes one line of `build/wrap.go`, which is never
+compiled into the engine. after its `make install` of libevent the
+generator lists libevent's objects with `make --dry-run libevent.la`, and
+that lists them only when make finds something stale, which depends on
+whether configure wrote `config.h` and `stamp-h1` in the same mtime tick.
+when it did, the list is empty and the generator stops. the patch asks
+`make --dry-run -W config.h libevent.la`, what a changed config.h would
+rebuild, which lists every object every time.
+
+`repro/wrap-check.sh` runs the generator on the module plus go-libtor.patch
+with the committed lock.json and compares its tor sources and wrappers with
+vendor/ (see repro/README.md).
 
 go-libtor's process types come from its own copy of bine's process package
 (github.com/alexballas/bine). tor_process.go hands them to cretz/bine, which
