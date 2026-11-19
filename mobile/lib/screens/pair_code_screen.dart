@@ -53,14 +53,16 @@ class _PairCodeScreenState extends State<PairCodeScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-              child: Row(
+              // the second goes under the first when large text needs it
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   _Tab(
                     label: l10n.pairCodeShowACode,
                     on: _sharing,
                     onTap: () => setState(() => _sharing = true),
                   ),
-                  const SizedBox(width: 8),
                   _Tab(
                     label: l10n.pairCodeEnterOne,
                     on: !_sharing,
