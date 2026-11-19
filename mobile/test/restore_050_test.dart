@@ -297,6 +297,8 @@ void main() {
       // what the file carries applies
       final s = await store();
       expect(s['halo.db.passphrase'], _keys['everyday']);
+      // the held key goes once every step is done
+      expect(s.keys, isNot(contains('halo.db.passphrase.next')));
       expect(s['onboarding_done'], 'true');
       expect(s['my_handle'], 'quietmaple');
       expect(s['my_handle_name'], 'Quiet');
@@ -368,6 +370,58 @@ void main() {
       await restart.close();
     });
   }
+
+  test('a restore cut between its files and its key opens on the next '
+      'start, and marks the sessions it brought', () async {
+    if (skip()) return;
+    // the phone's own key, unlike the file's (no cipher on the host: only
+    // which key is kept tells)
+    await secureStore.write(key: 'halo.db.passphrase', value: 'ab' * 32);
+    final cut = Directory.systemTemp.createTempSync('restore_cut');
+    addTearDown(() => cut.deleteSync(recursive: true));
+    late Map<String, String> store0;
+    late Map<String, Object> prefs0;
+    // the phone as a kill leaves it: files and both stores as they were
+    restoreCutForTest = () async {
+      for (final e in docs.listSync(recursive: true)) {
+        final to = p.join(cut.path, p.relative(e.path, from: docs.path));
+        if (e is Directory) Directory(to).createSync(recursive: true);
+        if (e is File) {
+          File(to).parent.createSync(recursive: true);
+          e.copySync(to);
+        }
+      }
+      // a copy: the stand-in hands out its own map
+      store0 = {...await secureStore.readAll()};
+      final prefs = await SharedPreferences.getInstance();
+      prefs0 = {for (final k in prefs.getKeys()) k: prefs.get(k)!};
+    };
+    addTearDown(() => restoreCutForTest = null);
+    await restoreBackupFile(
+      backup('everyday.backup'),
+      _pass,
+      own: own,
+      lock: lock,
+    );
+    expect(store0['halo.db.passphrase'], 'ab' * 32);
+    expect(store0['halo.db.passphrase.next'], isNotNull);
+    expect(prefs0[kSessionsRestoredPref], isNot(true));
+
+    // the next start, on what the kill left
+    m.setMockMethodCallHandler(paths, (_) async => cut.path);
+    FlutterSecureStorage.setMockInitialValues(store0);
+    SharedPreferences.setMockInitialValues(prefs0);
+    final restart = HaloDb();
+    useDatabasesForTest(restart, Session(restart));
+    await restart.open();
+    expect((await restart.loadIdentity())!['id'], _me);
+    final s = await store();
+    expect(s['halo.db.passphrase'], _keys['everyday']);
+    expect(s.keys, isNot(contains('halo.db.passphrase.next')));
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(kSessionsRestoredPref), isTrue);
+    await restart.close();
+  });
 
   test('the sessions go on after a restore', () async {
     if (skip()) return;
