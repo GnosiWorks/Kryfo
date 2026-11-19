@@ -1506,6 +1506,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatClear => 'साफ़ करें';
 
   @override
+  String get chatClearChatTitle => 'चैट साफ़ करें';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name के लिए भी साफ़ करें';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'सिर्फ़ आपके लिए साफ़ करें?';
+
+  @override
+  String get chatClearForBoth => 'आप दोनों के लिए साफ़ करें?';
+
+  @override
+  String get chatClearNeedsLatest => 'दूसरी तरफ़ Kryfo का नया संस्करण चाहिए';
+
+  @override
   String get chatBlockThisContact => 'इस संपर्क को ब्लॉक करें?';
 
   @override

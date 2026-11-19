@@ -2572,6 +2572,36 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get chatClear;
 
+  /// widgets/confirm_sheet.dart: clear chat sheet title, 1:1 chats
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get chatClearChatTitle;
+
+  /// widgets/confirm_sheet.dart: clear chat checkbox, name is the contact's three words
+  ///
+  /// In en, this message translates to:
+  /// **'Also clear for {name}'**
+  String chatClearAlsoFor(String name);
+
+  /// widgets/confirm_sheet.dart: clear chat line, box unticked
+  ///
+  /// In en, this message translates to:
+  /// **'Clear only for you?'**
+  String get chatClearOnlyYou;
+
+  /// widgets/confirm_sheet.dart: clear chat line, box ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Clear for both of you?'**
+  String get chatClearForBoth;
+
+  /// widgets/confirm_sheet.dart: under the disabled clear chat checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the latest Kryfo on their side'**
+  String get chatClearNeedsLatest;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:

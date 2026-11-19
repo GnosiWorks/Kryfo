@@ -158,6 +158,7 @@ import '../main.dart'
         deviceReplyLine,
         deviceSealOutcome,
         ownClearLine,
+        ownChatEndsHere,
         ownBlockLine,
         engine,
         sendFirstContactNoted,
@@ -198,6 +199,7 @@ import '../main.dart'
         AppStateVoice,
         AppStateDevchat,
         AppStatePairing,
+        AppStateClear,
         AppStateRefresh;
 import '../widgets/reconnect_valve.dart';
 import '../widgets/press_scale.dart';
@@ -7543,18 +7545,23 @@ class _ChatScreenState extends State<ChatScreen>
     _loadWall();
   }
 
+  // "Clear chat": mine alone, or theirs too when the box is ticked
   Future<void> _clearConversation() async {
-    final confirm = await showConfirmSheet(
+    final offer = await appState.clearOfferOf(widget.peerHaloId);
+    if (!mounted) return;
+    final both = await showClearChatSheet(
       context,
-      title: l10n.chatClearThisConversation,
-      line: ownClearLine(group: false),
-      yes: l10n.chatClear,
-      keep: l10n.commonCancel,
+      name: widget.peerHaloId,
+      box: offer.shown,
+      canBoth: offer.peerCan,
+      // a computer's own clear says it stays on the computer
+      onlyLine: ownChatEndsHere
+          ? ownClearLine(group: false)
+          : l10n.chatClearOnlyYou,
     );
-    if (confirm != true) return;
+    if (both == null) return;
     HapticFeedback.selectionClick();
-    await session.clearConversation(widget.peerHaloId);
-    await appState.refreshContacts();
+    await appState.clearChat(widget.peerHaloId, both: both);
     if (!mounted) return;
     setState(() {
       _messages.clear();

@@ -1539,6 +1539,23 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatClear => 'Wyczyść';
 
   @override
+  String get chatClearChatTitle => 'Wyczyść czat';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Wyczyść też dla $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Wyczyścić tylko dla ciebie?';
+
+  @override
+  String get chatClearForBoth => 'Wyczyścić dla was obojga?';
+
+  @override
+  String get chatClearNeedsLatest => 'Wymaga najnowszego Kryfo po drugiej stronie';
+
+  @override
   String get chatBlockThisContact => 'Zablokować ten kontakt?';
 
   @override

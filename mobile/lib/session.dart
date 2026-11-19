@@ -18,7 +18,8 @@ import 'devchat/support.dart' show SupportChats;
 import 'devices/own_sync.dart' show OwnChat, kOwnNotes, ownNoted;
 import 'dlog.dart';
 import 'drafts.dart' show KeptDraft;
-import 'main.dart' show ChatHit, HaloDb, kFrameReaction, kFrameUnsend, wallKey;
+import 'main.dart'
+    show ChatHit, HaloDb, kFrameClear, kFrameReaction, kFrameUnsend, wallKey;
 import 'media_send.dart' show cancelMediaSend, mediaInflight;
 import 'polls.dart' show PollSpec, PollVote;
 import 'scam_prefs.dart' show loadScamShieldOn;
@@ -269,6 +270,11 @@ class Session {
     await d.clearConversation(peerId);
     _ownTell(d, 'clear', (id: peerId, group: false), {'t': _now()});
   }
+
+  /// a clear for both of [peerId]'s chat taken on [d]: my devices clear
+  /// theirs up to [t], not up to now
+  void tellClearUpTo(HaloDb d, String peerId, int t) =>
+      _ownTell(d, 'clear', (id: peerId, group: false), {'t': t});
 
   Future<void> clearKeyChanged(String haloId) =>
       _ofPeer(haloId).clearKeyChanged(haloId);
@@ -876,6 +882,15 @@ class Session {
   // an unsend's message is gone already: its chat's container keeps it
   Future<void> queueUnsend(String msgUid, String peerId) =>
       _ofPeer(peerId).queueFrame(msgUid, kFrameUnsend, peerId, '');
+  // a clear for both, made at [at]: every copy of it says that time
+  Future<void> queueClear(String id, String peerId, String theirs, int at) =>
+      _ofPeer(peerId).queueFrame(
+        id,
+        kFrameClear,
+        peerId,
+        theirs,
+        madeAt: at,
+      );
   Future<void> queueReaction(
     String msgUid,
     String peerId,

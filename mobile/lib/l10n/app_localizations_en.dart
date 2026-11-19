@@ -1506,6 +1506,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatClear => 'Clear';
 
   @override
+  String get chatClearChatTitle => 'Clear chat';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Also clear for $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Clear only for you?';
+
+  @override
+  String get chatClearForBoth => 'Clear for both of you?';
+
+  @override
+  String get chatClearNeedsLatest => 'Needs the latest Kryfo on their side';
+
+  @override
   String get chatBlockThisContact => 'Block this contact?';
 
   @override

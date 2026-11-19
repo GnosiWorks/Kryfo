@@ -857,11 +857,45 @@ extension AppStateArrivals on AppState {
       notifyListeners();
       return to;
     }
+    // a clear for both of our 1:1 chat (clear_chat.dart): nothing else in
+    // the frame counts, and it is never answered
+    if (env.clear != null) {
+      if (await _applyClear(
+        senderHaloId,
+        env,
+        db,
+        arrivedAt: arrivedAt,
+        support: support.on,
+      )) {
+        changed();
+      }
+      return to;
+    }
     // a data message, 1:1 or group
     final blockedKey = env.msgUid ?? env.mediaId;
     if (blockedKey != null &&
         await db.droppedWhileBlocked(senderHaloId, blockedKey)) {
       dlog('recv: written while they were blocked, dropped');
+      return to;
+    }
+    // written before a clear between us and landing only now: it stays out
+    // here as it went there
+    if (env.groupId == null &&
+        await _clearKeepsOut(
+          senderHaloId,
+          env,
+          db,
+          mapped: writtenAtOf(
+            env.writtenAt,
+            wrapped: wrappedAt,
+            reached: reached,
+            came: arrivedAt ?? DateTime.now().millisecondsSinceEpoch,
+          ),
+        )) {
+      final u = env.msgUid;
+      if (u != null && env.chunkIndex == null) {
+        unawaited(_sendDeliveryReceipt(senderHaloId, u));
+      }
       return to;
     }
     final isGroup = env.groupId != null;

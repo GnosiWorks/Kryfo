@@ -8,6 +8,7 @@ import 'package:crypto/crypto.dart';
 import 'album.dart' show AlbumTag, kFileSetWire;
 import 'bidi_safe.dart';
 import 'chat_shots.dart' show ShotsWord, kShotsWire;
+import 'clear_chat.dart' show ClearFrame, kClearWire;
 import 'dlog.dart';
 import 'file_drop.dart' show DropFrame, kDropWire;
 import 'format/format_spans.dart';
@@ -52,6 +53,7 @@ class UnwrappedMessage {
   final GroupControl? groupControl; // 'gc' field: present on group control msgs
   final String? imageB64; // 'i' field: base64-encoded compressed jpeg
   final String? unsend; // 'un' field: recalled msg_uid
+  final ClearFrame? clear; // 'cl': the sender cleared our 1:1 chat for both
   final String? fileB64; // 'f' field: base64 file bytes
   final String? fileName; // 'fn' field: original display name
   final bool voice; // 'vo' field: true when the file is a voice note
@@ -147,6 +149,7 @@ class UnwrappedMessage {
     this.groupControl,
     this.imageB64,
     this.unsend,
+    this.clear,
     this.fileB64,
     this.fileName,
     this.voice = false,
@@ -467,6 +470,7 @@ Future<String> wrapMessage(
   GroupControl? groupControl,
   String? imageB64,
   String? unsend,
+  ClearFrame? clear,
   PinFrame? pin,
   String? fileB64,
   String? fileName,
@@ -544,7 +548,8 @@ Future<String> wrapMessage(
       plain.isNotEmpty &&
       reaction == null &&
       edit == null &&
-      unsend == null) {
+      unsend == null &&
+      clear == null) {
     final fm = spansToWire(await fmLook(msgUid, plain) ?? const []);
     if (fm != null) body[kFormatWire] = fm;
   }
@@ -569,6 +574,7 @@ Future<String> wrapMessage(
   if (replyTo != null) body['q'] = replyTo;
   if (imageB64 != null) body['i'] = imageB64;
   if (unsend != null) body['un'] = unsend;
+  if (clear != null) body[kClearWire] = clear.toWire();
   if (deliveredUid != null) body['dr'] = deliveredUid;
   if (need != null) body['nd'] = need.toJson();
   if (canResend) body['cr'] = 1;
@@ -723,6 +729,7 @@ UnwrappedMessage unwrapMessage(String wrapped) {
       groupControl: gc,
       imageB64: json['i'] as String?,
       unsend: json['un'] as String?,
+      clear: ClearFrame.fromWire(json[kClearWire]),
       deliveredUid: json['dr'] as String?,
       need: NeedFrame.fromJson(json['nd']),
       canResend: json['cr'] == 1,

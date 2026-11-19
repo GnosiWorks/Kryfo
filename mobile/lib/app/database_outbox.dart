@@ -78,8 +78,10 @@ mixin _OutboxRows {
     String msgUid,
     String kind,
     String peerId,
-    String body,
-  ) async {
+    String body, {
+    // when it was made, if not now: a clear's point rides on it
+    int? madeAt,
+  }) async {
     final db = await open();
     await db.transaction((t) async {
       // a message taken back has nothing left to edit, pin or react to
@@ -92,7 +94,7 @@ mixin _OutboxRows {
           );
         }
       }
-      final at = DateTime.now().millisecondsSinceEpoch;
+      final at = madeAt ?? DateTime.now().millisecondsSinceEpoch;
       await t.insert('frames_out', {
         'msg_uid': msgUid,
         'kind': kind,

@@ -33,6 +33,8 @@ const kCapPqRestart = 'pq';
 const kCapSpoilers = 'sv';
 // 'gp': it takes a group's photo (group_photo.dart)
 const kCapGroupPhoto = 'gp';
+// 'cc': it takes a clear for both of a 1:1 chat (clear_chat.dart)
+const kCapClear = 'cc';
 
 /// the word of a phone that reads device lists and per-device copies
 /// (linked devices). never in [kMyCaps]: [myCaps] adds it with the switch on
@@ -45,6 +47,7 @@ const kKnownCaps = {
   kCapPqRestart,
   kCapSpoilers,
   kCapGroupPhoto,
+  kCapClear,
 };
 const kMyCaps = [
   kCapGroupShots,
@@ -54,6 +57,7 @@ const kMyCaps = [
   kCapPqRestart,
   kCapSpoilers,
   kCapGroupPhoto,
+  kCapClear,
 ];
 
 // a list longer than this is no phone's, and is read as none

@@ -1491,6 +1491,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatClear => '清空';
 
   @override
+  String get chatClearChatTitle => '清空聊天';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '同时为 $name 清空';
+  }
+
+  @override
+  String get chatClearOnlyYou => '仅为你清空？';
+
+  @override
+  String get chatClearForBoth => '为你们双方清空？';
+
+  @override
+  String get chatClearNeedsLatest => '需要对方使用最新版 Kryfo';
+
+  @override
   String get chatBlockThisContact => '屏蔽这位联系人？';
 
   @override
@@ -13341,6 +13358,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatClear => '清空';
+
+  @override
+  String get chatClearChatTitle => '清空對話';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '同時為 $name 清空';
+  }
+
+  @override
+  String get chatClearOnlyYou => '只為你清空嗎？';
+
+  @override
+  String get chatClearForBoth => '為你們雙方清空嗎？';
+
+  @override
+  String get chatClearNeedsLatest => '需要對方使用最新版 Kryfo';
 
   @override
   String get chatBlockThisContact => '要封鎖這位聯絡人嗎？';

@@ -1566,6 +1566,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatClear => 'إفراغ';
 
   @override
+  String get chatClearChatTitle => 'إفراغ المحادثة';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'إفراغها أيضًا لدى $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'إفراغها لديك فقط؟';
+
+  @override
+  String get chatClearForBoth => 'إفراغها لديكما معًا؟';
+
+  @override
+  String get chatClearNeedsLatest => 'يتطلب أحدث إصدار من Kryfo لدى الطرف الآخر';
+
+  @override
   String get chatBlockThisContact => 'حظر جهة الاتصال هذه؟';
 
   @override

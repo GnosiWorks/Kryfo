@@ -1491,6 +1491,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatClear => 'Bersihkan';
 
   @override
+  String get chatClearChatTitle => 'Bersihkan obrolan';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Bersihkan juga untuk $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Bersihkan hanya untukmu?';
+
+  @override
+  String get chatClearForBoth => 'Bersihkan untuk kalian berdua?';
+
+  @override
+  String get chatClearNeedsLatest => 'Perlu Kryfo terbaru di pihak dia';
+
+  @override
   String get chatBlockThisContact => 'Blokir kontak ini?';
 
   @override

@@ -1506,6 +1506,23 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatClear => 'خالی کردن';
 
   @override
+  String get chatClearChatTitle => 'خالی کردن گفت‌وگو';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'برای $name هم خالی شود';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'فقط برای شما خالی شود؟';
+
+  @override
+  String get chatClearForBoth => 'برای هر دو نفر خالی شود؟';
+
+  @override
+  String get chatClearNeedsLatest => 'طرف مقابل باید آخرین نسخهٔ Kryfo را داشته باشد';
+
+  @override
   String get chatBlockThisContact => 'این مخاطب مسدود شود؟';
 
   @override

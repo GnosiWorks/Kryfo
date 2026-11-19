@@ -39,10 +39,15 @@ extension AppStateVault on AppState {
       return;
     }
     _lastSealAt = DateTime.now().millisecondsSinceEpoch;
-    final uid = env.msgUid;
+    // a clear is kept once by its own id
+    final uid = env.msgUid ?? env.clear?.id;
     final total = env.chunkTotal;
     final sliced = env.mediaId != null && total != null && total > 1;
-    final part = sliced ? env.chunkIndex ?? 0 : null;
+    final part = sliced
+        ? env.chunkIndex ?? 0
+        : env.clear != null
+        ? kKeepPart
+        : null;
     final previewOnly =
         env.preview != null &&
         env.message.isEmpty &&
@@ -52,6 +57,8 @@ extension AppStateVault on AppState {
     final ticks =
         env.groupId == null &&
         uid != null &&
+        // a clear is never answered, sealed or not
+        env.clear == null &&
         sender != myId &&
         env.deliveredUid == null &&
         env.reaction == null &&
@@ -80,8 +87,9 @@ extension AppStateVault on AppState {
       ),
       uid: uid,
       part: part,
-      // a hidden group's end outlasts a flood of arrivals while it waits
-      keep: env.groupControl?.type == 'end',
+      // a hidden group's end, or a clear, outlasts a flood of arrivals
+      // while it waits
+      keep: env.groupControl?.type == 'end' || env.clear != null,
     );
     if (!kept) {
       dlog('seal: not kept');

@@ -1506,6 +1506,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chatClear => 'Vaciar';
 
   @override
+  String get chatClearChatTitle => 'Vaciar chat';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Vaciar también para $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => '¿Vaciar solo para ti?';
+
+  @override
+  String get chatClearForBoth => '¿Vaciar para los dos?';
+
+  @override
+  String get chatClearNeedsLatest => 'Necesita la última versión de Kryfo al otro lado';
+
+  @override
   String get chatBlockThisContact => '¿Bloquear este contacto?';
 
   @override

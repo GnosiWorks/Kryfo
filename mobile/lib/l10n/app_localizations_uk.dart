@@ -1536,6 +1536,23 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatClear => 'Очистити';
 
   @override
+  String get chatClearChatTitle => 'Очистити чат';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Очистити й у $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Очистити лише в тебе?';
+
+  @override
+  String get chatClearForBoth => 'Очистити в обох?';
+
+  @override
+  String get chatClearNeedsLatest => 'Потрібна остання версія Kryfo у співрозмовника';
+
+  @override
   String get chatBlockThisContact => 'Заблокувати цей контакт?';
 
   @override

@@ -1985,6 +1985,31 @@
   "@chatClear": {
     "description": "screens/chat_screen.dart"
   },
+  "chatClearChatTitle": "Clear chat",
+  "@chatClearChatTitle": {
+    "description": "widgets/confirm_sheet.dart: clear chat sheet title, 1:1 chats"
+  },
+  "chatClearAlsoFor": "Also clear for {name}",
+  "@chatClearAlsoFor": {
+    "description": "widgets/confirm_sheet.dart: clear chat checkbox, name is the contact's three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatClearOnlyYou": "Clear only for you?",
+  "@chatClearOnlyYou": {
+    "description": "widgets/confirm_sheet.dart: clear chat line, box unticked"
+  },
+  "chatClearForBoth": "Clear for both of you?",
+  "@chatClearForBoth": {
+    "description": "widgets/confirm_sheet.dart: clear chat line, box ticked"
+  },
+  "chatClearNeedsLatest": "Needs the latest Kryfo on their side",
+  "@chatClearNeedsLatest": {
+    "description": "widgets/confirm_sheet.dart: under the disabled clear chat checkbox"
+  },
   "chatBlockThisContact": "Block this contact?",
   "@chatBlockThisContact": {
     "description": "screens/chat_screen.dart"

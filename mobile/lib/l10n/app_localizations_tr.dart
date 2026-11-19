@@ -1507,6 +1507,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatClear => 'Temizle';
 
   @override
+  String get chatClearChatTitle => 'Sohbeti temizle';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name için de temizle';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Yalnızca senin için temizlensin mi?';
+
+  @override
+  String get chatClearForBoth => 'İkiniz için de temizlensin mi?';
+
+  @override
+  String get chatClearNeedsLatest => 'Karşı tarafta Kryfo\'nun son sürümü gerekir';
+
+  @override
   String get chatBlockThisContact => 'Bu kişi engellensin mi?';
 
   @override

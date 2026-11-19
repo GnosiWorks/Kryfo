@@ -1491,6 +1491,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatClear => 'Xóa hết';
 
   @override
+  String get chatClearChatTitle => 'Xóa hết tin nhắn';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Xóa cả bên $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Chỉ xóa bên bạn?';
+
+  @override
+  String get chatClearForBoth => 'Xóa ở cả hai bên?';
+
+  @override
+  String get chatClearNeedsLatest => 'Cần Kryfo bản mới nhất ở phía người kia';
+
+  @override
   String get chatBlockThisContact => 'Chặn liên hệ này?';
 
   @override
