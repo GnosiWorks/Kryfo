@@ -127,6 +127,11 @@ extension AppStateClear on AppState {
       dlog('clear: not from a contact, left out');
       return false;
     }
+    // a key that moved and is not looked at yet wipes nothing
+    if (await db.keyChanged(sender) || await db.keyHeld(sender)) {
+      dlog('clear: their key moved, left out');
+      return false;
+    }
     final d = await db.open();
     // one taken already, or older than one taken: nothing more goes
     final had = await clearMark(d, clearInKey(sender));

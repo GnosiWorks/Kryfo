@@ -421,13 +421,25 @@ mixin _DeleteRows {
       await _ownGoneRows(t, container, rows);
       final b = t.batch();
       for (final r in rows) {
-        final uid = r['msg_uid'] as String?;
-        if (uid != null) {
-          b.delete('reactions', where: 'msg_uid = ?', whereArgs: [uid]);
-        }
         b.delete('messages', where: 'id = ?', whereArgs: [r['id']]);
       }
       await b.commit(noResult: true);
+      // a twin of the uid in another chat keeps its reactions
+      final uids = [
+        ...{
+          for (final r in rows)
+            if (r['msg_uid'] is String) r['msg_uid'] as String,
+        },
+      ];
+      for (var i = 0; i < uids.length; i += 500) {
+        final part = uids.sublist(i, min(i + 500, uids.length));
+        await t.rawDelete(
+          'DELETE FROM reactions WHERE msg_uid IN '
+          '(${List.filled(part.length, '?').join(', ')}) AND NOT EXISTS '
+          '(SELECT 1 FROM messages m WHERE m.msg_uid = reactions.msg_uid)',
+          part,
+        );
+      }
       for (final r in rows) {
         final uid = r['msg_uid'] as String?;
         if (uid != null && r['direction'] == 'out') {

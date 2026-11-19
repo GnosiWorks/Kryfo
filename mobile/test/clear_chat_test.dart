@@ -404,6 +404,34 @@ void main() {
       expect(await uids(), {'a1', 'a2'});
     });
 
+    test('a key that moved and is not looked at yet clears nothing', () async {
+      if (skip()) return;
+      await row('a1', now - 30 * _min);
+      await db.setKeyChanged(_alice, true);
+      await from(_alice, await clear(_alice, now - 10 * _min, id: 'ck'));
+      expect(await uids(), {'a1'});
+      await db.setKeyChanged(_alice, false);
+      await from(_alice, await clear(_alice, now - 10 * _min, id: 'ck2'));
+      expect(await uids(), isEmpty);
+    });
+
+    test('a twin of the uid in a group keeps its reactions', () async {
+      if (skip()) return;
+      await row('x1', now - 30 * _min, group: _gid, peer: _eve);
+      await row('x1', now - 30 * _min);
+      await row('a1', now - 30 * _min);
+      await db.addReaction('x1', _eve, 'ok');
+      await db.addReaction('a1', _eve, 'ok');
+      await from(_alice, await clear(_alice, now - 10 * _min));
+      expect(await uids(), isEmpty);
+      expect(await uids(peer: _eve), {'x1'});
+      final left = await (await db.open()).query(
+        'reactions',
+        columns: ['msg_uid'],
+      );
+      expect([for (final r in left) r['msg_uid']], ['x1']);
+    });
+
     test('clearing for both: mine empties, the frame waits with its point '
         'and the newest of theirs, and goes once a route is back', () async {
       if (skip()) return;
