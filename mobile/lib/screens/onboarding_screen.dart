@@ -538,10 +538,26 @@ class _WelcomeScreenState extends State<_WelcomeScreen>
     // a short phone keeps the button in view with a smaller light and type
     final tight = MediaQuery.sizeOf(context).height < 720;
     final hero = tight ? 34.0 : 38.0;
+    // on a short phone, or at a large text size, the first connection's
+    // word waits by the button, where it is read before Begin. at a large
+    // one only its first line
+    final third = l10n.onboardingTheFirstConnectionTakes;
+    final big = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    // never on a phone turned on its side: its few lines are the button's
+    final byButton = (tight || big) && MediaQuery.sizeOf(context).height >= 560;
     return _StepPage(
       top: tight ? 12 : 20,
       cross: CrossAxisAlignment.start,
       footer: [
+        if (byButton)
+          _rise(
+            0.56,
+            0.94,
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _bullet(big ? third.split('\n').first : third),
+            ),
+          ),
         _rise(
           0.68,
           1,
@@ -618,8 +634,10 @@ class _WelcomeScreenState extends State<_WelcomeScreen>
         _rise(0.4, 0.78, _bullet(l10n.onboardingYourNameIsThree)),
         SizedBox(height: tight ? 10 : 14),
         _rise(0.48, 0.86, _bullet(l10n.onboardingNobodyGetsInUnless)),
-        SizedBox(height: tight ? 10 : 14),
-        _rise(0.56, 0.94, _bullet(l10n.onboardingTheFirstConnectionTakes)),
+        if (!byButton) ...[
+          const SizedBox(height: 14),
+          _rise(0.56, 0.94, _bullet(third)),
+        ],
         SizedBox(height: tight ? 14 : 18),
         // the one thing to keep in mind after the three
         _rise(
