@@ -52,9 +52,13 @@ void main() {
     await t.scrollUntilVisible(row, 200);
     expect(row, findsOneWidget);
     expect(find.text('No internet needed'), findsOneWidget);
+    await t.ensureVisible(row);
+    await t.pump();
     await t.tap(row);
-    await t.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
-    await t.pump(const Duration(seconds: 1));
+    for (var i = 0; i < 5; i++) {
+      await t.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
+      await t.pump(const Duration(milliseconds: 300));
+    }
     expect(find.byType(SharePickScreen), findsOneWidget);
     await devClose(t);
   });
