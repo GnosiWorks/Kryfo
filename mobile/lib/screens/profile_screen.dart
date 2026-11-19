@@ -39,6 +39,8 @@ import '../l10n/l10n.dart';
 import '../wide/wide_pane.dart';
 import '../wide/read_width.dart' show DeskPage;
 import '../widgets/entrance.dart';
+import '../share_offline/share_pick_screen.dart'
+    show openShareKryfo, shareReady, warmSharePack;
 
 class ProfileScreen extends StatefulWidget {
   final VoidCallback? onOpenSupport;
@@ -73,6 +75,8 @@ class _ProfileScreenState extends State<ProfileScreen>
       duration: const Duration(milliseconds: 1800),
     );
     _loadBadge();
+    // whether this phone has a file it may hand out offline
+    if (!onDesktop) warmSharePack();
     // a tip or a restore while this screen is up shows here at once
     badgeMoves.addListener(_loadBadge);
   }
@@ -294,22 +298,33 @@ class _ProfileScreenState extends State<ProfileScreen>
                   // the same rows as settings: one surface, a tile per row
                   _reveal(
                     3,
-                    HaloGroup(
-                      children: [
-                        HaloRow(
-                          icon: Icons.qr_code_2_outlined,
-                          label: l10n.profileMyKryfoCode,
-                          onTap: () => deskPush(
-                            context,
-                            haloRoute(const MyKryfoScreen()),
+                    ValueListenableBuilder<bool>(
+                      valueListenable: shareReady,
+                      builder: (context, ready, _) => HaloGroup(
+                        children: [
+                          HaloRow(
+                            icon: Icons.qr_code_2_outlined,
+                            label: l10n.profileMyKryfoCode,
+                            onTap: () => deskPush(
+                              context,
+                              haloRoute(const MyKryfoScreen()),
+                            ),
                           ),
-                        ),
-                        HaloRow(
-                          icon: Icons.person_add_outlined,
-                          label: l10n.profileAddContact,
-                          onTap: () => showAddContact(context),
-                        ),
-                      ],
+                          HaloRow(
+                            icon: Icons.person_add_outlined,
+                            label: l10n.profileAddContact,
+                            onTap: () => showAddContact(context),
+                          ),
+                          // the decoy hands nothing out
+                          if (ready && !appState.inDecoyView)
+                            HaloRow(
+                              icon: Icons.wifi_rounded,
+                              label: l10n.shareOfflineRow,
+                              hint: l10n.shareOfflineRowHint,
+                              onTap: () => openShareKryfo(context),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
