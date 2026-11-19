@@ -62,8 +62,9 @@ class FakeSharePlatform implements SharePlatform {
   @override
   Future<bool> askNearby() async => nearby;
   @override
-  Future<(Hotspot?, HotspotError?)> startHotspot() async =>
-      hotspot == null ? (null, hotspotError ?? HotspotError.refused) : (hotspot, null);
+  Future<(Hotspot?, HotspotError?)> startHotspot() async => hotspot == null
+      ? (null, hotspotError ?? HotspotError.refused)
+      : (hotspot, null);
   @override
   Future<void> stopHotspot() async => hotspotStops++;
   @override
@@ -165,7 +166,11 @@ SharePack testPack({PageFile? older}) => SharePack(
   cert: kReleaseCert,
   words: kReleaseWords,
   files: const [
-    ShareFile(id: 'arm64', path: '/data/app/x/base.apk', name: 'Kryfo-0.6.3.apk'),
+    ShareFile(
+      id: 'arm64',
+      path: '/data/app/x/base.apk',
+      name: 'Kryfo-0.6.3.apk',
+    ),
   ],
   main: const PageFile('arm64', 92300000),
   older: older,

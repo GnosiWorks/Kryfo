@@ -14,7 +14,8 @@ import '../screens/my_kryfo_screen.dart';
 import '../theme.dart';
 import '../widgets/motion.dart' show haloRoute, motionStill;
 import 'share_check_screen.dart';
-import 'share_pick_screen.dart' show sharePlatform, shareServer, megabytesOf;
+import 'share_api.dart' show sharePlatform, shareServer;
+import 'share_pick_screen.dart' show megabytesOf;
 import 'share_session.dart';
 import 'share_widgets.dart';
 

@@ -137,18 +137,21 @@ void main() {
 
   group('pack', () {
     tearDown(() => shareExtraPackages = null);
-    test('own arm64 file first, a kept universal one for older phones', () async {
-      final pf = FakeSharePlatform();
-      shareExtraPackages = (v) async => [
-        const ExtraPackage(PackageKind.universal, '/files/u.apk', 173000000),
-      ];
-      final pack = (await loadPack(pf, FakeShareServer(), strict: true))!;
-      expect(pack.files.map((f) => f.id), ['arm64', 'universal']);
-      expect(pack.main.id, 'arm64');
-      expect(pack.older?.size, 173000000);
-      expect(pack.words, kReleaseWords);
-      expect(pack.fileName, 'Kryfo-0.6.3.apk');
-    });
+    test(
+      'own arm64 file first, a kept universal one for older phones',
+      () async {
+        final pf = FakeSharePlatform();
+        shareExtraPackages = (v) async => [
+          const ExtraPackage(PackageKind.universal, '/files/u.apk', 173000000),
+        ];
+        final pack = (await loadPack(pf, FakeShareServer(), strict: true))!;
+        expect(pack.files.map((f) => f.id), ['arm64', 'universal']);
+        expect(pack.main.id, 'arm64');
+        expect(pack.older?.size, 173000000);
+        expect(pack.words, kReleaseWords);
+        expect(pack.fileName, 'Kryfo-0.6.3.apk');
+      },
+    );
     test('nothing for a copy that may not be shared', () async {
       final pf = FakeSharePlatform()..own = ownApk(splits: true);
       expect(await loadPack(pf, FakeShareServer(), strict: true), isNull);
@@ -194,7 +197,10 @@ void main() {
     test('a finished download counts and bumps', () async {
       await s.begin();
       await s.connected();
-      sv.now = const ShareStatus(served: 0, active: [ShareProgress(40000000, 92300000)]);
+      sv.now = const ShareStatus(
+        served: 0,
+        active: [ShareProgress(40000000, 92300000)],
+      );
       await settle();
       expect(s.running!.at, 40000000);
       sv.now = const ShareStatus(served: 1);
@@ -244,21 +250,28 @@ void main() {
       expect(s.link!.short, isNot(first));
     });
 
-    test('no nearby permission or an older android: their own hotspot', () async {
-      pf.nearby = false;
-      await s.begin();
-      expect(s.step, ShareStep.ownHotspot);
-      expect(s.own, isTrue);
-      pf.ownIp = '192.168.43.1';
-      pf.backCb!();
-      await settle();
-      expect(s.ownIp, '192.168.43.1');
-      await s.connected();
-      expect(sv.ip, '192.168.43.1');
-      await s.stop();
-      await settle();
-      expect(pf.hotspotStops, 0, reason: "kryfo can't switch their hotspot off");
-    });
+    test(
+      'no nearby permission or an older android: their own hotspot',
+      () async {
+        pf.nearby = false;
+        await s.begin();
+        expect(s.step, ShareStep.ownHotspot);
+        expect(s.own, isTrue);
+        pf.ownIp = '192.168.43.1';
+        pf.backCb!();
+        await settle();
+        expect(s.ownIp, '192.168.43.1');
+        await s.connected();
+        expect(sv.ip, '192.168.43.1');
+        await s.stop();
+        await settle();
+        expect(
+          pf.hotspotStops,
+          0,
+          reason: "kryfo can't switch their hotspot off",
+        );
+      },
+    );
 
     test('android refuses the wi-fi', () async {
       pf.hotspot = null;

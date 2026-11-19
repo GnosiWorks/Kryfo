@@ -31,10 +31,6 @@ class ShareChatHook {
 
 ShareChatHook? shareInChat;
 
-/// the phone's side and the engine's, swapped for fakes in tests
-SharePlatform sharePlatform = ChannelSharePlatform();
-ShareServer shareServer = EngineShareServer();
-
 Future<SharePack?>? _pack;
 
 /// this phone's shareable file, read once per process. null on the play

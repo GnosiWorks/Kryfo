@@ -3,7 +3,6 @@ package app.kryfo
 
 import android.Manifest
 import android.app.Activity
-import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -174,7 +173,7 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
             out["filePackage"] = archive?.packageName
             out["fileVersion"] = archive?.versionName
         } catch (e: Exception) {
-            out["cert"] = out["cert"]
+            // unread: dart finds no cert and offers nothing
         }
         val f = File(path)
         out["size"] = f.length()
@@ -242,7 +241,7 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
     // the interfaces android says it shares on: local-only, or tethered
     private fun sharedIfaces(ctx: Context, key: String): List<String> {
         val i = try {
-            ctx.registerReceiver(null, IntentFilter(TETHER_CHANGED))
+            ContextCompat.registerReceiver(ctx, null, IntentFilter(TETHER_CHANGED), ContextCompat.RECEIVER_EXPORTED)
         } catch (e: Exception) {
             null
         } ?: return emptyList()
@@ -322,7 +321,7 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
         val tethered = sharedIfaces(ctx, EXTRA_TETHERED)
         tethered.firstNotNullOfOrNull { now[it] }?.let { return it }
         val ap = try {
-            ctx.registerReceiver(null, IntentFilter(AP_CHANGED))
+            ContextCompat.registerReceiver(ctx, null, IntentFilter(AP_CHANGED), ContextCompat.RECEIVER_EXPORTED)
         } catch (e: Exception) {
             null
         }

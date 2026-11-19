@@ -162,6 +162,8 @@ class ShareSession extends ChangeNotifier {
       why = null;
       error = null;
       hotspot = null;
+      own = false;
+      ownIp = null;
     });
     platform.onHotspotStopped = _hotspotGone;
     if (!await platform.canMakeWifi()) return _ownHotspot();

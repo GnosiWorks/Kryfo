@@ -15,7 +15,6 @@ import '../l10n/l10n.dart';
 import '../store.dart' show kPlayBuild;
 import '../theme.dart';
 import 'share_api.dart';
-import 'share_pick_screen.dart' show sharePlatform, shareServer;
 import 'share_widgets.dart';
 
 /// installers that are a store: their copies need no check from a friend
@@ -60,6 +59,17 @@ Future<void> decideReceiverCheck({required bool onboarded}) =>
     _deciding ??= _decide(onboarded);
 
 Future<void>? _deciding;
+
+/// for tests: decide again, on any platform
+@visibleForTesting
+void resetReceiverCheck() {
+  _deciding = null;
+  _own = null;
+  receiverCheck.value = ReceiverCheck.unknown;
+}
+
+/// the words the check shows, once decided
+OwnWords? get receiverWords => _own;
 
 Future<void> _decide(bool onboarded) async {
   if (receiverCheck.value != ReceiverCheck.unknown) return;

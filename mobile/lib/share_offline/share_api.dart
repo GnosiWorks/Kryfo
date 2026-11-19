@@ -507,3 +507,19 @@ class EngineShareServer implements ShareServer {
     }
   }
 }
+
+/// the phone's side and the engine's, swapped for fakes in tests
+SharePlatform sharePlatform = ChannelSharePlatform();
+ShareServer shareServer = EngineShareServer();
+
+/// a wipe or a panic: whatever is shared stops now, the wi-fi with it
+Future<void> stopAllSharing() async {
+  // nothing may hold a wipe up: an engine or a phone without it is fine
+  try {
+    await shareServer.stop(drop: true);
+  } catch (_) {}
+  try {
+    await sharePlatform.stopHotspot();
+    await sharePlatform.keepScreenOn(false);
+  } catch (_) {}
+}

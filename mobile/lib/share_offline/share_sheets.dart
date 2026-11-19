@@ -11,7 +11,8 @@ import '../theme.dart';
 import '../widgets/halo_sheet.dart';
 import '../widgets/motion.dart' show haloRoute, motionStill;
 import '../widgets/sheet_handle.dart';
-import 'share_pick_screen.dart' show sharePlatform, megabytesOf;
+import 'share_api.dart' show sharePlatform;
+import 'share_pick_screen.dart' show megabytesOf;
 import 'share_session.dart';
 import 'share_widgets.dart';
 
