@@ -52,6 +52,11 @@ const kTwinTriggers = {
       'CREATE TRIGGER IF NOT EXISTS translate_kept_gone AFTER DELETE ON '
       'messages BEGIN DELETE FROM translate_kept WHERE uid = old.msg_uid AND '
       '(chat = $_chatOf OR $_noneLeft); END',
+  // owed effects go with their reactions: once no row of the uid is left
+  'fx_owed_follow':
+      'CREATE TRIGGER IF NOT EXISTS fx_owed_follow AFTER DELETE ON messages '
+      'WHEN old.msg_uid IS NOT NULL AND $_noneLeft BEGIN DELETE FROM fx_owed '
+      'WHERE msg_uid = old.msg_uid; END',
 };
 
 // what follows the name: the file keeps the statement from there as made

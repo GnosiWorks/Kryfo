@@ -24,6 +24,7 @@ import 'package:kryfo/main.dart'
         kFrameClear,
         useDatabasesForTest;
 import 'package:kryfo/message_envelope.dart';
+import 'package:kryfo/reactions/replay_rows.dart' show makeReplayTable;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/translate/settings.dart' show DbTranslateStore;
@@ -634,8 +635,12 @@ void main() {
         'translate_kept_gone':
             'AFTER DELETE ON messages BEGIN DELETE FROM translate_kept WHERE '
             'uid = old.msg_uid; END',
+        'fx_owed_follow':
+            'AFTER DELETE ON messages WHEN old.msg_uid IS NOT NULL BEGIN '
+            'DELETE FROM fx_owed WHERE msg_uid = old.msg_uid; END',
       };
       var raw = await db.open();
+      await makeReplayTable(raw);
       for (final e in before.entries) {
         await raw.execute('DROP TRIGGER IF EXISTS ${e.key}');
         await raw.execute('CREATE TRIGGER ${e.key} ${e.value}');
@@ -694,7 +699,14 @@ void main() {
         'way': 'w',
         'body': 'b',
       });
+      await raw.insert('fx_owed', {
+        'msg_uid': 'p1',
+        'reactor': _eve,
+        'emoji': 'x',
+        'at': 1,
+      });
       const tables = {
+        'fx_owed': 'msg_uid',
         'poll_votes': 'poll_uid',
         'group_media_owed': 'msg_uid',
         'notif_rings': 'msg_uid',
