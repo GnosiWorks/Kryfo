@@ -27,6 +27,11 @@ import 'device_state.dart';
 import 'own_device_store.dart' show ownPhoneFresh;
 import 'own_sync.dart' show kOwnFrameMost, ownChatName, ownHash;
 
+/// how long a linked device's send waits for a relay to take a copy before
+/// it shows the message waiting: a relay that answers is quicker, one that
+/// does not would hold every next message behind it
+const kDeviceSettleMost = Duration(seconds: 3);
+
 /// how long a copy waits for its device before it is let go
 const kDeviceCopyKept = Duration(days: 7);
 
@@ -159,6 +164,9 @@ typedef DevSlot = ({
 /// it had no copy), the size every copy took, the copies owed to devices
 typedef DevBurst = ({String? phone, int size, int copies});
 
+/// how a message's copies to a contact's devices stand (DeviceSend.copiesOf)
+enum DevCopies { none, owed, relayed }
+
 class DeviceSend {
   DeviceSend({
     required this.state,
@@ -171,6 +179,8 @@ class DeviceSend {
     this.hiddenRemovals = false,
     this.changed,
     this.door,
+    this.relayed,
+    this.lapsed,
     int Function()? clock,
     Random? random,
     Duration Function()? jitter,
@@ -212,6 +222,14 @@ class DeviceSend {
   /// know, and one naming another identity of mine throws, so that copy
   /// goes nowhere. my own devices' frames are mine
   final Future<String> Function(String peer, String frame)? door;
+
+  /// a relay took a copy of my message [uid] to one of a contact's
+  /// devices: the message went
+  final void Function(int ident, String uid)? relayed;
+
+  /// my message [uid]'s copies to a contact's devices were let go and no
+  /// relay ever took one: it did not go
+  final void Function(int ident, String uid)? lapsed;
 
   /// listens on a device pair, [arg] as the engine names it
   /// ("x/their/my.seed"): a pair given a seed here is heard on from then on
@@ -278,6 +296,9 @@ class DeviceSend {
     // holds a session with this one now, so a copy that would only wait
     // is never counted as gone
     bool mustReach = false,
+    // returns once each copy's first hand-off to the relay is over, or
+    // after this long, whichever comes first
+    Duration? settle,
   }) async {
     if (!linkedDevicesOn || !frame.startsWith(kEnvelopePrefix)) return null;
     final body = _bodyOf(frame);
@@ -442,11 +463,48 @@ class DeviceSend {
         );
       }
     });
-    for (final r in rows) {
-      if (r['state'] == 'go') unawaited(_go(d, r));
+    final goes = [
+      for (final r in rows)
+        if (r['state'] == 'go') _go(d, r),
+    ];
+    if (settle != null) {
+      try {
+        await Future.wait(goes).timeout(settle);
+      } on TimeoutException {
+        // the rest go on; what is owed says so
+      }
+    } else {
+      for (final g in goes) {
+        unawaited(g);
+      }
     }
     return (phone: phoneCipher, size: size, copies: rows.length);
   }
+
+  /// how my message in [frame] stands with [identity]'s devices: relayed
+  /// once a relay took a copy, owed while copies wait, none when none is
+  /// kept here (or [frame] is no message)
+  Future<DevCopies> copiesOf(int ident, String identity, String frame) async {
+    final u = _bodyOf(frame)?['u'];
+    if (u is! String || u.isEmpty) return DevCopies.none;
+    final rows = await (await db()).query(
+      'dev_out',
+      columns: ['state'],
+      where: 'uid = ? AND ident = ? AND peer = ? AND own = 0',
+      whereArgs: [u, ident, identity],
+    );
+    if (rows.any((r) => r['state'] == 'sent')) return DevCopies.relayed;
+    return rows.isEmpty ? DevCopies.none : DevCopies.owed;
+  }
+
+  /// whether a copy of my message [uid] waits for a relay here
+  Future<bool> owes(String uid) async => (await (await db()).query(
+    'dev_out',
+    columns: ['state'],
+    where: "uid = ? AND own = 0 AND state != 'sent'",
+    whereArgs: [uid],
+    limit: 1,
+  )).isNotEmpty;
 
   /// whether a device of [c]'s holds a session with this one now: what a
   /// burst with mustReach counts as reached. a peek: no silent device's
@@ -648,13 +706,33 @@ class DeviceSend {
     final k = _keyArgs(r).join('/');
     if (!_inflight.add(k)) return;
     try {
-      await _goOnce(d, r);
+      if (await _goOnce(d, r)) _told(r, relayed);
     } finally {
       _inflight.remove(k);
     }
   }
 
-  Future<void> _goOnce(Database d, Map<String, Object?> r) async {
+  // a message's copy to a contact: a starter's ('s:') and a frame's with
+  // no uid ('h:') are no message
+  static bool _isMessage(Map<String, Object?> r) {
+    final u = r['uid'] as String? ?? '';
+    return r['own'] != 1 &&
+        u.isNotEmpty &&
+        !u.startsWith('s:') &&
+        !u.startsWith('h:');
+  }
+
+  void _told(Map<String, Object?> r, void Function(int ident, String uid)? to) {
+    if (to == null || !_isMessage(r)) return;
+    try {
+      to(r['ident'] as int, r['uid'] as String);
+    } catch (_) {
+      // a word to the app, never the copy's business
+    }
+  }
+
+  // true when the relay took it
+  Future<bool> _goOnce(Database d, Map<String, Object?> r) async {
     final ident = r['ident'] as int;
     final device = r['device'] as int;
     final identity = r['peer'] as String;
@@ -667,7 +745,7 @@ class DeviceSend {
       limit: 1,
     );
     final seed = seeds.isEmpty ? null : seeds.first['seed'];
-    if (seed is! List<int> || seed.length != 32) return;
+    if (seed is! List<int> || seed.length != 32) return false;
     final arg = _arg(r, myDevice, Uint8List.fromList(seed));
     final w = r['wire'] as String;
     // the first copy on a pair goes to its opener address, and so does
@@ -683,7 +761,7 @@ class DeviceSend {
     // a copy sealed for a key the pair no longer runs on is owed to no one
     if (rec.isNotEmpty && rec.first['key'] != r['pin']) {
       await d.delete('dev_out', where: _slotWhere, whereArgs: _keyArgs(r));
-      return;
+      return false;
     }
     var opener = r['opener'] == 1;
     if (!opener &&
@@ -728,7 +806,7 @@ class DeviceSend {
         where: _slotWhere,
         whereArgs: _keyArgs(r),
       );
-      return;
+      return false;
     }
     // a device that never answered on this session counts from the hand
     // off, not from the seal
@@ -749,7 +827,7 @@ class DeviceSend {
     }
     if (r['receipt'] != 1) {
       await d.delete('dev_out', where: _slotWhere, whereArgs: _keyArgs(r));
-      return;
+      return true;
     }
     final sent = (r['sent_at'] as int? ?? 0);
     final round = sent == 0 ? 0 : (r['tries'] as int? ?? 0);
@@ -768,6 +846,7 @@ class DeviceSend {
       where: _slotWhere,
       whereArgs: _keyArgs(r),
     );
+    return true;
   }
 
   // a state op to my own device goes again until its receipt, and so does
@@ -846,16 +925,40 @@ class DeviceSend {
     // stays until the device answers or is removed, so a laptop that is
     // used and never online with the phone still loses the hidden chat.
     // my list after a removal is kept the same way (keep)
+    final cut = now - kDeviceCopyKept.inMilliseconds;
+    // a message whose copies all go now and none of which a relay took
+    // did not go: the app is told once they are gone
+    final lapsing = await d.query(
+      'dev_out',
+      columns: ['uid', 'ident', 'own', 'state'],
+      where: 'at < ? AND keep = 0 AND own = 0',
+      whereArgs: [cut],
+    );
     await d.delete(
       'dev_out',
       where:
           "(at < ? AND keep = 0 AND NOT (own = 1 AND uid LIKE 'os:%')) OR "
           "(own = 1 AND uid LIKE 'os:%' AND at < ? AND keep = 0)",
-      whereArgs: [
-        now - kDeviceCopyKept.inMilliseconds,
-        now - kOwnOpKept.inMilliseconds,
-      ],
+      whereArgs: [cut, now - kOwnOpKept.inMilliseconds],
     );
+    final relayedOnce = {
+      for (final r in lapsing)
+        if (r['state'] == 'sent') '${r['ident']}/${r['uid']}',
+    };
+    final told = <String>{};
+    for (final r in lapsing) {
+      final k = '${r['ident']}/${r['uid']}';
+      if (relayedOnce.contains(k) || !_isMessage(r) || !told.add(k)) continue;
+      // a copy of it kept still (made later) speaks for it
+      final left = await d.query(
+        'dev_out',
+        columns: ['uid'],
+        where: 'uid = ? AND ident = ? AND own = 0',
+        whereArgs: [r['uid'], r['ident']],
+        limit: 1,
+      );
+      if (left.isEmpty) _told(r, lapsed);
+    }
     if (!noOwn) await _farewells(now);
     final due = await d.query(
       'dev_out',

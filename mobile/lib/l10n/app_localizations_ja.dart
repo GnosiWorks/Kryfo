@@ -4961,6 +4961,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTypingBridgesOff => 'ブリッジの使用中はオフです。あなたの接続を見ている人が、入力の信号を照らし合わせられるためです。ブリッジをオフにすると自動で戻ります。';
 
   @override
+  String get contactTypingPhoneOnly => '入力中の表示はスマホにだけ出ます。';
+
+  @override
   String get settingsLightTheme => 'ライトテーマ';
 
   @override

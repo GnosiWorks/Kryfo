@@ -4997,6 +4997,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Disattivato mentre usi i bridge: chi osserva la tua connessione potrebbe abbinare i segnali di scrittura. Torna da solo quando i bridge sono spenti.';
 
   @override
+  String get contactTypingPhoneOnly => 'La scrittura si vede solo sul tuo telefono.';
+
+  @override
   String get settingsLightTheme => 'Tema chiaro';
 
   @override

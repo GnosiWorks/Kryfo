@@ -4990,6 +4990,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.';
 
   @override
+  String get contactTypingPhoneOnly => 'Typing shows on your phone only.';
+
+  @override
   String get settingsLightTheme => 'Light theme';
 
   @override

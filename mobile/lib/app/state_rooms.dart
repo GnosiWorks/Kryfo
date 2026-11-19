@@ -26,6 +26,8 @@ extension AppStateRooms on AppState {
     String wrapped, {
     // a group message, not a control: its door dial goes first
     bool message = false,
+    // on a linked device: how each member's send went
+    Map<String, _DeviceSend>? via,
   }) async {
     if (everydayHeld) return false;
     final room = await _roomOf(groupId);
@@ -34,6 +36,7 @@ extension AppStateRooms on AppState {
       // to send to; one copy of mine per frame goes to my other devices
       if (linkedDevicesOn && linkedRole) {
         final r = await _sendFromDevice(memberId, wrapped);
+        via?[memberId] = r;
         _ownGroupCopy(
           groupId,
           memberId,

@@ -263,7 +263,8 @@ extension AppStateAnswers on AppState {
 
   // the phone's copy of an answer handed from here: it went
   Future<bool> _ownAnswerWent(OwnChat chat, String uid) async {
-    if (!linkedRole || chat.group) return false;
+    if (!linkedRole) return false;
+    if (chat.group) return _ownGroupWent(chat.id, uid);
     await _ownHandedDrop(await live.open(), uid);
     final n = await (await live.open()).update(
       'messages',
@@ -272,6 +273,22 @@ extension AppStateAnswers on AppState {
       whereArgs: [uid, chat.id],
     );
     return n > 0;
+  }
+
+  // the phone's copy of a group message handed from here, or of one whose
+  // copies still wait for a relay: it reached a member
+  Future<bool> _ownGroupWent(String groupId, String uid) async {
+    final d = await live.open();
+    await _ownHandedDrop(d, uid);
+    final n = await d.update(
+      'messages',
+      {'sent': 1},
+      where: "msg_uid = ? AND direction = 'out' AND group_id = ? AND sent = 0",
+      whereArgs: [uid, groupId],
+    );
+    if (n == 0) return false;
+    await live.lightBurn(uid);
+    return true;
   }
 
   // the phone sent no answer: its row says not sent, and a tap tries again

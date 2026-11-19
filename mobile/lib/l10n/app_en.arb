@@ -6639,6 +6639,10 @@
   "@settingsTypingBridgesOff": {
     "description": "screens/settings_screen.dart: under the typing indicator switch, dimmed, while tor goes through a bridge. the switch shows off then"
   },
+  "contactTypingPhoneOnly": "Typing shows on your phone only.",
+  "@contactTypingPhoneOnly": {
+    "description": "screens/contact_screen.dart: on a linked computer, under the chat's settings. typing goes straight between phones, so a computer neither shows nor sends it"
+  },
   "settingsLightTheme": "Light theme",
   "@settingsLightTheme": {
     "description": "screens/settings_screen.dart"

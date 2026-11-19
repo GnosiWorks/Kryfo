@@ -520,6 +520,13 @@ class DeviceSent implements Exception {
   const DeviceSent();
 }
 
+/// a linked device's message whose copies wait here for a relay: it went
+/// for whatever counts a hand-off as gone (a file's slices, a group's
+/// controls), and a message shows it waiting until a relay takes one
+class DeviceQueued extends DeviceSent {
+  const DeviceQueued();
+}
+
 /// a linked device cannot reach [peer] itself (no list of theirs, an
 /// older Kryfo, a hidden chat): what goes to them goes from my phone
 class DeviceCannotReach implements Exception {
@@ -527,17 +534,19 @@ class DeviceCannotReach implements Exception {
   final String peer;
 }
 
-// handed: its phone sends it (DeviceHanded), not sent from here yet
-enum _DeviceSend { sent, handed, cannot, failed }
+// handed: its phone sends it (DeviceHanded), not sent from here yet.
+// queued: its copies wait for a relay (DeviceQueued)
+enum _DeviceSend { sent, handed, queued, cannot, failed }
 
 /// a send this linked device could not make: its phone answers that chat
 const kNotFromDevice = 'error: not from this device';
 
-/// what a send makes of a seal that threw on a linked device: 'ok' when its
-/// copies went from here (DeviceSent), 'parked' when its phone sends it
-/// (DeviceHanded), [kNotFromDevice] when no device of theirs holds a
-/// session with this one, null for any other failure
-String? deviceSealOutcome(Object e) => e is DeviceHanded
+/// what a send makes of a seal that threw on a linked device: 'ok' when a
+/// relay took its copies (DeviceSent), 'parked' when its phone sends it
+/// (DeviceHanded) or its copies wait for a relay (DeviceQueued),
+/// [kNotFromDevice] when no device of theirs holds a session with this
+/// one, null for any other failure
+String? deviceSealOutcome(Object e) => e is DeviceHanded || e is DeviceQueued
     ? 'parked'
     : e is DeviceSent
     ? 'ok'
@@ -629,6 +638,10 @@ Future<bool> _ownGoneFrom(
   }
 }
 
+/// a relay took a copy of my message [uid] from this linked device
+@visibleForTesting
+Future<void> deviceRelayedForTest(String uid) => appState._deviceRelayed(uid);
+
 extension AppStateOwn on AppState {
   // a frame of mine to [peer] from a linked device: on its device sessions
   // or not at all
@@ -637,6 +650,8 @@ extension AppStateOwn on AppState {
       await _io.seal(peer, wrapped);
     } on DeviceHanded {
       return _DeviceSend.handed;
+    } on DeviceQueued {
+      return _DeviceSend.queued;
     } on DeviceSent {
       return _DeviceSend.sent;
     } on DeviceCannotReach {
@@ -646,6 +661,66 @@ extension AppStateOwn on AppState {
       return _DeviceSend.failed;
     }
     return _DeviceSend.failed;
+  }
+
+  // a relay took a copy of my message [uid] from this linked device: the
+  // row is sent now, a timed one's clock starts, the chat shows it
+  Future<void> _deviceRelayed(String uid) async {
+    if (!linkedRole) return;
+    try {
+      final chat = await live.chatOf(uid);
+      if (chat == null) return;
+      // a row of mine still going: one held back by a block stays so
+      final n = await (await live.open()).update(
+        'messages',
+        {'sent': 1},
+        where: "msg_uid = ? AND direction = 'out' AND sent = 0",
+        whereArgs: [uid],
+      );
+      if (n == 0) return;
+      await live.lightBurn(uid);
+      chatChanged(chat.$2 == null ? chat.$1 : 'group:${chat.$2}');
+    } catch (e) {
+      dlog('devices: a sent mark not set (${e.runtimeType})');
+    }
+  }
+
+  // a group message of mine from this linked device, sent to some member:
+  // it went once a relay took a member's copy. one whose copies wait here
+  // is sent when one is taken (_deviceRelayed), one handed to the phone
+  // when the phone's copy comes (_ownAnswerWent), and the outbox leaves
+  // it to the phone so it is never handed twice
+  Future<bool> _groupWentHere(
+    String groupId,
+    String uid,
+    Map<String, _DeviceSend> via,
+  ) async {
+    if (!linkedDevicesOn || !linkedRole || via.isEmpty) return true;
+    if (via.values.contains(_DeviceSend.sent)) return true;
+    final queued = via.values.contains(_DeviceSend.queued);
+    if (via.values.any(
+      (r) => r == _DeviceSend.cannot || r == _DeviceSend.handed,
+    )) {
+      // no own copy goes to the phone: nothing waits for it, as before
+      if (!_ownSends || !await _ownChatShared((id: groupId, group: true))) {
+        return !queued;
+      }
+      await _ownHandedNote(await live.open(), uid);
+    }
+    return false;
+  }
+
+  // my message [uid]'s copies were let go with none taken by a relay: the
+  // chat reads its row again, which shows it failed with a retry
+  Future<void> _deviceLapsed(String uid) async {
+    if (!linkedRole) return;
+    try {
+      final chat = await live.chatOf(uid);
+      if (chat == null) return;
+      chatChanged(chat.$2 == null ? chat.$1 : 'group:${chat.$2}');
+    } catch (e) {
+      dlog('devices: a lapse not told (${e.runtimeType})');
+    }
   }
 
   // one own copy of a group frame for my other devices, whichever members

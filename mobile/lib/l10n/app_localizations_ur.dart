@@ -4993,6 +4993,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsTypingBridgesOff => 'بریجز استعمال ہونے کے دوران بند: آپ کے کنکشن پر نظر رکھنے والا کوئی لکھنے کے اشارے ملا سکتا ہے۔ بریجز بند ہونے پر یہ خود واپس آ جاتا ہے۔';
 
   @override
+  String get contactTypingPhoneOnly => 'لکھنے کا اشارہ صرف آپ کے فون پر دکھتا ہے۔';
+
+  @override
   String get settingsLightTheme => 'ہلکی تھیم';
 
   @override

@@ -4995,6 +4995,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Aus, solange Brücken genutzt werden: Wer deine Verbindung beobachtet, könnte die Tippsignale zuordnen. Ohne Brücken ist es von selbst wieder an.';
 
   @override
+  String get contactTypingPhoneOnly => 'Tippen wird nur auf deinem Handy angezeigt.';
+
+  @override
   String get settingsLightTheme => 'Helles Design';
 
   @override

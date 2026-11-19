@@ -47,6 +47,9 @@ import 'package:kryfo/main.dart'
         ownAroundHideForTest,
         deviceSealOutcome,
         DeviceSent,
+        DeviceQueued,
+        DeviceHanded,
+        deviceRelayedForTest,
         DeviceCannotReach,
         kNotFromDevice,
         phonePqForTest,
@@ -57,7 +60,8 @@ import 'package:kryfo/main.dart'
         AppStateRoute,
         AppStateOutbox,
         AppStateReceive,
-        AppStateContacts;
+        AppStateContacts,
+        AppStateMessages;
 import 'package:kryfo/devices/history_link.dart'
     show HistoryCopyStage, HistoryCopyStep;
 import 'package:kryfo/devices/own_device_store.dart' show ownPhoneHeard;
@@ -1039,7 +1043,52 @@ void main() {
     expect(deviceSealOutcome(const DeviceSent()), 'ok');
     expect(deviceSealOutcome(const DeviceCannotReach('bob')), kNotFromDevice);
     expect(deviceSealOutcome(StateError('x')), isNull);
+    // copies that wait for a relay: waiting, not sent; handed: the phone's
+    expect(deviceSealOutcome(const DeviceQueued()), 'parked');
+    expect(deviceSealOutcome(const DeviceHanded()), 'parked');
+    // a file's slice or a group control counts a queued copy as gone
+    expect(const DeviceQueued(), isA<DeviceSent>());
   });
+
+  test('a relay that takes a linked device\'s copy marks my message sent '
+      'and starts its clock; a row held back, one of theirs or one sent '
+      'stays as it is', () async {
+    linkedRoleForTest = true;
+    Future<void> row(String uid, String dir, int sent, {int? burn}) =>
+        s.insert('messages', {
+          'peer_id': 'bob',
+          'direction': dir,
+          'plaintext': uid,
+          'sent_at': 1,
+          'msg_uid': uid,
+          'sent': sent,
+          'burn_secs': ?burn,
+        });
+    Future<Map<String, Object?>> read(String uid) async => (await s.query(
+      'messages',
+      where: 'msg_uid = ?',
+      whereArgs: [uid],
+    )).single;
+    await row('u-going', 'out', 0, burn: 3600);
+    await row('u-held', 'out', -1);
+    await row('u-theirs', 'in', 0);
+    final rev = appState.chatRevOf('bob');
+    await deviceRelayedForTest('u-going');
+    expect((await read('u-going'))['sent'], 1);
+    expect((await read('u-going'))['burn_at'], isNotNull);
+    expect(appState.chatRevOf('bob'), rev + 1);
+    await deviceRelayedForTest('u-going');
+    expect(appState.chatRevOf('bob'), rev + 1);
+    await deviceRelayedForTest('u-held');
+    expect((await read('u-held'))['sent'], -1);
+    await deviceRelayedForTest('u-theirs');
+    expect((await read('u-theirs'))['sent'], 0);
+    // on the phone it is the phone's own send that says so
+    linkedRoleForTest = false;
+    await row('u-phone', 'out', 0);
+    await deviceRelayedForTest('u-phone');
+    expect((await read('u-phone'))['sent'], 0);
+  }, skip: skip);
 
   test('a block made on a linked device stays its own until my phone\'s '
       'block moves; one my phone makes or lifts is taken', () async {

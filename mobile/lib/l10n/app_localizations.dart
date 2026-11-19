@@ -8644,6 +8644,12 @@ abstract class AppLocalizations {
   /// **'Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.'**
   String get settingsTypingBridgesOff;
 
+  /// screens/contact_screen.dart: on a linked computer, under the chat's settings. typing goes straight between phones, so a computer neither shows nor sends it
+  ///
+  /// In en, this message translates to:
+  /// **'Typing shows on your phone only.'**
+  String get contactTypingPhoneOnly;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:

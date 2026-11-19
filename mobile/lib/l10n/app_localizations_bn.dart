@@ -4993,6 +4993,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsTypingBridgesOff => 'ব্রিজ ব্যবহারের সময় বন্ধ: আপনার কানেকশনে নজর রাখা কেউ লেখার সংকেত মিলিয়ে ফেলতে পারে। ব্রিজ বন্ধ হলে এটি নিজেই ফিরে আসে।';
 
   @override
+  String get contactTypingPhoneOnly => 'লেখার ইঙ্গিত শুধু আপনার ফোনে দেখা যায়।';
+
+  @override
   String get settingsLightTheme => 'হালকা থিম';
 
   @override
