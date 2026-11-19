@@ -1416,6 +1416,7 @@
   "settingsTypingIndicatorHint": "অন্যজন লিখছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।",
   "settingsTypingOnionOnly": "Onion পথে পাওয়া যায়",
   "settingsTypingBridgesOff": "ব্রিজ ব্যবহারের সময় বন্ধ: আপনার কানেকশনে নজর রাখা কেউ লেখার সংকেত মিলিয়ে ফেলতে পারে। ব্রিজ বন্ধ হলে এটি নিজেই ফিরে আসে।",
+  "contactTypingPhoneOnly": "লেখার ইঙ্গিত শুধু আপনার ফোনে দেখা যায়।",
   "settingsLightTheme": "হালকা থিম",
   "settingsSameProtectionBrighter": "একই সুরক্ষা, আরও উজ্জ্বল",
   "settingsAppearance": "চেহারা",

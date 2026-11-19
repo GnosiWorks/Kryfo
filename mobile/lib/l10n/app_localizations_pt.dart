@@ -4987,6 +4987,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Desligado enquanto você usa pontes: quem observa sua conexão poderia cruzar os sinais de digitação. Volta sozinho quando as pontes forem desligadas.';
 
   @override
+  String get contactTypingPhoneOnly => 'A digitação aparece só no seu celular.';
+
+  @override
   String get settingsLightTheme => 'Tema claro';
 
   @override

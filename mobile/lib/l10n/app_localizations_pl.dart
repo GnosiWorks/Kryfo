@@ -5070,6 +5070,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Wyłączone, gdy używasz mostków: osoba obserwująca twoje połączenie mogłaby dopasować sygnały pisania. Wraca samo, gdy mostki są wyłączone.';
 
   @override
+  String get contactTypingPhoneOnly => 'Pisanie widać tylko na telefonie.';
+
+  @override
   String get settingsLightTheme => 'Jasny motyw';
 
   @override

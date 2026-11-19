@@ -5112,6 +5112,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsTypingBridgesOff => 'مُعطَّل ما دامت الجسور قيد الاستخدام: من يراقب اتصالك قد يطابق إشارات الكتابة. يعود من تلقاء نفسه عند إيقاف الجسور.';
 
   @override
+  String get contactTypingPhoneOnly => 'تظهر الكتابة على هاتفك فقط.';
+
+  @override
   String get settingsLightTheme => 'المظهر الفاتح';
 
   @override

@@ -4953,6 +4953,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTypingBridgesOff => '브리지를 쓰는 동안은 꺼져요. 내 연결을 지켜보는 사람이 입력 신호를 맞춰 볼 수 있기 때문이에요. 브리지를 끄면 저절로 다시 켜져요.';
 
   @override
+  String get contactTypingPhoneOnly => '입력 중 표시는 휴대폰에만 나와요.';
+
+  @override
   String get settingsLightTheme => '밝은 테마';
 
   @override

@@ -1416,6 +1416,7 @@
   "settingsTypingIndicatorHint": "آپ دونوں دیکھتے ہیں کہ دوسرا کب لکھ رہا ہے۔ یہ Tor کے ذریعے سیدھا ان تک جاتا ہے، کبھی کسی ریلے سے نہیں۔",
   "settingsTypingOnionOnly": "Onion راستے پر دستیاب",
   "settingsTypingBridgesOff": "بریجز استعمال ہونے کے دوران بند: آپ کے کنکشن پر نظر رکھنے والا کوئی لکھنے کے اشارے ملا سکتا ہے۔ بریجز بند ہونے پر یہ خود واپس آ جاتا ہے۔",
+  "contactTypingPhoneOnly": "لکھنے کا اشارہ صرف آپ کے فون پر دکھتا ہے۔",
   "settingsLightTheme": "ہلکی تھیم",
   "settingsSameProtectionBrighter": "وہی حفاظت، زیادہ روشن",
   "settingsAppearance": "ظاہری شکل",

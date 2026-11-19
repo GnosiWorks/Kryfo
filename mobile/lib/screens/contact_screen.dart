@@ -17,6 +17,7 @@ import '../main.dart'
     show
         ownDeleteLine,
         ownBlockLine,
+        linkedRole,
         appState,
         session,
         sessionQuiet,
@@ -912,6 +913,18 @@ class _ContactScreenState extends State<ContactScreen> {
                   ),
               ],
             ),
+            // typing goes straight between phones: a linked computer neither
+            // shows nor sends it
+            if (linkedRole)
+              Padding(
+                key: const ValueKey('typing-phone-only'),
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                child: Text(
+                  l10n.contactTypingPhoneOnly,
+                  textAlign: TextAlign.center,
+                  style: HaloType.mono(size: 11, color: HaloColors.text),
+                ),
+              ),
             const SizedBox(height: 12),
             // what cannot be taken back, apart and in rose
             HaloGroup(

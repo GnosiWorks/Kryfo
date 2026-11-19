@@ -1525,6 +1525,7 @@
   "settingsTypingIndicatorHint": "Kalian berdua melihat saat yang lain sedang mengetik. Sinyalnya langsung ke dia lewat Tor, tidak pernah melalui relay.",
   "settingsTypingOnionOnly": "Tersedia di rute Onion",
   "settingsTypingBridgesOff": "Mati selama jembatan dipakai: orang yang mengawasi koneksimu bisa mencocokkan sinyal mengetik. Menyala lagi sendiri saat jembatan dimatikan.",
+  "contactTypingPhoneOnly": "Status mengetik hanya tampil di ponselmu.",
   "settingsLightTheme": "Tema terang",
   "settingsSameProtectionBrighter": "Perlindungan sama, lebih terang",
   "settingsAppearance": "Tampilan",
