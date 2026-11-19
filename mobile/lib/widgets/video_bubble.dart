@@ -174,86 +174,102 @@ class _VideoBubbleState extends State<VideoBubble> {
     final length = info != null && info.length > Duration.zero
         ? videoLength(info.length)
         : (_asked ? l10n.videoBubbleVideo : '…');
-    return PressScale(
-      scale: 0.97,
-      haptic: false,
-      onTap: widget.onOpen,
-      child: RememberedHeight(
-        id: 'v:${widget.path}',
-        child: SizedBox(
-          width: widget.width,
-          height: h,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              HaloHero(
-                tag: videoHeroTag(widget.path),
-                flightShuttleBuilder: (c, a, dir, from, to) =>
-                    videoFlight(c, a, dir, from, to, widget.path),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  // its blur, the first frame fading up over it
-                  child: SealedPicture(
-                    path: widget.path,
-                    image: jpeg == null
-                        ? null
-                        : frameImage(
-                            jpeg,
-                            coverPx(context, widget.width, h, info!.aspect),
-                          ),
-                    ground: HaloColors.surface3,
+    final bytes = _bytes;
+    // said as a video with its length and size, never by its file name
+    return Semantics(
+      container: true,
+      button: true,
+      label: [
+        l10n.videoBubbleVideo,
+        if (info != null && info.length > Duration.zero)
+          videoLength(info.length),
+        if (bytes != null) _size(bytes),
+      ].join(', '),
+      child: PressScale(
+        scale: 0.97,
+        haptic: false,
+        onTap: widget.onOpen,
+        child: RememberedHeight(
+          id: 'v:${widget.path}',
+          child: SizedBox(
+            width: widget.width,
+            height: h,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                HaloHero(
+                  tag: videoHeroTag(widget.path),
+                  flightShuttleBuilder: (c, a, dir, from, to) =>
+                      videoFlight(c, a, dir, from, to, widget.path),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    // its blur, the first frame fading up over it
+                    child: SealedPicture(
+                      path: widget.path,
+                      image: jpeg == null
+                          ? null
+                          : frameImage(
+                              jpeg,
+                              coverPx(context, widget.width, h, info!.aspect),
+                            ),
+                      ground: HaloColors.surface3,
+                    ),
                   ),
                 ),
-              ),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    // a wash under the marks so they read on a bright frame
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.black.withValues(alpha: 0.25),
-                            Colors.black.withValues(alpha: 0),
-                            Colors.black.withValues(alpha: 0),
-                            Colors.black.withValues(alpha: 0.3),
-                          ],
-                          stops: const [0, 0.3, 0.7, 1.0],
-                        ),
-                      ),
-                    ),
-                    Center(
-                      child: Container(
-                        width: 50,
-                        height: 50,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // a wash under the marks so they read on a bright frame
+                      DecoratedBox(
                         decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.black.withValues(alpha: 0.45),
-                        ),
-                        child: Icon(
-                          Icons.play_arrow_rounded,
-                          size: 32,
-                          color: HaloColors.amber,
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.black.withValues(alpha: 0.25),
+                              Colors.black.withValues(alpha: 0),
+                              Colors.black.withValues(alpha: 0),
+                              Colors.black.withValues(alpha: 0.3),
+                            ],
+                            stops: const [0, 0.3, 0.7, 1.0],
+                          ),
                         ),
                       ),
-                    ),
-                    PositionedDirectional(
-                      start: 8,
-                      top: 8,
-                      child: _Tag(
-                        _bytes == null ? length : '$length · ${_size(_bytes!)}',
+                      Center(
+                        child: Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.black.withValues(alpha: 0.45),
+                          ),
+                          child: Icon(
+                            Icons.play_arrow_rounded,
+                            size: 32,
+                            color: HaloColors.amber,
+                          ),
+                        ),
                       ),
-                    ),
-                    if (widget.stamp case final s?)
-                      PositionedDirectional(end: 8, bottom: 8, child: s),
-                  ],
+                      PositionedDirectional(
+                        start: 8,
+                        top: 8,
+                        child: ExcludeSemantics(
+                          child: _Tag(
+                            bytes == null
+                                ? length
+                                : '$length · ${_size(bytes)}',
+                          ),
+                        ),
+                      ),
+                      if (widget.stamp case final s?)
+                        PositionedDirectional(end: 8, bottom: 8, child: s),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

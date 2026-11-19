@@ -72,8 +72,8 @@ IconData fileGlyph(FileKind k) => switch (k) {
 };
 
 // a picture sent through the file picker arrives as a file. one whose
-// bytes or name say picture is shown as one with the name underneath; a
-// picture that cannot be decoded falls back to the plain card.
+// bytes or name say picture is shown as the picture alone, as a photo is;
+// a picture that cannot be decoded falls back to the plain card.
 Widget fileCard(
   String? filePath,
   String? fileName,
@@ -127,8 +127,7 @@ Widget fileCard(
     );
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 230),
-      // its blur, the picture fading up over it, the name underneath. a
-      // card that replaced it has no name under it
+      // its blur, the picture fading up over it, and no name under it
       child: SealedPicture(
         path: filePath,
         shaped: true,
@@ -136,32 +135,23 @@ Widget fileCard(
         image: mediaImage(filePath, 460),
         filterQuality: FilterQuality.low,
         errorBuilder: (_, _, _) => fallback,
-        framed: (picture) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // out to the bubble's edges, as a photo is
-            Builder(
-              builder: (context) => bleedPreview(
-                context,
-                ClipRRect(borderRadius: previewRadius(context), child: picture),
-              ),
+        // said as a photo from the start, before it has faded up; the
+        // card it falls back to says its own name
+        framed: (picture) => Semantics(
+          image: true,
+          label: l10n.appPhoto,
+          // out to the bubble's edges, as a photo is
+          child: Builder(
+            builder: (context) => bleedPreview(
+              context,
+              ClipRRect(borderRadius: previewRadius(context), child: picture),
             ),
-            const SizedBox(height: 4),
-            Text(
-              safeFileName(fileName),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: HaloType.mono(
-                size: 9,
-                color: isOut ? HaloColors.onAmber : HaloColors.text,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+
   return FileCard(
     path: filePath,
     name: fileName,
