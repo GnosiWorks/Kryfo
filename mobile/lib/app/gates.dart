@@ -49,6 +49,7 @@ class _OnboardingGateState extends State<_OnboardingGate> {
           before = BootFailedScreen(
             key: const ValueKey('failed'),
             error: appState.bootError!,
+            full: appState.bootFull,
             onRetry: () {
               setState(() => _hold = false);
               appState.retryBoot();

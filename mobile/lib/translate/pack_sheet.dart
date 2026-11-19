@@ -21,6 +21,7 @@ String failLine(DlFail? f) => switch (f) {
   DlFail.noTor => l10n.translateFailNoTor,
   DlFail.badFile => l10n.translateFailBadFile,
   DlFail.noEngine => l10n.translateFailNoEngineShown,
+  DlFail.noSpace => l10n.commonPhoneFullShown,
   _ => l10n.translateFailNetwork,
 };
 

@@ -3,7 +3,10 @@
 // waits for wi-fi when told to, shows how far it got, stops and resumes,
 // and says why it failed. the engine is a stand-in moved along by hand
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/translate/downloads.dart';
+import 'package:kryfo/translate/pack_sheet.dart' show failLine;
+import 'package:kryfo/voice/ui/model_sheet.dart' show voiceFailLine;
 import 'package:kryfo/translate/engine_bridge.dart';
 
 import 'translate_fakes.dart';
@@ -150,6 +153,15 @@ void main() {
     be.status = const FetchStatus('failed', kind: 'hash');
     await until(() => dl.of('zh').phase == DlPhase.failed);
     expect(dl.of('zh').fail, DlFail.badFile);
+  });
+
+  test('a full disk says the phone is full, not that it stopped', () async {
+    await dl.start('zh');
+    be.status = const FetchStatus('failed', kind: 'disk', err: 'no room');
+    await until(() => dl.of('zh').phase == DlPhase.failed);
+    expect(dl.of('zh').fail, DlFail.noSpace);
+    expect(failLine(DlFail.noSpace), l10n.commonPhoneFull);
+    expect(voiceFailLine(DlFail.noSpace), l10n.commonPhoneFull);
   });
 
   test('a part download left from before reads as paused', () async {

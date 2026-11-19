@@ -42,6 +42,7 @@ extension AppStateBoot on AppState {
       dlog('boot failed: $e\n$st');
       bootError = e.toString();
       bootStuck = e is KeyStoreStuck;
+      bootFull = outOfSpace(e);
       _booting = false;
       // both deep link handlers wait on this
       if (!_signalReady.isCompleted) _signalReady.complete();
@@ -54,6 +55,7 @@ extension AppStateBoot on AppState {
   Future<void> retryBoot() async {
     bootError = null;
     bootStuck = false;
+    bootFull = false;
     notifyListeners();
     await boot();
   }

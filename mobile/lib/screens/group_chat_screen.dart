@@ -107,6 +107,7 @@ import '../gifs/gif_engine.dart' show appGifTabs, keepGifOf;
 import '../gifs/gif_picture.dart';
 import '../stickers/sticker_view.dart' show StickerBudget;
 import '../stickers/sticker_wire.dart' show StickerWire;
+import '../backup.dart' show outOfSpace;
 import '../main.dart'
     show
         ChatHit,
@@ -2558,6 +2559,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       burnAt = await _burnFrom(uid, ok && !waits);
     } catch (e) {
       dlog('group send failed: $e');
+      if (outOfSpace(e) && mounted) {
+        showHaloToast(context, l10n.commonPhoneFullShown);
+      }
     } finally {
       // always release the composer: a throw must not leave _sending stuck
       // true and kill every later send

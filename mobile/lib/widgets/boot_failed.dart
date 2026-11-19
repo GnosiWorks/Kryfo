@@ -19,10 +19,14 @@ class BootFailedScreen extends StatelessWidget {
   // here, or nothing at all. never offered for a store that only stalled
   final VoidCallback? onRestore;
   final VoidCallback? onStartFresh;
+  // the phone is full: it says so, and a fresh start, which would wipe what
+  // freeing space saves, is not offered
+  final bool full;
   const BootFailedScreen({
     super.key,
     required this.error,
     required this.onRetry,
+    this.full = false,
     this.onReopen,
     this.onRestore,
     this.onStartFresh,
@@ -53,8 +57,8 @@ class BootFailedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ways =
-        onReopen == null && (onRestore != null || onStartFresh != null);
+    final fresh = full ? null : onStartFresh;
+    final ways = onReopen == null && (onRestore != null || fresh != null);
     return Scaffold(
       backgroundColor: HaloColors.ink,
       body: SafeArea(
@@ -71,9 +75,11 @@ class BootFailedScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              onReopen == null
-                  ? l10n.bootFailedThisIsAFault
-                  : l10n.bootFailedKeysDidNotAnswerShown,
+              onReopen != null
+                  ? l10n.bootFailedKeysDidNotAnswerShown
+                  : full
+                  ? l10n.commonPhoneFullShown
+                  : l10n.bootFailedThisIsAFault,
               textAlign: TextAlign.center,
               style: HaloType.sans(
                 size: 13,
@@ -136,7 +142,7 @@ class BootFailedScreen extends StatelessWidget {
                   HapticFeedback.selectionClick();
                   restore();
                 }),
-              if (onStartFresh != null) ...[
+              if (fresh != null) ...[
                 const SizedBox(height: 4),
                 Center(
                   child: TextButton(

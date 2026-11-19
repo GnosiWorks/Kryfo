@@ -150,6 +150,7 @@ import 'dev_about_sheet.dart'
         showDevAboutSheet,
         startNewDevChat;
 import '../widgets/kryfo_avatar.dart';
+import '../backup.dart' show outOfSpace;
 import '../main.dart'
     show
         ChatHit,
@@ -6270,6 +6271,9 @@ class _ChatScreenState extends State<ChatScreen>
           msg.sending = false;
           msg.failed = true;
           sealing(false);
+          // a full phone is the one reason worth a line: Try again alone
+          // would fail the same way
+          if (outOfSpace(e)) _status = l10n.commonPhoneFullShown;
         });
         return;
       }
