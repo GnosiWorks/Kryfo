@@ -86,7 +86,13 @@ import 'package:path_provider/path_provider.dart';
 import 'notifications.dart';
 import 'orientation.dart' show OrientationAsk, askAppOrientations, tabletsTurn;
 import 'backup.dart'
-    show backupRunning, identityReplaced, restoreRunning, sweepBackupLeftovers;
+    show
+        backupRunning,
+        identityReplaced,
+        finishCutRestore,
+        outOfSpace,
+        restoreRunning,
+        sweepBackupLeftovers;
 import 'picked.dart'
     show dropPickerCopies, sweepFilePickerCopies, sweepPickerLeftovers;
 import 'package:qr_flutter/qr_flutter.dart';
@@ -183,6 +189,8 @@ import 'chat_shots.dart';
 import 'clear_chat.dart';
 import 'message_envelope.dart';
 import 'polls.dart';
+import 'restore_key.dart' show settleRestoredKey;
+import 'file_kind.dart' show extOf, nameSaysPicture;
 import 'open_file.dart' show nameSaysVideo, shareGoesWithLock;
 import 'files_index.dart';
 import 'search.dart';
