@@ -557,6 +557,10 @@ const _shownPictures = {
   'heif',
 };
 
+/// a name a chat draws as a picture, by the name alone: a row or a
+/// notification says what it is, not what it was saved under
+bool nameSaysPicture(String? name) => _shownPictures.contains(_nameExt(name));
+
 /// how a file is drawn in a chat. by the bytes once they are read, which
 /// starts here; by the name until then. an app installer is always a card
 FileShape fileShapeNow(String? path, String? name) {
