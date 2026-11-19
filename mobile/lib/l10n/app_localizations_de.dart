@@ -8680,6 +8680,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Übersetzt über Englisch';
+
+  @override
   String get translateLangZh => 'Chinesisch';
 
   @override

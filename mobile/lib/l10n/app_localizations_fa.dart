@@ -8675,6 +8675,9 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'ترجمه از طریق انگلیسی';
+
+  @override
   String get translateLangZh => 'چینی';
 
   @override

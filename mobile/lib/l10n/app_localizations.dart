@@ -15022,6 +15022,12 @@ abstract class AppLocalizations {
   /// **'Translated from {language}'**
   String translateFrom(Object language);
 
+  /// a second small line under a translated message that went from its language to english and from english to the reader's: two models, so it may read less well
+  ///
+  /// In en, this message translates to:
+  /// **'Translated via English'**
+  String get translateViaEnglish;
+
   /// the chinese language pack, and a message in chinese, by name
   ///
   /// In en, this message translates to:

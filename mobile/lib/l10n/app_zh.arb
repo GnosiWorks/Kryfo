@@ -2453,6 +2453,7 @@
   "translateFailed": "无法翻译",
   "translateNotAvailable": "暂不支持翻译{language}",
   "translateFrom": "译自{language}",
+  "translateViaEnglish": "经英语翻译",
   "translateLangZh": "中文",
   "translatePackTitle": "在这部手机上翻译{language}",
   "translatePackTitleDesk": "在这台电脑上翻译{language}",

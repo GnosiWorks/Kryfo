@@ -8678,6 +8678,9 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'انگریزی کے ذریعے ترجمہ شدہ';
+
+  @override
   String get translateLangZh => 'چینی';
 
   @override

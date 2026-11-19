@@ -2453,6 +2453,7 @@
   "translateFailed": "Tidak bisa diterjemahkan",
   "translateNotAvailable": "Terjemahan untuk {language} belum tersedia",
   "translateFrom": "Diterjemahkan dari {language}",
+  "translateViaEnglish": "Diterjemahkan lewat bahasa Inggris",
   "translateLangZh": "Tionghoa",
   "translatePackTitle": "Terjemahan di ponsel ini: {language}",
   "translatePackTitleDesk": "Terjemahan di komputer ini: {language}",

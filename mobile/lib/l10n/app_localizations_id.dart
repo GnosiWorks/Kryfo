@@ -8628,6 +8628,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Diterjemahkan lewat bahasa Inggris';
+
+  @override
   String get translateLangZh => 'Tionghoa';
 
   @override

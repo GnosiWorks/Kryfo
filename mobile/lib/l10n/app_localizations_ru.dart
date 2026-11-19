@@ -8797,6 +8797,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Переведено через английский';
+
+  @override
   String get translateLangZh => 'Китайский';
 
   @override

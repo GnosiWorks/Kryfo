@@ -2453,6 +2453,7 @@
   "translateFailed": "መተርጎም አልተቻለም",
   "translateNotAvailable": "ለ{language} ትርጉም ገና አይገኝም",
   "translateFrom": "ከ{language} የተተረጎመ",
+  "translateViaEnglish": "በእንግሊዝኛ በኩል የተተረጎመ",
   "translateLangZh": "ቻይንኛ",
   "translatePackTitle": "{language}ን በዚህ ስልክ ላይ ይተርጉሙ",
   "translatePackTitleDesk": "{language}ን በዚህ ኮምፒውተር ላይ ይተርጉሙ",

@@ -2453,6 +2453,7 @@
   "translateFailed": "翻訳できませんでした",
   "translateNotAvailable": "{language}の翻訳はまだ利用できません",
   "translateFrom": "{language}から翻訳",
+  "translateViaEnglish": "英語経由で翻訳",
   "translateLangZh": "中国語",
   "translatePackTitle": "このスマホで{language}を翻訳",
   "translatePackTitleDesk": "このパソコンで{language}を翻訳",

@@ -2453,6 +2453,7 @@
   "translateFailed": "Impossibile tradurre",
   "translateNotAvailable": "Traduzione non ancora disponibile per {language}",
   "translateFrom": "Tradotto · {language}",
+  "translateViaEnglish": "Tradotto tramite l'inglese",
   "translateLangZh": "Cinese",
   "translatePackTitle": "Traduzione su questo telefono: {language}",
   "translatePackTitleDesk": "Traduzione su questo computer: {language}",

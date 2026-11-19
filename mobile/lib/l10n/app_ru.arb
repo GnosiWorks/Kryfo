@@ -2453,6 +2453,7 @@
   "translateFailed": "Не удалось перевести",
   "translateNotAvailable": "Перевод для языка «{language}» пока недоступен",
   "translateFrom": "Перевод · {language}",
+  "translateViaEnglish": "Переведено через английский",
   "translateLangZh": "Китайский",
   "translatePackTitle": "Перевод на этом телефоне: {language}",
   "translatePackTitleDesk": "Перевод на этом компьютере: {language}",

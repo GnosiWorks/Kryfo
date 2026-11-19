@@ -2453,6 +2453,7 @@
   "translateFailed": "ترجمه نشد",
   "translateNotAvailable": "ترجمه برای {language} هنوز در دسترس نیست",
   "translateFrom": "ترجمه از {language}",
+  "translateViaEnglish": "ترجمه از طریق انگلیسی",
   "translateLangZh": "چینی",
   "translatePackTitle": "ترجمه روی این گوشی: {language}",
   "translatePackTitleDesk": "ترجمه روی این رایانه: {language}",

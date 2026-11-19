@@ -8682,6 +8682,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'İngilizce üzerinden çevrildi';
+
+  @override
   String get translateLangZh => 'Çince';
 
   @override

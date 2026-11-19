@@ -11673,6 +11673,10 @@
       }
     }
   },
+  "translateViaEnglish": "Translated via English",
+  "@translateViaEnglish": {
+    "description": "a second small line under a translated message that went from its language to english and from english to the reader's: two models, so it may read less well"
+  },
   "translateLangZh": "Chinese",
   "@translateLangZh": {
     "description": "the chinese language pack, and a message in chinese, by name"

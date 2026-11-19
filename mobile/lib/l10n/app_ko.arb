@@ -2453,6 +2453,7 @@
   "translateFailed": "번역할 수 없어요",
   "translateNotAvailable": "{language} 번역은 아직 지원되지 않아요",
   "translateFrom": "{language}에서 번역됨",
+  "translateViaEnglish": "영어를 거쳐 번역됨",
   "translateLangZh": "중국어",
   "translatePackTitle": "이 휴대폰에서 {language} 번역",
   "translatePackTitleDesk": "이 컴퓨터에서 {language} 번역",

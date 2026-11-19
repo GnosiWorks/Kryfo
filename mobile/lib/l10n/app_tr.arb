@@ -2453,6 +2453,7 @@
   "translateFailed": "Çevrilemedi",
   "translateNotAvailable": "{language} için çeviri henüz yok",
   "translateFrom": "Çeviri · {language}",
+  "translateViaEnglish": "İngilizce üzerinden çevrildi",
   "translateLangZh": "Çince",
   "translatePackTitle": "Bu telefonda çeviri: {language}",
   "translatePackTitleDesk": "Bu bilgisayarda çeviri: {language}",

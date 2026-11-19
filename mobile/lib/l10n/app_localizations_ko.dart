@@ -8627,6 +8627,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => '영어를 거쳐 번역됨';
+
+  @override
   String get translateLangZh => '중국어';
 
   @override

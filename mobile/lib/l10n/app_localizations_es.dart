@@ -8681,6 +8681,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Traducido a través del inglés';
+
+  @override
   String get translateLangZh => 'Chino';
 
   @override

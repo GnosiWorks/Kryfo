@@ -2453,6 +2453,7 @@
   "translateFailed": "Không dịch được",
   "translateNotAvailable": "Chưa có bản dịch cho {language}",
   "translateFrom": "Đã dịch từ {language}",
+  "translateViaEnglish": "Đã dịch qua tiếng Anh",
   "translateLangZh": "Tiếng Trung",
   "translatePackTitle": "Dịch trên điện thoại này: {language}",
   "translatePackTitleDesk": "Dịch trên máy tính này: {language}",

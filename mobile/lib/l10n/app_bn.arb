@@ -2453,6 +2453,7 @@
   "translateFailed": "অনুবাদ করা গেল না",
   "translateNotAvailable": "{language}-এর জন্য অনুবাদ এখনও পাওয়া যায় না",
   "translateFrom": "{language} থেকে অনুবাদ করা",
+  "translateViaEnglish": "ইংরেজির মাধ্যমে অনুবাদ করা",
   "translateLangZh": "চীনা",
   "translatePackTitle": "এই ফোনে {language} অনুবাদ করুন",
   "translatePackTitleDesk": "এই কম্পিউটারে {language} অনুবাদ করুন",

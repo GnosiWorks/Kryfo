@@ -121,6 +121,9 @@ class _TranslatedBodyState extends State<TranslatedBody> {
           scheduleMicrotask(() => chat.autoFor(key, text));
         }
         final shown = o != null && m.phase == MsgPhase.shown && m.text != null;
+        // two models, through english: said under it, as it may read less well
+        final via =
+            o != null && chat.hub.catalog.route(o.from, o.to)?.length == 2;
         final still = motionStill(context);
         void tap() {
           HapticFeedback.selectionClick();
@@ -171,6 +174,7 @@ class _TranslatedBodyState extends State<TranslatedBody> {
                   key: const ValueKey('tr-shown'),
                   icon: true,
                   lead: l10n.translateFrom(langName(o.seen)),
+                  note: via ? l10n.translateViaEnglish : null,
                   action: l10n.translateShowOriginal,
                   onTap: tap,
                   onMenu: menu,
@@ -236,7 +240,10 @@ class _TranslatedBodyState extends State<TranslatedBody> {
           child: shown
               ? Semantics(
                   container: true,
-                  label: l10n.translateFrom(langName(o.seen)),
+                  label: [
+                    l10n.translateFrom(langName(o.seen)),
+                    if (via) l10n.translateViaEnglish,
+                  ].join(', '),
                   child: widget.translated(m.text!),
                 )
               : widget.original,
@@ -285,6 +292,8 @@ class _TranslatedBodyState extends State<TranslatedBody> {
 // the line under the words: what happened, what a tap does, and its menu
 class _Foot extends StatelessWidget {
   final String? lead;
+  // a second line under it, in the same quiet words
+  final String? note;
   final String? action;
   final bool icon;
   final VoidCallback? onTap;
@@ -297,6 +306,7 @@ class _Foot extends StatelessWidget {
     super.key,
     this.onAmber = false,
     this.lead,
+    this.note,
     this.action,
     this.icon = false,
     this.onTap,
@@ -339,7 +349,20 @@ class _Foot extends StatelessWidget {
     );
     final padded = Padding(
       padding: const EdgeInsets.only(top: 5, bottom: 1),
-      child: row,
+      child: note == null
+          ? row
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                row,
+                Text(
+                  note!,
+                  key: const ValueKey('tr-via'),
+                  style: quiet,
+                ),
+              ],
+            ),
     );
     if (onTap == null) return padded;
     // the menu: a long press, or a screen reader's own action. no glyph of
@@ -347,7 +370,7 @@ class _Foot extends StatelessWidget {
     final menu = onMenu;
     final line = Semantics(
       button: true,
-      label: [?lead, ?action].join(', '),
+      label: [?lead, ?note, ?action].join(', '),
       excludeSemantics: true,
       onTap: onTap,
       onLongPress: menu,

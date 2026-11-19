@@ -8810,6 +8810,9 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Przetłumaczono przez angielski';
+
+  @override
   String get translateLangZh => 'chiński';
 
   @override

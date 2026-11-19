@@ -8628,6 +8628,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Đã dịch qua tiếng Anh';
+
+  @override
   String get translateLangZh => 'Tiếng Trung';
 
   @override

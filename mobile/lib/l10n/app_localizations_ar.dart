@@ -8886,6 +8886,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'تُرجمت عبر الإنجليزية';
+
+  @override
   String get translateLangZh => 'الصينية';
 
   @override

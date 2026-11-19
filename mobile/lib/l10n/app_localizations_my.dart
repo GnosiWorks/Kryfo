@@ -8627,6 +8627,9 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'အင်္ဂလိပ်မှတစ်ဆင့် ဘာသာပြန်ထားသည်';
+
+  @override
   String get translateLangZh => 'တရုတ်';
 
   @override

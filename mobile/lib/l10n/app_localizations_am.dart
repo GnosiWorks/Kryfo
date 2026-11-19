@@ -8678,6 +8678,9 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'በእንግሊዝኛ በኩል የተተረጎመ';
+
+  @override
   String get translateLangZh => 'ቻይንኛ';
 
   @override

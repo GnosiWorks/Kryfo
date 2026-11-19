@@ -2453,6 +2453,7 @@
   "translateFailed": "ترجمہ نہیں ہو سکا",
   "translateNotAvailable": "{language} کے لیے ترجمہ ابھی دستیاب نہیں",
   "translateFrom": "{language} سے ترجمہ شدہ",
+  "translateViaEnglish": "انگریزی کے ذریعے ترجمہ شدہ",
   "translateLangZh": "چینی",
   "translatePackTitle": "اس فون پر {language} کا ترجمہ کریں",
   "translatePackTitleDesk": "اس کمپیوٹر پر {language} کا ترجمہ کریں",

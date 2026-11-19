@@ -8628,6 +8628,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => '经英语翻译';
+
+  @override
   String get translateLangZh => '中文';
 
   @override
@@ -20388,6 +20391,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String translateFrom(Object language) {
     return '譯自$language';
   }
+
+  @override
+  String get translateViaEnglish => '經英文翻譯';
 
   @override
   String get translateLangZh => '中文';

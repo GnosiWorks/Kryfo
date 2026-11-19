@@ -360,6 +360,39 @@ void main() {
       expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
     });
 
+    testWidgets('through english: "Translated via English" under it', (
+      t,
+    ) async {
+      final f = _reader(have: {'ru-en', 'en-de'});
+      await open(t, f, _ru);
+      await t.tap(_rich(l10n.translateAction));
+      await t.pumpAndSettle();
+      expect(find.text('[de] [de] $_ru'), findsOneWidget);
+      expect(_rich(l10n.translateFrom(langName('ru'))), findsOneWidget);
+      expect(find.byKey(const ValueKey('tr-via')), findsOneWidget);
+      expect(find.text(l10n.translateViaEnglish), findsOneWidget);
+      // and a screen reader hears it with the words
+      expect(
+        find.bySemanticsLabel(RegExp(l10n.translateViaEnglish)),
+        findsWidgets,
+      );
+      // back to the original: the line goes with the translation
+      await t.tap(_rich(l10n.translateShowOriginal));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('tr-via')), findsNothing);
+    });
+
+    testWidgets('straight across: no via line', (t) async {
+      // russian into english for an english reader: one model
+      final f = _reader(app: 'en', have: {'ru-en'});
+      await open(t, f, _ru);
+      await t.tap(_rich(l10n.translateAction));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('tr-shown')), findsOneWidget);
+      expect(find.byKey(const ValueKey('tr-via')), findsNothing);
+      expect(find.text(l10n.translateViaEnglish), findsNothing);
+    });
+
     testWidgets('no route: nothing shown at all', (t) async {
       // turkish has no pack from english, so german cannot go into it
       final f = _reader(app: 'tr', lang: 'de');

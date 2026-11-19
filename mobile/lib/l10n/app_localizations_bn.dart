@@ -8678,6 +8678,9 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'ইংরেজির মাধ্যমে অনুবাদ করা';
+
+  @override
   String get translateLangZh => 'চীনা';
 
   @override

@@ -2453,6 +2453,7 @@
   "translateFailed": "Não foi possível traduzir",
   "translateNotAvailable": "Tradução ainda não disponível para {language}",
   "translateFrom": "Traduzido · {language}",
+  "translateViaEnglish": "Traduzido via inglês",
   "translateLangZh": "Chinês",
   "translatePackTitle": "Tradução neste celular: {language}",
   "translatePackTitleDesk": "Tradução neste computador: {language}",
