@@ -21,9 +21,26 @@ ContactName contactName(String id, String? nickname) {
 
 // a search hits the name you gave them or their three words
 bool contactMatches(String query, String id, String? nickname) {
-  final q = fold(query.trim());
-  if (q.isEmpty) return true;
-  if (fold(id).contains(q)) return true;
+  if (fold(query.trim()).isEmpty) return true;
+  if (nameMatches(query, id)) return true;
   final n = nickname?.trim();
-  return n != null && n.isNotEmpty && fold(n).contains(q);
+  return n != null && n.isNotEmpty && nameMatches(query, n);
+}
+
+// spaces, dashes and other punctuation between the words
+final _gaps = RegExp(r'[\s\p{P}\p{Z}]+', unicode: true);
+
+// a name holds what was typed with or without the gaps between its words,
+// or every word typed is in it: "storm owl", "stormowl", "owl fli" and
+// "storm-owl" all find storm-owl-flint
+bool nameMatches(String query, String name) {
+  final q = fold(query.trim());
+  if (q.isEmpty) return false;
+  final h = fold(name);
+  if (h.contains(q)) return true;
+  final bare = q.replaceAll(_gaps, '');
+  if (bare.isEmpty) return false;
+  if (h.replaceAll(_gaps, '').contains(bare)) return true;
+  final terms = q.split(_gaps).where((w) => w.isNotEmpty);
+  return terms.every(h.contains);
 }

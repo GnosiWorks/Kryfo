@@ -46,6 +46,7 @@ import 'chat_door.dart';
 import '../widgets/written_field.dart';
 import '../bidi_safe.dart';
 import '../devchat/dev_key.dart' show isDevChat;
+import '../devchat/support.dart' show SupportChat;
 import '../widgets/dev_avatar.dart';
 import '../msg_order.dart' show rowWrittenAt;
 import '../widgets/shift_tap_guard.dart';
@@ -310,7 +311,21 @@ class _SearchScreenState extends State<SearchScreen> {
     for (final c in appState.contacts) {
       if (c.haloId == id) return contactName(id, c.nickname).main;
     }
+    final s = _supportNow[id];
+    if (s != null) return contactName(id, s.nickname).main;
     return looksLikeRoomKey(id) ? roomTag(id) : id;
+  }
+
+  // the inbox's chats, out of the contacts: read once a search begins
+  Future<List<SupportChat>>? _supportRead;
+  Map<String, SupportChat> _supportNow = const {};
+
+  Future<List<SupportChat>> _support() {
+    if (!appState.devInbox) return Future.value(const []);
+    return _supportRead ??= session.support.list().catchError((Object e) {
+      dlog('search: inbox ${e.runtimeType}');
+      return const <SupportChat>[];
+    });
   }
 
   int? _faceOf(String id) {
@@ -336,14 +351,16 @@ class _SearchScreenState extends State<SearchScreen> {
     }
     final sw = Stopwatch()..start();
     final rows = await session.searchMessages(match, kind);
+    final support = await _support();
     if (!mounted || my != _stamp) return;
+    _supportNow = {for (final c in support) c.haloId: c};
     // names: chats and contacts whose name holds what was typed
     final names = <_Name>[];
     final needle = fold(q.trim());
     if (needle.isNotEmpty && kind == SearchKind.all) {
       final now = DateTime.now().millisecondsSinceEpoch;
       for (final g in appState.groups) {
-        if (fold(g.name).contains(needle)) {
+        if (nameMatches(q, g.name)) {
           names.add(
             _Name(
               groupId: g.groupId,
@@ -371,8 +388,7 @@ class _SearchScreenState extends State<SearchScreen> {
       final dev = appState.devRow;
       if (dev != null &&
           !dev.archived &&
-          (fold(l10n.devName).contains(needle) ||
-              fold(l10n.devRowTitle).contains(needle))) {
+          (nameMatches(q, l10n.devName) || nameMatches(q, l10n.devRowTitle))) {
         names.add(
           _Name(peer: dev.chatId, name: l10n.devRowTitle, sub: l10n.devPinned),
         );
@@ -389,6 +405,17 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           );
         }
+      }
+      // the inbox's chats, kept out of the contacts
+      for (final c in support) {
+        if (!contactMatches(q, c.haloId, c.nickname)) continue;
+        names.add(
+          _Name(
+            peer: c.haloId,
+            name: contactName(c.haloId, c.nickname).main,
+            sub: c.nickname == null ? l10n.supportTitle : c.haloId,
+          ),
+        );
       }
     }
     final byChat = <String, _Chat>{};

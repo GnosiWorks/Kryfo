@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../devchat/dev_key.dart' show isDevChat;
-import '../main.dart' show appState, session;
+import '../main.dart' show AppStateInbox, appState, session;
 import '../widgets/motion.dart' show haloRoute;
 import 'chat_screen.dart';
 import 'dev_about_sheet.dart' show devChatRoute;
@@ -34,6 +34,21 @@ Future<bool> openChatAt(
   } else if (isDevChat(peer)) {
     if (appState.devRow?.chatId != peer) return false;
     route = devChatRoute(peer, jumpToUid: uid);
+  } else if (appState.devInbox && await session.support.has(peer)) {
+    // an inbox chat opens as the inbox opens it
+    final row = await session.getContact(peer);
+    if (row == null) return false;
+    route = haloRoute(
+      ChatScreen(
+        peerHaloId: peer,
+        peerOnion: (row['onion'] as String?) ?? '',
+        peerXPub: (row['xpub'] as String?) ?? '',
+        avatarSeed: peer,
+        nickname: row['nickname'] as String?,
+        support: true,
+        jumpToUid: uid,
+      ),
+    );
   } else {
     final rows = await session.contacts();
     final row = rows.where((r) => r['halo_id'] == peer).firstOrNull;
