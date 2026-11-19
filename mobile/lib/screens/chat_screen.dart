@@ -869,9 +869,6 @@ class _ChatScreenState extends State<ChatScreen>
   static const _pageSize = 60;
   bool _hasMore = false;
   bool _loadingOlder = false;
-  // set once the user paged deep or jumped, so reloads keep the full thread
-  // so their scroll position doesn't collapse back to one page.
-  bool _pagedOut = false;
 
   Future<void> _loadOlder() async {
     if (_loadingOlder || !_hasMore) return;
@@ -887,8 +884,6 @@ class _ChatScreenState extends State<ChatScreen>
       if (!mounted) return;
       _hasMore = rows.length > _pageSize;
       if (_hasMore) rows.removeAt(0);
-      // the whole thread is in only when the newest is too
-      if (!_hasMore && _windowEnd == null) _pagedOut = true;
       final older = <_Msg>[];
       final uids = <String>[];
       for (final r in rows) {
@@ -3878,24 +3873,18 @@ class _ChatScreenState extends State<ChatScreen>
       _windowEnd = null;
       _windowNew.clear();
       _unseenNew = 0;
-      _pagedOut = false;
     }
-    final wantAll = _pagedOut && _windowEnd == null;
-    final held = wantAll || !_loaded || fresh ? null : _oldestHeld();
+    // never the whole thread: from the oldest row held, which is all of it
+    // only once it was all paged in
+    final held = !_loaded || fresh ? null : _oldestHeld();
     final windowEnd = _windowEnd;
     final keepFrom =
         _reachFrom ??
         (held == null
             ? null
             : (id: held.rowid, at: held.when.millisecondsSinceEpoch));
-    // opened on a message: the newest page, and the whole thread only when
-    // it is further up than that
-    final jumpTo = _didJump ? null : widget.jumpToUid;
     List<Map<String, Object?>> rows;
-    if (wantAll) {
-      rows = await session.messagesFor(widget.peerHaloId);
-      _hasMore = false;
-    } else if (keepFrom != null) {
+    if (keepFrom != null) {
       rows = List.of(
         windowEnd != null
             ? await session.messagesBetween(
@@ -3915,11 +3904,6 @@ class _ChatScreenState extends State<ChatScreen>
       );
       _hasMore = rows.length > _pageSize;
       if (_hasMore) rows.removeAt(0);
-      if (jumpTo != null && !rows.any((r) => r['msg_uid'] == jumpTo)) {
-        rows = await session.messagesFor(widget.peerHaloId);
-        _hasMore = false;
-        _pagedOut = true;
-      }
     }
     if (!mounted) return;
     // collect msg_uids first, batch-load reactions, then setState.
@@ -4436,11 +4420,12 @@ class _ChatScreenState extends State<ChatScreen>
     return true;
   }
 
+  // opened on a message: one further up than the newest page comes in
+  // with a window around it, as a quote's does, never the whole thread
   void _jumpToUid(String uid) {
     final idx = _messages.indexWhere((m) => m.msgUid == uid);
     if (idx < 0) {
-      _jumpActive = false;
-      _scrollToEnd();
+      unawaited(_toQuoted(uid));
       return;
     }
     _landOn(_rowKey(_messages[idx]));
