@@ -200,6 +200,15 @@ void main() {
     addTearDown(
       () => m.setMockMethodCallHandler(SystemChannels.platform, null),
     );
+    // the test's own rows are made, and the screen's code warmed by one
+    // open at the newest page, before the count starts
+    expect(_GroupDb._rows, hasLength(_count));
+    await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
+    await frames(t, 20);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 2));
+    db.asks.clear();
+    db.most = 0;
     final rss = ProcessInfo.currentRss;
     await t.pumpWidget(
       app(const GroupChatScreen(groupId: _group, jumpToUid: 'uid25000')),
