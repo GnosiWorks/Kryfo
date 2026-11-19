@@ -483,6 +483,14 @@ void main() {
       Map<String, int> ticks(ArrivalIo o) => {
         for (final u in ['t1', 's1']) u: o.ticksFor(u).length,
       };
+      // a receipt goes out unawaited: wait for both, then a little more
+      // for any second one
+      Future<void> settle(ArrivalIo o) async {
+        for (var i = 0; i < 150 && ticks(o).values.contains(0); i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
 
       // in view: a clear from them, then their frames from before it
       await from(_alice, await clear(_alice, now - 10 * _min));
@@ -490,6 +498,7 @@ void main() {
         await from(_alice, f);
       }
       expect(await uids(), isEmpty);
+      await settle(io);
       final shown = ticks(io);
 
       // hidden here, the vault shut: every frame waits sealed
@@ -512,6 +521,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 30));
       }
       expect(store.inbox, isNotEmpty);
+      await settle(hio);
       expect(shown, ticks(hio));
       expect(shown, {'t1': 1, 's1': 1});
     });
