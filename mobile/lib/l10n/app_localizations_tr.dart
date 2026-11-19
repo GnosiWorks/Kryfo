@@ -1107,6 +1107,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupNoSpaceDesk => 'Bu bilgisayarda yedeği oluşturmaya yetecek boş alan yok. Biraz yer aç ve tekrar dene.';
 
   @override
+  String get commonPhoneFull => 'Telefonun dolu. Biraz yer aç, sonra yeniden dene.';
+
+  @override
+  String get commonPhoneFullDesk => 'Bu bilgisayarda boş yer kalmadı. Biraz yer aç, sonra yeniden dene.';
+
+  @override
   String get backupHiddenNotIn => 'Gizli sohbetler bu dosyada yok.';
 
   @override
@@ -2146,10 +2152,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get donateWeCanTVerify => 'Bu zinciri, senin hakkında dışarıdaki bir servise sormadan doğrulayamayız, o yüzden doğrulamıyoruz. İstersen gönder. Rozet açmaz.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin rozetleri için Onion modu gerekir';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin rozetleri için Özel gerekir';
 
   @override
-  String get donateSwitchToOnion => 'Onion moduna geç';
+  String get donateSwitchToOnion => 'Özel’e geç';
 
   @override
   String get donatePayWithBitcoin => 'Bitcoin ile öde  →';
@@ -2207,7 +2213,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Onun yerine adresi kullan';
 
   @override
-  String get donateThePaymentServiceIs => 'Ödeme servisi bir onion adresi ve ona yalnızca Onion modu ulaşabilir. Hiçbir şey gönderilmedi.';
+  String get donateThePaymentServiceIs => 'Ödeme servisi bir onion adresi ve ona yalnızca Özel ulaşabilir. Hiçbir şey gönderilmedi.';
 
   @override
   String get donateTorWasSlowTo => 'Tor ödeme servisine ulaşmakta yavaş kaldı. Aşağıdaki adrese bağış yapabilirsin. Sadece rozetin otomatik açılmaz. Rozet için daha sonra tekrar dene.';
@@ -4990,7 +4996,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Karşı taraf yazarken ikiniz de görürsünüz. Doğrudan Tor üzerinden ona gider, asla bir aktarıcıdan geçmez.';
 
   @override
-  String get settingsTypingOnionOnly => 'Onion rotasında kullanılabilir';
+  String get settingsTypingOnionOnly => 'Özel’de kullanılabilir';
 
   @override
   String get settingsTypingBridgesOff => 'Köprüler kullanılırken kapalı: bağlantını izleyen biri yazıyor sinyallerini eşleştirebilir. Köprüler kapanınca kendiliğinden geri gelir.';
@@ -6819,6 +6825,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Otomatiğe geç';
 
   @override
+  String get bridgesClockWrong => 'Telefonunun tarihi veya saati yanlış görünüyor';
+
+  @override
+  String get bridgesClockWrongDesk => 'Bilgisayarının tarihi veya saati yanlış görünüyor';
+
+  @override
+  String get bridgesClockWrongFix => 'Telefonunun ayarlarından düzelt.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Bilgisayarının ayarlarından düzelt.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor burada engelli ya da izleniyor';
 
   @override
@@ -8503,7 +8521,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Sunucusu IP adresini ve mesajların ne zaman geldiğini görür.\nİçeriğini asla. Anında ve hafif.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Onion\'a geç';
+  String get gettingMessagesHelperUseOnion => 'Özel’e geç';
 
   @override
   String get gettingMessagesHelperSetUp => 'Kur';
@@ -8512,7 +8530,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Araya sahte uyandırmalar karışır; bu, yardımcının sunucusunun gerçek mesajların ne zaman geldiğini anlamasını zorlaştırır. Kendi yardımcı sunucun, adresini aktarıcımıza bildirir. Gizli sohbetler, ilk birkaçından sonraki odalar ve ara sıra, aşağı yukarı beş ayda bir ay, sıradan bir kişi, Kryfo’nun yine de 15 dakikada bir yaptığı kontrolü bekler.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Özel rota gerekir';
+  String get gettingMessagesHelperOnionOnly => 'Özel gerekir';
 
   @override
   String get gettingMessagesHelperChecking => 'Kontrol ediliyor…';

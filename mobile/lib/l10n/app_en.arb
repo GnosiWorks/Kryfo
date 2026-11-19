@@ -1461,6 +1461,14 @@
   "@backupNoSpaceDesk": {
     "description": "backupNoSpace as a computer shows it (linux and windows)"
   },
+  "commonPhoneFull": "Your phone is full. Free up some space, then try again.",
+  "@commonPhoneFull": {
+    "description": "the phone had no room for a write: the start failure screen (widgets/boot_failed.dart), a text that could not be saved (screens/chat_screen.dart, group_chat_screen.dart), a language or voice pack download (translate/pack_sheet.dart)"
+  },
+  "commonPhoneFullDesk": "This computer is out of space. Free up some space, then try again.",
+  "@commonPhoneFullDesk": {
+    "description": "commonPhoneFull as a computer shows it (linux and windows)"
+  },
   "backupHiddenNotIn": "Hidden chats are not in it.",
   "@backupHiddenNotIn": {
     "description": "screens/backup_screen.dart: under every backup made outside the hidden chats, whether or not there are any"
@@ -2845,11 +2853,11 @@
   "@donateWeCanTVerify": {
     "description": "screens/donate_screen.dart"
   },
-  "donateBitcoinBadgesNeedOnion": "Bitcoin badges need onion mode",
+  "donateBitcoinBadgesNeedOnion": "Bitcoin badges need Private",
   "@donateBitcoinBadgesNeedOnion": {
     "description": "screens/donate_screen.dart"
   },
-  "donateSwitchToOnion": "Switch to onion",
+  "donateSwitchToOnion": "Switch to Private",
   "@donateSwitchToOnion": {
     "description": "screens/donate_screen.dart"
   },
@@ -2931,7 +2939,7 @@
   "@donateUseTheAddressInstead": {
     "description": "screens/donate_screen.dart"
   },
-  "donateThePaymentServiceIs": "The payment service is an onion, and only onion mode can reach it. Nothing was sent.",
+  "donateThePaymentServiceIs": "The payment service is an onion, and only Private can reach it. Nothing was sent.",
   "@donateThePaymentServiceIs": {
     "description": "screens/donate_screen.dart"
   },
@@ -6631,7 +6639,7 @@
   "@settingsTypingIndicatorHint": {
     "description": "screens/settings_screen.dart: under the typing indicator switch"
   },
-  "settingsTypingOnionOnly": "Available on the Onion route",
+  "settingsTypingOnionOnly": "Available on Private",
   "@settingsTypingOnionOnly": {
     "description": "screens/settings_screen.dart: under the typing indicator switch, dimmed, while the route is relay or fast. same words as gettingMessagesHelperOnionOnly"
   },
@@ -9169,6 +9177,22 @@
   "@bridgesNoInternet": {
     "description": "screens/bridges_screen.dart"
   },
+  "bridgesClockWrong": "Your phone's date or time looks wrong",
+  "@bridgesClockWrong": {
+    "description": "bridge_mode.dart: the status line's head on home and the connection page when tor or our servers say the phone's clock is off. nothing connects in any mode until it is fixed"
+  },
+  "bridgesClockWrongDesk": "Your computer's date or time looks wrong",
+  "@bridgesClockWrongDesk": {
+    "description": "bridgesClockWrong as a computer shows it (linux and windows)"
+  },
+  "bridgesClockWrongFix": "Fix it in your phone's settings.",
+  "@bridgesClockWrongFix": {
+    "description": "bridge_mode.dart: under bridgesClockWrong"
+  },
+  "bridgesClockWrongFixDesk": "Fix it in your computer's settings.",
+  "@bridgesClockWrongFixDesk": {
+    "description": "bridgesClockWrongFix as a computer shows it (linux and windows)"
+  },
   "@bridgesNoneOfTheseAre": {
     "description": "screens/bridges_screen.dart"
   },
@@ -11408,9 +11432,9 @@
   "@gettingMessagesHelperBody": {
     "description": "screens/notifications_screen.dart: the helper app card"
   },
-  "gettingMessagesHelperUseOnion": "Switch to Onion",
+  "gettingMessagesHelperUseOnion": "Switch to Private",
   "@gettingMessagesHelperUseOnion": {
-    "description": "screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Onion. switches the route to Onion"
+    "description": "screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Private. switches the route to Private"
   },
   "gettingMessagesHelperSetUp": "Set up",
   "@gettingMessagesHelperSetUp": {
@@ -11420,9 +11444,9 @@
   "@gettingMessagesHelperNote": {
     "description": "screens/notifications_screen.dart: under the status line in helper app mode"
   },
-  "gettingMessagesHelperOnionOnly": "Needs the Private route",
+  "gettingMessagesHelperOnionOnly": "Needs Private",
   "@gettingMessagesHelperOnionOnly": {
-    "description": "screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Onion. a tap switches the route to Onion"
+    "description": "screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Private. a tap switches the route to Private"
   },
   "gettingMessagesHelperChecking": "Checking…",
   "@gettingMessagesHelperChecking": {
@@ -11430,7 +11454,7 @@
   },
   "gettingMessagesHelperRelayNotYet": "Our relay does not offer this yet",
   "@gettingMessagesHelperRelayNotYet": {
-    "description": "screens/notifications_screen.dart: under the helper app card, greyed out on the Onion route while our relay has not said it can wake helper apps"
+    "description": "screens/notifications_screen.dart: under the helper app card, greyed out on Private while our relay has not said it can wake helper apps"
   },
   "helperSheetNeedTitle": "You need a helper app",
   "@helperSheetNeedTitle": {

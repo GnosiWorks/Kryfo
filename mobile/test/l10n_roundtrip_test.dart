@@ -1038,8 +1038,8 @@ void main() {
       l.donateWeCanTVerify,
       "We can't verify this chain without asking an outside service about you, so we don't. Send it if you like. It won't unlock a badge.",
     );
-    expect(l.donateBitcoinBadgesNeedOnion, "Bitcoin badges need onion mode");
-    expect(l.donateSwitchToOnion, "Switch to onion");
+    expect(l.donateBitcoinBadgesNeedOnion, "Bitcoin badges need Private");
+    expect(l.donateSwitchToOnion, "Switch to Private");
     expect(l.donatePayWithBitcoin, "Pay with bitcoin  →");
     expect(l.donateBadgesStartAt20, "Badges start at \$20");
     expect(
@@ -1054,7 +1054,7 @@ void main() {
     expect(l.donateUseTheAddressInstead, "Use the address instead");
     expect(
       l.donateThePaymentServiceIs,
-      "The payment service is an onion, and only onion mode can reach it. Nothing was sent.",
+      "The payment service is an onion, and only Private can reach it. Nothing was sent.",
     );
     expect(
       l.donateTorWasSlowTo,
@@ -3616,12 +3616,12 @@ void main() {
       l.gettingMessagesHelperBody,
       "Its server sees your IP address and when messages come.\nNever what they say. Instant and light.",
     );
-    expect(l.gettingMessagesHelperOnionOnly, "Needs the Private route");
+    expect(l.gettingMessagesHelperOnionOnly, "Needs Private");
     expect(
       l.gettingMessagesHelperRelayNotYet,
       "Our relay does not offer this yet",
     );
-    expect(l.gettingMessagesHelperUseOnion, "Switch to Onion");
+    expect(l.gettingMessagesHelperUseOnion, "Switch to Private");
     expect(l.gettingMessagesHelperSetUp, "Set up");
     expect(l.gettingMessagesHelperChecking, "Checking…");
     expect(l.translateAction, "Translate");
@@ -3991,5 +3991,17 @@ void main() {
       l.appearanceSystemBarHint,
       "Takes effect the next time Kryfo starts",
     );
+    expect(
+      l.commonPhoneFull,
+      "Your phone is full. Free up some space, then try again.",
+    );
+    expect(
+      l.commonPhoneFullDesk,
+      "This computer is out of space. Free up some space, then try again.",
+    );
+    expect(l.bridgesClockWrong, "Your phone's date or time looks wrong");
+    expect(l.bridgesClockWrongDesk, "Your computer's date or time looks wrong");
+    expect(l.bridgesClockWrongFix, "Fix it in your phone's settings.");
+    expect(l.bridgesClockWrongFixDesk, "Fix it in your computer's settings.");
   });
 }

@@ -15,6 +15,9 @@ const deskWordKeys = [
   'backupMoveReachedTitle',
   'backupMoveReachedLine',
   'backupNoSpace',
+  'commonPhoneFull',
+  'bridgesClockWrong',
+  'bridgesClockWrongFix',
   'backupMoveHiddenStay',
   'chatGifFromPhone',
   'chatJustForYouNever',
@@ -488,4 +491,10 @@ extension DeskWords on AppLocalizations {
       : toolsEverythingHereHappensOn;
   String get toolsPickAPhotoAndShown =>
       onDesktop ? toolsPickAPhotoAndDesk : toolsPickAPhotoAnd;
+  String get commonPhoneFullShown =>
+      onDesktop ? commonPhoneFullDesk : commonPhoneFull;
+  String get bridgesClockWrongShown =>
+      onDesktop ? bridgesClockWrongDesk : bridgesClockWrong;
+  String get bridgesClockWrongFixShown =>
+      onDesktop ? bridgesClockWrongFixDesk : bridgesClockWrongFix;
 }

@@ -1106,6 +1106,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get backupNoSpaceDesk => 'ব্যাকআপ তৈরি করার মতো যথেষ্ট খালি জায়গা এই কম্পিউটারে নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।';
 
   @override
+  String get commonPhoneFull => 'ফোনে আর জায়গা নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।';
+
+  @override
+  String get commonPhoneFullDesk => 'এই কম্পিউটারে আর জায়গা নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।';
+
+  @override
   String get backupHiddenNotIn => 'লুকানো চ্যাট এতে নেই।';
 
   @override
@@ -2148,10 +2154,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get donateWeCanTVerify => 'বাইরের কোনো সার্ভিসকে আপনার সম্পর্কে জিজ্ঞেস না করে আমরা এই চেইন যাচাই করতে পারি না, তাই আমরা তা করি না। চাইলে পাঠাতে পারেন। এতে ব্যাজ খুলবে না।';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'bitcoin ব্যাজের জন্য Onion মোড লাগে';
+  String get donateBitcoinBadgesNeedOnion => 'bitcoin ব্যাজের জন্য প্রাইভেট লাগে';
 
   @override
-  String get donateSwitchToOnion => 'Onion-এ যান';
+  String get donateSwitchToOnion => 'প্রাইভেটে যান';
 
   @override
   String get donatePayWithBitcoin => 'bitcoin দিয়ে পেমেন্ট করুন  →';
@@ -2209,7 +2215,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get donateUseTheAddressInstead => 'বরং ঠিকানাটি ব্যবহার করুন';
 
   @override
-  String get donateThePaymentServiceIs => 'পেমেন্ট সার্ভিসটি একটি Onion ঠিকানা, আর শুধু Onion মোডেই সেখানে পৌঁছানো যায়। কিছুই পাঠানো হয়নি।';
+  String get donateThePaymentServiceIs => 'পেমেন্ট সার্ভিসটি একটি Onion ঠিকানা, আর শুধু প্রাইভেটেই সেখানে পৌঁছানো যায়। কিছুই পাঠানো হয়নি।';
 
   @override
   String get donateTorWasSlowTo => 'পেমেন্ট সার্ভিসে পৌঁছাতে Tor-এর দেরি হয়েছে। আপনি নিচের ঠিকানায় দান করতে পারেন, কিন্তু আপনার ব্যাজ নিজে থেকে খুলবে না। ব্যাজের জন্য পরে আবার চেষ্টা করুন।';
@@ -4987,7 +4993,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'অন্যজন লিখছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।';
 
   @override
-  String get settingsTypingOnionOnly => 'Onion পথে পাওয়া যায়';
+  String get settingsTypingOnionOnly => 'প্রাইভেটে পাওয়া যায়';
 
   @override
   String get settingsTypingBridgesOff => 'ব্রিজ ব্যবহারের সময় বন্ধ: আপনার কানেকশনে নজর রাখা কেউ লেখার সংকেত মিলিয়ে ফেলতে পারে। ব্রিজ বন্ধ হলে এটি নিজেই ফিরে আসে।';
@@ -6815,6 +6821,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'স্বয়ংক্রিয়তে যান';
 
   @override
+  String get bridgesClockWrong => 'ফোনের তারিখ বা সময় ভুল মনে হচ্ছে';
+
+  @override
+  String get bridgesClockWrongDesk => 'কম্পিউটারের তারিখ বা সময় ভুল মনে হচ্ছে';
+
+  @override
+  String get bridgesClockWrongFix => 'ফোনের সেটিংসে গিয়ে ঠিক করুন।';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'কম্পিউটারের সেটিংসে গিয়ে ঠিক করুন।';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'এখানে Tor ব্লক করা বা নজরে আছে';
 
   @override
@@ -8499,7 +8517,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gettingMessagesHelperBody => 'এর সার্ভার আপনার IP ঠিকানা আর কখন মেসেজ আসে তা দেখে।\nমেসেজে কী বলা আছে তা কখনো নয়। সঙ্গে সঙ্গে আসে, আর হালকা।';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Onion-এ যান';
+  String get gettingMessagesHelperUseOnion => 'প্রাইভেটে যান';
 
   @override
   String get gettingMessagesHelperSetUp => 'সেট করুন';
@@ -8508,7 +8526,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gettingMessagesHelperNote => 'এর মধ্যে নকল জাগানো মেশানো থাকে, তাই সহায়ক অ্যাপের সার্ভারের পক্ষে বোঝা কঠিন হয় কখন আসল মেসেজ আসে। আপনার নিজের সহায়ক সার্ভার থাকলে তা আমাদের রিলেকে নিজের ঠিকানা জানায়। লুকানো চ্যাট, প্রথম কয়েকটির পরের রুম, আর মাঝে মাঝে কোনো সাধারণ কন্টাক্ট, মোটামুটি প্রতি পাঁচ মাসে এক মাস, সেই চেক-ইনের অপেক্ষা করে যা Kryfo এখনও প্রতি 15 মিনিটে করে।';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'প্রাইভেট পথ লাগবে';
+  String get gettingMessagesHelperOnionOnly => 'প্রাইভেট লাগবে';
 
   @override
   String get gettingMessagesHelperChecking => 'দেখা হচ্ছে…';

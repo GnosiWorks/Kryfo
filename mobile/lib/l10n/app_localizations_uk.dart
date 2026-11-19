@@ -1130,6 +1130,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get backupNoSpaceDesk => 'На комп’ютері замало вільного місця для резервної копії. Звільни місце і спробуй ще раз.';
 
   @override
+  String get commonPhoneFull => 'Пам’ять телефона заповнена. Звільни місце і спробуй ще раз.';
+
+  @override
+  String get commonPhoneFullDesk => 'На комп’ютері не залишилося місця. Звільни місце і спробуй ще раз.';
+
+  @override
   String get backupHiddenNotIn => 'Прихованих чатів у ньому немає.';
 
   @override
@@ -2186,10 +2192,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get donateWeCanTVerify => 'Ми не можемо перевірити цей блокчейн, не розпитуючи про тебе сторонній сервіс, тож і не перевіряємо. Надсилай, якщо хочеш. Значка це не відкриє.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Для значків за bitcoin потрібен режим Onion';
+  String get donateBitcoinBadgesNeedOnion => 'Для значків за bitcoin потрібен «Приватний»';
 
   @override
-  String get donateSwitchToOnion => 'Перейти на Onion';
+  String get donateSwitchToOnion => 'Перейти на «Приватний»';
 
   @override
   String get donatePayWithBitcoin => 'Оплатити в bitcoin  →';
@@ -2247,7 +2253,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Використати адресу';
 
   @override
-  String get donateThePaymentServiceIs => 'Платіжний сервіс - це onion-адреса, і дістатися до нього можна лише в режимі Onion. Нічого не надіслано.';
+  String get donateThePaymentServiceIs => 'Платіжний сервіс - це onion-адреса, і дістатися до нього можна лише в режимі «Приватний». Нічого не надіслано.';
 
   @override
   String get donateTorWasSlowTo => 'Tor надто довго добирався до платіжного сервісу. Можна зробити внесок на адресу нижче, просто значок не відкриється автоматично. Щоб отримати значок, спробуй пізніше.';
@@ -5054,7 +5060,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Ви обоє бачите, коли співрозмовник друкує. Це йде до нього напряму через Tor, ніколи через ретранслятор.';
 
   @override
-  String get settingsTypingOnionOnly => 'Доступно на маршруті Onion';
+  String get settingsTypingOnionOnly => 'Доступно в режимі «Приватний»';
 
   @override
   String get settingsTypingBridgesOff => 'Вимкнено, поки використовуються мости: той, хто стежить за вашим з’єднанням, міг би зіставити сигнали набору. Увімкнеться саме, коли мости вимкнено.';
@@ -6909,6 +6915,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Перейти на «Авто»';
 
   @override
+  String get bridgesClockWrong => 'Схоже, дата або час на телефоні неправильні';
+
+  @override
+  String get bridgesClockWrongDesk => 'Схоже, дата або час на комп’ютері неправильні';
+
+  @override
+  String get bridgesClockWrongFix => 'Виправ їх у налаштуваннях телефона.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Виправ їх у налаштуваннях комп’ютера.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor тут заблокований або під наглядом';
 
   @override
@@ -8615,7 +8633,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Його сервер бачить твою IP-адресу і коли приходять повідомлення.\nАле не їхній зміст. Одразу й легко.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Перейти на Onion';
+  String get gettingMessagesHelperUseOnion => 'Перейти на «Приватний»';
 
   @override
   String get gettingMessagesHelperSetUp => 'Налаштувати';
@@ -8624,7 +8642,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get gettingMessagesHelperNote => 'До справжніх пробуджень домішуються фальшиві, тож серверу помічника важче зрозуміти, коли приходять справжні повідомлення. Власний сервер помічника повідомляє нашому ретранслятору свою адресу. Приховані чати, кімнати понад перші кілька і час від часу звичайний контакт, приблизно один місяць із п’яти, чекають на перевірку, яку Kryfo однаково робить кожні 15 хвилин.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Потрібен маршрут «Приватний»';
+  String get gettingMessagesHelperOnionOnly => 'Потрібен «Приватний»';
 
   @override
   String get gettingMessagesHelperChecking => 'Перевіряємо…';

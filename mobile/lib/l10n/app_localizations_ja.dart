@@ -1094,6 +1094,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupNoSpaceDesk => 'このパソコンにはバックアップを作る空き容量が足りません。空き容量を増やしてもう一度お試しください。';
 
   @override
+  String get commonPhoneFull => 'スマホの空き容量がありません。空き容量を増やしてから、もう一度お試しください。';
+
+  @override
+  String get commonPhoneFullDesk => 'パソコンの空き容量がありません。空き容量を増やしてから、もう一度お試しください。';
+
+  @override
   String get backupHiddenNotIn => '非表示のチャットは入りません。';
 
   @override
@@ -2129,10 +2135,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get donateWeCanTVerify => 'このチェーンは、あなたのことを外部サービスに問い合わせない限り確認できないので、確認しません。送るのは自由ですが、バッジはもらえません。';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoinのバッジにはonionモードが必要です';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoinのバッジにはプライベートが必要です';
 
   @override
-  String get donateSwitchToOnion => 'onionに切り替える';
+  String get donateSwitchToOnion => 'プライベートに切り替える';
 
   @override
   String get donatePayWithBitcoin => 'bitcoinで支払う  →';
@@ -2190,7 +2196,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get donateUseTheAddressInstead => '代わりにアドレスを使う';
 
   @override
-  String get donateThePaymentServiceIs => '決済サービスはonionなので、onionモードでしか接続できません。何も送信していません。';
+  String get donateThePaymentServiceIs => '決済サービスはonionなので、プライベートでしか接続できません。何も送信していません。';
 
   @override
   String get donateTorWasSlowTo => 'Torから決済サービスへの接続に時間がかかりました。下のアドレスに寄付はできますが、バッジは自動ではもらえません。バッジが必要なら後でもう一度お試しください。';
@@ -4955,7 +4961,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTypingIndicatorHint => '相手が入力中のとき、お互いに分かります。リレーを通らず、Tor経由で相手に直接届きます。';
 
   @override
-  String get settingsTypingOnionOnly => 'Onionの経路で使えます';
+  String get settingsTypingOnionOnly => 'プライベートで使えます';
 
   @override
   String get settingsTypingBridgesOff => 'ブリッジの使用中はオフです。あなたの接続を見ている人が、入力の信号を照らし合わせられるためです。ブリッジをオフにすると自動で戻ります。';
@@ -6772,6 +6778,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bridgesSwitchToAutomatic => '自動に切り替える';
 
   @override
+  String get bridgesClockWrong => 'スマホの日付か時刻が正しくないようです';
+
+  @override
+  String get bridgesClockWrongDesk => 'パソコンの日付か時刻が正しくないようです';
+
+  @override
+  String get bridgesClockWrongFix => 'スマホの設定で直してください。';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'パソコンの設定で直してください。';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'ここではTorがブロックまたは監視されています';
 
   @override
@@ -8448,7 +8466,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gettingMessagesHelperBody => 'ヘルパーのサーバーには、あなたのIPアドレスとメッセージが届く時刻が見えます。\n内容は決して見えません。すぐに届き、軽い方法です。';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Onionに切り替える';
+  String get gettingMessagesHelperUseOnion => 'プライベートに切り替える';
 
   @override
   String get gettingMessagesHelperSetUp => '設定';
@@ -8457,7 +8475,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gettingMessagesHelperNote => '偽の起動を混ぜているので、本物のメッセージがいつ届いたか、ヘルパーのサーバーには分かりにくくなります。自分で用意したヘルパーサーバーは、そのアドレスが私たちのリレーに伝わります。非表示のチャット、最初のいくつかより後のルーム、そして時々、およそ5か月に1か月は普通の連絡先も、Kryfoが15分ごとに続けている定期確認を待ちます。';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'プライベートの経路が必要です';
+  String get gettingMessagesHelperOnionOnly => 'プライベートが必要です';
 
   @override
   String get gettingMessagesHelperChecking => '確認中…';

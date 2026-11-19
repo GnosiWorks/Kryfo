@@ -1094,6 +1094,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get backupNoSpaceDesk => 'Ruang kosong di komputer ini tidak cukup untuk membuat cadangan. Kosongkan sedikit ruang lalu coba lagi.';
 
   @override
+  String get commonPhoneFull => 'Memori ponsel penuh. Kosongkan sedikit ruang lalu coba lagi.';
+
+  @override
+  String get commonPhoneFullDesk => 'Ruang di komputer ini sudah habis. Kosongkan sedikit ruang lalu coba lagi.';
+
+  @override
   String get backupHiddenNotIn => 'Obrolan tersembunyi tidak ada di dalamnya.';
 
   @override
@@ -2130,10 +2136,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get donateWeCanTVerify => 'Kami tidak bisa memverifikasi blockchain ini tanpa bertanya tentang kamu ke layanan luar, jadi kami tidak melakukannya. Kirim saja kalau mau. Ini tidak akan membuka lencana.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Lencana bitcoin butuh mode onion';
+  String get donateBitcoinBadgesNeedOnion => 'Lencana bitcoin butuh Privat';
 
   @override
-  String get donateSwitchToOnion => 'Beralih ke onion';
+  String get donateSwitchToOnion => 'Beralih ke Privat';
 
   @override
   String get donatePayWithBitcoin => 'Bayar pakai bitcoin  →';
@@ -2191,7 +2197,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Pakai alamat saja';
 
   @override
-  String get donateThePaymentServiceIs => 'Layanan pembayaran ini berupa onion, dan hanya mode onion yang bisa menjangkaunya. Tidak ada yang dikirim.';
+  String get donateThePaymentServiceIs => 'Layanan pembayaran ini berupa onion, dan hanya Privat yang bisa menjangkaunya. Tidak ada yang dikirim.';
 
   @override
   String get donateTorWasSlowTo => 'Tor lambat menjangkau layanan pembayaran. Kamu bisa berdonasi ke alamat di bawah, hanya saja lencanamu tidak akan terbuka otomatis. Coba lagi nanti untuk lencananya.';
@@ -4956,7 +4962,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Kalian berdua melihat saat yang lain sedang mengetik. Sinyalnya langsung ke dia lewat Tor, tidak pernah melalui relay.';
 
   @override
-  String get settingsTypingOnionOnly => 'Tersedia di rute Onion';
+  String get settingsTypingOnionOnly => 'Tersedia di Privat';
 
   @override
   String get settingsTypingBridgesOff => 'Mati selama jembatan dipakai: orang yang mengawasi koneksimu bisa mencocokkan sinyal mengetik. Menyala lagi sendiri saat jembatan dimatikan.';
@@ -6773,6 +6779,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Ganti ke otomatis';
 
   @override
+  String get bridgesClockWrong => 'Tanggal atau jam di ponsel sepertinya salah';
+
+  @override
+  String get bridgesClockWrongDesk => 'Tanggal atau jam di komputer sepertinya salah';
+
+  @override
+  String get bridgesClockWrongFix => 'Perbaiki di setelan ponsel.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Perbaiki di setelan komputer.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor diblokir atau diawasi di sini';
 
   @override
@@ -8449,7 +8467,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Servernya melihat alamat IP-mu dan kapan pesan datang.\nTidak pernah isinya. Seketika dan ringan.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Beralih ke Onion';
+  String get gettingMessagesHelperUseOnion => 'Beralih ke Privat';
 
   @override
   String get gettingMessagesHelperSetUp => 'Siapkan';
@@ -8458,7 +8476,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Ada juga panggilan bangun palsu, jadi server aplikasi pembantu lebih sulit tahu kapan pesan asli masuk. Server pembantu milikmu sendiri memberi tahu relay kami alamatnya. Obrolan tersembunyi, ruang setelah beberapa ruang pertama, dan sesekali kontak biasa, kira-kira satu dari lima bulan, menunggu cek yang tetap dilakukan Kryfo setiap 15 menit.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Butuh rute Privat';
+  String get gettingMessagesHelperOnionOnly => 'Butuh Privat';
 
   @override
   String get gettingMessagesHelperChecking => 'Mengecek…';

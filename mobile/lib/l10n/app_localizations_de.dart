@@ -1106,6 +1106,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get backupNoSpaceDesk => 'Auf diesem Computer ist nicht genug Platz frei für das Backup. Mach etwas Platz frei und versuch es noch mal.';
 
   @override
+  String get commonPhoneFull => 'Dein Handy ist voll. Mach etwas Platz frei und versuch es dann noch mal.';
+
+  @override
+  String get commonPhoneFullDesk => 'Auf diesem Computer ist kein Platz mehr frei. Mach etwas Platz frei und versuch es dann noch mal.';
+
+  @override
   String get backupHiddenNotIn => 'Versteckte Chats sind nicht darin.';
 
   @override
@@ -2148,10 +2154,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get donateWeCanTVerify => 'Wir können diese Blockchain nicht prüfen, ohne einen fremden Dienst nach dir zu fragen, also tun wir es nicht. Sende gern, wenn du magst. Ein Abzeichen schaltet das nicht frei.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin-Abzeichen brauchen den Onion-Modus';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin-Abzeichen brauchen Privat';
 
   @override
-  String get donateSwitchToOnion => 'Zu Onion wechseln';
+  String get donateSwitchToOnion => 'Zu Privat wechseln';
 
   @override
   String get donatePayWithBitcoin => 'Mit Bitcoin zahlen  →';
@@ -2209,7 +2215,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Lieber die Adresse nutzen';
 
   @override
-  String get donateThePaymentServiceIs => 'Der Zahlungsdienst ist ein Onion-Dienst, und nur der Onion-Modus erreicht ihn. Es wurde nichts gesendet.';
+  String get donateThePaymentServiceIs => 'Der Zahlungsdienst ist ein Onion-Dienst, und nur Privat erreicht ihn. Es wurde nichts gesendet.';
 
   @override
   String get donateTorWasSlowTo => 'Tor hat den Zahlungsdienst zu langsam erreicht. Du kannst an die Adresse unten spenden, dein Abzeichen wird dann nur nicht automatisch freigeschaltet. Versuche es später erneut, um das Abzeichen zu bekommen.';
@@ -4989,7 +4995,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Ihr seht beide, wenn die andere Person schreibt. Das geht direkt über Tor, nie über ein Relay.';
 
   @override
-  String get settingsTypingOnionOnly => 'Verfügbar auf der Onion-Route';
+  String get settingsTypingOnionOnly => 'Verfügbar auf Privat';
 
   @override
   String get settingsTypingBridgesOff => 'Aus, solange Brücken genutzt werden: Wer deine Verbindung beobachtet, könnte die Tippsignale zuordnen. Ohne Brücken ist es von selbst wieder an.';
@@ -6817,6 +6823,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Auf Automatisch umstellen';
 
   @override
+  String get bridgesClockWrong => 'Datum oder Uhrzeit deines Handys scheinen falsch zu sein';
+
+  @override
+  String get bridgesClockWrongDesk => 'Datum oder Uhrzeit deines Computers scheinen falsch zu sein';
+
+  @override
+  String get bridgesClockWrongFix => 'Stell sie in den Einstellungen deines Handys richtig.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Stell sie in den Einstellungen deines Computers richtig.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor ist hier blockiert oder überwacht';
 
   @override
@@ -8501,7 +8519,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Sein Server sieht deine IP-Adresse und wann Nachrichten kommen.\nNie, was darin steht. Sofort und sparsam.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Zu Onion wechseln';
+  String get gettingMessagesHelperUseOnion => 'Zu Privat wechseln';
 
   @override
   String get gettingMessagesHelperSetUp => 'Einrichten';
@@ -8510,7 +8528,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Dazwischen kommen falsche Weckrufe. So kann der Server der Hilfs-App schwerer erkennen, wann echte Nachrichten ankommen. Ein eigener Server für die Hilfs-App verrät unserem Relais seine Adresse. Versteckte Chats, Räume nach den ersten paar und hin und wieder ein gewöhnlicher Kontakt, etwa einen von fünf Monaten, warten auf den Check-in, den Kryfo weiterhin alle 15 Minuten macht.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Braucht die Route Privat';
+  String get gettingMessagesHelperOnionOnly => 'Braucht Privat';
 
   @override
   String get gettingMessagesHelperChecking => 'Prüfe…';

@@ -1094,6 +1094,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupNoSpaceDesk => '电脑可用空间不足，无法完成备份。请清理一些空间后再试一次。';
 
   @override
+  String get commonPhoneFull => '手机存储空间已满。请清理一些空间后再试一次。';
+
+  @override
+  String get commonPhoneFullDesk => '电脑存储空间已满。请清理一些空间后再试一次。';
+
+  @override
   String get backupHiddenNotIn => '隐藏聊天不在其中。';
 
   @override
@@ -2130,10 +2136,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get donateWeCanTVerify => '要验证这条链，我们就得向外部服务获取你的情况，所以我们不验证。你愿意的话照样可以发送。它不会解锁徽章。';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要 onion 模式';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要私密';
 
   @override
-  String get donateSwitchToOnion => '切换到 onion';
+  String get donateSwitchToOnion => '切换到私密';
 
   @override
   String get donatePayWithBitcoin => '用 bitcoin 支付  →';
@@ -2191,7 +2197,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get donateUseTheAddressInstead => '改用地址';
 
   @override
-  String get donateThePaymentServiceIs => '支付服务是一个 onion 服务，只有 onion 模式才能连上。现在什么都没有发送。';
+  String get donateThePaymentServiceIs => '支付服务是一个 onion 服务，只有私密才能连上。现在什么都没有发送。';
 
   @override
   String get donateTorWasSlowTo => 'Tor 连接支付服务太慢了。你可以向下面的地址捐款——只是徽章不会自动解锁。想要徽章的话，稍后再试。';
@@ -4956,7 +4962,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTypingIndicatorHint => '对方在输入时，你们双方都能看到。提示经 Tor 直接发给对方，从不经过中继。';
 
   @override
-  String get settingsTypingOnionOnly => '在 Onion 线路上可用';
+  String get settingsTypingOnionOnly => '在私密下可用';
 
   @override
   String get settingsTypingBridgesOff => '使用网桥时关闭：监视你连接的人可能会对上输入提示的信号。关闭网桥后会自动恢复。';
@@ -6773,6 +6779,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bridgesSwitchToAutomatic => '切换到自动';
 
   @override
+  String get bridgesClockWrong => '手机的日期或时间似乎不对';
+
+  @override
+  String get bridgesClockWrongDesk => '电脑的日期或时间似乎不对';
+
+  @override
+  String get bridgesClockWrongFix => '请在手机设置中更正。';
+
+  @override
+  String get bridgesClockWrongFixDesk => '请在电脑设置中更正。';
+
+  @override
   String get torBootSplashTorIsBlockedHere => '这里 Tor 被封锁或监控';
 
   @override
@@ -8449,7 +8467,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gettingMessagesHelperBody => '它的服务器能看到你的 IP 地址和消息到达的时间。\n但从不知道内容。即时且省电。';
 
   @override
-  String get gettingMessagesHelperUseOnion => '切换到 Onion';
+  String get gettingMessagesHelperUseOnion => '切换到私密';
 
   @override
   String get gettingMessagesHelperSetUp => '设置';
@@ -8458,7 +8476,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gettingMessagesHelperNote => '其中混有假的唤醒，让辅助应用的服务器更难分辨真消息何时到达。自建的辅助服务器会让我们的中继知道它的地址。隐藏聊天、前几个之后的房间，以及偶尔（大约五个月中有一个月）某位普通联系人，要等 Kryfo 每 15 分钟一次的定时查收。';
 
   @override
-  String get gettingMessagesHelperOnionOnly => '需要私密路线';
+  String get gettingMessagesHelperOnionOnly => '需要私密';
 
   @override
   String get gettingMessagesHelperChecking => '正在检查…';
@@ -12985,6 +13003,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get backupNoSpaceDesk => '電腦可用空間不足，無法完成備份。請清理一些空間後再試一次。';
 
   @override
+  String get commonPhoneFull => '手機儲存空間已滿。請清理一些空間後再試一次。';
+
+  @override
+  String get commonPhoneFullDesk => '電腦儲存空間已滿。請清理一些空間後再試一次。';
+
+  @override
   String get backupHiddenNotIn => '隱藏聊天不在其中。';
 
   @override
@@ -14021,10 +14045,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get donateWeCanTVerify => '要驗證這條鏈，就得向外部服務查詢關於你的資訊，所以我們不這麼做。想捐還是可以捐。這不會解鎖徽章。';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要 Onion 模式';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要私密';
 
   @override
-  String get donateSwitchToOnion => '切換到 Onion';
+  String get donateSwitchToOnion => '切換到私密';
 
   @override
   String get donatePayWithBitcoin => '用 bitcoin 付款  →';
@@ -14082,7 +14106,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get donateUseTheAddressInstead => '改用地址';
 
   @override
-  String get donateThePaymentServiceIs => '付款服務是 onion 服務，只有 Onion 模式才能連上。現在沒有傳送任何東西。';
+  String get donateThePaymentServiceIs => '付款服務是 onion 服務，只有私密才能連上。現在沒有傳送任何東西。';
 
   @override
   String get donateTorWasSlowTo => 'Tor 連到付款服務太慢了。你可以捐款到下方的地址，只是徽章不會自動解鎖。想要徽章的話，請稍後再試。';
@@ -16847,7 +16871,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsTypingIndicatorHint => '對方在輸入時，你們雙方都看得到。提示經 Tor 直接傳給對方，從不經過中繼。';
 
   @override
-  String get settingsTypingOnionOnly => '在 Onion 路線上可用';
+  String get settingsTypingOnionOnly => '在私密下可用';
 
   @override
   String get settingsTypingBridgesOff => '使用橋接時關閉：監視你連線的人可能會對上輸入提示的訊號。關閉橋接後會自動恢復。';
@@ -18664,6 +18688,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get bridgesSwitchToAutomatic => '改用自動';
 
   @override
+  String get bridgesClockWrong => '手機的日期或時間似乎不對';
+
+  @override
+  String get bridgesClockWrongDesk => '電腦的日期或時間似乎不對';
+
+  @override
+  String get bridgesClockWrongFix => '請在手機設定中更正。';
+
+  @override
+  String get bridgesClockWrongFixDesk => '請在電腦設定中更正。';
+
+  @override
   String get torBootSplashTorIsBlockedHere => '這裡 Tor 被封鎖或監控';
 
   @override
@@ -20222,7 +20258,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get gettingMessagesHelperBody => '它的伺服器能看到你的 IP 位址和訊息送達的時間。\n但從不知道內容。即時且省電。';
 
   @override
-  String get gettingMessagesHelperUseOnion => '改用 Onion';
+  String get gettingMessagesHelperUseOnion => '改用私密';
 
   @override
   String get gettingMessagesHelperSetUp => '設定';
@@ -20231,7 +20267,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get gettingMessagesHelperNote => '其中混有假的喚醒，讓輔助應用程式的伺服器更難分辨真訊息何時送達。自架的輔助伺服器會讓我們的中繼知道它的位址。隱藏聊天、前幾個之後的房間，以及偶爾（大約五個月中有一個月）某位一般聯絡人，要等 Kryfo 每 15 分鐘一次的定時查收。';
 
   @override
-  String get gettingMessagesHelperOnionOnly => '需要私密路線';
+  String get gettingMessagesHelperOnionOnly => '需要私密';
 
   @override
   String get gettingMessagesHelperChecking => '檢查中…';

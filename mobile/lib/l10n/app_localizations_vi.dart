@@ -1094,6 +1094,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupNoSpaceDesk => 'Máy tính không đủ dung lượng trống để tạo bản sao lưu. Hãy giải phóng bớt dung lượng rồi thử lại.';
 
   @override
+  String get commonPhoneFull => 'Điện thoại đã hết dung lượng. Hãy giải phóng bớt dung lượng rồi thử lại.';
+
+  @override
+  String get commonPhoneFullDesk => 'Máy tính đã hết dung lượng. Hãy giải phóng bớt dung lượng rồi thử lại.';
+
+  @override
   String get backupHiddenNotIn => 'Trò chuyện ẩn không có trong tệp này.';
 
   @override
@@ -2130,10 +2136,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get donateWeCanTVerify => 'Chúng tôi không thể xác minh chuỗi này mà không hỏi một dịch vụ bên ngoài về bạn, nên chúng tôi không làm. Cứ gửi nếu bạn muốn. Việc này sẽ không mở khóa huy hiệu.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Huy hiệu bitcoin cần chế độ onion';
+  String get donateBitcoinBadgesNeedOnion => 'Huy hiệu bitcoin cần Riêng tư';
 
   @override
-  String get donateSwitchToOnion => 'Chuyển sang onion';
+  String get donateSwitchToOnion => 'Chuyển sang Riêng tư';
 
   @override
   String get donatePayWithBitcoin => 'Trả bằng bitcoin  →';
@@ -2191,7 +2197,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Dùng địa chỉ thay thế';
 
   @override
-  String get donateThePaymentServiceIs => 'Dịch vụ thanh toán là một địa chỉ onion, và chỉ chế độ onion mới tới được. Không có gì được gửi đi.';
+  String get donateThePaymentServiceIs => 'Dịch vụ thanh toán là một địa chỉ onion, và chỉ Riêng tư mới tới được. Không có gì được gửi đi.';
 
   @override
   String get donateTorWasSlowTo => 'Tor kết nối tới dịch vụ thanh toán quá chậm. Bạn có thể ủng hộ qua địa chỉ bên dưới, chỉ là huy hiệu sẽ không tự mở khóa. Hãy thử lại sau để nhận huy hiệu.';
@@ -4956,7 +4962,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Cả hai đều thấy khi người kia đang nhập. Tín hiệu đi thẳng tới họ qua Tor, không bao giờ qua máy chuyển tiếp.';
 
   @override
-  String get settingsTypingOnionOnly => 'Có trên tuyến Onion';
+  String get settingsTypingOnionOnly => 'Có trên Riêng tư';
 
   @override
   String get settingsTypingBridgesOff => 'Tắt khi đang dùng cầu nối: ai theo dõi kết nối của bạn có thể khớp các tín hiệu đang nhập. Tự bật lại khi tắt cầu nối.';
@@ -6773,6 +6779,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Chuyển sang tự động';
 
   @override
+  String get bridgesClockWrong => 'Ngày hoặc giờ trên điện thoại có vẻ không đúng';
+
+  @override
+  String get bridgesClockWrongDesk => 'Ngày hoặc giờ trên máy tính có vẻ không đúng';
+
+  @override
+  String get bridgesClockWrongFix => 'Hãy sửa lại trong cài đặt của điện thoại.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Hãy sửa lại trong cài đặt của máy tính.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor bị chặn hoặc bị theo dõi ở đây';
 
   @override
@@ -8449,7 +8467,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Máy chủ của nó thấy địa chỉ IP của bạn và lúc tin nhắn đến.\nKhông bao giờ biết nội dung. Đến ngay và nhẹ.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Chuyển sang Onion';
+  String get gettingMessagesHelperUseOnion => 'Chuyển sang Riêng tư';
 
   @override
   String get gettingMessagesHelperSetUp => 'Thiết lập';
@@ -8458,7 +8476,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Có lẫn các lần đánh thức giả, khiến máy chủ của ứng dụng trợ giúp khó biết khi nào tin nhắn thật đến. Máy chủ trợ giúp tự dựng sẽ cho relay của chúng tôi biết địa chỉ của nó. Cuộc trò chuyện ẩn, các phòng sau vài phòng đầu, và thỉnh thoảng một liên hệ thường, khoảng một tháng trong mỗi năm tháng, chờ lần kiểm tra mà Kryfo vẫn làm mỗi 15 phút.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Cần tuyến Riêng tư';
+  String get gettingMessagesHelperOnionOnly => 'Cần Riêng tư';
 
   @override
   String get gettingMessagesHelperChecking => 'Đang kiểm tra…';

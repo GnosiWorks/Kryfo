@@ -1106,6 +1106,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupNoSpaceDesk => 'Não há espaço livre suficiente neste computador para fazer o backup. Libere espaço e tente de novo.';
 
   @override
+  String get commonPhoneFull => 'Seu celular está cheio. Libere espaço e tente de novo.';
+
+  @override
+  String get commonPhoneFullDesk => 'Este computador está sem espaço livre. Libere espaço e tente de novo.';
+
+  @override
   String get backupHiddenNotIn => 'As conversas ocultas não estão nele.';
 
   @override
@@ -2148,10 +2154,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get donateWeCanTVerify => 'Não temos como verificar esta blockchain sem perguntar sobre você a um serviço de fora, então não verificamos. Envie se quiser. Isso não vai liberar um selo.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Selos em bitcoin precisam do modo onion';
+  String get donateBitcoinBadgesNeedOnion => 'Selos em bitcoin precisam do Privado';
 
   @override
-  String get donateSwitchToOnion => 'Mudar para onion';
+  String get donateSwitchToOnion => 'Mudar para Privado';
 
   @override
   String get donatePayWithBitcoin => 'Pagar com bitcoin  →';
@@ -2209,7 +2215,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Usar o endereço no lugar';
 
   @override
-  String get donateThePaymentServiceIs => 'O serviço de pagamento é um onion, e só o modo onion consegue acessá-lo. Nada foi enviado.';
+  String get donateThePaymentServiceIs => 'O serviço de pagamento é um onion, e só o Privado consegue acessá-lo. Nada foi enviado.';
 
   @override
   String get donateTorWasSlowTo => 'O Tor demorou para acessar o serviço de pagamento. Você pode doar para o endereço abaixo, só que seu selo não vai ser liberado automaticamente. Tente de novo mais tarde para ganhar o selo.';
@@ -4989,7 +4995,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Vocês dois veem quando o outro está digitando. Vai direto para a pessoa pelo Tor, nunca por um relay.';
 
   @override
-  String get settingsTypingOnionOnly => 'Disponível na rota Onion';
+  String get settingsTypingOnionOnly => 'Disponível no Privado';
 
   @override
   String get settingsTypingBridgesOff => 'Desligado enquanto você usa pontes: quem observa sua conexão poderia cruzar os sinais de digitação. Volta sozinho quando as pontes forem desligadas.';
@@ -6817,6 +6823,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Mudar para automático';
 
   @override
+  String get bridgesClockWrong => 'A data ou a hora do seu celular parece errada';
+
+  @override
+  String get bridgesClockWrongDesk => 'A data ou a hora do seu computador parece errada';
+
+  @override
+  String get bridgesClockWrongFix => 'Corrija nas configurações do celular.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Corrija nas configurações do computador.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Aqui o Tor está bloqueado ou vigiado';
 
   @override
@@ -8501,7 +8519,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gettingMessagesHelperBody => 'O servidor dele vê seu endereço IP e quando chegam mensagens.\nNunca o que dizem. Na hora e leve.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Mudar para Onion';
+  String get gettingMessagesHelperUseOnion => 'Mudar para Privado';
 
   @override
   String get gettingMessagesHelperSetUp => 'Configurar';
@@ -8510,7 +8528,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Despertares falsos são misturados, o que dificulta para o servidor do app auxiliar saber quando chegam as mensagens de verdade. Um servidor auxiliar próprio revela o endereço dele ao nosso retransmissor. Conversas ocultas, salas além das primeiras e, de vez em quando, um contato comum, cerca de um mês em cada cinco, esperam a consulta que o Kryfo ainda faz a cada 15 minutos.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Precisa da rota Privado';
+  String get gettingMessagesHelperOnionOnly => 'Precisa do Privado';
 
   @override
   String get gettingMessagesHelperChecking => 'Verificando…';
