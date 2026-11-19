@@ -2057,6 +2057,7 @@ var (
 )
 
 func watchBootstrap(t *tor.Tor) {
+	clockTorClear()
 	lastPct := -1
 	gen := routeGeneration()
 	began := time.Now()
@@ -2095,6 +2096,7 @@ func watchBootstrap(t *tor.Tor) {
 			silent = 0
 		}
 		if err == nil && len(kv) > 0 {
+			noteTorPhaseClock(kv[0].Val)
 			pct := parseBootstrapPct(kv[0].Val)
 			if pct != lastPct {
 				lastPct = pct

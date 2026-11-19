@@ -547,6 +547,7 @@ extension AppStateRoute on AppState {
   bool suggestBridgesAt(DateTime now) {
     if (_bridgeHintOff || !_online || inDecoyView) return false;
     if (_bridge.choice != BridgeChoice.direct) return false;
+    if (_bridgeStatus.clockWrong) return false;
     return _torLooksBlockedAt(now);
   }
 
@@ -580,6 +581,7 @@ extension AppStateRoute on AppState {
     if (_torUpOnce || !_online || inDecoyView) return false;
     if (_sendMode != 'private' || torReady) return false;
     if (_torCarries || _bridgeStatus.canSend) return false;
+    if (_bridgeStatus.clockWrong) return false;
     if (_bridge.choice != BridgeChoice.auto) return false;
     const away = {'no_internet', 'offline', 'paused', 'captive'};
     if (away.contains(_bridgeStatus.phase)) return false;
@@ -593,9 +595,7 @@ extension AppStateRoute on AppState {
   // android's word, once our servers do not answer through it
   bool get captiveWait =>
       !inDecoyView &&
-      (_sendMode == 'private'
-          ? _bridgeStatus.phase == 'captive'
-          : fastCaptive);
+      (_sendMode == 'private' ? _bridgeStatus.phase == 'captive' : fastCaptive);
 
   // fast behind a sign-in page: what is down is the wi-fi, not our servers
   bool get fastCaptive =>
@@ -618,6 +618,8 @@ extension AppStateRoute on AppState {
   @visibleForTesting
   bool suggestPrivateFallbackAt(DateTime now) {
     if (_relayHintOff || _sendMode != 'balanced' || !_online) return false;
+    // private meets the same wall
+    if (_bridgeStatus.clockWrong) return false;
     // private would meet the same sign-in page
     if (_netCaptive) return false;
     final t = _relayDownSince;
