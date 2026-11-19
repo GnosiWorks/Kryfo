@@ -202,6 +202,24 @@ void main() {
   });
 
   group('on a phone', () {
+    testWidgets('every line is a finger tall, at any text size', (t) async {
+      for (final scale in [1.0, 2.0]) {
+        await _world(t, lockOn: true, size: const Size(720, 4000));
+        await t.pumpWidget(
+          devApp(const SettingsScreen(), still: true, scale: scale),
+        );
+        await _settle(t);
+        final lines = find.byType(ProtectionLine);
+        expect(lines, findsWidgets);
+        for (final e in lines.evaluate()) {
+          final h = (e.renderObject! as RenderBox).size.height;
+          expect(h, greaterThanOrEqualTo(48), reason: 'at ${scale}x');
+        }
+        expect(t.takeException(), isNull);
+        await devClose(t);
+      }
+    });
+
     for (final now in _nows) {
       group('at ${now.toIso8601String().substring(11, 16)}', () {
         setUp(() => _now = now);

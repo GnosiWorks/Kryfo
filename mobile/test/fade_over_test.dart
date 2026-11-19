@@ -177,10 +177,10 @@ void main() {
     final from = src.indexOf('class _OnboardingGateState');
     final gate = src.substring(from, src.indexOf('\nclass ', from + 1));
     expect(gate, contains('key: _onboardingKey,'));
-    expect(
-      gate,
-      contains('if (_last?.key == _onboardingKey) _leaving = _last;'),
-    );
+    // the onboarding and the splash both fade out over home
+    expect(gate, contains('last.key == _onboardingKey ||'));
+    expect(gate, contains("last.key == const ValueKey('splash')"));
+    expect(gate, contains('_leaving = last;'));
     expect(
       gate,
       contains('return FadeOver(leaving: _leaving, child: widget.child);'),
