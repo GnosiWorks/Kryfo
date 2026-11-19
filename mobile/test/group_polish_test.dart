@@ -27,6 +27,8 @@ import 'package:kryfo/main.dart'
         HaloDb,
         HaloEngine,
         appState,
+        linkedRoleForTest,
+        ownPhoneIdForTest,
         themeRevision,
         useDatabasesForTest,
         useEngineForTest,
@@ -921,6 +923,25 @@ void main() {
       expect(find.text(l10n.groupChatNoMessagesYet), findsOneWidget);
       expect(find.text(l10n.groupChatNobodyToReadIt), findsOneWidget);
       expect(find.text(l10n.groupChatGroupCreatedSayHi), findsNothing);
+      expect(find.text(l10n.groupChatEveryoneHereReads), findsNothing);
+      await _close(t);
+    });
+
+    testWidgets('on a linked computer a group of only me and my phone has '
+        'nobody to read it, as on the phone', (t) async {
+      final was = appState.myId;
+      appState.myId = 'desk-own-words';
+      linkedRoleForTest = true;
+      ownPhoneIdForTest = 'me';
+      addTearDown(() {
+        appState.myId = was;
+        linkedRoleForTest = false;
+        ownPhoneIdForTest = null;
+      });
+      _use(t, _Db(members: ['me']));
+      await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
+      await t.pump(const Duration(seconds: 1));
+      expect(find.text(l10n.groupChatNobodyToReadIt), findsOneWidget);
       expect(find.text(l10n.groupChatEveryoneHereReads), findsNothing);
       await _close(t);
     });
