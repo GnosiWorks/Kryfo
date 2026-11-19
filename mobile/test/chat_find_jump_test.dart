@@ -333,6 +333,8 @@ void main() {
 
   testWidgets('opened on a far message (a search hit from home), a window '
       'comes in around it, never the whole chat', (t) async {
+    // the test's own rows are made before the count starts
+    expect(_Db._rows, hasLength(_count));
     final rss = ProcessInfo.currentRss;
     await t.pumpWidget(devApp(chat(jumpTo: 'u$_mid')));
     await frames(t, 80);

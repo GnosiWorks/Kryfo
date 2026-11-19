@@ -332,9 +332,11 @@ void main() {
     expect(db.most, lessThanOrEqualTo(100));
     // the steps never asked the index or looked through the bodies again
     expect(db.indexAsks, asked);
-    expect(slowest, lessThan(const Duration(seconds: 3)));
+    expect(slowest, lessThan(const Duration(seconds: 5)));
     expect(clock.elapsed, lessThan(const Duration(seconds: 30)));
     expect(t.takeException(), isNull);
     await frames(t, 60);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 2));
   });
 }

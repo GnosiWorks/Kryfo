@@ -4990,7 +4990,22 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     for (var i = 0; mounted && _loading && i < 200; i++) {
       await Future.delayed(const Duration(milliseconds: 20));
     }
-    if (mounted && !_loading) await _toQuoted(uid);
+    if (!mounted || _loading) return;
+    if (!_messages.any((m) => m.msgUid == uid)) {
+      Map<String, Object?>? r;
+      try {
+        r = await session.groupMessageIn(widget.groupId, uid);
+      } catch (e) {
+        dlog('jump: not read (${e.runtimeType})');
+        return;
+      }
+      final id = (r?['rowid'] as num?)?.toInt();
+      if (id == null || !mounted || await _bringIn(id) != true) return;
+    }
+    if (!mounted) return;
+    // the list may not be laid out yet on a screen just opened
+    final at = _messages.indexWhere((m) => m.msgUid == uid);
+    if (at >= 0) _jumpWhenReady(at, 0);
   }
 
   // a quote's message, wherever it is in the group

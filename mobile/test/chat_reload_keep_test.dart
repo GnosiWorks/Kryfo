@@ -20,6 +20,7 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
     show
+        ChatHit,
         HaloEngine,
         appState,
         currentChatPeer,
@@ -142,6 +143,51 @@ class _Db extends DevTestDb {
   ) async => [
     for (final r in _thread(peerId))
       if ((r['id'] as int) > afterRowid) r,
+  ];
+  // a window around one far up, as the index reads it
+  @override
+  Future<Map<String, Object?>?> messageIn(String peerId, String msgUid) async {
+    final r = _row(msgUid);
+    return r == null ? null : {...r, 'rowid': r['id']};
+  }
+
+  @override
+  Future<ChatHit?> chatStartAbove(
+    int id, {
+    String? peerId,
+    String? groupId,
+    int before = 30,
+  }) async {
+    final ids = [for (final r in _thread(peerId!)) r['id'] as int];
+    final i = ids.indexOf(id);
+    if (i < 0) return null;
+    final from = ids[i - before < 0 ? 0 : i - before];
+    return (id: from, at: from);
+  }
+
+  @override
+  Future<ChatHit?> chatEndBelow(
+    int id, {
+    String? peerId,
+    String? groupId,
+    int after = 60,
+  }) async {
+    final ids = [for (final r in _thread(peerId!)) r['id'] as int];
+    final i = ids.indexOf(id);
+    if (i < 0 || i + after >= ids.length) return null;
+    return (id: ids[i + after], at: ids[i + after]);
+  }
+
+  @override
+  Future<List<Map<String, Object?>>> messagesBetween(
+    String peerId, {
+    required int fromId,
+    required int fromAt,
+    required int toId,
+    required int toAt,
+  }) async => [
+    for (final r in _thread(peerId))
+      if ((r['id'] as int) >= fromId && (r['id'] as int) <= toId) r,
   ];
   @override
   Future<Map<String, List<MapEntry<String, String>>>> loadReactionsFor(
