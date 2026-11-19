@@ -67,6 +67,19 @@ builds the ref twice in the container and compares:
 build, `--cache` mounts your pub cache. neither for a release.
 `--compare built.apk published.apk` only diffs two apks.
 
+    ./wrap-check.sh
+
+runs go-libtor's own generator (`build/wrap.go --nobuild`) in debian
+bookworm with the pinned go, on the module go.mod names plus
+`engine/vendor-patches/go-libtor.patch` and the committed `lock.json`, and
+compares the tor sources, `tor_config`, every `libtor/*.go` wrapper,
+`libtor.go` and `lock.json` with `engine/vendor`. it clones zlib, libevent,
+openssl and tor, so it needs the network. PASS when only the known
+differences show: `byteorder.h` (kept guard), `micro-revision.i` (set by
+hand), the two `libtor.go` (bine import only) and the extra
+`libtor/linux_libevent_strlcpy.go`. run it after a tor update in
+tor.patch. `--keep` leaves the generated tree in its temp dir.
+
 ## pinned
 
 | what | version | why |
