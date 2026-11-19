@@ -1559,7 +1559,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       _loaded = true;
       // the search asked again over the fresh rows, staying where it is
       if (_searching && _query.isNotEmpty) {
-        unawaited(_onQueryChanged(_query, land: false));
+        // a window brought in around a hit: the hits stand as they are, and
+        // nothing is looked through again
+        if (_reachFrom == null) {
+          unawaited(_onQueryChanged(_query, land: false));
+        }
       }
       // a block turned on goes at once, one turned off five seconds after
       // the last change, so a fast flipper cannot flash the window

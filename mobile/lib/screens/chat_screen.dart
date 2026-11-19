@@ -4087,7 +4087,11 @@ class _ChatScreenState extends State<ChatScreen>
     if (_rowUnread && kept != null) unawaited(_readDraft(kept));
     // the search asked again over the fresh rows, staying where it is
     if (_searching && _query.isNotEmpty) {
-      unawaited(_onQueryChanged(_query, land: false));
+      // a window brought in around a hit: the hits stand as they are, and
+      // nothing is looked through again
+      if (_reachFrom == null) {
+        unawaited(_onQueryChanged(_query, land: false));
+      }
     } else if (!_didJump && widget.jumpToUid != null) {
       _didJump = true;
       _jumpToUid(widget.jumpToUid!);
