@@ -21,6 +21,7 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/session.dart';
+import 'package:kryfo/translate/chat_translation.dart' show kAutoAgainAfter;
 import 'package:kryfo/translate/hub.dart';
 import 'package:kryfo/translate/lang_names.dart';
 import 'package:kryfo/translate/settings.dart';
@@ -387,6 +388,154 @@ void main() {
     expect(chat.of('u-soon').text, isNull);
     // the other message keeps its own
     expect(find.text(_zh), findsOneWidget);
+    await devClose(t);
+  });
+
+  // messages already on screen when auto comes on, or when the pack lands
+  const sorry = '我今天在外面所以没有看手机哈哈哈哈';
+  const sorryEn =
+      'I was out today, so I did not look at my phone, haha';
+  Future<void> older(MemDb m) => m.insert('messages', {
+    'peer_id': _peer,
+    'direction': 'in',
+    'plaintext': sorry,
+    'msg_uid': 'u-sorry',
+    'sent_at': 3,
+  });
+
+  testWidgets('auto turned on: a message already on screen translates', (
+    t,
+  ) async {
+    f = fakeHub(installed: true, words: {_zh: _en, sorry: sorryEn});
+    TranslationHub.instance = f.hub;
+    await older(m);
+    await open(t);
+    expect(find.text(sorry), findsOneWidget);
+    await t.runAsync(() => f.hub.setChatAuto(_peer, true));
+    await settle(t, 10);
+    expect(find.text(sorryEn), findsOneWidget);
+    expect(find.text(_en), findsOneWidget);
+    await devClose(t);
+  });
+
+  testWidgets('auto on and the pack lands: messages on screen translate', (
+    t,
+  ) async {
+    f = fakeHub(words: {_zh: _en, sorry: sorryEn});
+    TranslationHub.instance = f.hub;
+    await f.store.setChatAuto(_peer, true);
+    await older(m);
+    await open(t);
+    expect(find.text(sorry), findsOneWidget);
+    expect(find.text(sorryEn), findsNothing);
+    f.backend.finish('zh');
+    await t.runAsync(() => f.hub.downloads.refresh('zh'));
+    await settle(t, 10);
+    expect(find.text(sorryEn), findsOneWidget);
+    expect(find.text(_en), findsOneWidget);
+    await devClose(t);
+  });
+
+  testWidgets('auto: a translation that failed once is tried again', (t) async {
+    f = fakeHub(installed: true, words: {_zh: _en, sorry: sorryEn});
+    TranslationHub.instance = f.hub;
+    await f.store.setChatAuto(_peer, true);
+    await older(m);
+    // the first one asked breaks in the library
+    f.translator.breakNext = true;
+    await open(t);
+    await settle(t, 10);
+    // tried again a little later, with no tap and nothing else changing
+    await t.runAsync(
+      () => Future<void>.delayed(
+        kAutoAgainAfter + const Duration(milliseconds: 300),
+      ),
+    );
+    await settle(t, 10);
+    expect(find.text(sorryEn), findsOneWidget);
+    expect(find.text(_en), findsOneWidget);
+    await devClose(t);
+  });
+
+  // 我很开心😊: four characters, short of the three rough words an offer
+  // needs, so the menu reads it by its script and its chat
+  const like = '我很开心😊';
+  Future<void> likeIn(MemDb m, List<String> before) async {
+    var at = 10;
+    for (final b in before) {
+      await m.insert('messages', {
+        'peer_id': _peer,
+        'direction': 'in',
+        'plaintext': b,
+        'msg_uid': 'u-b$at',
+        'sent_at': at++,
+      });
+    }
+    await m.insert('messages', {
+      'peer_id': _peer,
+      'direction': 'in',
+      'plaintext': like,
+      'msg_uid': 'u-like',
+      'sent_at': at,
+    });
+  }
+
+  Future<void> likeTranslates(WidgetTester t) async {
+    await openMenu(t, like);
+    expect(find.text(l10n.translateAction), findsOneWidget);
+    await t.tap(find.text(l10n.translateAction));
+    await settle(t, 10);
+    expect(rich('I am very happy'), findsOneWidget);
+    expect(rich('😗'), findsWidgets);
+    expect(rich(l10n.translateFrom(l10n.translateLangZh)), findsOneWidget);
+  }
+
+  testWidgets('我很开心😊 in a chinese chat translates from the menu', (t) async {
+    f = fakeHub(
+      installed: true,
+      words: {_zh: _en, '我很开心': 'I am very happy'},
+    );
+    TranslationHub.instance = f.hub;
+    await likeIn(m, [sorry]);
+    await open(t);
+    await likeTranslates(t);
+    await devClose(t);
+  });
+
+  testWidgets('我很开心😊 with only short chinese around it translates too', (
+    t,
+  ) async {
+    f = fakeHub(installed: true, words: {'我很开心': 'I am very happy'});
+    TranslationHub.instance = f.hub;
+    await m.delete('messages', where: 'msg_uid = ?', whereArgs: ['u-zh']);
+    await likeIn(m, ['好的', '哈哈']);
+    await open(t);
+    await likeTranslates(t);
+    await devClose(t);
+  });
+
+  testWidgets('我很开心😊 alone in the chat translates from the menu', (t) async {
+    f = fakeHub(installed: true, words: {'我很开心': 'I am very happy'});
+    TranslationHub.instance = f.hub;
+    await m.delete('messages', where: 'msg_uid = ?', whereArgs: ['u-zh']);
+    await likeIn(m, const []);
+    await open(t);
+    await likeTranslates(t);
+    await devClose(t);
+  });
+
+  testWidgets('我很开心😊 for a reader of chinese: no Translate', (t) async {
+    f = fakeHub(
+      installed: true,
+      settings: const TranslateSettings(wifiOnly: false, mine: ['zh']),
+    );
+    TranslationHub.instance = f.hub;
+    await m.delete('messages', where: 'msg_uid = ?', whereArgs: ['u-zh']);
+    await likeIn(m, ['好的']);
+    await open(t);
+    await openMenu(t, like);
+    expect(find.text(l10n.commonCopy), findsWidgets);
+    expect(find.text(l10n.translateAction), findsNothing);
     await devClose(t);
   });
 }
