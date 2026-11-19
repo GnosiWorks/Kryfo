@@ -224,6 +224,7 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../widgets/row_ticks.dart';
 import '../format/format_lane.dart';
 import '../reactions/react_hint.dart';
 import '../widgets/once_told.dart';
@@ -697,6 +698,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   final GlobalKey _jumpKey = GlobalKey();
   String? _jumpUid;
   String? _rippleUid;
+  // a bubble drawn again alone: a reaction and its ring
+  final _rowTicks = RowTicks();
   // keyed by the uid of the row each divider precedes. index keys reparent
   // when rows shift (burns), and dayMs keys repeat when a late older message
   // splits a day into two runs: two dividers, one GlobalKey. the anchor uid
@@ -3844,12 +3847,26 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // a one-shot amber ring on a bubble when a reaction lands on it
   void _flashReaction(_GMsg msg) {
     HapticFeedback.selectionClick();
-    if (msg.msgUid == null) return;
-    setState(() => _rippleUid = msg.msgUid);
+    final uid = msg.msgUid;
+    if (uid == null) return;
+    final was = _rippleUid == null
+        ? null
+        : _messages.where((x) => x.msgUid == _rippleUid).firstOrNull;
+    _rippleUid = uid;
+    if (was != null && !identical(was, msg)) _redrawRow(was);
+    _redrawRow(msg);
     Future.delayed(const Duration(milliseconds: 650), () {
-      if (!mounted) return;
-      if (_rippleUid == msg.msgUid) setState(() => _rippleUid = null);
+      if (!mounted || _rippleUid != uid) return;
+      _rippleUid = null;
+      _redrawRow(msg);
     });
+  }
+
+  // only [m]'s bubble changed: it alone is built again. one whose row is
+  // not built takes the whole thread
+  void _redrawRow(_GMsg m) {
+    if (!mounted) return;
+    if (!_rowTicks.redraw(_leadKey(m))) setState(() {});
   }
 
   // [big]: held for its effect, which the others play once. it puts the
@@ -3865,13 +3882,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final newEmoji = isUnreact ? '' : emoji;
     // land the chip now, not after the db write and the send come back
     // through a full reload. '' is our own reaction slot.
-    setState(() {
-      if (newEmoji.isEmpty) {
-        target.reactions.remove('');
-      } else {
-        target.reactions[''] = newEmoji;
-      }
-    });
+    if (newEmoji.isEmpty) {
+      target.reactions.remove('');
+    } else {
+      target.reactions[''] = newEmoji;
+    }
+    _redrawRow(target);
     await appState.reactInGroup(
       widget.groupId,
       target.msgUid!,
@@ -4920,6 +4936,25 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   final Set<String> _picked = {};
   bool get _selecting => _picked.isNotEmpty;
 
+  // one unbuildable message must not cost the whole conversation: a stub,
+  // and the rest carries on. a row drawn again alone lands here too
+  Widget _groupRowSafe(int i) {
+    try {
+      return _buildGroupRow(i);
+    } catch (e) {
+      dlog('group bubble failed: \$e');
+      return _brokenRow();
+    }
+  }
+
+  Widget _brokenRow() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Text(
+      l10n.groupChatThisMessageCanT,
+      style: HaloType.sans(size: 12, color: HaloColors.text),
+    ),
+  );
+
   static String _keyOf(_GMsg x) => x.msgUid ?? 'r${x.rowid}';
 
   String _leadKey(_GMsg x) => _keyOf(_albums.runOf(x)?.lead ?? x);
@@ -5687,6 +5722,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   @override
   void dispose() {
+    _rowTicks.dispose();
     formatCache.removeListener(_formatsIn);
     lockState.removeListener(_formatsAgain);
     chatGone(widget.groupId);
@@ -6053,21 +6089,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                                         // one unbuildable message must not cost the
                                         // whole conversation.
                                         try {
-                                          return _buildGroupRow(i);
-                                        } catch (e) {
-                                          dlog('group bubble failed: \$e');
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 6,
-                                            ),
-                                            child: Text(
-                                              l10n.groupChatThisMessageCanT,
-                                              style: HaloType.sans(
-                                                size: 12,
-                                                color: HaloColors.text,
-                                              ),
+                                          final row = _messages[i];
+                                          final id = _keyOf(row);
+                                          return KeyedSubtree(
+                                            key: ValueKey(id),
+                                            child: ListenableBuilder(
+                                              listenable: _rowTicks.of(id),
+                                              builder: (_, _) =>
+                                                  _groupRowSafe(i),
                                             ),
                                           );
+                                        } catch (e) {
+                                          dlog('group bubble failed: \$e');
+                                          return _brokenRow();
                                         }
                                       },
                                     ),
