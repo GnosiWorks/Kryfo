@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
+import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/main.dart'
     show AppStateMessages, ChatHit, HaloDb, appState, useDatabasesForTest;
 import 'package:kryfo/polls.dart' show PollVote;
@@ -229,5 +230,27 @@ void main() {
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('opened on one that is gone: the newest page, and it says so', (
+    t,
+  ) async {
+    phone(t);
+    final db = _GroupDb();
+    useDatabasesForTest(db, Session(db));
+    final m = t.binding.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+    addTearDown(
+      () => m.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    await t.pumpWidget(
+      app(const GroupChatScreen(groupId: _group, jumpToUid: 'uid99999999')),
+    );
+    await frames(t, 20);
+    expect(find.text('note $_count', findRichText: true), findsOneWidget);
+    expect(find.text(l10n.chatMessageGone), findsOneWidget);
+    expect(db.asks, isNot(contains('all')));
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 4));
   });
 }

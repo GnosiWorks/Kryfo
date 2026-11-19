@@ -1537,8 +1537,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (far != null) unawaited(_jumpFar(far));
       if (target >= 0) {
         _jumpWhenReady(target, 0);
-      } else if (far != null) {
-        // the newest page shows until the window comes in
       } else if (!_loaded ||
           (nearEnd && _jumpUid == null && _windowEnd == null)) {
         _scrollToEnd(instant: true);
@@ -5000,7 +4998,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         return;
       }
       final id = (r?['rowid'] as num?)?.toInt();
-      if (id == null || !mounted || await _bringIn(id) != true) return;
+      if (!mounted) return;
+      final here = id == null ? false : await _bringIn(id);
+      if (!mounted || here == null) return;
+      if (!here) {
+        // the newest page stays, and says why
+        showHaloToast(context, l10n.chatMessageGone);
+        return;
+      }
     }
     if (!mounted) return;
     // the list may not be laid out yet on a screen just opened

@@ -21,6 +21,7 @@ import 'package:kryfo/main.dart'
         appState,
         useDatabasesForTest,
         useEngineForTest,
+        AppStateMessages,
         AppStateRoute,
         AppStateRefresh;
 import 'package:kryfo/screens/chat_screen.dart';
@@ -217,6 +218,9 @@ class _Db extends DevTestDb {
   }) async => [];
   @override
   Future<bool> messageExists(String msgUid) async => true;
+  @override
+  Future<({bool sent, bool delivered})> sendState(String msgUid) async =>
+      (sent: true, delivered: true);
 }
 
 class _Engine implements HaloEngine {
@@ -347,6 +351,25 @@ void main() {
     );
     // a window's rows, not a hundred thousand: well under 64 MB more
     expect(ProcessInfo.currentRss - rss, lessThan(64 << 20));
+    expect(t.takeException(), isNull);
+    await frames(t, 120);
+  });
+
+  testWidgets('at the very top of the chat, a reload reads the window, '
+      'never the whole chat', (t) async {
+    await t.pumpWidget(devApp(chat(jumpTo: 'u5')));
+    await frames(t, 80);
+    expect(find.textContaining('line 6', findRichText: true), findsWidgets);
+    // up to the first message there is
+    await t.drag(find.byType(Scrollable).first, const Offset(0, 4000));
+    await frames(t, 20);
+    db.asks.clear();
+    db.most = 0;
+    // their rows changed from outside: the screen reads again
+    appState.chatChanged(_peer);
+    await frames(t, 20);
+    expect(db.asks, isNot(contains('all')));
+    expect(db.most, lessThanOrEqualTo(100));
     expect(t.takeException(), isNull);
     await frames(t, 120);
   });
