@@ -171,28 +171,37 @@ Future<String> _bytesTwo(
   return said;
 }
 
-// only strings cross to the isolate. the engine reads and writes by path:
-// on desktop a sealed note reaches it through memory
+// a closure handed to an isolate takes its whole scope along: these are
+// made where only strings are in reach, never beside a caller's callback
+Future<String> _twoIsolated(String symbol, String a, String b) =>
+    Isolate.run(() => _two(symbol, a, b));
+
+(String, Uint8List?) Function(Uint8List) _oggBytesTo(String ogg) =>
+    (b) => _oggBytes(b, ogg);
+
+// the engine reads and writes by path: on desktop a sealed note reaches it
+// through memory
 Future<String> _engineOgg(
   String wav,
   String ogg, [
   void Function(String engineOut)? out,
-]) => _bytesOnly
-    ? (() {
-        out?.call(ogg);
-        return _bytesTwo((b) => _oggBytes(b, ogg), wav, ogg);
-      })()
-    : withNativeFiles([wav], [ogg], (i, o) {
-        out?.call(o[0]);
-        return Isolate.run(() => _two('HaloVoiceOgg', i[0], o[0]));
-      }, ok: (r) => r.startsWith('ok '));
+]) {
+  if (_bytesOnly) {
+    out?.call(ogg);
+    return _bytesTwo(_oggBytesTo(ogg), wav, ogg);
+  }
+  return withNativeFiles([wav], [ogg], (i, o) {
+    out?.call(o[0]);
+    return _twoIsolated('HaloVoiceOgg', i[0], o[0]);
+  }, ok: (r) => r.startsWith('ok '));
+}
 
 Future<String> _engineWav(String ogg, String wav) => _bytesOnly
     ? _bytesTwo(_wavBytes, ogg, wav)
     : withNativeFiles(
         [ogg],
         [wav],
-        (i, o) => Isolate.run(() => _two('HaloVoiceWav', i[0], o[0])),
+        (i, o) => _twoIsolated('HaloVoiceWav', i[0], o[0]),
         ok: (r) => r.startsWith('ok '),
       );
 

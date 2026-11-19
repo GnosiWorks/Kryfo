@@ -20,6 +20,10 @@ typedef _S3 =
 
 DynamicLibrary _halo() => haloLibrary();
 
+// top level: a closure made in a member could take `this` to the isolate
+Future<String?> _installedOff(String lang, String dir) =>
+    Isolate.run(() => _call(_halo(), 'HaloTranslateInstalled', [lang, dir]));
+
 // one call with string arguments; null when the engine has no such call
 String? _call(DynamicLibrary lib, String symbol, List<String> args) {
   final ps = [for (final a in args) a.toNativeUtf8()];
@@ -144,9 +148,7 @@ class FfiTranslateEngine implements TranslateEngine {
   @override
   Future<bool> installed(String lang, String dir) async {
     if (!_has('HaloTranslateInstalled')) return false;
-    final out = await Isolate.run(
-      () => _call(_halo(), 'HaloTranslateInstalled', [lang, dir]),
-    );
+    final out = await _installedOff(lang, dir);
     if (out == null) _missing.add('HaloTranslateInstalled');
     return out == 'yes';
   }
