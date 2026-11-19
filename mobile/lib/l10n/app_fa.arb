@@ -2451,6 +2451,7 @@
   "translateBarHide": "پنهان کردن در این گفتگو",
   "translateWorking": "در حال ترجمه…",
   "translateFailed": "ترجمه نشد",
+  "translateNotAvailable": "ترجمه برای {language} هنوز در دسترس نیست",
   "translateFrom": "ترجمه از {language}",
   "translateLangZh": "چینی",
   "translatePackTitle": "ترجمه روی این گوشی: {language}",

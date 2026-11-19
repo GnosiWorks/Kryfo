@@ -8670,6 +8670,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get translateFailed => 'Traduction impossible';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'Traduction pas encore disponible pour $language';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Traduit · $language';
   }

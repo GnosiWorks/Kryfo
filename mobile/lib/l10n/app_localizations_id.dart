@@ -8618,6 +8618,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get translateFailed => 'Tidak bisa diterjemahkan';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'Terjemahan untuk $language belum tersedia';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Diterjemahkan dari $language';
   }

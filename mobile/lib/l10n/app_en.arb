@@ -11655,6 +11655,15 @@
   "@translateFailed": {
     "description": "under a message the translation library failed on; Try again follows it"
   },
+  "translateNotAvailable": "Translation not available for {language} yet",
+  "@translateNotAvailable": {
+    "description": "toast when the menu's Translate is tapped on a message in a language no model reads yet",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "translateFrom": "Translated from {language}",
   "@translateFrom": {
     "description": "the small label under a translated message: the language it was written in",

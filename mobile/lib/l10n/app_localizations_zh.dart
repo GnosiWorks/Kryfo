@@ -8618,6 +8618,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateFailed => '无法翻译';
 
   @override
+  String translateNotAvailable(String language) {
+    return '暂不支持翻译$language';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '译自$language';
   }
@@ -20373,6 +20378,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get translateFailed => '無法翻譯';
+
+  @override
+  String translateNotAvailable(String language) {
+    return '暫不支援翻譯$language';
+  }
 
   @override
   String translateFrom(Object language) {

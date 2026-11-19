@@ -8784,6 +8784,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get translateFailed => 'Не вдалося перекласти';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'Переклад для мови «$language» поки недоступний';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Переклад · $language';
   }

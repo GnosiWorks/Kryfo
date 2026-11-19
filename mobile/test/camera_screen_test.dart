@@ -16,6 +16,7 @@ import 'package:kryfo/open_file.dart' show videoInfoNow;
 import 'package:kryfo/orientation.dart' show appOrientations, tabletsTurn;
 import 'package:kryfo/screens/camera_screen.dart';
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/widgets/side_band.dart' show sideBands;
 import 'package:kryfo/widgets/clip_preview.dart';
 import 'package:kryfo/widgets/motion.dart' show BreathDot;
 import 'package:kryfo/widgets/press_scale.dart';
@@ -206,6 +207,29 @@ void main() {
     startGate = null;
     asked.clear();
     chrome.clear();
+  });
+
+  testWidgets('black to the edge in the light theme too, light controls on '
+      'it', (t) async {
+    phone(t);
+    plugin(t);
+    HaloColors.setLight(true);
+    addTearDown(() => HaloColors.setLight(false));
+    await t.pumpWidget(framed());
+    await settle(t);
+    final scaffold = t.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, const Color(0xFF000000));
+    expect(sideBands.tint?.$1, const Color(0xFF000000));
+    // the shutter's ring wears the dark theme's words, not the page's ink
+    final ring = t
+        .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
+        .map((c) => c.decoration)
+        .whereType<BoxDecoration>()
+        .firstWhere((d) => d.border != null);
+    expect((ring.border! as Border).top.color, const Color(0xFFF5F1EA));
+    await t.pumpWidget(const SizedBox());
+    await settle(t);
+    expect(sideBands.tint, isNull);
   });
 
   testWidgets('permission off: a line, settings, and try again', (t) async {

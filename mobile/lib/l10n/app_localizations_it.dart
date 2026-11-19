@@ -8672,6 +8672,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get translateFailed => 'Impossibile tradurre';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'Traduzione non ancora disponibile per $language';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Tradotto · $language';
   }

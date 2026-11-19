@@ -8665,6 +8665,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get translateFailed => 'ترجمه نشد';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'ترجمه برای $language هنوز در دسترس نیست';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'ترجمه از $language';
   }

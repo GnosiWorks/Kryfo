@@ -2451,6 +2451,7 @@
   "translateBarHide": "Ocultar en este chat",
   "translateWorking": "Traduciendo…",
   "translateFailed": "No se pudo traducir",
+  "translateNotAvailable": "Aún no hay traducción para {language}",
   "translateFrom": "Traducido · {language}",
   "translateLangZh": "Chino",
   "translatePackTitle": "Traducción en este teléfono: {language}",

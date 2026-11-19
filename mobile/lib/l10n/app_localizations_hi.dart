@@ -8665,6 +8665,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get translateFailed => 'अनुवाद नहीं हो पाया';
 
   @override
+  String translateNotAvailable(String language) {
+    return '$language के लिए अनुवाद अभी उपलब्ध नहीं है';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '$language से अनुवाद किया गया';
   }

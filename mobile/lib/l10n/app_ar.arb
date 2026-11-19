@@ -2451,6 +2451,7 @@
   "translateBarHide": "إخفاء في هذه المحادثة",
   "translateWorking": "جارٍ الترجمة…",
   "translateFailed": "تعذّرت الترجمة",
+  "translateNotAvailable": "الترجمة غير متاحة للغة {language} بعد",
   "translateFrom": "تُرجمت من {language}",
   "translateLangZh": "الصينية",
   "translatePackTitle": "الترجمة على هذا الهاتف: {language}",

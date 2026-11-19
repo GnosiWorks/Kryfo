@@ -2445,6 +2445,7 @@
   "translateBarHide": "इस चैट में छिपाएँ",
   "translateWorking": "अनुवाद हो रहा है…",
   "translateFailed": "अनुवाद नहीं हो पाया",
+  "translateNotAvailable": "{language} के लिए अनुवाद अभी उपलब्ध नहीं है",
   "translateFrom": "{language} से अनुवाद किया गया",
   "translateLangZh": "चीनी",
   "translatePackTitle": "{language} का अनुवाद इसी फ़ोन पर करें",

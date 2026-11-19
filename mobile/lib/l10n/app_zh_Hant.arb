@@ -2451,6 +2451,7 @@
   "translateBarHide": "在此聊天中隱藏",
   "translateWorking": "正在翻譯…",
   "translateFailed": "無法翻譯",
+  "translateNotAvailable": "暫不支援翻譯{language}",
   "translateFrom": "譯自{language}",
   "translateLangZh": "中文",
   "translatePackTitle": "在這支手機上翻譯{language}",

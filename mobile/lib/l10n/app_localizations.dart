@@ -15010,6 +15010,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t translate'**
   String get translateFailed;
 
+  /// toast when the menu's Translate is tapped on a message in a language no model reads yet
+  ///
+  /// In en, this message translates to:
+  /// **'Translation not available for {language} yet'**
+  String translateNotAvailable(String language);
+
   /// the small label under a translated message: the language it was written in
   ///
   /// In en, this message translates to:

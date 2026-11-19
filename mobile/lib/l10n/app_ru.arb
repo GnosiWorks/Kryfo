@@ -2451,6 +2451,7 @@
   "translateBarHide": "Скрыть в этом чате",
   "translateWorking": "Перевод…",
   "translateFailed": "Не удалось перевести",
+  "translateNotAvailable": "Перевод для языка «{language}» пока недоступен",
   "translateFrom": "Перевод · {language}",
   "translateLangZh": "Китайский",
   "translatePackTitle": "Перевод на этом телефоне: {language}",

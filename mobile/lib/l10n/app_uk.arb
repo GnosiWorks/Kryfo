@@ -2451,6 +2451,7 @@
   "translateBarHide": "Сховати в цьому чаті",
   "translateWorking": "Переклад…",
   "translateFailed": "Не вдалося перекласти",
+  "translateNotAvailable": "Переклад для мови «{language}» поки недоступний",
   "translateFrom": "Переклад · {language}",
   "translateLangZh": "Китайська",
   "translatePackTitle": "Переклад на цьому телефоні: {language}",

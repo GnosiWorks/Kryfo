@@ -345,18 +345,22 @@ class ChatTranslation extends ChangeNotifier {
   }
 
   // ones translated from the menu that would offer nothing by themselves:
-  // short, mixed, in a language the person reads, or their own
+  // short, mixed, or their own
   final Map<String, Offer> _asked = {};
 
   // the menu's Translate, on any message with words: what it offers by
   // itself, else its language when the guess is sure, else the language
-  // most of [side] is in. null when nothing reads it into another language
-  Offer? menuOffer(String text, Iterable<String> side) {
+  // most of [side] is in. null hides the row: translation is off, or the
+  // message is in the language translations go into or one the person reads
+  MenuAsk? menuAsk(String text, Iterable<String> side) {
     if (text.trim().isEmpty || hub.locked || !hub.on) return null;
     final now = offer(text);
-    if (now != null) return now;
+    if (now != null) return MenuAsk(now.seen, now);
     final lang = _sure(text) ?? mainLanguage(side);
-    return lang == null ? null : hub.askedOffer(lang);
+    if (lang == null) return const MenuAsk(null, null);
+    final base = baseLang(lang);
+    if (base == hub.into || hub.mine.contains(base)) return null;
+    return MenuAsk(lang, hub.askedOffer(lang));
   }
 
   // the language of [text] when there are words enough to tell
@@ -524,4 +528,12 @@ class ChatTranslation extends ChangeNotifier {
     hub.removeListener(_hubChanged);
     super.dispose();
   }
+}
+
+// what the menu's Translate does for a message: [offer] translates it,
+// else [lang] is one no model reads yet, else its language is not told
+class MenuAsk {
+  final String? lang;
+  final Offer? offer;
+  const MenuAsk(this.lang, this.offer);
 }

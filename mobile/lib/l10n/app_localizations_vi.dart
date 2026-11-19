@@ -8618,6 +8618,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get translateFailed => 'Không dịch được';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'Chưa có bản dịch cho $language';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Đã dịch từ $language';
   }
