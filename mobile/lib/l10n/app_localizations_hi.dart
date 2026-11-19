@@ -4982,6 +4982,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsTypingBridgesOff => 'ब्रिज इस्तेमाल होने तक बंद: आपके कनेक्शन पर नज़र रखने वाला कोई टाइपिंग संकेतों को मिला सकता है। ब्रिज बंद होते ही यह अपने आप वापस आ जाता है।';
 
   @override
+  String get contactTypingPhoneOnly => 'टाइपिंग सिर्फ़ आपके फ़ोन पर दिखती है।';
+
+  @override
   String get settingsLightTheme => 'हल्की थीम';
 
   @override

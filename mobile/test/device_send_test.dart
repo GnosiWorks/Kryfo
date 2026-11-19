@@ -244,7 +244,12 @@ void main() {
       bool hasDesk,
     })
   >
-  world({bool desk = true, bool bobSessions = true}) async {
+  world({
+    bool desk = true,
+    bool bobSessions = true,
+    void Function(int ident, String uid)? relayed,
+    void Function(int ident, String uid)? lapsed,
+  }) async {
     final lib = shim!;
     final db = await open();
     final anaKp = testKeyPair();
@@ -345,6 +350,8 @@ void main() {
       wire: wire,
       clock: () => clock,
       random: Random(7),
+      relayed: relayed,
+      lapsed: lapsed,
     );
     return (
       db: db,
@@ -650,6 +657,116 @@ void main() {
     expect([for (final s in w.wire.sent) s.device], [5, 17]);
     row = (await w.db.query('dev_out', where: 'device = 17')).single;
     expect(row['state'], 'sent');
+  });
+
+  test('a linked device\'s message: sent once a relay takes a copy to one '
+      'of their devices, never for my own copies, a starter or a frame with '
+      'no uid', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final told = <String>[];
+    final lapsed = <String>[];
+    final w = await world(
+      relayed: (_, u) => told.add(u),
+      lapsed: (_, u) => lapsed.add(u),
+    );
+    w.wire.fail[5] = 1;
+    w.wire.fail[17] = 1;
+    final b = await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    // settled: every first hand-off is over when the burst returns
+    expect(b!.copies, greaterThan(1));
+    expect([for (final s in w.wire.sent) s.device], [9]);
+    expect(told, isEmpty);
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.owed,
+    );
+    expect(await w.send.owes('u-one'), isTrue);
+    // the same message again makes no second copy, and still waits
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    expect(w.wire.sent, hasLength(1));
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.owed,
+    );
+    w.wait(const Duration(seconds: 31));
+    await w.send.pump();
+    expect(told, ['u-one', 'u-one']);
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.relayed,
+    );
+    expect(await w.send.owes('u-one'), isFalse);
+    // what is no message is never told
+    told.clear();
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      'halo/1:{"m":"no uid","w":2}',
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    expect(told, isEmpty);
+    expect(
+      await w.send.copiesOf(
+        kMainIdent,
+        w.toBob.identity,
+        'halo/1:{"m":"no uid","w":2}',
+      ),
+      DevCopies.none,
+    );
+    // past the week the relayed one goes quietly
+    w.wait(kDeviceCopyKept + const Duration(minutes: 1));
+    await w.send.pump();
+    expect(lapsed, isEmpty);
+  });
+
+  test('a message no relay ever took is told lapsed once, as its last '
+      'copies go', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final told = <String>[];
+    final lapsed = <String>[];
+    final w = await world(
+      desk: false,
+      relayed: (_, u) => told.add(u),
+      lapsed: (_, u) => lapsed.add(u),
+    );
+    w.wire.fail[5] = 1 << 30;
+    w.wire.fail[17] = 1 << 30;
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    w.wait(const Duration(days: 3));
+    await w.send.pump();
+    expect(lapsed, isEmpty);
+    w.wait(const Duration(days: 4, minutes: 1));
+    await w.send.pump();
+    expect(told, isEmpty);
+    expect(lapsed, ['u-one']);
+    expect(await w.send.owes('u-one'), isFalse);
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.none,
+    );
+    await w.send.pump();
+    expect(lapsed, ['u-one']);
   });
 
   test('a copy the relay failed goes again alone, the same wire to the '

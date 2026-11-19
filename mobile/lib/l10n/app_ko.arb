@@ -1416,6 +1416,7 @@
   "settingsTypingIndicatorHint": "상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.",
   "settingsTypingOnionOnly": "Onion 경로에서 쓸 수 있어요",
   "settingsTypingBridgesOff": "브리지를 쓰는 동안은 꺼져요. 내 연결을 지켜보는 사람이 입력 신호를 맞춰 볼 수 있기 때문이에요. 브리지를 끄면 저절로 다시 켜져요.",
+  "contactTypingPhoneOnly": "입력 중 표시는 휴대폰에만 나와요.",
   "settingsLightTheme": "밝은 테마",
   "settingsSameProtectionBrighter": "보호는 같고, 더 밝게",
   "settingsAppearance": "모양",

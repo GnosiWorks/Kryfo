@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import '../contact_name.dart';
+import '../widgets/paced_edit_scroll.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
@@ -112,6 +113,7 @@ import '../main.dart'
         GroupPhotoLine,
         typeLeaf,
         linkedRole,
+        deviceGroupWaits,
         appState,
         AppStateFiles,
         kNotSent,
@@ -149,6 +151,7 @@ import '../widgets/file_wait.dart';
 import '../msg_order.dart';
 import '../widgets/earlier_chip.dart';
 import '../group_send_watch.dart';
+import '../devices/own_answer.dart' show kAnswerPhoneLate;
 import '../media_send.dart' show cancelMediaSend, mediaInflight;
 import '../clean_media.dart';
 import '../doc_clean/doc_kinds.dart' show DocTrace;
@@ -224,6 +227,7 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../widgets/row_ticks.dart';
 import '../format/format_lane.dart';
 import '../reactions/react_hint.dart';
 import '../widgets/once_told.dart';
@@ -697,6 +701,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   final GlobalKey _jumpKey = GlobalKey();
   String? _jumpUid;
   String? _rippleUid;
+  // a bubble drawn again alone: a reaction and its ring
+  final _rowTicks = RowTicks();
   // keyed by the uid of the row each divider precedes. index keys reparent
   // when rows shift (burns), and dayMs keys repeat when a late older message
   // splits a day into two runs: two dividers, one GlobalKey. the anchor uid
@@ -1409,6 +1415,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       final reactions = await session.loadReactionsFor(uids);
       final votes = await session.pollVotesFor(uids);
       final reach = await session.groupFileReach(widget.groupId);
+      await _readWaits(_unsentOut(rows));
       final needUpdate = await appState.groupWaitsForUpdate(widget.groupId);
       // local nickname is the display source of truth. fall back to the 3-word
       // id when we have no nickname for that member.
@@ -1693,6 +1700,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   bool _deadSend(_GMsg m) =>
       m.direction == 'out' &&
       m.sending &&
+      !_waitsHere(m) &&
       appState.sendLooksDead(m.when, msgUid: m.msgUid);
 
   // append-fast-path: pull only rows newer than our max rowid and add the
@@ -1778,7 +1786,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       // except while one of our own sends is in flight. a reload then
       // orphans the optimistic row and freezes its send pill, so it waits.
       // a group that ended or was left meanwhile closes the screen anyway
-      final sendInFlight = _messages.any((m) => m.sending);
+      final sendInFlight = _messages.any((m) => m.sending && !_waitsHere(m));
       if (!sendInFlight || !await session.groupExists(widget.groupId)) {
         if (mounted) _load();
       }
@@ -1796,6 +1804,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         .toList();
     final reactions = await session.loadReactionsFor(uids);
     final votes = await session.pollVotesFor(uids);
+    await _readWaits([
+      for (final m in _messages)
+        if (m.sending) m.msgUid,
+      ..._unsentOut(brandNew),
+    ]);
     if (!mounted) return;
     final fresh = <_GMsg>[];
     for (final r in brandNew) {
@@ -2525,6 +2538,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
     _scrollToEnd();
     var ok = false;
+    var waits = false;
     int? burnAt;
     final sendFut = _watch.owning(
       uid,
@@ -2540,7 +2554,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     );
     try {
       ok = await sendFut;
-      burnAt = await _burnFrom(uid, ok);
+      waits = ok && await _stillWaits(uid);
+      burnAt = await _burnFrom(uid, ok && !waits);
     } catch (e) {
       dlog('group send failed: $e');
     } finally {
@@ -2553,7 +2568,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         final live = _liveMsg(uid) ?? optimistic;
         setState(() {
           _sending = false;
-          live.sending = false;
+          // on a computer: its clock, until a relay or the phone sends it
+          live.sending = waits;
           live.failed = !ok; // no member acknowledged -> tap-to-retry
           if (burnAt != null) live.burnAt = burnAt;
         });
@@ -2633,6 +2649,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     final uid = m.msgUid!;
     var ok = false;
+    var waits = false;
     int? burnAt;
     try {
       ok = await _watch.owning(
@@ -2647,14 +2664,15 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           writtenAt: m.when.millisecondsSinceEpoch,
         ),
       );
-      burnAt = await _burnFrom(uid, ok);
+      waits = ok && await _stillWaits(uid);
+      burnAt = await _burnFrom(uid, ok && !waits);
     } catch (e) {
       dlog('group retry failed: $e');
     } finally {
       if (mounted) {
         final live = _liveMsg(uid) ?? m;
         setState(() {
-          live.sending = false;
+          live.sending = waits;
           live.failed = !ok;
           if (burnAt != null) live.burnAt = burnAt;
         });
@@ -3634,6 +3652,23 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   // a timed message's clock, started by the send that went. null for one
   // that did not go or has no timer
+  // on a computer: whether my [uid], gone to a member, still waits for a
+  // relay or for the phone
+  Future<bool> _stillWaits(String uid) async {
+    if (!linkedRole) return false;
+    try {
+      if ((await session.sendState(uid)).sent) return false;
+    } catch (_) {
+      return false;
+    }
+    await _readWaits([
+      for (final m in _messages)
+        if (m.sending) m.msgUid,
+      uid,
+    ]);
+    return _waitRelay.contains(uid) || _waitPhone.contains(uid);
+  }
+
   Future<int?> _burnFrom(String uid, bool ok) async {
     if (!ok) return null;
     try {
@@ -3717,6 +3752,70 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   final _watch = GroupSendWatch();
 
+  // on a computer: my rows whose copies wait for a relay, and the ones
+  // handed to the phone. they show their clock, never failed
+  var _waitRelay = <String>{};
+  var _waitPhone = <String>{};
+
+  bool _waitsHere(_GMsg m) =>
+      m.msgUid != null &&
+      (_waitRelay.contains(m.msgUid) || _waitPhone.contains(m.msgUid));
+
+  Future<void> _readWaits(Iterable<String?> uids) async {
+    if (!linkedRole) return;
+    final w = await deviceGroupWaits(uids.whereType<String>());
+    _waitRelay = w.relay;
+    _waitPhone = w.phone;
+  }
+
+  // the unsent rows of mine in [rows]
+  static Iterable<String?> _unsentOut(Iterable<Map<String, Object?>> rows) => [
+    for (final r in rows)
+      if (r['direction'] == 'out' && (r['sent'] as int? ?? 1) == 0)
+        r['msg_uid'] as String?,
+  ];
+
+  // a row of mine handed to the phone that it has not sent after
+  // kAnswerPhoneLate. the timer's turn marks the next ones late
+  final _phoneLate = <String>{};
+  var _phoneNext = <String>{};
+  Timer? _phoneLateTimer;
+
+  bool _phoneWait() {
+    final now = DateTime.now();
+    var late = false;
+    Duration? next;
+    final young = <String, Duration>{};
+    for (final m in _messages) {
+      final uid = m.msgUid;
+      if (m.direction != 'out' ||
+          !m.sending ||
+          uid == null ||
+          !_waitPhone.contains(uid)) {
+        continue;
+      }
+      final left = kAnswerPhoneLate - now.difference(m.when);
+      if (left <= Duration.zero || _phoneLate.contains(uid)) {
+        late = true;
+        continue;
+      }
+      young[uid] = left;
+      if (next == null || left < next) next = left;
+    }
+    if (next != null && !(_phoneLateTimer?.isActive ?? false)) {
+      final at = next;
+      _phoneNext = {
+        for (final e in young.entries)
+          if (e.value - at < const Duration(seconds: 1)) e.key,
+      };
+      _phoneLateTimer = Timer(at, () {
+        if (!mounted) return;
+        setState(() => _phoneLate.addAll(_phoneNext));
+      });
+    }
+    return late;
+  }
+
   // a photo, voice note or file of this screen's, settled by it once done
   Future<void> _sendGroupMedia(_GMsg m, Future<String> Function() send) =>
       _watch.owning(m.msgUid!, () async {
@@ -3764,6 +3863,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     _settling = true;
     var changed = false;
     try {
+      // a relay's copies let go, or the phone's copy come: read again
+      await _readWaits([
+        for (final m in _messages)
+          if (m.sending) m.msgUid,
+      ]);
+      if (!mounted) return;
       for (final m in List<_GMsg>.of(_messages)) {
         final uid = m.msgUid;
         if (uid == null || m.direction != 'out') continue;
@@ -3844,12 +3949,26 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // a one-shot amber ring on a bubble when a reaction lands on it
   void _flashReaction(_GMsg msg) {
     HapticFeedback.selectionClick();
-    if (msg.msgUid == null) return;
-    setState(() => _rippleUid = msg.msgUid);
+    final uid = msg.msgUid;
+    if (uid == null) return;
+    final was = _rippleUid == null
+        ? null
+        : _messages.where((x) => x.msgUid == _rippleUid).firstOrNull;
+    _rippleUid = uid;
+    if (was != null && !identical(was, msg)) _redrawRow(was);
+    _redrawRow(msg);
     Future.delayed(const Duration(milliseconds: 650), () {
-      if (!mounted) return;
-      if (_rippleUid == msg.msgUid) setState(() => _rippleUid = null);
+      if (!mounted || _rippleUid != uid) return;
+      _rippleUid = null;
+      _redrawRow(msg);
     });
+  }
+
+  // only [m]'s bubble changed: it alone is built again. one whose row is
+  // not built takes the whole thread
+  void _redrawRow(_GMsg m) {
+    if (!mounted) return;
+    if (!_rowTicks.redraw(_leadKey(m))) setState(() {});
   }
 
   // [big]: held for its effect, which the others play once. it puts the
@@ -3865,13 +3984,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final newEmoji = isUnreact ? '' : emoji;
     // land the chip now, not after the db write and the send come back
     // through a full reload. '' is our own reaction slot.
-    setState(() {
-      if (newEmoji.isEmpty) {
-        target.reactions.remove('');
-      } else {
-        target.reactions[''] = newEmoji;
-      }
-    });
+    if (newEmoji.isEmpty) {
+      target.reactions.remove('');
+    } else {
+      target.reactions[''] = newEmoji;
+    }
+    _redrawRow(target);
     await appState.reactInGroup(
       widget.groupId,
       target.msgUid!,
@@ -4920,6 +5038,25 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   final Set<String> _picked = {};
   bool get _selecting => _picked.isNotEmpty;
 
+  // one unbuildable message must not cost the whole conversation: a stub,
+  // and the rest carries on. a row drawn again alone lands here too
+  Widget _groupRowSafe(int i) {
+    try {
+      return _buildGroupRow(i);
+    } catch (e) {
+      dlog('group bubble failed: \$e');
+      return _brokenRow();
+    }
+  }
+
+  Widget _brokenRow() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Text(
+      l10n.groupChatThisMessageCanT,
+      style: HaloType.sans(size: 12, color: HaloColors.text),
+    ),
+  );
+
   static String _keyOf(_GMsg x) => x.msgUid ?? 'r${x.rowid}';
 
   String _leadKey(_GMsg x) => _keyOf(_albums.runOf(x)?.lead ?? x);
@@ -5687,6 +5824,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   @override
   void dispose() {
+    _rowTicks.dispose();
+    _phoneLateTimer?.cancel();
     formatCache.removeListener(_formatsIn);
     lockState.removeListener(_formatsAgain);
     chatGone(widget.groupId);
@@ -6053,21 +6192,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                                         // one unbuildable message must not cost the
                                         // whole conversation.
                                         try {
-                                          return _buildGroupRow(i);
-                                        } catch (e) {
-                                          dlog('group bubble failed: \$e');
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 6,
-                                            ),
-                                            child: Text(
-                                              l10n.groupChatThisMessageCanT,
-                                              style: HaloType.sans(
-                                                size: 12,
-                                                color: HaloColors.text,
-                                              ),
+                                          final row = _messages[i];
+                                          final id = _keyOf(row);
+                                          return KeyedSubtree(
+                                            key: ValueKey(id),
+                                            child: ListenableBuilder(
+                                              listenable: _rowTicks.of(id),
+                                              builder: (_, _) =>
+                                                  _groupRowSafe(i),
                                             ),
                                           );
+                                        } catch (e) {
+                                          dlog('group bubble failed: \$e');
+                                          return _brokenRow();
                                         }
                                       },
                                     ),
@@ -6106,6 +6243,27 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                           ),
                         ),
                 ),
+              ),
+              // on a computer: words handed to the phone, not sent by it yet
+              GrowSwap(
+                alignment: Alignment.topCenter,
+                child: _phoneWait()
+                    ? Padding(
+                        key: const ValueKey('answers-wait'),
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                        child: Text(
+                          l10n.chatInboxSendsWhenPhoneOnline,
+                          textAlign: TextAlign.center,
+                          style: HaloType.mono(
+                            size: 10,
+                            color: HaloColors.amberText,
+                          ),
+                        ),
+                      )
+                    : const SizedBox(
+                        key: ValueKey('answers-wait-none'),
+                        width: 0,
+                      ),
               ),
               // grows in over the composer and folds away, as in the 1:1 chat
               GrowSwap(
@@ -6905,31 +7063,35 @@ class _Composer extends StatelessWidget {
                             onSend: onSend,
                             child: ShiftTapGuard(
                               controller: controller,
-                              child: TextField(
-                                textDirection: dir,
-                                inputFormatters: const [UnmarkedInput()],
+                              child: PacedEditScroll(
                                 controller: controller,
-                                focusNode: focusNode,
-                                enableIMEPersonalizedLearning: false,
-                                style:
-                                    HaloType.sans(
-                                      size: 14,
-                                      color: HaloColors.text,
-                                    ).copyWith(
-                                      locale: hanLocaleOf(controller.text),
+                                builder: (scroll) => TextField(
+                                  scrollController: scroll,
+                                  textDirection: dir,
+                                  inputFormatters: const [UnmarkedInput()],
+                                  controller: controller,
+                                  focusNode: focusNode,
+                                  enableIMEPersonalizedLearning: false,
+                                  style:
+                                      HaloType.sans(
+                                        size: 14,
+                                        color: HaloColors.text,
+                                      ).copyWith(
+                                        locale: hanLocaleOf(controller.text),
+                                      ),
+                                  cursorColor: HaloColors.amber,
+                                  decoration: InputDecoration(
+                                    hint: ComposerHint(l10n.groupChatMessage),
+                                    border: InputBorder.none,
+                                    isCollapsed: true,
+                                    contentPadding: EdgeInsets.symmetric(
+                                      vertical: onDesktop ? 15 : 12,
                                     ),
-                                cursorColor: HaloColors.amber,
-                                decoration: InputDecoration(
-                                  hint: ComposerHint(l10n.groupChatMessage),
-                                  border: InputBorder.none,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.symmetric(
-                                    vertical: onDesktop ? 15 : 12,
                                   ),
+                                  minLines: 1,
+                                  maxLines: 5,
+                                  onSubmitted: (_) => onSend(),
                                 ),
-                                minLines: 1,
-                                maxLines: 5,
-                                onSubmitted: (_) => onSend(),
                               ),
                             ),
                           ),

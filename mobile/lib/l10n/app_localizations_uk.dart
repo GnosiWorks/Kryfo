@@ -5052,6 +5052,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Вимкнено, поки використовуються мости: той, хто стежить за вашим з’єднанням, міг би зіставити сигнали набору. Увімкнеться саме, коли мости вимкнено.';
 
   @override
+  String get contactTypingPhoneOnly => 'Набір тексту видно лише на телефоні.';
+
+  @override
   String get settingsLightTheme => 'Світла тема';
 
   @override

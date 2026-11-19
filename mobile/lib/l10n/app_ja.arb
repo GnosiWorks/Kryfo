@@ -1416,6 +1416,7 @@
   "settingsTypingIndicatorHint": "相手が入力中のとき、お互いに分かります。リレーを通らず、Tor経由で相手に直接届きます。",
   "settingsTypingOnionOnly": "Onionの経路で使えます",
   "settingsTypingBridgesOff": "ブリッジの使用中はオフです。あなたの接続を見ている人が、入力の信号を照らし合わせられるためです。ブリッジをオフにすると自動で戻ります。",
+  "contactTypingPhoneOnly": "入力中の表示はスマホにだけ出ます。",
   "settingsLightTheme": "ライトテーマ",
   "settingsSameProtectionBrighter": "同じ保護で、明るく",
   "settingsAppearance": "外観",

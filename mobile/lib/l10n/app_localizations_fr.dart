@@ -4986,6 +4986,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Désactivé tant que des ponts sont utilisés : quelqu’un qui surveille votre connexion pourrait recouper les signaux de saisie. Il revient tout seul quand les ponts sont coupés.';
 
   @override
+  String get contactTypingPhoneOnly => 'La saisie ne s’affiche que sur votre téléphone.';
+
+  @override
   String get settingsLightTheme => 'Thème clair';
 
   @override

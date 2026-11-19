@@ -4954,6 +4954,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTypingBridgesOff => '使用网桥时关闭：监视你连接的人可能会对上输入提示的信号。关闭网桥后会自动恢复。';
 
   @override
+  String get contactTypingPhoneOnly => '输入状态只在你的手机上显示。';
+
+  @override
   String get settingsLightTheme => '浅色主题';
 
   @override
@@ -16835,6 +16838,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsTypingBridgesOff => '使用橋接時關閉：監視你連線的人可能會對上輸入提示的訊號。關閉橋接後會自動恢復。';
+
+  @override
+  String get contactTypingPhoneOnly => '輸入狀態只在你的手機上顯示。';
 
   @override
   String get settingsLightTheme => '淺色主題';

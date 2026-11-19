@@ -4988,6 +4988,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Köprüler kullanılırken kapalı: bağlantını izleyen biri yazıyor sinyallerini eşleştirebilir. Köprüler kapanınca kendiliğinden geri gelir.';
 
   @override
+  String get contactTypingPhoneOnly => 'Yazıyor bilgisi yalnızca telefonunda görünür.';
+
+  @override
   String get settingsLightTheme => 'Açık tema';
 
   @override

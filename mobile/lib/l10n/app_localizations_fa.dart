@@ -4982,6 +4982,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsTypingBridgesOff => 'تا وقتی از پل‌ها استفاده می‌شود خاموش است: کسی که اتصالت را زیر نظر دارد می‌تواند نشانه‌های نوشتن را با هم تطبیق دهد. با خاموش شدن پل‌ها خودش برمی‌گردد.';
 
   @override
+  String get contactTypingPhoneOnly => 'نوشتن فقط روی گوشی‌تان نشان داده می‌شود.';
+
+  @override
   String get settingsLightTheme => 'پوسته‌ی روشن';
 
   @override

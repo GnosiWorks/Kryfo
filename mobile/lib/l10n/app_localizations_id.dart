@@ -4954,6 +4954,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Mati selama jembatan dipakai: orang yang mengawasi koneksimu bisa mencocokkan sinyal mengetik. Menyala lagi sendiri saat jembatan dimatikan.';
 
   @override
+  String get contactTypingPhoneOnly => 'Status mengetik hanya tampil di ponselmu.';
+
+  @override
   String get settingsLightTheme => 'Tema terang';
 
   @override

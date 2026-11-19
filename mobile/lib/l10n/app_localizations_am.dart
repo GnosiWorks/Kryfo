@@ -4985,6 +4985,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsTypingBridgesOff => 'ድልድዮች ሲጠቀሙ ጠፍቷል፦ ግንኙነትዎን የሚከታተል ሰው የመጻፍ ምልክቶቹን ሊያዛምድ ይችላል። ድልድዮች ሲጠፉ በራሱ ይመለሳል።';
 
   @override
+  String get contactTypingPhoneOnly => 'መጻፍ የሚታየው በስልክዎ ላይ ብቻ ነው።';
+
+  @override
   String get settingsLightTheme => 'ፈካ ያለ ገጽታ';
 
   @override

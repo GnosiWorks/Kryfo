@@ -120,16 +120,36 @@ class _RoomLinkSheetState extends State<_RoomLinkSheet> {
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: Text(
-                              contactName(c.haloId, c.nickname).main,
-                              semanticsLabel: '',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: HaloType.sans(
-                                size: 14,
-                                weight: FontWeight.w500,
-                                color: HaloColors.text,
-                              ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  contactName(c.haloId, c.nickname).main,
+                                  semanticsLabel: '',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: HaloType.sans(
+                                    size: 14,
+                                    weight: FontWeight.w500,
+                                    color: HaloColors.text,
+                                  ),
+                                ),
+                                // the three words under a name, as every
+                                // picker has them
+                                if (contactName(c.haloId, c.nickname).words
+                                    case final w?)
+                                  Text(
+                                    w,
+                                    semanticsLabel: '',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: HaloType.mono(
+                                      size: 10,
+                                      color: HaloColors.text,
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         ],

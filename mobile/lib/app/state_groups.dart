@@ -591,13 +591,16 @@ extension AppStateGroups on AppState {
     dlog('grpsend group=$groupId members=$members me=$myId admin=$amAdmin');
     final d = _ownerOf(groupId);
     final to = await _othersIn(d, groupId, members);
-    final missed = await _fanOut(d, groupId, to, wrapped);
+    final via = <String, _DeviceSend>{};
+    final missed = await _fanOut(d, groupId, to, wrapped, via: via);
     final anyOk = missed.length < to.length;
     // the tick is earned, not assumed: only a delivery to at least one
     // member flips the row to sent. the members it missed are owed it
     if (anyOk) {
-      await session.markSent(msgUid);
-      await session.lightBurn(msgUid);
+      if (await _groupWentHere(groupId, msgUid, via)) {
+        await session.markSent(msgUid);
+        await session.lightBurn(msgUid);
+      }
       await _oweText(d, msgUid, groupId, to: to, missed: missed, first: true);
     }
     notifyListeners();

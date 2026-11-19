@@ -1416,6 +1416,7 @@
   "settingsTypingIndicatorHint": "ሌላው ሲጽፍ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።",
   "settingsTypingOnionOnly": "በOnion መንገድ ይገኛል",
   "settingsTypingBridgesOff": "ድልድዮች ሲጠቀሙ ጠፍቷል፦ ግንኙነትዎን የሚከታተል ሰው የመጻፍ ምልክቶቹን ሊያዛምድ ይችላል። ድልድዮች ሲጠፉ በራሱ ይመለሳል።",
+  "contactTypingPhoneOnly": "መጻፍ የሚታየው በስልክዎ ላይ ብቻ ነው።",
   "settingsLightTheme": "ፈካ ያለ ገጽታ",
   "settingsSameProtectionBrighter": "ያው ጥበቃ፣ የበለጠ ብሩህ",
   "settingsAppearance": "መልክ",
