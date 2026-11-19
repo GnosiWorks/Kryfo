@@ -10,14 +10,7 @@ class _OnboardingGate extends StatefulWidget {
   State<_OnboardingGate> createState() => _OnboardingGateState();
 }
 
-// when the cold start's splash lets go, set once for the process: a gate
-// built again for a switched session holds it to the same moment
-DateTime? _splashUntil;
-
 class _OnboardingGateState extends State<_OnboardingGate> {
-  // boot is quick enough that the onion is gone before it registers. hold
-  // the splash a beat on cold start so it gets seen. warm reopens skip it.
-  bool _hold = false;
   // keeps the onboarding's state while it fades out over home
   var _onboardingKey = GlobalKey();
   Widget? _last;
@@ -26,17 +19,8 @@ class _OnboardingGateState extends State<_OnboardingGate> {
   @override
   void initState() {
     super.initState();
-    if (!appState.ready) {
-      appState.bootWhenWanted();
-      _splashUntil ??= DateTime.now().add(const Duration(milliseconds: 2500));
-    }
-    final left = _splashUntil?.difference(DateTime.now());
-    if (left != null && left > Duration.zero) {
-      _hold = true;
-      Future.delayed(left, () {
-        if (mounted) setState(() => _hold = false);
-      });
-    }
+    // the splash stays only until the app is ready, then fades out
+    if (!appState.ready) appState.bootWhenWanted();
   }
 
   @override
@@ -50,10 +34,7 @@ class _OnboardingGateState extends State<_OnboardingGate> {
             key: const ValueKey('failed'),
             error: appState.bootError!,
             full: appState.bootFull,
-            onRetry: () {
-              setState(() => _hold = false);
-              appState.retryBoot();
-            },
+            onRetry: appState.retryBoot,
             onReopen: appState.bootStuck ? reopenApp : null,
             // a database that will not open stays as it is until one of
             // these is chosen, and start fresh asks twice
@@ -61,7 +42,7 @@ class _OnboardingGateState extends State<_OnboardingGate> {
                 Navigator.of(context).push(haloRoute(const RestoreScreen())),
             onStartFresh: () => unawaited(wipeHalo()),
           );
-        } else if (!appState.ready || _hold || appState.firstRunAsk) {
+        } else if (!appState.ready || appState.firstRunAsk) {
           before = const TorBootSplash(key: ValueKey('splash'));
         } else if (appState.movedAway && !appState.movedReadOnly) {
           before = const MovedScreen(key: ValueKey('moved'));
@@ -76,8 +57,13 @@ class _OnboardingGateState extends State<_OnboardingGate> {
             },
           );
         } else {
-          // the onboarding fades out over home, once
-          if (_last?.key == _onboardingKey) _leaving = _last;
+          // the onboarding or the splash fades out over home, once
+          final last = _last;
+          if (last != null &&
+              (last.key == _onboardingKey ||
+                  last.key == const ValueKey('splash'))) {
+            _leaving = last;
+          }
           _last = null;
           return FadeOver(leaving: _leaving, child: widget.child);
         }
