@@ -35,6 +35,9 @@ DocCut cleanPdf(ByteSource src) {
     return DocCut.no(DocFail.unreadable);
   } on StateError {
     return DocCut.no(DocFail.unreadable);
+  } on TypeError {
+    // an object of another kind where a number or a dictionary goes
+    return DocCut.no(DocFail.unreadable);
   }
 }
 
@@ -651,13 +654,22 @@ class _Pdf {
     final had = _cache[n];
     if (had != null) return had;
     final e = xref[n];
+    // an object met again while it is read, through a stream that holds
+    // itself or a ring of them, is nothing
+    _cache[n] = const PNull();
     Object o = const PNull();
-    if (e == null || e.type == 0) {
-      o = const PNull();
-    } else if (e.type == 1) {
-      o = _atOffset(n, e.a);
-    } else {
-      o = _inStream(e.a, e.b, n);
+    try {
+      if (e == null || e.type == 0) {
+        o = const PNull();
+      } else if (e.type == 1) {
+        o = _atOffset(n, e.a);
+      } else {
+        o = _inStream(e.a, e.b, n);
+      }
+    } catch (_) {
+      // read again next time, as before
+      _cache.remove(n);
+      rethrow;
     }
     _cache[n] = o;
     return o;
@@ -825,7 +837,8 @@ class _Pdf {
     if (root is! PDict) return null;
     final pages = deref(root['Pages']);
     if (pages is! PDict) return null;
-    return (deref(pages['Count']) as PNum?)?.asInt;
+    final count = deref(pages['Count']);
+    return count is PNum ? count.asInt : null;
   }
 
   bool hasMeta() {

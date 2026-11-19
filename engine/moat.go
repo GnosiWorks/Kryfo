@@ -579,6 +579,10 @@ func parseMoatSettings(list []moatSettingWire) []moatSetting {
 func moatLines(raw []string, transport string) []string {
 	var good []string
 	for _, b := range raw {
+		// checked whole, before fields would make a return or tab a gap
+		if !plainBridgeText(strings.TrimSpace(b)) {
+			continue
+		}
 		f := strings.Fields(b)
 		if len(f) == 0 || transport == "" {
 			continue

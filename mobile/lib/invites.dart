@@ -979,8 +979,9 @@ Uint8List? inviteOfLink(String raw) {
     final pad = (4 - i.length % 4) % 4;
     if (pad == 3) return null;
     final b = base64Url.decode(i + '=' * pad);
-    // one encoding per invite: the link it gives back is the one read
-    if (inviteLink(b) != '$kInviteLinkPrefix$i') return null;
+    // one encoding per invite: the link it gives back is the one read,
+    // whole, with no fragment or other order
+    if (inviteLink(b) != raw) return null;
     return b;
   } catch (_) {
     return null;
