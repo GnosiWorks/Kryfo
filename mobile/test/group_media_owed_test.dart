@@ -39,6 +39,7 @@ import 'package:kryfo/screens/group_chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/twin_triggers.dart' show kTwinTriggers;
 import 'package:kryfo/vault_life.dart' show chatTables;
 import 'package:kryfo/widgets/chat_parts.dart' show GrowSwap;
 import 'package:kryfo/widgets/file_reach.dart';
@@ -395,11 +396,11 @@ void main() {
                 .replaceFirst('CREATE TABLE', 'CREATE TABLE IF NOT EXISTS'),
           );
         }
-        final poll = bodyOf(src, 'Future<void> _pollTables(');
-        final trigger = RegExp(
-          r"'(CREATE TRIGGER IF NOT EXISTS poll_votes_follow[^']*)'\s*'([^']*)'\s*'([^']*)'",
-        ).firstMatch(poll)!;
-        db.run(trigger.group(1)! + trigger.group(2)! + trigger.group(3)!);
+        expect(
+          bodyOf(src, 'Future<void> _pollTables('),
+          contains("kTwinTriggers['poll_votes_follow']"),
+        );
+        db.run(kTwinTriggers['poll_votes_follow']!);
       }
 
       test('the upgrade from 58 runs, and the trigger drops what is owed '
@@ -507,9 +508,11 @@ void main() {
       );
       final made = bodyOf(src, 'Future<void> groupOwedTables(');
       expect(made, contains('CREATE TABLE IF NOT EXISTS group_media_owed'));
-      expect(made, contains('CREATE TRIGGER IF NOT EXISTS'));
+      expect(made, contains("kTwinTriggers['group_media_owed_follow']"));
+      final trigger = kTwinTriggers['group_media_owed_follow']!;
+      expect(trigger, contains('CREATE TRIGGER IF NOT EXISTS'));
       expect(
-        made,
+        trigger,
         contains('DELETE FROM group_media_owed WHERE msg_uid = old.msg_uid'),
       );
     });

@@ -555,6 +555,14 @@ extension AppStateAnswers on AppState {
         await live.deleteMessage(a.uid);
         unawaited(_io.unnotifyMessage(a.uid));
         await unsendInChat(id, a.uid);
+      case AnswerKind.clear:
+        // never in his inbox, and only to someone whose app takes it. the
+        // phone sends it as its own and keeps its own copy: a computer's
+        // clear stays on it (kOwnChatEndsBothWays)
+        if (inbox) return false;
+        final offer = await clearOfferOf(id);
+        if (!offer.shown || !offer.peerCan) return false;
+        await clearChat(id, both: true, here: kOwnChatEndsBothWays);
     }
     chatChanged(id);
     await refreshContacts();

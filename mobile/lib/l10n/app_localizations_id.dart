@@ -1449,9 +1449,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatWallpaper => 'Latar belakang';
 
   @override
-  String get chatClearConversation => 'Bersihkan obrolan';
-
-  @override
   String get chatNoteOnThisContact => 'Catatan tentang kontak ini';
 
   @override
@@ -1479,9 +1476,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatNoteSaved => 'Catatan disimpan';
 
   @override
-  String get chatClearThisConversation => 'Bersihkan obrolan ini?';
-
-  @override
   String get chatEveryMessageHereIs => 'Semua pesan di sini dihapus dari ponsel ini. Ini hanya membersihkan salinanmu. Tidak menyentuh perangkatnya.';
 
   @override
@@ -1489,6 +1483,23 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chatClear => 'Bersihkan';
+
+  @override
+  String get chatClearChatTitle => 'Bersihkan obrolan';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Bersihkan juga untuk $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Bersihkan hanya untukmu?';
+
+  @override
+  String get chatClearForBoth => 'Bersihkan untuk kalian berdua?';
+
+  @override
+  String get chatClearNeedsLatest => 'Perlu Kryfo terbaru di pihak dia';
 
   @override
   String get chatBlockThisContact => 'Blokir kontak ini?';
@@ -2627,7 +2638,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get commonRemove => 'Hapus';
 
   @override
-  String get groupInfoClearThisConversation => 'Bersihkan obrolan ini?';
+  String get groupInfoClearChat => 'Bersihkan obrolan?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Semua pesan di sini dihapus dari ponsel ini. Ini hanya membersihkan salinanmu, anggota lain tetap menyimpan salinan mereka.';
@@ -2639,7 +2650,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get groupInfoClear => 'Bersihkan';
 
   @override
-  String get groupInfoConversationCleared => 'Obrolan dibersihkan';
+  String get groupInfoChatCleared => 'Obrolan dibersihkan';
 
   @override
   String get groupInfoLeaveRoom => 'Keluar dari ruang?';
@@ -2718,9 +2729,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Media yang dibagikan';
-
-  @override
-  String get groupInfoClearConversation => 'Bersihkan obrolan';
 
   @override
   String get groupInfoLeaveRoom2 => 'Keluar dari ruang';

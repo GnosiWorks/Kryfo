@@ -1449,9 +1449,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatWallpaper => 'Hình nền';
 
   @override
-  String get chatClearConversation => 'Xóa hết tin nhắn';
-
-  @override
   String get chatNoteOnThisContact => 'Ghi chú về liên hệ này';
 
   @override
@@ -1479,9 +1476,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatNoteSaved => 'Đã lưu ghi chú';
 
   @override
-  String get chatClearThisConversation => 'Xóa hết tin nhắn ở đây?';
-
-  @override
   String get chatEveryMessageHereIs => 'Mọi tin nhắn ở đây sẽ bị xóa khỏi điện thoại này. Việc này chỉ xóa bản của bạn. Không động đến thiết bị của họ.';
 
   @override
@@ -1489,6 +1483,23 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get chatClear => 'Xóa hết';
+
+  @override
+  String get chatClearChatTitle => 'Xóa hết tin nhắn';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Xóa cả bên $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Chỉ xóa bên bạn?';
+
+  @override
+  String get chatClearForBoth => 'Xóa ở cả hai bên?';
+
+  @override
+  String get chatClearNeedsLatest => 'Cần Kryfo bản mới nhất ở phía người kia';
 
   @override
   String get chatBlockThisContact => 'Chặn liên hệ này?';
@@ -2627,7 +2638,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get commonRemove => 'Gỡ bỏ';
 
   @override
-  String get groupInfoClearThisConversation => 'Xóa hết tin nhắn ở đây?';
+  String get groupInfoClearChat => 'Xóa hết tin nhắn?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Mọi tin nhắn ở đây sẽ bị xóa khỏi điện thoại này. Việc này chỉ xóa bản của bạn, các thành viên khác vẫn giữ bản của họ.';
@@ -2639,7 +2650,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupInfoClear => 'Xóa hết';
 
   @override
-  String get groupInfoConversationCleared => 'Đã xóa hết tin nhắn';
+  String get groupInfoChatCleared => 'Đã xóa hết tin nhắn';
 
   @override
   String get groupInfoLeaveRoom => 'Rời phòng?';
@@ -2718,9 +2729,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Tệp đã chia sẻ';
-
-  @override
-  String get groupInfoClearConversation => 'Xóa hết tin nhắn';
 
   @override
   String get groupInfoLeaveRoom2 => 'Rời phòng';

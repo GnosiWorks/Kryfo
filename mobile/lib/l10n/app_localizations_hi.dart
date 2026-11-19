@@ -1464,9 +1464,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatWallpaper => 'वॉलपेपर';
 
   @override
-  String get chatClearConversation => 'बातचीत साफ़ करें';
-
-  @override
   String get chatNoteOnThisContact => 'इस संपर्क पर नोट';
 
   @override
@@ -1494,9 +1491,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatNoteSaved => 'नोट सेव हुआ';
 
   @override
-  String get chatClearThisConversation => 'यह बातचीत साफ़ करें?';
-
-  @override
   String get chatEveryMessageHereIs => 'यहाँ का हर मैसेज इस फ़ोन से मिट जाएगा। इससे सिर्फ़ आपकी कॉपी साफ़ होती है। उनके डिवाइस पर कोई असर नहीं पड़ता।';
 
   @override
@@ -1504,6 +1498,23 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatClear => 'साफ़ करें';
+
+  @override
+  String get chatClearChatTitle => 'चैट साफ़ करें';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name के लिए भी साफ़ करें';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'सिर्फ़ आपके लिए साफ़ करें?';
+
+  @override
+  String get chatClearForBoth => 'आप दोनों के लिए साफ़ करें?';
+
+  @override
+  String get chatClearNeedsLatest => 'दूसरी तरफ़ Kryfo का नया संस्करण चाहिए';
 
   @override
   String get chatBlockThisContact => 'इस संपर्क को ब्लॉक करें?';
@@ -2647,7 +2658,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get commonRemove => 'हटाएँ';
 
   @override
-  String get groupInfoClearThisConversation => 'यह बातचीत साफ़ करें?';
+  String get groupInfoClearChat => 'चैट साफ़ करें?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'यहाँ का हर मैसेज इस फ़ोन से मिट जाएगा। इससे सिर्फ़ आपकी कॉपी साफ़ होती है, बाक़ी सदस्यों की कॉपी उनके पास रहती है।';
@@ -2659,7 +2670,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get groupInfoClear => 'साफ़ करें';
 
   @override
-  String get groupInfoConversationCleared => 'बातचीत साफ़ हो गई';
+  String get groupInfoChatCleared => 'चैट साफ़ हो गई';
 
   @override
   String get groupInfoLeaveRoom => 'रूम छोड़ें?';
@@ -2739,9 +2750,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'शेयर किया मीडिया';
-
-  @override
-  String get groupInfoClearConversation => 'बातचीत साफ़ करें';
 
   @override
   String get groupInfoLeaveRoom2 => 'रूम छोड़ें';

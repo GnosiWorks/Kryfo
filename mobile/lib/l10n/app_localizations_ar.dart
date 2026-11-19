@@ -1524,9 +1524,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatWallpaper => 'الخلفية';
 
   @override
-  String get chatClearConversation => 'إفراغ المحادثة';
-
-  @override
   String get chatNoteOnThisContact => 'ملاحظة عن جهة الاتصال هذه';
 
   @override
@@ -1554,9 +1551,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatNoteSaved => 'حُفظت الملاحظة';
 
   @override
-  String get chatClearThisConversation => 'إفراغ هذه المحادثة؟';
-
-  @override
   String get chatEveryMessageHereIs => 'تُمسح كل رسالة هنا من هذا الهاتف. هذا يُفرغ نسختك فقط، ولا يمسّ جهازه.';
 
   @override
@@ -1564,6 +1558,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatClear => 'إفراغ';
+
+  @override
+  String get chatClearChatTitle => 'إفراغ المحادثة';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'إفراغها أيضًا لدى $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'إفراغها لديك فقط؟';
+
+  @override
+  String get chatClearForBoth => 'إفراغها لديكما معًا؟';
+
+  @override
+  String get chatClearNeedsLatest => 'يتطلب أحدث إصدار من Kryfo لدى الطرف الآخر';
 
   @override
   String get chatBlockThisContact => 'حظر جهة الاتصال هذه؟';
@@ -2745,7 +2756,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonRemove => 'إزالة';
 
   @override
-  String get groupInfoClearThisConversation => 'إفراغ هذه المحادثة؟';
+  String get groupInfoClearChat => 'إفراغ المحادثة؟';
 
   @override
   String get groupInfoEveryMessageHereIs => 'تُمسح كل رسالة هنا من هذا الهاتف. هذا يُفرغ نسختك فقط، ويحتفظ الأعضاء الآخرون بنسخهم.';
@@ -2757,7 +2768,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupInfoClear => 'إفراغ';
 
   @override
-  String get groupInfoConversationCleared => 'أُفرغت المحادثة';
+  String get groupInfoChatCleared => 'أُفرغت المحادثة';
 
   @override
   String get groupInfoLeaveRoom => 'مغادرة الغرفة؟';
@@ -2841,9 +2852,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'الوسائط المشتركة';
-
-  @override
-  String get groupInfoClearConversation => 'إفراغ المحادثة';
 
   @override
   String get groupInfoLeaveRoom2 => 'مغادرة الغرفة';

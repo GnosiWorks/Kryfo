@@ -1464,9 +1464,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatWallpaper => 'ልጣፍ';
 
   @override
-  String get chatClearConversation => 'ውይይቱን ያጽዱ';
-
-  @override
   String get chatNoteOnThisContact => 'ስለዚህ እውቂያ ማስታወሻ';
 
   @override
@@ -1494,9 +1491,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatNoteSaved => 'ማስታወሻ ተቀምጧል';
 
   @override
-  String get chatClearThisConversation => 'ይህን ውይይት ያጽዱ?';
-
-  @override
   String get chatEveryMessageHereIs => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ስልክ ይሰረዛል። ይህ የእርስዎን ቅጂ ብቻ ያጸዳል። መሣሪያቸውን አይነካም።';
 
   @override
@@ -1504,6 +1498,23 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get chatClear => 'አጽዳ';
+
+  @override
+  String get chatClearChatTitle => 'ውይይቱን ያጽዱ';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'ለ$nameም ያጽዱ';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'ለእርስዎ ብቻ ያጽዱ?';
+
+  @override
+  String get chatClearForBoth => 'ለሁለቱም ወገን ያጽዱ?';
+
+  @override
+  String get chatClearNeedsLatest => 'በእነሱ በኩል አዲሱ Kryfo ያስፈልጋል';
 
   @override
   String get chatBlockThisContact => 'ይህን እውቂያ ያግዱ?';
@@ -2650,7 +2661,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get commonRemove => 'አስወግድ';
 
   @override
-  String get groupInfoClearThisConversation => 'ይህን ውይይት ያጽዱ?';
+  String get groupInfoClearChat => 'ውይይቱን ያጽዱ?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ስልክ ይሰረዛል። ይህ የእርስዎን ቅጂ ብቻ ያጸዳል፣ ሌሎች አባላት የራሳቸውን ይይዛሉ።';
@@ -2662,7 +2673,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get groupInfoClear => 'አጽዳ';
 
   @override
-  String get groupInfoConversationCleared => 'ውይይቱ ጸድቷል';
+  String get groupInfoChatCleared => 'ውይይቱ ጸድቷል';
 
   @override
   String get groupInfoLeaveRoom => 'ክፍሉን ይልቀቁ?';
@@ -2742,9 +2753,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'የተጋራ ሚዲያ';
-
-  @override
-  String get groupInfoClearConversation => 'ውይይቱን ያጽዱ';
 
   @override
   String get groupInfoLeaveRoom2 => 'ክፍሉን ይልቀቁ';

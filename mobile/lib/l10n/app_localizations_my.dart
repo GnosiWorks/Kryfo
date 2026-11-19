@@ -1449,9 +1449,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatWallpaper => 'နောက်ခံ';
 
   @override
-  String get chatClearConversation => 'စကားဝိုင်း ရှင်းရန်';
-
-  @override
   String get chatNoteOnThisContact => 'ဤအဆက်အသွယ်အကြောင်း မှတ်စု';
 
   @override
@@ -1479,9 +1476,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatNoteSaved => 'မှတ်စု သိမ်းပြီး';
 
   @override
-  String get chatClearThisConversation => 'ဤစကားဝိုင်းကို ရှင်းမလား?';
-
-  @override
   String get chatEveryMessageHereIs => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤဖုန်းမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းသည်။ သူတို့၏စက်ကို မထိပါ။';
 
   @override
@@ -1489,6 +1483,23 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get chatClear => 'ရှင်းရန်';
+
+  @override
+  String get chatClearChatTitle => 'ချတ် ရှင်းရန်';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name အတွက်ပါ ရှင်းရန်';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'သင့်အတွက်သာ ရှင်းမလား?';
+
+  @override
+  String get chatClearForBoth => 'နှစ်ဦးစလုံးအတွက် ရှင်းမလား?';
+
+  @override
+  String get chatClearNeedsLatest => 'သူတို့ဘက်တွင် နောက်ဆုံး Kryfo လိုအပ်သည်';
 
   @override
   String get chatBlockThisContact => 'ဤအဆက်အသွယ်ကို ပိတ်ပင်မလား?';
@@ -2626,7 +2637,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get commonRemove => 'ဖယ်ရန်';
 
   @override
-  String get groupInfoClearThisConversation => 'ဤစကားဝိုင်းကို ရှင်းမလား?';
+  String get groupInfoClearChat => 'ချတ်ကို ရှင်းမလား?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤဖုန်းမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းပြီး အခြားအဖွဲ့ဝင်များ ၎င်းတို့၏မိတ္တူကို ဆက်ထားသည်။';
@@ -2638,7 +2649,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoClear => 'ရှင်းရန်';
 
   @override
-  String get groupInfoConversationCleared => 'စကားဝိုင်း ရှင်းပြီး';
+  String get groupInfoChatCleared => 'ချတ် ရှင်းပြီး';
 
   @override
   String get groupInfoLeaveRoom => 'အခန်းမှ ထွက်မလား?';
@@ -2717,9 +2728,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'မျှဝေထားသော မီဒီယာ';
-
-  @override
-  String get groupInfoClearConversation => 'စကားဝိုင်း ရှင်းရန်';
 
   @override
   String get groupInfoLeaveRoom2 => 'အခန်းမှ ထွက်ရန်';

@@ -1464,9 +1464,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatWallpaper => 'Hintergrund';
 
   @override
-  String get chatClearConversation => 'Verlauf leeren';
-
-  @override
   String get chatNoteOnThisContact => 'Notiz zu diesem Kontakt';
 
   @override
@@ -1494,9 +1491,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatNoteSaved => 'Notiz gespeichert';
 
   @override
-  String get chatClearThisConversation => 'Diesen Verlauf leeren?';
-
-  @override
   String get chatEveryMessageHereIs => 'Jede Nachricht hier wird von diesem Handy gelöscht. Das leert nur deine Kopie. Das Gerät der anderen Person bleibt unberührt.';
 
   @override
@@ -1504,6 +1498,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chatClear => 'Leeren';
+
+  @override
+  String get chatClearChatTitle => 'Chat leeren';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Auch für $name leeren';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Nur für dich leeren?';
+
+  @override
+  String get chatClearForBoth => 'Für euch beide leeren?';
+
+  @override
+  String get chatClearNeedsLatest => 'Braucht das neueste Kryfo auf der anderen Seite';
 
   @override
   String get chatBlockThisContact => 'Diesen Kontakt blockieren?';
@@ -2650,7 +2661,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonRemove => 'Entfernen';
 
   @override
-  String get groupInfoClearThisConversation => 'Diesen Verlauf leeren?';
+  String get groupInfoClearChat => 'Chat leeren?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Jede Nachricht hier wird von diesem Handy gelöscht. Das leert nur deine Kopie, die anderen Mitglieder behalten ihre.';
@@ -2662,7 +2673,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupInfoClear => 'Leeren';
 
   @override
-  String get groupInfoConversationCleared => 'Verlauf geleert';
+  String get groupInfoChatCleared => 'Chat geleert';
 
   @override
   String get groupInfoLeaveRoom => 'Raum verlassen?';
@@ -2742,9 +2753,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Geteilte Medien';
-
-  @override
-  String get groupInfoClearConversation => 'Verlauf leeren';
 
   @override
   String get groupInfoLeaveRoom2 => 'Raum verlassen';

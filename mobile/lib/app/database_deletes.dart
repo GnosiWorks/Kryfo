@@ -373,6 +373,119 @@ mixin _DeleteRows {
     await _scrubMedia(media);
   }
 
+  /// a clear for both from [peerId] (clear_chat.dart): their rows written
+  /// up to [theirsUpTo] go, and mine up to the row [mineUpToId] when given,
+  /// else up to [mineUpTo]. what is newer stays. so do slices and fetches
+  /// of theirs that began coming after [theirsUpTo]. gives the uids of
+  /// their rows that went, for the shade. [alsoIn] is written in the same
+  /// transaction, so a mark of it never outlives a delete cut short
+  Future<List<String>> clearChatUpTo(
+    String peerId, {
+    required int theirsUpTo,
+    required int mineUpTo,
+    int? mineUpToId,
+    Future<void> Function(DatabaseExecutor t)? alsoIn,
+  }) async {
+    final db = await open();
+    const at = 'COALESCE(written_at, sent_at)';
+    final mine = mineUpToId == null
+        ? "direction = 'out' AND $at <= ?"
+        : "direction = 'out' AND ($at < ? OR ($at = ? AND id <= ?))";
+    final where =
+        "$_kOneToOne AND ((direction = 'in' AND $at <= ?) OR ($mine))";
+    final args = [
+      peerId,
+      theirsUpTo,
+      mineUpTo,
+      if (mineUpToId != null) ...[mineUpTo, mineUpToId],
+    ];
+    final rows = await db.query(
+      'messages',
+      columns: [..._kFileCols, ..._kUnreadCols, ..._kGoneCols],
+      where: where,
+      whereArgs: args,
+    );
+    final coming = await db.query(
+      'file_fetches',
+      columns: const ['msg_uid'],
+      where: 'sender = ? AND group_id IS NULL AND at <= ?',
+      whereArgs: [peerId, theirsUpTo],
+    );
+    final slices = await db.rawQuery(
+      'SELECT media_id FROM media_chunks WHERE sender = ? AND '
+      'group_id IS NULL GROUP BY media_id HAVING MIN(at) <= ?',
+      [peerId, theirsUpTo],
+    );
+    await db.transaction((t) async {
+      await alsoIn?.call(t);
+      await _unreadGo(t, rows);
+      await _noteGone(t, rows);
+      await _dropOwnWaiting(t, rows);
+      await _ownGoneRows(t, container, rows);
+      final b = t.batch();
+      for (final r in rows) {
+        b.delete('messages', where: 'id = ?', whereArgs: [r['id']]);
+      }
+      await b.commit(noResult: true);
+      // a twin of the uid in another chat keeps its reactions
+      final uids = [
+        ...{
+          for (final r in rows)
+            if (r['msg_uid'] is String) r['msg_uid'] as String,
+        },
+      ];
+      for (var i = 0; i < uids.length; i += 500) {
+        final part = uids.sublist(i, min(i + 500, uids.length));
+        await t.rawDelete(
+          'DELETE FROM reactions WHERE msg_uid IN '
+          '(${List.filled(part.length, '?').join(', ')}) AND NOT EXISTS '
+          '(SELECT 1 FROM messages m WHERE m.msg_uid = reactions.msg_uid)',
+          part,
+        );
+      }
+      for (final r in rows) {
+        final uid = r['msg_uid'] as String?;
+        if (uid != null && r['direction'] == 'out') {
+          await dropTaken(t, uid: uid);
+        }
+      }
+      // what was still on its way in from before the point
+      await _noteGone(t, [
+        for (final r in coming)
+          {'msg_uid': r['msg_uid'], 'peer_id': peerId, 'direction': 'in'},
+      ]);
+      for (final r in coming) {
+        await t.delete(
+          'file_fetches',
+          where: 'msg_uid = ?',
+          whereArgs: [r['msg_uid']],
+        );
+      }
+      for (final r in slices) {
+        await t.delete(
+          'media_chunks',
+          where: 'media_id = ? AND sender = ?',
+          whereArgs: [r['media_id'], peerId],
+        );
+        await t.delete(
+          'media_wants',
+          where: 'media_id = ? AND peer_id = ?',
+          whereArgs: [r['media_id'], peerId],
+        );
+      }
+    });
+    if (coming.isNotEmpty || slices.isNotEmpty) {
+      _unfinished = null;
+      incomingMediaDone(container.chatKey(peerId));
+    }
+    await _scrubMedia(rows);
+    return [
+      for (final r in rows)
+        if (r['direction'] == 'in' && r['msg_uid'] is String)
+          r['msg_uid'] as String,
+    ];
+  }
+
   // [noteGone] false for a group about to go: its delete drops the records
   Future<void> clearGroupConversation(
     String groupId, {

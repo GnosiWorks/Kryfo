@@ -15,6 +15,9 @@ int queueGap(int tries) {
 }
 
 const kFrameUnsend = 'unsend';
+// a clear for both of a 1:1 chat (clear_chat.dart): uid is the clear's id,
+// body the newest row of theirs it reaches. it never ages out
+const kFrameClear = 'clear';
 const kFrameReaction = 'reaction';
 // a receipt that could not be sealed while a session waits on their card
 const kFrameReceipt = 'receipt';

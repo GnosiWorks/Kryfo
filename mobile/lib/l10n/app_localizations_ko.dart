@@ -1449,9 +1449,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatWallpaper => '배경화면';
 
   @override
-  String get chatClearConversation => '대화 비우기';
-
-  @override
   String get chatNoteOnThisContact => '이 연락처 메모';
 
   @override
@@ -1479,9 +1476,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatNoteSaved => '메모 저장됨';
 
   @override
-  String get chatClearThisConversation => '이 대화를 비울까요?';
-
-  @override
   String get chatEveryMessageHereIs => '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 상대 기기에는 영향이 없어요.';
 
   @override
@@ -1489,6 +1483,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chatClear => '비우기';
+
+  @override
+  String get chatClearChatTitle => '채팅 비우기';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name 쪽도 비우기';
+  }
+
+  @override
+  String get chatClearOnlyYou => '내 쪽만 비울까요?';
+
+  @override
+  String get chatClearForBoth => '양쪽 모두 비울까요?';
+
+  @override
+  String get chatClearNeedsLatest => '상대에게 최신 Kryfo가 필요해요';
 
   @override
   String get chatBlockThisContact => '이 연락처를 차단할까요?';
@@ -2626,7 +2637,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonRemove => '제거';
 
   @override
-  String get groupInfoClearThisConversation => '이 대화를 비울까요?';
+  String get groupInfoClearChat => '채팅을 비울까요?';
 
   @override
   String get groupInfoEveryMessageHereIs => '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
@@ -2638,7 +2649,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoClear => '비우기';
 
   @override
-  String get groupInfoConversationCleared => '대화를 비웠어요';
+  String get groupInfoChatCleared => '채팅을 비웠어요';
 
   @override
   String get groupInfoLeaveRoom => '방에서 나갈까요?';
@@ -2717,9 +2728,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => '공유한 미디어';
-
-  @override
-  String get groupInfoClearConversation => '대화 비우기';
 
   @override
   String get groupInfoLeaveRoom2 => '방 나가기';

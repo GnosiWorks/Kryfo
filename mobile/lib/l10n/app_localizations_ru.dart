@@ -1494,9 +1494,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatWallpaper => 'Обои';
 
   @override
-  String get chatClearConversation => 'Очистить переписку';
-
-  @override
   String get chatNoteOnThisContact => 'Заметка о контакте';
 
   @override
@@ -1524,9 +1521,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatNoteSaved => 'Заметка сохранена';
 
   @override
-  String get chatClearThisConversation => 'Очистить эту переписку?';
-
-  @override
   String get chatEveryMessageHereIs => 'Все сообщения здесь будут стёрты с этого телефона. Очищается только твоя копия — устройство собеседника это не затрагивает.';
 
   @override
@@ -1534,6 +1528,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chatClear => 'Очистить';
+
+  @override
+  String get chatClearChatTitle => 'Очистить чат';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Очистить и у $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Очистить только у тебя?';
+
+  @override
+  String get chatClearForBoth => 'Очистить у обоих?';
+
+  @override
+  String get chatClearNeedsLatest => 'Нужна последняя версия Kryfo у собеседника';
 
   @override
   String get chatBlockThisContact => 'Заблокировать этот контакт?';
@@ -2701,7 +2712,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonRemove => 'Удалить';
 
   @override
-  String get groupInfoClearThisConversation => 'Очистить эту переписку?';
+  String get groupInfoClearChat => 'Очистить чат?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Все сообщения здесь будут стёрты с этого телефона. Очищается только твоя копия, у остальных участников их копии останутся.';
@@ -2713,7 +2724,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupInfoClear => 'Очистить';
 
   @override
-  String get groupInfoConversationCleared => 'Переписка очищена';
+  String get groupInfoChatCleared => 'Чат очищен';
 
   @override
   String get groupInfoLeaveRoom => 'Выйти из комнаты?';
@@ -2795,9 +2806,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Общие медиа';
-
-  @override
-  String get groupInfoClearConversation => 'Очистить переписку';
 
   @override
   String get groupInfoLeaveRoom2 => 'Выйти из комнаты';

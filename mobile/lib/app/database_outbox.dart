@@ -107,6 +107,24 @@ mixin _OutboxRows {
     });
   }
 
+  /// a clear for both of [peerId]'s chat (clear_chat.dart), made at [at]:
+  /// every copy of it says that time
+  Future<void> queueClear(
+    String id,
+    String peerId,
+    String theirs,
+    int at,
+  ) async {
+    final db = await open();
+    await db.insert('frames_out', {
+      'msg_uid': id,
+      'kind': kFrameClear,
+      'peer_id': peerId,
+      'body': theirs,
+      'at': at,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
   /// [peer] restored a backup: our unsends and last edits to them since
   /// [since] go again, each with the time it was made, so what we undid
   /// after their backup is undone there again. one already queued keeps

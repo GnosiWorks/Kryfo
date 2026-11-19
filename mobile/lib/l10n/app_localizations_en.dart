@@ -1464,9 +1464,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatWallpaper => 'Wallpaper';
 
   @override
-  String get chatClearConversation => 'Clear conversation';
-
-  @override
   String get chatNoteOnThisContact => 'Note on this contact';
 
   @override
@@ -1494,9 +1491,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatNoteSaved => 'Note saved';
 
   @override
-  String get chatClearThisConversation => 'Clear this conversation?';
-
-  @override
   String get chatEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy. It does not touch their device.';
 
   @override
@@ -1504,6 +1498,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatClear => 'Clear';
+
+  @override
+  String get chatClearChatTitle => 'Clear chat';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Also clear for $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Clear only for you?';
+
+  @override
+  String get chatClearForBoth => 'Clear for both of you?';
+
+  @override
+  String get chatClearNeedsLatest => 'Needs the latest Kryfo on their side';
 
   @override
   String get chatBlockThisContact => 'Block this contact?';
@@ -2647,7 +2658,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonRemove => 'Remove';
 
   @override
-  String get groupInfoClearThisConversation => 'Clear this conversation?';
+  String get groupInfoClearChat => 'Clear chat?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy, other members keep theirs.';
@@ -2659,7 +2670,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupInfoClear => 'Clear';
 
   @override
-  String get groupInfoConversationCleared => 'Conversation cleared';
+  String get groupInfoChatCleared => 'Chat cleared';
 
   @override
   String get groupInfoLeaveRoom => 'Leave room?';
@@ -2739,9 +2750,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Shared media';
-
-  @override
-  String get groupInfoClearConversation => 'Clear conversation';
 
   @override
   String get groupInfoLeaveRoom2 => 'Leave room';

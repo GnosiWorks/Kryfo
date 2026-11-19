@@ -2333,7 +2333,7 @@ void main() {
       await t.scrollUntilVisible(find.text(l10n.groupInfoDeleteGroup), 200);
       expect(find.text(l10n.groupInfoDeleteGroup), findsOneWidget);
       expect(find.text(l10n.groupInfoLeaveGroup2), findsNothing);
-      expect(find.text(l10n.groupInfoClearConversation), findsNothing);
+      expect(find.text(l10n.chatClearChatTitle), findsNothing);
       expect(find.text(l10n.groupInfoEndGroup), findsNothing);
       expect(find.text(l10n.groupInfoWallpaper), findsNothing);
       expect(find.text(l10n.commonAdd), findsNothing);

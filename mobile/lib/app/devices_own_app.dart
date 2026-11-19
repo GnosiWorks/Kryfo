@@ -55,6 +55,7 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
         await _ownDevAnswersLoad(await live.open());
         await _ownPassOnLoad(await live.open());
         await _ownMediaOnLoad(await live.open());
+        await _ownClearOnLoad(await live.open());
         await _ownPhoneAsksLoad(await live.open());
         unawaited(_ownSayInbox());
         unawaited(_ownSayAsks());
@@ -764,7 +765,11 @@ extension AppStateOwn on AppState {
     if (isOwnNotes(chat)) return _fileOwnNote(frame);
     if (!await _ownChatShared(chat)) return false;
     final env = unwrapMessage(frame);
-    if (env.typing || env.deliveredUid != null || env.groupControl != null) {
+    // a clear for both made there cleared here by its own op
+    if (env.typing ||
+        env.deliveredUid != null ||
+        env.groupControl != null ||
+        env.clear != null) {
       return false;
     }
     // a group frame names its group, a 1:1 one none
@@ -1683,6 +1688,7 @@ extension AppStateOwn on AppState {
     await _ownDevAnswersPut(d, a['oa']);
     await _ownPassOnPut(d, a['po']);
     await _ownMediaOnPut(d, a['om']);
+    await _ownClearOnPut(d, a['oc']);
     // my phone adds people this device asks for
     await _ownPhoneAsksPut(d, a['aq']);
     await _ownMarkPass(null);
@@ -1734,6 +1740,8 @@ extension AppStateOwn on AppState {
         'po': true,
         // and its pictures, stickers and files, which it looks at first
         'om': true,
+        // and a clear for both made there
+        'oc': true,
       };
       final sent = await own.op(kMainIdent, 'profile', null, me);
       await _ownKept('me', ownDigest(me));
@@ -1966,6 +1974,8 @@ extension AppStateOwn on AppState {
         'po': true,
         // and its pictures, stickers and files, which it looks at first
         'om': true,
+        // and a clear for both made there
+        'oc': true,
       };
       out['me'] = (digest: ownDigest(me), op: me);
     }

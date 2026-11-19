@@ -314,8 +314,10 @@ extension AppStateMessages on AppState {
     String peer,
     String uid,
     String kind,
-    String body,
-  ) async {
+    String body, {
+    // when it was queued, where every copy must say the same
+    int? writtenAt,
+  }) async {
     // a quiet session keeps it queued here: nothing leaves
     if (everydayHeld) return;
     if (!_framesInflight.add('$kind $uid')) return;
@@ -325,6 +327,7 @@ extension AppStateMessages on AppState {
         uid,
         kind,
         body,
+        writtenAt: writtenAt,
       ).whenComplete(() => _framesInflight.remove('$kind $uid')),
     );
   }
@@ -343,6 +346,12 @@ extension AppStateMessages on AppState {
         kFrameUnsend => await wrapMessage(
           '',
           unsend: uid,
+          sender: _mySender(),
+          writtenAt: writtenAt,
+        ),
+        kFrameClear => await wrapMessage(
+          '',
+          clear: ClearFrame(id: uid, theirs: body.isEmpty ? null : body),
           sender: _mySender(),
           writtenAt: writtenAt,
         ),

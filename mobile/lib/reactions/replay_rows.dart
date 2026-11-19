@@ -5,6 +5,7 @@
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
 import '../main.dart' show HaloDb, sessionDbs;
+import '../twin_triggers.dart' show kTwinTriggers, twinTriggersAtOpen;
 
 final _made = Expando<Future<void>>('replay table');
 
@@ -17,7 +18,13 @@ Future<Database> _open(HaloDb d) async {
   return db;
 }
 
-Future<void> _make(Database db) => makeReplayTable(db);
+Future<void> _make(Database db) async {
+  await makeReplayTable(db);
+  // a file made before: its trigger leaves a twin's owed effects
+  try {
+    await twinTriggersAtOpen(db, const ['fx_owed_follow']);
+  } catch (_) {}
+}
 
 /// the table and the trigger that takes a message's owed effects with it,
 /// in [schema]
@@ -35,9 +42,10 @@ Future<void> makeReplayTable(
     )
   ''');
   await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS $schema.fx_owed_follow AFTER DELETE ON '
-    'messages WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM fx_owed WHERE msg_uid = old.msg_uid; END',
+    kTwinTriggers['fx_owed_follow']!.replaceFirst(
+      'fx_owed_follow',
+      '$schema.fx_owed_follow',
+    ),
   );
 }
 

@@ -1449,9 +1449,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatWallpaper => '壁紙';
 
   @override
-  String get chatClearConversation => '会話をクリア';
-
-  @override
   String get chatNoteOnThisContact => 'この連絡先のメモ';
 
   @override
@@ -1479,9 +1476,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatNoteSaved => 'メモを保存しました';
 
   @override
-  String get chatClearThisConversation => 'この会話をクリアしますか？';
-
-  @override
   String get chatEveryMessageHereIs => 'ここにあるすべてのメッセージがこのスマホから消去されます。消えるのはあなたのコピーだけで、相手の端末には影響しません。';
 
   @override
@@ -1489,6 +1483,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chatClear => 'クリア';
+
+  @override
+  String get chatClearChatTitle => 'チャットをクリア';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name側もクリア';
+  }
+
+  @override
+  String get chatClearOnlyYou => '自分の側だけクリアしますか？';
+
+  @override
+  String get chatClearForBoth => 'お互いの側でクリアしますか？';
+
+  @override
+  String get chatClearNeedsLatest => '相手側に最新のKryfoが必要です';
 
   @override
   String get chatBlockThisContact => 'この連絡先をブロックしますか？';
@@ -2626,7 +2637,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonRemove => '外す';
 
   @override
-  String get groupInfoClearThisConversation => 'この会話をクリアしますか？';
+  String get groupInfoClearChat => 'チャットをクリアしますか？';
 
   @override
   String get groupInfoEveryMessageHereIs => 'ここにあるすべてのメッセージがこのスマホから消去されます。消えるのはあなたのコピーだけで、他のメンバーのコピーは残ります。';
@@ -2638,7 +2649,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get groupInfoClear => 'クリア';
 
   @override
-  String get groupInfoConversationCleared => '会話をクリアしました';
+  String get groupInfoChatCleared => 'チャットをクリアしました';
 
   @override
   String get groupInfoLeaveRoom => 'ルームから退出しますか？';
@@ -2717,9 +2728,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => '共有したメディア';
-
-  @override
-  String get groupInfoClearConversation => '会話をクリア';
 
   @override
   String get groupInfoLeaveRoom2 => 'ルームから退出';

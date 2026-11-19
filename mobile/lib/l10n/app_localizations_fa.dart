@@ -1464,9 +1464,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatWallpaper => 'تصویر زمینه';
 
   @override
-  String get chatClearConversation => 'خالی کردن گفت‌وگو';
-
-  @override
   String get chatNoteOnThisContact => 'یادداشت درباره‌ی این مخاطب';
 
   @override
@@ -1494,9 +1491,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatNoteSaved => 'یادداشت ذخیره شد';
 
   @override
-  String get chatClearThisConversation => 'این گفت‌وگو خالی شود؟';
-
-  @override
   String get chatEveryMessageHereIs => 'همه‌ی پیام‌های این‌جا از این گوشی حذف می‌شوند. این کار فقط نسخه‌ی شما را خالی می‌کند و به دستگاه او دست نمی‌زند.';
 
   @override
@@ -1504,6 +1498,23 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatClear => 'خالی کردن';
+
+  @override
+  String get chatClearChatTitle => 'خالی کردن گفت‌وگو';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'برای $name هم خالی شود';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'فقط برای شما خالی شود؟';
+
+  @override
+  String get chatClearForBoth => 'برای هر دو نفر خالی شود؟';
+
+  @override
+  String get chatClearNeedsLatest => 'طرف مقابل باید آخرین نسخهٔ Kryfo را داشته باشد';
 
   @override
   String get chatBlockThisContact => 'این مخاطب مسدود شود؟';
@@ -2647,7 +2658,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get commonRemove => 'حذف';
 
   @override
-  String get groupInfoClearThisConversation => 'این گفت‌وگو خالی شود؟';
+  String get groupInfoClearChat => 'گفت‌وگو خالی شود؟';
 
   @override
   String get groupInfoEveryMessageHereIs => 'همه‌ی پیام‌های این‌جا از این گوشی حذف می‌شوند. این کار فقط نسخه‌ی شما را خالی می‌کند، بقیه‌ی اعضا نسخه‌ی خودشان را نگه می‌دارند.';
@@ -2659,7 +2670,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupInfoClear => 'خالی کردن';
 
   @override
-  String get groupInfoConversationCleared => 'گفت‌وگو خالی شد';
+  String get groupInfoChatCleared => 'گفت‌وگو خالی شد';
 
   @override
   String get groupInfoLeaveRoom => 'ترک اتاق؟';
@@ -2739,9 +2750,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'رسانه‌های مشترک';
-
-  @override
-  String get groupInfoClearConversation => 'خالی کردن گفت‌وگو';
 
   @override
   String get groupInfoLeaveRoom2 => 'ترک اتاق';

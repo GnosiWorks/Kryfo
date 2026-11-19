@@ -719,7 +719,7 @@ void main() {
     expect(l.chatMuteNotifications, "Mute notifications");
     expect(l.chatArchiveChat, "Archive chat");
     expect(l.chatWallpaper, "Wallpaper");
-    expect(l.chatClearConversation, "Clear conversation");
+    expect(l.chatClearChatTitle, "Clear chat");
     expect(l.chatNoteOnThisContact, "Note on this contact");
     expect(l.chatPinToTop, "Pin to top");
     expect(l.chatBlockContact, "Block contact");
@@ -731,7 +731,6 @@ void main() {
     );
     expect(l.chatAQuietReminder, "A quiet reminder…");
     expect(l.chatNoteSaved, "Note saved");
-    expect(l.chatClearThisConversation, "Clear this conversation?");
     expect(
       l.chatEveryMessageHereIs,
       "Every message here is erased from this phone. This only clears your copy. It does not touch their device.",
@@ -1261,13 +1260,13 @@ void main() {
     expect(l.appGroupHoldsUpTo(2), "A group holds up to 2 people");
     expect(l.appGroupHoldsUpTo(5), "A group holds up to 5 people");
     expect(l.commonRemove, "Remove");
-    expect(l.groupInfoClearThisConversation, "Clear this conversation?");
+    expect(l.groupInfoClearChat, "Clear chat?");
     expect(
       l.groupInfoEveryMessageHereIs,
       "Every message here is erased from this phone. This only clears your copy, other members keep theirs.",
     );
     expect(l.groupInfoClear, "Clear");
-    expect(l.groupInfoConversationCleared, "Conversation cleared");
+    expect(l.groupInfoChatCleared, "Chat cleared");
     expect(l.groupInfoLeaveRoom, "Leave room?");
     expect(l.groupInfoLeaveGroup, "Leave group?");
     expect(
@@ -1304,7 +1303,6 @@ void main() {
     expect(l.groupInfoRemoveFromGroup, "Remove from group");
     expect(l.groupInfoWallpaper, "Wallpaper");
     expect(l.groupInfoSharedMedia, "Shared media");
-    expect(l.groupInfoClearConversation, "Clear conversation");
     expect(l.groupInfoLeaveRoom2, "Leave room");
     expect(l.groupInfoLeaveGroup2, "Leave group");
     expect(l.groupInfoAddMembers, "Add members");

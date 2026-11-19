@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // what a linked device may hand its phone to send ('oa', own_sync.dart):
 // text with a reply, a link's title or a timer, a reaction, an edit, a
-// take-back; and, to a phone that takes them (ownMediaOf), a picture, a
+// take-back, a clear for both; and, to a phone that takes them (ownMediaOf), a picture, a
 // gif, a sticker or a file, whole or in slices. never a voice note, a
 // file on the files service, a poll, an introduction or a group word. the
 // phone reads it again with its own words around it, so nothing of the
@@ -9,6 +9,7 @@
 import 'dart:convert';
 
 import '../album.dart' show AlbumTag, kFileSetWire;
+import '../clear_chat.dart' show ClearFrame, kClearWire;
 import '../message_envelope.dart' show kEnvelopePrefix;
 import '../stickers/sticker_wire.dart' show StickerWire;
 import '../voice_format.dart' show kOpusWire;
@@ -17,7 +18,7 @@ import '../voice_format.dart' show kOpusWire;
 const kOwnAnswersAnHour = 120;
 
 /// the words an answer carries to the phone
-const kAnswerKept = {'u', 'm', 'q', 'pv', 'b', 'r', 'ed', 'un'};
+const kAnswerKept = {'u', 'm', 'q', 'pv', 'b', 'r', 'ed', 'un', kClearWire};
 
 /// the words a send puts on that the phone puts on again as its own, or
 /// that an answer never needs
@@ -35,7 +36,7 @@ const kAnswerPhoneLate = Duration(seconds: 30);
 
 final _uidShape = RegExp(r'^[A-Za-z0-9_\-]{1,64}$');
 
-enum AnswerKind { text, reaction, edit, takeBack }
+enum AnswerKind { text, reaction, edit, takeBack, clear }
 
 /// an answer as the phone sends it. [uid]: the message's own for a text,
 /// the one it speaks of for the rest
@@ -62,7 +63,7 @@ OwnAnswer? ownAnswerOf(String frame) {
     if (!kAnswerKept.contains(k) && !kAnswerDropped.contains(k)) return null;
   }
   final controls = [
-    for (final k in const ['r', 'ed', 'un'])
+    for (final k in const ['r', 'ed', 'un', kClearWire])
       if (j.containsKey(k)) k,
   ];
   if (controls.length > 1) return null;
@@ -93,6 +94,10 @@ OwnAnswer? ownAnswerOf(String frame) {
     case 'un':
       final u = uidOf(j['un']);
       return u == null ? null : _answer(AnswerKind.takeBack, u, '');
+    case kClearWire:
+      // the phone clears by its own rows: only the clear's id comes
+      final c = ClearFrame.fromWire(j[kClearWire]);
+      return c == null ? null : _answer(AnswerKind.clear, c.id, '');
   }
   final u = uidOf(j['u']);
   if (u == null || m is! String || m.trim().isEmpty) return null;

@@ -1449,9 +1449,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatWallpaper => '壁纸';
 
   @override
-  String get chatClearConversation => '清空聊天记录';
-
-  @override
   String get chatNoteOnThisContact => '联系人备注';
 
   @override
@@ -1479,9 +1476,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatNoteSaved => '备注已保存';
 
   @override
-  String get chatClearThisConversation => '清空这段聊天记录？';
-
-  @override
   String get chatEveryMessageHereIs => '这里的每条消息都会从这部手机上清除。这只清除你这边的副本——不会动到对方的设备。';
 
   @override
@@ -1489,6 +1483,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatClear => '清空';
+
+  @override
+  String get chatClearChatTitle => '清空聊天';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '同时为 $name 清空';
+  }
+
+  @override
+  String get chatClearOnlyYou => '仅为你清空？';
+
+  @override
+  String get chatClearForBoth => '为你们双方清空？';
+
+  @override
+  String get chatClearNeedsLatest => '需要对方使用最新版 Kryfo';
 
   @override
   String get chatBlockThisContact => '屏蔽这位联系人？';
@@ -2627,7 +2638,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonRemove => '移除';
 
   @override
-  String get groupInfoClearThisConversation => '清空这段聊天记录？';
+  String get groupInfoClearChat => '要清空聊天吗？';
 
   @override
   String get groupInfoEveryMessageHereIs => '这里的每条消息都会从这部手机上清除。这只清除你的副本，其他成员的还在。';
@@ -2639,7 +2650,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupInfoClear => '清空';
 
   @override
-  String get groupInfoConversationCleared => '聊天记录已清空';
+  String get groupInfoChatCleared => '聊天已清空';
 
   @override
   String get groupInfoLeaveRoom => '退出聊天室？';
@@ -2718,9 +2729,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => '共享的媒体';
-
-  @override
-  String get groupInfoClearConversation => '清空聊天记录';
 
   @override
   String get groupInfoLeaveRoom2 => '退出聊天室';
@@ -13332,9 +13340,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatWallpaper => '桌布';
 
   @override
-  String get chatClearConversation => '清空對話';
-
-  @override
   String get chatNoteOnThisContact => '這位聯絡人的備註';
 
   @override
@@ -13362,9 +13367,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatNoteSaved => '備註已儲存';
 
   @override
-  String get chatClearThisConversation => '要清空這段對話嗎？';
-
-  @override
   String get chatEveryMessageHereIs => '這裡的每則訊息都會從這支手機上抹除。這只會清空你的副本，不會動到對方的裝置。';
 
   @override
@@ -13372,6 +13374,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatClear => '清空';
+
+  @override
+  String get chatClearChatTitle => '清空對話';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '同時為 $name 清空';
+  }
+
+  @override
+  String get chatClearOnlyYou => '只為你清空嗎？';
+
+  @override
+  String get chatClearForBoth => '為你們雙方清空嗎？';
+
+  @override
+  String get chatClearNeedsLatest => '需要對方使用最新版 Kryfo';
 
   @override
   String get chatBlockThisContact => '要封鎖這位聯絡人嗎？';
@@ -14510,7 +14529,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get commonRemove => '移除';
 
   @override
-  String get groupInfoClearThisConversation => '要清空這段對話嗎？';
+  String get groupInfoClearChat => '要清空對話嗎？';
 
   @override
   String get groupInfoEveryMessageHereIs => '這裡的每則訊息都會從這支手機上抹除。這只會清空你的副本，其他成員的副本會保留。';
@@ -14522,7 +14541,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupInfoClear => '清空';
 
   @override
-  String get groupInfoConversationCleared => '對話已清空';
+  String get groupInfoChatCleared => '對話已清空';
 
   @override
   String get groupInfoLeaveRoom => '要離開聊天室嗎？';
@@ -14601,9 +14620,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get groupInfoSharedMedia => '分享的媒體';
-
-  @override
-  String get groupInfoClearConversation => '清空對話';
 
   @override
   String get groupInfoLeaveRoom2 => '離開聊天室';

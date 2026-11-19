@@ -577,7 +577,8 @@ extension AppStateArrivals on AppState {
           wrapped: wrappedAt,
         )) {
       dlog('recv: may be from a block that ended, dropped');
-      return to;
+      // a clear never goes on from here: my devices lack the relay's stamps
+      return env.clear != null ? RouteTo.dropped : to;
     }
     // the developer's own phone: a chat started from the Marios row goes to
     // support by its marker, and is never a way into his groups or contacts
@@ -857,12 +858,68 @@ extension AppStateArrivals on AppState {
       notifyListeners();
       return to;
     }
+    // a clear for both of our 1:1 chat (clear_chat.dart): nothing else in
+    // the frame counts, and it is never answered. one left out here goes
+    // no further, so my devices never judge it without this phone
+    if (env.clear != null) {
+      if (!await _applyClear(
+        senderHaloId,
+        env,
+        db,
+        arrivedAt: arrivedAt,
+        support: support.on,
+      )) {
+        return RouteTo.dropped;
+      }
+      changed();
+      return to;
+    }
     // a data message, 1:1 or group
     final blockedKey = env.msgUid ?? env.mediaId;
     if (blockedKey != null &&
         await db.droppedWhileBlocked(senderHaloId, blockedKey)) {
       dlog('recv: written while they were blocked, dropped');
       return to;
+    }
+    // written before a clear between us and landing only now: it stays out
+    // here as it went there. ticked as a hidden chat's sealed frame is
+    // (_sealArrival), so the tick never tells whether the chat is hidden and
+    // the vault shut. one opened from the seal was ticked when it was sealed
+    if (env.groupId == null) {
+      final came = arrivedAt ?? DateTime.now().millisecondsSinceEpoch;
+      final out = await _clearKeepsOut(
+        senderHaloId,
+        env,
+        db,
+        mapped: writtenAtOf(
+          env.writtenAt,
+          wrapped: wrappedAt,
+          reached: reached,
+          came: came,
+        ),
+      );
+      if (out) {
+        final u = env.msgUid;
+        final previewOnly =
+            env.preview != null &&
+            env.message.isEmpty &&
+            env.imageB64 == null &&
+            env.fileB64 == null &&
+            env.drop == null;
+        // a sliced file once, on its last slice, as the seal ticks it whole
+        final last =
+            !AppState._sliced(env) || env.chunkIndex == env.chunkTotal! - 1;
+        if (u != null &&
+            !unsealing &&
+            senderHaloId != myId &&
+            env.reaction == null &&
+            env.edit == null &&
+            !previewOnly &&
+            last) {
+          unawaited(_sendDeliveryReceipt(senderHaloId, u));
+        }
+        return to;
+      }
     }
     final isGroup = env.groupId != null;
     if (isGroup && !await db.groupExists(env.groupId!)) {

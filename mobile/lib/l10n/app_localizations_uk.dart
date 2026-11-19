@@ -1494,9 +1494,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatWallpaper => 'Фон';
 
   @override
-  String get chatClearConversation => 'Очистити розмову';
-
-  @override
   String get chatNoteOnThisContact => 'Нотатка про контакт';
 
   @override
@@ -1524,9 +1521,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatNoteSaved => 'Нотатку збережено';
 
   @override
-  String get chatClearThisConversation => 'Очистити цю розмову?';
-
-  @override
   String get chatEveryMessageHereIs => 'Кожне повідомлення тут буде стерто з цього телефону. Це очищає лише твою копію. Пристрою співрозмовника це не торкається.';
 
   @override
@@ -1534,6 +1528,23 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get chatClear => 'Очистити';
+
+  @override
+  String get chatClearChatTitle => 'Очистити чат';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Очистити й у $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Очистити лише в тебе?';
+
+  @override
+  String get chatClearForBoth => 'Очистити в обох?';
+
+  @override
+  String get chatClearNeedsLatest => 'Потрібна остання версія Kryfo у співрозмовника';
 
   @override
   String get chatBlockThisContact => 'Заблокувати цей контакт?';
@@ -2698,7 +2709,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get commonRemove => 'Прибрати';
 
   @override
-  String get groupInfoClearThisConversation => 'Очистити цю розмову?';
+  String get groupInfoClearChat => 'Очистити чат?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Кожне повідомлення тут буде стерто з цього телефону. Це очищає лише твою копію, інші учасники зберігають свої.';
@@ -2710,7 +2721,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupInfoClear => 'Очистити';
 
   @override
-  String get groupInfoConversationCleared => 'Розмову очищено';
+  String get groupInfoChatCleared => 'Чат очищено';
 
   @override
   String get groupInfoLeaveRoom => 'Вийти з кімнати?';
@@ -2792,9 +2803,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Спільні медіа';
-
-  @override
-  String get groupInfoClearConversation => 'Очистити розмову';
 
   @override
   String get groupInfoLeaveRoom2 => 'Вийти з кімнати';

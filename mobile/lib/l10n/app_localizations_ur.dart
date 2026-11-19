@@ -1464,9 +1464,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatWallpaper => 'وال پیپر';
 
   @override
-  String get chatClearConversation => 'گفتگو صاف کریں';
-
-  @override
   String get chatNoteOnThisContact => 'اس رابطے پر نوٹ';
 
   @override
@@ -1494,9 +1491,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatNoteSaved => 'نوٹ سیو ہو گیا';
 
   @override
-  String get chatClearThisConversation => 'یہ گفتگو صاف کریں؟';
-
-  @override
   String get chatEveryMessageHereIs => 'یہاں کا ہر پیغام اس فون سے مٹا دیا جائے گا۔ اس سے صرف آپ کی کاپی صاف ہوتی ہے۔ ان کی ڈیوائس پر کوئی اثر نہیں پڑتا۔';
 
   @override
@@ -1504,6 +1498,23 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get chatClear => 'صاف کریں';
+
+  @override
+  String get chatClearChatTitle => 'چیٹ صاف کریں';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name کے لیے بھی صاف کریں';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'صرف اپنے لیے صاف کریں؟';
+
+  @override
+  String get chatClearForBoth => 'دونوں کے لیے صاف کریں؟';
+
+  @override
+  String get chatClearNeedsLatest => 'ان کی طرف تازہ ترین Kryfo ضروری ہے';
 
   @override
   String get chatBlockThisContact => 'یہ رابطہ بلاک کریں؟';
@@ -2650,7 +2661,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get commonRemove => 'ہٹائیں';
 
   @override
-  String get groupInfoClearThisConversation => 'یہ گفتگو صاف کریں؟';
+  String get groupInfoClearChat => 'چیٹ صاف کریں؟';
 
   @override
   String get groupInfoEveryMessageHereIs => 'یہاں کا ہر پیغام اس فون سے مٹا دیا جائے گا۔ اس سے صرف آپ کی کاپی صاف ہوتی ہے، باقی ارکان کی کاپیاں رہتی ہیں۔';
@@ -2662,7 +2673,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get groupInfoClear => 'صاف کریں';
 
   @override
-  String get groupInfoConversationCleared => 'گفتگو صاف ہو گئی';
+  String get groupInfoChatCleared => 'چیٹ صاف ہو گئی';
 
   @override
   String get groupInfoLeaveRoom => 'روم چھوڑ دیں؟';
@@ -2742,9 +2753,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'شیئر کیا گیا میڈیا';
-
-  @override
-  String get groupInfoClearConversation => 'گفتگو صاف کریں';
 
   @override
   String get groupInfoLeaveRoom2 => 'روم چھوڑیں';

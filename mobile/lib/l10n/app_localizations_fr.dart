@@ -1464,9 +1464,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatWallpaper => 'Fond d’écran';
 
   @override
-  String get chatClearConversation => 'Vider la discussion';
-
-  @override
   String get chatNoteOnThisContact => 'Note sur ce contact';
 
   @override
@@ -1494,9 +1491,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatNoteSaved => 'Note enregistrée';
 
   @override
-  String get chatClearThisConversation => 'Vider cette discussion ?';
-
-  @override
   String get chatEveryMessageHereIs => 'Chaque message ici est effacé de ce téléphone. Cela ne vide que votre copie. Cela ne touche pas à son appareil.';
 
   @override
@@ -1504,6 +1498,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatClear => 'Vider';
+
+  @override
+  String get chatClearChatTitle => 'Vider la discussion';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Vider aussi pour $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Vider seulement pour vous ?';
+
+  @override
+  String get chatClearForBoth => 'Vider pour vous deux ?';
+
+  @override
+  String get chatClearNeedsLatest => 'Il faut la dernière version de Kryfo de l\'autre côté';
 
   @override
   String get chatBlockThisContact => 'Bloquer ce contact ?';
@@ -2649,7 +2660,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonRemove => 'Retirer';
 
   @override
-  String get groupInfoClearThisConversation => 'Vider cette discussion ?';
+  String get groupInfoClearChat => 'Vider la discussion ?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Chaque message ici est effacé de ce téléphone. Cela ne vide que votre copie, les autres membres gardent la leur.';
@@ -2661,7 +2672,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupInfoClear => 'Vider';
 
   @override
-  String get groupInfoConversationCleared => 'Discussion vidée';
+  String get groupInfoChatCleared => 'Discussion vidée';
 
   @override
   String get groupInfoLeaveRoom => 'Quitter le salon ?';
@@ -2741,9 +2752,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Médias partagés';
-
-  @override
-  String get groupInfoClearConversation => 'Vider la discussion';
 
   @override
   String get groupInfoLeaveRoom2 => 'Quitter le salon';

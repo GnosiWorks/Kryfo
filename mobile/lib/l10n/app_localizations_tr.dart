@@ -1465,9 +1465,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatWallpaper => 'Duvar kağıdı';
 
   @override
-  String get chatClearConversation => 'Sohbeti temizle';
-
-  @override
   String get chatNoteOnThisContact => 'Bu kişi hakkında not';
 
   @override
@@ -1495,9 +1492,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatNoteSaved => 'Not kaydedildi';
 
   @override
-  String get chatClearThisConversation => 'Bu sohbet temizlensin mi?';
-
-  @override
   String get chatEveryMessageHereIs => 'Buradaki her mesaj bu telefondan silinir. Bu yalnızca senin kopyanı temizler. Onun cihazına dokunmaz.';
 
   @override
@@ -1505,6 +1499,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get chatClear => 'Temizle';
+
+  @override
+  String get chatClearChatTitle => 'Sohbeti temizle';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '$name için de temizle';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Yalnızca senin için temizlensin mi?';
+
+  @override
+  String get chatClearForBoth => 'İkiniz için de temizlensin mi?';
+
+  @override
+  String get chatClearNeedsLatest => 'Karşı tarafta Kryfo\'nun son sürümü gerekir';
 
   @override
   String get chatBlockThisContact => 'Bu kişi engellensin mi?';
@@ -2649,7 +2660,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get commonRemove => 'Kaldır';
 
   @override
-  String get groupInfoClearThisConversation => 'Bu sohbet temizlensin mi?';
+  String get groupInfoClearChat => 'Sohbet temizlensin mi?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Buradaki her mesaj bu telefondan silinir. Bu yalnızca senin kopyanı temizler, diğer üyeler kendi kopyalarını tutar.';
@@ -2661,7 +2672,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupInfoClear => 'Temizle';
 
   @override
-  String get groupInfoConversationCleared => 'Sohbet temizlendi';
+  String get groupInfoChatCleared => 'Sohbet temizlendi';
 
   @override
   String get groupInfoLeaveRoom => 'Odadan çıkılsın mı?';
@@ -2741,9 +2752,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get groupInfoSharedMedia => 'Paylaşılan medya';
-
-  @override
-  String get groupInfoClearConversation => 'Sohbeti temizle';
 
   @override
   String get groupInfoLeaveRoom2 => 'Odadan çık';

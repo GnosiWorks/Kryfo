@@ -357,6 +357,12 @@ Map<String, String> _goneOf(ChatRef c) => {
   'own_gone': c.group ? "chat = 'g:' || ?1" : "chat = 'p:' || ?1",
 };
 
+// what a clear for both left of a person (clear_chat.dart), kept by name
+// beside the signal store: it goes with their chat both ways
+Map<String, String> _clearOf(ChatRef c) => c.group
+    ? const {}
+    : const {'signal_meta': "k = 'clear_in:' || ?1 OR k = 'clear_out:' || ?1"};
+
 Map<String, String> _ownOf(ChatRef c) => {
   for (final e in _ownRows.entries)
     e.key: e.value.replaceAll('{c}', c.group ? "'g:' || ?1" : "'p:' || ?1"),
@@ -367,6 +373,7 @@ const _blockRows = ['block_spans', 'blocked_drops'];
 // made after the chat tables, the drafts' in a try of its own: one side
 // may lack them, and a move then goes on without their rows
 const _mayLack = {
+  'signal_meta',
   'msg_format',
   'fx_owed',
   'taken_out',
@@ -681,6 +688,7 @@ class SqlChatMover implements ChatMover {
     for (final e in {
       ...(c.group ? _groupRows : _peerRows),
       ..._goneOf(c),
+      ..._clearOf(c),
     }.entries) {
       await _put(t, e.key, e.value, c, src, dst, from, to);
     }
@@ -737,6 +745,7 @@ class SqlChatMover implements ChatMover {
     for (final e in {
       ...(c.group ? _groupRows : _peerRows),
       ..._goneOf(c),
+      ..._clearOf(c),
       if (!c.group) ..._devicesOf,
     }.entries) {
       if (_mayLack.contains(e.key) && (await _cols(t, s, e.key)).isEmpty) {

@@ -2503,12 +2503,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear conversation'**
-  String get chatClearConversation;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Note on this contact'**
   String get chatNoteOnThisContact;
 
@@ -2563,12 +2557,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear this conversation?'**
-  String get chatClearThisConversation;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Every message here is erased from this phone. This only clears your copy. It does not touch their device.'**
   String get chatEveryMessageHereIs;
 
@@ -2583,6 +2571,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get chatClear;
+
+  /// widgets/confirm_sheet.dart, screens/chat_screen.dart, screens/group_info_screen.dart: clear chat sheet title and menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get chatClearChatTitle;
+
+  /// widgets/confirm_sheet.dart: clear chat checkbox, name is the contact's three words
+  ///
+  /// In en, this message translates to:
+  /// **'Also clear for {name}'**
+  String chatClearAlsoFor(String name);
+
+  /// widgets/confirm_sheet.dart: clear chat line, box unticked
+  ///
+  /// In en, this message translates to:
+  /// **'Clear only for you?'**
+  String get chatClearOnlyYou;
+
+  /// widgets/confirm_sheet.dart: clear chat line, box ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Clear for both of you?'**
+  String get chatClearForBoth;
+
+  /// widgets/confirm_sheet.dart: under the disabled clear chat checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the latest Kryfo on their side'**
+  String get chatClearNeedsLatest;
 
   /// screens/chat_screen.dart
   ///
@@ -4495,8 +4513,8 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear this conversation?'**
-  String get groupInfoClearThisConversation;
+  /// **'Clear chat?'**
+  String get groupInfoClearChat;
 
   /// screens/group_info_screen.dart
   ///
@@ -4519,8 +4537,8 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Conversation cleared'**
-  String get groupInfoConversationCleared;
+  /// **'Chat cleared'**
+  String get groupInfoChatCleared;
 
   /// screens/group_info_screen.dart
   ///
@@ -4653,12 +4671,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared media'**
   String get groupInfoSharedMedia;
-
-  /// screens/group_info_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Clear conversation'**
-  String get groupInfoClearConversation;
 
   /// screens/group_info_screen.dart
   ///
