@@ -1130,6 +1130,76 @@ void main() {
       expect(refusals().map((r) => r['x']).toSet(), {kAnswerNotInbox});
     }, skip: skip);
 
+    test('a computer\'s clear for both goes as mine, only to someone whose '
+        'app takes it, with my phone\'s own newest of theirs, and my phone '
+        'keeps its copy', () async {
+      await s.insert('messages', {
+        'peer_id': old,
+        'direction': 'in',
+        'plaintext': 'hi',
+        'sent_at': 5,
+        'written_at': 5,
+        'msg_uid': 'u-keep',
+      });
+      expect(
+        await answer('p:$old', {
+          'cl': {'i': 'c-no'},
+        }),
+        isFalse,
+      );
+      await s.update('contacts', {'caps': 'ty,cc'}, where: "halo_id = '$old'");
+      expect(
+        await answer('p:$old', {
+          'm': '',
+          'w': 1,
+          'h': 'desk-made-up',
+          'cl': {'i': 'c-po1', 'o': 'desk-row'},
+        }),
+        isTrue,
+      );
+      final w = [
+        for (final j in await wired(old))
+          if (j['cl'] != null) j,
+      ];
+      expect(w.single['cl']['o'], 'u-keep');
+      expect(w.single['h'], 'me');
+      expect(await rows('u-keep'), hasLength(1));
+      // never in a hidden chat, to someone blocked or the developer chat
+      await person('blocked', caps: 'cc');
+      await s.update('contacts', {'blocked': 1}, where: "halo_id = 'blocked'");
+      await s.update('contacts', {'caps': 'cc'}, where: "halo_id = 'hid'");
+      await person('dev:k1', caps: 'cc');
+      for (final c in ['p:hid', 'p:blocked', 'p:dev:k1']) {
+        expect(
+          await answer(c, {
+            'cl': {'i': 'c-x'},
+          }),
+          isFalse,
+          reason: c,
+        );
+      }
+      expect([
+        for (final (_, c) in io.sent)
+          if (c.contains('"cl"')) c,
+      ], hasLength(1));
+      // a copy of a clear my computer made is never filed here as words
+      expect(
+        await copy(
+          'p:$old',
+          _f({
+            'm': '',
+            'w': 9,
+            'cl': {'i': 'c-po1'},
+          }),
+        ),
+        isFalse,
+      );
+      expect(
+        await s.query('messages', where: 'peer_id = ?', whereArgs: [old]),
+        hasLength(1),
+      );
+    }, skip: skip);
+
     test('never a voice note, a file on the files service, a poll or a timer '
         'under an hour', () async {
       for (final j in <Map<String, Object?>>[

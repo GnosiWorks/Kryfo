@@ -87,16 +87,34 @@ void main() {
       expect(kDevInKept, isNot(contains(kClearWire)));
     });
 
-    test('a computer hands one to its phone as a clear and nothing more', () {
-      final a = ownAnswerOf('halo/1:{"m":"","w":5,"cl":{"i":"c1","o":"u1"}}');
-      expect(a!.kind, AnswerKind.clear);
-      expect(a.uid, 'c1');
-      // words or a uid beside it, or a bad clear, is no answer
-      expect(ownAnswerOf('halo/1:{"m":"hi","cl":{"i":"c1"}}'), isNull);
-      expect(ownAnswerOf('halo/1:{"m":"","u":"x","cl":{"i":"c1"}}'), isNull);
-      expect(ownAnswerOf('halo/1:{"m":"","cl":{"i":"c1","g":1}}'), isNull);
-      expect(ownAnswerOf('halo/1:{"m":"","un":"u","cl":{"i":"c1"}}'), isNull);
+    test('a hide and an unhide carry both marks with the chat', () {
+      final src = File('lib/vault_life.dart').readAsStringSync();
+      for (final k in [clearInKey(''), clearOutKey('')]) {
+        expect(src, contains("'$k' || ?1"), reason: k);
+      }
     });
+
+    test(
+      'a computer hands one to its phone as a clear and nothing more',
+      () async {
+        final real = ownAnswerOf(
+          await wrapMessage(
+            '',
+            clear: const ClearFrame(id: 'c7', theirs: 'u1'),
+            sender: asSender('me'),
+          ),
+        );
+        expect((real!.kind, real.uid), (AnswerKind.clear, 'c7'));
+        final a = ownAnswerOf('halo/1:{"m":"","w":5,"cl":{"i":"c1","o":"u1"}}');
+        expect(a!.kind, AnswerKind.clear);
+        expect(a.uid, 'c1');
+        // words or a uid beside it, or a bad clear, is no answer
+        expect(ownAnswerOf('halo/1:{"m":"hi","cl":{"i":"c1"}}'), isNull);
+        expect(ownAnswerOf('halo/1:{"m":"","u":"x","cl":{"i":"c1"}}'), isNull);
+        expect(ownAnswerOf('halo/1:{"m":"","cl":{"i":"c1","g":1}}'), isNull);
+        expect(ownAnswerOf('halo/1:{"m":"","un":"u","cl":{"i":"c1"}}'), isNull);
+      },
+    );
   });
 
   group('a chat hidden here, its vault shut', () {
@@ -283,14 +301,37 @@ void main() {
       },
     );
 
-    test('a clock set ahead reaches no further than its arrival', () async {
+    test('a clock set ahead reaches no further than its arrival, and once '
+        'put right their next words still come in', () async {
       if (skip()) return;
       await row('a1', now - 30 * _min);
       await from(_alice, await clear(_alice, now + 86400000));
       expect(await uids(), isEmpty);
-      // written after it came, by this clock: theirs stays
-      await from(_alice, await said(_alice, 'a2', now + 86400000 + 1));
+      // their clock put right: written after it came, by this clock
+      final later = DateTime.now().millisecondsSinceEpoch + 1000;
+      await from(_alice, await said(_alice, 'a2', later));
       expect(await uids(), {'a2'});
+    });
+
+    test('my clock put back after a clear for both keeps nothing of theirs '
+        'out until it passes the clear again', () async {
+      if (skip()) return;
+      final raw = await db.open();
+      await clearMarkPut(raw, clearOutKey(_alice), now, now);
+      expect(
+        await clearKeepsOut(raw, _alice, written: null, mapped: now - 1),
+        isTrue,
+      );
+      expect(
+        await clearKeepsOut(
+          raw,
+          _alice,
+          written: null,
+          mapped: now - 2 * _min,
+          now: now - _min,
+        ),
+        isFalse,
+      );
     });
 
     test(

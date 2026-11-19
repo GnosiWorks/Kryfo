@@ -42,16 +42,21 @@ class ClearFrame {
 int clearPointOf({required int written, required int came}) =>
     math.min(written, came);
 
-/// signal_meta: on the side that took a clear from [peer], the newest
-/// clear's time by their clock. a frame of theirs written at or before it
-/// stays out, and so does a clear no newer
+/// signal_meta: on the side that took a clear from [peer], two numbers:
+/// the newest clear's time by their clock, which a clear no newer never
+/// passes, and the floor a late frame of theirs is held to, that time no
+/// later than it came. a clock of theirs set ahead and put right after
+/// keeps nothing of theirs out past the clear's arrival
 String clearInKey(String peer) => 'clear_in:$peer';
 
-/// signal_meta: on the side that cleared for both, by this clock: a frame
-/// of [peer]'s that maps at or before it stays out
+/// signal_meta: on the side that cleared for both, two numbers by this
+/// clock: a frame of [peer]'s that maps at or before the first stays out,
+/// and when that was set. while this clock reads earlier (put back since)
+/// nothing is kept out
 String clearOutKey(String peer) => 'clear_out:$peer';
 
-Future<int?> clearFloor(DatabaseExecutor db, String key) async {
+/// the two numbers kept under [key], null for none
+Future<(int, int)?> clearMark(DatabaseExecutor db, String key) async {
   try {
     final r = await db.query(
       'signal_meta',
@@ -60,23 +65,27 @@ Future<int?> clearFloor(DatabaseExecutor db, String key) async {
       whereArgs: [key],
       limit: 1,
     );
-    return r.isEmpty ? null : int.tryParse(r.first['v'] as String? ?? '');
+    if (r.isEmpty) return null;
+    final p = (r.first['v'] as String? ?? '').split(',');
+    if (p.length != 2) return null;
+    final a = int.tryParse(p[0]), b = int.tryParse(p[1]);
+    return a == null || b == null ? null : (a, b);
   } catch (_) {
     return null;
   }
 }
 
-/// [at] kept under [key], never moved back
-Future<void> clearFloorPut(DatabaseExecutor db, String key, int at) async {
-  final had = await clearFloor(db, key);
-  if (had != null && had >= at) return;
+/// [a] and [b] kept under [key]; one whose [a] is no newer leaves it
+Future<void> clearMarkPut(DatabaseExecutor db, String key, int a, int b) async {
+  final had = await clearMark(db, key);
+  if (had != null && had.$1 >= a) return;
   await db.insert('signal_meta', {
     'k': key,
-    'v': '$at',
+    'v': '$a,$b',
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 }
 
-/// both floors of [peer] go with their chat for good
+/// both marks of [peer] go with their chat for good
 Future<void> clearFloorsDrop(DatabaseExecutor db, String peer) async {
   try {
     await db.delete(
@@ -88,18 +97,22 @@ Future<void> clearFloorsDrop(DatabaseExecutor db, String peer) async {
 }
 
 /// a 1:1 frame from [peer] that lands after a clear: kept out when they
-/// wrote it at or before the clear they sent ([written], their clock), or
-/// when it maps at or before the one sent to them ([mapped], this clock)
+/// wrote it ([written], their clock) at or before the floor of the clear
+/// they sent, or when it maps ([mapped], this clock) at or before the one
+/// sent to them
 Future<bool> clearKeepsOut(
   DatabaseExecutor db,
   String peer, {
   required int? written,
   required int mapped,
+  int? now,
 }) async {
-  final inFloor = await clearFloor(db, clearInKey(peer));
-  if (inFloor != null && written != null && written <= inFloor) return true;
-  final outFloor = await clearFloor(db, clearOutKey(peer));
-  return outFloor != null && mapped <= outFloor;
+  final i = await clearMark(db, clearInKey(peer));
+  if (i != null && written != null && written <= i.$2) return true;
+  final o = await clearMark(db, clearOutKey(peer));
+  if (o == null) return false;
+  final clock = now ?? DateTime.now().millisecondsSinceEpoch;
+  return clock >= o.$2 && mapped <= o.$1;
 }
 
 /// what the sheet shows for a chat: whether the box is there at all, and

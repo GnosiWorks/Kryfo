@@ -34,9 +34,9 @@ Future<void> _ownClearOnPut(Database d, Object? on) async {
 
 extension AppStateClear on AppState {
   /// what the clear sheet offers in [peer]'s chat: no box for the
-  /// developer chat, a support chat, someone blocked or a request. a box
-  /// that cannot be ticked while their app does not take a clear, or on a
-  /// computer whose phone would not send it
+  /// developer chat, a support chat, someone blocked, a request, or on a
+  /// computer whose phone would not send it. a box that cannot be ticked
+  /// while their app does not take a clear
   Future<ClearOffer> clearOfferOf(String peer) async {
     const none = (shown: false, peerCan: false);
     if (isDevId(peer) || isDevChat(peer) || ownWords(peer)) return none;
@@ -49,11 +49,14 @@ extension AppStateClear on AppState {
           (await live.support.has(peer) || await live.hasViaDev(peer))) {
         return none;
       }
-      if (linkedDevicesOn && linkedRole && await answersViaPhone(peer)) {
+      // a computer whose phone would not send it has no box at all: its
+      // reason is no reason of theirs
+      if (linkedDevicesOn &&
+          linkedRole &&
+          (!_ownPhoneTakesClears || await answersViaPhone(peer))) {
         return none;
       }
-      var can = capsOfText(c['caps'] as String?).contains(kCapClear);
-      if (can && linkedDevicesOn && linkedRole) can = _ownPhoneTakesClears;
+      final can = capsOfText(c['caps'] as String?).contains(kCapClear);
       return (shown: true, peerCan: can);
     } catch (e) {
       dlog('clear: offer not read (${e.runtimeType})');
@@ -94,7 +97,7 @@ extension AppStateClear on AppState {
     );
     final theirs = r.isEmpty ? null : r.first['msg_uid'] as String?;
     final floor = r.isEmpty ? now : min(rowWrittenAt(r.first), now);
-    if (here) await clearFloorPut(db, clearOutKey(peer), floor);
+    if (here) await clearMarkPut(db, clearOutKey(peer), floor, now);
     final id = newMsgUid();
     await session.queueClear(id, peer, theirs ?? '', now);
     if (here) {
@@ -126,8 +129,8 @@ extension AppStateClear on AppState {
     }
     final d = await db.open();
     // one taken already, or older than one taken: nothing more goes
-    final had = await clearFloor(d, clearInKey(sender));
-    if (had != null && written <= had) {
+    final had = await clearMark(d, clearInKey(sender));
+    if (had != null && written <= had.$1) {
       dlog('clear: an old one, left out');
       return false;
     }
@@ -152,15 +155,12 @@ extension AppStateClear on AppState {
         mineId = r.first['id'] as int?;
       }
     }
-    await clearFloorPut(d, clearInKey(sender), written);
-    final gone = await ownGoneMadeAt(
-      point,
-      () => db.clearChatUpTo(
-        sender,
-        theirsUpTo: point,
-        mineUpTo: mineUpTo,
-        mineUpToId: mineId,
-      ),
+    await clearMarkPut(d, clearInKey(sender), written, point);
+    final gone = await db.clearChatUpTo(
+      sender,
+      theirsUpTo: point,
+      mineUpTo: mineUpTo,
+      mineUpToId: mineId,
     );
     for (final u in gone) {
       unawaited(_io.unnotifyMessage(u));
