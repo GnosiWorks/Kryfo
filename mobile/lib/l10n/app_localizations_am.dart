@@ -8689,6 +8689,9 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'በእንግሊዝኛ በኩል የተተረጎመ';
+
+  @override
   String get translateLangZh => 'ቻይንኛ';
 
   @override
@@ -8709,6 +8712,16 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'መልእክቶች በዚህ ኮምፒውተር ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language የቋንቋ ጥቅል ያስፈልጋል፣ ወደ $size ገደማ፣ በTor አንድ ጊዜ የሚወርድ።';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'መልእክቶች በዚህ ስልክ ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language የቋንቋ ጥቅል ያስፈልጋል፣ ወደ $size ገደማ፣ ከአገልጋያችን አንድ ጊዜ የሚወርድ።';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'መልእክቶች በዚህ ኮምፒውተር ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language የቋንቋ ጥቅል ያስፈልጋል፣ ወደ $size ገደማ፣ ከአገልጋያችን አንድ ጊዜ የሚወርድ።';
   }
 
   @override
@@ -8753,7 +8766,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get translateNeedsWifiDesk => 'Wi-Fi ብቻ በርቷል፣ ይህ ኮምፒውተር ደግሞ Wi-Fi ላይ አይደለም።';
 
   @override
-  String get translateFailNoTor => 'Tor ገና አልተገናኘም። ጥቅሎች የሚወርዱት በTor ብቻ ነው፣ ስለዚህ ሲገናኝ እንደገና ይሞክሩ።';
+  String get translateFailNoTor => 'Tor ገና አልተገናኘም። ሲገናኝ እንደገና ይሞክሩ።';
 
   @override
   String get translateFailNetwork => 'ማውረዱ ቆሟል። እንደገና ይሞክሩ፣ ካቆመበት ይቀጥላል።';
@@ -8796,6 +8809,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get translateDownloading => 'በTor በማውረድ ላይ';
 
   @override
+  String get translateDownloadingFast => 'በማውረድ ላይ...';
+
+  @override
   String get translateLanguagesSection => 'ቋንቋዎች';
 
   @override
@@ -8830,6 +8846,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'ትርጉም የሚከናወነው በዚህ ኮምፒውተር ላይ ነው። ምንም መልእክት ለትርጉም ወደየትም በጭራሽ አይላክም። ጥቅል ማውረድ ለአስተናጋጁ የትኛው ጥቅል እንደሆነ ይነግረዋል። በTor ስለሚመጣ አስተናጋጁ ማን እንደጠየቀ አያውቅም።';
+
+  @override
+  String get translatePrivacyNoteFast => 'ትርጉም የሚከናወነው በዚህ ስልክ ላይ ነው። ምንም መልእክት ለትርጉም ወደየትም በጭራሽ አይላክም። ጥቅል ማውረድ ለአስተናጋጁ የትኛው ጥቅል እንደሆነ ይነግረዋል። በፈጣን ላይ በቀጥታ ከአገልጋያችን ይመጣል። የትኛው ጥቅል እንደሆነ እናያለን፣ ምንም መዝገብ አንይዝም።';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'ትርጉም የሚከናወነው በዚህ ኮምፒውተር ላይ ነው። ምንም መልእክት ለትርጉም ወደየትም በጭራሽ አይላክም። ጥቅል ማውረድ ለአስተናጋጁ የትኛው ጥቅል እንደሆነ ይነግረዋል። በፈጣን ላይ በቀጥታ ከአገልጋያችን ይመጣል። የትኛው ጥቅል እንደሆነ እናያለን፣ ምንም መዝገብ አንይዝም።';
 
   @override
   String get translateAutoInChat => 'በራስ-ሰር ተርጉም';
@@ -11101,6 +11123,16 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'መልእክቶች በዚህ ኮምፒውተር ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language እና የ$other የቋንቋ ጥቅሎች ያስፈልጋሉ፣ በአንድ ላይ ወደ $size ገደማ፣ በTor አንድ ጊዜ የሚወርዱ።';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'መልእክቶች በዚህ ስልክ ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language እና የ$other የቋንቋ ጥቅሎች ያስፈልጋሉ፣ በአንድ ላይ ወደ $size ገደማ፣ ከአገልጋያችን አንድ ጊዜ የሚወርዱ።';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'መልእክቶች በዚህ ኮምፒውተር ላይ ይተረጎማሉ፣ በጭራሽም አይወጡም። ለዚህ የ$language እና የ$other የቋንቋ ጥቅሎች ያስፈልጋሉ፣ በአንድ ላይ ወደ $size ገደማ፣ ከአገልጋያችን አንድ ጊዜ የሚወርዱ።';
   }
 
   @override

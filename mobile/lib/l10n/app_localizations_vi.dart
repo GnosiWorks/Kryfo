@@ -8639,6 +8639,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Đã dịch qua tiếng Anh';
+
+  @override
   String get translateLangZh => 'Tiếng Trung';
 
   @override
@@ -8659,6 +8662,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'Tin nhắn được dịch ngay trên máy tính này và không bao giờ rời khỏi máy. Việc này cần gói ngôn ngữ $language, khoảng $size, tải một lần qua Tor.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Tin nhắn được dịch ngay trên điện thoại này và không bao giờ rời khỏi máy. Việc này cần gói ngôn ngữ $language, khoảng $size, tải một lần từ máy chủ của chúng tôi.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Tin nhắn được dịch ngay trên máy tính này và không bao giờ rời khỏi máy. Việc này cần gói ngôn ngữ $language, khoảng $size, tải một lần từ máy chủ của chúng tôi.';
   }
 
   @override
@@ -8703,7 +8716,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get translateNeedsWifiDesk => '“Chỉ qua Wi-Fi” đang bật và máy tính này không dùng Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'Tor chưa kết nối. Gói chỉ được tải qua Tor, hãy thử lại khi đã kết nối.';
+  String get translateFailNoTor => 'Tor chưa kết nối. Hãy thử lại khi đã kết nối.';
 
   @override
   String get translateFailNetwork => 'Quá trình tải đã dừng. Hãy thử lại, nó sẽ tiếp tục từ chỗ đã dừng.';
@@ -8746,6 +8759,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get translateDownloading => 'Đang tải qua Tor';
 
   @override
+  String get translateDownloadingFast => 'Đang tải...';
+
+  @override
   String get translateLanguagesSection => 'Ngôn ngữ';
 
   @override
@@ -8780,6 +8796,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'Việc dịch diễn ra trên máy tính này. Không tin nhắn nào được gửi đi đâu để dịch. Tải một gói sẽ cho máy chủ biết đó là gói nào. Gói được tải qua Tor nên máy chủ không biết ai đã yêu cầu.';
+
+  @override
+  String get translatePrivacyNoteFast => 'Việc dịch diễn ra trên điện thoại này. Không tin nhắn nào được gửi đi đâu để dịch. Tải một gói sẽ cho máy chủ biết đó là gói nào. Ở chế độ Nhanh, gói đến thẳng từ máy chủ của chúng tôi. Chúng tôi thấy đó là gói nào, và không lưu lại gì.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'Việc dịch diễn ra trên máy tính này. Không tin nhắn nào được gửi đi đâu để dịch. Tải một gói sẽ cho máy chủ biết đó là gói nào. Ở chế độ Nhanh, gói đến thẳng từ máy chủ của chúng tôi. Chúng tôi thấy đó là gói nào, và không lưu lại gì.';
 
   @override
   String get translateAutoInChat => 'Tự động dịch';
@@ -11039,6 +11061,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Tin nhắn được dịch trên máy tính này và không bao giờ rời khỏi nó. Việc này cần gói ngôn ngữ $language và $other, tổng cộng khoảng $size, tải một lần qua Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Tin nhắn được dịch trên điện thoại này và không bao giờ rời khỏi nó. Việc này cần gói ngôn ngữ $language và $other, tổng cộng khoảng $size, tải một lần từ máy chủ của chúng tôi.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Tin nhắn được dịch trên máy tính này và không bao giờ rời khỏi nó. Việc này cần gói ngôn ngữ $language và $other, tổng cộng khoảng $size, tải một lần từ máy chủ của chúng tôi.';
   }
 
   @override

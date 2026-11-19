@@ -8693,6 +8693,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'İngilizce üzerinden çevrildi';
+
+  @override
   String get translateLangZh => 'Çince';
 
   @override
@@ -8713,6 +8716,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'Mesajlar bu bilgisayarda çevrilir ve bilgisayardan hiç çıkmaz. Bunun için yaklaşık $size boyutundaki $language dil paketi gerekir ve Tor üzerinden bir kez indirilir.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Mesajlar bu telefonda çevrilir ve telefondan hiç çıkmaz. Bunun için yaklaşık $size boyutundaki $language dil paketi gerekir ve sunucumuzdan bir kez indirilir.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Mesajlar bu bilgisayarda çevrilir ve bilgisayardan hiç çıkmaz. Bunun için yaklaşık $size boyutundaki $language dil paketi gerekir ve sunucumuzdan bir kez indirilir.';
   }
 
   @override
@@ -8757,7 +8770,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get translateNeedsWifiDesk => '“Yalnızca Wi-Fi” açık ve bu bilgisayar Wi-Fi\'ye bağlı değil.';
 
   @override
-  String get translateFailNoTor => 'Tor henüz bağlanmadı. Paketler yalnızca Tor üzerinden iner, bağlanınca tekrar dene.';
+  String get translateFailNoTor => 'Tor henüz bağlanmadı. Bağlanınca tekrar dene.';
 
   @override
   String get translateFailNetwork => 'İndirme durdu. Tekrar dene, kaldığı yerden devam eder.';
@@ -8800,6 +8813,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get translateDownloading => 'Tor üzerinden iniyor';
 
   @override
+  String get translateDownloadingFast => 'İndiriliyor...';
+
+  @override
   String get translateLanguagesSection => 'Diller';
 
   @override
@@ -8834,6 +8850,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'Çeviri bu bilgisayarda yapılır. Hiçbir mesaj çevrilmek için bir yere gönderilmez. Bir paketi indirmek sunucuya hangi paket olduğunu söyler. İndirme Tor üzerinden yapılır, bu yüzden sunucu kimin istediğini bilmez.';
+
+  @override
+  String get translatePrivacyNoteFast => 'Çeviri bu telefonda yapılır. Hiçbir mesaj çevrilmek için bir yere gönderilmez. Bir paketi indirmek sunucuya hangi paket olduğunu söyler. Hızlı’da doğrudan sunucumuzdan gelir. Hangi paket olduğunu görürüz ve hiçbir kayıt tutmayız.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'Çeviri bu bilgisayarda yapılır. Hiçbir mesaj çevrilmek için bir yere gönderilmez. Bir paketi indirmek sunucuya hangi paket olduğunu söyler. Hızlı’da doğrudan sunucumuzdan gelir. Hangi paket olduğunu görürüz ve hiçbir kayıt tutmayız.';
 
   @override
   String get translateAutoInChat => 'Otomatik çevir';
@@ -11095,6 +11117,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Mesajlar bu bilgisayarda çevrilir ve bilgisayardan hiç çıkmaz. Bunun için $language ve $other dil paketleri gerekir; toplam yaklaşık $size, Tor üzerinden bir kez indirilir.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Mesajlar bu telefonda çevrilir ve telefondan hiç çıkmaz. Bunun için $language ve $other dil paketleri gerekir; toplam yaklaşık $size, sunucumuzdan bir kez indirilir.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Mesajlar bu bilgisayarda çevrilir ve bilgisayardan hiç çıkmaz. Bunun için $language ve $other dil paketleri gerekir; toplam yaklaşık $size, sunucumuzdan bir kez indirilir.';
   }
 
   @override

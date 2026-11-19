@@ -8639,6 +8639,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => '经英语翻译';
+
+  @override
   String get translateLangZh => '中文';
 
   @override
@@ -8659,6 +8662,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return '消息在这台电脑上翻译，从不离开电脑。这需要$language语言包，约 $size，通过 Tor 下载一次。';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return '消息在这部手机上翻译，从不离开手机。这需要$language语言包，约 $size，从我们的服务器下载一次。';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return '消息在这台电脑上翻译，从不离开电脑。这需要$language语言包，约 $size，从我们的服务器下载一次。';
   }
 
   @override
@@ -8703,7 +8716,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateNeedsWifiDesk => '“仅限 Wi-Fi”已开启，而这台电脑没有连接 Wi-Fi。';
 
   @override
-  String get translateFailNoTor => 'Tor 还没有连接。语言包只通过 Tor 下载，请在连接后重试。';
+  String get translateFailNoTor => 'Tor 还没有连接。请在连接后重试。';
 
   @override
   String get translateFailNetwork => '下载已中断。重试后会从中断处继续。';
@@ -8746,6 +8759,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateDownloading => '正在通过 Tor 下载';
 
   @override
+  String get translateDownloadingFast => '正在下载...';
+
+  @override
   String get translateLanguagesSection => '语言';
 
   @override
@@ -8780,6 +8796,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => '翻译在这台电脑上完成。任何消息都不会被发送到别处去翻译。下载语言包会让服务器知道是哪个语言包。下载经由 Tor，所以服务器不知道是谁请求的。';
+
+  @override
+  String get translatePrivacyNoteFast => '翻译在这部手机上完成。任何消息都不会被发送到别处去翻译。下载语言包会让服务器知道是哪个语言包。在快速模式下，它直接来自我们的服务器。我们能看到是哪个语言包，但不做任何记录。';
+
+  @override
+  String get translatePrivacyNoteFastDesk => '翻译在这台电脑上完成。任何消息都不会被发送到别处去翻译。下载语言包会让服务器知道是哪个语言包。在快速模式下，它直接来自我们的服务器。我们能看到是哪个语言包，但不做任何记录。';
 
   @override
   String get translateAutoInChat => '自动翻译';
@@ -11039,6 +11061,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return '消息在这台电脑上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，通过 Tor 下载一次。';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return '消息在这部手机上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，从我们的服务器下载一次。';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return '消息在这台电脑上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，从我们的服务器下载一次。';
   }
 
   @override
@@ -20412,6 +20444,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get translateViaEnglish => '經英文翻譯';
+
+  @override
   String get translateLangZh => '中文';
 
   @override
@@ -20432,6 +20467,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return '訊息在這台電腦上翻譯，從不離開電腦。這需要$language語言包，約 $size，透過 Tor 下載一次。';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return '訊息在這支手機上翻譯，從不離開手機。這需要$language語言包，約 $size，從我們的伺服器下載一次。';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return '訊息在這台電腦上翻譯，從不離開電腦。這需要$language語言包，約 $size，從我們的伺服器下載一次。';
   }
 
   @override
@@ -20476,7 +20521,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateNeedsWifiDesk => '「僅限 Wi-Fi」已開啟，而這台電腦沒有連上 Wi-Fi。';
 
   @override
-  String get translateFailNoTor => 'Tor 還沒有連線。語言包只透過 Tor 下載，請在連線後再試一次。';
+  String get translateFailNoTor => 'Tor 還沒有連線。請在連線後再試一次。';
 
   @override
   String get translateFailNetwork => '下載已中斷。再試一次會從中斷處繼續。';
@@ -20519,6 +20564,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateDownloading => '正在透過 Tor 下載';
 
   @override
+  String get translateDownloadingFast => '正在下載...';
+
+  @override
   String get translateLanguagesSection => '語言';
 
   @override
@@ -20553,6 +20601,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get translatePrivacyNoteDesk => '翻譯在這台電腦上完成。任何訊息都不會被傳送到別處翻譯。下載語言包會讓伺服器知道是哪個語言包。下載經由 Tor，所以伺服器不知道是誰要求的。';
+
+  @override
+  String get translatePrivacyNoteFast => '翻譯在這支手機上完成。任何訊息都不會被傳送到別處翻譯。下載語言包會讓伺服器知道是哪個語言包。在快速模式下，它直接來自我們的伺服器。我們能看到是哪個語言包，但不做任何記錄。';
+
+  @override
+  String get translatePrivacyNoteFastDesk => '翻譯在這台電腦上完成。任何訊息都不會被傳送到別處翻譯。下載語言包會讓伺服器知道是哪個語言包。在快速模式下，它直接來自我們的伺服器。我們能看到是哪個語言包，但不做任何記錄。';
 
   @override
   String get translateAutoInChat => '自動翻譯';
@@ -22812,6 +22866,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return '訊息在這台電腦上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，透過 Tor 下載一次。';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return '訊息在這支手機上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，從我們的伺服器下載一次。';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return '訊息在這台電腦上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，從我們的伺服器下載一次。';
   }
 
   @override

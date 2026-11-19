@@ -8897,6 +8897,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'تُرجمت عبر الإنجليزية';
+
+  @override
   String get translateLangZh => 'الصينية';
 
   @override
@@ -8917,6 +8920,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'تُترجم الرسائل على هذا الحاسوب ولا تغادره أبدًا. يتطلب ذلك حزمة اللغة $language، بحجم $size تقريبًا، تُنزَّل مرة واحدة عبر Tor.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'تُترجم الرسائل على هذا الهاتف ولا تغادره أبدًا. يتطلب ذلك حزمة اللغة $language، بحجم $size تقريبًا، تُنزَّل مرة واحدة من خادمنا.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'تُترجم الرسائل على هذا الحاسوب ولا تغادره أبدًا. يتطلب ذلك حزمة اللغة $language، بحجم $size تقريبًا، تُنزَّل مرة واحدة من خادمنا.';
   }
 
   @override
@@ -8961,7 +8974,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translateNeedsWifiDesk => 'خيار «عبر Wi-Fi فقط» مفعّل، وهذا الحاسوب غير متصل بشبكة Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'لم يتصل Tor بعد. تُنزَّل الحزم عبر Tor فقط، فحاول مجددًا بعد اتصاله.';
+  String get translateFailNoTor => 'لم يتصل Tor بعد. حاول مجددًا بعد اتصاله.';
 
   @override
   String get translateFailNetwork => 'توقف التنزيل. حاول مجددًا وسيكمل من حيث توقف.';
@@ -9004,6 +9017,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translateDownloading => 'جارٍ التنزيل عبر Tor';
 
   @override
+  String get translateDownloadingFast => 'جارٍ التنزيل...';
+
+  @override
   String get translateLanguagesSection => 'اللغات';
 
   @override
@@ -9038,6 +9054,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'تتم الترجمة على هذا الحاسوب. لا تُرسل أي رسالة إلى أي مكان لترجمتها. تنزيل حزمة يُخبر الخادم أي حزمة هي. يتم التنزيل عبر Tor، فلا يعرف الخادم من طلبها.';
+
+  @override
+  String get translatePrivacyNoteFast => 'تتم الترجمة على هذا الهاتف. لا تُرسل أي رسالة إلى أي مكان لترجمتها. تنزيل حزمة يُخبر الخادم أي حزمة هي. على الوضع السريع، تأتي مباشرة من خادمنا. نرى أي حزمة هي، ولا نحتفظ بأي سجل.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'تتم الترجمة على هذا الحاسوب. لا تُرسل أي رسالة إلى أي مكان لترجمتها. تنزيل حزمة يُخبر الخادم أي حزمة هي. على الوضع السريع، تأتي مباشرة من خادمنا. نرى أي حزمة هي، ولا نحتفظ بأي سجل.';
 
   @override
   String get translateAutoInChat => 'ترجمة تلقائية';
@@ -11329,6 +11351,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'تُترجم الرسائل على هذا الحاسوب ولا تغادره أبدًا. يتطلب ذلك حزمتي اللغة $language و$other، نحو $size معًا، تُنزَّلان مرة واحدة عبر Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'تُترجم الرسائل على هذا الهاتف ولا تغادره أبدًا. يتطلب ذلك حزمتي اللغة $language و$other، نحو $size معًا، تُنزَّلان مرة واحدة من خادمنا.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'تُترجم الرسائل على هذا الحاسوب ولا تغادره أبدًا. يتطلب ذلك حزمتي اللغة $language و$other، نحو $size معًا، تُنزَّلان مرة واحدة من خادمنا.';
   }
 
   @override

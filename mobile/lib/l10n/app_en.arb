@@ -11690,6 +11690,10 @@
       }
     }
   },
+  "translateViaEnglish": "Translated via English",
+  "@translateViaEnglish": {
+    "description": "a second small line under a translated message that went from its language to english and from english to the reader's: two models, so it may read less well"
+  },
   "translateLangZh": "Chinese",
   "@translateLangZh": {
     "description": "the chinese language pack, and a message in chinese, by name"
@@ -11727,6 +11731,30 @@
   "translatePackLineDesk": "Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once over Tor.",
   "@translatePackLineDesk": {
     "description": "translatePackLine as a computer shows it (linux and windows)",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineFast": "Messages are translated on this phone and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.",
+  "@translatePackLineFast": {
+    "description": "translatePackLine on Fast, where the pack comes straight from our server",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineFastDesk": "Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.",
+  "@translatePackLineFastDesk": {
+    "description": "translatePackLineFast as a computer shows it (linux and windows)",
     "placeholders": {
       "language": {
         "type": "Object"
@@ -11803,7 +11831,7 @@
   "@translateNeedsWifiDesk": {
     "description": "translateNeedsWifi as a computer shows it (linux and windows)"
   },
-  "translateFailNoTor": "Tor isn't connected yet. Packs download over Tor only, so try again once it is.",
+  "translateFailNoTor": "Tor isn't connected yet. Try again once it is.",
   "@translateFailNoTor": {
     "description": "a download that could not start because tor is not up; it never goes another way"
   },
@@ -11865,6 +11893,10 @@
   "@translateDownloading": {
     "description": "a pack being downloaded, on the translation page"
   },
+  "translateDownloadingFast": "Downloading...",
+  "@translateDownloadingFast": {
+    "description": "translateDownloading on Fast, where downloads need not go through Tor"
+  },
   "translateLanguagesSection": "Languages",
   "@translateLanguagesSection": {
     "description": "translation page: the section of the person's languages"
@@ -11912,6 +11944,14 @@
   "translatePrivacyNoteDesk": "Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn't learn who asked.",
   "@translatePrivacyNoteDesk": {
     "description": "translatePrivacyNote as a computer shows it (linux and windows)"
+  },
+  "translatePrivacyNoteFast": "Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
+  "@translatePrivacyNoteFast": {
+    "description": "translatePrivacyNote on Fast: the pack comes straight from our server"
+  },
+  "translatePrivacyNoteFastDesk": "Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
+  "@translatePrivacyNoteFastDesk": {
+    "description": "translatePrivacyNoteFast as a computer shows it (linux and windows)"
   },
   "translateAutoInChat": "Translate automatically",
   "@translateAutoInChat": {
@@ -15056,6 +15096,36 @@
   "translatePackLineTwoDesk": "Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once over Tor.",
   "@translatePackLineTwoDesk": {
     "description": "translatePackLineTwo on a computer",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "other": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineTwoFast": "Messages are translated on this phone and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.",
+  "@translatePackLineTwoFast": {
+    "description": "translatePackLineTwo on Fast, where the packs come straight from our server",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "other": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineTwoFastDesk": "Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.",
+  "@translatePackLineTwoFastDesk": {
+    "description": "translatePackLineTwoFast on a computer",
     "placeholders": {
       "language": {
         "type": "Object"

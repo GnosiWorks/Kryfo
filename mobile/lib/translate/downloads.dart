@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a language pack's download, shared by the settings page and the chat's
-// sheet. the engine fetches over tor and checks the pins; this side starts
-// and polls it, and only from a tap
+// sheet. the engine fetches over tor, or on fast straight from our relay,
+// and checks the pins; this side starts and polls it, and only from a tap
 import 'dart:async';
 import 'dart:io';
 
@@ -28,7 +28,7 @@ enum DlPhase {
 }
 
 enum DlFail {
-  // tor is not up: nothing is fetched another way
+  // tor is not up, and on fast the direct way did not answer either
   noTor,
   // the host or the circuit: a retry may do
   network,
@@ -327,7 +327,11 @@ class ModelDownloads extends ChangeNotifier {
           lang,
           now.copyWith(
             phase: DlPhase.failed,
-            fail: s.kind == 'hash' ? DlFail.badFile : DlFail.network,
+            fail: switch (s.kind) {
+              'hash' => DlFail.badFile,
+              'tor' => DlFail.noTor,
+              _ => DlFail.network,
+            },
           ),
         );
         unawaited(_measure(lang));

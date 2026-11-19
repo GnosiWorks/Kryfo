@@ -8638,6 +8638,9 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'အင်္ဂလိပ်မှတစ်ဆင့် ဘာသာပြန်ထားသည်';
+
+  @override
   String get translateLangZh => 'တရုတ်';
 
   @override
@@ -8658,6 +8661,16 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'မက်ဆေ့ချ်များကို ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်ပြီး ဘယ်တော့မှ မထွက်ပါ။ ၎င်းအတွက် $language ဘာသာစကား pack လိုပြီး $size ခန့် ရှိကာ Tor ဖြင့် တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ရမည်။';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'မက်ဆေ့ချ်များကို ဤဖုန်းပေါ်တွင် ဘာသာပြန်ပြီး ဘယ်တော့မှ မထွက်ပါ။ ၎င်းအတွက် $language ဘာသာစကား pack လိုပြီး $size ခန့် ရှိကာ ကျွန်ုပ်တို့၏ server မှ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ရမည်။';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'မက်ဆေ့ချ်များကို ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်ပြီး ဘယ်တော့မှ မထွက်ပါ။ ၎င်းအတွက် $language ဘာသာစကား pack လိုပြီး $size ခန့် ရှိကာ ကျွန်ုပ်တို့၏ server မှ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ရမည်။';
   }
 
   @override
@@ -8702,7 +8715,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translateNeedsWifiDesk => 'Wi-Fi သာ ဖွင့်ထားပြီး ဤကွန်ပျူတာ Wi-Fi ပေါ်တွင် မရှိပါ။';
 
   @override
-  String get translateFailNoTor => 'Tor မချိတ်ဆက်ရသေးပါ။ pack များကို Tor ဖြင့်သာ ဒေါင်းလုဒ်လုပ်သဖြင့် ချိတ်ဆက်ပြီးမှ ထပ်ကြိုးစားပါ။';
+  String get translateFailNoTor => 'Tor မချိတ်ဆက်ရသေးပါ။ ချိတ်ဆက်ပြီးမှ ထပ်ကြိုးစားပါ။';
 
   @override
   String get translateFailNetwork => 'ဒေါင်းလုဒ် ရပ်သွားသည်။ ထပ်ကြိုးစားလျှင် ရပ်ခဲ့သည့်နေရာမှ ဆက်မည်။';
@@ -8745,6 +8758,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translateDownloading => 'Tor ဖြင့် ဒေါင်းလုဒ်လုပ်နေသည်';
 
   @override
+  String get translateDownloadingFast => 'ဒေါင်းလုဒ်လုပ်နေသည်...';
+
+  @override
   String get translateLanguagesSection => 'ဘာသာစကားများ';
 
   @override
@@ -8779,6 +8795,12 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'ဘာသာပြန်ခြင်းကို ဤကွန်ပျူတာပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ ၎င်းသည် Tor ဖြင့် လာသဖြင့် မည်သူတောင်းသည်ကို host မသိပါ။';
+
+  @override
+  String get translatePrivacyNoteFast => 'ဘာသာပြန်ခြင်းကို ဤဖုန်းပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ အမြန်တွင် ၎င်းသည် ကျွန်ုပ်တို့၏ server မှ တိုက်ရိုက် လာသည်။ မည်သည့် pack ဖြစ်သည်ကို ကျွန်ုပ်တို့ မြင်ရပြီး မှတ်တမ်း မထားပါ။';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'ဘာသာပြန်ခြင်းကို ဤကွန်ပျူတာပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ အမြန်တွင် ၎င်းသည် ကျွန်ုပ်တို့၏ server မှ တိုက်ရိုက် လာသည်။ မည်သည့် pack ဖြစ်သည်ကို ကျွန်ုပ်တို့ မြင်ရပြီး မှတ်တမ်း မထားပါ။';
 
   @override
   String get translateAutoInChat => 'အလိုအလျောက် ဘာသာပြန်ရန်';
@@ -11044,6 +11066,16 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'မက်ဆေ့ချ်များကို ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်ပြီး ဘယ်တော့မှ မထွက်ပါ။ ၎င်းအတွက် $language နှင့် $other ဘာသာစကား pack များ လိုပြီး စုစုပေါင်း $size ခန့် ရှိကာ Tor ဖြင့် တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ရမည်။';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'မက်ဆေ့ချ်များကို ဤဖုန်းပေါ်တွင် ဘာသာပြန်ပြီး ဘယ်တော့မှ မထွက်ပါ။ ၎င်းအတွက် $language နှင့် $other ဘာသာစကား pack များ လိုပြီး စုစုပေါင်း $size ခန့် ရှိကာ ကျွန်ုပ်တို့၏ server မှ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ရမည်။';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'မက်ဆေ့ချ်များကို ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်ပြီး ဘယ်တော့မှ မထွက်ပါ။ ၎င်းအတွက် $language နှင့် $other ဘာသာစကား pack များ လိုပြီး စုစုပေါင်း $size ခန့် ရှိကာ ကျွန်ုပ်တို့၏ server မှ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ရမည်။';
   }
 
   @override

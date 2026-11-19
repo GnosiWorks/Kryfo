@@ -107,6 +107,8 @@ const deskWordKeys = [
   'translatePackTitle',
   'translatePackLine',
   'translatePackLineTwo',
+  'translatePackLineFast',
+  'translatePackLineTwoFast',
   'translateWaitsWifi',
   'translateLanguagesHint',
   'translatePackNoLib',
@@ -115,6 +117,7 @@ const deskWordKeys = [
   'translateFailNoEngine',
   'translateSettingsHint',
   'translatePrivacyNote',
+  'translatePrivacyNoteFast',
   'translatePrivacyKept',
   'voiceModelPrivacy',
   'voiceKeptNote',
@@ -383,6 +386,16 @@ extension DeskWords on AppLocalizations {
   ) => onDesktop
       ? translatePackLineTwoDesk(language, other, size)
       : translatePackLineTwo(language, other, size);
+  String translatePackLineFastShown(Object language, Object size) => onDesktop
+      ? translatePackLineFastDesk(language, size)
+      : translatePackLineFast(language, size);
+  String translatePackLineTwoFastShown(
+    Object language,
+    Object other,
+    Object size,
+  ) => onDesktop
+      ? translatePackLineTwoFastDesk(language, other, size)
+      : translatePackLineTwoFast(language, other, size);
   String get translateWaitsWifiShown =>
       onDesktop ? translateWaitsWifiDesk : translateWaitsWifi;
   String get translateLanguagesHintShown =>
@@ -395,6 +408,8 @@ extension DeskWords on AppLocalizations {
       onDesktop ? translateSettingsHintDesk : translateSettingsHint;
   String get translatePrivacyNoteShown =>
       onDesktop ? translatePrivacyNoteDesk : translatePrivacyNote;
+  String get translatePrivacyNoteFastShown =>
+      onDesktop ? translatePrivacyNoteFastDesk : translatePrivacyNoteFast;
   String get translatePrivacyKeptShown =>
       onDesktop ? translatePrivacyKeptDesk : translatePrivacyKept;
   String get voiceModelPrivacyShown =>

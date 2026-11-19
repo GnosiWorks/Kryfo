@@ -8638,6 +8638,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => '영어를 거쳐 번역됨';
+
+  @override
   String get translateLangZh => '중국어';
 
   @override
@@ -8658,6 +8661,16 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return '메시지는 이 컴퓨터 안에서 번역되고 밖으로 나가지 않아요. 그러려면 약 $size의 $language 언어 팩을 Tor로 한 번 다운로드해야 해요.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return '메시지는 이 휴대폰 안에서 번역되고 밖으로 나가지 않아요. 그러려면 약 $size의 $language 언어 팩을 우리 서버에서 한 번 다운로드해야 해요.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return '메시지는 이 컴퓨터 안에서 번역되고 밖으로 나가지 않아요. 그러려면 약 $size의 $language 언어 팩을 우리 서버에서 한 번 다운로드해야 해요.';
   }
 
   @override
@@ -8702,7 +8715,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateNeedsWifiDesk => '‘Wi-Fi에서만’이 켜져 있는데, 이 컴퓨터가 Wi-Fi에 연결되어 있지 않아요.';
 
   @override
-  String get translateFailNoTor => 'Tor가 아직 연결되지 않았어요. 팩은 Tor로만 다운로드하니, 연결되면 다시 시도하세요.';
+  String get translateFailNoTor => 'Tor가 아직 연결되지 않았어요. 연결되면 다시 시도하세요.';
 
   @override
   String get translateFailNetwork => '다운로드가 멈췄어요. 다시 시도하면 멈춘 곳부터 이어져요.';
@@ -8745,6 +8758,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateDownloading => 'Tor로 다운로드 중';
 
   @override
+  String get translateDownloadingFast => '다운로드 중...';
+
+  @override
   String get translateLanguagesSection => '언어';
 
   @override
@@ -8779,6 +8795,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => '번역은 이 컴퓨터 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. Tor로 오기 때문에 호스트는 누가 요청했는지 알 수 없어요.';
+
+  @override
+  String get translatePrivacyNoteFast => '번역은 이 휴대폰 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. 빠름에서는 우리 서버에서 바로 와요. 어떤 팩인지는 보이지만, 기록은 남기지 않아요.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => '번역은 이 컴퓨터 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. 빠름에서는 우리 서버에서 바로 와요. 어떤 팩인지는 보이지만, 기록은 남기지 않아요.';
 
   @override
   String get translateAutoInChat => '자동 번역';
@@ -11043,6 +11065,16 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return '메시지는 이 컴퓨터 안에서 번역되고 밖으로 나가지 않아요. 그러려면 $language와 $other 언어 팩(합쳐서 약 $size)을 Tor로 한 번 다운로드해야 해요.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return '메시지는 이 휴대폰 안에서 번역되고 밖으로 나가지 않아요. 그러려면 $language와 $other 언어 팩(합쳐서 약 $size)을 우리 서버에서 한 번 다운로드해야 해요.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return '메시지는 이 컴퓨터 안에서 번역되고 밖으로 나가지 않아요. 그러려면 $language와 $other 언어 팩(합쳐서 약 $size)을 우리 서버에서 한 번 다운로드해야 해요.';
   }
 
   @override

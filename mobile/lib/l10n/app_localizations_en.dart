@@ -8686,6 +8686,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Translated via English';
+
+  @override
   String get translateLangZh => 'Chinese';
 
   @override
@@ -8706,6 +8709,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'Messages are translated on this computer and never leave it. That needs the $language language pack, about $size, downloaded once over Tor.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Messages are translated on this phone and never leave it. That needs the $language language pack, about $size, downloaded once from our server.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Messages are translated on this computer and never leave it. That needs the $language language pack, about $size, downloaded once from our server.';
   }
 
   @override
@@ -8750,7 +8763,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateNeedsWifiDesk => 'Wi-Fi only is on, and this computer isn\'t on Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'Tor isn\'t connected yet. Packs download over Tor only, so try again once it is.';
+  String get translateFailNoTor => 'Tor isn\'t connected yet. Try again once it is.';
 
   @override
   String get translateFailNetwork => 'The download stopped. Try again and it picks up where it left off.';
@@ -8793,6 +8806,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateDownloading => 'Downloading over Tor';
 
   @override
+  String get translateDownloadingFast => 'Downloading...';
+
+  @override
   String get translateLanguagesSection => 'Languages';
 
   @override
@@ -8827,6 +8843,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.';
+
+  @override
+  String get translatePrivacyNoteFast => 'Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.';
 
   @override
   String get translateAutoInChat => 'Translate automatically';
@@ -11098,6 +11120,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Messages are translated on this computer and never leave it. That needs the $language and $other language packs, about $size together, downloaded once over Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Messages are translated on this phone and never leave it. That needs the $language and $other language packs, about $size together, downloaded once from our server.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Messages are translated on this computer and never leave it. That needs the $language and $other language packs, about $size together, downloaded once from our server.';
   }
 
   @override

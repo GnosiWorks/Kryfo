@@ -8692,6 +8692,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Traducido a través del inglés';
+
+  @override
   String get translateLangZh => 'Chino';
 
   @override
@@ -8712,6 +8715,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'Los mensajes se traducen en este ordenador y nunca salen de él. Para eso hace falta el paquete de idioma $language, de unos $size, descargado una sola vez por Tor.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Los mensajes se traducen en este teléfono y nunca salen de él. Para eso hace falta el paquete de idioma $language, de unos $size, descargado una sola vez desde nuestro servidor.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Los mensajes se traducen en este ordenador y nunca salen de él. Para eso hace falta el paquete de idioma $language, de unos $size, descargado una sola vez desde nuestro servidor.';
   }
 
   @override
@@ -8756,7 +8769,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get translateNeedsWifiDesk => '«Solo con Wi-Fi» está activado y este ordenador no está en Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'Tor aún no está conectado. Los paquetes solo se descargan por Tor, así que vuelve a intentarlo cuando lo esté.';
+  String get translateFailNoTor => 'Tor aún no está conectado. Vuelve a intentarlo cuando lo esté.';
 
   @override
   String get translateFailNetwork => 'La descarga se detuvo. Vuelve a intentarlo y seguirá donde se quedó.';
@@ -8799,6 +8812,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get translateDownloading => 'Descargando por Tor';
 
   @override
+  String get translateDownloadingFast => 'Descargando...';
+
+  @override
   String get translateLanguagesSection => 'Idiomas';
 
   @override
@@ -8833,6 +8849,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'La traducción ocurre en este ordenador. Ningún mensaje se envía a ningún sitio para traducirlo. Descargar un paquete le dice al servidor qué paquete es. Llega por Tor, así que el servidor no sabe quién lo pidió.';
+
+  @override
+  String get translatePrivacyNoteFast => 'La traducción ocurre en este teléfono. Ningún mensaje se envía a ningún sitio para traducirlo. Descargar un paquete le dice al servidor qué paquete es. En Rápido, llega directo desde nuestro servidor. Vemos qué paquete es y no guardamos ningún registro.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'La traducción ocurre en este ordenador. Ningún mensaje se envía a ningún sitio para traducirlo. Descargar un paquete le dice al servidor qué paquete es. En Rápido, llega directo desde nuestro servidor. Vemos qué paquete es y no guardamos ningún registro.';
 
   @override
   String get translateAutoInChat => 'Traducir automáticamente';
@@ -11104,6 +11126,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Los mensajes se traducen en este ordenador y nunca salen de él. Para eso hacen falta los paquetes de idioma $language y $other, unos $size en total, descargados una vez por Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Los mensajes se traducen en este teléfono y nunca salen de él. Para eso hacen falta los paquetes de idioma $language y $other, unos $size en total, descargados una vez desde nuestro servidor.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Los mensajes se traducen en este ordenador y nunca salen de él. Para eso hacen falta los paquetes de idioma $language y $other, unos $size en total, descargados una vez desde nuestro servidor.';
   }
 
   @override

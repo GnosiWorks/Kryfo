@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../../theme.dart';
 import '../../translate/downloads.dart';
 import '../../translate/lang_names.dart' show packSize;
+import '../../translate/pack_words.dart';
 import '../../widgets/confirm_sheet.dart';
 import '../../widgets/halo_rows.dart';
 import '../../widgets/stagger_in.dart';
@@ -134,7 +135,7 @@ class _ModelCard extends StatelessWidget {
         final s = hub.downloads.of(kVoiceModelId);
         final status = switch (s.phase) {
           DlPhase.installed => l10n.translateInstalledShown(packSize(s.onDisk)),
-          DlPhase.running || DlPhase.starting => l10n.translateDownloading,
+          DlPhase.running || DlPhase.starting => packDownloadingFor(packsFast),
           _ => l10n.translateNotDownloaded(packSize(hub.modelSize)),
         };
         return Container(

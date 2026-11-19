@@ -70,8 +70,9 @@ func TestTranslateCatalog(t *testing.T) {
 	}
 }
 
-// no tor, no download: nothing is dialled another way
+// private, no tor, no download: nothing is dialled another way
 func TestTranslateFetchNeedsTor(t *testing.T) {
+	onMode(t, modePrivate)
 	old := translateDial
 	translateDial = func(string) (dialFn, error) { return nil, fmt.Errorf("not started") }
 	t.Cleanup(func() { translateDial = old })
@@ -83,9 +84,10 @@ func TestTranslateFetchNeedsTor(t *testing.T) {
 	}
 }
 
-// packs come from the pinned onion mirror and nowhere else: the only
-// address a download dials is the mirror's
+// on private packs come from the pinned onion mirror and nowhere else: the
+// only address a download dials is the mirror's
 func TestTranslateFetchOnlyThePinnedMirror(t *testing.T) {
+	onMode(t, modePrivate)
 	pinned, err := translate.Pinned()
 	if err != nil {
 		t.Fatal(err)
@@ -145,8 +147,9 @@ func TestTranslateFetchOnlyThePinnedMirror(t *testing.T) {
 
 // each download dials under a fresh socks name of its own, asks for a
 // range and says nothing about itself. the stand-in serves the wrong
-// bytes, so the pins stop it
+// bytes, so the pins stop it. private, where every download is on tor
 func TestTranslateFetchOwnCircuit(t *testing.T) {
+	onMode(t, modePrivate)
 	var mu sync.Mutex
 	var names, ua, ranges []string
 	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -8805,6 +8805,9 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => 'Перекладено через англійську';
+
+  @override
   String get translateLangZh => 'Китайська';
 
   @override
@@ -8825,6 +8828,16 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'Повідомлення перекладаються на цьому комп’ютері й нікуди з нього не йдуть. Для цього потрібен мовний пакет «$language», близько $size, який один раз завантажується через Tor.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Повідомлення перекладаються на цьому телефоні й нікуди з нього не йдуть. Для цього потрібен мовний пакет «$language», близько $size, який один раз завантажується з нашого сервера.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Повідомлення перекладаються на цьому комп’ютері й нікуди з нього не йдуть. Для цього потрібен мовний пакет «$language», близько $size, який один раз завантажується з нашого сервера.';
   }
 
   @override
@@ -8869,7 +8882,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get translateNeedsWifiDesk => 'Увімкнено «Лише через Wi-Fi», а комп’ютер не підключений до Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'Tor ще не підключений. Пакети завантажуються лише через Tor, тож спробуйте знову, коли він підключиться.';
+  String get translateFailNoTor => 'Tor ще не підключений. Спробуйте знову, коли він підключиться.';
 
   @override
   String get translateFailNetwork => 'Завантаження перервалося. Спробуйте знову, і воно продовжиться з того ж місця.';
@@ -8912,6 +8925,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get translateDownloading => 'Завантажується через Tor';
 
   @override
+  String get translateDownloadingFast => 'Завантажується...';
+
+  @override
   String get translateLanguagesSection => 'Мови';
 
   @override
@@ -8946,6 +8962,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'Переклад відбувається на цьому комп’ютері. Повідомлення нікуди не надсилаються для перекладу. Під час завантаження пакета сервер дізнається, який це пакет. Завантаження йде через Tor, тож сервер не знає, хто його запросив.';
+
+  @override
+  String get translatePrivacyNoteFast => 'Переклад відбувається на цьому телефоні. Повідомлення нікуди не надсилаються для перекладу. Під час завантаження пакета сервер дізнається, який це пакет. На режимі «Швидкий» він приходить прямо з нашого сервера. Ми бачимо, який це пакет, і нічого не записуємо.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'Переклад відбувається на цьому комп’ютері. Повідомлення нікуди не надсилаються для перекладу. Під час завантаження пакета сервер дізнається, який це пакет. На режимі «Швидкий» він приходить прямо з нашого сервера. Ми бачимо, який це пакет, і нічого не записуємо.';
 
   @override
   String get translateAutoInChat => 'Перекладати автоматично';
@@ -11228,6 +11250,16 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Повідомлення перекладаються на цьому комп’ютері й ніколи його не залишають. Для цього потрібні мовні пакети «$language» і «$other», разом близько $size, завантажені один раз через Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Повідомлення перекладаються на цьому телефоні й ніколи його не залишають. Для цього потрібні мовні пакети «$language» і «$other», разом близько $size, завантажені один раз з нашого сервера.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Повідомлення перекладаються на цьому комп’ютері й ніколи його не залишають. Для цього потрібні мовні пакети «$language» і «$other», разом близько $size, завантажені один раз з нашого сервера.';
   }
 
   @override

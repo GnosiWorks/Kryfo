@@ -8638,6 +8638,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get translateViaEnglish => '英語経由で翻訳';
+
+  @override
   String get translateLangZh => '中国語';
 
   @override
@@ -8658,6 +8661,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'メッセージはこのパソコンの中で翻訳され、外には出ません。そのためには約$sizeの$languageの言語パックを、Tor経由で1回ダウンロードする必要があります。';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'メッセージはこのスマホの中で翻訳され、外には出ません。そのためには約$sizeの$languageの言語パックを、私たちのサーバーから1回ダウンロードする必要があります。';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'メッセージはこのパソコンの中で翻訳され、外には出ません。そのためには約$sizeの$languageの言語パックを、私たちのサーバーから1回ダウンロードする必要があります。';
   }
 
   @override
@@ -8702,7 +8715,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get translateNeedsWifiDesk => '「Wi-Fiのみ」がオンですが、このパソコンはWi-Fiにつながっていません。';
 
   @override
-  String get translateFailNoTor => 'Torがまだ接続されていません。パックはTor経由でしかダウンロードしないので、接続してからもう一度お試しください。';
+  String get translateFailNoTor => 'Torがまだ接続されていません。接続してからもう一度お試しください。';
 
   @override
   String get translateFailNetwork => 'ダウンロードが止まりました。もう一度試すと、止まったところから続きます。';
@@ -8745,6 +8758,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get translateDownloading => 'Tor経由でダウンロード中';
 
   @override
+  String get translateDownloadingFast => 'ダウンロード中...';
+
+  @override
   String get translateLanguagesSection => '言語';
 
   @override
@@ -8779,6 +8795,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => '翻訳はこのパソコンの中で行われます。翻訳のためにメッセージがどこかへ送られることはありません。パックをダウンロードすると、配信元にはどのパックかが分かります。Tor経由で届くので、配信元には誰が求めたかは分かりません。';
+
+  @override
+  String get translatePrivacyNoteFast => '翻訳はこのスマホの中で行われます。翻訳のためにメッセージがどこかへ送られることはありません。パックをダウンロードすると、配信元にはどのパックかが分かります。高速では、私たちのサーバーから直接届きます。どのパックかは分かりますが、記録は残しません。';
+
+  @override
+  String get translatePrivacyNoteFastDesk => '翻訳はこのパソコンの中で行われます。翻訳のためにメッセージがどこかへ送られることはありません。パックをダウンロードすると、配信元にはどのパックかが分かります。高速では、私たちのサーバーから直接届きます。どのパックかは分かりますが、記録は残しません。';
 
   @override
   String get translateAutoInChat => '自動で翻訳';
@@ -11043,6 +11065,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'メッセージはこのパソコンの中で翻訳され、外には出ません。そのためには$languageと$otherの言語パック、合わせて約$sizeを、Tor経由で1回ダウンロードする必要があります。';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'メッセージはこのスマホの中で翻訳され、外には出ません。そのためには$languageと$otherの言語パック、合わせて約$sizeを、私たちのサーバーから1回ダウンロードする必要があります。';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'メッセージはこのパソコンの中で翻訳され、外には出ません。そのためには$languageと$otherの言語パック、合わせて約$sizeを、私たちのサーバーから1回ダウンロードする必要があります。';
   }
 
   @override
