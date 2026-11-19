@@ -75,6 +75,21 @@ to redo it for a newer tor, or drop it once go-libtor ships one:
     # that go-libtor vendors over a copy of the module, keep byteorder.h,
     # set the version strings, then diff -ruN against the module
 
+## go-libtor: the generator
+
+go-libtor.patch also changes one line of `build/wrap.go`, which is never
+compiled into the engine. after its `make install` of libevent the
+generator lists libevent's objects with `make --dry-run libevent.la`, and
+that lists them only when make finds something stale, which depends on
+whether configure wrote `config.h` and `stamp-h1` in the same mtime tick.
+when it did, the list is empty and the generator stops. the patch asks
+`make --dry-run -W config.h libevent.la`, what a changed config.h would
+rebuild, which lists every object every time.
+
+`repro/wrap-check.sh` runs the generator on the module plus go-libtor.patch
+with the committed lock.json and compares its tor sources and wrappers with
+vendor/ (see repro/README.md).
+
 go-libtor's process types come from its own copy of bine's process package
 (github.com/alexballas/bine). tor_process.go hands them to cretz/bine, which
 the engine uses, through `libtorCreator`.
