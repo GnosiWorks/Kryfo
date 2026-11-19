@@ -13,6 +13,7 @@ import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/main.dart' show HaloDb, useDatabasesForTest;
 import 'package:kryfo/polls.dart' show PollVote;
 import 'package:kryfo/reactions/reaction_fx.dart' show reactionPulse;
+import 'package:kryfo/reactions/reaction_kinds.dart' show ReactionGlyph;
 import 'package:kryfo/screens/group_chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/widgets/react_taps.dart' show kDoubleTapReaction;
@@ -207,8 +208,13 @@ void main() {
     db.added.clear();
     db.removed.clear();
     final reads = db.pageReads;
+    final chip = find.byWidgetPredicate(
+      (w) => w is ReactionGlyph && w.emoji == kDoubleTapReaction,
+    );
     final on = await heart();
+    expect(chip, findsOneWidget);
     final off = await heart();
+    expect(chip, findsNothing);
     _say(
       'group shown=$shown reads=${db.pageReads - reads} '
       'on=${on['_GroupBubble']} off=${off['_GroupBubble']} '
@@ -217,8 +223,8 @@ void main() {
     );
     // the touched bubble alone, a few times over: a whole thread is ten
     // or more each time
-    expect(on['_GroupBubble'] ?? 0, lessThanOrEqualTo(3));
-    expect(off['_GroupBubble'] ?? 0, lessThanOrEqualTo(2));
+    expect(on['_GroupBubble'] ?? 0, inInclusiveRange(1, 3));
+    expect(off['_GroupBubble'] ?? 0, inInclusiveRange(1, 2));
     expect(db.pageReads - reads, 0);
     expect(db.added, ['g$_count $kDoubleTapReaction']);
     expect(db.removed, ['g$_count']);

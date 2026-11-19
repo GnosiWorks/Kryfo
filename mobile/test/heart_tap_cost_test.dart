@@ -18,6 +18,7 @@ import 'package:kryfo/main.dart'
         AppStateRefresh,
         AppStateRoute;
 import 'package:kryfo/reactions/reaction_fx.dart' show reactionPulse;
+import 'package:kryfo/reactions/reaction_kinds.dart' show ReactionGlyph;
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/widgets/react_taps.dart' show kDoubleTapReaction;
@@ -289,6 +290,10 @@ void main() {
         .length;
     expect(shown, greaterThan(4));
 
+    final chip = find.byWidgetPredicate(
+      (w) => w is ReactionGlyph && w.emoji == kDoubleTapReaction,
+    );
+
     // on and off once, so the first pass pays no warm-up
     Future<(Map<String, int>, int)> heart() async {
       final reads = db.pageReads;
@@ -310,7 +315,10 @@ void main() {
     var reads = 0;
     for (var round = 0; round < 3; round++) {
       final (on, onReads) = await heart();
+      // the chip is on the bubble, drawn there alone
+      expect(chip, findsOneWidget);
       final (off, offReads) = await heart();
+      expect(chip, findsNothing);
       _say(
         'round $round shown=$shown\n'
         '  on: reads=$onReads bubbles=${on['_Bubble']} '
@@ -327,8 +335,8 @@ void main() {
     _say('all: ${_frames([for (final f in frames) ...f])}');
     // the touched bubble alone, a few times over: a whole thread is ten
     // or more each time
-    expect(ons, everyElement(lessThanOrEqualTo(3)));
-    expect(offs, everyElement(lessThanOrEqualTo(2)));
+    expect(ons, everyElement(inInclusiveRange(1, 3)));
+    expect(offs, everyElement(inInclusiveRange(1, 2)));
     expect(reads, 0);
     // still written and queued each time, on and off
     expect(db.added, List.filled(3, 'u$_count $kDoubleTapReaction'));
@@ -336,6 +344,44 @@ void main() {
     expect(db.queued, [
       for (var i = 0; i < 3; i++) ...['u$_count reaction', 'u$_count reaction'],
     ]);
+  });
+
+  testWidgets('a heart on the next bubble inside the ring takes the ring '
+      'off the first', (t) async {
+    await open(t);
+    final a = find.textContaining('line number $_count');
+    final b = find.textContaining('line number ${_count - 1}');
+    expect(a, findsOneWidget);
+    expect(b, findsOneWidget);
+    final bubbles = find.byWidgetPredicate(
+      (w) => w.runtimeType.toString() == '_Bubble',
+    );
+    int ringing() => bubbles
+        .evaluate()
+        .where((e) => (e.widget as dynamic).ripple == true)
+        .length;
+    await doubleTap(t, a);
+    await t.pump(const Duration(milliseconds: 16));
+    await t.pump(const Duration(milliseconds: 16));
+    expect(ringing(), 1);
+    await t.pump(const Duration(milliseconds: 200));
+    await doubleTap(t, b);
+    await t.pump(const Duration(milliseconds: 16));
+    await t.pump(const Duration(milliseconds: 16));
+    // the first one's ring went with the second one's
+    expect(ringing(), 1);
+    await settle(t);
+    expect(ringing(), 0);
+    expect(db.added, [
+      'u$_count $kDoubleTapReaction',
+      'u${_count - 1} $kDoubleTapReaction',
+    ]);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is ReactionGlyph && w.emoji == kDoubleTapReaction,
+      ),
+      findsNWidgets(2),
+    );
   });
 }
 
