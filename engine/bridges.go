@@ -181,16 +181,13 @@ const ptArgsMax = 510
 
 func parseBridgeLine(s string) (bridgeLine, error) {
 	var b bridgeLine
-	f := strings.Fields(strings.TrimSpace(s))
 	// tor's SETCONF and the plugins take each word as it is: printable
-	// ascii only, as every real line is
-	for _, w := range f {
-		for i := 0; i < len(w); i++ {
-			if w[i] < 0x21 || w[i] > 0x7e {
-				return b, fmt.Errorf("not plain ascii")
-			}
-		}
+	// ascii only, as every real line is. the whole line is checked before
+	// it is split, so a tab, return or other space never passes as a gap
+	if !plainBridgeText(s) {
+		return b, fmt.Errorf("not plain ascii")
 	}
+	f := strings.Fields(s)
 	if len(f) > 0 {
 		if _, _, err := net.SplitHostPort(f[0]); err == nil {
 			f = append([]string{vanillaName}, f...)
@@ -242,6 +239,16 @@ func parseBridgeLine(s string) (bridgeLine, error) {
 		b.kv = append(b.kv, kv)
 	}
 	return b, nil
+}
+
+// printable ascii and the plain space, nothing else
+func plainBridgeText(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] < 0x20 || s[i] > 0x7e {
+			return false
+		}
+	}
+	return true
 }
 
 func isFingerprint(s string) bool {

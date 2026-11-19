@@ -123,6 +123,7 @@ func FuzzBridgeLine(f *testing.F) {
 		if n2, _ := normaliseBridgeLine(n); n2 != n {
 			t.Fatalf("normalised twice differs: %q -> %q", n, n2)
 		}
+		setconfValueRoundTrips(t, n)
 	})
 }
 
