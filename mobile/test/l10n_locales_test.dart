@@ -1097,7 +1097,6 @@ final _calls = <_Call>[
   ('groupInfoRemoveFromGroup', [], (l) => l.groupInfoRemoveFromGroup),
   ('groupInfoWallpaper', [], (l) => l.groupInfoWallpaper),
   ('groupInfoSharedMedia', [], (l) => l.groupInfoSharedMedia),
-  ('groupInfoClearConversation', [], (l) => l.groupInfoClearConversation),
   ('groupInfoLeaveRoom2', [], (l) => l.groupInfoLeaveRoom2),
   ('groupInfoLeaveGroup2', [], (l) => l.groupInfoLeaveGroup2),
   ('groupInfoAddMembers', [], (l) => l.groupInfoAddMembers),

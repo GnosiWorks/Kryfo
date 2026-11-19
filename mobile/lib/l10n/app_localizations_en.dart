@@ -2752,9 +2752,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupInfoSharedMedia => 'Shared media';
 
   @override
-  String get groupInfoClearConversation => 'Clear conversation';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Leave room';
 
   @override

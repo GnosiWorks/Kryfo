@@ -2731,9 +2731,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupInfoSharedMedia => 'Tệp đã chia sẻ';
 
   @override
-  String get groupInfoClearConversation => 'Xóa hết tin nhắn';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Rời phòng';
 
   @override

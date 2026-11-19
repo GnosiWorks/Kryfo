@@ -2572,7 +2572,7 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get chatClear;
 
-  /// widgets/confirm_sheet.dart: clear chat sheet title, 1:1 chats
+  /// widgets/confirm_sheet.dart, screens/chat_screen.dart, screens/group_info_screen.dart: clear chat sheet title and menu entry
   ///
   /// In en, this message translates to:
   /// **'Clear chat'**
@@ -4671,12 +4671,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared media'**
   String get groupInfoSharedMedia;
-
-  /// screens/group_info_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Clear conversation'**
-  String get groupInfoClearConversation;
 
   /// screens/group_info_screen.dart
   ///

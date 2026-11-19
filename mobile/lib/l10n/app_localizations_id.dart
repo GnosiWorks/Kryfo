@@ -2731,9 +2731,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get groupInfoSharedMedia => 'Media yang dibagikan';
 
   @override
-  String get groupInfoClearConversation => 'Bersihkan obrolan';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Keluar dari ruang';
 
   @override

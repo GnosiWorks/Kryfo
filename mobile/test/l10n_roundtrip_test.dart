@@ -1303,7 +1303,6 @@ void main() {
     expect(l.groupInfoRemoveFromGroup, "Remove from group");
     expect(l.groupInfoWallpaper, "Wallpaper");
     expect(l.groupInfoSharedMedia, "Shared media");
-    expect(l.groupInfoClearConversation, "Clear conversation");
     expect(l.groupInfoLeaveRoom2, "Leave room");
     expect(l.groupInfoLeaveGroup2, "Leave group");
     expect(l.groupInfoAddMembers, "Add members");

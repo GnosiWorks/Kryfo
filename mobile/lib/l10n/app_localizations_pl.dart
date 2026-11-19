@@ -2811,9 +2811,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupInfoSharedMedia => 'Udostępnione multimedia';
 
   @override
-  String get groupInfoClearConversation => 'Wyczyść rozmowę';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Opuść pokój';
 
   @override

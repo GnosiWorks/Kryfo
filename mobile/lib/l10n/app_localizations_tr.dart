@@ -2754,9 +2754,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupInfoSharedMedia => 'Paylaşılan medya';
 
   @override
-  String get groupInfoClearConversation => 'Sohbeti temizle';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Odadan çık';
 
   @override

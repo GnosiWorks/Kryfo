@@ -2854,9 +2854,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupInfoSharedMedia => 'الوسائط المشتركة';
 
   @override
-  String get groupInfoClearConversation => 'إفراغ المحادثة';
-
-  @override
   String get groupInfoLeaveRoom2 => 'مغادرة الغرفة';
 
   @override

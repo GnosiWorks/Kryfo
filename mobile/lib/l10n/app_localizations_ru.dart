@@ -2808,9 +2808,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupInfoSharedMedia => 'Общие медиа';
 
   @override
-  String get groupInfoClearConversation => 'Очистить переписку';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Выйти из комнаты';
 
   @override

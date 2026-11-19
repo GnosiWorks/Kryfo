@@ -2731,9 +2731,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupInfoSharedMedia => '共享的媒体';
 
   @override
-  String get groupInfoClearConversation => '清空聊天记录';
-
-  @override
   String get groupInfoLeaveRoom2 => '退出聊天室';
 
   @override
@@ -14620,9 +14617,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get groupInfoSharedMedia => '分享的媒體';
-
-  @override
-  String get groupInfoClearConversation => '清空對話';
 
   @override
   String get groupInfoLeaveRoom2 => '離開聊天室';

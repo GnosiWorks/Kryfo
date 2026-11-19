@@ -980,7 +980,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                 if (!_ended)
                   HaloRow(
                     icon: Icons.delete_sweep_outlined,
-                    label: l10n.groupInfoClearConversation,
+                    label: l10n.chatClearChatTitle,
                     rose: true,
                     onTap: _confirmClear,
                   ),

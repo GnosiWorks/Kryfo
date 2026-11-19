@@ -2730,9 +2730,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get groupInfoSharedMedia => '共有したメディア';
 
   @override
-  String get groupInfoClearConversation => '会話をクリア';
-
-  @override
   String get groupInfoLeaveRoom2 => 'ルームから退出';
 
   @override

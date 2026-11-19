@@ -2755,9 +2755,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get groupInfoSharedMedia => 'শেয়ার করা মিডিয়া';
 
   @override
-  String get groupInfoClearConversation => 'কথোপকথন সাফ করুন';
-
-  @override
   String get groupInfoLeaveRoom2 => 'রুম ছেড়ে যান';
 
   @override

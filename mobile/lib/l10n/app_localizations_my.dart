@@ -2730,9 +2730,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoSharedMedia => 'မျှဝေထားသော မီဒီယာ';
 
   @override
-  String get groupInfoClearConversation => 'စကားဝိုင်း ရှင်းရန်';
-
-  @override
   String get groupInfoLeaveRoom2 => 'အခန်းမှ ထွက်ရန်';
 
   @override

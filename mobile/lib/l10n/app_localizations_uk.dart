@@ -2805,9 +2805,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupInfoSharedMedia => 'Спільні медіа';
 
   @override
-  String get groupInfoClearConversation => 'Очистити розмову';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Вийти з кімнати';
 
   @override

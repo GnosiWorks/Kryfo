@@ -2755,9 +2755,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupInfoSharedMedia => 'Geteilte Medien';
 
   @override
-  String get groupInfoClearConversation => 'Verlauf leeren';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Raum verlassen';
 
   @override

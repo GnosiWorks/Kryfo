@@ -2752,9 +2752,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get groupInfoSharedMedia => 'शेयर किया मीडिया';
 
   @override
-  String get groupInfoClearConversation => 'बातचीत साफ़ करें';
-
-  @override
   String get groupInfoLeaveRoom2 => 'रूम छोड़ें';
 
   @override

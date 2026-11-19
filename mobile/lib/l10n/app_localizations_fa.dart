@@ -2752,9 +2752,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupInfoSharedMedia => 'رسانه‌های مشترک';
 
   @override
-  String get groupInfoClearConversation => 'خالی کردن گفت‌وگو';
-
-  @override
   String get groupInfoLeaveRoom2 => 'ترک اتاق';
 
   @override

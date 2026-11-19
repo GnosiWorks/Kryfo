@@ -2755,9 +2755,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get groupInfoSharedMedia => 'የተጋራ ሚዲያ';
 
   @override
-  String get groupInfoClearConversation => 'ውይይቱን ያጽዱ';
-
-  @override
   String get groupInfoLeaveRoom2 => 'ክፍሉን ይልቀቁ';
 
   @override

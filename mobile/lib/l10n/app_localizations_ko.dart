@@ -2730,9 +2730,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoSharedMedia => '공유한 미디어';
 
   @override
-  String get groupInfoClearConversation => '대화 비우기';
-
-  @override
   String get groupInfoLeaveRoom2 => '방 나가기';
 
   @override

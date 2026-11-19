@@ -1979,7 +1979,7 @@
   },
   "chatClearChatTitle": "Clear chat",
   "@chatClearChatTitle": {
-    "description": "widgets/confirm_sheet.dart: clear chat sheet title, 1:1 chats"
+    "description": "widgets/confirm_sheet.dart, screens/chat_screen.dart, screens/group_info_screen.dart: clear chat sheet title and menu entry"
   },
   "chatClearAlsoFor": "Also clear for {name}",
   "@chatClearAlsoFor": {
@@ -3607,10 +3607,6 @@
   },
   "groupInfoSharedMedia": "Shared media",
   "@groupInfoSharedMedia": {
-    "description": "screens/group_info_screen.dart"
-  },
-  "groupInfoClearConversation": "Clear conversation",
-  "@groupInfoClearConversation": {
     "description": "screens/group_info_screen.dart"
   },
   "groupInfoLeaveRoom2": "Leave room",

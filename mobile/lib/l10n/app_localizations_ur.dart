@@ -2755,9 +2755,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get groupInfoSharedMedia => 'شیئر کیا گیا میڈیا';
 
   @override
-  String get groupInfoClearConversation => 'گفتگو صاف کریں';
-
-  @override
   String get groupInfoLeaveRoom2 => 'روم چھوڑیں';
 
   @override
