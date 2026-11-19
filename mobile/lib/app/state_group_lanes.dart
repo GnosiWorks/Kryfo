@@ -449,14 +449,15 @@ extension AppStateGroupLanes on AppState {
     HaloDb d,
     String groupId,
     List<String> to,
-    String wrapped,
-  ) async {
+    String wrapped, {
+    Map<String, _DeviceSend>? via,
+  }) async {
     final waiting = await d.groupCtlWaiting(groupId);
     Future<bool> one(String m) async {
       if (waiting.contains(m) && !await _ctlLane(d, groupId, m, force: true)) {
         return false;
       }
-      return _sendGroupEnvelope(groupId, m, wrapped, message: true);
+      return _sendGroupEnvelope(groupId, m, wrapped, message: true, via: via);
     }
 
     final ok = await Future.wait([for (final m in to) one(m)]);

@@ -1416,6 +1416,7 @@
   "settingsTypingIndicatorHint": "Oboje widzicie, kiedy druga osoba pisze. Trafia to prosto do niej przez Tor, nigdy przez przekaźnik.",
   "settingsTypingOnionOnly": "Dostępne na trasie Onion",
   "settingsTypingBridgesOff": "Wyłączone, gdy używasz mostków: osoba obserwująca twoje połączenie mogłaby dopasować sygnały pisania. Wraca samo, gdy mostki są wyłączone.",
+  "contactTypingPhoneOnly": "Pisanie widać tylko na telefonie.",
   "settingsLightTheme": "Jasny motyw",
   "settingsSameProtectionBrighter": "Ta sama ochrona, jaśniej",
   "settingsAppearance": "Wygląd",

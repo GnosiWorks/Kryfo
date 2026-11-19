@@ -130,11 +130,15 @@ Future<({int ident, String cipher})> signalSeal(
   // device key, and a contact would read it as someone else. its copies go
   // to every device of theirs and mine, from here, or nothing goes
   if (linkedDevicesOn && linkedRole) {
-    if (onlySettled || !await _deviceSealHere(ident, ss, peerId, framed)) {
+    final went = onlySettled
+        ? false
+        : await _deviceSealHere(ident, ss, peerId, framed);
+    if (went == false) {
       // none of theirs reached: the phone passes the words on, if it does
       await appState._ownPassOnSeal(peerId, asCame, onlySettled: onlySettled);
       throw DeviceCannotReach(peerId);
     }
+    if (went == null) throw const DeviceQueued();
     throw const DeviceSent();
   }
   // linked devices: a copy to every device, the phone's back here. a typing

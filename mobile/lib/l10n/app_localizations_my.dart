@@ -4953,6 +4953,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsTypingBridgesOff => 'တံတားများ သုံးနေစဉ် ပိတ်ထားသည်: သင့်ချိတ်ဆက်မှုကို စောင့်ကြည့်သူက ရိုက်နေသည့် အချက်ပြမှုများကို တိုက်ဆိုင်နိုင်သည်။ တံတားများ ပိတ်လျှင် ၎င်းကိုယ်တိုင် ပြန်လာမည်။';
 
   @override
+  String get contactTypingPhoneOnly => 'ရိုက်နေကြောင်းကို သင့်ဖုန်းတွင်သာ ပြသည်။';
+
+  @override
   String get settingsLightTheme => 'အလင်း theme';
 
   @override

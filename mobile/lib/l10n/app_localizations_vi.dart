@@ -4954,6 +4954,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTypingBridgesOff => 'Tắt khi đang dùng cầu nối: ai theo dõi kết nối của bạn có thể khớp các tín hiệu đang nhập. Tự bật lại khi tắt cầu nối.';
 
   @override
+  String get contactTypingPhoneOnly => 'Trạng thái đang nhập chỉ hiện trên điện thoại của bạn.';
+
+  @override
   String get settingsLightTheme => 'Giao diện sáng';
 
   @override

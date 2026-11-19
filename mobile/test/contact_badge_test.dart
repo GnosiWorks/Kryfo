@@ -9,7 +9,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/main.dart'
-    show HaloDb, appState, useDatabasesForTest, AppStateMessages;
+    show
+        HaloDb,
+        appState,
+        linkedRoleForTest,
+        useDatabasesForTest,
+        AppStateMessages;
 import 'package:kryfo/screens/contact_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/supporter.dart' show SupporterTier;
@@ -122,6 +127,24 @@ void main() {
       await close(t);
     });
   }
+
+  testWidgets('on a linked computer their page says typing shows on the '
+      'phone only; a phone says nothing of it', (t) async {
+    final line = find.text(l10n.contactTypingPhoneOnly);
+    await open(t, null);
+    expect(line, findsNothing);
+    await close(t);
+    linkedRoleForTest = true;
+    addTearDown(() => linkedRoleForTest = false);
+    await open(t, null);
+    await t.scrollUntilVisible(
+      line,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(line, findsOneWidget);
+    await close(t);
+  });
 
   testWidgets('no badge shared, no badge shown', (t) async {
     await open(t, null);

@@ -856,10 +856,13 @@ extension AppStateOutbox on AppState {
       );
       if (groupId != null) {
         final to = await _othersIn(d, groupId);
-        final missed = await _fanOut(d, groupId, to, wrapped);
+        final via = <String, _DeviceSend>{};
+        final missed = await _fanOut(d, groupId, to, wrapped, via: via);
         if (missed.length < to.length) {
-          await d.markSent(uid);
-          await _lightBurn(r, uid, d);
+          if (await _groupWentHere(groupId, uid, via)) {
+            await d.markSent(uid);
+            await _lightBurn(r, uid, d);
+          }
           await _oweText(d, uid, groupId, to: to, missed: missed, first: true);
           _bumpChatRev('group:$groupId');
           notifyListeners();
@@ -1243,9 +1246,10 @@ extension AppStateOutbox on AppState {
     // a linked device sends on its device sessions alone
     if (linkedDevicesOn && linkedRole) {
       final r = await _sendFromDevice(memberId, wrapped);
-      // a message handed to the phone waits for the phone's copy: its row
-      // is not sent yet, and the phone's refusal can still say so
-      return r == _DeviceSend.sent || (r == _DeviceSend.handed && !message);
+      // a message handed to the phone waits for the phone's copy, one
+      // queued here for a relay to take it: its row is not sent yet
+      return r == _DeviceSend.sent ||
+          ((r == _DeviceSend.handed || r == _DeviceSend.queued) && !message);
     }
     try {
       final to = await _reach(memberId);
