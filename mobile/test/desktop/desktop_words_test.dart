@@ -67,6 +67,24 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.backupNoSpaceDesk,
   ),
   (
+    'commonPhoneFull',
+    (l) => l.commonPhoneFullShown,
+    (l) => l.commonPhoneFull,
+    (l) => l.commonPhoneFullDesk,
+  ),
+  (
+    'bridgesClockWrong',
+    (l) => l.bridgesClockWrongShown,
+    (l) => l.bridgesClockWrong,
+    (l) => l.bridgesClockWrongDesk,
+  ),
+  (
+    'bridgesClockWrongFix',
+    (l) => l.bridgesClockWrongFixShown,
+    (l) => l.bridgesClockWrongFix,
+    (l) => l.bridgesClockWrongFixDesk,
+  ),
+  (
     'backupMoveHiddenStay',
     (l) => l.backupMoveHiddenStayShown,
     (l) => l.backupMoveHiddenStay,
