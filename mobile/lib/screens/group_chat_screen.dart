@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import '../contact_name.dart';
+import '../widgets/paced_edit_scroll.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
@@ -6882,31 +6883,35 @@ class _Composer extends StatelessWidget {
                             onSend: onSend,
                             child: ShiftTapGuard(
                               controller: controller,
-                              child: TextField(
-                                textDirection: dir,
-                                inputFormatters: const [UnmarkedInput()],
+                              child: PacedEditScroll(
                                 controller: controller,
-                                focusNode: focusNode,
-                                enableIMEPersonalizedLearning: false,
-                                style:
-                                    HaloType.sans(
-                                      size: 14,
-                                      color: HaloColors.text,
-                                    ).copyWith(
-                                      locale: hanLocaleOf(controller.text),
+                                builder: (scroll) => TextField(
+                                  scrollController: scroll,
+                                  textDirection: dir,
+                                  inputFormatters: const [UnmarkedInput()],
+                                  controller: controller,
+                                  focusNode: focusNode,
+                                  enableIMEPersonalizedLearning: false,
+                                  style:
+                                      HaloType.sans(
+                                        size: 14,
+                                        color: HaloColors.text,
+                                      ).copyWith(
+                                        locale: hanLocaleOf(controller.text),
+                                      ),
+                                  cursorColor: HaloColors.amber,
+                                  decoration: InputDecoration(
+                                    hint: ComposerHint(l10n.groupChatMessage),
+                                    border: InputBorder.none,
+                                    isCollapsed: true,
+                                    contentPadding: EdgeInsets.symmetric(
+                                      vertical: onDesktop ? 15 : 12,
                                     ),
-                                cursorColor: HaloColors.amber,
-                                decoration: InputDecoration(
-                                  hint: ComposerHint(l10n.groupChatMessage),
-                                  border: InputBorder.none,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.symmetric(
-                                    vertical: onDesktop ? 15 : 12,
                                   ),
+                                  minLines: 1,
+                                  maxLines: 5,
+                                  onSubmitted: (_) => onSend(),
                                 ),
-                                minLines: 1,
-                                maxLines: 5,
-                                onSubmitted: (_) => onSend(),
                               ),
                             ),
                           ),

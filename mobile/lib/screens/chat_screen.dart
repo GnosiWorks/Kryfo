@@ -29,6 +29,7 @@ import '../picture_convert.dart' show photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
 import '../album.dart';
+import '../widgets/paced_edit_scroll.dart';
 import '../widgets/file_stack.dart';
 import '../widgets/spoiler_cover.dart';
 import '../show_in_chat.dart';
@@ -12048,50 +12049,54 @@ class _Composer extends StatelessWidget {
                     onSend: onSend,
                     child: ShiftTapGuard(
                       controller: controller,
-                      child: TextField(
+                      child: PacedEditScroll(
                         controller: controller,
-                        enableIMEPersonalizedLearning: false,
-                        focusNode: focusNode,
-                        textDirection: dir,
-                        inputFormatters: const [UnmarkedInput()],
-                        cursorColor: HaloColors.amber,
-                        style: HaloType.sans(
-                          size: 14,
-                        ).copyWith(locale: hanLocaleOf(controller.text)),
-                        minLines: 1,
-                        maxLines: 4,
-                        decoration: InputDecoration(
-                          hint: ComposerHint(l10n.chatMessage),
-                          // stickers sit inside the field: no width taken from the row
-                          suffixIcon: StickerButton(onTap: onStickers),
-                          suffixIconConstraints: const BoxConstraints(
-                            minWidth: 40,
-                            minHeight: 36,
-                          ),
-                          isDense: true,
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: onDesktop ? 16 : 14,
-                            vertical: onDesktop ? 13 : 10,
-                          ),
-                          filled: true,
-                          fillColor: HaloColors.surface2,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
-                            borderSide: BorderSide.none,
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
-                            borderSide: BorderSide.none,
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
-                            borderSide: BorderSide(
-                              color: HaloColors.amber,
-                              width: 0.5,
+                        builder: (scroll) => TextField(
+                          scrollController: scroll,
+                          controller: controller,
+                          enableIMEPersonalizedLearning: false,
+                          focusNode: focusNode,
+                          textDirection: dir,
+                          inputFormatters: const [UnmarkedInput()],
+                          cursorColor: HaloColors.amber,
+                          style: HaloType.sans(
+                            size: 14,
+                          ).copyWith(locale: hanLocaleOf(controller.text)),
+                          minLines: 1,
+                          maxLines: 4,
+                          decoration: InputDecoration(
+                            hint: ComposerHint(l10n.chatMessage),
+                            // stickers sit inside the field: no width taken from the row
+                            suffixIcon: StickerButton(onTap: onStickers),
+                            suffixIconConstraints: const BoxConstraints(
+                              minWidth: 40,
+                              minHeight: 36,
+                            ),
+                            isDense: true,
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: onDesktop ? 16 : 14,
+                              vertical: onDesktop ? 13 : 10,
+                            ),
+                            filled: true,
+                            fillColor: HaloColors.surface2,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide(
+                                color: HaloColors.amber,
+                                width: 0.5,
+                              ),
                             ),
                           ),
+                          onSubmitted: (_) => onSend(),
                         ),
-                        onSubmitted: (_) => onSend(),
                       ),
                     ),
                   ),
