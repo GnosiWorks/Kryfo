@@ -538,13 +538,12 @@ class _WelcomeScreenState extends State<_WelcomeScreen>
     // a short phone keeps the button in view with a smaller light and type
     final tight = MediaQuery.sizeOf(context).height < 720;
     final hero = tight ? 34.0 : 38.0;
-    // on a short phone, or at a large text size, the first connection's
-    // word waits by the button, where it is read before Begin. at a large
-    // one only its first line
+    // on a short phone the first connection's word waits by the button,
+    // where it is read before Begin, never on one turned on its side. at a
+    // large text size only its first line
     final third = l10n.onboardingTheFirstConnectionTakes;
     final big = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    // never on a phone turned on its side: its few lines are the button's
-    final byButton = (tight || big) && MediaQuery.sizeOf(context).height >= 560;
+    final byButton = tight && MediaQuery.sizeOf(context).height >= 560;
     return _StepPage(
       top: tight ? 12 : 20,
       cross: CrossAxisAlignment.start,
