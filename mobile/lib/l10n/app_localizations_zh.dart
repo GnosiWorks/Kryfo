@@ -1479,9 +1479,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatNoteSaved => '备注已保存';
 
   @override
-  String get chatClearThisConversation => '清空这段聊天记录？';
-
-  @override
   String get chatEveryMessageHereIs => '这里的每条消息都会从这部手机上清除。这只清除你这边的副本——不会动到对方的设备。';
 
   @override
@@ -13346,9 +13343,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatNoteSaved => '備註已儲存';
-
-  @override
-  String get chatClearThisConversation => '要清空這段對話嗎？';
 
   @override
   String get chatEveryMessageHereIs => '這裡的每則訊息都會從這支手機上抹除。這只會清空你的副本，不會動到對方的裝置。';

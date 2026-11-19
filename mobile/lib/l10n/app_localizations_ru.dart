@@ -1524,9 +1524,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatNoteSaved => 'Заметка сохранена';
 
   @override
-  String get chatClearThisConversation => 'Очистить эту переписку?';
-
-  @override
   String get chatEveryMessageHereIs => 'Все сообщения здесь будут стёрты с этого телефона. Очищается только твоя копия — устройство собеседника это не затрагивает.';
 
   @override

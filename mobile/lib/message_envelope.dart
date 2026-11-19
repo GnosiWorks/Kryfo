@@ -574,7 +574,8 @@ Future<String> wrapMessage(
   if (replyTo != null) body['q'] = replyTo;
   if (imageB64 != null) body['i'] = imageB64;
   if (unsend != null) body['un'] = unsend;
-  if (clear != null) body[kClearWire] = clear.toWire();
+  // kClearWire
+  if (clear != null) body['cl'] = clear.toWire();
   if (deliveredUid != null) body['dr'] = deliveredUid;
   if (need != null) body['nd'] = need.toJson();
   if (canResend) body['cr'] = 1;

@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:kryfo/zip_glance.dart';
 
 import 'package:kryfo/album.dart' show AlbumTag;
+import 'package:kryfo/clear_chat.dart' show ClearFrame;
 import 'package:kryfo/devchat/dev_frame.dart';
 import 'package:kryfo/file_drop.dart' show DropFrame, kDropHost;
 import 'package:kryfo/media_resend.dart' show NeedFrame;
@@ -109,6 +110,7 @@ final frameParams = <String, Object>{
   ),
   'imageB64': base64Encode(utf8.encode('jpeg bytes')),
   'unsend': 'uid0000prev',
+  'clear': const ClearFrame(id: 'uid0000clr', theirs: 'uid0000prev'),
   'pin': const PinFrame(targetUid: 'uid0000prev', pinned: true),
   'fileB64': base64Encode(utf8.encode('file bytes')),
   'fileName': 'notes.pdf',
@@ -170,6 +172,7 @@ final frameParams = <String, Object>{
 
 // the parameters whose frames never go to him
 const neverParams = {
+  'clear',
   'groupId',
   'groupControl',
   'roster',
@@ -202,6 +205,7 @@ Future<String> buildFrame(Set<String> on, {String m = 'hello marios'}) =>
       groupControl: _param(on, 'groupControl'),
       imageB64: _param(on, 'imageB64'),
       unsend: _param(on, 'unsend'),
+      clear: _param(on, 'clear'),
       pin: _param(on, 'pin'),
       fileB64: _param(on, 'fileB64'),
       fileName: _param(on, 'fileName'),

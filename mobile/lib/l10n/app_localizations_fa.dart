@@ -1494,9 +1494,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatNoteSaved => 'یادداشت ذخیره شد';
 
   @override
-  String get chatClearThisConversation => 'این گفت‌وگو خالی شود؟';
-
-  @override
   String get chatEveryMessageHereIs => 'همه‌ی پیام‌های این‌جا از این گوشی حذف می‌شوند. این کار فقط نسخه‌ی شما را خالی می‌کند و به دستگاه او دست نمی‌زند.';
 
   @override

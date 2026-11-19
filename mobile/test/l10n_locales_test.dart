@@ -635,7 +635,6 @@ final _calls = <_Call>[
   ('chatJustForYouNever', [], (l) => l.chatJustForYouNever),
   ('chatAQuietReminder', [], (l) => l.chatAQuietReminder),
   ('chatNoteSaved', [], (l) => l.chatNoteSaved),
-  ('chatClearThisConversation', [], (l) => l.chatClearThisConversation),
   ('chatEveryMessageHereIs', [], (l) => l.chatEveryMessageHereIs),
   ('chatClear', [], (l) => l.chatClear),
   ('chatBlockThisContact', [], (l) => l.chatBlockThisContact),

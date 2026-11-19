@@ -731,7 +731,6 @@ void main() {
     );
     expect(l.chatAQuietReminder, "A quiet reminder…");
     expect(l.chatNoteSaved, "Note saved");
-    expect(l.chatClearThisConversation, "Clear this conversation?");
     expect(
       l.chatEveryMessageHereIs,
       "Every message here is erased from this phone. This only clears your copy. It does not touch their device.",

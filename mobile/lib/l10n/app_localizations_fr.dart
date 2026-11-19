@@ -1494,9 +1494,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatNoteSaved => 'Note enregistrée';
 
   @override
-  String get chatClearThisConversation => 'Vider cette discussion ?';
-
-  @override
   String get chatEveryMessageHereIs => 'Chaque message ici est effacé de ce téléphone. Cela ne vide que votre copie. Cela ne touche pas à son appareil.';
 
   @override

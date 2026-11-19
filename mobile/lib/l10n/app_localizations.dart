@@ -2551,12 +2551,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear this conversation?'**
-  String get chatClearThisConversation;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Every message here is erased from this phone. This only clears your copy. It does not touch their device.'**
   String get chatEveryMessageHereIs;
 

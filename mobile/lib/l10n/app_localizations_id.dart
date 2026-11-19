@@ -1479,9 +1479,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatNoteSaved => 'Catatan disimpan';
 
   @override
-  String get chatClearThisConversation => 'Bersihkan obrolan ini?';
-
-  @override
   String get chatEveryMessageHereIs => 'Semua pesan di sini dihapus dari ponsel ini. Ini hanya membersihkan salinanmu. Tidak menyentuh perangkatnya.';
 
   @override

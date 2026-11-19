@@ -1479,9 +1479,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatNoteSaved => 'Đã lưu ghi chú';
 
   @override
-  String get chatClearThisConversation => 'Xóa hết tin nhắn ở đây?';
-
-  @override
   String get chatEveryMessageHereIs => 'Mọi tin nhắn ở đây sẽ bị xóa khỏi điện thoại này. Việc này chỉ xóa bản của bạn. Không động đến thiết bị của họ.';
 
   @override

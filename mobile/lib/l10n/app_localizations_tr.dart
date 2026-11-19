@@ -1495,9 +1495,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatNoteSaved => 'Not kaydedildi';
 
   @override
-  String get chatClearThisConversation => 'Bu sohbet temizlensin mi?';
-
-  @override
   String get chatEveryMessageHereIs => 'Buradaki her mesaj bu telefondan silinir. Bu yalnızca senin kopyanı temizler. Onun cihazına dokunmaz.';
 
   @override

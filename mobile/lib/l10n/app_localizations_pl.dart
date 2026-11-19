@@ -1527,9 +1527,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatNoteSaved => 'Notatka zapisana';
 
   @override
-  String get chatClearThisConversation => 'Wyczyścić tę rozmowę?';
-
-  @override
   String get chatEveryMessageHereIs => 'Każda wiadomość stąd zostanie usunięta z tego telefonu. To czyści tylko twoją kopię. Nie dotyka urządzenia drugiej osoby.';
 
   @override

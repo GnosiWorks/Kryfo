@@ -1969,10 +1969,6 @@
   "@chatNoteSaved": {
     "description": "screens/chat_screen.dart"
   },
-  "chatClearThisConversation": "Clear this conversation?",
-  "@chatClearThisConversation": {
-    "description": "screens/chat_screen.dart"
-  },
   "chatEveryMessageHereIs": "Every message here is erased from this phone. This only clears your copy. It does not touch their device.",
   "@chatEveryMessageHereIs": {
     "description": "screens/chat_screen.dart"

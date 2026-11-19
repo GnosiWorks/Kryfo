@@ -1554,9 +1554,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatNoteSaved => 'حُفظت الملاحظة';
 
   @override
-  String get chatClearThisConversation => 'إفراغ هذه المحادثة؟';
-
-  @override
   String get chatEveryMessageHereIs => 'تُمسح كل رسالة هنا من هذا الهاتف. هذا يُفرغ نسختك فقط، ولا يمسّ جهازه.';
 
   @override

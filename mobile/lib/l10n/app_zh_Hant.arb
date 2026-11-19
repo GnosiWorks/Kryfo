@@ -513,7 +513,6 @@
   "chatJustForYouNeverDesk": "只有你看得到。不會傳送，也不會離開這台電腦。",
   "chatAQuietReminder": "給自己的小提醒…",
   "chatNoteSaved": "備註已儲存",
-  "chatClearThisConversation": "要清空這段對話嗎？",
   "chatEveryMessageHereIs": "這裡的每則訊息都會從這支手機上抹除。這只會清空你的副本，不會動到對方的裝置。",
   "chatEveryMessageHereIsDesk": "這裡的每則訊息都會從這台電腦上抹除。這只會清空你的副本，不會動到對方的裝置。",
   "chatClear": "清空",
