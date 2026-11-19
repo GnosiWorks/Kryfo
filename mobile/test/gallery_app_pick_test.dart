@@ -217,7 +217,12 @@ void main() {
         'android/app/src/main/kotlin/app/kryfo/GalleryPick.kt',
       );
       expect(kt, contains('Intent.ACTION_PICK'));
-      expect(kt, contains('MediaStore.Images.Media.EXTERNAL_CONTENT_URI'));
+      expect(
+        kt,
+        contains(
+          'setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*")',
+        ),
+      );
       // copies go where the picker's go, so the same shred and sweeps take them
       expect(kt, contains('File(cache, UUID.randomUUID().toString())'));
       final main = sourceOf(

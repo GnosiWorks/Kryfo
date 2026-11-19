@@ -54,8 +54,9 @@ object GalleryPick {
     fun take(): Pending? = current
 
     fun intent(): Intent =
-        Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI).apply {
-            type = "image/*"
+        Intent(Intent.ACTION_PICK).apply {
+            // setType alone would drop the media store uri
+            setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*")
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         }
 
