@@ -26,6 +26,15 @@ void main() {
   String put(String name, List<int> bytes) =>
       (File(p.join(tmp.path, name))..writeAsBytesSync(bytes)).path;
 
+  // the shred runs on its own after the call: wait for it, not a fixed time
+  Future<bool> gone(Directory d) async {
+    final w = Stopwatch()..start();
+    while (d.existsSync() && w.elapsed < const Duration(seconds: 10)) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    return !d.existsSync();
+  }
+
   test('each file opens in the tool for what it is', () {
     final photo = File('test/fixtures/gallery_gps.jpg').readAsBytesSync();
     final video = File('test/fixtures/gopro_hero5_cut.mp4').readAsBytesSync();
@@ -88,8 +97,7 @@ void main() {
     final sent = tray.take();
     expect(File(made).existsSync(), isTrue);
     AttachTray.sent(sent);
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    expect(dir.existsSync(), isFalse);
+    expect(await gone(dir), isTrue);
   });
 
   test('a lock takes back what waits, and the files tools made', () async {
@@ -100,9 +108,8 @@ void main() {
     DeskTrays.of('c1|alice');
     lockState.openForTest(enabled: true);
     lockState.lock();
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(await gone(dir), isTrue);
     expect(DeskTrays.takeHandedOff('c1|alice'), isEmpty);
-    expect(dir.existsSync(), isFalse);
     // and while locked nothing is taken
     final other = put('y.age', [1]);
     DeskTrays.handOff('c1|alice', TrayHandoff.file(other));
