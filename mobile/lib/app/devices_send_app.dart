@@ -221,8 +221,10 @@ Future<bool?> _deviceSealHere(
       ownCopy: _ownSends && await _ownChatShared((id: peer, group: false)),
       // a contact whose devices never wrote to this one is not reached
       mustReach: true,
-      // a group's frame counts as gone once queued: no wait for it
-      settle: _groupFrame(framed) ? null : kDeviceSettleMost,
+      // a text of mine waits a moment for a relay, so a quick one shows
+      // sent at once; a group's frame or a file's slice counts as gone
+      // once queued and waits for nothing
+      settle: _textFrame(framed) ? kDeviceSettleMost : null,
     );
     return switch (await send.copiesOf(ident, who.c.identity, framed)) {
       DevCopies.relayed => true,
@@ -260,10 +262,14 @@ Future<bool> deviceReaches(String peer) async {
   }
 }
 
-bool _groupFrame(String framed) {
+bool _textFrame(String framed) {
   try {
     final j = jsonDecode(framed.substring(framed.indexOf(':') + 1));
-    return j is Map && j['g'] != null;
+    return j is Map &&
+        j['u'] is String &&
+        j['g'] == null &&
+        j['mid'] == null &&
+        j['ci'] == null;
   } catch (_) {
     return false;
   }
