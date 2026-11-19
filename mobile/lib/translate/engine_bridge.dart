@@ -20,11 +20,11 @@ typedef _S3 =
 
 DynamicLibrary _halo() => haloLibrary();
 
-// one call with string arguments; null when the engine has no such call
 // top level: a closure made in a member could take `this` to the isolate
 Future<String?> _installedOff(String lang, String dir) =>
     Isolate.run(() => _call(_halo(), 'HaloTranslateInstalled', [lang, dir]));
 
+// one call with string arguments; null when the engine has no such call
 String? _call(DynamicLibrary lib, String symbol, List<String> args) {
   final ps = [for (final a in args) a.toNativeUtf8()];
   try {
