@@ -125,16 +125,19 @@ void main() {
     }
   });
 
-  test('no guess for a language without packs, or one too unsure', () {
+  test('no guess for a language the app does not speak, or one too unsure', () {
     const cases = [
       // bulgarian, serbian, belarusian, kazakh
       'Благодаря, ще се видим утре',
       'Хвала, видимо се сутра ујутру',
       'Дзякуй, убачымся заўтра',
       'Рақмет, ертең кездесеміз',
-      // urdu, marathi
-      'آپ کیسے ہیں؟ کل ملتے ہیں',
+      // marathi, assamese, tigrinya, shan, pashto
       'तुम्ही कसे आहात? उद्या भेटूळ',
+      'আপুনি কেনে আছে? কাইলৈ লগ পাম, ধন্যবাদ ৰাতিপুৱা',
+      'ከመይ ኣለኻ? ጽባሕ ክንራኸብ ኢና ቐልጢፍካ ምጻእ',
+      'ႁဵတ်းသင်ႇ ယူႇလီ ၸဝ်ႈ ၶႃႈ မိူဝ်ႈၽုၵ်ႈ',
+      'ته څنګه یې؟ سبا به ګورو',
       // dutch, czech, swedish, romanian, hungarian
       'Hallo, ik zie je morgen op het station',
       'Děkuji, uvidíme se zítra ráno',
@@ -150,6 +153,20 @@ void main() {
     ];
     for (final s in cases) {
       expect(detectLanguage(s).lang, '', reason: s);
+    }
+  });
+
+  test('the languages the app speaks without packs are told by script', () {
+    const cases = {
+      'آپ کیسے ہیں؟ کل ملتے ہیں': 'ur',
+      'আপনি কেমন আছেন? কাল দেখা হবে': 'bn',
+      'နေကောင်းလား။ မနက်ဖြန် တွေ့ကြမယ်': 'my',
+      'እንዴት ነህ? ነገ እንገናኛለን': 'am',
+      'お元気ですか？明日また会いましょう': 'ja',
+      '잘 지내세요? 내일 만나요': 'ko',
+    };
+    for (final e in cases.entries) {
+      expect(detectLanguage(e.key).lang, e.value, reason: e.key);
     }
   });
 

@@ -97,7 +97,13 @@ class _TranslatedBodyState extends State<TranslatedBody> {
         final m = chat.of(key, text);
         final now = chat.offerAt(key, text, offers: widget.offers);
         final o = now == null ? null : (m.offer ?? now);
-        if (o == null && !_hadFoot) return widget.original;
+        // no pack for its language yet: said under the newest one only
+        final later = o == null && widget.offers ? chat.notYet(text) : null;
+        final came = widget.came;
+        final laterHere =
+            later != null &&
+            (came == null || chat.offerHere(baseLang(later), key, came));
+        if (o == null && !laterHere && !_hadFoot) return widget.original;
         _hadFoot = true;
         if (o != null &&
             widget.offers &&
@@ -135,7 +141,6 @@ class _TranslatedBodyState extends State<TranslatedBody> {
             : packLangs.length == 1 && packLangs.first != baseLang(o.seen)
             ? langName(packLangs.first)
             : langName(o.seen);
-        final came = widget.came;
         // a pack to fetch first: said once per language, not per message
         final here =
             o == null ||
@@ -144,7 +149,13 @@ class _TranslatedBodyState extends State<TranslatedBody> {
             came == null ||
             chat.offerHere(o.from, key, came);
         final Widget? foot = o == null
-            ? null
+            ? (laterHere
+                  ? _Foot(
+                      key: const ValueKey('tr-not-yet'),
+                      icon: true,
+                      lead: l10n.translateLineNotYet(langName(later)),
+                    )
+                  : null)
             : switch (m.phase) {
                 MsgPhase.shown => _Foot(
                   onAmber: widget.onAmber,

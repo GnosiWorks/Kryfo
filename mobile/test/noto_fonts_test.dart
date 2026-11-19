@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the arabic subsets cover the spacing, punctuation, digits and direction
-// marks arabic and persian text uses, and the devanagari one every letter
-// hindi's strings use. reads the cmaps of the committed fonts, so a
+// marks arabic and persian text uses and urdu's letters, and each other
+// script's font every letter its language's strings use. reads the cmaps of the committed fonts, so a
 // re-subset (assets/fonts/noto-subset.sh) cannot drop one.
 import 'dart:convert';
 import 'dart:io';
@@ -109,6 +109,54 @@ void main() {
               if (!m.contains(c)) _hex(c),
         ];
         expect(missing.join(' '), isEmpty);
+      }
+    });
+  }
+
+  test('the arabic subsets have urdu\'s letters', () {
+    for (final f in _fonts) {
+      final maps = _unicodeMaps(File('assets/fonts/$f').readAsBytesSync());
+      for (final m in maps) {
+        // ٹ ڈ ڑ ں ھ ہ ۂ ے ۓ and the urdu full stop
+        expect(
+          [
+            for (final c in 'ٹڈڑںھہۂےۓ۔'.runes)
+              if (!m.contains(c)) _hex(c),
+          ],
+          isEmpty,
+          reason: f,
+        );
+      }
+    }
+  });
+
+  // each script's font has every letter its language's strings use, and no
+  // latin
+  for (final (font, lang, lo, hi) in const [
+    ('NotoSansBengali-Kryfo.ttf', 'bn', 0x0980, 0x09FF),
+    ('NotoSansMyanmar-Kryfo.ttf', 'my', 0x1000, 0x109F),
+    ('NotoSansEthiopic-Kryfo.ttf', 'am', 0x1200, 0x139F),
+    ('NotoSansJP-Kryfo.ttf', 'ja', 0x2E80, 0xFFFF),
+    ('NotoSansKR-Kryfo.ttf', 'ko', 0x2E80, 0xFFFF),
+  ]) {
+    test('$font has every letter the $lang strings use', () {
+      final maps = _unicodeMaps(File('assets/fonts/$font').readAsBytesSync());
+      final arb =
+          jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
+              as Map<String, dynamic>;
+      final used = {
+        for (final v in arb.values.whereType<String>())
+          for (final c in v.runes)
+            // variation selectors pick the emoji form, the emoji font draws them
+            if (c >= lo && c <= hi && (c < 0xFE00 || c > 0xFE0F)) c,
+      };
+      expect(maps, isNotEmpty);
+      for (final m in maps) {
+        expect([
+          for (final c in used)
+            if (!m.contains(c)) _hex(c),
+        ], isEmpty);
+        expect(m.contains(0x41), isFalse);
       }
     });
   }

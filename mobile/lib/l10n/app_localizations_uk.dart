@@ -7208,6 +7208,24 @@ class AppLocalizationsUk extends AppLocalizations {
   String get languageNamePl => 'Польська';
 
   @override
+  String get languageNameJa => 'Японська';
+
+  @override
+  String get languageNameKo => 'Корейська';
+
+  @override
+  String get languageNameBn => 'Бенгальська';
+
+  @override
+  String get languageNameMy => 'Бірманська';
+
+  @override
+  String get languageNameUr => 'Урду';
+
+  @override
+  String get languageNameAm => 'Амхарська';
+
+  @override
   String get languageLaterLine => 'Мову можна будь-коли змінити в налаштуваннях.';
 
   @override
@@ -11170,6 +11188,11 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return 'Чекає на Wi-Fi · $language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return 'Переклад повідомлень поки недоступний · $language';
   }
 
   @override

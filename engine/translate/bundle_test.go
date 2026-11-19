@@ -346,7 +346,7 @@ func TestFetchBundleUnknownLanguage(t *testing.T) {
 
 func TestPinnedLangsAndSizes(t *testing.T) {
 	m, _ := Pinned()
-	want := "ar de es fa fr hi id it pl pt ru tr uk vi zh zh_hant"
+	want := "ar bn de es fa fr hi id it ja ko pl pt ru tr uk ur vi zh zh_hant"
 	if l := strings.Join(m.Langs(), " "); l != want {
 		t.Fatalf("langs %v", l)
 	}

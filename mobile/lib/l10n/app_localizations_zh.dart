@@ -7066,6 +7066,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get languageNamePl => '波兰语';
 
   @override
+  String get languageNameJa => '日语';
+
+  @override
+  String get languageNameKo => '韩语';
+
+  @override
+  String get languageNameBn => '孟加拉语';
+
+  @override
+  String get languageNameMy => '缅甸语';
+
+  @override
+  String get languageNameUr => '乌尔都语';
+
+  @override
+  String get languageNameAm => '阿姆哈拉语';
+
+  @override
   String get languageLaterLine => '你随时可以在设置里更改。';
 
   @override
@@ -10981,6 +10999,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return '等待 Wi-Fi 以下载$language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return '暂不支持翻译$language消息';
   }
 
   @override
@@ -18918,6 +18941,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get languageNamePl => '波蘭文';
 
   @override
+  String get languageNameJa => '日文';
+
+  @override
+  String get languageNameKo => '韓文';
+
+  @override
+  String get languageNameBn => '孟加拉文';
+
+  @override
+  String get languageNameMy => '緬甸文';
+
+  @override
+  String get languageNameUr => '烏爾都文';
+
+  @override
+  String get languageNameAm => '阿姆哈拉文';
+
+  @override
   String get languageLaterLine => '你隨時可以在設定中更改。';
 
   @override
@@ -22715,6 +22756,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String translateLineWaitsWifi(Object language) {
     return '等待 Wi-Fi 以下載$language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return '暫不支援翻譯$language訊息';
   }
 
   @override

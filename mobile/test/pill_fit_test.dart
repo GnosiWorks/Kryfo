@@ -25,6 +25,11 @@ Future<void> _loadFonts() async {
     'Noto Sans Vietnamese': ['NotoSans-Vietnamese.ttf'],
     'Noto Sans Arabic': ['NotoSansArabic-Kryfo.ttf'],
     'Noto Sans Devanagari': ['NotoSansDevanagari-Kryfo.ttf'],
+    'Noto Sans Bengali': ['NotoSansBengali-Kryfo.ttf'],
+    'Noto Sans Myanmar': ['NotoSansMyanmar-Kryfo.ttf'],
+    'Noto Sans Ethiopic': ['NotoSansEthiopic-Kryfo.ttf'],
+    'Noto Sans JP': ['NotoSansJP-Kryfo.ttf'],
+    'Noto Sans KR': ['NotoSansKR-Kryfo.ttf'],
     'Instrument Sans': ['InstrumentSans.ttf'],
   };
   for (final e in families.entries) {
@@ -54,7 +59,7 @@ void main() {
         t,
       ) async {
         setL10nLocale(locale);
-        final rtl = const {'ar', 'fa'}.contains(locale.languageCode);
+        final rtl = const {'ar', 'fa', 'ur'}.contains(locale.languageCode);
         for (final kind in LinkKind.values) {
           final v = LinkView(
             kind: kind,

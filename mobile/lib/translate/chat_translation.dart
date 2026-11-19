@@ -392,6 +392,13 @@ class ChatTranslation extends ChangeNotifier {
     return (offers ? offer(text) : null) ?? _asked[key];
   }
 
+  // the language of a foreign message no pack reads yet, or null
+  String? notYet(String text) {
+    if (text.trim().isEmpty || hub.locked || !hub.on) return null;
+    if (!wordyEnough(text)) return null;
+    return hub.notYetOf(_guesses[text] ??= hub.guess(text), text);
+  }
+
   bool shown(String key, [String? text]) =>
       of(key, text).phase == MsgPhase.shown;
 

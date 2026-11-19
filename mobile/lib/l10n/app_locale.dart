@@ -31,11 +31,17 @@ const kLanguageNames = <String, String>{
   'tr': 'Türkçe',
   'zh': '简体中文',
   'zh_Hant': '繁體中文',
+  'ja': '日本語',
+  'ko': '한국어',
   'vi': 'Tiếng Việt',
   'id': 'Bahasa Indonesia',
   'hi': 'हिन्दी',
+  'bn': 'বাংলা',
+  'my': 'မြန်မာ',
+  'am': 'አማርኛ',
   'fa': 'فارسی',
   'ar': 'العربية',
+  'ur': 'اردو',
 };
 
 /// the languages there are files for, in the sheet's order

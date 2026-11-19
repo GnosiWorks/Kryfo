@@ -89,7 +89,8 @@ void main() {
 
   test('unsure, mixed or modelless guesses are left alone', () {
     expect(_offer('ok'), isNull);
-    expect(_offer('明天のミーティングは何時ですか'), isNull);
+    // amharic: no model
+    expect(_offer('ሰላም ነህ? ነገ እንገናኛለን በቤቱ ውስጥ'), isNull);
     expect(isForeign(const LangGuess('zh', 0.5), {'en'}), isFalse);
     expect(isForeign(const LangGuess('zh', 0.9), {'en'}), isTrue);
     expect(isForeign(LangGuess.none, {'en'}), isFalse);
@@ -171,8 +172,8 @@ void main() {
     expect([for (final b in _cat.packs) b.id]..sort(), ids..sort());
     // every app language both ways; traditional chinese not apart
     expect(_cat.languages.toSet(), {
-      'ar', 'de', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'pl', 'pt', 'ru', //
-      'tr', 'uk', 'vi', 'zh',
+      'ar', 'bn', 'de', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'ja', 'ko', //
+      'pl', 'pt', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh',
     });
     for (final l in _cat.languages) {
       expect(_cat.waysOf(l), LangWays.both, reason: l);

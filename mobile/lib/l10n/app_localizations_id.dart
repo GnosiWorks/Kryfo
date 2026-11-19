@@ -7066,6 +7066,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get languageNamePl => 'Bahasa Polandia';
 
   @override
+  String get languageNameJa => 'Jepang';
+
+  @override
+  String get languageNameKo => 'Korea';
+
+  @override
+  String get languageNameBn => 'Bahasa Bengali';
+
+  @override
+  String get languageNameMy => 'Myanmar';
+
+  @override
+  String get languageNameUr => 'Bahasa Urdu';
+
+  @override
+  String get languageNameAm => 'Amharik';
+
+  @override
   String get languageLaterLine => 'Kamu bisa mengubahnya kapan saja di pengaturan.';
 
   @override
@@ -10981,6 +10999,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String translateLineWaitsWifi(Object language) {
     return 'Menunggu Wi-Fi untuk mengunduh $language';
+  }
+
+  @override
+  String translateLineNotYet(Object language) {
+    return 'Terjemahan pesan belum tersedia untuk $language';
   }
 
   @override
