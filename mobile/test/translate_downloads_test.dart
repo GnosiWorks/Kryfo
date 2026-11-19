@@ -152,6 +152,14 @@ void main() {
     expect(dl.of('zh').fail, DlFail.badFile);
   });
 
+  test('fast, its direct way blocked and tor never up: no tor', () async {
+    await dl.start('zh');
+    expect(dl.of('zh').fail, isNull);
+    be.status = const FetchStatus('failed', kind: 'tor');
+    await until(() => dl.of('zh').phase == DlPhase.failed);
+    expect(dl.of('zh').fail, DlFail.noTor);
+  });
+
   test('a part download left from before reads as paused', () async {
     be.disk = 1234;
     await dl.refresh('zh');

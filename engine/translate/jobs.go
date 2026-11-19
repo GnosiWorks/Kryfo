@@ -17,8 +17,9 @@ const (
 )
 
 // Status is one download as the app sees it. Kind sorts a failure for the
-// words the app shows: "hash" for a file that did not match its pin,
-// "net" for everything a retry may get past.
+// words the app shows: "hash" for a file that did not match its pin, "tor"
+// for a download that waited for tor and tor never came, "net" for
+// everything else a retry may get past.
 type Status struct {
 	State string `json:"state"`
 	Done  int64  `json:"done"`
@@ -78,6 +79,8 @@ func (j *Jobs) Start(key string, fn func(ctx context.Context, prog Progress) err
 			jb.st.Kind = "net"
 			if errors.Is(err, ErrHash) || errors.Is(err, ErrSize) {
 				jb.st.Kind = "hash"
+			} else if errors.Is(err, ErrNoTor) {
+				jb.st.Kind = "tor"
 			}
 		}
 	}()

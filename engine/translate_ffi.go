@@ -2,9 +2,11 @@
 package main
 
 // offline translation's side of the engine: the pinned models and their
-// download. the download goes over tor and nothing else, whatever the send
-// mode, each one under a socks name of its own so two languages fetched on
-// different days do not share a circuit. the models run in a separate
+// download. on private the download goes over tor and nothing else, each
+// one under a socks name of its own so two languages fetched on different
+// days do not share a circuit. on fast it comes straight from our relay's
+// clearnet copy of the same files, and over tor to the onion when that is
+// blocked. the pins are the same either way. the models run in a separate
 // library (translate/native), not here.
 
 import "C"
@@ -15,9 +17,11 @@ import (
 	"crypto/tls"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"sync"
 	"time"
@@ -31,6 +35,17 @@ var translateDial = func(name string) (dialFn, error) { return updateDial(name) 
 
 // nil, the system's roots; tests trust their own server
 var translateTLS *tls.Config
+
+// fast's way to the packs: the onion mirror's files, served on clearnet by
+// the same relay. never asked on private
+var translateClearBase = "https://relay.kryfo.app/models/"
+
+// how a direct download dials; tests count it and stand their own in
+var translateDirectDial dialFn = (&net.Dialer{Timeout: 15 * time.Second, KeepAlive: 30 * time.Second}).DialContext
+
+// on fast, a direct route that brought no chunk for this long hands the
+// download to tor: clearnet is blocked, or our relay is down
+var translateDirectGiveUp = time.Minute
 
 // how a download gets past a slow or cut circuit. a request ends when no
 // byte came for translateStall (a whole-request cap cut every chunk slower
@@ -150,6 +165,12 @@ func translateFetch(lang, dir string) string {
 	if len(m.Bundle(lang)) == 0 {
 		return "error: no models for " + lang
 	}
+	if currentMode() != modePrivate {
+		translateJobs.Start(lang, func(ctx context.Context, prog translate.Progress) error {
+			return translateFast(ctx, m, lang, dir, prog)
+		})
+		return "ok"
+	}
 	c, err := translateClient()
 	if err != nil {
 		return fmt.Sprintf("error: tor: %v", err)
@@ -160,8 +181,85 @@ func translateFetch(lang, dir string) string {
 	return "ok"
 }
 
-// the first lane takes first, already dialled; every other lane and every
-// fresh circuit gets a client of its own
+// fast: straight from the clearnet copy, then over tor to the onion when
+// that brought nothing for translateDirectGiveUp. both serve the same
+// bundle, so tor goes on from the chunks direct brought. wrong bytes are
+// refused, not fetched again the other way. tor is asked for only then
+func translateFast(ctx context.Context, m *translate.Manifest, lang, dir string, prog translate.Progress) error {
+	direct := *m
+	direct.Base = translateClearBase
+	dctx, stop := context.WithCancel(ctx)
+	c := translateDirectClient()
+	err := translate.FetchBundleWith(dctx, translateDirectFetcher(c, stop), &direct, lang, dir, prog)
+	stop()
+	c.CloseIdleConnections()
+	switch {
+	case err == nil:
+		return nil
+	case ctx.Err() != nil:
+		return ctx.Err()
+	case errors.Is(err, translate.ErrHash), errors.Is(err, translate.ErrSize):
+		return err
+	}
+	if currentMode() == modePrivate {
+		log.Printf("translate: back on private, the download goes over tor")
+	} else {
+		log.Printf("translate: direct route ended (%s), the download goes over tor", translate.Why(err))
+	}
+	// no tor up yet: the lanes wait for it, as a private download does
+	first, _ := translateClient()
+	return translate.FetchBundleWith(ctx, translateFetcher(first), m, lang, dir, prog)
+}
+
+// a plain client for fast's downloads: no proxy, no redirect, no whole
+// request cap (a slow chunk is cut by the fetcher's own stall timer)
+func translateDirectClient() *http.Client {
+	return &http.Client{
+		Transport: &http.Transport{
+			DialContext:           translateDirectDial,
+			TLSClientConfig:       translateTLS,
+			TLSHandshakeTimeout:   15 * time.Second,
+			ResponseHeaderTimeout: 30 * time.Second,
+			MaxIdleConnsPerHost:   translateLanes,
+		},
+		CheckRedirect: noRedirect,
+	}
+}
+
+// fast's lanes all on c. each request looks at the mode first: a switch to
+// private ends the direct route at once, nothing more leaves on clearnet
+func translateDirectFetcher(c *http.Client, stop context.CancelFunc) translate.Fetcher {
+	get := translate.HTTPGetter(c)
+	guarded := func(ctx context.Context, url string, off, n int64) (io.ReadCloser, int64, error) {
+		if currentMode() == modePrivate {
+			stop()
+			return nil, 0, context.Canceled
+		}
+		return get(ctx, url, off, n)
+	}
+	return translate.Fetcher{
+		Lanes:    translateLanes,
+		Retry:    true,
+		Wait:     translateWait,
+		GiveUp:   translateDirectGiveUp,
+		Stall:    translateStall,
+		ChunkMax: translateChunkMax,
+		Lane: func() (translate.Getter, func()) {
+			return guarded, nil
+		},
+		Log: func(s translate.Stop) {
+			if s.Wait == 0 {
+				log.Printf("translate: direct download stopped (%s) at %d MiB, lane %d, try %d, ended", s.Why, s.At>>20, s.Lane, s.Try)
+				return
+			}
+			log.Printf("translate: direct download stopped (%s) at %d MiB, lane %d, try %d, again in %v", s.Why, s.At>>20, s.Lane, s.Try, s.Wait.Round(time.Second))
+		},
+	}
+}
+
+// the first lane takes first, already dialled (nil: none yet); every other
+// lane and every fresh circuit gets a client of its own. with tor not up,
+// a lane's requests fail as no tor and wait for it
 func translateFetcher(first *http.Client) translate.Fetcher {
 	var lmu sync.Mutex
 	return translate.Fetcher{
@@ -181,7 +279,7 @@ func translateFetcher(first *http.Client) translate.Fetcher {
 				var err error
 				if c, err = translateClient(); err != nil {
 					return func(context.Context, string, int64, int64) (io.ReadCloser, int64, error) {
-						return nil, 0, err
+						return nil, 0, fmt.Errorf("%w: %v", translate.ErrNoTor, err)
 					}, nil
 				}
 			}
