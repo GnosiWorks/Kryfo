@@ -177,6 +177,8 @@ Future<SendSheetResult?> showSendSheet(
   required Future<List<SendPick>> Function() pickGallery,
   required Future<List<SendPick>> Function() pickFiles,
   required Future<List<SendPick>> Function() recent,
+  // the phone's own gallery app, for a photo the picker cannot load
+  Future<List<SendPick>> Function()? pickPhoneGallery,
   List<SendShortcut> shortcuts = const [],
   SendTab start = SendTab.gallery,
   // the gallery tab's name: "Pictures" on a computer
@@ -195,6 +197,7 @@ Future<SendSheetResult?> showSendSheet(
       pickGallery: pickGallery,
       pickFiles: pickFiles,
       recent: recent,
+      pickPhoneGallery: pickPhoneGallery,
       shortcuts: shortcuts,
       start: start,
       galleryLabel: galleryLabel,
@@ -209,6 +212,7 @@ class SendSheet extends StatefulWidget {
   final Future<List<SendPick>> Function() pickGallery;
   final Future<List<SendPick>> Function() pickFiles;
   final Future<List<SendPick>> Function() recent;
+  final Future<List<SendPick>> Function()? pickPhoneGallery;
   final List<SendShortcut> shortcuts;
   final SendTab start;
   final String? galleryLabel;
@@ -220,6 +224,7 @@ class SendSheet extends StatefulWidget {
     required this.pickGallery,
     required this.pickFiles,
     required this.recent,
+    this.pickPhoneGallery,
     this.shortcuts = const [],
     this.start = SendTab.gallery,
     this.galleryLabel,
@@ -262,6 +267,8 @@ class SendSheetState extends State<SendSheet> {
   final _names = <SendPick, String>{};
   final _spoilers = <SendPick>{};
   bool _picking = false;
+  // the gallery app is the one open: its row spins, not the picker's
+  bool _pickingPhone = false;
   bool _sent = false;
   final _caption = TextEditingController();
   VoidCallback? _unguard;
@@ -307,11 +314,14 @@ class SendSheetState extends State<SendSheet> {
     super.dispose();
   }
 
-  Future<void> _pick(SendTab tab) async {
+  Future<void> _pick(SendTab tab, {bool phone = false}) async {
     if (_picking) return;
     _picking = true;
+    if (phone) setState(() => _pickingPhone = true);
     try {
-      final picked = await (tab == SendTab.gallery
+      final picked = await (phone
+          ? widget.pickPhoneGallery!()
+          : tab == SendTab.gallery
           ? widget.pickGallery()
           : widget.pickFiles());
       // a photo picked as a file is a photo here too: its thumb, its spoiler
@@ -331,6 +341,7 @@ class SendSheetState extends State<SendSheet> {
       });
     } finally {
       _picking = false;
+      if (phone && mounted) setState(() => _pickingPhone = false);
     }
   }
 
@@ -436,9 +447,12 @@ class SendSheetState extends State<SendSheet> {
     };
     final compact = _chosen.isEmpty && listed.isEmpty && _tab != SendTab.recent;
     final short =
-        (_tab == SendTab.gallery && widget.shortcuts.isNotEmpty
-                ? 330.0
-                : 250.0) *
+        ((_tab == SendTab.gallery && widget.shortcuts.isNotEmpty
+                    ? 330.0
+                    : 250.0) +
+                (_tab == SendTab.gallery && widget.pickPhoneGallery != null
+                    ? 60.0
+                    : 0.0)) *
             mq.textScaler.scale(10) /
             10 +
         mq.padding.bottom;
@@ -611,9 +625,20 @@ class SendSheetState extends State<SendSheet> {
             _BigPick(
               icon: Icons.photo_library_outlined,
               label: l10n.sendSheetChoosePhotos,
-              busy: _picking,
+              busy: _picking && !_pickingPhone,
+              off: _picking,
               onTap: () => _pick(SendTab.gallery),
             ),
+            if (widget.pickPhoneGallery != null) ...[
+              const SizedBox(height: 8),
+              _BigPick(
+                icon: Icons.photo_outlined,
+                label: l10n.sendSheetOpenInGallery,
+                busy: _pickingPhone,
+                off: _picking,
+                onTap: () => _pick(SendTab.gallery, phone: true),
+              ),
+            ],
           ],
           items: _gallery,
           empty: null,
@@ -709,12 +734,15 @@ class _BigPick extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool busy;
+  // another pick is open: no tap, no spinner
+  final bool? off;
   final VoidCallback onTap;
   const _BigPick({
     required this.icon,
     required this.label,
     required this.busy,
     required this.onTap,
+    this.off,
   });
 
   @override
@@ -724,7 +752,7 @@ class _BigPick extends StatelessWidget {
     excludeSemantics: true,
     child: PressScale(
       scale: 0.98,
-      onTap: busy ? null : onTap,
+      onTap: (off ?? busy) ? null : onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
