@@ -81,7 +81,7 @@ run_rust() {
 			cargo test --offline --lib "tests_fuzz::$name" -- --exact --nocapture \
 			>"$log/rust-$name.log" 2>&1)
 		rc=$?
-		grep -E "rounds|test result|panicked" "$log/rust-$name.log" | sed 's/^/    /' | tee -a "$log/summary.txt"
+		grep -aE "rounds|test result|panicked" "$log/rust-$name.log" | sed 's/^/    /' | tee -a "$log/summary.txt"
 		[ $rc -ne 0 ] && { note "FAIL rust $name"; echo 1 >>"$log/.fails"; }
 	done
 }
@@ -95,7 +95,7 @@ run_dart() {
 			flutter test "test/fuzz/${f}_fuzz_test.dart" -r expanded \
 			>"$log/dart-$f.log" 2>&1)
 		rc=$?
-		grep -E "rounds|All tests|Some tests|\[E\]" "$log/dart-$f.log" | sed 's/^/    /' | tee -a "$log/summary.txt"
+		grep -aE "rounds|All tests|Some tests|\[E\]" "$log/dart-$f.log" | sed 's/^/    /' | tee -a "$log/summary.txt"
 		[ $rc -ne 0 ] && { note "FAIL dart $f"; echo 1 >>"$log/.fails"; }
 	done
 }

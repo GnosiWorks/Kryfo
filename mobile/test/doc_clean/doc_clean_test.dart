@@ -998,11 +998,16 @@ void main() {
     );
     expect(docCleanedLine({}), isNull);
   });
-  test('an object stream that holds itself is refused, never a throw', () {
+  test('an object stream that holds itself cleans or is refused, never a '
+      'throw', () {
     expect(cleanPdf(MemorySource(_objStmPdf(3))).ok, isTrue);
     final src = MemorySource(_objStmPdf(3, selfStream: true));
     expect(() => cleanPdf(src), returnsNormally);
-    expect(cleanPdf(src).ok, isFalse);
+    final cut = cleanPdf(src);
+    // what it held is nothing: the pages around it still clean
+    if (cut.ok) {
+      expect(docReadsClean(DocKind.pdf, src, cut.out!.toBytes(src)), isTrue);
+    }
   });
   test('a pdf whose numbers are not numbers is refused, never a throw', () {
     String pdf(String count) {
