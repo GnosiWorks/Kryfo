@@ -291,3 +291,93 @@ func TestLineBreaksAreNoWrap(t *testing.T) {
 		}
 	}
 }
+
+// a well formed wrap to rcvPk around a well signed seal whose own content
+// is junk: only the receive address is needed to write one
+func sealOfJunk(t *testing.T, rcvPk, junk string) nostr2.Event {
+	t.Helper()
+	sk := strings.Repeat("33", 32)
+	seal := nostr2.Event{Kind: 13, CreatedAt: nostr2.Timestamp(1_800_000_000), Content: junk, Tags: nostr2.Tags{}}
+	if err := seal.Sign(sk); err != nil {
+		t.Fatal(err)
+	}
+	wk := strings.Repeat("44", 32)
+	ck, err := nip44.GenerateConversationKey(rcvPk, wk)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ct, err := nip44.Encrypt(seal.String(), ck)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gw := nostr2.Event{Kind: 1059, CreatedAt: seal.CreatedAt, Content: ct, Tags: nostr2.Tags{{"p", rcvPk}}}
+	if err := gw.Sign(wk); err != nil {
+		t.Fatal(err)
+	}
+	return gw
+}
+
+// the same line breaks one layer down, in the seal: every opener refuses
+// them too
+func TestSealOfLineBreaksIsNoWrap(t *testing.T) {
+	me, _ := xidFromPrivHex(strings.Repeat("11", 32))
+	peer, _ := xidFromPrivHex(strings.Repeat("22", 32))
+	p := phonePair(me, peer.pub, bytes.Repeat([]byte{5}, 32))
+	fcSk, fcPk, _ := nip17FirstContactKeysAs(me, 1)
+	_, v4Pk, _ := v4RcvAddress(p)
+	_, opnPk, _ := devOpenerRcv(p)
+	_, nipPk, _ := nip17RcvAddressAs(me, peer.pub)
+	for _, junk := range []string{strings.Repeat("\r", 132), strings.Repeat("\n", 200), strings.Repeat("\r\n", 70)} {
+		if _, _, err := v4UnwrapStamped(p, sealOfJunk(t, v4Pk, junk)); err == nil {
+			t.Fatal("v4 took it")
+		}
+		if _, _, err := devOpenerUnwrapStamped(p, sealOfJunk(t, opnPk, junk)); err == nil {
+			t.Fatal("the opener address took it")
+		}
+		if _, err := nip17UnwrapAs(me, peer.pub, sealOfJunk(t, nipPk, junk)); err == nil {
+			t.Fatal("nip17 took it")
+		}
+		if _, _, _, err := nip17UnwrapFirstContactWithStamped(fcSk, sealOfJunk(t, fcPk, junk)); err == nil {
+			t.Fatal("first contact took it")
+		}
+	}
+}
+
+// a link event signed by the link's own key, so the opener gets as far as
+// its content
+func TestSignedLinkOfLineBreaksIsNoLink(t *testing.T) {
+	var seed [32]byte
+	copy(seed[:], bytes.Repeat([]byte{6}, 32))
+	sk, pk, err := linkKeys(seed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, junk := range []string{strings.Repeat("\n", 200), strings.Repeat("\r\n", 70)} {
+		e2 := nostr2.Event{Kind: 1059, CreatedAt: nostr2.Timestamp(1_800_000_000), Content: junk, Tags: nostr2.Tags{{"p", pk}}}
+		var ev nostr.Event
+		if e2.Sign(sk) != nil || easyjson.Unmarshal([]byte(e2.String()), &ev) != nil {
+			t.Fatal("no link event")
+		}
+		if !ev.CheckID() || !ev.VerifySignature() {
+			t.Fatal("the link event does not check")
+		}
+		if _, ok := linkEventOpen(seed, ev); ok {
+			t.Fatal("a link took it")
+		}
+	}
+}
+
+// an opener that falls over gives an error and nothing else
+func TestUnwrapGuardedTakesAFall(t *testing.T) {
+	out, err := unwrapGuarded(func() (string, error) {
+		var b []byte
+		return string(b[0:1]), nil
+	})
+	if err == nil || out != "" {
+		t.Fatalf("got %q, %v", out, err)
+	}
+	out, err = unwrapGuarded(func() (string, error) { return "ok", nil })
+	if err != nil || out != "ok" {
+		t.Fatalf("got %q, %v", out, err)
+	}
+}
