@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "Kiểm tra ảnh này",
   "shareCheckVideo": "Kiểm tra video này",
   "shareSendCleanLine": "Thông tin ẩn được gỡ trước",
-  "shareCheckLine": "Nhờ họ đọc to 4 từ mà Kryfo của họ hiện. Đây là của bạn.",
+  "shareCheckLine": "Xem nó chứa gì, ngay trên điện thoại này",
   "shareFileOverLimit": "Tệp có thể đến {max}. Tệp này lớn hơn.",
-  "shareSendFile": "Gửi tệp ứng dụng",
+  "shareSendFile": "Gửi tệp này?",
   "shareSendFiles": "{count, plural, other{Gửi {count} tệp này?}}",
   "sharePhotoTooBig": "Ảnh này nặng {size}. Kryfo chuẩn bị ảnh đến {max}.",
   "sharePhotoOverLimit": "Đã thu nhỏ, ảnh này vẫn nặng {size}. Tệp trong cuộc trò chuyện này có thể đến {max}.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "So sánh lại",
   "shareRxRedHead": "Bản này không do Kryfo ký",
   "shareRxRedLine": "4 từ của nó không phải của Kryfo. Đừng dùng. Hãy xóa và lấy Kryfo lại.",
-  "shareRxRedCard": "Các từ của Kryfo là {words}, trên mọi bản từ F-Droid, GitHub và kryfo.app."
+  "shareRxRedCard": "Các từ của Kryfo là {words}, trên mọi bản từ F-Droid, GitHub và kryfo.app.",
+  "shareAppFile": "Gửi tệp ứng dụng",
+  "shareWordsAskLine": "Nhờ họ đọc to 4 từ mà Kryfo của họ hiện. Đây là của bạn."
 }

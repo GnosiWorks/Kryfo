@@ -8178,7 +8178,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareSendCleanLine => 'Detail tersembunyinya dihapus dulu';
 
   @override
-  String get shareCheckLine => 'Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.';
+  String get shareCheckLine => 'Lihat isinya, langsung di ponsel ini';
 
   @override
   String shareFileOverLimit(String max) {
@@ -8186,7 +8186,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get shareSendFile => 'Kirim file aplikasi';
+  String get shareSendFile => 'Kirim file ini?';
 
   @override
   String shareSendFiles(int count) {
@@ -12354,4 +12354,10 @@ class AppLocalizationsId extends AppLocalizations {
   String shareRxRedCard(String words) {
     return 'Kata-kata Kryfo adalah $words, di setiap salinan dari F-Droid, GitHub, dan kryfo.app.';
   }
+
+  @override
+  String get shareAppFile => 'Kirim file aplikasi';
+
+  @override
+  String get shareWordsAskLine => 'Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.';
 }

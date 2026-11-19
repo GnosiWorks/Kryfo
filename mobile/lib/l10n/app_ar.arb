@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "افحص هذه الصورة",
   "shareCheckVideo": "افحص هذا الفيديو",
   "shareSendCleanLine": "تُزال تفاصيلها المخفية أولًا",
-  "shareCheckLine": "اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك.",
+  "shareCheckLine": "اعرف ما تحمله، على هذا الهاتف",
   "shareFileOverLimit": "يمكن أن يصل حجم الملفات إلى {max}. هذا الملف أكبر.",
-  "shareSendFile": "إرسال ملف التطبيق",
+  "shareSendFile": "إرسال هذا الملف؟",
   "shareSendFiles": "{count, plural, other{إرسال هذه الملفات ({count})؟}}",
   "sharePhotoTooBig": "حجم هذه الصورة {size}. يجهّز Kryfo الصور حتى {max}.",
   "sharePhotoOverLimit": "حجم هذه الصورة بعد تصغيرها لا يزال {size}. يمكن أن يصل حجم الملفات في هذه الدردشة إلى {max}.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "المقارنة مرة أخرى",
   "shareRxRedHead": "هذه النسخة غير موقّعة من Kryfo",
   "shareRxRedLine": "كلماتها الأربع ليست كلمات Kryfo. لا تستخدمها. احذفها واحصل على Kryfo من جديد.",
-  "shareRxRedCard": "كلمات Kryfo هي ⁨{words}⁩، على كل نسخة من F-Droid وGitHub وkryfo.app."
+  "shareRxRedCard": "كلمات Kryfo هي ⁨{words}⁩، على كل نسخة من F-Droid وGitHub وkryfo.app.",
+  "shareAppFile": "إرسال ملف التطبيق",
+  "shareWordsAskLine": "اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك."
 }

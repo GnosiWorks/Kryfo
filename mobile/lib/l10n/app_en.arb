@@ -11037,9 +11037,9 @@
   "@shareSendCleanLine": {
     "description": "screens/share_files_sheet.dart: the line under \"Send to a chat\" for a shared photo or video: location and camera details are removed before it is sent"
   },
-  "shareCheckLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
+  "shareCheckLine": "See what it carries, right on this phone",
   "@shareCheckLine": {
-    "description": "under \"Same 4 words?\""
+    "description": "screens/share_files_sheet.dart: the line under \"Check this photo\": the checker shows what the file holds, offline"
   },
   "shareFileOverLimit": "Files can be up to {max}. This one is bigger.",
   "@shareFileOverLimit": {
@@ -11050,9 +11050,9 @@
       }
     }
   },
-  "shareSendFile": "Send the app file",
+  "shareSendFile": "Send this file?",
   "@shareSendFile": {
-    "description": "the way that sends the app file through Android's share sheet; also a sheet title"
+    "description": "screens/share_files_sheet.dart: asked before one shared file goes to the chat picked, above its name"
   },
   "shareSendFiles": "{count, plural, other{Send these {count} files?}}",
   "@shareSendFiles": {
@@ -16960,5 +16960,13 @@
         "type": "String"
       }
     }
+  },
+  "shareAppFile": "Send the app file",
+  "@shareAppFile": {
+    "description": "the way that sends the app file through Android's share sheet; also a sheet title"
+  },
+  "shareWordsAskLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
+  "@shareWordsAskLine": {
+    "description": "under \"Same 4 words?\""
   }
 }

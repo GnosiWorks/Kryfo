@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "Sprawdź to zdjęcie",
   "shareCheckVideo": "Sprawdź ten film",
   "shareSendCleanLine": "Ukryte dane znikają przed wysłaniem",
-  "shareCheckLine": "Poproś, by przeczytali 4 słowa, które pokazuje ich Kryfo. Te są twoje.",
+  "shareCheckLine": "Zobacz, co zawiera, na tym telefonie",
   "shareFileOverLimit": "Pliki mogą mieć do {max}. Ten jest większy.",
-  "shareSendFile": "Wyślij plik aplikacji",
+  "shareSendFile": "Wysłać ten plik?",
   "shareSendFiles": "{count, plural, few{Wysłać te {count} pliki?} other{Wysłać te {count} plików?}}",
   "sharePhotoTooBig": "To zdjęcie ma {size}. Kryfo przygotowuje zdjęcia do {max}.",
   "sharePhotoOverLimit": "Po zmniejszeniu to zdjęcie ma nadal {size}. Pliki w tym czacie mogą mieć do {max}.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "Porównaj jeszcze raz",
   "shareRxRedHead": "Ta kopia nie jest podpisana przez Kryfo",
   "shareRxRedLine": "Jej 4 słowa nie są słowami Kryfo. Nie używaj. Usuń i pobierz Kryfo ponownie.",
-  "shareRxRedCard": "Słowa Kryfo to {words}, na każdej kopii z F-Droid, GitHub i kryfo.app."
+  "shareRxRedCard": "Słowa Kryfo to {words}, na każdej kopii z F-Droid, GitHub i kryfo.app.",
+  "shareAppFile": "Wyślij plik aplikacji",
+  "shareWordsAskLine": "Poproś, by przeczytali 4 słowa, które pokazuje ich Kryfo. Te są twoje."
 }

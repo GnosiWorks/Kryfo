@@ -35,7 +35,7 @@ Future<void> showFileSheet(BuildContext context, SharePack pack) {
           children: [
             const SheetHandle(),
             const SizedBox(height: 16),
-            _sheetTitle(l10n.shareSendFile),
+            _sheetTitle(l10n.shareAppFile),
             const SizedBox(height: 14),
             ShareCard(
               child: Row(

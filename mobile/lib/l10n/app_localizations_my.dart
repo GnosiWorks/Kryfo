@@ -8177,7 +8177,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareSendCleanLine => '၎င်း၏ ဝှက်ထားသော အသေးစိတ်များကို အရင်ဖယ်သည်';
 
   @override
-  String get shareCheckLine => 'သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။';
+  String get shareCheckLine => '၎င်းတွင် ဘာပါသည်ကို ဤဖုန်းပေါ်တွင်ပင် ကြည့်ပါ';
 
   @override
   String shareFileOverLimit(String max) {
@@ -8185,7 +8185,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get shareSendFile => 'အက်ပ်ဖိုင် ပို့ရန်';
+  String get shareSendFile => 'ဤဖိုင်ကို ပို့မလား?';
 
   @override
   String shareSendFiles(int count) {
@@ -12364,4 +12364,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String shareRxRedCard(String words) {
     return 'Kryfo ၏ စကားလုံးများမှာ $words ဖြစ်ပြီး F-Droid၊ GitHub နှင့် kryfo.app မှ မိတ္တူတိုင်းတွင် တူညီသည်။';
   }
+
+  @override
+  String get shareAppFile => 'အက်ပ်ဖိုင် ပို့ရန်';
+
+  @override
+  String get shareWordsAskLine => 'သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။';
 }

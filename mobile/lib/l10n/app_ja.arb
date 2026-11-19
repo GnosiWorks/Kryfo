@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "この写真を確認",
   "shareCheckVideo": "この動画を確認",
   "shareSendCleanLine": "先に隠れた情報を取り除きます",
-  "shareCheckLine": "相手のKryfoに表示される4つの単語を読み上げてもらいましょう。こちらがあなたの単語です。",
+  "shareCheckLine": "何が入っているか、このスマホの中で確認",
   "shareFileOverLimit": "ファイルは{max}までです。このファイルはそれより大きいです。",
-  "shareSendFile": "アプリのファイルを送る",
+  "shareSendFile": "このファイルを送信しますか？",
   "shareSendFiles": "{count, plural, other{この{count}件のファイルを送信しますか？}}",
   "sharePhotoTooBig": "この写真は{size}あります。Kryfoが準備できる写真は{max}までです。",
   "sharePhotoOverLimit": "この写真は小さくしても{size}あります。このチャットのファイルは{max}までです。",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "もう一度比べる",
   "shareRxRedHead": "このコピーはKryfoの署名ではありません",
   "shareRxRedLine": "この4つの単語はKryfoのものではありません。使わないでください。削除して、Kryfoを入手し直してください。",
-  "shareRxRedCard": "Kryfo本来の単語は{words}です。F-Droid、GitHub、kryfo.appのどのコピーでも同じです。"
+  "shareRxRedCard": "Kryfo本来の単語は{words}です。F-Droid、GitHub、kryfo.appのどのコピーでも同じです。",
+  "shareAppFile": "アプリのファイルを送る",
+  "shareWordsAskLine": "相手のKryfoに表示される4つの単語を読み上げてもらいましょう。こちらがあなたの単語です。"
 }

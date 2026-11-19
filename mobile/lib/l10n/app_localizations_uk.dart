@@ -8335,7 +8335,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareSendCleanLine => 'Приховані дані спершу видаляються';
 
   @override
-  String get shareCheckLine => 'Попроси прочитати вголос 4 слова, які показує їхній Kryfo. Ось твої.';
+  String get shareCheckLine => 'Подивіться, що в ньому є, просто на цьому телефоні';
 
   @override
   String shareFileOverLimit(String max) {
@@ -8343,7 +8343,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get shareSendFile => 'Надіслати файл застосунку';
+  String get shareSendFile => 'Надіслати цей файл?';
 
   @override
   String shareSendFiles(int count) {
@@ -12268,15 +12268,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String shareDownloadsDone(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'завантаження завершено',
-      many: 'завантажень завершено',
-      few: 'завантаження завершено',
-      one: 'завантаження завершено',
-    );
-    return '$_temp0';
+    return 'Завантажено повністю';
   }
 
   @override
@@ -12562,4 +12554,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String shareRxRedCard(String words) {
     return 'Слова Kryfo: $words, на кожній копії з F-Droid, GitHub і kryfo.app.';
   }
+
+  @override
+  String get shareAppFile => 'Надіслати файл застосунку';
+
+  @override
+  String get shareWordsAskLine => 'Попроси прочитати вголос 4 слова, які показує їхній Kryfo. Ось твої.';
 }

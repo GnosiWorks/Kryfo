@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "এই ছবিটি দেখুন",
   "shareCheckVideo": "এই ভিডিওটি দেখুন",
   "shareSendCleanLine": "আগে এর লুকানো তথ্য সরানো হয়",
-  "shareCheckLine": "তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।",
+  "shareCheckLine": "দেখুন এতে কী আছে, এই ফোনেই",
   "shareFileOverLimit": "ফাইল সর্বোচ্চ {max} পর্যন্ত হতে পারে। এটি তার চেয়ে বড়।",
-  "shareSendFile": "অ্যাপ ফাইল পাঠান",
+  "shareSendFile": "এই ফাইলটি পাঠাবেন?",
   "shareSendFiles": "{count, plural, other{এই {count}টি ফাইল পাঠাবেন?}}",
   "sharePhotoTooBig": "এই ছবিটি {size}। Kryfo {max} পর্যন্ত ছবি প্রস্তুত করে।",
   "sharePhotoOverLimit": "ছোট করার পরেও এই ছবিটি {size}। এই চ্যাটে ফাইল সর্বোচ্চ {max} পর্যন্ত হতে পারে।",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "আবার মিলিয়ে দেখুন",
   "shareRxRedHead": "এই কপি Kryfo-র সাইন করা নয়",
   "shareRxRedLine": "এর 4টি শব্দ Kryfo-র নয়। ব্যবহার করবেন না। ডিলিট করে আবার Kryfo নিন।",
-  "shareRxRedCard": "Kryfo-র নিজের শব্দ {words}, F-Droid, GitHub আর kryfo.app-এর প্রতিটি কপিতে।"
+  "shareRxRedCard": "Kryfo-র নিজের শব্দ {words}, F-Droid, GitHub আর kryfo.app-এর প্রতিটি কপিতে।",
+  "shareAppFile": "অ্যাপ ফাইল পাঠান",
+  "shareWordsAskLine": "তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।"
 }

@@ -165,7 +165,7 @@ class _WaysState extends State<_Ways> {
       ),
       _WayRow(
         icon: Icons.share_outlined,
-        label: l10n.shareSendFile,
+        label: l10n.shareAppFile,
         hint: l10n.shareSendFileHint,
         onTap: () => showFileSheet(context, pack),
       ),

@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "بررسی این عکس",
   "shareCheckVideo": "بررسی این ویدیو",
   "shareSendCleanLine": "جزئیات پنهانش اول پاک می‌شود",
-  "shareCheckLine": "از آن‌ها بخواهید ۴ واژه‌ای را که Kryfo شان نشان می‌دهد بخوانند. این‌ها مال شماست.",
+  "shareCheckLine": "ببینید چه چیزی در آن هست، همین‌جا روی این گوشی",
   "shareFileOverLimit": "فایل‌ها می‌توانند تا {max} باشند. این یکی بزرگ‌تر است.",
-  "shareSendFile": "فرستادن فایل برنامه",
+  "shareSendFile": "این فایل فرستاده شود؟",
   "shareSendFiles": "{count, plural, other{این {count} فایل فرستاده شوند؟}}",
   "sharePhotoTooBig": "این عکس {size} است. Kryfo عکس‌ها را تا {max} آماده می‌کند.",
   "sharePhotoOverLimit": "این عکس کوچک‌شده هم هنوز {size} است. فایل‌های این گفتگو می‌توانند تا {max} باشند.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "مقایسه‌ی دوباره",
   "shareRxRedHead": "این نسخه را Kryfo امضا نکرده است",
   "shareRxRedLine": "۴ واژه‌اش مال Kryfo نیست. استفاده نکنید. پاکش کنید و دوباره Kryfo را بگیرید.",
-  "shareRxRedCard": "واژه‌های Kryfo این‌هاست: ⁨{words}⁩، روی هر نسخه از F-Droid، GitHub و kryfo.app."
+  "shareRxRedCard": "واژه‌های Kryfo این‌هاست: ⁨{words}⁩، روی هر نسخه از F-Droid، GitHub و kryfo.app.",
+  "shareAppFile": "فرستادن فایل برنامه",
+  "shareWordsAskLine": "از آن‌ها بخواهید ۴ واژه‌ای را که Kryfo شان نشان می‌دهد بخوانند. این‌ها مال شماست."
 }

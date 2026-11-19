@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "Periksa foto ini",
   "shareCheckVideo": "Periksa video ini",
   "shareSendCleanLine": "Detail tersembunyinya dihapus dulu",
-  "shareCheckLine": "Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.",
+  "shareCheckLine": "Lihat isinya, langsung di ponsel ini",
   "shareFileOverLimit": "File bisa sampai {max}. Yang ini lebih besar.",
-  "shareSendFile": "Kirim file aplikasi",
+  "shareSendFile": "Kirim file ini?",
   "shareSendFiles": "{count, plural, other{Kirim {count} file ini?}}",
   "sharePhotoTooBig": "Foto ini {size}. Kryfo menyiapkan foto hingga {max}.",
   "sharePhotoOverLimit": "Setelah diperkecil, foto ini masih {size}. File di chat ini bisa sampai {max}.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "Bandingkan lagi",
   "shareRxRedHead": "Salinan ini tidak ditandatangani Kryfo",
   "shareRxRedLine": "4 katanya bukan milik Kryfo. Jangan pakai. Hapus dan ambil Kryfo lagi.",
-  "shareRxRedCard": "Kata-kata Kryfo adalah {words}, di setiap salinan dari F-Droid, GitHub, dan kryfo.app."
+  "shareRxRedCard": "Kata-kata Kryfo adalah {words}, di setiap salinan dari F-Droid, GitHub, dan kryfo.app.",
+  "shareAppFile": "Kirim file aplikasi",
+  "shareWordsAskLine": "Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu."
 }

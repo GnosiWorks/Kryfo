@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "Bu fotoğrafı kontrol et",
   "shareCheckVideo": "Bu videoyu kontrol et",
   "shareSendCleanLine": "Gizli bilgileri önce silinir",
-  "shareCheckLine": "Kryfo’larının gösterdiği 4 kelimeyi okumalarını iste. Bunlar seninkiler.",
+  "shareCheckLine": "İçinde ne olduğunu bu telefonda gör",
   "shareFileOverLimit": "Dosyalar en fazla {max} olabilir. Bu daha büyük.",
-  "shareSendFile": "Uygulama dosyasını gönder",
+  "shareSendFile": "Bu dosya gönderilsin mi?",
   "shareSendFiles": "{count, plural, other{Bu {count} dosya gönderilsin mi?}}",
   "sharePhotoTooBig": "Bu fotoğraf {size}. Kryfo fotoğrafları {max} boyutuna kadar hazırlar.",
   "sharePhotoOverLimit": "Bu fotoğraf küçültülünce bile {size}. Bu sohbette dosyalar en fazla {max} olabilir.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "Yeniden karşılaştır",
   "shareRxRedHead": "Bu kopya Kryfo tarafından imzalanmamış",
   "shareRxRedLine": "4 kelimesi Kryfo’nunkiler değil. Kullanma. Sil ve Kryfo’yu yeniden al.",
-  "shareRxRedCard": "Kryfo’nun kelimeleri F-Droid, GitHub ve kryfo.app’ten gelen her kopyada {words}."
+  "shareRxRedCard": "Kryfo’nun kelimeleri F-Droid, GitHub ve kryfo.app’ten gelen her kopyada {words}.",
+  "shareAppFile": "Uygulama dosyasını gönder",
+  "shareWordsAskLine": "Kryfo’larının gösterdiği 4 kelimeyi okumalarını iste. Bunlar seninkiler."
 }

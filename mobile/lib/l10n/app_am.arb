@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "ይህን ፎቶ ያረጋግጡ",
   "shareCheckVideo": "ይህን ቪዲዮ ያረጋግጡ",
   "shareSendCleanLine": "የተደበቁ ዝርዝሮቹ መጀመሪያ ይወገዳሉ",
-  "shareCheckLine": "Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።",
+  "shareCheckLine": "የያዘውን በዚሁ ስልክ ላይ ይመልከቱ",
   "shareFileOverLimit": "ፋይሎች እስከ {max} ሊሆኑ ይችላሉ። ይህ የበለጠ ትልቅ ነው።",
-  "shareSendFile": "የመተግበሪያ ፋይሉን ላክ",
+  "shareSendFile": "ይህን ፋይል ይላኩ?",
   "shareSendFiles": "{count, plural, other{እነዚህን {count} ፋይሎች ይላኩ?}}",
   "sharePhotoTooBig": "ይህ ፎቶ {size} ነው። Kryfo እስከ {max} ያሉ ፎቶዎችን ያዘጋጃል።",
   "sharePhotoOverLimit": "ይህ ፎቶ ከተቀነሰም በኋላ {size} ነው። በዚህ ውይይት ፋይሎች እስከ {max} ሊሆኑ ይችላሉ።",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "እንደገና አነጻጽር",
   "shareRxRedHead": "ይህ ቅጂ በKryfo አልተፈረመም",
   "shareRxRedLine": "4ቱ ቃላቱ የKryfo አይደሉም። አይጠቀሙበት። ይሰርዙት እና Kryfoን እንደገና ያግኙ።",
-  "shareRxRedCard": "የKryfo ቃላት {words} ናቸው፤ ከF-Droid፣ GitHub እና kryfo.app በሚመጣ እያንዳንዱ ቅጂ ላይ።"
+  "shareRxRedCard": "የKryfo ቃላት {words} ናቸው፤ ከF-Droid፣ GitHub እና kryfo.app በሚመጣ እያንዳንዱ ቅጂ ላይ።",
+  "shareAppFile": "የመተግበሪያ ፋይሉን ላክ",
+  "shareWordsAskLine": "Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።"
 }

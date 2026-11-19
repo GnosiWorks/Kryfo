@@ -8226,7 +8226,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareSendCleanLine => 'የተደበቁ ዝርዝሮቹ መጀመሪያ ይወገዳሉ';
 
   @override
-  String get shareCheckLine => 'Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።';
+  String get shareCheckLine => 'የያዘውን በዚሁ ስልክ ላይ ይመልከቱ';
 
   @override
   String shareFileOverLimit(String max) {
@@ -8234,7 +8234,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get shareSendFile => 'የመተግበሪያ ፋይሉን ላክ';
+  String get shareSendFile => 'ይህን ፋይል ይላኩ?';
 
   @override
   String shareSendFiles(int count) {
@@ -12424,4 +12424,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String shareRxRedCard(String words) {
     return 'የKryfo ቃላት $words ናቸው፤ ከF-Droid፣ GitHub እና kryfo.app በሚመጣ እያንዳንዱ ቅጂ ላይ።';
   }
+
+  @override
+  String get shareAppFile => 'የመተግበሪያ ፋይሉን ላክ';
+
+  @override
+  String get shareWordsAskLine => 'Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።';
 }

@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "Перевірити це фото",
   "shareCheckVideo": "Перевірити це відео",
   "shareSendCleanLine": "Приховані дані спершу видаляються",
-  "shareCheckLine": "Попроси прочитати вголос 4 слова, які показує їхній Kryfo. Ось твої.",
+  "shareCheckLine": "Подивіться, що в ньому є, просто на цьому телефоні",
   "shareFileOverLimit": "Файли можуть бути до {max}. Цей більший.",
-  "shareSendFile": "Надіслати файл застосунку",
+  "shareSendFile": "Надіслати цей файл?",
   "shareSendFiles": "{count, plural, one{Надіслати ці {count} файл?} few{Надіслати ці {count} файли?} many{Надіслати ці {count} файлів?} other{Надіслати ці {count} файлу?}}",
   "sharePhotoTooBig": "Це фото важить {size}. Kryfo готує фото до {max}.",
   "sharePhotoOverLimit": "Навіть зменшене, це фото важить {size}. Файли в цьому чаті можуть бути до {max}.",
@@ -3454,7 +3454,7 @@
   "shareQrPageLabel": "QR-код для завантаження Kryfo",
   "shareOrOpen": "Або відкрий {link}",
   "shareWhileOpen": "Код працює, поки цей екран відкритий.",
-  "shareDownloadsDone": "{count, plural, =1{завантаження завершено} one{завантаження завершено} few{завантаження завершено} many{завантажень завершено} other{завантаження завершено}}",
+  "shareDownloadsDone": "Завантажено повністю",
   "shareDownloading": "Завантаження · {done} з {total} МБ",
   "shareReadyNext": "Готово для наступного",
   "shareWaitingThem": "Чекаємо на них",
@@ -3468,7 +3468,7 @@
   "shareSameBad": "Слова інші: скажи не користуватися нею і видалити.",
   "shareBackToSharing": "Повернутися до передачі",
   "shareDoneHead": "Kryfo *передано*",
-  "shareDoneLine": "{count, plural, =1{1 людина отримала його від тебе.} one{{count} людина отримала його від тебе.} few{{count} людини отримали його від тебе.} many{{count} людей отримали його від тебе.} other{{count} людини отримали його від тебе.}} Попроси перевірити 4 слова, перш ніж користуватися.",
+  "shareDoneLine": "{count, plural, one{{count} людина отримала його від тебе.} few{{count} людини отримали його від тебе.} many{{count} людей отримали його від тебе.} other{{count} людини отримали його від тебе.}} Попроси перевірити 4 слова, перш ніж користуватися.",
   "shareDoneOwn": "Передачу вимкнено. Точка доступу ще ввімкнена, вимкни її, коли закінчиш.",
   "shareNothingKept": "Нічого про те, хто завантажив, не зберігається.",
   "shareWifiOffKept": "Маленький Wi-Fi знову вимкнено. Нічого про те, хто завантажив, не зберігається.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "Порівняти ще раз",
   "shareRxRedHead": "Ця копія не підписана Kryfo",
   "shareRxRedLine": "Її 4 слова не збігаються зі словами Kryfo. Не користуйся. Видали і візьми Kryfo знову.",
-  "shareRxRedCard": "Слова Kryfo: {words}, на кожній копії з F-Droid, GitHub і kryfo.app."
+  "shareRxRedCard": "Слова Kryfo: {words}, на кожній копії з F-Droid, GitHub і kryfo.app.",
+  "shareAppFile": "Надіслати файл застосунку",
+  "shareWordsAskLine": "Попроси прочитати вголос 4 слова, які показує їхній Kryfo. Ось твої."
 }

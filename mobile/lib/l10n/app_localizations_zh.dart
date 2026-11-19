@@ -8178,7 +8178,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareSendCleanLine => '先去掉隐藏信息';
 
   @override
-  String get shareCheckLine => '请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。';
+  String get shareCheckLine => '在这部手机上看看它带着什么';
 
   @override
   String shareFileOverLimit(String max) {
@@ -8186,7 +8186,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get shareSendFile => '发送应用文件';
+  String get shareSendFile => '发送这个文件？';
 
   @override
   String shareSendFiles(int count) {
@@ -12354,6 +12354,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String shareRxRedCard(String words) {
     return 'Kryfo 自己的词是 $words，来自 F-Droid、GitHub 和 kryfo.app 的每个副本都一样。';
   }
+
+  @override
+  String get shareAppFile => '发送应用文件';
+
+  @override
+  String get shareWordsAskLine => '请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -20412,7 +20418,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareSendCleanLine => '先移除隱藏資訊';
 
   @override
-  String get shareCheckLine => '請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。';
+  String get shareCheckLine => '在這支手機上看看它帶著什麼';
 
   @override
   String shareFileOverLimit(String max) {
@@ -20420,7 +20426,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get shareSendFile => '傳送應用程式檔案';
+  String get shareSendFile => '傳送這個檔案？';
 
   @override
   String shareSendFiles(int count) {
@@ -24588,4 +24594,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String shareRxRedCard(String words) {
     return 'Kryfo 自己的字詞是 $words，來自 F-Droid、GitHub 和 kryfo.app 的每個副本都一樣。';
   }
+
+  @override
+  String get shareAppFile => '傳送應用程式檔案';
+
+  @override
+  String get shareWordsAskLine => '請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。';
 }

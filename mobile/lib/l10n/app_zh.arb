@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "检查这张照片",
   "shareCheckVideo": "检查这个视频",
   "shareSendCleanLine": "先去掉隐藏信息",
-  "shareCheckLine": "请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。",
+  "shareCheckLine": "在这部手机上看看它带着什么",
   "shareFileOverLimit": "文件最大为 {max}。这个更大。",
-  "shareSendFile": "发送应用文件",
+  "shareSendFile": "发送这个文件？",
   "shareSendFiles": "{count, plural, other{发送这 {count} 个文件？}}",
   "sharePhotoTooBig": "这张照片有 {size}。Kryfo 可处理最大 {max} 的照片。",
   "sharePhotoOverLimit": "这张照片缩小后仍有 {size}。这个聊天的文件最大为 {max}。",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "再核对一次",
   "shareRxRedHead": "这个副本不是 Kryfo 签名的",
   "shareRxRedLine": "它的 4 个词不是 Kryfo 的。别用。删掉它，重新获取 Kryfo。",
-  "shareRxRedCard": "Kryfo 自己的词是 {words}，来自 F-Droid、GitHub 和 kryfo.app 的每个副本都一样。"
+  "shareRxRedCard": "Kryfo 自己的词是 {words}，来自 F-Droid、GitHub 和 kryfo.app 的每个副本都一样。",
+  "shareAppFile": "发送应用文件",
+  "shareWordsAskLine": "请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。"
 }

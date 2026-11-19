@@ -40,7 +40,7 @@ class ShareCheckScreen extends StatelessWidget {
                 children: [
                   ShareHead(l10n.shareSameWords),
                   const SizedBox(height: 8),
-                  Text(l10n.shareCheckLine, style: shareP()),
+                  Text(l10n.shareWordsAskLine, style: shareP()),
                   const SizedBox(height: 14),
                   WordTiles(words, row: false),
                   const SizedBox(height: 14),

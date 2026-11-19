@@ -14248,10 +14248,10 @@ abstract class AppLocalizations {
   /// **'Its hidden details come off first'**
   String get shareSendCleanLine;
 
-  /// under "Same 4 words?"
+  /// screens/share_files_sheet.dart: the line under "Check this photo": the checker shows what the file holds, offline
   ///
   /// In en, this message translates to:
-  /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
+  /// **'See what it carries, right on this phone'**
   String get shareCheckLine;
 
   /// screens/share_files_sheet.dart: toast when a shared file turns out bigger than the limit while it is copied in. max is like 50.0 mb
@@ -14260,10 +14260,10 @@ abstract class AppLocalizations {
   /// **'Files can be up to {max}. This one is bigger.'**
   String shareFileOverLimit(String max);
 
-  /// the way that sends the app file through Android's share sheet; also a sheet title
+  /// screens/share_files_sheet.dart: asked before one shared file goes to the chat picked, above its name
   ///
   /// In en, this message translates to:
-  /// **'Send the app file'**
+  /// **'Send this file?'**
   String get shareSendFile;
 
   /// screens/share_files_sheet.dart: asked before shared files go to the chat picked, above their names
@@ -21513,6 +21513,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kryfo\'s own words are {words}, on every copy from F-Droid, GitHub and kryfo.app.'**
   String shareRxRedCard(String words);
+
+  /// the way that sends the app file through Android's share sheet; also a sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Send the app file'**
+  String get shareAppFile;
+
+  /// under "Same 4 words?"
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
+  String get shareWordsAskLine;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -2324,9 +2324,9 @@
   "shareCheckPhoto": "이 사진 확인",
   "shareCheckVideo": "이 동영상 확인",
   "shareSendCleanLine": "숨은 정보를 먼저 지워요",
-  "shareCheckLine": "상대의 Kryfo에 보이는 4단어를 읽어 달라고 하세요. 이건 내 단어예요.",
+  "shareCheckLine": "무엇이 들어 있는지 이 휴대폰에서 바로 확인",
   "shareFileOverLimit": "파일은 최대 {max}까지예요. 이 파일은 더 커요.",
-  "shareSendFile": "앱 파일 보내기",
+  "shareSendFile": "이 파일을 보낼까요?",
   "shareSendFiles": "{count, plural, other{파일 {count}개를 보낼까요?}}",
   "sharePhotoTooBig": "이 사진은 {size}예요. Kryfo는 {max}까지의 사진을 준비할 수 있어요.",
   "sharePhotoOverLimit": "이 사진은 줄여도 {size}예요. 이 채팅의 파일은 최대 {max}까지예요.",
@@ -3534,5 +3534,7 @@
   "shareRxCompareAgain": "다시 비교",
   "shareRxRedHead": "이 사본은 Kryfo가 서명하지 않았어요",
   "shareRxRedLine": "이 4단어는 Kryfo의 단어가 아니에요. 쓰지 마세요. 지우고 Kryfo를 다시 받으세요.",
-  "shareRxRedCard": "Kryfo의 단어: {words}. F-Droid, GitHub, kryfo.app의 모든 사본에서 같아요."
+  "shareRxRedCard": "Kryfo의 단어: {words}. F-Droid, GitHub, kryfo.app의 모든 사본에서 같아요.",
+  "shareAppFile": "앱 파일 보내기",
+  "shareWordsAskLine": "상대의 Kryfo에 보이는 4단어를 읽어 달라고 하세요. 이건 내 단어예요."
 }

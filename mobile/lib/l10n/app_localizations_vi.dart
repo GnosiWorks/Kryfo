@@ -8178,7 +8178,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareSendCleanLine => 'Thông tin ẩn được gỡ trước';
 
   @override
-  String get shareCheckLine => 'Nhờ họ đọc to 4 từ mà Kryfo của họ hiện. Đây là của bạn.';
+  String get shareCheckLine => 'Xem nó chứa gì, ngay trên điện thoại này';
 
   @override
   String shareFileOverLimit(String max) {
@@ -8186,7 +8186,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get shareSendFile => 'Gửi tệp ứng dụng';
+  String get shareSendFile => 'Gửi tệp này?';
 
   @override
   String shareSendFiles(int count) {
@@ -12354,4 +12354,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String shareRxRedCard(String words) {
     return 'Các từ của Kryfo là $words, trên mọi bản từ F-Droid, GitHub và kryfo.app.';
   }
+
+  @override
+  String get shareAppFile => 'Gửi tệp ứng dụng';
+
+  @override
+  String get shareWordsAskLine => 'Nhờ họ đọc to 4 từ mà Kryfo của họ hiện. Đây là của bạn.';
 }
