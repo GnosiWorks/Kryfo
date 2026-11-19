@@ -998,6 +998,12 @@ void main() {
     );
     expect(docCleanedLine({}), isNull);
   });
+  test('an object stream that holds itself is refused, never a throw', () {
+    expect(cleanPdf(MemorySource(_objStmPdf(3))).ok, isTrue);
+    final src = MemorySource(_objStmPdf(3, selfStream: true));
+    expect(() => cleanPdf(src), returnsNormally);
+    expect(cleanPdf(src).ok, isFalse);
+  });
   test('a pdf whose numbers are not numbers is refused, never a throw', () {
     String pdf(String count) {
       final objs = [
@@ -1165,7 +1171,7 @@ Uint8List _pdf({
 
 /// a pdf whose objects 10.. sit in one object stream of [n] entries, all
 /// reached from the catalog, with an xref stream
-Uint8List _objStmPdf(int n) {
+Uint8List _objStmPdf(int n, {bool selfStream = false}) {
   final b = BytesBuilder();
   void put(String s) => b.add(latin1.encode(s));
   final offs = <int, int>{};
@@ -1204,6 +1210,9 @@ Uint8List _objStmPdf(int n) {
   for (var k = 0; k < 7; k++) {
     if (k == 6) {
       row(1, xrefAt, 0);
+    } else if (k == 5 && selfStream) {
+      // the object stream said to live inside itself
+      row(2, 5, 0);
     } else if (offs[k] != null) {
       row(1, offs[k]!, 0);
     } else {
