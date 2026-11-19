@@ -23,6 +23,7 @@ import 'package:kryfo/theme.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/translate/hub.dart';
 import 'package:kryfo/translate/lang_names.dart';
+import 'package:kryfo/translate/settings.dart';
 import 'package:kryfo/translate/translate_bubble.dart';
 import 'package:kryfo/widgets/menu_backdrop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -200,6 +201,29 @@ void main() {
       findsOneWidget,
     );
     expect(find.text(_de), findsOneWidget);
+    await devClose(t);
+  });
+
+  testWidgets('theirs in a language i read: no Translate in the menu', (
+    t,
+  ) async {
+    f = fakeHub(
+      installed: true,
+      words: {_zh: _en},
+      settings: const TranslateSettings(wifiOnly: false, mine: ['de']),
+    );
+    TranslationHub.instance = f.hub;
+    await m.insert('messages', {
+      'peer_id': _peer,
+      'direction': 'in',
+      'plaintext': _de,
+      'msg_uid': 'u-de',
+      'sent_at': 3,
+    });
+    await open(t);
+    await openMenu(t, _de);
+    expect(find.text(l10n.commonCopy), findsWidgets);
+    expect(find.text(l10n.translateAction), findsNothing);
     await devClose(t);
   });
 

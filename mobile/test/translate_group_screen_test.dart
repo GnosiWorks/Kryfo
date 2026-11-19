@@ -14,6 +14,7 @@ import 'package:kryfo/screens/group_chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/translate/hub.dart';
 import 'package:kryfo/translate/lang_names.dart';
+import 'package:kryfo/translate/settings.dart';
 import 'package:kryfo/translate/translate_bubble.dart';
 import 'package:kryfo/widgets/menu_backdrop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -258,6 +259,21 @@ void main() {
     expect(rich(_de), findsOneWidget);
     await t.pump(const Duration(seconds: 4));
     await openMenu(t, _enIn);
+    expect(find.text(l10n.translateAction), findsNothing);
+    await close(t);
+  });
+
+  testWidgets('theirs in a language i read: no Translate in the menu', (
+    t,
+  ) async {
+    f = fakeHub(
+      installed: true,
+      words: {_zh: _en},
+      settings: const TranslateSettings(wifiOnly: false, mine: ['de']),
+    );
+    TranslationHub.instance = f.hub;
+    await open(t, more: [_de]);
+    await openMenu(t, _de);
     expect(find.text(l10n.translateAction), findsNothing);
     await close(t);
   });

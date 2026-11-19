@@ -4339,6 +4339,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   // any message with words, ours too, while translation runs: the menu's
   // Translate, hidden for one already in the language translations go into
+  // or in one the person reads
   bool _canAsk(_GMsg t) => _menuAsk(t) != null;
 
   // the message the open menu is for, so its size and rows read it once

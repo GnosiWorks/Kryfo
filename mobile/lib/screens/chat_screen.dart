@@ -2852,7 +2852,8 @@ class _ChatScreenState extends State<ChatScreen>
     final canTranslate = translation != null && trOffer != null;
     // any message with words, ours too, while translation runs: Translate
     // is always there for it
-    // hidden for one already in the language translations go into
+    // hidden for one already in the language translations go into, or in
+    // one the person reads
     final ask =
         translation != null &&
             trText != null &&
