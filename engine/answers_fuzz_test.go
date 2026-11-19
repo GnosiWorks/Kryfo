@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 	"unicode"
@@ -58,14 +59,15 @@ func FuzzServiceAnswers(f *testing.F) {
 				t.Fatalf("the registry check said %q", r)
 			}
 		}
-		readMoatSettings(body, code)
-		m1, _ := readMoatMap(body, code)
-		m2, _ := readMoatBuiltin(body, code)
+		// the map and the built-ins come unchecked by design: the builtin
+		// refresh checks each line before it keeps one
+		readMoatMap(body, code)
+		readMoatBuiltin(body, code)
 		readMoatFetch(body, code)
 		got, _ := readMoatCheck(body, code, "obfs4")
-		for _, m := range []map[string][]string{m1, m2} {
-			for _, lines := range m {
-				got = append(got, lines...)
+		if st, err := readMoatSettings(body, code); err == nil {
+			for _, s := range st.Settings {
+				got = append(got, s.Lines...)
 			}
 		}
 		for _, ln := range got {
@@ -172,4 +174,39 @@ func FuzzDropUploadAnswers(f *testing.F) {
 			t.Fatalf("progress %d of %d", d, sealed)
 		}
 	})
+}
+
+// parts the service names that the file does not have move no progress
+func TestDropProgressStaysInsideTheFile(t *testing.T) {
+	oldSecret, oldPause := dropSecret, dropPause
+	t.Cleanup(func() { dropSecret, dropPause = oldSecret, oldPause })
+	dropPause = time.Millisecond
+	dropSecret = func() ([]byte, error) { return bytes.Repeat([]byte{4}, 32), nil }
+	path := filepath.Join(t.TempDir(), "file.bin")
+	os.WriteFile(path, bytes.Repeat([]byte{1}, 3*dropChunk+5), 0o600)
+	v, _, size, err := dropValuesFor(path, "uid-progress")
+	if err != nil {
+		t.Fatal(err)
+	}
+	chunks := dropPadChunks(int((size + dropChunk - 1) / dropChunk))
+	sealed := int64(chunks) * dropSealed
+	j := &dropJob{}
+	var most, least atomic.Int64
+	c := &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		d := j.done.Load()
+		most.Store(max(most.Load(), d))
+		least.Store(min(least.Load(), d))
+		if strings.HasSuffix(r.URL.Path, "/files/new") {
+			return cannedAnswer{200, []byte(`{"have":[-5,99999999]}`)}.RoundTrip(r)
+		}
+		return cannedAnswer{200, []byte(`{}`)}.RoundTrip(r)
+	})}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if w := dropUploadParts(ctx, c, "http://files.invalid", dropSendJob{Path: path}, v, size, chunks, sealed, []string{"x"}, j); w != "" {
+		t.Fatalf("upload: %q", w)
+	}
+	if m, l := most.Load(), least.Load(); l < 0 || m > sealed {
+		t.Fatalf("progress from %d to %d of %d on the way", l, m, sealed)
+	}
 }

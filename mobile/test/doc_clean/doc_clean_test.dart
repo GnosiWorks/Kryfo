@@ -998,6 +998,35 @@ void main() {
     );
     expect(docCleanedLine({}), isNull);
   });
+  test('a pdf whose numbers are not numbers is refused, never a throw', () {
+    String pdf(String count) {
+      final objs = [
+        '1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj\n',
+        '2 0 obj <</Type/Pages/Count $count/Kids[3 0 R]>> endobj\n',
+        '3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>> endobj\n',
+      ];
+      final b = StringBuffer('%PDF-1.4\n');
+      final at = <int>[];
+      for (final o in objs) {
+        at.add(b.length);
+        b.write(o);
+      }
+      final x = b.length;
+      b.write('xref\n0 4\n0000000000 65535 f \n');
+      for (final a in at) {
+        b.write('${a.toString().padLeft(10, '0')} 00000 n \n');
+      }
+      b.write('trailer <</Size 4/Root 1 0 R>>\nstartxref\n$x\n%%EOF\n');
+      return b.toString();
+    }
+    expect(cleanPdf(MemorySource(Uint8List.fromList(latin1.encode(pdf('1'))))).ok,
+        isTrue);
+    for (final count in ['null', '(one)', '/One', '[1]']) {
+      final src = MemorySource(Uint8List.fromList(latin1.encode(pdf(count))));
+      expect(() => cleanPdf(src), returnsNormally, reason: count);
+      expect(pdfPageCount(src.bytes), isNull, reason: count);
+    }
+  });
 }
 
 List<int> _be(int v) => [
