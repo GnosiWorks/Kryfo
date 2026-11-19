@@ -11957,4 +11957,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Verifica non riuscita, nuovo tentativo';
+
+  @override
+  String get sendSheetOpenInGallery => 'Apri nella galleria';
+
+  @override
+  String get pickNotOnPhone => 'Questa foto non è ancora sul tuo telefono. Aprila prima in Google Foto, o scegline un\'altra.';
 }

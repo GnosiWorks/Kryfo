@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**موٹا** _ترچھا_ ||اسپوائلر||",
   "backupTipPill": "کبھی کبھار بیک اپ بنا لیں، کہ اگر کچھ ہو جائے",
   "linkCheckPillChecking": "لنک جانچا جا رہا ہے…",
-  "linkCheckPillRetrying": "جانچ نہیں ہو سکی، دوبارہ کوشش ہو رہی ہے"
+  "linkCheckPillRetrying": "جانچ نہیں ہو سکی، دوبارہ کوشش ہو رہی ہے",
+  "sendSheetOpenInGallery": "گیلری میں کھولیں",
+  "pickNotOnPhone": "یہ تصویر ابھی آپ کے فون پر نہیں ہے۔ پہلے اسے Google Photos میں کھولیں، یا کوئی اور چنیں۔"
 }

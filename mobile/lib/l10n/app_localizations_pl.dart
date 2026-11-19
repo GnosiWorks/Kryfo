@@ -12121,4 +12121,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Nie udało się sprawdzić, ponawianie';
+
+  @override
+  String get sendSheetOpenInGallery => 'Otwórz w galerii';
+
+  @override
+  String get pickNotOnPhone => 'Tego zdjęcia nie ma jeszcze na telefonie. Najpierw otwórz je w Zdjęciach Google albo wybierz inne.';
 }

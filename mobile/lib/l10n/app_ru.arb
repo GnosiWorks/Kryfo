@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**жирный** _курсив_ ||спойлер||",
   "backupTipPill": "Время от времени делайте резервную копию, на всякий случай",
   "linkCheckPillChecking": "Проверка связи…",
-  "linkCheckPillRetrying": "Не удалось проверить, повтор"
+  "linkCheckPillRetrying": "Не удалось проверить, повтор",
+  "sendSheetOpenInGallery": "Открыть в галерее",
+  "pickNotOnPhone": "Этого фото пока нет на телефоне. Сначала откройте его в Google Фото или выберите другое."
 }

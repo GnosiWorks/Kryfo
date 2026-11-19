@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**粗体** _斜体_ ||剧透||",
   "backupTipPill": "不时做一次备份，以防万一",
   "linkCheckPillChecking": "正在检查关联…",
-  "linkCheckPillRetrying": "无法检查，正在重试"
+  "linkCheckPillRetrying": "无法检查，正在重试",
+  "sendSheetOpenInGallery": "在相册中打开",
+  "pickNotOnPhone": "这张照片还不在你的手机上。请先在 Google 相册中打开它，或选择另一张。"
 }

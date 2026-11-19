@@ -11953,4 +11953,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'যাচাই করা গেল না, আবার চেষ্টা হচ্ছে';
+
+  @override
+  String get sendSheetOpenInGallery => 'গ্যালারিতে খুলুন';
+
+  @override
+  String get pickNotOnPhone => 'এই ছবিটি এখনো আপনার ফোনে নেই। আগে Google Photos-এ খুলুন, অথবা অন্য একটি বেছে নিন।';
 }

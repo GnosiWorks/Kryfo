@@ -11943,4 +11943,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'जाँच नहीं हो सकी, फिर से कोशिश';
+
+  @override
+  String get sendSheetOpenInGallery => 'गैलरी में खोलें';
+
+  @override
+  String get pickNotOnPhone => 'यह फ़ोटो अभी आपके फ़ोन पर नहीं है। पहले इसे Google Photos में खोलें, या कोई दूसरी चुनें।';
 }

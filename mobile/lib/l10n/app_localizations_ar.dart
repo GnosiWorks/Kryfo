@@ -12195,4 +12195,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'تعذّر التحقق، تُعاد المحاولة';
+
+  @override
+  String get sendSheetOpenInGallery => 'افتح في المعرض';
+
+  @override
+  String get pickNotOnPhone => 'هذه الصورة ليست على هاتفك بعد. افتحها أولًا في صور Google، أو اختر صورة أخرى.';
 }

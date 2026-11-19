@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**pogrubienie** _kursywa_ ||spoiler||",
   "backupTipPill": "Rób czasem kopię zapasową, na wypadek gdyby coś się stało",
   "linkCheckPillChecking": "Sprawdzanie połączenia…",
-  "linkCheckPillRetrying": "Nie udało się sprawdzić, ponawianie"
+  "linkCheckPillRetrying": "Nie udało się sprawdzić, ponawianie",
+  "sendSheetOpenInGallery": "Otwórz w galerii",
+  "pickNotOnPhone": "Tego zdjęcia nie ma jeszcze na telefonie. Najpierw otwórz je w Zdjęciach Google albo wybierz inne."
 }

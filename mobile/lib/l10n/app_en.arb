@@ -16275,5 +16275,13 @@
   "linkCheckPillRetrying": "Couldn't check, retrying",
   "@linkCheckPillRetrying": {
     "description": "widgets/link_check_pill.dart: the same pill when the check could not finish yet (offline, a slow relay); it keeps trying by itself"
+  },
+  "sendSheetOpenInGallery": "Open in Gallery",
+  "pickNotOnPhone": "This photo isn't on your phone yet. Open it in Google Photos first, or pick another.",
+  "@sendSheetOpenInGallery": {
+    "description": "widgets/send_sheet.dart: the second row under choose photos and videos on a phone. opens the phone's own gallery app, for a photo the system photo picker cannot load"
+  },
+  "@pickNotOnPhone": {
+    "description": "recent_files.dart: one line when a photo pick came back with nothing, unreadable, or too late. usually a photo kept only in the cloud; Google Photos as the app is named in each language"
   }
 }

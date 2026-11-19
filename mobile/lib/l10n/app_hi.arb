@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**बोल्ड** _इटैलिक_ ||स्पॉइलर||",
   "backupTipPill": "समय-समय पर बैकअप बना लें, ताकि कुछ हो जाए तो काम आए",
   "linkCheckPillChecking": "लिंक जाँचा जा रहा है…",
-  "linkCheckPillRetrying": "जाँच नहीं हो सकी, फिर से कोशिश"
+  "linkCheckPillRetrying": "जाँच नहीं हो सकी, फिर से कोशिश",
+  "sendSheetOpenInGallery": "गैलरी में खोलें",
+  "pickNotOnPhone": "यह फ़ोटो अभी आपके फ़ोन पर नहीं है। पहले इसे Google Photos में खोलें, या कोई दूसरी चुनें।"
 }

@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**굵게** _기울임_ ||스포일러||",
   "backupTipPill": "무슨 일이 생길 때를 대비해 가끔 백업하세요",
   "linkCheckPillChecking": "연결 확인 중…",
-  "linkCheckPillRetrying": "확인 못 함, 다시 시도 중"
+  "linkCheckPillRetrying": "확인 못 함, 다시 시도 중",
+  "sendSheetOpenInGallery": "갤러리에서 열기",
+  "pickNotOnPhone": "이 사진은 아직 휴대폰에 없어요. 먼저 Google 포토에서 열거나 다른 사진을 고르세요."
 }

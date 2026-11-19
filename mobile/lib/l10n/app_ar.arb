@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**عريض** _مائل_ ||مخفي||",
   "backupTipPill": "اصنع نسخة احتياطية بين حين وآخر، تحسّبًا لأي طارئ",
   "linkCheckPillChecking": "جارٍ التحقق من الربط…",
-  "linkCheckPillRetrying": "تعذّر التحقق، تُعاد المحاولة"
+  "linkCheckPillRetrying": "تعذّر التحقق، تُعاد المحاولة",
+  "sendSheetOpenInGallery": "افتح في المعرض",
+  "pickNotOnPhone": "هذه الصورة ليست على هاتفك بعد. افتحها أولًا في صور Google، أو اختر صورة أخرى."
 }

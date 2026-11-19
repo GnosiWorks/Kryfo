@@ -11935,4 +11935,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'بررسی نشد، تلاش دوباره';
+
+  @override
+  String get sendSheetOpenInGallery => 'باز کردن در گالری';
+
+  @override
+  String get pickNotOnPhone => 'این عکس هنوز روی گوشی شما نیست. اول آن را در Google Photos باز کنید، یا عکس دیگری انتخاب کنید.';
 }

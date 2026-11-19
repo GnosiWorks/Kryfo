@@ -11895,4 +11895,10 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'မစစ်နိုင်ပါ၊ ထပ်ကြိုးစားနေသည်';
+
+  @override
+  String get sendSheetOpenInGallery => 'ဓာတ်ပုံပြခန်းတွင် ဖွင့်ရန်';
+
+  @override
+  String get pickNotOnPhone => 'ဤဓာတ်ပုံသည် သင့်ဖုန်းထဲတွင် မရှိသေးပါ။ Google Photos တွင် အရင်ဖွင့်ပါ၊ သို့မဟုတ် အခြားတစ်ပုံ ရွေးပါ။';
 }

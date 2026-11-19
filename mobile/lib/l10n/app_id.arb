@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**tebal** _miring_ ||spoiler||",
   "backupTipPill": "Sesekali buat cadangan, untuk jaga-jaga kalau terjadi sesuatu",
   "linkCheckPillChecking": "Memeriksa tautan…",
-  "linkCheckPillRetrying": "Tidak bisa memeriksa, mencoba lagi"
+  "linkCheckPillRetrying": "Tidak bisa memeriksa, mencoba lagi",
+  "sendSheetOpenInGallery": "Buka di galeri",
+  "pickNotOnPhone": "Foto ini belum ada di ponselmu. Buka dulu di Google Foto, atau pilih yang lain."
 }

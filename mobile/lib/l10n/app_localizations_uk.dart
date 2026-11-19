@@ -12087,4 +12087,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Не вдалося перевірити, повторюємо';
+
+  @override
+  String get sendSheetOpenInGallery => 'Відкрити в галереї';
+
+  @override
+  String get pickNotOnPhone => 'Цього фото ще немає на телефоні. Спершу відкрийте його в Google Фото або виберіть інше.';
 }

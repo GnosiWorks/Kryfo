@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**negrito** _itálico_ ||spoiler||",
   "backupTipPill": "Faça um backup de vez em quando, caso algo aconteça",
   "linkCheckPillChecking": "Verificando conexão…",
-  "linkCheckPillRetrying": "Não foi possível verificar, tentando de novo"
+  "linkCheckPillRetrying": "Não foi possível verificar, tentando de novo",
+  "sendSheetOpenInGallery": "Abrir na galeria",
+  "pickNotOnPhone": "Esta foto ainda não está no seu telefone. Abra-a primeiro no Google Fotos, ou escolha outra."
 }

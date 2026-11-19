@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**ထူ** _စောင်း_ ||ဖုံး||",
   "backupTipPill": "တစ်ခုခုဖြစ်လျှင် အသုံးဝင်ရန် ရံဖန်ရံခါ အရန်သိမ်းပါ",
   "linkCheckPillChecking": "ချိတ်ဆက်မှု စစ်နေသည်…",
-  "linkCheckPillRetrying": "မစစ်နိုင်ပါ၊ ထပ်ကြိုးစားနေသည်"
+  "linkCheckPillRetrying": "မစစ်နိုင်ပါ၊ ထပ်ကြိုးစားနေသည်",
+  "sendSheetOpenInGallery": "ဓာတ်ပုံပြခန်းတွင် ဖွင့်ရန်",
+  "pickNotOnPhone": "ဤဓာတ်ပုံသည် သင့်ဖုန်းထဲတွင် မရှိသေးပါ။ Google Photos တွင် အရင်ဖွင့်ပါ၊ သို့မဟုတ် အခြားတစ်ပုံ ရွေးပါ။"
 }

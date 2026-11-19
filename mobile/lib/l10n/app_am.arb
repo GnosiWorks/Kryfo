@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**ደማቅ** _ሰያፍ_ ||የተሸፈነ||",
   "backupTipPill": "ማንኛውም ነገር ቢከሰት በየጊዜው ምትኬ ይያዙ",
   "linkCheckPillChecking": "ሊንኩን በማረጋገጥ ላይ…",
-  "linkCheckPillRetrying": "ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ"
+  "linkCheckPillRetrying": "ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ",
+  "sendSheetOpenInGallery": "በማዕከለ ስዕላት ክፈት",
+  "pickNotOnPhone": "ይህ ፎቶ ገና በስልክዎ ላይ የለም። መጀመሪያ በGoogle ፎቶዎች ይክፈቱት፣ ወይም ሌላ ይምረጡ።"
 }

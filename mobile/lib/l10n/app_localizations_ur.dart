@@ -11953,4 +11953,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'جانچ نہیں ہو سکی، دوبارہ کوشش ہو رہی ہے';
+
+  @override
+  String get sendSheetOpenInGallery => 'گیلری میں کھولیں';
+
+  @override
+  String get pickNotOnPhone => 'یہ تصویر ابھی آپ کے فون پر نہیں ہے۔ پہلے اسے Google Photos میں کھولیں، یا کوئی اور چنیں۔';
 }

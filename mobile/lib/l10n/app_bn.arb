@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**গাঢ়** _তির্যক_ ||স্পয়লার||",
   "backupTipPill": "কিছু হলে কাজে লাগবে, তাই মাঝে মাঝে একটি ব্যাকআপ নিন",
   "linkCheckPillChecking": "লিংক যাচাই হচ্ছে…",
-  "linkCheckPillRetrying": "যাচাই করা গেল না, আবার চেষ্টা হচ্ছে"
+  "linkCheckPillRetrying": "যাচাই করা গেল না, আবার চেষ্টা হচ্ছে",
+  "sendSheetOpenInGallery": "গ্যালারিতে খুলুন",
+  "pickNotOnPhone": "এই ছবিটি এখনো আপনার ফোনে নেই। আগে Google Photos-এ খুলুন, অথবা অন্য একটি বেছে নিন।"
 }

@@ -3400,5 +3400,7 @@
   "fmtTipSamples": "**đậm** _nghiêng_ ||tiết lộ||",
   "backupTipPill": "Thỉnh thoảng hãy sao lưu, phòng khi có chuyện gì xảy ra",
   "linkCheckPillChecking": "Đang kiểm tra liên kết…",
-  "linkCheckPillRetrying": "Không kiểm tra được, đang thử lại"
+  "linkCheckPillRetrying": "Không kiểm tra được, đang thử lại",
+  "sendSheetOpenInGallery": "Mở trong thư viện",
+  "pickNotOnPhone": "Ảnh này chưa có trên điện thoại của bạn. Hãy mở nó trong Google Photos trước, hoặc chọn ảnh khác."
 }
