@@ -265,14 +265,56 @@ Future<bool> deviceReaches(String peer) async {
 bool _textFrame(String framed) {
   try {
     final j = jsonDecode(framed.substring(framed.indexOf(':') + 1));
-    return j is Map &&
-        j['u'] is String &&
-        j['g'] == null &&
-        j['mid'] == null &&
-        j['ci'] == null;
+    if (j is! Map || j['u'] is! String || j['mid'] != null || j['ci'] != null) {
+      return false;
+    }
+    // a group's words, poll or sticker; never its photo in one piece, a
+    // file or a control
+    return j['g'] == null ||
+        (j['i'] == null &&
+            j['f'] == null &&
+            j['bl'] == null &&
+            j['gc'] == null);
   } catch (_) {
     return false;
   }
+}
+
+Future<({Set<String> relay, Set<String> phone})> Function(Iterable<String>)?
+_groupWaitsForTest;
+
+@visibleForTesting
+set deviceGroupWaitsForTest(
+  Future<({Set<String> relay, Set<String> phone})> Function(Iterable<String>)?
+  f,
+) => _groupWaitsForTest = f;
+
+@visibleForTesting
+bool deviceTextFrameForTest(String framed) => _textFrame(framed);
+
+/// on a linked device: of my group messages [uids], the ones whose copies
+/// wait here for a relay (relay) and the ones handed to my phone (phone).
+/// both show waiting, not failed
+Future<({Set<String> relay, Set<String> phone})> deviceGroupWaits(
+  Iterable<String> uids,
+) async {
+  final relay = <String>{};
+  final phone = <String>{};
+  final t = _groupWaitsForTest;
+  if (t != null) return t(uids);
+  if (!linkedDevicesOn || !linkedRole) return (relay: relay, phone: phone);
+  final want = uids.toSet();
+  if (want.isEmpty) return (relay: relay, phone: phone);
+  try {
+    final handed = await ownHandedUids(await live.open());
+    phone.addAll(want.where(handed.contains));
+  } catch (e) {
+    dlog('devices: handed not read (${e.runtimeType})');
+  }
+  for (final u in want) {
+    if (await deviceCopyOwed(u)) relay.add(u);
+  }
+  return (relay: relay, phone: phone);
 }
 
 /// on a linked device, whether my message [uid] waits here for a relay

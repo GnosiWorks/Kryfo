@@ -54,7 +54,13 @@ import 'package:kryfo/main.dart'
         appState,
         AppStateFiles,
         kOwnHandedMeta,
-        ownHandedUids;
+        ownHandedUids,
+        AppStateGroups,
+        DeviceSent,
+        DeviceQueued,
+        deviceRelayedForTest,
+        deviceTextFrameForTest,
+        ownGroupFlushForTest;
 import 'package:kryfo/image_strip.dart' show cleanSavedPhoto;
 import 'package:kryfo/media_progress.dart' show quietMedia;
 import 'package:kryfo/media_send.dart'
@@ -154,6 +160,8 @@ class _Told extends OwnSync {
     return true;
   }
 
+  // own copies of my frames: the chat, the frame, the members not reached
+  final copies = <(String, String, List<String>)>[];
   @override
   Future<bool> copy(
     int ident,
@@ -161,7 +169,22 @@ class _Told extends OwnSync {
     String frame, {
     List<String> notReached = const [],
     OwnPeer? only,
-  }) async => true;
+  }) async {
+    copies.add((ownChatName(chat), frame, notReached));
+    return true;
+  }
+}
+
+// a computer's seal of a group frame, member by member: sent once a relay
+// took it, queued while it waits, or not reachable from here
+class _DeskIo extends ArrivalIo {
+  final how = <String, Object>{};
+  final sealed = <String>[];
+  @override
+  Future<({int ident, String cipher})> seal(String peer, String plain) async {
+    sealed.add(peer);
+    throw how[peer] ?? const DeviceSent();
+  }
 }
 
 String _f(Map<String, Object?> j) => 'halo/1:${jsonEncode(j)}';
@@ -1935,5 +1958,143 @@ void main() {
       expect(kept, hasLength(2));
       expect(await op('gph', 'g:nowhere', {'v': 11, 'x': 1}), isFalse);
     }, skip: skip);
+  });
+
+  group('a computer\'s group message', () {
+    late _DeskIo desk;
+
+    Future<void> deskUp() async {
+      linkedRoleForTest = true;
+      desk = _DeskIo();
+      io = desk;
+      app = await start();
+    }
+
+    Future<Map<String, Object?>> row(String uid) async =>
+        (await rows(uid)).single;
+
+    test('every copy waiting for a relay: not sent, its clock not started, '
+        'and sent once a relay takes one', () async {
+      await deskUp();
+      desk.how
+        ..['bob'] = const DeviceQueued()
+        ..['hid'] = const DeviceQueued()
+        ..['old-friend'] = const DeviceQueued();
+      expect(
+        await app.sendToGroup('g1', 'at six', msgUid: 'gu-1', burnSeconds: 60),
+        isTrue,
+      );
+      expect((await row('gu-1'))['sent'], 0);
+      expect((await row('gu-1'))['burn_at'], isNull);
+      expect(await ownHandedUids(s), isEmpty);
+      // nobody missed it: no owed resend of its own
+      expect(await s.query('group_media_owed'), isEmpty);
+      await deviceRelayedForTest('gu-1');
+      expect((await row('gu-1'))['sent'], 1);
+      expect((await row('gu-1'))['burn_at'], isNotNull);
+    }, skip: skip);
+
+    test('one member\'s copy taken by a relay: sent at once', () async {
+      await deskUp();
+      desk.how
+        ..['bob'] = const DeviceQueued()
+        ..['hid'] = const DeviceCannotReach('hid');
+      expect(await app.sendToGroup('g1', 'hi', msgUid: 'gu-2'), isTrue);
+      expect((await row('gu-2'))['sent'], 1);
+      expect(await ownHandedUids(s), isEmpty);
+    }, skip: skip);
+
+    test('the outbox leaves one waiting for a relay unsent, its copies '
+        'not doubled by a resend', () async {
+      await deskUp();
+      for (final m in ['bob', 'hid', 'old-friend']) {
+        desk.how[m] = const DeviceQueued();
+      }
+      expect(await app.sendToGroup('g1', 'later', msgUid: 'gu-3'), isTrue);
+      await s.update(
+        'messages',
+        {'sent_at': 1},
+        where: 'msg_uid = ?',
+        whereArgs: ['gu-3'],
+      );
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      expect((await row('gu-3'))['sent'], 0);
+    }, skip: skip);
+
+    test('handed to the phone: waits for the phone\'s copy, handed once, '
+        'the outbox leaves it, the phone\'s copy says it went', () async {
+      await deskUp();
+      for (final m in ['bob', 'hid', 'old-friend']) {
+        desk.how[m] = DeviceCannotReach(m);
+      }
+      expect(await app.sendToGroup('g1', 'through it', msgUid: 'gu-4'), isTrue);
+      expect((await row('gu-4'))['sent'], 0);
+      expect(await ownHandedUids(s), {'gu-4'});
+      await ownGroupFlushForTest();
+      final handed = [
+        for (final c in told.copies)
+          if (c.$2.contains('gu-4')) c,
+      ];
+      expect(handed, hasLength(1));
+      expect(handed.single.$1, 'g:g1');
+      expect(handed.single.$3.toSet(), {'bob', 'hid', 'old-friend'});
+      // a pass of the outbox hands it no second time
+      await s.update(
+        'messages',
+        {'sent_at': 1},
+        where: 'msg_uid = ?',
+        whereArgs: ['gu-4'],
+      );
+      final seals = desk.sealed.length;
+      await app.drainOutbox();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      await ownGroupFlushForTest();
+      expect(desk.sealed, hasLength(seals));
+      expect(told.copies.where((c) => c.$2.contains('gu-4')), hasLength(1));
+      expect((await row('gu-4'))['sent'], 0);
+      // the phone sent it: its copy comes back
+      expect(
+        await copy('g:g1', _f({'u': 'gu-4', 'm': 'through it', 'g': 'g1'})),
+        isTrue,
+      );
+      expect((await row('gu-4'))['sent'], 1);
+      expect(await ownHandedUids(s), isEmpty);
+    }, skip: skip);
+
+    test('only a text waits for the relay: a group\'s words, poll or '
+        'sticker, never a file, a slice or a control', () {
+      String f(Map<String, Object?> j) => _f(j);
+      expect(deviceTextFrameForTest(f({'u': 'a', 'm': 'x'})), isTrue);
+      expect(
+        deviceTextFrameForTest(f({'u': 'a', 'm': 'x', 'g': 'g1'})),
+        isTrue,
+      );
+      expect(
+        deviceTextFrameForTest(f({'u': 'a', 'pl': [], 'g': 'g1'})),
+        isTrue,
+      );
+      expect(
+        deviceTextFrameForTest(f({'u': 'a', 'st': 'p:1:0', 'g': 'g1'})),
+        isTrue,
+      );
+      for (final j in <Map<String, Object?>>[
+        {'u': 'a', 'i': 'AAAA', 'g': 'g1'},
+        {'u': 'a', 'f': 'AAAA', 'fn': 'a.pdf', 'g': 'g1'},
+        {'u': 'a', 'bl': {}, 'g': 'g1'},
+        {'u': 'a', 'mid': 'a', 'ci': 0, 'g': 'g1'},
+        {
+          'gc': {'t': 'rename'},
+          'g': 'g1',
+        },
+        {
+          'r': {'u': 'a', 'e': 'x'},
+          'g': 'g1',
+        },
+        {'un': 'a', 'g': 'g1'},
+      ]) {
+        expect(deviceTextFrameForTest(f(j)), isFalse, reason: '$j');
+      }
+    });
   });
 }

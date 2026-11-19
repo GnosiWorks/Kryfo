@@ -29,6 +29,7 @@ import 'package:kryfo/main.dart'
         appState,
         linkedRoleForTest,
         ownPhoneIdForTest,
+        deviceGroupWaitsForTest,
         themeRevision,
         useDatabasesForTest,
         useEngineForTest,
@@ -943,6 +944,54 @@ void main() {
       await t.pump(const Duration(seconds: 1));
       expect(find.text(l10n.groupChatNobodyToReadIt), findsOneWidget);
       expect(find.text(l10n.groupChatEveryoneHereReads), findsNothing);
+      await _close(t);
+    });
+
+    testWidgets('on a linked computer my group words handed to the phone '
+        'say so after 30 s; ones waiting for a relay say nothing', (t) async {
+      linkedRoleForTest = true;
+      ownPhoneIdForTest = 'me';
+      deviceGroupWaitsForTest = (uids) async {
+        final want = uids.toSet();
+        return (
+          relay: {'uid-1'}.intersection(want),
+          phone: {'uid-3'}.intersection(want),
+        );
+      };
+      addTearDown(() {
+        linkedRoleForTest = false;
+        ownPhoneIdForTest = null;
+        deviceGroupWaitsForTest = null;
+      });
+      Map<String, Object?> mine(int rowid, String text, Duration ago) => {
+        ..._in(rowid, 'me', text),
+        'direction': 'out',
+        'sent': 0,
+        'sent_at': DateTime.now().subtract(ago).millisecondsSinceEpoch,
+      };
+      _use(
+        t,
+        _Db(
+          rows: [
+            // waits for a relay, long past a send's minute
+            mine(1, 'by the relay', const Duration(minutes: 5)),
+            // handed to the phone a moment ago
+            mine(3, 'by the phone', const Duration(seconds: 10)),
+          ],
+        ),
+      );
+      await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
+      await t.pump(const Duration(seconds: 1));
+      final late = find.text(l10n.chatInboxSendsWhenPhoneOnline);
+      expect(find.text('by the relay'), findsOneWidget);
+      // the phone's is young: its clock only
+      expect(late, findsNothing);
+      await t.pump(const Duration(seconds: 10));
+      expect(late, findsNothing);
+      // past 30 s from when it was written
+      await t.pump(const Duration(seconds: 12));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(late, findsOneWidget);
       await _close(t);
     });
 

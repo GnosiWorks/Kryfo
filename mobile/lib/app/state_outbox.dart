@@ -856,10 +856,13 @@ extension AppStateOutbox on AppState {
       );
       if (groupId != null) {
         final to = await _othersIn(d, groupId);
-        final missed = await _fanOut(d, groupId, to, wrapped);
+        final via = <String, _DeviceSend>{};
+        final missed = await _fanOut(d, groupId, to, wrapped, via: via);
         if (missed.length < to.length) {
-          await d.markSent(uid);
-          await _lightBurn(r, uid, d);
+          if (await _groupWentHere(groupId, uid, via)) {
+            await d.markSent(uid);
+            await _lightBurn(r, uid, d);
+          }
           await _oweText(d, uid, groupId, to: to, missed: missed, first: true);
           _bumpChatRev('group:$groupId');
           notifyListeners();

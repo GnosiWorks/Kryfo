@@ -684,6 +684,31 @@ extension AppStateOwn on AppState {
     }
   }
 
+  // a group message of mine from this linked device, sent to some member:
+  // it went once a relay took a member's copy. one whose copies wait here
+  // is sent when one is taken (_deviceRelayed), one handed to the phone
+  // when the phone's copy comes (_ownAnswerWent), and the outbox leaves
+  // it to the phone so it is never handed twice
+  Future<bool> _groupWentHere(
+    String groupId,
+    String uid,
+    Map<String, _DeviceSend> via,
+  ) async {
+    if (!linkedDevicesOn || !linkedRole || via.isEmpty) return true;
+    if (via.values.contains(_DeviceSend.sent)) return true;
+    final queued = via.values.contains(_DeviceSend.queued);
+    if (via.values.any(
+      (r) => r == _DeviceSend.cannot || r == _DeviceSend.handed,
+    )) {
+      // no own copy goes to the phone: nothing waits for it, as before
+      if (!_ownSends || !await _ownChatShared((id: groupId, group: true))) {
+        return !queued;
+      }
+      await _ownHandedNote(await live.open(), uid);
+    }
+    return false;
+  }
+
   // my message [uid]'s copies were let go with none taken by a relay: the
   // chat reads its row again, which shows it failed with a retry
   Future<void> _deviceLapsed(String uid) async {
