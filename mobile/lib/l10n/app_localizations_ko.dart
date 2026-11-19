@@ -2637,7 +2637,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonRemove => '제거';
 
   @override
-  String get groupInfoClearThisConversation => '이 대화를 비울까요?';
+  String get groupInfoClearChat => '채팅을 비울까요?';
 
   @override
   String get groupInfoEveryMessageHereIs => '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
@@ -2649,7 +2649,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoClear => '비우기';
 
   @override
-  String get groupInfoConversationCleared => '대화를 비웠어요';
+  String get groupInfoChatCleared => '채팅을 비웠어요';
 
   @override
   String get groupInfoLeaveRoom => '방에서 나갈까요?';

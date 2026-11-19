@@ -2638,7 +2638,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get commonRemove => 'Gỡ bỏ';
 
   @override
-  String get groupInfoClearThisConversation => 'Xóa hết tin nhắn ở đây?';
+  String get groupInfoClearChat => 'Xóa hết tin nhắn?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Mọi tin nhắn ở đây sẽ bị xóa khỏi điện thoại này. Việc này chỉ xóa bản của bạn, các thành viên khác vẫn giữ bản của họ.';
@@ -2650,7 +2650,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupInfoClear => 'Xóa hết';
 
   @override
-  String get groupInfoConversationCleared => 'Đã xóa hết tin nhắn';
+  String get groupInfoChatCleared => 'Đã xóa hết tin nhắn';
 
   @override
   String get groupInfoLeaveRoom => 'Rời phòng?';

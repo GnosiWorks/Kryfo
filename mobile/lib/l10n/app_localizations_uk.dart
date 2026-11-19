@@ -2709,7 +2709,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get commonRemove => 'Прибрати';
 
   @override
-  String get groupInfoClearThisConversation => 'Очистити цю розмову?';
+  String get groupInfoClearChat => 'Очистити чат?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Кожне повідомлення тут буде стерто з цього телефону. Це очищає лише твою копію, інші учасники зберігають свої.';
@@ -2721,7 +2721,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupInfoClear => 'Очистити';
 
   @override
-  String get groupInfoConversationCleared => 'Розмову очищено';
+  String get groupInfoChatCleared => 'Чат очищено';
 
   @override
   String get groupInfoLeaveRoom => 'Вийти з кімнати?';

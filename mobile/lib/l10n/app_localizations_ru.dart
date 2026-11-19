@@ -2712,7 +2712,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonRemove => 'Удалить';
 
   @override
-  String get groupInfoClearThisConversation => 'Очистить эту переписку?';
+  String get groupInfoClearChat => 'Очистить чат?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Все сообщения здесь будут стёрты с этого телефона. Очищается только твоя копия, у остальных участников их копии останутся.';
@@ -2724,7 +2724,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupInfoClear => 'Очистить';
 
   @override
-  String get groupInfoConversationCleared => 'Переписка очищена';
+  String get groupInfoChatCleared => 'Чат очищен';
 
   @override
   String get groupInfoLeaveRoom => 'Выйти из комнаты?';

@@ -2637,7 +2637,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonRemove => '外す';
 
   @override
-  String get groupInfoClearThisConversation => 'この会話をクリアしますか？';
+  String get groupInfoClearChat => 'チャットをクリアしますか？';
 
   @override
   String get groupInfoEveryMessageHereIs => 'ここにあるすべてのメッセージがこのスマホから消去されます。消えるのはあなたのコピーだけで、他のメンバーのコピーは残ります。';
@@ -2649,7 +2649,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get groupInfoClear => 'クリア';
 
   @override
-  String get groupInfoConversationCleared => '会話をクリアしました';
+  String get groupInfoChatCleared => 'チャットをクリアしました';
 
   @override
   String get groupInfoLeaveRoom => 'ルームから退出しますか？';

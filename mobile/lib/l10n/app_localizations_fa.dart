@@ -2658,7 +2658,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get commonRemove => 'حذف';
 
   @override
-  String get groupInfoClearThisConversation => 'این گفت‌وگو خالی شود؟';
+  String get groupInfoClearChat => 'گفت‌وگو خالی شود؟';
 
   @override
   String get groupInfoEveryMessageHereIs => 'همه‌ی پیام‌های این‌جا از این گوشی حذف می‌شوند. این کار فقط نسخه‌ی شما را خالی می‌کند، بقیه‌ی اعضا نسخه‌ی خودشان را نگه می‌دارند.';
@@ -2670,7 +2670,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupInfoClear => 'خالی کردن';
 
   @override
-  String get groupInfoConversationCleared => 'گفت‌وگو خالی شد';
+  String get groupInfoChatCleared => 'گفت‌وگو خالی شد';
 
   @override
   String get groupInfoLeaveRoom => 'ترک اتاق؟';

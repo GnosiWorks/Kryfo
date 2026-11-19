@@ -2662,7 +2662,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonRemove => 'Rimuovi';
 
   @override
-  String get groupInfoClearThisConversation => 'Svuotare questa conversazione?';
+  String get groupInfoClearChat => 'Svuotare la chat?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Ogni messaggio qui viene cancellato da questo telefono. Svuota solo la tua copia, gli altri membri tengono la loro.';
@@ -2674,7 +2674,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupInfoClear => 'Svuota';
 
   @override
-  String get groupInfoConversationCleared => 'Conversazione svuotata';
+  String get groupInfoChatCleared => 'Chat svuotata';
 
   @override
   String get groupInfoLeaveRoom => 'Uscire dalla stanza?';

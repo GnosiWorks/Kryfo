@@ -2661,7 +2661,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get commonRemove => 'አስወግድ';
 
   @override
-  String get groupInfoClearThisConversation => 'ይህን ውይይት ያጽዱ?';
+  String get groupInfoClearChat => 'ውይይቱን ያጽዱ?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'እዚህ ያለ እያንዳንዱ መልእክት ከዚህ ስልክ ይሰረዛል። ይህ የእርስዎን ቅጂ ብቻ ያጸዳል፣ ሌሎች አባላት የራሳቸውን ይይዛሉ።';
@@ -2673,7 +2673,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get groupInfoClear => 'አጽዳ';
 
   @override
-  String get groupInfoConversationCleared => 'ውይይቱ ጸድቷል';
+  String get groupInfoChatCleared => 'ውይይቱ ጸድቷል';
 
   @override
   String get groupInfoLeaveRoom => 'ክፍሉን ይልቀቁ?';

@@ -561,7 +561,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
   Future<void> _confirmClear() async {
     final ok = await showConfirmSheet(
       context,
-      title: l10n.groupInfoClearThisConversation,
+      title: l10n.groupInfoClearChat,
       line: ownClearLine(group: true),
       yes: l10n.groupInfoClear,
     );
@@ -569,7 +569,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       await session.clearGroupConversation(widget.groupId);
       await _loadMedia();
       if (!mounted) return;
-      showHaloToast(context, l10n.groupInfoConversationCleared);
+      showHaloToast(context, l10n.groupInfoChatCleared);
     }
   }
 

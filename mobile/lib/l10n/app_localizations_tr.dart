@@ -2660,7 +2660,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get commonRemove => 'Kaldır';
 
   @override
-  String get groupInfoClearThisConversation => 'Bu sohbet temizlensin mi?';
+  String get groupInfoClearChat => 'Sohbet temizlensin mi?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Buradaki her mesaj bu telefondan silinir. Bu yalnızca senin kopyanı temizler, diğer üyeler kendi kopyalarını tutar.';
@@ -2672,7 +2672,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupInfoClear => 'Temizle';
 
   @override
-  String get groupInfoConversationCleared => 'Sohbet temizlendi';
+  String get groupInfoChatCleared => 'Sohbet temizlendi';
 
   @override
   String get groupInfoLeaveRoom => 'Odadan çıkılsın mı?';

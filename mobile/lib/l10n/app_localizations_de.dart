@@ -2661,7 +2661,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonRemove => 'Entfernen';
 
   @override
-  String get groupInfoClearThisConversation => 'Diesen Verlauf leeren?';
+  String get groupInfoClearChat => 'Chat leeren?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Jede Nachricht hier wird von diesem Handy gelöscht. Das leert nur deine Kopie, die anderen Mitglieder behalten ihre.';
@@ -2673,7 +2673,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupInfoClear => 'Leeren';
 
   @override
-  String get groupInfoConversationCleared => 'Verlauf geleert';
+  String get groupInfoChatCleared => 'Chat geleert';
 
   @override
   String get groupInfoLeaveRoom => 'Raum verlassen?';

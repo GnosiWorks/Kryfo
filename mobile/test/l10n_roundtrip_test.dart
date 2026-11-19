@@ -1260,13 +1260,13 @@ void main() {
     expect(l.appGroupHoldsUpTo(2), "A group holds up to 2 people");
     expect(l.appGroupHoldsUpTo(5), "A group holds up to 5 people");
     expect(l.commonRemove, "Remove");
-    expect(l.groupInfoClearThisConversation, "Clear this conversation?");
+    expect(l.groupInfoClearChat, "Clear chat?");
     expect(
       l.groupInfoEveryMessageHereIs,
       "Every message here is erased from this phone. This only clears your copy, other members keep theirs.",
     );
     expect(l.groupInfoClear, "Clear");
-    expect(l.groupInfoConversationCleared, "Conversation cleared");
+    expect(l.groupInfoChatCleared, "Chat cleared");
     expect(l.groupInfoLeaveRoom, "Leave room?");
     expect(l.groupInfoLeaveGroup, "Leave group?");
     expect(

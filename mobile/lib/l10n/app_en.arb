@@ -3490,8 +3490,8 @@
   "@commonRemove": {
     "description": "screens/group_info_screen.dart, screens/pins_screen.dart"
   },
-  "groupInfoClearThisConversation": "Clear this conversation?",
-  "@groupInfoClearThisConversation": {
+  "groupInfoClearChat": "Clear chat?",
+  "@groupInfoClearChat": {
     "description": "screens/group_info_screen.dart"
   },
   "groupInfoEveryMessageHereIs": "Every message here is erased from this phone. This only clears your copy, other members keep theirs.",
@@ -3506,8 +3506,8 @@
   "@groupInfoClear": {
     "description": "screens/group_info_screen.dart"
   },
-  "groupInfoConversationCleared": "Conversation cleared",
-  "@groupInfoConversationCleared": {
+  "groupInfoChatCleared": "Chat cleared",
+  "@groupInfoChatCleared": {
     "description": "screens/group_info_screen.dart"
   },
   "groupInfoLeaveRoom": "Leave room?",

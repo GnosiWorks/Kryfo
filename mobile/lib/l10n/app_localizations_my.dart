@@ -2637,7 +2637,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get commonRemove => 'ဖယ်ရန်';
 
   @override
-  String get groupInfoClearThisConversation => 'ဤစကားဝိုင်းကို ရှင်းမလား?';
+  String get groupInfoClearChat => 'ချတ်ကို ရှင်းမလား?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤဖုန်းမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းပြီး အခြားအဖွဲ့ဝင်များ ၎င်းတို့၏မိတ္တူကို ဆက်ထားသည်။';
@@ -2649,7 +2649,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoClear => 'ရှင်းရန်';
 
   @override
-  String get groupInfoConversationCleared => 'စကားဝိုင်း ရှင်းပြီး';
+  String get groupInfoChatCleared => 'ချတ် ရှင်းပြီး';
 
   @override
   String get groupInfoLeaveRoom => 'အခန်းမှ ထွက်မလား?';

@@ -2661,7 +2661,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get commonRemove => 'ہٹائیں';
 
   @override
-  String get groupInfoClearThisConversation => 'یہ گفتگو صاف کریں؟';
+  String get groupInfoClearChat => 'چیٹ صاف کریں؟';
 
   @override
   String get groupInfoEveryMessageHereIs => 'یہاں کا ہر پیغام اس فون سے مٹا دیا جائے گا۔ اس سے صرف آپ کی کاپی صاف ہوتی ہے، باقی ارکان کی کاپیاں رہتی ہیں۔';
@@ -2673,7 +2673,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get groupInfoClear => 'صاف کریں';
 
   @override
-  String get groupInfoConversationCleared => 'گفتگو صاف ہو گئی';
+  String get groupInfoChatCleared => 'چیٹ صاف ہو گئی';
 
   @override
   String get groupInfoLeaveRoom => 'روم چھوڑ دیں؟';

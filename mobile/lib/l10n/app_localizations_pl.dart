@@ -2715,7 +2715,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get commonRemove => 'Usuń';
 
   @override
-  String get groupInfoClearThisConversation => 'Wyczyścić tę rozmowę?';
+  String get groupInfoClearChat => 'Wyczyścić czat?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Każda wiadomość stąd zostanie usunięta z tego telefonu. To czyści tylko twoją kopię, inni członkowie zachowują swoje.';
@@ -2727,7 +2727,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupInfoClear => 'Wyczyść';
 
   @override
-  String get groupInfoConversationCleared => 'Rozmowa wyczyszczona';
+  String get groupInfoChatCleared => 'Czat wyczyszczony';
 
   @override
   String get groupInfoLeaveRoom => 'Opuścić pokój?';

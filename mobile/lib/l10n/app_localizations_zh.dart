@@ -2638,7 +2638,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonRemove => '移除';
 
   @override
-  String get groupInfoClearThisConversation => '清空这段聊天记录？';
+  String get groupInfoClearChat => '要清空聊天吗？';
 
   @override
   String get groupInfoEveryMessageHereIs => '这里的每条消息都会从这部手机上清除。这只清除你的副本，其他成员的还在。';
@@ -2650,7 +2650,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupInfoClear => '清空';
 
   @override
-  String get groupInfoConversationCleared => '聊天记录已清空';
+  String get groupInfoChatCleared => '聊天已清空';
 
   @override
   String get groupInfoLeaveRoom => '退出聊天室？';
@@ -14526,7 +14526,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get commonRemove => '移除';
 
   @override
-  String get groupInfoClearThisConversation => '要清空這段對話嗎？';
+  String get groupInfoClearChat => '要清空對話嗎？';
 
   @override
   String get groupInfoEveryMessageHereIs => '這裡的每則訊息都會從這支手機上抹除。這只會清空你的副本，其他成員的副本會保留。';
@@ -14538,7 +14538,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupInfoClear => '清空';
 
   @override
-  String get groupInfoConversationCleared => '對話已清空';
+  String get groupInfoChatCleared => '對話已清空';
 
   @override
   String get groupInfoLeaveRoom => '要離開聊天室嗎？';

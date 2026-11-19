@@ -4513,8 +4513,8 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear this conversation?'**
-  String get groupInfoClearThisConversation;
+  /// **'Clear chat?'**
+  String get groupInfoClearChat;
 
   /// screens/group_info_screen.dart
   ///
@@ -4537,8 +4537,8 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Conversation cleared'**
-  String get groupInfoConversationCleared;
+  /// **'Chat cleared'**
+  String get groupInfoChatCleared;
 
   /// screens/group_info_screen.dart
   ///
