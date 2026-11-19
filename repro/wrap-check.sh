@@ -73,7 +73,7 @@ diffs() {
     # the two libtor.go templates import cretz/bine, the module ships
     # alexballas/bine: any other change in them is a difference
     if [ "$what" = differ ] && { [ "$f" = libtor.go ] || [ "$f" = libtor/libtor.go ]; } &&
-      sed 's#github.com/cretz/bine/process#github.com/alexballas/bine/process#' "$GEN/$f" |
+      sed 's#"github.com/cretz/bine/process"#"github.com/alexballas/bine/process"#' "$GEN/$f" |
       cmp -s - "$LIBTOR/$f"; then
       echo "bine-import $f"
     else
