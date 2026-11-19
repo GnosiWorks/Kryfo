@@ -210,3 +210,24 @@ func TestDropProgressStaysInsideTheFile(t *testing.T) {
 		t.Fatalf("progress from %d to %d of %d on the way", l, m, sealed)
 	}
 }
+
+// a line goes to tor's SETCONF and its plugin as it is: only printable
+// ascii is taken
+func TestBridgeLinesArePrintableASCII(t *testing.T) {
+	fp := strings.Repeat("0", 40)
+	good := "webtunnel [2001:db8::1]:443 " + fp + " url=https://a.example/x"
+	if _, err := checkBridgeLine(good); err != nil {
+		t.Fatalf("the plain line: %v", err)
+	}
+	for _, bad := range []string{
+		"webtunnel [0::]:1 " + fp + " url=https://\xdf",
+		"webtunnel [2001:db8::1]:443 " + fp + " url=https://a.example/\x01",
+		"webtunnel [2001:db8::1]:443 " + fp + " url=https://a.example/\x7f",
+		"obfs4 192.0.2.1:443 " + fp + " cert=abé iat-mode=0",
+		"192.0.2.4:9001 " + fp + "\x00",
+	} {
+		if _, err := checkBridgeLine(bad); err == nil {
+			t.Fatalf("taken: %q", bad)
+		}
+	}
+}
