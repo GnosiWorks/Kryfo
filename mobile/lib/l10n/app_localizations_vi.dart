@@ -2962,7 +2962,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Chưa có Kryfo nào.';
+  String get homeNoKryfosYet => 'Các cuộc trò chuyện của bạn sẽ hiện ở đây';
 
   @override
   String get homeScanTheirCodeSend => 'Quét mã của họ, gửi cho họ một liên kết, hoặc nhập @tên người dùng họ đưa cho bạn.';
@@ -9956,7 +9956,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Sẽ bị xóa với mọi người.';
 
   @override
-  String get homeInviteSomeone => 'Mời một người';
+  String get homeInviteSomeone => 'Mời bạn bè dùng Kryfo';
 
   @override
   String get onboardingNameHeadline => 'Một *@tên* công khai, nếu bạn muốn.';

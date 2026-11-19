@@ -3916,7 +3916,7 @@
       }
     }
   },
-  "homeNoKryfosYet": "No Kryfos yet.",
+  "homeNoKryfosYet": "Your chats will appear here",
   "@homeNoKryfosYet": {
     "description": "screens/home_screen.dart"
   },
@@ -13513,7 +13513,7 @@
   "@groupChatAlbumItDisappearsWithNo": {
     "description": "screens/group_chat_screen.dart"
   },
-  "homeInviteSomeone": "Invite someone",
+  "homeInviteSomeone": "Invite a friend to Kryfo",
   "@homeInviteSomeone": {
     "description": "screens/home_screen.dart"
   },

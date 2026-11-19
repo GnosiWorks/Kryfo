@@ -2961,7 +2961,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Kryfo မရှိသေးပါ။';
+  String get homeNoKryfosYet => 'သင့်ချတ်များ ဤနေရာတွင် ပေါ်လာပါမည်';
 
   @override
   String get homeScanTheirCodeSend => 'သူတို့၏ကုဒ်ကို စကင်ဖတ်ပါ၊ လင့်ခ်ပို့ပါ၊ သို့မဟုတ် သူတို့ပေးသော @အသုံးပြုသူအမည်ကို ရိုက်ပါ။';
@@ -9955,7 +9955,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'လူတိုင်းအတွက် ဖျက်မည်။';
 
   @override
-  String get homeInviteSomeone => 'တစ်ဦးကို ဖိတ်ရန်';
+  String get homeInviteSomeone => 'မိတ်ဆွေကို Kryfo သို့ ဖိတ်ရန်';
 
   @override
   String get onboardingNameHeadline => 'လိုလျှင် အများမြင် *@name* တစ်ခု။';

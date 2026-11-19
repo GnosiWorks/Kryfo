@@ -2985,7 +2985,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'هنوز هیچ مخاطبی نیست.';
+  String get homeNoKryfosYet => 'گفت‌وگوهای شما اینجا نمایش داده می‌شوند';
 
   @override
   String get homeScanTheirCodeSend => 'کد او را اسکن کنید، برایش پیوند بفرستید، یا نام کاربری‌ای را که به شما داده وارد کنید.';
@@ -10004,7 +10004,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
-  String get homeInviteSomeone => 'دعوت از یک نفر';
+  String get homeInviteSomeone => 'دعوت از یک دوست به Kryfo';
 
   @override
   String get onboardingNameHeadline => 'یک *نام عمومی*، اگر بخواهید.';

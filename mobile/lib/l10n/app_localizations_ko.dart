@@ -2961,7 +2961,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => '아직 Kryfo 연락처가 없어요.';
+  String get homeNoKryfosYet => '채팅이 여기에 표시돼요';
 
   @override
   String get homeScanTheirCodeSend => '상대의 코드를 스캔하거나, 링크를 보내거나, 받은 @사용자 이름을 입력하세요.';
@@ -9955,7 +9955,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => '모두에게서 삭제돼요.';
 
   @override
-  String get homeInviteSomeone => '누군가 초대하기';
+  String get homeInviteSomeone => '친구를 Kryfo에 초대하기';
 
   @override
   String get onboardingNameHeadline => '원한다면 공개 *@사용자 이름*을.';

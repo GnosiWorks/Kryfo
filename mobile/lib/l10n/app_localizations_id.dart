@@ -2962,7 +2962,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Belum ada Kryfo.';
+  String get homeNoKryfosYet => 'Obrolanmu akan muncul di sini';
 
   @override
   String get homeScanTheirCodeSend => 'Pindai kodenya, kirimi dia tautan, atau ketik @nama pengguna yang dia berikan.';
@@ -9956,7 +9956,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Dihapus untuk semua.';
 
   @override
-  String get homeInviteSomeone => 'Undang seseorang';
+  String get homeInviteSomeone => 'Undang teman ke Kryfo';
 
   @override
   String get onboardingNameHeadline => 'Sebuah *@nama* publik, kalau mau.';

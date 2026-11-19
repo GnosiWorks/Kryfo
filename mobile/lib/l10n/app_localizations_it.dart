@@ -2990,7 +2990,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Ancora nessun Kryfo.';
+  String get homeNoKryfosYet => 'Le tue chat appariranno qui';
 
   @override
   String get homeScanTheirCodeSend => 'Scansiona il suo codice, mandagli un link o scrivi il @nome utente che ti ha dato.';
@@ -10012,7 +10012,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Viene eliminato per tutti.';
 
   @override
-  String get homeInviteSomeone => 'Invita qualcuno';
+  String get homeInviteSomeone => 'Invita un amico su Kryfo';
 
   @override
   String get onboardingNameHeadline => 'Un *@nome* pubblico, se vuoi.';

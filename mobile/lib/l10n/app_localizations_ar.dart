@@ -3095,7 +3095,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'لا جهات اتصال بعد.';
+  String get homeNoKryfosYet => 'ستظهر محادثاتك هنا';
 
   @override
   String get homeScanTheirCodeSend => 'اقرأ رمزه بالكاميرا، أو أرسل له رابطًا، أو اكتب اسم المستخدم الذي أعطاك إياه.';
@@ -10227,7 +10227,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'يُحذف للجميع.';
 
   @override
-  String get homeInviteSomeone => 'ادعُ شخصًا';
+  String get homeInviteSomeone => 'ادعُ صديقًا إلى Kryfo';
 
   @override
   String get onboardingNameHeadline => '*اسم عام*، إن أردت.';

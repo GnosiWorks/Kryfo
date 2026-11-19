@@ -3051,7 +3051,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Jeszcze nikogo w Kryfo.';
+  String get homeNoKryfosYet => 'Tu pojawią się Twoje czaty';
 
   @override
   String get homeScanTheirCodeSend => 'Zeskanuj czyjś kod, wyślij link albo wpisz @nazwę, którą ci podano.';
@@ -10157,7 +10157,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Zostanie usunięty dla wszystkich.';
 
   @override
-  String get homeInviteSomeone => 'Zaproś kogoś';
+  String get homeInviteSomeone => 'Zaproś znajomego do Kryfo';
 
   @override
   String get onboardingNameHeadline => 'Publiczna *@nazwa*, jeśli chcesz.';

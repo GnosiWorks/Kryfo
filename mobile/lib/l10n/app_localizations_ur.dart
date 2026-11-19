@@ -2988,7 +2988,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'ابھی کوئی Kryfo نہیں۔';
+  String get homeNoKryfosYet => 'آپ کی چیٹس یہاں نظر آئیں گی';
 
   @override
   String get homeScanTheirCodeSend => 'ان کا کوڈ اسکین کریں، انہیں لنک بھیجیں، یا ان کا دیا ہوا @یوزر نیم لکھیں۔';
@@ -10008,7 +10008,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'یہ سب کے لیے ڈیلیٹ ہو جائے گا۔';
 
   @override
-  String get homeInviteSomeone => 'کسی کو مدعو کریں';
+  String get homeInviteSomeone => 'کسی دوست کو Kryfo پر مدعو کریں';
 
   @override
   String get onboardingNameHeadline => 'اگر چاہیں تو ایک عوامی *@name*۔';

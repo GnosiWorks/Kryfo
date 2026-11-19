@@ -2988,7 +2988,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'ገና Kryfo የለም።';
+  String get homeNoKryfosYet => 'ውይይቶችዎ እዚህ ይታያሉ';
 
   @override
   String get homeScanTheirCodeSend => 'ኮዳቸውን ይቃኙ፣ ሊንክ ይላኩላቸው፣ ወይም የሰጡዎትን @የተጠቃሚ ስም ይተይቡ።';
@@ -10008,7 +10008,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'ለሁሉም ይሰረዛል።';
 
   @override
-  String get homeInviteSomeone => 'ሰው ይጋብዙ';
+  String get homeInviteSomeone => 'ጓደኛን ወደ Kryfo ይጋብዙ';
 
   @override
   String get onboardingNameHeadline => 'ከፈለጉ ይፋዊ *@ስም*።';

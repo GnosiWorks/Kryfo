@@ -2962,7 +2962,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => '还没有 Kryfo 联系人。';
+  String get homeNoKryfosYet => '你的聊天会显示在这里';
 
   @override
   String get homeScanTheirCodeSend => '扫描对方的二维码、给对方发链接，或者输入对方给你的 @用户名。';
@@ -9956,7 +9956,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => '将为所有人删除。';
 
   @override
-  String get homeInviteSomeone => '邀请一个人';
+  String get homeInviteSomeone => '邀请朋友使用 Kryfo';
 
   @override
   String get onboardingNameHeadline => '如果你愿意，起一个公开的 *@名字*。';
@@ -14871,7 +14871,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get homeNoKryfosYet => '還沒有 Kryfo 聯絡人。';
+  String get homeNoKryfosYet => '你的聊天會顯示在這裡';
 
   @override
   String get homeScanTheirCodeSend => '掃描對方的 QR 碼、傳連結給對方，或輸入對方給你的 @使用者名稱。';
@@ -21747,7 +21747,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupChatAlbumItDisappearsWithNo => '將為所有人刪除。';
 
   @override
-  String get homeInviteSomeone => '邀請一個人';
+  String get homeInviteSomeone => '邀請朋友使用 Kryfo';
 
   @override
   String get onboardingNameHeadline => '如果你願意，取一個公開的 *@名字*。';

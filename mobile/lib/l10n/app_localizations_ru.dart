@@ -3045,7 +3045,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Пока ни одного Kryfo.';
+  String get homeNoKryfosYet => 'Здесь появятся твои чаты';
 
   @override
   String get homeScanTheirCodeSend => 'Отсканируй код, отправь ссылку или введи @имя пользователя, которое тебе дали.';
@@ -10134,7 +10134,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Удалится у всех.';
 
   @override
-  String get homeInviteSomeone => 'Пригласить';
+  String get homeInviteSomeone => 'Пригласить друга в Kryfo';
 
   @override
   String get onboardingNameHeadline => 'Публичное *@имя*, если хочешь.';

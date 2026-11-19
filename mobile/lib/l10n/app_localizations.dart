@@ -5041,7 +5041,7 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'No Kryfos yet.'**
+  /// **'Your chats will appear here'**
   String get homeNoKryfosYet;
 
   /// screens/home_screen.dart
@@ -17473,7 +17473,7 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Invite someone'**
+  /// **'Invite a friend to Kryfo'**
   String get homeInviteSomeone;
 
   /// screens/onboarding_screen.dart
