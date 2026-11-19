@@ -486,4 +486,24 @@ void main() {
       }
     }
   });
+
+  test('decoy: a start cut while it finishes finishes on the next', () async {
+    final (_, end) = await whole(v2, inDecoy: true);
+    final after = await cutAt('decoy moved halo.db', v2, inDecoy: true);
+    final steps = <String>[];
+    await start(after, cut: (s) async => steps.add(s));
+    expect(steps, contains('decoy finish files'));
+    for (final at in steps) {
+      _Snap? again;
+      await start(
+        after,
+        cut: (s) async {
+          if (s == at && again == null) again = await snap();
+        },
+      );
+      await start(again!);
+      expect(await state(), end, reason: 'decoy finish cut after $at');
+      expect((await secureStore.readAll())['halo.k2.key'], 'new key');
+    }
+  });
 }
