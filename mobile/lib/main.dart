@@ -89,7 +89,7 @@ import 'backup.dart'
     show
         backupRunning,
         identityReplaced,
-        finishCutRestore,
+        finishHeldRestores,
         outOfSpace,
         restoreRunning,
         sweepBackupLeftovers;
@@ -189,7 +189,6 @@ import 'chat_shots.dart';
 import 'clear_chat.dart';
 import 'message_envelope.dart';
 import 'polls.dart';
-import 'restore_key.dart' show settleRestoredKey;
 import 'file_kind.dart' show extOf, nameSaysPicture;
 import 'open_file.dart' show nameSaysVideo, shareGoesWithLock;
 import 'files_index.dart';
@@ -386,6 +385,15 @@ void main() async {
   // what a hidden chat or the decoy shares goes with the next lock
   shareGoesWithLock = () => sessionQuiet || session.vault != null;
   clipGoesWithLock = () => sessionQuiet || session.vault != null;
+  // a restore cut short is finished before the lock reads its table, the
+  // leftovers go or a database opens. one that fails stops those instead:
+  // the lock and the start try it again
+  lockState.settleFirst = finishHeldRestores;
+  try {
+    await finishHeldRestores();
+  } catch (e) {
+    dlog('launch: a restore not finished (${e.runtimeType})');
+  }
   unawaited(_sweepNotesAtLaunch());
   unawaited(_sweepPlaintextLeftovers());
   // what a backup or a restore cut short left, before either can run again

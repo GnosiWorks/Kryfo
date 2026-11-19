@@ -381,8 +381,10 @@ void main() {
     addTearDown(() => cut.deleteSync(recursive: true));
     late Map<String, String> store0;
     late Map<String, Object> prefs0;
-    // the phone as a kill leaves it: files and both stores as they were
-    restoreCutForTest = () async {
+    // the phone as a kill leaves it, once the database moved in: files
+    // and both stores as they were
+    restoreCutForTest = (step) async {
+      if (step != 'moved halo.db') return;
       for (final e in docs.listSync(recursive: true)) {
         final to = p.join(cut.path, p.relative(e.path, from: docs.path));
         if (e is Directory) Directory(to).createSync(recursive: true);
@@ -411,6 +413,11 @@ void main() {
     m.setMockMethodCallHandler(paths, (_) async => cut.path);
     FlutterSecureStorage.setMockInitialValues(store0);
     SharedPreferences.setMockInitialValues(prefs0);
+    forgetHeldRestoresForTest();
+    // as the start runs it, with the lock this phone has
+    await finishHeldRestores(
+      lock: LockState(engine: MemEngine(), clock: StillClock(), bio: NoBio()),
+    );
     final restart = HaloDb();
     useDatabasesForTest(restart, Session(restart));
     await restart.open();
@@ -418,8 +425,17 @@ void main() {
     final s = await store();
     expect(s['halo.db.passphrase'], _keys['everyday']);
     expect(s.keys, isNot(contains('halo.db.passphrase.next')));
+    // the rest of the restore, as a whole one leaves it
+    expect(s['my_handle'], 'quietmaple');
+    expect(s['fc_counter'], '3');
+    expect(
+      File(p.join(cut.path, 'onion.key')).readAsBytesSync(),
+      List.generate(64, (i) => i),
+    );
+    expect(File(p.join(cut.path, 'media', 'a-6.jpg')).existsSync(), isTrue);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(kSessionsRestoredPref), isTrue);
+    expect(prefs.getString('supporter_tier'), 'gold');
     await restart.close();
   });
 

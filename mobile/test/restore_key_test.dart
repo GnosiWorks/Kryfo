@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// a restore's key is held with a mark of its file until the restore's last
-// step. a start gives it to the file it belongs to: the restored one when it
-// moved in, nobody when the old one is still in place
+// a restore's key is held with a mark of its file, and what the restore
+// still has to do, until the restore's last step. a start gives it to the
+// file it belongs to: the restored one when it moved in, nobody when the
+// old one is still in place
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -11,6 +12,7 @@ import 'package:kryfo/container.dart';
 import 'package:kryfo/restore_key.dart';
 import 'package:kryfo/secure_store.dart';
 import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -26,6 +28,7 @@ void main() {
     docs = Directory.systemTemp.createTempSync('restore_key');
     m.setMockMethodCallHandler(paths, (_) async => docs.path);
     FlutterSecureStorage.setMockInitialValues({name: 'old key'});
+    SharedPreferences.setMockInitialValues({});
     inPlace = await c.dbPath();
     staged = p.join(docs.path, 'restore_stage', 'halo.db');
     File(inPlace).writeAsBytesSync(List.filled(8192, 1));
@@ -42,8 +45,9 @@ void main() {
   Future<Map<String, String>> store() => secureStore.readAll();
 
   test('cut before the move: the old file keeps its key', () async {
-    await holdRestoredKey(c, staged, 'new key', made: 7);
+    await holdRestoredKey(c, staged, 'new key', tail: {'ts': 7});
     expect((await store()).keys, contains('$name.next'));
+    expect(await restoreHeld(), isTrue);
     expect(await settleRestoredKey(c), isNull);
     final s = await store();
     expect(s[name], 'old key');
@@ -51,13 +55,16 @@ void main() {
   });
 
   test('cut after the move: the restored file gets its key', () async {
-    await holdRestoredKey(c, staged, 'new key', made: 7);
+    await holdRestoredKey(c, staged, 'new key', tail: {'ts': 7});
     File(staged).renameSync(inPlace);
-    expect(await settleRestoredKey(c), {'made': 7});
+    expect(await settleRestoredKey(c), {'ts': 7});
     final s = await store();
     expect(s[name], 'new key');
-    expect(s.keys, isNot(contains('$name.next')));
-    // once only
+    // kept until the rest is done: a start cut again finds it again
+    expect(s.keys, contains('$name.next'));
+    expect(await settleRestoredKey(c), {'ts': 7});
+    await letRestoredKeyGo(c);
+    expect(await restoreHeld(), isFalse);
     expect(await settleRestoredKey(c), isNull);
     expect((await store())[name], 'new key');
   });

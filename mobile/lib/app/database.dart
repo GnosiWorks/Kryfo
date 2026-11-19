@@ -63,11 +63,9 @@ class HaloDb
     if (given != null) return given;
     final name = container.keyName;
     if (name == null) throw StateError('${container.dbFile} has no key here');
-    // a restore cut short: its key goes to the file it belongs to first
-    final landed = await settleRestoredKey(container);
-    if (landed != null && container == HaloContainer.everyday) {
-      await finishCutRestore(landed['made']);
-    }
+    // a restore cut short: its key goes to the file it belongs to, and
+    // the rest of it is done, before any file opens
+    await finishHeldRestores();
     final kept = await keyStoreCall(() => _storage.read(key: name));
     if (kept != null) return kept;
     if (await File(await container.dbPath()).exists()) {

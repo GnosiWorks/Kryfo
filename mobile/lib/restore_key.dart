@@ -1,19 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a restore's database key, from before the restored file moves in until
 // the restore's last step: held under a name of its own, with a mark of the
-// file it opens. a start that finds one looks at the file in place, and the
-// key goes to the file it belongs to, so a restore cut short anywhere still
-// opens: the restored file with its key, or the old one with its own
+// file it opens and what the restore still has to do once that file is in
+// place. a start that finds one looks at the file in place: the restored
+// one gets its key and the rest of the restore (backup.dart
+// finishHeldRestores), the old one keeps its own
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'container.dart';
 import 'desktop/desktop_mode.dart' show rawFiles;
 import 'secure_store.dart';
 
 String _heldName(String keyName) => '$keyName.next';
+
+/// set before a record is held, gone after it: a start without it reads
+/// no record. prefs are written through at once (commit)
+const kRestoreHeldPref = 'restore.held';
 
 /// a mark of a database file: its first page, where an encrypted one keeps
 /// its own random salt. null when there is no file
@@ -32,35 +38,50 @@ Future<String?> dbMark(String path) async {
   }
 }
 
-/// before the restored database at [staged] moves in for [c]. [made] is the
-/// backup's time, for what a start finishes of the everyday restore
+/// before the restored database at [staged] moves in for [c]. [tail] is
+/// what the restore does after the move, for a start to finish it
 Future<void> holdRestoredKey(
   HaloContainer c,
   String staged,
   String key, {
-  Object? made,
+  Map<String, Object?> tail = const {},
 }) async {
   final mark = await dbMark(staged);
   if (mark == null) throw StateError('no database to restore');
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(kRestoreHeldPref, true);
   await secureStore.write(
     key: _heldName(c.keyName!),
-    value: jsonEncode({'key': key, 'mark': mark, 'made': ?made}),
+    value: jsonEncode({'key': key, 'mark': mark, 'tail': tail}),
   );
 }
 
 /// every step of the restore is done
-Future<void> letRestoredKeyGo(HaloContainer c) =>
-    secureStore.delete(key: _heldName(c.keyName!));
+Future<void> letRestoredKeyGo(HaloContainer c) async {
+  await keyStoreCall(() => secureStore.delete(key: _heldName(c.keyName!)));
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.remove(kRestoreHeldPref);
+}
 
-/// at a start, before [c]'s database opens. what the held record carried
-/// when the restored file is the one in place, so the start finishes what
-/// the restore did not; null when there was none or the old file stayed
+/// whether a start has a record to read. a store with no prefs reads it
+Future<bool> restoreHeld() async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(kRestoreHeldPref) == true;
+  } catch (_) {
+    return true;
+  }
+}
+
+/// at a start, before [c]'s database opens: when the restored file is the
+/// one in place, its key is written and what the restore still had to do
+/// comes back. the record stays until letRestoredKeyGo. null when there was
+/// none, or the old file stayed (its record goes)
 Future<Map<String, Object?>?> settleRestoredKey(HaloContainer c) async {
   final name = c.keyName;
   if (name == null) return null;
   final raw = await keyStoreCall(() => secureStore.read(key: _heldName(name)));
   if (raw == null) return null;
-  Map<String, Object?>? landed;
   try {
     final rec = jsonDecode(raw);
     final key = rec is Map ? rec['key'] : null;
@@ -69,11 +90,12 @@ Future<Map<String, Object?>?> settleRestoredKey(HaloContainer c) async {
         mark is String &&
         await dbMark(await c.dbPath()) == mark) {
       await keyStoreCall(() => secureStore.write(key: name, value: key));
-      landed = {'made': (rec as Map)['made']};
+      final tail = (rec as Map)['tail'];
+      return tail is Map ? tail.cast<String, Object?>() : <String, Object?>{};
     }
   } on FormatException {
     // not a record this wrote: nothing to settle
   }
   await keyStoreCall(() => secureStore.delete(key: _heldName(name)));
-  return landed;
+  return null;
 }
