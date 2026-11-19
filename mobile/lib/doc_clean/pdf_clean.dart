@@ -35,6 +35,9 @@ DocCut cleanPdf(ByteSource src) {
     return DocCut.no(DocFail.unreadable);
   } on StateError {
     return DocCut.no(DocFail.unreadable);
+  } on TypeError {
+    // an object of another kind where a number or a dictionary goes
+    return DocCut.no(DocFail.unreadable);
   }
 }
 
@@ -825,7 +828,8 @@ class _Pdf {
     if (root is! PDict) return null;
     final pages = deref(root['Pages']);
     if (pages is! PDict) return null;
-    return (deref(pages['Count']) as PNum?)?.asInt;
+    final count = deref(pages['Count']);
+    return count is PNum ? count.asInt : null;
   }
 
   bool hasMeta() {

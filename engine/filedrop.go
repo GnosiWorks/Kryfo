@@ -443,9 +443,13 @@ func dropUploadParts(ctx context.Context, c *http.Client, base string, job dropS
 		return "read"
 	}
 	parts := int((sealed + dropPart - 1) / dropPart)
+	// only parts this file has: a part the service names past them moves
+	// nothing
 	have := map[int]bool{}
 	for _, n := range begun.Have {
-		have[n] = true
+		if n >= 0 && n < parts {
+			have[n] = true
+		}
 	}
 	for round := 0; round < 2; round++ {
 		for n := 0; n < parts; n++ {
@@ -472,7 +476,9 @@ func dropUploadParts(ctx context.Context, c *http.Client, base string, job dropS
 		// the service lacks a part it said it had: send what it names
 		have = map[int]bool{}
 		for _, n := range ended.Have {
-			have[n] = true
+			if n >= 0 && n < parts {
+				have[n] = true
+			}
 		}
 	}
 	return "busy"
