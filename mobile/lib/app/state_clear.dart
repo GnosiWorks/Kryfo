@@ -181,19 +181,14 @@ extension AppStateClear on AppState {
   }
 
   // a 1:1 frame from [sender] written before a clear between us, landing
-  // late: kept out, and what came of its file before goes with it. [tick]:
-  // it may still be ticked (clearKeptTicks), [latest] the latest it can
-  // have been written by this clock
-  Future<({bool out, bool tick})> _clearKeepsOut(
+  // late: kept out, and what came of its file before goes with it
+  Future<bool> _clearKeepsOut(
     String sender,
     UnwrappedMessage env,
     HaloDb db, {
     required int mapped,
-    required int latest,
   }) async {
-    const no = (out: false, tick: false);
-    if (env.groupId != null) return no;
-    final bool tick;
+    if (env.groupId != null) return false;
     // a read that fails keeps nothing out
     try {
       final d = await db.open();
@@ -203,24 +198,17 @@ extension AppStateClear on AppState {
         written: env.writtenAt,
         mapped: mapped,
       )) {
-        return no;
+        return false;
       }
-      tick = await clearKeptTicks(
-        d,
-        sender,
-        written: env.writtenAt,
-        mapped: mapped,
-        latest: latest,
-      );
     } catch (e) {
       dlog('clear: floor not read (${e.runtimeType})');
-      return no;
+      return false;
     }
     final mid = env.mediaId;
     if (mid != null && await db.dropMediaChunks(mid, from: sender) > 0) {
       incomingMediaDone(db.container.chatKey(sender));
     }
     dlog('clear: one from before it, left out');
-    return (out: true, tick: tick);
+    return true;
   }
 }

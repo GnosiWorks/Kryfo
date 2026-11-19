@@ -882,10 +882,12 @@ extension AppStateArrivals on AppState {
       return to;
     }
     // written before a clear between us and landing only now: it stays out
-    // here as it went there, ticked only when this clock shows it was
+    // here as it went there. ticked as a hidden chat's sealed frame is
+    // (_sealArrival), so the tick never tells whether the chat is hidden and
+    // the vault shut. one opened from the seal was ticked when it was sealed
     if (env.groupId == null) {
       final came = arrivedAt ?? DateTime.now().millisecondsSinceEpoch;
-      final kept = await _clearKeepsOut(
+      final out = await _clearKeepsOut(
         senderHaloId,
         env,
         db,
@@ -895,16 +897,25 @@ extension AppStateArrivals on AppState {
           reached: reached,
           came: came,
         ),
-        latest: writtenNoLaterThan(
-          env.writtenAt,
-          wrapped: wrappedAt,
-          reached: reached,
-          came: came,
-        ),
       );
-      if (kept.out) {
+      if (out) {
         final u = env.msgUid;
-        if (kept.tick && u != null && env.chunkIndex == null) {
+        final previewOnly =
+            env.preview != null &&
+            env.message.isEmpty &&
+            env.imageB64 == null &&
+            env.fileB64 == null &&
+            env.drop == null;
+        // a sliced file once, on its last slice, as the seal ticks it whole
+        final last =
+            !AppState._sliced(env) || env.chunkIndex == env.chunkTotal! - 1;
+        if (u != null &&
+            !unsealing &&
+            senderHaloId != myId &&
+            env.reaction == null &&
+            env.edit == null &&
+            !previewOnly &&
+            last) {
           unawaited(_sendDeliveryReceipt(senderHaloId, u));
         }
         return to;

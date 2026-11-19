@@ -43,21 +43,6 @@ int writtenAtOf(
   return since == null ? out : math.max(out, math.min(since, until));
 }
 
-/// the latest an arrival can have been written, by this phone's clock:
-/// when it reached the relay or this phone, less the age its own two
-/// stamps give. a clock of theirs set wrong moves neither
-int writtenNoLaterThan(
-  int? written, {
-  int? wrapped,
-  Reached? reached,
-  required int came,
-}) {
-  final age = written != null && wrapped != null
-      ? (wrapped - written).clamp(0, kWrittenBefore.inMilliseconds)
-      : 0;
-  return (reached?.until ?? came) - age;
-}
-
 /// the time a row is shown and placed by: when it was written, or when it
 /// came for a row that does not say
 int rowWrittenAt(Map<String, Object?> r) =>

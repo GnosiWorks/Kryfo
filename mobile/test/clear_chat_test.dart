@@ -434,9 +434,8 @@ void main() {
       expect(await uids(), {'late-new', 'after'});
     });
 
-    test('one kept out by a clear is ticked only when this clock shows it was '
-        'written before it: one a relay held is, one that came now with '
-        'their clock put back is not', () async {
+    test('one kept out by a clear is ticked, whatever its clock says: one a '
+        'relay held and one that came now with their clock put back', () async {
       if (skip()) return;
       await from(_alice, await clear(_alice, now - 10 * _min));
       // their clock put back: written now, it says before the clear
@@ -450,8 +449,70 @@ void main() {
       );
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(await uids(), isEmpty);
-      expect(io.ticksFor('stepped'), isEmpty);
+      expect(io.ticksFor('stepped'), isNotEmpty);
       expect(io.ticksFor('held'), isNotEmpty);
+    });
+
+    test('the far side sees the same ticks from a chat in view as from a '
+        'hidden chat with the vault shut', () async {
+      if (skip()) return;
+      final w = now - 12 * _min;
+      Future<List<String>> frames() async => [
+        await said(_alice, 't1', w),
+        await wrapMessage(
+          '',
+          msgUid: 't1',
+          preview: const {'u': 'https://kryfo.app', 't': 'Kryfo'},
+          sender: asSender(_alice),
+          writtenAt: w,
+        ),
+        for (var i = 0; i < 2; i++)
+          await wrapMessage(
+            '',
+            msgUid: 's1',
+            mediaId: 's1',
+            chunkIndex: i,
+            chunkTotal: 2,
+            fileB64: base64Encode(List.filled(300, i)),
+            fileName: 'x.bin',
+            sender: asSender(_alice),
+            writtenAt: w,
+          ),
+      ];
+      Map<String, int> ticks(ArrivalIo o) => {
+        for (final u in ['t1', 's1']) u: o.ticksFor(u).length,
+      };
+
+      // in view: a clear from them, then their frames from before it
+      await from(_alice, await clear(_alice, now - 10 * _min));
+      for (final f in await frames()) {
+        await from(_alice, f);
+      }
+      expect(await uids(), isEmpty);
+      final shown = ticks(io);
+
+      // hidden here, the vault shut: every frame waits sealed
+      final store = ArrivalStore();
+      await store.putHidden(
+        _alice,
+        kHiddenPeer,
+        peerCard(RouterCard(_alice, 'o-a', 'x-a', backPaired: true)),
+        1,
+      );
+      await store.putMeta('pub', 'pub-A');
+      final router = VaultRouter(store, ArrivalSeal());
+      await router.load();
+      final hio = ArrivalIo();
+      final hidden = AppState(io: hio, router: router)..myId = 'me';
+      final fs = await frames();
+      for (var i = 0; i < fs.length; i++) {
+        hio.opens['h$i'] = (_alice, fs[i]);
+        await hidden.receiveOnion(['h$i']);
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+      }
+      expect(store.inbox, isNotEmpty);
+      expect(shown, ticks(hio));
+      expect(shown, {'t1': 1, 's1': 1});
     });
 
     test('my clear: theirs from before it that a relay held stays out and is '
