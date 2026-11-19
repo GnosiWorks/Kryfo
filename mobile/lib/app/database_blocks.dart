@@ -104,6 +104,8 @@ mixin _BlockRows {
       ]) {
         await t.delete(table, where: '$col = ?', whereArgs: [haloId]);
       }
+      // and the marks a clear for both left between us
+      await clearFloorsDrop(t, haloId);
       // a frame of theirs waiting to go on to my devices (own sync), where
       // the device tables are
       if ((await t.rawQuery(

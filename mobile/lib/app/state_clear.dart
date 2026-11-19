@@ -182,13 +182,18 @@ extension AppStateClear on AppState {
     required int mapped,
   }) async {
     if (env.groupId != null) return false;
-    final d = await db.open();
-    if (!await clearKeepsOut(
-      d,
-      sender,
-      written: env.writtenAt,
-      mapped: mapped,
-    )) {
+    // a read that fails keeps nothing out
+    try {
+      if (!await clearKeepsOut(
+        await db.open(),
+        sender,
+        written: env.writtenAt,
+        mapped: mapped,
+      )) {
+        return false;
+      }
+    } catch (e) {
+      dlog('clear: floor not read (${e.runtimeType})');
       return false;
     }
     final mid = env.mediaId;

@@ -18,8 +18,7 @@ import 'devchat/support.dart' show SupportChats;
 import 'devices/own_sync.dart' show OwnChat, kOwnNotes, ownNoted;
 import 'dlog.dart';
 import 'drafts.dart' show KeptDraft;
-import 'main.dart'
-    show ChatHit, HaloDb, kFrameClear, kFrameReaction, kFrameUnsend, wallKey;
+import 'main.dart' show ChatHit, HaloDb, kFrameReaction, kFrameUnsend, wallKey;
 import 'media_send.dart' show cancelMediaSend, mediaInflight;
 import 'polls.dart' show PollSpec, PollVote;
 import 'scam_prefs.dart' show loadScamShieldOn;
@@ -884,7 +883,7 @@ class Session {
       _ofPeer(peerId).queueFrame(msgUid, kFrameUnsend, peerId, '');
   // a clear for both, made at [at]: every copy of it says that time
   Future<void> queueClear(String id, String peerId, String theirs, int at) =>
-      _ofPeer(peerId).queueFrame(id, kFrameClear, peerId, theirs, madeAt: at);
+      _ofPeer(peerId).queueClear(id, peerId, theirs, at);
   Future<void> queueReaction(
     String msgUid,
     String peerId,

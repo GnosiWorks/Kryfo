@@ -78,10 +78,8 @@ mixin _OutboxRows {
     String msgUid,
     String kind,
     String peerId,
-    String body, {
-    // when it was made, if not now: a clear's point rides on it
-    int? madeAt,
-  }) async {
+    String body,
+  ) async {
     final db = await open();
     await db.transaction((t) async {
       // a message taken back has nothing left to edit, pin or react to
@@ -94,7 +92,7 @@ mixin _OutboxRows {
           );
         }
       }
-      final at = madeAt ?? DateTime.now().millisecondsSinceEpoch;
+      final at = DateTime.now().millisecondsSinceEpoch;
       await t.insert('frames_out', {
         'msg_uid': msgUid,
         'kind': kind,
@@ -107,6 +105,24 @@ mixin _OutboxRows {
         await noteTaken(t, msgUid, kTakenUnsend, peer: peerId, at: at);
       }
     });
+  }
+
+  /// a clear for both of [peerId]'s chat (clear_chat.dart), made at [at]:
+  /// every copy of it says that time
+  Future<void> queueClear(
+    String id,
+    String peerId,
+    String theirs,
+    int at,
+  ) async {
+    final db = await open();
+    await db.insert('frames_out', {
+      'msg_uid': id,
+      'kind': kFrameClear,
+      'peer_id': peerId,
+      'body': theirs,
+      'at': at,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   /// [peer] restored a backup: our unsends and last edits to them since
