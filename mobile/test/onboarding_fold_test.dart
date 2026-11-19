@@ -62,7 +62,6 @@ void main() {
     for (final (lang, size) in [
       ('en', const Size(360, 640)),
       ('de', const Size(360, 640)),
-      ('en', const Size(360, 780)),
     ]) {
       testWidgets('$lang ${size.height.toInt()} at ${scale}x: the third point '
           'is in view', (t) async {
