@@ -884,13 +884,7 @@ class Session {
       _ofPeer(peerId).queueFrame(msgUid, kFrameUnsend, peerId, '');
   // a clear for both, made at [at]: every copy of it says that time
   Future<void> queueClear(String id, String peerId, String theirs, int at) =>
-      _ofPeer(peerId).queueFrame(
-        id,
-        kFrameClear,
-        peerId,
-        theirs,
-        madeAt: at,
-      );
+      _ofPeer(peerId).queueFrame(id, kFrameClear, peerId, theirs, madeAt: at);
   Future<void> queueReaction(
     String msgUid,
     String peerId,
