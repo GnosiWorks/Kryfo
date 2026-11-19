@@ -577,7 +577,8 @@ extension AppStateArrivals on AppState {
           wrapped: wrappedAt,
         )) {
       dlog('recv: may be from a block that ended, dropped');
-      return to;
+      // a clear never goes on from here: my devices lack the relay's stamps
+      return env.clear != null ? RouteTo.dropped : to;
     }
     // the developer's own phone: a chat started from the Marios row goes to
     // support by its marker, and is never a way into his groups or contacts
