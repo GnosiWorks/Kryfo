@@ -39,7 +39,7 @@ func TestWords4Edges(t *testing.T) {
 		t.Fatalf("ff: %v", w)
 	}
 	// the words are the first 11 hex characters: a desktop file checks with
-	// sha256sum alone. 3d0b65bbcf4 is the mockup's windows example
+	// sha256sum alone. 3d0b65bbcf4 is a windows example
 	d, _ := hex.DecodeString("3d0b65bbcf4" + strings.Repeat("0", 53))
 	w, _ = Words4(d)
 	if strings.Join(w[:], " ") != "dial forest humble ozone" {

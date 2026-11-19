@@ -153,12 +153,12 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
     // whether it may be shared; nothing here takes a path from dart
     private fun ownPackage(ctx: Context): Map<String, Any?> {
         val pm = ctx.packageManager
-        val ai = ctx.applicationInfo
-        val path = ai.sourceDir
+        val app = ctx.applicationInfo
+        val path = app.sourceDir
         val out = HashMap<String, Any?>()
         out["package"] = ctx.packageName
         out["path"] = path
-        out["splits"] = !(ai.splitSourceDirs.isNullOrEmpty())
+        out["splits"] = !(app.splitSourceDirs.isNullOrEmpty())
         try {
             val installed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 pm.getPackageInfo(ctx.packageName, PackageManager.PackageInfoFlags.of(signFlag().toLong()))
