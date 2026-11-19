@@ -1449,9 +1449,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatWallpaper => '壁纸';
 
   @override
-  String get chatClearConversation => '清空聊天记录';
-
-  @override
   String get chatNoteOnThisContact => '联系人备注';
 
   @override
@@ -13341,9 +13338,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatWallpaper => '桌布';
-
-  @override
-  String get chatClearConversation => '清空對話';
 
   @override
   String get chatNoteOnThisContact => '這位聯絡人的備註';

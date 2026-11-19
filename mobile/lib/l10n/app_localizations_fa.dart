@@ -1464,9 +1464,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatWallpaper => 'تصویر زمینه';
 
   @override
-  String get chatClearConversation => 'خالی کردن گفت‌وگو';
-
-  @override
   String get chatNoteOnThisContact => 'یادداشت درباره‌ی این مخاطب';
 
   @override

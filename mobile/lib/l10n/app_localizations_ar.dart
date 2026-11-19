@@ -1524,9 +1524,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatWallpaper => 'الخلفية';
 
   @override
-  String get chatClearConversation => 'إفراغ المحادثة';
-
-  @override
   String get chatNoteOnThisContact => 'ملاحظة عن جهة الاتصال هذه';
 
   @override

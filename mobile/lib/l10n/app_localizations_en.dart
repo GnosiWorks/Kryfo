@@ -1464,9 +1464,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatWallpaper => 'Wallpaper';
 
   @override
-  String get chatClearConversation => 'Clear conversation';
-
-  @override
   String get chatNoteOnThisContact => 'Note on this contact';
 
   @override

@@ -1494,9 +1494,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatWallpaper => 'Фон';
 
   @override
-  String get chatClearConversation => 'Очистити розмову';
-
-  @override
   String get chatNoteOnThisContact => 'Нотатка про контакт';
 
   @override

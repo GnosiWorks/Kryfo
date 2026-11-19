@@ -1464,9 +1464,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatWallpaper => 'وال پیپر';
 
   @override
-  String get chatClearConversation => 'گفتگو صاف کریں';
-
-  @override
   String get chatNoteOnThisContact => 'اس رابطے پر نوٹ';
 
   @override

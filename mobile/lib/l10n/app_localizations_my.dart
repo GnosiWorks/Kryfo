@@ -1449,9 +1449,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatWallpaper => 'နောက်ခံ';
 
   @override
-  String get chatClearConversation => 'စကားဝိုင်း ရှင်းရန်';
-
-  @override
   String get chatNoteOnThisContact => 'ဤအဆက်အသွယ်အကြောင်း မှတ်စု';
 
   @override

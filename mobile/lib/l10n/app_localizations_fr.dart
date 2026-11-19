@@ -1464,9 +1464,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatWallpaper => 'Fond d’écran';
 
   @override
-  String get chatClearConversation => 'Vider la discussion';
-
-  @override
   String get chatNoteOnThisContact => 'Note sur ce contact';
 
   @override

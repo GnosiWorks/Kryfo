@@ -1464,9 +1464,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatWallpaper => 'ልጣፍ';
 
   @override
-  String get chatClearConversation => 'ውይይቱን ያጽዱ';
-
-  @override
   String get chatNoteOnThisContact => 'ስለዚህ እውቂያ ማስታወሻ';
 
   @override

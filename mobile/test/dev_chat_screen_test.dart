@@ -974,7 +974,7 @@ void main() {
         l10n.chatHide,
         l10n.chatShowInList,
         l10n.chatIntroduceTo,
-        l10n.chatClearConversation,
+        l10n.chatClearChatTitle,
         l10n.chatWallpaper,
       ]) {
         expect(find.text(s), findsNothing, reason: s);

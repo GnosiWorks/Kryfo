@@ -7375,7 +7375,7 @@ class _ChatScreenState extends State<ChatScreen>
           [
             MenuSheetRow(
               icon: Icons.delete_sweep_outlined,
-              label: l10n.chatClearConversation,
+              label: l10n.chatClearChatTitle,
               danger: true,
               onTap: () => pick('clear'),
             ),

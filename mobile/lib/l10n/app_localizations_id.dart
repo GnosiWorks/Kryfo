@@ -1449,9 +1449,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatWallpaper => 'Latar belakang';
 
   @override
-  String get chatClearConversation => 'Bersihkan obrolan';
-
-  @override
   String get chatNoteOnThisContact => 'Catatan tentang kontak ini';
 
   @override

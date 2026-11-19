@@ -719,7 +719,7 @@ void main() {
     expect(l.chatMuteNotifications, "Mute notifications");
     expect(l.chatArchiveChat, "Archive chat");
     expect(l.chatWallpaper, "Wallpaper");
-    expect(l.chatClearConversation, "Clear conversation");
+    expect(l.chatClearChatTitle, "Clear chat");
     expect(l.chatNoteOnThisContact, "Note on this contact");
     expect(l.chatPinToTop, "Pin to top");
     expect(l.chatBlockContact, "Block contact");

@@ -1449,9 +1449,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatWallpaper => '배경화면';
 
   @override
-  String get chatClearConversation => '대화 비우기';
-
-  @override
   String get chatNoteOnThisContact => '이 연락처 메모';
 
   @override

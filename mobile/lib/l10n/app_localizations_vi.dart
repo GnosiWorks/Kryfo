@@ -1449,9 +1449,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatWallpaper => 'Hình nền';
 
   @override
-  String get chatClearConversation => 'Xóa hết tin nhắn';
-
-  @override
   String get chatNoteOnThisContact => 'Ghi chú về liên hệ này';
 
   @override

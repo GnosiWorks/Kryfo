@@ -1465,9 +1465,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatWallpaper => 'Duvar kağıdı';
 
   @override
-  String get chatClearConversation => 'Sohbeti temizle';
-
-  @override
   String get chatNoteOnThisContact => 'Bu kişi hakkında not';
 
   @override

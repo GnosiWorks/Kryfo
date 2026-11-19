@@ -2503,12 +2503,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear conversation'**
-  String get chatClearConversation;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Note on this contact'**
   String get chatNoteOnThisContact;
 
