@@ -137,6 +137,16 @@ void main() {
         ),
       ),
     ]);
+    // its size and length are read off the file: waited for, not timed
+    final until = DateTime.now().add(const Duration(seconds: 60));
+    while (find.text('…').evaluate().isNotEmpty &&
+        DateTime.now().isBefore(until)) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await t.pump();
+    }
+    expect(find.text('…'), findsNothing);
     expect(t.takeException(), isNull);
     expect(find.textContaining('video_77aa01'), findsNothing);
     expect(
