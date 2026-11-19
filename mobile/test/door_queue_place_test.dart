@@ -180,7 +180,9 @@ void main() {
     final fan = lanes.substring(lanes.indexOf('Future<List<String>> _fanOut('));
     expect(
       fan.substring(0, fan.indexOf('\n  }\n')),
-      contains('_sendGroupEnvelope(groupId, m, wrapped, message: true)'),
+      contains(
+        '_sendGroupEnvelope(groupId, m, wrapped, message: true, via: via)',
+      ),
     );
     final out = read('state_outbox.dart');
     expect(
