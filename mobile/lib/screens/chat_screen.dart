@@ -281,6 +281,7 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../widgets/row_ticks.dart';
 import '../format/format_lane.dart';
 import '../reactions/react_hint.dart';
 import '../widgets/once_told.dart';
@@ -1642,6 +1643,8 @@ class _ChatScreenState extends State<ChatScreen>
   final _earlier = EarlierArrivals();
   String? _rippleUid;
   _Msg? _replyFlash;
+  // a bubble drawn again alone: a reaction and its ring
+  final _rowTicks = RowTicks();
   String? _note;
 
   // the developer chat: his header and first line, the note before the
@@ -3769,13 +3772,12 @@ class _ChatScreenState extends State<ChatScreen>
     final current = m.reactions[''];
     final remove = current == emoji && !big; // tapping same emoji = unreact
     final newEmoji = remove ? '' : emoji;
-    setState(() {
-      if (remove) {
-        m.reactions.remove('');
-      } else {
-        m.reactions[''] = emoji;
-      }
-    });
+    if (remove) {
+      m.reactions.remove('');
+    } else {
+      m.reactions[''] = emoji;
+    }
+    _redrawRow(m);
     if (remove) {
       await session.removeReaction(m.msgUid!, '');
     } else {
@@ -4740,12 +4742,25 @@ class _ChatScreenState extends State<ChatScreen>
   // a one-shot amber ring on a bubble when a reaction lands on it
   void _flashReaction(_Msg msg) {
     HapticFeedback.selectionClick();
-    if (msg.msgUid == null) return;
-    setState(() => _rippleUid = msg.msgUid);
+    final uid = msg.msgUid;
+    if (uid == null) return;
+    final was = _byUid[_rippleUid];
+    _rippleUid = uid;
+    if (was != null && !identical(was, msg)) _redrawRow(was);
+    _redrawRow(msg);
     Future.delayed(const Duration(milliseconds: 650), () {
-      if (!mounted) return;
-      if (_rippleUid == msg.msgUid) setState(() => _rippleUid = null);
+      if (!mounted || _rippleUid != uid) return;
+      _rippleUid = null;
+      _redrawRow(msg);
     });
+  }
+
+  // only [m]'s bubble changed: it alone is built again. one whose row is
+  // not built under its key (a uid just given) takes the whole thread
+  void _redrawRow(_Msg m) {
+    if (!mounted) return;
+    final lead = _albums.runOf(m)?.lead ?? m;
+    if (!_rowTicks.redraw(_rowKey(lead))) setState(() {});
   }
 
   // a retry has nothing to do for a file that went, or is going. a reload
@@ -6744,6 +6759,25 @@ class _ChatScreenState extends State<ChatScreen>
     return null;
   }
 
+  // one unbuildable message must never cost the whole conversation: a
+  // stub, and the rest carries on. a row drawn again alone lands here too
+  Widget _rowSafe(BuildContext c, int i, bool searchActive) {
+    try {
+      return _buildRow(c, i, searchActive);
+    } catch (e) {
+      dlog('bubble failed: $e');
+      return _brokenRow();
+    }
+  }
+
+  Widget _brokenRow() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Text(
+      l10n.chatThisMessageCanT,
+      style: HaloType.sans(size: 12, color: HaloColors.text),
+    ),
+  );
+
   Widget _buildRow(BuildContext c, int i, bool searchActive) {
     final ix = _messages.length - 1 - i;
     final row = _messages[ix];
@@ -7053,6 +7087,7 @@ class _ChatScreenState extends State<ChatScreen>
 
   @override
   void dispose() {
+    _rowTicks.dispose();
     formatCache.removeListener(_formatsIn);
     lockState.removeListener(_formatsAgain);
     // a sound of this chat stops with it
@@ -8566,26 +8601,15 @@ class _ChatScreenState extends State<ChatScreen>
                                             key: ValueKey(id),
                                             anchors: _anchors,
                                             id: id,
-                                            child: _buildRow(
-                                              c,
-                                              i,
-                                              searchActive,
+                                            child: ListenableBuilder(
+                                              listenable: _rowTicks.of(id),
+                                              builder: (c, _) =>
+                                                  _rowSafe(c, i, searchActive),
                                             ),
                                           );
                                         } catch (e) {
                                           dlog('bubble failed: $e');
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 6,
-                                            ),
-                                            child: Text(
-                                              l10n.chatThisMessageCanT,
-                                              style: HaloType.sans(
-                                                size: 12,
-                                                color: HaloColors.text,
-                                              ),
-                                            ),
-                                          );
+                                          return _brokenRow();
                                         }
                                       },
                                     ),
