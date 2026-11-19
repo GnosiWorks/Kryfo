@@ -838,7 +838,7 @@
   "roomLinkNewLinkTheOld": "Nouveau lien. L’ancien ne fonctionne plus.",
   "appGroupHoldsUpTo": "{count, plural, one{Un groupe compte au plus {count} personne} other{Un groupe compte au plus {count} personnes}}",
   "commonRemove": "Retirer",
-  "groupInfoClearChat": "Vider la discussion ?",
+  "groupInfoClearChat": "Vider la discussion ?",
   "groupInfoEveryMessageHereIs": "Chaque message ici est effacé de ce téléphone. Cela ne vide que votre copie, les autres membres gardent la leur.",
   "groupInfoEveryMessageHereIsDesk": "Chaque message ici est effacé de cet ordinateur. Cela ne vide que votre copie, les autres membres gardent la leur.",
   "groupInfoClear": "Vider",

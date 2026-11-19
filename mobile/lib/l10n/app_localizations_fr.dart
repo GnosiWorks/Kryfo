@@ -2660,7 +2660,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonRemove => 'Retirer';
 
   @override
-  String get groupInfoClearChat => 'Vider la discussion ?';
+  String get groupInfoClearChat => 'Vider la discussion ?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Chaque message ici est effacé de ce téléphone. Cela ne vide que votre copie, les autres membres gardent la leur.';
