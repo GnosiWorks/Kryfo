@@ -16555,8 +16555,7 @@
     "description": "next to a big number of finished downloads; the number is shown on its own, not in this text",
     "placeholders": {
       "count": {
-        "type": "int",
-        "format": "decimalPattern"
+        "type": "int"
       }
     }
   },

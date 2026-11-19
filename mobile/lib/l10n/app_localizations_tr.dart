@@ -8230,7 +8230,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareSendCleanLine => 'Gizli bilgileri önce silinir';
 
   @override
-  String get shareCheckLine => 'İçinde ne olduğunu bu telefonda gör';
+  String get shareCheckLine => 'Kryfo’larının gösterdiği 4 kelimeyi okumalarını iste. Bunlar seninkiler.';
 
   @override
   String shareFileOverLimit(String max) {
@@ -8238,7 +8238,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get shareSendFile => 'Bu dosya gönderilsin mi?';
+  String get shareSendFile => 'Uygulama dosyasını gönder';
 
   @override
   String shareSendFiles(int count) {
@@ -11983,59 +11983,59 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkCheckPillRetrying => 'Denetlenemedi, yeniden deneniyor';
 
   @override
-  String get shareOfflineRow => 'Share Kryfo offline';
+  String get shareOfflineRow => 'Kryfo’yu çevrimdışı paylaş';
 
   @override
-  String get shareOfflineRowHint => 'No internet needed';
+  String get shareOfflineRowHint => 'İnternet gerekmez';
 
   @override
-  String get shareNoKryfoYet => 'They don\'t have Kryfo yet?';
+  String get shareNoKryfoYet => 'Henüz Kryfo’su yok mu?';
 
   @override
-  String get shareGiveOffline => 'Give it to them offline, phone to phone';
+  String get shareGiveOffline => 'Çevrimdışı ver, telefondan telefona';
 
   @override
-  String get sharePickTitle => 'Share Kryfo';
+  String get sharePickTitle => 'Kryfo’yu paylaş';
 
   @override
-  String get sharePickHead => 'No internet?\n*Pass it on.*';
+  String get sharePickHead => 'İnternet yok mu?\n*Elden ele ver.*';
 
   @override
-  String get sharePickLine => 'Give Kryfo to someone next to you. No app store, no internet, nobody in between.';
+  String get sharePickLine => 'Kryfo’yu yanındaki birine ver. Uygulama mağazası yok, internet yok, arada kimse yok.';
 
   @override
-  String get shareHow => 'How';
+  String get shareHow => 'Nasıl';
 
   @override
-  String get sharePhoneToPhone => 'Phone to phone';
+  String get sharePhoneToPhone => 'Telefondan telefona';
 
   @override
-  String get shareBest => 'Best';
+  String get shareBest => 'En iyisi';
 
   @override
-  String get sharePhoneHint => 'Your phone makes a small Wi-Fi. They scan, then download.';
+  String get sharePhoneHint => 'Telefonun küçük bir Wi-Fi kurar. Onlar tarar, sonra indirir.';
 
   @override
-  String get sharePhoneHintOwn => 'Turn on your hotspot. They scan, then download.';
+  String get sharePhoneHintOwn => 'Hotspot’unu aç. Onlar tarar, sonra indirir.';
 
   @override
-  String get shareSendFileHint => 'Quick Share, Bluetooth or any app';
+  String get shareSendFileHint => 'Quick Share, Bluetooth veya başka bir uygulama';
 
   @override
-  String get shareUsb => 'Save to a USB stick or SD card';
+  String get shareUsb => 'USB belleğe veya SD karta kaydet';
 
   @override
-  String get shareUsbHint => 'For someone you meet later';
+  String get shareUsbHint => 'Sonra göreceğin biri için';
 
   @override
-  String get shareYourWords => 'Your Kryfo\'s 4 words';
+  String get shareYourWords => 'Senin Kryfo’nun 4 kelimesi';
 
   @override
-  String get shareTheirsShowSame => 'Their Kryfo shows the same 4 words once it\'s installed.';
+  String get shareTheirsShowSame => 'Onların Kryfo’su kurulunca aynı 4 kelimeyi gösterir.';
 
   @override
   String sharePickFoot(String version, String size) {
-    return 'Kryfo $version · $size · for Android phones. iPhones can only install from the App Store.';
+    return 'Kryfo $version · $size · Android telefonlar için. iPhone’lar yalnızca App Store’dan kurar.';
   }
 
   @override
@@ -12047,89 +12047,86 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get shareStepOneTheirs => 'Step 1 of 2 · their phone';
+  String get shareStepOneTheirs => 'Adım 1 / 2 · onların telefonu';
 
   @override
-  String get shareMakingWifi => 'Making a small Wi-Fi';
+  String get shareMakingWifi => 'Küçük bir Wi-Fi kuruluyor';
 
   @override
-  String get shareMakingWifiLine => 'Just for this phone and theirs. A few seconds.';
+  String get shareMakingWifiLine => 'Sadece bu telefon ve onlarınki için. Birkaç saniye.';
 
   @override
-  String get shareScanToJoin => 'Scan to join my Wi-Fi';
+  String get shareScanToJoin => 'Wi-Fi’ıma katılmak için tara';
 
   @override
-  String get shareQrJoinLabel => 'QR code to join the Wi-Fi';
+  String get shareQrJoinLabel => 'Wi-Fi’a katılmak için QR kodu';
 
   @override
-  String get shareNetwork => 'Network';
+  String get shareNetwork => 'Ağ';
 
   @override
-  String get sharePassword => 'Password';
+  String get sharePassword => 'Şifre';
 
   @override
-  String get shareOnlyTheseTwo => 'Only for this phone and theirs. It isn\'t connected to the internet.';
+  String get shareOnlyTheseTwo => 'Sadece bu telefon ve onlarınki için. İnternete bağlı değil.';
 
   @override
-  String get shareLeftWifi => 'Your phone left its own Wi-Fi for this. Kryfo uses mobile data until you stop sharing.';
+  String get shareLeftWifi => 'Telefonun bunun için kendi Wi-Fi’ından ayrıldı. Paylaşımı durdurana kadar Kryfo mobil veri kullanır.';
 
   @override
-  String get shareTheyreConnected => 'They\'re connected';
+  String get shareTheyreConnected => 'Bağlandılar';
 
   @override
-  String get shareStepOneHotspot => 'Step 1 of 2 · your hotspot';
+  String get shareStepOneHotspot => 'Adım 1 / 2 · hotspot’un';
 
   @override
-  String get shareTurnOnHotspot => 'Turn on your hotspot';
+  String get shareTurnOnHotspot => 'Hotspot’unu aç';
 
   @override
-  String get shareOwnLine => 'On this Android version Kryfo can\'t make the Wi-Fi itself. It\'s one switch in settings.';
+  String get shareOwnLine => 'Bu Android sürümünde Kryfo Wi-Fi’ı kendisi kuramaz. Ayarlarda tek bir anahtar.';
 
   @override
-  String get shareOpenHotspotSettings => 'Open hotspot settings';
+  String get shareOpenHotspotSettings => 'Hotspot ayarlarını aç';
 
   @override
-  String get shareOwnStep2 => 'Turn on Wi-Fi hotspot';
+  String get shareOwnStep2 => 'Wi-Fi hotspot’u aç';
 
   @override
-  String get shareOwnStep3 => 'Come back to Kryfo';
+  String get shareOwnStep3 => 'Kryfo’ya geri dön';
 
   @override
-  String get shareHotspotOn => 'Your hotspot is on';
+  String get shareHotspotOn => 'Hotspot’un açık';
 
   @override
-  String get shareWaitingHotspot => 'Waiting for your hotspot';
+  String get shareWaitingHotspot => 'Hotspot’un bekleniyor';
 
   @override
-  String get shareOwnJoinLine => 'They join it from their Wi-Fi settings, with the name and password your settings show. If your mobile data is on, they can use it while they\'re joined.';
+  String get shareOwnJoinLine => 'Kendi Wi-Fi ayarlarından, senin ayarlarında görünen ad ve şifreyle katılırlar. Mobil verin açıksa, bağlı oldukları sürece onu kullanabilirler.';
 
   @override
-  String get shareStepTwo => 'Step 2 of 2 · their camera';
+  String get shareStepTwo => 'Adım 2 / 2 · onların kamerası';
 
   @override
-  String get shareScanToDownload => 'Scan to download';
+  String get shareScanToDownload => 'İndirmek için tara';
 
   @override
-  String get shareQrPageLabel => 'QR code to download Kryfo';
+  String get shareQrPageLabel => 'Kryfo’yu indirmek için QR kodu';
 
   @override
   String shareOrOpen(String link) {
-    return 'Or open $link';
+    return 'Ya da $link adresini aç';
   }
 
   @override
-  String get shareWhileOpen => 'This code works while this screen is open.';
+  String get shareWhileOpen => 'Bu kod, bu ekran açık kaldığı sürece çalışır.';
 
   @override
   String shareDownloadsDone(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'downloads done',
-      one: 'download done',
+      other: 'indirme tamamlandı',
+      one: 'indirme tamamlandı',
     );
     return '$_temp0';
   }
@@ -12141,44 +12138,44 @@ class AppLocalizationsTr extends AppLocalizations {
     final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
-    return 'Downloading · $doneString of $totalString MB';
+    return 'İndiriliyor · $doneString / $totalString MB';
   }
 
   @override
-  String get shareReadyNext => 'Ready for the next person';
+  String get shareReadyNext => 'Sıradaki kişi için hazır';
 
   @override
-  String get shareWaitingThem => 'Waiting for them';
+  String get shareWaitingThem => 'Onlar bekleniyor';
 
   @override
-  String get shareTheirsWillShow => 'Their Kryfo will show';
+  String get shareTheirsWillShow => 'Onların Kryfo’su gösterecek';
 
   @override
-  String get shareCheckTogether => 'Check together';
+  String get shareCheckTogether => 'Birlikte kontrol et';
 
   @override
-  String get shareKeepOpen => 'Keep this screen open until they\'re done.';
+  String get shareKeepOpen => 'İşleri bitene kadar bu ekranı açık tut.';
 
   @override
-  String get shareStop => 'Stop sharing';
+  String get shareStop => 'Paylaşımı durdur';
 
   @override
-  String get shareCheckTitle => 'Check the 4 words';
+  String get shareCheckTitle => '4 kelimeyi kontrol et';
 
   @override
-  String get shareSameWords => 'Same *4 words?*';
+  String get shareSameWords => 'Aynı *4 kelime mi?*';
 
   @override
-  String get shareSameOk => 'Same words: their copy is signed with the same key as yours.';
+  String get shareSameOk => 'Aynı kelimeler: kopyaları seninkiyle aynı anahtarla imzalanmış.';
 
   @override
-  String get shareSameBad => 'Different words: tell them not to use it, and to delete it.';
+  String get shareSameBad => 'Farklı kelimeler: kullanmamalarını ve silmelerini söyle.';
 
   @override
-  String get shareBackToSharing => 'Back to sharing';
+  String get shareBackToSharing => 'Paylaşıma dön';
 
   @override
-  String get shareDoneHead => 'Kryfo *passed on*';
+  String get shareDoneHead => 'Kryfo *elden ele geçti*';
 
   @override
   String shareDoneLine(int count) {
@@ -12188,231 +12185,231 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString people got it from you.',
-      one: '1 person got it from you.',
+      other: '$countString kişi senden aldı.',
+      one: '1 kişi senden aldı.',
     );
-    return '$_temp0 Ask them to check the 4 words before they use it.';
+    return '$_temp0 Kullanmadan önce 4 kelimeyi kontrol etmelerini iste.';
   }
 
   @override
-  String get shareDoneOwn => 'Sharing is off. Your hotspot is still on, so turn it off when you\'re done.';
+  String get shareDoneOwn => 'Paylaşım kapalı. Hotspot’un hâlâ açık, işin bitince kapat.';
 
   @override
-  String get shareNothingKept => 'Nothing about who downloaded is kept.';
+  String get shareNothingKept => 'Kimin indirdiğine dair hiçbir şey saklanmaz.';
 
   @override
-  String get shareWifiOffKept => 'The small Wi-Fi is off again. Nothing about who downloaded is kept.';
+  String get shareWifiOffKept => 'Küçük Wi-Fi yine kapalı. Kimin indirdiğine dair hiçbir şey saklanmaz.';
 
   @override
-  String get shareShowMyQr => 'Show my QR to add me';
+  String get shareShowMyQr => 'Beni eklemeleri için QR’ımı göster';
 
   @override
-  String get shareStopped => 'Sharing stopped';
+  String get shareStopped => 'Paylaşım durdu';
 
   @override
-  String get shareStoppedZero => 'Nobody downloaded this time. The small Wi-Fi is off again.';
+  String get shareStoppedZero => 'Bu sefer kimse indirmedi. Küçük Wi-Fi yine kapalı.';
 
   @override
-  String get shareStoppedZeroOwn => 'Nobody downloaded this time. Your hotspot is still on, turn it off in settings when you like.';
+  String get shareStoppedZeroOwn => 'Bu sefer kimse indirmedi. Hotspot’un hâlâ açık, istediğinde ayarlardan kapat.';
 
   @override
-  String get shareStoppedLeft => 'You left the share screen, so Kryfo stopped sharing. A download that was running got 2 minutes to finish.';
+  String get shareStoppedLeft => 'Paylaşım ekranından çıktın, bu yüzden Kryfo paylaşımı durdurdu. Süren bir indirmenin bitmesi için 2 dakika vardı.';
 
   @override
-  String get shareStoppedLock => 'Kryfo locked, so sharing stopped. A download that was running got 2 minutes to finish.';
+  String get shareStoppedLock => 'Kryfo kilitlendi, bu yüzden paylaşım durdu. Süren bir indirmenin bitmesi için 2 dakika vardı.';
 
   @override
-  String get shareStoppedGuess => 'Someone tried too many wrong links, so Kryfo stopped to be safe. Start again for a new code.';
+  String get shareStoppedGuess => 'Biri çok fazla yanlış bağlantı denedi, bu yüzden Kryfo güvenlik için durdu. Yeni bir kod için yeniden başlat.';
 
   @override
-  String get shareStartAgain => 'Start again';
+  String get shareStartAgain => 'Yeniden başlat';
 
   @override
-  String get shareFailedHead => 'Your phone didn\'t start the Wi-Fi';
+  String get shareFailedHead => 'Telefonun Wi-Fi’ı başlatmadı';
 
   @override
-  String get shareFailedLine => 'This happens when your hotspot or another Wi-Fi share is already on. Turn it off, then try again.';
+  String get shareFailedLine => 'Bu, hotspot’un veya başka bir Wi-Fi paylaşımı zaten açıkken olur. Kapat, sonra tekrar dene.';
 
   @override
-  String get shareFileInstead => 'Send the app file instead';
+  String get shareFileInstead => 'Onun yerine uygulama dosyasını gönder';
 
   @override
   String shareSignedSize(String size) {
-    return '$size · signed by Kryfo';
+    return '$size · Kryfo imzalı';
   }
 
   @override
-  String get shareFileLine => 'Quick Share and Bluetooth work without internet. After they install it, check the 4 words together.';
+  String get shareFileLine => 'Quick Share ve Bluetooth internetsiz çalışır. Kurduktan sonra 4 kelimeyi birlikte kontrol edin.';
 
   @override
-  String get shareChooseApp => 'Choose an app';
+  String get shareChooseApp => 'Uygulama seç';
 
   @override
-  String get shareUsbLine => 'Plug in the stick or put in the card, then pick it. Kryfo saves the app file and a short note with the 4 words.';
+  String get shareUsbLine => 'Belleği tak veya kartı yerleştir, sonra onu seç. Kryfo uygulama dosyasını ve 4 kelimeli kısa bir notu kaydeder.';
 
   @override
-  String get shareUsbNoteHint => 'The 4 words and how to check them';
+  String get shareUsbNoteHint => '4 kelime ve nasıl kontrol edilir';
 
   @override
-  String get shareChooseWhere => 'Choose where';
+  String get shareChooseWhere => 'Yer seç';
 
   @override
-  String get shareUsbPlace => 'the stick or card';
+  String get shareUsbPlace => 'bellek veya kart';
 
   @override
-  String get shareSaveToUsb => 'Save to USB';
+  String get shareSaveToUsb => 'USB’ye kaydet';
 
   @override
   String shareCopyingTo(String place) {
-    return 'Copying Kryfo to $place';
+    return 'Kryfo kopyalanıyor: $place';
   }
 
   @override
-  String get shareKeepPlugged => 'Keep it plugged in until it\'s done.';
+  String get shareKeepPlugged => 'Bitene kadar takılı bırak.';
 
   @override
   String shareSavedTo(String place) {
-    return 'Saved to *$place*';
+    return 'Kaydedildi: *$place*';
   }
 
   @override
-  String get shareSavedLater => 'Whoever gets it later: install the app, then check that its 4 words match the note.';
+  String get shareSavedLater => 'Sonra alacak kişi için: uygulamayı kur, sonra 4 kelimesinin notla aynı olduğunu kontrol et.';
 
   @override
   String shareNoSpace(String place) {
-    return 'Not enough space on $place';
+    return 'Yeterli yer yok: $place';
   }
 
   @override
   String shareNoSpaceLine(String need, String free) {
-    return 'Kryfo needs $need there. $free is free.';
+    return 'Kryfo’nun orada $need alana ihtiyacı var. $free boş.';
   }
 
   @override
-  String get shareSaveFailed => 'Kryfo couldn\'t save there';
+  String get shareSaveFailed => 'Kryfo oraya kaydedemedi';
 
   @override
-  String get shareSaveFailedLine => 'The stick or card may have come out. Try again, or choose another place.';
+  String get shareSaveFailedLine => 'Bellek veya kart çıkarılmış olabilir. Tekrar dene ya da başka bir yer seç.';
 
   @override
-  String get shareChooseAnother => 'Choose another place';
+  String get shareChooseAnother => 'Başka bir yer seç';
 
   @override
   String shareNoteTitle(String version) {
-    return 'Kryfo $version for Android';
+    return 'Android için Kryfo $version';
   }
 
   @override
   String shareNoteHow(String file) {
-    return 'Install $file, then open it. Kryfo shows 4 words when it first opens. They must be:';
+    return '$file dosyasını kur, sonra aç. Kryfo ilk açılışta 4 kelime gösterir. Bunlar olmalı:';
   }
 
   @override
-  String get shareNoteSame => 'Every copy from F-Droid, GitHub and kryfo.app shows these same words. Different words? Don\'t use it. Delete it.';
+  String get shareNoteSame => 'F-Droid, GitHub ve kryfo.app’ten gelen her kopya bu kelimeleri gösterir. Farklı kelimeler mi? Kullanma. Sil.';
 
   @override
   String shareWordsSaid(String words) {
-    return 'The 4 words: $words';
+    return '4 kelime: $words';
   }
 
   @override
-  String get sharePageFriend => 'A friend is sharing Kryfo with you. No internet needed.';
+  String get sharePageFriend => 'Biri seninle Kryfo paylaşıyor. İnternet gerekmez.';
 
   @override
   String sharePageDownload(String size) {
-    return 'Download Kryfo · $size';
+    return 'Kryfo’yu indir · $size';
   }
 
   @override
   String sharePageOlder(String size) {
-    return 'For older phones · $size';
+    return 'Eski telefonlar için · $size';
   }
 
   @override
-  String get sharePageForAndroid => 'For Android phones';
+  String get sharePageForAndroid => 'Android telefonlar için';
 
   @override
-  String get sharePageForAndroidNewer => 'For Android phones. This file is for newer phones. If an older phone says \"App not installed\", get Kryfo from kryfo.app or F-Droid later.';
+  String get sharePageForAndroidNewer => 'Android telefonlar için. Bu dosya yeni telefonlar için. Eski bir telefon “Uygulama yüklenmedi” derse, Kryfo’yu sonra kryfo.app’ten veya F-Droid’den al.';
 
   @override
-  String get sharePageThen => 'Then';
+  String get sharePageThen => 'Sonra';
 
   @override
-  String get sharePageStep1 => 'If your browser asks, tap Keep';
+  String get sharePageStep1 => 'Tarayıcın sorarsa Sakla’ya dokun';
 
   @override
-  String get sharePageStep2 => 'Open the file and allow installs from this browser';
+  String get sharePageStep2 => 'Dosyayı aç ve bu tarayıcıdan yüklemeye izin ver';
 
   @override
-  String get sharePageStep3 => 'Open Kryfo and check the 4 words with your friend';
+  String get sharePageStep3 => 'Kryfo’yu aç ve 4 kelimeyi paylaşan kişiyle kontrol et';
 
   @override
-  String get sharePageWordsLabel => 'Your friend\'s Kryfo shows these 4 words';
+  String get sharePageWordsLabel => 'Paylaşan kişinin Kryfo’su bu 4 kelimeyi gösterir';
 
   @override
-  String get sharePageWordsLine => 'Kryfo shows them when you first open it. Different words? Don\'t use it. Delete it.';
+  String get sharePageWordsLine => 'Kryfo bunları ilk açtığında gösterir. Farklı kelimeler mi? Kullanma. Sil.';
 
   @override
   String sharePageVerifier(String start, String end) {
-    return 'Have AppVerifier? The fingerprint starts $start and ends $end.';
+    return 'AppVerifier var mı? Parmak izi $start ile başlar ve $end ile biter.';
   }
 
   @override
-  String get sharePageIosA => 'This page has Kryfo for Android phones.';
+  String get sharePageIosA => 'Bu sayfada Android telefonlar için Kryfo var.';
 
   @override
-  String get sharePageIosB => 'iPhones can only install apps from the App Store.';
+  String get sharePageIosB => 'iPhone’lar uygulamaları yalnızca App Store’dan kurabilir.';
 
   @override
-  String get shareRxIsReal => 'Is this the real Kryfo?';
+  String get shareRxIsReal => 'Bu gerçek Kryfo mu?';
 
   @override
-  String get shareRxCompare => 'Compare these *4 words*';
+  String get shareRxCompare => 'Bu *4 kelimeyi* karşılaştır';
 
   @override
-  String get shareRxLine => 'Your friend sees the same 4 words. If they match, this copy is signed with the same key as theirs.';
+  String get shareRxLine => 'Paylaşan kişi aynı 4 kelimeyi görüyor. Eşleşirlerse bu kopya onunkiyle aynı anahtarla imzalanmıştır.';
 
   @override
-  String get shareRxSigned => 'Signed by Kryfo · same key as F-Droid, GitHub and kryfo.app';
+  String get shareRxSigned => 'Kryfo imzalı · F-Droid, GitHub ve kryfo.app ile aynı anahtar';
 
   @override
-  String get shareRxDifferent => 'Different words? Don\'t use it. Delete it and get Kryfo again.';
+  String get shareRxDifferent => 'Farklı kelimeler mi? Kullanma. Sil ve Kryfo’yu yeniden al.';
 
   @override
-  String get shareRxTheyDont => 'They don\'t';
+  String get shareRxTheyDont => 'Eşleşmiyor';
 
   @override
-  String get shareRxTheyMatch => 'They match';
+  String get shareRxTheyMatch => 'Eşleşiyor';
 
   @override
-  String get shareRxWelcome => 'Welcome to *Kryfo*';
+  String get shareRxWelcome => '*Kryfo*’ya hoş geldin';
 
   @override
-  String get shareRxWelcomeLine => 'The words match. Let\'s set it up.';
+  String get shareRxWelcomeLine => 'Kelimeler eşleşiyor. Hadi kuralım.';
 
   @override
-  String get shareRxSetUp => 'Set up Kryfo';
+  String get shareRxSetUp => 'Kryfo’yu kur';
 
   @override
-  String get shareRxBadHead => 'Don\'t use this copy';
+  String get shareRxBadHead => 'Bu kopyayı kullanma';
 
   @override
-  String get shareRxBadLine => 'Delete it now. Then get Kryfo from kryfo.app, F-Droid, or a friend you trust.';
+  String get shareRxBadLine => 'Şimdi sil. Sonra Kryfo’yu kryfo.app’ten, F-Droid’den veya güvendiğin birinden al.';
 
   @override
-  String get shareRxDelete => 'Delete this app';
+  String get shareRxDelete => 'Bu uygulamayı sil';
 
   @override
-  String get shareRxCompareAgain => 'Compare again';
+  String get shareRxCompareAgain => 'Yeniden karşılaştır';
 
   @override
-  String get shareRxRedHead => 'This copy isn\'t signed by Kryfo';
+  String get shareRxRedHead => 'Bu kopya Kryfo tarafından imzalanmamış';
 
   @override
-  String get shareRxRedLine => 'Its 4 words aren\'t Kryfo\'s. Don\'t use it. Delete it and get Kryfo again.';
+  String get shareRxRedLine => '4 kelimesi Kryfo’nunkiler değil. Kullanma. Sil ve Kryfo’yu yeniden al.';
 
   @override
   String shareRxRedCard(String words) {
-    return 'Kryfo\'s own words are $words, on every copy from F-Droid, GitHub and kryfo.app.';
+    return 'Kryfo’nun kelimeleri F-Droid, GitHub ve kryfo.app’ten gelen her kopyada $words.';
   }
 }

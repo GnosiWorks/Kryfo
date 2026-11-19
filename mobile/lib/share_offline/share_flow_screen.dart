@@ -43,10 +43,12 @@ class _ShareFlowScreenState extends State<ShareFlowScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _s.addListener(_changed);
-    // the lock coming up stops sharing; a running download gets its grace
-    _unguard = lockGuard.closeOnLock(() => _s.leave(StopWhy.lock));
-    lockState.addListener(_decoy);
-    if (widget.session == null) unawaited(_s.begin());
+    if (widget.session == null) {
+      // the lock coming up stops sharing; a running download gets its grace
+      _unguard = lockGuard.closeOnLock(() => _s.leave(StopWhy.lock));
+      lockState.addListener(_decoy);
+      unawaited(_s.begin());
+    }
   }
 
   void _changed() {
@@ -69,7 +71,7 @@ class _ShareFlowScreenState extends State<ShareFlowScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    lockState.removeListener(_decoy);
+    if (widget.session == null) lockState.removeListener(_decoy);
     _unguard?.call();
     _s.removeListener(_changed);
     if (widget.session == null) _s.dispose();
