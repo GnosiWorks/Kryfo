@@ -160,12 +160,14 @@ extension AppStateClear on AppState {
         mineId = r.first['id'] as int?;
       }
     }
-    await clearMarkPut(d, clearInKey(sender), written, point);
+    // taken with the delete or not at all: a crash between them would
+    // make every later copy a no-op on a chat never cleared
     final gone = await db.clearChatUpTo(
       sender,
       theirsUpTo: point,
       mineUpTo: mineUpTo,
       mineUpToId: mineId,
+      alsoIn: (t) => clearMarkPut(t, clearInKey(sender), written, point),
     );
     for (final u in gone) {
       unawaited(_io.unnotifyMessage(u));
@@ -179,33 +181,46 @@ extension AppStateClear on AppState {
   }
 
   // a 1:1 frame from [sender] written before a clear between us, landing
-  // late: kept out, and what came of its file before goes with it
-  Future<bool> _clearKeepsOut(
+  // late: kept out, and what came of its file before goes with it. [tick]:
+  // it may still be ticked (clearKeptTicks), [latest] the latest it can
+  // have been written by this clock
+  Future<({bool out, bool tick})> _clearKeepsOut(
     String sender,
     UnwrappedMessage env,
     HaloDb db, {
     required int mapped,
+    required int latest,
   }) async {
-    if (env.groupId != null) return false;
+    const no = (out: false, tick: false);
+    if (env.groupId != null) return no;
+    final bool tick;
     // a read that fails keeps nothing out
     try {
+      final d = await db.open();
       if (!await clearKeepsOut(
-        await db.open(),
+        d,
         sender,
         written: env.writtenAt,
         mapped: mapped,
       )) {
-        return false;
+        return no;
       }
+      tick = await clearKeptTicks(
+        d,
+        sender,
+        written: env.writtenAt,
+        mapped: mapped,
+        latest: latest,
+      );
     } catch (e) {
       dlog('clear: floor not read (${e.runtimeType})');
-      return false;
+      return no;
     }
     final mid = env.mediaId;
     if (mid != null && await db.dropMediaChunks(mid, from: sender) > 0) {
       incomingMediaDone(db.container.chatKey(sender));
     }
     dlog('clear: one from before it, left out');
-    return true;
+    return (out: true, tick: tick);
   }
 }

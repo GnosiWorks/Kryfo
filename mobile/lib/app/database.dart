@@ -1022,6 +1022,12 @@ class HaloDb
     } catch (e) {
       dlog('silent: column not made (${e.runtimeType})');
     }
+    // what hangs off a uid stays with its own chat: no version step
+    try {
+      await twinTriggersAtOpen(_db!);
+    } catch (e) {
+      dlog('twin triggers: not made again (${e.runtimeType})');
+    }
     // the files library's index: no version step, so any file gets it
     try {
       await fileIndexTables(_db!);
@@ -1131,11 +1137,7 @@ Future<void> _pollTables(Database db) async {
       PRIMARY KEY (poll_uid, voter)
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS poll_votes_follow AFTER DELETE ON messages '
-    'WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM poll_votes WHERE poll_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['poll_votes_follow']!);
   // a poll that just went, for an hour: a vote naming it after that is
   // dropped at the door instead of waiting for a poll that is not coming
   await db.execute('''
@@ -1144,12 +1146,7 @@ Future<void> _pollTables(Database db) async {
       at INTEGER NOT NULL
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS polls_gone_mark AFTER DELETE ON messages '
-    'WHEN old.poll IS NOT NULL AND old.msg_uid IS NOT NULL BEGIN '
-    'INSERT OR REPLACE INTO polls_gone (uid, at) VALUES '
-    "(old.msg_uid, CAST(strftime('%s','now') AS INTEGER) * 1000); END",
-  );
+  await db.execute(kTwinTriggers['polls_gone_mark']!);
 }
 
 /// an ALTER TABLE .. ADD COLUMN in an upgrade. two of sqlite's errors mean
@@ -1630,13 +1627,7 @@ Future<void> _heldTable(Database db) async {
 Future<String?> Function() readFcCounter = () =>
     secureStore.read(key: 'fc_counter');
 
-const kOpenerGoesWithRow = '''
-  CREATE TRIGGER IF NOT EXISTS opener_again_row_gone
-  AFTER DELETE ON messages
-  BEGIN
-    DELETE FROM opener_again WHERE msg_uid = OLD.msg_uid;
-  END
-''';
+final kOpenerGoesWithRow = kTwinTriggers['opener_again_row_gone']!;
 
 // a stranger's opener that opened and did not file here, kept as it came
 // under its hash, with its sender and uid, and tried again; and an opener
@@ -1697,10 +1688,7 @@ Future<void> notifRingTables(DatabaseExecutor db) async {
       at INTEGER NOT NULL
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS notif_rings_follow AFTER DELETE ON '
-    'messages BEGIN DELETE FROM notif_rings WHERE msg_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['notif_rings_follow']!);
 }
 
 Future<void> wallpaperTable(DatabaseExecutor db) async {
@@ -1931,11 +1919,7 @@ Future<void> frameOrderTable(DatabaseExecutor db) async {
       PRIMARY KEY (msg_uid, sender, kind)
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS frame_order_follow AFTER DELETE ON '
-    'messages WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM frame_order WHERE msg_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['frame_order_follow']!);
 }
 
 // a 1:1 message that came in and burned or was deleted here (kGoneFor).
@@ -1992,11 +1976,7 @@ Future<void> groupOwedTables(DatabaseExecutor db) async {
       PRIMARY KEY (msg_uid, member)
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS group_media_owed_follow AFTER DELETE ON '
-    'messages WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM group_media_owed WHERE msg_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['group_media_owed_follow']!);
 }
 
 // a group control each member is still to get, in the order it was made: a

@@ -1178,6 +1178,20 @@ void main() {
           reason: c,
         );
       }
+      // a computer removed since, or never mine, sends none
+      for (final from in const [
+        (id: 4, key: 'old-key', reg: 1),
+        (id: 9, key: 'k', reg: 1),
+      ]) {
+        expect(
+          await answer('p:$old', {
+            'm': '',
+            'w': 2,
+            'cl': {'i': 'c-gone${from.id}'},
+          }, from: from),
+          isFalse,
+        );
+      }
       expect([
         for (final (_, c) in io.sent)
           if (c.contains('"cl"')) c,

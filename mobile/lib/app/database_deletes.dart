@@ -377,12 +377,14 @@ mixin _DeleteRows {
   /// up to [theirsUpTo] go, and mine up to the row [mineUpToId] when given,
   /// else up to [mineUpTo]. what is newer stays. so do slices and fetches
   /// of theirs that began coming after [theirsUpTo]. gives the uids of
-  /// their rows that went, for the shade
+  /// their rows that went, for the shade. [alsoIn] is written in the same
+  /// transaction, so a mark of it never outlives a delete cut short
   Future<List<String>> clearChatUpTo(
     String peerId, {
     required int theirsUpTo,
     required int mineUpTo,
     int? mineUpToId,
+    Future<void> Function(DatabaseExecutor t)? alsoIn,
   }) async {
     final db = await open();
     const at = 'COALESCE(written_at, sent_at)';
@@ -415,6 +417,7 @@ mixin _DeleteRows {
       [peerId, theirsUpTo],
     );
     await db.transaction((t) async {
+      await alsoIn?.call(t);
       await _unreadGo(t, rows);
       await _noteGone(t, rows);
       await _dropOwnWaiting(t, rows);

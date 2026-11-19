@@ -26,7 +26,9 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
+import 'package:kryfo/translate/settings.dart' show DbTranslateStore;
 import 'package:kryfo/typing.dart';
+import 'package:kryfo/voice/transcript_store.dart' show DbVoiceTxStore;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'arrival_fakes.dart';
@@ -150,6 +152,52 @@ void main() {
       expect(store.inbox.single['part'], kKeepPart);
       expect(io.sent, isEmpty);
       expect(live.rowWrites, isEmpty);
+    });
+
+    test('one clear a sender keeps a slot; more of theirs, and one naming a '
+        'group, wait as any arrival does', () async {
+      SharedPreferences.setMockInitialValues({});
+      final live = ArrivalRows(HaloContainer.everyday);
+      final io = ArrivalIo();
+      final store = ArrivalStore();
+      await store.putHidden(
+        _alice,
+        kHiddenPeer,
+        peerCard(RouterCard(_alice, 'o-a', 'x-a', backPaired: true)),
+        1,
+      );
+      await store.putHidden(
+        _gid,
+        kHiddenGroup,
+        groupCard([RouterCard(_alice, 'o-a', 'x-a', backPaired: true)]),
+        1,
+      );
+      await store.putMeta('pub', 'pub-A');
+      final router = VaultRouter(store, ArrivalSeal());
+      await router.load();
+      final app = AppState(io: io, router: router)..myId = 'me';
+      useDatabasesForTest(live, Session(live));
+      Future<String> cl(String id, {String? group}) => wrapMessage(
+        '',
+        clear: ClearFrame(id: id),
+        groupId: group,
+        sender: asSender(_alice),
+        writtenAt: 5,
+      );
+      final first = await cl('c1');
+      io.opens['k1'] = (_alice, first);
+      io.opens['k2'] = (_alice, await cl('c2'));
+      io.opens['k3'] = (_alice, await cl('c3'));
+      io.opens['k4'] = (_alice, first);
+      io.opens['k5'] = (_alice, await cl('cg', group: _gid));
+      await app.receiveOnion(['k1', 'k2', 'k3', 'k4', 'k5']);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      final kept = [
+        for (final r in store.inbox)
+          if (r['part'] == kKeepPart) r['uid'],
+      ];
+      expect(kept, ['c1']);
+      expect(store.inbox, hasLength(4));
     });
   });
 
@@ -353,6 +401,26 @@ void main() {
       },
     );
 
+    test('a clear cut short before its delete is taken again on its next '
+        'copy', () async {
+      if (skip()) return;
+      await row('a1', now - 30 * _min);
+      final raw = await db.open();
+      await raw.execute(
+        'CREATE TRIGGER cut_short BEFORE DELETE ON messages '
+        "BEGIN SELECT RAISE(ABORT, 'cut'); END",
+      );
+      final f = await clear(_alice, now - 10 * _min);
+      // cut short: the arrival fails, as a crash mid-delete would leave it
+      try {
+        await from(_alice, f);
+      } catch (_) {}
+      expect(await uids(), {'a1'});
+      await raw.execute('DROP TRIGGER cut_short');
+      await from(_alice, f);
+      expect(await uids(), isEmpty);
+    });
+
     test('what they wrote before it and lands after it stays out; what they '
         'wrote after it goes in, even when it overtook it', () async {
       if (skip()) return;
@@ -363,6 +431,45 @@ void main() {
       expect(await uids(), {'late-new'});
       await from(_alice, await said(_alice, 'after', now - 1 * _min));
       expect(await uids(), {'late-new', 'after'});
+    });
+
+    test('one kept out by a clear is ticked only when this clock shows it was '
+        'written before it: one a relay held is, one that came now with '
+        'their clock put back is not', () async {
+      if (skip()) return;
+      await from(_alice, await clear(_alice, now - 10 * _min));
+      // their clock put back: written now, it says before the clear
+      await from(_alice, await said(_alice, 'stepped', now - 12 * _min));
+      final c = 'r${n++}';
+      io.opens[c] = (_alice, await said(_alice, 'held', now - 40 * _min));
+      await app.receiveRelay(
+        [(peer: 'x-$_alice', cipher: c)],
+        written: [now - 40 * _min],
+        reached: [(from: now - 41 * _min, until: now - 39 * _min)],
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(await uids(), isEmpty);
+      expect(io.ticksFor('stepped'), isEmpty);
+      expect(io.ticksFor('held'), isNotEmpty);
+    });
+
+    test('my clear: theirs from before it that a relay held stays out and is '
+        'ticked; one that came now is placed by this clock and comes in, '
+        'whatever their clock says', () async {
+      if (skip()) return;
+      await row('a1', now - 30 * _min);
+      await app.clearChat(_alice, both: true);
+      await from(_alice, await said(_alice, 'stepped', now - 31 * _min));
+      final c = 'r${n++}';
+      io.opens[c] = (_alice, await said(_alice, 'held', now - 40 * _min));
+      await app.receiveRelay(
+        [(peer: 'x-$_alice', cipher: c)],
+        written: [now - 40 * _min],
+        reached: [(from: now - 41 * _min, until: now - 39 * _min)],
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(await uids(), {'stepped'});
+      expect(io.ticksFor('held'), isNotEmpty);
     });
 
     test('from someone else it takes only their own chat, and never from a '
@@ -430,6 +537,113 @@ void main() {
         columns: ['msg_uid'],
       );
       expect([for (final r in left) r['msg_uid']], ['x1']);
+    });
+
+    test('a 1:1 row sharing a uid with a group poll takes nothing of the '
+        'group\'s when it goes, on a file made before too; the poll itself '
+        'still takes it all', () async {
+      if (skip()) return;
+      final voice = DbVoiceTxStore(() => db.open());
+      final words = DbTranslateStore(() => db.open());
+      await voice.kept(_gid);
+      await words.kept(_gid);
+      // a file made before: the triggers as they were
+      const before = {
+        'poll_votes_follow':
+            'AFTER DELETE ON messages WHEN old.msg_uid IS NOT NULL BEGIN '
+            'DELETE FROM poll_votes WHERE poll_uid = old.msg_uid; END',
+        'polls_gone_mark':
+            'AFTER DELETE ON messages WHEN old.poll IS NOT NULL AND '
+            'old.msg_uid IS NOT NULL BEGIN INSERT OR REPLACE INTO polls_gone '
+            "(uid, at) VALUES (old.msg_uid, CAST(strftime('%s','now') AS "
+            'INTEGER) * 1000); END',
+        'frame_order_follow':
+            'AFTER DELETE ON messages WHEN old.msg_uid IS NOT NULL BEGIN '
+            'DELETE FROM frame_order WHERE msg_uid = old.msg_uid; END',
+        'group_media_owed_follow':
+            'AFTER DELETE ON messages WHEN old.msg_uid IS NOT NULL BEGIN '
+            'DELETE FROM group_media_owed WHERE msg_uid = old.msg_uid; END',
+        'notif_rings_follow':
+            'AFTER DELETE ON messages BEGIN DELETE FROM notif_rings WHERE '
+            'msg_uid = old.msg_uid; END',
+        'voice_tx_gone':
+            'AFTER DELETE ON messages BEGIN DELETE FROM voice_tx WHERE uid = '
+            'old.msg_uid; END',
+        'translate_kept_gone':
+            'AFTER DELETE ON messages BEGIN DELETE FROM translate_kept WHERE '
+            'uid = old.msg_uid; END',
+      };
+      var raw = await db.open();
+      for (final e in before.entries) {
+        await raw.execute('DROP TRIGGER IF EXISTS ${e.key}');
+        await raw.execute('CREATE TRIGGER ${e.key} ${e.value}');
+      }
+      await db.close();
+      raw = await db.open();
+      await DbVoiceTxStore(() async => raw).kept(_gid);
+      await DbTranslateStore(() async => raw).kept(_gid);
+
+      await row('p1', now - 30 * _min, group: _gid, peer: _eve);
+      await row('p1', now - 30 * _min);
+      await raw.update('messages', {'poll': '{}'});
+      await db.putPollVote('p1', _eve, _gid, [0], 1);
+      await raw.insert('group_media_owed', {
+        'msg_uid': 'p1',
+        'group_id': _gid,
+        'member': _eve,
+        'total': 1,
+        'sent_to': 1,
+        'since': 1,
+        'next_at': 1,
+      });
+      await db.noteRing(7, 'group:$_gid', 'p1');
+      await raw.insert('frame_order', {
+        'msg_uid': 'p1',
+        'sender': _eve,
+        'kind': 'edit',
+        'w': 1,
+      });
+      await raw.insert('voice_tx', {
+        'uid': 'p1',
+        'chat': _gid,
+        'lang': 'en',
+        'model': 'm',
+        'pieces': '[]',
+      });
+      await raw.insert('translate_kept', {
+        'uid': 'p1',
+        'chat': _gid,
+        'src': 's',
+        'way': 'w',
+        'body': 'b',
+      });
+      const tables = {
+        'poll_votes': 'poll_uid',
+        'group_media_owed': 'msg_uid',
+        'notif_rings': 'msg_uid',
+        'frame_order': 'msg_uid',
+        'voice_tx': 'uid',
+        'translate_kept': 'uid',
+      };
+      Future<Map<String, int>> counts() async => {
+        for (final e in tables.entries)
+          e.key: (await raw.query(
+            e.key,
+            where: '${e.value} = ?',
+            whereArgs: ['p1'],
+          )).length,
+      };
+
+      // the 1:1 twin taken back
+      await db.deleteMessage('p1', from: _alice);
+      expect(await uids(), isEmpty);
+      expect(await counts(), {for (final t in tables.keys) t: 1});
+      expect(await raw.query('polls_gone'), isEmpty);
+
+      // the group's poll goes: all of it with it
+      await db.deleteMessage('p1');
+      expect(await counts(), {for (final t in tables.keys) t: 0});
+      expect((await raw.query('polls_gone')).single['uid'], 'p1');
     });
 
     test('clearing for both: mine empties, the frame waits with its point '

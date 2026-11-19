@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
+import '../twin_triggers.dart';
 import 'catalog.dart' show LangBundle;
 
 class TranslateSettings {
@@ -237,11 +238,7 @@ class DbTranslateStore implements TranslateStore {
         'CREATE INDEX IF NOT EXISTS translate_kept_chat ON '
         'translate_kept(chat)',
       )
-      ..execute(
-        'CREATE TRIGGER IF NOT EXISTS translate_kept_gone AFTER DELETE ON '
-        'messages BEGIN DELETE FROM translate_kept WHERE uid = old.msg_uid; '
-        'END',
-      )
+      ..execute(kTwinTriggers['translate_kept_gone']!)
       ..execute(
         'CREATE TRIGGER IF NOT EXISTS translate_kept_edited AFTER UPDATE OF '
         'plaintext ON messages WHEN old.plaintext IS NOT new.plaintext BEGIN '
@@ -272,7 +269,10 @@ class DbTranslateStore implements TranslateStore {
           'old.group_id; END',
         );
     }
-    await b.commit(noResult: true);
+    await b.commit(
+      noResult: true,
+    ); // a file made before: its trigger takes this chat's alone
+    await twinTriggersAtOpen(d, const ['translate_kept_gone']);
   }
 
   static Future<String?> _get(Database d, String k) async {

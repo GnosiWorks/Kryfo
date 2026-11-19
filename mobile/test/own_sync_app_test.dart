@@ -794,6 +794,36 @@ void main() {
     skip: skip,
   );
 
+  test('a clear for both this phone left out never goes on to my devices; '
+      'one it took does', () async {
+    final w = DateTime.now().millisecondsSinceEpoch - 60000;
+    await s.update('contacts', {
+      'key_changed': 1,
+    }, where: "halo_id = 'old-friend'");
+    await comes(
+      'old-friend',
+      _f({
+        'm': '',
+        'w': w,
+        'cl': {'i': 'cl-1'},
+      }),
+    );
+    expect(told.forwards, isEmpty);
+    await s.update('contacts', {
+      'key_changed': 0,
+    }, where: "halo_id = 'old-friend'");
+    await comes(
+      'old-friend',
+      _f({
+        'm': '',
+        'w': w,
+        'cl': {'i': 'cl-2'},
+      }),
+    );
+    expect(told.forwards.map((x) => x.$1), ['old-friend']);
+    expect(told.forwards.single.$2, contains('cl-2'));
+  }, skip: skip);
+
   test('nothing of a device copy leaves while the decoy is open', () async {
     final decoy = _Rows(s, HaloContainer.decoy);
     useDatabasesForTest(db, Session(decoy));

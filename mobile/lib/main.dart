@@ -243,6 +243,7 @@ import 'l10n/app_locale.dart';
 import 'native_libs.dart';
 import 'widgets/shift_tap_guard.dart';
 import 'wire_pad.dart';
+import 'twin_triggers.dart';
 import 'typing.dart';
 import 'profile_photo.dart';
 import 'reactions/react_hooks.dart';

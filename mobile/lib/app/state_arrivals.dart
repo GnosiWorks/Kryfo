@@ -858,17 +858,19 @@ extension AppStateArrivals on AppState {
       return to;
     }
     // a clear for both of our 1:1 chat (clear_chat.dart): nothing else in
-    // the frame counts, and it is never answered
+    // the frame counts, and it is never answered. one left out here goes
+    // no further, so my devices never judge it without this phone
     if (env.clear != null) {
-      if (await _applyClear(
+      if (!await _applyClear(
         senderHaloId,
         env,
         db,
         arrivedAt: arrivedAt,
         support: support.on,
       )) {
-        changed();
+        return RouteTo.dropped;
       }
+      changed();
       return to;
     }
     // a data message, 1:1 or group
@@ -879,24 +881,33 @@ extension AppStateArrivals on AppState {
       return to;
     }
     // written before a clear between us and landing only now: it stays out
-    // here as it went there
-    if (env.groupId == null &&
-        await _clearKeepsOut(
-          senderHaloId,
-          env,
-          db,
-          mapped: writtenAtOf(
-            env.writtenAt,
-            wrapped: wrappedAt,
-            reached: reached,
-            came: arrivedAt ?? DateTime.now().millisecondsSinceEpoch,
-          ),
-        )) {
-      final u = env.msgUid;
-      if (u != null && env.chunkIndex == null) {
-        unawaited(_sendDeliveryReceipt(senderHaloId, u));
+    // here as it went there, ticked only when this clock shows it was
+    if (env.groupId == null) {
+      final came = arrivedAt ?? DateTime.now().millisecondsSinceEpoch;
+      final kept = await _clearKeepsOut(
+        senderHaloId,
+        env,
+        db,
+        mapped: writtenAtOf(
+          env.writtenAt,
+          wrapped: wrappedAt,
+          reached: reached,
+          came: came,
+        ),
+        latest: writtenNoLaterThan(
+          env.writtenAt,
+          wrapped: wrappedAt,
+          reached: reached,
+          came: came,
+        ),
+      );
+      if (kept.out) {
+        final u = env.msgUid;
+        if (kept.tick && u != null && env.chunkIndex == null) {
+          unawaited(_sendDeliveryReceipt(senderHaloId, u));
+        }
+        return to;
       }
-      return to;
     }
     final isGroup = env.groupId != null;
     if (isGroup && !await db.groupExists(env.groupId!)) {

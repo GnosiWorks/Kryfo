@@ -115,6 +115,29 @@ Future<bool> clearKeepsOut(
   return clock >= o.$2 && mapped <= o.$1;
 }
 
+/// whether a frame [clearKeepsOut] kept out is still ticked as delivered:
+/// only when this clock shows it was written ([latest], the latest it can
+/// have been) no later than the clear that kept it out. one a relay held
+/// from before the clear is; one their clock put back says is older, sent
+/// after it, is not, so they never see delivered on words left out here
+Future<bool> clearKeptTicks(
+  DatabaseExecutor db,
+  String peer, {
+  required int? written,
+  required int mapped,
+  required int latest,
+  int? now,
+}) async {
+  final i = await clearMark(db, clearInKey(peer));
+  if (i != null && written != null && written <= i.$2 && latest <= i.$2) {
+    return true;
+  }
+  final o = await clearMark(db, clearOutKey(peer));
+  if (o == null) return false;
+  final clock = now ?? DateTime.now().millisecondsSinceEpoch;
+  return clock >= o.$2 && mapped <= o.$1 && latest <= o.$2;
+}
+
 /// what the sheet shows for a chat: whether the box is there at all, and
 /// whether it can be ticked
 typedef ClearOffer = ({bool shown, bool peerCan});
