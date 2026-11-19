@@ -256,3 +256,38 @@ func FuzzLinkEventOpen(f *testing.F) {
 		}
 	})
 }
+
+// line breaks alone, as long as a sealed message: every opener refuses
+// them, none falls over
+func TestLineBreaksAreNoWrap(t *testing.T) {
+	me, _ := xidFromPrivHex(strings.Repeat("11", 32))
+	peer, _ := xidFromPrivHex(strings.Repeat("22", 32))
+	p := phonePair(me, peer.pub, bytes.Repeat([]byte{5}, 32))
+	fcSk, _, _ := nip17FirstContactKeysAs(me, 1)
+	a, _ := pairAddrOf("48", 2950000)
+	var seed [32]byte
+	_, lpk, _ := linkKeys(seed)
+	for _, junk := range []string{strings.Repeat("\r", 132), strings.Repeat("\n", 200), strings.Repeat("\r\n", 70)} {
+		gw := nostr2.Event{Kind: 1059, PubKey: strings.Repeat("ab", 32), Content: junk}
+		if _, _, err := v4UnwrapStamped(p, gw); err == nil {
+			t.Fatal("v4 took it")
+		}
+		if _, _, err := devOpenerUnwrapStamped(p, gw); err == nil {
+			t.Fatal("the opener address took it")
+		}
+		if _, err := nip17UnwrapAs(me, peer.pub, gw); err == nil {
+			t.Fatal("nip17 took it")
+		}
+		if _, _, _, err := nip17UnwrapFirstContactWithStamped(fcSk, gw); err == nil {
+			t.Fatal("first contact took it")
+		}
+		ev := nostr.Event{Content: junk, Tags: nostr.Tags{{"p", a.pk}}}
+		if _, _, ok := pairBoxOpen(ev, []pairAddr{a}); ok {
+			t.Fatal("a pair box took it")
+		}
+		lev := nostr.Event{Content: junk, Tags: nostr.Tags{{"p", lpk}}}
+		if _, ok := linkEventOpen(seed, lev); ok {
+			t.Fatal("a link took it")
+		}
+	}
+}
