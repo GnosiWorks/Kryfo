@@ -210,11 +210,7 @@ func (c *hubConn) dial(client *http.Client) {
 	rctx, rcancel := onRoute(c.ctx, c.routeC)
 	dctx, dcancel := relayDialCtx(rctx, c.url)
 	err = r.ConnectWithClient(dctx, client)
-	if err == nil {
-		noteRelayDialOK()
-	} else {
-		noteRelayDialClock(c.url, err)
-	}
+	noteRelayDialResult(c.url, err)
 	c.place.done()
 	dcancel()
 	rcancel()
@@ -915,6 +911,7 @@ func relayJoin(conn context.Context, k hubKey, addr string, client *http.Client,
 		noteRelayDial(k.url)
 		dctx, dcancel := relayDialCtx(rctx, k.url)
 		err = r.ConnectWithClient(dctx, client)
+		noteRelayDialResult(k.url, err)
 		t.done()
 		dcancel()
 		rcancel()

@@ -277,7 +277,9 @@ func warmHello() {
 				dctx, dcancel := relayDialCtx(base, u)
 				defer dcancel()
 				r := nostr.NewRelay(dctx, u, relayOptionsFor(laneHello, u))
-				if err := r.ConnectWithClient(dctx, client); err != nil {
+				err = r.ConnectWithClient(dctx, client)
+				noteRelayDialResult(u, err)
+				if err != nil {
 					log.Printf("nostr: hello lane not warmed on %s: %v", u, err)
 					return
 				}

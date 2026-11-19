@@ -117,6 +117,7 @@ func pubGet(ctx context.Context, key pubKey, client *http.Client) (s *pubSock, f
 	}
 	dctx, dcancel := relayDialCtx(base, key.url)
 	err = r.ConnectWithClient(dctx, client)
+	noteRelayDialResult(key.url, err)
 	dcancel()
 	bcancel()
 	if err != nil {

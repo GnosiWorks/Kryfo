@@ -9,6 +9,7 @@ import (
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"errors"
+	"fmt"
 	"math/big"
 	"net"
 	"net/http"
@@ -164,5 +165,38 @@ func TestClockSkewFromCertificates(t *testing.T) {
 	noteRelayDialClock("wss://relay2.example.net", late)
 	if !clockLooksWrong(now, false) {
 		t.Fatal("two hosts' expired certificates not read")
+	}
+}
+
+// on fast the route always reads usable: the servers' word still reaches
+// the status, and tor's does not
+func TestClockSkewInFastStatus(t *testing.T) {
+	resetClockSeen()
+	t.Cleanup(resetClockSeen)
+	was, _ := transportMode.Load().(string)
+	t.Cleanup(func() {
+		if was == "" {
+			was = modePrivate
+		}
+		transportMode.Store(was)
+	})
+	transportMode.Store(modeFast)
+	noteTorPhaseClock(phaseNetinfoSkew)
+	if st := bridgeStatus(); st.ClockWrong {
+		t.Fatalf("tor's word counted on fast: %+v", st)
+	}
+	noteRelayDialResult("wss://relay.example.org", certErrAt(t, time.Now().Add(-7*24*time.Hour)))
+	if st := bridgeStatus(); !st.ClockWrong || !st.CanSend {
+		t.Fatalf("fast with a server's certificate not valid yet: %+v", st)
+	}
+	// wrapped as the relay library wraps it
+	noteRelayDialResult("wss://relay.example.org", nil)
+	noteRelayDialResult("wss://relay.example.org", fmt.Errorf("error opening websocket to 'wss://relay.example.org': %w", certErrAt(t, time.Now().Add(-7*24*time.Hour))))
+	if !bridgeStatus().ClockWrong {
+		t.Fatal("a wrapped error not read")
+	}
+	noteRelayDialResult("wss://relay.example.org", nil)
+	if bridgeStatus().ClockWrong {
+		t.Fatal("an answer kept the word")
 	}
 }

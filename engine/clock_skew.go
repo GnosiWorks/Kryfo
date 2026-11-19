@@ -108,12 +108,21 @@ func noteRelayDialOK() {
 	clockSeen.Unlock()
 }
 
+// a relay dial's outcome, from every place that dials one
+func noteRelayDialResult(u string, err error) {
+	if err == nil {
+		noteRelayDialOK()
+	} else {
+		noteRelayDialClock(u, err)
+	}
+}
+
 // whether the clock looks wrong now. tor's word counts only while tor is
-// what the mode uses
-func clockLooksWrong(now time.Time, torMode bool) bool {
+// what the mode uses and nothing gets through it
+func clockLooksWrong(now time.Time, torStuck bool) bool {
 	clockSeen.Lock()
 	defer clockSeen.Unlock()
-	if torMode && clockSeen.tor {
+	if torStuck && clockSeen.tor {
 		return true
 	}
 	fresh := func(m map[string]time.Time) int {

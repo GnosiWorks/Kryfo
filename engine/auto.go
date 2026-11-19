@@ -1710,7 +1710,10 @@ func bridgeStatus() bridgeStatusView {
 		phase = "trying"
 	}
 	v.Phase = phase
-	v.ClockWrong = !v.CanSend && clockLooksWrong(time.Now(), phase != "not_tor_mode")
+	// off tor the route always reads usable: the servers' own word stands,
+	// and any server answering clears it
+	torMode := phase != "not_tor_mode"
+	v.ClockWrong = clockLooksWrong(time.Now(), torMode && !v.CanSend)
 	if phase == "connected" || v.CanSend {
 		v.AskConsent = false
 	}

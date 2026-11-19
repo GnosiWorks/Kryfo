@@ -2559,7 +2559,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       burnAt = await _burnFrom(uid, ok && !waits);
     } catch (e) {
       dlog('group send failed: $e');
-      if (outOfSpace(e) && mounted) {
+      // once a screen: the auto retries would say it six times
+      if (outOfSpace(e) && mounted && !_fullSaid) {
+        _fullSaid = true;
         showHaloToast(context, l10n.commonPhoneFullShown);
       }
     } finally {
@@ -3857,6 +3859,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
   }
 
+  // the phone-full toast was shown on this screen
+  bool _fullSaid = false;
   bool _settling = false;
   bool _settleAgain = false;
   Future<void> _settleOthersSends() async {
