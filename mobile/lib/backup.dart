@@ -601,7 +601,11 @@ Future<void> _finishHeld(LockState lock) async {
   final everyday = await settleRestoredKey(HaloContainer.everyday);
   if (everyday != null) {
     dlog('backup: finishing a restore cut short');
-    await _landStagedRest(docs, Directory(p.join(docs, _kRestoreStage)));
+    await _landStagedRest(
+      docs,
+      Directory(p.join(docs, _kRestoreStage)),
+      start: true,
+    );
     await _cut('finish files');
     await _landTail(
       everyday,
@@ -623,7 +627,7 @@ Future<void> _finishHeld(LockState lock) async {
       (await getApplicationSupportDirectory()).path,
       _kRestoreQuiet,
     );
-    await _decoyRest(from, docs);
+    await _decoyRest(from, docs, start: true);
     await _cut('decoy finish files');
     await lock.clearVaultStored(HaloContainer.decoyVault);
     await HaloContainer.decoyVault.wipeFiles();
@@ -1769,8 +1773,14 @@ Future<void> _landStaged(
 }
 
 // what the stage still holds besides the database, moved into place, by
-// name. a start finishing a restore cut short runs it from where it stopped
-Future<void> _landStagedRest(String root, Directory stage) async {
+// name. a start finishing a restore cut short runs it from where it stopped,
+// and there one file that will not go is left: the account opens without it
+// rather than never
+Future<void> _landStagedRest(
+  String root,
+  Directory stage, {
+  bool start = false,
+}) async {
   if (!await stage.exists()) return;
   final names = <String>[];
   await for (final e in stage.list(recursive: true, followLinks: false)) {
@@ -1782,9 +1792,14 @@ Future<void> _landStagedRest(String root, Directory stage) async {
   }
   names.sort();
   for (final name in names) {
-    final dest = File(p.join(root, name));
-    await dest.parent.create(recursive: true);
-    await _moveIn(File(p.join(stage.path, name)), dest.path);
+    try {
+      final dest = File(p.join(root, name));
+      await dest.parent.create(recursive: true);
+      await _moveIn(File(p.join(stage.path, name)), dest.path);
+    } catch (e) {
+      if (!start) rethrow;
+      dlog('backup: a restored file stayed out (${e.runtimeType})');
+    }
     await _cut('moved $name');
   }
 }
@@ -1974,7 +1989,7 @@ Future<void> _landInDecoy(
 
 // the files waiting in [from] besides the database, on the decoy's names.
 // its onion key stays out, and hidden chats landed in its vault already
-Future<void> _decoyRest(String from, String docs) async {
+Future<void> _decoyRest(String from, String docs, {bool start = false}) async {
   final dir = Directory(from);
   if (!await dir.exists()) return;
   final c = HaloContainer.decoy;
@@ -1994,8 +2009,13 @@ Future<void> _decoyRest(String from, String docs) async {
       '${name.substring(0, slash)}${c.folderSuffix}',
       name.substring(slash + 1),
     );
-    await File(dest).parent.create(recursive: true);
-    await _moveIn(File(p.join(from, name)), dest);
+    try {
+      await File(dest).parent.create(recursive: true);
+      await _moveIn(File(p.join(from, name)), dest);
+    } catch (e) {
+      if (!start) rethrow;
+      dlog('backup: a restored file stayed out (${e.runtimeType})');
+    }
     await _cut('decoy moved $name');
   }
 }
