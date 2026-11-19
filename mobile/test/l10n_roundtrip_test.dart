@@ -656,14 +656,8 @@ void main() {
     expect(l.commonEdit, "Edit");
     expect(l.chatYou, "You");
     expect(l.chatUnsendMessage, "Unsend message");
-    expect(
-      l.chatItDisappearsWithNo,
-      "Deleted for everyone.",
-    );
-    expect(
-      l.chatAlbumItDisappearsWithNo,
-      "Deleted for everyone.",
-    );
+    expect(l.chatItDisappearsWithNo, "Deleted for everyone.");
+    expect(l.chatAlbumItDisappearsWithNo, "Deleted for everyone.");
     expect(l.chatThisChatHasPins(0), "This chat has 0 pins already");
     expect(l.chatThisChatHasPins(1), "This chat has 1 pin already");
     expect(l.chatThisChatHasPins(2), "This chat has 2 pins already");
@@ -1189,14 +1183,8 @@ void main() {
     expect(l.groupChatNoContactsToForward, "No contacts to forward to");
     expect(l.groupChatEditMessage, "Edit message");
     expect(l.groupChatUnsendMessage, "Unsend message");
-    expect(
-      l.groupChatItDisappearsWithNo,
-      "Deleted for everyone.",
-    );
-    expect(
-      l.groupChatAlbumItDisappearsWithNo,
-      "Deleted for everyone.",
-    );
+    expect(l.groupChatItDisappearsWithNo, "Deleted for everyone.");
+    expect(l.groupChatAlbumItDisappearsWithNo, "Deleted for everyone.");
     expect(l.groupChatUnsend, "Unsend");
     expect(
       l.groupChatThisRoomAndEverything("<expiryWords>"),
@@ -3657,7 +3645,7 @@ void main() {
     );
     expect(
       l.translateFailNoTor,
-      "Tor isn't connected yet. Packs download over Tor only, so try again once it is.",
+      "Tor isn't connected yet. Try again once it is.",
     );
     expect(
       l.translateFailNetwork,
@@ -3678,6 +3666,7 @@ void main() {
     expect(l.translatePacksSection, "Language packs");
     expect(l.translateNotDownloaded("<size>"), "Not downloaded · about <size>");
     expect(l.translateDownloading, "Downloading over Tor");
+    expect(l.translateDownloadingFast, "Downloading...");
     expect(l.translateLanguagesSection, "Languages");
     expect(l.translateMyLanguages, "Languages I read");
     expect(
@@ -3697,6 +3686,14 @@ void main() {
     expect(
       l.translatePrivacyNote,
       "Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn't learn who asked.",
+    );
+    expect(
+      l.translatePrivacyNoteFast,
+      "Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
+    );
+    expect(
+      l.translatePrivacyNoteFastDesk,
+      "Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
     );
     expect(l.translateAutoInChat, "Translate automatically");
     expect(
@@ -3749,6 +3746,22 @@ void main() {
     expect(
       l.translatePackLineTwoDesk("<language>", "<other>", "<size>"),
       "Messages are translated on this computer and never leave it. That needs the <language> and <other> language packs, about <size> together, downloaded once over Tor.",
+    );
+    expect(
+      l.translatePackLineFast("<language>", "<size>"),
+      "Messages are translated on this phone and never leave it. That needs the <language> language pack, about <size>, downloaded once from our server.",
+    );
+    expect(
+      l.translatePackLineFastDesk("<language>", "<size>"),
+      "Messages are translated on this computer and never leave it. That needs the <language> language pack, about <size>, downloaded once from our server.",
+    );
+    expect(
+      l.translatePackLineTwoFast("<language>", "<other>", "<size>"),
+      "Messages are translated on this phone and never leave it. That needs the <language> and <other> language packs, about <size> together, downloaded once from our server.",
+    );
+    expect(
+      l.translatePackLineTwoFastDesk("<language>", "<other>", "<size>"),
+      "Messages are translated on this computer and never leave it. That needs the <language> and <other> language packs, about <size> together, downloaded once from our server.",
     );
     expect(
       l.translateLanguagesHint,

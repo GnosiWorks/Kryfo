@@ -3106,6 +3106,7 @@ final _calls = <_Call>[
     (l) => l.translateNotDownloaded("⟨size⟩"),
   ),
   ('translateDownloading', [], (l) => l.translateDownloading),
+  ('translateDownloadingFast', [], (l) => l.translateDownloadingFast),
   ('translateLanguagesSection', [], (l) => l.translateLanguagesSection),
   ('translateMyLanguages', [], (l) => l.translateMyLanguages),
   ('translateMyLanguagesHint', [], (l) => l.translateMyLanguagesHint),
@@ -3117,6 +3118,8 @@ final _calls = <_Call>[
   ('translateWifiOnly', [], (l) => l.translateWifiOnly),
   ('translatePrivacyTitle', [], (l) => l.translatePrivacyTitle),
   ('translatePrivacyNote', [], (l) => l.translatePrivacyNote),
+  ('translatePrivacyNoteFast', [], (l) => l.translatePrivacyNoteFast),
+  ('translatePrivacyNoteFastDesk', [], (l) => l.translatePrivacyNoteFastDesk),
   ('translateAutoInChat', [], (l) => l.translateAutoInChat),
   ('translateAutoInChatHint', [], (l) => l.translateAutoInChatHint),
   ('translateAlwaysChat', [], (l) => l.translateAlwaysChat),
@@ -3163,6 +3166,26 @@ final _calls = <_Call>[
     'translatePackLineTwoDesk',
     ["⟨language⟩", "⟨other⟩", "⟨size⟩"],
     (l) => l.translatePackLineTwoDesk("⟨language⟩", "⟨other⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineFast',
+    ["⟨language⟩", "⟨size⟩"],
+    (l) => l.translatePackLineFast("⟨language⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineFastDesk',
+    ["⟨language⟩", "⟨size⟩"],
+    (l) => l.translatePackLineFastDesk("⟨language⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineTwoFast',
+    ["⟨language⟩", "⟨other⟩", "⟨size⟩"],
+    (l) => l.translatePackLineTwoFast("⟨language⟩", "⟨other⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineTwoFastDesk',
+    ["⟨language⟩", "⟨other⟩", "⟨size⟩"],
+    (l) => l.translatePackLineTwoFastDesk("⟨language⟩", "⟨other⟩", "⟨size⟩"),
   ),
   ('translateLanguagesHint', [], (l) => l.translateLanguagesHint),
   ('translateLanguagesHintDesk', [], (l) => l.translateLanguagesHintDesk),
@@ -3400,7 +3423,8 @@ void main() {
         // the words stay english; the digits are the language's own
         String plain(String s) => s.replaceAllMapped(
           RegExp('[۰-۹٠-٩০-৯၀-၉]'),
-          (m) => '${'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩০১২৩৪৫৬৭৮৯၀၁၂၃၄၅၆၇၈၉'.indexOf(m[0]!) % 10}',
+          (m) =>
+              '${'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩০১২৩৪৫৬৭৮৯၀၁၂၃၄၅၆၇၈၉'.indexOf(m[0]!) % 10}',
         );
         expect(plain(call(l)), call(en), reason: '$locale');
       }

@@ -8707,6 +8707,16 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'মেসেজ এই ফোনেই অনুবাদ হয় এবং কখনো বাইরে যায় না। এর জন্য $language ভাষার প্যাক লাগবে, প্রায় $size, আমাদের সার্ভার থেকে একবার ডাউনলোড করা।';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'মেসেজ এই কম্পিউটারেই অনুবাদ হয় এবং কখনো বাইরে যায় না। এর জন্য $language ভাষার প্যাক লাগবে, প্রায় $size, আমাদের সার্ভার থেকে একবার ডাউনলোড করা।';
+  }
+
+  @override
   String get translatePackNoLib => 'এই ফোনে অনুবাদ কাজ করে না।';
 
   @override
@@ -8748,7 +8758,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get translateNeedsWifiDesk => 'শুধু Wi-Fi চালু আছে, আর এই কম্পিউটার Wi-Fi-তে নেই।';
 
   @override
-  String get translateFailNoTor => 'Tor এখনও যুক্ত নয়। প্যাক শুধু Tor দিয়েই ডাউনলোড হয়, তাই যুক্ত হলে আবার চেষ্টা করুন।';
+  String get translateFailNoTor => 'Tor এখনও যুক্ত নয়। যুক্ত হলে আবার চেষ্টা করুন।';
 
   @override
   String get translateFailNetwork => 'ডাউনলোড থেমে গেছে। আবার চেষ্টা করলে যেখানে থেমেছিল সেখান থেকে চলবে।';
@@ -8791,6 +8801,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get translateDownloading => 'Tor দিয়ে ডাউনলোড হচ্ছে';
 
   @override
+  String get translateDownloadingFast => 'ডাউনলোড হচ্ছে...';
+
+  @override
   String get translateLanguagesSection => 'ভাষা';
 
   @override
@@ -8825,6 +8838,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'অনুবাদ হয় এই কম্পিউটারেই। কোনো মেসেজ কখনো অনুবাদের জন্য কোথাও পাঠানো হয় না। প্যাক ডাউনলোড করলে হোস্ট জানে কোন প্যাক। এটি Tor দিয়ে আসে, তাই হোস্ট জানে না কে চেয়েছে।';
+
+  @override
+  String get translatePrivacyNoteFast => 'অনুবাদ হয় এই ফোনেই। কোনো মেসেজ কখনো অনুবাদের জন্য কোথাও পাঠানো হয় না। প্যাক ডাউনলোড করলে হোস্ট জানে কোন প্যাক। দ্রুত মোডে এটি সরাসরি আমাদের সার্ভার থেকে আসে। আমরা দেখি কোন প্যাক, আর কোনো রেকর্ড রাখি না।';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'অনুবাদ হয় এই কম্পিউটারেই। কোনো মেসেজ কখনো অনুবাদের জন্য কোথাও পাঠানো হয় না। প্যাক ডাউনলোড করলে হোস্ট জানে কোন প্যাক। দ্রুত মোডে এটি সরাসরি আমাদের সার্ভার থেকে আসে। আমরা দেখি কোন প্যাক, আর কোনো রেকর্ড রাখি না।';
 
   @override
   String get translateAutoInChat => 'নিজে থেকে অনুবাদ করুন';
@@ -11096,6 +11115,16 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'মেসেজ এই কম্পিউটারেই অনুবাদ হয় এবং কখনো বাইরে যায় না। এর জন্য $language আর $other ভাষার প্যাক লাগবে, মোট প্রায় $size, Tor দিয়ে একবার ডাউনলোড করা।';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'মেসেজ এই ফোনেই অনুবাদ হয় এবং কখনো বাইরে যায় না। এর জন্য $language আর $other ভাষার প্যাক লাগবে, মোট প্রায় $size, আমাদের সার্ভার থেকে একবার ডাউনলোড করা।';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'মেসেজ এই কম্পিউটারেই অনুবাদ হয় এবং কখনো বাইরে যায় না। এর জন্য $language আর $other ভাষার প্যাক লাগবে, মোট প্রায় $size, আমাদের সার্ভার থেকে একবার ডাউনলোড করা।';
   }
 
   @override

@@ -15064,6 +15064,18 @@ abstract class AppLocalizations {
   /// **'Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once over Tor.'**
   String translatePackLineDesk(Object language, Object size);
 
+  /// translatePackLine on Fast, where the pack comes straight from our server
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this phone and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.'**
+  String translatePackLineFast(Object language, Object size);
+
+  /// translatePackLineFast as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.'**
+  String translatePackLineFastDesk(Object language, Object size);
+
   /// in that sheet when the translation library does not load on this phone
   ///
   /// In en, this message translates to:
@@ -15133,7 +15145,7 @@ abstract class AppLocalizations {
   /// a download that could not start because tor is not up; it never goes another way
   ///
   /// In en, this message translates to:
-  /// **'Tor isn\'t connected yet. Packs download over Tor only, so try again once it is.'**
+  /// **'Tor isn\'t connected yet. Try again once it is.'**
   String get translateFailNoTor;
 
   /// a download cut by the host or the circuit; the next try resumes
@@ -15208,6 +15220,12 @@ abstract class AppLocalizations {
   /// **'Downloading over Tor'**
   String get translateDownloading;
 
+  /// translateDownloading on Fast, where downloads need not go through Tor
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading...'**
+  String get translateDownloadingFast;
+
   /// translation page: the section of the person's languages
   ///
   /// In en, this message translates to:
@@ -15279,6 +15297,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.'**
   String get translatePrivacyNoteDesk;
+
+  /// translatePrivacyNote on Fast: the pack comes straight from our server
+  ///
+  /// In en, this message translates to:
+  /// **'Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.'**
+  String get translatePrivacyNoteFast;
+
+  /// translatePrivacyNoteFast as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.'**
+  String get translatePrivacyNoteFastDesk;
 
   /// contact page: this chat translates messages in other languages on its own
   ///
@@ -19263,6 +19293,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once over Tor.'**
   String translatePackLineTwoDesk(Object language, Object other, Object size);
+
+  /// translatePackLineTwo on Fast, where the packs come straight from our server
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this phone and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.'**
+  String translatePackLineTwoFast(Object language, Object other, Object size);
+
+  /// translatePackLineTwoFast on a computer
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.'**
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size);
 
   /// under the languages row on the translation page
   ///

@@ -8704,6 +8704,16 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'मैसेज इसी फ़ोन पर अनुवाद होते हैं और कभी इससे बाहर नहीं जाते। इसके लिए $language भाषा पैक चाहिए, लगभग $size, जो एक बार हमारे सर्वर से डाउनलोड होता है।';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'मैसेज इसी कंप्यूटर पर अनुवाद होते हैं और कभी इससे बाहर नहीं जाते। इसके लिए $language भाषा पैक चाहिए, लगभग $size, जो एक बार हमारे सर्वर से डाउनलोड होता है।';
+  }
+
+  @override
   String get translatePackNoLib => 'इस फ़ोन पर अनुवाद काम नहीं करता।';
 
   @override
@@ -8745,7 +8755,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get translateNeedsWifiDesk => 'सिर्फ़ Wi-Fi चालू है, और यह कंप्यूटर Wi-Fi पर नहीं है।';
 
   @override
-  String get translateFailNoTor => 'Tor अभी नहीं जुड़ा है। पैक सिर्फ़ Tor से डाउनलोड होते हैं, इसलिए उसके जुड़ने पर फिर कोशिश करें।';
+  String get translateFailNoTor => 'Tor अभी नहीं जुड़ा है। उसके जुड़ने पर फिर कोशिश करें।';
 
   @override
   String get translateFailNetwork => 'डाउनलोड रुक गया। फिर कोशिश करें, यह वहीं से शुरू होगा जहाँ रुका था।';
@@ -8788,6 +8798,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get translateDownloading => 'Tor से डाउनलोड हो रहा है';
 
   @override
+  String get translateDownloadingFast => 'डाउनलोड हो रहा है...';
+
+  @override
   String get translateLanguagesSection => 'भाषाएँ';
 
   @override
@@ -8822,6 +8835,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'अनुवाद इसी कंप्यूटर पर होता है। अनुवाद के लिए कोई भी मैसेज कभी कहीं नहीं भेजा जाता। पैक डाउनलोड करने पर होस्ट को पता चलता है कि कौन सा पैक है। यह Tor से आता है, इसलिए होस्ट को यह पता नहीं चलता कि किसने माँगा।';
+
+  @override
+  String get translatePrivacyNoteFast => 'अनुवाद इसी फ़ोन पर होता है। अनुवाद के लिए कोई भी मैसेज कभी कहीं नहीं भेजा जाता। पैक डाउनलोड करने पर होस्ट को पता चलता है कि कौन सा पैक है। तेज़ पर यह सीधे हमारे सर्वर से आता है। हम देखते हैं कि कौन सा पैक है, और कोई रिकॉर्ड नहीं रखते।';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'अनुवाद इसी कंप्यूटर पर होता है। अनुवाद के लिए कोई भी मैसेज कभी कहीं नहीं भेजा जाता। पैक डाउनलोड करने पर होस्ट को पता चलता है कि कौन सा पैक है। तेज़ पर यह सीधे हमारे सर्वर से आता है। हम देखते हैं कि कौन सा पैक है, और कोई रिकॉर्ड नहीं रखते।';
 
   @override
   String get translateAutoInChat => 'अपने-आप अनुवाद करें';
@@ -11087,6 +11106,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'मैसेज का अनुवाद इसी कंप्यूटर पर होता है और वे इससे कभी बाहर नहीं जाते। इसके लिए $language और $other भाषा पैक चाहिए, कुल लगभग $size, Tor से एक बार डाउनलोड होते हैं।';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'मैसेज का अनुवाद इसी फ़ोन पर होता है और वे इससे कभी बाहर नहीं जाते। इसके लिए $language और $other भाषा पैक चाहिए, कुल लगभग $size, हमारे सर्वर से एक बार डाउनलोड होते हैं।';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'मैसेज का अनुवाद इसी कंप्यूटर पर होता है और वे इससे कभी बाहर नहीं जाते। इसके लिए $language और $other भाषा पैक चाहिए, कुल लगभग $size, हमारे सर्वर से एक बार डाउनलोड होते हैं।';
   }
 
   @override

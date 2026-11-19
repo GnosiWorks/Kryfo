@@ -8709,6 +8709,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Nachrichten werden auf diesem Handy übersetzt und verlassen es nie. Dafür braucht es das Sprachpaket $language, etwa $size, einmal von unserem Server geladen.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Nachrichten werden auf diesem Computer übersetzt und verlassen ihn nie. Dafür braucht es das Sprachpaket $language, etwa $size, einmal von unserem Server geladen.';
+  }
+
+  @override
   String get translatePackNoLib => 'Übersetzen funktioniert auf diesem Handy nicht.';
 
   @override
@@ -8750,7 +8760,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get translateNeedsWifiDesk => '„Nur über WLAN“ ist an, und dieser Computer ist nicht im WLAN.';
 
   @override
-  String get translateFailNoTor => 'Tor ist noch nicht verbunden. Pakete werden nur über Tor geladen, versuch es also noch mal, sobald es verbunden ist.';
+  String get translateFailNoTor => 'Tor ist noch nicht verbunden. Versuch es noch mal, sobald es verbunden ist.';
 
   @override
   String get translateFailNetwork => 'Der Download wurde unterbrochen. Versuch es noch mal, er macht dort weiter, wo er aufgehört hat.';
@@ -8793,6 +8803,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get translateDownloading => 'Wird über Tor geladen';
 
   @override
+  String get translateDownloadingFast => 'Wird geladen...';
+
+  @override
   String get translateLanguagesSection => 'Sprachen';
 
   @override
@@ -8827,6 +8840,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'Übersetzt wird auf diesem Computer. Keine Nachricht wird zum Übersetzen irgendwohin geschickt. Wer ein Paket lädt, verrät dem Server, welches Paket es ist. Es kommt über Tor, also erfährt der Server nicht, wer gefragt hat.';
+
+  @override
+  String get translatePrivacyNoteFast => 'Übersetzt wird auf diesem Handy. Keine Nachricht wird zum Übersetzen irgendwohin geschickt. Wer ein Paket lädt, verrät dem Server, welches Paket es ist. Auf Schnell kommt es direkt von unserem Server. Wir sehen, welches Paket, und speichern nichts davon.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'Übersetzt wird auf diesem Computer. Keine Nachricht wird zum Übersetzen irgendwohin geschickt. Wer ein Paket lädt, verrät dem Server, welches Paket es ist. Auf Schnell kommt es direkt von unserem Server. Wir sehen, welches Paket, und speichern nichts davon.';
 
   @override
   String get translateAutoInChat => 'Automatisch übersetzen';
@@ -11099,6 +11118,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Nachrichten werden auf diesem Computer übersetzt und verlassen ihn nie. Dafür braucht es die Sprachpakete $language und $other, zusammen etwa $size, einmal über Tor geladen.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Nachrichten werden auf diesem Handy übersetzt und verlassen es nie. Dafür braucht es die Sprachpakete $language und $other, zusammen etwa $size, einmal von unserem Server geladen.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Nachrichten werden auf diesem Computer übersetzt und verlassen ihn nie. Dafür braucht es die Sprachpakete $language und $other, zusammen etwa $size, einmal von unserem Server geladen.';
   }
 
   @override

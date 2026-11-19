@@ -8707,6 +8707,16 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'پیغامات کا ترجمہ اسی فون پر ہوتا ہے اور وہ کبھی باہر نہیں جاتے۔ اس کے لیے $language کا زبان پیک چاہیے، تقریباً $size، ہمارے سرور سے ایک بار ڈاؤن لوڈ۔';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'پیغامات کا ترجمہ اسی کمپیوٹر پر ہوتا ہے اور وہ کبھی باہر نہیں جاتے۔ اس کے لیے $language کا زبان پیک چاہیے، تقریباً $size، ہمارے سرور سے ایک بار ڈاؤن لوڈ۔';
+  }
+
+  @override
   String get translatePackNoLib => 'اس فون پر ترجمہ کام نہیں کرتا۔';
 
   @override
@@ -8748,7 +8758,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get translateNeedsWifiDesk => 'صرف Wi-Fi آن ہے، اور یہ کمپیوٹر Wi-Fi پر نہیں۔';
 
   @override
-  String get translateFailNoTor => 'Tor ابھی جڑا نہیں۔ پیک صرف Tor سے ڈاؤن لوڈ ہوتے ہیں، اس لیے جڑنے کے بعد دوبارہ کوشش کریں۔';
+  String get translateFailNoTor => 'Tor ابھی جڑا نہیں۔ جڑنے کے بعد دوبارہ کوشش کریں۔';
 
   @override
   String get translateFailNetwork => 'ڈاؤن لوڈ رک گیا۔ دوبارہ کوشش کریں، یہ وہیں سے شروع ہوگا جہاں رکا تھا۔';
@@ -8791,6 +8801,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get translateDownloading => 'Tor کے ذریعے ڈاؤن لوڈ ہو رہا ہے';
 
   @override
+  String get translateDownloadingFast => 'ڈاؤن لوڈ ہو رہا ہے...';
+
+  @override
   String get translateLanguagesSection => 'زبانیں';
 
   @override
@@ -8825,6 +8838,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'ترجمہ اسی کمپیوٹر پر ہوتا ہے۔ کوئی پیغام کبھی ترجمے کے لیے کہیں نہیں بھیجا جاتا۔ پیک ڈاؤن لوڈ کرنے سے ہوسٹ کو پتہ چلتا ہے کہ کون سا پیک ہے۔ یہ Tor کے ذریعے آتا ہے، اس لیے ہوسٹ کو پتہ نہیں چلتا کہ کس نے مانگا۔';
+
+  @override
+  String get translatePrivacyNoteFast => 'ترجمہ اسی فون پر ہوتا ہے۔ کوئی پیغام کبھی ترجمے کے لیے کہیں نہیں بھیجا جاتا۔ پیک ڈاؤن لوڈ کرنے سے ہوسٹ کو پتہ چلتا ہے کہ کون سا پیک ہے۔ تیز موڈ پر یہ سیدھا ہمارے سرور سے آتا ہے۔ ہم دیکھتے ہیں کہ کون سا پیک ہے، اور کوئی ریکارڈ نہیں رکھتے۔';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'ترجمہ اسی کمپیوٹر پر ہوتا ہے۔ کوئی پیغام کبھی ترجمے کے لیے کہیں نہیں بھیجا جاتا۔ پیک ڈاؤن لوڈ کرنے سے ہوسٹ کو پتہ چلتا ہے کہ کون سا پیک ہے۔ تیز موڈ پر یہ سیدھا ہمارے سرور سے آتا ہے۔ ہم دیکھتے ہیں کہ کون سا پیک ہے، اور کوئی ریکارڈ نہیں رکھتے۔';
 
   @override
   String get translateAutoInChat => 'خودکار ترجمہ';
@@ -11096,6 +11115,16 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'پیغامات کا ترجمہ اسی کمپیوٹر پر ہوتا ہے اور وہ کبھی باہر نہیں جاتے۔ اس کے لیے $language اور $other کے زبان پیک چاہئیں، کل تقریباً $size، Tor کے ذریعے ایک بار ڈاؤن لوڈ۔';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'پیغامات کا ترجمہ اسی فون پر ہوتا ہے اور وہ کبھی باہر نہیں جاتے۔ اس کے لیے $language اور $other کے زبان پیک چاہئیں، کل تقریباً $size، ہمارے سرور سے ایک بار ڈاؤن لوڈ۔';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'پیغامات کا ترجمہ اسی کمپیوٹر پر ہوتا ہے اور وہ کبھی باہر نہیں جاتے۔ اس کے لیے $language اور $other کے زبان پیک چاہئیں، کل تقریباً $size، ہمارے سرور سے ایک بار ڈاؤن لوڈ۔';
   }
 
   @override

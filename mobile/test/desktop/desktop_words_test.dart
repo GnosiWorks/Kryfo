@@ -619,6 +619,18 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.translatePackLineTwoDesk('LANGUAGE', 'OTHER', 'SIZE'),
   ),
   (
+    'translatePackLineFast',
+    (l) => l.translatePackLineFastShown('LANGUAGE', 'SIZE'),
+    (l) => l.translatePackLineFast('LANGUAGE', 'SIZE'),
+    (l) => l.translatePackLineFastDesk('LANGUAGE', 'SIZE'),
+  ),
+  (
+    'translatePackLineTwoFast',
+    (l) => l.translatePackLineTwoFastShown('LANGUAGE', 'OTHER', 'SIZE'),
+    (l) => l.translatePackLineTwoFast('LANGUAGE', 'OTHER', 'SIZE'),
+    (l) => l.translatePackLineTwoFastDesk('LANGUAGE', 'OTHER', 'SIZE'),
+  ),
+  (
     'translateWaitsWifi',
     (l) => l.translateWaitsWifiShown,
     (l) => l.translateWaitsWifi,
@@ -665,6 +677,12 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.translatePrivacyNoteShown,
     (l) => l.translatePrivacyNote,
     (l) => l.translatePrivacyNoteDesk,
+  ),
+  (
+    'translatePrivacyNoteFast',
+    (l) => l.translatePrivacyNoteFastShown,
+    (l) => l.translatePrivacyNoteFast,
+    (l) => l.translatePrivacyNoteFastDesk,
   ),
   (
     'translatePrivacyKept',

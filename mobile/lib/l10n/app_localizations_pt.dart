@@ -8709,6 +8709,16 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'As mensagens são traduzidas neste celular e nunca saem dele. Para isso é preciso o pacote de idioma $language, cerca de $size, baixado uma vez do nosso servidor.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'As mensagens são traduzidas neste computador e nunca saem dele. Para isso é preciso o pacote de idioma $language, cerca de $size, baixado uma vez do nosso servidor.';
+  }
+
+  @override
   String get translatePackNoLib => 'A tradução não funciona neste celular.';
 
   @override
@@ -8750,7 +8760,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get translateNeedsWifiDesk => '“Só no Wi-Fi” está ativado e este computador não está no Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'O Tor ainda não está conectado. Os pacotes só são baixados pelo Tor, então tente de novo quando ele conectar.';
+  String get translateFailNoTor => 'O Tor ainda não está conectado. Tente de novo quando ele conectar.';
 
   @override
   String get translateFailNetwork => 'O download parou. Tente de novo e ele continua de onde parou.';
@@ -8793,6 +8803,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get translateDownloading => 'Baixando pelo Tor';
 
   @override
+  String get translateDownloadingFast => 'Baixando...';
+
+  @override
   String get translateLanguagesSection => 'Idiomas';
 
   @override
@@ -8827,6 +8840,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'A tradução acontece neste computador. Nenhuma mensagem é enviada a lugar algum para ser traduzida. Baixar um pacote informa ao servidor qual pacote é. Ele vem pelo Tor, então o servidor não sabe quem pediu.';
+
+  @override
+  String get translatePrivacyNoteFast => 'A tradução acontece neste celular. Nenhuma mensagem é enviada a lugar algum para ser traduzida. Baixar um pacote informa ao servidor qual pacote é. No Rápido, ele vem direto do nosso servidor. Vemos qual pacote é, e não guardamos registro.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'A tradução acontece neste computador. Nenhuma mensagem é enviada a lugar algum para ser traduzida. Baixar um pacote informa ao servidor qual pacote é. No Rápido, ele vem direto do nosso servidor. Vemos qual pacote é, e não guardamos registro.';
 
   @override
   String get translateAutoInChat => 'Traduzir automaticamente';
@@ -11098,6 +11117,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'As mensagens são traduzidas neste computador e nunca saem dele. Para isso são necessários os pacotes de idioma $language e $other, cerca de $size no total, baixados uma vez pelo Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'As mensagens são traduzidas neste celular e nunca saem dele. Para isso são necessários os pacotes de idioma $language e $other, cerca de $size no total, baixados uma vez do nosso servidor.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'As mensagens são traduzidas neste computador e nunca saem dele. Para isso são necessários os pacotes de idioma $language e $other, cerca de $size no total, baixados uma vez do nosso servidor.';
   }
 
   @override

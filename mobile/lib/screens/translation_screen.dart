@@ -12,6 +12,7 @@ import '../theme.dart';
 import '../translate/downloads.dart';
 import '../translate/hub.dart';
 import '../translate/lang_names.dart';
+import '../translate/pack_words.dart';
 import '../translate/settings.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/halo_buttons.dart';
@@ -183,7 +184,7 @@ class _TranslationScreenState extends State<TranslationScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          '${l10n.translatePrivacyNoteShown} '
+                          '${packPrivacyNoteFor(packsFast)} '
                           '${l10n.translatePrivacyKeptShown}',
                           style: HaloType.sans(
                             size: 12.5,

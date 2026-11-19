@@ -8657,6 +8657,16 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Pesan diterjemahkan di ponsel ini dan tidak pernah keluar darinya. Untuk itu perlu paket bahasa $language, sekitar $size, diunduh sekali dari server kami.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Pesan diterjemahkan di komputer ini dan tidak pernah keluar darinya. Untuk itu perlu paket bahasa $language, sekitar $size, diunduh sekali dari server kami.';
+  }
+
+  @override
   String get translatePackNoLib => 'Terjemahan tidak berfungsi di ponsel ini.';
 
   @override
@@ -8698,7 +8708,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get translateNeedsWifiDesk => '“Hanya Wi-Fi” aktif, dan komputer ini tidak tersambung ke Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'Tor belum tersambung. Paket hanya diunduh lewat Tor, jadi coba lagi setelah tersambung.';
+  String get translateFailNoTor => 'Tor belum tersambung. Coba lagi setelah tersambung.';
 
   @override
   String get translateFailNetwork => 'Unduhan berhenti. Coba lagi dan unduhan lanjut dari titik terakhir.';
@@ -8741,6 +8751,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get translateDownloading => 'Mengunduh lewat Tor';
 
   @override
+  String get translateDownloadingFast => 'Mengunduh...';
+
+  @override
   String get translateLanguagesSection => 'Bahasa';
 
   @override
@@ -8775,6 +8788,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'Terjemahan terjadi di komputer ini. Tidak ada pesan yang dikirim ke mana pun untuk diterjemahkan. Mengunduh paket memberi tahu server paket mana itu. Unduhannya lewat Tor, jadi server tidak tahu siapa yang meminta.';
+
+  @override
+  String get translatePrivacyNoteFast => 'Terjemahan terjadi di ponsel ini. Tidak ada pesan yang dikirim ke mana pun untuk diterjemahkan. Mengunduh paket memberi tahu server paket mana itu. Di Cepat, paket datang langsung dari server kami. Kami melihat paket mana, dan tidak menyimpan catatan apa pun.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'Terjemahan terjadi di komputer ini. Tidak ada pesan yang dikirim ke mana pun untuk diterjemahkan. Mengunduh paket memberi tahu server paket mana itu. Di Cepat, paket datang langsung dari server kami. Kami melihat paket mana, dan tidak menyimpan catatan apa pun.';
 
   @override
   String get translateAutoInChat => 'Terjemahkan otomatis';
@@ -11034,6 +11053,16 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Pesan diterjemahkan di komputer ini dan tidak pernah keluar darinya. Untuk itu perlu paket bahasa $language dan $other, total sekitar $size, diunduh sekali lewat Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Pesan diterjemahkan di ponsel ini dan tidak pernah keluar darinya. Untuk itu perlu paket bahasa $language dan $other, total sekitar $size, diunduh sekali dari server kami.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Pesan diterjemahkan di komputer ini dan tidak pernah keluar darinya. Untuk itu perlu paket bahasa $language dan $other, total sekitar $size, diunduh sekali dari server kami.';
   }
 
   @override
