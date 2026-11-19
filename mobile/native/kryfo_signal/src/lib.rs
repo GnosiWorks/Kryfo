@@ -209,4 +209,6 @@ mod tests_fanout;
 #[cfg(test)]
 mod tests_formats;
 #[cfg(test)]
+mod tests_fuzz;
+#[cfg(test)]
 mod tests_sig;
