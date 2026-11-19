@@ -12,7 +12,7 @@ import '../theme.dart';
 import '../widgets/motion.dart' show motionStill;
 import '../widgets/press_scale.dart';
 
-/// the share screens' own ease, the mockup's cubic-bezier(.22,1,.36,1)
+/// the share screens' own ease, cubic-bezier(.22,1,.36,1)
 const kShareEase = Cubic(0.22, 1, 0.36, 1);
 const kShareBack = Cubic(0.34, 1.56, 0.64, 1);
 
@@ -368,7 +368,7 @@ class _WordTileState extends State<_WordTile>
       if (motionStill(context)) {
         _c.value = 1;
       } else {
-        // 110 ms apart, as the mockup staggers them
+        // 110 ms apart
         Future.delayed(Duration(milliseconds: 110 * widget.index), () {
           if (mounted) _c.forward(from: 0);
         });

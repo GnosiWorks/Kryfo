@@ -12178,7 +12178,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get shareSameWords => 'وہی *4 الفاظ؟*';
 
   @override
-  String get shareSameOk => 'وہی الفاظ: ان کی کاپی اسی کلید سے سائن ہے جس سے آپ کی۔';
+  String get shareSameOk => 'وہی الفاظ: ان کی کاپی اسی کلید سے دستخط شدہ ہے جس سے آپ کی۔';
 
   @override
   String get shareSameBad => 'مختلف الفاظ: ان سے کہیں کہ اسے استعمال نہ کریں اور ڈیلیٹ کر دیں۔';
@@ -12247,7 +12247,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String shareSignedSize(String size) {
-    return '$size · Kryfo کی سائن شدہ';
+    return '$size · Kryfo کی دستخط شدہ';
   }
 
   @override
@@ -12379,10 +12379,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get shareRxCompare => 'یہ *4 الفاظ* ملائیں';
 
   @override
-  String get shareRxLine => 'شیئر کرنے والے کو بھی یہی 4 الفاظ نظر آتے ہیں۔ اگر یہ ملتے ہیں تو یہ کاپی اسی کلید سے سائن ہے جس سے ان کی۔';
+  String get shareRxLine => 'شیئر کرنے والے کو بھی یہی 4 الفاظ نظر آتے ہیں۔ اگر یہ ملتے ہیں تو یہ کاپی اسی کلید سے دستخط شدہ ہے جس سے ان کی۔';
 
   @override
-  String get shareRxSigned => 'Kryfo کی سائن شدہ · F-Droid، GitHub اور kryfo.app والی کلید';
+  String get shareRxSigned => 'Kryfo کی دستخط شدہ · F-Droid، GitHub اور kryfo.app والی کلید';
 
   @override
   String get shareRxDifferent => 'مختلف الفاظ؟ استعمال نہ کریں۔ ڈیلیٹ کریں اور Kryfo دوبارہ لیں۔';
@@ -12415,7 +12415,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get shareRxCompareAgain => 'دوبارہ ملائیں';
 
   @override
-  String get shareRxRedHead => 'یہ کاپی Kryfo کی سائن شدہ نہیں';
+  String get shareRxRedHead => 'یہ کاپی Kryfo کی دستخط شدہ نہیں';
 
   @override
   String get shareRxRedLine => 'اس کے 4 الفاظ Kryfo کے نہیں ہیں۔ استعمال نہ کریں۔ ڈیلیٹ کریں اور Kryfo دوبارہ لیں۔';

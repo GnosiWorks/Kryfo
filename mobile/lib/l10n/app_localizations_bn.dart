@@ -12178,7 +12178,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get shareSameWords => 'একই *4টি শব্দ?*';
 
   @override
-  String get shareSameOk => 'একই শব্দ: তাঁদের কপি আপনার কপির মতো একই কী দিয়ে সাইন করা।';
+  String get shareSameOk => 'একই শব্দ: তাঁদের কপি আপনার কপির মতো একই চাবি দিয়ে সাইন করা।';
 
   @override
   String get shareSameBad => 'আলাদা শব্দ: তাঁদের বলুন এটি ব্যবহার না করে ডিলিট করতে।';
@@ -12379,10 +12379,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get shareRxCompare => 'এই *4টি শব্দ* মিলিয়ে নিন';
 
   @override
-  String get shareRxLine => 'যিনি শেয়ার করেছেন তিনিও একই 4টি শব্দ দেখছেন। মিললে এই কপি তাঁর কপির মতো একই কী দিয়ে সাইন করা।';
+  String get shareRxLine => 'যিনি শেয়ার করেছেন তিনিও একই 4টি শব্দ দেখছেন। মিললে এই কপি তাঁর কপির মতো একই চাবি দিয়ে সাইন করা।';
 
   @override
-  String get shareRxSigned => 'Kryfo-র সাইন করা · F-Droid, GitHub আর kryfo.app-এর একই কী';
+  String get shareRxSigned => 'Kryfo-র সাইন করা · F-Droid, GitHub আর kryfo.app-এর একই চাবি';
 
   @override
   String get shareRxDifferent => 'আলাদা শব্দ? ব্যবহার করবেন না। ডিলিট করে আবার Kryfo নিন।';

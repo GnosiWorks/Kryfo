@@ -12029,7 +12029,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String sharePickFoot(String version, String size) {
-    return 'Kryfo $version · $size · برای گوشی‌های Android. آیفون فقط از App Store نصب می‌کند.';
+    return 'Kryfo ⁨$version⁩ · ⁨$size⁩ · برای گوشی‌های Android. آیفون فقط از App Store نصب می‌کند.';
   }
 
   @override
@@ -12108,7 +12108,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareOrOpen(String link) {
-    return 'یا باز کنید: $link';
+    return 'یا باز کنید: ⁨$link⁩';
   }
 
   @override
@@ -12179,8 +12179,8 @@ class AppLocalizationsFa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString نفر آن را از شما گرفتند.',
-      one: '$countString نفر آن را از شما گرفت.',
+      other: '⁨$countString⁩ نفر آن را از شما گرفتند.',
+      one: '⁨$countString⁩ نفر آن را از شما گرفت.',
     );
     return '$_temp0 از آن‌ها بخواهید پیش از استفاده ۴ واژه را بررسی کنند.';
   }
@@ -12229,7 +12229,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareSignedSize(String size) {
-    return '$size · امضاشده توسط Kryfo';
+    return '⁨$size⁩ · امضاشده توسط Kryfo';
   }
 
   @override
@@ -12255,7 +12255,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareCopyingTo(String place) {
-    return 'در حال کپی Kryfo روی $place';
+    return 'در حال کپی Kryfo روی ⁨$place⁩';
   }
 
   @override
@@ -12263,7 +12263,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareSavedTo(String place) {
-    return 'ذخیره شد روی *$place*';
+    return 'ذخیره شد روی *⁨$place⁩*';
   }
 
   @override
@@ -12271,12 +12271,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareNoSpace(String place) {
-    return 'جای کافی روی $place نیست';
+    return 'جای کافی روی ⁨$place⁩ نیست';
   }
 
   @override
   String shareNoSpaceLine(String need, String free) {
-    return 'Kryfo آنجا $need لازم دارد. $free آزاد است.';
+    return 'Kryfo آنجا ⁨$need⁩ لازم دارد. ⁨$free⁩ آزاد است.';
   }
 
   @override
@@ -12290,12 +12290,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareNoteTitle(String version) {
-    return 'Kryfo $version برای Android';
+    return 'Kryfo ⁨$version⁩ برای Android';
   }
 
   @override
   String shareNoteHow(String file) {
-    return '$file را نصب کنید، سپس بازش کنید. Kryfo بار اول ۴ واژه نشان می‌دهد. باید این‌ها باشند:';
+    return '⁨$file⁩ را نصب کنید، سپس بازش کنید. Kryfo بار اول ۴ واژه نشان می‌دهد. باید این‌ها باشند:';
   }
 
   @override
@@ -12303,7 +12303,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareWordsSaid(String words) {
-    return '۴ واژه: $words';
+    return '۴ واژه: ⁨$words⁩';
   }
 
   @override
@@ -12311,12 +12311,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String sharePageDownload(String size) {
-    return 'دانلود Kryfo · $size';
+    return 'دانلود Kryfo · ⁨$size⁩';
   }
 
   @override
   String sharePageOlder(String size) {
-    return 'برای گوشی‌های قدیمی‌تر · $size';
+    return 'برای گوشی‌های قدیمی‌تر · ⁨$size⁩';
   }
 
   @override
@@ -12345,7 +12345,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String sharePageVerifier(String start, String end) {
-    return 'AppVerifier دارید؟ اثر انگشت با $start شروع و با $end تمام می‌شود.';
+    return 'AppVerifier دارید؟ اثر انگشت با ⁨$start⁩ شروع و با ⁨$end⁩ تمام می‌شود.';
   }
 
   @override
@@ -12404,6 +12404,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareRxRedCard(String words) {
-    return 'واژه‌های Kryfo این‌هاست: $words، روی هر نسخه از F-Droid، GitHub و kryfo.app.';
+    return 'واژه‌های Kryfo این‌هاست: ⁨$words⁩، روی هر نسخه از F-Droid، GitHub و kryfo.app.';
   }
 }

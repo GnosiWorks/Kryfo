@@ -154,6 +154,7 @@ class ShareSession extends ChangeNotifier {
   /// makes the wi-fi, or asks for the person's own hotspot where the phone
   /// can't. a new start makes a new link
   Future<void> begin() async {
+    await _settle();
     final run = ++_run;
     _set(() {
       step = ShareStep.starting;
@@ -287,14 +288,20 @@ class ShareSession extends ChangeNotifier {
   Future<void> leave(StopWhy w) => _end(w, grace);
 
   Future<void> _end(StopWhy w, Duration g) async {
-    _run++;
-    _watch?.cancel();
     if (!_sharing) {
+      // their own hotspot's step shares nothing yet: it keeps waiting
       if (step == ShareStep.join || step == ShareStep.starting) {
         await cancel();
+        // the wi-fi went (the lock, or android): its qr goes with it
+        _set(() {
+          why = w;
+          step = ShareStep.stopped;
+        });
       }
       return;
     }
+    _run++;
+    _watch?.cancel();
     _sharing = false;
     _poll?.cancel();
     final last = await server.status();
@@ -308,18 +315,33 @@ class ShareSession extends ChangeNotifier {
     });
     await platform.keepScreenOn(false);
     // a running download keeps the wi-fi until it ends or the grace does
-    unawaited(_windDown(g));
+    _cut = false;
+    _winding = _windDown(g, own);
   }
 
-  Future<void> _windDown(Duration g) async {
+  Future<void>? _winding;
+  // a new start cuts a grace still running short
+  bool _cut = false;
+
+  Future<void> _windDown(Duration g, bool ownHotspot) async {
     final until = DateTime.now().add(g + const Duration(seconds: 2));
-    while (DateTime.now().isBefore(until)) {
+    while (!_cut && DateTime.now().isBefore(until)) {
       final s = await server.status();
       if (s.down) break;
       await Future.delayed(const Duration(milliseconds: 500));
     }
     await server.stop(drop: true);
-    if (!own) await platform.stopHotspot();
+    if (!ownHotspot) await platform.stopHotspot();
+    _winding = null;
+  }
+
+  // the last share's grace ends before a new one starts, so its wind-down
+  // never stops the new server or the new wi-fi
+  Future<void> _settle() async {
+    final w = _winding;
+    if (w == null) return;
+    _cut = true;
+    await w;
   }
 
   /// the decoy came up or the app is wiped: everything goes now

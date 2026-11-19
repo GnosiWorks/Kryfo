@@ -463,14 +463,16 @@ class _Page extends StatelessWidget {
             style: urlStyle,
             children: [
               TextSpan(text: before),
+              // the address reads left to right in every language
               TextSpan(
-                text: link.typed,
+                text: '\u2066${link.typed}',
                 style: urlStyle,
                 children: [
                   TextSpan(
                     text: link.short,
                     style: urlStyle.copyWith(color: HaloColors.amberText),
                   ),
+                  const TextSpan(text: '\u2069'),
                 ],
               ),
               TextSpan(text: after),

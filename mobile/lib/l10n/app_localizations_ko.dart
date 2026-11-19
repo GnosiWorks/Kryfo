@@ -11940,7 +11940,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareNoKryfoYet => '아직 Kryfo가 없나요?';
 
   @override
-  String get shareGiveOffline => '오프라인으로, 폰에서 폰으로 건네요';
+  String get shareGiveOffline => '오프라인으로, 휴대폰에서 휴대폰으로 건네요';
 
   @override
   String get sharePickTitle => 'Kryfo 공유';
@@ -11955,16 +11955,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareHow => '방법';
 
   @override
-  String get sharePhoneToPhone => '폰에서 폰으로';
+  String get sharePhoneToPhone => '휴대폰에서 휴대폰으로';
 
   @override
   String get shareBest => '추천';
 
   @override
-  String get sharePhoneHint => '내 폰이 작은 Wi-Fi를 만들어요. 상대가 스캔하고 내려받아요.';
+  String get sharePhoneHint => '내 휴대폰이 작은 Wi-Fi를 만들어요. 상대가 스캔하고 다운로드해요.';
 
   @override
-  String get sharePhoneHintOwn => '핫스팟을 켜세요. 상대가 스캔하고 내려받아요.';
+  String get sharePhoneHintOwn => '핫스팟을 켜세요. 상대가 스캔하고 다운로드해요.';
 
   @override
   String get shareSendFileHint => 'Quick Share, 블루투스 또는 다른 앱';
@@ -11983,7 +11983,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String sharePickFoot(String version, String size) {
-    return 'Kryfo $version · $size · Android 폰용. iPhone은 App Store에서만 설치할 수 있어요.';
+    return 'Kryfo $version · $size · Android 휴대폰용. iPhone은 App Store에서만 설치할 수 있어요.';
   }
 
   @override
@@ -11995,13 +11995,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shareStepOneTheirs => '2단계 중 1단계 · 상대 폰';
+  String get shareStepOneTheirs => '2단계 중 1단계 · 상대 휴대폰';
 
   @override
   String get shareMakingWifi => '작은 Wi-Fi를 만드는 중';
 
   @override
-  String get shareMakingWifiLine => '이 폰과 상대 폰만 쓰는 거예요. 몇 초면 돼요.';
+  String get shareMakingWifiLine => '이 휴대폰과 상대 휴대폰만 쓰는 거예요. 몇 초면 돼요.';
 
   @override
   String get shareScanToJoin => '스캔해서 내 Wi-Fi에 연결';
@@ -12016,10 +12016,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sharePassword => '비밀번호';
 
   @override
-  String get shareOnlyTheseTwo => '이 폰과 상대 폰만 쓰는 거예요. 인터넷에는 연결되어 있지 않아요.';
+  String get shareOnlyTheseTwo => '이 휴대폰과 상대 휴대폰만 쓰는 거예요. 인터넷에는 연결되어 있지 않아요.';
 
   @override
-  String get shareLeftWifi => '이걸 위해 폰이 원래 Wi-Fi 연결을 끊었어요. 공유를 멈출 때까지 Kryfo는 모바일 데이터를 써요.';
+  String get shareLeftWifi => '이걸 위해 휴대폰이 원래 Wi-Fi 연결을 끊었어요. 공유를 멈출 때까지 Kryfo는 모바일 데이터를 써요.';
 
   @override
   String get shareTheyreConnected => '상대가 연결했어요';
@@ -12055,10 +12055,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareStepTwo => '2단계 중 2단계 · 상대 카메라';
 
   @override
-  String get shareScanToDownload => '스캔해서 내려받기';
+  String get shareScanToDownload => '스캔해서 다운로드';
 
   @override
-  String get shareQrPageLabel => 'Kryfo 내려받기 QR 코드';
+  String get shareQrPageLabel => 'Kryfo 다운로드 QR 코드';
 
   @override
   String shareOrOpen(String link) {
@@ -12073,7 +12073,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '건 내려받기 완료',
+      other: '건 다운로드 완료',
     );
     return '$_temp0';
   }
@@ -12085,7 +12085,7 @@ class AppLocalizationsKo extends AppLocalizations {
     final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
-    return '내려받는 중 · $doneString / $totalString MB';
+    return '다운로드 중 · $doneString / $totalString MB';
   }
 
   @override
@@ -12141,10 +12141,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDoneOwn => '공유가 꺼졌어요. 핫스팟은 아직 켜져 있으니 다 쓰면 꺼 주세요.';
 
   @override
-  String get shareNothingKept => '누가 내려받았는지는 아무것도 남지 않아요.';
+  String get shareNothingKept => '누가 다운로드했는지는 아무것도 남지 않아요.';
 
   @override
-  String get shareWifiOffKept => '작은 Wi-Fi가 다시 꺼졌어요. 누가 내려받았는지는 아무것도 남지 않아요.';
+  String get shareWifiOffKept => '작은 Wi-Fi가 다시 꺼졌어요. 누가 다운로드했는지는 아무것도 남지 않아요.';
 
   @override
   String get shareShowMyQr => '내 QR 보여주고 추가받기';
@@ -12153,16 +12153,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareStopped => '공유를 멈췄어요';
 
   @override
-  String get shareStoppedZero => '이번에는 아무도 내려받지 않았어요. 작은 Wi-Fi가 다시 꺼졌어요.';
+  String get shareStoppedZero => '이번에는 아무도 다운로드하지 않았어요. 작은 Wi-Fi가 다시 꺼졌어요.';
 
   @override
-  String get shareStoppedZeroOwn => '이번에는 아무도 내려받지 않았어요. 핫스팟은 아직 켜져 있어요. 원할 때 설정에서 꺼 주세요.';
+  String get shareStoppedZeroOwn => '이번에는 아무도 다운로드하지 않았어요. 핫스팟은 아직 켜져 있어요. 원할 때 설정에서 꺼 주세요.';
 
   @override
-  String get shareStoppedLeft => '공유 화면을 떠나서 Kryfo가 공유를 멈췄어요. 진행 중이던 내려받기는 2분 동안 마칠 수 있었어요.';
+  String get shareStoppedLeft => '공유 화면을 떠나서 Kryfo가 공유를 멈췄어요. 진행 중이던 다운로드는 2분 동안 마칠 수 있었어요.';
 
   @override
-  String get shareStoppedLock => 'Kryfo가 잠겨서 공유를 멈췄어요. 진행 중이던 내려받기는 2분 동안 마칠 수 있었어요.';
+  String get shareStoppedLock => 'Kryfo가 잠겨서 공유를 멈췄어요. 진행 중이던 다운로드는 2분 동안 마칠 수 있었어요.';
 
   @override
   String get shareStoppedGuess => '누군가 잘못된 링크를 너무 많이 시도해서 안전을 위해 Kryfo가 멈췄어요. 다시 시작하면 새 코드가 생겨요.';
@@ -12171,7 +12171,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareStartAgain => '다시 시작';
 
   @override
-  String get shareFailedHead => '폰이 Wi-Fi를 시작하지 않았어요';
+  String get shareFailedHead => '휴대폰이 Wi-Fi를 시작하지 않았어요';
 
   @override
   String get shareFailedLine => '핫스팟이나 다른 Wi-Fi 공유가 이미 켜져 있으면 이렇게 돼요. 끄고 다시 시도하세요.';
@@ -12263,19 +12263,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String sharePageDownload(String size) {
-    return 'Kryfo 내려받기 · $size';
+    return 'Kryfo 다운로드 · $size';
   }
 
   @override
   String sharePageOlder(String size) {
-    return '오래된 폰용 · $size';
+    return '오래된 휴대폰용 · $size';
   }
 
   @override
-  String get sharePageForAndroid => 'Android 폰용';
+  String get sharePageForAndroid => 'Android 휴대폰용';
 
   @override
-  String get sharePageForAndroidNewer => 'Android 폰용. 이 파일은 최신 폰용이에요. 오래된 폰에서 ‘앱이 설치되지 않았습니다’라고 나오면 나중에 kryfo.app이나 F-Droid에서 Kryfo를 받으세요.';
+  String get sharePageForAndroidNewer => 'Android 휴대폰용. 이 파일은 최신 휴대폰용이에요. 오래된 휴대폰에서 ‘앱이 설치되지 않았습니다’라고 나오면 나중에 kryfo.app이나 F-Droid에서 Kryfo를 받으세요.';
 
   @override
   String get sharePageThen => '그다음';
@@ -12301,7 +12301,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get sharePageIosA => '이 페이지에는 Android 폰용 Kryfo가 있어요.';
+  String get sharePageIosA => '이 페이지에는 Android 휴대폰용 Kryfo가 있어요.';
 
   @override
   String get sharePageIosB => 'iPhone은 App Store에서만 앱을 설치할 수 있어요.';

@@ -12119,7 +12119,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareSameWords => 'တူညီသော *စကားလုံး 4 လုံးလား။*';
 
   @override
-  String get shareSameOk => 'စကားလုံး တူသည်- သူတို့၏ မိတ္တူကို သင့်ဟာနှင့် တူညီသော ကီးဖြင့် လက်မှတ်ထိုးထားသည်။';
+  String get shareSameOk => 'စကားလုံး တူသည်- သူတို့၏ မိတ္တူကို သင့်ဟာနှင့် တူညီသော သော့ဖြင့် လက်မှတ်ထိုးထားသည်။';
 
   @override
   String get shareSameBad => 'စကားလုံး မတူပါ- မသုံးဘဲ ဖျက်ပစ်ရန် ပြောပါ။';
@@ -12319,10 +12319,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareRxCompare => 'ဤ *စကားလုံး 4 လုံး* ကို တိုက်ကြည့်ပါ';
 
   @override
-  String get shareRxLine => 'မျှဝေသူသည်လည်း တူညီသော စကားလုံး 4 လုံးကို မြင်သည်။ ကိုက်ညီပါက ဤမိတ္တူကို သူ့ဟာနှင့် တူညီသော ကီးဖြင့် လက်မှတ်ထိုးထားသည်။';
+  String get shareRxLine => 'မျှဝေသူသည်လည်း တူညီသော စကားလုံး 4 လုံးကို မြင်သည်။ ကိုက်ညီပါက ဤမိတ္တူကို သူ့ဟာနှင့် တူညီသော သော့ဖြင့် လက်မှတ်ထိုးထားသည်။';
 
   @override
-  String get shareRxSigned => 'Kryfo လက်မှတ်ထိုးထားသည် · F-Droid၊ GitHub နှင့် kryfo.app နှင့် တူညီသော ကီး';
+  String get shareRxSigned => 'Kryfo လက်မှတ်ထိုးထားသည် · F-Droid၊ GitHub နှင့် kryfo.app နှင့် တူညီသော သော့';
 
   @override
   String get shareRxDifferent => 'စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပြီး Kryfo ကို ပြန်ယူပါ။';

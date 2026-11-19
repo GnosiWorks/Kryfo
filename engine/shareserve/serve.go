@@ -60,6 +60,9 @@ type Config struct {
 	MaxBad      int           `json:"maxBad"`
 }
 
+// the least a resumed download carries to count as one
+const minResume = 1 << 20
+
 const (
 	defIdle     = 10 * time.Minute
 	defParallel = 4
@@ -437,14 +440,16 @@ func (s *Server) file(w http.ResponseWriter, r *http.Request, f File) {
 	}
 	h.Set("Content-Type", mime)
 	h.Set("Content-Disposition", `attachment; filename="`+safeName(f.Name)+`"`)
-	rd := &counting{f: fh, s: s, d: d}
+	rd := &counting{f: fh, s: s, d: d, start: -1}
 	cw := &watchWriter{ResponseWriter: w}
 	http.ServeContent(cw, r, "", time.Time{}, rd)
 	s.mu.Lock()
 	delete(s.active, d)
 	// one person counts once: only the answer that carried the file's last
-	// byte through, so a resumed or split download is never two
-	if r.Method == http.MethodGet && cw.err == nil && cw.status < 300 && rd.pos == d.size && d.size > 0 {
+	// byte through, so a resumed or split download is never two. a tail
+	// asked for on its own (a suffix range) is not a download
+	whole := rd.start == 0 || rd.pos-rd.start >= minResume
+	if r.Method == http.MethodGet && cw.err == nil && cw.status < 300 && rd.pos == d.size && d.size > 0 && whole {
 		s.served++
 	}
 	s.mu.Unlock()
@@ -465,13 +470,17 @@ func safeName(n string) string {
 }
 
 type counting struct {
-	f   *os.File
-	s   *Server
-	d   *download
-	pos int64
+	f     *os.File
+	s     *Server
+	d     *download
+	pos   int64
+	start int64
 }
 
 func (c *counting) Read(p []byte) (int, error) {
+	if c.start < 0 {
+		c.start = c.pos
+	}
 	n, err := c.f.Read(p)
 	c.pos += int64(n)
 	c.s.mu.Lock()

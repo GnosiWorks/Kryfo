@@ -366,4 +366,39 @@ void main() {
       matchesGoldenFile('goldens/share_pick_rtl.png'),
     );
   });
+
+  testWidgets('page, arabic', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    setL10nLocale(const Locale('ar'));
+    addTearDown(() => setL10nLocale(const Locale('en')));
+    final pf = FakeSharePlatform();
+    final sv = FakeShareServer();
+    final s = ShareSession(
+      platform: pf,
+      server: sv,
+      pack: testPack(),
+      poll: const Duration(days: 1),
+      grace: Duration.zero,
+      minStarting: Duration.zero,
+    );
+    await t.runAsync(() async {
+      await s.begin();
+      await s.connected();
+    });
+    await t.pumpWidget(
+      app(
+        ShareFlowScreen(pack: testPack(), session: s),
+        locale: const Locale('ar'),
+      ),
+    );
+    await t.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/share_page_rtl.png'),
+    );
+    await t.pumpWidget(const SizedBox());
+    s.dispose();
+  });
 }

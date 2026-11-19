@@ -244,7 +244,7 @@ func TestPageLanguage(t *testing.T) {
 }
 
 func TestFileDownloadCountsOnce(t *testing.T) {
-	f := newFixture(t, 300_000)
+	f := newFixture(t, 3_000_000)
 	s := start(t, cfg(f))
 	resp, body := get(t, url(s, s.Long, "/f/arm64"), nil)
 	if resp.StatusCode != 200 || !bytes.Equal(body, f.data) {
@@ -274,6 +274,11 @@ func TestFileDownloadCountsOnce(t *testing.T) {
 	}
 	if s.Status().Served != 2 {
 		t.Fatalf("served %d", s.Status().Served)
+	}
+	// the last byte alone is no download
+	resp, _ = get(t, url(s, s.Short, "/f/arm64"), map[string]string{"Range": "bytes=-1"})
+	if resp.StatusCode != 206 || s.Status().Served != 2 {
+		t.Fatalf("suffix range %d served %d", resp.StatusCode, s.Status().Served)
 	}
 	// a head asks the size only
 	req, _ := http.NewRequest("HEAD", url(s, s.Short, "/f/arm64"), nil)

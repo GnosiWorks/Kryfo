@@ -57,6 +57,7 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
         private const val TETHER_CHANGED = "android.net.conn.TETHER_STATE_CHANGED"
         private const val EXTRA_TETHERED = "tetherArray"
         private const val EXTRA_LOCAL_ONLY = "localOnlyArray"
+        private const val EXTRA_LOCAL_ONLY_NEW = "android.net.extra.ACTIVE_LOCAL_ONLY"
         private const val AP_CHANGED = "android.net.wifi.WIFI_AP_STATE_CHANGED"
         private const val EXTRA_AP_STATE = "wifi_state"
         private const val EXTRA_AP_IFACE = "wifi_ap_interface_name"
@@ -239,13 +240,25 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
     }
 
     // the interfaces android says it shares on: local-only, or tethered
-    private fun sharedIfaces(ctx: Context, key: String): List<String> {
+    private fun sharedIfaces(ctx: Context, vararg keys: String): List<String> {
         val i = try {
             ContextCompat.registerReceiver(ctx, null, IntentFilter(TETHER_CHANGED), ContextCompat.RECEIVER_EXPORTED)
         } catch (e: Exception) {
             null
         } ?: return emptyList()
-        return i.getStringArrayListExtra(key) ?: emptyList()
+        return keys.flatMap { i.getStringArrayListExtra(it) ?: emptyList() }
+    }
+
+    // interfaces the phone itself goes out on (its wi-fi, mobile data, a
+    // vpn): a share never binds there
+    @Suppress("DEPRECATION")
+    private fun outbound(ctx: Context): Set<String> {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return emptySet()
+        return try {
+            cm.allNetworks.mapNotNull { cm.getLinkProperties(it)?.interfaceName }.toSet()
+        } catch (e: Exception) {
+            emptySet()
+        }
     }
 
     private fun startHotspot(ctx: Context, result: MethodChannel.Result) {
@@ -298,10 +311,11 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
     }
 
     private fun findIp(ctx: Context, before: Map<String, String>, tries: Int, done: (String?) -> Unit) {
-        val named = sharedIfaces(ctx, EXTRA_LOCAL_ONLY)
+        val named = sharedIfaces(ctx, EXTRA_LOCAL_ONLY_NEW, EXTRA_LOCAL_ONLY)
         val now = ipv4s()
+        val out = outbound(ctx)
         val ip = named.firstNotNullOfOrNull { now[it] }
-            ?: now.entries.firstOrNull { (n, a) -> before[n] != a }?.value
+            ?: now.entries.firstOrNull { (n, a) -> before[n] != a && n !in out }?.value
         if (ip != null || tries >= 25) return done(ip)
         main.postDelayed({ findIp(ctx, before, tries + 1, done) }, 200)
     }
@@ -317,7 +331,8 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
     // the person's own hotspot (android 12 and older, or no small wi-fi):
     // its address once it's on, read without a location permission
     private fun userHotspot(ctx: Context): String? {
-        val now = ipv4s()
+        val out = outbound(ctx)
+        val now = ipv4s().filterKeys { it !in out }
         val tethered = sharedIfaces(ctx, EXTRA_TETHERED)
         tethered.firstNotNullOfOrNull { now[it] }?.let { return it }
         val ap = try {
