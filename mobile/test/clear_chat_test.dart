@@ -27,6 +27,7 @@ import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/translate/settings.dart' show DbTranslateStore;
+import 'package:kryfo/twin_triggers.dart' show kTwinTriggers;
 import 'package:kryfo/typing.dart';
 import 'package:kryfo/voice/transcript_store.dart' show DbVoiceTxStore;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -582,6 +583,21 @@ void main() {
       raw = await db.open();
       await DbVoiceTxStore(() async => raw).kept(_gid);
       await DbTranslateStore(() async => raw).kept(_gid);
+      // each made again in today's shape, so the next open writes nothing
+      for (final name in before.keys) {
+        final sql =
+            (await raw.rawQuery(
+                  'SELECT sql FROM sqlite_master WHERE name = ?',
+                  [name],
+                )).single['sql']
+                as String;
+        final want = kTwinTriggers[name]!;
+        expect(
+          sql.endsWith(want.substring(want.indexOf(name) + name.length)),
+          isTrue,
+          reason: name,
+        );
+      }
 
       await row('p1', now - 30 * _min, group: _gid, peer: _eve);
       await row('p1', now - 30 * _min);

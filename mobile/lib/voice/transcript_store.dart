@@ -198,7 +198,11 @@ class DbVoiceTxStore implements VoiceTxStore {
     await b.commit(
       noResult: true,
     ); // a file made before: its trigger takes this chat's alone
-    await twinTriggersAtOpen(d, const ['voice_tx_gone']);
+    try {
+      await twinTriggersAtOpen(d, const ['voice_tx_gone']);
+    } catch (_) {
+      // the older one goes on until the next open: never the store with it
+    }
   }
 
   static Future<String?> _get(Database d, String k) async {

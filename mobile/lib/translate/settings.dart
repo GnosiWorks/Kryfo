@@ -272,7 +272,11 @@ class DbTranslateStore implements TranslateStore {
     await b.commit(
       noResult: true,
     ); // a file made before: its trigger takes this chat's alone
-    await twinTriggersAtOpen(d, const ['translate_kept_gone']);
+    try {
+      await twinTriggersAtOpen(d, const ['translate_kept_gone']);
+    } catch (_) {
+      // the older one goes on until the next open: never the store with it
+    }
   }
 
   static Future<String?> _get(Database d, String k) async {
