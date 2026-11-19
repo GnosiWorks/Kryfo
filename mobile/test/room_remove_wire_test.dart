@@ -135,4 +135,24 @@ void main() {
     expect(_e('u1'), h);
     expect(_e('u2'), isNot(h));
   });
+
+  test('a control with fields of the wrong kind reads, never throws', () {
+    for (final bad in <Map<String, Object?>>[
+      {'t': 'add', 'n': false},
+      {'t': 5, 'm': ['a']},
+      {'t': 'rename', 'n': ['x']},
+    ]) {
+      expect(() => GroupControl.fromWire(bad), returnsNormally, reason: '$bad');
+    }
+    final env = unwrapMessage(
+      '$kEnvelopePrefix${jsonEncode({
+        'm': 'hi',
+        'u': 'u1',
+        'g': 'g1',
+        'gc': {'t': 'add', 'n': false},
+      })}',
+    );
+    expect(env.message, 'hi');
+    expect(env.groupId, 'g1');
+  });
 }

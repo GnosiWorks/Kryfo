@@ -192,6 +192,9 @@ void main() {
       'kryfo://share?v=4&i=${base64.encode(b)}',
       'kryfo://share?v=4&i=',
       'kryfo://share?v=4&i=a${i.substring(1)} x',
+      '$l#',
+      '$l#x',
+      'kryfo://share?i=$i&v=4',
     ]) {
       expect(inviteOfLink(bad), isNull, reason: bad);
     }
