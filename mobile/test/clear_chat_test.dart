@@ -448,7 +448,15 @@ void main() {
         written: [now - 40 * _min],
         reached: [(from: now - 41 * _min, until: now - 39 * _min)],
       );
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      // the receipts go out unawaited: waited for, however slow the host
+      for (
+        var i = 0;
+        i < 250 &&
+            (io.ticksFor('stepped').isEmpty || io.ticksFor('held').isEmpty);
+        i++
+      ) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
       expect(await uids(), isEmpty);
       expect(io.ticksFor('stepped'), isNotEmpty);
       expect(io.ticksFor('held'), isNotEmpty);
