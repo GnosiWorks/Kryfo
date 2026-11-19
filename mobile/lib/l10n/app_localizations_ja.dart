@@ -8618,7 +8618,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String translateNotAvailable(String language) {
-    return '$languageの翻訳にはまだ対応していません';
+    return '$languageの翻訳はまだ利用できません';
   }
 
   @override

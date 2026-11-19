@@ -2451,7 +2451,7 @@
   "translateBarHide": "এই চ্যাটে লুকান",
   "translateWorking": "অনুবাদ হচ্ছে…",
   "translateFailed": "অনুবাদ করা গেল না",
-  "translateNotAvailable": "{language}-এর অনুবাদ এখনও উপলব্ধ নেই",
+  "translateNotAvailable": "{language}-এর জন্য অনুবাদ এখনও পাওয়া যায় না",
   "translateFrom": "{language} থেকে অনুবাদ করা",
   "translateLangZh": "চীনা",
   "translatePackTitle": "এই ফোনে {language} অনুবাদ করুন",

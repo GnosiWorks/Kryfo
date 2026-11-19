@@ -8618,7 +8618,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String translateNotAvailable(String language) {
-    return '$language အတွက် ဘာသာပြန်ချက် မရရှိနိုင်သေးပါ';
+    return '$language အတွက် ဘာသာပြန်ခြင်း မရရှိနိုင်သေးပါ';
   }
 
   @override

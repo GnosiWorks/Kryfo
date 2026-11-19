@@ -8669,7 +8669,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String translateNotAvailable(String language) {
-    return '$language-এর অনুবাদ এখনও উপলব্ধ নেই';
+    return '$language-এর জন্য অনুবাদ এখনও পাওয়া যায় না';
   }
 
   @override
