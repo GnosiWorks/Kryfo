@@ -468,6 +468,18 @@ void main() {
     await settle(t);
   }
 
+  // the copies are shredded on their own once the share ends: wait for
+  // that, not a fixed time
+  Future<bool> allGone(WidgetTester t) async {
+    for (var i = 0; i < 500 && !android.allGone(); i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await t.pump();
+    }
+    return android.allGone();
+  }
+
   void nothingSent() {
     expect(mem.rows('messages'), isEmpty);
     expect(db.saved, isEmpty);
@@ -501,7 +513,7 @@ void main() {
     await settle(t);
     expect(find.byType(MediaSendScreen), findsNothing);
     nothingSent();
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -556,7 +568,7 @@ void main() {
     await t.tap(find.byTooltip(l10n.commonBack).last);
     await settle(t);
     nothingSent();
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -574,7 +586,7 @@ void main() {
     expect(find.text(l10n.shareSendFile), findsNothing);
     nothingSent();
     expect(android.copies, hasLength(2));
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -589,7 +601,7 @@ void main() {
     await t.tap(find.text(l10n.chatSendIt));
     await settle(t, 100);
     expect(db.saved, ['a.pdf']);
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -609,7 +621,7 @@ void main() {
     await t.tap(find.text(l10n.docSendAsItIs));
     await settle(t, 100);
     expect(db.saved, ['a.pdf']);
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -626,7 +638,7 @@ void main() {
     await t.tap(find.text(l10n.commonCancel).last);
     await settle(t, 100);
     nothingSent();
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -638,7 +650,7 @@ void main() {
     await t.tap(find.text(l10n.commonCancel));
     await settle(t, 20);
     nothingSent();
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -725,7 +737,7 @@ void main() {
     expect(SharedInbox.takenCount, 2);
     lockState.lock();
     await settle(t, 60);
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     expect(SharedInbox.takenCount, 0);
     nothingSent();
     await devClose(t);
@@ -881,7 +893,7 @@ void main() {
     expect(find.byType(MediaSendScreen), findsOneWidget);
     await t.tap(find.byTooltip(l10n.commonBack).last);
     await settle(t, 20);
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -951,7 +963,7 @@ void main() {
     // two copies to shred, a few disk turns each
     await settle(t, 60);
     nothingSent();
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -1049,7 +1061,10 @@ void main() {
     ]);
     expect(SharedInbox.waits('everyday|$_amber'), isTrue);
     lockState.lock();
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    // the shred runs on its own after the lock: wait for it
+    for (var i = 0; i < 500 && dir.existsSync(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
     expect(SharedInbox.waits('everyday|$_amber'), isFalse);
     expect(dir.existsSync(), isFalse);
     expect(mine.existsSync(), isTrue);
@@ -1095,7 +1110,7 @@ void main() {
     await t.tap(find.text(l10n.docSendAsItIs));
     await settle(t, 100);
     expect(db.saved, ['b.jfif']);
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
@@ -1111,7 +1126,7 @@ void main() {
     await t.tap(find.text(l10n.commonCancel).last);
     await settle(t, 100);
     nothingSent();
-    expect(android.allGone(), isTrue);
+    expect(await allGone(t), isTrue);
     await devClose(t);
   });
 
