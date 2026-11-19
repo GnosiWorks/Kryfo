@@ -142,9 +142,10 @@ func translateCatalog() string {
 	return jsonStr(out)
 }
 
-// start fetching lang's bundle into dir from the pinned mirror, the only
-// host there is. "ok" when it runs (or already ran), "error: ..." when it
-// could not start. progress is polled with HaloTranslateProgress.
+// start fetching lang's bundle into dir from the pinned mirror: its onion,
+// or on fast its clearnet copy first. "ok" when it runs (or already ran),
+// "error: ..." when it could not start. progress is polled with
+// HaloTranslateProgress.
 //
 //export HaloTranslateFetch
 func HaloTranslateFetch(cLang, cDir *C.char) *C.char {
