@@ -8668,6 +8668,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get translateFailed => 'ترجمہ نہیں ہو سکا';
 
   @override
+  String translateNotAvailable(String language) {
+    return '$language کے لیے ترجمہ ابھی دستیاب نہیں';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '$language سے ترجمہ شدہ';
   }

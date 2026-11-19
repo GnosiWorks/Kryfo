@@ -8617,6 +8617,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateFailed => '번역할 수 없어요';
 
   @override
+  String translateNotAvailable(String language) {
+    return '$language 번역은 아직 지원되지 않아요';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '$language에서 번역됨';
   }

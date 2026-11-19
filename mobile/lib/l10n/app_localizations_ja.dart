@@ -8617,6 +8617,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get translateFailed => '翻訳できませんでした';
 
   @override
+  String translateNotAvailable(String language) {
+    return '$languageの翻訳にはまだ対応していません';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '$languageから翻訳';
   }

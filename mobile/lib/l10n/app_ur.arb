@@ -2451,6 +2451,7 @@
   "translateBarHide": "اس چیٹ میں چھپائیں",
   "translateWorking": "ترجمہ ہو رہا ہے…",
   "translateFailed": "ترجمہ نہیں ہو سکا",
+  "translateNotAvailable": "{language} کے لیے ترجمہ ابھی دستیاب نہیں",
   "translateFrom": "{language} سے ترجمہ شدہ",
   "translateLangZh": "چینی",
   "translatePackTitle": "اس فون پر {language} کا ترجمہ کریں",

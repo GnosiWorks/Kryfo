@@ -2451,6 +2451,7 @@
   "translateBarHide": "このチャットでは隠す",
   "translateWorking": "翻訳中…",
   "translateFailed": "翻訳できませんでした",
+  "translateNotAvailable": "{language}の翻訳にはまだ対応していません",
   "translateFrom": "{language}から翻訳",
   "translateLangZh": "中国語",
   "translatePackTitle": "このスマホで{language}を翻訳",

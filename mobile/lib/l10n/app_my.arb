@@ -2451,6 +2451,7 @@
   "translateBarHide": "ဤချတ်တွင် ဖုံးရန်",
   "translateWorking": "ဘာသာပြန်နေသည်…",
   "translateFailed": "ဘာသာမပြန်နိုင်ပါ",
+  "translateNotAvailable": "{language} အတွက် ဘာသာပြန်ချက် မရရှိနိုင်သေးပါ",
   "translateFrom": "{language} မှ ဘာသာပြန်ထားသည်",
   "translateLangZh": "တရုတ်",
   "translatePackTitle": "ဤဖုန်းပေါ်တွင် {language} ကို ဘာသာပြန်ရန်",

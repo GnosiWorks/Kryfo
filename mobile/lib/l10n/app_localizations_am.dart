@@ -8668,6 +8668,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get translateFailed => 'መተርጎም አልተቻለም';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'ለ$language ትርጉም ገና አይገኝም';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'ከ$language የተተረጎመ';
   }

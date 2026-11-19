@@ -8668,6 +8668,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get translateFailed => 'অনুবাদ করা গেল না';
 
   @override
+  String translateNotAvailable(String language) {
+    return '$language-এর অনুবাদ এখনও উপলব্ধ নেই';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '$language থেকে অনুবাদ করা';
   }

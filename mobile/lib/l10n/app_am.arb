@@ -2451,6 +2451,7 @@
   "translateBarHide": "በዚህ ውይይት ደብቅ",
   "translateWorking": "በመተርጎም ላይ…",
   "translateFailed": "መተርጎም አልተቻለም",
+  "translateNotAvailable": "ለ{language} ትርጉም ገና አይገኝም",
   "translateFrom": "ከ{language} የተተረጎመ",
   "translateLangZh": "ቻይንኛ",
   "translatePackTitle": "{language}ን በዚህ ስልክ ላይ ይተርጉሙ",
