@@ -182,6 +182,15 @@ const ptArgsMax = 510
 func parseBridgeLine(s string) (bridgeLine, error) {
 	var b bridgeLine
 	f := strings.Fields(strings.TrimSpace(s))
+	// tor's SETCONF and the plugins take each word as it is: printable
+	// ascii only, as every real line is
+	for _, w := range f {
+		for i := 0; i < len(w); i++ {
+			if w[i] < 0x21 || w[i] > 0x7e {
+				return b, fmt.Errorf("not plain ascii")
+			}
+		}
+	}
 	if len(f) > 0 {
 		if _, _, err := net.SplitHostPort(f[0]); err == nil {
 			f = append([]string{vanillaName}, f...)
