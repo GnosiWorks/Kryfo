@@ -109,6 +109,19 @@ Future<String?> pickWordsChat(
                                       weight: FontWeight.w500,
                                     ),
                                   ),
+                                  // the three words under a name, as every
+                                  // picker has them
+                                  if (contactName(c.haloId, c.nickname).words
+                                      case final w?)
+                                    Text(
+                                      w,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: HaloType.mono(
+                                        size: 10,
+                                        color: HaloColors.text,
+                                      ),
+                                    ),
                                   KeyHeldMark(on: held.contains(c.haloId)),
                                 ],
                               ),
