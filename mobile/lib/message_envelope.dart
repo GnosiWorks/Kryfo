@@ -277,8 +277,8 @@ class GroupControl {
             ],
     }..removeWhere((_, v) => v.isEmpty);
     return GroupControl(
-      type: (raw['t'] as String?) ?? '',
-      name: raw['n'] as String?,
+      type: raw['t'] is String ? raw['t'] as String : '',
+      name: raw['n'] is String ? raw['n'] as String : null,
       members: membersRaw is List
           ? membersRaw.map((e) => e.toString()).toList()
           : null,
