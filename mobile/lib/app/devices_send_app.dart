@@ -84,6 +84,9 @@ void _bootDeviceSend(DeviceState ds) {
     listen: engine.deviceListenBg,
     door: _devDoor,
     hiddenRemovals: true,
+    // a linked device's message is sent once a relay holds a copy
+    relayed: (_, uid) => unawaited(_madeApp?._deviceRelayed(uid)),
+    lapsed: (_, uid) => unawaited(_madeApp?._deviceLapsed(uid)),
     changed: (changes) {
       final a = _madeApp;
       if (a == null) return;
@@ -195,8 +198,10 @@ Future<String?> _deviceSeal(
 
 // a linked device's seal: every copy of [framed] to [peer]'s devices and
 // my own, queued and handed out here. false when none could go: a contact
-// this device holds no list of, an older Kryfo, a hidden chat
-Future<bool> _deviceSealHere(
+// this device holds no list of, an older Kryfo, a hidden chat. null for a
+// message whose copies wait and no relay took one yet: it is not sent
+// until one does, and a send of it again makes no second copy
+Future<bool?> _deviceSealHere(
   int ident,
   SignalSession ss,
   String peer,
@@ -216,8 +221,14 @@ Future<bool> _deviceSealHere(
       ownCopy: _ownSends && await _ownChatShared((id: peer, group: false)),
       // a contact whose devices never wrote to this one is not reached
       mustReach: true,
+      // a group's frame counts as gone once queued: no wait for it
+      settle: _groupFrame(framed) ? null : kDeviceSettleMost,
     );
-    return b != null && b.copies > 0;
+    return switch (await send.copiesOf(ident, who.c.identity, framed)) {
+      DevCopies.relayed => true,
+      DevCopies.owed => null,
+      DevCopies.none => b != null && b.copies > 0,
+    };
   } catch (e) {
     dlog('devices: no copies from this device (${e.runtimeType})');
     return false;
@@ -245,6 +256,29 @@ Future<bool> deviceReaches(String peer) async {
     return await send.reaches(who.me, who.c);
   } catch (e) {
     dlog('devices: reach not read (${e.runtimeType})');
+    return false;
+  }
+}
+
+bool _groupFrame(String framed) {
+  try {
+    final j = jsonDecode(framed.substring(framed.indexOf(':') + 1));
+    return j is Map && j['g'] != null;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// on a linked device, whether my message [uid] waits here for a relay
+/// to take a copy: it shows waiting, not failed
+Future<bool> deviceCopyOwed(String uid) async {
+  if (!linkedDevicesOn || !linkedRole) return false;
+  final send = _deviceSend;
+  if (send == null) return false;
+  try {
+    return await send.owes(uid);
+  } catch (e) {
+    dlog('devices: owed not read (${e.runtimeType})');
     return false;
   }
 }

@@ -154,6 +154,7 @@ import '../main.dart'
         ChatHit,
         typeLeaf,
         linkedRole,
+        deviceCopyOwed,
         deviceReaches,
         deviceReplyLine,
         deviceSealOutcome,
@@ -4030,7 +4031,10 @@ class _ChatScreenState extends State<ChatScreen>
           m.sending &&
           appState.sendLooksDead(m.when, msgUid: m.msgUid)) {
         m.sending = false;
-        if (backPaired) {
+        // a linked device's copies that wait for a relay: waiting, and
+        // sent once one takes them
+        if (backPaired &&
+            !(m.msgUid != null && await deviceCopyOwed(m.msgUid!))) {
           m.failed = true;
         } else {
           m.parked = true;
@@ -4039,6 +4043,7 @@ class _ChatScreenState extends State<ChatScreen>
     }
     // a reload rebuilds every row; the retry count rides across, or a
     // failed send never reaches its cap
+    if (!mounted) return;
     final carry = {
       for (final m in _messages)
         if (m.msgUid != null) m.msgUid!: (m.autoRetries, m.gaveUp),
