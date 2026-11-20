@@ -12,7 +12,13 @@ import 'detect.dart';
 import 'foreign.dart';
 import 'hub.dart';
 import 'settings.dart' show KeptTranslation, cutTakes;
+import 'tidy.dart' show collapseRepeats;
 import 'translator.dart';
+
+// auto tries a message this many more times after a failure, waiting
+// this long times the try's number before each
+const kAutoTries = 2;
+const kAutoAgainAfter = Duration(seconds: 2);
 
 // what the chat knows a message by: its uid, or its arrival for one that
 // has none yet, which is never kept
@@ -72,6 +78,7 @@ class ChatTranslation extends ChangeNotifier {
 
   // the app locked: nothing of what was translated or guessed stays
   void _wipe() {
+    _stopAgain();
     _msgs.clear();
     _source.clear();
     _guesses.clear();
@@ -308,7 +315,14 @@ class ChatTranslation extends ChangeNotifier {
       _unkeep(key);
       return;
     }
-    _msgs[key] = MsgTranslation(MsgPhase.idle, text: k.text, offer: o);
+    // kept before runaway repeats were cut: shown and kept as they are now
+    final words = collapseRepeats(text, k.text);
+    if (words != k.text) {
+      final now = KeptTranslation(k.src, k.way, words);
+      _kept[key] = now;
+      if (_keepable(key)) unawaited(hub.keep(chatId, key, now, text));
+    }
+    _msgs[key] = MsgTranslation(MsgPhase.idle, text: words, offer: o);
     _source[key] = text;
   }
 
@@ -356,7 +370,7 @@ class ChatTranslation extends ChangeNotifier {
     if (text.trim().isEmpty || hub.locked || !hub.on) return null;
     final now = offer(text);
     if (now != null) return MenuAsk(now.seen, now);
-    final lang = _sure(text) ?? mainLanguage(side);
+    final lang = _sure(text) ?? _shortLang(text, side);
     if (lang == null) return const MenuAsk(null, null);
     final base = baseLang(lang);
     if (base == hub.into || hub.mine.contains(base)) return null;
@@ -368,6 +382,20 @@ class ChatTranslation extends ChangeNotifier {
     if (!wordyEnough(text)) return null;
     final g = _guesses[text] ??= hub.guess(text);
     return g.lang.isEmpty || g.share < kForeignShare ? null : g.lang;
+  }
+
+  // a message too short to offer by itself: the chat's language when its
+  // script fits it, else its own script's when that says (chinese has no
+  // spaces, so 我很开心 is short however it is counted). latin is not
+  // told apart in a word or two
+  String? _shortLang(String text, Iterable<String> side) {
+    final main = mainLanguage(side);
+    final g = _guesses[text] ??= hub.guess(text);
+    if (g.lang.isEmpty || g.share < kForeignShare || _latinIn.hasMatch(text)) {
+      return main;
+    }
+    if (main != null && _sameScript(g.lang, main)) return main;
+    return g.lang;
   }
 
   // the language most of [texts] are in, of those that say
@@ -477,13 +505,46 @@ class ChatTranslation extends ChangeNotifier {
     }
     if (hub.missing(o).isNotEmpty) return;
     unawaited(
-      _run(key, text, o).then((_) {
+      _run(key, text, o, auto: true).then((_) {
         if (shown(key)) _byAuto.add(key);
       }),
     );
   }
 
-  Future<PackNeed?> _run(String key, String text, Offer o) async {
+  // auto's tries that failed, by key: a model still opening or a worker
+  // that went is tried again a little later, a few times, then shows failed
+  final Map<String, int> _autoFails = {};
+  final Map<String, Timer> _again = {};
+
+  // whether auto tries [key] again, and when
+  bool _autoAgain(String key) {
+    final n = (_autoFails[key] ?? 0) + 1;
+    _autoFails[key] = n;
+    if (n > kAutoTries) return false;
+    _again[key]?.cancel();
+    _again[key] = Timer(kAutoAgainAfter * n, () {
+      _again.remove(key);
+      if (_gone) return;
+      _autoTried.remove(key);
+      notifyListeners();
+    });
+    return true;
+  }
+
+  void _stopAgain() {
+    for (final t in _again.values) {
+      t.cancel();
+    }
+    _again.clear();
+    _autoFails.clear();
+  }
+
+  Future<PackNeed?> _run(
+    String key,
+    String text,
+    Offer o, {
+    bool auto = false,
+  }) async {
     // a lock while it runs: what it made is not kept
     final w = hub.wipes;
     bool still() => hub.wipes == w && !hub.locked;
@@ -494,6 +555,7 @@ class ChatTranslation extends ChangeNotifier {
     try {
       final out = await hub.translate(text, o);
       if (still() && !_gone && !_burnt.contains(key)) {
+        _autoFails.remove(key);
         _set(key, text, MsgTranslation(MsgPhase.shown, text: out, offer: o));
         if (_keepable(key) && _source[key] == text && hub.on) {
           final k = KeptTranslation(
@@ -509,9 +571,17 @@ class ChatTranslation extends ChangeNotifier {
     } on TranslateUnavailable catch (e) {
       if (!still()) return null;
       _set(key, text, const MsgTranslation(MsgPhase.idle));
+      if (auto) _autoAgain(key);
       return PackNeed(o, hub.missing(o), e.why);
     } catch (_) {
-      if (still()) _set(key, text, MsgTranslation(MsgPhase.failed, offer: o));
+      if (!still()) return null;
+      _set(
+        key,
+        text,
+        auto && _autoAgain(key)
+            ? const MsgTranslation(MsgPhase.idle)
+            : MsgTranslation(MsgPhase.failed, offer: o),
+      );
       return null;
     }
   }
@@ -519,6 +589,7 @@ class ChatTranslation extends ChangeNotifier {
   @override
   void dispose() {
     _gone = true;
+    _stopAgain();
     _guesses.clear();
     _msgs.clear();
     _source.clear();
@@ -537,3 +608,11 @@ class MenuAsk {
   final Offer? offer;
   const MenuAsk(this.lang, this.offer);
 }
+
+final _latinIn = RegExp(r'\p{Script=Latin}', unicode: true);
+
+// a short guess the chat's language fits: the same one, or han alone (read
+// as chinese) in a japanese chat. kana says japanese by itself
+bool _sameScript(String short, String main) =>
+    baseLang(short) == baseLang(main) ||
+    (baseLang(short) == 'zh' && baseLang(main) == 'ja');

@@ -15,6 +15,7 @@ import 'foreign.dart';
 import 'hant.dart';
 import 'segment.dart';
 import 'settings.dart';
+import 'tidy.dart';
 import 'translator.dart';
 
 class TranslationHub extends ChangeNotifier {
@@ -227,10 +228,14 @@ class TranslationHub extends ChangeNotifier {
     var out = await translator.holding(route, () async {
       var step = plan.asks;
       for (final (f, t) in route) {
-        step = await translator.translateAll(step, from: f, to: t);
-        if (step.length != plan.asks.length) {
-          throw StateError('translate: ${step.length} answers');
+        final got = await translator.translateAll(step, from: f, to: t);
+        if (got.length != plan.asks.length) {
+          throw StateError('translate: ${got.length} answers');
         }
+        // each answer held to its own ask, before a pivot reads it on
+        step = [
+          for (var i = 0; i < got.length; i++) tidyAnswer(step[i], got[i]),
+        ];
       }
       return step;
     });

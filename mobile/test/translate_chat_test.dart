@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // one chat's translations: tap, show original, auto, and what a missing
 // pack or library says
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/translate/bergamot_ffi.dart';
 import 'package:kryfo/translate/chat_translation.dart';
@@ -227,4 +229,45 @@ void main() {
     expect(await e.installed('zh', '/nowhere'), isFalse);
     expect(e.config('zh', 'en', '/nowhere'), isNull);
   });
+
+  test(
+    'auto tries a failed one again a few times, then shows failed',
+    () async {
+      final f = fakeHub(installed: true, words: {_zh: _en});
+      final c = ChatTranslation(f.hub, 'heron');
+      await settle();
+      await c.setAuto(true);
+      // the bubble asks on every build, as the chat screen does
+      c.addListener(() => scheduleMicrotask(() => c.autoFor('m1', _zh)));
+      f.translator.breakNext = true;
+      c.autoFor('m1', _zh);
+      await settle();
+      expect(c.of('m1').phase, MsgPhase.idle);
+      await Future<void>.delayed(
+        kAutoAgainAfter + const Duration(milliseconds: 200),
+      );
+      expect(c.of('m1').text, _en);
+      c.dispose();
+
+      // one that keeps failing stops after kAutoTries, and says so
+      final g = fakeHub(installed: true, words: {_zh: _en});
+      final d = ChatTranslation(g.hub, 'heron');
+      await settle();
+      await d.setAuto(true);
+      d.addListener(() {
+        g.translator.breakNext = true;
+        scheduleMicrotask(() => d.autoFor('m1', _zh));
+      });
+      g.translator.breakNext = true;
+      d.autoFor('m1', _zh);
+      var wait = Duration.zero;
+      for (var n = 1; n <= kAutoTries; n++) {
+        wait += kAutoAgainAfter * n;
+      }
+      await Future<void>.delayed(wait + const Duration(milliseconds: 300));
+      expect(d.of('m1').phase, MsgPhase.failed);
+      expect(g.translator.asked, hasLength(kAutoTries + 1));
+      d.dispose();
+    },
+  );
 }
