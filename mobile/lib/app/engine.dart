@@ -1227,7 +1227,7 @@ class HaloEngine {
       ? _startListenerOnIsolate(dataDir)
       : startWithSealedOnion(
           dataDir,
-          _OnionHold(_lib),
+          EngineOnionHold(_lib),
           _startListenerOnIsolate,
         );
   // a linked device's tor is a client with no onion of its own, from here
@@ -1977,29 +1977,3 @@ HaloEngine get engine => _engine;
 // tests stand a spy in for the engine, which needs the native library
 @visibleForTesting
 void useEngineForTest(HaloEngine e) => _engine = e;
-
-// the engine's hold on a phone's onion key (engine/onion_mem.go)
-class _OnionHold implements OnionHold {
-  _OnionHold(this._lib);
-  final DynamicLibrary _lib;
-
-  @override
-  bool put(String hex) {
-    final f = _lib
-        .lookupFunction<
-          Int32 Function(Pointer<Utf8>),
-          int Function(Pointer<Utf8>)
-        >('HaloOnionKeyIn');
-    final h = hex.toNativeUtf8();
-    try {
-      return f(h) == 1;
-    } finally {
-      h.cast<Uint8>().asTypedList(hex.length).fillRange(0, hex.length, 0);
-      malloc.free(h);
-    }
-  }
-
-  @override
-  String take() =>
-      engineTake(_lib.lookupFunction<CStrFn, CStrFnDart>('HaloOnionKeyOut')());
-}

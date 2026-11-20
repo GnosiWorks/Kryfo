@@ -6,13 +6,17 @@
 // at the next start and shredded. the decoy keeps its own in its database
 // and a computer seals its own (desktop/sealed_setup.dart)
 import 'dart:async';
+import 'dart:ffi';
 import 'dart:io';
 
+import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
 import 'desktop/desktop_mode.dart' show onDesktop;
 import 'dlog.dart';
+import 'engine_strings.dart' show engineTakeSecret;
+import 'native_libs.dart' show haloLibrary;
 import 'secure_store.dart';
 import 'shred.dart';
 
@@ -28,6 +32,32 @@ abstract class OnionHold {
 
   /// the key held now, '' with none
   String take();
+}
+
+typedef _InC = Int32 Function(Pointer<Utf8>);
+typedef _In = int Function(Pointer<Utf8>);
+typedef _OutC = Pointer<Utf8> Function();
+
+/// the engine's hold on the key, over ffi
+class EngineOnionHold implements OnionHold {
+  EngineOnionHold([DynamicLibrary? lib]) : _lib = lib ?? haloLibrary();
+  final DynamicLibrary _lib;
+  late final _in = _lib.lookupFunction<_InC, _In>('HaloOnionKeyIn');
+  late final _out = _lib.lookupFunction<_OutC, _OutC>('HaloOnionKeyOut');
+
+  @override
+  bool put(String hex) {
+    final h = hex.toNativeUtf8();
+    try {
+      return _in(h) == 1;
+    } finally {
+      h.cast<Uint8>().asTypedList(hex.length).fillRange(0, hex.length, 0);
+      malloc.free(h);
+    }
+  }
+
+  @override
+  String take() => engineTakeSecret(_out());
 }
 
 /// the secure store as the seal reads it
@@ -65,7 +95,9 @@ Uint8List _bytesOf(String h) => Uint8List.fromList([
 bool _isKey(String? h) =>
     h != null && h.length == _kKeyLen * 2 && RegExp(r'^[0-9a-f]+$').hasMatch(h);
 
-// one start at a time: two must never both think no key is sealed
+// one hand-in at a time. the run itself is not held: the engine keeps the
+// key in its memory for the process, so a start after one that made a key
+// reads that same key, sealed or not yet
 Future<void> _turn = Future.value();
 
 /// the engine started by [run] on [docs] with the sealed key in its memory.
@@ -75,31 +107,41 @@ Future<String> startWithSealedOnion(
   String docs,
   OnionHold hold,
   Future<String> Function(String dir) run,
-) {
-  final done = Completer<String>();
+) async {
+  final handed = Completer<String?>();
   final before = _turn;
-  _turn = done.future.then((_) {}, onError: (_) {});
+  _turn = handed.future.then((_) {}, onError: (_) {});
   before.whenComplete(() async {
     try {
-      done.complete(await _start(docs, hold, run));
+      handed.complete(await _handIn(docs, hold));
     } catch (e, s) {
-      done.completeError(e, s);
+      handed.completeError(e, s);
     }
   });
-  return done.future;
+  final sealed = await handed.future;
+  if (sealed == null) return 'error: key store';
+  final r = await run(docs);
+  // one the engine made is sealed before anyone is given its address
+  if (sealed.isEmpty) {
+    final made = hold.take();
+    if (_isKey(made) && !await _seal(made)) {
+      // it stays in the engine's memory for this run, and the next start
+      // seals it
+      dlog('onion: a new key not sealed yet');
+    }
+  }
+  return r;
 }
 
-Future<String> _start(
-  String docs,
-  OnionHold hold,
-  Future<String> Function(String dir) run,
-) async {
+// the key handed to the engine: its hex, '' when none was sealed yet, or
+// null when the store did not answer or the engine refused it
+Future<String?> _handIn(String docs, OnionHold hold) async {
   String? sealed;
   try {
     sealed = await onionStore.read();
   } catch (e) {
     dlog('onion: key store not read (${e.runtimeType})');
-    return 'error: key store';
+    return null;
   }
   if (sealed != null && !_isKey(sealed)) {
     dlog('onion: the sealed key is no key');
@@ -120,18 +162,11 @@ Future<String> _start(
       b.fillRange(0, b.length, 0);
     }
   }
-  if (!hold.put(sealed ?? '')) return 'error: onion key';
-  final r = await run(docs);
-  // one the engine made is sealed before anyone is given its address
-  if (sealed == null) {
-    final made = hold.take();
-    if (_isKey(made) && !await _seal(made)) {
-      // it stays in the engine's memory for this run, and the next start
-      // seals it
-      dlog('onion: a new key not sealed yet');
-    }
+  if (!hold.put(sealed ?? '')) {
+    dlog('onion: the engine refused the key');
+    return null;
   }
-  return r;
+  return sealed ?? '';
 }
 
 // [h] sealed and read back whole

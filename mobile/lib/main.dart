@@ -67,7 +67,8 @@ import 'dart:ffi';
 import 'dart:io';
 import 'clean_media.dart' show kSaveCopies;
 import 'conn_check.dart' show connTrail;
-import 'onion_seal.dart' show OnionHold, dropSealedOnion, startWithSealedOnion;
+import 'onion_seal.dart'
+    show EngineOnionHold, dropSealedOnion, startWithSealedOnion;
 import 'shred.dart';
 import 'heal.dart';
 import 'identities.dart';

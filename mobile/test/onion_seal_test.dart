@@ -4,6 +4,7 @@
 // plain key wins over the sealed one, a key the engine makes is sealed
 // before the start returns, a store that does not answer starts nothing,
 // and a backup still carries the key
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -121,12 +122,26 @@ void main() {
     expect(plain().readAsBytesSync(), List.filled(64, 3));
   });
 
-  test('two starts at once never both make a key', () async {
-    final a = startWithSealedOnion(docs.path, hold, run);
-    final b = startWithSealedOnion(docs.path, hold, run);
-    await Future.wait([a, b]);
-    expect(hold.given, ['', _key(9)]);
-    expect(store.v, _key(9));
+  test(
+    'two starts at once hand in one after the other and seal one key',
+    () async {
+      final a = startWithSealedOnion(docs.path, hold, run);
+      final b = startWithSealedOnion(docs.path, hold, run);
+      await Future.wait([a, b]);
+      expect(hold.given, ['', '']);
+      expect(store.v, _key(9));
+      // the next one hands the sealed key in
+      await startWithSealedOnion(docs.path, hold, run);
+      expect(hold.given.last, _key(9));
+    },
+  );
+
+  test('a start stuck in tor holds no later start back', () async {
+    final stuck = Completer<String>();
+    final first = startWithSealedOnion(docs.path, hold, (_) => stuck.future);
+    expect(await startWithSealedOnion(docs.path, hold, run), 'abc.onion');
+    stuck.complete('error: tor');
+    expect(await first, 'error: tor');
   });
 
   test('a backup takes the sealed key, or the plain one while it is left, '
