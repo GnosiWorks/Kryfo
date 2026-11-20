@@ -11925,4 +11925,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Không kiểm tra được, đang thử lại';
+
+  @override
+  String get sendSheetOpenInGallery => 'Mở trong thư viện';
+
+  @override
+  String get pickNotOnPhone => 'Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước.';
 }

@@ -11925,4 +11925,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Tidak bisa memeriksa, mencoba lagi';
+
+  @override
+  String get sendSheetOpenInGallery => 'Buka di galeri';
+
+  @override
+  String get pickNotOnPhone => 'Tidak ada foto yang masuk. Kalau fotonya hanya ada di cloud, buka dulu di Google Foto.';
 }

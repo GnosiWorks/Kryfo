@@ -12130,4 +12130,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Не удалось проверить, повтор';
+
+  @override
+  String get sendSheetOpenInGallery => 'Открыть в галерее';
+
+  @override
+  String get pickNotOnPhone => 'Фото не пришло. Если оно только в облаке, сначала открой его в Google Фото.';
 }

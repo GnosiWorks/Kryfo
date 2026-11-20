@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**굵게** _기울임_ ||스포일러||",
   "backupTipPill": "무슨 일이 생길 때를 대비해 가끔 백업하세요",
   "linkCheckPillChecking": "연결 확인 중…",
-  "linkCheckPillRetrying": "확인 못 함, 다시 시도 중"
+  "linkCheckPillRetrying": "확인 못 함, 다시 시도 중",
+  "sendSheetOpenInGallery": "갤러리에서 열기",
+  "pickNotOnPhone": "사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요."
 }

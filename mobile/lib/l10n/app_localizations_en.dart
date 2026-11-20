@@ -11990,4 +11990,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Couldn\'t check, retrying';
+
+  @override
+  String get sendSheetOpenInGallery => 'Open in Gallery';
+
+  @override
+  String get pickNotOnPhone => 'No photo came through. If it\'s only in the cloud, open it in Google Photos first.';
 }

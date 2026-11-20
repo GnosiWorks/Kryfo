@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**жирний** _курсив_ ||спойлер||",
   "backupTipPill": "Час від часу робіть резервну копію, про всяк випадок",
   "linkCheckPillChecking": "Перевірка зв’язку…",
-  "linkCheckPillRetrying": "Не вдалося перевірити, повторюємо"
+  "linkCheckPillRetrying": "Не вдалося перевірити, повторюємо",
+  "sendSheetOpenInGallery": "Відкрити в галереї",
+  "pickNotOnPhone": "Фото не надійшло. Якщо воно лише в хмарі, спершу відкрий його в Google Фото."
 }

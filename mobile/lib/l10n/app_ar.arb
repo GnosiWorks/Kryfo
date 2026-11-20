@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**عريض** _مائل_ ||مخفي||",
   "backupTipPill": "اصنع نسخة احتياطية بين حين وآخر، تحسّبًا لأي طارئ",
   "linkCheckPillChecking": "جارٍ التحقق من الربط…",
-  "linkCheckPillRetrying": "تعذّر التحقق، تُعاد المحاولة"
+  "linkCheckPillRetrying": "تعذّر التحقق، تُعاد المحاولة",
+  "sendSheetOpenInGallery": "افتح في المعرض",
+  "pickNotOnPhone": "لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google."
 }

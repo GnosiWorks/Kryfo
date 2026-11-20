@@ -20769,6 +20769,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t check, retrying'**
   String get linkCheckPillRetrying;
+
+  /// widgets/send_sheet.dart: the second row under choose photos and videos on a phone. opens the phone's own gallery app, for a photo the system photo picker cannot load
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Gallery'**
+  String get sendSheetOpenInGallery;
+
+  /// recent_files.dart: one line when a photo pick came back with nothing, unreadable, or too late. usually a photo kept only in the cloud; Google Photos as the app is named in each language
+  ///
+  /// In en, this message translates to:
+  /// **'No photo came through. If it\'s only in the cloud, open it in Google Photos first.'**
+  String get pickNotOnPhone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

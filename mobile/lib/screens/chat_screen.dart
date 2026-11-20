@@ -4994,6 +4994,7 @@ class _ChatScreenState extends State<ChatScreen>
       to: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
       start: start,
       pickGallery: galleryPicksForSheet,
+      pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () => recentFilesIn(
         session.peerDb(widget.peerHaloId),

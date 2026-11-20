@@ -11925,6 +11925,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => '无法检查，正在重试';
+
+  @override
+  String get sendSheetOpenInGallery => '在相册中打开';
+
+  @override
+  String get pickNotOnPhone => '没有收到照片。如果它只在云端，请先在 Google 相册中打开它。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23730,4 +23736,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linkCheckPillRetrying => '無法檢查，正在重試';
+
+  @override
+  String get sendSheetOpenInGallery => '在相簿中開啟';
+
+  @override
+  String get pickNotOnPhone => '沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。';
 }

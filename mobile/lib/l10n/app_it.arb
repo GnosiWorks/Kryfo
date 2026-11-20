@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**grassetto** _corsivo_ ||spoiler||",
   "backupTipPill": "Fai un backup ogni tanto, nel caso succeda qualcosa",
   "linkCheckPillChecking": "Verifica del collegamento…",
-  "linkCheckPillRetrying": "Verifica non riuscita, nuovo tentativo"
+  "linkCheckPillRetrying": "Verifica non riuscita, nuovo tentativo",
+  "sendSheetOpenInGallery": "Apri nella galleria",
+  "pickNotOnPhone": "Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto."
 }

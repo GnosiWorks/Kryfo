@@ -553,6 +553,7 @@ open class MainActivity : FlutterFragmentActivity() {
                         )
                     )
                     "photoPickerReady" -> result.success(PhotoPicker.ready(this))
+                    "openGallery" -> openGallery(result)
                     "installSource" -> result.success(installSource())
                     "askNotifications" -> {
                         askForNotificationsOnce()
@@ -1128,6 +1129,36 @@ open class MainActivity : FlutterFragmentActivity() {
         }.start()
     }
 
+    // the phone's gallery app, for a photo the photo picker cannot load
+    private fun openGallery(result: MethodChannel.Result) {
+        val p = GalleryPick.begin { runOnUiThread { result.success(it) } }
+        try {
+            startActivityForResult(GalleryPick.intent(), GalleryPick.CODE)
+        } catch (e: ActivityNotFoundException) {
+            try {
+                startActivityForResult(GalleryPick.fallback(), GalleryPick.CODE)
+            } catch (e: Exception) {
+                p.reply(GalleryPick.UNREADABLE)
+            }
+        } catch (e: Exception) {
+            p.reply(GalleryPick.UNREADABLE)
+        }
+    }
+
+    private fun galleryPicked(resultCode: Int, data: Intent?) {
+        val p = GalleryPick.take() ?: return
+        if (resultCode != RESULT_OK) {
+            p.reply(GalleryPick.CANCELLED)
+            return
+        }
+        val uris = GalleryPick.urisOf(data)
+        if (uris.isEmpty()) {
+            p.reply(GalleryPick.UNREADABLE)
+            return
+        }
+        Thread { GalleryPick.copyAll(contentResolver, cacheDir, uris, p) }.start()
+    }
+
     // the system's own save dialog, then a stream copy from the file into
     // whatever the person chose. the file never goes through memory or the
     // channel: a backup can be a year of photos. the waiting call lives in
@@ -1168,6 +1199,10 @@ open class MainActivity : FlutterFragmentActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (tools.onActivityResult(requestCode, resultCode, data)) return
+        if (requestCode == GalleryPick.CODE) {
+            galleryPicked(resultCode, data)
+            return
+        }
         if (!SaveDoc.isCode(requestCode)) return
         val uri = data?.data
         val p = SaveDoc.take(requestCode)

@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**negrita** _cursiva_ ||spoiler||",
   "backupTipPill": "Haz una copia de seguridad de vez en cuando, por si pasa algo",
   "linkCheckPillChecking": "Comprobando vínculo…",
-  "linkCheckPillRetrying": "No se pudo comprobar, reintentando"
+  "linkCheckPillRetrying": "No se pudo comprobar, reintentando",
+  "sendSheetOpenInGallery": "Abrir en la galería",
+  "pickNotOnPhone": "No llegó ninguna foto. Si solo está en la nube, ábrela primero en Google Fotos."
 }

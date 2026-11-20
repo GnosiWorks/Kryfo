@@ -11995,4 +11995,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Vérification impossible, nouvel essai';
+
+  @override
+  String get sendSheetOpenInGallery => 'Ouvrir dans la galerie';
+
+  @override
+  String get pickNotOnPhone => 'Aucune photo n\'est arrivée. Si elle n\'est que dans le cloud, ouvrez-la d\'abord dans Google Photos.';
 }

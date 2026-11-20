@@ -11981,4 +11981,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'Denetlenemedi, yeniden deneniyor';
+
+  @override
+  String get sendSheetOpenInGallery => 'Galeride aç';
+
+  @override
+  String get pickNotOnPhone => 'Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar\'da aç.';
 }

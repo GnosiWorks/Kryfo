@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**ደማቅ** _ሰያፍ_ ||የተሸፈነ||",
   "backupTipPill": "ማንኛውም ነገር ቢከሰት በየጊዜው ምትኬ ይያዙ",
   "linkCheckPillChecking": "ሊንኩን በማረጋገጥ ላይ…",
-  "linkCheckPillRetrying": "ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ"
+  "linkCheckPillRetrying": "ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ",
+  "sendSheetOpenInGallery": "በማዕከለ ስዕላት ክፈት",
+  "pickNotOnPhone": "ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።"
 }

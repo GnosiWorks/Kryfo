@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**kalın** _italik_ ||spoiler||",
   "backupTipPill": "Ara sıra bir yedek al, bir şey olursa diye",
   "linkCheckPillChecking": "Bağlantı denetleniyor…",
-  "linkCheckPillRetrying": "Denetlenemedi, yeniden deneniyor"
+  "linkCheckPillRetrying": "Denetlenemedi, yeniden deneniyor",
+  "sendSheetOpenInGallery": "Galeride aç",
+  "pickNotOnPhone": "Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar'da aç."
 }

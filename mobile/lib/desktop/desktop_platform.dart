@@ -89,6 +89,8 @@ const platformNotHere = {
   'squareJpeg',
   // no share sheet, no android video reader
   'shareFile', 'videoInfo',
+  // no gallery app: the sheet offers its row on a phone only
+  'openGallery',
 };
 
 /// the same for halo/tools: nothing is shared into a desktop app. a pick

@@ -11929,4 +11929,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => '확인 못 함, 다시 시도 중';
+
+  @override
+  String get sendSheetOpenInGallery => '갤러리에서 열기';
+
+  @override
+  String get pickNotOnPhone => '사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.';
 }

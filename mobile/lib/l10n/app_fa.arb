@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**پررنگ** _کج_ ||پنهان||",
   "backupTipPill": "هر از گاهی یک نسخه‌ی پشتیبان بگیرید، برای وقتی که اتفاقی بیفتد",
   "linkCheckPillChecking": "در حال بررسی پیوند…",
-  "linkCheckPillRetrying": "بررسی نشد، تلاش دوباره"
+  "linkCheckPillRetrying": "بررسی نشد، تلاش دوباره",
+  "sendSheetOpenInGallery": "باز کردن در گالری",
+  "pickNotOnPhone": "هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید."
 }

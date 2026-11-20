@@ -11993,4 +11993,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => 'ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ';
+
+  @override
+  String get sendSheetOpenInGallery => 'በማዕከለ ስዕላት ክፈት';
+
+  @override
+  String get pickNotOnPhone => 'ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።';
 }

@@ -2845,6 +2845,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       to: _groupName,
       start: start,
       pickGallery: galleryPicksForSheet,
+      pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () =>
           recentFilesIn(session.groupDb(widget.groupId), homeOf: sessionHomeOf),

@@ -3410,5 +3410,7 @@
   "fmtTipSamples": "**粗體** _斜體_ ||劇透||",
   "backupTipPill": "不時做一次備份，以防萬一",
   "linkCheckPillChecking": "正在檢查連結…",
-  "linkCheckPillRetrying": "無法檢查，正在重試"
+  "linkCheckPillRetrying": "無法檢查，正在重試",
+  "sendSheetOpenInGallery": "在相簿中開啟",
+  "pickNotOnPhone": "沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。"
 }

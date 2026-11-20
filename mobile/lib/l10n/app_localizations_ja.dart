@@ -11929,4 +11929,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get linkCheckPillRetrying => '確認できません、再試行中';
+
+  @override
+  String get sendSheetOpenInGallery => 'ギャラリーで開く';
+
+  @override
+  String get pickNotOnPhone => '写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。';
 }
