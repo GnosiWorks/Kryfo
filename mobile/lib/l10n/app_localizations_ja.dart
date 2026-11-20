@@ -3949,7 +3949,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairCodeUnreached => 'リレーに接続できませんでした。少ししてからもう一度お試しください。';
 
   @override
-  String get fastRoomsWaitForTor => 'ルーム、ペアリングコード、最初の連絡は、高速でも常にTorを通ります。Torが接続されればすぐに使えます。';
+  String get fastRoomsWaitForTor => 'ルームとペアリングコードは、高速でも常にTorを通ります。Torが接続されればすぐに使えます。';
 
   @override
   String get pairCodeFailed => 'うまくいきませんでした。もう一度お試しください。';

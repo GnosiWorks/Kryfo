@@ -236,8 +236,8 @@ class _AddSheetState extends State<_AddSheet>
               l10n.appScanTheirCodeOrShown,
               style: HaloType.sans(size: 12.5, color: HaloColors.text),
             ),
-            // on fast a first contact still goes through tor, and waits for
-            // it: said here, before anyone is added
+            // on fast an add goes straight, but a room link pasted here
+            // goes through tor and waits for it: said before anyone joins
             ListenableBuilder(
               listenable: appState,
               builder: (_, _) => EaseSize(

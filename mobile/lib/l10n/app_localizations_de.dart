@@ -3982,7 +3982,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pairCodeUnreached => 'Die Relais waren nicht erreichbar. Versuch es gleich noch mal.';
 
   @override
-  String get fastRoomsWaitForTor => 'Räume, Kopplungscodes und erste Kontakte laufen immer über Tor, auch auf Schnell. Sie gehen, sobald Tor verbunden ist.';
+  String get fastRoomsWaitForTor => 'Räume und Kopplungscodes laufen immer über Tor, auch auf Schnell. Sie gehen, sobald Tor verbunden ist.';
 
   @override
   String get pairCodeFailed => 'Das hat nicht geklappt. Versuch es noch mal.';

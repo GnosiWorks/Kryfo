@@ -4057,7 +4057,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pairCodeUnreached => 'Nie udało się dotrzeć do przekaźników. Spróbuj za chwilę.';
 
   @override
-  String get fastRoomsWaitForTor => 'Pokoje, kody parowania i pierwsze kontakty zawsze idą przez Tor, także w trybie Szybki. Działają, gdy tylko Tor się połączy.';
+  String get fastRoomsWaitForTor => 'Pokoje i kody parowania zawsze idą przez Tor, także w trybie Szybki. Działają, gdy tylko Tor się połączy.';
 
   @override
   String get pairCodeFailed => 'Nie zadziałało. Spróbuj ponownie.';

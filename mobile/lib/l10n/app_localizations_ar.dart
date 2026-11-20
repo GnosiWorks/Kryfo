@@ -4108,7 +4108,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pairCodeUnreached => 'تعذّر الوصول إلى المُرحِّلات. حاول مجددًا بعد قليل.';
 
   @override
-  String get fastRoomsWaitForTor => 'تمر الغرف ورموز الاقتران وأول تواصل مع شخص جديد دائمًا عبر Tor، حتى على الوضع السريع. تعمل فور اتصال Tor.';
+  String get fastRoomsWaitForTor => 'تمر الغرف ورموز الاقتران دائمًا عبر Tor، حتى على الوضع السريع. تعمل فور اتصال Tor.';
 
   @override
   String get pairCodeFailed => 'لم ينجح ذلك. حاول مجددًا.';

@@ -3981,7 +3981,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pairCodeUnreached => 'রিলেতে পৌঁছানো গেল না। একটু পরে আবার চেষ্টা করুন।';
 
   @override
-  String get fastRoomsWaitForTor => 'রুম, পেয়ারিং কোড আর প্রথম যোগাযোগ সবসময় Tor দিয়েই যায়, দ্রুত মোডেও। Tor যুক্ত হলেই এগুলো কাজ করে।';
+  String get fastRoomsWaitForTor => 'রুম আর পেয়ারিং কোড সবসময় Tor দিয়েই যায়, দ্রুত মোডেও। Tor যুক্ত হলেই এগুলো কাজ করে।';
 
   @override
   String get pairCodeFailed => 'হলো না। আবার চেষ্টা করুন।';
