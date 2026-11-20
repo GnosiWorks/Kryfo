@@ -1375,12 +1375,15 @@ func nostrHkdf(secret, salt, info []byte, length int) []byte {
 var (
 	cachedNostrClients  = map[string]*http.Client{}
 	cachedNostrClientMu sync.Mutex
+	// moves on at every drop, so a client built while one ran is not kept
+	cachedNostrGen uint64
 )
 
 // the cached clients go, so new streams take the socks names now; kept sockets and door streams stay
 func nostrDropClients() {
 	cachedNostrClientMu.Lock()
 	cachedNostrClients = map[string]*http.Client{}
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 }
 
@@ -1389,6 +1392,7 @@ func nostrDropClients() {
 func nostrResetClient() {
 	cachedNostrClientMu.Lock()
 	cachedNostrClients = map[string]*http.Client{}
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 	updateResetClient()
 	dropSocksAddr()
@@ -1447,29 +1451,56 @@ func torNostrClientFor(lane string) (*http.Client, error) {
 
 // the lane's client over tor's socks listener, on any route
 func torClientFor(lane string) (*http.Client, error) {
-	cachedNostrClientMu.Lock()
-	defer cachedNostrClientMu.Unlock()
 	// "" is the direct client's
 	key := lane
 	if key == "" {
 		key = "tor"
 	}
-	if c := cachedNostrClients[key]; c != nil {
-		return c, nil
+	return cachedTorClient(key, laneKind(lane), func() string { return laneName(lane) })
+}
+
+// the client kept under key, or one built over tor's socks listener under
+// the socks name name() gives. the build runs with no lock held: without
+// the pin, finding the socks port is a control-port round trip, and a mode
+// switch on the ui thread takes cachedNostrClientMu. one built while a drop
+// ran is built again, so a reset or a new circuit name always wins. [kind]
+// names it in the log when it is built, "" for none
+func cachedTorClient(key, kind string, name func() string) (*http.Client, error) {
+	var c *http.Client
+	for try := 0; try < 3; try++ {
+		cachedNostrClientMu.Lock()
+		have, gen := cachedNostrClients[key], cachedNostrGen
+		cachedNostrClientMu.Unlock()
+		if have != nil {
+			return have, nil
+		}
+		mu.Lock()
+		t := torNode
+		mu.Unlock()
+		if t == nil {
+			return nil, fmt.Errorf("tor not started")
+		}
+		d, err := torDialerAs(context.Background(), t, name())
+		if err != nil {
+			return nil, fmt.Errorf("tor dialer: %v", err)
+		}
+		c = torLaneClient(torDialCtx(d))
+		cachedNostrClientMu.Lock()
+		if gen == cachedNostrGen {
+			if have := cachedNostrClients[key]; have != nil {
+				c = have
+			} else {
+				cachedNostrClients[key] = c
+				if kind != "" {
+					log.Printf("nostr: %s client built over tor's socks listener", kind)
+				}
+			}
+			cachedNostrClientMu.Unlock()
+			return c, nil
+		}
+		cachedNostrClientMu.Unlock()
 	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil {
-		return nil, fmt.Errorf("tor not started")
-	}
-	d, err := torDialerAs(context.Background(), t, laneName(lane))
-	if err != nil {
-		return nil, fmt.Errorf("tor dialer: %v", err)
-	}
-	c := torLaneClient(torDialCtx(d))
-	cachedNostrClients[key] = c
-	log.Printf("nostr: %s client built over tor's socks listener", laneKind(lane))
+	// drops kept coming: this one serves the call and is not kept
 	return c, nil
 }
 

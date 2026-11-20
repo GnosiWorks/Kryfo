@@ -1421,8 +1421,8 @@ func torStop() string {
 	mu.Lock()
 	t := torNode
 	mu.Unlock()
-	// in the background, as in reconnectOn: this takes cachedNostrClientMu,
-	// which a dialer being built holds for up to half a minute.
+	// in the background, as in reconnectOn: it closes kept sockets and door
+	// streams on the way.
 	go nostrResetClient()
 	if t == nil || t.Control == nil {
 		setStatus("off")
