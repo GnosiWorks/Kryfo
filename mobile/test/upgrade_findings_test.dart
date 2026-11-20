@@ -172,6 +172,54 @@ void main() {
     },
   );
 
+  // the decoy's key missing: nothing shows which file is the decoy, and
+  // nothing goes
+  test('U2: a decoy with no key of its own is left as it is', () async {
+    if (sql == null) {
+      markTestSkipped('needs sqlite');
+      return;
+    }
+    const dir = 'test/fixtures/upgrade_064/docs';
+    File(
+      p.join(docs.path, 'k2.db'),
+    ).writeAsBytesSync(gzip.decode(File('$dir/k2.db.gz').readAsBytesSync()));
+    final stale = await openDatabase(p.join(docs.path, 'halo_d.db'));
+    await stale.execute('CREATE TABLE identity (id TEXT PRIMARY KEY)');
+    await stale.close();
+    FlutterSecureStorage.setMockInitialValues({
+      'halo.d.key': "x'${'0e' * 32}'",
+    });
+    await moveToNumberedNames(docs.path);
+    await moveToNumberedNames(docs.path);
+    expect(
+      await _words(p.join(docs.path, 'k2.db')),
+      contains('decoy small talk'),
+    );
+    expect(File(p.join(docs.path, 'halo_d.db')).existsSync(), isTrue);
+    expect(await secureStore.read(key: 'halo.d.key'), "x'${'0e' * 32}'");
+  });
+
+  // 0.6.0 writes its key before its file: a stop between leaves a key under
+  // the old name and no file. the numbered decoy's own key stays
+  test('U2: a key left without its file never replaces the decoy\'s', () async {
+    if (sql == null) {
+      markTestSkipped('needs sqlite');
+      return;
+    }
+    const dir = 'test/fixtures/upgrade_064/docs';
+    File(
+      p.join(docs.path, 'k2.db'),
+    ).writeAsBytesSync(gzip.decode(File('$dir/k2.db.gz').readAsBytesSync()));
+    FlutterSecureStorage.setMockInitialValues({
+      'halo.k2.key': "x'${'0d' * 32}'",
+      'halo.d.key': "x'${'0e' * 32}'",
+    });
+    await moveToNumberedNames(docs.path);
+    await moveToNumberedNames(docs.path);
+    expect(await secureStore.read(key: 'halo.k2.key'), "x'${'0d' * 32}'");
+    expect(await secureStore.read(key: 'halo.d.key'), isNull);
+  });
+
   // a decoy under both names, each with an identity: nothing is replaced,
   // and taking the decoy away takes both
   test('U2: two decoys both stay until the decoy goes', () async {

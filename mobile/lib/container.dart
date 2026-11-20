@@ -369,13 +369,7 @@ Future<void> moveToNumberedNames(String docs) async {
       await rawFiles(() => shredFile(f));
     }
   }
-  // the key goes with its file: one still under the old name keeps it
-  final key = await _registry.read(key: kOldDecoyKeyName);
-  final oldDecoy = p.join(docs, HaloContainer.decoy.oldDbFile);
-  if (key != null && !rawFiles(() => File(oldDecoy).existsSync())) {
-    await _registry.write(key: kDecoyKeyName, value: key);
-    await _registry.delete(key: kOldDecoyKeyName);
-  }
+  await _decoyKeyToNumber(docs);
   final list = await _registry.read(key: kListedContainers);
   if (list != null && list.length != _kListWidth) {
     await _registry.write(
@@ -386,6 +380,33 @@ Future<void> moveToNumberedNames(String docs) async {
 }
 
 const _sides = ['-wal', '-shm', '-journal'];
+
+// the decoy's key under the name from before goes with its file: one still
+// under the old name keeps it. with the file moved, it takes the new name
+// unless a key there opens the numbered file and it does not
+Future<void> _decoyKeyToNumber(String docs) async {
+  final key = await _registry.read(key: kOldDecoyKeyName);
+  if (key == null) return;
+  if (rawFiles(
+    () => File(p.join(docs, HaloContainer.decoy.oldDbFile)).existsSync(),
+  )) {
+    return;
+  }
+  final held = await _registry.read(key: kDecoyKeyName);
+  if (held != null && held != key) {
+    final now = p.join(docs, HaloContainer.decoy.dbFile);
+    if (!onDesktop && rawFiles(() => File(now).existsSync())) {
+      if (await _opensUnder(now, held)) {
+        // a key an older version wrote before its file, never used
+        await _registry.delete(key: kOldDecoyKeyName);
+        return;
+      }
+      if (!await _opensUnder(now, key)) return;
+    }
+  }
+  await _registry.write(key: kDecoyKeyName, value: key);
+  await _registry.delete(key: kOldDecoyKeyName);
+}
 
 // [c]'s file under the name from before, moved to its number. a numbered
 // file there already (every phone keeps one, see makeContainerPlaceholders)
@@ -400,20 +421,30 @@ Future<void> _toNumberedName(HaloContainer c, String docs) async {
     if (c.wrapped) return;
     if (!await _decoyOldWins(old, now)) return;
     await _dropMain(now);
+    _moveDb(old, now);
+    // the key that opened it goes with it, over the place holder's
+    final key = await _registry.read(key: kOldDecoyKeyName);
+    if (key != null) {
+      await _registry.write(key: kDecoyKeyName, value: key);
+      await _registry.delete(key: kOldDecoyKeyName);
+    }
+    return;
   }
   _moveDb(old, now);
 }
 
 // the decoy under both names: the one holding an identity is the decoy.
-// the numbered one without (a place holder) gives way. an old one that
-// opens and holds none was never a decoy (an older version makes the file
-// at its start and writes nothing in it), and it goes with its key. any
-// other pair stays as it is
+// the old one takes the number only when it holds one and the numbered one
+// does not (a place holder). an old one that holds none, or has no key
+// left, beside a numbered one that does was never a decoy (an older version
+// makes the file at its start and writes nothing in it) and goes with its
+// key. anything not shown either way stays as it is
 Future<bool> _decoyOldWins(String old, String now) async {
   final nowKey = await _registry.read(key: kDecoyKeyName);
-  if (await _identityIn(now, nowKey) != true) return true;
   final oldKey = await _registry.read(key: kOldDecoyKeyName);
-  if (await _identityIn(old, oldKey) == false) {
+  final oldHolds = oldKey == null ? false : await _identityIn(old, oldKey);
+  if (await _identityIn(now, nowKey) != true) return oldHolds == true;
+  if (oldHolds == false) {
     // the key first: a stop before the file goes leaves a file nothing opens
     await _registry.delete(key: kOldDecoyKeyName);
     await _shredDb(old);
@@ -422,14 +453,19 @@ Future<bool> _decoyOldWins(String old, String now) async {
 }
 
 // true when the file opens under [key] and holds an identity, false when
-// it opens and holds none, null when it does not open (a place holder, or
-// another key). opened as the app would, so a journal left by a stop is
-// rolled back rather than refused
+// it opens and holds none, null when it does not open (a place holder,
+// another key, or a journal only a write could roll back). read only: an
+// open for writing drops a file it cannot read on android
 Future<bool?> _identityIn(String path, String? key) async {
   if (key == null) return null;
   final Database db;
   try {
-    db = await openDatabase(path, password: key, singleInstance: false);
+    db = await openDatabase(
+      path,
+      password: key,
+      readOnly: true,
+      singleInstance: false,
+    );
   } catch (_) {
     return null;
   }
@@ -489,10 +525,15 @@ Future<void> settleOldName(HaloContainer c, String key) async {
   _moveDb(old, now);
 }
 
-// opened as the app would, so a journal left by a stop is rolled back
+// read only, as in _identityIn
 Future<bool> _opensUnder(String path, String key) async {
   try {
-    final db = await openDatabase(path, password: key, singleInstance: false);
+    final db = await openDatabase(
+      path,
+      password: key,
+      readOnly: true,
+      singleInstance: false,
+    );
     try {
       await db.rawQuery('SELECT count(*) FROM sqlite_master');
       return true;
