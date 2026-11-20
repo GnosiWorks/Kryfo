@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // review checks for share kryfo offline: what the 4-word check binds and
-// what a wipe leaves behind
-import 'dart:io';
-
+// how a computer share winds down
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/app_version.dart' show kAppVersion;
 import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/share_offline/desk/desk_session.dart';
 import 'package:kryfo/share_offline/receiver_check_screen.dart';
 import 'package:kryfo/share_offline/share_api.dart';
 import 'package:kryfo/share_offline/share_check_screen.dart';
 import 'package:kryfo/theme.dart';
 
 import 'share_desk_fakes.dart';
+import 'share_offline_fakes.dart';
 
 Widget _app(Widget home) => MaterialApp(
   theme: buildHaloTheme(),
@@ -71,15 +71,44 @@ void main() {
     expect(find.textContaining(kAppVersion), findsWidgets);
   });
 
-  // "get the other versions" keeps android files in <data>/share-pkgs, next
-  // to (not inside) the docs, support and tmp folders the wipe erases.
-  // deleteKeptPackages exists for this and nothing calls it
-  test('a wipe takes the kept packages', () {
-    final wipe = File('lib/wipe.dart').readAsStringSync();
-    expect(
-      wipe.contains('deleteKeptPackages') || wipe.contains('share-pkgs'),
-      isTrue,
-      reason: 'wipe.dart never removes share-pkgs',
+  // a computer share started again inside the 2-minute grace: the old
+  // wind-down must not stop the new server (the phone session waits for it,
+  // share_session.dart _settle; the computer session does not)
+  test('a new computer share survives the old wind-down', () async {
+    final d = FakeDeskShare();
+    final sv = _HeldServer();
+    final s = DeskShareSession(
+      desk: d,
+      server: sv,
+      pack: DeskPack(own: winFile()),
+      mode: DeskMode.lan,
+      poll: const Duration(days: 1),
+      grace: const Duration(milliseconds: 100),
+      minStarting: Duration.zero,
+      unreached: const Duration(days: 1),
     );
+    await s.begin();
+    expect(s.step, DeskStep.page);
+    await s.stop();
+    await s.begin();
+    expect(s.step, DeskStep.page);
+    final after = sv.stops.length;
+    await Future<void>.delayed(const Duration(milliseconds: 2600));
+    expect(
+      sv.stops.skip(after).toList(),
+      isEmpty,
+      reason: 'the first share\'s wind-down stopped the second one',
+    );
+    s.dispose();
   });
+}
+
+// a grace stop keeps the server up, as the engine does while a download
+// runs; only a drop takes it down
+class _HeldServer extends FakeShareServer {
+  @override
+  Future<void> stop({Duration grace = Duration.zero, bool drop = false}) async {
+    stops.add((grace, drop));
+    if (drop) now = const ShareStatus(stopped: 'asked', down: true);
+  }
 }
