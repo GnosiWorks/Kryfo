@@ -712,8 +712,10 @@ class _DeskFlowScreenState extends State<DeskFlowScreen> {
                   style: urlStyle,
                   children: [
                     TextSpan(text: '\u2066http://${link.typed}'),
+                    // the short token reads out and types; the qr and the
+                    // copied link carry the long one
                     TextSpan(
-                      text: link.long,
+                      text: link.short,
                       style: urlStyle.copyWith(color: HaloColors.amberText),
                     ),
                     const TextSpan(text: '\u2069'),

@@ -405,12 +405,25 @@ try {
       },
     );
     _ps = ps;
-    final first = await ps.stdout
+    // read both pipes to the end: a pipe left alone could block the script
+    final first = Completer<String>();
+    ps.stdout
         .transform(utf8.decoder)
         .transform(const LineSplitter())
-        .first
-        .timeout(const Duration(seconds: 15), onTimeout: () => 'timeout');
-    if (first.trim() != 'status Started') {
+        .listen(
+          (l) {
+            if (!first.isCompleted) first.complete(l.trim());
+          },
+          onDone: () {
+            if (!first.isCompleted) first.complete('');
+          },
+        );
+    unawaited(ps.stderr.drain<void>());
+    final got = await first.future.timeout(
+      const Duration(seconds: 15),
+      onTimeout: () => 'timeout',
+    );
+    if (got != 'status Started') {
       await stopHotspot();
       return null;
     }
