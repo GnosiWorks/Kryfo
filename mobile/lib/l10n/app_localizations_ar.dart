@@ -10664,6 +10664,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'بانتظار Wi-Fi · ⁨$detail⁩';
+  }
+
+  @override
   String get transferTapToDownload => 'انقر لجلبه';
 
   @override

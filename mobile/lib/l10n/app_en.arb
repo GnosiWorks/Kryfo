@@ -14118,6 +14118,15 @@
       }
     }
   },
+  "transferWaitsWifiAt": "Waiting for Wi-Fi · {detail}",
+  "@transferWaitsWifiAt": {
+    "description": "waiting file bubble: a wi-fi only download cut part way as the phone left wi-fi (or went on a metered network); it goes on by itself on wi-fi. detail like 12.4 mb of 40.0 mb",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "transferTapToDownload": "Tap to get it",
   "@transferTapToDownload": {
     "description": "waiting file bubble, after the size: a tap brings the file"

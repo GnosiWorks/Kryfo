@@ -2966,6 +2966,7 @@
   "transferResume": "Lanjutkan",
   "transferOnWifi": "Diunduh lewat Wi-Fi",
   "transferPausedAt": "Dijeda · {detail}",
+  "transferWaitsWifiAt": "Menunggu Wi-Fi · {detail}",
   "transferTapToDownload": "Ketuk untuk mengambilnya",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "Transfer file",

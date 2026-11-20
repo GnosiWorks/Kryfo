@@ -2966,6 +2966,7 @@
   "transferResume": "استئناف",
   "transferOnWifi": "يُنزَّل عبر Wi-Fi",
   "transferPausedAt": "متوقف مؤقتًا · ⁨{detail}⁩",
+  "transferWaitsWifiAt": "بانتظار Wi-Fi · ⁨{detail}⁩",
   "transferTapToDownload": "انقر لجلبه",
   "transferSizeLine": "⁨{size}⁩ · ⁨{state}⁩",
   "transferNoteTitle": "نقل الملفات",

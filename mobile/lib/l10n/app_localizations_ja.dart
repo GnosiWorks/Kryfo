@@ -10373,6 +10373,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Wi-Fiを待っています · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'タップして受け取る';
 
   @override

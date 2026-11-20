@@ -2966,6 +2966,7 @@
   "transferResume": "Продолжить",
   "transferOnWifi": "Скачается по Wi-Fi",
   "transferPausedAt": "Пауза · {detail}",
+  "transferWaitsWifiAt": "Ждёт Wi-Fi · {detail}",
   "transferTapToDownload": "Нажми, чтобы получить",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "Передача файлов",

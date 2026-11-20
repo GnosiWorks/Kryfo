@@ -745,6 +745,143 @@ void main() {
       expect(eng.fetched, hasLength(1), reason: 'fetched on mobile data');
     });
 
+    // the next try is due now, not after its back-off
+    Future<void> due(String uid) => live.mem.update(
+      'file_fetches',
+      {'next_at': 0},
+      where: 'msg_uid = ?',
+      whereArgs: [uid],
+    );
+
+    test('leaving wi-fi stops one that came on its own there at once; it '
+        'waits for wi-fi with what came, and comes back on wi-fi', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wn'));
+      expect((await fetchOf(live.mem, 'wn'))!.state, kFetchWaiting);
+      eng.during = () async {
+        // half of its one sealed chunk in
+        await File(
+          '${eng.fetched.last}.part',
+        ).writeAsBytes(List.filled((kDropChunk + 16) ~/ 2, 1));
+        unmeteredNow = () async => false;
+        await app.fileNetChanged();
+        eng.answer = 'error: cancelled';
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, contains('f:${'ab' * 16}'));
+      expect((await fetchOf(live.mem, 'wn'))!.state, kFetchAsks);
+      expect(live.msg('wn'), isNotNull, reason: 'filed, waits for wi-fi');
+      expect(fileWaitOf('wn')!.state, WaitState.asks);
+      expect(fileWaitOf('wn')!.share, closeTo(0.5, 0.01));
+      // on mobile data nothing comes, however often the pass runs
+      eng.during = null;
+      eng.answer = 'ok';
+      await app.fetchDropsInForTest(live);
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      unmeteredNow = () async => true;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+      expect(File(live.msg('wn')!['file_path'] as String).existsSync(), isTrue);
+    });
+
+    test('the files behind a cut one wait for wi-fi too', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wq1', id: 'a1'));
+      await from(_x, await drop('wq2', id: 'a2'));
+      eng.answer = 'error: net';
+      eng.during = () async => unmeteredNow = () async => false;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      expect((await fetchOf(live.mem, 'wq1'))!.state, kFetchAsks);
+      expect((await fetchOf(live.mem, 'wq2'))!.state, kFetchAsks);
+      expect(fileWaitOf('wq2')!.state, WaitState.asks);
+    });
+
+    test('one come off a wi-fi wait is cut when the wi-fi goes and is never '
+        'tried on mobile data', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      await from(_x, await drop('wc'));
+      expect((await fetchOf(live.mem, 'wc'))!.state, kFetchAsks);
+      unmeteredNow = () async => true;
+      eng.during = () async {
+        expect(fileWaitOf('wc')!.state, WaitState.coming);
+        unmeteredNow = () async => false;
+        await app.fileNetChanged();
+        eng.answer = 'error: cancelled';
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, contains('f:${'ab' * 16}'));
+      // its row stays asks: a restart on mobile data does not take it for
+      // a tap
+      expect((await fetchOf(live.mem, 'wc'))!.state, kFetchAsks);
+      expect(fileWaitOf('wc')!.state, WaitState.asks);
+      eng.during = null;
+      eng.answer = 'ok';
+      await due('wc');
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      unmeteredNow = () async => true;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+      expect(File(live.msg('wc')!['file_path'] as String).existsSync(), isTrue);
+    });
+
+    test('a pause on one come off a wi-fi wait pauses it', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      await from(_x, await drop('wp'));
+      unmeteredNow = () async => true;
+      eng.during = () async {
+        await app.pauseDownload('wp');
+        eng.answer = 'error: cancelled';
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, contains('f:${'ab' * 16}'));
+      expect((await fetchOf(live.mem, 'wp'))!.state, kFetchPaused);
+      expect(fileWaitOf('wp')!.state, WaitState.paused);
+    });
+
+    test('a tap goes on over mobile data', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      await from(_x, await drop('wt'));
+      await app.downloadNow('wt');
+      eng.answer = 'error: net';
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      expect((await fetchOf(live.mem, 'wt'))!.state, kFetchComing);
+      // a network change does not stop a tap's
+      eng.during = () async {
+        await app.fileNetChanged();
+        eng.answer = 'ok';
+      };
+      await due('wt');
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+      expect(eng.cancels, isEmpty);
+      expect(File(live.msg('wt')!['file_path'] as String).existsSync(), isTrue);
+    });
+
+    test('a kind set to come always goes on over mobile data', () async {
+      await rule(GetKind.video, AutoGet.always);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wa'));
+      eng.answer = 'error: net';
+      eng.during = () async {
+        unmeteredNow = () async => false;
+        await app.fileNetChanged();
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, isEmpty);
+      expect((await fetchOf(live.mem, 'wa'))!.state, kFetchWaiting);
+      eng.during = null;
+      eng.answer = 'ok';
+      await due('wa');
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+    });
+
     test('a video sent as a file waits for a tap, on wi-fi too', () async {
       unmeteredNow = () async => true;
       await from(_x, await drop('wv', name: 'trip.mp4'));

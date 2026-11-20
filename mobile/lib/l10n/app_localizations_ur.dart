@@ -10430,6 +10430,11 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Wi-Fi کا انتظار · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'لینے کے لیے ٹیپ کریں';
 
   @override

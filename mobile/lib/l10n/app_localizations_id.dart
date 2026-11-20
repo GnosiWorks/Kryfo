@@ -10374,6 +10374,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Menunggu Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'Ketuk untuk mengambilnya';
 
   @override

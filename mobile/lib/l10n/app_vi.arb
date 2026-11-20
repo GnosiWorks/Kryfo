@@ -2966,6 +2966,7 @@
   "transferResume": "Tiếp tục",
   "transferOnWifi": "Tải qua Wi-Fi",
   "transferPausedAt": "Đã tạm dừng · {detail}",
+  "transferWaitsWifiAt": "Đang chờ Wi-Fi · {detail}",
   "transferTapToDownload": "Chạm để nhận",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "Truyền tệp",

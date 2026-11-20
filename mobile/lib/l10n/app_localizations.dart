@@ -18100,6 +18100,12 @@ abstract class AppLocalizations {
   /// **'Paused · {detail}'**
   String transferPausedAt(String detail);
 
+  /// waiting file bubble: a wi-fi only download cut part way as the phone left wi-fi (or went on a metered network); it goes on by itself on wi-fi. detail like 12.4 mb of 40.0 mb
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi · {detail}'**
+  String transferWaitsWifiAt(String detail);
+
   /// waiting file bubble, after the size: a tap brings the file
   ///
   /// In en, this message translates to:

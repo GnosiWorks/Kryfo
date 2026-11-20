@@ -15,8 +15,12 @@ final Map<String, String> _dropDays = {};
 bool _dropFetchAgain = false;
 
 // the fetch under way: its database, its engine key and its chat, so a
-// vault that closes stops its own
-({HaloDb d, String key, String chat})? _fetching;
+// vault that closes stops its own; its message, and whether it came on its
+// own under a wi-fi only setting, so leaving wi-fi stops it
+({HaloDb d, String key, String chat, String uid, bool wifiOnly})? _fetching;
+
+// the network as the last change found it: metered or not, null before one
+bool? _filesUnmetered;
 
 extension AppStateFiles on AppState {
   // ---- which phones fetch from the files service ----
@@ -345,6 +349,61 @@ extension AppStateFiles on AppState {
     );
   }
 
+  // [kind] is set to come on its own over wi-fi only. a file always waits
+  // for a tap, whatever it says
+  static bool _wifiOnly(GetKind? kind, Map<GetKind, AutoGet> rules) =>
+      kind != null && kind != GetKind.file && rules[kind] == AutoGet.wifi;
+
+  /// the network changed. a file that came on its own under wi-fi only
+  /// stops the moment the phone is off wi-fi or on a metered one; what
+  /// waits for wi-fi comes once the phone is back on it
+  Future<void> fileNetChanged() async {
+    try {
+      final u = await unmeteredNow();
+      final was = _filesUnmetered;
+      _filesUnmetered = u;
+      if (!u) {
+        final f = _fetching;
+        if (f != null && f.wifiOnly) engine.fileCancel(f.key);
+      } else if (was == false) {
+        await fetchDrops();
+      }
+    } catch (e) {
+      dlog('files: network change not weighed (${e.runtimeType})');
+    }
+  }
+
+  // how much of [frame] is on this phone, 0..1, from its sealed .part
+  Future<double> _partShare(DropFetch f, DropFrame frame) async {
+    try {
+      final all = frame.chunks * (kDropChunk + 16);
+      if (all <= 0) return 0;
+      final n = await File('${f.path}.part').length();
+      return (n / all).clamp(0.0, 1.0);
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  // a file that came on its own under wi-fi only, the phone off wi-fi now:
+  // its message is filed and waits for wi-fi, the bytes so far kept. no try
+  // is spent, so it comes at once when wi-fi is back
+  Future<void> _waitForWifi(
+    HaloDb d,
+    Database db,
+    DropFetch f,
+    UnwrappedMessage env,
+    DropFrame frame,
+    String chat,
+  ) async {
+    await fetchState(db, f.uid, kFetchAsks);
+    incomingMediaDone(chat);
+    await _fileNow(d, f, env);
+    final share = await _partShare(f, frame);
+    final w = fileWaitOf(f.uid);
+    if (w != null && share > 0) setFileWait(f.uid, w.copyWith(share: share));
+  }
+
   /// the person asked for a waiting file, or to go on with a paused one
   Future<void> downloadNow(String uid) async {
     for (final d in [live, ?_openVault]) {
@@ -366,7 +425,13 @@ extension AppStateFiles on AppState {
       final db = await d.open();
       final f = await fetchOf(db, uid);
       if (f == null) continue;
-      if (f.state != kFetchWaiting && f.state != kFetchComing) return;
+      // one that came on its own off a wi-fi wait keeps its row at asks
+      final byRule =
+          f.state == kFetchAsks &&
+          (_fetching?.uid == uid || fileWaitOf(uid)?.state == WaitState.coming);
+      if (f.state != kFetchWaiting && f.state != kFetchComing && !byRule) {
+        return;
+      }
       await fetchState(db, uid, kFetchPaused);
       final w = fileWaitOf(uid);
       if (w != null) setFileWait(uid, w.copyWith(state: WaitState.paused));
@@ -550,12 +615,29 @@ extension AppStateFiles on AppState {
           } else {
             // a blind fetch may have finished since the frame was kept
             await takeHeld(await d.container.mediaDir(), frame.token!, f.path);
+            final kind = getKindOf(
+              env.fileName,
+              inSet: env.album?.files ?? false,
+            );
+            final wifiOnly = _wifiOnly(
+              kind,
+              await loadAutoGet(session.container),
+            );
+            // wi-fi only, and the phone is off it: one held whole still
+            // opens, with no download
+            if (wifiOnly &&
+                !await unmeteredNow() &&
+                await _partShare(f, frame) < 1) {
+              await _waitForWifi(d, db, f, env, frame, chat);
+              continue;
+            }
             final r = await _fetchOne(
               d,
               f,
               frame,
               chat,
               quiet: env.gif || env.voice,
+              wifiOnly: wifiOnly,
             );
             // the chat was cleared or put away while it came: nothing of it
             // is filed, and the service hears this phone is done with it
@@ -569,6 +651,11 @@ extension AppStateFiles on AppState {
             if (r != 'ok' && after.state == kFetchPaused) {
               incomingMediaDone(chat);
               await _fileNow(d, f, env);
+              continue;
+            }
+            // cut as the phone left wi-fi: never on with mobile data
+            if (r != 'ok' && wifiOnly && !await unmeteredNow()) {
+              await _waitForWifi(d, db, f, env, frame, chat);
               continue;
             }
             if (r == 'ok') {
@@ -839,25 +926,25 @@ extension AppStateFiles on AppState {
       await _neverCame(d, db, f, frame);
       return;
     }
-    var state = f.state;
+    final state = f.state;
     final rules = await loadAutoGet(session.container);
     final kind = getKindOf(env.fileName, inSet: env.album?.files ?? false);
-    // one that waits for wi-fi comes once it is on wi-fi
-    if (state == kFetchAsks && autoGets(rules, kind, await unmeteredNow())) {
-      state = kFetchComing;
-      await fetchState(db, f.uid, state);
-    }
+    // one that waits for wi-fi comes once it is on wi-fi. its row stays at
+    // asks: coming is a tap's alone, which no network change stops
+    final byRule =
+        state == kFetchAsks && autoGets(rules, kind, await unmeteredNow());
+    final wifiOnly = byRule && _wifiOnly(kind, rules);
     final w = fileWaitOf(f.uid);
     setFileWait(
       f.uid,
       FileWait(
         size: frame.size,
-        state: _waitStateOf(state),
+        state: byRule ? WaitState.coming : _waitStateOf(state),
         rule: kind == null ? AutoGet.always : rules[kind]!,
         share: w?.share ?? 0,
       ),
     );
-    if (state != kFetchComing) return;
+    if (state != kFetchComing && !byRule) return;
     final r = await _fetchOne(
       d,
       f,
@@ -865,6 +952,7 @@ extension AppStateFiles on AppState {
       chat,
       waiting: true,
       quiet: env.gif || env.voice,
+      wifiOnly: wifiOnly,
     );
     final after = await fetchOf(db, f.uid);
     if (after == null || await d.incomingFilePath(f.uid) == null) {
@@ -876,6 +964,12 @@ extension AppStateFiles on AppState {
     if (r != 'ok' && after.state == kFetchPaused) {
       final w = fileWaitOf(f.uid);
       if (w != null) setFileWait(f.uid, w.copyWith(state: WaitState.paused));
+      return;
+    }
+    // cut as the phone left wi-fi: it waits for wi-fi again, no try spent
+    if (r != 'ok' && wifiOnly && !await unmeteredNow()) {
+      final w = fileWaitOf(f.uid);
+      if (w != null) setFileWait(f.uid, w.copyWith(state: WaitState.asks));
       return;
     }
     if (r == 'ok') {
@@ -929,9 +1023,11 @@ extension AppStateFiles on AppState {
     bool waiting = false,
     // a gif or a voice note: no share shows
     bool quiet = false,
+    // it came on its own under wi-fi only: leaving wi-fi stops it
+    bool wifiOnly = false,
   }) async {
     final key = 'f:${frame.id}';
-    final mine = (d: d, key: key, chat: chat);
+    final mine = (d: d, key: key, chat: chat, uid: f.uid, wifiOnly: wifiOnly);
     _fetching = mine;
     if (waiting) fileWaitFetching(f.uid, true);
     final watch = Timer.periodic(const Duration(milliseconds: 500), (_) {
