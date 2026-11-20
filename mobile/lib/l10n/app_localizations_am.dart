@@ -12403,6 +12403,343 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareRxSetUp => 'Kryfoን አዘጋጅ';
 
   @override
+  String get shareGiveOfflinePc => 'ከዚህ ኮምፒውተር ያለ ኢንተርኔት ይስጧቸው';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo ለWindows';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo ለLinux';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo ለAndroid ስልኮች';
+
+  @override
+  String get shareDeskPickLine => 'Kryfoን ከዚህ ኮምፒውተር በቀጥታ በአጠገብዎ ላሉ ሰዎች ይስጡ። የመተግበሪያ መደብር የለም፣ መሃል ማንም የለም።';
+
+  @override
+  String get shareDeskSmallWifi => 'ትንሽ Wi-Fi ይፍጠሩ';
+
+  @override
+  String get shareDeskSmallHintWin => 'ለዚህ ኮምፒውተር እና ለእነሱ ብቻ፣ በሕዝብ ቦታዎች ውስጥ በጣም ደህንነቱ የተጠበቀ መንገድ። Windows መፍጠር ካልቻለ የሆትስፖት ቅንብሮቹን እንከፍታለን።';
+
+  @override
+  String get shareDeskSmallHintLinux => 'ለዚህ ኮምፒውተር እና ለእነሱ ብቻ፣ በሕዝብ ቦታዎች ውስጥ በጣም ደህንነቱ የተጠበቀ መንገድ።';
+
+  @override
+  String get shareDeskLan => 'በዚህ Wi-Fi ወይም አውታረ መረብ ላይ';
+
+  @override
+  String get shareDeskLanHint => 'ኮድ ይቃኛሉ ወይም ሊንክ ይከፍታሉ፣ ከዚያ ያወርዳሉ።';
+
+  @override
+  String get shareDeskUsb => 'በUSB ፍላሽ ወይም በአቃፊ ውስጥ አስቀምጥ';
+
+  @override
+  String get shareDeskWhat => 'ይህ ኮምፒውተር የሚያጋራው';
+
+  @override
+  String get shareDeskReady => 'ዝግጁ';
+
+  @override
+  String get shareDeskNoCopy => 'በዚህ ኮምፒውተር ላይ እስካሁን የጫኚው ቅጂ የለም';
+
+  @override
+  String get shareDeskAndroidRow => 'Android ስልኮች';
+
+  @override
+  String get shareDeskAndroidGet => 'እስካሁን በዚህ ኮምፒውተር ላይ የለም። አንድ ጊዜ በTor ያግኙት።';
+
+  @override
+  String get shareDeskMakingLine => 'ለዚህ ኮምፒውተር እና ለስልካቸው ብቻ። ጥቂት ሰከንዶች።';
+
+  @override
+  String get shareDeskOnlyTwo => 'ለዚህ ኮምፒውተር እና ለስልካቸው ብቻ። ከኢንተርኔት ጋር አልተገናኘም።';
+
+  @override
+  String get shareDeskOnlineLine => 'ለዚህ ኮምፒውተር እና ለስልካቸው ብቻ። ተገናኝተው ሳሉ የዚህን ኮምፒውተር ኢንተርኔት መጠቀም ይችላሉ።';
+
+  @override
+  String get shareDeskLeftWifi => 'ይህ ኮምፒውተር ለዚህ ሲል የራሱን Wi-Fi ለቅቋል። ማጋራቱን ሲያቆሙ እንደገና ይገናኛል።';
+
+  @override
+  String get shareDeskStepWin => 'ደረጃ 1 ከ2 · የWindows ሆትስፖት';
+
+  @override
+  String get shareDeskTurnOnWin => 'በWindows ውስጥ የሞባይል ሆትስፖትን ያብሩ';
+
+  @override
+  String get shareDeskWinLine => 'የዚህ ኮምፒውተር Wi-Fi ለKryfo አውታረ መረብ መፍጠር አይችልም። Windows ግን በአንድ ማብሪያ ይችላል።';
+
+  @override
+  String get shareDeskWinStep2 => 'የሞባይል ሆትስፖትን ያብሩ';
+
+  @override
+  String get shareDeskWinOn => 'የሞባይል ሆትስፖት በርቷል';
+
+  @override
+  String get shareDeskWinWaiting => 'የሞባይል ሆትስፖትን በመጠበቅ ላይ';
+
+  @override
+  String get shareDeskWinJoin => 'Windows እዚያ በሚያሳየው ስም እና የይለፍ ቃል ይገናኛሉ። ይህ ኮምፒውተር መስመር ላይ ከሆነ፣ ተገናኝተው ሳሉ ኢንተርኔቱን መጠቀም ይችላሉ።';
+
+  @override
+  String get shareDeskOnWifi => 'በዚህ Wi-Fi ላይ';
+
+  @override
+  String get shareDeskFirewall => 'Windows Kryfo ይህን አውታረ መረብ እንዲደርስ ይፈቀድ እንደሆነ ይጠይቃል። የግል አውታረ መረቦችን ይምረጡ።';
+
+  @override
+  String get shareDeskOnlyNetwork => 'በዚህ አውታረ መረብ ላይ ብቻ። ከኢንተርኔት አይደረስበትም።';
+
+  @override
+  String get shareDeskOnlySmall => 'በዚህ ትንሽ Wi-Fi ላይ ብቻ።';
+
+  @override
+  String get shareDeskNewLink => 'ይህን በከፈቱ ቁጥር ሊንኩ አዲስ ነው።';
+
+  @override
+  String get shareDeskPublicHint => 'በካፌ ወይም በሌላ የሕዝብ Wi-Fi ላይ በምትኩ ትንሽ Wi-Fi ይፍጠሩ ወይም USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskPublicHintUsb => 'በካፌ ወይም በሌላ የሕዝብ Wi-Fi ላይ በምትኩ USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskCanGet => 'ሊያገኙ የሚችሉት · 4ቱን ቃላት ያረጋግጡ';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command በ$hex ይጀምራል';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'ከF-Droid፣ GitHub እና kryfo.app በሚመጣ በእያንዳንዱ የAndroid ቅጂ ላይ ተመሳሳይ ቃላት';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'ሊንኩን የሚከፍቱ ስልኮች «ይህ ኮምፒውተር $name ብቻ አለው» ያያሉ።';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'እስኪጨርሱ ድረስ ይህን መስኮት ክፍት ያድርጉት።';
+
+  @override
+  String get shareDeskBlockedHead => 'ሌላው መሣሪያ ይህን ኮምፒውተር መድረስ አልቻለም';
+
+  @override
+  String get shareDeskBlockedWin => 'ሁለታችሁም በአንድ Wi-Fi ላይ መሆናችሁን ያረጋግጡ። Windows ስለKryfo ከጠየቀ በግል አውታረ መረቦች ላይ ይፍቀዱለት።';
+
+  @override
+  String get shareDeskBlockedLinux => 'በዚህ ኮምፒውተር ላይ ያለ ፋየርዎል Kryfoን እየከለከለ ሊሆን ይችላል። ይፍቀዱለት፣ ወይም USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskUseUsb => 'በምትኩ USB ፍላሽ ይጠቀሙ';
+
+  @override
+  String get shareDeskUseUsbShort => 'USB ፍላሽ ይጠቀሙ';
+
+  @override
+  String get shareDeskPublicHead => 'ይህ አውታረ መረብ ለማጋራት ሊያገለግል አይችልም';
+
+  @override
+  String get shareDeskPublicLine => 'እዚህ ይህ ኮምፒውተር ከኢንተርኔት ሊደረስበት ስለሚችል Kryfo ገጽ አይከፍትበትም። በምትኩ ትንሽ Wi-Fi ይፍጠሩ ወይም USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskPublicLineUsb => 'እዚህ ይህ ኮምፒውተር ከኢንተርኔት ሊደረስበት ስለሚችል Kryfo ገጽ አይከፍትበትም። በምትኩ USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskOfflineHead => 'ይህ ኮምፒውተር በምንም አውታረ መረብ ላይ የለም';
+
+  @override
+  String get shareDeskOfflineLine => 'ከWi-Fi ጋር ይገናኙ፣ ትንሽ Wi-Fi ይፍጠሩ ወይም USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'ከWi-Fi ወይም ከአውታረ መረብ ጋር ይገናኙ፣ ወይም USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskFailedHead => 'ይህ ኮምፒውተር Wi-Fiን አልጀመረም';
+
+  @override
+  String get shareDeskFailedLine => 'Wi-Fiው ሥራ ላይ ወይም ጠፍቶ ሊሆን ይችላል። እንደገና ይሞክሩ፣ ወይም በዚህ Wi-Fi ላይ ያጋሩ።';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo ገጹን መክፈት አልቻለም';
+
+  @override
+  String get shareDeskNoPageLine => 'እንደገና ይሞክሩ። መደጋገሙ ከቀጠለ USB ፍላሽ ይጠቀሙ።';
+
+  @override
+  String get shareDeskPageOff => 'ገጹ ጠፍቷል፣ ፖርቱም ተዘግቷል።';
+
+  @override
+  String get shareDeskWinOffLine => 'የKryfo ገጽ ጠፍቷል። ሲጨርሱ በWindows ቅንብሮች ውስጥ የሞባይል ሆትስፖትን ያጥፉ።';
+
+  @override
+  String get shareDeskStoppedZero => 'በዚህ ጊዜ ማንም አላወረደም። ገጹ ጠፍቷል፣ ፖርቱም ተዘግቷል።';
+
+  @override
+  String get shareDeskUsbLine => 'የሚቀመጠውን ይምረጡ፣ ከዚያ ፍላሹን ወይም አቃፊውን። 4ቱን ቃላት የያዘ አጭር ማስታወሻ አብሮ ይሄዳል።';
+
+  @override
+  String get shareDeskNoteHint => '4ቱ ቃላት እና የሃሽ ትዕዛዞቹ';
+
+  @override
+  String get shareDeskTotal => 'ድምር';
+
+  @override
+  String get shareDeskChooseFolder => 'አቃፊ ይምረጡ';
+
+  @override
+  String get shareDeskOpenFolder => 'አቃፊውን ክፈት';
+
+  @override
+  String get shareDeskSavedLater => 'በኋላ የሚያገኘው ሰው፦ ከማስኬዱ በፊት የፋይሉን 4 ቃላት ወይም ሃሽ ከማስታወሻው ጋር ያነጻጽር።';
+
+  @override
+  String get shareDeskSpaceFewer => 'የአንድ ፋይል ምልክት ያንሡ ወይም ሌላ ቦታ ይምረጡ።';
+
+  @override
+  String get shareDeskSpaceOther => 'ሌላ ቦታ ይምረጡ።';
+
+  @override
+  String get shareDeskPickFewer => 'ያነሱ ፋይሎችን ይምረጡ';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version፣ ያለ ኢንተርኔት የተላለፈ';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'ፋይልን ከማስኬድዎ ወይም ከመጫንዎ በፊት ያረጋግጡ። የኮምፒውተር ፋይል SHA-256 ሃሽ ከታች ባሉት ተመሳሳይ ፊደሎች ይጀምራል። የAndroid ፋይል Kryfo መጀመሪያ ሲከፈት 4 ቃላቱን ያሳያል።';
+
+  @override
+  String get shareDeskNoCopyHead => 'ይህ ኮምፒውተር እስካሁን የጫኚው ቅጂ የለውም';
+
+  @override
+  String get shareDeskNoCopyWin => 'Kryfo በማዋቀሪያ ፋይል ሲጫን አንድ ቅጂ ያስቀምጣል። የzip እና የቆዩ ጭነቶች የላቸውም።';
+
+  @override
+  String get shareDeskNoCopyLinux => 'install.sh የመጣበትን tar.gz ሲሰጠው Kryfo አንድ ቅጂ ያስቀምጣል።';
+
+  @override
+  String get shareDeskStillAndroid => 'አሁንም Kryfo ለAndroid ስልኮች መስጠት ይችላል።';
+
+  @override
+  String get shareDeskGetAndroidLine => 'በTor ካገኙት በኋላ Kryfo ለAndroid ስልኮች መስጠት ይችላል።';
+
+  @override
+  String get shareDeskGetAndroid => 'የAndroid ስሪቱን ያግኙ';
+
+  @override
+  String get shareDeskOtherTitle => 'ሌሎቹን ስሪቶች ያግኙ';
+
+  @override
+  String get shareDeskOtherHead => '*በTor* ያግኟቸው';
+
+  @override
+  String get shareDeskOtherHeadRunning => '*በTor* በማግኘት ላይ';
+
+  @override
+  String get shareDeskOtherLine => 'ከKryfo የልቀት ገጽ። እያንዳንዱ ፋይል ከመቀመጡ በፊት በKryfo ቼክሰሞች እና የፊርማ ቁልፍ ይረጋገጣል።';
+
+  @override
+  String get shareDeskOtherKeep => 'እስከዚያው Kryfoን መጠቀም መቀጠል ይችላሉ።';
+
+  @override
+  String get shareDeskOtherTor => 'የዚህ የKryfo ስሪት ፋይሎች ብቻ። ምንም ነገር በራሱ አይጀምርም።';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'አስቀድሞ በዚህ ኮምፒውተር ላይ · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · አብዛኞቹ ስልኮች';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · የቆዩ ስልኮች';
+
+  @override
+  String get shareDeskMostHint => 'ትንሹ ፋይል፣ ለአብዛኞቹ ስልኮች';
+
+  @override
+  String get shareDeskOlderHint => 'ለቆዩ ስልኮችም፣ ትልቅ ፋይል';
+
+  @override
+  String get shareDeskChecked => 'ተረጋግጧል';
+
+  @override
+  String get shareDeskNext => 'ቀጣይ';
+
+  @override
+  String get shareDeskNotKept => 'አልተቀመጠም';
+
+  @override
+  String get shareDeskConnecting => 'በTor በመገናኘት ላይ';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done ከ$total';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'በKryfo አልተፈረመም፣ ስለዚህ ተሰርዟል';
+
+  @override
+  String get shareDeskFetchHash => 'ከKryfo ቼክሰሞች ጋር አልተዛመደም፣ ስለዚህ ተሰርዟል';
+
+  @override
+  String get shareDeskFetchSpace => 'በዚህ ኮምፒውተር ላይ በቂ ቦታ የለም';
+
+  @override
+  String get shareDeskFetchNet => 'ግንኙነቱ ተቋርጧል። ካቆመበት ለመቀጠል እንደገና ይሞክሩ።';
+
+  @override
+  String get shareDeskStoppedGetting => 'ቆሟል። ካቆመበት ለመቀጠል እንደገና ይሞክሩ።';
+
+  @override
+  String get shareDeskGetThem => 'ያግኙ';
+
+  @override
+  String get shareDeskStopGetting => 'ማግኘቱን ያቁሙ';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '$name አውርድ · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'እዚህም፦';
+
+  @override
+  String get sharePageBeforeRun => 'ከማስኬድዎ በፊት';
+
+  @override
+  String get sharePageCheckPs => 'ፋይሉን በPowerShell ውስጥ ያረጋግጡ፦';
+
+  @override
+  String get sharePageCheckTerm => 'ፋይሉን በተርሚናል ውስጥ ያረጋግጡ፦';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'ሃሹ በ$hex ይጀምራል። የጓደኛዎ ማያ ገጽ ተመሳሳዩን ከእነዚህ 4 ቃላት ጋር ያሳያል፦';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows ኮምፒውተርዎን እንደጠበቀ ሊናገር ይችላል። «ተጨማሪ መረጃ»ን፣ ከዚያ «ለማንኛውም አሂድ»ን ይምረጡ።';
+
+  @override
+  String get sharePageDiffStart => 'አጀማመሩ የተለየ ነው? አያስኪዱት። ይሰርዙት።';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'ይህ ኮምፒውተር $name ብቻ አለው።';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'ጓደኛዎ መጀመሪያ የAndroid ስሪቱን እንዲያገኝ ወይም የመተግበሪያውን ፋይል በሌላ መንገድ እንዲልክልዎ ይጠይቁ።';
+
+  @override
   String get shareRxBadHead => 'ይህን ቅጂ አይጠቀሙ';
 
   @override

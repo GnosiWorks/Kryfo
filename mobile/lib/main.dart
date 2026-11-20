@@ -157,6 +157,7 @@ import 'screens/modes_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/my_kryfo_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'share_offline/desk/desk_screens.dart' show openDeskShare;
 import 'share_offline/share_pick_screen.dart'
     show openShareKryfo, shareReady, warmSharePack;
 import 'share_offline/receiver_check_screen.dart'

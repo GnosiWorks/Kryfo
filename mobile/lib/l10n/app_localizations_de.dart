@@ -12405,6 +12405,343 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shareRxSetUp => 'Kryfo einrichten';
 
   @override
+  String get shareGiveOfflinePc => 'Gib es ihnen offline, von diesem Computer';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo für Windows';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo für Linux';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo für Android-Handys';
+
+  @override
+  String get shareDeskPickLine => 'Gib Kryfo Leuten in deiner Nähe, direkt von diesem Computer. Kein App-Store, niemand dazwischen.';
+
+  @override
+  String get shareDeskSmallWifi => 'Kleines Wi-Fi erstellen';
+
+  @override
+  String get shareDeskSmallHintWin => 'Nur für diesen Computer und ihres, der sicherste Weg an öffentlichen Orten. Wenn Windows es nicht schafft, öffnen wir die Hotspot-Einstellungen.';
+
+  @override
+  String get shareDeskSmallHintLinux => 'Nur für diesen Computer und ihres, der sicherste Weg an öffentlichen Orten.';
+
+  @override
+  String get shareDeskLan => 'In diesem Wi-Fi oder Netzwerk';
+
+  @override
+  String get shareDeskLanHint => 'Sie scannen einen Code oder öffnen einen Link und laden herunter.';
+
+  @override
+  String get shareDeskUsb => 'Auf USB-Stick oder in Ordner speichern';
+
+  @override
+  String get shareDeskWhat => 'Was dieser Computer teilt';
+
+  @override
+  String get shareDeskReady => 'Bereit';
+
+  @override
+  String get shareDeskNoCopy => 'Noch keine Kopie des Installers auf diesem Computer';
+
+  @override
+  String get shareDeskAndroidRow => 'Android-Handys';
+
+  @override
+  String get shareDeskAndroidGet => 'Noch nicht auf diesem Computer. Hol es einmal, über Tor.';
+
+  @override
+  String get shareDeskMakingLine => 'Nur für diesen Computer und ihr Handy. Ein paar Sekunden.';
+
+  @override
+  String get shareDeskOnlyTwo => 'Nur für diesen Computer und ihr Handy. Es ist nicht mit dem Internet verbunden.';
+
+  @override
+  String get shareDeskOnlineLine => 'Nur für diesen Computer und ihr Handy. Solange sie verbunden sind, können sie das Internet dieses Computers nutzen.';
+
+  @override
+  String get shareDeskLeftWifi => 'Dieser Computer hat dafür sein eigenes Wi-Fi verlassen. Er verbindet sich wieder, wenn du das Teilen beendest.';
+
+  @override
+  String get shareDeskStepWin => 'Schritt 1 von 2 · Windows-Hotspot';
+
+  @override
+  String get shareDeskTurnOnWin => 'Schalte in Windows den mobilen Hotspot ein';
+
+  @override
+  String get shareDeskWinLine => 'Das Wi-Fi dieses Computers kann keins für Kryfo erstellen. Windows kann es, mit einem Schalter.';
+
+  @override
+  String get shareDeskWinStep2 => 'Mobilen Hotspot einschalten';
+
+  @override
+  String get shareDeskWinOn => 'Mobiler Hotspot ist an';
+
+  @override
+  String get shareDeskWinWaiting => 'Warte auf den mobilen Hotspot';
+
+  @override
+  String get shareDeskWinJoin => 'Sie verbinden sich mit dem Namen und Passwort, die Windows dort zeigt. Ist dieser Computer online, können sie dabei sein Internet nutzen.';
+
+  @override
+  String get shareDeskOnWifi => 'In diesem Wi-Fi';
+
+  @override
+  String get shareDeskFirewall => 'Windows fragt, ob Kryfo dieses Netzwerk erreichen darf. Wähle private Netzwerke.';
+
+  @override
+  String get shareDeskOnlyNetwork => 'Nur in diesem Netzwerk. Aus dem Internet nicht erreichbar.';
+
+  @override
+  String get shareDeskOnlySmall => 'Nur in diesem kleinen Wi-Fi.';
+
+  @override
+  String get shareDeskNewLink => 'Der Link ist jedes Mal neu, wenn du das hier öffnest.';
+
+  @override
+  String get shareDeskPublicHint => 'Im Café oder einem anderen öffentlichen Wi-Fi erstelle lieber ein kleines Wi-Fi oder nimm einen USB-Stick.';
+
+  @override
+  String get shareDeskPublicHintUsb => 'Im Café oder einem anderen öffentlichen Wi-Fi nimm lieber einen USB-Stick.';
+
+  @override
+  String get shareDeskCanGet => 'Was sie bekommen · prüft die 4 Wörter';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command beginnt mit $hex';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'Dieselben Wörter auf jeder Android-Kopie von F-Droid, GitHub und kryfo.app';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'Handys, die den Link öffnen, sehen „Dieser Computer hat nur $name“.';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'Lass dieses Fenster offen, bis sie fertig sind.';
+
+  @override
+  String get shareDeskBlockedHead => 'Das andere Gerät erreicht diesen Computer nicht';
+
+  @override
+  String get shareDeskBlockedWin => 'Prüft, ob ihr im selben Wi-Fi seid. Wenn Windows nach Kryfo gefragt hat, erlaube es für private Netzwerke.';
+
+  @override
+  String get shareDeskBlockedLinux => 'Eine Firewall auf diesem Computer blockiert Kryfo vielleicht. Erlaube es, oder nimm einen USB-Stick.';
+
+  @override
+  String get shareDeskUseUsb => 'Lieber einen USB-Stick nehmen';
+
+  @override
+  String get shareDeskUseUsbShort => 'USB-Stick nehmen';
+
+  @override
+  String get shareDeskPublicHead => 'In diesem Netzwerk kann nicht geteilt werden';
+
+  @override
+  String get shareDeskPublicLine => 'Hier ist dieser Computer aus dem Internet erreichbar, deshalb öffnet Kryfo hier keine Seite. Erstelle lieber ein kleines Wi-Fi oder nimm einen USB-Stick.';
+
+  @override
+  String get shareDeskPublicLineUsb => 'Hier ist dieser Computer aus dem Internet erreichbar, deshalb öffnet Kryfo hier keine Seite. Nimm lieber einen USB-Stick.';
+
+  @override
+  String get shareDeskOfflineHead => 'Dieser Computer ist in keinem Netzwerk';
+
+  @override
+  String get shareDeskOfflineLine => 'Verbinde dich mit einem Wi-Fi, erstelle ein kleines Wi-Fi oder nimm einen USB-Stick.';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'Verbinde dich mit einem Wi-Fi oder Netzwerk, oder nimm einen USB-Stick.';
+
+  @override
+  String get shareDeskFailedHead => 'Dieser Computer hat das Wi-Fi nicht gestartet';
+
+  @override
+  String get shareDeskFailedLine => 'Sein Wi-Fi ist vielleicht belegt oder aus. Versuch es noch mal, oder teile lieber in diesem Wi-Fi.';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo konnte seine Seite nicht öffnen';
+
+  @override
+  String get shareDeskNoPageLine => 'Versuch es noch mal. Passiert es wieder, nimm einen USB-Stick.';
+
+  @override
+  String get shareDeskPageOff => 'Die Seite ist aus und ihr Port geschlossen.';
+
+  @override
+  String get shareDeskWinOffLine => 'Die Seite von Kryfo ist aus. Schalte den mobilen Hotspot in den Windows-Einstellungen aus, wenn du fertig bist.';
+
+  @override
+  String get shareDeskStoppedZero => 'Diesmal hat niemand heruntergeladen. Die Seite ist aus und ihr Port geschlossen.';
+
+  @override
+  String get shareDeskUsbLine => 'Wähle, was gespeichert wird, dann den Stick oder Ordner. Eine kurze Notiz mit den 4 Wörtern kommt dazu.';
+
+  @override
+  String get shareDeskNoteHint => 'Die 4 Wörter und die Hash-Befehle';
+
+  @override
+  String get shareDeskTotal => 'Gesamt';
+
+  @override
+  String get shareDeskChooseFolder => 'Ordner wählen';
+
+  @override
+  String get shareDeskOpenFolder => 'Ordner öffnen';
+
+  @override
+  String get shareDeskSavedLater => 'Wer es später bekommt: vor dem Starten die 4 Wörter oder den Hash der Datei mit der Notiz vergleichen.';
+
+  @override
+  String get shareDeskSpaceFewer => 'Nimm ein Häkchen weg oder wähle einen anderen Ort.';
+
+  @override
+  String get shareDeskSpaceOther => 'Wähle einen anderen Ort.';
+
+  @override
+  String get shareDeskPickFewer => 'Weniger Dateien wählen';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version, offline weitergegeben';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'Prüfe eine Datei, bevor du sie startest oder installierst. Der SHA-256-Hash einer Computer-Datei beginnt mit denselben Zeichen wie unten. Eine Android-Datei zeigt ihre 4 Wörter, wenn Kryfo zum ersten Mal öffnet.';
+
+  @override
+  String get shareDeskNoCopyHead => 'Dieser Computer hat noch keine Kopie seines Installers';
+
+  @override
+  String get shareDeskNoCopyWin => 'Kryfo behält eine, wenn es mit der Setup-Datei installiert wird. Zip- und ältere Installationen haben keine.';
+
+  @override
+  String get shareDeskNoCopyLinux => 'Kryfo behält eine, wenn install.sh die tar.gz bekommt, aus der es kam.';
+
+  @override
+  String get shareDeskStillAndroid => 'Er kann trotzdem Kryfo für Android-Handys weitergeben.';
+
+  @override
+  String get shareDeskGetAndroidLine => 'Er kann Kryfo für Android-Handys weitergeben, sobald du es geholt hast, über Tor.';
+
+  @override
+  String get shareDeskGetAndroid => 'Android-Version holen';
+
+  @override
+  String get shareDeskOtherTitle => 'Die anderen Versionen holen';
+
+  @override
+  String get shareDeskOtherHead => 'Hol sie *über Tor*';
+
+  @override
+  String get shareDeskOtherHeadRunning => 'Hole sie *über Tor*';
+
+  @override
+  String get shareDeskOtherLine => 'Von Kryfos Release-Seite. Jede Datei wird mit Kryfos Prüfsummen und Signaturschlüssel geprüft, bevor sie behalten wird.';
+
+  @override
+  String get shareDeskOtherKeep => 'Du kannst Kryfo währenddessen weiter benutzen.';
+
+  @override
+  String get shareDeskOtherTor => 'Nur die Dateien dieser Kryfo-Version. Nichts startet von selbst.';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'Schon auf diesem Computer · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · die meisten Handys';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · ältere Handys';
+
+  @override
+  String get shareDeskMostHint => 'Die kleinere Datei, für die meisten Handys';
+
+  @override
+  String get shareDeskOlderHint => 'Auch für ältere Handys, eine größere Datei';
+
+  @override
+  String get shareDeskChecked => 'Geprüft';
+
+  @override
+  String get shareDeskNext => 'Als Nächstes';
+
+  @override
+  String get shareDeskNotKept => 'Nicht behalten';
+
+  @override
+  String get shareDeskConnecting => 'Verbinde über Tor';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done von $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'Nicht von Kryfo signiert, deshalb gelöscht';
+
+  @override
+  String get shareDeskFetchHash => 'Passte nicht zu Kryfos Prüfsummen, deshalb gelöscht';
+
+  @override
+  String get shareDeskFetchSpace => 'Nicht genug Platz auf diesem Computer';
+
+  @override
+  String get shareDeskFetchNet => 'Die Verbindung ist abgebrochen. Versuch es noch mal, es geht dort weiter, wo es stand.';
+
+  @override
+  String get shareDeskStoppedGetting => 'Angehalten. Versuch es noch mal, es geht dort weiter, wo es stand.';
+
+  @override
+  String get shareDeskGetThem => 'Holen';
+
+  @override
+  String get shareDeskStopGetting => 'Holen beenden';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '$name herunterladen · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'Auch hier:';
+
+  @override
+  String get sharePageBeforeRun => 'Bevor du sie startest';
+
+  @override
+  String get sharePageCheckPs => 'Prüfe die Datei in PowerShell:';
+
+  @override
+  String get sharePageCheckTerm => 'Prüfe die Datei in einem Terminal:';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'Der Hash beginnt mit $hex. Der Bildschirm deines Freundes zeigt dasselbe, mit diesen 4 Wörtern:';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows sagt vielleicht, dass es deinen PC geschützt hat. Wähle „Weitere Informationen“, dann „Trotzdem ausführen“.';
+
+  @override
+  String get sharePageDiffStart => 'Anderer Anfang? Nicht starten. Lösch sie.';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'Dieser Computer hat nur $name.';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'Bitte deinen Freund, zuerst die Android-Version zu holen oder dir die App-Datei anders zu schicken.';
+
+  @override
   String get shareRxBadHead => 'Nutze diese Kopie nicht';
 
   @override

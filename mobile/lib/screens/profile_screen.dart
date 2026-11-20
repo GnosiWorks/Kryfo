@@ -39,6 +39,7 @@ import '../l10n/l10n.dart';
 import '../wide/wide_pane.dart';
 import '../wide/read_width.dart' show DeskPage;
 import '../widgets/entrance.dart';
+import '../share_offline/desk/desk_screens.dart' show openDeskShare;
 import '../share_offline/share_pick_screen.dart'
     show openShareKryfo, shareReady, warmSharePack;
 
@@ -292,8 +293,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ),
 
                 // the code, the invite and adding are the phone's on a
-                // linked device
-                if (!linkedRole) ...[
+                // linked device. a linked computer keeps share kryfo
+                // offline: the app file holds nothing private
+                if (!linkedRole || onDesktop) ...[
                   _reveal(3, _Section(l10n.profileShareConnect)),
                   // the same rows as settings: one surface, a tile per row
                   _reveal(
@@ -302,26 +304,30 @@ class _ProfileScreenState extends State<ProfileScreen>
                       valueListenable: shareReady,
                       builder: (context, ready, _) => HaloGroup(
                         children: [
-                          HaloRow(
-                            icon: Icons.qr_code_2_outlined,
-                            label: l10n.profileMyKryfoCode,
-                            onTap: () => deskPush(
-                              context,
-                              haloRoute(const MyKryfoScreen()),
+                          if (!linkedRole) ...[
+                            HaloRow(
+                              icon: Icons.qr_code_2_outlined,
+                              label: l10n.profileMyKryfoCode,
+                              onTap: () => deskPush(
+                                context,
+                                haloRoute(const MyKryfoScreen()),
+                              ),
                             ),
-                          ),
-                          HaloRow(
-                            icon: Icons.person_add_outlined,
-                            label: l10n.profileAddContact,
-                            onTap: () => showAddContact(context),
-                          ),
+                            HaloRow(
+                              icon: Icons.person_add_outlined,
+                              label: l10n.profileAddContact,
+                              onTap: () => showAddContact(context),
+                            ),
+                          ],
                           // the decoy hands nothing out
-                          if (ready && !appState.inDecoyView)
+                          if ((ready || onDesktop) && !appState.inDecoyView)
                             HaloRow(
                               icon: Icons.wifi_rounded,
                               label: l10n.shareOfflineRow,
                               hint: l10n.shareOfflineRowHint,
-                              onTap: () => openShareKryfo(context),
+                              onTap: () => onDesktop
+                                  ? openDeskShare(context)
+                                  : openShareKryfo(context),
                             ),
                         ],
                       ),

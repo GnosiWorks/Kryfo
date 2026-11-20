@@ -12343,6 +12343,343 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareRxSetUp => 'Kryfo သတ်မှတ်ရန်';
 
   @override
+  String get shareGiveOfflinePc => 'ဤကွန်ပျူတာမှ အင်တာနက်မလိုဘဲ ပေးပါ';
+
+  @override
+  String get shareKryfoWindows => 'Windows အတွက် Kryfo';
+
+  @override
+  String get shareKryfoLinux => 'Linux အတွက် Kryfo';
+
+  @override
+  String get shareKryfoAndroid => 'Android ဖုန်းများအတွက် Kryfo';
+
+  @override
+  String get shareDeskPickLine => 'အနီးရှိလူများကို Kryfo ကို ဤကွန်ပျူတာမှ တိုက်ရိုက်ပေးပါ။ အက်ပ်စတိုး မလို၊ ကြားလူ မရှိ။';
+
+  @override
+  String get shareDeskSmallWifi => 'Wi-Fi သေးသေးလေး ဖန်တီးရန်';
+
+  @override
+  String get shareDeskSmallHintWin => 'ဤကွန်ပျူတာနှင့် သူတို့အတွက်သာ၊ အများသုံးနေရာများတွင် အလုံခြုံဆုံးနည်း။ Windows မဖန်တီးနိုင်လျှင် ၎င်း၏ ဟော့စပေါ့ ဆက်တင်များကို ဖွင့်ပေးပါမည်။';
+
+  @override
+  String get shareDeskSmallHintLinux => 'ဤကွန်ပျူတာနှင့် သူတို့အတွက်သာ၊ အများသုံးနေရာများတွင် အလုံခြုံဆုံးနည်း။';
+
+  @override
+  String get shareDeskLan => 'ဤ Wi-Fi သို့မဟုတ် ကွန်ရက်ပေါ်တွင်';
+
+  @override
+  String get shareDeskLanHint => 'သူတို့က ကုဒ်ကို စကင်ဖတ်ခြင်း သို့မဟုတ် လင့်ခ်ဖွင့်ခြင်း ပြုပြီး ဒေါင်းလုဒ်လုပ်သည်။';
+
+  @override
+  String get shareDeskUsb => 'USB သို့မဟုတ် ဖိုင်တွဲတွင် သိမ်းရန်';
+
+  @override
+  String get shareDeskWhat => 'ဤကွန်ပျူတာ မျှဝေသည့်အရာ';
+
+  @override
+  String get shareDeskReady => 'အသင့်';
+
+  @override
+  String get shareDeskNoCopy => 'ဤကွန်ပျူတာတွင် ထည့်သွင်းကိရိယာ မိတ္တူ မရှိသေးပါ';
+
+  @override
+  String get shareDeskAndroidRow => 'Android ဖုန်းများ';
+
+  @override
+  String get shareDeskAndroidGet => 'ဤကွန်ပျူတာတွင် မရှိသေးပါ။ Tor မှတစ်ဆင့် တစ်ကြိမ် ရယူပါ။';
+
+  @override
+  String get shareDeskMakingLine => 'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ စက္ကန့်အနည်းငယ်။';
+
+  @override
+  String get shareDeskOnlyTwo => 'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ အင်တာနက်နှင့် မချိတ်ထားပါ။';
+
+  @override
+  String get shareDeskOnlineLine => 'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ ချိတ်ထားစဉ် ဤကွန်ပျူတာ၏ အင်တာနက်ကို သုံးနိုင်သည်။';
+
+  @override
+  String get shareDeskLeftWifi => 'ဤကွန်ပျူတာသည် ယင်းအတွက် ၎င်း၏ Wi-Fi ကို ထွက်ခဲ့သည်။ မျှဝေခြင်း ရပ်လိုက်သောအခါ ပြန်ချိတ်ပါမည်။';
+
+  @override
+  String get shareDeskStepWin => 'အဆင့် 2 ခုအနက် 1 · Windows ဟော့စပေါ့';
+
+  @override
+  String get shareDeskTurnOnWin => 'Windows တွင် မိုဘိုင်း ဟော့စပေါ့ကို ဖွင့်ပါ';
+
+  @override
+  String get shareDeskWinLine => 'ဤကွန်ပျူတာ၏ Wi-Fi သည် Kryfo အတွက် ကွန်ရက် မဖန်တီးနိုင်ပါ။ Windows က ခလုတ်တစ်ခုဖြင့် ဖန်တီးနိုင်သည်။';
+
+  @override
+  String get shareDeskWinStep2 => 'မိုဘိုင်း ဟော့စပေါ့ကို ဖွင့်ပါ';
+
+  @override
+  String get shareDeskWinOn => 'မိုဘိုင်း ဟော့စပေါ့ ဖွင့်ထားသည်';
+
+  @override
+  String get shareDeskWinWaiting => 'မိုဘိုင်း ဟော့စပေါ့ကို စောင့်နေသည်';
+
+  @override
+  String get shareDeskWinJoin => 'Windows က ထိုနေရာတွင် ပြသည့် အမည်နှင့် စကားဝှက်ဖြင့် သူတို့ ချိတ်ဆက်သည်။ ဤကွန်ပျူတာ အွန်လိုင်းဖြစ်ပါက ချိတ်ထားစဉ် ၎င်း၏ အင်တာနက်ကို သုံးနိုင်သည်။';
+
+  @override
+  String get shareDeskOnWifi => 'ဤ Wi-Fi ပေါ်တွင်';
+
+  @override
+  String get shareDeskFirewall => 'Kryfo ကို ဤကွန်ရက်သို့ ဝင်ခွင့်ပေးမလား Windows က မေးသည်။ ကိုယ်ပိုင်ကွန်ရက်များကို ရွေးပါ။';
+
+  @override
+  String get shareDeskOnlyNetwork => 'ဤကွန်ရက်ပေါ်တွင်သာ။ အင်တာနက်မှ မရောက်နိုင်ပါ။';
+
+  @override
+  String get shareDeskOnlySmall => 'ဤ Wi-Fi သေးသေးလေးပေါ်တွင်သာ။';
+
+  @override
+  String get shareDeskNewLink => 'ဤနေရာကို ဖွင့်တိုင်း လင့်ခ်အသစ် ဖြစ်သည်။';
+
+  @override
+  String get shareDeskPublicHint => 'ကဖေး သို့မဟုတ် အခြား အများသုံး Wi-Fi တွင် ယင်းအစား Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
+
+  @override
+  String get shareDeskPublicHintUsb => 'ကဖေး သို့မဟုတ် အခြား အများသုံး Wi-Fi တွင် ယင်းအစား USB သုံးပါ။';
+
+  @override
+  String get shareDeskCanGet => 'သူတို့ ရနိုင်သည့်အရာ · စကားလုံး 4 လုံးကို စစ်ပါ';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command သည် $hex ဖြင့် စသည်';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'F-Droid၊ GitHub နှင့် kryfo.app မှ Android မိတ္တူတိုင်းတွင် စကားလုံးတူ';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'လင့်ခ်ဖွင့်သည့် ဖုန်းများတွင် \"ဤကွန်ပျူတာတွင် $name သာ ရှိသည်\" ဟု မြင်ရသည်။';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'သူတို့ ပြီးသည်အထိ ဤဝင်းဒိုးကို ဖွင့်ထားပါ။';
+
+  @override
+  String get shareDeskBlockedHead => 'အခြားစက်က ဤကွန်ပျူတာသို့ မရောက်နိုင်ပါ';
+
+  @override
+  String get shareDeskBlockedWin => 'Wi-Fi တစ်ခုတည်းပေါ်တွင် ရှိမရှိ စစ်ပါ။ Windows က Kryfo အကြောင်း မေးခဲ့ပါက ကိုယ်ပိုင်ကွန်ရက်များတွင် ခွင့်ပြုပါ။';
+
+  @override
+  String get shareDeskBlockedLinux => 'ဤကွန်ပျူတာရှိ firewall က Kryfo ကို ပိတ်ထားနိုင်သည်။ ခွင့်ပြုပါ သို့မဟုတ် USB သုံးပါ။';
+
+  @override
+  String get shareDeskUseUsb => 'ယင်းအစား USB သုံးပါ';
+
+  @override
+  String get shareDeskUseUsbShort => 'USB သုံးပါ';
+
+  @override
+  String get shareDeskPublicHead => 'ဤကွန်ရက်ကို မျှဝေရန် မသုံးနိုင်ပါ';
+
+  @override
+  String get shareDeskPublicLine => 'ဤနေရာတွင် ဤကွန်ပျူတာကို အင်တာနက်မှ ရောက်နိုင်သဖြင့် Kryfo က စာမျက်နှာ မဖွင့်ပါ။ ယင်းအစား Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
+
+  @override
+  String get shareDeskPublicLineUsb => 'ဤနေရာတွင် ဤကွန်ပျူတာကို အင်တာနက်မှ ရောက်နိုင်သဖြင့် Kryfo က စာမျက်နှာ မဖွင့်ပါ။ ယင်းအစား USB သုံးပါ။';
+
+  @override
+  String get shareDeskOfflineHead => 'ဤကွန်ပျူတာသည် မည်သည့်ကွန်ရက်ပေါ်တွင်မျှ မရှိပါ';
+
+  @override
+  String get shareDeskOfflineLine => 'Wi-Fi တစ်ခုနှင့် ချိတ်ပါ၊ Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'Wi-Fi သို့မဟုတ် ကွန်ရက်တစ်ခုနှင့် ချိတ်ပါ၊ သို့မဟုတ် USB သုံးပါ။';
+
+  @override
+  String get shareDeskFailedHead => 'ဤကွန်ပျူတာက Wi-Fi ကို မစတင်ခဲ့ပါ';
+
+  @override
+  String get shareDeskFailedLine => '၎င်း၏ Wi-Fi အလုပ်များနေခြင်း သို့မဟုတ် ပိတ်ထားခြင်း ဖြစ်နိုင်သည်။ ထပ်စမ်းပါ သို့မဟုတ် ဤ Wi-Fi ပေါ်တွင် မျှဝေပါ။';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo က ၎င်း၏ စာမျက်နှာကို မဖွင့်နိုင်ခဲ့ပါ';
+
+  @override
+  String get shareDeskNoPageLine => 'ထပ်စမ်းပါ။ ဆက်ဖြစ်နေပါက USB သုံးပါ။';
+
+  @override
+  String get shareDeskPageOff => 'စာမျက်နှာ ပိတ်ပြီး ၎င်း၏ port လည်း ပိတ်ပြီ။';
+
+  @override
+  String get shareDeskWinOffLine => 'Kryfo ၏ စာမျက်နှာ ပိတ်ပြီ။ ပြီးလျှင် Windows ဆက်တင်တွင် မိုဘိုင်း ဟော့စပေါ့ကို ပိတ်ပါ။';
+
+  @override
+  String get shareDeskStoppedZero => 'ဤတစ်ကြိမ် မည်သူမျှ ဒေါင်းလုဒ် မလုပ်ခဲ့ပါ။ စာမျက်နှာ ပိတ်ပြီး ၎င်း၏ port လည်း ပိတ်ပြီ။';
+
+  @override
+  String get shareDeskUsbLine => 'သိမ်းမည့်အရာကို ရွေးပါ၊ ထို့နောက် USB သို့မဟုတ် ဖိုင်တွဲကို ရွေးပါ။ စကားလုံး 4 လုံးပါ မှတ်စုတို တစ်ခု ပါသွားမည်။';
+
+  @override
+  String get shareDeskNoteHint => 'စကားလုံး 4 လုံးနှင့် hash command များ';
+
+  @override
+  String get shareDeskTotal => 'စုစုပေါင်း';
+
+  @override
+  String get shareDeskChooseFolder => 'ဖိုင်တွဲ ရွေးပါ';
+
+  @override
+  String get shareDeskOpenFolder => 'ဖိုင်တွဲ ဖွင့်ရန်';
+
+  @override
+  String get shareDeskSavedLater => 'နောက်မှ ရရှိမည့်သူ- မဖွင့်မီ ဖိုင်၏ စကားလုံး 4 လုံး သို့မဟုတ် hash ကို မှတ်စုနှင့် တိုက်စစ်ပါ။';
+
+  @override
+  String get shareDeskSpaceFewer => 'ဖိုင်တစ်ခု၏ အမှန်ခြစ်ကို ဖြုတ်ပါ သို့မဟုတ် အခြားနေရာ ရွေးပါ။';
+
+  @override
+  String get shareDeskSpaceOther => 'အခြားနေရာ ရွေးပါ။';
+
+  @override
+  String get shareDeskPickFewer => 'ဖိုင် နည်းနည်း ရွေးပါ';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version၊ အင်တာနက်မလိုဘဲ လက်ဆင့်ကမ်းထားသည်';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'ဖိုင်ကို မဖွင့်မီ သို့မဟုတ် မထည့်သွင်းမီ စစ်ပါ။ ကွန်ပျူတာဖိုင်၏ SHA-256 hash သည် အောက်ပါ စာလုံးများဖြင့်ပင် စသည်။ Android ဖိုင်သည် Kryfo ပထမဆုံးဖွင့်သည့်အခါ ၎င်း၏ စကားလုံး 4 လုံးကို ပြသည်။';
+
+  @override
+  String get shareDeskNoCopyHead => 'ဤကွန်ပျူတာတွင် ၎င်း၏ ထည့်သွင်းကိရိယာ မိတ္တူ မရှိသေးပါ';
+
+  @override
+  String get shareDeskNoCopyWin => 'setup ဖိုင်ဖြင့် ထည့်သွင်းသည့်အခါ Kryfo က မိတ္တူတစ်ခု သိမ်းထားသည်။ zip နှင့် အဟောင်း ထည့်သွင်းမှုများတွင် မရှိပါ။';
+
+  @override
+  String get shareDeskNoCopyLinux => 'install.sh ကို ၎င်းလာခဲ့သည့် tar.gz ပေးသည့်အခါ Kryfo က မိတ္တူတစ်ခု သိမ်းထားသည်။';
+
+  @override
+  String get shareDeskStillAndroid => 'Android ဖုန်းများအတွက် Kryfo ကိုမူ ပေးနိုင်ဆဲ ဖြစ်သည်။';
+
+  @override
+  String get shareDeskGetAndroidLine => 'Tor မှတစ်ဆင့် ရယူပြီးနောက် Android ဖုန်းများအတွက် Kryfo ကို ပေးနိုင်သည်။';
+
+  @override
+  String get shareDeskGetAndroid => 'Android ဗားရှင်း ရယူရန်';
+
+  @override
+  String get shareDeskOtherTitle => 'အခြားဗားရှင်းများ ရယူရန်';
+
+  @override
+  String get shareDeskOtherHead => '*Tor မှတစ်ဆင့်* ရယူပါ';
+
+  @override
+  String get shareDeskOtherHeadRunning => '*Tor မှတစ်ဆင့်* ရယူနေသည်';
+
+  @override
+  String get shareDeskOtherLine => 'Kryfo ၏ ထုတ်ဝေမှု စာမျက်နှာမှ။ ဖိုင်တိုင်းကို မသိမ်းမီ Kryfo ၏ checksum များနှင့် လက်မှတ်သော့ဖြင့် စစ်ဆေးသည်။';
+
+  @override
+  String get shareDeskOtherKeep => 'ယင်းအတောအတွင်း Kryfo ကို ဆက်သုံးနိုင်သည်။';
+
+  @override
+  String get shareDeskOtherTor => 'ဤ Kryfo ဗားရှင်း၏ ဖိုင်များသာ။ ဘာမှ အလိုလို မစပါ။';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'ဤကွန်ပျူတာတွင် ရှိပြီး · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · ဖုန်းအများစု';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · ဖုန်းအဟောင်းများ';
+
+  @override
+  String get shareDeskMostHint => 'ဖိုင်အသေး၊ ဖုန်းအများစုအတွက်';
+
+  @override
+  String get shareDeskOlderHint => 'ဖုန်းအဟောင်းများအတွက်ပါ၊ ဖိုင်အကြီး';
+
+  @override
+  String get shareDeskChecked => 'စစ်ပြီး';
+
+  @override
+  String get shareDeskNext => 'နောက်တစ်ခု';
+
+  @override
+  String get shareDeskNotKept => 'မသိမ်းပါ';
+
+  @override
+  String get shareDeskConnecting => 'Tor မှတစ်ဆင့် ချိတ်ဆက်နေသည်';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$total အနက် $done';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'Kryfo လက်မှတ် မထိုးထားသဖြင့် ဖျက်လိုက်သည်';
+
+  @override
+  String get shareDeskFetchHash => 'Kryfo ၏ checksum များနှင့် မကိုက်ညီသဖြင့် ဖျက်လိုက်သည်';
+
+  @override
+  String get shareDeskFetchSpace => 'ဤကွန်ပျူတာတွင် နေရာ မလုံလောက်ပါ';
+
+  @override
+  String get shareDeskFetchNet => 'ချိတ်ဆက်မှု ပြတ်သွားသည်။ ရပ်ခဲ့သည့်နေရာမှ ဆက်ရန် ထပ်စမ်းပါ။';
+
+  @override
+  String get shareDeskStoppedGetting => 'ရပ်လိုက်သည်။ ရပ်ခဲ့သည့်နေရာမှ ဆက်ရန် ထပ်စမ်းပါ။';
+
+  @override
+  String get shareDeskGetThem => 'ရယူပါ';
+
+  @override
+  String get shareDeskStopGetting => 'ရယူခြင်း ရပ်ရန်';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '$name ဒေါင်းလုဒ် · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'ဤနေရာတွင်လည်း-';
+
+  @override
+  String get sharePageBeforeRun => 'မဖွင့်မီ';
+
+  @override
+  String get sharePageCheckPs => 'PowerShell တွင် ဖိုင်ကို စစ်ပါ-';
+
+  @override
+  String get sharePageCheckTerm => 'terminal တွင် ဖိုင်ကို စစ်ပါ-';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'hash သည် $hex ဖြင့် စသည်။ သင့်သူငယ်ချင်း၏ မျက်နှာပြင်တွင်လည်း ဤစကားလုံး 4 လုံးနှင့်အတူ အတူတူ ပြသည်-';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows က သင့် PC ကို ကာကွယ်ခဲ့သည်ဟု ပြောနိုင်သည်။ \"More info\" ကို ရွေးပြီး \"Run anyway\" ကို ရွေးပါ။';
+
+  @override
+  String get sharePageDiffStart => 'အစ မတူဘူးလား။ မဖွင့်ပါနှင့်။ ဖျက်ပါ။';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'ဤကွန်ပျူတာတွင် $name သာ ရှိသည်။';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'သင့်သူငယ်ချင်းကို Android ဗားရှင်းကို အရင်ရယူရန် သို့မဟုတ် အက်ပ်ဖိုင်ကို အခြားနည်းဖြင့် ပို့ပေးရန် ပြောပါ။';
+
+  @override
   String get shareRxBadHead => 'ဤမိတ္တူကို မသုံးပါနှင့်';
 
   @override

@@ -130,7 +130,7 @@ Future<void> showAddContact(BuildContext context) async {
     return;
   }
   if (action == 'share') {
-    await openShareKryfo(context);
+    await (onDesktop ? openDeskShare(context) : openShareKryfo(context));
     return;
   }
 
@@ -461,8 +461,13 @@ class _AddSheetState extends State<_AddSheet>
             if (!linkedRole && !appState.inDecoyView)
               ValueListenableBuilder<bool>(
                 valueListenable: shareReady,
-                builder: (context, ready, _) => ready
-                    ? _ShareRow(onTap: () => Navigator.pop(sheetCtx, 'share'))
+                builder: (context, ready, _) => ready || onDesktop
+                    ? _ShareRow(
+                        hint: onDesktop
+                            ? l10n.shareGiveOfflinePc
+                            : l10n.shareGiveOffline,
+                        onTap: () => Navigator.pop(sheetCtx, 'share'),
+                      )
                     : const SizedBox.shrink(),
               ),
             const SizedBox(height: 4),
@@ -475,7 +480,8 @@ class _AddSheetState extends State<_AddSheet>
 
 class _ShareRow extends StatelessWidget {
   final VoidCallback onTap;
-  const _ShareRow({required this.onTap});
+  final String hint;
+  const _ShareRow({required this.onTap, required this.hint});
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -520,7 +526,7 @@ class _ShareRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      l10n.shareGiveOffline,
+                      hint,
                       style: HaloType.sans(size: 11.5, color: HaloColors.text),
                     ),
                   ],

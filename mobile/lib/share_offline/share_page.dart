@@ -51,6 +51,10 @@ li b{width:24px;height:24px;border-radius:99px;background:var(--amberSoft);color
 .card p+p{margin-top:6px}
 .card .w+p{margin-top:10px}
 .mono{font-family:ui-monospace,Menlo,'Roboto Mono',monospace;direction:ltr;unicode-bidi:isolate}
+.code{display:block;margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--surface);border:.5px solid var(--line);font:500 12.5px ui-monospace,Menlo,'Roboto Mono',monospace;word-break:break-all;direction:ltr;text-align:left}
+.hex{font:600 13px ui-monospace,Menlo,'Roboto Mono',monospace;color:var(--amberText);direction:ltr;unicode-bidi:isolate}
+li .w{margin-top:8px}
+a.also{color:var(--amberText);font-weight:600}
 ''';
 
 /// the page's content security policy: nothing loads, only this css runs
@@ -146,6 +150,140 @@ Map<String, String> allPages({
       cert: cert,
     );
     out['ios:$tag'] = iosPage(l, tag);
+  }
+  return out;
+}
+
+/// a computer's file on the page: what it is called, where it sits on the
+/// page, its hash's start and its 4 words
+class PageDesk {
+  final String id;
+  final String name;
+  final String file;
+  final int size;
+  final String hexStart;
+  final List<String> words;
+  final bool windows;
+  const PageDesk({
+    required this.id,
+    required this.name,
+    required this.file,
+    required this.size,
+    required this.hexStart,
+    required this.words,
+    required this.windows,
+  });
+}
+
+String _hexSpaced(String h) =>
+    h.replaceAllMapped(RegExp('.{4}'), (m) => '${m[0]} ').trim();
+
+/// what a computer's browser gets: the installer, the hash command as text
+/// (the page has no script), the hash's start and the 4 words. [also] is
+/// the android file, when this computer has it
+String computerPage(
+  AppLocalizations l,
+  String tag, {
+  required PageDesk own,
+  PageFile? also,
+}) {
+  final cmd = own.windows
+      ? 'Get-FileHash .\\${own.file}'
+      : 'sha256sum ${own.file}';
+  final b = StringBuffer()
+    ..write('<p>${_esc(l.sharePageFriend)}</p>')
+    ..write(
+      '<a class="btn" href="{base}f/${own.id}">$_down<span>'
+      '${_esc(l.sharePageDownloadNamed(own.name, l.shareMb(megabytes(own.size))))}</span></a>',
+    );
+  if (also != null) {
+    b.write(
+      '<p class="sm">${_esc(l.sharePageAlsoHere)} <a class="also" href="{base}f/${also.id}">'
+      '${_esc(l.shareKryfoAndroid)} · ${_esc(l.shareMb(megabytes(also.size)))}</a></p>',
+    );
+  }
+  b
+    ..write(
+      '<div class="card"><div class="lbl">${_esc(l.sharePageBeforeRun)}</div><ol>',
+    )
+    ..write(
+      '<li><b>1</b><span>${_esc(own.windows ? l.sharePageCheckPs : l.sharePageCheckTerm)}'
+      '<code class="code">${_esc(cmd)}</code></span></li>',
+    )
+    ..write(
+      '<li><b>2</b><span>${_esc(l.sharePageHashStarts('\u0000')).replaceFirst('\u0000', '<span class="hex">${_esc(_hexSpaced(own.hexStart))}</span>')}'
+      '<span class="w" lang="en">${[for (final w in own.words) '<span>${_esc(w)}</span>'].join()}</span></span></li>',
+    );
+  if (own.windows) {
+    b.write('<li><b>3</b><span>${_esc(l.sharePageSmartScreen)}</span></li>');
+  }
+  b
+    ..write('</ol></div>')
+    ..write('<p class="sm">${_esc(l.sharePageDiffStart)}</p>');
+  return _shell(tag, b.toString());
+}
+
+/// a phone or an iphone at a computer that has no file for it
+String onlyPage(
+  AppLocalizations l,
+  String tag,
+  String name, {
+  bool ios = false,
+}) => _shell(
+  tag,
+  '<p>${_esc(l.sharePageOnlyComputer(name))}</p>'
+  '<p>${_esc(ios ? l.sharePageIosB : l.sharePageAskAndroid)}</p>',
+);
+
+/// every page a computer serves, by tag: the computer page for its own
+/// system and for anything unknown, the android page (or "only this"),
+/// and the iphone's
+Map<String, String> deskPages({
+  PageDesk? own,
+  PageFile? main,
+  PageFile? older,
+  required List<String> words,
+  required String cert,
+}) {
+  final out = <String, String>{};
+  for (final loc in AppLocalizations.supportedLocales) {
+    final l = lookupAppLocalizations(loc);
+    final tag = pageTag(loc);
+    final ownName = own == null
+        ? ''
+        : own.windows
+        ? l.shareKryfoWindows
+        : l.shareKryfoLinux;
+    final phone = main == null
+        ? onlyPage(l, tag, ownName)
+        : androidPage(
+            l,
+            tag,
+            main: main,
+            older: older,
+            words: words,
+            cert: cert,
+          );
+    out[tag] = own == null
+        ? phone
+        : computerPage(
+            l,
+            tag,
+            own: PageDesk(
+              id: own.id,
+              name: ownName,
+              file: own.file,
+              size: own.size,
+              hexStart: own.hexStart,
+              words: own.words,
+              windows: own.windows,
+            ),
+            also: main,
+          );
+    out['android:$tag'] = phone;
+    out['ios:$tag'] = main != null
+        ? iosPage(l, tag)
+        : onlyPage(l, tag, ownName, ios: true);
   }
   return out;
 }

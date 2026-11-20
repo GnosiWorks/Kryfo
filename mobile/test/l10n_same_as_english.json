@@ -231,7 +231,8 @@
   "traySpoiler",
   "filesTypeAudio",
   "fmtSpoiler",
-  "languageNameUr"
+  "languageNameUr",
+  "shareDeskTotal"
  ],
  "fa": [
   "appTor",
@@ -337,7 +338,8 @@
   "fmtCode",
   "fmtSpoiler",
   "fmtCodeLabel",
-  "languageNameBn"
+  "languageNameBn",
+  "shareDeskTotal"
  ],
  "hi": [
   "appTor",
@@ -449,7 +451,8 @@
   "filesTypeAudio",
   "filesTypeVideo",
   "plusFile",
-  "fmtSpoiler"
+  "fmtSpoiler",
+  "shareDeskTotal"
  ],
  "it": [
   "sharedTabMedia",
@@ -685,7 +688,8 @@
   "fmtSpoiler",
   "fmtLink",
   "languageNameBn",
-  "languageNameUr"
+  "languageNameUr",
+  "shareDeskTotal"
  ],
  "ru": [
   "appTor",

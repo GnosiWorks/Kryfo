@@ -21472,6 +21472,648 @@ abstract class AppLocalizations {
   /// **'Set up Kryfo'**
   String get shareRxSetUp;
 
+  /// No description provided for @shareGiveOfflinePc.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to them offline, from this computer'**
+  String get shareGiveOfflinePc;
+
+  /// No description provided for @shareKryfoWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Windows'**
+  String get shareKryfoWindows;
+
+  /// No description provided for @shareKryfoLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Linux'**
+  String get shareKryfoLinux;
+
+  /// No description provided for @shareKryfoAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Android phones'**
+  String get shareKryfoAndroid;
+
+  /// No description provided for @shareDeskPickLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Give Kryfo to people near you, straight from this computer. No app store, nobody in between.'**
+  String get shareDeskPickLine;
+
+  /// No description provided for @shareDeskSmallWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a small Wi-Fi'**
+  String get shareDeskSmallWifi;
+
+  /// No description provided for @shareDeskSmallHintWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and theirs, the safest way in public places. If Windows can\'t make it, we open its hotspot settings.'**
+  String get shareDeskSmallHintWin;
+
+  /// No description provided for @shareDeskSmallHintLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and theirs, the safest way in public places.'**
+  String get shareDeskSmallHintLinux;
+
+  /// No description provided for @shareDeskLan.
+  ///
+  /// In en, this message translates to:
+  /// **'On this Wi-Fi or network'**
+  String get shareDeskLan;
+
+  /// No description provided for @shareDeskLanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They scan a code or open a link, then download.'**
+  String get shareDeskLanHint;
+
+  /// No description provided for @shareDeskUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to a USB stick or folder'**
+  String get shareDeskUsb;
+
+  /// No description provided for @shareDeskWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What this computer shares'**
+  String get shareDeskWhat;
+
+  /// No description provided for @shareDeskReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get shareDeskReady;
+
+  /// No description provided for @shareDeskNoCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'No copy of its installer on this computer yet'**
+  String get shareDeskNoCopy;
+
+  /// No description provided for @shareDeskAndroidRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones'**
+  String get shareDeskAndroidRow;
+
+  /// No description provided for @shareDeskAndroidGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this computer yet. Get it once, over Tor.'**
+  String get shareDeskAndroidGet;
+
+  /// No description provided for @shareDeskMakingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and their phone. A few seconds.'**
+  String get shareDeskMakingLine;
+
+  /// No description provided for @shareDeskOnlyTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this computer and their phone. It isn\'t connected to the internet.'**
+  String get shareDeskOnlyTwo;
+
+  /// No description provided for @shareDeskOnlineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this computer and their phone. While they\'re joined, they can use this computer\'s internet.'**
+  String get shareDeskOnlineLine;
+
+  /// No description provided for @shareDeskLeftWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer left its own Wi-Fi for this. It joins it again when you stop sharing.'**
+  String get shareDeskLeftWifi;
+
+  /// No description provided for @shareDeskStepWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2 · Windows hotspot'**
+  String get shareDeskStepWin;
+
+  /// No description provided for @shareDeskTurnOnWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Mobile hotspot in Windows'**
+  String get shareDeskTurnOnWin;
+
+  /// No description provided for @shareDeskWinLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer\'s Wi-Fi can\'t make one for Kryfo. Windows can, with one switch.'**
+  String get shareDeskWinLine;
+
+  /// No description provided for @shareDeskWinStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Mobile hotspot'**
+  String get shareDeskWinStep2;
+
+  /// No description provided for @shareDeskWinOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile hotspot is on'**
+  String get shareDeskWinOn;
+
+  /// No description provided for @shareDeskWinWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Mobile hotspot'**
+  String get shareDeskWinWaiting;
+
+  /// No description provided for @shareDeskWinJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'They join it with the name and password Windows shows there. If this computer is online, they can use its internet while joined.'**
+  String get shareDeskWinJoin;
+
+  /// No description provided for @shareDeskOnWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'On this Wi-Fi'**
+  String get shareDeskOnWifi;
+
+  /// No description provided for @shareDeskFirewall.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows asks to let Kryfo reach this network. Choose private networks.'**
+  String get shareDeskFirewall;
+
+  /// No description provided for @shareDeskOnlyNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this network. Not reachable from the internet.'**
+  String get shareDeskOnlyNetwork;
+
+  /// No description provided for @shareDeskOnlySmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this small Wi-Fi.'**
+  String get shareDeskOnlySmall;
+
+  /// No description provided for @shareDeskNewLink.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is new every time you open this.'**
+  String get shareDeskNewLink;
+
+  /// No description provided for @shareDeskPublicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In a café or other public Wi-Fi, make a small Wi-Fi or use a USB stick instead.'**
+  String get shareDeskPublicHint;
+
+  /// No description provided for @shareDeskPublicHintUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'In a café or other public Wi-Fi, use a USB stick instead.'**
+  String get shareDeskPublicHintUsb;
+
+  /// No description provided for @shareDeskCanGet.
+  ///
+  /// In en, this message translates to:
+  /// **'What they can get · check the 4 words'**
+  String get shareDeskCanGet;
+
+  /// No description provided for @shareDeskStartsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{command} starts with {hex}'**
+  String shareDeskStartsWith(String command, String hex);
+
+  /// No description provided for @shareDeskSameAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Same words on every Android copy from F-Droid, GitHub and kryfo.app'**
+  String get shareDeskSameAndroid;
+
+  /// No description provided for @shareDeskPhonesSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones that open the link see \"This computer has {name} only\".'**
+  String shareDeskPhonesSee(String name);
+
+  /// No description provided for @shareDeskKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this window open until they\'re done.'**
+  String get shareDeskKeepOpen;
+
+  /// No description provided for @shareDeskBlockedHead.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device can\'t reach this computer'**
+  String get shareDeskBlockedHead;
+
+  /// No description provided for @shareDeskBlockedWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Check you\'re both on the same Wi-Fi. If Windows asked about Kryfo, allow it on private networks.'**
+  String get shareDeskBlockedWin;
+
+  /// No description provided for @shareDeskBlockedLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'A firewall on this computer may be blocking Kryfo. Allow it, or use a USB stick.'**
+  String get shareDeskBlockedLinux;
+
+  /// No description provided for @shareDeskUseUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a USB stick instead'**
+  String get shareDeskUseUsb;
+
+  /// No description provided for @shareDeskUseUsbShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a USB stick'**
+  String get shareDeskUseUsbShort;
+
+  /// No description provided for @shareDeskPublicHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This network can\'t be used for sharing'**
+  String get shareDeskPublicHead;
+
+  /// No description provided for @shareDeskPublicLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Make a small Wi-Fi or use a USB stick instead.'**
+  String get shareDeskPublicLine;
+
+  /// No description provided for @shareDeskPublicLineUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Use a USB stick instead.'**
+  String get shareDeskPublicLineUsb;
+
+  /// No description provided for @shareDeskOfflineHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer isn\'t on a network'**
+  String get shareDeskOfflineHead;
+
+  /// No description provided for @shareDeskOfflineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a Wi-Fi, make a small Wi-Fi, or use a USB stick.'**
+  String get shareDeskOfflineLine;
+
+  /// No description provided for @shareDeskOfflineLineUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a Wi-Fi or a network, or use a USB stick.'**
+  String get shareDeskOfflineLineUsb;
+
+  /// No description provided for @shareDeskFailedHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer didn\'t start the Wi-Fi'**
+  String get shareDeskFailedHead;
+
+  /// No description provided for @shareDeskFailedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Its Wi-Fi may be busy or switched off. Try again, or share on this Wi-Fi instead.'**
+  String get shareDeskFailedLine;
+
+  /// No description provided for @shareDeskNoPageHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t open its page'**
+  String get shareDeskNoPageHead;
+
+  /// No description provided for @shareDeskNoPageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it keeps happening, use a USB stick.'**
+  String get shareDeskNoPageLine;
+
+  /// No description provided for @shareDeskPageOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The page is off and its port is closed.'**
+  String get shareDeskPageOff;
+
+  /// No description provided for @shareDeskWinOffLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo\'s page is off. Turn off Mobile hotspot in Windows settings when you\'re done.'**
+  String get shareDeskWinOffLine;
+
+  /// No description provided for @shareDeskStoppedZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody downloaded this time. The page is off and its port is closed.'**
+  String get shareDeskStoppedZero;
+
+  /// No description provided for @shareDeskUsbLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what to save, then the stick or folder. A short note with the 4 words goes with it.'**
+  String get shareDeskUsbLine;
+
+  /// No description provided for @shareDeskNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words and the hash commands'**
+  String get shareDeskNoteHint;
+
+  /// No description provided for @shareDeskTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get shareDeskTotal;
+
+  /// No description provided for @shareDeskChooseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder'**
+  String get shareDeskChooseFolder;
+
+  /// No description provided for @shareDeskOpenFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open folder'**
+  String get shareDeskOpenFolder;
+
+  /// No description provided for @shareDeskSavedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever gets it later: check the file\'s 4 words or hash against the note before they run it.'**
+  String get shareDeskSavedLater;
+
+  /// No description provided for @shareDeskSpaceFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick a file or pick another place.'**
+  String get shareDeskSpaceFewer;
+
+  /// No description provided for @shareDeskSpaceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another place.'**
+  String get shareDeskSpaceOther;
+
+  /// No description provided for @shareDeskPickFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick fewer files'**
+  String get shareDeskPickFewer;
+
+  /// No description provided for @shareDeskNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version}, passed on offline'**
+  String shareDeskNoteTitle(String version);
+
+  /// No description provided for @shareDeskNoteCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a file before you run or install it. A computer file\'s SHA-256 hash starts with the same letters as below. An Android file shows its 4 words when Kryfo first opens.'**
+  String get shareDeskNoteCheck;
+
+  /// No description provided for @shareDeskNoCopyHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer has no copy of its installer yet'**
+  String get shareDeskNoCopyHead;
+
+  /// No description provided for @shareDeskNoCopyWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo keeps one when it\'s installed with the setup file. Zip and older installs have none.'**
+  String get shareDeskNoCopyWin;
+
+  /// No description provided for @shareDeskNoCopyLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo keeps one when install.sh is given the tar.gz it came from.'**
+  String get shareDeskNoCopyLinux;
+
+  /// No description provided for @shareDeskStillAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'It can still hand out Kryfo for Android phones.'**
+  String get shareDeskStillAndroid;
+
+  /// No description provided for @shareDeskGetAndroidLine.
+  ///
+  /// In en, this message translates to:
+  /// **'It can hand out Kryfo for Android phones once you get it, over Tor.'**
+  String get shareDeskGetAndroidLine;
+
+  /// No description provided for @shareDeskGetAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the Android version'**
+  String get shareDeskGetAndroid;
+
+  /// No description provided for @shareDeskOtherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the other versions'**
+  String get shareDeskOtherTitle;
+
+  /// No description provided for @shareDeskOtherHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them *over Tor*'**
+  String get shareDeskOtherHead;
+
+  /// No description provided for @shareDeskOtherHeadRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting them *over Tor*'**
+  String get shareDeskOtherHeadRunning;
+
+  /// No description provided for @shareDeskOtherLine.
+  ///
+  /// In en, this message translates to:
+  /// **'From Kryfo\'s release page. Each file is checked against Kryfo\'s checksums and signing key before it\'s kept.'**
+  String get shareDeskOtherLine;
+
+  /// No description provided for @shareDeskOtherKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep using Kryfo meanwhile.'**
+  String get shareDeskOtherKeep;
+
+  /// No description provided for @shareDeskOtherTor.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the files of this Kryfo version. Nothing starts by itself.'**
+  String get shareDeskOtherTor;
+
+  /// No description provided for @shareDeskAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on this computer · {size}'**
+  String shareDeskAlready(String size);
+
+  /// No description provided for @shareDeskAndroidMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Android · most phones'**
+  String get shareDeskAndroidMost;
+
+  /// No description provided for @shareDeskAndroidOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Android · older phones'**
+  String get shareDeskAndroidOlder;
+
+  /// No description provided for @shareDeskMostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The smaller file, for most phones'**
+  String get shareDeskMostHint;
+
+  /// No description provided for @shareDeskOlderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For older phones too, a bigger file'**
+  String get shareDeskOlderHint;
+
+  /// No description provided for @shareDeskChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get shareDeskChecked;
+
+  /// No description provided for @shareDeskNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get shareDeskNext;
+
+  /// No description provided for @shareDeskNotKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Not kept'**
+  String get shareDeskNotKept;
+
+  /// No description provided for @shareDeskConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting over Tor'**
+  String get shareDeskConnecting;
+
+  /// No description provided for @shareDeskOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String shareDeskOf(int done, String total);
+
+  /// No description provided for @shareDeskFetchSig.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed by Kryfo, so it was deleted'**
+  String get shareDeskFetchSig;
+
+  /// No description provided for @shareDeskFetchHash.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t match Kryfo\'s checksums, so it was deleted'**
+  String get shareDeskFetchHash;
+
+  /// No description provided for @shareDeskFetchSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on this computer'**
+  String get shareDeskFetchSpace;
+
+  /// No description provided for @shareDeskFetchNet.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. Try again to go on from where it stopped.'**
+  String get shareDeskFetchNet;
+
+  /// No description provided for @shareDeskStoppedGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Try again to go on from where it stopped.'**
+  String get shareDeskStoppedGetting;
+
+  /// No description provided for @shareDeskGetThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them'**
+  String get shareDeskGetThem;
+
+  /// No description provided for @shareDeskStopGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop getting them'**
+  String get shareDeskStopGetting;
+
+  /// No description provided for @sharePageDownloadNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {name} · {size}'**
+  String sharePageDownloadNamed(String name, String size);
+
+  /// No description provided for @sharePageAlsoHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Also here:'**
+  String get sharePageAlsoHere;
+
+  /// No description provided for @sharePageBeforeRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you run it'**
+  String get sharePageBeforeRun;
+
+  /// No description provided for @sharePageCheckPs.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the file in PowerShell:'**
+  String get sharePageCheckPs;
+
+  /// No description provided for @sharePageCheckTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the file in a terminal:'**
+  String get sharePageCheckTerm;
+
+  /// No description provided for @sharePageHashStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'The hash starts with {hex}. Your friend\'s screen shows the same, with these 4 words:'**
+  String sharePageHashStarts(String hex);
+
+  /// No description provided for @sharePageSmartScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows may say it protected your PC. Choose More info, then Run anyway.'**
+  String get sharePageSmartScreen;
+
+  /// No description provided for @sharePageDiffStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Different start? Don\'t run it. Delete it.'**
+  String get sharePageDiffStart;
+
+  /// No description provided for @sharePageOnlyComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer has {name} only.'**
+  String sharePageOnlyComputer(String name);
+
+  /// No description provided for @sharePageAskAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your friend to get the Android version first, or to send you the app file another way.'**
+  String get sharePageAskAndroid;
+
   /// after "They don't"
   ///
   /// In en, this message translates to:

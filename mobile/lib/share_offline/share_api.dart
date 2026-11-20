@@ -395,12 +395,18 @@ class ShareFile {
   final String id;
   final String path;
   final String name;
-  const ShareFile({required this.id, required this.path, required this.name});
+  final String mime;
+  const ShareFile({
+    required this.id,
+    required this.path,
+    required this.name,
+    this.mime = 'application/vnd.android.package-archive',
+  });
   Map<String, Object?> toJson() => {
     'id': id,
     'path': path,
     'name': name,
-    'mime': 'application/vnd.android.package-archive',
+    'mime': mime,
   };
 }
 
@@ -513,10 +519,17 @@ SharePlatform sharePlatform = ChannelSharePlatform();
 ShareServer shareServer = EngineShareServer();
 
 /// a wipe or a panic: whatever is shared stops now, the wi-fi with it
+/// the computer's part of a stop: its wi-fi and a fetch still running.
+/// set once a computer share was opened
+Future<void> Function()? stopDeskSharing;
+
 Future<void> stopAllSharing() async {
   // nothing may hold a wipe up: an engine or a phone without it is fine
   try {
     await shareServer.stop(drop: true);
+  } catch (_) {}
+  try {
+    await stopDeskSharing?.call();
   } catch (_) {}
   try {
     await sharePlatform.stopHotspot();

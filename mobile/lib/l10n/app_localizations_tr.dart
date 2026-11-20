@@ -12391,6 +12391,343 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareRxSetUp => 'Kryfo’yu kur';
 
   @override
+  String get shareGiveOfflinePc => 'Bu bilgisayardan, internetsiz ver';
+
+  @override
+  String get shareKryfoWindows => 'Windows için Kryfo';
+
+  @override
+  String get shareKryfoLinux => 'Linux için Kryfo';
+
+  @override
+  String get shareKryfoAndroid => 'Android telefonlar için Kryfo';
+
+  @override
+  String get shareDeskPickLine => 'Kryfo’yu yakınındaki insanlara doğrudan bu bilgisayardan ver. Uygulama mağazası yok, arada kimse yok.';
+
+  @override
+  String get shareDeskSmallWifi => 'Küçük bir Wi-Fi kur';
+
+  @override
+  String get shareDeskSmallHintWin => 'Sadece bu bilgisayar ve onlarınki için, halka açık yerlerde en güvenli yol. Windows kuramazsa hotspot ayarlarını açarız.';
+
+  @override
+  String get shareDeskSmallHintLinux => 'Sadece bu bilgisayar ve onlarınki için, halka açık yerlerde en güvenli yol.';
+
+  @override
+  String get shareDeskLan => 'Bu Wi-Fi’da veya ağda';
+
+  @override
+  String get shareDeskLanHint => 'Bir kodu tararlar veya bağlantıyı açarlar, sonra indirirler.';
+
+  @override
+  String get shareDeskUsb => 'USB belleğe veya klasöre kaydet';
+
+  @override
+  String get shareDeskWhat => 'Bu bilgisayarın paylaştıkları';
+
+  @override
+  String get shareDeskReady => 'Hazır';
+
+  @override
+  String get shareDeskNoCopy => 'Bu bilgisayarda henüz yükleyicinin kopyası yok';
+
+  @override
+  String get shareDeskAndroidRow => 'Android telefonlar';
+
+  @override
+  String get shareDeskAndroidGet => 'Henüz bu bilgisayarda yok. Bir kez Tor üzerinden al.';
+
+  @override
+  String get shareDeskMakingLine => 'Sadece bu bilgisayar ve onların telefonu için. Birkaç saniye.';
+
+  @override
+  String get shareDeskOnlyTwo => 'Sadece bu bilgisayar ve onların telefonu için. İnternete bağlı değil.';
+
+  @override
+  String get shareDeskOnlineLine => 'Sadece bu bilgisayar ve onların telefonu için. Bağlı oldukları sürece bu bilgisayarın internetini kullanabilirler.';
+
+  @override
+  String get shareDeskLeftWifi => 'Bu bilgisayar bunun için kendi Wi-Fi’ından ayrıldı. Paylaşmayı bitirince yeniden bağlanır.';
+
+  @override
+  String get shareDeskStepWin => 'Adım 1 / 2 · Windows hotspot’u';
+
+  @override
+  String get shareDeskTurnOnWin => 'Windows’ta Mobil etkin nokta’yı aç';
+
+  @override
+  String get shareDeskWinLine => 'Bu bilgisayarın Wi-Fi’ı Kryfo için bir ağ kuramıyor. Windows tek bir düğmeyle kurabilir.';
+
+  @override
+  String get shareDeskWinStep2 => 'Mobil etkin nokta’yı aç';
+
+  @override
+  String get shareDeskWinOn => 'Mobil etkin nokta açık';
+
+  @override
+  String get shareDeskWinWaiting => 'Mobil etkin nokta bekleniyor';
+
+  @override
+  String get shareDeskWinJoin => 'Windows’un orada gösterdiği ad ve şifreyle bağlanırlar. Bu bilgisayar çevrimiçiyse bağlıyken onun internetini kullanabilirler.';
+
+  @override
+  String get shareDeskOnWifi => 'Bu Wi-Fi’da';
+
+  @override
+  String get shareDeskFirewall => 'Windows, Kryfo’nun bu ağa erişmesine izin verilip verilmeyeceğini soruyor. Özel ağları seç.';
+
+  @override
+  String get shareDeskOnlyNetwork => 'Sadece bu ağda. İnternetten erişilemez.';
+
+  @override
+  String get shareDeskOnlySmall => 'Sadece bu küçük Wi-Fi’da.';
+
+  @override
+  String get shareDeskNewLink => 'Bağlantı bunu her açtığında yenidir.';
+
+  @override
+  String get shareDeskPublicHint => 'Kafede veya başka bir halka açık Wi-Fi’da bunun yerine küçük bir Wi-Fi kur veya USB bellek kullan.';
+
+  @override
+  String get shareDeskPublicHintUsb => 'Kafede veya başka bir halka açık Wi-Fi’da bunun yerine USB bellek kullan.';
+
+  @override
+  String get shareDeskCanGet => 'Alabilecekleri · 4 kelimeyi kontrol edin';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command, $hex ile başlar';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'F-Droid, GitHub ve kryfo.app’ten gelen her Android kopyasında aynı kelimeler';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'Bağlantıyı açan telefonlar “Bu bilgisayarda sadece $name var” görür.';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'İşleri bitene kadar bu pencereyi açık tut.';
+
+  @override
+  String get shareDeskBlockedHead => 'Diğer cihaz bu bilgisayara ulaşamıyor';
+
+  @override
+  String get shareDeskBlockedWin => 'Aynı Wi-Fi’da olduğunuzu kontrol edin. Windows Kryfo’yu sorduysa özel ağlarda izin ver.';
+
+  @override
+  String get shareDeskBlockedLinux => 'Bu bilgisayardaki bir güvenlik duvarı Kryfo’yu engelliyor olabilir. İzin ver veya USB bellek kullan.';
+
+  @override
+  String get shareDeskUseUsb => 'Bunun yerine USB bellek kullan';
+
+  @override
+  String get shareDeskUseUsbShort => 'USB bellek kullan';
+
+  @override
+  String get shareDeskPublicHead => 'Bu ağ paylaşım için kullanılamaz';
+
+  @override
+  String get shareDeskPublicLine => 'Burada bu bilgisayara internetten ulaşılabiliyor, bu yüzden Kryfo burada sayfa açmaz. Bunun yerine küçük bir Wi-Fi kur veya USB bellek kullan.';
+
+  @override
+  String get shareDeskPublicLineUsb => 'Burada bu bilgisayara internetten ulaşılabiliyor, bu yüzden Kryfo burada sayfa açmaz. Bunun yerine USB bellek kullan.';
+
+  @override
+  String get shareDeskOfflineHead => 'Bu bilgisayar hiçbir ağda değil';
+
+  @override
+  String get shareDeskOfflineLine => 'Bir Wi-Fi’a bağlan, küçük bir Wi-Fi kur veya USB bellek kullan.';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'Bir Wi-Fi’a veya ağa bağlan, ya da USB bellek kullan.';
+
+  @override
+  String get shareDeskFailedHead => 'Bu bilgisayar Wi-Fi’ı başlatmadı';
+
+  @override
+  String get shareDeskFailedLine => 'Wi-Fi’ı meşgul veya kapalı olabilir. Tekrar dene veya bu Wi-Fi’da paylaş.';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo sayfasını açamadı';
+
+  @override
+  String get shareDeskNoPageLine => 'Tekrar dene. Yine olursa USB bellek kullan.';
+
+  @override
+  String get shareDeskPageOff => 'Sayfa kapalı ve portu kapandı.';
+
+  @override
+  String get shareDeskWinOffLine => 'Kryfo’nun sayfası kapalı. İşin bitince Windows ayarlarında Mobil etkin nokta’yı kapat.';
+
+  @override
+  String get shareDeskStoppedZero => 'Bu sefer kimse indirmedi. Sayfa kapalı ve portu kapandı.';
+
+  @override
+  String get shareDeskUsbLine => 'Neyi kaydedeceğini seç, sonra belleği veya klasörü. Yanına 4 kelimeli kısa bir not eklenir.';
+
+  @override
+  String get shareDeskNoteHint => '4 kelime ve hash komutları';
+
+  @override
+  String get shareDeskTotal => 'Toplam';
+
+  @override
+  String get shareDeskChooseFolder => 'Klasör seç';
+
+  @override
+  String get shareDeskOpenFolder => 'Klasörü aç';
+
+  @override
+  String get shareDeskSavedLater => 'Sonra alan kişi: çalıştırmadan önce dosyanın 4 kelimesini veya hash’ini notla karşılaştırsın.';
+
+  @override
+  String get shareDeskSpaceFewer => 'Bir dosyanın işaretini kaldır veya başka bir yer seç.';
+
+  @override
+  String get shareDeskSpaceOther => 'Başka bir yer seç.';
+
+  @override
+  String get shareDeskPickFewer => 'Daha az dosya seç';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version, internetsiz aktarıldı';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'Bir dosyayı çalıştırmadan veya yüklemeden önce kontrol et. Bir bilgisayar dosyasının SHA-256 hash’i aşağıdakiyle aynı karakterlerle başlar. Bir Android dosyası, Kryfo ilk açıldığında 4 kelimesini gösterir.';
+
+  @override
+  String get shareDeskNoCopyHead => 'Bu bilgisayarda henüz yükleyicisinin kopyası yok';
+
+  @override
+  String get shareDeskNoCopyWin => 'Kryfo, kurulum dosyasıyla yüklendiğinde bir kopya tutar. Zip ve daha eski kurulumlarda yoktur.';
+
+  @override
+  String get shareDeskNoCopyLinux => 'Kryfo, install.sh geldiği tar.gz’yi aldığında bir kopya tutar.';
+
+  @override
+  String get shareDeskStillAndroid => 'Yine de Android telefonlar için Kryfo’yu verebilir.';
+
+  @override
+  String get shareDeskGetAndroidLine => 'Tor üzerinden aldığında Android telefonlar için Kryfo’yu verebilir.';
+
+  @override
+  String get shareDeskGetAndroid => 'Android sürümünü al';
+
+  @override
+  String get shareDeskOtherTitle => 'Diğer sürümleri al';
+
+  @override
+  String get shareDeskOtherHead => 'Onları *Tor üzerinden* al';
+
+  @override
+  String get shareDeskOtherHeadRunning => '*Tor üzerinden* alınıyor';
+
+  @override
+  String get shareDeskOtherLine => 'Kryfo’nun sürüm sayfasından. Her dosya, saklanmadan önce Kryfo’nun sağlama toplamları ve imza anahtarıyla kontrol edilir.';
+
+  @override
+  String get shareDeskOtherKeep => 'Bu sırada Kryfo’yu kullanmaya devam edebilirsin.';
+
+  @override
+  String get shareDeskOtherTor => 'Sadece bu Kryfo sürümünün dosyaları. Hiçbir şey kendiliğinden başlamaz.';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'Zaten bu bilgisayarda · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · çoğu telefon';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · eski telefonlar';
+
+  @override
+  String get shareDeskMostHint => 'Küçük dosya, çoğu telefon için';
+
+  @override
+  String get shareDeskOlderHint => 'Eski telefonlar için de, daha büyük bir dosya';
+
+  @override
+  String get shareDeskChecked => 'Kontrol edildi';
+
+  @override
+  String get shareDeskNext => 'Sıradaki';
+
+  @override
+  String get shareDeskNotKept => 'Saklanmadı';
+
+  @override
+  String get shareDeskConnecting => 'Tor üzerinden bağlanılıyor';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'Kryfo imzalı değil, bu yüzden silindi';
+
+  @override
+  String get shareDeskFetchHash => 'Kryfo’nun sağlama toplamlarıyla eşleşmedi, bu yüzden silindi';
+
+  @override
+  String get shareDeskFetchSpace => 'Bu bilgisayarda yeterli yer yok';
+
+  @override
+  String get shareDeskFetchNet => 'Bağlantı koptu. Kaldığı yerden devam etmek için tekrar dene.';
+
+  @override
+  String get shareDeskStoppedGetting => 'Durduruldu. Kaldığı yerden devam etmek için tekrar dene.';
+
+  @override
+  String get shareDeskGetThem => 'Al';
+
+  @override
+  String get shareDeskStopGetting => 'Almayı durdur';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '$name indir · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'Burada ayrıca:';
+
+  @override
+  String get sharePageBeforeRun => 'Çalıştırmadan önce';
+
+  @override
+  String get sharePageCheckPs => 'Dosyayı PowerShell’de kontrol et:';
+
+  @override
+  String get sharePageCheckTerm => 'Dosyayı bir terminalde kontrol et:';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'Hash $hex ile başlar. Arkadaşının ekranı da aynısını bu 4 kelimeyle gösterir:';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows bilgisayarını koruduğunu söyleyebilir. “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç.';
+
+  @override
+  String get sharePageDiffStart => 'Başlangıç farklı mı? Çalıştırma. Sil.';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'Bu bilgisayarda sadece $name var.';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'Arkadaşından önce Android sürümünü almasını veya uygulama dosyasını sana başka bir yolla göndermesini iste.';
+
+  @override
   String get shareRxBadHead => 'Bu kopyayı kullanma';
 
   @override
