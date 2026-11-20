@@ -1753,10 +1753,13 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 	if savedDataDir() != "" {
 		seenPath, lastPath = addressFiles(rcvPk)
 		// a subscription on an address let go of before keeps files again
-		for _, p := range []string{seenPath, seenPath + ".tmp", lastPath, heardFile(rcvPk), heardFile(rcvPk) + ".tmp"} {
+		for _, p := range []string{seenPath, seenPath + ".tmp", lastPath, heardFile(rcvPk), heardFile(rcvPk) + ".tmp", junkFile(rcvPk), junkFile(rcvPk) + ".tmp"} {
 			goneFiles.Delete(p)
 		}
 		loadHeard(rcvPk)
+		if lane == laneFirstContact {
+			loadJunk(rcvPk)
+		}
 		for _, st := range stores {
 			a := anchors[st]
 			a.path = storeLastPath(lastPath, st)
@@ -2507,9 +2510,22 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					}
 				}
 				// a walk's pages reach back below the first answer
-				walked := func(ev nostr.Event) bool {
-					fresh, _ := take(ev, heardOf(ck), time.Now().UnixMilli(), sweeper)
-					return fresh
+				walked := func(ev nostr.Event) (fresh, opened bool) {
+					return take(ev, heardOf(ck), time.Now().UnixMilli(), sweeper)
+				}
+				// the lowest stamp that opened in this connection's catch-up,
+				// new or not: what it walked below that is junk, see junkwalk.go
+				var lowOpened atomic.Int64
+				opensAt := func(ts nostr.Timestamp) {
+					for {
+						v := lowOpened.Load()
+						if v != 0 && v <= int64(ts) {
+							return
+						}
+						if lowOpened.CompareAndSwap(v, int64(ts)) {
+							return
+						}
+					}
 				}
 				log.Printf("nostr: listening on %s for addr %s...", u, rcvPk[:12])
 				// a dead tor circuit leaves the websocket open but mute: no
@@ -2706,6 +2722,9 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 							if fresh && opened && eose == nil {
 								liveCame(tag)
 							}
+							if opened && eose != nil {
+								opensAt(ev.CreatedAt)
+							}
 							if opened {
 								ts := anchorStamp(ev.CreatedAt, time.Now())
 								if ts > last {
@@ -2763,35 +2782,86 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 							// pieces instead of re-walked from the top and
 							// never finished.
 							m := catchupMarkOf(ck)
-							res, mark := catchup.Continue(cctx, func(pc context.Context, s, t nostr.Timestamp, n int) ([]nostr.Event, error) {
-								return r.page(pc, rcvPk, s, t, n)
-							}, since, from, catchupPage, catchupMaxPages, func(ev nostr.Event) bool {
-								brought()
-								return walked(ev)
-							}, m)
-							if res.Complete {
-								catchupDone(cc, m.Started())
-							} else {
-								catchupCut(cc, mark)
-								saveLast(0)
+							stepped := m.Started()
+							// a first-contact address steps over the junk it
+							// walked before, and its walk pauses in junk
+							fc := lane == laneFirstContact
+							skip := m
+							if fc && !skip.Started() {
+								skip = junkOf(ck)
 							}
-							noteCatchupPages(ck, res.Pages, res.Fetched)
-							log.Printf("nostr: %s paged back %d pages, %d events, %d new, complete=%v, resume=%d",
-								u, res.Pages, res.Fetched, res.Fresh, res.Complete, res.Until)
-							if !res.Complete {
-								// stopped short on a socket that is still up, past
-								// where it began. only a new connection carries on
-								// from the mark, and this one may answer probes for
-								// hours. one that got nowhere keeps its socket, or
-								// a page never answered redials it for ever
-								start := from
-								if m.Started() && from <= m.Top && from > m.Cursor {
-									start = m.Cursor
+							for {
+								wctx, wcancel := context.WithCancel(cctx)
+								run, junked := 0, false
+								res, mark := catchup.Continue(wctx, func(pc context.Context, s, t nostr.Timestamp, n int) ([]nostr.Event, error) {
+									return r.page(pc, rcvPk, s, t, n)
+								}, since, from, catchupPage, catchupMaxPages, func(ev nostr.Event) bool {
+									brought()
+									fresh, opened := walked(ev)
+									switch {
+									case opened:
+										run = 0
+										opensAt(ev.CreatedAt)
+									case fc:
+										run++
+										if run >= junkWalkCap && !junked {
+											junked = true
+											wcancel()
+										}
+									}
+									return fresh
+								}, skip)
+								wcancel()
+								junked = junked && cctx.Err() == nil
+								// a walk begun here fetched everything from its
+								// bottom up whole: below what opened, junk
+								junkOK := fc && !m.Started()
+								if res.Complete {
+									catchupDone(cc, stepped)
+									if junkOK {
+										noteJunkWalk(cctx, ck, rcvPk, since, junkTop(connected, lowOpened.Load()))
+									}
+								} else {
+									catchupCut(cc, mark)
+									saveLast(0)
 								}
-								if cctx.Err() == nil && res.Until < start {
-									r.close()
+								noteCatchupPages(ck, res.Pages, res.Fetched)
+								log.Printf("nostr: %s paged back %d pages, %d events, %d new, complete=%v, resume=%d",
+									u, res.Pages, res.Fetched, res.Fresh, res.Complete, res.Until)
+								if junked && !res.Complete {
+									// the rest after a pause, on this socket, from
+									// where it got to: live wraps keep coming
+									if junkOK {
+										noteJunkWalk(cctx, ck, rcvPk, res.Until, junkTop(connected, lowOpened.Load()))
+									}
+									log.Printf("nostr: %s walk paused after %d unopened, resume=%d", u, junkWalkCap, res.Until)
+									t := time.NewTimer(junkPause)
+									select {
+									case <-cctx.Done():
+										t.Stop()
+										return
+									case <-t.C:
+									}
+									from, stepped = res.Until, true
+									skip = junkOf(ck)
+									continue
 								}
-								return
+								if !res.Complete {
+									// stopped short on a socket that is still up, past
+									// where it began. only a new connection carries on
+									// from the mark, and this one may answer probes for
+									// hours. one that got nowhere keeps its socket, or
+									// a page never answered redials it for ever
+									start := from
+									if skip.Started() && from <= skip.Top && from > skip.Cursor {
+										start = skip.Cursor
+									}
+									if cctx.Err() == nil && res.Until < start {
+										r.close()
+									}
+									return
+								}
+								break
 							}
 							atomic.StoreInt32(&caughtUp, 1)
 							caught()
