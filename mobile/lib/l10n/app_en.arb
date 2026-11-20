@@ -16390,5 +16390,13 @@
   },
   "@pickNotOnPhone": {
     "description": "recent_files.dart: one line when a photo pick came back with nothing, unreadable, or too late. usually a photo kept only in the cloud; Google Photos as the app is named in each language"
+  },
+  "settingsBlockAi": "Block AI and screenshots",
+  "@settingsBlockAi": {
+    "description": "screens/settings_screen.dart: the app-wide switch line in Your protections, phones only. AI and Gemini as each language names them"
+  },
+  "settingsBlockAiLine": "Stops screenshots and stops AI assistants like Gemini from reading Kryfo's screen.",
+  "@settingsBlockAiLine": {
+    "description": "screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are"
   }
 }

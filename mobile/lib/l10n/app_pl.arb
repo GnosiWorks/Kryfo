@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "Sprawdzanie połączenia…",
   "linkCheckPillRetrying": "Nie udało się sprawdzić, ponawianie",
   "sendSheetOpenInGallery": "Otwórz w galerii",
-  "pickNotOnPhone": "Żadne zdjęcie nie dotarło. Jeśli jest tylko w chmurze, najpierw otwórz je w Zdjęciach Google."
+  "pickNotOnPhone": "Żadne zdjęcie nie dotarło. Jeśli jest tylko w chmurze, najpierw otwórz je w Zdjęciach Google.",
+  "settingsBlockAi": "Blokuj AI i zrzuty ekranu",
+  "settingsBlockAiLine": "Blokuje zrzuty ekranu i nie pozwala asystentom AI, takim jak Gemini, czytać ekranu Kryfo."
 }

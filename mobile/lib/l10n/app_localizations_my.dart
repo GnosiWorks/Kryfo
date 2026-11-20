@@ -11959,4 +11959,10 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။';
+
+  @override
+  String get settingsBlockAi => 'AI နှင့် စခရင်ရှော့ ပိတ်ရန်';
+
+  @override
+  String get settingsBlockAiLine => 'စခရင်ရှော့ကို ပိတ်ပြီး Gemini ကဲ့သို့ AI အကူအညီပေးသူများ Kryfo ၏ စခရင်ကို မဖတ်နိုင်အောင် တားသည်။';
 }

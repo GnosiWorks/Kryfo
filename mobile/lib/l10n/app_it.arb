@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "Verifica del collegamento…",
   "linkCheckPillRetrying": "Verifica non riuscita, nuovo tentativo",
   "sendSheetOpenInGallery": "Apri nella galleria",
-  "pickNotOnPhone": "Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto."
+  "pickNotOnPhone": "Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto.",
+  "settingsBlockAi": "Blocca IA e screenshot",
+  "settingsBlockAiLine": "Blocca gli screenshot e impedisce agli assistenti IA come Gemini di leggere lo schermo di Kryfo."
 }

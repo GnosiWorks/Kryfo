@@ -11953,4 +11953,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => '사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.';
+
+  @override
+  String get settingsBlockAi => 'AI와 스크린샷 막기';
+
+  @override
+  String get settingsBlockAiLine => '스크린샷을 막고 Gemini 같은 AI 어시스턴트가 Kryfo 화면을 읽지 못하게 해요.';
 }

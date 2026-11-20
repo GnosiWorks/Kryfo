@@ -20817,6 +20817,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No photo came through. If it\'s only in the cloud, open it in Google Photos first.'**
   String get pickNotOnPhone;
+
+  /// screens/settings_screen.dart: the app-wide switch line in Your protections, phones only. AI and Gemini as each language names them
+  ///
+  /// In en, this message translates to:
+  /// **'Block AI and screenshots'**
+  String get settingsBlockAi;
+
+  /// screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are
+  ///
+  /// In en, this message translates to:
+  /// **'Stops screenshots and stops AI assistants like Gemini from reading Kryfo\'s screen.'**
+  String get settingsBlockAiLine;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

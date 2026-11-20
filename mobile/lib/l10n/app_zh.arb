@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "正在检查关联…",
   "linkCheckPillRetrying": "无法检查，正在重试",
   "sendSheetOpenInGallery": "在相册中打开",
-  "pickNotOnPhone": "没有收到照片。如果它只在云端，请先在 Google 相册中打开它。"
+  "pickNotOnPhone": "没有收到照片。如果它只在云端，请先在 Google 相册中打开它。",
+  "settingsBlockAi": "阻止 AI 和截屏",
+  "settingsBlockAiLine": "禁止截屏，并阻止 Gemini 等 AI 助手读取 Kryfo 的屏幕。"
 }

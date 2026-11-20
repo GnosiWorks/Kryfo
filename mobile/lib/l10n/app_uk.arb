@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "Перевірка зв’язку…",
   "linkCheckPillRetrying": "Не вдалося перевірити, повторюємо",
   "sendSheetOpenInGallery": "Відкрити в галереї",
-  "pickNotOnPhone": "Фото не надійшло. Якщо воно лише в хмарі, спершу відкрий його в Google Фото."
+  "pickNotOnPhone": "Фото не надійшло. Якщо воно лише в хмарі, спершу відкрий його в Google Фото.",
+  "settingsBlockAi": "Блокувати ШІ і знімки екрана",
+  "settingsBlockAiLine": "Блокує знімки екрана й не дає ШІ-асистентам на кшталт Gemini читати екран Kryfo."
 }

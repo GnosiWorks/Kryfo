@@ -11949,4 +11949,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'Tidak ada foto yang masuk. Kalau fotonya hanya ada di cloud, buka dulu di Google Foto.';
+
+  @override
+  String get settingsBlockAi => 'Blokir AI dan tangkapan layar';
+
+  @override
+  String get settingsBlockAiLine => 'Mencegah tangkapan layar dan menghentikan asisten AI seperti Gemini membaca layar Kryfo.';
 }

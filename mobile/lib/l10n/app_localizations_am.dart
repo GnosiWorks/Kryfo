@@ -12017,4 +12017,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።';
+
+  @override
+  String get settingsBlockAi => 'AIን እና ስክሪንሾቶችን አግድ';
+
+  @override
+  String get settingsBlockAiLine => 'ስክሪንሾቶችን ያግዳል፣ እንደ Gemini ያሉ የAI ረዳቶችም የKryfoን ማያ እንዳያነቡ ያደርጋል።';
 }

@@ -12017,4 +12017,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'কোনো ছবি আসেনি। যদি এটি শুধু ক্লাউডে থাকে, তাহলে আগে Google Photos-এ খুলুন।';
+
+  @override
+  String get settingsBlockAi => 'AI ও স্ক্রিনশট আটকান';
+
+  @override
+  String get settingsBlockAiLine => 'স্ক্রিনশট আটকায়, আর Gemini-র মতো AI সহকারীকে Kryfo-র স্ক্রিন পড়তে দেয় না।';
 }

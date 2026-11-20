@@ -12005,4 +12005,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar\'da aç.';
+
+  @override
+  String get settingsBlockAi => 'Yapay zekâyı ve ekran görüntüsünü engelle';
+
+  @override
+  String get settingsBlockAiLine => 'Ekran görüntüsünü engeller ve Gemini gibi yapay zekâ asistanlarının Kryfo ekranını okumasını durdurur.';
 }

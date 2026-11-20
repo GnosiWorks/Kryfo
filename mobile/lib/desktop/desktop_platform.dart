@@ -56,6 +56,7 @@ const platformAnswered = {
   'photoPickerReady',
   'setSecure',
   'setRecentsHidden',
+  'setBlockAi',
   'appIconSet',
   'openNotificationSettings',
   'openWifiSettings',
@@ -330,6 +331,8 @@ Map<String, DesktopAnswer> desktopAnswers(
     'setSecure' => false,
     // no app switcher picture to keep out
     'setRecentsHidden' => false,
+    // a computer has no such block
+    'setBlockAi' => false,
     'appIconSet' => false,
     'openNotificationSettings' ||
     'openWifiSettings' ||

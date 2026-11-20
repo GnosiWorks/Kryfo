@@ -11949,4 +11949,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước.';
+
+  @override
+  String get settingsBlockAi => 'Chặn AI và chụp màn hình';
+
+  @override
+  String get settingsBlockAiLine => 'Chặn chụp màn hình và ngăn các trợ lý AI như Gemini đọc màn hình của Kryfo.';
 }

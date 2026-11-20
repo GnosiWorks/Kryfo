@@ -12259,4 +12259,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google.';
+
+  @override
+  String get settingsBlockAi => 'منع الذكاء الاصطناعي ولقطات الشاشة';
+
+  @override
+  String get settingsBlockAiLine => 'يمنع لقطات الشاشة ويمنع مساعدي الذكاء الاصطناعي مثل Gemini من قراءة شاشة Kryfo.';
 }

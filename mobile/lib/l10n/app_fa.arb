@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "در حال بررسی پیوند…",
   "linkCheckPillRetrying": "بررسی نشد، تلاش دوباره",
   "sendSheetOpenInGallery": "باز کردن در گالری",
-  "pickNotOnPhone": "هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید."
+  "pickNotOnPhone": "هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید.",
+  "settingsBlockAi": "جلوگیری از هوش مصنوعی و اسکرین‌شات",
+  "settingsBlockAiLine": "جلوی اسکرین‌شات را می‌گیرد و نمی‌گذارد دستیارهای هوش مصنوعی مثل Gemini صفحه‌ی Kryfo را بخوانند."
 }

@@ -12185,4 +12185,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'Żadne zdjęcie nie dotarło. Jeśli jest tylko w chmurze, najpierw otwórz je w Zdjęciach Google.';
+
+  @override
+  String get settingsBlockAi => 'Blokuj AI i zrzuty ekranu';
+
+  @override
+  String get settingsBlockAiLine => 'Blokuje zrzuty ekranu i nie pozwala asystentom AI, takim jak Gemini, czytać ekranu Kryfo.';
 }

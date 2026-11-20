@@ -12021,4 +12021,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto.';
+
+  @override
+  String get settingsBlockAi => 'Blocca IA e screenshot';
+
+  @override
+  String get settingsBlockAiLine => 'Blocca gli screenshot e impedisce agli assistenti IA come Gemini di leggere lo schermo di Kryfo.';
 }

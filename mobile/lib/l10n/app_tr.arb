@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "Bağlantı denetleniyor…",
   "linkCheckPillRetrying": "Denetlenemedi, yeniden deneniyor",
   "sendSheetOpenInGallery": "Galeride aç",
-  "pickNotOnPhone": "Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar'da aç."
+  "pickNotOnPhone": "Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar'da aç.",
+  "settingsBlockAi": "Yapay zekâyı ve ekran görüntüsünü engelle",
+  "settingsBlockAiLine": "Ekran görüntüsünü engeller ve Gemini gibi yapay zekâ asistanlarının Kryfo ekranını okumasını durdurur."
 }

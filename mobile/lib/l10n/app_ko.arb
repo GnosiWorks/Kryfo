@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "연결 확인 중…",
   "linkCheckPillRetrying": "확인 못 함, 다시 시도 중",
   "sendSheetOpenInGallery": "갤러리에서 열기",
-  "pickNotOnPhone": "사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요."
+  "pickNotOnPhone": "사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.",
+  "settingsBlockAi": "AI와 스크린샷 막기",
+  "settingsBlockAiLine": "스크린샷을 막고 Gemini 같은 AI 어시스턴트가 Kryfo 화면을 읽지 못하게 해요."
 }

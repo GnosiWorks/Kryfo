@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "لنک جانچا جا رہا ہے…",
   "linkCheckPillRetrying": "جانچ نہیں ہو سکی، دوبارہ کوشش ہو رہی ہے",
   "sendSheetOpenInGallery": "گیلری میں کھولیں",
-  "pickNotOnPhone": "کوئی تصویر نہیں آئی۔ اگر یہ صرف کلاؤڈ میں ہے تو پہلے اسے Google Photos میں کھولیں۔"
+  "pickNotOnPhone": "کوئی تصویر نہیں آئی۔ اگر یہ صرف کلاؤڈ میں ہے تو پہلے اسے Google Photos میں کھولیں۔",
+  "settingsBlockAi": "AI اور اسکرین شاٹ روکیں",
+  "settingsBlockAiLine": "اسکرین شاٹ روکتا ہے اور Gemini جیسے AI اسسٹنٹس کو Kryfo کی اسکرین پڑھنے سے روکتا ہے۔"
 }

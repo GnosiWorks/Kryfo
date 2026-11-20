@@ -12151,4 +12151,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get pickNotOnPhone => 'Фото не надійшло. Якщо воно лише в хмарі, спершу відкрий його в Google Фото.';
+
+  @override
+  String get settingsBlockAi => 'Блокувати ШІ і знімки екрана';
+
+  @override
+  String get settingsBlockAiLine => 'Блокує знімки екрана й не дає ШІ-асистентам на кшталт Gemini читати екран Kryfo.';
 }

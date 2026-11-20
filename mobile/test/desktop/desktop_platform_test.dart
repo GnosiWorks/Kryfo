@@ -190,6 +190,7 @@ void main() {
       await ask('halo/platform', 'setRecentsHidden', {'on': true}),
       isFalse,
     );
+    expect(await ask('halo/platform', 'setBlockAi', {'on': true}), isFalse);
     expect(await ask('halo/platform', 'processUptimeMs'), isA<int>());
   });
 

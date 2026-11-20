@@ -3418,5 +3418,7 @@
   "linkCheckPillChecking": "ချိတ်ဆက်မှု စစ်နေသည်…",
   "linkCheckPillRetrying": "မစစ်နိုင်ပါ၊ ထပ်ကြိုးစားနေသည်",
   "sendSheetOpenInGallery": "ဓာတ်ပုံပြခန်းတွင် ဖွင့်ရန်",
-  "pickNotOnPhone": "ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။"
+  "pickNotOnPhone": "ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။",
+  "settingsBlockAi": "AI နှင့် စခရင်ရှော့ ပိတ်ရန်",
+  "settingsBlockAiLine": "စခရင်ရှော့ကို ပိတ်ပြီး Gemini ကဲ့သို့ AI အကူအညီပေးသူများ Kryfo ၏ စခရင်ကို မဖတ်နိုင်အောင် တားသည်။"
 }
