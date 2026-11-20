@@ -201,6 +201,8 @@ String _call0(String fn) =>
 
 String _sumOf(String path) => _call1('HaloShareFileSum', path);
 
+String _checkApk(String req) => _call1('HaloShareCheckApk', req);
+
 /// the real one: the engine for the server, the fetch and the checks;
 /// nmcli on linux; powershell and windows' settings on windows
 class SystemDeskShare implements DeskSharePlatform {
@@ -249,7 +251,7 @@ class SystemDeskShare implements DeskSharePlatform {
       final path = p.join(keepDir, 'Kryfo-$version-${k.name}.apk');
       if (!await File(path).exists()) continue;
       final r = await compute(
-        (String req) => _call1('HaloShareCheckApk', req),
+        _checkApk,
         jsonEncode({'path': path, 'version': version}),
       );
       final m = jsonDecode(r) as Map<String, Object?>;
