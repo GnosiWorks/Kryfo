@@ -1,0 +1,49 @@
+{
+  "version": "0.6.0",
+  "schema": 96,
+  "docs": "/tmp/make_06xREJWOC",
+  "tree": [
+    "halo.db",
+    "halo_d.db",
+    "halo_v.db",
+    "media/a-6.jpg",
+    "media/a-7.pdf",
+    "media/a-8.opus",
+    "media/g-4.jpg",
+    "media_k3/h-3.jpg",
+    "nostr_last_0123456789abcdef",
+    "nostr_last_fedcba9876543210"
+  ],
+  "keys": {
+    "everyday": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+    "decoy": "x'0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d'",
+    "vault": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f"
+  },
+  "pins": {
+    "app": "1234",
+    "decoy": "5555",
+    "vault": "246810"
+  },
+  "passphrase": "test backup 06x",
+  "me": {
+    "id": "quiet-maple-harbor",
+    "ed_priv": "a815353956cf8a87e2e67d6000321476027233cfcec6c9b75227352ddc9fc560",
+    "x_priv": "38855605b43174176890f637c0012381bb010fad0e9cf260d845a607d1658354",
+    "x_pub": "953b4c2341240fbfbf78a7088ebbd16dc5bae5a026ace536229a59a9d7c3365d"
+  },
+  "alice": {
+    "x_pub": "7aa808fed2adc0a24948bf36d000a69862eb6384aa31d698b2d4784d351be801"
+  },
+  "in_flight": "AkQKIQXqdTj0EJXUJyyUN6nDpYX7H260SVaks9DFNaSg5spiVxABGAAiIPeL8M72o/GcjevSe/Fv+N4j76BN9RdeIKFYPr84kCgXKgQBAQMAhBBICUzeLmw=",
+  "anchors": {
+    "nostr_last_0123456789abcdef": "1763000000",
+    "nostr_last_fedcba9876543210": "1763000500"
+  },
+  "markers": [
+    "first words",
+    "a reply, edited",
+    "only here",
+    "decoy small talk",
+    "met at the station"
+  ]
+}

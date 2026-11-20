@@ -13,6 +13,8 @@ import 'package:kryfo/container.dart';
 import 'package:kryfo/main.dart' show sweepVoiceLeftovers;
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_sqlcipher/sqflite.dart' show openDatabase;
+import 'sqlite_channel.dart';
 
 const decoyKey =
     "x'2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e'";
@@ -294,7 +296,19 @@ void main() {
 
     test('a move cut short goes on, the database last over what holds its '
         'place', () async {
+      final sql = SqliteChannel.install();
+      if (sql == null) return markTestSkipped('needs sqlite');
+      addTearDown(sql.uninstall);
       older();
+      // the decoy as a database, its identity in it: the place held gives
+      // way only to that
+      File(at('halo_d.db')).deleteSync();
+      final d = await openDatabase(at('halo_d.db'));
+      await d.execute('CREATE TABLE identity (id TEXT PRIMARY KEY)');
+      await d.insert('identity', {'id': 'quiet-one'});
+      await d.close();
+      final decoy = File(at('halo_d.db')).readAsBytesSync();
+      put('halo_d.db-wal', 'decoy log');
       // the log moved, the database not yet, and a place held already
       File(at('halo_d.db-wal')).renameSync(at('k2.db-wal'));
       put('k2.db', 'a place held');
@@ -303,7 +317,7 @@ void main() {
         kDecoyKeyName: decoyKey,
       });
       await moveToNumberedNames(root.path);
-      expect(all()['k2.db'], 'decoy');
+      expect(File(at('k2.db')).readAsBytesSync(), decoy);
       expect(all()['k2.db-wal'], 'decoy log');
       expect(there('halo_d.db'), isFalse);
       expect((await store())[kDecoyKeyName], decoyKey);
