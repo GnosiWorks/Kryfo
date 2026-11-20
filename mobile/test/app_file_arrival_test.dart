@@ -328,6 +328,19 @@ void main() {
     expect(appFileOf('a8'), isNull);
   });
 
+  test('a pause between two parts stops the next one', () async {
+    await comes('a9');
+    await fetchState(live.mem, 'a9', kFetchComing);
+    // in after part 0's last byte, with no fetch under way to cancel
+    eng.during = (id) async {
+      if (id == 'aa' * 16) await fetchState(live.mem, 'a9', kFetchPaused);
+    };
+    await app.fetchDropsInForTest(live);
+    expect(eng.fetched, ['aa' * 16]);
+    expect((await fetchOf(live.mem, 'a9'))?.state, kFetchPaused);
+    expect(appFileOf('a9'), isNull);
+  });
+
   test('a phone that does not take it keeps no fetch', () async {
     takesAppFiles = false;
     await from(_x, await appDrop('a6'));

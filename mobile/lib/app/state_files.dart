@@ -408,8 +408,16 @@ extension AppStateFiles on AppState {
       final w = fileWaitOf(uid);
       if (w != null) setFileWait(uid, w.copyWith(state: WaitState.paused));
       final frame = unwrapMessage(f.wire).drop;
-      if (frame != null) engine.fileCancel('f:${frame.id}');
+      if (frame != null) dropFetchCancel(frame);
       return;
+    }
+  }
+
+  /// stops [frame]'s fetch: for the app file, whichever part is under way
+  void dropFetchCancel(DropFrame frame) {
+    engine.fileCancel('f:${frame.id}');
+    for (final p in frame.parts) {
+      if (p.id != frame.id) engine.fileCancel('f:${p.id}');
     }
   }
 
@@ -422,7 +430,7 @@ extension AppStateFiles on AppState {
       final f = await fetchOf(d, uid);
       final frame = f == null ? null : unwrapMessage(f.wire).drop;
       if (f == null || f.sender != sender || frame == null) return;
-      engine.fileCancel('f:${frame.id}');
+      dropFetchCancel(frame);
       await _letFetchGo(d, f, frame, db.container.chatKey(f.groupId ?? sender));
     } catch (e) {
       dlog('files: a fetch taken back stayed (${e.runtimeType})');
@@ -1171,6 +1179,13 @@ extension AppStateFiles on AppState {
     }
   }
 
+  // the app file's row still wants it: not paused, taken back or let go
+  Future<bool> _appFetchGoesOn(HaloDb d, String uid) async {
+    final row = await fetchOf(await d.open(), uid);
+    return row != null &&
+        (row.state == kFetchWaiting || row.state == kFetchComing);
+  }
+
   // the app file's parts, one after the other into the fetch folder, then
   // joined and checked: its sum, then its signature against the pinned
   // key. only a file that passes stays; its facts are kept for its bubble
@@ -1201,6 +1216,8 @@ extension AppStateFiles on AppState {
           final part = frame.parts[n];
           final to = partPathOf(f.path, n);
           paths.add(to);
+          // paused, taken back or gone since the last part: no more come
+          if (!await _appFetchGoesOn(d, f.uid)) return 'error: cancelled';
           if (await _whole(to, part.size)) {
             before += part.size;
             continue;
@@ -1227,6 +1244,7 @@ extension AppStateFiles on AppState {
           before += part.size;
           fileWaitShare(f.uid, before / frame.size);
         }
+        if (!await _appFetchGoesOn(d, f.uid)) return 'error: cancelled';
         await joinAppParts(paths, joined);
       }
       final (info, why) = await checkJoinedAppFile(joined, frame.sum);
