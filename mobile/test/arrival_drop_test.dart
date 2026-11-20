@@ -721,6 +721,30 @@ void main() {
       },
     );
 
+    test('one set to wi-fi that did not finish on wi-fi waits for wi-fi '
+        'again, not mobile data', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wm'));
+      expect((await fetchOf(live.mem, 'wm'))!.state, kFetchWaiting);
+      // the wi-fi goes while it comes: the fetch is cut
+      eng.answer = 'error: net';
+      eng.during = () async => unmeteredNow = () async => false;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      // its next try comes round on mobile data
+      eng.during = null;
+      eng.answer = 'ok';
+      await live.mem.update(
+        'file_fetches',
+        {'next_at': 0},
+        where: 'msg_uid = ?',
+        whereArgs: ['wm'],
+      );
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1), reason: 'fetched on mobile data');
+    });
+
     test('a video sent as a file waits for a tap, on wi-fi too', () async {
       unmeteredNow = () async => true;
       await from(_x, await drop('wv', name: 'trip.mp4'));
