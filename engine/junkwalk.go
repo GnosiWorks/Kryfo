@@ -6,11 +6,12 @@ package main
 // what a walk fetched whole there with nothing new opening in it is kept as
 // a stretch the next walks step over, on disk too, so a start does not fetch
 // the same junk again. only the part a late wrap cannot reach is kept: a
-// wrap is stamped at most ~10 h before it is sent, so nothing reaching the
-// relay after the walk began is stamped below began - junkClip. a walk there
-// also stops after junkWalkCap wraps in a row that do not open, and goes on
-// from its place after junkPause on the same socket: what it costs is
-// spread out, and a real one below the junk still comes.
+// wrap is stamped at most ~10 h before it is sent (a late top-up gets a
+// fresh stamp), so nothing reaching the relay after the walk began is
+// stamped below began - junkClip, a clock off by hours included. a walk
+// there also stops after junkWalkCap wraps in a row that do not open, and
+// goes on from its place after junkPause on the same socket: what it costs
+// is spread out, and a real one below the junk still comes.
 
 import (
 	"context"
@@ -24,8 +25,8 @@ import (
 )
 
 const (
-	// past the newest 10 h of jitter, with room for a sender's clock
-	junkClip = 12 * time.Hour
+	// past the newest 10 h of jitter, with room for a clock off by hours
+	junkClip = 24 * time.Hour
 	// the file holds stamps to this, inward, so it says less than was walked
 	junkStep = 15 * 60
 )

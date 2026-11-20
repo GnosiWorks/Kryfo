@@ -119,7 +119,7 @@ func TestJunkOnAFirstContactAddressIsNotFetchedEveryStart(t *testing.T) {
 	// old junk, below where a late wrap can land
 	old := 0
 	for i := 0; i < 400; i++ {
-		a.store(junkWrap(t, pk, now-14*3600-nostr.Timestamp(i*180)))
+		a.store(junkWrap(t, pk, now-26*3600-nostr.Timestamp(i*180)))
 		old++
 	}
 	// newer junk, pages of it above the real hello, and some below it
@@ -168,6 +168,10 @@ func TestJunkOnAFirstContactAddressIsNotFetchedEveryStart(t *testing.T) {
 	// walk, stamped in among the newer junk
 	coldStop(t, tag, pk, a)
 	real2 := helloStored(t, newXid(t), me.pub, pk, "KHL1 second")
+	// more junk above it than a first answer holds: a page brings it
+	for i := 0; i < 150; i++ {
+		a.store(junkWrap(t, pk, min(real2.CreatedAt+1+nostr.Timestamp(i), now)))
+	}
 	a.store(real2)
 	if err := subscribeFcKey(mainIdent, invite, sk); err != nil {
 		t.Fatal(err)

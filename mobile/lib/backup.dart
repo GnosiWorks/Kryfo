@@ -2330,6 +2330,7 @@ void _landInMemory(EngineMemory mem, Object? carried, Object? book) {
   for (final name in mem.names()) {
     if (name.startsWith('nostr_last_') ||
         name.startsWith('nostr_seen_') ||
+        name.startsWith('nostr_walk_') ||
         name.startsWith('nostr_topup') ||
         name.startsWith('nostr_batch_') ||
         name.startsWith(kBatchBookName)) {
@@ -2403,6 +2404,7 @@ Future<void> landCatchUpAnchors(
       // the queue of wraps for our relays belongs to the phone it was made on
       if (name.startsWith('nostr_last_') ||
           name.startsWith('nostr_seen_') ||
+          name.startsWith('nostr_walk_') ||
           name.startsWith('nostr_topup') ||
           name.startsWith('nostr_batch_') ||
           name.startsWith(kBatchBookName)) {
