@@ -183,7 +183,7 @@ class _ChatSheetState extends State<_ChatSheet> {
     }
     setState(() => _busy = true);
     final pack = widget.pack;
-    final info = await appFileChecker.check(pack.own.path, await appFilePin());
+    final info = await appFileOk(pack.own.path);
     if (!mounted) return;
     setState(() => _busy = false);
     if (info == null || info.version != pack.version) {
@@ -398,7 +398,6 @@ class AppFileCard extends StatelessWidget {
   final bool isOut;
   final String? path;
   final bool sending;
-  final bool failed;
   final void Function(String uid) onGet;
   final void Function(String uid) onPause;
   final VoidCallback? onCancel;
@@ -410,7 +409,6 @@ class AppFileCard extends StatelessWidget {
     required this.onGet,
     required this.onPause,
     this.sending = false,
-    this.failed = false,
     this.onCancel,
   });
 
@@ -456,11 +454,24 @@ class AppFileCard extends StatelessWidget {
                 children: [
                   const SizedBox(height: 10),
                   _Bar(value: v, fill: ink, track: ink.withValues(alpha: 0.25)),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.shareChatSending(done, megabytesOf(size)),
-                    textAlign: TextAlign.end,
-                    style: HaloType.sans(size: 11, color: ink),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.shareChatSending(done, megabytesOf(size)),
+                          textAlign: TextAlign.end,
+                          style: HaloType.sans(size: 11, color: ink),
+                        ),
+                      ),
+                      if (onCancel != null)
+                        _IconTap(
+                          icon: Icons.close_rounded,
+                          color: ink,
+                          label: l10n.chatStopSending,
+                          onTap: onCancel!,
+                        ),
+                    ],
                   ),
                 ],
               );
@@ -491,13 +502,25 @@ class AppFileCard extends StatelessWidget {
                 fill: HaloColors.amber,
                 track: HaloColors.line,
               ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.shareChatProgress(
-                  megabytesOf((w.size * w.share).round()),
-                  megabytesOf(w.size),
-                ),
-                style: shareSm(),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.shareChatProgress(
+                        megabytesOf((w.size * w.share).round()),
+                        megabytesOf(w.size),
+                      ),
+                      style: shareSm(),
+                    ),
+                  ),
+                  _IconTap(
+                    icon: Icons.pause_rounded,
+                    color: HaloColors.text,
+                    label: l10n.transferPauseDownload,
+                    onTap: () => onPause(uid),
+                  ),
+                ],
               ),
             ] else if (w.full)
               Text(
@@ -565,6 +588,31 @@ class AppFileCard extends StatelessWidget {
       ],
     );
   }
+}
+
+// a small icon that stops or pauses, with room enough for a thumb
+class _IconTap extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String label;
+  final VoidCallback onTap;
+  const _IconTap({
+    required this.icon,
+    required this.color,
+    required this.label,
+    required this.onTap,
+  });
+  @override
+  Widget build(BuildContext context) => PressScale(
+    label: label,
+    onTap: onTap,
+    scale: 0.9,
+    child: SizedBox(
+      width: 40,
+      height: 40,
+      child: Center(child: Icon(icon, size: 18, color: color)),
+    ),
+  );
 }
 
 class _Bar extends StatelessWidget {
@@ -698,7 +746,7 @@ Future<SharePack?> _passPack(String path) async {
   try {
     // read through the seal, written plain outside the media folders
     await File(path).openRead().pipe(File(plain).openWrite());
-    final info = await appFileChecker.check(plain, await appFilePin());
+    final info = await appFileOk(plain);
     if (info == null) {
       await _clear(d);
       return null;

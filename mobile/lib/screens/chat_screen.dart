@@ -2347,6 +2347,22 @@ class _ChatScreenState extends State<ChatScreen>
   Future<void> _sendAppFile(AppFileSend a) async {
     if (!mounted || _requestLocked || _sayMediaLater()) return;
     final uid = newMsgUid();
+    final facts = AppFileFacts(
+      version: a.version,
+      size: a.size,
+      words: a.words,
+      out: true,
+    );
+    // its card shows at once, while the copy is made
+    setAppFile(uid, facts);
+    final shown = _Msg('out', '', DateTime.now(), sending: true, msgUid: uid)
+      ..fileName = appFileName(a.version)
+      ..preparing = true;
+    setState(() {
+      _messages.add(shown);
+      _normaliseMessages();
+    });
+    _scrollToEnd();
     try {
       final mediaDir = await session.mediaDirOf(widget.peerHaloId);
       final dest = '${mediaDir.path}/f_$uid.apk';
@@ -2354,19 +2370,21 @@ class _ChatScreenState extends State<ChatScreen>
       await keepAppFile(
         await session.chatDb(widget.peerHaloId),
         uid,
-        AppFileFacts(
-          version: a.version,
-          size: a.size,
-          words: a.words,
-          out: true,
-        ),
+        facts,
         cert: a.cert,
       );
       if (!mounted) return;
-      await _sendReady(_Ready(uid, dest, fileName: appFileName(a.version)), '');
+      await _sendReady(
+        _Ready(uid, dest, fileName: appFileName(a.version)),
+        '',
+        shown: shown,
+      );
     } catch (e) {
       dlog('chat: app file not sent (${e.runtimeType})');
-      if (mounted) showHaloToast(context, l10n.chatCouldNotReadThat);
+      setAppFile(uid, null);
+      if (!mounted) return;
+      setState(() => _messages.remove(shown));
+      showHaloToast(context, l10n.chatCouldNotReadThat);
     }
   }
 
@@ -10576,7 +10594,6 @@ class _Bubble extends StatelessWidget {
                                             isOut: isOut,
                                             path: msg.filePath,
                                             sending: isOut && msg.sending,
-                                            failed: msg.failed,
                                             onGet: appState.downloadNow,
                                             onPause: appState.pauseDownload,
                                             onCancel: onStop == null

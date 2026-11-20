@@ -16,7 +16,6 @@ import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
-import '../desktop/desktop_mode.dart' show withNativeFiles;
 import '../engine_strings.dart' show engineTake;
 import '../file_drop.dart' show kAppFileMost, kAppPartBytes, kFreeFileBytes;
 import '../native_libs.dart' show haloLibrary;
@@ -154,8 +153,9 @@ class AppFileInfo {
 }
 
 /// checks a plain file's signature against [pin], the sha-256 of the cert
-/// it must be signed with. null when it is not signed with it, is not
-/// kryfo, or cannot be read
+/// it must be signed with. null when it is not signed with it or is not
+/// kryfo; throws when the check itself could not run (the file gone, the
+/// engine not there), which is no verdict on the file
 abstract class AppFileChecker {
   Future<AppFileInfo?> check(String path, String pin);
 }
@@ -180,21 +180,33 @@ Future<String> _checkOff(String path, String pin) => Isolate.run(() {
   }
 });
 
-/// the engine's answer, or null for anything but a pass
+/// the check could not run: no verdict on the file
+class AppFileCheckFailed implements Exception {
+  final String why;
+  const AppFileCheckFailed(this.why);
+}
+
+/// the engine's answer: the facts on a pass, null when the file is not
+/// signed with the pin. any other answer throws
 AppFileInfo? appFileInfoOf(String out) {
+  Object? m;
   try {
-    final m = jsonDecode(out);
-    if (m is! Map || m['ok'] != true) return null;
-    final v = m['version'], c = m['cert'];
-    if (v is! String || c is! String) return null;
-    return AppFileInfo(
-      version: v,
-      cert: c,
-      abis: [for (final a in (m['abis'] as List?) ?? const []) '$a'],
-    );
+    m = jsonDecode(out);
   } catch (_) {
-    return null;
+    throw const AppFileCheckFailed('answer');
   }
+  if (m is! Map) throw const AppFileCheckFailed('answer');
+  if (m['ok'] != true) {
+    if (m['why'] == 'sig') return null;
+    throw AppFileCheckFailed('${m['why']}');
+  }
+  final v = m['version'], c = m['cert'];
+  if (v is! String || c is! String) throw const AppFileCheckFailed('answer');
+  return AppFileInfo(
+    version: v,
+    cert: c,
+    abis: [for (final a in (m['abis'] as List?) ?? const []) '$a'],
+  );
 }
 
 AppFileChecker appFileChecker = EngineAppFileChecker();
@@ -210,15 +222,11 @@ List<String> wordsOfCert(String cert) =>
 /// the 4 words of a checked file's cert, from the engine for a debug key
 List<String> Function(String cert) appFileWords = wordsOfCert;
 
-/// [path], as kept (sealed or not), checked against the pin
-Future<AppFileInfo?> checkAppFile(String path) async {
-  final pin = await appFilePin();
+/// [path] checked against the pin, where a failed check counts as a
+/// refusal: the sender's side and a pass-on, which only ever hold back
+Future<AppFileInfo?> appFileOk(String path) async {
   try {
-    return await withNativeFiles(
-      [path],
-      const [],
-      (i, _) => appFileChecker.check(i[0], pin),
-    );
+    return await appFileChecker.check(path, await appFilePin());
   } catch (_) {
     return null;
   }
@@ -295,31 +303,34 @@ Future<void> joinAppParts(List<String> paths, String to) async {
   }
 }
 
-/// the receiver's last step: [parts] joined into [to], then the whole
-/// file's sum against [sum] and its signature against the pinned key. what
-/// does not pass is gone from the phone and answers null; the sender's
-/// word counts for nothing here
-Future<AppFileInfo?> finishAppFile(
-  List<String> parts,
-  String to,
+/// the joined file at [joined], checked as the receiver checks it: the
+/// whole file's sum against [sum], then its signature against the pinned
+/// key. the sender's word counts for nothing here. the facts on a pass;
+/// 'error: sig' when it is not that file or not kryfo's, and it is gone;
+/// 'error: check' when the check could not run, and it is kept to try again
+Future<(AppFileInfo?, String)> checkJoinedAppFile(
+  String joined,
   String sum,
 ) async {
+  final String got;
   try {
-    await joinAppParts(parts, to);
-    final got = await sha256.bind(File(to).openRead()).first;
-    if (got.toString() == sum) {
-      final info = await appFileChecker.check(to, await appFilePin());
-      if (info != null) return info;
-    }
+    got = (await sha256.bind(File(joined).openRead()).first).toString();
   } catch (_) {
-    // unreadable is refused like unsigned
+    return (null, 'error: check');
   }
-  for (final p in [to, ...parts]) {
+  AppFileInfo? info;
+  if (got == sum) {
     try {
-      await shredFile(p);
-    } catch (_) {}
+      info = await appFileChecker.check(joined, await appFilePin());
+    } catch (_) {
+      return (null, 'error: check');
+    }
   }
-  return null;
+  if (info != null) return (info, '');
+  try {
+    await shredFile(joined);
+  } catch (_) {}
+  return (null, 'error: sig');
 }
 
 // ---- who can take it ----

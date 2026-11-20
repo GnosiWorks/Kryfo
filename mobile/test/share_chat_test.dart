@@ -158,52 +158,83 @@ void main() {
 
   group('the receiver checks it itself', () {
     late Directory dir;
-    late List<String> parts;
+    late String joined;
     late String sum;
     setUp(() async {
       dir = await Directory.systemTemp.createTemp('appfile');
       final bytes = List.generate(4000, (i) => i % 256);
       File('${dir.path}/whole').writeAsBytesSync(bytes);
       sum = await sha256Of('${dir.path}/whole');
-      parts = await splitAppFile('${dir.path}/whole', '${dir.path}/p', [
+      final parts = await splitAppFile('${dir.path}/whole', '${dir.path}/p', [
         2000,
         2000,
       ]);
+      joined = '${dir.path}/got.join';
+      await joinAppParts(parts, joined);
     });
     tearDown(() => dir.delete(recursive: true));
 
     test('a file signed with the pinned key passes', () async {
-      final to = '${dir.path}/got';
-      checker.ok.add(to);
-      final info = await finishAppFile(parts, to, sum);
+      checker.ok.add(joined);
+      final (info, why) = await checkJoinedAppFile(joined, sum);
       expect(info?.version, '0.6.4');
-      expect(File(to).existsSync(), isTrue);
+      expect(why, '');
+      expect(File(joined).existsSync(), isTrue);
     });
 
     test('a wrongly signed file is refused and deleted', () async {
-      final to = '${dir.path}/got';
       // the checker knows no such signature: as the engine says of a file
       // signed with any key but the pinned one
-      final info = await finishAppFile(parts, to, sum);
+      final (info, why) = await checkJoinedAppFile(joined, sum);
       expect(info, isNull);
-      expect(checker.asked, [to]);
-      expect(File(to).existsSync(), isFalse);
+      expect(why, 'error: sig');
+      expect(checker.asked, [joined]);
+      expect(File(joined).existsSync(), isFalse);
     });
 
-    test('a changed part is refused before any signature', () async {
-      final to = '${dir.path}/got';
-      checker.ok.add(to);
-      File(parts[1]).writeAsBytesSync([1, 2, 3], mode: FileMode.append);
-      expect(await finishAppFile(parts, to, sum), isNull);
-      expect(checker.asked, isEmpty);
-      expect(File(to).existsSync(), isFalse);
+    test(
+      'a file the frame does not name is refused before any signature',
+      () async {
+        checker.ok.add(joined);
+        File(joined).writeAsBytesSync([1, 2, 3], mode: FileMode.append);
+        final (info, why) = await checkJoinedAppFile(joined, sum);
+        expect(info, isNull);
+        expect(why, 'error: sig');
+        expect(checker.asked, isEmpty);
+        expect(File(joined).existsSync(), isFalse);
+      },
+    );
+
+    test('a check that cannot run is no verdict: kept to try again', () async {
+      appFileChecker = _Throws();
+      final (info, why) = await checkJoinedAppFile(joined, sum);
+      expect(info, isNull);
+      expect(why, 'error: check');
+      expect(File(joined).existsSync(), isTrue);
     });
 
     test('a debug pin is no release pin', () async {
-      final to = '${dir.path}/got';
-      checker.ok.add(to);
+      checker.ok.add(joined);
       appFilePin = () async => kOtherCert;
-      expect(await finishAppFile(parts, to, sum), isNull);
+      expect((await checkJoinedAppFile(joined, sum)).$2, 'error: sig');
+    });
+
+    test('the engine\'s answers', () {
+      expect(appFileInfoOf('{"ok":false,"why":"sig"}'), isNull);
+      expect(
+        appFileInfoOf(
+          '{"ok":true,"version":"0.6.4","cert":"$kReleaseCert",'
+          '"abis":["arm64-v8a"]}',
+        )?.abis,
+        ['arm64-v8a'],
+      );
+      for (final bad in ['{"ok":false,"why":"gone"}', 'error', '[]', '{}']) {
+        expect(
+          () => appFileInfoOf(bad),
+          throwsA(isA<AppFileCheckFailed>()),
+          reason: bad,
+        );
+      }
     });
   });
 
@@ -451,6 +482,12 @@ final got = <String>[];
 
 Future<String> sha256Of(String path) async =>
     sha256.convert(await File(path).readAsBytes()).toString();
+
+class _Throws implements AppFileChecker {
+  @override
+  Future<AppFileInfo?> check(String path, String pin) =>
+      throw const AppFileCheckFailed('gone');
+}
 
 // the fake's answer with the pack's own version
 class _VersionChecker implements AppFileChecker {

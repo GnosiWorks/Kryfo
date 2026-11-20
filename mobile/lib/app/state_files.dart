@@ -1041,6 +1041,7 @@ extension AppStateFiles on AppState {
       f.path,
       '${f.path}.part',
       '${f.path}.open',
+      appJoinPathOf(f.path),
       for (var i = 0; i < frame.parts.length; i++)
         for (final s in const ['', '.part', '.open'])
           '${partPathOf(f.path, i)}$s',
@@ -1097,61 +1098,69 @@ extension AppStateFiles on AppState {
   }) async {
     final dir = p.join((await getTemporaryDirectory()).path, 'app_parts', uid);
     try {
-      return await withNativeFiles([path], const [], (i, _) async {
+      // checked, cut and summed while a plain copy is at hand; the upload
+      // goes on from the parts alone
+      final (parts, sizes, sum, why) = await withNativeFiles([path], const [], (
+        i,
+        _,
+      ) async {
         final plain = i[0];
-        final info = await appFileChecker.check(plain, await appFilePin());
-        if (info == null) return (null, 'error: sig');
+        final info = await appFileOk(plain);
+        if (info == null) return (<String>[], <int>[], '', 'error: sig');
         final sizes = appPartSizes(await File(plain).length());
-        if (sizes.isEmpty) return (null, 'error: big');
+        if (sizes.isEmpty) return (<String>[], <int>[], '', 'error: big');
         final parts = await splitAppFile(plain, dir, sizes);
-        final total = sizes.fold(0, (n, s) => n + s);
-        final frames = <DropFrame>[];
-        var before = 0;
-        // a stop part way: what went up comes down again
-        Future<(DropFrame?, String)> stopped() async {
-          for (var k = 0; k < frames.length; k++) {
-            await takeDropBack(parts[k], '$uid-p$k');
-          }
+        final sum = await sha256.bind(File(plain).openRead()).first;
+        return (parts, sizes, sum.toString(), '');
+      });
+      if (why.isNotEmpty) return (null, why);
+      final total = sizes.fold(0, (n, s) => n + s);
+      final frames = <DropFrame>[];
+      // a stop part way: what went up comes down again
+      Future<void> takeBack() async {
+        for (var k = 0; k < frames.length; k++) {
+          await takeDropBack(parts[k], '$uid-p$k');
+        }
+      }
+
+      var before = 0;
+      for (var n = 0; n < parts.length; n++) {
+        if (mediaCancelled.contains(uid)) {
+          await takeBack();
           return (null, 'error: cancelled');
         }
-
-        for (var n = 0; n < parts.length; n++) {
-          if (mediaCancelled.contains(uid)) return stopped();
-          final key = 's:$uid-p$n';
-          final at = before;
-          final watch = Timer.periodic(const Duration(milliseconds: 400), (_) {
-            if (mediaCancelled.contains(uid)) engine.fileCancel(key);
-            final q = engine.fileProgressOf(key);
-            if (q == null) return;
-            mediaPreparingSet(uid, q.preparing);
-            final inPart = sizes[n] * q.done / q.total;
-            mediaProgressUpdate(uid, 0.97 * (at + inPart) / total);
-          });
-          final (DropSent?, String) r;
-          try {
-            r = await sendDrop(
-              path: parts[n],
-              uid: '$uid-p$n',
-              members: [peer],
-              progress: false,
-            );
-          } finally {
-            watch.cancel();
-            mediaPreparingSet(uid, false);
-          }
-          final sent = r.$1;
-          if (r.$2 == 'error: cancelled') return stopped();
-          if (sent == null) {
-            await stopped();
-            return (null, r.$2);
-          }
-          frames.add(sent.frameFor(peer));
-          before += sizes[n];
+        final key = 's:$uid-p$n';
+        final at = before;
+        final watch = Timer.periodic(const Duration(milliseconds: 400), (_) {
+          if (mediaCancelled.contains(uid)) engine.fileCancel(key);
+          final q = engine.fileProgressOf(key);
+          if (q == null) return;
+          mediaPreparingSet(uid, q.preparing);
+          final inPart = sizes[n] * q.done / q.total;
+          mediaProgressUpdate(uid, 0.97 * (at + inPart) / total);
+        });
+        final (DropSent?, String) r;
+        try {
+          r = await sendDrop(
+            path: parts[n],
+            uid: '$uid-p$n',
+            members: [peer],
+            progress: false,
+          );
+        } finally {
+          watch.cancel();
+          mediaPreparingSet(uid, false);
         }
-        if (mediaCancelled.contains(uid)) return stopped();
-        final sum = await sha256.bind(File(plain).openRead()).first;
-        return (DropFrame.whole(frames, sum: sum.toString()), 'ok');
-      });
+        final sent = r.$1;
+        if (sent == null || mediaCancelled.contains(uid)) {
+          if (sent != null) frames.add(sent.frameFor(peer));
+          await takeBack();
+          return (null, sent == null ? r.$2 : 'error: cancelled');
+        }
+        frames.add(sent.frameFor(peer));
+        before += sizes[n];
+      }
+      return (DropFrame.whole(frames, sum: sum), 'ok');
     } catch (e) {
       dlog('files: app file not sent (${e.runtimeType})');
       return (null, 'error: read');
@@ -1171,48 +1180,57 @@ extension AppStateFiles on AppState {
     DropFrame frame,
     String chat,
   ) async {
-    // the parts and the file they make, at most one part over the file
+    // joined under a name of its own: nothing that finds a whole file at
+    // the fetch's path files this one before it passed
+    final joined = appJoinPathOf(f.path);
+    final have = await _whole(joined, frame.size);
+    // the plain file and its sealed copy side by side a moment, and a part
     final free = await appFileFreeBytes();
-    if (free != null && free < frame.size + kAppPartBytes + (16 << 20)) {
+    if (!have &&
+        free != null &&
+        free < 2 * frame.size + kAppPartBytes + (16 << 20)) {
       appFileFree[f.uid] = free;
       return 'error: space';
     }
     fileWaitFetching(f.uid, true);
-    var before = 0;
     try {
-      final paths = <String>[];
-      for (var n = 0; n < frame.parts.length; n++) {
-        final part = frame.parts[n];
-        final to = partPathOf(f.path, n);
-        paths.add(to);
-        if (await _whole(to, part.size)) {
+      if (!have) {
+        var before = 0;
+        final paths = <String>[];
+        for (var n = 0; n < frame.parts.length; n++) {
+          final part = frame.parts[n];
+          final to = partPathOf(f.path, n);
+          paths.add(to);
+          if (await _whole(to, part.size)) {
+            before += part.size;
+            continue;
+          }
+          final key = 'f:${part.id}';
+          final mine = (d: d, key: key, chat: chat);
+          _fetching = mine;
+          final at = before;
+          final watch = Timer.periodic(const Duration(milliseconds: 500), (_) {
+            final q = engine.fileProgress(key);
+            if (q == null) return;
+            fileWaitShare(f.uid, (at + part.size * q.$1 / q.$2) / frame.size);
+          });
+          String r;
+          try {
+            r = await engine.fileFetch(part.fetchJob(to));
+          } catch (e) {
+            r = 'error: ${e.runtimeType}';
+          } finally {
+            watch.cancel();
+            if (identical(_fetching, mine)) _fetching = null;
+          }
+          if (r != 'ok') return r;
           before += part.size;
-          continue;
+          fileWaitShare(f.uid, before / frame.size);
         }
-        final key = 'f:${part.id}';
-        final mine = (d: d, key: key, chat: chat);
-        _fetching = mine;
-        final at = before;
-        final watch = Timer.periodic(const Duration(milliseconds: 500), (_) {
-          final q = engine.fileProgress(key);
-          if (q == null) return;
-          fileWaitShare(f.uid, (at + part.size * q.$1 / q.$2) / frame.size);
-        });
-        String r;
-        try {
-          r = await engine.fileFetch(part.fetchJob(to));
-        } catch (e) {
-          r = 'error: ${e.runtimeType}';
-        } finally {
-          watch.cancel();
-          if (identical(_fetching, mine)) _fetching = null;
-        }
-        if (r != 'ok') return r;
-        before += part.size;
-        fileWaitShare(f.uid, before / frame.size);
+        await joinAppParts(paths, joined);
       }
-      final info = await finishAppFile(paths, f.path, frame.sum);
-      if (info == null) return 'error: sig';
+      final (info, why) = await checkJoinedAppFile(joined, frame.sum);
+      if (info == null) return why;
       await keepAppFile(
         await d.open(),
         f.uid,
@@ -1224,7 +1242,11 @@ extension AppStateFiles on AppState {
         ),
         cert: info.cert,
       );
+      await File(joined).rename(f.path);
       return 'ok';
+    } catch (e) {
+      dlog('files: app file not joined (${e.runtimeType})');
+      return 'error: check';
     } finally {
       fileWaitFetching(f.uid, false);
     }

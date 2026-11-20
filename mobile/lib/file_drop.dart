@@ -48,6 +48,9 @@ final _partLeaf = RegExp(r'\.p[0-9]$');
 
 /// where part [i] of the app file fetched to [path] lands
 String partPathOf(String path, int i) => '$path.p$i';
+
+/// where the app file's parts are joined, until it passed its check
+String appJoinPathOf(String path) => '$path.join';
 final _hex64 = RegExp(r'^[0-9a-f]{64}$');
 
 // the engine's sealing: 64 KiB chunks, the count rounded up (dropPadChunks)
@@ -690,7 +693,7 @@ Future<List<File>> strayFetchFiles(Directory media, Set<String> named) async {
     await for (final e in dir.list(followLinks: false)) {
       if (e is! File) continue;
       var base = e.path;
-      for (final s in const ['.part', '.open']) {
+      for (final s in const ['.part', '.open', '.join']) {
         if (base.endsWith(s)) base = base.substring(0, base.length - s.length);
       }
       // the app file's parts, beside the file they make
