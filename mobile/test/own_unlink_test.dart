@@ -1335,7 +1335,8 @@ void main() {
     expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 0);
   });
 
-  test('a removal no phone ever answers is let go after two months', () async {
+  test('a removal no phone ever answers goes no more after two months, '
+      'kept for when they are heard from', () async {
     if (skip()) return;
     final w = await phone();
     await w.unlink.remove(['u4'], why: kGoneRemoved);
@@ -1345,7 +1346,16 @@ void main() {
     expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 1);
     w.clock += 2 * _day;
     await pushNow(w);
-    expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 0);
+    expect(
+      await w.count("SELECT COUNT(*) FROM dev_pushes WHERE kind = 'remove'"),
+      0,
+    );
+    expect(
+      await w.count("SELECT COUNT(*) FROM dev_pushes WHERE kind = 'kept'"),
+      1,
+    );
+    w.clock += 30 * _day;
+    expect(await pushNow(w), isEmpty);
   });
 
   test('a contact I deleted gets no removal and no list: one owed a removal '

@@ -522,7 +522,7 @@ void main() {
         return true;
       };
       final now = DateTime.now().millisecondsSinceEpoch;
-      final at = now - kRemovePushGapMost.inMilliseconds - 60000;
+      final at = now - kRelayKept.inMilliseconds - 60000;
       await everyday.insert('signal_meta', {
         'k': '${kHiddenRemovalMeta}0',
         'v': '8:$at',
