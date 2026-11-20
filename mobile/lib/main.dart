@@ -203,6 +203,14 @@ import 'voice_choice.dart';
 import 'zip_glance.dart' show zipGlanced, zipGlanceOf;
 import 'voice_format.dart';
 import 'file_drop.dart';
+import 'drop_seal_open.dart'
+    show
+        HeldBadChunk,
+        HeldIn,
+        HeldNotTheFile,
+        HeldNotWritten,
+        kDropSealed,
+        openHeldInto;
 import 'tools/tools_bridge.dart' show ToolsBridge;
 import 'devchat/dev_chat.dart';
 import 'devchat/dev_frame.dart' show DevSelf, devInFrame;

@@ -880,7 +880,9 @@ extension AppStateFiles on AppState {
     }
     if (r == 'ok') {
       try {
-        await File(f.path).rename(target);
+        // a hidden chat's is in got/ sealed already
+        final from = await File(f.path).exists() ? f.path : gotPathFor(f.path);
+        await File(from).rename(target);
       } catch (e) {
         dlog('files: fetched file not moved (${e.runtimeType})');
         await _neverCame(d, db, f, frame);
@@ -953,6 +955,7 @@ extension AppStateFiles on AppState {
     desk_trace.trace('media fetch start');
     var r = '';
     try {
+      if (d.container.wrapped) return r = await _fetchSealedIn(f, frame);
       return r = await engine.fileFetch(frame.fetchJob(f.path));
     } catch (e) {
       return r = 'error: ${e.runtimeType}';
@@ -968,6 +971,35 @@ extension AppStateFiles on AppState {
       if (waiting) fileWaitFetching(f.uid, false);
       if (identical(_fetching, mine)) _fetching = null;
     }
+  }
+
+  // a hidden chat's file: its sealed bytes fetched blind, then opened
+  // straight through the seal into got/, so nothing plain is ever left in
+  // the fetch folder. a chunk that does not open comes again from it on
+  Future<String> _fetchSealedIn(DropFetch f, DropFrame frame) async {
+    final part = '${f.path}.part';
+    for (var round = 0; round <= 2; round++) {
+      final r = await engine.fileFetch(frame.fetchJob(f.path, blind: true));
+      if (r != 'held') return r;
+      switch (await openHeldInto(part, gotPathFor(f.path), frame)) {
+        case HeldIn():
+          await shredFile(part);
+          return 'ok';
+        case HeldNotTheFile():
+          await shredFile(part);
+          return 'error: bad';
+        case HeldNotWritten():
+          return 'error: file';
+        case HeldBadChunk(:final index):
+          final raf = await File(part).open(mode: FileMode.append);
+          try {
+            await raf.truncate(index * kDropSealed);
+          } finally {
+            await raf.close();
+          }
+      }
+    }
+    return 'error: bad';
   }
 
   // the fetch is done with, filed or not: what is left of it on this phone
