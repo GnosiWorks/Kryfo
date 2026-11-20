@@ -59,11 +59,18 @@ class _Engine implements HaloEngine {
   final sends = <String>[];
   final takeBacks = <String>[];
 
+  final cancels = <String>[];
+  // runs while a part comes: a tap on pause, say
+  Future<void> Function(String id)? during;
+
   @override
   Future<String> fileFetch(String job) async {
     final m = jsonDecode(job) as Map<String, Object?>;
-    fetched.add(m['id'] as String);
-    await File(m['path'] as String).writeAsBytes(_parts[m['id']]!);
+    final id = m['id'] as String;
+    fetched.add(id);
+    await during?.call(id);
+    if (cancels.contains('f:$id')) return 'error: cancelled';
+    await File(m['path'] as String).writeAsBytes(_parts[id]!);
     return 'ok';
   }
 
@@ -107,7 +114,7 @@ class _Engine implements HaloEngine {
   ({int done, int total, bool preparing})? fileProgressOf(String key) => null;
 
   @override
-  void fileCancel(String key) {}
+  void fileCancel(String key) => cancels.add(key);
 
   @override
   dynamic noSuchMethod(Invocation i) =>
@@ -306,6 +313,19 @@ void main() {
     expect((await fetchOf(live.mem, 'a5'))!.state, kFetchComing);
     expect(checker.asked, isEmpty);
     expect(appFileOf('a5'), isNull);
+  });
+
+  test('a pause while a later part comes stops that part, and nothing is '
+      'filed', () async {
+    await comes('a8');
+    await fetchState(live.mem, 'a8', kFetchComing);
+    eng.during = (id) async {
+      if (id == 'bb' * 16) await app.pauseDownload('a8');
+    };
+    await app.fetchDropsInForTest(live);
+    expect(eng.cancels, contains('f:${'bb' * 16}'));
+    expect((await fetchOf(live.mem, 'a8'))?.state, kFetchPaused);
+    expect(appFileOf('a8'), isNull);
   });
 
   test('a phone that does not take it keeps no fetch', () async {
