@@ -1404,13 +1404,13 @@ void main() {
     expect(l.homeWaitingState(1, "<state>"), "1 waiting · <state>");
     expect(l.homeWaitingState(2, "<state>"), "2 waiting · <state>");
     expect(l.homeWaitingState(5, "<state>"), "5 waiting · <state>");
-    expect(l.homeNoKryfosYet, "No Kryfos yet.");
+    expect(l.homeNoKryfosYet, "Your chats will appear here");
     expect(
       l.homeScanTheirCodeSend,
       "Scan their code, send them a link, or type the @handle they gave you.",
     );
     expect(l.homeAddSomeone, "Add someone");
-    expect(l.homeInviteSomeone, "Invite someone");
+    expect(l.homeInviteSomeone, "Invite a friend to Kryfo");
     expect(l.homeArchived, "Archived");
     expect(l.home1Chat(0), "0 chats");
     expect(l.home1Chat(1), "1 chat");
