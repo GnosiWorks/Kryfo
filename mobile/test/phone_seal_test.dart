@@ -424,6 +424,95 @@ void main() {
       }
     });
 
+    test('rows written under another documents folder point here once '
+        'their files are, and nothing else moves', () async {
+      if (SqliteMem.open() == null) return markTestSkipped('no sqlite');
+      // the phone the rows came from: another android user, or a computer
+      const there = '/data/user/10/app.kryfo/app_flutter';
+      const win = r'C:\Users\x\AppData\Roaming\app.kryfo';
+      rawFileAccess(() {
+        for (final (dir, leaf) in [
+          ('media', 'in_${'a' * 32}.jpg'),
+          ('media', 'vn_1.wav'),
+          ('media_k2', 'f_2.pdf'),
+          ('wallpapers', 'wp_3.jpg'),
+        ]) {
+          Directory(p.join(docs, dir)).createSync(recursive: true);
+          File(p.join(docs, dir, leaf)).writeAsBytesSync([1]);
+        }
+        File(p.join(docs, 'media', 'mine.jpg')).writeAsBytesSync([2]);
+      });
+      // a file that is still there where its row says stays named so
+      final kept = p.join(root.path, 'media', 'kept.jpg');
+      rawFileAccess(() {
+        Directory(p.dirname(kept)).createSync();
+        File(kept).writeAsBytesSync([3]);
+        File(p.join(docs, 'media', 'kept.jpg')).writeAsBytesSync([3]);
+      });
+      await row('$there/media/in_${'a' * 32}.jpg', null);
+      await row(null, '$win\\media\\vn_1.wav');
+      // the decoy's folder by its old name, as that phone had it
+      await row(null, '$there/media_d/f_2.pdf');
+      // a picked file outside the app, and one not here at all
+      await row(null, '/storage/emulated/0/Android/media/x/mine.jpg');
+      await row('$there/media/gone.jpg', null);
+      await row('$there/media/../../mine.jpg', null);
+      await row(kept, null);
+      await row(p.join(docs, 'media', 'mine.jpg'), null);
+      await db.insert('contacts', {
+        'halo_id': 'bob',
+        'onion': 'o',
+        'xpub': 'x',
+        'first_seen': 0,
+        'last_seen': 0,
+        'atmosphere': 'image:$there/wallpapers/wp_3.jpg',
+      });
+      await mediaNamesAtOpen(db, HaloContainer.decoy, docs);
+      final want = [
+        p.join(docs, 'media', 'in_${'a' * 32}.jpg'),
+        p.join(docs, 'media', 'vn_1.wav'),
+        p.join(docs, 'media_k2', 'f_2.pdf'),
+        '/storage/emulated/0/Android/media/x/mine.jpg',
+        '$there/media/gone.jpg',
+        '$there/media/../../mine.jpg',
+        kept,
+        p.join(docs, 'media', 'mine.jpg'),
+      ];
+      expect(await paths(), want);
+      final atmo = await db.rawQuery('SELECT atmosphere FROM contacts');
+      expect(
+        atmo.single['atmosphere'],
+        'image:${p.join(docs, 'wallpapers', 'wp_3.jpg')}',
+      );
+      // the next open finds nothing to do
+      final before = await db.rawQuery('SELECT total_changes() AS n');
+      await mediaNamesAtOpen(db, HaloContainer.decoy, docs);
+      final after = await db.rawQuery('SELECT total_changes() AS n');
+      expect(after.single['n'], before.single['n']);
+      expect(await paths(), want);
+    });
+
+    test('a path names a folder of ours only by its own name', () {
+      const d = '/here';
+      expect(pathHere('/a/b/media/x.jpg', d), '/here/media/x.jpg');
+      expect(
+        pathHere('/a/media_k3/fetch/x.part', d),
+        '/here/media_k3/fetch/x.part',
+      );
+      expect(
+        pathHere(r'C:\a\wallpapers_k2\w.jpg', d),
+        '/here/wallpapers_k2/w.jpg',
+      );
+      expect(pathHere('/a/mediax/x.jpg', d), isNull);
+      expect(pathHere('/a/media/../x.jpg', d), isNull);
+      expect(pathHere('/here/media/x.jpg', d), isNull);
+      expect(pathHere('x.jpg', d), isNull);
+      expect(
+        pathHere('image:/a/wallpapers/w.jpg', d),
+        'image:/here/wallpapers/w.jpg',
+      );
+    });
+
     test('an old folder and a new one with files in both are merged, the '
         'rows kept', () async {
       if (SqliteMem.open() == null) return markTestSkipped('no sqlite');

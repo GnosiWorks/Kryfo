@@ -15,6 +15,7 @@ import 'desktop/desktop_mode.dart' show rawFiles;
 /// rows and files together. every open: it finds nothing once done
 Future<void> mediaNamesAtOpen(Database db, HaloContainer c, String docs) async {
   await _foldersByNumber(db, c, docs);
+  await _rowsHere(db, docs);
   await _neutralLeaves(db);
 }
 
@@ -60,6 +61,76 @@ Future<void> _foldersByNumber(Database db, HaloContainer c, String docs) async {
         'WHERE instr($col, ?) > 0',
         [from, to, from],
       );
+    }
+  });
+}
+
+// a folder of ours by name: media or wallpapers, with or without a number
+final _ourFolder = RegExp(r'^(media|wallpapers)(_[a-z0-9]+)?$');
+
+// a chat's photo as its row keeps it
+const _imageMark = 'image:';
+
+/// [stored], written under another documents folder, as the same folder of
+/// ours and the same name under [docs]. null when it names none of ours
+String? pathHere(String stored, String docs) {
+  if (stored.startsWith(_imageMark)) {
+    final here = pathHere(stored.substring(_imageMark.length), docs);
+    return here == null ? null : '$_imageMark$here';
+  }
+  final parts = stored.split(RegExp(r'[/\\]'));
+  for (var i = parts.length - 2; i >= 0; i--) {
+    if (!_ourFolder.hasMatch(parts[i])) continue;
+    final tail = parts.sublist(i);
+    if (tail.any((s) => s.isEmpty || s == '.' || s == '..')) return null;
+    final here = p.joinAll([docs, ...tail]);
+    return here == stored ? null : here;
+  }
+  return null;
+}
+
+String _fileOf(String v) =>
+    v.startsWith(_imageMark) ? v.substring(_imageMark.length) : v;
+
+// rows that name a file under another documents folder: a restore from
+// another android user or profile, or from a computer. each row points here
+// once its file is here and not there, so a restore landed before this
+// heals at its next open. nothing is written once done
+Future<void> _rowsHere(Database db, String docs) async {
+  final have = await _columns(db);
+  final mine = [
+    for (final mark in ['', _imageMark])
+      for (final sep in ['/', '\\']) '$mark$docs$sep',
+  ];
+  final owed = <(String, String, String, String)>[];
+  for (final (table, col) in _pathCols) {
+    if (!(have[table]?.contains(col) ?? false)) continue;
+    final rows = await db.rawQuery(
+      'SELECT DISTINCT $col AS v FROM $table WHERE $col IS NOT NULL AND '
+      "$col != '' AND substr($col, 1, ?) NOT IN (?, ?) AND "
+      'substr($col, 1, ?) NOT IN (?, ?)',
+      [mine[0].length, mine[0], mine[1], mine[2].length, mine[2], mine[3]],
+    );
+    for (final r in rows) {
+      final old = r['v'];
+      if (old is! String) continue;
+      final here = pathHere(old, docs);
+      if (here == null) continue;
+      final moved = rawFiles(
+        () =>
+            !File(_fileOf(old)).existsSync() &&
+            File(_fileOf(here)).existsSync(),
+      );
+      if (moved) owed.add((table, col, old, here));
+    }
+  }
+  if (owed.isEmpty) return;
+  await db.transaction((t) async {
+    for (final (table, col, old, here) in owed) {
+      await t.rawUpdate('UPDATE $table SET $col = ? WHERE $col = ?', [
+        here,
+        old,
+      ]);
     }
   });
 }
