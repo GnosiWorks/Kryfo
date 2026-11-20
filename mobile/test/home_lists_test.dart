@@ -31,6 +31,7 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         useEngineForTest,
         linkedRoleForTest,
+        notifMediaLine,
         phoneAddsForTest,
         AppStateRoute,
         AppStateBridges,
@@ -1087,6 +1088,42 @@ void main() {
       expect(g['g4']!.lastFrom, isNull);
       expect(g['g3']!.lastOut, isTrue);
       expect(g['g3']!.lastBody, 'the secret');
+    });
+
+    test('a row says a video or a photo, never its file name; a document '
+        'keeps its name', () async {
+      final names = {
+        'v': 'video_20261119_101500.mp4',
+        'p': 'photo_3d66aa9e.jpg',
+        'h': 'IMG_0042.HEIC',
+        'd': 'Lease-draft.docx',
+      };
+      db.groups = [
+        for (final g in names.keys)
+          {'group_id': g, 'name': g, 'is_admin': 1, 'created_at': 1},
+      ];
+      db.groupLasts = {
+        for (final MapEntry(:key, :value) in names.entries)
+          key: {
+            'group_id': key,
+            'peer_id': 'wren-oak-lamp',
+            'direction': 'in',
+            'plaintext': '',
+            'media_path': '/m/$key',
+            'file_name': value,
+            'sent_at': 1000,
+          },
+      };
+      await appState.refreshGroups();
+      final g = {for (final x in appState.groups) x.groupId: x};
+      expect(g['v']!.lastBody, l10n.chatVideo);
+      expect(g['p']!.lastBody, l10n.appPhoto);
+      expect(g['h']!.lastBody, l10n.appPhoto);
+      expect(g['d']!.lastBody, 'Lease-draft.docx');
+      // the notification says the same
+      expect(notifMediaLine(names['v'], '/m/v'), l10n.chatVideo);
+      expect(notifMediaLine(names['p'], '/m/p'), l10n.appPhoto);
+      expect(notifMediaLine(names['d'], '/m/d'), 'Lease-draft.docx');
     });
 
     testWidgets('a group row says who wrote last, when, and an @ for a '

@@ -36,6 +36,8 @@ enum DlFail {
   badFile,
   // this build's engine cannot download
   noEngine,
+  // the phone had no room for it: a retry fails the same way until there is
+  noSpace,
 }
 
 @immutable
@@ -330,6 +332,7 @@ class ModelDownloads extends ChangeNotifier {
             fail: switch (s.kind) {
               'hash' => DlFail.badFile,
               'tor' => DlFail.noTor,
+              'disk' => DlFail.noSpace,
               _ => DlFail.network,
             },
           ),

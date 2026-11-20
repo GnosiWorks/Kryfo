@@ -844,6 +844,10 @@ class LockState extends ChangeNotifier {
   // a pick that will not be handed over: the copies the pickers left in the
   // cache go now rather than at the next start
   Future<void> Function()? picksDropped;
+  // what must be done before the table is read: a restore cut short
+  // finishes first, its old hidden chats entry gone. a failure reads as
+  // storage that would not answer, and the load is tried again
+  Future<void> Function()? settleFirst;
   // the fingerprint key is gone or was invalidated by a new finger: no
   // finger opens kryfo until the pin has been typed once
   bool _bioStale = false;
@@ -1124,6 +1128,7 @@ class LockState extends ChangeNotifier {
 
   Future<void> load() async {
     try {
+      await settleFirst?.call();
       _enabled = (await _store.read(_kEnabled)) == 'true';
       _biometric = (await _store.read(_kBio)) == 'true';
       _decoyListed = (await _store.read(kListedContainers) ?? '')
@@ -2243,6 +2248,16 @@ class LockState extends ChangeNotifier {
     final slot = of == null ? _vaultSlot : _slotOf(of);
     await _clearSlots([slot]);
   }
+
+  // the same from the stored table, for a start that finishes a restore
+  // before this has read it. a table from before vaults has no entry
+  Future<void> clearVaultStored(HaloContainer of) => _tableOp(() async {
+    final t = _table ?? await _store.read(_kTable);
+    if (t == null || _tableVersion(t) < 2) return;
+    final c = await _engine.clear(t, _slotOf(of));
+    await _store.write(_kTable, c);
+    if (_table != null) _table = c;
+  });
 
   // entries back to random bytes, in the lane, in one write
   Future<void> _clearSlots(List<int> slots) => _tableOp(() async {

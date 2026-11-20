@@ -1106,6 +1106,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get backupNoSpaceDesk => 'فضای خالی این رایانه برای ساختن نسخه‌ی پشتیبان کافی نیست. کمی فضا آزاد کنید و دوباره امتحان کنید.';
 
   @override
+  String get commonPhoneFull => 'حافظه‌ی گوشی پر است. کمی فضا آزاد کنید و دوباره امتحان کنید.';
+
+  @override
+  String get commonPhoneFullDesk => 'فضای این رایانه پر شده است. کمی فضا آزاد کنید و دوباره امتحان کنید.';
+
+  @override
   String get backupHiddenNotIn => 'گفت‌وگوهای پنهان در آن نیستند.';
 
   @override
@@ -2145,10 +2151,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get donateWeCanTVerify => 'نمی‌توانیم این زنجیره را بدون پرسیدن درباره‌ی شما از یک سرویس بیرونی تأیید کنیم، پس این کار را نمی‌کنیم. اگر خواستید بفرستید. با این کار نشان باز نمی‌شود.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'نشان‌های bitcoin حالت onion لازم دارند';
+  String get donateBitcoinBadgesNeedOnion => 'نشان‌های bitcoin حالت خصوصی لازم دارند';
 
   @override
-  String get donateSwitchToOnion => 'رفتن به onion';
+  String get donateSwitchToOnion => 'رفتن به خصوصی';
 
   @override
   String get donatePayWithBitcoin => 'پرداخت با bitcoin  ←';
@@ -2206,7 +2212,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get donateUseTheAddressInstead => 'به‌جایش از نشانی استفاده کنید';
 
   @override
-  String get donateThePaymentServiceIs => 'سرویس پرداخت یک onion است و فقط حالت onion به آن می‌رسد. چیزی فرستاده نشد.';
+  String get donateThePaymentServiceIs => 'سرویس پرداخت یک onion است و فقط حالت خصوصی به آن می‌رسد. چیزی فرستاده نشد.';
 
   @override
   String get donateTorWasSlowTo => 'Tor برای رسیدن به سرویس پرداخت کند بود. می‌توانید به نشانی پایین کمک مالی کنید، فقط نشانتان خودکار باز نمی‌شود. برای نشان، بعداً دوباره امتحان کنید.';
@@ -2979,7 +2985,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'هنوز هیچ مخاطبی نیست.';
+  String get homeNoKryfosYet => 'گفت‌وگوهای شما اینجا نمایش داده می‌شوند';
 
   @override
   String get homeScanTheirCodeSend => 'کد او را اسکن کنید، برایش پیوند بفرستید، یا نام کاربری‌ای را که به شما داده وارد کنید.';
@@ -4984,7 +4990,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'هر دو می‌بینید کِی دیگری در حال نوشتن است. این نشانه مستقیم از راه Tor به او می‌رسد و هرگز از رله نمی‌گذرد.';
 
   @override
-  String get settingsTypingOnionOnly => 'در مسیر Onion در دسترس است';
+  String get settingsTypingOnionOnly => 'در خصوصی در دسترس است';
 
   @override
   String get settingsTypingBridgesOff => 'تا وقتی از پل‌ها استفاده می‌شود خاموش است: کسی که اتصالت را زیر نظر دارد می‌تواند نشانه‌های نوشتن را با هم تطبیق دهد. با خاموش شدن پل‌ها خودش برمی‌گردد.';
@@ -6812,6 +6818,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'رفتن به حالت خودکار';
 
   @override
+  String get bridgesClockWrong => 'تاریخ یا ساعت گوشی درست به نظر نمی‌رسد';
+
+  @override
+  String get bridgesClockWrongDesk => 'تاریخ یا ساعت رایانه درست به نظر نمی‌رسد';
+
+  @override
+  String get bridgesClockWrongFix => 'آن را در تنظیمات گوشی درست کنید.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'آن را در تنظیمات رایانه درست کنید.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor این‌جا مسدود یا زیر نظر است';
 
   @override
@@ -8496,7 +8514,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gettingMessagesHelperBody => 'سرورش آدرس IP شما و زمان رسیدن پیام‌ها را می‌بیند.\nهرگز محتوایشان را نه. فوری و سبک.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'رفتن به Onion';
+  String get gettingMessagesHelperUseOnion => 'رفتن به خصوصی';
 
   @override
   String get gettingMessagesHelperSetUp => 'راه‌اندازی';
@@ -8505,7 +8523,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gettingMessagesHelperNote => 'بیداری‌های جعلی هم قاطی می‌شوند و این کار را برای سرور برنامه‌ی کمکی سخت‌تر می‌کند که بفهمد پیام‌های واقعی کِی می‌رسند. سرور کمکی شخصی‌تان نشانی‌اش را به رله‌ی ما می‌گوید. گفتگوهای پنهان، اتاق‌های بعد از چند تای اول، و گاهی یک مخاطب معمولی، حدوداً یک ماه از هر پنج ماه، منتظر سرکشی‌ای می‌مانند که Kryfo همچنان هر ۱۵ دقیقه انجام می‌دهد.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'به مسیر خصوصی نیاز دارد';
+  String get gettingMessagesHelperOnionOnly => 'به خصوصی نیاز دارد';
 
   @override
   String get gettingMessagesHelperChecking => 'در حال بررسی…';
@@ -10008,7 +10026,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
-  String get homeInviteSomeone => 'دعوت از یک نفر';
+  String get homeInviteSomeone => 'دعوت از یک دوست به Kryfo';
 
   @override
   String get onboardingNameHeadline => 'یک *نام عمومی*، اگر بخواهید.';

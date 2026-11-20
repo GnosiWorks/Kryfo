@@ -107,6 +107,7 @@ import '../gifs/gif_engine.dart' show appGifTabs, keepGifOf;
 import '../gifs/gif_picture.dart';
 import '../stickers/sticker_view.dart' show StickerBudget;
 import '../stickers/sticker_wire.dart' show StickerWire;
+import '../backup.dart' show outOfSpace;
 import '../main.dart'
     show
         ChatHit,
@@ -768,6 +769,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   static const _pageSize = 60;
   bool _hasMore = true;
   bool _loadingOlder = false;
+  // the whole thread fit the first page: a reload reads it whole, it is
+  // small. paging up or a jump never sets it
   bool _pagedOut = false;
   // ghost mode, kept as the 1:1 chats keep it. when on, new messages carry
   // a burn timer; receivers compute the burn deadline locally.
@@ -1225,7 +1228,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (_hasMore && rows.isNotEmpty && rows.length == rows0.length) {
         rows.removeAt(0);
       }
-      if (!_hasMore && _windowEnd == null) _pagedOut = true;
       if (rows.isEmpty) return;
       final uids = rows
           .map((r) => r['msg_uid'] as String?)
@@ -1370,6 +1372,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _unseenNew = 0;
         _pagedOut = false;
       }
+      // a long thread is never read whole: from the oldest row held, which
+      // is all of it only once it was all paged in
       final held = !_loaded || wantAll || fresh ? null : _oldestHeld();
       final windowEnd = _windowEnd;
       final keepFrom =
@@ -1377,9 +1381,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           (held == null
               ? null
               : (id: held.rowid, at: held.when.millisecondsSinceEpoch));
-      // opened on a message: the newest page, and the whole thread only
-      // when it is further up than that
-      final jumpTo = _didJump ? null : widget.jumpToUid;
       _blocked = await session.blockedIds();
       var rows0 = wantAll
           ? await session.loadGroupMessages(widget.groupId)
@@ -1399,11 +1400,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _hasMore = rows0.length > _pageSize;
         if (_hasMore) rows0.removeAt(0);
         if (!_hasMore) _pagedOut = true;
-        if (jumpTo != null && !rows0.any((r) => r['msg_uid'] == jumpTo)) {
-          rows0 = await session.loadGroupMessages(widget.groupId);
-          _hasMore = false;
-          _pagedOut = true;
-        }
       }
       final rows = _withoutBlocked(rows0);
       // gather reactions for every uid we have
@@ -1534,7 +1530,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       final target = !_didJump && widget.jumpToUid != null
           ? _messages.indexWhere((m) => m.msgUid == widget.jumpToUid)
           : -1;
+      // opened on a message further up than the newest page: it comes in
+      // with a window around it once this load is done
+      final far = !_didJump && target < 0 ? widget.jumpToUid : null;
       if (widget.jumpToUid != null) _didJump = true;
+      if (far != null) unawaited(_jumpFar(far));
       if (target >= 0) {
         _jumpWhenReady(target, 0);
       } else if (!_loaded ||
@@ -1557,7 +1557,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       _loaded = true;
       // the search asked again over the fresh rows, staying where it is
       if (_searching && _query.isNotEmpty) {
-        unawaited(_onQueryChanged(_query, land: false));
+        // a window brought in around a hit: the hits stand as they are, and
+        // nothing is looked through again
+        if (_reachFrom == null) {
+          unawaited(_onQueryChanged(_query, land: false));
+        }
       }
       // a block turned on goes at once, one turned off five seconds after
       // the last change, so a fast flipper cannot flash the window
@@ -2006,11 +2010,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final uid = _earlier.first;
     if (uid == null) return;
     setState(() => _earlier.drop(uid));
-    if (!_messages.any((m) => m.msgUid == uid)) {
-      _pagedOut = true;
-      await _load();
-      if (!mounted) return;
-    }
+    // one above the pages held comes in with a window around it
+    if (!_messages.any((m) => m.msgUid == uid)) return _toQuoted(uid);
     final at = _messages.indexWhere((m) => m.msgUid == uid);
     if (at >= 0) _scrollToIndex(at);
   }
@@ -2558,6 +2559,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       burnAt = await _burnFrom(uid, ok && !waits);
     } catch (e) {
       dlog('group send failed: $e');
+      // once a screen: the auto retries would say it six times
+      if (outOfSpace(e) && mounted && !_fullSaid) {
+        _fullSaid = true;
+        showHaloToast(context, l10n.commonPhoneFullShown);
+      }
     } finally {
       // always release the composer: a throw must not leave _sending stuck
       // true and kill every later send
@@ -3854,6 +3860,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
   }
 
+  // the phone-full toast was shown on this screen
+  bool _fullSaid = false;
   bool _settling = false;
   bool _settleAgain = false;
   Future<void> _settleOthersSends() async {
@@ -4973,6 +4981,37 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (!mounted) return null;
       return _messages.any((m) => m.rowid == id) ? true : null;
     });
+  }
+
+  // the message the screen was opened on, once the load that found it
+  // missing is done
+  Future<void> _jumpFar(String uid) async {
+    for (var i = 0; mounted && _loading && i < 200; i++) {
+      await Future.delayed(const Duration(milliseconds: 20));
+    }
+    if (!mounted || _loading) return;
+    if (!_messages.any((m) => m.msgUid == uid)) {
+      Map<String, Object?>? r;
+      try {
+        r = await session.groupMessageIn(widget.groupId, uid);
+      } catch (e) {
+        dlog('jump: not read (${e.runtimeType})');
+        return;
+      }
+      final id = (r?['rowid'] as num?)?.toInt();
+      if (!mounted) return;
+      final here = id == null ? false : await _bringIn(id);
+      if (!mounted || here == null) return;
+      if (!here) {
+        // the newest page stays, and says why
+        showHaloToast(context, l10n.chatMessageGone);
+        return;
+      }
+    }
+    if (!mounted) return;
+    // the list may not be laid out yet on a screen just opened
+    final at = _messages.indexWhere((m) => m.msgUid == uid);
+    if (at >= 0) _jumpWhenReady(at, 0);
   }
 
   // a quote's message, wherever it is in the group

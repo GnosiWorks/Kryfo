@@ -639,8 +639,8 @@ func liveWorld() autoWorld {
 			mu.Unlock()
 			return obsOpen(t, autoNow())
 		},
-		poll:   livePoll,
-		close:  obsClose,
+		poll:  livePoll,
+		close: obsClose,
 		// off private the route is proven by the direct sockets, which say
 		// nothing of tor: there only tor's own circuits judge a step
 		proven: func(gen int64) bool {
@@ -1616,6 +1616,8 @@ type bridgeStatusView struct {
 	// tor's lines are bridge lines now, whatever step automatic is on: the
 	// one fact the typing indicator goes by
 	OnBridge bool `json:"on_bridge"`
+	// nothing gets through and the phone's date or time is why
+	ClockWrong bool `json:"clock_wrong,omitempty"`
 }
 
 // the transport of the lines in use, "direct" without any
@@ -1708,6 +1710,10 @@ func bridgeStatus() bridgeStatusView {
 		phase = "trying"
 	}
 	v.Phase = phase
+	// off tor the route always reads usable: the servers' own word stands,
+	// and any server answering clears it
+	torMode := phase != "not_tor_mode"
+	v.ClockWrong = clockLooksWrong(time.Now(), torMode && !v.CanSend)
 	if phase == "connected" || v.CanSend {
 		v.AskConsent = false
 	}
@@ -1730,7 +1736,7 @@ func bridgeStatus() bridgeStatusView {
 	// a decoy sees automatic at work, and nothing of how: connected,
 	// trying or offline, and no more
 	if !decoyClosed() {
-		d := bridgeStatusView{Mode: bmAuto, Progress: v.Progress, CanSend: v.CanSend, Network: v.Network, VPN: v.VPN}
+		d := bridgeStatusView{Mode: bmAuto, Progress: v.Progress, CanSend: v.CanSend, Network: v.Network, VPN: v.VPN, ClockWrong: v.ClockWrong}
 		switch v.Phase {
 		case "connected":
 			d.Phase = "connected"

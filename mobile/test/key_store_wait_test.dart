@@ -29,6 +29,8 @@ class _Plugin {
   final hang = <String>{};
   final held = <Completer<void>>[];
   var failReads = false;
+  // what a failed read says
+  var readError = 'no read';
   Future<void> _tail = Future.value();
 
   Iterable<MethodCall> of(String method) =>
@@ -49,7 +51,7 @@ class _Plugin {
         case 'read':
           if (failReads) {
             done.completeError(
-              PlatformException(code: 'Exception', message: 'no read'),
+              PlatformException(code: 'Exception', message: readError),
             );
           } else {
             done.complete(kept[key]);
@@ -197,8 +199,24 @@ void main() {
       await appState.retryBoot();
       expect(appState.bootError, isNotNull);
       expect(appState.bootStuck, isFalse);
+      expect(appState.bootFull, isFalse);
       expect(plugin.of('write'), isEmpty);
     });
+
+    test(
+      'a full phone fails the start as full, and a retry forgets it',
+      () async {
+        plugin.failReads = true;
+        plugin.readError = 'database or disk is full (code 13 SQLITE_FULL)';
+        await appState.retryBoot();
+        expect(appState.bootError, isNotNull);
+        expect(appState.bootFull, isTrue);
+        expect(appState.bootStuck, isFalse);
+        plugin.readError = 'no read';
+        await appState.retryBoot();
+        expect(appState.bootFull, isFalse);
+      },
+    );
   });
 
   group('the way out', () {

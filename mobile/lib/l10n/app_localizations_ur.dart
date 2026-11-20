@@ -1106,6 +1106,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get backupNoSpaceDesk => 'اس کمپیوٹر پر بیک اپ بنانے کے لیے کافی خالی جگہ نہیں۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔';
 
   @override
+  String get commonPhoneFull => 'فون میں جگہ ختم ہو گئی ہے۔ کچھ جگہ خالی کریں، پھر دوبارہ کوشش کریں۔';
+
+  @override
+  String get commonPhoneFullDesk => 'اس کمپیوٹر میں جگہ ختم ہو گئی ہے۔ کچھ جگہ خالی کریں، پھر دوبارہ کوشش کریں۔';
+
+  @override
   String get backupHiddenNotIn => 'چھپی چیٹس اس میں نہیں ہیں۔';
 
   @override
@@ -2148,10 +2154,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get donateWeCanTVerify => 'ہم کسی بیرونی سروس سے آپ کے بارے میں پوچھے بغیر اس چین کی تصدیق نہیں کر سکتے، اس لیے نہیں کرتے۔ چاہیں تو بھیج دیں۔ اس سے بیج نہیں کھلے گا۔';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'bitcoin بیجز کے لیے Onion موڈ چاہیے';
+  String get donateBitcoinBadgesNeedOnion => 'bitcoin بیجز کے لیے نجی چاہیے';
 
   @override
-  String get donateSwitchToOnion => 'Onion پر جائیں';
+  String get donateSwitchToOnion => 'نجی پر جائیں';
 
   @override
   String get donatePayWithBitcoin => 'bitcoin سے ادا کریں  →';
@@ -2209,7 +2215,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get donateUseTheAddressInstead => 'اس کے بجائے پتہ استعمال کریں';
 
   @override
-  String get donateThePaymentServiceIs => 'ادائیگی کی سروس ایک Onion ہے، اور صرف Onion موڈ ہی اس تک پہنچ سکتا ہے۔ کچھ نہیں بھیجا گیا۔';
+  String get donateThePaymentServiceIs => 'ادائیگی کی سروس ایک Onion ہے، اور صرف نجی ہی اس تک پہنچ سکتا ہے۔ کچھ نہیں بھیجا گیا۔';
 
   @override
   String get donateTorWasSlowTo => 'Tor کو ادائیگی کی سروس تک پہنچنے میں دیر لگی۔ آپ نیچے دیے پتے پر عطیہ دے سکتے ہیں، لیکن آپ کا بیج خود نہیں کھلے گا۔ بیج کے لیے بعد میں دوبارہ کوشش کریں۔';
@@ -2982,7 +2988,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'ابھی کوئی Kryfo نہیں۔';
+  String get homeNoKryfosYet => 'آپ کی چیٹس یہاں نظر آئیں گی';
 
   @override
   String get homeScanTheirCodeSend => 'ان کا کوڈ اسکین کریں، انہیں لنک بھیجیں، یا ان کا دیا ہوا @یوزر نیم لکھیں۔';
@@ -4987,7 +4993,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'آپ دونوں دیکھتے ہیں کہ دوسرا کب لکھ رہا ہے۔ یہ Tor کے ذریعے سیدھا ان تک جاتا ہے، کبھی کسی ریلے سے نہیں۔';
 
   @override
-  String get settingsTypingOnionOnly => 'Onion راستے پر دستیاب';
+  String get settingsTypingOnionOnly => 'نجی پر دستیاب';
 
   @override
   String get settingsTypingBridgesOff => 'بریجز استعمال ہونے کے دوران بند: آپ کے کنکشن پر نظر رکھنے والا کوئی لکھنے کے اشارے ملا سکتا ہے۔ بریجز بند ہونے پر یہ خود واپس آ جاتا ہے۔';
@@ -6815,6 +6821,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'خودکار پر جائیں';
 
   @override
+  String get bridgesClockWrong => 'فون کی تاریخ یا وقت غلط لگ رہا ہے';
+
+  @override
+  String get bridgesClockWrongDesk => 'کمپیوٹر کی تاریخ یا وقت غلط لگ رہا ہے';
+
+  @override
+  String get bridgesClockWrongFix => 'اسے فون کی سیٹنگز میں ٹھیک کریں۔';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'اسے کمپیوٹر کی سیٹنگز میں ٹھیک کریں۔';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'یہاں Tor بلاک ہے یا اس پر نظر رکھی جاتی ہے';
 
   @override
@@ -8499,7 +8517,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get gettingMessagesHelperBody => 'اس کا سرور آپ کا IP پتہ اور پیغامات آنے کا وقت دیکھتا ہے۔\nکبھی یہ نہیں کہ ان میں کیا لکھا ہے۔ فوری اور ہلکا۔';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Onion پر جائیں';
+  String get gettingMessagesHelperUseOnion => 'نجی پر جائیں';
 
   @override
   String get gettingMessagesHelperSetUp => 'سیٹ اپ کریں';
@@ -8508,7 +8526,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get gettingMessagesHelperNote => 'اس میں نقلی جگانے ملائے جاتے ہیں، جس سے مددگار کے سرور کے لیے یہ بتانا مشکل ہو جاتا ہے کہ اصل پیغامات کب آتے ہیں۔ اگر مددگار سرور آپ کا اپنا ہو تو وہ ہمارے ریلے کو اپنا پتہ بتاتا ہے۔ چھپی چیٹس، پہلے چند کے بعد کے رومز، اور کبھی کبھار کوئی عام رابطہ، تقریباً ہر پانچ میں سے ایک مہینے، اس جانچ کا انتظار کرتے ہیں جو Kryfo اب بھی ہر 15 منٹ میں کرتا ہے۔';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'نجی راستہ چاہیے';
+  String get gettingMessagesHelperOnionOnly => 'نجی چاہیے';
 
   @override
   String get gettingMessagesHelperChecking => 'جانچ ہو رہی ہے…';
@@ -10012,7 +10030,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'یہ سب کے لیے ڈیلیٹ ہو جائے گا۔';
 
   @override
-  String get homeInviteSomeone => 'کسی کو مدعو کریں';
+  String get homeInviteSomeone => 'کسی دوست کو Kryfo پر مدعو کریں';
 
   @override
   String get onboardingNameHeadline => 'اگر چاہیں تو ایک عوامی *@name*۔';

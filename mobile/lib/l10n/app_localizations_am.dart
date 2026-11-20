@@ -1106,6 +1106,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get backupNoSpaceDesk => 'ምትኬውን ለመፍጠር በዚህ ኮምፒውተር ላይ በቂ ነጻ ቦታ የለም። ቦታ አስለቅቀው እንደገና ይሞክሩ።';
 
   @override
+  String get commonPhoneFull => 'ስልኩ ሞልቷል። ቦታ አስለቅቀው እንደገና ይሞክሩ።';
+
+  @override
+  String get commonPhoneFullDesk => 'ይህ ኮምፒውተር ሞልቷል። ቦታ አስለቅቀው እንደገና ይሞክሩ።';
+
+  @override
   String get backupHiddenNotIn => 'የተደበቁ ውይይቶች በውስጡ የሉም።';
 
   @override
@@ -2148,10 +2154,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get donateWeCanTVerify => 'ስለእርስዎ የውጭ አገልግሎት ሳንጠይቅ ይህን chain ማረጋገጥ አንችልም፣ ስለዚህ አናደርገውም። ከፈለጉ ይላኩ። ባጅ አያስገኝም።';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'የbitcoin ባጆች የOnion ሁነታ ያስፈልጋቸዋል';
+  String get donateBitcoinBadgesNeedOnion => 'የbitcoin ባጆች ግላዊ ያስፈልጋቸዋል';
 
   @override
-  String get donateSwitchToOnion => 'ወደ Onion ይቀይሩ';
+  String get donateSwitchToOnion => 'ወደ ግላዊ ይቀይሩ';
 
   @override
   String get donatePayWithBitcoin => 'በbitcoin ይክፈሉ  →';
@@ -2209,7 +2215,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get donateUseTheAddressInstead => 'በምትኩ አድራሻውን ይጠቀሙ';
 
   @override
-  String get donateThePaymentServiceIs => 'የክፍያ አገልግሎቱ Onion ነው፣ የሚደርሰውም በOnion ሁነታ ብቻ ነው። ምንም አልተላከም።';
+  String get donateThePaymentServiceIs => 'የክፍያ አገልግሎቱ Onion ነው፣ የሚደርሰውም በግላዊ ብቻ ነው። ምንም አልተላከም።';
 
   @override
   String get donateTorWasSlowTo => 'Tor የክፍያ አገልግሎቱን ለመድረስ ዘገየ። ወደ ታችኛው አድራሻ መለገስ ይችላሉ፣ ግን ባጅዎ በራሱ አይከፈትም። ለባጁ በኋላ እንደገና ይሞክሩ።';
@@ -2982,7 +2988,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'ገና Kryfo የለም።';
+  String get homeNoKryfosYet => 'ውይይቶችዎ እዚህ ይታያሉ';
 
   @override
   String get homeScanTheirCodeSend => 'ኮዳቸውን ይቃኙ፣ ሊንክ ይላኩላቸው፣ ወይም የሰጡዎትን @የተጠቃሚ ስም ይተይቡ።';
@@ -4987,7 +4993,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
 
   @override
-  String get settingsTypingOnionOnly => 'በOnion መንገድ ይገኛል';
+  String get settingsTypingOnionOnly => 'በግላዊ ይገኛል';
 
   @override
   String get settingsTypingBridgesOff => 'ድልድዮች ሲጠቀሙ ጠፍቷል፦ ግንኙነትዎን የሚከታተል ሰው የመጻፍ ምልክቶቹን ሊያዛምድ ይችላል። ድልድዮች ሲጠፉ በራሱ ይመለሳል።';
@@ -6815,6 +6821,18 @@ class AppLocalizationsAm extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'ወደ ራስ-ሰር ይቀይሩ';
 
   @override
+  String get bridgesClockWrong => 'የስልኩ ቀን ወይም ሰዓት የተሳሳተ ይመስላል';
+
+  @override
+  String get bridgesClockWrongDesk => 'የኮምፒውተሩ ቀን ወይም ሰዓት የተሳሳተ ይመስላል';
+
+  @override
+  String get bridgesClockWrongFix => 'በስልኩ ቅንብሮች ውስጥ ያስተካክሉት።';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'በኮምፒውተሩ ቅንብሮች ውስጥ ያስተካክሉት።';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor እዚህ ታግዷል ወይም ክትትል አለበት';
 
   @override
@@ -8499,7 +8517,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gettingMessagesHelperBody => 'አገልጋዩ የIP አድራሻዎን እና መልእክቶች የሚመጡበትን ጊዜ ያያል።\nምን እንደሚሉ በጭራሽ። ፈጣን እና ቀላል።';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'ወደ Onion ይቀይሩ';
+  String get gettingMessagesHelperUseOnion => 'ወደ ግላዊ ይቀይሩ';
 
   @override
   String get gettingMessagesHelperSetUp => 'አዘጋጅ';
@@ -8508,7 +8526,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gettingMessagesHelperNote => 'የሐሰት ማንቂያዎች ይደባለቃሉ፣ ይህም የአጋዡ አገልጋይ እውነተኛ መልእክቶች መቼ እንደሚደርሱ እንዲለይ ያከብደዋል። የራስዎ አጋዥ አገልጋይ አድራሻውን ለአስተላላፊያችን ይነግራል። የተደበቁ ውይይቶች፣ ከመጀመሪያዎቹ ጥቂቶች በኋላ ያሉ ክፍሎች፣ እና አልፎ አልፎ አንድ ተራ እውቂያ፣ ከአምስት ወር አንድ ወር ገደማ፣ Kryfo አሁንም በየ15 ደቂቃው የሚያደርገውን ፍተሻ ይጠብቃሉ።';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'የግላዊ መንገድ ያስፈልገዋል';
+  String get gettingMessagesHelperOnionOnly => 'ግላዊ ያስፈልገዋል';
 
   @override
   String get gettingMessagesHelperChecking => 'በማረጋገጥ ላይ…';
@@ -10012,7 +10030,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'ለሁሉም ይሰረዛል።';
 
   @override
-  String get homeInviteSomeone => 'ሰው ይጋብዙ';
+  String get homeInviteSomeone => 'ጓደኛን ወደ Kryfo ይጋብዙ';
 
   @override
   String get onboardingNameHeadline => 'ከፈለጉ ይፋዊ *@ስም*።';

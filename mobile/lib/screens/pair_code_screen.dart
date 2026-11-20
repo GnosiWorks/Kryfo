@@ -53,14 +53,16 @@ class _PairCodeScreenState extends State<PairCodeScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-              child: Row(
+              // the second goes under the first when large text needs it
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   _Tab(
                     label: l10n.pairCodeShowACode,
                     on: _sharing,
                     onTap: () => setState(() => _sharing = true),
                   ),
-                  const SizedBox(width: 8),
                   _Tab(
                     label: l10n.pairCodeEnterOne,
                     on: !_sharing,
@@ -101,33 +103,36 @@ class _Tab extends StatelessWidget {
       button: true,
       selected: on,
       label: label,
-      child: PressScale(
-        onTap: onTap,
-        scale: 0.96,
-        child: ExcludeSemantics(
-          child: AnimatedContainer(
-            duration: d,
-            curve: Curves.easeOutCubic,
-            constraints: const BoxConstraints(minHeight: 40),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-            decoration: BoxDecoration(
-              color: HaloColors.amber.withValues(alpha: on ? 0.14 : 0),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(
-                color: on
-                    ? HaloColors.amber.withValues(alpha: 0.4)
-                    : HaloColors.line,
-              ),
-            ),
-            child: AnimatedDefaultTextStyle(
+      // as wide as its word, in the wrap as it was in a row
+      child: IntrinsicWidth(
+        child: PressScale(
+          onTap: onTap,
+          scale: 0.96,
+          child: ExcludeSemantics(
+            child: AnimatedContainer(
               duration: d,
               curve: Curves.easeOutCubic,
-              style: HaloType.mono(
-                size: 11,
-                color: on ? HaloColors.amberText : HaloColors.text,
+              constraints: const BoxConstraints(minHeight: 40),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              decoration: BoxDecoration(
+                color: HaloColors.amber.withValues(alpha: on ? 0.14 : 0),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(
+                  color: on
+                      ? HaloColors.amber.withValues(alpha: 0.4)
+                      : HaloColors.line,
+                ),
               ),
-              child: Text(label),
+              child: AnimatedDefaultTextStyle(
+                duration: d,
+                curve: Curves.easeOutCubic,
+                style: HaloType.mono(
+                  size: 11,
+                  color: on ? HaloColors.amberText : HaloColors.text,
+                ),
+                child: Text(label),
+              ),
             ),
           ),
         ),

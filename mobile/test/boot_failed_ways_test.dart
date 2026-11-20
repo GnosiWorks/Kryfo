@@ -134,6 +134,32 @@ void main() {
     );
   });
 
+  testWidgets('a full phone says so and is not offered a fresh start', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(822, 1782);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      _framed(
+        BootFailedScreen(
+          error: 'DatabaseException(database or disk is full)',
+          full: true,
+          onRetry: () => did.add('retry'),
+          onRestore: () => did.add('restore'),
+          onStartFresh: () => did.add('fresh'),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text(l10n.commonPhoneFull), findsOneWidget);
+    expect(find.text(l10n.bootFailedThisIsAFault), findsNothing);
+    expect(find.text(l10n.bootFailedStartFresh), findsNothing);
+    expect(find.text(l10n.commonTryAgain), findsOneWidget);
+    await tapText(t, l10n.commonTryAgain);
+    expect(did, ['retry']);
+  });
+
   testWidgets('a key store that only stalled is not offered a wipe', (t) async {
     await show(t, onReopen: () => did.add('reopen'));
     expect(find.text(l10n.bootFailedCloseAndReopen), findsOneWidget);

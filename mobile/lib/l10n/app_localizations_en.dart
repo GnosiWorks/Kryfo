@@ -1106,6 +1106,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupNoSpaceDesk => 'There isn\'t enough free space on this computer to make the backup. Free up some space and try again.';
 
   @override
+  String get commonPhoneFull => 'Your phone is full. Free up some space, then try again.';
+
+  @override
+  String get commonPhoneFullDesk => 'This computer is out of space. Free up some space, then try again.';
+
+  @override
   String get backupHiddenNotIn => 'Hidden chats are not in it.';
 
   @override
@@ -2145,10 +2151,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateWeCanTVerify => 'We can\'t verify this chain without asking an outside service about you, so we don\'t. Send it if you like. It won\'t unlock a badge.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin badges need onion mode';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin badges need Private';
 
   @override
-  String get donateSwitchToOnion => 'Switch to onion';
+  String get donateSwitchToOnion => 'Switch to Private';
 
   @override
   String get donatePayWithBitcoin => 'Pay with bitcoin  →';
@@ -2206,7 +2212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Use the address instead';
 
   @override
-  String get donateThePaymentServiceIs => 'The payment service is an onion, and only onion mode can reach it. Nothing was sent.';
+  String get donateThePaymentServiceIs => 'The payment service is an onion, and only Private can reach it. Nothing was sent.';
 
   @override
   String get donateTorWasSlowTo => 'Tor was slow to reach the payment service. You can donate to the address below, but your badge won\'t unlock automatically. Try again later for the badge.';
@@ -2979,7 +2985,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'No Kryfos yet.';
+  String get homeNoKryfosYet => 'Your chats will appear here';
 
   @override
   String get homeScanTheirCodeSend => 'Scan their code, send them a link, or type the @handle they gave you.';
@@ -4984,7 +4990,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'You both see when the other is typing. It goes straight to them over Tor, never through a relay.';
 
   @override
-  String get settingsTypingOnionOnly => 'Available on the Onion route';
+  String get settingsTypingOnionOnly => 'Available on Private';
 
   @override
   String get settingsTypingBridgesOff => 'Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.';
@@ -6812,6 +6818,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Switch to automatic';
 
   @override
+  String get bridgesClockWrong => 'Your phone\'s date or time looks wrong';
+
+  @override
+  String get bridgesClockWrongDesk => 'Your computer\'s date or time looks wrong';
+
+  @override
+  String get bridgesClockWrongFix => 'Fix it in your phone\'s settings.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Fix it in your computer\'s settings.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor is blocked or watched here';
 
   @override
@@ -8496,7 +8514,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Its server sees your IP address and when messages come.\nNever what they say. Instant and light.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Switch to Onion';
+  String get gettingMessagesHelperUseOnion => 'Switch to Private';
 
   @override
   String get gettingMessagesHelperSetUp => 'Set up';
@@ -8505,7 +8523,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Fake wake-ups are mixed in, which makes it harder for the helper\'s server to tell when real messages arrive. A helper server of your own tells our relay its address. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Needs the Private route';
+  String get gettingMessagesHelperOnionOnly => 'Needs Private';
 
   @override
   String get gettingMessagesHelperChecking => 'Checking…';
@@ -10009,7 +10027,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
-  String get homeInviteSomeone => 'Invite someone';
+  String get homeInviteSomeone => 'Invite a friend to Kryfo';
 
   @override
   String get onboardingNameHeadline => 'A public *@name*, if you like.';

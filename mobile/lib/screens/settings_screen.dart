@@ -161,79 +161,79 @@ class _ProtectionLineState extends State<ProtectionLine>
         );
       },
       child: _tappable(
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-          child: Row(
-            children: [
-              AnimatedBuilder(
-                animation: _mark,
-                builder: (_, _) => CustomPaint(
-                  size: const Size.square(18),
-                  painter: _MarkPainter(
-                    _mark.value,
-                    HaloColors.amber,
-                    HaloColors.text3,
-                    HaloColors.onAmber,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              // the label wraps and the state keeps its place: in a long
-              // language at a big font size the two do not fit one line
-              Expanded(
-                child: Text(
-                  widget.label,
-                  style: HaloType.sans(size: 13, color: HaloColors.text),
-                ),
-              ),
-              const SizedBox(width: 8),
-              // a long state wraps at its end rather than running off it
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: MediaQuery.sizeOf(context).width * 0.4,
-                ),
-                child: AnimatedSwitcher(
-                  duration: still
-                      ? Duration.zero
-                      : const Duration(milliseconds: 220),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  transitionBuilder: (c, a) => FadeTransition(
-                    opacity: a,
-                    child: SlideTransition(
-                      position: Tween(
-                        begin: const Offset(0, 0.35),
-                        end: Offset.zero,
-                      ).animate(a),
-                      child: c,
+        // a whole finger's height, whatever the words
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+            child: Row(
+              children: [
+                AnimatedBuilder(
+                  animation: _mark,
+                  builder: (_, _) => CustomPaint(
+                    size: const Size.square(18),
+                    painter: _MarkPainter(
+                      _mark.value,
+                      HaloColors.amber,
+                      HaloColors.text3,
+                      HaloColors.onAmber,
                     ),
                   ),
-                  layoutBuilder: (top, gone) => Stack(
-                    alignment: AlignmentDirectional.centerEnd,
-                    children: [...gone, ?top],
-                  ),
+                ),
+                const SizedBox(width: 10),
+                // the label wraps and the state keeps its place: in a long
+                // language at a big font size the two do not fit one line
+                Expanded(
                   child: Text(
-                    widget.state,
-                    key: ValueKey(widget.stateKey ?? widget.state),
-                    textAlign: TextAlign.end,
-                    style: HaloType.mono(
-                      size: 10,
-                      color: on ? HaloColors.amberText : HaloColors.text,
+                    widget.label,
+                    style: HaloType.sans(size: 13, color: HaloColors.text),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // a long state wraps at its end rather than running off it
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+                  ),
+                  child: AnimatedSwitcher(
+                    duration: still
+                        ? Duration.zero
+                        : const Duration(milliseconds: 220),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (c, a) => FadeTransition(
+                      opacity: a,
+                      child: SlideTransition(
+                        position: Tween(
+                          begin: const Offset(0, 0.35),
+                          end: Offset.zero,
+                        ).animate(a),
+                        child: c,
+                      ),
+                    ),
+                    layoutBuilder: (top, gone) => Stack(
+                      alignment: AlignmentDirectional.centerEnd,
+                      children: [...gone, ?top],
+                    ),
+                    child: _StatePill(
+                      widget.state,
+                      on: on,
+                      key: ValueKey(widget.stateKey ?? widget.state),
                     ),
                   ),
                 ),
-              ),
-              if (widget.onTap != null) ...[
-                const SizedBox(width: 2),
-                Icon(
-                  Directionality.of(context) == TextDirection.rtl
-                      ? Icons.chevron_left
-                      : Icons.chevron_right,
-                  size: 16,
-                  color: HaloColors.text3,
-                ),
+                if (widget.onTap != null) ...[
+                  const SizedBox(width: 2),
+                  Icon(
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.chevron_left
+                        : Icons.chevron_right,
+                    size: 16,
+                    color: HaloColors.text3,
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -246,6 +246,40 @@ class _ProtectionLineState extends State<ProtectionLine>
     return Semantics(
       button: true,
       child: PressScale(scale: 0.98, onTap: tap, child: child),
+    );
+  }
+}
+
+// a line's state, on or off at a glance: filled amber when on, an outline
+// when off. empty while the state is still being read
+class _StatePill extends StatelessWidget {
+  final String text;
+  final bool on;
+  const _StatePill(this.text, {required this.on, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (text.isEmpty) return const SizedBox.shrink();
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: on ? HaloColors.amber.withValues(alpha: 0.16) : null,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: on
+              ? HaloColors.amber.withValues(alpha: 0.45)
+              : HaloColors.line,
+        ),
+      ),
+      child: Text(
+        text,
+        textAlign: TextAlign.end,
+        style: HaloType.mono(
+          size: 11,
+          weight: on ? FontWeight.w600 : FontWeight.w400,
+          color: on ? HaloColors.amberText : HaloColors.text,
+        ),
+      ),
     );
   }
 }

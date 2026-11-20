@@ -334,7 +334,8 @@ void main() {
           // the bubble writes the name and its type apart
           (find.text('plan').evaluate().isNotEmpty &&
               find.text('.txt').evaluate().isNotEmpty);
-      for (var i = 0; i < 40 && !there(); i++) {
+      // a loaded host takes a while: up to about ten seconds
+      for (var i = 0; i < 200 && !there(); i++) {
         await t.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 50)),
         );

@@ -54,7 +54,7 @@ extension AppStateRefresh on AppState {
     } else if (isVoiceName(fileName)) {
       body = l10n.appVoiceMessage2;
     } else if (fileName != null) {
-      body = fileName;
+      body = mediaWordOf(fileName);
     } else if (media != null) {
       body = l10n.appPhoto;
     } else {

@@ -4,6 +4,7 @@
 // bring the thread in around a hit only when one is moved to. a hit is a
 // row id; the count and the place are over every hit, loaded or not
 import 'dart:async';
+import 'dart:isolate';
 
 import 'main.dart' show ChatHit;
 import 'msg_order.dart' show byWritten;
@@ -12,6 +13,19 @@ import 'search.dart' show ftsMatch, matchRanges;
 /// a chat's rows that are held in memory, for hits the index has not taken
 /// in yet: the first fill runs in the background after an update
 typedef HeldRow = ({int id, int at, String text});
+
+/// the most letters of held rows looked through on the screen's own thread
+const kHeldOnScreen = 32 * 1024;
+
+/// the rows of [rest] whose words hold [q]
+List<ChatHit> heldHits(List<HeldRow> rest, String q) => [
+  for (final r in rest)
+    if (matchRanges(r.text, q).isNotEmpty) (id: r.id, at: r.at),
+];
+
+// on a worker: only the rows and the words go there
+Future<List<ChatHit>> _heldHitsAway(List<HeldRow> rest, String q) =>
+    Isolate.run(() => heldHits(rest, q));
 
 class ChatFind {
   String query = '';
@@ -53,13 +67,20 @@ class ChatFind {
       }
       if (ask != _ask) return false;
       final have = {for (final h in found) h.id};
-      for (final r in held) {
-        if (r.id <= 0 || have.contains(r.id)) continue;
-        if (matchRanges(r.text, q).isNotEmpty) {
-          found.add((id: r.id, at: r.at));
-        }
-      }
-      found.sort((a, b) => byWritten(a.at, a.id, b.at, b.id));
+      final rest = [
+        for (final r in held)
+          if (r.id > 0 && !have.contains(r.id)) r,
+      ];
+      // long messages are looked through away from the screen: folding
+      // every letter of them on it stalls each step
+      final size = rest.fold<int>(0, (a, r) => a + r.text.length);
+      final more = size > kHeldOnScreen
+          ? await _heldHitsAway(rest, q)
+          : heldHits(rest, q);
+      if (ask != _ask) return false;
+      found
+        ..addAll(more)
+        ..sort((a, b) => byWritten(a.at, a.id, b.at, b.id));
     }
     if (ask != _ask) return false;
     final same = q == query;

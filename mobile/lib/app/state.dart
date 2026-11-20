@@ -851,6 +851,9 @@ class AppState extends ChangeNotifier {
   String? bootError;
   // the key store stopped answering: a new process is what clears it
   bool bootStuck = false;
+  // the phone had no room for a write: freeing space is the way out, never
+  // a fresh start
+  bool bootFull = false;
 
   AppLifecycleListener? _seen;
   AppLifecycleListener? _fcResume;

@@ -23,8 +23,15 @@ String? shippedPreview(Map<String, String>? pv, {required bool accepted}) {
 /// file it is, never the name a voice note or a camera clip was saved under
 String notifMediaLine(String? fileName, String? mediaPath) {
   if (isVoiceName(fileName)) return l10n.appVoiceMessage;
+  if (fileName != null) return mediaWordOf(fileName);
+  return mediaPath != null ? l10n.appPhoto : '';
+}
+
+/// a video or a picture by its kind, a gif as one, a document by its name
+String mediaWordOf(String fileName) {
   if (nameSaysVideo(fileName)) return l10n.chatVideo;
-  return fileName ?? (mediaPath != null ? l10n.appPhoto : '');
+  if (!nameSaysPicture(fileName)) return fileName;
+  return extOf(fileName) == 'gif' ? l10n.gifBadge : l10n.appPhoto;
 }
 
 // what receiving and reaching someone ask of signal, the engine and

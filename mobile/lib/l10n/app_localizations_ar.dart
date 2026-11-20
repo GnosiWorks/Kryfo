@@ -1154,6 +1154,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupNoSpaceDesk => 'لا توجد مساحة فارغة كافية على هذا الحاسوب لإنشاء النسخة الاحتياطية. أفرغ بعض المساحة وحاول مجددًا.';
 
   @override
+  String get commonPhoneFull => 'ذاكرة الهاتف ممتلئة. أفرغ بعض المساحة ثم حاول مجددًا.';
+
+  @override
+  String get commonPhoneFullDesk => 'لم تبقَ مساحة فارغة على هذا الحاسوب. أفرغ بعض المساحة ثم حاول مجددًا.';
+
+  @override
   String get backupHiddenNotIn => 'المحادثات المخفية ليست فيه.';
 
   @override
@@ -2224,10 +2230,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donateWeCanTVerify => 'لا يمكننا التحقق من هذه السلسلة دون سؤال خدمة خارجية عنك، لذا لا نفعل. أرسل إن شئت. لن تُفتح بها شارة.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'شارات bitcoin تحتاج إلى وضع Onion';
+  String get donateBitcoinBadgesNeedOnion => 'شارات bitcoin تحتاج إلى الخاص';
 
   @override
-  String get donateSwitchToOnion => 'التبديل إلى Onion';
+  String get donateSwitchToOnion => 'التبديل إلى الخاص';
 
   @override
   String get donatePayWithBitcoin => 'ادفع بـ bitcoin  ←';
@@ -2285,7 +2291,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donateUseTheAddressInstead => 'استخدام العنوان بدلًا من ذلك';
 
   @override
-  String get donateThePaymentServiceIs => 'خدمة الدفع عنوان onion، ولا يصل إليها إلا وضع Onion. لم يُرسل شيء.';
+  String get donateThePaymentServiceIs => 'خدمة الدفع عنوان onion، ولا يصل إليها إلا الخاص. لم يُرسل شيء.';
 
   @override
   String get donateTorWasSlowTo => 'تأخر Tor في الوصول إلى خدمة الدفع. يمكنك التبرع إلى العنوان أدناه، لكن شارتك لن تُفتح تلقائيًا. أعد المحاولة لاحقًا للحصول على الشارة.';
@@ -3089,7 +3095,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'لا جهات اتصال بعد.';
+  String get homeNoKryfosYet => 'ستظهر محادثاتك هنا';
 
   @override
   String get homeScanTheirCodeSend => 'اقرأ رمزه بالكاميرا، أو أرسل له رابطًا، أو اكتب اسم المستخدم الذي أعطاك إياه.';
@@ -5114,7 +5120,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'يرى كلٌّ منكما متى يكتب الآخر. تصل الإشارة إليه مباشرةً عبر Tor، ولا تمرّ أبدًا عبر مُرحِّل.';
 
   @override
-  String get settingsTypingOnionOnly => 'متاح على مسار Onion';
+  String get settingsTypingOnionOnly => 'متاح في الخاص';
 
   @override
   String get settingsTypingBridgesOff => 'مُعطَّل ما دامت الجسور قيد الاستخدام: من يراقب اتصالك قد يطابق إشارات الكتابة. يعود من تلقاء نفسه عند إيقاف الجسور.';
@@ -6990,6 +6996,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'التبديل إلى الوضع التلقائي';
 
   @override
+  String get bridgesClockWrong => 'يبدو أن تاريخ الهاتف أو وقته غير صحيح';
+
+  @override
+  String get bridgesClockWrongDesk => 'يبدو أن تاريخ الحاسوب أو وقته غير صحيح';
+
+  @override
+  String get bridgesClockWrongFix => 'صحّحه من إعدادات الهاتف.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'صحّحه من إعدادات الحاسوب.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor محجوب أو مراقَب هنا';
 
   @override
@@ -8707,7 +8725,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gettingMessagesHelperBody => 'يرى خادمه عنوان IP الخاص بك ومتى تصل الرسائل.\nولا يرى أبدًا ما فيها. فوري وخفيف.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'التبديل إلى Onion';
+  String get gettingMessagesHelperUseOnion => 'التبديل إلى الخاص';
 
   @override
   String get gettingMessagesHelperSetUp => 'إعداد';
@@ -8716,7 +8734,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gettingMessagesHelperNote => 'تُخلط إيقاظات زائفة بالحقيقية، فيصعب على خادم التطبيق المساعد معرفة متى تصل الرسائل الحقيقية. خادم مساعد خاص بك يُعلم مُرحِّلنا بعنوانه. المحادثات المخفية، والغرف بعد الأوائل منها، وأحيانًا جهة اتصال عادية، نحو شهر من كل خمسة، تنتظر التفقّد الذي يواصل Kryfo إجراءه كل ١٥ دقيقة.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'يحتاج إلى المسار الخاص';
+  String get gettingMessagesHelperOnionOnly => 'يحتاج إلى الخاص';
 
   @override
   String get gettingMessagesHelperChecking => 'جارٍ التحقق…';
@@ -10231,7 +10249,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'يُحذف للجميع.';
 
   @override
-  String get homeInviteSomeone => 'ادعُ شخصًا';
+  String get homeInviteSomeone => 'ادعُ صديقًا إلى Kryfo';
 
   @override
   String get onboardingNameHeadline => '*اسم عام*، إن أردت.';

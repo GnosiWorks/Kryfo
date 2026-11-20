@@ -1094,6 +1094,12 @@ class AppLocalizationsMy extends AppLocalizations {
   String get backupNoSpaceDesk => 'အရန်သိမ်းဆည်းမှု ဖန်တီးရန် ဤကွန်ပျူတာတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
 
   @override
+  String get commonPhoneFull => 'ဖုန်းတွင် နေရာလွတ် မကျန်တော့ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+
+  @override
+  String get commonPhoneFullDesk => 'ဤကွန်ပျူတာတွင် နေရာလွတ် မကျန်တော့ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+
+  @override
   String get backupHiddenNotIn => 'ဝှက်ထားသော ချတ်များ မပါဝင်ပါ။';
 
   @override
@@ -2129,10 +2135,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get donateWeCanTVerify => 'ပြင်ပဝန်ဆောင်မှုကို သင့်အကြောင်း မမေးဘဲ ဤ chain ကို ကျွန်ုပ်တို့ အတည်မပြုနိုင်ပါ၊ ထို့ကြောင့် မလုပ်ပါ။ ပို့လိုလျှင် ပို့နိုင်သည်။ တံဆိပ် မရပါ။';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'bitcoin တံဆိပ်များအတွက် Onion မုဒ် လိုသည်';
+  String get donateBitcoinBadgesNeedOnion => 'bitcoin တံဆိပ်များအတွက် သီးသန့် လိုသည်';
 
   @override
-  String get donateSwitchToOnion => 'Onion သို့ ပြောင်းရန်';
+  String get donateSwitchToOnion => 'သီးသန့်သို့ ပြောင်းရန်';
 
   @override
   String get donatePayWithBitcoin => 'bitcoin ဖြင့် ပေးရန်  →';
@@ -2190,7 +2196,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get donateUseTheAddressInstead => 'လိပ်စာကို သုံးရန်';
 
   @override
-  String get donateThePaymentServiceIs => 'ငွေပေးချေမှုဝန်ဆောင်မှုသည် Onion ဖြစ်ပြီး Onion မုဒ်ဖြင့်သာ ရောက်နိုင်သည်။ ဘာမျှ မပို့ပါ။';
+  String get donateThePaymentServiceIs => 'ငွေပေးချေမှုဝန်ဆောင်မှုသည် Onion ဖြစ်ပြီး သီးသန့်ဖြင့်သာ ရောက်နိုင်သည်။ ဘာမျှ မပို့ပါ။';
 
   @override
   String get donateTorWasSlowTo => 'Tor က ငွေပေးချေမှုဝန်ဆောင်မှုသို့ ရောက်ရန် နှေးခဲ့သည်။ အောက်ပါလိပ်စာသို့ လှူဒါန်းနိုင်သော်လည်း သင့်တံဆိပ် အလိုအလျောက် မရပါ။ တံဆိပ်အတွက် နောက်မှ ထပ်ကြိုးစားပါ။';
@@ -2955,7 +2961,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Kryfo မရှိသေးပါ။';
+  String get homeNoKryfosYet => 'သင့်ချတ်များ ဤနေရာတွင် ပေါ်လာပါမည်';
 
   @override
   String get homeScanTheirCodeSend => 'သူတို့၏ကုဒ်ကို စကင်ဖတ်ပါ၊ လင့်ခ်ပို့ပါ၊ သို့မဟုတ် သူတို့ပေးသော @အသုံးပြုသူအမည်ကို ရိုက်ပါ။';
@@ -4955,7 +4961,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'တစ်ဦး ရိုက်နေကြောင်း နှစ်ဦးစလုံး မြင်ရသည်။ ၎င်းသည် Tor ဖြင့် သူတို့ထံ တိုက်ရိုက်သွားပြီး ရီလေးမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
 
   @override
-  String get settingsTypingOnionOnly => 'Onion လမ်းကြောင်းတွင် ရနိုင်သည်';
+  String get settingsTypingOnionOnly => 'သီးသန့်တွင် ရနိုင်သည်';
 
   @override
   String get settingsTypingBridgesOff => 'တံတားများ သုံးနေစဉ် ပိတ်ထားသည်: သင့်ချိတ်ဆက်မှုကို စောင့်ကြည့်သူက ရိုက်နေသည့် အချက်ပြမှုများကို တိုက်ဆိုင်နိုင်သည်။ တံတားများ ပိတ်လျှင် ၎င်းကိုယ်တိုင် ပြန်လာမည်။';
@@ -6772,6 +6778,18 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'အလိုအလျောက်သို့ ပြောင်းရန်';
 
   @override
+  String get bridgesClockWrong => 'ဖုန်း၏ ရက်စွဲ သို့မဟုတ် အချိန် မှားနေပုံရသည်';
+
+  @override
+  String get bridgesClockWrongDesk => 'ကွန်ပျူတာ၏ ရက်စွဲ သို့မဟုတ် အချိန် မှားနေပုံရသည်';
+
+  @override
+  String get bridgesClockWrongFix => 'ဖုန်း၏ ဆက်တင်များတွင် ပြင်ပါ။';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'ကွန်ပျူတာ၏ ဆက်တင်များတွင် ပြင်ပါ။';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'ဤနေရာတွင် Tor ကို ပိတ်ထား သို့မဟုတ် စောင့်ကြည့်ထားသည်';
 
   @override
@@ -8448,7 +8466,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gettingMessagesHelperBody => '၎င်း၏ server က သင့် IP လိပ်စာနှင့် မက်ဆေ့ချ်ရောက်ချိန်ကို မြင်သည်။\nဘာပြောသည်ကို ဘယ်တော့မှ မမြင်ရ။ ချက်ချင်းနှင့် ပေါ့ပါးသည်။';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Onion သို့ ပြောင်းရန်';
+  String get gettingMessagesHelperUseOnion => 'သီးသန့်သို့ ပြောင်းရန်';
 
   @override
   String get gettingMessagesHelperSetUp => 'သတ်မှတ်ရန်';
@@ -8457,7 +8475,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gettingMessagesHelperNote => 'အတုနှိုးမှုများ ရောထည့်ထားသဖြင့် အကူ၏ server အတွက် မက်ဆေ့ချ်အစစ် ဘယ်အချိန်ရောက်သည်ကို ခွဲခြားရ ခက်သည်။ သင့်ကိုယ်ပိုင် အကူ server က ၎င်း၏လိပ်စာကို ကျွန်ုပ်တို့၏ ရီလေးထံ ပြောသည်။ ဝှက်ထားသော ချတ်များ၊ ပထမအနည်းငယ်ပြီးနောက် အခန်းများနှင့် ရံဖန်ရံခါ သာမန်အဆက်အသွယ် တစ်ဦး (ငါးလလျှင် တစ်လခန့်) သည် Kryfo က 15 မိနစ်တိုင်း ဆက်လုပ်နေသော စစ်ခြင်းကို စောင့်သည်။';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'သီးသန့်လမ်းကြောင်း လိုသည်';
+  String get gettingMessagesHelperOnionOnly => 'သီးသန့် လိုသည်';
 
   @override
   String get gettingMessagesHelperChecking => 'စစ်နေသည်…';
@@ -9959,7 +9977,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'လူတိုင်းအတွက် ဖျက်မည်။';
 
   @override
-  String get homeInviteSomeone => 'တစ်ဦးကို ဖိတ်ရန်';
+  String get homeInviteSomeone => 'မိတ်ဆွေကို Kryfo သို့ ဖိတ်ရန်';
 
   @override
   String get onboardingNameHeadline => 'လိုလျှင် အများမြင် *@name* တစ်ခု။';

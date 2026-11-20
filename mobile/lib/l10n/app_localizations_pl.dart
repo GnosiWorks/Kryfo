@@ -1133,6 +1133,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backupNoSpaceDesk => 'Na tym komputerze brakuje wolnego miejsca na kopię zapasową. Zwolnij trochę miejsca i spróbuj ponownie.';
 
   @override
+  String get commonPhoneFull => 'Telefon jest pełny. Zwolnij trochę pamięci i spróbuj ponownie.';
+
+  @override
+  String get commonPhoneFullDesk => 'Na komputerze nie ma już wolnego miejsca. Zwolnij trochę miejsca i spróbuj ponownie.';
+
+  @override
   String get backupHiddenNotIn => 'Brak ukrytych czatów w tym miejscu.';
 
   @override
@@ -2189,10 +2195,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get donateWeCanTVerify => 'Nie możemy sprawdzić tego łańcucha bez pytania zewnętrznej usługi o ciebie, więc tego nie robimy. Wyślij, jeśli chcesz. Nie odblokuje to odznaki.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Odznaki za bitcoina wymagają trybu onion';
+  String get donateBitcoinBadgesNeedOnion => 'Odznaki za bitcoina wymagają trybu Prywatny';
 
   @override
-  String get donateSwitchToOnion => 'Przełącz na onion';
+  String get donateSwitchToOnion => 'Przełącz na Prywatny';
 
   @override
   String get donatePayWithBitcoin => 'Zapłać bitcoinem  →';
@@ -2250,7 +2256,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Użyj adresu zamiast tego';
 
   @override
-  String get donateThePaymentServiceIs => 'Usługa płatności to adres onion i dociera do niej tylko tryb onion. Nic nie zostało wysłane.';
+  String get donateThePaymentServiceIs => 'Usługa płatności to adres onion i dociera do niej tylko tryb Prywatny. Nic nie zostało wysłane.';
 
   @override
   String get donateTorWasSlowTo => 'Tor zbyt wolno łączył się z usługą płatności. Możesz wpłacić na adres poniżej, tylko odznaka nie odblokuje się sama. Spróbuj później, jeśli chcesz odznakę.';
@@ -3045,7 +3051,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Jeszcze nikogo w Kryfo.';
+  String get homeNoKryfosYet => 'Tu pojawią się Twoje czaty';
 
   @override
   String get homeScanTheirCodeSend => 'Zeskanuj czyjś kod, wyślij link albo wpisz @nazwę, którą ci podano.';
@@ -5072,7 +5078,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Oboje widzicie, kiedy druga osoba pisze. Trafia to prosto do niej przez Tor, nigdy przez przekaźnik.';
 
   @override
-  String get settingsTypingOnionOnly => 'Dostępne na trasie Onion';
+  String get settingsTypingOnionOnly => 'Dostępne w trybie Prywatny';
 
   @override
   String get settingsTypingBridgesOff => 'Wyłączone, gdy używasz mostków: osoba obserwująca twoje połączenie mogłaby dopasować sygnały pisania. Wraca samo, gdy mostki są wyłączone.';
@@ -6927,6 +6933,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Przełącz na automatyczny';
 
   @override
+  String get bridgesClockWrong => 'Data lub godzina w telefonie wygląda na błędną';
+
+  @override
+  String get bridgesClockWrongDesk => 'Data lub godzina w komputerze wygląda na błędną';
+
+  @override
+  String get bridgesClockWrongFix => 'Popraw ją w ustawieniach telefonu.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Popraw ją w ustawieniach komputera.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor jest tu zablokowany lub obserwowany';
 
   @override
@@ -8631,7 +8649,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Jego serwer widzi twój adres IP i to, kiedy przychodzą wiadomości.\nNigdy ich treści. Od razu i lekko.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Przełącz na Onion';
+  String get gettingMessagesHelperUseOnion => 'Przełącz na Prywatny';
 
   @override
   String get gettingMessagesHelperSetUp => 'Skonfiguruj';
@@ -8640,7 +8658,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Dorzucane są fałszywe pobudki, przez co serwerowi pomocnika trudniej ustalić, kiedy przychodzą prawdziwe wiadomości. Własny serwer pomocnika podaje naszemu przekaźnikowi swój adres. Ukryte czaty, pokoje poza kilkoma pierwszymi, a czasem też zwykły kontakt, mniej więcej przez jeden miesiąc na pięć, czekają na sprawdzenie, które Kryfo nadal robi co 15 minut.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Wymaga trasy Prywatny';
+  String get gettingMessagesHelperOnionOnly => 'Wymaga trybu Prywatny';
 
   @override
   String get gettingMessagesHelperChecking => 'Sprawdzam…';
@@ -10161,7 +10179,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Zostanie usunięty dla wszystkich.';
 
   @override
-  String get homeInviteSomeone => 'Zaproś kogoś';
+  String get homeInviteSomeone => 'Zaproś znajomego do Kryfo';
 
   @override
   String get onboardingNameHeadline => 'Publiczna *@nazwa*, jeśli chcesz.';

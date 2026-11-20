@@ -1894,6 +1894,18 @@ abstract class AppLocalizations {
   /// **'There isn\'t enough free space on this computer to make the backup. Free up some space and try again.'**
   String get backupNoSpaceDesk;
 
+  /// the phone had no room for a write: the start failure screen (widgets/boot_failed.dart), a text that could not be saved (screens/chat_screen.dart, group_chat_screen.dart), a language or voice pack download (translate/pack_sheet.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is full. Free up some space, then try again.'**
+  String get commonPhoneFull;
+
+  /// commonPhoneFull as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'This computer is out of space. Free up some space, then try again.'**
+  String get commonPhoneFullDesk;
+
   /// screens/backup_screen.dart: under every backup made outside the hidden chats, whether or not there are any
   ///
   /// In en, this message translates to:
@@ -3715,13 +3727,13 @@ abstract class AppLocalizations {
   /// screens/donate_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Bitcoin badges need onion mode'**
+  /// **'Bitcoin badges need Private'**
   String get donateBitcoinBadgesNeedOnion;
 
   /// screens/donate_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Switch to onion'**
+  /// **'Switch to Private'**
   String get donateSwitchToOnion;
 
   /// screens/donate_screen.dart
@@ -3829,7 +3841,7 @@ abstract class AppLocalizations {
   /// screens/donate_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'The payment service is an onion, and only onion mode can reach it. Nothing was sent.'**
+  /// **'The payment service is an onion, and only Private can reach it. Nothing was sent.'**
   String get donateThePaymentServiceIs;
 
   /// screens/donate_screen.dart
@@ -5029,7 +5041,7 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'No Kryfos yet.'**
+  /// **'Your chats will appear here'**
   String get homeNoKryfosYet;
 
   /// screens/home_screen.dart
@@ -8635,7 +8647,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: under the typing indicator switch, dimmed, while the route is relay or fast. same words as gettingMessagesHelperOnionOnly
   ///
   /// In en, this message translates to:
-  /// **'Available on the Onion route'**
+  /// **'Available on Private'**
   String get settingsTypingOnionOnly;
 
   /// screens/settings_screen.dart: under the typing indicator switch, dimmed, while tor goes through a bridge. the switch shows off then
@@ -11734,6 +11746,30 @@ abstract class AppLocalizations {
   /// **'Switch to automatic'**
   String get bridgesSwitchToAutomatic;
 
+  /// bridge_mode.dart: the status line's head on home and the connection page when tor or our servers say the phone's clock is off. nothing connects in any mode until it is fixed
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s date or time looks wrong'**
+  String get bridgesClockWrong;
+
+  /// bridgesClockWrong as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Your computer\'s date or time looks wrong'**
+  String get bridgesClockWrongDesk;
+
+  /// bridge_mode.dart: under bridgesClockWrong
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it in your phone\'s settings.'**
+  String get bridgesClockWrongFix;
+
+  /// bridgesClockWrongFix as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it in your computer\'s settings.'**
+  String get bridgesClockWrongFixDesk;
+
   /// widgets/tor_boot_splash.dart
   ///
   /// In en, this message translates to:
@@ -14704,10 +14740,10 @@ abstract class AppLocalizations {
   /// **'Its server sees your IP address and when messages come.\nNever what they say. Instant and light.'**
   String get gettingMessagesHelperBody;
 
-  /// screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Onion. switches the route to Onion
+  /// screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Private. switches the route to Private
   ///
   /// In en, this message translates to:
-  /// **'Switch to Onion'**
+  /// **'Switch to Private'**
   String get gettingMessagesHelperUseOnion;
 
   /// screens/notifications_screen.dart: the pill on the helper app card once it can be picked. opens the sheet that finds or gets a helper app
@@ -14722,10 +14758,10 @@ abstract class AppLocalizations {
   /// **'Fake wake-ups are mixed in, which makes it harder for the helper\'s server to tell when real messages arrive. A helper server of your own tells our relay its address. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.'**
   String get gettingMessagesHelperNote;
 
-  /// screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Onion. a tap switches the route to Onion
+  /// screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Private. a tap switches the route to Private
   ///
   /// In en, this message translates to:
-  /// **'Needs the Private route'**
+  /// **'Needs Private'**
   String get gettingMessagesHelperOnionOnly;
 
   /// screens/notifications_screen.dart: on the helper app card while the app still asks our relay whether it can wake phones, with a small spinner
@@ -14734,7 +14770,7 @@ abstract class AppLocalizations {
   /// **'Checking…'**
   String get gettingMessagesHelperChecking;
 
-  /// screens/notifications_screen.dart: under the helper app card, greyed out on the Onion route while our relay has not said it can wake helper apps
+  /// screens/notifications_screen.dart: under the helper app card, greyed out on Private while our relay has not said it can wake helper apps
   ///
   /// In en, this message translates to:
   /// **'Our relay does not offer this yet'**
@@ -17473,7 +17509,7 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Invite someone'**
+  /// **'Invite a friend to Kryfo'**
   String get homeInviteSomeone;
 
   /// screens/onboarding_screen.dart

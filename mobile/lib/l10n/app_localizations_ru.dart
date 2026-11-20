@@ -1130,6 +1130,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupNoSpaceDesk => 'На компьютере не хватает места для резервной копии. Освободи место и попробуй ещё раз.';
 
   @override
+  String get commonPhoneFull => 'Память телефона заполнена. Освободи место и попробуй ещё раз.';
+
+  @override
+  String get commonPhoneFullDesk => 'На компьютере не осталось места. Освободи место и попробуй ещё раз.';
+
+  @override
   String get backupHiddenNotIn => 'Скрытых чатов в нём нет.';
 
   @override
@@ -2186,10 +2192,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get donateWeCanTVerify => 'Мы не можем проверить эту сеть, не спрашивая о тебе сторонний сервис, поэтому не проверяем. Отправляй, если хочешь. Значок это не откроет.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Для значков за bitcoin нужен режим Onion';
+  String get donateBitcoinBadgesNeedOnion => 'Для значков за bitcoin нужен «Приватный»';
 
   @override
-  String get donateSwitchToOnion => 'Перейти на Onion';
+  String get donateSwitchToOnion => 'Перейти на «Приватный»';
 
   @override
   String get donatePayWithBitcoin => 'Оплатить bitcoin  →';
@@ -2247,7 +2253,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Использовать адрес';
 
   @override
-  String get donateThePaymentServiceIs => 'Платёжный сервис — это onion-адрес, и достучаться до него можно только в режиме Onion. Ничего не отправлено.';
+  String get donateThePaymentServiceIs => 'Платёжный сервис — это onion-адрес, и достучаться до него можно только в режиме «Приватный». Ничего не отправлено.';
 
   @override
   String get donateTorWasSlowTo => 'Tor слишком долго добирался до платёжного сервиса. Можно отправить пожертвование на адрес ниже — просто значок не откроется автоматически. Чтобы получить значок, попробуй позже.';
@@ -3039,7 +3045,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'Пока ни одного Kryfo.';
+  String get homeNoKryfosYet => 'Здесь появятся твои чаты';
 
   @override
   String get homeScanTheirCodeSend => 'Отсканируй код, отправь ссылку или введи @имя пользователя, которое тебе дали.';
@@ -5057,7 +5063,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTypingIndicatorHint => 'Вы оба видите, когда собеседник печатает. Это идёт к нему напрямую через Tor, никогда через ретранслятор.';
 
   @override
-  String get settingsTypingOnionOnly => 'Доступно на маршруте Onion';
+  String get settingsTypingOnionOnly => 'Доступно в режиме «Приватный»';
 
   @override
   String get settingsTypingBridgesOff => 'Выключено, пока используются мосты: тот, кто следит за вашим соединением, мог бы сопоставить сигналы набора. Включится само, когда мосты отключены.';
@@ -6912,6 +6918,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'Перейти на «Авто»';
 
   @override
+  String get bridgesClockWrong => 'Похоже, дата или время на телефоне неверны';
+
+  @override
+  String get bridgesClockWrongDesk => 'Похоже, дата или время на компьютере неверны';
+
+  @override
+  String get bridgesClockWrongFix => 'Исправь их в настройках телефона.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Исправь их в настройках компьютера.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => 'Tor здесь заблокирован или под наблюдением';
 
   @override
@@ -8618,7 +8636,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Его сервер видит твой IP-адрес и когда приходят сообщения.\nНо не их содержание. Сразу и легко.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Перейти на Onion';
+  String get gettingMessagesHelperUseOnion => 'Перейти на «Приватный»';
 
   @override
   String get gettingMessagesHelperSetUp => 'Настроить';
@@ -8627,7 +8645,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gettingMessagesHelperNote => 'К настоящим пробуждениям подмешиваются ложные, поэтому серверу помощника сложнее понять, когда приходят настоящие сообщения. Собственный сервер помощника сообщает нашему ретранслятору свой адрес. Скрытые чаты, комнаты сверх первых нескольких и время от времени обычный контакт, примерно один месяц из пяти, ждут проверки, которую Kryfo всё равно делает каждые 15 минут.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Нужен маршрут «Приватный»';
+  String get gettingMessagesHelperOnionOnly => 'Нужен «Приватный»';
 
   @override
   String get gettingMessagesHelperChecking => 'Проверяем…';
@@ -10138,7 +10156,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => 'Удалится у всех.';
 
   @override
-  String get homeInviteSomeone => 'Пригласить';
+  String get homeInviteSomeone => 'Пригласить друга в Kryfo';
 
   @override
   String get onboardingNameHeadline => 'Публичное *@имя*, если хочешь.';

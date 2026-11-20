@@ -1094,6 +1094,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupNoSpaceDesk => '이 컴퓨터에 백업을 만들 공간이 부족해요. 공간을 비우고 다시 시도하세요.';
 
   @override
+  String get commonPhoneFull => '휴대폰 저장 공간이 가득 찼어요. 공간을 비우고 다시 시도하세요.';
+
+  @override
+  String get commonPhoneFullDesk => '컴퓨터 저장 공간이 가득 찼어요. 공간을 비우고 다시 시도하세요.';
+
+  @override
   String get backupHiddenNotIn => '숨긴 채팅은 들어 있지 않아요.';
 
   @override
@@ -2129,10 +2135,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateWeCanTVerify => '이 체인은 외부 서비스에 나에 대해 물어보지 않고는 확인할 수 없어서, 확인하지 않아요. 원하면 보내도 돼요. 배지는 받을 수 없어요.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 배지는 onion 모드가 필요해요';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 배지는 비공개가 필요해요';
 
   @override
-  String get donateSwitchToOnion => 'onion으로 전환';
+  String get donateSwitchToOnion => '비공개로 전환';
 
   @override
   String get donatePayWithBitcoin => 'bitcoin으로 결제  →';
@@ -2190,7 +2196,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateUseTheAddressInstead => '대신 주소 사용';
 
   @override
-  String get donateThePaymentServiceIs => '결제 서비스는 onion이라서 onion 모드로만 연결할 수 있어요. 아무것도 보내지 않았어요.';
+  String get donateThePaymentServiceIs => '결제 서비스는 onion이라서 비공개로만 연결할 수 있어요. 아무것도 보내지 않았어요.';
 
   @override
   String get donateTorWasSlowTo => 'Tor가 결제 서비스에 연결하는 데 오래 걸렸어요. 아래 주소로 기부할 수는 있지만, 배지가 자동으로 열리지는 않아요. 배지를 받으려면 나중에 다시 시도하세요.';
@@ -2955,7 +2961,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => '아직 Kryfo 연락처가 없어요.';
+  String get homeNoKryfosYet => '채팅이 여기에 표시돼요';
 
   @override
   String get homeScanTheirCodeSend => '상대의 코드를 스캔하거나, 링크를 보내거나, 받은 @사용자 이름을 입력하세요.';
@@ -4955,7 +4961,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTypingIndicatorHint => '상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
 
   @override
-  String get settingsTypingOnionOnly => 'Onion 경로에서 쓸 수 있어요';
+  String get settingsTypingOnionOnly => '비공개에서 쓸 수 있어요';
 
   @override
   String get settingsTypingBridgesOff => '브리지를 쓰는 동안은 꺼져요. 내 연결을 지켜보는 사람이 입력 신호를 맞춰 볼 수 있기 때문이에요. 브리지를 끄면 저절로 다시 켜져요.';
@@ -6772,6 +6778,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesSwitchToAutomatic => '자동으로 바꾸기';
 
   @override
+  String get bridgesClockWrong => '휴대폰의 날짜나 시간이 잘못된 것 같아요';
+
+  @override
+  String get bridgesClockWrongDesk => '컴퓨터의 날짜나 시간이 잘못된 것 같아요';
+
+  @override
+  String get bridgesClockWrongFix => '휴대폰 설정에서 고쳐 주세요.';
+
+  @override
+  String get bridgesClockWrongFixDesk => '컴퓨터 설정에서 고쳐 주세요.';
+
+  @override
   String get torBootSplashTorIsBlockedHere => '여기서는 Tor가 막혀 있거나 감시당하고 있어요';
 
   @override
@@ -8448,7 +8466,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gettingMessagesHelperBody => '그 서버에는 내 IP 주소와 메시지가 오는 때가 보여요.\n내용은 절대 보이지 않아요. 바로 오고 가벼워요.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Onion으로 전환';
+  String get gettingMessagesHelperUseOnion => '비공개로 전환';
 
   @override
   String get gettingMessagesHelperSetUp => '설정';
@@ -8457,7 +8475,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gettingMessagesHelperNote => '가짜 깨우기를 섞어서, 도우미 서버가 진짜 메시지가 언제 오는지 알기 어렵게 해요. 직접 운영하는 도우미 서버는 그 주소가 우리 릴레이에 전달돼요. 숨긴 채팅, 처음 몇 개 이후의 방, 그리고 가끔, 대략 다섯 달 중 한 달은 일반 연락처도, Kryfo가 여전히 15분마다 하는 정기 확인을 기다려요.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => '비공개 경로가 필요해요';
+  String get gettingMessagesHelperOnionOnly => '비공개가 필요해요';
 
   @override
   String get gettingMessagesHelperChecking => '확인 중…';
@@ -9959,7 +9977,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupChatAlbumItDisappearsWithNo => '모두에게서 삭제돼요.';
 
   @override
-  String get homeInviteSomeone => '누군가 초대하기';
+  String get homeInviteSomeone => '친구를 Kryfo에 초대하기';
 
   @override
   String get onboardingNameHeadline => '원한다면 공개 *@사용자 이름*을.';
