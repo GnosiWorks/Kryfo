@@ -49,8 +49,9 @@ type File struct {
 type Config struct {
 	BindIP string `json:"bind"`
 	Files  []File `json:"files"`
-	// the page per language tag ("en", "de", "zh_Hant"), and the variant for
-	// an iphone under "ios:<tag>". "{base}" in a page becomes "/<token>/"
+	// the page per language tag ("en", "de", "zh_Hant"), and a variant for a
+	// system under "<os>:<tag>" (ios, android, windows, linux; see osOf).
+	// "{base}" in a page becomes "/<token>/"
 	Pages map[string]string `json:"pages"`
 	// the page's content security policy
 	CSP string `json:"csp"`
@@ -376,15 +377,16 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// the page, in the browser's language when there is one
+// the page, in the browser's language when there is one, and for its
+// system when the app made one for it
 func (s *Server) page(w http.ResponseWriter, r *http.Request) {
-	ios := isIOS(r.UserAgent())
+	os := osOf(r.UserAgent())
 	tag := pickLang(r.Header.Get("Accept-Language"), s.cfg.Pages)
 	body, ok := "", false
-	if ios {
-		body, ok = s.cfg.Pages["ios:"+tag]
+	if os != "" {
+		body, ok = s.cfg.Pages[os+":"+tag]
 		if !ok {
-			body, ok = s.cfg.Pages["ios:en"]
+			body, ok = s.cfg.Pages[os+":en"]
 		}
 	}
 	if !ok {
@@ -526,6 +528,25 @@ func (w *watchWriter) Write(p []byte) (int, error) {
 
 func isIOS(ua string) bool {
 	return strings.Contains(ua, "iPhone") || strings.Contains(ua, "iPad") || strings.Contains(ua, "iPod")
+}
+
+// the system a browser runs on, for the page variants: "ios", "android",
+// "windows", "linux", or "" for anything else (macs, chromebooks). the user
+// agent only; nothing else of the browser is read
+func osOf(ua string) string {
+	switch {
+	case isIOS(ua):
+		return "ios"
+	case strings.Contains(ua, "Android"):
+		return "android"
+	case strings.Contains(ua, "Windows"):
+		return "windows"
+	case strings.Contains(ua, "CrOS"), strings.Contains(ua, "Macintosh"):
+		return ""
+	case strings.Contains(ua, "Linux"), strings.Contains(ua, "X11"):
+		return "linux"
+	}
+	return ""
 }
 
 // the best page for an accept-language header, "en" when none fits
