@@ -11,6 +11,7 @@ import 'dart:typed_data';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_sqlcipher/sqflite.dart' show openDatabase;
 
 import 'dlog.dart';
 import 'shred.dart';
@@ -238,7 +239,16 @@ class HaloContainer {
   Future<void> wipeFiles() async {
     if (this == everyday) return;
     final path = await dbPath();
-    for (final f in [path, '$path-wal', '$path-shm', '$path-journal']) {
+    // and one an older version left under the name from before
+    final old = p.join(p.dirname(path), oldDbFile);
+    for (final f in [
+      for (final at in {path, if (!onDesktop) old}) ...[
+        at,
+        '$at-wal',
+        '$at-shm',
+        '$at-journal',
+      ],
+    ]) {
       try {
         await File(f).delete();
       } on PathNotFoundException {
@@ -262,6 +272,7 @@ class HaloContainer {
     }
     if (wrapped) return;
     await _registry.delete(key: keyName!);
+    if (this == decoy) await _registry.delete(key: kOldDecoyKeyName);
     // and its settings, wherever each kind is kept
     final prefs = await SharedPreferences.getInstance();
     for (final k in containerKeys) {
@@ -341,18 +352,15 @@ Future<void> refillContainerPlaceholders() async {
 /// them: the decoy's and the hidden chats' databases with their sidecars
 /// (the main file last, so a stop between leaves no database without its
 /// journal), the decoy's key (written under the new name before the old
-/// one goes) and the list at its one length. safe to run at every start
+/// one goes) and the list at its one length. a numbered file is never
+/// replaced by one an older version made beside it unless nothing opens it.
+/// safe to run at every start
 Future<void> moveToNumberedNames(String docs) async {
   if (!onDesktop) {
-    rawFiles(() {
-      for (final c in HaloContainer.all) {
-        if (c.oldDbFile == c.dbFile) continue;
-        for (final ext in const ['-wal', '-shm', '-journal', '']) {
-          final old = File(p.join(docs, '${c.oldDbFile}$ext'));
-          if (old.existsSync()) old.renameSync(p.join(docs, '${c.dbFile}$ext'));
-        }
-      }
-    });
+    for (final c in HaloContainer.all) {
+      if (c.oldDbFile == c.dbFile) continue;
+      await _toNumberedName(c, docs);
+    }
   }
   // a decoy restore before this left its onion key beside it, unread
   for (final n in const ['onion_d.key', 'onion_k2.key']) {
@@ -361,8 +369,10 @@ Future<void> moveToNumberedNames(String docs) async {
       await rawFiles(() => shredFile(f));
     }
   }
+  // the key goes with its file: one still under the old name keeps it
   final key = await _registry.read(key: kOldDecoyKeyName);
-  if (key != null) {
+  final oldDecoy = p.join(docs, HaloContainer.decoy.oldDbFile);
+  if (key != null && !rawFiles(() => File(oldDecoy).existsSync())) {
     await _registry.write(key: kDecoyKeyName, value: key);
     await _registry.delete(key: kOldDecoyKeyName);
   }
@@ -372,6 +382,115 @@ Future<void> moveToNumberedNames(String docs) async {
       key: kListedContainers,
       value: _listValue(list.split(',').where((x) => x.isNotEmpty)),
     );
+  }
+}
+
+const _sides = ['-wal', '-shm', '-journal'];
+
+// [c]'s file under the name from before, moved to its number. a numbered
+// file there already (every phone keeps one, see makeContainerPlaceholders)
+// goes first only when nothing opens it: an older version put back on the
+// phone made the other one after it
+Future<void> _toNumberedName(HaloContainer c, String docs) async {
+  final old = p.join(docs, c.oldDbFile);
+  final now = p.join(docs, c.dbFile);
+  if (!rawFiles(() => File(old).existsSync())) return;
+  if (rawFiles(() => File(now).existsSync())) {
+    // a hidden chats file waits for its pin (settleOldName)
+    if (c.wrapped) return;
+    if (!await _decoyOldWins(old, now)) return;
+    await _shredDb(now);
+  }
+  _moveDb(old, now);
+}
+
+// the decoy under both names: the one holding an identity is the decoy.
+// one without an identity was never opened as one (an older version makes
+// the file at its start and writes nothing in it), and it goes with its key.
+// when both hold one, both stay as they are
+Future<bool> _decoyOldWins(String old, String now) async {
+  final oldKey = await _registry.read(key: kOldDecoyKeyName);
+  final nowKey = await _registry.read(key: kDecoyKeyName);
+  if (!await _holdsIdentity(old, oldKey)) {
+    // the key first: a stop before the file goes leaves a file nothing opens
+    await _registry.delete(key: kOldDecoyKeyName);
+    await _shredDb(old);
+    return false;
+  }
+  return !await _holdsIdentity(now, nowKey);
+}
+
+Future<bool> _holdsIdentity(String path, String? key) async {
+  if (key == null) return false;
+  try {
+    final db = await openDatabase(
+      path,
+      password: key,
+      readOnly: true,
+      singleInstance: false,
+    );
+    try {
+      return (await db.rawQuery('SELECT 1 FROM identity LIMIT 1')).isNotEmpty;
+    } finally {
+      await db.close();
+    }
+  } catch (_) {
+    // a place holder, a file under another key, or one without the table
+    return false;
+  }
+}
+
+// a database and its sidecars to [now], the main file last
+void _moveDb(String old, String now) => rawFiles(() {
+  for (final ext in [..._sides, '']) {
+    final f = File('$old$ext');
+    if (f.existsSync()) f.renameSync('$now$ext');
+  }
+});
+
+// a database and its sidecars, the sidecars first
+Future<void> _shredDb(String path) async {
+  for (final ext in [..._sides, '']) {
+    final f = '$path$ext';
+    if (rawFiles(() => File(f).existsSync())) {
+      await rawFiles(() => shredFile(f));
+    }
+  }
+}
+
+/// a hidden chats file an older version made under the name from before,
+/// beside the numbered one: settled once its pin hands back [key] (raw, as
+/// the database takes it). the numbered file stays when it opens under the
+/// key; when it does not and the other does, the other takes its place
+Future<void> settleOldName(HaloContainer c, String key) async {
+  if (onDesktop || !c.wrapped || c.oldDbFile == c.dbFile) return;
+  final docs = (await getApplicationDocumentsDirectory()).path;
+  final old = p.join(docs, c.oldDbFile);
+  final now = p.join(docs, c.dbFile);
+  if (!rawFiles(() => File(old).existsSync())) return;
+  if (rawFiles(() => File(now).existsSync())) {
+    if (await _opensUnder(now, key) || !await _opensUnder(old, key)) return;
+    await _shredDb(now);
+  }
+  _moveDb(old, now);
+}
+
+Future<bool> _opensUnder(String path, String key) async {
+  try {
+    final db = await openDatabase(
+      path,
+      password: key,
+      readOnly: true,
+      singleInstance: false,
+    );
+    try {
+      await db.rawQuery('SELECT count(*) FROM sqlite_master');
+      return true;
+    } finally {
+      await db.close();
+    }
+  } catch (_) {
+    return false;
   }
 }
 

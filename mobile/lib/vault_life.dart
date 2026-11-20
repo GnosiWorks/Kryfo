@@ -201,6 +201,9 @@ class LiveVaultHost implements VaultHost {
 
   @override
   Future<HaloDb> openVault(HaloContainer vault, String keyHex) async {
+    // one an older version made under the name from before: settled now
+    // that the key is here
+    await settleOldName(vault, "x'$keyHex'");
     // opening a file that is not there would make one
     if (!await File(await vault.dbPath()).exists()) {
       throw StateError('no vault here');

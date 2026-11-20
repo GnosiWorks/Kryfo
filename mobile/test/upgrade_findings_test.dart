@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// what the upgrade checks (upgrade_06x_test.dart) found and left open: each
-// test here fails until its fix lands. needs the host engine
+// what the upgrade checks (upgrade_06x_test.dart) found, each kept as a
+// test once its fix landed. needs the host engine
 // (tool/host_engine.sh)
 import 'dart:io';
 
@@ -115,27 +115,132 @@ void main() {
       File(
         p.join(docs.path, 'k2.db'),
       ).writeAsBytesSync(gzip.decode(File('$dir/k2.db.gz').readAsBytesSync()));
-      // what 0.6.0's start leaves: an empty decoy file of its own
+      // what 0.6.0's start leaves: an empty decoy file of its own, its
+      // tables and no identity, and a journal beside it
       final stale = await openDatabase(p.join(docs.path, 'halo_d.db'));
+      await stale.execute('CREATE TABLE identity (id TEXT PRIMARY KEY)');
       await stale.execute('CREATE TABLE messages (plaintext TEXT)');
       await stale.close();
+      File(p.join(docs.path, 'halo_d.db-journal')).writeAsBytesSync([9]);
+      FlutterSecureStorage.setMockInitialValues({
+        'halo.k2.key': "x'${'0d' * 32}'",
+        'halo.d.key': "x'${'0e' * 32}'",
+      });
+      // and every start after
+      await moveToNumberedNames(docs.path);
+      await moveToNumberedNames(docs.path);
+      expect(
+        await _words(p.join(docs.path, 'k2.db')),
+        contains('decoy small talk'),
+      );
+      expect(File(p.join(docs.path, 'k2.db-journal')).existsSync(), isFalse);
+      // and the key it opens with stays; the empty one went with its file
+      expect(await secureStore.read(key: 'halo.k2.key'), "x'${'0d' * 32}'");
+      expect(await secureStore.read(key: 'halo.d.key'), isNull);
+      for (final n in ['halo_d.db', 'halo_d.db-journal']) {
+        expect(File(p.join(docs.path, n)).existsSync(), isFalse, reason: n);
+      }
+    },
+  );
+
+  // the other way round: no decoy on this version (k2.db only holds its
+  // place), one made on 0.6.0. back here that one is the decoy
+  test(
+    'U2: a decoy made on an older version takes the place holder\'s name',
+    () async {
+      if (sql == null) {
+        markTestSkipped('needs sqlite');
+        return;
+      }
+      File(p.join(docs.path, 'k2.db')).writeAsBytesSync(List.filled(8192, 7));
+      final made = await openDatabase(p.join(docs.path, 'halo_d.db'));
+      await made.execute('CREATE TABLE identity (id TEXT PRIMARY KEY)');
+      await made.execute('CREATE TABLE messages (plaintext TEXT)');
+      await made.insert('identity', {'id': 'quiet-one'});
+      await made.insert('messages', {'plaintext': 'made on the old one'});
+      await made.close();
       FlutterSecureStorage.setMockInitialValues({
         'halo.k2.key': "x'${'0d' * 32}'",
         'halo.d.key': "x'${'0e' * 32}'",
       });
       await moveToNumberedNames(docs.path);
-      final db = await openDatabase(
-        p.join(docs.path, 'k2.db'),
-        readOnly: true,
-        singleInstance: false,
-      );
-      final words = [
-        for (final r in await db.query('messages')) r['plaintext'],
-      ];
-      await db.close();
-      expect(words, contains('decoy small talk'));
-      // and the key it opens with stays
-      expect(await secureStore.read(key: 'halo.k2.key'), "x'${'0d' * 32}'");
+      await moveToNumberedNames(docs.path);
+      expect(await _words(p.join(docs.path, 'k2.db')), ['made on the old one']);
+      expect(File(p.join(docs.path, 'halo_d.db')).existsSync(), isFalse);
+      expect(await secureStore.read(key: 'halo.k2.key'), "x'${'0e' * 32}'");
+      expect(await secureStore.read(key: 'halo.d.key'), isNull);
     },
   );
+
+  // a decoy under both names, each with an identity: nothing is replaced,
+  // and taking the decoy away takes both
+  test('U2: two decoys both stay until the decoy goes', () async {
+    if (sql == null) {
+      markTestSkipped('needs sqlite');
+      return;
+    }
+    for (final (n, w) in [('k2.db', 'new'), ('halo_d.db', 'old')]) {
+      final d = await openDatabase(p.join(docs.path, n));
+      await d.execute('CREATE TABLE identity (id TEXT PRIMARY KEY)');
+      await d.execute('CREATE TABLE messages (plaintext TEXT)');
+      await d.insert('identity', {'id': w});
+      await d.insert('messages', {'plaintext': w});
+      await d.close();
+    }
+    FlutterSecureStorage.setMockInitialValues({
+      'halo.k2.key': "x'${'0d' * 32}'",
+      'halo.d.key': "x'${'0e' * 32}'",
+    });
+    await moveToNumberedNames(docs.path);
+    await moveToNumberedNames(docs.path);
+    expect(await _words(p.join(docs.path, 'k2.db')), ['new']);
+    expect(await _words(p.join(docs.path, 'halo_d.db')), ['old']);
+    expect(await secureStore.read(key: 'halo.k2.key'), "x'${'0d' * 32}'");
+    expect(await secureStore.read(key: 'halo.d.key'), "x'${'0e' * 32}'");
+    await HaloContainer.decoy.wipeFiles();
+    for (final n in ['k2.db', 'halo_d.db']) {
+      expect(File(p.join(docs.path, n)).existsSync(), isFalse, reason: n);
+    }
+    expect(await secureStore.read(key: 'halo.d.key'), isNull);
+  });
+
+  // hidden chats made anew on 0.6.0 (its setup clears the entry the
+  // numbered file opened with): they wait under the old name until their
+  // pin, and then the file the key opens is the one kept
+  test('U2: hidden chats under both names are settled by their key', () async {
+    if (sql == null) {
+      markTestSkipped('needs sqlite');
+      return;
+    }
+    final k3 = p.join(docs.path, 'k3.db');
+    File(k3).writeAsBytesSync(List.filled(8192, 7));
+    final made = await openDatabase(p.join(docs.path, 'halo_v.db'));
+    await made.execute('CREATE TABLE messages (plaintext TEXT)');
+    await made.insert('messages', {'plaintext': 'hidden on the old one'});
+    await made.close();
+    FlutterSecureStorage.setMockInitialValues({});
+    await moveToNumberedNames(docs.path);
+    expect(File(k3).readAsBytesSync().first, 7);
+    expect(File(p.join(docs.path, 'halo_v.db')).existsSync(), isTrue);
+    await settleOldName(HaloContainer.vault, "x'${'0f' * 32}'");
+    expect(await _words(k3), ['hidden on the old one']);
+    expect(File(p.join(docs.path, 'halo_v.db')).existsSync(), isFalse);
+    // a numbered file that opens stays, the other waits for the vault to go
+    final again = await openDatabase(p.join(docs.path, 'halo_v.db'));
+    await again.execute('CREATE TABLE messages (plaintext TEXT)');
+    await again.close();
+    await settleOldName(HaloContainer.vault, "x'${'0f' * 32}'");
+    expect(await _words(k3), ['hidden on the old one']);
+    await HaloContainer.vault.wipeFiles();
+    expect(File(p.join(docs.path, 'halo_v.db')).existsSync(), isFalse);
+  });
+}
+
+Future<List<Object?>> _words(String path) async {
+  final db = await openDatabase(path, readOnly: true, singleInstance: false);
+  try {
+    return [for (final r in await db.query('messages')) r['plaintext']];
+  } finally {
+    await db.close();
+  }
 }
