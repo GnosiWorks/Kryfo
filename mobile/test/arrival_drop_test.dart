@@ -16,8 +16,7 @@ import 'package:kryfo/container.dart';
 import 'package:kryfo/desktop/desktop_mode.dart' show containerOpened;
 import 'package:kryfo/desktop/sealed_format.dart' show isSealedHead;
 import 'package:kryfo/desktop/sealed_io.dart';
-import 'package:kryfo/drop_seal_open.dart'
-    show DropOpener, dropOpenerForTest;
+import 'package:kryfo/drop_seal_open.dart' show DropOpener, dropOpenerForTest;
 import 'package:kryfo/phone_seal.dart';
 import 'package:kryfo/file_drop.dart';
 import 'package:kryfo/main.dart'
@@ -348,6 +347,38 @@ void main() {
         );
         expect(File(path).readAsBytesSync(), [7, 7, 7]);
         expect(eng.gots, [('ab' * 16, _tok)]);
+      });
+
+      test('file whose message came first lands in its place sealed, by '
+          'way of got/ alone', () async {
+        containerOpened!(HaloContainer.vault.id, '_k3', 'v' * 64);
+        final f = await kept('h4', sum: _sum7);
+        final media = await HaloContainer.vault.mediaDir();
+        final target = p.join(media.path, 'in_h4.mp4');
+        await vault.saveMessage(
+          _x,
+          'in',
+          'the plan',
+          msgUid: 'h4',
+          filePath: target,
+        );
+        await fetchState(vault.mem, 'h4', kFetchComing);
+        eng.sealedBytes = _toySealed([7, 7, 7], 1);
+        final seen = <List<String>>[];
+        eng.during = () async => seen.add(hiddenFetch());
+        await app.fetchDropsInForTest(vault);
+        expect(seen, [<String>[]]);
+        expect(hiddenFetch(), isEmpty);
+        expect(
+          isSealedHead(rawFileAccess(() => File(target).readAsBytesSync())),
+          isTrue,
+        );
+        expect(File(target).readAsBytesSync(), [7, 7, 7]);
+        expect(
+          rawFileAccess(() => File(gotPathFor(f.path)).existsSync()),
+          isFalse,
+        );
+        expect(await fetchOf(vault.mem, 'h4'), isNull);
       });
 
       test('file that is not the sender\'s never lands, and its sealed '
