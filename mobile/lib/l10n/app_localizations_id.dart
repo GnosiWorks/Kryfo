@@ -12143,6 +12143,36 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareWifiOffKept => 'Wi-Fi kecil sudah mati lagi. Tidak ada yang disimpan tentang siapa yang mengunduh.';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return 'Punya mereka juga harus menampilkan Kryfo $version. Versi lebih lama? Minta mereka menghapusnya.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'Salinan ini Kryfo $version. Layar temanmu harus menampilkan versi yang sama.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'Ini Kryfo $version. Saat pertama dibuka, ia menampilkan versi yang sama.';
+  }
+
+  @override
+  String get sharePageAfter => 'Setelah memasang, hapus file yang diunduh dan lupakan Wi-Fi ini.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Belum dicocokkan dengan rilis resmi. Kryfo mengeceknya begitu Tor tersambung.';
+
+  @override
+  String get shareDeskOwnOther => 'Tidak cocok dengan rilis resmi, jadi Kryfo tidak membagikannya.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo hanya membagikan penginstal yang sudah dicek';
+
+  @override
+  String get shareWifiOffKryfoKept => 'Wi-Fi kecil sudah mati lagi. Kryfo tidak menyimpan apa pun tentang siapa yang mengunduh.';
+
+  @override
   String get shareShowMyQr => 'Tampilkan QR-ku untuk menambahkanku';
 
   @override
@@ -12697,34 +12727,4 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return 'Punya mereka juga harus menampilkan Kryfo $version. Versi lebih lama? Minta mereka menghapusnya.';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return 'Salinan ini Kryfo $version. Layar temanmu harus menampilkan versi yang sama.';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'Ini Kryfo $version. Saat pertama dibuka, ia menampilkan versi yang sama.';
-  }
-
-  @override
-  String get sharePageAfter => 'Setelah memasang, hapus file yang diunduh dan lupakan Wi-Fi ini.';
-
-  @override
-  String get shareDeskOwnUnchecked => 'Belum dicocokkan dengan rilis resmi. Kryfo mengeceknya begitu Tor tersambung.';
-
-  @override
-  String get shareDeskOwnOther => 'Tidak cocok dengan rilis resmi, jadi Kryfo tidak membagikannya.';
-
-  @override
-  String get shareDeskOwnCheckHead => 'Kryfo hanya membagikan penginstal yang sudah dicek';
-
-  @override
-  String get shareWifiOffKryfoKept => 'Wi-Fi kecil sudah mati lagi. Kryfo tidak menyimpan apa pun tentang siapa yang mengunduh.';
 }

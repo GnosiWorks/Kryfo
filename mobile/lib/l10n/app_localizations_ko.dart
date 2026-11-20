@@ -12147,6 +12147,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareWifiOffKept => '작은 Wi-Fi가 다시 꺼졌어요. 누가 다운로드했는지는 아무것도 남지 않아요.';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return '상대 화면에도 Kryfo $version 버전이 보여야 해요. 더 오래된 버전인가요? 지워 달라고 하세요.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return '이 사본은 Kryfo $version 버전이에요. 친구 화면에도 같은 버전이 보여야 해요.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'Kryfo $version 버전이에요. 처음 열면 같은 버전이 보여요.';
+  }
+
+  @override
+  String get sharePageAfter => '설치한 뒤에는 다운로드한 파일을 지우고 저장된 이 Wi-Fi도 삭제하세요.';
+
+  @override
+  String get shareDeskOwnUnchecked => '아직 공식 배포본과 대조하지 않았어요. Tor가 연결되면 Kryfo가 확인해요.';
+
+  @override
+  String get shareDeskOwnOther => '공식 배포본과 달라서 Kryfo가 넘겨주지 않아요.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo는 확인한 설치 프로그램만 넘겨줘요';
+
+  @override
+  String get shareWifiOffKryfoKept => '작은 Wi-Fi가 다시 꺼졌어요. Kryfo는 누가 다운로드했는지 아무것도 남기지 않아요.';
+
+  @override
   String get shareShowMyQr => '내 QR 보여주고 추가받기';
 
   @override
@@ -12701,34 +12731,4 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => '상대의 Kryfo에 보이는 4단어를 읽어 달라고 하세요. 이건 내 단어예요.';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return '상대 화면에도 Kryfo $version 버전이 보여야 해요. 더 오래된 버전인가요? 지워 달라고 하세요.';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return '이 사본은 Kryfo $version 버전이에요. 친구 화면에도 같은 버전이 보여야 해요.';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'Kryfo $version 버전이에요. 처음 열면 같은 버전이 보여요.';
-  }
-
-  @override
-  String get sharePageAfter => '설치한 뒤에는 다운로드한 파일을 지우고 저장된 이 Wi-Fi도 삭제하세요.';
-
-  @override
-  String get shareDeskOwnUnchecked => '아직 공식 배포본과 대조하지 않았어요. Tor가 연결되면 Kryfo가 확인해요.';
-
-  @override
-  String get shareDeskOwnOther => '공식 배포본과 달라서 Kryfo가 넘겨주지 않아요.';
-
-  @override
-  String get shareDeskOwnCheckHead => 'Kryfo는 확인한 설치 프로그램만 넘겨줘요';
-
-  @override
-  String get shareWifiOffKryfoKept => '작은 Wi-Fi가 다시 꺼졌어요. Kryfo는 누가 다운로드했는지 아무것도 남기지 않아요.';
 }

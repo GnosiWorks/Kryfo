@@ -12153,6 +12153,36 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareWifiOffKept => 'Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။ မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို ဘာမျှ မသိမ်းပါ။';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return 'သူတို့ဘက်မှာလည်း Kryfo $version ပြရပါမည်။ ဗားရှင်းဟောင်းလား။ ဖျက်ခိုင်းပါ။';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'ဤမိတ္တူသည် Kryfo $version ဖြစ်သည်။ သင့်သူငယ်ချင်း၏ မျက်နှာပြင်တွင်လည်း တူညီသော ဗားရှင်း ပြရပါမည်။';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'ဤသည်မှာ Kryfo $version ဖြစ်သည်။ ပထမဆုံး ဖွင့်သည့်အခါ တူညီသော ဗားရှင်းကို ပြသည်။';
+  }
+
+  @override
+  String get sharePageAfter => 'ထည့်သွင်းပြီးနောက် ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်ကို ဖျက်ပြီး ဤ Wi-Fi ကို မေ့ထားပါ။';
+
+  @override
+  String get shareDeskOwnUnchecked => 'တရားဝင် ထုတ်ဝေမှုနှင့် မတိုက်စစ်ရသေးပါ။ Tor ချိတ်မိသည်နှင့် Kryfo က စစ်ဆေးမည်။';
+
+  @override
+  String get shareDeskOwnOther => 'တရားဝင် ထုတ်ဝေမှုနှင့် မကိုက်ညီသဖြင့် Kryfo က မပေးပါ။';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo သည် စစ်ဆေးပြီးသော ထည့်သွင်းကိရိယာများကိုသာ ပေးသည်';
+
+  @override
+  String get shareWifiOffKryfoKept => 'Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။ မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို Kryfo က ဘာမျှ မသိမ်းပါ။';
+
+  @override
   String get shareShowMyQr => 'ကျွန်ုပ်ကို ထည့်ရန် QR ပြပါ';
 
   @override
@@ -12707,34 +12737,4 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return 'သူတို့ဘက်မှာလည်း Kryfo $version ပြရပါမည်။ ဗားရှင်းဟောင်းလား။ ဖျက်ခိုင်းပါ။';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return 'ဤမိတ္တူသည် Kryfo $version ဖြစ်သည်။ သင့်သူငယ်ချင်း၏ မျက်နှာပြင်တွင်လည်း တူညီသော ဗားရှင်း ပြရပါမည်။';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'ဤသည်မှာ Kryfo $version ဖြစ်သည်။ ပထမဆုံး ဖွင့်သည့်အခါ တူညီသော ဗားရှင်းကို ပြသည်။';
-  }
-
-  @override
-  String get sharePageAfter => 'ထည့်သွင်းပြီးနောက် ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်ကို ဖျက်ပြီး ဤ Wi-Fi ကို မေ့ထားပါ။';
-
-  @override
-  String get shareDeskOwnUnchecked => 'တရားဝင် ထုတ်ဝေမှုနှင့် မတိုက်စစ်ရသေးပါ။ Tor ချိတ်မိသည်နှင့် Kryfo က စစ်ဆေးမည်။';
-
-  @override
-  String get shareDeskOwnOther => 'တရားဝင် ထုတ်ဝေမှုနှင့် မကိုက်ညီသဖြင့် Kryfo က မပေးပါ။';
-
-  @override
-  String get shareDeskOwnCheckHead => 'Kryfo သည် စစ်ဆေးပြီးသော ထည့်သွင်းကိရိယာများကိုသာ ပေးသည်';
-
-  @override
-  String get shareWifiOffKryfoKept => 'Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။ မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို Kryfo က ဘာမျှ မသိမ်းပါ။';
 }

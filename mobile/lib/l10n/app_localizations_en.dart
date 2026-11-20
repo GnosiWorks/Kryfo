@@ -12210,6 +12210,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareWifiOffKept => 'The small Wi-Fi is off again. Nothing about who downloaded is kept.';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return 'Theirs should also say Kryfo $version. An older version? Ask them to delete it.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'This copy is Kryfo $version. Your friend\'s screen should show the same version.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'This is Kryfo $version. It shows the same version when it first opens.';
+  }
+
+  @override
+  String get sharePageAfter => 'After installing, delete the downloaded file and forget this Wi-Fi.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Not checked against the release yet. Kryfo checks it once Tor is connected.';
+
+  @override
+  String get shareDeskOwnOther => 'Doesn\'t match the release, so Kryfo won\'t hand it out.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo hands out only installers it has checked';
+
+  @override
+  String get shareWifiOffKryfoKept => 'The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.';
+
+  @override
   String get shareShowMyQr => 'Show my QR to add me';
 
   @override
@@ -12764,34 +12794,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Ask them to read out the 4 words their Kryfo shows. These are yours.';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return 'Theirs should also say Kryfo $version. An older version? Ask them to delete it.';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return 'This copy is Kryfo $version. Your friend\'s screen should show the same version.';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'This is Kryfo $version. It shows the same version when it first opens.';
-  }
-
-  @override
-  String get sharePageAfter => 'After installing, delete the downloaded file and forget this Wi-Fi.';
-
-  @override
-  String get shareDeskOwnUnchecked => 'Not checked against the release yet. Kryfo checks it once Tor is connected.';
-
-  @override
-  String get shareDeskOwnOther => 'Doesn\'t match the release, so Kryfo won\'t hand it out.';
-
-  @override
-  String get shareDeskOwnCheckHead => 'Kryfo hands out only installers it has checked';
-
-  @override
-  String get shareWifiOffKryfoKept => 'The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.';
 }

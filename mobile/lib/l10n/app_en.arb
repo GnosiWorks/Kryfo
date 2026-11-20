@@ -16643,6 +16643,53 @@
   "@shareWifiOffKept": {
     "description": "privacy line at the end, Android 13 and later"
   },
+  "shareCheckVersionLine": "Theirs should also say Kryfo {version}. An older version? Ask them to delete it.",
+  "@shareCheckVersionLine": {
+    "description": "share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareRxVersionLine": "This copy is Kryfo {version}. Your friend's screen should show the same version.",
+  "@shareRxVersionLine": {
+    "description": "receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageVersion": "This is Kryfo {version}. It shows the same version when it first opens.",
+  "@sharePageVersion": {
+    "description": "share_page.dart, the receiver's web page, in the 4-words card",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageAfter": "After installing, delete the downloaded file and forget this Wi-Fi.",
+  "@sharePageAfter": {
+    "description": "share_page.dart, the receiver's web page, last line: fewer traces on their phone"
+  },
+  "shareDeskOwnUnchecked": "Not checked against the release yet. Kryfo checks it once Tor is connected.",
+  "@shareDeskOwnUnchecked": {
+    "description": "computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)"
+  },
+  "shareDeskOwnOther": "Doesn't match the release, so Kryfo won't hand it out.",
+  "@shareDeskOwnOther": {
+    "description": "computer share: the row of this computer's own installer when its checksum differs from the release"
+  },
+  "shareDeskOwnCheckHead": "Kryfo hands out only installers it has checked",
+  "@shareDeskOwnCheckHead": {
+    "description": "computer share: headline when its own installer is not handed out because it is not checked"
+  },
+  "shareWifiOffKryfoKept": "The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.",
+  "@shareWifiOffKryfoKept": {
+    "description": "computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps"
+  },
   "shareShowMyQr": "Show my QR to add me",
   "@shareShowMyQr": {
     "description": "button: opens your code so they can add you"
@@ -17140,52 +17187,5 @@
   "shareWordsAskLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
   "@shareWordsAskLine": {
     "description": "under \"Same 4 words?\""
-  },
-  "shareCheckVersionLine": "Theirs should also say Kryfo {version}. An older version? Ask them to delete it.",
-  "@shareCheckVersionLine": {
-    "description": "share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "shareRxVersionLine": "This copy is Kryfo {version}. Your friend's screen should show the same version.",
-  "@shareRxVersionLine": {
-    "description": "receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "sharePageVersion": "This is Kryfo {version}. It shows the same version when it first opens.",
-  "@sharePageVersion": {
-    "description": "share_page.dart, the receiver's web page, in the 4-words card",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "sharePageAfter": "After installing, delete the downloaded file and forget this Wi-Fi.",
-  "@sharePageAfter": {
-    "description": "share_page.dart, the receiver's web page, last line: fewer traces on their phone"
-  },
-  "shareDeskOwnUnchecked": "Not checked against the release yet. Kryfo checks it once Tor is connected.",
-  "@shareDeskOwnUnchecked": {
-    "description": "computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)"
-  },
-  "shareDeskOwnOther": "Doesn't match the release, so Kryfo won't hand it out.",
-  "@shareDeskOwnOther": {
-    "description": "computer share: the row of this computer's own installer when its checksum differs from the release"
-  },
-  "shareDeskOwnCheckHead": "Kryfo hands out only installers it has checked",
-  "@shareDeskOwnCheckHead": {
-    "description": "computer share: headline when its own installer is not handed out because it is not checked"
-  },
-  "shareWifiOffKryfoKept": "The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.",
-  "@shareWifiOffKryfoKept": {
-    "description": "computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps"
   }
 }

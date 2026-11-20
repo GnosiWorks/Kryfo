@@ -12143,6 +12143,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareWifiOffKept => 'Wi-Fi nhỏ đã tắt lại. Không lưu gì về những ai đã tải.';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return 'Máy của họ cũng phải hiện Kryfo $version. Phiên bản cũ hơn? Hãy nhờ họ xóa đi.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'Bản sao này là Kryfo $version. Màn hình của bạn bè bạn phải hiện cùng phiên bản.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'Đây là Kryfo $version. Khi mở lần đầu, nó hiện cùng phiên bản này.';
+  }
+
+  @override
+  String get sharePageAfter => 'Sau khi cài, hãy xóa tệp đã tải và quên Wi-Fi này.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Chưa đối chiếu với bản phát hành. Kryfo sẽ kiểm tra khi Tor đã kết nối.';
+
+  @override
+  String get shareDeskOwnOther => 'Không khớp với bản phát hành nên Kryfo không chia sẻ nó.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo chỉ chia sẻ trình cài đặt đã kiểm tra';
+
+  @override
+  String get shareWifiOffKryfoKept => 'Wi-Fi nhỏ đã tắt lại. Kryfo không lưu gì về những ai đã tải.';
+
+  @override
   String get shareShowMyQr => 'Hiện QR của tôi để thêm tôi';
 
   @override
@@ -12697,34 +12727,4 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Nhờ họ đọc to 4 từ mà Kryfo của họ hiện. Đây là của bạn.';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return 'Máy của họ cũng phải hiện Kryfo $version. Phiên bản cũ hơn? Hãy nhờ họ xóa đi.';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return 'Bản sao này là Kryfo $version. Màn hình của bạn bè bạn phải hiện cùng phiên bản.';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'Đây là Kryfo $version. Khi mở lần đầu, nó hiện cùng phiên bản này.';
-  }
-
-  @override
-  String get sharePageAfter => 'Sau khi cài, hãy xóa tệp đã tải và quên Wi-Fi này.';
-
-  @override
-  String get shareDeskOwnUnchecked => 'Chưa đối chiếu với bản phát hành. Kryfo sẽ kiểm tra khi Tor đã kết nối.';
-
-  @override
-  String get shareDeskOwnOther => 'Không khớp với bản phát hành nên Kryfo không chia sẻ nó.';
-
-  @override
-  String get shareDeskOwnCheckHead => 'Kryfo chỉ chia sẻ trình cài đặt đã kiểm tra';
-
-  @override
-  String get shareWifiOffKryfoKept => 'Wi-Fi nhỏ đã tắt lại. Kryfo không lưu gì về những ai đã tải.';
 }

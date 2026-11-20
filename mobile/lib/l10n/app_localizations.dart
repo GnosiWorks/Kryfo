@@ -21136,6 +21136,54 @@ abstract class AppLocalizations {
   /// **'The small Wi-Fi is off again. Nothing about who downloaded is kept.'**
   String get shareWifiOffKept;
 
+  /// share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version
+  ///
+  /// In en, this message translates to:
+  /// **'Theirs should also say Kryfo {version}. An older version? Ask them to delete it.'**
+  String shareCheckVersionLine(String version);
+
+  /// receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen
+  ///
+  /// In en, this message translates to:
+  /// **'This copy is Kryfo {version}. Your friend\'s screen should show the same version.'**
+  String shareRxVersionLine(String version);
+
+  /// share_page.dart, the receiver's web page, in the 4-words card
+  ///
+  /// In en, this message translates to:
+  /// **'This is Kryfo {version}. It shows the same version when it first opens.'**
+  String sharePageVersion(String version);
+
+  /// share_page.dart, the receiver's web page, last line: fewer traces on their phone
+  ///
+  /// In en, this message translates to:
+  /// **'After installing, delete the downloaded file and forget this Wi-Fi.'**
+  String get sharePageAfter;
+
+  /// computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked against the release yet. Kryfo checks it once Tor is connected.'**
+  String get shareDeskOwnUnchecked;
+
+  /// computer share: the row of this computer's own installer when its checksum differs from the release
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t match the release, so Kryfo won\'t hand it out.'**
+  String get shareDeskOwnOther;
+
+  /// computer share: headline when its own installer is not handed out because it is not checked
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo hands out only installers it has checked'**
+  String get shareDeskOwnCheckHead;
+
+  /// computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps
+  ///
+  /// In en, this message translates to:
+  /// **'The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.'**
+  String get shareWifiOffKryfoKept;
+
   /// button: opens your code so they can add you
   ///
   /// In en, this message translates to:
@@ -22167,54 +22215,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
   String get shareWordsAskLine;
-
-  /// share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version
-  ///
-  /// In en, this message translates to:
-  /// **'Theirs should also say Kryfo {version}. An older version? Ask them to delete it.'**
-  String shareCheckVersionLine(String version);
-
-  /// receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen
-  ///
-  /// In en, this message translates to:
-  /// **'This copy is Kryfo {version}. Your friend\'s screen should show the same version.'**
-  String shareRxVersionLine(String version);
-
-  /// share_page.dart, the receiver's web page, in the 4-words card
-  ///
-  /// In en, this message translates to:
-  /// **'This is Kryfo {version}. It shows the same version when it first opens.'**
-  String sharePageVersion(String version);
-
-  /// share_page.dart, the receiver's web page, last line: fewer traces on their phone
-  ///
-  /// In en, this message translates to:
-  /// **'After installing, delete the downloaded file and forget this Wi-Fi.'**
-  String get sharePageAfter;
-
-  /// computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)
-  ///
-  /// In en, this message translates to:
-  /// **'Not checked against the release yet. Kryfo checks it once Tor is connected.'**
-  String get shareDeskOwnUnchecked;
-
-  /// computer share: the row of this computer's own installer when its checksum differs from the release
-  ///
-  /// In en, this message translates to:
-  /// **'Doesn\'t match the release, so Kryfo won\'t hand it out.'**
-  String get shareDeskOwnOther;
-
-  /// computer share: headline when its own installer is not handed out because it is not checked
-  ///
-  /// In en, this message translates to:
-  /// **'Kryfo hands out only installers it has checked'**
-  String get shareDeskOwnCheckHead;
-
-  /// computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps
-  ///
-  /// In en, this message translates to:
-  /// **'The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.'**
-  String get shareWifiOffKryfoKept;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

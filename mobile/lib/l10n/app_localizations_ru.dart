@@ -12346,6 +12346,36 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareWifiOffKept => 'Маленький Wi-Fi снова выключен. Ничего о том, кто скачал, не сохраняется.';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return 'У них тоже должно быть Kryfo $version. Версия старее? Попроси удалить её.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'Это копия Kryfo $version. На экране друга должна быть та же версия.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'Это Kryfo $version. При первом запуске он показывает ту же версию.';
+  }
+
+  @override
+  String get sharePageAfter => 'После установки удали скачанный файл и забудь эту сеть Wi-Fi.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Ещё не сверено с выпуском. Kryfo проверит, как только подключится Tor.';
+
+  @override
+  String get shareDeskOwnOther => 'Не совпадает с выпуском, поэтому Kryfo его не раздаёт.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo раздаёт только проверенные установщики';
+
+  @override
+  String get shareWifiOffKryfoKept => 'Маленький Wi-Fi снова выключен. Kryfo ничего не хранит о том, кто скачал.';
+
+  @override
   String get shareShowMyQr => 'Показать мой QR, чтобы добавить меня';
 
   @override
@@ -12900,34 +12930,4 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Попроси прочитать вслух 4 слова, которые показывает их Kryfo. Вот твои.';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return 'У них тоже должно быть Kryfo $version. Версия старее? Попроси удалить её.';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return 'Это копия Kryfo $version. На экране друга должна быть та же версия.';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'Это Kryfo $version. При первом запуске он показывает ту же версию.';
-  }
-
-  @override
-  String get sharePageAfter => 'После установки удали скачанный файл и забудь эту сеть Wi-Fi.';
-
-  @override
-  String get shareDeskOwnUnchecked => 'Ещё не сверено с выпуском. Kryfo проверит, как только подключится Tor.';
-
-  @override
-  String get shareDeskOwnOther => 'Не совпадает с выпуском, поэтому Kryfo его не раздаёт.';
-
-  @override
-  String get shareDeskOwnCheckHead => 'Kryfo раздаёт только проверенные установщики';
-
-  @override
-  String get shareWifiOffKryfoKept => 'Маленький Wi-Fi снова выключен. Kryfo ничего не хранит о том, кто скачал.';
 }

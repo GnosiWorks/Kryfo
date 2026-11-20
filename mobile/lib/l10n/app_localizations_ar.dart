@@ -12463,6 +12463,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareWifiOffKept => 'شبكة Wi-Fi الصغيرة متوقفة من جديد. لا يُحتفظ بأي شيء عمّن نزّل.';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return 'يجب أن يظهر لديهم أيضًا Kryfo $version. إصدار أقدم؟ اطلب منهم حذفه.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'هذه النسخة هي Kryfo $version. يجب أن تُظهر شاشة صديقك الإصدار نفسه.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'هذا Kryfo $version. يعرض الإصدار نفسه عند فتحه أول مرة.';
+  }
+
+  @override
+  String get sharePageAfter => 'بعد التثبيت، احذف الملف الذي نزّلته وانسَ شبكة Wi-Fi هذه.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'لم يُطابَق مع الإصدار الرسمي بعد. يتحقق منه Kryfo حين يتصل Tor.';
+
+  @override
+  String get shareDeskOwnOther => 'لا يطابق الإصدار الرسمي، لذلك لا يمرّره Kryfo.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'لا يمرّر Kryfo إلا مثبّتات تحقق منها';
+
+  @override
+  String get shareWifiOffKryfoKept => 'شبكة Wi-Fi الصغيرة متوقفة من جديد. لا يحتفظ Kryfo بأي شيء عمّن نزّل.';
+
+  @override
   String get shareShowMyQr => 'اعرض رمز QR لإضافتي';
 
   @override
@@ -13017,34 +13047,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك.';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return 'يجب أن يظهر لديهم أيضًا Kryfo $version. إصدار أقدم؟ اطلب منهم حذفه.';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return 'هذه النسخة هي Kryfo $version. يجب أن تُظهر شاشة صديقك الإصدار نفسه.';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'هذا Kryfo $version. يعرض الإصدار نفسه عند فتحه أول مرة.';
-  }
-
-  @override
-  String get sharePageAfter => 'بعد التثبيت، احذف الملف الذي نزّلته وانسَ شبكة Wi-Fi هذه.';
-
-  @override
-  String get shareDeskOwnUnchecked => 'لم يُطابَق مع الإصدار الرسمي بعد. يتحقق منه Kryfo حين يتصل Tor.';
-
-  @override
-  String get shareDeskOwnOther => 'لا يطابق الإصدار الرسمي، لذلك لا يمرّره Kryfo.';
-
-  @override
-  String get shareDeskOwnCheckHead => 'لا يمرّر Kryfo إلا مثبّتات تحقق منها';
-
-  @override
-  String get shareWifiOffKryfoKept => 'شبكة Wi-Fi الصغيرة متوقفة من جديد. لا يحتفظ Kryfo بأي شيء عمّن نزّل.';
 }

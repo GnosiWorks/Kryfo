@@ -12215,6 +12215,36 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareWifiOffKept => 'O Wi-Fi pequeno foi desligado. Nada sobre quem baixou é guardado.';
 
   @override
+  String shareCheckVersionLine(String version) {
+    return 'O da pessoa também deve mostrar Kryfo $version. Uma versão mais antiga? Peça para apagar.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'Esta cópia é o Kryfo $version. A tela da outra pessoa deve mostrar a mesma versão.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'Este é o Kryfo $version. Ele mostra a mesma versão ao abrir pela primeira vez.';
+  }
+
+  @override
+  String get sharePageAfter => 'Depois de instalar, apague o arquivo baixado e esqueça este Wi-Fi.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Ainda não conferido com a versão publicada. O Kryfo confere assim que o Tor conectar.';
+
+  @override
+  String get shareDeskOwnOther => 'Não bate com a versão publicada, então o Kryfo não o entrega.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'O Kryfo só entrega instaladores que conferiu';
+
+  @override
+  String get shareWifiOffKryfoKept => 'O Wi-Fi pequeno foi desligado. O Kryfo não guarda nada sobre quem baixou.';
+
+  @override
   String get shareShowMyQr => 'Mostrar meu QR para me adicionarem';
 
   @override
@@ -12769,34 +12799,4 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Peça para a pessoa ler as 4 palavras que o Kryfo dela mostra. Estas são as suas.';
-
-  @override
-  String shareCheckVersionLine(String version) {
-    return 'O da pessoa também deve mostrar Kryfo $version. Uma versão mais antiga? Peça para apagar.';
-  }
-
-  @override
-  String shareRxVersionLine(String version) {
-    return 'Esta cópia é o Kryfo $version. A tela da outra pessoa deve mostrar a mesma versão.';
-  }
-
-  @override
-  String sharePageVersion(String version) {
-    return 'Este é o Kryfo $version. Ele mostra a mesma versão ao abrir pela primeira vez.';
-  }
-
-  @override
-  String get sharePageAfter => 'Depois de instalar, apague o arquivo baixado e esqueça este Wi-Fi.';
-
-  @override
-  String get shareDeskOwnUnchecked => 'Ainda não conferido com a versão publicada. O Kryfo confere assim que o Tor conectar.';
-
-  @override
-  String get shareDeskOwnOther => 'Não bate com a versão publicada, então o Kryfo não o entrega.';
-
-  @override
-  String get shareDeskOwnCheckHead => 'O Kryfo só entrega instaladores que conferiu';
-
-  @override
-  String get shareWifiOffKryfoKept => 'O Wi-Fi pequeno foi desligado. O Kryfo não guarda nada sobre quem baixou.';
 }
