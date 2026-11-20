@@ -83,9 +83,9 @@ void main() {
 
   tearDownAll(() {
     Directory(out).createSync(recursive: true);
-    File(p.join(out, 'result.json')).writeAsStringSync(
-      const JsonEncoder.withIndent('  ').convert(result),
-    );
+    File(
+      p.join(out, 'result.json'),
+    ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(result));
   });
 
   test('a phone put back to this version', () async {
@@ -94,7 +94,9 @@ void main() {
       if (e is! File) continue;
       final rel = p.relative(e.path, from: src.path);
       final gz = rel.endsWith('.db.gz');
-      final to = File(p.join(docs.path, gz ? rel.substring(0, rel.length - 3) : rel));
+      final to = File(
+        p.join(docs.path, gz ? rel.substring(0, rel.length - 3) : rel),
+      );
       to.parent.createSync(recursive: true);
       if (gz) {
         to.writeAsBytesSync(gzip.decode(e.readAsBytesSync()));
@@ -113,9 +115,8 @@ void main() {
       }
       await db.close();
     }
-    result['files'] = [
-      for (final e in docs.listSync()) p.basename(e.path),
-    ]..sort();
+    result['files'] = [for (final e in docs.listSync()) p.basename(e.path)]
+      ..sort();
     FlutterSecureStorage.setMockInitialValues({
       for (final e in settings.entries)
         if (!e.key.startsWith('prefs:')) e.key: e.value,
@@ -164,7 +165,11 @@ void main() {
         r['error'] = 'no file under the name this version looks for';
         continue;
       }
-      final before = await openDatabase(path, readOnly: true, singleInstance: false);
+      final before = await openDatabase(
+        path,
+        readOnly: true,
+        singleInstance: false,
+      );
       r['version_before'] = await before.getVersion();
       await before.close();
       try {
@@ -177,7 +182,12 @@ void main() {
         };
         r['messages_read'] = (await db.messagesFor(peer)).length;
         // a user on this version: a message out, one taken back, a group
-        await db.saveMessage(peer, 'out', 'written after going back', msgUid: 'old-1');
+        await db.saveMessage(
+          peer,
+          'out',
+          'written after going back',
+          msgUid: 'old-1',
+        );
         final first = (await db.messagesFor(peer)).first['msg_uid'] as String;
         await db.deleteMessage(first);
         r['deleted'] = first;

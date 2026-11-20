@@ -24,7 +24,8 @@ import 'package:kryfo/polls.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/secure_store.dart';
 import 'package:kryfo/session.dart';
-import 'package:libsignal_protocol_dart/libsignal_protocol_dart.dart' show Curve;
+import 'package:libsignal_protocol_dart/libsignal_protocol_dart.dart'
+    show Curve;
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart';
@@ -213,24 +214,30 @@ void main() {
 
     // the media a chat names, where the app keeps them
     final media = await HaloContainer.everyday.mediaDir();
-    File(p.join(media.path, 'a-6.jpg')).writeAsBytesSync(
-      File(photo).readAsBytesSync(),
-    );
-    File(p.join(media.path, 'a-8.opus')).writeAsBytesSync(
-      List.generate(600, (i) => (i * 7) & 0xff),
-    );
+    File(
+      p.join(media.path, 'a-6.jpg'),
+    ).writeAsBytesSync(File(photo).readAsBytesSync());
+    File(
+      p.join(media.path, 'a-8.opus'),
+    ).writeAsBytesSync(List.generate(600, (i) => (i * 7) & 0xff));
     // a received file sits with the photos, under its message's id
-    File(p.join(media.path, 'a-7.pdf')).writeAsStringSync(
-      '%PDF-1.4\n% kryfo test file\n%%EOF\n',
-    );
-    File(p.join(media.path, 'g-4.jpg')).writeAsBytesSync(
-      File(photo).readAsBytesSync(),
-    );
+    File(
+      p.join(media.path, 'a-7.pdf'),
+    ).writeAsStringSync('%PDF-1.4\n% kryfo test file\n%%EOF\n');
+    File(
+      p.join(media.path, 'g-4.jpg'),
+    ).writeAsBytesSync(File(photo).readAsBytesSync());
 
     // a 1:1 thread with everything a message can carry
     await db.saveMessage(alice, 'out', 'first words', msgUid: 'a-1');
     await db.saveMessage(alice, 'in', 'hello back', msgUid: 'a-2');
-    await db.saveMessage(alice, 'out', 'a reply', msgUid: 'a-3', replyTo: 'a-2');
+    await db.saveMessage(
+      alice,
+      'out',
+      'a reply',
+      msgUid: 'a-3',
+      replyTo: 'a-2',
+    );
     await db.editMessage('a-3', 'a reply, edited');
     await db.queueEdit('a-3', alice, 'a reply, edited');
     await db.setPinned('a-1', true, at: 1700000000000);
@@ -366,9 +373,9 @@ void main() {
       burnSecs: 60,
     );
     final vmedia = await HaloContainer.vault.mediaDir();
-    File(p.join(vmedia.path, 'h-3.jpg')).writeAsBytesSync(
-      File(photo).readAsBytesSync(),
-    );
+    File(
+      p.join(vmedia.path, 'h-3.jpg'),
+    ).writeAsBytesSync(File(photo).readAsBytesSync());
     await vault.saveMessage(
       hush,
       'in',
@@ -432,9 +439,9 @@ void main() {
     }
     tree.sort();
     final kept = await settings();
-    File(p.join(dir.path, 'settings.json')).writeAsStringSync(
-      const JsonEncoder.withIndent('  ').convert(kept),
-    );
+    File(
+      p.join(dir.path, 'settings.json'),
+    ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(kept));
     File(p.join(dir.path, 'expected.json')).writeAsStringSync(
       const JsonEncoder.withIndent('  ').convert({
         'version': version,
@@ -444,7 +451,12 @@ void main() {
         'keys': {'everyday': everydayKey, 'decoy': decoyKey, 'vault': vaultKey},
         'pins': {'app': appPin, 'decoy': decoyPin, 'vault': vaultPin},
         'passphrase': passphrase,
-        'me': {'id': me, 'ed_priv': myEd, 'x_priv': hex(mine.priv), 'x_pub': hex(mine.pub)},
+        'me': {
+          'id': me,
+          'ed_priv': myEd,
+          'x_priv': hex(mine.priv),
+          'x_pub': hex(mine.pub),
+        },
         'alice': {'x_pub': herPub},
         'anchors': anchors,
         'markers': markers,

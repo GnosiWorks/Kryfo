@@ -31,6 +31,7 @@ import 'package:sqflite_sqlcipher/sqflite.dart';
 
 import 'host_engine.dart';
 import 'pin_flow_fakes.dart' show NoBio, StillClock;
+import 'pin_key_fakes.dart' show FakeKeys;
 import 'signal_ls/shim_lib.dart' show shim;
 import 'sqlite_channel.dart';
 
@@ -51,10 +52,7 @@ const _oldPc = 'deadbeefdeadbeefdeadbeefdeadbeef';
 const _dbs = ['everyday', 'decoy', 'vault'];
 // what the folder holds besides the databases: the fixture's own copies of
 // what the app keeps, never sidecars of the host's sqlite
-const _paths = [
-  ('messages', 'media_path'),
-  ('messages', 'file_path'),
-];
+const _paths = [('messages', 'media_path'), ('messages', 'file_path')];
 
 class _Engine implements HaloEngine {
   final restored = <(String, String)>[];
@@ -200,7 +198,8 @@ Uint8List _bytes(String hex) => Uint8List.fromList([
 ]);
 
 // every text a file holds, for the scan: the bytes as utf8, loosely
-String _textOf(File f) => utf8.decode(f.readAsBytesSync(), allowMalformed: true);
+String _textOf(File f) =>
+    utf8.decode(f.readAsBytesSync(), allowMalformed: true);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -213,11 +212,8 @@ void main() {
 
   // a database file of the fixture as it lay, read and never written, with
   // its paths moved to where this test keeps the folder
-  Future<Database> rawOf(String path) => openDatabase(
-    path,
-    readOnly: true,
-    singleInstance: false,
-  );
+  Future<Database> rawOf(String path) =>
+      openDatabase(path, readOnly: true, singleInstance: false);
 
   // the fixture's folder, as the phone left it, under this test's documents.
   // a phone's documents never move: its paths are moved here once, before
@@ -229,7 +225,9 @@ void main() {
       final rel = p.relative(e.path, from: from.path);
       // the databases are kept packed: mostly empty pages
       final gz = rel.endsWith('.db.gz');
-      final to = File(p.join(docs.path, gz ? rel.substring(0, rel.length - 3) : rel));
+      final to = File(
+        p.join(docs.path, gz ? rel.substring(0, rel.length - 3) : rel),
+      );
       to.parent.createSync(recursive: true);
       if (gz) {
         to.writeAsBytesSync(gzip.decode(e.readAsBytesSync()));
@@ -326,7 +324,10 @@ void main() {
     const dir = 'test/fixtures/upgrade_064';
     final on = '$dir/on_${back.replaceAll('.', '')}';
     if (!File('$on/result.json').existsSync()) {
-      test('0.6.4 on $back has its fixture', () => fail('$on: run open_newer.sh'));
+      test(
+        '0.6.4 on $back has its fixture',
+        () => fail('$on: run open_newer.sh'),
+      );
       continue;
     }
     final f = _Fixture('0.6.4', dir);
@@ -337,9 +338,9 @@ void main() {
         // the databases as the older version left them
         for (final e in Directory('$on/back').listSync()) {
           final name = p.basename(e.path).replaceAll('.gz', '');
-          File(p.join(docs.path, name)).writeAsBytesSync(
-            gzip.decode((e as File).readAsBytesSync()),
-          );
+          File(
+            p.join(docs.path, name),
+          ).writeAsBytesSync(gzip.decode((e as File).readAsBytesSync()));
         }
         _keep(f.settings);
       });
@@ -374,9 +375,13 @@ void main() {
           final again = await start(f, name);
           final raw2 = await again.open();
           expect(
-            sql!.said.sublist(from).where(
-              (s) => RegExp(r'^\s*(ALTER|UPDATE|INSERT|DELETE|DROP)').hasMatch(s),
-            ),
+            sql!.said
+                .sublist(from)
+                .where(
+                  (s) => RegExp(
+                    r'^\s*(ALTER|CREATE|UPDATE|INSERT|DELETE|DROP)',
+                  ).hasMatch(s),
+                ),
             isEmpty,
           );
           expect(await _rows(raw2), rows);
@@ -397,7 +402,10 @@ void main() {
         );
         expect(orphans, isEmpty);
         final group = [
-          for (final r in await raw.query('messages', where: 'group_id IS NOT NULL'))
+          for (final r in await raw.query(
+            'messages',
+            where: 'group_id IS NOT NULL',
+          ))
             r['plaintext'],
         ];
         expect(group, contains('group after going back'));
@@ -423,10 +431,7 @@ void main() {
       test('the folder holds what $version wrote', () async {
         if (skip()) return;
         expect(f.expected['version'], version);
-        expect(
-          f.expected['schema'],
-          {'0.5.3': 85, '0.6.0': 96}[version] ?? 98,
-        );
+        expect(f.expected['schema'], {'0.5.3': 85, '0.6.0': 96}[version] ?? 98);
         final old = await rawOf(p.join(docs.path, 'halo.db'));
         expect(await old.getVersion(), f.expected['schema']);
         final n = await old.rawQuery('SELECT COUNT(*) AS n FROM messages');
@@ -476,7 +481,11 @@ void main() {
               .replaceAll('/media_v/', '/media_k3/')
               .replaceAll('/media_d/', '/media_k2/');
           for (final t in before.keys) {
-            expect(after[t], [for (final r in before[t]!) moved(r)]..sort(), reason: t);
+            expect(
+              after[t],
+              [for (final r in before[t]!) moved(r)]..sort(),
+              reason: t,
+            );
           }
           await db.close();
         });
@@ -496,7 +505,7 @@ void main() {
           expect(
             said.where(
               (s) => RegExp(
-                r'^\s*(ALTER|UPDATE|INSERT|DELETE|DROP|REPLACE)',
+                r'^\s*(ALTER|CREATE|UPDATE|INSERT|DELETE|DROP|REPLACE)',
               ).hasMatch(s),
             ),
             isEmpty,
@@ -595,52 +604,137 @@ void main() {
         );
       });
 
-      test('the pins open what they opened on $version, and only that', () async {
-        if (skip(engine: true)) return;
-        LockState lock() => LockState(
-          engine: FfiPinEngine(),
-          clock: StillClock(),
-          bio: NoBio(),
-          revealAfter: Duration.zero,
-        );
-        // the app's start moves the names from before first
-        await moveToNumberedNames(docs.path);
-        // the app has the decoy's session up by the time a pin is typed
-        decoyReady = true;
-        addTearDown(() => decoyReady = false);
-        final s = lock();
-        await s.load();
-        expect(s.enabled, isTrue);
-        expect(s.decoySet, isTrue);
-        final got = <(PinResult, String?)>[];
-        s.onOutcome = (r, {vaultKey}) async => got.add((r, vaultKey));
-        expect(await s.verifyPin('9999'), PinResult.invalid);
-        expect(await s.verifyPin(f.pins['app']!), PinResult.normal);
-        expect(await s.verifyPin(f.pins['decoy']!), PinResult.decoy);
-        expect(await s.verifyPin(f.pins['vault']!), PinResult.vault);
-        expect(got.map((g) => g.$1), [
-          PinResult.normal,
-          PinResult.decoy,
-          PinResult.vault,
-        ]);
-        // only the hidden chats' pin hands out their key
-        expect(got[0].$2, isNull);
-        expect(got[1].$2, isNull);
-        expect(got[2].$2, f.vaultKey);
-        // and nothing in storage says it
-        final st = await secureStore.readAll();
-        for (final e in st.entries) {
-          expect(e.value.toLowerCase(), isNot(contains(f.vaultKey)), reason: e.key);
-        }
-        // the vault opens on that key, and holds its chat
-        final vault = HaloDb.withKey(HaloContainer.vault, got[2].$2!);
-        await vault.open();
-        expect(
-          [for (final r in await vault.messagesFor(_hush)) r['plaintext']],
-          containsAll(['only here', 'and back']),
-        );
-        await vault.close();
-      });
+      test(
+        'the start reads the route as $version left it, twice the same',
+        () async {
+          if (skip()) return;
+          final a = AppState();
+          await a.loadSendMode();
+          expect(a.sendMode, 'balanced');
+          final kept = await secureStore.readAll();
+          expect(kept['send_mode'], 'balanced');
+          // relay before 0.6 hears of the merge once; a 0.6 phone saw it
+          expect(
+            kept['route_merge_note'],
+            version == '0.5.3' ? 'due' : f.settings['route_merge_note'],
+          );
+          final b = AppState();
+          await b.loadSendMode();
+          expect(b.sendMode, 'balanced');
+          expect(await secureStore.readAll(), kept);
+          // no words of any chat in the key store or the prefs
+          final prefs = await SharedPreferences.getInstance();
+          final all = jsonEncode({
+            ...kept,
+            for (final k in prefs.getKeys()) k: '${prefs.get(k)}',
+          });
+          for (final w in f.markers) {
+            expect(all, isNot(contains(w)), reason: w);
+          }
+        },
+      );
+
+      test(
+        'the pins open what they opened on $version, and only that',
+        () async {
+          if (skip(engine: true)) return;
+          LockState lock() => LockState(
+            engine: FfiPinEngine(),
+            clock: StillClock(),
+            bio: NoBio(),
+            revealAfter: Duration.zero,
+          );
+          // the app's start moves the names from before first
+          await moveToNumberedNames(docs.path);
+          // the app has the decoy's session up by the time a pin is typed
+          decoyReady = true;
+          addTearDown(() => decoyReady = false);
+          final s = lock();
+          await s.load();
+          expect(s.enabled, isTrue);
+          expect(s.decoySet, isTrue);
+          final got = <(PinResult, String?)>[];
+          s.onOutcome = (r, {vaultKey}) async => got.add((r, vaultKey));
+          expect(await s.verifyPin('9999'), PinResult.invalid);
+          expect(await s.verifyPin(f.pins['app']!), PinResult.normal);
+          expect(await s.verifyPin(f.pins['decoy']!), PinResult.decoy);
+          expect(await s.verifyPin(f.pins['vault']!), PinResult.vault);
+          expect(got.map((g) => g.$1), [
+            PinResult.normal,
+            PinResult.decoy,
+            PinResult.vault,
+          ]);
+          // only the hidden chats' pin hands out their key
+          expect(got[0].$2, isNull);
+          expect(got[1].$2, isNull);
+          expect(got[2].$2, f.vaultKey);
+          // and nothing in storage says it
+          final st = await secureStore.readAll();
+          for (final e in st.entries) {
+            expect(
+              e.value.toLowerCase(),
+              isNot(contains(f.vaultKey)),
+              reason: e.key,
+            );
+          }
+          // the vault opens on that key, and holds its chat
+          final vault = HaloDb.withKey(HaloContainer.vault, got[2].$2!);
+          await vault.open();
+          expect([
+            for (final r in await vault.messagesFor(_hush)) r['plaintext'],
+          ], containsAll(['only here', 'and back']));
+          await vault.close();
+        },
+      );
+
+      test(
+        'on a phone with a pin key the $version table moves under it, '
+        'and every pin still opens what it opened, after a start too',
+        () async {
+          if (skip(engine: true)) return;
+          await moveToNumberedNames(docs.path);
+          decoyReady = true;
+          addTearDown(() => decoyReady = false);
+          final keys = FakeKeys();
+          Future<List<(PinResult, String?)>> round() async {
+            final s = LockState(
+              engine: FfiPinEngine(),
+              clock: StillClock(),
+              bio: NoBio(),
+              keys: keys,
+              revealAfter: Duration.zero,
+            );
+            await s.load();
+            final got = <(PinResult, String?)>[];
+            s.onOutcome = (r, {vaultKey}) async => got.add((r, vaultKey));
+            expect(await s.verifyPin('9999'), PinResult.invalid);
+            for (final pin in ['app', 'decoy', 'vault']) {
+              await s.verifyPin(f.pins[pin]!);
+            }
+            // a move under the key runs after the screen opens
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            return got;
+          }
+
+          final want = [
+            (PinResult.normal, null),
+            (PinResult.decoy, null),
+            (PinResult.vault, f.vaultKey),
+          ];
+          expect(await round(), want);
+          final table =
+              jsonDecode((await secureStore.read(key: 'halo.lock.table'))!)
+                  as Map;
+          // the entries went under the pin key as they opened
+          expect(table['v'], 3);
+          expect(await round(), want);
+          // what moved stays moved, and the next start reads it the same
+          final again =
+              jsonDecode((await secureStore.read(key: 'halo.lock.table'))!)
+                  as Map;
+          expect(again['v'], table['v']);
+        },
+      );
 
       test('nothing of the hidden chats or the everyday side shows where it '
           'should not', () async {
@@ -658,7 +752,14 @@ void main() {
         expect(everyday, isNot(contains('only here')));
         expect(everyday, isNot(contains('and back')));
         // the decoy holds none of the everyday side
-        for (final w in ['first words', 'Alice', 'Climbing', _alice, _me, 'Work laptop']) {
+        for (final w in [
+          'first words',
+          'Alice',
+          'Climbing',
+          _alice,
+          _me,
+          'Work laptop',
+        ]) {
           expect(decoy, isNot(contains(w)), reason: w);
         }
         expect(decoy, contains('decoy small talk'));
@@ -714,7 +815,11 @@ void main() {
           xPrivBytes: _bytes(me['x_priv'] as String),
         );
         final w = base64Decode(f.expected['in_flight'] as String);
-        final plain = await s.open(_alice, w[0], Uint8List.fromList(w.sublist(1)));
+        final plain = await s.open(
+          _alice,
+          w[0],
+          Uint8List.fromList(w.sublist(1)),
+        );
         expect(utf8.decode(plain), contains('sent before the update'));
         // and the chat goes on from here
         expect(await s.encryptTo(_alice, 'after the update'), isNotEmpty);
@@ -754,7 +859,10 @@ void main() {
           final at = p.join(docs.path, 'incoming', name);
           File(at).parent.createSync(recursive: true);
           File('$dir/$name').copySync(at);
-          final peek = await inspectBackupFile(at, f.expected['passphrase'] as String);
+          final peek = await inspectBackupFile(
+            at,
+            f.expected['passphrase'] as String,
+          );
           expect(peek.haloId, _me);
           expect(peek.hiddenChats, hidden ? 1 : isNull);
           await restoreBackupFile(
@@ -779,7 +887,9 @@ void main() {
           // of the phone the backup came from (upgrade_findings_test.dart)
           final photo = msgs['a-6']!['media_path'] as String;
           expect(
-            File(p.join(docs.path, 'media', p.basename(photo))).readAsBytesSync(),
+            File(
+              p.join(docs.path, 'media', p.basename(photo)),
+            ).readAsBytesSync(),
             File('test/fixtures/photo_512.jpg').readAsBytesSync(),
           );
           final s = await secureStore.readAll();
@@ -801,7 +911,8 @@ void main() {
           // the picked copy and the stage are no place for words
           for (final e in docs.listSync(recursive: true)) {
             if (e is! File || e.path == at) continue;
-            if (RegExp(r'\.db(-wal|-shm|-journal)?$').hasMatch(e.path)) continue;
+            final db = RegExp(r'\.db(-wal|-shm|-journal)?$');
+            if (db.hasMatch(e.path)) continue;
             final text = _textOf(e);
             for (final w in f.markers) {
               expect(text, isNot(contains(w)), reason: '${e.path} holds "$w"');
@@ -818,13 +929,15 @@ void main() {
             expect(await lock.verifyPin('864200'), PinResult.vault);
             final vault = HaloDb.withKey(HaloContainer.vault, key!);
             await vault.open();
-            expect(
-              [for (final r in await vault.messagesFor(_hush)) r['plaintext']],
-              containsAll(['only here', 'and back']),
-            );
+            expect([
+              for (final r in await vault.messagesFor(_hush)) r['plaintext'],
+            ], containsAll(['only here', 'and back']));
             await vault.close();
           } else {
-            expect(File(await HaloContainer.vault.dbPath()).existsSync(), isFalse);
+            expect(
+              File(await HaloContainer.vault.dbPath()).existsSync(),
+              isFalse,
+            );
           }
           await restart.close();
         });

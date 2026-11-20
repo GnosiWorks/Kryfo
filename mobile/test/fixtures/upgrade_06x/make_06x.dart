@@ -193,14 +193,24 @@ void main() {
     // alice: a session opened from her card, a few turns, and one message
     // of hers still on the relay when the phone updates
     final ss = SignalSession(shim);
-    await ss.bootstrap(database: raw, xPubBytes: mine.pub, xPrivBytes: mine.priv);
+    await ss.bootstrap(
+      database: raw,
+      xPubBytes: mine.pub,
+      xPrivBytes: mine.priv,
+    );
     final her = Phone();
     final herS = await her.openLs();
-    await ss.processBundle(alice, lsBundleOf(shim!, await herS.makeBundleB64()));
+    await ss.processBundle(
+      alice,
+      lsBundleOf(shim!, await herS.makeBundleB64()),
+    );
     final mePhone = Phone.of(mine, MemDb())..ls = ss;
     for (var i = 0; i < 2; i++) {
       expect(await her.read(me, await mePhone.seal(alice, 'on $i')), 'on $i');
-      expect(await mePhone.read(alice, await her.seal(me, 'back $i')), 'back $i');
+      expect(
+        await mePhone.read(alice, await her.seal(me, 'back $i')),
+        'back $i',
+      );
     }
     final inFlight = await her.seal(me, 'sent before the update');
 
@@ -224,24 +234,30 @@ void main() {
 
     // the media a chat names, where the app keeps them
     final media = await HaloContainer.everyday.mediaDir();
-    File(p.join(media.path, 'a-6.jpg')).writeAsBytesSync(
-      File(photo).readAsBytesSync(),
-    );
-    File(p.join(media.path, 'a-8.opus')).writeAsBytesSync(
-      List.generate(600, (i) => (i * 7) & 0xff),
-    );
+    File(
+      p.join(media.path, 'a-6.jpg'),
+    ).writeAsBytesSync(File(photo).readAsBytesSync());
+    File(
+      p.join(media.path, 'a-8.opus'),
+    ).writeAsBytesSync(List.generate(600, (i) => (i * 7) & 0xff));
     // a received file sits with the photos, under its message's id
-    File(p.join(media.path, 'a-7.pdf')).writeAsStringSync(
-      '%PDF-1.4\n% kryfo test file\n%%EOF\n',
-    );
-    File(p.join(media.path, 'g-4.jpg')).writeAsBytesSync(
-      File(photo).readAsBytesSync(),
-    );
+    File(
+      p.join(media.path, 'a-7.pdf'),
+    ).writeAsStringSync('%PDF-1.4\n% kryfo test file\n%%EOF\n');
+    File(
+      p.join(media.path, 'g-4.jpg'),
+    ).writeAsBytesSync(File(photo).readAsBytesSync());
 
     // a 1:1 thread with everything a message can carry
     await db.saveMessage(alice, 'out', 'first words', msgUid: 'a-1');
     await db.saveMessage(alice, 'in', 'hello back', msgUid: 'a-2');
-    await db.saveMessage(alice, 'out', 'a reply', msgUid: 'a-3', replyTo: 'a-2');
+    await db.saveMessage(
+      alice,
+      'out',
+      'a reply',
+      msgUid: 'a-3',
+      replyTo: 'a-2',
+    );
     await db.editMessage('a-3', 'a reply, edited');
     await db.queueEdit('a-3', alice, 'a reply, edited');
     await db.setPinned('a-1', true, at: 1700000000000);
@@ -386,7 +402,11 @@ void main() {
     await tr.keep(
       alice,
       'a-2',
-      KeptTranslation(KeptTranslation.hashOf('hello back'), 'en:de', 'hallo zurück'),
+      KeptTranslation(
+        KeptTranslation.hashOf('hello back'),
+        'en:de',
+        'hallo zurück',
+      ),
       'hello back',
     );
 
@@ -420,9 +440,9 @@ void main() {
       burnSecs: 60,
     );
     final vmedia = await HaloContainer.vault.mediaDir();
-    File(p.join(vmedia.path, 'h-3.jpg')).writeAsBytesSync(
-      File(photo).readAsBytesSync(),
-    );
+    File(
+      p.join(vmedia.path, 'h-3.jpg'),
+    ).writeAsBytesSync(File(photo).readAsBytesSync());
     await vault.saveMessage(
       hush,
       'in',
@@ -486,9 +506,9 @@ void main() {
     }
     tree.sort();
     final kept = await settings();
-    File(p.join(dir.path, 'settings.json')).writeAsStringSync(
-      const JsonEncoder.withIndent('  ').convert(kept),
-    );
+    File(
+      p.join(dir.path, 'settings.json'),
+    ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(kept));
     File(p.join(dir.path, 'expected.json')).writeAsStringSync(
       const JsonEncoder.withIndent('  ').convert({
         'version': version,
@@ -498,7 +518,12 @@ void main() {
         'keys': {'everyday': everydayKey, 'decoy': decoyKey, 'vault': vaultKey},
         'pins': {'app': appPin, 'decoy': decoyPin, 'vault': vaultPin},
         'passphrase': passphrase,
-        'me': {'id': me, 'ed_priv': myEd, 'x_priv': hex(mine.priv), 'x_pub': hex(mine.pub)},
+        'me': {
+          'id': me,
+          'ed_priv': myEd,
+          'x_priv': hex(mine.priv),
+          'x_pub': hex(mine.pub),
+        },
         'alice': {'x_pub': hex(her.keys.pub)},
         'in_flight': inFlight,
         'anchors': anchors,
