@@ -64,6 +64,7 @@ Future<void> shredPreLinkOnion() async {
   } catch (e) {
     dlog('linked: the old onion key not shredded (${e.runtimeType})');
   }
+  await dropSealedOnion();
 }
 
 /// where the devices page reads from, for the session open now. the
