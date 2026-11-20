@@ -11155,6 +11155,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name đã cố xóa hơn $count tin nhắn của bạn trong một giờ. Nếu đó không phải bạn, hãy gỡ thiết bị đó.';
+  }
+
+  @override
   String get fileViewInKryfo => 'Xem trong Kryfo';
 
   @override

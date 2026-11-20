@@ -200,6 +200,13 @@ void main() {
     expect(many.title, l10n.devicesManyAnswersNotice);
     expect(many.line, contains('Desk'));
     expect(many.line, contains('120'));
+    // a computer that deleted too many of my messages on the phone
+    final dels = linkNoticeWords([
+      (name: 'Lap', at: at, why: null),
+      (name: 'Desk', at: at, why: 'deletes'),
+    ], _now);
+    expect(dels.title, l10n.devicesManyAnswersNotice);
+    expect(dels.line, l10n.devicesManyDeletesLine('Desk', '500'));
   });
 
   test('use comes in four steps, never a time', () {

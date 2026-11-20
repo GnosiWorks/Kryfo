@@ -11203,6 +11203,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name خواست در یک ساعت بیش از $count پیام شما را پاک کند. اگر شما نبودید، آن را بردارید.';
+  }
+
+  @override
   String get fileViewInKryfo => 'دیدن در Kryfo';
 
   @override

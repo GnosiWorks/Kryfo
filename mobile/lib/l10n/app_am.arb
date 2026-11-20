@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "ፋይሎችን ከስልክዎ ይላኩ።",
   "devicesManyAnswersNotice": "ኮምፒውተርዎን ያረጋግጡ",
   "devicesManyAnswersLine": "{name} በአንድ ሰዓት ውስጥ ከ{count} በላይ መልሶችን ለመላክ ሞክሯል። እርስዎ ካልነበሩ ያስወግዱት።",
+  "devicesManyDeletesLine": "{name} በአንድ ሰዓት ውስጥ ከ{count} በላይ መልእክቶችዎን ለመሰረዝ ሞክሯል። እርስዎ ካልነበሩ ያስወግዱት።",
   "fileViewInKryfo": "በKryfo ውስጥ እይ",
   "fileOpenWith": "በ… ክፈት",
   "fileOpenWithNote": "ሌላኛው መተግበሪያ ይህን ፋይል ማየት ይችላል። እስከዚያ Kryfo ተመስጥሮ ያቆየዋል።",

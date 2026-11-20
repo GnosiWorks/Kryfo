@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "Файли надсилай з телефона.",
   "devicesManyAnswersNotice": "Перевір свій комп’ютер",
   "devicesManyAnswersLine": "{name} намагався надіслати понад {count} відповідей за годину. Якщо це був не ти, видали цей пристрій.",
+  "devicesManyDeletesLine": "{name} намагався видалити понад {count} твоїх повідомлень за годину. Якщо це був не ти, видали цей пристрій.",
   "fileViewInKryfo": "Відкрити в Kryfo",
   "fileOpenWith": "Відкрити в…",
   "fileOpenWithNote": "Інший застосунок побачить цей файл. Доти Kryfo зберігає його зашифрованим.",

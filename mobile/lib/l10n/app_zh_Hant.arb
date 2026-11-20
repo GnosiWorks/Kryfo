@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "請在手機上傳送檔案。",
   "devicesManyAnswersNotice": "檢查一下你的電腦",
   "devicesManyAnswersLine": "{name} 在一小時內試圖傳送超過 {count} 則回覆。如果不是你，請移除它。",
+  "devicesManyDeletesLine": "{name} 在一小時內試圖刪除你超過 {count} 則訊息。如果不是你，請移除它。",
   "fileViewInKryfo": "在 Kryfo 中檢視",
   "fileOpenWith": "開啟方式…",
   "fileOpenWithNote": "其他 App 可以看到此檔案。在那之前，Kryfo 會一直加密保存它。",

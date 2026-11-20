@@ -11159,6 +11159,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$nameが1時間に$count件を超えるメッセージを削除しようとしました。あなたでなければ、外してください。';
+  }
+
+  @override
   String get fileViewInKryfo => 'Kryfoで見る';
 
   @override

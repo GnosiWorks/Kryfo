@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "أرسل الملفات من هاتفك.",
   "devicesManyAnswersNotice": "تحقّق من حاسوبك",
   "devicesManyAnswersLine": "حاول {name} إرسال أكثر من {count} ردًّا خلال ساعة. إن لم تكن أنت، فأزِله.",
+  "devicesManyDeletesLine": "حاول {name} حذف أكثر من {count} من رسائلك خلال ساعة. إن لم تكن أنت، فأزِله.",
   "fileViewInKryfo": "عرض في Kryfo",
   "fileOpenWith": "فتح باستخدام…",
   "fileOpenWithNote": "يمكن للتطبيق الآخر رؤية هذا الملف. يبقيه Kryfo مشفّرًا حتى ذلك الحين.",

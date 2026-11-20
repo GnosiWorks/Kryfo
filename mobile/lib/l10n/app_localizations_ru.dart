@@ -11347,6 +11347,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name пытался удалить больше $count твоих сообщений за час. Если это был не ты, удали это устройство.';
+  }
+
+  @override
   String get fileViewInKryfo => 'Открыть в Kryfo';
 
   @override

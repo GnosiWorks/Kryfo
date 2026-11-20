@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "Kirim file dari ponselmu.",
   "devicesManyAnswersNotice": "Periksa komputermu",
   "devicesManyAnswersLine": "{name} mencoba mengirim lebih dari {count} balasan dalam satu jam. Kalau itu bukan kamu, hapus perangkat itu.",
+  "devicesManyDeletesLine": "{name} mencoba menghapus lebih dari {count} pesanmu dalam satu jam. Kalau itu bukan kamu, hapus perangkat itu.",
   "fileViewInKryfo": "Lihat di Kryfo",
   "fileOpenWith": "Buka dengan…",
   "fileOpenWithNote": "Aplikasi lain bisa melihat file ini. Sampai saat itu Kryfo menyimpannya terenkripsi.",

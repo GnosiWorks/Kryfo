@@ -11155,6 +11155,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name 在一小时内试图删除你超过 $count 条消息。如果不是你，请移除它。';
+  }
+
+  @override
   String get fileViewInKryfo => '在 Kryfo 中查看';
 
   @override
@@ -22981,6 +22986,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String devicesManyAnswersLine(String name, String count) {
     return '$name 在一小時內試圖傳送超過 $count 則回覆。如果不是你，請移除它。';
+  }
+
+  @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name 在一小時內試圖刪除你超過 $count 則訊息。如果不是你，請移除它。';
   }
 
   @override

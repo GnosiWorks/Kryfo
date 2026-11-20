@@ -11159,6 +11159,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name 기기가 한 시간에 $count개가 넘는 메시지를 삭제하려고 했어요. 내가 한 게 아니라면 제거하세요.';
+  }
+
+  @override
   String get fileViewInKryfo => 'Kryfo에서 보기';
 
   @override

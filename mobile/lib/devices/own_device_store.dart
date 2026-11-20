@@ -484,6 +484,81 @@ const _kUnknownDeviceSeen = 'seen:unknown_device';
 /// answers in an hour than it sends (devices_answer_app.dart), by its uid
 const kManyAnswersNoticeMark = 'alarm:many_answers';
 
+/// the mark the phone keeps for a computer that deleted more of my
+/// messages in an hour than the phone takes, by its uid
+const kManyDeletesNoticeMark = 'alarm:many_deletes';
+
+/// the most of my messages one linked device deletes on my phone in an
+/// hour: past it the phone keeps them and says so, so a stolen computer
+/// still on my list cannot empty my chats unseen
+const kOwnDeletesAnHour = 500;
+
+/// [n] more deletes from [from] this hour, or none past the cap: read and
+/// written in one go, so two ops at once cannot both take the last places
+Future<bool> ownDeletesCounted(
+  Database db,
+  ({int id, String key}) from,
+  int n,
+  int now,
+) async {
+  if (n <= 0) return true;
+  final k = 'own_dels:${from.id}:${from.key}';
+  return db.transaction((t) async {
+    final r = await t.query(
+      'signal_meta',
+      columns: ['v'],
+      where: 'k = ?',
+      whereArgs: [k],
+      limit: 1,
+    );
+    // [at, how many] for each op this hour
+    var had = <List<int>>[];
+    if (r.isNotEmpty) {
+      try {
+        had = [
+          for (final x in jsonDecode(r.first['v'] as String) as List)
+            if (x is List &&
+                x.length == 2 &&
+                x[0] is int &&
+                x[1] is int &&
+                x[0] as int <= now &&
+                now - (x[0] as int) < 3600000)
+              [x[0] as int, x[1] as int],
+        ];
+      } catch (_) {
+        // a count that does not read starts again
+      }
+    }
+    final used = had.fold<int>(0, (s, x) => s + x[1]);
+    if (used + n > kOwnDeletesAnHour) return false;
+    had.add([now, n]);
+    await t.insert('signal_meta', {
+      'k': k,
+      'v': jsonEncode(had),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    return true;
+  });
+}
+
+/// a device of mine past its deletes: the devices notice on the home, once
+Future<void> ownManyDeletes(
+  Database db,
+  int ident,
+  ({int id, String key}) from,
+  int at,
+) async {
+  final uids = await ownDevicesWithKeys(db, ident, [from]);
+  if (uids.isEmpty) return;
+  await db.insert('dev_marks', {
+    'ident': ident,
+    'peer': '',
+    'kind': kManyDeletesNoticeMark,
+    'key': uids.first,
+    'at': at,
+  }, conflictAlgorithm: ConflictAlgorithm.ignore);
+  await readLinkNotices(db);
+}
+
 /// the notices not opened yet, read into [linkNotices]: a device another
 /// copy of my phone linked first, then the devices that went, then the
 /// ones linked, oldest first in each
@@ -492,8 +567,8 @@ Future<List<LinkNotice>> readLinkNotices(DatabaseExecutor db) async {
   // that handed the developer's phone too many answers, by its name
   final marks = await db.rawQuery(
     'SELECT m.kind, m.key, m.at, o.name FROM dev_marks m LEFT JOIN '
-    'own_devices o ON o.uid = m.key WHERE m.kind IN (?, ?) ORDER BY m.at',
-    [kUnknownDeviceMark, kManyAnswersNoticeMark],
+    'own_devices o ON o.uid = m.key WHERE m.kind IN (?, ?, ?) ORDER BY m.at',
+    [kUnknownDeviceMark, kManyAnswersNoticeMark, kManyDeletesNoticeMark],
   );
   final out = [
     for (final r in marks)
@@ -511,6 +586,14 @@ Future<List<LinkNotice>> readLinkNotices(DatabaseExecutor db) async {
           name: r['name'] as String,
           at: DateTime.fromMillisecondsSinceEpoch(r['at'] as int),
           why: 'answers',
+        ),
+    for (final r in marks)
+      if (r['kind'] == kManyDeletesNoticeMark && r['name'] is String)
+        LinkNotice(
+          uid: 'deletes:${r['key']}',
+          name: r['name'] as String,
+          at: DateTime.fromMillisecondsSinceEpoch(r['at'] as int),
+          why: 'deletes',
         ),
     for (final r in await db.query(
       'own_devices',
@@ -552,8 +635,8 @@ Future<void> openLinkNotices(DatabaseExecutor db) async {
   );
   await db.delete(
     'dev_marks',
-    where: 'kind = ?',
-    whereArgs: [kManyAnswersNoticeMark],
+    where: 'kind IN (?, ?)',
+    whereArgs: [kManyAnswersNoticeMark, kManyDeletesNoticeMark],
   );
   linkNotices.value = const [];
 }

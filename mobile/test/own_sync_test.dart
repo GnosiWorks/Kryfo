@@ -28,6 +28,8 @@ import 'package:kryfo/devices/device_receive.dart';
 import 'package:kryfo/devices/device_send.dart';
 import 'package:kryfo/devices/device_state.dart';
 import 'package:kryfo/devices/own_ask.dart';
+import 'package:kryfo/devices/own_device_store.dart'
+    show kOwnDeletesAnHour, readLinkNotices;
 import 'package:kryfo/devices/own_sync.dart';
 import 'package:kryfo/identities.dart';
 import 'package:kryfo/invites.dart' show bundleBlock;
@@ -764,6 +766,57 @@ void main() {
     const g = 'halo/1:{"u":"u-g","m":"hi all","g":"g1"}';
     await take(_oc('g:g1', g, n: ['hidden-one', 'old-one']));
     expect(w.apply.copies.single.$3, ['hidden-one', 'old-one']);
+  });
+
+  test('my phone takes so many deletes an hour from a device and no more, '
+      'and says so on the devices notice', () async {
+    if (skip()) return;
+    final w = await phone(second: true);
+    final desk = (await w.own.others(kMainIdent)).firstWhere((p) => p.id == 4);
+    await w.db.insert('own_devices', {
+      'uid': 'desk-uid',
+      'name': 'Desk',
+      'linked_at': 1,
+    });
+    await w.db.insert('own_device_keys', {
+      'uid': 'desk-uid',
+      'ident': kMainIdent,
+      'dev_id': 4,
+      'key': desk.key,
+      'reg': desk.reg,
+    });
+    Future<void> take(String f) async =>
+        w.recv.receive(w.deskTag(opener: true), await w.seal(f));
+    List<String> uids(String p, int n) => [for (var i = 0; i < n; i++) '$p$i'];
+    // short ops, each fits an opener: the cap counts uids, not ops
+    const per = 50;
+    var n = 0;
+    for (var k = 0; k < kOwnDeletesAnHour ~/ per; k++) {
+      await take(
+        _op(4, ++n, 'del', 'p:bob-quiet-river', {'u': uids('a$k-', per)}),
+      );
+    }
+    expect(w.apply.ops, hasLength(kOwnDeletesAnHour ~/ per));
+    expect(await w.db.query('dev_marks'), isEmpty);
+    // one more this hour: the phone keeps it, passes nothing on
+    final before = (await w.db.query('dev_out', where: 'own = 1')).length;
+    await take(
+      _op(4, ++n, 'del', 'p:bob-quiet-river', {
+        'u': ['c0'],
+      }),
+    );
+    expect(w.apply.ops, hasLength(kOwnDeletesAnHour ~/ per));
+    expect(await w.db.query('dev_out', where: 'own = 1'), hasLength(before));
+    final notices = await readLinkNotices(w.db);
+    expect([for (final n in notices) (n.name, n.why)], [('Desk', 'deletes')]);
+    // an hour on, it takes them again
+    w.clock += 3600001;
+    await take(
+      _op(4, ++n, 'del', 'p:bob-quiet-river', {
+        'u': ['c0'],
+      }),
+    );
+    expect(w.apply.ops, hasLength(kOwnDeletesAnHour ~/ per + 1));
   });
 
   // linked audit S1: a read, a burn clock or a delete on one computer
