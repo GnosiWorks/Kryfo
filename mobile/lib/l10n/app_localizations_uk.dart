@@ -4045,7 +4045,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pairCodeUnreached => 'Ретранслятори не відповіли. Спробуй трохи згодом.';
 
   @override
-  String get fastRoomsWaitForTor => 'Кімнати, коди з’єднання й перші контакти завжди йдуть через Tor, навіть на режимі «Швидкий». Вони запрацюють, щойно Tor підключиться.';
+  String get fastRoomsWaitForTor => 'Кімнати й коди з’єднання завжди йдуть через Tor, навіть на режимі «Швидкий». Вони запрацюють, щойно Tor підключиться.';
 
   @override
   String get pairCodeFailed => 'Не вийшло. Спробуй ще раз.';

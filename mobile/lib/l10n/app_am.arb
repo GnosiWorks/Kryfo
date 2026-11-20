@@ -1109,7 +1109,7 @@
   "pairCodeNothingThereYetTrying": "ገና ምንም የለም · እንደገና በመሞከር ላይ",
   "pairCodeNothingAtThatCode": "በዚያ ኮድ ምንም የለም። ጊዜው አልፎ ሊሆን ይችላል፣ ወይም ገና አላጋሩትም።",
   "pairCodeUnreached": "አስተላላፊዎቹን መድረስ አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።",
-  "fastRoomsWaitForTor": "ክፍሎች፣ የማጣመሪያ ኮዶች እና የመጀመሪያ ግንኙነቶች ሁልጊዜ በTor ያልፋሉ፣ በፈጣን ላይም ቢሆን። Tor እንደተገናኘ ይሠራሉ።",
+  "fastRoomsWaitForTor": "ክፍሎች እና የማጣመሪያ ኮዶች ሁልጊዜ በTor ያልፋሉ፣ በፈጣን ላይም ቢሆን። Tor እንደተገናኘ ይሠራሉ።",
   "pairCodeFailed": "አልሠራም። እንደገና ይሞክሩ።",
   "pairCodeAddThem": "ያክሏቸው",
   "pairCodeKeyNumber": "የቁልፍ ቁጥር",

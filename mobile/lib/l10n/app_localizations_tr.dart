@@ -3982,7 +3982,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pairCodeUnreached => 'Aktarıcılara ulaşılamadı. Birazdan yeniden dene.';
 
   @override
-  String get fastRoomsWaitForTor => 'Odalar, eşleştirme kodları ve ilk temaslar Hızlı’da da her zaman Tor’dan geçer. Tor bağlanır bağlanmaz çalışırlar.';
+  String get fastRoomsWaitForTor => 'Odalar ve eşleştirme kodları Hızlı’da da her zaman Tor’dan geçer. Tor bağlanır bağlanmaz çalışırlar.';
 
   @override
   String get pairCodeFailed => 'Olmadı. Yeniden dene.';

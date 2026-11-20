@@ -409,6 +409,7 @@ void main() {
       }
       put('nostr_last_dddddddddddddddd', '1799999999');
       put('nostr_seen_dddddddddddddddd', 'ids');
+      put('nostr_walk_dddddddddddddddd', 'wss://r 1791400000 1791300000');
       await restore(out, inDecoy: false);
       final left = {
         for (final f in Directory(docs).listSync())
@@ -491,6 +492,7 @@ void main() {
       newPhone();
       put('nostr_last_dddddddddddddddd', '1799999999');
       put('nostr_seen_dddddddddddddddd', 'ids');
+      put('nostr_walk_dddddddddddddddd', 'wss://r 1791400000 1791300000');
       await restore(out, inDecoy: false);
       expect(engine.restored, ['everyday-ed']);
       expect(

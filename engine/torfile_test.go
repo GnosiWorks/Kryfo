@@ -128,9 +128,10 @@ func TestGifAskRefusesAnAnswerPastTheCap(t *testing.T) {
 // hands over
 func useGifHost(t *testing.T, u string) {
 	t.Helper()
-	old := gifHost
-	gifHost = strings.TrimPrefix(strings.TrimPrefix(u, "http://"), "https://")
-	t.Cleanup(func() { gifHost = old })
+	oldHost, oldScheme := gifHost, gifScheme
+	scheme, host, _ := strings.Cut(u, "://")
+	gifHost, gifScheme = host, scheme
+	t.Cleanup(func() { gifHost, gifScheme = oldHost, oldScheme })
 }
 
 func TestGifCallsGoToOurRelayOnly(t *testing.T) {
@@ -153,5 +154,11 @@ func TestGifCallsGoToOurRelayOnly(t *testing.T) {
 	}
 	if !gifHostOK("https://relay.kryfo.app/gif/v1/m/x") || !gifHostOK("https://RELAY.kryfo.app/gif") {
 		t.Fatal("our gif relay is refused")
+	}
+	// our host without tls is not our gif relay
+	for _, u := range []string{"http://relay.kryfo.app/gif/v1/trending", "ws://relay.kryfo.app/gif", "//relay.kryfo.app/gif"} {
+		if gifHostOK(u) {
+			t.Fatalf("%s taken", u)
+		}
 	}
 }

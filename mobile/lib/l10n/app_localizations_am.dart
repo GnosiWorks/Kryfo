@@ -3981,7 +3981,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pairCodeUnreached => 'አስተላላፊዎቹን መድረስ አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get fastRoomsWaitForTor => 'ክፍሎች፣ የማጣመሪያ ኮዶች እና የመጀመሪያ ግንኙነቶች ሁልጊዜ በTor ያልፋሉ፣ በፈጣን ላይም ቢሆን። Tor እንደተገናኘ ይሠራሉ።';
+  String get fastRoomsWaitForTor => 'ክፍሎች እና የማጣመሪያ ኮዶች ሁልጊዜ በTor ያልፋሉ፣ በፈጣን ላይም ቢሆን። Tor እንደተገናኘ ይሠራሉ።';
 
   @override
   String get pairCodeFailed => 'አልሠራም። እንደገና ይሞክሩ።';

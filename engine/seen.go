@@ -141,6 +141,7 @@ func addressFiles(rcvPk string) (seenPath, lastPath string) {
 // what is still finishing on them
 func dropAddressFiles(rcvPk string) {
 	dropHeard(rcvPk)
+	dropJunk(rcvPk)
 	liveForget(rcvPk)
 	// its batch place stays in the book (batches.go), so it comes back there
 	seenPath, lastPath := addressFiles(rcvPk)
@@ -149,7 +150,7 @@ func dropAddressFiles(rcvPk string) {
 	}
 	seenFileMu.Lock()
 	defer seenFileMu.Unlock()
-	for _, p := range []string{seenPath, seenPath + ".tmp", lastPath, storeLastPath(lastPath, storeSecond), heardFile(rcvPk), heardFile(rcvPk) + ".tmp"} {
+	for _, p := range []string{seenPath, seenPath + ".tmp", lastPath, storeLastPath(lastPath, storeSecond), heardFile(rcvPk), heardFile(rcvPk) + ".tmp", junkFile(rcvPk), junkFile(rcvPk) + ".tmp"} {
 		goneFiles.Store(p, struct{}{})
 		vRemove(p)
 	}

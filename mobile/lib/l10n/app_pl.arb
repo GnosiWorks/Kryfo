@@ -1109,7 +1109,7 @@
   "pairCodeNothingThereYetTrying": "Jeszcze nic · próbuję ponownie",
   "pairCodeNothingAtThatCode": "Pod tym kodem nic nie ma. Mógł już spłonąć albo ta osoba jeszcze go nie udostępniła.",
   "pairCodeUnreached": "Nie udało się dotrzeć do przekaźników. Spróbuj za chwilę.",
-  "fastRoomsWaitForTor": "Pokoje, kody parowania i pierwsze kontakty zawsze idą przez Tor, także w trybie Szybki. Działają, gdy tylko Tor się połączy.",
+  "fastRoomsWaitForTor": "Pokoje i kody parowania zawsze idą przez Tor, także w trybie Szybki. Działają, gdy tylko Tor się połączy.",
   "pairCodeFailed": "Nie zadziałało. Spróbuj ponownie.",
   "pairCodeAddThem": "Dodaj",
   "pairCodeKeyNumber": "Numer klucza",

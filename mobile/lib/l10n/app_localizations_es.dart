@@ -3982,7 +3982,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pairCodeUnreached => 'No se pudo contactar con los repetidores. Inténtalo de nuevo en un momento.';
 
   @override
-  String get fastRoomsWaitForTor => 'Las salas, los códigos de emparejamiento y los primeros contactos siempre pasan por Tor, también en Rápido. Funcionan en cuanto Tor se conecta.';
+  String get fastRoomsWaitForTor => 'Las salas y los códigos de emparejamiento siempre pasan por Tor, también en Rápido. Funcionan en cuanto Tor se conecta.';
 
   @override
   String get pairCodeFailed => 'No ha funcionado. Inténtalo de nuevo.';

@@ -3949,7 +3949,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairCodeUnreached => '릴레이에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get fastRoomsWaitForTor => '방, 페어링 코드, 첫 연락은 빠름 모드에서도 항상 Tor를 거쳐요. Tor가 연결되면 바로 쓸 수 있어요.';
+  String get fastRoomsWaitForTor => '방과 페어링 코드는 빠름 모드에서도 항상 Tor를 거쳐요. Tor가 연결되면 바로 쓸 수 있어요.';
 
   @override
   String get pairCodeFailed => '잘 안 됐어요. 다시 시도해 주세요.';

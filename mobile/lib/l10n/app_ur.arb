@@ -1109,7 +1109,7 @@
   "pairCodeNothingThereYetTrying": "ابھی وہاں کچھ نہیں · دوبارہ کوشش ہو رہی ہے",
   "pairCodeNothingAtThatCode": "اس کوڈ پر کچھ نہیں۔ شاید اس کی مدت ختم ہو گئی، یا انہوں نے ابھی شیئر نہیں کیا۔",
   "pairCodeUnreached": "ریلے تک رسائی نہیں ہوئی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
-  "fastRoomsWaitForTor": "روم، جوڑنے کے کوڈ اور پہلے رابطے ہمیشہ Tor سے جاتے ہیں، تیز موڈ میں بھی۔ Tor جڑتے ہی یہ کام کرتے ہیں۔",
+  "fastRoomsWaitForTor": "روم اور جوڑنے کے کوڈ ہمیشہ Tor سے جاتے ہیں، تیز موڈ میں بھی۔ Tor جڑتے ہی یہ کام کرتے ہیں۔",
   "pairCodeFailed": "یہ نہیں ہوا۔ دوبارہ کوشش کریں۔",
   "pairCodeAddThem": "شامل کریں",
   "pairCodeKeyNumber": "کلید نمبر",

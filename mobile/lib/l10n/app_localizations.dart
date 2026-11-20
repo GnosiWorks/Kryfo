@@ -6790,10 +6790,10 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach the relays. Try again in a moment.'**
   String get pairCodeUnreached;
 
-  /// widgets/pair_join.dart, screens/room_create_sheet.dart, screens/room_preview_sheet.dart: on the Fast route (settingsFast) while Tor is not connected: burner rooms, pair codes and first contacts always go through Tor, so they wait for it
+  /// widgets/pair_join.dart, screens/room_create_sheet.dart, screens/room_preview_sheet.dart, app/shell.dart (the Add someone sheet, whose field takes room links): on the Fast route (settingsFast) while Tor is not connected: burner rooms and pair codes always go through Tor, so they wait for it. adding a contact on Fast does not use Tor
   ///
   /// In en, this message translates to:
-  /// **'Rooms, pairing codes and first contacts always go through Tor, also on Fast. They work as soon as Tor connects.'**
+  /// **'Rooms and pairing codes always go through Tor, also on Fast. They work as soon as Tor connects.'**
   String get fastRoomsWaitForTor;
 
   /// widgets/pair_join.dart, widgets/pair_code_panel.dart: sharing or looking up a pairing code failed for another reason

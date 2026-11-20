@@ -1109,7 +1109,7 @@
   "pairCodeNothingThereYetTrying": "এখনও কিছু নেই · আবার চেষ্টা হচ্ছে",
   "pairCodeNothingAtThatCode": "এই কোডে কিছু নেই। হয়তো এটি মুছে গেছে, অথবা তাঁরা এখনও শেয়ার করেননি।",
   "pairCodeUnreached": "রিলেতে পৌঁছানো গেল না। একটু পরে আবার চেষ্টা করুন।",
-  "fastRoomsWaitForTor": "রুম, পেয়ারিং কোড আর প্রথম যোগাযোগ সবসময় Tor দিয়েই যায়, দ্রুত মোডেও। Tor যুক্ত হলেই এগুলো কাজ করে।",
+  "fastRoomsWaitForTor": "রুম আর পেয়ারিং কোড সবসময় Tor দিয়েই যায়, দ্রুত মোডেও। Tor যুক্ত হলেই এগুলো কাজ করে।",
   "pairCodeFailed": "হলো না। আবার চেষ্টা করুন।",
   "pairCodeAddThem": "যোগ করুন",
   "pairCodeKeyNumber": "চাবির নম্বর",

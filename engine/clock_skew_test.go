@@ -80,9 +80,10 @@ func TestClockSkewIsNoCensor(t *testing.T) {
 	}
 }
 
-// the error go's tls gives for a server's certificate, valid from an hour
-// ago for ninety days, when this side's clock says [at]: a real handshake
-func certErrAt(t *testing.T, at time.Time) error {
+// the error go's tls gives for [host]'s own certificate, valid from an hour
+// ago for ninety days and trusted here, when this side's clock says [at]:
+// a real handshake
+func certErrAt(t *testing.T, host string, at time.Time, more ...string) error {
 	t.Helper()
 	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
@@ -91,8 +92,8 @@ func certErrAt(t *testing.T, at time.Time) error {
 	now := time.Now()
 	tmpl := &x509.Certificate{
 		SerialNumber:          big.NewInt(1),
-		Subject:               pkix.Name{CommonName: "relay.example.org"},
-		DNSNames:              []string{"relay.example.org"},
+		Subject:               pkix.Name{CommonName: host},
+		DNSNames:              append([]string{host}, more...),
 		IPAddresses:           []net.IP{net.IPv4(127, 0, 0, 1)},
 		NotBefore:             now.Add(-time.Hour),
 		NotAfter:              now.Add(90 * 24 * time.Hour),
@@ -112,6 +113,7 @@ func certErrAt(t *testing.T, at time.Time) error {
 	defer srv.Close()
 	roots := x509.NewCertPool()
 	roots.AddCert(cert)
+	trustForClock(t, cert)
 	c := &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{
 		RootCAs: roots,
 		Time:    func() time.Time { return at },
@@ -123,19 +125,38 @@ func certErrAt(t *testing.T, at time.Time) error {
 	return err
 }
 
+// the clock check trusts c, as the phone trusts the servers' real roots
+func trustForClock(t *testing.T, c *x509.Certificate) {
+	t.Helper()
+	old := clockRoots
+	if clockRoots == nil {
+		clockRoots = x509.NewCertPool()
+	}
+	clockRoots.AddCert(c)
+	t.Cleanup(func() { clockRoots = old })
+}
+
 func TestClockSkewFromCertificates(t *testing.T) {
 	resetClockSeen()
 	t.Cleanup(resetClockSeen)
-	early := certErrAt(t, time.Now().Add(-7*24*time.Hour))
-	late := certErrAt(t, time.Now().Add(400*24*time.Hour))
-	if f := certDateFault(early); f != "early" {
+	early := certErrAt(t, "relay.example.org", time.Now().Add(-7*24*time.Hour))
+	late := certErrAt(t, "relay.example.org", time.Now().Add(400*24*time.Hour))
+	if f, _ := certDateFault(early, "relay.example.org"); f != "early" {
 		t.Fatalf("early: %q from %v", f, early)
 	}
-	if f := certDateFault(late); f != "late" {
+	if f, _ := certDateFault(late, "relay.example.org"); f != "late" {
 		t.Fatalf("late: %q from %v", f, late)
 	}
-	if f := certDateFault(errors.New("dial tcp: connection refused")); f != "" {
+	// the server's own certificate, asked for under another name
+	if f, _ := certDateFault(late, "relay2.example.net"); f != "" {
+		t.Fatalf("a certificate for another name read as %q", f)
+	}
+	if f, _ := certDateFault(errors.New("dial tcp: connection refused"), "relay.example.org"); f != "" {
 		t.Fatalf("a refused dial read as %q", f)
+	}
+	// the words alone, with no certificate to check
+	if f, _ := certDateFault(errors.New("x509: certificate has expired or is not yet valid: current time x is after y"), "relay.example.org"); f != "" {
+		t.Fatalf("bare words read as %q", f)
 	}
 	var tlsErr *tls.CertificateVerificationError
 	if !errors.As(early, &tlsErr) {
@@ -162,7 +183,16 @@ func TestClockSkewFromCertificates(t *testing.T) {
 	if clockLooksWrong(now, false) {
 		t.Fatal("one host's expired certificate read as the clock")
 	}
-	noteRelayDialClock("wss://relay2.example.net", late)
+	// one certificate for two names is still one server's lapse
+	noteRelayDialOK()
+	shared := certErrAt(t, "relay.example.org", time.Now().Add(400*24*time.Hour), "twin.example.org")
+	noteRelayDialClock("wss://relay.example.org", shared)
+	noteRelayDialClock("wss://twin.example.org", shared)
+	if clockLooksWrong(now, false) {
+		t.Fatal("one certificate on two hosts read as the clock")
+	}
+	late2 := certErrAt(t, "relay2.example.net", time.Now().Add(400*24*time.Hour))
+	noteRelayDialClock("wss://relay2.example.net", late2)
 	if !clockLooksWrong(now, false) {
 		t.Fatal("two hosts' expired certificates not read")
 	}
@@ -185,13 +215,13 @@ func TestClockSkewInFastStatus(t *testing.T) {
 	if st := bridgeStatus(); st.ClockWrong {
 		t.Fatalf("tor's word counted on fast: %+v", st)
 	}
-	noteRelayDialResult("wss://relay.example.org", certErrAt(t, time.Now().Add(-7*24*time.Hour)))
+	noteRelayDialResult("wss://relay.example.org", certErrAt(t, "relay.example.org", time.Now().Add(-7*24*time.Hour)))
 	if st := bridgeStatus(); !st.ClockWrong || !st.CanSend {
 		t.Fatalf("fast with a server's certificate not valid yet: %+v", st)
 	}
 	// wrapped as the relay library wraps it
 	noteRelayDialResult("wss://relay.example.org", nil)
-	noteRelayDialResult("wss://relay.example.org", fmt.Errorf("error opening websocket to 'wss://relay.example.org': %w", certErrAt(t, time.Now().Add(-7*24*time.Hour))))
+	noteRelayDialResult("wss://relay.example.org", fmt.Errorf("error opening websocket to 'wss://relay.example.org': %w", certErrAt(t, "relay.example.org", time.Now().Add(-7*24*time.Hour))))
 	if !bridgeStatus().ClockWrong {
 		t.Fatal("a wrapped error not read")
 	}
