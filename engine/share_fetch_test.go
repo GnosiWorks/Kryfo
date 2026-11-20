@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//go:build !play
+
 package main
 
 import (
@@ -12,7 +14,9 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -273,5 +277,98 @@ func TestParseSums(t *testing.T) {
 	m, err := parseSums(h + "  app-arm64-v8a-release.apk\r\n\n" + h + " *b\n")
 	if err != nil || len(m) != 2 {
 		t.Fatalf("%v %v", m, err)
+	}
+}
+
+// the computer's own installer is checked against the release's own sums
+// file, never against its own hash alone
+func TestOwnSumFromRelease(t *testing.T) {
+	win := sha256.Sum256([]byte("setup"))
+	lin := sha256.Sum256([]byte("tarball"))
+	newRel(t, map[string][]byte{
+		"SHA256SUMS-windows": []byte(hex.EncodeToString(win[:]) + "  kryfo-0.6.4-windows-x64-setup.exe\n"),
+		"SHA256SUMS-linux":   []byte(hex.EncodeToString(lin[:]) + "  kryfo-0.6.4-beta-linux-x64.tar.gz\n"),
+	})
+	ask := func(v, name string) map[string]any {
+		var m map[string]any
+		b, _ := json.Marshal(map[string]string{"version": v, "name": name})
+		if err := json.Unmarshal([]byte(shareOwnSum(t.Context(), string(b))), &m); err != nil {
+			t.Fatal(err)
+		}
+		return m
+	}
+	if m := ask("0.6.4", "kryfo-0.6.4-windows-x64-setup.exe"); m["ok"] != true || m["sum"] != hex.EncodeToString(win[:]) {
+		t.Fatalf("windows: %v", m)
+	}
+	if m := ask("0.6.4", "kryfo-0.6.4-beta-linux-x64.tar.gz"); m["ok"] != true || m["sum"] != hex.EncodeToString(lin[:]) {
+		t.Fatalf("linux: %v", m)
+	}
+	// a name the release does not list
+	if m := ask("0.6.4", "kryfo-0.6.4-linux-x64.tar.gz"); m["ok"] != false || m["why"] != "hash" {
+		t.Fatalf("unlisted: %v", m)
+	}
+	// another version's name, or something else entirely
+	for _, n := range []string{"kryfo-0.6.3-windows-x64-setup.exe", "../SHA256SUMS", "kryfo-0.6.4-windows-x64.zip"} {
+		if m := ask("0.6.4", n); m["ok"] != false || m["why"] != "request" {
+			t.Fatalf("%s: %v", n, m)
+		}
+	}
+	shareFetchReady = func() bool { return false }
+	if m := ask("0.6.4", "kryfo-0.6.4-windows-x64-setup.exe"); m["why"] != "tor" {
+		t.Fatalf("no tor: %v", m)
+	}
+}
+
+// the play engine is built without the app-file server, the apk checker
+// and the downloader: only the stubs answer there
+func TestPlayEngineHasNoShareCode(t *testing.T) {
+	gobin, err := exec.LookPath("go")
+	if err != nil {
+		t.Skip("no go tool")
+	}
+	out, err := exec.Command(gobin, "list", "-tags", "play", "-deps", "-f", "{{.ImportPath}}", ".").CombinedOutput()
+	if err != nil {
+		t.Fatalf("go list: %v\n%s", err, out)
+	}
+	for _, p := range []string{"github.com/halo/engine/apkcheck", "github.com/halo/engine/shareserve"} {
+		if strings.Contains(string(out), p+"\n") {
+			// shareserve stays for the 4 words only: its server must not
+			files, err := exec.Command(gobin, "list", "-tags", "play", "-f", "{{.GoFiles}}", p).CombinedOutput()
+			if err != nil || p == "github.com/halo/engine/apkcheck" || strings.Contains(string(files), "serve.go") {
+				t.Errorf("the play engine carries %s: %s", p, files)
+			}
+		}
+	}
+	files, err := exec.Command(gobin, "list", "-tags", "play", "-f", "{{.GoFiles}}", ".").CombinedOutput()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{"share_ffi.go", "share_fetch.go"} {
+		if strings.Contains(string(files), f) {
+			t.Errorf("the play engine builds %s", f)
+		}
+	}
+	if !strings.Contains(string(files), "share_play.go") {
+		t.Errorf("the play engine has no share stubs: %s", files)
+	}
+}
+
+// a computer hands out only android files of its own version: an older
+// genuine kryfo, same key and same words, is refused before it is offered
+func TestCheckApkPinsTheVersion(t *testing.T) {
+	newRel(t, nil)
+	ask := func(v string) map[string]any {
+		var m map[string]any
+		b, _ := json.Marshal(map[string]string{"path": "apkcheck/testdata/tiny.apk", "version": v})
+		json.Unmarshal([]byte(shareCheckApk(string(b))), &m)
+		return m
+	}
+	if m := ask("0.6.4"); m["ok"] != true || m["cert"] != tinyApkCert {
+		t.Fatalf("own version: %v", m)
+	}
+	for _, v := range []string{"0.6.5", "0.6.3", "0.7.0"} {
+		if m := ask(v); m["ok"] != false {
+			t.Fatalf("passed as %s: %v", v, m)
+		}
 	}
 }

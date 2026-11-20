@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//go:build !play
+
 package main
 
 // "get the other versions": a computer fetches kryfo's android files once,
@@ -286,9 +288,15 @@ func shareGet(ctx context.Context, c *http.Client, url string, hdr map[string]st
 
 // the release's SHA256SUMS: file name to digest
 func shareSums(ctx context.Context, c *http.Client, version string) (map[string][]byte, error) {
+	return shareSumsOf(ctx, c, version, "SHA256SUMS")
+}
+
+// one of the release's sums files: SHA256SUMS, SHA256SUMS-windows or
+// SHA256SUMS-linux
+func shareSumsOf(ctx context.Context, c *http.Client, version, file string) (map[string][]byte, error) {
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()
-	resp, err := shareGet(ctx, c, shareRelBase+"v"+version+"/SHA256SUMS", nil)
+	resp, err := shareGet(ctx, c, shareRelBase+"v"+version+"/"+file, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -488,4 +496,54 @@ func HaloShareRoute() *C.char {
 		return C.CString("{}")
 	}
 	return C.CString(jsonStr(map[string]any{"ip": ip.String(), "public": public}))
+}
+
+// the computer installer names a release has, with the version inside
+var shareOwnRe = regexp.MustCompile(`^kryfo-([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})(-beta)?-(windows-x64-setup\.exe|linux-x64\.tar\.gz)$`)
+
+// the release's digest of this computer's own installer, over tor:
+// {"version","name"} -> {"ok":true,"sum":hex} or {"ok":false,"why":...}
+// ("tor", "net", "hash" when the release lists no such file, "request").
+// the app compares it with the copy it would hand out
+//
+//export HaloShareOwnSum
+func HaloShareOwnSum(cReq *C.char) *C.char {
+	return C.CString(shareOwnSum(context.Background(), goStr(cReq)))
+}
+
+func shareOwnSum(ctx context.Context, req string) string {
+	var r struct {
+		Version string `json:"version"`
+		Name    string `json:"name"`
+	}
+	fail := func(why string) string { return jsonStr(map[string]any{"ok": false, "why": why}) }
+	if err := json.Unmarshal([]byte(req), &r); err != nil || !shareVersionRe.MatchString(r.Version) {
+		return fail("request")
+	}
+	m := shareOwnRe.FindStringSubmatch(r.Name)
+	if m == nil || m[1] != r.Version {
+		return fail("request")
+	}
+	file := "SHA256SUMS-linux"
+	if strings.HasPrefix(m[3], "windows") {
+		file = "SHA256SUMS-windows"
+	}
+	if !shareFetchReady() {
+		return fail("tor")
+	}
+	c, err := shareFetchClient()
+	if err != nil {
+		return fail("tor")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
+	defer cancel()
+	sums, err := shareSumsOf(ctx, c, r.Version, file)
+	if err != nil {
+		return fail(shareWhy(err))
+	}
+	d, ok := sums[r.Name]
+	if !ok {
+		return fail("hash")
+	}
+	return jsonStr(map[string]any{"ok": true, "sum": hex.EncodeToString(d)})
 }

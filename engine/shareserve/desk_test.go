@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//go:build !play
+
 package shareserve
 
 import (
@@ -95,5 +97,48 @@ func TestRouteAddress(t *testing.T) {
 	}
 	if public == private(ip) {
 		t.Fatalf("%v: public %v but private %v", ip, public, private(ip))
+	}
+}
+
+// a full-tunnel vpn owns the default route: the share opens on the wi-fi
+// or the cable, never on the tunnel's address
+func TestRouteSkipsTunnels(t *testing.T) {
+	up := net.FlagUp | net.FlagBroadcast
+	wifi := iface{name: "wlan0", flags: up, mac: true, addrs: []net.IP{net.ParseIP("192.168.1.24").To4()}}
+	eth := iface{name: "Ethernet", flags: up, mac: true, addrs: []net.IP{net.ParseIP("10.0.0.7").To4()}}
+	lo := iface{name: "lo", flags: net.FlagUp | net.FlagLoopback, addrs: []net.IP{net.ParseIP("127.0.0.1").To4()}}
+	for _, c := range []struct {
+		name  string
+		route string
+		ifs   []iface
+		want  string
+	}{
+		{"plain wi-fi", "192.168.1.24", []iface{lo, wifi}, "192.168.1.24"},
+		{"wireguard", "10.66.0.2", []iface{lo, {name: "wg0", flags: up, addrs: []net.IP{net.ParseIP("10.66.0.2").To4()}}, wifi}, "192.168.1.24"},
+		{"openvpn tun", "10.8.0.6", []iface{{name: "tun0", flags: up | net.FlagPointToPoint, addrs: []net.IP{net.ParseIP("10.8.0.6").To4()}}, eth}, "10.0.0.7"},
+		{"windows tap with a mac", "10.211.1.5", []iface{{name: "OpenVPN TAP-Windows6", flags: up, mac: true, addrs: []net.IP{net.ParseIP("10.211.1.5").To4()}}, wifi}, "192.168.1.24"},
+		{"windows wintun", "100.64.0.3", []iface{{name: "Proton", flags: up, addrs: []net.IP{net.ParseIP("100.64.0.3").To4()}}, eth}, "10.0.0.7"},
+		{"no default route", "", []iface{lo, wifi}, "192.168.1.24"},
+		{"only a tunnel", "10.8.0.6", []iface{lo, {name: "tun0", flags: up, addrs: []net.IP{net.ParseIP("10.8.0.6").To4()}}}, ""},
+	} {
+		var r net.IP
+		if c.route != "" {
+			r = net.ParseIP(c.route).To4()
+		}
+		ip, public, err := pickRoute(r, c.ifs)
+		if c.want == "" {
+			if err == nil {
+				t.Errorf("%s: got %v, want none", c.name, ip)
+			}
+			continue
+		}
+		if err != nil || ip.String() != c.want || public {
+			t.Errorf("%s: got %v %v %v, want %s", c.name, ip, public, err, c.want)
+		}
+	}
+	// a public address on a real interface stays public: refused upstream
+	pub := iface{name: "eth0", flags: up, mac: true, addrs: []net.IP{net.ParseIP("203.0.113.9").To4()}}
+	if ip, public, err := pickRoute(pub.addrs[0], []iface{pub}); err != nil || !public || !ip.Equal(pub.addrs[0]) {
+		t.Errorf("public: %v %v %v", ip, public, err)
 	}
 }

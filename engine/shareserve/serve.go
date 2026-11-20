@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//go:build !play
 
 // Package shareserve hands Kryfo's own app files to someone nearby: a small
 // http server on one local address, a random port and a fresh token, the
@@ -58,7 +59,12 @@ type Config struct {
 	// 0 takes the defaults below
 	IdleStop    time.Duration `json:"-"`
 	MaxParallel int           `json:"maxParallel"`
-	MaxBad      int           `json:"maxBad"`
+	// wrong links from one address before that address is shut out
+	MaxBad int `json:"maxBad"`
+	// wrong links from all addresses together before the share stops
+	MaxBadAll int `json:"maxBadAll"`
+	// a download that moves no byte for this long is closed
+	Stall time.Duration `json:"-"`
 }
 
 // the least a resumed download carries to count as one
@@ -68,6 +74,15 @@ const (
 	defIdle     = 10 * time.Minute
 	defParallel = 4
 	defBad      = 10
+	defBadAll   = 60
+	defStall    = time.Minute
+	// downloads one address may run at once, so one person can't hold
+	// every slot
+	perHostDownloads = 2
+	// open connections, in all and per address: each one is a file
+	// descriptor of the app, which also runs tor and the databases
+	maxConns     = 48
+	maxHostConns = 12
 )
 
 // why a server stopped
@@ -104,6 +119,7 @@ type Server struct {
 	served   int
 	visits   int
 	bad      int
+	badBy    map[string]int
 	active   map[*download]struct{}
 	stopped  string
 	lastSeen time.Time
@@ -114,6 +130,7 @@ type Server struct {
 
 type download struct {
 	id   string
+	host string
 	at   int64
 	size int64
 }
@@ -184,6 +201,12 @@ func Start(cfg Config) (*Server, error) {
 	if cfg.MaxBad <= 0 {
 		cfg.MaxBad = defBad
 	}
+	if cfg.MaxBadAll <= 0 {
+		cfg.MaxBadAll = defBadAll
+	}
+	if cfg.Stall <= 0 {
+		cfg.Stall = defStall
+	}
 	short, err := token(shortLen)
 	if err != nil {
 		return nil, err
@@ -214,6 +237,7 @@ func Start(cfg Config) (*Server, error) {
 		Short:    short,
 		Long:     long,
 		active:   map[*download]struct{}{},
+		badBy:    map[string]int{},
 		lastSeen: time.Now(),
 		done:     make(chan struct{}),
 		files:    files,
@@ -225,7 +249,7 @@ func Start(cfg Config) (*Server, error) {
 		MaxHeaderBytes:    8 << 10,
 		ErrorLog:          log.New(io.Discard, "", 0),
 	}
-	go s.srv.Serve(ln)
+	go s.srv.Serve(&capListener{Listener: ln, s: s, by: map[string]int{}})
 	go s.idleWatch()
 	return s, nil
 }
@@ -295,6 +319,7 @@ func (s *Server) stop(why string, grace time.Duration) {
 		}
 		s.mu.Lock()
 		s.active = map[*download]struct{}{}
+		s.badBy = map[string]int{}
 		s.mu.Unlock()
 		close(s.done)
 	}()
@@ -303,14 +328,35 @@ func (s *Server) stop(why string, grace time.Duration) {
 // the counts and the reason stay readable after a stop, until the app
 // drops the server
 
-func (s *Server) noteBad() {
+// a wrong link shuts its address out after MaxBad; MaxBadAll from all
+// addresses together stops the share, so many addresses can't guess the
+// short token either
+func (s *Server) noteBad(host string) {
 	s.mu.Lock()
 	s.bad++
-	over := s.bad >= s.cfg.MaxBad
+	if _, ok := s.badBy[host]; ok || len(s.badBy) < s.cfg.MaxBadAll {
+		s.badBy[host]++
+	}
+	over := s.bad >= s.cfg.MaxBadAll
 	s.mu.Unlock()
 	if over {
 		s.stop(StopGuess, 0)
 	}
+}
+
+// whether an address sent too many wrong links
+func (s *Server) shut(host string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.badBy[host] >= s.cfg.MaxBad
+}
+
+func hostOf(addr string) string {
+	h, _, err := net.SplitHostPort(addr)
+	if err != nil {
+		return addr
+	}
+	return h
 }
 
 // which token a path starts with, and the rest after it
@@ -335,12 +381,16 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("Referrer-Policy", "no-referrer")
 	h.Set("X-Frame-Options", "DENY")
+	host := hostOf(r.RemoteAddr)
 	s.mu.Lock()
 	closing := s.closing
-	s.lastSeen = time.Now()
 	s.mu.Unlock()
 	if closing {
 		http.Error(w, "", http.StatusServiceUnavailable)
+		return
+	}
+	if s.shut(host) {
+		http.NotFound(w, r)
 		return
 	}
 	// a browser asks for these by itself: not a guess
@@ -356,23 +406,27 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// the raw path: an escaped slash or dot never gets to be a route
 	rest, ok := s.split(r.URL.EscapedPath())
 	if !ok || r.URL.RawQuery != "" {
-		s.noteBad()
+		s.noteBad(host)
 		http.NotFound(w, r)
 		return
 	}
+	// only someone with the link keeps the share from its idle stop
+	s.mu.Lock()
+	s.lastSeen = time.Now()
+	s.mu.Unlock()
 	switch {
 	case rest == "":
 		s.page(w, r)
 	case strings.HasPrefix(rest, "f/"):
 		f, ok := s.files[strings.TrimPrefix(rest, "f/")]
 		if !ok {
-			s.noteBad()
+			s.noteBad(host)
 			http.NotFound(w, r)
 			return
 		}
-		s.file(w, r, f)
+		s.file(w, r, f, host)
 	default:
-		s.noteBad()
+		s.noteBad(host)
 		http.NotFound(w, r)
 	}
 }
@@ -411,7 +465,7 @@ func (s *Server) page(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (s *Server) file(w http.ResponseWriter, r *http.Request, f File) {
+func (s *Server) file(w http.ResponseWriter, r *http.Request, f File, host string) {
 	fh, err := os.Open(f.Path)
 	if err != nil {
 		http.Error(w, "", http.StatusNotFound)
@@ -423,9 +477,15 @@ func (s *Server) file(w http.ResponseWriter, r *http.Request, f File) {
 		http.Error(w, "", http.StatusNotFound)
 		return
 	}
-	d := &download{id: f.ID, size: st.Size()}
+	d := &download{id: f.ID, host: host, size: st.Size()}
 	s.mu.Lock()
-	if r.Method == http.MethodGet && len(s.active) >= s.cfg.MaxParallel {
+	mine := 0
+	for a := range s.active {
+		if a.host == host {
+			mine++
+		}
+	}
+	if r.Method == http.MethodGet && (len(s.active) >= s.cfg.MaxParallel || mine >= perHostDownloads) {
 		s.mu.Unlock()
 		w.Header().Set("Retry-After", "30")
 		http.Error(w, "", http.StatusServiceUnavailable)
@@ -443,8 +503,9 @@ func (s *Server) file(w http.ResponseWriter, r *http.Request, f File) {
 	h.Set("Content-Type", mime)
 	h.Set("Content-Disposition", `attachment; filename="`+safeName(f.Name)+`"`)
 	rd := &counting{f: fh, s: s, d: d, start: -1}
-	cw := &watchWriter{ResponseWriter: w}
+	cw := &watchWriter{ResponseWriter: w, rc: http.NewResponseController(w), stall: s.cfg.Stall}
 	http.ServeContent(cw, r, "", time.Time{}, rd)
+	cw.rc.SetWriteDeadline(time.Time{})
 	s.mu.Lock()
 	delete(s.active, d)
 	// one person counts once: only the answer that carried the file's last
@@ -504,6 +565,8 @@ func (c *counting) Seek(off int64, whence int) (int64, error) {
 
 type watchWriter struct {
 	http.ResponseWriter
+	rc     *http.ResponseController
+	stall  time.Duration
 	err    error
 	status int
 }
@@ -519,6 +582,8 @@ func (w *watchWriter) Write(p []byte) (int, error) {
 	if w.status == 0 {
 		w.status = http.StatusOK
 	}
+	// a reader that takes nothing for stall lets go of its slot
+	w.rc.SetWriteDeadline(time.Now().Add(w.stall))
 	n, err := w.ResponseWriter.Write(p)
 	if err != nil && w.err == nil {
 		w.err = err
@@ -604,4 +669,58 @@ func matchTag(tag string, pages map[string]string) string {
 		return lang
 	}
 	return ""
+}
+
+// capListener closes a connection over the caps at once, and any from an
+// address that was shut out, so no host can hold the app's descriptors
+type capListener struct {
+	net.Listener
+	s  *Server
+	mu sync.Mutex
+	n  int
+	by map[string]int
+}
+
+func (l *capListener) Accept() (net.Conn, error) {
+	for {
+		c, err := l.Listener.Accept()
+		if err != nil {
+			return nil, err
+		}
+		host := hostOf(c.RemoteAddr().String())
+		if l.s.shut(host) {
+			c.Close()
+			continue
+		}
+		l.mu.Lock()
+		if l.n >= maxConns || l.by[host] >= maxHostConns {
+			l.mu.Unlock()
+			c.Close()
+			continue
+		}
+		l.n++
+		l.by[host]++
+		l.mu.Unlock()
+		return &capConn{Conn: c, l: l, host: host}, nil
+	}
+}
+
+type capConn struct {
+	net.Conn
+	l    *capListener
+	host string
+	once sync.Once
+}
+
+func (c *capConn) Close() error {
+	err := c.Conn.Close()
+	c.once.Do(func() {
+		c.l.mu.Lock()
+		c.l.n--
+		if c.l.by[c.host]--; c.l.by[c.host] <= 0 {
+			delete(c.l.by, c.host)
+		}
+		c.l.mu.Unlock()
+	})
+	return err
 }

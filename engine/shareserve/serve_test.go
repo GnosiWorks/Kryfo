@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//go:build !play
+
 package shareserve
 
 import (
@@ -324,6 +326,7 @@ func TestNoRouteOutsideTheToken(t *testing.T) {
 	f := newFixture(t, 10)
 	c := cfg(f)
 	c.MaxBad = 1000
+	c.MaxBadAll = 1000
 	s := start(t, c)
 	tok := s.Short
 	bad := []string{
@@ -361,7 +364,13 @@ func TestNoRouteOutsideTheToken(t *testing.T) {
 	}
 }
 
-func TestTooManyWrongLinksStops(t *testing.T) {
+// a client that dials from another loopback address, as another host
+func from(ip string) *http.Client {
+	d := &net.Dialer{LocalAddr: &net.TCPAddr{IP: net.ParseIP(ip)}, Timeout: time.Second}
+	return &http.Client{Transport: &http.Transport{DialContext: d.DialContext}}
+}
+
+func TestTooManyWrongLinksShutOneHost(t *testing.T) {
 	f := newFixture(t, 10)
 	s := start(t, cfg(f))
 	// a browser's own favicon ask is no guess
@@ -371,10 +380,41 @@ func TestTooManyWrongLinksStops(t *testing.T) {
 	if s.Status().Stopped != "" {
 		t.Fatal("favicon counted")
 	}
+	bad := from("127.0.0.2")
 	for i := 0; i < defBad; i++ {
-		req, _ := http.NewRequest("GET", fmt.Sprintf("http://127.0.0.1:%d/guess%d/", s.Port, i), nil)
-		if resp, err := http.DefaultClient.Do(req); err == nil {
+		if resp, err := bad.Get(fmt.Sprintf("http://127.0.0.1:%d/guess%d/", s.Port, i)); err == nil {
 			resp.Body.Close()
+		}
+	}
+	// that host is out, even with the right link
+	if resp, err := from("127.0.0.2").Get(url(s, s.Short, "/")); err == nil {
+		resp.Body.Close()
+		if resp.StatusCode == 200 {
+			t.Fatal("a shut out host still gets the page")
+		}
+	}
+	// everyone else goes on
+	resp, _ := get(t, url(s, s.Short, "/"), nil)
+	if resp.StatusCode != 200 {
+		t.Fatalf("another host got %d", resp.StatusCode)
+	}
+	if st := s.Status(); st.Stopped != "" {
+		t.Fatalf("one host stopped the share: %q", st.Stopped)
+	}
+}
+
+func TestWrongLinksFromManyHostsStop(t *testing.T) {
+	f := newFixture(t, 10)
+	c := cfg(f)
+	c.MaxBad = 2
+	c.MaxBadAll = 6
+	s := start(t, c)
+	for h := 2; h < 5; h++ {
+		cl := from(fmt.Sprintf("127.0.0.%d", h))
+		for i := 0; i < 2; i++ {
+			if resp, err := cl.Get(fmt.Sprintf("http://127.0.0.1:%d/guess%d/", s.Port, i)); err == nil {
+				resp.Body.Close()
+			}
 		}
 	}
 	select {
@@ -387,6 +427,54 @@ func TestTooManyWrongLinksStops(t *testing.T) {
 	}
 	if _, err := net.DialTimeout("tcp", fmt.Sprintf("127.0.0.1:%d", s.Port), time.Second); err == nil {
 		t.Fatal("port still open")
+	}
+}
+
+// a token holder who opens downloads and reads nothing holds two slots at
+// most, and lets go of them after the stall time
+func TestStalledReaderLetsGo(t *testing.T) {
+	f := newFixture(t, 48<<20)
+	c := cfg(f)
+	c.Stall = 800 * time.Millisecond
+	c.IdleStop = 1500 * time.Millisecond
+	s := start(t, c)
+	var conns []net.Conn
+	defer func() {
+		for _, cn := range conns {
+			cn.Close()
+		}
+	}()
+	for i := 0; i < 2; i++ {
+		cn, err := net.Dial("tcp", fmt.Sprintf("127.0.0.1:%d", s.Port))
+		if err != nil {
+			t.Fatal(err)
+		}
+		fmt.Fprintf(cn, "GET /%s/f/arm64 HTTP/1.1\r\nHost: x\r\n\r\n", s.Short)
+		conns = append(conns, cn)
+	}
+	deadline := time.Now().Add(2 * time.Second)
+	for len(s.Status().Active) < 2 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	// the same host gets no third slot, another host does
+	if resp, err := http.Get(url(s, s.Short, "/f/arm64")); err == nil {
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusServiceUnavailable {
+			t.Fatalf("third download from one host: %d", resp.StatusCode)
+		}
+	}
+	req, _ := http.NewRequest("HEAD", url(s, s.Short, "/f/arm64"), nil)
+	if resp, err := from("127.0.0.2").Do(req); err != nil || resp.StatusCode != 200 {
+		t.Fatalf("another host: %v %v", resp, err)
+	}
+	// nobody reads: the slots go, and the idle stop comes
+	select {
+	case <-s.Done():
+	case <-time.After(8 * time.Second):
+		t.Fatalf("stalled readers held the share: %+v", s.Status())
+	}
+	if st := s.Status(); st.Stopped != StopIdle {
+		t.Fatalf("stopped %q", st.Stopped)
 	}
 }
 

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//go:build !play
 
 // Package apkcheck checks an android app file before Kryfo hands it on: its
 // apk signature scheme v2 and v3 blocks, every byte they cover, and the
@@ -26,6 +27,7 @@ import (
 var (
 	ErrNotApk    = errors.New("not an apk")
 	ErrNoSig     = errors.New("no v2 or v3 signature")
+	ErrUnchecked = errors.New("a signature block this check can't read")
 	ErrBadSig    = errors.New("signature does not verify")
 	ErrDigest    = errors.New("contents do not match the signature")
 	ErrOtherKey  = errors.New("signed with another key")
@@ -45,6 +47,9 @@ const (
 
 	idV2 = 0x7109871a
 	idV3 = 0xf05368c0
+	// v3.1: the signer android 13 and later install with. not checked here,
+	// so a file that carries one is refused
+	idV31 = 0x1b93ad61
 
 	chunk = 1 << 20
 )
@@ -108,6 +113,9 @@ func Verify(r io.ReaderAt, size int64, pinned []byte) (Info, error) {
 	blocks, start, err := sigBlocks(r, z)
 	if err != nil {
 		return info, err
+	}
+	if _, ok := blocks[idV31]; ok {
+		return info, ErrUnchecked
 	}
 	found := false
 	for _, b := range []struct {
@@ -230,7 +238,7 @@ func sigBlocks(r io.ReaderAt, z zipParts) (map[uint32][]byte, int64, error) {
 			return nil, 0, ErrNoSig
 		}
 		id := binary.LittleEndian.Uint32(pairs[8:])
-		if id == idV2 || id == idV3 {
+		if id == idV2 || id == idV3 || id == idV31 {
 			if _, dup := out[id]; dup {
 				return nil, 0, ErrNoSig
 			}
