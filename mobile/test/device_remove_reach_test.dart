@@ -18,6 +18,7 @@ import 'package:kryfo/identities.dart';
 import 'package:kryfo/main.dart' show HaloDb;
 import 'package:kryfo/wire_pad.dart' show kSealSizes;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
 
 import 'signal_kit.dart';
 import 'signal_ls/shim_lib.dart' show shim;
@@ -95,12 +96,20 @@ void main() {
     if (docs.existsSync()) docs.deleteSync(recursive: true);
   });
 
-  test('a removal not answered for longer than it is kept goes again once '
-      'the contact is heard from', () async {
-    if (sql == null || shim == null) {
-      markTestSkipped('needs sqlite and the shim');
-      return;
-    }
+  // a phone with bob as a contact who reads lists, its push pump, and the
+  // times each copy to bob's phone went
+  Future<
+    ({
+      Database db,
+      DeviceSend send,
+      Future<void> Function() push,
+      List<int> went,
+      void Function(int) add,
+      int Function() now,
+      String bob,
+    })
+  >
+  rig() async {
     linkedDevicesForTest = true;
     final d = HaloDb(HaloContainer.everyday);
     opened.add(d);
@@ -140,6 +149,25 @@ void main() {
         return true;
       },
     );
+    return (
+      db: db,
+      send: send,
+      push: push,
+      went: went,
+      add: (int ms) => clock += ms,
+      now: () => clock,
+      bob: bob,
+    );
+  }
+
+  test('a removal not answered for longer than it is kept goes again once '
+      'the contact is heard from', () async {
+    if (sql == null || shim == null) {
+      markTestSkipped('needs sqlite and the shim');
+      return;
+    }
+    final r = await rig();
+    final db = r.db, send = r.send, push = r.push, went = r.went, bob = r.bob;
     // a device of mine removed: my list without it goes to bob at once
     await send.listsChanged([
       (ident: kMainIdent, version: 20, added: const [], removed: true),
@@ -150,7 +178,7 @@ void main() {
     // and is let go once it is past its keep
     const day = Duration(days: 1);
     for (var i = 0; i < kRemovePushKept.inDays + 20; i++) {
-      clock += day.inMilliseconds;
+      r.add(day.inMilliseconds);
       await push();
     }
     expect(await db.query('dev_pushes', where: "kind = 'remove'"), isEmpty);
@@ -161,14 +189,14 @@ void main() {
     // kept quiet: nothing more goes while bob stays away
     final quiet = went.length;
     for (var i = 0; i < 40; i++) {
-      clock += day.inMilliseconds;
+      r.add(day.inMilliseconds);
       await push();
     }
     expect(went, hasLength(quiet));
     final before = went.length;
     // bob comes back and writes: his phone still holds my old list
-    clock += day.inMilliseconds;
-    await send.heard(kMainIdent, bob, clock);
+    r.add(day.inMilliseconds);
+    await send.heard(kMainIdent, bob, r.now());
     await push();
     expect(
       went.length,
@@ -178,5 +206,31 @@ void main() {
     // his phone takes it: nothing is owed any more
     await send.listTaken(kMainIdent, bob, 20);
     expect(await db.query('dev_pushes'), isEmpty);
+  });
+
+  test('two removals past their keep leave one kept, the newest', () async {
+    if (sql == null || shim == null) {
+      markTestSkipped('needs sqlite and the shim');
+      return;
+    }
+    final r = await rig();
+    final old = r.now() - kRemovePushKept.inMilliseconds - 1;
+    for (final v in [20, 21]) {
+      await r.db.insert('dev_pushes', {
+        'ident': kMainIdent,
+        'peer': r.bob,
+        'version': v,
+        'kind': 'remove',
+        'due_at': old,
+        'devs': '',
+        'sent_at': r.now() - 1000,
+      });
+    }
+    await r.push();
+    final rows = await r.db.query('dev_pushes');
+    expect(rows, hasLength(1));
+    expect(rows.single['kind'], kRemoveKept);
+    expect(rows.single['version'], 21);
+    expect(r.went, isEmpty);
   });
 }
