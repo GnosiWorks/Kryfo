@@ -12414,7 +12414,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareWordsAskLine => 'از آن‌ها بخواهید ۴ واژه‌ای را که Kryfo شان نشان می‌دهد بخوانند. این‌ها مال شماست.';
 
   @override
-  String get shareInChat => 'فرستادن در گفتگوی Kryfo';
+  String get shareInChat => 'فرستادن در گفت‌وگوی Kryfo';
 
   @override
   String get shareInChatHint => 'به مخاطبی که آخرین نسخهٔ Kryfo را دارد و می‌تواند آن را دست به دست کند';

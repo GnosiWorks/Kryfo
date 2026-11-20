@@ -3537,7 +3537,7 @@
   "shareRxRedCard": "واژه‌های Kryfo این‌هاست: ⁨{words}⁩، روی هر نسخه از F-Droid، GitHub و kryfo.app.",
   "shareAppFile": "فرستادن فایل برنامه",
   "shareWordsAskLine": "از آن‌ها بخواهید ۴ واژه‌ای را که Kryfo شان نشان می‌دهد بخوانند. این‌ها مال شماست.",
-  "shareInChat": "فرستادن در گفتگوی Kryfo",
+  "shareInChat": "فرستادن در گفت‌وگوی Kryfo",
   "shareInChatHint": "به مخاطبی که آخرین نسخهٔ Kryfo را دارد و می‌تواند آن را دست به دست کند",
   "shareChatLimit": "فایل‌ها تا ۵۰ مگابایت هستند. فقط فایل خود برنامهٔ Kryfo می‌تواند بزرگ‌تر باشد.",
   "shareChatAppTitle": "Kryfo ⁨{version}⁩ برای Android",

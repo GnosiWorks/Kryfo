@@ -3537,7 +3537,7 @@
   "shareRxRedCard": "Kata-kata Kryfo adalah {words}, di setiap salinan dari F-Droid, GitHub, dan kryfo.app.",
   "shareAppFile": "Kirim file aplikasi",
   "shareWordsAskLine": "Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.",
-  "shareInChat": "Kirim di chat Kryfo",
+  "shareInChat": "Kirim di obrolan Kryfo",
   "shareInChatHint": "Ke kontak yang memakai Kryfo terbaru, yang bisa meneruskannya",
   "shareChatLimit": "File maksimal 50 MB. Hanya file aplikasi Kryfo sendiri yang boleh lebih besar.",
   "shareChatAppTitle": "Kryfo {version} untuk Android",

@@ -12362,7 +12362,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareWordsAskLine => 'Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.';
 
   @override
-  String get shareInChat => 'Kirim di chat Kryfo';
+  String get shareInChat => 'Kirim di obrolan Kryfo';
 
   @override
   String get shareInChatHint => 'Ke kontak yang memakai Kryfo terbaru, yang bisa meneruskannya';

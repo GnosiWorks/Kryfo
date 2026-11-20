@@ -12432,7 +12432,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareWordsAskLine => 'Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።';
 
   @override
-  String get shareInChat => 'በKryfo ውይይት ላክ';
+  String get shareInChat => 'በKryfo ውይይት ይላኩ';
 
   @override
   String get shareInChatHint => 'አዲሱ Kryfo ላለው እና ሊያስተላልፈው ለሚችል እውቂያ';
@@ -12453,7 +12453,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String shareChatNeedsLatestLine(String name) {
-    return '$name ይህን ለመቀበል አዲሱ Kryfo ያስፈልገዋል። ካዘመኑ በኋላ እንደገና ይሞክሩ።';
+    return '$name ይህን ለመቀበል አዲሱ Kryfo ያስፈልጋቸዋል። ካዘመኑ በኋላ እንደገና ይሞክሩ።';
   }
 
   @override
@@ -12461,7 +12461,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String shareChatUnknownLine(String name) {
-    return '$name መልዕክት ሲልክልዎ Kryfo ስሪቱን ያያል። ከዚያ እንደገና ይሞክሩ።';
+    return '$name መልዕክት ሲልኩልዎ Kryfo ስሪታቸውን ያያል። ከዚያ እንደገና ይሞክሩ።';
   }
 
   @override
@@ -12474,7 +12474,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String shareChatDownload(String size) {
-    return 'አውርድ · $size';
+    return 'ያውርዱ · $size';
   }
 
   @override
@@ -12493,7 +12493,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get shareChatSave => 'አስቀምጥ';
+  String get shareChatSave => 'ያስቀምጡ';
 
   @override
   String get shareChatPass => 'አስተላልፉት';
