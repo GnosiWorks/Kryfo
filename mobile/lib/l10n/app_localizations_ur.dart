@@ -12430,4 +12430,77 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'ان سے کہیں کہ ان کا Kryfo جو 4 الفاظ دکھاتا ہے وہ پڑھ کر سنائیں۔ یہ آپ کے ہیں۔';
+
+  @override
+  String get shareInChat => 'Kryfo چیٹ میں بھیجیں';
+
+  @override
+  String get shareInChatHint => 'تازہ ترین Kryfo والے اس رابطے کو، جو اسے آگے بڑھا سکے';
+
+  @override
+  String get shareChatLimit => 'فائلیں زیادہ سے زیادہ 50 MB تک جاتی ہیں۔ صرف Kryfo کی اپنی ایپ فائل اس سے بڑی ہو سکتی ہے۔';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Android کے لیے Kryfo $version';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Android کے لیے Kryfo';
+
+  @override
+  String get shareChatNeedsLatest => 'تازہ ترین Kryfo ضروری ہے';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name کو یہ لینے کے لیے تازہ ترین Kryfo چاہیے۔ اپ ڈیٹ کے بعد دوبارہ کوشش کریں۔';
+  }
+
+  @override
+  String get shareChatUnknown => 'ان کا پیغام آنے پر Kryfo ان کا ورژن دیکھ لیتا ہے';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name کا پیغام آنے پر Kryfo دیکھ لیتا ہے کہ ان کے پاس کون سا ورژن ہے۔ پھر دوبارہ کوشش کریں۔';
+  }
+
+  @override
+  String get shareChatNotSent => 'Kryfo اس کاپی کے دستخط کی تصدیق نہیں کر سکا، اس لیے یہ یہیں رہے گی۔';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'بھیجا جا رہا ہے · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'ڈاؤن لوڈ · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'جگہ کافی نہیں۔ $need چاہیے، $free خالی ہے۔';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return 'اس کے 4 الفاظ: $words';
+  }
+
+  @override
+  String get shareChatSave => 'سیو کریں';
+
+  @override
+  String get shareChatPass => 'آگے بڑھائیں';
+
+  @override
+  String get shareChatInstallLine => 'سیو کی گئی فائلیں آپ کی Files ایپ سے انسٹال ہوتی ہیں۔';
+
+  @override
+  String get shareChatRefused => 'یہ فائل Kryfo کی دستخط شدہ نہیں تھی، اس لیے Kryfo نے اسے حذف کر دیا۔';
 }

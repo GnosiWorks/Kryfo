@@ -12427,4 +12427,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Ask them to read out the 4 words their Kryfo shows. These are yours.';
+
+  @override
+  String get shareInChat => 'Send in a Kryfo chat';
+
+  @override
+  String get shareInChatHint => 'To a contact on the latest Kryfo, who can pass it on';
+
+  @override
+  String get shareChatLimit => 'Files stop at 50 MB. Kryfo\'s own app file is the one that may go past it.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version for Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo for Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Needs the latest Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name needs the latest Kryfo to get this. Once they update, try again.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo sees their version once they write to you';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo sees which version $name has once they write to you. Then try again.';
+  }
+
+  @override
+  String get shareChatNotSent => 'Kryfo couldn\'t confirm this copy\'s signature, so it stays here.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Sending · $done of $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Download · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done of $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Not enough space. It needs $need, $free is free.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return 'Its 4 words: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Save';
+
+  @override
+  String get shareChatPass => 'Pass it on';
+
+  @override
+  String get shareChatInstallLine => 'Saved files install from your Files app.';
+
+  @override
+  String get shareChatRefused => 'This file wasn\'t signed by Kryfo, so Kryfo deleted it.';
 }

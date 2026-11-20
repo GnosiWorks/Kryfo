@@ -12418,4 +12418,77 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Kryfo’larının gösterdiği 4 kelimeyi okumalarını iste. Bunlar seninkiler.';
+
+  @override
+  String get shareInChat => 'Kryfo sohbetinde gönder';
+
+  @override
+  String get shareInChatHint => 'Kryfo’nun son sürümünü kullanan ve elden ele verebilecek bir kişiye';
+
+  @override
+  String get shareChatLimit => 'Dosyalar en fazla 50 MB olabilir. Yalnızca Kryfo’nun kendi uygulama dosyası bunu aşabilir.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Android için Kryfo $version';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Android için Kryfo';
+
+  @override
+  String get shareChatNeedsLatest => 'Kryfo’nun son sürümü gerekir';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name: bunu almak için Kryfo’nun son sürümü gerekir. Güncelleme sonrası yeniden dene.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo, sana yazdıklarında sürümlerini görür';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo, $name sana yazınca hangi sürümü kullandığını görür. Sonra yeniden dene.';
+  }
+
+  @override
+  String get shareChatNotSent => 'Kryfo bu kopyanın imzasını doğrulayamadı, bu yüzden burada kalıyor.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Gönderiliyor · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'İndir · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Yeterli yer yok. $need gerekiyor, $free boş.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '4 kelimesi: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Kaydet';
+
+  @override
+  String get shareChatPass => 'Elden ele ver';
+
+  @override
+  String get shareChatInstallLine => 'Kaydedilen dosyalar Dosyalar uygulamasından kurulur.';
+
+  @override
+  String get shareChatRefused => 'Bu dosya Kryfo tarafından imzalanmamıştı, bu yüzden Kryfo onu sildi.';
 }

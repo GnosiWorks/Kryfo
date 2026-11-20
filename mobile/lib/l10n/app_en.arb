@@ -16968,5 +16968,130 @@
   "shareWordsAskLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
   "@shareWordsAskLine": {
     "description": "under \"Same 4 words?\""
+  },
+  "shareInChat": "Send in a Kryfo chat",
+  "@shareInChat": {
+    "description": "the way that sends the app file in a kryfo chat; also the sheet title"
+  },
+  "shareInChatHint": "To a contact on the latest Kryfo, who can pass it on",
+  "@shareInChatHint": {
+    "description": "hint under \"Send in a Kryfo chat\": only contacts on the latest version can take it"
+  },
+  "shareChatLimit": "Files stop at 50 MB. Kryfo's own app file is the one that may go past it.",
+  "@shareChatLimit": {
+    "description": "send in a chat sheet: why this one file may be bigger than the chat limit"
+  },
+  "shareChatAppTitle": "Kryfo {version} for Android",
+  "@shareChatAppTitle": {
+    "description": "the app file card in a chat, once checked; version like 0.6.4",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatAppPlain": "Kryfo for Android",
+  "@shareChatAppPlain": {
+    "description": "the app file card before it is downloaded and checked: no version shown yet"
+  },
+  "shareChatNeedsLatest": "Needs the latest Kryfo",
+  "@shareChatNeedsLatest": {
+    "description": "under a contact who cannot take the app file (older Kryfo); yellow"
+  },
+  "shareChatNeedsLatestLine": "{name} needs the latest Kryfo to get this. Once they update, try again.",
+  "@shareChatNeedsLatestLine": {
+    "description": "toast on tapping that contact; name is their name or three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatUnknown": "Kryfo sees their version once they write to you",
+  "@shareChatUnknown": {
+    "description": "under a contact whose Kryfo version is not known yet: it shows once they send a message"
+  },
+  "shareChatUnknownLine": "Kryfo sees which version {name} has once they write to you. Then try again.",
+  "@shareChatUnknownLine": {
+    "description": "toast on tapping that contact; name is their name or three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatNotSent": "Kryfo couldn't confirm this copy's signature, so it stays here.",
+  "@shareChatNotSent": {
+    "description": "toast: the app file did not pass the signature check, so it is not sent or passed on"
+  },
+  "shareChatSending": "Sending · {done} of {total} MB",
+  "@shareChatSending": {
+    "description": "progress under the sent app file; numbers are megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareChatDownload": "Download · {size}",
+  "@shareChatDownload": {
+    "description": "button on the received app file; size like \"92 MB\"",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatProgress": "{done} of {total} MB",
+  "@shareChatProgress": {
+    "description": "progress under the app file coming in; numbers are megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareChatNoSpace": "Not enough space. It needs {need}, {free} is free.",
+  "@shareChatNoSpace": {
+    "description": "the phone is too full for the app file; sizes like \"92 MB\"",
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatWords": "Its 4 words: {words}",
+  "@shareChatWords": {
+    "description": "the checked app file's 4 words, in English, separated by spaces",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatSave": "Save",
+  "@shareChatSave": {
+    "description": "button: save the received app file where the person picks"
+  },
+  "shareChatPass": "Pass it on",
+  "@shareChatPass": {
+    "description": "button: open Share Kryfo offline with the received app file"
+  },
+  "shareChatInstallLine": "Saved files install from your Files app.",
+  "@shareChatInstallLine": {
+    "description": "under the received app file: Kryfo cannot install apps itself"
+  },
+  "shareChatRefused": "This file wasn't signed by Kryfo, so Kryfo deleted it.",
+  "@shareChatRefused": {
+    "description": "line added to a message whose app file failed the signature check and was deleted"
   }
 }

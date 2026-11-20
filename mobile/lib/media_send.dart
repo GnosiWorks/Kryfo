@@ -37,9 +37,11 @@ import 'main.dart'
         AppStateContacts,
         AppStateFiles,
         AppStateRefresh;
-import 'file_drop.dart' show DropFrame, dropFits, dropFallsBack, kOldFileBytes;
+import 'file_drop.dart'
+    show DropFrame, dropFits, dropFallsBack, kFreeFileBytes, kOldFileBytes;
 import 'media_progress.dart';
 import 'media_resend.dart' show kMaxFileSlices;
+import 'share_offline/app_file.dart' show isAppFileName;
 import 'message_envelope.dart';
 import 'signal_session.dart';
 import 'text_send.dart' show kSendBlocked;
@@ -313,6 +315,24 @@ Future<String> _sendChunkedMediaInner({
       } else {
         return 'error: drop ${r.replaceFirst('error: ', '')}';
       }
+    } else if (bytes > kFreeFileBytes &&
+        !voice &&
+        isAppFileName(fileName) &&
+        await appState.appFileFor(peerId)) {
+      // kryfo's own app file, to a phone that takes it: in parts, and only
+      // once its signature checks out against the pinned key
+      mediaProgressStart(msgUid, chatKey: progressKey, bytes: bytes);
+      final (whole, r) = await appState.sendAppFileDrop(
+        path: path,
+        uid: msgUid,
+        peer: peerId,
+      );
+      if (mediaCancelled.contains(msgUid) || r == 'error: cancelled') {
+        return 'cancelled';
+      }
+      if (whole == null) return 'error: drop ${r.replaceFirst('error: ', '')}';
+      drop = whole;
+      total = 1;
     }
   }
   // a phone that takes slices only takes so many of a file: past that it

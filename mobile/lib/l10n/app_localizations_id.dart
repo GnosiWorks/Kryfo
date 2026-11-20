@@ -12360,4 +12360,77 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.';
+
+  @override
+  String get shareInChat => 'Kirim di chat Kryfo';
+
+  @override
+  String get shareInChatHint => 'Ke kontak yang memakai Kryfo terbaru, yang bisa meneruskannya';
+
+  @override
+  String get shareChatLimit => 'File maksimal 50 MB. Hanya file aplikasi Kryfo sendiri yang boleh lebih besar.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version untuk Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo untuk Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Perlu Kryfo terbaru';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name perlu Kryfo terbaru untuk menerimanya. Setelah dia memperbarui, coba lagi.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo melihat versinya setelah dia mengirim pesan';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo melihat versi yang dipakai $name setelah dia mengirim pesan kepadamu. Lalu coba lagi.';
+  }
+
+  @override
+  String get shareChatNotSent => 'Kryfo tidak bisa memastikan tanda tangan salinan ini, jadi salinan ini tetap di sini.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Mengirim · $done dari $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Unduh · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done dari $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Ruang tidak cukup. Perlu $need, tersedia $free.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '4 katanya: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Simpan';
+
+  @override
+  String get shareChatPass => 'Teruskan';
+
+  @override
+  String get shareChatInstallLine => 'File yang tersimpan dipasang dari aplikasi File.';
+
+  @override
+  String get shareChatRefused => 'File ini tidak ditandatangani Kryfo, jadi Kryfo menghapusnya.';
 }

@@ -12430,4 +12430,77 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।';
+
+  @override
+  String get shareInChat => 'Kryfo চ্যাটে পাঠান';
+
+  @override
+  String get shareInChatHint => 'Kryfo-র সর্বশেষ সংস্করণ আছে এমন পরিচিতিকে, যিনি এটি হাতে হাতে দিতে পারেন';
+
+  @override
+  String get shareChatLimit => 'ফাইল সর্বোচ্চ 50 MB। শুধু Kryfo-র নিজের অ্যাপ ফাইল এর বেশি হতে পারে।';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Android-এর জন্য Kryfo $version';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Android-এর জন্য Kryfo';
+
+  @override
+  String get shareChatNeedsLatest => 'Kryfo-র সর্বশেষ সংস্করণ লাগবে';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return 'এটি পেতে $name-এর Kryfo-র সর্বশেষ সংস্করণ লাগবে। আপডেটের পরে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get shareChatUnknown => 'তাঁরা মেসেজ পাঠালে Kryfo তাঁদের সংস্করণ দেখতে পায়';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name আপনাকে মেসেজ পাঠালে Kryfo দেখতে পায় তাঁর কোন সংস্করণ আছে। তারপর আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get shareChatNotSent => 'Kryfo এই কপির সাইন নিশ্চিত করতে পারেনি, তাই এটি এখানেই থাকছে।';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'পাঠানো হচ্ছে · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'ডাউনলোড · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'যথেষ্ট জায়গা নেই। $need লাগবে, খালি আছে $free।';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return 'এর 4টি শব্দ: $words';
+  }
+
+  @override
+  String get shareChatSave => 'সেভ করুন';
+
+  @override
+  String get shareChatPass => 'হাতে হাতে দিন';
+
+  @override
+  String get shareChatInstallLine => 'সেভ করা ফাইল আপনার Files অ্যাপ থেকে ইনস্টল হয়।';
+
+  @override
+  String get shareChatRefused => 'এই ফাইলটি Kryfo-র সাইন করা ছিল না, তাই Kryfo এটি মুছে দিয়েছে।';
 }

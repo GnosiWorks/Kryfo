@@ -12433,4 +12433,77 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Pídele que lea en voz alta las 4 palabras que muestra su Kryfo. Estas son las tuyas.';
+
+  @override
+  String get shareInChat => 'Enviar en un chat de Kryfo';
+
+  @override
+  String get shareInChatHint => 'A un contacto con la última versión de Kryfo, que pueda pasarlo';
+
+  @override
+  String get shareChatLimit => 'Los archivos llegan hasta 50 MB. Solo el archivo de la app de Kryfo puede pasar de ahí.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version para Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo para Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Necesita la última versión de Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name necesita la última versión de Kryfo para recibirlo. Cuando actualice, inténtalo de nuevo.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo verá su versión cuando te escriba';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo verá qué versión tiene $name cuando te escriba. Luego inténtalo de nuevo.';
+  }
+
+  @override
+  String get shareChatNotSent => 'Kryfo no pudo confirmar la firma de esta copia, así que se queda aquí.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Enviando · $done de $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Descargar · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done de $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'No hay espacio suficiente. Necesita $need y hay $free libres.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return 'Sus 4 palabras: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Guardar';
+
+  @override
+  String get shareChatPass => 'Pásalo';
+
+  @override
+  String get shareChatInstallLine => 'Los archivos guardados se instalan desde tu app Archivos.';
+
+  @override
+  String get shareChatRefused => 'Este archivo no estaba firmado por Kryfo, así que Kryfo lo borró.';
 }

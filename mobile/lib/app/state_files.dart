@@ -190,7 +190,14 @@ extension AppStateFiles on AppState {
         return;
       }
       final path = (r['file_path'] ?? r['media_path']) as String?;
-      if (path == null || !dropFits(await File(path).length())) return;
+      if (path == null) return;
+      final bytes = await File(path).length();
+      // the app file went up in parts: each comes down
+      if (bytes > kFreeFileBytes && appFileOf(uid)?.out == true) {
+        await _takeAppPartsBack(path, uid);
+        return;
+      }
+      if (!dropFits(bytes)) return;
       final v = jsonDecode(
         await withNativeFiles(
           [path],
@@ -215,6 +222,27 @@ extension AppStateFiles on AppState {
     }
   }
 
+  // the app file's parts cut again as they went up, each taken back: their
+  // values come from their bytes and the message's uid
+  Future<void> _takeAppPartsBack(String path, String uid) async {
+    final dir = p.join((await getTemporaryDirectory()).path, 'app_back', uid);
+    try {
+      await withNativeFiles([path], const [], (i, _) async {
+        final sizes = appPartSizes(await File(i[0]).length());
+        final parts = await splitAppFile(i[0], dir, sizes);
+        for (var n = 0; n < parts.length; n++) {
+          await takeDropBack(parts[n], '$uid-p$n');
+        }
+      });
+    } catch (e) {
+      dlog('files: app file not taken back (${e.runtimeType})');
+    } finally {
+      try {
+        await Directory(dir).delete(recursive: true);
+      } catch (_) {}
+    }
+  }
+
   // ---- a frame coming in ----
 
   /// what the chat files for a frame whose file is on the service: its
@@ -231,6 +259,13 @@ extension AppStateFiles on AppState {
   }) async {
     final uid = env.msgUid!;
     final frame = env.drop!;
+    // the app file: a 1:1 chat's, on a phone that takes and checks it
+    if (frame.whole &&
+        (env.groupId != null ||
+            !appFilesTakenHere ||
+            !isAppFileName(env.fileName))) {
+      return ('', waits: false);
+    }
     final d = await db.open();
     final f = await fetchOf(d, uid);
     if (f == null) {
@@ -247,10 +282,11 @@ extension AppStateFiles on AppState {
       final path = await fetchPathIn(media);
       // the sealed bytes fetched while hidden chats were closed: the fetch
       // goes on from them
-      final held = await takeHeld(media, frame.token!, path);
+      // the app file is never held blind and never comes on its own
+      final held = !frame.whole && await takeHeld(media, frame.token!, path);
       // what comes on its own comes now; the rest is filed and waits
       final kind = getKindOf(env.fileName, inSet: env.album?.files ?? false);
-      final gets = held || await _getsNow(kind);
+      final gets = held || !frame.whole && await _getsNow(kind);
       await noteSeen(d, frame.id, now);
       await noteFetch(
         d,
@@ -322,6 +358,7 @@ extension AppStateFiles on AppState {
         state: _waitStateOf(state),
         rule: kind == null ? AutoGet.always : rules[kind]!,
         glance: zipGlanced(env.fileName) ? env.zipGlance : null,
+        app: env.drop!.whole,
       ),
     );
     return _namedPath(env, db);
@@ -396,6 +433,7 @@ extension AppStateFiles on AppState {
   /// now and kept sealed, with no key to open it, in the hidden chats' own
   /// folder. it opens when they do, with no download then (takeHeld)
   Future<void> _holdDrop(DropFrame frame) async {
+    if (frame.whole) return;
     final c = session.container == HaloContainer.decoy
         ? HaloContainer.decoyVault
         : HaloContainer.vault;
@@ -473,9 +511,12 @@ extension AppStateFiles on AppState {
                   : state,
               rule: kind == null ? AutoGet.always : rules[kind]!,
               glance: zipGlanced(env.fileName) ? env.zipGlance : null,
+              app: env.drop?.whole ?? false,
             ),
           );
         }
+        // the checked app files' bubbles
+        await loadAppFiles(await d.open());
       }
       keepOnlyWaits(seen, before);
     } catch (e) {
@@ -842,8 +883,11 @@ extension AppStateFiles on AppState {
     var state = f.state;
     final rules = await loadAutoGet(session.container);
     final kind = getKindOf(env.fileName, inSet: env.album?.files ?? false);
-    // one that waits for wi-fi comes once it is on wi-fi
-    if (state == kFetchAsks && autoGets(rules, kind, await unmeteredNow())) {
+    // one that waits for wi-fi comes once it is on wi-fi. the app file
+    // only on a tap
+    if (state == kFetchAsks &&
+        !frame.whole &&
+        autoGets(rules, kind, await unmeteredNow())) {
       state = kFetchComing;
       await fetchState(db, f.uid, state);
     }
@@ -855,6 +899,7 @@ extension AppStateFiles on AppState {
         state: _waitStateOf(state),
         rule: kind == null ? AutoGet.always : rules[kind]!,
         share: w?.share ?? 0,
+        app: frame.whole,
       ),
     );
     if (state != kFetchComing) return;
@@ -892,6 +937,17 @@ extension AppStateFiles on AppState {
       setFileWait(f.uid, null);
       await _letFetchGo(db, f, frame, chat);
       chatChanged(f.groupId == null ? f.sender : 'group:${f.groupId}');
+    } else if (r == 'error: sig') {
+      // not kryfo's own: deleted, and its message says so
+      dlog('files: an app file refused');
+      await _neverCame(d, db, f, frame, line: l10n.shareChatRefused);
+    } else if (r == 'error: space') {
+      // the phone is full: it waits for a tap, its bubble says why
+      final w = fileWaitOf(f.uid);
+      if (w != null) {
+        setFileWait(f.uid, w.copyWith(state: WaitState.asks, full: true));
+      }
+      await fetchState(db, f.uid, kFetchAsks);
     } else if (r == 'error: gone' ||
         r == 'error: bad' ||
         r == 'error: denied') {
@@ -911,10 +967,11 @@ extension AppStateFiles on AppState {
     HaloDb d,
     Database db,
     DropFetch f,
-    DropFrame frame,
-  ) async {
+    DropFrame frame, {
+    String? line,
+  }) async {
     setFileWait(f.uid, null);
-    await d.fileNeverCame(f.uid, l10n.appAnAttachmentCouldNotShown);
+    await d.fileNeverCame(f.uid, line ?? l10n.appAnAttachmentCouldNotShown);
     await _letFetchGo(db, f, frame, d.container.chatKey(f.groupId ?? f.sender));
     chatChanged(f.groupId == null ? f.sender : 'group:${f.groupId}');
   }
@@ -930,6 +987,7 @@ extension AppStateFiles on AppState {
     // a gif or a voice note: no share shows
     bool quiet = false,
   }) async {
+    if (frame.whole) return _fetchAppFile(d, f, frame, chat);
     final key = 'f:${frame.id}';
     final mine = (d: d, key: key, chat: chat);
     _fetching = mine;
@@ -979,7 +1037,14 @@ extension AppStateFiles on AppState {
     String chat,
   ) async {
     incomingMediaDone(chat);
-    for (final p in [f.path, '${f.path}.part', '${f.path}.open']) {
+    for (final p in [
+      f.path,
+      '${f.path}.part',
+      '${f.path}.open',
+      for (var i = 0; i < frame.parts.length; i++)
+        for (final s in const ['', '.part', '.open'])
+          '${partPathOf(f.path, i)}$s',
+    ]) {
       try {
         await shredFile(p);
       } catch (_) {
@@ -992,10 +1057,12 @@ extension AppStateFiles on AppState {
   // a got that does not land waits for the next pass, the row kept for it
   // alone. the service lets the file go in a week whatever happens
   Future<void> _sayGot(Database db, DropFetch f, DropFrame frame) async {
-    final t = frame.token;
     final now = DateTime.now().millisecondsSinceEpoch;
-    if (t != null && now - f.at < kFetchKeptFor.inMilliseconds) {
-      final r = await engine.fileGot(frame.host, frame.id, t);
+    // the app file: each part is a file of its own on the service
+    for (final part in frame.whole ? frame.parts : [frame]) {
+      final t = part.token;
+      if (t == null || now - f.at >= kFetchKeptFor.inMilliseconds) continue;
+      final r = await engine.fileGot(part.host, part.id, t);
       // denied: this phone's token is not one the file names (a member
       // added after it went up). nothing to say then, now or later
       if (r != 'ok' && r != 'error: denied') {
@@ -1006,5 +1073,160 @@ extension AppStateFiles on AppState {
       }
     }
     await dropFetchRow(db, f.uid);
+  }
+
+  // ---- kryfo's own app file (share_offline/app_file.dart) ----
+
+  /// a contact's phone takes kryfo's app file in a chat
+  Future<bool> appFileFor(String peer) async {
+    if (isDevId(peer)) return false;
+    try {
+      return await peerHasCap(await session.chatDb(peer), peer, kCapAppFile);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// the app file at [path] checked against the pinned key, cut into parts
+  /// and sent up for [peer]: one frame for all of them. a file that does
+  /// not check out never goes ('error: sig')
+  Future<(DropFrame?, String)> sendAppFileDrop({
+    required String path,
+    required String uid,
+    required String peer,
+  }) async {
+    final dir = p.join((await getTemporaryDirectory()).path, 'app_parts', uid);
+    try {
+      return await withNativeFiles([path], const [], (i, _) async {
+        final plain = i[0];
+        final info = await appFileChecker.check(plain, await appFilePin());
+        if (info == null) return (null, 'error: sig');
+        final sizes = appPartSizes(await File(plain).length());
+        if (sizes.isEmpty) return (null, 'error: big');
+        final parts = await splitAppFile(plain, dir, sizes);
+        final total = sizes.fold(0, (n, s) => n + s);
+        final frames = <DropFrame>[];
+        var before = 0;
+        // a stop part way: what went up comes down again
+        Future<(DropFrame?, String)> stopped() async {
+          for (var k = 0; k < frames.length; k++) {
+            await takeDropBack(parts[k], '$uid-p$k');
+          }
+          return (null, 'error: cancelled');
+        }
+
+        for (var n = 0; n < parts.length; n++) {
+          if (mediaCancelled.contains(uid)) return stopped();
+          final key = 's:$uid-p$n';
+          final at = before;
+          final watch = Timer.periodic(const Duration(milliseconds: 400), (_) {
+            if (mediaCancelled.contains(uid)) engine.fileCancel(key);
+            final q = engine.fileProgressOf(key);
+            if (q == null) return;
+            mediaPreparingSet(uid, q.preparing);
+            final inPart = sizes[n] * q.done / q.total;
+            mediaProgressUpdate(uid, 0.97 * (at + inPart) / total);
+          });
+          final (DropSent?, String) r;
+          try {
+            r = await sendDrop(
+              path: parts[n],
+              uid: '$uid-p$n',
+              members: [peer],
+              progress: false,
+            );
+          } finally {
+            watch.cancel();
+            mediaPreparingSet(uid, false);
+          }
+          final sent = r.$1;
+          if (r.$2 == 'error: cancelled') return stopped();
+          if (sent == null) {
+            await stopped();
+            return (null, r.$2);
+          }
+          frames.add(sent.frameFor(peer));
+          before += sizes[n];
+        }
+        if (mediaCancelled.contains(uid)) return stopped();
+        final sum = await sha256.bind(File(plain).openRead()).first;
+        return (DropFrame.whole(frames, sum: sum.toString()), 'ok');
+      });
+    } catch (e) {
+      dlog('files: app file not sent (${e.runtimeType})');
+      return (null, 'error: read');
+    } finally {
+      try {
+        await Directory(dir).delete(recursive: true);
+      } catch (_) {}
+    }
+  }
+
+  // the app file's parts, one after the other into the fetch folder, then
+  // joined and checked: its sum, then its signature against the pinned
+  // key. only a file that passes stays; its facts are kept for its bubble
+  Future<String> _fetchAppFile(
+    HaloDb d,
+    DropFetch f,
+    DropFrame frame,
+    String chat,
+  ) async {
+    // the parts and the file they make, at most one part over the file
+    final free = await appFileFreeBytes();
+    if (free != null && free < frame.size + kAppPartBytes + (16 << 20)) {
+      appFileFree[f.uid] = free;
+      return 'error: space';
+    }
+    fileWaitFetching(f.uid, true);
+    var before = 0;
+    try {
+      final paths = <String>[];
+      for (var n = 0; n < frame.parts.length; n++) {
+        final part = frame.parts[n];
+        final to = partPathOf(f.path, n);
+        paths.add(to);
+        if (await _whole(to, part.size)) {
+          before += part.size;
+          continue;
+        }
+        final key = 'f:${part.id}';
+        final mine = (d: d, key: key, chat: chat);
+        _fetching = mine;
+        final at = before;
+        final watch = Timer.periodic(const Duration(milliseconds: 500), (_) {
+          final q = engine.fileProgress(key);
+          if (q == null) return;
+          fileWaitShare(f.uid, (at + part.size * q.$1 / q.$2) / frame.size);
+        });
+        String r;
+        try {
+          r = await engine.fileFetch(part.fetchJob(to));
+        } catch (e) {
+          r = 'error: ${e.runtimeType}';
+        } finally {
+          watch.cancel();
+          if (identical(_fetching, mine)) _fetching = null;
+        }
+        if (r != 'ok') return r;
+        before += part.size;
+        fileWaitShare(f.uid, before / frame.size);
+      }
+      final info = await finishAppFile(paths, f.path, frame.sum);
+      if (info == null) return 'error: sig';
+      await keepAppFile(
+        await d.open(),
+        f.uid,
+        AppFileFacts(
+          version: info.version,
+          size: frame.size,
+          words: appFileWords(info.cert),
+          out: false,
+        ),
+        cert: info.cert,
+      );
+      return 'ok';
+    } finally {
+      fileWaitFetching(f.uid, false);
+    }
   }
 }

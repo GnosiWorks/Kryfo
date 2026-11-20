@@ -198,6 +198,7 @@ import 'voice_choice.dart';
 import 'zip_glance.dart' show zipGlanced, zipGlanceOf;
 import 'voice_format.dart';
 import 'file_drop.dart';
+import 'share_offline/app_file.dart';
 import 'tools/tools_bridge.dart' show ToolsBridge;
 import 'devchat/dev_chat.dart';
 import 'devchat/dev_frame.dart' show DevSelf, devInFrame;
