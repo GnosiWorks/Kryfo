@@ -372,22 +372,28 @@ void main() {
     // the newest of mine they held was deleted here for me alone; mine
     // written after it never reached them and stay, as they do when that
     // row is still here
-    test('mine they never saw stay when the newest they held is gone here', () async {
-      if (skip()) return;
-      await row('b0', now - 40 * _min, dir: 'out', got: true);
-      await row('b2', now - 20 * _min, dir: 'out');
-      await from(_alice, await clear(_alice, now - 10 * _min, theirs: 'b1'));
-      expect(await uids(), {'b2'});
-    });
+    test(
+      'mine they never saw stay when the newest they held is gone here',
+      () async {
+        if (skip()) return;
+        await row('b0', now - 40 * _min, dir: 'out', got: true);
+        await row('b2', now - 20 * _min, dir: 'out');
+        await from(_alice, await clear(_alice, now - 10 * _min, theirs: 'b1'));
+        expect(await uids(), {'b2'});
+      },
+    );
 
-    test('with no row named and none of mine they got, mine all stay', () async {
-      if (skip()) return;
-      await row('a1', now - 50 * _min);
-      await row('b1', now - 30 * _min, dir: 'out');
-      await row('b2', now - 20 * _min, dir: 'out');
-      await from(_alice, await clear(_alice, now - 10 * _min));
-      expect(await uids(), {'b1', 'b2'});
-    });
+    test(
+      'with no row named and none of mine they got, mine all stay',
+      () async {
+        if (skip()) return;
+        await row('a1', now - 50 * _min);
+        await row('b1', now - 30 * _min, dir: 'out');
+        await row('b2', now - 20 * _min, dir: 'out');
+        await from(_alice, await clear(_alice, now - 10 * _min));
+        expect(await uids(), {'b1', 'b2'});
+      },
+    );
 
     test('mine they got after its time stay with no row named', () async {
       if (skip()) return;

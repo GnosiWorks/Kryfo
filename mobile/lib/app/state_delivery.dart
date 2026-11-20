@@ -211,16 +211,15 @@ extension AppStateDelivery on AppState {
         ..['ctrl_timeouts'] = 0;
       return out;
     }
-    int less(Object? now, Object? then) => max(
-      0,
-      (now is int ? now : 0) - (then is int ? then : 0),
-    );
+    int less(Object? now, Object? then) =>
+        max(0, (now is int ? now : 0) - (then is int ? then : 0));
     final had = _quietTor['bounce_counts'];
     final counts = tx['bounce_counts'];
     out['bounce_counts'] = <String, int>{
       if (counts is Map)
         for (final e in counts.entries)
-          if (e.key is String) e.key as String: less(e.value, had is Map ? had[e.key] : 0),
+          if (e.key is String)
+            e.key as String: less(e.value, had is Map ? had[e.key] : 0),
     };
     final since = _quietSince ~/ 1000;
     final bounces = tx['bounces'];
