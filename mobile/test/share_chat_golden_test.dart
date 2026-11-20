@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/media_progress.dart' show mediaSendProgress;
 import 'package:kryfo/share_offline/app_file.dart';
 import 'package:kryfo/share_offline/share_api.dart';
 import 'package:kryfo/share_offline/share_chat.dart';
@@ -184,6 +185,8 @@ void main() {
             app: true,
           ),
         );
+        mediaSendProgress['o1'] = 0.3;
+        addTearDown(() => mediaSendProgress.remove('o1'));
         await t.pumpWidget(
           app(
             chat([

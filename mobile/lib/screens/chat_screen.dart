@@ -2345,6 +2345,7 @@ class _ChatScreenState extends State<ChatScreen>
   // its facts kept for its card, then sent as a file is. media_send checks
   // its signature again and cuts it into parts
   Future<void> _sendAppFile(AppFileSend a) async {
+    if (_isDev && !await _ensureDevStarted()) return;
     if (!mounted || _requestLocked || _sayMediaLater()) return;
     final uid = newMsgUid();
     final facts = AppFileFacts(

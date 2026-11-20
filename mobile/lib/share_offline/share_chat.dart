@@ -500,7 +500,7 @@ class AppFileCard extends StatelessWidget {
               _Bar(
                 value: w.share,
                 fill: HaloColors.amber,
-                track: HaloColors.line,
+                track: HaloColors.amber.withValues(alpha: 0.22),
               ),
               const SizedBox(height: 4),
               Row(
@@ -631,6 +631,7 @@ class _Bar extends StatelessWidget {
           FractionallySizedBox(
             alignment: AlignmentDirectional.centerStart,
             widthFactor: value.clamp(0.0, 1.0),
+            heightFactor: 1,
             child: ColoredBox(color: fill),
           ),
         ],
