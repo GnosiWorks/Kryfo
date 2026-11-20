@@ -31,8 +31,8 @@ bool contactMatches(String query, String id, String? nickname) {
 final _gaps = RegExp(r'[\s\p{P}\p{Z}]+', unicode: true);
 
 // a name holds what was typed with or without the gaps between its words,
-// or every word typed is in it: "storm owl", "stormowl", "owl fli" and
-// "storm-owl" all find storm-owl-flint
+// or every word typed starts one of its words: "storm owl", "stormowl",
+// "owl fli" and "storm-owl" all find storm-owl-flint
 bool nameMatches(String query, String name) {
   final q = fold(query.trim());
   if (q.isEmpty) return false;
@@ -41,6 +41,7 @@ bool nameMatches(String query, String name) {
   final bare = q.replaceAll(_gaps, '');
   if (bare.isEmpty) return false;
   if (h.replaceAll(_gaps, '').contains(bare)) return true;
+  final words = h.split(_gaps);
   final terms = q.split(_gaps).where((w) => w.isNotEmpty);
-  return terms.every(h.contains);
+  return terms.every((t) => words.any((w) => w.startsWith(t)));
 }

@@ -146,6 +146,9 @@ void main() {
       expect(nameMatches('day', _plain), isFalse);
       expect(nameMatches('night zebra', _plain), isFalse);
       expect(nameMatches('---', _plain), isFalse);
+      // a word typed has to start one of the name's words
+      expect(nameMatches('torm lint', _plain), isFalse);
+      expect(nameMatches('is it', 'Kristina'), isFalse);
       expect(nameMatches('', _plain), isFalse);
     });
 

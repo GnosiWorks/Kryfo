@@ -18,6 +18,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -60,6 +61,8 @@ type siReq struct {
 	at     time.Time
 	id     string
 	filter nostr.Filter
+	// when its eose went out, zero before
+	eosed time.Time
 }
 
 type relayStandIn struct {
@@ -179,6 +182,7 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 			s.mu.Lock()
 			c.subIDs = append(c.subIDs, e.SubscriptionID)
 			c.reqs = append(c.reqs, siReq{at: time.Now(), id: e.SubscriptionID, filter: f})
+			reqAt := len(c.reqs) - 1
 			for _, p := range f.Tags["p"] {
 				c.addrs[p] = true
 			}
@@ -249,6 +253,9 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 			if conn.Write(ctx, ws.MessageText, b) != nil {
 				return
 			}
+			s.mu.Lock()
+			c.reqs[reqAt].eosed = time.Now()
+			s.mu.Unlock()
 		case *nostr.CloseEnvelope:
 			s.mu.Lock()
 			c.closedIDs[string(*e)] = true
@@ -358,6 +365,25 @@ func (s *relayStandIn) windows(addr string) int {
 				if p == addr {
 					n++
 				}
+			}
+		}
+	}
+	return n
+}
+
+// the reqs for an address's own window r answered in full, eose and all
+func (s *relayStandIn) windowsRead(addr string) int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	n := 0
+	for _, c := range s.conns {
+		for _, q := range c.reqs {
+			f := q.filter
+			if q.eosed.IsZero() || f.LimitZero || len(f.IDs) > 0 || f.Until != 0 {
+				continue
+			}
+			if slices.Contains(f.Tags["p"], addr) {
+				n++
 			}
 		}
 	}
