@@ -9,6 +9,8 @@
 #
 # with the foss apks of the same tag given, the bundle is checked against
 # them (check-aab-libs.sh) and the build fails on any library missing.
+# every bundle is checked for install permissions and share code
+# (check-play-bundle.sh).
 set -euo pipefail
 # the apks as given, before the cd
 APKS=()
@@ -46,6 +48,9 @@ flutter pub get --enforce-lockfile
 flutter build appbundle --release --flavor play
 AAB=build/app/outputs/bundle/playRelease/app-play-release.aab
 sha256sum "$AAB"
+
+echo "== no install permission, no share code"
+bash "$SRC/repro/check-play-bundle.sh" "$AAB"
 
 if [ ${#APKS[@]} -gt 0 ]; then
   echo "== against the foss apks"
