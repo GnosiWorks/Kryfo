@@ -77,7 +77,8 @@ if command -v openssl >/dev/null && openssl genpkey -algorithm ed25519 -out "$t/
   KRYFO_SUMS_PUB=$pub run --check "$d" 0.6.0 && bad "unsigned passes with a pin" || ok "unsigned refused with a pin"
   KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/other.pem run "$d" 0.6.0 && bad "other key signs" || ok "other key refused"
   [ ! -e "$d/SHA256SUMS.sig" ] && ok "nothing signed by it" || bad "nothing signed by it"
-  run "$d" 0.6.0 && ok "no key still writes sums" || bad "no key still writes sums"
+  run "$d" 0.6.0 && ok "no key, no pin: sums unsigned" || bad "no key, no pin: sums unsigned"
+  KRYFO_SUMS_PUB=$pub run "$d" 0.6.0 && bad "a pin and no key passes" || ok "a pin and no key refused"
   # the sums key the app pins gets a signature the go side reads (engine/sumsig)
   KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/k.pem run "$d" 0.6.0
   { printf 'kryfo-sums-v1\nSHA256SUMS\n0.6.0\n'; cat "$d/SHA256SUMS"; } >"$t/msg"

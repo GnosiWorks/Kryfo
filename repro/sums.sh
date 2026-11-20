@@ -110,7 +110,15 @@ for s in SHA256SUMS SHA256SUMS-windows SHA256SUMS-linux; do
   cat "$s"
 done
 
-[ -n "${KRYFO_SUMS_KEY:-}" ] || { echo "not signed: no KRYFO_SUMS_KEY" >&2; exit 0; }
+if [ -z "${KRYFO_SUMS_KEY:-}" ]; then
+  # once the app pins a key, sums without signatures are no release
+  if [ -n "$(pinned)" ]; then
+    echo "the app pins a sums key: give KRYFO_SUMS_KEY to sign these" >&2
+    exit 2
+  fi
+  echo "not signed: no KRYFO_SUMS_KEY" >&2
+  exit 0
+fi
 [ -f "$KRYFO_SUMS_KEY" ] || { echo "no sums key at $KRYFO_SUMS_KEY" >&2; exit 2; }
 pub=$(pinned)
 [ -n "$pub" ] || { echo "the app pins no sums key: nothing signed" >&2; exit 2; }
