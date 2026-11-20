@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "جارٍ التحقق من الربط…",
   "linkCheckPillRetrying": "تعذّر التحقق، تُعاد المحاولة",
   "sendSheetOpenInGallery": "افتح في المعرض",
-  "pickNotOnPhone": "هذه الصورة ليست على هاتفك بعد. افتحها أولًا في صور Google، أو اختر صورة أخرى."
+  "pickNotOnPhone": "لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google."
 }

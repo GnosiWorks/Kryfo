@@ -11962,5 +11962,5 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sendSheetOpenInGallery => 'Apri nella galleria';
 
   @override
-  String get pickNotOnPhone => 'Questa foto non è ancora sul tuo telefono. Aprila prima in Google Foto, o scegline un\'altra.';
+  String get pickNotOnPhone => 'Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto.';
 }

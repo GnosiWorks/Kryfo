@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "リンクを確認中…",
   "linkCheckPillRetrying": "確認できません、再試行中",
   "sendSheetOpenInGallery": "ギャラリーで開く",
-  "pickNotOnPhone": "この写真はまだスマホにありません。先に Google フォトで開くか、別の写真を選んでください。"
+  "pickNotOnPhone": "写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。"
 }

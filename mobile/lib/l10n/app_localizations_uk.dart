@@ -12092,5 +12092,5 @@ class AppLocalizationsUk extends AppLocalizations {
   String get sendSheetOpenInGallery => 'Відкрити в галереї';
 
   @override
-  String get pickNotOnPhone => 'Цього фото ще немає на телефоні. Спершу відкрийте його в Google Фото або виберіть інше.';
+  String get pickNotOnPhone => 'Фото не надійшло. Якщо воно лише в хмарі, спершу відкрий його в Google Фото.';
 }

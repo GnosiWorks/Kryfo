@@ -11958,5 +11958,5 @@ class AppLocalizationsUr extends AppLocalizations {
   String get sendSheetOpenInGallery => 'گیلری میں کھولیں';
 
   @override
-  String get pickNotOnPhone => 'یہ تصویر ابھی آپ کے فون پر نہیں ہے۔ پہلے اسے Google Photos میں کھولیں، یا کوئی اور چنیں۔';
+  String get pickNotOnPhone => 'کوئی تصویر نہیں آئی۔ اگر یہ صرف کلاؤڈ میں ہے تو پہلے اسے Google Photos میں کھولیں۔';
 }

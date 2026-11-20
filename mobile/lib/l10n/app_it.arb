@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "Verifica del collegamento…",
   "linkCheckPillRetrying": "Verifica non riuscita, nuovo tentativo",
   "sendSheetOpenInGallery": "Apri nella galleria",
-  "pickNotOnPhone": "Questa foto non è ancora sul tuo telefono. Aprila prima in Google Foto, o scegline un'altra."
+  "pickNotOnPhone": "Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto."
 }

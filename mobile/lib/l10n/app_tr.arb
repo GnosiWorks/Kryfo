@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "Bağlantı denetleniyor…",
   "linkCheckPillRetrying": "Denetlenemedi, yeniden deneniyor",
   "sendSheetOpenInGallery": "Galeride aç",
-  "pickNotOnPhone": "Bu fotoğraf henüz telefonunda değil. Önce Google Fotoğraflar'da aç ya da başka birini seç."
+  "pickNotOnPhone": "Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar'da aç."
 }

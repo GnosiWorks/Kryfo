@@ -16277,7 +16277,7 @@
     "description": "widgets/link_check_pill.dart: the same pill when the check could not finish yet (offline, a slow relay); it keeps trying by itself"
   },
   "sendSheetOpenInGallery": "Open in Gallery",
-  "pickNotOnPhone": "This photo isn't on your phone yet. Open it in Google Photos first, or pick another.",
+  "pickNotOnPhone": "No photo came through. If it's only in the cloud, open it in Google Photos first.",
   "@sendSheetOpenInGallery": {
     "description": "widgets/send_sheet.dart: the second row under choose photos and videos on a phone. opens the phone's own gallery app, for a photo the system photo picker cannot load"
   },

@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "Verknüpfung wird geprüft…",
   "linkCheckPillRetrying": "Prüfung nicht möglich, neuer Versuch",
   "sendSheetOpenInGallery": "In der Galerie öffnen",
-  "pickNotOnPhone": "Dieses Foto ist noch nicht auf deinem Handy. Öffne es zuerst in Google Fotos oder wähle ein anderes."
+  "pickNotOnPhone": "Kein Foto angekommen. Wenn es nur in der Cloud ist, öffne es zuerst in Google Fotos."
 }

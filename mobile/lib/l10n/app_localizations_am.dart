@@ -11958,5 +11958,5 @@ class AppLocalizationsAm extends AppLocalizations {
   String get sendSheetOpenInGallery => 'በማዕከለ ስዕላት ክፈት';
 
   @override
-  String get pickNotOnPhone => 'ይህ ፎቶ ገና በስልክዎ ላይ የለም። መጀመሪያ በGoogle ፎቶዎች ይክፈቱት፣ ወይም ሌላ ይምረጡ።';
+  String get pickNotOnPhone => 'ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።';
 }

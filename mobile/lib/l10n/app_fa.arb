@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "در حال بررسی پیوند…",
   "linkCheckPillRetrying": "بررسی نشد، تلاش دوباره",
   "sendSheetOpenInGallery": "باز کردن در گالری",
-  "pickNotOnPhone": "این عکس هنوز روی گوشی شما نیست. اول آن را در Google Photos باز کنید، یا عکس دیگری انتخاب کنید."
+  "pickNotOnPhone": "هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید."
 }

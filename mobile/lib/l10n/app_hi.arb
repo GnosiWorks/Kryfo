@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "लिंक जाँचा जा रहा है…",
   "linkCheckPillRetrying": "जाँच नहीं हो सकी, फिर से कोशिश",
   "sendSheetOpenInGallery": "गैलरी में खोलें",
-  "pickNotOnPhone": "यह फ़ोटो अभी आपके फ़ोन पर नहीं है। पहले इसे Google Photos में खोलें, या कोई दूसरी चुनें।"
+  "pickNotOnPhone": "कोई फ़ोटो नहीं आई। अगर यह सिर्फ़ क्लाउड में है, तो पहले इसे Google Photos में खोलें।"
 }

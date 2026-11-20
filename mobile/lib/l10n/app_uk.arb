@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "Перевірка зв’язку…",
   "linkCheckPillRetrying": "Не вдалося перевірити, повторюємо",
   "sendSheetOpenInGallery": "Відкрити в галереї",
-  "pickNotOnPhone": "Цього фото ще немає на телефоні. Спершу відкрийте його в Google Фото або виберіть інше."
+  "pickNotOnPhone": "Фото не надійшло. Якщо воно лише в хмарі, спершу відкрий його в Google Фото."
 }

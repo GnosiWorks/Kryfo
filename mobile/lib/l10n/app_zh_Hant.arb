@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "正在檢查連結…",
   "linkCheckPillRetrying": "無法檢查，正在重試",
   "sendSheetOpenInGallery": "在相簿中開啟",
-  "pickNotOnPhone": "這張相片還不在你的手機上。請先在 Google 相簿中開啟它，或選擇另一張。"
+  "pickNotOnPhone": "沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。"
 }

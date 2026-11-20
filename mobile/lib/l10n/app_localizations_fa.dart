@@ -11940,5 +11940,5 @@ class AppLocalizationsFa extends AppLocalizations {
   String get sendSheetOpenInGallery => 'باز کردن در گالری';
 
   @override
-  String get pickNotOnPhone => 'این عکس هنوز روی گوشی شما نیست. اول آن را در Google Photos باز کنید، یا عکس دیگری انتخاب کنید.';
+  String get pickNotOnPhone => 'هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید.';
 }

@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:kryfo/gallery_pick.dart';
+import 'package:kryfo/l10n/app_localizations.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_guard.dart';
 import 'package:kryfo/lock_state.dart';
@@ -30,6 +31,22 @@ void main() {
     lockState.inVault = false;
     said = 0;
     sayNotOnPhone = () => said++;
+  });
+
+  group('the not on the phone line', () {
+    test('says nothing came, and where a cloud photo opens', () {
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect(
+        en.pickNotOnPhone,
+        "No photo came through. If it's only in the cloud, open it in "
+        'Google Photos first.',
+      );
+      for (final l in AppLocalizations.supportedLocales) {
+        final s = lookupAppLocalizations(l).pickNotOnPhone;
+        expect(s.trim(), isNotEmpty, reason: '$l');
+        if (l.languageCode != 'en') expect(s, isNot(en.pickNotOnPhone));
+      }
+    });
   });
 
   group('the gallery app answer', () {

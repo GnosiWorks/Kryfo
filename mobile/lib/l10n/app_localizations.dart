@@ -20719,7 +20719,7 @@ abstract class AppLocalizations {
   /// recent_files.dart: one line when a photo pick came back with nothing, unreadable, or too late. usually a photo kept only in the cloud; Google Photos as the app is named in each language
   ///
   /// In en, this message translates to:
-  /// **'This photo isn\'t on your phone yet. Open it in Google Photos first, or pick another.'**
+  /// **'No photo came through. If it\'s only in the cloud, open it in Google Photos first.'**
   String get pickNotOnPhone;
 }
 

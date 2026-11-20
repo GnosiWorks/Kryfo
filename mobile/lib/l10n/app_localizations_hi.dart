@@ -11948,5 +11948,5 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sendSheetOpenInGallery => 'गैलरी में खोलें';
 
   @override
-  String get pickNotOnPhone => 'यह फ़ोटो अभी आपके फ़ोन पर नहीं है। पहले इसे Google Photos में खोलें, या कोई दूसरी चुनें।';
+  String get pickNotOnPhone => 'कोई फ़ोटो नहीं आई। अगर यह सिर्फ़ क्लाउड में है, तो पहले इसे Google Photos में खोलें।';
 }

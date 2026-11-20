@@ -12126,5 +12126,5 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sendSheetOpenInGallery => 'Otwórz w galerii';
 
   @override
-  String get pickNotOnPhone => 'Tego zdjęcia nie ma jeszcze na telefonie. Najpierw otwórz je w Zdjęciach Google albo wybierz inne.';
+  String get pickNotOnPhone => 'Żadne zdjęcie nie dotarło. Jeśli jest tylko w chmurze, najpierw otwórz je w Zdjęciach Google.';
 }

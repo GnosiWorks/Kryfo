@@ -11900,5 +11900,5 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sendSheetOpenInGallery => 'ဓာတ်ပုံပြခန်းတွင် ဖွင့်ရန်';
 
   @override
-  String get pickNotOnPhone => 'ဤဓာတ်ပုံသည် သင့်ဖုန်းထဲတွင် မရှိသေးပါ။ Google Photos တွင် အရင်ဖွင့်ပါ၊ သို့မဟုတ် အခြားတစ်ပုံ ရွေးပါ။';
+  String get pickNotOnPhone => 'ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။';
 }

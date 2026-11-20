@@ -11890,5 +11890,5 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sendSheetOpenInGallery => 'Mở trong thư viện';
 
   @override
-  String get pickNotOnPhone => 'Ảnh này chưa có trên điện thoại của bạn. Hãy mở nó trong Google Photos trước, hoặc chọn ảnh khác.';
+  String get pickNotOnPhone => 'Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước.';
 }

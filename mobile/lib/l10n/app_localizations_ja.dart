@@ -11894,5 +11894,5 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sendSheetOpenInGallery => 'ギャラリーで開く';
 
   @override
-  String get pickNotOnPhone => 'この写真はまだスマホにありません。先に Google フォトで開くか、別の写真を選んでください。';
+  String get pickNotOnPhone => '写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。';
 }

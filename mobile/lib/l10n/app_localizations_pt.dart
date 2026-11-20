@@ -11960,5 +11960,5 @@ class AppLocalizationsPt extends AppLocalizations {
   String get sendSheetOpenInGallery => 'Abrir na galeria';
 
   @override
-  String get pickNotOnPhone => 'Esta foto ainda não está no seu telefone. Abra-a primeiro no Google Fotos, ou escolha outra.';
+  String get pickNotOnPhone => 'Nenhuma foto chegou. Se ela estiver só na nuvem, abra-a primeiro no Google Fotos.';
 }

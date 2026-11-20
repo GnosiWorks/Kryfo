@@ -11894,5 +11894,5 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sendSheetOpenInGallery => '갤러리에서 열기';
 
   @override
-  String get pickNotOnPhone => '이 사진은 아직 휴대폰에 없어요. 먼저 Google 포토에서 열거나 다른 사진을 고르세요.';
+  String get pickNotOnPhone => '사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.';
 }

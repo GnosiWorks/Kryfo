@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "Memeriksa tautan…",
   "linkCheckPillRetrying": "Tidak bisa memeriksa, mencoba lagi",
   "sendSheetOpenInGallery": "Buka di galeri",
-  "pickNotOnPhone": "Foto ini belum ada di ponselmu. Buka dulu di Google Foto, atau pilih yang lain."
+  "pickNotOnPhone": "Tidak ada foto yang masuk. Kalau fotonya hanya ada di cloud, buka dulu di Google Foto."
 }

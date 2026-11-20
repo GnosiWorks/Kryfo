@@ -12200,5 +12200,5 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sendSheetOpenInGallery => 'افتح في المعرض';
 
   @override
-  String get pickNotOnPhone => 'هذه الصورة ليست على هاتفك بعد. افتحها أولًا في صور Google، أو اختر صورة أخرى.';
+  String get pickNotOnPhone => 'لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google.';
 }

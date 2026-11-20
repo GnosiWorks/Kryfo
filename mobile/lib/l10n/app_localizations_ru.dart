@@ -12095,5 +12095,5 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sendSheetOpenInGallery => 'Открыть в галерее';
 
   @override
-  String get pickNotOnPhone => 'Этого фото пока нет на телефоне. Сначала откройте его в Google Фото или выберите другое.';
+  String get pickNotOnPhone => 'Фото не пришло. Если оно только в облаке, сначала открой его в Google Фото.';
 }

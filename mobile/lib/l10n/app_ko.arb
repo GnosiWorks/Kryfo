@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "연결 확인 중…",
   "linkCheckPillRetrying": "확인 못 함, 다시 시도 중",
   "sendSheetOpenInGallery": "갤러리에서 열기",
-  "pickNotOnPhone": "이 사진은 아직 휴대폰에 없어요. 먼저 Google 포토에서 열거나 다른 사진을 고르세요."
+  "pickNotOnPhone": "사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요."
 }

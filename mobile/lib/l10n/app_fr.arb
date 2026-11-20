@@ -3402,5 +3402,5 @@
   "linkCheckPillChecking": "Vérification de l’association…",
   "linkCheckPillRetrying": "Vérification impossible, nouvel essai",
   "sendSheetOpenInGallery": "Ouvrir dans la galerie",
-  "pickNotOnPhone": "Cette photo n'est pas encore sur votre téléphone. Ouvrez-la d'abord dans Google Photos, ou choisissez-en une autre."
+  "pickNotOnPhone": "Aucune photo n'est arrivée. Si elle n'est que dans le cloud, ouvrez-la d'abord dans Google Photos."
 }

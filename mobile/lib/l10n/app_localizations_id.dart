@@ -11890,5 +11890,5 @@ class AppLocalizationsId extends AppLocalizations {
   String get sendSheetOpenInGallery => 'Buka di galeri';
 
   @override
-  String get pickNotOnPhone => 'Foto ini belum ada di ponselmu. Buka dulu di Google Foto, atau pilih yang lain.';
+  String get pickNotOnPhone => 'Tidak ada foto yang masuk. Kalau fotonya hanya ada di cloud, buka dulu di Google Foto.';
 }
