@@ -90,6 +90,7 @@ import 'backup.dart'
         backupRunning,
         identityReplaced,
         finishHeldRestores,
+        heldRestoresBeforeOpen,
         outOfSpace,
         restoreRunning,
         sweepBackupLeftovers;

@@ -582,6 +582,7 @@ Future<void>? _heldRun;
 /// finished as it would have been, and one cut before goes. throws when a
 /// step would not go: the start stops, and a retry runs it again
 Future<void> finishHeldRestores({LockState? lock}) async {
+  _heldAsked = true;
   final run = _heldRun ??= _finishHeld(lock ?? lockState);
   try {
     await run;
@@ -590,6 +591,14 @@ Future<void> finishHeldRestores({LockState? lock}) async {
     rethrow;
   }
 }
+
+/// a database about to open waits for that finish, or tries it again after
+/// one that failed, once the start has asked for it (main does, first)
+Future<void> heldRestoresBeforeOpen() async {
+  if (_heldAsked) await finishHeldRestores();
+}
+
+var _heldAsked = false;
 
 /// a new process, for a test's restart
 @visibleForTesting

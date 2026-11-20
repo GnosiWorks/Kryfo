@@ -63,13 +63,14 @@ Future<void> letRestoredKeyGo(HaloContainer c) async {
   await prefs.remove(kRestoreHeldPref);
 }
 
-/// whether a start has a record to read. a store with no prefs reads it
+/// whether a start has a record to read. prefs that will not read had no
+/// mark written either
 Future<bool> restoreHeld() async {
   try {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(kRestoreHeldPref) == true;
   } catch (_) {
-    return true;
+    return false;
   }
 }
 

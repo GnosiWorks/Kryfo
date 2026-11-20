@@ -38,6 +38,8 @@ const _apart = {
   // landed (heal.dart)
   'restore.after',
   'restore.cut',
+  // a restore's key is held until its last step (restore_key.dart)
+  'restore.held',
   // a linked device's lock state key: its own end, read before any unlock
   // (devices/linked_lock.dart)
   'linked_lock_key',

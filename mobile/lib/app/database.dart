@@ -65,7 +65,7 @@ class HaloDb
     if (name == null) throw StateError('${container.dbFile} has no key here');
     // a restore cut short: its key goes to the file it belongs to, and
     // the rest of it is done, before any file opens
-    await finishHeldRestores();
+    await heldRestoresBeforeOpen();
     final kept = await keyStoreCall(() => _storage.read(key: name));
     if (kept != null) return kept;
     if (await File(await container.dbPath()).exists()) {
