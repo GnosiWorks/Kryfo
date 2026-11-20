@@ -11,7 +11,7 @@ import 'dart:typed_data';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sqflite_sqlcipher/sqflite.dart' show openDatabase;
+import 'package:sqflite_sqlcipher/sqflite.dart' show Database, openDatabase;
 
 import 'dlog.dart';
 import 'shred.dart';
@@ -399,44 +399,58 @@ Future<void> _toNumberedName(HaloContainer c, String docs) async {
     // a hidden chats file waits for its pin (settleOldName)
     if (c.wrapped) return;
     if (!await _decoyOldWins(old, now)) return;
-    await _shredDb(now);
+    await _dropMain(now);
   }
   _moveDb(old, now);
 }
 
 // the decoy under both names: the one holding an identity is the decoy.
-// one without an identity was never opened as one (an older version makes
-// the file at its start and writes nothing in it), and it goes with its key.
-// when both hold one, both stay as they are
+// the numbered one without (a place holder) gives way. an old one that
+// opens and holds none was never a decoy (an older version makes the file
+// at its start and writes nothing in it), and it goes with its key. any
+// other pair stays as it is
 Future<bool> _decoyOldWins(String old, String now) async {
-  final oldKey = await _registry.read(key: kOldDecoyKeyName);
   final nowKey = await _registry.read(key: kDecoyKeyName);
-  if (!await _holdsIdentity(old, oldKey)) {
+  if (await _identityIn(now, nowKey) != true) return true;
+  final oldKey = await _registry.read(key: kOldDecoyKeyName);
+  if (await _identityIn(old, oldKey) == false) {
     // the key first: a stop before the file goes leaves a file nothing opens
     await _registry.delete(key: kOldDecoyKeyName);
     await _shredDb(old);
-    return false;
   }
-  return !await _holdsIdentity(now, nowKey);
+  return false;
 }
 
-Future<bool> _holdsIdentity(String path, String? key) async {
-  if (key == null) return false;
+// true when the file opens under [key] and holds an identity, false when
+// it opens and holds none, null when it does not open (a place holder, or
+// another key). opened as the app would, so a journal left by a stop is
+// rolled back rather than refused
+Future<bool?> _identityIn(String path, String? key) async {
+  if (key == null) return null;
+  final Database db;
   try {
-    final db = await openDatabase(
-      path,
-      password: key,
-      readOnly: true,
-      singleInstance: false,
-    );
-    try {
-      return (await db.rawQuery('SELECT 1 FROM identity LIMIT 1')).isNotEmpty;
-    } finally {
-      await db.close();
-    }
+    db = await openDatabase(path, password: key, singleInstance: false);
   } catch (_) {
-    // a place holder, a file under another key, or one without the table
-    return false;
+    return null;
+  }
+  try {
+    final t = await db.rawQuery(
+      "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'identity'",
+    );
+    if (t.isEmpty) return false;
+    return (await db.rawQuery('SELECT 1 FROM identity LIMIT 1')).isNotEmpty;
+  } catch (_) {
+    return null;
+  } finally {
+    await db.close();
+  }
+}
+
+// a numbered main file that gives way. a sidecar beside it is the other
+// one's, moved there by a start that stopped, or is taken over by its own
+Future<void> _dropMain(String path) async {
+  if (rawFiles(() => File(path).existsSync())) {
+    await rawFiles(() => shredFile(path));
   }
 }
 
@@ -470,19 +484,15 @@ Future<void> settleOldName(HaloContainer c, String key) async {
   if (!rawFiles(() => File(old).existsSync())) return;
   if (rawFiles(() => File(now).existsSync())) {
     if (await _opensUnder(now, key) || !await _opensUnder(old, key)) return;
-    await _shredDb(now);
+    await _dropMain(now);
   }
   _moveDb(old, now);
 }
 
+// opened as the app would, so a journal left by a stop is rolled back
 Future<bool> _opensUnder(String path, String key) async {
   try {
-    final db = await openDatabase(
-      path,
-      password: key,
-      readOnly: true,
-      singleInstance: false,
-    );
+    final db = await openDatabase(path, password: key, singleInstance: false);
     try {
       await db.rawQuery('SELECT count(*) FROM sqlite_master');
       return true;

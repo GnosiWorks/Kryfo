@@ -116,12 +116,12 @@ void main() {
         p.join(docs.path, 'k2.db'),
       ).writeAsBytesSync(gzip.decode(File('$dir/k2.db.gz').readAsBytesSync()));
       // what 0.6.0's start leaves: an empty decoy file of its own, its
-      // tables and no identity, and a journal beside it
+      // tables and no identity, and an empty journal beside it
       final stale = await openDatabase(p.join(docs.path, 'halo_d.db'));
       await stale.execute('CREATE TABLE identity (id TEXT PRIMARY KEY)');
       await stale.execute('CREATE TABLE messages (plaintext TEXT)');
       await stale.close();
-      File(p.join(docs.path, 'halo_d.db-journal')).writeAsBytesSync([9]);
+      File(p.join(docs.path, 'halo_d.db-journal')).writeAsBytesSync([0]);
       FlutterSecureStorage.setMockInitialValues({
         'halo.k2.key': "x'${'0d' * 32}'",
         'halo.d.key': "x'${'0e' * 32}'",

@@ -117,6 +117,17 @@ String _unmark(String row) {
   return jsonEncode(r);
 }
 
+// a file's row by its folder and name: a row whose file landed here points
+// at this phone's folder (media_names.dart), the rest keep the old path
+String _byName(String row) {
+  final r = jsonDecode(row) as Map<String, Object?>;
+  for (final c in ['media_path', 'file_path']) {
+    final v = r[c];
+    if (v is String) r[c] = p.join(p.basename(p.dirname(v)), p.basename(v));
+  }
+  return jsonEncode(r);
+}
+
 Uint8List _bytes(String hex) => Uint8List.fromList([
   for (var i = 0; i < hex.length; i += 2)
     int.parse(hex.substring(i, i + 2), radix: 16),
@@ -260,13 +271,19 @@ void main() {
             !hidden &&
             {'hidden_chats', 'vault_meta', 'vault_inbox'}.contains(t);
         expect(
-          after[t],
+          [for (final r in after[t]!) _byName(r)]..sort(),
           scrubbed
               ? isEmpty
-              : ([for (final r in everydayBefore[t]!) _unmark(r)]..sort()),
+              : ([for (final r in everydayBefore[t]!) _byName(_unmark(r))]
+                  ..sort()),
           reason: t,
         );
       }
+      // the photo's row names it where it landed
+      final photo = (await raw.rawQuery(
+        "SELECT media_path FROM messages WHERE msg_uid = 'a-6'",
+      )).single['media_path'];
+      expect(photo, p.join(docs.path, 'media', 'a-6.jpg'));
       final alice = (await restart.getContact(_alice))!;
       expect(alice['verified'], 1);
       expect(alice['verified_key'], isNotNull);
@@ -351,7 +368,11 @@ void main() {
         expect(await v.getVersion(), 98);
         final rows = await _rows(v, only: hiddenCols);
         for (final t in hiddenBefore.keys) {
-          expect(rows[t], hiddenBefore[t], reason: 'hidden $t');
+          expect(
+            [for (final r in rows[t]!) _byName(r)]..sort(),
+            [for (final r in hiddenBefore[t]!) _byName(r)]..sort(),
+            reason: 'hidden $t',
+          );
         }
         final hush = (await vault.getContact(_hush))!;
         expect(hush['verified'], 1);
