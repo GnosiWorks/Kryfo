@@ -31,10 +31,11 @@ cp "$here/$gen.dart" "$src/test/make_06x_test.dart"
 cp "$here/$more.dart" "$src/test/make_06x_more.dart"
 # a backup reads the identity's keys the start loaded: the one hook the
 # generator needs, appended to the checkout for this run only
-ident="$src/lib/app/state_identity.dart"
-cp "$ident" "$build/state_identity.dart.orig"
-trap 'cp "$build/state_identity.dart.orig" "$ident"; rm -f "$src/test/make_06x_test.dart" "$src/test/make_06x_more.dart"' EXIT
+trap 'rm -f "$src/test/make_06x_test.dart" "$src/test/make_06x_more.dart"' EXIT
 if [ "$gen" = make_06x ]; then
+  ident="$src/lib/app/state_identity.dart"
+  cp "$ident" "$build/state_identity.dart.orig"
+  trap 'cp "$build/state_identity.dart.orig" "$ident"; rm -f "$src/test/make_06x_test.dart" "$src/test/make_06x_more.dart"' EXIT
   cat >> "$ident" <<'HOOK'
 
 extension UpgradeFixtureKeys on AppState {
@@ -45,6 +46,6 @@ fi
 rm -rf "$out/docs"
 cd "$src"
 flutter pub get >/dev/null
-UPGRADE_OUT="$out" UPGRADE_VERSION="${4:-$version}" KRYFO_HOST_ENGINE="$engine" \
+UPGRADE_PHOTO="$here/../photo_512.jpg" UPGRADE_OUT="$out" UPGRADE_VERSION="${4:-$version}" KRYFO_HOST_ENGINE="$engine" \
   KRYFO_SIGNAL_LIB="$shim" flutter test test/make_06x_test.dart
 git -C "$co" rev-parse HEAD > "$out/made_from"

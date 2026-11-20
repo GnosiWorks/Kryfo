@@ -66,6 +66,9 @@ const anchors = {
 
 // words that may sit only inside a database: the plaintext scan looks for
 // them in every other file
+// a real photo, from this tree's fixtures (older trees may lack it)
+final photo = Platform.environment['UPGRADE_PHOTO']!;
+
 const markers = [
   'first words',
   'a reply, edited',
@@ -134,8 +137,7 @@ void main() {
       // a non default for each, so a value lost shows
       // relay, which 0.6 shows as fast
       'send_mode': 'balanced',
-      'app_locale': 'de',
-      'theme_accent': 'green',
+      'theme_accent': 'purple',
       'theme_light': 'true',
       'disguise_on': '1',
       'my_handle': 'quietmaple',
@@ -158,6 +160,7 @@ void main() {
       'voice_speed': 1.5,
       // read by the android side too, so a pref
       'delivery_mode': 'checkins',
+      'app_locale': 'de',
     });
     m.setMockMethodCallHandler(
       const MethodChannel('plugins.flutter.io/path_provider'),
@@ -166,7 +169,11 @@ void main() {
     sql = SqliteChannel.install()!;
   });
 
-  tearDown(() => sql.uninstall());
+  tearDown(() {
+    sql.uninstall();
+    // its own folder: the rows name it, and no later test may find it
+    docs.deleteSync(recursive: true);
+  });
 
   test('the files of $version', () async {
     expect(out, isNotEmpty, reason: 'UPGRADE_OUT names where they go');
@@ -207,7 +214,7 @@ void main() {
     // the media a chat names, where the app keeps them
     final media = await HaloContainer.everyday.mediaDir();
     File(p.join(media.path, 'a-6.jpg')).writeAsBytesSync(
-      File('test/fixtures/photo_512.jpg').readAsBytesSync(),
+      File(photo).readAsBytesSync(),
     );
     File(p.join(media.path, 'a-8.opus')).writeAsBytesSync(
       List.generate(600, (i) => (i * 7) & 0xff),
@@ -217,7 +224,7 @@ void main() {
       '%PDF-1.4\n% kryfo test file\n%%EOF\n',
     );
     File(p.join(media.path, 'g-4.jpg')).writeAsBytesSync(
-      File('test/fixtures/photo_512.jpg').readAsBytesSync(),
+      File(photo).readAsBytesSync(),
     );
 
     // a 1:1 thread with everything a message can carry
@@ -360,7 +367,7 @@ void main() {
     );
     final vmedia = await HaloContainer.vault.mediaDir();
     File(p.join(vmedia.path, 'h-3.jpg')).writeAsBytesSync(
-      File('test/fixtures/photo_512.jpg').readAsBytesSync(),
+      File(photo).readAsBytesSync(),
     );
     await vault.saveMessage(
       hush,

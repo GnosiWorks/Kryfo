@@ -344,10 +344,19 @@ void main() {
         _keep(f.settings);
       });
 
+      final kept = {
+        for (final e in Directory('$on/back').listSync())
+          p.basename(e.path).replaceAll('.gz', ''),
+      };
       for (final name in _dbs) {
         test('$name opens at 98 as a new install, with what $back wrote, '
             'and a second open changes nothing', () async {
           if (skip()) return;
+          if (!kept.contains(f.file(name))) {
+            // 0.6.0 looks for the old names and never finds this one
+            markTestSkipped('$back never opened the $name file');
+            return;
+          }
           final db = await start(f, name);
           final raw = await db.open();
           expect(await raw.getVersion(), 98);
@@ -461,8 +470,13 @@ void main() {
           await old.close();
           final db = await start(f, name);
           final after = await _rows(await db.open(), only: cols);
+          // the one change an open makes: folders named by number, rows
+          // and files moved together (media_names.dart)
+          String moved(String row) => row
+              .replaceAll('/media_v/', '/media_k3/')
+              .replaceAll('/media_d/', '/media_k2/');
           for (final t in before.keys) {
-            expect(after[t], before[t], reason: t);
+            expect(after[t], [for (final r in before[t]!) moved(r)]..sort(), reason: t);
           }
           await db.close();
         });
@@ -556,12 +570,17 @@ void main() {
         expect(c[Carried.route], 'balanced');
         expect(c[Carried.delivery], 'checkins');
         expect(c[Carried.language], 'de');
-        expect(c[Carried.accent], 'green');
+        expect(c[Carried.accent], 'purple');
         expect(c[Carried.light], isTrue);
         expect(c[Carried.voice], isTrue);
         expect(c[Carried.typing], isFalse);
         expect(c[Carried.shield], isFalse);
-        expect(c[Carried.previewsHidden], isFalse);
+        // setting a pin hides previews on its own: what the old version
+        // left is what reads here
+        expect(
+          c[Carried.previewsHidden],
+          f.settings['prefs:notif_hide_content'] != 'false',
+        );
         expect(c[Carried.intros], isFalse);
         final s = await secureStore.readAll();
         expect(s['fc_counter'], '9');
@@ -584,6 +603,8 @@ void main() {
           bio: NoBio(),
           revealAfter: Duration.zero,
         );
+        // the app's start moves the names from before first
+        await moveToNumberedNames(docs.path);
         // the app has the decoy's session up by the time a pin is typed
         decoyReady = true;
         addTearDown(() => decoyReady = false);
@@ -670,7 +691,12 @@ void main() {
         }
         // every file the open added, by name: a database's own, or one the
         // app is known to make
-        final added = after.keys.toSet().difference(before.keys.toSet());
+        String moved(String k) => k
+            .replaceFirst(RegExp(r'^media_v/'), 'media_k3/')
+            .replaceFirst(RegExp(r'^media_d/'), 'media_k2/');
+        final added = after.keys.toSet().difference({
+          for (final k in before.keys) moved(k),
+        });
         expect(added, isEmpty, reason: '$added');
       });
 
@@ -761,12 +787,26 @@ void main() {
           expect(s['fc_counter'], '9');
           final c = await readCarriedSettings(HaloContainer.everyday);
           expect(c[Carried.route], 'balanced');
+          // only a file with the hidden chats carries how far each address
+          // read: without them every relay is read whole (backup.dart)
           expect(
             await catchUpAnchors(docs.path),
-            (f.expected['anchors'] as Map).map(
-              (k, v) => MapEntry(k as String, int.parse(v as String)),
-            ),
+            hidden
+                ? (f.expected['anchors'] as Map).map(
+                    (k, v) => MapEntry(k as String, int.parse(v as String)),
+                  )
+                : isEmpty,
           );
+          // nothing of the restore is left in the clear beside the databases:
+          // the picked copy and the stage are no place for words
+          for (final e in docs.listSync(recursive: true)) {
+            if (e is! File || e.path == at) continue;
+            if (RegExp(r'\.db(-wal|-shm|-journal)?$').hasMatch(e.path)) continue;
+            final text = _textOf(e);
+            for (final w in f.markers) {
+              expect(text, isNot(contains(w)), reason: '${e.path} holds "$w"');
+            }
+          }
           // the hidden chats wait for a pin of their own, then open with it
           expect(restoredHidden, hidden);
           if (hidden) {

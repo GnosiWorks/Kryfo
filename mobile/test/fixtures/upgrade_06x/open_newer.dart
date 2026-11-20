@@ -73,6 +73,7 @@ void main() {
     m.setMockMethodCallHandler(paths, (_) async => docs.path);
     sql = SqliteChannel.install()!;
     useEngineForTest(_Engine());
+    restoreRunningForTest = false;
   });
 
   tearDown(() {

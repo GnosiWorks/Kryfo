@@ -7,12 +7,14 @@ import 'dart:typed_data';
 
 import 'package:kryfo/main.dart';
 
+final photo = Platform.environment['UPGRADE_PHOTO']!;
+
 Future<void> more(HaloDb db, String gid) async {
   await db.fillFileIndex();
   await db.sizeFileIndex();
   await db.putGroupPhoto(
     gid,
     1,
-    Uint8List.fromList(File('test/fixtures/photo_512.jpg').readAsBytesSync()),
+    Uint8List.fromList(File(photo).readAsBytesSync()),
   );
 }
