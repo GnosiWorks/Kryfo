@@ -89,15 +89,20 @@ type store struct {
 	path string
 	m    map[string]entry
 	// handles released in the last while, with the time on the release, so
-	// a claim signed before it cannot bring the handle back. in memory only:
-	// past the clock window no such claim is taken anyway
+	// a claim signed before it cannot bring the handle back, also after a
+	// restart (goneFile). past the clock window no such claim is taken
+	// anyway, so a time lives about that long and goes
 	gone map[string]int64
 	// one more with every change
 	gen uint64
+	// the change that last touched gone
+	goneGen uint64
 
-	// one file write at a time, and the last change it holds
-	wmu   sync.Mutex
-	saved uint64
+	// one file write at a time, the last change it holds, and the last
+	// change of gone its file holds
+	wmu       sync.Mutex
+	saved     uint64
+	goneSaved uint64
 
 	// the file still has the claim times older registries wrote
 	legacy bool
@@ -108,6 +113,13 @@ type store struct {
 // write would replace every handle with what is left in memory
 func loadStore(path string) (*store, error) {
 	s := &store{path: path, m: map[string]entry{}, gone: map[string]int64{}}
+	if b, err := os.ReadFile(goneFile(path)); err == nil {
+		if err := json.Unmarshal(b, &s.gone); err != nil {
+			return nil, fmt.Errorf("%s: %w", goneFile(path), err)
+		}
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
 	b, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
 		return s, nil
@@ -120,6 +132,24 @@ func loadStore(path string) (*store, error) {
 	}
 	s.legacy = bytes.Contains(b, []byte(`"claimed_at"`))
 	return s, nil
+}
+
+// the released handles and their release times, beside the store. its own
+// file, so an older registry still reads the store
+func goneFile(path string) string { return path + ".gone" }
+
+// takes out the release times past twice the clock window. true when any
+// went. under the write lock
+func (s *store) pruneGone(now int64) bool {
+	old := now - 2*signSkew
+	pruned := false
+	for k, v := range s.gone {
+		if v < old {
+			delete(s.gone, k)
+			pruned = true
+		}
+	}
+	return pruned
 }
 
 // what a signed time turns into once it is past the clock window. it still
@@ -149,9 +179,13 @@ func (s *store) settle(now int64) bool {
 			changed = true
 		}
 	}
-	if changed || s.legacy {
+	pruned := s.pruneGone(now)
+	if changed || pruned || s.legacy {
 		s.legacy = false
 		s.gen++
+		if pruned {
+			s.goneGen = s.gen
+		}
 		return true
 	}
 	return false
@@ -179,6 +213,7 @@ type tx struct {
 	s       *store
 	h       string
 	changed bool
+	gone    bool
 }
 
 func (t *tx) get() (entry, bool) {
@@ -200,14 +235,10 @@ func (t *tx) put(e entry) {
 // takes the handle out, remembering the time on the release
 func (t *tx) del(ts int64) {
 	delete(t.s.m, t.h)
-	old := time.Now().Unix() - 2*signSkew
-	for k, v := range t.s.gone {
-		if v < old {
-			delete(t.s.gone, k)
-		}
-	}
+	t.s.pruneGone(time.Now().Unix())
 	t.s.gone[t.h] = ts
 	t.changed = true
+	t.gone = true
 }
 
 // reads, checks and changes one handle under one lock, so nothing else
@@ -218,6 +249,9 @@ func (s *store) update(h string, f func(t *tx) error) error {
 	err := f(t)
 	if t.changed {
 		s.gen++
+	}
+	if t.gone {
+		s.goneGen = s.gen
 	}
 	gen := s.gen
 	s.mu.Unlock()
@@ -243,7 +277,19 @@ func (s *store) save(gen uint64) error {
 	s.mu.RLock()
 	snap := maps.Clone(s.m)
 	at := s.gen
+	var gone map[string]int64
+	if s.goneGen > s.goneSaved {
+		gone = maps.Clone(s.gone)
+	}
 	s.mu.RUnlock()
+	// the release's mark first: a crash between the two leaves the handle
+	// held and marked, never gone and unmarked
+	if gone != nil {
+		if err := writeJSONFile(goneFile(s.path), gone); err != nil {
+			return err
+		}
+		s.goneSaved = at
+	}
 	if err := writeStore(s.path, snap); err != nil {
 		return err
 	}
@@ -256,6 +302,10 @@ func (s *store) save(gen uint64) error {
 // rename itself outlives a crash. no html escaping: an invite's & is one
 // byte on disk, not six.
 func writeStore(path string, m map[string]entry) error {
+	return writeJSONFile(path, m)
+}
+
+func writeJSONFile(path string, m any) error {
 	tmp := path + ".tmp"
 	f, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o600)
 	if err != nil {

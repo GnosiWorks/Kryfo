@@ -66,14 +66,23 @@ const kPushPerPass = 8;
 const kPushGapLeast = Duration(minutes: 20);
 const kPushGapMost = Duration(minutes: 70);
 
+/// how long the relays keep a wrap
+const kRelayKept = Duration(days: 14);
+
 /// a list not answered after it went goes again this long after; a
 /// removal again after as long as it has waited so far, at most
-/// [kRemovePushGapMost], until their phone says it holds it
+/// [kRemovePushGapMost], until their phone says it holds it. a day under
+/// [kRelayKept], so the last copy is still on the relays when the next goes
 const kPushAgain = Duration(days: 1);
-const kRemovePushGapMost = Duration(days: 14);
+const kRemovePushGapMost = Duration(days: 13);
 
-/// a removal no phone answered is let go this long after it was due
+/// a removal no phone answered goes no more this long after it was due. it
+/// stays owed ([kRemoveKept]) and goes again once their phone is heard from
 const kRemovePushKept = Duration(days: 60);
+
+/// a removal past [kRemovePushKept]: sent no more, kept until their phone
+/// says it holds the list or is heard from again ([DeviceSend.heard])
+const kRemoveKept = 'kept';
 
 /// a removal from my list owed to the hidden chats' contacts, kept on the
 /// everyday side with no names (my identity, the version, when) in the
@@ -82,7 +91,7 @@ const kRemovePushKept = Duration(days: 60);
 /// there until each phone says it holds the list, and marks it queued in
 /// the vault alone. while the vault is shut it goes to each hidden
 /// contact's phone at every start and pump until it went, for
-/// [kRemovePushGapMost] (devices_vault_app.dart)
+/// [kRelayKept] (devices_vault_app.dart)
 const kHiddenRemovalMeta = 'hidden_removal_owed:';
 
 /// a [kHiddenRemovalMeta] value: the version and when it was owed. it goes
@@ -1790,15 +1799,31 @@ class DeviceSend {
   /// a message from [identity] opened at [at]: every addition that went to
   /// them before it was taken, as far as I can know. a removal waits for
   /// their phone to say it holds the list ([listTaken]): a message they
-  /// wrote before it reached them says nothing of it
+  /// wrote before it reached them says nothing of it. a removal that went
+  /// no more ([kRemoveKept]) goes again now: their phone is back, and no
+  /// copy of it is left on the relays
   Future<void> heard(int ident, String identity, int at) async {
     final d = await db();
     await d.delete(
       'dev_pushes',
       where:
-          "ident = ? AND peer = ? AND kind != 'remove' AND sent_at > 0 AND "
+          "ident = ? AND peer = ? AND kind = 'add' AND sent_at > 0 AND "
           'sent_at <= ?',
       whereArgs: [ident, identity, at],
+    );
+    if (!linkedDevicesOn) return;
+    await d.update(
+      'dev_pushes',
+      {
+        'kind': 'remove',
+        'due_at': _clock(),
+        'sent_at': 0,
+        'next_at': 0,
+        'tries': 0,
+      },
+      where: 'ident = ? AND peer = ? AND kind = ?',
+      whereArgs: [ident, identity, kRemoveKept],
+      conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
 
@@ -1831,20 +1856,32 @@ class DeviceSend {
     if (!linkedDevicesOn) return;
     final d = await db();
     final now = _clock();
-    // a removal no phone answered is let go at last: its contact may be
-    // gone for good
-    await d.delete(
-      'dev_pushes',
-      where: "kind = 'remove' AND sent_at > 0 AND due_at < ?",
-      whereArgs: [now - kRemovePushKept.inMilliseconds],
-    );
+    // a removal no phone answered goes no more: its contact may be gone
+    // for good. it is kept, the newest a contact, and goes again when their
+    // phone is heard from
+    await d.transaction((t) async {
+      await t.update(
+        'dev_pushes',
+        {'kind': kRemoveKept},
+        where: "kind = 'remove' AND sent_at > 0 AND due_at < ?",
+        whereArgs: [now - kRemovePushKept.inMilliseconds],
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await t.rawDelete(
+        'DELETE FROM dev_pushes WHERE kind = ? AND EXISTS (SELECT 1 FROM '
+        'dev_pushes n WHERE n.ident = dev_pushes.ident AND n.peer = '
+        "dev_pushes.peer AND n.kind IN (?, 'remove') AND n.version > "
+        'dev_pushes.version)',
+        [kRemoveKept, kRemoveKept],
+      );
+    });
     final due = [
       for (final r in await d.query(
         'dev_pushes',
         where:
-            'next_at <= ? AND ((sent_at = 0 AND due_at <= ?) OR '
+            'kind != ? AND next_at <= ? AND ((sent_at = 0 AND due_at <= ?) OR '
             '(sent_at > 0 AND sent_at <= ?))',
-        whereArgs: [now, now, now - kPushAgain.inMilliseconds],
+        whereArgs: [kRemoveKept, now, now, now - kPushAgain.inMilliseconds],
         orderBy: 'due_at',
       ))
         if (_againDue(r, now)) r,
