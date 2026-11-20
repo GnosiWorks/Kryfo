@@ -333,13 +333,13 @@ func TestPlayEngineHasNoShareCode(t *testing.T) {
 	for _, p := range []string{"github.com/halo/engine/apkcheck", "github.com/halo/engine/shareserve"} {
 		if strings.Contains(string(out), p+"\n") {
 			// shareserve stays for the 4 words only: its server must not
-			files, err := exec.Command(gobin, "list", "-tags", "play", "-f", "{{.GoFiles}}", p).CombinedOutput()
+			files, err := exec.Command(gobin, "list", "-tags", "play", "-f", "{{.GoFiles}} {{.CgoFiles}}", p).CombinedOutput()
 			if err != nil || p == "github.com/halo/engine/apkcheck" || strings.Contains(string(files), "serve.go") {
 				t.Errorf("the play engine carries %s: %s", p, files)
 			}
 		}
 	}
-	files, err := exec.Command(gobin, "list", "-tags", "play", "-f", "{{.GoFiles}}", ".").CombinedOutput()
+	files, err := exec.Command(gobin, "list", "-tags", "play", "-f", "{{.GoFiles}} {{.CgoFiles}}", ".").CombinedOutput()
 	if err != nil {
 		t.Fatal(err)
 	}

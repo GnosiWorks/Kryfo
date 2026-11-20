@@ -366,6 +366,8 @@ exit 0
     await t.pump();
     expect(pf.hotspotStops, greaterThan(before));
     expect(s.step, ShareStep.stopped);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await t.pumpWidget(const SizedBox());
     s.dispose();
@@ -396,6 +398,8 @@ exit 0
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await t.pump();
     expect(s.step, ShareStep.ownHotspot);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await t.pumpWidget(const SizedBox());
     s.dispose();

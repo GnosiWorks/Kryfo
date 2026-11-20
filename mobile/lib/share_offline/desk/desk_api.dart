@@ -313,10 +313,9 @@ class SystemDeskShare implements DeskSharePlatform {
     if (release == null) {
       // the screen waits a moment; a slower answer is still kept for the
       // next time the screen opens
-      final f = _asking[name] ??= _askRelease(
-        name,
-        kept,
-      ).whenComplete(() => _asking.remove(name));
+      final f = _asking[name] ??= _askRelease(name, kept).whenComplete(() {
+        _asking.remove(name);
+      });
       release = await f.timeout(releaseWait, onTimeout: () => null);
       if (release == null) return DeskOwnState.unchecked;
     }
