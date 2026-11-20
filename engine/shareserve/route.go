@@ -78,6 +78,21 @@ func (i iface) tunnel() bool {
 	return false
 }
 
+// bridges virtual machines and containers made: a friend's phone is never
+// on them. only passed over when looking past the default route, since a
+// hyper-v external switch carries the real network on windows
+var virtualPrefix = []string{"docker", "br-", "virbr", "veth", "vmnet", "vboxnet", "lxc", "lxd", "cni", "podman", "flannel", "vethernet", "virtualbox", "vmware"}
+
+func (i iface) virtual() bool {
+	n := strings.ToLower(i.name)
+	for _, p := range virtualPrefix {
+		if strings.HasPrefix(n, p) {
+			return true
+		}
+	}
+	return false
+}
+
 func (i iface) usable() bool {
 	return i.flags&net.FlagUp != 0 && i.flags&net.FlagLoopback == 0 && !i.tunnel()
 }
@@ -93,14 +108,17 @@ func pickRoute(route net.IP, ifs []iface) (net.IP, bool, error) {
 		}
 	}
 	// the default route goes into a tunnel, or there is none: the friend
-	// is on this computer's own wi-fi or cable, never on the vpn's network
-	for _, i := range ifs {
-		if !i.usable() {
-			continue
-		}
-		for _, a := range i.addrs {
-			if private(a) && !a.IsLoopback() {
-				return a, false, nil
+	// is on this computer's own wi-fi or cable, never on the vpn's network.
+	// real interfaces first, then virtual bridges
+	for _, virt := range []bool{false, true} {
+		for _, i := range ifs {
+			if !i.usable() || i.virtual() != virt {
+				continue
+			}
+			for _, a := range i.addrs {
+				if private(a) && !a.IsLoopback() {
+					return a, false, nil
+				}
 			}
 		}
 	}

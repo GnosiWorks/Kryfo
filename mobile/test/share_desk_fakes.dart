@@ -47,6 +47,7 @@ class FakeDeskShare implements DeskSharePlatform {
   String version = '0.6.4';
   DeskFile? own = winFile();
   DeskOwnState ownState = DeskOwnState.ok;
+  int ownAsks = 0;
   List<DeskFile> android = [];
   DeskRoute routeIs = const DeskRoute(ip: '192.168.1.24');
   DeskHotspotWay way = DeskHotspotWay.own;
@@ -69,9 +70,13 @@ class FakeDeskShare implements DeskSharePlatform {
   int fetchCancels = 0;
 
   @override
-  Future<DeskOwn> ownInstaller() async => own == null
-      ? const DeskOwn.none()
-      : DeskOwn(ownState == DeskOwnState.ok ? own : null, ownState);
+  Future<DeskOwn> ownInstaller() async {
+    ownAsks++;
+    final f = own;
+    if (f == null) return const DeskOwn.none();
+    return DeskOwn(ownState == DeskOwnState.ok ? f : null, ownState);
+  }
+
   @override
   Future<List<DeskFile>> androidFiles() async => android;
   @override

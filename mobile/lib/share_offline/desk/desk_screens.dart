@@ -29,7 +29,15 @@ import 'desk_widgets.dart';
 Future<DeskPack>? _pack;
 Future<DeskPack> deskPack({bool fresh = false}) {
   if (fresh) _pack = null;
-  return _pack ??= loadDeskPack(deskShare);
+  final f = _pack ??= loadDeskPack(deskShare);
+  // an installer not matched with the release yet is asked about again
+  // the next time the screen opens
+  f.then((pk) {
+    if (pk.ownState == DeskOwnState.unchecked && identical(_pack, f)) {
+      _pack = null;
+    }
+  }, onError: (_) {});
+  return f;
 }
 
 @visibleForTesting

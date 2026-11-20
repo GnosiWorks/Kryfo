@@ -9,8 +9,6 @@
 #
 # with the foss apks of the same tag given, the bundle is checked against
 # them (check-aab-libs.sh) and the build fails on any library missing.
-# the engine is built with HALO_PLAY=1 and the bundle's engine is checked
-# for share code (check-play-engine.sh).
 set -euo pipefail
 # the apks as given, before the cd
 APKS=()

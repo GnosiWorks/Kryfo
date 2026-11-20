@@ -311,28 +311,42 @@ class SystemDeskShare implements DeskSharePlatform {
       if (RegExp(r'^[0-9a-f]{64}$').hasMatch(v)) release = v;
     } catch (_) {}
     if (release == null) {
-      try {
-        final r =
-            jsonDecode(
-                  await releaseSum(
-                    jsonEncode({'version': version, 'name': name}),
-                  ).timeout(const Duration(seconds: 25)),
-                )
-                as Map<String, Object?>;
-        final s = r['sum'];
-        if (r['ok'] != true || s is! String || s.length != 64) {
-          return DeskOwnState.unchecked;
-        }
-        release = s.toLowerCase();
-        try {
-          await Directory(keepDir).create(recursive: true);
-          await kept.writeAsString(release, flush: true);
-        } catch (_) {}
-      } catch (_) {
-        return DeskOwnState.unchecked;
-      }
+      // the screen waits a moment; a slower answer is still kept for the
+      // next time the screen opens
+      final f = _asking[name] ??= _askRelease(
+        name,
+        kept,
+      ).whenComplete(() => _asking.remove(name));
+      release = await f.timeout(releaseWait, onTimeout: () => null);
+      if (release == null) return DeskOwnState.unchecked;
     }
     return release == sum.toLowerCase() ? DeskOwnState.ok : DeskOwnState.other;
+  }
+
+  /// how long the screen waits for the release's answer
+  Duration releaseWait = const Duration(seconds: 8);
+  final _asking = <String, Future<String?>>{};
+
+  Future<String?> _askRelease(String name, File kept) async {
+    try {
+      final r =
+          jsonDecode(
+                await releaseSum(
+                  jsonEncode({'version': version, 'name': name}),
+                ),
+              )
+              as Map<String, Object?>;
+      final s = r['sum'];
+      if (r['ok'] != true || s is! String || s.length != 64) return null;
+      final release = s.toLowerCase();
+      try {
+        await Directory(keepDir).create(recursive: true);
+        await kept.writeAsString(release, flush: true);
+      } catch (_) {}
+      return release;
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
@@ -367,6 +381,9 @@ class SystemDeskShare implements DeskSharePlatform {
       final m = jsonDecode(_call0('HaloShareRoute')) as Map<String, Object?>;
       final ip = m['ip'] as String?;
       if (ip != null) return DeskRoute(ip: ip, public: m['public'] == true);
+      // the engine looked at every interface and found none to open on:
+      // a tunnel it refused by its flags must not come back here
+      return const DeskRoute();
     } catch (_) {}
     // no way out: a local network without a gateway still works. never a
     // vpn's or a tunnel's address: the friend is on the wi-fi or the cable
@@ -564,14 +581,15 @@ try {
     final con = await _nmAdd(dev, ssid);
     if (con == null) return null;
     _nmCon = con;
-    _nmWatch = await _nmWatcher(con);
     // the password never goes on a command line, where every account on
     // this computer could read it: nmcli reads it from a file only this
-    // person can open, gone right after
+    // person can open, in their own runtime folder (memory, not disk),
+    // gone right after. a crash before that leaves it to the watcher
     Directory? tmp;
     ProcessResult r;
     try {
-      tmp = await Directory.systemTemp.createTemp('kryfo-');
+      tmp = await _privateDir();
+      _nmWatch = await _nmWatcher(con, tmp.path);
       final f = File(p.join(tmp.path, 'secret'));
       await f.create();
       await Process.run('chmod', ['600', f.path]);
@@ -682,13 +700,14 @@ try {
   // kryfo killed or crashed: a small detached shell sees its pid go and
   // takes the hotspot and its profile down. the uuid goes in through the
   // environment, never into the script
-  Future<Process?> _nmWatcher(String con) async {
+  Future<Process?> _nmWatcher(String con, String tmp) async {
     try {
       return await Process.start(
         'sh',
         [
           '-c',
           'while kill -0 "\$KRYFO_PARENT" 2>/dev/null; do sleep 2; done; '
+              'rm -rf "\$KRYFO_TMP"; '
               '"\$KRYFO_NMCLI" connection down uuid "\$KRYFO_CON" >/dev/null 2>&1; '
               '"\$KRYFO_NMCLI" connection delete uuid "\$KRYFO_CON" >/dev/null 2>&1',
         ],
@@ -696,12 +715,25 @@ try {
           'KRYFO_PARENT': '$pid',
           'KRYFO_CON': con,
           'KRYFO_NMCLI': nmcli,
+          'KRYFO_TMP': tmp,
         },
         mode: ProcessStartMode.detached,
       );
     } catch (_) {
       return null;
     }
+  }
+
+  // the person's runtime folder (XDG_RUNTIME_DIR: theirs alone, in memory)
+  // or the system's temp folder; a fresh 0700 folder inside either
+  Future<Directory> _privateDir() async {
+    final run = Platform.environment['XDG_RUNTIME_DIR'];
+    final base = run != null && run.isNotEmpty && Directory(run).existsSync()
+        ? Directory(run)
+        : Directory.systemTemp;
+    final d = await base.createTemp('kryfo-');
+    await Process.run('chmod', ['700', d.path]);
+    return d;
   }
 
   // a default route out of another interface: networkmanager's shared mode

@@ -120,6 +120,11 @@ func TestRouteSkipsTunnels(t *testing.T) {
 		{"windows wintun", "100.64.0.3", []iface{{name: "Proton", flags: up, addrs: []net.IP{net.ParseIP("100.64.0.3").To4()}}, eth}, "10.0.0.7"},
 		{"no default route", "", []iface{lo, wifi}, "192.168.1.24"},
 		{"only a tunnel", "10.8.0.6", []iface{lo, {name: "tun0", flags: up, addrs: []net.IP{net.ParseIP("10.8.0.6").To4()}}}, ""},
+		{"docker before the wi-fi", "10.66.0.2", []iface{lo, {name: "docker0", flags: up, mac: true, addrs: []net.IP{net.ParseIP("172.17.0.1").To4()}}, {name: "wg0", flags: up, addrs: []net.IP{net.ParseIP("10.66.0.2").To4()}}, wifi}, "192.168.1.24"},
+		{"hyper-v default switch", "", []iface{{name: "vEthernet (Default Switch)", flags: up, mac: true, addrs: []net.IP{net.ParseIP("172.29.80.1").To4()}}, eth}, "10.0.0.7"},
+		{"hyper-v external switch carries the route", "192.168.1.30", []iface{{name: "vEthernet (External)", flags: up, mac: true, addrs: []net.IP{net.ParseIP("192.168.1.30").To4()}}, lo}, "192.168.1.30"},
+		{"only a bridge left", "", []iface{lo, {name: "virbr0", flags: up, mac: true, addrs: []net.IP{net.ParseIP("192.168.122.1").To4()}}}, "192.168.122.1"},
+		{"an interface that is down", "", []iface{{name: "wlan1", flags: net.FlagBroadcast, mac: true, addrs: []net.IP{net.ParseIP("192.168.5.5").To4()}}, eth}, "10.0.0.7"},
 	} {
 		var r net.IP
 		if c.route != "" {

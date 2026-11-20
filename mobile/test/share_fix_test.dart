@@ -113,6 +113,43 @@ void main() {
       expect(own.state, DeskOwnState.unchecked);
     });
 
+    test('a slow answer is kept for the next time', () async {
+      final d = SystemDeskShare(
+        shareDir: share.path,
+        keepDir: keep.path,
+        os: DeskOs.windows,
+        fileSum: (_) async => real,
+        releaseSum: (_) async {
+          asked++;
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+          return jsonEncode({'ok': true, 'sum': real});
+        },
+        wordsOf: (_) => kWinWords,
+      )..releaseWait = const Duration(milliseconds: 20);
+      expect((await d.ownInstaller()).state, DeskOwnState.unchecked);
+      // a second look while the first ask runs asks nothing new
+      expect((await d.ownInstaller()).state, DeskOwnState.unchecked);
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      expect(File('${keep.path}/$name.sha256').readAsStringSync(), real);
+      expect((await d.ownInstaller()).state, DeskOwnState.ok);
+      expect(asked, 1);
+    });
+
+    test('an unchecked installer is asked about on the next open', () async {
+      final f = FakeDeskShare()..ownState = DeskOwnState.unchecked;
+      deskShare = f;
+      resetDeskPack();
+      addTearDown(resetDeskPack);
+      expect((await deskPack()).ownState, DeskOwnState.unchecked);
+      await Future<void>.delayed(Duration.zero);
+      f.ownState = DeskOwnState.ok;
+      expect((await deskPack()).ownState, DeskOwnState.ok);
+      await Future<void>.delayed(Duration.zero);
+      // a checked one is read once per run
+      expect((await deskPack()).own, isNotNull);
+      expect(f.ownAsks, 2);
+    });
+
     test('another version\'s installer is not this one', () async {
       await File('${share.path}/$name').delete();
       await File(
