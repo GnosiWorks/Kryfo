@@ -12697,6 +12697,36 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => '请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return '对方也应显示 Kryfo $version。版本更旧？请对方删掉它。';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return '这个副本是 Kryfo $version。你朋友的屏幕上应显示相同的版本。';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return '这是 Kryfo $version。第一次打开时会显示相同的版本。';
+  }
+
+  @override
+  String get sharePageAfter => '安装后，删掉下载的文件，并忘记这个 Wi-Fi。';
+
+  @override
+  String get shareDeskOwnUnchecked => '还没有和正式发布版核对。Tor 连上后 Kryfo 会核对。';
+
+  @override
+  String get shareDeskOwnOther => '与正式发布版不符，所以 Kryfo 不会分享它。';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo 只分享核对过的安装程序';
+
+  @override
+  String get shareWifiOffKryfoKept => '小 Wi-Fi 已经关了。Kryfo 不保留任何关于谁下载过的信息。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25274,4 +25304,34 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareWordsAskLine => '請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return '對方也應顯示 Kryfo $version。版本較舊？請對方刪除它。';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return '這個副本是 Kryfo $version。你朋友的螢幕上應顯示相同的版本。';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return '這是 Kryfo $version。第一次開啟時會顯示相同的版本。';
+  }
+
+  @override
+  String get sharePageAfter => '安裝後，刪除下載的檔案，並忘記這個 Wi-Fi。';
+
+  @override
+  String get shareDeskOwnUnchecked => '還沒有和正式發布版核對。Tor 連上後 Kryfo 會核對。';
+
+  @override
+  String get shareDeskOwnOther => '與正式發布版不符，所以 Kryfo 不會分享它。';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo 只分享核對過的安裝程式';
+
+  @override
+  String get shareWifiOffKryfoKept => '小 Wi-Fi 已經關閉。Kryfo 不保留任何關於誰下載過的資訊。';
 }

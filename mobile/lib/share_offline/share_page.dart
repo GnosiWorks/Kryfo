@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/widgets.dart';
 
+import '../app_version.dart' show kAppVersion;
 import '../l10n/app_localizations.dart';
 
 /// one button on the page
@@ -117,10 +118,13 @@ String androidPage(
     ..write('<div class="w" lang="en">')
     ..write([for (final w in words) '<span>${_esc(w)}</span>'].join())
     ..write('</div><p class="sm">${_esc(l.sharePageWordsLine)}</p>')
+    ..write('<p class="sm">${_esc(l.sharePageVersion(kAppVersion))}</p>')
     ..write(
       '<p class="sm">${_esc(l.sharePageVerifier('\u0000', '\u0001')).replaceFirst('\u0000', '<span class="mono">${cert.substring(0, 8)}</span>').replaceFirst('\u0001', '<span class="mono">${cert.substring(56)}</span>')}</p>',
     )
-    ..write('</div>');
+    ..write('</div>')
+    // fewer traces on the phone that got it
+    ..write('<p class="sm">${_esc(l.sharePageAfter)}</p>');
   return _shell(tag, b.toString());
 }
 

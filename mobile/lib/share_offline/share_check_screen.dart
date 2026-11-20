@@ -2,6 +2,7 @@
 // the sharer's side of the check: these are your 4 words, ask for theirs
 import 'package:flutter/material.dart';
 
+import '../app_version.dart' show kAppVersion;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'share_widgets.dart';
@@ -43,6 +44,13 @@ class ShareCheckScreen extends StatelessWidget {
                   Text(l10n.shareWordsAskLine, style: shareP()),
                   const SizedBox(height: 14),
                   WordTiles(words, row: false),
+                  const SizedBox(height: 10),
+                  // the same words are on every version: the version is
+                  // what tells an old copy with a known hole from this one
+                  Text(
+                    l10n.shareCheckVersionLine(kAppVersion),
+                    style: shareSm(),
+                  ),
                   const SizedBox(height: 14),
                   ShareCard(
                     child: Column(

@@ -3643,5 +3643,13 @@
   "shareRxRedLine": "它的 4 個字詞不是 Kryfo 的。別用。刪除它，重新取得 Kryfo。",
   "shareRxRedCard": "Kryfo 自己的字詞是 {words}，來自 F-Droid、GitHub 和 kryfo.app 的每個副本都一樣。",
   "shareAppFile": "傳送應用程式檔案",
-  "shareWordsAskLine": "請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。"
+  "shareWordsAskLine": "請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。",
+  "shareCheckVersionLine": "對方也應顯示 Kryfo {version}。版本較舊？請對方刪除它。",
+  "shareRxVersionLine": "這個副本是 Kryfo {version}。你朋友的螢幕上應顯示相同的版本。",
+  "sharePageVersion": "這是 Kryfo {version}。第一次開啟時會顯示相同的版本。",
+  "sharePageAfter": "安裝後，刪除下載的檔案，並忘記這個 Wi-Fi。",
+  "shareDeskOwnUnchecked": "還沒有和正式發布版核對。Tor 連上後 Kryfo 會核對。",
+  "shareDeskOwnOther": "與正式發布版不符，所以 Kryfo 不會分享它。",
+  "shareDeskOwnCheckHead": "Kryfo 只分享核對過的安裝程式",
+  "shareWifiOffKryfoKept": "小 Wi-Fi 已經關閉。Kryfo 不保留任何關於誰下載過的資訊。"
 }

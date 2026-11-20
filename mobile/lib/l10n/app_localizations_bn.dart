@@ -12767,4 +12767,34 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return 'তাঁদের দিকেও Kryfo $version দেখানোর কথা। পুরোনো সংস্করণ? তাঁদের ডিলিট করতে বলুন।';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'এই কপিটি Kryfo $version। আপনার বন্ধুর স্ক্রিনেও একই সংস্করণ দেখানোর কথা।';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'এটি Kryfo $version। প্রথমবার খুললে এটি একই সংস্করণ দেখায়।';
+  }
+
+  @override
+  String get sharePageAfter => 'ইনস্টল করার পর ডাউনলোড করা ফাইলটি ডিলিট করুন এবং এই Wi-Fi ভুলে যান।';
+
+  @override
+  String get shareDeskOwnUnchecked => 'এখনো অফিসিয়াল রিলিজের সঙ্গে মেলানো হয়নি। Tor যুক্ত হলেই Kryfo এটি যাচাই করে।';
+
+  @override
+  String get shareDeskOwnOther => 'অফিসিয়াল রিলিজের সঙ্গে মেলে না, তাই Kryfo এটি দেয় না।';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo শুধু যাচাই করা ইনস্টলার দেয়';
+
+  @override
+  String get shareWifiOffKryfoKept => 'ছোট Wi-Fi আবার বন্ধ। কে ডাউনলোড করেছেন, তা নিয়ে Kryfo কিছুই রাখে না।';
 }

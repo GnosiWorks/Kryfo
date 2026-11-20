@@ -52,7 +52,7 @@ void main() {
       final en = m['en']!;
       expect(en, contains('href="{base}f/windows"'));
       expect(en, contains('Get-FileHash .\\kryfo-0.6.4-windows-x64-setup.exe'));
-      expect(en, contains('3D0B 65BB CF4'));
+      expect(en, contains('3D0B 65BB CF47 A1E9 C02D'));
       for (final w in kWinWords) {
         expect(en, contains('<span>$w</span>'));
       }
@@ -71,7 +71,7 @@ void main() {
       d.os = DeskOs.linux;
       final en = pages(DeskPack(own: linFile()))['en']!;
       expect(en, contains('sha256sum kryfo-0.6.4-linux-x64.tar.gz'));
-      expect(en, contains('31fa 53c8 45c'));
+      expect(en, contains('31fa 53c8 45c7 a1e9 c02d'));
       expect(en, isNot(contains('Run anyway')));
     });
 

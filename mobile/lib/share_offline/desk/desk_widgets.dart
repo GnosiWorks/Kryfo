@@ -4,6 +4,7 @@
 // the running bar. the rest comes from the phone's share_widgets
 import 'package:flutter/material.dart';
 
+import '../../app_version.dart' show kAppVersion;
 import '../../l10n/l10n.dart';
 import '../../theme.dart';
 import '../../widgets/motion.dart' show motionStill;
@@ -413,9 +414,11 @@ class DeskPackage extends StatelessWidget {
           const SizedBox(height: 8),
           WordTiles(file.words),
           const SizedBox(height: 8),
-          if (file.android)
-            Text(l10n.shareDeskSameAndroid, style: shareSm())
-          else
+          if (file.android) ...[
+            Text(l10n.shareDeskSameAndroid, style: shareSm()),
+            const SizedBox(height: 4),
+            Text(l10n.shareCheckVersionLine(kAppVersion), style: shareSm()),
+          ] else
             Text.rich(
               TextSpan(
                 style: shareSm(),

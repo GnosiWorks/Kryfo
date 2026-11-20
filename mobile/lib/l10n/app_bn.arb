@@ -3643,5 +3643,13 @@
   "shareRxRedLine": "এর 4টি শব্দ Kryfo-র নয়। ব্যবহার করবেন না। ডিলিট করে আবার Kryfo নিন।",
   "shareRxRedCard": "Kryfo-র নিজের শব্দ {words}, F-Droid, GitHub আর kryfo.app-এর প্রতিটি কপিতে।",
   "shareAppFile": "অ্যাপ ফাইল পাঠান",
-  "shareWordsAskLine": "তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।"
+  "shareWordsAskLine": "তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।",
+  "shareCheckVersionLine": "তাঁদের দিকেও Kryfo {version} দেখানোর কথা। পুরোনো সংস্করণ? তাঁদের ডিলিট করতে বলুন।",
+  "shareRxVersionLine": "এই কপিটি Kryfo {version}। আপনার বন্ধুর স্ক্রিনেও একই সংস্করণ দেখানোর কথা।",
+  "sharePageVersion": "এটি Kryfo {version}। প্রথমবার খুললে এটি একই সংস্করণ দেখায়।",
+  "sharePageAfter": "ইনস্টল করার পর ডাউনলোড করা ফাইলটি ডিলিট করুন এবং এই Wi-Fi ভুলে যান।",
+  "shareDeskOwnUnchecked": "এখনো অফিসিয়াল রিলিজের সঙ্গে মেলানো হয়নি। Tor যুক্ত হলেই Kryfo এটি যাচাই করে।",
+  "shareDeskOwnOther": "অফিসিয়াল রিলিজের সঙ্গে মেলে না, তাই Kryfo এটি দেয় না।",
+  "shareDeskOwnCheckHead": "Kryfo শুধু যাচাই করা ইনস্টলার দেয়",
+  "shareWifiOffKryfoKept": "ছোট Wi-Fi আবার বন্ধ। কে ডাউনলোড করেছেন, তা নিয়ে Kryfo কিছুই রাখে না।"
 }

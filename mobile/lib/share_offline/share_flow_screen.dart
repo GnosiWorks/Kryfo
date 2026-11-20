@@ -63,8 +63,11 @@ class _ShareFlowScreenState extends State<ShareFlowScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // the screen off, or another app in front: sharing ends as when left
-    if (state == AppLifecycleState.paused && _s.step == ShareStep.page) {
+    // the screen off, or another app in front: sharing ends as when left.
+    // at the join step the wi-fi and its qr go too; their own hotspot's
+    // step sends the person to settings, so it stays
+    if (state == AppLifecycleState.paused &&
+        (_s.step == ShareStep.page || _s.step == ShareStep.join)) {
       unawaited(_s.leave(StopWhy.left));
     }
   }

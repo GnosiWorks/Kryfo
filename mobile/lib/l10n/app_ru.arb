@@ -3643,5 +3643,13 @@
   "shareRxRedLine": "Её 4 слова не совпадают со словами Kryfo. Не пользуйся. Удали и возьми Kryfo заново.",
   "shareRxRedCard": "Слова Kryfo: {words}, на каждой копии с F-Droid, GitHub и kryfo.app.",
   "shareAppFile": "Отправить файл приложения",
-  "shareWordsAskLine": "Попроси прочитать вслух 4 слова, которые показывает их Kryfo. Вот твои."
+  "shareWordsAskLine": "Попроси прочитать вслух 4 слова, которые показывает их Kryfo. Вот твои.",
+  "shareCheckVersionLine": "У них тоже должно быть Kryfo {version}. Версия старее? Попроси удалить её.",
+  "shareRxVersionLine": "Это копия Kryfo {version}. На экране друга должна быть та же версия.",
+  "sharePageVersion": "Это Kryfo {version}. При первом запуске он показывает ту же версию.",
+  "sharePageAfter": "После установки удали скачанный файл и забудь эту сеть Wi-Fi.",
+  "shareDeskOwnUnchecked": "Ещё не сверено с выпуском. Kryfo проверит, как только подключится Tor.",
+  "shareDeskOwnOther": "Не совпадает с выпуском, поэтому Kryfo его не раздаёт.",
+  "shareDeskOwnCheckHead": "Kryfo раздаёт только проверенные установщики",
+  "shareWifiOffKryfoKept": "Маленький Wi-Fi снова выключен. Kryfo ничего не хранит о том, кто скачал."
 }

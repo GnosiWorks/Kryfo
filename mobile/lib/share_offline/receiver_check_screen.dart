@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../app_version.dart' show kAppVersion;
 import '../l10n/l10n.dart';
 import '../store.dart' show kPlayBuild;
 import '../theme.dart';
@@ -217,6 +218,8 @@ class _ReceiverCheckScreenState extends State<ReceiverCheckScreen> {
             Text(l10n.shareRxLine, style: shareP()),
             const SizedBox(height: 16),
             WordTiles(_w.words, row: false, ok: _at == _Rx.matched),
+            const SizedBox(height: 10),
+            Text(l10n.shareRxVersionLine(kAppVersion), style: shareSm()),
             const SizedBox(height: 16),
             ShareCard(
               tone: CardTone.green,

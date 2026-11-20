@@ -283,6 +283,12 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
                     val ssid = conf.wifiSsid?.toString()?.removeSurrounding("\"") ?: ""
                     val pass = conf.passphrase ?: ""
                     val sae = conf.securityType == android.net.wifi.SoftApConfiguration.SECURITY_TYPE_WPA3_SAE
+                    // an open wi-fi would hand the page to anyone in range: never share on one
+                    if (conf.securityType == android.net.wifi.SoftApConfiguration.SECURITY_TYPE_OPEN || pass.isEmpty()) {
+                        stopHotspot()
+                        answer(mapOf("error" to "open"))
+                        return
+                    }
                     // the address shows up a moment after the start
                     findIp(ctx, before, 0) { ip ->
                         if (ip == null) {

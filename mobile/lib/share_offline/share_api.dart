@@ -233,6 +233,11 @@ class ChannelSharePlatform implements SharePlatform {
           },
         );
       }
+      // never a share on an open wi-fi
+      if ((m['pass'] as String? ?? '').isEmpty) {
+        await stopHotspot();
+        return (null, HotspotError.refused);
+      }
       return (
         Hotspot(
           ssid: m['ssid'] as String? ?? '',

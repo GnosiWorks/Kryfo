@@ -12767,4 +12767,34 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return 'በእነሱም ላይ Kryfo $version መታየት አለበት። የቆየ ስሪት? እንዲሰርዙት ይጠይቁ።';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'ይህ ቅጂ Kryfo $version ነው። የጓደኛዎ ማያ ገጽ ተመሳሳይ ስሪት ማሳየት አለበት።';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'ይህ Kryfo $version ነው። መጀመሪያ ሲከፈት ተመሳሳይ ስሪት ያሳያል።';
+  }
+
+  @override
+  String get sharePageAfter => 'ከጫኑ በኋላ የወረደውን ፋይል ይሰርዙ እና ይህን Wi-Fi ይርሱት።';
+
+  @override
+  String get shareDeskOwnUnchecked => 'እስካሁን ከይፋዊው ልቀት ጋር አልተመሳከረም። Tor ሲገናኝ Kryfo ያረጋግጠዋል።';
+
+  @override
+  String get shareDeskOwnOther => 'ከይፋዊው ልቀት ጋር አይዛመድም፣ ስለዚህ Kryfo አያጋራውም።';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo የሚያጋራው ያረጋገጣቸውን ጫኚዎች ብቻ ነው';
+
+  @override
+  String get shareWifiOffKryfoKept => 'ትንሹ Wi-Fi እንደገና ጠፍቷል። Kryfo ማን እንዳወረደ ምንም አያስቀምጥም።';
 }

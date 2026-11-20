@@ -3643,5 +3643,13 @@
   "shareRxRedLine": "4ቱ ቃላቱ የKryfo አይደሉም። አይጠቀሙበት። ይሰርዙት እና Kryfoን እንደገና ያግኙ።",
   "shareRxRedCard": "የKryfo ቃላት {words} ናቸው፤ ከF-Droid፣ GitHub እና kryfo.app በሚመጣ እያንዳንዱ ቅጂ ላይ።",
   "shareAppFile": "የመተግበሪያ ፋይሉን ላክ",
-  "shareWordsAskLine": "Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።"
+  "shareWordsAskLine": "Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።",
+  "shareCheckVersionLine": "በእነሱም ላይ Kryfo {version} መታየት አለበት። የቆየ ስሪት? እንዲሰርዙት ይጠይቁ።",
+  "shareRxVersionLine": "ይህ ቅጂ Kryfo {version} ነው። የጓደኛዎ ማያ ገጽ ተመሳሳይ ስሪት ማሳየት አለበት።",
+  "sharePageVersion": "ይህ Kryfo {version} ነው። መጀመሪያ ሲከፈት ተመሳሳይ ስሪት ያሳያል።",
+  "sharePageAfter": "ከጫኑ በኋላ የወረደውን ፋይል ይሰርዙ እና ይህን Wi-Fi ይርሱት።",
+  "shareDeskOwnUnchecked": "እስካሁን ከይፋዊው ልቀት ጋር አልተመሳከረም። Tor ሲገናኝ Kryfo ያረጋግጠዋል።",
+  "shareDeskOwnOther": "ከይፋዊው ልቀት ጋር አይዛመድም፣ ስለዚህ Kryfo አያጋራውም።",
+  "shareDeskOwnCheckHead": "Kryfo የሚያጋራው ያረጋገጣቸውን ጫኚዎች ብቻ ነው",
+  "shareWifiOffKryfoKept": "ትንሹ Wi-Fi እንደገና ጠፍቷል። Kryfo ማን እንዳወረደ ምንም አያስቀምጥም።"
 }

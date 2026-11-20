@@ -201,7 +201,7 @@ class DeskPickScreen extends StatelessWidget {
               DeskRow(
                 icon: Icons.computer_rounded,
                 label: deskName(ownKind),
-                hint: l10n.shareDeskNoCopy,
+                hint: deskOwnHint(pack.ownState),
                 chevron: true,
                 onTap: () {
                   final n = _nav(context);
@@ -857,7 +857,9 @@ class _DeskFlowScreenState extends State<DeskFlowScreen> {
         ? '${l10n.shareDeskPageOff} ${l10n.shareNothingKept}'
         : s.viaWindows
         ? '${l10n.shareDeskWinOffLine} ${l10n.shareNothingKept}'
-        : l10n.shareWifiOffKept;
+        // the system's own network service may note who joined (dhcp on
+        // linux): only what kryfo keeps is promised
+        : l10n.shareWifiOffKryfoKept;
     return DeskPane(
       centered: true,
       body: [
@@ -1249,6 +1251,10 @@ class DeskNoCopyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final phone = pack.phoneMain != null;
+    // a copy is there but not matched with the release: say why it waits
+    final held =
+        pack.ownState == DeskOwnState.unchecked ||
+        pack.ownState == DeskOwnState.other;
     return DeskPane(
       title: l10n.sharePickTitle,
       onBack: () => Navigator.of(context).maybePop(),
@@ -1257,10 +1263,17 @@ class DeskNoCopyScreen extends StatelessWidget {
         const SizedBox(height: 30),
         const StatusTile(Icons.info_outline_rounded, tone: CardTone.warn),
         const SizedBox(height: 16),
-        ShareHead(l10n.shareDeskNoCopyHead, align: TextAlign.center),
+        ShareHead(
+          held ? l10n.shareDeskOwnCheckHead : l10n.shareDeskNoCopyHead,
+          align: TextAlign.center,
+        ),
         const SizedBox(height: 8),
         Text(
-          '${os == DeskOs.windows ? l10n.shareDeskNoCopyWin : l10n.shareDeskNoCopyLinux} '
+          '${held
+              ? deskOwnHint(pack.ownState)
+              : os == DeskOs.windows
+              ? l10n.shareDeskNoCopyWin
+              : l10n.shareDeskNoCopyLinux} '
           '${phone ? l10n.shareDeskStillAndroid : l10n.shareDeskGetAndroidLine}',
           textAlign: TextAlign.center,
           style: shareP(),
@@ -1486,7 +1499,7 @@ class _DeskOtherScreenState extends State<DeskOtherScreen> {
                   ? l10n.shareDeskAlready(
                       l10n.shareMb(megabytesOfDesk(own.size)),
                     )
-                  : l10n.shareDeskNoCopy,
+                  : deskOwnHint(widget.pack.ownState),
               end: own != null ? DeskPill(l10n.shareDeskReady) : null,
             ),
             _row(
@@ -1535,6 +1548,13 @@ class _DeskOtherScreenState extends State<DeskOtherScreen> {
     );
   }
 }
+
+/// the own installer's row when it is not handed out
+String deskOwnHint(DeskOwnState s) => switch (s) {
+  DeskOwnState.unchecked => l10n.shareDeskOwnUnchecked,
+  DeskOwnState.other => l10n.shareDeskOwnOther,
+  _ => l10n.shareDeskNoCopy,
+};
 
 /// opens share kryfo in the content pane
 Future<void> openDeskShare(BuildContext context) =>

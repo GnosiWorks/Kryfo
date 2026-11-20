@@ -15,8 +15,12 @@ import 'desk_api.dart';
 /// what this computer can hand out, read once per share screen
 class DeskPack {
   final DeskFile? own;
+  // why there is no own file: none, or not matched with the release
+  final DeskOwnState ownState;
   final List<DeskFile> android;
-  const DeskPack({this.own, this.android = const []});
+  const DeskPack({this.own, this.android = const [], DeskOwnState? ownState})
+    : ownState =
+          ownState ?? (own == null ? DeskOwnState.none : DeskOwnState.ok);
 
   bool get any => own != null || android.isNotEmpty;
   DeskFile? get arm64 => _of(DeskKind.arm64);
@@ -37,7 +41,11 @@ class DeskPack {
 Future<DeskPack> loadDeskPack(DeskSharePlatform d) async {
   final own = await d.ownInstaller();
   final android = await d.androidFiles();
-  return DeskPack(own: own, android: android);
+  return DeskPack(
+    own: own.state == DeskOwnState.ok ? own.file : null,
+    ownState: own.state,
+    android: android,
+  );
 }
 
 enum DeskMode { lan, small }
@@ -116,6 +124,7 @@ class DeskShareSession extends ChangeNotifier {
 
   /// starts the way picked; a new start makes a new link
   Future<void> begin() async {
+    await _settle();
     final run = ++_run;
     _set(() {
       step = DeskStep.starting;
@@ -295,18 +304,33 @@ class DeskShareSession extends ChangeNotifier {
           ? DeskStep.done
           : DeskStep.stopped;
     });
-    unawaited(_windDown(g));
+    _cut = false;
+    _winding = _windDown(g, small && !viaWindows);
   }
 
-  Future<void> _windDown(Duration g) async {
+  Future<void>? _winding;
+  // a new start cuts a grace still running short
+  bool _cut = false;
+
+  Future<void> _windDown(Duration g, bool ownHotspot) async {
     final until = DateTime.now().add(g + const Duration(seconds: 2));
-    while (DateTime.now().isBefore(until)) {
+    while (!_cut && DateTime.now().isBefore(until)) {
       final s = await server.status();
       if (s.down) break;
       await Future.delayed(const Duration(milliseconds: 500));
     }
     await server.stop(drop: true);
-    if (small && !viaWindows) await desk.stopHotspot();
+    if (ownHotspot) await desk.stopHotspot();
+    _winding = null;
+  }
+
+  // the last share's grace ends before a new one starts, so its wind-down
+  // never stops the new server or the new wi-fi
+  Future<void> _settle() async {
+    final w = _winding;
+    if (w == null) return;
+    _cut = true;
+    await w;
   }
 
   /// a wipe, or the decoy: everything goes now

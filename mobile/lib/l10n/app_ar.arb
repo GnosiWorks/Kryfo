@@ -3643,5 +3643,13 @@
   "shareRxRedLine": "كلماتها الأربع ليست كلمات Kryfo. لا تستخدمها. احذفها واحصل على Kryfo من جديد.",
   "shareRxRedCard": "كلمات Kryfo هي ⁨{words}⁩، على كل نسخة من F-Droid وGitHub وkryfo.app.",
   "shareAppFile": "إرسال ملف التطبيق",
-  "shareWordsAskLine": "اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك."
+  "shareWordsAskLine": "اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك.",
+  "shareCheckVersionLine": "يجب أن يظهر لديهم أيضًا Kryfo {version}. إصدار أقدم؟ اطلب منهم حذفه.",
+  "shareRxVersionLine": "هذه النسخة هي Kryfo {version}. يجب أن تُظهر شاشة صديقك الإصدار نفسه.",
+  "sharePageVersion": "هذا Kryfo {version}. يعرض الإصدار نفسه عند فتحه أول مرة.",
+  "sharePageAfter": "بعد التثبيت، احذف الملف الذي نزّلته وانسَ شبكة Wi-Fi هذه.",
+  "shareDeskOwnUnchecked": "لم يُطابَق مع الإصدار الرسمي بعد. يتحقق منه Kryfo حين يتصل Tor.",
+  "shareDeskOwnOther": "لا يطابق الإصدار الرسمي، لذلك لا يمرّره Kryfo.",
+  "shareDeskOwnCheckHead": "لا يمرّر Kryfo إلا مثبّتات تحقق منها",
+  "shareWifiOffKryfoKept": "شبكة Wi-Fi الصغيرة متوقفة من جديد. لا يحتفظ Kryfo بأي شيء عمّن نزّل."
 }

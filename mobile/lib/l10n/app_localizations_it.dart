@@ -12771,4 +12771,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Chiedi di leggere ad alta voce le 4 parole che mostra il loro Kryfo. Queste sono le tue.';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return 'Anche il suo deve indicare Kryfo $version. Una versione più vecchia? Chiedi di eliminarla.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'Questa copia è Kryfo $version. Lo schermo del tuo amico deve mostrare la stessa versione.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'Questo è Kryfo $version. Alla prima apertura mostra la stessa versione.';
+  }
+
+  @override
+  String get sharePageAfter => 'Dopo l’installazione, elimina il file scaricato e dimentica questo Wi-Fi.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Non ancora confrontato con la versione pubblicata. Kryfo lo controlla appena Tor è connesso.';
+
+  @override
+  String get shareDeskOwnOther => 'Non corrisponde alla versione pubblicata, quindi Kryfo non lo passa.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo passa solo installer che ha controllato';
+
+  @override
+  String get shareWifiOffKryfoKept => 'Il piccolo Wi-Fi è di nuovo spento. Kryfo non conserva nulla su chi ha scaricato.';
 }

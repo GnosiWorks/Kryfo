@@ -3643,5 +3643,13 @@
   "shareRxRedLine": "Le sue 4 parole non sono quelle di Kryfo. Non usarla. Eliminala e prendi di nuovo Kryfo.",
   "shareRxRedCard": "Le parole di Kryfo sono {words}, su ogni copia da F-Droid, GitHub e kryfo.app.",
   "shareAppFile": "Invia il file dell’app",
-  "shareWordsAskLine": "Chiedi di leggere ad alta voce le 4 parole che mostra il loro Kryfo. Queste sono le tue."
+  "shareWordsAskLine": "Chiedi di leggere ad alta voce le 4 parole che mostra il loro Kryfo. Queste sono le tue.",
+  "shareCheckVersionLine": "Anche il suo deve indicare Kryfo {version}. Una versione più vecchia? Chiedi di eliminarla.",
+  "shareRxVersionLine": "Questa copia è Kryfo {version}. Lo schermo del tuo amico deve mostrare la stessa versione.",
+  "sharePageVersion": "Questo è Kryfo {version}. Alla prima apertura mostra la stessa versione.",
+  "sharePageAfter": "Dopo l’installazione, elimina il file scaricato e dimentica questo Wi-Fi.",
+  "shareDeskOwnUnchecked": "Non ancora confrontato con la versione pubblicata. Kryfo lo controlla appena Tor è connesso.",
+  "shareDeskOwnOther": "Non corrisponde alla versione pubblicata, quindi Kryfo non lo passa.",
+  "shareDeskOwnCheckHead": "Kryfo passa solo installer che ha controllato",
+  "shareWifiOffKryfoKept": "Il piccolo Wi-Fi è di nuovo spento. Kryfo non conserva nulla su chi ha scaricato."
 }

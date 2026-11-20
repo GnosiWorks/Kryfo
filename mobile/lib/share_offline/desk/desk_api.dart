@@ -52,11 +52,27 @@ class DeskFile {
     _ => 'application/vnd.android.package-archive',
   };
 
-  /// the first 11 hex characters, which give the 4 words: what a hash
-  /// command's output starts with
+  /// what a hash command's output starts with: 20 hex characters, 80
+  /// bits. the release's sums are public, so a forged file that matches a
+  /// shorter start is only minutes of gpu work away
   String get hexStart => kind == DeskKind.windows
-      ? digest.substring(0, 11).toUpperCase()
-      : digest.substring(0, 11);
+      ? digest.substring(0, kHexStart).toUpperCase()
+      : digest.substring(0, kHexStart);
+}
+
+/// how many hex characters of a computer file's hash are compared
+const kHexStart = 20;
+
+/// whether this computer's own installer may be handed out: it matched the
+/// release's sums ([ok]), there is none ([none]), the sums could not be
+/// read yet ([unchecked]), or it differs from them ([other])
+enum DeskOwnState { none, ok, unchecked, other }
+
+class DeskOwn {
+  final DeskFile? file;
+  final DeskOwnState state;
+  const DeskOwn(this.file, this.state);
+  const DeskOwn.none() : file = null, state = DeskOwnState.none;
 }
 
 /// where "this wi-fi or network" opens: an address, a public one (refused),
@@ -141,8 +157,9 @@ abstract class DeskSharePlatform {
   DeskOs get os;
   String get version;
 
-  /// this computer's own installer copy, hashed, or null when it has none
-  Future<DeskFile?> ownInstaller();
+  /// this computer's own installer copy, hashed and checked against the
+  /// release's sums; its file only when they match
+  Future<DeskOwn> ownInstaller();
 
   /// the android files fetched earlier, checked again now
   Future<List<DeskFile>> androidFiles();
@@ -172,10 +189,12 @@ abstract class DeskSharePlatform {
   Future<void> fetchCancel();
 }
 
-String _randomPass() {
+/// the small wi-fi's password: 17 of 31 characters, 84 bits, so a
+/// handshake caught during the share can't be cracked later
+String randomHotspotPass() {
   const a = 'abcdefghjkmnpqrstuvwxyz23456789';
   final r = Random.secure();
-  return List.generate(10, (_) => a[r.nextInt(a.length)]).join();
+  return List.generate(17, (_) => a[r.nextInt(a.length)]).join();
 }
 
 /// "Share-4821": never kryfo, everyone nearby sees it
@@ -203,45 +222,117 @@ String _sumOf(String path) => _call1('HaloShareFileSum', path);
 
 String _checkApk(String req) => _call1('HaloShareCheckApk', req);
 
+String _ownSum(String req) => _call1('HaloShareOwnSum', req);
+
 /// the real one: the engine for the server, the fetch and the checks;
 /// nmcli on linux; powershell and windows' settings on windows
 class SystemDeskShare implements DeskSharePlatform {
+  SystemDeskShare({
+    String? shareDir,
+    String? keepDir,
+    DeskOs? os,
+    this.fileSum = _isoSum,
+    this.releaseSum = _isoOwnSum,
+    this.wordsOf = _words,
+    this.nmcli = 'nmcli',
+  }) : _shareDir = shareDir,
+       _keepDir = keepDir,
+       _os = os;
+
+  final String? _shareDir;
+  final String? _keepDir;
+  final DeskOs? _os;
+
+  /// the sha-256 of a file in hex, "" when it can't be read
+  final Future<String> Function(String path) fileSum;
+
+  /// the release's answer for {"version","name"}: {"ok","sum"} or
+  /// {"ok":false,"why"}
+  final Future<String> Function(String req) releaseSum;
+  final List<String> Function(String hex) wordsOf;
+
+  /// the networkmanager tool; tests stand a fake in
+  final String nmcli;
+
   @override
-  DeskOs get os => Platform.isWindows ? DeskOs.windows : DeskOs.linux;
+  DeskOs get os => _os ?? (Platform.isWindows ? DeskOs.windows : DeskOs.linux);
   @override
   String get version => kAppVersion;
 
   String get _exeDir => p.dirname(Platform.resolvedExecutable);
 
   /// where the fetched android files are kept, for this version only
-  String get keepDir => p.join(desktopDataDir(), 'share-pkgs', version);
+  String get keepDir =>
+      _keepDir ?? p.join(desktopDataDir(), 'share-pkgs', version);
 
   @override
-  Future<DeskFile?> ownInstaller() async {
-    final dir = Directory(p.join(_exeDir, 'share'));
-    if (!await dir.exists()) return null;
+  Future<DeskOwn> ownInstaller() async {
+    final dir = Directory(_shareDir ?? p.join(_exeDir, 'share'));
+    if (!await dir.exists()) return const DeskOwn.none();
     final want = os == DeskOs.windows
         ? RegExp('^kryfo-${RegExp.escape(version)}-windows-x64-setup\\.exe\$')
         : RegExp(
             '^kryfo-${RegExp.escape(version)}(-beta)?-linux-x64\\.tar\\.gz\$',
           );
     await for (final e in dir.list()) {
-      if (e is! File || !want.hasMatch(p.basename(e.path))) continue;
+      final name = p.basename(e.path);
+      if (e is! File || !want.hasMatch(name)) continue;
       final size = await e.length();
       final path = e.path;
-      final sum = await compute(_sumOf, path);
-      if (sum.length != 64) return null;
-      final words = shareServer.words(sum);
-      if (words.length != 4) return null;
-      return DeskFile(
-        kind: os == DeskOs.windows ? DeskKind.windows : DeskKind.linux,
-        path: path,
-        size: size,
-        digest: sum,
-        words: words,
+      final sum = await fileSum(path);
+      if (sum.length != 64) return const DeskOwn.none();
+      final words = wordsOf(sum);
+      if (words.length != 4) return const DeskOwn.none();
+      final state = await _againstRelease(name, sum);
+      if (state != DeskOwnState.ok) return DeskOwn(null, state);
+      return DeskOwn(
+        DeskFile(
+          kind: os == DeskOs.windows ? DeskKind.windows : DeskKind.linux,
+          path: path,
+          size: size,
+          digest: sum,
+          words: words,
+        ),
+        DeskOwnState.ok,
       );
     }
-    return null;
+    return const DeskOwn.none();
+  }
+
+  // the installer next to the app could have been swapped by anything
+  // running as this person: only a copy that matches the release's own
+  // sums is handed out. the release's digest is fetched over tor once and
+  // kept with this version's files
+  Future<DeskOwnState> _againstRelease(String name, String sum) async {
+    final kept = File(p.join(keepDir, '$name.sha256'));
+    String? release;
+    try {
+      final v = (await kept.readAsString()).trim();
+      if (RegExp(r'^[0-9a-f]{64}$').hasMatch(v)) release = v;
+    } catch (_) {}
+    if (release == null) {
+      try {
+        final r =
+            jsonDecode(
+                  await releaseSum(
+                    jsonEncode({'version': version, 'name': name}),
+                  ).timeout(const Duration(seconds: 25)),
+                )
+                as Map<String, Object?>;
+        final s = r['sum'];
+        if (r['ok'] != true || s is! String || s.length != 64) {
+          return DeskOwnState.unchecked;
+        }
+        release = s.toLowerCase();
+        try {
+          await Directory(keepDir).create(recursive: true);
+          await kept.writeAsString(release, flush: true);
+        } catch (_) {}
+      } catch (_) {
+        return DeskOwnState.unchecked;
+      }
+    }
+    return release == sum.toLowerCase() ? DeskOwnState.ok : DeskOwnState.other;
   }
 
   @override
@@ -263,7 +354,7 @@ class SystemDeskShare implements DeskSharePlatform {
           path: path,
           size: await File(path).length(),
           digest: cert,
-          words: shareServer.words(cert),
+          words: wordsOf(cert),
         ),
       );
     }
@@ -277,10 +368,12 @@ class SystemDeskShare implements DeskSharePlatform {
       final ip = m['ip'] as String?;
       if (ip != null) return DeskRoute(ip: ip, public: m['public'] == true);
     } catch (_) {}
-    // no way out: a local network without a gateway still works
+    // no way out: a local network without a gateway still works. never a
+    // vpn's or a tunnel's address: the friend is on the wi-fi or the cable
     for (final i in await NetworkInterface.list(
       type: InternetAddressType.IPv4,
     )) {
+      if (tunnelName(i.name)) continue;
       for (final a in i.addresses) {
         if (_private(a.address)) return DeskRoute(ip: a.address);
       }
@@ -291,7 +384,10 @@ class SystemDeskShare implements DeskSharePlatform {
   // ---- the small wi-fi
 
   Process? _ps;
+  // the networkmanager profile this share made, by uuid, and the watcher
+  // that takes it down if kryfo goes without a stop
   String? _nmCon;
+  Process? _nmWatch;
   Set<String> _before = {};
 
   @override
@@ -318,7 +414,7 @@ class SystemDeskShare implements DeskSharePlatform {
 
   // the first wi-fi device networkmanager says can be an access point
   Future<String?> _nmDevice() async {
-    final r = await Process.run('nmcli', [
+    final r = await Process.run(nmcli, [
       '-t',
       '-f',
       'DEVICE,TYPE',
@@ -328,7 +424,7 @@ class SystemDeskShare implements DeskSharePlatform {
     for (final line in '${r.stdout}'.split('\n')) {
       final parts = line.split(':');
       if (parts.length < 2 || parts[1] != 'wifi') continue;
-      final ap = await Process.run('nmcli', [
+      final ap = await Process.run(nmcli, [
         '-t',
         '-f',
         'WIFI-PROPERTIES.AP',
@@ -349,7 +445,7 @@ class SystemDeskShare implements DeskSharePlatform {
   @override
   Future<DeskHotspot?> startHotspot() async {
     final ssid = hotspotName();
-    final pass = _randomPass();
+    final pass = randomHotspotPass();
     try {
       return os == DeskOs.windows
           ? await _winDirect(ssid, pass)
@@ -456,7 +552,7 @@ try {
   Future<DeskHotspot?> _nmStart(String ssid, String pass) async {
     final dev = await _nmDevice();
     if (dev == null) return null;
-    final was = await Process.run('nmcli', [
+    final was = await Process.run(nmcli, [
       '-t',
       '-f',
       'GENERAL.STATE',
@@ -465,30 +561,49 @@ try {
       dev,
     ]);
     final connected = '${was.stdout}'.contains('100');
-    final con = ssid.toLowerCase();
-    final r = await Process.run('nmcli', [
-      '-w',
-      '25',
-      'device',
-      'wifi',
-      'hotspot',
-      'ifname',
-      dev,
-      'con-name',
-      con,
-      'ssid',
-      ssid,
-      'password',
-      pass,
-    ]).timeout(const Duration(seconds: 30));
+    final con = await _nmAdd(dev, ssid);
+    if (con == null) return null;
     _nmCon = con;
+    _nmWatch = await _nmWatcher(con);
+    // the password never goes on a command line, where every account on
+    // this computer could read it: nmcli reads it from a file only this
+    // person can open, gone right after
+    Directory? tmp;
+    ProcessResult r;
+    try {
+      tmp = await Directory.systemTemp.createTemp('kryfo-');
+      final f = File(p.join(tmp.path, 'secret'));
+      await f.create();
+      await Process.run('chmod', ['600', f.path]);
+      await f.writeAsString(
+        '802-11-wireless-security.psk:$pass\n',
+        flush: true,
+      );
+      r = await Process.run(nmcli, [
+        '-w',
+        '25',
+        'connection',
+        'up',
+        'uuid',
+        con,
+        'passwd-file',
+        f.path,
+      ]).timeout(const Duration(seconds: 30));
+    } catch (_) {
+      await stopHotspot();
+      return null;
+    } finally {
+      try {
+        await tmp?.delete(recursive: true);
+      } catch (_) {}
+    }
     if (r.exitCode != 0) {
       await stopHotspot();
       return null;
     }
     String? ip;
     for (var i = 0; i < 20 && ip == null; i++) {
-      final a = await Process.run('nmcli', [
+      final a = await Process.run(nmcli, [
         '-g',
         'IP4.ADDRESS',
         'device',
@@ -512,6 +627,83 @@ try {
     );
   }
 
+  // the hotspot's profile: in memory only where networkmanager can (gone on
+  // its restart), short dhcp leases where it knows them (1.42 and later),
+  // and no password in it: networkmanager asks for it at each start.
+  // answers the profile's uuid
+  Future<String?> _nmAdd(String dev, String ssid) async {
+    final settings = [
+      'type',
+      'wifi',
+      'ifname',
+      dev,
+      'con-name',
+      ssid.toLowerCase(),
+      'autoconnect',
+      'no',
+      'ssid',
+      ssid,
+      '802-11-wireless.mode',
+      'ap',
+      '802-11-wireless.band',
+      'bg',
+      'ipv4.method',
+      'shared',
+      'wifi-sec.key-mgmt',
+      'wpa-psk',
+      'wifi-sec.proto',
+      'rsn',
+      'wifi-sec.pairwise',
+      'ccmp',
+      'wifi-sec.group',
+      'ccmp',
+      'wifi-sec.psk-flags',
+      '2',
+    ];
+    const lease = ['ipv4.shared-dhcp-lease-time', '120'];
+    for (final args in [
+      ['connection', 'add', 'save', 'no', ...settings, ...lease],
+      ['connection', 'add', 'save', 'no', ...settings],
+      ['connection', 'add', ...settings],
+    ]) {
+      final r = await Process.run(
+        nmcli,
+        args,
+      ).timeout(const Duration(seconds: 15));
+      if (r.exitCode != 0) continue;
+      final m = RegExp(
+        r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}',
+      ).firstMatch('${r.stdout}');
+      return m?[0];
+    }
+    return null;
+  }
+
+  // kryfo killed or crashed: a small detached shell sees its pid go and
+  // takes the hotspot and its profile down. the uuid goes in through the
+  // environment, never into the script
+  Future<Process?> _nmWatcher(String con) async {
+    try {
+      return await Process.start(
+        'sh',
+        [
+          '-c',
+          'while kill -0 "\$KRYFO_PARENT" 2>/dev/null; do sleep 2; done; '
+              '"\$KRYFO_NMCLI" connection down uuid "\$KRYFO_CON" >/dev/null 2>&1; '
+              '"\$KRYFO_NMCLI" connection delete uuid "\$KRYFO_CON" >/dev/null 2>&1',
+        ],
+        environment: {
+          'KRYFO_PARENT': '$pid',
+          'KRYFO_CON': con,
+          'KRYFO_NMCLI': nmcli,
+        },
+        mode: ProcessStartMode.detached,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
   // a default route out of another interface: networkmanager's shared mode
   // passes that internet on to whoever joins
   Future<bool> _otherRoute(String dev) async {
@@ -531,12 +723,14 @@ try {
     if (ps != null) {
       ps.kill();
     }
+    _nmWatch?.kill();
+    _nmWatch = null;
     final con = _nmCon;
     _nmCon = null;
     if (con != null) {
       try {
-        await Process.run('nmcli', ['connection', 'down', 'id', con]);
-        await Process.run('nmcli', ['connection', 'delete', 'id', con]);
+        await Process.run(nmcli, ['connection', 'down', 'uuid', con]);
+        await Process.run(nmcli, ['connection', 'delete', 'uuid', con]);
       } catch (_) {}
     }
   }
@@ -573,12 +767,16 @@ try {
       final root = p.rootPrefix(dir);
       if (RegExp(r'^[A-Za-z]:\\?$').hasMatch(dir)) {
         try {
-          final r = await Process.run('powershell.exe', [
-            '-NoProfile',
-            '-NonInteractive',
-            '-Command',
-            '([System.IO.DriveInfo]::new(\'$root\')).VolumeLabel',
-          ]).timeout(const Duration(seconds: 6));
+          final r = await Process.run(
+            'powershell.exe',
+            [
+              '-NoProfile',
+              '-NonInteractive',
+              '-Command',
+              r'([System.IO.DriveInfo]::new($env:KRYFO_ROOT)).VolumeLabel',
+            ],
+            environment: {'KRYFO_ROOT': root},
+          ).timeout(const Duration(seconds: 6));
           final v = '${r.stdout}'.trim();
           final letter = root.substring(0, 2);
           return v.isEmpty ? letter : '$v ($letter)';
@@ -594,13 +792,18 @@ try {
   Future<int?> _free(String dir) async {
     try {
       if (os == DeskOs.windows) {
-        final root = p.rootPrefix(dir).replaceAll("'", '');
-        final r = await Process.run('powershell.exe', [
-          '-NoProfile',
-          '-NonInteractive',
-          '-Command',
-          '([System.IO.DriveInfo]::new(\'$root\')).AvailableFreeSpace',
-        ]).timeout(const Duration(seconds: 6));
+        // the path goes in through the environment: a folder on a network
+        // share may carry quotes powershell would end a string at
+        final r = await Process.run(
+          'powershell.exe',
+          [
+            '-NoProfile',
+            '-NonInteractive',
+            '-Command',
+            r'([System.IO.DriveInfo]::new($env:KRYFO_ROOT)).AvailableFreeSpace',
+          ],
+          environment: {'KRYFO_ROOT': p.rootPrefix(dir)},
+        ).timeout(const Duration(seconds: 6));
         return int.tryParse('${r.stdout}'.trim());
       }
       final r = await Process.run('df', ['-Pk', dir]);
@@ -712,6 +915,34 @@ try {
 /// the note saved next to the files
 const kDeskNoteName = 'README-CHECK.txt';
 
+/// an interface a vpn or a tunnel made, by its name: a share never opens
+/// there (the engine also checks flags and hardware addresses)
+bool tunnelName(String name) {
+  final n = name.toLowerCase();
+  const starts = [
+    'tun',
+    'tap',
+    'wg',
+    'ppp',
+    'utun',
+    'ipsec',
+    'zt',
+    'tailscale',
+  ];
+  const has = [
+    'vpn',
+    'wireguard',
+    'wintun',
+    'tunnel',
+    'zerotier',
+    'nordlynx',
+    'mullvad',
+    'openvpn',
+    'proton',
+  ];
+  return starts.any(n.startsWith) || has.any(n.contains);
+}
+
 bool _private(String ip) {
   final a = InternetAddress.tryParse(ip);
   if (a == null || a.type != InternetAddressType.IPv4) return false;
@@ -743,3 +974,9 @@ Future<void> deleteKeptPackages() async {
     if (await d.exists()) await d.delete(recursive: true);
   } catch (_) {}
 }
+
+Future<String> _isoSum(String path) => compute(_sumOf, path);
+
+Future<String> _isoOwnSum(String req) => compute(_ownSum, req);
+
+List<String> _words(String hex) => shareServer.words(hex);

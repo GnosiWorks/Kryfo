@@ -12701,4 +12701,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => '相手のKryfoに表示される4つの単語を読み上げてもらいましょう。こちらがあなたの単語です。';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return '相手の画面にも Kryfo $version と表示されるはずです。古いバージョンなら、削除してもらいましょう。';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'このコピーは Kryfo $version です。友だちの画面にも同じバージョンが表示されるはずです。';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'これは Kryfo $version です。最初に開いたときに同じバージョンが表示されます。';
+  }
+
+  @override
+  String get sharePageAfter => 'インストール後は、ダウンロードしたファイルを削除し、このWi-Fiの設定も削除してください。';
+
+  @override
+  String get shareDeskOwnUnchecked => 'まだ公開版と照合していません。Tor につながると Kryfo が照合します。';
+
+  @override
+  String get shareDeskOwnOther => '公開版と一致しないため、Kryfo は渡しません。';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo は照合済みのインストーラーだけを渡します';
+
+  @override
+  String get shareWifiOffKryfoKept => '小さなWi-Fiはオフに戻りました。誰がダウンロードしたかは Kryfo に何も残りません。';
 }
