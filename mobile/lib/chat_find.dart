@@ -23,6 +23,10 @@ List<ChatHit> heldHits(List<HeldRow> rest, String q) => [
     if (matchRanges(r.text, q).isNotEmpty) (id: r.id, at: r.at),
 ];
 
+// on a worker: only the rows and the words go there
+Future<List<ChatHit>> _heldHitsAway(List<HeldRow> rest, String q) =>
+    Isolate.run(() => heldHits(rest, q));
+
 class ChatFind {
   String query = '';
   // every hit, oldest first in the chat's order
@@ -71,7 +75,7 @@ class ChatFind {
       // every letter of them on it stalls each step
       final size = rest.fold<int>(0, (a, r) => a + r.text.length);
       final more = size > kHeldOnScreen
-          ? await Isolate.run(() => heldHits(rest, q))
+          ? await _heldHitsAway(rest, q)
           : heldHits(rest, q);
       if (ask != _ask) return false;
       found
