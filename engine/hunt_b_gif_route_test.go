@@ -34,9 +34,7 @@ func TestGifCallEndsWithTheRoute(t *testing.T) {
 	}))
 	t.Cleanup(srv.Close)
 	t.Cleanup(func() { close(release) })
-	oldHost := gifHost
-	gifHost = strings.TrimPrefix(srv.URL, "http://")
-	t.Cleanup(func() { gifHost = oldHost })
+	useGifHost(t, srv.URL)
 	torDown(t)
 	switchMode(modeFast)
 	done := make(chan string, 1)

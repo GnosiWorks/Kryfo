@@ -12,11 +12,13 @@ import (
 	"fmt"
 	"io"
 	"mime"
+	"net"
 	"net/http"
 	neturl "net/url"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -27,15 +29,45 @@ const torFileMax = 8 << 20
 var torFileTypes = map[string]bool{"image/gif": true, "image/webp": true}
 
 // the client for the gif lane; tests stand their own in
-var gifClient = func() (*http.Client, error) { return torNostrClientFor(laneGifs) }
+var gifClient = gifRouteClient
 
-// the one host the gif calls go to: our relay. a var for the tests
-var gifHost = "relay.kryfo.app"
+// tor on private. fast runs no tor: a direct client bound to the route it
+// was handed out on, so a switch to private cuts a search or a picture
+// under way. the route is taken before the mode is read
+func gifRouteClient() (*http.Client, error) {
+	routeC := routeEnded()
+	if !modeNeedsTor() {
+		return &http.Client{
+			Transport:     routeBound{gifDirect(), routeC},
+			Timeout:       gifDirect().Timeout,
+			CheckRedirect: noRedirect,
+		}, nil
+	}
+	return torNostrClientFor(laneGifs)
+}
+
+// the gif lane's direct transport, apart from the relays'. it dials only
+// for a request on a live route, and its sockets shut when that ends
+var gifDirect = sync.OnceValue(func() *http.Client {
+	c := directNostrClient()
+	t := c.Transport.(*http.Transport)
+	dial := t.DialContext
+	t.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		return routeDial(ctx, network, addr, dial)
+	}
+	return c
+})
+
+// the one host the gif calls go to: our relay, over https. vars for the tests
+var (
+	gifHost   = "relay.kryfo.app"
+	gifScheme = "https"
+)
 
 // anything else is refused before a connection is made
 func gifHostOK(u string) bool {
 	p, err := neturl.Parse(u)
-	return err == nil && strings.EqualFold(p.Host, gifHost)
+	return err == nil && p.Scheme == gifScheme && strings.EqualFold(p.Host, gifHost)
 }
 
 // POST json to the gif relay. the body of a 2xx, or "error: ...".
