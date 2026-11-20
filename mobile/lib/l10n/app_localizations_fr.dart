@@ -12772,7 +12772,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String shareCheckVersionLine(String version) {
-    return 'Le sien doit aussi indiquer Kryfo $version. Une version plus ancienne ? Demandez-lui de la supprimer.';
+    return 'Le sien doit aussi indiquer Kryfo $version. Une version plus ancienne ? Demandez-lui de la supprimer.';
   }
 
   @override
@@ -12792,7 +12792,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareDeskOwnUnchecked => 'Pas encore vérifié avec la version publiée. Kryfo le vérifie dès que Tor est connecté.';
 
   @override
-  String get shareDeskOwnOther => 'Ne correspond pas à la version publiée : Kryfo ne le transmet pas.';
+  String get shareDeskOwnOther => 'Ne correspond pas à la version publiée : Kryfo ne le transmet pas.';
 
   @override
   String get shareDeskOwnCheckHead => 'Kryfo ne transmet que des installateurs qu’il a vérifiés';
