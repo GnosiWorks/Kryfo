@@ -434,7 +434,7 @@ void main() {
         for (final (dir, leaf) in [
           ('media', 'in_${'a' * 32}.jpg'),
           ('media', 'vn_1.wav'),
-          ('media_k2', 'f_2.pdf'),
+          ('media_k3', 'f_2.pdf'),
           ('wallpapers', 'wp_3.jpg'),
         ]) {
           Directory(p.join(docs, dir)).createSync(recursive: true);
@@ -451,9 +451,10 @@ void main() {
       });
       await row('$there/media/in_${'a' * 32}.jpg', null);
       await row(null, '$win\\media\\vn_1.wav');
-      // the decoy's folder by its old name, as that phone had it
-      await row(null, '$there/media_d/f_2.pdf');
-      // a picked file outside the app, and one not here at all
+      // one its hidden chats kept, half way through a move
+      await row(null, '$there/media_k3/f_2.pdf');
+      // a picked file outside the app, one not here at all, one that
+      // would lead out of the folder
       await row(null, '/storage/emulated/0/Android/media/x/mine.jpg');
       await row('$there/media/gone.jpg', null);
       await row('$there/media/../../mine.jpg', null);
@@ -467,11 +468,11 @@ void main() {
         'last_seen': 0,
         'atmosphere': 'image:$there/wallpapers/wp_3.jpg',
       });
-      await mediaNamesAtOpen(db, HaloContainer.decoy, docs);
+      await mediaNamesAtOpen(db, HaloContainer.everyday, docs);
       final want = [
         p.join(docs, 'media', 'in_${'a' * 32}.jpg'),
         p.join(docs, 'media', 'vn_1.wav'),
-        p.join(docs, 'media_k2', 'f_2.pdf'),
+        p.join(docs, 'media_k3', 'f_2.pdf'),
         '/storage/emulated/0/Android/media/x/mine.jpg',
         '$there/media/gone.jpg',
         '$there/media/../../mine.jpg',
@@ -486,29 +487,67 @@ void main() {
       );
       // the next open finds nothing to do
       final before = await db.rawQuery('SELECT total_changes() AS n');
-      await mediaNamesAtOpen(db, HaloContainer.decoy, docs);
+      await mediaNamesAtOpen(db, HaloContainer.everyday, docs);
       final after = await db.rawQuery('SELECT total_changes() AS n');
       expect(after.single['n'], before.single['n']);
       expect(await paths(), want);
     });
 
+    test('a backup restored into the decoy names its files in the decoy\'s '
+        'folder, from this phone or another', () async {
+      if (SqliteMem.open() == null) return markTestSkipped('no sqlite');
+      const there = '/data/user/10/app.kryfo/app_flutter';
+      rawFileAccess(() {
+        Directory(p.join(docs, 'media_k2')).createSync(recursive: true);
+        Directory(p.join(docs, 'media_k4')).createSync(recursive: true);
+        for (final n in ['f_1.pdf', 'f_2.pdf', 'f_3.pdf']) {
+          File(p.join(docs, 'media_k2', n)).writeAsBytesSync([1]);
+        }
+        File(p.join(docs, 'media_k4', 'f_4.pdf')).writeAsBytesSync([1]);
+      });
+      // the everyday side's folder, here and on the phone it came from, and
+      // the decoy's under its old name there
+      await row(null, p.join(docs, 'media', 'f_1.pdf'));
+      await row(null, '$there/media/f_2.pdf');
+      await row(null, '$there/media_d/f_3.pdf');
+      // its own hidden chats' folder is never touched here
+      await row(null, p.join(docs, 'media_k4', 'f_4.pdf'));
+      await mediaNamesAtOpen(db, HaloContainer.decoy, docs);
+      expect(await paths(), [
+        p.join(docs, 'media_k2', 'f_1.pdf'),
+        p.join(docs, 'media_k2', 'f_2.pdf'),
+        p.join(docs, 'media_k2', 'f_3.pdf'),
+        p.join(docs, 'media_k4', 'f_4.pdf'),
+      ]);
+    });
+
     test('a path names a folder of ours only by its own name', () {
       const d = '/here';
-      expect(pathHere('/a/b/media/x.jpg', d), '/here/media/x.jpg');
+      const e = HaloContainer.everyday;
+      expect(pathHere('/a/b/media/x.jpg', d, e), '/here/media/x.jpg');
       expect(
-        pathHere('/a/media_k3/fetch/x.part', d),
+        pathHere('/a/media_k3/fetch/x.part', d, e),
         '/here/media_k3/fetch/x.part',
       );
       expect(
-        pathHere(r'C:\a\wallpapers_k2\w.jpg', d),
-        '/here/wallpapers_k2/w.jpg',
+        pathHere(r'C:\a\wallpapers\w.jpg', d, e),
+        '/here/wallpapers/w.jpg',
       );
-      expect(pathHere('/a/mediax/x.jpg', d), isNull);
-      expect(pathHere('/a/media/../x.jpg', d), isNull);
-      expect(pathHere('/here/media/x.jpg', d), isNull);
-      expect(pathHere('x.jpg', d), isNull);
+      // another identity's folder: the container's own
       expect(
-        pathHere('image:/a/wallpapers/w.jpg', d),
+        pathHere('/a/media/x.jpg', d, HaloContainer.decoy),
+        '/here/media_k2/x.jpg',
+      );
+      expect(
+        pathHere('/a/media_k3/x.jpg', d, HaloContainer.decoyVault),
+        '/here/media_k4/x.jpg',
+      );
+      expect(pathHere('/a/mediax/x.jpg', d, e), isNull);
+      expect(pathHere('/a/media/../x.jpg', d, e), isNull);
+      expect(pathHere('/here/media/x.jpg', d, e), isNull);
+      expect(pathHere('x.jpg', d, e), isNull);
+      expect(
+        pathHere('image:/a/wallpapers/w.jpg', d, e),
         'image:/here/wallpapers/w.jpg',
       );
     });

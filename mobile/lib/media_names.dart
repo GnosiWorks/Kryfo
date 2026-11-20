@@ -15,7 +15,7 @@ import 'desktop/desktop_mode.dart' show rawFiles;
 /// rows and files together. every open: it finds nothing once done
 Future<void> mediaNamesAtOpen(Database db, HaloContainer c, String docs) async {
   await _foldersByNumber(db, c, docs);
-  await _rowsHere(db, docs);
+  await _rowsHere(db, c, docs);
   await _neutralLeaves(db);
 }
 
@@ -71,19 +71,38 @@ final _ourFolder = RegExp(r'^(media|wallpapers)(_[a-z0-9]+)?$');
 // a chat's photo as its row keeps it
 const _imageMark = 'image:';
 
-/// [stored], written under another documents folder, as the same folder of
-/// ours and the same name under [docs]. null when it names none of ours
-String? pathHere(String stored, String docs) {
+// the folder suffixes [c]'s rows may name: its own identity's containers,
+// under their numbers and the names from before
+Set<String> _family(HaloContainer c) {
+  final base = c.extended ?? c;
+  return {
+    for (final x in HaloContainer.all)
+      if (x == base || x.extendsId == base.id) ...[
+        x.folderSuffix,
+        if (x.oldFolderSuffix.isNotEmpty) x.oldFolderSuffix,
+      ],
+  };
+}
+
+/// [stored], a path a row of [c] keeps, as it is under [docs]: the same
+/// folder and name, or [c]'s own folder when the row names one of another
+/// identity (a backup restored into the decoy). null when it names none of
+/// ours, or is that already
+String? pathHere(String stored, String docs, HaloContainer c) {
   if (stored.startsWith(_imageMark)) {
-    final here = pathHere(stored.substring(_imageMark.length), docs);
+    final here = pathHere(stored.substring(_imageMark.length), docs, c);
     return here == null ? null : '$_imageMark$here';
   }
   final parts = stored.split(RegExp(r'[/\\]'));
   for (var i = parts.length - 2; i >= 0; i--) {
-    if (!_ourFolder.hasMatch(parts[i])) continue;
-    final tail = parts.sublist(i);
+    final m = _ourFolder.firstMatch(parts[i]);
+    if (m == null) continue;
+    final tail = parts.sublist(i + 1);
     if (tail.any((s) => s.isEmpty || s == '.' || s == '..')) return null;
-    final here = p.joinAll([docs, ...tail]);
+    final folder = _family(c).contains(m.group(2) ?? '')
+        ? parts[i]
+        : '${m.group(1)}${c.folderSuffix}';
+    final here = p.joinAll([docs, folder, ...tail]);
     return here == stored ? null : here;
   }
   return null;
@@ -92,29 +111,33 @@ String? pathHere(String stored, String docs) {
 String _fileOf(String v) =>
     v.startsWith(_imageMark) ? v.substring(_imageMark.length) : v;
 
-// rows that name a file under another documents folder: a restore from
-// another android user or profile, or from a computer. each row points here
-// once its file is here and not there, so a restore landed before this
-// heals at its next open. nothing is written once done
-Future<void> _rowsHere(Database db, String docs) async {
+// rows that name a file under another documents folder (a restore from
+// another android user or profile, or a computer), or in a folder of another
+// identity (a backup restored into the decoy). each row points here once its
+// file is here and not there, so a restore landed before this heals at its
+// next open. rows in a folder of [c]'s own are never read. nothing is
+// written once done
+Future<void> _rowsHere(Database db, HaloContainer c, String docs) async {
   final have = await _columns(db);
-  final mine = [
-    for (final mark in ['', _imageMark])
-      for (final sep in ['/', '\\']) '$mark$docs$sep',
-  ];
+  final mine = <String>{
+    for (final s in _family(c))
+      for (final base in ['media', 'wallpapers'])
+        for (final sep in {'/', p.separator})
+          for (final mark in ['', _imageMark]) '$mark$docs$sep$base$s$sep',
+  }.toList();
+  final skip = [for (final _ in mine) 'instr(@c, ?) != 1'].join(' AND ');
   final owed = <(String, String, String, String)>[];
   for (final (table, col) in _pathCols) {
     if (!(have[table]?.contains(col) ?? false)) continue;
     final rows = await db.rawQuery(
       'SELECT DISTINCT $col AS v FROM $table WHERE $col IS NOT NULL AND '
-      "$col != '' AND substr($col, 1, ?) NOT IN (?, ?) AND "
-      'substr($col, 1, ?) NOT IN (?, ?)',
-      [mine[0].length, mine[0], mine[1], mine[2].length, mine[2], mine[3]],
+      "$col != '' AND ${skip.replaceAll('@c', col)}",
+      mine,
     );
     for (final r in rows) {
       final old = r['v'];
       if (old is! String) continue;
-      final here = pathHere(old, docs);
+      final here = pathHere(old, docs, c);
       if (here == null) continue;
       final moved = rawFiles(
         () =>

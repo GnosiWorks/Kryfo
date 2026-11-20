@@ -883,13 +883,12 @@ void main() {
               r['msg_uid'] as String: r,
           };
           expect(msgs['a-3']!['plaintext'], 'a reply, edited');
-          // the photo lands in this phone's folder. the row keeps the path
-          // of the phone the backup came from (upgrade_findings_test.dart)
+          // the photo lands in this phone's folder, and its row names it
+          // there: the backup came from another documents folder
           final photo = msgs['a-6']!['media_path'] as String;
+          expect(p.dirname(photo), p.join(docs.path, 'media'));
           expect(
-            File(
-              p.join(docs.path, 'media', p.basename(photo)),
-            ).readAsBytesSync(),
+            File(photo).readAsBytesSync(),
             File('test/fixtures/photo_512.jpg').readAsBytesSync(),
           );
           final s = await secureStore.readAll();
@@ -932,6 +931,16 @@ void main() {
             expect([
               for (final r in await vault.messagesFor(_hush)) r['plaintext'],
             ], containsAll(['only here', 'and back']));
+            // and the hidden chat's photo row names this phone's folder
+            final held = [
+              for (final r in await vault.messagesFor(_hush))
+                if ((r['media_path'] ?? r['file_path']) case final String f) f,
+            ];
+            expect(held, isNotEmpty);
+            for (final f in held) {
+              expect(p.isWithin(docs.path, f), isTrue, reason: f);
+              expect(File(f).existsSync(), isTrue, reason: f);
+            }
             await vault.close();
           } else {
             expect(

@@ -117,13 +117,13 @@ String _unmark(String row) {
   return jsonEncode(r);
 }
 
-// a file's row by its folder and name: a row whose file landed here points
-// at this phone's folder (media_names.dart), the rest keep the old path
-String _byName(String row) {
+// the photo's row after a restore: the backup came from another documents
+// folder, and the photo landed here (media_names.dart). the voice note and
+// the file never were files in the fixture, so their rows stay as they were
+String _landed(String row, String docs) {
   final r = jsonDecode(row) as Map<String, Object?>;
-  for (final c in ['media_path', 'file_path']) {
-    final v = r[c];
-    if (v is String) r[c] = p.join(p.basename(p.dirname(v)), p.basename(v));
+  if (r['msg_uid'] == 'a-6' && r.containsKey('media_path')) {
+    r['media_path'] = p.join(docs, 'media', 'a-6.jpg');
   }
   return jsonEncode(r);
 }
@@ -271,11 +271,13 @@ void main() {
             !hidden &&
             {'hidden_chats', 'vault_meta', 'vault_inbox'}.contains(t);
         expect(
-          [for (final r in after[t]!) _byName(r)]..sort(),
+          after[t],
           scrubbed
               ? isEmpty
-              : ([for (final r in everydayBefore[t]!) _byName(_unmark(r))]
-                  ..sort()),
+              : ([
+                  for (final r in everydayBefore[t]!)
+                    _landed(_unmark(r), docs.path),
+                ]..sort()),
           reason: t,
         );
       }
@@ -368,11 +370,7 @@ void main() {
         expect(await v.getVersion(), 98);
         final rows = await _rows(v, only: hiddenCols);
         for (final t in hiddenBefore.keys) {
-          expect(
-            [for (final r in rows[t]!) _byName(r)]..sort(),
-            [for (final r in hiddenBefore[t]!) _byName(r)]..sort(),
-            reason: 'hidden $t',
-          );
+          expect(rows[t], hiddenBefore[t], reason: 'hidden $t');
         }
         final hush = (await vault.getContact(_hush))!;
         expect(hush['verified'], 1);
