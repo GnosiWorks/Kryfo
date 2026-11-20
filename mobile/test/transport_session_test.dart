@@ -184,6 +184,30 @@ void main() {
     await devClose(t);
   });
 
+  // hunt a2 (d1): tor's record from before the decoy opened is the
+  // everyday side's night as much as the job runs are
+  testWidgets('a decoy shows no tor bounces from before it', (t) async {
+    everydayRecord();
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('halo/platform'),
+      (_) async => null,
+    );
+    final before = DateTime.now().millisecondsSinceEpoch ~/ 1000 - 2 * 86400;
+    useEngineForTest(
+      _Engine({
+        'bounce_counts': {'network': 5, 'circuits': 2},
+        'bounces': [
+          {'at': before, 'why': 'network'},
+        ],
+      }),
+    );
+    await devWorld(container: HaloContainer.decoy);
+    await devOpen(t, const TransportScreen(), size: const Size(1000, 12000));
+    await t.pump(const Duration(seconds: 1));
+    expect(_valueOf(t, l10n.transportReconnects), l10n.transportNone);
+    await devClose(t);
+  });
+
   testWidgets('the everyday session shows the engine\'s traffic', (t) async {
     everydayRecord();
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
