@@ -30,21 +30,21 @@ abstract class DropOpener {
   void drop(int h);
 }
 
-typedef _KeyC = Int64 Function(Pointer<Utf8>);
-typedef _Key = int Function(Pointer<Utf8>);
-typedef _OpenC =
+typedef _DropKeyC = Int64 Function(Pointer<Utf8>);
+typedef _DropKey = int Function(Pointer<Utf8>);
+typedef _DropOpenC =
     Int32 Function(Int64, Int32, Int32, Pointer<Uint8>, Int32, Pointer<Uint8>);
-typedef _Open =
+typedef _DropOpen =
     int Function(int, int, int, Pointer<Uint8>, int, Pointer<Uint8>);
-typedef _DropC = Void Function(Int64);
-typedef _Drop = void Function(int);
+typedef _DropLetC = Void Function(Int64);
+typedef _DropLet = void Function(int);
 
 class EngineDropOpener implements DropOpener {
   EngineDropOpener([DynamicLibrary? lib]) : _lib = lib ?? haloLibrary();
   final DynamicLibrary _lib;
-  late final _key = _lib.lookupFunction<_KeyC, _Key>('HaloDropKeyOpen');
-  late final _open = _lib.lookupFunction<_OpenC, _Open>('HaloDropOpenChunk');
-  late final _drop = _lib.lookupFunction<_DropC, _Drop>('HaloChunkKeyDrop');
+  late final _key = _lib.lookupFunction<_DropKeyC, _DropKey>('HaloDropKeyOpen');
+  late final _open = _lib.lookupFunction<_DropOpenC, _DropOpen>('HaloDropOpenChunk');
+  late final _drop = _lib.lookupFunction<_DropLetC, _DropLet>('HaloChunkKeyDrop');
 
   @override
   int key(String keyHex) {

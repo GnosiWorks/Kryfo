@@ -11,6 +11,7 @@ import 'package:kryfo/container.dart';
 // from settings on purpose
 const _apart = {
   'halo.db.passphrase',
+  'halo.onion.key',
   'halo.d.key',
   'halo.k2.key',
   'halo.containers',

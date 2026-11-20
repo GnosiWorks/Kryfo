@@ -34,16 +34,16 @@ abstract class OnionHold {
   String take();
 }
 
-typedef _InC = Int32 Function(Pointer<Utf8>);
-typedef _In = int Function(Pointer<Utf8>);
-typedef _OutC = Pointer<Utf8> Function();
+typedef _OnionInC = Int32 Function(Pointer<Utf8>);
+typedef _OnionIn = int Function(Pointer<Utf8>);
+typedef _OnionOutC = Pointer<Utf8> Function();
 
 /// the engine's hold on the key, over ffi
 class EngineOnionHold implements OnionHold {
   EngineOnionHold([DynamicLibrary? lib]) : _lib = lib ?? haloLibrary();
   final DynamicLibrary _lib;
-  late final _in = _lib.lookupFunction<_InC, _In>('HaloOnionKeyIn');
-  late final _out = _lib.lookupFunction<_OutC, _OutC>('HaloOnionKeyOut');
+  late final _in = _lib.lookupFunction<_OnionInC, _OnionIn>('HaloOnionKeyIn');
+  late final _out = _lib.lookupFunction<_OnionOutC, _OnionOutC>('HaloOnionKeyOut');
 
   @override
   bool put(String hex) {
