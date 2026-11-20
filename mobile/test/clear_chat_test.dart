@@ -351,6 +351,16 @@ void main() {
       },
     );
 
+    // hunt a2 (c1): the newest of mine they held was deleted here for me
+    // alone; mine written after it never reached them and should stay, as
+    // they do when that row is still here
+    test('mine they never saw stay when the newest they held is gone here', () async {
+      if (skip()) return;
+      await row('b2', now - 20 * _min, dir: 'out');
+      await from(_alice, await clear(_alice, now - 10 * _min, theirs: 'b1'));
+      expect(await uids(), {'b2'});
+    });
+
     test('a clock set ahead reaches no further than its arrival, and once '
         'put right their next words still come in', () async {
       if (skip()) return;
