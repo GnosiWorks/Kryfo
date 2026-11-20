@@ -203,6 +203,9 @@ def iss(repo):
         if not os.path.isfile(resolve(setup[key])):
             fail("%s missing: %s" % (key, setup[key]))
     for src in sources:
+        # a file inno takes at install time ({srcexe}): nothing to find here
+        if "external" in src.get("Flags", "") and src["Source"].startswith("{"):
+            continue
         hits = glob.glob(resolve(src["Source"]))
         if "Excludes" in src:
             ex = src["Excludes"].split(",")
@@ -210,7 +213,7 @@ def iss(repo):
         if not hits and "skipifsourcedoesntexist" not in src.get("Flags", ""):
             fail("installer source missing: " + src["Source"])
     ok("%d installer sources resolve" % len(sources))
-    dests = {(s["DestDir"], s.get("DestName", os.path.basename(resolve(s["Source"]))))
+    dests = {(s["DestDir"], s.get("DestName") or os.path.basename(resolve(s["Source"])))
              for s in sources}
     for want in [("{app}", "kryfo.exe"), ("{app}", "halo.dll"),
                  ("{app}", "kryfo_signal.dll"), ("{app}\\tor", "tor.exe")]:
