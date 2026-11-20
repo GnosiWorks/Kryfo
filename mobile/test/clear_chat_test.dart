@@ -265,16 +265,28 @@ void main() {
       String peer = _alice,
       String? group,
       String? media,
-    }) => db.saveMessage(
-      peer,
-      dir,
-      'text $uid',
-      msgUid: uid,
-      groupId: group,
-      writtenAt: written,
-      sentAt: written,
-      mediaPath: media,
-    );
+      bool got = false,
+    }) async {
+      await db.saveMessage(
+        peer,
+        dir,
+        'text $uid',
+        msgUid: uid,
+        groupId: group,
+        writtenAt: written,
+        sentAt: written,
+        mediaPath: media,
+      );
+      // their receipt came for it
+      if (got) {
+        await (await db.open()).update(
+          'messages',
+          {'delivered': 1},
+          where: 'msg_uid = ?',
+          whereArgs: [uid],
+        );
+      }
+    }
 
     Future<Set<String>> uids({String peer = _alice}) async => {
       for (final r in await (await db.open()).query(
@@ -291,6 +303,14 @@ void main() {
       io.opens[c] = (who, plain);
       await app.receiveOnion([c]);
       await Future<void>.delayed(const Duration(milliseconds: 30));
+    }
+
+    // [ok] true, or ten seconds gone
+    Future<void> until(Future<bool> Function() ok) async {
+      final end = DateTime.now().add(const Duration(seconds: 10));
+      while (!await ok() && DateTime.now().isBefore(end)) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
     }
 
     Future<String> clear(
@@ -340,16 +360,49 @@ void main() {
       expect(io.sent, isEmpty);
     });
 
+    test('without the newest of mine they held, mine go up to the newest '
+        'they got before its time', () async {
+      if (skip()) return;
+      await row('b1', now - 30 * _min, dir: 'out', got: true);
+      await row('b2', now - 5 * _min, dir: 'out', got: true);
+      await from(_alice, await clear(_alice, now - 10 * _min));
+      expect(await uids(), {'b2'});
+    });
+
+    // the newest of mine they held was deleted here for me alone; mine
+    // written after it never reached them and stay, as they do when that
+    // row is still here
     test(
-      'without the newest of mine they held, mine go up to its time',
+      'mine they never saw stay when the newest they held is gone here',
       () async {
         if (skip()) return;
-        await row('b1', now - 30 * _min, dir: 'out');
-        await row('b2', now - 5 * _min, dir: 'out');
-        await from(_alice, await clear(_alice, now - 10 * _min));
+        await row('b0', now - 40 * _min, dir: 'out', got: true);
+        await row('b2', now - 20 * _min, dir: 'out');
+        await from(_alice, await clear(_alice, now - 10 * _min, theirs: 'b1'));
         expect(await uids(), {'b2'});
       },
     );
+
+    test(
+      'with no row named and none of mine they got, mine all stay',
+      () async {
+        if (skip()) return;
+        await row('a1', now - 50 * _min);
+        await row('b1', now - 30 * _min, dir: 'out');
+        await row('b2', now - 20 * _min, dir: 'out');
+        await from(_alice, await clear(_alice, now - 10 * _min));
+        expect(await uids(), {'b1', 'b2'});
+      },
+    );
+
+    test('mine they got after its time stay with no row named', () async {
+      if (skip()) return;
+      await row('b1', now - 30 * _min, dir: 'out', got: true);
+      await row('b2', now - 20 * _min, dir: 'out');
+      await row('b3', now - 5 * _min, dir: 'out', got: true);
+      await from(_alice, await clear(_alice, now - 10 * _min));
+      expect(await uids(), {'b2', 'b3'});
+    });
 
     test('a clock set ahead reaches no further than its arrival, and once '
         'put right their next words still come in', () async {
@@ -391,7 +444,7 @@ void main() {
         await row('a1', now - 30 * _min);
         await from(_alice, await clear(_alice, now - 10 * _min));
         expect(await uids(), isEmpty);
-        await row('b9', now - 15 * _min, dir: 'out');
+        await row('b9', now - 15 * _min, dir: 'out', got: true);
         await row('a9', now - 15 * _min);
         // the same clear on another route, and an older one
         await from(_alice, await clear(_alice, now - 10 * _min));
@@ -548,7 +601,13 @@ void main() {
         written: [now - 40 * _min],
         reached: [(from: now - 41 * _min, until: now - 39 * _min)],
       );
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      // the arrivals finish on their own time: a busy host is slow, never
+      // wrong
+      await until(
+        () async =>
+            (await uids()).contains('stepped') &&
+            io.ticksFor('held').isNotEmpty,
+      );
       expect(await uids(), {'stepped'});
       expect(io.ticksFor('held'), isNotEmpty);
     });

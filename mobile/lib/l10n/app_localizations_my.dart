@@ -11160,6 +11160,11 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name သည် တစ်နာရီအတွင်း သင့်မက်ဆေ့ချ် $count ခုထက်ပို ဖျက်ရန် ကြိုးစားခဲ့သည်။ သင်မဟုတ်လျှင် ဖယ်ပါ။';
+  }
+
+  @override
   String get fileViewInKryfo => 'Kryfo တွင် ကြည့်ရန်';
 
   @override

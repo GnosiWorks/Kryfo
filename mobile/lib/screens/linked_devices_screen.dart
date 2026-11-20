@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../devices/own_answer.dart' show kOwnAnswersAnHour;
+import '../devices/own_device_store.dart' show kOwnDeletesAnHour;
 import '../devices/own_devices.dart';
 import '../l10n/dates.dart' show dayMonthMaybeYear;
 import '../l10n/l10n.dart';
@@ -75,6 +76,21 @@ String devicesRowValue(List<OwnDevice> all) {
       line: l10n.devicesManyAnswersLine(
         many.first.name,
         whole(kOwnAnswersAnHour),
+      ),
+    );
+  }
+  // a device that deleted more of my messages in an hour than the phone
+  // takes
+  final dels = [
+    for (final n in all)
+      if (n.why == 'deletes') n,
+  ];
+  if (dels.isNotEmpty) {
+    return (
+      title: l10n.devicesManyAnswersNotice,
+      line: l10n.devicesManyDeletesLine(
+        dels.first.name,
+        whole(kOwnDeletesAnHour),
       ),
     );
   }

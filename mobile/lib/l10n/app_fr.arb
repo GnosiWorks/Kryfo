@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "Envoyez les fichiers depuis votre téléphone.",
   "devicesManyAnswersNotice": "Vérifiez votre ordinateur",
   "devicesManyAnswersLine": "{name} a voulu envoyer plus de {count} réponses en une heure. Si ce n’était pas vous, retirez-le.",
+  "devicesManyDeletesLine": "{name} a voulu supprimer plus de {count} de vos messages en une heure. Si ce n’était pas vous, retirez-le.",
   "fileViewInKryfo": "Voir dans Kryfo",
   "fileOpenWith": "Ouvrir avec…",
   "fileOpenWithNote": "L’autre appli peut voir ce fichier. D’ici là, Kryfo le garde chiffré.",

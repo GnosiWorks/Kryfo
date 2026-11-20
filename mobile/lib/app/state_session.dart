@@ -561,10 +561,7 @@ extension AppStateSession on AppState {
     }
     // the book the other side read ahead, or none: never the one leaving
     photoBook.put(coming?.photos ?? const {});
-    if (decoy) {
-      _quietSince = DateTime.now().millisecondsSinceEpoch;
-      _quietJobs = _jobRuns;
-    }
+    if (decoy) _quietStarts();
     expiredRoomName = null;
     renewRootNavigator();
     sessionRev++;
@@ -661,8 +658,7 @@ extension AppStateSession on AppState {
           photoBook.all,
         );
         if (ahead != null) _quietAvatar = ahead.avatar;
-        _quietSince = DateTime.now().millisecondsSinceEpoch;
-        _quietJobs = _jobRuns;
+        _quietStarts();
       }
     } else if (sessionQuiet) {
       // from the decoy: its lists wait for its next unlock, as if read ahead

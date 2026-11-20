@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "Dosyaları telefonundan gönder.",
   "devicesManyAnswersNotice": "Bilgisayarını kontrol et",
   "devicesManyAnswersLine": "{name} bir saatte {count} yanıttan fazlasını göndermeye çalıştı. Sen değilsen onu kaldır.",
+  "devicesManyDeletesLine": "{name} bir saatte {count} mesajından fazlasını silmeye çalıştı. Sen değilsen onu kaldır.",
   "fileViewInKryfo": "Kryfo'da görüntüle",
   "fileOpenWith": "Birlikte aç…",
   "fileOpenWithNote": "Diğer uygulama bu dosyayı görebilir. O ana kadar Kryfo onu şifreli tutar.",

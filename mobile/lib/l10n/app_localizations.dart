@@ -19468,6 +19468,12 @@ abstract class AppLocalizations {
   /// **'{name} tried to send more than {count} answers in an hour. If that wasn\'t you, remove it.'**
   String devicesManyAnswersLine(String name, String count);
 
+  /// the line under devicesManyAnswersNotice when a linked computer deleted more of the person's messages on the phone in an hour than the phone takes. {name}: the computer's name; {count}: how many deletes an hour the phone takes from one computer (500)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} tried to delete more than {count} of your messages in an hour. If that wasn\'t you, remove it.'**
+  String devicesManyDeletesLine(String name, String count);
+
   /// file menu, first row: opens the file in Kryfo's own viewer
   ///
   /// In en, this message translates to:

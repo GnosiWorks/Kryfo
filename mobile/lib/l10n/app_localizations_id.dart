@@ -11155,6 +11155,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name mencoba menghapus lebih dari $count pesanmu dalam satu jam. Kalau itu bukan kamu, hapus perangkat itu.';
+  }
+
+  @override
   String get fileViewInKryfo => 'Lihat di Kryfo';
 
   @override

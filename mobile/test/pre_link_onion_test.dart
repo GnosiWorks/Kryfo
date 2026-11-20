@@ -3,7 +3,10 @@
 // the link, and at a start that finds one left over. a phone keeps its own
 import 'dart:io';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/onion_seal.dart' show kOnionKeyStore;
+import 'package:kryfo/secure_store.dart' show secureStore;
 import 'package:kryfo/devices/device_state.dart' show linkedDevicesForTest;
 import 'package:kryfo/main.dart'
     show HaloEngine, linkedRoleForTest, torAsLinked, useEngineForTest;
@@ -54,7 +57,10 @@ void main() {
 
   test('the link shreds the key, after tor is a client', () async {
     linkedRoleForTest = true;
+    FlutterSecureStorage.setMockInitialValues({kOnionKeyStore: 'ab' * 64});
     await torAsLinked(at: 'link');
+    // the sealed one too
+    expect(await secureStore.read(key: kOnionKeyStore), isNull);
     expect(tor.asked, ['client']);
     // told first: a start under way can no longer read it
     expect(tor.keyThere, isTrue);

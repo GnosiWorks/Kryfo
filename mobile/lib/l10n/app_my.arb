@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "ဖိုင်များကို သင့်ဖုန်းမှ ပို့ပါ။",
   "devicesManyAnswersNotice": "သင့်ကွန်ပျူတာကို စစ်ပါ",
   "devicesManyAnswersLine": "{name} သည် တစ်နာရီအတွင်း အဖြေ {count} ခုထက်ပို ပို့ရန် ကြိုးစားခဲ့သည်။ သင်မဟုတ်လျှင် ဖယ်ပါ။",
+  "devicesManyDeletesLine": "{name} သည် တစ်နာရီအတွင်း သင့်မက်ဆေ့ချ် {count} ခုထက်ပို ဖျက်ရန် ကြိုးစားခဲ့သည်။ သင်မဟုတ်လျှင် ဖယ်ပါ။",
   "fileViewInKryfo": "Kryfo တွင် ကြည့်ရန်",
   "fileOpenWith": "အခြားဖြင့် ဖွင့်ရန်…",
   "fileOpenWithNote": "အခြားအက်ပ်က ဤဖိုင်ကို မြင်နိုင်သည်။ ထိုအချိန်အထိ Kryfo က ကုဒ်ဝှက်ထားသည်။",

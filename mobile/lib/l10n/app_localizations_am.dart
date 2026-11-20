@@ -11217,6 +11217,11 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name በአንድ ሰዓት ውስጥ ከ$count በላይ መልእክቶችዎን ለመሰረዝ ሞክሯል። እርስዎ ካልነበሩ ያስወግዱት።';
+  }
+
+  @override
   String get fileViewInKryfo => 'በKryfo ውስጥ እይ';
 
   @override

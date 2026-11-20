@@ -20,10 +20,14 @@ class ConnTrail {
 
   final _steps = <ConnStep>[];
   Duration? _lastBoot;
+  DateTime? _bootAt;
   DateTime? _tryFrom;
 
   List<ConnStep> get steps => List.unmodifiable(_steps);
   Duration? get lastBoot => _lastBoot;
+
+  /// when the last connect was in, or null
+  DateTime? get bootAt => _bootAt;
 
   /// the engine's status moved from [was] to [now]. a way left before it
   /// connected, or the last one given up on, failed
@@ -60,13 +64,17 @@ class ConnTrail {
     _tryFrom = null;
     if (from == null) return;
     final d = at.difference(from);
-    if (!d.isNegative) _lastBoot = d;
+    if (!d.isNegative) {
+      _lastBoot = d;
+      _bootAt = at;
+    }
   }
 
   @visibleForTesting
   void clear() {
     _steps.clear();
     _lastBoot = null;
+    _bootAt = null;
     _tryFrom = null;
   }
 }
@@ -119,7 +127,8 @@ String _netWord(Object? n) =>
 /// the report, as it is shown and as it goes, word for word. [bridgeRaw]
 /// is the engine's bridge status, [tx] its transport state; only the
 /// fields named here are read from them. a decoy shows automatic and the
-/// phase only, as its transport page does
+/// phase only, as its transport page does, and of tor's record only what
+/// came after [quietSince]: [tx] as AppState.shownTor gives it
 String connReport({
   required DateTime now,
   required String version,
@@ -133,8 +142,15 @@ String connReport({
   required Map<String, dynamic> tx,
   required ConnTrail trail,
   bool decoy = false,
+  DateTime? quietSince,
 }) {
   final b = _json(bridgeRaw);
+  final bootAt = trail.bootAt;
+  final boot = !decoy
+      ? trail.lastBoot
+      : quietSince == null || bootAt == null || bootAt.isBefore(quietSince)
+      ? null
+      : trail.lastBoot;
   String s(String k) => b[k] is String ? codeOf(b[k] as String) : '-';
   bool f(String k) => b[k] == true;
   final onion = sendMode == 'private';
@@ -154,7 +170,7 @@ String connReport({
       'Tor: ${_torWord(tor)}'
       '${tor == TorStatus.starting ? ', $pct%' : ''}',
     );
-    out.add('Connect took: ${bootBucket(trail.lastBoot)}');
+    out.add('Connect took: ${bootBucket(boot)}');
   }
   out.add('Can send: ${_yes(canSend)}');
   if (onion) {

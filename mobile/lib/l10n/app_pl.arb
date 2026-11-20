@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "Pliki wysyłaj z telefonu.",
   "devicesManyAnswersNotice": "Sprawdź swój komputer",
   "devicesManyAnswersLine": "{name} próbował wysłać ponad {count} odpowiedzi w godzinę. Jeśli to nie ty, usuń to urządzenie.",
+  "devicesManyDeletesLine": "{name} próbował usunąć ponad {count} twoich wiadomości w godzinę. Jeśli to nie ty, usuń to urządzenie.",
   "fileViewInKryfo": "Zobacz w Kryfo",
   "fileOpenWith": "Otwórz w…",
   "fileOpenWithNote": "Inna aplikacja zobaczy ten plik. Do tego czasu Kryfo trzyma go zaszyfrowany.",

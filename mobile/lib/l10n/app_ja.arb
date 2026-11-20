@@ -3194,6 +3194,7 @@
   "chatInboxFilesFromPhone": "ファイルはスマホから送ってください。",
   "devicesManyAnswersNotice": "パソコンを確認してください",
   "devicesManyAnswersLine": "{name}が1時間に{count}件を超える返信を送ろうとしました。あなたでなければ、外してください。",
+  "devicesManyDeletesLine": "{name}が1時間に{count}件を超えるメッセージを削除しようとしました。あなたでなければ、外してください。",
   "fileViewInKryfo": "Kryfoで見る",
   "fileOpenWith": "アプリで開く…",
   "fileOpenWithNote": "他のアプリからこのファイルが見えるようになります。それまでKryfoは暗号化したまま保管します。",

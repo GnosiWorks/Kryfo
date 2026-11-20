@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/conn_check.dart' show ConnTrail, connReport;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/delivery_mode.dart' show kLastCheckRelaysKey;
 import 'package:kryfo/l10n/l10n.dart';
@@ -28,6 +29,7 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
+import 'package:kryfo/screens/conn_check_sheet.dart' show connReportNow;
 import 'package:kryfo/screens/transport_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/theme.dart' show HaloColors;
@@ -42,7 +44,8 @@ const _v = 'visible-plain-row';
 // the everyday identity's engine, busy with its contacts
 class _Engine implements HaloEngine {
   _Engine([this.more = const {}]);
-  final Map<String, dynamic> more;
+  Map<String, dynamic> more;
+  String reconnect = '';
   @override
   List? relayRows() => transportState()['relays'] as List?;
   @override
@@ -62,7 +65,9 @@ class _Engine implements HaloEngine {
     'lastEvRecv': DateTime.now().millisecondsSinceEpoch ~/ 1000 - 30,
   };
   @override
-  String lastReconnect() => '';
+  String lastReconnect() => reconnect;
+  @override
+  String bridgeStatus() => '{}';
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
@@ -182,6 +187,113 @@ void main() {
       },
     );
     await devClose(t);
+  });
+
+  // tor's record from before the decoy opened is the everyday side's night
+  // as much as the job runs are
+  testWidgets('a decoy shows no tor bounces from before it', (t) async {
+    everydayRecord();
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('halo/platform'),
+      (_) async => null,
+    );
+    final before = DateTime.now().millisecondsSinceEpoch ~/ 1000 - 2 * 86400;
+    useEngineForTest(
+      _Engine({
+        'bounce_counts': {'network': 5, 'circuits': 2},
+        'bounces': [
+          {'at': before, 'why': 'network'},
+        ],
+      }),
+    );
+    await devWorld(container: HaloContainer.decoy);
+    await devOpen(t, const TransportScreen(), size: const Size(1000, 12000));
+    await t.pump(const Duration(seconds: 1));
+    expect(_valueOf(t, l10n.transportReconnects), l10n.transportNone);
+    expect(_valueOf(t, l10n.transportLastTorReconnect), l10n.transportNoneYet);
+    expect(
+      _valueOf(t, l10n.transportControlPort),
+      l10n.transportDialsTimeouts(0, 0),
+    );
+    await devClose(t);
+  });
+
+  testWidgets('a decoy shows tor\'s record from its opening on, and the '
+      'connection check says no more', (t) async {
+    everydayRecord();
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('halo/platform'),
+      (_) async => null,
+    );
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final e = _Engine({
+      'bounce_counts': {'network': 5, 'circuits': 2},
+      'bounces': [
+        {'at': now - 2 * 86400, 'why': 'network'},
+      ],
+      'ctrl_dials': 9,
+      'ctrl_timeouts': 3,
+    })..reconnect = 'ok 2 d ago';
+    useEngineForTest(e);
+    await devWorld(container: HaloContainer.decoy);
+    appState.quietStartsForTest();
+    // one bounce since it opened
+    e.more = {
+      'bounce_counts': {'network': 6, 'circuits': 2},
+      'bounces': [
+        {'at': now + 5, 'why': 'network'},
+        {'at': now - 2 * 86400, 'why': 'network'},
+      ],
+      'ctrl_dials': 10,
+      'ctrl_timeouts': 3,
+    };
+    await devOpen(t, const TransportScreen(), size: const Size(1000, 12000));
+    await t.pump(const Duration(seconds: 1));
+    expect(
+      _valueOf(t, l10n.transportReconnects),
+      '1 · ${l10n.transportWhyNetwork} 1',
+    );
+    expect(find.text(l10n.transportWhyNetwork), findsOneWidget);
+    expect(_valueOf(t, l10n.transportLastTorReconnect), 'ok 2 d ago');
+    expect(
+      _valueOf(t, l10n.transportControlPort),
+      l10n.transportDialsTimeouts(1, 0),
+    );
+    final report = connReportNow();
+    expect(report, contains('Reconnects: 1 (network 1)'));
+    expect(report, isNot(contains('network 6')));
+    await devClose(t);
+  });
+
+  test('a decoy\'s connection check shows no connect from before it', () {
+    final trail = ConnTrail()
+      ..tryStarted(DateTime(2026, 1, 1, 10))
+      ..ready(DateTime(2026, 1, 1, 10, 0, 5));
+    String took({required bool decoy, DateTime? since}) => connReport(
+      now: DateTime(2026, 1, 1, 12),
+      version: '1',
+      platform: 'android',
+      sendMode: 'private',
+      tor: TorStatus.reachable,
+      pct: 100,
+      canSend: true,
+      online: true,
+      bridgeRaw: '{}',
+      tx: const {},
+      trail: trail,
+      decoy: decoy,
+      quietSince: since,
+    ).split('\n').firstWhere((l) => l.startsWith('Connect took'));
+    expect(took(decoy: false), 'Connect took: under 10 s');
+    expect(
+      took(decoy: true, since: DateTime(2026, 1, 1, 11)),
+      'Connect took: not yet',
+    );
+    expect(took(decoy: true), 'Connect took: not yet');
+    expect(
+      took(decoy: true, since: DateTime(2026, 1, 1, 9)),
+      'Connect took: under 10 s',
+    );
   });
 
   testWidgets('the everyday session shows the engine\'s traffic', (t) async {

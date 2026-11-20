@@ -1222,8 +1222,14 @@ class HaloEngine {
   // check-ins put tor to sleep and wake it, off the ui thread
   Future<String> torStop() => _torCtlOnIsolate('HaloTorStop');
   Future<String> torResume() => _torCtlOnIsolate('HaloTorResume');
-  Future<String> startListenerBg(String dataDir) =>
-      _startListenerOnIsolate(dataDir);
+  // a phone's onion key is handed in from its seal for every start
+  Future<String> startListenerBg(String dataDir) => onDesktop
+      ? _startListenerOnIsolate(dataDir)
+      : startWithSealedOnion(
+          dataDir,
+          EngineOnionHold(_lib),
+          _startListenerOnIsolate,
+        );
   // a linked device's tor is a client with no onion of its own, from here
   // to the end of the process (engine/tor_client.go)
   Future<String> torClientOnly() => _torCtlOnIsolate('HaloTorClientOnly');
