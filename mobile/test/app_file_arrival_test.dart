@@ -341,6 +341,23 @@ void main() {
     expect(appFileOf('a9'), isNull);
   });
 
+  test('taken back while a later part comes: that part stops, nothing is '
+      'filed', () async {
+    await comes('a10');
+    await fetchState(live.mem, 'a10', kFetchComing);
+    eng.during = (id) async {
+      if (id != 'bb' * 16) return;
+      await from(
+        _x,
+        await wrapMessage('', unsend: 'a10', sender: asSender(_x)),
+      );
+    };
+    await app.fetchDropsInForTest(live);
+    expect(eng.cancels, contains('f:${'bb' * 16}'));
+    expect(await fetchOf(live.mem, 'a10'), isNull);
+    expect(appFileOf('a10'), isNull);
+  });
+
   test('a phone that does not take it keeps no fetch', () async {
     takesAppFiles = false;
     await from(_x, await appDrop('a6'));
