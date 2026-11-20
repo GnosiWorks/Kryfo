@@ -27,9 +27,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dev_chat_fakes.dart';
 import 'mem_db.dart';
 
-// a contact with no name, one with a name
+// a contact with no name, one with a name, one archived with a name
 const _plain = 'storm-owl-flint';
 const _named = 'cedar-tolerate-cup';
+const _archived = 'river-stone-bell';
 // the inbox: one waiting for an answer, one answered and named
 const _waits = 'slow-amber-fox';
 const _answered = 'tall-quiet-pine';
@@ -50,11 +51,12 @@ Future<void> _world({required bool dev}) async {
   final mem = MemDb();
   final db = _Db(mem);
   await devChatTables(mem, now: 1);
-  for (final (id, accepted, nick) in const [
-    (_plain, 1, null),
-    (_named, 1, 'Anna'),
-    (_waits, 0, null),
-    (_answered, 1, 'Lena'),
+  for (final (id, accepted, nick, archived) in const [
+    (_plain, 1, null, 0),
+    (_named, 1, 'Anna', 0),
+    (_archived, 1, 'Mia', 1),
+    (_waits, 0, null, 0),
+    (_answered, 1, 'Lena', 0),
   ]) {
     await mem.insert('contacts', {
       'halo_id': id,
@@ -65,6 +67,7 @@ Future<void> _world({required bool dev}) async {
       'accepted': accepted,
       'unread': 0,
       'nickname': nick,
+      'archived': archived,
     });
   }
   for (final id in [_waits, _answered]) {
@@ -174,6 +177,7 @@ void main() {
       appState.myXPub = '';
       appState.contacts = [];
       appState.groups = [];
+      appState.devRow = null;
     });
 
     testWidgets('finds a chat by its three words, typed any way', (t) async {
@@ -198,6 +202,43 @@ void main() {
       expect(_title('Anna'), findsOneWidget);
       await _type(t, 'hiking cr');
       expect(_title('Hiking'), findsOneWidget);
+      await devClose(t);
+    });
+
+    testWidgets('an archived chat is found by its words, the name given '
+        'it, and opens', (t) async {
+      await _world(dev: false);
+      expect(
+        appState.contacts.singleWhere((c) => c.haloId == _archived).archived,
+        isTrue,
+      );
+      await devOpen(t, const SearchScreen());
+      await _type(t, 'mia');
+      expect(_title('Mia'), findsOneWidget);
+      for (final q in ['river stone', 'riverstonebell', 'stone-bell']) {
+        await _type(t, q);
+        expect(_title('Mia'), findsOneWidget, reason: q);
+      }
+      await t.tap(_title('Mia').first);
+      await _opened(t);
+      expect(find.text('chat $_archived'), findsOneWidget);
+      await devClose(t);
+    });
+
+    testWidgets('an archived developer chat is found by his name and says '
+        'it is archived', (t) async {
+      await _world(dev: false);
+      final key = devCard('m1');
+      appState.devRow = DevRow(
+        keyId: key.keyId,
+        chatId: key.chatId,
+        archived: true,
+      );
+      await devOpen(t, const SearchScreen());
+      await _type(t, l10n.devName);
+      expect(_title(l10n.devRowTitle), findsOneWidget);
+      expect(find.text(l10n.homeArchived), findsOneWidget);
+      expect(find.text(l10n.devPinned), findsNothing);
       await devClose(t);
     });
 

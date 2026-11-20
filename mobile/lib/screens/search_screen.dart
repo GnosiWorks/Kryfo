@@ -384,17 +384,21 @@ class _SearchScreenState extends State<SearchScreen> {
           );
         }
       }
-      // the developer chat is found by his name, in every language
+      // the developer chat is found by his name, in every language, and
+      // archived chats are found like the rest
       final dev = appState.devRow;
       if (dev != null &&
-          !dev.archived &&
           (nameMatches(q, l10n.devName) || nameMatches(q, l10n.devRowTitle))) {
         names.add(
-          _Name(peer: dev.chatId, name: l10n.devRowTitle, sub: l10n.devPinned),
+          _Name(
+            peer: dev.chatId,
+            name: l10n.devRowTitle,
+            sub: dev.archived ? l10n.homeArchived : l10n.devPinned,
+          ),
         );
       }
       for (final c in appState.contacts) {
-        if (c.blocked || c.archived) continue;
+        if (c.blocked) continue;
         if (contactMatches(q, c.haloId, c.nickname)) {
           names.add(
             _Name(
