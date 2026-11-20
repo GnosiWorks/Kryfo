@@ -185,27 +185,42 @@ func translateFetch(lang, dir string) string {
 // fast: straight from the clearnet copy, then over tor to the onion when
 // that brought nothing for translateDirectGiveUp. both serve the same
 // bundle, so tor goes on from the chunks direct brought. wrong bytes are
-// refused, not fetched again the other way. tor is asked for only then
+// refused, not fetched again the other way. tor is asked for only then.
+// the direct download is bound to the route it began on: a switch to
+// private cuts the chunks under way at once, and tor takes over from them
 func translateFast(ctx context.Context, m *translate.Manifest, lang, dir string, prog translate.Progress) error {
-	direct := *m
-	direct.Base = translateClearBase
-	dctx, stop := context.WithCancel(ctx)
-	c := translateDirectClient()
-	err := translate.FetchBundleWith(dctx, translateDirectFetcher(c, stop), &direct, lang, dir, prog)
-	stop()
-	c.CloseIdleConnections()
-	switch {
-	case err == nil:
-		return nil
-	case ctx.Err() != nil:
-		return ctx.Err()
-	case errors.Is(err, translate.ErrHash), errors.Is(err, translate.ErrSize):
-		return err
+	for {
+		// the route before the mode, as every direct lane takes it
+		routeC := routeEnded()
+		if currentMode() == modePrivate {
+			break
+		}
+		direct := *m
+		direct.Base = translateClearBase
+		dctx, stop := onRoute(ctx, routeC)
+		c := translateDirectClient()
+		err := translate.FetchBundleWith(dctx, translateDirectFetcher(c, stop), &direct, lang, dir, prog)
+		stop()
+		c.CloseIdleConnections()
+		switch {
+		case err == nil:
+			return nil
+		case ctx.Err() != nil:
+			return ctx.Err()
+		case errors.Is(err, translate.ErrHash), errors.Is(err, translate.ErrSize):
+			return err
+		}
+		// the route moved but stayed off tor: direct again, from the chunks in
+		if routeGone(routeC) && currentMode() != modePrivate {
+			continue
+		}
+		if currentMode() != modePrivate {
+			log.Printf("translate: direct route ended (%s), the download goes over tor", translate.Why(err))
+		}
+		break
 	}
 	if currentMode() == modePrivate {
 		log.Printf("translate: back on private, the download goes over tor")
-	} else {
-		log.Printf("translate: direct route ended (%s), the download goes over tor", translate.Why(err))
 	}
 	// no tor up yet: the lanes wait for it, as a private download does
 	first, _ := translateClient()
@@ -213,11 +228,14 @@ func translateFast(ctx context.Context, m *translate.Manifest, lang, dir string,
 }
 
 // a plain client for fast's downloads: no proxy, no redirect, no whole
-// request cap (a slow chunk is cut by the fetcher's own stall timer)
+// request cap (a slow chunk is cut by the fetcher's own stall timer). it
+// dials only on a live route, and its sockets shut when that ends
 func translateDirectClient() *http.Client {
 	return &http.Client{
 		Transport: &http.Transport{
-			DialContext:           translateDirectDial,
+			DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
+				return routeDial(ctx, network, addr, translateDirectDial)
+			},
 			TLSClientConfig:       translateTLS,
 			TLSHandshakeTimeout:   15 * time.Second,
 			ResponseHeaderTimeout: 30 * time.Second,

@@ -41,7 +41,8 @@ type fastFix struct {
 	// serve bytes other than the pinned ones
 	clearBad, onionBad atomic.Bool
 	// called on each clearnet request before it is answered
-	onClear func()
+	onClear    func()
+	onClearReq func(*http.Request)
 }
 
 const fastOnion = "http://abcdefghijklmnopqrstuvwxyz234567abcdefghijklmnopqrstuvwx.onion/models/"
@@ -82,11 +83,11 @@ func newFastFix(t *testing.T) *fastFix {
 	if err := translate.FillMirror(context.Background(), get, f.m, f.mirror, nil); err != nil {
 		t.Fatal(err)
 	}
-	serve := func(n *atomic.Int64, bad *atomic.Bool, before func()) http.HandlerFunc {
+	serve := func(n *atomic.Int64, bad *atomic.Bool, before func(*http.Request)) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
 			n.Add(1)
 			if before != nil {
-				before()
+				before(r)
 			}
 			name, ok := strings.CutPrefix(r.URL.Path, "/models/")
 			if !ok || strings.Contains(name, "/") {
@@ -104,9 +105,12 @@ func newFastFix(t *testing.T) *fastFix {
 			http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(b))
 		}
 	}
-	f.clear = httptest.NewTLSServer(serve(&f.clearN, &f.clearBad, func() {
+	f.clear = httptest.NewTLSServer(serve(&f.clearN, &f.clearBad, func(r *http.Request) {
 		if f.onClear != nil {
 			f.onClear()
+		}
+		if f.onClearReq != nil {
+			f.onClearReq(r)
 		}
 	}))
 	t.Cleanup(f.clear.Close)
@@ -267,6 +271,52 @@ func TestTranslateFastToPrivateMidway(t *testing.T) {
 	// at most the lanes already under way when it switched
 	if after.Load() >= translateLanes {
 		t.Fatalf("%d clearnet requests after the switch", after.Load())
+	}
+}
+
+// a switch to private through the app's own switch: the clearnet chunks
+// under way are cut at once, not left to finish, and the pack comes over
+// tor from what direct brought
+func TestTranslateSwitchCutsClearnetChunks(t *testing.T) {
+	f := newFastFix(t)
+	onMode(t, modeBalanced)
+	t.Cleanup(func() { switchMode(modeBalanced) })
+	translateDirectGiveUp = time.Hour
+	var switched atomic.Bool
+	var after, cut atomic.Int64
+	var once sync.Once
+	f.onClearReq = func(r *http.Request) {
+		if switched.Load() {
+			after.Add(1)
+			return
+		}
+		// the first chunk asked: the person switches while it is coming
+		once.Do(func() {
+			go func() {
+				time.Sleep(50 * time.Millisecond)
+				switchMode(modePrivate)
+				switched.Store(true)
+			}()
+		})
+		select {
+		case <-r.Context().Done():
+			cut.Add(1)
+		case <-time.After(10 * time.Second):
+		}
+	}
+	began := time.Now()
+	st, in := f.run(t)
+	if st.State != translate.StateDone || !in || f.onionN.Load() == 0 {
+		t.Fatalf("%+v installed %v onion %d", st, in, f.onionN.Load())
+	}
+	if cut.Load() == 0 {
+		t.Fatal("no clearnet chunk was cut at the switch")
+	}
+	if after.Load() != 0 {
+		t.Fatalf("%d clearnet requests after the switch", after.Load())
+	}
+	if d := time.Since(began); d > 5*time.Second {
+		t.Fatalf("the chunks under way held the download %v", d)
 	}
 }
 
