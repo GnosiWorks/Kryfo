@@ -121,6 +121,10 @@ enum HomeHeadLook {
 
   /// the words always on their own line under the row, at full size
   wordsUnder,
+
+  /// the words under, and tor's state under the buttons: the date gets
+  /// the room tor took
+  torUnder,
 }
 
 @visibleForTesting
@@ -1171,6 +1175,25 @@ class _HomeHead extends StatelessWidget {
           ...buttons,
           const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
           TorHalo(label: true),
+        ],
+      ),
+      HomeHeadLook.torUnder => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: date),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Row(mainAxisSize: MainAxisSize.min, children: buttons),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  end: (kDoorBox - kDoorRound) / 2,
+                ),
+                child: TorHalo(label: true),
+              ),
+            ],
+          ),
         ],
       ),
     };
