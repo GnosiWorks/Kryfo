@@ -1972,6 +1972,20 @@ Future<String> updateGetOnIsolate(String url) {
   });
 }
 
+// the same on a computer: over tor in private, straight in balanced
+Future<String> pcUpdateGetOnIsolate(String url) {
+  return Isolate.run(() {
+    final lib = haloLibrary();
+    final fn = lib.lookupFunction<OneArgFn, OneArgFnDart>('HaloPcUpdateGet');
+    final p = url.toNativeUtf8();
+    try {
+      return engineTake(fn(p));
+    } finally {
+      malloc.free(p);
+    }
+  });
+}
+
 Future<String> torStrictGetOnIsolate(String url) {
   return Isolate.run(() {
     final lib = haloLibrary();
