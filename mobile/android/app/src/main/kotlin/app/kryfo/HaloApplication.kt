@@ -35,6 +35,12 @@ open class HaloApplication : Application() {
                     "clock" -> result.success(QuietRestart.clock(this))
                     "arm" -> result.success(QuietRestart.arm(this))
                     "end" -> result.success(QuietRestart.end())
+                    // "Restart Kryfo" when the screen's channel did not take
+                    // it: a new process all the same
+                    "reopen" -> {
+                        result.success(null)
+                        ReopenActivity.start(this)
+                    }
                     else -> result.notImplemented()
                 }
             }

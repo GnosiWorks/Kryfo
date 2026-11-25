@@ -3,6 +3,7 @@ package app.kryfo
 import android.app.Activity
 import android.app.Application
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -31,9 +32,10 @@ class ReopenActivity : Activity() {
         private const val PID = "pid"
         private const val PROCESS = ":reopen"
 
-        // from the app's screen while it is in front: android lets a
-        // screen in front start another
-        fun start(from: Activity) {
+        // from the app's screen while it is in front, or from the process
+        // itself when the screen's channel is gone: android lets an app in
+        // front start a screen either way
+        fun start(from: Context) {
             val me = Process.myPid()
             try {
                 from.startActivity(
