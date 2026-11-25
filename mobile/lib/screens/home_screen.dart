@@ -125,6 +125,10 @@ enum HomeHeadLook {
   /// the words under, and tor's state under the buttons: the date gets
   /// the room tor took
   torUnder,
+
+  /// tor and the buttons in a row of their own on top, the date and the
+  /// words under it at full width
+  barOnTop,
 }
 
 @visibleForTesting
@@ -1194,6 +1198,24 @@ class _HomeHead extends StatelessWidget {
               ),
             ],
           ),
+        ],
+      ),
+      HomeHeadLook.barOnTop => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TorHalo(label: true),
+                ),
+              ),
+              ...buttons,
+            ],
+          ),
+          const SizedBox(height: 6),
+          date,
         ],
       ),
     };
