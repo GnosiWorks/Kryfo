@@ -26,8 +26,17 @@ class _OnboardingGateState extends State<_OnboardingGate> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: appState,
+      listenable: Listenable.merge([appState, receiverCheck]),
       builder: (context, _) {
+        // a fresh copy from a friend shows the 4-word check first
+        if (appState.ready && receiverCheck.value == ReceiverCheck.unknown) {
+          unawaited(
+            decideReceiverCheck(onboarded: appState.onboardingComplete),
+          );
+        }
+        final rxCheck = !appState.onboardingComplete
+            ? receiverCheck.value
+            : ReceiverCheck.skip;
         final Widget before;
         if (appState.bootError != null) {
           before = BootFailedScreen(
@@ -42,10 +51,14 @@ class _OnboardingGateState extends State<_OnboardingGate> {
                 Navigator.of(context).push(haloRoute(const RestoreScreen())),
             onStartFresh: () => unawaited(wipeHalo()),
           );
-        } else if (!appState.ready || appState.firstRunAsk) {
+        } else if (!appState.ready ||
+            appState.firstRunAsk ||
+            rxCheck == ReceiverCheck.unknown) {
           before = const TorBootSplash(key: ValueKey('splash'));
         } else if (appState.movedAway && !appState.movedReadOnly) {
           before = const MovedScreen(key: ValueKey('moved'));
+        } else if (rxCheck == ReceiverCheck.show) {
+          before = const ReceiverCheckScreen(key: ValueKey('rxCheck'));
         } else if (!appState.onboardingComplete) {
           before = OnboardingScreen(
             key: _onboardingKey,

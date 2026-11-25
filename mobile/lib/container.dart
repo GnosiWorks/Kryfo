@@ -695,6 +695,8 @@ const deviceKeys = {
   'tor_up_once',
   'bridge_fresh',
   'onboarding_done',
+  // the first start's 4-word check was answered (share_offline)
+  'share_check_answered',
   'moved.at',
   'fc_counter',
   'peer_fc',

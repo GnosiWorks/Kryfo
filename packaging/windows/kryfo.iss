@@ -101,6 +101,13 @@ Source: "{#TorDir}\tor.exe"; DestDir: "{app}\tor"; Flags: ignoreversion
 Source: "{#TorDir}\openssl.cnf"; DestDir: "{app}\tor"; Flags: ignoreversion
 Source: "{#TorDir}\licenses\*"; DestDir: "{app}\tor\licenses"; Flags: ignoreversion
 Source: "{#RepoDir}\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+; this installer as it came, for "share kryfo offline": a friend's computer
+; gets the very file, so its hash is the release's
+Source: "{srcexe}"; DestDir: "{app}\share"; DestName: "kryfo-{#AppVersion}-windows-x64-setup.exe"; Flags: external ignoreversion
+
+[InstallDelete]
+; an older version's copy goes when a new one comes
+Type: files; Name: "{app}\share\kryfo-*-windows-x64-setup.exe"
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\kryfo.exe"; AppUserModelID: "app.kryfo"
