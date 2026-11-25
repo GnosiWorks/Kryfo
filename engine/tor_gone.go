@@ -72,6 +72,8 @@ func torProcessGone(gen int64) {
 	log.Println("halo: tor's process ended, starting a new one")
 	setStatus("off")
 	routeBump()
+	// a new tor starts its own spell
+	deafClear()
 	go nostrResetClient()
 	if torIsPaused() {
 		return

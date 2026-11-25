@@ -489,9 +489,11 @@ func routeNeedsRescue(now time.Time) string {
 	since := netSince()
 	stallWhy := torStallWhy(now)
 	ready := st == "bootstrapped" || st == "publishing" || st == "reachable"
-	// before routeMu: bridgeMu and torHealth
+	// before routeMu: bridgeMu, torHealth, reconnectMu, netInfoMu
 	bridged := bridgesEnabled()
 	onionCoded := onionRefusedNow()
+	bouncedAt := lastBounceTime()
+	unchecked := netUnchecked()
 	if fast {
 		if stallWhy == "" || !ready || !valid || !torUp() {
 			return ""
@@ -517,7 +519,7 @@ func routeNeedsRescue(now time.Time) string {
 	case st == "bootstrapped" || st == "publishing" || st == "reachable":
 		why := readyRescueLocked(now, stallWhy, valid, since, gapOver, live)
 		if why == "" {
-			return deafRescueLocked(now, live, bridged, onionCoded)
+			return deafRescueLocked(now, deafLook{live: live, bridged: bridged, onionCoded: onionCoded, bouncedAt: bouncedAt, unchecked: unchecked})
 		}
 		// the old rules' steps and bounces are the spell's too: its gaps
 		// count from them, and its ladder goes on from where they left it
@@ -526,7 +528,7 @@ func routeNeedsRescue(now time.Time) string {
 			deafSteps = max(deafSteps, 1) + 1
 			// as far as the spell's own bounces would have taken it: a new
 			// tor, or the wish for one
-			if deafRuleOn && deafSteps >= deafRestartAt {
+			if deafRuleOn && deafSteps >= deafRestartAt && !unchecked {
 				if hardRestartDueLocked(now) {
 					why = deafRestartWhy + why
 				} else {
@@ -1357,9 +1359,25 @@ func deafGap(n int) time.Duration {
 	return deafGapLast
 }
 
-// the deaf spell's step now, "" for none. bridged: bridges in use;
-// onionCoded: our onions are turned down by tor's own memory. routeMu
-func deafRescueLocked(now time.Time, live, bridged, onionCoded bool) string {
+// what the deaf spell reads from outside routeMu
+type deafLook struct {
+	// the network carried lately (noteRescue's live)
+	live bool
+	// bridges in use
+	bridged bool
+	// our onions turned down by tor's own memory
+	onionCoded bool
+	// the last bounce anyone made: automatic, the dialer watch, a new
+	// tor.exe, the button
+	bouncedAt time.Time
+	// android says the network does not reach the internet (a sign-in
+	// page): bounces only, never a new tor or process for it
+	unchecked bool
+}
+
+// the deaf spell's step now, "" for none. routeMu
+func deafRescueLocked(now time.Time, l deafLook) string {
+	live, bridged, onionCoded := l.live, l.bridged, l.onionCoded
 	if !deafRuleOn {
 		return ""
 	}
@@ -1389,8 +1407,10 @@ func deafRescueLocked(now time.Time, live, bridged, onionCoded bool) string {
 		return ""
 	}
 	last := deafStepAt
-	if lastRescue.After(last) {
-		last = lastRescue
+	for _, at := range []time.Time{lastRescue, l.bouncedAt} {
+		if at.After(last) {
+			last = at
+		}
 	}
 	if now.Sub(last) < deafGap(deafSteps)*scale {
 		return ""
@@ -1399,7 +1419,7 @@ func deafRescueLocked(now time.Time, live, bridged, onionCoded bool) string {
 	deafStepAt = now
 	noteRescue(now, live)
 	why := "tor says ready but no relay answered for " + spell
-	if deafSteps >= deafRestartAt {
+	if deafSteps >= deafRestartAt && !l.unchecked {
 		if hardRestartDueLocked(now) {
 			return deafRestartWhy + why
 		}
@@ -1463,4 +1483,17 @@ var rescueRestart = func(why string) {
 		return
 	}
 	rescueBounce(why)
+}
+
+// when a reconnect last took the slot, zero for never
+func lastBounceTime() time.Time {
+	reconnectMu.Lock()
+	defer reconnectMu.Unlock()
+	return lastBounceAt
+}
+
+// android has spoken and says this network does not reach the internet
+func netUnchecked() bool {
+	n, ok := netDetailTrusted()
+	return ok && n.On && (!n.Validated || n.Limited)
 }

@@ -26,6 +26,8 @@ const (
 
 type deafCell struct {
 	desktop bool
+	// android says on, not validated: a sign-in page
+	unchecked bool
 	// the route answered 31 min before the spell (else never in this process)
 	answeredLong bool
 	dials        int
@@ -35,6 +37,9 @@ func (c deafCell) String() string {
 	net := "validated wifi"
 	if c.desktop {
 		net = "computer"
+	}
+	if c.unchecked {
+		net = "sign-in page"
 	}
 	hist := "never answered"
 	if c.answeredLong {
@@ -54,12 +59,15 @@ func runDeafSpell(t *testing.T, c deafCell) (bounces, steps []time.Duration, new
 	resetRoute(t, "reachable", 100)
 	deafClear()
 	deafSpellsForget()
-	if c.desktop {
+	keepNetDetail(t)
+	switch {
+	case c.desktop:
 		setNetDetailForTest(netInfo{})
-	} else {
-		validWifi(t)
+	case c.unchecked:
+		setNetDetailForTest(netInfo{On: true, Kind: "wifi", Net: 7, known: true})
+	default:
+		setNetDetailForTest(netInfo{On: true, Validated: true, Kind: "wifi", Net: 7, known: true})
 	}
-	t.Cleanup(func() { setNetDetailForTest(netInfo{}) })
 	t0 := time.Now()
 	if c.answeredLong {
 		answeredAt(t0.Add(-31 * time.Minute))
@@ -118,10 +126,10 @@ func TestADeafRouteIsAlwaysRescued(t *testing.T) {
 		t.Cleanup(func() { deafRuleOn = true })
 	}
 	var bad []string
-	for _, desktop := range []bool{false, true} {
+	for _, net := range []string{"valid", "desktop", "unchecked"} {
 		for _, long := range []bool{false, true} {
 			for _, dials := range []int{deafTimeouts, deafRefused, deafSilent} {
-				c := deafCell{desktop: desktop, answeredLong: long, dials: dials}
+				c := deafCell{desktop: net == "desktop", unchecked: net == "unchecked", answeredLong: long, dials: dials}
 				bounces, steps, newTor := runDeafSpell(t, c)
 				t.Logf("%s: steps %v, bounces %v, new tor wanted at %s", c, steps, bounces, newTor)
 				if len(bounces) == 0 {
@@ -144,7 +152,11 @@ func TestADeafRouteIsAlwaysRescued(t *testing.T) {
 						break
 					}
 				}
-				if newTor == 0 || newTor > 11*time.Minute {
+				switch {
+				case c.unchecked && newTor != 0:
+					// a sign-in page is no tor to replace
+					bad = append(bad, fmt.Sprintf("%s: a new tor asked for at %s", c, newTor))
+				case !c.unchecked && (newTor == 0 || newTor > 11*time.Minute):
 					bad = append(bad, fmt.Sprintf("%s: no new tor asked for by 11 min (%s)", c, newTor))
 				}
 				if n := len(bounces); n > 7 {
@@ -166,8 +178,8 @@ func deafRoute(t *testing.T) time.Time {
 	resetRoute(t, "reachable", 100)
 	deafClear()
 	deafSpellsForget()
+	keepNetDetail(t)
 	setNetDetailForTest(netInfo{})
-	t.Cleanup(func() { setNetDetailForTest(netInfo{}) })
 	restartWantedAt.Store(0)
 	t.Cleanup(func() { restartWantedAt.Store(0) })
 	routeBump()
@@ -376,4 +388,28 @@ func deafSpellsForget() {
 	routeMu.Lock()
 	deafNewnymAt, hardRestartAt = time.Time{}, time.Time{}
 	routeMu.Unlock()
+	reconnectMu.Lock()
+	lastBounceAt = time.Time{}
+	reconnectMu.Unlock()
+}
+
+// a bounce the watch did not make (automatic, the dialer watch, a new
+// tor.exe) holds the spell's next step for its gap too
+func TestABounceFromElsewhereHoldsTheSpell(t *testing.T) {
+	t0 := deafRoute(t)
+	whys := runDeafSteps(t0, time.Minute)
+	if len(whys) != 1 || !strings.HasPrefix(whys[0], circuitsWhy) {
+		t.Fatalf("steps %q", whys)
+	}
+	// someone else bounced tor just now: the route is new and deaf at once
+	reconnectMu.Lock()
+	lastBounceAt = t0.Add(time.Minute + 50*time.Second)
+	reconnectMu.Unlock()
+	routeBump()
+	if why := routeNeedsRescue(t0.Add(2 * time.Minute)); why != "" {
+		t.Fatalf("stepped 10 s after another bounce: %q", why)
+	}
+	if why := routeNeedsRescue(t0.Add(2*time.Minute + 50*time.Second)); why == "" {
+		t.Fatal("no step a gap after the other bounce")
+	}
 }
