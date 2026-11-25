@@ -10556,41 +10556,53 @@ class _Bubble extends StatelessWidget {
                                           padding: const EdgeInsets.symmetric(
                                             vertical: 2,
                                           ),
-                                          child: VoiceMakingBubble(
-                                            progress: msg.making!,
-                                            isOut: isOut,
+                                          child: Align(
+                                            alignment: AlignmentDirectional
+                                                .centerStart,
+                                            child: VoiceMakingBubble(
+                                              progress: msg.making!,
+                                              isOut: isOut,
+                                            ),
                                           ),
                                         )
                                       else if (isVoiceName(msg.fileName) &&
                                           msg.filePath != null)
+                                        // at the start under a wider quote,
+                                        // not pushed to the end with it
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
                                             vertical: 2,
                                           ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              VoiceBubble(
-                                                key: ValueKey(_voiceKeyOf(msg)),
-                                                path: msg.filePath!,
-                                                isOut: isOut,
-                                                disguised: msg.voiceDisguised,
-                                                onPlay: onAct,
-                                                playKey: _voiceKeyOf(msg),
-                                                next: voiceAfter == null
-                                                    ? null
-                                                    : () => voiceAfter!(msg),
-                                              ),
-                                              VoiceTranscript(
-                                                chat: transcripts,
-                                                uid: msg.msgUid,
-                                                path: msg.filePath!,
-                                                isOut: isOut,
-                                                translation: translation,
-                                              ),
-                                            ],
+                                          child: Align(
+                                            alignment: AlignmentDirectional
+                                                .centerStart,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                VoiceBubble(
+                                                  key: ValueKey(
+                                                    _voiceKeyOf(msg),
+                                                  ),
+                                                  path: msg.filePath!,
+                                                  isOut: isOut,
+                                                  disguised: msg.voiceDisguised,
+                                                  onPlay: onAct,
+                                                  playKey: _voiceKeyOf(msg),
+                                                  next: voiceAfter == null
+                                                      ? null
+                                                      : () => voiceAfter!(msg),
+                                                ),
+                                                VoiceTranscript(
+                                                  chat: transcripts,
+                                                  uid: msg.msgUid,
+                                                  path: msg.filePath!,
+                                                  isOut: isOut,
+                                                  translation: translation,
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         )
                                       else if (msg.filePath != null &&

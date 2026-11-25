@@ -7893,47 +7893,59 @@ class _GroupBubble extends StatelessWidget {
                                                       const EdgeInsets.symmetric(
                                                         vertical: 2,
                                                       ),
-                                                  child: VoiceMakingBubble(
-                                                    progress: m.making!,
-                                                    isOut: isOut,
+                                                  child: Align(
+                                                    alignment:
+                                                        AlignmentDirectional
+                                                            .centerStart,
+                                                    child: VoiceMakingBubble(
+                                                      progress: m.making!,
+                                                      isOut: isOut,
+                                                    ),
                                                   ),
                                                 )
                                               else if (isVoiceName(
                                                     m.fileName,
                                                   ) &&
                                                   m.filePath != null)
+                                                // at the start under a wider
+                                                // quote or name
                                                 Padding(
                                                   padding:
                                                       const EdgeInsets.symmetric(
                                                         vertical: 2,
                                                       ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      VoiceBubble(
-                                                        key: ValueKey(
-                                                          'gvb_${m.msgUid ?? m.filePath}',
-                                                        ),
-                                                        path: m.filePath!,
-                                                        isOut: isOut,
-                                                        disguised:
-                                                            m.voiceDisguised,
-                                                        onPlay: onAct,
-                                                        playKey:
+                                                  child: Align(
+                                                    alignment:
+                                                        AlignmentDirectional
+                                                            .centerStart,
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        VoiceBubble(
+                                                          key: ValueKey(
                                                             'gvb_${m.msgUid ?? m.filePath}',
-                                                        next: voiceAfter,
-                                                      ),
-                                                      VoiceTranscript(
-                                                        chat: transcripts,
-                                                        uid: m.msgUid,
-                                                        path: m.filePath!,
-                                                        isOut: isOut,
-                                                      ),
-                                                    ],
+                                                          ),
+                                                          path: m.filePath!,
+                                                          isOut: isOut,
+                                                          disguised:
+                                                              m.voiceDisguised,
+                                                          onPlay: onAct,
+                                                          playKey:
+                                                              'gvb_${m.msgUid ?? m.filePath}',
+                                                          next: voiceAfter,
+                                                        ),
+                                                        VoiceTranscript(
+                                                          chat: transcripts,
+                                                          uid: m.msgUid,
+                                                          path: m.filePath!,
+                                                          isOut: isOut,
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
                                                 )
                                               else if (m.filePath != null &&
