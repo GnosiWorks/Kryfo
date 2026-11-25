@@ -66,6 +66,7 @@ class TranslationHub extends ChangeNotifier {
     return _loading = () async {
       try {
         _settings = await store.load();
+        if (!_settings.appTicked) await _tickApp();
       } catch (_) {
         _settings = const TranslateSettings();
       }
@@ -78,6 +79,20 @@ class TranslationHub extends ChangeNotifier {
       }
       notifyListeners();
     }();
+  }
+
+  // up to 0.6.3 the app's language was read by itself: it stays ticked for
+  // those settings, once, and can be unticked like any other
+  Future<void> _tickApp() async {
+    final app = appLang();
+    final has = _settings.mine.any((l) => baseLang(l) == baseLang(app));
+    _settings = _settings.copyWith(
+      mine: has ? null : [app, ..._settings.mine],
+      appTicked: true,
+    );
+    try {
+      await store.save(_settings);
+    } catch (_) {}
   }
 
   Future<void> saveSettings(TranslateSettings s) async {

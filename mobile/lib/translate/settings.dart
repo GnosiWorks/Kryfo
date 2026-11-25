@@ -30,6 +30,9 @@ class TranslateSettings {
   // times a pack was removed, by what it takes ("from:de", "to:de"): each
   // container drops the kept translations those made, once for each
   final Map<String, int> cuts;
+  // the app's language was ticked once for settings kept when it counted
+  // as read by itself (up to 0.6.3). false only as read from before
+  final bool appTicked;
 
   const TranslateSettings({
     this.on = true,
@@ -40,6 +43,7 @@ class TranslateSettings {
     this.never = const [],
     this.offs = 0,
     this.cuts = const {},
+    this.appTicked = true,
   });
 
   TranslateSettings copyWith({
@@ -51,6 +55,7 @@ class TranslateSettings {
     List<String>? never,
     int? offs,
     Map<String, int>? cuts,
+    bool? appTicked,
   }) => TranslateSettings(
     on: on ?? this.on,
     mine: mine ?? this.mine,
@@ -60,6 +65,7 @@ class TranslateSettings {
     never: never ?? this.never,
     offs: offs ?? this.offs,
     cuts: cuts ?? this.cuts,
+    appTicked: appTicked ?? this.appTicked,
   );
 
   Map<String, Object?> toJson() => {
@@ -71,10 +77,12 @@ class TranslateSettings {
     'never': never,
     'offs': offs,
     'cuts': cuts,
+    'app': appTicked,
   };
 
   static TranslateSettings fromJson(String? s) {
-    if (s == null) return const TranslateSettings();
+    // nothing kept: from before as well, when the app's language was read
+    if (s == null) return const TranslateSettings(appTicked: false);
     try {
       final j = jsonDecode(s) as Map<String, dynamic>;
       return TranslateSettings(
@@ -90,6 +98,7 @@ class TranslateSettings {
               in (j['cuts'] as Map<String, dynamic>? ?? const {}).entries)
             if (e.value is num) e.key: (e.value as num).toInt(),
         },
+        appTicked: j['app'] as bool? ?? false,
       );
     } catch (_) {
       return const TranslateSettings();
