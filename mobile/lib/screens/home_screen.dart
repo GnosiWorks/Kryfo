@@ -113,6 +113,19 @@ void askBackgroundAgainForTest() => _miuiPromptChecked = false;
 @visibleForTesting
 DateTime Function() homeClock = DateTime.now;
 
+/// home header layouts to pick from (0.6.4 mockups). [now] is
+/// the one in the app; the others only show in the mockup shots
+enum HomeHeadLook {
+  /// date, buttons and tor in one row, the words beside the buttons
+  now,
+
+  /// the words always on their own line under the row, at full size
+  wordsUnder,
+}
+
+@visibleForTesting
+HomeHeadLook homeHeadLook = HomeHeadLook.now;
+
 class HomeScreen extends StatefulWidget {
   final String haloId; // "neon-tiger-saturn"
   final List<ContactPreview> contacts;
@@ -1092,68 +1105,75 @@ class _HomeHead extends StatelessWidget {
   Widget build(BuildContext context) {
     // at large text the column beside the buttons is too narrow for the
     // id: it goes under them, as on a computer
+    final look = onDesktop ? HomeHeadLook.now : homeHeadLook;
     final under =
-        onDesktop || MediaQuery.textScalerOf(context).scale(1) >= kIdUnderScale;
-    final row = Row(
+        look != HomeHeadLook.now ||
+        onDesktop ||
+        MediaQuery.textScalerOf(context).scale(1) >= kIdUnderScale;
+    final date = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // one line each, shrunk to fit rather than broken: a long
-              // weekday or month ("Donnerstag", "24. September") beside the
-              // buttons would split in the middle of the word
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  l10n.homeDateWeekday(weekday(now)),
-                  maxLines: 1,
-                  style: HaloType.serif(size: 26, weight: FontWeight.w400),
-                  // display type, capped: at 200% it goes one word per line
-                  // and pushes the whole list off screen
-                  textScaler: TextScaler.linear(
-                    MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
-                  ),
-                ),
-              ),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  dayMonthLong(now),
-                  maxLines: 1,
-                  style: HaloType.serif(
-                    size: 26,
-                    weight: FontWeight.w300,
-                    color: HaloColors.amberText,
-                    italic: true,
-                  ),
-                  textScaler: TextScaler.linear(
-                    MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
-                  ),
-                ),
-              ),
-              if (!under) ..._name(),
-            ],
+        // one line each, shrunk to fit rather than broken: a long
+        // weekday or month ("Donnerstag", "24. September") beside the
+        // buttons would split in the middle of the word
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.homeDateWeekday(weekday(now)),
+            maxLines: 1,
+            style: HaloType.serif(size: 26, weight: FontWeight.w400),
+            // display type, capped: at 200% it goes one word per line
+            // and pushes the whole list off screen
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
+            ),
           ),
         ),
-        // the rooms meet edge to edge: their margins make the gaps
-        // between the rounds
-        SearchDoor(onTap: onSearch),
-        _GearButton(onTap: onSettings),
-        // a linked device adds people through its phone, once the phone
-        // said it does that; before, they are added on the phone alone
-        ListenableBuilder(
-          listenable: phoneAdds,
-          builder: (_, _) =>
-              addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            dayMonthLong(now),
+            maxLines: 1,
+            style: HaloType.serif(
+              size: 26,
+              weight: FontWeight.w300,
+              color: HaloColors.amberText,
+              italic: true,
+            ),
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
+            ),
+          ),
         ),
-        const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
-        TorHalo(label: true),
+        if (!under) ..._name(),
       ],
     );
+    // the rooms meet edge to edge: their margins make the gaps between the
+    // rounds
+    final buttons = [
+      SearchDoor(onTap: onSearch),
+      _GearButton(onTap: onSettings),
+      // a linked device adds people through its phone, once the phone said
+      // it does that; before, they are added on the phone alone
+      ListenableBuilder(
+        listenable: phoneAdds,
+        builder: (_, _) =>
+            addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
+      ),
+    ];
+    final Widget row = switch (look) {
+      HomeHeadLook.now || HomeHeadLook.wordsUnder => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: date),
+          ...buttons,
+          const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
+          TorHalo(label: true),
+        ],
+      ),
+    };
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
       child: !under
