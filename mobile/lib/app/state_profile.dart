@@ -407,16 +407,28 @@ extension AppStateProfile on AppState {
   // after a restore: the registry's invite for my handle is one of mine made
   // after the file (newerInviteOfMine, or a v3 address of mine past the
   // counter restored)
-  Future<bool> _newerInviteOfMine(String invite) async {
-    if (sessionQuiet || _devIdentity || _fcUnread) return false;
+  // null when it cannot be told now (counter or signal not ready): no claim
+  // goes then, and it is asked again
+  Future<bool?> _newerInviteOfMine(String invite, int landed) async {
+    if (sessionQuiet || _devIdentity) return false;
+    if (_fcUnread || !signalSession.ready) return null;
     if (_v3Past(invite) != null) return true;
     try {
-      return await newerInviteOfMine(await live.open(), signalSession, invite);
+      return await newerInviteOfMine(
+        await live.open(),
+        signalSession,
+        invite,
+        landedMs: landed > 0 ? landed : null,
+      );
     } catch (e) {
       dlog('restore: the registry\'s invite not read (${e.runtimeType})');
-      return false;
+      return null;
     }
   }
+
+  /// a claim the handle screen makes waits for the restore's check too
+  Future<String?> handleRestoreChecked(String h) =>
+      _handleRepoint.restoreChecked(h);
 
   int? _v3Past(String invite) => v3CounterOf(
     invite,
@@ -443,8 +455,8 @@ extension AppStateProfile on AppState {
   Future<void> resetOwedAfterRestore() async {
     if (sessionQuiet || _devIdentity) return;
     const st = secureStore;
-    if (await st.read(key: kInviteResetOwedKey) != '1') return;
     try {
+      if (await st.read(key: kInviteResetOwedKey) != '1') return;
       await _signalReadyForReset();
       await resetMyInvite();
       await _forgetAllFirst();

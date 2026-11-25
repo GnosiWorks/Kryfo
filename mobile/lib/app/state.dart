@@ -323,7 +323,7 @@ class AppState extends ChangeNotifier {
     write: (k, v) => v == null
         ? secureStore.delete(key: k)
         : secureStore.write(key: k, value: v),
-    newer: (i) => _newerInviteOfMine(i),
+    newer: (i, landed) => _newerInviteOfMine(i, landed),
     renew: (i) => _renewAfterRestore(i),
   );
 

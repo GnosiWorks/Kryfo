@@ -334,52 +334,68 @@ void main() {
     );
   });
 
-  for (final how in ['deleted', 'blocked']) {
-    test('a $how contact whose phone never answers: the removal goes in its '
-        'window and is then dropped, never kept or brought back', () async {
-      if (skip()) return;
-      final r = await rig();
-      if (how == 'deleted') {
-        await delete(r.db, r.send, r.bob);
-      } else {
-        await r.db.update('contacts', {'blocked': 1});
-      }
-      await removed(r.mine, r.send, 4);
-      await r.push();
-      for (var i = 0; i < kRemovePushKept.inDays + 5; i++) {
-        r.add(_day);
-        await r.push();
-      }
-      expect(await rows(r.db, r.bob), isEmpty);
-      final went = r.went.length;
-      expect(went, greaterThan(3));
-      // they write: nothing comes back
-      await r.send.heard(kMainIdent, r.bob, 0);
+  test('a deleted contact whose phone never answers: the removal goes in its '
+      'window and is then dropped, never kept or brought back', () async {
+    if (skip()) return;
+    final r = await rig();
+    await delete(r.db, r.send, r.bob);
+    await removed(r.mine, r.send, 4);
+    await r.push();
+    for (var i = 0; i < kRemovePushKept.inDays + 5; i++) {
       r.add(_day);
       await r.push();
-      expect(r.went, hasLength(went));
-    });
-  }
+    }
+    expect(await rows(r.db, r.bob), isEmpty);
+    final went = r.went.length;
+    expect(went, greaterThan(3));
+    // they write: nothing comes back
+    await r.send.heard(kMainIdent, r.bob, 0);
+    r.add(_day);
+    await r.push();
+    expect(r.went, hasLength(went));
+  });
 
-  test(
-    'a removal kept for a contact goes once they are deleted or blocked',
-    () async {
-      if (skip()) return;
-      final r = await rig();
-      await r.db.insert('dev_pushes', {
-        'ident': kMainIdent,
-        'peer': r.bob,
-        'version': 20,
-        'kind': kRemoveKept,
-        'due_at': 0,
-        'devs': '',
-        'sent_at': 1,
-      });
-      await r.db.update('contacts', {'blocked': 1});
-      await r.send.heard(kMainIdent, r.bob, 0);
+  test('a blocked contact whose phone never answers: the removal goes in its '
+      "window, is then kept as anyone's, and goes again only once they are "
+      'unblocked and heard', () async {
+    if (skip()) return;
+    final r = await rig();
+    await r.db.update('contacts', {'blocked': 1});
+    await removed(r.mine, r.send, 4);
+    await r.push();
+    for (var i = 0; i < kRemovePushKept.inDays + 5; i++) {
+      r.add(_day);
       await r.push();
-      expect(await rows(r.db, r.bob), isEmpty);
-      expect(r.went, isEmpty);
-    },
-  );
+    }
+    expect((await rows(r.db, r.bob)).single['kind'], kRemoveKept);
+    final went = r.went.length;
+    expect(went, greaterThan(3));
+    await r.send.heard(kMainIdent, r.bob, 0);
+    r.add(_day);
+    await r.push();
+    expect(r.went, hasLength(went), reason: 'still blocked');
+    await r.db.update('contacts', {'blocked': 0});
+    await r.send.heard(kMainIdent, r.bob, 0);
+    await r.push();
+    expect(r.went, hasLength(went + 1));
+  });
+
+  test('a removal kept for a contact goes once they are deleted', () async {
+    if (skip()) return;
+    final r = await rig();
+    await r.db.insert('dev_pushes', {
+      'ident': kMainIdent,
+      'peer': r.bob,
+      'version': 20,
+      'kind': kRemoveKept,
+      'due_at': 0,
+      'devs': '',
+      'sent_at': 1,
+    });
+    await r.db.update('contacts', {'accepted': 0, 'archived': 1});
+    await r.send.heard(kMainIdent, r.bob, 0);
+    await r.push();
+    expect(await rows(r.db, r.bob), isEmpty);
+    expect(r.went, isEmpty);
+  });
 }

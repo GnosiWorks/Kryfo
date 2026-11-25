@@ -581,7 +581,8 @@ Future<void> _devForget(
       if (e.why != 'unknown') rethrow;
     }
     if (vault) _vaultDevPeers.remove(ikey);
-    await _devSendFor(haloId)?.forget(ident, ikey, gone: gone);
+    // a linked computer sends no lists: the phone keeps the mark
+    await _devSendFor(haloId)?.forget(ident, ikey, gone: gone && !linkedRole);
     // "not them": their devices' sessions go too, as their phone's does
     if (sessions) {
       final dss = DeviceSessions(

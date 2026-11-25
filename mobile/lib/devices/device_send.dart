@@ -1820,6 +1820,11 @@ class DeviceSend {
       'EXISTS (SELECT 1 FROM contacts c WHERE c.ident = dev_pushes.ident AND '
       'c.ikey = dev_pushes.peer AND c.accepted = 1 AND c.blocked = 0)';
 
+  // sql: the push row's peer is a contact now, blocked or not
+  static const _isContact =
+      'EXISTS (SELECT 1 FROM contacts c WHERE c.ident = dev_pushes.ident AND '
+      'c.ikey = dev_pushes.peer AND c.accepted = 1)';
+
   /// [identity], a contact of my [ident], showed [kCapDevices] for the
   /// first time: my list goes to them once, with a bundle of each of my
   /// devices for each of theirs, a few minutes on
@@ -1971,7 +1976,7 @@ class DeviceSend {
         'next_at': 0,
         'tries': 0,
       },
-      // one deleted or blocked since: theirs went at its window
+      // not one deleted (theirs went at its window) or blocked now
       where: 'ident = ? AND peer = ? AND kind = ? AND $_openContact',
       whereArgs: [ident, identity, kRemoveKept],
       conflictAlgorithm: ConflictAlgorithm.replace,
@@ -2046,13 +2051,14 @@ class DeviceSend {
     // for good. it is kept, the newest a contact, and goes again when their
     // phone is heard from
     await d.transaction((t) async {
-      // one I deleted or blocked: theirs goes at its window, nothing kept,
-      // and a kept one of theirs goes too
+      // one I deleted: theirs goes at its window, nothing kept, and a kept
+      // one of theirs goes too. a blocked one's is kept as anyone's: their
+      // row stays, and it goes again once they are unblocked and heard
       await t.delete(
         'dev_pushes',
         where:
             "((kind = 'remove' AND due_at < ?) OR kind = ?) "
-            'AND NOT $_openContact',
+            'AND NOT $_isContact',
         whereArgs: [now - kRemovePushKept.inMilliseconds, kRemoveKept],
       );
       // a mark of no computer they could hold, with nothing left to send

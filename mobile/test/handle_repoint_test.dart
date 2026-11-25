@@ -23,6 +23,7 @@ class _Phone {
   // after a restore: the registry's invites that are newer ones of mine,
   // and each reset made for one
   final newer = <String>{};
+  bool judged = true;
   final resets = <String>[];
   final store = <String, String>{'my_handle_bio': 'hi'};
   final claims = <(String, String, String)>[];
@@ -42,7 +43,7 @@ class _Phone {
     myKey: () => _key,
     read: (k) async => store[k],
     write: (k, v) async => v == null ? store.remove(k) : store[k] = v,
-    newer: (i) async => newer.contains(i),
+    newer: (i, _) async => judged ? newer.contains(i) : null,
     renew: (i) async {
       resets.add(i);
       invite = '$_inv&fc=new';
@@ -352,6 +353,20 @@ void main() {
       await p.repoint.repoint('wren');
       expect(p.resets, hasLength(1));
     });
+
+    test(
+      'an invite that cannot be judged yet: no claim, asked again',
+      () async {
+        final p = restored()..judged = false;
+        expect(await p.repoint.repoint('wren'), startsWith('error'));
+        expect(p.claims, isEmpty);
+        expect(p.store[kHandleRestoreCheckKey], '1');
+        p.judged = true;
+        p.newer.add('kryfo://share?v=4&i=NEWER');
+        expect(await p.repoint.repoint('wren'), 'ok');
+        expect(p.resets, hasLength(1));
+      },
+    );
 
     test(
       'no answer from the registry: no claim, asked again next time',

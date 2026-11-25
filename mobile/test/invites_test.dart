@@ -498,8 +498,8 @@ void main() {
       face: _face,
       nowMs: _now + kMainReissueHours * _hour + _day,
     )).made!;
-    Future<bool> newerOf(InviteRow r) =>
-        newerInviteOfMine(fileDb, file, inviteLink(r.link));
+    Future<bool> newerOf(InviteRow r, {int? landed}) =>
+        newerInviteOfMine(fileDb, file, inviteLink(r.link), landedMs: landed);
     expect(await newerOf(newer), isTrue);
     expect(await newerOf(main), isFalse);
     expect(await newerOf(older), isFalse, reason: 'a retired row is mine');
@@ -510,6 +510,21 @@ void main() {
       isFalse,
     );
     expect(await newerInviteOfMine(fileDb, file, 'garbage'), isFalse);
+    // the restored phone's upkeep makes a main invite of its own before the
+    // registry is asked: the file's are what count
+    final landed = _now + kMainReissueHours * _hour + 2 * _day;
+    await keepInvites(
+      fileDb,
+      file,
+      fcPkOf: _fcPkOf,
+      face: _face,
+      nowMs: landed + kMainReissueHours * _hour,
+    );
+    final since = (await currentMainInvite(fileDb, kMainIdent))!;
+    expect(since.issued, greaterThan(newer.issued));
+    expect(await newerOf(newer), isFalse, reason: 'without the landing time');
+    expect(await newerOf(newer, landed: landed), isTrue);
+    expect(await newerOf(before, landed: landed), isFalse);
   });
 
   test('the developer\'s main invite is made once and never replaced or '

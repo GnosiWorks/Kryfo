@@ -14,9 +14,9 @@ import 'l10n/l10n.dart';
 // what the last claim the registry took pointed at, as a hash
 const kHandleClaimedKey = 'my_handle_claimed';
 
-/// set as a restore lands: before any claim the registry is asked what it
-/// holds, so a file older than a reset never claims my handle back for the
-/// old invite. cleared once it answered
+/// set as a restore lands, to when it landed (ms): before any claim the
+/// registry is asked what it holds, so a file older than a reset never
+/// claims my handle back for the old invite. cleared once it answered
 const kHandleRestoreCheckKey = 'handle_restore_check';
 
 /// set as a restore of a file older than a reset on this phone lands: the
@@ -217,15 +217,19 @@ class HandleRepoint {
   final Future<String?> Function(String key) read;
   final Future<void> Function(String key, String? value) write;
 
-  /// after a restore: whether the registry's invite is one of mine made
-  /// after the file, and the reset that makes the invite newest again
-  final Future<bool> Function(String invite)? newer;
+  /// after a restore that landed at [landed] (ms): whether the registry's
+  /// invite is one of mine made after the file, null when that cannot be
+  /// told now; and the reset that makes the invite newest again
+  final Future<bool?> Function(String invite, int landed)? newer;
   final Future<void> Function(String invite)? renew;
 
   /// after a restore, before any claim: the registry asked what it holds.
-  /// null when a claim may go, else why not (no answer: asked again later)
-  Future<String?> _restoreChecked(String h) async {
-    if (await read(kHandleRestoreCheckKey) == null) return null;
+  /// null when a claim may go, else why not (no answer, or one that cannot
+  /// be judged yet: asked again later)
+  Future<String?> restoreChecked(String h) async {
+    final mark = await read(kHandleRestoreCheckKey);
+    if (mark == null) return null;
+    final landed = int.tryParse(mark) ?? 0;
     final String body;
     try {
       body = await lookup('$kHandleRegistry/.well-known/kryfo.json?name=$h');
@@ -239,8 +243,10 @@ class HandleRepoint {
     if (seen == HandleAtRegistry.stale) {
       final held = (jsonDecode(body) as Map)['invite'];
       final n = newer, r = renew;
-      if (held is String && n != null && r != null && await n(held)) {
-        await r(held);
+      if (held is String && n != null && r != null) {
+        final judged = await n(held, landed);
+        if (judged == null) return 'error: not judged yet';
+        if (judged) await r(held);
       }
     }
     await write(kHandleRestoreCheckKey, null);
@@ -256,7 +262,7 @@ class HandleRepoint {
     bool force = false,
     bool Function()? still,
   }) async {
-    final held = await _restoreChecked(h);
+    final held = await restoreChecked(h);
     if (held != null) return held;
     final inv = await invite();
     final mark = claimMark(h, inv);
@@ -277,7 +283,7 @@ class HandleRepoint {
   /// asks the registry whose [h] is. one that lost it, or holds an older
   /// invite of ours, is claimed again straight away
   Future<HandleAtRegistry> check(String h) async {
-    if (await _restoreChecked(h) != null) return HandleAtRegistry.unknown;
+    if (await restoreChecked(h) != null) return HandleAtRegistry.unknown;
     final inv = await invite();
     final body = await lookup(
       '$kHandleRegistry/.well-known/kryfo.json?name=$h',

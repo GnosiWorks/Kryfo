@@ -585,7 +585,10 @@ Future<void> _landTail(
     await st.write(key: 'fc_counter', value: '$past');
     await st.write(key: kInviteResetOwedKey, value: '1');
   }
-  await st.write(key: kHandleRestoreCheckKey, value: '1');
+  await st.write(
+    key: kHandleRestoreCheckKey,
+    value: '${DateTime.now().millisecondsSinceEpoch}',
+  );
   await _cut('secure');
   if (onboardingAfterRestore(tail['onboardingDone']) case final done?) {
     await secureStore.write(key: 'onboarding_done', value: done);
