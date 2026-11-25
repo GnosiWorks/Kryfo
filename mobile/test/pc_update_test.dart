@@ -450,6 +450,18 @@ void main() {
       expect(Directory(prev).existsSync(), isFalse);
     });
 
+    test('a settle cut short is a leftover, never put back', () async {
+      mark('tried 0.6.5\n');
+      // what a settle that stopped after the mark leaves
+      File(p.join(prev, '.kryfo-update')).deleteSync();
+      Directory(p.join(prev, 'lib')).createSync();
+      Directory(p.join(prev, 'data')).createSync();
+      expect(await start(), PcStartEnd.none);
+      await pumpEventQueue();
+      expect(host.backs, isEmpty);
+      expect(Directory(prev).existsSync(), isFalse);
+    });
+
     test('a try that never started cleanly puts the old one back', () async {
       mark('tried 0.6.5\n');
       expect(await start(), PcStartEnd.back);

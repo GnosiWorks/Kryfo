@@ -460,10 +460,19 @@ Future<PcStartEnd> pcUpdateAtStart({
   return PcStartEnd.none;
 }
 
-/// the new version started cleanly: the old folder beside it goes
+/// the new version started cleanly: the old folder beside it goes. its
+/// mark first, so a delete cut short leaves a leftover, never a half
+/// folder the next start would put back
 Future<void> pcUpdateSettle(String exe) async {
+  final prev = _previousOf(p.dirname(exe));
   try {
-    await Directory(_previousOf(p.dirname(exe))).delete(recursive: true);
+    final mark = File(p.join(prev, _mark));
+    if (mark.existsSync()) mark.deleteSync();
+  } catch (_) {
+    return;
+  }
+  try {
+    await Directory(prev).delete(recursive: true);
   } catch (_) {}
 }
 
