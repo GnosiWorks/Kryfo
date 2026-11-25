@@ -26,7 +26,8 @@ for so in "${libs[@]}"; do
   # the server, the checker and the download; the 4 words may stay
   for mark in halo/engine/apkcheck shareserve.Start 'shareserve.(*Server)' \
     main.shareFetch main.shareCheckApk main.shareOwnSum app-universal-release.apk \
-    application/vnd.android.package-archive SHA256SUMS-windows; do
+    application/vnd.android.package-archive SHA256SUMS-windows \
+    main.pcUpdateSwap main.pcUpdateRun main.pcUntar; do
     if grep -aqF "$mark" "$so"; then
       echo "$abi/libhalo.so holds share code: $mark"
       fail=1

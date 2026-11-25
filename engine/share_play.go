@@ -44,18 +44,3 @@ func HaloAppFileCheck(cReq *C.char) *C.char { return C.CString(`{"ok":false,"why
 
 //export HaloSumsCheck
 func HaloSumsCheck(cReq *C.char) *C.char { return C.CString("error: not in this build") }
-
-//export HaloPcUpdateFetch
-func HaloPcUpdateFetch(cReq *C.char) *C.char { return C.CString("error: not in this build") }
-
-//export HaloPcUpdateStatus
-func HaloPcUpdateStatus() *C.char { return C.CString(`{"state":"idle"}`) }
-
-//export HaloPcUpdateCancel
-func HaloPcUpdateCancel() {}
-
-//export HaloPcUpdateGet
-func HaloPcUpdateGet(cUrl *C.char) *C.char { return C.CString("error: req: not in this build") }
-
-//export HaloPcUpdateSwap
-func HaloPcUpdateSwap(cReq *C.char) *C.char { return C.CString("error: not in this build") }

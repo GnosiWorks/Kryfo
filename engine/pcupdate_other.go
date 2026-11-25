@@ -6,4 +6,4 @@ package main
 import "errors"
 
 // no exchange here: the caller renames twice
-func pcExchange(a, b string) error { return errors.New("no exchange") }
+func pcExchangeSys(a, b string) error { return errors.New("no exchange") }

@@ -353,6 +353,35 @@ func TestPlayEngineHasNoShareCode(t *testing.T) {
 	}
 }
 
+// a phone engine (f-droid, github) carries no self-update code: only the
+// stubs. cgo on, or go list leaves every cgo file out and proves nothing
+func TestAndroidEngineHasNoUpdater(t *testing.T) {
+	gobin, err := exec.LookPath("go")
+	if err != nil {
+		t.Skip("no go tool")
+	}
+	for _, tags := range []string{"", "play"} {
+		cmd := exec.Command(gobin, "list", "-tags", tags, "-f", "{{.GoFiles}} {{.CgoFiles}}", ".")
+		cmd.Env = append(os.Environ(), "GOOS=android", "GOARCH=arm64", "CGO_ENABLED=1")
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("go list %q: %v\n%s", tags, err, out)
+		}
+		files := " " + strings.Trim(strings.ReplaceAll(string(out), "]", " "), "[\n") + " "
+		files = strings.ReplaceAll(files, "[", " ")
+		for _, f := range []string{"pcupdate.go", "pcupdate_swap.go", "pcupdate_linux.go", "pcupdate_other.go"} {
+			if strings.Contains(files, " "+f+" ") {
+				t.Errorf("tags %q: the phone engine builds %s", tags, f)
+			}
+		}
+		for _, f := range []string{"pcupdate_stub.go", "update.go", "auto.go"} {
+			if !strings.Contains(files, " "+f+" ") {
+				t.Errorf("tags %q: the phone engine lacks %s: %s", tags, f, out)
+			}
+		}
+	}
+}
+
 // a computer hands out only android files of its own version: an older
 // genuine kryfo, same key and same words, is refused before it is offered
 func TestCheckApkPinsTheVersion(t *testing.T) {

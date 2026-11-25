@@ -42,6 +42,10 @@ bash check-play-engine.sh "$W/mixed.aab" >/dev/null 2>&1 && bad "one foss abi fa
 mk both arm64-v8a "$FOSS not in this build"
 bash check-play-engine.sh "$W/both.aab" >/dev/null 2>&1 && bad "share names fail with stubs" || ok "share names fail with stubs"
 
+# the computer's self-update in a phone engine fails too
+mk upd arm64-v8a "$PLAY main.pcUpdateSwap"
+bash check-play-engine.sh "$W/upd.aab" >/dev/null 2>&1 && bad "updater names fail" || ok "updater names fail"
+
 mk plain arm64-v8a 'ELF go main.HaloShareWords'
 bash check-play-engine.sh "$W/plain.aab" >/dev/null 2>&1 && bad "an engine without the stubs fails" || ok "an engine without the stubs fails"
 
