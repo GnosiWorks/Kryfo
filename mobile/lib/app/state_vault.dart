@@ -253,6 +253,18 @@ extension AppStateVault on AppState {
           }
           if (!stays) await _router.forgetSealed(id);
         }
+        // what it filed is the session's own from now on
+        final was = _session;
+        if (identical(_openVault, vault)) {
+          try {
+            final rebuilt = await Session.withVault(was.primary, vault);
+            if (identical(_openVault, vault) && _session.holdsSame(was)) {
+              _session = rebuilt;
+            }
+          } catch (e) {
+            dlog('unseal: session not rebuilt (${e.runtimeType})');
+          }
+        }
         await refreshContacts();
         await refreshGroups();
         await Future.delayed(const Duration(milliseconds: 60));
