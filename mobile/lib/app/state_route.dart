@@ -264,8 +264,11 @@ extension AppStateRoute on AppState {
     final always = _deliveryMode == DeliveryMode.always;
     final private = _sendMode == 'private';
     var silent = 0;
+    var wanted = false;
     if (!_inFront && always && private && !_torHeld && _online && !ready) {
-      silent = (engine.transportState()['ctrl_silent'] as num?)?.toInt() ?? 0;
+      final st = engine.transportState();
+      silent = (st['ctrl_silent'] as num?)?.toInt() ?? 0;
+      wanted = st['restart_wanted'] == true;
     }
     return AutoView(
       inFront: _inFront,
@@ -283,6 +286,7 @@ extension AppStateRoute on AppState {
       torReady: ready,
       ctrlSilent: silent,
       passRuns: autoPassRuns,
+      restartWanted: wanted,
       stuckSince: ready ? null : (_pctMovedAt ?? _torTryingSince),
     );
   }
@@ -525,6 +529,9 @@ extension AppStateRoute on AppState {
   bool _torLooksBlockedAt(DateTime now) {
     if (_sendMode != 'private') return false;
     if (torReady) return false;
+    // off is tor not trying at all, as after a reconnect its control port
+    // never answered: no network blocks a tor that is not on it
+    if (_torStatus == TorStatus.off) return false;
     final t = _torTryingSince;
     if (t == null) return false;
     // still early: give it room before calling anything wrong

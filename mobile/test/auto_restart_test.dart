@@ -42,6 +42,7 @@ AutoView _view({
   int ctrlSilent = 0,
   DateTime? stuckSince,
   bool passRuns = false,
+  bool restartWanted = false,
 }) => AutoView(
   inFront: inFront,
   alwaysOn: alwaysOn,
@@ -54,6 +55,7 @@ AutoView _view({
   ctrlSilent: ctrlSilent,
   stuckSince: stuckSince,
   passRuns: passRuns,
+  restartWanted: restartWanted,
 );
 
 class _Engine implements HaloEngine {
@@ -144,6 +146,26 @@ void main() {
 
     test('a failed reconnect restarts', () {
       expect(failed(stalled), AutoStep.restart);
+    });
+
+    test('a deaf tor the engine gave up on restarts without a reconnect', () {
+      // tor at 100 % since just now, nothing answered past the engine's
+      // own bounces: no five minutes of stall, no reconnect of ours first
+      final deaf = _view(restartWanted: true, stuckSince: at(9));
+      expect(autoStepAt(deaf, now: at(10)), AutoStep.restart);
+      expect(autoStepAt(deaf, now: at(10), due: false), AutoStep.none);
+      expect(
+        autoStepAt(_view(restartWanted: true, held: true), now: at(10)),
+        AutoStep.none,
+      );
+      expect(
+        autoStepAt(_view(restartWanted: true, inFront: true), now: at(10)),
+        AutoStep.none,
+      );
+      expect(
+        autoStepAt(_view(restartWanted: true, torReady: true), now: at(10)),
+        AutoStep.none,
+      );
     });
 
     test('never on screen', () {

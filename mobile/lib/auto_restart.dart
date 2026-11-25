@@ -64,6 +64,7 @@ class AutoView {
     required this.ctrlSilent,
     required this.stuckSince,
     this.passRuns = false,
+    this.restartWanted = false,
   });
 
   final bool inFront;
@@ -88,6 +89,10 @@ class AutoView {
 
   /// automatic is trying a way in
   final bool passRuns;
+
+  /// the engine says tor is up, nothing answered past every bounce it
+  /// made, and only a new process brings a new tor
+  final bool restartWanted;
 }
 
 /// what is done about tor now. only a route stalled for minutes is looked
@@ -104,6 +109,10 @@ AutoStep autoStepAt(
     return AutoStep.none;
   }
   if (v.torHeld || v.torReady) return AutoStep.none;
+  // the engine's own reconnects did not help: no reconnect of ours first
+  if (v.restartWanted) {
+    return due && !v.held && !v.passRuns ? AutoStep.restart : AutoStep.none;
+  }
   final since = v.stuckSince;
   if (since == null || now.difference(since) < kAutoReconnectAfter) {
     return AutoStep.none;

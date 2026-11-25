@@ -1229,6 +1229,18 @@ void main() {
       expect(app.suggestBridgesAt(at(160)), isFalse);
     });
 
+    test('a tor left off by a reconnect is no blocked network', () {
+      final app = AppState()
+        ..sendModeForTest = 'private'
+        ..bridgeSetupForTest = const BridgeSetup(choice: BridgeChoice.direct);
+      // it carried, then a reconnect its control port never answered left
+      // it off the network for minutes
+      poll(app, 'reachable|100|1|1|1', 0, 30);
+      poll(app, 'starting|0|0|0|2', 31, 40);
+      poll(app, 'off|0|0|0|2', 41, 400);
+      expect(app.suggestBridgesAt(at(400)), isFalse);
+    });
+
     // a minute's climb from nothing that stays under the old best, with
     // neither card up at any second of it
     void climb(AppState app, int from) {
