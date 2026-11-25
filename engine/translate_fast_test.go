@@ -359,10 +359,10 @@ func TestTranslateFastNoTorSaysSo(t *testing.T) {
 	if st, in := f.run(t); st.State != translate.StateFailed || st.Kind != "tor" || in {
 		t.Fatalf("%+v installed %v", st, in)
 	}
-	// and fast starts without tor up, where private says no tor at once
+	// private without tor up starts too, waits, and ends the same way
 	transportMode.Store(modePrivate)
-	if out := translateFetch(f.lang, t.TempDir()); !strings.HasPrefix(out, "error: tor") {
-		t.Fatalf("private: %q", out)
+	if st, in := f.run(t); st.State != translate.StateFailed || st.Kind != "tor" || in {
+		t.Fatalf("private: %+v installed %v", st, in)
 	}
 }
 

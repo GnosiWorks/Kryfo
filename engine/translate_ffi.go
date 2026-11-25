@@ -176,10 +176,9 @@ func translateFetch(lang, dir string) string {
 		}
 		return "ok"
 	}
-	c, err := translateClient()
-	if err != nil {
-		return fmt.Sprintf("error: tor: %v", err)
-	}
+	// no tor up yet: the lanes wait for it and the app says so, as fast's
+	// fallback does; it fails as "tor" once none came for translateGiveUp
+	c, _ := translateClient()
 	p := newTranslatePulse("tor")
 	if translateJobs.Start(lang, func(ctx context.Context, prog translate.Progress) error {
 		return translate.FetchBundleWith(ctx, translateFetcher(c, p), m, lang, dir, prog)
