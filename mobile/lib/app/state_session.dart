@@ -735,16 +735,8 @@ extension AppStateSession on AppState {
       await _vaultDevicesIn(v);
       // what came sealed while it was shut
       await _unseal();
-      final was = _session;
       if (identical(_openVault, v)) {
-        try {
-          final rebuilt = await Session.withVault(was.primary, v);
-          if (identical(_openVault, v) && _session.holdsSame(was)) {
-            _session = rebuilt;
-          }
-        } catch (e) {
-          dlog('vault: session not rebuilt after unseal (${e.runtimeType})');
-        }
+        await _heldAgain(v);
         await refreshContacts();
         await refreshGroups();
       }

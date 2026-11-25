@@ -26,8 +26,10 @@ const _h = 'hidden-wreck-tone'; // a hidden contact, the group's admin
 const _g = 'g2hidden0001'; // a hidden group this phone was taken out of
 
 class _World {
+  _World([ArrivalRows? vault])
+    : vault = vault ?? ArrivalRows(HaloContainer.vault);
   final live = ArrivalRows(HaloContainer.everyday);
-  final vault = ArrivalRows(HaloContainer.vault);
+  final ArrivalRows vault;
   final store = ArrivalStore();
   final io = ArrivalIo();
   late AppState app;
@@ -35,8 +37,8 @@ class _World {
 
   // the group's row went with an earlier removal; its card still names it,
   // so what its admin sends for it waits sealed
-  static Future<_World> make() async {
-    final w = _World();
+  static Future<_World> make([ArrivalRows? vault]) async {
+    final w = _World(vault);
     w.vault.person(_h, onion: 'o-$_h', xpub: 'x-$_h');
     await w.store.putHidden(
       _h,
@@ -80,6 +82,22 @@ class _World {
   Future<void> open() async {
     useDatabasesForTest(live, await Session.withVault(live, vault));
     await app.drainSealed(vault, 'priv-A');
+  }
+}
+
+// a vault whose next read of the chats it holds lets [meanwhile] run first,
+// as a lock or a hide can while a session is read
+class _Racing extends ArrivalRows {
+  _Racing() : super(HaloContainer.vault);
+  Future<void> Function()? meanwhile;
+
+  @override
+  Future<({Map<String, bool> people, Set<String> groups})> heldChats() async {
+    final held = await super.heldChats();
+    final f = meanwhile;
+    meanwhile = null;
+    if (f != null) await f();
+    return held;
   }
 }
 
@@ -194,5 +212,42 @@ void main() {
     expect(w.store.inbox, hasLength(1));
     expect(w.vault.groupRows.containsKey(_g), isFalse);
     expect(session, same(s));
+  });
+
+  testWidgets('a lock while the session is read again keeps the lock', (
+    t,
+  ) async {
+    final racing = _Racing();
+    final w = (await t.runAsync(() => _World.make(racing)))!;
+    await t.runAsync(w.addedBack);
+    final locked = Session(w.live);
+    useDatabasesForTest(
+      w.live,
+      (await t.runAsync(() => Session.withVault(w.live, racing)))!,
+    );
+    racing.meanwhile = () async => useDatabasesForTest(w.live, locked);
+    await t.runAsync(() => w.app.drainSealed(racing, 'priv-A'));
+    expect(session, same(locked));
+    expect(session.isHidden(_g), isFalse);
+  });
+
+  testWidgets('a hide that swapped the session first is not undone', (
+    t,
+  ) async {
+    final racing = _Racing();
+    final w = (await t.runAsync(() => _World.make(racing)))!;
+    await t.runAsync(w.addedBack);
+    useDatabasesForTest(
+      w.live,
+      (await t.runAsync(() => Session.withVault(w.live, racing)))!,
+    );
+    // the group leaves the vault and its own rebuild lands first
+    racing.meanwhile = () async {
+      racing.groupRows.remove(_g);
+      useDatabasesForTest(w.live, await Session.withVault(w.live, racing));
+    };
+    await t.runAsync(() => w.app.drainSealed(racing, 'priv-A'));
+    expect(session.vault, same(racing));
+    expect(session.isHidden(_g), isFalse);
   });
 }
