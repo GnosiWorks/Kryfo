@@ -221,10 +221,29 @@ exit 0
             return null;
           });
     });
-    tearDown(
-      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(SystemChannels.platform, null),
-    );
+    // the app's own channel copies and clears only what is still ours
+    const halo = MethodChannel('halo/platform');
+    setUp(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(halo, (c) async {
+            final text = (c.arguments as Map)['text'] as String?;
+            if (c.method == 'copySensitive') {
+              clip = text;
+              return true;
+            }
+            if (c.method == 'clearClip') {
+              if (clip == text) clip = '';
+              return true;
+            }
+            return null;
+          });
+    });
+    tearDown(() {
+      final m =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      m.setMockMethodCallHandler(SystemChannels.platform, null);
+      m.setMockMethodCallHandler(halo, null);
+    });
 
     Future<DeskShareSession> page(WidgetTester t) async {
       t.view.physicalSize = const Size(764, 900);
