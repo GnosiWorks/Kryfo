@@ -4019,7 +4019,7 @@ void main() {
     expect(l.settingsBlockAi, "Block AI and screenshots");
     expect(
       l.settingsBlockAiLine,
-      "Stops screenshots, and stops Gemini and other assistants from reading Kryfo. Apps you gave screen access to still can.",
+      "Stops screenshots, and stops Gemini and other assistants from reading Kryfo.",
     );
     expect(
       l.settingsBlockAiLineDesk,

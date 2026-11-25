@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "በማዕከለ ስዕላት ክፈት",
   "pickNotOnPhone": "ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።",
   "settingsBlockAi": "AIን እና ስክሪንሾቶችን አግድ",
-  "settingsBlockAiLine": "ስክሪንሾቶችን ያግዳል፣ Gemini እና ሌሎች ረዳቶችም Kryfoን እንዳያነቡ ያደርጋል። የማያ መዳረሻ የሰጧቸው መተግበሪያዎች አሁንም ማንበብ ይችላሉ።",
+  "settingsBlockAiLine": "ስክሪንሾቶችን ያግዳል፣ Gemini እና ሌሎች ረዳቶችም Kryfoን እንዳያነቡ ያደርጋል።",
   "settingsBlockAiLineDesk": "የKryfo መስኮት ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ ከWindows Recall ውጭም ያደርገዋል።"
 }

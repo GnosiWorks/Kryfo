@@ -12159,7 +12159,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsBlockAi => 'Запретить ИИ и скриншоты';
 
   @override
-  String get settingsBlockAiLine => 'Запрещает скриншоты и не даёт Gemini и другим ассистентам читать Kryfo. Приложения с доступом к экрану по-прежнему могут.';
+  String get settingsBlockAiLine => 'Запрещает скриншоты и не даёт Gemini и другим ассистентам читать Kryfo.';
 
   @override
   String get settingsBlockAiLineDesk => 'Запрещает скриншоты и запись экрана окна Kryfo и не пускает его в Windows Recall.';

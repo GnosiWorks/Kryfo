@@ -11958,7 +11958,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBlockAi => 'AIとスクリーンショットをブロック';
 
   @override
-  String get settingsBlockAiLine => 'スクリーンショットをブロックし、Geminiやその他のアシスタントがKryfoを読み取れないようにします。画面へのアクセスを許可したアプリは引き続き読み取れます。';
+  String get settingsBlockAiLine => 'スクリーンショットをブロックし、Geminiやその他のアシスタントがKryfoを読み取れないようにします。';
 
   @override
   String get settingsBlockAiLineDesk => 'Kryfoのウィンドウのスクリーンショットと画面録画をブロックし、Windows Recallに記録されないようにします。';

@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "Otwórz w galerii",
   "pickNotOnPhone": "Żadne zdjęcie nie dotarło. Jeśli jest tylko w chmurze, najpierw otwórz je w Zdjęciach Google.",
   "settingsBlockAi": "Blokuj AI i zrzuty ekranu",
-  "settingsBlockAiLine": "Blokuje zrzuty ekranu i nie pozwala Gemini ani innym asystentom czytać Kryfo. Aplikacje, którym dano dostęp do ekranu, nadal mogą.",
+  "settingsBlockAiLine": "Blokuje zrzuty ekranu i nie pozwala Gemini ani innym asystentom czytać Kryfo.",
   "settingsBlockAiLineDesk": "Blokuje zrzuty i nagrywanie ekranu okna Kryfo oraz trzyma je z dala od Windows Recall."
 }

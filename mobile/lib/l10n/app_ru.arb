@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "Открыть в галерее",
   "pickNotOnPhone": "Фото не пришло. Если оно только в облаке, сначала открой его в Google Фото.",
   "settingsBlockAi": "Запретить ИИ и скриншоты",
-  "settingsBlockAiLine": "Запрещает скриншоты и не даёт Gemini и другим ассистентам читать Kryfo. Приложения с доступом к экрану по-прежнему могут.",
+  "settingsBlockAiLine": "Запрещает скриншоты и не даёт Gemini и другим ассистентам читать Kryfo.",
   "settingsBlockAiLineDesk": "Запрещает скриншоты и запись экрана окна Kryfo и не пускает его в Windows Recall."
 }

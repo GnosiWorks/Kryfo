@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "在相册中打开",
   "pickNotOnPhone": "没有收到照片。如果它只在云端，请先在 Google 相册中打开它。",
   "settingsBlockAi": "阻止 AI 和截屏",
-  "settingsBlockAiLine": "禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。你授予了屏幕访问权限的应用仍然可以读取。",
+  "settingsBlockAiLine": "禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。",
   "settingsBlockAiLineDesk": "禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。"
 }

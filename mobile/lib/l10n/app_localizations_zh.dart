@@ -11954,7 +11954,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsBlockAi => '阻止 AI 和截屏';
 
   @override
-  String get settingsBlockAiLine => '禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。你授予了屏幕访问权限的应用仍然可以读取。';
+  String get settingsBlockAiLine => '禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。';
 
   @override
   String get settingsBlockAiLineDesk => '禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。';
@@ -23792,7 +23792,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsBlockAi => '阻擋 AI 和截圖';
 
   @override
-  String get settingsBlockAiLine => '禁止截圖，並阻止 Gemini 和其他助理讀取 Kryfo。你授予了螢幕存取權限的 App 仍然可以讀取。';
+  String get settingsBlockAiLine => '禁止截圖，並阻止 Gemini 和其他助理讀取 Kryfo。';
 
   @override
   String get settingsBlockAiLineDesk => '禁止對 Kryfo 視窗截圖和錄影，並讓它不進入 Windows Recall。';

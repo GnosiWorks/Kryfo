@@ -12010,7 +12010,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsBlockAi => 'Yapay zekâyı ve ekran görüntüsünü engelle';
 
   @override
-  String get settingsBlockAiLine => 'Ekran görüntüsünü engeller ve Gemini ile diğer asistanların Kryfo\'yu okumasını durdurur. Ekran erişimi verdiğin uygulamalar yine de okuyabilir.';
+  String get settingsBlockAiLine => 'Ekran görüntüsünü engeller ve Gemini ile diğer asistanların Kryfo\'yu okumasını durdurur.';
 
   @override
   String get settingsBlockAiLineDesk => 'Kryfo penceresinin ekran görüntüsünü ve ekran kaydını engeller, pencereyi Windows Recall\'ın dışında tutar.';

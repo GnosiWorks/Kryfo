@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "Abrir en la galería",
   "pickNotOnPhone": "No llegó ninguna foto. Si solo está en la nube, ábrela primero en Google Fotos.",
   "settingsBlockAi": "Bloquear IA y capturas",
-  "settingsBlockAiLine": "Impide las capturas de pantalla, e impide que Gemini y otros asistentes lean Kryfo. Las apps a las que diste acceso a la pantalla todavía pueden.",
+  "settingsBlockAiLine": "Impide las capturas de pantalla e impide que Gemini y otros asistentes lean Kryfo.",
   "settingsBlockAiLineDesk": "Impide las capturas y la grabación de pantalla de la ventana de Kryfo, y la mantiene fuera de Windows Recall."
 }

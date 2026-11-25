@@ -346,7 +346,7 @@ void main() {
       expect(
         find.text(
           "Stops screenshots, and stops Gemini and other assistants from "
-          "reading Kryfo. Apps you gave screen access to still can.",
+          "reading Kryfo.",
         ),
         findsOneWidget,
       );
