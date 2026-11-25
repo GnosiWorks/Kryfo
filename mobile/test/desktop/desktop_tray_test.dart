@@ -139,13 +139,15 @@ class _Shade extends AndroidFlutterLocalNotificationsPlugin {
   Future<void> createNotificationChannel(AndroidNotificationChannel c) async {}
 }
 
-DesktopRun _run(_Kv kv, _Tray tray, StartPlace? place) => DesktopRun(
-  tray: tray,
-  place: place,
-  read: kv.read,
-  write: kv.write,
-  trayWait: Duration.zero,
-);
+DesktopRun _run(_Kv kv, _Tray tray, StartPlace? place, {bool fresh = false}) =>
+    DesktopRun(
+      tray: tray,
+      place: place,
+      fresh: fresh,
+      read: kv.read,
+      write: kv.write,
+      trayWait: Duration.zero,
+    );
 
 Future<void> _world(WidgetTester t) async {
   SharedPreferences.setMockInitialValues({
@@ -413,10 +415,11 @@ void main() {
       });
     });
 
-    test('the first open turns the start on, once', () async {
+    test('a new install turns the start on, once', () async {
       final kv = _Kv(), place = _Place();
-      final run = _run(kv, _Tray(), place);
+      final run = _run(kv, _Tray(), place, fresh: true);
       await run.begin();
+      expect(run.startAskDue, isFalse);
       expect(place.asked, [true]);
       expect(run.start, StartAnswer.on);
       // turned off by hand: the next open leaves it off
@@ -425,18 +428,95 @@ void main() {
       await again.begin();
       expect(place.asked, [true, false]);
       expect(again.start, StartAnswer.off);
+      expect(again.startAskDue, isFalse);
     });
 
-    test('a computer that kept something from before is not changed', () async {
-      final kv = _Kv()..m[runEntry] = jsonEncode({'hinted': true});
-      final place = _Place();
-      await _run(kv, _Tray(), place).begin();
+    test('an update is asked, never switched on by itself', () async {
+      for (final kept in [
+        null,
+        jsonEncode({'hinted': true, 'tray': true}),
+      ]) {
+        final kv = _Kv();
+        if (kept != null) kv.m[runEntry] = kept;
+        final place = _Place();
+        final run = _run(kv, _Tray(), place);
+        await run.begin();
+        expect(place.asked, isEmpty);
+        expect(run.start, StartAnswer.off);
+        expect(run.startAskDue, isTrue);
+      }
+    });
+
+    test(
+      'the question\'s yes turns it on, and it is not asked again',
+      () async {
+        final kv = _Kv(), place = _Place();
+        final run = _run(kv, _Tray(), place);
+        await run.begin();
+        await run.answerStartAsk(true);
+        expect(place.asked, [true]);
+        expect(run.start, StartAnswer.on);
+        expect(run.startAskDue, isFalse);
+        await run.setStart(false);
+        final again = _run(kv, _Tray(), place);
+        await again.begin();
+        expect(again.startAskDue, isFalse);
+        expect(place.asked, [true, false]);
+      },
+    );
+
+    test('not now leaves it off, and it is not asked again', () async {
+      final kv = _Kv(), place = _Place();
+      final run = _run(kv, _Tray(), place);
+      await run.begin();
+      await run.answerStartAsk(false);
+      expect(place.asked, isEmpty);
+      expect(run.startAskDue, isFalse);
+      final again = _run(kv, _Tray(), place);
+      await again.begin();
+      expect(again.startAskDue, isFalse);
       expect(place.asked, isEmpty);
     });
 
+    test('the switch turned by hand answers the question', () async {
+      final kv = _Kv(), place = _Place();
+      final run = _run(kv, _Tray(), place);
+      await run.begin();
+      await run.setStart(true);
+      expect(run.startAskDue, isFalse);
+      final again = _run(kv, _Tray(), place);
+      await again.begin();
+      expect(again.startAskDue, isFalse);
+    });
+
+    test(
+      'an update already on, held off or in a flatpak is not asked',
+      () async {
+        final on = _Place()..now = StartAnswer.on;
+        final a = _run(_Kv(), _Tray(), on);
+        await a.begin();
+        expect(a.startAskDue, isFalse);
+        final held = _Place()..now = StartAnswer.heldOff;
+        final b = _run(_Kv(), _Tray(), held);
+        await b.begin();
+        expect(b.startAskDue, isFalse);
+        expect(held.asked, isEmpty);
+        final kv = _Kv();
+        final portal = _Portal();
+        final c = _run(
+          kv,
+          _Tray(),
+          PortalStart(portal, read: kv.read, write: kv.write),
+        );
+        await c.begin();
+        expect(c.startAskDue, isFalse);
+        expect(portal.asked, isEmpty);
+      },
+    );
+
     test('one windows holds off stays as windows has it', () async {
       final place = _Place()..now = StartAnswer.heldOff;
-      await _run(_Kv(), _Tray(), place).begin();
+      await _run(_Kv(), _Tray(), place, fresh: true).begin();
       expect(place.asked, isEmpty);
     });
 

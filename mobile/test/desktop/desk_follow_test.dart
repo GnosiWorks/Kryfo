@@ -27,6 +27,10 @@ class _Run extends ChangeNotifier implements DesktopRunView {
   Future<StartAnswer> setStart(bool on) async => StartAnswer.off;
   @override
   Future<void> refresh() async {}
+  @override
+  bool get startAskDue => false;
+  @override
+  Future<void> answerStartAsk(bool on) async {}
 }
 
 void main() {

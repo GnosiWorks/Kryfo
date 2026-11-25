@@ -63,6 +63,10 @@ class _Run extends ChangeNotifier implements DesktopRunView {
       start = on ? StartAnswer.on : StartAnswer.off;
   @override
   Future<void> refresh() async {}
+  @override
+  bool get startAskDue => false;
+  @override
+  Future<void> answerStartAsk(bool on) async {}
 }
 
 const _desk = Size(1280, 800);
