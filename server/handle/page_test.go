@@ -289,8 +289,8 @@ func TestPageTextsWhole(t *testing.T) {
 func TestPlayLinkOnlyWithTheFlag(t *testing.T) {
 	srv, _ := service(t, newLimiter(100, 100))
 	c := srv.Client()
-	claim(t, c, srv.URL, "wren", newOwner(t))
-	for _, p := range []string{"/i", "/@wren"} {
+	claim(t, c, srv.URL, "wrenx", newOwner(t))
+	for _, p := range []string{"/i", "/@wrenx"} {
 		if _, b := fetch(t, c, srv.URL+p); strings.Contains(b, "Google Play") {
 			t.Errorf("%s: a play link without the flag", p)
 		}
@@ -300,7 +300,7 @@ func TestPlayLinkOnlyWithTheFlag(t *testing.T) {
 		t.Error("took a play link that is not play")
 	}
 	t.Setenv("HANDLE_PLAY_URL", "https://play.google.com/store/apps/details?id=app.kryfo")
-	for _, p := range []string{"/i", "/@wren"} {
+	for _, p := range []string{"/i", "/@wrenx"} {
 		if _, b := fetch(t, c, srv.URL+p); !strings.Contains(b, `href="https://play.google.com/store/apps/details?id=app.kryfo">Get it on Google Play`) {
 			t.Errorf("%s: no play link with the flag", p)
 		}
@@ -311,16 +311,16 @@ func TestHandlePageSaysWhereToGetKryfo(t *testing.T) {
 	srv, _ := service(t, newLimiter(100, 100))
 	c := srv.Client()
 	o := newOwner(t)
-	claim(t, c, srv.URL, "wren", o)
-	_, b := fetch(t, c, srv.URL+"/@wren")
-	hasGetKryfo(t, "/@wren", b)
+	claim(t, c, srv.URL, "wrenx", o)
+	_, b := fetch(t, c, srv.URL+"/@wrenx")
+	hasGetKryfo(t, "/@wrenx", b)
 	if !strings.Contains(b, `<a class=btn href="`+html.EscapeString(o.invite())+`">Open in Kryfo</a>`) {
 		t.Error("no open button")
 	}
 	if len(scriptOf(b)) != 0 {
 		t.Error("a script on a handle page")
 	}
-	_, b = fetchIn(t, c, srv.URL+"/@wren", "uk")
+	_, b = fetchIn(t, c, srv.URL+"/@wrenx", "uk")
 	if !strings.Contains(b, ">Відкрити в Kryfo<") || !strings.Contains(b, "Підтверджене ім’я користувача") {
 		t.Error("the handle page is not in the visitor's language")
 	}
