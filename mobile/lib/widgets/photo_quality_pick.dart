@@ -187,7 +187,7 @@ class PhotoQualitySheet extends StatelessWidget {
                               ? Icons.radio_button_checked
                               : Icons.radio_button_unchecked,
                           size: 20,
-                          color: q == on ? HaloColors.amber : HaloColors.text3,
+                          color: q == on ? HaloColors.amber : HaloColors.text,
                         ),
                         const SizedBox(width: 12),
                         Expanded(

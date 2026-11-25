@@ -199,7 +199,7 @@ class _CloseSheet extends StatelessWidget {
                     ? Icons.radio_button_checked
                     : Icons.radio_button_unchecked,
                 size: 20,
-                color: v == keep ? HaloColors.amber : HaloColors.text3,
+                color: v == keep ? HaloColors.amber : HaloColors.text,
               ),
               const SizedBox(width: 12),
               Expanded(
