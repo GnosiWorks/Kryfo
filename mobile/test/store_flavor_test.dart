@@ -144,6 +144,24 @@ void main() {
     expect(play?[1], main?[1]);
   });
 
+  test('no store needs a portrait screen, and phones still stay upright', () {
+    final main = sourceOf('$_app/src/main/AndroidManifest.xml');
+    final portrait = RegExp(
+      r'<uses-feature\s+android:name="android\.hardware\.screen\.portrait"'
+      r'\s+android:required="false"\s*/>',
+    );
+    expect(portrait.allMatches(main), hasLength(1));
+    // the flavors take it from main as it is: none drops or re-declares it
+    for (final f in ['foss', 'play']) {
+      final m = File('$_app/src/$f/AndroidManifest.xml');
+      if (m.existsSync()) {
+        expect(m.readAsStringSync(), isNot(contains('screen.portrait')));
+      }
+    }
+    // rotation is untouched: the activity still runs upright
+    expect(main, contains('android:screenOrientation="portrait"'));
+  });
+
   test('the old store define stops the build', () {
     expect(gradle, contains('.startsWith("KRYFO_STORE=")'));
     expect(gradle, contains('throw GradleException("KRYFO_STORE is gone.'));
