@@ -8,7 +8,10 @@
 #   scripts/make-sums-key.sh <stick>/kryfo-sums.key
 #   scripts/make-sums-key.sh --pubkey <stick>/kryfo-sums.key
 #
-# KRYFO_SUMS_KEY_PASS in the environment skips the passphrase prompt.
+# the passphrase is asked at the prompt: at least 12 characters, best five
+# or more words. KRYFO_SUMS_KEY_PASS in the environment skips the prompt
+# (tests only: other programs of the same user can read it there). the key
+# is encrypted with scrypt and aes-256-cbc.
 set -euo pipefail
 command -v openssl >/dev/null || { echo "openssl is not installed" >&2; exit 2; }
 
@@ -48,17 +51,25 @@ if git -C "$DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 fi
 
 if [ -z "${KRYFO_SUMS_KEY_PASS:-}" ]; then
-  read -rsp "passphrase for the key: " a; echo >&2
+  read -rsp "passphrase for the key (five or more words): " a; echo >&2
   read -rsp "again: " b; echo >&2
   [ "$a" = "$b" ] || { echo "the two do not match" >&2; exit 2; }
-  [ ${#a} -ge 12 ] || { echo "at least 12 characters" >&2; exit 2; }
   KRYFO_SUMS_KEY_PASS=$a
 fi
+[ ${#KRYFO_SUMS_KEY_PASS} -ge 12 ] || { echo "the passphrase needs at least 12 characters" >&2; exit 2; }
 export KRYFO_SUMS_KEY_PASS
 
 umask 077
-openssl genpkey -algorithm ed25519 -aes-256-cbc \
-  -pass env:KRYFO_SUMS_KEY_PASS -out "$KEY"
+# scrypt, not pbkdf2's 2048 rounds: a lost stick holds out far longer.
+# piped, so the key never touches a disk unencrypted
+if ! openssl genpkey -algorithm ed25519 |
+  openssl pkcs8 -topk8 -v2 aes-256-cbc -scrypt \
+    -passout env:KRYFO_SUMS_KEY_PASS -out "$KEY"; then
+  # half a file would block the next try (nothing is overwritten)
+  rm -f "$KEY"
+  echo "the key was not made" >&2
+  exit 2
+fi
 echo "private key: $KEY (keep it offline, with a backup)" >&2
 echo "public key (PinnedB64 in engine/sumsig/pin.go):" >&2
 pubkey "$KEY"

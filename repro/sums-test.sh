@@ -78,6 +78,25 @@ if command -v openssl >/dev/null && openssl genpkey -algorithm ed25519 -out "$t/
   KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/other.pem run "$d" 0.6.0 && bad "other key signs" || ok "other key refused"
   [ ! -e "$d/SHA256SUMS.sig" ] && ok "nothing signed by it" || bad "nothing signed by it"
   HOME=$t KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/k.pem run "$d" 0.6.0 && bad "a key in the home folder signs" || ok "a key in the home folder refused"
+  mkdir "$t/repo" && git -C "$t/repo" init -q && cp "$t/k.pem" "$t/repo/k.pem"
+  KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/repo/k.pem run "$d" 0.6.0 && bad "a key in a git tree signs" || ok "a key in a git tree refused"
+  # make-sums-key.sh: scrypt on the stick, and sums.sh signs with what it made
+  mk="$here/../scripts/make-sums-key.sh"
+  mkdir "$t/stick"
+  KRYFO_SUMS_KEY_PASS=short "$mk" "$t/stick/s.key" >"$t/log" 2>&1 && bad "a short passphrase passes" || ok "a short passphrase refused"
+  [ ! -e "$t/stick/s.key" ] && ok "no key from it" || bad "no key from it"
+  pass='five words make a passphrase'
+  if spub=$(KRYFO_SUMS_KEY_PASS=$pass "$mk" "$t/stick/s.key" 2>"$t/log"); then
+    ok "key made"
+    grep -q ENCRYPTED "$t/stick/s.key" && ok "key encrypted" || bad "key encrypted"
+    openssl asn1parse -in "$t/stick/s.key" 2>/dev/null | grep -q scrypt && ok "key under scrypt" || bad "key under scrypt"
+    [ "$(KRYFO_SUMS_KEY_PASS=$pass "$mk" --pubkey "$t/stick/s.key" 2>/dev/null)" = "$spub" ] && ok "--pubkey reads it" || bad "--pubkey reads it"
+    KRYFO_SUMS_KEY_PASS=$pass KRYFO_SUMS_PUB=$spub KRYFO_SUMS_KEY=$t/stick/s.key run "$d" 0.6.0 && ok "sums signed with it" || bad "sums signed with it"
+    KRYFO_SUMS_PUB=$spub run --check "$d" 0.6.0 && ok "its signature checks" || bad "its signature checks"
+    KRYFO_SUMS_KEY_PASS=wrong-passphrase-here KRYFO_SUMS_PUB=$spub KRYFO_SUMS_KEY=$t/stick/s.key run "$d" 0.6.0 && bad "a wrong passphrase signs" || ok "a wrong passphrase refused"
+  else
+    bad "key made: $(cat "$t/log")"
+  fi
   run "$d" 0.6.0 && ok "no key, no pin: sums unsigned" || bad "no key, no pin: sums unsigned"
   KRYFO_SUMS_PUB=$pub run "$d" 0.6.0 && bad "a pin and no key passes" || ok "a pin and no key refused"
   # the sums key the app pins gets a signature the go side reads (engine/sumsig)
