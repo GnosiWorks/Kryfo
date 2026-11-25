@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build !play
+//go:build !play && !android
 
 package main
 
@@ -23,12 +23,30 @@ import (
 // what a release tarball may unpack to at most
 var pcUpdateTarballMax int64 = 600 << 20
 
+// tests stand their own in
+var (
+	pcExchange = pcExchangeSys
+	pcRename   = os.Rename
+)
+
+// the mark in the old folder kept beside the new one: "new <version>" from
+// the swap, "tried <version>" once the new run has begun. the app's start
+// reads it (pc_update.dart)
+const pcMark = ".kryfo-update"
+
+// where the old folder waits until the new one has started cleanly
+func pcPrevious(dest string) string {
+	return filepath.Join(filepath.Dir(dest), "."+filepath.Base(dest)+".previous")
+}
+
 // linux: the checked tarball {"tarball","dest","version"} takes the place
 // of the folder kryfo runs from (dest), in one rename. "ok", or "error: "
 // with here (not linux), notkryfo (dest is not a kryfo folder), notwritable (its parent or
 // it cannot be written: the app sends the person to the download page),
 // tarball (not the release's shape) or the step that failed. the old
-// folder is gone after, and nothing is left beside it on a failure
+// folder stays beside it (pcPrevious, marked "new <version>") until the new
+// run has started; HaloPcUpdateBack puts it back. on a failure before the
+// swap nothing is left beside it
 //
 //export HaloPcUpdateSwap
 func HaloPcUpdateSwap(cReq *C.char) *C.char {
@@ -55,11 +73,22 @@ func pcUpdateSwap(req string) string {
 	if !pcWritable(parent) || !pcWritable(dest) {
 		return "error: notwritable"
 	}
+	prev := pcPrevious(dest)
+	// an earlier update's old folder, its new run long settled
+	if err := os.RemoveAll(prev); err != nil {
+		return "error: notwritable"
+	}
 	tmp, err := os.MkdirTemp(parent, "."+filepath.Base(dest)+".update-")
 	if err != nil {
 		return "error: notwritable"
 	}
-	defer os.RemoveAll(tmp)
+	// tmp holds the new copy, and the old one only when nothing else can
+	keep := false
+	defer func() {
+		if !keep {
+			os.RemoveAll(tmp)
+		}
+	}()
 	top, err := pcUntar(r.Tarball, tmp, r.Version)
 	if err != nil {
 		return "error: tarball"
@@ -80,19 +109,90 @@ func pcUpdateSwap(req string) string {
 		return "error: share"
 	}
 	if err := pcExchange(fresh, dest); err == nil {
-		// fresh now holds the old folder, and goes with tmp
-		return "ok"
+		// fresh now holds the old folder: it waits beside the new one
+		if err := pcRename(fresh, prev); err != nil {
+			// no place for it: the old folder back, the new one goes with tmp
+			if pcExchange(fresh, dest) == nil {
+				return "error: swap"
+			}
+			// dest runs the new version, tmp keeps the old: both stay
+			keep = true
+			return "error: swap"
+		}
+	} else {
+		// no exchange here: two renames. the old folder goes straight to
+		// prev, so tmp never holds the only copy
+		if err := pcRename(dest, prev); err != nil {
+			return "error: notwritable"
+		}
+		if err := pcRename(fresh, dest); err != nil {
+			pcRename(prev, dest)
+			return "error: swap"
+		}
 	}
-	// no exchange here: two renames, and the old one back on a failure
-	old := filepath.Join(tmp, "old")
-	if err := os.Rename(dest, old); err != nil {
-		return "error: notwritable"
-	}
-	if err := os.Rename(fresh, dest); err != nil {
-		os.Rename(old, dest)
-		return "error: swap"
-	}
+	// without the mark the new run takes prev for a settled leftover
+	os.WriteFile(filepath.Join(prev, pcMark), []byte("new "+r.Version+"\n"), 0o600)
+	pcSyncDir(parent)
 	return "ok"
+}
+
+// the new version did not start: the old folder {"dest"} back in its place
+// and the new one gone. "ok", or "error: " with bad request, noprevious
+// (nothing kept beside it) or swap
+//
+//export HaloPcUpdateBack
+func HaloPcUpdateBack(cReq *C.char) *C.char {
+	return C.CString(pcUpdateBack(goStr(cReq)))
+}
+
+func pcUpdateBack(req string) string {
+	if pcUpdateOS != "linux" {
+		return "error: here"
+	}
+	var r struct {
+		Dest string `json:"dest"`
+	}
+	if err := json.Unmarshal([]byte(req), &r); err != nil || !filepath.IsAbs(r.Dest) {
+		return "error: bad request"
+	}
+	dest := filepath.Clean(r.Dest)
+	prev := pcPrevious(dest)
+	if !pcIsKryfo(prev) {
+		return "error: noprevious"
+	}
+	parent := filepath.Dir(dest)
+	if err := pcExchange(prev, dest); err != nil {
+		tmp, err := os.MkdirTemp(parent, "."+filepath.Base(dest)+".back-")
+		if err != nil {
+			return "error: swap"
+		}
+		failed := filepath.Join(tmp, "failed")
+		if err := pcRename(dest, failed); err != nil {
+			os.Remove(tmp)
+			return "error: swap"
+		}
+		if err := pcRename(prev, dest); err != nil {
+			if pcRename(failed, dest) == nil {
+				os.Remove(tmp)
+			}
+			return "error: swap"
+		}
+		os.RemoveAll(tmp)
+	} else {
+		// prev now holds the version that did not start
+		os.RemoveAll(prev)
+	}
+	os.Remove(filepath.Join(dest, pcMark))
+	pcSyncDir(parent)
+	return "ok"
+}
+
+// a rename in dir made to last a power cut. best effort
+func pcSyncDir(dir string) {
+	if d, err := os.Open(dir); err == nil {
+		d.Sync()
+		d.Close()
+	}
 }
 
 // a folder kryfo runs from: its program, lib and data

@@ -98,6 +98,13 @@ abstract class PcUpdateHost {
 
   /// this process ends: on linux it becomes [exe]'s new run
   Future<void> quit({String? exe});
+
+  /// linux: whether the new copy at [exe] runs on this system at all (it
+  /// loads with its libraries and ends at once)
+  Future<bool> probe(String exe);
+
+  /// linux: the old folder kept beside {"dest"} back in its place
+  Future<String> back(Map<String, Object?> req);
 }
 
 /// "windows" or "linux" on a computer, null elsewhere
@@ -110,6 +117,32 @@ String? pcUpdateOs() {
 
 // a version whose download did not match: never fetched again
 const _refusedKey = 'kryfo.update.refusedFile';
+
+// a version that did not start on this linux: in the update folder, as the
+// start that swaps back has no prefs yet. the download page stays its way
+const _failedStart = 'failed-start';
+
+// the old folder kept beside the new one, and its mark (pcupdate_swap.go)
+String _previousOf(String dest) =>
+    p.join(p.dirname(dest), '.${p.basename(dest)}.previous');
+const _mark = '.kryfo-update';
+
+bool _didNotStart(String dir, String v) {
+  try {
+    return File(p.join(dir, _failedStart)).readAsStringSync().trim() == v;
+  } catch (_) {
+    return false;
+  }
+}
+
+void _noteNoStart(String dir, String v) {
+  try {
+    Directory(dir).createSync(recursive: true);
+    File(p.join(dir, _failedStart)).writeAsStringSync('$v\n', flush: true);
+  } catch (e) {
+    dlog('update: no note of the failed start (${e.runtimeType})');
+  }
+}
 
 /// how often a running fetch is asked how it goes
 const kPcPoll = Duration(seconds: 2);
@@ -213,6 +246,11 @@ class PcUpdater extends ChangeNotifier {
       _set(PcUpdatePhase.refused, v);
       return;
     }
+    // it did not start here once: the download page from now on
+    if (_didNotStart(dir, v)) {
+      _off = true;
+      return;
+    }
     // the version check's own gates: a quiet session, a wipe, no route
     if (quiet() || !notice.torUp()) return;
     if (!canInstall()) {
@@ -269,6 +307,12 @@ class PcUpdater extends ChangeNotifier {
       case 'failed' when s.why == 'hash' || s.why == 'sig':
         _timer?.cancel();
         await _refuse();
+      case 'failed' when s.why == 'none':
+        // the signed release has no file for this system (yet): the
+        // download page for this run, no refusal
+        _timer?.cancel();
+        _off = true;
+        _set(PcUpdatePhase.none, null);
       default:
         // tor, the net, a full disk: tried again later
         _timer?.cancel();
@@ -327,14 +371,21 @@ class PcUpdater extends ChangeNotifier {
       await host.quit();
       return PcInstallEnd.started;
     }
-    final r = await host.swap({
-      'tarball': s.path,
-      'dest': p.dirname(exe),
-      'version': v,
-    });
+    final dest = p.dirname(exe);
+    final r = await host.swap({'tarball': s.path, 'dest': dest, 'version': v});
     if (r == 'ok') {
-      await host.quit(exe: exe);
-      return PcInstallEnd.started;
+      if (await host.probe(exe)) {
+        await host.quit(exe: exe);
+        return PcInstallEnd.started;
+      }
+      // the new copy does not run on this system: the old folder back,
+      // and this version goes the download page's way
+      final b = await host.back({'dest': dest});
+      dlog('update: the new copy does not run here, back: $b');
+      _noteNoStart(dir, v);
+      _off = true;
+      _set(PcUpdatePhase.none, null);
+      return b == 'ok' ? PcInstallEnd.noFolder : PcInstallEnd.failed;
     }
     _set(PcUpdatePhase.ready, v);
     if (r == 'error: notwritable' || r == 'error: notkryfo') {
@@ -356,12 +407,89 @@ class PcUpdater extends ChangeNotifier {
   }
 }
 
+/// how a linux start after an update went
+enum PcStartEnd {
+  /// no update waiting to settle
+  none,
+
+  /// the new version's first run: it settles once a frame is drawn
+  trying,
+
+  /// the new version never started cleanly: the old folder is back, and
+  /// this process should become the old program's run
+  back,
+}
+
+/// linux, at the start: the old folder an update kept beside [exe]'s says
+/// how far the new version got. "new": this is its first run, marked as
+/// tried. "tried": it began once and never settled, so the old folder goes
+/// back. no mark: a leftover, it goes
+Future<PcStartEnd> pcUpdateAtStart({
+  required String exe,
+  required String dir,
+  required PcUpdateHost host,
+}) async {
+  final dest = p.dirname(exe);
+  final prev = _previousOf(dest);
+  if (!Directory(prev).existsSync()) return PcStartEnd.none;
+  final mark = File(p.join(prev, _mark));
+  var word = '';
+  try {
+    word = mark.readAsStringSync().trim();
+  } catch (_) {}
+  final parts = word.split(' ');
+  final v = parts.length == 2 ? parts[1] : '';
+  switch (parts.first) {
+    case 'new':
+      try {
+        mark.writeAsStringSync('tried $v\n', flush: true);
+      } catch (e) {
+        dlog('update: no mark of the try (${e.runtimeType})');
+        return PcStartEnd.none;
+      }
+      dlog('update: first run of $v');
+      return PcStartEnd.trying;
+    case 'tried':
+      final r = await host.back({'dest': dest});
+      dlog('update: $v never started cleanly, back: $r');
+      if (r != 'ok') return PcStartEnd.none;
+      _noteNoStart(dir, v);
+      return PcStartEnd.back;
+  }
+  unawaited(pcUpdateSettle(exe));
+  return PcStartEnd.none;
+}
+
+/// the new version started cleanly: the old folder beside it goes
+Future<void> pcUpdateSettle(String exe) async {
+  try {
+    await Directory(_previousOf(p.dirname(exe))).delete(recursive: true);
+  } catch (_) {}
+}
+
+/// windows' own powershell, never one found first in the app's folder
+@visibleForTesting
+String windowsPowerShell(Map<String, String> env) {
+  var root = env['SystemRoot'] ?? env['SYSTEMROOT'] ?? '';
+  // only a drive's path: anything else is no system folder
+  if (!RegExp(r'^[A-Za-z]:\\').hasMatch(root)) root = r'C:\Windows';
+  return p.windows.join(
+    root,
+    'System32',
+    'WindowsPowerShell',
+    'v1.0',
+    'powershell.exe',
+  );
+}
+
 /// windows: powershell waits for this process to end, runs the checked
 /// installer with its progress shown and no questions, then opens Kryfo
 /// again, also when the install did not finish
 List<String> windowsUpdateArgs(int pid, String setup, String exe) {
-  // a single-quoted powershell string holds anything but its own quote
-  String q(String s) => "'${s.replaceAll("'", "''")}'";
+  // a single-quoted powershell string holds anything but its quotes, and
+  // powershell takes the typographic ones for quotes too
+  String q(String s) =>
+      "'${s.replaceAllMapped(RegExp("['\u2018\u2019\u201A\u201B]"), (m) => '${m[0]}${m[0]}')}'";
   final tor = p.windows.join(p.windows.dirname(exe), 'tor', 'tor.exe');
   final script = [
     'try { Wait-Process -Id $pid -Timeout 120 -ErrorAction Stop } catch {}',
@@ -452,7 +580,7 @@ class SystemPcUpdateHost implements PcUpdateHost {
   Future<bool> startInstaller(String setup, String exe) async {
     try {
       await Process.start(
-        'powershell.exe',
+        windowsPowerShell(Platform.environment),
         windowsUpdateArgs(pid, setup, exe),
         mode: ProcessStartMode.detached,
       );
@@ -467,6 +595,35 @@ class SystemPcUpdateHost implements PcUpdateHost {
   Future<void> quit({String? exe}) async {
     await _desktop.invokeMethod<void>('updateQuit', {'exe': ?exe});
   }
+
+  @override
+  Future<bool> probe(String exe) async {
+    try {
+      final run = await Process.start(
+        exe,
+        const [],
+        environment: const {'KRYFO_UPDATE_PROBE': '1'},
+      );
+      unawaited(run.stdout.drain<void>());
+      final err = run.stderr.transform(utf8.decoder).join();
+      final code = await run.exitCode.timeout(
+        const Duration(seconds: 30),
+        onTimeout: () {
+          run.kill(ProcessSignal.sigkill);
+          return -1;
+        },
+      );
+      if (code != 0) dlog('update: probe $code ${(await err).trim()}');
+      return code == 0;
+    } catch (e) {
+      dlog('update: no probe (${e.runtimeType})');
+      return false;
+    }
+  }
+
+  @override
+  Future<String> back(Map<String, Object?> req) =>
+      _onIsolate('HaloPcUpdateBack', jsonEncode(req));
 }
 
 /// whether Update can work for the copy at [exe]: windows' installed copy

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build !play
+//go:build !play && !android
 
 package main
 
@@ -16,6 +16,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -270,4 +271,66 @@ func newVersionSite(t *testing.T) *httptest.Server {
 	}))
 	t.Cleanup(srv.Close)
 	return srv
+}
+
+// a part file that went bad on the disk is fetched again from zero once,
+// not refused for good
+func TestPcUpdateRefetchesABadPartOnce(t *testing.T) {
+	files, _ := pcRelease(t, "0.6.5", nil)
+	dir := t.TempDir()
+	size := len(files[pcExe])
+	os.WriteFile(filepath.Join(dir, pcExe+".part"), bytes.Repeat([]byte{'x'}, size), 0o600)
+	os.WriteFile(filepath.Join(dir, pcExe+".got"), []byte(strconv.Itoa(size)+"\n"), 0o600)
+	if r := pcStart(t, dir, "0.6.5", "0.6.4", "windows"); r != "ok" {
+		t.Fatal(r)
+	}
+	st := pcWait(t)
+	if st.State != "done" {
+		t.Fatalf("state %+v", st)
+	}
+	if got, _ := os.ReadFile(st.Path); !bytes.Equal(got, files[pcExe]) {
+		t.Fatal("not the release's installer")
+	}
+}
+
+// signed sums with no file for this system: nothing to fetch, not a refusal
+func TestPcUpdateNothingListedIsNoRefusal(t *testing.T) {
+	files, priv := pcRelease(t, "0.6.5", nil)
+	sums := sumsOf(map[string][]byte{"kryfo-0.6.5-windows-arm64-setup.exe": []byte("other")})
+	files["SHA256SUMS-windows"] = sums
+	files["SHA256SUMS-windows.sig"] = []byte(base64.StdEncoding.EncodeToString(
+		ed25519.Sign(priv, sumsig.Message("SHA256SUMS-windows", "0.6.5", sums))) + "\n")
+	dir := t.TempDir()
+	if r := pcStart(t, dir, "0.6.5", "0.6.4", "windows"); r != "ok" {
+		t.Fatal(r)
+	}
+	st := pcWait(t)
+	if st.State != "failed" || st.Why != "none" {
+		t.Fatalf("state %+v", st)
+	}
+	pcNothingKept(t, dir)
+}
+
+// the version file goes straight only from a computer
+func TestPcUpdateGetOnlyDirectOnAComputer(t *testing.T) {
+	srv := newVersionSite(t)
+	oldBase, oldDirect, oldTLS, oldOS := updateBase, pcUpdateDirectDial, shareFetchTLS, pcUpdateOS
+	t.Cleanup(func() {
+		updateBase, pcUpdateDirectDial, shareFetchTLS, pcUpdateOS = oldBase, oldDirect, oldTLS, oldOS
+		transportMode.Store(modePrivate)
+		updateResetClient()
+	})
+	updateBase = srv.URL + "/"
+	shareFetchTLS = srv.Client().Transport.(*http.Transport).TLSClientConfig
+	pcUpdateDirectDial = func(context.Context, string, string) (net.Conn, error) {
+		t.Error("went straight")
+		return nil, errors.New("no")
+	}
+	transportMode.Store(modeBalanced)
+	for _, sys := range []string{"android", "darwin"} {
+		pcUpdateOS = sys
+		if got := pcUpdateGet(srv.URL + "/version.json"); !strings.HasPrefix(got, "error") {
+			t.Fatalf("%s: %q", sys, got)
+		}
+	}
 }

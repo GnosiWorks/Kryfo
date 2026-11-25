@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build !play
+//go:build !play && !android
 
 package main
 
@@ -50,7 +50,8 @@ type pcUpdateState struct {
 	Done    int64  `json:"done"`
 	Total   int64  `json:"total"`
 	// tor, net, space, hash (no match with the signed sums), sig (sums not
-	// signed by the pinned key for this version)
+	// signed by the pinned key for this version), none (the signed sums list
+	// no file for this system: nothing to fetch, no refusal)
 	Why   string `json:"why,omitempty"`
 	Path  string `json:"path,omitempty"`
 	Sums  string `json:"sums,omitempty"`
@@ -181,11 +182,17 @@ func versionAfter(a, b string) bool {
 	return false
 }
 
-var errPcSig = errors.New("sig")
+var (
+	errPcSig  = errors.New("sig")
+	errPcNone = errors.New("none")
+)
 
 func pcUpdateWhy(err error) string {
 	if errors.Is(err, errPcSig) {
 		return "sig"
+	}
+	if errors.Is(err, errPcNone) {
+		return "none"
 	}
 	return shareWhy(err)
 }
@@ -274,7 +281,7 @@ func pcUpdateRun(ctx context.Context, pub ed25519.PublicKey, version, osName, di
 	}
 	asset, ok := pcAssetIn(list, osName, version)
 	if !ok {
-		return "", errPcSig
+		return "", errPcNone
 	}
 	pcUpdateSet(func(s *pcUpdateState) { s.Asset = asset })
 	sumsPath := filepath.Join(dir, name)
@@ -322,19 +329,27 @@ func pcUpdateRun(ctx context.Context, pub ed25519.PublicKey, version, osName, di
 	} else {
 		f.Ready = shareFetchReady
 	}
-	err = f.FetchPlain(ctx, url, size, part, got, func(done, total int64) {
-		pcUpdateSet(func(s *pcUpdateState) { s.Done, s.Total = done, total })
-	})
-	if err != nil {
-		// a cut download keeps its part for the next try
-		return "", err
-	}
-	if err := sumsig.Match(list, asset, part); err != nil {
+	// a part that went bad (the disk, a cut mid-chunk) is fetched once
+	// more from zero; only a second mismatch is a refusal
+	for try := 0; ; try++ {
+		err = f.FetchPlain(ctx, url, size, part, got, func(done, total int64) {
+			pcUpdateSet(func(s *pcUpdateState) { s.Done, s.Total = done, total })
+		})
+		if err != nil {
+			// a cut download keeps its part for the next try
+			return "", err
+		}
+		err = sumsig.Match(list, asset, part)
+		if err == nil {
+			break
+		}
 		drop()
-		if errors.Is(err, sumsig.ErrMismatch) {
+		if !errors.Is(err, sumsig.ErrMismatch) {
+			return "", err
+		}
+		if try > 0 {
 			return "", errShareHash
 		}
-		return "", err
 	}
 	os.Remove(got)
 	if err := os.Rename(part, final); err != nil {
@@ -394,6 +409,10 @@ func HaloPcUpdateGet(cUrl *C.char) *C.char {
 }
 
 func pcUpdateGet(url string) string {
+	// only a computer goes straight; anything else the phone's way
+	if pcUpdateOS != "windows" && pcUpdateOS != "linux" {
+		return updateGet(url)
+	}
 	route := pcRouteNow()
 	if !route.direct {
 		return updateGet(url)

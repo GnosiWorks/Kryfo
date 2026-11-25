@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build !play
+//go:build !play && !android
 
 package main
 
@@ -7,6 +7,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -77,11 +78,127 @@ func TestPcUpdateSwapsTheLinuxFolder(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dest, "share", "kryfo-0.6.4-linux-x64.tar.gz")); err == nil {
 		t.Error("old tarball kept")
 	}
-	// nothing left beside the folder
+	// the old folder waits beside it until the new one has started
+	pcOnlyPrevious(t, dest, "new 0.6.5")
+}
+
+// beside dest only the old folder, marked with [mark]
+func pcOnlyPrevious(t *testing.T, dest, mark string) {
+	t.Helper()
 	left, _ := os.ReadDir(filepath.Dir(dest))
-	if len(left) != 1 {
+	if len(left) != 2 {
 		t.Errorf("left beside it: %v", left)
 	}
+	prev := pcPrevious(dest)
+	if b, _ := os.ReadFile(filepath.Join(prev, "kryfo")); string(b) != "old kryfo" {
+		t.Errorf("old folder: %q", b)
+	}
+	if b, _ := os.ReadFile(filepath.Join(prev, pcMark)); strings.TrimSpace(string(b)) != mark {
+		t.Errorf("mark: %q", b)
+	}
+}
+
+// what an earlier update left is replaced, never added to
+func TestPcUpdateSwapReplacesAnEarlierPrevious(t *testing.T) {
+	dest := pcInstalled(t)
+	os.MkdirAll(filepath.Join(pcPrevious(dest), "lib"), 0o755)
+	os.WriteFile(filepath.Join(pcPrevious(dest), "kryfo"), []byte("older kryfo"), 0o755)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "ok" {
+		t.Fatal(r)
+	}
+	pcOnlyPrevious(t, dest, "new 0.6.5")
+}
+
+// a new version that does not start: the old folder comes back whole and
+// the new one goes
+func TestPcUpdateBackRestoresTheOldFolder(t *testing.T) {
+	for _, exchange := range []bool{true, false} {
+		if !exchange {
+			pcNoExchange(t)
+		}
+		dest := pcInstalled(t)
+		tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+		os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+		if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "ok" {
+			t.Fatal(r)
+		}
+		pcOnlyPrevious(t, dest, "new 0.6.5")
+		if r := pcUpdateBack(jsonStr(map[string]string{"dest": dest})); r != "ok" {
+			t.Fatalf("exchange %v: %s", exchange, r)
+		}
+		for n, want := range map[string]string{"kryfo": "old kryfo", "lib/libapp.so": "old lib", "share/kryfo-0.6.4-linux-x64.tar.gz": "old tar"} {
+			if b, _ := os.ReadFile(filepath.Join(dest, n)); string(b) != want {
+				t.Errorf("exchange %v: %s: %q", exchange, n, b)
+			}
+		}
+		if _, err := os.Stat(filepath.Join(dest, pcMark)); err == nil {
+			t.Errorf("exchange %v: the mark came along", exchange)
+		}
+		left, _ := os.ReadDir(filepath.Dir(dest))
+		if len(left) != 1 {
+			t.Errorf("exchange %v: left beside it: %v", exchange, left)
+		}
+	}
+}
+
+func TestPcUpdateBackNeedsAPrevious(t *testing.T) {
+	dest := pcInstalled(t)
+	if r := pcUpdateBack(jsonStr(map[string]string{"dest": dest})); r != "error: noprevious" {
+		t.Fatal(r)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dest, "kryfo")); string(b) != "old kryfo" {
+		t.Fatal("touched")
+	}
+	if r := pcUpdateBack(`{"dest":"relative"}`); r != "error: bad request" {
+		t.Fatal(r)
+	}
+}
+
+// no exchange on this filesystem: two renames, and the old folder kept
+func TestPcUpdateSwapWithoutExchange(t *testing.T) {
+	pcNoExchange(t)
+	dest := pcInstalled(t)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "ok" {
+		t.Fatal(r)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dest, "kryfo")); string(b) != "new kryfo" {
+		t.Fatalf("kryfo: %q", b)
+	}
+	pcOnlyPrevious(t, dest, "new 0.6.5")
+}
+
+// both renames failing never costs the only copy
+func TestPcUpdateSwapKeepsTheOldWhenRenamesFail(t *testing.T) {
+	pcNoExchange(t)
+	old := pcRename
+	t.Cleanup(func() { pcRename = old })
+	n := 0
+	pcRename = func(a, b string) error {
+		n++
+		if n == 1 {
+			return os.Rename(a, b)
+		}
+		return errors.New("disk said no")
+	}
+	dest := pcInstalled(t)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "error: swap" {
+		t.Fatal(r)
+	}
+	if b, _ := os.ReadFile(filepath.Join(pcPrevious(dest), "kryfo")); string(b) != "old kryfo" {
+		t.Fatalf("the old copy is gone: %q", b)
+	}
+}
+
+func pcNoExchange(t *testing.T) {
+	old := pcExchange
+	t.Cleanup(func() { pcExchange = old })
+	pcExchange = func(a, b string) error { return errors.New("no exchange") }
 }
 
 func TestPcUpdateSwapRefusesABadTarball(t *testing.T) {

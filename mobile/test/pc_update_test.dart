@@ -3,10 +3,12 @@
 // version, a refused one is never offered or fetched again, nothing
 // installs without Update, and Update checks again before anything runs
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:ed25519_edwards/ed25519_edwards.dart' as ed;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/desktop/pc_update.dart';
 import 'package:kryfo/l10n/l10n.dart';
@@ -59,6 +61,23 @@ class FakeHost implements PcUpdateHost {
 
   @override
   Future<void> quit({String? exe}) async => quits.add(exe);
+
+  bool probeOk = true;
+  String backAnswer = 'ok';
+  final probes = <String>[];
+  final backs = <Map<String, Object?>>[];
+
+  @override
+  Future<bool> probe(String exe) async {
+    probes.add(exe);
+    return probeOk;
+  }
+
+  @override
+  Future<String> back(Map<String, Object?> req) async {
+    backs.add(req);
+    return backAnswer;
+  }
 }
 
 const _done = PcFetchState(
@@ -110,11 +129,15 @@ void main() {
     pubKeyB64: base64.encode(k.publicKey.bytes),
   );
 
-  PcUpdater updater(UpdateNotice n, {String os = 'windows'}) => PcUpdater(
+  PcUpdater updater(
+    UpdateNotice n, {
+    String os = 'windows',
+    String dir = '/data/update',
+  }) => PcUpdater(
     notice: n,
     host: host,
     os: os,
-    dir: '/data/update',
+    dir: dir,
     exe: os == 'windows'
         ? r'C:\Users\a\AppData\Local\Programs\Kryfo\kryfo.exe'
         : '/home/a/.local/opt/kryfo/kryfo',
@@ -333,8 +356,123 @@ void main() {
       'dest': '/home/a/.local/opt/kryfo',
       'version': '0.6.5',
     });
+    // the new copy was asked whether it runs here before this one quit
+    expect(host.probes, ['/home/a/.local/opt/kryfo/kryfo']);
+    expect(host.backs, isEmpty);
     expect(host.quits, ['/home/a/.local/opt/kryfo/kryfo']);
     u.dispose();
+  });
+
+  test('linux: a new copy that cannot run goes back, the page stays', () async {
+    final dir = Directory.systemTemp.createTempSync('pcu');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final n = notice();
+    final u = updater(n, os: 'linux', dir: dir.path);
+    await n.check();
+    await pumpEventQueue();
+    host.state = _done;
+    await u.tick();
+    host.probeOk = false;
+    expect(await u.install(), PcInstallEnd.noFolder);
+    expect(host.backs.single, {'dest': '/home/a/.local/opt/kryfo'});
+    expect(host.quits, isEmpty);
+    expect(u.phase, PcUpdatePhase.none);
+    // this version is never fetched or swapped in again
+    final u2 = updater(n, os: 'linux', dir: dir.path);
+    await u2.poke();
+    expect(host.fetches, hasLength(1));
+    expect(u2.phase, PcUpdatePhase.none);
+    // and not refused: the plain card with the download page
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('kryfo.update.refusedFile'), isNull);
+    u.dispose();
+    u2.dispose();
+  });
+
+  test(
+    'signed sums with no file for this system: the page, no refusal',
+    () async {
+      final n = notice();
+      final u = updater(n);
+      await n.check();
+      await pumpEventQueue();
+      host.state = const PcFetchState(state: 'failed', why: 'none');
+      await u.tick();
+      expect(u.phase, PcUpdatePhase.none);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('kryfo.update.refusedFile'), isNull);
+      now = now.add(const Duration(hours: 3));
+      await u.poke();
+      expect(host.fetches, hasLength(1));
+      u.dispose();
+    },
+  );
+
+  group('the start after a linux update', () {
+    late Directory root;
+    late String exe;
+    late String prev;
+    late String upd;
+    setUp(() {
+      root = Directory.systemTemp.createTempSync('pcs');
+      exe = p.join(root.path, 'opt', 'kryfo', 'kryfo');
+      prev = p.join(root.path, 'opt', '.kryfo.previous');
+      upd = p.join(root.path, 'data', 'update');
+      File(exe).createSync(recursive: true);
+    });
+    tearDown(() => root.deleteSync(recursive: true));
+
+    void mark(String? word) {
+      File(p.join(prev, 'kryfo')).createSync(recursive: true);
+      if (word != null) {
+        File(p.join(prev, '.kryfo-update')).writeAsStringSync(word);
+      }
+    }
+
+    Future<PcStartEnd> start() =>
+        pcUpdateAtStart(exe: exe, dir: upd, host: host);
+
+    test('nothing kept beside: nothing to do', () async {
+      expect(await start(), PcStartEnd.none);
+      expect(host.backs, isEmpty);
+    });
+
+    test('the first run of the new version marks its try', () async {
+      mark('new 0.6.5\n');
+      expect(await start(), PcStartEnd.trying);
+      expect(
+        File(p.join(prev, '.kryfo-update')).readAsStringSync().trim(),
+        'tried 0.6.5',
+      );
+      expect(host.backs, isEmpty);
+      // started cleanly: the old folder goes
+      await pcUpdateSettle(exe);
+      expect(Directory(prev).existsSync(), isFalse);
+    });
+
+    test('a try that never started cleanly puts the old one back', () async {
+      mark('tried 0.6.5\n');
+      expect(await start(), PcStartEnd.back);
+      expect(host.backs.single, {'dest': p.dirname(exe)});
+      expect(
+        File(p.join(upd, 'failed-start')).readAsStringSync().trim(),
+        '0.6.5',
+      );
+    });
+
+    test('a swap back that fails starts the new one as it is', () async {
+      mark('tried 0.6.5\n');
+      host.backAnswer = 'error: swap';
+      expect(await start(), PcStartEnd.none);
+    });
+
+    test('an old folder with no mark is a leftover and goes', () async {
+      mark(null);
+      expect(await start(), PcStartEnd.none);
+      await pumpEventQueue();
+      expect(Directory(prev).existsSync(), isFalse);
+      expect(host.backs, isEmpty);
+    });
   });
 
   test('linux: a folder it cannot write sends to the page', () async {
@@ -374,6 +512,30 @@ void main() {
       greaterThan(s.indexOf('/SILENT')),
       reason: 'kryfo opens after the install',
     );
+  });
+
+  test('typographic quotes are doubled too, powershell by its full path', () {
+    final s = windowsUpdateArgs(
+      7,
+      'C:\\Users\\O\u2019Brien\\update\\setup.exe',
+      'C:\\Users\\O\u2018Brien\\Kryfo\\kryfo.exe',
+    ).last;
+    expect(s, contains('O\u2019\u2019Brien'));
+    expect(s, contains('O\u2018\u2018Brien'));
+    expect(
+      windowsPowerShell({'SystemRoot': r'C:\WINDOWS'}),
+      r'C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe',
+    );
+    for (final env in [
+      <String, String>{},
+      {'SystemRoot': r'.\evil'},
+      {'SystemRoot': ''},
+    ]) {
+      expect(
+        windowsPowerShell(env),
+        r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe',
+      );
+    }
   });
 
   test('only the installed windows copy and a writable linux folder', () {
