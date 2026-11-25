@@ -32,6 +32,7 @@ import 'package:kryfo/share_offline/app_file.dart';
 import 'package:kryfo/share_offline/share_api.dart' show kReleaseCert;
 import 'package:kryfo/transfers.dart';
 import 'package:kryfo/typing.dart' show takesAppFiles;
+import 'package:kryfo/wipe.dart' show haloWiping;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
 
@@ -42,6 +43,13 @@ const _x = 'calm-orbit-wren';
 
 class _Rows extends ArrivalRows {
   _Rows() : super(HaloContainer.everyday);
+  final mem = MemDb();
+  @override
+  Future<Database> open() async => mem;
+}
+
+class _VaultRows extends ArrivalRows {
+  _VaultRows() : super(HaloContainer.vault);
   final mem = MemDb();
   @override
   Future<Database> open() async => mem;
@@ -340,6 +348,47 @@ void main() {
     expect(eng.fetched, ['aa' * 16]);
     expect((await fetchOf(live.mem, 'a9'))?.state, kFetchPaused);
     expect(appFileOf('a9'), isNull);
+  });
+
+  test('hidden chats shut between two parts: the next one never starts',
+      () async {
+    final vault = _VaultRows()..person(_x, onion: 'o-$_x', xpub: 'x-$_x');
+    useDatabasesForTest(live, await Session.withVault(live, vault));
+    final at = await fetchPathIn(await HaloContainer.vault.mediaDir());
+    await vault.saveMessage(_x, 'in', '', msgUid: 'a12', filePath: '$at.apk');
+    await noteFetch(
+      vault.mem,
+      uid: 'a12',
+      sender: _x,
+      groupId: null,
+      wire: await appDrop('a12'),
+      backPair: true,
+      size: 6,
+      path: at,
+      now: DateTime.now().millisecondsSinceEpoch,
+      state: kFetchComing,
+    );
+    checker.ok.add(appJoinPathOf(at));
+    // shut after part 0's last byte, with no fetch under way to cancel
+    eng.during = (id) async {
+      if (id == 'aa' * 16) useDatabasesForTest(live, Session(live));
+    };
+    await app.fetchDropsInForTest(vault);
+    expect(eng.fetched, ['aa' * 16]);
+    expect(appFileOf('a12'), isNull);
+    expect(checker.asked, isEmpty);
+  });
+
+  test('a wipe between two parts: the next one never starts', () async {
+    await comes('a13');
+    await fetchState(live.mem, 'a13', kFetchComing);
+    addTearDown(() => haloWiping = false);
+    eng.during = (id) async {
+      if (id == 'aa' * 16) haloWiping = true;
+    };
+    await app.fetchDropsInForTest(live);
+    expect(eng.fetched, ['aa' * 16]);
+    expect(appFileOf('a13'), isNull);
   });
 
   test('taken back while a later part comes: that part stops, nothing is '

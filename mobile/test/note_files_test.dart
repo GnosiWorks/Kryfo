@@ -26,6 +26,7 @@ import 'package:kryfo/devices/device_send.dart';
 import 'package:kryfo/devices/device_state.dart';
 import 'package:kryfo/devices/device_store.dart' show deviceTables;
 import 'package:kryfo/devices/own_sync.dart';
+import 'package:kryfo/devices/own_unlink.dart' show kGoneItself;
 import 'package:kryfo/file_drop.dart';
 import 'package:kryfo/jpeg_strip.dart' show jpegHasExif;
 import 'package:kryfo/l10n/l10n.dart';
@@ -43,6 +44,8 @@ import 'package:kryfo/main.dart'
         ownSyncForTest,
         notesApp,
         notesSynced,
+        ownGoneHereForTest,
+        ownRemovedHereForTest,
         searchTables,
         session,
         useDatabasesForTest,
@@ -735,6 +738,26 @@ void main() {
       await ownNotesGoForTest();
       expect(mine.copies, hasLength(1));
       expect(await owed(), isEmpty);
+    }, skip: skip);
+
+    test('the last computer gone without the devices page: the notes say '
+        'they stay here at once', () async {
+      Future<void> settle() =>
+          Future<void>.delayed(const Duration(milliseconds: 50));
+      // it unlinked itself, or went unused: the phone's removal finished
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      expect(await notesShared(), isTrue);
+      mine.to = [];
+      ownRemovedHereForTest(['u4'], kGoneItself);
+      await settle();
+      expect(notesSynced.value, isFalse);
+      // on a linked device: removed on another one
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      expect(await notesShared(), isTrue);
+      mine.to = [];
+      await ownGoneHereForTest(0, [(id: 4, key: 'k4', reg: 1)]);
+      await settle();
+      expect(notesSynced.value, isFalse);
     }, skip: skip);
   });
 

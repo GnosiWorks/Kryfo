@@ -10,7 +10,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/l10n/dates.dart';
 import 'package:kryfo/l10n/l10n.dart';
-import 'package:kryfo/main.dart' show HaloDb, useDatabasesForTest;
+import 'package:kryfo/devices/device_send.dart';
+import 'package:kryfo/devices/device_state.dart';
+import 'package:kryfo/devices/own_sync.dart';
+import 'package:kryfo/main.dart'
+    show
+        AppState,
+        HaloDb,
+        notesSyncedRead,
+        ownApplyForTest,
+        ownSyncForTest,
+        useDatabasesForTest;
 import 'package:kryfo/screens/notes_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/theme.dart';
@@ -28,6 +38,32 @@ class _Db implements HaloDb {
   @override
   dynamic noSuchMethod(Invocation i) =>
       throw UnimplementedError('the stand-in was asked for ${i.memberName}');
+}
+
+class _NoState implements DeviceState {
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class _NoSend implements DeviceSend {
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+// own sync with my devices [to], nothing sent
+class _Mine extends OwnSync {
+  _Mine()
+    : super(
+        state: _NoState(),
+        db: () async => throw StateError('no own rows here'),
+        send: _NoSend(),
+        me: (_) async => null,
+        apply: ownApplyForTest,
+      );
+  List<OwnPeer> to = [(id: 4, key: 'k4', reg: 1)];
+
+  @override
+  Future<List<OwnPeer>> others(int ident) async => to;
 }
 
 final _theme = buildHaloTheme();
@@ -452,6 +488,26 @@ void main() {
     for (final text in ['123', '12:30', '!!!']) {
       expect(find.text(text), findsOneWidget);
     }
+    await _drain(t);
+  });
+
+  testWidgets('the page says the notes stay here as soon as the last device '
+      'went, wherever it was removed', (t) async {
+    _phone(t);
+    AppState();
+    final mine = _Mine();
+    ownSyncForTest(mine);
+    addTearDown(() => ownSyncForTest(null));
+    db.notes = [_note('one note', _now)];
+    await t.pumpWidget(_framed());
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text(l10n.notesSyncedWithDevices), findsOneWidget);
+    // removed elsewhere, or it unlinked itself: the line is read again
+    mine.to = [];
+    await notesSyncedRead();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text(l10n.notesSyncedWithDevices), findsNothing);
+    expect(find.text(l10n.notesOnlyOnThisPhoneShown), findsOneWidget);
     await _drain(t);
   });
 }

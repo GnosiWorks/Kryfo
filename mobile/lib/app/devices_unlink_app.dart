@@ -53,12 +53,7 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     },
     historyEnd: _historyUnlinked,
     allowed: () => _ownSends && !linkedRole,
-    // the push book lets the removed devices' addresses go at its next round
-    // and with the last device gone no answer waits for its chat to open
-    removed: (_, _) {
-      _madeApp?._helperSoon();
-      unawaited(_madeApp?.answersUnseenGo());
-    },
+    removed: _ownRemovedHere,
   );
   recv.ownLeft = (ident, device, key, why) async =>
       _ownUnlink?.left(ident, device, key);
@@ -68,21 +63,7 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     if (linkedRole) _linkRemovedNow();
     unawaited(_linkedEnds(LinkedEnd.removed));
   };
-  recv.ownGoneHere = (ident, gone) async {
-    final db = await live.open();
-    final uids = await ownDevicesWithKeys(db, ident, [
-      for (final g in gone) (id: g.id, key: g.key),
-    ]);
-    if (uids.isEmpty) return;
-    await markOwnDevicesGone(
-      db,
-      uids,
-      why: kGoneRemoved,
-      at: DateTime.now().millisecondsSinceEpoch,
-      notice: true,
-    );
-    await readLinkNotices(db);
-  };
+  recv.ownGoneHere = _ownGoneHere;
   recv.alarms.listen((a) {
     if (a.kind != 'unknown_device') return;
     unawaited(() async {
@@ -125,6 +106,45 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     }());
   }
 }
+
+// a removal finished on the phone, whichever way it came: the devices page,
+// a device that unlinked itself, one unused. the push book lets the removed
+// devices' addresses go at its next round and with the last device gone no
+// answer waits for its chat to open
+void _ownRemovedHere(List<String> uids, String why) {
+  _madeApp?._helperSoon();
+  unawaited(_madeApp?.answersUnseenGo());
+}
+
+// a linked device: my devices [gone] left my list, removed on another one
+Future<void> _ownGoneHere(
+  int ident,
+  List<({int id, String key, int reg})> gone,
+) async {
+  final db = await live.open();
+  final uids = await ownDevicesWithKeys(db, ident, [
+    for (final g in gone) (id: g.id, key: g.key),
+  ]);
+  if (uids.isEmpty) return;
+  await markOwnDevicesGone(
+    db,
+    uids,
+    why: kGoneRemoved,
+    at: DateTime.now().millisecondsSinceEpoch,
+    notice: true,
+  );
+  await readLinkNotices(db);
+}
+
+@visibleForTesting
+void ownRemovedHereForTest(List<String> uids, String why) =>
+    _ownRemovedHere(uids, why);
+
+@visibleForTesting
+Future<void> ownGoneHereForTest(
+  int ident,
+  List<({int id, String key, int reg})> gone,
+) => _ownGoneHere(ident, gone);
 
 // the phone's time in touch with a relay since the last tick counts for
 // every device; one past 30 days of it is removed, from the everyday side

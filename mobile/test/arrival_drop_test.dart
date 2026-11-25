@@ -395,6 +395,47 @@ void main() {
         );
       });
 
+      // the hidden chats shut and the phone off wi-fi at the same moment:
+      // nothing is filed into the shut vault, the row waits for its open
+      group('set to wi-fi, shut as the phone leaves wi-fi', () {
+        setUp(() async {
+          containerOpened!(HaloContainer.everyday.id, '', 'k' * 64);
+          containerOpened!(HaloContainer.vault.id, '_k3', 'v' * 64);
+          await saveAutoGet(
+            GetKind.video,
+            AutoGet.wifi,
+            HaloContainer.everyday,
+          );
+        });
+
+        void shut() => useDatabasesForTest(live, Session(live));
+
+        test('before its fetch: nothing lands in the shut vault', () async {
+          await kept('hs1', sum: _sum7);
+          unmeteredNow = () async {
+            shut();
+            return false;
+          };
+          await app.fetchDropsInForTest(vault);
+          expect(eng.fetched, isEmpty);
+          expect(vault.msg('hs1'), isNull);
+          expect((await fetchOf(vault.mem, 'hs1'))!.state, kFetchWaiting);
+        });
+
+        test('cut part way: nothing lands in the shut vault', () async {
+          await kept('hs2', sum: _sum7);
+          eng.answer = 'error: net';
+          eng.during = () async {
+            unmeteredNow = () async => false;
+            shut();
+          };
+          await app.fetchDropsInForTest(vault);
+          expect(eng.fetched, hasLength(1));
+          expect(vault.msg('hs2'), isNull);
+          expect((await fetchOf(vault.mem, 'hs2'))!.state, kFetchWaiting);
+        });
+      });
+
       test('file whose seal has no key that moment is kept sealed for the '
           'next pass', () async {
         final f = await kept('h3', sum: _sum7);
