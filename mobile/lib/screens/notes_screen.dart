@@ -182,6 +182,8 @@ class _NotesScreenState extends State<NotesScreen> {
     super.initState();
     _load();
     notesMoved.addListener(_load);
+    // a device linked or removed anywhere: the line follows
+    notesSynced.addListener(_readShared);
     _tray.addListener(_trayMoved);
     _readShared();
     SharedPreferences.getInstance().then((p) {
@@ -265,6 +267,7 @@ class _NotesScreenState extends State<NotesScreen> {
   @override
   void dispose() {
     notesMoved.removeListener(_load);
+    notesSynced.removeListener(_readShared);
     // the row stays with the notes for their next opening
     _tray.removeListener(_trayMoved);
     _input.dispose();

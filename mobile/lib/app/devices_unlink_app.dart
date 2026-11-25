@@ -110,30 +110,36 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
 // a removal finished on the phone, whichever way it came: the devices page,
 // a device that unlinked itself, one unused. the push book lets the removed
 // devices' addresses go at its next round and with the last device gone no
-// answer waits for its chat to open
+// answer waits for its chat to open. note to self's line is read again
 void _ownRemovedHere(List<String> uids, String why) {
   _madeApp?._helperSoon();
   unawaited(_madeApp?.answersUnseenGo());
+  unawaited(notesSyncedRead());
 }
 
-// a linked device: my devices [gone] left my list, removed on another one
+// a linked device: my devices [gone] left my list, removed on another one.
+// note to self's line is read again
 Future<void> _ownGoneHere(
   int ident,
   List<({int id, String key, int reg})> gone,
 ) async {
-  final db = await live.open();
-  final uids = await ownDevicesWithKeys(db, ident, [
-    for (final g in gone) (id: g.id, key: g.key),
-  ]);
-  if (uids.isEmpty) return;
-  await markOwnDevicesGone(
-    db,
-    uids,
-    why: kGoneRemoved,
-    at: DateTime.now().millisecondsSinceEpoch,
-    notice: true,
-  );
-  await readLinkNotices(db);
+  try {
+    final db = await live.open();
+    final uids = await ownDevicesWithKeys(db, ident, [
+      for (final g in gone) (id: g.id, key: g.key),
+    ]);
+    if (uids.isEmpty) return;
+    await markOwnDevicesGone(
+      db,
+      uids,
+      why: kGoneRemoved,
+      at: DateTime.now().millisecondsSinceEpoch,
+      notice: true,
+    );
+    await readLinkNotices(db);
+  } finally {
+    unawaited(notesSyncedRead());
+  }
 }
 
 @visibleForTesting
