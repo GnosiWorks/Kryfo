@@ -9,6 +9,7 @@ project(runner LANGUAGES CXX)
 add_executable(${BINARY_NAME} WIN32
   "flutter_window.cpp"
   "kryfo_audio.cpp"
+  "kryfo_capture.cpp"
   "kryfo_tray.cpp"
   "kryfo_win.cpp"
   "main.cpp"
