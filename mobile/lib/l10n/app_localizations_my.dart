@@ -13018,4 +13018,27 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'သင့်စက်များနှင့် ချိန်ကိုက်ထားသည်';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version အသင့်ဖြစ်ပါပြီ';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'ဒေါင်းလုဒ်ဆွဲပြီး စစ်ဆေးပြီးပါပြီ။ အပ်ဒိတ်လုပ်ရန် Kryfo ပြန်စပါမည်။';
+
+  @override
+  String get pcUpdateNow => 'အပ်ဒိတ်လုပ်ရန်';
+
+  @override
+  String get pcUpdateLater => 'နောက်မှ';
+
+  @override
+  String get pcUpdateRefused => 'ဤဒေါင်းလုဒ်သည် လက်မှတ်ထိုးထားသော ထုတ်ဝေမှုနှင့် မကိုက်ညီသဖြင့် ဘာမှ မထည့်သွင်းခဲ့ပါ။ Kryfo ကို ဒေါင်းလုဒ်စာမျက်နှာမှ ရယူပါ။';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo သည် ဤနေရာတွင် ၎င်း၏ဖိုင်တွဲကို အပ်ဒိတ်မလုပ်နိုင်ပါ။ ဗားရှင်းအသစ်ကို ဒေါင်းလုဒ်စာမျက်နှာတွင် ရနိုင်ပါသည်။';
+
+  @override
+  String get pcUpdateCouldNotStart => 'အပ်ဒိတ်ကို မစတင်နိုင်ပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။';
 }

@@ -13008,4 +13008,27 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'Tersinkron dengan perangkatmu';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version siap';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'Sudah diunduh dan diperiksa. Kryfo dimulai ulang untuk memperbarui.';
+
+  @override
+  String get pcUpdateNow => 'Perbarui';
+
+  @override
+  String get pcUpdateLater => 'Nanti';
+
+  @override
+  String get pcUpdateRefused => 'Unduhan ini tidak cocok dengan rilis yang ditandatangani, jadi tidak ada yang dipasang. Dapatkan Kryfo dari halaman unduhan.';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo tidak bisa memperbarui foldernya sendiri di sini. Halaman unduhan punya versi barunya.';
+
+  @override
+  String get pcUpdateCouldNotStart => 'Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi.';
 }

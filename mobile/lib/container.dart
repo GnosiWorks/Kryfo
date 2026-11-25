@@ -722,6 +722,8 @@ const deviceKeys = {
   'gpush_offer',
   'kryfo.update.checked',
   'kryfo.update.latest',
+  // a computer's refused download: the release's, not an identity's
+  'kryfo.update.refusedFile',
   // plain notifications and the line after an icon switch: the icon is the
   // phone's, so what goes with it is too
   'notif_plain',

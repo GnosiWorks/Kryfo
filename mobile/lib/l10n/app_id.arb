@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "Tautkan hanya komputer milikmu yang ada di depanmu. Siapa pun yang kamu tautkan bisa membaca dan mengirim semua pesanmu.",
   "devicesNewComputerNotice": "Komputer baru tertaut",
   "devicesNewComputerShade": "Komputer ini bisa membaca dan mengirim pesanmu. Kalau bukan milikmu, buka Kryfo dan hapus.",
-  "notesSyncedWithDevices": "Tersinkron dengan perangkatmu"
+  "notesSyncedWithDevices": "Tersinkron dengan perangkatmu",
+  "pcUpdateReadyTitle": "Kryfo {version} siap",
+  "pcUpdateReadyLine": "Sudah diunduh dan diperiksa. Kryfo dimulai ulang untuk memperbarui.",
+  "pcUpdateNow": "Perbarui",
+  "pcUpdateLater": "Nanti",
+  "pcUpdateRefused": "Unduhan ini tidak cocok dengan rilis yang ditandatangani, jadi tidak ada yang dipasang. Dapatkan Kryfo dari halaman unduhan.",
+  "pcUpdateNoFolder": "Kryfo tidak bisa memperbarui foldernya sendiri di sini. Halaman unduhan punya versi barunya.",
+  "pcUpdateCouldNotStart": "Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi."
 }

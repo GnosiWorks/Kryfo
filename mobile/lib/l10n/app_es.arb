@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "Vincula solo un ordenador que sea tuyo y que tengas delante. Quien vincules podrá leer y enviar todos tus mensajes.",
   "devicesNewComputerNotice": "Nuevo ordenador vinculado",
   "devicesNewComputerShade": "Puede leer y enviar tus mensajes. Si no es tuyo, abre Kryfo y quítalo.",
-  "notesSyncedWithDevices": "Sincronizado con tus dispositivos"
+  "notesSyncedWithDevices": "Sincronizado con tus dispositivos",
+  "pcUpdateReadyTitle": "Kryfo {version} está listo",
+  "pcUpdateReadyLine": "Descargado y comprobado. Kryfo se reinicia para actualizarse.",
+  "pcUpdateNow": "Actualizar",
+  "pcUpdateLater": "Más tarde",
+  "pcUpdateRefused": "Esta descarga no coincidía con la versión firmada, así que no se instaló nada. Consigue Kryfo en la página de descarga.",
+  "pcUpdateNoFolder": "Kryfo no puede actualizar su propia carpeta aquí. La página de descarga tiene la nueva versión.",
+  "pcUpdateCouldNotStart": "No se pudo iniciar la actualización. Inténtalo de nuevo en un momento."
 }

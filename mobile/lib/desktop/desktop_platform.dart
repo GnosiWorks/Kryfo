@@ -176,6 +176,7 @@ class DesktopHost {
     this.exit = _exit,
     this.relaunch = _relaunch,
     this.relaunchLink = _relaunchLink,
+    this.relaunchAt = _relaunchAt,
     this.destroyKeys,
     this.systemUptime = systemUptimeMs,
   });
@@ -189,6 +190,9 @@ class DesktopHost {
 
   /// a new run after a wipe for a link: it opens onboarding's link at once
   final Future<void> Function() relaunchLink;
+
+  /// a new run of the program at a path: an update's new folder
+  final Future<void> Function(String exe) relaunchAt;
 
   /// the vault overwritten before the folder goes
   void Function()? destroyKeys;
@@ -228,6 +232,13 @@ class DesktopHost {
       // a link asked of an earlier run is never asked again
       environment: const {kLinkNextEnv: ''},
     );
+  }
+
+  // the program at [exe] as this run's next: the same process on linux
+  static Future<void> _relaunchAt(String exe) async {
+    trace('reopen after update');
+    if (!Platform.isWindows) execSelf(exe);
+    await Process.start(exe, const [], mode: ProcessStartMode.detached);
   }
 
   // the same, with the link asked of the new run
@@ -349,6 +360,14 @@ Map<String, DesktopAnswer> desktopAnswers(
       case 'reopen':
         host.beforeExit?.call();
         await host.relaunch();
+        host.exit(0);
+        return null;
+      // the update: windows' installer waits for this process to end; on
+      // linux the new folder's program takes its place
+      case 'updateQuit':
+        final exe = (c.arguments as Map?)?['exe'];
+        host.beforeExit?.call();
+        if (exe is String && exe.isNotEmpty) await host.relaunchAt(exe);
         host.exit(0);
         return null;
       case 'wipe':

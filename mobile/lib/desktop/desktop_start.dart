@@ -44,6 +44,13 @@ import 'desktop_trace.dart';
 import 'desktop_platform.dart';
 import 'desktop_run.dart';
 import 'desktop_posix.dart';
+import 'pc_update.dart'
+    show
+        PcStartEnd,
+        SystemPcUpdateHost,
+        pcUpdateAtStart,
+        pcUpdateOs,
+        pcUpdateSettle;
 import 'desktop_prefs.dart';
 import 'desktop_toasts.dart';
 import 'desktop_vault.dart';
@@ -324,6 +331,27 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
     WidgetsFlutterBinding.ensureInitialized();
     deskRunApp(DesktopStopApp(stop: stop));
     return;
+  }
+  // linux after an update: the new version settles once it has drawn, or
+  // the old one comes back when it never got that far
+  if (pcUpdateOs() == 'linux') {
+    final exe = Platform.resolvedExecutable;
+    final updates = SystemPcUpdateHost();
+    final end = await pcUpdateAtStart(
+      exe: exe,
+      dir: p.join(root, 'update'),
+      host: updates,
+    );
+    if (end == PcStartEnd.back) {
+      execSelf(exe);
+      await Process.start(exe, const [], mode: ProcessStartMode.detached);
+      exit(0);
+    }
+    if (end == PcStartEnd.trying) {
+      WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback(
+        (_) => unawaited(pcUpdateSettle(exe, updates)),
+      );
+    }
   }
   // a run a wipe for a link started opens the link at once
   deskLinkAtStart = linkAsked(root, Platform.environment);

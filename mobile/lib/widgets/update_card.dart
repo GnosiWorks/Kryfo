@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the update card over the chat list: a newer Kryfo is on the site. a tap
 // opens the download page, the cross puts it away until the next version.
-// nothing is downloaded or installed from here
+// on a computer whose update was fetched and checked, Update / Later
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../desktop/desktop_mode.dart' show onDesktop;
+import '../desktop/pc_update.dart';
 import '../l10n/app_locale.dart' show currentLanguage;
 import '../l10n/l10n.dart';
 import '../main.dart' show appState;
@@ -15,6 +16,7 @@ import '../open_outside.dart';
 import '../theme.dart';
 import '../update_check.dart';
 import 'chat_parts.dart' show GrowSwap;
+import 'halo_buttons.dart';
 import 'motion.dart' show motionStill;
 import 'press_scale.dart';
 
@@ -22,11 +24,16 @@ class UpdateCard extends StatelessWidget {
   final String version;
   final VoidCallback onOpen;
   final VoidCallback onDismiss;
+
+  /// the line under the title, when not the usual one: a computer's
+  /// refused download says so here
+  final String? line;
   const UpdateCard({
     super.key,
     required this.version,
     required this.onOpen,
     required this.onDismiss,
+    this.line,
   });
 
   @override
@@ -47,7 +54,8 @@ class UpdateCard extends StatelessWidget {
         children: [
           Expanded(
             child: PressScale(
-              label: '${l10n.updateAvailable}. ${l10n.updateReady(version)}',
+              label:
+                  '${l10n.updateAvailable}. ${line ?? l10n.updateReady(version)}',
               scale: 0.98,
               onTap: onOpen,
               child: ExcludeSemantics(
@@ -71,7 +79,7 @@ class UpdateCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              l10n.updateReady(version),
+                              line ?? l10n.updateReady(version),
                               style: HaloType.sans(
                                 size: 13,
                                 color: HaloColors.warm,
@@ -226,12 +234,15 @@ class UpdateHint extends StatefulWidget {
 
 class _UpdateHintState extends State<UpdateHint> with WidgetsBindingObserver {
   late final UpdateNotice _n = updateNotice;
+  // a computer's own updater, none on a phone
+  late final PcUpdater? _u = pcUpdater;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _n.addListener(_changed);
+    _u?.addListener(_changed);
     appState.addListener(_poke);
     _poke();
   }
@@ -240,6 +251,7 @@ class _UpdateHintState extends State<UpdateHint> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _n.removeListener(_changed);
+    _u?.removeListener(_changed);
     appState.removeListener(_poke);
     super.dispose();
   }
@@ -253,21 +265,151 @@ class _UpdateHintState extends State<UpdateHint> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  void _poke() => unawaited(_n.check());
+  // tor up, the app back: the check, and the computer's fetch it may need
+  void _poke() {
+    unawaited(_n.check());
+    unawaited(_u?.poke());
+  }
+
+  Future<void> _install(PcUpdater u) async {
+    final end = await u.install();
+    if (!mounted) return;
+    switch (end) {
+      case PcInstallEnd.started:
+        return;
+      case PcInstallEnd.refused:
+        showHaloToast(context, l10n.pcUpdateRefused);
+      case PcInstallEnd.noFolder:
+        showHaloToast(context, l10n.pcUpdateNoFolder);
+        await openDownloadPage(context);
+      case PcInstallEnd.failed:
+        showHaloToast(context, l10n.pcUpdateCouldNotStart);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final v = _n.shown;
+    final u = _u;
+    final ph = u?.phase;
+    final ready =
+        u != null &&
+        !u.later &&
+        v != null &&
+        u.version == v &&
+        (ph == PcUpdatePhase.ready || ph == PcUpdatePhase.installing);
     return GrowSwap(
       alignment: Alignment.topCenter,
       child: v == null
           ? const SizedBox(key: ValueKey('no-update'), width: 1)
+          : ready
+          ? PcUpdateCard(
+              key: ValueKey('pc-update-$v'),
+              version: v,
+              busy: ph == PcUpdatePhase.installing,
+              onUpdate: () => unawaited(_install(u)),
+              onLater: u.putOff,
+            )
           : UpdateCard(
               key: ValueKey('update-$v'),
               version: v,
+              line: ph == PcUpdatePhase.refused && u?.version == v
+                  ? l10n.pcUpdateRefused
+                  : null,
               onOpen: () => openDownloadPage(context),
               onDismiss: _n.dismiss,
             ),
+    );
+  }
+}
+
+/// a computer's update, fetched and checked: Update quits Kryfo, installs
+/// it and opens it again; Later puts the card away until the next start
+class PcUpdateCard extends StatelessWidget {
+  final String version;
+  final bool busy;
+  final VoidCallback onUpdate;
+  final VoidCallback onLater;
+  const PcUpdateCard({
+    super.key,
+    required this.version,
+    required this.onUpdate,
+    required this.onLater,
+    this.busy = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tint = HaloColors.green;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [tint.withValues(alpha: 0.16), tint.withValues(alpha: 0.05)],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tint.withValues(alpha: 0.32)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MergeSemantics(
+            child: Row(
+              children: [
+                UpdateMark(color: tint),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.pcUpdateReadyTitle(version),
+                        style: HaloType.sans(
+                          size: 14.5,
+                          weight: FontWeight.w600,
+                          color: HaloColors.text,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        l10n.pcUpdateReadyLine,
+                        style: HaloType.sans(
+                          size: 13,
+                          color: HaloColors.warm,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: HaloGhostButton(
+                  label: l10n.pcUpdateLater,
+                  quiet: true,
+                  onTap: busy ? null : onLater,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: HaloPrimaryButton(
+                  label: l10n.pcUpdateNow,
+                  busy: busy,
+                  onTap: onUpdate,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "صرف وہی کمپیوٹر منسلک کریں جو آپ کا ہو اور آپ کے سامنے ہو۔ جسے بھی آپ منسلک کریں گے وہ آپ کے سب پیغامات پڑھ اور بھیج سکے گا۔",
   "devicesNewComputerNotice": "نیا کمپیوٹر منسلک ہوا",
   "devicesNewComputerShade": "یہ آپ کے پیغامات پڑھ اور بھیج سکتا ہے۔ اگر یہ آپ کا نہیں تو Kryfo کھول کر اسے ہٹا دیں۔",
-  "notesSyncedWithDevices": "آپ کی ڈیوائسز کے ساتھ ہم آہنگ"
+  "notesSyncedWithDevices": "آپ کی ڈیوائسز کے ساتھ ہم آہنگ",
+  "pcUpdateReadyTitle": "Kryfo {version} تیار ہے",
+  "pcUpdateReadyLine": "ڈاؤن لوڈ اور جانچ ہو گئی۔ اپ ڈیٹ کے لیے Kryfo دوبارہ شروع ہوگا۔",
+  "pcUpdateNow": "اپ ڈیٹ کریں",
+  "pcUpdateLater": "بعد میں",
+  "pcUpdateRefused": "یہ ڈاؤن لوڈ دستخط شدہ ریلیز سے میل نہیں کھاتا تھا، اس لیے کچھ انسٹال نہیں ہوا۔ Kryfo ڈاؤن لوڈ صفحے سے حاصل کریں۔",
+  "pcUpdateNoFolder": "Kryfo یہاں اپنا فولڈر اپ ڈیٹ نہیں کر سکتا۔ نیا ورژن ڈاؤن لوڈ صفحے پر ہے۔",
+  "pcUpdateCouldNotStart": "اپ ڈیٹ شروع نہیں ہو سکی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔"
 }

@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "শুধু আপনার নিজের এবং আপনার সামনে থাকা কম্পিউটারই লিংক করুন। যাকে লিংক করবেন সে আপনার সব মেসেজ পড়তে ও পাঠাতে পারবে।",
   "devicesNewComputerNotice": "নতুন কম্পিউটার লিংক হয়েছে",
   "devicesNewComputerShade": "এটি আপনার মেসেজ পড়তে ও পাঠাতে পারে। এটি আপনার না হলে Kryfo খুলে সরিয়ে দিন।",
-  "notesSyncedWithDevices": "আপনার ডিভাইসগুলোর সাথে সিঙ্ক করা"
+  "notesSyncedWithDevices": "আপনার ডিভাইসগুলোর সাথে সিঙ্ক করা",
+  "pcUpdateReadyTitle": "Kryfo {version} প্রস্তুত",
+  "pcUpdateReadyLine": "ডাউনলোড ও যাচাই হয়েছে। আপডেট করতে Kryfo আবার চালু হবে।",
+  "pcUpdateNow": "আপডেট করুন",
+  "pcUpdateLater": "পরে",
+  "pcUpdateRefused": "এই ডাউনলোড স্বাক্ষরিত রিলিজের সঙ্গে মেলেনি, তাই কিছুই ইনস্টল হয়নি। ডাউনলোড পেজ থেকে Kryfo নিন।",
+  "pcUpdateNoFolder": "Kryfo এখানে নিজের ফোল্ডার আপডেট করতে পারে না। নতুন সংস্করণ ডাউনলোড পেজে আছে।",
+  "pcUpdateCouldNotStart": "আপডেট শুরু করা যায়নি। একটু পরে আবার চেষ্টা করুন।"
 }

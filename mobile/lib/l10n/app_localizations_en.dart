@@ -13078,4 +13078,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'Synced with your devices';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version is ready';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'Downloaded and checked. Kryfo restarts to update.';
+
+  @override
+  String get pcUpdateNow => 'Update';
+
+  @override
+  String get pcUpdateLater => 'Later';
+
+  @override
+  String get pcUpdateRefused => 'This download didn\'t match the signed release, so nothing was installed. Get Kryfo from the download page.';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo can\'t update its own folder here. The download page has the new version.';
+
+  @override
+  String get pcUpdateCouldNotStart => 'Couldn\'t start the update. Try again in a moment.';
 }

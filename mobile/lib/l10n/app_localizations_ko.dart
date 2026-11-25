@@ -13012,4 +13012,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => '내 기기와 동기화됨';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version 준비 완료';
+  }
+
+  @override
+  String get pcUpdateReadyLine => '다운로드하고 확인했어요. 업데이트하려면 Kryfo가 다시 시작돼요.';
+
+  @override
+  String get pcUpdateNow => '업데이트';
+
+  @override
+  String get pcUpdateLater => '나중에';
+
+  @override
+  String get pcUpdateRefused => '이 다운로드가 서명된 릴리스와 일치하지 않아 아무것도 설치하지 않았어요. 다운로드 페이지에서 Kryfo를 받으세요.';
+
+  @override
+  String get pcUpdateNoFolder => '여기서는 Kryfo가 자기 폴더를 업데이트할 수 없어요. 새 버전은 다운로드 페이지에 있어요.';
+
+  @override
+  String get pcUpdateCouldNotStart => '업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요.';
 }

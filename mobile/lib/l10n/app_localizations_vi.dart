@@ -13008,4 +13008,27 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'Đã đồng bộ với các thiết bị của bạn';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version đã sẵn sàng';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'Đã tải về và kiểm tra. Kryfo sẽ khởi động lại để cập nhật.';
+
+  @override
+  String get pcUpdateNow => 'Cập nhật';
+
+  @override
+  String get pcUpdateLater => 'Để sau';
+
+  @override
+  String get pcUpdateRefused => 'Bản tải này không khớp với bản phát hành đã ký, nên không có gì được cài. Hãy lấy Kryfo từ trang tải về.';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo không thể cập nhật thư mục của chính nó ở đây. Trang tải về có phiên bản mới.';
+
+  @override
+  String get pcUpdateCouldNotStart => 'Không thể bắt đầu cập nhật. Hãy thử lại sau giây lát.';
 }

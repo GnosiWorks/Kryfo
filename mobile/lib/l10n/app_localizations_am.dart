@@ -13081,4 +13081,27 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'ከመሣሪያዎችዎ ጋር ተመሳስሏል';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version ዝግጁ ነው';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'ወርዷል እና ተረጋግጧል። Kryfo ለማዘመን እንደገና ይጀምራል።';
+
+  @override
+  String get pcUpdateNow => 'አዘምን';
+
+  @override
+  String get pcUpdateLater => 'በኋላ';
+
+  @override
+  String get pcUpdateRefused => 'ይህ ውርድ ከተፈረመው ልቀት ጋር አልተዛመደም፣ ስለዚህ ምንም አልተጫነም። Kryfoን ከማውረጃ ገጹ ያግኙ።';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo እዚህ የራሱን አቃፊ ማዘመን አይችልም። አዲሱ ስሪት በማውረጃ ገጹ ላይ አለ።';
+
+  @override
+  String get pcUpdateCouldNotStart => 'ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 }

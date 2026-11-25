@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "Chỉ liên kết máy tính của chính bạn và đang ở ngay trước mặt bạn. Bất kỳ ai bạn liên kết đều có thể đọc và gửi mọi tin nhắn của bạn.",
   "devicesNewComputerNotice": "Đã liên kết máy tính mới",
   "devicesNewComputerShade": "Máy này có thể đọc và gửi tin nhắn của bạn. Nếu không phải của bạn, hãy mở Kryfo và gỡ bỏ.",
-  "notesSyncedWithDevices": "Đã đồng bộ với các thiết bị của bạn"
+  "notesSyncedWithDevices": "Đã đồng bộ với các thiết bị của bạn",
+  "pcUpdateReadyTitle": "Kryfo {version} đã sẵn sàng",
+  "pcUpdateReadyLine": "Đã tải về và kiểm tra. Kryfo sẽ khởi động lại để cập nhật.",
+  "pcUpdateNow": "Cập nhật",
+  "pcUpdateLater": "Để sau",
+  "pcUpdateRefused": "Bản tải này không khớp với bản phát hành đã ký, nên không có gì được cài. Hãy lấy Kryfo từ trang tải về.",
+  "pcUpdateNoFolder": "Kryfo không thể cập nhật thư mục của chính nó ở đây. Trang tải về có phiên bản mới.",
+  "pcUpdateCouldNotStart": "Không thể bắt đầu cập nhật. Hãy thử lại sau giây lát."
 }

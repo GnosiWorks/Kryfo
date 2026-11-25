@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "የእርስዎ የሆነና ፊትዎ ያለ ኮምፒውተር ብቻ ያገናኙ። ያገናኙት ማንኛውም ሰው ሁሉንም መልዕክቶችዎን ማንበብና መላክ ይችላል።",
   "devicesNewComputerNotice": "አዲስ ኮምፒውተር ተገናኝቷል",
   "devicesNewComputerShade": "መልዕክቶችዎን ማንበብና መላክ ይችላል። የእርስዎ ካልሆነ Kryfoን ከፍተው ያስወግዱት።",
-  "notesSyncedWithDevices": "ከመሣሪያዎችዎ ጋር ተመሳስሏል"
+  "notesSyncedWithDevices": "ከመሣሪያዎችዎ ጋር ተመሳስሏል",
+  "pcUpdateReadyTitle": "Kryfo {version} ዝግጁ ነው",
+  "pcUpdateReadyLine": "ወርዷል እና ተረጋግጧል። Kryfo ለማዘመን እንደገና ይጀምራል።",
+  "pcUpdateNow": "አዘምን",
+  "pcUpdateLater": "በኋላ",
+  "pcUpdateRefused": "ይህ ውርድ ከተፈረመው ልቀት ጋር አልተዛመደም፣ ስለዚህ ምንም አልተጫነም። Kryfoን ከማውረጃ ገጹ ያግኙ።",
+  "pcUpdateNoFolder": "Kryfo እዚህ የራሱን አቃፊ ማዘመን አይችልም። አዲሱ ስሪት በማውረጃ ገጹ ላይ አለ።",
+  "pcUpdateCouldNotStart": "ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።"
 }

@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "내 것이고 지금 눈앞에 있는 컴퓨터만 연결하세요. 연결한 사람은 누구든 내 모든 메시지를 읽고 보낼 수 있어요.",
   "devicesNewComputerNotice": "새 컴퓨터가 연결됐어요",
   "devicesNewComputerShade": "이 컴퓨터는 내 메시지를 읽고 보낼 수 있어요. 내 것이 아니면 Kryfo를 열어 제거하세요.",
-  "notesSyncedWithDevices": "내 기기와 동기화됨"
+  "notesSyncedWithDevices": "내 기기와 동기화됨",
+  "pcUpdateReadyTitle": "Kryfo {version} 준비 완료",
+  "pcUpdateReadyLine": "다운로드하고 확인했어요. 업데이트하려면 Kryfo가 다시 시작돼요.",
+  "pcUpdateNow": "업데이트",
+  "pcUpdateLater": "나중에",
+  "pcUpdateRefused": "이 다운로드가 서명된 릴리스와 일치하지 않아 아무것도 설치하지 않았어요. 다운로드 페이지에서 Kryfo를 받으세요.",
+  "pcUpdateNoFolder": "여기서는 Kryfo가 자기 폴더를 업데이트할 수 없어요. 새 버전은 다운로드 페이지에 있어요.",
+  "pcUpdateCouldNotStart": "업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요."
 }

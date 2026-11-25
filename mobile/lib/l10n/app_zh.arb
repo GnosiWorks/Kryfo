@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "只关联你自己的、就在你面前的电脑。你关联的任何人都能读取并发送你的所有消息。",
   "devicesNewComputerNotice": "已关联新电脑",
   "devicesNewComputerShade": "它可以读取和发送你的消息。如果不是你的电脑，请打开 Kryfo 将其移除。",
-  "notesSyncedWithDevices": "已与你的设备同步"
+  "notesSyncedWithDevices": "已与你的设备同步",
+  "pcUpdateReadyTitle": "Kryfo {version} 已就绪",
+  "pcUpdateReadyLine": "已下载并校验。Kryfo 将重新启动以完成更新。",
+  "pcUpdateNow": "更新",
+  "pcUpdateLater": "稍后",
+  "pcUpdateRefused": "此下载与签名的发布版本不符，因此没有安装任何内容。请从下载页面获取 Kryfo。",
+  "pcUpdateNoFolder": "Kryfo 无法在这里更新自己的文件夹。新版本在下载页面上。",
+  "pcUpdateCouldNotStart": "无法开始更新。请稍后再试。"
 }

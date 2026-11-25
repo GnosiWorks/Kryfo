@@ -138,12 +138,16 @@ SHA256SUMS-windows and SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` check
 each line is `<sha256>  <file name>`, as sha256sum writes it. `./sums-test.sh` tests it.
 
 the sums are signed with the sums key (ed25519, kept offline; the app pins its public half
-in engine/sumsig/pin.go). `scripts/make-sums-key.sh` makes it once. release.sh reads
-mobile/android/sums.properties (`keyFile=`, and `keyPassword=` unless it is asked at the
-prompt) and sums.sh writes `SHA256SUMS.sig` beside each sums file. after adding the windows
-and linux files, run sums.sh again with `KRYFO_SUMS_KEY=<key>` so the signatures are made
-again too. once a key is pinned, sums.sh refuses to write unsigned sums and `--check` checks
-every .sig. attach the .sig files to the release with the sums.
+in engine/sumsig/pin.go). `scripts/make-sums-key.sh <stick>/kryfo-sums.key` makes it once,
+on an offline stick (encrypted with scrypt under a passphrase of five or more words), never
+in the home folder. `release.sh --sums-key <stick>/kryfo-sums.key`
+asks its passphrase and sums.sh writes `SHA256SUMS.sig` beside each sums file; no key is read
+from a default place, and sums.sh refuses a key in the home folder or in a git tree. after adding the windows
+and linux files, run sums.sh again with `KRYFO_SUMS_KEY=<stick>/kryfo-sums.key` so the
+signatures are made again too, then unplug the stick. once a key is pinned, sums.sh refuses to write unsigned sums and `--check` checks
+every .sig. attach the .sig files to the release with the sums. a computer updates itself
+only from a release whose SHA256SUMS-windows or SHA256SUMS-linux has a .sig that verifies
+for that exact version; without one it keeps the download page.
 
 ## version codes
 
