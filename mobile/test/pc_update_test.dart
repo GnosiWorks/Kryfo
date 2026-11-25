@@ -208,6 +208,7 @@ void main() {
       path: '/x',
     );
     await u.tick();
+    await pumpEventQueue();
     expect(u.phase, isNot(PcUpdatePhase.ready));
     expect(u.phase, isNot(PcUpdatePhase.refused));
     u.dispose();

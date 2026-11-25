@@ -166,11 +166,13 @@ class PcUpdater extends ChangeNotifier {
   bool _later = false;
   bool _off = false;
   bool _poking = false;
+  bool _gone = false;
 
   /// Later: the card goes for this run, the download stays for the next
   bool get later => _later;
 
   void _set(PcUpdatePhase ph, String? v) {
+    if (_gone) return;
     _phase = ph;
     _version = v;
     notifyListeners();
@@ -181,7 +183,7 @@ class PcUpdater extends ChangeNotifier {
   /// the one place a fetch starts: the notice offers a version newer than
   /// this one, the session may ask, and none ran or failed just now
   Future<void> poke() async {
-    if (_off || _poking) return;
+    if (_off || _poking || _gone) return;
     _poking = true;
     try {
       await _poke();
@@ -287,6 +289,7 @@ class PcUpdater extends ChangeNotifier {
 
   /// the card goes for this run
   void putOff() {
+    if (_gone) return;
     _later = true;
     notifyListeners();
   }
@@ -346,6 +349,7 @@ class PcUpdater extends ChangeNotifier {
 
   @override
   void dispose() {
+    _gone = true;
     notice.removeListener(_heard);
     _timer?.cancel();
     super.dispose();
