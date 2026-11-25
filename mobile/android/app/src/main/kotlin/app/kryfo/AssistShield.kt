@@ -4,8 +4,9 @@ package app.kryfo
 // what assistants may read of the window while the app-wide block is on.
 // the secure flag already keeps the assist screenshot black and the view
 // tree out of the assist data (WindowShield); these steps empty what the
-// flag leaves: content capture, the assist bundle and content, and the
-// accessibility tree for services that are not accessibility tools.
+// flag leaves: the content capture tree, the autofill structure, the
+// assist bundle and content, and the accessibility tree for services that
+// are not accessibility tools.
 // each step goes on its own and never throws: a step refused is tried
 // again on the next set, and set says false
 internal class AssistShield(private val steps: List<(blocked: Boolean) -> Unit>) {

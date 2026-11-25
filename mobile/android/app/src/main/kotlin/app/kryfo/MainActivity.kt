@@ -300,15 +300,23 @@ open class MainActivity : FlutterFragmentActivity() {
     // the app-wide block's steps past the flag, each from the android that has it
     private val assist = AssistShield(
         listOfNotNull(
-            if (Build.VERSION.SDK_INT >= 29) { on: Boolean ->
-                getSystemService(android.view.contentcapture.ContentCaptureManager::class.java)
-                    ?.setContentCaptureEnabled(!on)
-            } else null,
+            // the flag already stops content capture on 10 and later. never
+            // setContentCaptureEnabled: turning it back on would start it on
+            // a window that is still secure
             if (Build.VERSION.SDK_INT >= 30) { on: Boolean ->
                 window.decorView.importantForContentCapture = if (on) {
                     View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
                 } else {
                     View.IMPORTANT_FOR_CONTENT_CAPTURE_AUTO
+                }
+            } else null,
+            // the flag leaves the autofill structure alone: flutter's fields
+            // and their words stay out of an automatic fill request
+            if (Build.VERSION.SDK_INT >= 26) { on: Boolean ->
+                window.decorView.importantForAutofill = if (on) {
+                    View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                } else {
+                    View.IMPORTANT_FOR_AUTOFILL_AUTO
                 }
             } else null,
             // services that are not accessibility tools see no node and no
