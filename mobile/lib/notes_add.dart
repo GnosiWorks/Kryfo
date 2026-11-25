@@ -201,6 +201,12 @@ Future<void> deleteNote(String uid) async {
   await session.deleteMessage(uid);
 }
 
+/// a note's words changed here and on my devices
+Future<void> editNote(String uid, String text) async {
+  await session.editMessage(uid, text);
+  if (ownSync != null) await notesApp.ownNoteEdited(uid, text);
+}
+
 /// every note gone here, and on my devices when this is my phone: nothing
 /// of them is owed or waits for my devices any more
 Future<void> deleteAllNotes() async {
