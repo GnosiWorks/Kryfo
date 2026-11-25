@@ -966,13 +966,15 @@ extension AppStateInvites on AppState {
       return;
     }
     if (roster) await _rosterHelloTaken(db, senderKey);
-    // whether the inbox shows them already, read before their hello makes
-    // them a request: one shown rang then, one parked comes back
+    // whether this hello makes a new request, read before its row makes
+    // them one: one shown already rang, and one declined stays declined
+    // (a hello sent again by their phone would bring it back on a timer)
     final was = await live.getContact(id);
-    final shownBefore =
-        was != null &&
-        (was['archived'] as int? ?? 0) == 0 &&
-        await live.askedBefore(id);
+    final newRequest =
+        was == null ||
+        ((was['accepted'] as int? ?? 0) == 0 &&
+            (was['archived'] as int? ?? 0) == 0 &&
+            !await live.askedBefore(id));
     await db.insert('hellos', {
       'ident': ident,
       'way': kHelloIn,
@@ -999,9 +1001,7 @@ extension AppStateInvites on AppState {
       // a member of a group of mine: answered without a request, and they
       // stay a member, not a contact
       await _answerRosterHello(id, group, senderKey);
-    } else if ((have?['accepted'] as int? ?? 0) == 0 && !shownBefore) {
-      // a request: declined before, it comes back as their message would
-      await live.unparkIfArchived(id);
+    } else if (newRequest) {
       await _ringHelloRequest(id);
     }
     await refreshContacts();

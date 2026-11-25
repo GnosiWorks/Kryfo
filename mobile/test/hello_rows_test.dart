@@ -753,9 +753,8 @@ void main() {
     expect(_rings, hasLength(1));
   });
 
-  test('a hello from someone whose request was declined brings the request '
-      'back and rings, as a message of theirs would; a muted one waits '
-      'quietly', () async {
+  test('a hello from someone whose request was declined is filed and stays '
+      'declined, quietly: their phone may send it again on a timer', () async {
     final main = await myMain();
     final p = await _Phone.make('ring-declined-one', 73);
     await live.upsertContact(p.words, '', p.x, accepted: 0);
@@ -763,19 +762,10 @@ void main() {
     final h = await p.helloTo(main.id);
     await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
     await _settle();
-    expect(live.people[p.words]?['archived'], 0);
     expect(await hellosOf('in', p.keyHex), hasLength(1));
-    expect([for (final r in _rings) (r.chat, r.request)], [(p.words, true)]);
-    final q = await _Phone.make('ring-muted-one', 75);
-    await live.upsertContact(q.words, '', q.x, accepted: 0);
-    live.people[q.words]!['archived'] = 1;
-    live.people[q.words]!['muted'] = 1;
-    final m = await q.helloTo(main.id);
-    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: m.line)]);
-    await _settle();
-    expect(await hellosOf('in', q.keyHex), hasLength(1));
-    expect(live.people[q.words]?['archived'], 0);
-    expect([for (final r in _rings) r.chat], [p.words]);
+    expect(live.people[p.words]?['archived'], 1);
+    expect(_rings, isEmpty);
+    expect(_banners, isEmpty);
   });
 
   test('a hello dropped on its proof of work, or from someone accepted on '
