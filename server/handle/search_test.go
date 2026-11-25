@@ -229,7 +229,7 @@ func TestSweepQueriesRefused(t *testing.T) {
 }
 
 func TestSearchTwentyBestFirst(t *testing.T) {
-	srv, _ := service(t, newLimiter(1000, 1000))
+	srv, st := service(t, newLimiter(1000, 1000))
 	c := srv.Client()
 	now := time.Now().Unix()
 	for i := 0; i < 30; i++ {
@@ -239,13 +239,14 @@ func TestSearchTwentyBestFirst(t *testing.T) {
 		list(t, c, srv.URL, h, o, true, "", now)
 	}
 	o := newOwner(t)
-	claim(t, c, srv.URL, "wren", o)
+	// short names held from before the five-character rule
+	holdOld(t, st, "wren", o)
 	list(t, c, srv.URL, "wren", o, true, "", now)
 	o2 := newOwner(t)
 	claim(t, c, srv.URL, "wrenna", o2)
 	list(t, c, srv.URL, "wrenna", o2, true, "", now)
 	o3 := newOwner(t)
-	claim(t, c, srv.URL, "anna", o3)
+	holdOld(t, st, "anna", o3)
 	list(t, c, srv.URL, "anna", o3, true, "Wren's sister", now)
 
 	a := search(t, c, srv.URL, "wren")
@@ -369,15 +370,15 @@ func TestSearchQueryNotInURL(t *testing.T) {
 func TestCheckTakesPostBody(t *testing.T) {
 	srv, _ := service(t, newLimiter(100, 100))
 	c, base := srv.Client(), srv.URL
-	claim(t, c, base, "wren", newOwner(t))
-	if out := post(t, c, base, "/handle/check", map[string]string{"h": "wren"}); out["free"] != false {
+	claim(t, c, base, "wrenx", newOwner(t))
+	if out := post(t, c, base, "/handle/check", map[string]string{"h": "wrenx"}); out["free"] != false {
 		t.Errorf("post, taken name: %v", out)
 	}
 	if out := post(t, c, base, "/handle/check", map[string]string{"h": "heron"}); out["free"] != true {
 		t.Errorf("post, free name: %v", out)
 	}
 	// older apps ask with a get
-	resp, err := c.Get(base + "/handle/check?h=wren")
+	resp, err := c.Get(base + "/handle/check?h=wrenx")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -388,8 +389,8 @@ func TestCheckTakesPostBody(t *testing.T) {
 		t.Errorf("get from an old app: %d %v", resp.StatusCode, out)
 	}
 	// a post that also carries the name in the url is refused
-	resp, err = c.Post(base+"/handle/check?h=wren", "application/json",
-		strings.NewReader(`{"h":"wren"}`))
+	resp, err = c.Post(base+"/handle/check?h=wrenx", "application/json",
+		strings.NewReader(`{"h":"wrenx"}`))
 	if err != nil {
 		t.Fatal(err)
 	}

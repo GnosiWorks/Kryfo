@@ -13008,6 +13008,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => '已与你的设备同步';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version 已就绪';
+  }
+
+  @override
+  String get pcUpdateReadyLine => '已下载并校验。Kryfo 将重新启动以完成更新。';
+
+  @override
+  String get pcUpdateNow => '更新';
+
+  @override
+  String get pcUpdateLater => '稍后';
+
+  @override
+  String get pcUpdateRefused => '此下载与签名的发布版本不符，因此没有安装任何内容。请从下载页面获取 Kryfo。';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo 无法在这里更新自己的文件夹。新版本在下载页面上。';
+
+  @override
+  String get pcUpdateCouldNotStart => '无法开始更新。请稍后再试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25896,4 +25919,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get notesSyncedWithDevices => '已與你的裝置同步';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version 已就緒';
+  }
+
+  @override
+  String get pcUpdateReadyLine => '已下載並驗證。Kryfo 將重新啟動以完成更新。';
+
+  @override
+  String get pcUpdateNow => '更新';
+
+  @override
+  String get pcUpdateLater => '稍後';
+
+  @override
+  String get pcUpdateRefused => '此下載與簽署的發行版本不符，因此沒有安裝任何內容。請從下載頁面取得 Kryfo。';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo 無法在這裡更新自己的資料夾。新版本在下載頁面上。';
+
+  @override
+  String get pcUpdateCouldNotStart => '無法開始更新。請稍後再試。';
 }

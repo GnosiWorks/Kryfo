@@ -601,6 +601,8 @@ const containerKeys = {
   'my_handle_listed',
   'my_handle_name',
   'my_handle_claimed',
+  'handle_restore_check',
+  'invite_reset_owed',
   'my_avatar',
   'ghost_on',
   'ghost_secs',
@@ -722,6 +724,8 @@ const deviceKeys = {
   'gpush_offer',
   'kryfo.update.checked',
   'kryfo.update.latest',
+  // a computer's refused download: the release's, not an identity's
+  'kryfo.update.refusedFile',
   // plain notifications and the line after an icon switch: the icon is the
   // phone's, so what goes with it is too
   'notif_plain',

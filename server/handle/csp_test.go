@@ -16,8 +16,8 @@ import (
 func TestPagesMatchTheirCSP(t *testing.T) {
 	srv, _ := service(t, newLimiter(100, 100))
 	c := srv.Client()
-	claim(t, c, srv.URL, "wren", newOwner(t))
-	for _, path := range []string{"/@wren", "/@nobody", "/", "/i", "/i?" + goodQuery} {
+	claim(t, c, srv.URL, "wrenx", newOwner(t))
+	for _, path := range []string{"/@wrenx", "/@nobody", "/", "/i", "/i?" + goodQuery} {
 		resp, err := c.Get(srv.URL + path)
 		if err != nil {
 			t.Fatal(err)

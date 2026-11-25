@@ -47,15 +47,7 @@ const maxInvite = 4096
 // how every v4 link starts; the rest is the KIN4 in base64url, unpadded
 const v4Prefix = "kryfo://share?v=4&i="
 
-// names that would let someone pose as us, or that collide with paths we
-// might want later.
-var reserved = map[string]bool{
-	"admin": true, "kryfo": true, "support": true, "help": true,
-	"root": true, "system": true, "official": true, "team": true,
-	"security": true, "abuse": true, "handle": true, "api": true,
-	"well": true, "static": true, "assets": true, "about": true,
-}
-
+// the shape every handle has. a new claim asks more of it (names.go)
 // limits for everyone together: behind tor there is no caller to tell
 // apart. older apps repoint their handle on every start, so writes are sized
 // for that. a key costs nothing to make, so new names get a slower pace and
@@ -595,6 +587,9 @@ func main() {
 	if len(os.Args) == 3 && os.Args[1] == "-check-invites" {
 		os.Exit(checkInvites(os.Args[2]))
 	}
+	if len(os.Args) == 4 && os.Args[1] == "-check-names" {
+		os.Exit(checkNames(os.Stdout, os.Args[2], os.Args[3]))
+	}
 	addr := os.Getenv("HANDLE_ADDR")
 	if addr == "" {
 		addr = "127.0.0.1:3336"
@@ -610,6 +605,11 @@ func main() {
 	if err != nil {
 		log.Fatalf("handles: %v", err)
 	}
+	// the words a new claim may not take: read now and on every SIGHUP
+	names := namesPath(dir)
+	watchWords(names)
+	loadWords(names)
+
 	// once no app in use signs v1 any more
 	if os.Getenv("HANDLE_REFUSE_V1") == "1" {
 		acceptV1 = false
@@ -669,7 +669,7 @@ func routes(st *store, lim *limiter) http.Handler {
 			return
 		}
 		h := strings.ToLower(strings.TrimSpace(raw))
-		if !handleOK.MatchString(h) || reserved[h] {
+		if !newNameOK(h) {
 			writeJSON(w, http.StatusOK, map[string]any{"free": false})
 			return
 		}
@@ -693,7 +693,7 @@ func routes(st *store, lim *limiter) http.Handler {
 			Bio:    raw["bio"],
 			Pubkey: raw["pubkey"],
 		}
-		if !handleOK.MatchString(in.Handle) || reserved[in.Handle] {
+		if !handleOK.MatchString(in.Handle) {
 			refuse(w, "that handle is not available")
 			return
 		}
@@ -733,7 +733,7 @@ func routes(st *store, lim *limiter) http.Handler {
 			old, ok := t.get()
 			if ok {
 				if old.Pubkey != in.Pubkey {
-					return refusal{http.StatusOK, "that handle is taken"}
+					return refusal{http.StatusOK, takenMsg}
 				}
 				if old.SignedAt > 0 && !v2 {
 					return refusal{http.StatusOK, "update the app"}
@@ -751,6 +751,11 @@ func routes(st *store, lim *limiter) http.Handler {
 				in.Listed, in.Name, in.ListedAt = old.Listed, old.Name, old.ListedAt
 				in.SignedAt = old.SignedAt
 			} else {
+				// a name nobody holds: too short or one of the words reads
+				// as taken, at the same point and in the same words
+				if !newNameOK(in.Handle) {
+					return refusal{http.StatusOK, takenMsg}
+				}
 				if gone := t.goneAt(); gone > 0 && (!v2 || ts <= gone) {
 					return refusal{http.StatusOK, "an older change"}
 				}

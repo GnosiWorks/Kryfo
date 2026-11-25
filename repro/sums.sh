@@ -120,6 +120,16 @@ if [ -z "${KRYFO_SUMS_KEY:-}" ]; then
   exit 0
 fi
 [ -f "$KRYFO_SUMS_KEY" ] || { echo "no sums key at $KRYFO_SUMS_KEY" >&2; exit 2; }
+# the key lives on its offline stick: one in the home folder was copied off it
+keyreal=$(realpath "$KRYFO_SUMS_KEY")
+homereal=$(realpath "${HOME:-/nonexistent}" 2>/dev/null || echo /nonexistent)
+case "$keyreal" in
+  "$homereal"/*) echo "the sums key is in the home folder ($keyreal): sign from its stick" >&2; exit 2 ;;
+esac
+if git -C "$(dirname "$keyreal")" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "the sums key is inside a git tree ($keyreal): sign from its stick" >&2
+  exit 2
+fi
 pub=$(pinned)
 [ -n "$pub" ] || { echo "the app pins no sums key: nothing signed" >&2; exit 2; }
 if grep -q ENCRYPTED "$KRYFO_SUMS_KEY" && [ -z "${KRYFO_SUMS_KEY_PASS:-}" ]; then

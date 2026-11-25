@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "Yalnızca sana ait ve önünde duran bir bilgisayarı bağla. Bağladığın herkes tüm mesajlarını okuyabilir ve gönderebilir.",
   "devicesNewComputerNotice": "Yeni bilgisayar bağlandı",
   "devicesNewComputerShade": "Mesajlarını okuyabilir ve gönderebilir. Senin değilse Kryfo’yu açıp kaldır.",
-  "notesSyncedWithDevices": "Cihazlarınla eşitlendi"
+  "notesSyncedWithDevices": "Cihazlarınla eşitlendi",
+  "pcUpdateReadyTitle": "Kryfo {version} hazır",
+  "pcUpdateReadyLine": "İndirildi ve doğrulandı. Kryfo güncellemek için yeniden başlar.",
+  "pcUpdateNow": "Güncelle",
+  "pcUpdateLater": "Sonra",
+  "pcUpdateRefused": "Bu indirme imzalı sürümle eşleşmedi, bu yüzden hiçbir şey yüklenmedi. Kryfo'yu indirme sayfasından alın.",
+  "pcUpdateNoFolder": "Kryfo burada kendi klasörünü güncelleyemiyor. Yeni sürüm indirme sayfasında.",
+  "pcUpdateCouldNotStart": "Güncelleme başlatılamadı. Birazdan tekrar deneyin."
 }

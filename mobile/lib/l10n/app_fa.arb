@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "فقط رایانه‌ای را پیوند دهید که مال خودتان است و جلوی شماست. هر کسی را پیوند دهید می‌تواند همه‌ی پیام‌هایتان را بخواند و بفرستد.",
   "devicesNewComputerNotice": "رایانه‌ی تازه پیوند خورد",
   "devicesNewComputerShade": "می‌تواند پیام‌هایتان را بخواند و بفرستد. اگر مال شما نیست، Kryfo را باز کنید و حذفش کنید.",
-  "notesSyncedWithDevices": "همگام با دستگاه‌هایتان"
+  "notesSyncedWithDevices": "همگام با دستگاه‌هایتان",
+  "pcUpdateReadyTitle": "Kryfo {version} آماده است",
+  "pcUpdateReadyLine": "دانلود و بررسی شد. Kryfo برای به‌روزرسانی دوباره راه‌اندازی می‌شود.",
+  "pcUpdateNow": "به‌روزرسانی",
+  "pcUpdateLater": "بعداً",
+  "pcUpdateRefused": "این دانلود با نسخه‌ی امضاشده جور نبود، پس چیزی نصب نشد. Kryfo را از صفحه‌ی دانلود بگیرید.",
+  "pcUpdateNoFolder": "Kryfo اینجا نمی‌تواند پوشه‌ی خودش را به‌روز کند. نسخه‌ی جدید در صفحه‌ی دانلود است.",
+  "pcUpdateCouldNotStart": "به‌روزرسانی شروع نشد. چند لحظه بعد دوباره امتحان کنید."
 }

@@ -127,8 +127,9 @@ extension AppStateContacts on AppState {
         dlog('delete: tags not read (${e.runtimeType})');
       }
     }
-    // linked devices: their devices get nothing more (read before the row)
-    await _devForget(haloId);
+    // linked devices: their devices get nothing more but my removals
+    // (read before the row)
+    await _devForget(haloId, gone: true);
     await session.deleteConversation(haloId);
     // what it showed in the shade goes with it
     if (!sessionQuiet) {
@@ -191,6 +192,8 @@ extension AppStateContacts on AppState {
     }..remove('');
     if ((row['accepted'] as num?)?.toInt() == 1) {
       await deleteConversation(id);
+      // its session goes below: nothing of theirs is kept for a removal
+      await _devForget(id);
     } else {
       // linked devices: a request's lists go with it (read before the row)
       await _devForget(id);

@@ -1,0 +1,7 @@
+# made up for the tests: the real list lives on the server only
+zorbleek
+Quandrix
+flimbo
+
+not a name
++glorbcorp

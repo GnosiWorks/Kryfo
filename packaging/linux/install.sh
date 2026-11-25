@@ -14,6 +14,13 @@ dest=$HOME/.local/opt/kryfo
 entry=$share/applications/app.kryfo.Kryfo.desktop
 icons=$share/icons/hicolor
 autostart=${XDG_CONFIG_HOME:-$HOME/.config}/autostart/app.kryfo.Kryfo.desktop
+# what kryfo's own update keeps beside its folder (the old version until
+# the new one has started, and a swap cut short): an install or a remove
+# starts clean, so no later start swaps an old copy over this one
+leftovers() {
+  rm -rf "$HOME/.local/opt/.kryfo.previous" "$HOME"/.local/opt/.kryfo.update-* \
+    "$HOME"/.local/opt/.kryfo.back-*
+}
 
 refresh() {
   update-desktop-database "$share/applications" 2>/dev/null || true
@@ -30,6 +37,7 @@ icon_files() {
 
 if [ "${1:-}" = "--remove" ]; then
   rm -rf "$dest" "$entry" "$autostart"
+  leftovers
   icon_files | while read -r f; do rm -f "$f"; done
   refresh
   echo "Kryfo is removed. Your messages are still in $share/kryfo"
@@ -62,6 +70,7 @@ if [ -n "$keep" ]; then
   cp "$keep" "$dest.new/share/"
 fi
 rm -rf "$dest"
+leftovers
 mv "$dest.new" "$dest"
 icon_files | while read -r f; do
   rel=${f#"$icons"/}

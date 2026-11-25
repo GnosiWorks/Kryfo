@@ -16,11 +16,11 @@ func TestReleaseOutlivesARestart(t *testing.T) {
 	c := srv.Client()
 	o := newOwner(t)
 	now := time.Now().Unix()
-	first := claimBody("wren", "first", o, now-60)
+	first := claimBody("wrenx", "first", o, now-60)
 	if out := post(t, c, srv.URL, "/handle/claim", first); out["ok"] != true {
 		t.Fatal(out)
 	}
-	if out := post(t, c, srv.URL, "/handle/release", releaseBody("wren", o, now)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/release", releaseBody("wrenx", o, now)); out["ok"] != true {
 		t.Fatal(out)
 	}
 	// the registry starts again from its file
@@ -32,7 +32,7 @@ func TestReleaseOutlivesARestart(t *testing.T) {
 	if out := post(t, srv2.Client(), srv2.URL, "/handle/claim", first); out["ok"] == true {
 		t.Fatal("a claim from before the release was taken after a restart")
 	}
-	if held(again, "wren") {
+	if held(again, "wrenx") {
 		t.Fatal("the handle came back")
 	}
 }
@@ -44,13 +44,13 @@ func TestReleaseTimeLeavesTheFile(t *testing.T) {
 	c := srv.Client()
 	o := newOwner(t)
 	now := time.Now().Unix()
-	if out := post(t, c, srv.URL, "/handle/claim", claimBody("wren", "first", o, now-60)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/claim", claimBody("wrenx", "first", o, now-60)); out["ok"] != true {
 		t.Fatal(out)
 	}
-	if out := post(t, c, srv.URL, "/handle/release", releaseBody("wren", o, now)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/release", releaseBody("wrenx", o, now)); out["ok"] != true {
 		t.Fatal(out)
 	}
-	if openStore(st.path).gone["wren"] != now {
+	if openStore(st.path).gone["wrenx"] != now {
 		t.Fatal("the release is not in the file")
 	}
 	if err := st.tidy(time.Unix(now+2*signSkew+1, 0)); err != nil {
@@ -60,7 +60,7 @@ func TestReleaseTimeLeavesTheFile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(string(b), "wren") || len(openStore(st.path).gone) != 0 {
+	if strings.Contains(string(b), "wrenx") || len(openStore(st.path).gone) != 0 {
 		t.Fatalf("a release time outlived the window: %s", b)
 	}
 }
