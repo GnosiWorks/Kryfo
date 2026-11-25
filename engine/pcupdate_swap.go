@@ -25,7 +25,7 @@ var pcUpdateTarballMax int64 = 600 << 20
 
 // linux: the checked tarball {"tarball","dest","version"} takes the place
 // of the folder kryfo runs from (dest), in one rename. "ok", or "error: "
-// with notkryfo (dest is not a kryfo folder), notwritable (its parent or
+// with here (not linux), notkryfo (dest is not a kryfo folder), notwritable (its parent or
 // it cannot be written: the app sends the person to the download page),
 // tarball (not the release's shape) or the step that failed. the old
 // folder is gone after, and nothing is left beside it on a failure
@@ -36,6 +36,9 @@ func HaloPcUpdateSwap(cReq *C.char) *C.char {
 }
 
 func pcUpdateSwap(req string) string {
+	if pcUpdateOS != "linux" {
+		return "error: here"
+	}
 	var r struct {
 		Tarball string `json:"tarball"`
 		Dest    string `json:"dest"`

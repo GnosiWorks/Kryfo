@@ -128,6 +128,21 @@ func TestPcUpdateSwapSaysNotWritable(t *testing.T) {
 	}
 }
 
+// never on a phone or windows, whatever it is asked
+func TestPcUpdateSwapOnlyOnLinux(t *testing.T) {
+	old := pcUpdateOS
+	t.Cleanup(func() { pcUpdateOS = old })
+	dest := pcInstalled(t)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	for _, sys := range []string{"android", "windows"} {
+		pcUpdateOS = sys
+		if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "error: here" {
+			t.Fatalf("%s: %s", sys, r)
+		}
+	}
+}
+
 // a real release tarball, when one is named: KRYFO_LINUX_TARBALL
 func TestPcUpdateSwapsARealTarball(t *testing.T) {
 	tb := os.Getenv("KRYFO_LINUX_TARBALL")

@@ -55,8 +55,10 @@ class PcFetchState {
   final String asset;
   final String sums;
   final String sig;
+  final String version;
   const PcFetchState({
     this.state = 'idle',
+    this.version = '',
     this.why = '',
     this.path = '',
     this.asset = '',
@@ -71,6 +73,7 @@ class PcFetchState {
     asset: '${m['asset'] ?? ''}',
     sums: '${m['sums'] ?? ''}',
     sig: '${m['sig'] ?? ''}',
+    version: '${m['version'] ?? ''}',
   );
 }
 
@@ -79,6 +82,9 @@ abstract class PcUpdateHost {
   /// "ok" or "error: ..." (see HaloPcUpdateFetch)
   Future<String> fetch(Map<String, Object?> req);
   Future<PcFetchState> status();
+
+  /// stops a fetch; its part file stays for a later one
+  Future<void> cancel();
 
   /// the signed sums checked again, right before a run: "ok" or "error: ..."
   Future<String> check(Map<String, Object?> req);
@@ -119,6 +125,7 @@ class PcUpdater extends ChangeNotifier {
     required this.dir,
     required this.exe,
     required this.quiet,
+    required this.canInstall,
     this.running = kAppVersion,
     DateTime Function()? now,
     this.poll = kPcPoll,
@@ -139,6 +146,11 @@ class PcUpdater extends ChangeNotifier {
   final String exe;
   final String running;
   final bool Function() quiet;
+
+  /// whether Update can work here at all: the installer's copy on windows
+  /// (not the zip), a folder kryfo can replace on linux (not a flatpak or
+  /// a system package). without it the card keeps the download page
+  final bool Function() canInstall;
   final Duration poll;
   final DateTime Function() _now;
 
@@ -153,6 +165,7 @@ class PcUpdater extends ChangeNotifier {
   DateTime? _lastFail;
   bool _later = false;
   bool _off = false;
+  bool _poking = false;
 
   /// Later: the card goes for this run, the download stays for the next
   bool get later => _later;
@@ -168,10 +181,21 @@ class PcUpdater extends ChangeNotifier {
   /// the one place a fetch starts: the notice offers a version newer than
   /// this one, the session may ask, and none ran or failed just now
   Future<void> poke() async {
-    if (_off) return;
+    if (_off || _poking) return;
+    _poking = true;
+    try {
+      await _poke();
+    } finally {
+      _poking = false;
+    }
+  }
+
+  Future<void> _poke() async {
     final v = notice.shown;
     if (v == null) {
-      // a release taken back, or the switch turned off: the card goes
+      // a release taken back, the switch turned off or the card put away:
+      // the download stops and the card goes
+      if (_phase == PcUpdatePhase.fetching) await host.cancel();
       if (_phase == PcUpdatePhase.fetching ||
           _phase == PcUpdatePhase.ready ||
           _phase == PcUpdatePhase.refused) {
@@ -187,7 +211,12 @@ class PcUpdater extends ChangeNotifier {
       _set(PcUpdatePhase.refused, v);
       return;
     }
-    if (quiet()) return;
+    // the version check's own gates: a quiet session, a wipe, no route
+    if (quiet() || !notice.torUp()) return;
+    if (!canInstall()) {
+      _off = true;
+      return;
+    }
     final lf = _lastFail;
     final now = _now();
     if (lf != null && now.isAfter(lf) && now.difference(lf) < kPcRetry) {
@@ -220,6 +249,14 @@ class PcUpdater extends ChangeNotifier {
 
   Future<void> _tick() async {
     final s = await host.status();
+    // a fetch of another version, started before this one was named
+    if (s.version.isNotEmpty && s.version != _version) {
+      if (s.state == 'running') return;
+      _timer?.cancel();
+      _set(PcUpdatePhase.none, null);
+      unawaited(poke());
+      return;
+    }
     switch (s.state) {
       case 'running':
         return;
@@ -321,8 +358,13 @@ class PcUpdater extends ChangeNotifier {
 List<String> windowsUpdateArgs(int pid, String setup, String exe) {
   // a single-quoted powershell string holds anything but its own quote
   String q(String s) => "'${s.replaceAll("'", "''")}'";
+  final tor = p.windows.join(p.windows.dirname(exe), 'tor', 'tor.exe');
   final script = [
     'try { Wait-Process -Id $pid -Timeout 120 -ErrorAction Stop } catch {}',
+    // tor.exe ends with kryfo's job: waited for too, its file is replaced
+    'try { Get-Process -Name tor -ErrorAction Stop | '
+        'Where-Object { \$_.Path -eq ${q(tor)} } | '
+        'Wait-Process -Timeout 30 -ErrorAction Stop } catch {}',
     'try { Start-Process -FilePath ${q(setup)} '
         "-ArgumentList '/SILENT','/SUPPRESSMSGBOXES','/NORESTART','/CLOSEAPPLICATIONS' "
         '-Wait } catch {}',
@@ -382,6 +424,15 @@ class SystemPcUpdateHost implements PcUpdateHost {
   }
 
   @override
+  Future<void> cancel() async {
+    try {
+      haloLibrary().lookupFunction<Void Function(), void Function()>(
+        'HaloPcUpdateCancel',
+      )();
+    } catch (_) {}
+  }
+
+  @override
   Future<String> check(Map<String, Object?> req) {
     final r = jsonEncode(req);
     return Isolate.run(() => _call1('HaloSumsCheck', r));
@@ -414,6 +465,28 @@ class SystemPcUpdateHost implements PcUpdateHost {
   }
 }
 
+/// whether Update can work for the copy at [exe]: windows' installed copy
+/// (its uninstaller beside it), or on linux a folder kryfo may replace
+bool pcCanInstallHere(String os, String exe, {Map<String, String>? env}) {
+  final dir = p.dirname(exe);
+  if (os == 'windows') return File(p.join(dir, 'unins000.exe')).existsSync();
+  final e = env ?? Platform.environment;
+  if (e['FLATPAK_ID'] != null || e['APPIMAGE'] != null) return false;
+  if (File('/.flatpak-info').existsSync()) return false;
+  return _writable(dir) && _writable(p.dirname(dir));
+}
+
+bool _writable(String dir) {
+  try {
+    final f = File(p.join(dir, '.kryfo-w-$pid'));
+    f.writeAsStringSync('');
+    f.deleteSync();
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 PcUpdater? _updater;
 
 /// the computer's one updater, null on a phone, a play build or a system
@@ -430,6 +503,7 @@ PcUpdater? get pcUpdater {
     dir: p.join(desktopDataDir(), 'update'),
     exe: Platform.resolvedExecutable,
     quiet: () => updateNotice.quiet(),
+    canInstall: () => pcCanInstallHere(os, Platform.resolvedExecutable),
   );
 }
 

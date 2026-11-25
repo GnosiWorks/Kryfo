@@ -25,6 +25,10 @@ class FakeHost implements PcUpdateHost {
   final swaps = <Map<String, Object?>>[];
   final installers = <String>[];
   final quits = <String?>[];
+  int cancels = 0;
+
+  @override
+  Future<void> cancel() async => cancels++;
 
   @override
   Future<String> fetch(Map<String, Object?> req) async {
@@ -69,6 +73,8 @@ void main() {
   final k = ed.generateKey();
   late String served;
   late bool quiet;
+  late bool tor;
+  late bool here;
   late DateTime now;
   late FakeHost host;
 
@@ -76,6 +82,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     served = '0.6.5';
     quiet = false;
+    tor = true;
+    here = true;
     now = DateTime(2026, 11, 25, 9);
     host = FakeHost();
   });
@@ -92,7 +100,7 @@ void main() {
           ? body
           : base64.encode(ed.sign(k.privateKey, utf8.encode(body)));
     },
-    torUp: () => true,
+    torUp: () => tor,
     quiet: () => quiet,
     container: () => HaloContainer.everyday,
     playBuild: false,
@@ -111,6 +119,7 @@ void main() {
         ? r'C:\Users\a\AppData\Local\Programs\Kryfo\kryfo.exe'
         : '/home/a/.local/opt/kryfo/kryfo',
     quiet: () => quiet,
+    canInstall: () => here,
     running: '0.6.4',
     now: () => now,
     poll: const Duration(hours: 9),
@@ -148,6 +157,59 @@ void main() {
     await u.poke();
     expect(host.fetches, isEmpty);
     expect(u.phase, PcUpdatePhase.none);
+    u.dispose();
+  });
+
+  test('no route yet: no fetch and no failure, then one', () async {
+    final n = notice();
+    await n.check();
+    tor = false;
+    final u = updater(n);
+    await u.poke();
+    expect(host.fetches, isEmpty);
+    tor = true;
+    await u.poke();
+    expect(host.fetches, hasLength(1));
+    u.dispose();
+  });
+
+  test('a copy Update cannot replace keeps the download page', () async {
+    here = false;
+    final n = notice();
+    final u = updater(n);
+    await n.check();
+    await u.poke();
+    expect(host.fetches, isEmpty);
+    expect(u.phase, PcUpdatePhase.none);
+    u.dispose();
+  });
+
+  test('the card put away stops the download', () async {
+    final n = notice();
+    final u = updater(n);
+    await n.check();
+    await pumpEventQueue();
+    expect(u.phase, PcUpdatePhase.fetching);
+    await n.dismiss();
+    await pumpEventQueue();
+    expect(host.cancels, 1);
+    expect(u.phase, PcUpdatePhase.none);
+    u.dispose();
+  });
+
+  test('a finished fetch of another version is never ready', () async {
+    final n = notice();
+    final u = updater(n);
+    await n.check();
+    await pumpEventQueue();
+    host.state = const PcFetchState(
+      state: 'done',
+      version: '0.6.3',
+      path: '/x',
+    );
+    await u.tick();
+    expect(u.phase, isNot(PcUpdatePhase.ready));
+    expect(u.phase, isNot(PcUpdatePhase.refused));
     u.dispose();
   });
 
@@ -313,10 +375,38 @@ void main() {
     );
   });
 
+  test('only the installed windows copy and a writable linux folder', () {
+    expect(pcCanInstallHere('windows', r'C:\nowhere\kryfo.exe'), isFalse);
+    expect(
+      pcCanInstallHere('linux', '/app/bin/kryfo', env: {'FLATPAK_ID': 'x'}),
+      isFalse,
+    );
+    expect(pcCanInstallHere('linux', '/usr/lib/kryfo/kryfo', env: {}), isFalse);
+  });
+
   group('card', () {
     Widget app(Widget child) => MaterialApp(
       home: Scaffold(body: Column(children: [child])),
     );
+
+    testWidgets('tor coming up starts the fetch through the hint', (t) async {
+      final n = notice();
+      updateNoticeForTest = n;
+      await t.runAsync(() async {
+        await n.check();
+      });
+      tor = false;
+      final u = updater(n);
+      pcUpdaterForTest = u;
+      await t.pumpWidget(app(const UpdateHint()));
+      await t.runAsync(() => pumpEventQueue());
+      expect(host.fetches, isEmpty);
+      tor = true;
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await t.runAsync(() => pumpEventQueue());
+      expect(host.fetches, hasLength(1));
+      u.dispose();
+    });
 
     testWidgets('ready: Update and Later, Later puts it away', (t) async {
       final n = notice();

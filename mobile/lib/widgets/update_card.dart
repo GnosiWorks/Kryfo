@@ -245,7 +245,6 @@ class _UpdateHintState extends State<UpdateHint> with WidgetsBindingObserver {
     _u?.addListener(_changed);
     appState.addListener(_poke);
     _poke();
-    unawaited(_u?.poke());
   }
 
   @override
@@ -266,7 +265,11 @@ class _UpdateHintState extends State<UpdateHint> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  void _poke() => unawaited(_n.check());
+  // tor up, the app back: the check, and the computer's fetch it may need
+  void _poke() {
+    unawaited(_n.check());
+    unawaited(_u?.poke());
+  }
 
   Future<void> _install(PcUpdater u) async {
     final end = await u.install();
