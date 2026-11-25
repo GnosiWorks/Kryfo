@@ -378,5 +378,12 @@ fi
 echo
 echo "these are the release. attach them, the shim's source tarball and"
 echo "SHA256SUMS (and SHA256SUMS.sig) to the github release."
+if [ -z "$RC" ]; then
+  echo "then put the windows installer and the linux tarball in $OUT and sign"
+  echo "all three sum files again (asks the sums key's passphrase):"
+  echo "  KRYFO_SUMS_KEY=<stick>/kryfo-sums.key ./sums.sh $OUT $version"
+  echo "the computers update only from SHA256SUMS-windows.sig and -linux.sig:"
+  echo "attach them with their sums."
+fi
 echo "to have someone else confirm them, or to check them later:"
 echo "  ${BUILD_NAME:+HALO_BUILD_NAME=$BUILD_NAME }./verify.sh --ref $REF $OUT/app-*-release*.apk"

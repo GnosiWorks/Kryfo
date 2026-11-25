@@ -143,7 +143,9 @@ mobile/android/sums.properties (`keyFile=`, and `keyPassword=` unless it is aske
 prompt) and sums.sh writes `SHA256SUMS.sig` beside each sums file. after adding the windows
 and linux files, run sums.sh again with `KRYFO_SUMS_KEY=<key>` so the signatures are made
 again too. once a key is pinned, sums.sh refuses to write unsigned sums and `--check` checks
-every .sig. attach the .sig files to the release with the sums.
+every .sig. attach the .sig files to the release with the sums. a computer updates itself
+only from a release whose SHA256SUMS-windows or SHA256SUMS-linux has a .sig that verifies
+for that exact version; without one it keeps the download page.
 
 ## version codes
 
