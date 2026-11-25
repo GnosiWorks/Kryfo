@@ -110,6 +110,10 @@ var phoneEv struct {
 // the app is in front, as it last said
 var appFront atomic.Bool
 
+// the app said it went out of sight, and has not come back since. false
+// until it says anything (a computer, the tests)
+var appAway atomic.Bool
+
 // the app came to the front (1) or left it (0)
 //
 //export HaloAppFront
@@ -119,6 +123,7 @@ func HaloAppFront(on C.int) *C.char {
 }
 
 func noteAppFront(on bool) {
+	appAway.Store(!on)
 	if was := appFront.Swap(on); on && !was {
 		phoneMade()
 	}

@@ -274,6 +274,20 @@ var kickSpread = time.Minute
 
 func kickDelay() time.Duration { return spreadDelay(kickSpread, autoNow()) }
 
+// in the background our relays' sockets wait longer before they ask:
+// what comes on them is pushed at once either way, the timer only finds a
+// socket that died without a word, and the pings (torPingInterval) look too
+var ownDeafBack = 3 * time.Minute
+
+// the quiet span now: ownDeafBack for our relays while the app is out of
+// sight, deaf otherwise
+func deafNow(deaf time.Duration, own bool) time.Duration {
+	if own && appAway.Load() && deaf < ownDeafBack {
+		return ownDeafBack
+	}
+	return deaf
+}
+
 // the quiet timer, spread a quarter either way, so sockets that opened
 // together do not probe together
 func quietFor(deaf time.Duration) time.Duration {
@@ -2587,7 +2601,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				// error, no channel close. quiet too long gets a probe, and a
 				// reconnect if nothing answers; the since window refetches
 				// whatever we missed.
-				idle := time.NewTimer(quietFor(deaf))
+				idle := time.NewTimer(quietFor(deafNow(deaf, own)))
 				// a kick is answered after this socket's own delay
 				var kickT *time.Timer
 				var kickC <-chan time.Time
@@ -2798,7 +2812,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 							default:
 							}
 						}
-						idle.Reset(quietFor(deaf))
+						idle.Reset(quietFor(deafNow(deaf, own)))
 					case <-eose:
 						eose = nil
 						firstOpen.Store(false)
@@ -2984,7 +2998,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						// carries data.
 						if probe() {
 							askWanted()
-							idle.Reset(quietFor(deaf))
+							idle.Reset(quietFor(deafNow(deaf, own)))
 							continue
 						}
 						log.Printf("nostr: %s did not answer a probe, cycling the sub", u)
@@ -3011,7 +3025,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 								default:
 								}
 							}
-							idle.Reset(quietFor(deaf))
+							idle.Reset(quietFor(deafNow(deaf, own)))
 						}
 					case <-kickChan():
 						// the job knocks every fifteen minutes so sockets that
@@ -3052,7 +3066,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 								default:
 								}
 							}
-							idle.Reset(quietFor(deaf))
+							idle.Reset(quietFor(deafNow(deaf, own)))
 							continue
 						}
 						log.Printf("nostr: %s kicked, reconnecting now", u)
