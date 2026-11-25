@@ -9768,9 +9768,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopRunSection => 'ဤကွန်ပျူတာပေါ်တွင်';
 
   @override
-  String get desktopTrayRow => 'tray တွင် ဆက်လည်ပတ်ရန်';
-
-  @override
   String get desktopTrayHint => 'window ပိတ်ထားစဉ် မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။';
 
   @override
@@ -10926,9 +10923,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get notesDropToKeep => 'သိမ်းရန် ဤနေရာတွင် ချပါ';
-
-  @override
-  String get notesOnAllDevices => 'သင့်စက်အားလုံးတွင်';
 
   @override
   String get notesKeepAnything => 'စကားလုံး၊ ဓာတ်ပုံနှင့် ဖိုင်များကို ဤနေရာတွင် ထားပါ။ သင့်စက်အားလုံးတွင် ပေါ်သည်။';
@@ -12797,6 +12791,138 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareWordsAskLine => 'သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ဓာတ်ပုံ $n ပုံ သိမ်းပြီးပါပြီ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ဗီဒီယို $n ခု သိမ်းပြီးပါပြီ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ဓာတ်ပုံနှင့် ဗီဒီယို $n ခု သိမ်းပြီးပါပြီ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$total ခုထဲမှ $saved ခု သိမ်းပြီးပါပြီ။ ကျန်တာများကို ကြည့်ရှုစက်တွင် ဖွင့်ပြီး သိမ်းပါ။';
+  }
+
+  @override
+  String get photoQualityTitle => 'ဓာတ်ပုံ အရည်အသွေး';
+
+  @override
+  String get photoQualityOriginal => 'မူရင်း';
+
+  @override
+  String get photoQualityStandard => 'ပုံမှန်';
+
+  @override
+  String get photoQualityLight => 'ပေါ့ပါး';
+
+  @override
+  String get photoQualityOriginalLine => 'ရိုက်ထားသည့်အတိုင်း ပစ်ဆယ်တိုင်း။ တည်နေရာနှင့် ကင်မရာ အသေးစိတ်ကို ဆက်လက် ဖယ်ရှားပါသည်။';
+
+  @override
+  String get photoQualityStandardLine => 'မည်သည့် မျက်နှာပြင်တွင်မဆို ပြတ်သားပြီး မြန်မြန် ပို့နိုင်သည်။';
+
+  @override
+  String get photoQualityLightLine => 'အသေးဆုံး၊ နှေးသော ကွန်ရက်များအတွက်။';
+
+  @override
+  String get photoQualityHint => 'သင်ပို့သော ဓာတ်ပုံများအတွက်';
+
+  @override
+  String get photoQualitySheetLine => 'သင့်ဓာတ်ပုံများ ပို့သည့် အရွယ်အစား။ ပို့တိုင်း အခြားတစ်ခုကို ရွေးနိုင်သည်။';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '$size ခန့်';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality၊ $size ခန့်';
+  }
+
+  @override
+  String get voiceHowTitle => 'အလုပ်လုပ်ပုံ';
+
+  @override
+  String get voiceHowWhat => 'အသံမက်ဆေ့ချ်များကို တစ်ခုချင်းစီ၏ အောက်တွင် ဖတ်နိုင်သော စာအဖြစ် ပြောင်းပေးသည်။';
+
+  @override
+  String get voiceHowHere => 'အားလုံးကို ဤဖုန်းပေါ်တွင်သာ လုပ်ဆောင်ပြီး အင်တာနက် မရှိလည်း ရသည်။ သင်ကြားရသည့်အရာ ဘယ်နေရာမှ မပို့ပါ။';
+
+  @override
+  String get voiceHowHereDesk => 'အားလုံးကို ဤကွန်ပျူတာပေါ်တွင်သာ လုပ်ဆောင်ပြီး အင်တာနက် မရှိလည်း ရသည်။ သင်ကြားရသည့်အရာ ဘယ်နေရာမှ မပို့ပါ။';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'စကားပြော မော်ဒယ် Whisper သည် $size ခန့် ရှိသည်။ ထို့ကြောင့် အင်တာနက်မပါဘဲ ဘာသာစကားများစွာကို နားလည်နိုင်သည်။ တစ်ကြိမ်သာ ဒေါင်းလုဒ်လုပ်ပြီး သင်မပြောင်းလျှင် Wi-Fi ဖြင့်သာ ဖြစ်သည်။';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'ဖျက်ရန် $model ဘေးရှိ အမှိုက်ပုံးကို နှိပ်ပါ။ ပြုလုပ်ပြီးသား စာသားများ ကျန်ရှိနေမည်။';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'မက်ဆေ့ချ်အသစ် $n စောင်',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ချတ် $c ခုတွင် မက်ဆေ့ချ်အသစ် $m စောင်',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'ဝင်းဒိုး ပိတ်သည့်အခါ';
+
+  @override
+  String get desktopCloseKeep => 'ဆက်လည်ပတ်ရန်';
+
+  @override
+  String get desktopCloseQuit => 'Kryfo ကို ပိတ်ရန်';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo သည် ထရေးတွင် ရှိနေပြီး မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo ပိတ်သွားမည်။ ပြန်ဖွင့်သည့်အခါ မက်ဆေ့ချ်များ ရောက်လာမည်။';
+
+  @override
+  String get desktopStartRowWindows => 'Windows နှင့်အတူ Kryfo ကို စတင်ရန်';
+
+  @override
   String get shareInChat => 'Kryfo ချတ်တွင် ပို့ရန်';
 
   @override
@@ -12874,4 +13000,22 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'ဤဖိုင်ကို Kryfo လက်မှတ်ထိုးထားခြင်း မဟုတ်သဖြင့် Kryfo က ဖျက်လိုက်သည်။';
+
+  @override
+  String get linkConfirmTitle => 'သင့်ဖုန်းတွင် အတည်ပြုပါ';
+
+  @override
+  String get linkConfirmLine => 'သင့်ဖုန်းတွင် Kryfo ကို ဖွင့်ပါ။ ဤကွန်ပျူတာ ချိတ်ထားဆဲဖြစ်ကြောင်း အတည်ပြုပြီးသည်နှင့် သင့်မက်ဆေ့ချ်များ ဤနေရာမှ ပို့မည်။';
+
+  @override
+  String get devicesLinkOwnWarning => 'သင်ပိုင်ပြီး သင့်ရှေ့တွင်ရှိသော ကွန်ပျူတာကိုသာ ချိတ်ပါ။ သင်ချိတ်သူ မည်သူမဆို သင့်မက်ဆေ့ချ်အားလုံးကို ဖတ်နိုင်၊ ပို့နိုင်သည်။';
+
+  @override
+  String get devicesNewComputerNotice => 'ကွန်ပျူတာအသစ် ချိတ်ပြီး';
+
+  @override
+  String get devicesNewComputerShade => '၎င်းသည် သင့်မက်ဆေ့ချ်များကို ဖတ်နိုင်၊ ပို့နိုင်သည်။ သင့်ဟာ မဟုတ်ပါက Kryfo ကိုဖွင့်ပြီး ဖယ်ပါ။';
+
+  @override
+  String get notesSyncedWithDevices => 'သင့်စက်များနှင့် ချိန်ကိုက်ထားသည်';
 }

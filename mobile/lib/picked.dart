@@ -16,7 +16,7 @@ import 'package:path_provider/path_provider.dart';
 import 'dlog.dart';
 import 'image_strip.dart' show PictureKind, pictureKind;
 import 'open_file.dart' show nameSaysVideo;
-import 'picture_convert.dart' show drawAsJpeg;
+import 'photo_quality.dart';
 import 'shred.dart';
 import 'tools/tools_bridge.dart' show ToolsBridge;
 import 'voice_mask.dart' show maskWavFile;
@@ -120,10 +120,12 @@ Future<void> sweepPickerLeftovers(Directory cache) async {
 
 const _platform = MethodChannel('halo/platform');
 
-// a photo brought to what a gallery pick gets: 1280 on the long edge, jpeg
-// 70, upright (picture_convert.dart). decoded pixels carry no metadata. the
-// bytes as they came when the platform cannot
-Future<Uint8List> shrinkPhoto(Uint8List b) async => await drawAsJpeg(b) ?? b;
+// a photo brought to what a gallery pick gets at [q], the setting when
+// none is given: standard is 1280 on the long edge, jpeg 70, upright
+// (photo_quality.dart). decoded pixels carry no metadata. the bytes as they
+// came when the platform cannot
+Future<Uint8List> shrinkPhoto(Uint8List b, [PhotoQuality? q]) async =>
+    shrinkTo(b, q ?? await loadPhotoQuality());
 
 // the gallery's picks, asked for whole and shrunk here: the picker's own
 // shrink writes cache/scaled_<name>, so two picks of one name came back as
@@ -215,6 +217,8 @@ Future<List<PickedMedia>> readGalleryPicks(
   Future<void> Function(List<XFile> x)? drop,
   // the picks marked spoilers in the sending sheet, by path
   Set<String> spoilers = const {},
+  // the size the sending sheet picked; the setting when null
+  PhotoQuality? quality,
 }) async {
   final picks = {for (final x in picked) x.path: x}.values.toList();
   final photos = await readPickedPhotos(
@@ -222,7 +226,7 @@ Future<List<PickedMedia>> readGalleryPicks(
       for (final x in picks)
         if (!isVideoPick(x)) x,
     ],
-    shrink: shrink,
+    shrink: shrink ?? (quality == null ? null : (b) => shrinkPhoto(b, quality)),
     drop: drop,
   );
   var i = 0;

@@ -689,6 +689,9 @@ class _NotesScreenState extends State<NotesScreen> {
     _heldOnce();
     final text = n['plaintext'] as String? ?? '';
     final path = (n['file_path'] ?? n['media_path']) as String?;
+    // words can be edited; a photo, a file, a voice note or a sticker is
+    // what it is
+    final words = path == null && n['sticker'] == null && text.isNotEmpty;
     showMenuSheet<String>(
       context,
       label: l10n.a11yMessageActions,
@@ -706,6 +709,12 @@ class _NotesScreenState extends State<NotesScreen> {
                 icon: Icons.download_outlined,
                 label: l10n.fileSaveToDevice,
                 onTap: () => pick('save'),
+              ),
+            if (words)
+              MenuSheetRow(
+                icon: Icons.edit_outlined,
+                label: l10n.commonEdit,
+                onTap: () => pick('edit'),
               ),
           ],
           [
@@ -728,10 +737,35 @@ class _NotesScreenState extends State<NotesScreen> {
           if (path != null) {
             saveReceivedFile(context, path, n['file_name'] as String?);
           }
+        case 'edit':
+          _edit(n, text);
         case 'delete':
           _delete(n);
       }
     });
+  }
+
+  Future<void> _edit(Map<String, Object?> n, String was) async {
+    final result = await showInputSheet(
+      context,
+      title: l10n.commonEdit,
+      initial: was,
+      multiline: true,
+    );
+    final text = result?.trim();
+    if (text == null || text.isEmpty || text == was || !mounted) return;
+    // notes kept before they had a uid are given one now, by their time
+    var uid = n['msg_uid'] as String?;
+    if (uid == null) {
+      uid = newMsgUid();
+      await session.assignUidIfMissing(
+        kNotesPeerId,
+        n['sent_at'] as int? ?? 0,
+        uid,
+      );
+    }
+    await editNote(uid, text);
+    if (mounted) await _load();
   }
 
   Future<void> _delete(Map<String, Object?> n) async {
@@ -813,7 +847,7 @@ class _NotesScreenState extends State<NotesScreen> {
                   title: l10n.notesNoteToSelf,
                   sub: Text(
                     _shared
-                        ? l10n.notesOnAllDevices
+                        ? l10n.notesSyncedWithDevices
                         : l10n.notesOnlyOnThisPhoneShown,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

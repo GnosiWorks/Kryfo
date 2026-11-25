@@ -145,6 +145,17 @@ void startPhoneHistoryCopy(String uid) {
   );
 }
 
+/// a linked device's copy that waits for its phone tries again now, and
+/// one that is not running starts
+void deviceCopyWake() {
+  final c = _deviceCopy;
+  if (c != null) {
+    c.wake();
+    return;
+  }
+  startDeviceHistoryCopy();
+}
+
 /// a linked device takes its copy in, from where it was
 void startDeviceHistoryCopy() {
   if (!_copiesHere || !linkedRole || _deviceCopy != null || _deviceCopying) {

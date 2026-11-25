@@ -9769,9 +9769,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopRunSection => '在这台电脑上';
 
   @override
-  String get desktopTrayRow => '在系统托盘中保持运行';
-
-  @override
   String get desktopTrayHint => '关闭窗口后，消息照常到达。';
 
   @override
@@ -10921,9 +10918,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notesDropToKeep => '拖到这里松开即可保存';
-
-  @override
-  String get notesOnAllDevices => '在你所有的设备上';
 
   @override
   String get notesKeepAnything => '在这里保存文字、照片和文件。它们会出现在你所有的设备上。';
@@ -12787,6 +12781,138 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareWordsAskLine => '请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 个视频',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 个照片和视频',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '已保存 $saved/$total。其余的可在查看器中打开后保存。';
+  }
+
+  @override
+  String get photoQualityTitle => '照片质量';
+
+  @override
+  String get photoQualityOriginal => '原图';
+
+  @override
+  String get photoQualityStandard => '标准';
+
+  @override
+  String get photoQualityLight => '轻量';
+
+  @override
+  String get photoQualityOriginalLine => '保留拍摄时的每个像素。位置和相机信息照样会被删除。';
+
+  @override
+  String get photoQualityStandardLine => '在任何屏幕上都清晰，发送也快。';
+
+  @override
+  String get photoQualityLightLine => '最小，适合慢速网络。';
+
+  @override
+  String get photoQualityHint => '用于你发送的照片';
+
+  @override
+  String get photoQualitySheetLine => '照片发送时的大小。每次发送时都可以另选。';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '约 $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality，约 $size';
+  }
+
+  @override
+  String get voiceHowTitle => '工作原理';
+
+  @override
+  String get voiceHowWhat => '语音消息会变成文字，就显示在每条消息下面。';
+
+  @override
+  String get voiceHowHere => '一切都在这部手机上完成，没有网络也行。你听到的内容不会被发送到任何地方。';
+
+  @override
+  String get voiceHowHereDesk => '一切都在这台电脑上完成，没有网络也行。你听到的内容不会被发送到任何地方。';
+
+  @override
+  String voiceHowSize(String size) {
+    return '语音模型 Whisper 约 $size，正因如此它才能离线听懂多种语言。只需下载一次，除非你更改设置，否则仅在 Wi-Fi 下下载。';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '要删除它，请点“$model”旁边的垃圾桶。已生成的文字会保留。';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 个聊天中有 $m 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '关闭窗口时';
+
+  @override
+  String get desktopCloseKeep => '保持运行';
+
+  @override
+  String get desktopCloseQuit => '退出 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在托盘中，消息会继续送达。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 会退出。再次打开时消息会送达。';
+
+  @override
+  String get desktopStartRowWindows => '随 Windows 启动 Kryfo';
+
+  @override
   String get shareInChat => '在 Kryfo 聊天中发送';
 
   @override
@@ -12864,6 +12990,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareChatRefused => '这个文件不是 Kryfo 签名的，所以 Kryfo 已将其删除。';
+
+  @override
+  String get linkConfirmTitle => '在手机上确认';
+
+  @override
+  String get linkConfirmLine => '在手机上打开 Kryfo。手机确认这台电脑仍已关联后，你的消息就会从这里发出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只关联你自己的、就在你面前的电脑。你关联的任何人都能读取并发送你的所有消息。';
+
+  @override
+  String get devicesNewComputerNotice => '已关联新电脑';
+
+  @override
+  String get devicesNewComputerShade => '它可以读取和发送你的消息。如果不是你的电脑，请打开 Kryfo 将其移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已与你的设备同步';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -22513,9 +22657,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get desktopRunSection => '在這台電腦上';
 
   @override
-  String get desktopTrayRow => '在系統匣中保持執行';
-
-  @override
   String get desktopTrayHint => '關閉視窗後，訊息照常送達。';
 
   @override
@@ -23665,9 +23806,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get notesDropToKeep => '拖到這裡放開即可保存';
-
-  @override
-  String get notesOnAllDevices => '在你所有的裝置上';
 
   @override
   String get notesKeepAnything => '在這裡保存文字、照片和檔案。它們會出現在你所有的裝置上。';
@@ -25531,6 +25669,138 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareWordsAskLine => '請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 張相片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 部影片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 個相片和影片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '已儲存 $saved/$total。其餘的可在檢視器中開啟後儲存。';
+  }
+
+  @override
+  String get photoQualityTitle => '相片品質';
+
+  @override
+  String get photoQualityOriginal => '原圖';
+
+  @override
+  String get photoQualityStandard => '標準';
+
+  @override
+  String get photoQualityLight => '輕量';
+
+  @override
+  String get photoQualityOriginalLine => '保留拍攝時的每個像素。位置和相機資訊照樣會被刪除。';
+
+  @override
+  String get photoQualityStandardLine => '在任何螢幕上都清晰，傳送也快。';
+
+  @override
+  String get photoQualityLightLine => '最小，適合慢速網路。';
+
+  @override
+  String get photoQualityHint => '用於你傳送的相片';
+
+  @override
+  String get photoQualitySheetLine => '相片傳送時的大小。每次傳送時都可以另選。';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '約 $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality，約 $size';
+  }
+
+  @override
+  String get voiceHowTitle => '運作方式';
+
+  @override
+  String get voiceHowWhat => '語音訊息會變成文字，就顯示在每則訊息下面。';
+
+  @override
+  String get voiceHowHere => '一切都在這支手機上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。';
+
+  @override
+  String get voiceHowHereDesk => '一切都在這台電腦上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。';
+
+  @override
+  String voiceHowSize(String size) {
+    return '語音模型 Whisper 約 $size，正因如此它才能離線聽懂多種語言。只需下載一次，除非你變更設定，否則僅在 Wi-Fi 下下載。';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '要刪除它，請點「$model」旁邊的垃圾桶。已產生的文字會保留。';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 個聊天中有 $m 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '關閉視窗時';
+
+  @override
+  String get desktopCloseKeep => '保持執行';
+
+  @override
+  String get desktopCloseQuit => '結束 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在系統匣中，訊息會繼續送達。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 會結束。再次開啟時訊息會送達。';
+
+  @override
+  String get desktopStartRowWindows => '隨 Windows 啟動 Kryfo';
+
+  @override
   String get shareInChat => '在 Kryfo 聊天中傳送';
 
   @override
@@ -25608,4 +25878,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareChatRefused => '這個檔案不是由 Kryfo 簽署的，所以 Kryfo 已將其刪除。';
+
+  @override
+  String get linkConfirmTitle => '在手機上確認';
+
+  @override
+  String get linkConfirmLine => '在手機上開啟 Kryfo。手機確認這台電腦仍已連結後，你的訊息就會從這裡送出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只連結你自己的、就在你面前的電腦。你連結的任何人都能讀取並傳送你的所有訊息。';
+
+  @override
+  String get devicesNewComputerNotice => '已連結新電腦';
+
+  @override
+  String get devicesNewComputerShade => '它可以讀取和傳送你的訊息。如果不是你的電腦，請開啟 Kryfo 將它移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已與你的裝置同步';
 }

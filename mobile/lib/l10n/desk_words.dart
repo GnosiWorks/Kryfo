@@ -419,6 +419,7 @@ extension DeskWords on AppLocalizations {
       onDesktop ? voiceModelPrivacyDesk : voiceModelPrivacy;
   String get voiceKeptNoteShown =>
       onDesktop ? voiceKeptNoteDesk : voiceKeptNote;
+  String get voiceHowHereShown => onDesktop ? voiceHowHereDesk : voiceHowHere;
   String get notificationsLeadShown =>
       onDesktop ? notificationsLeadDesk : notificationsLead;
   String get photoOnlyHereShown =>

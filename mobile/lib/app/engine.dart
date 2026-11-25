@@ -868,9 +868,10 @@ class HaloEngine {
     final p = arg.toNativeUtf8();
     try {
       final r = engineTake(_addrCaught(ident, p));
+      if (r.startsWith('error')) return r;
       return r == '1' || r == 'p' ? r : '0';
-    } catch (_) {
-      return '0';
+    } catch (e) {
+      return 'error: ${e.runtimeType}';
     } finally {
       malloc.free(p);
     }
@@ -950,6 +951,28 @@ class HaloEngine {
       return Future.value(kDevRefused);
     }
     return _identFfiOnIsolate('HaloNostrSendLast', ident, [
+      arg,
+      padRumor(b64Cipher),
+      opener ? 'opener' : '',
+    ]).timeout(
+      const Duration(seconds: 60),
+      onTimeout: () => 'error: relay timeout',
+    );
+  }
+
+  // a linked computer's sealed ask to its own phone while its start check
+  // holds it, [arg] as nostrSendDevice's: a few per process go past the
+  // engine's hold (send_hold.go)
+  Future<String> nostrSendAsk(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) {
+    if (devPairRefused(ident, arg)) {
+      return Future.value(kDevRefused);
+    }
+    return _identFfiOnIsolate('HaloNostrSendAsk', ident, [
       arg,
       padRumor(b64Cipher),
       opener ? 'opener' : '',

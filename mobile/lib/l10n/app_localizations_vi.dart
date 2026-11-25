@@ -9769,9 +9769,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get desktopRunSection => 'Trên máy tính này';
 
   @override
-  String get desktopTrayRow => 'Tiếp tục chạy trong khay hệ thống';
-
-  @override
   String get desktopTrayHint => 'Tin nhắn vẫn đến khi cửa sổ đã đóng.';
 
   @override
@@ -10921,9 +10918,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notesDropToKeep => 'Thả vào đây để giữ lại';
-
-  @override
-  String get notesOnAllDevices => 'Trên mọi thiết bị của bạn';
 
   @override
   String get notesKeepAnything => 'Giữ chữ, ảnh và tệp ở đây. Chúng hiện trên mọi thiết bị của bạn.';
@@ -12787,6 +12781,138 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareWordsAskLine => 'Nhờ họ đọc to 4 từ mà Kryfo của họ hiện. Đây là của bạn.';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã lưu $n ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã lưu $n video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã lưu $n ảnh và video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'Đã lưu $saved trên $total. Mở những mục còn lại trong trình xem để lưu.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Chất lượng ảnh';
+
+  @override
+  String get photoQualityOriginal => 'Gốc';
+
+  @override
+  String get photoQualityStandard => 'Tiêu chuẩn';
+
+  @override
+  String get photoQualityLight => 'Nhẹ';
+
+  @override
+  String get photoQualityOriginalLine => 'Mọi điểm ảnh, như khi chụp. Vị trí và thông tin máy ảnh vẫn được xóa.';
+
+  @override
+  String get photoQualityStandardLine => 'Sắc nét trên mọi màn hình và gửi nhanh.';
+
+  @override
+  String get photoQualityLightLine => 'Nhỏ nhất, cho mạng chậm.';
+
+  @override
+  String get photoQualityHint => 'Cho ảnh bạn gửi';
+
+  @override
+  String get photoQualitySheetLine => 'Kích thước ảnh của bạn khi gửi. Mỗi lần gửi bạn có thể chọn kích thước khác.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'khoảng $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, khoảng $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'Cách hoạt động';
+
+  @override
+  String get voiceHowWhat => 'Tin nhắn thoại được chuyển thành chữ để bạn đọc ngay bên dưới.';
+
+  @override
+  String get voiceHowHere => 'Mọi thứ chạy ngay trên điện thoại này, kể cả khi không có mạng. Những gì bạn nghe không được gửi đi đâu cả.';
+
+  @override
+  String get voiceHowHereDesk => 'Mọi thứ chạy ngay trên máy tính này, kể cả khi không có mạng. Những gì bạn nghe không được gửi đi đâu cả.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'Mô hình giọng nói Whisper nặng khoảng $size. Nhờ vậy nó hiểu được nhiều ngôn ngữ mà không cần mạng. Chỉ tải một lần, chỉ qua Wi-Fi trừ khi bạn đổi cài đặt.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'Để xóa, chạm vào thùng rác cạnh $model. Các bản chép lời đã tạo vẫn được giữ.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n tin nhắn mới',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m tin nhắn mới trong $c cuộc trò chuyện',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Khi tôi đóng cửa sổ';
+
+  @override
+  String get desktopCloseKeep => 'Tiếp tục chạy';
+
+  @override
+  String get desktopCloseQuit => 'Thoát Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo ở lại khay hệ thống và tin nhắn vẫn tiếp tục đến.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo sẽ thoát. Tin nhắn sẽ đến khi bạn mở lại.';
+
+  @override
+  String get desktopStartRowWindows => 'Khởi động Kryfo cùng Windows';
+
+  @override
   String get shareInChat => 'Gửi trong cuộc trò chuyện Kryfo';
 
   @override
@@ -12864,4 +12990,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'Tệp này không do Kryfo ký, nên Kryfo đã xóa nó.';
+
+  @override
+  String get linkConfirmTitle => 'Xác nhận trên điện thoại của bạn';
+
+  @override
+  String get linkConfirmLine => 'Mở Kryfo trên điện thoại của bạn. Khi điện thoại xác nhận máy tính này vẫn được liên kết, tin nhắn của bạn sẽ gửi từ đây.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Chỉ liên kết máy tính của chính bạn và đang ở ngay trước mặt bạn. Bất kỳ ai bạn liên kết đều có thể đọc và gửi mọi tin nhắn của bạn.';
+
+  @override
+  String get devicesNewComputerNotice => 'Đã liên kết máy tính mới';
+
+  @override
+  String get devicesNewComputerShade => 'Máy này có thể đọc và gửi tin nhắn của bạn. Nếu không phải của bạn, hãy mở Kryfo và gỡ bỏ.';
+
+  @override
+  String get notesSyncedWithDevices => 'Đã đồng bộ với các thiết bị của bạn';
 }

@@ -9821,9 +9821,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get desktopRunSection => 'በዚህ ኮምፒውተር ላይ';
 
   @override
-  String get desktopTrayRow => 'በtray ውስጥ መሥራቱን ይቀጥል';
-
-  @override
   String get desktopTrayHint => 'መስኮቱ ተዘግቶ እያለም መልእክቶች መድረሳቸውን ይቀጥላሉ።';
 
   @override
@@ -10983,9 +10980,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get notesDropToKeep => 'ለማቆየት እዚህ ይጣሉ';
-
-  @override
-  String get notesOnAllDevices => 'በሁሉም መሣሪያዎችዎ ላይ';
 
   @override
   String get notesKeepAnything => 'ቃላትን፣ ፎቶዎችን እና ፋይሎችን እዚህ ያቆዩ። በሁሉም መሣሪያዎችዎ ላይ ይታያሉ።';
@@ -12857,6 +12851,141 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareWordsAskLine => 'Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ፎቶዎች ተቀምጠዋል',
+      one: '$n ፎቶ ተቀምጧል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ቪዲዮዎች ተቀምጠዋል',
+      one: '$n ቪዲዮ ተቀምጧል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ፎቶዎችና ቪዲዮዎች ተቀምጠዋል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'ከ$total ውስጥ $saved ተቀምጠዋል። የቀሩትን ለማስቀመጥ በመመልከቻው ይክፈቷቸው።';
+  }
+
+  @override
+  String get photoQualityTitle => 'የፎቶ ጥራት';
+
+  @override
+  String get photoQualityOriginal => 'ኦሪጅናል';
+
+  @override
+  String get photoQualityStandard => 'መደበኛ';
+
+  @override
+  String get photoQualityLight => 'ቀላል';
+
+  @override
+  String get photoQualityOriginalLine => 'እያንዳንዱ ፒክሰል፣ እንደተነሳው። አካባቢና የካሜራ ዝርዝሮች አሁንም ይወገዳሉ።';
+
+  @override
+  String get photoQualityStandardLine => 'በማንኛውም ስክሪን ላይ ጥርት ያለና በፍጥነት የሚላክ።';
+
+  @override
+  String get photoQualityLightLine => 'በጣም ትንሹ፣ ለዝግተኛ አውታረ መረቦች።';
+
+  @override
+  String get photoQualityHint => 'ለሚልኳቸው ፎቶዎች';
+
+  @override
+  String get photoQualitySheetLine => 'ፎቶዎችዎ የሚላኩበት መጠን። በእያንዳንዱ ጊዜ ሲልኩ ሌላ መምረጥ ይችላሉ።';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'በግምት $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality፣ በግምት $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'እንዴት እንደሚሰራ';
+
+  @override
+  String get voiceHowWhat => 'የድምፅ መልዕክቶች ከእያንዳንዳቸው ስር ሊያነቡት ወደሚችሉት ጽሑፍ ይቀየራሉ።';
+
+  @override
+  String get voiceHowHere => 'ሁሉም ነገር በዚህ ስልክ ላይ ይሰራል፣ ኢንተርኔት ባይኖርም። የሚሰሙት ምንም ነገር ወደየትም አይላክም።';
+
+  @override
+  String get voiceHowHereDesk => 'ሁሉም ነገር በዚህ ኮምፒውተር ላይ ይሰራል፣ ኢንተርኔት ባይኖርም። የሚሰሙት ምንም ነገር ወደየትም አይላክም።';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'የንግግር ሞዴሉ Whisper በግምት $size ነው። ብዙ ቋንቋዎችን ያለ ኢንተርኔት እንዲረዳ የሚያስችለው ይህ ነው። አንድ ጊዜ ይወርዳል፣ ካልቀየሩት በስተቀር በWi-Fi ብቻ።';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'ለማጥፋት ከ$model አጠገብ ያለውን የቆሻሻ መጣያ ይንኩ። አስቀድመው የተሰሩ ግልባጮች ይቆያሉ።';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n አዲስ መልዕክቶች',
+      one: '$n አዲስ መልዕክት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'በ$c ውይይቶች ውስጥ $m አዲስ መልዕክቶች',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'መስኮቱን ስዘጋ';
+
+  @override
+  String get desktopCloseKeep => 'መስራቱን ቀጥል';
+
+  @override
+  String get desktopCloseQuit => 'Kryfoን ዝጋ';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo በትሬይ ውስጥ ይቆያል፣ መልዕክቶችም መምጣታቸውን ይቀጥላሉ።';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo ይዘጋል። እንደገና ሲከፍቱት መልዕክቶች ይደርሳሉ።';
+
+  @override
+  String get desktopStartRowWindows => 'Kryfoን ከWindows ጋር አስጀምር';
+
+  @override
   String get shareInChat => 'በKryfo ውይይት ይላኩ';
 
   @override
@@ -12934,4 +13063,22 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'ይህ ፋይል በKryfo የተፈረመ አልነበረም፣ ስለዚህ Kryfo ሰርዞታል።';
+
+  @override
+  String get linkConfirmTitle => 'በስልክዎ ላይ ያረጋግጡ';
+
+  @override
+  String get linkConfirmLine => 'Kryfoን በስልክዎ ላይ ይክፈቱ። ይህ ኮምፒውተር አሁንም መገናኘቱን ሲያረጋግጥ መልዕክቶችዎ ከዚህ ይላካሉ።';
+
+  @override
+  String get devicesLinkOwnWarning => 'የእርስዎ የሆነና ፊትዎ ያለ ኮምፒውተር ብቻ ያገናኙ። ያገናኙት ማንኛውም ሰው ሁሉንም መልዕክቶችዎን ማንበብና መላክ ይችላል።';
+
+  @override
+  String get devicesNewComputerNotice => 'አዲስ ኮምፒውተር ተገናኝቷል';
+
+  @override
+  String get devicesNewComputerShade => 'መልዕክቶችዎን ማንበብና መላክ ይችላል። የእርስዎ ካልሆነ Kryfoን ከፍተው ያስወግዱት።';
+
+  @override
+  String get notesSyncedWithDevices => 'ከመሣሪያዎችዎ ጋር ተመሳስሏል';
 }

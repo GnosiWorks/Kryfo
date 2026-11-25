@@ -9825,9 +9825,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get desktopRunSection => 'Bu bilgisayarda';
 
   @override
-  String get desktopTrayRow => 'Sistem tepsisinde çalışmaya devam et';
-
-  @override
   String get desktopTrayHint => 'Pencere kapalıyken de mesajlar gelmeye devam eder.';
 
   @override
@@ -10977,9 +10974,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notesDropToKeep => 'Saklamak için buraya bırak';
-
-  @override
-  String get notesOnAllDevices => 'Tüm cihazlarında';
 
   @override
   String get notesKeepAnything => 'Yazılarını, fotoğraflarını ve dosyalarını burada sakla. Tüm cihazlarında görünürler.';
@@ -12845,6 +12839,141 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareWordsAskLine => 'Kryfo’larının gösterdiği 4 kelimeyi okumalarını iste. Bunlar seninkiler.';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n fotoğraf kaydedildi',
+      one: '$n fotoğraf kaydedildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n video kaydedildi',
+      one: '$n video kaydedildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n fotoğraf ve video kaydedildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$total öğeden $saved tanesi kaydedildi. Diğerlerini kaydetmek için görüntüleyicide aç.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Fotoğraf kalitesi';
+
+  @override
+  String get photoQualityOriginal => 'Orijinal';
+
+  @override
+  String get photoQualityStandard => 'Standart';
+
+  @override
+  String get photoQualityLight => 'Hafif';
+
+  @override
+  String get photoQualityOriginalLine => 'Çekildiği gibi, her piksel. Konum ve kamera bilgileri yine de kaldırılır.';
+
+  @override
+  String get photoQualityStandardLine => 'Her ekranda net ve hızlı gönderilir.';
+
+  @override
+  String get photoQualityLightLine => 'En küçüğü, yavaş ağlar için.';
+
+  @override
+  String get photoQualityHint => 'Gönderdiğin fotoğraflar için';
+
+  @override
+  String get photoQualitySheetLine => 'Fotoğraflarının gönderildiği boyut. Her gönderişte başka birini seçebilirsin.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'yaklaşık $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, yaklaşık $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'Nasıl çalışır';
+
+  @override
+  String get voiceHowWhat => 'Sesli mesajlar, her birinin hemen altında okuyabileceğin yazıya dönüşür.';
+
+  @override
+  String get voiceHowHere => 'Her şey bu telefonda çalışır, internet olmasa bile. Dinlediğin hiçbir şey bir yere gönderilmez.';
+
+  @override
+  String get voiceHowHereDesk => 'Her şey bu bilgisayarda çalışır, internet olmasa bile. Dinlediğin hiçbir şey bir yere gönderilmez.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'Konuşma modeli Whisper yaklaşık $size. Bu sayede internetsiz birçok dili anlayabilir. Bir kez indirilir, sen değiştirmedikçe yalnızca Wi-Fi ile.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'Silmek için $model yanındaki çöp kutusuna dokun. Önceden yapılan dökümler kalır.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n yeni mesaj',
+      one: '$n yeni mesaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c sohbette $m yeni mesaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Pencereyi kapattığımda';
+
+  @override
+  String get desktopCloseKeep => 'Çalışmaya devam et';
+
+  @override
+  String get desktopCloseQuit => 'Kryfo\'dan çık';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo sistem tepsisinde kalır ve mesajlar gelmeye devam eder.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo kapanır. Tekrar açtığında mesajlar gelir.';
+
+  @override
+  String get desktopStartRowWindows => 'Kryfo\'yu Windows ile başlat';
+
+  @override
   String get shareInChat => 'Kryfo sohbetinde gönder';
 
   @override
@@ -12922,4 +13051,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'Bu dosya Kryfo tarafından imzalanmamıştı, bu yüzden Kryfo onu sildi.';
+
+  @override
+  String get linkConfirmTitle => 'Telefonundan onayla';
+
+  @override
+  String get linkConfirmLine => 'Telefonunda Kryfo’yu aç. Bu bilgisayarın hâlâ bağlı olduğunu doğruladığında mesajların buradan gider.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Yalnızca sana ait ve önünde duran bir bilgisayarı bağla. Bağladığın herkes tüm mesajlarını okuyabilir ve gönderebilir.';
+
+  @override
+  String get devicesNewComputerNotice => 'Yeni bilgisayar bağlandı';
+
+  @override
+  String get devicesNewComputerShade => 'Mesajlarını okuyabilir ve gönderebilir. Senin değilse Kryfo’yu açıp kaldır.';
+
+  @override
+  String get notesSyncedWithDevices => 'Cihazlarınla eşitlendi';
 }

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
+import 'package:kryfo/screen_awake.dart';
 import 'package:kryfo/voice_opus.dart' show voicePeaksForTest;
 import 'package:kryfo/widgets/media_bubbles.dart';
 import 'package:kryfo/widgets/voice_parts.dart';
@@ -166,6 +167,35 @@ void main() {
     // the third waits for the second's own end
     expect(plays(c), 0);
     await close(t);
+  });
+
+  testWidgets('the screen stays on while a note plays, and sleeps after', (
+    t,
+  ) async {
+    final told = <bool>[];
+    resetScreenAwakeForTest();
+    screenAwakeSet = (on) async => told.add(on);
+    addTearDown(() {
+      resetScreenAwakeForTest();
+      screenAwakeSet = (_) async {};
+    });
+    final a = note('a');
+    await t.pumpWidget(chain([('a', a)]));
+    await until(t, () => find.text('0:03').evaluate().isNotEmpty);
+    expect(told, isEmpty);
+    await t.tap(find.byIcon(Icons.play_arrow_rounded).first);
+    await until(t, () => plays(a) == 1 && screenHeldAwake);
+    expect(told, [true]);
+    // the end lets it sleep
+    _event(playerOf(a)!, 4);
+    await until(t, () => !screenHeldAwake);
+    expect(told, [true, false]);
+    // played again, then the chat closed under it: let go too
+    await t.tap(find.byIcon(Icons.play_arrow_rounded).first);
+    await until(t, () => screenHeldAwake);
+    await close(t);
+    expect(screenHeldAwake, isFalse);
+    expect(told.last, isFalse);
   });
 
   testWidgets('a note that is not there is passed over', (t) async {

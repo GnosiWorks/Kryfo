@@ -5,6 +5,7 @@ import 'history_copy_screen.dart';
 import 'saved_screen.dart';
 import 'transport_screen.dart';
 import '../widgets/desk_menu.dart';
+import '../devices/link_check.dart' show LinkCheckStage, linkCheck;
 import '../widgets/link_check_pill.dart';
 import '../widgets/press_scale.dart';
 import '../widgets/entrance.dart';
@@ -12,6 +13,7 @@ import '../widgets/ease_size.dart' show EaseSize;
 import '../widgets/stagger_in.dart';
 import 'requests_screen.dart';
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'donate_screen.dart';
@@ -38,7 +40,8 @@ import '../widgets/nav_bar.dart';
 import 'package:flutter/services.dart';
 import '../theme.dart';
 import '../invite_share.dart' show shareInvite;
-import '../desktop/desktop_mode.dart' show canShareOut, computerLock, onDesktop;
+import '../desktop/desktop_mode.dart'
+    show canShareOut, computerLock, desktopRun, onDesktop;
 import '../orientation.dart' show tabletSized;
 import '../wide/wide_home.dart';
 import '../wide/wide_pane.dart';
@@ -599,6 +602,7 @@ class _ChatsTab extends StatelessWidget {
           ),
           const _OfflineStrip(),
           const LinkCheckListPill(),
+          if (kLinkedDevicesOn) const _LinkConfirmCard(),
           const _AutoStrip(),
           const _AutoOffer(),
           const _BridgeHint(),
@@ -613,6 +617,7 @@ class _ChatsTab extends StatelessWidget {
           const UpdateHint(),
           const _ShotsCard(),
           const _ComputerBackupCard(),
+          const _StartAskCard(),
           if (kLinkedDevicesOn) const _LinkNoticeCard(),
           if (kLinkedDevicesOn) const _HistoryCopyCard(),
           if (kLinkedDevicesOn) const _LinkedComingCard(),
@@ -1177,6 +1182,9 @@ class _HomeCard extends StatelessWidget {
   final List<Widget> actions;
   // how far something under way is, 0 to 1: a bar under the line
   final double? progress;
+  // under way with no measure yet: a bar that moves, still under reduced
+  // motion
+  final bool busy;
   const _HomeCard({
     required this.show,
     required this.id,
@@ -1187,6 +1195,7 @@ class _HomeCard extends StatelessWidget {
     this.lineColor,
     this.wash = false,
     this.progress,
+    this.busy = false,
   });
 
   @override
@@ -1246,7 +1255,20 @@ class _HomeCard extends StatelessWidget {
                   // the bar grows in and moves on smoothly, at once under
                   // reduced motion
                   EaseSize(
-                    child: progress == null
+                    child: progress == null && busy
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(2),
+                              child: LinearProgressIndicator(
+                                value: motionStill(context) ? 0 : null,
+                                minHeight: 3,
+                                color: tint,
+                                backgroundColor: tint.withValues(alpha: 0.18),
+                              ),
+                            ),
+                          )
+                        : progress == null
                         ? const SizedBox(width: double.infinity)
                         : Padding(
                             padding: const EdgeInsets.only(top: 10),
@@ -1287,6 +1309,38 @@ class _HomeCard extends StatelessWidget {
 
 // a device was linked to the account: said on every own device, and it
 // stays until the person opens the devices page. never in the decoy
+// a linked computer its phone has not confirmed yet, past the check's
+// first seconds: what to do on the phone, and a retry. what is written
+// waits meanwhile
+class _LinkConfirmCard extends StatelessWidget {
+  const _LinkConfirmCard();
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<LinkCheckStage?>(
+    valueListenable: linkCheck,
+    builder: (context, stage, _) => _HomeCard(
+      show: stage == LinkCheckStage.retrying && linkedRole,
+      id: 'link-confirm',
+      tint: HaloColors.amber,
+      wash: true,
+      title: l10n.linkConfirmTitle,
+      line: l10n.linkConfirmLine,
+      lineColor: HaloColors.text,
+      actions: [
+        CardAction(
+          label: l10n.commonTryAgain,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            linkCheckRetry();
+          },
+          fill: HaloColors.amber,
+          ink: HaloColors.onAmber,
+        ),
+      ],
+    ),
+  );
+}
+
 class _LinkNoticeCard extends StatelessWidget {
   const _LinkNoticeCard();
 
@@ -1326,6 +1380,27 @@ class _LinkNoticeCard extends StatelessWidget {
               fill: HaloColors.amber,
               ink: HaloColors.onAmber,
             ),
+            // one device just linked, on the phone that links: removed
+            // from here as from its row
+            if (all.length == 1 && all.single.why == null && !linkedRole)
+              CardAction(
+                label: l10n.devicesRemove,
+                onTap: () async {
+                  HapticFeedback.selectionClick();
+                  final src = await ownDevicesSource();
+                  if (!context.mounted) return;
+                  await Navigator.of(context).push(
+                    haloRoute(
+                      LinkedDevicesScreen(
+                        source: src,
+                        copyPage: historyCopyPage,
+                        removeFirst: all.single.uid,
+                      ),
+                    ),
+                  );
+                },
+                ink: HaloColors.text,
+              ),
           ],
         );
       },
@@ -1432,6 +1507,9 @@ class _HistoryCopyCard extends StatelessWidget {
                   s.step != HistoryCopyStep.making
               ? s.share
               : null,
+          // nothing counted yet: the bar moves while the phone makes it or
+          // is waited for
+          busy: s != null && !over,
           actions: [
             CardAction(
               label: l10n.historyCopySee,
@@ -1893,6 +1971,49 @@ class _ComputerBackupCard extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+// an update on a computer: the start with it is asked once, never turned
+// on by itself. a new install has it on from its first open
+class _StartAskCard extends StatelessWidget {
+  const _StartAskCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final run = desktopRun;
+    if (!onDesktop || run == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: Listenable.merge([run, lockState]),
+      builder: (context, _) => _HomeCard(
+        show: run.startAskDue && !lockState.inDecoy && !lockState.inVault,
+        id: 'start-ask',
+        tint: HaloColors.amber,
+        title: Platform.isWindows
+            ? l10n.desktopStartRowWindows
+            : l10n.desktopStartRow,
+        line: l10n.desktopStartHint,
+        actions: [
+          CardAction(
+            label: l10n.gifAskTurnOn,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              unawaited(run.answerStartAsk(true));
+            },
+            fill: HaloColors.amber,
+            ink: HaloColors.onAmber,
+          ),
+          CardAction(
+            label: l10n.homeNotNow,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              unawaited(run.answerStartAsk(false));
+            },
+            ink: HaloColors.text,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -4049,11 +4170,17 @@ class _QuickTiles extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: _QuickTile(
-                icon: Icons.edit_note_rounded,
-                title: l10n.homeNoteToSelf,
-                line: l10n.homeOnlyOnThisPhoneShown,
-                onTap: onNotes,
+              // synced with my other devices, or kept here alone
+              child: ListenableBuilder(
+                listenable: Listenable.merge([notesSynced, lockState]),
+                builder: (context, _) => _QuickTile(
+                  icon: Icons.edit_note_rounded,
+                  title: l10n.homeNoteToSelf,
+                  line: notesSynced.value && !lockState.inDecoy && !sessionQuiet
+                      ? l10n.notesSyncedWithDevices
+                      : l10n.homeOnlyOnThisPhoneShown,
+                  onTap: onNotes,
+                ),
               ),
             ),
             const SizedBox(width: 10),

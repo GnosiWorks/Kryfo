@@ -34,6 +34,9 @@ import 'sheet_handle.dart';
 import 'send_tray.dart';
 import 'confirm_sheet.dart' show showConfirmSheet, showInputSheet;
 import '../file_drop.dart' show kFreeFileBytes;
+import '../photo_quality.dart';
+import '../photo_sizes.dart';
+import 'photo_quality_pick.dart';
 
 enum SendTab { gallery, files, recent }
 
@@ -90,11 +93,14 @@ class SendSheetResult {
   final String caption;
   // the photos marked as spoilers, by their path: blurred until tapped
   final Set<String> spoilers;
+  // the size the photos go at; the setting when null
+  final PhotoQuality? quality;
   const SendSheetResult(
     this.picks, {
     this.asFiles = false,
     this.caption = '',
     this.spoilers = const {},
+    this.quality,
   });
 
   /// what goes through the photo preview, in order
@@ -165,6 +171,11 @@ class SendShortcut {
 
 @visibleForTesting
 LockGuard sendSheetGuard = lockGuard;
+
+/// the guess of how big the photos are at each quality, fixed by the tests
+@visibleForTesting
+Future<Map<PhotoQuality, int>> Function(List<SizedPhoto> photos)
+sendSheetSizes = guessSizes;
 
 /// the clock the day lines read, fixed by the goldens
 @visibleForTesting
@@ -263,6 +274,11 @@ class SendSheetState extends State<SendSheet> {
   bool get _everyCleaned =>
       _chosen.isNotEmpty && _chosen.every((p) => _cleans[p.path] == true);
   bool _asFiles = false;
+  // the size photos go at, the setting until one is picked here
+  PhotoQuality? _quality;
+  // about how big the chosen photos are at each, for the chosen set
+  Map<PhotoQuality, int>? _sizes;
+  String? _sizesOf;
   // names typed in the tray, and the photos marked as spoilers
   final _names = <SendPick, String>{};
   final _spoilers = <SendPick>{};
@@ -276,9 +292,39 @@ class SendSheetState extends State<SendSheet> {
   @visibleForTesting
   List<SendPick> get chosen => List.unmodifiable(_chosen);
 
+  @visibleForTesting
+  PhotoQuality? get quality => _quality;
+
+  // the chosen photos, the ones a quality is for
+  List<SendPick> get _photos => [
+    for (final p in _chosen)
+      if (p.media && !p.video) p,
+  ];
+
+  // the sizes guessed again whenever the chosen photos change
+  void _guessSizes() {
+    final photos = _photos;
+    final key = [for (final p in photos) p.path].join('\n');
+    if (key == _sizesOf) return;
+    _sizesOf = key;
+    _sizes = null;
+    if (photos.isEmpty) return;
+    sendSheetSizes([for (final p in photos) (path: p.path, size: p.size)]).then(
+      (v) {
+        if (mounted && _sizesOf == key) setState(() => _sizes = v);
+      },
+      onError: (Object e) {
+        dlog('send sheet: sizes (${e.runtimeType})');
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
+    loadPhotoQuality().then((q) {
+      if (mounted) setState(() => _quality ??= q);
+    });
     _unguard = sendSheetGuard.closeOnLock(() {
       _unguard = null;
       // the lock takes it down whatever was picked: no question first. a
@@ -371,6 +417,7 @@ class SendSheetState extends State<SendSheet> {
         [for (final p in _chosen) _names[p] == null ? p : p.named(_names[p]!)],
         asFiles: _asFiles,
         caption: _caption.text.trim(),
+        quality: _quality,
         // a photo that goes as a file is no spoiler
         spoilers: _asFiles || !widget.spoilers
             ? const {}
@@ -458,6 +505,8 @@ class SendSheetState extends State<SendSheet> {
         mq.padding.bottom;
     final height = compact ? math.min(full, short) : full;
     final anyMedia = _chosen.any((p) => p.media);
+    _guessSizes();
+    final quality = _quality;
     // back with picks in the tray asks before they go
     return PopScope(
       canPop: _chosen.isEmpty || _sent,
@@ -574,6 +623,14 @@ class SendSheetState extends State<SendSheet> {
                 showAsFiles: anyMedia,
                 asFiles: _asFiles,
                 onAsFiles: (v) => setState(() => _asFiles = v),
+                // photos as files go as they are: no size to pick
+                quality: _asFiles || quality == null || _photos.isEmpty
+                    ? null
+                    : PhotoQualityPick(
+                        on: quality,
+                        sizes: _sizes,
+                        onPick: (q) => setState(() => _quality = q),
+                      ),
                 caption: _caption,
                 onSend: _send,
               ),
@@ -978,6 +1035,8 @@ class _Foot extends StatelessWidget {
   final bool showAsFiles;
   final bool asFiles;
   final ValueChanged<bool> onAsFiles;
+  // the photos' size, while there are photos that go as photos
+  final Widget? quality;
   final TextEditingController caption;
   final VoidCallback onSend;
   const _Foot({
@@ -987,6 +1046,7 @@ class _Foot extends StatelessWidget {
     required this.showAsFiles,
     required this.asFiles,
     required this.onAsFiles,
+    this.quality,
     required this.caption,
     required this.onSend,
   });
@@ -1027,6 +1087,16 @@ class _Foot extends StatelessWidget {
                             tray!,
                             const SizedBox(height: 12),
                           ],
+                          EaseSize(
+                            duration: const Duration(milliseconds: 220),
+                            alignment: Alignment.topCenter,
+                            child: quality == null
+                                ? const SizedBox(width: double.infinity)
+                                : Padding(
+                                    padding: const EdgeInsets.only(bottom: 12),
+                                    child: quality,
+                                  ),
+                          ),
                           if (showAsFiles)
                             Padding(
                               padding: const EdgeInsets.only(bottom: 10),

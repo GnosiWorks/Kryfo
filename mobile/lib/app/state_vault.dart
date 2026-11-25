@@ -253,12 +253,34 @@ extension AppStateVault on AppState {
           }
           if (!stays) await _router.forgetSealed(id);
         }
+        // what it filed is the session's own from now on
+        await _heldAgain(vault);
         await refreshContacts();
         await refreshGroups();
         await Future.delayed(const Duration(milliseconds: 60));
       }
     } finally {
       _unsealing = false;
+    }
+  }
+
+  // the open session read again from [vault]'s rows, for chats an unseal
+  // filed there. a lock or vault change meanwhile keeps what it left, and
+  // a hide or removal that swapped the session first is read again
+  Future<void> _heldAgain(HaloDb vault) async {
+    for (var i = 0; i < 3; i++) {
+      final was = _session;
+      if (!identical(_openVault, vault)) return;
+      try {
+        final now = await Session.withVault(was.primary, vault);
+        if (identical(_session, was)) {
+          _session = now;
+          return;
+        }
+      } catch (e) {
+        dlog('unseal: session not rebuilt (${e.runtimeType})');
+        return;
+      }
     }
   }
 

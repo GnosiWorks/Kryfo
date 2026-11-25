@@ -9818,9 +9818,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get desktopRunSection => 'On this computer';
 
   @override
-  String get desktopTrayRow => 'Keep running in the tray';
-
-  @override
   String get desktopTrayHint => 'Messages keep arriving with the window closed.';
 
   @override
@@ -10980,9 +10977,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesDropToKeep => 'Drop here to keep it';
-
-  @override
-  String get notesOnAllDevices => 'On all your devices';
 
   @override
   String get notesKeepAnything => 'Keep words, photos and files here. They show on all your devices.';
@@ -12854,6 +12848,141 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareWordsAskLine => 'Ask them to read out the 4 words their Kryfo shows. These are yours.';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n photos saved',
+      one: '$n photo saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n videos saved',
+      one: '$n video saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n photos and videos saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'Saved $saved of $total. Open the others in the viewer to save them.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Photo quality';
+
+  @override
+  String get photoQualityOriginal => 'Original';
+
+  @override
+  String get photoQualityStandard => 'Standard';
+
+  @override
+  String get photoQualityLight => 'Light';
+
+  @override
+  String get photoQualityOriginalLine => 'Every pixel, as taken. Location and camera details are still removed.';
+
+  @override
+  String get photoQualityStandardLine => 'Sharp on any screen and quick to send.';
+
+  @override
+  String get photoQualityLightLine => 'Smallest, for slow networks.';
+
+  @override
+  String get photoQualityHint => 'For the photos you send';
+
+  @override
+  String get photoQualitySheetLine => 'The size your photos go at. You can pick another each time you send.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'about $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, about $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'How it works';
+
+  @override
+  String get voiceHowWhat => 'Voice messages turn into text you can read, right under each one.';
+
+  @override
+  String get voiceHowHere => 'It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.';
+
+  @override
+  String get voiceHowHereDesk => 'It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'The speech model, Whisper, is about $size. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'To delete it, tap the bin next to $model. Transcripts already made stay.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n new messages',
+      one: '$n new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m new messages in $c chats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'When I close the window';
+
+  @override
+  String get desktopCloseKeep => 'Keep running';
+
+  @override
+  String get desktopCloseQuit => 'Quit Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo stays in the tray and messages keep arriving.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo closes. Messages arrive when you open it again.';
+
+  @override
+  String get desktopStartRowWindows => 'Start Kryfo with Windows';
+
+  @override
   String get shareInChat => 'Send in a Kryfo chat';
 
   @override
@@ -12931,4 +13060,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'This file wasn\'t signed by Kryfo, so Kryfo deleted it.';
+
+  @override
+  String get linkConfirmTitle => 'Confirm on your phone';
+
+  @override
+  String get linkConfirmLine => 'Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.';
+
+  @override
+  String get devicesNewComputerNotice => 'New computer linked';
+
+  @override
+  String get devicesNewComputerShade => 'It can read and send your messages. If it isn\'t yours, open Kryfo and remove it.';
+
+  @override
+  String get notesSyncedWithDevices => 'Synced with your devices';
 }

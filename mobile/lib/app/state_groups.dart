@@ -263,6 +263,13 @@ extension AppStateGroups on AppState {
             isAdmin: false,
             adminId: senderHaloId,
           );
+          // a re-add into the open vault: the session reads it again, so
+          // the chat routes there. an unseal does this once per batch
+          if (!_unsealing &&
+              identical(db, _openVault) &&
+              !_session.isHidden(groupId)) {
+            await _heldAgain(db);
+          }
         } else {
           // already in the group: reconcile the member list so a re-add or
           // membership change syncs instead of leaving a stale count.

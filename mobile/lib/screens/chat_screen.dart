@@ -110,6 +110,7 @@ import '../file_kind.dart'
         readFileFactsFresh,
         sendLaneCleans;
 import '../file_save.dart' show saveReceivedFile;
+import '../media_save_set.dart' show MediaOut, saveMediaSet;
 import '../widgets/notice_banner.dart';
 import '../widgets/shield_note.dart';
 import '../scam_shield.dart' show ShieldFlag;
@@ -2999,10 +3000,14 @@ class _ChatScreenState extends State<ChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
-    // a photo or video saved to the device as the viewer saves it
-    final mediaSave = kept || shareOn == null || !_isMedia(shareOn)
+    // a photo or video saved to the device as the viewer saves it. an
+    // album saves all of its own
+    final mediaSave = kept
         ? null
-        : _mediaSave(shareOn);
+        : (album == null ? null : _albumSave(album)) ??
+              (shareOn == null || !_isMedia(shareOn)
+                  ? null
+                  : _mediaSave(shareOn));
     // a gif, theirs or mine, can be kept in the favourites. nothing kept
     // to this chat leaves it, so not one under its rules
     final gifPath = shareOn?.mediaPath;
@@ -3171,8 +3176,8 @@ class _ChatScreenState extends State<ChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing kept to this
-        // chat leaves it. a photo or video goes as the viewer saves it
+        // in an album, all of it. nothing kept to this chat leaves it.
+        // a photo or video goes as the viewer saves it
         onTap: mediaSave != null
             ? () {
                 dismiss(now: true);
@@ -4409,9 +4414,9 @@ class _ChatScreenState extends State<ChatScreen>
 
   // a photo or video saved to the device, from the viewer or a long press:
   // only one the viewer shows, under its rules (viewer_rules.dart)
-  VoidCallback? _mediaSave(_Msg x) {
+  MediaOut? _mediaOut(_Msg x) {
     if (!_swipes(x)) return null;
-    final out = mediaSaveOf(
+    return mediaSaveOf(
       mediaPath: x.mediaPath,
       filePath: x.filePath,
       fileName: x.fileName,
@@ -4422,6 +4427,20 @@ class _ChatScreenState extends State<ChatScreen>
       spoiler: x.spoiler,
       hidden: session.isHidden(widget.peerHaloId),
     );
+  }
+
+  // an album saves every photo and video in it that may leave
+  VoidCallback? _albumSave(AlbumRun<_Msg> album) {
+    final outs = [
+      for (final x in album.present)
+        if (_isMedia(x) && !_keptHere(x)) ?_mediaOut(x),
+    ];
+    if (outs.length < 2) return null;
+    return () => saveMediaSet(context, outs);
+  }
+
+  VoidCallback? _mediaSave(_Msg x) {
+    final out = _mediaOut(x);
     if (out == null) return null;
     return () => saveReceivedFile(context, out.path, out.name);
   }
@@ -5107,9 +5126,11 @@ class _ChatScreenState extends State<ChatScreen>
           asked = true;
         }
         if (run.media) {
-          final items = await readGalleryPicks([
-            for (final m in run.picks) m.source as XFile? ?? XFile(m.path),
-          ], spoilers: r.spoilers);
+          final items = await readGalleryPicks(
+            [for (final m in run.picks) m.source as XFile? ?? XFile(m.path)],
+            spoilers: r.spoilers,
+            quality: r.quality,
+          );
           try {
             if (items.isEmpty || !mounted) break;
             await _sendPicked(MediaSendResult(items: items, caption: caption));

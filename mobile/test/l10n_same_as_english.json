@@ -132,7 +132,9 @@
   "fmtSpoiler",
   "fmtLink",
   "fmtCodeLabel",
-  "languageNameUr"
+  "languageNameUr",
+  "photoQualityOriginal",
+  "photoQualityStandard"
  ],
  "es": [
   "a11yVideoOn",
@@ -232,7 +234,8 @@
   "filesTypeAudio",
   "fmtSpoiler",
   "languageNameUr",
-  "shareDeskTotal"
+  "shareDeskTotal",
+  "photoQualityOriginal"
  ],
  "fa": [
   "appTor",
@@ -339,7 +342,8 @@
   "fmtSpoiler",
   "fmtCodeLabel",
   "languageNameBn",
-  "shareDeskTotal"
+  "shareDeskTotal",
+  "photoQualityStandard"
  ],
  "hi": [
   "appTor",
@@ -554,7 +558,8 @@
   "plusFile",
   "fmtSpoiler",
   "fmtLink",
-  "languageNameUr"
+  "languageNameUr",
+  "photoQualityStandard"
  ],
  "ja": [
   "gifPoweredBy",
@@ -600,7 +605,8 @@
   "mediaBubblesMb",
   "fmtSpoiler",
   "fmtLink",
-  "languageNameUr"
+  "languageNameUr",
+  "photoQualityStandard"
  ],
  "pt": [
   "sharedTabLinks",
@@ -689,7 +695,8 @@
   "fmtLink",
   "languageNameBn",
   "languageNameUr",
-  "shareDeskTotal"
+  "shareDeskTotal",
+  "photoQualityOriginal"
  ],
  "ru": [
   "appTor",

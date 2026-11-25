@@ -966,6 +966,15 @@ extension AppStateInvites on AppState {
       return;
     }
     if (roster) await _rosterHelloTaken(db, senderKey);
+    // whether this hello makes a new request, read before its row makes
+    // them one: one shown already rang, and one declined stays declined
+    // (a hello sent again by their phone would bring it back on a timer)
+    final was = await live.getContact(id);
+    final newRequest =
+        was == null ||
+        ((was['accepted'] as int? ?? 0) == 0 &&
+            (was['archived'] as int? ?? 0) == 0 &&
+            !await live.askedBefore(id));
     await db.insert('hellos', {
       'ident': ident,
       'way': kHelloIn,
@@ -992,10 +1001,39 @@ extension AppStateInvites on AppState {
       // a member of a group of mine: answered without a request, and they
       // stay a member, not a contact
       await _answerRosterHello(id, group, senderKey);
+    } else if (newRequest) {
+      await _ringHelloRequest(id);
     }
     await refreshContacts();
     notifyListeners();
     arrived();
+  }
+
+  // a new request from a hello rings as a stranger's first message does:
+  // the requests channel, nothing of what they chose to say, the banner in
+  // the app only with its switch on
+  Future<void> _ringHelloRequest(String id) async {
+    try {
+      if (readingIn(id, live.container) || await live.isMuted(id)) return;
+      final title = l10n.appNewRequest;
+      // they wrote nothing yet: only that someone wants to reach them
+      final body = l10n.home1PersonWantsTo(1);
+      final shown = await _io.banner(
+        BannerNote(chat: id, title: title, body: body),
+        hidden: false,
+        request: true,
+      );
+      await _io.notify(
+        title: title,
+        body: body,
+        payload: id,
+        on: live,
+        silent: shown,
+        request: true,
+      );
+    } catch (e) {
+      dlog('hello: request not rung (${e.runtimeType})');
+    }
   }
 
   // where a hello from [key] giving [fields] is filed, as a first contact

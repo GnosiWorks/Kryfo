@@ -9768,9 +9768,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopRunSection => '이 컴퓨터에서';
 
   @override
-  String get desktopTrayRow => '트레이에서 계속 실행';
-
-  @override
   String get desktopTrayHint => '창을 닫아도 메시지는 계속 와요.';
 
   @override
@@ -10925,9 +10922,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notesDropToKeep => '여기에 놓아 보관';
-
-  @override
-  String get notesOnAllDevices => '내 모든 기기에';
 
   @override
   String get notesKeepAnything => '글, 사진, 파일을 여기에 보관하세요. 내 모든 기기에 보여요.';
@@ -12791,6 +12785,138 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareWordsAskLine => '상대의 Kryfo에 보이는 4단어를 읽어 달라고 하세요. 이건 내 단어예요.';
 
   @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 $n장을 저장했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '동영상 $n개를 저장했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진과 동영상 $n개를 저장했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$total개 중 $saved개를 저장했어요. 나머지는 뷰어에서 열어 저장할 수 있어요.';
+  }
+
+  @override
+  String get photoQualityTitle => '사진 화질';
+
+  @override
+  String get photoQualityOriginal => '원본';
+
+  @override
+  String get photoQualityStandard => '표준';
+
+  @override
+  String get photoQualityLight => '가볍게';
+
+  @override
+  String get photoQualityOriginalLine => '찍은 그대로의 모든 픽셀이에요. 위치와 카메라 정보는 그래도 지워져요.';
+
+  @override
+  String get photoQualityStandardLine => '어떤 화면에서도 선명하고 빠르게 보내져요.';
+
+  @override
+  String get photoQualityLightLine => '가장 작아서 느린 네트워크에 좋아요.';
+
+  @override
+  String get photoQualityHint => '보내는 사진에 적용돼요';
+
+  @override
+  String get photoQualitySheetLine => '사진을 보낼 때의 크기예요. 보낼 때마다 다른 크기를 고를 수 있어요.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '약 $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, 약 $size';
+  }
+
+  @override
+  String get voiceHowTitle => '작동 방식';
+
+  @override
+  String get voiceHowWhat => '음성 메시지가 글자로 바뀌어 각 메시지 바로 아래에서 읽을 수 있어요.';
+
+  @override
+  String get voiceHowHere => '모든 과정이 이 휴대폰에서 이루어지고 인터넷이 없어도 돼요. 듣는 내용은 어디에도 보내지지 않아요.';
+
+  @override
+  String get voiceHowHereDesk => '모든 과정이 이 컴퓨터에서 이루어지고 인터넷이 없어도 돼요. 듣는 내용은 어디에도 보내지지 않아요.';
+
+  @override
+  String voiceHowSize(String size) {
+    return '음성 모델 Whisper는 약 $size예요. 덕분에 인터넷 없이도 여러 언어를 알아들어요. 한 번만 내려받고, 바꾸지 않으면 Wi-Fi에서만 받아요.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '지우려면 $model 옆의 휴지통을 누르세요. 이미 만든 텍스트는 남아 있어요.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '새 메시지 $n개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '채팅 $c개에 새 메시지 $m개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '창을 닫으면';
+
+  @override
+  String get desktopCloseKeep => '계속 실행';
+
+  @override
+  String get desktopCloseQuit => 'Kryfo 종료';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo가 트레이에 남아 있고 메시지가 계속 도착해요.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo가 종료돼요. 다시 열면 메시지가 도착해요.';
+
+  @override
+  String get desktopStartRowWindows => 'Windows와 함께 Kryfo 시작';
+
+  @override
   String get shareInChat => 'Kryfo 채팅으로 보내기';
 
   @override
@@ -12868,4 +12994,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'Kryfo가 서명한 파일이 아니어서 Kryfo가 삭제했어요.';
+
+  @override
+  String get linkConfirmTitle => '휴대폰에서 확인하세요';
+
+  @override
+  String get linkConfirmLine => '휴대폰에서 Kryfo를 여세요. 이 컴퓨터가 아직 연결돼 있다고 확인되면 여기서 메시지가 보내져요.';
+
+  @override
+  String get devicesLinkOwnWarning => '내 것이고 지금 눈앞에 있는 컴퓨터만 연결하세요. 연결한 사람은 누구든 내 모든 메시지를 읽고 보낼 수 있어요.';
+
+  @override
+  String get devicesNewComputerNotice => '새 컴퓨터가 연결됐어요';
+
+  @override
+  String get devicesNewComputerShade => '이 컴퓨터는 내 메시지를 읽고 보낼 수 있어요. 내 것이 아니면 Kryfo를 열어 제거하세요.';
+
+  @override
+  String get notesSyncedWithDevices => '내 기기와 동기화됨';
 }

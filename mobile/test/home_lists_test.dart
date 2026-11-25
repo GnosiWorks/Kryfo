@@ -113,6 +113,20 @@ class _Db implements HaloDb {
     ];
   }
 
+  final edits = <(String, String)>[];
+  @override
+  Future<void> editMessage(
+    String msgUid,
+    String newText, {
+    String? from,
+  }) async {
+    edits.add((msgUid, newText));
+    notes = [
+      for (final n in notes)
+        if (n['msg_uid'] == msgUid) {...n, 'plaintext': newText} else n,
+    ];
+  }
+
   @override
   Future<void> deleteMessage(String msgUid, {String? from}) async {
     deleted.add(msgUid);
@@ -849,6 +863,26 @@ void main() {
       final copied = _asked.where((c) => c.method == 'copySensitive');
       expect(copied.single.arguments, {'text': 'buy lemons'});
       expect(find.text(l10n.commonCopied), findsOneWidget);
+      await drain(t);
+    });
+
+    testWidgets('words can be edited; the note shows the new ones', (t) async {
+      phone(t);
+      db.notes = [note('buy lemons', uid: 'n1')];
+      await t.pumpWidget(framed(const NotesScreen()));
+      await t.pump(const Duration(seconds: 1));
+      await t.longPress(find.text('buy lemons'));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(find.text(l10n.commonEdit));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pump(const Duration(seconds: 1));
+      await t.enterText(find.byType(TextField).last, 'buy limes');
+      await t.tap(find.text(l10n.confirmSheetSave));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pump(const Duration(seconds: 1));
+      expect(db.edits, [('n1', 'buy limes')]);
+      expect(find.text('buy limes'), findsOneWidget);
+      expect(find.text('buy lemons'), findsNothing);
       await drain(t);
     });
 
