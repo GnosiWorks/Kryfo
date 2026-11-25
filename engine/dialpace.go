@@ -79,6 +79,8 @@ type paceTicket struct {
 	held bool
 	// the line's generation it was placed in (torLineReset)
 	gen int
+	// a dial to one of our stores: no share limit in the tor line
+	own bool
 }
 
 var dialPace struct {
@@ -440,6 +442,15 @@ var torLine struct {
 	drainTill time.Time
 	// lane|url -> when the socket through tor was lost
 	lost map[string]time.Time
+	// places out per relay not ours
+	outBy map[string]int
+}
+
+// the most places a relay not ours may hold in the tor line: a slow or
+// dead one holds each for its dial's whole timeout, and our stores' dials
+// must still find room
+func torDialShare(cap int64) int {
+	return max(1, int(cap)/3)
 }
 
 // the socket of lane to u was lost or its dial failed. only tor's count
@@ -497,10 +508,12 @@ func torLineJoin(lane, u string, rank int) *paceTicket {
 	if torDialCap.Load() <= 0 || !relayOverTor(lane, u) {
 		return nil
 	}
+	// before torLine: it takes nostrMu
+	own := isOwnRelay(u)
 	torLine.Lock()
 	defer torLine.Unlock()
 	torLine.seq++
-	t := &paceTicket{rank: rank, seq: torLine.seq, url: u, lane: lane, ok: make(chan struct{}), tor: true}
+	t := &paceTicket{rank: rank, seq: torLine.seq, url: u, lane: lane, ok: make(chan struct{}), tor: true, own: own}
 	if rank == paceFirst {
 		torGrantLocked(t, time.Now())
 		return t
@@ -521,6 +534,12 @@ func torGrantLocked(t *paceTicket, at time.Time) {
 	t.held = true
 	t.gen = torLine.gen
 	torLine.out++
+	if !t.own {
+		if torLine.outBy == nil {
+			torLine.outBy = map[string]int{}
+		}
+		torLine.outBy[t.url]++
+	}
 	time.AfterFunc(time.Until(at)+torPlaceMax, t.done)
 	if h := torGrantHook; h != nil {
 		h(t)
@@ -562,17 +581,30 @@ func torRunLocked() {
 				return
 			}
 		}
-		best := 0
+		// a relay not ours at its share waits for one of its own to end
+		share := torDialShare(torDialCap.Load())
+		may := func(t *paceTicket) bool { return t.own || torLine.outBy[t.url] < share }
+		best := -1
 		for i, t := range torLine.q {
+			if !may(t) {
+				continue
+			}
+			if best < 0 {
+				best = i
+				continue
+			}
 			b := torLine.q[best]
 			if t.rank < b.rank || (t.rank == b.rank && t.seq < b.seq) {
 				best = i
 			}
 		}
+		if best < 0 {
+			return
+		}
 		if torLine.q[best].rank == paceAny {
 			var drawn []int
 			for i, t := range torLine.q {
-				if t.rank == paceAny {
+				if t.rank == paceAny && may(t) {
 					drawn = append(drawn, i)
 				}
 			}
@@ -665,6 +697,11 @@ func (t *paceTicket) releaseLocked() bool {
 		return false
 	}
 	torLine.out--
+	if !t.own {
+		if torLine.outBy[t.url]--; torLine.outBy[t.url] <= 0 {
+			delete(torLine.outBy, t.url)
+		}
+	}
 	return true
 }
 
@@ -687,6 +724,7 @@ func torLineReset() {
 	torLine.Lock()
 	torLine.gen++
 	torLine.q, torLine.out, torLine.next, torLine.due, torLine.lost, torLine.waving = nil, 0, time.Time{}, time.Time{}, nil, false
+	torLine.outBy = nil
 	torLine.drainTill = time.Time{}
 	torLine.Unlock()
 }
