@@ -97,7 +97,8 @@ void main() {
     expect(row(t, l10n.translateAutoDefault).toggled, isFalse);
     expect(row(t, l10n.translateWifiOnly).toggled, isTrue);
     expect(row(t, l10n.translateInto).value, l10n.translateAppLanguage);
-    expect(row(t, l10n.translateMyLanguages).value, languageNameHere('en'));
+    // nothing ticked: the app's language is not read by itself
+    expect(row(t, l10n.translateMyLanguages).value, isNull);
 
     await t.tap(find.text(l10n.translateAutoDefault));
     await t.pumpAndSettle();
@@ -119,10 +120,7 @@ void main() {
     await t.tap(find.text(l10n.commonDone));
     await t.pumpAndSettle();
     expect(f.store.settings.mine, ['de']);
-    expect(
-      row(t, l10n.translateMyLanguages).value,
-      '${languageNameHere('en')}, ${languageNameHere('de')}',
-    );
+    expect(row(t, l10n.translateMyLanguages).value, languageNameHere('de'));
 
     await t.tap(find.text(l10n.translateInto));
     await t.pumpAndSettle();
@@ -250,27 +248,34 @@ void main() {
     expect(f.store.settings.offs, 1);
   });
 
-  testWidgets('languages I read: the app language is ticked and stays', (
-    t,
-  ) async {
+  testWidgets('languages I read: the app language only when ticked, and '
+      'it can be unticked', (t) async {
     tall(t);
     final f = fakeHub(app: 'fr');
     await t.pumpWidget(framed(TranslationScreen(hub: f.hub)));
     await t.pumpAndSettle();
-    expect(row(t, l10n.translateMyLanguages).value, languageNameHere('fr'));
+    expect(row(t, l10n.translateMyLanguages).value, isNull);
     await t.tap(find.text(l10n.translateMyLanguages));
     await t.pumpAndSettle();
-    expect(find.byIcon(Icons.check_box_rounded), findsOneWidget);
-    // a tap on it changes nothing
+    expect(find.byIcon(Icons.check_box_rounded), findsNothing);
     await t.tap(find.text(languageNameHere('fr')).last);
     await t.pump();
-    expect(find.byIcon(Icons.check_box_rounded), findsOneWidget);
     await t.tap(find.text(languageNameHere('de')));
     await t.pump();
     expect(find.byIcon(Icons.check_box_rounded), findsNWidgets(2));
     await t.tap(find.text(l10n.commonDone));
     await t.pumpAndSettle();
+    expect(f.store.settings.mine, ['de', 'fr']);
+    expect(f.hub.mine, {'de', 'fr'});
+    // and off again
+    await t.tap(find.text(l10n.translateMyLanguages));
+    await t.pumpAndSettle();
+    await t.tap(find.text(languageNameHere('fr')).last);
+    await t.pump();
+    await t.tap(find.text(l10n.commonDone));
+    await t.pumpAndSettle();
     expect(f.store.settings.mine, ['de']);
+    expect(f.hub.mine, {'de'});
   });
 
   testWidgets('never offered: listed, offered again with a tap', (t) async {

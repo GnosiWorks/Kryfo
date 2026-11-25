@@ -9,6 +9,7 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net"
@@ -358,9 +359,90 @@ func TestTranslateFastNoTorSaysSo(t *testing.T) {
 	if st, in := f.run(t); st.State != translate.StateFailed || st.Kind != "tor" || in {
 		t.Fatalf("%+v installed %v", st, in)
 	}
-	// and fast starts without tor up, where private says no tor at once
+	// private without tor up starts too, waits, and ends the same way
 	transportMode.Store(modePrivate)
-	if out := translateFetch(f.lang, t.TempDir()); !strings.HasPrefix(out, "error: tor") {
-		t.Fatalf("private: %q", out)
+	if st, in := f.run(t); st.State != translate.StateFailed || st.Kind != "tor" || in {
+		t.Fatalf("private: %+v installed %v", st, in)
 	}
+}
+
+// poll the app's view of lang until ok says so, or fail
+func progressUntil(t *testing.T, lang string, what string, ok func(translateProgressOut) bool) translateProgressOut {
+	t.Helper()
+	deadline := time.Now().Add(10 * time.Second)
+	for {
+		p := translateProgress(lang)
+		if ok(p) {
+			return p
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("never %s: %+v", what, p)
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+}
+
+// fast on the direct route says so, never waiting for tor though tor is
+// down; a minute with no byte says stalled; the end says neither
+func TestTranslateProgressDirectAndStalled(t *testing.T) {
+	f := newFastFix(t)
+	onMode(t, modeBalanced)
+	translateNetReady = func() bool { return false }
+	oldLine := translateStallLine
+	translateStallLine = 150 * time.Millisecond
+	t.Cleanup(func() { translateStallLine = oldLine })
+	hold := make(chan struct{})
+	var once sync.Once
+	f.onClear = func() { <-hold }
+	free := func() { once.Do(func() { close(hold) }) }
+	t.Cleanup(free)
+	dir := t.TempDir()
+	if out := translateFetch(f.lang, dir); out != "ok" {
+		t.Fatalf("got %q", out)
+	}
+	p := progressUntil(t, f.lang, "direct", func(p translateProgressOut) bool { return p.Route == "direct" })
+	if p.Wait != "" {
+		t.Fatalf("direct waits: %+v", p)
+	}
+	p = progressUntil(t, f.lang, "stalled", func(p translateProgressOut) bool { return p.Stalled })
+	if p.Route != "direct" || p.Wait != "" || p.State != translate.StateRunning {
+		t.Fatalf("%+v", p)
+	}
+	free()
+	p = progressUntil(t, f.lang, "done", func(p translateProgressOut) bool { return p.State != translate.StateRunning })
+	if p.State != translate.StateDone || p.Route != "" || p.Stalled || !translate.BundleInstalled(f.m, f.lang, dir) {
+		t.Fatalf("end: %+v", p)
+	}
+	if b, _ := json.Marshal(p); strings.Contains(string(b), "route") || strings.Contains(string(b), "stalled") {
+		t.Fatalf("json: %s", b)
+	}
+	translateJobs.Forget(f.lang)
+}
+
+// fast with clearnet blocked hands over to tor; while tor is not up the
+// app is told it waits for tor, not that it stalled
+func TestTranslateProgressWaitsForTor(t *testing.T) {
+	f := newFastFix(t)
+	onMode(t, modeBalanced)
+	translateDirectDial = func(context.Context, string, string) (net.Conn, error) { return nil, fmt.Errorf("refused") }
+	translateDial = func(string) (dialFn, error) { return nil, fmt.Errorf("not started") }
+	translateNetReady = func() bool { return false }
+	translateGiveUp = 3 * time.Second
+	oldLine := translateStallLine
+	translateStallLine = time.Millisecond
+	t.Cleanup(func() { translateStallLine = oldLine })
+	if out := translateFetch(f.lang, t.TempDir()); out != "ok" {
+		t.Fatalf("got %q", out)
+	}
+	p := progressUntil(t, f.lang, "waiting for tor", func(p translateProgressOut) bool { return p.Wait == "tor" })
+	if p.Route != "tor" || p.Stalled || p.State != translate.StateRunning {
+		t.Fatalf("%+v", p)
+	}
+	b, _ := json.Marshal(p)
+	if !strings.Contains(string(b), `"wait":"tor"`) || !strings.Contains(string(b), `"route":"tor"`) {
+		t.Fatalf("json: %s", b)
+	}
+	translateJobs.Cancel(f.lang)
+	progressUntil(t, f.lang, "stopped", func(p translateProgressOut) bool { return p.State != translate.StateRunning })
+	translateJobs.Forget(f.lang)
 }

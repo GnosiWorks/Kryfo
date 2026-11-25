@@ -8952,7 +8952,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get translateMyLanguages => 'Мови, які я читаю';
 
   @override
-  String get translateMyLanguagesHint => 'Повідомлення цими мовами не пропонується перекладати. Мова застосунку завжди серед них.';
+  String get translateMyLanguagesHint => 'Повідомлення цими мовами не пропонується перекладати.';
 
   @override
   String get translateInto => 'Перекладати на';
@@ -11264,6 +11264,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Чекає на Wi-Fi';
+
+  @override
+  String get translateWaitingTor => 'Чекає на Tor';
+
+  @override
+  String get translateStalled => 'Уже хвилину нічого не надходить. Пробуємо далі.';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

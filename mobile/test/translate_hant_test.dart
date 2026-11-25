@@ -56,7 +56,7 @@ void main() {
       builtInCatalog,
       appLang: app,
       chosen: chosen,
-      mine: readLangs(app, const []),
+      mine: readLangs(const []),
     );
     expect(offer('zh_Hant')!.hant, HantForm.tw);
     expect(offer('zh')!.hant, HantForm.none);

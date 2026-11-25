@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // when a message is in a language the person does not read, and what it
-// would be translated into. the person's languages are the app's own plus
-// the ones they listed; a guess that is unsure or mixed is left alone.
+// would be translated into. the person's languages are the ones they
+// ticked; a guess that is unsure or mixed is left alone.
 import 'catalog.dart';
 import 'detect.dart';
 import 'hant.dart' show HantForm;
@@ -24,9 +24,9 @@ String baseLang(String tag) {
   return i < 0 ? t : t.substring(0, i);
 }
 
-// the person's languages, as bases
-Set<String> readLangs(String appLang, Iterable<String> listed) => {
-  baseLang(appLang),
+// the person's languages, as bases: only the ones they ticked. the app's
+// language is not one by itself, it may be one they are learning
+Set<String> readLangs(Iterable<String> listed) => {
   for (final l in listed) baseLang(l),
 };
 
@@ -37,7 +37,8 @@ bool isForeign(LangGuess g, Set<String> mine) {
 
 // what a foreign message would be translated into: the chosen language, or
 // the app's when none was chosen. when there is no model for that, english,
-// if it is one the person reads
+// if it is one the person reads; when the message is in that very language,
+// another one they read
 String? targetFor(
   String from,
   TranslateCatalog catalog, {
@@ -50,6 +51,14 @@ String? targetFor(
   if (want != src && catalog.route(src, want) != null) return want;
   if (src != 'en' && mine.contains('en') && catalog.route(src, 'en') != null) {
     return 'en';
+  }
+  // the message is in the language translations go into, which the person
+  // did not tick (an app language being learnt): the first one they read
+  // that it goes into
+  if (want == src) {
+    for (final l in mine) {
+      if (l != src && catalog.route(src, l) != null) return l;
+    }
   }
   return null;
 }

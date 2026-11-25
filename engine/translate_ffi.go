@@ -24,6 +24,7 @@ import (
 	"net"
 	"net/http"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/halo/engine/translate"
@@ -167,18 +168,23 @@ func translateFetch(lang, dir string) string {
 		return "error: no models for " + lang
 	}
 	if currentMode() != modePrivate {
-		translateJobs.Start(lang, func(ctx context.Context, prog translate.Progress) error {
-			return translateFast(ctx, m, lang, dir, prog)
-		})
+		p := newTranslatePulse("direct")
+		if translateJobs.Start(lang, func(ctx context.Context, prog translate.Progress) error {
+			return translateFast(ctx, m, lang, dir, prog, p)
+		}) {
+			translatePulses.Store(lang, p)
+		}
 		return "ok"
 	}
-	c, err := translateClient()
-	if err != nil {
-		return fmt.Sprintf("error: tor: %v", err)
+	// no tor up yet: the lanes wait for it and the app says so, as fast's
+	// fallback does; it fails as "tor" once none came for translateGiveUp
+	c, _ := translateClient()
+	p := newTranslatePulse("tor")
+	if translateJobs.Start(lang, func(ctx context.Context, prog translate.Progress) error {
+		return translate.FetchBundleWith(ctx, translateFetcher(c, p), m, lang, dir, prog)
+	}) {
+		translatePulses.Store(lang, p)
 	}
-	translateJobs.Start(lang, func(ctx context.Context, prog translate.Progress) error {
-		return translate.FetchBundleWith(ctx, translateFetcher(c), m, lang, dir, prog)
-	})
 	return "ok"
 }
 
@@ -188,7 +194,7 @@ func translateFetch(lang, dir string) string {
 // refused, not fetched again the other way. tor is asked for only then.
 // the direct download is bound to the route it began on: a switch to
 // private cuts the chunks under way at once, and tor takes over from them
-func translateFast(ctx context.Context, m *translate.Manifest, lang, dir string, prog translate.Progress) error {
+func translateFast(ctx context.Context, m *translate.Manifest, lang, dir string, prog translate.Progress, p *translatePulse) error {
 	for {
 		// the route before the mode, as every direct lane takes it
 		routeC := routeEnded()
@@ -199,7 +205,8 @@ func translateFast(ctx context.Context, m *translate.Manifest, lang, dir string,
 		direct.Base = translateClearBase
 		dctx, stop := onRoute(ctx, routeC)
 		c := translateDirectClient()
-		err := translate.FetchBundleWith(dctx, translateDirectFetcher(c, stop), &direct, lang, dir, prog)
+		p.route.Store("direct")
+		err := translate.FetchBundleWith(dctx, translateDirectFetcher(c, stop, p), &direct, lang, dir, prog)
 		stop()
 		c.CloseIdleConnections()
 		switch {
@@ -224,7 +231,8 @@ func translateFast(ctx context.Context, m *translate.Manifest, lang, dir string,
 	}
 	// no tor up yet: the lanes wait for it, as a private download does
 	first, _ := translateClient()
-	return translate.FetchBundleWith(ctx, translateFetcher(first), m, lang, dir, prog)
+	p.route.Store("tor")
+	return translate.FetchBundleWith(ctx, translateFetcher(first, p), m, lang, dir, prog)
 }
 
 // a plain client for fast's downloads: no proxy, no redirect, no whole
@@ -247,8 +255,8 @@ func translateDirectClient() *http.Client {
 
 // fast's lanes all on c. each request looks at the mode first: a switch to
 // private ends the direct route at once, nothing more leaves on clearnet
-func translateDirectFetcher(c *http.Client, stop context.CancelFunc) translate.Fetcher {
-	get := translate.HTTPGetter(c)
+func translateDirectFetcher(c *http.Client, stop context.CancelFunc, p *translatePulse) translate.Fetcher {
+	get := p.watch(translate.HTTPGetter(c))
 	guarded := func(ctx context.Context, url string, off, n int64) (io.ReadCloser, int64, error) {
 		if currentMode() == modePrivate {
 			stop()
@@ -279,7 +287,7 @@ func translateDirectFetcher(c *http.Client, stop context.CancelFunc) translate.F
 // the first lane takes first, already dialled (nil: none yet); every other
 // lane and every fresh circuit gets a client of its own. with tor not up,
 // a lane's requests fail as no tor and wait for it
-func translateFetcher(first *http.Client) translate.Fetcher {
+func translateFetcher(first *http.Client, p *translatePulse) translate.Fetcher {
 	var lmu sync.Mutex
 	return translate.Fetcher{
 		Lanes:    translateLanes,
@@ -302,7 +310,7 @@ func translateFetcher(first *http.Client) translate.Fetcher {
 					}, nil
 				}
 			}
-			return translate.HTTPGetter(c), c.CloseIdleConnections
+			return p.watch(translate.HTTPGetter(c)), c.CloseIdleConnections
 		},
 		// the class of each stop, never the host or the language
 		Log: func(s translate.Stop) {
@@ -317,7 +325,77 @@ func translateFetcher(first *http.Client) translate.Fetcher {
 
 //export HaloTranslateProgress
 func HaloTranslateProgress(cLang *C.char) *C.char {
-	return C.CString(jsonStr(translateJobs.Status(goStr(cLang))))
+	return C.CString(jsonStr(translateProgress(goStr(cLang))))
+}
+
+// a download that brought no byte for this long says so
+var translateStallLine = time.Minute
+
+// what a running download is doing beyond its count, for an honest line:
+// which way it goes now and when its last byte came
+type translatePulse struct {
+	route atomic.Value // "direct" or "tor"
+	last  atomic.Int64 // unix nanoseconds
+}
+
+func newTranslatePulse(route string) *translatePulse {
+	p := &translatePulse{}
+	p.route.Store(route)
+	p.last.Store(time.Now().UnixNano())
+	return p
+}
+
+// a getter whose bodies tell p each time bytes come
+func (p *translatePulse) watch(get translate.Getter) translate.Getter {
+	return func(ctx context.Context, url string, off, n int64) (io.ReadCloser, int64, error) {
+		body, start, err := get(ctx, url, off, n)
+		if err != nil {
+			return body, start, err
+		}
+		return pulseBody{body, p}, start, nil
+	}
+}
+
+type pulseBody struct {
+	io.ReadCloser
+	p *translatePulse
+}
+
+func (b pulseBody) Read(buf []byte) (int, error) {
+	n, err := b.ReadCloser.Read(buf)
+	if n > 0 {
+		b.p.last.Store(time.Now().UnixNano())
+	}
+	return n, err
+}
+
+// each language's pulse, the last download's
+var translatePulses sync.Map
+
+// the status, with Route ("direct" or "tor"), Wait "tor" while a download
+// on tor waits for tor to connect, and Stalled once no byte came for
+// translateStallLine. the three only while it runs
+type translateProgressOut struct {
+	translate.Status
+	Route   string `json:"route,omitempty"`
+	Wait    string `json:"wait,omitempty"`
+	Stalled bool   `json:"stalled,omitempty"`
+}
+
+func translateProgress(lang string) translateProgressOut {
+	out := translateProgressOut{Status: translateJobs.Status(lang)}
+	v, ok := translatePulses.Load(lang)
+	if !ok || out.State != translate.StateRunning {
+		return out
+	}
+	p := v.(*translatePulse)
+	out.Route, _ = p.route.Load().(string)
+	if out.Route == "tor" && !translateNetReady() {
+		out.Wait = "tor"
+		return out
+	}
+	out.Stalled = time.Since(time.Unix(0, p.last.Load())) >= translateStallLine
+	return out
 }
 
 // stop lang's download; what it fetched stays for the next start

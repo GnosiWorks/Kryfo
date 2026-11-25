@@ -8785,7 +8785,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateMyLanguages => '내가 읽는 언어';
 
   @override
-  String get translateMyLanguagesHint => '이 언어로 된 메시지에는 번역을 제안하지 않아요. 앱의 언어는 항상 포함돼요.';
+  String get translateMyLanguagesHint => '이 언어로 된 메시지에는 번역을 제안하지 않아요.';
 
   @override
   String get translateInto => '번역할 언어';
@@ -11079,6 +11079,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fi를 기다리는 중';
+
+  @override
+  String get translateWaitingTor => 'Tor를 기다리는 중';
+
+  @override
+  String get translateStalled => '1분 동안 받은 게 없어요. 계속 시도하는 중이에요.';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

@@ -8785,7 +8785,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get translateMyLanguages => '読める言語';
 
   @override
-  String get translateMyLanguagesHint => 'これらの言語のメッセージには翻訳を提案しません。アプリの言語は常に含まれます。';
+  String get translateMyLanguagesHint => 'これらの言語のメッセージには翻訳を提案しません。';
 
   @override
   String get translateInto => '翻訳先';
@@ -11079,6 +11079,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fiを待っています';
+
+  @override
+  String get translateWaitingTor => 'Torを待っています';
+
+  @override
+  String get translateStalled => '1分間何も届いていません。引き続き試しています。';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

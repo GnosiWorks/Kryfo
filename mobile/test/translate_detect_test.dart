@@ -4,6 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/translate/detect.dart';
 
 void main() {
+  test('short polish: its letters, and i as its and', () {
+    for (final s in ['jesteś tutaj', 'część', 'jestem tutaj i czekam']) {
+      expect(detectLanguage(s).lang, 'pl', reason: s);
+    }
+    // english keeps its i
+    expect(detectLanguage('i think so too').lang, 'en');
+    expect(detectLanguage('i am new here').lang, 'en');
+  });
+
   test('scripts, mixes, links and short words', () {
     const cases = {
       '你好，我们明天见吧': 'zh',

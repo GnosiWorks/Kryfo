@@ -175,10 +175,11 @@ class _Controls extends StatelessWidget {
           Text(
             finishing
                 ? l10n.translateFinishing
-                : l10n.translateProgress(
-                    packSize(s.done),
-                    packSize(s.total > 0 ? s.total : this.size),
-                  ),
+                : packNoteLine(s) ??
+                      l10n.translateProgress(
+                        packSize(s.done),
+                        packSize(s.total > 0 ? s.total : this.size),
+                      ),
             key: const ValueKey('pack-progress'),
             style: HaloType.mono(size: 11, color: HaloColors.text),
           ),

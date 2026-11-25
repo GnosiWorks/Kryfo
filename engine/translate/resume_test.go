@@ -65,6 +65,9 @@ func (bm *badMirror) serve(w http.ResponseWriter, r *http.Request) {
 	case "gone":
 		http.NotFound(w, r)
 		return
+	case "late":
+		// lands after the chunks asked beside it
+		time.Sleep(150 * time.Millisecond)
 	}
 	part := body[a : b+1]
 	w.Header().Set("Content-Range", fmt.Sprintf("bytes %d-%d/%d", a, b, len(body)))
@@ -528,5 +531,62 @@ func TestPlainFileAllInIsNotFetchedAgain(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(part); string(b) != string(data) {
 		t.Fatal("part changed on the second call")
+	}
+}
+
+// three lanes on three circuits: the first chunk lands last, the count
+// still only climbs, ends at the whole, each chunk is asked for once and
+// the files match their pins
+func TestBundleLanesProgressAndChecksum(t *testing.T) {
+	bf := newBundleFix(t)
+	bm := newBadMirror(t, bf.mirror, func(int) string { return "slow" })
+	bm.planAt = func(off int64) string {
+		if off == 0 {
+			return "late"
+		}
+		return "slow"
+	}
+	var stops []Stop
+	var smu sync.Mutex
+	made := 0
+	f := laneFetcher(bm, 3, &stops, &smu, &made)
+	f.Stall = 2 * time.Second
+	m := bm.manifest(bf.m)
+	dir := t.TempDir()
+	var pmu sync.Mutex
+	var seen []int64
+	var whole int64
+	if err := FetchBundleWith(context.Background(), f, m, "zh", dir, func(d, n int64) {
+		pmu.Lock()
+		seen = append(seen, d)
+		whole = n
+		pmu.Unlock()
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if !BundleInstalled(m, "zh", dir) {
+		t.Fatal("not installed")
+	}
+	if len(stops) != 0 {
+		t.Fatalf("stops: %+v", stops)
+	}
+	if made != 3 {
+		t.Fatalf("%d lanes made", made)
+	}
+	if len(bm.conns) < 3 {
+		t.Fatalf("%d connections", len(bm.conns))
+	}
+	for off, n := range bm.by {
+		if n != 1 {
+			t.Fatalf("chunk at %d asked %d times", off, n)
+		}
+	}
+	if len(seen) < 3 || seen[len(seen)-1] != whole {
+		t.Fatalf("progress %v of %d", seen, whole)
+	}
+	for i := 1; i < len(seen); i++ {
+		if seen[i] < seen[i-1] || seen[i] > whole {
+			t.Fatalf("progress went %v of %d", seen, whole)
+		}
 	}
 }

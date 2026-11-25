@@ -8786,7 +8786,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get translateMyLanguages => 'Ngôn ngữ tôi đọc';
 
   @override
-  String get translateMyLanguagesHint => 'Tin nhắn bằng các ngôn ngữ này sẽ không được đề nghị dịch. Ngôn ngữ của ứng dụng luôn nằm trong số đó.';
+  String get translateMyLanguagesHint => 'Tin nhắn bằng các ngôn ngữ này sẽ không được đề nghị dịch.';
 
   @override
   String get translateInto => 'Dịch sang';
@@ -11075,6 +11075,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Đang chờ Wi-Fi';
+
+  @override
+  String get translateWaitingTor => 'Đang chờ Tor';
+
+  @override
+  String get translateStalled => 'Không nhận được gì trong một phút. Vẫn đang thử.';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

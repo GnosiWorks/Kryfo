@@ -21,6 +21,7 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/session.dart';
+import 'package:kryfo/translate/catalog.dart' show builtInCatalog;
 import 'package:kryfo/translate/chat_translation.dart' show kAutoAgainAfter;
 import 'package:kryfo/translate/hub.dart';
 import 'package:kryfo/translate/lang_names.dart';
@@ -536,6 +537,40 @@ void main() {
     await openMenu(t, like);
     expect(find.text(l10n.commonCopy), findsWidgets);
     expect(find.text(l10n.translateAction), findsNothing);
+    await devClose(t);
+  });
+
+  testWidgets('short polish lines translate pl to en from the menu', (t) async {
+    const lines = {
+      'jesteś tutaj': 'you are here',
+      'część': 'hi there',
+      'jestem tutaj i czekam': 'I am here and waiting',
+    };
+    f = fakeHub(installed: true, catalog: builtInCatalog, words: lines);
+    TranslationHub.instance = f.hub;
+    await m.delete('messages', where: 'msg_uid = ?', whereArgs: ['u-zh']);
+    var at = 10;
+    for (final l in lines.keys) {
+      await m.insert('messages', {
+        'peer_id': _peer,
+        'direction': 'in',
+        'plaintext': l,
+        'msg_uid': 'u-pl$at',
+        'sent_at': at++,
+      });
+    }
+    await open(t);
+    for (final e in lines.entries) {
+      await openMenu(t, e.key);
+      expect(find.text(l10n.translateAction), findsOneWidget, reason: e.key);
+      await t.tap(find.text(l10n.translateAction));
+      await settle(t, 10);
+      expect(rich(e.value), findsOneWidget, reason: e.key);
+    }
+    expect(
+      f.translator.asked.where((a) => a.startsWith('pl-en:')),
+      hasLength(lines.length),
+    );
     await devClose(t);
   });
 }

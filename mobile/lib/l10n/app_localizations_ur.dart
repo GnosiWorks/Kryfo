@@ -8836,7 +8836,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get translateMyLanguages => 'جو زبانیں مجھے پڑھنی آتی ہیں';
 
   @override
-  String get translateMyLanguagesHint => 'ان میں پیغامات کے ترجمے کی پیشکش نہیں ہوتی۔ ایپ کی زبان ہمیشہ ان میں سے ایک ہوتی ہے۔';
+  String get translateMyLanguagesHint => 'ان میں پیغامات کے ترجمے کی پیشکش نہیں ہوتی۔';
 
   @override
   String get translateInto => 'ترجمہ اس میں';
@@ -11137,6 +11137,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fi کا انتظار';
+
+  @override
+  String get translateWaitingTor => 'Tor کا انتظار';
+
+  @override
+  String get translateStalled => 'ایک منٹ سے کچھ نہیں آیا۔ کوشش جاری ہے۔';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

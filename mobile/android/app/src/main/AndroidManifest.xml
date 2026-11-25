@@ -19,6 +19,9 @@
          camera can still run kryfo, and the legacy storage grant is for
          saving to the gallery on android 9 and below, which we never do -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false" tools:node="replace" />
+    <!-- phones run upright and tablets turn (Turn.kt): a portrait screen is
+         not needed, so landscape-only devices still see the app -->
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" tools:ignore="ScopedStorage" />
     <!-- merged in by a plugin's library. kryfo never reads shared storage;
          a picked file arrives through the picker's own copy -->
