@@ -951,6 +951,41 @@ Future<bool> _isUp(int id, String tag) async {
   return false;
 }
 
+/// a computer was just linked to this phone: said once in the shade, as a
+/// trace a person who did not link it can act on. it names nothing of a
+/// chat, and the tap opens the chat list, where its card offers Remove.
+/// nothing in the decoy or a quiet session
+Future<void> postComputerLinked() async {
+  if (onDesktop || await quietNow()) return;
+  try {
+    final title = l10n.devicesNewComputerNotice;
+    final body = l10n.devicesNewComputerShade;
+    final details = AndroidNotificationDetails(
+      _messagesChannel,
+      l10n.notificationsChannelName,
+      importance: Importance.high,
+      priority: Priority.high,
+      icon: 'ic_halo_notification',
+      color: const Color(0xFFE58A2B),
+      visibility: NotificationVisibility.private,
+      autoCancel: true,
+      when: DateTime.now().millisecondsSinceEpoch,
+      styleInformation: BigTextStyleInformation(body, contentTitle: title),
+    );
+    await notifPlugin.show(
+      id: _computerLinkedId,
+      title: title,
+      body: body,
+      notificationDetails: notifDetails(details, alert: true),
+      payload: kListPayload,
+    );
+  } catch (e) {
+    dlog('notify: the link not said (${e.runtimeType})');
+  }
+}
+
+const _computerLinkedId = 0x7ffffff0;
+
 Future<void> _postShared({required bool alert}) async {
   final title = 'Kryfo';
   final body = l10n.notificationsNewMessage;

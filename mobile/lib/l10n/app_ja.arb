@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "{name}が端末を外しました",
   "chatDeviceListUnchecked": "{name}の端末一覧を確認できませんでした",
   "notesDropToKeep": "ここにドロップして保存",
-  "notesOnAllDevices": "すべての端末に",
   "notesKeepAnything": "文字、写真、ファイルをここに保存できます。すべての端末に表示されます。",
   "notesGoneEverywhere": "すべての端末から完全に消えます。",
   "notesDeleteAllEverywhere": "すべてのメモが、すべての端末から完全に消えます。",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "リンクを確認中…",
   "linkCheckPillRetrying": "確認できません、再試行中",
   "sendSheetOpenInGallery": "ギャラリーで開く",
-  "pickNotOnPhone": "写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。"
+  "pickNotOnPhone": "写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。",
+  "linkConfirmTitle": "スマホで確認してください",
+  "linkConfirmLine": "スマホでKryfoを開いてください。このパソコンがまだリンクされていると確認されると、ここからメッセージを送れます。",
+  "devicesLinkOwnWarning": "自分のもので、いま目の前にあるパソコンだけをリンクしてください。リンクした相手は、あなたのメッセージをすべて読んで送ることができます。",
+  "devicesNewComputerNotice": "新しいパソコンがリンクされました",
+  "devicesNewComputerShade": "このパソコンはあなたのメッセージを読んで送れます。心当たりがなければ、Kryfoを開いて削除してください。",
+  "notesSyncedWithDevices": "あなたの端末と同期済み"
 }

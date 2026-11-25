@@ -167,6 +167,14 @@ Future<void> _quietTick() async {
 
 /// the devices page's removal: from the everyday side of the phone alone
 Future<void> _unlinkOwn(List<String> uids) async {
+  try {
+    await _unlinkOwnNow(uids);
+  } finally {
+    unawaited(notesSyncedRead());
+  }
+}
+
+Future<void> _unlinkOwnNow(List<String> uids) async {
   await _ownUnlink?.remove(uids, why: kGoneRemoved);
 }
 

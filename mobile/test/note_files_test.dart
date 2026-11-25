@@ -42,6 +42,7 @@ import 'package:kryfo/main.dart'
         ownNotesGoForTest,
         ownSyncForTest,
         notesApp,
+        notesSynced,
         searchTables,
         session,
         useDatabasesForTest,
@@ -670,6 +671,69 @@ void main() {
       expect(isSealedHead(_raw(path)), isTrue);
       expect(eng.gots, [('ab' * 16, _tok4)]);
       expect(await fetchOf(s, 'n-f'), isNull);
+    }, skip: skip);
+  });
+
+  group('my phone and its linked computer', () {
+    // what one side sends, filed by the other: the row it made is taken
+    // away first, as the other side never had it
+    Future<Map<String, Object?>> across(String frame, String uid) async {
+      await s.delete('messages', where: 'msg_uid = ?', whereArgs: [uid]);
+      expect(await copy(frame), isTrue);
+      return (await notes()).singleWhere((r) => r['msg_uid'] == uid);
+    }
+
+    test('a file kept in the computer\'s note to self reaches the phone, '
+        'and is filed there with its bytes', () async {
+      linkedRoleForTest = true;
+      mine.to = [(id: 1, key: 'k1', reg: 1)];
+      expect(await notesShared(), isTrue);
+      final src = await made('from-pc.txt', 3000);
+      final item = (await readyNoteFile(src, 'from-pc.txt')).item!;
+      await keepNoteItem(item, caption: 'from my desk');
+      await ownNotesGoForTest();
+      final c = mine.copies.single;
+      expect(c.chat, 'p:_notes_self_');
+      expect(_body(c.frame)['fn'], 'from-pc.txt');
+      // on the phone
+      linkedRoleForTest = false;
+      final r = await across(c.frame, item.uid);
+      expect(r['direction'], 'in');
+      expect(r['plaintext'], 'from my desk');
+      expect(r['file_name'], 'from-pc.txt');
+      expect(File(r['file_path'] as String).readAsBytesSync(), hasLength(3000));
+    }, skip: skip);
+
+    test('a file kept in the phone\'s note to self reaches the computer, '
+        'and is filed there with its bytes', () async {
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      final src = await made('from-phone.txt', 2500);
+      final item = (await readyNoteFile(src, 'from-phone.txt')).item!;
+      await keepNoteItem(item);
+      await ownNotesGoForTest();
+      final c = mine.copies.single;
+      // on the computer
+      linkedRoleForTest = true;
+      final r = await across(c.frame, item.uid);
+      expect(r['file_name'], 'from-phone.txt');
+      expect(File(r['file_path'] as String).readAsBytesSync(), hasLength(2500));
+    }, skip: skip);
+
+    test('a computer the phone removed gets no more notes, and the notes say '
+        'they stay here', () async {
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      await keepNoteWords('before');
+      await ownNotesGoForTest();
+      expect(mine.copies, hasLength(1));
+      expect(notesSynced.value, isTrue);
+      // removed: my list names no other device now
+      mine.to = [];
+      expect(await notesShared(), isFalse);
+      expect(notesSynced.value, isFalse);
+      await keepNoteWords('after');
+      await ownNotesGoForTest();
+      expect(mine.copies, hasLength(1));
+      expect(await owed(), isEmpty);
     }, skip: skip);
   });
 

@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "أزال ⁨{name}⁩ جهازًا",
   "chatDeviceListUnchecked": "تعذّر التحقق من قائمة أجهزة ⁨{name}⁩",
   "notesDropToKeep": "أفلِت هنا للاحتفاظ به",
-  "notesOnAllDevices": "على كل أجهزتك",
   "notesKeepAnything": "احتفظ هنا بالكلمات والصور والملفات. تظهر على كل أجهزتك.",
   "notesGoneEverywhere": "ستُمحى من كل أجهزتك نهائيًا.",
   "notesDeleteAllEverywhere": "تُحذف كل الملاحظات من كل أجهزتك نهائيًا.",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "جارٍ التحقق من الربط…",
   "linkCheckPillRetrying": "تعذّر التحقق، تُعاد المحاولة",
   "sendSheetOpenInGallery": "افتح في المعرض",
-  "pickNotOnPhone": "لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google."
+  "pickNotOnPhone": "لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google.",
+  "linkConfirmTitle": "أكِّد من هاتفك",
+  "linkConfirmLine": "افتح Kryfo على هاتفك. حين يؤكد أن هذا الحاسوب ما زال مرتبطًا، تُرسَل رسائلك من هنا.",
+  "devicesLinkOwnWarning": "لا تربط إلا حاسوبًا تملكه وهو أمامك الآن. أي شخص تربطه يستطيع قراءة كل رسائلك وإرسالها.",
+  "devicesNewComputerNotice": "رُبط حاسوب جديد",
+  "devicesNewComputerShade": "يستطيع قراءة رسائلك وإرسالها. إن لم يكن لك، افتح Kryfo وأزله.",
+  "notesSyncedWithDevices": "متزامن مع أجهزتك"
 }

@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "{name} መሣሪያ አስወግደዋል",
   "chatDeviceListUnchecked": "የ{name} የመሣሪያ ዝርዝር ሊረጋገጥ አልቻለም",
   "notesDropToKeep": "ለማቆየት እዚህ ይጣሉ",
-  "notesOnAllDevices": "በሁሉም መሣሪያዎችዎ ላይ",
   "notesKeepAnything": "ቃላትን፣ ፎቶዎችን እና ፋይሎችን እዚህ ያቆዩ። በሁሉም መሣሪያዎችዎ ላይ ይታያሉ።",
   "notesGoneEverywhere": "ከሁሉም መሣሪያዎችዎ ለዘለቄታው ይጠፋል።",
   "notesDeleteAllEverywhere": "እያንዳንዱ ማስታወሻ ከሁሉም መሣሪያዎችዎ ለዘለቄታው ይጠፋል።",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "ሊንኩን በማረጋገጥ ላይ…",
   "linkCheckPillRetrying": "ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ",
   "sendSheetOpenInGallery": "በማዕከለ ስዕላት ክፈት",
-  "pickNotOnPhone": "ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።"
+  "pickNotOnPhone": "ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።",
+  "linkConfirmTitle": "በስልክዎ ላይ ያረጋግጡ",
+  "linkConfirmLine": "Kryfoን በስልክዎ ላይ ይክፈቱ። ይህ ኮምፒውተር አሁንም መገናኘቱን ሲያረጋግጥ መልዕክቶችዎ ከዚህ ይላካሉ።",
+  "devicesLinkOwnWarning": "የእርስዎ የሆነና ፊትዎ ያለ ኮምፒውተር ብቻ ያገናኙ። ያገናኙት ማንኛውም ሰው ሁሉንም መልዕክቶችዎን ማንበብና መላክ ይችላል።",
+  "devicesNewComputerNotice": "አዲስ ኮምፒውተር ተገናኝቷል",
+  "devicesNewComputerShade": "መልዕክቶችዎን ማንበብና መላክ ይችላል። የእርስዎ ካልሆነ Kryfoን ከፍተው ያስወግዱት።",
+  "notesSyncedWithDevices": "ከመሣሪያዎችዎ ጋር ተመሳስሏል"
 }

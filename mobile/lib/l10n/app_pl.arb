@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "{name} usuwa urządzenie",
   "chatDeviceListUnchecked": "Nie udało się sprawdzić listy urządzeń kontaktu {name}",
   "notesDropToKeep": "Upuść tutaj, by zachować",
-  "notesOnAllDevices": "Na wszystkich twoich urządzeniach",
   "notesKeepAnything": "Trzymaj tu tekst, zdjęcia i pliki. Pojawiają się na wszystkich twoich urządzeniach.",
   "notesGoneEverywhere": "Zniknie ze wszystkich twoich urządzeń na dobre.",
   "notesDeleteAllEverywhere": "Każda notatka zniknie ze wszystkich twoich urządzeń na dobre.",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "Sprawdzanie połączenia…",
   "linkCheckPillRetrying": "Nie udało się sprawdzić, ponawianie",
   "sendSheetOpenInGallery": "Otwórz w galerii",
-  "pickNotOnPhone": "Żadne zdjęcie nie dotarło. Jeśli jest tylko w chmurze, najpierw otwórz je w Zdjęciach Google."
+  "pickNotOnPhone": "Żadne zdjęcie nie dotarło. Jeśli jest tylko w chmurze, najpierw otwórz je w Zdjęciach Google.",
+  "linkConfirmTitle": "Potwierdź na telefonie",
+  "linkConfirmLine": "Otwórz Kryfo na telefonie. Gdy potwierdzi, że ten komputer jest nadal połączony, twoje wiadomości będą wysyłane stąd.",
+  "devicesLinkOwnWarning": "Łącz tylko komputer, który należy do ciebie i który masz przed sobą. Każdy, kogo połączysz, może czytać i wysyłać wszystkie twoje wiadomości.",
+  "devicesNewComputerNotice": "Połączono nowy komputer",
+  "devicesNewComputerShade": "Może czytać i wysyłać twoje wiadomości. Jeśli nie jest twój, otwórz Kryfo i go usuń.",
+  "notesSyncedWithDevices": "Zsynchronizowane z twoimi urządzeniami"
 }

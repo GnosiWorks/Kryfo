@@ -108,6 +108,8 @@ class _LinkRunScreenState extends State<LinkRunScreen> {
       LinkStep.digits => _Compare(
         digits: v.digits ?? '',
         line: l10n.devicesLinkCompareLine,
+        // the phone gives the computer everything: said plainly first
+        warn: l10n.devicesLinkOwnWarning,
         onMatch: () {
           HapticFeedback.selectionClick();
           unawaited(flow.match());
@@ -463,11 +465,15 @@ class _Compare extends StatefulWidget {
     required this.line,
     required this.onMatch,
     required this.onNoMatch,
+    this.warn,
   });
   final String digits;
   final String line;
   final VoidCallback onMatch;
   final VoidCallback onNoMatch;
+
+  /// what linking gives away, above the answer: the phone's side only
+  final String? warn;
 
   @override
   State<_Compare> createState() => _CompareState();
@@ -544,9 +550,50 @@ class _CompareState extends State<_Compare>
             child: LinkDigits(widget.digits),
           ),
         ),
+        if (widget.warn != null) ...[
+          const SizedBox(height: 22),
+          LinkOwnWarning(widget.warn!),
+        ],
       ],
     );
   }
+}
+
+/// the plain warning before a computer is linked: what anyone linked can do
+class LinkOwnWarning extends StatelessWidget {
+  const LinkOwnWarning(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    liveRegion: true,
+    child: Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: HaloColors.warn.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: HaloColors.warn.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.warning_amber_rounded, size: 24, color: HaloColors.warn),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              text,
+              style: HaloType.sans(
+                size: 15,
+                weight: FontWeight.w600,
+                color: HaloColors.text,
+              ).copyWith(height: 1.35),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _Outcome extends StatefulWidget {

@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "{name} đã gỡ một thiết bị",
   "chatDeviceListUnchecked": "Không thể kiểm tra danh sách thiết bị của {name}",
   "notesDropToKeep": "Thả vào đây để giữ lại",
-  "notesOnAllDevices": "Trên mọi thiết bị của bạn",
   "notesKeepAnything": "Giữ chữ, ảnh và tệp ở đây. Chúng hiện trên mọi thiết bị của bạn.",
   "notesGoneEverywhere": "Ghi chú sẽ bị xóa vĩnh viễn khỏi mọi thiết bị của bạn.",
   "notesDeleteAllEverywhere": "Mọi ghi chú sẽ bị xóa vĩnh viễn khỏi mọi thiết bị của bạn.",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "Đang kiểm tra liên kết…",
   "linkCheckPillRetrying": "Không kiểm tra được, đang thử lại",
   "sendSheetOpenInGallery": "Mở trong thư viện",
-  "pickNotOnPhone": "Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước."
+  "pickNotOnPhone": "Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước.",
+  "linkConfirmTitle": "Xác nhận trên điện thoại của bạn",
+  "linkConfirmLine": "Mở Kryfo trên điện thoại của bạn. Khi điện thoại xác nhận máy tính này vẫn được liên kết, tin nhắn của bạn sẽ gửi từ đây.",
+  "devicesLinkOwnWarning": "Chỉ liên kết máy tính của chính bạn và đang ở ngay trước mặt bạn. Bất kỳ ai bạn liên kết đều có thể đọc và gửi mọi tin nhắn của bạn.",
+  "devicesNewComputerNotice": "Đã liên kết máy tính mới",
+  "devicesNewComputerShade": "Máy này có thể đọc và gửi tin nhắn của bạn. Nếu không phải của bạn, hãy mở Kryfo và gỡ bỏ.",
+  "notesSyncedWithDevices": "Đã đồng bộ với các thiết bị của bạn"
 }

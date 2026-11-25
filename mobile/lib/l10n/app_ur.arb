@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "{name} نے ایک ڈیوائس ہٹائی",
   "chatDeviceListUnchecked": "{name} کی ڈیوائسز کی فہرست جانچی نہیں جا سکی",
   "notesDropToKeep": "رکھنے کے لیے یہاں چھوڑیں",
-  "notesOnAllDevices": "آپ کی سب ڈیوائسز پر",
   "notesKeepAnything": "یہاں الفاظ، تصویریں اور فائلیں رکھیں۔ یہ آپ کی سب ڈیوائسز پر دکھتی ہیں۔",
   "notesGoneEverywhere": "یہ آپ کی سب ڈیوائسز سے ہمیشہ کے لیے ختم ہو جائے گا۔",
   "notesDeleteAllEverywhere": "ہر نوٹ آپ کی سب ڈیوائسز سے ہمیشہ کے لیے ختم ہو جائے گا۔",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "لنک جانچا جا رہا ہے…",
   "linkCheckPillRetrying": "جانچ نہیں ہو سکی، دوبارہ کوشش ہو رہی ہے",
   "sendSheetOpenInGallery": "گیلری میں کھولیں",
-  "pickNotOnPhone": "کوئی تصویر نہیں آئی۔ اگر یہ صرف کلاؤڈ میں ہے تو پہلے اسے Google Photos میں کھولیں۔"
+  "pickNotOnPhone": "کوئی تصویر نہیں آئی۔ اگر یہ صرف کلاؤڈ میں ہے تو پہلے اسے Google Photos میں کھولیں۔",
+  "linkConfirmTitle": "اپنے فون پر تصدیق کریں",
+  "linkConfirmLine": "اپنے فون پر Kryfo کھولیں۔ جب وہ تصدیق کر دے کہ یہ کمپیوٹر اب بھی منسلک ہے، آپ کے پیغامات یہاں سے جائیں گے۔",
+  "devicesLinkOwnWarning": "صرف وہی کمپیوٹر منسلک کریں جو آپ کا ہو اور آپ کے سامنے ہو۔ جسے بھی آپ منسلک کریں گے وہ آپ کے سب پیغامات پڑھ اور بھیج سکے گا۔",
+  "devicesNewComputerNotice": "نیا کمپیوٹر منسلک ہوا",
+  "devicesNewComputerShade": "یہ آپ کے پیغامات پڑھ اور بھیج سکتا ہے۔ اگر یہ آپ کا نہیں تو Kryfo کھول کر اسے ہٹا دیں۔",
+  "notesSyncedWithDevices": "آپ کی ڈیوائسز کے ساتھ ہم آہنگ"
 }

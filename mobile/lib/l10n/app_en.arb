@@ -14882,10 +14882,6 @@
   "@notesDropToKeep": {
     "description": "notes to self on a computer: the line on the wash while files are dragged over it"
   },
-  "notesOnAllDevices": "On all your devices",
-  "@notesOnAllDevices": {
-    "description": "note to self's line under its title when it reaches the person's other devices"
-  },
   "notesKeepAnything": "Keep words, photos and files here. They show on all your devices.",
   "@notesKeepAnything": {
     "description": "note to self's empty page when it reaches the person's other devices"
@@ -16402,5 +16398,29 @@
   },
   "@pickNotOnPhone": {
     "description": "recent_files.dart: one line when a photo pick came back with nothing, unreadable, or too late. usually a photo kept only in the cloud; Google Photos as the app is named in each language"
+  },
+  "linkConfirmTitle": "Confirm on your phone",
+  "@linkConfirmTitle": {
+    "description": "screens/home_screen.dart: a linked computer its phone has not confirmed yet, card title"
+  },
+  "linkConfirmLine": "Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.",
+  "@linkConfirmLine": {
+    "description": "screens/home_screen.dart: the same card, what to do on the phone"
+  },
+  "devicesLinkOwnWarning": "Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.",
+  "@devicesLinkOwnWarning": {
+    "description": "screens/link_screens.dart: the plain warning on the phone before it confirms the numbers of a computer being linked"
+  },
+  "devicesNewComputerNotice": "New computer linked",
+  "@devicesNewComputerNotice": {
+    "description": "a computer was just linked to the account: home card title and notification title"
+  },
+  "devicesNewComputerShade": "It can read and send your messages. If it isn't yours, open Kryfo and remove it.",
+  "@devicesNewComputerShade": {
+    "description": "notifications.dart: the notification on the phone after a computer was linked"
+  },
+  "notesSyncedWithDevices": "Synced with your devices",
+  "@notesSyncedWithDevices": {
+    "description": "home and note to self: the notes reach the phone and every linked computer"
   }
 }

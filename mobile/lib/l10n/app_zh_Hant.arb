@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "{name} 移除了一台裝置",
   "chatDeviceListUnchecked": "無法核對 {name} 的裝置清單",
   "notesDropToKeep": "拖到這裡放開即可保存",
-  "notesOnAllDevices": "在你所有的裝置上",
   "notesKeepAnything": "在這裡保存文字、照片和檔案。它們會出現在你所有的裝置上。",
   "notesGoneEverywhere": "它會從你所有的裝置上永久抹除。",
   "notesDeleteAllEverywhere": "所有筆記都會從你所有的裝置上永久刪除。",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "正在檢查連結…",
   "linkCheckPillRetrying": "無法檢查，正在重試",
   "sendSheetOpenInGallery": "在相簿中開啟",
-  "pickNotOnPhone": "沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。"
+  "pickNotOnPhone": "沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。",
+  "linkConfirmTitle": "在手機上確認",
+  "linkConfirmLine": "在手機上開啟 Kryfo。手機確認這台電腦仍已連結後，你的訊息就會從這裡送出。",
+  "devicesLinkOwnWarning": "只連結你自己的、就在你面前的電腦。你連結的任何人都能讀取並傳送你的所有訊息。",
+  "devicesNewComputerNotice": "已連結新電腦",
+  "devicesNewComputerShade": "它可以讀取和傳送你的訊息。如果不是你的電腦，請開啟 Kryfo 將它移除。",
+  "notesSyncedWithDevices": "已與你的裝置同步"
 }

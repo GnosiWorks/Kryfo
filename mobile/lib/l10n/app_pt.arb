@@ -3123,7 +3123,6 @@
   "chatDeviceRemoved": "{name} removeu um aparelho",
   "chatDeviceListUnchecked": "Não foi possível verificar a lista de aparelhos de {name}",
   "notesDropToKeep": "Solte aqui para guardar",
-  "notesOnAllDevices": "Em todos os seus aparelhos",
   "notesKeepAnything": "Guarde aqui textos, fotos e arquivos. Eles aparecem em todos os seus aparelhos.",
   "notesGoneEverywhere": "Ela é apagada de todos os seus aparelhos para sempre.",
   "notesDeleteAllEverywhere": "Todas as notas são apagadas de todos os seus aparelhos para sempre.",
@@ -3419,5 +3418,11 @@
   "linkCheckPillChecking": "Verificando conexão…",
   "linkCheckPillRetrying": "Não foi possível verificar, tentando de novo",
   "sendSheetOpenInGallery": "Abrir na galeria",
-  "pickNotOnPhone": "Nenhuma foto chegou. Se ela estiver só na nuvem, abra-a primeiro no Google Fotos."
+  "pickNotOnPhone": "Nenhuma foto chegou. Se ela estiver só na nuvem, abra-a primeiro no Google Fotos.",
+  "linkConfirmTitle": "Confirme no seu celular",
+  "linkConfirmLine": "Abra o Kryfo no seu celular. Assim que ele confirmar que este computador continua conectado, suas mensagens saem daqui.",
+  "devicesLinkOwnWarning": "Conecte só um computador que seja seu e que esteja na sua frente. Quem você conectar pode ler e enviar todas as suas mensagens.",
+  "devicesNewComputerNotice": "Novo computador conectado",
+  "devicesNewComputerShade": "Ele pode ler e enviar suas mensagens. Se não for seu, abra o Kryfo e remova.",
+  "notesSyncedWithDevices": "Sincronizado com seus aparelhos"
 }
