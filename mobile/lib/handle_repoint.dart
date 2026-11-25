@@ -14,9 +14,10 @@ import 'l10n/l10n.dart';
 // what the last claim the registry took pointed at, as a hash
 const kHandleClaimedKey = 'my_handle_claimed';
 
-/// set as a restore lands, to when it landed (ms): before any claim the
-/// registry is asked what it holds, so a file older than a reset never
-/// claims my handle back for the old invite. cleared once it answered
+/// set as a restore lands, to when its file was made (ms, 1 unknown):
+/// before any claim the registry is asked what it holds, so a file older
+/// than a reset never claims my handle back for the old invite. cleared
+/// once it answered
 const kHandleRestoreCheckKey = 'handle_restore_check';
 
 /// set as a restore of a file older than a reset on this phone lands: the
@@ -217,9 +218,10 @@ class HandleRepoint {
   final Future<String?> Function(String key) read;
   final Future<void> Function(String key, String? value) write;
 
-  /// after a restore that landed at [landed] (ms): whether the registry's
-  /// invite is one of mine made after the file, null when that cannot be
-  /// told now; and the reset that makes the invite newest again
+  /// after a restore of a file made at [landed] (ms, 1 unknown): whether
+  /// the registry's invite is one of mine made after the file, null when
+  /// that cannot be told now; and the reset that makes the invite newest
+  /// again
   final Future<bool?> Function(String invite, int landed)? newer;
   final Future<void> Function(String invite)? renew;
 

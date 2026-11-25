@@ -418,7 +418,8 @@ extension AppStateProfile on AppState {
         await live.open(),
         signalSession,
         invite,
-        landedMs: landed > 0 ? landed : null,
+        // 1: the file's time is not known, the main invite here counts
+        landedMs: landed > 1 ? landed : null,
       );
     } catch (e) {
       dlog('restore: the registry\'s invite not read (${e.runtimeType})');

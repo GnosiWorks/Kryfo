@@ -398,8 +398,9 @@ Future<InviteRow?> currentMainInvite(DatabaseExecutor db, int ident) async {
 /// handle, is one of [ss]'s identity made after the file. its signature
 /// checks and names my identity, no row of mine here is it (a retired one
 /// counts as mine), and it is issued no earlier than the newest main
-/// invite the file held: one made before [landedMs] (an upkeep since the
-/// restore makes its own), so an older one of mine shown again never counts
+/// invite the file held: one issued by [landedMs], when the file was made
+/// (an upkeep since the restore makes its own), so an older one of mine
+/// shown again never counts
 Future<bool> newerInviteOfMine(
   DatabaseExecutor db,
   SignalSession ss,
