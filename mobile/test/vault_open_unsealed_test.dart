@@ -1,0 +1,198 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// a hidden chat that what came sealed brought back opens from a tap once
+// the hidden chats are open, and only there: the everyday side and a decoy
+// never find it, and opening a chat reads no container that is shut. the
+// databases, signal and the engine are stand-ins
+import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/container.dart';
+import 'package:kryfo/main.dart'
+    show
+        AppState,
+        session,
+        useDatabasesForTest,
+        AppStateVault,
+        AppStateReceive;
+import 'package:kryfo/message_envelope.dart';
+import 'package:kryfo/router.dart';
+import 'package:kryfo/screens/chat_door.dart' show chatPageForTest, openChatAt;
+import 'package:kryfo/session.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'arrival_fakes.dart';
+
+const _h = 'hidden-wreck-tone'; // a hidden contact, the group's admin
+const _g = 'g2hidden0001'; // a hidden group this phone was taken out of
+
+class _World {
+  final live = ArrivalRows(HaloContainer.everyday);
+  final vault = ArrivalRows(HaloContainer.vault);
+  final store = ArrivalStore();
+  final io = ArrivalIo();
+  late AppState app;
+  var _n = 0;
+
+  // the group's row went with an earlier removal; its card still names it,
+  // so what its admin sends for it waits sealed
+  static Future<_World> make() async {
+    final w = _World();
+    w.vault.person(_h, onion: 'o-$_h', xpub: 'x-$_h');
+    await w.store.putHidden(
+      _h,
+      kHiddenPeer,
+      peerCard(RouterCard(_h, 'o-$_h', 'x-$_h', backPaired: true)),
+      1,
+    );
+    await w.store.putHidden(_g, kHiddenGroup, groupCard(const []), 1);
+    await w.store.putMeta('pub', 'pub-A');
+    final router = VaultRouter(w.store, ArrivalSeal());
+    await router.load();
+    w.app = AppState(io: w.io, router: router)..myId = 'me';
+    useDatabasesForTest(w.live, Session(w.live));
+    return w;
+  }
+
+  // the admin adds this phone again while the hidden chats are shut
+  Future<void> addedBack() async {
+    final c = 'c${_n++}';
+    io.opens[c] = (
+      _h,
+      await wrapMessage(
+        '',
+        groupId: _g,
+        groupControl: const GroupControl(
+          type: 'create',
+          name: 'back again',
+          members: ['me', _h],
+          participants: [
+            {'h': _h, 'o': 'o-$_h', 'x': 'x-$_h'},
+          ],
+        ),
+        sender: asSender(_h),
+      ),
+    );
+    await app.receiveOnion([c]);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+  }
+
+  // the hidden chats PIN: the session reads the vault, then what waited
+  Future<void> open() async {
+    useDatabasesForTest(live, await Session.withVault(live, vault));
+    await app.drainSealed(vault, 'priv-A');
+  }
+}
+
+// a tap on a row that opens [groupId] or [peer], as search and saved do
+Future<bool?> _tap(WidgetTester t, {String? groupId, String? peer}) async {
+  bool? opened;
+  // a new navigator each time: nothing an earlier tap opened stays on top
+  await t.pumpWidget(
+    MaterialApp(
+      key: UniqueKey(),
+      home: Builder(
+        builder: (context) => TextButton(
+          onPressed: () async {
+            opened = await openChatAt(context, groupId: groupId, peer: peer);
+          },
+          child: const Text('row'),
+        ),
+      ),
+    ),
+  );
+  await t.tap(find.text('row'));
+  for (var i = 0; i < 4; i++) {
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    await t.pump(const Duration(milliseconds: 300));
+  }
+  return opened;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+    chatPageForTest = ({String? groupId, String? peer, String? uid}) =>
+        Scaffold(body: Text('chat $groupId $peer'));
+  });
+  tearDown(() => chatPageForTest = null);
+
+  testWidgets('a hidden group that came back sealed opens once the hidden '
+      'chats open', (t) async {
+    final w = (await t.runAsync(_World.make))!;
+    await t.runAsync(w.addedBack);
+    // shut: it waits sealed, and nothing of it is filed anywhere
+    expect(w.store.inbox, hasLength(1));
+    expect(w.live.groupRows.containsKey(_g), isFalse);
+    expect(w.vault.groupRows.containsKey(_g), isFalse);
+    await t.runAsync(w.open);
+    // filed in the vault, and the session says so
+    expect(w.vault.groupRows.containsKey(_g), isTrue);
+    expect(session.isHidden(_g), isTrue);
+    expect(session.groupDb(_g), same(w.vault));
+    expect(await t.runAsync(() => session.groupExists(_g)), isTrue);
+    final listed = (await t.runAsync(session.loadGroups))!;
+    expect([for (final r in listed) r['group_id']], contains(_g));
+    w.live.calls.clear();
+    expect(await _tap(t, groupId: _g), isTrue);
+    expect(find.text('chat $_g null'), findsOneWidget);
+    // the everyday side is never asked about it
+    expect(w.live.calls.where((c) => c.contains(_g)), isEmpty);
+    // its admin's own chat opens there as well
+    expect(await _tap(t, peer: _h), isTrue);
+    expect(w.live.calls.where((c) => c.contains(_h)), isEmpty);
+  });
+
+  testWidgets('the everyday side never finds it, and reads no shut vault', (
+    t,
+  ) async {
+    final w = (await t.runAsync(_World.make))!;
+    await t.runAsync(w.addedBack);
+    await t.runAsync(w.open);
+    // the lock: the everyday session alone
+    useDatabasesForTest(w.live, Session(w.live));
+    w.vault.calls.clear();
+    expect(session.isHidden(_g), isFalse);
+    expect(await _tap(t, groupId: _g), isFalse);
+    expect(await _tap(t, peer: _h), isFalse);
+    expect(w.vault.calls, isEmpty);
+  });
+
+  testWidgets('a decoy session never finds it, and reads nothing of the real '
+      'side', (t) async {
+    final w = (await t.runAsync(_World.make))!;
+    await t.runAsync(w.addedBack);
+    await t.runAsync(w.open);
+    final decoy = ArrivalRows(HaloContainer.decoy);
+    final decoyVault = ArrivalRows(HaloContainer.vault);
+    for (final s in [
+      Session(decoy),
+      (await t.runAsync(() => Session.withVault(decoy, decoyVault)))!,
+    ]) {
+      useDatabasesForTest(w.live, s);
+      w.live.calls.clear();
+      w.vault.calls.clear();
+      expect(session.isHidden(_g), isFalse);
+      expect(await _tap(t, groupId: _g), isFalse);
+      expect(await _tap(t, peer: _h), isFalse);
+      expect(w.live.calls, isEmpty);
+      expect(w.vault.calls, isEmpty);
+    }
+  });
+
+  testWidgets('what waited sealed is not opened into a decoy session', (
+    t,
+  ) async {
+    final w = (await t.runAsync(_World.make))!;
+    await t.runAsync(w.addedBack);
+    final decoy = ArrivalRows(HaloContainer.decoy);
+    final s = (await t.runAsync(() => Session.withVault(decoy, w.vault)))!;
+    useDatabasesForTest(w.live, s);
+    await t.runAsync(() => w.app.drainSealed(w.vault, 'priv-A'));
+    // still sealed, and the session the decoy had stays as it was
+    expect(w.store.inbox, hasLength(1));
+    expect(w.vault.groupRows.containsKey(_g), isFalse);
+    expect(session, same(s));
+  });
+}
