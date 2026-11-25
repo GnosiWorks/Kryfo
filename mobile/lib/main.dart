@@ -39,6 +39,7 @@ import 'desktop/desk_frames.dart' show deskRunApp;
 import 'desktop/desktop_trace.dart' as desk_trace;
 import 'desktop/desktop_mode.dart'
     show
+        blockAiDefaultHere,
         computerLock,
         containerClosed,
         containerOpened,

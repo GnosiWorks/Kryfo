@@ -24,12 +24,19 @@ extension AppStateScreen on AppState {
   Future<void> loadScreenSecure() async {
     // first, before the lock can move the window: until it is read the
     // window keeps what the last run left. a store that will not say keeps
-    // it covered
+    // it covered. never touched: the platform's default, never written, so
+    // a later choice wins and a computer moved to windows 11 picks it up
+    String? kept;
+    var read = false;
     try {
-      _blockAi = (await secureStore.read(key: kBlockAiKey)) == 'true';
+      kept = await secureStore.read(key: kBlockAiKey);
+      read = true;
     } catch (e) {
       dlog('block ai: not read (${e.runtimeType})');
       _blockAi = true;
+    }
+    if (read) {
+      _blockAi = kept == null ? await blockAiDefaultHere() : kept == 'true';
     }
     _noRecentsSwitch = await _oldAndroid();
     if (_lockWas == null) {

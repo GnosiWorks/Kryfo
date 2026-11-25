@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/desktop/desktop_mode.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart' show AppState, AppStateScreen, kBlockAiKey;
 import 'package:kryfo/router.dart';
@@ -171,6 +172,114 @@ void main() {
     await app.windowAttached();
     expect(of('setSecure'), ['setSecure=true']);
     expect(of('setBlockAi'), ['setBlockAi=true']);
+  });
+
+  group('windows 11 starts with it on', () {
+    // the runner's build, as faked here; how often it was asked
+    var build = 0;
+    var asked = 0;
+    late Future<int> Function() wasBuild;
+
+    setUp(() {
+      build = 0;
+      asked = 0;
+      wasBuild = deskWindowsBuild;
+      deskWindowsBuild = () async {
+        asked++;
+        return build;
+      };
+      onDesktop = true;
+      blockAiWindowsForTest = true;
+    });
+
+    tearDown(() {
+      deskWindowsBuild = wasBuild;
+      onDesktop = false;
+      blockAiWindowsForTest = null;
+    });
+
+    test('the default by build: on from 22000', () {
+      for (final (b, on) in [
+        (0, false),
+        (19041, false),
+        (19045, false),
+        (21999, false),
+        (22000, true),
+        (22631, true),
+        (26100, true),
+      ]) {
+        expect(blockAiByDefault(windows: true, build: b), on, reason: '$b');
+        expect(blockAiByDefault(windows: false, build: b), isFalse);
+      }
+    });
+
+    test('never touched on windows 11: on, and nothing written', () async {
+      build = 26100;
+      final app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isTrue);
+      expect(of('setBlockAi'), ['setBlockAi=true']);
+      expect(await const FlutterSecureStorage().read(key: kBlockAiKey), isNull);
+    });
+
+    test('never touched on windows 10: off', () async {
+      build = 19045;
+      final app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isFalse);
+      expect(of('setBlockAi'), ['setBlockAi=false']);
+    });
+
+    test('a runner that will not say the build: off', () async {
+      deskWindowsBuild = () async => 0;
+      final app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isFalse);
+    });
+
+    test('the person\'s choice wins both ways', () async {
+      build = 26100;
+      FlutterSecureStorage.setMockInitialValues({kBlockAiKey: 'false'});
+      var app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isFalse);
+      expect(asked, 0);
+      build = 19045;
+      FlutterSecureStorage.setMockInitialValues({kBlockAiKey: 'true'});
+      app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isTrue);
+      expect(asked, 0);
+    });
+
+    test('turned off on windows 11 stays off after a restart', () async {
+      build = 22000;
+      var app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isTrue);
+      expect(await app.setBlockAi(false), isTrue);
+      expect(
+        await const FlutterSecureStorage().read(key: kBlockAiKey),
+        'false',
+      );
+      app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isFalse);
+    });
+
+    test('linux and phones: off whatever the build', () async {
+      build = 26100;
+      blockAiWindowsForTest = false;
+      var app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isFalse);
+      blockAiWindowsForTest = true;
+      onDesktop = false;
+      app = await make();
+      await app.loadScreenSecure();
+      expect(app.blockAiOn, isFalse);
+      expect(asked, 0);
+    });
   });
 }
 
