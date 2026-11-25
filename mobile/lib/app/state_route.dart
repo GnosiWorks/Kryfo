@@ -288,6 +288,8 @@ extension AppStateRoute on AppState {
       ctrlSilent: silent,
       passRuns: autoPassRuns,
       restartWanted: wanted,
+      relaysDown: _relaysDown,
+      downSince: ready ? null : _torTryingSince,
       stuckSince: ready ? null : (_pctMovedAt ?? _torTryingSince),
     );
   }

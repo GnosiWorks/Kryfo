@@ -17,6 +17,10 @@ const kAutoReconnectAfter = Duration(minutes: 5);
 /// and no more often than this. a failed one counts for as long
 const kAutoReconnectEvery = Duration(minutes: 10);
 
+/// how long the route must have been down before the engine's wish for a
+/// new process is taken (ten minutes, screen off)
+const kAutoRestartDeafFor = Duration(minutes: 10);
+
 /// control calls in a row tor left unanswered: past this the port is gone
 const kCtrlSilentDead = 2;
 
@@ -65,6 +69,8 @@ class AutoView {
     required this.stuckSince,
     this.passRuns = false,
     this.restartWanted = false,
+    this.relaysDown = false,
+    this.downSince,
   });
 
   final bool inFront;
@@ -93,6 +99,13 @@ class AutoView {
   /// the engine says tor is up, nothing answered past every bounce it
   /// made, and only a new process brings a new tor
   final bool restartWanted;
+
+  /// the engine says our relays are down while tor carries: a new process
+  /// would not help, and it would hit everyone at once
+  final bool relaysDown;
+
+  /// since when the route has not carried, null when unknown
+  final DateTime? downSince;
 }
 
 /// what is done about tor now. only a route stalled for minutes is looked
@@ -111,7 +124,11 @@ AutoStep autoStepAt(
   if (v.torHeld || v.torReady) return AutoStep.none;
   // the engine's own reconnects did not help: no reconnect of ours first
   if (v.restartWanted) {
-    return due && !v.held && !v.passRuns ? AutoStep.restart : AutoStep.none;
+    final down = v.downSince;
+    final long = down != null && now.difference(down) >= kAutoRestartDeafFor;
+    return due && long && !v.held && !v.passRuns && !v.relaysDown
+        ? AutoStep.restart
+        : AutoStep.none;
   }
   final since = v.stuckSince;
   if (since == null || now.difference(since) < kAutoReconnectAfter) {
@@ -121,7 +138,9 @@ AutoStep autoStepAt(
   final recent =
       tried != null && now.difference(tried).abs() < kAutoReconnectEvery;
   if (!recent) return AutoStep.reconnect;
-  return reconnectFailed && due && !v.held ? AutoStep.restart : AutoStep.none;
+  return reconnectFailed && due && !v.held && !v.relaysDown
+      ? AutoStep.restart
+      : AutoStep.none;
 }
 
 /// what the engine answers while tor waits on purpose: asleep, replaced by
