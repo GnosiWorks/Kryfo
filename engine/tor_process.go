@@ -35,3 +35,8 @@ func (p launched) Start() error {
 
 // whether a tor may run in this process now
 func torMayLaunch() bool { return torLaunches.Load() < 2 }
+
+// the embedded tor lives and ends with this process: no new one by itself
+func torHardRestartable() bool { return false }
+
+func torHardRestart() bool { return false }

@@ -200,6 +200,9 @@ type transportView struct {
 	CtrlTimeouts int64 `json:"ctrl_timeouts"`
 	// calls in a row nothing answered: two or more is a control port gone
 	CtrlSilent int64 `json:"ctrl_silent"`
+	// tor says ready and nothing answered past every bounce: a new process
+	// would help (an embedded tor cannot be made again in this one)
+	RestartWanted bool `json:"restart_wanted"`
 	// how the check after the last network change ended
 	NetCheck string `json:"net_check"`
 	// the latest bounces newest first, and the count of each kind
@@ -223,6 +226,7 @@ func transportSnapshot() transportView {
 	v.CtrlDials = ctrlDialCount()
 	v.CtrlTimeouts = ctrlTimeoutCount()
 	v.CtrlSilent = ctrlSilentCount()
+	v.RestartWanted = restartWanted()
 	v.NetCheck = lastNetCheck()
 	v.Bounces, v.BounceCounts = bounceSnapshot()
 	v.TorCounts = torCountsNow()

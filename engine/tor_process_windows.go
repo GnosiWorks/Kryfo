@@ -294,3 +294,23 @@ func stopLeftoverTor(pidPath, exePath string) {
 
 // tor.exe is a process of its own: every start is a fresh one
 func torMayLaunch() bool { return true }
+
+// tor.exe is a process of its own: a wedged or deaf one can be ended, and
+// its end starts the next (tor_gone.go)
+func torHardRestartable() bool { return true }
+
+// ends the tor.exe running now. false when there is none to end
+func torHardRestart() bool {
+	mu.Lock()
+	t := torNode
+	mu.Unlock()
+	if t == nil || t.Process == nil {
+		return false
+	}
+	p, ok := t.Process.(*torProc)
+	if !ok || p.Cmd == nil || p.Cmd.Process == nil {
+		return false
+	}
+	log.Println("tor.exe: ending a tor that carries nothing, a new one follows")
+	return p.Cmd.Process.Kill() == nil
+}
