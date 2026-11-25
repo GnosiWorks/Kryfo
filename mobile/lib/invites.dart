@@ -394,6 +394,32 @@ Future<InviteRow?> currentMainInvite(DatabaseExecutor db, int ident) async {
   return null;
 }
 
+/// after a restore: whether [link], the invite the registry holds for my
+/// handle, is one of [ss]'s identity made after the file. its signature
+/// checks and names my identity, no row of mine here is it (a retired one
+/// counts as mine), and it is issued no earlier than my main invite here,
+/// so an older one of mine shown again never counts
+Future<bool> newerInviteOfMine(
+  DatabaseExecutor db,
+  SignalSession ss,
+  String link,
+) async {
+  final b = inviteOfLink(link);
+  if (b == null) return false;
+  final LsInvite inv;
+  try {
+    inv = ss.lib.parseInvite(b);
+  } on Object {
+    return false;
+  }
+  if (_hex(inv.identity) != _hex(ss.identity.public)) return false;
+  final id = _hex(inv.id);
+  final rows = await invitesOf(db, ss.ident);
+  if (rows.any((r) => r.id == id)) return false;
+  final main = await currentMainInvite(db, ss.ident);
+  return main == null || inv.issued >= main.issued;
+}
+
 /// the roster invite handed to my groups' admins now: the newest live one
 Future<InviteRow?> currentRosterInvite(DatabaseExecutor db, int ident) async {
   final all = await invitesOf(db, ident, kind: kInviteRoster);

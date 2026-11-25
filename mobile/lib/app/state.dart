@@ -323,6 +323,8 @@ class AppState extends ChangeNotifier {
     write: (k, v) => v == null
         ? secureStore.delete(key: k)
         : secureStore.write(key: k, value: v),
+    newer: (i) => _newerInviteOfMine(i),
+    renew: (i) => _renewAfterRestore(i),
   );
 
   // one switch at a time: two quick taps must not leave the engine in one

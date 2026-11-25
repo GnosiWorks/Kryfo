@@ -37,6 +37,7 @@ import 'main.dart'
         AppStateSession,
         AppStateIdentity;
 import 'router.dart' show scrubHidden;
+import 'handle_repoint.dart' show kHandleRestoreCheckKey, kInviteResetOwedKey;
 import 'heal.dart' show kRestoreAfterPref, kRestoreCutPref, olderContacts;
 import 'devchat/dev_gate.dart' show isDevId;
 import 'signal_session.dart' show kRestoredFromPref, kSessionsRestoredPref;
@@ -565,10 +566,26 @@ Future<void> _landTail(
   if (kept is Map) {
     await keepIfDropped({
       for (final e in kept.entries)
-        if (e.key is String && e.value is String)
+        if (e.key is String &&
+            e.value is String &&
+            e.key != kKeptCountForSameIdentity)
           e.key as String: e.value as String,
     });
   }
+  // a file older than a reset: nothing of the old link comes back. on this
+  // phone the counter says so; with a handle the registry is asked first
+  final secure = tail['secure'];
+  String? text(Object? v) => v is String ? v : null;
+  final past = counterAfterRestore(
+    before: kept is Map ? text(kept[kKeptCountForSameIdentity]) : null,
+    file: secure is Map ? text(secure['fc_counter']) : null,
+  );
+  const st = secureStore;
+  if (past != null) {
+    await st.write(key: 'fc_counter', value: '$past');
+    await st.write(key: kInviteResetOwedKey, value: '1');
+  }
+  await st.write(key: kHandleRestoreCheckKey, value: '1');
   await _cut('secure');
   if (onboardingAfterRestore(tail['onboardingDone']) case final done?) {
     await secureStore.write(key: 'onboarding_done', value: done);
@@ -1029,13 +1046,29 @@ const kIdentitySecureKeys = [
 /// not carry it: the handle, which the key still proves, and the face picked
 const kKeptForSameIdentity = ['my_handle', 'my_avatar'];
 
+/// the same identity's first-contact counter before a restore, read with
+/// those keys: it moves only at a reset, so a higher one than the file's
+/// says a reset came after the file ([counterAfterRestore])
+const kKeptCountForSameIdentity = 'fc_counter';
+
+/// the counter a restore lands with when this phone's, [before] it, is past
+/// the file's: one past the phone's, so neither the file's address nor one
+/// a reset since used comes back, and the link is reset at the next start.
+/// null when the file is not older than a reset here
+int? counterAfterRestore({required String? before, required String? file}) {
+  final b = int.tryParse(before ?? '');
+  if (b == null) return null;
+  final f = int.tryParse(file ?? '') ?? 0;
+  return b > f ? b + 1 : null;
+}
+
 /// those keys as they are before a restore. a decoy restore never touches
 /// the everyday ones, so it keeps nothing
 Future<Map<String, String>> readKeptForSameIdentity() async {
   if (sessionQuiet) return const {};
   const st = secureStore;
   final out = <String, String>{};
-  for (final k in kKeptForSameIdentity) {
+  for (final k in [...kKeptForSameIdentity, kKeptCountForSameIdentity]) {
     final v = await st.read(key: k);
     if (v != null && v.isNotEmpty) out[k] = v;
   }
@@ -1046,6 +1079,8 @@ Future<Map<String, String>> readKeptForSameIdentity() async {
 Future<void> keepIfDropped(Map<String, String> before) async {
   const st = secureStore;
   for (final e in before.entries) {
+    // the counter is read, never put back: counterAfterRestore
+    if (e.key == kKeptCountForSameIdentity) continue;
     final now = await st.read(key: e.key);
     if (now == null || now.isEmpty) await st.write(key: e.key, value: e.value);
   }

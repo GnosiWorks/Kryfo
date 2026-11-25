@@ -31,4 +31,16 @@ void main() {
     expect(plan.write, isEmpty);
     expect(plan.remove, contains('my_handle'));
   });
+
+  test('a file from before a reset on this phone: the counter goes past the '
+      'phone\'s, and an invite reset is owed; none otherwise', () {
+    expect(counterAfterRestore(before: '5', file: '3'), 6);
+    expect(counterAfterRestore(before: '2', file: null), 3);
+    expect(counterAfterRestore(before: '3', file: '3'), isNull);
+    expect(counterAfterRestore(before: '3', file: '4'), isNull);
+    expect(counterAfterRestore(before: null, file: '4'), isNull);
+    expect(counterAfterRestore(before: 'x', file: '1'), isNull);
+    expect(kKeptForSameIdentity, isNot(contains('fc_counter')));
+    expect(kKeptCountForSameIdentity, 'fc_counter');
+  });
 }
