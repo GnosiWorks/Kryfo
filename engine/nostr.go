@@ -2877,10 +2877,17 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 										r.close()
 										return
 									}
-									// got nowhere: asked again on this socket
-									// in a while, so one page that went quiet
-									// does not leave the address unwalked for
-									// as long as the socket lives
+									// a public relay's read ends as before
+									if !ownEntry {
+										return
+									}
+									// got nowhere on one of our stores: asked
+									// again on this socket in a while, so one
+									// page that went quiet does not leave the
+									// address unwalked for as long as the socket
+									// lives. what waits on this walk is let go
+									// first
+									settled()
 									t := time.NewTimer(again)
 									select {
 									case <-cctx.Done():

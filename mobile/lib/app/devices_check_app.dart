@@ -38,18 +38,18 @@ LinkCheck? _linkCheckNow;
 // this start's asks of my phone, by id, and whether it said yes to one
 final _stillAsks = <String>{};
 bool _phoneSaidStill = false;
-DateTime? _stillAskedAt;
-Duration _stillGap = kLinkHealEvery;
+PhoneAsker<DevLast>? _stillAsker;
 
 // my phone's pair not walked since this, while the check runs
 DateTime? _pairUnwalkedSince;
 DateTime? _pairListenedAt;
+DateTime? _rebootedAt;
+
+// the gate as last traced, so a trace line comes only when it moves
+String? _gateSaid;
 
 /// a pair not walked this long is listened on again
 const kLinkListenAgain = Duration(minutes: 5);
-
-/// the asks of my phone come no further apart than this
-const kLinkAskMostApart = Duration(minutes: 30);
 
 @visibleForTesting
 void linkCheckResetForTest() {
@@ -61,10 +61,11 @@ void linkCheckResetForTest() {
   _linkCheckNow = null;
   _stillAsks.clear();
   _phoneSaidStill = false;
-  _stillAskedAt = null;
-  _stillGap = kLinkHealEvery;
+  _stillAsker = null;
   _pairUnwalkedSince = null;
   _pairListenedAt = null;
+  _rebootedAt = null;
+  _gateSaid = null;
 }
 
 /// the banner's retry: checking again from the start, the phone's pair
@@ -72,25 +73,49 @@ void linkCheckResetForTest() {
 void linkCheckRetry() {
   final c = _linkCheckNow;
   if (c == null || linkCheck.value == null) return;
-  _stillAskedAt = null;
-  _stillGap = kLinkHealEvery;
+  _stillAsker?.retry();
+  _rebootedAt = null;
   _pairListenedAt = null;
   _pairUnwalkedSince = DateTime.fromMillisecondsSinceEpoch(0);
+  _gateTrace('retry');
   c.retry();
   // the history copy waits out its own gap no longer either
   deviceCopyWake();
 }
 
-/// my phone's word on an ask of this start: true when it was one
-bool _stillAnswered(String id, String outcome) {
+/// my phone's word on an ask of this start: true when it was one. a yes
+/// counts once the list held here is as new as the one the phone named
+Future<bool> _stillAnswered(String id, String outcome, String? who) async {
   if (!_stillAsks.contains(id)) return false;
-  if (outcome == kAskOk) _phoneSaidStill = true;
+  if (outcome != kAskOk) {
+    _gateTrace('phone said $outcome');
+    return true;
+  }
+  final named = who != null && who.startsWith('v')
+      ? int.tryParse(who.substring(1))
+      : null;
+  final held = await ownListVersion(await live.open(), kMainIdent);
+  if (named == null || held == null || held < named) {
+    _gateTrace('phone said yes, its list is newer');
+    return true;
+  }
+  _phoneSaidStill = true;
+  _stillAsker?.answered = true;
+  _gateTrace('phone said yes');
   return true;
 }
 
+// a step of the check into the desktop trace (KRYFO_TRACE=1), once each
+// time it changes: no message, key or address, only the gate
+void _gateTrace(String gate) {
+  if (gate == _gateSaid) return;
+  _gateSaid = gate;
+  desk_trace.trace('link check: $gate');
+}
+
 @visibleForTesting
-bool stillAnsweredForTest(String id, String outcome) =>
-    _stillAnswered(id, outcome);
+Future<bool> stillAnsweredForTest(String id, String outcome, [String? who]) =>
+    _stillAnswered(id, outcome, who);
 
 @visibleForTesting
 Set<String> get stillAsksForTest => _stillAsks;
@@ -142,6 +167,7 @@ LinkCheck _linkCheckOf() => LinkCheck(
   removed: _linkedEnds,
   confirmed: () {
     dlog('linked: still on my phone\'s list');
+    _gateTrace(_phoneSaidStill ? 'confirmed by the phone' : 'confirmed');
     if (!_linkRemoved) engineSendHold(false);
     appState._resumeEveryday();
     appState.notifyListeners();
@@ -155,16 +181,36 @@ LinkCheck _linkCheckOf() => LinkCheck(
 
 // a turn that could not tell: a device state that did not load is loaded
 // again, my phone's pair not walked for a while is listened on again, and
-// my phone is asked whether its list still names this computer
+// my phone is asked whether its list still names this computer. each keeps
+// its own pace; this runs every such turn
 Future<void> _linkHeal() async {
-  if (!linkedRole || _linkRemoved || haloWiping || !_devicesBooted) return;
+  if (!linkedRole || _linkRemoved || haloWiping) return;
+  if (!_devicesBooted) {
+    _gateTrace('devices not loaded yet');
+    return;
+  }
   if (_deviceReceive == null || _deviceSend == null) {
-    dlog('link check: the device state again');
+    final now = DateTime.now();
+    final at = _rebootedAt;
+    if (at != null && now.difference(at) < kLinkHealEvery) return;
+    _rebootedAt = now;
+    _gateTrace('device state again');
     await bootDevices();
     return;
   }
   await _listenPairAgain();
-  await _askPhoneStill();
+  final asker = _stillAsker ??= PhoneAsker<DevLast>(
+    seal: _sealStill,
+    hand: (last) async {
+      final send = _deviceSend;
+      if (send == null) return false;
+      final went = await send.handLast(kMainIdent, last, via: _CheckAskWire());
+      _gateTrace(went ? 'phone asked' : 'ask not taken');
+      return went;
+    },
+    routeUp: () => appState.linkUp,
+  );
+  await asker.tick();
 }
 
 Future<void> _listenPairAgain() async {
@@ -182,62 +228,25 @@ Future<void> _listenPairAgain() async {
   final last = _pairListenedAt ?? since;
   if (now.difference(last) < kLinkListenAgain) return;
   _pairListenedAt = now;
-  desk_trace.trace('link check: pair listened again (${unwalked.length})');
+  _gateTrace('pair listened again (${unwalked.length})');
   for (final a in unwalked) {
     engine.deviceListenBg(kMainIdent, a);
   }
 }
 
-Future<void> _askPhoneStill() async {
-  if (_phoneSaidStill) return;
-  final now = DateTime.now();
-  final at = _stillAskedAt;
-  if (at != null && now.difference(at) < _stillGap && !now.isBefore(at)) {
-    return;
-  }
+// a new ask, sealed on my phone's session: a fresh id each time, as the
+// phone answers an id once
+Future<DevLast?> _sealStill() async {
   final send = _deviceSend, ds = _deviceState;
-  if (send == null || ds == null) return;
-  // a fresh id each time: the phone answers an id once
+  if (send == null || ds == null) return null;
   final ask = (id: newAskId(), kind: kAskStill, text: '-', at: askClock());
   final last = await _sealToPhone(
     send,
     ds,
     '$kEnvelopePrefix${jsonEncode({'u': ownAskUid(ask), 'oq': ownAskBody(ask)})}',
   );
-  if (last == null) return;
-  _stillAsks.add(ask.id);
-  if (await send.handLast(kMainIdent, last, via: _CheckAskWire())) {
-    _stillAskedAt = now;
-    final next = _stillGap * 2;
-    _stillGap = next > kLinkAskMostApart ? kLinkAskMostApart : next;
-    desk_trace.trace('link check: phone asked');
-  }
-}
-
-/// the check as the app runs it, for a test's stand-ins
-@visibleForTesting
-LinkCheck linkCheckForTest({
-  Future<LinkCaught> Function()? caught,
-  Future<bool> Function()? drained,
-  DateTime Function()? clock,
-  Future<void> Function(Duration)? wait,
-  bool Function()? online,
-  bool Function()? routeUp,
-}) {
-  final c = _linkCheckOf();
-  return LinkCheck(
-    stage: c.stage,
-    standing: c.standing,
-    caught: caught ?? c.caught,
-    drained: drained ?? c.drained,
-    removed: c.removed,
-    confirmed: c.confirmed,
-    over: c.over,
-    online: online ?? c.online,
-    routeUp: routeUp ?? c.routeUp,
-    clock: clock,
-    wait: wait,
-  );
+  if (last != null) _stillAsks.add(ask.id);
+  return last;
 }
 
 // the pair my phone writes to this device on: its opener address, which
@@ -269,6 +278,9 @@ Future<LinkCaught> _phonePairCaught() async {
   // says so
   if (args.isEmpty) throw StateError('no phone pair');
   final got = [for (final a in args) engine.addrCaught(kMainIdent, a)];
+  _gateTrace(
+    'pair ${[for (final g in got) g.startsWith('error') ? 'error' : g].join('/')}',
+  );
   // the engine cannot name the pair: said, and tried again
   final err = got.where((g) => g.startsWith('error')).firstOrNull;
   if (err != null) throw StateError('pair: $err');
@@ -288,6 +300,7 @@ Future<bool> _relayDrained() async {
       await c.future.timeout(const Duration(seconds: 15));
     } on TimeoutException {
       _afterPoll.remove(c);
+      _gateTrace('relay poll late');
       return false;
     }
   }

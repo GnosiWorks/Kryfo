@@ -285,17 +285,16 @@ void main() {
     },
   );
 
-  test('while it cannot tell, the pair and the phone are asked again each '
-      'minute', () async {
+  test('each turn that cannot tell heals, none once it passed', () async {
     final w = _World()..routeUp = true;
-    w.at[150] = () => w.caught = true;
+    w.at[30] = () => w.caught = true;
     await w.check().run();
-    // 120 turns of 1 s, 30 of 5 s: at 0, 60, 120, 180 and 240 s
-    expect(w.since, const Duration(seconds: 270));
-    expect(w.heals, 5);
+    // turns 0 to 29 could not tell
+    expect(w.heals, 30);
+    expect(w.confirmed, 1);
   });
 
-  test('retry: checking again from the start, asked again at once', () async {
+  test('retry: checking again from the start', () async {
     final w = _World()..routeUp = true;
     late LinkCheck c;
     w.at[50] = () => c.retry();
@@ -304,8 +303,89 @@ void main() {
     await c.run();
     expect(w.seen[45], LinkCheckStage.retrying);
     expect(w.seen[51], LinkCheckStage.checking);
-    // 0 s, the minute is not up at 50 s, the retry's own
-    expect(w.heals, 2);
     expect(w.confirmed, 1);
+  });
+
+  group('the phone asker', () {
+    late DateTime now;
+    var up = true;
+    var sealed = 0;
+    var takes = <bool>[];
+    final handed = <int>[];
+
+    PhoneAsker<int> asker() => PhoneAsker<int>(
+      seal: () async => ++sealed,
+      hand: (n) async {
+        handed.add(n);
+        return takes.isEmpty ? true : takes.removeAt(0);
+      },
+      routeUp: () => up,
+      clock: () => now,
+    );
+
+    setUp(() {
+      now = DateTime(2026, 11, 25, 9);
+      up = true;
+      sealed = 0;
+      takes = [];
+      handed.clear();
+    });
+
+    test('nothing sealed or handed while the route is down', () async {
+      final a = asker();
+      up = false;
+      for (var i = 0; i < 100; i++) {
+        await a.tick();
+        now = now.add(const Duration(minutes: 1));
+      }
+      expect(sealed, 0);
+      expect(handed, isEmpty);
+    });
+
+    test('an ask no relay took is handed again, the same one, not sealed '
+        'anew', () async {
+      final a = asker();
+      takes = [false, false, false, true];
+      for (var i = 0; i < 40; i++) {
+        await a.tick();
+        now = now.add(const Duration(seconds: 5));
+      }
+      // one ask handed four times, taken at 30 s; the next a minute later
+      expect(handed.take(4), [1, 1, 1, 1]);
+      expect(handed, hasLength(5));
+      expect(handed.last, 2);
+      expect(sealed, 2);
+    });
+
+    test('the gaps double, retry asks at once, an answer ends it', () async {
+      final a = asker();
+      final at = <int>[];
+      final start = now;
+      for (var i = 0; i < 8 * 60; i++) {
+        final n = handed.length;
+        await a.tick();
+        if (handed.length > n) at.add(now.difference(start).inMinutes);
+        now = now.add(const Duration(minutes: 1));
+      }
+      expect(at.take(5), [0, 1, 3, 7, 15]);
+      a.retry();
+      final n = handed.length;
+      await a.tick();
+      expect(handed.length, n + 1);
+      a.answered = true;
+      now = now.add(const Duration(hours: 2));
+      await a.tick();
+      expect(handed.length, n + 1);
+    });
+
+    test('an ask the engine stops taking gives way to a fresh one', () async {
+      final a = asker();
+      takes = List.filled(PhoneAsker.handsMost, false, growable: true);
+      for (var i = 0; i < PhoneAsker.handsMost + 1; i++) {
+        await a.tick();
+        now = now.add(PhoneAsker.handEvery);
+      }
+      expect(sealed, 2);
+    });
   });
 }

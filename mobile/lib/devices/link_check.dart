@@ -28,8 +28,8 @@ const kLinkStuckFetch = Duration(seconds: 20);
 /// past this it says it is retrying whatever happens
 const kLinkStuckMost = Duration(seconds: 45);
 
-/// while it cannot tell, its phone's pair is listened on again and the
-/// phone asked again this often
+/// the first gap between two asks of the phone while it cannot tell; a
+/// device state that did not load is loaded again no more often
 const kLinkHealEvery = Duration(minutes: 1);
 
 /// how far my phone's pair was walked: by none of our stores, by some, or
@@ -124,7 +124,6 @@ class LinkCheck {
   Future<void> run() async {
     var start = clock();
     DateTime? routeAt;
-    DateTime? healedAt;
     String? said;
     stage.value ??= LinkCheckStage.checking;
     while (true) {
@@ -132,7 +131,6 @@ class LinkCheck {
       if (_again) {
         _again = false;
         start = clock();
-        healedAt = null;
         routeAt = null;
         stage.value = LinkCheckStage.checking;
       }
@@ -167,16 +165,11 @@ class LinkCheck {
       } else {
         routeAt = null;
       }
-      // asked at once and then each kLinkHealEvery while it cannot tell
-      if (healedAt == null ||
-          now.difference(healedAt) >= kLinkHealEvery ||
-          now.isBefore(healedAt)) {
-        healedAt = now;
-        try {
-          await heal();
-        } catch (e) {
-          dlog('link check: heal failed (${e.runtimeType})');
-        }
+      // each turn that could not tell; what it does keeps its own pace
+      try {
+        await heal();
+      } catch (e) {
+        dlog('link check: heal failed (${e.runtimeType})');
       }
       if (stage.value == LinkCheckStage.checking &&
           linkCheckStuck(
@@ -191,3 +184,82 @@ class LinkCheck {
     }
   }
 }
+
+/// how a held computer asks its phone whether it is still listed: one ask
+/// sealed and handed again, the same bytes, until a relay takes it, then the
+/// next one only after a gap that doubles to [kLinkAskMostApart]. nothing
+/// is sealed or handed while the route is down, so a slow start spends no
+/// ask. [T] is the sealed ask
+class PhoneAsker<T> {
+  PhoneAsker({
+    required this.seal,
+    required this.hand,
+    required this.routeUp,
+    DateTime Function()? clock,
+  }) : clock = clock ?? DateTime.now;
+
+  /// a new ask sealed on the phone's session; null when it cannot be now
+  final Future<T?> Function() seal;
+
+  /// [ask] to the relays: true once one took it
+  final Future<bool> Function(T ask) hand;
+  final bool Function() routeUp;
+  final DateTime Function() clock;
+
+  /// the first gap between asks a relay took
+  static const first = kLinkHealEvery;
+
+  /// an ask is handed again no more often than this
+  static const handEvery = Duration(seconds: 10);
+
+  /// hands a sealed ask may take before a new one is sealed in its place
+  static const handsMost = 30;
+
+  T? _pending;
+  int _hands = 0;
+  DateTime? _handedAt;
+  DateTime? _askedAt;
+  Duration _gap = first;
+  bool answered = false;
+
+  /// asked again at once, the gaps from the start
+  void retry() {
+    _askedAt = null;
+    _handedAt = null;
+    _gap = first;
+  }
+
+  /// one turn: hands what waits, or seals the next ask when it is due
+  Future<void> tick() async {
+    if (answered || !routeUp()) return;
+    final now = clock();
+    if (_pending == null) {
+      final at = _askedAt;
+      if (at != null && !now.isBefore(at) && now.difference(at) < _gap) return;
+      final s = await seal();
+      if (s == null) return;
+      // the wait after this ask: twice the one before it
+      if (at != null) {
+        final next = _gap * 2;
+        _gap = next > kLinkAskMostApart ? kLinkAskMostApart : next;
+      }
+      _pending = s;
+      _hands = 0;
+      _handedAt = null;
+    }
+    final h = _handedAt;
+    if (h != null && !now.isBefore(h) && now.difference(h) < handEvery) return;
+    _handedAt = now;
+    _hands++;
+    if (await hand(_pending as T)) {
+      _pending = null;
+      _askedAt = now;
+    } else if (_hands >= handsMost) {
+      // the engine takes so many wraps of one ask: a fresh one next turn
+      _pending = null;
+    }
+  }
+}
+
+/// the asks of my phone come no further apart than this
+const kLinkAskMostApart = Duration(minutes: 30);

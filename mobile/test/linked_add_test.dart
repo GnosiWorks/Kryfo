@@ -551,10 +551,17 @@ void main() {
 
     test('answers a listed computer\'s ask whether my list still names it, '
         'to that computer alone, and adds no one', () async {
+      // my list as held here: the word names its version
+      await s.insert('dev_lists', {
+        'ident': 0,
+        'owner': 'me',
+        'version': 7,
+        'wire': [1],
+      });
       final a = ask(60, text: '-', kind: kAskStill);
       expect(await take(a), isTrue);
       expect(doors, isEmpty);
-      expect(told.said, [(a.id, kAskOk, null, _desk)]);
+      expect(told.said, [(a.id, kAskOk, 'v7', _desk)]);
       // the same ask again: no second word
       expect(await take(a), isTrue);
       expect(told.said, hasLength(1));
@@ -563,11 +570,13 @@ void main() {
         await s.query('signal_meta', where: "k LIKE 'own_asks:%'"),
         isEmpty,
       );
-      // while the decoy is open it is answered all the same
+      // while the decoy is open: no word, nothing kept; asked again later
       app.quietMarkedForTest = true;
-      expect(await take(ask(61, text: '-', kind: kAskStill)), isTrue);
+      expect(await take(ask(61, text: '-', kind: kAskStill)), isFalse);
+      expect(told.said, hasLength(1));
       app.quietMarkedForTest = false;
-      expect(told.said.last.$2, kAskOk);
+      expect(await take(ask(61, text: '-', kind: kAskStill)), isTrue);
+      expect(told.said.last, (_id(61), kAskOk, 'v7', _desk));
     }, skip: skip);
 
     test('a computer my list no longer names gets no word on whether it is '
@@ -796,12 +805,24 @@ void main() {
 
     test('the phone\'s word on this start\'s ask lets the check pass, a '
         'word on another ask does not', () async {
+      await s.insert('dev_lists', {
+        'ident': 0,
+        'owner': 'me',
+        'version': 4,
+        'wire': [1],
+      });
       stillAsksForTest.add(_id(70));
-      expect(await word({'a': _id(71), 'x': kAskOk}), isFalse);
+      expect(await word({'a': _id(71), 'x': kAskOk, 'h': 'v4'}), isFalse);
       expect(phoneSaidStillForTest, isFalse);
       expect(await word({'a': _id(70), 'x': kAskOnPhone}), isTrue);
       expect(phoneSaidStillForTest, isFalse);
+      // a yes with no version, or a newer list than the one held here
+      // (a device removed meanwhile): waits for the list
       expect(await word({'a': _id(70), 'x': kAskOk}), isTrue);
+      expect(phoneSaidStillForTest, isFalse);
+      expect(await word({'a': _id(70), 'x': kAskOk, 'h': 'v5'}), isTrue);
+      expect(phoneSaidStillForTest, isFalse);
+      expect(await word({'a': _id(70), 'x': kAskOk, 'h': 'v4'}), isTrue);
       expect(phoneSaidStillForTest, isTrue);
       // said nothing on the screen
       expect(said, isEmpty);

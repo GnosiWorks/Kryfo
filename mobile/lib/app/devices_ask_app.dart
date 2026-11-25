@@ -157,7 +157,7 @@ extension AppStateAsks on AppState {
     final r = ownAskedOf(a);
     if (r == null) return false;
     // the word on this start's ask whether the list still names me
-    if (_stillAnswered(r.id, r.outcome)) return true;
+    if (await _stillAnswered(r.id, r.outcome, r.who)) return true;
     final d = await live.open();
     final waits = await _askMap(d, kOwnAsksMeta);
     final w = waits.remove(r.id);
@@ -196,16 +196,29 @@ extension AppStateAsks on AppState {
     if (own == null) return false;
     // a device removed since is no device of mine: it gets no word at all
     if (!await own.asker(ident, from)) return false;
+    // whether my list still names it: it does, as asker() just said. the
+    // decoy, a quiet session or a vault open: no word and nothing kept, the
+    // computer asks again later
+    if (ask.kind == kAskStill &&
+        (_asksHeld || !ownAskStands(ask, askClock()))) {
+      return false;
+    }
     final d = await live.open();
     final k = _askKey(ask);
     // one taken already does nothing more
     if (await _answerSeen(d, k) != null) return true;
-    // whether my list still names it: it does, as asker() just said. the
-    // word goes whatever is open here, and names nothing of mine
     if (ask.kind == kAskStill) {
-      if (!ownAskStands(ask, askClock())) return false;
       await _answerNote(d, k);
-      await _ownAskSay(from, ask, RemoteAdd()..outcome = kAskOk);
+      // with the version of my list: a computer holding an older one waits
+      // for it, so nothing of it goes to a device removed meanwhile
+      final v = await ownListVersion(d, ident);
+      await _ownAskSay(
+        from,
+        ask,
+        RemoteAdd()
+          ..outcome = kAskOk
+          ..who = v == null ? null : 'v$v',
+      );
       return true;
     }
     // held: it waits in the everyday database with its device, says
