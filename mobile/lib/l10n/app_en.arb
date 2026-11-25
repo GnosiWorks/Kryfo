@@ -17255,5 +17255,110 @@
   "shareWordsAskLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
   "@shareWordsAskLine": {
     "description": "under \"Same 4 words?\""
+  },
+  "mediaSetPhotosSaved": "{count, plural, =1{{n} photo saved} other{{n} photos saved}}",
+  "@mediaSetPhotosSaved": {
+    "description": "toast after an album's photos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetVideosSaved": "{count, plural, =1{{n} video saved} other{{n} videos saved}}",
+  "@mediaSetVideosSaved": {
+    "description": "toast after an album's videos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetItemsSaved": "{count, plural, other{{n} photos and videos saved}}",
+  "@mediaSetItemsSaved": {
+    "description": "toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetSavedSome": "Saved {saved} of {total}. Open the others in the viewer to save them.",
+  "@mediaSetSavedSome": {
+    "description": "toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "photoQualityTitle": "Photo quality",
+  "@photoQualityTitle": {
+    "description": "settings row, sheet title and sending-sheet label: the size photos are sent at"
+  },
+  "photoQualityOriginal": "Original",
+  "@photoQualityOriginal": {
+    "description": "photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityStandard": "Standard",
+  "@photoQualityStandard": {
+    "description": "photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityLight": "Light",
+  "@photoQualityLight": {
+    "description": "photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityOriginalLine": "Every pixel, as taken. Location and camera details are still removed.",
+  "@photoQualityOriginalLine": {
+    "description": "under Original in the photo quality sheet"
+  },
+  "photoQualityStandardLine": "Sharp on any screen and quick to send.",
+  "@photoQualityStandardLine": {
+    "description": "under Standard in the photo quality sheet"
+  },
+  "photoQualityLightLine": "Smallest, for slow networks.",
+  "@photoQualityLightLine": {
+    "description": "under Light in the photo quality sheet"
+  },
+  "photoQualityHint": "For the photos you send",
+  "@photoQualityHint": {
+    "description": "hint under the Photo quality row in settings"
+  },
+  "photoQualitySheetLine": "The size your photos go at. You can pick another each time you send.",
+  "@photoQualitySheetLine": {
+    "description": "line under the title of the photo quality sheet in settings"
+  },
+  "photoQualityAbout": "about {size}",
+  "@photoQualityAbout": {
+    "description": "under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "photoQualitySizeA11y": "{quality}, about {size}",
+  "@photoQualitySizeA11y": {
+    "description": "screen reader label of a photo quality pill: the quality name and about how big the photos are",
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
   }
 }

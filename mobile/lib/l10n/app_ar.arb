@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "كلماتها الأربع ليست كلمات Kryfo. لا تستخدمها. احذفها واحصل على Kryfo من جديد.",
   "shareRxRedCard": "كلمات Kryfo هي ⁨{words}⁩، على كل نسخة من F-Droid وGitHub وkryfo.app.",
   "shareAppFile": "إرسال ملف التطبيق",
-  "shareWordsAskLine": "اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك."
+  "shareWordsAskLine": "اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك.",
+  "mediaSetPhotosSaved": "{count, plural, zero{حُفظت ⁨{n}⁩ صورة} one{حُفظت صورة واحدة} two{حُفظت صورتان} few{حُفظت ⁨{n}⁩ صور} many{حُفظت ⁨{n}⁩ صورة} other{حُفظت ⁨{n}⁩ صورة}}",
+  "mediaSetVideosSaved": "{count, plural, zero{حُفظ ⁨{n}⁩ فيديو} one{حُفظ فيديو واحد} two{حُفظ فيديوهان} few{حُفظت ⁨{n}⁩ فيديوهات} many{حُفظ ⁨{n}⁩ فيديو} other{حُفظ ⁨{n}⁩ فيديو}}",
+  "mediaSetItemsSaved": "{count, plural, other{حُفظت ⁨{n}⁩ من الصور والفيديوهات}}",
+  "mediaSetSavedSome": "حُفظ ⁨{saved}⁩ من ⁨{total}⁩. افتح البقية في العارض لحفظها.",
+  "photoQualityTitle": "جودة الصور",
+  "photoQualityOriginal": "الأصلية",
+  "photoQualityStandard": "عادية",
+  "photoQualityLight": "خفيفة",
+  "photoQualityOriginalLine": "كل بكسل كما التُقط. ويُزال الموقع وتفاصيل الكاميرا كالعادة.",
+  "photoQualityStandardLine": "واضحة على أي شاشة وسريعة الإرسال.",
+  "photoQualityLightLine": "الأصغر حجمًا، للشبكات البطيئة.",
+  "photoQualityHint": "للصور التي ترسلها",
+  "photoQualitySheetLine": "الحجم الذي تُرسل به صورك. يمكنك اختيار حجم آخر في كل مرة ترسل فيها.",
+  "photoQualityAbout": "نحو ⁨{size}⁩",
+  "photoQualitySizeA11y": "{quality}، نحو ⁨{size}⁩"
 }

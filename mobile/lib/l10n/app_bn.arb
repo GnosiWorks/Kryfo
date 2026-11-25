@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "এর 4টি শব্দ Kryfo-র নয়। ব্যবহার করবেন না। ডিলিট করে আবার Kryfo নিন।",
   "shareRxRedCard": "Kryfo-র নিজের শব্দ {words}, F-Droid, GitHub আর kryfo.app-এর প্রতিটি কপিতে।",
   "shareAppFile": "অ্যাপ ফাইল পাঠান",
-  "shareWordsAskLine": "তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।"
+  "shareWordsAskLine": "তাঁদের Kryfo যে 4টি শব্দ দেখায় তা পড়ে শোনাতে বলুন। এগুলো আপনার।",
+  "mediaSetPhotosSaved": "{count, plural, one{{n}টি ছবি সেভ হয়েছে} other{{n}টি ছবি সেভ হয়েছে}}",
+  "mediaSetVideosSaved": "{count, plural, one{{n}টি ভিডিও সেভ হয়েছে} other{{n}টি ভিডিও সেভ হয়েছে}}",
+  "mediaSetItemsSaved": "{count, plural, other{{n}টি ছবি ও ভিডিও সেভ হয়েছে}}",
+  "mediaSetSavedSome": "{total}টির মধ্যে {saved}টি সেভ হয়েছে। বাকিগুলো সেভ করতে ভিউয়ারে খুলুন।",
+  "photoQualityTitle": "ছবির মান",
+  "photoQualityOriginal": "আসল",
+  "photoQualityStandard": "সাধারণ",
+  "photoQualityLight": "হালকা",
+  "photoQualityOriginalLine": "প্রতিটি পিক্সেল, যেমন তোলা হয়েছে। লোকেশন আর ক্যামেরার তথ্য তবুও সরিয়ে ফেলা হয়।",
+  "photoQualityStandardLine": "যেকোনো স্ক্রিনে স্পষ্ট, পাঠাতেও দ্রুত।",
+  "photoQualityLightLine": "সবচেয়ে ছোট, ধীর নেটওয়ার্কের জন্য।",
+  "photoQualityHint": "আপনার পাঠানো ছবির জন্য",
+  "photoQualitySheetLine": "আপনার ছবি যে আকারে যায়। প্রতিবার পাঠানোর সময় অন্যটি বেছে নিতে পারেন।",
+  "photoQualityAbout": "প্রায় {size}",
+  "photoQualitySizeA11y": "{quality}, প্রায় {size}"
 }

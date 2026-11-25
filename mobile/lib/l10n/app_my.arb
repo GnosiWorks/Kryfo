@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "၎င်း၏ စကားလုံး 4 လုံးသည် Kryfo ၏ စကားလုံးများ မဟုတ်ပါ။ မသုံးပါနှင့်။ ဖျက်ပြီး Kryfo ကို ပြန်ယူပါ။",
   "shareRxRedCard": "Kryfo ၏ စကားလုံးများမှာ {words} ဖြစ်ပြီး F-Droid၊ GitHub နှင့် kryfo.app မှ မိတ္တူတိုင်းတွင် တူညီသည်။",
   "shareAppFile": "အက်ပ်ဖိုင် ပို့ရန်",
-  "shareWordsAskLine": "သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။"
+  "shareWordsAskLine": "သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။",
+  "mediaSetPhotosSaved": "{count, plural, other{ဓာတ်ပုံ {n} ပုံ သိမ်းပြီးပါပြီ}}",
+  "mediaSetVideosSaved": "{count, plural, other{ဗီဒီယို {n} ခု သိမ်းပြီးပါပြီ}}",
+  "mediaSetItemsSaved": "{count, plural, other{ဓာတ်ပုံနှင့် ဗီဒီယို {n} ခု သိမ်းပြီးပါပြီ}}",
+  "mediaSetSavedSome": "{total} ခုထဲမှ {saved} ခု သိမ်းပြီးပါပြီ။ ကျန်တာများကို ကြည့်ရှုစက်တွင် ဖွင့်ပြီး သိမ်းပါ။",
+  "photoQualityTitle": "ဓာတ်ပုံ အရည်အသွေး",
+  "photoQualityOriginal": "မူရင်း",
+  "photoQualityStandard": "ပုံမှန်",
+  "photoQualityLight": "ပေါ့ပါး",
+  "photoQualityOriginalLine": "ရိုက်ထားသည့်အတိုင်း ပစ်ဆယ်တိုင်း။ တည်နေရာနှင့် ကင်မရာ အသေးစိတ်ကို ဆက်လက် ဖယ်ရှားပါသည်။",
+  "photoQualityStandardLine": "မည်သည့် မျက်နှာပြင်တွင်မဆို ပြတ်သားပြီး မြန်မြန် ပို့နိုင်သည်။",
+  "photoQualityLightLine": "အသေးဆုံး၊ နှေးသော ကွန်ရက်များအတွက်။",
+  "photoQualityHint": "သင်ပို့သော ဓာတ်ပုံများအတွက်",
+  "photoQualitySheetLine": "သင့်ဓာတ်ပုံများ ပို့သည့် အရွယ်အစား။ ပို့တိုင်း အခြားတစ်ခုကို ရွေးနိုင်သည်။",
+  "photoQualityAbout": "{size} ခန့်",
+  "photoQualitySizeA11y": "{quality}၊ {size} ခန့်"
 }

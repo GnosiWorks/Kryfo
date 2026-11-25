@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/file_save.dart' show saveReceivedFileForTest;
+import 'package:kryfo/media_save_set.dart' show MediaOut, saveMediaSetForTest;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart' show HaloDb, useDatabasesForTest;
@@ -328,15 +329,21 @@ void main() {
     await close(t);
   });
 
-  // save to device on a photo: the viewer's own save, the held one of an
+  // save to device on a photo: the viewer's own save, every one of an
   // album, under the viewer's rules
   group('save to device', () {
     final saved = <(String, String?)>[];
+    final savedSets = <List<MediaOut>>[];
     setUp(() {
       saved.clear();
+      savedSets.clear();
       saveReceivedFileForTest = (p, n) async => saved.add((p, n));
+      saveMediaSetForTest = (x) async => savedSets.add(x);
     });
-    tearDown(() => saveReceivedFileForTest = null);
+    tearDown(() {
+      saveReceivedFileForTest = null;
+      saveMediaSetForTest = null;
+    });
 
     List<String> offered(WidgetTester t) => [
       for (final a
@@ -349,7 +356,7 @@ void main() {
       matching: find.byKey(ValueKey(i)),
     );
 
-    testWidgets('the one held, under when it was sent', (t) async {
+    testWidgets('every one of the album, under when each was sent', (t) async {
       await open(t, (db) {
         for (var i = 0; i < 3; i++) {
           item(db, i, 3);
@@ -360,10 +367,23 @@ void main() {
       expect(offered(t), contains(l10n.fileSaveToDevice));
       await t.tap(find.text(l10n.fileSaveToDevice));
       await frames(t, 4);
-      final row = db.rows.firstWhere((r) => r['msg_uid'] == 'amber-$_id-2');
-      final path = '${dir.path}/amber${_id}2.png';
-      final when = DateTime.fromMillisecondsSinceEpoch(row['sent_at'] as int);
-      expect(saved, [(path, savedPhotoName(path, when))]);
+      expect(saved, isEmpty);
+      final want = <MediaOut>[
+        for (var i = 0; i < 3; i++)
+          (
+            path: '${dir.path}/amber$_id$i.png',
+            name: savedPhotoName(
+              '${dir.path}/amber$_id$i.png',
+              DateTime.fromMillisecondsSinceEpoch(
+                db.rows.firstWhere(
+                      (r) => r['msg_uid'] == 'amber-$_id-$i',
+                    )['sent_at']
+                    as int,
+              ),
+            ),
+          ),
+      ];
+      expect(savedSets, [want]);
       await close(t);
     });
 

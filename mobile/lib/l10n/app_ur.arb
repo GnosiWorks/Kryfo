@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "اس کے 4 الفاظ Kryfo کے نہیں ہیں۔ استعمال نہ کریں۔ ڈیلیٹ کریں اور Kryfo دوبارہ لیں۔",
   "shareRxRedCard": "Kryfo کے اپنے الفاظ ہیں: {words}، F-Droid، GitHub اور kryfo.app کی ہر کاپی پر۔",
   "shareAppFile": "ایپ فائل بھیجیں",
-  "shareWordsAskLine": "ان سے کہیں کہ ان کا Kryfo جو 4 الفاظ دکھاتا ہے وہ پڑھ کر سنائیں۔ یہ آپ کے ہیں۔"
+  "shareWordsAskLine": "ان سے کہیں کہ ان کا Kryfo جو 4 الفاظ دکھاتا ہے وہ پڑھ کر سنائیں۔ یہ آپ کے ہیں۔",
+  "mediaSetPhotosSaved": "{count, plural, one{{n} تصویر سیو ہو گئی} other{{n} تصاویر سیو ہو گئیں}}",
+  "mediaSetVideosSaved": "{count, plural, one{{n} ویڈیو سیو ہو گئی} other{{n} ویڈیوز سیو ہو گئیں}}",
+  "mediaSetItemsSaved": "{count, plural, other{{n} تصاویر اور ویڈیوز سیو ہو گئیں}}",
+  "mediaSetSavedSome": "{total} میں سے {saved} سیو ہو گئے۔ باقی کو سیو کرنے کے لیے ویوئر میں کھولیں۔",
+  "photoQualityTitle": "تصویر کا معیار",
+  "photoQualityOriginal": "اصل",
+  "photoQualityStandard": "معیاری",
+  "photoQualityLight": "ہلکی",
+  "photoQualityOriginalLine": "ہر پکسل، جیسے کھینچی گئی۔ مقام اور کیمرے کی تفصیلات پھر بھی ہٹا دی جاتی ہیں۔",
+  "photoQualityStandardLine": "ہر اسکرین پر صاف اور بھیجنے میں تیز۔",
+  "photoQualityLightLine": "سب سے چھوٹی، سست نیٹ ورک کے لیے۔",
+  "photoQualityHint": "آپ کی بھیجی گئی تصاویر کے لیے",
+  "photoQualitySheetLine": "جس سائز میں آپ کی تصاویر جاتی ہیں۔ ہر بار بھیجتے وقت آپ کوئی اور چن سکتے ہیں۔",
+  "photoQualityAbout": "تقریباً {size}",
+  "photoQualitySizeA11y": "{quality}، تقریباً {size}"
 }

@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "4 katanya bukan milik Kryfo. Jangan pakai. Hapus dan ambil Kryfo lagi.",
   "shareRxRedCard": "Kata-kata Kryfo adalah {words}, di setiap salinan dari F-Droid, GitHub, dan kryfo.app.",
   "shareAppFile": "Kirim file aplikasi",
-  "shareWordsAskLine": "Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu."
+  "shareWordsAskLine": "Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.",
+  "mediaSetPhotosSaved": "{count, plural, other{{n} foto disimpan}}",
+  "mediaSetVideosSaved": "{count, plural, other{{n} video disimpan}}",
+  "mediaSetItemsSaved": "{count, plural, other{{n} foto dan video disimpan}}",
+  "mediaSetSavedSome": "{saved} dari {total} disimpan. Buka sisanya di penampil untuk menyimpannya.",
+  "photoQualityTitle": "Kualitas foto",
+  "photoQualityOriginal": "Asli",
+  "photoQualityStandard": "Standar",
+  "photoQualityLight": "Ringan",
+  "photoQualityOriginalLine": "Setiap piksel, seperti saat diambil. Lokasi dan detail kamera tetap dihapus.",
+  "photoQualityStandardLine": "Tajam di layar apa pun dan cepat dikirim.",
+  "photoQualityLightLine": "Paling kecil, untuk jaringan lambat.",
+  "photoQualityHint": "Untuk foto yang kamu kirim",
+  "photoQualitySheetLine": "Ukuran foto yang kamu kirim. Kamu bisa memilih yang lain setiap kali mengirim.",
+  "photoQualityAbout": "sekitar {size}",
+  "photoQualitySizeA11y": "{quality}, sekitar {size}"
 }

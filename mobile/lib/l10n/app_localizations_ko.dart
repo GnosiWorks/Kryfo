@@ -81,7 +81,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appearanceSampleButton => '답장';
 
   @override
-  String get appearanceAccentHint => '버튼, 내가 보낸 메시지, 링크에 이 색이 쓰여요. 앱 아이콘은 노란색 그대로예요.';
+  String get appearanceAccentHint =>
+      '버튼, 내가 보낸 메시지, 링크에 이 색이 쓰여요. 앱 아이콘은 노란색 그대로예요.';
 
   @override
   String get appearanceChatWallpaper => '채팅 배경';
@@ -90,10 +91,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appearanceEveryChat => '모든 채팅';
 
   @override
-  String get appearanceWallpaperHint => '채팅 메뉴에서 따로 정한 배경이 먼저 적용돼요. 사진은 이 휴대폰에만 있고, 채팅과 함께 암호화돼요.';
+  String get appearanceWallpaperHint =>
+      '채팅 메뉴에서 따로 정한 배경이 먼저 적용돼요. 사진은 이 휴대폰에만 있고, 채팅과 함께 암호화돼요.';
 
   @override
-  String get appearanceWallpaperHintDesk => '채팅 메뉴에서 따로 정한 배경이 먼저 적용돼요. 사진은 이 컴퓨터에만 있고, 채팅과 함께 암호화돼요.';
+  String get appearanceWallpaperHintDesk =>
+      '채팅 메뉴에서 따로 정한 배경이 먼저 적용돼요. 사진은 이 컴퓨터에만 있고, 채팅과 함께 암호화돼요.';
 
   @override
   String get backupThatPassphraseDoesNot => '이 암호 문구로는 이 파일을 열 수 없어요';
@@ -102,7 +105,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupThatFileIsNot => '이 파일은 Kryfo 백업이 아니에요';
 
   @override
-  String get backupThisBackupIsFrom => '더 새로운 Kryfo에서 만든 백업이에요. 앱을 업데이트한 뒤 다시 시도하세요';
+  String get backupThisBackupIsFrom =>
+      '더 새로운 Kryfo에서 만든 백업이에요. 앱을 업데이트한 뒤 다시 시도하세요';
 
   @override
   String get backupThisFileIsDamaged => '파일이 손상되어 읽을 수 없어요';
@@ -117,7 +121,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactCardMessageMeOn => '메시지는 여기로';
 
   @override
-  String get contactCardScanToAdd => 'Kryfo로 스캔하면 나를 추가할 수 있어요.\n이 카드는 그 밖에 나에 대해 아무것도 몰라요.';
+  String get contactCardScanToAdd =>
+      'Kryfo로 스캔하면 나를 추가할 수 있어요.\n이 카드는 그 밖에 나에 대해 아무것도 몰라요.';
 
   @override
   String contactCardMessageMeOnKryfo(Object haloId) {
@@ -150,7 +155,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String deliveryModeMinAgo(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -163,7 +169,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String deliveryMode1HourAgo(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -179,7 +186,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String deliveryModeDaysAgo(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -246,7 +254,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String introBudgetInDays(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -262,7 +271,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String introBudgetInHours(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -299,13 +309,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String appOf(Object line, int held, int subs, Object c, int p, int e) {
-    final intl.NumberFormat heldNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat heldNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String heldString = heldNumberFormat.format(held);
-    final intl.NumberFormat subsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat subsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String subsString = subsNumberFormat.format(subs);
-    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String pString = pNumberFormat.format(p);
-    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String eString = eNumberFormat.format(e);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -323,9 +341,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String appConnectSPagesEvents(Object line, Object c, int p, int e) {
-    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String pString = pNumberFormat.format(p);
-    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String eString = eNumberFormat.format(e);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -374,16 +396,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String appSBy(Object how, int secs, String why) {
-    final intl.NumberFormat secsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat secsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String secsString = secsNumberFormat.format(secs);
 
-    String _temp0 = intl.Intl.selectLogic(
-      why,
-      {
-        'push': '$how, $secsString초, 푸시로 깨움',
-        'other': '$how, $secsString초, 백그라운드 작업',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'push': '$how, $secsString초, 푸시로 깨움',
+      'other': '$how, $secsString초, 백그라운드 작업',
+    });
     return '$_temp0';
   }
 
@@ -469,7 +490,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roomJoinFull => '방이 꽉 찼어요.';
 
   @override
-  String get roomJoinFullLine => '지금은 빈자리가 없어요. 나중에 다시 시도하거나 링크를 공유한 사람에게 물어보세요.';
+  String get roomJoinFullLine =>
+      '지금은 빈자리가 없어요. 나중에 다시 시도하거나 링크를 공유한 사람에게 물어보세요.';
 
   @override
   String get appBooting => '시작 중...';
@@ -481,7 +503,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appAddSomeone => '사람 추가';
 
   @override
-  String get appScanTheirCodeOr => '상대의 코드를 스캔하거나, 받은 것을 붙여 넣으세요: 링크, @사용자 이름, 방 링크.';
+  String get appScanTheirCodeOr =>
+      '상대의 코드를 스캔하거나, 받은 것을 붙여 넣으세요: 링크, @사용자 이름, 방 링크.';
 
   @override
   String get appScanTheirCodeOrDesk => '받은 것을 붙여 넣으세요: 링크, @사용자 이름, 방 링크.';
@@ -618,13 +641,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appTorIsOffTurn => 'Tor가 꺼져 있어요. 비공개로 연결하려면 켜세요.';
 
   @override
-  String get appTheFirstConnectionTakes => '처음 연결할 때는 Tor가 비공개 경로를 만드느라 1~2분 걸려요. 그 뒤로는 저장되어 있어서 다음에 Kryfo를 열 때 훨씬 빨라요.';
+  String get appTheFirstConnectionTakes =>
+      '처음 연결할 때는 Tor가 비공개 경로를 만드느라 1~2분 걸려요. 그 뒤로는 저장되어 있어서 다음에 Kryfo를 열 때 훨씬 빨라요.';
 
   @override
-  String get appTorNoRelayYet => 'Tor는 켜졌지만 아직 응답하는 릴레이가 없어요. Kryfo가 계속 시도하고, 릴레이가 응답할 때까지 메시지는 여기서 기다려요.';
+  String get appTorNoRelayYet =>
+      'Tor는 켜졌지만 아직 응답하는 릴레이가 없어요. Kryfo가 계속 시도하고, 릴레이가 응답할 때까지 메시지는 여기서 기다려요.';
 
   @override
-  String get appRelayAndFastModes => '빠름 모드는 Tor를 거치지 않아서 더 빨라요. 설정의 속도와 개인정보에 있고, 무엇을 잃는지도 알려 줘요.';
+  String get appRelayAndFastModes =>
+      '빠름 모드는 Tor를 거치지 않아서 더 빨라요. 설정의 속도와 개인정보에 있고, 무엇을 잃는지도 알려 줘요.';
 
   @override
   String get appOffline => '오프라인';
@@ -713,7 +739,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get miuiAutostartLetKryfoRunIn => 'Kryfo가 백그라운드에서 실행되게 하기';
 
   @override
-  String get miuiAutostartYourPhonePausesApps => '휴대폰이 배터리를 아끼려고 앱을 멈춰요. 예외로 두지 않으면 Kryfo가 닫혀 있는 동안 메시지를 받을 수 없어요.';
+  String get miuiAutostartYourPhonePausesApps =>
+      '휴대폰이 배터리를 아끼려고 앱을 멈춰요. 예외로 두지 않으면 Kryfo가 닫혀 있는 동안 메시지를 받을 수 없어요.';
 
   @override
   String get commonAllow => '허용';
@@ -728,25 +755,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get miuiAutostartCouldnTOpenIt => '열 수 없었어요. 휴대폰 설정에서 자동 시작을 찾아보세요';
 
   @override
-  String get batteryGuideHuawei => 'Huawei와 Honor는 자동으로 관리하는 앱을 닫아요. 다음 화면에서 Kryfo를 찾아 ‘자동으로 관리’를 끄고, ‘자동 실행’, ‘보조 실행’, ‘백그라운드에서 실행’은 켜 두세요.';
+  String get batteryGuideHuawei =>
+      'Huawei와 Honor는 자동으로 관리하는 앱을 닫아요. 다음 화면에서 Kryfo를 찾아 ‘자동으로 관리’를 끄고, ‘자동 실행’, ‘보조 실행’, ‘백그라운드에서 실행’은 켜 두세요.';
 
   @override
-  String get batteryGuideOppo => 'Oppo와 Realme는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 ‘자동 실행’을 허용하세요. ‘배터리’에서 백그라운드 활동도 허용하세요.';
+  String get batteryGuideOppo =>
+      'Oppo와 Realme는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 ‘자동 실행’을 허용하세요. ‘배터리’에서 백그라운드 활동도 허용하세요.';
 
   @override
-  String get batteryGuideVivo => 'Vivo는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 백그라운드 시작을 허용하세요. ‘배터리’에서 백그라운드 고전력 사용도 허용하세요.';
+  String get batteryGuideVivo =>
+      'Vivo는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 백그라운드 시작을 허용하세요. ‘배터리’에서 백그라운드 고전력 사용도 허용하세요.';
 
   @override
-  String get batteryGuideSamsung => '삼성은 쓰지 않는다고 판단한 앱을 절전 상태로 만들어요. 다음 화면에서 ‘백그라운드 사용 제한’을 열고 Kryfo를 ‘절전 예외 앱’에 추가하세요.';
+  String get batteryGuideSamsung =>
+      '삼성은 쓰지 않는다고 판단한 앱을 절전 상태로 만들어요. 다음 화면에서 ‘백그라운드 사용 제한’을 열고 Kryfo를 ‘절전 예외 앱’에 추가하세요.';
 
   @override
-  String get batteryGuideOnePlus => 'OnePlus는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 ‘자동 실행’을 허용하세요. ‘배터리’에서 ‘최적화 안 함’으로 설정하세요.';
+  String get batteryGuideOnePlus =>
+      'OnePlus는 백그라운드 앱을 멈춰요. 다음 화면에서 Kryfo를 찾아 ‘자동 실행’을 허용하세요. ‘배터리’에서 ‘최적화 안 함’으로 설정하세요.';
 
   @override
   String get batteryGuideXiaomiTitle => 'Kryfo 계속 실행하기';
 
   @override
-  String get batteryGuideXiaomi => 'Xiaomi는 자동 시작을 켜 둬도 백그라운드 앱을 멈춰요. 메시지를 계속 받으려면:';
+  String get batteryGuideXiaomi =>
+      'Xiaomi는 자동 시작을 켜 둬도 백그라운드 앱을 멈춰요. 메시지를 계속 받으려면:';
 
   @override
   String get batteryGuideXiaomiStep1 => '자동 시작: Kryfo에 켜세요.';
@@ -755,10 +788,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get batteryGuideXiaomiStep2 => '배터리 세이버: Kryfo를 ‘제한 없음’으로 설정하세요.';
 
   @override
-  String get batteryGuideXiaomiStep3 => '최근 앱: Kryfo를 길게 누르고 자물쇠를 누르세요. 그러면 ‘모두 지우기’나 휴대폰 정리에도 계속 실행돼요.';
+  String get batteryGuideXiaomiStep3 =>
+      '최근 앱: Kryfo를 길게 누르고 자물쇠를 누르세요. 그러면 ‘모두 지우기’나 휴대폰 정리에도 계속 실행돼요.';
 
   @override
-  String get batteryGuideXiaomiAfter => '그래도 휴대폰이 Kryfo를 멈추면, 다시 열 때까지 아무것도 오지 않아요.';
+  String get batteryGuideXiaomiAfter =>
+      '그래도 휴대폰이 Kryfo를 멈추면, 다시 열 때까지 아무것도 오지 않아요.';
 
   @override
   String get notificationsNewEncryptedMessagesFrom => '연락처에서 온 새 암호화 메시지';
@@ -767,7 +802,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationsNewMessage => '새 메시지';
 
   @override
-  String get notificationsNewEncryptedMessagesFromYourContacts => '연락처에서 온 새 암호화 메시지';
+  String get notificationsNewEncryptedMessagesFromYourContacts =>
+      '연락처에서 온 새 암호화 메시지';
 
   @override
   String get notificationsNewMessage2 => '새 메시지';
@@ -796,7 +832,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String roomsDays(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -815,7 +852,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String roomsHours(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -828,7 +866,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String roomsAboutHours(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -841,7 +880,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String roomsMinutes(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -946,10 +986,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get archivedCount10 => '10개';
 
   @override
-  String get archivedChatRestingHereIt => '채팅이 여기서 쉬고 있어요. 상대가 메시지를 보낼 때까지 조용하다가, 그러면 맨 위로 돌아와요.';
+  String get archivedChatRestingHereIt =>
+      '채팅이 여기서 쉬고 있어요. 상대가 메시지를 보낼 때까지 조용하다가, 그러면 맨 위로 돌아와요.';
 
   @override
-  String get archivedChatsRestingHere => '채팅들이 여기서 쉬고 있어요. 누군가 메시지를 보낼 때까지 조용하다가, 그러면 맨 위로 돌아와요.';
+  String get archivedChatsRestingHere =>
+      '채팅들이 여기서 쉬고 있어요. 누군가 메시지를 보낼 때까지 조용하다가, 그러면 맨 위로 돌아와요.';
 
   @override
   String get archivedNothingArchived => '보관한 채팅 없음';
@@ -988,7 +1030,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupKryfoBackup => 'Kryfo 백업';
 
   @override
-  String get backupYourEncryptedKryfoBackup => '암호화된 Kryfo 백업이에요. 이 파일과 암호 문구를 안전하게 보관하세요. 복원하려면 둘 다 필요해요.';
+  String get backupYourEncryptedKryfoBackup =>
+      '암호화된 Kryfo 백업이에요. 이 파일과 암호 문구를 안전하게 보관하세요. 복원하려면 둘 다 필요해요.';
 
   @override
   String get backupBackUpKryfo => 'Kryfo 백업';
@@ -1006,19 +1049,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupMoveToAnotherDevice => '다른 기기로 옮기기';
 
   @override
-  String get backupTheFileTakesThis => '이 파일이 이 신원을 가져가요. 파일을 만들면 이 휴대폰은 멈춰요: 새로운 것은 여기로 오지 않고, 여기서 보낸 것은 아무에게도 닿지 않아요.';
+  String get backupTheFileTakesThis =>
+      '이 파일이 이 신원을 가져가요. 파일을 만들면 이 휴대폰은 멈춰요: 새로운 것은 여기로 오지 않고, 여기서 보낸 것은 아무에게도 닿지 않아요.';
 
   @override
-  String get backupTheFileTakesThisDesk => '이 파일이 이 신원을 가져가요. 파일을 만들면 이 컴퓨터는 멈춰요: 새로운 것은 여기로 오지 않고, 여기서 보낸 것은 아무에게도 닿지 않아요.';
+  String get backupTheFileTakesThisDesk =>
+      '이 파일이 이 신원을 가져가요. 파일을 만들면 이 컴퓨터는 멈춰요: 새로운 것은 여기로 오지 않고, 여기서 보낸 것은 아무에게도 닿지 않아요.';
 
   @override
-  String get backupOneEncryptedFileYour => '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 모든 사진, 음성 메모, 파일. 다른 기기에서 암호 문구로 가져오세요. 가져오기 전까지는 마음을 바꿔 이 휴대폰에 그대로 있을 수 있어요.';
+  String get backupOneEncryptedFileYour =>
+      '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 모든 사진, 음성 메모, 파일. 다른 기기에서 암호 문구로 가져오세요. 가져오기 전까지는 마음을 바꿔 이 휴대폰에 그대로 있을 수 있어요.';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYour => '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 그리고 지금 이 휴대폰에 있는 모든 사진, 음성 메모, 파일. 오늘 이후의 대화는 들어 있지 않으니, 중요할 때 다시 만드세요. 복원하려면 파일과 암호 문구가 둘 다 필요해요.';
+  String get backupOneEncryptedFileYourIdentityYour =>
+      '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 그리고 지금 이 휴대폰에 있는 모든 사진, 음성 메모, 파일. 오늘 이후의 대화는 들어 있지 않으니, 중요할 때 다시 만드세요. 복원하려면 파일과 암호 문구가 둘 다 필요해요.';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYourDesk => '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 그리고 지금 이 컴퓨터에 있는 모든 사진, 음성 메모, 파일. 오늘 이후의 대화는 들어 있지 않으니, 중요할 때 다시 만드세요. 복원하려면 파일과 암호 문구가 둘 다 필요해요.';
+  String get backupOneEncryptedFileYourIdentityYourDesk =>
+      '암호화된 파일 하나: 내 신원, 연락처, 모든 메시지, 그리고 지금 이 컴퓨터에 있는 모든 사진, 음성 메모, 파일. 오늘 이후의 대화는 들어 있지 않으니, 중요할 때 다시 만드세요. 복원하려면 파일과 암호 문구가 둘 다 필요해요.';
 
   @override
   String get backupPassphrase => '암호 문구';
@@ -1046,7 +1094,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupNotSaved => '백업이 저장되지 않았어요. 파일은 아직 여기 있어요.';
 
   @override
-  String get backupNotSavedNoSpace => '고른 위치에 공간이 부족했어요. 파일은 아직 여기 있으니, 다른 위치를 고르거나 공간을 비우세요.';
+  String get backupNotSavedNoSpace =>
+      '고른 위치에 공간이 부족했어요. 파일은 아직 여기 있으니, 다른 위치를 고르거나 공간을 비우세요.';
 
   @override
   String get backupShareInstead => '대신 공유';
@@ -1112,7 +1161,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupMoveHiddenStayDesk => '숨긴 채팅은 이 컴퓨터에 남고, 컴퓨터와 함께 완전히 지워져요.';
 
   @override
-  String get backupHiddenGone => 'Kryfo가 잠기면서 숨긴 채팅이 닫혔어요. 숨긴 채팅의 PIN으로 열고 거기서 백업하세요.';
+  String get backupHiddenGone =>
+      'Kryfo가 잠기면서 숨긴 채팅이 닫혔어요. 숨긴 채팅의 PIN으로 열고 거기서 백업하세요.';
 
   @override
   String get blockedBlocked => '차단됨';
@@ -1134,7 +1184,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String bridges1LineSaved(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1146,7 +1197,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get bridgesWhenYouAskFor => '브리지를 요청하면 Tor 프로젝트에 내 주소가 보여요. 평범한 일이에요. Tor Browser와 모든 Tor 앱이 이렇게 브리지를 받고, 그쪽이 아는 건 누군가 브리지를 요청했다는 것뿐이에요. 내 채팅에 대해서는 아무것도 몰라요.';
+  String get bridgesWhenYouAskFor =>
+      '브리지를 요청하면 Tor 프로젝트에 내 주소가 보여요. 평범한 일이에요. Tor Browser와 모든 Tor 앱이 이렇게 브리지를 받고, 그쪽이 아는 건 누군가 브리지를 요청했다는 것뿐이에요. 내 채팅에 대해서는 아무것도 몰라요.';
 
   @override
   String get cameraNoCameraOnThis => '이 휴대폰에는 카메라가 없어요';
@@ -1257,7 +1309,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String chatEarlierMessagesArrived(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1309,7 +1362,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String chatThisChatHasPins(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1360,7 +1414,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatGhostTimer => '시한 메시지';
 
   @override
-  String get chatHowLongAfterReading => '읽고 나서 얼마 뒤에 메시지가 사라질까요? 내 메시지는 보낸 때부터 세요.';
+  String get chatHowLongAfterReading =>
+      '읽고 나서 얼마 뒤에 메시지가 사라질까요? 내 메시지는 보낸 때부터 세요.';
 
   @override
   String get chatCamera => '카메라';
@@ -1482,10 +1537,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatNoteSaved => '메모 저장됨';
 
   @override
-  String get chatEveryMessageHereIs => '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 상대 기기에는 영향이 없어요.';
+  String get chatEveryMessageHereIs =>
+      '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 상대 기기에는 영향이 없어요.';
 
   @override
-  String get chatEveryMessageHereIsDesk => '여기 있는 모든 메시지가 이 컴퓨터에서 지워져요. 내 사본만 지워지고, 상대 기기에는 영향이 없어요.';
+  String get chatEveryMessageHereIsDesk =>
+      '여기 있는 모든 메시지가 이 컴퓨터에서 지워져요. 내 사본만 지워지고, 상대 기기에는 영향이 없어요.';
 
   @override
   String get chatClear => '비우기';
@@ -1511,7 +1568,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatBlockThisContact => '이 연락처를 차단할까요?';
 
   @override
-  String get chatTheirMessagesStopArriving => '상대의 메시지가 더 이상 오지 않고 채팅 목록에서도 사라져요. 상대에게는 알리지 않아요. 설정에서 언제든 차단을 해제할 수 있어요.';
+  String get chatTheirMessagesStopArriving =>
+      '상대의 메시지가 더 이상 오지 않고 채팅 목록에서도 사라져요. 상대에게는 알리지 않아요. 설정에서 언제든 차단을 해제할 수 있어요.';
 
   @override
   String get commonBlock => '차단';
@@ -1541,16 +1599,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatJumpToTheNewest => '최신으로 이동';
 
   @override
-  String get chatBuildingAPrivateRoute => '비공개 경로를 만드는 중 · 느린 건 첫 연결뿐이고 그다음부턴 빨라요. 지금 보내는 건 대기했다가 저절로 전달돼요.';
+  String get chatBuildingAPrivateRoute =>
+      '비공개 경로를 만드는 중 · 느린 건 첫 연결뿐이고 그다음부턴 빨라요. 지금 보내는 건 대기했다가 저절로 전달돼요.';
 
   @override
-  String get chatTheNextPhotoYou => '다음에 보내는 사진은 보호된 상태로 열려요 · Kryfo가 스크린샷을 막아요';
+  String get chatTheNextPhotoYou =>
+      '다음에 보내는 사진은 보호된 상태로 열려요 · Kryfo가 스크린샷을 막아요';
 
   @override
   String get chatPhotoProtectionOff => '사진 보호 꺼짐';
 
   @override
-  String get chatAcceptToReplyThey => '답장하려면 수락하세요. 수락하기 전까지 상대는 메시지를 하나 더 보낼 수 있어요.';
+  String get chatAcceptToReplyThey =>
+      '답장하려면 수락하세요. 수락하기 전까지 상대는 메시지를 하나 더 보낼 수 있어요.';
 
   @override
   String chatIntroducedYouAcceptTo(Object introducer) {
@@ -1612,9 +1673,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String chatOf(int count, int pos) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat posNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat posNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String posString = posNumberFormat.format(pos);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1777,22 +1841,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cleanKryfoCouldNotOpen => 'Kryfo가 그 파일을 열 수 없어요.';
 
   @override
-  String get cleanItCleansJpegPng => 'JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4, MOV를 정리할 수 있어요. 아무것도 바꾸지 않았어요.';
+  String get cleanItCleansJpegPng =>
+      'JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4, MOV를 정리할 수 있어요. 아무것도 바꾸지 않았어요.';
 
   @override
-  String get cleanItHoldsAShort => '사진 옆에 짧은 동영상이 들어 있는데, Kryfo는 아직 그 부분을 정리할 수 없어요. 카메라에서 모션을 끄거나, 스크린샷을 보내세요.';
+  String get cleanItHoldsAShort =>
+      '사진 옆에 짧은 동영상이 들어 있는데, Kryfo는 아직 그 부분을 정리할 수 없어요. 카메라에서 모션을 끄거나, 스크린샷을 보내세요.';
 
   @override
-  String get cleanPicturesOver64Mb => '64 MB가 넘는 사진은 휴대폰에서 정리하지 않아요. 아무것도 바꾸지 않았어요.';
+  String get cleanPicturesOver64Mb =>
+      '64 MB가 넘는 사진은 휴대폰에서 정리하지 않아요. 아무것도 바꾸지 않았어요.';
 
   @override
-  String get cleanPicturesOver64MbDesk => '64 MB가 넘는 사진은 컴퓨터에서 정리하지 않아요. 아무것도 바꾸지 않았어요.';
+  String get cleanPicturesOver64MbDesk =>
+      '64 MB가 넘는 사진은 컴퓨터에서 정리하지 않아요. 아무것도 바꾸지 않았어요.';
 
   @override
-  String get cleanKryfoCouldNotRead => 'Kryfo가 끝까지 읽지 못해서 깨끗하다고 할 수 없어요. 사본은 만들지 않았어요.';
+  String get cleanKryfoCouldNotRead =>
+      'Kryfo가 끝까지 읽지 못해서 깨끗하다고 할 수 없어요. 사본은 만들지 않았어요.';
 
   @override
-  String get cleanSomethingInsideIsOf => '안에 지우는 방법을 모르는 종류의 것이 있어서 사본을 만들지 않았어요.';
+  String get cleanSomethingInsideIsOf =>
+      '안에 지우는 방법을 모르는 종류의 것이 있어서 사본을 만들지 않았어요.';
 
   @override
   String get cleanFreeSomeSpaceAnd => '공간을 확보하고 다시 시도해 주세요. 아무것도 바꾸지 않았어요.';
@@ -1801,7 +1871,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cleanTheAppThatShared => '공유한 앱이 파일을 다시 가져갔을 수 있어요. 다시 공유해 보세요.';
 
   @override
-  String get cleanTheAppThatSharedDesk => '파일이 옮겨졌거나 다른 앱이 쓰고 있을 수 있어요. 다시 선택해 보세요.';
+  String get cleanTheAppThatSharedDesk =>
+      '파일이 옮겨졌거나 다른 앱이 쓰고 있을 수 있어요. 다시 선택해 보세요.';
 
   @override
   String get cleanNoAppOnThis => '이 휴대폰에서 파일을 받은 앱이 없어요.';
@@ -1880,7 +1951,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cleanRemoved2 => '제거됨';
 
   @override
-  String get cleanWithTheLocationInside => '위치가 그대로 들어 있어요. 그걸 받는 사람은 누구든 내가 있던 거리까지 알 수 있어요.';
+  String get cleanWithTheLocationInside =>
+      '위치가 그대로 들어 있어요. 그걸 받는 사람은 누구든 내가 있던 거리까지 알 수 있어요.';
 
   @override
   String get cleanWithEverythingItKnew => '알던 것이 전부 그대로 들어 있어요.';
@@ -1967,7 +2039,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get contactTheirMessagesStopArriving => '상대의 메시지가 더 이상 오지 않아요. 상대에게는 알리지 않아요.';
+  String get contactTheirMessagesStopArriving =>
+      '상대의 메시지가 더 이상 오지 않아요. 상대에게는 알리지 않아요.';
 
   @override
   String get contactDeleteChat => '채팅 삭제';
@@ -1982,10 +2055,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactDeleteThisChat => '이 채팅을 삭제할까요?';
 
   @override
-  String get contactEveryMessageAndThe => '모든 메시지와 연락처가 이 휴대폰에서 사라져요. 상대에게는 아무것도 보내지 않아요.';
+  String get contactEveryMessageAndThe =>
+      '모든 메시지와 연락처가 이 휴대폰에서 사라져요. 상대에게는 아무것도 보내지 않아요.';
 
   @override
-  String get contactEveryMessageAndTheDesk => '모든 메시지와 연락처가 이 컴퓨터에서 사라져요. 상대에게는 아무것도 보내지 않아요.';
+  String get contactEveryMessageAndTheDesk =>
+      '모든 메시지와 연락처가 이 컴퓨터에서 사라져요. 상대에게는 아무것도 보내지 않아요.';
 
   @override
   String get commonDelete => '삭제';
@@ -2066,15 +2141,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String donateYourEarlierBitcoinPayment(String tier) {
-    String _temp0 = intl.Intl.selectLogic(
-      tier,
-      {
-        'supporter': '이전 bitcoin 결제를 확인했어요 · 서포터 배지를 받았어요',
-        'patron': '이전 bitcoin 결제를 확인했어요 · 후원자 배지를 받았어요',
-        'guardian': '이전 bitcoin 결제를 확인했어요 · 수호자 배지를 받았어요',
-        'other': '이전 bitcoin 결제를 확인했어요 · 서포터 배지를 받았어요',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'supporter': '이전 bitcoin 결제를 확인했어요 · 서포터 배지를 받았어요',
+      'patron': '이전 bitcoin 결제를 확인했어요 · 후원자 배지를 받았어요',
+      'guardian': '이전 bitcoin 결제를 확인했어요 · 수호자 배지를 받았어요',
+      'other': '이전 bitcoin 결제를 확인했어요 · 서포터 배지를 받았어요',
+    });
     return '$_temp0';
   }
 
@@ -2085,10 +2157,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateKeepKryfo => 'Kryfo가 *독립*을 지키도록';
 
   @override
-  String get donateNoAdsNoInvestors => '광고도, 투자자도, 팔 것도 없어요. 후원자가 보내 주는 것으로 운영돼요.';
+  String get donateNoAdsNoInvestors =>
+      '광고도, 투자자도, 팔 것도 없어요. 후원자가 보내 주는 것으로 운영돼요.';
 
   @override
-  String get donateBackItAnonymouslyBadge => '익명으로 후원할 수 있어요. 배지는 원할 때만.\n*모든 개인정보 보호 기능은 무료예요.*';
+  String get donateBackItAnonymouslyBadge =>
+      '익명으로 후원할 수 있어요. 배지는 원할 때만.\n*모든 개인정보 보호 기능은 무료예요.*';
 
   @override
   String get donateAuditTitle => '보안 감사 비용을 보태 주세요';
@@ -2106,7 +2180,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateCardMarios => '재정 관리 단체가 준비될 때까지 카드 결제는 Marios에게 바로 가요.';
 
   @override
-  String get donateCardSeesName => '결제 회사는 내 이름을 볼 수 있어요. 암호화폐가 비공개로 후원하는 방법이에요.';
+  String get donateCardSeesName =>
+      '결제 회사는 내 이름을 볼 수 있어요. 암호화폐가 비공개로 후원하는 방법이에요.';
 
   @override
   String get donateCardPay => '카드로 결제';
@@ -2129,10 +2204,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateCopyAddress => '주소 복사';
 
   @override
-  String get donateBitcoinIsVerifiedBy => 'Bitcoin은 우리 노드에서 직접 확인하기 때문에, 결제가 들어오면 배지가 저절로 열려요.';
+  String get donateBitcoinIsVerifiedBy =>
+      'Bitcoin은 우리 노드에서 직접 확인하기 때문에, 결제가 들어오면 배지가 저절로 열려요.';
 
   @override
-  String get donateWeCanTVerify => '이 체인은 외부 서비스에 나에 대해 물어보지 않고는 확인할 수 없어서, 확인하지 않아요. 원하면 보내도 돼요. 배지는 받을 수 없어요.';
+  String get donateWeCanTVerify =>
+      '이 체인은 외부 서비스에 나에 대해 물어보지 않고는 확인할 수 없어서, 확인하지 않아요. 원하면 보내도 돼요. 배지는 받을 수 없어요.';
 
   @override
   String get donateBitcoinBadgesNeedOnion => 'Bitcoin 배지는 비공개가 필요해요';
@@ -2158,7 +2235,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateWhatTheBadgeGives => '배지로 받는 것';
 
   @override
-  String get donateGivesMark => '내 이름 옆에 표시가 붙어요. 누구에게 보여 줄지, 보여 줄지 말지는 내가 정해요.';
+  String get donateGivesMark =>
+      '내 이름 옆에 표시가 붙어요. 누구에게 보여 줄지, 보여 줄지 말지는 내가 정해요.';
 
   @override
   String get donateGivesReceipt => '서명된 영수증이 이 휴대폰에 보관돼요. 계정 없이 배지를 증명해요.';
@@ -2170,13 +2248,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateGivesFree => '배지가 있든 없든 모든 개인정보 보호 기능은 계속 무료예요.';
 
   @override
-  String get donateAddressOnTap => '주소는 아래를 누를 때 만들어져요. 한 시간 동안 내 주소로 유지되니, 다시 와도 같은 주소예요.';
+  String get donateAddressOnTap =>
+      '주소는 아래를 누를 때 만들어져요. 한 시간 동안 내 주소로 유지되니, 다시 와도 같은 주소예요.';
 
   @override
   String get donateBitcoinBusy => '지금은 Bitcoin이 붐벼요. 나중에 다시 시도하거나 카드로 결제하세요.';
 
   @override
-  String get donateBusyPlainAddress => '아래 주소로 bitcoin을 보낼 수는 있어요. 배지는 받을 수 없어요.';
+  String get donateBusyPlainAddress =>
+      '아래 주소로 bitcoin을 보낼 수는 있어요. 배지는 받을 수 없어요.';
 
   @override
   String get donateSameAddressAgain => '전에 열었던 주소예요. 이미 보냈다면 여기서 기다리세요.';
@@ -2196,13 +2276,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateUseTheAddressInstead => '대신 주소 사용';
 
   @override
-  String get donateThePaymentServiceIs => '결제 서비스는 onion이라서 비공개로만 연결할 수 있어요. 아무것도 보내지 않았어요.';
+  String get donateThePaymentServiceIs =>
+      '결제 서비스는 onion이라서 비공개로만 연결할 수 있어요. 아무것도 보내지 않았어요.';
 
   @override
-  String get donateTorWasSlowTo => 'Tor가 결제 서비스에 연결하는 데 오래 걸렸어요. 아래 주소로 기부할 수는 있지만, 배지가 자동으로 열리지는 않아요. 배지를 받으려면 나중에 다시 시도하세요.';
+  String get donateTorWasSlowTo =>
+      'Tor가 결제 서비스에 연결하는 데 오래 걸렸어요. 아래 주소로 기부할 수는 있지만, 배지가 자동으로 열리지는 않아요. 배지를 받으려면 나중에 다시 시도하세요.';
 
   @override
-  String get donateThePaymentServiceIsHavingTrouble => '지금 결제 서비스에 문제가 있어요. 아래 주소로 기부할 수는 있지만, 배지가 자동으로 열리지는 않아요. 배지를 받으려면 나중에 다시 시도하세요.';
+  String get donateThePaymentServiceIsHavingTrouble =>
+      '지금 결제 서비스에 문제가 있어요. 아래 주소로 기부할 수는 있지만, 배지가 자동으로 열리지는 않아요. 배지를 받으려면 나중에 다시 시도하세요.';
 
   @override
   String get commonTryAgain => '다시 시도';
@@ -2221,7 +2304,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateOpenWallet => '지갑 열기';
 
   @override
-  String get donateThisScreenUpdatesItself => '결제가 확인되는 순간 이 화면이 저절로 바뀌어요.\n열어 두세요. 아무것도 저장되지 않고, 나를 알아볼 수 있는 것도 없어요.';
+  String get donateThisScreenUpdatesItself =>
+      '결제가 확인되는 순간 이 화면이 저절로 바뀌어요.\n열어 두세요. 아무것도 저장되지 않고, 나를 알아볼 수 있는 것도 없어요.';
 
   @override
   String get donateWatchingTheChainFor => '체인에서 내 결제를 기다리는 중';
@@ -2230,7 +2314,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donateThisInvoiceExpired => '이 청구서는 만료됐어요';
 
   @override
-  String get donateInvoicesTimeOutIf => '청구서에는 기한이 있어요. 이미 결제했다면 이 화면을 열어 두세요. 한동안은 1분마다, 그리고 다음에 후원을 열 때도 서비스에 다시 물어봐요. 새 청구서는 언제든 만들 수 있어요.';
+  String get donateInvoicesTimeOutIf =>
+      '청구서에는 기한이 있어요. 이미 결제했다면 이 화면을 열어 두세요. 한동안은 1분마다, 그리고 다음에 후원을 열 때도 서비스에 다시 물어봐요. 새 청구서는 언제든 만들 수 있어요.';
 
   @override
   String get donateNewInvoice => '새 청구서';
@@ -2255,29 +2340,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String donateVerifiedOnChainYou(String tier) {
-    String _temp0 = intl.Intl.selectLogic(
-      tier,
-      {
-        'supporter': '체인에서 확인했어요. 이제 서포터예요. 누구도 이걸 빼앗을 수 없어요.',
-        'patron': '체인에서 확인했어요. 이제 후원자예요. 누구도 이걸 빼앗을 수 없어요.',
-        'guardian': '체인에서 확인했어요. 이제 수호자예요. 누구도 이걸 빼앗을 수 없어요.',
-        'other': '체인에서 확인했어요. 이제 서포터예요. 누구도 이걸 빼앗을 수 없어요.',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'supporter': '체인에서 확인했어요. 이제 서포터예요. 누구도 이걸 빼앗을 수 없어요.',
+      'patron': '체인에서 확인했어요. 이제 후원자예요. 누구도 이걸 빼앗을 수 없어요.',
+      'guardian': '체인에서 확인했어요. 이제 수호자예요. 누구도 이걸 빼앗을 수 없어요.',
+      'other': '체인에서 확인했어요. 이제 서포터예요. 누구도 이걸 빼앗을 수 없어요.',
+    });
     return '$_temp0';
   }
 
   @override
   String donateVerifiedBadgeStays(String tier) {
-    String _temp0 = intl.Intl.selectLogic(
-      tier,
-      {
-        'supporter': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 서포터 배지는 그대로예요.',
-        'patron': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 후원자 배지는 그대로예요.',
-        'guardian': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 수호자 배지는 그대로예요.',
-        'other': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 서포터 배지는 그대로예요.',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'supporter': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 서포터 배지는 그대로예요.',
+      'patron': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 후원자 배지는 그대로예요.',
+      'guardian': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 수호자 배지는 그대로예요.',
+      'other': '체인에서 확인했어요. 다시 후원해 줘서 고마워요. 서포터 배지는 그대로예요.',
+    });
     return '$_temp0';
   }
 
@@ -2294,10 +2373,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gettingMessagesMostPrivate => '가장 비공개';
 
   @override
-  String get gettingMessagesMessagesArriveInstantlyNothing => '배터리를 가장 많이 써요.\n바로 오고, Tor 밖으로는 아무것도 나가지 않아요.';
+  String get gettingMessagesMessagesArriveInstantlyNothing =>
+      '배터리를 가장 많이 써요.\n바로 오고, Tor 밖으로는 아무것도 나가지 않아요.';
 
   @override
-  String get gettingMessagesArriveInstantlyFast => '배터리를 가장 많이 써요.\n빠름에서는 바로 와요.';
+  String get gettingMessagesArriveInstantlyFast =>
+      '배터리를 가장 많이 써요.\n빠름에서는 바로 와요.';
 
   @override
   String get gettingMessagesCheckIns => '정기 확인';
@@ -2306,16 +2387,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gettingMessagesLightest => '가장 가벼움';
 
   @override
-  String get gettingMessagesKryfoLooksForMessages => 'Kryfo가 15분마다 확인해서 메시지가 늦게 올 수 있어요.\n배터리에 부담이 적어요.';
+  String get gettingMessagesKryfoLooksForMessages =>
+      'Kryfo가 15분마다 확인해서 메시지가 늦게 올 수 있어요.\n배터리에 부담이 적어요.';
 
   @override
   String get gettingMessagesAGenericAlertWith => '보낸 사람도 메시지 내용도 없는 일반 알림';
 
   @override
-  String get gettingMessagesShowsMessageTextIn => 'Kryfo가 잠겨 있어도 알림에 메시지 내용을 보여 줘요.';
+  String get gettingMessagesShowsMessageTextIn =>
+      'Kryfo가 잠겨 있어도 알림에 메시지 내용을 보여 줘요.';
 
   @override
-  String get gettingMessagesWhenThePhoneSits => '휴대폰을 가만히 두면 Android가 정기 확인 간격을 늘려요. 위 줄에 실제 마지막 확인이 표시돼요. Kryfo가 열려 있는 동안은 계속 연결돼 있어요.';
+  String get gettingMessagesWhenThePhoneSits =>
+      '휴대폰을 가만히 두면 Android가 정기 확인 간격을 늘려요. 위 줄에 실제 마지막 확인이 표시돼요. Kryfo가 열려 있는 동안은 계속 연결돼 있어요.';
 
   @override
   String get groupChatJumpToTheNewest => '최신으로 이동';
@@ -2382,7 +2466,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String groupChatThisChatHasPins(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2461,7 +2546,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupChatNobodyHereYet => '아직 아무도 없어요.';
 
   @override
-  String get groupChatShareTheRoomLink => '방 링크를 공유하세요. 들어온 사람은 그때부터 쓰인 글을 읽어요.';
+  String get groupChatShareTheRoomLink =>
+      '방 링크를 공유하세요. 들어온 사람은 그때부터 쓰인 글을 읽어요.';
 
   @override
   String get groupChatNobodyToReadIt => '여기엔 읽을 다른 사람이 없어요.';
@@ -2491,7 +2577,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String groupChatHere(int count, Object time) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2504,7 +2591,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String groupChatMembers(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2543,9 +2631,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String groupChatFileReach(int have, int count) {
-    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String haveString = haveNumberFormat.format(have);
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2559,7 +2650,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String groupChatFileGaveUp(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2612,10 +2704,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoResetTheRoomLink => '방 링크를 재설정할까요?';
 
   @override
-  String get groupInfoResetLinkLine => '이전 링크는 더 이상 쓸 수 없어요. 방에 있는 사람은 그대로 남고 새 링크를 받아요.';
+  String get groupInfoResetLinkLine =>
+      '이전 링크는 더 이상 쓸 수 없어요. 방에 있는 사람은 그대로 남고 새 링크를 받아요.';
 
   @override
-  String get groupInfoRemoveRoomLine => '방 링크가 있으면 다시 들어올 수 있어요. 못 들어오게 하려면 링크를 재설정하세요. 방에 남아 있는 사람은 새 링크를 받아요.';
+  String get groupInfoRemoveRoomLine =>
+      '방 링크가 있으면 다시 들어올 수 있어요. 못 들어오게 하려면 링크를 재설정하세요. 방에 남아 있는 사람은 새 링크를 받아요.';
 
   @override
   String get groupInfoRemoveAndResetLink => '내보내고 링크 재설정';
@@ -2628,7 +2722,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String appGroupHoldsUpTo(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2646,10 +2741,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoClearChat => '채팅을 비울까요?';
 
   @override
-  String get groupInfoEveryMessageHereIs => '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
+  String get groupInfoEveryMessageHereIs =>
+      '여기 있는 모든 메시지가 이 휴대폰에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
 
   @override
-  String get groupInfoEveryMessageHereIsDesk => '여기 있는 모든 메시지가 이 컴퓨터에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
+  String get groupInfoEveryMessageHereIsDesk =>
+      '여기 있는 모든 메시지가 이 컴퓨터에서 지워져요. 내 사본만 지워지고, 다른 멤버의 사본은 남아요.';
 
   @override
   String get groupInfoClear => '비우기';
@@ -2664,10 +2761,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoLeaveGroup => '그룹에서 나갈까요?';
 
   @override
-  String get groupInfoEverythingInItIs => '안에 있는 모든 것이 지금 이 휴대폰에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요.';
+  String get groupInfoEverythingInItIs =>
+      '안에 있는 모든 것이 지금 이 휴대폰에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요.';
 
   @override
-  String get groupInfoEverythingInItIsDesk => '안에 있는 모든 것이 지금 이 컴퓨터에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요.';
+  String get groupInfoEverythingInItIsDesk =>
+      '안에 있는 모든 것이 지금 이 컴퓨터에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요.';
 
   @override
   String groupChatYouWereRemovedFrom(Object name) {
@@ -2675,22 +2774,28 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get groupInfoLeaveGroupLine => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 휴대폰에서 완전히 지워져요.';
+  String get groupInfoLeaveGroupLine =>
+      '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 휴대폰에서 완전히 지워져요.';
 
   @override
-  String get groupInfoLeaveGroupLineDesk => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 컴퓨터에서 완전히 지워져요.';
+  String get groupInfoLeaveGroupLineDesk =>
+      '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 컴퓨터에서 완전히 지워져요.';
 
   @override
-  String get groupInfoLeaveGroupAdmin => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 휴대폰에서 완전히 지워져요. 내가 관리자라서, 나가면 아무도 멤버를 바꾸거나 이름을 바꿀 수 없어요.';
+  String get groupInfoLeaveGroupAdmin =>
+      '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 휴대폰에서 완전히 지워져요. 내가 관리자라서, 나가면 아무도 멤버를 바꾸거나 이름을 바꿀 수 없어요.';
 
   @override
-  String get groupInfoLeaveGroupAdminDesk => '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 컴퓨터에서 완전히 지워져요. 내가 관리자라서, 나가면 아무도 멤버를 바꾸거나 이름을 바꿀 수 없어요.';
+  String get groupInfoLeaveGroupAdminDesk =>
+      '메시지를 더 이상 받지 않고, 안에 있는 모든 것이 이 컴퓨터에서 완전히 지워져요. 내가 관리자라서, 나가면 아무도 멤버를 바꾸거나 이름을 바꿀 수 없어요.';
 
   @override
-  String get groupInfoLeaveRoomMaker => '안에 있는 모든 것이 지금 이 휴대폰에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요. 내가 만든 방이라서, 그 링크로는 더 이상 아무도 들어올 수 없어요.';
+  String get groupInfoLeaveRoomMaker =>
+      '안에 있는 모든 것이 지금 이 휴대폰에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요. 내가 만든 방이라서, 그 링크로는 더 이상 아무도 들어올 수 없어요.';
 
   @override
-  String get groupInfoLeaveRoomMakerDesk => '안에 있는 모든 것이 지금 이 컴퓨터에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요. 내가 만든 방이라서, 그 링크로는 더 이상 아무도 들어올 수 없어요.';
+  String get groupInfoLeaveRoomMakerDesk =>
+      '안에 있는 모든 것이 지금 이 컴퓨터에서 완전히 지워지고, 여기서 쓴 키는 영영 사라져요. 내가 만든 방이라서, 그 링크로는 더 이상 아무도 들어올 수 없어요.';
 
   @override
   String get groupInfoLeave => '나가기';
@@ -2700,7 +2805,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String groupInfo1Member(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2761,7 +2867,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handlePublicHandle => '공개 사용자 이름';
 
   @override
-  String get handleOptionalYourThreeWords => '선택 사항이에요. 어느 쪽이든 세 단어는 그대로 쓸 수 있어요.';
+  String get handleOptionalYourThreeWords =>
+      '선택 사항이에요. 어느 쪽이든 세 단어는 그대로 쓸 수 있어요.';
 
   @override
   String get handleHintName => 'name';
@@ -2776,7 +2883,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleClaimThisHandle => '이 사용자 이름 등록';
 
   @override
-  String get handleAnyoneWithThisLink => '이 링크가 있는 사람은 누구나 나와 비공개 채팅을 시작할 수 있어요. 링크에는 내 초대만 들어 있고 다른 건 없어요.';
+  String get handleAnyoneWithThisLink =>
+      '이 링크가 있는 사람은 누구나 나와 비공개 채팅을 시작할 수 있어요. 링크에는 내 초대만 들어 있고 다른 건 없어요.';
 
   @override
   String get handleLinkCopied => '링크 복사됨';
@@ -2790,7 +2898,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get handleDeleteLine => '공개 페이지가 사라지고, 누구나 그 이름을 등록할 수 있게 돼요. 이미 있는 채팅은 그대로예요.';
+  String get handleDeleteLine =>
+      '공개 페이지가 사라지고, 누구나 그 이름을 등록할 수 있게 돼요. 이미 있는 채팅은 그대로예요.';
 
   @override
   String get handleDeleteYes => '사용자 이름 삭제';
@@ -2814,7 +2923,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleWhatAHandleDoes => '사용자 이름으로 할 수 있는 것';
 
   @override
-  String get handleAnyoneWhoKnowsIt => '이 이름을 아는 사람은 누구나 나에게 메시지를 보내겠다고 요청할 수 있어요. 페이지에는 내 초대와 내가 쓴 한 줄만 있고 다른 건 없으며, 누가 봤는지 기록하지 않아요. 언제든 삭제할 수 있어요.';
+  String get handleAnyoneWhoKnowsIt =>
+      '이 이름을 아는 사람은 누구나 나에게 메시지를 보내겠다고 요청할 수 있어요. 페이지에는 내 초대와 내가 쓴 한 줄만 있고 다른 건 없으며, 누가 봤는지 기록하지 않아요. 언제든 삭제할 수 있어요.';
 
   @override
   String handleIsNotYoursOn(Object handle) {
@@ -2861,7 +2971,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeHours(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2874,7 +2985,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeMinutes(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2909,7 +3021,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeYourPhoneKeepsStopping => '휴대폰이 Kryfo를 계속 멈춰요';
 
   @override
-  String get homeItHasClosedKryfo => '오늘 휴대폰이 Kryfo를 세 번 닫아서, 메시지가 늦거나 기다려야 했어요. 정기 확인은 그래도 문제없어요. Kryfo가 계속 연결해 두는 대신 15분마다 깨어나요.';
+  String get homeItHasClosedKryfo =>
+      '오늘 휴대폰이 Kryfo를 세 번 닫아서, 메시지가 늦거나 기다려야 했어요. 정기 확인은 그래도 문제없어요. Kryfo가 계속 연결해 두는 대신 15분마다 깨어나요.';
 
   @override
   String get homeSwitchToCheckIns => '정기 확인으로 바꾸기';
@@ -2921,7 +3034,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeNotificationsAreOff => '알림이 꺼져 있어요';
 
   @override
-  String get homeAndroidIsBlockingThem => 'Android가 알림을 막고 있어서, Kryfo가 닫혀 있는 동안에는 아무것도 알려 주지 못해요. 열면 메시지는 그대로 와요.';
+  String get homeAndroidIsBlockingThem =>
+      'Android가 알림을 막고 있어서, Kryfo가 닫혀 있는 동안에는 아무것도 알려 주지 못해요. 열면 메시지는 그대로 와요.';
 
   @override
   String get homeCouldnTOpenIt => '열 수 없어요. 휴대폰 설정에서 Kryfo를 찾아보세요';
@@ -2936,7 +3050,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeKeepWaiting => '계속 기다리기';
 
   @override
-  String get homeFirstRunBridgeHint => '아직 연결 중인가요? VPN으로 한 번 연결하거나 브리지를 붙여넣으세요.';
+  String get homeFirstRunBridgeHint =>
+      '아직 연결 중인가요? VPN으로 한 번 연결하거나 브리지를 붙여넣으세요.';
 
   @override
   String get homeOffline => '오프라인';
@@ -2949,7 +3064,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeWaitingSendsWhenYou(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2964,7 +3080,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeNoKryfosYet => '채팅이 여기에 표시돼요';
 
   @override
-  String get homeScanTheirCodeSend => '상대의 코드를 스캔하거나, 링크를 보내거나, 받은 @사용자 이름을 입력하세요.';
+  String get homeScanTheirCodeSend =>
+      '상대의 코드를 스캔하거나, 링크를 보내거나, 받은 @사용자 이름을 입력하세요.';
 
   @override
   String get homeScanTheirCodeSendDesk => '상대에게 링크를 보내거나, 받은 @사용자 이름을 입력하세요.';
@@ -2977,7 +3094,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String home1Chat(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3007,7 +3125,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeMembers(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3102,7 +3221,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String home1PersonWantsTo(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3129,7 +3249,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get introduceCouldNotReachEither => '두 사람 모두에게 연결할 수 없었어요. 나중에 다시 시도하세요';
+  String get introduceCouldNotReachEither =>
+      '두 사람 모두에게 연결할 수 없었어요. 나중에 다시 시도하세요';
 
   @override
   String introduceIntroduceTo(Object peerName) {
@@ -3137,7 +3258,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get introduceBothOfThemGet => '두 사람 모두 서로의 명함을 받아요. 내가 상대에게 붙인 이름은 누구에게도 보이지 않아요.';
+  String get introduceBothOfThemGet =>
+      '두 사람 모두 서로의 명함을 받아요. 내가 상대에게 붙인 이름은 누구에게도 보이지 않아요.';
 
   @override
   String get introduceNoOneElseTo => '아직 소개할 사람이 없어요. 먼저 다른 연락처를 추가하세요.';
@@ -3147,9 +3269,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String introduceOfIntroductionsLeftThis(int max, int left) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String maxString = maxNumberFormat.format(max);
-    final intl.NumberFormat leftNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat leftNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String leftString = leftNumberFormat.format(left);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3172,7 +3298,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get keyVerificationSafetyNumber => '안전 번호';
 
   @override
-  String get keyVerificationNewNumber => '이 화면이 열려 있는 동안 상대의 보안 코드가 바뀌었어요. 이게 새 번호예요. 다시 비교하세요.';
+  String get keyVerificationNewNumber =>
+      '이 화면이 열려 있는 동안 상대의 보안 코드가 바뀌었어요. 이게 새 번호예요. 다시 비교하세요.';
 
   @override
   String get keyVerificationKeyMoved => '상대의 보안 코드가 방금 바뀌었어요. 새 번호를 비교하세요.';
@@ -3193,7 +3320,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get keyVerificationOtherChannel => '글로 비교해도 돼요. 이메일이나 다른 메신저처럼 Kryfo가 아닌 경로로 보내세요.';
+  String get keyVerificationOtherChannel =>
+      '글로 비교해도 돼요. 이메일이나 다른 메신저처럼 Kryfo가 아닌 경로로 보내세요.';
 
   @override
   String get keyVerificationVerified => '확인됨';
@@ -3226,19 +3354,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockFileKryfoCouldNotRead => 'Kryfo가 파일을 읽거나 쓸 수 없었어요.';
 
   @override
-  String get lockFileCheckCapitalsAndSpaces => '대소문자와 띄어쓰기를 확인하세요. 아무도 재설정할 수 없어요.';
+  String get lockFileCheckCapitalsAndSpaces =>
+      '대소문자와 띄어쓰기를 확인하세요. 아무도 재설정할 수 없어요.';
 
   @override
-  String get lockFileItMayHaveBeen => '오는 도중에 잘렸을 수 있어요. 다시 보내 달라고 하세요. 아무것도 저장하지 않았어요.';
+  String get lockFileItMayHaveBeen =>
+      '오는 도중에 잘렸을 수 있어요. 다시 보내 달라고 하세요. 아무것도 저장하지 않았어요.';
 
   @override
-  String get lockFileItOpensWithThe => '이 파일은 받는 사람의 키 파일로, 컴퓨터의 age 도구에서 열어요. Kryfo는 비밀번호로 잠긴 종류를 열어요.';
+  String get lockFileItOpensWithThe =>
+      '이 파일은 받는 사람의 키 파일로, 컴퓨터의 age 도구에서 열어요. Kryfo는 비밀번호로 잠긴 종류를 열어요.';
 
   @override
-  String get lockFileKryfoOpensFilesLocked => 'Kryfo는 age로 잠근 파일을 열 수 있어요. 보통 .age로 끝나요.';
+  String get lockFileKryfoOpensFilesLocked =>
+      'Kryfo는 age로 잠근 파일을 열 수 있어요. 보통 .age로 끝나요.';
 
   @override
-  String get lockFileCloseAFewApps => '앱 몇 개를 닫고 다시 시도하세요. 비밀번호 확인에 잠깐 수백 MB가 필요해요.';
+  String get lockFileCloseAFewApps =>
+      '앱 몇 개를 닫고 다시 시도하세요. 비밀번호 확인에 잠깐 수백 MB가 필요해요.';
 
   @override
   String get lockFileNothingWasSaved => '아무것도 저장하지 않았어요.';
@@ -3358,7 +3491,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockFileTheNameAloneCan => '이름만으로도 안에 뭐가 있는지 드러날 수 있어요.';
 
   @override
-  String get lockFileAnyoneWithThePassword => '비밀번호를 아는 사람은 누구나 Kryfo에서, 또는 무료 도구 age가 있는 어떤 컴퓨터에서든 열 수 있어요. 비밀번호를 잊으면 파일은 영영 열 수 없어요. 아무도 재설정할 수 없어요.';
+  String get lockFileAnyoneWithThePassword =>
+      '비밀번호를 아는 사람은 누구나 Kryfo에서, 또는 무료 도구 age가 있는 어떤 컴퓨터에서든 열 수 있어요. 비밀번호를 잊으면 파일은 영영 열 수 없어요. 아무도 재설정할 수 없어요.';
 
   @override
   String get lockFileLocked2 => '잠겼어요.';
@@ -3375,7 +3509,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockFileNoKryfoOnThe => '상대에게 Kryfo가 없나요? 컴퓨터에서:';
 
   @override
-  String get lockFileItAsksForThe => '비밀번호를 물어봐요. age는 age-encryption.org에서 무료로 받을 수 있어요';
+  String get lockFileItAsksForThe =>
+      '비밀번호를 물어봐요. age는 age-encryption.org에서 무료로 받을 수 있어요';
 
   @override
   String lockTooManyTriesS(Object lockState) {
@@ -3395,7 +3530,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockSetupUnlockWithFingerprint => '지문으로 잠금 해제할까요?';
 
   @override
-  String get lockSetupThePinStillWorks => 'PIN은 언제든 그대로 쓸 수 있어요. 지문은 더 빠를 뿐이에요.';
+  String get lockSetupThePinStillWorks =>
+      'PIN은 언제든 그대로 쓸 수 있어요. 지문은 더 빠를 뿐이에요.';
 
   @override
   String get lockSetupUseFingerprint => '지문 사용';
@@ -3443,7 +3579,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get movedWipeThisPhoneDesk => '이 컴퓨터에서 Kryfo를 완전히 지울까요?';
 
   @override
-  String get movedEverythingKryfoHoldsHere => 'Kryfo가 여기 가진 모든 것이 사라져요: 메시지, 연락처, 키. 다른 기기에는 전부 남아 있어요. 되돌릴 수 없어요.';
+  String get movedEverythingKryfoHoldsHere =>
+      'Kryfo가 여기 가진 모든 것이 사라져요: 메시지, 연락처, 키. 다른 기기에는 전부 남아 있어요. 되돌릴 수 없어요.';
 
   @override
   String get movedWipeIt => '완전히 지우기';
@@ -3452,7 +3589,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get movedNotMovingAfterAll => '옮기지 않기로 했나요?';
 
   @override
-  String get movedOnlyDoThisIf => '백업을 어디에서도 가져온 적이 없을 때만 하세요. 가져온 적이 있다면 지금 두 기기가 한 신원을 가지고 있어서, 양쪽 모두에서 메시지가 사라지기 시작해요.';
+  String get movedOnlyDoThisIf =>
+      '백업을 어디에서도 가져온 적이 없을 때만 하세요. 가져온 적이 있다면 지금 두 기기가 한 신원을 가지고 있어서, 양쪽 모두에서 메시지가 사라지기 시작해요.';
 
   @override
   String get movedIMStayingHere => '여기 남을래요';
@@ -3514,7 +3652,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myKryfoKryfoDoesnTScan => 'Kryfo는 내 연락처를 훑어보지 않아요. 그게 핵심이에요.';
 
   @override
-  String get myKryfoIfThisLinkEnds => '이 링크가 원치 않는 곳에 퍼졌다면 설정에서 재설정하세요. 그러면 링크를 가진 모든 사람이 새 링크를 받아야 해요.';
+  String get myKryfoIfThisLinkEnds =>
+      '이 링크가 원치 않는 곳에 퍼졌다면 설정에서 재설정하세요. 그러면 링크를 가진 모든 사람이 새 링크를 받아야 해요.';
 
   @override
   String get myKryfoWayQr => 'QR 코드 보여주기';
@@ -3550,7 +3689,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myKryfoMakeACode => '코드 만들기';
 
   @override
-  String get myKryfoAlreadyShareAFriend => 'Kryfo에 함께 아는 친구가 있나요? 그 친구가 채팅에서 두 사람을 소개해 주면 요청 단계를 건너뛸 수 있어요.';
+  String get myKryfoAlreadyShareAFriend =>
+      'Kryfo에 함께 아는 친구가 있나요? 그 친구가 채팅에서 두 사람을 소개해 주면 요청 단계를 건너뛸 수 있어요.';
 
   @override
   String get myKryfoHandleCopied => '사용자 이름 복사됨';
@@ -3559,7 +3699,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myKryfoPointYourPhonesAt => '휴대폰을 서로 마주 대세요. 서버를 전혀 거치지 않아요.';
 
   @override
-  String get myKryfoPointYourPhonesAtDesk => '상대가 휴대폰으로 이 코드를 스캔해요. 서버를 전혀 거치지 않아요.';
+  String get myKryfoPointYourPhonesAtDesk =>
+      '상대가 휴대폰으로 이 코드를 스캔해요. 서버를 전혀 거치지 않아요.';
 
   @override
   String get myKryfoScanTheirsInstead => '상대 코드 스캔하기';
@@ -3571,7 +3712,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myKryfoYourLinkAppearsOnce => '연결되면 내 링크가 나타나요';
 
   @override
-  String get myKryfoTheLinkCarriesYour => '링크에는 내 세 단어, 내 주소, 채팅을 시작하는 키가 담겨 있어요. 설정에서 재설정할 때까지 계속 쓸 수 있어요.';
+  String get myKryfoTheLinkCarriesYour =>
+      '링크에는 내 세 단어, 내 주소, 채팅을 시작하는 키가 담겨 있어요. 설정에서 재설정할 때까지 계속 쓸 수 있어요.';
 
   @override
   String get myKryfoSendTheLink => '링크 보내기';
@@ -3589,7 +3731,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myKryfoContactFile => '연락처 파일';
 
   @override
-  String get myKryfoTheLookupAsksFor => '찾기는 그 이름 하나만 보내고 나에 대해서는 아무것도 보내지 않아요. 상대에게 보내는 첫 메시지는 그래도 요청으로 도착해요.';
+  String get myKryfoTheLookupAsksFor =>
+      '찾기는 그 이름 하나만 보내고 나에 대해서는 아무것도 보내지 않아요. 상대에게 보내는 첫 메시지는 그래도 요청으로 도착해요.';
 
   @override
   String get myKryfoLooking => '찾는 중…';
@@ -3632,7 +3775,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String newGroupSelected(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3650,7 +3794,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get newGroupNeedsContacts => '그룹은 내 연락처로 만들어요';
 
   @override
-  String get newGroupAddSomeoneFirst => '먼저 연락처를 추가하세요. 방은 연락처가 없어도 돼요: 링크가 있는 사람은 누구나 들어올 수 있어요.';
+  String get newGroupAddSomeoneFirst =>
+      '먼저 연락처를 추가하세요. 방은 연락처가 없어도 돼요: 링크가 있는 사람은 누구나 들어올 수 있어요.';
 
   @override
   String get notesDeleteThisNote => '이 메모를 삭제할까요?';
@@ -3704,10 +3849,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notesAQuietPlace => '조용한 공간';
 
   @override
-  String get notesJotAnythingDownIt => '무엇이든 적어 두세요. 이 휴대폰에만 머물고 절대 밖으로 나가지 않아요.';
+  String get notesJotAnythingDownIt =>
+      '무엇이든 적어 두세요. 이 휴대폰에만 머물고 절대 밖으로 나가지 않아요.';
 
   @override
-  String get notesJotAnythingDownItDesk => '무엇이든 적어 두세요. 이 컴퓨터에만 머물고 절대 밖으로 나가지 않아요.';
+  String get notesJotAnythingDownItDesk =>
+      '무엇이든 적어 두세요. 이 컴퓨터에만 머물고 절대 밖으로 나가지 않아요.';
 
   @override
   String get notesJotSomethingDown => '뭔가 적어 보세요…';
@@ -3723,7 +3870,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String notesExportCount(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3774,10 +3922,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notesExportGone => 'Kryfo가 잠기면서 파일이 지워졌어요. 다시 내보내면 새 파일을 만들어요.';
 
   @override
-  String get notesExportHoldsInstaller => '이 내보내기에는 앱 설치 파일이 들어 있어서 공유할 수 없어요. 대신 휴대폰에 저장하세요.';
+  String get notesExportHoldsInstaller =>
+      '이 내보내기에는 앱 설치 파일이 들어 있어서 공유할 수 없어요. 대신 휴대폰에 저장하세요.';
 
   @override
-  String get notesExportHoldsInstallerDesk => '이 내보내기에는 앱 설치 파일이 들어 있어서 공유할 수 없어요. 대신 이 컴퓨터에 저장하세요.';
+  String get notesExportHoldsInstallerDesk =>
+      '이 내보내기에는 앱 설치 파일이 들어 있어서 공유할 수 없어요. 대신 이 컴퓨터에 저장하세요.';
 
   @override
   String get notesExportSaved => '메모 저장됨';
@@ -3806,13 +3956,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingPrivateMessaging => '비공개 메시지,\n*숨은 조건 없이*.';
 
   @override
-  String get onboardingYourNameIsThree => '*내 이름은 세 단어.*\n전화번호도, 이메일도, 주소록도 필요 없어요.';
+  String get onboardingYourNameIsThree =>
+      '*내 이름은 세 단어.*\n전화번호도, 이메일도, 주소록도 필요 없어요.';
 
   @override
-  String get onboardingNobodyGetsInUnless => '*내가 허락해야만 들어올 수 있어요.*\n공개 @이름이 없으면 아무도 나를 찾을 수 없어요.\n모르는 사람은 노크만 할 수 있어요.';
+  String get onboardingNobodyGetsInUnless =>
+      '*내가 허락해야만 들어올 수 있어요.*\n공개 @이름이 없으면 아무도 나를 찾을 수 없어요.\n모르는 사람은 노크만 할 수 있어요.';
 
   @override
-  String get onboardingTheFirstConnectionTakes => '*첫 연결은 1분쯤 걸려요.*\nKryfo가 먼저 비공개 경로를 만들어요. 그다음엔 빨라요.';
+  String get onboardingTheFirstConnectionTakes =>
+      '*첫 연결은 1분쯤 걸려요.*\nKryfo가 먼저 비공개 경로를 만들어요. 그다음엔 빨라요.';
 
   @override
   String get onboardingBegin => '시작하기';
@@ -3827,10 +3980,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingYourKryfoId => '내 이름';
 
   @override
-  String get onboardingGeneratedFromAKey => '이 휴대폰에만 있는 키로 만들었어요.\n*이 단어는 다른 누구에게도 없어요.*';
+  String get onboardingGeneratedFromAKey =>
+      '이 휴대폰에만 있는 키로 만들었어요.\n*이 단어는 다른 누구에게도 없어요.*';
 
   @override
-  String get onboardingGeneratedFromAKeyDesk => '이 컴퓨터에만 있는 키로 만들었어요.\n*이 단어는 다른 누구에게도 없어요.*';
+  String get onboardingGeneratedFromAKeyDesk =>
+      '이 컴퓨터에만 있는 키로 만들었어요.\n*이 단어는 다른 누구에게도 없어요.*';
 
   @override
   String get onboardingTryAnother => '다른 걸로';
@@ -3845,19 +4000,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingContinue => '계속 →';
 
   @override
-  String get onboardingKryfoBuildsAPrivateRouteBefore => 'Kryfo는 무엇이든 보내기 전에 비공개 경로를 먼저 만들어요. 오프라인일 때는 메시지가 기다렸다가 돌아오면 도착해요.';
+  String get onboardingKryfoBuildsAPrivateRouteBefore =>
+      'Kryfo는 무엇이든 보내기 전에 비공개 경로를 먼저 만들어요. 오프라인일 때는 메시지가 기다렸다가 돌아오면 도착해요.';
 
   @override
-  String get onboardingYourIdentityLivesOn => '내 신원은 이 휴대폰에 있어요.\n준비되면 설정에서 백업하세요.';
+  String get onboardingYourIdentityLivesOn =>
+      '내 신원은 이 휴대폰에 있어요.\n준비되면 설정에서 백업하세요.';
 
   @override
-  String get onboardingYourIdentityLivesOnDesk => '내 신원은 이 컴퓨터에 있어요.\n준비되면 설정에서 백업하세요.';
+  String get onboardingYourIdentityLivesOnDesk =>
+      '내 신원은 이 컴퓨터에 있어요.\n준비되면 설정에서 백업하세요.';
 
   @override
   String get onboardingSilentAndAtThe => '무음, 알림창 맨 아래에';
 
   @override
-  String get onboardingItNeverBuzzesTurn => '절대 진동하지 않아요.\n끄면 Kryfo를 열 때까지 메시지가 기다려요.';
+  String get onboardingItNeverBuzzesTurn =>
+      '절대 진동하지 않아요.\n끄면 Kryfo를 열 때까지 메시지가 기다려요.';
 
   @override
   String get onboardingGotIt => '알겠어요 →';
@@ -3866,7 +4025,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingEveryWayToAdd => '연락처를 추가하는 모든 방법';
 
   @override
-  String get onboardingShowYourCodeSend => '내 코드를 보여주거나, 링크를 공유하거나, 상대의 @이름을 입력하세요.';
+  String get onboardingShowYourCodeSend =>
+      '내 코드를 보여주거나, 링크를 공유하거나, 상대의 @이름을 입력하세요.';
 
   @override
   String get onboardingScanTheirs => '상대 코드 스캔';
@@ -3919,7 +4079,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get openLockedPassword => '비밀번호';
 
   @override
-  String get openLockedThePasswordIsChecked => '비밀번호를 먼저 확인해요. 그다음에야 Kryfo가 열린 파일을 어디에 둘지 묻고, 파일은 곧장 그곳으로 가요.';
+  String get openLockedThePasswordIsChecked =>
+      '비밀번호를 먼저 확인해요. 그다음에야 Kryfo가 열린 파일을 어디에 둘지 묻고, 파일은 곧장 그곳으로 가요.';
 
   @override
   String get openLockedOpened2 => '열렸어요.';
@@ -3943,13 +4104,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairCodeNothingThereYetTrying => '아직 없어요 · 다시 시도 중';
 
   @override
-  String get pairCodeNothingAtThatCode => '그 코드에는 아무것도 없어요. 이미 사라졌거나 상대가 아직 공유하지 않았을 수 있어요.';
+  String get pairCodeNothingAtThatCode =>
+      '그 코드에는 아무것도 없어요. 이미 사라졌거나 상대가 아직 공유하지 않았을 수 있어요.';
 
   @override
   String get pairCodeUnreached => '릴레이에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get fastRoomsWaitForTor => '방과 페어링 코드는 빠름 모드에서도 항상 Tor를 거쳐요. Tor가 연결되면 바로 쓸 수 있어요.';
+  String get fastRoomsWaitForTor =>
+      '방과 페어링 코드는 빠름 모드에서도 항상 Tor를 거쳐요. Tor가 연결되면 바로 쓸 수 있어요.';
 
   @override
   String get pairCodeFailed => '잘 안 됐어요. 다시 시도해 주세요.';
@@ -3970,10 +4133,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairCodeTypeTheEightDigits => '상대가 읽어 준 여덟 자리 숫자를 입력하세요.';
 
   @override
-  String get pairCodeOldCode => '이전 버전 Kryfo의 코드예요. 두 휴대폰 모두 Kryfo 0.6 이상이 필요해요.';
+  String get pairCodeOldCode =>
+      '이전 버전 Kryfo의 코드예요. 두 휴대폰 모두 Kryfo 0.6 이상이 필요해요.';
 
   @override
-  String get pairCodeOldCodeDesk => '이전 버전 Kryfo의 코드예요. 두 기기 모두 Kryfo 0.6 이상이 필요해요.';
+  String get pairCodeOldCodeDesk =>
+      '이전 버전 Kryfo의 코드예요. 두 기기 모두 Kryfo 0.6 이상이 필요해요.';
 
   @override
   String get pairCodeBothNeed06 => '두 휴대폰 모두 Kryfo 0.6 이상이 필요해요.';
@@ -3985,7 +4150,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairCodeWaitingForThem => '상대를 기다리는 중…';
 
   @override
-  String get pairCodeStillWaiting => '아직 기다리는 중이에요. 상대 화면에 잘못된 코드가 입력됐다고 나오면 숫자를 함께 확인하세요.';
+  String get pairCodeStillWaiting =>
+      '아직 기다리는 중이에요. 상대 화면에 잘못된 코드가 입력됐다고 나오면 숫자를 함께 확인하세요.';
 
   @override
   String get pairCodeUnanswered => '응답이 없었어요. 상대와 코드를 확인하고 다시 입력하세요.';
@@ -4003,19 +4169,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairCodeNotThem => '그 사람이 아님';
 
   @override
-  String get pairCodePanelReadEightDigitsOut => '여덟 자리 숫자를 소리 내어 읽어 주면 서로 추가돼요. 다른 건 주고받을 필요가 없어요.';
+  String get pairCodePanelReadEightDigitsOut =>
+      '여덟 자리 숫자를 소리 내어 읽어 주면 서로 추가돼요. 다른 건 주고받을 필요가 없어요.';
 
   @override
   String get pairCodePanelOrMakeACode => '또는 읽어 줄 코드 만들기';
 
   @override
-  String get pairCodePanelTheyOpenKryfoEight => '상대가 Kryfo를 열고 추가를 탭한 뒤 페어링 코드를 골라 이 여덟 자리 숫자를 입력해요. 다음 사람에게는 새 코드를 만드세요.';
+  String get pairCodePanelTheyOpenKryfoEight =>
+      '상대가 Kryfo를 열고 추가를 탭한 뒤 페어링 코드를 골라 이 여덟 자리 숫자를 입력해요. 다음 사람에게는 새 코드를 만드세요.';
 
   @override
   String get pairCodePanelWrongTyped => '잘못된 코드가 입력됐어요. 천천히 다시 읽어 주세요.';
 
   @override
-  String get pairCodePanelThreeWrong => '잘못된 코드가 세 번 입력돼서 이 코드는 멈췄어요. 새 코드를 만드세요.';
+  String get pairCodePanelThreeWrong =>
+      '잘못된 코드가 세 번 입력돼서 이 코드는 멈췄어요. 새 코드를 만드세요.';
 
   @override
   String get pairCodePanelNotAdded => '추가하지 않았어요. 상대가 준비되면 새 코드를 만드세요.';
@@ -4105,10 +4274,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinsTurnOffTheApp => '앱 잠금을 끌까요?';
 
   @override
-  String get pinsThePinGoesAnd => 'PIN이 없어지고, 삭제 PIN과 숨긴 채팅도 함께 없어져요. 내 휴대폰을 든 사람은 누구나 나로서 Kryfo를 열 수 있어요.';
+  String get pinsThePinGoesAnd =>
+      'PIN이 없어지고, 삭제 PIN과 숨긴 채팅도 함께 없어져요. 내 휴대폰을 든 사람은 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
-  String get pinsThePinGoesAndDesk => 'PIN이 없어지고, 삭제 PIN과 숨긴 채팅도 함께 없어져요. 내 컴퓨터 앞에 앉은 사람은 누구나 나로서 Kryfo를 열 수 있어요.';
+  String get pinsThePinGoesAndDesk =>
+      'PIN이 없어지고, 삭제 PIN과 숨긴 채팅도 함께 없어져요. 내 컴퓨터 앞에 앉은 사람은 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
   String get pinsUnlockWithFingerprint => '지문으로 잠금 해제';
@@ -4135,7 +4306,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinsRemoveTheWipePin => '삭제 PIN을 제거할까요?';
 
   @override
-  String get pinsTheLockScreenKeeps => '잠금 화면은 내 PIN을 그대로 써요. 삭제 PIN은 더 이상 아무 일도 하지 않아요.';
+  String get pinsTheLockScreenKeeps =>
+      '잠금 화면은 내 PIN을 그대로 써요. 삭제 PIN은 더 이상 아무 일도 하지 않아요.';
 
   @override
   String profileCopied(Object what) {
@@ -4156,15 +4328,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String profileYouAreAThank(String tier) {
-    String _temp0 = intl.Intl.selectLogic(
-      tier,
-      {
-        'supporter': '서포터가 되어 주셨어요. 고마워요.',
-        'patron': '후원자가 되어 주셨어요. 고마워요.',
-        'guardian': '수호자가 되어 주셨어요. 고마워요.',
-        'other': '서포터가 되어 주셨어요. 고마워요.',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'supporter': '서포터가 되어 주셨어요. 고마워요.',
+      'patron': '후원자가 되어 주셨어요. 고마워요.',
+      'guardian': '수호자가 되어 주셨어요. 고마워요.',
+      'other': '서포터가 되어 주셨어요. 고마워요.',
+    });
     return '$_temp0';
   }
 
@@ -4374,7 +4543,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get requestsNothingMoreFromThem => '이 사람에게서는 더 이상 아무것도 오지 않아요. 요청과 그 메시지는 지워져요.';
+  String get requestsNothingMoreFromThem =>
+      '이 사람에게서는 더 이상 아무것도 오지 않아요. 요청과 그 메시지는 지워져요.';
 
   @override
   String get requestsRequests => '요청';
@@ -4407,7 +4577,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restoreReplaceTheAccountOnDesk => '이 컴퓨터의 계정을 바꿀까요?';
 
   @override
-  String get restoreWhatIsHereNow => '지금 여기 있는 것, 즉 신원과 연락처, 메시지는 사라지고 파일의 내용으로 바뀌어요. 되돌릴 수 없어요.';
+  String get restoreWhatIsHereNow =>
+      '지금 여기 있는 것, 즉 신원과 연락처, 메시지는 사라지고 파일의 내용으로 바뀌어요. 되돌릴 수 없어요.';
 
   @override
   String get restoreReplaceIt => '바꾸기';
@@ -4447,10 +4618,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get restorePrivacyKept => '개인정보 설정도 함께 돌아와요. PIN은 옮겨지지 않으니 설정에서 다시 정하세요.';
+  String get restorePrivacyKept =>
+      '개인정보 설정도 함께 돌아와요. PIN은 옮겨지지 않으니 설정에서 다시 정하세요.';
 
   @override
-  String get restoreCheckProtections => '설정은 백업에 들어 있지 않아요. Kryfo가 다시 열리면 설정에서 ‘내 보호 기능’을 확인하세요.';
+  String get restoreCheckProtections =>
+      '설정은 백업에 들어 있지 않아요. Kryfo가 다시 열리면 설정에서 ‘내 보호 기능’을 확인하세요.';
 
   @override
   String get restoreReopenKryfo => 'Kryfo 다시 열기';
@@ -4459,7 +4632,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restoreTheRestoreDidNot => '복원이 끝나지 않았어요. 아무것도 바뀌지 않았어요';
 
   @override
-  String get restoreKryfoClosesRestoreAgain => '여기 있던 것 중 일부는 이미 바뀌었어요. Kryfo가 이제 닫혀요. 다시 열고 파일을 한 번 더 복원하세요.';
+  String get restoreKryfoClosesRestoreAgain =>
+      '여기 있던 것 중 일부는 이미 바뀌었어요. Kryfo가 이제 닫혀요. 다시 열고 파일을 한 번 더 복원하세요.';
 
   @override
   String get restoreThisIdentity => '이 신원';
@@ -4496,7 +4670,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String restoreYourPhotosVoiceNotesCount(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -4508,13 +4683,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get restoreYourOnionAddressSo => '내 onion 주소. 나에게 직접 연락하는 사람은 계속 나에게 닿아요.';
+  String get restoreYourOnionAddressSo =>
+      '내 onion 주소. 나에게 직접 연락하는 사람은 계속 나에게 닿아요.';
 
   @override
-  String get restoreAnythingSentToYou => '이전 휴대폰이 꺼져 있는 동안 나에게 온 것. 보낸 뒤 14일까지.';
+  String get restoreAnythingSentToYou =>
+      '이전 휴대폰이 꺼져 있는 동안 나에게 온 것. 보낸 뒤 14일까지.';
 
   @override
-  String get restoreAnythingSentToYouDesk => '이전 기기가 꺼져 있는 동안 나에게 온 것. 보낸 뒤 14일까지.';
+  String get restoreAnythingSentToYouDesk =>
+      '이전 기기가 꺼져 있는 동안 나에게 온 것. 보낸 뒤 14일까지.';
 
   @override
   String get restoreYourSupporterBadgeIf => '서포터 배지(있다면).';
@@ -4523,22 +4701,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restoreWhatDoesnT => '옮겨지지 않는 것';
 
   @override
-  String get restoreTheOldPhoneStops => '여기서 무언가를 보내는 순간 이전 휴대폰은 더 이상 받지 않아요. 이 기기에서 처음 보내는 메시지가 이전 휴대폰이 따라갈 수 있는 마지막 메시지이고, 그 뒤에 이전 휴대폰에 오는 것은 거기서 읽을 수 없고 여기서 기다리지도 않아요.';
+  String get restoreTheOldPhoneStops =>
+      '여기서 무언가를 보내는 순간 이전 휴대폰은 더 이상 받지 않아요. 이 기기에서 처음 보내는 메시지가 이전 휴대폰이 따라갈 수 있는 마지막 메시지이고, 그 뒤에 이전 휴대폰에 오는 것은 거기서 읽을 수 없고 여기서 기다리지도 않아요.';
 
   @override
-  String get restoreTheOldPhoneStopsDesk => '여기서 무언가를 보내는 순간 이전 기기는 더 이상 받지 않아요. 이 컴퓨터에서 처음 보내는 메시지가 이전 기기가 따라갈 수 있는 마지막 메시지이고, 그 뒤에 이전 기기에 오는 것은 거기서 읽을 수 없고 여기서 기다리지도 않아요.';
+  String get restoreTheOldPhoneStopsDesk =>
+      '여기서 무언가를 보내는 순간 이전 기기는 더 이상 받지 않아요. 이 컴퓨터에서 처음 보내는 메시지가 이전 기기가 따라갈 수 있는 마지막 메시지이고, 그 뒤에 이전 기기에 오는 것은 거기서 읽을 수 없고 여기서 기다리지도 않아요.';
 
   @override
-  String get restoreIfThePhoneThis => '이 파일을 만든 휴대폰을 아직 쓰고 있다면, 계속하기 전에 그 휴대폰에서 Kryfo 사용을 멈추세요. 하나의 Kryfo를 휴대폰 두 대에서 쓰면 양쪽 모두에서 메시지를 잃어요.';
+  String get restoreIfThePhoneThis =>
+      '이 파일을 만든 휴대폰을 아직 쓰고 있다면, 계속하기 전에 그 휴대폰에서 Kryfo 사용을 멈추세요. 하나의 Kryfo를 휴대폰 두 대에서 쓰면 양쪽 모두에서 메시지를 잃어요.';
 
   @override
-  String get restoreIfThePhoneThisDesk => '이 파일을 만든 기기를 아직 쓰고 있다면, 계속하기 전에 그 기기에서 Kryfo 사용을 멈추세요. 하나의 Kryfo를 기기 두 대에서 쓰면 양쪽 모두에서 메시지를 잃어요.';
+  String get restoreIfThePhoneThisDesk =>
+      '이 파일을 만든 기기를 아직 쓰고 있다면, 계속하기 전에 그 기기에서 Kryfo 사용을 멈추세요. 하나의 Kryfo를 기기 두 대에서 쓰면 양쪽 모두에서 메시지를 잃어요.';
 
   @override
   String get restoreNotificationsNeedSettingUp => '이 기기에서 알림을 다시 설정해야 해요.';
 
   @override
-  String get restoreDeletedComeBack => '이 백업을 만든 뒤에 삭제한 채팅도 함께 돌아오고, 그 연락처는 내가 Kryfo를 다시 설정한 걸 알 수 있어요.';
+  String get restoreDeletedComeBack =>
+      '이 백업을 만든 뒤에 삭제한 채팅도 함께 돌아오고, 그 연락처는 내가 Kryfo를 다시 설정한 걸 알 수 있어요.';
 
   @override
   String get restoreRoomsMayShow => '일회용 방에는 지워진 메시지가 며칠 동안 보일 수 있어요.';
@@ -4556,10 +4739,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restoreFromABackupFile => '백업 파일에서';
 
   @override
-  String get restoreABackupBringsBack => '백업으로 돌아오는 건 내 신원과 연락처, 그리고 파일을 만들 때 휴대폰에 있던 메시지예요. 그 뒤에 나눈 이야기는 들어 있지 않아요.';
+  String get restoreABackupBringsBack =>
+      '백업으로 돌아오는 건 내 신원과 연락처, 그리고 파일을 만들 때 휴대폰에 있던 메시지예요. 그 뒤에 나눈 이야기는 들어 있지 않아요.';
 
   @override
-  String get restoreABackupBringsBackDesk => '백업으로 돌아오는 건 내 신원과 연락처, 그리고 파일을 만들 때 기기에 있던 메시지예요. 그 뒤에 나눈 이야기는 들어 있지 않아요.';
+  String get restoreABackupBringsBackDesk =>
+      '백업으로 돌아오는 건 내 신원과 연락처, 그리고 파일을 만들 때 기기에 있던 메시지예요. 그 뒤에 나눈 이야기는 들어 있지 않아요.';
 
   @override
   String get restoreTheFile => '파일';
@@ -4625,10 +4810,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roomCreateBurnerRoom => '일회용 방';
 
   @override
-  String get roomCreateARoomThatEnds => '끝이 있는 방이에요. 모두 이 방만을 위해 만든 키로 들어오고, 방이 끝나면 어느 휴대폰에도 아무것도 남지 않아요.';
+  String get roomCreateARoomThatEnds =>
+      '끝이 있는 방이에요. 모두 이 방만을 위해 만든 키로 들어오고, 방이 끝나면 어느 휴대폰에도 아무것도 남지 않아요.';
 
   @override
-  String get roomCreateARoomThatEndsDesk => '끝이 있는 방이에요. 모두 이 방만을 위해 만든 키로 들어오고, 방이 끝나면 어느 기기에도 아무것도 남지 않아요.';
+  String get roomCreateARoomThatEndsDesk =>
+      '끝이 있는 방이에요. 모두 이 방만을 위해 만든 키로 들어오고, 방이 끝나면 어느 기기에도 아무것도 남지 않아요.';
 
   @override
   String get roomCreateRoomName => '방 이름';
@@ -4641,7 +4828,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String roomCreateNoOnePastThe(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -4654,7 +4842,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String roomCreateOffUpTo(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -4680,7 +4869,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roomLinkSendTheRoomTo => '방을 보낼 사람';
 
   @override
-  String get roomLinkTheyWillKnowThis => '상대는 이 방이 나에게서 왔다는 걸 알게 돼요. 방 안에서는 상대도 다른 모두처럼 하나의 키예요.';
+  String get roomLinkTheyWillKnowThis =>
+      '상대는 이 방이 나에게서 왔다는 걸 알게 돼요. 방 안에서는 상대도 다른 모두처럼 하나의 키예요.';
 
   @override
   String get roomLinkNoContactsYet => '아직 연락처가 없어요';
@@ -4691,7 +4881,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get roomLinkAnyoneWithThisCan => '이게 있는 사람은 누구나 방이 끝날 때까지 들어올 수 있어요. 이 방만을 위해 만든 키로 들어오고, 들어오기 전에 보낸 것은 아무것도 볼 수 없어요.';
+  String get roomLinkAnyoneWithThisCan =>
+      '이게 있는 사람은 누구나 방이 끝날 때까지 들어올 수 있어요. 이 방만을 위해 만든 키로 들어오고, 들어오기 전에 보낸 것은 아무것도 볼 수 없어요.';
 
   @override
   String get roomLinkRoomLinkCopied => '방 링크 복사됨';
@@ -4760,13 +4951,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenWhatWeCanSee => '우리가 볼 수 있는 것';
 
   @override
-  String get seenEveryMessengerClaimsPrivacy => '경로별 목록이에요. 약한 부분도 넣었어요. 이유는 각 줄을 눌러 보세요.';
+  String get seenEveryMessengerClaimsPrivacy =>
+      '경로별 목록이에요. 약한 부분도 넣었어요. 이유는 각 줄을 눌러 보세요.';
 
   @override
-  String get seenHonestAboutTheLast => '마지막 몇 줄이 앱 잠금, 삭제 PIN, 암호화된 저장소가 있는 이유예요. 그리고 누군가 잠금이 풀린 휴대폰을 손에 쥐고 있다면 어떤 도구도 나를 지켜 줄 수 없어요. 전체 위협 모델은 저장소의 THREAT_MODEL.md에 있고, LINDDUN에 맞춰 썼어요. 코드가 공개되어 있으니 이 모든 걸 직접 확인할 수 있어요.';
+  String get seenHonestAboutTheLast =>
+      '마지막 몇 줄이 앱 잠금, 삭제 PIN, 암호화된 저장소가 있는 이유예요. 그리고 누군가 잠금이 풀린 휴대폰을 손에 쥐고 있다면 어떤 도구도 나를 지켜 줄 수 없어요. 전체 위협 모델은 저장소의 THREAT_MODEL.md에 있고, LINDDUN에 맞춰 썼어요. 코드가 공개되어 있으니 이 모든 걸 직접 확인할 수 있어요.';
 
   @override
-  String get seenHonestAboutTheLastDesk => '마지막 몇 줄이 앱 잠금, 삭제 PIN, 암호화된 저장소가 있는 이유예요. 그리고 누군가 잠금이 풀린 내 컴퓨터 앞에 앉아 있다면 어떤 도구도 나를 지켜 줄 수 없어요. 전체 위협 모델은 저장소의 THREAT_MODEL.md에 있고, LINDDUN에 맞춰 썼어요. 코드가 공개되어 있으니 이 모든 걸 직접 확인할 수 있어요.';
+  String get seenHonestAboutTheLastDesk =>
+      '마지막 몇 줄이 앱 잠금, 삭제 PIN, 암호화된 저장소가 있는 이유예요. 그리고 누군가 잠금이 풀린 내 컴퓨터 앞에 앉아 있다면 어떤 도구도 나를 지켜 줄 수 없어요. 전체 위협 모델은 저장소의 THREAT_MODEL.md에 있고, LINDDUN에 맞춰 썼어요. 코드가 공개되어 있으니 이 모든 걸 직접 확인할 수 있어요.';
 
   @override
   String get seenHidden => '숨겨짐';
@@ -4787,13 +4981,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenWhoYouTalkTo => '누구와 이야기하는지';
 
   @override
-  String get seenEachConversationGetsIts => '대화마다 양쪽 키에서 만든 고유 주소가 있어요. 릴레이에는 서로 관련 없는 드롭이 보일 뿐, 두 사람의 쌍은 보이지 않아요. 빠름에서는 내가 쓰는 드롭에서 내 IP 주소가 우리 서버에 보이고, 채팅의 두 사람이 모두 빠름을 쓰면 두 IP 주소가 드롭 하나를 함께 쓴다는 것도 보여요.';
+  String get seenEachConversationGetsIts =>
+      '대화마다 양쪽 키에서 만든 고유 주소가 있어요. 릴레이에는 서로 관련 없는 드롭이 보일 뿐, 두 사람의 쌍은 보이지 않아요. 빠름에서는 내가 쓰는 드롭에서 내 IP 주소가 우리 서버에 보이고, 채팅의 두 사람이 모두 빠름을 쓰면 두 IP 주소가 드롭 하나를 함께 쓴다는 것도 보여요.';
 
   @override
   String get seenWhatYouSay => '무슨 말을 하는지';
 
   @override
-  String get seenEndToEndEncrypted => 'Signal 더블 래칫으로 종단 간 암호화한 뒤, gift wrap 안에 한 번 더 봉해요. 우리는 읽을 수 없어요.';
+  String get seenEndToEndEncrypted =>
+      'Signal 더블 래칫으로 종단 간 암호화한 뒤, gift wrap 안에 한 번 더 봉해요. 우리는 읽을 수 없어요.';
 
   @override
   String get seenYourIpAddress => '내 IP 주소';
@@ -4802,22 +4998,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenYourContactGraph => '내 연락 관계';
 
   @override
-  String get seenKryfoDoesNotScan => 'Kryfo는 내 연락처를 훑어보지 않아요. 여기에는 새어 나갈 전화번호도 없어요. 빠름에서는 어떤 IP 주소들이 드롭을 함께 쓰는지로 우리 서버가 그 일부를 짜 맞출 수 있어요. 서버는 그 기록을 남기지 않아요.';
+  String get seenKryfoDoesNotScan =>
+      'Kryfo는 내 연락처를 훑어보지 않아요. 여기에는 새어 나갈 전화번호도 없어요. 빠름에서는 어떤 IP 주소들이 드롭을 함께 쓰는지로 우리 서버가 그 일부를 짜 맞출 수 있어요. 서버는 그 기록을 남기지 않아요.';
 
   @override
   String get seenIntroducer => '소개한 사람';
 
   @override
-  String get seenWhenAContactIntroduces => '연락처 중 누군가 나를 다른 사람에게 소개하면, 그 연락처는 두 사람이 이제 연결됐다는 걸 알게 돼요. 다른 누구도 몰라요. 릴레이에는 암호문만 보이고, 어떤 서버도 연락 관계를 보지 못해요.';
+  String get seenWhenAContactIntroduces =>
+      '연락처 중 누군가 나를 다른 사람에게 소개하면, 그 연락처는 두 사람이 이제 연결됐다는 걸 알게 돼요. 다른 누구도 몰라요. 릴레이에는 암호문만 보이고, 어떤 서버도 연락 관계를 보지 못해요.';
 
   @override
   String get seenTheScamShield => '사기 방지';
 
   @override
-  String get seenScamShieldRequestsOnly => '앱에 들어 있는 규칙으로 내 휴대폰 안에서 돌아가요. 네트워크도, 목록 다운로드도 없어요. 모르는 사람의 메시지 요청만 읽고, 연락처나 그룹이 보낸 건 절대 읽지 않아요.';
+  String get seenScamShieldRequestsOnly =>
+      '앱에 들어 있는 규칙으로 내 휴대폰 안에서 돌아가요. 네트워크도, 목록 다운로드도 없어요. 모르는 사람의 메시지 요청만 읽고, 연락처나 그룹이 보낸 건 절대 읽지 않아요.';
 
   @override
-  String get seenScamShieldRequestsOnlyDesk => '앱에 들어 있는 규칙으로 내 컴퓨터 안에서 돌아가요. 네트워크도, 목록 다운로드도 없어요. 모르는 사람의 메시지 요청만 읽고, 연락처나 그룹이 보낸 건 절대 읽지 않아요.';
+  String get seenScamShieldRequestsOnlyDesk =>
+      '앱에 들어 있는 규칙으로 내 컴퓨터 안에서 돌아가요. 네트워크도, 목록 다운로드도 없어요. 모르는 사람의 메시지 요청만 읽고, 연락처나 그룹이 보낸 건 절대 읽지 않아요.';
 
   @override
   String get seenBurnerRooms => '일회용 방';
@@ -4826,7 +5026,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenRoomKeys => '방 키';
 
   @override
-  String get seenYouJoinARoom => '방에는 그 방만을 위해 만든 키로 들어가서, 안에 있는 사람들은 다른 곳에서 쓸 수 있는 건 아무것도 알 수 없어요. 늦게 들어온 사람은 이전 기록을 받지 못해요. 기한이 끝나면 키, 메시지, 미디어가 파기돼요.';
+  String get seenYouJoinARoom =>
+      '방에는 그 방만을 위해 만든 키로 들어가서, 안에 있는 사람들은 다른 곳에서 쓸 수 있는 건 아무것도 알 수 없어요. 늦게 들어온 사람은 이전 기록을 받지 못해요. 기한이 끝나면 키, 메시지, 미디어가 파기돼요.';
 
   @override
   String get seenLinkPreviews => '링크 미리보기';
@@ -4835,10 +5036,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenOverTor => 'Tor 경유';
 
   @override
-  String get seenAPreviewIsFetched => '미리보기는 보내는 사람이 Tor를 통해 가져와서, 암호화된 메시지 안에 넣어 보내요. 받는 휴대폰은 아무 요청도 하지 않아요. 웹사이트는 Tor를 쓰는 누군가가 페이지를 요청했다는 것만 알아요. 이미지는 절대 불러오지 않고, 모르는 사람이 보낸 링크는 일반 텍스트로 남아요.';
+  String get seenAPreviewIsFetched =>
+      '미리보기는 보내는 사람이 Tor를 통해 가져와서, 암호화된 메시지 안에 넣어 보내요. 받는 휴대폰은 아무 요청도 하지 않아요. 웹사이트는 Tor를 쓰는 누군가가 페이지를 요청했다는 것만 알아요. 이미지는 절대 불러오지 않고, 모르는 사람이 보낸 링크는 일반 텍스트로 남아요.';
 
   @override
-  String get seenAPreviewIsFetchedDesk => '미리보기는 보내는 사람이 Tor를 통해 가져와서, 암호화된 메시지 안에 넣어 보내요. 받는 기기는 아무 요청도 하지 않아요. 웹사이트는 Tor를 쓰는 누군가가 페이지를 요청했다는 것만 알아요. 이미지는 절대 불러오지 않고, 모르는 사람이 보낸 링크는 일반 텍스트로 남아요.';
+  String get seenAPreviewIsFetchedDesk =>
+      '미리보기는 보내는 사람이 Tor를 통해 가져와서, 암호화된 메시지 안에 넣어 보내요. 받는 기기는 아무 요청도 하지 않아요. 웹사이트는 Tor를 쓰는 누군가가 페이지를 요청했다는 것만 알아요. 이미지는 절대 불러오지 않고, 모르는 사람이 보낸 링크는 일반 텍스트로 남아요.';
 
   @override
   String get seenASeizedUnlockedPhone => '잠금이 풀린 채 빼앗긴 휴대폰';
@@ -4847,16 +5050,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenASeizedUnlockedPhoneDesk => '잠금이 풀린 채 빼앗긴 컴퓨터';
 
   @override
-  String get seenIfSomeoneHoldsYour => '누군가 잠금이 풀린 내 휴대폰을 쥐고 있다면, 그 사람은 내 메시지를 읽어요. 앱 잠금, 삭제 PIN, 암호화된 저장소는 그 전에 도움이 되지, 그 뒤에는 아니에요.';
+  String get seenIfSomeoneHoldsYour =>
+      '누군가 잠금이 풀린 내 휴대폰을 쥐고 있다면, 그 사람은 내 메시지를 읽어요. 앱 잠금, 삭제 PIN, 암호화된 저장소는 그 전에 도움이 되지, 그 뒤에는 아니에요.';
 
   @override
-  String get seenIfSomeoneHoldsYourDesk => '누군가 잠금이 풀린 내 컴퓨터 앞에 앉아 있다면, 그 사람은 내 메시지를 읽어요. 앱 잠금, 삭제 PIN, 암호화된 저장소는 그 전에 도움이 되지, 그 뒤에는 아니에요.';
+  String get seenIfSomeoneHoldsYourDesk =>
+      '누군가 잠금이 풀린 내 컴퓨터 앞에 앉아 있다면, 그 사람은 내 메시지를 읽어요. 앱 잠금, 삭제 PIN, 암호화된 저장소는 그 전에 도움이 되지, 그 뒤에는 아니에요.';
 
   @override
   String get seenTheCryptoItself => '암호 자체';
 
   @override
-  String get seenTheRatchetAndStorage => '래칫과 저장소 계층은 표준이에요. 둘을 잇는 계층은 우리가 만든 것이고, 독립적인 검토를 받지 않았어요. 알파 버전 소프트웨어예요.';
+  String get seenTheRatchetAndStorage =>
+      '래칫과 저장소 계층은 표준이에요. 둘을 잇는 계층은 우리가 만든 것이고, 독립적인 검토를 받지 않았어요. 알파 버전 소프트웨어예요.';
 
   @override
   String get seenFast => '빠름';
@@ -4865,10 +5071,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsWipeKryfo => 'Kryfo를 완전히 지울까요?';
 
   @override
-  String get settingsIdentityMessagesContactsAnd => '이 휴대폰의 신원, 메시지, 연락처, 설정. 백업이 없으면 영영 사라져요.';
+  String get settingsIdentityMessagesContactsAnd =>
+      '이 휴대폰의 신원, 메시지, 연락처, 설정. 백업이 없으면 영영 사라져요.';
 
   @override
-  String get settingsIdentityMessagesContactsAndDesk => '이 컴퓨터의 신원, 메시지, 연락처, 설정. 백업이 없으면 영영 사라져요.';
+  String get settingsIdentityMessagesContactsAndDesk =>
+      '이 컴퓨터의 신원, 메시지, 연락처, 설정. 백업이 없으면 영영 사라져요.';
 
   @override
   String get commonContinue => '계속';
@@ -4958,13 +5166,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTypingIndicator => '입력 중 표시';
 
   @override
-  String get settingsTypingIndicatorHint => '상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
+  String get settingsTypingIndicatorHint =>
+      '상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
 
   @override
   String get settingsTypingOnionOnly => '비공개에서 쓸 수 있어요';
 
   @override
-  String get settingsTypingBridgesOff => '브리지를 쓰는 동안은 꺼져요. 내 연결을 지켜보는 사람이 입력 신호를 맞춰 볼 수 있기 때문이에요. 브리지를 끄면 저절로 다시 켜져요.';
+  String get settingsTypingBridgesOff =>
+      '브리지를 쓰는 동안은 꺼져요. 내 연결을 지켜보는 사람이 입력 신호를 맞춰 볼 수 있기 때문이에요. 브리지를 끄면 저절로 다시 켜져요.';
 
   @override
   String get contactTypingPhoneOnly => '입력 중 표시는 휴대폰에만 나와요.';
@@ -5021,7 +5231,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsResetInviteLink => '초대 링크를 재설정할까요?';
 
   @override
-  String get settingsAnyoneWithAnOld => '이전 코드나 링크를 가진 사람은 어떤 경로로도 나에게 연락할 수 없게 돼요. 갖고 있지만 아직 쓰지 않은 사람은 나에게 새 것을 받아야 해요. 연락처, 채팅, 기록은 그대로예요.';
+  String get settingsAnyoneWithAnOld =>
+      '이전 코드나 링크를 가진 사람은 어떤 경로로도 나에게 연락할 수 없게 돼요. 갖고 있지만 아직 쓰지 않은 사람은 나에게 새 것을 받아야 해요. 연락처, 채팅, 기록은 그대로예요.';
 
   @override
   String get settingsReset => '재설정';
@@ -5063,10 +5274,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLinkCopied => '링크 복사됨';
 
   @override
-  String get settingsTheOfflineMapIn => '도구의 오프라인 지도는 Natural Earth(퍼블릭 도메인)로 그렸어요. 지명은 GeoNames(geonames.org)의 것이고 CC BY 4.0으로 제공돼요.';
+  String get settingsTheOfflineMapIn =>
+      '도구의 오프라인 지도는 Natural Earth(퍼블릭 도메인)로 그렸어요. 지명은 GeoNames(geonames.org)의 것이고 CC BY 4.0으로 제공돼요.';
 
   @override
-  String get settingsNotIndependentlyAuditedPre => '독립 감사를 받지 않았어요. 알파 버전: 테스트에는 좋지만, 위험이 큰 용도에는 아직 이르러요.';
+  String get settingsNotIndependentlyAuditedPre =>
+      '독립 감사를 받지 않았어요. 알파 버전: 테스트에는 좋지만, 위험이 큰 용도에는 아직 이르러요.';
 
   @override
   String get settingsFollowTitle => 'GnosiWorks(개발자) 팔로우';
@@ -5122,10 +5335,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolsTheFirstMinute => '쓸모 있어요.';
 
   @override
-  String get toolsEverythingHereHappensOn => '여기서 하는 모든 일은 이 휴대폰 안에서 일어나요. 아무것도 업로드되지 않고, 다른 사람이 Kryfo를 쓸 필요도 없어요.';
+  String get toolsEverythingHereHappensOn =>
+      '여기서 하는 모든 일은 이 휴대폰 안에서 일어나요. 아무것도 업로드되지 않고, 다른 사람이 Kryfo를 쓸 필요도 없어요.';
 
   @override
-  String get toolsEverythingHereHappensOnDesk => '여기서 하는 모든 일은 이 컴퓨터 안에서 일어나요. 아무것도 업로드되지 않고, 다른 사람이 Kryfo를 쓸 필요도 없어요.';
+  String get toolsEverythingHereHappensOnDesk =>
+      '여기서 하는 모든 일은 이 컴퓨터 안에서 일어나요. 아무것도 업로드되지 않고, 다른 사람이 Kryfo를 쓸 필요도 없어요.';
 
   @override
   String get toolsPhotoCleaner => '사진 정리';
@@ -5134,10 +5349,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolsRemovesHiddenInfo => '장소, 시간, 휴대폰 모델 같은 숨은 정보(메타데이터)를 지워요';
 
   @override
-  String get toolsPickAPhotoAnd => '사진이나 동영상을 고르면 무엇이 드러나는지 보여 주고, 한 번 눌러 전부 지울 수 있어요. 갤러리에서 Kryfo로 공유해도 돼요.';
+  String get toolsPickAPhotoAnd =>
+      '사진이나 동영상을 고르면 무엇이 드러나는지 보여 주고, 한 번 눌러 전부 지울 수 있어요. 갤러리에서 Kryfo로 공유해도 돼요.';
 
   @override
-  String get toolsPickAPhotoAndDesk => '사진이나 동영상을 고르면 무엇이 드러나는지 보여 주고, 한 번 클릭해 전부 지울 수 있어요. 여기에 끌어다 놓거나 붙여넣어도 돼요.';
+  String get toolsPickAPhotoAndDesk =>
+      '사진이나 동영상을 고르면 무엇이 드러나는지 보여 주고, 한 번 클릭해 전부 지울 수 있어요. 여기에 끌어다 놓거나 붙여넣어도 돼요.';
 
   @override
   String get toolsPickAPhoto => '사진 고르기';
@@ -5149,10 +5366,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get transportTransport => '전송';
 
   @override
-  String get transportNothingHereLeavesThe => '여기 있는 건 휴대폰 밖으로 나가지 않아요. 엔진이 다음에 무엇을 할지 정할 때 쓰는 바로 그 상태예요.';
+  String get transportNothingHereLeavesThe =>
+      '여기 있는 건 휴대폰 밖으로 나가지 않아요. 엔진이 다음에 무엇을 할지 정할 때 쓰는 바로 그 상태예요.';
 
   @override
-  String get transportNothingHereLeavesTheDesk => '여기 있는 건 컴퓨터 밖으로 나가지 않아요. 엔진이 다음에 무엇을 할지 정할 때 쓰는 바로 그 상태예요.';
+  String get transportNothingHereLeavesTheDesk =>
+      '여기 있는 건 컴퓨터 밖으로 나가지 않아요. 엔진이 다음에 무엇을 할지 정할 때 쓰는 바로 그 상태예요.';
 
   @override
   String get transportStayingAlive => '계속 실행';
@@ -5195,7 +5414,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String transportFails(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5232,10 +5452,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get transportWithNoContactsThe => '연락처가 없으면 앱이 어떤 릴레이 주소도 구독하지 않아서, 어떤 메시지도 나에게 올 수 없어요. 누군가의 코드를 스캔하면 해결돼요.';
+  String get transportWithNoContactsThe =>
+      '연락처가 없으면 앱이 어떤 릴레이 주소도 구독하지 않아서, 어떤 메시지도 나에게 올 수 없어요. 누군가의 코드를 스캔하면 해결돼요.';
 
   @override
-  String get transportWithNoContactsTheDesk => '연락처가 없으면 앱이 어떤 릴레이 주소도 구독하지 않아서, 어떤 메시지도 나에게 올 수 없어요. 누군가를 추가하면 해결돼요.';
+  String get transportWithNoContactsTheDesk =>
+      '연락처가 없으면 앱이 어떤 릴레이 주소도 구독하지 않아서, 어떤 메시지도 나에게 올 수 없어요. 누군가를 추가하면 해결돼요.';
 
   @override
   String get transportSendAnythingWaitingNow => '대기 중인 것 지금 보내기';
@@ -5442,9 +5664,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String transportDialsTimeouts(int dials, int timeouts) {
-    final intl.NumberFormat dialsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat dialsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String dialsString = dialsNumberFormat.format(dials);
-    final intl.NumberFormat timeoutsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat timeoutsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String timeoutsString = timeoutsNumberFormat.format(timeouts);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5497,7 +5721,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String vouchersVouchedBy(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5537,46 +5762,54 @@ class AppLocalizationsKo extends AppLocalizations {
   String get whyKryfoWhyKryfo => '왜 Kryfo인가요';
 
   @override
-  String get whyKryfoKryfoKreeFoGreek => 'Kryfo · 크리포 · 그리스어로 ‘숨겨진’.\n아무도 지켜보지 않도록 만든, 조용히 이야기하는 곳.';
+  String get whyKryfoKryfoKreeFoGreek =>
+      'Kryfo · 크리포 · 그리스어로 ‘숨겨진’.\n아무도 지켜보지 않도록 만든, 조용히 이야기하는 곳.';
 
   @override
   String get whyKryfoRoutedThroughTor => 'Tor를 거쳐요';
 
   @override
-  String get whyKryfoByDefaultEveryMessage => '기본으로 모든 메시지는 릴레이 사슬인 Tor를 거쳐 가요. 우리도, 내 네트워크도, 그 누구도 내가 누구와 이야기하는지, 어디에 있는지 볼 수 없어요.';
+  String get whyKryfoByDefaultEveryMessage =>
+      '기본으로 모든 메시지는 릴레이 사슬인 Tor를 거쳐 가요. 우리도, 내 네트워크도, 그 누구도 내가 누구와 이야기하는지, 어디에 있는지 볼 수 없어요.';
 
   @override
   String get whyKryfoEndToEndEncrypted => '종단 간 암호화';
 
   @override
-  String get whyKryfoMessagesAreSealedWith => '메시지는 나와 대화 상대만 가진 키로 봉해져요. 우리는 읽을 수 없어요.';
+  String get whyKryfoMessagesAreSealedWith =>
+      '메시지는 나와 대화 상대만 가진 키로 봉해져요. 우리는 읽을 수 없어요.';
 
   @override
   String get whyKryfoNoServersHoldingYour => '내 삶을 쥔 서버는 없어요';
 
   @override
-  String get whyKryfoNoAccountNoPhone => '계정도, 전화번호도, 채팅을 저장하는 중앙 서버도 없어요. 채팅은 이 휴대폰에 암호화되어 저장돼요.';
+  String get whyKryfoNoAccountNoPhone =>
+      '계정도, 전화번호도, 채팅을 저장하는 중앙 서버도 없어요. 채팅은 이 휴대폰에 암호화되어 저장돼요.';
 
   @override
-  String get whyKryfoNoAccountNoPhoneDesk => '계정도, 전화번호도, 채팅을 저장하는 중앙 서버도 없어요. 채팅은 이 컴퓨터에 암호화되어 저장돼요.';
+  String get whyKryfoNoAccountNoPhoneDesk =>
+      '계정도, 전화번호도, 채팅을 저장하는 중앙 서버도 없어요. 채팅은 이 컴퓨터에 암호화되어 저장돼요.';
 
   @override
   String get whyKryfoNothingLeaks => '아무것도 새지 않아요';
 
   @override
-  String get whyKryfoNoReceiptsTyping => '읽음 확인도 없고, 연락처 목록을 올리지도 않아요. 입력 중 표시는 대화 상대에게만, 서버를 거치지 않고 Tor로 바로 가요. 대부분의 앱은 메타데이터를 흘려요. Kryfo는 흘리지 않도록 만들었어요.';
+  String get whyKryfoNoReceiptsTyping =>
+      '읽음 확인도 없고, 연락처 목록을 올리지도 않아요. 입력 중 표시는 대화 상대에게만, 서버를 거치지 않고 Tor로 바로 가요. 대부분의 앱은 메타데이터를 흘려요. Kryfo는 흘리지 않도록 만들었어요.';
 
   @override
   String get whyKryfoVerifyItIsReally => '정말 그 사람인지 확인';
 
   @override
-  String get whyKryfoCompareASafetyNumber => '직접 만나거나 믿을 수 있는 경로로 안전 번호를 비교하면, 아무도 내 연락처인 척하고 있지 않다는 걸 알 수 있어요.';
+  String get whyKryfoCompareASafetyNumber =>
+      '직접 만나거나 믿을 수 있는 경로로 안전 번호를 비교하면, 아무도 내 연락처인 척하고 있지 않다는 걸 알 수 있어요.';
 
   @override
   String get whyKryfoTheHonestPart => '솔직하게 말하면';
 
   @override
-  String get whyKryfoKryfoIsPreAlpha => 'Kryfo는 알파 버전이고 감사를 받지 않았어요. 암호는 진짜지만 아직 외부 전문가가 확인하지 않았으니, 내 안전이 걸린 곳에서는 아직 의지하지 마세요.';
+  String get whyKryfoKryfoIsPreAlpha =>
+      'Kryfo는 알파 버전이고 감사를 받지 않았어요. 암호는 진짜지만 아직 외부 전문가가 확인하지 않았으니, 내 안전이 걸린 곳에서는 아직 의지하지 마세요.';
 
   @override
   String get cleanerLocation => '위치';
@@ -5610,7 +5843,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String cleaner1OtherField(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5626,7 +5860,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String lockWordsTooShortAtLeast(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5638,13 +5873,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get lockWordsWeakWhoeverGetsThe => '약함. 파일을 손에 넣은 사람은 원하는 만큼 빠르게 추측할 수 있어요.';
+  String get lockWordsWeakWhoeverGetsThe =>
+      '약함. 파일을 손에 넣은 사람은 원하는 만큼 빠르게 추측할 수 있어요.';
 
   @override
   String get lockWordsFairLongerIsStronger => '보통. 길수록 강해요.';
 
   @override
-  String get lockWordsStrongFourRandomWords => '강함. 무작위 단어 네 개가 그럴듯한 단어 하나보다 강해요.';
+  String get lockWordsStrongFourRandomWords =>
+      '강함. 무작위 단어 네 개가 그럴듯한 단어 하나보다 강해요.';
 
   @override
   String photoStoryKm(Object m) {
@@ -5653,7 +5890,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String photoStory1Metre(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5719,10 +5957,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get photoStoryLocationHiddenByAndroid => 'Android가 위치를 숨겼어요';
 
   @override
-  String get photoStoryAndroidBlanksItWhen => '이 방법으로 사진을 고르면 Android가 위치를 지워요. 갤러리에서 Kryfo로 공유하면 남아 있는 경우가 많아요. 갤러리에 있는 사진에는 아직 있을 수 있어요.';
+  String get photoStoryAndroidBlanksItWhen =>
+      '이 방법으로 사진을 고르면 Android가 위치를 지워요. 갤러리에서 Kryfo로 공유하면 남아 있는 경우가 많아요. 갤러리에 있는 사진에는 아직 있을 수 있어요.';
 
   @override
-  String get photoStoryLocationBlankedByAndroid => '위치: Kryfo가 보기 전에 Android가 지움';
+  String get photoStoryLocationBlankedByAndroid =>
+      '위치: Kryfo가 보기 전에 Android가 지움';
 
   @override
   String photoStoryF(Object r) {
@@ -5787,7 +6027,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get photoStoryHiddenThumbnail => '숨은 미리보기 이미지';
 
   @override
-  String get photoStoryASmallCopyOf => '파일 안에 있는 사진의 작은 사본이에요. 잘라 낸 부분이 보일 수 있어요';
+  String get photoStoryASmallCopyOf =>
+      '파일 안에 있는 사진의 작은 사본이에요. 잘라 낸 부분이 보일 수 있어요';
 
   @override
   String get photoStoryMakerNotes => '제조사 메모';
@@ -5845,7 +6086,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String photoStoryDataAfterTheEnd(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5873,7 +6115,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String photoStoryCameraSettingsFlashFocus(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5886,7 +6129,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String photoStory1MoreField(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6000,7 +6244,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String vouchTextAndOtherYouKnow(Object names, Object names2, int rest) {
-    final intl.NumberFormat restNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat restNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String restString = restNumberFormat.format(rest);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6030,13 +6276,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bootFailedKryfoCouldNotStart => 'Kryfo를 시작할 수 없어요';
 
   @override
-  String get bootFailedThisIsAFault => '이 기기의 문제이고, 네트워크 문제가 아니에요. Tor와는 관계없어요.';
+  String get bootFailedThisIsAFault =>
+      '이 기기의 문제이고, 네트워크 문제가 아니에요. Tor와는 관계없어요.';
 
   @override
-  String get bootFailedKeysDidNotAnswer => '휴대폰의 키 저장소가 응답하지 않아요. Kryfo를 닫았다가 다시 열면 보통 해결돼요.';
+  String get bootFailedKeysDidNotAnswer =>
+      '휴대폰의 키 저장소가 응답하지 않아요. Kryfo를 닫았다가 다시 열면 보통 해결돼요.';
 
   @override
-  String get bootFailedKeysDidNotAnswerDesk => '이 컴퓨터의 키 저장소가 응답하지 않아요. Kryfo를 닫았다가 다시 열면 보통 해결돼요.';
+  String get bootFailedKeysDidNotAnswerDesk =>
+      '이 컴퓨터의 키 저장소가 응답하지 않아요. Kryfo를 닫았다가 다시 열면 보통 해결돼요.';
 
   @override
   String get bootFailedCloseAndReopen => 'Kryfo 닫았다가 다시 열기';
@@ -6054,10 +6303,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bootFailedStartFreshTitle => '처음부터 시작할까요?';
 
   @override
-  String get bootFailedStartFreshLine => 'Kryfo가 이 휴대폰에 보관한 모든 것이 삭제돼요. 채팅, 연락처, 미디어, 숨긴 채팅, 내 세 단어까지요. 다른 곳에 저장한 백업 파일은 건드리지 않아요.';
+  String get bootFailedStartFreshLine =>
+      'Kryfo가 이 휴대폰에 보관한 모든 것이 삭제돼요. 채팅, 연락처, 미디어, 숨긴 채팅, 내 세 단어까지요. 다른 곳에 저장한 백업 파일은 건드리지 않아요.';
 
   @override
-  String get bootFailedStartFreshLineDesk => 'Kryfo가 이 컴퓨터에 보관한 모든 것이 삭제돼요. 채팅, 연락처, 미디어, 숨긴 채팅, 내 세 단어까지요. 다른 곳에 저장한 백업 파일은 건드리지 않아요.';
+  String get bootFailedStartFreshLineDesk =>
+      'Kryfo가 이 컴퓨터에 보관한 모든 것이 삭제돼요. 채팅, 연락처, 미디어, 숨긴 채팅, 내 세 단어까지요. 다른 곳에 저장한 백업 파일은 건드리지 않아요.';
 
   @override
   String get bootFailedStartFreshNext => '계속';
@@ -6069,7 +6320,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bootFailedStartFreshSureDesk => '이 컴퓨터의 모든 것을 삭제할까요?';
 
   @override
-  String get bootFailedStartFreshSureLine => '되돌릴 수 없어요. Kryfo가 닫혔다가 새로 설치한 상태로 다시 열려요.';
+  String get bootFailedStartFreshSureLine =>
+      '되돌릴 수 없어요. Kryfo가 닫혔다가 새로 설치한 상태로 다시 열려요.';
 
   @override
   String get bootFailedStartFreshYes => '삭제하고 처음부터 시작';
@@ -6129,7 +6381,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String kryfoLinkTextClosesInUpTo(int cap, Object time) {
-    final intl.NumberFormat capNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat capNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String capString = capNumberFormat.format(cap);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6144,7 +6398,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get kryfoLinkTextJoin2 => '들어가기';
 
   @override
-  String get kryfoLinkTextYouJoinUnderA => '이 방만을 위해 만든 키로 들어가요. 방 안의 누구도 내 세 단어를 볼 수 없어요.';
+  String get kryfoLinkTextYouJoinUnderA =>
+      '이 방만을 위해 만든 키로 들어가요. 방 안의 누구도 내 세 단어를 볼 수 없어요.';
 
   @override
   String get linkStubFetchedOverTorBy => 'Tor로 가져옴 · 내 기기에서';
@@ -6219,22 +6474,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get motionReadyToChat => '채팅할 수 있어요';
 
   @override
-  String get motionTorIsStartingIn => 'Tor가 백그라운드에서 시작하고 있어요. 연결이 생기면서 이 그림에 불이 켜져요.';
+  String get motionTorIsStartingIn =>
+      'Tor가 백그라운드에서 시작하고 있어요. 연결이 생기면서 이 그림에 불이 켜져요.';
 
   @override
   String get motionMakingAFreshRoute => '익명 릴레이를 거치는 새 경로를 만드는 중이에요.';
 
   @override
-  String get motionBouncingThroughRelaysSo => '릴레이를 거쳐 다니기 때문에 아무도 나까지 거슬러 올 수 없어요.';
+  String get motionBouncingThroughRelaysSo =>
+      '릴레이를 거쳐 다니기 때문에 아무도 나까지 거슬러 올 수 없어요.';
 
   @override
-  String get motionTellingTheNetworkYou => '어디 있는지는 밝히지 않고, 온라인이라는 걸 네트워크에 알리는 중이에요.';
+  String get motionTellingTheNetworkYou =>
+      '어디 있는지는 밝히지 않고, 온라인이라는 걸 네트워크에 알리는 중이에요.';
 
   @override
-  String get motionYourIpIsHidden => '내 IP는 숨겨져 있어요. 내 Kryfo를 아는 사람만 나에게 연락할 수 있어요.';
+  String get motionYourIpIsHidden =>
+      '내 IP는 숨겨져 있어요. 내 Kryfo를 아는 사람만 나에게 연락할 수 있어요.';
 
   @override
-  String get motionAddressFinishing => '메시지는 이미 Tor로 나가요. 비공개 주소는 백그라운드에서 마무리돼요.';
+  String get motionAddressFinishing =>
+      '메시지는 이미 Tor로 나가요. 비공개 주소는 백그라운드에서 마무리돼요.';
 
   @override
   String get motionBuilding2 => '구축 중';
@@ -6263,7 +6523,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get motion3Hops => '3홉';
 
   @override
-  String get movedStripThisKryfoHasMoved => '이 Kryfo는 다른 기기로 옮겨졌어요. 여기서 보낸 건 아무에게도 닿지 않아요.';
+  String get movedStripThisKryfoHasMoved =>
+      '이 Kryfo는 다른 기기로 옮겨졌어요. 여기서 보낸 건 아무에게도 닿지 않아요.';
 
   @override
   String get navBarChats => '채팅';
@@ -6331,7 +6592,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get pinsNothingPinnedHereYet => '아직 고정된 게 없어요. 메시지를 길게 누르고 고정을 고르면, 채팅의 모두를 위해 여기에 놓여요.';
+  String get pinsNothingPinnedHereYet =>
+      '아직 고정된 게 없어요. 메시지를 길게 누르고 고정을 고르면, 채팅의 모두를 위해 여기에 놓여요.';
 
   @override
   String get pinsJump => '이동';
@@ -6484,7 +6746,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restoreChooseHiddenPin => '이 백업에는 숨긴 채팅이 있어요. 숨긴 채팅 PIN을 정해 주세요.';
 
   @override
-  String get restoreHiddenLockFirst => '숨긴 채팅에는 앱 잠금이 필요해요. 그래서 먼저 Kryfo 전용 PIN을 정해요.';
+  String get restoreHiddenLockFirst =>
+      '숨긴 채팅에는 앱 잠금이 필요해요. 그래서 먼저 Kryfo 전용 PIN을 정해요.';
 
   @override
   String get profileIdentity => '신원';
@@ -6500,9 +6763,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String avatarPickerOption(String what, int n, int count) {
-    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String nString = nNumberFormat.format(n);
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     return '$what, $countString개 중 $nString번째';
@@ -6633,7 +6899,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesPasteABridge => '브리지 붙여넣기';
 
   @override
-  String get bridgesKryfoCanAskThe => 'Kryfo가 Tor 프로젝트에 브리지를 요청해서 차단을 우회할 수 있어요.';
+  String get bridgesKryfoCanAskThe =>
+      'Kryfo가 Tor 프로젝트에 브리지를 요청해서 차단을 우회할 수 있어요.';
 
   @override
   String get bridgesNotNeededRightNow => '지금은 필요 없어요';
@@ -6680,7 +6947,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesLookingForAVolunteer => '자원봉사자 찾는 중';
 
   @override
-  String get bridgesFastestWhereTorIsnt => 'Tor가 막히지 않은 곳에서 가장 빨라요. Kryfo는 Tor 밖으로는 절대 연결하지 않아요.';
+  String get bridgesFastestWhereTorIsnt =>
+      'Tor가 막히지 않은 곳에서 가장 빨라요. Kryfo는 Tor 밖으로는 절대 연결하지 않아요.';
 
   @override
   String get transportBridgePhase => '단계';
@@ -6698,7 +6966,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesBuiltIn => '기본';
 
   @override
-  String get bridgesPasteOrScanALineDesk => 'Tor 프로젝트나 믿을 수 있는 사람에게 받은 줄을 붙여넣으세요.';
+  String get bridgesPasteOrScanALineDesk =>
+      'Tor 프로젝트나 믿을 수 있는 사람에게 받은 줄을 붙여넣으세요.';
 
   @override
   String get bridgesDetails => '자세히';
@@ -6710,16 +6979,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesYourBridgeCouldNot => '브리지를 시작할 수 없어요';
 
   @override
-  String get bridgesKryfoStaysOfflineRather => 'Kryfo는 브리지 없이 연결하느니 오프라인으로 있어요.';
+  String get bridgesKryfoStaysOfflineRather =>
+      'Kryfo는 브리지 없이 연결하느니 오프라인으로 있어요.';
 
   @override
   String get bridgesSignInToThisWifi => '이 Wi-Fi에 로그인';
 
   @override
-  String get bridgesThisNetworkWantsA => '이 네트워크는 먼저 로그인해야 해요. 로그인하면 Kryfo가 연결해요.';
+  String get bridgesThisNetworkWantsA =>
+      '이 네트워크는 먼저 로그인해야 해요. 로그인하면 Kryfo가 연결해요.';
 
   @override
-  String get bridgesThisNetworkWantsADesk => '이 네트워크는 먼저 로그인해야 해요. 브라우저에서 로그인하거나 컴퓨터의 네트워크 연결을 확인하세요. 로그인하면 Kryfo가 연결해요.';
+  String get bridgesThisNetworkWantsADesk =>
+      '이 네트워크는 먼저 로그인해야 해요. 브라우저에서 로그인하거나 컴퓨터의 네트워크 연결을 확인하세요. 로그인하면 Kryfo가 연결해요.';
 
   @override
   String get bridgesWaitingForWifiSignIn => 'Wi-Fi 로그인 기다리는 중';
@@ -6757,19 +7029,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesInUse => '사용 중';
 
   @override
-  String get bridgesPasteTheLineThey => '브리지 줄을 붙여넣거나 코드를 스캔하세요. 줄은 Tor 프로젝트나 아는 사람에게 받으세요.';
+  String get bridgesPasteTheLineThey =>
+      '브리지 줄을 붙여넣거나 코드를 스캔하세요. 줄은 Tor 프로젝트나 아는 사람에게 받으세요.';
 
   @override
   String get bridgesYouReOnAMode => '지금 모드는 Tor를 쓰지 않아요. 다시 바꾸면 이 설정이 적용돼요.';
 
   @override
-  String get bridgesPasteOrScanALine => 'Tor 프로젝트나 믿을 수 있는 사람에게 받은 줄을 붙여넣거나 스캔하세요.';
+  String get bridgesPasteOrScanALine =>
+      'Tor 프로젝트나 믿을 수 있는 사람에게 받은 줄을 붙여넣거나 스캔하세요.';
 
   @override
   String get bridgesNothingYet => '아직 없음';
 
   @override
-  String get torBootSplashIfTorIsBlocked => '있는 곳에서 Tor가 막혀 있거나 감시당하고 있다면 Kryfo는 브리지를 통해 시작할 수 있어요.';
+  String get torBootSplashIfTorIsBlocked =>
+      '있는 곳에서 Tor가 막혀 있거나 감시당하고 있다면 Kryfo는 브리지를 통해 시작할 수 있어요.';
 
   @override
   String get bridgesScanACode => '코드 스캔';
@@ -6796,7 +7071,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get torBootSplashStartThroughABridge => '브리지로 시작';
 
   @override
-  String get torBootSplashNeverTriesTorPlainly => '여기서 Kryfo는 Tor에 그대로 연결하지 않아요. 되는 브리지를 찾거나, 다음 단계에서 직접 고를 수 있어요.';
+  String get torBootSplashNeverTriesTorPlainly =>
+      '여기서 Kryfo는 Tor에 그대로 연결하지 않아요. 되는 브리지를 찾거나, 다음 단계에서 직접 고를 수 있어요.';
 
   @override
   String get bridgesTryingAnotherWay => '다른 방법 시도 중…';
@@ -6805,7 +7081,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesFindingAWayIn => '연결할 방법 찾는 중…';
 
   @override
-  String get bridgesGoesThroughAVolunteer => '자원봉사자의 컴퓨터를 거쳐요. 막기 어렵지만 시작이 느려요.';
+  String get bridgesGoesThroughAVolunteer =>
+      '자원봉사자의 컴퓨터를 거쳐요. 막기 어렵지만 시작이 느려요.';
 
   @override
   String get bridgesTorSeemsBlocked => '이 네트워크에서 Tor가 막힌 것 같아요';
@@ -6815,7 +7092,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String bridgesKryfoCouldNotRead(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6848,7 +7126,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesNotNow => '나중에';
 
   @override
-  String get bridgesObfs4BridgesThatCome => 'Kryfo에 들어 있는 브리지예요(obfs4). 빨리 시도할 수 있지만 자주 막혀요.';
+  String get bridgesObfs4BridgesThatCome =>
+      'Kryfo에 들어 있는 브리지예요(obfs4). 빨리 시도할 수 있지만 자주 막혀요.';
 
   @override
   String get bridgesYourNetworkMayBe => '네트워크가 제한되어 있을 수 있어요';
@@ -6860,7 +7139,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesSavedLines => '저장된 줄';
 
   @override
-  String get bridgesPasteTheLineTheyDesk => '브리지 줄을 붙여넣으세요. 줄은 Tor 프로젝트나 아는 사람에게 받으세요.';
+  String get bridgesPasteTheLineTheyDesk =>
+      '브리지 줄을 붙여넣으세요. 줄은 Tor 프로젝트나 아는 사람에게 받으세요.';
 
   @override
   String get bridgesPastedLower => '붙여넣음';
@@ -6873,7 +7153,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String bridgesUseTheseBridges(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6897,22 +7178,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesThisLineIsTooLong => '이 줄은 너무 길어서 Tor가 쓸 수 없어요.';
 
   @override
-  String get bridgesAutomaticFindsAWay => 'Tor가 막히면 자동이 알아서 방법을 찾아요. 브리지를 찾으려고 Kryfo가 Tor 프로젝트에 물어볼 수 있어요. 동의할 때만요.';
+  String get bridgesAutomaticFindsAWay =>
+      'Tor가 막히면 자동이 알아서 방법을 찾아요. 브리지를 찾으려고 Kryfo가 Tor 프로젝트에 물어볼 수 있어요. 동의할 때만요.';
 
   @override
   String get bridgesFromTheTorProjectLower => 'Tor 프로젝트에서 받음';
 
   @override
-  String get bridgesBridgesGoDeadWithout => '브리지는 예고 없이 작동을 멈출 수 있어요. 자동이 다른 방법을 찾을 수 있어요.';
+  String get bridgesBridgesGoDeadWithout =>
+      '브리지는 예고 없이 작동을 멈출 수 있어요. 자동이 다른 방법을 찾을 수 있어요.';
 
   @override
-  String get bridgesWhenTorIsBlockedAutomatic => 'Tor가 막히면 자동이 내 나라에서 되는 방법을 Tor 프로젝트에 물어봐요.';
+  String get bridgesWhenTorIsBlockedAutomatic =>
+      'Tor가 막히면 자동이 내 나라에서 되는 방법을 Tor 프로젝트에 물어봐요.';
 
   @override
-  String get bridgesPlainAdvice => 'Kryfo가 브리지를 자동으로 골라요. Snowflake와 WebTunnel은 대부분의 곳에서 작동해요. 하나가 연결되지 않으면 다른 것을 시도하거나, Tor 프로젝트에서 비공개 브리지를 받거나, 친구에게 브리지 줄을 부탁하세요.';
+  String get bridgesPlainAdvice =>
+      'Kryfo가 브리지를 자동으로 골라요. Snowflake와 WebTunnel은 대부분의 곳에서 작동해요. 하나가 연결되지 않으면 다른 것을 시도하거나, Tor 프로젝트에서 비공개 브리지를 받거나, 친구에게 브리지 줄을 부탁하세요.';
 
   @override
-  String get bridgesPrivateHint => '자동으로 연결되지 않나요? Tor 프로젝트에서 비공개 브리지를 받아 아래에 붙여넣으세요.';
+  String get bridgesPrivateHint =>
+      '자동으로 연결되지 않나요? Tor 프로젝트에서 비공개 브리지를 받아 아래에 붙여넣으세요.';
 
   @override
   String get bridgesPrivateWebsite => '웹사이트';
@@ -7016,7 +7302,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get androidChannelName => '연결 유지';
 
   @override
-  String get androidChannelDescription => 'Kryfo를 닫아도 암호화된 메시지가 도착하도록 연결을 유지해요. 이 기능을 끄면 메시지를 받지 못해요.';
+  String get androidChannelDescription =>
+      'Kryfo를 닫아도 암호화된 메시지가 도착하도록 연결을 유지해요. 이 기능을 끄면 메시지를 받지 못해요.';
 
   @override
   String get videoViewerPlay => '재생';
@@ -7252,10 +7539,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get searchIntroTitle => '내 채팅 검색';
 
   @override
-  String get searchIntroLine => '이름, 단어, 사진, 파일, 링크를 찾을 수 있어요. 검색은 이 휴대폰에서 이루어지고 어디에도 아무것도 보내지 않아요.';
+  String get searchIntroLine =>
+      '이름, 단어, 사진, 파일, 링크를 찾을 수 있어요. 검색은 이 휴대폰에서 이루어지고 어디에도 아무것도 보내지 않아요.';
 
   @override
-  String get searchIntroLineDesk => '이름, 단어, 사진, 파일, 링크를 찾을 수 있어요. 검색은 이 컴퓨터에서 이루어지고 어디에도 아무것도 보내지 않아요.';
+  String get searchIntroLineDesk =>
+      '이름, 단어, 사진, 파일, 링크를 찾을 수 있어요. 검색은 이 컴퓨터에서 이루어지고 어디에도 아무것도 보내지 않아요.';
 
   @override
   String get searchNothing => '결과 없음';
@@ -7306,7 +7595,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleNameInSearch => '검색에 보일 이름';
 
   @override
-  String get handleNameInSearchLine => '선택 사항이에요. 누군가 검색하면 사용자 이름 옆에 표시돼요. 누구나 이 사용자 이름을 찾아 나에게 메시지를 보낼 수 있어요.';
+  String get handleNameInSearchLine =>
+      '선택 사항이에요. 누군가 검색하면 사용자 이름 옆에 표시돼요. 누구나 이 사용자 이름을 찾아 나에게 메시지를 보낼 수 있어요.';
 
   @override
   String get handleNameHint => '내 이름, 또는 비워 두기';
@@ -7326,10 +7616,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleRegistryFailed => '등록 서버에 연결할 수 없어요.\n잠시 후 다시 시도해 주세요.';
 
   @override
-  String get handleStillReaching => '아직 등록 서버에 연결하는 중이에요.\nTor를 거치면 시간이 좀 걸릴 수 있어요.';
+  String get handleStillReaching =>
+      '아직 등록 서버에 연결하는 중이에요.\nTor를 거치면 시간이 좀 걸릴 수 있어요.';
 
   @override
-  String get handleSearchNeedsTor => '사용자 이름 검색에는 Tor가 필요해요. 그동안 QR이나 링크로 추가하세요.';
+  String get handleSearchNeedsTor =>
+      '사용자 이름 검색에는 Tor가 필요해요. 그동안 QR이나 링크로 추가하세요.';
 
   @override
   String get handleNeedsTor => '사용자 이름은 Tor를 거쳐요.\nTor가 연결되면 쓸 수 있어요.';
@@ -7341,7 +7633,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleRefusedFull => '등록 서버가 거절했어요: 지금은 가득 찼어요.';
 
   @override
-  String get handleRefusedOlder => '등록 서버가 거절했어요: 이미 더 최근 변경이 있어요.\n시계를 확인하고 다시 시도해 주세요.';
+  String get handleRefusedOlder =>
+      '등록 서버가 거절했어요: 이미 더 최근 변경이 있어요.\n시계를 확인하고 다시 시도해 주세요.';
 
   @override
   String get handleRefusedBadInvite => '등록 서버가 거절했어요: 초대를 읽을 수 없어요.';
@@ -7350,7 +7643,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleRefusedNotYourInvite => '등록 서버가 거절했어요: 내 키로 만든 초대가 아니에요.';
 
   @override
-  String get handleRefusedUpdate => '등록 서버가 거절했어요: 이 Kryfo 버전은 너무 오래됐어요.\n사용자 이름을 쓰려면 Kryfo를 업데이트하세요.';
+  String get handleRefusedUpdate =>
+      '등록 서버가 거절했어요: 이 Kryfo 버전은 너무 오래됐어요.\n사용자 이름을 쓰려면 Kryfo를 업데이트하세요.';
 
   @override
   String get handleRefused => '등록 서버가 거절했어요.';
@@ -7419,16 +7713,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockFingerAfterPin => '지문을 다시 쓰려면 PIN을 한 번 입력하세요.';
 
   @override
-  String get lockFingerLockedOut => '지문 시도가 너무 많았어요. PIN을 쓰거나, 휴대폰 자체 화면 잠금으로 한 번 잠금 해제하면 다시 지문을 쓸 수 있어요.';
+  String get lockFingerLockedOut =>
+      '지문 시도가 너무 많았어요. PIN을 쓰거나, 휴대폰 자체 화면 잠금으로 한 번 잠금 해제하면 다시 지문을 쓸 수 있어요.';
 
   @override
-  String get lockFingerRefused => '휴대폰이 Kryfo의 지문 잠금 해제를 유지하지 못해서 꺼 두었어요. PIN은 그대로 쓸 수 있어요.';
+  String get lockFingerRefused =>
+      '휴대폰이 Kryfo의 지문 잠금 해제를 유지하지 못해서 꺼 두었어요. PIN은 그대로 쓸 수 있어요.';
 
   @override
   String get lockFingerTryAgain => '방금 휴대폰이 바빴어요. 지문을 다시 시도하거나 PIN을 쓰세요.';
 
   @override
-  String get pinsFingerRefused => '휴대폰이 Kryfo의 지문 잠금 해제를 켜지 못했어요. PIN은 그대로 쓸 수 있어요.';
+  String get pinsFingerRefused =>
+      '휴대폰이 Kryfo의 지문 잠금 해제를 켜지 못했어요. PIN은 그대로 쓸 수 있어요.';
 
   @override
   String get pinsAdvanced => '고급 보호';
@@ -7461,10 +7758,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinsTheDecoyGoes => '위장 PIN이 여는 빈 Kryfo도 함께 사라져요.';
 
   @override
-  String get pinsTurnOffWithDecoy => '모든 PIN이 사라지고, 위장과 그 Kryfo, 숨긴 채팅도 함께 사라져요. 내 휴대폰을 손에 쥔 누구나 나로서 Kryfo를 열 수 있어요.';
+  String get pinsTurnOffWithDecoy =>
+      '모든 PIN이 사라지고, 위장과 그 Kryfo, 숨긴 채팅도 함께 사라져요. 내 휴대폰을 손에 쥔 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
-  String get pinsTurnOffWithDecoyDesk => '모든 PIN이 사라지고, 위장과 그 Kryfo, 숨긴 채팅도 함께 사라져요. 내 컴퓨터 앞에 있는 누구나 나로서 Kryfo를 열 수 있어요.';
+  String get pinsTurnOffWithDecoyDesk =>
+      '모든 PIN이 사라지고, 위장과 그 Kryfo, 숨긴 채팅도 함께 사라져요. 내 컴퓨터 앞에 있는 누구나 나로서 Kryfo를 열 수 있어요.';
 
   @override
   String get pinsHowThisWorks => '작동 방식';
@@ -7479,10 +7778,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowWipeTitle => '삭제 PIN';
 
   @override
-  String get flowWipe1 => '잠금 화면에서 PIN 대신 입력하면 이 휴대폰에서 Kryfo를 완전히 지우고 닫아요. 지켜보는 사람에게는 앱이 그냥 멈춘 것처럼 보여요.';
+  String get flowWipe1 =>
+      '잠금 화면에서 PIN 대신 입력하면 이 휴대폰에서 Kryfo를 완전히 지우고 닫아요. 지켜보는 사람에게는 앱이 그냥 멈춘 것처럼 보여요.';
 
   @override
-  String get flowWipe1Desk => '잠금 화면에서 PIN 대신 입력하면 이 컴퓨터에서 Kryfo를 완전히 지우고 닫아요. 지켜보는 사람에게는 앱이 그냥 멈춘 것처럼 보여요.';
+  String get flowWipe1Desk =>
+      '잠금 화면에서 PIN 대신 입력하면 이 컴퓨터에서 Kryfo를 완전히 지우고 닫아요. 지켜보는 사람에게는 앱이 그냥 멈춘 것처럼 보여요.';
 
   @override
   String get flowWipe2 => '모든 채팅과 내 신원, 위장이 있다면 그것까지 함께 지워져요.';
@@ -7503,16 +7804,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowDecoy1 => '방금 설치한 것 같은 빈 Kryfo를 열어요.';
 
   @override
-  String get flowDecoyFinger => '위장 PIN이 설정된 동안 이 앱은 PIN으로만 열려요. 위장에서 지문을 켜 두면, 지문은 위장만 열고 이 앱은 절대 열지 않아요.';
+  String get flowDecoyFinger =>
+      '위장 PIN이 설정된 동안 이 앱은 PIN으로만 열려요. 위장에서 지문을 켜 두면, 지문은 위장만 열고 이 앱은 절대 열지 않아요.';
 
   @override
   String get flowDecoyDigits => 'PIN과 같은 자릿수를 쓰세요. 지켜보는 사람이 점 개수를 셀 수 있으니까요.';
 
   @override
-  String get flowDecoyShade => '이미 알림창에 있던 알림은 이미 보였어요. 위장이 열려 있는 동안에는 새 알림이 나타나지 않아요.';
+  String get flowDecoyShade =>
+      '이미 알림창에 있던 알림은 이미 보였어요. 위장이 열려 있는 동안에는 새 알림이 나타나지 않아요.';
 
   @override
-  String get flowDecoyShadeDesk => '이미 화면에 있던 알림은 이미 보였어요. 위장이 열려 있는 동안에는 새 알림이 나타나지 않아요.';
+  String get flowDecoyShadeDesk =>
+      '이미 화면에 있던 알림은 이미 보였어요. 위장이 열려 있는 동안에는 새 알림이 나타나지 않아요.';
 
   @override
   String get flowDecoyChoose => '위장 PIN 정하기';
@@ -7521,19 +7825,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowDecoyDone => '위장 PIN 설정됨';
 
   @override
-  String get flowDecoyDoneLine => '잠금 화면에서 입력하면 빈 Kryfo가 열려요. 나오려면 다른 앱으로 전환한 뒤 PIN을 입력하세요.';
+  String get flowDecoyDoneLine =>
+      '잠금 화면에서 입력하면 빈 Kryfo가 열려요. 나오려면 다른 앱으로 전환한 뒤 PIN을 입력하세요.';
 
   @override
-  String get flowLaw => '어떤 나라에서는 휴대폰 잠금 해제를 거부하거나 당국에 데이터를 숨기는 것 자체가 범죄예요. 가는 곳의 법을 알아 두세요.';
+  String get flowLaw =>
+      '어떤 나라에서는 휴대폰 잠금 해제를 거부하거나 당국에 데이터를 숨기는 것 자체가 범죄예요. 가는 곳의 법을 알아 두세요.';
 
   @override
-  String get flowLawDesk => '어떤 나라에서는 기기 잠금 해제를 거부하거나 당국에 데이터를 숨기는 것 자체가 범죄예요. 가는 곳의 법을 알아 두세요.';
+  String get flowLawDesk =>
+      '어떤 나라에서는 기기 잠금 해제를 거부하거나 당국에 데이터를 숨기는 것 자체가 범죄예요. 가는 곳의 법을 알아 두세요.';
 
   @override
-  String get howWipe => '잠금 화면에서 삭제 PIN을 입력하면 모든 채팅, 내 신원, 위장을 완전히 지운 뒤 Kryfo를 닫아요. 잘못 입력해서 키패드가 잠시 멈춰 있는 동안에도 작동해요.';
+  String get howWipe =>
+      '잠금 화면에서 삭제 PIN을 입력하면 모든 채팅, 내 신원, 위장을 완전히 지운 뒤 Kryfo를 닫아요. 잘못 입력해서 키패드가 잠시 멈춰 있는 동안에도 작동해요.';
 
   @override
-  String get howDecoy => '위장 PIN은 자기만의 세 단어를 가진 두 번째 빈 Kryfo를 열어요. 진짜 Kryfo로 오는 메시지는 뒤에서 조용히 계속 와요. 위장에서 나오려면 다른 앱으로 전환한 뒤 PIN을 입력하세요.';
+  String get howDecoy =>
+      '위장 PIN은 자기만의 세 단어를 가진 두 번째 빈 Kryfo를 열어요. 진짜 Kryfo로 오는 메시지는 뒤에서 조용히 계속 와요. 위장에서 나오려면 다른 앱으로 전환한 뒤 PIN을 입력하세요.';
 
   @override
   String get flowNotSet => '설정할 수 없었어요. 다시 시도해 주세요.';
@@ -7542,7 +7851,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinsHiddenChats => '숨긴 채팅';
 
   @override
-  String get pinsHiddenLine => '고른 채팅은 숨긴 채팅 PIN을 입력할 때까지 보이지 않아요. 목록에도, 검색에도 없고, 알림도 없어요.';
+  String get pinsHiddenLine =>
+      '고른 채팅은 숨긴 채팅 PIN을 입력할 때까지 보이지 않아요. 목록에도, 검색에도 없고, 알림도 없어요.';
 
   @override
   String get pinsSetUp => '설정';
@@ -7560,25 +7870,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinsRemoveHiddenTitle => '숨긴 채팅을 해제할까요?';
 
   @override
-  String get pinsRemoveHiddenLine => '채팅이 채팅 목록으로 돌아오고, 숨긴 채팅 PIN으로는 더 이상 아무것도 열리지 않아요.';
+  String get pinsRemoveHiddenLine =>
+      '채팅이 채팅 목록으로 돌아오고, 숨긴 채팅 PIN으로는 더 이상 아무것도 열리지 않아요.';
 
   @override
-  String get pinsTurnOffHiddenFirst => '숨긴 채팅에는 앱 잠금이 필요해요. 먼저 숨긴 채팅을 해제하면 채팅 목록으로 돌아와요.';
+  String get pinsTurnOffHiddenFirst =>
+      '숨긴 채팅에는 앱 잠금이 필요해요. 먼저 숨긴 채팅을 해제하면 채팅 목록으로 돌아와요.';
 
   @override
   String get flowVaultTitle => '숨긴 채팅';
 
   @override
-  String get flowVault1 => '숨길 채팅과 그룹을 고르세요. 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅 PIN은 숨긴 채팅까지 모두 열어요.';
+  String get flowVault1 =>
+      '숨길 채팅과 그룹을 고르세요. 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅 PIN은 숨긴 채팅까지 모두 열어요.';
 
   @override
-  String get flowVault2 => '보이지 않는 동안에는 알림도 배지도 없어요. 메시지는 계속 오고, 숨긴 채팅 PIN을 입력할 때까지 봉해진 채 기다려요.';
+  String get flowVault2 =>
+      '보이지 않는 동안에는 알림도 배지도 없어요. 메시지는 계속 오고, 숨긴 채팅 PIN을 입력할 때까지 봉해진 채 기다려요.';
 
   @override
   String get flowVaultFinger => '지문으로는 숨긴 채팅이 없는 Kryfo가 열려요.';
 
   @override
-  String get flowVaultDigits => '평소 PIN도 6자리 이상으로 하세요. 지켜보는 사람이 점 개수를 셀 수 있으니까요.';
+  String get flowVaultDigits =>
+      '평소 PIN도 6자리 이상으로 하세요. 지켜보는 사람이 점 개수를 셀 수 있으니까요.';
 
   @override
   String get flowVaultReplace => '이 휴대폰에 이미 있는 숨긴 채팅은 바뀌어요.';
@@ -7608,11 +7923,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultPickTitle => '숨길 채팅 고르기';
 
   @override
-  String get flowVaultPickLine => '고른 채팅은 지금 채팅 목록에서 빠져요. 숨긴 채팅 PIN을 입력하면 다시 보여요.';
+  String get flowVaultPickLine =>
+      '고른 채팅은 지금 채팅 목록에서 빠져요. 숨긴 채팅 PIN을 입력하면 다시 보여요.';
 
   @override
   String flowVaultPickButton(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -7634,7 +7951,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowBackupFirst => '먼저 백업할까요?';
 
   @override
-  String get flowVaultBackupLine => '지금 만드는 백업에는 숨긴 채팅도 자체 암호 문구로 들어가요. 숨긴 채팅 PIN을 잊으면 되찾는 방법은 이것뿐이에요.';
+  String get flowVaultBackupLine =>
+      '지금 만드는 백업에는 숨긴 채팅도 자체 암호 문구로 들어가요. 숨긴 채팅 PIN을 잊으면 되찾는 방법은 이것뿐이에요.';
 
   @override
   String get flowVaultBackupNow => '백업하기';
@@ -7646,19 +7964,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultDone => '숨긴 채팅 설정됨';
 
   @override
-  String get flowVaultDoneLine => '보려면 잠금 화면에서 숨긴 채팅 PIN을 입력하세요. 다른 앱으로 전환하면 다시 보이지 않아요.';
+  String get flowVaultDoneLine =>
+      '보려면 잠금 화면에서 숨긴 채팅 PIN을 입력하세요. 다른 앱으로 전환하면 다시 보이지 않아요.';
 
   @override
   String get flowVaultChanged => '숨긴 채팅 PIN을 바꿨어요';
 
   @override
-  String get flowVaultChangedLine => '숨긴 채팅은 새 PIN으로 열려요. 이전 PIN으로는 이제 아무것도 열리지 않아요.';
+  String get flowVaultChangedLine =>
+      '숨긴 채팅은 새 PIN으로 열려요. 이전 PIN으로는 이제 아무것도 열리지 않아요.';
 
   @override
-  String get howVault => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN과 지문은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 휴대폰에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
+  String get howVault =>
+      '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN과 지문은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 휴대폰에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
-  String get howVaultDesk => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 컴퓨터에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
+  String get howVaultDesk =>
+      '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 컴퓨터에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
   String get chatHide => '채팅 숨기기';
@@ -7711,7 +8033,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devRowTitle => 'Marios · Kryfo 개발자';
 
   @override
-  String get devWelcome => '안녕하세요, Kryfo를 만드는 Marios예요. 버그, 아이디어, 질문, 뭐든 말해 주세요. 전부 읽어요.';
+  String get devWelcome =>
+      '안녕하세요, Kryfo를 만드는 Marios예요. 버그, 아이디어, 질문, 뭐든 말해 주세요. 전부 읽어요.';
 
   @override
   String get devPinned => 'Kryfo에 내장됨';
@@ -7720,7 +8043,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devAnonymous => '익명';
 
   @override
-  String get devAboutLine => 'Marios의 키는 Kryfo에 내장되어 있어요. 그의 모든 메시지를 이 키로 확인하기 때문에, 다른 누구도 그인 척 쓸 수 없어요.';
+  String get devAboutLine =>
+      'Marios의 키는 Kryfo에 내장되어 있어요. 그의 모든 메시지를 이 키로 확인하기 때문에, 다른 누구도 그인 척 쓸 수 없어요.';
 
   @override
   String get devKeyLabel => '그의 키';
@@ -7729,13 +8053,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devDeleteLine => '모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요.';
 
   @override
-  String get devDeleteLineAnon => '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요.';
+  String get devDeleteLineAnon =>
+      '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요.';
 
   @override
-  String get devDeleteLineBack => '모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
+  String get devDeleteLineBack =>
+      '모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
 
   @override
-  String get devDeleteLineAnonBack => '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
+  String get devDeleteLineAnonBack =>
+      '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
 
   @override
   String devDeleteNotTakenBack(int count) {
@@ -7755,7 +8082,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String supportWaiting(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -7781,7 +8109,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportEmpty => 'No one has written yet';
 
   @override
-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
+  String get supportEmptyLine =>
+      'Chats people start from the Marios row land here, not in requests.';
 
   @override
   String get supportMarkDone => 'Done';
@@ -7796,11 +8125,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportMenu => 'Inbox options';
 
   @override
-  String get supportDeleteLine => 'Every message in this chat goes from this phone. If they write again, it comes back here.';
+  String get supportDeleteLine =>
+      'Every message in this chat goes from this phone. If they write again, it comes back here.';
 
   @override
   String supportNotifNewChats(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -7814,7 +8145,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String supportNotifNewMessages(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -7833,7 +8165,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportChannelLine => 'Chats people start from the Marios row';
 
   @override
-  String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+  String get supportResetPinned =>
+      'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
 
   @override
   String get supportViaDev => 'Via developer chat';
@@ -7842,7 +8175,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportMoveAsk => 'Move your inbox chat with them into this chat?';
 
   @override
-  String get supportMoveLine => 'It leaves the inbox and shows in Chats. Keep apart leaves both as they are.';
+  String get supportMoveLine =>
+      'It leaves the inbox and shows in Chats. Keep apart leaves both as they are.';
 
   @override
   String get supportMove => 'Move';
@@ -7866,7 +8200,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportCopyDevCard => 'Copy my developer card';
 
   @override
-  String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
+  String get supportDevCardOff =>
+      'This card does not match the pinned one. Nothing was copied.';
 
   @override
   String get settingsWriteToMarios => 'Marios에게 쓰기';
@@ -7881,7 +8216,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenDevChatCell => '내가 쓰면';
 
   @override
-  String get seenDevChatLine => '쓰기 전까지는 아무것도 못 봐요. 쓴 뒤에는 내가 보낸 것과, 익명으로 쓰지 않는 한 내 세 단어를 봐요.';
+  String get seenDevChatLine =>
+      '쓰기 전까지는 아무것도 못 봐요. 쓴 뒤에는 내가 보낸 것과, 익명으로 쓰지 않는 한 내 세 단어를 봐요.';
 
   @override
   String get devWriteAnonymously => '익명으로 쓰기';
@@ -7893,13 +8229,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devWhoSeesWhat => '작동 방식';
 
   @override
-  String get devWhoWords => '내 세 단어를 쓰면 다른 채팅과 똑같아요. Marios가 답장할 수 있고, 내 프로필 그림과 서포터 배지도 그대로예요.';
+  String get devWhoWords =>
+      '내 세 단어를 쓰면 다른 채팅과 똑같아요. Marios가 답장할 수 있고, 내 프로필 그림과 서포터 배지도 그대로예요.';
 
   @override
-  String get devWhoAnon => '익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 휴대폰에 남고, 다른 곳에서는 절대 쓰이지 않아요.';
+  String get devWhoAnon =>
+      '익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 휴대폰에 남고, 다른 곳에서는 절대 쓰이지 않아요.';
 
   @override
-  String get devWhoAnonDesk => '익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 컴퓨터에 남고, 다른 곳에서는 절대 쓰이지 않아요.';
+  String get devWhoAnonDesk =>
+      '익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 컴퓨터에 남고, 다른 곳에서는 절대 쓰이지 않아요.';
 
   @override
   String get devWhoNothingYet => '첫 메시지를 보내기 전까지는 휴대폰 밖으로 아무것도 나가지 않아요.';
@@ -7929,10 +8268,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devKeyRetired => '이 키는 더 이상 쓰지 않아요. 여기서는 더 이상 아무것도 주고받을 수 없어요.';
 
   @override
-  String get devNamelessLine => '이 채팅을 위해 만든 이름은 그걸 만든 휴대폰에만 있어서, 여기서는 읽기만 할 수 있어요.';
+  String get devNamelessLine =>
+      '이 채팅을 위해 만든 이름은 그걸 만든 휴대폰에만 있어서, 여기서는 읽기만 할 수 있어요.';
 
   @override
-  String get devNamelessLineDesk => '이 채팅을 위해 만든 이름은 그걸 만든 기기에만 있어서, 여기서는 읽기만 할 수 있어요.';
+  String get devNamelessLineDesk =>
+      '이 채팅을 위해 만든 이름은 그걸 만든 기기에만 있어서, 여기서는 읽기만 할 수 있어요.';
 
   @override
   String get devStartNewLine => '여기 있는 모든 메시지가 사라지고, 새 채팅이 열려요.';
@@ -7950,19 +8291,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nameTakenTitle => '다른 사람이 이 단어를 쓰고 있어요';
 
   @override
-  String get nameTakenLine => '여기 있는 누군가가 요청, 소개, 그룹을 통해 이 단어를 다른 키로 받았고, 아무도 확인하지 않았어요. 단어는 따라 할 수 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
+  String get nameTakenLine =>
+      '여기 있는 누군가가 요청, 소개, 그룹을 통해 이 단어를 다른 키로 받았고, 아무도 확인하지 않았어요. 단어는 따라 할 수 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
-  String get nameTakenChatLine => '이 단어로 된 내 채팅은 요청, 소개, 그룹을 통해 다른 키로 왔고, 아무도 확인하지 않았어요. 단어는 따라 할 수 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하세요. 그 채팅은 삭제되고, 새 채팅에서 안전 번호를 비교하게 돼요. 링크가 어디서 왔는지 모르겠다면 지금 것을 그대로 두세요.';
+  String get nameTakenChatLine =>
+      '이 단어로 된 내 채팅은 요청, 소개, 그룹을 통해 다른 키로 왔고, 아무도 확인하지 않았어요. 단어는 따라 할 수 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하세요. 그 채팅은 삭제되고, 새 채팅에서 안전 번호를 비교하게 돼요. 링크가 어디서 왔는지 모르겠다면 지금 것을 그대로 두세요.';
 
   @override
-  String get nameTakenDeletedLine => '이 단어로 된, 다른 키를 쓰던 채팅을 삭제한 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
+  String get nameTakenDeletedLine =>
+      '이 단어로 된, 다른 키를 쓰던 채팅을 삭제한 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
-  String get nameTakenTombLine => '자기가 말한 그 사람이 아니어서 이 단어의 사람을 이 휴대폰에서 지운 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
+  String get nameTakenTombLine =>
+      '자기가 말한 그 사람이 아니어서 이 단어의 사람을 이 휴대폰에서 지운 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
-  String get nameTakenTombLineDesk => '자기가 말한 그 사람이 아니어서 이 단어의 사람을 이 컴퓨터에서 지운 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
+  String get nameTakenTombLineDesk =>
+      '자기가 말한 그 사람이 아니어서 이 단어의 사람을 이 컴퓨터에서 지운 적이 있어요. 이 링크가 내가 아는 그 사람에게서 왔다면 사용하고, 그다음 그 사람과 안전 번호를 비교하세요.';
 
   @override
   String get nameTakenUse => '이 링크 사용';
@@ -7997,7 +8343,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notThemNumbersDiffer => '번호가 달라요';
 
   @override
-  String get notThemLine => '번호가 정말 다르다면, 누군가 상대의 이름을 쓰고 있거나 두 사람 사이에 끼어 있을 수 있어요.';
+  String get notThemLine =>
+      '번호가 정말 다르다면, 누군가 상대의 이름을 쓰고 있거나 두 사람 사이에 끼어 있을 수 있어요.';
 
   @override
   String get notThemButton => '그 사람이 아니에요';
@@ -8006,10 +8353,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notThemSheetTitle => '이 연락처를 지우고 키를 차단할까요?';
 
   @override
-  String get notThemSheetLine => '채팅과 그 메시지, 파일이 이 휴대폰에서 사라져요. 이 세 단어를 다시 쓸 수 있는 건 내가 추가하는 링크나 코드뿐이에요. 추가하는 사람과는 안전 번호를 비교하세요.';
+  String get notThemSheetLine =>
+      '채팅과 그 메시지, 파일이 이 휴대폰에서 사라져요. 이 세 단어를 다시 쓸 수 있는 건 내가 추가하는 링크나 코드뿐이에요. 추가하는 사람과는 안전 번호를 비교하세요.';
 
   @override
-  String get notThemSheetLineDesk => '채팅과 그 메시지, 파일이 이 컴퓨터에서 사라져요. 이 세 단어를 다시 쓸 수 있는 건 내가 추가하는 링크나 코드뿐이에요. 추가하는 사람과는 안전 번호를 비교하세요.';
+  String get notThemSheetLineDesk =>
+      '채팅과 그 메시지, 파일이 이 컴퓨터에서 사라져요. 이 세 단어를 다시 쓸 수 있는 건 내가 추가하는 링크나 코드뿐이에요. 추가하는 사람과는 안전 번호를 비교하세요.';
 
   @override
   String get notThemRemove => '지우고 차단';
@@ -8018,10 +8367,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notThemDone => '지우고 키를 차단했어요';
 
   @override
-  String get groupAdminGoneLine => '이 그룹의 관리자가 이 휴대폰에서 지워졌어요. 그룹 변경 사항은 더 이상 오지 않아요.';
+  String get groupAdminGoneLine =>
+      '이 그룹의 관리자가 이 휴대폰에서 지워졌어요. 그룹 변경 사항은 더 이상 오지 않아요.';
 
   @override
-  String get groupAdminGoneLineDesk => '이 그룹의 관리자가 이 컴퓨터에서 지워졌어요. 그룹 변경 사항은 더 이상 오지 않아요.';
+  String get groupAdminGoneLineDesk =>
+      '이 그룹의 관리자가 이 컴퓨터에서 지워졌어요. 그룹 변경 사항은 더 이상 오지 않아요.';
 
   @override
   String get blockedKey => '차단한 키';
@@ -8030,7 +8381,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appKeyBlocked => '이 키를 차단했어요. 추가하려면 설정의 ‘차단됨’에서 차단을 해제하세요.';
 
   @override
-  String get devLinkGone => 'Marios와의 채팅을 삭제했어요. 새로 시작하려면 설정에서 ‘Marios에게 쓰기’를 누르세요.';
+  String get devLinkGone =>
+      'Marios와의 채팅을 삭제했어요. 새로 시작하려면 설정에서 ‘Marios에게 쓰기’를 누르세요.';
 
   @override
   String lockTooManyTriesFor(Object left) {
@@ -8059,22 +8411,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gifOptInThroughKryfo => 'Kryfo를 통해 검색';
 
   @override
-  String get gifOptInAsksForYou => 'Kryfo 서버가 나 대신 GIF 서비스에 물어봐요. GIF 서비스는 나를 절대 볼 수 없고, 서버는 내가 무엇을 검색했는지 기록하지 않아요.';
+  String get gifOptInAsksForYou =>
+      'Kryfo 서버가 나 대신 GIF 서비스에 물어봐요. GIF 서비스는 나를 절대 볼 수 없고, 서버는 내가 무엇을 검색했는지 기록하지 않아요.';
 
   @override
-  String get gifOptInAsksForYouFast => 'Kryfo 서버가 나 대신 GIF 서비스에 물어봐서, GIF 서비스는 나를 절대 볼 수 없어요. 빠름에서는 검색하는 동안 우리 서버에 내 IP 주소가 보이지만, 그것도 내가 검색한 것도 기록하지 않아요.';
+  String get gifOptInAsksForYouFast =>
+      'Kryfo 서버가 나 대신 GIF 서비스에 물어봐서, GIF 서비스는 나를 절대 볼 수 없어요. 빠름에서는 검색하는 동안 우리 서버에 내 IP 주소가 보이지만, 그것도 내가 검색한 것도 기록하지 않아요.';
 
   @override
-  String get gifOptInLikeAPhoto => 'GIF는 사진처럼 암호화되어 가요. 친구의 휴대폰은 아무것도 가져오지 않아요.';
+  String get gifOptInLikeAPhoto =>
+      'GIF는 사진처럼 암호화되어 가요. 친구의 휴대폰은 아무것도 가져오지 않아요.';
 
   @override
   String get gifOptInOffWhenever => '언제든 끌 수 있어요';
 
   @override
-  String get gifOptInWhereToTurnOff => '설정, 개인정보, GIF 검색. 휴대폰에 있는 GIF는 이게 없어도 늘 쓸 수 있어요.';
+  String get gifOptInWhereToTurnOff =>
+      '설정, 개인정보, GIF 검색. 휴대폰에 있는 GIF는 이게 없어도 늘 쓸 수 있어요.';
 
   @override
-  String get gifOptInWhereToTurnOffDesk => '설정, 개인정보, GIF 검색. 컴퓨터에 있는 GIF는 이게 없어도 늘 쓸 수 있어요.';
+  String get gifOptInWhereToTurnOffDesk =>
+      '설정, 개인정보, GIF 검색. 컴퓨터에 있는 GIF는 이게 없어도 늘 쓸 수 있어요.';
 
   @override
   String get gifTurnOn => 'GIF 검색 켜기';
@@ -8174,7 +8531,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsGifSearch => 'GIF 검색';
 
   @override
-  String get settingsGifSearchHint => '켜기 전까지는 꺼져 있어요. Kryfo 서버가 나 대신 검색해서, GIF 서비스는 나를 절대 볼 수 없어요.';
+  String get settingsGifSearchHint =>
+      '켜기 전까지는 꺼져 있어요. Kryfo 서버가 나 대신 검색해서, GIF 서비스는 나를 절대 볼 수 없어요.';
 
   @override
   String get shareChooseChat => '채팅 고르기';
@@ -8229,7 +8587,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get valveStillConnecting => '아직 연결 중… 연결이 돌아오면 메시지가 바로 나가요.';
 
   @override
-  String get valveCouldNotReconnect => 'Kryfo가 다시 연결하지 못했어요. 다시 시작하면 해결되고 메시지도 남아요.';
+  String get valveCouldNotReconnect =>
+      'Kryfo가 다시 연결하지 못했어요. 다시 시작하면 해결되고 메시지도 남아요.';
 
   @override
   String get valveRestartKryfo => 'Kryfo 다시 시작';
@@ -8246,7 +8605,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsCheckForUpdates => '업데이트 확인';
 
   @override
-  String get settingsCheckForUpdatesHint => '하루 한 번, Tor로. kryfo.app에 최신 버전만 물어보고, 나에 대해서는 아무것도 보내지 않아요.';
+  String get settingsCheckForUpdatesHint =>
+      '하루 한 번, Tor로. kryfo.app에 최신 버전만 물어보고, 나에 대해서는 아무것도 보내지 않아요.';
 
   @override
   String get settingsCheckNow => '지금 확인';
@@ -8276,10 +8636,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Android용 Kryfo에서 쓸 수 있어요';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo는 두 휴대폰 모두에서 이 채팅의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get chatShotsBothPhones =>
+      'Kryfo는 두 휴대폰 모두에서 이 채팅의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
-  String get chatShotsBlocksBoth => '두 휴대폰 모두에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get chatShotsBlocksBoth =>
+      '두 휴대폰 모두에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
   String get chatShotsBlockedHere => '이 채팅에서는 Kryfo가 스크린샷을 막아요';
@@ -8292,7 +8654,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String searchKeptMatches(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8332,10 +8695,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo는 이 방에 있는 모든 휴대폰에서 이 방의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get roomShotsBlocked =>
+      'Kryfo는 이 방에 있는 모든 휴대폰에서 이 방의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
-  String get roomShotsBlockedDesk => '이 방에서는 서로의 메시지 복사·전달·저장이 꺼져 있어요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
+  String get roomShotsBlockedDesk =>
+      '이 방에서는 서로의 메시지 복사·전달·저장이 꺼져 있어요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
 
   @override
   String get roomShotsAlwaysOn => '방에서는 항상 켜짐, 방에 있는 모든 휴대폰에서';
@@ -8356,11 +8721,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeShotsLeaveOff => '꺼 두기';
 
   @override
-  String get homeShotsTheySeeIt => 'Kryfo는 상대 휴대폰에서도 막고, 서로의 메시지 복사·전달·저장도 꺼져요. 내가 켰다는 걸 상대도 보게 돼요.';
+  String get homeShotsTheySeeIt =>
+      'Kryfo는 상대 휴대폰에서도 막고, 서로의 메시지 복사·전달·저장도 꺼져요. 내가 켰다는 걸 상대도 보게 돼요.';
 
   @override
   String homeShotsTurnedOn(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8454,7 +8821,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => '이 파일은 그대로 보내져요. Kryfo는 사진, 동영상, PDF, Office와 OpenDocument 파일, 오디오를 정리해요.';
+  String get fileGoesAsItIs =>
+      '이 파일은 그대로 보내져요. Kryfo는 사진, 동영상, PDF, Office와 OpenDocument 파일, 오디오를 정리해요.';
 
   @override
   String get fileSomeGoAsTheyAre => '사진, 동영상, 문서, 오디오는 정리돼요. 다른 파일은 그대로 보내져요.';
@@ -8463,7 +8831,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get voiceStoppedAtLimit => '음성 메모는 30분에서 멈춰요. 들어 본 다음 보내세요.';
 
   @override
-  String get gettingMessagesHelperBody => '그 서버에는 내 IP 주소와 메시지가 오는 때가 보여요.\n내용은 절대 보이지 않아요. 바로 오고 가벼워요.';
+  String get gettingMessagesHelperBody =>
+      '그 서버에는 내 IP 주소와 메시지가 오는 때가 보여요.\n내용은 절대 보이지 않아요. 바로 오고 가벼워요.';
 
   @override
   String get gettingMessagesHelperUseOnion => '비공개로 전환';
@@ -8472,7 +8841,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gettingMessagesHelperSetUp => '설정';
 
   @override
-  String get gettingMessagesHelperNote => '가짜 깨우기를 섞어서, 도우미 서버가 진짜 메시지가 언제 오는지 알기 어렵게 해요. 직접 운영하는 도우미 서버는 그 주소가 우리 릴레이에 전달돼요. 숨긴 채팅, 처음 몇 개 이후의 방, 그리고 가끔, 대략 다섯 달 중 한 달은 일반 연락처도, Kryfo가 여전히 15분마다 하는 정기 확인을 기다려요.';
+  String get gettingMessagesHelperNote =>
+      '가짜 깨우기를 섞어서, 도우미 서버가 진짜 메시지가 언제 오는지 알기 어렵게 해요. 직접 운영하는 도우미 서버는 그 주소가 우리 릴레이에 전달돼요. 숨긴 채팅, 처음 몇 개 이후의 방, 그리고 가끔, 대략 다섯 달 중 한 달은 일반 연락처도, Kryfo가 여전히 15분마다 하는 정기 확인을 기다려요.';
 
   @override
   String get gettingMessagesHelperOnionOnly => '비공개가 필요해요';
@@ -8487,7 +8857,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get helperSheetNeedTitle => '도우미 앱이 필요해요';
 
   @override
-  String get helperSheetNeedLine => '도우미 앱은 모든 앱을 위해 가벼운 연결 하나를 유지하고, 무언가 오면 Kryfo를 깨워요. UnifiedPush 도우미라면 무엇이든 되고, ntfy로 시작하면 좋아요.';
+  String get helperSheetNeedLine =>
+      '도우미 앱은 모든 앱을 위해 가벼운 연결 하나를 유지하고, 무언가 오면 Kryfo를 깨워요. UnifiedPush 도우미라면 무엇이든 되고, ntfy로 시작하면 좋아요.';
 
   @override
   String get helperSheetGetNtfy => 'ntfy 받기';
@@ -8499,7 +8870,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get helperSheetPickTitle => '도우미 앱 고르기';
 
   @override
-  String get helperSheetPickLine => 'Kryfo는 앱을 깨워 달라고만 부탁해요. 메시지는 절대 도우미를 거치지 않아요.';
+  String get helperSheetPickLine =>
+      'Kryfo는 앱을 깨워 달라고만 부탁해요. 메시지는 절대 도우미를 거치지 않아요.';
 
   @override
   String helperSheetSetUp(Object name) {
@@ -8524,7 +8896,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeHelperRelayTitle => '릴레이가 Kryfo를 깨우지 않아요';
 
   @override
-  String get gettingMessagesHelperRefused => '지금 우리 릴레이가 이 휴대폰의 등록 일부를 받지 않고 있어요. 그 채팅은 15분마다 하는 정기 확인으로 오고, Kryfo는 계속 시도해요. 다른 도우미 앱이나 서버를 고르는 것도 도움이 될 수 있어요.';
+  String get gettingMessagesHelperRefused =>
+      '지금 우리 릴레이가 이 휴대폰의 등록 일부를 받지 않고 있어요. 그 채팅은 15분마다 하는 정기 확인으로 오고, Kryfo는 계속 시도해요. 다른 도우미 앱이나 서버를 고르는 것도 도움이 될 수 있어요.';
 
   @override
   String albumLabel(Object count) {
@@ -8594,10 +8967,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoEndThisGroup => '모두에게 이 그룹을 끝낼까요?';
 
   @override
-  String get groupInfoEndGroupLine => '모두에게서 삭제돼요. 메시지와 미디어가 업데이트한 모든 멤버의 휴대폰에서 지워져요.';
+  String get groupInfoEndGroupLine =>
+      '모두에게서 삭제돼요. 메시지와 미디어가 업데이트한 모든 멤버의 휴대폰에서 지워져요.';
 
   @override
-  String get groupInfoEndGroupLineDesk => '모두에게서 삭제돼요. 메시지와 미디어가 업데이트한 모든 멤버의 기기에서 지워져요.';
+  String get groupInfoEndGroupLineDesk =>
+      '모두에게서 삭제돼요. 메시지와 미디어가 업데이트한 모든 멤버의 기기에서 지워져요.';
 
   @override
   String get groupInfoDeleteGroup => '그룹 삭제';
@@ -8609,7 +8984,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupInfoDeleteGroupLine => '끝난 그룹이 채팅 목록에서 사라져요.';
 
   @override
-  String get groupEndedOldNotice => '이 그룹을 끝냈어요. 이제 아무도 여기에 보낼 수 없어요. 끝난 걸 보려면 Kryfo를 업데이트하세요.';
+  String get groupEndedOldNotice =>
+      '이 그룹을 끝냈어요. 이제 아무도 여기에 보낼 수 없어요. 끝난 걸 보려면 Kryfo를 업데이트하세요.';
 
   @override
   String get groupInfoEndGroupDetail => 'Kryfo는 업데이트한 모든 멤버의 휴대폰에서 그룹을 지워요.';
@@ -8727,10 +9103,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get translateNeedsWifi => '‘Wi-Fi에서만’이 켜져 있는데, 이 휴대폰이 Wi-Fi에 연결되어 있지 않아요.';
+  String get translateNeedsWifi =>
+      '‘Wi-Fi에서만’이 켜져 있는데, 이 휴대폰이 Wi-Fi에 연결되어 있지 않아요.';
 
   @override
-  String get translateNeedsWifiDesk => '‘Wi-Fi에서만’이 켜져 있는데, 이 컴퓨터가 Wi-Fi에 연결되어 있지 않아요.';
+  String get translateNeedsWifiDesk =>
+      '‘Wi-Fi에서만’이 켜져 있는데, 이 컴퓨터가 Wi-Fi에 연결되어 있지 않아요.';
 
   @override
   String get translateFailNoTor => 'Tor가 아직 연결되지 않았어요. 연결되면 다시 시도하세요.';
@@ -8739,7 +9117,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateFailNetwork => '다운로드가 멈췄어요. 다시 시도하면 멈춘 곳부터 이어져요.';
 
   @override
-  String get translateFailBadFile => 'Kryfo가 예상한 것과 다른 파일이 있어서 버렸어요. 다시 시도해 주세요.';
+  String get translateFailBadFile =>
+      'Kryfo가 예상한 것과 다른 파일이 있어서 버렸어요. 다시 시도해 주세요.';
 
   @override
   String get translateFailNoEngine => '이 휴대폰에서는 언어 팩을 다운로드할 수 없어요.';
@@ -8785,7 +9164,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateMyLanguages => '내가 읽는 언어';
 
   @override
-  String get translateMyLanguagesHint => '이 언어로 된 메시지에는 번역을 제안하지 않아요. 앱의 언어는 항상 포함돼요.';
+  String get translateMyLanguagesHint =>
+      '이 언어로 된 메시지에는 번역을 제안하지 않아요. 앱의 언어는 항상 포함돼요.';
 
   @override
   String get translateInto => '번역할 언어';
@@ -8800,7 +9180,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateAutoDefault => '채팅 자동 번역';
 
   @override
-  String get translateAutoDefaultHint => '따로 설정하지 않은 채팅에 적용돼요. 채팅마다 켜고 끌 수 있어요.';
+  String get translateAutoDefaultHint =>
+      '따로 설정하지 않은 채팅에 적용돼요. 채팅마다 켜고 끌 수 있어요.';
 
   @override
   String get translateWifiOnly => 'Wi-Fi에서만 팩 다운로드';
@@ -8809,22 +9190,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translatePrivacyTitle => '비공개로 지켜지는 것';
 
   @override
-  String get translatePrivacyNote => '번역은 이 휴대폰 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. Tor로 오기 때문에 호스트는 누가 요청했는지 알 수 없어요.';
+  String get translatePrivacyNote =>
+      '번역은 이 휴대폰 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. Tor로 오기 때문에 호스트는 누가 요청했는지 알 수 없어요.';
 
   @override
-  String get translatePrivacyNoteDesk => '번역은 이 컴퓨터 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. Tor로 오기 때문에 호스트는 누가 요청했는지 알 수 없어요.';
+  String get translatePrivacyNoteDesk =>
+      '번역은 이 컴퓨터 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. Tor로 오기 때문에 호스트는 누가 요청했는지 알 수 없어요.';
 
   @override
-  String get translatePrivacyNoteFast => '번역은 이 휴대폰 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. 빠름에서는 우리 서버에서 바로 와요. 어떤 팩인지는 보이지만, 기록은 남기지 않아요.';
+  String get translatePrivacyNoteFast =>
+      '번역은 이 휴대폰 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. 빠름에서는 우리 서버에서 바로 와요. 어떤 팩인지는 보이지만, 기록은 남기지 않아요.';
 
   @override
-  String get translatePrivacyNoteFastDesk => '번역은 이 컴퓨터 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. 빠름에서는 우리 서버에서 바로 와요. 어떤 팩인지는 보이지만, 기록은 남기지 않아요.';
+  String get translatePrivacyNoteFastDesk =>
+      '번역은 이 컴퓨터 안에서 이루어져요. 번역하려고 메시지를 어딘가로 보내는 일은 절대 없어요. 팩을 다운로드하면 호스트는 어떤 팩인지 알게 돼요. 빠름에서는 우리 서버에서 바로 와요. 어떤 팩인지는 보이지만, 기록은 남기지 않아요.';
 
   @override
   String get translateAutoInChat => '자동 번역';
 
   @override
-  String get translateAutoInChatHint => '다른 언어로 된 메시지는 번역해서 보여 줘요. 원문은 한 번 누르면 볼 수 있어요.';
+  String get translateAutoInChatHint =>
+      '다른 언어로 된 메시지는 번역해서 보여 줘요. 원문은 한 번 누르면 볼 수 있어요.';
 
   @override
   String get translateAlwaysChat => '이 채팅은 항상 번역';
@@ -8850,10 +9236,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateOnHint => '다른 언어로 된 메시지 아래에 제안해요';
 
   @override
-  String get translatePrivacyKept => '번역은 채팅과 함께 이 휴대폰에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
+  String get translatePrivacyKept =>
+      '번역은 채팅과 함께 이 휴대폰에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
-  String get translatePrivacyKeptDesk => '번역은 채팅과 함께 이 컴퓨터에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
+  String get translatePrivacyKeptDesk =>
+      '번역은 채팅과 함께 이 컴퓨터에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
   String get translateOffDeletes => '끄면 저장된 번역이 삭제돼요.';
@@ -8862,7 +9250,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesNoneUntilOnion => 'Onion을 켤 때까지 없음';
 
   @override
-  String get bridgesRelayThisNetworkSees => '빠름은 Tor가 막힌 곳에서도 통하지만, 이 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
+  String get bridgesRelayThisNetworkSees =>
+      '빠름은 Tor가 막힌 곳에서도 통하지만, 이 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
 
   @override
   String get settingsLicences => '라이선스';
@@ -8871,7 +9260,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLicencesValue => 'Kryfo를 이루는 것';
 
   @override
-  String get licencesKryfoLine => 'Kryfo는 GNU 일반 공중 사용 허가서 버전 3 이상으로 배포되는 자유 소프트웨어예요. 누구나 코드를 읽고, 바꾸고, 공유할 수 있어요.';
+  String get licencesKryfoLine =>
+      'Kryfo는 GNU 일반 공중 사용 허가서 버전 3 이상으로 배포되는 자유 소프트웨어예요. 누구나 코드를 읽고, 바꾸고, 공유할 수 있어요.';
 
   @override
   String get licencesSourceCode => '소스 코드';
@@ -8901,7 +9291,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String licencesPartCount(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8946,7 +9337,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get motionNoNetwork => '네트워크 없음';
 
   @override
-  String get motionTorPicksUpAgain => '네트워크가 없으면 아무것도 나가지 않아요. 네트워크가 돌아오면 Tor가 다시 이어 가요.';
+  String get motionTorPicksUpAgain =>
+      '네트워크가 없으면 아무것도 나가지 않아요. 네트워크가 돌아오면 Tor가 다시 이어 가요.';
 
   @override
   String deliveryModeStateLast(String state, Object last) {
@@ -8997,7 +9389,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get iconConfirmButton => '아이콘 바꾸기';
 
   @override
-  String get iconNoPinLine => '누르는 사람은 누구나 Kryfo를 봐요. 앱 PIN을 설정하면 대신 PIN 입력 화면이 보여요.';
+  String get iconNoPinLine =>
+      '누르는 사람은 누구나 Kryfo를 봐요. 앱 PIN을 설정하면 대신 PIN 입력 화면이 보여요.';
 
   @override
   String get iconSetPin => 'PIN 설정';
@@ -9036,7 +9429,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notifPlainChannel => '알림';
 
   @override
-  String get notifHeaderLimit => '각 알림의 맨 위에는 여전히 Kryfo가 표시돼요. Android는 앱이 그걸 바꾸지 못하게 해요.';
+  String get notifHeaderLimit =>
+      '각 알림의 맨 위에는 여전히 Kryfo가 표시돼요. Android는 앱이 그걸 바꾸지 못하게 해요.';
 
   @override
   String get gettingMessagesWhatShows => '알림에 보이는 것';
@@ -9045,22 +9439,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get iconSheetChangesTitle => '바뀌는 것';
 
   @override
-  String get iconSheetChanges => '홈 화면과 앱 목록, 공유 메뉴, 앱 전환 화면의 아이콘과 이름. 간단히를 고르면 알림에 보이는 것도.';
+  String get iconSheetChanges =>
+      '홈 화면과 앱 목록, 공유 메뉴, 앱 전환 화면의 아이콘과 이름. 간단히를 고르면 알림에 보이는 것도.';
 
   @override
   String get iconSheetStaysTitle => 'Kryfo로 남는 것';
 
   @override
-  String get iconSheetStays => '모든 알림의 맨 윗줄, 휴대폰의 설정과 배터리 페이지, 앱 스토어, 그리고 누군가 열었을 때의 Kryfo 자체.';
+  String get iconSheetStays =>
+      '모든 알림의 맨 윗줄, 휴대폰의 설정과 배터리 페이지, 앱 스토어, 그리고 누군가 열었을 때의 Kryfo 자체.';
 
   @override
-  String get iconSheetGlance => '홈 화면을 힐끗 보는 정도는 버텨요. 휴대폰 설정을 뒤져 보는 사람에게서 Kryfo를 숨기지는 못해요.';
+  String get iconSheetGlance =>
+      '홈 화면을 힐끗 보는 정도는 버텨요. 휴대폰 설정을 뒤져 보는 사람에게서 Kryfo를 숨기지는 못해요.';
 
   @override
-  String get iconSheetPrivateSpace => '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘비공개 공간’이에요.';
+  String get iconSheetPrivateSpace =>
+      '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘비공개 공간’이에요.';
 
   @override
-  String get iconSheetSecureFolder => '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘보안 폴더’예요.';
+  String get iconSheetSecureFolder =>
+      '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘보안 폴더’예요.';
 
   @override
   String get iconSheetXiaomi => '휴대폰에 앱을 숨기는 자체 기능이 있을 수 있어요. 설정의 ‘숨긴 앱’이에요.';
@@ -9084,10 +9483,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockStateUnlockPlain => '잠금 해제';
 
   @override
-  String get iconSheetOthers => '휴대폰의 다른 앱은 여전히 Kryfo가 설치된 걸 볼 수 있고, Android 자체 대화상자나 안내에 그 이름이 나올 수 있어요.';
+  String get iconSheetOthers =>
+      '휴대폰의 다른 앱은 여전히 Kryfo가 설치된 걸 볼 수 있고, Android 자체 대화상자나 안내에 그 이름이 나올 수 있어요.';
 
   @override
-  String get iconSheetSaves => '평범한 아이콘을 쓰는 동안 새 사진, 동영상, 파일은 평범한 이름으로 휴대폰의 늘 쓰는 폴더에 저장돼요. 전에 저장한 것은 그대로예요.';
+  String get iconSheetSaves =>
+      '평범한 아이콘을 쓰는 동안 새 사진, 동영상, 파일은 평범한 이름으로 휴대폰의 늘 쓰는 폴더에 저장돼요. 전에 저장한 것은 그대로예요.';
 
   @override
   String get deliveryModeGooglePush => 'Google 푸시';
@@ -9096,10 +9497,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deliveryModeGoogle => 'Google';
 
   @override
-  String get notificationsLead => '새 메시지가 이 휴대폰에 어떻게 오는지, 어떤 소리로, 무엇을 보여 주는지. 언제든 바꿀 수 있어요.';
+  String get notificationsLead =>
+      '새 메시지가 이 휴대폰에 어떻게 오는지, 어떤 소리로, 무엇을 보여 주는지. 언제든 바꿀 수 있어요.';
 
   @override
-  String get notificationsLeadDesk => '새 메시지가 이 컴퓨터에 어떻게 오는지, 어떤 소리로, 무엇을 보여 주는지. 언제든 바꿀 수 있어요.';
+  String get notificationsLeadDesk =>
+      '새 메시지가 이 컴퓨터에 어떻게 오는지, 어떤 소리로, 무엇을 보여 주는지. 언제든 바꿀 수 있어요.';
 
   @override
   String get notificationsHowTheyReachYou => '메시지가 오는 방법';
@@ -9108,22 +9511,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationsRecommended => '추천';
 
   @override
-  String get notificationsGoogleBody => 'Google에는 휴대폰이 언제 깨어나는지 보여요.\n누가 썼는지, 무슨 말을 했는지는 절대 보이지 않아요.\n바로 오고 배터리에도 가벼워요.';
+  String get notificationsGoogleBody =>
+      'Google에는 휴대폰이 언제 깨어나는지 보여요.\n누가 썼는지, 무슨 말을 했는지는 절대 보이지 않아요.\n바로 오고 배터리에도 가벼워요.';
 
   @override
-  String get notificationsGoogleOnFast => '빠름에서는 휴대폰을 깨우는 동안 우리 서버에 내 IP가 보이지만, 절대 저장하지 않아요.';
+  String get notificationsGoogleOnFast =>
+      '빠름에서는 휴대폰을 깨우는 동안 우리 서버에 내 IP가 보이지만, 절대 저장하지 않아요.';
 
   @override
   String get notificationsGoogleStarting => '켜는 중…';
 
   @override
-  String get notificationsGoogleNoStart => 'Google 푸시를 시작할 수 없어요. 연결을 확인하고 다시 시도해 주세요.';
+  String get notificationsGoogleNoStart =>
+      'Google 푸시를 시작할 수 없어요. 연결을 확인하고 다시 시도해 주세요.';
 
   @override
-  String get notificationsGoogleNote => '가짜 깨우기를 섞어서, Google이 진짜 메시지가 언제 오는지 알기 어렵게 해요. 우리 릴레이는 서로 연결할 수 없는 주소만 저장해요. 푸시 서비스는 우리의 두 번째 서버에서 돌아가요. 두 서버를 합치면 그것들을 연결할 수 있고, Google의 도움이 있으면 내 Google 계정까지 연결할 수 있어요. 한 대를 압수하는 것으로는 부족하지만, 우리가 두 대를 다 운영하니 우리는 할 수 있어요. 그게 신경 쓰인다면 다른 방법을 고르세요. 숨긴 채팅, 처음 몇 개 이후의 방, 그리고 가끔, 대략 다섯 달 중 한 달은 일반 연락처도, Kryfo가 여전히 15분마다 하는 정기 확인을 기다려요.';
+  String get notificationsGoogleNote =>
+      '가짜 깨우기를 섞어서, Google이 진짜 메시지가 언제 오는지 알기 어렵게 해요. 우리 릴레이는 서로 연결할 수 없는 주소만 저장해요. 푸시 서비스는 우리의 두 번째 서버에서 돌아가요. 두 서버를 합치면 그것들을 연결할 수 있고, Google의 도움이 있으면 내 Google 계정까지 연결할 수 있어요. 한 대를 압수하는 것으로는 부족하지만, 우리가 두 대를 다 운영하니 우리는 할 수 있어요. 그게 신경 쓰인다면 다른 방법을 고르세요. 숨긴 채팅, 처음 몇 개 이후의 방, 그리고 가끔, 대략 다섯 달 중 한 달은 일반 연락처도, Kryfo가 여전히 15분마다 하는 정기 확인을 기다려요.';
 
   @override
-  String get notificationsGoogleRefused => '지금 우리 릴레이가 이 휴대폰의 등록 일부를 받지 않고 있어요. 그 채팅은 15분마다 하는 정기 확인으로 오고, Kryfo는 계속 시도해요.';
+  String get notificationsGoogleRefused =>
+      '지금 우리 릴레이가 이 휴대폰의 등록 일부를 받지 않고 있어요. 그 채팅은 15분마다 하는 정기 확인으로 오고, Kryfo는 계속 시도해요.';
 
   @override
   String get notificationsSoundAndVibration => '소리와 진동';
@@ -9159,13 +9567,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingRoutePrivateGain => '아무도 내 IP 주소를 몰라요. 우리 서버도요.';
 
   @override
-  String get onboardingRouteFastCost => '연결된 동안 우리 서버에 내 IP 주소가 보여요.\n내 네트워크에는 내가 Kryfo를 쓰는 게 보여요.';
+  String get onboardingRouteFastCost =>
+      '연결된 동안 우리 서버에 내 IP 주소가 보여요.\n내 네트워크에는 내가 Kryfo를 쓰는 게 보여요.';
 
   @override
   String get onboardingRouteFastGain => 'Tor를 건너뛰어요: 더 빠르고 배터리에도 가벼워요.';
 
   @override
-  String get onboardingRouteBlockedLead => 'Kryfo는 Tor에 머물고, 필요하면 브리지를 거쳐요.\n빠름이 필요하면 설정에 있어요.';
+  String get onboardingRouteBlockedLead =>
+      'Kryfo는 Tor에 머물고, 필요하면 브리지를 거쳐요.\n빠름이 필요하면 설정에 있어요.';
 
   @override
   String get onboardingRouteBlockedGain => '차단을 피해 가는 길을 스스로 찾아요.';
@@ -9180,7 +9590,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeGoogleTitle => 'Google 푸시가 생겼어요';
 
   @override
-  String get homeGoogleLine => '바로 오고 배터리에도 가벼워요. Google에는 휴대폰이 언제 깨어나는지 보이지만, 누가 썼는지, 무슨 말을 했는지는 절대 보이지 않아요.';
+  String get homeGoogleLine =>
+      '바로 오고 배터리에도 가벼워요. Google에는 휴대폰이 언제 깨어나는지 보이지만, 누가 썼는지, 무슨 말을 했는지는 절대 보이지 않아요.';
 
   @override
   String get homeGoogleUse => '쓰기';
@@ -9232,7 +9643,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockKeyWaiting => '휴대폰의 보안 칩으로 아직 확인 중';
 
   @override
-  String get lockKeyLost => '이 휴대폰이 PIN을 확인하는 키를 잃어서, 일부 PIN이 열리지 않을 수 있어요. Kryfo를 초기화하고 백업을 복원할 수 있어요.';
+  String get lockKeyLost =>
+      '이 휴대폰이 PIN을 확인하는 키를 잃어서, 일부 PIN이 열리지 않을 수 있어요. Kryfo를 초기화하고 백업을 복원할 수 있어요.';
 
   @override
   String get lockKeyReset => 'Kryfo 초기화';
@@ -9241,7 +9653,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockKeyResetTitle => 'Kryfo를 초기화할까요?';
 
   @override
-  String get lockKeyResetLine => '이 휴대폰의 Kryfo 안에 있는 모든 것이 삭제되고 Kryfo가 닫혀요. 그런 다음 백업을 복원할 수 있어요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
+  String get lockKeyResetLine =>
+      '이 휴대폰의 Kryfo 안에 있는 모든 것이 삭제되고 Kryfo가 닫혀요. 그런 다음 백업을 복원할 수 있어요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
 
   @override
   String get lockKeyResetSureTitle => '되돌릴 수 없어요';
@@ -9253,7 +9666,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockKeyResetSure => '모두 삭제';
 
   @override
-  String get flowVaultPassLine => '12자 이상. 휴대폰 키보드는 내가 입력하는 걸 볼 수 있으니, 단어를 학습하거나 동기화하지 않는 키보드를 쓰세요.';
+  String get flowVaultPassLine =>
+      '12자 이상. 휴대폰 키보드는 내가 입력하는 걸 볼 수 있으니, 단어를 학습하거나 동기화하지 않는 키보드를 쓰세요.';
 
   @override
   String get flowVaultPassLineDesk => '12자 이상. 다른 곳에서 쓰지 않는 걸로 고르세요.';
@@ -9274,13 +9688,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardAnswer => '완료했어요. 다른 PIN을 입력하거나, 끝났으면 ‘완료’를 누르세요.';
 
   @override
-  String get keyLine => '내 PIN은 이 휴대폰에서만 작동해요. 휴대폰이 PIN을 확인하는 키를 잃으면 Kryfo를 초기화하고 백업을 복원해야 해요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
+  String get keyLine =>
+      '내 PIN은 이 휴대폰에서만 작동해요. 휴대폰이 PIN을 확인하는 키를 잃으면 Kryfo를 초기화하고 백업을 복원해야 해요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
 
   @override
-  String get keyLineUnlocked => '내 PIN은 이 휴대폰에서만, 그리고 휴대폰 잠금이 풀려 있을 때만 작동해요. 휴대폰이 PIN을 확인하는 키를 잃으면 Kryfo를 초기화하고 백업을 복원해야 해요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
+  String get keyLineUnlocked =>
+      '내 PIN은 이 휴대폰에서만, 그리고 휴대폰 잠금이 풀려 있을 때만 작동해요. 휴대폰이 PIN을 확인하는 키를 잃으면 Kryfo를 초기화하고 백업을 복원해야 해요. 숨긴 채팅은 그것이 열려 있을 때 만든 백업에서만 돌아와요.';
 
   @override
-  String get keyLineScreenLock => '휴대폰이 잠겨 있을 때도 이 보호가 유지되도록 휴대폰에 화면 잠금을 설정하세요.';
+  String get keyLineScreenLock =>
+      '휴대폰이 잠겨 있을 때도 이 보호가 유지되도록 휴대폰에 화면 잠금을 설정하세요.';
 
   @override
   String get fileServerTryLater => '지금은 파일 서버가 가득 찼어요. 조금 뒤에 다시 시도해 주세요.';
@@ -9294,13 +9711,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileDayLimit => '오늘 큰 파일을 많이 보냈어요. 내일 다시 시도해 주세요.';
 
   @override
-  String get groupShotsBlocksAll => '이 그룹의 모든 휴대폰에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get groupShotsBlocksAll =>
+      '이 그룹의 모든 휴대폰에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
 
   @override
-  String get groupShotsBlocksAllDesk => '여기서는 서로의 메시지 복사·전달·저장을 꺼요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
+  String get groupShotsBlocksAllDesk =>
+      '여기서는 서로의 메시지 복사·전달·저장을 꺼요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
 
   @override
-  String get groupShotsStartsWhenAll => '여기 있는 모두가 자기 기기에서 스크린샷을 막을 수 있을 때까지 기다리는 중';
+  String get groupShotsStartsWhenAll =>
+      '여기 있는 모두가 자기 기기에서 스크린샷을 막을 수 있을 때까지 기다리는 중';
 
   @override
   String get groupShotsOnForAll => '여기 있는 모두에게 켜짐';
@@ -9312,7 +9732,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupShotsOffAdminOnly => '꺼짐. 관리자만 바꿀 수 있어요';
 
   @override
-  String get groupShotsWaitAdminOnly => '여기 있는 모두가 자기 기기에서 스크린샷을 막을 수 있을 때까지 기다리는 중. 관리자만 바꿀 수 있어요';
+  String get groupShotsWaitAdminOnly =>
+      '여기 있는 모두가 자기 기기에서 스크린샷을 막을 수 있을 때까지 기다리는 중. 관리자만 바꿀 수 있어요';
 
   @override
   String get groupShotsOnAdminOnly => '여기 있는 모두에게 켜짐. 관리자만 바꿀 수 있어요';
@@ -9322,7 +9743,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String groupShotsWaitingFor(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -9337,7 +9759,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupShotsWaitingTitle => '아직 적용 안 됨';
 
   @override
-  String get groupShotsWaitingHint => '이 사람들의 기기가 스크린샷을 막을 수 있게 되면 스크린샷 막기가 모두에게 적용돼요. 누군가를 누르면 그룹에서 내보낼 수 있어요.';
+  String get groupShotsWaitingHint =>
+      '이 사람들의 기기가 스크린샷을 막을 수 있게 되면 스크린샷 막기가 모두에게 적용돼요. 누군가를 누르면 그룹에서 내보낼 수 있어요.';
 
   @override
   String get groupShotsNeedsUpdate => '기기에서 아직 스크린샷을 막을 수 없거나, 그 뒤로 온라인이 아니었어요';
@@ -9346,7 +9769,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupShotsBlockedByYou => '내가 차단함';
 
   @override
-  String get groupShotsYouTurnedOnWait => '스크린샷 막기를 켰어요. 여기 있는 모두가 자기 기기에서 막을 수 있게 되면 모두에게 적용돼요.';
+  String get groupShotsYouTurnedOnWait =>
+      '스크린샷 막기를 켰어요. 여기 있는 모두가 자기 기기에서 막을 수 있게 되면 모두에게 적용돼요.';
 
   @override
   String groupShotsTheyTurnedOnWait(String name) {
@@ -9354,13 +9778,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get groupShotsStarted => '스크린샷 막기가 여기 있는 모두에게 켜졌어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
+  String get groupShotsStarted =>
+      '스크린샷 막기가 여기 있는 모두에게 켜졌어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
 
   @override
-  String get groupShotsStartedDesk => 'Android용 Kryfo에서 스크린샷 막기가 켜졌어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
+  String get groupShotsStartedDesk =>
+      'Android용 Kryfo에서 스크린샷 막기가 켜졌어요. 서로의 메시지 복사·전달·저장도 꺼져요.';
 
   @override
-  String get groupShotsPaused => '여기 있는 누군가의 기기에서 아직 스크린샷을 막을 수 없어요. 막을 수 있게 되면 다시 모두에게 적용돼요.';
+  String get groupShotsPaused =>
+      '여기 있는 누군가의 기기에서 아직 스크린샷을 막을 수 없어요. 막을 수 있게 되면 다시 모두에게 적용돼요.';
 
   @override
   String get groupShotsCantYet => '아직 스크린샷을 막을 수 없어요';
@@ -9369,7 +9796,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupShotsAddTitle => '그래도 추가할까요?';
 
   @override
-  String get groupShotsAddPauses => '이 사람들이 자기 기기에서 스크린샷을 막을 수 있게 될 때까지, 스크린샷 막기가 여기 있는 모두에게 적용되지는 않아요.';
+  String get groupShotsAddPauses =>
+      '이 사람들이 자기 기기에서 스크린샷을 막을 수 있게 될 때까지, 스크린샷 막기가 여기 있는 모두에게 적용되지는 않아요.';
 
   @override
   String get groupShotsLeaveStays => '스크린샷 막기는 그대로예요.';
@@ -9387,7 +9815,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupShotsKeptOpen => '이 그룹에서는 다른 사람 파일을 다른 앱으로 여는 것이 꺼져 있어요';
 
   @override
-  String get groupShotsOldNotice => '이 그룹에서 스크린샷 막기를 켰어요. 지금 쓰는 Kryfo로는 아직 안 되니 업데이트해 주세요.';
+  String get groupShotsOldNotice =>
+      '이 그룹에서 스크린샷 막기를 켰어요. 지금 쓰는 Kryfo로는 아직 안 되니 업데이트해 주세요.';
 
   @override
   String get captureShotTaken => '스크린샷을 찍었어요. 다른 누구에게도 알리지 않았어요.';
@@ -9447,7 +9876,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String devicesUnlinksSoon(int days) {
-    final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String daysString = daysNumberFormat.format(days);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -9468,7 +9899,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devicesContactsSeeNothing => '연락처의 앱에는 내 기기가 표시되지 않아요.';
 
   @override
-  String get devicesUnusedRule => '30일 동안 열지 않은 기기는 스스로 연결을 해제하고 거기 있는 채팅을 완전히 지워요.';
+  String get devicesUnusedRule =>
+      '30일 동안 열지 않은 기기는 스스로 연결을 해제하고 거기 있는 채팅을 완전히 지워요.';
 
   @override
   String get devicesFull => '연결할 수 있는 기기 자리가 모두 찼어요. 다른 기기를 연결하려면 하나를 제거하세요.';
@@ -9483,7 +9915,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devicesRemoveAllTitle => '다른 기기를 모두 제거할까요?';
 
   @override
-  String get devicesRemoveAllLine => '연락처의 앱이 이 변경을 받으면, 그 기기들은 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 이 휴대폰에는 모든 게 남아요.';
+  String get devicesRemoveAllLine =>
+      '연락처의 앱이 이 변경을 받으면, 그 기기들은 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 이 휴대폰에는 모든 게 남아요.';
 
   @override
   String get devicesRemoveAllYes => '모두 제거';
@@ -9497,7 +9930,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => '연락처의 앱이 이 변경을 받으면, 그 기기는 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 다음에 온라인이 되면 그 기기에서 채팅을 완전히 지워요. 누군가 조작한 기기라면 이미 가진 것을 남겨 둘 수 있어요.';
+  String get devicesRemoveLine =>
+      '연락처의 앱이 이 변경을 받으면, 그 기기는 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 다음에 온라인이 되면 그 기기에서 채팅을 완전히 지워요. 누군가 조작한 기기라면 이미 가진 것을 남겨 둘 수 있어요.';
 
   @override
   String get devicesRemove => '제거';
@@ -9570,7 +10004,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devicesLinkReaching => '기기에 연결하는 중';
 
   @override
-  String get devicesLinkReachingLine => '양쪽 모두 Kryfo를 열어 두세요. Tor를 거치면 1분쯤 걸릴 수 있어요.';
+  String get devicesLinkReachingLine =>
+      '양쪽 모두 Kryfo를 열어 두세요. Tor를 거치면 1분쯤 걸릴 수 있어요.';
 
   @override
   String get devicesLinkCompare => '숫자가 같나요?';
@@ -9600,7 +10035,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devicesLinkUnreached => '기기에 연결할 수 없어요';
 
   @override
-  String get devicesLinkUnreachedLine => '새 기기에서 Kryfo가 열려 있고 코드가 보이는지 확인한 뒤 다시 시도하세요.';
+  String get devicesLinkUnreachedLine =>
+      '새 기기에서 Kryfo가 열려 있고 코드가 보이는지 확인한 뒤 다시 시도하세요.';
 
   @override
   String get devicesLinkStopped => '아무것도 연결하지 않았어요';
@@ -9612,7 +10048,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devicesLinkInterruptedLine => '연결이 중간에 끊겼어요. 새 코드로 다시 시작하세요.';
 
   @override
-  String get devicesLinkAlreadyLine => '이 컴퓨터는 이미 연결되어 있어요. 연결된 기기에서 제거한 뒤 다시 연결하세요.';
+  String get devicesLinkAlreadyLine =>
+      '이 컴퓨터는 이미 연결되어 있어요. 연결된 기기에서 제거한 뒤 다시 연결하세요.';
 
   @override
   String get scanLinkTitle => '기기의 코드 스캔';
@@ -9645,7 +10082,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get joinPreparing => '코드를 준비하는 중';
 
   @override
-  String get joinPreparingLine => 'Kryfo가 연결하는 중이에요. 이 컴퓨터가 온라인이 되면 바로 코드가 보여요.';
+  String get joinPreparingLine =>
+      'Kryfo가 연결하는 중이에요. 이 컴퓨터가 온라인이 되면 바로 코드가 보여요.';
 
   @override
   String get joinPreparingSlow => '처음 시작할 때는 Tor가 연결되느라 1~2분 걸릴 수 있어요.';
@@ -9678,7 +10116,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get joinUnreached => '휴대폰에 연결할 수 없어요';
 
   @override
-  String get joinUnreachedLine => '휴대폰이 온라인이고 Kryfo가 열려 있는지 확인한 뒤 새 코드로 다시 시도하세요.';
+  String get joinUnreachedLine =>
+      '휴대폰이 온라인이고 Kryfo가 열려 있는지 확인한 뒤 새 코드로 다시 시도하세요.';
 
   @override
   String get devicesNewNotice => '새 기기가 연결됐어요';
@@ -9715,13 +10154,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopLockNewTitle => '이 컴퓨터에서 Kryfo 잠그기';
 
   @override
-  String get desktopLockNewBody => 'Kryfo는 시작할 때마다 이 암호 문구를 물어요. 이 컴퓨터에 있는 메시지, 사진, 음성 메모, 파일, 연락처, 키를 잠가요.';
+  String get desktopLockNewBody =>
+      'Kryfo는 시작할 때마다 이 암호 문구를 물어요. 이 컴퓨터에 있는 메시지, 사진, 음성 메모, 파일, 연락처, 키를 잠가요.';
 
   @override
-  String get desktopLockHonest => 'Kryfo 폴더를 복사한 사람은 자기 컴퓨터에서 가능한 한 빠르게 암호 문구를 시도해 볼 수 있어요. 무작위 단어 네 개 이상이면 버텨요. 짧은 암호 문구는 못 버텨요.';
+  String get desktopLockHonest =>
+      'Kryfo 폴더를 복사한 사람은 자기 컴퓨터에서 가능한 한 빠르게 암호 문구를 시도해 볼 수 있어요. 무작위 단어 네 개 이상이면 버텨요. 짧은 암호 문구는 못 버텨요.';
 
   @override
-  String get desktopLockForgot => '암호 문구가 없으면 여기 있는 메시지, 파일, 키를 아무것도 열 수 없어요. 우리도 못 열어요.';
+  String get desktopLockForgot =>
+      '암호 문구가 없으면 여기 있는 메시지, 파일, 키를 아무것도 열 수 없어요. 우리도 못 열어요.';
 
   @override
   String get desktopLockField => '암호 문구';
@@ -9737,7 +10179,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String desktopLockShort(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     return '$countString자 이상';
@@ -9762,7 +10205,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopTrayLockedTip => '메시지를 받으려면 Kryfo를 여세요';
 
   @override
-  String get desktopTrayStillRunning => 'Kryfo는 트레이에서 계속 실행 중이에요. 종료하려면 트레이 아이콘을 쓰세요.';
+  String get desktopTrayStillRunning =>
+      'Kryfo는 트레이에서 계속 실행 중이에요. 종료하려면 트레이 아이콘을 쓰세요.';
 
   @override
   String get desktopRunSection => '이 컴퓨터에서';
@@ -9777,7 +10221,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopTrayOffLine => '창을 닫으면 Kryfo가 종료돼요.\n다시 열면 메시지가 와요.';
 
   @override
-  String get desktopTrayNoneLine => '이 데스크톱에는 트레이 아이콘이 없어요.\n창을 닫으면 Kryfo가 종료돼요.';
+  String get desktopTrayNoneLine =>
+      '이 데스크톱에는 트레이 아이콘이 없어요.\n창을 닫으면 Kryfo가 종료돼요.';
 
   @override
   String get desktopStartRow => '컴퓨터와 함께 시작';
@@ -9786,34 +10231,42 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopStartHint => '이 컴퓨터에 로그인하면 Kryfo가 트레이에서 시작해요.';
 
   @override
-  String get desktopStartRefused => '이 컴퓨터가 Kryfo를 함께 시작하지 못하게 했어요.\n직접 시작하면 Kryfo가 열려요.';
+  String get desktopStartRefused =>
+      '이 컴퓨터가 Kryfo를 함께 시작하지 못하게 했어요.\n직접 시작하면 Kryfo가 열려요.';
 
   @override
-  String get desktopStartHeldOff => 'Windows 시작 앱에서 Kryfo가 꺼져 있어요.\nWindows 설정, 앱, 시작 프로그램에서 켜세요.';
+  String get desktopStartHeldOff =>
+      'Windows 시작 앱에서 Kryfo가 꺼져 있어요.\nWindows 설정, 앱, 시작 프로그램에서 켜세요.';
 
   @override
-  String get desktopMicBlocked => '설정, 개인 정보 및 보안, 마이크에서 Windows가 데스크톱 앱의 마이크 사용을 허용하면 Kryfo가 녹음할 수 있어요.';
+  String get desktopMicBlocked =>
+      '설정, 개인 정보 및 보안, 마이크에서 Windows가 데스크톱 앱의 마이크 사용을 허용하면 Kryfo가 녹음할 수 있어요.';
 
   @override
   String get desktopMicNone => '음성 메모를 녹음하려면 마이크를 연결하세요.';
 
   @override
-  String get desktopNoCamera => 'Kryfo는 아직 이 컴퓨터에서 카메라를 쓸 수 없어요. 대신 링크나 코드를 쓰세요.';
+  String get desktopNoCamera =>
+      'Kryfo는 아직 이 컴퓨터에서 카메라를 쓸 수 없어요. 대신 링크나 코드를 쓰세요.';
 
   @override
   String get desktopAlreadyOpen => 'Kryfo가 이미 이 컴퓨터에서 열려 있어요.';
 
   @override
-  String get desktopFolderNotYours => 'Kryfo 폴더가 이 컴퓨터의 다른 계정 것이라서 Kryfo가 열지 않아요.';
+  String get desktopFolderNotYours =>
+      'Kryfo 폴더가 이 컴퓨터의 다른 계정 것이라서 Kryfo가 열지 않아요.';
 
   @override
-  String get desktopFolderNotPrivate => 'Kryfo가 자기 폴더를 나만 쓸 수 있게 만들지 못해서 열지 않아요.';
+  String get desktopFolderNotPrivate =>
+      'Kryfo가 자기 폴더를 나만 쓸 수 있게 만들지 못해서 열지 않아요.';
 
   @override
-  String get desktopLockOtherVersion => '이 잠금은 다른 버전의 Kryfo가 만든 것이라서 이 버전은 읽을 수 없어요.';
+  String get desktopLockOtherVersion =>
+      '이 잠금은 다른 버전의 Kryfo가 만든 것이라서 이 버전은 읽을 수 없어요.';
 
   @override
-  String get desktopNoMemoryFolder => 'Kryfo는 실행하는 동안 메모리에 비공개 폴더가 필요한데, 이 컴퓨터가 제공하지 않아서 열지 않아요.';
+  String get desktopNoMemoryFolder =>
+      'Kryfo는 실행하는 동안 메모리에 비공개 폴더가 필요한데, 이 컴퓨터가 제공하지 않아서 열지 않아요.';
 
   @override
   String get inviteNotYet => '이 초대는 아직 유효하지 않아요. 휴대폰의 시간을 확인하세요.';
@@ -9846,7 +10299,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modesPrivateTag => 'Tor · 필요하면 브리지';
 
   @override
-  String get modesPrivateLine => '아무도 내 IP 주소나 내가 누구인지 몰라요. 우리 서버도요. 차단을 피해 가는 길을 스스로 찾아요.';
+  String get modesPrivateLine =>
+      '아무도 내 IP 주소나 내가 누구인지 몰라요. 우리 서버도요. 차단을 피해 가는 길을 스스로 찾아요.';
 
   @override
   String get modesDefault => '기본';
@@ -9855,7 +10309,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modesFastTag => '우리 서버로 바로';
 
   @override
-  String get modesFastLine => 'Tor를 건너뛰어서 메시지가 더 빨리 오고 배터리도 덜 써요. 우리 서버는 연결된 동안에만 내 IP 주소를 보고, 절대 기록하거나 보관하지 않아요. 연락처는 그걸 절대 보지 못해요. 내 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
+  String get modesFastLine =>
+      'Tor를 건너뛰어서 메시지가 더 빨리 오고 배터리도 덜 써요. 우리 서버는 연결된 동안에만 내 IP 주소를 보고, 절대 기록하거나 보관하지 않아요. 연락처는 그걸 절대 보지 못해요. 내 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
 
   @override
   String get modesFastConnected => '빠름 · 연결됨';
@@ -9873,7 +10328,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modesDetails => '자세히';
 
   @override
-  String get modesBothLine => '둘 다 모든 메시지를 종단 간 암호화해요. 달라지는 건 누가 내 IP 주소를 볼 수 있는지뿐이에요.';
+  String get modesBothLine =>
+      '둘 다 모든 메시지를 종단 간 암호화해요. 달라지는 건 누가 내 IP 주소를 볼 수 있는지뿐이에요.';
 
   @override
   String get modesConnectionBridges => '연결과 브리지';
@@ -9885,7 +10341,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get serversTitle => '빠름 서버';
 
   @override
-  String get serversLine => '모든 메시지가 두 서버로 동시에 가요. 먼저 응답한 쪽이 전달하고, 하나가 멈추면 다른 쪽이 이어받아요.';
+  String get serversLine =>
+      '모든 메시지가 두 서버로 동시에 가요. 먼저 응답한 쪽이 전달하고, 하나가 멈추면 다른 쪽이 이어받아요.';
 
   @override
   String get serversOne => '서버 1';
@@ -9914,7 +10371,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get serversBackups => '공개 릴레이';
 
   @override
-  String get serversBackupsLine => '서버 1이 멈춘 동안에만, 그리고 Tor로만 쓰기 때문에 내 IP 주소를 절대 볼 수 없어요.';
+  String get serversBackupsLine =>
+      '서버 1이 멈춘 동안에만, 그리고 Tor로만 쓰기 때문에 내 IP 주소를 절대 볼 수 없어요.';
 
   @override
   String get serversStandingBy => '대기 중';
@@ -9926,7 +10384,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeMergedTitle => '릴레이와 빠름이 이제 하나예요';
 
   @override
-  String get homeMergedLine => '빠름을 쓰고 있어요. 예비 서버가 늘 준비되어 있어서, 하나가 멈춰도 연결이 유지돼요. 우리 서버에는 내 IP 주소가 보이지만, 내가 하는 말은 절대 보이지 않아요.';
+  String get homeMergedLine =>
+      '빠름을 쓰고 있어요. 예비 서버가 늘 준비되어 있어서, 하나가 멈춰도 연결이 유지돼요. 우리 서버에는 내 IP 주소가 보이지만, 내가 하는 말은 절대 보이지 않아요.';
 
   @override
   String get homeMergedGotIt => '알겠어요';
@@ -9938,7 +10397,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeOursDownTitle => '우리 서버가 응답하지 않아요';
 
   @override
-  String get homeOursDownLine => '몇 분 뒤 Tor가 연결되면 메시지는 공개 릴레이로도 가고, 우리 서버 중 하나가 응답하면 바로 다시 그쪽으로 돌아와요.';
+  String get homeOursDownLine =>
+      '몇 분 뒤 Tor가 연결되면 메시지는 공개 릴레이로도 가고, 우리 서버 중 하나가 응답하면 바로 다시 그쪽으로 돌아와요.';
 
   @override
   String get homeUsePrivate => '비공개 쓰기';
@@ -9953,7 +10413,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeSwitchedToFastRoute => '빠름으로 바꿨어요';
 
   @override
-  String get bridgesBridgeFirstFastSeen => '통하는 브리지를 Kryfo가 찾게 하세요. 빠름도 되지만, 이 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
+  String get bridgesBridgeFirstFastSeen =>
+      '통하는 브리지를 Kryfo가 찾게 하세요. 빠름도 되지만, 이 네트워크에는 내가 Kryfo에 연결하는 게 보여요.';
 
   @override
   String get appServersNotAnswering => '서버가 응답하지 않아요';
@@ -9968,7 +10429,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seenOurServersCould => '우리 서버가 볼 수도 있는 것';
 
   @override
-  String get seenIpWhy => '비공개에서는 모든 것이 Tor로 나가서 우리 서버에는 출구 노드가 보일 뿐, 내가 보이지 않아요. 빠름에서는 우리 두 서버로 바로 연결돼요. 연결된 동안 내 IP 주소를 보지만 기록은 남기지 않아요. 첫 번째 서버가 멈춘 동안에는 빠름도 공개 릴레이를 쓰는데, 그건 Tor로만 써요.';
+  String get seenIpWhy =>
+      '비공개에서는 모든 것이 Tor로 나가서 우리 서버에는 출구 노드가 보일 뿐, 내가 보이지 않아요. 빠름에서는 우리 두 서버로 바로 연결돼요. 연결된 동안 내 IP 주소를 보지만 기록은 남기지 않아요. 첫 번째 서버가 멈춘 동안에는 빠름도 공개 릴레이를 쓰는데, 그건 Tor로만 써요.';
 
   @override
   String get chatAlbumItDisappearsWithNo => '모두에게서 삭제돼요.';
@@ -9983,7 +10445,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingNameHeadline => '원한다면 공개 *@사용자 이름*을.';
 
   @override
-  String get onboardingNameLine => '공개 @사용자 이름이 있으면 사람들이 나를 찾을 수 있어요.\n건너뛰면 더 비공개로 지낼 수 있어요.\n나중에 추가해도 돼요.';
+  String get onboardingNameLine =>
+      '공개 @사용자 이름이 있으면 사람들이 나를 찾을 수 있어요.\n건너뛰면 더 비공개로 지낼 수 있어요.\n나중에 추가해도 돼요.';
 
   @override
   String get onboardingNameSkip => '지금은 건너뛰기 →';
@@ -9997,7 +10460,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingInviteHeadline => '이제 *누군가 초대*하세요.';
 
   @override
-  String get onboardingInviteLead => '어떤 메신저로든 링크를 보내세요.\nKryfo가 열리거나, 받을 곳을 알려 줘요.';
+  String get onboardingInviteLead =>
+      '어떤 메신저로든 링크를 보내세요.\nKryfo가 열리거나, 받을 곳을 알려 줘요.';
 
   @override
   String get onboardingInviteSomeone => '누군가 초대하기 →';
@@ -10107,10 +10571,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkedClearHereOnly => '여기 있는 모든 메시지가 이 컴퓨터에서만 지워져요. 휴대폰에는 남아요.';
 
   @override
-  String get linkedDeleteHereOnly => '모든 메시지와 연락처가 이 컴퓨터에서만 사라져요. 휴대폰에는 채팅이 남아요.';
+  String get linkedDeleteHereOnly =>
+      '모든 메시지와 연락처가 이 컴퓨터에서만 사라져요. 휴대폰에는 채팅이 남아요.';
 
   @override
-  String get linkedBlockHereOnly => '상대의 메시지가 이 컴퓨터에는 더 이상 오지 않아요. 상대에게는 알리지 않아요. 휴대폰에서도 막으려면 휴대폰에서도 차단하세요.';
+  String get linkedBlockHereOnly =>
+      '상대의 메시지가 이 컴퓨터에는 더 이상 오지 않아요. 상대에게는 알리지 않아요. 휴대폰에서도 막으려면 휴대폰에서도 차단하세요.';
 
   @override
   String get historyCopyTitle => '채팅 기록';
@@ -10174,7 +10640,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String historyCopyLeft(num count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -10190,7 +10657,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String historyCopyLeftChats(num count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -10221,7 +10689,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String a11yPinDigits(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -10235,7 +10704,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String a11yPassChars(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -10293,7 +10763,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String a11yNewMessages(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -10387,13 +10858,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get transferChannel => '파일 전송';
 
   @override
-  String get transferChannelLine => '파일을 보내거나 다운로드하는 동안 표시돼요. 채팅이나 파일 이름은 절대 보여 주지 않아요.';
+  String get transferChannelLine =>
+      '파일을 보내거나 다운로드하는 동안 표시돼요. 채팅이나 파일 이름은 절대 보여 주지 않아요.';
 
   @override
   String get autoGetTitle => '자동 다운로드';
 
   @override
-  String get autoGetLine => '여기 설정대로 파일이 누르지 않아도 와요. 기다리는 파일은 파일 서버에 최대 일주일 동안 남아 있어요.';
+  String get autoGetLine =>
+      '여기 설정대로 파일이 누르지 않아도 와요. 기다리는 파일은 파일 서버에 최대 일주일 동안 남아 있어요.';
 
   @override
   String get autoGetPhotos => '사진';
@@ -10420,22 +10893,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsFiles => '파일';
 
   @override
-  String get desktopLockAccountBody => 'Kryfo가 이 컴퓨터에 보관하는 모든 것은 암호화되어 있어요. 컴퓨터 계정으로 열려요.';
+  String get desktopLockAccountBody =>
+      'Kryfo가 이 컴퓨터에 보관하는 모든 것은 암호화되어 있어요. 컴퓨터 계정으로 열려요.';
 
   @override
   String get desktopLockAddPassphrase => '암호 문구 추가';
 
   @override
-  String get desktopLockWithoutPassphrase => '암호 문구가 없으면 내 컴퓨터 계정을 쓰는 누구나 Kryfo를 열 수 있어요.';
+  String get desktopLockWithoutPassphrase =>
+      '암호 문구가 없으면 내 컴퓨터 계정을 쓰는 누구나 Kryfo를 열 수 있어요.';
 
   @override
-  String get desktopLockKeyringRefused => 'Kryfo가 이 컴퓨터의 키링에 키를 보관할 수 없었어요. 대신 암호 문구를 추가하세요.';
+  String get desktopLockKeyringRefused =>
+      'Kryfo가 이 컴퓨터의 키링에 키를 보관할 수 없었어요. 대신 암호 문구를 추가하세요.';
 
   @override
-  String get desktopKeyMissing => '이 컴퓨터 계정에는 Kryfo 데이터의 키가 없어요. Kryfo 백업이 있으면 모든 걸 되돌릴 수 있어요. Kryfo 폴더를 옮겼다면, 원래 컴퓨터 계정에서 암호 문구를 추가한 뒤 다시 복사하세요.';
+  String get desktopKeyMissing =>
+      '이 컴퓨터 계정에는 Kryfo 데이터의 키가 없어요. Kryfo 백업이 있으면 모든 걸 되돌릴 수 있어요. Kryfo 폴더를 옮겼다면, 원래 컴퓨터 계정에서 암호 문구를 추가한 뒤 다시 복사하세요.';
 
   @override
-  String get desktopKeyUnreachable => 'Kryfo가 지금 이 컴퓨터의 키에 접근할 수 없어요. 컴퓨터가 요청하면 키링 잠금을 풀고 다시 시도하세요.';
+  String get desktopKeyUnreachable =>
+      'Kryfo가 지금 이 컴퓨터의 키에 접근할 수 없어요. 컴퓨터가 요청하면 키링 잠금을 풀고 다시 시도하세요.';
 
   @override
   String get desktopPassRow => '이 컴퓨터의 암호 문구';
@@ -10465,7 +10943,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopPassNew => '새 암호 문구';
 
   @override
-  String get desktopPassStays => '이 컴퓨터에는 Kryfo가 쓸 수 있는 키링이 없어서 암호 문구는 그대로 있어요.';
+  String get desktopPassStays =>
+      '이 컴퓨터에는 Kryfo가 쓸 수 있는 키링이 없어서 암호 문구는 그대로 있어요.';
 
   @override
   String get desktopPassAdded => '암호 문구를 추가했어요';
@@ -10477,16 +10956,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopPassChanged => '암호 문구를 바꿨어요';
 
   @override
-  String get desktopPassRemoveBody => '없애려면 암호 문구를 입력하세요. 그다음부터 Kryfo는 컴퓨터 계정으로 열려요.';
+  String get desktopPassRemoveBody =>
+      '없애려면 암호 문구를 입력하세요. 그다음부터 Kryfo는 컴퓨터 계정으로 열려요.';
 
   @override
-  String get desktopKeyUnreachableWindows => 'Kryfo가 지금 이 컴퓨터의 보안 칩에 있는 키에 접근할 수 없어요. 잠시 후 다시 시도해 주세요.';
+  String get desktopKeyUnreachableWindows =>
+      'Kryfo가 지금 이 컴퓨터의 보안 칩에 있는 키에 접근할 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get desktopLockAccountRefused => 'Kryfo가 Windows 계정에 키를 보관할 수 없었어요. 대신 암호 문구를 추가하세요.';
+  String get desktopLockAccountRefused =>
+      'Kryfo가 Windows 계정에 키를 보관할 수 없었어요. 대신 암호 문구를 추가하세요.';
 
   @override
-  String get desktopPassStaysWindows => 'Kryfo가 Windows 계정에 키를 보관할 수 없어서 암호 문구는 그대로 있어요.';
+  String get desktopPassStaysWindows =>
+      'Kryfo가 Windows 계정에 키를 보관할 수 없어서 암호 문구는 그대로 있어요.';
 
   @override
   String get desktopBackupCardTitle => '가끔 백업하세요';
@@ -10558,10 +11041,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingDeskRunTitle => 'Kryfo는 계속 *실행*돼요.';
 
   @override
-  String get onboardingDeskRunLead => '창을 닫으면 Kryfo는 트레이에서 기다려요.\n메시지는 계속 와요.\n둘 다 설정의 알림에서 바꿀 수 있어요.';
+  String get onboardingDeskRunLead =>
+      '창을 닫으면 Kryfo는 트레이에서 기다려요.\n메시지는 계속 와요.\n둘 다 설정의 알림에서 바꿀 수 있어요.';
 
   @override
-  String get savedLongPressAnyMessageDesk => '메시지를 오른쪽 클릭하고 저장을 고르면 여기에 남겨 둘 수 있어요.';
+  String get savedLongPressAnyMessageDesk =>
+      '메시지를 오른쪽 클릭하고 저장을 고르면 여기에 남겨 둘 수 있어요.';
 
   @override
   String get chatFailedTapToRetryDesk => '실패 · 클릭해서 다시 시도';
@@ -10633,13 +11118,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get voiceModelPrivacy => 'Tor로 다운로드해서 이 휴대폰에 보관해요. 음성 메시지는 절대 휴대폰 밖으로 나가지 않아요.';
+  String get voiceModelPrivacy =>
+      'Tor로 다운로드해서 이 휴대폰에 보관해요. 음성 메시지는 절대 휴대폰 밖으로 나가지 않아요.';
 
   @override
-  String get voiceModelPrivacyDesk => 'Tor로 다운로드해서 이 컴퓨터에 보관해요. 음성 메시지는 절대 컴퓨터 밖으로 나가지 않아요.';
+  String get voiceModelPrivacyDesk =>
+      'Tor로 다운로드해서 이 컴퓨터에 보관해요. 음성 메시지는 절대 컴퓨터 밖으로 나가지 않아요.';
 
   @override
-  String get voiceModelFailNoTor => 'Tor가 아직 연결되지 않았어요. 모델은 Tor로만 다운로드하니, 연결되면 다시 시도하세요.';
+  String get voiceModelFailNoTor =>
+      'Tor가 아직 연결되지 않았어요. 모델은 Tor로만 다운로드하니, 연결되면 다시 시도하세요.';
 
   @override
   String get voiceModelRemoveTitle => '음성 모델을 없앨까요?';
@@ -10651,7 +11139,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get voiceKeptNote => '받아쓰기는 채팅과 함께 이 휴대폰에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
-  String get voiceKeptNoteDesk => '받아쓰기는 채팅과 함께 이 컴퓨터에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
+  String get voiceKeptNoteDesk =>
+      '받아쓰기는 채팅과 함께 이 컴퓨터에 암호화되어 보관되고, 채팅과 함께 삭제돼요.';
 
   @override
   String get voiceNotNow => '나중에';
@@ -10663,25 +11152,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get unlinkedTitle => '이 기기는 연결이 해제됐어요';
 
   @override
-  String get unlinkedRemovedLine => '휴대폰이 이 기기를 내 계정에서 제거해서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
+  String get unlinkedRemovedLine =>
+      '휴대폰이 이 기기를 내 계정에서 제거해서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedUnusedLine => '30일 동안 열지 않아서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
+  String get unlinkedUnusedLine =>
+      '30일 동안 열지 않아서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedSilentLine => '30일 동안 휴대폰에서 아무 소식이 없어서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
+  String get unlinkedSilentLine =>
+      '30일 동안 휴대폰에서 아무 소식이 없어서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedClockLine => '시계가 과거로 돌려져서, 채팅을 지키려고 Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
+  String get unlinkedClockLine =>
+      '시계가 과거로 돌려져서, 채팅을 지키려고 Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedBrokenLine => '마지막으로 언제 열었는지 알 수 없어서, 채팅을 지키려고 Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
+  String get unlinkedBrokenLine =>
+      '마지막으로 언제 열었는지 알 수 없어서, 채팅을 지키려고 Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
   String get unlinkedSelfLine => '내가 연결을 해제해서, Kryfo가 여기 보관하던 모든 걸 완전히 지웠어요.';
 
   @override
-  String get unlinkedAgainLine => '채팅은 휴대폰에 그대로 있어요. 여기서 다시 Kryfo를 쓰려면 이 기기를 휴대폰에 연결하세요.';
+  String get unlinkedAgainLine =>
+      '채팅은 휴대폰에 그대로 있어요. 여기서 다시 Kryfo를 쓰려면 이 기기를 휴대폰에 연결하세요.';
 
   @override
   String get unlinkedClose => 'Kryfo 닫기';
@@ -10693,7 +11188,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devicesLeaveTitle => '이 기기의 연결을 해제할까요?';
 
   @override
-  String get devicesLeaveLine => 'Kryfo가 휴대폰에 알리고 여기 보관하던 모든 걸 완전히 지워요. 채팅은 휴대폰에 남아요.';
+  String get devicesLeaveLine =>
+      'Kryfo가 휴대폰에 알리고 여기 보관하던 모든 걸 완전히 지워요. 채팅은 휴대폰에 남아요.';
 
   @override
   String get devicesLeaveYes => '연결 해제하고 지우기';
@@ -10726,7 +11222,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devicesUnknownNotice => '다른 곳에서 연결된 기기';
 
   @override
-  String get devicesUnknownLine => '다른 Kryfo가 내 계정에 기기를 연결했어요. 이 휴대폰이 그 기기를 목록에서 뺐어요.';
+  String get devicesUnknownLine =>
+      '다른 Kryfo가 내 계정에 기기를 연결했어요. 이 휴대폰이 그 기기를 목록에서 뺐어요.';
 
   @override
   String get albumPrevious => '이전';
@@ -10738,7 +11235,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notesHoldHintDesk => '메모를 오른쪽 클릭하면 복사하거나 삭제할 수 있어요.';
 
   @override
-  String get pinsNothingPinnedHereYetDesk => '아직 고정된 게 없어요. 메시지를 오른쪽 클릭하고 고정을 고르면, 채팅의 모두를 위해 여기에 놓여요.';
+  String get pinsNothingPinnedHereYetDesk =>
+      '아직 고정된 게 없어요. 메시지를 오른쪽 클릭하고 고정을 고르면, 채팅의 모두를 위해 여기에 놓여요.';
 
   @override
   String get chatGalleryDesk => '사진';
@@ -10776,7 +11274,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bridgesShareThisBridge => '이 브리지 공유';
 
   @override
-  String get bridgesShareItPrivately => '믿을 수 있는 사람에게만 조용히 공유하세요. 공개 페이지에 올리지 않은 브리지가 더 오래 작동해요.';
+  String get bridgesShareItPrivately =>
+      '믿을 수 있는 사람에게만 조용히 공유하세요. 공개 페이지에 올리지 않은 브리지가 더 오래 작동해요.';
 
   @override
   String get bridgesCopyBridge => '브리지 복사';
@@ -10826,31 +11325,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tipsAsking => 'Google Play에 가격을 묻는 중';
 
   @override
-  String get tipsBadgeOnly => '팁으로 받는 건 서포터 배지뿐이에요. 배지가 있든 없든 Kryfo의 모든 것은 모두에게 계속 무료예요.';
+  String get tipsBadgeOnly =>
+      '팁으로 받는 건 서포터 배지뿐이에요. 배지가 있든 없든 Kryfo의 모든 것은 모두에게 계속 무료예요.';
 
   @override
-  String get tipsThroughPlay => '결제는 Google Play로 해요. 우리는 카드 정보도, 이름도 절대 보지 못해요.';
+  String get tipsThroughPlay =>
+      '결제는 Google Play로 해요. 우리는 카드 정보도, 이름도 절대 보지 못해요.';
 
   @override
-  String get tipsBadgeStays => '배지는 이 휴대폰에 있어요. ‘나’에서 배지를 보일지, 연락처에게 보여 줄지 고를 수 있어요.';
+  String get tipsBadgeStays =>
+      '배지는 이 휴대폰에 있어요. ‘나’에서 배지를 보일지, 연락처에게 보여 줄지 고를 수 있어요.';
 
   @override
   String get tipsRestore => '내 배지 복원';
 
   @override
-  String get tipsRestoreLine => '전에 팁을 보냈나요? 같은 Google 계정으로 로그인한 휴대폰이라면 어디서든 배지가 돌아와요.';
+  String get tipsRestoreLine =>
+      '전에 팁을 보냈나요? 같은 Google 계정으로 로그인한 휴대폰이라면 어디서든 배지가 돌아와요.';
 
   @override
   String tipsRestored(String tier) {
-    String _temp0 = intl.Intl.selectLogic(
-      tier,
-      {
-        'supporter': '서포터 배지가 돌아왔어요',
-        'patron': '후원자 배지가 돌아왔어요',
-        'guardian': '수호자 배지가 돌아왔어요',
-        'other': '서포터 배지가 돌아왔어요',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'supporter': '서포터 배지가 돌아왔어요',
+      'patron': '후원자 배지가 돌아왔어요',
+      'guardian': '수호자 배지가 돌아왔어요',
+      'other': '서포터 배지가 돌아왔어요',
+    });
     return '$_temp0';
   }
 
@@ -10858,7 +11358,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tipsNothingToRestore => '이 Google 계정으로는 아직 팁이 없어요';
 
   @override
-  String get tipsUnavailable => '팁은 Google Play로 보내요. 이 휴대폰에서 Google Play가 작동하면 여기에 나와요.';
+  String get tipsUnavailable =>
+      '팁은 Google Play로 보내요. 이 휴대폰에서 Google Play가 작동하면 여기에 나와요.';
 
   @override
   String get tipsSoon => '곧 여기서 팁을 보낼 수 있어요.';
@@ -10874,29 +11375,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String tipsGranted(String tier) {
-    String _temp0 = intl.Intl.selectLogic(
-      tier,
-      {
-        'supporter': '이제 서포터 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
-        'patron': '이제 후원자 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
-        'guardian': '이제 수호자 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
-        'other': '이제 서포터 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'supporter': '이제 서포터 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
+      'patron': '이제 후원자 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
+      'guardian': '이제 수호자 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
+      'other': '이제 서포터 배지가 있어요. 다른 건 열리지 않아요. Kryfo의 모든 것은 모두에게 계속 무료예요.',
+    });
     return '$_temp0';
   }
 
   @override
   String tipsKept(String tier) {
-    String _temp0 = intl.Intl.selectLogic(
-      tier,
-      {
-        'supporter': '팁 고마워요. 더 높은 서포터 배지는 그대로예요.',
-        'patron': '팁 고마워요. 더 높은 후원자 배지는 그대로예요.',
-        'guardian': '팁 고마워요. 더 높은 수호자 배지는 그대로예요.',
-        'other': '팁 고마워요. 더 높은 서포터 배지는 그대로예요.',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'supporter': '팁 고마워요. 더 높은 서포터 배지는 그대로예요.',
+      'patron': '팁 고마워요. 더 높은 후원자 배지는 그대로예요.',
+      'guardian': '팁 고마워요. 더 높은 수호자 배지는 그대로예요.',
+      'other': '팁 고마워요. 더 높은 서포터 배지는 그대로예요.',
+    });
     return '$_temp0';
   }
 
@@ -10951,10 +11446,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get groupMembersNeedUpdate => '이전 버전 Kryfo를 쓰는 멤버가 있어요. 여기서 메시지를 받으려면 업데이트해야 해요.';
+  String get groupMembersNeedUpdate =>
+      '이전 버전 Kryfo를 쓰는 멤버가 있어요. 여기서 메시지를 받으려면 업데이트해야 해요.';
 
   @override
-  String get onboardingAlwaysOnNotice => 'Kryfo가 닫혀 있을 때도 메시지가 오도록, Android에는 계속 떠 있는 무음 알림이 하나 필요해요.';
+  String get onboardingAlwaysOnNotice =>
+      'Kryfo가 닫혀 있을 때도 메시지가 오도록, Android에는 계속 떠 있는 무음 알림이 하나 필요해요.';
 
   @override
   String get toolsSendToAChat => '채팅으로 보내기';
@@ -10966,7 +11463,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolsLockThisFile => '이 파일 잠그기';
 
   @override
-  String get toolsLockThisFileLine => 'Kryfo가 비밀번호로 잠글 수 있어서, 비밀번호를 아는 사람만 열 수 있어요.';
+  String get toolsLockThisFileLine =>
+      'Kryfo가 비밀번호로 잠글 수 있어서, 비밀번호를 아는 사람만 열 수 있어요.';
 
   @override
   String get toolsDropHere => '파일을 여기에 놓으면 도구에서 열려요';
@@ -10984,7 +11482,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cleanNotYetHere => '이 사진은 아직 여기서 정리할 수 없어요';
 
   @override
-  String get cleanNotYetHereLine => '곧 나올 업데이트에서 이런 사진도 컴퓨터에서 정리할 수 있게 돼요. 사진은 원래 그대로예요.';
+  String get cleanNotYetHereLine =>
+      '곧 나올 업데이트에서 이런 사진도 컴퓨터에서 정리할 수 있게 돼요. 사진은 원래 그대로예요.';
 
   @override
   String get deskLinkRowHint => '휴대폰의 Kryfo를 여기서 쓰기';
@@ -10999,7 +11498,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deskLinkGoesTitle => '먼저 이 컴퓨터가 완전히 지워져요';
 
   @override
-  String get deskLinkGoesLine => '이 컴퓨터의 자체 신원, 채팅, 연락처가 지워져요. 숨긴 채팅, 위장, 나에게 쓰는 메모도 사라져요. 내 폴더에 저장한 파일은 남아요.';
+  String get deskLinkGoesLine =>
+      '이 컴퓨터의 자체 신원, 채팅, 연락처가 지워져요. 숨긴 채팅, 위장, 나에게 쓰는 메모도 사라져요. 내 폴더에 저장한 파일은 남아요.';
 
   @override
   String get deskLinkBackupRow => '먼저 백업';
@@ -11008,7 +11508,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deskLinkBackupHint => '이 컴퓨터의 채팅을 12자 이상의 암호 문구로 파일에 보관해요';
 
   @override
-  String get deskLinkConfirmLine => '이 컴퓨터의 신원과 채팅이 완전히 지워져요. 그다음 Kryfo가 스캔할 코드와 함께 다시 열려요.';
+  String get deskLinkConfirmLine =>
+      '이 컴퓨터의 신원과 채팅이 완전히 지워져요. 그다음 Kryfo가 스캔할 코드와 함께 다시 열려요.';
 
   @override
   String get deskLinkConfirmYes => '지우고 연결';
@@ -11044,7 +11545,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get metaReaderColourProfileName => '색 프로필 이름';
 
   @override
-  String get cleanPixelMarksStay => '이미지 생성기가 숨겨 넣는 워터마크처럼 픽셀 자체에 숨겨진 표시와, 사진에 보이는 것은 그대로 남아요.';
+  String get cleanPixelMarksStay =>
+      '이미지 생성기가 숨겨 넣는 워터마크처럼 픽셀 자체에 숨겨진 표시와, 사진에 보이는 것은 그대로 남아요.';
 
   @override
   String translateOfferDownload(Object language, Object size) {
@@ -11067,10 +11569,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get translateWaitsWifi => 'Wi-Fi를 기다리는 중이에요. 이 휴대폰이 Wi-Fi에 연결되면 다운로드가 저절로 시작돼요.';
+  String get translateWaitsWifi =>
+      'Wi-Fi를 기다리는 중이에요. 이 휴대폰이 Wi-Fi에 연결되면 다운로드가 저절로 시작돼요.';
 
   @override
-  String get translateWaitsWifiDesk => 'Wi-Fi를 기다리는 중이에요. 이 컴퓨터가 Wi-Fi에 연결되면 다운로드가 저절로 시작돼요.';
+  String get translateWaitsWifiDesk =>
+      'Wi-Fi를 기다리는 중이에요. 이 컴퓨터가 Wi-Fi에 연결되면 다운로드가 저절로 시작돼요.';
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fi를 기다리는 중';
@@ -11091,7 +11595,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+  String translatePackLineTwoFastDesk(
+    Object language,
+    Object other,
+    Object size,
+  ) {
     return '메시지는 이 컴퓨터 안에서 번역되고 밖으로 나가지 않아요. 그러려면 $language와 $other 언어 팩(합쳐서 약 $size)을 우리 서버에서 한 번 다운로드해야 해요.';
   }
 
@@ -11170,7 +11678,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileOpenWith => '다른 앱으로 열기…';
 
   @override
-  String get fileOpenWithNote => '다른 앱이 이 파일을 볼 수 있게 돼요. 그 전까지 Kryfo는 암호화해서 보관해요.';
+  String get fileOpenWithNote =>
+      '다른 앱이 이 파일을 볼 수 있게 돼요. 그 전까지 Kryfo는 암호화해서 보관해요.';
 
   @override
   String get fileOtherAppKeepsCopy => '다른 앱에 사본이 남아요.';
@@ -11234,7 +11743,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get filePdfLocked => '이 PDF에는 비밀번호가 있어요. 읽으려면 다른 앱으로 여세요.';
 
   @override
-  String get filePdfUnreadable => 'Kryfo가 이 PDF를 표시할 수 없어요. 저장하거나 다른 앱으로 열 수 있어요.';
+  String get filePdfUnreadable =>
+      'Kryfo가 이 PDF를 표시할 수 없어요. 저장하거나 다른 앱으로 열 수 있어요.';
 
   @override
   String get soundOpenPlayer => '플레이어 열기';
@@ -11391,7 +11901,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notifRequestPopups => '메시지 요청 팝업';
 
   @override
-  String get notifRequestPopupsHint => '켜면 새 요청이 소리와 함께 팝업으로 떠요. 끄면 알림 안에서 조용히 기다려요.';
+  String get notifRequestPopupsHint =>
+      '켜면 새 요청이 소리와 함께 팝업으로 떠요. 끄면 알림 안에서 조용히 기다려요.';
 
   @override
   String homeGroupLine(String name, String preview) {
@@ -11408,7 +11919,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String bannerNewMessages(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -11460,7 +11972,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trayHint => '파일을 길게 누르면 이름을 바꿀 수 있어요. 모든 파일은 보내기 전에 정리돼요.';
 
   @override
-  String get trayHintSome => '파일을 길게 누르면 이름을 바꿀 수 있어요. 사진과 동영상은 정리돼요. 다른 파일은 그대로 보내져요.';
+  String get trayHintSome =>
+      '파일을 길게 누르면 이름을 바꿀 수 있어요. 사진과 동영상은 정리돼요. 다른 파일은 그대로 보내져요.';
 
   @override
   String get trayTimeSoon => 'Tor로 1분 미만';
@@ -11591,7 +12104,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get filesRemoveDownload => '다운로드 삭제';
 
   @override
-  String get filesRemoveDownloadLine => '이 휴대폰의 공간이 비워져요. 메시지는 남아요. 파일은 다시 다운로드할 수 없으니, 필요하면 다시 보내 달라고 하세요.';
+  String get filesRemoveDownloadLine =>
+      '이 휴대폰의 공간이 비워져요. 메시지는 남아요. 파일은 다시 다운로드할 수 없으니, 필요하면 다시 보내 달라고 하세요.';
 
   @override
   String get filesRemoveDownloadYes => '삭제';
@@ -11650,16 +12164,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsShareMenuHint => '다른 앱에서 공유할 때 최근 채팅이 이름과 함께 보여요.';
 
   @override
-  String get settingsShareMenuHintLocked => '최근 채팅은 Kryfo 잠금이 풀려 있을 때만 다른 앱의 공유 메뉴에 이름과 함께 보여요.';
+  String get settingsShareMenuHintLocked =>
+      '최근 채팅은 Kryfo 잠금이 풀려 있을 때만 다른 앱의 공유 메뉴에 이름과 함께 보여요.';
 
   @override
-  String get settingsShareMenuDisguised => 'Kryfo가 다른 아이콘을 쓰는 동안에는 채팅이 공유 메뉴에 나오지 않아요.';
+  String get settingsShareMenuDisguised =>
+      'Kryfo가 다른 아이콘을 쓰는 동안에는 채팅이 공유 메뉴에 나오지 않아요.';
 
   @override
   String get connCheckTitle => '내 연결 확인';
 
   @override
-  String get connCheckLine => '공유되는 건 이게 전부예요. 여기서 Tor가 어떻게 나가는지, 얼마나 걸렸는지, 무엇이 통하지 않았는지. IP 주소, 위치, 브리지 줄, 내 기기를 알아볼 수 있는 건 없어요. 복사하거나 보내기 전까지는 아무것도 나가지 않아요.';
+  String get connCheckLine =>
+      '공유되는 건 이게 전부예요. 여기서 Tor가 어떻게 나가는지, 얼마나 걸렸는지, 무엇이 통하지 않았는지. IP 주소, 위치, 브리지 줄, 내 기기를 알아볼 수 있는 건 없어요. 복사하거나 보내기 전까지는 아무것도 나가지 않아요.';
 
   @override
   String get connCheckEnglish => '어디서나 똑같이 읽히도록 확인 결과는 영어로 되어 있어요.';
@@ -11677,10 +12194,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get storyHint => 'Kryfo를 쓰는 이유를 내 말로. 이야기는 동의가 있을 때만 공유돼요.';
 
   @override
-  String get storyHintAnon => 'Kryfo를 쓰는 이유를 내 말로. 익명으로 써도 되고, 이야기는 동의가 있을 때만 공유돼요.';
+  String get storyHintAnon =>
+      'Kryfo를 쓰는 이유를 내 말로. 익명으로 써도 되고, 이야기는 동의가 있을 때만 공유돼요.';
 
   @override
-  String get storyTemplate => 'Kryfo를 쓰는 이유:\n\n내가 사는 곳에서 막혀 있는 것:\n\n지역(선택):\n';
+  String get storyTemplate =>
+      'Kryfo를 쓰는 이유:\n\n내가 사는 곳에서 막혀 있는 것:\n\n지역(선택):\n';
 
   @override
   String get chatFindingMessage => '메시지를 찾는 중';
@@ -11799,7 +12318,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get docCantCleanLine => 'Kryfo가 이 파일을 정리할 수 없어요. 원래 그대로 보내져요.';
 
   @override
-  String get docCantCleanLocked => '비밀번호로 보호되어 있어서 Kryfo가 정리할 수 없어요. 원래 그대로 보내져요.';
+  String get docCantCleanLocked =>
+      '비밀번호로 보호되어 있어서 Kryfo가 정리할 수 없어요. 원래 그대로 보내져요.';
 
   @override
   String get docCantCleanSigned => '서명이 되어 있어서, 정리하면 서명이 깨져요. 원래 그대로 보내져요.';
@@ -11957,7 +12477,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sendSheetOpenInGallery => '갤러리에서 열기';
 
   @override
-  String get pickNotOnPhone => '사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.';
+  String get pickNotOnPhone =>
+      '사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.';
 
   @override
   String get shareOfflineRow => 'Kryfo 오프라인으로 공유';
@@ -11978,7 +12499,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sharePickHead => '인터넷이 없나요?\n*건네주세요.*';
 
   @override
-  String get sharePickLine => '옆에 있는 사람에게 Kryfo를 주세요. 앱 스토어도, 인터넷도, 중간에 누구도 필요 없어요.';
+  String get sharePickLine =>
+      '옆에 있는 사람에게 Kryfo를 주세요. 앱 스토어도, 인터넷도, 중간에 누구도 필요 없어요.';
 
   @override
   String get shareHow => '방법';
@@ -12017,7 +12539,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String shareMb(int mb) {
-    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String mbString = mbNumberFormat.format(mb);
 
     return '$mbString MB';
@@ -12048,7 +12572,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareOnlyTheseTwo => '이 휴대폰과 상대 휴대폰만 쓰는 거예요. 인터넷에는 연결되어 있지 않아요.';
 
   @override
-  String get shareLeftWifi => '이걸 위해 휴대폰이 원래 Wi-Fi 연결을 끊었어요. 공유를 멈출 때까지 Kryfo는 모바일 데이터를 써요.';
+  String get shareLeftWifi =>
+      '이걸 위해 휴대폰이 원래 Wi-Fi 연결을 끊었어요. 공유를 멈출 때까지 Kryfo는 모바일 데이터를 써요.';
 
   @override
   String get shareTheyreConnected => '상대가 연결했어요';
@@ -12060,7 +12585,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareTurnOnHotspot => '핫스팟을 켜세요';
 
   @override
-  String get shareOwnLine => '이 Android 버전에서는 Kryfo가 직접 Wi-Fi를 만들 수 없어요. 설정에서 스위치 하나면 돼요.';
+  String get shareOwnLine =>
+      '이 Android 버전에서는 Kryfo가 직접 Wi-Fi를 만들 수 없어요. 설정에서 스위치 하나면 돼요.';
 
   @override
   String get shareOpenHotspotSettings => '핫스팟 설정 열기';
@@ -12078,7 +12604,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareWaitingHotspot => '핫스팟을 기다리는 중';
 
   @override
-  String get shareOwnJoinLine => '상대는 자기 Wi-Fi 설정에서, 내 설정에 보이는 이름과 비밀번호로 연결해요. 모바일 데이터가 켜져 있으면 연결된 동안 상대도 쓸 수 있어요.';
+  String get shareOwnJoinLine =>
+      '상대는 자기 Wi-Fi 설정에서, 내 설정에 보이는 이름과 비밀번호로 연결해요. 모바일 데이터가 켜져 있으면 연결된 동안 상대도 쓸 수 있어요.';
 
   @override
   String get shareStepTwo => '2단계 중 2단계 · 상대 카메라';
@@ -12109,9 +12636,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String shareDownloading(int done, int total) {
-    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
     final String doneString = doneNumberFormat.format(done);
-    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
     return '다운로드 중 · $doneString / $totalString MB';
@@ -12142,7 +12672,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareSameWords => '같은 *4단어인가요?*';
 
   @override
-  String get shareSameOk => '4단어로 뒤바뀐 사본을 알아챌 수 있어요. 진짜인지 확실히 하려면 내 Wi-Fi나 케이블로 공유하세요.';
+  String get shareSameOk =>
+      '4단어로 뒤바뀐 사본을 알아챌 수 있어요. 진짜인지 확실히 하려면 내 Wi-Fi나 케이블로 공유하세요.';
 
   @override
   String get shareSameBad => '다른 단어: 쓰지 말고 지우라고 알려 주세요.';
@@ -12155,7 +12686,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String shareDoneLine(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -12194,7 +12726,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sharePageAfter => '설치한 뒤에는 다운로드한 파일을 지우고 저장된 이 Wi-Fi도 삭제하세요.';
 
   @override
-  String get shareDeskOwnUnchecked => '아직 공식 배포본과 대조하지 않았어요. Tor가 연결되면 Kryfo가 확인해요.';
+  String get shareDeskOwnUnchecked =>
+      '아직 공식 배포본과 대조하지 않았어요. Tor가 연결되면 Kryfo가 확인해요.';
 
   @override
   String get shareDeskOwnOther => '공식 배포본과 달라서 Kryfo가 넘겨주지 않아요.';
@@ -12203,7 +12736,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskOwnCheckHead => 'Kryfo는 확인한 설치 프로그램만 넘겨줘요';
 
   @override
-  String get shareWifiOffKryfoKept => '작은 Wi-Fi가 다시 꺼졌어요. Kryfo는 누가 다운로드했는지 아무것도 남기지 않아요.';
+  String get shareWifiOffKryfoKept =>
+      '작은 Wi-Fi가 다시 꺼졌어요. Kryfo는 누가 다운로드했는지 아무것도 남기지 않아요.';
 
   @override
   String get shareShowMyQr => '내 QR 보여주고 추가받기';
@@ -12215,16 +12749,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareStoppedZero => '이번에는 아무도 다운로드하지 않았어요. 작은 Wi-Fi가 다시 꺼졌어요.';
 
   @override
-  String get shareStoppedZeroOwn => '이번에는 아무도 다운로드하지 않았어요. 핫스팟은 아직 켜져 있어요. 원할 때 설정에서 꺼 주세요.';
+  String get shareStoppedZeroOwn =>
+      '이번에는 아무도 다운로드하지 않았어요. 핫스팟은 아직 켜져 있어요. 원할 때 설정에서 꺼 주세요.';
 
   @override
-  String get shareStoppedLeft => '공유 화면을 떠나서 Kryfo가 공유를 멈췄어요. 진행 중이던 다운로드는 2분 동안 마칠 수 있었어요.';
+  String get shareStoppedLeft =>
+      '공유 화면을 떠나서 Kryfo가 공유를 멈췄어요. 진행 중이던 다운로드는 2분 동안 마칠 수 있었어요.';
 
   @override
-  String get shareStoppedLock => 'Kryfo가 잠겨서 공유를 멈췄어요. 진행 중이던 다운로드는 2분 동안 마칠 수 있었어요.';
+  String get shareStoppedLock =>
+      'Kryfo가 잠겨서 공유를 멈췄어요. 진행 중이던 다운로드는 2분 동안 마칠 수 있었어요.';
 
   @override
-  String get shareStoppedGuess => '누군가 잘못된 링크를 너무 많이 시도해서 안전을 위해 Kryfo가 멈췄어요. 다시 시작하면 새 코드가 생겨요.';
+  String get shareStoppedGuess =>
+      '누군가 잘못된 링크를 너무 많이 시도해서 안전을 위해 Kryfo가 멈췄어요. 다시 시작하면 새 코드가 생겨요.';
 
   @override
   String get shareStartAgain => '다시 시작';
@@ -12233,7 +12771,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareFailedHead => '휴대폰이 Wi-Fi를 시작하지 않았어요';
 
   @override
-  String get shareFailedLine => '핫스팟이나 다른 Wi-Fi 공유가 이미 켜져 있으면 이렇게 돼요. 끄고 다시 시도하세요.';
+  String get shareFailedLine =>
+      '핫스팟이나 다른 Wi-Fi 공유가 이미 켜져 있으면 이렇게 돼요. 끄고 다시 시도하세요.';
 
   @override
   String get shareFileInstead => '대신 앱 파일 보내기';
@@ -12244,13 +12783,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shareFileLine => 'Quick Share와 블루투스는 인터넷 없이 돼요. 설치한 뒤 4단어를 함께 확인하세요.';
+  String get shareFileLine =>
+      'Quick Share와 블루투스는 인터넷 없이 돼요. 설치한 뒤 4단어를 함께 확인하세요.';
 
   @override
   String get shareChooseApp => '앱 고르기';
 
   @override
-  String get shareUsbLine => 'USB 메모리를 꽂거나 카드를 넣은 뒤 골라 주세요. Kryfo가 앱 파일과 4단어가 적힌 짧은 메모를 저장해요.';
+  String get shareUsbLine =>
+      'USB 메모리를 꽂거나 카드를 넣은 뒤 골라 주세요. Kryfo가 앱 파일과 4단어가 적힌 짧은 메모를 저장해요.';
 
   @override
   String get shareUsbNoteHint => '4단어와 확인하는 방법';
@@ -12294,7 +12835,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareSaveFailed => 'Kryfo가 거기에 저장하지 못했어요';
 
   @override
-  String get shareSaveFailedLine => 'USB 메모리나 카드가 빠졌을 수 있어요. 다시 시도하거나 다른 곳을 고르세요.';
+  String get shareSaveFailedLine =>
+      'USB 메모리나 카드가 빠졌을 수 있어요. 다시 시도하거나 다른 곳을 고르세요.';
 
   @override
   String get shareChooseAnother => '다른 곳 고르기';
@@ -12310,7 +12852,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shareNoteSame => 'F-Droid, GitHub, kryfo.app의 모든 사본이 같은 단어를 보여줘요. 다른 단어라면 쓰지 말고 지우세요.';
+  String get shareNoteSame =>
+      'F-Droid, GitHub, kryfo.app의 모든 사본이 같은 단어를 보여줘요. 다른 단어라면 쓰지 말고 지우세요.';
 
   @override
   String shareWordsSaid(String words) {
@@ -12334,7 +12877,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sharePageForAndroid => 'Android 휴대폰용';
 
   @override
-  String get sharePageForAndroidNewer => 'Android 휴대폰용. 이 파일은 최신 휴대폰용이에요. 오래된 휴대폰에서 ‘앱이 설치되지 않았습니다’라고 나오면 나중에 kryfo.app이나 F-Droid에서 Kryfo를 받으세요.';
+  String get sharePageForAndroidNewer =>
+      'Android 휴대폰용. 이 파일은 최신 휴대폰용이에요. 오래된 휴대폰에서 ‘앱이 설치되지 않았습니다’라고 나오면 나중에 kryfo.app이나 F-Droid에서 Kryfo를 받으세요.';
 
   @override
   String get sharePageThen => '그다음';
@@ -12372,10 +12916,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareRxCompare => '이 *4단어*를 비교하세요';
 
   @override
-  String get shareRxLine => '공유한 사람에게도 같은 4단어가 보여요. 이 단어로 뒤바뀐 사본을 알아챌 수 있어요. 진짜인지 확실히 하려면 친구 자신의 Wi-Fi나 케이블로 받으세요.';
+  String get shareRxLine =>
+      '공유한 사람에게도 같은 4단어가 보여요. 이 단어로 뒤바뀐 사본을 알아챌 수 있어요. 진짜인지 확실히 하려면 친구 자신의 Wi-Fi나 케이블로 받으세요.';
 
   @override
-  String get shareRxSigned => 'F-Droid, GitHub, kryfo.app의 모든 Android 사본에 같은 단어가 나와요';
+  String get shareRxSigned =>
+      'F-Droid, GitHub, kryfo.app의 모든 Android 사본에 같은 단어가 나와요';
 
   @override
   String get shareRxDifferent => '다른 단어인가요? 쓰지 마세요. 지우고 Kryfo를 다시 받으세요.';
@@ -12408,13 +12954,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareKryfoAndroid => 'Android 휴대폰용 Kryfo';
 
   @override
-  String get shareDeskPickLine => '이 컴퓨터에서 바로 가까이 있는 사람에게 Kryfo를 주세요. 앱 스토어도, 중간에 끼는 사람도 없어요.';
+  String get shareDeskPickLine =>
+      '이 컴퓨터에서 바로 가까이 있는 사람에게 Kryfo를 주세요. 앱 스토어도, 중간에 끼는 사람도 없어요.';
 
   @override
   String get shareDeskSmallWifi => '작은 Wi-Fi 만들기';
 
   @override
-  String get shareDeskSmallHintWin => '이 컴퓨터와 상대만 쓰는 거라 공공장소에서 가장 안전해요. Windows가 못 만들면 핫스폿 설정을 열어 드려요.';
+  String get shareDeskSmallHintWin =>
+      '이 컴퓨터와 상대만 쓰는 거라 공공장소에서 가장 안전해요. Windows가 못 만들면 핫스폿 설정을 열어 드려요.';
 
   @override
   String get shareDeskSmallHintLinux => '이 컴퓨터와 상대만 쓰는 거라 공공장소에서 가장 안전해요.';
@@ -12426,19 +12974,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskLanHint => '다른 컴퓨터용이에요. 링크를 열고 다운로드해요.';
 
   @override
-  String get shareDeskLanPhones => 'Android 휴대폰은 작은 Wi-Fi나 USB 메모리로 받아요. 그래서 이 네트워크의 누구도 파일을 바꿔치기할 수 없어요.';
+  String get shareDeskLanPhones =>
+      'Android 휴대폰은 작은 Wi-Fi나 USB 메모리로 받아요. 그래서 이 네트워크의 누구도 파일을 바꿔치기할 수 없어요.';
 
   @override
-  String get shareDeskLanPhonesUsb => 'Android 휴대폰은 USB 메모리로 받아요. 그래서 이 네트워크의 누구도 파일을 바꿔치기할 수 없어요.';
+  String get shareDeskLanPhonesUsb =>
+      'Android 휴대폰은 USB 메모리로 받아요. 그래서 이 네트워크의 누구도 파일을 바꿔치기할 수 없어요.';
 
   @override
-  String get sharePageAndroidLan => '이 컴퓨터는 Android용 Kryfo를 자기 Wi-Fi나 USB 메모리로만 줘요. 그래서 공유 네트워크의 누구도 파일을 바꿔치기할 수 없어요. 친구에게 둘 중 하나를 부탁하세요.';
+  String get sharePageAndroidLan =>
+      '이 컴퓨터는 Android용 Kryfo를 자기 Wi-Fi나 USB 메모리로만 줘요. 그래서 공유 네트워크의 누구도 파일을 바꿔치기할 수 없어요. 친구에게 둘 중 하나를 부탁하세요.';
 
   @override
   String get shareDeskReplaceHead => '같은 이름의 파일을 바꿀까요?';
 
   @override
-  String get shareDeskReplaceLine => '이 폴더에 같은 이름의 파일이 이미 있어요. Kryfo의 사본이 그 자리를 대신해요.';
+  String get shareDeskReplaceLine =>
+      '이 폴더에 같은 이름의 파일이 이미 있어요. Kryfo의 사본이 그 자리를 대신해요.';
 
   @override
   String get shareDeskReplace => '바꾸기';
@@ -12468,10 +13020,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskOnlyTwo => '이 컴퓨터와 상대 휴대폰만 쓰는 거예요. 인터넷에는 연결되어 있지 않아요.';
 
   @override
-  String get shareDeskOnlineLine => '이 컴퓨터와 상대 휴대폰만 쓰는 거예요. 연결되어 있는 동안 상대가 이 컴퓨터의 인터넷을 쓸 수 있어요.';
+  String get shareDeskOnlineLine =>
+      '이 컴퓨터와 상대 휴대폰만 쓰는 거예요. 연결되어 있는 동안 상대가 이 컴퓨터의 인터넷을 쓸 수 있어요.';
 
   @override
-  String get shareDeskLeftWifi => '이 컴퓨터가 이걸 위해 원래 Wi-Fi에서 나왔어요. 공유를 멈추면 다시 연결돼요.';
+  String get shareDeskLeftWifi =>
+      '이 컴퓨터가 이걸 위해 원래 Wi-Fi에서 나왔어요. 공유를 멈추면 다시 연결돼요.';
 
   @override
   String get shareDeskStepWin => '1/2단계 · Windows 핫스폿';
@@ -12480,7 +13034,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskTurnOnWin => 'Windows에서 모바일 핫스폿 켜기';
 
   @override
-  String get shareDeskWinLine => '이 컴퓨터의 Wi-Fi로는 Kryfo용 네트워크를 만들 수 없어요. Windows는 스위치 하나로 만들 수 있어요.';
+  String get shareDeskWinLine =>
+      '이 컴퓨터의 Wi-Fi로는 Kryfo용 네트워크를 만들 수 없어요. Windows는 스위치 하나로 만들 수 있어요.';
 
   @override
   String get shareDeskWinStep2 => '모바일 핫스폿 켜기';
@@ -12492,13 +13047,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskWinWaiting => '모바일 핫스폿을 기다리는 중';
 
   @override
-  String get shareDeskWinJoin => '상대는 Windows가 거기 보여 주는 이름과 비밀번호로 연결해요. 이 컴퓨터가 온라인이면 연결된 동안 그 인터넷을 쓸 수 있어요.';
+  String get shareDeskWinJoin =>
+      '상대는 Windows가 거기 보여 주는 이름과 비밀번호로 연결해요. 이 컴퓨터가 온라인이면 연결된 동안 그 인터넷을 쓸 수 있어요.';
 
   @override
   String get shareDeskOnWifi => '이 Wi-Fi에서';
 
   @override
-  String get shareDeskFirewall => 'Windows가 Kryfo의 이 네트워크 접근을 허용할지 물어요. 개인 네트워크를 선택하세요.';
+  String get shareDeskFirewall =>
+      'Windows가 Kryfo의 이 네트워크 접근을 허용할지 물어요. 개인 네트워크를 선택하세요.';
 
   @override
   String get shareDeskOnlyNetwork => '이 네트워크에서만요. 인터넷에서는 접근할 수 없어요.';
@@ -12510,7 +13067,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskNewLink => '이 화면을 열 때마다 링크가 새로 바뀌어요.';
 
   @override
-  String get shareDeskPublicHint => '카페 같은 공용 Wi-Fi에서는 작은 Wi-Fi를 만들거나 USB 메모리를 쓰세요.';
+  String get shareDeskPublicHint =>
+      '카페 같은 공용 Wi-Fi에서는 작은 Wi-Fi를 만들거나 USB 메모리를 쓰세요.';
 
   @override
   String get shareDeskPublicHintUsb => '카페 같은 공용 Wi-Fi에서는 USB 메모리를 쓰세요.';
@@ -12524,7 +13082,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shareDeskSameAndroid => 'F-Droid, GitHub, kryfo.app의 모든 Android 사본에 같은 단어가 나와요';
+  String get shareDeskSameAndroid =>
+      'F-Droid, GitHub, kryfo.app의 모든 Android 사본에 같은 단어가 나와요';
 
   @override
   String shareDeskPhonesSee(String name) {
@@ -12538,10 +13097,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskBlockedHead => '다른 기기가 이 컴퓨터에 연결되지 않아요';
 
   @override
-  String get shareDeskBlockedWin => '같은 Wi-Fi에 있는지 확인하세요. Windows가 Kryfo에 대해 물었다면 개인 네트워크에서 허용하세요.';
+  String get shareDeskBlockedWin =>
+      '같은 Wi-Fi에 있는지 확인하세요. Windows가 Kryfo에 대해 물었다면 개인 네트워크에서 허용하세요.';
 
   @override
-  String get shareDeskBlockedLinux => '이 컴퓨터의 방화벽이 Kryfo를 막고 있을 수 있어요. 허용하거나 USB 메모리를 쓰세요.';
+  String get shareDeskBlockedLinux =>
+      '이 컴퓨터의 방화벽이 Kryfo를 막고 있을 수 있어요. 허용하거나 USB 메모리를 쓰세요.';
 
   @override
   String get shareDeskUseUsb => '대신 USB 메모리 쓰기';
@@ -12553,16 +13114,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskPublicHead => '이 네트워크로는 공유할 수 없어요';
 
   @override
-  String get shareDeskPublicLine => '여기서는 인터넷에서 이 컴퓨터에 접근할 수 있어서 Kryfo가 페이지를 열지 않아요. 작은 Wi-Fi를 만들거나 USB 메모리를 쓰세요.';
+  String get shareDeskPublicLine =>
+      '여기서는 인터넷에서 이 컴퓨터에 접근할 수 있어서 Kryfo가 페이지를 열지 않아요. 작은 Wi-Fi를 만들거나 USB 메모리를 쓰세요.';
 
   @override
-  String get shareDeskPublicLineUsb => '여기서는 인터넷에서 이 컴퓨터에 접근할 수 있어서 Kryfo가 페이지를 열지 않아요. USB 메모리를 쓰세요.';
+  String get shareDeskPublicLineUsb =>
+      '여기서는 인터넷에서 이 컴퓨터에 접근할 수 있어서 Kryfo가 페이지를 열지 않아요. USB 메모리를 쓰세요.';
 
   @override
   String get shareDeskOfflineHead => '이 컴퓨터는 어떤 네트워크에도 없어요';
 
   @override
-  String get shareDeskOfflineLine => 'Wi-Fi에 연결하거나, 작은 Wi-Fi를 만들거나, USB 메모리를 쓰세요.';
+  String get shareDeskOfflineLine =>
+      'Wi-Fi에 연결하거나, 작은 Wi-Fi를 만들거나, USB 메모리를 쓰세요.';
 
   @override
   String get shareDeskOfflineLineUsb => 'Wi-Fi나 네트워크에 연결하거나 USB 메모리를 쓰세요.';
@@ -12571,7 +13135,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskFailedHead => '이 컴퓨터가 Wi-Fi를 시작하지 못했어요';
 
   @override
-  String get shareDeskFailedLine => 'Wi-Fi가 사용 중이거나 꺼져 있을 수 있어요. 다시 시도하거나 이 Wi-Fi에서 공유하세요.';
+  String get shareDeskFailedLine =>
+      'Wi-Fi가 사용 중이거나 꺼져 있을 수 있어요. 다시 시도하거나 이 Wi-Fi에서 공유하세요.';
 
   @override
   String get shareDeskNoPageHead => 'Kryfo가 페이지를 열지 못했어요';
@@ -12583,13 +13148,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskPageOff => '페이지가 꺼졌고 포트도 닫혔어요.';
 
   @override
-  String get shareDeskWinOffLine => 'Kryfo 페이지가 꺼졌어요. 다 끝나면 Windows 설정에서 모바일 핫스폿을 끄세요.';
+  String get shareDeskWinOffLine =>
+      'Kryfo 페이지가 꺼졌어요. 다 끝나면 Windows 설정에서 모바일 핫스폿을 끄세요.';
 
   @override
   String get shareDeskStoppedZero => '이번에는 아무도 다운로드하지 않았어요. 페이지가 꺼졌고 포트도 닫혔어요.';
 
   @override
-  String get shareDeskUsbLine => '저장할 것을 고르고, 그다음 USB 메모리나 폴더를 고르세요. 4단어가 적힌 짧은 메모도 함께 들어가요.';
+  String get shareDeskUsbLine =>
+      '저장할 것을 고르고, 그다음 USB 메모리나 폴더를 고르세요. 4단어가 적힌 짧은 메모도 함께 들어가요.';
 
   @override
   String get shareDeskNoteHint => '4단어와 해시 명령';
@@ -12604,7 +13171,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskOpenFolder => '폴더 열기';
 
   @override
-  String get shareDeskSavedLater => '나중에 받는 사람은 실행하기 전에 파일의 4단어나 해시를 메모와 비교하세요.';
+  String get shareDeskSavedLater =>
+      '나중에 받는 사람은 실행하기 전에 파일의 4단어나 해시를 메모와 비교하세요.';
 
   @override
   String get shareDeskSpaceFewer => '파일 하나를 선택 해제하거나 다른 곳을 고르세요.';
@@ -12621,22 +13189,26 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shareDeskNoteCheck => '실행하거나 설치하기 전에 파일을 확인하세요. 컴퓨터용 파일의 SHA-256 해시는 아래와 같은 글자로 시작해요. Android용 파일은 Kryfo를 처음 열 때 4단어를 보여 줘요.';
+  String get shareDeskNoteCheck =>
+      '실행하거나 설치하기 전에 파일을 확인하세요. 컴퓨터용 파일의 SHA-256 해시는 아래와 같은 글자로 시작해요. Android용 파일은 Kryfo를 처음 열 때 4단어를 보여 줘요.';
 
   @override
   String get shareDeskNoCopyHead => '이 컴퓨터에 아직 설치 프로그램 사본이 없어요';
 
   @override
-  String get shareDeskNoCopyWin => '설치 파일로 설치하면 Kryfo가 사본을 하나 남겨 둬요. zip이나 예전 설치에는 없어요.';
+  String get shareDeskNoCopyWin =>
+      '설치 파일로 설치하면 Kryfo가 사본을 하나 남겨 둬요. zip이나 예전 설치에는 없어요.';
 
   @override
-  String get shareDeskNoCopyLinux => '받은 tar.gz를 install.sh에 넘기면 Kryfo가 사본을 하나 남겨 둬요.';
+  String get shareDeskNoCopyLinux =>
+      '받은 tar.gz를 install.sh에 넘기면 Kryfo가 사본을 하나 남겨 둬요.';
 
   @override
   String get shareDeskStillAndroid => '그래도 Android 휴대폰용 Kryfo는 줄 수 있어요.';
 
   @override
-  String get shareDeskGetAndroidLine => 'Tor로 받고 나면 Android 휴대폰용 Kryfo를 줄 수 있어요.';
+  String get shareDeskGetAndroidLine =>
+      'Tor로 받고 나면 Android 휴대폰용 Kryfo를 줄 수 있어요.';
 
   @override
   String get shareDeskGetAndroid => 'Android 버전 받기';
@@ -12651,7 +13223,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskOtherHeadRunning => '*Tor로* 받는 중';
 
   @override
-  String get shareDeskOtherLine => 'Kryfo 릴리스 페이지에서 받아요. 모든 파일은 남기기 전에 Kryfo의 체크섬과 서명 키로 확인해요.';
+  String get shareDeskOtherLine =>
+      'Kryfo 릴리스 페이지에서 받아요. 모든 파일은 남기기 전에 Kryfo의 체크섬과 서명 키로 확인해요.';
 
   @override
   String get shareDeskOtherKeep => '그동안 Kryfo를 계속 쓸 수 있어요.';
@@ -12737,7 +13310,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get sharePageSmartScreen => 'Windows가 PC를 보호했다고 할 수 있어요. \'추가 정보\'를 누른 다음 \'실행\'을 고르세요.';
+  String get sharePageSmartScreen =>
+      'Windows가 PC를 보호했다고 할 수 있어요. \'추가 정보\'를 누른 다음 \'실행\'을 고르세요.';
 
   @override
   String get sharePageDiffStart => '시작이 다른가요? 실행하지 말고 삭제하세요.';
@@ -12748,13 +13322,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get sharePageAskAndroid => '친구에게 먼저 Android 버전을 받거나 다른 방법으로 앱 파일을 보내 달라고 하세요.';
+  String get sharePageAskAndroid =>
+      '친구에게 먼저 Android 버전을 받거나 다른 방법으로 앱 파일을 보내 달라고 하세요.';
 
   @override
   String get shareRxBadHead => '이 사본은 쓰지 마세요';
 
   @override
-  String get shareRxBadLine => '지금 지우세요. 그다음 kryfo.app, F-Droid 또는 믿을 수 있는 사람에게서 Kryfo를 받으세요.';
+  String get shareRxBadLine =>
+      '지금 지우세요. 그다음 kryfo.app, F-Droid 또는 믿을 수 있는 사람에게서 Kryfo를 받으세요.';
 
   @override
   String get shareRxDelete => '이 앱 지우기';
@@ -12766,7 +13342,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareRxRedHead => '이 사본은 Kryfo가 서명하지 않았어요';
 
   @override
-  String get shareRxRedLine => '이 4단어는 Kryfo의 단어가 아니에요. 쓰지 마세요. 지우고 Kryfo를 다시 받으세요.';
+  String get shareRxRedLine =>
+      '이 4단어는 Kryfo의 단어가 아니에요. 쓰지 마세요. 지우고 Kryfo를 다시 받으세요.';
 
   @override
   String shareRxRedCard(String words) {
@@ -12778,4 +13355,77 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => '상대의 Kryfo에 보이는 4단어를 읽어 달라고 하세요. 이건 내 단어예요.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 $n장을 저장했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '동영상 $n개를 저장했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진과 동영상 $n개를 저장했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$total개 중 $saved개를 저장했어요. 나머지는 뷰어에서 열어 저장할 수 있어요.';
+  }
+
+  @override
+  String get photoQualityTitle => '사진 화질';
+
+  @override
+  String get photoQualityOriginal => '원본';
+
+  @override
+  String get photoQualityStandard => '표준';
+
+  @override
+  String get photoQualityLight => '가볍게';
+
+  @override
+  String get photoQualityOriginalLine =>
+      '찍은 그대로의 모든 픽셀이에요. 위치와 카메라 정보는 그래도 지워져요.';
+
+  @override
+  String get photoQualityStandardLine => '어떤 화면에서도 선명하고 빠르게 보내져요.';
+
+  @override
+  String get photoQualityLightLine => '가장 작아서 느린 네트워크에 좋아요.';
+
+  @override
+  String get photoQualityHint => '보내는 사진에 적용돼요';
+
+  @override
+  String get photoQualitySheetLine => '사진을 보낼 때의 크기예요. 보낼 때마다 다른 크기를 고를 수 있어요.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '약 $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, 약 $size';
+  }
 }

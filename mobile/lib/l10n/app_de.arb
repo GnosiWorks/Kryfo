@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "Ihre 4 Wörter sind nicht die von Kryfo. Nicht nutzen. Löschen und Kryfo neu holen.",
   "shareRxRedCard": "Die Wörter von Kryfo sind {words}, auf jeder Kopie von F-Droid, GitHub und kryfo.app.",
   "shareAppFile": "App-Datei senden",
-  "shareWordsAskLine": "Bitte sie, die 4 Wörter vorzulesen, die ihr Kryfo zeigt. Das hier sind deine."
+  "shareWordsAskLine": "Bitte sie, die 4 Wörter vorzulesen, die ihr Kryfo zeigt. Das hier sind deine.",
+  "mediaSetPhotosSaved": "{count, plural, =1{{n} Foto gespeichert} other{{n} Fotos gespeichert}}",
+  "mediaSetVideosSaved": "{count, plural, =1{{n} Video gespeichert} other{{n} Videos gespeichert}}",
+  "mediaSetItemsSaved": "{count, plural, other{{n} Fotos und Videos gespeichert}}",
+  "mediaSetSavedSome": "{saved} von {total} gespeichert. Öffne die anderen in der Ansicht, um sie zu speichern.",
+  "photoQualityTitle": "Fotoqualität",
+  "photoQualityOriginal": "Original",
+  "photoQualityStandard": "Standard",
+  "photoQualityLight": "Klein",
+  "photoQualityOriginalLine": "Jedes Pixel, wie aufgenommen. Ort und Kameradaten werden trotzdem entfernt.",
+  "photoQualityStandardLine": "Scharf auf jedem Bildschirm und schnell gesendet.",
+  "photoQualityLightLine": "Am kleinsten, für langsame Netze.",
+  "photoQualityHint": "Für die Fotos, die du sendest",
+  "photoQualitySheetLine": "Die Größe, in der deine Fotos gesendet werden. Du kannst bei jedem Senden eine andere wählen.",
+  "photoQualityAbout": "etwa {size}",
+  "photoQualitySizeA11y": "{quality}, etwa {size}"
 }

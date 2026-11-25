@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "它的 4 个词不是 Kryfo 的。别用。删掉它，重新获取 Kryfo。",
   "shareRxRedCard": "Kryfo 自己的词是 {words}，来自 F-Droid、GitHub 和 kryfo.app 的每个副本都一样。",
   "shareAppFile": "发送应用文件",
-  "shareWordsAskLine": "请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。"
+  "shareWordsAskLine": "请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。",
+  "mediaSetPhotosSaved": "{count, plural, other{已保存 {n} 张照片}}",
+  "mediaSetVideosSaved": "{count, plural, other{已保存 {n} 个视频}}",
+  "mediaSetItemsSaved": "{count, plural, other{已保存 {n} 个照片和视频}}",
+  "mediaSetSavedSome": "已保存 {saved}/{total}。其余的可在查看器中打开后保存。",
+  "photoQualityTitle": "照片质量",
+  "photoQualityOriginal": "原图",
+  "photoQualityStandard": "标准",
+  "photoQualityLight": "轻量",
+  "photoQualityOriginalLine": "保留拍摄时的每个像素。位置和相机信息照样会被删除。",
+  "photoQualityStandardLine": "在任何屏幕上都清晰，发送也快。",
+  "photoQualityLightLine": "最小，适合慢速网络。",
+  "photoQualityHint": "用于你发送的照片",
+  "photoQualitySheetLine": "照片发送时的大小。每次发送时都可以另选。",
+  "photoQualityAbout": "约 {size}",
+  "photoQualitySizeA11y": "{quality}，约 {size}"
 }

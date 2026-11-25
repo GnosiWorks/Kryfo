@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "۴ واژه‌اش مال Kryfo نیست. استفاده نکنید. پاکش کنید و دوباره Kryfo را بگیرید.",
   "shareRxRedCard": "واژه‌های Kryfo این‌هاست: ⁨{words}⁩، روی هر نسخه از F-Droid، GitHub و kryfo.app.",
   "shareAppFile": "فرستادن فایل برنامه",
-  "shareWordsAskLine": "از آن‌ها بخواهید ۴ واژه‌ای را که Kryfo شان نشان می‌دهد بخوانند. این‌ها مال شماست."
+  "shareWordsAskLine": "از آن‌ها بخواهید ۴ واژه‌ای را که Kryfo شان نشان می‌دهد بخوانند. این‌ها مال شماست.",
+  "mediaSetPhotosSaved": "{count, plural, one{{n} عکس ذخیره شد} other{{n} عکس ذخیره شد}}",
+  "mediaSetVideosSaved": "{count, plural, one{{n} ویدیو ذخیره شد} other{{n} ویدیو ذخیره شد}}",
+  "mediaSetItemsSaved": "{count, plural, other{{n} عکس و ویدیو ذخیره شد}}",
+  "mediaSetSavedSome": "{saved} از {total} ذخیره شد. بقیه را در نمایشگر باز کنید تا ذخیره شوند.",
+  "photoQualityTitle": "کیفیت عکس",
+  "photoQualityOriginal": "اصلی",
+  "photoQualityStandard": "استاندارد",
+  "photoQualityLight": "سبک",
+  "photoQualityOriginalLine": "همهٔ پیکسل‌ها، همان‌طور که گرفته شده. موقعیت و جزئیات دوربین باز هم حذف می‌شوند.",
+  "photoQualityStandardLine": "روی هر صفحه‌ای واضح و سریع برای ارسال.",
+  "photoQualityLightLine": "کوچک‌ترین، برای شبکه‌های کند.",
+  "photoQualityHint": "برای عکس‌هایی که می‌فرستید",
+  "photoQualitySheetLine": "اندازه‌ای که عکس‌هایتان با آن فرستاده می‌شوند. هر بار که می‌فرستید می‌توانید اندازهٔ دیگری انتخاب کنید.",
+  "photoQualityAbout": "حدود {size}",
+  "photoQualitySizeA11y": "{quality}، حدود {size}"
 }

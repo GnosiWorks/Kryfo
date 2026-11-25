@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "4 kelimesi Kryfo’nunkiler değil. Kullanma. Sil ve Kryfo’yu yeniden al.",
   "shareRxRedCard": "Kryfo’nun kelimeleri F-Droid, GitHub ve kryfo.app’ten gelen her kopyada {words}.",
   "shareAppFile": "Uygulama dosyasını gönder",
-  "shareWordsAskLine": "Kryfo’larının gösterdiği 4 kelimeyi okumalarını iste. Bunlar seninkiler."
+  "shareWordsAskLine": "Kryfo’larının gösterdiği 4 kelimeyi okumalarını iste. Bunlar seninkiler.",
+  "mediaSetPhotosSaved": "{count, plural, one{{n} fotoğraf kaydedildi} other{{n} fotoğraf kaydedildi}}",
+  "mediaSetVideosSaved": "{count, plural, one{{n} video kaydedildi} other{{n} video kaydedildi}}",
+  "mediaSetItemsSaved": "{count, plural, other{{n} fotoğraf ve video kaydedildi}}",
+  "mediaSetSavedSome": "{total} öğeden {saved} tanesi kaydedildi. Diğerlerini kaydetmek için görüntüleyicide aç.",
+  "photoQualityTitle": "Fotoğraf kalitesi",
+  "photoQualityOriginal": "Orijinal",
+  "photoQualityStandard": "Standart",
+  "photoQualityLight": "Hafif",
+  "photoQualityOriginalLine": "Çekildiği gibi, her piksel. Konum ve kamera bilgileri yine de kaldırılır.",
+  "photoQualityStandardLine": "Her ekranda net ve hızlı gönderilir.",
+  "photoQualityLightLine": "En küçüğü, yavaş ağlar için.",
+  "photoQualityHint": "Gönderdiğin fotoğraflar için",
+  "photoQualitySheetLine": "Fotoğraflarının gönderildiği boyut. Her gönderişte başka birini seçebilirsin.",
+  "photoQualityAbout": "yaklaşık {size}",
+  "photoQualitySizeA11y": "{quality}, yaklaşık {size}"
 }

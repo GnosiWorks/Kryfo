@@ -3666,5 +3666,20 @@
   "shareRxRedLine": "Её 4 слова не совпадают со словами Kryfo. Не пользуйся. Удали и возьми Kryfo заново.",
   "shareRxRedCard": "Слова Kryfo: {words}, на каждой копии с F-Droid, GitHub и kryfo.app.",
   "shareAppFile": "Отправить файл приложения",
-  "shareWordsAskLine": "Попроси прочитать вслух 4 слова, которые показывает их Kryfo. Вот твои."
+  "shareWordsAskLine": "Попроси прочитать вслух 4 слова, которые показывает их Kryfo. Вот твои.",
+  "mediaSetPhotosSaved": "{count, plural, one{Сохранено {n} фото} few{Сохранено {n} фото} many{Сохранено {n} фото} other{Сохранено {n} фото}}",
+  "mediaSetVideosSaved": "{count, plural, one{Сохранено {n} видео} few{Сохранено {n} видео} many{Сохранено {n} видео} other{Сохранено {n} видео}}",
+  "mediaSetItemsSaved": "{count, plural, other{Сохранено фото и видео: {n}}}",
+  "mediaSetSavedSome": "Сохранено {saved} из {total}. Открой остальные в просмотре, чтобы сохранить их.",
+  "photoQualityTitle": "Качество фото",
+  "photoQualityOriginal": "Оригинал",
+  "photoQualityStandard": "Обычное",
+  "photoQualityLight": "Лёгкое",
+  "photoQualityOriginalLine": "Каждый пиксель, как снято. Место и данные камеры всё равно удаляются.",
+  "photoQualityStandardLine": "Чёткое на любом экране и быстро отправляется.",
+  "photoQualityLightLine": "Самое маленькое, для медленной сети.",
+  "photoQualityHint": "Для фото, которые ты отправляешь",
+  "photoQualitySheetLine": "Размер, в котором уходят твои фото. При каждой отправке можно выбрать другой.",
+  "photoQualityAbout": "около {size}",
+  "photoQualitySizeA11y": "{quality}, около {size}"
 }

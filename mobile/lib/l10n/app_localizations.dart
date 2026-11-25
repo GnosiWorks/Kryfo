@@ -82,7 +82,8 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -90,7 +91,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -102,12 +104,13 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -133,7 +136,7 @@ abstract class AppLocalizations {
     Locale('ur'),
     Locale('vi'),
     Locale('zh'),
-    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
   /// atmosphere.dart
@@ -19352,7 +19355,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.'**
-  String translatePackLineTwoFastDesk(Object language, Object other, Object size);
+  String translatePackLineTwoFastDesk(
+    Object language,
+    Object other,
+    Object size,
+  );
 
   /// under the languages row on the translation page
   ///
@@ -22305,9 +22312,100 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
   String get shareWordsAskLine;
+
+  /// toast after an album's photos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} photo saved} other{{n} photos saved}}'**
+  String mediaSetPhotosSaved(int count, String n);
+
+  /// toast after an album's videos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} video saved} other{{n} videos saved}}'**
+  String mediaSetVideosSaved(int count, String n);
+
+  /// toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{n} photos and videos saved}}'**
+  String mediaSetItemsSaved(int count, String n);
+
+  /// toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} of {total}. Open the others in the viewer to save them.'**
+  String mediaSetSavedSome(String saved, String total);
+
+  /// settings row, sheet title and sending-sheet label: the size photos are sent at
+  ///
+  /// In en, this message translates to:
+  /// **'Photo quality'**
+  String get photoQualityTitle;
+
+  /// photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get photoQualityOriginal;
+
+  /// photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get photoQualityStandard;
+
+  /// photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get photoQualityLight;
+
+  /// under Original in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Every pixel, as taken. Location and camera details are still removed.'**
+  String get photoQualityOriginalLine;
+
+  /// under Standard in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp on any screen and quick to send.'**
+  String get photoQualityStandardLine;
+
+  /// under Light in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest, for slow networks.'**
+  String get photoQualityLightLine;
+
+  /// hint under the Photo quality row in settings
+  ///
+  /// In en, this message translates to:
+  /// **'For the photos you send'**
+  String get photoQualityHint;
+
+  /// line under the title of the photo quality sheet in settings
+  ///
+  /// In en, this message translates to:
+  /// **'The size your photos go at. You can pick another each time you send.'**
+  String get photoQualitySheetLine;
+
+  /// under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB
+  ///
+  /// In en, this message translates to:
+  /// **'about {size}'**
+  String photoQualityAbout(String size);
+
+  /// screen reader label of a photo quality pill: the quality name and about how big the photos are
+  ///
+  /// In en, this message translates to:
+  /// **'{quality}, about {size}'**
+  String photoQualitySizeA11y(String quality, String size);
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -22316,54 +22414,100 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['am', 'ar', 'bn', 'de', 'en', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'my', 'pl', 'pt', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'am',
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'es',
+    'fa',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'my',
+    'pl',
+    'pt',
+    'ru',
+    'tr',
+    'uk',
+    'ur',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
   // Lookup logic when language+script codes are specified.
   switch (locale.languageCode) {
-    case 'zh': {
-  switch (locale.scriptCode) {
-    case 'Hant': return AppLocalizationsZhHant();
-   }
-  break;
-   }
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
   }
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'am': return AppLocalizationsAm();
-    case 'ar': return AppLocalizationsAr();
-    case 'bn': return AppLocalizationsBn();
-    case 'de': return AppLocalizationsDe();
-    case 'en': return AppLocalizationsEn();
-    case 'es': return AppLocalizationsEs();
-    case 'fa': return AppLocalizationsFa();
-    case 'fr': return AppLocalizationsFr();
-    case 'hi': return AppLocalizationsHi();
-    case 'id': return AppLocalizationsId();
-    case 'it': return AppLocalizationsIt();
-    case 'ja': return AppLocalizationsJa();
-    case 'ko': return AppLocalizationsKo();
-    case 'my': return AppLocalizationsMy();
-    case 'pl': return AppLocalizationsPl();
-    case 'pt': return AppLocalizationsPt();
-    case 'ru': return AppLocalizationsRu();
-    case 'tr': return AppLocalizationsTr();
-    case 'uk': return AppLocalizationsUk();
-    case 'ur': return AppLocalizationsUr();
-    case 'vi': return AppLocalizationsVi();
-    case 'zh': return AppLocalizationsZh();
+    case 'am':
+      return AppLocalizationsAm();
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fa':
+      return AppLocalizationsFa();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'my':
+      return AppLocalizationsMy();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }
