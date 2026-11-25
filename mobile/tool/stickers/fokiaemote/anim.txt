@@ -1,0 +1,90 @@
+# fokia emotes, read by tool/pack_stickers.py --pack fokiaemote.
+# the format is fokia's own: see tool/stickers/fokia/anim.txt.
+#
+# short bouncy loops for chat. a sticker with two seals has the main one as
+# the character (its layers keep the plain ids); the other one's ids carry a
+# prefix and move as their own nodes. pivots on a whole seal are in sticker
+# space, at its feet.
+
+title Fokia Emotes
+
+pivot neck 256,276
+pivot shoulder_l 168,300
+pivot shoulder_r 344,300
+
+sticker 48 shoulder loop=2400 emoji=😏 since=1
+  # two pats on the friend's shoulder, a smug brow waggle at the viewer,
+  # then a slow smug blink while the friend glances out too
+  node main   root           pivot=170,494
+  node arm    flipper_right  @344,300  pivot=shoulder_r
+  node pal    top[0][0]      pivot=344,482
+  node brow   brows[0]       pivot=225,128
+  node grin   mouth[2:4]     pivot=262,266
+  node look0  f_eyes[1]
+  node look1  f_eyes[4]
+  rot   arm   0:0 60:0 170:-15 290:0:in 400:-15:out 520:0:in !
+  y     main  0:0 60:0 170:-7 290:0:in 400:-7:out 520:0:in
+  y     pal   0:0 290:0 350:8:out 450:0 520:0 580:8:out 700:0
+  sy    pal   0:1 290:1 350:0.92:out 450:1 520:1 580:0.92:out 700:1
+  rot   head  0:0 700:0 1000:3 1700:0  pivot=neck
+  y     brow  0:0 800:0 900:-13:out 1000:0 1100:-13:out 1220:0 !
+  scale grin  0:1 800:1 950:1.14 1250:1
+  x     look0 0:0 1300:0 1450:12 2050:12 2200:0
+  x     look1 0:0 1300:0 1450:12 2050:12 2200:0
+  tuft 1000
+  blink 1750 slow
+
+sticker 49 blink loop=2600 emoji=😑 since=1
+  # a double-take: two blinks, the head jerks back, brows up, eyes pop
+  node whole  root           pivot=256,452
+  node lips   mouth[2]       pivot=256,276
+  blink 450
+  blink 800 slow
+  y     head  0:0 900:0 1020:-13:out 1700:0  pivot=neck !
+  sy    whole 0:1 900:1 1000:0.95:out 1150:1.04 1400:1 !
+  y     brows 0:0 900:0 1020:-15:out 1800:0 !
+  pulse eyes  1.18 1000 1600
+  sx    lips  0:1 900:1 1020:0.86:out 1700:1
+  tuft 1100
+
+sticker 50 pointing loop=2000 emoji=🫵 since=1
+  # you! no, you! each jabs in turn with a hop, then both at once
+  node left   root               pivot=120,490
+  node right  top[0][1]          pivot=392,490
+  node armL   flipper_right      @344,300  pivot=shoulder_r
+  node armR   p_flipper_left     @168,300  pivot=shoulder_l
+  node ohL    mouth[2]           pivot=256,280
+  node ohR    p_mouth[2]         pivot=256,280
+  y     left  0:0 80:0 180:-20:out 300:0:in 1080:0 1180:-12:out 1300:0:in !
+  sy    left  0:1 300:1 340:0.95:out 420:1 1300:1 1340:0.95:out 1420:1 !
+  x     armL  0:0 80:0 180:7:out 320:0 1080:0 1180:5:out 1320:0
+  y     armL  0:0 80:0 180:-10:out 320:0 1080:0 1180:-7:out 1320:0
+  y     right 0:0 580:0 680:-20:out 800:0:in 1080:0 1180:-12:out 1300:0:in !
+  sy    right 0:1 800:1 840:0.95:out 920:1 1300:1 1340:0.95:out 1420:1 !
+  x     armR  0:0 580:0 680:-7:out 820:0 1080:0 1180:-5:out 1320:0
+  y     armR  0:0 580:0 680:-10:out 820:0 1080:0 1180:-7:out 1320:0
+  pulse ohL   1.25 80 400
+  pulse ohR   1.25 580 900
+  blink 1600
+
+sticker 51 no-yes loop=2400 emoji=🙅 since=1
+  # no to the number: head shakes, the paw pushes it away, the cross pops.
+  # yes to three words: a nod, the paw points, the words pop in turn, a tick
+  node paw    flipper_right      @344,300  pivot=shoulder_r
+  node card   phone
+  node nope   cross
+  node ypaw   y_flipper_right    @344,300  pivot=shoulder_r
+  node w0     word0
+  node w1     word1
+  node w2     word2
+  node yes    tick
+  shiver head 7 200 100 700 prop=x
+  shiver paw  10 200 100 700
+  shiver card 4 200 100 700 prop=x
+  pulse nope  1.25 150 650
+  y     y_head 0:0 1150:0 1270:10 1390:0 1510:10 1640:0  pivot=neck
+  x     ypaw  0:0 1150:0 1250:10:out 1380:0 1500:10:out 1640:0
+  pulse w0    1.2 1250 1500
+  pulse w1    1.2 1350 1600
+  pulse w2    1.2 1450 1700
+  twinkle yes 1650 !
