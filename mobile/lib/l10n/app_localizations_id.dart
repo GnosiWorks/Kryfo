@@ -9769,9 +9769,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get desktopRunSection => 'Di komputer ini';
 
   @override
-  String get desktopTrayRow => 'Tetap berjalan di area notifikasi';
-
-  @override
   String get desktopTrayHint => 'Pesan terus masuk meski jendela ditutup.';
 
   @override
@@ -12782,6 +12779,138 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n foto disimpan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n video disimpan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n foto dan video disimpan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$saved dari $total disimpan. Buka sisanya di penampil untuk menyimpannya.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Kualitas foto';
+
+  @override
+  String get photoQualityOriginal => 'Asli';
+
+  @override
+  String get photoQualityStandard => 'Standar';
+
+  @override
+  String get photoQualityLight => 'Ringan';
+
+  @override
+  String get photoQualityOriginalLine => 'Setiap piksel, seperti saat diambil. Lokasi dan detail kamera tetap dihapus.';
+
+  @override
+  String get photoQualityStandardLine => 'Tajam di layar apa pun dan cepat dikirim.';
+
+  @override
+  String get photoQualityLightLine => 'Paling kecil, untuk jaringan lambat.';
+
+  @override
+  String get photoQualityHint => 'Untuk foto yang kamu kirim';
+
+  @override
+  String get photoQualitySheetLine => 'Ukuran foto yang kamu kirim. Kamu bisa memilih yang lain setiap kali mengirim.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'sekitar $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, sekitar $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'Cara kerjanya';
+
+  @override
+  String get voiceHowWhat => 'Pesan suara berubah jadi teks yang bisa kamu baca tepat di bawahnya.';
+
+  @override
+  String get voiceHowHere => 'Semuanya berjalan di ponsel ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.';
+
+  @override
+  String get voiceHowHereDesk => 'Semuanya berjalan di komputer ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'Model suara, Whisper, sekitar $size. Itulah yang membuatnya bisa memahami banyak bahasa tanpa internet. Diunduh sekali, hanya lewat Wi-Fi kecuali kamu mengubahnya.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'Untuk menghapusnya, ketuk tempat sampah di samping $model. Transkrip yang sudah dibuat tetap ada.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n pesan baru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m pesan baru di $c obrolan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Saat jendela ditutup';
+
+  @override
+  String get desktopCloseKeep => 'Tetap berjalan';
+
+  @override
+  String get desktopCloseQuit => 'Keluar dari Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo tetap di baki sistem dan pesan terus masuk.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo tertutup. Pesan masuk saat kamu membukanya lagi.';
+
+  @override
+  String get desktopStartRowWindows => 'Jalankan Kryfo bersama Windows';
 
   @override
   String get shareInChat => 'Kirim di obrolan Kryfo';

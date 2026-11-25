@@ -85,10 +85,14 @@ class DesktopRun extends ChangeNotifier implements DesktopRunView {
     required String? Function(String key) read,
     required Future<void> Function(String key, String value) write,
     this.trayWait = const Duration(milliseconds: 500),
+    this.fresh = false,
   }) : _read = read,
        _write = write;
 
   final TrayHost tray;
+
+  /// the vault was made in this run: a new install, not an update
+  final bool fresh;
 
   /// how long a new icon gets to find its place in the tray
   final Duration trayWait;
@@ -99,6 +103,7 @@ class DesktopRun extends ChangeNotifier implements DesktopRunView {
   bool? _trayShown;
   StartAnswer? _start;
   bool _refused = false;
+  bool _askDue = false;
 
   Map<String, dynamic> _kept() {
     try {
@@ -138,11 +143,28 @@ class DesktopRun extends ChangeNotifier implements DesktopRunView {
   @override
   bool get startRefused => _refused;
 
-  /// the tray as kept, once the vault is open
+  /// an update with the start off: asked once whether it should go on
+  @override
+  bool get startAskDue => _askDue;
+
+  @override
+  Future<void> answerStartAsk(bool on) async {
+    if (!_askDue) return;
+    _askDue = false;
+    notifyListeners();
+    try {
+      await _keep('asked', true);
+    } catch (_) {}
+    if (on) await setStart(true);
+  }
+
+  /// the tray as kept, once the vault is open. the first open turns the
+  /// start with the computer on
   Future<void> begin() async {
     try {
       await place?.mend();
     } catch (_) {}
+    await _startByDefault();
     if (!trayOn) return refresh();
     await tray.show();
     await refresh();
@@ -150,6 +172,32 @@ class DesktopRun extends ChangeNotifier implements DesktopRunView {
       _trayShown = await _settled();
       notifyListeners();
     }
+  }
+
+  /// a new install: the start with the computer goes on, once. never again
+  /// after, so one turned off stays off. an update is never switched on: it
+  /// is asked once instead. a flatpak would ask in a window of its own: left
+  /// off there, and one the computer holds off is left as it is
+  Future<void> _startByDefault() async {
+    final pl = place;
+    if (pl == null || pl is PortalStart) return;
+    final kept = _kept();
+    if (kept['started'] == true || kept['asked'] == true) return;
+    if (fresh && kept.isEmpty) {
+      try {
+        await _keep('started', true);
+      } catch (_) {
+        // a vault that cannot keep it would ask again at every open
+        return;
+      }
+      try {
+        if (await pl.read() == StartAnswer.off) await pl.set(true);
+      } catch (_) {}
+      return;
+    }
+    try {
+      if (await pl.read() == StartAnswer.off) _askDue = true;
+    } catch (_) {}
   }
 
   // the icon finds its place a moment after it is made: a no is asked
@@ -200,6 +248,13 @@ class DesktopRun extends ChangeNotifier implements DesktopRunView {
       a = StartAnswer.refused;
     }
     _refused = a == StartAnswer.refused;
+    if (_askDue) {
+      // the switch turned by hand answers the question
+      _askDue = false;
+      try {
+        await _keep('asked', true);
+      } catch (_) {}
+    }
     if (_refused) {
       try {
         _start = await pl.read();

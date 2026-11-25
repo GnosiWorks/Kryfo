@@ -348,6 +348,8 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
   final paths = DesktopPaths(root, runtime: runtime);
   PathProviderPlatform.instance = paths;
   final vault = DesktopVault(p.join(root, 'vault.kv'));
+  // no vault before this run: a new install, whose start goes on by itself
+  final freshVault = !vault.exists;
   final seal = systemSeal();
   host.destroyKeys = vault.destroy;
   if (seal != null) host.forgetKeys = () => vault.forgetSystem(seal);
@@ -483,6 +485,7 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
           place: startPlaceHere(read: vault.read, write: vault.write),
           read: vault.read,
           write: vault.write,
+          fresh: freshVault,
         );
         desktopRun = run;
         unawaited(run.begin());

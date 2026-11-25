@@ -9944,9 +9944,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get desktopRunSection => 'На цьому комп’ютері';
 
   @override
-  String get desktopTrayRow => 'Працювати в області сповіщень';
-
-  @override
   String get desktopTrayHint => 'Повідомлення надходять і при закритому вікні.';
 
   @override
@@ -12982,6 +12979,150 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Попроси прочитати вголос 4 слова, які показує їхній Kryfo. Ось твої.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Збережено $n фото',
+      many: 'Збережено $n фото',
+      few: 'Збережено $n фото',
+      one: 'Збережено $n фото',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Збережено $n відео',
+      many: 'Збережено $n відео',
+      few: 'Збережено $n відео',
+      one: 'Збережено $n відео',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Збережено фото й відео: $n',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'Збережено $saved з $total. Відкрий решту в переглядачі, щоб зберегти їх.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Якість фото';
+
+  @override
+  String get photoQualityOriginal => 'Оригінал';
+
+  @override
+  String get photoQualityStandard => 'Звичайна';
+
+  @override
+  String get photoQualityLight => 'Легка';
+
+  @override
+  String get photoQualityOriginalLine => 'Кожен піксель, як знято. Місце й дані камери все одно видаляються.';
+
+  @override
+  String get photoQualityStandardLine => 'Чітка на будь-якому екрані й швидко надсилається.';
+
+  @override
+  String get photoQualityLightLine => 'Найменша, для повільної мережі.';
+
+  @override
+  String get photoQualityHint => 'Для фото, які ти надсилаєш';
+
+  @override
+  String get photoQualitySheetLine => 'Розмір, у якому надсилаються твої фото. Під час кожного надсилання можна вибрати інший.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'близько $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, близько $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'Як це працює';
+
+  @override
+  String get voiceHowWhat => 'Голосові повідомлення стають текстом просто під кожним із них.';
+
+  @override
+  String get voiceHowHere => 'Усе працює на цьому телефоні, навіть без інтернету. Нічого з почутого нікуди не надсилається.';
+
+  @override
+  String get voiceHowHereDesk => 'Усе працює на цьому комп’ютері, навіть без інтернету. Нічого з почутого нікуди не надсилається.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'Мовна модель Whisper важить близько $size. Завдяки цьому вона розуміє багато мов без інтернету. Завантажується один раз, лише через Wi-Fi, якщо ти цього не зміниш.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'Щоб видалити її, торкнися кошика поруч із «$model». Готові розшифровки залишаться.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n нового повідомлення',
+      many: '$n нових повідомлень',
+      few: '$n нові повідомлення',
+      one: '$n нове повідомлення',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Нових повідомлень: $m, у $c чатах',
+      many: 'Нових повідомлень: $m, у $c чатах',
+      few: 'Нових повідомлень: $m, у $c чатах',
+      one: 'Нових повідомлень: $m, у $c чаті',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Коли я закриваю вікно';
+
+  @override
+  String get desktopCloseKeep => 'Працювати далі';
+
+  @override
+  String get desktopCloseQuit => 'Закрити Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo лишається в треї, і повідомлення далі надходять.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo закривається. Повідомлення надійдуть, коли ти знову його відкриєш.';
+
+  @override
+  String get desktopStartRowWindows => 'Запускати Kryfo разом із Windows';
 
   @override
   String get shareInChat => 'Надіслати в чаті Kryfo';

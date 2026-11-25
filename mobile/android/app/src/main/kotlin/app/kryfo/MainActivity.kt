@@ -555,6 +555,15 @@ open class MainActivity : FlutterFragmentActivity() {
                         )
                     )
                     "photoPickerReady" -> result.success(PhotoPicker.ready(this))
+                    // a voice note recorded or played: the screen stays on
+                    "keepScreenOn" -> {
+                        if (call.arguments as? Boolean == true) {
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                        result.success(null)
+                    }
                     "openGallery" -> openGallery(result)
                     "installSource" -> result.success(installSource())
                     "askNotifications" -> {

@@ -63,6 +63,10 @@ class _Run extends ChangeNotifier implements DesktopRunView {
       start = on ? StartAnswer.on : StartAnswer.off;
   @override
   Future<void> refresh() async {}
+  @override
+  bool get startAskDue => false;
+  @override
+  Future<void> answerStartAsk(bool on) async {}
 }
 
 const _desk = Size(1280, 800);
@@ -167,10 +171,12 @@ void main() {
     final pages = t.widget<PageView>(find.byType(PageView)).controller!;
     pages.jumpToPage(4);
     await _settle(t);
-    expect(find.text(l10n.desktopTrayRow), findsOneWidget);
+    expect(find.text(l10n.desktopCloseRow), findsOneWidget);
     expect(find.text(l10n.desktopStartRow), findsOneWidget);
     expect(find.textContaining('notification'), findsNothing);
-    await t.tap(find.text(l10n.desktopTrayRow));
+    await t.tap(find.text(l10n.desktopCloseRow));
+    await _settle(t);
+    await t.tap(find.byKey(const ValueKey('close-quit')));
     await _settle(t);
     expect(run.trayOn, isFalse);
     await expectLater(

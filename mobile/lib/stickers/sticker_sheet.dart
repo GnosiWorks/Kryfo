@@ -215,6 +215,7 @@ class StickerSheetState extends State<StickerSheet>
     super.initState();
     _load();
     _loadFavs();
+    _loadTab();
     final g = widget.gifs;
     if (g != null) {
       Future.wait([g.loadOn(), g.loadAsked()]).then((v) {
@@ -261,9 +262,35 @@ class StickerSheetState extends State<StickerSheet>
     });
   }
 
+  // the tab it was last moved to, where it is still offered. a pick made
+  // before this is read wins
+  Future<void> _loadTab() async {
+    String? name;
+    try {
+      name = await widget.recents.loadTab();
+    } catch (e) {
+      dlog('sticker tab: not read (${e.runtimeType})');
+    }
+    if (!mounted || _kindPicked || name == null) return;
+    final k = _Kind.values.where((k) => k.name == name).firstOrNull;
+    if (k == null || k == _kind || !_kinds.contains(k)) return;
+    // none kept: the favourites read as none, and the stickers stay
+    if (k == _Kind.favourites && (_favs?.isEmpty ?? false)) return;
+    setState(() => _kind = k);
+    if (k == _Kind.gifs) {
+      _maybeAsk();
+      if (_gifOn ?? false) _growSoon();
+    }
+  }
+
   void _setKind(_Kind k) {
     _kindPicked = true;
     if (k == _kind) return;
+    unawaited(
+      Future(() => widget.recents.saveTab(k.name)).catchError((Object e) {
+        dlog('sticker tab: not kept (${e.runtimeType})');
+      }),
+    );
     HapticFeedback.selectionClick();
     FocusManager.instance.primaryFocus?.unfocus();
     _closePreviewNow();

@@ -13272,10 +13272,6 @@
   "@desktopRunSection": {
     "description": "notifications page on a computer: the section that replaces the phone's delivery modes"
   },
-  "desktopTrayRow": "Keep running in the tray",
-  "@desktopTrayRow": {
-    "description": "switch: closing the window hides kryfo to the tray instead of quitting"
-  },
   "desktopTrayHint": "Messages keep arriving with the window closed.",
   "@desktopTrayHint": {
     "description": "under the tray switch"
@@ -17268,6 +17264,196 @@
   "shareWordsAskLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
   "@shareWordsAskLine": {
     "description": "under \"Same 4 words?\""
+  },
+  "mediaSetPhotosSaved": "{count, plural, =1{{n} photo saved} other{{n} photos saved}}",
+  "@mediaSetPhotosSaved": {
+    "description": "toast after an album's photos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetVideosSaved": "{count, plural, =1{{n} video saved} other{{n} videos saved}}",
+  "@mediaSetVideosSaved": {
+    "description": "toast after an album's videos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetItemsSaved": "{count, plural, other{{n} photos and videos saved}}",
+  "@mediaSetItemsSaved": {
+    "description": "toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetSavedSome": "Saved {saved} of {total}. Open the others in the viewer to save them.",
+  "@mediaSetSavedSome": {
+    "description": "toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "photoQualityTitle": "Photo quality",
+  "@photoQualityTitle": {
+    "description": "settings row, sheet title and sending-sheet label: the size photos are sent at"
+  },
+  "photoQualityOriginal": "Original",
+  "@photoQualityOriginal": {
+    "description": "photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityStandard": "Standard",
+  "@photoQualityStandard": {
+    "description": "photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityLight": "Light",
+  "@photoQualityLight": {
+    "description": "photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityOriginalLine": "Every pixel, as taken. Location and camera details are still removed.",
+  "@photoQualityOriginalLine": {
+    "description": "under Original in the photo quality sheet"
+  },
+  "photoQualityStandardLine": "Sharp on any screen and quick to send.",
+  "@photoQualityStandardLine": {
+    "description": "under Standard in the photo quality sheet"
+  },
+  "photoQualityLightLine": "Smallest, for slow networks.",
+  "@photoQualityLightLine": {
+    "description": "under Light in the photo quality sheet"
+  },
+  "photoQualityHint": "For the photos you send",
+  "@photoQualityHint": {
+    "description": "hint under the Photo quality row in settings"
+  },
+  "photoQualitySheetLine": "The size your photos go at. You can pick another each time you send.",
+  "@photoQualitySheetLine": {
+    "description": "line under the title of the photo quality sheet in settings"
+  },
+  "photoQualityAbout": "about {size}",
+  "@photoQualityAbout": {
+    "description": "under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "photoQualitySizeA11y": "{quality}, about {size}",
+  "@photoQualitySizeA11y": {
+    "description": "screen reader label of a photo quality pill: the quality name and about how big the photos are",
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHowTitle": "How it works",
+  "@voiceHowTitle": {
+    "description": "voice transcription settings: heading over the card that explains how it works"
+  },
+  "voiceHowWhat": "Voice messages turn into text you can read, right under each one.",
+  "@voiceHowWhat": {
+    "description": "voice transcription explainer: what it does"
+  },
+  "voiceHowHere": "It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHere": {
+    "description": "voice transcription explainer: where it runs, on a phone"
+  },
+  "voiceHowHereDesk": "It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHereDesk": {
+    "description": "voice transcription explainer: where it runs, on a computer"
+  },
+  "voiceHowSize": "The speech model, Whisper, is about {size}. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.",
+  "@voiceHowSize": {
+    "description": "voice transcription explainer: why the speech model is big and how it downloads. size is like 60 MB. Whisper is the model's name, never translated",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHowDelete": "To delete it, tap the bin next to {model}. Transcripts already made stay.",
+  "@voiceHowDelete": {
+    "description": "voice transcription explainer: how to delete the model. model is the name of the Speech model card, as written above it",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCatchUpOne": "{count, plural, =1{{n} new message} other{{n} new messages}}",
+  "@deskCatchUpOne": {
+    "description": "computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCatchUpMany": "{count, plural, other{{m} new messages in {c} chats}}",
+  "@deskCatchUpMany": {
+    "description": "computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopCloseRow": "When I close the window",
+  "@desktopCloseRow": {
+    "description": "computer settings row and sheet title: what closing the window does"
+  },
+  "desktopCloseKeep": "Keep running",
+  "@desktopCloseKeep": {
+    "description": "choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value"
+  },
+  "desktopCloseQuit": "Quit Kryfo",
+  "@desktopCloseQuit": {
+    "description": "choice for what closing the window does: Kryfo quits. short, also the row's value"
+  },
+  "desktopCloseKeepLine": "Kryfo stays in the tray and messages keep arriving.",
+  "@desktopCloseKeepLine": {
+    "description": "under Keep running in the close-window sheet"
+  },
+  "desktopCloseQuitLine": "Kryfo closes. Messages arrive when you open it again.",
+  "@desktopCloseQuitLine": {
+    "description": "under Quit Kryfo in the close-window sheet"
+  },
+  "desktopStartRowWindows": "Start Kryfo with Windows",
+  "@desktopStartRowWindows": {
+    "description": "computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows"
   },
   "shareInChat": "Send in a Kryfo chat",
   "@shareInChat": {

@@ -13,6 +13,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
+import '../screen_awake.dart';
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../desktop/win_record.dart' show micFailedLine, micRefusedLine;
 import '../dlog.dart';
@@ -292,6 +293,7 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
     _unguard?.call();
     _unguard = null;
     restartHolds.remove(this);
+    letScreenSleep(this);
   }
 
   Future<void> _start() async {
@@ -375,6 +377,8 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
       _unguard = recordingUntil(lockGuard.closeOnLock(_abort));
       // a restart now would cut the note off
       restartHolds.add(this);
+      // nor may the screen go dark under it
+      holdScreenAwake(this);
       // no room for a minute of it, disguised: it stops as it starts, asked
       // beside the start so the mic opens no later
       roomForVoice(60 * 1000, withTake: true).then((room) {

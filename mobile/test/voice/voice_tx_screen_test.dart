@@ -129,6 +129,38 @@ void main() {
     );
   });
 
+  testWidgets('how it works: what, where, the model\'s size, how it goes', (
+    t,
+  ) async {
+    tall(t);
+    final f = fakeVoiceHub();
+    addTearDown(f.hub.dispose);
+    await t.pumpWidget(_framed(VoiceTxScreen(hub: f.hub)));
+    await t.pumpAndSettle();
+    expect(find.text(l10n.voiceHowTitle), findsOneWidget);
+    final size = packSize(kVoiceModelSize);
+    for (final line in [
+      l10n.voiceHowWhat,
+      l10n.voiceHowHere,
+      l10n.voiceHowSize(size),
+      l10n.voiceHowDelete(l10n.voiceModelTitle),
+    ]) {
+      expect(find.text(line), findsOneWidget, reason: line);
+    }
+    // about 60 MB, as the model is
+    expect(size, contains('60'));
+    // above the model's own card
+    expect(
+      t.getTopLeft(find.byKey(const ValueKey('voice-tx-how'))).dy,
+      lessThan(t.getTopLeft(find.byKey(const ValueKey('voice-model'))).dy),
+    );
+    onDesktop = true;
+    addTearDown(() => onDesktop = false);
+    await t.pumpWidget(_framed(VoiceTxScreen(hub: f.hub, key: UniqueKey())));
+    await t.pumpAndSettle();
+    expect(find.text(l10n.voiceHowHereDesk), findsOneWidget);
+  });
+
   for (final locale in AppLocalizations.supportedLocales) {
     testWidgets('$locale at twice the text size fits', (t) async {
       tall(t);

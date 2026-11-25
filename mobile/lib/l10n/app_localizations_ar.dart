@@ -10040,9 +10040,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get desktopRunSection => 'على هذا الحاسوب';
 
   @override
-  String get desktopTrayRow => 'إبقاء التشغيل في علبة النظام';
-
-  @override
   String get desktopTrayHint => 'تظل الرسائل تصل والنافذة مغلقة.';
 
   @override
@@ -13102,6 +13099,156 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُفظت ⁨$n⁩ صورة',
+      many: 'حُفظت ⁨$n⁩ صورة',
+      few: 'حُفظت ⁨$n⁩ صور',
+      two: 'حُفظت صورتان',
+      one: 'حُفظت صورة واحدة',
+      zero: 'حُفظت ⁨$n⁩ صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُفظ ⁨$n⁩ فيديو',
+      many: 'حُفظ ⁨$n⁩ فيديو',
+      few: 'حُفظت ⁨$n⁩ فيديوهات',
+      two: 'حُفظ فيديوهان',
+      one: 'حُفظ فيديو واحد',
+      zero: 'حُفظ ⁨$n⁩ فيديو',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُفظت ⁨$n⁩ من الصور والفيديوهات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'حُفظ ⁨$saved⁩ من ⁨$total⁩. افتح البقية في العارض لحفظها.';
+  }
+
+  @override
+  String get photoQualityTitle => 'جودة الصور';
+
+  @override
+  String get photoQualityOriginal => 'الأصلية';
+
+  @override
+  String get photoQualityStandard => 'عادية';
+
+  @override
+  String get photoQualityLight => 'خفيفة';
+
+  @override
+  String get photoQualityOriginalLine => 'كل بكسل كما التُقط. ويُزال الموقع وتفاصيل الكاميرا كالعادة.';
+
+  @override
+  String get photoQualityStandardLine => 'واضحة على أي شاشة وسريعة الإرسال.';
+
+  @override
+  String get photoQualityLightLine => 'الأصغر حجمًا، للشبكات البطيئة.';
+
+  @override
+  String get photoQualityHint => 'للصور التي ترسلها';
+
+  @override
+  String get photoQualitySheetLine => 'الحجم الذي تُرسل به صورك. يمكنك اختيار حجم آخر في كل مرة ترسل فيها.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'نحو ⁨$size⁩';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality، نحو ⁨$size⁩';
+  }
+
+  @override
+  String get voiceHowTitle => 'كيف يعمل';
+
+  @override
+  String get voiceHowWhat => 'تتحول الرسائل الصوتية إلى نص تقرؤه تحت كل رسالة مباشرة.';
+
+  @override
+  String get voiceHowHere => 'كل شيء يعمل على هذا الهاتف، حتى بلا إنترنت. لا يُرسل شيء مما تسمعه إلى أي مكان.';
+
+  @override
+  String get voiceHowHereDesk => 'كل شيء يعمل على هذا الكمبيوتر، حتى بلا إنترنت. لا يُرسل شيء مما تسمعه إلى أي مكان.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'نموذج الكلام Whisper حجمه نحو ⁨$size⁩، وهذا ما يتيح له فهم لغات كثيرة دون إنترنت. يُنزَّل مرة واحدة، عبر Wi-Fi فقط ما لم تغيّر ذلك.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'لحذفه، اضغط على سلة المهملات بجانب «$model». تبقى النصوص التي أُنشئت من قبل.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '⁨$n⁩ رسالة جديدة',
+      many: '⁨$n⁩ رسالة جديدة',
+      few: '⁨$n⁩ رسائل جديدة',
+      two: 'رسالتان جديدتان',
+      one: 'رسالة جديدة واحدة',
+      zero: '⁨$n⁩ رسالة جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثة',
+      many: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثة',
+      few: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثات',
+      two: '⁨$m⁩ رسالة جديدة في محادثتين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'عند إغلاق النافذة';
+
+  @override
+  String get desktopCloseKeep => 'يستمر في العمل';
+
+  @override
+  String get desktopCloseQuit => 'إنهاء Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'يبقى Kryfo في شريط النظام وتستمر الرسائل في الوصول.';
+
+  @override
+  String get desktopCloseQuitLine => 'يُغلق Kryfo. تصل الرسائل عند فتحه مجددًا.';
+
+  @override
+  String get desktopStartRowWindows => 'تشغيل Kryfo مع Windows';
 
   @override
   String get shareInChat => 'إرسال في محادثة Kryfo';
