@@ -154,6 +154,10 @@ const kPcPoll = Duration(seconds: 2);
 /// a fetch that never reached the release waits this long before the next
 const kPcRetry = Duration(hours: 1);
 
+/// an engine step that found the app's folder busy (another swap, back or
+/// settle holding its lock, up to 5 s) is tried once more after this
+const kPcAgain = Duration(seconds: 10);
+
 class PcUpdater extends ChangeNotifier {
   PcUpdater({
     required this.notice,
@@ -166,6 +170,7 @@ class PcUpdater extends ChangeNotifier {
     this.running = kAppVersion,
     DateTime Function()? now,
     this.poll = kPcPoll,
+    this.again = kPcAgain,
   }) : _now = now ?? DateTime.now {
     notice.addListener(_heard);
   }
@@ -189,6 +194,9 @@ class PcUpdater extends ChangeNotifier {
   /// a system package). without it the card keeps the download page
   final bool Function() canInstall;
   final Duration poll;
+
+  /// how long a busy folder is given before the one more try
+  final Duration again;
   final DateTime Function() _now;
 
   PcUpdatePhase _phase = PcUpdatePhase.none;
@@ -384,7 +392,13 @@ class PcUpdater extends ChangeNotifier {
       }
       // the new copy does not run on this system: the old folder back,
       // and this version goes the download page's way
-      final b = await host.back({'dest': dest});
+      var b = await host.back({'dest': dest});
+      if (b != 'ok') {
+        // the folder's lock held elsewhere: once more, the copy left in
+        // place cannot load and nothing would put it back at the start
+        await Future<void>.delayed(again);
+        b = await host.back({'dest': dest});
+      }
       dlog('update: the new copy does not run here, back: $b');
       _noteNoStart(dir, v);
       _off = true;
@@ -474,8 +488,19 @@ Future<PcStartEnd> pcUpdateAtStart({
 /// the new version started cleanly: the old folder beside it goes (the
 /// engine, under the folder's lock: its mark first, so a delete cut short
 /// leaves a leftover, never a half folder the next start would put back)
-Future<void> pcUpdateSettle(String exe, PcUpdateHost host) async {
-  final r = await host.settle({'dest': p.dirname(exe)});
+/// a settle that found the folder busy or its mark unwritable is tried once
+/// more later: left "tried", the next start would roll a good version back
+Future<void> pcUpdateSettle(
+  String exe,
+  PcUpdateHost host, {
+  Duration again = const Duration(minutes: 1),
+}) async {
+  final req = {'dest': p.dirname(exe)};
+  var r = await host.settle(req);
+  if (r == 'ok') return;
+  dlog('update: not settled ($r), once more');
+  await Future<void>.delayed(again);
+  r = await host.settle(req);
   if (r != 'ok') dlog('update: not settled ($r)');
 }
 

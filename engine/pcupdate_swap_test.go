@@ -301,6 +301,42 @@ func TestPcUpdateSwapNeedsItsMark(t *testing.T) {
 	}
 }
 
+// the mark cannot be written and the way back fails too: the old copy
+// waits at prev, unmarked, never in a temporary folder a sweep takes
+func TestPcUpdateSwapKeepsTheOldAtPrevWhenAllFails(t *testing.T) {
+	oldEx, oldMark := pcExchange, pcWriteMark
+	t.Cleanup(func() { pcExchange, pcWriteMark = oldEx, oldMark })
+	n := 0
+	pcExchange = func(a, b string) error {
+		n++
+		if n == 1 {
+			return pcExchangeSys(a, b)
+		}
+		return errors.New("disk said no")
+	}
+	pcWriteMark = func(string, string) error { return errors.New("disk full") }
+	dest := pcInstalled(t)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "error: swapback" {
+		t.Fatal(r)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dest, "kryfo")); string(b) != "new kryfo" {
+		t.Fatalf("kryfo: %q", b)
+	}
+	prev := pcPrevious(dest)
+	if b, _ := os.ReadFile(filepath.Join(prev, "kryfo")); string(b) != "old kryfo" {
+		t.Fatalf("the old copy is not at prev: %q", b)
+	}
+	if _, err := os.Stat(filepath.Join(prev, pcMark)); err == nil {
+		t.Error("a mark nobody wrote")
+	}
+	left, _ := os.ReadDir(filepath.Dir(dest))
+	if len(left) != 2 {
+		t.Errorf("left beside it: %v", left)
+	}
+}
+
 // one swap, back or settle at a time on a folder, whoever asks
 func TestPcUpdateFolderIsLocked(t *testing.T) {
 	oldWait := pcLockWait

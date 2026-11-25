@@ -64,6 +64,9 @@ class FakeHost implements PcUpdateHost {
 
   bool probeOk = true;
   String backAnswer = 'ok';
+  // answered first, one each, before backAnswer / settleAnswer
+  final backFirst = <String>[];
+  final settleFirst = <String>[];
   final probes = <String>[];
   final backs = <Map<String, Object?>>[];
 
@@ -76,7 +79,7 @@ class FakeHost implements PcUpdateHost {
   @override
   Future<String> back(Map<String, Object?> req) async {
     backs.add(req);
-    return backAnswer;
+    return backFirst.isNotEmpty ? backFirst.removeAt(0) : backAnswer;
   }
 
   final settles = <Map<String, Object?>>[];
@@ -84,7 +87,7 @@ class FakeHost implements PcUpdateHost {
   @override
   Future<String> settle(Map<String, Object?> req) async {
     settles.add(req);
-    return 'ok';
+    return settleFirst.isNotEmpty ? settleFirst.removeAt(0) : 'ok';
   }
 }
 
@@ -154,6 +157,7 @@ void main() {
     running: '0.6.4',
     now: () => now,
     poll: const Duration(hours: 9),
+    again: Duration.zero,
   );
 
   test('a newer signed version starts one fetch, nothing installs', () async {
@@ -397,6 +401,22 @@ void main() {
     u2.dispose();
   });
 
+  test('linux: a busy way back after a failed probe is tried again', () async {
+    final dir = Directory.systemTemp.createTempSync('pcu');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final n = notice();
+    final u = updater(n, os: 'linux', dir: dir.path);
+    await n.check();
+    await pumpEventQueue();
+    host.state = _done;
+    await u.tick();
+    host.probeOk = false;
+    host.backFirst.add('error: busy');
+    expect(await u.install(), PcInstallEnd.noFolder);
+    expect(host.backs, hasLength(2));
+    u.dispose();
+  });
+
   test(
     'signed sums with no file for this system: the page, no refusal',
     () async {
@@ -457,6 +477,20 @@ void main() {
       // started cleanly: the old folder goes
       await pcUpdateSettle(exe, host);
       expect(host.settles.single, {'dest': p.dirname(exe)});
+    });
+
+    for (final first in ['error: busy', 'error: mark']) {
+      test('a settle that answers $first is tried once more', () async {
+        host.settleFirst.add(first);
+        await pcUpdateSettle(exe, host, again: Duration.zero);
+        expect(host.settles, hasLength(2));
+      });
+    }
+
+    test('a settle refused twice gives up, the run goes on', () async {
+      host.settleFirst.addAll(['error: busy', 'error: busy']);
+      await pcUpdateSettle(exe, host, again: Duration.zero);
+      expect(host.settles, hasLength(2));
     });
 
     test('a settle cut short is a leftover, never put back', () async {

@@ -196,7 +196,11 @@ func pcUpdateSwap(req string) string {
 			if pcExchange(fresh, dest) == nil {
 				return "error: swap"
 			}
-			keep = true
+			// dest runs the new copy; the old one waits at prev unmarked
+			// (no rollback), out of the temporary folder a sweep takes
+			if pcRename(fresh, prev) != nil {
+				keep = true
+			}
 			return "error: swapback"
 		}
 		if err := pcRename(fresh, prev); err != nil {
