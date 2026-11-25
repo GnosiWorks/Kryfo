@@ -2,7 +2,7 @@
 // closing the app's process and opening it again. a call stuck in a plugin's
 // thread holds every call after it, and a retry in the same process only
 // waits behind it
-import 'dart:io' show Platform, exit;
+import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
 import 'auto_restart.dart' show BootTime;
@@ -18,11 +18,7 @@ const kReopenWait = Duration(seconds: 5);
 // while the process stayed (one the service started, kept for days) can
 // leave the first unanswered or holding a screen that is gone. false when
 // neither ended this process
-Future<bool> reopenApp({
-  Duration wait = kReopenWait,
-  void Function()? end,
-  bool? phone,
-}) async {
+Future<bool> reopenApp({Duration wait = kReopenWait, bool? phone}) async {
   final android = phone ?? Platform.isAndroid;
   for (final (ch, name) in [(_channel, 'screen'), (_restart, 'process')]) {
     try {
@@ -37,9 +33,8 @@ Future<bool> reopenApp({
     await Future<void>.delayed(wait);
     dlog('reopen ($name): still here');
   }
-  // asked to restart and nothing would: on a phone the process ends all
-  // the same, and the next open is a new one
-  if (android) (end ?? () => exit(0))();
+  // nothing came up to take over: this process stays. ending it would
+  // only close kryfo, and stop the delivery service with it
   return false;
 }
 

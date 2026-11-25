@@ -7,8 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.Process
 import java.io.File
 
@@ -44,10 +42,9 @@ class ReopenActivity : Activity() {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             } catch (e: Exception) {
-                Process.killProcess(me)
+                // nothing comes up to take over: this process stays
             }
-            // closed even if the new process never comes up
-            Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(me) }, 3000)
+            // the reopen screen ends this process once it runs, never before
         }
 
         // the application skips its own start in this process

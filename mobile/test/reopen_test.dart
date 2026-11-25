@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Restart Kryfo" must end the process: a draft write stuck behind the
 // trouble does not hold it, and a screen channel that is gone or that did
-// not end the process is followed by the process's own
+// not end the process is followed by the process's own. the process never
+// ends itself unless a new one came up to take over (review t3)
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -37,12 +38,8 @@ void main() {
       asked.add('process ${c.method}');
       return null;
     });
-    await reopenApp(
-      wait: Duration.zero,
-      end: () => asked.add('end'),
-      phone: true,
-    );
-    expect(asked, ['process reopen', 'end']);
+    await reopenApp(wait: Duration.zero, phone: true);
+    expect(asked, ['process reopen']);
   });
 
   test('a screen channel that did not end the process: the process channel '
@@ -56,13 +53,9 @@ void main() {
       asked.add('process ${c.method}');
       return null;
     });
-    final ok = await reopenApp(
-      wait: Duration.zero,
-      end: () => asked.add('end'),
-      phone: true,
-    );
-    // still here after both: the process ends all the same
-    expect(asked, ['screen reopen', 'process reopen', 'end']);
+    final ok = await reopenApp(wait: Duration.zero, phone: true);
+    // still here after both: no new process came up, so this one stays
+    expect(asked, ['screen reopen', 'process reopen']);
     expect(ok, isFalse);
   });
 
@@ -72,7 +65,7 @@ void main() {
       asked.add('screen ${c.method}');
       return null;
     });
-    final ok = await reopenApp(end: () => asked.add('end'), phone: false);
+    final ok = await reopenApp(phone: false);
     expect(asked, ['screen reopen']);
     expect(ok, isTrue);
   });
