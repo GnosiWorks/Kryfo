@@ -249,6 +249,32 @@ Future<DevLast?> _sealStill() async {
   return last;
 }
 
+/// the check as the app runs it, for a test's stand-ins
+@visibleForTesting
+LinkCheck linkCheckForTest({
+  Future<LinkCaught> Function()? caught,
+  Future<bool> Function()? drained,
+  DateTime Function()? clock,
+  Future<void> Function(Duration)? wait,
+  bool Function()? online,
+  bool Function()? routeUp,
+}) {
+  final c = _linkCheckOf();
+  return LinkCheck(
+    stage: c.stage,
+    standing: c.standing,
+    caught: caught ?? c.caught,
+    drained: drained ?? c.drained,
+    removed: c.removed,
+    confirmed: c.confirmed,
+    over: c.over,
+    online: online ?? c.online,
+    routeUp: routeUp ?? c.routeUp,
+    clock: clock,
+    wait: wait,
+  );
+}
+
 // the pair my phone writes to this device on: its opener address, which
 // its last word to a removed device may take, and the seeded one when a
 // seed is held. listenAll listens on the same
