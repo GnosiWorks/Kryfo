@@ -677,6 +677,8 @@ extension AppStateFiles on AppState {
             if (wifiOnly &&
                 !await unmeteredNow() &&
                 await _partShare(f, frame) < 1) {
+              // the hidden chats shut meanwhile: it waits for their open
+              if (shut()) return;
               await _waitForWifi(d, db, f, env, frame, chat);
               continue;
             }
@@ -699,11 +701,13 @@ extension AppStateFiles on AppState {
             // one whose last byte was in before the pause is simply in
             if (r != 'ok' && after.state == kFetchPaused) {
               incomingMediaDone(chat);
+              if (shut()) return;
               await _fileNow(d, f, env);
               continue;
             }
             // cut as the phone left wi-fi: never on with mobile data
             if (r != 'ok' && wifiOnly && !await unmeteredNow()) {
+              if (shut()) return;
               await _waitForWifi(d, db, f, env, frame, chat);
               continue;
             }
@@ -1307,8 +1311,11 @@ extension AppStateFiles on AppState {
     }
   }
 
-  // the app file's row still wants it: not paused, taken back or let go
+  // the app file's row still wants it: not paused, taken back or let go,
+  // its hidden chats not shut and nothing being erased
   Future<bool> _appFetchGoesOn(HaloDb d, String uid) async {
+    if (haloWiping) return false;
+    if (!identical(d, live) && !identical(d, _openVault)) return false;
     final row = await fetchOf(await d.open(), uid);
     return row != null &&
         (row.state == kFetchWaiting || row.state == kFetchComing);
