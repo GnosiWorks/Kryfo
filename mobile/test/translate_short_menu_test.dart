@@ -156,4 +156,36 @@ void main() {
       x.dispose();
     }
   });
+
+  test('a reader of another language with the default target: Translate '
+      'into what they read', () async {
+    // an english app being learnt, arabic ticked: english goes into arabic
+    final f = fakeHub(
+      installed: true,
+      catalog: builtInCatalog,
+      settings: const TranslateSettings(wifiOnly: false, mine: ['ar']),
+    );
+    final c = ChatTranslation(f.hub, 'heron');
+    await settle();
+    const en = 'Are you coming to the station tomorrow';
+    expect(c.offer(en), const Offer('en', 'ar'));
+    expect(c.menuAsk(en, const [])?.offer, const Offer('en', 'ar'));
+    expect(c.menuAsk('see you', const [])?.offer, const Offer('en', 'ar'));
+    // arabic itself: theirs, nothing
+    expect(c.offer('مرحبا، كيف حالك اليوم؟'), isNull);
+    final g = fakeHub(
+      installed: true,
+      app: 'de',
+      catalog: builtInCatalog,
+      settings: const TranslateSettings(wifiOnly: false, mine: ['fr']),
+    );
+    final gc = ChatTranslation(g.hub, 'heron');
+    await settle();
+    // a german app, french ticked: german into french, through english
+    const de = 'Hallo, wir sehen uns morgen am Bahnhof';
+    expect(gc.offer(de), const Offer('de', 'fr'));
+    expect(gc.menuAsk(de, const [])?.offer, const Offer('de', 'fr'));
+    c.dispose();
+    gc.dispose();
+  });
 }

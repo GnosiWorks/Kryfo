@@ -91,6 +91,12 @@ void main() {
     expect(_offer(de, app: 'de', mine: ['de', 'en']), isNull);
     // nothing ticked, nothing else it could go into: no offer
     expect(_offer(de, app: 'de'), isNull);
+    // another one ticked: into that
+    expect(_offer(de, app: 'de', mine: ['fr']), const Offer('de', 'fr'));
+    expect(
+      _offer('Are you coming tomorrow?', mine: ['ar']),
+      const Offer('en', 'ar'),
+    );
     expect(readLangs(const []), isEmpty);
     expect(readLangs(const ['de', 'zh_Hant']), {'de', 'zh'});
   });

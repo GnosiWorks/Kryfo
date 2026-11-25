@@ -37,7 +37,8 @@ bool isForeign(LangGuess g, Set<String> mine) {
 
 // what a foreign message would be translated into: the chosen language, or
 // the app's when none was chosen. when there is no model for that, english,
-// if it is one the person reads
+// if it is one the person reads; when the message is in that very language,
+// another one they read
 String? targetFor(
   String from,
   TranslateCatalog catalog, {
@@ -50,6 +51,14 @@ String? targetFor(
   if (want != src && catalog.route(src, want) != null) return want;
   if (src != 'en' && mine.contains('en') && catalog.route(src, 'en') != null) {
     return 'en';
+  }
+  // the message is in the language translations go into, which the person
+  // did not tick (an app language being learnt): the first one they read
+  // that it goes into
+  if (want == src) {
+    for (final l in mine) {
+      if (l != src && catalog.route(src, l) != null) return l;
+    }
   }
   return null;
 }
