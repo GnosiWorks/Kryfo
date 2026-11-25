@@ -218,27 +218,27 @@ func TestClaimV4(t *testing.T) {
 	o := newOwner(t)
 	inv := mainInvite(t, o.priv, false)
 	now := time.Now().Unix()
-	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wren", inv, o, now)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wrenx", inv, o, now)); out["ok"] != true {
 		t.Fatalf("claim: %v", out)
 	}
-	if e, _ := st.get("wren"); e.Invite != inv || e.Pubkey != o.hexPub() {
+	if e, _ := st.get("wrenx"); e.Invite != inv || e.Pubkey != o.hexPub() {
 		t.Fatalf("stored: %+v", e)
 	}
 	// someone else's main invite under my key
 	other := newOwner(t)
 	theirs := mainInvite(t, other.priv, false)
-	if out := post(t, c, srv.URL, "/handle/claim", claimWith("lark", theirs, o, now)); out["error"] != "the invite is not yours" {
+	if out := post(t, c, srv.URL, "/handle/claim", claimWith("larkx", theirs, o, now)); out["error"] != "the invite is not yours" {
 		t.Fatalf("another face: %v", out)
 	}
 	// from v3 to v4 and back, by the same key
-	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wren", o.invite(), o, now+1)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wrenx", o.invite(), o, now+1)); out["ok"] != true {
 		t.Fatalf("back to v3: %v", out)
 	}
 	inv2 := mainInvite(t, o.priv, false)
-	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wren", inv2, o, now+2)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wrenx", inv2, o, now+2)); out["ok"] != true {
 		t.Fatalf("a new main invite: %v", out)
 	}
-	_, page := fetch(t, c, srv.URL+"/@wren")
+	_, page := fetch(t, c, srv.URL+"/@wrenx")
 	if !strings.Contains(page, `href="`+esc(inv2)+`"`) {
 		t.Fatal("the page does not link the invite")
 	}
@@ -272,8 +272,8 @@ func TestClaimParsesOnce(t *testing.T) {
 	o := newOwner(t)
 	now := time.Now().Unix()
 	for i, b := range []map[string]string{
-		claimWith("wren", mainInvite(t, o.priv, false), o, now),
-		claimWith("lark", mainInvite(t, newOwner(t).priv, false), o, now),
+		claimWith("wrenx", mainInvite(t, o.priv, false), o, now),
+		claimWith("larkx", mainInvite(t, newOwner(t).priv, false), o, now),
 	} {
 		before := v4Parses.Load()
 		post(t, c, srv.URL, "/handle/claim", b)
@@ -289,10 +289,10 @@ func TestV1ClaimTakesNoV4Invite(t *testing.T) {
 	c := srv.Client()
 	o := newOwner(t)
 	out := post(t, c, srv.URL, "/handle/claim", map[string]string{
-		"handle": "wren", "invite": mainInvite(t, o.priv, false),
-		"pubkey": o.hexPub(), "sig": o.sign("kryfo-handle-v1:wren"),
+		"handle": "wrenx", "invite": mainInvite(t, o.priv, false),
+		"pubkey": o.hexPub(), "sig": o.sign("kryfo-handle-v1:wrenx"),
 	})
-	if out["error"] != "update the app" || held(st, "wren") {
+	if out["error"] != "update the app" || held(st, "wrenx") {
 		t.Fatalf("a v1 claim with a v4 invite: %v", out)
 	}
 }

@@ -43,7 +43,7 @@ func TestOneClaimTakesAFreeName(t *testing.T) {
 	c := srv.Client()
 	now := time.Now().Unix()
 	for round := 0; round < 5; round++ {
-		h := fmt.Sprintf("wren%d", round)
+		h := fmt.Sprintf("wrenx%d", round)
 		other := newOwner(t)
 		owners := make([]owner, 12)
 		for i := range owners {
@@ -55,7 +55,7 @@ func TestOneClaimTakesAFreeName(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			out, err := postAsync(c, srv.URL, "/handle/claim", claimBody(fmt.Sprintf("kite%d", round), "", other, now))
+			out, err := postAsync(c, srv.URL, "/handle/claim", claimBody(fmt.Sprintf("kitex%d", round), "", other, now))
 			if err != nil || out["ok"] != true {
 				t.Errorf("the other write: %v %v", out, err)
 			}
@@ -111,7 +111,7 @@ func TestListingAndRepointKeepEachOther(t *testing.T) {
 	c := srv.Client()
 	o, other := newOwner(t), newOwner(t)
 	base := time.Now().Unix() - 300
-	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wren", o.invite(), o, base)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/claim", claimWith("wrenx", o.invite(), o, base)); out["ok"] != true {
 		t.Fatal(out)
 	}
 	inv := func(i int) string { return fmt.Sprintf("%s&n=%d", o.invite(), i) }
@@ -124,7 +124,7 @@ func TestListingAndRepointKeepEachOther(t *testing.T) {
 		wg.Add(3)
 		go func() {
 			defer wg.Done()
-			out, err := postAsync(c, srv.URL, "/handle/claim", claimBody(fmt.Sprintf("kite%d", i), "", other, base))
+			out, err := postAsync(c, srv.URL, "/handle/claim", claimBody(fmt.Sprintf("kitex%d", i), "", other, base))
 			if err != nil || out["ok"] != true {
 				t.Errorf("the other write: %v %v", out, err)
 			}
@@ -132,7 +132,7 @@ func TestListingAndRepointKeepEachOther(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			<-start
-			out, err := postAsync(c, srv.URL, "/handle/claim", claimWith("wren", inv(i), o, ts))
+			out, err := postAsync(c, srv.URL, "/handle/claim", claimWith("wrenx", inv(i), o, ts))
 			if err != nil || out["ok"] != true {
 				t.Errorf("repoint %d: %v %v", i, out, err)
 			}
@@ -141,8 +141,8 @@ func TestListingAndRepointKeepEachOther(t *testing.T) {
 			defer wg.Done()
 			<-start
 			out, err := postAsync(c, srv.URL, "/handle/listing", map[string]string{
-				"handle": "wren", "listed": l, "name": "Wren", "ts": fmt.Sprint(ts),
-				"pubkey": o.hexPub(), "sig": o.sign(listingMsg("wren", on, ts, "Wren")),
+				"handle": "wrenx", "listed": l, "name": "Wren", "ts": fmt.Sprint(ts),
+				"pubkey": o.hexPub(), "sig": o.sign(listingMsg("wrenx", on, ts, "Wren")),
 			})
 			if err != nil || out["ok"] != true {
 				t.Errorf("listing %d: %v %v", i, out, err)
@@ -151,7 +151,7 @@ func TestListingAndRepointKeepEachOther(t *testing.T) {
 		time.Sleep(2 * time.Millisecond)
 		close(start)
 		wg.Wait()
-		e, _ := st.get("wren")
+		e, _ := st.get("wrenx")
 		if e.Invite != inv(i) {
 			t.Fatalf("round %d: the repoint was undone: %q", i, e.Invite)
 		}
@@ -167,7 +167,7 @@ func TestReadsDoNotWaitForTheFile(t *testing.T) {
 	// a file write that takes its time
 	st.wmu.Lock()
 	done := make(chan error, 2)
-	for _, h := range []string{"wren", "kite"} {
+	for _, h := range []string{"wrenx", "kitex"} {
 		go func(h string) {
 			done <- st.update(h, func(t *tx) error {
 				t.put(entry{Invite: "kryfo://share?id=" + h})
@@ -176,7 +176,7 @@ func TestReadsDoNotWaitForTheFile(t *testing.T) {
 		}(h)
 	}
 	deadline := time.Now().Add(5 * time.Second)
-	for !held(st, "wren") || !held(st, "kite") {
+	for !held(st, "wrenx") || !held(st, "kitex") {
 		if time.Now().After(deadline) {
 			t.Fatal("a read waited for the file")
 		}
@@ -194,7 +194,7 @@ func TestReadsDoNotWaitForTheFile(t *testing.T) {
 		}
 	}
 	back := openStore(st.path)
-	if !held(back, "wren") || !held(back, "kite") {
+	if !held(back, "wrenx") || !held(back, "kitex") {
 		t.Fatal("the file is missing a change it answered for")
 	}
 }
@@ -211,7 +211,7 @@ func TestOneHandleStaysSmallOnDisk(t *testing.T) {
 	}
 	// characters the file would have to write longer are not in any invite
 	for _, with := range []string{`"`, `\`, "\u2028", " ", "\u00e9"} {
-		b := claimWith("wren", pad(with), o, time.Now().Unix())
+		b := claimWith("wrenx", pad(with), o, time.Now().Unix())
 		if out := post(t, c, srv.URL, "/handle/claim", b); out["error"] != "bad invite" {
 			t.Fatalf("an invite padded with %q: %v", with, out)
 		}
@@ -220,7 +220,7 @@ func TestOneHandleStaysSmallOnDisk(t *testing.T) {
 	if len(inv) != maxInvite {
 		t.Fatalf("the invite is %d bytes, not at the ceiling", len(inv))
 	}
-	b := claimWith("wren", inv, o, time.Now().Unix())
+	b := claimWith("wrenx", inv, o, time.Now().Unix())
 	b["bio"] = strings.Repeat("\x01", 200)
 	if out := post(t, c, srv.URL, "/handle/claim", b); out["ok"] != true {
 		t.Fatal(out)
@@ -237,7 +237,7 @@ func TestOneHandleStaysSmallOnDisk(t *testing.T) {
 		t.Fatalf("one handle takes %d bytes on disk", len(raw))
 	}
 	back := openStore(st.path)
-	if e, _ := back.get("wren"); e.Invite != inv || e.Bio != b["bio"] {
+	if e, _ := back.get("wrenx"); e.Invite != inv || e.Bio != b["bio"] {
 		t.Fatalf("read back: %+v", e)
 	}
 }
@@ -251,13 +251,13 @@ func TestFailedWriteKeepsTheFile(t *testing.T) {
 	srv, st := service(t, newLimiter(100, 100))
 	c := srv.Client()
 	o := newOwner(t)
-	claim(t, c, srv.URL, "wren", o)
+	claim(t, c, srv.URL, "wrenx", o)
 	dir := filepath.Dir(st.path)
 	if err := os.Chmod(dir, 0o500); err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { os.Chmod(dir, 0o700) })
-	if out := post(t, c, srv.URL, "/handle/claim", claimBody("kite", "", o, time.Now().Unix())); out["error"] != "could not save" {
+	if out := post(t, c, srv.URL, "/handle/claim", claimBody("kitex", "", o, time.Now().Unix())); out["error"] != "could not save" {
 		t.Fatalf("a claim that could not be written: %v", out)
 	}
 	os.Chmod(dir, 0o700)
@@ -265,7 +265,7 @@ func TestFailedWriteKeepsTheFile(t *testing.T) {
 		t.Fatal("a temp file was left behind")
 	}
 	back := openStore(st.path)
-	if !held(back, "wren") || held(back, "kite") {
+	if !held(back, "wrenx") || held(back, "kitex") {
 		t.Fatal("the file changed")
 	}
 }
@@ -280,7 +280,7 @@ func TestNoOkBeforeTheFileHoldsIt(t *testing.T) {
 	srv, st := service(t, newLimiter(100, 100))
 	c := srv.Client()
 	o := newOwner(t)
-	claim(t, c, srv.URL, "wren", o)
+	claim(t, c, srv.URL, "wrenx", o)
 	dir := filepath.Dir(st.path)
 	t.Cleanup(func() { os.Chmod(dir, 0o700) })
 	lock := func() {
@@ -295,23 +295,23 @@ func TestNoOkBeforeTheFileHoldsIt(t *testing.T) {
 	}
 	on := func(want bool, what string) {
 		t.Helper()
-		if held(openStore(st.path), "kite") != want {
+		if held(openStore(st.path), "kitex") != want {
 			t.Fatalf("%s: the file does not match the answers", what)
 		}
 	}
 	now := time.Now().Unix()
-	kite := claimBody("kite", "", o, now)
-	gone := releaseBody("kite", o, now+1)
+	kitex := claimBody("kitex", "", o, now)
+	gone := releaseBody("kitex", o, now+1)
 
 	lock()
 	for i := 0; i < 2; i++ {
-		if out := post(t, c, srv.URL, "/handle/claim", kite); out["error"] != "could not save" {
+		if out := post(t, c, srv.URL, "/handle/claim", kitex); out["error"] != "could not save" {
 			t.Fatalf("claim %d while the folder takes no writes: %v", i, out)
 		}
 	}
 	on(false, "claims that could not be saved")
 	unlock()
-	if out := post(t, c, srv.URL, "/handle/claim", kite); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/claim", kitex); out["ok"] != true {
 		t.Fatalf("the claim once the folder takes writes: %v", out)
 	}
 	on(true, "a claim answered ok")
@@ -328,7 +328,7 @@ func TestNoOkBeforeTheFileHoldsIt(t *testing.T) {
 		t.Fatalf("the release once the folder takes writes: %v", out)
 	}
 	on(false, "a release answered ok")
-	if !held(openStore(st.path), "wren") {
+	if !held(openStore(st.path), "wrenx") {
 		t.Fatal("the file lost a handle it held")
 	}
 }
@@ -342,24 +342,24 @@ func TestTheFolderIsSyncedBeforeOk(t *testing.T) {
 	srv, st := service(t, newLimiter(100, 100))
 	c := srv.Client()
 	o := newOwner(t)
-	claim(t, c, srv.URL, "wren", o)
+	claim(t, c, srv.URL, "wrenx", o)
 	dir := filepath.Dir(st.path)
 	// files can be made and renamed in it, but it cannot be opened
 	if err := os.Chmod(dir, 0o300); err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { os.Chmod(dir, 0o700) })
-	kite := claimBody("kite", "", o, time.Now().Unix())
-	if out := post(t, c, srv.URL, "/handle/claim", kite); out["error"] != "could not save" {
+	kitex := claimBody("kitex", "", o, time.Now().Unix())
+	if out := post(t, c, srv.URL, "/handle/claim", kitex); out["error"] != "could not save" {
 		t.Fatalf("a claim whose folder could not be synced: %v", out)
 	}
 	if err := os.Chmod(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if out := post(t, c, srv.URL, "/handle/claim", kite); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/claim", kitex); out["ok"] != true {
 		t.Fatalf("the claim once the folder opens: %v", out)
 	}
-	if !held(openStore(st.path), "kite") {
+	if !held(openStore(st.path), "kitex") {
 		t.Fatal("the file does not hold a claim answered ok")
 	}
 }
@@ -381,7 +381,7 @@ func TestStoreStartsOnlyFromAFileItCanRead(t *testing.T) {
 	if s, err := loadStore(path); err != nil || len(s.m) != 0 {
 		t.Fatalf("no file yet: %v, %d handles", err, len(s.m))
 	}
-	if err := os.WriteFile(path, []byte(`{"wren":{`), 0o600); err != nil {
+	if err := os.WriteFile(path, []byte(`{"wrenx":{`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := loadStore(path); err == nil {
