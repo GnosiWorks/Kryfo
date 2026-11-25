@@ -738,7 +738,7 @@ void main() {
     expect(_rings, [
       (
         title: l10n.appNewRequest,
-        body: l10n.appSomeoneYouHaveNot,
+        body: l10n.home1PersonWantsTo(1),
         chat: p.words,
         request: true,
       ),

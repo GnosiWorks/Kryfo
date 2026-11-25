@@ -1016,7 +1016,8 @@ extension AppStateInvites on AppState {
     try {
       if (readingIn(id, live.container) || await live.isMuted(id)) return;
       final title = l10n.appNewRequest;
-      final body = l10n.appSomeoneYouHaveNot;
+      // they wrote nothing yet: only that someone wants to reach them
+      final body = l10n.home1PersonWantsTo(1);
       final shown = await _io.banner(
         BannerNote(chat: id, title: title, body: body),
         hidden: false,
