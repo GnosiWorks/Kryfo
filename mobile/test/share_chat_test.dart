@@ -242,6 +242,8 @@ void main() {
     test('by the caps their phone sent', () {
       expect(appFileReachOf('ak,cc,fb', 5), AppFileReach.ready);
       expect(appFileReachOf('cc,fb', 5), AppFileReach.old);
+      expect(appFileReachOf('an,cc,fb', 5), AppFileReach.cant);
+      expect(appFileReachOf('ak,an', 5), AppFileReach.ready);
       // a frame with no list at all: a version from before lists
       expect(appFileReachOf('', -5), AppFileReach.old);
       expect(appFileReachOf('', 0), AppFileReach.unknown);
@@ -252,11 +254,16 @@ void main() {
       addTearDown(() => takesAppFiles = was);
       takesAppFiles = true;
       expect(myCaps, contains(kCapAppFile));
+      expect(myCaps, isNot(contains(kCapNoAppFile)));
       expect(myGroupCaps, isNot(contains(kCapAppFile)));
       takesAppFiles = false;
       expect(myCaps, isNot(contains(kCapAppFile)));
+      // play and computers say they never take it
+      expect(myCaps, contains(kCapNoAppFile));
+      expect(myGroupCaps, isNot(contains(kCapNoAppFile)));
       // a phone that says it is heard
       expect(capsFromWire(['ak', 'fb']), contains(kCapAppFile));
+      expect(capsFromWire(['an', 'fb']), contains(kCapNoAppFile));
     });
 
     test('the app file name', () {

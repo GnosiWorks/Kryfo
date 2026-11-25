@@ -173,12 +173,11 @@ class _ChatSheetState extends State<_ChatSheet> {
     if (_busy) return;
     final name = contactName(t.id, t.nickname).main;
     if (t.reach != AppFileReach.ready) {
-      showHaloToast(
-        context,
-        t.reach == AppFileReach.old
-            ? l10n.shareChatNeedsLatestLine(name)
-            : l10n.shareChatUnknownLine(name),
-      );
+      showHaloToast(context, switch (t.reach) {
+        AppFileReach.cant => l10n.shareChatCantTake,
+        AppFileReach.old => l10n.shareChatNeedsLatestLine(name),
+        _ => l10n.shareChatUnknownLine(name),
+      });
       return;
     }
     setState(() => _busy = true);
@@ -282,6 +281,7 @@ class _TargetRow extends StatelessWidget {
     final ready = target.reach == AppFileReach.ready;
     final hint = switch (target.reach) {
       AppFileReach.ready => null,
+      AppFileReach.cant => l10n.shareChatCantTake,
       AppFileReach.old => l10n.shareChatNeedsLatest,
       AppFileReach.unknown => l10n.shareChatUnknown,
     };

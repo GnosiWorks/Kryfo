@@ -17020,6 +17020,14 @@
       }
     }
   },
+  "shareChatCantTake": "Their Kryfo can't take app files",
+  "@shareChatCantTake": {
+    "description": "under a contact whose Kryfo is a store or computer build, which never takes the app file; yellow, and the toast on tapping them"
+  },
+  "shareChatOnPhone": "Open it on your phone",
+  "@shareChatOnPhone": {
+    "description": "a linked computer, in place of a received Kryfo app file: only the phone keeps it"
+  },
   "shareChatNotSent": "Kryfo couldn't confirm this copy's signature, so it stays here.",
   "@shareChatNotSent": {
     "description": "toast: the app file did not pass the signature check, so it is not sent or passed on"

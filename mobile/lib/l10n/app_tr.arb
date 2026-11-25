@@ -3546,6 +3546,8 @@
   "shareChatNeedsLatestLine": "{name}: bunu almak için Kryfo’nun son sürümü gerekir. Güncelleme sonrası yeniden dene.",
   "shareChatUnknown": "Kryfo, sana yazdıklarında sürümlerini görür",
   "shareChatUnknownLine": "Kryfo, {name} sana yazınca hangi sürümü kullandığını görür. Sonra yeniden dene.",
+  "shareChatCantTake": "Onların Kryfo’su uygulama dosyası alamaz",
+  "shareChatOnPhone": "Telefonunda aç",
   "shareChatNotSent": "Kryfo bu kopyanın imzasını doğrulayamadı, bu yüzden burada kalıyor.",
   "shareChatSending": "Gönderiliyor · {done} / {total} MB",
   "shareChatDownload": "İndir · {size}",

@@ -21,7 +21,8 @@ import '../file_drop.dart' show kAppFileMost, kAppPartBytes, kFreeFileBytes;
 import '../native_libs.dart' show haloLibrary;
 import '../shred.dart' show shredFile;
 import '../tools/tools_bridge.dart' show ToolsBridge;
-import '../typing.dart' show capsOfText, kCapAppFile, takesAppFiles;
+import '../typing.dart'
+    show capsOfText, kCapAppFile, kCapNoAppFile, takesAppFiles;
 import 'share_api.dart' show kReleaseCert, kReleaseWords;
 
 final _appName = RegExp(r'^Kryfo-[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.apk$');
@@ -338,7 +339,9 @@ Future<(AppFileInfo?, String)> checkJoinedAppFile(
 enum AppFileReach {
   // their phone says it takes it
   ready,
-  // their phone speaks, but an older kryfo, a computer or a store build
+  // their kryfo is a computer or a store build, which never takes it
+  cant,
+  // their phone speaks, but an older kryfo
   old,
   // nothing they sent says which kryfo they have
   unknown,
@@ -346,7 +349,9 @@ enum AppFileReach {
 
 /// how a contact stands, from their row's caps and when those came
 AppFileReach appFileReachOf(String caps, int capsAt) {
-  if (capsOfText(caps).contains(kCapAppFile)) return AppFileReach.ready;
+  final c = capsOfText(caps);
+  if (c.contains(kCapAppFile)) return AppFileReach.ready;
+  if (c.contains(kCapNoAppFile)) return AppFileReach.cant;
   if (caps.isEmpty && capsAt == 0) return AppFileReach.unknown;
   return AppFileReach.old;
 }

@@ -3546,6 +3546,8 @@
   "shareChatNeedsLatestLine": "{name} ይህን ለመቀበል አዲሱ Kryfo ያስፈልጋቸዋል። ካዘመኑ በኋላ እንደገና ይሞክሩ።",
   "shareChatUnknown": "መልዕክት ሲልኩልዎ Kryfo ስሪታቸውን ያያል",
   "shareChatUnknownLine": "{name} መልዕክት ሲልኩልዎ Kryfo ስሪታቸውን ያያል። ከዚያ እንደገና ይሞክሩ።",
+  "shareChatCantTake": "የእነሱ Kryfo የመተግበሪያ ፋይሎችን መቀበል አይችልም",
+  "shareChatOnPhone": "በስልክዎ ላይ ይክፈቱት",
   "shareChatNotSent": "Kryfo የዚህን ቅጂ ፊርማ ማረጋገጥ አልቻለም፣ ስለዚህ እዚህ ይቆያል።",
   "shareChatSending": "በመላክ ላይ · {done} ከ{total} MB",
   "shareChatDownload": "ያውርዱ · {size}",

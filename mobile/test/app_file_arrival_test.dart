@@ -14,6 +14,7 @@ import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
+import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
 import 'package:kryfo/file_drop.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/main.dart'
@@ -363,6 +364,20 @@ void main() {
     await from(_x, await appDrop('a6'));
     expect(await fetchOf(live.mem, 'a6'), isNull);
     expect(eng.fetched, isEmpty);
+    expect(live.msg('a6')!['plaintext'], l10n.appAnAttachmentCouldNotShown);
+  });
+
+  test('a linked computer keeps no fetch and points to the phone', () async {
+    takesAppFiles = false;
+    onDesktop = true;
+    try {
+      await from(_x, await appDrop('a11'));
+    } finally {
+      onDesktop = false;
+    }
+    expect(await fetchOf(live.mem, 'a11'), isNull);
+    expect(eng.fetched, isEmpty);
+    expect(live.msg('a11')!['plaintext'], 'Open it on your phone');
   });
 
   test('under any other name it is no app file', () async {

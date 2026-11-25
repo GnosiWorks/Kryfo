@@ -12405,6 +12405,12 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String get shareChatCantTake => 'သူတို့၏ Kryfo သည် အက်ပ်ဖိုင်များကို လက်မခံနိုင်ပါ';
+
+  @override
+  String get shareChatOnPhone => 'သင့်ဖုန်းတွင် ဖွင့်ပါ';
+
+  @override
   String get shareChatNotSent => 'Kryfo သည် ဤမိတ္တူ၏ လက်မှတ်ကို အတည်မပြုနိုင်သဖြင့် ဤနေရာတွင်သာ ရှိနေမည်။';
 
   @override

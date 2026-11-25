@@ -12395,6 +12395,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get shareChatCantTake => 'Kryfo của họ không nhận được tệp ứng dụng';
+
+  @override
+  String get shareChatOnPhone => 'Mở trên điện thoại của bạn';
+
+  @override
   String get shareChatNotSent => 'Kryfo không xác nhận được chữ ký của bản này, nên nó vẫn ở đây.';
 
   @override

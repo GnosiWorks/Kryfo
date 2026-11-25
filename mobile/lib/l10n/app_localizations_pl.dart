@@ -12637,6 +12637,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get shareChatCantTake => 'Ich Kryfo nie może odbierać plików aplikacji';
+
+  @override
+  String get shareChatOnPhone => 'Otwórz go na telefonie';
+
+  @override
   String get shareChatNotSent => 'Kryfo nie mogło potwierdzić podpisu tej kopii, więc zostaje ona tutaj.';
 
   @override

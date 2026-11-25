@@ -3546,6 +3546,8 @@
   "shareChatNeedsLatestLine": "{name}がこれを受け取るには最新のKryfoが必要です。アップデート後にもう一度お試しください。",
   "shareChatUnknown": "相手からメッセージが届くと、Kryfoがバージョンを確認できます",
   "shareChatUnknownLine": "{name}からメッセージが届くと、Kryfoがバージョンを確認できます。その後もう一度お試しください。",
+  "shareChatCantTake": "相手のKryfoはアプリファイルを受け取れません",
+  "shareChatOnPhone": "スマホで開いてください",
   "shareChatNotSent": "このコピーの署名を確認できなかったため、ここに残ります。",
   "shareChatSending": "送信中 · {done} / {total} MB",
   "shareChatDownload": "ダウンロード · {size}",

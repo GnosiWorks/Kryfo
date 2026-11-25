@@ -3546,6 +3546,8 @@
   "shareChatNeedsLatestLine": "{name} necesita la última versión de Kryfo para recibirlo. Cuando actualice, inténtalo de nuevo.",
   "shareChatUnknown": "Kryfo verá su versión cuando te escriba",
   "shareChatUnknownLine": "Kryfo verá qué versión tiene {name} cuando te escriba. Luego inténtalo de nuevo.",
+  "shareChatCantTake": "Su Kryfo no puede recibir archivos de la app",
+  "shareChatOnPhone": "Ábrelo en tu teléfono",
   "shareChatNotSent": "Kryfo no pudo confirmar la firma de esta copia, así que se queda aquí.",
   "shareChatSending": "Enviando · {done} de {total} MB",
   "shareChatDownload": "Descargar · {size}",

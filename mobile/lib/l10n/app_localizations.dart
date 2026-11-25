@@ -21580,6 +21580,18 @@ abstract class AppLocalizations {
   /// **'Kryfo sees which version {name} has once they write to you. Then try again.'**
   String shareChatUnknownLine(String name);
 
+  /// under a contact whose Kryfo is a store or computer build, which never takes the app file; yellow, and the toast on tapping them
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo can\'t take app files'**
+  String get shareChatCantTake;
+
+  /// a linked computer, in place of a received Kryfo app file: only the phone keeps it
+  ///
+  /// In en, this message translates to:
+  /// **'Open it on your phone'**
+  String get shareChatOnPhone;
+
   /// toast: the app file did not pass the signature check, so it is not sent or passed on
   ///
   /// In en, this message translates to:

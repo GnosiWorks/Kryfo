@@ -3546,6 +3546,8 @@
   "shareChatNeedsLatestLine": "{name} perlu Kryfo terbaru untuk menerimanya. Setelah dia memperbarui, coba lagi.",
   "shareChatUnknown": "Kryfo melihat versinya setelah dia mengirim pesan",
   "shareChatUnknownLine": "Kryfo melihat versi yang dipakai {name} setelah dia mengirim pesan kepadamu. Lalu coba lagi.",
+  "shareChatCantTake": "Kryfo mereka tidak bisa menerima file aplikasi",
+  "shareChatOnPhone": "Buka di ponselmu",
   "shareChatNotSent": "Kryfo tidak bisa memastikan tanda tangan salinan ini, jadi salinan ini tetap di sini.",
   "shareChatSending": "Mengirim · {done} dari {total} MB",
   "shareChatDownload": "Unduh · {size}",

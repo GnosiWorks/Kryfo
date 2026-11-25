@@ -47,11 +47,16 @@ const kCapAppFile = 'ak';
 /// this build takes the app file: android, not play, not a computer
 bool takesAppFiles = Platform.isAndroid && !kPlayBuild && !onDesktop;
 
+// 'an': it knows the app file and never takes it (play, a computer). told
+// apart from an older kryfo, which says neither word. never in [kMyCaps]
+const kCapNoAppFile = 'an';
+
 /// the word of a phone that reads device lists and per-device copies
 /// (linked devices). never in [kMyCaps]: [myCaps] adds it with the switch on
 const kCapDevices = 'dv';
 const kKnownCaps = {
   kCapAppFile,
+  kCapNoAppFile,
   kCapTyping,
   kCapGroupShots,
   kCapDrops,
@@ -113,14 +118,12 @@ List<String> get myGroupCaps => shotsHonouredHere
 
 /// this app's list as a 1:1 frame carries it: [myGroupCaps], with the
 /// linked devices switch on [kCapDevices], and [kCapAppFile] where the app
-/// file is taken
-List<String> get myCaps => !linkedDevicesOn && !takesAppFiles
-    ? myGroupCaps
-    : [
-        ...myGroupCaps,
-        if (linkedDevicesOn) kCapDevices,
-        if (takesAppFiles) kCapAppFile,
-      ];
+/// file is taken, else [kCapNoAppFile]
+List<String> get myCaps => [
+  ...myGroupCaps,
+  if (linkedDevicesOn) kCapDevices,
+  takesAppFiles ? kCapAppFile : kCapNoAppFile,
+];
 
 /// the capability list as the wire has it: the names this build knows,
 /// null when there is none or it is no list of names

@@ -12395,6 +12395,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get shareChatCantTake => '对方的 Kryfo 无法接收应用文件';
+
+  @override
+  String get shareChatOnPhone => '在手机上打开';
+
+  @override
   String get shareChatNotSent => 'Kryfo 无法确认这个副本的签名，所以它留在这里。';
 
   @override
@@ -24706,6 +24712,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String shareChatUnknownLine(String name) {
     return '$name 傳訊息給你後，Kryfo 就能看到對方的版本。然後再試一次。';
   }
+
+  @override
+  String get shareChatCantTake => '對方的 Kryfo 無法接收應用程式檔案';
+
+  @override
+  String get shareChatOnPhone => '在手機上開啟';
 
   @override
   String get shareChatNotSent => 'Kryfo 無法確認這個副本的簽署，所以它留在這裡。';

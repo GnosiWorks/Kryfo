@@ -3546,6 +3546,8 @@
   "shareChatNeedsLatestLine": "{name} 需要最新版 Kryfo 才能收到。對方更新後再試一次。",
   "shareChatUnknown": "對方傳訊息給你後，Kryfo 就能看到其版本",
   "shareChatUnknownLine": "{name} 傳訊息給你後，Kryfo 就能看到對方的版本。然後再試一次。",
+  "shareChatCantTake": "對方的 Kryfo 無法接收應用程式檔案",
+  "shareChatOnPhone": "在手機上開啟",
   "shareChatNotSent": "Kryfo 無法確認這個副本的簽署，所以它留在這裡。",
   "shareChatSending": "正在傳送 · {done} / {total} MB",
   "shareChatDownload": "下載 · {size}",

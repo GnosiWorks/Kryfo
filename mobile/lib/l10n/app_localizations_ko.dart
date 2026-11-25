@@ -12399,6 +12399,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get shareChatCantTake => '상대의 Kryfo는 앱 파일을 받을 수 없어요';
+
+  @override
+  String get shareChatOnPhone => '휴대폰에서 여세요';
+
+  @override
   String get shareChatNotSent => '이 사본의 서명을 확인할 수 없어서 여기에 그대로 둬요.';
 
   @override
