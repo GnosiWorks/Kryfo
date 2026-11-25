@@ -398,7 +398,15 @@ void main() {
     expect(perSearch, isNot(contains('torNostrClientFor')));
     expect(perSearch, isNot(contains('directNostrClient')));
     expect(services, contains('return torPostOn(url, body, searchClient) }'));
-    final client = fn(services, 'func servicesTorClientAs(');
+    // built by the one tor client builder, beside the route's clients
+    expect(
+      fn(services, 'func servicesTorClientAs('),
+      contains('return cachedTorClient("tor:"+lane, '),
+    );
+    final client = fn(
+      File('../engine/nostr.go').readAsStringSync(),
+      'func cachedTorClient(',
+    );
     expect(client, contains('torDialerAs('));
     expect(client, contains('torLaneClient('));
     expect(client, contains('return nil, fmt.Errorf("tor not started")'));

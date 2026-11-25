@@ -93,6 +93,8 @@ const platformNotHere = {
   'shareFile', 'videoInfo',
   // no gallery app: the sheet offers its row on a phone only
   'openGallery',
+  // a computer's screen sleeps as it is set to (screen_awake.dart)
+  'keepScreenOn',
 };
 
 /// the same for halo/tools: nothing is shared into a desktop app. a pick

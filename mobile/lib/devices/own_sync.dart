@@ -14,6 +14,7 @@
 // and nothing here runs with the switch off
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:sqflite_sqlcipher/sqflite.dart';
@@ -23,7 +24,8 @@ import '../message_envelope.dart' show kEnvelopePrefix;
 import 'device_send.dart';
 import 'device_state.dart';
 import 'own_ask.dart';
-import 'own_device_store.dart' show ownPhoneFresh;
+import 'own_device_store.dart'
+    show ownDeletesCounted, ownManyDeletes, ownPhoneFresh;
 
 /// the own words
 const kOwnWords = {'oc', 'os', 'of', 'ob', 'oa', 'oq'};
@@ -159,7 +161,9 @@ String? ownNoteUidOf(String plain) {
   final f = oc['f'];
   final b = f is String ? body(f) : null;
   if (b is! Map) return null;
-  final u = b['mid'] ?? b['u'];
+  // an edit's copy is of the note it changes
+  final ed = b['ed'];
+  final u = ed is Map ? ed['u'] : b['mid'] ?? b['u'];
   return u is String && u.isNotEmpty ? u : null;
 }
 
@@ -694,6 +698,18 @@ class OwnSync {
             n,
           )) {
         return false;
+      }
+      // a device deletes on my phone only so much an hour: past it the
+      // phone keeps its rows, passes nothing on, and says so
+      if (k == 'del' && m.device == 1) {
+        final u = os['u'];
+        final n = u is List ? min(u.length, kOwnUidsMost) : 0;
+        final d = await db();
+        final at = _clock();
+        if (!await ownDeletesCounted(d, (id: from.id, key: from.key), n, at)) {
+          await ownManyDeletes(d, m.ident, (id: from.id, key: from.key), at);
+          return false;
+        }
       }
       final took = await apply.op(m.ident, chat, k, os.cast<String, dynamic>());
       // my phone passes a device's read, burn clock or delete on to my

@@ -13,7 +13,8 @@ import 'catalog.dart' show LangBundle;
 class TranslateSettings {
   // translation offered at all
   final bool on;
-  // languages read besides the app's own, as tags of kLanguageNames
+  // languages the person reads, as tags of kLanguageNames. the app's own
+  // counts only when ticked here
   final List<String> mine;
   // what to translate into: '' for the app's language
   final String target;

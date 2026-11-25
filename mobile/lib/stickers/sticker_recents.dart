@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the stickers sent last, newest first, kept per identity: a decoy starts
-// with none of the everyday identity's. on this phone only, never sent
-// anywhere.
+// the stickers sent last, newest first, and the picker's last tab, kept per
+// identity: a decoy starts with none of the everyday identity's. on this
+// phone only, never sent anywhere.
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../secure_store.dart';
 
@@ -9,6 +9,7 @@ import '../container.dart';
 import 'sticker_pack.dart';
 
 const _kRecentsKey = 'sticker_recents';
+const _kTabKey = 'sticker_tab';
 const kStickerRecentMax = 20;
 
 class StickerRecents {
@@ -58,4 +59,10 @@ class StickerRecents {
       await _storage.write(key: _key, value: list.map((r) => r.key).join(','));
     }
   }
+
+  /// the picker's tab when it was last moved to, by name. null for none
+  Future<String?> loadTab() => _storage.read(key: container.key(_kTabKey));
+
+  Future<void> saveTab(String name) =>
+      _storage.write(key: container.key(_kTabKey), value: name);
 }

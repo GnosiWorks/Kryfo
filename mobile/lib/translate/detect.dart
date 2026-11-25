@@ -337,7 +337,7 @@ final Map<String, Set<String>> _latinCommon = {
 	bene sì grazie ciao buongiorno tutto sono sei siamo ho hai ha abbiamo io lui
 	lei noi voi loro questo questa quello come quando dove perché molto cosa
 	fare essere'''),
-  'pl': _set('''w z na nie się że jest jak co ale tak czy od po za dla mi mnie
+  'pl': _set('''w z i na nie się że jest jak co ale tak czy od po za dla mi mnie
 	ci ty ja my wy ona oni już jeszcze bardzo dziękuję dzięki cześć dzień
 	dobry proszę tylko może być mam masz są jestem jesteś tam też'''),
   'tr': _set('''bir ve bu da ne için ben sen çok var yok mi mı mu mü evet hayır

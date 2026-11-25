@@ -157,7 +157,9 @@ func nostrSendHelloAs(ident int, ownerHex, fcPk, msg string, hidden bool) string
 		return fmt.Sprintf("error: wrap convert: %v", err)
 	}
 	nostrMu.Lock()
-	nostrSentIDs[ev.ID.Hex()] = true
+	if !hearOwnRequests.Load() {
+		nostrSentIDs[ev.ID.Hex()] = true
+	}
 	if len(nostrSentIDs) > 4096 {
 		nostrSentIDs = map[string]bool{}
 	}

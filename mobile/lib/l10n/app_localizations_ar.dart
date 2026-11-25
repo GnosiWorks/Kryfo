@@ -9044,7 +9044,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translateMyLanguages => 'لغات أقرؤها';
 
   @override
-  String get translateMyLanguagesHint => 'لا تُعرض ترجمة الرسائل المكتوبة بهذه اللغات. لغة التطبيق دائمًا من بينها.';
+  String get translateMyLanguagesHint => 'لا تُعرض ترجمة الرسائل المكتوبة بهذه اللغات.';
 
   @override
   String get translateInto => 'الترجمة إلى';
@@ -10040,9 +10040,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get desktopRunSection => 'على هذا الحاسوب';
 
   @override
-  String get desktopTrayRow => 'إبقاء التشغيل في علبة النظام';
-
-  @override
   String get desktopTrayHint => 'تظل الرسائل تصل والنافذة مغلقة.';
 
   @override
@@ -10664,6 +10661,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'بانتظار Wi-Fi · ⁨$detail⁩';
+  }
+
+  @override
   String get transferTapToDownload => 'انقر لجلبه';
 
   @override
@@ -11208,9 +11210,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesDropToKeep => 'أفلِت هنا للاحتفاظ به';
 
   @override
-  String get notesOnAllDevices => 'على كل أجهزتك';
-
-  @override
   String get notesKeepAnything => 'احتفظ هنا بالكلمات والصور والملفات. تظهر على كل أجهزتك.';
 
   @override
@@ -11362,6 +11361,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translateWaitsWifiShort => 'بانتظار Wi-Fi';
 
   @override
+  String get translateWaitingTor => 'بانتظار Tor';
+
+  @override
+  String get translateStalled => 'لم يصل شيء منذ دقيقة. ما زالت المحاولة جارية.';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return 'تُترجم الرسائل على هذا الهاتف ولا تغادره أبدًا. يتطلب ذلك حزمتي اللغة $language و$other، نحو $size معًا، تُنزَّلان مرة واحدة عبر Tor.';
   }
@@ -11442,6 +11447,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String devicesManyAnswersLine(String name, String count) {
     return 'حاول $name إرسال أكثر من $count ردًّا خلال ساعة. إن لم تكن أنت، فأزِله.';
+  }
+
+  @override
+  String devicesManyDeletesLine(String name, String count) {
+    return 'حاول $name حذف أكثر من $count من رسائلك خلال ساعة. إن لم تكن أنت، فأزِله.';
   }
 
   @override
@@ -12268,4 +12278,1081 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsBlockAiLineDesk => 'يمنع لقطات الشاشة وتسجيل الشاشة لنافذة Kryfo، ويبقيها خارج Windows Recall.';
+
+  @override
+  String get shareOfflineRow => 'مشاركة Kryfo دون إنترنت';
+
+  @override
+  String get shareOfflineRowHint => 'لا حاجة إلى الإنترنت';
+
+  @override
+  String get shareNoKryfoYet => 'ليس لديهم Kryfo بعد؟';
+
+  @override
+  String get shareGiveOffline => 'أعطهم إياه دون إنترنت، من هاتف إلى هاتف';
+
+  @override
+  String get sharePickTitle => 'مشاركة Kryfo';
+
+  @override
+  String get sharePickHead => 'لا إنترنت؟\n*مرّره.*';
+
+  @override
+  String get sharePickLine => 'أعطِ Kryfo لمن بجانبك. دون متجر تطبيقات، دون إنترنت، دون أحد في الوسط.';
+
+  @override
+  String get shareHow => 'الطريقة';
+
+  @override
+  String get sharePhoneToPhone => 'من هاتف إلى هاتف';
+
+  @override
+  String get shareBest => 'الأفضل';
+
+  @override
+  String get sharePhoneHint => 'ينشئ هاتفك شبكة Wi-Fi صغيرة. يمسحون الرمز ثم ينزّلون.';
+
+  @override
+  String get sharePhoneHintOwn => 'شغّل نقطة الاتصال. يمسحون الرمز ثم ينزّلون.';
+
+  @override
+  String get shareSendFileHint => 'Quick Share أو بلوتوث أو أي تطبيق';
+
+  @override
+  String get shareUsb => 'الحفظ على ذاكرة USB أو بطاقة SD';
+
+  @override
+  String get shareUsbHint => 'لشخص ستقابله لاحقًا';
+
+  @override
+  String get shareYourWords => 'كلمات Kryfo الأربع لديك';
+
+  @override
+  String get shareTheirsShowSame => 'يعرض Kryfo لديهم الكلمات الأربع نفسها بعد تثبيته.';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo ⁨$version⁩ · ⁨$size⁩ · لهواتف Android. لا تثبّت أجهزة iPhone إلا من App Store.';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '⁨$mbString⁩ م.ب';
+  }
+
+  @override
+  String get shareStepOneTheirs => 'الخطوة ١ من ٢ · هاتفهم';
+
+  @override
+  String get shareMakingWifi => 'جارٍ إنشاء شبكة Wi-Fi صغيرة';
+
+  @override
+  String get shareMakingWifiLine => 'لهذا الهاتف وهاتفهم فقط. بضع ثوانٍ.';
+
+  @override
+  String get shareScanToJoin => 'امسح الرمز للانضمام إلى شبكة Wi-Fi الخاصة بي';
+
+  @override
+  String get shareQrJoinLabel => 'رمز QR للانضمام إلى شبكة Wi-Fi';
+
+  @override
+  String get shareNetwork => 'الشبكة';
+
+  @override
+  String get sharePassword => 'كلمة المرور';
+
+  @override
+  String get shareOnlyTheseTwo => 'لهذا الهاتف وهاتفهم فقط. ليست متصلة بالإنترنت.';
+
+  @override
+  String get shareLeftWifi => 'ترك هاتفك شبكة Wi-Fi الخاصة به لأجل هذا. يستخدم Kryfo بيانات الجوال حتى توقف المشاركة.';
+
+  @override
+  String get shareTheyreConnected => 'اتصلوا';
+
+  @override
+  String get shareStepOneHotspot => 'الخطوة ١ من ٢ · نقطة الاتصال لديك';
+
+  @override
+  String get shareTurnOnHotspot => 'شغّل نقطة الاتصال';
+
+  @override
+  String get shareOwnLine => 'في إصدار Android هذا لا يستطيع Kryfo إنشاء شبكة Wi-Fi بنفسه. إنه مفتاح واحد في الإعدادات.';
+
+  @override
+  String get shareOpenHotspotSettings => 'فتح إعدادات نقطة الاتصال';
+
+  @override
+  String get shareOwnStep2 => 'شغّل نقطة اتصال Wi-Fi';
+
+  @override
+  String get shareOwnStep3 => 'عُد إلى Kryfo';
+
+  @override
+  String get shareHotspotOn => 'نقطة الاتصال تعمل';
+
+  @override
+  String get shareWaitingHotspot => 'بانتظار نقطة الاتصال';
+
+  @override
+  String get shareOwnJoinLine => 'ينضمون من إعدادات Wi-Fi لديهم، بالاسم وكلمة المرور الظاهرين في إعداداتك. إن كانت بيانات الجوال لديك تعمل، يمكنهم استخدامها ما داموا متصلين.';
+
+  @override
+  String get shareStepTwo => 'الخطوة ٢ من ٢ · كاميرتهم';
+
+  @override
+  String get shareScanToDownload => 'امسح الرمز للتنزيل';
+
+  @override
+  String get shareQrPageLabel => 'رمز QR لتنزيل Kryfo';
+
+  @override
+  String shareOrOpen(String link) {
+    return 'أو افتح ⁨$link⁩';
+  }
+
+  @override
+  String get shareWhileOpen => 'يعمل هذا الرمز ما دامت هذه الشاشة مفتوحة.';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تنزيل مكتمل',
+      many: 'تنزيلًا مكتملًا',
+      few: 'تنزيلات مكتملة',
+      two: 'تنزيلان مكتملان',
+      one: 'تنزيل مكتمل',
+      zero: 'تنزيلات مكتملة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'جارٍ التنزيل · ⁨$doneString⁩ من ⁨$totalString⁩ م.ب';
+  }
+
+  @override
+  String get shareReadyNext => 'جاهز للشخص التالي';
+
+  @override
+  String get shareWaitingThem => 'بانتظارهم';
+
+  @override
+  String get shareTheirsWillShow => 'سيعرض Kryfo لديهم';
+
+  @override
+  String get shareCheckTogether => 'تحقّقا معًا';
+
+  @override
+  String get shareKeepOpen => 'أبقِ هذه الشاشة مفتوحة حتى ينتهوا.';
+
+  @override
+  String get shareStop => 'إيقاف المشاركة';
+
+  @override
+  String get shareCheckTitle => 'التحقق من الكلمات الأربع';
+
+  @override
+  String get shareSameWords => 'هل هي *الكلمات الأربع نفسها؟*';
+
+  @override
+  String get shareSameOk => 'تساعدك الكلمات الأربع على كشف أي خلط. لتتأكد أنها أصلية، شاركها عبر شبكة Wi-Fi الخاصة بك أو بكابل.';
+
+  @override
+  String get shareSameBad => 'كلمات مختلفة: أخبرهم ألا يستخدموها وأن يحذفوها.';
+
+  @override
+  String get shareBackToSharing => 'العودة إلى المشاركة';
+
+  @override
+  String get shareDoneHead => 'تم *تمرير* Kryfo';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حصل عليه ⁨$countString⁩ شخص منك.',
+      many: 'حصل عليه ⁨$countString⁩ شخصًا منك.',
+      few: 'حصل عليه ⁨$countString⁩ أشخاص منك.',
+      two: 'حصل عليه شخصان منك.',
+      one: 'حصل عليه شخص واحد منك.',
+      zero: 'لم يحصل عليه أحد منك.',
+    );
+    return '$_temp0 اطلب منهم التحقق من الكلمات الأربع قبل الاستخدام.';
+  }
+
+  @override
+  String get shareDoneOwn => 'المشاركة متوقفة. نقطة الاتصال ما زالت تعمل، فأوقفها حين تنتهي.';
+
+  @override
+  String get shareNothingKept => 'لا يُحتفظ بأي شيء عمّن نزّل.';
+
+  @override
+  String get shareWifiOffKept => 'شبكة Wi-Fi الصغيرة متوقفة من جديد. لا يُحتفظ بأي شيء عمّن نزّل.';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return 'يجب أن يظهر لديهم أيضًا Kryfo $version. إصدار أقدم؟ اطلب منهم حذفه.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'هذه النسخة هي Kryfo $version. يجب أن تُظهر شاشة صديقك الإصدار نفسه.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'هذا Kryfo $version. يعرض الإصدار نفسه عند فتحه أول مرة.';
+  }
+
+  @override
+  String get sharePageAfter => 'بعد التثبيت، احذف الملف الذي نزّلته وانسَ شبكة Wi-Fi هذه.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'لم يُطابَق مع الإصدار الرسمي بعد. يتحقق منه Kryfo حين يتصل Tor.';
+
+  @override
+  String get shareDeskOwnOther => 'لا يطابق الإصدار الرسمي، لذلك لا يمرّره Kryfo.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'لا يمرّر Kryfo إلا مثبّتات تحقق منها';
+
+  @override
+  String get shareWifiOffKryfoKept => 'شبكة Wi-Fi الصغيرة متوقفة من جديد. لا يحتفظ Kryfo بأي شيء عمّن نزّل.';
+
+  @override
+  String get shareShowMyQr => 'اعرض رمز QR لإضافتي';
+
+  @override
+  String get shareStopped => 'توقفت المشاركة';
+
+  @override
+  String get shareStoppedZero => 'لم ينزّل أحد هذه المرة. شبكة Wi-Fi الصغيرة متوقفة من جديد.';
+
+  @override
+  String get shareStoppedZeroOwn => 'لم ينزّل أحد هذه المرة. نقطة الاتصال ما زالت تعمل، أوقفها من الإعدادات متى شئت.';
+
+  @override
+  String get shareStoppedLeft => 'أُغلقت شاشة المشاركة، فأوقف Kryfo المشاركة. حصل التنزيل الجاري على دقيقتين ليكتمل.';
+
+  @override
+  String get shareStoppedLock => 'قُفل Kryfo، فتوقفت المشاركة. حصل التنزيل الجاري على دقيقتين ليكتمل.';
+
+  @override
+  String get shareStoppedGuess => 'جرّب أحدهم روابط خاطئة كثيرة، فتوقف Kryfo احتياطًا. ابدأ من جديد لرمز جديد.';
+
+  @override
+  String get shareStartAgain => 'البدء من جديد';
+
+  @override
+  String get shareFailedHead => 'لم يشغّل هاتفك شبكة Wi-Fi';
+
+  @override
+  String get shareFailedLine => 'يحدث هذا حين تكون نقطة الاتصال أو مشاركة Wi-Fi أخرى قيد التشغيل. أوقفها ثم أعد المحاولة.';
+
+  @override
+  String get shareFileInstead => 'إرسال ملف التطبيق بدلًا من ذلك';
+
+  @override
+  String shareSignedSize(String size) {
+    return '⁨$size⁩ · موقّع من Kryfo';
+  }
+
+  @override
+  String get shareFileLine => 'يعمل Quick Share والبلوتوث دون إنترنت. بعد التثبيت، تحقّقا معًا من الكلمات الأربع.';
+
+  @override
+  String get shareChooseApp => 'اختر تطبيقًا';
+
+  @override
+  String get shareUsbLine => 'صِل الذاكرة أو أدخل البطاقة، ثم اخترها. يحفظ Kryfo ملف التطبيق وملاحظة قصيرة فيها الكلمات الأربع.';
+
+  @override
+  String get shareUsbNoteHint => 'الكلمات الأربع وكيفية التحقق منها';
+
+  @override
+  String get shareChooseWhere => 'اختر المكان';
+
+  @override
+  String get shareUsbPlace => 'الذاكرة أو البطاقة';
+
+  @override
+  String get shareSaveToUsb => 'الحفظ على USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return 'جارٍ نسخ Kryfo إلى ⁨$place⁩';
+  }
+
+  @override
+  String get shareKeepPlugged => 'أبقها موصولة حتى ينتهي.';
+
+  @override
+  String shareSavedTo(String place) {
+    return 'حُفظ على *⁨$place⁩*';
+  }
+
+  @override
+  String get shareSavedLater => 'لمن يحصل عليه لاحقًا: ثبّت التطبيق، ثم تحقّق من أن كلماته الأربع تطابق الملاحظة.';
+
+  @override
+  String shareNoSpace(String place) {
+    return 'لا توجد مساحة كافية على ⁨$place⁩';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'يحتاج Kryfo إلى ⁨$need⁩ هناك. المتاح ⁨$free⁩.';
+  }
+
+  @override
+  String get shareSaveFailed => 'تعذّر على Kryfo الحفظ هناك';
+
+  @override
+  String get shareSaveFailedLine => 'ربما نُزعت الذاكرة أو البطاقة. أعد المحاولة أو اختر مكانًا آخر.';
+
+  @override
+  String get shareChooseAnother => 'اختر مكانًا آخر';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo ⁨$version⁩ لنظام Android';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return 'ثبّت ⁨$file⁩ ثم افتحه. يعرض Kryfo أربع كلمات عند فتحه أول مرة. يجب أن تكون:';
+  }
+
+  @override
+  String get shareNoteSame => 'كل نسخة من F-Droid وGitHub وkryfo.app تعرض هذه الكلمات نفسها. كلمات مختلفة؟ لا تستخدمه. احذفه.';
+
+  @override
+  String shareWordsSaid(String words) {
+    return 'الكلمات الأربع: ⁨$words⁩';
+  }
+
+  @override
+  String get sharePageFriend => 'يشاركك أحدهم Kryfo. لا حاجة إلى الإنترنت.';
+
+  @override
+  String sharePageDownload(String size) {
+    return 'تنزيل Kryfo · ⁨$size⁩';
+  }
+
+  @override
+  String sharePageOlder(String size) {
+    return 'للهواتف الأقدم · ⁨$size⁩';
+  }
+
+  @override
+  String get sharePageForAndroid => 'لهواتف Android';
+
+  @override
+  String get sharePageForAndroidNewer => 'لهواتف Android. هذا الملف للهواتف الأحدث. إن ظهر على هاتف أقدم «لم يتم تثبيت التطبيق»، احصل على Kryfo لاحقًا من kryfo.app أو F-Droid.';
+
+  @override
+  String get sharePageThen => 'بعد ذلك';
+
+  @override
+  String get sharePageStep1 => 'إن سألك المتصفح، انقر «الاحتفاظ»';
+
+  @override
+  String get sharePageStep2 => 'افتح الملف واسمح بالتثبيت من هذا المتصفح';
+
+  @override
+  String get sharePageStep3 => 'افتح Kryfo وتحقّق من الكلمات الأربع مع من يشاركك';
+
+  @override
+  String get sharePageWordsLabel => 'يعرض Kryfo لدى من يشاركك هذه الكلمات الأربع';
+
+  @override
+  String get sharePageWordsLine => 'يعرضها Kryfo عند فتحه أول مرة. كلمات مختلفة؟ لا تستخدمه. احذفه.';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return 'لديك AppVerifier؟ تبدأ البصمة بـ ⁨$start⁩ وتنتهي بـ ⁨$end⁩.';
+  }
+
+  @override
+  String get sharePageIosA => 'في هذه الصفحة Kryfo لهواتف Android.';
+
+  @override
+  String get sharePageIosB => 'لا تثبّت أجهزة iPhone التطبيقات إلا من App Store.';
+
+  @override
+  String get shareRxIsReal => 'هل هذا Kryfo الحقيقي؟';
+
+  @override
+  String get shareRxCompare => 'قارن هذه *الكلمات الأربع*';
+
+  @override
+  String get shareRxLine => 'يرى من شاركك الكلمات الأربع نفسها. تساعدك على كشف أي خلط. لتتأكد أنها أصلية، احصل عليها عبر شبكة Wi-Fi الخاصة بصديقك أو بكابل.';
+
+  @override
+  String get shareRxSigned => 'الكلمات نفسها على كل نسخة Android من F-Droid وGitHub وkryfo.app';
+
+  @override
+  String get shareRxDifferent => 'كلمات مختلفة؟ لا تستخدمه. احذفه واحصل على Kryfo من جديد.';
+
+  @override
+  String get shareRxTheyDont => 'لا تتطابق';
+
+  @override
+  String get shareRxTheyMatch => 'تتطابق';
+
+  @override
+  String get shareRxWelcome => 'مرحبًا بك في *Kryfo*';
+
+  @override
+  String get shareRxWelcomeLine => 'الكلمات متطابقة. لنُعدّه.';
+
+  @override
+  String get shareRxSetUp => 'إعداد Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => 'أعطه لهم دون إنترنت، من هذا الحاسوب';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo لنظام Windows';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo لنظام Linux';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo لهواتف Android';
+
+  @override
+  String get shareDeskPickLine => 'أعطِ Kryfo لمن حولك، مباشرة من هذا الحاسوب. دون متجر تطبيقات، ودون أي وسيط.';
+
+  @override
+  String get shareDeskSmallWifi => 'إنشاء شبكة Wi-Fi صغيرة';
+
+  @override
+  String get shareDeskSmallHintWin => 'لهذا الحاسوب وحاسوبهم فقط، وهي الطريقة الأكثر أمانًا في الأماكن العامة. إن لم يستطع Windows إنشاءها، نفتح إعدادات نقطة الاتصال.';
+
+  @override
+  String get shareDeskSmallHintLinux => 'لهذا الحاسوب وحاسوبهم فقط، وهي الطريقة الأكثر أمانًا في الأماكن العامة.';
+
+  @override
+  String get shareDeskLan => 'على شبكة Wi-Fi هذه أو هذه الشبكة';
+
+  @override
+  String get shareDeskLanHint => 'للحواسيب الأخرى. يفتحون رابطًا، ثم ينزّلون.';
+
+  @override
+  String get shareDeskLanPhones => 'تحصل عليه هواتف Android من شبكة Wi-Fi صغيرة أو ذاكرة USB، فلا يستطيع أحد على هذه الشبكة تبديل الملف.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'تحصل عليه هواتف Android من ذاكرة USB، فلا يستطيع أحد على هذه الشبكة تبديل الملف.';
+
+  @override
+  String get sharePageAndroidLan => 'هذا الحاسوب لا يعطي Kryfo لهواتف Android إلا عبر شبكة Wi-Fi الخاصة به أو ذاكرة USB، فلا يستطيع أحد على شبكة مشتركة تبديل الملف. اطلب من صديقك إحداهما.';
+
+  @override
+  String get shareDeskReplaceHead => 'استبدال الملفات التي تحمل الاسم نفسه؟';
+
+  @override
+  String get shareDeskReplaceLine => 'في هذا المجلد ملفات بهذه الأسماء. ستحلّ نسخ Kryfo محلّها.';
+
+  @override
+  String get shareDeskReplace => 'استبدال';
+
+  @override
+  String get shareDeskUsb => 'الحفظ على ذاكرة USB أو في مجلد';
+
+  @override
+  String get shareDeskWhat => 'ما يشاركه هذا الحاسوب';
+
+  @override
+  String get shareDeskReady => 'جاهز';
+
+  @override
+  String get shareDeskNoCopy => 'لا توجد بعد نسخة من المثبّت على هذا الحاسوب';
+
+  @override
+  String get shareDeskAndroidRow => 'هواتف Android';
+
+  @override
+  String get shareDeskAndroidGet => 'ليس على هذا الحاسوب بعد. احصل عليه مرة واحدة عبر Tor.';
+
+  @override
+  String get shareDeskMakingLine => 'لهذا الحاسوب وهاتفهم فقط. بضع ثوانٍ.';
+
+  @override
+  String get shareDeskOnlyTwo => 'لهذا الحاسوب وهاتفهم فقط. ليست متصلة بالإنترنت.';
+
+  @override
+  String get shareDeskOnlineLine => 'لهذا الحاسوب وهاتفهم فقط. ما داموا متصلين، يمكنهم استخدام إنترنت هذا الحاسوب.';
+
+  @override
+  String get shareDeskLeftWifi => 'ترك هذا الحاسوب شبكة Wi-Fi الخاصة به من أجل هذا. سيتصل بها من جديد حين توقف المشاركة.';
+
+  @override
+  String get shareDeskStepWin => 'الخطوة 1 من 2 · نقطة اتصال Windows';
+
+  @override
+  String get shareDeskTurnOnWin => 'شغّل نقطة الاتصال المحمولة في Windows';
+
+  @override
+  String get shareDeskWinLine => 'لا تستطيع شبكة Wi-Fi في هذا الحاسوب إنشاء شبكة لـ Kryfo. أما Windows فيستطيع، بمفتاح واحد.';
+
+  @override
+  String get shareDeskWinStep2 => 'شغّل نقطة الاتصال المحمولة';
+
+  @override
+  String get shareDeskWinOn => 'نقطة الاتصال المحمولة تعمل';
+
+  @override
+  String get shareDeskWinWaiting => 'في انتظار نقطة الاتصال المحمولة';
+
+  @override
+  String get shareDeskWinJoin => 'يتصلون بالاسم وكلمة المرور اللذين يعرضهما Windows هناك. إن كان هذا الحاسوب متصلًا بالإنترنت، يمكنهم استخدامه ما داموا متصلين.';
+
+  @override
+  String get shareDeskOnWifi => 'على شبكة Wi-Fi هذه';
+
+  @override
+  String get shareDeskFirewall => 'يسأل Windows إن كان يسمح لـ Kryfo بالوصول إلى هذه الشبكة. اختر الشبكات الخاصة.';
+
+  @override
+  String get shareDeskOnlyNetwork => 'على هذه الشبكة فقط. لا يمكن الوصول إليها من الإنترنت.';
+
+  @override
+  String get shareDeskOnlySmall => 'على شبكة Wi-Fi الصغيرة هذه فقط.';
+
+  @override
+  String get shareDeskNewLink => 'الرابط جديد في كل مرة تفتح فيها هذه الصفحة.';
+
+  @override
+  String get shareDeskPublicHint => 'في مقهى أو شبكة Wi-Fi عامة أخرى، أنشئ شبكة Wi-Fi صغيرة أو استخدم ذاكرة USB بدلًا من ذلك.';
+
+  @override
+  String get shareDeskPublicHintUsb => 'في مقهى أو شبكة Wi-Fi عامة أخرى، استخدم ذاكرة USB بدلًا من ذلك.';
+
+  @override
+  String get shareDeskCanGet => 'ما يمكنهم الحصول عليه · تحقّقوا من الكلمات الأربع';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return 'يبدأ ⁨$command⁩ بـ ⁨$hex⁩';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'الكلمات نفسها على كل نسخة Android من F-Droid وGitHub وkryfo.app';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'الهواتف التي تفتح الرابط ترى «هذا الحاسوب فيه $name فقط».';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'أبقِ هذه النافذة مفتوحة حتى ينتهوا.';
+
+  @override
+  String get shareDeskBlockedHead => 'لا يستطيع الجهاز الآخر الوصول إلى هذا الحاسوب';
+
+  @override
+  String get shareDeskBlockedWin => 'تأكّدوا أنكم على شبكة Wi-Fi نفسها. إن سأل Windows عن Kryfo، فاسمح له على الشبكات الخاصة.';
+
+  @override
+  String get shareDeskBlockedLinux => 'قد يكون جدار حماية على هذا الحاسوب يحجب Kryfo. اسمح له، أو استخدم ذاكرة USB.';
+
+  @override
+  String get shareDeskUseUsb => 'استخدم ذاكرة USB بدلًا من ذلك';
+
+  @override
+  String get shareDeskUseUsbShort => 'استخدم ذاكرة USB';
+
+  @override
+  String get shareDeskPublicHead => 'لا يمكن استخدام هذه الشبكة للمشاركة';
+
+  @override
+  String get shareDeskPublicLine => 'هنا يمكن الوصول إلى هذا الحاسوب من الإنترنت، لذا لن يفتح Kryfo صفحة عليه. أنشئ شبكة Wi-Fi صغيرة أو استخدم ذاكرة USB بدلًا من ذلك.';
+
+  @override
+  String get shareDeskPublicLineUsb => 'هنا يمكن الوصول إلى هذا الحاسوب من الإنترنت، لذا لن يفتح Kryfo صفحة عليه. استخدم ذاكرة USB بدلًا من ذلك.';
+
+  @override
+  String get shareDeskOfflineHead => 'هذا الحاسوب ليس على أي شبكة';
+
+  @override
+  String get shareDeskOfflineLine => 'اتصل بشبكة Wi-Fi، أو أنشئ شبكة Wi-Fi صغيرة، أو استخدم ذاكرة USB.';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'اتصل بشبكة Wi-Fi أو شبكة أخرى، أو استخدم ذاكرة USB.';
+
+  @override
+  String get shareDeskFailedHead => 'لم يبدأ هذا الحاسوب شبكة Wi-Fi';
+
+  @override
+  String get shareDeskFailedLine => 'قد تكون شبكة Wi-Fi فيه مشغولة أو مطفأة. حاول مجددًا، أو شارك على شبكة Wi-Fi هذه بدلًا من ذلك.';
+
+  @override
+  String get shareDeskNoPageHead => 'لم يستطع Kryfo فتح صفحته';
+
+  @override
+  String get shareDeskNoPageLine => 'حاول مجددًا. إن تكرّر ذلك، استخدم ذاكرة USB.';
+
+  @override
+  String get shareDeskPageOff => 'الصفحة متوقفة ومنفذها مغلق.';
+
+  @override
+  String get shareDeskWinOffLine => 'صفحة Kryfo متوقفة. أطفئ نقطة الاتصال المحمولة من إعدادات Windows حين تنتهي.';
+
+  @override
+  String get shareDeskStoppedZero => 'لم ينزّل أحد هذه المرة. الصفحة متوقفة ومنفذها مغلق.';
+
+  @override
+  String get shareDeskUsbLine => 'اختر ما تريد حفظه، ثم الذاكرة أو المجلد. ترافقه ملاحظة قصيرة فيها الكلمات الأربع.';
+
+  @override
+  String get shareDeskNoteHint => 'الكلمات الأربع وأوامر البصمة';
+
+  @override
+  String get shareDeskTotal => 'المجموع';
+
+  @override
+  String get shareDeskChooseFolder => 'اختر مجلدًا';
+
+  @override
+  String get shareDeskOpenFolder => 'افتح المجلد';
+
+  @override
+  String get shareDeskSavedLater => 'لمن يحصل عليه لاحقًا: طابِق الكلمات الأربع أو بصمة الملف مع الملاحظة قبل تشغيله.';
+
+  @override
+  String get shareDeskSpaceFewer => 'ألغِ تحديد ملف أو اختر مكانًا آخر.';
+
+  @override
+  String get shareDeskSpaceOther => 'اختر مكانًا آخر.';
+
+  @override
+  String get shareDeskPickFewer => 'اختر ملفات أقل';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo ⁨$version⁩، نُقل دون إنترنت';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'تحقّق من الملف قبل تشغيله أو تثبيته. تبدأ بصمة SHA-256 لملف الحاسوب بالأحرف نفسها الموجودة أدناه. أما ملف Android فيعرض كلماته الأربع حين يُفتح Kryfo أول مرة.';
+
+  @override
+  String get shareDeskNoCopyHead => 'ليست على هذا الحاسوب بعد نسخة من مثبّته';
+
+  @override
+  String get shareDeskNoCopyWin => 'يحتفظ Kryfo بنسخة حين يُثبَّت بملف الإعداد. تثبيتات zip والتثبيتات الأقدم ليس فيها نسخة.';
+
+  @override
+  String get shareDeskNoCopyLinux => 'يحتفظ Kryfo بنسخة حين يُعطى install.sh ملف tar.gz الذي جاء منه.';
+
+  @override
+  String get shareDeskStillAndroid => 'لا يزال بإمكانه إعطاء Kryfo لهواتف Android.';
+
+  @override
+  String get shareDeskGetAndroidLine => 'يمكنه إعطاء Kryfo لهواتف Android بعد أن تحصل عليه عبر Tor.';
+
+  @override
+  String get shareDeskGetAndroid => 'احصل على نسخة Android';
+
+  @override
+  String get shareDeskOtherTitle => 'احصل على النسخ الأخرى';
+
+  @override
+  String get shareDeskOtherHead => 'احصل عليها *عبر Tor*';
+
+  @override
+  String get shareDeskOtherHeadRunning => 'جارٍ الحصول عليها *عبر Tor*';
+
+  @override
+  String get shareDeskOtherLine => 'من صفحة إصدارات Kryfo. يُتحقَّق من كل ملف بمجاميع التحقق ومفتاح التوقيع الخاصة بـ Kryfo قبل الاحتفاظ به.';
+
+  @override
+  String get shareDeskOtherKeep => 'يمكنك متابعة استخدام Kryfo في أثناء ذلك.';
+
+  @override
+  String get shareDeskOtherTor => 'ملفات هذا الإصدار من Kryfo فقط. لا يبدأ شيء وحده.';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'موجود على هذا الحاسوب · ⁨$size⁩';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · معظم الهواتف';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · الهواتف الأقدم';
+
+  @override
+  String get shareDeskMostHint => 'الملف الأصغر، لمعظم الهواتف';
+
+  @override
+  String get shareDeskOlderHint => 'للهواتف الأقدم أيضًا، ملف أكبر';
+
+  @override
+  String get shareDeskChecked => 'تم التحقق';
+
+  @override
+  String get shareDeskNext => 'التالي';
+
+  @override
+  String get shareDeskNotKept => 'لم يُحتفَظ به';
+
+  @override
+  String get shareDeskConnecting => 'جارٍ الاتصال عبر Tor';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '⁨$done⁩ من ⁨$total⁩';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'ليس موقّعًا من Kryfo، فحُذف';
+
+  @override
+  String get shareDeskFetchHash => 'لم يطابق مجاميع التحقق الخاصة بـ Kryfo، فحُذف';
+
+  @override
+  String get shareDeskFetchSpace => 'لا توجد مساحة كافية على هذا الحاسوب';
+
+  @override
+  String get shareDeskFetchNet => 'انقطع الاتصال. حاول مجددًا للمتابعة من حيث توقف.';
+
+  @override
+  String get shareDeskStoppedGetting => 'توقّف. حاول مجددًا للمتابعة من حيث توقف.';
+
+  @override
+  String get shareDeskGetThem => 'احصل عليها';
+
+  @override
+  String get shareDeskStopGetting => 'أوقف الحصول عليها';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return 'تنزيل $name · ⁨$size⁩';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'هنا أيضًا:';
+
+  @override
+  String get sharePageBeforeRun => 'قبل تشغيله';
+
+  @override
+  String get sharePageCheckPs => 'تحقّق من الملف في PowerShell:';
+
+  @override
+  String get sharePageCheckTerm => 'تحقّق من الملف في الطرفية:';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'تبدأ البصمة بـ ⁨$hex⁩. تعرض شاشة صديقك الشيء نفسه، مع هذه الكلمات الأربع:';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'قد يقول Windows إنه حمى حاسوبك. اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال».';
+
+  @override
+  String get sharePageDiffStart => 'بداية مختلفة؟ لا تشغّله. احذفه.';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'هذا الحاسوب فيه $name فقط.';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'اطلب من صديقك أن يحصل أولًا على نسخة Android، أو أن يرسل إليك ملف التطبيق بطريقة أخرى.';
+
+  @override
+  String get shareRxBadHead => 'لا تستخدم هذه النسخة';
+
+  @override
+  String get shareRxBadLine => 'احذفها الآن. ثم احصل على Kryfo من kryfo.app أو F-Droid أو من شخص تثق به.';
+
+  @override
+  String get shareRxDelete => 'حذف هذا التطبيق';
+
+  @override
+  String get shareRxCompareAgain => 'المقارنة مرة أخرى';
+
+  @override
+  String get shareRxRedHead => 'هذه النسخة غير موقّعة من Kryfo';
+
+  @override
+  String get shareRxRedLine => 'كلماتها الأربع ليست كلمات Kryfo. لا تستخدمها. احذفها واحصل على Kryfo من جديد.';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'كلمات Kryfo هي ⁨$words⁩، على كل نسخة من F-Droid وGitHub وkryfo.app.';
+  }
+
+  @override
+  String get shareAppFile => 'إرسال ملف التطبيق';
+
+  @override
+  String get shareWordsAskLine => 'اطلب منهم قراءة الكلمات الأربع التي يعرضها Kryfo لديهم. هذه كلماتك.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُفظت ⁨$n⁩ صورة',
+      many: 'حُفظت ⁨$n⁩ صورة',
+      few: 'حُفظت ⁨$n⁩ صور',
+      two: 'حُفظت صورتان',
+      one: 'حُفظت صورة واحدة',
+      zero: 'حُفظت ⁨$n⁩ صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُفظ ⁨$n⁩ فيديو',
+      many: 'حُفظ ⁨$n⁩ فيديو',
+      few: 'حُفظت ⁨$n⁩ فيديوهات',
+      two: 'حُفظ فيديوهان',
+      one: 'حُفظ فيديو واحد',
+      zero: 'حُفظ ⁨$n⁩ فيديو',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُفظت ⁨$n⁩ من الصور والفيديوهات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'حُفظ ⁨$saved⁩ من ⁨$total⁩. افتح البقية في العارض لحفظها.';
+  }
+
+  @override
+  String get photoQualityTitle => 'جودة الصور';
+
+  @override
+  String get photoQualityOriginal => 'الأصلية';
+
+  @override
+  String get photoQualityStandard => 'عادية';
+
+  @override
+  String get photoQualityLight => 'خفيفة';
+
+  @override
+  String get photoQualityOriginalLine => 'كل بكسل كما التُقط. ويُزال الموقع وتفاصيل الكاميرا كالعادة.';
+
+  @override
+  String get photoQualityStandardLine => 'واضحة على أي شاشة وسريعة الإرسال.';
+
+  @override
+  String get photoQualityLightLine => 'الأصغر حجمًا، للشبكات البطيئة.';
+
+  @override
+  String get photoQualityHint => 'للصور التي ترسلها';
+
+  @override
+  String get photoQualitySheetLine => 'الحجم الذي تُرسل به صورك. يمكنك اختيار حجم آخر في كل مرة ترسل فيها.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'نحو ⁨$size⁩';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality، نحو ⁨$size⁩';
+  }
+
+  @override
+  String get voiceHowTitle => 'كيف يعمل';
+
+  @override
+  String get voiceHowWhat => 'تتحول الرسائل الصوتية إلى نص تقرؤه تحت كل رسالة مباشرة.';
+
+  @override
+  String get voiceHowHere => 'كل شيء يعمل على هذا الهاتف، حتى بلا إنترنت. لا يُرسل شيء مما تسمعه إلى أي مكان.';
+
+  @override
+  String get voiceHowHereDesk => 'كل شيء يعمل على هذا الكمبيوتر، حتى بلا إنترنت. لا يُرسل شيء مما تسمعه إلى أي مكان.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'نموذج الكلام Whisper حجمه نحو ⁨$size⁩، وهذا ما يتيح له فهم لغات كثيرة دون إنترنت. يُنزَّل مرة واحدة، عبر Wi-Fi فقط ما لم تغيّر ذلك.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'لحذفه، اضغط على سلة المهملات بجانب «$model». تبقى النصوص التي أُنشئت من قبل.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '⁨$n⁩ رسالة جديدة',
+      many: '⁨$n⁩ رسالة جديدة',
+      few: '⁨$n⁩ رسائل جديدة',
+      two: 'رسالتان جديدتان',
+      one: 'رسالة جديدة واحدة',
+      zero: '⁨$n⁩ رسالة جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثة',
+      many: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثة',
+      few: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثات',
+      two: '⁨$m⁩ رسالة جديدة في محادثتين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'عند إغلاق النافذة';
+
+  @override
+  String get desktopCloseKeep => 'يستمر في العمل';
+
+  @override
+  String get desktopCloseQuit => 'إنهاء Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'يبقى Kryfo في شريط النظام وتستمر الرسائل في الوصول.';
+
+  @override
+  String get desktopCloseQuitLine => 'يُغلق Kryfo. تصل الرسائل عند فتحه مجددًا.';
+
+  @override
+  String get desktopStartRowWindows => 'تشغيل Kryfo مع Windows';
+
+  @override
+  String get shareInChat => 'إرسال في محادثة Kryfo';
+
+  @override
+  String get shareInChatHint => 'إلى جهة اتصال لديها أحدث إصدار من Kryfo، تستطيع تمريره';
+
+  @override
+  String get shareChatLimit => 'تتوقف الملفات عند 50 م.ب. ملف تطبيق Kryfo نفسه هو وحده ما يمكنه تجاوز ذلك.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo ⁨$version⁩ لنظام Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo لنظام Android';
+
+  @override
+  String get shareChatNeedsLatest => 'يتطلب أحدث إصدار من Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return 'يحتاج ⁨$name⁩ إلى أحدث إصدار من Kryfo لاستلامه. بعد التحديث، حاول مرة أخرى.';
+  }
+
+  @override
+  String get shareChatUnknown => 'يرى Kryfo إصدارهم عندما يراسلونك';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'يرى Kryfo إصدار ⁨$name⁩ عندما يراسلك. ثم حاول مرة أخرى.';
+  }
+
+  @override
+  String get shareChatCantTake => 'لا يستطيع Kryfo لديهم استلام ملفات التطبيق';
+
+  @override
+  String get shareChatOnPhone => 'افتحه على هاتفك';
+
+  @override
+  String get shareChatNotSent => 'لم يتمكن Kryfo من تأكيد توقيع هذه النسخة، لذا تبقى هنا.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'جارٍ الإرسال · ⁨$done⁩ من ⁨$total⁩ م.ب';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'تنزيل · ⁨$size⁩';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '⁨$done⁩ من ⁨$total⁩ م.ب';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'لا توجد مساحة كافية. يحتاج ⁨$need⁩، والمتاح ⁨$free⁩.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return 'كلماته الأربع: ⁨$words⁩';
+  }
+
+  @override
+  String get shareChatSave => 'حفظ';
+
+  @override
+  String get shareChatPass => 'مرّره';
+
+  @override
+  String get shareChatInstallLine => 'تُثبَّت الملفات المحفوظة من تطبيق الملفات.';
+
+  @override
+  String get shareChatRefused => 'لم يكن هذا الملف موقّعًا من Kryfo، لذا حذفه Kryfo.';
+
+  @override
+  String get linkConfirmTitle => 'أكِّد من هاتفك';
+
+  @override
+  String get linkConfirmLine => 'افتح Kryfo على هاتفك. حين يؤكد أن هذا الحاسوب ما زال مرتبطًا، تُرسَل رسائلك من هنا.';
+
+  @override
+  String get devicesLinkOwnWarning => 'لا تربط إلا حاسوبًا تملكه وهو أمامك الآن. أي شخص تربطه يستطيع قراءة كل رسائلك وإرسالها.';
+
+  @override
+  String get devicesNewComputerNotice => 'رُبط حاسوب جديد';
+
+  @override
+  String get devicesNewComputerShade => 'يستطيع قراءة رسائلك وإرسالها. إن لم يكن لك، افتح Kryfo وأزله.';
+
+  @override
+  String get notesSyncedWithDevices => 'متزامن مع أجهزتك';
 }

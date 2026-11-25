@@ -64,6 +64,7 @@ Future<void> shredPreLinkOnion() async {
   } catch (e) {
     dlog('linked: the old onion key not shredded (${e.runtimeType})');
   }
+  await dropSealedOnion();
 }
 
 /// where the devices page reads from, for the session open now. the
@@ -220,6 +221,9 @@ class _PhoneLinkApp implements PhoneLinkHooks {
       rethrow;
     }
     await readLinkNotices(db);
+    // said in the shade too: a link someone else made shows up there
+    unawaited(postComputerLinked());
+    unawaited(notesSyncedRead());
     // the engine's leaving keys as the rows are now
     try {
       await _deviceSend?.leaving(kMainIdent);

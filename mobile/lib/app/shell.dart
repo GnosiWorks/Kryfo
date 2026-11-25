@@ -119,6 +119,7 @@ Future<void> showAddContact(BuildContext context) async {
     return;
   }
   final ctrl = TextEditingController();
+  if (!onDesktop) warmSharePack();
   final action = await showHaloSheet<String>(
     context,
     builder: (sheetCtx) => _AddSheet(ctrl: ctrl, done: sheetCtx),
@@ -126,6 +127,10 @@ Future<void> showAddContact(BuildContext context) async {
   if (action == null || !context.mounted) return;
   if (action == 'mine') {
     await deskPush(context, haloRoute(const MyKryfoScreen()));
+    return;
+  }
+  if (action == 'share') {
+    await (onDesktop ? openDeskShare(context) : openShareKryfo(context));
     return;
   }
 
@@ -451,8 +456,85 @@ class _AddSheetState extends State<_AddSheet>
                   ),
                 ),
               ),
+            // they have no kryfo yet: give it to them, phone to phone. a
+            // plain edge, so the amber door above stays the main one
+            if (!linkedRole && !appState.inDecoyView)
+              ValueListenableBuilder<bool>(
+                valueListenable: shareReady,
+                builder: (context, ready, _) => ready || onDesktop
+                    ? _ShareRow(
+                        hint: onDesktop
+                            ? l10n.shareGiveOfflinePc
+                            : l10n.shareGiveOffline,
+                        onTap: () => Navigator.pop(sheetCtx, 'share'),
+                      )
+                    : const SizedBox.shrink(),
+              ),
             const SizedBox(height: 4),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShareRow extends StatelessWidget {
+  final VoidCallback onTap;
+  final String hint;
+  const _ShareRow({required this.onTap, required this.hint});
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: _Pressable(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          decoration: BoxDecoration(
+            color: HaloColors.surface2,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: HaloColors.line, width: 0.5),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: HaloColors.amberSoft,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.wifi_rounded,
+                  size: 20,
+                  color: HaloColors.amber,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.shareNoKryfoYet,
+                      style: HaloType.sans(
+                        size: 14.5,
+                        weight: FontWeight.w600,
+                        color: HaloColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      hint,
+                      style: HaloType.sans(size: 11.5, color: HaloColors.text),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, size: 18, color: HaloColors.text3),
+            ],
+          ),
         ),
       ),
     );

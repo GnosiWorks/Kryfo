@@ -211,10 +211,10 @@ void main() {
       'as only a test turns it, none', () {
     linkedDevicesForTest = null;
     expect(linkedDevicesOn, isTrue);
-    expect(myCaps, [...kMyCaps, kCapDevices]);
+    expect(myCaps, [...kMyCaps, kCapDevices, kCapNoAppFile]);
     expect(capsFromWire(['ty', kCapDevices]), ['ty', kCapDevices]);
     linkedDevicesForTest = false;
-    expect(identical(myCaps, kMyCaps), isTrue);
+    expect(myCaps, [...kMyCaps, kCapNoAppFile]);
     expect(myCaps, isNot(contains(kCapDevices)));
     expect(capsFromWire(['ty', kCapDevices]), ['ty']);
   });

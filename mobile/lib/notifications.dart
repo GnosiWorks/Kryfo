@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'dlog.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'l10n/l10n.dart';
+import 'l10n/numbers.dart' show whole;
 import 'app_icon.dart' show AppFace, AppFaceWords, readAppFace;
 import 'container.dart';
 import 'desktop/desktop_mode.dart' show onDesktop;
@@ -951,6 +952,46 @@ Future<bool> _isUp(int id, String tag) async {
   return false;
 }
 
+/// a computer was just linked to this phone: said once in the shade, as a
+/// trace a person who did not link it can act on. it names nothing of a
+/// chat, and the tap opens the chat list, where its card offers Remove.
+/// nothing in the decoy or a quiet session. with plain on it is the plain
+/// line, as any other ring is
+Future<void> postComputerLinked() async {
+  if (onDesktop || await quietNow()) return;
+  try {
+    if (await loadNotifPlain()) {
+      await _showPlain(chat: kListPayload, tag: _plainTag);
+      return;
+    }
+    final title = l10n.devicesNewComputerNotice;
+    final body = l10n.devicesNewComputerShade;
+    final details = AndroidNotificationDetails(
+      _messagesChannel,
+      l10n.notificationsChannelName,
+      importance: Importance.high,
+      priority: Priority.high,
+      icon: 'ic_halo_notification',
+      color: const Color(0xFFE58A2B),
+      visibility: NotificationVisibility.private,
+      autoCancel: true,
+      when: DateTime.now().millisecondsSinceEpoch,
+      styleInformation: BigTextStyleInformation(body, contentTitle: title),
+    );
+    await notifPlugin.show(
+      id: _computerLinkedId,
+      title: title,
+      body: body,
+      notificationDetails: notifDetails(details, alert: true),
+      payload: kListPayload,
+    );
+  } catch (e) {
+    dlog('notify: the link not said (${e.runtimeType})');
+  }
+}
+
+const _computerLinkedId = 0x7ffffff0;
+
 Future<void> _postShared({required bool alert}) async {
   final title = 'Kryfo';
   final body = l10n.notificationsNewMessage;
@@ -991,6 +1032,51 @@ Future<void> _postShared({required bool alert}) async {
     payload: kListPayload,
   );
 }
+
+/// what a computer that just caught up says, once: how many are new, in
+/// how many chats. the toast names no one and opens the chat list
+String catchUpLine(int messages, int chats) => chats <= 1
+    ? l10n.deskCatchUpOne(messages, whole(messages))
+    : l10n.deskCatchUpMany(chats, whole(messages), whole(chats));
+
+/// a stand-in for the toast in tests
+@visibleForTesting
+Future<void> Function(int messages, int chats)? catchUpToastForTest;
+
+/// the one toast after a computer caught up. plain shows the plain line, a
+/// decoy nothing
+Future<void> showCatchUpToast(int messages, int chats) async {
+  if (catchUpToastForTest case final f?) return f(messages, chats);
+  if (await quietNow()) return;
+  if (await loadNotifPlain()) {
+    await _showPlain(chat: kListPayload, tag: _catchUpTag);
+    return;
+  }
+  final body = catchUpLine(messages, chats);
+  final details = AndroidNotificationDetails(
+    _messagesChannel,
+    l10n.notificationsChannelName,
+    tag: _catchUpTag,
+    channelDescription: l10n.notificationsNewEncryptedMessagesFromYourContacts,
+    importance: Importance.max,
+    priority: Priority.high,
+    category: AndroidNotificationCategory.message,
+    icon: 'ic_halo_notification',
+    color: const Color(0xFFE58A2B),
+    visibility: NotificationVisibility.private,
+    autoCancel: true,
+    styleInformation: BigTextStyleInformation(body, contentTitle: 'Kryfo'),
+  );
+  await notifPlugin.show(
+    id: notifIdFor(_catchUpTag),
+    title: 'Kryfo',
+    body: body,
+    notificationDetails: notifDetails(details, alert: true),
+    payload: kListPayload,
+  );
+}
+
+const _catchUpTag = 'catch_up';
 
 Future<int?> _ringFold({
   required String chat,

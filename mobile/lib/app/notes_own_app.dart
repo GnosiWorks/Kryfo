@@ -16,6 +16,17 @@ part of '../main.dart';
 /// deleted or cleared. the notes page reads itself again
 final notesMoved = ValueNotifier<int>(0);
 
+/// whether note to self reaches another device of mine, as last read: the
+/// lines say it is synced then
+final notesSynced = ValueNotifier<bool>(false);
+
+/// read again, after a device was linked or removed, or at a start
+Future<void> notesSyncedRead() async {
+  try {
+    await notesApp.ownNotesShared();
+  } catch (_) {}
+}
+
 /// how long a note waits for its way to my devices before it is let go,
 /// as an own copy is (device_send.dart)
 const kOwnNoteKept = Duration(days: 7);
@@ -48,12 +59,15 @@ extension AppStateNotes on AppState {
   /// side with a device linked. never the decoy's or a quiet session's
   Future<bool> ownNotesShared() async {
     final own = _ownSync;
-    if (own == null || !_ownSends) return false;
-    try {
-      return (await own.others(kMainIdent)).isNotEmpty;
-    } catch (_) {
-      return false;
+    var on = false;
+    if (own != null && _ownSends) {
+      try {
+        on = (await own.others(kMainIdent)).isNotEmpty;
+      } catch (_) {}
     }
+    // the decoy's notes never leave: it reads nothing for the everyday side
+    if (_ownSends) notesSynced.value = on;
+    return on;
   }
 
   /// [uid], a note just kept here, owed to my other devices. nothing is
@@ -88,6 +102,30 @@ extension AppStateNotes on AppState {
       dlog('notes: a gone note stayed owed (${e.runtimeType})');
     }
     await _ownNotesDropWaiting({uid});
+  }
+
+  /// [uid]'s words changed here: the change goes to my other devices as an
+  /// own copy, as an edit in a chat does. one still owed goes with its new
+  /// words anyway, read when it is sent. a removed device is not in
+  /// others(), so it gets nothing
+  Future<void> ownNoteEdited(String uid, String text) async {
+    final own = _ownSync;
+    if (own == null || !_ownSends) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    try {
+      // kept as the last edit here, so an older one from a device stays out
+      await live.takeFrameOrder(uid, '', 'edit', now);
+      if ((await own.others(kMainIdent)).isEmpty) return;
+      final f = await wrapMessage(
+        '',
+        msgUid: newMsgUid(),
+        writtenAt: now,
+        edit: EditFrame(targetUid: uid, newText: text),
+      );
+      await own.copy(kMainIdent, kOwnNotes, f);
+    } catch (e) {
+      dlog('notes: an edit not sent (${e.runtimeType})');
+    }
   }
 
   /// every note deleted here: none is owed, none waits unsealed
@@ -279,6 +317,8 @@ extension AppStateNotes on AppState {
     // the everyday side's notes alone: never the decoy's, never hidden
     if (live.container != HaloContainer.everyday) return false;
     final env = unwrapMessage(frame);
+    final ed = env.edit;
+    if (ed != null) return _editOwnNote(env, ed);
     if (env.typing ||
         env.deliveredUid != null ||
         env.groupControl != null ||
@@ -330,6 +370,25 @@ extension AppStateNotes on AppState {
     );
     if (sliced) await live.dropMediaChunks(uid);
     return kept;
+  }
+
+  // a note's words changed on another device of mine. only a note's, only
+  // words: a sticker or a note with a file keeps what it is. an older edit
+  // than the last one taken stays out
+  Future<bool> _editOwnNote(UnwrappedMessage env, EditFrame ed) async {
+    final text = ed.newText;
+    if (text.trim().isEmpty) return false;
+    final row = await live.messageIn(kOwnNotes.id, ed.targetUid);
+    if (row == null ||
+        row['sticker'] != null ||
+        row['media_path'] != null ||
+        row['file_path'] != null) {
+      return false;
+    }
+    if (!await _inOrder(live, ed.targetUid, '', 'edit', env)) return false;
+    await live.editMessage(ed.targetUid, text);
+    notesMoved.value++;
+    return true;
   }
 
   Future<bool> _keepOwnNote(
@@ -480,7 +539,7 @@ extension AppStateNotes on AppState {
     final f = await fetchOf(db, uid);
     final frame = f == null ? null : unwrapMessage(f.wire).drop;
     if (f == null || f.sender != kOwnNotes.id || frame == null) return false;
-    engine.fileCancel('f:${frame.id}');
+    dropFetchCancel(frame);
     await _letFetchGo(db, f, frame, live.container.chatKey(kOwnNotes.id));
     return true;
   }

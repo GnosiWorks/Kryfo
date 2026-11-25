@@ -11929,7 +11929,7 @@
   "@translateMyLanguages": {
     "description": "the languages the person reads, whose messages are not offered for translation"
   },
-  "translateMyLanguagesHint": "Messages in these aren't offered for translation. The app's language is always one of them.",
+  "translateMyLanguagesHint": "Messages in these aren't offered for translation.",
   "@translateMyLanguagesHint": {
     "description": "under that row and in its sheet"
   },
@@ -13272,10 +13272,6 @@
   "@desktopRunSection": {
     "description": "notifications page on a computer: the section that replaces the phone's delivery modes"
   },
-  "desktopTrayRow": "Keep running in the tray",
-  "@desktopTrayRow": {
-    "description": "switch: closing the window hides kryfo to the tray instead of quitting"
-  },
   "desktopTrayHint": "Messages keep arriving with the window closed.",
   "@desktopTrayHint": {
     "description": "under the tray switch"
@@ -14118,6 +14114,15 @@
       }
     }
   },
+  "transferWaitsWifiAt": "Waiting for Wi-Fi · {detail}",
+  "@transferWaitsWifiAt": {
+    "description": "waiting file bubble: a wi-fi only download cut part way as the phone left wi-fi (or went on a metered network); it goes on by itself on wi-fi. detail like 12.4 mb of 40.0 mb",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "transferTapToDownload": "Tap to get it",
   "@transferTapToDownload": {
     "description": "waiting file bubble, after the size: a tap brings the file"
@@ -14882,10 +14887,6 @@
   "@notesDropToKeep": {
     "description": "notes to self on a computer: the line on the wash while files are dragged over it"
   },
-  "notesOnAllDevices": "On all your devices",
-  "@notesOnAllDevices": {
-    "description": "note to self's line under its title when it reaches the person's other devices"
-  },
   "notesKeepAnything": "Keep words, photos and files here. They show on all your devices.",
   "@notesKeepAnything": {
     "description": "note to self's empty page when it reaches the person's other devices"
@@ -15102,6 +15103,14 @@
   "@translateWaitsWifiShort": {
     "description": "a language row while its download waits for wi-fi"
   },
+  "translateWaitingTor": "Waiting for Tor",
+  "@translateWaitingTor": {
+    "description": "a pack download line while it waits for Tor to connect"
+  },
+  "translateStalled": "Nothing came in for a minute. Still trying.",
+  "@translateStalled": {
+    "description": "a pack download line when no bytes came for a minute; it keeps trying by itself"
+  },
   "translatePackLineTwo": "Messages are translated on this phone and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once over Tor.",
   "@translatePackLineTwo": {
     "description": "the pack sheet when a message needs two languages packs (through english): both names and their total size",
@@ -15247,6 +15256,18 @@
   "devicesManyAnswersLine": "{name} tried to send more than {count} answers in an hour. If that wasn't you, remove it.",
   "@devicesManyAnswersLine": {
     "description": "the line under devicesManyAnswersNotice. {name}: the computer's name; {count}: how many answers an hour the phone sends from one computer (120)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesManyDeletesLine": "{name} tried to delete more than {count} of your messages in an hour. If that wasn't you, remove it.",
+  "@devicesManyDeletesLine": {
+    "description": "the line under devicesManyAnswersNotice when a linked computer deleted more of the person's messages on the phone in an hour than the phone takes. {name}: the computer's name; {count}: how many deletes an hour the phone takes from one computer (500)",
     "placeholders": {
       "name": {
         "type": "String"
@@ -16402,5 +16423,1205 @@
   "settingsBlockAiLineDesk": "Stops screenshots and screen recording of Kryfo's window, and keeps it out of Windows Recall.",
   "@settingsBlockAiLineDesk": {
     "description": "settingsBlockAiLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are"
+  },
+  "shareOfflineRow": "Share Kryfo offline",
+  "@shareOfflineRow": {
+    "description": "Me tab, Share & connect: the row that opens Share Kryfo"
+  },
+  "shareOfflineRowHint": "No internet needed",
+  "@shareOfflineRowHint": {
+    "description": "Me tab: the hint under \"Share Kryfo offline\""
+  },
+  "shareNoKryfoYet": "They don't have Kryfo yet?",
+  "@shareNoKryfoYet": {
+    "description": "Add someone sheet and page: a row for a person who has no Kryfo"
+  },
+  "shareGiveOffline": "Give it to them offline, phone to phone",
+  "@shareGiveOffline": {
+    "description": "Add someone: the line under \"They don't have Kryfo yet?\""
+  },
+  "sharePickTitle": "Share Kryfo",
+  "@sharePickTitle": {
+    "description": "title of the screen that picks how to give Kryfo to someone"
+  },
+  "sharePickHead": "No internet?\n*Pass it on.*",
+  "@sharePickHead": {
+    "description": "Share Kryfo headline, two lines; the *marked* words are amber and slanted"
+  },
+  "sharePickLine": "Give Kryfo to someone next to you. No app store, no internet, nobody in between.",
+  "@sharePickLine": {
+    "description": "Share Kryfo: the line under the headline"
+  },
+  "shareHow": "How",
+  "@shareHow": {
+    "description": "Share Kryfo: small section label above the ways"
+  },
+  "sharePhoneToPhone": "Phone to phone",
+  "@sharePhoneToPhone": {
+    "description": "the way where this phone makes a small Wi-Fi and the other phone downloads; also the screen title"
+  },
+  "shareBest": "Best",
+  "@shareBest": {
+    "description": "small chip after \"Phone to phone\": the best way"
+  },
+  "sharePhoneHint": "Your phone makes a small Wi-Fi. They scan, then download.",
+  "@sharePhoneHint": {
+    "description": "hint under \"Phone to phone\" on Android 13 and later"
+  },
+  "sharePhoneHintOwn": "Turn on your hotspot. They scan, then download.",
+  "@sharePhoneHintOwn": {
+    "description": "hint under \"Phone to phone\" on older Android, where the person turns on their own hotspot"
+  },
+  "shareSendFileHint": "Quick Share, Bluetooth or any app",
+  "@shareSendFileHint": {
+    "description": "hint under \"Send the app file\""
+  },
+  "shareUsb": "Save to a USB stick or SD card",
+  "@shareUsb": {
+    "description": "the way that saves the app file to a stick or card; also a sheet title"
+  },
+  "shareUsbHint": "For someone you meet later",
+  "@shareUsbHint": {
+    "description": "hint under \"Save to a USB stick or SD card\""
+  },
+  "shareYourWords": "Your Kryfo's 4 words",
+  "@shareYourWords": {
+    "description": "card label: the 4 check words of this copy of Kryfo (the words stay English)"
+  },
+  "shareTheirsShowSame": "Their Kryfo shows the same 4 words once it's installed.",
+  "@shareTheirsShowSame": {
+    "description": "under the 4 words"
+  },
+  "sharePickFoot": "Kryfo {version} · {size} · for Android phones. iPhones can only install from the App Store.",
+  "@sharePickFoot": {
+    "description": "Share Kryfo footer; version like 0.6.3, size like \"92 MB\"",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareMb": "{mb} MB",
+  "@shareMb": {
+    "description": "a file size in megabytes",
+    "placeholders": {
+      "mb": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "shareStepOneTheirs": "Step 1 of 2 · their phone",
+  "@shareStepOneTheirs": {
+    "description": "small label above the step that the other phone does"
+  },
+  "shareMakingWifi": "Making a small Wi-Fi",
+  "@shareMakingWifi": {
+    "description": "while Android starts the small Wi-Fi"
+  },
+  "shareMakingWifiLine": "Just for this phone and theirs. A few seconds.",
+  "@shareMakingWifiLine": {
+    "description": "under \"Making a small Wi-Fi\""
+  },
+  "shareScanToJoin": "Scan to join my Wi-Fi",
+  "@shareScanToJoin": {
+    "description": "headline above the Wi-Fi QR code"
+  },
+  "shareQrJoinLabel": "QR code to join the Wi-Fi",
+  "@shareQrJoinLabel": {
+    "description": "screen reader label of the Wi-Fi QR code"
+  },
+  "shareNetwork": "Network",
+  "@shareNetwork": {
+    "description": "the Wi-Fi name, a label"
+  },
+  "sharePassword": "Password",
+  "@sharePassword": {
+    "description": "the Wi-Fi password, a label"
+  },
+  "shareOnlyTheseTwo": "Only for this phone and theirs. It isn't connected to the internet.",
+  "@shareOnlyTheseTwo": {
+    "description": "under the Wi-Fi name and password"
+  },
+  "shareLeftWifi": "Your phone left its own Wi-Fi for this. Kryfo uses mobile data until you stop sharing.",
+  "@shareLeftWifi": {
+    "description": "yellow note when the phone dropped its Wi-Fi to make the small one"
+  },
+  "shareTheyreConnected": "They're connected",
+  "@shareTheyreConnected": {
+    "description": "button: the other phone joined the Wi-Fi"
+  },
+  "shareStepOneHotspot": "Step 1 of 2 · your hotspot",
+  "@shareStepOneHotspot": {
+    "description": "small label, older Android: the person turns on their own hotspot"
+  },
+  "shareTurnOnHotspot": "Turn on your hotspot",
+  "@shareTurnOnHotspot": {
+    "description": "headline, older Android"
+  },
+  "shareOwnLine": "On this Android version Kryfo can't make the Wi-Fi itself. It's one switch in settings.",
+  "@shareOwnLine": {
+    "description": "older Android: why the person turns on the hotspot"
+  },
+  "shareOpenHotspotSettings": "Open hotspot settings",
+  "@shareOpenHotspotSettings": {
+    "description": "a step and a button: opens Android's hotspot settings"
+  },
+  "shareOwnStep2": "Turn on Wi-Fi hotspot",
+  "@shareOwnStep2": {
+    "description": "older Android, step 2"
+  },
+  "shareOwnStep3": "Come back to Kryfo",
+  "@shareOwnStep3": {
+    "description": "older Android, step 3"
+  },
+  "shareHotspotOn": "Your hotspot is on",
+  "@shareHotspotOn": {
+    "description": "Kryfo noticed the hotspot"
+  },
+  "shareWaitingHotspot": "Waiting for your hotspot",
+  "@shareWaitingHotspot": {
+    "description": "Kryfo waits for the hotspot to come on"
+  },
+  "shareOwnJoinLine": "They join it from their Wi-Fi settings, with the name and password your settings show. If your mobile data is on, they can use it while they're joined.",
+  "@shareOwnJoinLine": {
+    "description": "older Android: how the other phone joins"
+  },
+  "shareStepTwo": "Step 2 of 2 · their camera",
+  "@shareStepTwo": {
+    "description": "small label above the download QR code"
+  },
+  "shareScanToDownload": "Scan to download",
+  "@shareScanToDownload": {
+    "description": "headline above the download QR code"
+  },
+  "shareQrPageLabel": "QR code to download Kryfo",
+  "@shareQrPageLabel": {
+    "description": "screen reader label of the download QR code"
+  },
+  "shareOrOpen": "Or open {link}",
+  "@shareOrOpen": {
+    "description": "under the QR code: the address to type in a browser instead",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "shareWhileOpen": "This code works while this screen is open.",
+  "@shareWhileOpen": {
+    "description": "under the address"
+  },
+  "shareDownloadsDone": "{count, plural, =1{download done} other{downloads done}}",
+  "@shareDownloadsDone": {
+    "description": "next to a big number of finished downloads; the number is shown on its own, not in this text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareDownloading": "Downloading · {done} of {total} MB",
+  "@shareDownloading": {
+    "description": "a download running, in megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "shareReadyNext": "Ready for the next person",
+  "@shareReadyNext": {
+    "description": "after a download finished"
+  },
+  "shareWaitingThem": "Waiting for them",
+  "@shareWaitingThem": {
+    "description": "nobody has downloaded yet"
+  },
+  "shareTheirsWillShow": "Their Kryfo will show",
+  "@shareTheirsWillShow": {
+    "description": "card label above the 4 words"
+  },
+  "shareCheckTogether": "Check together",
+  "@shareCheckTogether": {
+    "description": "link: opens the screen to compare the 4 words"
+  },
+  "shareKeepOpen": "Keep this screen open until they're done.",
+  "@shareKeepOpen": {
+    "description": "above the stop button"
+  },
+  "shareStop": "Stop sharing",
+  "@shareStop": {
+    "description": "button"
+  },
+  "shareCheckTitle": "Check the 4 words",
+  "@shareCheckTitle": {
+    "description": "screen title"
+  },
+  "shareSameWords": "Same *4 words?*",
+  "@shareSameWords": {
+    "description": "headline; the *marked* words are amber and slanted"
+  },
+  "shareSameOk": "The 4 words help you spot a mix-up. To be sure it's genuine, share it over your own Wi-Fi or a cable.",
+  "@shareSameOk": {
+    "description": "share_check_screen.dart, next to the green tick: what the 4 words do and do not prove; never claim the copy is genuine"
+  },
+  "shareSameBad": "Different words: tell them not to use it, and to delete it.",
+  "@shareSameBad": {
+    "description": "what different words mean"
+  },
+  "shareBackToSharing": "Back to sharing",
+  "@shareBackToSharing": {
+    "description": "button"
+  },
+  "shareDoneHead": "Kryfo *passed on*",
+  "@shareDoneHead": {
+    "description": "big headline when people downloaded it; the *marked* words are amber and slanted"
+  },
+  "shareDoneLine": "{count, plural, =1{1 person got it from you.} other{{count} people got it from you.}} Ask them to check the 4 words before they use it.",
+  "@shareDoneLine": {
+    "description": "under \"Kryfo passed on\"",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "shareDoneOwn": "Sharing is off. Your hotspot is still on, so turn it off when you're done.",
+  "@shareDoneOwn": {
+    "description": "older Android: Kryfo cannot turn the hotspot off itself"
+  },
+  "shareNothingKept": "Nothing about who downloaded is kept.",
+  "@shareNothingKept": {
+    "description": "privacy line at the end"
+  },
+  "shareWifiOffKept": "The small Wi-Fi is off again. Nothing about who downloaded is kept.",
+  "@shareWifiOffKept": {
+    "description": "privacy line at the end, Android 13 and later"
+  },
+  "shareCheckVersionLine": "Theirs should also say Kryfo {version}. An older version? Ask them to delete it.",
+  "@shareCheckVersionLine": {
+    "description": "share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareRxVersionLine": "This copy is Kryfo {version}. Your friend's screen should show the same version.",
+  "@shareRxVersionLine": {
+    "description": "receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageVersion": "This is Kryfo {version}. It shows the same version when it first opens.",
+  "@sharePageVersion": {
+    "description": "share_page.dart, the receiver's web page, in the 4-words card",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageAfter": "After installing, delete the downloaded file and forget this Wi-Fi.",
+  "@sharePageAfter": {
+    "description": "share_page.dart, the receiver's web page, last line: fewer traces on their phone"
+  },
+  "shareDeskOwnUnchecked": "Not checked against the release yet. Kryfo checks it once Tor is connected.",
+  "@shareDeskOwnUnchecked": {
+    "description": "computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)"
+  },
+  "shareDeskOwnOther": "Doesn't match the release, so Kryfo won't hand it out.",
+  "@shareDeskOwnOther": {
+    "description": "computer share: the row of this computer's own installer when its checksum differs from the release"
+  },
+  "shareDeskOwnCheckHead": "Kryfo hands out only installers it has checked",
+  "@shareDeskOwnCheckHead": {
+    "description": "computer share: headline when its own installer is not handed out because it is not checked"
+  },
+  "shareWifiOffKryfoKept": "The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.",
+  "@shareWifiOffKryfoKept": {
+    "description": "computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps"
+  },
+  "shareShowMyQr": "Show my QR to add me",
+  "@shareShowMyQr": {
+    "description": "button: opens your code so they can add you"
+  },
+  "shareStopped": "Sharing stopped",
+  "@shareStopped": {
+    "description": "headline when sharing ended without a celebration"
+  },
+  "shareStoppedZero": "Nobody downloaded this time. The small Wi-Fi is off again.",
+  "@shareStoppedZero": {
+    "description": "stopped before anyone downloaded"
+  },
+  "shareStoppedZeroOwn": "Nobody downloaded this time. Your hotspot is still on, turn it off in settings when you like.",
+  "@shareStoppedZeroOwn": {
+    "description": "older Android: stopped before anyone downloaded"
+  },
+  "shareStoppedLeft": "You left the share screen, so Kryfo stopped sharing. A download that was running got 2 minutes to finish.",
+  "@shareStoppedLeft": {
+    "description": "sharing stopped because the person left the screen"
+  },
+  "shareStoppedLock": "Kryfo locked, so sharing stopped. A download that was running got 2 minutes to finish.",
+  "@shareStoppedLock": {
+    "description": "sharing stopped because the app lock came up"
+  },
+  "shareStoppedGuess": "Someone tried too many wrong links, so Kryfo stopped to be safe. Start again for a new code.",
+  "@shareStoppedGuess": {
+    "description": "sharing stopped after 10 wrong addresses"
+  },
+  "shareStartAgain": "Start again",
+  "@shareStartAgain": {
+    "description": "button"
+  },
+  "shareFailedHead": "Your phone didn't start the Wi-Fi",
+  "@shareFailedHead": {
+    "description": "Android refused to make the small Wi-Fi; warm, nobody did anything wrong"
+  },
+  "shareFailedLine": "This happens when your hotspot or another Wi-Fi share is already on. Turn it off, then try again.",
+  "@shareFailedLine": {
+    "description": "under the headline"
+  },
+  "shareFileInstead": "Send the app file instead",
+  "@shareFileInstead": {
+    "description": "button"
+  },
+  "shareSignedSize": "{size} · signed by Kryfo",
+  "@shareSignedSize": {
+    "description": "under the app file name; size like \"92 MB\"",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareFileLine": "Quick Share and Bluetooth work without internet. After they install it, check the 4 words together.",
+  "@shareFileLine": {
+    "description": "send the app file sheet"
+  },
+  "shareChooseApp": "Choose an app",
+  "@shareChooseApp": {
+    "description": "button: opens Android's share sheet"
+  },
+  "shareUsbLine": "Plug in the stick or put in the card, then pick it. Kryfo saves the app file and a short note with the 4 words.",
+  "@shareUsbLine": {
+    "description": "USB sheet"
+  },
+  "shareUsbNoteHint": "The 4 words and how to check them",
+  "@shareUsbNoteHint": {
+    "description": "what the README-CHECK.txt note holds"
+  },
+  "shareChooseWhere": "Choose where",
+  "@shareChooseWhere": {
+    "description": "button: opens Android's folder picker"
+  },
+  "shareUsbPlace": "the stick or card",
+  "@shareUsbPlace": {
+    "description": "the place, when Android gives no name for it; used in \"Copying Kryfo to {place}\""
+  },
+  "shareSaveToUsb": "Save to USB",
+  "@shareSaveToUsb": {
+    "description": "screen title while copying"
+  },
+  "shareCopyingTo": "Copying Kryfo to {place}",
+  "@shareCopyingTo": {
+    "description": "place is a stick or card name like SanDisk",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareKeepPlugged": "Keep it plugged in until it's done.",
+  "@shareKeepPlugged": {
+    "description": "while copying"
+  },
+  "shareSavedTo": "Saved to *{place}*",
+  "@shareSavedTo": {
+    "description": "big headline after copying; the *marked* name is amber and slanted",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSavedLater": "Whoever gets it later: install the app, then check that its 4 words match the note.",
+  "@shareSavedLater": {
+    "description": "after copying"
+  },
+  "shareNoSpace": "Not enough space on {place}",
+  "@shareNoSpace": {
+    "description": "headline",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareNoSpaceLine": "Kryfo needs {need} there. {free} is free.",
+  "@shareNoSpaceLine": {
+    "description": "sizes like \"92 MB\" and \"31 MB\"",
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSaveFailed": "Kryfo couldn't save there",
+  "@shareSaveFailed": {
+    "description": "headline when the copy failed for another reason"
+  },
+  "shareSaveFailedLine": "The stick or card may have come out. Try again, or choose another place.",
+  "@shareSaveFailedLine": {
+    "description": "under the headline"
+  },
+  "shareChooseAnother": "Choose another place",
+  "@shareChooseAnother": {
+    "description": "button"
+  },
+  "shareNoteTitle": "Kryfo {version} for Android",
+  "@shareNoteTitle": {
+    "description": "first line of the README-CHECK.txt note saved next to the app file",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareNoteHow": "Install {file}, then open it. Kryfo shows 4 words when it first opens. They must be:",
+  "@shareNoteHow": {
+    "description": "the note: the 4 English words follow on their own line",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "shareNoteSame": "Every copy from F-Droid, GitHub and kryfo.app shows these same words. Different words? Don't use it. Delete it.",
+  "@shareNoteSame": {
+    "description": "the note"
+  },
+  "shareWordsSaid": "The 4 words: {words}",
+  "@shareWordsSaid": {
+    "description": "screen reader: the 4 words, read out",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageFriend": "A friend is sharing Kryfo with you. No internet needed.",
+  "@sharePageFriend": {
+    "description": "the web page the other phone opens"
+  },
+  "sharePageDownload": "Download Kryfo · {size}",
+  "@sharePageDownload": {
+    "description": "web page button; size like \"92 MB\"",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageOlder": "For older phones · {size}",
+  "@sharePageOlder": {
+    "description": "web page second button: the bigger file that also runs on older phones",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageForAndroid": "For Android phones",
+  "@sharePageForAndroid": {
+    "description": "web page, under the button"
+  },
+  "sharePageForAndroidNewer": "For Android phones. This file is for newer phones. If an older phone says \"App not installed\", get Kryfo from kryfo.app or F-Droid later.",
+  "@sharePageForAndroidNewer": {
+    "description": "web page, under the button, when only the newer-phones file is there; \"App not installed\" is Android's own message, use its wording in your language"
+  },
+  "sharePageThen": "Then",
+  "@sharePageThen": {
+    "description": "web page: label above three steps"
+  },
+  "sharePageStep1": "If your browser asks, tap Keep",
+  "@sharePageStep1": {
+    "description": "web page step 1; Keep is the browser's button for an insecure download"
+  },
+  "sharePageStep2": "Open the file and allow installs from this browser",
+  "@sharePageStep2": {
+    "description": "web page step 2"
+  },
+  "sharePageStep3": "Open Kryfo and check the 4 words with your friend",
+  "@sharePageStep3": {
+    "description": "web page step 3"
+  },
+  "sharePageWordsLabel": "Your friend's Kryfo shows these 4 words",
+  "@sharePageWordsLabel": {
+    "description": "web page: label above the 4 English words"
+  },
+  "sharePageWordsLine": "Kryfo shows them when you first open it. Different words? Don't use it. Delete it.",
+  "@sharePageWordsLine": {
+    "description": "web page"
+  },
+  "sharePageVerifier": "Have AppVerifier? The fingerprint starts {start} and ends {end}.",
+  "@sharePageVerifier": {
+    "description": "web page; AppVerifier is an app name; start and end are hex like 10928a61",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageIosA": "This page has Kryfo for Android phones.",
+  "@sharePageIosA": {
+    "description": "web page on an iPhone"
+  },
+  "sharePageIosB": "iPhones can only install apps from the App Store.",
+  "@sharePageIosB": {
+    "description": "web page on an iPhone"
+  },
+  "shareRxIsReal": "Is this the real Kryfo?",
+  "@shareRxIsReal": {
+    "description": "first start of a copy from a friend: small label"
+  },
+  "shareRxCompare": "Compare these *4 words*",
+  "@shareRxCompare": {
+    "description": "headline; the *marked* words are amber and slanted"
+  },
+  "shareRxLine": "Your friend sees the same 4 words. They help you spot a mix-up. To be sure it's genuine, get it over your friend's own Wi-Fi or a cable.",
+  "@shareRxLine": {
+    "description": "receiver_check_screen.dart, under the headline: what the 4 words do and do not prove; never say \"verified\""
+  },
+  "shareRxSigned": "Same words on every Android copy from F-Droid, GitHub and kryfo.app",
+  "@shareRxSigned": {
+    "description": "receiver_check_screen.dart, green card: a fact about genuine copies, not a claim about this one"
+  },
+  "shareRxDifferent": "Different words? Don't use it. Delete it and get Kryfo again.",
+  "@shareRxDifferent": {
+    "description": "under the green card"
+  },
+  "shareRxTheyDont": "They don't",
+  "@shareRxTheyDont": {
+    "description": "button: the words do not match"
+  },
+  "shareRxTheyMatch": "They match",
+  "@shareRxTheyMatch": {
+    "description": "button: the words match"
+  },
+  "shareRxWelcome": "Welcome to *Kryfo*",
+  "@shareRxWelcome": {
+    "description": "after the words matched; the *marked* word is amber and slanted"
+  },
+  "shareRxWelcomeLine": "The words match. Let's set it up.",
+  "@shareRxWelcomeLine": {
+    "description": "under \"Welcome to Kryfo\""
+  },
+  "shareRxSetUp": "Set up Kryfo",
+  "@shareRxSetUp": {
+    "description": "button: on to the onboarding"
+  },
+  "shareGiveOfflinePc": "Give it to them offline, from this computer",
+  "shareKryfoWindows": "Kryfo for Windows",
+  "shareKryfoLinux": "Kryfo for Linux",
+  "shareKryfoAndroid": "Kryfo for Android phones",
+  "shareDeskPickLine": "Give Kryfo to people near you, straight from this computer. No app store, nobody in between.",
+  "shareDeskSmallWifi": "Make a small Wi-Fi",
+  "shareDeskSmallHintWin": "Just for this computer and theirs, the safest way in public places. If Windows can't make it, we open its hotspot settings.",
+  "shareDeskSmallHintLinux": "Just for this computer and theirs, the safest way in public places.",
+  "shareDeskLan": "On this Wi-Fi or network",
+  "shareDeskLanHint": "For other computers. They open a link, then download.",
+  "shareDeskLanPhones": "Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.",
+  "@shareDeskLanPhones": {
+    "description": "computer share on a shared network: where Android phones get it instead (this computer can make a small Wi-Fi)"
+  },
+  "shareDeskLanPhonesUsb": "Android phones get it from a USB stick, so nobody on this network can swap the file.",
+  "@shareDeskLanPhonesUsb": {
+    "description": "computer share on a shared network: where Android phones get it instead (this computer cannot make a small Wi-Fi)"
+  },
+  "sharePageAndroidLan": "This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.",
+  "@sharePageAndroidLan": {
+    "description": "web page an Android phone sees when a computer shares on a shared network"
+  },
+  "shareDeskReplaceHead": "Replace files with the same name?",
+  "@shareDeskReplaceHead": {
+    "description": "computer, saving to a folder: sheet title when files with the same names are already there"
+  },
+  "shareDeskReplaceLine": "This folder already has files with these names. Kryfo's copies take their place.",
+  "@shareDeskReplaceLine": {
+    "description": "under the title; the names follow in a list"
+  },
+  "shareDeskReplace": "Replace",
+  "@shareDeskReplace": {
+    "description": "button: replace those files"
+  },
+  "shareDeskUsb": "Save to a USB stick or folder",
+  "shareDeskWhat": "What this computer shares",
+  "shareDeskReady": "Ready",
+  "shareDeskNoCopy": "No copy of its installer on this computer yet",
+  "shareDeskAndroidRow": "Android phones",
+  "shareDeskAndroidGet": "Not on this computer yet. Get it once, over Tor.",
+  "shareDeskMakingLine": "Just for this computer and their phone. A few seconds.",
+  "shareDeskOnlyTwo": "Only for this computer and their phone. It isn't connected to the internet.",
+  "shareDeskOnlineLine": "Only for this computer and their phone. While they're joined, they can use this computer's internet.",
+  "shareDeskLeftWifi": "This computer left its own Wi-Fi for this. It joins it again when you stop sharing.",
+  "shareDeskStepWin": "Step 1 of 2 · Windows hotspot",
+  "shareDeskTurnOnWin": "Turn on Mobile hotspot in Windows",
+  "shareDeskWinLine": "This computer's Wi-Fi can't make one for Kryfo. Windows can, with one switch.",
+  "shareDeskWinStep2": "Turn on Mobile hotspot",
+  "shareDeskWinOn": "Mobile hotspot is on",
+  "shareDeskWinWaiting": "Waiting for Mobile hotspot",
+  "shareDeskWinJoin": "They join it with the name and password Windows shows there. If this computer is online, they can use its internet while joined.",
+  "shareDeskOnWifi": "On this Wi-Fi",
+  "shareDeskFirewall": "Windows asks to let Kryfo reach this network. Choose private networks.",
+  "shareDeskOnlyNetwork": "Only on this network. Not reachable from the internet.",
+  "shareDeskOnlySmall": "Only on this small Wi-Fi.",
+  "shareDeskNewLink": "The link is new every time you open this.",
+  "shareDeskPublicHint": "In a café or other public Wi-Fi, make a small Wi-Fi or use a USB stick instead.",
+  "shareDeskPublicHintUsb": "In a café or other public Wi-Fi, use a USB stick instead.",
+  "shareDeskCanGet": "What they can get · check the 4 words",
+  "shareDeskStartsWith": "{command} starts with {hex}",
+  "@shareDeskStartsWith": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      },
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskSameAndroid": "Same words on every Android copy from F-Droid, GitHub and kryfo.app",
+  "shareDeskPhonesSee": "Phones that open the link see \"This computer has {name} only\".",
+  "@shareDeskPhonesSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskKeepOpen": "Keep this window open until they're done.",
+  "shareDeskBlockedHead": "The other device can't reach this computer",
+  "shareDeskBlockedWin": "Check you're both on the same Wi-Fi. If Windows asked about Kryfo, allow it on private networks.",
+  "shareDeskBlockedLinux": "A firewall on this computer may be blocking Kryfo. Allow it, or use a USB stick.",
+  "shareDeskUseUsb": "Use a USB stick instead",
+  "shareDeskUseUsbShort": "Use a USB stick",
+  "shareDeskPublicHead": "This network can't be used for sharing",
+  "shareDeskPublicLine": "Here this computer can be reached from the internet, so Kryfo won't open a page on it. Make a small Wi-Fi or use a USB stick instead.",
+  "shareDeskPublicLineUsb": "Here this computer can be reached from the internet, so Kryfo won't open a page on it. Use a USB stick instead.",
+  "shareDeskOfflineHead": "This computer isn't on a network",
+  "shareDeskOfflineLine": "Join a Wi-Fi, make a small Wi-Fi, or use a USB stick.",
+  "shareDeskOfflineLineUsb": "Join a Wi-Fi or a network, or use a USB stick.",
+  "shareDeskFailedHead": "This computer didn't start the Wi-Fi",
+  "shareDeskFailedLine": "Its Wi-Fi may be busy or switched off. Try again, or share on this Wi-Fi instead.",
+  "shareDeskNoPageHead": "Kryfo couldn't open its page",
+  "shareDeskNoPageLine": "Try again. If it keeps happening, use a USB stick.",
+  "shareDeskPageOff": "The page is off and its port is closed.",
+  "shareDeskWinOffLine": "Kryfo's page is off. Turn off Mobile hotspot in Windows settings when you're done.",
+  "shareDeskStoppedZero": "Nobody downloaded this time. The page is off and its port is closed.",
+  "shareDeskUsbLine": "Pick what to save, then the stick or folder. A short note with the 4 words goes with it.",
+  "shareDeskNoteHint": "The 4 words and the hash commands",
+  "shareDeskTotal": "Total",
+  "shareDeskChooseFolder": "Choose a folder",
+  "shareDeskOpenFolder": "Open folder",
+  "shareDeskSavedLater": "Whoever gets it later: check the file's 4 words or hash against the note before they run it.",
+  "shareDeskSpaceFewer": "Untick a file or pick another place.",
+  "shareDeskSpaceOther": "Pick another place.",
+  "shareDeskPickFewer": "Pick fewer files",
+  "shareDeskNoteTitle": "Kryfo {version}, passed on offline",
+  "@shareDeskNoteTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskNoteCheck": "Check a file before you run or install it. A computer file's SHA-256 hash starts with the same letters as below. An Android file shows its 4 words when Kryfo first opens.",
+  "shareDeskNoCopyHead": "This computer has no copy of its installer yet",
+  "shareDeskNoCopyWin": "Kryfo keeps one when it's installed with the setup file. Zip and older installs have none.",
+  "shareDeskNoCopyLinux": "Kryfo keeps one when install.sh is given the tar.gz it came from.",
+  "shareDeskStillAndroid": "It can still hand out Kryfo for Android phones.",
+  "shareDeskGetAndroidLine": "It can hand out Kryfo for Android phones once you get it, over Tor.",
+  "shareDeskGetAndroid": "Get the Android version",
+  "shareDeskOtherTitle": "Get the other versions",
+  "shareDeskOtherHead": "Get them *over Tor*",
+  "shareDeskOtherHeadRunning": "Getting them *over Tor*",
+  "shareDeskOtherLine": "From Kryfo's release page. Each file is checked against Kryfo's checksums and signing key before it's kept.",
+  "shareDeskOtherKeep": "You can keep using Kryfo meanwhile.",
+  "shareDeskOtherTor": "Only the files of this Kryfo version. Nothing starts by itself.",
+  "shareDeskAlready": "Already on this computer · {size}",
+  "@shareDeskAlready": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskAndroidMost": "Android · most phones",
+  "shareDeskAndroidOlder": "Android · older phones",
+  "shareDeskMostHint": "The smaller file, for most phones",
+  "shareDeskOlderHint": "For older phones too, a bigger file",
+  "shareDeskChecked": "Checked",
+  "shareDeskNext": "Next",
+  "shareDeskNotKept": "Not kept",
+  "shareDeskConnecting": "Connecting over Tor",
+  "shareDeskOf": "{done} of {total}",
+  "@shareDeskOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskFetchSig": "Not signed by Kryfo, so it was deleted",
+  "shareDeskFetchHash": "Didn't match Kryfo's checksums, so it was deleted",
+  "shareDeskFetchSpace": "Not enough space on this computer",
+  "shareDeskFetchNet": "The connection dropped. Try again to go on from where it stopped.",
+  "shareDeskStoppedGetting": "Stopped. Try again to go on from where it stopped.",
+  "shareDeskGetThem": "Get them",
+  "shareDeskStopGetting": "Stop getting them",
+  "sharePageDownloadNamed": "Download {name} · {size}",
+  "@sharePageDownloadNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageAlsoHere": "Also here:",
+  "sharePageBeforeRun": "Before you run it",
+  "sharePageCheckPs": "Check the file in PowerShell:",
+  "sharePageCheckTerm": "Check the file in a terminal:",
+  "sharePageHashStarts": "The hash starts with {hex}. Your friend's screen shows the same, with these 4 words:",
+  "@sharePageHashStarts": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageSmartScreen": "Windows may say it protected your PC. Choose More info, then Run anyway.",
+  "sharePageDiffStart": "Different start? Don't run it. Delete it.",
+  "sharePageOnlyComputer": "This computer has {name} only.",
+  "@sharePageOnlyComputer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageAskAndroid": "Ask your friend to get the Android version first, or to send you the app file another way.",
+  "shareRxBadHead": "Don't use this copy",
+  "@shareRxBadHead": {
+    "description": "after \"They don't\""
+  },
+  "shareRxBadLine": "Delete it now. Then get Kryfo from kryfo.app, F-Droid, or a friend you trust.",
+  "@shareRxBadLine": {
+    "description": "after \"They don't\""
+  },
+  "shareRxDelete": "Delete this app",
+  "@shareRxDelete": {
+    "description": "button: opens Android's page for the app, where it can be uninstalled"
+  },
+  "shareRxCompareAgain": "Compare again",
+  "@shareRxCompareAgain": {
+    "description": "button"
+  },
+  "shareRxRedHead": "This copy isn't signed by Kryfo",
+  "@shareRxRedHead": {
+    "description": "rose headline: the signing key is not Kryfo's"
+  },
+  "shareRxRedLine": "Its 4 words aren't Kryfo's. Don't use it. Delete it and get Kryfo again.",
+  "@shareRxRedLine": {
+    "description": "under the rose headline"
+  },
+  "shareRxRedCard": "Kryfo's own words are {words}, on every copy from F-Droid, GitHub and kryfo.app.",
+  "@shareRxRedCard": {
+    "description": "rose card; words are the 4 English words, shown in bold",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "shareAppFile": "Send the app file",
+  "@shareAppFile": {
+    "description": "the way that sends the app file through Android's share sheet; also a sheet title"
+  },
+  "shareWordsAskLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
+  "@shareWordsAskLine": {
+    "description": "under \"Same 4 words?\""
+  },
+  "mediaSetPhotosSaved": "{count, plural, =1{{n} photo saved} other{{n} photos saved}}",
+  "@mediaSetPhotosSaved": {
+    "description": "toast after an album's photos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetVideosSaved": "{count, plural, =1{{n} video saved} other{{n} videos saved}}",
+  "@mediaSetVideosSaved": {
+    "description": "toast after an album's videos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetItemsSaved": "{count, plural, other{{n} photos and videos saved}}",
+  "@mediaSetItemsSaved": {
+    "description": "toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetSavedSome": "Saved {saved} of {total}. Open the others in the viewer to save them.",
+  "@mediaSetSavedSome": {
+    "description": "toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "photoQualityTitle": "Photo quality",
+  "@photoQualityTitle": {
+    "description": "settings row, sheet title and sending-sheet label: the size photos are sent at"
+  },
+  "photoQualityOriginal": "Original",
+  "@photoQualityOriginal": {
+    "description": "photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityStandard": "Standard",
+  "@photoQualityStandard": {
+    "description": "photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityLight": "Light",
+  "@photoQualityLight": {
+    "description": "photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide"
+  },
+  "photoQualityOriginalLine": "Every pixel, as taken. Location and camera details are still removed.",
+  "@photoQualityOriginalLine": {
+    "description": "under Original in the photo quality sheet"
+  },
+  "photoQualityStandardLine": "Sharp on any screen and quick to send.",
+  "@photoQualityStandardLine": {
+    "description": "under Standard in the photo quality sheet"
+  },
+  "photoQualityLightLine": "Smallest, for slow networks.",
+  "@photoQualityLightLine": {
+    "description": "under Light in the photo quality sheet"
+  },
+  "photoQualityHint": "For the photos you send",
+  "@photoQualityHint": {
+    "description": "hint under the Photo quality row in settings"
+  },
+  "photoQualitySheetLine": "The size your photos go at. You can pick another each time you send.",
+  "@photoQualitySheetLine": {
+    "description": "line under the title of the photo quality sheet in settings"
+  },
+  "photoQualityAbout": "about {size}",
+  "@photoQualityAbout": {
+    "description": "under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "photoQualitySizeA11y": "{quality}, about {size}",
+  "@photoQualitySizeA11y": {
+    "description": "screen reader label of a photo quality pill: the quality name and about how big the photos are",
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHowTitle": "How it works",
+  "@voiceHowTitle": {
+    "description": "voice transcription settings: heading over the card that explains how it works"
+  },
+  "voiceHowWhat": "Voice messages turn into text you can read, right under each one.",
+  "@voiceHowWhat": {
+    "description": "voice transcription explainer: what it does"
+  },
+  "voiceHowHere": "It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHere": {
+    "description": "voice transcription explainer: where it runs, on a phone"
+  },
+  "voiceHowHereDesk": "It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHereDesk": {
+    "description": "voice transcription explainer: where it runs, on a computer"
+  },
+  "voiceHowSize": "The speech model, Whisper, is about {size}. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.",
+  "@voiceHowSize": {
+    "description": "voice transcription explainer: why the speech model is big and how it downloads. size is like 60 MB. Whisper is the model's name, never translated",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHowDelete": "To delete it, tap the bin next to {model}. Transcripts already made stay.",
+  "@voiceHowDelete": {
+    "description": "voice transcription explainer: how to delete the model. model is the name of the Speech model card, as written above it",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCatchUpOne": "{count, plural, =1{{n} new message} other{{n} new messages}}",
+  "@deskCatchUpOne": {
+    "description": "computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCatchUpMany": "{count, plural, other{{m} new messages in {c} chats}}",
+  "@deskCatchUpMany": {
+    "description": "computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopCloseRow": "When I close the window",
+  "@desktopCloseRow": {
+    "description": "computer settings row and sheet title: what closing the window does"
+  },
+  "desktopCloseKeep": "Keep running",
+  "@desktopCloseKeep": {
+    "description": "choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value"
+  },
+  "desktopCloseQuit": "Quit Kryfo",
+  "@desktopCloseQuit": {
+    "description": "choice for what closing the window does: Kryfo quits. short, also the row's value"
+  },
+  "desktopCloseKeepLine": "Kryfo stays in the tray and messages keep arriving.",
+  "@desktopCloseKeepLine": {
+    "description": "under Keep running in the close-window sheet"
+  },
+  "desktopCloseQuitLine": "Kryfo closes. Messages arrive when you open it again.",
+  "@desktopCloseQuitLine": {
+    "description": "under Quit Kryfo in the close-window sheet"
+  },
+  "desktopStartRowWindows": "Start Kryfo with Windows",
+  "@desktopStartRowWindows": {
+    "description": "computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows"
+  },
+  "shareInChat": "Send in a Kryfo chat",
+  "@shareInChat": {
+    "description": "the way that sends the app file in a kryfo chat; also the sheet title"
+  },
+  "shareInChatHint": "To a contact on the latest Kryfo, who can pass it on",
+  "@shareInChatHint": {
+    "description": "hint under \"Send in a Kryfo chat\": only contacts on the latest version can take it"
+  },
+  "shareChatLimit": "Files stop at 50 MB. Kryfo's own app file is the one that may go past it.",
+  "@shareChatLimit": {
+    "description": "send in a chat sheet: why this one file may be bigger than the chat limit"
+  },
+  "shareChatAppTitle": "Kryfo {version} for Android",
+  "@shareChatAppTitle": {
+    "description": "the app file card in a chat, once checked; version like 0.6.4",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatAppPlain": "Kryfo for Android",
+  "@shareChatAppPlain": {
+    "description": "the app file card before it is downloaded and checked: no version shown yet"
+  },
+  "shareChatNeedsLatest": "Needs the latest Kryfo",
+  "@shareChatNeedsLatest": {
+    "description": "under a contact who cannot take the app file (older Kryfo); yellow"
+  },
+  "shareChatNeedsLatestLine": "{name} needs the latest Kryfo to get this. Once they update, try again.",
+  "@shareChatNeedsLatestLine": {
+    "description": "toast on tapping that contact; name is their name or three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatUnknown": "Kryfo sees their version once they write to you",
+  "@shareChatUnknown": {
+    "description": "under a contact whose Kryfo version is not known yet: it shows once they send a message"
+  },
+  "shareChatUnknownLine": "Kryfo sees which version {name} has once they write to you. Then try again.",
+  "@shareChatUnknownLine": {
+    "description": "toast on tapping that contact; name is their name or three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatCantTake": "Their Kryfo can't take app files",
+  "@shareChatCantTake": {
+    "description": "under a contact whose Kryfo is a store or computer build, which never takes the app file; yellow, and the toast on tapping them"
+  },
+  "shareChatOnPhone": "Open it on your phone",
+  "@shareChatOnPhone": {
+    "description": "a linked computer, in place of a received Kryfo app file: only the phone keeps it"
+  },
+  "shareChatNotSent": "Kryfo couldn't confirm this copy's signature, so it stays here.",
+  "@shareChatNotSent": {
+    "description": "toast: the app file did not pass the signature check, so it is not sent or passed on"
+  },
+  "shareChatSending": "Sending · {done} of {total} MB",
+  "@shareChatSending": {
+    "description": "progress under the sent app file; numbers are megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareChatDownload": "Download · {size}",
+  "@shareChatDownload": {
+    "description": "button on the received app file; size like \"92 MB\"",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatProgress": "{done} of {total} MB",
+  "@shareChatProgress": {
+    "description": "progress under the app file coming in; numbers are megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareChatNoSpace": "Not enough space. It needs {need}, {free} is free.",
+  "@shareChatNoSpace": {
+    "description": "the phone is too full for the app file; sizes like \"92 MB\"",
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatWords": "Its 4 words: {words}",
+  "@shareChatWords": {
+    "description": "the checked app file's 4 words, in English, separated by spaces",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatSave": "Save",
+  "@shareChatSave": {
+    "description": "button: save the received app file where the person picks"
+  },
+  "shareChatPass": "Pass it on",
+  "@shareChatPass": {
+    "description": "button: open Share Kryfo offline with the received app file"
+  },
+  "shareChatInstallLine": "Saved files install from your Files app.",
+  "@shareChatInstallLine": {
+    "description": "under the received app file: Kryfo cannot install apps itself"
+  },
+  "shareChatRefused": "This file wasn't signed by Kryfo, so Kryfo deleted it.",
+  "@shareChatRefused": {
+    "description": "line added to a message whose app file failed the signature check and was deleted"
+  },
+  "linkConfirmTitle": "Confirm on your phone",
+  "@linkConfirmTitle": {
+    "description": "screens/home_screen.dart: a linked computer its phone has not confirmed yet, card title"
+  },
+  "linkConfirmLine": "Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.",
+  "@linkConfirmLine": {
+    "description": "screens/home_screen.dart: the same card, what to do on the phone"
+  },
+  "devicesLinkOwnWarning": "Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.",
+  "@devicesLinkOwnWarning": {
+    "description": "screens/link_screens.dart: the plain warning on the phone before it confirms the numbers of a computer being linked"
+  },
+  "devicesNewComputerNotice": "New computer linked",
+  "@devicesNewComputerNotice": {
+    "description": "a computer was just linked to the account: home card title and notification title"
+  },
+  "devicesNewComputerShade": "It can read and send your messages. If it isn't yours, open Kryfo and remove it.",
+  "@devicesNewComputerShade": {
+    "description": "notifications.dart: the notification on the phone after a computer was linked"
+  },
+  "notesSyncedWithDevices": "Synced with your devices",
+  "@notesSyncedWithDevices": {
+    "description": "home and note to self: the notes reach the phone and every linked computer"
   }
 }

@@ -8786,7 +8786,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateMyLanguages => '我能读的语言';
 
   @override
-  String get translateMyLanguagesHint => '这些语言的消息不会提示翻译。应用的语言始终包括在内。';
+  String get translateMyLanguagesHint => '这些语言的消息不会提示翻译。';
 
   @override
   String get translateInto => '翻译成';
@@ -9769,9 +9769,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopRunSection => '在这台电脑上';
 
   @override
-  String get desktopTrayRow => '在系统托盘中保持运行';
-
-  @override
   String get desktopTrayHint => '关闭窗口后，消息照常到达。';
 
   @override
@@ -10374,6 +10371,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return '等待 Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => '点按获取';
 
   @override
@@ -10918,9 +10920,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notesDropToKeep => '拖到这里松开即可保存';
 
   @override
-  String get notesOnAllDevices => '在你所有的设备上';
-
-  @override
   String get notesKeepAnything => '在这里保存文字、照片和文件。它们会出现在你所有的设备上。';
 
   @override
@@ -11072,6 +11071,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateWaitsWifiShort => '正在等待 Wi-Fi';
 
   @override
+  String get translateWaitingTor => '正在等待 Tor';
+
+  @override
+  String get translateStalled => '一分钟内没有收到任何内容。仍在尝试。';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return '消息在这部手机上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，通过 Tor 下载一次。';
   }
@@ -11152,6 +11157,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String devicesManyAnswersLine(String name, String count) {
     return '$name 在一小时内试图发送超过 $count 条回复。如果不是你，请移除它。';
+  }
+
+  @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name 在一小时内试图删除你超过 $count 条消息。如果不是你，请移除它。';
   }
 
   @override
@@ -11958,6 +11968,1055 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsBlockAiLineDesk => '禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。';
+
+  @override
+  String get shareOfflineRow => '离线分享 Kryfo';
+
+  @override
+  String get shareOfflineRowHint => '无需网络';
+
+  @override
+  String get shareNoKryfoYet => '对方还没有 Kryfo？';
+
+  @override
+  String get shareGiveOffline => '离线给对方，手机传手机';
+
+  @override
+  String get sharePickTitle => '分享 Kryfo';
+
+  @override
+  String get sharePickHead => '没有网络？\n*传下去。*';
+
+  @override
+  String get sharePickLine => '把 Kryfo 给身边的人。不用应用商店，不用网络，没有中间人。';
+
+  @override
+  String get shareHow => '方式';
+
+  @override
+  String get sharePhoneToPhone => '手机传手机';
+
+  @override
+  String get shareBest => '推荐';
+
+  @override
+  String get sharePhoneHint => '你的手机建一个小 Wi-Fi。对方扫码，然后下载。';
+
+  @override
+  String get sharePhoneHintOwn => '打开你的热点。对方扫码，然后下载。';
+
+  @override
+  String get shareSendFileHint => 'Quick Share、蓝牙或任何应用';
+
+  @override
+  String get shareUsb => '存到 U 盘或 SD 卡';
+
+  @override
+  String get shareUsbHint => '给以后见到的人';
+
+  @override
+  String get shareYourWords => '你的 Kryfo 的 4 个词';
+
+  @override
+  String get shareTheirsShowSame => '对方的 Kryfo 装好后会显示同样的 4 个词。';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo $version · $size · 适用于 Android 手机。iPhone 只能从 App Store 安装。';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '$mbString MB';
+  }
+
+  @override
+  String get shareStepOneTheirs => '第 1 步，共 2 步 · 对方的手机';
+
+  @override
+  String get shareMakingWifi => '正在建一个小 Wi-Fi';
+
+  @override
+  String get shareMakingWifiLine => '只给这台手机和对方的手机用。几秒钟。';
+
+  @override
+  String get shareScanToJoin => '扫码加入我的 Wi-Fi';
+
+  @override
+  String get shareQrJoinLabel => '加入 Wi-Fi 的二维码';
+
+  @override
+  String get shareNetwork => '网络';
+
+  @override
+  String get sharePassword => '密码';
+
+  @override
+  String get shareOnlyTheseTwo => '只给这台手机和对方的手机用。它没有连接互联网。';
+
+  @override
+  String get shareLeftWifi => '你的手机为此断开了自己的 Wi-Fi。在你停止分享之前，Kryfo 使用移动数据。';
+
+  @override
+  String get shareTheyreConnected => '对方已连上';
+
+  @override
+  String get shareStepOneHotspot => '第 1 步，共 2 步 · 你的热点';
+
+  @override
+  String get shareTurnOnHotspot => '打开你的热点';
+
+  @override
+  String get shareOwnLine => '在这个 Android 版本上，Kryfo 不能自己建 Wi-Fi。在设置里打开一个开关就行。';
+
+  @override
+  String get shareOpenHotspotSettings => '打开热点设置';
+
+  @override
+  String get shareOwnStep2 => '打开 Wi-Fi 热点';
+
+  @override
+  String get shareOwnStep3 => '回到 Kryfo';
+
+  @override
+  String get shareHotspotOn => '你的热点已打开';
+
+  @override
+  String get shareWaitingHotspot => '正在等你的热点';
+
+  @override
+  String get shareOwnJoinLine => '对方在自己的 Wi-Fi 设置里加入，用你设置里显示的名称和密码。如果你的移动数据开着，对方连着时也能用。';
+
+  @override
+  String get shareStepTwo => '第 2 步，共 2 步 · 对方的相机';
+
+  @override
+  String get shareScanToDownload => '扫码下载';
+
+  @override
+  String get shareQrPageLabel => '下载 Kryfo 的二维码';
+
+  @override
+  String shareOrOpen(String link) {
+    return '或打开 $link';
+  }
+
+  @override
+  String get shareWhileOpen => '这个码在此页面打开时有效。';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '次下载完成',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '正在下载 · $doneString / $totalString MB';
+  }
+
+  @override
+  String get shareReadyNext => '可以给下一个人了';
+
+  @override
+  String get shareWaitingThem => '正在等对方';
+
+  @override
+  String get shareTheirsWillShow => '对方的 Kryfo 会显示';
+
+  @override
+  String get shareCheckTogether => '一起核对';
+
+  @override
+  String get shareKeepOpen => '对方完成前，请保持此页面打开。';
+
+  @override
+  String get shareStop => '停止分享';
+
+  @override
+  String get shareCheckTitle => '核对 4 个词';
+
+  @override
+  String get shareSameWords => '*4 个词*一样吗？';
+
+  @override
+  String get shareSameOk => '这 4 个词能帮你发现弄混的副本。要确定是正版，请用你自己的 Wi-Fi 或数据线分享。';
+
+  @override
+  String get shareSameBad => '词不一样：告诉对方不要用，并删掉它。';
+
+  @override
+  String get shareBackToSharing => '回到分享';
+
+  @override
+  String get shareDoneHead => 'Kryfo *已传下去*';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString 个人从你这里拿到了它。',
+    );
+    return '$_temp0请他们在使用前核对 4 个词。';
+  }
+
+  @override
+  String get shareDoneOwn => '分享已关闭。你的热点还开着，用完记得关掉。';
+
+  @override
+  String get shareNothingKept => '不会保留任何关于谁下载过的信息。';
+
+  @override
+  String get shareWifiOffKept => '小 Wi-Fi 已经关了。不会保留任何关于谁下载过的信息。';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return '对方也应显示 Kryfo $version。版本更旧？请对方删掉它。';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return '这个副本是 Kryfo $version。你朋友的屏幕上应显示相同的版本。';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return '这是 Kryfo $version。第一次打开时会显示相同的版本。';
+  }
+
+  @override
+  String get sharePageAfter => '安装后，删掉下载的文件，并忘记这个 Wi-Fi。';
+
+  @override
+  String get shareDeskOwnUnchecked => '还没有和正式发布版核对。Tor 连上后 Kryfo 会核对。';
+
+  @override
+  String get shareDeskOwnOther => '与正式发布版不符，所以 Kryfo 不会分享它。';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo 只分享核对过的安装程序';
+
+  @override
+  String get shareWifiOffKryfoKept => '小 Wi-Fi 已经关了。Kryfo 不保留任何关于谁下载过的信息。';
+
+  @override
+  String get shareShowMyQr => '显示我的二维码来加我';
+
+  @override
+  String get shareStopped => '分享已停止';
+
+  @override
+  String get shareStoppedZero => '这次没人下载。小 Wi-Fi 已经关了。';
+
+  @override
+  String get shareStoppedZeroOwn => '这次没人下载。你的热点还开着，随时可以在设置里关掉。';
+
+  @override
+  String get shareStoppedLeft => '你离开了分享页面，所以 Kryfo 停止了分享。正在进行的下载有 2 分钟可以完成。';
+
+  @override
+  String get shareStoppedLock => 'Kryfo 已锁定，所以分享停止了。正在进行的下载有 2 分钟可以完成。';
+
+  @override
+  String get shareStoppedGuess => '有人试了太多错误链接，为了安全 Kryfo 停止了。重新开始可以得到新码。';
+
+  @override
+  String get shareStartAgain => '重新开始';
+
+  @override
+  String get shareFailedHead => '你的手机没有启动 Wi-Fi';
+
+  @override
+  String get shareFailedLine => '当你的热点或其他 Wi-Fi 共享已经开着时会这样。关掉它，然后再试一次。';
+
+  @override
+  String get shareFileInstead => '改为发送应用文件';
+
+  @override
+  String shareSignedSize(String size) {
+    return '$size · 由 Kryfo 签名';
+  }
+
+  @override
+  String get shareFileLine => 'Quick Share 和蓝牙不需要网络。对方装好后，一起核对 4 个词。';
+
+  @override
+  String get shareChooseApp => '选择应用';
+
+  @override
+  String get shareUsbLine => '插上 U 盘或放入存储卡，然后选择它。Kryfo 会保存应用文件和一份写着 4 个词的简短说明。';
+
+  @override
+  String get shareUsbNoteHint => '4 个词和核对方法';
+
+  @override
+  String get shareChooseWhere => '选择位置';
+
+  @override
+  String get shareUsbPlace => 'U 盘或存储卡';
+
+  @override
+  String get shareSaveToUsb => '存到 USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return '正在把 Kryfo 复制到 $place';
+  }
+
+  @override
+  String get shareKeepPlugged => '完成前请保持插着。';
+
+  @override
+  String shareSavedTo(String place) {
+    return '已存到 *$place*';
+  }
+
+  @override
+  String get shareSavedLater => '以后拿到它的人：安装应用，然后核对它的 4 个词和说明里的一样。';
+
+  @override
+  String shareNoSpace(String place) {
+    return '$place 空间不足';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'Kryfo 需要 $need。现在有 $free 可用。';
+  }
+
+  @override
+  String get shareSaveFailed => 'Kryfo 没能存到那里';
+
+  @override
+  String get shareSaveFailedLine => 'U 盘或存储卡可能被拔出了。再试一次，或选择其他位置。';
+
+  @override
+  String get shareChooseAnother => '选择其他位置';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo $version（Android 版）';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return '安装 $file，然后打开。Kryfo 第一次打开时会显示 4 个词。它们必须是：';
+  }
+
+  @override
+  String get shareNoteSame => '来自 F-Droid、GitHub 和 kryfo.app 的每个副本都显示这些词。词不一样？别用，删掉它。';
+
+  @override
+  String shareWordsSaid(String words) {
+    return '4 个词：$words';
+  }
+
+  @override
+  String get sharePageFriend => '有人正在和你分享 Kryfo。无需网络。';
+
+  @override
+  String sharePageDownload(String size) {
+    return '下载 Kryfo · $size';
+  }
+
+  @override
+  String sharePageOlder(String size) {
+    return '适用于旧手机 · $size';
+  }
+
+  @override
+  String get sharePageForAndroid => '适用于 Android 手机';
+
+  @override
+  String get sharePageForAndroidNewer => '适用于 Android 手机。这个文件适用于较新的手机。如果旧手机提示“未安装应用”，以后从 kryfo.app 或 F-Droid 获取 Kryfo。';
+
+  @override
+  String get sharePageThen => '然后';
+
+  @override
+  String get sharePageStep1 => '如果浏览器询问，点“保留”';
+
+  @override
+  String get sharePageStep2 => '打开文件，允许从这个浏览器安装';
+
+  @override
+  String get sharePageStep3 => '打开 Kryfo，和分享的人核对 4 个词';
+
+  @override
+  String get sharePageWordsLabel => '分享者的 Kryfo 显示这 4 个词';
+
+  @override
+  String get sharePageWordsLine => '第一次打开 Kryfo 时会显示它们。词不一样？别用，删掉它。';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return '有 AppVerifier？指纹以 $start 开头，以 $end 结尾。';
+  }
+
+  @override
+  String get sharePageIosA => '此页面提供的是 Android 手机版 Kryfo。';
+
+  @override
+  String get sharePageIosB => 'iPhone 只能从 App Store 安装应用。';
+
+  @override
+  String get shareRxIsReal => '这是真的 Kryfo 吗？';
+
+  @override
+  String get shareRxCompare => '核对这 *4 个词*';
+
+  @override
+  String get shareRxLine => '分享者看到的是同样的 4 个词。它们能帮你发现弄混的副本。要确定是正版，请通过朋友自己的 Wi-Fi 或数据线获取。';
+
+  @override
+  String get shareRxSigned => 'F-Droid、GitHub 和 kryfo.app 上的每个安卓副本都是这几个词';
+
+  @override
+  String get shareRxDifferent => '词不一样？别用。删掉它，重新获取 Kryfo。';
+
+  @override
+  String get shareRxTheyDont => '不一致';
+
+  @override
+  String get shareRxTheyMatch => '一致';
+
+  @override
+  String get shareRxWelcome => '欢迎使用 *Kryfo*';
+
+  @override
+  String get shareRxWelcomeLine => '词一致。我们来设置吧。';
+
+  @override
+  String get shareRxSetUp => '设置 Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => '从这台电脑离线给他们';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo Windows 版';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo Linux 版';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo 安卓手机版';
+
+  @override
+  String get shareDeskPickLine => '直接从这台电脑把 Kryfo 给身边的人。不用应用商店，没有中间人。';
+
+  @override
+  String get shareDeskSmallWifi => '建一个小 Wi-Fi';
+
+  @override
+  String get shareDeskSmallHintWin => '只给这台电脑和对方用，在公共场所最安全。如果 Windows 建不了，我们会打开它的热点设置。';
+
+  @override
+  String get shareDeskSmallHintLinux => '只给这台电脑和对方用，在公共场所最安全。';
+
+  @override
+  String get shareDeskLan => '在这个 Wi-Fi 或网络上';
+
+  @override
+  String get shareDeskLanHint => '给其他电脑用。对方打开链接，然后下载。';
+
+  @override
+  String get shareDeskLanPhones => '安卓手机从小 Wi-Fi 或 U 盘获取，这样这个网络上的人都没法调包文件。';
+
+  @override
+  String get shareDeskLanPhonesUsb => '安卓手机从 U 盘获取，这样这个网络上的人都没法调包文件。';
+
+  @override
+  String get sharePageAndroidLan => '这台电脑只通过它自己的 Wi-Fi 或 U 盘提供安卓版 Kryfo，这样共享网络上的人都没法调包文件。请向朋友要其中一种。';
+
+  @override
+  String get shareDeskReplaceHead => '替换同名文件？';
+
+  @override
+  String get shareDeskReplaceLine => '这个文件夹里已有同名文件。Kryfo 的副本会替换它们。';
+
+  @override
+  String get shareDeskReplace => '替换';
+
+  @override
+  String get shareDeskUsb => '存到 U 盘或文件夹';
+
+  @override
+  String get shareDeskWhat => '这台电脑分享的内容';
+
+  @override
+  String get shareDeskReady => '就绪';
+
+  @override
+  String get shareDeskNoCopy => '这台电脑上还没有安装程序的副本';
+
+  @override
+  String get shareDeskAndroidRow => '安卓手机';
+
+  @override
+  String get shareDeskAndroidGet => '这台电脑上还没有。通过 Tor 获取一次即可。';
+
+  @override
+  String get shareDeskMakingLine => '只给这台电脑和对方的手机用。几秒钟就好。';
+
+  @override
+  String get shareDeskOnlyTwo => '只给这台电脑和对方的手机用。它没有连接互联网。';
+
+  @override
+  String get shareDeskOnlineLine => '只给这台电脑和对方的手机用。连接期间，对方可以用这台电脑的网络。';
+
+  @override
+  String get shareDeskLeftWifi => '这台电脑为此离开了自己的 Wi-Fi。停止分享后会重新连上。';
+
+  @override
+  String get shareDeskStepWin => '第 1 步，共 2 步 · Windows 热点';
+
+  @override
+  String get shareDeskTurnOnWin => '在 Windows 中打开移动热点';
+
+  @override
+  String get shareDeskWinLine => '这台电脑的 Wi-Fi 无法为 Kryfo 建网络。Windows 可以，只需一个开关。';
+
+  @override
+  String get shareDeskWinStep2 => '打开移动热点';
+
+  @override
+  String get shareDeskWinOn => '移动热点已打开';
+
+  @override
+  String get shareDeskWinWaiting => '正在等待移动热点';
+
+  @override
+  String get shareDeskWinJoin => '对方用 Windows 在那里显示的名称和密码连接。如果这台电脑联网，对方连接期间可以用它的网络。';
+
+  @override
+  String get shareDeskOnWifi => '在这个 Wi-Fi 上';
+
+  @override
+  String get shareDeskFirewall => 'Windows 会询问是否允许 Kryfo 访问这个网络。请选择专用网络。';
+
+  @override
+  String get shareDeskOnlyNetwork => '只在这个网络上。从互联网无法访问。';
+
+  @override
+  String get shareDeskOnlySmall => '只在这个小 Wi-Fi 上。';
+
+  @override
+  String get shareDeskNewLink => '每次打开这里，链接都是新的。';
+
+  @override
+  String get shareDeskPublicHint => '在咖啡馆或其他公共 Wi-Fi，请改为建一个小 Wi-Fi 或用 U 盘。';
+
+  @override
+  String get shareDeskPublicHintUsb => '在咖啡馆或其他公共 Wi-Fi，请改用 U 盘。';
+
+  @override
+  String get shareDeskCanGet => '对方能获取的内容 · 核对 4 个词';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command 以 $hex 开头';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'F-Droid、GitHub 和 kryfo.app 上的每个安卓副本都是这几个词';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return '打开链接的手机会看到“这台电脑只有 $name”。';
+  }
+
+  @override
+  String get shareDeskKeepOpen => '对方完成前，请保持这个窗口打开。';
+
+  @override
+  String get shareDeskBlockedHead => '另一台设备连不上这台电脑';
+
+  @override
+  String get shareDeskBlockedWin => '确认你们在同一个 Wi-Fi 上。如果 Windows 询问过 Kryfo，请允许它访问专用网络。';
+
+  @override
+  String get shareDeskBlockedLinux => '这台电脑上的防火墙可能拦住了 Kryfo。请允许它，或者用 U 盘。';
+
+  @override
+  String get shareDeskUseUsb => '改用 U 盘';
+
+  @override
+  String get shareDeskUseUsbShort => '用 U 盘';
+
+  @override
+  String get shareDeskPublicHead => '这个网络不能用来分享';
+
+  @override
+  String get shareDeskPublicLine => '在这里这台电脑能从互联网访问，所以 Kryfo 不会在上面开页面。请改为建一个小 Wi-Fi 或用 U 盘。';
+
+  @override
+  String get shareDeskPublicLineUsb => '在这里这台电脑能从互联网访问，所以 Kryfo 不会在上面开页面。请改用 U 盘。';
+
+  @override
+  String get shareDeskOfflineHead => '这台电脑没有连上任何网络';
+
+  @override
+  String get shareDeskOfflineLine => '连接一个 Wi-Fi、建一个小 Wi-Fi，或用 U 盘。';
+
+  @override
+  String get shareDeskOfflineLineUsb => '连接一个 Wi-Fi 或网络，或者用 U 盘。';
+
+  @override
+  String get shareDeskFailedHead => '这台电脑没有启动 Wi-Fi';
+
+  @override
+  String get shareDeskFailedLine => '它的 Wi-Fi 可能正忙或已关闭。请重试，或改在这个 Wi-Fi 上分享。';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo 无法打开它的页面';
+
+  @override
+  String get shareDeskNoPageLine => '请重试。如果一直这样，请用 U 盘。';
+
+  @override
+  String get shareDeskPageOff => '页面已关闭，端口也已关闭。';
+
+  @override
+  String get shareDeskWinOffLine => 'Kryfo 的页面已关闭。完成后请在 Windows 设置中关闭移动热点。';
+
+  @override
+  String get shareDeskStoppedZero => '这次没有人下载。页面已关闭，端口也已关闭。';
+
+  @override
+  String get shareDeskUsbLine => '选择要保存的内容，然后选择 U 盘或文件夹。会附上一份写着 4 个词的简短说明。';
+
+  @override
+  String get shareDeskNoteHint => '4 个词和哈希命令';
+
+  @override
+  String get shareDeskTotal => '总计';
+
+  @override
+  String get shareDeskChooseFolder => '选择文件夹';
+
+  @override
+  String get shareDeskOpenFolder => '打开文件夹';
+
+  @override
+  String get shareDeskSavedLater => '之后拿到的人：运行前请用说明核对文件的 4 个词或哈希。';
+
+  @override
+  String get shareDeskSpaceFewer => '取消勾选一个文件，或换个位置。';
+
+  @override
+  String get shareDeskSpaceOther => '换个位置。';
+
+  @override
+  String get shareDeskPickFewer => '少选几个文件';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version，离线传递';
+  }
+
+  @override
+  String get shareDeskNoteCheck => '运行或安装文件前请先核对。电脑文件的 SHA-256 哈希开头与下方的字符相同。安卓文件会在 Kryfo 第一次打开时显示它的 4 个词。';
+
+  @override
+  String get shareDeskNoCopyHead => '这台电脑还没有安装程序的副本';
+
+  @override
+  String get shareDeskNoCopyWin => '用安装文件安装时，Kryfo 会保留一份。zip 版和较旧的安装没有。';
+
+  @override
+  String get shareDeskNoCopyLinux => '把下载的 tar.gz 交给 install.sh 时，Kryfo 会保留一份。';
+
+  @override
+  String get shareDeskStillAndroid => '它仍然可以分发 Kryfo 安卓手机版。';
+
+  @override
+  String get shareDeskGetAndroidLine => '通过 Tor 获取后，它就可以分发 Kryfo 安卓手机版。';
+
+  @override
+  String get shareDeskGetAndroid => '获取安卓版';
+
+  @override
+  String get shareDeskOtherTitle => '获取其他版本';
+
+  @override
+  String get shareDeskOtherHead => '*通过 Tor* 获取';
+
+  @override
+  String get shareDeskOtherHeadRunning => '正在*通过 Tor* 获取';
+
+  @override
+  String get shareDeskOtherLine => '来自 Kryfo 的发布页面。每个文件在保留前都会用 Kryfo 的校验和与签名密钥核对。';
+
+  @override
+  String get shareDeskOtherKeep => '同时你可以继续使用 Kryfo。';
+
+  @override
+  String get shareDeskOtherTor => '只获取这个 Kryfo 版本的文件。不会自动开始。';
+
+  @override
+  String shareDeskAlready(String size) {
+    return '已在这台电脑上 · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => '安卓 · 大多数手机';
+
+  @override
+  String get shareDeskAndroidOlder => '安卓 · 较旧的手机';
+
+  @override
+  String get shareDeskMostHint => '较小的文件，适合大多数手机';
+
+  @override
+  String get shareDeskOlderHint => '也适合较旧的手机，文件较大';
+
+  @override
+  String get shareDeskChecked => '已核对';
+
+  @override
+  String get shareDeskNext => '下一个';
+
+  @override
+  String get shareDeskNotKept => '未保留';
+
+  @override
+  String get shareDeskConnecting => '正在通过 Tor 连接';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => '不是 Kryfo 签名的，已删除';
+
+  @override
+  String get shareDeskFetchHash => '与 Kryfo 的校验和不符，已删除';
+
+  @override
+  String get shareDeskFetchSpace => '这台电脑空间不足';
+
+  @override
+  String get shareDeskFetchNet => '连接断了。重试即可从中断处继续。';
+
+  @override
+  String get shareDeskStoppedGetting => '已停止。重试即可从中断处继续。';
+
+  @override
+  String get shareDeskGetThem => '获取';
+
+  @override
+  String get shareDeskStopGetting => '停止获取';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '下载 $name · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => '这里还有：';
+
+  @override
+  String get sharePageBeforeRun => '运行前';
+
+  @override
+  String get sharePageCheckPs => '在 PowerShell 中核对文件：';
+
+  @override
+  String get sharePageCheckTerm => '在终端中核对文件：';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return '哈希以 $hex 开头。你朋友的屏幕上显示的一样，还有这 4 个词：';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows 可能会说它保护了你的电脑。请选“更多信息”，再选“仍要运行”。';
+
+  @override
+  String get sharePageDiffStart => '开头不一样？不要运行。删除它。';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return '这台电脑只有 $name。';
+  }
+
+  @override
+  String get sharePageAskAndroid => '请朋友先获取安卓版，或用其他方式把应用文件发给你。';
+
+  @override
+  String get shareRxBadHead => '不要用这个副本';
+
+  @override
+  String get shareRxBadLine => '现在就删掉。然后从 kryfo.app、F-Droid 或你信任的人那里获取 Kryfo。';
+
+  @override
+  String get shareRxDelete => '删除这个应用';
+
+  @override
+  String get shareRxCompareAgain => '再核对一次';
+
+  @override
+  String get shareRxRedHead => '这个副本不是 Kryfo 签名的';
+
+  @override
+  String get shareRxRedLine => '它的 4 个词不是 Kryfo 的。别用。删掉它，重新获取 Kryfo。';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'Kryfo 自己的词是 $words，来自 F-Droid、GitHub 和 kryfo.app 的每个副本都一样。';
+  }
+
+  @override
+  String get shareAppFile => '发送应用文件';
+
+  @override
+  String get shareWordsAskLine => '请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 个视频',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 个照片和视频',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '已保存 $saved/$total。其余的可在查看器中打开后保存。';
+  }
+
+  @override
+  String get photoQualityTitle => '照片质量';
+
+  @override
+  String get photoQualityOriginal => '原图';
+
+  @override
+  String get photoQualityStandard => '标准';
+
+  @override
+  String get photoQualityLight => '轻量';
+
+  @override
+  String get photoQualityOriginalLine => '保留拍摄时的每个像素。位置和相机信息照样会被删除。';
+
+  @override
+  String get photoQualityStandardLine => '在任何屏幕上都清晰，发送也快。';
+
+  @override
+  String get photoQualityLightLine => '最小，适合慢速网络。';
+
+  @override
+  String get photoQualityHint => '用于你发送的照片';
+
+  @override
+  String get photoQualitySheetLine => '照片发送时的大小。每次发送时都可以另选。';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '约 $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality，约 $size';
+  }
+
+  @override
+  String get voiceHowTitle => '工作原理';
+
+  @override
+  String get voiceHowWhat => '语音消息会变成文字，就显示在每条消息下面。';
+
+  @override
+  String get voiceHowHere => '一切都在这部手机上完成，没有网络也行。你听到的内容不会被发送到任何地方。';
+
+  @override
+  String get voiceHowHereDesk => '一切都在这台电脑上完成，没有网络也行。你听到的内容不会被发送到任何地方。';
+
+  @override
+  String voiceHowSize(String size) {
+    return '语音模型 Whisper 约 $size，正因如此它才能离线听懂多种语言。只需下载一次，除非你更改设置，否则仅在 Wi-Fi 下下载。';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '要删除它，请点“$model”旁边的垃圾桶。已生成的文字会保留。';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 个聊天中有 $m 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '关闭窗口时';
+
+  @override
+  String get desktopCloseKeep => '保持运行';
+
+  @override
+  String get desktopCloseQuit => '退出 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在托盘中，消息会继续送达。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 会退出。再次打开时消息会送达。';
+
+  @override
+  String get desktopStartRowWindows => '随 Windows 启动 Kryfo';
+
+  @override
+  String get shareInChat => '在 Kryfo 聊天中发送';
+
+  @override
+  String get shareInChatHint => '发给用最新版 Kryfo、能把它传下去的联系人';
+
+  @override
+  String get shareChatLimit => '文件最大 50 MB。只有 Kryfo 自己的应用文件可以超过这个大小。';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version Android 版';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo Android 版';
+
+  @override
+  String get shareChatNeedsLatest => '需要最新版 Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name 需要最新版 Kryfo 才能收到。对方更新后再试一次。';
+  }
+
+  @override
+  String get shareChatUnknown => '对方给你发消息后，Kryfo 就能看到其版本';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name 给你发消息后，Kryfo 就能看到对方的版本。然后再试一次。';
+  }
+
+  @override
+  String get shareChatCantTake => '对方的 Kryfo 无法接收应用文件';
+
+  @override
+  String get shareChatOnPhone => '在手机上打开';
+
+  @override
+  String get shareChatNotSent => 'Kryfo 无法确认这个副本的签名，所以它留在这里。';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return '正在发送 · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return '下载 · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return '空间不足。需要 $need，可用 $free。';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '它的 4 个词：$words';
+  }
+
+  @override
+  String get shareChatSave => '保存';
+
+  @override
+  String get shareChatPass => '传下去';
+
+  @override
+  String get shareChatInstallLine => '保存的文件可在“文件”应用中安装。';
+
+  @override
+  String get shareChatRefused => '这个文件不是 Kryfo 签名的，所以 Kryfo 已将其删除。';
+
+  @override
+  String get linkConfirmTitle => '在手机上确认';
+
+  @override
+  String get linkConfirmLine => '在手机上打开 Kryfo。手机确认这台电脑仍已关联后，你的消息就会从这里发出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只关联你自己的、就在你面前的电脑。你关联的任何人都能读取并发送你的所有消息。';
+
+  @override
+  String get devicesNewComputerNotice => '已关联新电脑';
+
+  @override
+  String get devicesNewComputerShade => '它可以读取和发送你的消息。如果不是你的电脑，请打开 Kryfo 将其移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已与你的设备同步';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -20624,7 +21683,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateMyLanguages => '我能讀的語言';
 
   @override
-  String get translateMyLanguagesHint => '這些語言的訊息不會提示翻譯。應用程式的語言一律包含在內。';
+  String get translateMyLanguagesHint => '這些語言的訊息不會提示翻譯。';
 
   @override
   String get translateInto => '翻譯成';
@@ -21607,9 +22666,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get desktopRunSection => '在這台電腦上';
 
   @override
-  String get desktopTrayRow => '在系統匣中保持執行';
-
-  @override
   String get desktopTrayHint => '關閉視窗後，訊息照常送達。';
 
   @override
@@ -22212,6 +23268,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return '等待 Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => '輕觸即可取得';
 
   @override
@@ -22756,9 +23817,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notesDropToKeep => '拖到這裡放開即可保存';
 
   @override
-  String get notesOnAllDevices => '在你所有的裝置上';
-
-  @override
   String get notesKeepAnything => '在這裡保存文字、照片和檔案。它們會出現在你所有的裝置上。';
 
   @override
@@ -22910,6 +23968,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateWaitsWifiShort => '正在等待 Wi-Fi';
 
   @override
+  String get translateWaitingTor => '正在等待 Tor';
+
+  @override
+  String get translateStalled => '一分鐘內沒有收到任何內容。仍在嘗試。';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return '訊息在這支手機上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，透過 Tor 下載一次。';
   }
@@ -22990,6 +24054,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String devicesManyAnswersLine(String name, String count) {
     return '$name 在一小時內試圖傳送超過 $count 則回覆。如果不是你，請移除它。';
+  }
+
+  @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name 在一小時內試圖刪除你超過 $count 則訊息。如果不是你，請移除它。';
   }
 
   @override
@@ -23796,4 +24865,1053 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsBlockAiLineDesk => '禁止對 Kryfo 視窗截圖和錄影，並讓它不進入 Windows Recall。';
+
+  @override
+  String get shareOfflineRow => '離線分享 Kryfo';
+
+  @override
+  String get shareOfflineRowHint => '不需要網路';
+
+  @override
+  String get shareNoKryfoYet => '對方還沒有 Kryfo？';
+
+  @override
+  String get shareGiveOffline => '離線給對方，手機傳手機';
+
+  @override
+  String get sharePickTitle => '分享 Kryfo';
+
+  @override
+  String get sharePickHead => '沒有網路？\n*傳下去。*';
+
+  @override
+  String get sharePickLine => '把 Kryfo 給身邊的人。不用應用程式商店，不用網路，沒有中間人。';
+
+  @override
+  String get shareHow => '方式';
+
+  @override
+  String get sharePhoneToPhone => '手機傳手機';
+
+  @override
+  String get shareBest => '推薦';
+
+  @override
+  String get sharePhoneHint => '你的手機建立一個小 Wi-Fi。對方掃描，然後下載。';
+
+  @override
+  String get sharePhoneHintOwn => '開啟你的熱點。對方掃描，然後下載。';
+
+  @override
+  String get shareSendFileHint => 'Quick Share、藍牙或任何應用程式';
+
+  @override
+  String get shareUsb => '存到隨身碟或 SD 卡';
+
+  @override
+  String get shareUsbHint => '給之後才見到的人';
+
+  @override
+  String get shareYourWords => '你的 Kryfo 的 4 個字詞';
+
+  @override
+  String get shareTheirsShowSame => '對方的 Kryfo 安裝好後會顯示同樣的 4 個字詞。';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo $version · $size · 適用於 Android 手機。iPhone 只能從 App Store 安裝。';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '$mbString MB';
+  }
+
+  @override
+  String get shareStepOneTheirs => '第 1 步，共 2 步 · 對方的手機';
+
+  @override
+  String get shareMakingWifi => '正在建立小 Wi-Fi';
+
+  @override
+  String get shareMakingWifiLine => '只給這支手機和對方的手機用。幾秒鐘。';
+
+  @override
+  String get shareScanToJoin => '掃描加入我的 Wi-Fi';
+
+  @override
+  String get shareQrJoinLabel => '加入 Wi-Fi 的 QR 碼';
+
+  @override
+  String get shareNetwork => '網路';
+
+  @override
+  String get sharePassword => '密碼';
+
+  @override
+  String get shareOnlyTheseTwo => '只給這支手機和對方的手機用。它沒有連上網際網路。';
+
+  @override
+  String get shareLeftWifi => '你的手機為此離開了自己的 Wi-Fi。在你停止分享前，Kryfo 會使用行動數據。';
+
+  @override
+  String get shareTheyreConnected => '對方已連上';
+
+  @override
+  String get shareStepOneHotspot => '第 1 步，共 2 步 · 你的熱點';
+
+  @override
+  String get shareTurnOnHotspot => '開啟你的熱點';
+
+  @override
+  String get shareOwnLine => '在這個 Android 版本上，Kryfo 無法自己建立 Wi-Fi。在設定裡開一個開關就好。';
+
+  @override
+  String get shareOpenHotspotSettings => '開啟熱點設定';
+
+  @override
+  String get shareOwnStep2 => '開啟 Wi-Fi 熱點';
+
+  @override
+  String get shareOwnStep3 => '回到 Kryfo';
+
+  @override
+  String get shareHotspotOn => '你的熱點已開啟';
+
+  @override
+  String get shareWaitingHotspot => '正在等你的熱點';
+
+  @override
+  String get shareOwnJoinLine => '對方在自己的 Wi-Fi 設定裡加入，使用你設定中顯示的名稱和密碼。如果你的行動數據開著，對方連線時也能使用。';
+
+  @override
+  String get shareStepTwo => '第 2 步，共 2 步 · 對方的相機';
+
+  @override
+  String get shareScanToDownload => '掃描下載';
+
+  @override
+  String get shareQrPageLabel => '下載 Kryfo 的 QR 碼';
+
+  @override
+  String shareOrOpen(String link) {
+    return '或開啟 $link';
+  }
+
+  @override
+  String get shareWhileOpen => '這個碼在此畫面開著時有效。';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '次下載完成',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '正在下載 · $doneString / $totalString MB';
+  }
+
+  @override
+  String get shareReadyNext => '可以給下一個人了';
+
+  @override
+  String get shareWaitingThem => '正在等對方';
+
+  @override
+  String get shareTheirsWillShow => '對方的 Kryfo 會顯示';
+
+  @override
+  String get shareCheckTogether => '一起核對';
+
+  @override
+  String get shareKeepOpen => '對方完成前，請讓這個畫面保持開啟。';
+
+  @override
+  String get shareStop => '停止分享';
+
+  @override
+  String get shareCheckTitle => '核對 4 個字詞';
+
+  @override
+  String get shareSameWords => '*4 個字詞*一樣嗎？';
+
+  @override
+  String get shareSameOk => '這 4 個字詞能幫你發現弄混的副本。要確定是正版，請用你自己的 Wi-Fi 或傳輸線分享。';
+
+  @override
+  String get shareSameBad => '字詞不一樣：告訴對方不要使用，並刪除它。';
+
+  @override
+  String get shareBackToSharing => '回到分享';
+
+  @override
+  String get shareDoneHead => 'Kryfo *已傳下去*';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString 個人從你這裡拿到了它。',
+    );
+    return '$_temp0請他們在使用前核對 4 個字詞。';
+  }
+
+  @override
+  String get shareDoneOwn => '分享已關閉。你的熱點還開著，用完記得關掉。';
+
+  @override
+  String get shareNothingKept => '不會保留任何關於誰下載過的資訊。';
+
+  @override
+  String get shareWifiOffKept => '小 Wi-Fi 已經關閉。不會保留任何關於誰下載過的資訊。';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return '對方也應顯示 Kryfo $version。版本較舊？請對方刪除它。';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return '這個副本是 Kryfo $version。你朋友的螢幕上應顯示相同的版本。';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return '這是 Kryfo $version。第一次開啟時會顯示相同的版本。';
+  }
+
+  @override
+  String get sharePageAfter => '安裝後，刪除下載的檔案，並忘記這個 Wi-Fi。';
+
+  @override
+  String get shareDeskOwnUnchecked => '還沒有和正式發布版核對。Tor 連上後 Kryfo 會核對。';
+
+  @override
+  String get shareDeskOwnOther => '與正式發布版不符，所以 Kryfo 不會分享它。';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo 只分享核對過的安裝程式';
+
+  @override
+  String get shareWifiOffKryfoKept => '小 Wi-Fi 已經關閉。Kryfo 不保留任何關於誰下載過的資訊。';
+
+  @override
+  String get shareShowMyQr => '顯示我的 QR 碼來加我';
+
+  @override
+  String get shareStopped => '分享已停止';
+
+  @override
+  String get shareStoppedZero => '這次沒人下載。小 Wi-Fi 已經關閉。';
+
+  @override
+  String get shareStoppedZeroOwn => '這次沒人下載。你的熱點還開著，隨時可以在設定裡關掉。';
+
+  @override
+  String get shareStoppedLeft => '你離開了分享畫面，所以 Kryfo 停止分享。正在進行的下載有 2 分鐘可以完成。';
+
+  @override
+  String get shareStoppedLock => 'Kryfo 已鎖定，所以分享停止了。正在進行的下載有 2 分鐘可以完成。';
+
+  @override
+  String get shareStoppedGuess => '有人試了太多錯誤連結，為了安全 Kryfo 停止了。重新開始可以取得新碼。';
+
+  @override
+  String get shareStartAgain => '重新開始';
+
+  @override
+  String get shareFailedHead => '你的手機沒有啟動 Wi-Fi';
+
+  @override
+  String get shareFailedLine => '當你的熱點或其他 Wi-Fi 分享已經開著時會這樣。關掉它，然後再試一次。';
+
+  @override
+  String get shareFileInstead => '改為傳送應用程式檔案';
+
+  @override
+  String shareSignedSize(String size) {
+    return '$size · 由 Kryfo 簽署';
+  }
+
+  @override
+  String get shareFileLine => 'Quick Share 和藍牙不需要網路。對方安裝好後，一起核對 4 個字詞。';
+
+  @override
+  String get shareChooseApp => '選擇應用程式';
+
+  @override
+  String get shareUsbLine => '插上隨身碟或放入記憶卡，然後選擇它。Kryfo 會儲存應用程式檔案和一份寫著 4 個字詞的簡短說明。';
+
+  @override
+  String get shareUsbNoteHint => '4 個字詞和核對方式';
+
+  @override
+  String get shareChooseWhere => '選擇位置';
+
+  @override
+  String get shareUsbPlace => '隨身碟或記憶卡';
+
+  @override
+  String get shareSaveToUsb => '存到 USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return '正在把 Kryfo 複製到 $place';
+  }
+
+  @override
+  String get shareKeepPlugged => '完成前請保持插著。';
+
+  @override
+  String shareSavedTo(String place) {
+    return '已存到 *$place*';
+  }
+
+  @override
+  String get shareSavedLater => '之後拿到它的人：安裝應用程式，然後核對它的 4 個字詞和說明裡的一樣。';
+
+  @override
+  String shareNoSpace(String place) {
+    return '$place 空間不足';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'Kryfo 需要 $need。目前有 $free 可用。';
+  }
+
+  @override
+  String get shareSaveFailed => 'Kryfo 無法存到那裡';
+
+  @override
+  String get shareSaveFailedLine => '隨身碟或記憶卡可能被拔出了。再試一次，或選擇其他位置。';
+
+  @override
+  String get shareChooseAnother => '選擇其他位置';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo $version（Android 版）';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return '安裝 $file，然後開啟。Kryfo 第一次開啟時會顯示 4 個字詞。它們必須是：';
+  }
+
+  @override
+  String get shareNoteSame => '來自 F-Droid、GitHub 和 kryfo.app 的每個副本都顯示這些字詞。字詞不一樣？別用，刪除它。';
+
+  @override
+  String shareWordsSaid(String words) {
+    return '4 個字詞：$words';
+  }
+
+  @override
+  String get sharePageFriend => '有人正在和你分享 Kryfo。不需要網路。';
+
+  @override
+  String sharePageDownload(String size) {
+    return '下載 Kryfo · $size';
+  }
+
+  @override
+  String sharePageOlder(String size) {
+    return '適用於舊手機 · $size';
+  }
+
+  @override
+  String get sharePageForAndroid => '適用於 Android 手機';
+
+  @override
+  String get sharePageForAndroidNewer => '適用於 Android 手機。這個檔案適用於較新的手機。如果舊手機顯示「未安裝應用程式」，之後再從 kryfo.app 或 F-Droid 取得 Kryfo。';
+
+  @override
+  String get sharePageThen => '然後';
+
+  @override
+  String get sharePageStep1 => '如果瀏覽器詢問，點「保留」';
+
+  @override
+  String get sharePageStep2 => '開啟檔案，並允許從這個瀏覽器安裝';
+
+  @override
+  String get sharePageStep3 => '開啟 Kryfo，和分享的人核對 4 個字詞';
+
+  @override
+  String get sharePageWordsLabel => '分享者的 Kryfo 顯示這 4 個字詞';
+
+  @override
+  String get sharePageWordsLine => '第一次開啟 Kryfo 時會顯示它們。字詞不一樣？別用，刪除它。';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return '有 AppVerifier？指紋以 $start 開頭，以 $end 結尾。';
+  }
+
+  @override
+  String get sharePageIosA => '此頁面提供的是 Android 手機版 Kryfo。';
+
+  @override
+  String get sharePageIosB => 'iPhone 只能從 App Store 安裝應用程式。';
+
+  @override
+  String get shareRxIsReal => '這是真的 Kryfo 嗎？';
+
+  @override
+  String get shareRxCompare => '核對這 *4 個字詞*';
+
+  @override
+  String get shareRxLine => '分享者看到的是同樣的 4 個字詞。它們能幫你發現弄混的副本。要確定是正版，請透過朋友自己的 Wi-Fi 或傳輸線取得。';
+
+  @override
+  String get shareRxSigned => 'F-Droid、GitHub 和 kryfo.app 上的每個 Android 副本都是這幾個字詞';
+
+  @override
+  String get shareRxDifferent => '字詞不一樣？別用。刪除它，重新取得 Kryfo。';
+
+  @override
+  String get shareRxTheyDont => '不一致';
+
+  @override
+  String get shareRxTheyMatch => '一致';
+
+  @override
+  String get shareRxWelcome => '歡迎使用 *Kryfo*';
+
+  @override
+  String get shareRxWelcomeLine => '字詞一致。我們來設定吧。';
+
+  @override
+  String get shareRxSetUp => '設定 Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => '從這台電腦離線給他們';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo Windows 版';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo Linux 版';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo Android 手機版';
+
+  @override
+  String get shareDeskPickLine => '直接從這台電腦把 Kryfo 給身邊的人。不用應用程式商店，沒有中間人。';
+
+  @override
+  String get shareDeskSmallWifi => '建立小 Wi-Fi';
+
+  @override
+  String get shareDeskSmallHintWin => '只給這台電腦和對方用，在公共場所最安全。如果 Windows 建立不了，我們會開啟它的熱點設定。';
+
+  @override
+  String get shareDeskSmallHintLinux => '只給這台電腦和對方用，在公共場所最安全。';
+
+  @override
+  String get shareDeskLan => '在這個 Wi-Fi 或網路上';
+
+  @override
+  String get shareDeskLanHint => '給其他電腦用。對方開啟連結，然後下載。';
+
+  @override
+  String get shareDeskLanPhones => 'Android 手機從小 Wi-Fi 或隨身碟取得，這樣這個網路上的人都沒辦法調包檔案。';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android 手機從隨身碟取得，這樣這個網路上的人都沒辦法調包檔案。';
+
+  @override
+  String get sharePageAndroidLan => '這台電腦只透過自己的 Wi-Fi 或隨身碟提供 Android 版 Kryfo，這樣共用網路上的人都沒辦法調包檔案。請向朋友要其中一種。';
+
+  @override
+  String get shareDeskReplaceHead => '取代同名檔案？';
+
+  @override
+  String get shareDeskReplaceLine => '這個資料夾裡已有同名檔案。Kryfo 的副本會取代它們。';
+
+  @override
+  String get shareDeskReplace => '取代';
+
+  @override
+  String get shareDeskUsb => '存到隨身碟或資料夾';
+
+  @override
+  String get shareDeskWhat => '這台電腦分享的內容';
+
+  @override
+  String get shareDeskReady => '就緒';
+
+  @override
+  String get shareDeskNoCopy => '這台電腦上還沒有安裝程式的副本';
+
+  @override
+  String get shareDeskAndroidRow => 'Android 手機';
+
+  @override
+  String get shareDeskAndroidGet => '這台電腦上還沒有。透過 Tor 取得一次即可。';
+
+  @override
+  String get shareDeskMakingLine => '只給這台電腦和對方的手機用。幾秒鐘就好。';
+
+  @override
+  String get shareDeskOnlyTwo => '只給這台電腦和對方的手機用。它沒有連上網際網路。';
+
+  @override
+  String get shareDeskOnlineLine => '只給這台電腦和對方的手機用。連線期間，對方可以用這台電腦的網路。';
+
+  @override
+  String get shareDeskLeftWifi => '這台電腦為此離開了自己的 Wi-Fi。停止分享後會重新連上。';
+
+  @override
+  String get shareDeskStepWin => '第 1 步，共 2 步 · Windows 熱點';
+
+  @override
+  String get shareDeskTurnOnWin => '在 Windows 中開啟行動熱點';
+
+  @override
+  String get shareDeskWinLine => '這台電腦的 Wi-Fi 無法為 Kryfo 建立網路。Windows 可以，只需一個開關。';
+
+  @override
+  String get shareDeskWinStep2 => '開啟行動熱點';
+
+  @override
+  String get shareDeskWinOn => '行動熱點已開啟';
+
+  @override
+  String get shareDeskWinWaiting => '正在等待行動熱點';
+
+  @override
+  String get shareDeskWinJoin => '對方用 Windows 在那裡顯示的名稱和密碼連線。如果這台電腦連上網路，對方連線期間可以用它的網路。';
+
+  @override
+  String get shareDeskOnWifi => '在這個 Wi-Fi 上';
+
+  @override
+  String get shareDeskFirewall => 'Windows 會詢問是否允許 Kryfo 存取這個網路。請選擇私人網路。';
+
+  @override
+  String get shareDeskOnlyNetwork => '只在這個網路上。從網際網路無法存取。';
+
+  @override
+  String get shareDeskOnlySmall => '只在這個小 Wi-Fi 上。';
+
+  @override
+  String get shareDeskNewLink => '每次開啟這裡，連結都是新的。';
+
+  @override
+  String get shareDeskPublicHint => '在咖啡廳或其他公共 Wi-Fi，請改為建立小 Wi-Fi 或用隨身碟。';
+
+  @override
+  String get shareDeskPublicHintUsb => '在咖啡廳或其他公共 Wi-Fi，請改用隨身碟。';
+
+  @override
+  String get shareDeskCanGet => '對方能取得的內容 · 核對 4 個字詞';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command 以 $hex 開頭';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'F-Droid、GitHub 和 kryfo.app 上的每個 Android 副本都是這幾個字詞';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return '開啟連結的手機會看到「這台電腦只有 $name」。';
+  }
+
+  @override
+  String get shareDeskKeepOpen => '對方完成前，請讓這個視窗保持開啟。';
+
+  @override
+  String get shareDeskBlockedHead => '另一台裝置連不到這台電腦';
+
+  @override
+  String get shareDeskBlockedWin => '確認你們在同一個 Wi-Fi 上。如果 Windows 詢問過 Kryfo，請允許它存取私人網路。';
+
+  @override
+  String get shareDeskBlockedLinux => '這台電腦上的防火牆可能擋住了 Kryfo。請允許它，或者用隨身碟。';
+
+  @override
+  String get shareDeskUseUsb => '改用隨身碟';
+
+  @override
+  String get shareDeskUseUsbShort => '用隨身碟';
+
+  @override
+  String get shareDeskPublicHead => '這個網路不能用來分享';
+
+  @override
+  String get shareDeskPublicLine => '在這裡這台電腦能從網際網路存取，所以 Kryfo 不會在上面開頁面。請改為建立小 Wi-Fi 或用隨身碟。';
+
+  @override
+  String get shareDeskPublicLineUsb => '在這裡這台電腦能從網際網路存取，所以 Kryfo 不會在上面開頁面。請改用隨身碟。';
+
+  @override
+  String get shareDeskOfflineHead => '這台電腦沒有連上任何網路';
+
+  @override
+  String get shareDeskOfflineLine => '連上一個 Wi-Fi、建立小 Wi-Fi，或用隨身碟。';
+
+  @override
+  String get shareDeskOfflineLineUsb => '連上一個 Wi-Fi 或網路，或者用隨身碟。';
+
+  @override
+  String get shareDeskFailedHead => '這台電腦沒有啟動 Wi-Fi';
+
+  @override
+  String get shareDeskFailedLine => '它的 Wi-Fi 可能正忙或已關閉。請重試，或改在這個 Wi-Fi 上分享。';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo 無法開啟它的頁面';
+
+  @override
+  String get shareDeskNoPageLine => '請重試。如果一直這樣，請用隨身碟。';
+
+  @override
+  String get shareDeskPageOff => '頁面已關閉，連接埠也已關閉。';
+
+  @override
+  String get shareDeskWinOffLine => 'Kryfo 的頁面已關閉。完成後請在 Windows 設定中關閉行動熱點。';
+
+  @override
+  String get shareDeskStoppedZero => '這次沒有人下載。頁面已關閉，連接埠也已關閉。';
+
+  @override
+  String get shareDeskUsbLine => '選擇要儲存的內容，再選擇隨身碟或資料夾。會附上一份寫著 4 個字詞的簡短說明。';
+
+  @override
+  String get shareDeskNoteHint => '4 個字詞和雜湊指令';
+
+  @override
+  String get shareDeskTotal => '總計';
+
+  @override
+  String get shareDeskChooseFolder => '選擇資料夾';
+
+  @override
+  String get shareDeskOpenFolder => '開啟資料夾';
+
+  @override
+  String get shareDeskSavedLater => '之後拿到的人：執行前請用說明核對檔案的 4 個字詞或雜湊。';
+
+  @override
+  String get shareDeskSpaceFewer => '取消勾選一個檔案，或換個位置。';
+
+  @override
+  String get shareDeskSpaceOther => '換個位置。';
+
+  @override
+  String get shareDeskPickFewer => '少選幾個檔案';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version，離線傳遞';
+  }
+
+  @override
+  String get shareDeskNoteCheck => '執行或安裝檔案前請先核對。電腦檔案的 SHA-256 雜湊開頭與下方的字元相同。Android 檔案會在 Kryfo 第一次開啟時顯示它的 4 個字詞。';
+
+  @override
+  String get shareDeskNoCopyHead => '這台電腦還沒有安裝程式的副本';
+
+  @override
+  String get shareDeskNoCopyWin => '用安裝檔安裝時，Kryfo 會保留一份。zip 版和較舊的安裝沒有。';
+
+  @override
+  String get shareDeskNoCopyLinux => '把下載的 tar.gz 交給 install.sh 時，Kryfo 會保留一份。';
+
+  @override
+  String get shareDeskStillAndroid => '它仍然可以分發 Kryfo Android 手機版。';
+
+  @override
+  String get shareDeskGetAndroidLine => '透過 Tor 取得後，它就可以分發 Kryfo Android 手機版。';
+
+  @override
+  String get shareDeskGetAndroid => '取得 Android 版';
+
+  @override
+  String get shareDeskOtherTitle => '取得其他版本';
+
+  @override
+  String get shareDeskOtherHead => '*透過 Tor* 取得';
+
+  @override
+  String get shareDeskOtherHeadRunning => '正在*透過 Tor* 取得';
+
+  @override
+  String get shareDeskOtherLine => '來自 Kryfo 的發布頁面。每個檔案在保留前都會用 Kryfo 的檢查碼與簽署金鑰核對。';
+
+  @override
+  String get shareDeskOtherKeep => '同時你可以繼續使用 Kryfo。';
+
+  @override
+  String get shareDeskOtherTor => '只取得這個 Kryfo 版本的檔案。不會自動開始。';
+
+  @override
+  String shareDeskAlready(String size) {
+    return '已在這台電腦上 · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · 大多數手機';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · 較舊的手機';
+
+  @override
+  String get shareDeskMostHint => '較小的檔案，適合大多數手機';
+
+  @override
+  String get shareDeskOlderHint => '也適合較舊的手機，檔案較大';
+
+  @override
+  String get shareDeskChecked => '已核對';
+
+  @override
+  String get shareDeskNext => '下一個';
+
+  @override
+  String get shareDeskNotKept => '未保留';
+
+  @override
+  String get shareDeskConnecting => '正在透過 Tor 連線';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => '不是 Kryfo 簽署的，已刪除';
+
+  @override
+  String get shareDeskFetchHash => '與 Kryfo 的檢查碼不符，已刪除';
+
+  @override
+  String get shareDeskFetchSpace => '這台電腦空間不足';
+
+  @override
+  String get shareDeskFetchNet => '連線中斷了。重試即可從中斷處繼續。';
+
+  @override
+  String get shareDeskStoppedGetting => '已停止。重試即可從中斷處繼續。';
+
+  @override
+  String get shareDeskGetThem => '取得';
+
+  @override
+  String get shareDeskStopGetting => '停止取得';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '下載 $name · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => '這裡還有：';
+
+  @override
+  String get sharePageBeforeRun => '執行前';
+
+  @override
+  String get sharePageCheckPs => '在 PowerShell 中核對檔案：';
+
+  @override
+  String get sharePageCheckTerm => '在終端機中核對檔案：';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return '雜湊以 $hex 開頭。你朋友的螢幕上顯示的一樣，還有這 4 個字詞：';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows 可能會說它保護了你的電腦。請選「其他資訊」，再選「仍要執行」。';
+
+  @override
+  String get sharePageDiffStart => '開頭不一樣？不要執行。刪除它。';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return '這台電腦只有 $name。';
+  }
+
+  @override
+  String get sharePageAskAndroid => '請朋友先取得 Android 版，或用其他方式把應用程式檔案傳給你。';
+
+  @override
+  String get shareRxBadHead => '不要使用這個副本';
+
+  @override
+  String get shareRxBadLine => '現在就刪除。然後從 kryfo.app、F-Droid 或你信任的人那裡取得 Kryfo。';
+
+  @override
+  String get shareRxDelete => '刪除這個應用程式';
+
+  @override
+  String get shareRxCompareAgain => '再核對一次';
+
+  @override
+  String get shareRxRedHead => '這個副本不是由 Kryfo 簽署';
+
+  @override
+  String get shareRxRedLine => '它的 4 個字詞不是 Kryfo 的。別用。刪除它，重新取得 Kryfo。';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'Kryfo 自己的字詞是 $words，來自 F-Droid、GitHub 和 kryfo.app 的每個副本都一樣。';
+  }
+
+  @override
+  String get shareAppFile => '傳送應用程式檔案';
+
+  @override
+  String get shareWordsAskLine => '請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 張相片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 部影片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 個相片和影片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '已儲存 $saved/$total。其餘的可在檢視器中開啟後儲存。';
+  }
+
+  @override
+  String get photoQualityTitle => '相片品質';
+
+  @override
+  String get photoQualityOriginal => '原圖';
+
+  @override
+  String get photoQualityStandard => '標準';
+
+  @override
+  String get photoQualityLight => '輕量';
+
+  @override
+  String get photoQualityOriginalLine => '保留拍攝時的每個像素。位置和相機資訊照樣會被刪除。';
+
+  @override
+  String get photoQualityStandardLine => '在任何螢幕上都清晰，傳送也快。';
+
+  @override
+  String get photoQualityLightLine => '最小，適合慢速網路。';
+
+  @override
+  String get photoQualityHint => '用於你傳送的相片';
+
+  @override
+  String get photoQualitySheetLine => '相片傳送時的大小。每次傳送時都可以另選。';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '約 $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality，約 $size';
+  }
+
+  @override
+  String get voiceHowTitle => '運作方式';
+
+  @override
+  String get voiceHowWhat => '語音訊息會變成文字，就顯示在每則訊息下面。';
+
+  @override
+  String get voiceHowHere => '一切都在這支手機上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。';
+
+  @override
+  String get voiceHowHereDesk => '一切都在這台電腦上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。';
+
+  @override
+  String voiceHowSize(String size) {
+    return '語音模型 Whisper 約 $size，正因如此它才能離線聽懂多種語言。只需下載一次，除非你變更設定，否則僅在 Wi-Fi 下下載。';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '要刪除它，請點「$model」旁邊的垃圾桶。已產生的文字會保留。';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 個聊天中有 $m 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '關閉視窗時';
+
+  @override
+  String get desktopCloseKeep => '保持執行';
+
+  @override
+  String get desktopCloseQuit => '結束 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在系統匣中，訊息會繼續送達。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 會結束。再次開啟時訊息會送達。';
+
+  @override
+  String get desktopStartRowWindows => '隨 Windows 啟動 Kryfo';
+
+  @override
+  String get shareInChat => '在 Kryfo 聊天中傳送';
+
+  @override
+  String get shareInChatHint => '傳給使用最新版 Kryfo、能把它傳下去的聯絡人';
+
+  @override
+  String get shareChatLimit => '檔案最大 50 MB。只有 Kryfo 自己的應用程式檔案可以超過這個大小。';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version Android 版';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo Android 版';
+
+  @override
+  String get shareChatNeedsLatest => '需要最新版 Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name 需要最新版 Kryfo 才能收到。對方更新後再試一次。';
+  }
+
+  @override
+  String get shareChatUnknown => '對方傳訊息給你後，Kryfo 就能看到其版本';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name 傳訊息給你後，Kryfo 就能看到對方的版本。然後再試一次。';
+  }
+
+  @override
+  String get shareChatCantTake => '對方的 Kryfo 無法接收應用程式檔案';
+
+  @override
+  String get shareChatOnPhone => '在手機上開啟';
+
+  @override
+  String get shareChatNotSent => 'Kryfo 無法確認這個副本的簽署，所以它留在這裡。';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return '正在傳送 · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return '下載 · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return '空間不足。需要 $need，可用 $free。';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '它的 4 個字詞：$words';
+  }
+
+  @override
+  String get shareChatSave => '儲存';
+
+  @override
+  String get shareChatPass => '傳下去';
+
+  @override
+  String get shareChatInstallLine => '儲存的檔案可在「檔案」應用程式中安裝。';
+
+  @override
+  String get shareChatRefused => '這個檔案不是由 Kryfo 簽署的，所以 Kryfo 已將其刪除。';
+
+  @override
+  String get linkConfirmTitle => '在手機上確認';
+
+  @override
+  String get linkConfirmLine => '在手機上開啟 Kryfo。手機確認這台電腦仍已連結後，你的訊息就會從這裡送出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只連結你自己的、就在你面前的電腦。你連結的任何人都能讀取並傳送你的所有訊息。';
+
+  @override
+  String get devicesNewComputerNotice => '已連結新電腦';
+
+  @override
+  String get devicesNewComputerShade => '它可以讀取和傳送你的訊息。如果不是你的電腦，請開啟 Kryfo 將它移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已與你的裝置同步';
 }

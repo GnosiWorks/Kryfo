@@ -584,6 +584,8 @@ open class MainActivity : FlutterFragmentActivity() {
         awayChannel = BasicMessageChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/window", StringCodec.INSTANCE)
         captures.channel = BasicMessageChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/capture", StringCodec.INSTANCE)
         tools.attach(MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ToolsBridge.CHANNEL))
+        // share kryfo offline: the foss build's wi-fi and files, nothing in play
+        FlavorPlugins.add(flutterEngine)
         // a share is offered once. a screen rebuilt after the process went,
         // or opened again from recents, still carries the old one
         if (!restored && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
@@ -612,6 +614,15 @@ open class MainActivity : FlutterFragmentActivity() {
                         )
                     )
                     "photoPickerReady" -> result.success(PhotoPicker.ready(this))
+                    // a voice note recorded or played: the screen stays on
+                    "keepScreenOn" -> {
+                        if (call.arguments as? Boolean == true) {
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                        result.success(null)
+                    }
                     "openGallery" -> openGallery(result)
                     "installSource" -> result.success(installSource())
                     "askNotifications" -> {

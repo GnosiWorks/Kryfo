@@ -27,6 +27,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'desktop/desktop_mode.dart'
     show desktopLetGo, desktopWipeKeys, onDesktop, rawFiles;
 import 'dlog.dart';
+import 'share_offline/share_api.dart' show stopAllSharing;
 import 'drafts.dart' show forgetAllDrafts;
 import 'home_drafts.dart' show HomeDrafts;
 import 'share_targets.dart' show shareTargets;
@@ -90,6 +91,8 @@ Future<void> wipeHalo({
   // nobody on the everyday identity's behalf
   // the share menu's chats first: android keeps them outside the app
   await shareTargets.wiped();
+  // a share going on stops: its wi-fi and its server
+  await stopAllSharing();
   final release = releaseHandle && !sessionQuiet;
   final handleKey = session.container.key('my_handle');
   haloWiping = true;

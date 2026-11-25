@@ -142,24 +142,35 @@ extension AppStateClear on AppState {
     final now = DateTime.now().millisecondsSinceEpoch;
     final point = clearPointOf(written: written, came: arrivedAt ?? now);
     // mine go up to the newest of mine they held, by this clock alone
-    var mineUpTo = point;
-    int? mineId;
     final o = c.theirs;
-    if (o != null) {
-      final r = await d.query(
+    var r = o == null
+        ? const <Map<String, Object?>>[]
+        : await d.query(
+            'messages',
+            columns: ['id', 'written_at', 'sent_at'],
+            where:
+                "msg_uid = ? AND peer_id = ? AND group_id IS NULL AND "
+                "direction = 'out'",
+            whereArgs: [o, sender],
+            limit: 1,
+          );
+    // that row named none, or is gone here: the newest of mine they said
+    // they got, never the point, so mine they never saw stay
+    if (r.isEmpty) {
+      r = await d.query(
         'messages',
         columns: ['id', 'written_at', 'sent_at'],
         where:
-            "msg_uid = ? AND peer_id = ? AND group_id IS NULL AND "
-            "direction = 'out'",
-        whereArgs: [o, sender],
+            "peer_id = ? AND group_id IS NULL AND direction = 'out' AND "
+            'delivered = 1 AND COALESCE(written_at, sent_at) <= ?',
+        whereArgs: [sender, point],
+        orderBy: 'COALESCE(written_at, sent_at) DESC, id DESC',
         limit: 1,
       );
-      if (r.isNotEmpty) {
-        mineUpTo = rowWrittenAt(r.first);
-        mineId = r.first['id'] as int?;
-      }
     }
+    // none they got: none of mine goes
+    final mineUpTo = r.isEmpty ? -1 : rowWrittenAt(r.first);
+    final mineId = r.isEmpty ? null : r.first['id'] as int?;
     // taken with the delete or not at all: a crash between them would
     // make every later copy a no-op on a chat never cleared
     final gone = await db.clearChatUpTo(

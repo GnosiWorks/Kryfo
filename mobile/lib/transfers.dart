@@ -2,6 +2,8 @@
 // what a file on its way does and when: how fast it moves and how long it
 // has left, which files come on their own (automatic download), and the
 // files filed before their bytes, which wait for a tap or for wi-fi
+import 'dart:convert';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +13,7 @@ import 'desktop/desktop_mode.dart' show onDesktop;
 import 'voice_format.dart' show isVoiceName;
 import 'l10n/l10n.dart';
 import 'l10n/numbers.dart';
+import 'net_detail.dart' show readNetDetail;
 import 'open_file.dart' show nameSaysVideo;
 import 'widgets/media_bubbles.dart' show humanFileSize;
 import 'zip_glance.dart' show ZipGlance;
@@ -182,14 +185,37 @@ bool autoGets(Map<GetKind, AutoGet> set, GetKind? kind, bool unmetered) {
   };
 }
 
-/// wi-fi or a cable now. a test sets its own answer
+/// wi-fi or a cable now, and on a phone one android does not count as
+/// metered, with data saver off. a test sets its own answer
 Future<bool> Function() unmeteredNow = _unmetered;
 
 Future<bool> _unmetered() async {
+  if (!onDesktop) {
+    final d = await readNetDetail();
+    final u = d == null ? null : unmeteredDetail(d);
+    if (u != null) return u;
+  }
   try {
     return unmeteredIn(await Connectivity().checkConnectivity());
   } catch (_) {
     return false;
+  }
+}
+
+/// android's word on the default network (NetWatch): wi-fi or a cable
+/// that android does not count as metered (a phone's hotspot, a wi-fi the
+/// person marked metered), with data saver off. null when it does not say
+bool? unmeteredDetail(String json) {
+  try {
+    final m = jsonDecode(json);
+    if (m is! Map) return null;
+    if (m['on'] != true) return false;
+    final metered = m['metered'];
+    if (metered is! bool) return null;
+    if (metered || m['saver'] == true) return false;
+    return m['kind'] == 'wifi' || m['kind'] == 'ethernet';
+  } catch (_) {
+    return null;
   }
 }
 
@@ -227,20 +253,29 @@ class FileWait {
   final double share;
   // a zip's contents as its sender read them, shown before it comes
   final ZipGlance? glance;
+  // kryfo's own app file (share_offline/app_file.dart): its own card
+  final bool app;
+  // the last try found the phone too full for it
+  final bool full;
   const FileWait({
     required this.size,
     required this.state,
     required this.rule,
     this.share = 0,
     this.glance,
+    this.app = false,
+    this.full = false,
   });
 
-  FileWait copyWith({WaitState? state, double? share}) => FileWait(
+  FileWait copyWith({WaitState? state, double? share, bool? full}) => FileWait(
     size: size,
     state: state ?? this.state,
     rule: rule,
     share: share ?? this.share,
     glance: glance,
+    app: app,
+    // a new try starts with room until it finds none
+    full: full ?? (state == WaitState.coming ? false : this.full),
   );
 }
 

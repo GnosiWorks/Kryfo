@@ -59,27 +59,8 @@ func servicesTorClient() (*http.Client, error) {
 // the client of [lane] whose circuits go under the socks name [name]
 func servicesTorClientAs(lane, name string) (*http.Client, error) {
 	// kept beside the route's clients, so a mode switch or a new tor drops
-	// it with them
-	key := "tor:" + lane
-	cachedNostrClientMu.Lock()
-	defer cachedNostrClientMu.Unlock()
-	if c := cachedNostrClients[key]; c != nil {
-		return c, nil
-	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil {
-		return nil, fmt.Errorf("tor not started")
-	}
-	d, err := torDialerAs(context.Background(), t, name)
-	if err != nil {
-		return nil, fmt.Errorf("tor dialer: %v", err)
-	}
-	// as every lane's over tor: no redirect is followed
-	c := torLaneClient(torDialCtx(d))
-	cachedNostrClients[key] = c
-	return c, nil
+	// it with them. as every lane's over tor: no redirect is followed
+	return cachedTorClient("tor:"+lane, "", func() string { return name })
 }
 
 // the registry's client on the route: [of]'s tor client on private, and

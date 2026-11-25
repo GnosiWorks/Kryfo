@@ -57,6 +57,7 @@ import '../file_kind.dart'
         knownInstaller,
         readFileFactsFresh;
 import '../file_save.dart' show saveReceivedFile;
+import '../media_save_set.dart' show MediaOut, saveMediaSet;
 import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
 import '../widgets/send_sheet.dart';
@@ -2901,9 +2902,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       for (final run in r.runs) {
         if (!mounted || lockState.locked) break;
         if (run.media) {
-          final items = await readGalleryPicks([
-            for (final m in run.picks) m.source as XFile? ?? XFile(m.path),
-          ], spoilers: r.spoilers);
+          final items = await readGalleryPicks(
+            [for (final m in run.picks) m.source as XFile? ?? XFile(m.path)],
+            spoilers: r.spoilers,
+            quality: r.quality,
+          );
           try {
             if (items.isEmpty || !mounted) break;
             await _sendPicked(MediaSendResult(items: items, caption: caption));
@@ -4565,10 +4568,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
-    // a photo or video saved to the device as the viewer saves it
-    final mediaSave = kept || shareOn == null || !_isMedia(shareOn)
+    // a photo or video saved to the device as the viewer saves it. an
+    // album saves all of its own
+    final mediaSave = kept
         ? null
-        : _mediaSave(shareOn);
+        : (album == null ? null : _albumSave(album)) ??
+              (shareOn == null || !_isMedia(shareOn)
+                  ? null
+                  : _mediaSave(shareOn));
     // a gif, anyone's, can be kept in the favourites, never one under the
     // group's rules
     final gifPath = shareOn?.mediaPath;
@@ -4705,7 +4712,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing a room keeps leaves it. a
+        // in an album, all of it. nothing a room keeps leaves it. a
         // photo or video goes as the viewer saves it
         onTap: mediaSave != null
             ? () {
@@ -5220,9 +5227,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   // a photo or video saved to the device, from the viewer or a long press:
   // only one the viewer shows, under its rules (viewer_rules.dart)
-  VoidCallback? _mediaSave(_GMsg x) {
+  MediaOut? _mediaOut(_GMsg x) {
     if (!_swipes(x) || _blocked.contains(x.sender)) return null;
-    final out = mediaSaveOf(
+    return mediaSaveOf(
       mediaPath: x.mediaPath,
       filePath: x.filePath,
       fileName: x.fileName,
@@ -5233,6 +5240,20 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       spoiler: x.spoiler,
       hidden: session.isHidden(widget.groupId),
     );
+  }
+
+  // an album saves every photo and video in it that may leave
+  VoidCallback? _albumSave(AlbumRun<_GMsg> album) {
+    final outs = [
+      for (final x in album.present)
+        if (_isMedia(x)) ?_mediaOut(x),
+    ];
+    if (outs.length < 2) return null;
+    return () => saveMediaSet(context, outs);
+  }
+
+  VoidCallback? _mediaSave(_GMsg x) {
+    final out = _mediaOut(x);
     if (out == null) return null;
     return () => saveReceivedFile(context, out.path, out.name);
   }
@@ -7893,47 +7914,59 @@ class _GroupBubble extends StatelessWidget {
                                                       const EdgeInsets.symmetric(
                                                         vertical: 2,
                                                       ),
-                                                  child: VoiceMakingBubble(
-                                                    progress: m.making!,
-                                                    isOut: isOut,
+                                                  child: Align(
+                                                    alignment:
+                                                        AlignmentDirectional
+                                                            .centerStart,
+                                                    child: VoiceMakingBubble(
+                                                      progress: m.making!,
+                                                      isOut: isOut,
+                                                    ),
                                                   ),
                                                 )
                                               else if (isVoiceName(
                                                     m.fileName,
                                                   ) &&
                                                   m.filePath != null)
+                                                // at the start under a wider
+                                                // quote or name
                                                 Padding(
                                                   padding:
                                                       const EdgeInsets.symmetric(
                                                         vertical: 2,
                                                       ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      VoiceBubble(
-                                                        key: ValueKey(
-                                                          'gvb_${m.msgUid ?? m.filePath}',
-                                                        ),
-                                                        path: m.filePath!,
-                                                        isOut: isOut,
-                                                        disguised:
-                                                            m.voiceDisguised,
-                                                        onPlay: onAct,
-                                                        playKey:
+                                                  child: Align(
+                                                    alignment:
+                                                        AlignmentDirectional
+                                                            .centerStart,
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        VoiceBubble(
+                                                          key: ValueKey(
                                                             'gvb_${m.msgUid ?? m.filePath}',
-                                                        next: voiceAfter,
-                                                      ),
-                                                      VoiceTranscript(
-                                                        chat: transcripts,
-                                                        uid: m.msgUid,
-                                                        path: m.filePath!,
-                                                        isOut: isOut,
-                                                      ),
-                                                    ],
+                                                          ),
+                                                          path: m.filePath!,
+                                                          isOut: isOut,
+                                                          disguised:
+                                                              m.voiceDisguised,
+                                                          onPlay: onAct,
+                                                          playKey:
+                                                              'gvb_${m.msgUid ?? m.filePath}',
+                                                          next: voiceAfter,
+                                                        ),
+                                                        VoiceTranscript(
+                                                          chat: transcripts,
+                                                          uid: m.msgUid,
+                                                          path: m.filePath!,
+                                                          isOut: isOut,
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
                                                 )
                                               else if (m.filePath != null &&

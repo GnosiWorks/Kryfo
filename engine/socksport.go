@@ -60,22 +60,19 @@ func dropSocksPin(why string) {
 // where tor's socks listener is, for dialers. bine's Dialer asks tor over the
 // shared control connection and re-enables the network on the way (see
 // control_events.go). the pin answers without asking tor at all. when tor
-// chose the port itself it is asked once, over the engine's own connection
-// and under its deadline, and remembered until the next client reset.
+// chose the port itself it is asked over the engine's own connection and
+// under its deadline, and remembered until the next client reset. the ask
+// runs with no lock held: a reset (a mode switch on the ui thread) never
+// waits on the control port. a reset during an ask makes its answer stale:
+// it is handed out once and not kept
 var (
 	socksAddrMu     sync.Mutex
 	socksAddrCached string
+	socksAddrGen    uint64
 )
 
-func socksAddr(t *tor.Tor) (string, error) {
-	if p := socksPin(); p != 0 {
-		return fmt.Sprintf("127.0.0.1:%d", p), nil
-	}
-	socksAddrMu.Lock()
-	defer socksAddrMu.Unlock()
-	if socksAddrCached != "" {
-		return socksAddrCached, nil
-	}
+// tor's word on its socks listener. a var for the tests
+var socksAsk = func(t *tor.Tor) (string, error) {
 	var kv []*control.KeyVal
 	err := ctrlDo(t, "GETINFO net/listeners/socks", func(c *control.Conn) error {
 		var e error
@@ -88,15 +85,36 @@ func socksAddr(t *tor.Tor) (string, error) {
 	if len(kv) == 0 || kv[0].Val == "" {
 		return "", fmt.Errorf("tor has no socks listener")
 	}
-	a := strings.Trim(strings.Fields(kv[0].Val)[0], "\"")
-	socksAddrCached = a
-	log.Printf("halo: socks listener at %s", a)
+	return strings.Trim(strings.Fields(kv[0].Val)[0], "\""), nil
+}
+
+func socksAddr(t *tor.Tor) (string, error) {
+	if p := socksPin(); p != 0 {
+		return fmt.Sprintf("127.0.0.1:%d", p), nil
+	}
+	socksAddrMu.Lock()
+	a, gen := socksAddrCached, socksAddrGen
+	socksAddrMu.Unlock()
+	if a != "" {
+		return a, nil
+	}
+	a, err := socksAsk(t)
+	if err != nil {
+		return "", err
+	}
+	socksAddrMu.Lock()
+	if gen == socksAddrGen && socksAddrCached == "" {
+		socksAddrCached = a
+		log.Printf("halo: socks listener at %s", a)
+	}
+	socksAddrMu.Unlock()
 	return a, nil
 }
 
 func dropSocksAddr() {
 	socksAddrMu.Lock()
 	socksAddrCached = ""
+	socksAddrGen++
 	socksAddrMu.Unlock()
 }
 

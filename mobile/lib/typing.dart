@@ -5,14 +5,16 @@
 // a relay, the outbox or a first-contact address. nothing about it is
 // written to disk on either phone
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'container.dart';
-import 'desktop/desktop_mode.dart' show shotsHonouredHere;
+import 'desktop/desktop_mode.dart' show onDesktop, shotsHonouredHere;
 import 'devices/device_state.dart' show linkedDevicesOn;
 import 'router.dart' show RouteTo;
+import 'store.dart' show kPlayBuild;
 
 /// the envelope's word for a typing frame, and for what a phone understands
 const kTypingWire = 'ty';
@@ -36,10 +38,25 @@ const kCapGroupPhoto = 'gp';
 // 'cc': it takes a clear for both of a 1:1 chat (clear_chat.dart)
 const kCapClear = 'cc';
 
+// 'ak': it takes kryfo's own app file in a 1:1 chat, past the files
+// limit, and checks its signature before it offers it
+// (share_offline/app_file.dart). never in [kMyCaps]: only a build that can
+// check and keep the file says it, through [myCaps]
+const kCapAppFile = 'ak';
+
+/// this build takes the app file: android, not play, not a computer
+bool takesAppFiles = Platform.isAndroid && !kPlayBuild && !onDesktop;
+
+// 'an': it knows the app file and never takes it (play, a computer). told
+// apart from an older kryfo, which says neither word. never in [kMyCaps]
+const kCapNoAppFile = 'an';
+
 /// the word of a phone that reads device lists and per-device copies
 /// (linked devices). never in [kMyCaps]: [myCaps] adds it with the switch on
 const kCapDevices = 'dv';
 const kKnownCaps = {
+  kCapAppFile,
+  kCapNoAppFile,
   kCapTyping,
   kCapGroupShots,
   kCapDrops,
@@ -99,10 +116,14 @@ List<String> get myGroupCaps => shotsHonouredHere
           if (c != kCapGroupShots) c,
       ];
 
-/// this app's list as a 1:1 frame carries it: [myGroupCaps], and with the
-/// linked devices switch on [kCapDevices]
-List<String> get myCaps =>
-    linkedDevicesOn ? [...myGroupCaps, kCapDevices] : myGroupCaps;
+/// this app's list as a 1:1 frame carries it: [myGroupCaps], with the
+/// linked devices switch on [kCapDevices], and [kCapAppFile] where the app
+/// file is taken, else [kCapNoAppFile]
+List<String> get myCaps => [
+  ...myGroupCaps,
+  if (linkedDevicesOn) kCapDevices,
+  takesAppFiles ? kCapAppFile : kCapNoAppFile,
+];
 
 /// the capability list as the wire has it: the names this build knows,
 /// null when there is none or it is no list of names

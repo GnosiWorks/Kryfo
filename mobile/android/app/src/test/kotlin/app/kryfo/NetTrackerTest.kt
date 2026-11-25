@@ -77,4 +77,16 @@ class NetTrackerTest {
         n.lost("wifi2")
         assertEquals(listOf("wifi-2", "cell-3"), seen)
     }
+
+    // data saver turned on: no callback, the same network said again with
+    // its new word, and the same word twice is said once
+    @Test
+    fun againSaysANewWordOfTheSameNetwork() {
+        val n = tracker(true)
+        n.changed("wifi", "wifi-up")
+        caps["wifi"] = "wifi-saver"
+        n.again()
+        n.again()
+        assertEquals(listOf("wifi-up", "wifi-saver"), seen)
+    }
 }

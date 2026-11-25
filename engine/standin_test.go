@@ -77,6 +77,9 @@ type relayStandIn struct {
 	resent    int // stored events sent in answer to a req
 	resentB   int
 	keep      bool // keeps what is published, as a real relay does
+	// hands what is published to the subscriptions open on it, as a real
+	// relay does
+	relayOut bool
 	// before the websocket upgrade is answered: the tls round trip a ws://
 	// stand-in does not have
 	upgradeDelay time.Duration
@@ -278,7 +281,11 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 				s.accepted++
 			}
 			okDelay := s.okDelay
+			out := s.relayOut && refuse == ""
 			s.mu.Unlock()
+			if out {
+				s.fanOut(e.Event)
+			}
 			if okDelay > 0 {
 				time.Sleep(okDelay)
 			}
@@ -295,6 +302,13 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 func (s *relayStandIn) pushLive(ev nostr.Event) {
 	s.mu.Lock()
 	s.events = append(s.events, ev)
+	s.mu.Unlock()
+	s.fanOut(ev)
+}
+
+// ev to every open subscription it matches
+func (s *relayStandIn) fanOut(ev nostr.Event) {
+	s.mu.Lock()
 	type target struct {
 		conn *ws.Conn
 		sid  string

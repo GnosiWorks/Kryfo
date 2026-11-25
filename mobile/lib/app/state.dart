@@ -389,6 +389,10 @@ class AppState extends ChangeNotifier {
   // would show
   int _quietSince = 0;
   int _quietJobs = 0;
+  // tor's counts and its last reconnect as they stood when the decoy
+  // opened: it shows only what came after
+  Map<String, dynamic> _quietTor = const {};
+  String _quietReconnect = '';
 
   // when an arrival was last sealed for the hidden chats, in this process
   int _lastSealAt = 0;

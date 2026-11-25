@@ -1095,6 +1095,8 @@ extension AppStateArrivals on AppState {
     String? mediaPath;
     String? filePath;
     var unsaved = false;
+    // the app file, which only a phone keeps: a linked computer points there
+    var onPhone = false;
     final fileName = env.fileName;
     // dedup comes before anything is written, so a uid this phone holds or
     // is filing right now never touches a file. the db check alone races
@@ -1315,6 +1317,11 @@ extension AppStateArrivals on AppState {
         }
         if (got.isEmpty) {
           unsaved = true;
+          onPhone =
+              onDesktop &&
+              !isGroup &&
+              env.drop!.whole &&
+              isAppFileName(env.fileName);
         } else if (fileName != null) {
           filePath = got;
         } else {
@@ -1349,7 +1356,7 @@ extension AppStateArrivals on AppState {
     final bodyText = unsaved
         ? [
             env.message,
-            l10n.appAnAttachmentCouldNotShown,
+            onPhone ? l10n.shareChatOnPhone : l10n.appAnAttachmentCouldNotShown,
           ].where((s) => s.trim().isNotEmpty).join('\n')
         : env.message;
     // a sticker is a message of its own: a frame with media, a file or a

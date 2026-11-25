@@ -85,6 +85,7 @@ Future<void> bootDevices() async {
   }
   // and its start check reads from here on
   _devicesBooted = true;
+  unawaited(notesSyncedRead());
 }
 
 @visibleForTesting

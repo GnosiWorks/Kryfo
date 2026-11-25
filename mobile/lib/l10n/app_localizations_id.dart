@@ -8786,7 +8786,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get translateMyLanguages => 'Bahasa yang kubaca';
 
   @override
-  String get translateMyLanguagesHint => 'Pesan dalam bahasa ini tidak ditawarkan untuk diterjemahkan. Bahasa aplikasi selalu termasuk.';
+  String get translateMyLanguagesHint => 'Pesan dalam bahasa ini tidak ditawarkan untuk diterjemahkan.';
 
   @override
   String get translateInto => 'Terjemahkan ke';
@@ -9769,9 +9769,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get desktopRunSection => 'Di komputer ini';
 
   @override
-  String get desktopTrayRow => 'Tetap berjalan di area notifikasi';
-
-  @override
   String get desktopTrayHint => 'Pesan terus masuk meski jendela ditutup.';
 
   @override
@@ -10374,6 +10371,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Menunggu Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'Ketuk untuk mengambilnya';
 
   @override
@@ -10918,9 +10920,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get notesDropToKeep => 'Lepaskan di sini untuk menyimpannya';
 
   @override
-  String get notesOnAllDevices => 'Di semua perangkatmu';
-
-  @override
   String get notesKeepAnything => 'Simpan tulisan, foto, dan file di sini. Semuanya muncul di semua perangkatmu.';
 
   @override
@@ -11072,6 +11071,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get translateWaitsWifiShort => 'Menunggu Wi-Fi';
 
   @override
+  String get translateWaitingTor => 'Menunggu Tor';
+
+  @override
+  String get translateStalled => 'Tidak ada yang masuk selama satu menit. Masih mencoba.';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return 'Pesan diterjemahkan di ponsel ini dan tidak pernah keluar darinya. Untuk itu perlu paket bahasa $language dan $other, total sekitar $size, diunduh sekali lewat Tor.';
   }
@@ -11152,6 +11157,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String devicesManyAnswersLine(String name, String count) {
     return '$name mencoba mengirim lebih dari $count balasan dalam satu jam. Kalau itu bukan kamu, hapus perangkat itu.';
+  }
+
+  @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name mencoba menghapus lebih dari $count pesanmu dalam satu jam. Kalau itu bukan kamu, hapus perangkat itu.';
   }
 
   @override
@@ -11958,4 +11968,1053 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsBlockAiLineDesk => 'Mencegah tangkapan dan rekaman layar jendela Kryfo, dan menjauhkannya dari Windows Recall.';
+
+  @override
+  String get shareOfflineRow => 'Bagikan Kryfo secara offline';
+
+  @override
+  String get shareOfflineRowHint => 'Tanpa internet';
+
+  @override
+  String get shareNoKryfoYet => 'Mereka belum punya Kryfo?';
+
+  @override
+  String get shareGiveOffline => 'Berikan secara offline, dari ponsel ke ponsel';
+
+  @override
+  String get sharePickTitle => 'Bagikan Kryfo';
+
+  @override
+  String get sharePickHead => 'Tidak ada internet?\n*Teruskan saja.*';
+
+  @override
+  String get sharePickLine => 'Berikan Kryfo ke orang di sebelahmu. Tanpa toko aplikasi, tanpa internet, tanpa perantara.';
+
+  @override
+  String get shareHow => 'Cara';
+
+  @override
+  String get sharePhoneToPhone => 'Dari ponsel ke ponsel';
+
+  @override
+  String get shareBest => 'Terbaik';
+
+  @override
+  String get sharePhoneHint => 'Ponselmu membuat Wi-Fi kecil. Mereka memindai, lalu mengunduh.';
+
+  @override
+  String get sharePhoneHintOwn => 'Nyalakan hotspot-mu. Mereka memindai, lalu mengunduh.';
+
+  @override
+  String get shareSendFileHint => 'Quick Share, Bluetooth, atau aplikasi apa pun';
+
+  @override
+  String get shareUsb => 'Simpan ke flashdisk USB atau kartu SD';
+
+  @override
+  String get shareUsbHint => 'Untuk orang yang kamu temui nanti';
+
+  @override
+  String get shareYourWords => '4 kata Kryfo-mu';
+
+  @override
+  String get shareTheirsShowSame => 'Kryfo mereka menampilkan 4 kata yang sama setelah terpasang.';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo $version · $size · untuk ponsel Android. iPhone hanya bisa memasang dari App Store.';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '$mbString MB';
+  }
+
+  @override
+  String get shareStepOneTheirs => 'Langkah 1 dari 2 · ponsel mereka';
+
+  @override
+  String get shareMakingWifi => 'Membuat Wi-Fi kecil';
+
+  @override
+  String get shareMakingWifiLine => 'Hanya untuk ponsel ini dan ponsel mereka. Beberapa detik.';
+
+  @override
+  String get shareScanToJoin => 'Pindai untuk masuk ke Wi-Fi-ku';
+
+  @override
+  String get shareQrJoinLabel => 'Kode QR untuk masuk ke Wi-Fi';
+
+  @override
+  String get shareNetwork => 'Jaringan';
+
+  @override
+  String get sharePassword => 'Kata sandi';
+
+  @override
+  String get shareOnlyTheseTwo => 'Hanya untuk ponsel ini dan ponsel mereka. Tidak terhubung ke internet.';
+
+  @override
+  String get shareLeftWifi => 'Ponselmu keluar dari Wi-Fi-nya sendiri untuk ini. Kryfo memakai data seluler sampai kamu berhenti berbagi.';
+
+  @override
+  String get shareTheyreConnected => 'Mereka sudah terhubung';
+
+  @override
+  String get shareStepOneHotspot => 'Langkah 1 dari 2 · hotspot-mu';
+
+  @override
+  String get shareTurnOnHotspot => 'Nyalakan hotspot-mu';
+
+  @override
+  String get shareOwnLine => 'Di versi Android ini, Kryfo tidak bisa membuat Wi-Fi sendiri. Cukup satu tombol di pengaturan.';
+
+  @override
+  String get shareOpenHotspotSettings => 'Buka pengaturan hotspot';
+
+  @override
+  String get shareOwnStep2 => 'Nyalakan hotspot Wi-Fi';
+
+  @override
+  String get shareOwnStep3 => 'Kembali ke Kryfo';
+
+  @override
+  String get shareHotspotOn => 'Hotspot-mu menyala';
+
+  @override
+  String get shareWaitingHotspot => 'Menunggu hotspot-mu';
+
+  @override
+  String get shareOwnJoinLine => 'Mereka masuk dari pengaturan Wi-Fi mereka, dengan nama dan kata sandi yang tampil di pengaturanmu. Jika data selulermu menyala, mereka bisa memakainya selama terhubung.';
+
+  @override
+  String get shareStepTwo => 'Langkah 2 dari 2 · kamera mereka';
+
+  @override
+  String get shareScanToDownload => 'Pindai untuk mengunduh';
+
+  @override
+  String get shareQrPageLabel => 'Kode QR untuk mengunduh Kryfo';
+
+  @override
+  String shareOrOpen(String link) {
+    return 'Atau buka $link';
+  }
+
+  @override
+  String get shareWhileOpen => 'Kode ini berlaku selama layar ini terbuka.';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'unduhan selesai',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Mengunduh · $doneString dari $totalString MB';
+  }
+
+  @override
+  String get shareReadyNext => 'Siap untuk orang berikutnya';
+
+  @override
+  String get shareWaitingThem => 'Menunggu mereka';
+
+  @override
+  String get shareTheirsWillShow => 'Kryfo mereka akan menampilkan';
+
+  @override
+  String get shareCheckTogether => 'Cek bersama';
+
+  @override
+  String get shareKeepOpen => 'Biarkan layar ini terbuka sampai mereka selesai.';
+
+  @override
+  String get shareStop => 'Berhenti berbagi';
+
+  @override
+  String get shareCheckTitle => 'Cek 4 kata';
+
+  @override
+  String get shareSameWords => '*4 kata* yang sama?';
+
+  @override
+  String get shareSameOk => '4 kata ini membantumu melihat jika ada yang tertukar. Untuk memastikan salinannya asli, bagikan lewat Wi-Fi milikmu sendiri atau kabel.';
+
+  @override
+  String get shareSameBad => 'Kata berbeda: minta mereka tidak memakainya dan menghapusnya.';
+
+  @override
+  String get shareBackToSharing => 'Kembali berbagi';
+
+  @override
+  String get shareDoneHead => 'Kryfo *sudah diteruskan*';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString orang mendapatkannya darimu.',
+    );
+    return '$_temp0 Minta mereka mengecek 4 kata sebelum memakainya.';
+  }
+
+  @override
+  String get shareDoneOwn => 'Berbagi sudah mati. Hotspot-mu masih menyala, matikan saat kamu selesai.';
+
+  @override
+  String get shareNothingKept => 'Tidak ada yang disimpan tentang siapa yang mengunduh.';
+
+  @override
+  String get shareWifiOffKept => 'Wi-Fi kecil sudah mati lagi. Tidak ada yang disimpan tentang siapa yang mengunduh.';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return 'Punya mereka juga harus menampilkan Kryfo $version. Versi lebih lama? Minta mereka menghapusnya.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'Salinan ini Kryfo $version. Layar temanmu harus menampilkan versi yang sama.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'Ini Kryfo $version. Saat pertama dibuka, ia menampilkan versi yang sama.';
+  }
+
+  @override
+  String get sharePageAfter => 'Setelah memasang, hapus file yang diunduh dan lupakan Wi-Fi ini.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Belum dicocokkan dengan rilis resmi. Kryfo mengeceknya begitu Tor tersambung.';
+
+  @override
+  String get shareDeskOwnOther => 'Tidak cocok dengan rilis resmi, jadi Kryfo tidak membagikannya.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo hanya membagikan penginstal yang sudah dicek';
+
+  @override
+  String get shareWifiOffKryfoKept => 'Wi-Fi kecil sudah mati lagi. Kryfo tidak menyimpan apa pun tentang siapa yang mengunduh.';
+
+  @override
+  String get shareShowMyQr => 'Tampilkan QR-ku untuk menambahkanku';
+
+  @override
+  String get shareStopped => 'Berbagi dihentikan';
+
+  @override
+  String get shareStoppedZero => 'Tidak ada yang mengunduh kali ini. Wi-Fi kecil sudah mati lagi.';
+
+  @override
+  String get shareStoppedZeroOwn => 'Tidak ada yang mengunduh kali ini. Hotspot-mu masih menyala, matikan di pengaturan kapan saja.';
+
+  @override
+  String get shareStoppedLeft => 'Kamu meninggalkan layar berbagi, jadi Kryfo berhenti berbagi. Unduhan yang sedang berjalan mendapat 2 menit untuk selesai.';
+
+  @override
+  String get shareStoppedLock => 'Kryfo terkunci, jadi berbagi berhenti. Unduhan yang sedang berjalan mendapat 2 menit untuk selesai.';
+
+  @override
+  String get shareStoppedGuess => 'Seseorang mencoba terlalu banyak tautan yang salah, jadi Kryfo berhenti demi keamanan. Mulai lagi untuk kode baru.';
+
+  @override
+  String get shareStartAgain => 'Mulai lagi';
+
+  @override
+  String get shareFailedHead => 'Ponselmu tidak menyalakan Wi-Fi';
+
+  @override
+  String get shareFailedLine => 'Ini terjadi saat hotspot-mu atau berbagi Wi-Fi lain sudah menyala. Matikan, lalu coba lagi.';
+
+  @override
+  String get shareFileInstead => 'Kirim file aplikasi saja';
+
+  @override
+  String shareSignedSize(String size) {
+    return '$size · ditandatangani Kryfo';
+  }
+
+  @override
+  String get shareFileLine => 'Quick Share dan Bluetooth bisa tanpa internet. Setelah mereka memasangnya, cek 4 kata bersama.';
+
+  @override
+  String get shareChooseApp => 'Pilih aplikasi';
+
+  @override
+  String get shareUsbLine => 'Colokkan flashdisk atau masukkan kartu, lalu pilih. Kryfo menyimpan file aplikasi dan catatan singkat berisi 4 kata.';
+
+  @override
+  String get shareUsbNoteHint => '4 kata dan cara mengeceknya';
+
+  @override
+  String get shareChooseWhere => 'Pilih tempat';
+
+  @override
+  String get shareUsbPlace => 'flashdisk atau kartu';
+
+  @override
+  String get shareSaveToUsb => 'Simpan ke USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return 'Menyalin Kryfo ke $place';
+  }
+
+  @override
+  String get shareKeepPlugged => 'Biarkan tercolok sampai selesai.';
+
+  @override
+  String shareSavedTo(String place) {
+    return 'Tersimpan di *$place*';
+  }
+
+  @override
+  String get shareSavedLater => 'Untuk yang menerimanya nanti: pasang aplikasinya, lalu cek apakah 4 katanya sama dengan catatan.';
+
+  @override
+  String shareNoSpace(String place) {
+    return 'Ruang tidak cukup di $place';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'Kryfo butuh $need di sana. Tersisa $free.';
+  }
+
+  @override
+  String get shareSaveFailed => 'Kryfo tidak bisa menyimpan di sana';
+
+  @override
+  String get shareSaveFailedLine => 'Mungkin flashdisk atau kartu tercabut. Coba lagi, atau pilih tempat lain.';
+
+  @override
+  String get shareChooseAnother => 'Pilih tempat lain';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo $version untuk Android';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return 'Pasang $file, lalu buka. Kryfo menampilkan 4 kata saat pertama dibuka. Harus begini:';
+  }
+
+  @override
+  String get shareNoteSame => 'Setiap salinan dari F-Droid, GitHub, dan kryfo.app menampilkan kata yang sama. Kata berbeda? Jangan pakai. Hapus.';
+
+  @override
+  String shareWordsSaid(String words) {
+    return '4 kata: $words';
+  }
+
+  @override
+  String get sharePageFriend => 'Seseorang membagikan Kryfo kepadamu. Tanpa internet.';
+
+  @override
+  String sharePageDownload(String size) {
+    return 'Unduh Kryfo · $size';
+  }
+
+  @override
+  String sharePageOlder(String size) {
+    return 'Untuk ponsel lama · $size';
+  }
+
+  @override
+  String get sharePageForAndroid => 'Untuk ponsel Android';
+
+  @override
+  String get sharePageForAndroidNewer => 'Untuk ponsel Android. File ini untuk ponsel yang lebih baru. Jika ponsel lama bilang “Aplikasi tidak terpasang”, ambil Kryfo nanti dari kryfo.app atau F-Droid.';
+
+  @override
+  String get sharePageThen => 'Lalu';
+
+  @override
+  String get sharePageStep1 => 'Jika browser bertanya, ketuk Simpan';
+
+  @override
+  String get sharePageStep2 => 'Buka file dan izinkan pemasangan dari browser ini';
+
+  @override
+  String get sharePageStep3 => 'Buka Kryfo dan cek 4 kata dengan orang yang berbagi';
+
+  @override
+  String get sharePageWordsLabel => 'Kryfo orang yang berbagi menampilkan 4 kata ini';
+
+  @override
+  String get sharePageWordsLine => 'Kryfo menampilkannya saat pertama kamu buka. Kata berbeda? Jangan pakai. Hapus.';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return 'Punya AppVerifier? Sidik jarinya diawali $start dan diakhiri $end.';
+  }
+
+  @override
+  String get sharePageIosA => 'Halaman ini berisi Kryfo untuk ponsel Android.';
+
+  @override
+  String get sharePageIosB => 'iPhone hanya bisa memasang aplikasi dari App Store.';
+
+  @override
+  String get shareRxIsReal => 'Apakah ini Kryfo yang asli?';
+
+  @override
+  String get shareRxCompare => 'Bandingkan *4 kata* ini';
+
+  @override
+  String get shareRxLine => 'Orang yang berbagi melihat 4 kata yang sama. Kata-kata ini membantumu melihat jika ada yang tertukar. Untuk memastikan salinannya asli, ambil lewat Wi-Fi milik temanmu sendiri atau kabel.';
+
+  @override
+  String get shareRxSigned => 'Kata yang sama di setiap salinan Android dari F-Droid, GitHub, dan kryfo.app';
+
+  @override
+  String get shareRxDifferent => 'Kata berbeda? Jangan pakai. Hapus dan ambil Kryfo lagi.';
+
+  @override
+  String get shareRxTheyDont => 'Tidak cocok';
+
+  @override
+  String get shareRxTheyMatch => 'Cocok';
+
+  @override
+  String get shareRxWelcome => 'Selamat datang di *Kryfo*';
+
+  @override
+  String get shareRxWelcomeLine => 'Katanya cocok. Ayo atur.';
+
+  @override
+  String get shareRxSetUp => 'Atur Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => 'Berikan secara offline, dari komputer ini';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo untuk Windows';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo untuk Linux';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo untuk ponsel Android';
+
+  @override
+  String get shareDeskPickLine => 'Berikan Kryfo ke orang di dekatmu, langsung dari komputer ini. Tanpa toko aplikasi, tanpa perantara.';
+
+  @override
+  String get shareDeskSmallWifi => 'Buat Wi-Fi kecil';
+
+  @override
+  String get shareDeskSmallHintWin => 'Hanya untuk komputer ini dan milik mereka, cara paling aman di tempat umum. Kalau Windows tidak bisa, kami buka pengaturan hotspot-nya.';
+
+  @override
+  String get shareDeskSmallHintLinux => 'Hanya untuk komputer ini dan milik mereka, cara paling aman di tempat umum.';
+
+  @override
+  String get shareDeskLan => 'Di Wi-Fi atau jaringan ini';
+
+  @override
+  String get shareDeskLanHint => 'Untuk komputer lain. Mereka membuka tautan, lalu mengunduh.';
+
+  @override
+  String get shareDeskLanPhones => 'Ponsel Android mendapatkannya dari Wi-Fi kecil atau flashdisk USB, jadi tak ada orang di jaringan ini yang bisa menukar file-nya.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Ponsel Android mendapatkannya dari flashdisk USB, jadi tak ada orang di jaringan ini yang bisa menukar file-nya.';
+
+  @override
+  String get sharePageAndroidLan => 'Komputer ini memberikan Kryfo untuk Android hanya lewat Wi-Fi miliknya sendiri atau flashdisk USB, jadi tak ada orang di jaringan bersama yang bisa menukar file-nya. Minta salah satunya ke temanmu.';
+
+  @override
+  String get shareDeskReplaceHead => 'Ganti file dengan nama yang sama?';
+
+  @override
+  String get shareDeskReplaceLine => 'Folder ini sudah punya file dengan nama-nama ini. Salinan dari Kryfo akan menggantikannya.';
+
+  @override
+  String get shareDeskReplace => 'Ganti';
+
+  @override
+  String get shareDeskUsb => 'Simpan ke flashdisk USB atau folder';
+
+  @override
+  String get shareDeskWhat => 'Yang dibagikan komputer ini';
+
+  @override
+  String get shareDeskReady => 'Siap';
+
+  @override
+  String get shareDeskNoCopy => 'Belum ada salinan penginstalnya di komputer ini';
+
+  @override
+  String get shareDeskAndroidRow => 'Ponsel Android';
+
+  @override
+  String get shareDeskAndroidGet => 'Belum ada di komputer ini. Ambil sekali, lewat Tor.';
+
+  @override
+  String get shareDeskMakingLine => 'Hanya untuk komputer ini dan ponsel mereka. Beberapa detik.';
+
+  @override
+  String get shareDeskOnlyTwo => 'Hanya untuk komputer ini dan ponsel mereka. Tidak terhubung ke internet.';
+
+  @override
+  String get shareDeskOnlineLine => 'Hanya untuk komputer ini dan ponsel mereka. Selama tersambung, mereka bisa memakai internet komputer ini.';
+
+  @override
+  String get shareDeskLeftWifi => 'Komputer ini keluar dari Wi-Fi-nya sendiri untuk ini. Ia tersambung lagi saat kamu berhenti berbagi.';
+
+  @override
+  String get shareDeskStepWin => 'Langkah 1 dari 2 · hotspot Windows';
+
+  @override
+  String get shareDeskTurnOnWin => 'Nyalakan Hotspot seluler di Windows';
+
+  @override
+  String get shareDeskWinLine => 'Wi-Fi komputer ini tidak bisa membuatnya untuk Kryfo. Windows bisa, dengan satu tombol.';
+
+  @override
+  String get shareDeskWinStep2 => 'Nyalakan Hotspot seluler';
+
+  @override
+  String get shareDeskWinOn => 'Hotspot seluler menyala';
+
+  @override
+  String get shareDeskWinWaiting => 'Menunggu Hotspot seluler';
+
+  @override
+  String get shareDeskWinJoin => 'Mereka tersambung dengan nama dan kata sandi yang ditampilkan Windows di sana. Kalau komputer ini online, mereka bisa memakai internetnya selama tersambung.';
+
+  @override
+  String get shareDeskOnWifi => 'Di Wi-Fi ini';
+
+  @override
+  String get shareDeskFirewall => 'Windows bertanya apakah Kryfo boleh menjangkau jaringan ini. Pilih jaringan pribadi.';
+
+  @override
+  String get shareDeskOnlyNetwork => 'Hanya di jaringan ini. Tidak bisa dijangkau dari internet.';
+
+  @override
+  String get shareDeskOnlySmall => 'Hanya di Wi-Fi kecil ini.';
+
+  @override
+  String get shareDeskNewLink => 'Tautannya baru setiap kali kamu membuka ini.';
+
+  @override
+  String get shareDeskPublicHint => 'Di kafe atau Wi-Fi umum lain, lebih baik buat Wi-Fi kecil atau pakai flashdisk USB.';
+
+  @override
+  String get shareDeskPublicHintUsb => 'Di kafe atau Wi-Fi umum lain, lebih baik pakai flashdisk USB.';
+
+  @override
+  String get shareDeskCanGet => 'Yang bisa mereka dapat · cocokkan 4 kata';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command diawali $hex';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'Kata yang sama di setiap salinan Android dari F-Droid, GitHub, dan kryfo.app';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'Ponsel yang membuka tautan melihat “Komputer ini hanya punya $name”.';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'Biarkan jendela ini terbuka sampai mereka selesai.';
+
+  @override
+  String get shareDeskBlockedHead => 'Perangkat lain tidak bisa menjangkau komputer ini';
+
+  @override
+  String get shareDeskBlockedWin => 'Pastikan kalian di Wi-Fi yang sama. Kalau Windows bertanya soal Kryfo, izinkan di jaringan pribadi.';
+
+  @override
+  String get shareDeskBlockedLinux => 'Firewall di komputer ini mungkin memblokir Kryfo. Izinkan, atau pakai flashdisk USB.';
+
+  @override
+  String get shareDeskUseUsb => 'Pakai flashdisk USB saja';
+
+  @override
+  String get shareDeskUseUsbShort => 'Pakai flashdisk USB';
+
+  @override
+  String get shareDeskPublicHead => 'Jaringan ini tidak bisa dipakai untuk berbagi';
+
+  @override
+  String get shareDeskPublicLine => 'Di sini komputer ini bisa dijangkau dari internet, jadi Kryfo tidak membuka halaman di sini. Lebih baik buat Wi-Fi kecil atau pakai flashdisk USB.';
+
+  @override
+  String get shareDeskPublicLineUsb => 'Di sini komputer ini bisa dijangkau dari internet, jadi Kryfo tidak membuka halaman di sini. Lebih baik pakai flashdisk USB.';
+
+  @override
+  String get shareDeskOfflineHead => 'Komputer ini tidak ada di jaringan mana pun';
+
+  @override
+  String get shareDeskOfflineLine => 'Sambungkan ke Wi-Fi, buat Wi-Fi kecil, atau pakai flashdisk USB.';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'Sambungkan ke Wi-Fi atau jaringan, atau pakai flashdisk USB.';
+
+  @override
+  String get shareDeskFailedHead => 'Komputer ini tidak menyalakan Wi-Fi';
+
+  @override
+  String get shareDeskFailedLine => 'Wi-Fi-nya mungkin sibuk atau mati. Coba lagi, atau bagikan di Wi-Fi ini saja.';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo tidak bisa membuka halamannya';
+
+  @override
+  String get shareDeskNoPageLine => 'Coba lagi. Kalau terus terjadi, pakai flashdisk USB.';
+
+  @override
+  String get shareDeskPageOff => 'Halamannya mati dan port-nya tertutup.';
+
+  @override
+  String get shareDeskWinOffLine => 'Halaman Kryfo mati. Matikan Hotspot seluler di pengaturan Windows saat kamu selesai.';
+
+  @override
+  String get shareDeskStoppedZero => 'Kali ini tidak ada yang mengunduh. Halamannya mati dan port-nya tertutup.';
+
+  @override
+  String get shareDeskUsbLine => 'Pilih apa yang disimpan, lalu flashdisk atau foldernya. Catatan singkat berisi 4 kata ikut disimpan.';
+
+  @override
+  String get shareDeskNoteHint => '4 kata dan perintah hash';
+
+  @override
+  String get shareDeskTotal => 'Total';
+
+  @override
+  String get shareDeskChooseFolder => 'Pilih folder';
+
+  @override
+  String get shareDeskOpenFolder => 'Buka folder';
+
+  @override
+  String get shareDeskSavedLater => 'Siapa pun yang menerimanya nanti: cocokkan 4 kata atau hash file dengan catatan sebelum menjalankannya.';
+
+  @override
+  String get shareDeskSpaceFewer => 'Hapus centang satu file atau pilih tempat lain.';
+
+  @override
+  String get shareDeskSpaceOther => 'Pilih tempat lain.';
+
+  @override
+  String get shareDeskPickFewer => 'Pilih lebih sedikit file';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version, diteruskan secara offline';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'Periksa file sebelum kamu menjalankan atau memasangnya. Hash SHA-256 file komputer diawali karakter yang sama seperti di bawah. File Android menampilkan 4 katanya saat Kryfo pertama kali dibuka.';
+
+  @override
+  String get shareDeskNoCopyHead => 'Komputer ini belum punya salinan penginstalnya';
+
+  @override
+  String get shareDeskNoCopyWin => 'Kryfo menyimpan satu saat dipasang dengan file setup. Pemasangan zip dan yang lebih lama tidak punya.';
+
+  @override
+  String get shareDeskNoCopyLinux => 'Kryfo menyimpan satu saat install.sh diberi tar.gz asalnya.';
+
+  @override
+  String get shareDeskStillAndroid => 'Ia tetap bisa memberikan Kryfo untuk ponsel Android.';
+
+  @override
+  String get shareDeskGetAndroidLine => 'Ia bisa memberikan Kryfo untuk ponsel Android setelah kamu mengambilnya, lewat Tor.';
+
+  @override
+  String get shareDeskGetAndroid => 'Ambil versi Android';
+
+  @override
+  String get shareDeskOtherTitle => 'Ambil versi lainnya';
+
+  @override
+  String get shareDeskOtherHead => 'Ambil *lewat Tor*';
+
+  @override
+  String get shareDeskOtherHeadRunning => 'Mengambil *lewat Tor*';
+
+  @override
+  String get shareDeskOtherLine => 'Dari halaman rilis Kryfo. Setiap file dicocokkan dengan checksum dan kunci tanda tangan Kryfo sebelum disimpan.';
+
+  @override
+  String get shareDeskOtherKeep => 'Sementara itu kamu tetap bisa memakai Kryfo.';
+
+  @override
+  String get shareDeskOtherTor => 'Hanya file versi Kryfo ini. Tidak ada yang mulai sendiri.';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'Sudah ada di komputer ini · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · kebanyakan ponsel';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · ponsel lama';
+
+  @override
+  String get shareDeskMostHint => 'File yang lebih kecil, untuk kebanyakan ponsel';
+
+  @override
+  String get shareDeskOlderHint => 'Juga untuk ponsel lama, file yang lebih besar';
+
+  @override
+  String get shareDeskChecked => 'Dicek';
+
+  @override
+  String get shareDeskNext => 'Berikutnya';
+
+  @override
+  String get shareDeskNotKept => 'Tidak disimpan';
+
+  @override
+  String get shareDeskConnecting => 'Menyambung lewat Tor';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'Tidak ditandatangani Kryfo, jadi dihapus';
+
+  @override
+  String get shareDeskFetchHash => 'Tidak cocok dengan checksum Kryfo, jadi dihapus';
+
+  @override
+  String get shareDeskFetchSpace => 'Ruang di komputer ini tidak cukup';
+
+  @override
+  String get shareDeskFetchNet => 'Sambungan terputus. Coba lagi untuk melanjutkan dari titik terakhir.';
+
+  @override
+  String get shareDeskStoppedGetting => 'Dihentikan. Coba lagi untuk melanjutkan dari titik terakhir.';
+
+  @override
+  String get shareDeskGetThem => 'Ambil';
+
+  @override
+  String get shareDeskStopGetting => 'Berhenti mengambil';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return 'Unduh $name · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'Juga di sini:';
+
+  @override
+  String get sharePageBeforeRun => 'Sebelum menjalankannya';
+
+  @override
+  String get sharePageCheckPs => 'Periksa file di PowerShell:';
+
+  @override
+  String get sharePageCheckTerm => 'Periksa file di terminal:';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'Hash-nya diawali $hex. Layar temanmu menampilkan hal yang sama, dengan 4 kata ini:';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows mungkin bilang ia melindungi PC-mu. Pilih “Info selengkapnya”, lalu “Tetap jalankan”.';
+
+  @override
+  String get sharePageDiffStart => 'Awalnya beda? Jangan jalankan. Hapus.';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'Komputer ini hanya punya $name.';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'Minta temanmu mengambil versi Android dulu, atau mengirim file aplikasinya dengan cara lain.';
+
+  @override
+  String get shareRxBadHead => 'Jangan pakai salinan ini';
+
+  @override
+  String get shareRxBadLine => 'Hapus sekarang. Lalu ambil Kryfo dari kryfo.app, F-Droid, atau orang yang kamu percaya.';
+
+  @override
+  String get shareRxDelete => 'Hapus aplikasi ini';
+
+  @override
+  String get shareRxCompareAgain => 'Bandingkan lagi';
+
+  @override
+  String get shareRxRedHead => 'Salinan ini tidak ditandatangani Kryfo';
+
+  @override
+  String get shareRxRedLine => '4 katanya bukan milik Kryfo. Jangan pakai. Hapus dan ambil Kryfo lagi.';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'Kata-kata Kryfo adalah $words, di setiap salinan dari F-Droid, GitHub, dan kryfo.app.';
+  }
+
+  @override
+  String get shareAppFile => 'Kirim file aplikasi';
+
+  @override
+  String get shareWordsAskLine => 'Minta mereka membacakan 4 kata yang ditampilkan Kryfo mereka. Ini punyamu.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n foto disimpan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n video disimpan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n foto dan video disimpan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$saved dari $total disimpan. Buka sisanya di penampil untuk menyimpannya.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Kualitas foto';
+
+  @override
+  String get photoQualityOriginal => 'Asli';
+
+  @override
+  String get photoQualityStandard => 'Standar';
+
+  @override
+  String get photoQualityLight => 'Ringan';
+
+  @override
+  String get photoQualityOriginalLine => 'Setiap piksel, seperti saat diambil. Lokasi dan detail kamera tetap dihapus.';
+
+  @override
+  String get photoQualityStandardLine => 'Tajam di layar apa pun dan cepat dikirim.';
+
+  @override
+  String get photoQualityLightLine => 'Paling kecil, untuk jaringan lambat.';
+
+  @override
+  String get photoQualityHint => 'Untuk foto yang kamu kirim';
+
+  @override
+  String get photoQualitySheetLine => 'Ukuran foto yang kamu kirim. Kamu bisa memilih yang lain setiap kali mengirim.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'sekitar $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, sekitar $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'Cara kerjanya';
+
+  @override
+  String get voiceHowWhat => 'Pesan suara berubah jadi teks yang bisa kamu baca tepat di bawahnya.';
+
+  @override
+  String get voiceHowHere => 'Semuanya berjalan di ponsel ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.';
+
+  @override
+  String get voiceHowHereDesk => 'Semuanya berjalan di komputer ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'Model suara, Whisper, sekitar $size. Itulah yang membuatnya bisa memahami banyak bahasa tanpa internet. Diunduh sekali, hanya lewat Wi-Fi kecuali kamu mengubahnya.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'Untuk menghapusnya, ketuk tempat sampah di samping $model. Transkrip yang sudah dibuat tetap ada.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n pesan baru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m pesan baru di $c obrolan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Saat jendela ditutup';
+
+  @override
+  String get desktopCloseKeep => 'Tetap berjalan';
+
+  @override
+  String get desktopCloseQuit => 'Keluar dari Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo tetap di baki sistem dan pesan terus masuk.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo tertutup. Pesan masuk saat kamu membukanya lagi.';
+
+  @override
+  String get desktopStartRowWindows => 'Jalankan Kryfo bersama Windows';
+
+  @override
+  String get shareInChat => 'Kirim di obrolan Kryfo';
+
+  @override
+  String get shareInChatHint => 'Ke kontak yang memakai Kryfo terbaru, yang bisa meneruskannya';
+
+  @override
+  String get shareChatLimit => 'File maksimal 50 MB. Hanya file aplikasi Kryfo sendiri yang boleh lebih besar.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version untuk Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo untuk Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Perlu Kryfo terbaru';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name perlu Kryfo terbaru untuk menerimanya. Setelah dia memperbarui, coba lagi.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo melihat versinya setelah dia mengirim pesan';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo melihat versi yang dipakai $name setelah dia mengirim pesan kepadamu. Lalu coba lagi.';
+  }
+
+  @override
+  String get shareChatCantTake => 'Kryfo mereka tidak bisa menerima file aplikasi';
+
+  @override
+  String get shareChatOnPhone => 'Buka di ponselmu';
+
+  @override
+  String get shareChatNotSent => 'Kryfo tidak bisa memastikan tanda tangan salinan ini, jadi salinan ini tetap di sini.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Mengirim · $done dari $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Unduh · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done dari $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Ruang tidak cukup. Perlu $need, tersedia $free.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '4 katanya: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Simpan';
+
+  @override
+  String get shareChatPass => 'Teruskan';
+
+  @override
+  String get shareChatInstallLine => 'File yang tersimpan dipasang dari aplikasi File.';
+
+  @override
+  String get shareChatRefused => 'File ini tidak ditandatangani Kryfo, jadi Kryfo menghapusnya.';
+
+  @override
+  String get linkConfirmTitle => 'Konfirmasi di ponselmu';
+
+  @override
+  String get linkConfirmLine => 'Buka Kryfo di ponselmu. Begitu ponselmu memastikan komputer ini masih tertaut, pesanmu terkirim dari sini.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Tautkan hanya komputer milikmu yang ada di depanmu. Siapa pun yang kamu tautkan bisa membaca dan mengirim semua pesanmu.';
+
+  @override
+  String get devicesNewComputerNotice => 'Komputer baru tertaut';
+
+  @override
+  String get devicesNewComputerShade => 'Komputer ini bisa membaca dan mengirim pesanmu. Kalau bukan milikmu, buka Kryfo dan hapus.';
+
+  @override
+  String get notesSyncedWithDevices => 'Tersinkron dengan perangkatmu';
 }

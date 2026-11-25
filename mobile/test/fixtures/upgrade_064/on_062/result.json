@@ -1,0 +1,110 @@
+{
+  "files": [
+    "halo.db",
+    "k2.db",
+    "k3.db",
+    "media",
+    "media_k3",
+    "nostr_last_0123456789abcdef",
+    "nostr_last_fedcba9876543210"
+  ],
+  "downgrade": {
+    "pin_app": "PinResult.normal",
+    "pin_decoy": "PinResult.decoy",
+    "pin_vault": "PinResult.vault",
+    "vault_key_back": true,
+    "everyday": {
+      "file": "halo.db",
+      "version_before": 98,
+      "version_after": 98,
+      "messages_read": 9,
+      "deleted": "a-1",
+      "messages_after": 8,
+      "ok": true
+    },
+    "decoy": {
+      "file": "k2.db",
+      "version_before": 98,
+      "version_after": 98,
+      "messages_read": 2,
+      "deleted": "d-1",
+      "messages_after": 2,
+      "ok": true
+    },
+    "vault": {
+      "file": "k3.db",
+      "version_before": 98,
+      "version_after": 98,
+      "messages_read": 3,
+      "deleted": "h-1",
+      "messages_after": 3,
+      "ok": true
+    }
+  },
+  "everyday.backup": {
+    "inspect": {
+      "version": 4,
+      "id": "quiet-maple-harbor",
+      "messages": 16,
+      "hidden": null
+    },
+    "restored": true,
+    "version_after": 98,
+    "id_after": "quiet-maple-harbor",
+    "messages_after": 9,
+    "restored_hidden": false,
+    "store_keys": [
+      "disguise_on",
+      "fc_counter",
+      "halo.db.passphrase",
+      "halo.lock.biometric",
+      "halo.lock.card",
+      "halo.lock.enabled",
+      "halo.lock.set.app",
+      "halo.lock.table",
+      "my_avatar",
+      "my_handle",
+      "my_handle_bio",
+      "my_handle_listed",
+      "my_handle_name",
+      "onboarding_done",
+      "peer_fc",
+      "route_merge_note",
+      "send_mode",
+      "theme_light"
+    ]
+  },
+  "hidden.backup": {
+    "inspect": {
+      "version": 5,
+      "id": "quiet-maple-harbor",
+      "messages": 16,
+      "hidden": 1
+    },
+    "restored": true,
+    "version_after": 98,
+    "id_after": "quiet-maple-harbor",
+    "messages_after": 9,
+    "restored_hidden": true,
+    "store_keys": [
+      "disguise_on",
+      "fc_counter",
+      "halo.db.passphrase",
+      "halo.lock.biometric",
+      "halo.lock.card",
+      "halo.lock.enabled",
+      "halo.lock.set.app",
+      "halo.lock.table",
+      "my_avatar",
+      "my_handle",
+      "my_handle_bio",
+      "my_handle_listed",
+      "my_handle_name",
+      "onboarding_done",
+      "peer_fc",
+      "route_merge_note",
+      "send_mode",
+      "theme_light"
+    ]
+  }
+}

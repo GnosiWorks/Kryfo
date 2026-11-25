@@ -39,6 +39,8 @@ import 'handle_screen.dart';
 import 'scan_screen.dart';
 import '../l10n/l10n.dart';
 import '../widgets/shift_tap_guard.dart';
+import '../share_offline/share_pick_screen.dart'
+    show openShareKryfo, shareReady;
 import '../desktop/desktop_mode.dart' show onDesktop;
 
 enum _Way { none, qr, code, link, intro, name }
@@ -331,6 +333,20 @@ class _MyKryfoScreenState extends State<MyKryfoScreen> {
                         showHaloToast(context, l10n.myKryfoHandleCopied);
                       },
               ),
+
+              // ---- they have no kryfo yet: last, so no card above moves
+              if (!onDesktop && !appState.inDecoyView)
+                ValueListenableBuilder<bool>(
+                  valueListenable: shareReady,
+                  builder: (context, ready, _) => ready
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: _ShareWayCard(
+                            onTap: () => openShareKryfo(context),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
             ]),
           ),
         ),
@@ -468,6 +484,83 @@ class _WayCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// a way card that opens share kryfo instead of unfolding
+class _ShareWayCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const _ShareWayCard({required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: HaloColors.surface2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: HaloColors.amber.withValues(alpha: 0.5),
+          width: 0.8,
+        ),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        highlightColor: HaloColors.amber.withValues(alpha: 0.06),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: HaloColors.amberSoft,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: HaloColors.amber.withValues(alpha: 0.55),
+                    width: 0.5,
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: const _TileIcon(Icons.wifi_rounded),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.shareNoKryfoYet,
+                      style: HaloType.serif(
+                        size: 19,
+                        italic: true,
+                        color: HaloColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      l10n.shareGiveOffline,
+                      style: HaloType.sans(
+                        size: 12.5,
+                        color: HaloColors.text,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? Icons.chevron_left
+                    : Icons.chevron_right,
+                size: 20,
+                color: HaloColors.text2,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

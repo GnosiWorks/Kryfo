@@ -105,6 +105,7 @@ extension AppStateOutbox on AppState {
   // what was held goes on: the queues, the asks and what was owed
   void _resumeEveryday() {
     if (everydayHeld || haloWiping) return;
+    unawaited(notesSyncedRead());
     unawaited(drainOutbox());
     unawaited(askForMissingSlices());
     unawaited(fetchDrops());

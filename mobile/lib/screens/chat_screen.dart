@@ -98,6 +98,8 @@ import '../widgets/file_actions.dart'
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
 import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../share_offline/app_file.dart';
+import '../share_offline/share_chat.dart' show AppFileCard, appFileShown;
 import '../file_kind.dart'
     show
         FileShape,
@@ -108,6 +110,7 @@ import '../file_kind.dart'
         readFileFactsFresh,
         sendLaneCleans;
 import '../file_save.dart' show saveReceivedFile;
+import '../media_save_set.dart' show MediaOut, saveMediaSet;
 import '../widgets/notice_banner.dart';
 import '../widgets/shield_note.dart';
 import '../scam_shield.dart' show ShieldFlag;
@@ -469,6 +472,8 @@ class ChatScreen extends StatefulWidget {
   final String? nickname;
   final String? initialText;
   final String? jumpToUid;
+  // kryfo's own app file, to send as the chat opens (share kryfo offline)
+  final AppFileSend? appFile;
   // a support chat on the developer's own phone: the composer instead of
   // accept and decline, and the first reply takes it on
   final bool support;
@@ -483,6 +488,7 @@ class ChatScreen extends StatefulWidget {
     this.nickname,
     this.initialText,
     this.jumpToUid,
+    this.appFile,
     this.support = false,
   });
 
@@ -1868,8 +1874,12 @@ class _ChatScreenState extends State<ChatScreen>
     appState.addListener(_onAppStateChanged);
     mediaSendsTick.addListener(_mediaSendsMoved);
     fileWaits.addListener(_waitsMoved);
+    appFiles.addListener(_appFilesMoved);
     lockState.addListener(_lockLifted);
     claimChat(widget.peerHaloId);
+    if (widget.appFile case final a?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sendAppFile(a));
+    }
     (_openChats[widget.peerHaloId] ??= []).add(this);
     // opened under the lock: marked read once it lifts
     lockGuard.isLocked() ? _underLock = true : _markRead();
@@ -2321,6 +2331,59 @@ class _ChatScreenState extends State<ChatScreen>
     if (setEquals(now, _waitUids)) return;
     _waitUids = now;
     if (mounted) setState(() {});
+  }
+
+  // a checked app file's card replaces its plain file card
+  void _appFilesMoved() {
+    if (mounted) setState(() {});
+  }
+
+  // kryfo's own app file: a copy in the chat's media like any file sent,
+  // its facts kept for its card, then sent as a file is. media_send checks
+  // its signature again and cuts it into parts
+  Future<void> _sendAppFile(AppFileSend a) async {
+    if (_isDev && !await _ensureDevStarted()) return;
+    if (!mounted || _requestLocked || _sayMediaLater()) return;
+    final uid = newMsgUid();
+    final facts = AppFileFacts(
+      version: a.version,
+      size: a.size,
+      words: a.words,
+      out: true,
+    );
+    // its card shows at once, while the copy is made
+    setAppFile(uid, facts);
+    final shown = _Msg('out', '', DateTime.now(), sending: true, msgUid: uid)
+      ..fileName = appFileName(a.version)
+      ..preparing = true;
+    setState(() {
+      _messages.add(shown);
+      _normaliseMessages();
+    });
+    _scrollToEnd();
+    try {
+      final mediaDir = await session.mediaDirOf(widget.peerHaloId);
+      final dest = '${mediaDir.path}/f_$uid.apk';
+      await File(a.path).copy(dest);
+      await keepAppFile(
+        await session.chatDb(widget.peerHaloId),
+        uid,
+        facts,
+        cert: a.cert,
+      );
+      if (!mounted) return;
+      await _sendReady(
+        _Ready(uid, dest, fileName: appFileName(a.version)),
+        '',
+        shown: shown,
+      );
+    } catch (e) {
+      dlog('chat: app file not sent (${e.runtimeType})');
+      setAppFile(uid, null);
+      if (!mounted) return;
+      setState(() => _messages.remove(shown));
+      showHaloToast(context, l10n.chatCouldNotReadThat);
+    }
   }
 
   // a beat after the tick, so a send that just let go has written its row
@@ -2937,10 +3000,14 @@ class _ChatScreenState extends State<ChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
-    // a photo or video saved to the device as the viewer saves it
-    final mediaSave = kept || shareOn == null || !_isMedia(shareOn)
+    // a photo or video saved to the device as the viewer saves it. an
+    // album saves all of its own
+    final mediaSave = kept
         ? null
-        : _mediaSave(shareOn);
+        : (album == null ? null : _albumSave(album)) ??
+              (shareOn == null || !_isMedia(shareOn)
+                  ? null
+                  : _mediaSave(shareOn));
     // a gif, theirs or mine, can be kept in the favourites. nothing kept
     // to this chat leaves it, so not one under its rules
     final gifPath = shareOn?.mediaPath;
@@ -3109,8 +3176,8 @@ class _ChatScreenState extends State<ChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing kept to this
-        // chat leaves it. a photo or video goes as the viewer saves it
+        // in an album, all of it. nothing kept to this chat leaves it.
+        // a photo or video goes as the viewer saves it
         onTap: mediaSave != null
             ? () {
                 dismiss(now: true);
@@ -4347,9 +4414,9 @@ class _ChatScreenState extends State<ChatScreen>
 
   // a photo or video saved to the device, from the viewer or a long press:
   // only one the viewer shows, under its rules (viewer_rules.dart)
-  VoidCallback? _mediaSave(_Msg x) {
+  MediaOut? _mediaOut(_Msg x) {
     if (!_swipes(x)) return null;
-    final out = mediaSaveOf(
+    return mediaSaveOf(
       mediaPath: x.mediaPath,
       filePath: x.filePath,
       fileName: x.fileName,
@@ -4360,6 +4427,20 @@ class _ChatScreenState extends State<ChatScreen>
       spoiler: x.spoiler,
       hidden: session.isHidden(widget.peerHaloId),
     );
+  }
+
+  // an album saves every photo and video in it that may leave
+  VoidCallback? _albumSave(AlbumRun<_Msg> album) {
+    final outs = [
+      for (final x in album.present)
+        if (_isMedia(x) && !_keptHere(x)) ?_mediaOut(x),
+    ];
+    if (outs.length < 2) return null;
+    return () => saveMediaSet(context, outs);
+  }
+
+  VoidCallback? _mediaSave(_Msg x) {
+    final out = _mediaOut(x);
     if (out == null) return null;
     return () => saveReceivedFile(context, out.path, out.name);
   }
@@ -5045,9 +5126,11 @@ class _ChatScreenState extends State<ChatScreen>
           asked = true;
         }
         if (run.media) {
-          final items = await readGalleryPicks([
-            for (final m in run.picks) m.source as XFile? ?? XFile(m.path),
-          ], spoilers: r.spoilers);
+          final items = await readGalleryPicks(
+            [for (final m in run.picks) m.source as XFile? ?? XFile(m.path)],
+            spoilers: r.spoilers,
+            quality: r.quality,
+          );
           try {
             if (items.isEmpty || !mounted) break;
             await _sendPicked(MediaSendResult(items: items, caption: caption));
@@ -7137,6 +7220,7 @@ class _ChatScreenState extends State<ChatScreen>
     appState.removeListener(_onAppStateChanged);
     mediaSendsTick.removeListener(_mediaSendsMoved);
     fileWaits.removeListener(_waitsMoved);
+    appFiles.removeListener(_appFilesMoved);
     _followTimer?.cancel();
     wallpaperRevision.removeListener(_loadWall);
     _devOpening
@@ -10512,9 +10596,30 @@ class _Bubble extends StatelessWidget {
                                             ),
                                           ),
                                         ),
+                                      // kryfo's own app file: its own card,
+                                      // waiting, coming, or checked
+                                      if (album == null &&
+                                          msg.fileName != null &&
+                                          appFileShown(msg.msgUid, isOut))
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 2,
+                                          ),
+                                          child: AppFileCard(
+                                            uid: msg.msgUid!,
+                                            isOut: isOut,
+                                            path: msg.filePath,
+                                            sending: isOut && msg.sending,
+                                            onGet: appState.downloadNow,
+                                            onPause: appState.pauseDownload,
+                                            onCancel: onStop == null
+                                                ? null
+                                                : () => onStop!(msg),
+                                          ),
+                                        )
                                       // here before its file: a card that
                                       // brings it, in place of the file
-                                      if (album == null &&
+                                      else if (album == null &&
                                           !isOut &&
                                           fileWaitOf(msg.msgUid) != null)
                                         Padding(
@@ -10556,41 +10661,53 @@ class _Bubble extends StatelessWidget {
                                           padding: const EdgeInsets.symmetric(
                                             vertical: 2,
                                           ),
-                                          child: VoiceMakingBubble(
-                                            progress: msg.making!,
-                                            isOut: isOut,
+                                          child: Align(
+                                            alignment: AlignmentDirectional
+                                                .centerStart,
+                                            child: VoiceMakingBubble(
+                                              progress: msg.making!,
+                                              isOut: isOut,
+                                            ),
                                           ),
                                         )
                                       else if (isVoiceName(msg.fileName) &&
                                           msg.filePath != null)
+                                        // at the start under a wider quote,
+                                        // not pushed to the end with it
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
                                             vertical: 2,
                                           ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              VoiceBubble(
-                                                key: ValueKey(_voiceKeyOf(msg)),
-                                                path: msg.filePath!,
-                                                isOut: isOut,
-                                                disguised: msg.voiceDisguised,
-                                                onPlay: onAct,
-                                                playKey: _voiceKeyOf(msg),
-                                                next: voiceAfter == null
-                                                    ? null
-                                                    : () => voiceAfter!(msg),
-                                              ),
-                                              VoiceTranscript(
-                                                chat: transcripts,
-                                                uid: msg.msgUid,
-                                                path: msg.filePath!,
-                                                isOut: isOut,
-                                                translation: translation,
-                                              ),
-                                            ],
+                                          child: Align(
+                                            alignment: AlignmentDirectional
+                                                .centerStart,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                VoiceBubble(
+                                                  key: ValueKey(
+                                                    _voiceKeyOf(msg),
+                                                  ),
+                                                  path: msg.filePath!,
+                                                  isOut: isOut,
+                                                  disguised: msg.voiceDisguised,
+                                                  onPlay: onAct,
+                                                  playKey: _voiceKeyOf(msg),
+                                                  next: voiceAfter == null
+                                                      ? null
+                                                      : () => voiceAfter!(msg),
+                                                ),
+                                                VoiceTranscript(
+                                                  chat: transcripts,
+                                                  uid: msg.msgUid,
+                                                  path: msg.filePath!,
+                                                  isOut: isOut,
+                                                  translation: translation,
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         )
                                       else if (msg.filePath != null &&

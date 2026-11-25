@@ -20,6 +20,7 @@ bool _outside(String path) =>
     RegExp(
       r'^test/fixtures/invites_0\d\d/make_invites_0\d\d\.dart$',
     ).hasMatch(path) ||
+    path == 'test/fixtures/upgrade_06x/make_053x.dart' ||
     path.startsWith('tool/peer053/');
 
 // the code of a dart file without its comments and string contents, so a
@@ -93,6 +94,8 @@ void main() {
     expect(d.single[1], contains(_old));
     expect(_outside('test/fixtures/upgrade_053/make_053.dart'), isTrue);
     expect(_outside('test/fixtures/upgrade_053/other.dart'), isFalse);
+    expect(_outside('test/fixtures/upgrade_06x/make_053x.dart'), isTrue);
+    expect(_outside('test/fixtures/upgrade_06x/make_06x.dart'), isFalse);
     expect(_outside('test/upgrade_053_test.dart'), isFalse);
   });
 

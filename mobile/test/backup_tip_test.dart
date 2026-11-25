@@ -108,6 +108,35 @@ Future<void> _settle(WidgetTester t) async {
 }
 
 // a fresh start: the identity just made, the tip owed when [owed]
+class _Run extends ChangeNotifier implements DesktopRunView {
+  final answers = <bool>[];
+  @override
+  bool startAskDue = true;
+  @override
+  Future<void> answerStartAsk(bool on) async {
+    answers.add(on);
+    startAskDue = false;
+    notifyListeners();
+  }
+
+  @override
+  bool get trayOn => true;
+  @override
+  bool? get trayShown => true;
+  @override
+  Future<void> setTray(bool on) async {}
+  @override
+  bool get canStart => true;
+  @override
+  StartAnswer? get start => StartAnswer.off;
+  @override
+  bool get startRefused => false;
+  @override
+  Future<StartAnswer> setStart(bool on) async => StartAnswer.off;
+  @override
+  Future<void> refresh() async {}
+}
+
 Future<void> _open(
   WidgetTester t, {
   bool owed = true,
@@ -349,6 +378,26 @@ void main() {
       await _frames(t);
       expect(find.text(l10n.desktopBackupCardTitle), findsNothing);
       await _close(t);
+    });
+
+    testWidgets('an update asks once to start with the computer', (t) async {
+      for (final yes in [true, false]) {
+        final run = _Run();
+        desktopRun = run;
+        addTearDown(() => desktopRun = null);
+        await _open(t, desk: true);
+        await t.pump(const Duration(seconds: 3));
+        final title = Platform.isWindows
+            ? l10n.desktopStartRowWindows
+            : l10n.desktopStartRow;
+        expect(find.text(title), findsOneWidget);
+        expect(find.text(l10n.desktopStartHint), findsOneWidget);
+        await t.tap(find.text(yes ? l10n.gifAskTurnOn : l10n.homeNotNow));
+        await _frames(t);
+        expect(run.answers, [yes]);
+        expect(find.text(title), findsNothing);
+        await _close(t);
+      }
     });
   });
 

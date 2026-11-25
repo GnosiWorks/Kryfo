@@ -248,8 +248,30 @@ void main() {
         ),
         findsOneWidget,
       );
+      // tor not up yet: the row says so in place of the count
+      f.backend.statuses['de-en'] = FetchStatus(
+        'running',
+        done: _gz('de-en') ~/ 2,
+        total: _gz('de-en'),
+        route: 'tor',
+        wait: 'tor',
+      );
+      await _settle(t);
+      expect(find.text(l10n.translateWaitingTor), findsOneWidget);
+      // a minute with nothing: it says it keeps trying
+      f.backend.statuses['de-en'] = FetchStatus(
+        'running',
+        done: _gz('de-en') ~/ 2,
+        total: _gz('de-en'),
+        route: 'tor',
+        stalled: true,
+      );
+      await _settle(t);
+      expect(find.text(l10n.translateWaitingTor), findsNothing);
+      expect(find.text(l10n.translateStalled), findsOneWidget);
       f.backend.finish('de-en');
       await _settle(t);
+      expect(find.text(l10n.translateStalled), findsNothing);
       // one in, one to go: still coming
       expect(f.hub.langState('de').phase, DlPhase.running);
       f.backend.finish('en-de');

@@ -34,6 +34,7 @@ import 'photo_blur.dart' show makeBlurSoon;
 import 'picture_lock.dart' show capPictureCache, lockStep;
 import 'secure_store.dart';
 import 'share_targets.dart' show shareTargets;
+import 'desktop/desk_catch_up.dart';
 import 'desktop/desk_frames.dart' show deskRunApp;
 import 'desktop/desktop_trace.dart' as desk_trace;
 import 'desktop/desktop_mode.dart'
@@ -67,6 +68,8 @@ import 'dart:ffi';
 import 'dart:io';
 import 'clean_media.dart' show kSaveCopies;
 import 'conn_check.dart' show connTrail;
+import 'onion_seal.dart'
+    show EngineOnionHold, dropSealedOnion, startWithSealedOnion;
 import 'shred.dart';
 import 'heal.dart';
 import 'identities.dart';
@@ -164,6 +167,11 @@ import 'screens/modes_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/my_kryfo_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'share_offline/desk/desk_screens.dart' show openDeskShare;
+import 'share_offline/share_pick_screen.dart'
+    show openShareKryfo, shareReady, warmSharePack;
+import 'share_offline/receiver_check_screen.dart'
+    show ReceiverCheck, ReceiverCheckScreen, decideReceiverCheck, receiverCheck;
 import 'contact_card.dart' show sweepCardLeftovers;
 import 'container.dart';
 import 'lock_state.dart';
@@ -202,6 +210,15 @@ import 'voice_choice.dart';
 import 'zip_glance.dart' show zipGlanced, zipGlanceOf;
 import 'voice_format.dart';
 import 'file_drop.dart';
+import 'drop_seal_open.dart'
+    show
+        HeldBadChunk,
+        HeldIn,
+        HeldNotTheFile,
+        HeldNotWritten,
+        kDropSealed,
+        openHeldInto;
+import 'share_offline/app_file.dart';
 import 'tools/tools_bridge.dart' show ToolsBridge;
 import 'devchat/dev_chat.dart';
 import 'devchat/dev_frame.dart' show DevSelf, devInFrame;

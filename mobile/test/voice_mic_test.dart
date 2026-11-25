@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show SemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/screen_awake.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_guard.dart' show lockGuard;
 import 'package:kryfo/lock_state.dart' show lockState;
@@ -313,6 +314,59 @@ void main() {
     await devClose(t);
     await settle(t);
   }
+
+  group('the screen while it records', () {
+    final told = <bool>[];
+    setUp(() {
+      told.clear();
+      resetScreenAwakeForTest();
+      screenAwakeSet = (on) async => told.add(on);
+    });
+    tearDown(() {
+      resetScreenAwakeForTest();
+      screenAwakeSet = (_) async {};
+    });
+
+    testWidgets('on from the hold to the send, then let sleep', (t) async {
+      await open(t);
+      expect(screenHeldAwake, isFalse);
+      final g = await hold(t);
+      expect(screenHeldAwake, isTrue);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await settle(t);
+      // locked, no finger on it: still on
+      expect(screenHeldAwake, isTrue);
+      await t.tap(find.bySemanticsLabel(l10n.commonSend));
+      await settle(t);
+      expect(screenHeldAwake, isFalse);
+      expect(told, [true, false]);
+      await close(t);
+    });
+
+    testWidgets('thrown away: let sleep too', (t) async {
+      await open(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await t.pump();
+      await t.tap(find.bySemanticsLabel(l10n.voiceDeleteNote));
+      await shredded(t, recording!);
+      expect(screenHeldAwake, isFalse);
+      await close(t);
+    });
+
+    testWidgets('the chat closed while it records: let sleep', (t) async {
+      await open(t);
+      final g = await hold(t);
+      expect(screenHeldAwake, isTrue);
+      await g.up();
+      await close(t);
+      expect(screenHeldAwake, isFalse);
+    });
+  });
 
   group('the longest note', () {
     tearDown(() => HoldToTalkMicState.maxLength = kVoiceMax);

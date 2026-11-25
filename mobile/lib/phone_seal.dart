@@ -79,6 +79,7 @@ void installPhoneSeal(SealedAreas areas, ChunkCrypto crypto) {
   containerSettled = (c) => unawaited(sweepContainer(c));
   containersSwept = () => makeNumberedFolders(areas.docs);
   makeNumberedFolders(areas.docs);
+  hiddenFetchLeftovers(areas.docs);
   // copies a reader held when the app last stopped
   rawFileAccess(() {
     final d = Directory(p.join(areas.runtime!, kNativeCopies));
@@ -88,6 +89,23 @@ void installPhoneSeal(SealedAreas areas, ChunkCrypto crypto) {
       }
     }
   });
+}
+
+/// what an older version, or a stop before the hidden chats' files came
+/// in sealed, left plain in their fetch folders: shredded at every start,
+/// with no database read. only the sender's sealed bytes (.part) stay, and
+/// the file opens from them, or comes again, when the hidden chats open
+void hiddenFetchLeftovers(String docs) {
+  for (final c in HaloContainer.all) {
+    if (!c.wrapped) continue;
+    rawFileAccess(() {
+      final d = Directory(p.join(docs, 'media${c.folderSuffix}', 'fetch'));
+      if (!d.existsSync()) return;
+      for (final e in d.listSync(followLinks: false)) {
+        if (e is File && !e.path.endsWith('.part')) _shredNow(e.path);
+      }
+    });
+  }
 }
 
 @visibleForTesting

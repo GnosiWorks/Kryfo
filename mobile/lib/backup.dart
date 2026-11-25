@@ -69,6 +69,7 @@ import 'desktop/desktop_mode.dart'
         rawFiles,
         runIsolated;
 import 'native_libs.dart';
+import 'onion_seal.dart' show everydayOnionKey;
 
 const _kDbPassphrase = 'halo.db.passphrase';
 const _secureStorage = secureStore;
@@ -1339,7 +1340,14 @@ Future<BackupDraft> draftBackup(
 
   await add('halo.db', dbCopy);
   if (files.isEmpty) throw BackupError('db file not found');
-  await add('onion.key', p.join(docs, 'onion.key'));
+  // on a phone the key is sealed: a copy in the stage, shredded with it
+  final onion = await everydayOnionKey(docs);
+  if (onion != null) {
+    final at = p.join(stage, 'onion.key');
+    await File(at).writeAsBytes(onion, flush: true);
+    onion.fillRange(0, onion.length, 0);
+    await add('onion.key', at);
+  }
   files.addAll(folders);
   final manifest = <String, dynamic>{
     'v': hidden ? kBackupVersionHidden : kBackupVersion,

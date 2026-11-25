@@ -26,7 +26,7 @@ Offer? _offer(
   cat,
   appLang: app,
   chosen: chosen,
-  mine: readLangs(app, mine),
+  mine: readLangs(mine),
 );
 
 void main() {
@@ -79,6 +79,26 @@ void main() {
     // traditional and simplified are one language here
     expect(_offer('我們明天見吧，這個問題還沒說', mine: ['zh_Hant']), isNull);
     expect(_offer('我們明天見吧，這個問題還沒說', app: 'zh'), isNull);
+  });
+
+  test('the app\'s language is read only when ticked', () {
+    const de = 'Hallo, wir sehen uns morgen am Bahnhof';
+    // a german app, set to learn it: english ticked, german not
+    expect(_offer(de, app: 'de', mine: ['en']), const Offer('de', 'en'));
+    // or into the target they chose
+    expect(_offer(de, app: 'de', chosen: 'fr'), const Offer('de', 'fr'));
+    // ticked: nothing offered, as before
+    expect(_offer(de, app: 'de', mine: ['de', 'en']), isNull);
+    // nothing ticked, nothing else it could go into: no offer
+    expect(_offer(de, app: 'de'), isNull);
+    // another one ticked: into that
+    expect(_offer(de, app: 'de', mine: ['fr']), const Offer('de', 'fr'));
+    expect(
+      _offer('Are you coming tomorrow?', mine: ['ar']),
+      const Offer('en', 'ar'),
+    );
+    expect(readLangs(const []), isEmpty);
+    expect(readLangs(const ['de', 'zh_Hant']), {'de', 'zh'});
   });
 
   test('traditional chinese says so, and uses the chinese model', () {

@@ -16,6 +16,7 @@ import 'package:kryfo/container.dart';
 import 'package:kryfo/desktop/desktop_mode.dart' show containerOpened;
 import 'package:kryfo/desktop/sealed_format.dart' show isSealedHead;
 import 'package:kryfo/desktop/sealed_io.dart';
+import 'package:kryfo/drop_seal_open.dart' show DropOpener, dropOpenerForTest;
 import 'package:kryfo/phone_seal.dart';
 import 'package:kryfo/file_drop.dart';
 import 'package:kryfo/main.dart'
@@ -52,10 +53,44 @@ class _Rows extends ArrivalRows {
   Future<Database> open() async => mem;
 }
 
+// a hidden chat's rows
+class _VaultRows extends ArrivalRows {
+  _VaultRows() : super(HaloContainer.vault);
+  final mem = MemDb();
+  @override
+  Future<Database> open() async => mem;
+}
+
+// the sender's seal as a stand-in: each chunk padded with zeros, then a
+// tag of zeros
+List<int> _toySealed(List<int> file, int chunks) => [
+  for (var i = 0; i < chunks; i++) ...[
+    for (var j = 0; j < kDropChunk; j++)
+      i * kDropChunk + j < file.length ? file[i * kDropChunk + j] : 0,
+    ...List.filled(16, 0),
+  ],
+];
+
+class _ToyOpener implements DropOpener {
+  final dropped = <int>[];
+  @override
+  int key(String keyHex) => keyHex.length == 64 ? 1 : 0;
+  @override
+  Uint8List? open(int h, int chunks, int i, Uint8List sealed) =>
+      sealed.sublist(kDropChunk).any((b) => b != 0)
+      ? null
+      : sealed.sublist(0, kDropChunk);
+  @override
+  void drop(int h) => dropped.add(h);
+}
+
 class _Engine implements HaloEngine {
   // what a fetch answers, and the bytes an ok one writes
   String answer = 'ok';
   List<int> bytes = [7, 7, 7];
+  // a blind fetch: the sealed bytes it leaves in .part, and its answer
+  List<int>? sealedBytes;
+  String blindAnswer = 'held';
   final fetched = <String>[];
   final gots = <(String, String)>[];
   final cancels = <String>[];
@@ -71,6 +106,13 @@ class _Engine implements HaloEngine {
     final path = RegExp(r'"path":"([^"]+)"').firstMatch(job)!.group(1)!;
     fetched.add(path);
     await during?.call();
+    if (job.contains('"blind":true')) {
+      final b = sealedBytes;
+      if (b != null) {
+        await File('$path.part').writeAsBytes(b, mode: FileMode.append);
+      }
+      return blindAnswer;
+    }
     if (answer == 'ok') await File(path).writeAsBytes(bytes);
     return answer;
   }
@@ -235,6 +277,180 @@ void main() {
       final disk = rawFileAccess(() => File(path).readAsBytesSync());
       expect(isSealedHead(disk), isTrue);
       expect(File(path).readAsBytesSync(), [7, 7, 7]);
+    });
+
+    group('a hidden chat\'s', () {
+      late _VaultRows vault;
+      setUp(() async {
+        vault = _VaultRows()..person(_x, onion: 'o-$_x', xpub: 'x-$_x');
+        useDatabasesForTest(live, await Session.withVault(live, vault));
+        dropOpenerForTest = _ToyOpener();
+      });
+      tearDown(() => dropOpenerForTest = null);
+
+      List<String> hiddenFetch() {
+        final d = Directory(p.join(docs.path, 'media_k3', 'fetch'));
+        return rawFileAccess(
+          () => d.existsSync()
+              ? [for (final e in d.listSync()) p.basename(e.path)]
+              : <String>[],
+        );
+      }
+
+      Future<DropFetch> kept(String uid, {String sum = '12'}) async {
+        final path = await fetchPathIn(await HaloContainer.vault.mediaDir());
+        await noteFetch(
+          vault.mem,
+          uid: uid,
+          sender: _x,
+          groupId: null,
+          wire: await drop(uid, sum: sum),
+          backPair: true,
+          size: 3,
+          path: path,
+          now: DateTime.now().millisecondsSinceEpoch,
+        );
+        return (await fetchOf(vault.mem, uid))!;
+      }
+
+      test('file is never plain in its fetch folder, a stop mid-download '
+          'and a plain leftover included', () async {
+        containerOpened!(HaloContainer.everyday.id, '', 'k' * 64);
+        containerOpened!(HaloContainer.vault.id, '_k3', 'v' * 64);
+        final f = await kept('h1', sum: _sum7);
+        final sealed = _toySealed([7, 7, 7], 1);
+        // a stop mid-download left half the sealed bytes, and an older
+        // version left the plain file and its half opened copy
+        rawFileAccess(() {
+          File('${f.path}.part').writeAsBytesSync(sealed.sublist(0, 9000));
+          File(f.path).writeAsBytesSync([7, 7, 7]);
+          File('${f.path}.open').writeAsBytesSync([7]);
+        });
+        // the next start, with the hidden chats shut and no database read
+        hiddenFetchLeftovers(docs.path);
+        expect(hiddenFetch(), ['${p.basename(f.path)}.part']);
+        // the rest comes; every moment of it only sealed bytes lie there
+        eng.sealedBytes = sealed.sublist(9000);
+        final seen = <List<String>>[];
+        eng.during = () async => seen.add(hiddenFetch());
+        await app.fetchDropsInForTest(vault);
+        expect(seen, [
+          ['${p.basename(f.path)}.part'],
+        ]);
+        expect(eng.fetched, [f.path]);
+        expect(hiddenFetch(), isEmpty);
+        final path = vault.msg('h1')!['file_path'] as String;
+        expect(path, contains('media_k3'));
+        expect(
+          isSealedHead(rawFileAccess(() => File(path).readAsBytesSync())),
+          isTrue,
+        );
+        expect(File(path).readAsBytesSync(), [7, 7, 7]);
+        expect(eng.gots, [('ab' * 16, _tok)]);
+      });
+
+      test('file whose message came first lands in its place sealed, by '
+          'way of got/ alone', () async {
+        containerOpened!(HaloContainer.vault.id, '_k3', 'v' * 64);
+        final f = await kept('h4', sum: _sum7);
+        final media = await HaloContainer.vault.mediaDir();
+        final target = p.join(media.path, 'in_h4.mp4');
+        await vault.saveMessage(
+          _x,
+          'in',
+          'the plan',
+          msgUid: 'h4',
+          filePath: target,
+        );
+        await fetchState(vault.mem, 'h4', kFetchComing);
+        eng.sealedBytes = _toySealed([7, 7, 7], 1);
+        final seen = <List<String>>[];
+        eng.during = () async => seen.add(hiddenFetch());
+        await app.fetchDropsInForTest(vault);
+        expect(seen, [<String>[]]);
+        expect(hiddenFetch(), isEmpty);
+        expect(
+          isSealedHead(rawFileAccess(() => File(target).readAsBytesSync())),
+          isTrue,
+        );
+        expect(File(target).readAsBytesSync(), [7, 7, 7]);
+        expect(
+          rawFileAccess(() => File(gotPathFor(f.path)).existsSync()),
+          isFalse,
+        );
+        expect(await fetchOf(vault.mem, 'h4'), isNull);
+      });
+
+      test('file that is not the sender\'s never lands, and its sealed '
+          'bytes go', () async {
+        containerOpened!(HaloContainer.vault.id, '_k3', 'v' * 64);
+        final f = await kept('h2');
+        eng.sealedBytes = _toySealed([7, 7, 7], 1);
+        await app.fetchDropsInForTest(vault);
+        expect(vault.msg('h2')?['file_path'], isNull);
+        expect(hiddenFetch(), isEmpty);
+        expect(
+          rawFileAccess(() => File(gotPathFor(f.path)).existsSync()),
+          isFalse,
+        );
+      });
+
+      // the hidden chats shut and the phone off wi-fi at the same moment:
+      // nothing is filed into the shut vault, the row waits for its open
+      group('set to wi-fi, shut as the phone leaves wi-fi', () {
+        setUp(() async {
+          containerOpened!(HaloContainer.everyday.id, '', 'k' * 64);
+          containerOpened!(HaloContainer.vault.id, '_k3', 'v' * 64);
+          await saveAutoGet(
+            GetKind.video,
+            AutoGet.wifi,
+            HaloContainer.everyday,
+          );
+        });
+
+        void shut() => useDatabasesForTest(live, Session(live));
+
+        test('before its fetch: nothing lands in the shut vault', () async {
+          await kept('hs1', sum: _sum7);
+          unmeteredNow = () async {
+            shut();
+            return false;
+          };
+          await app.fetchDropsInForTest(vault);
+          expect(eng.fetched, isEmpty);
+          expect(vault.msg('hs1'), isNull);
+          expect((await fetchOf(vault.mem, 'hs1'))!.state, kFetchWaiting);
+        });
+
+        test('cut part way: nothing lands in the shut vault', () async {
+          await kept('hs2', sum: _sum7);
+          eng.answer = 'error: net';
+          eng.during = () async {
+            unmeteredNow = () async => false;
+            shut();
+          };
+          await app.fetchDropsInForTest(vault);
+          expect(eng.fetched, hasLength(1));
+          expect(vault.msg('hs2'), isNull);
+          expect((await fetchOf(vault.mem, 'hs2'))!.state, kFetchWaiting);
+        });
+      });
+
+      test('file whose seal has no key that moment is kept sealed for the '
+          'next pass', () async {
+        final f = await kept('h3', sum: _sum7);
+        eng.sealedBytes = _toySealed([7, 7, 7], 1);
+        await app.fetchDropsInForTest(vault);
+        expect(hiddenFetch(), ['${p.basename(f.path)}.part']);
+        expect(
+          rawFileAccess(() => File(gotPathFor(f.path)).existsSync()),
+          isFalse,
+        );
+        expect(
+          rawFileAccess(() => File('${gotPathFor(f.path)}.new').existsSync()),
+          isFalse,
+        );
+      });
     });
 
     test('one that cannot be sealed (its key gone that moment) is shredded '
@@ -720,6 +936,167 @@ void main() {
         expect(eng.fetched, hasLength(1));
       },
     );
+
+    test('one set to wi-fi that did not finish on wi-fi waits for wi-fi '
+        'again, not mobile data', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wm'));
+      expect((await fetchOf(live.mem, 'wm'))!.state, kFetchWaiting);
+      // the wi-fi goes while it comes: the fetch is cut
+      eng.answer = 'error: net';
+      eng.during = () async => unmeteredNow = () async => false;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      // its next try comes round on mobile data
+      eng.during = null;
+      eng.answer = 'ok';
+      await live.mem.update(
+        'file_fetches',
+        {'next_at': 0},
+        where: 'msg_uid = ?',
+        whereArgs: ['wm'],
+      );
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1), reason: 'fetched on mobile data');
+    });
+
+    // the next try is due now, not after its back-off
+    Future<void> due(String uid) => live.mem.update(
+      'file_fetches',
+      {'next_at': 0},
+      where: 'msg_uid = ?',
+      whereArgs: [uid],
+    );
+
+    test('leaving wi-fi stops one that came on its own there at once; it '
+        'waits for wi-fi with what came, and comes back on wi-fi', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wn'));
+      expect((await fetchOf(live.mem, 'wn'))!.state, kFetchWaiting);
+      eng.during = () async {
+        // half of its one sealed chunk in
+        await File(
+          '${eng.fetched.last}.part',
+        ).writeAsBytes(List.filled((kDropChunk + 16) ~/ 2, 1));
+        unmeteredNow = () async => false;
+        await app.fileNetChanged();
+        eng.answer = 'error: cancelled';
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, contains('f:${'ab' * 16}'));
+      expect((await fetchOf(live.mem, 'wn'))!.state, kFetchAsks);
+      expect(live.msg('wn'), isNotNull, reason: 'filed, waits for wi-fi');
+      expect(fileWaitOf('wn')!.state, WaitState.asks);
+      expect(fileWaitOf('wn')!.share, closeTo(0.5, 0.01));
+      // on mobile data nothing comes, however often the pass runs
+      eng.during = null;
+      eng.answer = 'ok';
+      await app.fetchDropsInForTest(live);
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      unmeteredNow = () async => true;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+      expect(File(live.msg('wn')!['file_path'] as String).existsSync(), isTrue);
+    });
+
+    test('the files behind a cut one wait for wi-fi too', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wq1', id: 'a1'));
+      await from(_x, await drop('wq2', id: 'a2'));
+      eng.answer = 'error: net';
+      eng.during = () async => unmeteredNow = () async => false;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      expect((await fetchOf(live.mem, 'wq1'))!.state, kFetchAsks);
+      expect((await fetchOf(live.mem, 'wq2'))!.state, kFetchAsks);
+      expect(fileWaitOf('wq2')!.state, WaitState.asks);
+    });
+
+    test('one come off a wi-fi wait is cut when the wi-fi goes and is never '
+        'tried on mobile data', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      await from(_x, await drop('wc'));
+      expect((await fetchOf(live.mem, 'wc'))!.state, kFetchAsks);
+      unmeteredNow = () async => true;
+      eng.during = () async {
+        expect(fileWaitOf('wc')!.state, WaitState.coming);
+        unmeteredNow = () async => false;
+        await app.fileNetChanged();
+        eng.answer = 'error: cancelled';
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, contains('f:${'ab' * 16}'));
+      // its row stays asks: a restart on mobile data does not take it for
+      // a tap
+      expect((await fetchOf(live.mem, 'wc'))!.state, kFetchAsks);
+      expect(fileWaitOf('wc')!.state, WaitState.asks);
+      eng.during = null;
+      eng.answer = 'ok';
+      await due('wc');
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      unmeteredNow = () async => true;
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+      expect(File(live.msg('wc')!['file_path'] as String).existsSync(), isTrue);
+    });
+
+    test('a pause on one come off a wi-fi wait pauses it', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      await from(_x, await drop('wp'));
+      unmeteredNow = () async => true;
+      eng.during = () async {
+        await app.pauseDownload('wp');
+        eng.answer = 'error: cancelled';
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, contains('f:${'ab' * 16}'));
+      expect((await fetchOf(live.mem, 'wp'))!.state, kFetchPaused);
+      expect(fileWaitOf('wp')!.state, WaitState.paused);
+    });
+
+    test('a tap goes on over mobile data', () async {
+      await rule(GetKind.video, AutoGet.wifi);
+      await from(_x, await drop('wt'));
+      await app.downloadNow('wt');
+      eng.answer = 'error: net';
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(1));
+      expect((await fetchOf(live.mem, 'wt'))!.state, kFetchComing);
+      // a network change does not stop a tap's
+      eng.during = () async {
+        await app.fileNetChanged();
+        eng.answer = 'ok';
+      };
+      await due('wt');
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+      expect(eng.cancels, isEmpty);
+      expect(File(live.msg('wt')!['file_path'] as String).existsSync(), isTrue);
+    });
+
+    test('a kind set to come always goes on over mobile data', () async {
+      await rule(GetKind.video, AutoGet.always);
+      unmeteredNow = () async => true;
+      await from(_x, await drop('wa'));
+      eng.answer = 'error: net';
+      eng.during = () async {
+        unmeteredNow = () async => false;
+        await app.fileNetChanged();
+      };
+      await app.fetchDropsInForTest(live);
+      expect(eng.cancels, isEmpty);
+      expect((await fetchOf(live.mem, 'wa'))!.state, kFetchWaiting);
+      eng.during = null;
+      eng.answer = 'ok';
+      await due('wa');
+      await app.fetchDropsInForTest(live);
+      expect(eng.fetched, hasLength(2));
+    });
 
     test('a video sent as a file waits for a tap, on wi-fi too', () async {
       unmeteredNow = () async => true;

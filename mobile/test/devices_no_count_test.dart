@@ -15,6 +15,7 @@ const _owner = {
   'lib/devices/own_devices.dart',
   // linking one, and the notice of a new one: the owner's alone
   'lib/screens/link_screens.dart',
+  'lib/notifications.dart',
   'lib/devices/own_device_store.dart',
   'lib/app/link_app.dart',
   // removing them and a linked device's own end: the owner's devices alone

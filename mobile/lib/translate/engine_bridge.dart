@@ -54,12 +54,21 @@ class FetchStatus {
   // for a failure: "hash" or "net"
   final String kind;
   final String err;
+  // while it runs: "direct" or "tor", the way it goes now
+  final String route;
+  // "tor" while it waits for tor to connect
+  final String wait;
+  // no byte came for a minute
+  final bool stalled;
   const FetchStatus(
     this.state, {
     this.done = 0,
     this.total = 0,
     this.kind = '',
     this.err = '',
+    this.route = '',
+    this.wait = '',
+    this.stalled = false,
   });
 
   static FetchStatus parse(String s) {
@@ -71,6 +80,9 @@ class FetchStatus {
         total: (j['total'] as num?)?.toInt() ?? 0,
         kind: j['kind'] as String? ?? '',
         err: j['err'] as String? ?? '',
+        route: j['route'] as String? ?? '',
+        wait: j['wait'] as String? ?? '',
+        stalled: j['stalled'] as bool? ?? false,
       );
     } catch (_) {
       return const FetchStatus('failed', kind: 'net', err: 'bad answer');

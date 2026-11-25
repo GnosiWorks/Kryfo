@@ -176,6 +176,82 @@ extension AppStateDelivery on AppState {
     return at;
   }
 
+  /// when the decoy opened, or null outside one or with no time noted
+  DateTime? get quietSinceAt => sessionQuiet && _quietSince > 0
+      ? DateTime.fromMillisecondsSinceEpoch(_quietSince)
+      : null;
+
+  @visibleForTesting
+  void quietStartsForTest() => _quietStarts();
+
+  // the decoy opens now: what tor did before is the everyday side's
+  void _quietStarts() {
+    _quietSince = DateTime.now().millisecondsSinceEpoch;
+    _quietJobs = _jobRuns;
+    try {
+      _quietTor = engine.transportState();
+      _quietReconnect = engine.lastReconnect();
+    } catch (_) {
+      // no engine yet: nothing of it to hide
+      _quietTor = const {};
+      _quietReconnect = '';
+    }
+  }
+
+  /// tor's record in the engine's [tx] as the screens show it: in a decoy
+  /// only what came after it opened, as a Kryfo just set up would show
+  Map<String, dynamic> shownTor(Map<String, dynamic> tx) {
+    if (!sessionQuiet) return tx;
+    final out = Map<String, dynamic>.of(tx);
+    if (_quietSince <= 0) {
+      out
+        ..['bounce_counts'] = const <String, int>{}
+        ..['bounces'] = const []
+        ..['ctrl_dials'] = 0
+        ..['ctrl_timeouts'] = 0;
+      return out;
+    }
+    int less(Object? now, Object? then) =>
+        max(0, (now is int ? now : 0) - (then is int ? then : 0));
+    final had = _quietTor['bounce_counts'];
+    final counts = tx['bounce_counts'];
+    out['bounce_counts'] = <String, int>{
+      if (counts is Map)
+        for (final e in counts.entries)
+          if (e.key is String)
+            e.key as String: less(e.value, had is Map ? had[e.key] : 0),
+    };
+    final since = _quietSince ~/ 1000;
+    final bounces = tx['bounces'];
+    out['bounces'] = [
+      if (bounces is List)
+        for (final b in bounces)
+          if (b is Map && b['at'] is int && (b['at'] as int) >= since) b,
+    ];
+    for (final k in const ['ctrl_dials', 'ctrl_timeouts']) {
+      out[k] = less(tx[k], _quietTor[k]);
+    }
+    return out;
+  }
+
+  /// the engine's last reconnect line [now] as the screens show it: in a
+  /// decoy none until one ran after it opened. [tx] the engine's state
+  String shownReconnect(String now, Map<String, dynamic> tx) {
+    if (!sessionQuiet) return now;
+    if (_quietSince <= 0) return '';
+    final counts = shownTor(tx)['bounce_counts'];
+    final since = counts is Map && counts.values.any((v) => v is int && v > 0);
+    return since || now != _quietReconnect ? now : '';
+  }
+
+  /// how long this process has run, [up] ms, as the screens show it: in a
+  /// decoy no longer than the decoy has been open
+  int? shownUptime(int? up) {
+    if (!sessionQuiet || up == null) return up;
+    if (_quietSince <= 0) return null;
+    return min(up, max(0, DateTime.now().millisecondsSinceEpoch - _quietSince));
+  }
+
   // a computer is quit, not killed: the card names a phone
   bool get nudgeDue => !onDesktop && !sessionQuiet && _nudgeDue;
 

@@ -15,6 +15,9 @@ analyzer:
     - test/fixtures/invites_053/make_invites_053.dart
     # a package of its own, the 0.5.3 peer (tool/peer053/pubspec.yaml)
     - tool/peer053/**
+    # run inside released checkouts, against their code (make_06x.sh,
+    # open_newer.sh)
+    - test/fixtures/upgrade_06x/**
     # runs inside a 0.4.2 checkout, against that tree's code (make_042.sh)
     - test/fixtures/upgrade_042/make_042.dart
     # generated from app_fa.arb and app_ar.arb: the right-to-left messages

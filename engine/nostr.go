@@ -57,6 +57,10 @@ var (
 	fcCounterNow int
 )
 
+// tests that play both phones in one process: a hello or an opener sent
+// here is not taken for our own echo. off in the app
+var hearOwnRequests atomic.Bool
+
 // a kick makes every relay runner drop its socket and reconnect now, with
 // the since window, instead of waiting out the quiet timer. the periodic
 // job uses it: after a night asleep the sockets are dead and nothing knows
@@ -701,6 +705,19 @@ func pageQuiet() time.Duration {
 		return time.Duration(d)
 	}
 	return 20 * time.Second
+}
+
+// a walk that got nowhere on a socket that stays up asks again after this,
+// doubled each time to walkAgainMost. a var for the tests
+var walkAgainSet atomic.Int64
+
+const walkAgainMost = 5 * time.Minute
+
+func walkAgainAfter() time.Duration {
+	if d := walkAgainSet.Load(); d > 0 {
+		return time.Duration(d)
+	}
+	return 30 * time.Second
 }
 
 // how many times its limit a page reads at most while it waits for the
@@ -1375,12 +1392,15 @@ func nostrHkdf(secret, salt, info []byte, length int) []byte {
 var (
 	cachedNostrClients  = map[string]*http.Client{}
 	cachedNostrClientMu sync.Mutex
+	// moves on at every drop, so a client built while one ran is not kept
+	cachedNostrGen uint64
 )
 
 // the cached clients go, so new streams take the socks names now; kept sockets and door streams stay
 func nostrDropClients() {
 	cachedNostrClientMu.Lock()
 	cachedNostrClients = map[string]*http.Client{}
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 }
 
@@ -1389,6 +1409,7 @@ func nostrDropClients() {
 func nostrResetClient() {
 	cachedNostrClientMu.Lock()
 	cachedNostrClients = map[string]*http.Client{}
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 	updateResetClient()
 	dropSocksAddr()
@@ -1447,29 +1468,56 @@ func torNostrClientFor(lane string) (*http.Client, error) {
 
 // the lane's client over tor's socks listener, on any route
 func torClientFor(lane string) (*http.Client, error) {
-	cachedNostrClientMu.Lock()
-	defer cachedNostrClientMu.Unlock()
 	// "" is the direct client's
 	key := lane
 	if key == "" {
 		key = "tor"
 	}
-	if c := cachedNostrClients[key]; c != nil {
-		return c, nil
+	return cachedTorClient(key, laneKind(lane), func() string { return laneName(lane) })
+}
+
+// the client kept under key, or one built over tor's socks listener under
+// the socks name name() gives. the build runs with no lock held: without
+// the pin, finding the socks port is a control-port round trip, and a mode
+// switch on the ui thread takes cachedNostrClientMu. one built while a drop
+// ran is built again, so a reset or a new circuit name always wins. [kind]
+// names it in the log when it is built, "" for none
+func cachedTorClient(key, kind string, name func() string) (*http.Client, error) {
+	var c *http.Client
+	for try := 0; try < 3; try++ {
+		cachedNostrClientMu.Lock()
+		have, gen := cachedNostrClients[key], cachedNostrGen
+		cachedNostrClientMu.Unlock()
+		if have != nil {
+			return have, nil
+		}
+		mu.Lock()
+		t := torNode
+		mu.Unlock()
+		if t == nil {
+			return nil, fmt.Errorf("tor not started")
+		}
+		d, err := torDialerAs(context.Background(), t, name())
+		if err != nil {
+			return nil, fmt.Errorf("tor dialer: %v", err)
+		}
+		c = torLaneClient(torDialCtx(d))
+		cachedNostrClientMu.Lock()
+		if gen == cachedNostrGen {
+			if have := cachedNostrClients[key]; have != nil {
+				c = have
+			} else {
+				cachedNostrClients[key] = c
+				if kind != "" {
+					log.Printf("nostr: %s client built over tor's socks listener", kind)
+				}
+			}
+			cachedNostrClientMu.Unlock()
+			return c, nil
+		}
+		cachedNostrClientMu.Unlock()
 	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil {
-		return nil, fmt.Errorf("tor not started")
-	}
-	d, err := torDialerAs(context.Background(), t, laneName(lane))
-	if err != nil {
-		return nil, fmt.Errorf("tor dialer: %v", err)
-	}
-	c := torLaneClient(torDialCtx(d))
-	cachedNostrClients[key] = c
-	log.Printf("nostr: %s client built over tor's socks listener", laneKind(lane))
+	// drops kept coming: this one serves the call and is not kept
 	return c, nil
 }
 
@@ -2787,6 +2835,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 							// walked before, and its walk pauses in junk
 							fc := lane == laneFirstContact
 							skip := m
+							again := walkAgainAfter()
 							if fc && !skip.Started() {
 								skip = junkOf(ck)
 							}
@@ -2856,10 +2905,33 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 									if skip.Started() && from <= skip.Top && from > skip.Cursor {
 										start = skip.Cursor
 									}
-									if cctx.Err() == nil && res.Until < start {
-										r.close()
+									if cctx.Err() != nil {
+										return
 									}
-									return
+									if res.Until < start {
+										r.close()
+										return
+									}
+									// a public relay's read ends as before
+									if !ownEntry {
+										return
+									}
+									// got nowhere on one of our stores: asked
+									// again on this socket in a while, so one
+									// page that went quiet does not leave the
+									// address unwalked for as long as the socket
+									// lives. what waits on this walk is let go
+									// first
+									settled()
+									t := time.NewTimer(again)
+									select {
+									case <-cctx.Done():
+										t.Stop()
+										return
+									case <-t.C:
+									}
+									again = min(again*2, walkAgainMost)
+									continue
 								}
 								break
 							}
@@ -3633,7 +3705,9 @@ func nostrSendFirstContactAs(ident int, peerArg, fcPk, msg string, hidden bool) 
 		return fmt.Sprintf("error: wrap convert: %v", err)
 	}
 	nostrMu.Lock()
-	nostrSentIDs[ev.ID.Hex()] = true
+	if !hearOwnRequests.Load() {
+		nostrSentIDs[ev.ID.Hex()] = true
+	}
 	if len(nostrSentIDs) > 4096 {
 		nostrSentIDs = map[string]bool{}
 	}

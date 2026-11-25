@@ -147,6 +147,7 @@ func dropLane(lane string) {
 	// the lane's client from tor's socks port too (knock.go), or the next
 	// one on this lane would ride the old circuit
 	delete(cachedNostrClients, "tor:"+lane)
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 	pubCloseAll(lane)
 }

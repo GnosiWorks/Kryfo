@@ -137,6 +137,14 @@ there is one) and the linux tarball into repro/out/ too, then `./sums.sh out X.Y
 SHA256SUMS-windows and SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` checks all three.
 each line is `<sha256>  <file name>`, as sha256sum writes it. `./sums-test.sh` tests it.
 
+the sums are signed with the sums key (ed25519, kept offline; the app pins its public half
+in engine/sumsig/pin.go). `scripts/make-sums-key.sh` makes it once. release.sh reads
+mobile/android/sums.properties (`keyFile=`, and `keyPassword=` unless it is asked at the
+prompt) and sums.sh writes `SHA256SUMS.sig` beside each sums file. after adding the windows
+and linux files, run sums.sh again with `KRYFO_SUMS_KEY=<key>` so the signatures are made
+again too. once a key is pinned, sums.sh refuses to write unsigned sums and `--check` checks
+every .sig. attach the .sig files to the release with the sums.
+
 ## version codes
 
 pubspec's `+N` becomes N*10 + one digit per apk:

@@ -363,10 +363,20 @@ if [ -n "$RC" ]; then
 else
   # SHA256SUMS now; run it again once the windows and linux files are in $OUT
   version=$(git -C "$REPO" show "$COMMIT:mobile/pubspec.yaml" | sed -n 's/^version: *\([^+ ]*\).*/\1/p')
+  # the sums key, read like key.properties: keyFile= and, if it is not
+  # asked for at the prompt, keyPassword=. no file, no signatures
+  SUMSPROPS="$REPO/mobile/android/sums.properties"
+  if [ -f "$SUMSPROPS" ]; then
+    KRYFO_SUMS_KEY=$(grep '^keyFile=' "$SUMSPROPS" | cut -d= -f2-)
+    KRYFO_SUMS_KEY_PASS=$(grep '^keyPassword=' "$SUMSPROPS" | cut -d= -f2- || true)
+    export KRYFO_SUMS_KEY KRYFO_SUMS_KEY_PASS
+  else
+    echo "no mobile/android/sums.properties: SHA256SUMS goes out unsigned" >&2
+  fi
   ./sums.sh "$OUT" "$version"
 fi
 echo
 echo "these are the release. attach them, the shim's source tarball and"
-echo "SHA256SUMS to the github release."
+echo "SHA256SUMS (and SHA256SUMS.sig) to the github release."
 echo "to have someone else confirm them, or to check them later:"
 echo "  ${BUILD_NAME:+HALO_BUILD_NAME=$BUILD_NAME }./verify.sh --ref $REF $OUT/app-*-release*.apk"

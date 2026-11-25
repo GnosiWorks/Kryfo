@@ -373,8 +373,14 @@ class ChatTranslation extends ChangeNotifier {
     final lang = _sure(text) ?? _shortLang(text, side);
     if (lang == null) return const MenuAsk(null, null);
     final base = baseLang(lang);
-    if (base == hub.into || hub.mine.contains(base)) return null;
-    return MenuAsk(lang, hub.askedOffer(lang));
+    if (hub.mine.contains(base)) return null;
+    final o = hub.askedOffer(lang);
+    // the language translations go into, not ticked as read (an app
+    // language being learnt): only into another one they read
+    if (base == hub.into) {
+      return o != null && hub.mine.contains(o.to) ? MenuAsk(lang, o) : null;
+    }
+    return MenuAsk(lang, o);
   }
 
   // the language of [text] when there are words enough to tell
@@ -386,13 +392,15 @@ class ChatTranslation extends ChangeNotifier {
 
   // a message too short to offer by itself: the chat's language when its
   // script fits it, else its own script's when that says (chinese has no
-  // spaces, so 我很开心 is short however it is counted). latin is not
-  // told apart in a word or two
+  // spaces, so 我很开心 is short however it is counted). latin alone goes by
+  // its own sure guess (its letters or common words: jesteś tutaj), else by
+  // the chat
   String? _shortLang(String text, Iterable<String> side) {
     final main = mainLanguage(side);
     final g = _guesses[text] ??= hub.guess(text);
-    if (g.lang.isEmpty || g.share < kForeignShare || _latinIn.hasMatch(text)) {
-      return main;
+    if (g.lang.isEmpty || g.share < kForeignShare) return main;
+    if (_latinIn.hasMatch(text)) {
+      return _otherScript.hasMatch(text) ? main : g.lang;
     }
     if (main != null && _sameScript(g.lang, main)) return main;
     return g.lang;
@@ -610,6 +618,8 @@ class MenuAsk {
 }
 
 final _latinIn = RegExp(r'\p{Script=Latin}', unicode: true);
+// a letter of any script but latin
+final _otherScript = RegExp(r'(?!\p{Script=Latin})\p{L}', unicode: true);
 
 // a short guess the chat's language fits: the same one, or han alone (read
 // as chinese) in a japanese chat. kana says japanese by itself

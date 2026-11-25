@@ -19,20 +19,25 @@ import (
 var (
 	memFolderMu sync.Mutex
 	memFolderOn bool
-	memFolder   = map[string][]byte{}
+	// a phone's: the onion key alone in memory (onion_mem.go)
+	memOnionOn bool
+	memFolder  = map[string][]byte{}
 )
 
 // the files kept in memory when it is on, by name: the onion key and every
-// nostr_ file the engine writes
+// nostr_ file the engine writes. with only the key's on, the key alone
 func memName(p string) (string, bool) {
 	memFolderMu.Lock()
-	on := memFolderOn
+	on, key := memFolderOn, memOnionOn
 	memFolderMu.Unlock()
-	if !on {
-		return "", false
-	}
 	n := filepath.Base(p)
-	return n, n == "onion.key" || strings.HasPrefix(n, "nostr_")
+	switch {
+	case on:
+		return n, n == "onion.key" || strings.HasPrefix(n, "nostr_")
+	case key:
+		return n, n == "onion.key"
+	}
+	return "", false
 }
 
 // on or off; off zeroes and drops what memory held

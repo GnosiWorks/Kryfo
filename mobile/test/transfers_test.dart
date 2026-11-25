@@ -164,6 +164,41 @@ void main() {
     });
   });
 
+  group('wi-fi as android says it', () {
+    String net(Map<String, Object?> m) => jsonEncode({'on': true, ...m});
+    test('an unmetered wi-fi or cable counts', () {
+      expect(unmeteredDetail(net({'kind': 'wifi', 'metered': false})), isTrue);
+      expect(
+        unmeteredDetail(net({'kind': 'ethernet', 'metered': false})),
+        isTrue,
+      );
+    });
+
+    test('a metered wi-fi, a hotspot android marks so, does not', () {
+      expect(unmeteredDetail(net({'kind': 'wifi', 'metered': true})), isFalse);
+    });
+
+    test('data saver on: nothing counts', () {
+      expect(
+        unmeteredDetail(net({'kind': 'wifi', 'metered': false, 'saver': true})),
+        isFalse,
+      );
+    });
+
+    test('mobile data counts as metered, an unmetered plan too', () {
+      expect(
+        unmeteredDetail(net({'kind': 'cellular', 'metered': false})),
+        isFalse,
+      );
+      expect(unmeteredDetail(jsonEncode({'on': false})), isFalse);
+    });
+
+    test('a word without metered says nothing', () {
+      expect(unmeteredDetail(net({'kind': 'wifi'})), isNull);
+      expect(unmeteredDetail('not json'), isNull);
+    });
+  });
+
   group('a waiting file says', () {
     const mb = 1024 * 1024;
     test('what it waits for', () {
@@ -181,6 +216,21 @@ void main() {
         rule: AutoGet.never,
       );
       expect(fileWaitLine(n, unmetered: false), '4.0 MB · Tap to get it');
+    });
+
+    test('one cut as the phone left wi-fi: how far it got, and that it '
+        'waits for wi-fi', () {
+      const w = FileWait(
+        size: 4 * mb,
+        state: WaitState.asks,
+        rule: AutoGet.wifi,
+        share: 0.25,
+      );
+      expect(
+        fileWaitLine(w, unmetered: false),
+        'Waiting for Wi-Fi · 1.0 MB of 4.0 MB',
+      );
+      expect(fileWaitLine(w, unmetered: true), '4.0 MB · Tap to get it');
     });
 
     test('how far it is', () {

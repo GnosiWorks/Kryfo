@@ -8,9 +8,11 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart' show sha256;
 
-/// the kinds a device may ask: someone added
+/// the kinds a device may ask: someone added, or whether its phone's list
+/// still names it (a start check that cannot tell otherwise)
 const kAskAdd = 'add';
-const kOwnAskKinds = {kAskAdd};
+const kAskStill = 'still';
+const kOwnAskKinds = {kAskAdd, kAskStill};
 
 /// the most a link or a name may be, in characters: a card with its keys
 /// is a few thousand

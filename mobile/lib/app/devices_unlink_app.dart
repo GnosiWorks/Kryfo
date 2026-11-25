@@ -53,12 +53,7 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     },
     historyEnd: _historyUnlinked,
     allowed: () => _ownSends && !linkedRole,
-    // the push book lets the removed devices' addresses go at its next round
-    // and with the last device gone no answer waits for its chat to open
-    removed: (_, _) {
-      _madeApp?._helperSoon();
-      unawaited(_madeApp?.answersUnseenGo());
-    },
+    removed: _ownRemovedHere,
   );
   recv.ownLeft = (ident, device, key, why) async =>
       _ownUnlink?.left(ident, device, key);
@@ -68,21 +63,7 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     if (linkedRole) _linkRemovedNow();
     unawaited(_linkedEnds(LinkedEnd.removed));
   };
-  recv.ownGoneHere = (ident, gone) async {
-    final db = await live.open();
-    final uids = await ownDevicesWithKeys(db, ident, [
-      for (final g in gone) (id: g.id, key: g.key),
-    ]);
-    if (uids.isEmpty) return;
-    await markOwnDevicesGone(
-      db,
-      uids,
-      why: kGoneRemoved,
-      at: DateTime.now().millisecondsSinceEpoch,
-      notice: true,
-    );
-    await readLinkNotices(db);
-  };
+  recv.ownGoneHere = _ownGoneHere;
   recv.alarms.listen((a) {
     if (a.kind != 'unknown_device') return;
     unawaited(() async {
@@ -126,6 +107,51 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
   }
 }
 
+// a removal finished on the phone, whichever way it came: the devices page,
+// a device that unlinked itself, one unused. the push book lets the removed
+// devices' addresses go at its next round and with the last device gone no
+// answer waits for its chat to open. note to self's line is read again
+void _ownRemovedHere(List<String> uids, String why) {
+  _madeApp?._helperSoon();
+  unawaited(_madeApp?.answersUnseenGo());
+  unawaited(notesSyncedRead());
+}
+
+// a linked device: my devices [gone] left my list, removed on another one.
+// note to self's line is read again
+Future<void> _ownGoneHere(
+  int ident,
+  List<({int id, String key, int reg})> gone,
+) async {
+  try {
+    final db = await live.open();
+    final uids = await ownDevicesWithKeys(db, ident, [
+      for (final g in gone) (id: g.id, key: g.key),
+    ]);
+    if (uids.isEmpty) return;
+    await markOwnDevicesGone(
+      db,
+      uids,
+      why: kGoneRemoved,
+      at: DateTime.now().millisecondsSinceEpoch,
+      notice: true,
+    );
+    await readLinkNotices(db);
+  } finally {
+    unawaited(notesSyncedRead());
+  }
+}
+
+@visibleForTesting
+void ownRemovedHereForTest(List<String> uids, String why) =>
+    _ownRemovedHere(uids, why);
+
+@visibleForTesting
+Future<void> ownGoneHereForTest(
+  int ident,
+  List<({int id, String key, int reg})> gone,
+) => _ownGoneHere(ident, gone);
+
 // the phone's time in touch with a relay since the last tick counts for
 // every device; one past 30 days of it is removed, from the everyday side
 // alone. a removal owed goes with it
@@ -167,6 +193,14 @@ Future<void> _quietTick() async {
 
 /// the devices page's removal: from the everyday side of the phone alone
 Future<void> _unlinkOwn(List<String> uids) async {
+  try {
+    await _unlinkOwnNow(uids);
+  } finally {
+    unawaited(notesSyncedRead());
+  }
+}
+
+Future<void> _unlinkOwnNow(List<String> uids) async {
   await _ownUnlink?.remove(uids, why: kGoneRemoved);
 }
 
@@ -388,6 +422,24 @@ Future<void> _closeUnlinked() async {
 // the 'ou' word to my phone, sealed on its own session
 Future<DevLast?> _sealWord(DeviceSend send, DeviceState ds, String word) async {
   final m = await _devMeOf(kMainIdent);
+  if (m == null) return null;
+  return _sealToPhone(
+    send,
+    ds,
+    '$kEnvelopePrefix${jsonEncode({
+      'u': 'ou:${m.device}',
+      'ou': {'w': word},
+    })}',
+  );
+}
+
+// [frame] sealed on my phone's session now, kept nowhere
+Future<DevLast?> _sealToPhone(
+  DeviceSend send,
+  DeviceState ds,
+  String frame,
+) async {
+  final m = await _devMeOf(kMainIdent);
   final cur = await ds.call(await live.open(), 'current', {
     'ident': kMainIdent,
   });
@@ -403,11 +455,7 @@ Future<DevLast?> _sealWord(DeviceSend send, DeviceState ds, String word) async {
     addr: kOwnDevices,
     pin: phone.first['key'] as String,
     reg: (phone.first['reg'] as num?)?.toInt() ?? 0,
-    frame:
-        '$kEnvelopePrefix${jsonEncode({
-          'u': 'ou:${m.device}',
-          'ou': {'w': word},
-        })}',
+    frame: frame,
   );
 }
 

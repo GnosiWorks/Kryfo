@@ -88,7 +88,7 @@ class TranslationHub extends ChangeNotifier {
     await store.save(s);
   }
 
-  Set<String> get mine => readLangs(appLang(), _settings.mine);
+  Set<String> get mine => readLangs(_settings.mine);
 
   // the language translations go into
   String get into =>
@@ -142,7 +142,8 @@ class TranslationHub extends ChangeNotifier {
   String? notYetOf(LangGuess g, String text) {
     if (!on || !wordyEnough(text) || !isForeign(g, mine)) return null;
     final from = baseLang(g.lang);
-    if (_settings.never.contains(from)) return null;
+    // the language translations go into has nothing to wait for
+    if (from == into || _settings.never.contains(from)) return null;
     if (catalog.packsOf(from).isNotEmpty) return null;
     return g.lang;
   }

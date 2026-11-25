@@ -1,6 +1,9 @@
 package app.kryfo
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
@@ -18,7 +21,8 @@ import org.json.JSONObject
 // them, and a read of our own could race them with an older answer. the
 // old default's onLost can come after the new one is up, and then it
 // changes nothing. the network there at the start and the same word again
-// are not news: only a word that differs from the last is reported.
+// are not news: only a word that differs from the last is reported. data
+// saver's word comes on another thread, so each step holds the tracker.
 class NetTracker<N>(
     private val describe: (N?) -> String,
     private val report: (String) -> Unit,
@@ -27,20 +31,29 @@ class NetTracker<N>(
 ) {
     private var current: N? = null
 
+    @Synchronized
     fun available(n: N) {
         current = n
         if (!capsFollow) say(describe(n))
     }
 
+    @Synchronized
     fun changed(n: N, state: String) {
         current = n
         say(state)
     }
 
+    @Synchronized
     fun lost(n: N) {
         if (n != current) return
         current = null
         say(describe(null))
+    }
+
+    // something outside the callbacks changed the word, data saver say
+    @Synchronized
+    fun again() {
+        say(describe(current))
     }
 
     private fun say(state: String) {
@@ -52,8 +65,10 @@ class NetTracker<N>(
 
 // the default network as android sees it: whether there is one, its type,
 // whether android validated it, whether a captive portal sits in front and
-// whether a vpn carries it, and android's handle for it, so a new network
-// of the same type is told from the one before. dart hands each change to
+// whether a vpn carries it, whether android counts it as metered (a phone's
+// hotspot, a wi-fi marked metered) and whether data saver is on for us, and
+// android's handle for it, so a new network of the same type is told from
+// the one before. downloads set to wi-fi only read metered and data saver. dart hands each change to
 // the engine, where automatic bridges read it. android validates against a
 // google host that some networks block, so this is a hint, never proof.
 object NetWatch {
@@ -62,6 +77,7 @@ object NetWatch {
     private val main = Handler(Looper.getMainLooper())
     private var channel: MethodChannel? = null
     @Volatile private var packages: PackageManager? = null
+    @Volatile private var conn: ConnectivityManager? = null
     @Volatile private var last = describe(null, null)
 
     // tor vpn apps (the manifest's queries name them). inside one tor cannot
@@ -94,6 +110,7 @@ object NetWatch {
         }
         channel = ch
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return
+        conn = cm
         try {
             val active = cm.activeNetwork
             last = describe(active, active?.let { cm.getNetworkCapabilities(it) })
@@ -116,6 +133,18 @@ object NetWatch {
                     tracker.lost(network)
                 }
             })
+            // data saver on or off brings no network callback
+            val saver = object : BroadcastReceiver() {
+                override fun onReceive(c: Context?, i: Intent?) {
+                    tracker.again()
+                }
+            }
+            val filter = IntentFilter(ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.applicationContext.registerReceiver(saver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                context.applicationContext.registerReceiver(saver, filter)
+            }
         } catch (e: Exception) {
             // a phone that refuses the callback keeps the old signal only
             DebugLog.i("halo-engine", "net watch: ${e.javaClass.simpleName}")
@@ -132,6 +161,15 @@ object NetWatch {
                 DebugLog.i("halo-engine", "net watch: ${e.javaClass.simpleName}")
             }
         }
+    }
+
+    // data saver on, whether or not the person let us past it: wi-fi only
+    // downloads then wait
+    private fun saverOn(): Boolean = try {
+        (conn?.restrictBackgroundStatus ?: ConnectivityManager.RESTRICT_BACKGROUND_STATUS_DISABLED) !=
+            ConnectivityManager.RESTRICT_BACKGROUND_STATUS_DISABLED
+    } catch (e: Exception) {
+        false
     }
 
     private fun describe(network: Network?, caps: NetworkCapabilities?): String {
@@ -157,6 +195,8 @@ object NetWatch {
             }
         )
         o.put("net", network.networkHandle)
+        o.put("metered", !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
+        o.put("saver", saverOn())
         return o.toString()
     }
 }

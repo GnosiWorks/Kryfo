@@ -15289,7 +15289,7 @@ abstract class AppLocalizations {
   /// under that row and in its sheet
   ///
   /// In en, this message translates to:
-  /// **'Messages in these aren\'t offered for translation. The app\'s language is always one of them.'**
+  /// **'Messages in these aren\'t offered for translation.'**
   String get translateMyLanguagesHint;
 
   /// the language messages are translated into
@@ -17092,12 +17092,6 @@ abstract class AppLocalizations {
   /// **'On this computer'**
   String get desktopRunSection;
 
-  /// switch: closing the window hides kryfo to the tray instead of quitting
-  ///
-  /// In en, this message translates to:
-  /// **'Keep running in the tray'**
-  String get desktopTrayRow;
-
   /// under the tray switch
   ///
   /// In en, this message translates to:
@@ -18100,6 +18094,12 @@ abstract class AppLocalizations {
   /// **'Paused · {detail}'**
   String transferPausedAt(String detail);
 
+  /// waiting file bubble: a wi-fi only download cut part way as the phone left wi-fi (or went on a metered network); it goes on by itself on wi-fi. detail like 12.4 mb of 40.0 mb
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi · {detail}'**
+  String transferWaitsWifiAt(String detail);
+
   /// waiting file bubble, after the size: a tap brings the file
   ///
   /// In en, this message translates to:
@@ -19042,12 +19042,6 @@ abstract class AppLocalizations {
   /// **'Drop here to keep it'**
   String get notesDropToKeep;
 
-  /// note to self's line under its title when it reaches the person's other devices
-  ///
-  /// In en, this message translates to:
-  /// **'On all your devices'**
-  String get notesOnAllDevices;
-
   /// note to self's empty page when it reaches the person's other devices
   ///
   /// In en, this message translates to:
@@ -19330,6 +19324,18 @@ abstract class AppLocalizations {
   /// **'Waiting for Wi-Fi'**
   String get translateWaitsWifiShort;
 
+  /// a pack download line while it waits for Tor to connect
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Tor'**
+  String get translateWaitingTor;
+
+  /// a pack download line when no bytes came for a minute; it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came in for a minute. Still trying.'**
+  String get translateStalled;
+
   /// the pack sheet when a message needs two languages packs (through english): both names and their total size
   ///
   /// In en, this message translates to:
@@ -19467,6 +19473,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} tried to send more than {count} answers in an hour. If that wasn\'t you, remove it.'**
   String devicesManyAnswersLine(String name, String count);
+
+  /// the line under devicesManyAnswersNotice when a linked computer deleted more of the person's messages on the phone in an hour than the phone takes. {name}: the computer's name; {count}: how many deletes an hour the phone takes from one computer (500)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} tried to delete more than {count} of your messages in an hour. If that wasn\'t you, remove it.'**
+  String devicesManyDeletesLine(String name, String count);
 
   /// file menu, first row: opens the file in Kryfo's own viewer
   ///
@@ -20835,6 +20847,1824 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.'**
   String get settingsBlockAiLineDesk;
+
+  /// Me tab, Share & connect: the row that opens Share Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Share Kryfo offline'**
+  String get shareOfflineRow;
+
+  /// Me tab: the hint under "Share Kryfo offline"
+  ///
+  /// In en, this message translates to:
+  /// **'No internet needed'**
+  String get shareOfflineRowHint;
+
+  /// Add someone sheet and page: a row for a person who has no Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t have Kryfo yet?'**
+  String get shareNoKryfoYet;
+
+  /// Add someone: the line under "They don't have Kryfo yet?"
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to them offline, phone to phone'**
+  String get shareGiveOffline;
+
+  /// title of the screen that picks how to give Kryfo to someone
+  ///
+  /// In en, this message translates to:
+  /// **'Share Kryfo'**
+  String get sharePickTitle;
+
+  /// Share Kryfo headline, two lines; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'No internet?\n*Pass it on.*'**
+  String get sharePickHead;
+
+  /// Share Kryfo: the line under the headline
+  ///
+  /// In en, this message translates to:
+  /// **'Give Kryfo to someone next to you. No app store, no internet, nobody in between.'**
+  String get sharePickLine;
+
+  /// Share Kryfo: small section label above the ways
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get shareHow;
+
+  /// the way where this phone makes a small Wi-Fi and the other phone downloads; also the screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Phone to phone'**
+  String get sharePhoneToPhone;
+
+  /// small chip after "Phone to phone": the best way
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get shareBest;
+
+  /// hint under "Phone to phone" on Android 13 and later
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone makes a small Wi-Fi. They scan, then download.'**
+  String get sharePhoneHint;
+
+  /// hint under "Phone to phone" on older Android, where the person turns on their own hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your hotspot. They scan, then download.'**
+  String get sharePhoneHintOwn;
+
+  /// hint under "Send the app file"
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Share, Bluetooth or any app'**
+  String get shareSendFileHint;
+
+  /// the way that saves the app file to a stick or card; also a sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Save to a USB stick or SD card'**
+  String get shareUsb;
+
+  /// hint under "Save to a USB stick or SD card"
+  ///
+  /// In en, this message translates to:
+  /// **'For someone you meet later'**
+  String get shareUsbHint;
+
+  /// card label: the 4 check words of this copy of Kryfo (the words stay English)
+  ///
+  /// In en, this message translates to:
+  /// **'Your Kryfo\'s 4 words'**
+  String get shareYourWords;
+
+  /// under the 4 words
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo shows the same 4 words once it\'s installed.'**
+  String get shareTheirsShowSame;
+
+  /// Share Kryfo footer; version like 0.6.3, size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} · {size} · for Android phones. iPhones can only install from the App Store.'**
+  String sharePickFoot(String version, String size);
+
+  /// a file size in megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB'**
+  String shareMb(int mb);
+
+  /// small label above the step that the other phone does
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2 · their phone'**
+  String get shareStepOneTheirs;
+
+  /// while Android starts the small Wi-Fi
+  ///
+  /// In en, this message translates to:
+  /// **'Making a small Wi-Fi'**
+  String get shareMakingWifi;
+
+  /// under "Making a small Wi-Fi"
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this phone and theirs. A few seconds.'**
+  String get shareMakingWifiLine;
+
+  /// headline above the Wi-Fi QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to join my Wi-Fi'**
+  String get shareScanToJoin;
+
+  /// screen reader label of the Wi-Fi QR code
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to join the Wi-Fi'**
+  String get shareQrJoinLabel;
+
+  /// the Wi-Fi name, a label
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get shareNetwork;
+
+  /// the Wi-Fi password, a label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get sharePassword;
+
+  /// under the Wi-Fi name and password
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this phone and theirs. It isn\'t connected to the internet.'**
+  String get shareOnlyTheseTwo;
+
+  /// yellow note when the phone dropped its Wi-Fi to make the small one
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone left its own Wi-Fi for this. Kryfo uses mobile data until you stop sharing.'**
+  String get shareLeftWifi;
+
+  /// button: the other phone joined the Wi-Fi
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re connected'**
+  String get shareTheyreConnected;
+
+  /// small label, older Android: the person turns on their own hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2 · your hotspot'**
+  String get shareStepOneHotspot;
+
+  /// headline, older Android
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your hotspot'**
+  String get shareTurnOnHotspot;
+
+  /// older Android: why the person turns on the hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'On this Android version Kryfo can\'t make the Wi-Fi itself. It\'s one switch in settings.'**
+  String get shareOwnLine;
+
+  /// a step and a button: opens Android's hotspot settings
+  ///
+  /// In en, this message translates to:
+  /// **'Open hotspot settings'**
+  String get shareOpenHotspotSettings;
+
+  /// older Android, step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Wi-Fi hotspot'**
+  String get shareOwnStep2;
+
+  /// older Android, step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to Kryfo'**
+  String get shareOwnStep3;
+
+  /// Kryfo noticed the hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'Your hotspot is on'**
+  String get shareHotspotOn;
+
+  /// Kryfo waits for the hotspot to come on
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your hotspot'**
+  String get shareWaitingHotspot;
+
+  /// older Android: how the other phone joins
+  ///
+  /// In en, this message translates to:
+  /// **'They join it from their Wi-Fi settings, with the name and password your settings show. If your mobile data is on, they can use it while they\'re joined.'**
+  String get shareOwnJoinLine;
+
+  /// small label above the download QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 2 · their camera'**
+  String get shareStepTwo;
+
+  /// headline above the download QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to download'**
+  String get shareScanToDownload;
+
+  /// screen reader label of the download QR code
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to download Kryfo'**
+  String get shareQrPageLabel;
+
+  /// under the QR code: the address to type in a browser instead
+  ///
+  /// In en, this message translates to:
+  /// **'Or open {link}'**
+  String shareOrOpen(String link);
+
+  /// under the address
+  ///
+  /// In en, this message translates to:
+  /// **'This code works while this screen is open.'**
+  String get shareWhileOpen;
+
+  /// next to a big number of finished downloads; the number is shown on its own, not in this text
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{download done} other{downloads done}}'**
+  String shareDownloadsDone(int count);
+
+  /// a download running, in megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading · {done} of {total} MB'**
+  String shareDownloading(int done, int total);
+
+  /// after a download finished
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for the next person'**
+  String get shareReadyNext;
+
+  /// nobody has downloaded yet
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for them'**
+  String get shareWaitingThem;
+
+  /// card label above the 4 words
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo will show'**
+  String get shareTheirsWillShow;
+
+  /// link: opens the screen to compare the 4 words
+  ///
+  /// In en, this message translates to:
+  /// **'Check together'**
+  String get shareCheckTogether;
+
+  /// above the stop button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this screen open until they\'re done.'**
+  String get shareKeepOpen;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get shareStop;
+
+  /// screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Check the 4 words'**
+  String get shareCheckTitle;
+
+  /// headline; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Same *4 words?*'**
+  String get shareSameWords;
+
+  /// share_check_screen.dart, next to the green tick: what the 4 words do and do not prove; never claim the copy is genuine
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words help you spot a mix-up. To be sure it\'s genuine, share it over your own Wi-Fi or a cable.'**
+  String get shareSameOk;
+
+  /// what different words mean
+  ///
+  /// In en, this message translates to:
+  /// **'Different words: tell them not to use it, and to delete it.'**
+  String get shareSameBad;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sharing'**
+  String get shareBackToSharing;
+
+  /// big headline when people downloaded it; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo *passed on*'**
+  String get shareDoneHead;
+
+  /// under "Kryfo passed on"
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person got it from you.} other{{count} people got it from you.}} Ask them to check the 4 words before they use it.'**
+  String shareDoneLine(int count);
+
+  /// older Android: Kryfo cannot turn the hotspot off itself
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is off. Your hotspot is still on, so turn it off when you\'re done.'**
+  String get shareDoneOwn;
+
+  /// privacy line at the end
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing about who downloaded is kept.'**
+  String get shareNothingKept;
+
+  /// privacy line at the end, Android 13 and later
+  ///
+  /// In en, this message translates to:
+  /// **'The small Wi-Fi is off again. Nothing about who downloaded is kept.'**
+  String get shareWifiOffKept;
+
+  /// share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version
+  ///
+  /// In en, this message translates to:
+  /// **'Theirs should also say Kryfo {version}. An older version? Ask them to delete it.'**
+  String shareCheckVersionLine(String version);
+
+  /// receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen
+  ///
+  /// In en, this message translates to:
+  /// **'This copy is Kryfo {version}. Your friend\'s screen should show the same version.'**
+  String shareRxVersionLine(String version);
+
+  /// share_page.dart, the receiver's web page, in the 4-words card
+  ///
+  /// In en, this message translates to:
+  /// **'This is Kryfo {version}. It shows the same version when it first opens.'**
+  String sharePageVersion(String version);
+
+  /// share_page.dart, the receiver's web page, last line: fewer traces on their phone
+  ///
+  /// In en, this message translates to:
+  /// **'After installing, delete the downloaded file and forget this Wi-Fi.'**
+  String get sharePageAfter;
+
+  /// computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked against the release yet. Kryfo checks it once Tor is connected.'**
+  String get shareDeskOwnUnchecked;
+
+  /// computer share: the row of this computer's own installer when its checksum differs from the release
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t match the release, so Kryfo won\'t hand it out.'**
+  String get shareDeskOwnOther;
+
+  /// computer share: headline when its own installer is not handed out because it is not checked
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo hands out only installers it has checked'**
+  String get shareDeskOwnCheckHead;
+
+  /// computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps
+  ///
+  /// In en, this message translates to:
+  /// **'The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.'**
+  String get shareWifiOffKryfoKept;
+
+  /// button: opens your code so they can add you
+  ///
+  /// In en, this message translates to:
+  /// **'Show my QR to add me'**
+  String get shareShowMyQr;
+
+  /// headline when sharing ended without a celebration
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing stopped'**
+  String get shareStopped;
+
+  /// stopped before anyone downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody downloaded this time. The small Wi-Fi is off again.'**
+  String get shareStoppedZero;
+
+  /// older Android: stopped before anyone downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody downloaded this time. Your hotspot is still on, turn it off in settings when you like.'**
+  String get shareStoppedZeroOwn;
+
+  /// sharing stopped because the person left the screen
+  ///
+  /// In en, this message translates to:
+  /// **'You left the share screen, so Kryfo stopped sharing. A download that was running got 2 minutes to finish.'**
+  String get shareStoppedLeft;
+
+  /// sharing stopped because the app lock came up
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo locked, so sharing stopped. A download that was running got 2 minutes to finish.'**
+  String get shareStoppedLock;
+
+  /// sharing stopped after 10 wrong addresses
+  ///
+  /// In en, this message translates to:
+  /// **'Someone tried too many wrong links, so Kryfo stopped to be safe. Start again for a new code.'**
+  String get shareStoppedGuess;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get shareStartAgain;
+
+  /// Android refused to make the small Wi-Fi; warm, nobody did anything wrong
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone didn\'t start the Wi-Fi'**
+  String get shareFailedHead;
+
+  /// under the headline
+  ///
+  /// In en, this message translates to:
+  /// **'This happens when your hotspot or another Wi-Fi share is already on. Turn it off, then try again.'**
+  String get shareFailedLine;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Send the app file instead'**
+  String get shareFileInstead;
+
+  /// under the app file name; size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · signed by Kryfo'**
+  String shareSignedSize(String size);
+
+  /// send the app file sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Share and Bluetooth work without internet. After they install it, check the 4 words together.'**
+  String get shareFileLine;
+
+  /// button: opens Android's share sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an app'**
+  String get shareChooseApp;
+
+  /// USB sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Plug in the stick or put in the card, then pick it. Kryfo saves the app file and a short note with the 4 words.'**
+  String get shareUsbLine;
+
+  /// what the README-CHECK.txt note holds
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words and how to check them'**
+  String get shareUsbNoteHint;
+
+  /// button: opens Android's folder picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where'**
+  String get shareChooseWhere;
+
+  /// the place, when Android gives no name for it; used in "Copying Kryfo to {place}"
+  ///
+  /// In en, this message translates to:
+  /// **'the stick or card'**
+  String get shareUsbPlace;
+
+  /// screen title while copying
+  ///
+  /// In en, this message translates to:
+  /// **'Save to USB'**
+  String get shareSaveToUsb;
+
+  /// place is a stick or card name like SanDisk
+  ///
+  /// In en, this message translates to:
+  /// **'Copying Kryfo to {place}'**
+  String shareCopyingTo(String place);
+
+  /// while copying
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it plugged in until it\'s done.'**
+  String get shareKeepPlugged;
+
+  /// big headline after copying; the *marked* name is amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to *{place}*'**
+  String shareSavedTo(String place);
+
+  /// after copying
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever gets it later: install the app, then check that its 4 words match the note.'**
+  String get shareSavedLater;
+
+  /// headline
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on {place}'**
+  String shareNoSpace(String place);
+
+  /// sizes like "92 MB" and "31 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo needs {need} there. {free} is free.'**
+  String shareNoSpaceLine(String need, String free);
+
+  /// headline when the copy failed for another reason
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t save there'**
+  String get shareSaveFailed;
+
+  /// under the headline
+  ///
+  /// In en, this message translates to:
+  /// **'The stick or card may have come out. Try again, or choose another place.'**
+  String get shareSaveFailedLine;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another place'**
+  String get shareChooseAnother;
+
+  /// first line of the README-CHECK.txt note saved next to the app file
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} for Android'**
+  String shareNoteTitle(String version);
+
+  /// the note: the 4 English words follow on their own line
+  ///
+  /// In en, this message translates to:
+  /// **'Install {file}, then open it. Kryfo shows 4 words when it first opens. They must be:'**
+  String shareNoteHow(String file);
+
+  /// the note
+  ///
+  /// In en, this message translates to:
+  /// **'Every copy from F-Droid, GitHub and kryfo.app shows these same words. Different words? Don\'t use it. Delete it.'**
+  String get shareNoteSame;
+
+  /// screen reader: the 4 words, read out
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words: {words}'**
+  String shareWordsSaid(String words);
+
+  /// the web page the other phone opens
+  ///
+  /// In en, this message translates to:
+  /// **'A friend is sharing Kryfo with you. No internet needed.'**
+  String get sharePageFriend;
+
+  /// web page button; size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Download Kryfo · {size}'**
+  String sharePageDownload(String size);
+
+  /// web page second button: the bigger file that also runs on older phones
+  ///
+  /// In en, this message translates to:
+  /// **'For older phones · {size}'**
+  String sharePageOlder(String size);
+
+  /// web page, under the button
+  ///
+  /// In en, this message translates to:
+  /// **'For Android phones'**
+  String get sharePageForAndroid;
+
+  /// web page, under the button, when only the newer-phones file is there; "App not installed" is Android's own message, use its wording in your language
+  ///
+  /// In en, this message translates to:
+  /// **'For Android phones. This file is for newer phones. If an older phone says \"App not installed\", get Kryfo from kryfo.app or F-Droid later.'**
+  String get sharePageForAndroidNewer;
+
+  /// web page: label above three steps
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get sharePageThen;
+
+  /// web page step 1; Keep is the browser's button for an insecure download
+  ///
+  /// In en, this message translates to:
+  /// **'If your browser asks, tap Keep'**
+  String get sharePageStep1;
+
+  /// web page step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Open the file and allow installs from this browser'**
+  String get sharePageStep2;
+
+  /// web page step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kryfo and check the 4 words with your friend'**
+  String get sharePageStep3;
+
+  /// web page: label above the 4 English words
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend\'s Kryfo shows these 4 words'**
+  String get sharePageWordsLabel;
+
+  /// web page
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo shows them when you first open it. Different words? Don\'t use it. Delete it.'**
+  String get sharePageWordsLine;
+
+  /// web page; AppVerifier is an app name; start and end are hex like 10928a61
+  ///
+  /// In en, this message translates to:
+  /// **'Have AppVerifier? The fingerprint starts {start} and ends {end}.'**
+  String sharePageVerifier(String start, String end);
+
+  /// web page on an iPhone
+  ///
+  /// In en, this message translates to:
+  /// **'This page has Kryfo for Android phones.'**
+  String get sharePageIosA;
+
+  /// web page on an iPhone
+  ///
+  /// In en, this message translates to:
+  /// **'iPhones can only install apps from the App Store.'**
+  String get sharePageIosB;
+
+  /// first start of a copy from a friend: small label
+  ///
+  /// In en, this message translates to:
+  /// **'Is this the real Kryfo?'**
+  String get shareRxIsReal;
+
+  /// headline; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Compare these *4 words*'**
+  String get shareRxCompare;
+
+  /// receiver_check_screen.dart, under the headline: what the 4 words do and do not prove; never say "verified"
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend sees the same 4 words. They help you spot a mix-up. To be sure it\'s genuine, get it over your friend\'s own Wi-Fi or a cable.'**
+  String get shareRxLine;
+
+  /// receiver_check_screen.dart, green card: a fact about genuine copies, not a claim about this one
+  ///
+  /// In en, this message translates to:
+  /// **'Same words on every Android copy from F-Droid, GitHub and kryfo.app'**
+  String get shareRxSigned;
+
+  /// under the green card
+  ///
+  /// In en, this message translates to:
+  /// **'Different words? Don\'t use it. Delete it and get Kryfo again.'**
+  String get shareRxDifferent;
+
+  /// button: the words do not match
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t'**
+  String get shareRxTheyDont;
+
+  /// button: the words match
+  ///
+  /// In en, this message translates to:
+  /// **'They match'**
+  String get shareRxTheyMatch;
+
+  /// after the words matched; the *marked* word is amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to *Kryfo*'**
+  String get shareRxWelcome;
+
+  /// under "Welcome to Kryfo"
+  ///
+  /// In en, this message translates to:
+  /// **'The words match. Let\'s set it up.'**
+  String get shareRxWelcomeLine;
+
+  /// button: on to the onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Set up Kryfo'**
+  String get shareRxSetUp;
+
+  /// No description provided for @shareGiveOfflinePc.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to them offline, from this computer'**
+  String get shareGiveOfflinePc;
+
+  /// No description provided for @shareKryfoWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Windows'**
+  String get shareKryfoWindows;
+
+  /// No description provided for @shareKryfoLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Linux'**
+  String get shareKryfoLinux;
+
+  /// No description provided for @shareKryfoAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Android phones'**
+  String get shareKryfoAndroid;
+
+  /// No description provided for @shareDeskPickLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Give Kryfo to people near you, straight from this computer. No app store, nobody in between.'**
+  String get shareDeskPickLine;
+
+  /// No description provided for @shareDeskSmallWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a small Wi-Fi'**
+  String get shareDeskSmallWifi;
+
+  /// No description provided for @shareDeskSmallHintWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and theirs, the safest way in public places. If Windows can\'t make it, we open its hotspot settings.'**
+  String get shareDeskSmallHintWin;
+
+  /// No description provided for @shareDeskSmallHintLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and theirs, the safest way in public places.'**
+  String get shareDeskSmallHintLinux;
+
+  /// No description provided for @shareDeskLan.
+  ///
+  /// In en, this message translates to:
+  /// **'On this Wi-Fi or network'**
+  String get shareDeskLan;
+
+  /// No description provided for @shareDeskLanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For other computers. They open a link, then download.'**
+  String get shareDeskLanHint;
+
+  /// computer share on a shared network: where Android phones get it instead (this computer can make a small Wi-Fi)
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.'**
+  String get shareDeskLanPhones;
+
+  /// computer share on a shared network: where Android phones get it instead (this computer cannot make a small Wi-Fi)
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones get it from a USB stick, so nobody on this network can swap the file.'**
+  String get shareDeskLanPhonesUsb;
+
+  /// web page an Android phone sees when a computer shares on a shared network
+  ///
+  /// In en, this message translates to:
+  /// **'This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.'**
+  String get sharePageAndroidLan;
+
+  /// computer, saving to a folder: sheet title when files with the same names are already there
+  ///
+  /// In en, this message translates to:
+  /// **'Replace files with the same name?'**
+  String get shareDeskReplaceHead;
+
+  /// under the title; the names follow in a list
+  ///
+  /// In en, this message translates to:
+  /// **'This folder already has files with these names. Kryfo\'s copies take their place.'**
+  String get shareDeskReplaceLine;
+
+  /// button: replace those files
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get shareDeskReplace;
+
+  /// No description provided for @shareDeskUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to a USB stick or folder'**
+  String get shareDeskUsb;
+
+  /// No description provided for @shareDeskWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What this computer shares'**
+  String get shareDeskWhat;
+
+  /// No description provided for @shareDeskReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get shareDeskReady;
+
+  /// No description provided for @shareDeskNoCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'No copy of its installer on this computer yet'**
+  String get shareDeskNoCopy;
+
+  /// No description provided for @shareDeskAndroidRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones'**
+  String get shareDeskAndroidRow;
+
+  /// No description provided for @shareDeskAndroidGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this computer yet. Get it once, over Tor.'**
+  String get shareDeskAndroidGet;
+
+  /// No description provided for @shareDeskMakingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and their phone. A few seconds.'**
+  String get shareDeskMakingLine;
+
+  /// No description provided for @shareDeskOnlyTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this computer and their phone. It isn\'t connected to the internet.'**
+  String get shareDeskOnlyTwo;
+
+  /// No description provided for @shareDeskOnlineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this computer and their phone. While they\'re joined, they can use this computer\'s internet.'**
+  String get shareDeskOnlineLine;
+
+  /// No description provided for @shareDeskLeftWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer left its own Wi-Fi for this. It joins it again when you stop sharing.'**
+  String get shareDeskLeftWifi;
+
+  /// No description provided for @shareDeskStepWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2 · Windows hotspot'**
+  String get shareDeskStepWin;
+
+  /// No description provided for @shareDeskTurnOnWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Mobile hotspot in Windows'**
+  String get shareDeskTurnOnWin;
+
+  /// No description provided for @shareDeskWinLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer\'s Wi-Fi can\'t make one for Kryfo. Windows can, with one switch.'**
+  String get shareDeskWinLine;
+
+  /// No description provided for @shareDeskWinStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Mobile hotspot'**
+  String get shareDeskWinStep2;
+
+  /// No description provided for @shareDeskWinOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile hotspot is on'**
+  String get shareDeskWinOn;
+
+  /// No description provided for @shareDeskWinWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Mobile hotspot'**
+  String get shareDeskWinWaiting;
+
+  /// No description provided for @shareDeskWinJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'They join it with the name and password Windows shows there. If this computer is online, they can use its internet while joined.'**
+  String get shareDeskWinJoin;
+
+  /// No description provided for @shareDeskOnWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'On this Wi-Fi'**
+  String get shareDeskOnWifi;
+
+  /// No description provided for @shareDeskFirewall.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows asks to let Kryfo reach this network. Choose private networks.'**
+  String get shareDeskFirewall;
+
+  /// No description provided for @shareDeskOnlyNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this network. Not reachable from the internet.'**
+  String get shareDeskOnlyNetwork;
+
+  /// No description provided for @shareDeskOnlySmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this small Wi-Fi.'**
+  String get shareDeskOnlySmall;
+
+  /// No description provided for @shareDeskNewLink.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is new every time you open this.'**
+  String get shareDeskNewLink;
+
+  /// No description provided for @shareDeskPublicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In a café or other public Wi-Fi, make a small Wi-Fi or use a USB stick instead.'**
+  String get shareDeskPublicHint;
+
+  /// No description provided for @shareDeskPublicHintUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'In a café or other public Wi-Fi, use a USB stick instead.'**
+  String get shareDeskPublicHintUsb;
+
+  /// No description provided for @shareDeskCanGet.
+  ///
+  /// In en, this message translates to:
+  /// **'What they can get · check the 4 words'**
+  String get shareDeskCanGet;
+
+  /// No description provided for @shareDeskStartsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{command} starts with {hex}'**
+  String shareDeskStartsWith(String command, String hex);
+
+  /// No description provided for @shareDeskSameAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Same words on every Android copy from F-Droid, GitHub and kryfo.app'**
+  String get shareDeskSameAndroid;
+
+  /// No description provided for @shareDeskPhonesSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones that open the link see \"This computer has {name} only\".'**
+  String shareDeskPhonesSee(String name);
+
+  /// No description provided for @shareDeskKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this window open until they\'re done.'**
+  String get shareDeskKeepOpen;
+
+  /// No description provided for @shareDeskBlockedHead.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device can\'t reach this computer'**
+  String get shareDeskBlockedHead;
+
+  /// No description provided for @shareDeskBlockedWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Check you\'re both on the same Wi-Fi. If Windows asked about Kryfo, allow it on private networks.'**
+  String get shareDeskBlockedWin;
+
+  /// No description provided for @shareDeskBlockedLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'A firewall on this computer may be blocking Kryfo. Allow it, or use a USB stick.'**
+  String get shareDeskBlockedLinux;
+
+  /// No description provided for @shareDeskUseUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a USB stick instead'**
+  String get shareDeskUseUsb;
+
+  /// No description provided for @shareDeskUseUsbShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a USB stick'**
+  String get shareDeskUseUsbShort;
+
+  /// No description provided for @shareDeskPublicHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This network can\'t be used for sharing'**
+  String get shareDeskPublicHead;
+
+  /// No description provided for @shareDeskPublicLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Make a small Wi-Fi or use a USB stick instead.'**
+  String get shareDeskPublicLine;
+
+  /// No description provided for @shareDeskPublicLineUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Use a USB stick instead.'**
+  String get shareDeskPublicLineUsb;
+
+  /// No description provided for @shareDeskOfflineHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer isn\'t on a network'**
+  String get shareDeskOfflineHead;
+
+  /// No description provided for @shareDeskOfflineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a Wi-Fi, make a small Wi-Fi, or use a USB stick.'**
+  String get shareDeskOfflineLine;
+
+  /// No description provided for @shareDeskOfflineLineUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a Wi-Fi or a network, or use a USB stick.'**
+  String get shareDeskOfflineLineUsb;
+
+  /// No description provided for @shareDeskFailedHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer didn\'t start the Wi-Fi'**
+  String get shareDeskFailedHead;
+
+  /// No description provided for @shareDeskFailedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Its Wi-Fi may be busy or switched off. Try again, or share on this Wi-Fi instead.'**
+  String get shareDeskFailedLine;
+
+  /// No description provided for @shareDeskNoPageHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t open its page'**
+  String get shareDeskNoPageHead;
+
+  /// No description provided for @shareDeskNoPageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it keeps happening, use a USB stick.'**
+  String get shareDeskNoPageLine;
+
+  /// No description provided for @shareDeskPageOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The page is off and its port is closed.'**
+  String get shareDeskPageOff;
+
+  /// No description provided for @shareDeskWinOffLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo\'s page is off. Turn off Mobile hotspot in Windows settings when you\'re done.'**
+  String get shareDeskWinOffLine;
+
+  /// No description provided for @shareDeskStoppedZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody downloaded this time. The page is off and its port is closed.'**
+  String get shareDeskStoppedZero;
+
+  /// No description provided for @shareDeskUsbLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what to save, then the stick or folder. A short note with the 4 words goes with it.'**
+  String get shareDeskUsbLine;
+
+  /// No description provided for @shareDeskNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words and the hash commands'**
+  String get shareDeskNoteHint;
+
+  /// No description provided for @shareDeskTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get shareDeskTotal;
+
+  /// No description provided for @shareDeskChooseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder'**
+  String get shareDeskChooseFolder;
+
+  /// No description provided for @shareDeskOpenFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open folder'**
+  String get shareDeskOpenFolder;
+
+  /// No description provided for @shareDeskSavedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever gets it later: check the file\'s 4 words or hash against the note before they run it.'**
+  String get shareDeskSavedLater;
+
+  /// No description provided for @shareDeskSpaceFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick a file or pick another place.'**
+  String get shareDeskSpaceFewer;
+
+  /// No description provided for @shareDeskSpaceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another place.'**
+  String get shareDeskSpaceOther;
+
+  /// No description provided for @shareDeskPickFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick fewer files'**
+  String get shareDeskPickFewer;
+
+  /// No description provided for @shareDeskNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version}, passed on offline'**
+  String shareDeskNoteTitle(String version);
+
+  /// No description provided for @shareDeskNoteCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a file before you run or install it. A computer file\'s SHA-256 hash starts with the same letters as below. An Android file shows its 4 words when Kryfo first opens.'**
+  String get shareDeskNoteCheck;
+
+  /// No description provided for @shareDeskNoCopyHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer has no copy of its installer yet'**
+  String get shareDeskNoCopyHead;
+
+  /// No description provided for @shareDeskNoCopyWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo keeps one when it\'s installed with the setup file. Zip and older installs have none.'**
+  String get shareDeskNoCopyWin;
+
+  /// No description provided for @shareDeskNoCopyLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo keeps one when install.sh is given the tar.gz it came from.'**
+  String get shareDeskNoCopyLinux;
+
+  /// No description provided for @shareDeskStillAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'It can still hand out Kryfo for Android phones.'**
+  String get shareDeskStillAndroid;
+
+  /// No description provided for @shareDeskGetAndroidLine.
+  ///
+  /// In en, this message translates to:
+  /// **'It can hand out Kryfo for Android phones once you get it, over Tor.'**
+  String get shareDeskGetAndroidLine;
+
+  /// No description provided for @shareDeskGetAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the Android version'**
+  String get shareDeskGetAndroid;
+
+  /// No description provided for @shareDeskOtherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the other versions'**
+  String get shareDeskOtherTitle;
+
+  /// No description provided for @shareDeskOtherHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them *over Tor*'**
+  String get shareDeskOtherHead;
+
+  /// No description provided for @shareDeskOtherHeadRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting them *over Tor*'**
+  String get shareDeskOtherHeadRunning;
+
+  /// No description provided for @shareDeskOtherLine.
+  ///
+  /// In en, this message translates to:
+  /// **'From Kryfo\'s release page. Each file is checked against Kryfo\'s checksums and signing key before it\'s kept.'**
+  String get shareDeskOtherLine;
+
+  /// No description provided for @shareDeskOtherKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep using Kryfo meanwhile.'**
+  String get shareDeskOtherKeep;
+
+  /// No description provided for @shareDeskOtherTor.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the files of this Kryfo version. Nothing starts by itself.'**
+  String get shareDeskOtherTor;
+
+  /// No description provided for @shareDeskAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on this computer · {size}'**
+  String shareDeskAlready(String size);
+
+  /// No description provided for @shareDeskAndroidMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Android · most phones'**
+  String get shareDeskAndroidMost;
+
+  /// No description provided for @shareDeskAndroidOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Android · older phones'**
+  String get shareDeskAndroidOlder;
+
+  /// No description provided for @shareDeskMostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The smaller file, for most phones'**
+  String get shareDeskMostHint;
+
+  /// No description provided for @shareDeskOlderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For older phones too, a bigger file'**
+  String get shareDeskOlderHint;
+
+  /// No description provided for @shareDeskChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get shareDeskChecked;
+
+  /// No description provided for @shareDeskNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get shareDeskNext;
+
+  /// No description provided for @shareDeskNotKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Not kept'**
+  String get shareDeskNotKept;
+
+  /// No description provided for @shareDeskConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting over Tor'**
+  String get shareDeskConnecting;
+
+  /// No description provided for @shareDeskOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String shareDeskOf(int done, String total);
+
+  /// No description provided for @shareDeskFetchSig.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed by Kryfo, so it was deleted'**
+  String get shareDeskFetchSig;
+
+  /// No description provided for @shareDeskFetchHash.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t match Kryfo\'s checksums, so it was deleted'**
+  String get shareDeskFetchHash;
+
+  /// No description provided for @shareDeskFetchSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on this computer'**
+  String get shareDeskFetchSpace;
+
+  /// No description provided for @shareDeskFetchNet.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. Try again to go on from where it stopped.'**
+  String get shareDeskFetchNet;
+
+  /// No description provided for @shareDeskStoppedGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Try again to go on from where it stopped.'**
+  String get shareDeskStoppedGetting;
+
+  /// No description provided for @shareDeskGetThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them'**
+  String get shareDeskGetThem;
+
+  /// No description provided for @shareDeskStopGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop getting them'**
+  String get shareDeskStopGetting;
+
+  /// No description provided for @sharePageDownloadNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {name} · {size}'**
+  String sharePageDownloadNamed(String name, String size);
+
+  /// No description provided for @sharePageAlsoHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Also here:'**
+  String get sharePageAlsoHere;
+
+  /// No description provided for @sharePageBeforeRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you run it'**
+  String get sharePageBeforeRun;
+
+  /// No description provided for @sharePageCheckPs.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the file in PowerShell:'**
+  String get sharePageCheckPs;
+
+  /// No description provided for @sharePageCheckTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the file in a terminal:'**
+  String get sharePageCheckTerm;
+
+  /// No description provided for @sharePageHashStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'The hash starts with {hex}. Your friend\'s screen shows the same, with these 4 words:'**
+  String sharePageHashStarts(String hex);
+
+  /// No description provided for @sharePageSmartScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows may say it protected your PC. Choose More info, then Run anyway.'**
+  String get sharePageSmartScreen;
+
+  /// No description provided for @sharePageDiffStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Different start? Don\'t run it. Delete it.'**
+  String get sharePageDiffStart;
+
+  /// No description provided for @sharePageOnlyComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer has {name} only.'**
+  String sharePageOnlyComputer(String name);
+
+  /// No description provided for @sharePageAskAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your friend to get the Android version first, or to send you the app file another way.'**
+  String get sharePageAskAndroid;
+
+  /// after "They don't"
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t use this copy'**
+  String get shareRxBadHead;
+
+  /// after "They don't"
+  ///
+  /// In en, this message translates to:
+  /// **'Delete it now. Then get Kryfo from kryfo.app, F-Droid, or a friend you trust.'**
+  String get shareRxBadLine;
+
+  /// button: opens Android's page for the app, where it can be uninstalled
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this app'**
+  String get shareRxDelete;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Compare again'**
+  String get shareRxCompareAgain;
+
+  /// rose headline: the signing key is not Kryfo's
+  ///
+  /// In en, this message translates to:
+  /// **'This copy isn\'t signed by Kryfo'**
+  String get shareRxRedHead;
+
+  /// under the rose headline
+  ///
+  /// In en, this message translates to:
+  /// **'Its 4 words aren\'t Kryfo\'s. Don\'t use it. Delete it and get Kryfo again.'**
+  String get shareRxRedLine;
+
+  /// rose card; words are the 4 English words, shown in bold
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo\'s own words are {words}, on every copy from F-Droid, GitHub and kryfo.app.'**
+  String shareRxRedCard(String words);
+
+  /// the way that sends the app file through Android's share sheet; also a sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Send the app file'**
+  String get shareAppFile;
+
+  /// under "Same 4 words?"
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
+  String get shareWordsAskLine;
+
+  /// toast after an album's photos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} photo saved} other{{n} photos saved}}'**
+  String mediaSetPhotosSaved(int count, String n);
+
+  /// toast after an album's videos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} video saved} other{{n} videos saved}}'**
+  String mediaSetVideosSaved(int count, String n);
+
+  /// toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{n} photos and videos saved}}'**
+  String mediaSetItemsSaved(int count, String n);
+
+  /// toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} of {total}. Open the others in the viewer to save them.'**
+  String mediaSetSavedSome(String saved, String total);
+
+  /// settings row, sheet title and sending-sheet label: the size photos are sent at
+  ///
+  /// In en, this message translates to:
+  /// **'Photo quality'**
+  String get photoQualityTitle;
+
+  /// photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get photoQualityOriginal;
+
+  /// photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get photoQualityStandard;
+
+  /// photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get photoQualityLight;
+
+  /// under Original in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Every pixel, as taken. Location and camera details are still removed.'**
+  String get photoQualityOriginalLine;
+
+  /// under Standard in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp on any screen and quick to send.'**
+  String get photoQualityStandardLine;
+
+  /// under Light in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest, for slow networks.'**
+  String get photoQualityLightLine;
+
+  /// hint under the Photo quality row in settings
+  ///
+  /// In en, this message translates to:
+  /// **'For the photos you send'**
+  String get photoQualityHint;
+
+  /// line under the title of the photo quality sheet in settings
+  ///
+  /// In en, this message translates to:
+  /// **'The size your photos go at. You can pick another each time you send.'**
+  String get photoQualitySheetLine;
+
+  /// under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB
+  ///
+  /// In en, this message translates to:
+  /// **'about {size}'**
+  String photoQualityAbout(String size);
+
+  /// screen reader label of a photo quality pill: the quality name and about how big the photos are
+  ///
+  /// In en, this message translates to:
+  /// **'{quality}, about {size}'**
+  String photoQualitySizeA11y(String quality, String size);
+
+  /// voice transcription settings: heading over the card that explains how it works
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get voiceHowTitle;
+
+  /// voice transcription explainer: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Voice messages turn into text you can read, right under each one.'**
+  String get voiceHowWhat;
+
+  /// voice transcription explainer: where it runs, on a phone
+  ///
+  /// In en, this message translates to:
+  /// **'It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.'**
+  String get voiceHowHere;
+
+  /// voice transcription explainer: where it runs, on a computer
+  ///
+  /// In en, this message translates to:
+  /// **'It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.'**
+  String get voiceHowHereDesk;
+
+  /// voice transcription explainer: why the speech model is big and how it downloads. size is like 60 MB. Whisper is the model's name, never translated
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model, Whisper, is about {size}. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.'**
+  String voiceHowSize(String size);
+
+  /// voice transcription explainer: how to delete the model. model is the name of the Speech model card, as written above it
+  ///
+  /// In en, this message translates to:
+  /// **'To delete it, tap the bin next to {model}. Transcripts already made stay.'**
+  String voiceHowDelete(String model);
+
+  /// computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} new message} other{{n} new messages}}'**
+  String deskCatchUpOne(int count, String n);
+
+  /// computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{m} new messages in {c} chats}}'**
+  String deskCatchUpMany(int count, String m, String c);
+
+  /// computer settings row and sheet title: what closing the window does
+  ///
+  /// In en, this message translates to:
+  /// **'When I close the window'**
+  String get desktopCloseRow;
+
+  /// choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running'**
+  String get desktopCloseKeep;
+
+  /// choice for what closing the window does: Kryfo quits. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Kryfo'**
+  String get desktopCloseQuit;
+
+  /// under Keep running in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo stays in the tray and messages keep arriving.'**
+  String get desktopCloseKeepLine;
+
+  /// under Quit Kryfo in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo closes. Messages arrive when you open it again.'**
+  String get desktopCloseQuitLine;
+
+  /// computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows
+  ///
+  /// In en, this message translates to:
+  /// **'Start Kryfo with Windows'**
+  String get desktopStartRowWindows;
+
+  /// the way that sends the app file in a kryfo chat; also the sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Send in a Kryfo chat'**
+  String get shareInChat;
+
+  /// hint under "Send in a Kryfo chat": only contacts on the latest version can take it
+  ///
+  /// In en, this message translates to:
+  /// **'To a contact on the latest Kryfo, who can pass it on'**
+  String get shareInChatHint;
+
+  /// send in a chat sheet: why this one file may be bigger than the chat limit
+  ///
+  /// In en, this message translates to:
+  /// **'Files stop at 50 MB. Kryfo\'s own app file is the one that may go past it.'**
+  String get shareChatLimit;
+
+  /// the app file card in a chat, once checked; version like 0.6.4
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} for Android'**
+  String shareChatAppTitle(String version);
+
+  /// the app file card before it is downloaded and checked: no version shown yet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Android'**
+  String get shareChatAppPlain;
+
+  /// under a contact who cannot take the app file (older Kryfo); yellow
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the latest Kryfo'**
+  String get shareChatNeedsLatest;
+
+  /// toast on tapping that contact; name is their name or three words
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs the latest Kryfo to get this. Once they update, try again.'**
+  String shareChatNeedsLatestLine(String name);
+
+  /// under a contact whose Kryfo version is not known yet: it shows once they send a message
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sees their version once they write to you'**
+  String get shareChatUnknown;
+
+  /// toast on tapping that contact; name is their name or three words
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sees which version {name} has once they write to you. Then try again.'**
+  String shareChatUnknownLine(String name);
+
+  /// under a contact whose Kryfo is a store or computer build, which never takes the app file; yellow, and the toast on tapping them
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo can\'t take app files'**
+  String get shareChatCantTake;
+
+  /// a linked computer, in place of a received Kryfo app file: only the phone keeps it
+  ///
+  /// In en, this message translates to:
+  /// **'Open it on your phone'**
+  String get shareChatOnPhone;
+
+  /// toast: the app file did not pass the signature check, so it is not sent or passed on
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t confirm this copy\'s signature, so it stays here.'**
+  String get shareChatNotSent;
+
+  /// progress under the sent app file; numbers are megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'Sending · {done} of {total} MB'**
+  String shareChatSending(int done, int total);
+
+  /// button on the received app file; size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Download · {size}'**
+  String shareChatDownload(String size);
+
+  /// progress under the app file coming in; numbers are megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} MB'**
+  String shareChatProgress(int done, int total);
+
+  /// the phone is too full for the app file; sizes like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space. It needs {need}, {free} is free.'**
+  String shareChatNoSpace(String need, String free);
+
+  /// the checked app file's 4 words, in English, separated by spaces
+  ///
+  /// In en, this message translates to:
+  /// **'Its 4 words: {words}'**
+  String shareChatWords(String words);
+
+  /// button: save the received app file where the person picks
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get shareChatSave;
+
+  /// button: open Share Kryfo offline with the received app file
+  ///
+  /// In en, this message translates to:
+  /// **'Pass it on'**
+  String get shareChatPass;
+
+  /// under the received app file: Kryfo cannot install apps itself
+  ///
+  /// In en, this message translates to:
+  /// **'Saved files install from your Files app.'**
+  String get shareChatInstallLine;
+
+  /// line added to a message whose app file failed the signature check and was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'This file wasn\'t signed by Kryfo, so Kryfo deleted it.'**
+  String get shareChatRefused;
+
+  /// screens/home_screen.dart: a linked computer its phone has not confirmed yet, card title
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm on your phone'**
+  String get linkConfirmTitle;
+
+  /// screens/home_screen.dart: the same card, what to do on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.'**
+  String get linkConfirmLine;
+
+  /// screens/link_screens.dart: the plain warning on the phone before it confirms the numbers of a computer being linked
+  ///
+  /// In en, this message translates to:
+  /// **'Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.'**
+  String get devicesLinkOwnWarning;
+
+  /// a computer was just linked to the account: home card title and notification title
+  ///
+  /// In en, this message translates to:
+  /// **'New computer linked'**
+  String get devicesNewComputerNotice;
+
+  /// notifications.dart: the notification on the phone after a computer was linked
+  ///
+  /// In en, this message translates to:
+  /// **'It can read and send your messages. If it isn\'t yours, open Kryfo and remove it.'**
+  String get devicesNewComputerShade;
+
+  /// home and note to self: the notes reach the phone and every linked computer
+  ///
+  /// In en, this message translates to:
+  /// **'Synced with your devices'**
+  String get notesSyncedWithDevices;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

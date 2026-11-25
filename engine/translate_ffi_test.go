@@ -73,15 +73,24 @@ func TestTranslateCatalog(t *testing.T) {
 // private, no tor, no download: nothing is dialled another way
 func TestTranslateFetchNeedsTor(t *testing.T) {
 	onMode(t, modePrivate)
-	old := translateDial
+	old, oldReady := translateDial, translateNetReady
 	translateDial = func(string) (dialFn, error) { return nil, fmt.Errorf("not started") }
-	t.Cleanup(func() { translateDial = old })
-	if out := translateFetch("zh", t.TempDir()); !strings.HasPrefix(out, "error: tor") {
+	translateNetReady = func() bool { return false }
+	t.Cleanup(func() { translateDial, translateNetReady = old, oldReady })
+	shortTranslateWaits(t)
+	// it waits for tor and says so, then ends as no tor
+	if out := translateFetch("zh", t.TempDir()); out != "ok" {
 		t.Fatalf("got %q", out)
 	}
-	if st := translateJobs.Status("zh"); st.State != translate.StateIdle {
-		t.Fatalf("a job started: %+v", st)
+	p := progressUntil(t, "zh", "waiting for tor", func(p translateProgressOut) bool { return p.Wait == "tor" })
+	if p.Route != "tor" || p.State != translate.StateRunning {
+		t.Fatalf("%+v", p)
 	}
+	p = progressUntil(t, "zh", "ended", func(p translateProgressOut) bool { return p.State != translate.StateRunning })
+	if p.State != translate.StateFailed || p.Kind != "tor" || p.Wait != "" {
+		t.Fatalf("end: %+v", p)
+	}
+	translateJobs.Forget("zh")
 }
 
 // on private packs come from the pinned onion mirror and nowhere else: the

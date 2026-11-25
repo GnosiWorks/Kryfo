@@ -14,6 +14,7 @@ import 'package:kryfo/widgets/file_stack.dart' show FileStack;
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/chat_shots.dart';
 import 'package:kryfo/file_save.dart' show saveReceivedFileForTest;
+import 'package:kryfo/media_save_set.dart' show MediaOut, saveMediaSetForTest;
 import 'package:kryfo/devchat/dev_chat.dart' show devChatTables;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
@@ -613,22 +614,28 @@ void main() {
     await devClose(t);
   });
 
-  // save to device on a photo or video: the viewer's own save, the held
-  // one of an album, under the viewer's rules
+  // save to device on a photo or video: the viewer's own save, every one
+  // of an album, under the viewer's rules
   group('save to device', () {
     final saved = <(String, String?)>[];
+    final savedSets = <List<MediaOut>>[];
     setUp(() {
       saved.clear();
+      savedSets.clear();
       saveReceivedFileForTest = (p, n) async => saved.add((p, n));
+      saveMediaSetForTest = (x) async => savedSets.add(x);
     });
-    tearDown(() => saveReceivedFileForTest = null);
+    tearDown(() {
+      saveReceivedFileForTest = null;
+      saveMediaSetForTest = null;
+    });
 
     Future<void> hold(WidgetTester t, Finder f) async {
       await t.longPress(f);
       await settle(t, 4);
     }
 
-    testWidgets('a photo in an album: the one held, under when it was sent', (
+    testWidgets('an album: every photo in it, each under when it was sent', (
       t,
     ) async {
       for (var i = 0; i < 3; i++) {
@@ -640,9 +647,35 @@ void main() {
       expect(offered(t), contains(l10n.fileSaveToDevice));
       await t.tap(find.text(l10n.fileSaveToDevice));
       await settle(t, 4);
-      final path = '${docs.path}/p_${_id}1.png';
-      final when = DateTime.fromMillisecondsSinceEpoch(base + 61000);
-      expect(saved, [(path, savedPhotoName(path, when))]);
+      expect(saved, isEmpty);
+      expect(savedSets, [
+        [
+          for (var i = 0; i < 3; i++)
+            (
+              path: '${docs.path}/p_$_id$i.png',
+              name: savedPhotoName(
+                '${docs.path}/p_$_id$i.png',
+                DateTime.fromMillisecondsSinceEpoch(base + 60000 + i * 1000),
+              ),
+            ),
+        ],
+      ]);
+      await devClose(t);
+    });
+
+    testWidgets('an album with one that may not leave: the rest go', (t) async {
+      await item(0, 3);
+      await item(1, 3, more: {'spoiler': 1});
+      await item(2, 3);
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, tile(0));
+      await t.tap(find.text(l10n.fileSaveToDevice));
+      await settle(t, 4);
+      expect(savedSets.single.map((x) => x.path), [
+        '${docs.path}/p_${_id}0.png',
+        '${docs.path}/p_${_id}2.png',
+      ]);
       await devClose(t);
     });
 

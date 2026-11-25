@@ -2,6 +2,8 @@
 # puts the kryfo next to this script in ~/.local/opt/kryfo for this user,
 # with a menu entry, the icon and kryfo: links. no root.
 #   ./install.sh            install or update
+#   ./install.sh <tar.gz>   the same, and keep the kryfo-*-linux-x64.tar.gz
+#                           it came from, so Kryfo can share it offline
 #   ./install.sh --remove   take the app away (messages stay, see below)
 # the messages, keys and settings live in ~/.local/share/kryfo, which neither
 # install nor remove touches
@@ -34,6 +36,15 @@ if [ "${1:-}" = "--remove" ]; then
   exit 0
 fi
 
+keep=""
+if [ -n "${1:-}" ]; then
+  case "$(basename -- "$1")" in
+    kryfo-*-linux-x64.tar.gz) ;;
+    *) echo "not a kryfo tarball: $1" >&2; exit 1 ;;
+  esac
+  [ -f "$1" ] || { echo "no such file: $1" >&2; exit 1; }
+  keep=$1
+fi
 [ -x "$here/kryfo" ] && [ -d "$here/lib" ] && [ -d "$here/data" ] || {
   echo "run install.sh from the unpacked kryfo folder" >&2
   exit 1
@@ -46,6 +57,10 @@ mkdir -p "$HOME/.local/opt" "$(dirname "$entry")"
 rm -rf "$dest.new"
 mkdir "$dest.new"
 cp -a "$here/kryfo" "$here/lib" "$here/data" "$dest.new/"
+if [ -n "$keep" ]; then
+  mkdir "$dest.new/share"
+  cp "$keep" "$dest.new/share/"
+fi
 rm -rf "$dest"
 mv "$dest.new" "$dest"
 icon_files | while read -r f; do

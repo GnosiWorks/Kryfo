@@ -35,6 +35,15 @@ case "${HALO_TOR_BLOCKED:-}" in
     ;;
 esac
 
+# HALO_PLAY=1 builds the play engine: no app-file server, apk check or
+# download (share_play.go answers in their place). play installs the app
+TAG_LIST="${TAGS#-tags }"
+if [ "${HALO_PLAY:-}" = 1 ]; then
+  TAG_LIST="${TAG_LIST:+$TAG_LIST,}play"
+  TAGS="-tags $TAG_LIST"
+  echo "play engine: $TAGS"
+fi
+
 # the ndk
 NDK_ROOT="${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-${NDK_HOME:-}}}"
 if [ -z "$NDK_ROOT" ]; then

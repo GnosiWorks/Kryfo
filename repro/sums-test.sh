@@ -55,4 +55,39 @@ rm "$d/app-universal-release.apk"
 run "$d" 0.6.0 && bad "missing universal" || ok "missing universal refused"
 run "$d" 0.6.1 && bad "wrong version" || ok "wrong version refused"
 
+# signed sums: a throwaway key stands in for the pinned one
+if command -v openssl >/dev/null && openssl genpkey -algorithm ed25519 -out "$t/k.pem" 2>/dev/null; then
+  pub=$(openssl pkey -in "$t/k.pem" -pubout -outform DER | tail -c 32 | openssl base64 -A)
+  openssl genpkey -algorithm ed25519 -out "$t/other.pem" 2>/dev/null
+  rm -f "$d/kryfo-0.6.0-windows-x64.zip" "$d/kryfo-0.6.0-windows-x64-setup.exe" "$d/kryfo-0.6.0-beta-linux-x64.tar.gz"
+  echo apk >"$d/app-universal-release.apk"
+  KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/k.pem run "$d" 0.6.0 && ok "signed" || bad "signed"
+  [ -s "$d/SHA256SUMS.sig" ] && ok "sig written" || bad "sig written"
+  KRYFO_SUMS_PUB=$pub run --check "$d" 0.6.0 && ok "signed check passes" || bad "signed check passes"
+  KRYFO_SUMS_PUB=$pub run --check "$d" 0.6.1 && bad "other version passes" || ok "other version refused"
+  cp "$d/SHA256SUMS.sig" "$t/sig"
+  printf 'AAAA%s' "$(cut -c5- "$t/sig")" >"$d/SHA256SUMS.sig"
+  KRYFO_SUMS_PUB=$pub run --check "$d" 0.6.0 && bad "changed sig passes" || ok "changed sig refused"
+  cp "$t/sig" "$d/SHA256SUMS.sig"
+  cp "$d/SHA256SUMS" "$t/sums"
+  sed -i '1d' "$d/SHA256SUMS"
+  KRYFO_SUMS_PUB=$pub run --check "$d" 0.6.0 && bad "changed sums pass" || ok "changed sums refused"
+  cp "$t/sums" "$d/SHA256SUMS"
+  rm "$d/SHA256SUMS.sig"
+  KRYFO_SUMS_PUB=$pub run --check "$d" 0.6.0 && bad "unsigned passes with a pin" || ok "unsigned refused with a pin"
+  KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/other.pem run "$d" 0.6.0 && bad "other key signs" || ok "other key refused"
+  [ ! -e "$d/SHA256SUMS.sig" ] && ok "nothing signed by it" || bad "nothing signed by it"
+  run "$d" 0.6.0 && ok "no key, no pin: sums unsigned" || bad "no key, no pin: sums unsigned"
+  KRYFO_SUMS_PUB=$pub run "$d" 0.6.0 && bad "a pin and no key passes" || ok "a pin and no key refused"
+  # the sums key the app pins gets a signature the go side reads (engine/sumsig)
+  KRYFO_SUMS_PUB=$pub KRYFO_SUMS_KEY=$t/k.pem run "$d" 0.6.0
+  { printf 'kryfo-sums-v1\nSHA256SUMS\n0.6.0\n'; cat "$d/SHA256SUMS"; } >"$t/msg"
+  openssl base64 -d -A <"$d/SHA256SUMS.sig" >"$t/raw"
+  openssl pkey -in "$t/k.pem" -pubout -out "$t/pub.pem"
+  openssl pkeyutl -verify -pubin -inkey "$t/pub.pem" -rawin -in "$t/msg" -sigfile "$t/raw" >/dev/null 2>&1 &&
+    ok "signature over the documented bytes" || bad "signature over the documented bytes"
+else
+  echo "skip signed sums: no openssl with ed25519"
+fi
+
 exit $fail

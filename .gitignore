@@ -37,6 +37,7 @@ server/handle/kryfo-handles
 **/local.properties
 *service-account*.json
 mobile/android/key.properties
+mobile/android/sums.properties
 .env
 box.key
 *.jks

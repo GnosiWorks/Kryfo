@@ -117,6 +117,17 @@ String _unmark(String row) {
   return jsonEncode(r);
 }
 
+// the photo's row after a restore: the backup came from another documents
+// folder, and the photo landed here (media_names.dart). the voice note and
+// the file never were files in the fixture, so their rows stay as they were
+String _landed(String row, String docs) {
+  final r = jsonDecode(row) as Map<String, Object?>;
+  if (r['msg_uid'] == 'a-6' && r.containsKey('media_path')) {
+    r['media_path'] = p.join(docs, 'media', 'a-6.jpg');
+  }
+  return jsonEncode(r);
+}
+
 Uint8List _bytes(String hex) => Uint8List.fromList([
   for (var i = 0; i < hex.length; i += 2)
     int.parse(hex.substring(i, i + 2), radix: 16),
@@ -263,10 +274,18 @@ void main() {
           after[t],
           scrubbed
               ? isEmpty
-              : ([for (final r in everydayBefore[t]!) _unmark(r)]..sort()),
+              : ([
+                  for (final r in everydayBefore[t]!)
+                    _landed(_unmark(r), docs.path),
+                ]..sort()),
           reason: t,
         );
       }
+      // the photo's row names it where it landed
+      final photo = (await raw.rawQuery(
+        "SELECT media_path FROM messages WHERE msg_uid = 'a-6'",
+      )).single['media_path'];
+      expect(photo, p.join(docs.path, 'media', 'a-6.jpg'));
       final alice = (await restart.getContact(_alice))!;
       expect(alice['verified'], 1);
       expect(alice['verified_key'], isNotNull);

@@ -3665,11 +3665,13 @@ void main() {
     expect(l.translateNotDownloaded("<size>"), "Not downloaded · about <size>");
     expect(l.translateDownloading, "Downloading over Tor");
     expect(l.translateDownloadingFast, "Downloading...");
+    expect(l.translateWaitingTor, "Waiting for Tor");
+    expect(l.translateStalled, "Nothing came in for a minute. Still trying.");
     expect(l.translateLanguagesSection, "Languages");
     expect(l.translateMyLanguages, "Languages I read");
     expect(
       l.translateMyLanguagesHint,
-      "Messages in these aren't offered for translation. The app's language is always one of them.",
+      "Messages in these aren't offered for translation.",
     );
     expect(l.translateInto, "Translate into");
     expect(l.translateAppLanguage, "The app's language");
