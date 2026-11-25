@@ -294,8 +294,27 @@ func TestCheckNamesCountsOnly(t *testing.T) {
 	if rc := checkNames(&out, st.path, fixture); rc != 0 {
 		t.Fatal(rc)
 	}
-	want := fmt.Sprintf("%d words; 5 handles; kept with their keys: 2 under 5 characters, 2 by the words\n", len(builtinWords)+3)
+	want := fmt.Sprintf("%d words; 5 handles; kept with their keys: 2 under 5 characters, 2 by the words\n", len(builtinWords)+4)
 	if out.String() != want {
 		t.Fatalf("%q", out.String())
+	}
+}
+
+func TestDigitsAfterABrandOrOfficialWord(t *testing.T) {
+	useFixture(t)
+	for _, h := range []string{"glorbcorp42", "glorbcorp_7", "gl0rbcorp9", "support42", "support_42", "official2", "admin_99", "kryfo42", "security1"} {
+		if newNameOK(h) {
+			t.Errorf("%s: free", h)
+		}
+	}
+	// a plain list word with digits, and a brand inside a longer name, stay free
+	for _, h := range []string{"zorbleek42", "flimbo_7", "glorbcorpfan", "football7", "supporter7"} {
+		if !newNameOK(h) {
+			t.Errorf("%s: refused", h)
+		}
+	}
+	// the marked word itself is a word like any other
+	if newNameOK("glorbcorp") {
+		t.Error("glorbcorp: free")
 	}
 }

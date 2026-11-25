@@ -46,20 +46,46 @@ var (
 	tailWords = []string{"official"}
 )
 
-// the words in use, in their folded form (fold)
-var words atomic.Pointer[map[string]bool]
+// the built-in words a name may not take with digits after them either:
+// support42 passes for us as well as support does
+var builtinStrict = []string{
+	"admin", "kryfo", "support", "official", "security", "abuse", "root", "system",
+}
+
+// the words in use, in their folded form (fold), and those of them that
+// digits after do not free (a line marked + in the file: brands, ours)
+var (
+	words  atomic.Pointer[map[string]bool]
+	strict atomic.Pointer[map[string]bool]
+)
 
 func init() { setWords(nil) }
 
-// the built-in words and the given ones, folded
+// the built-in words and the given ones, folded. a given word marked +
+// also takes the names made of it and digits
 func setWords(extra []string) int {
 	m := make(map[string]bool, len(builtinWords)+len(extra))
-	for _, w := range append(append([]string{}, builtinWords...), extra...) {
+	st := make(map[string]bool, len(builtinStrict))
+	add := func(w string, hard bool) {
 		if f := strings.ReplaceAll(fold(w), "_", ""); f != "" {
 			m[f] = true
+			if hard {
+				st[f] = true
+			}
 		}
 	}
+	for _, w := range builtinWords {
+		add(w, false)
+	}
+	for _, w := range builtinStrict {
+		add(w, true)
+	}
+	for _, w := range extra {
+		hard := strings.HasPrefix(w, "+")
+		add(strings.TrimPrefix(w, "+"), hard)
+	}
 	words.Store(&m)
+	strict.Store(&st)
 	return len(m)
 }
 
@@ -97,6 +123,12 @@ func newNameOK(h string) bool {
 	if m[bare] || strings.Contains(bare, fold("kryfo")) {
 		return false
 	}
+	// digits after a brand or one of ours: the word before them, folded
+	if core := strings.TrimRight(h, "0123456789_"); core != h && core != "" {
+		if (*strict.Load())[strings.ReplaceAll(fold(core), "_", "")] {
+			return false
+		}
+	}
 	var parts []string
 	for _, p := range strings.Split(f, "_") {
 		if p != "" {
@@ -126,7 +158,8 @@ func namesPath(dir string) string {
 	return filepath.Join(dir, "reserved.txt")
 }
 
-// the words in a file, one a line. a line that is not a name is skipped
+// the words in a file, one a line, + in front for a brand or one of ours.
+// a line that is not a name is skipped
 func readWords(path string) ([]string, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
@@ -141,6 +174,9 @@ func readWords(path string) ([]string, error) {
 		}
 		ok := true
 		for i := 0; i < len(w); i++ {
+			if i == 0 && w[i] == '+' && len(w) > 1 {
+				continue
+			}
 			if c := w[i]; !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '_') {
 				ok = false
 				break
