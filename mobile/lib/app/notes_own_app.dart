@@ -111,12 +111,15 @@ extension AppStateNotes on AppState {
   Future<void> ownNoteEdited(String uid, String text) async {
     final own = _ownSync;
     if (own == null || !_ownSends) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
     try {
+      // kept as the last edit here, so an older one from a device stays out
+      await live.takeFrameOrder(uid, '', 'edit', now);
       if ((await own.others(kMainIdent)).isEmpty) return;
       final f = await wrapMessage(
         '',
         msgUid: newMsgUid(),
-        writtenAt: DateTime.now().millisecondsSinceEpoch,
+        writtenAt: now,
         edit: EditFrame(targetUid: uid, newText: text),
       );
       await own.copy(kMainIdent, kOwnNotes, f);

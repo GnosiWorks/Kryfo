@@ -574,8 +574,9 @@ void main() {
           {'q': 'n-1'},
           {'b': 30},
           {'g': 'g1'},
+          // an edit names a note here: one of none is not taken
           {
-            'ed': {'u': 'n-1', 'm': 'x'},
+            'ed': {'u': 'n-none', 'm': 'x'},
           },
           {
             'pl': {'q': 'x'},
@@ -976,6 +977,11 @@ void main() {
       expect((await notes()).single['edited'], 1);
       expect(await copy(await editFrame('n-1', 'old words', 1000)), isFalse);
       expect((await notes()).single['plaintext'], 'hello there');
+      // edited here after: a device's edit made before it stays out
+      await editNote('n-1', 'mine, later');
+      final before = DateTime.now().millisecondsSinceEpoch - 60000;
+      expect(await copy(await editFrame('n-1', 'theirs', before)), isFalse);
+      expect((await notes()).single['plaintext'], 'mine, later');
     }, skip: skip);
 
     test('an edit of no note, of a file\'s note or of a chat\'s '
