@@ -37,6 +37,11 @@ fi
 [ -e "$KEY" ] && { echo "$KEY exists already, it is not overwritten" >&2; exit 2; }
 DIR=$(dirname "$KEY")
 [ -d "$DIR" ] || { echo "no folder $DIR" >&2; exit 2; }
+case "$(realpath "$DIR")/" in
+  "$(realpath "${HOME:-/nonexistent}" 2>/dev/null || echo /nonexistent)"/*)
+    echo "$DIR is in the home folder: make the key on its stick" >&2
+    exit 2 ;;
+esac
 if git -C "$DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   echo "$DIR is inside a git tree: keep the key somewhere else" >&2
   exit 2
