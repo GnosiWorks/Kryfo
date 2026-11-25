@@ -202,6 +202,11 @@ void main() {
           await shot(t, 'page');
         });
 
+        testWidgets('page on this network, android files stay off', (t) async {
+          await flow(t, (s) => s.begin(), p: pack(phone: true));
+          await shot(t, 'page_lan_phone');
+        });
+
         testWidgets('page on the small wi-fi, a download running', (t) async {
           await flow(
             t,
@@ -308,6 +313,27 @@ void main() {
         testWidgets('no installer copy', (t) async {
           await show(t, DeskNoCopyScreen(pack: pack(own: false), os: d.os));
           await shot(t, 'nocopy');
+        });
+
+        testWidgets('no installer copy, on this network', (t) async {
+          await show(
+            t,
+            DeskNoCopyScreen(
+              pack: pack(own: false, phone: true),
+              os: d.os,
+              lan: true,
+              way: DeskHotspotWay.own,
+            ),
+          );
+          await shot(t, 'nocopy_lan');
+        });
+
+        testWidgets('usb, a file with the same name asks first', (t) async {
+          d.there = ['kryfo-0.6.4-windows-x64-setup.exe', 'README-CHECK.txt'];
+          await show(t, DeskUsbScreen(pack: pack(phone: true)));
+          await t.tap(find.text(l10n.shareDeskChooseFolder));
+          await t.pumpAndSettle();
+          await shot(t, 'usb_replace');
         });
 
         testWidgets('get the other versions', (t) async {

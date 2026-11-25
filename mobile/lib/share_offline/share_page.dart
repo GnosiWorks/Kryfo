@@ -239,15 +239,22 @@ String onlyPage(
   '<p>${_esc(ios ? l.sharePageIosB : l.sharePageAskAndroid)}</p>',
 );
 
+/// an android phone on a shared network: the computer has the file but
+/// hands it out only on its own wi-fi or a stick
+String withheldPage(AppLocalizations l, String tag) =>
+    _shell(tag, '<p>${_esc(l.sharePageAndroidLan)}</p>');
+
 /// every page a computer serves, by tag: the computer page for its own
 /// system and for anything unknown, the android page (or "only this"),
-/// and the iphone's
+/// and the iphone's. [withheld]: android files exist but this share
+/// doesn't hand them out
 Map<String, String> deskPages({
   PageDesk? own,
   PageFile? main,
   PageFile? older,
   required List<String> words,
   required String cert,
+  bool withheld = false,
 }) {
   final out = <String, String>{};
   for (final loc in AppLocalizations.supportedLocales) {
@@ -259,7 +266,7 @@ Map<String, String> deskPages({
         ? l.shareKryfoWindows
         : l.shareKryfoLinux;
     final phone = main == null
-        ? onlyPage(l, tag, ownName)
+        ? (withheld ? withheldPage(l, tag) : onlyPage(l, tag, ownName))
         : androidPage(
             l,
             tag,

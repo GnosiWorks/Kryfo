@@ -45,7 +45,8 @@ void main() {
   );
 
   group('pages', () {
-    Map<String, String> pages(DeskPack p) => session(p).pages();
+    Map<String, String> pages(DeskPack p, {DeskMode mode = DeskMode.lan}) =>
+        session(p, mode: mode).pages();
 
     test('windows: the installer, the hash command, its start and words', () {
       final m = pages(DeskPack(own: winFile()));
@@ -81,6 +82,7 @@ void main() {
           own: winFile(),
           android: [apkFile(DeskKind.universal), apkFile(DeskKind.arm64)],
         ),
+        mode: DeskMode.small,
       );
       final a = m['android:en']!;
       expect(
@@ -94,6 +96,7 @@ void main() {
     test('every language has every page, no slot left unfilled', () {
       final m = pages(
         DeskPack(own: winFile(), android: [apkFile(DeskKind.arm64)]),
+        mode: DeskMode.small,
       );
       for (final loc in AppLocalizations.supportedLocales) {
         final tag = pageTag(loc);
@@ -114,9 +117,11 @@ void main() {
     test('the files go up with their own types', () async {
       final s = session(
         DeskPack(own: winFile(), android: [apkFile(DeskKind.arm64)]),
+        mode: DeskMode.small,
       );
       await s.begin();
-      expect(sv.ip, '192.168.1.24');
+      await s.connected();
+      expect(sv.ip, '192.168.137.1');
       expect(
         [for (final f in sv.files!) f.mime],
         ['application/octet-stream', 'application/vnd.android.package-archive'],
@@ -349,7 +354,8 @@ void main() {
       ),
     );
     expect(find.text('Make a small Wi-Fi'), findsNothing);
-    final lanY = t.getTopLeft(find.text('On this Wi-Fi or network')).dy;
-    expect((t.getTopLeft(find.text('Best')).dy - lanY).abs(), lessThan(8));
+    // a shared network hands out no android file, so it is never best
+    expect(find.text('On this Wi-Fi or network'), findsOneWidget);
+    expect(find.text('Best'), findsNothing);
   });
 }

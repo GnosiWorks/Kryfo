@@ -182,15 +182,23 @@ class DeskShareSession extends ChangeNotifier {
     await _open(ip, _run);
   }
 
+  /// the android file goes out only on a wi-fi this computer made (its own
+  /// or windows' mobile hotspot): on a shared network anyone could swap it,
+  /// and the 4 words can't catch a copy built to fool
+  bool get phones => mode == DeskMode.small;
+
+  /// what this share hands out
+  List<DeskFile> get files => phones ? pack.all : [?pack.own];
+
   List<ShareFile> get _files => [
-    for (final f in pack.all)
+    for (final f in files)
       ShareFile(id: f.id, path: f.path, name: f.name, mime: f.mime),
   ];
 
   Map<String, String> pages() {
     final own = pack.own;
-    final main = pack.phoneMain;
-    final older = pack.phoneOlder;
+    final main = phones ? pack.phoneMain : null;
+    final older = phones ? pack.phoneOlder : null;
     return deskPages(
       own: own == null
           ? null
@@ -207,6 +215,7 @@ class DeskShareSession extends ChangeNotifier {
       older: older == null ? null : PageFile(older.id, older.size),
       words: main?.words ?? kReleaseWords,
       cert: main?.digest ?? kReleaseCert,
+      withheld: !phones && pack.phoneMain != null,
     );
   }
 

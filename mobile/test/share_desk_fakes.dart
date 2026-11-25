@@ -99,6 +99,14 @@ class FakeDeskShare implements DeskSharePlatform {
   Future<String?> pickFolder() async => folder;
   @override
   Future<String> folderLabel(String dir) async => label;
+
+  /// names already in the folder
+  List<String> there = [];
+  @override
+  Future<List<String>> existing(String dir, List<String> names) async => [
+    for (final n in names)
+      if (there.contains(n)) n,
+  ];
   @override
   Future<DeskSave> save(
     String dir,

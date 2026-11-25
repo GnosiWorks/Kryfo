@@ -177,6 +177,9 @@ abstract class DeskSharePlatform {
 
   /// what the folder is called on screen: "USB Drive (E:)"
   Future<String> folderLabel(String dir);
+
+  /// the names in [names] already in [dir]: saving there asks first
+  Future<List<String>> existing(String dir, List<String> names);
   Future<DeskSave> save(
     String dir,
     List<DeskFile> files,
@@ -188,6 +191,10 @@ abstract class DeskSharePlatform {
   Future<FetchStatus> fetchStatus();
   Future<void> fetchCancel();
 }
+
+/// the networkmanager small wi-fi: off until it has run on a real laptop.
+/// linux shares on its network or to a folder meanwhile
+const kLinuxHotspot = false;
 
 /// the small wi-fi's password: 17 of 31 characters, 84 bits, so a
 /// handshake caught during the share can't be cracked later
@@ -235,6 +242,7 @@ class SystemDeskShare implements DeskSharePlatform {
     this.releaseSum = _isoOwnSum,
     this.wordsOf = _words,
     this.nmcli = 'nmcli',
+    this.linuxHotspot = kLinuxHotspot,
   }) : _shareDir = shareDir,
        _keepDir = keepDir,
        _os = os;
@@ -253,6 +261,9 @@ class SystemDeskShare implements DeskSharePlatform {
 
   /// the networkmanager tool; tests stand a fake in
   final String nmcli;
+
+  /// linux makes no small wi-fi unless this is on
+  final bool linuxHotspot;
 
   @override
   DeskOs get os => _os ?? (Platform.isWindows ? DeskOs.windows : DeskOs.linux);
@@ -420,6 +431,7 @@ class SystemDeskShare implements DeskSharePlatform {
         final n = int.tryParse('${r.stdout}'.trim()) ?? 0;
         return n > 0 ? DeskHotspotWay.own : DeskHotspotWay.none;
       }
+      if (!linuxHotspot) return DeskHotspotWay.none;
       return await _nmDevice() != null
           ? DeskHotspotWay.own
           : DeskHotspotWay.none;
@@ -846,6 +858,14 @@ try {
   }
 
   @override
+  Future<List<String>> existing(String dir, List<String> names) async => [
+    for (final n in names)
+      if (await FileSystemEntity.type(p.join(dir, n), followLinks: false) !=
+          FileSystemEntityType.notFound)
+        n,
+  ];
+
+  @override
   Future<DeskSave> save(
     String dir,
     List<DeskFile> files,
@@ -875,9 +895,13 @@ try {
         await File(part).rename(to);
         made.remove(part);
       }
-      await File(
-        p.join(dir, kDeskNoteName),
-      ).writeAsBytes(noteBytes, flush: true);
+      // through a part too: a link left under the note's name is replaced,
+      // never written through
+      final note = p.join(dir, kDeskNoteName);
+      made.add('$note.part');
+      await File('$note.part').writeAsBytes(noteBytes, flush: true);
+      await File('$note.part').rename(note);
+      made.remove('$note.part');
       progress(1);
       return const DeskSave(ok: true);
     } on FileSystemException catch (e) {
@@ -997,14 +1021,6 @@ DeskSharePlatform get deskShare {
 }
 
 set deskShare(DeskSharePlatform v) => _desk = v;
-
-/// a wipe: the kept android files go too
-Future<void> deleteKeptPackages() async {
-  try {
-    final d = Directory(p.join(desktopDataDir(), 'share-pkgs'));
-    if (await d.exists()) await d.delete(recursive: true);
-  } catch (_) {}
-}
 
 Future<String> _isoSum(String path) => compute(_sumOf, path);
 

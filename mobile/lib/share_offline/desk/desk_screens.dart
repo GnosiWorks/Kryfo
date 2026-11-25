@@ -6,7 +6,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../main.dart' show linkedRole;
 import '../../l10n/l10n.dart';
@@ -14,6 +13,7 @@ import '../../lock_guard.dart' show lockGuard;
 import '../../lock_state.dart' show lockState;
 import '../../screens/my_kryfo_screen.dart' show MyKryfoScreen;
 import '../../theme.dart';
+import '../../widgets/confirm_sheet.dart' show showConfirmSheet;
 import '../../wide/wide_pane.dart' show deskPush;
 import '../../widgets/motion.dart' show haloRoute;
 import '../share_api.dart';
@@ -126,9 +126,18 @@ class DeskPickScreen extends StatelessWidget {
 
   void _go(BuildContext context, DeskMode mode) {
     final n = _nav(context);
-    if (!pack.any) {
+    // a shared network gets the computer installers only
+    final lan = mode == DeskMode.lan;
+    if (lan ? pack.own == null : !pack.any) {
       n.push(
-        DeskNoCopyScreen(pack: pack, os: os, nav: n, onChanged: onChanged),
+        DeskNoCopyScreen(
+          pack: pack,
+          os: os,
+          nav: n,
+          onChanged: onChanged,
+          lan: lan,
+          way: way,
+        ),
       );
       return;
     }
@@ -163,10 +172,10 @@ class DeskPickScreen extends StatelessWidget {
                 chevron: true,
                 onTap: () => _go(context, DeskMode.small),
               ),
+            // never best: a shared network gets no android file
             DeskRow(
               icon: Icons.wifi_rounded,
               label: l10n.shareDeskLan,
-              best: !small,
               hint: l10n.shareDeskLanHint,
               chevron: true,
               onTap: () => _go(context, DeskMode.lan),
@@ -436,7 +445,7 @@ class _DeskFlowScreenState extends State<DeskFlowScreen> {
           head: s.small ? l10n.shareDeskFailedHead : l10n.shareDeskNoPageHead,
           line: s.small ? l10n.shareDeskFailedLine : l10n.shareDeskNoPageLine,
           foot: [
-            if (s.small)
+            if (s.small && widget.pack.own != null)
               DeskButton(
                 label: l10n.shareDeskLan,
                 kind: DeskButtonKind.ghost,
@@ -827,7 +836,7 @@ class _DeskFlowScreenState extends State<DeskFlowScreen> {
                   children: [
                     for (final (i, f) in [
                       ?pack.own,
-                      ?pack.phoneMain,
+                      if (s.phones) ?pack.phoneMain,
                     ].indexed) ...[
                       if (i > 0) Container(height: 0.5, color: HaloColors.line),
                       DeskPackage(f),
@@ -835,11 +844,13 @@ class _DeskFlowScreenState extends State<DeskFlowScreen> {
                   ],
                 ),
               ),
-              if (pack.phoneMain == null)
+              if (pack.phoneMain == null || !s.phones)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
                   child: Text(
-                    l10n.shareDeskPhonesSee(ownName),
+                    pack.phoneMain == null
+                        ? l10n.shareDeskPhonesSee(ownName)
+                        : deskLanPhones(widget.way),
                     style: shareSm(),
                   ),
                 ),
@@ -935,7 +946,8 @@ class _CopyLinkState extends State<_CopyLink> {
       label: _copied ? l10n.handleLinkCopied : l10n.settingsCopyLinkHint,
       icon: _copied ? Icons.check_rounded : Icons.content_copy_rounded,
       onTap: () async {
-        await Clipboard.setData(ClipboardData(text: widget.text));
+        // off the clipboard after a minute, if it's still ours
+        await copySensitive(widget.text);
         if (!mounted) return;
         setState(() => _copied = true);
         _t?.cancel();
@@ -1027,6 +1039,21 @@ class _DeskUsbScreenState extends State<DeskUsbScreen> {
   Future<void> _choose() async {
     final dir = await deskShare.pickFolder();
     if (dir == null || !mounted) return;
+    final there = await deskShare.existing(dir, [
+      for (final f in _picked) f.name,
+      kDeskNoteName,
+    ]);
+    if (!mounted) return;
+    if (there.isNotEmpty) {
+      final ok = await showConfirmSheet(
+        context,
+        title: l10n.shareDeskReplaceHead,
+        line: l10n.shareDeskReplaceLine,
+        detail: there.join('\n'),
+        yes: l10n.shareDeskReplace,
+      );
+      if (!ok || !mounted) return;
+    }
     final place = await deskShare.folderLabel(dir);
     setState(() {
       _dir = dir;
@@ -1243,18 +1270,28 @@ class _DeskUsbScreenState extends State<DeskUsbScreen> {
   }
 }
 
+/// where android phones get it when this computer shares on a network
+String deskLanPhones(DeskHotspotWay way) => way == DeskHotspotWay.none
+    ? l10n.shareDeskLanPhonesUsb
+    : l10n.shareDeskLanPhones;
+
 /// no installer copy: what this computer can still do
 class DeskNoCopyScreen extends StatelessWidget {
   final DeskPack pack;
   final DeskOs os;
   final DeskNav? nav;
   final VoidCallback? onChanged;
+  // picked "on this wi-fi": the android file isn't handed out there
+  final bool lan;
+  final DeskHotspotWay way;
   const DeskNoCopyScreen({
     super.key,
     required this.pack,
     required this.os,
     this.nav,
     this.onChanged,
+    this.lan = false,
+    this.way = DeskHotspotWay.none,
   });
   @override
   Widget build(BuildContext context) {
@@ -1282,7 +1319,7 @@ class DeskNoCopyScreen extends StatelessWidget {
               : os == DeskOs.windows
               ? l10n.shareDeskNoCopyWin
               : l10n.shareDeskNoCopyLinux} '
-          '${phone ? l10n.shareDeskStillAndroid : l10n.shareDeskGetAndroidLine}',
+          '${phone ? (lan ? deskLanPhones(way) : l10n.shareDeskStillAndroid) : l10n.shareDeskGetAndroidLine}',
           textAlign: TextAlign.center,
           style: shareP(),
         ),
