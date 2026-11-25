@@ -56,6 +56,7 @@ import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
+import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:kryfo/wire_pad.dart' show unpad;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -196,6 +197,10 @@ class _Engine implements HaloEngine {
       throw UnimplementedError('engine: ${i.memberName}');
 }
 
+// what rang in the shade and what the app's banner was asked to show
+final _rings = <({String title, String body, String chat, bool request})>[];
+final _banners = <({String chat, bool request})>[];
+
 class _Io extends AppIo {
   const _Io();
   @override
@@ -233,7 +238,22 @@ class _Io extends AppIo {
     int? burnAt,
     bool silent = false,
     bool request = false,
-  }) async {}
+  }) async => _rings.add((
+    title: title,
+    body: body,
+    chat: payload ?? '',
+    request: request,
+  ));
+  @override
+  Future<bool> banner(
+    BannerNote note, {
+    required bool hidden,
+    bool request = false,
+  }) async {
+    _banners.add((chat: note.chat, request: request));
+    return false;
+  }
+
   @override
   Future<void> unnotify(String payload) async {}
   @override
@@ -457,6 +477,8 @@ void main() {
     engine.hellos.clear();
     engine.helloAnswers.clear();
     engine.seeded.clear();
+    _rings.clear();
+    _banners.clear();
     live = _Rows(db);
     await world();
     opened.clear();
@@ -700,6 +722,82 @@ void main() {
     await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
     await _settle();
     expect(await hellosOf('in', q.keyHex), hasLength(1));
+  });
+
+  test('a hello filed as a request rings once on the requests channel, as '
+      'a stranger\'s first message does; a copy of it or one sent again '
+      'rings no more', () async {
+    final main = await myMain();
+    final p = await _Phone.make('ring-hello-one', 71);
+    final h = await p.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
+    await _settle();
+    expect(await hellosOf('in', p.keyHex), hasLength(1));
+    expect(live.people[p.words]?['accepted'], 0);
+    // the stranger chose the words: the shade says only that one came
+    expect(_rings, [
+      (
+        title: l10n.appNewRequest,
+        body: l10n.appSomeoneYouHaveNot,
+        chat: p.words,
+        request: true,
+      ),
+    ]);
+    expect(_banners, [(chat: p.words, request: true)]);
+    // the same hello from a second store, and the one their phone sends
+    // again while this one waits
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
+    final again = await p.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: again.line)]);
+    await _settle();
+    expect(_rings, hasLength(1));
+  });
+
+  test('a hello from someone whose request was declined brings the request '
+      'back and rings, as a message of theirs would; a muted one waits '
+      'quietly', () async {
+    final main = await myMain();
+    final p = await _Phone.make('ring-declined-one', 73);
+    await live.upsertContact(p.words, '', p.x, accepted: 0);
+    live.people[p.words]!['archived'] = 1;
+    final h = await p.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
+    await _settle();
+    expect(live.people[p.words]?['archived'], 0);
+    expect(await hellosOf('in', p.keyHex), hasLength(1));
+    expect([for (final r in _rings) (r.chat, r.request)], [(p.words, true)]);
+    final q = await _Phone.make('ring-muted-one', 75);
+    await live.upsertContact(q.words, '', q.x, accepted: 0);
+    live.people[q.words]!['archived'] = 1;
+    live.people[q.words]!['muted'] = 1;
+    final m = await q.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: m.line)]);
+    await _settle();
+    expect(await hellosOf('in', q.keyHex), hasLength(1));
+    expect(live.people[q.words]?['archived'], 0);
+    expect([for (final r in _rings) r.chat], [p.words]);
+  });
+
+  test('a hello dropped on its proof of work, or from someone accepted on '
+      'that key, rings nothing', () async {
+    final main = await myMain();
+    final p = await _Phone.make('ring-no-work', 77);
+    final h = await p.helloTo(main.id);
+    final bar = h.line.indexOf('|');
+    final hw = helloOfWire(h.line.substring(bar + 1))!;
+    final bad =
+        '${h.line.substring(0, bar)}|${helloWireOf(hw.hello, hw.nonce + 1)}';
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: bad)]);
+    await _settle();
+    expect(await hellosOf('in', p.keyHex), isEmpty);
+    final k = await _Phone.make('ring-known-one', 79);
+    await live.upsertContact(k.words, '', k.x);
+    live.people[k.words]!['ikey'] = k.keyHex;
+    final kh = await k.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: kh.line)]);
+    await _settle();
+    expect(_rings, isEmpty);
+    expect(_banners, isEmpty);
   });
 
   test('a qr add with their hello waiting sends none of mine', () async {
