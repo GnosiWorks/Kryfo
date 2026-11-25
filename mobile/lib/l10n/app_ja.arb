@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "自分のもので、いま目の前にあるパソコンだけをリンクしてください。リンクした相手は、あなたのメッセージをすべて読んで送ることができます。",
   "devicesNewComputerNotice": "新しいパソコンがリンクされました",
   "devicesNewComputerShade": "このパソコンはあなたのメッセージを読んで送れます。心当たりがなければ、Kryfoを開いて削除してください。",
-  "notesSyncedWithDevices": "あなたの端末と同期済み"
+  "notesSyncedWithDevices": "あなたの端末と同期済み",
+  "pcUpdateReadyTitle": "Kryfo {version}の準備ができました",
+  "pcUpdateReadyLine": "ダウンロードと確認が済みました。更新のためKryfoを再起動します。",
+  "pcUpdateNow": "更新",
+  "pcUpdateLater": "後で",
+  "pcUpdateRefused": "このダウンロードは署名済みのリリースと一致しなかったため、何もインストールしていません。ダウンロードページからKryfoを入手してください。",
+  "pcUpdateNoFolder": "ここではKryfoが自分のフォルダを更新できません。新しいバージョンはダウンロードページにあります。",
+  "pcUpdateCouldNotStart": "更新を開始できませんでした。少ししてからもう一度お試しください。"
 }

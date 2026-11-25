@@ -57,6 +57,10 @@ var (
 	fcCounterNow int
 )
 
+// tests that play both phones in one process: a hello or an opener sent
+// here is not taken for our own echo. off in the app
+var hearOwnRequests atomic.Bool
+
 // a kick makes every relay runner drop its socket and reconnect now, with
 // the since window, instead of waiting out the quiet timer. the periodic
 // job uses it: after a night asleep the sockets are dead and nothing knows
@@ -3708,7 +3712,9 @@ func nostrSendFirstContactAs(ident int, peerArg, fcPk, msg string, hidden bool) 
 		return fmt.Sprintf("error: wrap convert: %v", err)
 	}
 	nostrMu.Lock()
-	nostrSentIDs[ev.ID.Hex()] = true
+	if !hearOwnRequests.Load() {
+		nostrSentIDs[ev.ID.Hex()] = true
+	}
 	if len(nostrSentIDs) > 4096 {
 		nostrSentIDs = map[string]bool{}
 	}

@@ -13069,4 +13069,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'Cihazlarınla eşitlendi';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version hazır';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'İndirildi ve doğrulandı. Kryfo güncellemek için yeniden başlar.';
+
+  @override
+  String get pcUpdateNow => 'Güncelle';
+
+  @override
+  String get pcUpdateLater => 'Sonra';
+
+  @override
+  String get pcUpdateRefused => 'Bu indirme imzalı sürümle eşleşmedi, bu yüzden hiçbir şey yüklenmedi. Kryfo\'yu indirme sayfasından alın.';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo burada kendi klasörünü güncelleyemiyor. Yeni sürüm indirme sayfasında.';
+
+  @override
+  String get pcUpdateCouldNotStart => 'Güncelleme başlatılamadı. Birazdan tekrar deneyin.';
 }

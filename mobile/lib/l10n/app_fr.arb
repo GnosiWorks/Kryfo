@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "N’associez qu’un ordinateur qui vous appartient et que vous avez devant vous. Toute personne associée peut lire et envoyer tous vos messages.",
   "devicesNewComputerNotice": "Nouvel ordinateur associé",
   "devicesNewComputerShade": "Il peut lire et envoyer vos messages. S’il n’est pas à vous, ouvrez Kryfo et retirez-le.",
-  "notesSyncedWithDevices": "Synchronisé avec vos appareils"
+  "notesSyncedWithDevices": "Synchronisé avec vos appareils",
+  "pcUpdateReadyTitle": "Kryfo {version} est prêt",
+  "pcUpdateReadyLine": "Téléchargé et vérifié. Kryfo redémarre pour se mettre à jour.",
+  "pcUpdateNow": "Mettre à jour",
+  "pcUpdateLater": "Plus tard",
+  "pcUpdateRefused": "Ce téléchargement ne correspondait pas à la version signée, rien n'a donc été installé. Récupère Kryfo sur la page de téléchargement.",
+  "pcUpdateNoFolder": "Kryfo ne peut pas mettre à jour son propre dossier ici. La nouvelle version est sur la page de téléchargement.",
+  "pcUpdateCouldNotStart": "Impossible de lancer la mise à jour. Réessaie dans un instant."
 }

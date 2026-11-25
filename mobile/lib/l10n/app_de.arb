@@ -3723,5 +3723,12 @@
   "devicesLinkOwnWarning": "Verknüpfe nur einen Computer, der dir gehört und vor dir steht. Wer verknüpft ist, kann alle deine Nachrichten lesen und senden.",
   "devicesNewComputerNotice": "Neuer Computer verknüpft",
   "devicesNewComputerShade": "Er kann deine Nachrichten lesen und senden. Wenn er nicht dir gehört, öffne Kryfo und entferne ihn.",
-  "notesSyncedWithDevices": "Mit deinen Geräten synchron"
+  "notesSyncedWithDevices": "Mit deinen Geräten synchron",
+  "pcUpdateReadyTitle": "Kryfo {version} ist bereit",
+  "pcUpdateReadyLine": "Heruntergeladen und geprüft. Kryfo startet zum Aktualisieren neu.",
+  "pcUpdateNow": "Aktualisieren",
+  "pcUpdateLater": "Später",
+  "pcUpdateRefused": "Dieser Download passte nicht zur signierten Version, darum wurde nichts installiert. Hol dir Kryfo von der Download-Seite.",
+  "pcUpdateNoFolder": "Kryfo kann seinen eigenen Ordner hier nicht aktualisieren. Die neue Version gibt es auf der Download-Seite.",
+  "pcUpdateCouldNotStart": "Das Update konnte nicht starten. Versuch es gleich noch einmal."
 }

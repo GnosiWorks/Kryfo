@@ -17611,5 +17611,39 @@
   "notesSyncedWithDevices": "Synced with your devices",
   "@notesSyncedWithDevices": {
     "description": "home and note to self: the notes reach the phone and every linked computer"
+  },
+  "pcUpdateReadyTitle": "Kryfo {version} is ready",
+  "@pcUpdateReadyTitle": {
+    "description": "widgets/update_card.dart: computer only, card title once the update is downloaded and checked",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.6.5"
+      }
+    }
+  },
+  "pcUpdateReadyLine": "Downloaded and checked. Kryfo restarts to update.",
+  "@pcUpdateReadyLine": {
+    "description": "widgets/update_card.dart: computer only, line under the title; Update quits, installs and reopens Kryfo"
+  },
+  "pcUpdateNow": "Update",
+  "@pcUpdateNow": {
+    "description": "widgets/update_card.dart: computer only, button that installs the downloaded update"
+  },
+  "pcUpdateLater": "Later",
+  "@pcUpdateLater": {
+    "description": "widgets/update_card.dart: computer only, button that hides the card until the next start"
+  },
+  "pcUpdateRefused": "This download didn't match the signed release, so nothing was installed. Get Kryfo from the download page.",
+  "@pcUpdateRefused": {
+    "description": "widgets/update_card.dart: computer only, the download did not match the signed sums and was refused"
+  },
+  "pcUpdateNoFolder": "Kryfo can't update its own folder here. The download page has the new version.",
+  "@pcUpdateNoFolder": {
+    "description": "widgets/update_card.dart: linux only, the app's folder cannot be written, the download page opens"
+  },
+  "pcUpdateCouldNotStart": "Couldn't start the update. Try again in a moment.",
+  "@pcUpdateCouldNotStart": {
+    "description": "widgets/update_card.dart: computer only, the installer could not be started"
   }
 }

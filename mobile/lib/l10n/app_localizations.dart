@@ -22647,6 +22647,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Synced with your devices'**
   String get notesSyncedWithDevices;
+
+  /// widgets/update_card.dart: computer only, card title once the update is downloaded and checked
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} is ready'**
+  String pcUpdateReadyTitle(String version);
+
+  /// widgets/update_card.dart: computer only, line under the title; Update quits, installs and reopens Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded and checked. Kryfo restarts to update.'**
+  String get pcUpdateReadyLine;
+
+  /// widgets/update_card.dart: computer only, button that installs the downloaded update
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get pcUpdateNow;
+
+  /// widgets/update_card.dart: computer only, button that hides the card until the next start
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get pcUpdateLater;
+
+  /// widgets/update_card.dart: computer only, the download did not match the signed sums and was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This download didn\'t match the signed release, so nothing was installed. Get Kryfo from the download page.'**
+  String get pcUpdateRefused;
+
+  /// widgets/update_card.dart: linux only, the app's folder cannot be written, the download page opens
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t update its own folder here. The download page has the new version.'**
+  String get pcUpdateNoFolder;
+
+  /// widgets/update_card.dart: computer only, the installer could not be started
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the update. Try again in a moment.'**
+  String get pcUpdateCouldNotStart;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -23,6 +23,7 @@ import 'main.dart'
         session,
         sessionQuiet,
         updateGetOnIsolate,
+        pcUpdateGetOnIsolate,
         AppStateRoute;
 import 'store.dart' show kPlayBuild;
 import 'widgets/motion.dart' show TorStatus;
@@ -394,11 +395,16 @@ const _torLive = {
 };
 
 UpdateNotice _live() => UpdateNotice(
-  get: updateGetOnIsolate,
+  // a computer in balanced asks kryfo.app straight, as its other lanes do
+  get: onDesktop ? pcUpdateGetOnIsolate : updateGetOnIsolate,
   torUp: () =>
       !haloWiping &&
-      _torLive.contains(appState.torStatus) &&
-      !engine.torPaused(),
+      // balanced: once a relay answered on this route, so the net is there
+      ((onDesktop &&
+              appState.sendMode != 'private' &&
+              appState.online &&
+              appState.relayUpAt != null) ||
+          (_torLive.contains(appState.torStatus) && !engine.torPaused())),
   quiet: () => sessionQuiet,
   container: () => session.container,
   playBuild: kPlayBuild,

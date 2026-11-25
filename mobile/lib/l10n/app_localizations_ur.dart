@@ -13081,4 +13081,27 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'آپ کی ڈیوائسز کے ساتھ ہم آہنگ';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version تیار ہے';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'ڈاؤن لوڈ اور جانچ ہو گئی۔ اپ ڈیٹ کے لیے Kryfo دوبارہ شروع ہوگا۔';
+
+  @override
+  String get pcUpdateNow => 'اپ ڈیٹ کریں';
+
+  @override
+  String get pcUpdateLater => 'بعد میں';
+
+  @override
+  String get pcUpdateRefused => 'یہ ڈاؤن لوڈ دستخط شدہ ریلیز سے میل نہیں کھاتا تھا، اس لیے کچھ انسٹال نہیں ہوا۔ Kryfo ڈاؤن لوڈ صفحے سے حاصل کریں۔';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo یہاں اپنا فولڈر اپ ڈیٹ نہیں کر سکتا۔ نیا ورژن ڈاؤن لوڈ صفحے پر ہے۔';
+
+  @override
+  String get pcUpdateCouldNotStart => 'اپ ڈیٹ شروع نہیں ہو سکی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔';
 }

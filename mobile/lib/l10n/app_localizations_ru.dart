@@ -13223,4 +13223,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notesSyncedWithDevices => 'Синхронизировано с вашими устройствами';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version готов';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'Скачано и проверено. Kryfo перезапустится, чтобы обновиться.';
+
+  @override
+  String get pcUpdateNow => 'Обновить';
+
+  @override
+  String get pcUpdateLater => 'Позже';
+
+  @override
+  String get pcUpdateRefused => 'Эта загрузка не совпала с подписанным выпуском, поэтому ничего не установлено. Скачайте Kryfo со страницы загрузки.';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo не может обновить свою папку здесь. Новая версия есть на странице загрузки.';
+
+  @override
+  String get pcUpdateCouldNotStart => 'Не удалось начать обновление. Попробуйте ещё раз чуть позже.';
 }
