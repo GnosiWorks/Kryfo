@@ -1517,6 +1517,11 @@ func cachedTorClient(key, kind string, name func() string) (*http.Client, error)
 	return c, nil
 }
 
+// how long a lane's client keeps an idle connection. each is a socks
+// stream on the lane's own circuit, and with no limit one or two per lane
+// and relay stayed open for good. a var for the tests
+var laneIdleFor = 30 * time.Second
+
 // a lane's client over tor
 func torLaneClient(dial func(ctx context.Context, network, addr string) (net.Conn, error)) *http.Client {
 	return &http.Client{
@@ -1524,6 +1529,8 @@ func torLaneClient(dial func(ctx context.Context, network, addr string) (net.Con
 			DialContext:           dial,
 			TLSHandshakeTimeout:   10 * time.Second,
 			ResponseHeaderTimeout: 10 * time.Second,
+			IdleConnTimeout:       laneIdleFor,
+			MaxIdleConnsPerHost:   1,
 		},
 		Timeout:       60 * time.Second,
 		CheckRedirect: noRedirect,
