@@ -456,6 +456,37 @@ void main() {
         expect(find.text('No favourites yet'), findsOneWidget);
       }, skip: skip != null);
 
+      testWidgets('the tab moved to is kept for the next time', (t) async {
+        final (s, favs) = await seed(t, 2);
+        await open(t, s, favs);
+        await t.tap(find.text('GIFs'));
+        await settle(t);
+        final kept = await t.runAsync(
+          () => StickerRecents(HaloContainer.everyday).loadTab(),
+        );
+        expect(kept, 'gifs');
+      }, skip: skip != null);
+
+      testWidgets('it opens again on the last tab', (t) async {
+        FlutterSecureStorage.setMockInitialValues({'sticker_tab': 'gifs'});
+        final (s, favs) = await seed(t, 2);
+        await open(t, s, favs);
+        expect(find.bySemanticsLabel('GIF 1'), findsOneWidget);
+        expect(find.bySemanticsLabel('Favourite GIF 1'), findsNothing);
+      }, skip: skip != null);
+
+      testWidgets('a last tab of favourites with none kept: the stickers', (
+        t,
+      ) async {
+        FlutterSecureStorage.setMockInitialValues({
+          'sticker_tab': 'favourites',
+        });
+        final s = _store(SqliteMem.open()!, tmp);
+        await open(t, s, const []);
+        expect(find.text('No favourites yet'), findsNothing);
+        expect(find.bySemanticsLabel('GIF 1'), findsNothing);
+      }, skip: skip != null);
+
       testWidgets('a found gif held is kept, with its star and a word', (
         t,
       ) async {
