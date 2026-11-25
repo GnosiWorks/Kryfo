@@ -12306,7 +12306,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareSameWords => 'Ті самі *4 слова?*';
 
   @override
-  String get shareSameOk => 'Слова ті самі: їхня копія підписана тим самим ключем, що й твоя.';
+  String get shareSameOk => '4 слова допомагають помітити плутанину. Щоб бути певним, що копія справжня, ділися через свій Wi-Fi або кабель.';
 
   @override
   String get shareSameBad => 'Слова інші: скажи не користуватися нею і видалити.';
@@ -12539,10 +12539,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareRxCompare => 'Порівняй ці *4 слова*';
 
   @override
-  String get shareRxLine => 'Той, хто поділився, бачить ті самі 4 слова. Якщо вони збігаються, ця копія підписана тим самим ключем, що і їхня.';
+  String get shareRxLine => 'Той, хто поділився, бачить ті самі 4 слова. Вони допомагають помітити плутанину. Щоб бути певним, що копія справжня, отримай її через власний Wi-Fi друга або кабель.';
 
   @override
-  String get shareRxSigned => 'Підписано Kryfo · той самий ключ, що в F-Droid, GitHub і kryfo.app';
+  String get shareRxSigned => 'Ті самі слова на кожній копії для Android з F-Droid, GitHub і kryfo.app';
 
   @override
   String get shareRxDifferent => 'Слова інші? Не користуйся. Видали і візьми Kryfo знову.';
@@ -12590,7 +12590,25 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareDeskLan => 'У цьому Wi-Fi або мережі';
 
   @override
-  String get shareDeskLanHint => 'Вони сканують код або відкривають посилання і завантажують.';
+  String get shareDeskLanHint => 'Для інших комп’ютерів. Вони відкривають посилання і завантажують.';
+
+  @override
+  String get shareDeskLanPhones => 'Телефони Android отримують його через маленький Wi-Fi або флешку, тож ніхто в цій мережі не підмінить файл.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Телефони Android отримують його через флешку, тож ніхто в цій мережі не підмінить файл.';
+
+  @override
+  String get sharePageAndroidLan => 'Цей комп’ютер дає Kryfo для Android лише через свій Wi-Fi або флешку, тож ніхто в спільній мережі не підмінить файл. Попроси в друга одне з двох.';
+
+  @override
+  String get shareDeskReplaceHead => 'Замінити файли з такою самою назвою?';
+
+  @override
+  String get shareDeskReplaceLine => 'У цій папці вже є файли з такими назвами. Копії Kryfo стануть на їхнє місце.';
+
+  @override
+  String get shareDeskReplace => 'Замінити';
 
   @override
   String get shareDeskUsb => 'Зберегти на флешку або в папку';

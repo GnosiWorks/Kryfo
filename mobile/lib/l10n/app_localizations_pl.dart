@@ -12348,7 +12348,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shareSameWords => 'Te same *4 słowa?*';
 
   @override
-  String get shareSameOk => 'Te same słowa: ich kopia jest podpisana tym samym kluczem co twoja.';
+  String get shareSameOk => '4 słowa pomagają zauważyć pomyłkę. Aby mieć pewność, że kopia jest prawdziwa, udostępnij ją przez własne Wi-Fi albo kabel.';
 
   @override
   String get shareSameBad => 'Inne słowa: powiedz, żeby jej nie używali i ją usunęli.';
@@ -12581,10 +12581,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shareRxCompare => 'Porównaj te *4 słowa*';
 
   @override
-  String get shareRxLine => 'Osoba, która udostępniła, widzi te same 4 słowa. Jeśli się zgadzają, ta kopia jest podpisana tym samym kluczem co jej.';
+  String get shareRxLine => 'Osoba, która udostępniła, widzi te same 4 słowa. Pomagają zauważyć pomyłkę. Aby mieć pewność, że kopia jest prawdziwa, pobierz ją przez własne Wi-Fi tej osoby albo kabel.';
 
   @override
-  String get shareRxSigned => 'Podpisane przez Kryfo · ten sam klucz co F-Droid, GitHub i kryfo.app';
+  String get shareRxSigned => 'Te same słowa na każdej kopii na Androida z F-Droid, GitHub i kryfo.app';
 
   @override
   String get shareRxDifferent => 'Inne słowa? Nie używaj. Usuń i pobierz Kryfo ponownie.';
@@ -12632,7 +12632,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shareDeskLan => 'W tym Wi-Fi lub sieci';
 
   @override
-  String get shareDeskLanHint => 'Skanują kod albo otwierają link i pobierają.';
+  String get shareDeskLanHint => 'Dla innych komputerów. Otwierają link i pobierają.';
+
+  @override
+  String get shareDeskLanPhones => 'Telefony z Androidem dostają go przez małe Wi-Fi albo pendrive, więc nikt w tej sieci nie podmieni pliku.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Telefony z Androidem dostają go przez pendrive, więc nikt w tej sieci nie podmieni pliku.';
+
+  @override
+  String get sharePageAndroidLan => 'Ten komputer daje Kryfo na Androida tylko przez własne Wi-Fi albo pendrive, więc nikt we wspólnej sieci nie podmieni pliku. Poproś znajomego o jedno z nich.';
+
+  @override
+  String get shareDeskReplaceHead => 'Zastąpić pliki o tej samej nazwie?';
+
+  @override
+  String get shareDeskReplaceLine => 'W tym folderze są już pliki o tych nazwach. Kopie z Kryfo zajmą ich miejsce.';
+
+  @override
+  String get shareDeskReplace => 'Zastąp';
 
   @override
   String get shareDeskUsb => 'Zapisz na pendrive lub w folderze';

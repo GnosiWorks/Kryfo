@@ -12182,7 +12182,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shareSameWords => 'Le stesse *4 parole?*';
 
   @override
-  String get shareSameOk => 'Stesse parole: la loro copia è firmata con la stessa chiave della tua.';
+  String get shareSameOk => 'Le 4 parole ti aiutano a notare uno scambio. Per essere certo che la copia sia autentica, condividila con il tuo Wi-Fi o con un cavo.';
 
   @override
   String get shareSameBad => 'Parole diverse: di’ di non usarla e di eliminarla.';
@@ -12413,10 +12413,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shareRxCompare => 'Confronta queste *4 parole*';
 
   @override
-  String get shareRxLine => 'Chi l’ha condiviso vede le stesse 4 parole. Se corrispondono, questa copia è firmata con la stessa chiave della sua.';
+  String get shareRxLine => 'Chi l’ha condiviso vede le stesse 4 parole. Ti aiutano a notare uno scambio. Per essere certo che la copia sia autentica, prendila dal Wi-Fi di chi la condivide o con un cavo.';
 
   @override
-  String get shareRxSigned => 'Firmato da Kryfo · stessa chiave di F-Droid, GitHub e kryfo.app';
+  String get shareRxSigned => 'Le stesse parole su ogni copia Android da F-Droid, GitHub e kryfo.app';
 
   @override
   String get shareRxDifferent => 'Parole diverse? Non usarlo. Eliminalo e prendi di nuovo Kryfo.';
@@ -12464,7 +12464,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shareDeskLan => 'Su questo Wi-Fi o rete';
 
   @override
-  String get shareDeskLanHint => 'Scansionano un codice o aprono un link, poi scaricano.';
+  String get shareDeskLanHint => 'Per altri computer. Aprono un link, poi scaricano.';
+
+  @override
+  String get shareDeskLanPhones => 'I telefoni Android lo ricevono da un piccolo Wi-Fi o da una chiavetta USB, così nessuno su questa rete può scambiare il file.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'I telefoni Android lo ricevono da una chiavetta USB, così nessuno su questa rete può scambiare il file.';
+
+  @override
+  String get sharePageAndroidLan => 'Questo computer dà Kryfo per Android solo con il suo Wi-Fi o una chiavetta USB, così nessuno su una rete condivisa può scambiare il file. Chiedi al tuo amico uno dei due.';
+
+  @override
+  String get shareDeskReplaceHead => 'Sostituire i file con lo stesso nome?';
+
+  @override
+  String get shareDeskReplaceLine => 'In questa cartella ci sono già file con questi nomi. Le copie di Kryfo prendono il loro posto.';
+
+  @override
+  String get shareDeskReplace => 'Sostituisci';
 
   @override
   String get shareDeskUsb => 'Salva su chiavetta USB o in una cartella';

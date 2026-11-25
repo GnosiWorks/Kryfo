@@ -12309,7 +12309,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareSameWords => 'Те же *4 слова?*';
 
   @override
-  String get shareSameOk => 'Слова те же: их копия подписана тем же ключом, что и твоя.';
+  String get shareSameOk => '4 слова помогают заметить путаницу. Чтобы быть уверенным, что копия настоящая, делись через свой Wi-Fi или по кабелю.';
 
   @override
   String get shareSameBad => 'Слова другие: скажи не пользоваться ею и удалить.';
@@ -12542,10 +12542,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareRxCompare => 'Сравни эти *4 слова*';
 
   @override
-  String get shareRxLine => 'Тот, кто поделился, видит те же 4 слова. Если они совпадают, эта копия подписана тем же ключом, что и у него.';
+  String get shareRxLine => 'Тот, кто поделился, видит те же 4 слова. Они помогают заметить путаницу. Чтобы быть уверенным, что копия настоящая, получай её через собственный Wi-Fi друга или по кабелю.';
 
   @override
-  String get shareRxSigned => 'Подписано Kryfo · тот же ключ, что у F-Droid, GitHub и kryfo.app';
+  String get shareRxSigned => 'Те же слова на любой копии для Android из F-Droid, GitHub и kryfo.app';
 
   @override
   String get shareRxDifferent => 'Слова другие? Не пользуйся. Удали и возьми Kryfo заново.';
@@ -12593,7 +12593,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareDeskLan => 'В этом Wi-Fi или сети';
 
   @override
-  String get shareDeskLanHint => 'Они сканируют код или открывают ссылку и скачивают.';
+  String get shareDeskLanHint => 'Для других компьютеров. Они открывают ссылку и скачивают.';
+
+  @override
+  String get shareDeskLanPhones => 'Телефоны Android получают его через маленький Wi-Fi или флешку, так что никто в этой сети не подменит файл.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Телефоны Android получают его через флешку, так что никто в этой сети не подменит файл.';
+
+  @override
+  String get sharePageAndroidLan => 'Этот компьютер даёт Kryfo для Android только через свой Wi-Fi или флешку, так что никто в общей сети не подменит файл. Попроси у друга одно из двух.';
+
+  @override
+  String get shareDeskReplaceHead => 'Заменить файлы с тем же именем?';
+
+  @override
+  String get shareDeskReplaceLine => 'В этой папке уже есть файлы с такими именами. Копии Kryfo встанут на их место.';
+
+  @override
+  String get shareDeskReplace => 'Заменить';
 
   @override
   String get shareDeskUsb => 'Сохранить на флешку или в папку';

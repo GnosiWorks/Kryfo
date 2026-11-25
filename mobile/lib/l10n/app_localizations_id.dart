@@ -12109,7 +12109,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareSameWords => '*4 kata* yang sama?';
 
   @override
-  String get shareSameOk => 'Kata sama: salinan mereka ditandatangani dengan kunci yang sama denganmu.';
+  String get shareSameOk => '4 kata ini membantumu melihat jika ada yang tertukar. Untuk memastikan salinannya asli, bagikan lewat Wi-Fi milikmu sendiri atau kabel.';
 
   @override
   String get shareSameBad => 'Kata berbeda: minta mereka tidak memakainya dan menghapusnya.';
@@ -12339,10 +12339,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareRxCompare => 'Bandingkan *4 kata* ini';
 
   @override
-  String get shareRxLine => 'Orang yang berbagi melihat 4 kata yang sama. Jika cocok, salinan ini ditandatangani dengan kunci yang sama dengan miliknya.';
+  String get shareRxLine => 'Orang yang berbagi melihat 4 kata yang sama. Kata-kata ini membantumu melihat jika ada yang tertukar. Untuk memastikan salinannya asli, ambil lewat Wi-Fi milik temanmu sendiri atau kabel.';
 
   @override
-  String get shareRxSigned => 'Ditandatangani Kryfo · kunci yang sama dengan F-Droid, GitHub, dan kryfo.app';
+  String get shareRxSigned => 'Kata yang sama di setiap salinan Android dari F-Droid, GitHub, dan kryfo.app';
 
   @override
   String get shareRxDifferent => 'Kata berbeda? Jangan pakai. Hapus dan ambil Kryfo lagi.';
@@ -12390,7 +12390,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareDeskLan => 'Di Wi-Fi atau jaringan ini';
 
   @override
-  String get shareDeskLanHint => 'Mereka memindai kode atau membuka tautan, lalu mengunduh.';
+  String get shareDeskLanHint => 'Untuk komputer lain. Mereka membuka tautan, lalu mengunduh.';
+
+  @override
+  String get shareDeskLanPhones => 'Ponsel Android mendapatkannya dari Wi-Fi kecil atau flashdisk USB, jadi tak ada orang di jaringan ini yang bisa menukar file-nya.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Ponsel Android mendapatkannya dari flashdisk USB, jadi tak ada orang di jaringan ini yang bisa menukar file-nya.';
+
+  @override
+  String get sharePageAndroidLan => 'Komputer ini memberikan Kryfo untuk Android hanya lewat Wi-Fi miliknya sendiri atau flashdisk USB, jadi tak ada orang di jaringan bersama yang bisa menukar file-nya. Minta salah satunya ke temanmu.';
+
+  @override
+  String get shareDeskReplaceHead => 'Ganti file dengan nama yang sama?';
+
+  @override
+  String get shareDeskReplaceLine => 'Folder ini sudah punya file dengan nama-nama ini. Salinan dari Kryfo akan menggantikannya.';
+
+  @override
+  String get shareDeskReplace => 'Ganti';
 
   @override
   String get shareDeskUsb => 'Simpan ke flashdisk USB atau folder';

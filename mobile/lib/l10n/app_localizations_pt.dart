@@ -12180,7 +12180,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareSameWords => 'As mesmas *4 palavras?*';
 
   @override
-  String get shareSameOk => 'Mesmas palavras: a cópia dela é assinada com a mesma chave que a sua.';
+  String get shareSameOk => 'As 4 palavras ajudam você a notar uma troca. Para ter certeza de que é autêntica, compartilhe pelo seu próprio Wi-Fi ou por cabo.';
 
   @override
   String get shareSameBad => 'Palavras diferentes: diga para não usar e apagar.';
@@ -12411,10 +12411,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareRxCompare => 'Compare estas *4 palavras*';
 
   @override
-  String get shareRxLine => 'Quem compartilhou vê as mesmas 4 palavras. Se baterem, esta cópia é assinada com a mesma chave que a dela.';
+  String get shareRxLine => 'Quem compartilhou vê as mesmas 4 palavras. Elas ajudam você a notar uma troca. Para ter certeza de que é autêntica, pegue pelo próprio Wi-Fi dessa pessoa ou por cabo.';
 
   @override
-  String get shareRxSigned => 'Assinado pelo Kryfo · mesma chave do F-Droid, GitHub e kryfo.app';
+  String get shareRxSigned => 'As mesmas palavras em toda cópia Android do F-Droid, GitHub e kryfo.app';
 
   @override
   String get shareRxDifferent => 'Palavras diferentes? Não use. Apague e pegue o Kryfo de novo.';
@@ -12462,7 +12462,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareDeskLan => 'Neste Wi-Fi ou rede';
 
   @override
-  String get shareDeskLanHint => 'A pessoa lê um código ou abre um link, e baixa.';
+  String get shareDeskLanHint => 'Para outros computadores. A pessoa abre um link e baixa.';
+
+  @override
+  String get shareDeskLanPhones => 'Celulares Android recebem por um Wi-Fi pequeno ou um pendrive, assim ninguém nesta rede consegue trocar o arquivo.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Celulares Android recebem por um pendrive, assim ninguém nesta rede consegue trocar o arquivo.';
+
+  @override
+  String get sharePageAndroidLan => 'Este computador só passa o Kryfo para Android pelo próprio Wi-Fi ou por um pendrive, assim ninguém numa rede compartilhada consegue trocar o arquivo. Peça um dos dois ao seu amigo.';
+
+  @override
+  String get shareDeskReplaceHead => 'Substituir arquivos com o mesmo nome?';
+
+  @override
+  String get shareDeskReplaceLine => 'Esta pasta já tem arquivos com esses nomes. As cópias do Kryfo ficam no lugar deles.';
+
+  @override
+  String get shareDeskReplace => 'Substituir';
 
   @override
   String get shareDeskUsb => 'Salvar num pendrive ou pasta';

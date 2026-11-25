@@ -12166,7 +12166,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareSameWords => 'Aynı *4 kelime mi?*';
 
   @override
-  String get shareSameOk => 'Aynı kelimeler: kopyaları seninkiyle aynı anahtarla imzalanmış.';
+  String get shareSameOk => '4 kelime bir karışıklığı fark etmene yardım eder. Kopyanın gerçek olduğundan emin olmak için kendi Wi-Fi’ın ya da bir kabloyla paylaş.';
 
   @override
   String get shareSameBad => 'Farklı kelimeler: kullanmamalarını ve silmelerini söyle.';
@@ -12397,10 +12397,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareRxCompare => 'Bu *4 kelimeyi* karşılaştır';
 
   @override
-  String get shareRxLine => 'Paylaşan kişi aynı 4 kelimeyi görüyor. Eşleşirlerse bu kopya onunkiyle aynı anahtarla imzalanmıştır.';
+  String get shareRxLine => 'Paylaşan kişi aynı 4 kelimeyi görüyor. Bu kelimeler bir karışıklığı fark etmene yardım eder. Kopyanın gerçek olduğundan emin olmak için arkadaşının kendi Wi-Fi’ı ya da bir kabloyla al.';
 
   @override
-  String get shareRxSigned => 'Kryfo imzalı · F-Droid, GitHub ve kryfo.app ile aynı anahtar';
+  String get shareRxSigned => 'F-Droid, GitHub ve kryfo.app’ten gelen her Android kopyasında aynı kelimeler';
 
   @override
   String get shareRxDifferent => 'Farklı kelimeler mi? Kullanma. Sil ve Kryfo’yu yeniden al.';
@@ -12448,7 +12448,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareDeskLan => 'Bu Wi-Fi’da veya ağda';
 
   @override
-  String get shareDeskLanHint => 'Bir kodu tararlar veya bağlantıyı açarlar, sonra indirirler.';
+  String get shareDeskLanHint => 'Diğer bilgisayarlar için. Bağlantıyı açarlar, sonra indirirler.';
+
+  @override
+  String get shareDeskLanPhones => 'Android telefonlar onu küçük bir Wi-Fi’dan ya da USB bellekten alır; böylece bu ağdaki kimse dosyayı değiştiremez.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android telefonlar onu USB bellekten alır; böylece bu ağdaki kimse dosyayı değiştiremez.';
+
+  @override
+  String get sharePageAndroidLan => 'Bu bilgisayar Android için Kryfo’yu yalnızca kendi Wi-Fi’ı ya da USB bellekle verir; böylece ortak bir ağdaki kimse dosyayı değiştiremez. Arkadaşından bunlardan birini iste.';
+
+  @override
+  String get shareDeskReplaceHead => 'Aynı adlı dosyalar değiştirilsin mi?';
+
+  @override
+  String get shareDeskReplaceLine => 'Bu klasörde bu adlarla dosyalar zaten var. Kryfo’nun kopyaları onların yerini alır.';
+
+  @override
+  String get shareDeskReplace => 'Değiştir';
 
   @override
   String get shareDeskUsb => 'USB belleğe veya klasöre kaydet';

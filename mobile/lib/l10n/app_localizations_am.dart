@@ -12178,7 +12178,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareSameWords => 'ተመሳሳይ *4 ቃላት?*';
 
   @override
-  String get shareSameOk => 'ተመሳሳይ ቃላት፦ የእነሱ ቅጂ ከእርስዎ ጋር በአንድ ቁልፍ ተፈርሟል።';
+  String get shareSameOk => '4ቱ ቃላት መምታታትን ለማስተዋል ይረዳሉ። እውነተኛ መሆኑን እርግጠኛ ለመሆን፣ በራስዎ Wi-Fi ወይም በኬብል ያጋሩት።';
 
   @override
   String get shareSameBad => 'የተለያዩ ቃላት፦ እንዳይጠቀሙበት እና እንዲሰርዙት ይንገሯቸው።';
@@ -12409,10 +12409,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareRxCompare => 'እነዚህን *4 ቃላት* ያነጻጽሩ';
 
   @override
-  String get shareRxLine => 'ያጋራዎት ሰው ተመሳሳይ 4 ቃላት ያያል። ከተመሳሰሉ፣ ይህ ቅጂ ከእነሱ ጋር በአንድ ቁልፍ ተፈርሟል።';
+  String get shareRxLine => 'ያጋራዎት ሰው ተመሳሳይ 4 ቃላት ያያል። ቃላቱ መምታታትን ለማስተዋል ይረዳሉ። እውነተኛ መሆኑን እርግጠኛ ለመሆን፣ በጓደኛዎ የራሱ Wi-Fi ወይም በኬብል ያግኙት።';
 
   @override
-  String get shareRxSigned => 'በKryfo የተፈረመ · ከF-Droid፣ GitHub እና kryfo.app ጋር አንድ ቁልፍ';
+  String get shareRxSigned => 'ከF-Droid፣ GitHub እና kryfo.app በሚመጣ በእያንዳንዱ የAndroid ቅጂ ላይ ተመሳሳይ ቃላት';
 
   @override
   String get shareRxDifferent => 'የተለያዩ ቃላት? አይጠቀሙበት። ይሰርዙት እና Kryfoን እንደገና ያግኙ።';
@@ -12460,7 +12460,25 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareDeskLan => 'በዚህ Wi-Fi ወይም አውታረ መረብ ላይ';
 
   @override
-  String get shareDeskLanHint => 'ኮድ ይቃኛሉ ወይም ሊንክ ይከፍታሉ፣ ከዚያ ያወርዳሉ።';
+  String get shareDeskLanHint => 'ለሌሎች ኮምፒውተሮች። ሊንክ ይከፍታሉ፣ ከዚያ ያወርዳሉ።';
+
+  @override
+  String get shareDeskLanPhones => 'የAndroid ስልኮች በትንሽ Wi-Fi ወይም በUSB ፍላሽ ያገኙታል፤ ስለዚህ በዚህ ኔትወርክ ላይ ያለ ማንም ፋይሉን መቀየር አይችልም።';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'የAndroid ስልኮች በUSB ፍላሽ ያገኙታል፤ ስለዚህ በዚህ ኔትወርክ ላይ ያለ ማንም ፋይሉን መቀየር አይችልም።';
+
+  @override
+  String get sharePageAndroidLan => 'ይህ ኮምፒውተር Kryfo ለAndroidን የሚሰጠው በራሱ Wi-Fi ወይም በUSB ፍላሽ ብቻ ነው፤ ስለዚህ በጋራ ኔትወርክ ላይ ያለ ማንም ፋይሉን መቀየር አይችልም። ጓደኛዎን ከእነዚህ አንዱን ይጠይቁ።';
+
+  @override
+  String get shareDeskReplaceHead => 'ተመሳሳይ ስም ያላቸውን ፋይሎች ይተኩ?';
+
+  @override
+  String get shareDeskReplaceLine => 'ይህ አቃፊ እነዚህ ስሞች ያሏቸው ፋይሎች አሉት። የKryfo ቅጂዎች ቦታቸውን ይይዛሉ።';
+
+  @override
+  String get shareDeskReplace => 'ተካ';
 
   @override
   String get shareDeskUsb => 'በUSB ፍላሽ ወይም በአቃፊ ውስጥ አስቀምጥ';

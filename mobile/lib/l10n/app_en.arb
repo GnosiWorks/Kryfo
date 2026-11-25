@@ -16605,9 +16605,9 @@
   "@shareSameWords": {
     "description": "headline; the *marked* words are amber and slanted"
   },
-  "shareSameOk": "Same words: their copy is signed with the same key as yours.",
+  "shareSameOk": "The 4 words help you spot a mix-up. To be sure it's genuine, share it over your own Wi-Fi or a cable.",
   "@shareSameOk": {
-    "description": "what matching words mean"
+    "description": "share_check_screen.dart, next to the green tick: what the 4 words do and do not prove; never claim the copy is genuine"
   },
   "shareSameBad": "Different words: tell them not to use it, and to delete it.",
   "@shareSameBad": {
@@ -16943,13 +16943,13 @@
   "@shareRxCompare": {
     "description": "headline; the *marked* words are amber and slanted"
   },
-  "shareRxLine": "Your friend sees the same 4 words. If they match, this copy is signed with the same key as theirs.",
+  "shareRxLine": "Your friend sees the same 4 words. They help you spot a mix-up. To be sure it's genuine, get it over your friend's own Wi-Fi or a cable.",
   "@shareRxLine": {
-    "description": "under the headline; never say \"verified\""
+    "description": "receiver_check_screen.dart, under the headline: what the 4 words do and do not prove; never say \"verified\""
   },
-  "shareRxSigned": "Signed by Kryfo · same key as F-Droid, GitHub and kryfo.app",
+  "shareRxSigned": "Same words on every Android copy from F-Droid, GitHub and kryfo.app",
   "@shareRxSigned": {
-    "description": "green card"
+    "description": "receiver_check_screen.dart, green card: a fact about genuine copies, not a claim about this one"
   },
   "shareRxDifferent": "Different words? Don't use it. Delete it and get Kryfo again.",
   "@shareRxDifferent": {
@@ -16984,7 +16984,31 @@
   "shareDeskSmallHintWin": "Just for this computer and theirs, the safest way in public places. If Windows can't make it, we open its hotspot settings.",
   "shareDeskSmallHintLinux": "Just for this computer and theirs, the safest way in public places.",
   "shareDeskLan": "On this Wi-Fi or network",
-  "shareDeskLanHint": "They scan a code or open a link, then download.",
+  "shareDeskLanHint": "For other computers. They open a link, then download.",
+  "shareDeskLanPhones": "Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.",
+  "@shareDeskLanPhones": {
+    "description": "computer share on a shared network: where Android phones get it instead (this computer can make a small Wi-Fi)"
+  },
+  "shareDeskLanPhonesUsb": "Android phones get it from a USB stick, so nobody on this network can swap the file.",
+  "@shareDeskLanPhonesUsb": {
+    "description": "computer share on a shared network: where Android phones get it instead (this computer cannot make a small Wi-Fi)"
+  },
+  "sharePageAndroidLan": "This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.",
+  "@sharePageAndroidLan": {
+    "description": "web page an Android phone sees when a computer shares on a shared network"
+  },
+  "shareDeskReplaceHead": "Replace files with the same name?",
+  "@shareDeskReplaceHead": {
+    "description": "computer, saving to a folder: sheet title when files with the same names are already there"
+  },
+  "shareDeskReplaceLine": "This folder already has files with these names. Kryfo's copies take their place.",
+  "@shareDeskReplaceLine": {
+    "description": "under the title; the names follow in a list"
+  },
+  "shareDeskReplace": "Replace",
+  "@shareDeskReplace": {
+    "description": "button: replace those files"
+  },
   "shareDeskUsb": "Save to a USB stick or folder",
   "shareDeskWhat": "What this computer shares",
   "shareDeskReady": "Ready",

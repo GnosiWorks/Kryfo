@@ -12113,7 +12113,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareSameWords => '같은 *4단어인가요?*';
 
   @override
-  String get shareSameOk => '같은 단어: 상대의 사본은 내 것과 같은 키로 서명됐어요.';
+  String get shareSameOk => '4단어로 뒤바뀐 사본을 알아챌 수 있어요. 진짜인지 확실히 하려면 내 Wi-Fi나 케이블로 공유하세요.';
 
   @override
   String get shareSameBad => '다른 단어: 쓰지 말고 지우라고 알려 주세요.';
@@ -12343,10 +12343,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareRxCompare => '이 *4단어*를 비교하세요';
 
   @override
-  String get shareRxLine => '공유한 사람에게도 같은 4단어가 보여요. 같다면 이 사본은 그 사람 것과 같은 키로 서명됐어요.';
+  String get shareRxLine => '공유한 사람에게도 같은 4단어가 보여요. 이 단어로 뒤바뀐 사본을 알아챌 수 있어요. 진짜인지 확실히 하려면 친구 자신의 Wi-Fi나 케이블로 받으세요.';
 
   @override
-  String get shareRxSigned => 'Kryfo 서명 · F-Droid, GitHub, kryfo.app과 같은 키';
+  String get shareRxSigned => 'F-Droid, GitHub, kryfo.app의 모든 Android 사본에 같은 단어가 나와요';
 
   @override
   String get shareRxDifferent => '다른 단어인가요? 쓰지 마세요. 지우고 Kryfo를 다시 받으세요.';
@@ -12394,7 +12394,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareDeskLan => '이 Wi-Fi나 네트워크에서';
 
   @override
-  String get shareDeskLanHint => '상대가 코드를 스캔하거나 링크를 열고 다운로드해요.';
+  String get shareDeskLanHint => '다른 컴퓨터용이에요. 링크를 열고 다운로드해요.';
+
+  @override
+  String get shareDeskLanPhones => 'Android 휴대폰은 작은 Wi-Fi나 USB 메모리로 받아요. 그래서 이 네트워크의 누구도 파일을 바꿔치기할 수 없어요.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android 휴대폰은 USB 메모리로 받아요. 그래서 이 네트워크의 누구도 파일을 바꿔치기할 수 없어요.';
+
+  @override
+  String get sharePageAndroidLan => '이 컴퓨터는 Android용 Kryfo를 자기 Wi-Fi나 USB 메모리로만 줘요. 그래서 공유 네트워크의 누구도 파일을 바꿔치기할 수 없어요. 친구에게 둘 중 하나를 부탁하세요.';
+
+  @override
+  String get shareDeskReplaceHead => '같은 이름의 파일을 바꿀까요?';
+
+  @override
+  String get shareDeskReplaceLine => '이 폴더에 같은 이름의 파일이 이미 있어요. Kryfo의 사본이 그 자리를 대신해요.';
+
+  @override
+  String get shareDeskReplace => '바꾸기';
 
   @override
   String get shareDeskUsb => 'USB 메모리나 폴더에 저장';

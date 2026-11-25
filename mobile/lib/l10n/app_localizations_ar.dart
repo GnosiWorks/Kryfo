@@ -12424,7 +12424,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareSameWords => 'هل هي *الكلمات الأربع نفسها؟*';
 
   @override
-  String get shareSameOk => 'الكلمات نفسها: نسختهم موقّعة بالمفتاح نفسه الذي وُقّعت به نسختك.';
+  String get shareSameOk => 'تساعدك الكلمات الأربع على كشف أي خلط. لتتأكد أنها أصلية، شاركها عبر شبكة Wi-Fi الخاصة بك أو بكابل.';
 
   @override
   String get shareSameBad => 'كلمات مختلفة: أخبرهم ألا يستخدموها وأن يحذفوها.';
@@ -12659,10 +12659,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareRxCompare => 'قارن هذه *الكلمات الأربع*';
 
   @override
-  String get shareRxLine => 'يرى من شاركك الكلمات الأربع نفسها. إن تطابقت، فهذه النسخة موقّعة بالمفتاح نفسه الذي وُقّعت به نسخته.';
+  String get shareRxLine => 'يرى من شاركك الكلمات الأربع نفسها. تساعدك على كشف أي خلط. لتتأكد أنها أصلية، احصل عليها عبر شبكة Wi-Fi الخاصة بصديقك أو بكابل.';
 
   @override
-  String get shareRxSigned => 'موقّع من Kryfo · المفتاح نفسه في F-Droid وGitHub وkryfo.app';
+  String get shareRxSigned => 'الكلمات نفسها على كل نسخة Android من F-Droid وGitHub وkryfo.app';
 
   @override
   String get shareRxDifferent => 'كلمات مختلفة؟ لا تستخدمه. احذفه واحصل على Kryfo من جديد.';
@@ -12710,7 +12710,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareDeskLan => 'على شبكة Wi-Fi هذه أو هذه الشبكة';
 
   @override
-  String get shareDeskLanHint => 'يمسحون رمزًا أو يفتحون رابطًا، ثم ينزّلون.';
+  String get shareDeskLanHint => 'للحواسيب الأخرى. يفتحون رابطًا، ثم ينزّلون.';
+
+  @override
+  String get shareDeskLanPhones => 'تحصل عليه هواتف Android من شبكة Wi-Fi صغيرة أو ذاكرة USB، فلا يستطيع أحد على هذه الشبكة تبديل الملف.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'تحصل عليه هواتف Android من ذاكرة USB، فلا يستطيع أحد على هذه الشبكة تبديل الملف.';
+
+  @override
+  String get sharePageAndroidLan => 'هذا الحاسوب لا يعطي Kryfo لهواتف Android إلا عبر شبكة Wi-Fi الخاصة به أو ذاكرة USB، فلا يستطيع أحد على شبكة مشتركة تبديل الملف. اطلب من صديقك إحداهما.';
+
+  @override
+  String get shareDeskReplaceHead => 'استبدال الملفات التي تحمل الاسم نفسه؟';
+
+  @override
+  String get shareDeskReplaceLine => 'في هذا المجلد ملفات بهذه الأسماء. ستحلّ نسخ Kryfo محلّها.';
+
+  @override
+  String get shareDeskReplace => 'استبدال';
 
   @override
   String get shareDeskUsb => 'الحفظ على ذاكرة USB أو في مجلد';

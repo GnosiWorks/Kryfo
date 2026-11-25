@@ -12119,7 +12119,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareSameWords => 'တူညီသော *စကားလုံး 4 လုံးလား။*';
 
   @override
-  String get shareSameOk => 'စကားလုံး တူသည်- သူတို့၏ မိတ္တူကို သင့်ဟာနှင့် တူညီသော သော့ဖြင့် လက်မှတ်ထိုးထားသည်။';
+  String get shareSameOk => 'စကားလုံး 4 လုံးက မှားလဲမှုကို သတိထားမိစေသည်။ အစစ်ဖြစ်ကြောင်း သေချာစေရန် သင့်ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် ကေဘယ်ကြိုးဖြင့် မျှဝေပါ။';
 
   @override
   String get shareSameBad => 'စကားလုံး မတူပါ- မသုံးဘဲ ဖျက်ပစ်ရန် ပြောပါ။';
@@ -12349,10 +12349,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareRxCompare => 'ဤ *စကားလုံး 4 လုံး* ကို တိုက်ကြည့်ပါ';
 
   @override
-  String get shareRxLine => 'မျှဝေသူသည်လည်း တူညီသော စကားလုံး 4 လုံးကို မြင်သည်။ ကိုက်ညီပါက ဤမိတ္တူကို သူ့ဟာနှင့် တူညီသော သော့ဖြင့် လက်မှတ်ထိုးထားသည်။';
+  String get shareRxLine => 'မျှဝေသူသည်လည်း တူညီသော စကားလုံး 4 လုံးကို မြင်သည်။ ၎င်းတို့က မှားလဲမှုကို သတိထားမိစေသည်။ အစစ်ဖြစ်ကြောင်း သေချာစေရန် သင့်သူငယ်ချင်း၏ ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် ကေဘယ်ကြိုးဖြင့် ရယူပါ။';
 
   @override
-  String get shareRxSigned => 'Kryfo လက်မှတ်ထိုးထားသည် · F-Droid၊ GitHub နှင့် kryfo.app နှင့် တူညီသော သော့';
+  String get shareRxSigned => 'F-Droid၊ GitHub နှင့် kryfo.app မှ Android မိတ္တူတိုင်းတွင် စကားလုံးတူ';
 
   @override
   String get shareRxDifferent => 'စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပြီး Kryfo ကို ပြန်ယူပါ။';
@@ -12400,7 +12400,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskLan => 'ဤ Wi-Fi သို့မဟုတ် ကွန်ရက်ပေါ်တွင်';
 
   @override
-  String get shareDeskLanHint => 'သူတို့က ကုဒ်ကို စကင်ဖတ်ခြင်း သို့မဟုတ် လင့်ခ်ဖွင့်ခြင်း ပြုပြီး ဒေါင်းလုဒ်လုပ်သည်။';
+  String get shareDeskLanHint => 'အခြားကွန်ပျူတာများအတွက်။ သူတို့က လင့်ခ်ဖွင့်ပြီး ဒေါင်းလုဒ်လုပ်သည်။';
+
+  @override
+  String get shareDeskLanPhones => 'Android ဖုန်းများက Wi-Fi သေးသေးလေး သို့မဟုတ် USB မှ ရယူသည်။ ထို့ကြောင့် ဤကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android ဖုန်းများက USB မှ ရယူသည်။ ထို့ကြောင့် ဤကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။';
+
+  @override
+  String get sharePageAndroidLan => 'ဤကွန်ပျူတာသည် Android အတွက် Kryfo ကို ၎င်း၏ ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် USB ဖြင့်သာ ပေးသည်။ ထို့ကြောင့် မျှဝေသုံးကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။ သင့်သူငယ်ချင်းထံ တစ်ခုခုကို တောင်းပါ။';
+
+  @override
+  String get shareDeskReplaceHead => 'အမည်တူ ဖိုင်များကို အစားထိုးမလား။';
+
+  @override
+  String get shareDeskReplaceLine => 'ဤဖိုင်တွဲတွင် ဤအမည်များဖြင့် ဖိုင်များ ရှိပြီးသားဖြစ်သည်။ Kryfo ၏ မိတ္တူများက ၎င်းတို့နေရာကို ယူမည်။';
+
+  @override
+  String get shareDeskReplace => 'အစားထိုးရန်';
 
   @override
   String get shareDeskUsb => 'USB သို့မဟုတ် ဖိုင်တွဲတွင် သိမ်းရန်';

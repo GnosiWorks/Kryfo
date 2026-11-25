@@ -12175,7 +12175,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareSameWords => 'Same *4 words?*';
 
   @override
-  String get shareSameOk => 'Same words: their copy is signed with the same key as yours.';
+  String get shareSameOk => 'The 4 words help you spot a mix-up. To be sure it\'s genuine, share it over your own Wi-Fi or a cable.';
 
   @override
   String get shareSameBad => 'Different words: tell them not to use it, and to delete it.';
@@ -12406,10 +12406,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareRxCompare => 'Compare these *4 words*';
 
   @override
-  String get shareRxLine => 'Your friend sees the same 4 words. If they match, this copy is signed with the same key as theirs.';
+  String get shareRxLine => 'Your friend sees the same 4 words. They help you spot a mix-up. To be sure it\'s genuine, get it over your friend\'s own Wi-Fi or a cable.';
 
   @override
-  String get shareRxSigned => 'Signed by Kryfo · same key as F-Droid, GitHub and kryfo.app';
+  String get shareRxSigned => 'Same words on every Android copy from F-Droid, GitHub and kryfo.app';
 
   @override
   String get shareRxDifferent => 'Different words? Don\'t use it. Delete it and get Kryfo again.';
@@ -12457,7 +12457,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareDeskLan => 'On this Wi-Fi or network';
 
   @override
-  String get shareDeskLanHint => 'They scan a code or open a link, then download.';
+  String get shareDeskLanHint => 'For other computers. They open a link, then download.';
+
+  @override
+  String get shareDeskLanPhones => 'Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android phones get it from a USB stick, so nobody on this network can swap the file.';
+
+  @override
+  String get sharePageAndroidLan => 'This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.';
+
+  @override
+  String get shareDeskReplaceHead => 'Replace files with the same name?';
+
+  @override
+  String get shareDeskReplaceLine => 'This folder already has files with these names. Kryfo\'s copies take their place.';
+
+  @override
+  String get shareDeskReplace => 'Replace';
 
   @override
   String get shareDeskUsb => 'Save to a USB stick or folder';

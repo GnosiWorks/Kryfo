@@ -12109,7 +12109,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareSameWords => '*4 个词*一样吗？';
 
   @override
-  String get shareSameOk => '词一样：对方的副本和你的用同一把密钥签名。';
+  String get shareSameOk => '这 4 个词能帮你发现弄混的副本。要确定是正版，请用你自己的 Wi-Fi 或数据线分享。';
 
   @override
   String get shareSameBad => '词不一样：告诉对方不要用，并删掉它。';
@@ -12339,10 +12339,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareRxCompare => '核对这 *4 个词*';
 
   @override
-  String get shareRxLine => '分享者看到的是同样的 4 个词。如果一致，这个副本和对方的用同一把密钥签名。';
+  String get shareRxLine => '分享者看到的是同样的 4 个词。它们能帮你发现弄混的副本。要确定是正版，请通过朋友自己的 Wi-Fi 或数据线获取。';
 
   @override
-  String get shareRxSigned => '由 Kryfo 签名 · 与 F-Droid、GitHub 和 kryfo.app 同一把密钥';
+  String get shareRxSigned => 'F-Droid、GitHub 和 kryfo.app 上的每个安卓副本都是这几个词';
 
   @override
   String get shareRxDifferent => '词不一样？别用。删掉它，重新获取 Kryfo。';
@@ -12390,7 +12390,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareDeskLan => '在这个 Wi-Fi 或网络上';
 
   @override
-  String get shareDeskLanHint => '对方扫码或打开链接，然后下载。';
+  String get shareDeskLanHint => '给其他电脑用。对方打开链接，然后下载。';
+
+  @override
+  String get shareDeskLanPhones => '安卓手机从小 Wi-Fi 或 U 盘获取，这样这个网络上的人都没法调包文件。';
+
+  @override
+  String get shareDeskLanPhonesUsb => '安卓手机从 U 盘获取，这样这个网络上的人都没法调包文件。';
+
+  @override
+  String get sharePageAndroidLan => '这台电脑只通过它自己的 Wi-Fi 或 U 盘提供安卓版 Kryfo，这样共享网络上的人都没法调包文件。请向朋友要其中一种。';
+
+  @override
+  String get shareDeskReplaceHead => '替换同名文件？';
+
+  @override
+  String get shareDeskReplaceLine => '这个文件夹里已有同名文件。Kryfo 的副本会替换它们。';
+
+  @override
+  String get shareDeskReplace => '替换';
 
   @override
   String get shareDeskUsb => '存到 U 盘或文件夹';
@@ -24716,7 +24734,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareSameWords => '*4 個字詞*一樣嗎？';
 
   @override
-  String get shareSameOk => '字詞一樣：對方的副本和你的使用同一把金鑰簽署。';
+  String get shareSameOk => '這 4 個字詞能幫你發現弄混的副本。要確定是正版，請用你自己的 Wi-Fi 或傳輸線分享。';
 
   @override
   String get shareSameBad => '字詞不一樣：告訴對方不要使用，並刪除它。';
@@ -24946,10 +24964,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareRxCompare => '核對這 *4 個字詞*';
 
   @override
-  String get shareRxLine => '分享者看到的是同樣的 4 個字詞。如果一致，這個副本和對方的使用同一把金鑰簽署。';
+  String get shareRxLine => '分享者看到的是同樣的 4 個字詞。它們能幫你發現弄混的副本。要確定是正版，請透過朋友自己的 Wi-Fi 或傳輸線取得。';
 
   @override
-  String get shareRxSigned => '由 Kryfo 簽署 · 與 F-Droid、GitHub 和 kryfo.app 同一把金鑰';
+  String get shareRxSigned => 'F-Droid、GitHub 和 kryfo.app 上的每個 Android 副本都是這幾個字詞';
 
   @override
   String get shareRxDifferent => '字詞不一樣？別用。刪除它，重新取得 Kryfo。';
@@ -24997,7 +25015,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shareDeskLan => '在這個 Wi-Fi 或網路上';
 
   @override
-  String get shareDeskLanHint => '對方掃描條碼或開啟連結，然後下載。';
+  String get shareDeskLanHint => '給其他電腦用。對方開啟連結，然後下載。';
+
+  @override
+  String get shareDeskLanPhones => 'Android 手機從小 Wi-Fi 或隨身碟取得，這樣這個網路上的人都沒辦法調包檔案。';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android 手機從隨身碟取得，這樣這個網路上的人都沒辦法調包檔案。';
+
+  @override
+  String get sharePageAndroidLan => '這台電腦只透過自己的 Wi-Fi 或隨身碟提供 Android 版 Kryfo，這樣共用網路上的人都沒辦法調包檔案。請向朋友要其中一種。';
+
+  @override
+  String get shareDeskReplaceHead => '取代同名檔案？';
+
+  @override
+  String get shareDeskReplaceLine => '這個資料夾裡已有同名檔案。Kryfo 的副本會取代它們。';
+
+  @override
+  String get shareDeskReplace => '取代';
 
   @override
   String get shareDeskUsb => '存到隨身碟或資料夾';

@@ -21088,10 +21088,10 @@ abstract class AppLocalizations {
   /// **'Same *4 words?*'**
   String get shareSameWords;
 
-  /// what matching words mean
+  /// share_check_screen.dart, next to the green tick: what the 4 words do and do not prove; never claim the copy is genuine
   ///
   /// In en, this message translates to:
-  /// **'Same words: their copy is signed with the same key as yours.'**
+  /// **'The 4 words help you spot a mix-up. To be sure it\'s genuine, share it over your own Wi-Fi or a cable.'**
   String get shareSameOk;
 
   /// what different words mean
@@ -21472,16 +21472,16 @@ abstract class AppLocalizations {
   /// **'Compare these *4 words*'**
   String get shareRxCompare;
 
-  /// under the headline; never say "verified"
+  /// receiver_check_screen.dart, under the headline: what the 4 words do and do not prove; never say "verified"
   ///
   /// In en, this message translates to:
-  /// **'Your friend sees the same 4 words. If they match, this copy is signed with the same key as theirs.'**
+  /// **'Your friend sees the same 4 words. They help you spot a mix-up. To be sure it\'s genuine, get it over your friend\'s own Wi-Fi or a cable.'**
   String get shareRxLine;
 
-  /// green card
+  /// receiver_check_screen.dart, green card: a fact about genuine copies, not a claim about this one
   ///
   /// In en, this message translates to:
-  /// **'Signed by Kryfo · same key as F-Droid, GitHub and kryfo.app'**
+  /// **'Same words on every Android copy from F-Droid, GitHub and kryfo.app'**
   String get shareRxSigned;
 
   /// under the green card
@@ -21577,8 +21577,44 @@ abstract class AppLocalizations {
   /// No description provided for @shareDeskLanHint.
   ///
   /// In en, this message translates to:
-  /// **'They scan a code or open a link, then download.'**
+  /// **'For other computers. They open a link, then download.'**
   String get shareDeskLanHint;
+
+  /// computer share on a shared network: where Android phones get it instead (this computer can make a small Wi-Fi)
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.'**
+  String get shareDeskLanPhones;
+
+  /// computer share on a shared network: where Android phones get it instead (this computer cannot make a small Wi-Fi)
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones get it from a USB stick, so nobody on this network can swap the file.'**
+  String get shareDeskLanPhonesUsb;
+
+  /// web page an Android phone sees when a computer shares on a shared network
+  ///
+  /// In en, this message translates to:
+  /// **'This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.'**
+  String get sharePageAndroidLan;
+
+  /// computer, saving to a folder: sheet title when files with the same names are already there
+  ///
+  /// In en, this message translates to:
+  /// **'Replace files with the same name?'**
+  String get shareDeskReplaceHead;
+
+  /// under the title; the names follow in a list
+  ///
+  /// In en, this message translates to:
+  /// **'This folder already has files with these names. Kryfo\'s copies take their place.'**
+  String get shareDeskReplaceLine;
+
+  /// button: replace those files
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get shareDeskReplace;
 
   /// No description provided for @shareDeskUsb.
   ///

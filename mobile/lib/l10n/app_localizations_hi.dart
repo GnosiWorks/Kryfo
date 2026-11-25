@@ -12168,7 +12168,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareSameWords => 'वही *4 शब्द?*';
 
   @override
-  String get shareSameOk => 'वही शब्द: उनकी कॉपी उसी कुंजी से साइन है जिससे आपकी।';
+  String get shareSameOk => '4 शब्द गड़बड़ पकड़ने में मदद करते हैं। कॉपी असली है, यह पक्का करने के लिए इसे अपने Wi-Fi या केबल से शेयर करें।';
 
   @override
   String get shareSameBad => 'अलग शब्द: उनसे कहें कि इसे इस्तेमाल न करें और डिलीट करें।';
@@ -12399,10 +12399,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareRxCompare => 'ये *4 शब्द* मिलाएँ';
 
   @override
-  String get shareRxLine => 'शेयर करने वाले को यही 4 शब्द दिखते हैं। अगर ये मिलते हैं, तो यह कॉपी उसी कुंजी से साइन है जिससे उनकी।';
+  String get shareRxLine => 'शेयर करने वाले को यही 4 शब्द दिखते हैं। ये गड़बड़ पकड़ने में मदद करते हैं। कॉपी असली है, यह पक्का करने के लिए इसे अपने दोस्त के अपने Wi-Fi या केबल से लें।';
 
   @override
-  String get shareRxSigned => 'Kryfo से साइन · F-Droid, GitHub और kryfo.app वाली ही कुंजी';
+  String get shareRxSigned => 'F-Droid, GitHub और kryfo.app की हर Android कॉपी पर यही शब्द';
 
   @override
   String get shareRxDifferent => 'अलग शब्द? इस्तेमाल न करें। डिलीट करें और Kryfo फिर से लें।';
@@ -12450,7 +12450,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareDeskLan => 'इस Wi-Fi या नेटवर्क पर';
 
   @override
-  String get shareDeskLanHint => 'वे कोड स्कैन करते हैं या लिंक खोलते हैं, फिर डाउनलोड करते हैं।';
+  String get shareDeskLanHint => 'दूसरे कंप्यूटर के लिए। वे लिंक खोलते हैं, फिर डाउनलोड करते हैं।';
+
+  @override
+  String get shareDeskLanPhones => 'Android फ़ोन इसे छोटे Wi-Fi या USB स्टिक से पाते हैं, ताकि इस नेटवर्क पर कोई फ़ाइल न बदल सके।';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android फ़ोन इसे USB स्टिक से पाते हैं, ताकि इस नेटवर्क पर कोई फ़ाइल न बदल सके।';
+
+  @override
+  String get sharePageAndroidLan => 'यह कंप्यूटर Android के लिए Kryfo सिर्फ़ अपने Wi-Fi या USB स्टिक पर देता है, ताकि किसी साझा नेटवर्क पर कोई फ़ाइल न बदल सके। अपने दोस्त से इनमें से एक माँगें।';
+
+  @override
+  String get shareDeskReplaceHead => 'एक ही नाम वाली फ़ाइलें बदल दें?';
+
+  @override
+  String get shareDeskReplaceLine => 'इस फ़ोल्डर में इन नामों की फ़ाइलें पहले से हैं। Kryfo की कॉपी उनकी जगह ले लेंगी।';
+
+  @override
+  String get shareDeskReplace => 'बदल दें';
 
   @override
   String get shareDeskUsb => 'USB स्टिक या फ़ोल्डर में सेव करें';

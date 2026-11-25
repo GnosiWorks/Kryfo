@@ -12109,7 +12109,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareSameWords => 'Cùng *4 từ không?*';
 
   @override
-  String get shareSameOk => 'Cùng từ: bản của họ được ký bằng cùng khóa với bản của bạn.';
+  String get shareSameOk => '4 từ giúp bạn nhận ra khi bị nhầm lẫn. Để chắc chắn đó là bản thật, hãy chia sẻ qua Wi-Fi của chính bạn hoặc bằng cáp.';
 
   @override
   String get shareSameBad => 'Khác từ: bảo họ đừng dùng và hãy xóa nó.';
@@ -12339,10 +12339,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareRxCompare => 'So sánh *4 từ* này';
 
   @override
-  String get shareRxLine => 'Người chia sẻ thấy cùng 4 từ. Nếu khớp, bản này được ký bằng cùng khóa với bản của họ.';
+  String get shareRxLine => 'Người chia sẻ thấy cùng 4 từ. Các từ này giúp bạn nhận ra khi bị nhầm lẫn. Để chắc chắn đó là bản thật, hãy nhận qua Wi-Fi của chính bạn bè hoặc bằng cáp.';
 
   @override
-  String get shareRxSigned => 'Được Kryfo ký · cùng khóa với F-Droid, GitHub và kryfo.app';
+  String get shareRxSigned => 'Cùng các từ trên mọi bản Android từ F-Droid, GitHub và kryfo.app';
 
   @override
   String get shareRxDifferent => 'Khác từ? Đừng dùng. Hãy xóa và lấy Kryfo lại.';
@@ -12390,7 +12390,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareDeskLan => 'Trên Wi-Fi hoặc mạng này';
 
   @override
-  String get shareDeskLanHint => 'Họ quét mã hoặc mở liên kết, rồi tải về.';
+  String get shareDeskLanHint => 'Cho các máy tính khác. Họ mở liên kết, rồi tải về.';
+
+  @override
+  String get shareDeskLanPhones => 'Điện thoại Android nhận qua một Wi-Fi nhỏ hoặc USB, nên không ai trong mạng này tráo được tệp.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Điện thoại Android nhận qua USB, nên không ai trong mạng này tráo được tệp.';
+
+  @override
+  String get sharePageAndroidLan => 'Máy tính này chỉ đưa Kryfo cho Android qua Wi-Fi của chính nó hoặc USB, nên không ai trong mạng dùng chung tráo được tệp. Hãy nhờ bạn bè một trong hai cách đó.';
+
+  @override
+  String get shareDeskReplaceHead => 'Thay các tệp cùng tên?';
+
+  @override
+  String get shareDeskReplaceLine => 'Thư mục này đã có tệp với các tên này. Bản sao của Kryfo sẽ thế chỗ chúng.';
+
+  @override
+  String get shareDeskReplace => 'Thay thế';
 
   @override
   String get shareDeskUsb => 'Lưu vào USB hoặc thư mục';

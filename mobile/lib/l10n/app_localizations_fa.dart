@@ -12160,7 +12160,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareSameWords => 'همان *۴ واژه؟*';
 
   @override
-  String get shareSameOk => 'همان واژه‌ها: نسخه‌ی آن‌ها با همان کلیدی امضا شده که نسخه‌ی شما.';
+  String get shareSameOk => '۴ واژه کمک می‌کنند جابه‌جایی را تشخیص دهید. برای اطمینان از اصل بودنش، آن را با Wi-Fi خودتان یا با کابل هم‌رسانی کنید.';
 
   @override
   String get shareSameBad => 'واژه‌های دیگر: بگویید از آن استفاده نکنند و پاکش کنند.';
@@ -12391,10 +12391,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareRxCompare => 'این *۴ واژه* را مقایسه کنید';
 
   @override
-  String get shareRxLine => 'کسی که هم‌رسانی کرد همین ۴ واژه را می‌بیند. اگر یکی باشند، این نسخه با همان کلید نسخه‌ی او امضا شده است.';
+  String get shareRxLine => 'کسی که هم‌رسانی کرد همین ۴ واژه را می‌بیند. این واژه‌ها کمک می‌کنند جابه‌جایی را تشخیص دهید. برای اطمینان از اصل بودنش، آن را با Wi-Fi خود دوستتان یا با کابل بگیرید.';
 
   @override
-  String get shareRxSigned => 'امضاشده توسط Kryfo · همان کلید F-Droid، GitHub و kryfo.app';
+  String get shareRxSigned => 'همین واژه‌ها روی هر نسخه‌ی Android از F-Droid، GitHub و kryfo.app';
 
   @override
   String get shareRxDifferent => 'واژه‌های دیگر؟ استفاده نکنید. پاکش کنید و دوباره Kryfo را بگیرید.';
@@ -12442,7 +12442,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareDeskLan => 'روی این Wi-Fi یا شبکه';
 
   @override
-  String get shareDeskLanHint => 'آن‌ها یک کد را اسکن می‌کنند یا پیوند را باز می‌کنند، بعد دانلود می‌کنند.';
+  String get shareDeskLanHint => 'برای رایانه‌های دیگر. پیوند را باز می‌کنند، بعد دانلود می‌کنند.';
+
+  @override
+  String get shareDeskLanPhones => 'گوشی‌های Android آن را از یک Wi-Fi کوچک یا فلش USB می‌گیرند، پس هیچ‌کس در این شبکه نمی‌تواند فایل را عوض کند.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'گوشی‌های Android آن را از فلش USB می‌گیرند، پس هیچ‌کس در این شبکه نمی‌تواند فایل را عوض کند.';
+
+  @override
+  String get sharePageAndroidLan => 'این رایانه Kryfo برای Android را فقط روی Wi-Fi خودش یا فلش USB می‌دهد، پس هیچ‌کس در یک شبکه‌ی مشترک نمی‌تواند فایل را عوض کند. یکی از این دو را از دوستتان بخواهید.';
+
+  @override
+  String get shareDeskReplaceHead => 'فایل‌های هم‌نام جایگزین شوند؟';
+
+  @override
+  String get shareDeskReplaceLine => 'در این پوشه از قبل فایل‌هایی با این نام‌ها هست. نسخه‌های Kryfo جای آن‌ها را می‌گیرند.';
+
+  @override
+  String get shareDeskReplace => 'جایگزین کردن';
 
   @override
   String get shareDeskUsb => 'ذخیره روی فلش USB یا در پوشه';
