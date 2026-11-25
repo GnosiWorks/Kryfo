@@ -104,6 +104,30 @@ extension AppStateNotes on AppState {
     await _ownNotesDropWaiting({uid});
   }
 
+  /// [uid]'s words changed here: the change goes to my other devices as an
+  /// own copy, as an edit in a chat does. one still owed goes with its new
+  /// words anyway, read when it is sent. a removed device is not in
+  /// others(), so it gets nothing
+  Future<void> ownNoteEdited(String uid, String text) async {
+    final own = _ownSync;
+    if (own == null || !_ownSends) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    try {
+      // kept as the last edit here, so an older one from a device stays out
+      await live.takeFrameOrder(uid, '', 'edit', now);
+      if ((await own.others(kMainIdent)).isEmpty) return;
+      final f = await wrapMessage(
+        '',
+        msgUid: newMsgUid(),
+        writtenAt: now,
+        edit: EditFrame(targetUid: uid, newText: text),
+      );
+      await own.copy(kMainIdent, kOwnNotes, f);
+    } catch (e) {
+      dlog('notes: an edit not sent (${e.runtimeType})');
+    }
+  }
+
   /// every note deleted here: none is owed, none waits unsealed
   Future<void> ownNotesAllGone() async {
     try {
@@ -293,6 +317,8 @@ extension AppStateNotes on AppState {
     // the everyday side's notes alone: never the decoy's, never hidden
     if (live.container != HaloContainer.everyday) return false;
     final env = unwrapMessage(frame);
+    final ed = env.edit;
+    if (ed != null) return _editOwnNote(env, ed);
     if (env.typing ||
         env.deliveredUid != null ||
         env.groupControl != null ||
@@ -344,6 +370,25 @@ extension AppStateNotes on AppState {
     );
     if (sliced) await live.dropMediaChunks(uid);
     return kept;
+  }
+
+  // a note's words changed on another device of mine. only a note's, only
+  // words: a sticker or a note with a file keeps what it is. an older edit
+  // than the last one taken stays out
+  Future<bool> _editOwnNote(UnwrappedMessage env, EditFrame ed) async {
+    final text = ed.newText;
+    if (text.trim().isEmpty) return false;
+    final row = await live.messageIn(kOwnNotes.id, ed.targetUid);
+    if (row == null ||
+        row['sticker'] != null ||
+        row['media_path'] != null ||
+        row['file_path'] != null) {
+      return false;
+    }
+    if (!await _inOrder(live, ed.targetUid, '', 'edit', env)) return false;
+    await live.editMessage(ed.targetUid, text);
+    notesMoved.value++;
+    return true;
   }
 
   Future<bool> _keepOwnNote(
