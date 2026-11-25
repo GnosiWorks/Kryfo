@@ -4021,5 +4021,9 @@ void main() {
       l.settingsBlockAiLine,
       "Stops screenshots and stops AI assistants like Gemini from reading Kryfo's screen.",
     );
+    expect(
+      l.settingsBlockAiLineDesk,
+      "Stops screenshots and screen recording of Kryfo's window, and keeps it out of Windows Recall.",
+    );
   });
 }

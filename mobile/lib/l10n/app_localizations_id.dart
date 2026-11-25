@@ -11955,4 +11955,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => 'Mencegah tangkapan layar dan menghentikan asisten AI seperti Gemini membaca layar Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Mencegah tangkapan dan rekaman layar jendela Kryfo, dan menjauhkannya dari Windows Recall.';
 }

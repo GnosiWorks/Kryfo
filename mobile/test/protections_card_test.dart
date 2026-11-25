@@ -334,7 +334,7 @@ void main() {
           return null;
         },
       );
-      await appState.loadScreenSecure();
+      await t.runAsync(appState.loadScreenSecure);
       told.clear();
     }
 
@@ -387,8 +387,16 @@ void main() {
       expect(appState.blockAiOn, isTrue);
       expect(await const FlutterSecureStorage().read(key: kBlockAiKey), 'true');
       expect(told, ['setSecure=true', 'setBlockAi=true']);
-      final sem = t.getSemantics(find.byKey(const ValueKey('blockAiLine')));
-      expect(sem.flagsCollection.isToggled, isTrue);
+      // a switch to a screen reader, said on or off
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('blockAiLine')),
+          matching: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.toggled == true,
+          ),
+        ),
+        findsOneWidget,
+      );
       await t.tap(find.byKey(const ValueKey('blockAiLine')));
       await _settle(t);
       expect(_read(t, l10n.settingsBlockAi), (false, l10n.settingsOff));
@@ -464,6 +472,22 @@ void main() {
         await devClose(t);
       });
     }
+
+    testWidgets('windows: the block line, with what windows keeps out', (
+      t,
+    ) async {
+      await _world(t, size: const Size(2560, 4000));
+      _desk(_Lock(ComputerSeal.keyring));
+      blockAiWindowsForTest = true;
+      addTearDown(() => blockAiWindowsForTest = null);
+      await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+      await _settle(t);
+      final line = _line(t, l10n.settingsBlockAi);
+      expect(line, isNotNull);
+      expect(line!.note, l10n.settingsBlockAiLineDesk);
+      expect(line.note, contains('Windows Recall'));
+      await devClose(t);
+    });
 
     testWidgets('off then on follows the lock, and the line opens its page', (
       t,

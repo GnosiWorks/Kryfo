@@ -12026,4 +12026,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => 'Impide las capturas de pantalla e impide que asistentes de IA como Gemini lean la pantalla de Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Impide las capturas y la grabación de pantalla de la ventana de Kryfo, y la mantiene fuera de Windows Recall.';
 }

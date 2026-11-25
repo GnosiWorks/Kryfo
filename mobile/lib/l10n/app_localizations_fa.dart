@@ -12005,4 +12005,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => 'جلوی اسکرین‌شات را می‌گیرد و نمی‌گذارد دستیارهای هوش مصنوعی مثل Gemini صفحه‌ی Kryfo را بخوانند.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'جلوی اسکرین‌شات و ضبط صفحه از پنجره‌ی Kryfo را می‌گیرد و آن را از Windows Recall دور نگه می‌دارد.';
 }

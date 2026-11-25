@@ -3,6 +3,7 @@
 // reaches this file and the seal (sealed_*.dart, phone_seal.dart) and
 // nothing else of lib/desktop
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:isolate';
 import 'dart:typed_data';
 
@@ -53,6 +54,15 @@ bool takeDeskLinkAtStart() {
 /// this app keeps its window out of screenshots, and so may say it blocks
 /// them: a chat's 'ss', a group's 'gs'. a computer cannot yet
 bool get shotsHonouredHere => !onDesktop;
+
+/// the app-wide block of screenshots and assistants: phones, and windows,
+/// which keeps the window out of captures and Recall. linux has none
+bool get blockAiHere => !onDesktop || blockAiWindows;
+
+/// windows, whose window can be kept out of captures
+bool get blockAiWindows => blockAiWindowsForTest ?? Platform.isWindows;
+@visibleForTesting
+bool? blockAiWindowsForTest;
 
 /// a share sheet to hand things to other apps. linux has none: share_plus
 /// there turns text into a mailto link for the mail client, which writes it

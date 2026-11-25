@@ -3420,5 +3420,6 @@
   "sendSheetOpenInGallery": "In der Galerie öffnen",
   "pickNotOnPhone": "Kein Foto angekommen. Wenn es nur in der Cloud ist, öffne es zuerst in Google Fotos.",
   "settingsBlockAi": "KI und Screenshots blockieren",
-  "settingsBlockAiLine": "Verhindert Screenshots und hindert KI-Assistenten wie Gemini daran, den Bildschirm von Kryfo zu lesen."
+  "settingsBlockAiLine": "Verhindert Screenshots und hindert KI-Assistenten wie Gemini daran, den Bildschirm von Kryfo zu lesen.",
+  "settingsBlockAiLineDesk": "Verhindert Screenshots und Bildschirmaufnahmen des Kryfo-Fensters und hält es aus Windows Recall heraus."
 }

@@ -12157,4 +12157,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => 'Блокує знімки екрана й не дає ШІ-асистентам на кшталт Gemini читати екран Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Блокує знімки та запис екрана вікна Kryfo і не пускає його у Windows Recall.';
 }

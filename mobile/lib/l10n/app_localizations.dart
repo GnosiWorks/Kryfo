@@ -20829,6 +20829,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stops screenshots and stops AI assistants like Gemini from reading Kryfo\'s screen.'**
   String get settingsBlockAiLine;
+
+  /// settingsBlockAiLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are
+  ///
+  /// In en, this message translates to:
+  /// **'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.'**
+  String get settingsBlockAiLineDesk;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

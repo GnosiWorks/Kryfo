@@ -11965,4 +11965,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => 'စခရင်ရှော့ကို ပိတ်ပြီး Gemini ကဲ့သို့ AI အကူအညီပေးသူများ Kryfo ၏ စခရင်ကို မဖတ်နိုင်အောင် တားသည်။';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Kryfo ဝင်းဒိုး၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှုကို ပိတ်ပြီး Windows Recall ထဲ မရောက်အောင် တားသည်။';
 }

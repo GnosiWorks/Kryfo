@@ -12023,4 +12023,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => 'ስክሪንሾቶችን ያግዳል፣ እንደ Gemini ያሉ የAI ረዳቶችም የKryfoን ማያ እንዳያነቡ ያደርጋል።';
+
+  @override
+  String get settingsBlockAiLineDesk => 'የKryfo መስኮት ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ ከWindows Recall ውጭም ያደርገዋል።';
 }

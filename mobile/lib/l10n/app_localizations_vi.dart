@@ -11955,4 +11955,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => 'Chặn chụp màn hình và ngăn các trợ lý AI như Gemini đọc màn hình của Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Chặn chụp và quay màn hình cửa sổ Kryfo, và giữ nó ngoài Windows Recall.';
 }

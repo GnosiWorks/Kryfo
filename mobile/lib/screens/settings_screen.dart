@@ -58,7 +58,13 @@ import 'package:url_launcher/url_launcher.dart';
 import '../notifications.dart';
 import '../delivery_mode.dart';
 import '../desktop/desktop_mode.dart'
-    show ComputerLockView, ComputerSeal, computerLock, desktopRun, onDesktop;
+    show
+        ComputerLockView,
+        ComputerSeal,
+        blockAiHere,
+        computerLock,
+        desktopRun,
+        onDesktop;
 import '../last_backup.dart' show backupFresh, backupWhen, loadLastBackup;
 import 'notifications_screen.dart';
 import 'icon_screen.dart';
@@ -803,9 +809,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             key: const ValueKey('backupLine'),
                             onTap: _openBackup,
                           ),
-                        // phones only: a computer cannot keep its window
-                        // from screenshots or assistants
-                        if (!onDesktop)
+                        // phones and windows: linux cannot keep its window
+                        // from screenshots
+                        if (blockAiHere)
                           ListenableBuilder(
                             listenable: appState,
                             builder: (_, _) {
@@ -814,7 +820,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 l10n.settingsBlockAi,
                                 block,
                                 block ? l10n.settingsOn : l10n.settingsOff,
-                                note: l10n.settingsBlockAiLine,
+                                note: onDesktop
+                                    ? l10n.settingsBlockAiLineDesk
+                                    : l10n.settingsBlockAiLine,
                                 toggle: true,
                                 key: const ValueKey('blockAiLine'),
                                 onTap: _toggleBlockAi,

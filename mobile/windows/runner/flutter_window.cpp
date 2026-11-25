@@ -19,6 +19,11 @@
 #include "flutter/generated_plugin_registrant.h"
 #include "kryfo_audio.h"
 
+// an older sdk's winuser.h has no name for it
+#ifndef WDA_EXCLUDEFROMCAPTURE
+#define WDA_EXCLUDEFROMCAPTURE 0x00000011
+#endif
+
 namespace {
 constexpr UINT_PTR kQuitTimer = 0x4B51;
 constexpr UINT_PTR kHiddenTimer = 0x4B53;
@@ -330,6 +335,20 @@ bool FlutterWindow::OnCreate() {
     } else if (call.method_name() == "show") {
       ShowAndRaise();
       result->Success();
+    } else if (call.method_name() == "excludeCapture") {
+      // the app-wide block: screenshots, recording, sharing and Recall see
+      // nothing of the window. before windows 10 2004 the window shows
+      // black in them instead
+      const auto* on = std::get_if<bool>(call.arguments());
+      const HWND window = GetHandle();
+      BOOL done = FALSE;
+      if (on && *on) {
+        done = ::SetWindowDisplayAffinity(window, WDA_EXCLUDEFROMCAPTURE);
+        if (!done) done = ::SetWindowDisplayAffinity(window, WDA_MONITOR);
+      } else {
+        done = ::SetWindowDisplayAffinity(window, WDA_NONE);
+      }
+      result->Success(flutter::EncodableValue(done != FALSE));
     } else if (call.method_name() == "nudge") {
       // dart's frame waits: this call has woken the thread, one redraw more
       kryfo::TraceLine("runner: nudged");

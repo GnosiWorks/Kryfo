@@ -11959,4 +11959,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => '스크린샷을 막고 Gemini 같은 AI 어시스턴트가 Kryfo 화면을 읽지 못하게 해요.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Kryfo 창의 스크린샷과 화면 녹화를 막고, Windows Recall에 남지 않게 해요.';
 }

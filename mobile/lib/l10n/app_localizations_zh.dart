@@ -11955,6 +11955,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsBlockAiLine => '禁止截屏，并阻止 Gemini 等 AI 助手读取 Kryfo 的屏幕。';
+
+  @override
+  String get settingsBlockAiLineDesk => '禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23790,4 +23793,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsBlockAiLine => '禁止截圖，並阻止 Gemini 等 AI 助理讀取 Kryfo 的螢幕。';
+
+  @override
+  String get settingsBlockAiLineDesk => '禁止對 Kryfo 視窗截圖和錄影，並讓它不進入 Windows Recall。';
 }

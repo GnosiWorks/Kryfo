@@ -8,6 +8,7 @@ import 'dart:io';
 import 'dart:io' as io show exit;
 
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
@@ -16,7 +17,7 @@ import '../l10n/l10n.dart';
 import 'desktop_channels.dart';
 import 'desktop_clock.dart';
 import 'desktop_db.dart';
-import 'desktop_mode.dart' show kLinkNextEnv;
+import 'desktop_mode.dart' show blockAiWindows, kLinkNextEnv;
 import 'desktop_posix.dart' show execSelf, setEnvHere;
 import 'desktop_save.dart';
 import 'desktop_trace.dart' show trace;
@@ -310,6 +311,20 @@ class DesktopHost {
   }
 }
 
+/// the runner's display affinity on windows: true when the window took
+/// it. a stand-in in tests
+@visibleForTesting
+Future<bool> Function(bool on) deskExcludeCapture = (on) async {
+  try {
+    return await const MethodChannel(
+          'kryfo/desktop',
+        ).invokeMethod<bool>('excludeCapture', on) ??
+        false;
+  } catch (_) {
+    return false;
+  }
+};
+
 Map<String, DesktopAnswer> desktopAnswers(
   DesktopHost host,
   DesktopDb db, {
@@ -331,8 +346,6 @@ Map<String, DesktopAnswer> desktopAnswers(
     'setSecure' => false,
     // no app switcher picture to keep out
     'setRecentsHidden' => false,
-    // a computer has no such block
-    'setBlockAi' => false,
     'appIconSet' => false,
     'openNotificationSettings' ||
     'openWifiSettings' ||
@@ -370,6 +383,11 @@ Map<String, DesktopAnswer> desktopAnswers(
       // nothing outside opens a file kryfo holds: it goes to a save
       case 'openFile':
         return 'refused';
+      // windows keeps the window out of captures and Recall; linux has no
+      // such block
+      case 'setBlockAi':
+        if (!blockAiWindows) return false;
+        return deskExcludeCapture((c.arguments as Map?)?['on'] == true);
     }
     return platform(c);
   }

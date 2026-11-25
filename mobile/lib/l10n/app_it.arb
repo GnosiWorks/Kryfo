@@ -3420,5 +3420,6 @@
   "sendSheetOpenInGallery": "Apri nella galleria",
   "pickNotOnPhone": "Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto.",
   "settingsBlockAi": "Blocca IA e screenshot",
-  "settingsBlockAiLine": "Blocca gli screenshot e impedisce agli assistenti IA come Gemini di leggere lo schermo di Kryfo."
+  "settingsBlockAiLine": "Blocca gli screenshot e impedisce agli assistenti IA come Gemini di leggere lo schermo di Kryfo.",
+  "settingsBlockAiLineDesk": "Blocca screenshot e registrazione dello schermo della finestra di Kryfo e la tiene fuori da Windows Recall."
 }
