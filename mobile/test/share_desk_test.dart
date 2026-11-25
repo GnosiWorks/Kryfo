@@ -330,9 +330,7 @@ void main() {
     },
   );
 
-  testWidgets('pick: best is the small wi-fi when this computer can make one', (
-    t,
-  ) async {
+  testWidgets('pick: best is the small wi-fi, else the usb row', (t) async {
     await show(
       t,
       DeskPickScreen(
@@ -354,8 +352,10 @@ void main() {
       ),
     );
     expect(find.text('Make a small Wi-Fi'), findsNothing);
-    // a shared network hands out no android file, so it is never best
+    // a shared network hands out no android file, so the usb row is best
     expect(find.text('On this Wi-Fi or network'), findsOneWidget);
-    expect(find.text('Best'), findsNothing);
+    expect(find.text('Best'), findsOneWidget);
+    final usbY = t.getTopLeft(find.text('Save to a USB stick or folder')).dy;
+    expect((t.getTopLeft(find.text('Best')).dy - usbY).abs(), lessThan(8));
   });
 }

@@ -189,7 +189,7 @@ exit 0
       expect(await on.hotspotWay(), DeskHotspotWay.own);
     });
 
-    testWidgets('pick: no small wi-fi row, no best', (t) async {
+    testWidgets('pick: no small wi-fi row, usb is best', (t) async {
       await t.pumpWidget(
         deskApp(
           DeskPickScreen(
@@ -202,7 +202,10 @@ exit 0
       );
       await t.pumpAndSettle();
       expect(find.text('Make a small Wi-Fi'), findsNothing);
-      expect(find.text('Best'), findsNothing);
+      final best = find.text('Best');
+      expect(best, findsOneWidget);
+      final usbY = t.getTopLeft(find.text(l10n.shareDeskUsb)).dy;
+      expect((t.getTopLeft(best).dy - usbY).abs(), lessThan(8));
       expect(find.text(l10n.shareDeskLanHint), findsOneWidget);
     });
   });

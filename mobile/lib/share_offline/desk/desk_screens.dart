@@ -180,9 +180,11 @@ class DeskPickScreen extends StatelessWidget {
               chevron: true,
               onTap: () => _go(context, DeskMode.lan),
             ),
+            // best when there is no small wi-fi: it can carry the android file
             DeskRow(
               icon: Icons.usb_rounded,
               label: l10n.shareDeskUsb,
+              best: !small,
               hint: l10n.shareUsbHint,
               chevron: true,
               onTap: () {
