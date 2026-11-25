@@ -3,6 +3,7 @@
 // straight from our server on any other mode (engine translate_ffi.go)
 import '../l10n/l10n.dart';
 import '../main.dart' show appState, AppStateRoute;
+import 'downloads.dart' show DlNote, DlState;
 
 bool packsFastFor(String sendMode) => sendMode != 'private';
 
@@ -19,6 +20,13 @@ String packLineTwoFor(bool fast, Object language, Object other, Object size) =>
 
 String packDownloadingFor(bool fast) =>
     fast ? l10n.translateDownloadingFast : l10n.translateDownloading;
+
+// a running download's line when its count alone would look frozen
+String? packNoteLine(DlState s) => switch (s.note) {
+  DlNote.waitingTor => l10n.translateWaitingTor,
+  DlNote.stalled => l10n.translateStalled,
+  null => null,
+};
 
 String packPrivacyNoteFor(bool fast) =>
     fast ? l10n.translatePrivacyNoteFastShown : l10n.translatePrivacyNoteShown;

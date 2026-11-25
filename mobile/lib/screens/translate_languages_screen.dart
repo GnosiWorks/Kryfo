@@ -15,6 +15,7 @@ import '../translate/foreign.dart' show baseLang;
 import '../translate/hub.dart';
 import '../translate/lang_names.dart';
 import '../translate/pack_sheet.dart' show PackBar, failLine;
+import '../translate/pack_words.dart' show packNoteLine;
 import '../widgets/confirm_sheet.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/halo_rows.dart';
@@ -182,7 +183,11 @@ class _LangRow extends StatelessWidget {
           DlPhase.starting || DlPhase.running =>
             finishing
                 ? l10n.translateFinishing
-                : l10n.translateProgress(packSize(s.done), packSize(s.total)),
+                : packNoteLine(s) ??
+                      l10n.translateProgress(
+                        packSize(s.done),
+                        packSize(s.total),
+                      ),
           DlPhase.wifiNeeded => l10n.translateWaitsWifiShort,
           DlPhase.paused => l10n.translatePaused(packSize(s.onDisk)),
           DlPhase.failed => failLine(s.fail),

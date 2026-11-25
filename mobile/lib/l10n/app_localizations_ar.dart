@@ -9044,7 +9044,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get translateMyLanguages => 'لغات أقرؤها';
 
   @override
-  String get translateMyLanguagesHint => 'لا تُعرض ترجمة الرسائل المكتوبة بهذه اللغات. لغة التطبيق دائمًا من بينها.';
+  String get translateMyLanguagesHint => 'لا تُعرض ترجمة الرسائل المكتوبة بهذه اللغات.';
 
   @override
   String get translateInto => 'الترجمة إلى';
@@ -11360,6 +11360,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'بانتظار Wi-Fi';
+
+  @override
+  String get translateWaitingTor => 'بانتظار Tor';
+
+  @override
+  String get translateStalled => 'لم يصل شيء منذ دقيقة. ما زالت المحاولة جارية.';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

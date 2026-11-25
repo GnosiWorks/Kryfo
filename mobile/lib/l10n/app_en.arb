@@ -11929,7 +11929,7 @@
   "@translateMyLanguages": {
     "description": "the languages the person reads, whose messages are not offered for translation"
   },
-  "translateMyLanguagesHint": "Messages in these aren't offered for translation. The app's language is always one of them.",
+  "translateMyLanguagesHint": "Messages in these aren't offered for translation.",
   "@translateMyLanguagesHint": {
     "description": "under that row and in its sheet"
   },
@@ -15101,6 +15101,14 @@
   "translateWaitsWifiShort": "Waiting for Wi-Fi",
   "@translateWaitsWifiShort": {
     "description": "a language row while its download waits for wi-fi"
+  },
+  "translateWaitingTor": "Waiting for Tor",
+  "@translateWaitingTor": {
+    "description": "a pack download line while it waits for Tor to connect"
+  },
+  "translateStalled": "Nothing came in for a minute. Still trying.",
+  "@translateStalled": {
+    "description": "a pack download line when no bytes came for a minute; it keeps trying by itself"
   },
   "translatePackLineTwo": "Messages are translated on this phone and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once over Tor.",
   "@translatePackLineTwo": {

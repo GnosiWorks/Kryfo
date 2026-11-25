@@ -8968,7 +8968,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get translateMyLanguages => 'Języki, które czytam';
 
   @override
-  String get translateMyLanguagesHint => 'Wiadomości w tych językach nie są proponowane do tłumaczenia. Język aplikacji zawsze jest jednym z nich.';
+  String get translateMyLanguagesHint => 'Wiadomości w tych językach nie są proponowane do tłumaczenia.';
 
   @override
   String get translateInto => 'Tłumacz na';
@@ -11293,6 +11293,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Czeka na Wi-Fi';
+
+  @override
+  String get translateWaitingTor => 'Czeka na Tor';
+
+  @override
+  String get translateStalled => 'Od minuty nic nie dociera. Próbuję dalej.';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

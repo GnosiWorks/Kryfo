@@ -8786,7 +8786,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get translateMyLanguages => 'Bahasa yang kubaca';
 
   @override
-  String get translateMyLanguagesHint => 'Pesan dalam bahasa ini tidak ditawarkan untuk diterjemahkan. Bahasa aplikasi selalu termasuk.';
+  String get translateMyLanguagesHint => 'Pesan dalam bahasa ini tidak ditawarkan untuk diterjemahkan.';
 
   @override
   String get translateInto => 'Terjemahkan ke';
@@ -11070,6 +11070,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Menunggu Wi-Fi';
+
+  @override
+  String get translateWaitingTor => 'Menunggu Tor';
+
+  @override
+  String get translateStalled => 'Tidak ada yang masuk selama satu menit. Masih mencoba.';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

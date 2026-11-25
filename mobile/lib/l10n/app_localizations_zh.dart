@@ -8786,7 +8786,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateMyLanguages => '我能读的语言';
 
   @override
-  String get translateMyLanguagesHint => '这些语言的消息不会提示翻译。应用的语言始终包括在内。';
+  String get translateMyLanguagesHint => '这些语言的消息不会提示翻译。';
 
   @override
   String get translateInto => '翻译成';
@@ -11070,6 +11070,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => '正在等待 Wi-Fi';
+
+  @override
+  String get translateWaitingTor => '正在等待 Tor';
+
+  @override
+  String get translateStalled => '一分钟内没有收到任何内容。仍在尝试。';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {
@@ -20620,7 +20626,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateMyLanguages => '我能讀的語言';
 
   @override
-  String get translateMyLanguagesHint => '這些語言的訊息不會提示翻譯。應用程式的語言一律包含在內。';
+  String get translateMyLanguagesHint => '這些語言的訊息不會提示翻譯。';
 
   @override
   String get translateInto => '翻譯成';
@@ -22904,6 +22910,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get translateWaitsWifiShort => '正在等待 Wi-Fi';
+
+  @override
+  String get translateWaitingTor => '正在等待 Tor';
+
+  @override
+  String get translateStalled => '一分鐘內沒有收到任何內容。仍在嘗試。';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

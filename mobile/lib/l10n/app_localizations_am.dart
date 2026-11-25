@@ -8836,7 +8836,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get translateMyLanguages => 'የማነባቸው ቋንቋዎች';
 
   @override
-  String get translateMyLanguagesHint => 'በእነዚህ ያሉ መልእክቶች ለትርጉም አይቀርቡም። የመተግበሪያው ቋንቋ ሁልጊዜ ከእነሱ አንዱ ነው።';
+  String get translateMyLanguagesHint => 'በእነዚህ ያሉ መልእክቶች ለትርጉም አይቀርቡም።';
 
   @override
   String get translateInto => 'ተርጉም ወደ';
@@ -11132,6 +11132,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fiን በመጠበቅ ላይ';
+
+  @override
+  String get translateWaitingTor => 'Torን በመጠበቅ ላይ';
+
+  @override
+  String get translateStalled => 'ለአንድ ደቂቃ ምንም አልመጣም። አሁንም እየሞከረ ነው።';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

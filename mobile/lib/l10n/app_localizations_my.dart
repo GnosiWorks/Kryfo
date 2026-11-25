@@ -8785,7 +8785,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translateMyLanguages => 'ကျွန်ုပ် ဖတ်တတ်သော ဘာသာစကားများ';
 
   @override
-  String get translateMyLanguagesHint => 'ဤဘာသာစကားများရှိ မက်ဆေ့ချ်များကို ဘာသာပြန်ရန် မပြပါ။ အက်ပ်၏ဘာသာစကားသည် အမြဲ ၎င်းတို့အနက် တစ်ခု ဖြစ်သည်။';
+  String get translateMyLanguagesHint => 'ဤဘာသာစကားများရှိ မက်ဆေ့ချ်များကို ဘာသာပြန်ရန် မပြပါ။';
 
   @override
   String get translateInto => 'ဘာသာပြန်မည့် ဘာသာ';
@@ -11075,6 +11075,12 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fi ကို စောင့်နေသည်';
+
+  @override
+  String get translateWaitingTor => 'Tor ကို စောင့်နေသည်';
+
+  @override
+  String get translateStalled => 'တစ်မိနစ်အတွင်း ဘာမှ မရောက်လာပါ။ ဆက်ကြိုးစားနေသည်။';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

@@ -40,6 +40,14 @@ enum DlFail {
   noSpace,
 }
 
+// what a running download says beyond its count
+enum DlNote {
+  // on tor, and tor is not connected yet
+  waitingTor,
+  // no byte came for a minute; it keeps trying
+  stalled,
+}
+
 @immutable
 class DlState {
   final DlPhase phase;
@@ -48,12 +56,15 @@ class DlState {
   final DlFail? fail;
   // what its files take now, whole or in part
   final int onDisk;
+  // only while it runs
+  final DlNote? note;
   const DlState(
     this.phase, {
     this.done = 0,
     this.total = 0,
     this.fail,
     this.onDisk = 0,
+    this.note,
   });
 
   bool get busy => phase == DlPhase.starting || phase == DlPhase.running;
@@ -65,12 +76,14 @@ class DlState {
     int? total,
     DlFail? fail,
     int? onDisk,
+    DlNote? note,
   }) => DlState(
     phase ?? this.phase,
     done: done ?? this.done,
     total: total ?? this.total,
     fail: fail,
     onDisk: onDisk ?? this.onDisk,
+    note: note,
   );
 
   @override
@@ -80,11 +93,13 @@ class DlState {
       other.done == done &&
       other.total == total &&
       other.fail == fail &&
-      other.onDisk == onDisk;
+      other.onDisk == onDisk &&
+      other.note == note;
   @override
-  int get hashCode => Object.hash(phase, done, total, fail, onDisk);
+  int get hashCode => Object.hash(phase, done, total, fail, onDisk, note);
   @override
-  String toString() => 'DlState($phase $done/$total $fail disk $onDisk)';
+  String toString() =>
+      'DlState($phase $done/$total $fail disk $onDisk${note == null ? '' : ' $note'})';
 }
 
 // where packs are kept and how they are fetched; the engine on a phone, a
@@ -313,7 +328,16 @@ class ModelDownloads extends ChangeNotifier {
       case 'running':
         _set(
           lang,
-          now.copyWith(phase: DlPhase.running, done: s.done, total: s.total),
+          now.copyWith(
+            phase: DlPhase.running,
+            done: s.done,
+            total: s.total,
+            note: s.wait == 'tor'
+                ? DlNote.waitingTor
+                : s.stalled
+                ? DlNote.stalled
+                : null,
+          ),
         );
       case 'done':
         _stop(lang);
@@ -415,6 +439,16 @@ class ModelDownloads extends ChangeNotifier {
         break;
       }
     }
+    // waiting for tor says the most, then a stall
+    final notes = {
+      for (final s in all)
+        if (s.busy && s.note != null) s.note!,
+    };
+    final note = notes.contains(DlNote.waitingTor)
+        ? DlNote.waitingTor
+        : notes.isEmpty
+        ? null
+        : DlNote.stalled;
     final phase = all.isEmpty
         ? DlPhase.absent
         : all.every((s) => s.phase == DlPhase.installed)
@@ -426,7 +460,14 @@ class ModelDownloads extends ChangeNotifier {
               first((s) => s.phase == DlPhase.paused) ??
               first((s) => s.phase == DlPhase.unknown) ??
               DlPhase.absent;
-    return DlState(phase, done: done, total: total, fail: fail, onDisk: disk);
+    return DlState(
+      phase,
+      done: done,
+      total: total,
+      fail: fail,
+      onDisk: disk,
+      note: phase == DlPhase.running || phase == DlPhase.starting ? note : null,
+    );
   }
 
   // each one not on the phone yet, side by side

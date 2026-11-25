@@ -8840,7 +8840,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get translateMyLanguages => 'Okuduğum diller';
 
   @override
-  String get translateMyLanguagesHint => 'Bu dillerdeki mesajlar için çeviri önerilmez. Uygulamanın dili her zaman bunlardan biridir.';
+  String get translateMyLanguagesHint => 'Bu dillerdeki mesajlar için çeviri önerilmez.';
 
   @override
   String get translateInto => 'Çeviri dili';
@@ -11126,6 +11126,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fi bekleniyor';
+
+  @override
+  String get translateWaitingTor => 'Tor bekleniyor';
+
+  @override
+  String get translateStalled => 'Bir dakikadır hiçbir şey gelmedi. Denemeye devam ediliyor.';
 
   @override
   String translatePackLineTwo(Object language, Object other, Object size) {

@@ -15289,7 +15289,7 @@ abstract class AppLocalizations {
   /// under that row and in its sheet
   ///
   /// In en, this message translates to:
-  /// **'Messages in these aren\'t offered for translation. The app\'s language is always one of them.'**
+  /// **'Messages in these aren\'t offered for translation.'**
   String get translateMyLanguagesHint;
 
   /// the language messages are translated into
@@ -19329,6 +19329,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for Wi-Fi'**
   String get translateWaitsWifiShort;
+
+  /// a pack download line while it waits for Tor to connect
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Tor'**
+  String get translateWaitingTor;
+
+  /// a pack download line when no bytes came for a minute; it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came in for a minute. Still trying.'**
+  String get translateStalled;
 
   /// the pack sheet when a message needs two languages packs (through english): both names and their total size
   ///
