@@ -228,7 +228,7 @@ class _ProtectionLineState extends State<ProtectionLine>
                               note,
                               style: HaloType.sans(
                                 size: 12,
-                                color: HaloColors.text2,
+                                color: HaloColors.text,
                               ),
                             ),
                           ],
