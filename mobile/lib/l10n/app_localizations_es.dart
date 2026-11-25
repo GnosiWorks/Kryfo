@@ -9824,9 +9824,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get desktopRunSection => 'En este ordenador';
 
   @override
-  String get desktopTrayRow => 'Seguir abierto en la bandeja del sistema';
-
-  @override
   String get desktopTrayHint => 'Los mensajes siguen llegando con la ventana cerrada.';
 
   @override
@@ -12855,6 +12852,141 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Pídele que lea en voz alta las 4 palabras que muestra su Kryfo. Estas son las tuyas.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n fotos guardadas',
+      one: '$n foto guardada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n vídeos guardados',
+      one: '$n vídeo guardado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n fotos y vídeos guardados',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'Guardados $saved de $total. Abre los demás en el visor para guardarlos.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Calidad de las fotos';
+
+  @override
+  String get photoQualityOriginal => 'Original';
+
+  @override
+  String get photoQualityStandard => 'Estándar';
+
+  @override
+  String get photoQualityLight => 'Ligera';
+
+  @override
+  String get photoQualityOriginalLine => 'Cada píxel, tal como se tomó. La ubicación y los datos de la cámara se quitan igualmente.';
+
+  @override
+  String get photoQualityStandardLine => 'Nítida en cualquier pantalla y rápida de enviar.';
+
+  @override
+  String get photoQualityLightLine => 'La más pequeña, para redes lentas.';
+
+  @override
+  String get photoQualityHint => 'Para las fotos que envías';
+
+  @override
+  String get photoQualitySheetLine => 'El tamaño con el que se envían tus fotos. Puedes elegir otro cada vez que envíes.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'unos $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, unos $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'Cómo funciona';
+
+  @override
+  String get voiceHowWhat => 'Los mensajes de voz se convierten en texto que puedes leer justo debajo de cada uno.';
+
+  @override
+  String get voiceHowHere => 'Todo funciona en este teléfono, incluso sin internet. Nada de lo que escuchas se envía a ningún sitio.';
+
+  @override
+  String get voiceHowHereDesk => 'Todo funciona en este ordenador, incluso sin internet. Nada de lo que escuchas se envía a ningún sitio.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'El modelo de voz, Whisper, ocupa unos $size. Eso le permite entender muchos idiomas sin conexión. Se descarga una vez, solo por Wi-Fi salvo que lo cambies.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'Para borrarlo, toca la papelera junto a $model. Las transcripciones ya hechas se quedan.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n mensajes nuevos',
+      one: '$n mensaje nuevo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m mensajes nuevos en $c chats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Al cerrar la ventana';
+
+  @override
+  String get desktopCloseKeep => 'Seguir en marcha';
+
+  @override
+  String get desktopCloseQuit => 'Salir de Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo se queda en la bandeja y los mensajes siguen llegando.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo se cierra. Los mensajes llegan cuando lo vuelves a abrir.';
+
+  @override
+  String get desktopStartRowWindows => 'Iniciar Kryfo con Windows';
 
   @override
   String get shareInChat => 'Enviar en un chat de Kryfo';

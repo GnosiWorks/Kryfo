@@ -161,7 +161,9 @@ String? ownNoteUidOf(String plain) {
   final f = oc['f'];
   final b = f is String ? body(f) : null;
   if (b is! Map) return null;
-  final u = b['mid'] ?? b['u'];
+  // an edit's copy is of the note it changes
+  final ed = b['ed'];
+  final u = ed is Map ? ed['u'] : b['mid'] ?? b['u'];
   return u is String && u.isNotEmpty ? u : null;
 }
 

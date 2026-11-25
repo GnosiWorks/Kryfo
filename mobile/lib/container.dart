@@ -632,6 +632,8 @@ const containerKeys = {
   // a message request pops up and sounds (notifications.dart)
   'kryfo.requests.popups',
   'sticker_recents',
+  // the sticker picker's last tab
+  'sticker_tab',
   'notes_hold_told',
   // first-time tips told once (widgets/once_told.dart)
   'react_hold_told',
@@ -649,6 +651,8 @@ const containerKeys = {
 // receiving side reads: kept once, never prefixed
 const deviceKeys = {
   'app_locale',
+  // the size photos are sent at, one for the phone (photo_quality.dart)
+  'kryfo.photo.quality',
   'delivery_mode',
   'delivery_heartbeat',
   'delivery_kills',

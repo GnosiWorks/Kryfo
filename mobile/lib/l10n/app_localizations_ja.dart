@@ -9768,9 +9768,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get desktopRunSection => 'このパソコン';
 
   @override
-  String get desktopTrayRow => 'トレイで実行を続ける';
-
-  @override
   String get desktopTrayHint => 'ウィンドウを閉じてもメッセージは届き続けます。';
 
   @override
@@ -12786,6 +12783,138 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => '相手のKryfoに表示される4つの単語を読み上げてもらいましょう。こちらがあなたの単語です。';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '写真を$n枚保存しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '動画を$n本保存しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '写真と動画を$n件保存しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$total件中$saved件を保存しました。残りはビューアで開いて保存できます。';
+  }
+
+  @override
+  String get photoQualityTitle => '写真の画質';
+
+  @override
+  String get photoQualityOriginal => 'オリジナル';
+
+  @override
+  String get photoQualityStandard => '標準';
+
+  @override
+  String get photoQualityLight => '軽量';
+
+  @override
+  String get photoQualityOriginalLine => '撮ったままの全ピクセル。位置情報とカメラの情報はこれまでどおり削除されます。';
+
+  @override
+  String get photoQualityStandardLine => 'どの画面でもきれいで、すばやく送れます。';
+
+  @override
+  String get photoQualityLightLine => 'いちばん小さく、遅い回線向けです。';
+
+  @override
+  String get photoQualityHint => '送る写真に使われます';
+
+  @override
+  String get photoQualitySheetLine => '写真を送るときのサイズです。送るたびに別のサイズも選べます。';
+
+  @override
+  String photoQualityAbout(String size) {
+    return '約$size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality、約$size';
+  }
+
+  @override
+  String get voiceHowTitle => 'しくみ';
+
+  @override
+  String get voiceHowWhat => 'ボイスメッセージが文字になり、それぞれのすぐ下で読めます。';
+
+  @override
+  String get voiceHowHere => 'すべてこのスマホの中で動き、ネットがなくても使えます。聞いた内容がどこかに送られることはありません。';
+
+  @override
+  String get voiceHowHereDesk => 'すべてこのパソコンの中で動き、ネットがなくても使えます。聞いた内容がどこかに送られることはありません。';
+
+  @override
+  String voiceHowSize(String size) {
+    return '音声モデル Whisper は約$sizeです。そのおかげで、ネットなしで多くの言語を聞き取れます。ダウンロードは一度だけで、設定を変えない限り Wi-Fi のときだけです。';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '削除するには、「$model」の横にあるごみ箱をタップします。作成済みの文字起こしは残ります。';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新しいメッセージが$n件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c件のチャットに新しいメッセージが$m件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'ウィンドウを閉じたとき';
+
+  @override
+  String get desktopCloseKeep => '実行を続ける';
+
+  @override
+  String get desktopCloseQuit => 'Kryfoを終了';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfoはトレイに残り、メッセージは届き続けます。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfoは終了します。もう一度開くとメッセージが届きます。';
+
+  @override
+  String get desktopStartRowWindows => 'Windowsと一緒にKryfoを起動';
 
   @override
   String get shareInChat => 'Kryfoのチャットで送る';

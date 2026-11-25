@@ -280,6 +280,12 @@ abstract class DesktopRunView implements Listenable {
 
   Future<StartAnswer> setStart(bool on);
 
+  /// an update with the start off: asked once, never switched on by itself
+  bool get startAskDue;
+
+  /// the answer to that question; on turns the start on
+  Future<void> answerStartAsk(bool on);
+
   /// what the computer says now, as the page opens
   Future<void> refresh();
 }

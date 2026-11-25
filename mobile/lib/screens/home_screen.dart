@@ -13,6 +13,7 @@ import '../widgets/ease_size.dart' show EaseSize;
 import '../widgets/stagger_in.dart';
 import 'requests_screen.dart';
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'donate_screen.dart';
@@ -39,7 +40,8 @@ import '../widgets/nav_bar.dart';
 import 'package:flutter/services.dart';
 import '../theme.dart';
 import '../invite_share.dart' show shareInvite;
-import '../desktop/desktop_mode.dart' show canShareOut, computerLock, onDesktop;
+import '../desktop/desktop_mode.dart'
+    show canShareOut, computerLock, desktopRun, onDesktop;
 import '../orientation.dart' show tabletSized;
 import '../wide/wide_home.dart';
 import '../wide/wide_pane.dart';
@@ -615,6 +617,7 @@ class _ChatsTab extends StatelessWidget {
           const UpdateHint(),
           const _ShotsCard(),
           const _ComputerBackupCard(),
+          const _StartAskCard(),
           if (kLinkedDevicesOn) const _LinkNoticeCard(),
           if (kLinkedDevicesOn) const _HistoryCopyCard(),
           if (kLinkedDevicesOn) const _LinkedComingCard(),
@@ -1968,6 +1971,49 @@ class _ComputerBackupCard extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+// an update on a computer: the start with it is asked once, never turned
+// on by itself. a new install has it on from its first open
+class _StartAskCard extends StatelessWidget {
+  const _StartAskCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final run = desktopRun;
+    if (!onDesktop || run == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: Listenable.merge([run, lockState]),
+      builder: (context, _) => _HomeCard(
+        show: run.startAskDue && !lockState.inDecoy && !lockState.inVault,
+        id: 'start-ask',
+        tint: HaloColors.amber,
+        title: Platform.isWindows
+            ? l10n.desktopStartRowWindows
+            : l10n.desktopStartRow,
+        line: l10n.desktopStartHint,
+        actions: [
+          CardAction(
+            label: l10n.gifAskTurnOn,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              unawaited(run.answerStartAsk(true));
+            },
+            fill: HaloColors.amber,
+            ink: HaloColors.onAmber,
+          ),
+          CardAction(
+            label: l10n.homeNotNow,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              unawaited(run.answerStartAsk(false));
+            },
+            ink: HaloColors.text,
+          ),
+        ],
+      ),
     );
   }
 }

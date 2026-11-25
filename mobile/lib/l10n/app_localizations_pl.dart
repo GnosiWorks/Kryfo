@@ -9970,9 +9970,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get desktopRunSection => 'Na tym komputerze';
 
   @override
-  String get desktopTrayRow => 'Działaj dalej w zasobniku';
-
-  @override
   String get desktopTrayHint => 'Wiadomości docierają też przy zamkniętym oknie.';
 
   @override
@@ -13024,6 +13021,149 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Poproś, by przeczytali 4 słowa, które pokazuje ich Kryfo. Te są twoje.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zapisano $n zdjęcia',
+      many: 'Zapisano $n zdjęć',
+      few: 'Zapisano $n zdjęcia',
+      one: 'Zapisano $n zdjęcie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zapisano $n filmu',
+      many: 'Zapisano $n filmów',
+      few: 'Zapisano $n filmy',
+      one: 'Zapisano $n film',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zapisano zdjęcia i filmy: $n',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'Zapisano $saved z $total. Otwórz pozostałe w przeglądarce, aby je zapisać.';
+  }
+
+  @override
+  String get photoQualityTitle => 'Jakość zdjęć';
+
+  @override
+  String get photoQualityOriginal => 'Oryginał';
+
+  @override
+  String get photoQualityStandard => 'Standard';
+
+  @override
+  String get photoQualityLight => 'Lekka';
+
+  @override
+  String get photoQualityOriginalLine => 'Każdy piksel, tak jak zrobione. Lokalizacja i dane aparatu i tak są usuwane.';
+
+  @override
+  String get photoQualityStandardLine => 'Ostre na każdym ekranie i szybko się wysyła.';
+
+  @override
+  String get photoQualityLightLine => 'Najmniejsze, na wolne sieci.';
+
+  @override
+  String get photoQualityHint => 'Dla wysyłanych zdjęć';
+
+  @override
+  String get photoQualitySheetLine => 'Rozmiar, w jakim wysyłane są zdjęcia. Przy każdym wysyłaniu możesz wybrać inny.';
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'ok. $size';
+  }
+
+  @override
+  String photoQualitySizeA11y(String quality, String size) {
+    return '$quality, ok. $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'Jak to działa';
+
+  @override
+  String get voiceHowWhat => 'Wiadomości głosowe zamieniają się w tekst, który czytasz tuż pod każdą z nich.';
+
+  @override
+  String get voiceHowHere => 'Wszystko działa na tym telefonie, nawet bez internetu. Nic z tego, co słyszysz, nigdzie nie trafia.';
+
+  @override
+  String get voiceHowHereDesk => 'Wszystko działa na tym komputerze, nawet bez internetu. Nic z tego, co słyszysz, nigdzie nie trafia.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'Model mowy, Whisper, ma około $size. Dzięki temu rozumie wiele języków bez internetu. Pobiera się raz, tylko przez Wi-Fi, chyba że to zmienisz.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'Aby go usunąć, stuknij kosz obok pozycji $model. Gotowe transkrypcje zostaną.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n nowej wiadomości',
+      many: '$n nowych wiadomości',
+      few: '$n nowe wiadomości',
+      one: '$n nowa wiadomość',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nowe wiadomości: $m, w $c czatach',
+      many: 'Nowe wiadomości: $m, w $c czatach',
+      few: 'Nowe wiadomości: $m, w $c czatach',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Gdy zamykam okno';
+
+  @override
+  String get desktopCloseKeep => 'Działa dalej';
+
+  @override
+  String get desktopCloseQuit => 'Zamknij Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo zostaje w zasobniku, a wiadomości dalej przychodzą.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo się zamyka. Wiadomości przyjdą, gdy otworzysz go ponownie.';
+
+  @override
+  String get desktopStartRowWindows => 'Uruchamiaj Kryfo z Windows';
 
   @override
   String get shareInChat => 'Wyślij w czacie Kryfo';

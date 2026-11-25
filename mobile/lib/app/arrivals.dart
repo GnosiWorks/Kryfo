@@ -170,6 +170,8 @@ class AppIo {
     // a linked computer not confirmed yet: what came lands in its chat,
     // nothing pops up for it
     if (linkSendsHeld) return;
+    // a computer catching up at its start: counted, said once after
+    if (deskCatchUp.hold(payload, on, msgUid)) return;
     final id = await showMessageNotification(
       request: request,
       title: title,
@@ -204,7 +206,7 @@ class AppIo {
     if (haloWiping) return false;
     // a message request pops up only with its switch on, here too
     if (request && !await loadRequestPopups()) return false;
-    if (linkSendsHeld) return false;
+    if (linkSendsHeld || deskCatchUp.holding) return false;
     final fits = bannerFits(
       inFront:
           WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
@@ -232,16 +234,27 @@ class AppIo {
   }
 
   // what this process showed for a chat leaves the shade
-  Future<void> unnotify(String payload) => clearNotificationsFor(payload);
+  Future<void> unnotify(String payload) {
+    deskCatchUp.read(payload);
+    return clearNotificationsFor(payload);
+  }
 
   // the same for a chat whose rows went, by the tags read before
   Future<void> unnotifyGone(String payload, Set<String> tags) =>
       clearNotificationsFor(payload, tags: tags);
 
   // one message's notification leaves the shade
-  Future<void> unnotifyMessage(String msgUid) =>
-      clearMessageNotification(msgUid);
+  Future<void> unnotifyMessage(String msgUid) {
+    deskCatchUp.gone(msgUid);
+    return clearMessageNotification(msgUid);
+  }
 }
+
+/// a computer's start: what came while it was off rings once, as a count
+final deskCatchUp = DeskCatchUp(
+  unreadOf: (on, chat) => (on as HaloDb).unreadIn(chat),
+  show: showCatchUpToast,
+);
 
 // the engine's sealing for the router
 class EngineSeal implements VaultSeal {

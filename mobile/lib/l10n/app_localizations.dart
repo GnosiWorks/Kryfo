@@ -17092,12 +17092,6 @@ abstract class AppLocalizations {
   /// **'On this computer'**
   String get desktopRunSection;
 
-  /// switch: closing the window hides kryfo to the tray instead of quitting
-  ///
-  /// In en, this message translates to:
-  /// **'Keep running in the tray'**
-  String get desktopTrayRow;
-
   /// under the tray switch
   ///
   /// In en, this message translates to:
@@ -22317,6 +22311,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
   String get shareWordsAskLine;
+
+  /// toast after an album's photos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} photo saved} other{{n} photos saved}}'**
+  String mediaSetPhotosSaved(int count, String n);
+
+  /// toast after an album's videos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} video saved} other{{n} videos saved}}'**
+  String mediaSetVideosSaved(int count, String n);
+
+  /// toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{n} photos and videos saved}}'**
+  String mediaSetItemsSaved(int count, String n);
+
+  /// toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} of {total}. Open the others in the viewer to save them.'**
+  String mediaSetSavedSome(String saved, String total);
+
+  /// settings row, sheet title and sending-sheet label: the size photos are sent at
+  ///
+  /// In en, this message translates to:
+  /// **'Photo quality'**
+  String get photoQualityTitle;
+
+  /// photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get photoQualityOriginal;
+
+  /// photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get photoQualityStandard;
+
+  /// photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get photoQualityLight;
+
+  /// under Original in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Every pixel, as taken. Location and camera details are still removed.'**
+  String get photoQualityOriginalLine;
+
+  /// under Standard in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp on any screen and quick to send.'**
+  String get photoQualityStandardLine;
+
+  /// under Light in the photo quality sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest, for slow networks.'**
+  String get photoQualityLightLine;
+
+  /// hint under the Photo quality row in settings
+  ///
+  /// In en, this message translates to:
+  /// **'For the photos you send'**
+  String get photoQualityHint;
+
+  /// line under the title of the photo quality sheet in settings
+  ///
+  /// In en, this message translates to:
+  /// **'The size your photos go at. You can pick another each time you send.'**
+  String get photoQualitySheetLine;
+
+  /// under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB
+  ///
+  /// In en, this message translates to:
+  /// **'about {size}'**
+  String photoQualityAbout(String size);
+
+  /// screen reader label of a photo quality pill: the quality name and about how big the photos are
+  ///
+  /// In en, this message translates to:
+  /// **'{quality}, about {size}'**
+  String photoQualitySizeA11y(String quality, String size);
+
+  /// voice transcription settings: heading over the card that explains how it works
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get voiceHowTitle;
+
+  /// voice transcription explainer: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Voice messages turn into text you can read, right under each one.'**
+  String get voiceHowWhat;
+
+  /// voice transcription explainer: where it runs, on a phone
+  ///
+  /// In en, this message translates to:
+  /// **'It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.'**
+  String get voiceHowHere;
+
+  /// voice transcription explainer: where it runs, on a computer
+  ///
+  /// In en, this message translates to:
+  /// **'It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.'**
+  String get voiceHowHereDesk;
+
+  /// voice transcription explainer: why the speech model is big and how it downloads. size is like 60 MB. Whisper is the model's name, never translated
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model, Whisper, is about {size}. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.'**
+  String voiceHowSize(String size);
+
+  /// voice transcription explainer: how to delete the model. model is the name of the Speech model card, as written above it
+  ///
+  /// In en, this message translates to:
+  /// **'To delete it, tap the bin next to {model}. Transcripts already made stay.'**
+  String voiceHowDelete(String model);
+
+  /// computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} new message} other{{n} new messages}}'**
+  String deskCatchUpOne(int count, String n);
+
+  /// computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{m} new messages in {c} chats}}'**
+  String deskCatchUpMany(int count, String m, String c);
+
+  /// computer settings row and sheet title: what closing the window does
+  ///
+  /// In en, this message translates to:
+  /// **'When I close the window'**
+  String get desktopCloseRow;
+
+  /// choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running'**
+  String get desktopCloseKeep;
+
+  /// choice for what closing the window does: Kryfo quits. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Kryfo'**
+  String get desktopCloseQuit;
+
+  /// under Keep running in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo stays in the tray and messages keep arriving.'**
+  String get desktopCloseKeepLine;
+
+  /// under Quit Kryfo in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo closes. Messages arrive when you open it again.'**
+  String get desktopCloseQuitLine;
+
+  /// computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows
+  ///
+  /// In en, this message translates to:
+  /// **'Start Kryfo with Windows'**
+  String get desktopStartRowWindows;
 
   /// the way that sends the app file in a kryfo chat; also the sheet title
   ///

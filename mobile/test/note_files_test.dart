@@ -574,8 +574,9 @@ void main() {
           {'q': 'n-1'},
           {'b': 30},
           {'g': 'g1'},
+          // an edit names a note here: one of none is not taken
           {
-            'ed': {'u': 'n-1', 'm': 'x'},
+            'ed': {'u': 'n-none', 'm': 'x'},
           },
           {
             'pl': {'q': 'x'},
@@ -926,6 +927,91 @@ void main() {
       ownNoteForTest('lit', kOwnNotes, {'b': {}});
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(mine.ops, isEmpty);
+    }, skip: skip);
+  });
+
+  group('edits', () {
+    Future<String> editFrame(String uid, String text, int at) => wrapMessage(
+      '',
+      msgUid: 'e-$at',
+      writtenAt: at,
+      edit: EditFrame(targetUid: uid, newText: text),
+    );
+
+    test('a note edited here reaches my devices as an own copy; a computer '
+        'the phone removed gets none', () async {
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      await keepNoteWords('first words');
+      await ownNotesGoForTest();
+      expect(mine.copies, hasLength(1));
+      final uid = (await notes()).single['msg_uid'] as String;
+      await editNote(uid, 'second words');
+      expect((await notes()).single['plaintext'], 'second words');
+      expect((await notes()).single['edited'], 1);
+      expect(mine.copies, hasLength(2));
+      final c = mine.copies.last;
+      expect(c.chat, 'p:_notes_self_');
+      expect(c.only, isNull);
+      expect(_body(c.frame)['ed'], {'u': uid, 'm': 'second words'});
+      // its waiting copy is the note's, so a delete drops it with the note
+      expect(
+        ownNoteUidOf(
+          _f({
+            'oc': {'c': 'p:_notes_self_', 'f': c.frame},
+          }),
+        ),
+        uid,
+      );
+      // removed: my list names no other device now
+      mine.to = [];
+      await editNote(uid, 'third words');
+      expect((await notes()).single['plaintext'], 'third words');
+      expect(mine.copies, hasLength(2));
+    }, skip: skip);
+
+    test('an edit from a device of mine changes the note here; an older one '
+        'stays out', () async {
+      expect(await copy(_f({'u': 'n-1', 'm': 'hello'})), isTrue);
+      expect(await copy(await editFrame('n-1', 'hello there', 2000)), isTrue);
+      expect((await notes()).single['plaintext'], 'hello there');
+      expect((await notes()).single['edited'], 1);
+      expect(await copy(await editFrame('n-1', 'old words', 1000)), isFalse);
+      expect((await notes()).single['plaintext'], 'hello there');
+      // edited here after: a device's edit made before it stays out
+      await editNote('n-1', 'mine, later');
+      final before = DateTime.now().millisecondsSinceEpoch - 60000;
+      expect(await copy(await editFrame('n-1', 'theirs', before)), isFalse);
+      expect((await notes()).single['plaintext'], 'mine, later');
+    }, skip: skip);
+
+    test('an edit of no note, of a file\'s note or of a chat\'s '
+        'message changes nothing', () async {
+      expect(await copy(await editFrame('n-none', 'x', 1)), isFalse);
+      final bytes = base64Encode(List.filled(100, 3));
+      expect(
+        await copy(_f({'u': 'n-f', 'm': 'cap', 'f': bytes, 'fn': 'a.bin'})),
+        isTrue,
+      );
+      expect(await copy(await editFrame('n-f', 'new cap', 2)), isFalse);
+      expect(
+        (await notes()).singleWhere((r) => r['msg_uid'] == 'n-f')['plaintext'],
+        'cap',
+      );
+      await s.insert('messages', {
+        'peer_id': 'someone',
+        'direction': 'out',
+        'plaintext': 'to them',
+        'msg_uid': 'c-1',
+        'sent_at': 1,
+      });
+      expect(await copy(await editFrame('c-1', 'changed', 3)), isFalse);
+      final r = await s.query(
+        'messages',
+        where: 'msg_uid = ?',
+        whereArgs: ['c-1'],
+      );
+      expect(r.single['plaintext'], 'to them');
+      expect(await copy(await editFrame('n-1', '   ', 4)), isFalse);
     }, skip: skip);
   });
 }

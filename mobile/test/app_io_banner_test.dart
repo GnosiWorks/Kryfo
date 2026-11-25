@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
-import 'package:kryfo/main.dart' show AppIo;
+import 'package:kryfo/main.dart' show AppIo, deskCatchUp;
 import 'package:kryfo/notifications.dart' show setHideNotifContent;
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/in_app_banner.dart';
@@ -95,6 +95,15 @@ void main() {
       await const AppIo().banner(_lena, hidden: false, request: true),
       isTrue,
     );
+  });
+
+  testWidgets('a computer catching up at its start shows none', (t) async {
+    await app(t);
+    deskCatchUp.begin();
+    addTearDown(() => deskCatchUp.end());
+    expect(await const AppIo().banner(_lena, hidden: false), isFalse);
+    await t.pumpAndSettle();
+    expect(find.text('Lena'), findsNothing);
   });
 
   testWidgets('in the background nothing shows', (t) async {
