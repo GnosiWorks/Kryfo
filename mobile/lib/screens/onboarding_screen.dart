@@ -540,10 +540,10 @@ class _WelcomeScreenState extends State<_WelcomeScreen>
     final hero = tight ? 34.0 : 38.0;
     // on a short phone the first connection's word waits by the button,
     // where it is read before Begin, never on one turned on its side. at a
-    // large text size only its first line
+    // large text size it stays whole in the page, which scrolls to it
     final third = l10n.onboardingTheFirstConnectionTakes;
     final big = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final byButton = tight && MediaQuery.sizeOf(context).height >= 560;
+    final byButton = tight && !big && MediaQuery.sizeOf(context).height >= 560;
     return _StepPage(
       top: tight ? 12 : 20,
       cross: CrossAxisAlignment.start,
@@ -554,7 +554,7 @@ class _WelcomeScreenState extends State<_WelcomeScreen>
             0.94,
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: _bullet(big ? third.split('\n').first : third),
+              child: _bullet(third),
             ),
           ),
         _rise(
