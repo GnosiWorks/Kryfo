@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "মেসেজ পাওয়া শুরু করতে Kryfo খুলুন",
   "desktopTrayStillRunning": "Kryfo এখনও ট্রেতে চলছে। ট্রে আইকন থেকে বন্ধ করুন।",
   "desktopRunSection": "এই কম্পিউটারে",
-  "desktopTrayRow": "ট্রেতে চালু রাখুন",
   "desktopTrayHint": "উইন্ডো বন্ধ থাকলেও মেসেজ আসতে থাকে।",
   "desktopTrayOffLine": "উইন্ডো বন্ধ করলে Kryfo বন্ধ হয়ে যায়।\nআবার খুললে মেসেজ আসে।",
   "desktopTrayNoneLine": "এই ডেস্কটপে কোনো ট্রে আইকন নেই।\nউইন্ডো বন্ধ করলে Kryfo বন্ধ হয়ে যায়।",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "সবকিছু এই ফোনেই চলে, ইন্টারনেট না থাকলেও। আপনি যা শোনেন তা কোথাও পাঠানো হয় না।",
   "voiceHowHereDesk": "সবকিছু এই কম্পিউটারেই চলে, ইন্টারনেট না থাকলেও। আপনি যা শোনেন তা কোথাও পাঠানো হয় না।",
   "voiceHowSize": "স্পিচ মডেল Whisper প্রায় {size}। এর জন্যই ইন্টারনেট ছাড়া অনেক ভাষা বুঝতে পারে। একবারই ডাউনলোড হয়, আপনি না বদলালে শুধু Wi-Fi-তে।",
-  "voiceHowDelete": "মুছতে, {model}-এর পাশের ডাস্টবিনে ট্যাপ করুন। আগে তৈরি ট্রান্সক্রিপ্ট থেকে যাবে।"
+  "voiceHowDelete": "মুছতে, {model}-এর পাশের ডাস্টবিনে ট্যাপ করুন। আগে তৈরি ট্রান্সক্রিপ্ট থেকে যাবে।",
+  "deskCatchUpOne": "{count, plural, one{{n}টি নতুন মেসেজ} other{{n}টি নতুন মেসেজ}}",
+  "deskCatchUpMany": "{count, plural, other{{c}টি চ্যাটে {m}টি নতুন মেসেজ}}",
+  "desktopCloseRow": "উইন্ডো বন্ধ করলে",
+  "desktopCloseKeep": "চলতে থাকুক",
+  "desktopCloseQuit": "Kryfo বন্ধ হোক",
+  "desktopCloseKeepLine": "Kryfo ট্রে-তে থাকে, মেসেজ আসতে থাকে।",
+  "desktopCloseQuitLine": "Kryfo বন্ধ হয়ে যায়। আবার খুললে মেসেজ আসবে।",
+  "desktopStartRowWindows": "Windows চালু হলে Kryfo চালু হোক"
 }

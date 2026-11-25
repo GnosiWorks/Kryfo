@@ -9769,9 +9769,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopRunSection => '在这台电脑上';
 
   @override
-  String get desktopTrayRow => '在系统托盘中保持运行';
-
-  @override
   String get desktopTrayHint => '关闭窗口后，消息照常到达。';
 
   @override
@@ -12868,6 +12865,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String voiceHowDelete(String model) {
     return '要删除它，请点“$model”旁边的垃圾桶。已生成的文字会保留。';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 个聊天中有 $m 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '关闭窗口时';
+
+  @override
+  String get desktopCloseKeep => '保持运行';
+
+  @override
+  String get desktopCloseQuit => '退出 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在托盘中，消息会继续送达。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 会退出。再次打开时消息会送达。';
+
+  @override
+  String get desktopStartRowWindows => '随 Windows 启动 Kryfo';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -22517,9 +22552,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get desktopRunSection => '在這台電腦上';
 
   @override
-  String get desktopTrayRow => '在系統匣中保持執行';
-
-  @override
   String get desktopTrayHint => '關閉視窗後，訊息照常送達。';
 
   @override
@@ -25616,4 +25648,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String voiceHowDelete(String model) {
     return '要刪除它，請點「$model」旁邊的垃圾桶。已產生的文字會保留。';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 個聊天中有 $m 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '關閉視窗時';
+
+  @override
+  String get desktopCloseKeep => '保持執行';
+
+  @override
+  String get desktopCloseQuit => '結束 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在系統匣中，訊息會繼續送達。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 會結束。再次開啟時訊息會送達。';
+
+  @override
+  String get desktopStartRowWindows => '隨 Windows 啟動 Kryfo';
 }

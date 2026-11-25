@@ -9768,9 +9768,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get desktopRunSection => 'このパソコン';
 
   @override
-  String get desktopTrayRow => 'トレイで実行を続ける';
-
-  @override
   String get desktopTrayHint => 'ウィンドウを閉じてもメッセージは届き続けます。';
 
   @override
@@ -12872,4 +12869,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String voiceHowDelete(String model) {
     return '削除するには、「$model」の横にあるごみ箱をタップします。作成済みの文字起こしは残ります。';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新しいメッセージが$n件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c件のチャットに新しいメッセージが$m件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'ウィンドウを閉じたとき';
+
+  @override
+  String get desktopCloseKeep => '実行を続ける';
+
+  @override
+  String get desktopCloseQuit => 'Kryfoを終了';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfoはトレイに残り、メッセージは届き続けます。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfoは終了します。もう一度開くとメッセージが届きます。';
+
+  @override
+  String get desktopStartRowWindows => 'Windowsと一緒にKryfoを起動';
 }

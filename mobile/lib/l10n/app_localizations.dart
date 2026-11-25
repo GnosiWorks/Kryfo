@@ -17092,12 +17092,6 @@ abstract class AppLocalizations {
   /// **'On this computer'**
   String get desktopRunSection;
 
-  /// switch: closing the window hides kryfo to the tray instead of quitting
-  ///
-  /// In en, this message translates to:
-  /// **'Keep running in the tray'**
-  String get desktopTrayRow;
-
   /// under the tray switch
   ///
   /// In en, this message translates to:
@@ -22431,6 +22425,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To delete it, tap the bin next to {model}. Transcripts already made stay.'**
   String voiceHowDelete(String model);
+
+  /// computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} new message} other{{n} new messages}}'**
+  String deskCatchUpOne(int count, String n);
+
+  /// computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{m} new messages in {c} chats}}'**
+  String deskCatchUpMany(int count, String m, String c);
+
+  /// computer settings row and sheet title: what closing the window does
+  ///
+  /// In en, this message translates to:
+  /// **'When I close the window'**
+  String get desktopCloseRow;
+
+  /// choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running'**
+  String get desktopCloseKeep;
+
+  /// choice for what closing the window does: Kryfo quits. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Kryfo'**
+  String get desktopCloseQuit;
+
+  /// under Keep running in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo stays in the tray and messages keep arriving.'**
+  String get desktopCloseKeepLine;
+
+  /// under Quit Kryfo in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo closes. Messages arrive when you open it again.'**
+  String get desktopCloseQuitLine;
+
+  /// computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows
+  ///
+  /// In en, this message translates to:
+  /// **'Start Kryfo with Windows'**
+  String get desktopStartRowWindows;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

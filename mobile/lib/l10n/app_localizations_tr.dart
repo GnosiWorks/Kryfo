@@ -9825,9 +9825,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get desktopRunSection => 'Bu bilgisayarda';
 
   @override
-  String get desktopTrayRow => 'Sistem tepsisinde çalışmaya devam et';
-
-  @override
   String get desktopTrayHint => 'Pencere kapalıyken de mesajlar gelmeye devam eder.';
 
   @override
@@ -12928,4 +12925,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'Silmek için $model yanındaki çöp kutusuna dokun. Önceden yapılan dökümler kalır.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n yeni mesaj',
+      one: '$n yeni mesaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c sohbette $m yeni mesaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Pencereyi kapattığımda';
+
+  @override
+  String get desktopCloseKeep => 'Çalışmaya devam et';
+
+  @override
+  String get desktopCloseQuit => 'Kryfo\'dan çık';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo sistem tepsisinde kalır ve mesajlar gelmeye devam eder.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo kapanır. Tekrar açtığında mesajlar gelir.';
+
+  @override
+  String get desktopStartRowWindows => 'Kryfo\'yu Windows ile başlat';
 }

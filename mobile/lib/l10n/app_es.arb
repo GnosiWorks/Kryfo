@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Abre Kryfo para empezar a recibir mensajes",
   "desktopTrayStillRunning": "Kryfo sigue abierto en la bandeja del sistema. Para salir, usa su icono en la bandeja.",
   "desktopRunSection": "En este ordenador",
-  "desktopTrayRow": "Seguir abierto en la bandeja del sistema",
   "desktopTrayHint": "Los mensajes siguen llegando con la ventana cerrada.",
   "desktopTrayOffLine": "Al cerrar la ventana, Kryfo se cierra.\nLos mensajes llegan cuando vuelvas a abrirlo.",
   "desktopTrayNoneLine": "Este escritorio no tiene icono en la bandeja del sistema.\nAl cerrar la ventana, Kryfo se cierra.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "Todo funciona en este teléfono, incluso sin internet. Nada de lo que escuchas se envía a ningún sitio.",
   "voiceHowHereDesk": "Todo funciona en este ordenador, incluso sin internet. Nada de lo que escuchas se envía a ningún sitio.",
   "voiceHowSize": "El modelo de voz, Whisper, ocupa unos {size}. Eso le permite entender muchos idiomas sin conexión. Se descarga una vez, solo por Wi-Fi salvo que lo cambies.",
-  "voiceHowDelete": "Para borrarlo, toca la papelera junto a {model}. Las transcripciones ya hechas se quedan."
+  "voiceHowDelete": "Para borrarlo, toca la papelera junto a {model}. Las transcripciones ya hechas se quedan.",
+  "deskCatchUpOne": "{count, plural, =1{{n} mensaje nuevo} other{{n} mensajes nuevos}}",
+  "deskCatchUpMany": "{count, plural, other{{m} mensajes nuevos en {c} chats}}",
+  "desktopCloseRow": "Al cerrar la ventana",
+  "desktopCloseKeep": "Seguir en marcha",
+  "desktopCloseQuit": "Salir de Kryfo",
+  "desktopCloseKeepLine": "Kryfo se queda en la bandeja y los mensajes siguen llegando.",
+  "desktopCloseQuitLine": "Kryfo se cierra. Los mensajes llegan cuando lo vuelves a abrir.",
+  "desktopStartRowWindows": "Iniciar Kryfo con Windows"
 }

@@ -9818,9 +9818,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get desktopRunSection => 'On this computer';
 
   @override
-  String get desktopTrayRow => 'Keep running in the tray';
-
-  @override
   String get desktopTrayHint => 'Messages keep arriving with the window closed.';
 
   @override
@@ -12937,4 +12934,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'To delete it, tap the bin next to $model. Transcripts already made stay.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n new messages',
+      one: '$n new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m new messages in $c chats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'When I close the window';
+
+  @override
+  String get desktopCloseKeep => 'Keep running';
+
+  @override
+  String get desktopCloseQuit => 'Quit Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo stays in the tray and messages keep arriving.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo closes. Messages arrive when you open it again.';
+
+  @override
+  String get desktopStartRowWindows => 'Start Kryfo with Windows';
 }

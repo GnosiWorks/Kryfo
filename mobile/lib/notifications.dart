@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'dlog.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'l10n/l10n.dart';
+import 'l10n/numbers.dart' show whole;
 import 'app_icon.dart' show AppFace, AppFaceWords, readAppFace;
 import 'container.dart';
 import 'desktop/desktop_mode.dart' show onDesktop;
@@ -991,6 +992,51 @@ Future<void> _postShared({required bool alert}) async {
     payload: kListPayload,
   );
 }
+
+/// what a computer that just caught up says, once: how many are new, in
+/// how many chats. the toast names no one and opens the chat list
+String catchUpLine(int messages, int chats) => chats <= 1
+    ? l10n.deskCatchUpOne(messages, whole(messages))
+    : l10n.deskCatchUpMany(chats, whole(messages), whole(chats));
+
+/// a stand-in for the toast in tests
+@visibleForTesting
+Future<void> Function(int messages, int chats)? catchUpToastForTest;
+
+/// the one toast after a computer caught up. plain shows the plain line, a
+/// decoy nothing
+Future<void> showCatchUpToast(int messages, int chats) async {
+  if (catchUpToastForTest case final f?) return f(messages, chats);
+  if (await quietNow()) return;
+  if (await loadNotifPlain()) {
+    await _showPlain(chat: kListPayload, tag: _catchUpTag);
+    return;
+  }
+  final body = catchUpLine(messages, chats);
+  final details = AndroidNotificationDetails(
+    _messagesChannel,
+    l10n.notificationsChannelName,
+    tag: _catchUpTag,
+    channelDescription: l10n.notificationsNewEncryptedMessagesFromYourContacts,
+    importance: Importance.max,
+    priority: Priority.high,
+    category: AndroidNotificationCategory.message,
+    icon: 'ic_halo_notification',
+    color: const Color(0xFFE58A2B),
+    visibility: NotificationVisibility.private,
+    autoCancel: true,
+    styleInformation: BigTextStyleInformation(body, contentTitle: 'Kryfo'),
+  );
+  await notifPlugin.show(
+    id: notifIdFor(_catchUpTag),
+    title: 'Kryfo',
+    body: body,
+    notificationDetails: notifDetails(details, alert: true),
+    payload: kListPayload,
+  );
+}
+
+const _catchUpTag = 'catch_up';
 
 Future<int?> _ringFold({
   required String chat,

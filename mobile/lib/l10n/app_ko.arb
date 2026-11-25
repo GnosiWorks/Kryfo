@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "메시지를 받으려면 Kryfo를 여세요",
   "desktopTrayStillRunning": "Kryfo는 트레이에서 계속 실행 중이에요. 종료하려면 트레이 아이콘을 쓰세요.",
   "desktopRunSection": "이 컴퓨터에서",
-  "desktopTrayRow": "트레이에서 계속 실행",
   "desktopTrayHint": "창을 닫아도 메시지는 계속 와요.",
   "desktopTrayOffLine": "창을 닫으면 Kryfo가 종료돼요.\n다시 열면 메시지가 와요.",
   "desktopTrayNoneLine": "이 데스크톱에는 트레이 아이콘이 없어요.\n창을 닫으면 Kryfo가 종료돼요.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "모든 과정이 이 휴대폰에서 이루어지고 인터넷이 없어도 돼요. 듣는 내용은 어디에도 보내지지 않아요.",
   "voiceHowHereDesk": "모든 과정이 이 컴퓨터에서 이루어지고 인터넷이 없어도 돼요. 듣는 내용은 어디에도 보내지지 않아요.",
   "voiceHowSize": "음성 모델 Whisper는 약 {size}예요. 덕분에 인터넷 없이도 여러 언어를 알아들어요. 한 번만 내려받고, 바꾸지 않으면 Wi-Fi에서만 받아요.",
-  "voiceHowDelete": "지우려면 {model} 옆의 휴지통을 누르세요. 이미 만든 텍스트는 남아 있어요."
+  "voiceHowDelete": "지우려면 {model} 옆의 휴지통을 누르세요. 이미 만든 텍스트는 남아 있어요.",
+  "deskCatchUpOne": "{count, plural, other{새 메시지 {n}개}}",
+  "deskCatchUpMany": "{count, plural, other{채팅 {c}개에 새 메시지 {m}개}}",
+  "desktopCloseRow": "창을 닫으면",
+  "desktopCloseKeep": "계속 실행",
+  "desktopCloseQuit": "Kryfo 종료",
+  "desktopCloseKeepLine": "Kryfo가 트레이에 남아 있고 메시지가 계속 도착해요.",
+  "desktopCloseQuitLine": "Kryfo가 종료돼요. 다시 열면 메시지가 도착해요.",
+  "desktopStartRowWindows": "Windows와 함께 Kryfo 시작"
 }

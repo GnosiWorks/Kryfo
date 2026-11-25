@@ -9768,9 +9768,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopRunSection => '이 컴퓨터에서';
 
   @override
-  String get desktopTrayRow => '트레이에서 계속 실행';
-
-  @override
   String get desktopTrayHint => '창을 닫아도 메시지는 계속 와요.';
 
   @override
@@ -12872,4 +12869,42 @@ class AppLocalizationsKo extends AppLocalizations {
   String voiceHowDelete(String model) {
     return '지우려면 $model 옆의 휴지통을 누르세요. 이미 만든 텍스트는 남아 있어요.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '새 메시지 $n개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '채팅 $c개에 새 메시지 $m개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '창을 닫으면';
+
+  @override
+  String get desktopCloseKeep => '계속 실행';
+
+  @override
+  String get desktopCloseQuit => 'Kryfo 종료';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo가 트레이에 남아 있고 메시지가 계속 도착해요.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo가 종료돼요. 다시 열면 메시지가 도착해요.';
+
+  @override
+  String get desktopStartRowWindows => 'Windows와 함께 Kryfo 시작';
 }

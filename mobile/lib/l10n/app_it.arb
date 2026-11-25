@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Apri Kryfo per iniziare a ricevere messaggi",
   "desktopTrayStillRunning": "Kryfo resta attivo nell'area di notifica. Per uscire, usa la sua icona nell'area di notifica.",
   "desktopRunSection": "Su questo computer",
-  "desktopTrayRow": "Resta attivo nell'area di notifica",
   "desktopTrayHint": "I messaggi continuano ad arrivare a finestra chiusa.",
   "desktopTrayOffLine": "Chiudendo la finestra Kryfo si chiude.\nI messaggi arrivano quando lo riapri.",
   "desktopTrayNoneLine": "Questo desktop non ha un'icona nell'area di notifica.\nChiudendo la finestra Kryfo si chiude.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "Tutto avviene su questo telefono, anche senza internet. Niente di ciò che ascolti viene inviato altrove.",
   "voiceHowHereDesk": "Tutto avviene su questo computer, anche senza internet. Niente di ciò che ascolti viene inviato altrove.",
   "voiceHowSize": "Il modello vocale, Whisper, pesa circa {size}. È questo che gli permette di capire molte lingue offline. Si scarica una volta, solo con Wi-Fi a meno che tu non lo cambi.",
-  "voiceHowDelete": "Per eliminarlo, tocca il cestino accanto a {model}. Le trascrizioni già fatte restano."
+  "voiceHowDelete": "Per eliminarlo, tocca il cestino accanto a {model}. Le trascrizioni già fatte restano.",
+  "deskCatchUpOne": "{count, plural, =1{{n} nuovo messaggio} other{{n} nuovi messaggi}}",
+  "deskCatchUpMany": "{count, plural, other{{m} nuovi messaggi in {c} chat}}",
+  "desktopCloseRow": "Quando chiudo la finestra",
+  "desktopCloseKeep": "Resta attivo",
+  "desktopCloseQuit": "Chiudi Kryfo",
+  "desktopCloseKeepLine": "Kryfo resta nell’area di notifica e i messaggi continuano ad arrivare.",
+  "desktopCloseQuitLine": "Kryfo si chiude. I messaggi arrivano quando lo riapri.",
+  "desktopStartRowWindows": "Avvia Kryfo con Windows"
 }

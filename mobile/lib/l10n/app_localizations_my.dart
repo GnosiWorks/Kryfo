@@ -9768,9 +9768,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopRunSection => 'ဤကွန်ပျူတာပေါ်တွင်';
 
   @override
-  String get desktopTrayRow => 'tray တွင် ဆက်လည်ပတ်ရန်';
-
-  @override
   String get desktopTrayHint => 'window ပိတ်ထားစဉ် မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။';
 
   @override
@@ -12878,4 +12875,42 @@ class AppLocalizationsMy extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'ဖျက်ရန် $model ဘေးရှိ အမှိုက်ပုံးကို နှိပ်ပါ။ ပြုလုပ်ပြီးသား စာသားများ ကျန်ရှိနေမည်။';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'မက်ဆေ့ချ်အသစ် $n စောင်',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ချတ် $c ခုတွင် မက်ဆေ့ချ်အသစ် $m စောင်',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'ဝင်းဒိုး ပိတ်သည့်အခါ';
+
+  @override
+  String get desktopCloseKeep => 'ဆက်လည်ပတ်ရန်';
+
+  @override
+  String get desktopCloseQuit => 'Kryfo ကို ပိတ်ရန်';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo သည် ထရေးတွင် ရှိနေပြီး မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo ပိတ်သွားမည်။ ပြန်ဖွင့်သည့်အခါ မက်ဆေ့ချ်များ ရောက်လာမည်။';
+
+  @override
+  String get desktopStartRowWindows => 'Windows နှင့်အတူ Kryfo ကို စတင်ရန်';
 }

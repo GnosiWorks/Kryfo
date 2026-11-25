@@ -9970,9 +9970,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get desktopRunSection => 'Na tym komputerze';
 
   @override
-  String get desktopTrayRow => 'Działaj dalej w zasobniku';
-
-  @override
   String get desktopTrayHint => 'Wiadomości docierają też przy zamkniętym oknie.';
 
   @override
@@ -13116,4 +13113,47 @@ class AppLocalizationsPl extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'Aby go usunąć, stuknij kosz obok pozycji $model. Gotowe transkrypcje zostaną.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n nowej wiadomości',
+      many: '$n nowych wiadomości',
+      few: '$n nowe wiadomości',
+      one: '$n nowa wiadomość',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nowe wiadomości: $m, w $c czatach',
+      many: 'Nowe wiadomości: $m, w $c czatach',
+      few: 'Nowe wiadomości: $m, w $c czatach',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Gdy zamykam okno';
+
+  @override
+  String get desktopCloseKeep => 'Działa dalej';
+
+  @override
+  String get desktopCloseQuit => 'Zamknij Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo zostaje w zasobniku, a wiadomości dalej przychodzą.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo się zamyka. Wiadomości przyjdą, gdy otworzysz go ponownie.';
+
+  @override
+  String get desktopStartRowWindows => 'Uruchamiaj Kryfo z Windows';
 }

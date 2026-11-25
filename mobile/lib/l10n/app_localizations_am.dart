@@ -9821,9 +9821,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get desktopRunSection => 'በዚህ ኮምፒውተር ላይ';
 
   @override
-  String get desktopTrayRow => 'በtray ውስጥ መሥራቱን ይቀጥል';
-
-  @override
   String get desktopTrayHint => 'መስኮቱ ተዘግቶ እያለም መልእክቶች መድረሳቸውን ይቀጥላሉ።';
 
   @override
@@ -12940,4 +12937,43 @@ class AppLocalizationsAm extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'ለማጥፋት ከ$model አጠገብ ያለውን የቆሻሻ መጣያ ይንኩ። አስቀድመው የተሰሩ ግልባጮች ይቆያሉ።';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n አዲስ መልዕክቶች',
+      one: '$n አዲስ መልዕክት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'በ$c ውይይቶች ውስጥ $m አዲስ መልዕክቶች',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'መስኮቱን ስዘጋ';
+
+  @override
+  String get desktopCloseKeep => 'መስራቱን ቀጥል';
+
+  @override
+  String get desktopCloseQuit => 'Kryfoን ዝጋ';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo በትሬይ ውስጥ ይቆያል፣ መልዕክቶችም መምጣታቸውን ይቀጥላሉ።';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo ይዘጋል። እንደገና ሲከፍቱት መልዕክቶች ይደርሳሉ።';
+
+  @override
+  String get desktopStartRowWindows => 'Kryfoን ከWindows ጋር አስጀምር';
 }

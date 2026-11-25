@@ -9769,9 +9769,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get desktopRunSection => 'Di komputer ini';
 
   @override
-  String get desktopTrayRow => 'Tetap berjalan di area notifikasi';
-
-  @override
   String get desktopTrayHint => 'Pesan terus masuk meski jendela ditutup.';
 
   @override
@@ -12868,4 +12865,42 @@ class AppLocalizationsId extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'Untuk menghapusnya, ketuk tempat sampah di samping $model. Transkrip yang sudah dibuat tetap ada.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n pesan baru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m pesan baru di $c obrolan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Saat jendela ditutup';
+
+  @override
+  String get desktopCloseKeep => 'Tetap berjalan';
+
+  @override
+  String get desktopCloseQuit => 'Keluar dari Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo tetap di baki sistem dan pesan terus masuk.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo tertutup. Pesan masuk saat kamu membukanya lagi.';
+
+  @override
+  String get desktopStartRowWindows => 'Jalankan Kryfo bersama Windows';
 }

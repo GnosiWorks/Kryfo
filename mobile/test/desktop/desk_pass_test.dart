@@ -167,10 +167,12 @@ void main() {
     final pages = t.widget<PageView>(find.byType(PageView)).controller!;
     pages.jumpToPage(4);
     await _settle(t);
-    expect(find.text(l10n.desktopTrayRow), findsOneWidget);
+    expect(find.text(l10n.desktopCloseRow), findsOneWidget);
     expect(find.text(l10n.desktopStartRow), findsOneWidget);
     expect(find.textContaining('notification'), findsNothing);
-    await t.tap(find.text(l10n.desktopTrayRow));
+    await t.tap(find.text(l10n.desktopCloseRow));
+    await _settle(t);
+    await t.tap(find.byKey(const ValueKey('close-quit')));
     await _settle(t);
     expect(run.trayOn, isFalse);
     await expectLater(

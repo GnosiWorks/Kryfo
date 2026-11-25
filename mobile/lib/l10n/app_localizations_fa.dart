@@ -9817,9 +9817,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get desktopRunSection => 'روی این رایانه';
 
   @override
-  String get desktopTrayRow => 'اجرا در سینی سیستم';
-
-  @override
   String get desktopTrayHint => 'پیام‌ها با پنجره‌ی بسته هم می‌رسند.';
 
   @override
@@ -12922,4 +12919,43 @@ class AppLocalizationsFa extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'برای حذفش، روی سطل زباله کنار «$model» بزنید. متن‌هایی که قبلاً ساخته شده‌اند می‌مانند.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n پیام تازه',
+      one: '$n پیام تازه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m پیام تازه در $c گفتگو',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'وقتی پنجره را می‌بندم';
+
+  @override
+  String get desktopCloseKeep => 'در حال اجرا بماند';
+
+  @override
+  String get desktopCloseQuit => 'بستن Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo در سینی سیستم می‌ماند و پیام‌ها همچنان می‌رسند.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo بسته می‌شود. وقتی دوباره بازش کنید پیام‌ها می‌رسند.';
+
+  @override
+  String get desktopStartRowWindows => 'اجرای Kryfo همراه با Windows';
 }

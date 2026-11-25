@@ -187,6 +187,23 @@ extension AppStateBoot on AppState {
     );
   }
 
+  // caught up: the link confirmed, the start's new messages in, and two
+  // relay polls after that, which bring the phone's reads with them
+  Future<void> _deskCaughtUp() async {
+    await Future<void>.delayed(const Duration(seconds: 5));
+    // a second at a time, never past the catch up's own limit
+    for (var i = 0; i < kCatchUpMost.inSeconds; i++) {
+      if (!linkSendsHeld &&
+          _startCaught &&
+          (_everUsable || _sendMode != 'private')) {
+        break;
+      }
+      await Future<void>.delayed(const Duration(seconds: 1));
+    }
+    await _relayDrained();
+    await Future<void>.delayed(const Duration(seconds: 3));
+  }
+
   Future<void> _boot() async {
     dlog('launch boot');
     final bsw = Stopwatch()..start();
@@ -209,6 +226,12 @@ extension AppStateBoot on AppState {
     await readDecoyMark();
     // a linked computer: held, and its gate up, before the home paints
     await _linkHoldAtStart();
+    // a computer: what came while it was off rings once, as a count, after
+    // it has caught up
+    if (onDesktop) {
+      deskCatchUp.begin();
+      unawaited(deskCatchUp.run(_deskCaughtUp));
+    }
     // the hidden chats' list, before anything can arrive: without it an
     // arrival for one would land in the everyday container
     await _router.load();

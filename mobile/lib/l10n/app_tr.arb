@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Mesaj almaya başlamak için Kryfo'yu aç",
   "desktopTrayStillRunning": "Kryfo sistem tepsisinde çalışmaya devam ediyor. Çıkmak için tepsideki simgesini kullan.",
   "desktopRunSection": "Bu bilgisayarda",
-  "desktopTrayRow": "Sistem tepsisinde çalışmaya devam et",
   "desktopTrayHint": "Pencere kapalıyken de mesajlar gelmeye devam eder.",
   "desktopTrayOffLine": "Pencereyi kapatınca Kryfo kapanır.\nMesajlar onu yeniden açtığında gelir.",
   "desktopTrayNoneLine": "Bu masaüstünde tepsi simgesi yok.\nPencereyi kapatmak Kryfo’yu kapatır.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "Her şey bu telefonda çalışır, internet olmasa bile. Dinlediğin hiçbir şey bir yere gönderilmez.",
   "voiceHowHereDesk": "Her şey bu bilgisayarda çalışır, internet olmasa bile. Dinlediğin hiçbir şey bir yere gönderilmez.",
   "voiceHowSize": "Konuşma modeli Whisper yaklaşık {size}. Bu sayede internetsiz birçok dili anlayabilir. Bir kez indirilir, sen değiştirmedikçe yalnızca Wi-Fi ile.",
-  "voiceHowDelete": "Silmek için {model} yanındaki çöp kutusuna dokun. Önceden yapılan dökümler kalır."
+  "voiceHowDelete": "Silmek için {model} yanındaki çöp kutusuna dokun. Önceden yapılan dökümler kalır.",
+  "deskCatchUpOne": "{count, plural, one{{n} yeni mesaj} other{{n} yeni mesaj}}",
+  "deskCatchUpMany": "{count, plural, other{{c} sohbette {m} yeni mesaj}}",
+  "desktopCloseRow": "Pencereyi kapattığımda",
+  "desktopCloseKeep": "Çalışmaya devam et",
+  "desktopCloseQuit": "Kryfo'dan çık",
+  "desktopCloseKeepLine": "Kryfo sistem tepsisinde kalır ve mesajlar gelmeye devam eder.",
+  "desktopCloseQuitLine": "Kryfo kapanır. Tekrar açtığında mesajlar gelir.",
+  "desktopStartRowWindows": "Kryfo'yu Windows ile başlat"
 }

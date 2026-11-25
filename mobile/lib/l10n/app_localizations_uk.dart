@@ -9944,9 +9944,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get desktopRunSection => 'На цьому комп’ютері';
 
   @override
-  String get desktopTrayRow => 'Працювати в області сповіщень';
-
-  @override
   String get desktopTrayHint => 'Повідомлення надходять і при закритому вікні.';
 
   @override
@@ -13074,4 +13071,48 @@ class AppLocalizationsUk extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'Щоб видалити її, торкнися кошика поруч із «$model». Готові розшифровки залишаться.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n нового повідомлення',
+      many: '$n нових повідомлень',
+      few: '$n нові повідомлення',
+      one: '$n нове повідомлення',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Нових повідомлень: $m, у $c чатах',
+      many: 'Нових повідомлень: $m, у $c чатах',
+      few: 'Нових повідомлень: $m, у $c чатах',
+      one: 'Нових повідомлень: $m, у $c чаті',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Коли я закриваю вікно';
+
+  @override
+  String get desktopCloseKeep => 'Працювати далі';
+
+  @override
+  String get desktopCloseQuit => 'Закрити Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo лишається в треї, і повідомлення далі надходять.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo закривається. Повідомлення надійдуть, коли ти знову його відкриєш.';
+
+  @override
+  String get desktopStartRowWindows => 'Запускати Kryfo разом із Windows';
 }

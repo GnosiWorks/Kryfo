@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Otwórz Kryfo, żeby zacząć odbierać wiadomości",
   "desktopTrayStillRunning": "Kryfo nadal działa w zasobniku. Zamknij je ikoną w zasobniku.",
   "desktopRunSection": "Na tym komputerze",
-  "desktopTrayRow": "Działaj dalej w zasobniku",
   "desktopTrayHint": "Wiadomości docierają też przy zamkniętym oknie.",
   "desktopTrayOffLine": "Zamknięcie okna zamyka Kryfo.\nWiadomości przyjdą, gdy otworzysz je ponownie.",
   "desktopTrayNoneLine": "Ten pulpit nie ma ikony w zasobniku.\nZamknięcie okna zamyka Kryfo.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "Wszystko działa na tym telefonie, nawet bez internetu. Nic z tego, co słyszysz, nigdzie nie trafia.",
   "voiceHowHereDesk": "Wszystko działa na tym komputerze, nawet bez internetu. Nic z tego, co słyszysz, nigdzie nie trafia.",
   "voiceHowSize": "Model mowy, Whisper, ma około {size}. Dzięki temu rozumie wiele języków bez internetu. Pobiera się raz, tylko przez Wi-Fi, chyba że to zmienisz.",
-  "voiceHowDelete": "Aby go usunąć, stuknij kosz obok pozycji {model}. Gotowe transkrypcje zostaną."
+  "voiceHowDelete": "Aby go usunąć, stuknij kosz obok pozycji {model}. Gotowe transkrypcje zostaną.",
+  "deskCatchUpOne": "{count, plural, one{{n} nowa wiadomość} few{{n} nowe wiadomości} many{{n} nowych wiadomości} other{{n} nowej wiadomości}}",
+  "deskCatchUpMany": "{count, plural, few{Nowe wiadomości: {m}, w {c} czatach} many{Nowe wiadomości: {m}, w {c} czatach} other{Nowe wiadomości: {m}, w {c} czatach}}",
+  "desktopCloseRow": "Gdy zamykam okno",
+  "desktopCloseKeep": "Działa dalej",
+  "desktopCloseQuit": "Zamknij Kryfo",
+  "desktopCloseKeepLine": "Kryfo zostaje w zasobniku, a wiadomości dalej przychodzą.",
+  "desktopCloseQuitLine": "Kryfo się zamyka. Wiadomości przyjdą, gdy otworzysz go ponownie.",
+  "desktopStartRowWindows": "Uruchamiaj Kryfo z Windows"
 }

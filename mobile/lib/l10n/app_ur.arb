@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "پیغامات وصول کرنا شروع کرنے کے لیے Kryfo کھولیں",
   "desktopTrayStillRunning": "Kryfo ابھی ٹرے میں چل رہا ہے۔ ٹرے آئیکن سے بند کریں۔",
   "desktopRunSection": "اس کمپیوٹر پر",
-  "desktopTrayRow": "ٹرے میں چلتا رکھیں",
   "desktopTrayHint": "ونڈو بند ہونے پر بھی پیغامات آتے رہتے ہیں۔",
   "desktopTrayOffLine": "ونڈو بند کرنے سے Kryfo بند ہو جاتا ہے۔\nدوبارہ کھولنے پر پیغامات آتے ہیں۔",
   "desktopTrayNoneLine": "اس ڈیسک ٹاپ میں ٹرے آئیکن نہیں۔\nونڈو بند کرنے سے Kryfo بند ہو جاتا ہے۔",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "سب کچھ اسی فون پر چلتا ہے، انٹرنیٹ نہ ہو تب بھی۔ آپ جو سنتے ہیں وہ کہیں نہیں بھیجا جاتا۔",
   "voiceHowHereDesk": "سب کچھ اسی کمپیوٹر پر چلتا ہے، انٹرنیٹ نہ ہو تب بھی۔ آپ جو سنتے ہیں وہ کہیں نہیں بھیجا جاتا۔",
   "voiceHowSize": "اسپیچ ماڈل Whisper تقریباً {size} کا ہے۔ اسی کی وجہ سے یہ انٹرنیٹ کے بغیر کئی زبانیں سمجھ لیتا ہے۔ یہ ایک بار ڈاؤن لوڈ ہوتا ہے، جب تک آپ نہ بدلیں صرف Wi-Fi پر۔",
-  "voiceHowDelete": "اسے حذف کرنے کے لیے {model} کے ساتھ والے ڈسٹ بن پر ٹیپ کریں۔ پہلے سے بنے ٹرانسکرپٹ رہیں گے۔"
+  "voiceHowDelete": "اسے حذف کرنے کے لیے {model} کے ساتھ والے ڈسٹ بن پر ٹیپ کریں۔ پہلے سے بنے ٹرانسکرپٹ رہیں گے۔",
+  "deskCatchUpOne": "{count, plural, one{{n} نیا میسج} other{{n} نئے میسج}}",
+  "deskCatchUpMany": "{count, plural, other{{c} چیٹس میں {m} نئے میسج}}",
+  "desktopCloseRow": "ونڈو بند کرنے پر",
+  "desktopCloseKeep": "چلتا رہے",
+  "desktopCloseQuit": "Kryfo بند ہو",
+  "desktopCloseKeepLine": "Kryfo ٹرے میں رہتا ہے اور میسج آتے رہتے ہیں۔",
+  "desktopCloseQuitLine": "Kryfo بند ہو جاتا ہے۔ دوبارہ کھولنے پر میسج آتے ہیں۔",
+  "desktopStartRowWindows": "Windows کے ساتھ Kryfo شروع کریں"
 }

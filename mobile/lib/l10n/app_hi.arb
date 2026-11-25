@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "संदेश पाना शुरू करने के लिए Kryfo खोलें",
   "desktopTrayStillRunning": "Kryfo सिस्टम ट्रे में चलता रहता है। बंद करने के लिए ट्रे में उसका आइकन इस्तेमाल करें।",
   "desktopRunSection": "इस कंप्यूटर पर",
-  "desktopTrayRow": "सिस्टम ट्रे में चलता रहे",
   "desktopTrayHint": "विंडो बंद होने पर भी मैसेज आते रहते हैं।",
   "desktopTrayOffLine": "विंडो बंद करने पर Kryfo बंद हो जाता है।\nदोबारा खोलने पर मैसेज आ जाते हैं।",
   "desktopTrayNoneLine": "इस डेस्कटॉप में ट्रे आइकन नहीं है।\nविंडो बंद करने पर Kryfo बंद हो जाता है।",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "सब कुछ इसी फ़ोन पर चलता है, इंटरनेट न हो तब भी। आप जो सुनते हैं, वह कहीं नहीं भेजा जाता।",
   "voiceHowHereDesk": "सब कुछ इसी कंप्यूटर पर चलता है, इंटरनेट न हो तब भी। आप जो सुनते हैं, वह कहीं नहीं भेजा जाता।",
   "voiceHowSize": "स्पीच मॉडल Whisper लगभग {size} का है। इसी से यह बिना इंटरनेट कई भाषाएँ समझ पाता है। यह एक बार डाउनलोड होता है, जब तक आप न बदलें सिर्फ़ Wi-Fi पर।",
-  "voiceHowDelete": "इसे हटाने के लिए {model} के पास बने डस्टबिन पर टैप करें। पहले बने ट्रांसक्रिप्ट बने रहते हैं।"
+  "voiceHowDelete": "इसे हटाने के लिए {model} के पास बने डस्टबिन पर टैप करें। पहले बने ट्रांसक्रिप्ट बने रहते हैं।",
+  "deskCatchUpOne": "{count, plural, one{{n} नया मैसेज} other{{n} नए मैसेज}}",
+  "deskCatchUpMany": "{count, plural, other{{c} चैट में {m} नए मैसेज}}",
+  "desktopCloseRow": "विंडो बंद करने पर",
+  "desktopCloseKeep": "चलता रहे",
+  "desktopCloseQuit": "Kryfo बंद हो",
+  "desktopCloseKeepLine": "Kryfo ट्रे में रहता है और मैसेज आते रहते हैं।",
+  "desktopCloseQuitLine": "Kryfo बंद हो जाता है। दोबारा खोलने पर मैसेज आते हैं।",
+  "desktopStartRowWindows": "Windows के साथ Kryfo शुरू करें"
 }

@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Kryfo را باز کنید تا پیام‌ها برسند",
   "desktopTrayStillRunning": "Kryfo همچنان در سینی سیستم اجرا می‌شود. برای خروج از نماد آن در سینی سیستم استفاده کنید.",
   "desktopRunSection": "روی این رایانه",
-  "desktopTrayRow": "اجرا در سینی سیستم",
   "desktopTrayHint": "پیام‌ها با پنجره‌ی بسته هم می‌رسند.",
   "desktopTrayOffLine": "با بستن پنجره، Kryfo بسته می‌شود.\nپیام‌ها وقتی دوباره بازش کنید می‌رسند.",
   "desktopTrayNoneLine": "این میزکار نماد سینی سیستم ندارد.\nبا بستن پنجره، Kryfo بسته می‌شود.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "همه‌چیز روی همین گوشی انجام می‌شود، حتی بدون اینترنت. چیزی از آنچه می‌شنوید جایی فرستاده نمی‌شود.",
   "voiceHowHereDesk": "همه‌چیز روی همین رایانه انجام می‌شود، حتی بدون اینترنت. چیزی از آنچه می‌شنوید جایی فرستاده نمی‌شود.",
   "voiceHowSize": "مدل گفتار، Whisper، حدود {size} است. همین باعث می‌شود بدون اینترنت زبان‌های زیادی را بفهمد. یک بار دانلود می‌شود، فقط با Wi-Fi مگر اینکه تغییرش دهید.",
-  "voiceHowDelete": "برای حذفش، روی سطل زباله کنار «{model}» بزنید. متن‌هایی که قبلاً ساخته شده‌اند می‌مانند."
+  "voiceHowDelete": "برای حذفش، روی سطل زباله کنار «{model}» بزنید. متن‌هایی که قبلاً ساخته شده‌اند می‌مانند.",
+  "deskCatchUpOne": "{count, plural, one{{n} پیام تازه} other{{n} پیام تازه}}",
+  "deskCatchUpMany": "{count, plural, other{{m} پیام تازه در {c} گفتگو}}",
+  "desktopCloseRow": "وقتی پنجره را می‌بندم",
+  "desktopCloseKeep": "در حال اجرا بماند",
+  "desktopCloseQuit": "بستن Kryfo",
+  "desktopCloseKeepLine": "Kryfo در سینی سیستم می‌ماند و پیام‌ها همچنان می‌رسند.",
+  "desktopCloseQuitLine": "Kryfo بسته می‌شود. وقتی دوباره بازش کنید پیام‌ها می‌رسند.",
+  "desktopStartRowWindows": "اجرای Kryfo همراه با Windows"
 }

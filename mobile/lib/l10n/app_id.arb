@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Buka Kryfo untuk mulai menerima pesan",
   "desktopTrayStillRunning": "Kryfo tetap berjalan di area notifikasi. Untuk keluar, gunakan ikonnya di area notifikasi.",
   "desktopRunSection": "Di komputer ini",
-  "desktopTrayRow": "Tetap berjalan di area notifikasi",
   "desktopTrayHint": "Pesan terus masuk meski jendela ditutup.",
   "desktopTrayOffLine": "Menutup jendela akan menutup Kryfo.\nPesan masuk saat kamu membukanya lagi.",
   "desktopTrayNoneLine": "Desktop ini tidak punya ikon di area notifikasi.\nMenutup jendela akan menutup Kryfo.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "Semuanya berjalan di ponsel ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.",
   "voiceHowHereDesk": "Semuanya berjalan di komputer ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.",
   "voiceHowSize": "Model suara, Whisper, sekitar {size}. Itulah yang membuatnya bisa memahami banyak bahasa tanpa internet. Diunduh sekali, hanya lewat Wi-Fi kecuali kamu mengubahnya.",
-  "voiceHowDelete": "Untuk menghapusnya, ketuk tempat sampah di samping {model}. Transkrip yang sudah dibuat tetap ada."
+  "voiceHowDelete": "Untuk menghapusnya, ketuk tempat sampah di samping {model}. Transkrip yang sudah dibuat tetap ada.",
+  "deskCatchUpOne": "{count, plural, other{{n} pesan baru}}",
+  "deskCatchUpMany": "{count, plural, other{{m} pesan baru di {c} obrolan}}",
+  "desktopCloseRow": "Saat jendela ditutup",
+  "desktopCloseKeep": "Tetap berjalan",
+  "desktopCloseQuit": "Keluar dari Kryfo",
+  "desktopCloseKeepLine": "Kryfo tetap di baki sistem dan pesan terus masuk.",
+  "desktopCloseQuitLine": "Kryfo tertutup. Pesan masuk saat kamu membukanya lagi.",
+  "desktopStartRowWindows": "Jalankan Kryfo bersama Windows"
 }

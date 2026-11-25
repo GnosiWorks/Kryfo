@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Mở Kryfo để bắt đầu nhận tin nhắn",
   "desktopTrayStillRunning": "Kryfo vẫn đang chạy trong khay hệ thống. Để thoát, hãy dùng biểu tượng của nó trong khay.",
   "desktopRunSection": "Trên máy tính này",
-  "desktopTrayRow": "Tiếp tục chạy trong khay hệ thống",
   "desktopTrayHint": "Tin nhắn vẫn đến khi cửa sổ đã đóng.",
   "desktopTrayOffLine": "Đóng cửa sổ thì Kryfo sẽ thoát.\nTin nhắn sẽ đến khi bạn mở lại.",
   "desktopTrayNoneLine": "Màn hình nền này không có biểu tượng khay hệ thống.\nĐóng cửa sổ thì Kryfo sẽ thoát.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "Mọi thứ chạy ngay trên điện thoại này, kể cả khi không có mạng. Những gì bạn nghe không được gửi đi đâu cả.",
   "voiceHowHereDesk": "Mọi thứ chạy ngay trên máy tính này, kể cả khi không có mạng. Những gì bạn nghe không được gửi đi đâu cả.",
   "voiceHowSize": "Mô hình giọng nói Whisper nặng khoảng {size}. Nhờ vậy nó hiểu được nhiều ngôn ngữ mà không cần mạng. Chỉ tải một lần, chỉ qua Wi-Fi trừ khi bạn đổi cài đặt.",
-  "voiceHowDelete": "Để xóa, chạm vào thùng rác cạnh {model}. Các bản chép lời đã tạo vẫn được giữ."
+  "voiceHowDelete": "Để xóa, chạm vào thùng rác cạnh {model}. Các bản chép lời đã tạo vẫn được giữ.",
+  "deskCatchUpOne": "{count, plural, other{{n} tin nhắn mới}}",
+  "deskCatchUpMany": "{count, plural, other{{m} tin nhắn mới trong {c} cuộc trò chuyện}}",
+  "desktopCloseRow": "Khi tôi đóng cửa sổ",
+  "desktopCloseKeep": "Tiếp tục chạy",
+  "desktopCloseQuit": "Thoát Kryfo",
+  "desktopCloseKeepLine": "Kryfo ở lại khay hệ thống và tin nhắn vẫn tiếp tục đến.",
+  "desktopCloseQuitLine": "Kryfo sẽ thoát. Tin nhắn sẽ đến khi bạn mở lại.",
+  "desktopStartRowWindows": "Khởi động Kryfo cùng Windows"
 }

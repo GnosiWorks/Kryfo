@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "မက်ဆေ့ချ် စတင်လက်ခံရန် Kryfo ကို ဖွင့်ပါ",
   "desktopTrayStillRunning": "Kryfo သည် tray တွင် လည်ပတ်နေဆဲ။ tray အိုင်ကွန်မှ ထွက်ပါ။",
   "desktopRunSection": "ဤကွန်ပျူတာပေါ်တွင်",
-  "desktopTrayRow": "tray တွင် ဆက်လည်ပတ်ရန်",
   "desktopTrayHint": "window ပိတ်ထားစဉ် မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။",
   "desktopTrayOffLine": "window ပိတ်လျှင် Kryfo ထွက်မည်။\nပြန်ဖွင့်လျှင် မက်ဆေ့ချ်များ ရောက်မည်။",
   "desktopTrayNoneLine": "ဤ desktop တွင် tray အိုင်ကွန် မရှိပါ။\nwindow ပိတ်လျှင် Kryfo ထွက်မည်။",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "အားလုံးကို ဤဖုန်းပေါ်တွင်သာ လုပ်ဆောင်ပြီး အင်တာနက် မရှိလည်း ရသည်။ သင်ကြားရသည့်အရာ ဘယ်နေရာမှ မပို့ပါ။",
   "voiceHowHereDesk": "အားလုံးကို ဤကွန်ပျူတာပေါ်တွင်သာ လုပ်ဆောင်ပြီး အင်တာနက် မရှိလည်း ရသည်။ သင်ကြားရသည့်အရာ ဘယ်နေရာမှ မပို့ပါ။",
   "voiceHowSize": "စကားပြော မော်ဒယ် Whisper သည် {size} ခန့် ရှိသည်။ ထို့ကြောင့် အင်တာနက်မပါဘဲ ဘာသာစကားများစွာကို နားလည်နိုင်သည်။ တစ်ကြိမ်သာ ဒေါင်းလုဒ်လုပ်ပြီး သင်မပြောင်းလျှင် Wi-Fi ဖြင့်သာ ဖြစ်သည်။",
-  "voiceHowDelete": "ဖျက်ရန် {model} ဘေးရှိ အမှိုက်ပုံးကို နှိပ်ပါ။ ပြုလုပ်ပြီးသား စာသားများ ကျန်ရှိနေမည်။"
+  "voiceHowDelete": "ဖျက်ရန် {model} ဘေးရှိ အမှိုက်ပုံးကို နှိပ်ပါ။ ပြုလုပ်ပြီးသား စာသားများ ကျန်ရှိနေမည်။",
+  "deskCatchUpOne": "{count, plural, other{မက်ဆေ့ချ်အသစ် {n} စောင်}}",
+  "deskCatchUpMany": "{count, plural, other{ချတ် {c} ခုတွင် မက်ဆေ့ချ်အသစ် {m} စောင်}}",
+  "desktopCloseRow": "ဝင်းဒိုး ပိတ်သည့်အခါ",
+  "desktopCloseKeep": "ဆက်လည်ပတ်ရန်",
+  "desktopCloseQuit": "Kryfo ကို ပိတ်ရန်",
+  "desktopCloseKeepLine": "Kryfo သည် ထရေးတွင် ရှိနေပြီး မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။",
+  "desktopCloseQuitLine": "Kryfo ပိတ်သွားမည်။ ပြန်ဖွင့်သည့်အခါ မက်ဆေ့ချ်များ ရောက်လာမည်။",
+  "desktopStartRowWindows": "Windows နှင့်အတူ Kryfo ကို စတင်ရန်"
 }

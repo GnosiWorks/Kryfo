@@ -9769,9 +9769,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get desktopRunSection => 'Trên máy tính này';
 
   @override
-  String get desktopTrayRow => 'Tiếp tục chạy trong khay hệ thống';
-
-  @override
   String get desktopTrayHint => 'Tin nhắn vẫn đến khi cửa sổ đã đóng.';
 
   @override
@@ -12868,4 +12865,42 @@ class AppLocalizationsVi extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'Để xóa, chạm vào thùng rác cạnh $model. Các bản chép lời đã tạo vẫn được giữ.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n tin nhắn mới',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m tin nhắn mới trong $c cuộc trò chuyện',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Khi tôi đóng cửa sổ';
+
+  @override
+  String get desktopCloseKeep => 'Tiếp tục chạy';
+
+  @override
+  String get desktopCloseQuit => 'Thoát Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo ở lại khay hệ thống và tin nhắn vẫn tiếp tục đến.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo sẽ thoát. Tin nhắn sẽ đến khi bạn mở lại.';
+
+  @override
+  String get desktopStartRowWindows => 'Khởi động Kryfo cùng Windows';
 }

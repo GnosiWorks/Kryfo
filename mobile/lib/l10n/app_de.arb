@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Öffne Kryfo, um Nachrichten zu empfangen",
   "desktopTrayStillRunning": "Kryfo läuft im Infobereich weiter. Beenden kannst du es über das Symbol im Infobereich.",
   "desktopRunSection": "Auf diesem Computer",
-  "desktopTrayRow": "Im Infobereich weiterlaufen",
   "desktopTrayHint": "Nachrichten kommen auch bei geschlossenem Fenster an.",
   "desktopTrayOffLine": "Wenn du das Fenster schließt, wird Kryfo beendet.\nNachrichten kommen an, sobald du es wieder öffnest.",
   "desktopTrayNoneLine": "Diese Oberfläche hat kein Symbol im Infobereich.\nWenn du das Fenster schließt, wird Kryfo beendet.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "Alles läuft auf diesem Handy, auch ohne Internet. Nichts, was du hörst, wird irgendwohin gesendet.",
   "voiceHowHereDesk": "Alles läuft auf diesem Computer, auch ohne Internet. Nichts, was du hörst, wird irgendwohin gesendet.",
   "voiceHowSize": "Das Sprachmodell Whisper ist etwa {size} groß. Dadurch versteht es viele Sprachen ohne Internet. Es wird einmal geladen, nur über WLAN, außer du änderst das.",
-  "voiceHowDelete": "Zum Löschen tippe auf den Papierkorb neben {model}. Schon erstellte Transkripte bleiben."
+  "voiceHowDelete": "Zum Löschen tippe auf den Papierkorb neben {model}. Schon erstellte Transkripte bleiben.",
+  "deskCatchUpOne": "{count, plural, =1{{n} neue Nachricht} other{{n} neue Nachrichten}}",
+  "deskCatchUpMany": "{count, plural, other{{m} neue Nachrichten in {c} Chats}}",
+  "desktopCloseRow": "Wenn ich das Fenster schließe",
+  "desktopCloseKeep": "Weiterlaufen",
+  "desktopCloseQuit": "Kryfo beenden",
+  "desktopCloseKeepLine": "Kryfo bleibt im Infobereich und Nachrichten kommen weiter an.",
+  "desktopCloseQuitLine": "Kryfo wird beendet. Nachrichten kommen an, wenn du es wieder öffnest.",
+  "desktopStartRowWindows": "Kryfo mit Windows starten"
 }

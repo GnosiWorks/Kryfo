@@ -13272,10 +13272,6 @@
   "@desktopRunSection": {
     "description": "notifications page on a computer: the section that replaces the phone's delivery modes"
   },
-  "desktopTrayRow": "Keep running in the tray",
-  "@desktopTrayRow": {
-    "description": "switch: closing the window hides kryfo to the tray instead of quitting"
-  },
   "desktopTrayHint": "Messages keep arriving with the window closed.",
   "@desktopTrayHint": {
     "description": "under the tray switch"
@@ -17394,5 +17390,56 @@
         "type": "String"
       }
     }
+  },
+  "deskCatchUpOne": "{count, plural, =1{{n} new message} other{{n} new messages}}",
+  "@deskCatchUpOne": {
+    "description": "computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCatchUpMany": "{count, plural, other{{m} new messages in {c} chats}}",
+  "@deskCatchUpMany": {
+    "description": "computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopCloseRow": "When I close the window",
+  "@desktopCloseRow": {
+    "description": "computer settings row and sheet title: what closing the window does"
+  },
+  "desktopCloseKeep": "Keep running",
+  "@desktopCloseKeep": {
+    "description": "choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value"
+  },
+  "desktopCloseQuit": "Quit Kryfo",
+  "@desktopCloseQuit": {
+    "description": "choice for what closing the window does: Kryfo quits. short, also the row's value"
+  },
+  "desktopCloseKeepLine": "Kryfo stays in the tray and messages keep arriving.",
+  "@desktopCloseKeepLine": {
+    "description": "under Keep running in the close-window sheet"
+  },
+  "desktopCloseQuitLine": "Kryfo closes. Messages arrive when you open it again.",
+  "@desktopCloseQuitLine": {
+    "description": "under Quit Kryfo in the close-window sheet"
+  },
+  "desktopStartRowWindows": "Start Kryfo with Windows",
+  "@desktopStartRowWindows": {
+    "description": "computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows"
   }
 }

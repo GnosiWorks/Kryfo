@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "افتح Kryfo لتبدأ في استقبال الرسائل",
   "desktopTrayStillRunning": "لا يزال Kryfo يعمل في علبة النظام. للخروج استخدم أيقونته في علبة النظام.",
   "desktopRunSection": "على هذا الحاسوب",
-  "desktopTrayRow": "إبقاء التشغيل في علبة النظام",
   "desktopTrayHint": "تظل الرسائل تصل والنافذة مغلقة.",
   "desktopTrayOffLine": "إغلاق النافذة يُنهي Kryfo.\nتصل الرسائل عندما تفتحه من جديد.",
   "desktopTrayNoneLine": "سطح المكتب هذا بلا أيقونة في علبة النظام.\nإغلاق النافذة يُنهي Kryfo.",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "كل شيء يعمل على هذا الهاتف، حتى بلا إنترنت. لا يُرسل شيء مما تسمعه إلى أي مكان.",
   "voiceHowHereDesk": "كل شيء يعمل على هذا الكمبيوتر، حتى بلا إنترنت. لا يُرسل شيء مما تسمعه إلى أي مكان.",
   "voiceHowSize": "نموذج الكلام Whisper حجمه نحو ⁨{size}⁩، وهذا ما يتيح له فهم لغات كثيرة دون إنترنت. يُنزَّل مرة واحدة، عبر Wi-Fi فقط ما لم تغيّر ذلك.",
-  "voiceHowDelete": "لحذفه، اضغط على سلة المهملات بجانب «{model}». تبقى النصوص التي أُنشئت من قبل."
+  "voiceHowDelete": "لحذفه، اضغط على سلة المهملات بجانب «{model}». تبقى النصوص التي أُنشئت من قبل.",
+  "deskCatchUpOne": "{count, plural, zero{⁨{n}⁩ رسالة جديدة} one{رسالة جديدة واحدة} two{رسالتان جديدتان} few{⁨{n}⁩ رسائل جديدة} many{⁨{n}⁩ رسالة جديدة} other{⁨{n}⁩ رسالة جديدة}}",
+  "deskCatchUpMany": "{count, plural, two{⁨{m}⁩ رسالة جديدة في محادثتين} few{⁨{m}⁩ رسالة جديدة في ⁨{c}⁩ محادثات} many{⁨{m}⁩ رسالة جديدة في ⁨{c}⁩ محادثة} other{⁨{m}⁩ رسالة جديدة في ⁨{c}⁩ محادثة}}",
+  "desktopCloseRow": "عند إغلاق النافذة",
+  "desktopCloseKeep": "يستمر في العمل",
+  "desktopCloseQuit": "إنهاء Kryfo",
+  "desktopCloseKeepLine": "يبقى Kryfo في شريط النظام وتستمر الرسائل في الوصول.",
+  "desktopCloseQuitLine": "يُغلق Kryfo. تصل الرسائل عند فتحه مجددًا.",
+  "desktopStartRowWindows": "تشغيل Kryfo مع Windows"
 }

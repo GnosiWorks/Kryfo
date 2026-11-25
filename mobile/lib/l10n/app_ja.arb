@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "Kryfoを開くとメッセージの受信が始まります",
   "desktopTrayStillRunning": "Kryfoはトレイで実行中です。終了はトレイアイコンから行えます。",
   "desktopRunSection": "このパソコン",
-  "desktopTrayRow": "トレイで実行を続ける",
   "desktopTrayHint": "ウィンドウを閉じてもメッセージは届き続けます。",
   "desktopTrayOffLine": "ウィンドウを閉じるとKryfoは終了します。\nメッセージはもう一度開いたときに届きます。",
   "desktopTrayNoneLine": "このデスクトップにはトレイアイコンがありません。\nウィンドウを閉じるとKryfoは終了します。",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "すべてこのスマホの中で動き、ネットがなくても使えます。聞いた内容がどこかに送られることはありません。",
   "voiceHowHereDesk": "すべてこのパソコンの中で動き、ネットがなくても使えます。聞いた内容がどこかに送られることはありません。",
   "voiceHowSize": "音声モデル Whisper は約{size}です。そのおかげで、ネットなしで多くの言語を聞き取れます。ダウンロードは一度だけで、設定を変えない限り Wi-Fi のときだけです。",
-  "voiceHowDelete": "削除するには、「{model}」の横にあるごみ箱をタップします。作成済みの文字起こしは残ります。"
+  "voiceHowDelete": "削除するには、「{model}」の横にあるごみ箱をタップします。作成済みの文字起こしは残ります。",
+  "deskCatchUpOne": "{count, plural, other{新しいメッセージが{n}件}}",
+  "deskCatchUpMany": "{count, plural, other{{c}件のチャットに新しいメッセージが{m}件}}",
+  "desktopCloseRow": "ウィンドウを閉じたとき",
+  "desktopCloseKeep": "実行を続ける",
+  "desktopCloseQuit": "Kryfoを終了",
+  "desktopCloseKeepLine": "Kryfoはトレイに残り、メッセージは届き続けます。",
+  "desktopCloseQuitLine": "Kryfoは終了します。もう一度開くとメッセージが届きます。",
+  "desktopStartRowWindows": "Windowsと一緒にKryfoを起動"
 }

@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "打开 Kryfo 即可开始接收消息",
   "desktopTrayStillRunning": "Kryfo 仍在系统托盘中运行。要退出，请使用托盘图标。",
   "desktopRunSection": "在这台电脑上",
-  "desktopTrayRow": "在系统托盘中保持运行",
   "desktopTrayHint": "关闭窗口后，消息照常到达。",
   "desktopTrayOffLine": "关闭窗口会退出 Kryfo。\n再次打开时，消息就会到达。",
   "desktopTrayNoneLine": "这个桌面没有托盘图标。\n关闭窗口会退出 Kryfo。",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "一切都在这部手机上完成，没有网络也行。你听到的内容不会被发送到任何地方。",
   "voiceHowHereDesk": "一切都在这台电脑上完成，没有网络也行。你听到的内容不会被发送到任何地方。",
   "voiceHowSize": "语音模型 Whisper 约 {size}，正因如此它才能离线听懂多种语言。只需下载一次，除非你更改设置，否则仅在 Wi-Fi 下下载。",
-  "voiceHowDelete": "要删除它，请点“{model}”旁边的垃圾桶。已生成的文字会保留。"
+  "voiceHowDelete": "要删除它，请点“{model}”旁边的垃圾桶。已生成的文字会保留。",
+  "deskCatchUpOne": "{count, plural, other{{n} 条新消息}}",
+  "deskCatchUpMany": "{count, plural, other{{c} 个聊天中有 {m} 条新消息}}",
+  "desktopCloseRow": "关闭窗口时",
+  "desktopCloseKeep": "保持运行",
+  "desktopCloseQuit": "退出 Kryfo",
+  "desktopCloseKeepLine": "Kryfo 留在托盘中，消息会继续送达。",
+  "desktopCloseQuitLine": "Kryfo 会退出。再次打开时消息会送达。",
+  "desktopStartRowWindows": "随 Windows 启动 Kryfo"
 }

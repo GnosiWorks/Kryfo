@@ -9824,9 +9824,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get desktopRunSection => 'En este ordenador';
 
   @override
-  String get desktopTrayRow => 'Seguir abierto en la bandeja del sistema';
-
-  @override
   String get desktopTrayHint => 'Los mensajes siguen llegando con la ventana cerrada.';
 
   @override
@@ -12943,4 +12940,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'Para borrarlo, toca la papelera junto a $model. Las transcripciones ya hechas se quedan.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n mensajes nuevos',
+      one: '$n mensaje nuevo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m mensajes nuevos en $c chats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Al cerrar la ventana';
+
+  @override
+  String get desktopCloseKeep => 'Seguir en marcha';
+
+  @override
+  String get desktopCloseQuit => 'Salir de Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo se queda en la bandeja y los mensajes siguen llegando.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo se cierra. Los mensajes llegan cuando lo vuelves a abrir.';
+
+  @override
+  String get desktopStartRowWindows => 'Iniciar Kryfo con Windows';
 }

@@ -413,6 +413,33 @@ void main() {
       });
     });
 
+    test('the first open turns the start on, once', () async {
+      final kv = _Kv(), place = _Place();
+      final run = _run(kv, _Tray(), place);
+      await run.begin();
+      expect(place.asked, [true]);
+      expect(run.start, StartAnswer.on);
+      // turned off by hand: the next open leaves it off
+      await run.setStart(false);
+      final again = _run(kv, _Tray(), place);
+      await again.begin();
+      expect(place.asked, [true, false]);
+      expect(again.start, StartAnswer.off);
+    });
+
+    test('a computer that kept something from before is not changed', () async {
+      final kv = _Kv()..m[runEntry] = jsonEncode({'hinted': true});
+      final place = _Place();
+      await _run(kv, _Tray(), place).begin();
+      expect(place.asked, isEmpty);
+    });
+
+    test('one windows holds off stays as windows has it', () async {
+      final place = _Place()..now = StartAnswer.heldOff;
+      await _run(_Kv(), _Tray(), place).begin();
+      expect(place.asked, isEmpty);
+    });
+
     test('every place is mended once the vault opens', () async {
       final place = _Place();
       await _run(_Kv(), _Tray(), place).begin();
@@ -584,17 +611,37 @@ void main() {
         expect(find.text(_word(k)), findsNothing, reason: k);
       }
       expect(find.text(l10n.desktopRunSection), findsOneWidget);
-      expect(find.text(l10n.desktopTrayRow), findsOneWidget);
+      expect(find.text(l10n.desktopCloseRow), findsOneWidget);
+      expect(find.text(l10n.desktopCloseKeep), findsOneWidget);
       expect(find.text(l10n.desktopTrayHint), findsOneWidget);
       expect(find.text(l10n.desktopStartRow), findsOneWidget);
       expect(find.text(l10n.notificationsEachShows), findsOneWidget);
       expect(find.text(l10n.desktopTrayOffLine), findsNothing);
 
-      await t.tap(find.text(l10n.desktopTrayRow));
+      // closing the window: keep running or quit, from a sheet
+      await t.tap(find.text(l10n.desktopCloseRow));
+      await _settle(t);
+      expect(find.text(l10n.desktopCloseKeepLine), findsOneWidget);
+      expect(find.text(l10n.desktopCloseQuitLine), findsOneWidget);
+      expect(tray.calls, isEmpty);
+      await t.tap(find.byKey(const ValueKey('close-quit')));
       await _settle(t);
       expect(tray.calls, ['hide']);
       expect(run.trayOn, isFalse);
+      expect(find.text(l10n.desktopCloseQuit), findsOneWidget);
+      expect(find.text(l10n.desktopTrayHint), findsNothing);
       expect(find.text(l10n.desktopTrayOffLine), findsOneWidget);
+      // and back: the same sheet, the other way
+      await t.tap(find.text(l10n.desktopCloseRow));
+      await _settle(t);
+      await t.tap(find.byKey(const ValueKey('close-keep')));
+      await _settle(t);
+      expect(run.trayOn, isTrue);
+      expect(tray.calls.last, isNot('hide'));
+      await t.tap(find.text(l10n.desktopCloseRow));
+      await _settle(t);
+      await t.tap(find.byKey(const ValueKey('close-quit')));
+      await _settle(t);
 
       await t.tap(find.text(l10n.desktopStartRow));
       await _settle(t);
@@ -692,7 +739,7 @@ void main() {
         expect(find.text(_word(k)), findsWidgets, reason: k);
       }
       expect(find.text(l10n.desktopRunSection), findsNothing);
-      expect(find.text(l10n.desktopTrayRow), findsNothing);
+      expect(find.text(l10n.desktopCloseRow), findsNothing);
       expect(find.text(l10n.notificationsDeskSound), findsNothing);
       await t.pumpWidget(const SizedBox());
     });
@@ -835,7 +882,12 @@ void main() {
         for (final k in keys) '${k}Desk',
         'bridgesThisNetworkWantsADesk',
         'desktopRunSection',
-        'desktopTrayRow',
+        'desktopCloseRow',
+        'desktopCloseKeep',
+        'desktopCloseQuit',
+        'desktopCloseKeepLine',
+        'desktopCloseQuitLine',
+        'desktopStartRowWindows',
         'desktopTrayHint',
         'desktopTrayOffLine',
         'desktopTrayNoneLine',

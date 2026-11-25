@@ -9823,9 +9823,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get desktopRunSection => 'Sur cet ordinateur';
 
   @override
-  String get desktopTrayRow => 'Rester actif dans la zone de notification';
-
-  @override
   String get desktopTrayHint => 'Les messages continuent d’arriver fenêtre fermée.';
 
   @override
@@ -12942,4 +12939,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'Pour le supprimer, touchez la corbeille à côté de $model. Les transcriptions déjà faites restent.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n nouveaux messages',
+      one: '$n nouveau message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m nouveaux messages dans $c discussions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'Quand je ferme la fenêtre';
+
+  @override
+  String get desktopCloseKeep => 'Continuer en arrière-plan';
+
+  @override
+  String get desktopCloseQuit => 'Quitter Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo reste dans la zone de notification et les messages continuent d’arriver.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo se ferme. Les messages arrivent quand vous le rouvrez.';
+
+  @override
+  String get desktopStartRowWindows => 'Lancer Kryfo avec Windows';
 }

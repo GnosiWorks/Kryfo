@@ -9821,9 +9821,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get desktopRunSection => 'اس کمپیوٹر پر';
 
   @override
-  String get desktopTrayRow => 'ٹرے میں چلتا رکھیں';
-
-  @override
   String get desktopTrayHint => 'ونڈو بند ہونے پر بھی پیغامات آتے رہتے ہیں۔';
 
   @override
@@ -12940,4 +12937,43 @@ class AppLocalizationsUr extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'اسے حذف کرنے کے لیے $model کے ساتھ والے ڈسٹ بن پر ٹیپ کریں۔ پہلے سے بنے ٹرانسکرپٹ رہیں گے۔';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n نئے میسج',
+      one: '$n نیا میسج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c چیٹس میں $m نئے میسج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'ونڈو بند کرنے پر';
+
+  @override
+  String get desktopCloseKeep => 'چلتا رہے';
+
+  @override
+  String get desktopCloseQuit => 'Kryfo بند ہو';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo ٹرے میں رہتا ہے اور میسج آتے رہتے ہیں۔';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo بند ہو جاتا ہے۔ دوبارہ کھولنے پر میسج آتے ہیں۔';
+
+  @override
+  String get desktopStartRowWindows => 'Windows کے ساتھ Kryfo شروع کریں';
 }

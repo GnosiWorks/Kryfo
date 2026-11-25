@@ -10040,9 +10040,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get desktopRunSection => 'على هذا الحاسوب';
 
   @override
-  String get desktopTrayRow => 'إبقاء التشغيل في علبة النظام';
-
-  @override
   String get desktopTrayHint => 'تظل الرسائل تصل والنافذة مغلقة.';
 
   @override
@@ -13198,4 +13195,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String voiceHowDelete(String model) {
     return 'لحذفه، اضغط على سلة المهملات بجانب «$model». تبقى النصوص التي أُنشئت من قبل.';
   }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '⁨$n⁩ رسالة جديدة',
+      many: '⁨$n⁩ رسالة جديدة',
+      few: '⁨$n⁩ رسائل جديدة',
+      two: 'رسالتان جديدتان',
+      one: 'رسالة جديدة واحدة',
+      zero: '⁨$n⁩ رسالة جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثة',
+      many: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثة',
+      few: '⁨$m⁩ رسالة جديدة في ⁨$c⁩ محادثات',
+      two: '⁨$m⁩ رسالة جديدة في محادثتين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'عند إغلاق النافذة';
+
+  @override
+  String get desktopCloseKeep => 'يستمر في العمل';
+
+  @override
+  String get desktopCloseQuit => 'إنهاء Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'يبقى Kryfo في شريط النظام وتستمر الرسائل في الوصول.';
+
+  @override
+  String get desktopCloseQuitLine => 'يُغلق Kryfo. تصل الرسائل عند فتحه مجددًا.';
+
+  @override
+  String get desktopStartRowWindows => 'تشغيل Kryfo مع Windows';
 }

@@ -2798,7 +2798,6 @@
   "desktopTrayLockedTip": "መልእክቶችን መቀበል ለመጀመር Kryfoን ይክፈቱ",
   "desktopTrayStillRunning": "Kryfo አሁንም በtray ውስጥ እየሠራ ነው። ከtray አዶው ይውጡ።",
   "desktopRunSection": "በዚህ ኮምፒውተር ላይ",
-  "desktopTrayRow": "በtray ውስጥ መሥራቱን ይቀጥል",
   "desktopTrayHint": "መስኮቱ ተዘግቶ እያለም መልእክቶች መድረሳቸውን ይቀጥላሉ።",
   "desktopTrayOffLine": "መስኮቱን መዝጋት ከKryfo ያስወጣል።\nእንደገና ሲከፍቱት መልእክቶች ይደርሳሉ።",
   "desktopTrayNoneLine": "ይህ ዴስክቶፕ የtray አዶ የለውም።\nመስኮቱን መዝጋት ከKryfo ያስወጣል።",
@@ -3687,5 +3686,13 @@
   "voiceHowHere": "ሁሉም ነገር በዚህ ስልክ ላይ ይሰራል፣ ኢንተርኔት ባይኖርም። የሚሰሙት ምንም ነገር ወደየትም አይላክም።",
   "voiceHowHereDesk": "ሁሉም ነገር በዚህ ኮምፒውተር ላይ ይሰራል፣ ኢንተርኔት ባይኖርም። የሚሰሙት ምንም ነገር ወደየትም አይላክም።",
   "voiceHowSize": "የንግግር ሞዴሉ Whisper በግምት {size} ነው። ብዙ ቋንቋዎችን ያለ ኢንተርኔት እንዲረዳ የሚያስችለው ይህ ነው። አንድ ጊዜ ይወርዳል፣ ካልቀየሩት በስተቀር በWi-Fi ብቻ።",
-  "voiceHowDelete": "ለማጥፋት ከ{model} አጠገብ ያለውን የቆሻሻ መጣያ ይንኩ። አስቀድመው የተሰሩ ግልባጮች ይቆያሉ።"
+  "voiceHowDelete": "ለማጥፋት ከ{model} አጠገብ ያለውን የቆሻሻ መጣያ ይንኩ። አስቀድመው የተሰሩ ግልባጮች ይቆያሉ።",
+  "deskCatchUpOne": "{count, plural, one{{n} አዲስ መልዕክት} other{{n} አዲስ መልዕክቶች}}",
+  "deskCatchUpMany": "{count, plural, other{በ{c} ውይይቶች ውስጥ {m} አዲስ መልዕክቶች}}",
+  "desktopCloseRow": "መስኮቱን ስዘጋ",
+  "desktopCloseKeep": "መስራቱን ቀጥል",
+  "desktopCloseQuit": "Kryfoን ዝጋ",
+  "desktopCloseKeepLine": "Kryfo በትሬይ ውስጥ ይቆያል፣ መልዕክቶችም መምጣታቸውን ይቀጥላሉ።",
+  "desktopCloseQuitLine": "Kryfo ይዘጋል። እንደገና ሲከፍቱት መልዕክቶች ይደርሳሉ።",
+  "desktopStartRowWindows": "Kryfoን ከWindows ጋር አስጀምር"
 }

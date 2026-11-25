@@ -127,6 +127,21 @@ mixin _ChatSettingRows {
     );
   }
 
+  /// a chat's unread count, by its notification payload: a group's starts
+  /// with 'group:'
+  Future<int> unreadIn(String chat) async {
+    final db = await open();
+    final group = chat.startsWith('group:');
+    final rows = await db.query(
+      group ? 'groups' : 'contacts',
+      columns: ['unread'],
+      where: group ? 'group_id = ?' : 'halo_id = ?',
+      whereArgs: [group ? chat.substring(6) : chat],
+      limit: 1,
+    );
+    return rows.isEmpty ? 0 : (rows.first['unread'] as int? ?? 0);
+  }
+
   Future<void> clearUnread(String peerId) async {
     final db = await open();
     await db.update(
