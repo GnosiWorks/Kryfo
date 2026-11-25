@@ -124,6 +124,7 @@ void _bootDeviceReceive(DeviceState ds, DeviceSend send) {
     me: _devMeOf,
     contact: _devContactByKey,
     blockedChat: _devBlockedByKey,
+    apart: (ident, identity) => _devApartOf(live, ident, identity),
     phone: _devPhoneSend,
     sign: (ident, body) async {
       final ss = await signalOfIdent(ident);

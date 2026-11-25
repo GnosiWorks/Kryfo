@@ -447,6 +447,86 @@ void main() {
     expect(await ss.signedPreKeyStore.contains(1), isFalse);
   });
 
+  test('after a restore, the invite the registry holds for my handle is a '
+      'newer one of mine only when it is signed by me, known to no row here '
+      'and not older than my main invite', () async {
+    final keys = testKeyPair();
+    // the file: its main invite and a retired one from before
+    final fileDb = MemDb();
+    final file = await testStore(db: fileDb, keys: keys);
+    final older = (await keepInvites(
+      fileDb,
+      file,
+      fcPkOf: _fcPkOf,
+      face: _face,
+      nowMs: _now,
+    )).made!;
+    final main = (await keepInvites(
+      fileDb,
+      file,
+      fcPkOf: _fcPkOf,
+      face: _face,
+      nowMs: _now + kMainReissueHours * _hour,
+    )).made!;
+    // the phone it was made on, after it: a reset made a new one
+    final laterDb = MemDb();
+    final later = await testStore(db: laterDb, keys: keys);
+    final newer = (await resetMainInvite(
+      laterDb,
+      later,
+      fcPkOf: _fcPkOf,
+      face: _face,
+      nowMs: _now + kMainReissueHours * _hour + _day,
+    )).made!;
+    // an invite of mine reset away before the file was made
+    final goneDb = MemDb();
+    final gone = await testStore(db: goneDb, keys: keys);
+    final before = (await keepInvites(
+      goneDb,
+      gone,
+      fcPkOf: _fcPkOf,
+      face: _face,
+      nowMs: _now - _day,
+    )).made!;
+    // someone else's
+    final otherDb = MemDb();
+    final other = await testStore(db: otherDb);
+    final theirs = (await keepInvites(
+      otherDb,
+      other,
+      fcPkOf: _fcPkOf,
+      face: _face,
+      nowMs: _now + kMainReissueHours * _hour + _day,
+    )).made!;
+    Future<bool> newerOf(InviteRow r, {int? landed}) =>
+        newerInviteOfMine(fileDb, file, inviteLink(r.link), landedMs: landed);
+    expect(await newerOf(newer), isTrue);
+    expect(await newerOf(main), isFalse);
+    expect(await newerOf(older), isFalse, reason: 'a retired row is mine');
+    expect(await newerOf(before), isFalse, reason: 'older than the file');
+    expect(await newerOf(theirs), isFalse);
+    expect(
+      await newerInviteOfMine(fileDb, file, 'kryfo://share?v=4&i=AA'),
+      isFalse,
+    );
+    expect(await newerInviteOfMine(fileDb, file, 'garbage'), isFalse);
+    // the restored phone's upkeep makes a main invite of its own before the
+    // registry is asked: the file's are what count
+    final landed = _now + kMainReissueHours * _hour + 2 * _day;
+    await keepInvites(
+      fileDb,
+      file,
+      fcPkOf: _fcPkOf,
+      face: _face,
+      nowMs: landed + kMainReissueHours * _hour,
+    );
+    final since = (await currentMainInvite(fileDb, kMainIdent))!;
+    expect(since.issued, greaterThan(newer.issued));
+    expect(await newerOf(newer), isFalse, reason: 'without the landing time');
+    expect(await newerOf(newer, landed: landed), isTrue);
+    expect(await newerOf(before, landed: landed), isFalse);
+  });
+
   test('the developer\'s main invite is made once and never replaced or '
       'dropped; one made and lost is not made again', () async {
     final made = (await keepInvites(

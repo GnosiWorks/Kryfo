@@ -48,8 +48,7 @@ import 'package:kryfo/main.dart'
         deviceReceiveForTest,
         deviceSendForTest,
         deviceStateForTest,
-        devAddedForTest,
-        devForgetForTest,
+        devDeleteForTest,
         devMineOf,
         bootDevices,
         deviceReceive,
@@ -1358,9 +1357,9 @@ void main() {
     expect(await pushNow(w), isEmpty);
   });
 
-  test('a contact I deleted gets no removal and no list: one owed a removal '
-      'gets nothing more, the delete itself sends nothing, and a request\'s '
-      'list waits for the accept', () async {
+  test('a contact I deleted gets my removal on their phone alone, only my '
+      'list, until their phone holds it; the delete sends nothing, a request '
+      'never gets one, and a list waits for the accept', () async {
     if (skip()) return;
     final w = await phone();
     final carolStore = await testStore();
@@ -1377,15 +1376,30 @@ void main() {
       'caps': 'dv,pq,ty',
       'accepted': 1,
     });
+    // a request I declined: never a contact, never sent my list
+    final dave = devHex((await testStore()).identity.public);
+    await w.db.insert('contacts', {
+      'halo_id': 'dave-low-moon',
+      'onion': '',
+      'xpub': dave.substring(2),
+      'first_seen': 0,
+      'last_seen': 0,
+      'ident': kMainIdent,
+      'ikey': dave,
+      'caps': 'dv,pq,ty',
+      'accepted': 0,
+      'archived': 1,
+    });
     // a mark an earlier build left at a delete brings no one back
     await w.db.insert('dev_marks', {
       'ident': kMainIdent,
-      'peer': carol,
+      'peer': dave,
       'kind': 'deleted_reader',
       'key': '',
       'at': w.clock,
     });
     await w.unlink.remove(['u4'], why: kGoneRemoved);
+    final v = listVersionOf(await currentList(w));
     Future<Set<String>> owed() async => {
       for (final r in await w.db.query('dev_pushes')) r['peer'] as String,
     };
@@ -1401,7 +1415,7 @@ void main() {
     });
     await w.settle();
     final wired = w.wire.sent.length;
-    await devForgetForTest(carolId);
+    await devDeleteForTest(carolId);
     await w.db.update(
       'contacts',
       {'accepted': 0, 'archived': 1},
@@ -1409,40 +1423,66 @@ void main() {
       whereArgs: [carolId],
     );
     expect(w.wire.sent, hasLength(wired));
-    // no mark of her is written, and none is left
-    expect(
-      await w.count('SELECT COUNT(*) FROM dev_marks WHERE peer = ?', [carol]),
-      0,
-    );
-    expect(await owed(), {w.bob});
-    // the send loop, with whom each phone's copy went to
+    expect(await owed(), {w.bob, carol});
+    DevContact carolOf(String id) =>
+        (peer: carolId, identity: id, devices: true, phoneClassic: false);
+    // the send loop, with whom each phone's copy went to: a current contact
+    // as the app's lookup finds one, accepted and not blocked
+    final frames = <String, String>{};
     Future<List<String>> pushTo() async {
       final to = <String>[];
       await w.send.pushes(
-        contact: (_, id) async => (
-          me: meOf(w),
-          c: id == w.bob
-              ? bobOf(w)
-              : (
-                  peer: carolId,
-                  identity: id,
-                  devices: true,
-                  phoneClassic: false,
-                ),
-        ),
+        contact: (_, id) async {
+          if (id == w.bob) return (me: meOf(w), c: bobOf(w));
+          final r = await w.db.query(
+            'contacts',
+            where: 'ikey = ? AND accepted = 1 AND blocked = 0',
+            whereArgs: [id],
+          );
+          return r.isEmpty ? null : (me: meOf(w), c: carolOf(id));
+        },
+        apart: (_, id) async => (me: meOf(w), c: carolOf(id)),
         phone: (_, _) =>
             (measure: (f) async => f.length, seal: (f, _) async => f),
-        send: (_, c, _) async {
+        send: (_, c, f) async {
           to.add(c.peer);
+          frames[c.peer] = f;
           return true;
         },
       );
       return to;
     }
 
-    expect(await pushTo(), [bobPeer]);
+    expect(await pushTo(), unorderedEquals([bobPeer, carolId]));
+    expect(_json(frames[carolId]!).keys.toSet(), {'u', 'dl'});
+    // her phone says it holds it: nothing of her is owed or kept
+    final r = DeviceReceive(
+      state: w.ds,
+      db: () async => w.db,
+      sessions: (_) async => w.anaDs,
+      send: w.send,
+      listener: w.listen,
+      open: deviceOpenAt,
+      me: (_) async => meOf(w),
+      contact: (_, _) async => null,
+      apart: (_, id) async => (me: meOf(w), c: carolOf(id)),
+      phone: (_, _, _) async => false,
+      sign: (_, body) async =>
+          shim!.sign(w.anaId, LsSigContext.deviceList, body),
+      clock: () => w.clock,
+    );
+    await r.takePhone(
+      kMainIdent,
+      carol,
+      _frame({'dy': v}),
+      SessionRemote.opened(carolStore.identity.public),
+    );
     expect(await owed(), {w.bob});
-    // the next change of my list: bob alone
+    expect(
+      await w.count('SELECT COUNT(*) FROM dev_marks WHERE peer = ?', [carol]),
+      0,
+    );
+    // the next change of my list: bob alone, never the request
     await w.send.listsChanged([
       (ident: kMainIdent, version: 9000, added: const [], removed: true),
       (ident: kMainIdent, version: 9001, added: const [7], removed: false),
@@ -1485,43 +1525,66 @@ void main() {
       )).map((r) => (r['kind'], r['sent_at'])).toList(),
       [('add', 0)],
     );
-    // deleted again, then added back: my list as it is now goes to her at
-    // once, so her phone stops copying to a device I removed meanwhile
-    await devForgetForTest(carolId);
-    expect(await owed(), isNot(contains(carol)));
-    await w.db.update(
-      'contacts',
-      {'accepted': 1, 'archived': 0},
-      where: 'halo_id = ?',
-      whereArgs: [carolId],
+  });
+
+  test('a contact I blocked gets my removal on their phone alone, only my '
+      'list; their answer ends it', () async {
+    if (skip()) return;
+    final w = await phone();
+    final b = withBob(w);
+    await w.db.update('contacts', {'blocked': 1});
+    await w.unlink.remove(['u4'], why: kGoneRemoved);
+    final v = listVersionOf(await currentList(w));
+    final sent = <String>[];
+    await w.send.pushes(
+      contact: (_, _) async => null,
+      apart: (_, id) async => id == w.bob ? (me: meOf(w), c: bobOf(w)) : null,
+      phone: (_, _) =>
+          (measure: (f) async => f.length, seal: (f, _) async => f),
+      send: (_, _, f) async {
+        sent.add(f);
+        return true;
+      },
     );
-    await devAddedForTest(carolId);
-    final mine = await w.db.query(
-      'dev_lists',
-      columns: ['version'],
-      where: "ident = ? AND owner = 'me'",
-      whereArgs: [kMainIdent],
-    );
+    expect(sent, hasLength(1));
+    expect(_json(sent.single).keys.toSet(), {'u', 'dl'});
+    // no copy waits for any device of his
     expect(
-      (await w.db.query(
-        'dev_pushes',
-        columns: ['kind', 'version'],
-        where: 'peer = ?',
-        whereArgs: [carol],
-      )).map((r) => (r['kind'], r['version'])).toList(),
-      [('add', mine.single['version'])],
+      await w.count('SELECT COUNT(*) FROM dev_out WHERE peer = ?', [w.bob]),
+      0,
     );
-    // it goes once her phone is heard again
-    w.clock += _day;
-    expect(await pushTo(), isNot(contains(carolId)));
-    await w.ds.session(w.db, 'opened', {
-      'ident': kMainIdent,
-      'identity': carol,
-      'device': 1,
-      'pq': true,
-    }, SessionRemote.opened(carolStore.identity.public));
-    w.clock += _day;
-    expect(await pushTo(), contains(carolId));
+    final r = DeviceReceive(
+      state: w.ds,
+      db: () async => w.db,
+      sessions: (_) async => w.anaDs,
+      send: w.send,
+      listener: w.listen,
+      open: deviceOpenAt,
+      me: (_) async => meOf(w),
+      contact: (_, _) async => null,
+      apart: (_, id) async => (me: meOf(w), c: bobOf(w)),
+      phone: (_, _, f) async {
+        b.toBob.add(f);
+        return true;
+      },
+      sign: (_, body) async =>
+          shim!.sign(w.anaId, LsSigContext.deviceList, body),
+      clock: () => w.clock,
+    );
+    // his list, an ask and his answer: only the answer is taken, and
+    // nothing goes back
+    await r.takePhone(
+      kMainIdent,
+      w.bob,
+      _frame({
+        'dy': v,
+        'dq': [5],
+        'dw': 1,
+      }),
+      w.bobRemote,
+    );
+    expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 0);
+    expect(b.toBob, isEmpty);
   });
 
   // what a restore leaves of bob's devices once [cut] ran on the store that

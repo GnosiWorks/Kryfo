@@ -224,6 +224,10 @@ class HandleClaimer extends ChangeNotifier {
       // same invite the qr code carries, so the registry only holds what is
       // already public. on a first start it waits for the onion: the registry
       // takes no invite without one
+      // after a restore the registry is asked first: an older invite is
+      // never claimed over a newer one
+      final held = sessionQuiet ? null : await appState.handleRestoreChecked(h);
+      if (held != null) return held;
       final uri = sessionQuiet ? null : await claimInvite();
       final r = sessionQuiet
           ? await unreachedLater(_unreached)

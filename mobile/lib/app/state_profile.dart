@@ -369,6 +369,22 @@ extension AppStateProfile on AppState {
     }
     // never on the developer's own phone, whose card every install pins
     if (_devIdentity) return;
+    await _resetInviteParts();
+    // the new invite goes to the registry now, after any claim already on
+    // its way and a second apart from it, and again later if this one gets
+    // no answer
+    _repointTimer?.cancel();
+    _repoint
+      ..reset()
+      ..going();
+    await _repointHandle();
+    notifyListeners();
+  }
+
+  // "reset my link" without the repoint: the v4 main invite, the v3 card's
+  // keys and its address. [counterTo]: the address goes at least that far,
+  // past every one a reset after a restored file may have used
+  Future<void> _resetInviteParts({int? counterTo}) async {
     // nothing moves before signal is ready: the v4 link would stay as it was
     await _signalReadyForReset();
     // what was kept goes in now if it can: nothing opens it after this
@@ -382,18 +398,76 @@ extension AppStateProfile on AppState {
       // address leaves every old link able to open a session and dial the
       // onion directly
       await signalSession.rotateInvitePreKey();
-      _fcCounter++;
+      _fcCounter = max(_fcCounter + 1, counterTo ?? 0);
       await secureStore.write(key: 'fc_counter', value: '$_fcCounter');
       unawaited(_listenFirstContact());
     }
-    // the new invite goes to the registry now, after any claim already on
-    // its way and a second apart from it, and again later if this one gets
-    // no answer
-    _repointTimer?.cancel();
-    _repoint
-      ..reset()
-      ..going();
-    await _repointHandle();
+  }
+
+  // after a restore: the registry's invite for my handle is one of mine made
+  // after the file (newerInviteOfMine, or a v3 address of mine past the
+  // counter restored)
+  // null when it cannot be told now (counter or signal not ready): no claim
+  // goes then, and it is asked again
+  Future<bool?> _newerInviteOfMine(String invite, int landed) async {
+    if (sessionQuiet || _devIdentity) return false;
+    if (_fcUnread || !signalSession.ready) return null;
+    if (_v3Past(invite) != null) return true;
+    try {
+      return await newerInviteOfMine(
+        await live.open(),
+        signalSession,
+        invite,
+        // 1: the file's time is not known, the main invite here counts
+        landedMs: landed > 1 ? landed : null,
+      );
+    } catch (e) {
+      dlog('restore: the registry\'s invite not read (${e.runtimeType})');
+      return null;
+    }
+  }
+
+  /// a claim the handle screen makes waits for the restore's check too
+  Future<String?> handleRestoreChecked(String h) =>
+      _handleRepoint.restoreChecked(h);
+
+  int? _v3Past(String invite) => v3CounterOf(
+    invite,
+    myId: myId,
+    fcAt: (c) => engine.firstContactPk(kMainIdent, c),
+    from: _fcCounter,
+  );
+
+  // a reset after a restore brings back nothing older than the registry's:
+  // a v3 one's counter is known, a v4 one's is not, so the address jumps
+  Future<void> _renewAfterRestore(String invite) async {
+    final c = _v3Past(invite);
+    await _resetInviteParts(
+      counterTo: c != null ? c + 1 : _fcCounter + kRestoreCounterJump,
+    );
+    dlog('restore: the link reset, the registry held a newer one');
     notifyListeners();
+  }
+
+  /// the first start after a restore of a file older than a reset on this
+  /// phone (invite_reset_owed, written as it landed): the v4 main invite and
+  /// the v3 card's keys go, the counter already past the phone's. the
+  /// handle's own check is then not needed
+  Future<void> resetOwedAfterRestore() async {
+    if (sessionQuiet || _devIdentity) return;
+    const st = secureStore;
+    try {
+      if (await st.read(key: kInviteResetOwedKey) != '1') return;
+      await _signalReadyForReset();
+      await resetMyInvite();
+      await _forgetAllFirst();
+      await signalSession.rotateInvitePreKey();
+      await st.delete(key: kInviteResetOwedKey);
+      await st.delete(key: kHandleRestoreCheckKey);
+      dlog('restore: the link reset, the file was older than a reset here');
+    } catch (e) {
+      // the next start tries again
+      dlog('restore: link not reset (${e.runtimeType})');
+    }
   }
 }

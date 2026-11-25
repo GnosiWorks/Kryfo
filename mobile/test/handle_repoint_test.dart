@@ -19,6 +19,12 @@ class _Phone {
   String invite = _inv;
   String answer;
   String lookupBody;
+  bool lookupFails = false;
+  // after a restore: the registry's invites that are newer ones of mine,
+  // and each reset made for one
+  final newer = <String>{};
+  bool judged = true;
+  final resets = <String>[];
   final store = <String, String>{'my_handle_bio': 'hi'};
   final claims = <(String, String, String)>[];
   final looked = <String>[];
@@ -31,11 +37,17 @@ class _Phone {
     },
     lookup: (url) async {
       looked.add(url);
+      if (lookupFails) throw StateError('no tor');
       return lookupBody;
     },
     myKey: () => _key,
     read: (k) async => store[k],
     write: (k, v) async => v == null ? store.remove(k) : store[k] = v,
+    newer: (i, _) async => judged ? newer.contains(i) : null,
+    renew: (i) async {
+      resets.add(i);
+      invite = '$_inv&fc=new';
+    },
   );
 }
 
@@ -318,5 +330,102 @@ void main() {
       expect(e.value, isNot(l10n.handleRegistryFailed));
     }
     expect(l10n.handleRefusedUpdate, contains('Update'));
+  });
+
+  group('after a restore', () {
+    // a restore of a file from before "reset my link": the registry holds
+    // the newer invite, the phone the old one
+    _Phone restored({String held = 'kryfo://share?v=4&i=NEWER'}) {
+      final p = _Phone(lookupBody: _held(_key, held));
+      p.store[kHandleRestoreCheckKey] = '1';
+      return p;
+    }
+
+    test('a newer invite of mine at the registry is never claimed over with '
+        'the old one: a reset comes first, then its new invite', () async {
+      final p = restored()..newer.add('kryfo://share?v=4&i=NEWER');
+      expect(await p.repoint.repoint('wren'), 'ok');
+      expect(p.resets, ['kryfo://share?v=4&i=NEWER']);
+      expect(p.claims.map((c) => c.$2), ['$_inv&fc=new']);
+      expect(p.store[kHandleRestoreCheckKey], isNull);
+      // asked once only
+      p.invite = '$_inv&fc=later';
+      await p.repoint.repoint('wren');
+      expect(p.resets, hasLength(1));
+    });
+
+    test(
+      'an invite that cannot be judged yet: no claim, asked again',
+      () async {
+        final p = restored()..judged = false;
+        expect(await p.repoint.repoint('wren'), startsWith('error'));
+        expect(p.claims, isEmpty);
+        expect(p.store[kHandleRestoreCheckKey], '1');
+        p.judged = true;
+        p.newer.add('kryfo://share?v=4&i=NEWER');
+        expect(await p.repoint.repoint('wren'), 'ok');
+        expect(p.resets, hasLength(1));
+      },
+    );
+
+    test(
+      'no answer from the registry: no claim, asked again next time',
+      () async {
+        final p = restored()..lookupFails = true;
+        final r = await p.repoint.repoint('wren');
+        expect(r, startsWith('error'));
+        expect(p.claims, isEmpty);
+        expect(p.store[kHandleRestoreCheckKey], '1');
+        p.lookupBody = 'error: status 502';
+        p.lookupFails = false;
+        expect(await p.repoint.repoint('wren'), startsWith('error'));
+        expect(p.claims, isEmpty);
+      },
+    );
+
+    test("the handle page's check waits for it too", () async {
+      final p = restored()..newer.add('kryfo://share?v=4&i=NEWER');
+      expect(await p.repoint.check('wren'), HandleAtRegistry.mine);
+      expect(p.resets, hasLength(1));
+      expect(p.claims.map((c) => c.$2), ['$_inv&fc=new']);
+    });
+
+    test("an older invite of mine, mine, none or someone else's: no reset, "
+        'and the repoint goes as before', () async {
+      for (final body in [
+        _held(_key, 'kryfo://share?v=4&i=OLDER'),
+        _held(_key, _inv),
+        'error: status 404',
+        _held('ff99', 'kryfo://share?v=4&i=NEWER'),
+      ]) {
+        final p = restored()..lookupBody = body;
+        await p.repoint.repoint('wren');
+        expect(p.resets, isEmpty, reason: body);
+        expect(p.store[kHandleRestoreCheckKey], isNull, reason: body);
+        if (body != _held(_key, _inv)) {
+          expect(p.claims.map((c) => c.$2), [_inv], reason: body);
+        }
+      }
+    });
+  });
+
+  test('a v3 invite at the registry is a newer one of mine when its address '
+      'is mine at a counter above the one restored', () {
+    String fcAt(int c) => 'fc$c';
+    String v3(String id, int c) =>
+        'kryfo://share?id=$id&onion=x.onion&v=3&bundle=b&fc=fc$c';
+    const me = 'thumb-behave-boring';
+    expect(v3CounterOf(v3(me, 9), myId: me, fcAt: fcAt, from: 7), 9);
+    expect(v3CounterOf(v3(me, 7), myId: me, fcAt: fcAt, from: 7), isNull);
+    expect(v3CounterOf(v3(me, 3), myId: me, fcAt: fcAt, from: 7), isNull);
+    expect(v3CounterOf(v3(me, 99), myId: me, fcAt: fcAt, from: 7), isNull);
+    expect(
+      v3CounterOf(v3('other-thumb-words', 9), myId: me, fcAt: fcAt, from: 7),
+      isNull,
+    );
+    expect(
+      v3CounterOf('kryfo://share?v=4&i=AA', myId: me, fcAt: fcAt, from: 7),
+      isNull,
+    );
   });
 }

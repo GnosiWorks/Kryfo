@@ -667,6 +667,8 @@ extension AppStateBoot on AppState {
       if (after != null && await afterRestore(database) && marked && held) {
         await prefs.remove(kRestoreAfterPref);
       }
+      // a file older than a reset here: its link goes before it is heard on
+      await resetOwedAfterRestore();
       // linked devices, before any message opens (switch off: nothing)
       await bootDevices();
       // a linked computer whose role the boot's first read missed
