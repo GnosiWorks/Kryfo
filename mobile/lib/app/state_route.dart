@@ -227,6 +227,7 @@ extension AppStateRoute on AppState {
   void _newRoute() {
     _newTorTry();
     _usableAt = null;
+    _bounceAt = null;
     _routeOnPurpose = AppState.routeOnPurposePolls;
   }
 
@@ -325,7 +326,12 @@ extension AppStateRoute on AppState {
     final pct = parseBootstrapPct(raw);
     final rok = parseRouteOK(raw);
     final rgen = parseRouteGen(raw);
+    final down = parseRelaysDown(raw);
     var changed = false;
+    if (down != _relaysDown) {
+      _relaysDown = down;
+      changed = true;
+    }
     if (st != _torStatus ||
         pct != _bootstrapPct ||
         rok != _routeOK ||
@@ -335,6 +341,16 @@ extension AppStateRoute on AppState {
       if (rgen != _routeGen && _routeOnPurpose > 0) {
         _routeOnPurpose = 0;
         _usableAt = null;
+      }
+      if (st != TorStatus.starting) {
+        _bounceAt = null;
+      } else if (!_routeOK &&
+          (_torStatus == TorStatus.bootstrapped ||
+              _torStatus == TorStatus.publishing ||
+              _torStatus == TorStatus.reachable)) {
+        // a bounce in a wait for a relay. one from a route that carried (a
+        // network change, a bridge switch) starts over in plain words
+        _bounceAt = at;
       }
       _torStatus = st;
       _routeOK = rok;
@@ -432,6 +448,8 @@ extension AppStateRoute on AppState {
     now: now,
     everUsable: _everUsable,
     caught: _startCaught,
+    bouncedAt: _bounceAt,
+    relaysDown: _relaysDown,
   );
 
   /// a card is on screen, to scan or to show: the engine builds the hello
