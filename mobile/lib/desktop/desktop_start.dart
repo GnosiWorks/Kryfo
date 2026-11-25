@@ -336,10 +336,11 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
   // the old one comes back when it never got that far
   if (pcUpdateOs() == 'linux') {
     final exe = Platform.resolvedExecutable;
+    final updates = SystemPcUpdateHost();
     final end = await pcUpdateAtStart(
       exe: exe,
       dir: p.join(root, 'update'),
-      host: SystemPcUpdateHost(),
+      host: updates,
     );
     if (end == PcStartEnd.back) {
       execSelf(exe);
@@ -348,7 +349,7 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
     }
     if (end == PcStartEnd.trying) {
       WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback(
-        (_) => unawaited(pcUpdateSettle(exe)),
+        (_) => unawaited(pcUpdateSettle(exe, updates)),
       );
     }
   }

@@ -360,9 +360,10 @@ func TestAndroidEngineHasNoUpdater(t *testing.T) {
 	if err != nil {
 		t.Skip("no go tool")
 	}
-	for _, tags := range []string{"", "play"} {
-		cmd := exec.Command(gobin, "list", "-tags", tags, "-f", "{{.GoFiles}} {{.CgoFiles}}", ".")
-		cmd.Env = append(os.Environ(), "GOOS=android", "GOARCH=arm64", "CGO_ENABLED=1")
+	for _, run := range []struct{ goos, tags string }{{"android", ""}, {"android", "play"}, {"ios", ""}} {
+		tags := run.goos + " " + run.tags
+		cmd := exec.Command(gobin, "list", "-tags", run.tags, "-f", "{{.GoFiles}} {{.CgoFiles}}", ".")
+		cmd.Env = append(os.Environ(), "GOOS="+run.goos, "GOARCH=arm64", "CGO_ENABLED=1")
 		out, err := cmd.CombinedOutput()
 		if err != nil {
 			t.Fatalf("go list %q: %v\n%s", tags, err, out)

@@ -78,6 +78,14 @@ class FakeHost implements PcUpdateHost {
     backs.add(req);
     return backAnswer;
   }
+
+  final settles = <Map<String, Object?>>[];
+
+  @override
+  Future<String> settle(Map<String, Object?> req) async {
+    settles.add(req);
+    return 'ok';
+  }
 }
 
 const _done = PcFetchState(
@@ -430,7 +438,7 @@ void main() {
     }
 
     Future<PcStartEnd> start() =>
-        pcUpdateAtStart(exe: exe, dir: upd, host: host);
+        pcUpdateAtStart(exe: exe, dir: upd, host: host, running: '0.6.5');
 
     test('nothing kept beside: nothing to do', () async {
       expect(await start(), PcStartEnd.none);
@@ -445,9 +453,10 @@ void main() {
         'tried 0.6.5',
       );
       expect(host.backs, isEmpty);
+      expect(host.settles, isEmpty);
       // started cleanly: the old folder goes
-      await pcUpdateSettle(exe);
-      expect(Directory(prev).existsSync(), isFalse);
+      await pcUpdateSettle(exe, host);
+      expect(host.settles.single, {'dest': p.dirname(exe)});
     });
 
     test('a settle cut short is a leftover, never put back', () async {
@@ -459,8 +468,21 @@ void main() {
       expect(await start(), PcStartEnd.none);
       await pumpEventQueue();
       expect(host.backs, isEmpty);
-      expect(Directory(prev).existsSync(), isFalse);
+      expect(host.settles.single, {'dest': p.dirname(exe)});
     });
+
+    // a copy put in by hand since (install.sh, another tarball) is not the
+    // version the mark is about: it never swaps the old one back
+    for (final word in ['tried 0.6.4', 'new 0.6.4', 'tried 0.6.6']) {
+      test('a mark for another version ($word) is a leftover', () async {
+        mark('$word\n');
+        expect(await start(), PcStartEnd.none);
+        await pumpEventQueue();
+        expect(host.backs, isEmpty);
+        expect(host.settles.single, {'dest': p.dirname(exe)});
+        expect(File(p.join(upd, 'failed-start')).existsSync(), isFalse);
+      });
+    }
 
     test('a try that never started cleanly puts the old one back', () async {
       mark('tried 0.6.5\n');
@@ -482,10 +504,26 @@ void main() {
       mark(null);
       expect(await start(), PcStartEnd.none);
       await pumpEventQueue();
-      expect(Directory(prev).existsSync(), isFalse);
+      expect(host.settles.single, {'dest': p.dirname(exe)});
       expect(host.backs, isEmpty);
     });
   });
+
+  test(
+    'linux: a folder that could not be put back sends to the page',
+    () async {
+      final n = notice();
+      final u = updater(n, os: 'linux');
+      await n.check();
+      await pumpEventQueue();
+      host.state = _done;
+      await u.tick();
+      host.swapAnswer = 'error: swapback';
+      expect(await u.install(), PcInstallEnd.noFolder);
+      expect(host.quits, isEmpty);
+      u.dispose();
+    },
+  );
 
   test('linux: a folder it cannot write sends to the page', () async {
     final n = notice();

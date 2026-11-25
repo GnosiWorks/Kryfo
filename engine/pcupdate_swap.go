@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build !play && !android
+//go:build !play && !android && !ios
 
 package main
 
@@ -18,6 +18,7 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 // what a release tarball may unpack to at most
@@ -25,8 +26,10 @@ var pcUpdateTarballMax int64 = 600 << 20
 
 // tests stand their own in
 var (
-	pcExchange = pcExchangeSys
-	pcRename   = os.Rename
+	pcExchange  = pcExchangeSys
+	pcRename    = os.Rename
+	pcWriteMark = pcWriteMarkSys
+	pcLockWait  = 5 * time.Second
 )
 
 // the mark in the old folder kept beside the new one: "new <version>" from
@@ -39,14 +42,80 @@ func pcPrevious(dest string) string {
 	return filepath.Join(filepath.Dir(dest), "."+filepath.Base(dest)+".previous")
 }
 
+// the mark written to the disk for good, before anything relies on it
+func pcWriteMarkSys(dir, word string) error {
+	f, err := os.OpenFile(filepath.Join(dir, pcMark), os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o600)
+	if err != nil {
+		return err
+	}
+	if _, err := f.WriteString(word + "\n"); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Sync(); err != nil {
+		f.Close()
+		return err
+	}
+	return f.Close()
+}
+
+// whether dir's mark says an update waits there to settle
+func pcMarkLive(dir string) bool {
+	b, err := os.ReadFile(filepath.Join(dir, pcMark))
+	if err != nil {
+		return false
+	}
+	w := strings.TrimSpace(string(b))
+	return strings.HasPrefix(w, "new ") || strings.HasPrefix(w, "tried ")
+}
+
+// one swap, back or settle at a time on dest's parent, from any process
+// or copy of kryfo: the lock is the parent folder's own. a moment's wait
+func pcLockFolder(dest string) (func(), error) {
+	until := time.Now().Add(pcLockWait)
+	for {
+		unlock, err := pcFlockSys(filepath.Dir(dest))
+		if err == nil {
+			return unlock, nil
+		}
+		if time.Now().After(until) {
+			return nil, err
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+}
+
+// a rename that may fail once (a busy disk) is tried again
+func pcRenameTwice(a, b string) error {
+	if pcRename(a, b) == nil {
+		return nil
+	}
+	return pcRename(a, b)
+}
+
+// what a swap or a back cut short left beside dest (a power cut between
+// two steps): only kryfo's own temporary folders, the lock held
+func pcSweep(dest string) {
+	base := "." + filepath.Base(dest)
+	for _, pat := range []string{base + ".update-*", base + ".back-*"} {
+		left, _ := filepath.Glob(filepath.Join(filepath.Dir(dest), pat))
+		for _, l := range left {
+			os.RemoveAll(l)
+		}
+	}
+}
+
 // linux: the checked tarball {"tarball","dest","version"} takes the place
 // of the folder kryfo runs from (dest), in one rename. "ok", or "error: "
 // with here (not linux), notkryfo (dest is not a kryfo folder), notwritable (its parent or
 // it cannot be written: the app sends the person to the download page),
-// tarball (not the release's shape) or the step that failed. the old
-// folder stays beside it (pcPrevious, marked "new <version>") until the new
-// run has started; HaloPcUpdateBack puts it back. on a failure before the
-// swap nothing is left beside it
+// tarball (not the release's shape), busy (another swap on it), swap (an
+// update still waits to settle, or a step failed: dest is as it was) or
+// swapback (dest could not be put back: the old folder is at pcPrevious,
+// the app sends the person to the download page). the old folder stays
+// beside it (pcPrevious, marked "new <version>") until the new run has
+// started; HaloPcUpdateBack puts it back. on a failure before the swap
+// nothing is left beside it
 //
 //export HaloPcUpdateSwap
 func HaloPcUpdateSwap(cReq *C.char) *C.char {
@@ -73,11 +142,21 @@ func pcUpdateSwap(req string) string {
 	if !pcWritable(parent) || !pcWritable(dest) {
 		return "error: notwritable"
 	}
+	unlock, err := pcLockFolder(dest)
+	if err != nil {
+		return "error: busy"
+	}
+	defer unlock()
 	prev := pcPrevious(dest)
-	// an earlier update's old folder, its new run long settled
+	// an update not settled yet: its old folder is the only way back
+	if pcMarkLive(prev) {
+		return "error: swap"
+	}
+	// an earlier update's old folder, its new run settled
 	if err := os.RemoveAll(prev); err != nil {
 		return "error: notwritable"
 	}
+	pcSweep(dest)
 	tmp, err := os.MkdirTemp(parent, "."+filepath.Base(dest)+".update-")
 	if err != nil {
 		return "error: notwritable"
@@ -108,11 +187,22 @@ func pcUpdateSwap(req string) string {
 	if err := pcCopy(r.Tarball, filepath.Join(fresh, "share", filepath.Base(r.Tarball))); err != nil {
 		return "error: share"
 	}
+	word := "new " + r.Version
 	if err := pcExchange(fresh, dest); err == nil {
-		// fresh now holds the old folder: it waits beside the new one
+		// fresh now holds the old folder: marked first, so no cut can
+		// leave it beside the new one as a leftover
+		if err := pcWriteMark(fresh, word); err != nil {
+			os.Remove(filepath.Join(fresh, pcMark))
+			if pcExchange(fresh, dest) == nil {
+				return "error: swap"
+			}
+			keep = true
+			return "error: swapback"
+		}
 		if err := pcRename(fresh, prev); err != nil {
 			// no place for it: the old folder back, the new one goes with tmp
 			if pcExchange(fresh, dest) == nil {
+				os.Remove(filepath.Join(dest, pcMark))
 				return "error: swap"
 			}
 			// dest runs the new version, tmp keeps the old: both stay
@@ -120,25 +210,32 @@ func pcUpdateSwap(req string) string {
 			return "error: swap"
 		}
 	} else {
-		// no exchange here: two renames. the old folder goes straight to
-		// prev, so tmp never holds the only copy
+		// no exchange here: two renames. the old folder is marked where it
+		// is and goes straight to prev, so tmp never holds the only copy
+		if err := pcWriteMark(dest, word); err != nil {
+			os.Remove(filepath.Join(dest, pcMark))
+			return "error: swap"
+		}
 		if err := pcRename(dest, prev); err != nil {
+			os.Remove(filepath.Join(dest, pcMark))
 			return "error: notwritable"
 		}
 		if err := pcRename(fresh, dest); err != nil {
-			pcRename(prev, dest)
+			if pcRenameTwice(prev, dest) != nil {
+				// the app's folder is missing: its copy waits at prev
+				return "error: swapback"
+			}
+			os.Remove(filepath.Join(dest, pcMark))
 			return "error: swap"
 		}
 	}
-	// without the mark the new run takes prev for a settled leftover
-	os.WriteFile(filepath.Join(prev, pcMark), []byte("new "+r.Version+"\n"), 0o600)
 	pcSyncDir(parent)
 	return "ok"
 }
 
 // the new version did not start: the old folder {"dest"} back in its place
 // and the new one gone. "ok", or "error: " with bad request, noprevious
-// (nothing kept beside it) or swap
+// (nothing kept beside it), busy or swap
 //
 //export HaloPcUpdateBack
 func HaloPcUpdateBack(cReq *C.char) *C.char {
@@ -146,16 +243,15 @@ func HaloPcUpdateBack(cReq *C.char) *C.char {
 }
 
 func pcUpdateBack(req string) string {
-	if pcUpdateOS != "linux" {
-		return "error: here"
+	dest, bad := pcDestOf(req)
+	if bad != "" {
+		return bad
 	}
-	var r struct {
-		Dest string `json:"dest"`
+	unlock, err := pcLockFolder(dest)
+	if err != nil {
+		return "error: busy"
 	}
-	if err := json.Unmarshal([]byte(req), &r); err != nil || !filepath.IsAbs(r.Dest) {
-		return "error: bad request"
-	}
-	dest := filepath.Clean(r.Dest)
+	defer unlock()
 	prev := pcPrevious(dest)
 	if !pcIsKryfo(prev) {
 		return "error: noprevious"
@@ -172,7 +268,7 @@ func pcUpdateBack(req string) string {
 			return "error: swap"
 		}
 		if err := pcRename(prev, dest); err != nil {
-			if pcRename(failed, dest) == nil {
+			if pcRenameTwice(failed, dest) == nil {
 				os.Remove(tmp)
 			}
 			return "error: swap"
@@ -185,6 +281,50 @@ func pcUpdateBack(req string) string {
 	os.Remove(filepath.Join(dest, pcMark))
 	pcSyncDir(parent)
 	return "ok"
+}
+
+// the new version started cleanly: the old folder beside {"dest"} goes,
+// its mark first, so a delete cut short leaves a leftover, never a half
+// folder a start would put back. "ok" or "error: " with bad request, busy
+// or mark
+//
+//export HaloPcUpdateSettle
+func HaloPcUpdateSettle(cReq *C.char) *C.char {
+	return C.CString(pcUpdateSettle(goStr(cReq)))
+}
+
+func pcUpdateSettle(req string) string {
+	dest, bad := pcDestOf(req)
+	if bad != "" {
+		return bad
+	}
+	unlock, err := pcLockFolder(dest)
+	if err != nil {
+		return "error: busy"
+	}
+	defer unlock()
+	prev := pcPrevious(dest)
+	if err := os.Remove(filepath.Join(prev, pcMark)); err != nil && !os.IsNotExist(err) {
+		return "error: mark"
+	}
+	pcSyncDir(prev)
+	os.RemoveAll(prev)
+	pcSweep(dest)
+	return "ok"
+}
+
+// a back's or a settle's {"dest"}, on linux only
+func pcDestOf(req string) (string, string) {
+	if pcUpdateOS != "linux" {
+		return "", "error: here"
+	}
+	var r struct {
+		Dest string `json:"dest"`
+	}
+	if err := json.Unmarshal([]byte(req), &r); err != nil || !filepath.IsAbs(r.Dest) {
+		return "", "error: bad request"
+	}
+	return filepath.Clean(r.Dest), ""
 }
 
 // a rename in dir made to last a power cut. best effort

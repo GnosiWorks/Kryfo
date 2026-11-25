@@ -160,5 +160,32 @@ else
 fi
 command -v iscc >/dev/null || skip "inno setup compile (windows only)"
 
+# install.sh and remove take what kryfo's own update kept beside the folder
+inst="$tmp/inst"
+mkdir -p "$inst/b/lib" "$inst/b/data" "$inst/home/.local/opt/.kryfo.previous/lib" \
+  "$inst/home/.local/opt/.kryfo.update-1"
+printf '#!/bin/sh\n' >"$inst/b/kryfo" && chmod +x "$inst/b/kryfo"
+cp "$HERE/linux/install.sh" "$inst/b/"
+echo 'tried 0.6.5' >"$inst/home/.local/opt/.kryfo.previous/.kryfo-update"
+for s in 16x16 22x22 24x24 32x32 48x48 64x64 128x128 256x256 512x512; do
+  mkdir -p "$inst/b/data/icons/hicolor/$s/apps"
+  echo png >"$inst/b/data/icons/hicolor/$s/apps/app.kryfo.Kryfo.png"
+done
+mkdir -p "$inst/b/data/icons/hicolor/scalable/apps"
+echo svg >"$inst/b/data/icons/hicolor/scalable/apps/app.kryfo.Kryfo.svg"
+printf '[Desktop Entry]\nExec=kryfo %%u\n' >"$inst/b/app.kryfo.Kryfo.desktop"
+if HOME="$inst/home" XDG_DATA_HOME= XDG_CONFIG_HOME= PATH="/usr/bin:/bin" \
+  sh "$inst/b/install.sh" >"$inst/log" 2>&1; then
+  [ ! -e "$inst/home/.local/opt/.kryfo.previous" ] && [ ! -e "$inst/home/.local/opt/.kryfo.update-1" ] \
+    && [ -x "$inst/home/.local/opt/kryfo/kryfo" ] \
+    && ok "install.sh clears the update's old folder" || no "install.sh left the update's old folder"
+  mkdir -p "$inst/home/.local/opt/.kryfo.previous"
+  HOME="$inst/home" XDG_DATA_HOME= XDG_CONFIG_HOME= sh "$inst/b/install.sh" --remove >/dev/null 2>&1
+  [ ! -e "$inst/home/.local/opt/.kryfo.previous" ] && [ ! -e "$inst/home/.local/opt/kryfo" ] \
+    && ok "install.sh --remove clears it too" || no "install.sh --remove left it"
+else
+  no "install.sh on a stand-in bundle: $(cat "$inst/log")"
+fi
+
 [ "$fail" = 0 ] && echo "packaging ok" || echo "packaging FAILED"
 exit "$fail"

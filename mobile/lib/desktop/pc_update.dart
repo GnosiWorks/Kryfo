@@ -105,6 +105,10 @@ abstract class PcUpdateHost {
 
   /// linux: the old folder kept beside {"dest"} back in its place
   Future<String> back(Map<String, Object?> req);
+
+  /// linux: the new version started cleanly, the old folder beside
+  /// {"dest"} goes
+  Future<String> settle(Map<String, Object?> req);
 }
 
 /// "windows" or "linux" on a computer, null elsewhere
@@ -388,7 +392,11 @@ class PcUpdater extends ChangeNotifier {
       return b == 'ok' ? PcInstallEnd.noFolder : PcInstallEnd.failed;
     }
     _set(PcUpdatePhase.ready, v);
-    if (r == 'error: notwritable' || r == 'error: notkryfo') {
+    // swapback: the app's folder could not be put back, its copy waits
+    // beside it; the download page is the way on
+    if (r == 'error: notwritable' ||
+        r == 'error: notkryfo' ||
+        r == 'error: swapback') {
       return PcInstallEnd.noFolder;
     }
     if (r == 'error: tarball') {
@@ -423,11 +431,13 @@ enum PcStartEnd {
 /// linux, at the start: the old folder an update kept beside [exe]'s says
 /// how far the new version got. "new": this is its first run, marked as
 /// tried. "tried": it began once and never settled, so the old folder goes
-/// back. no mark: a leftover, it goes
+/// back. no mark, or one for another version than this run's (a copy put
+/// there by hand since): a leftover, it goes
 Future<PcStartEnd> pcUpdateAtStart({
   required String exe,
   required String dir,
   required PcUpdateHost host,
+  String running = kAppVersion,
 }) async {
   final dest = p.dirname(exe);
   final prev = _previousOf(dest);
@@ -439,7 +449,7 @@ Future<PcStartEnd> pcUpdateAtStart({
   } catch (_) {}
   final parts = word.split(' ');
   final v = parts.length == 2 ? parts[1] : '';
-  switch (parts.first) {
+  switch (v == running ? parts.first : '') {
     case 'new':
       try {
         mark.writeAsStringSync('tried $v\n', flush: true);
@@ -456,24 +466,17 @@ Future<PcStartEnd> pcUpdateAtStart({
       _noteNoStart(dir, v);
       return PcStartEnd.back;
   }
-  unawaited(pcUpdateSettle(exe));
+  if (word.isNotEmpty) dlog('update: a leftover old folder ($word)');
+  unawaited(pcUpdateSettle(exe, host));
   return PcStartEnd.none;
 }
 
-/// the new version started cleanly: the old folder beside it goes. its
-/// mark first, so a delete cut short leaves a leftover, never a half
-/// folder the next start would put back
-Future<void> pcUpdateSettle(String exe) async {
-  final prev = _previousOf(p.dirname(exe));
-  try {
-    final mark = File(p.join(prev, _mark));
-    if (mark.existsSync()) mark.deleteSync();
-  } catch (_) {
-    return;
-  }
-  try {
-    await Directory(prev).delete(recursive: true);
-  } catch (_) {}
+/// the new version started cleanly: the old folder beside it goes (the
+/// engine, under the folder's lock: its mark first, so a delete cut short
+/// leaves a leftover, never a half folder the next start would put back)
+Future<void> pcUpdateSettle(String exe, PcUpdateHost host) async {
+  final r = await host.settle({'dest': p.dirname(exe)});
+  if (r != 'ok') dlog('update: not settled ($r)');
 }
 
 /// windows' own powershell, never one found first in the app's folder
@@ -633,6 +636,10 @@ class SystemPcUpdateHost implements PcUpdateHost {
   @override
   Future<String> back(Map<String, Object?> req) =>
       _onIsolate('HaloPcUpdateBack', jsonEncode(req));
+
+  @override
+  Future<String> settle(Map<String, Object?> req) =>
+      _onIsolate('HaloPcUpdateSettle', jsonEncode(req));
 }
 
 /// whether Update can work for the copy at [exe]: windows' installed copy

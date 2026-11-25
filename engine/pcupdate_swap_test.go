@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build !play && !android
+//go:build !play && !android && !ios
 
 package main
 
@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // a tarball as make-tarball.sh writes it: one folder with the bundle
@@ -187,11 +188,166 @@ func TestPcUpdateSwapKeepsTheOldWhenRenamesFail(t *testing.T) {
 	dest := pcInstalled(t)
 	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
 	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
-	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "error: swap" {
+	// the folder could not go back either: the person is told
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "error: swapback" {
 		t.Fatal(r)
+	}
+	if n != 4 {
+		t.Errorf("renames: %d, want the way back tried twice", n)
 	}
 	if b, _ := os.ReadFile(filepath.Join(pcPrevious(dest), "kryfo")); string(b) != "old kryfo" {
 		t.Fatalf("the old copy is gone: %q", b)
+	}
+}
+
+// the way back that works on its second try leaves the old folder whole
+func TestPcUpdateSwapRetriesTheWayBack(t *testing.T) {
+	pcNoExchange(t)
+	old := pcRename
+	t.Cleanup(func() { pcRename = old })
+	n := 0
+	pcRename = func(a, b string) error {
+		n++
+		if n == 2 || n == 3 {
+			return errors.New("disk said no")
+		}
+		return os.Rename(a, b)
+	}
+	dest := pcInstalled(t)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "error: swap" {
+		t.Fatal(r)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dest, "kryfo")); string(b) != "old kryfo" {
+		t.Fatalf("kryfo: %q", b)
+	}
+	if _, err := os.Stat(filepath.Join(dest, pcMark)); err == nil {
+		t.Error("a mark left in the running folder")
+	}
+	left, _ := os.ReadDir(filepath.Dir(dest))
+	if len(left) != 1 {
+		t.Errorf("left beside it: %v", left)
+	}
+}
+
+// an update still waiting to settle is never swapped over: its old
+// folder is the only way back
+func TestPcUpdateSwapRefusesWhileOneWaits(t *testing.T) {
+	for _, mark := range []string{"new 0.6.5\n", "tried 0.6.5\n"} {
+		dest := pcInstalled(t)
+		prev := pcPrevious(dest)
+		os.MkdirAll(filepath.Join(prev, "lib"), 0o755)
+		os.WriteFile(filepath.Join(prev, "kryfo"), []byte("older kryfo"), 0o755)
+		os.WriteFile(filepath.Join(prev, pcMark), []byte(mark), 0o600)
+		tb := filepath.Join(t.TempDir(), "kryfo-0.6.6-linux-x64.tar.gz")
+		os.WriteFile(tb, pcTarball(t, "kryfo-0.6.6-linux-x64", nil), 0o600)
+		req := jsonStr(map[string]string{"tarball": tb, "dest": dest, "version": "0.6.6"})
+		if r := pcUpdateSwap(req); r != "error: swap" {
+			t.Fatalf("%q: %s", mark, r)
+		}
+		if b, _ := os.ReadFile(filepath.Join(prev, "kryfo")); string(b) != "older kryfo" {
+			t.Fatalf("%q: the waiting old folder went", mark)
+		}
+	}
+}
+
+// what a swap cut short left beside the folder goes with the next one
+func TestPcUpdateSwapSweepsWhatACutLeft(t *testing.T) {
+	dest := pcInstalled(t)
+	parent := filepath.Dir(dest)
+	for _, d := range []string{".kryfo.update-123", ".kryfo.back-456"} {
+		os.MkdirAll(filepath.Join(parent, d, "old", "lib"), 0o755)
+	}
+	os.MkdirAll(filepath.Join(parent, ".other.update-1"), 0o755)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "ok" {
+		t.Fatal(r)
+	}
+	for _, d := range []string{".kryfo.update-123", ".kryfo.back-456"} {
+		if _, err := os.Stat(filepath.Join(parent, d)); err == nil {
+			t.Errorf("%s kept", d)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(parent, ".other.update-1")); err != nil {
+		t.Error("another app's folder went")
+	}
+}
+
+// no mark, no swap: an old folder without one would be taken for a leftover
+func TestPcUpdateSwapNeedsItsMark(t *testing.T) {
+	for _, exchange := range []bool{true, false} {
+		if !exchange {
+			pcNoExchange(t)
+		}
+		old := pcWriteMark
+		pcWriteMark = func(string, string) error { return errors.New("disk full") }
+		dest := pcInstalled(t)
+		tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+		os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+		r := pcUpdateSwap(pcSwapReq(tb, dest))
+		pcWriteMark = old
+		if r != "error: swap" {
+			t.Fatalf("exchange %v: %s", exchange, r)
+		}
+		if b, _ := os.ReadFile(filepath.Join(dest, "kryfo")); string(b) != "old kryfo" {
+			t.Fatalf("exchange %v: kryfo: %q", exchange, b)
+		}
+		left, _ := os.ReadDir(filepath.Dir(dest))
+		if len(left) != 1 {
+			t.Errorf("exchange %v: left beside it: %v", exchange, left)
+		}
+	}
+}
+
+// one swap, back or settle at a time on a folder, whoever asks
+func TestPcUpdateFolderIsLocked(t *testing.T) {
+	oldWait := pcLockWait
+	t.Cleanup(func() { pcLockWait = oldWait })
+	pcLockWait = 50 * time.Millisecond
+	dest := pcInstalled(t)
+	unlock, err := pcLockFolder(dest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	req := jsonStr(map[string]string{"dest": dest})
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "error: busy" {
+		t.Errorf("swap: %s", r)
+	}
+	if r := pcUpdateBack(req); r != "error: busy" {
+		t.Errorf("back: %s", r)
+	}
+	if r := pcUpdateSettle(req); r != "error: busy" {
+		t.Errorf("settle: %s", r)
+	}
+	unlock()
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "ok" {
+		t.Fatalf("after: %s", r)
+	}
+}
+
+// settled: the mark goes first, then the old folder
+func TestPcUpdateSettleTakesTheOldFolder(t *testing.T) {
+	dest := pcInstalled(t)
+	tb := filepath.Join(t.TempDir(), "kryfo-0.6.5-linux-x64.tar.gz")
+	os.WriteFile(tb, pcTarball(t, "kryfo-0.6.5-linux-x64", nil), 0o600)
+	if r := pcUpdateSwap(pcSwapReq(tb, dest)); r != "ok" {
+		t.Fatal(r)
+	}
+	if r := pcUpdateSettle(jsonStr(map[string]string{"dest": dest})); r != "ok" {
+		t.Fatal(r)
+	}
+	left, _ := os.ReadDir(filepath.Dir(dest))
+	for _, e := range left {
+		if e.Name() != "kryfo" && !strings.HasSuffix(e.Name(), ".lock") {
+			t.Errorf("left beside it: %s", e.Name())
+		}
+	}
+	if b, _ := os.ReadFile(filepath.Join(dest, "kryfo")); string(b) != "new kryfo" {
+		t.Fatalf("kryfo: %q", b)
 	}
 }
 

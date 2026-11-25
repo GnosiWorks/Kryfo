@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build !play && !android
+//go:build !play && !android && !ios
 
 package main
 

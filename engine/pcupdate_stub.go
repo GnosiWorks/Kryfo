@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//go:build play || android
+//go:build play || android || ios
 
 package main
 
@@ -28,3 +28,6 @@ func HaloPcUpdateSwap(cReq *C.char) *C.char { return C.CString("error: not in th
 
 //export HaloPcUpdateBack
 func HaloPcUpdateBack(cReq *C.char) *C.char { return C.CString("error: not in this build") }
+
+//export HaloPcUpdateSettle
+func HaloPcUpdateSettle(cReq *C.char) *C.char { return C.CString("error: not in this build") }
