@@ -377,7 +377,7 @@ func shareFetchOne(ctx context.Context, c *http.Client, version, id, dir string,
 	final := filepath.Join(dir, shareKeptName(version, id))
 	part := final + ".part"
 	got := final + ".got"
-	f := translateFetcher(nil)
+	f := translateFetcher(nil, nil)
 	f.Lanes = 2
 	f.Lane = func() (translate.Getter, func()) {
 		cl, err := shareFetchClient()
