@@ -52,6 +52,12 @@ func (c deafCell) String() string {
 // one deaf spell of 20 min on the test clock, from a route tor just called
 // ready. returns the moments of every bounce, and of every step before one
 func runDeafSpell(t *testing.T, c deafCell) (bounces, steps []time.Duration, newTor time.Duration) {
+	bounces, steps, newTor, _ = runDeafSpellNewnym(t, c)
+	return bounces, steps, newTor
+}
+
+// the same, with the moments of every NEWNYM among the bounces
+func runDeafSpellNewnym(t *testing.T, c deafCell) (bounces, steps []time.Duration, newTor time.Duration, newnyms []time.Duration) {
 	t.Helper()
 	useStandIns(t, modePrivate, nil)
 	pubs := []string{"wss://pub1.example", "wss://pub2.example"}
@@ -59,6 +65,7 @@ func runDeafSpell(t *testing.T, c deafCell) (bounces, steps []time.Duration, new
 	resetRoute(t, "reachable", 100)
 	deafClear()
 	deafSpellsForget()
+	otherOKReset()
 	keepNetDetail(t)
 	switch {
 	case c.desktop:
@@ -99,13 +106,39 @@ func runDeafSpell(t *testing.T, c deafCell) (bounces, steps []time.Duration, new
 		case deafStepWhy(why):
 			steps = append(steps, now.Sub(t0))
 		default:
+			if strings.HasPrefix(why, deafNewnymWhy) {
+				newnyms = append(newnyms, now.Sub(t0))
+			}
 			bounces = append(bounces, now.Sub(t0))
 			// the bounce: a new route, tor ready again a moment later and
 			// still carrying nothing
 			routeBump()
 		}
 	}
-	return bounces, steps, newTor
+	return bounces, steps, newTor, newnyms
+}
+
+// NEWNYM only where tor turns our own relay onions down
+// from its memory, after the kick, at most once in 30 min. in the shape a
+// phone sees it: the relay runners failing too, so the old ladder may get
+// there first
+func TestNewnymOnlyForRefusedOnionsInTheRealShape(t *testing.T) {
+	for _, net := range []string{"valid", "desktop", "unchecked"} {
+		for _, long := range []bool{false, true} {
+			for _, dials := range []int{deafTimeouts, deafRefused, deafSilent} {
+				c := deafCell{desktop: net == "desktop", unchecked: net == "unchecked", answeredLong: long, dials: dials}
+				_, steps, _, nyms := runDeafSpellNewnym(t, c)
+				switch {
+				case dials != deafRefused && len(nyms) > 0:
+					t.Errorf("%s: newnym at %v", c, nyms)
+				case dials == deafRefused && len(nyms) != 1:
+					t.Errorf("%s: %d newnyms in 20 min: %v", c, len(nyms), nyms)
+				case dials == deafRefused && (len(steps) == 0 || steps[0] >= nyms[0]):
+					t.Errorf("%s: newnym at %v before the kick (steps %v)", c, nyms, steps)
+				}
+			}
+		}
+	}
 }
 
 // a step that is no rescue of its own: new circuits, a probe. a NEWNYM
@@ -178,6 +211,7 @@ func deafRoute(t *testing.T) time.Time {
 	resetRoute(t, "reachable", 100)
 	deafClear()
 	deafSpellsForget()
+	otherOKReset()
 	keepNetDetail(t)
 	setNetDetailForTest(netInfo{})
 	restartWantedAt.Store(0)
@@ -411,5 +445,77 @@ func TestABounceFromElsewhereHoldsTheSpell(t *testing.T) {
 	}
 	if why := routeNeedsRescue(t0.Add(2*time.Minute + 50*time.Second)); why == "" {
 		t.Fatal("no step a gap after the other bounce")
+	}
+}
+
+// the 30 min of the one NEWNYM outlive the spell: an answer, a new spell
+// with the same refusals, and no second one before the half hour is out
+func TestNewnymOncePerHalfHourAcrossSpells(t *testing.T) {
+	t0 := deafRoute(t)
+	refused := errors.New("socks connect tcp a->b: unknown error unknown code: 242")
+	refuse := func(at time.Time) {
+		for i := 0; i < onionStuckFails; i++ {
+			torDialNoteAt("ours.onion:80", refused, at)
+		}
+	}
+	refuse(t0)
+	var first time.Time
+	for now := t0; now.Before(t0.Add(5 * time.Minute)); now = now.Add(10 * time.Second) {
+		if why := routeNeedsRescue(now); strings.HasPrefix(why, deafNewnymWhy) {
+			first = now
+			break
+		} else if why != "" && !rescueIsStep(why) {
+			routeBump()
+		}
+	}
+	if first.IsZero() {
+		t.Fatal("no newnym in the first spell")
+	}
+	// an answer ends the spell, a new one starts deaf a moment later
+	routeNoteOK()
+	t1 := first.Add(5 * time.Minute)
+	routeBump()
+	refuse(t1)
+	for now := t1; now.Before(first.Add(deafNewnymGap)); now = now.Add(10 * time.Second) {
+		why := routeNeedsRescue(now)
+		if strings.HasPrefix(why, deafNewnymWhy) {
+			t.Fatalf("a second newnym %s after the first", now.Sub(first))
+		}
+		if why != "" && !rescueIsStep(why) {
+			routeBump()
+			refuse(now)
+		}
+	}
+	// past the half hour it may come again
+	var again bool
+	for now := first.Add(deafNewnymGap); now.Before(first.Add(deafNewnymGap + 20*time.Minute)); now = now.Add(10 * time.Second) {
+		why := routeNeedsRescue(now)
+		if strings.HasPrefix(why, deafNewnymWhy) {
+			again = true
+			break
+		}
+		if why != "" && !rescueIsStep(why) {
+			routeBump()
+			refuse(now)
+		}
+	}
+	if !again {
+		t.Fatal("no newnym after the half hour with our onions still refused")
+	}
+}
+
+// timeouts, or refusals that are not most of the failures: never a NEWNYM
+func TestNoNewnymForTimeoutsOrAFewRefusals(t *testing.T) {
+	t0 := deafRoute(t)
+	refused := errors.New("socks connect tcp a->b: unknown error unknown code: 242")
+	timeout := errors.New("read tcp a->b: i/o timeout")
+	torDialNoteAt("ours.onion:80", refused, t0)
+	for i := 0; i < 4; i++ {
+		torDialNoteAt("ours.onion:80", timeout, t0)
+	}
+	for _, w := range runDeafSteps(t0, 20*time.Minute) {
+		if strings.HasPrefix(w, deafNewnymWhy) {
+			t.Fatalf("newnym for timeouts: %q", w)
+		}
 	}
 }
