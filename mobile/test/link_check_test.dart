@@ -21,6 +21,9 @@ class _World {
   final removed = <LinkedEnd>[];
   var confirmed = 0;
   var over = false;
+  // the phone answered this start's ask
+  var vouched = false;
+  var heals = 0;
   // what the turn after [turns] waits does to the world
   final at = <int, void Function()>{};
   var turns = 0;
@@ -44,6 +47,8 @@ class _World {
     over: () => over,
     online: () => online,
     routeUp: () => routeUp,
+    vouched: () async => vouched,
+    heal: () async => heals++,
     clock: () => now,
     wait: (d) async {
       seen.add(stage.value);
@@ -257,5 +262,50 @@ void main() {
     expect(ends(40, up: 20), isTrue);
     expect(ends(44), isFalse);
     expect(ends(45), isTrue);
+  });
+
+  test('a walk that never ends: the phone\'s answer to this start\'s ask '
+      'confirms it', () async {
+    final w = _World()..routeUp = true;
+    w.at[90] = () => w.vouched = true;
+    await w.check().run();
+    expect(w.confirmed, 1);
+    expect(w.stage.value, isNull);
+    expect(w.seen.contains(LinkCheckStage.retrying), isTrue);
+  });
+
+  test(
+    'the phone\'s answer never outweighs a removal the walk brought',
+    () async {
+      final w = _World()..vouched = true;
+      w.standing = LinkedEnd.removed;
+      await w.check().run();
+      expect(w.confirmed, 0);
+      expect(w.removed, [LinkedEnd.removed]);
+    },
+  );
+
+  test('while it cannot tell, the pair and the phone are asked again each '
+      'minute', () async {
+    final w = _World()..routeUp = true;
+    w.at[150] = () => w.caught = true;
+    await w.check().run();
+    // 120 turns of 1 s, 30 of 5 s: at 0, 60, 120, 180 and 240 s
+    expect(w.since, const Duration(seconds: 270));
+    expect(w.heals, 5);
+  });
+
+  test('retry: checking again from the start, asked again at once', () async {
+    final w = _World()..routeUp = true;
+    late LinkCheck c;
+    w.at[50] = () => c.retry();
+    w.at[52] = () => w.caught = true;
+    c = w.check();
+    await c.run();
+    expect(w.seen[45], LinkCheckStage.retrying);
+    expect(w.seen[51], LinkCheckStage.checking);
+    // 0 s, the minute is not up at 50 s, the retry's own
+    expect(w.heals, 2);
+    expect(w.confirmed, 1);
   });
 }

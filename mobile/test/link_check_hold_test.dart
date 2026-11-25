@@ -35,6 +35,7 @@ import 'package:kryfo/main.dart'
         HaloEngine,
         engineDeviceWireForTest,
         lastWordWireForTest,
+        checkAskWireForTest,
         useEngineForTest;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
@@ -60,6 +61,18 @@ class _LastSpy implements HaloEngine {
     bool opener = false,
   }) async {
     words.add((arg, opener));
+    return 'ok';
+  }
+
+  final asks = <(String, bool)>[];
+  @override
+  Future<String> nostrSendAsk(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) async {
+    asks.add((arg, opener));
     return 'ok';
   }
 }
@@ -348,5 +361,32 @@ void main() {
     expect(spy.words, hasLength(2));
     wiped.complete();
     await end;
+  });
+
+  test('the ask of my phone goes only while the check holds, never in the '
+      'decoy or after a removal', () async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    final spy = _LastSpy();
+    useEngineForTest(spy);
+    const arg = 'ab/1/4.00';
+    final ask = checkAskWireForTest;
+    // confirmed: nothing on this path
+    linkCheck.value = null;
+    expect(await ask.send(0, arg, 'c'), 'held');
+    linkCheck.value = LinkCheckStage.checking;
+    expect(await ask.send(0, arg, 'c'), 'ok');
+    linkCheck.value = LinkCheckStage.retrying;
+    expect(await ask.sendOpener(0, arg, 'c'), 'ok');
+    expect(spy.asks, [(arg, false), (arg, true)]);
+    // the everyday wire stays held all the while
+    expect(await engineDeviceWireForTest.send(0, arg, 'c'), 'held');
+    app.quietMarkedForTest = true;
+    expect(await ask.send(0, arg, 'c'), 'held');
+    app.quietMarkedForTest = false;
+    linkedWipeForTest = () async {};
+    await linkedEndsForTest(LinkedEnd.removed);
+    expect(await ask.send(0, arg, 'c'), 'held');
+    expect(spy.asks, hasLength(2));
   });
 }

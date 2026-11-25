@@ -1236,6 +1236,13 @@ class DeviceHistoryCopy {
     return true;
   }
 
+  /// the person asked to try again: a wait for the phone ends now, and the
+  /// next miss waits from the start of its gaps
+  void wake() {
+    _misses = 0;
+    _sleep.wake();
+  }
+
   /// the app goes (or a test kills it): the place stays as stored
   void stop() {
     _stopped = true;

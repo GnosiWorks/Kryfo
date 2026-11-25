@@ -28,6 +28,10 @@ const kLinkStuckFetch = Duration(seconds: 20);
 /// past this it says it is retrying whatever happens
 const kLinkStuckMost = Duration(seconds: 45);
 
+/// while it cannot tell, its phone's pair is listened on again and the
+/// phone asked again this often
+const kLinkHealEvery = Duration(minutes: 1);
+
 /// how far my phone's pair was walked: by none of our stores, by some, or
 /// by all of them with every line it brought opened
 enum LinkCaught { none, some, all }
@@ -64,9 +68,13 @@ class LinkCheck {
     required this.over,
     required this.online,
     required this.routeUp,
+    Future<bool> Function()? vouched,
+    Future<void> Function()? heal,
     DateTime Function()? clock,
     Future<void> Function(Duration)? wait,
-  }) : clock = clock ?? DateTime.now,
+  }) : vouched = vouched ?? (() async => false),
+       heal = heal ?? (() async {}),
+       clock = clock ?? DateTime.now,
        wait = wait ?? ((d) => Future<void>.delayed(d));
 
   final ValueNotifier<LinkCheckStage?> stage;
@@ -91,6 +99,14 @@ class LinkCheck {
 
   final bool Function() online;
   final bool Function() routeUp;
+
+  /// my phone answered this start's ask: its list names this device now.
+  /// the walk is not needed then, a removal it brought still wins
+  final Future<bool> Function() vouched;
+
+  /// the phone's pair listened on again and the phone asked again
+  final Future<void> Function() heal;
+
   final DateTime Function() clock;
   final Future<void> Function(Duration) wait;
 
@@ -99,13 +115,27 @@ class LinkCheck {
   static const later = Duration(seconds: 5);
   static const laterAfter = Duration(minutes: 2);
 
+  bool _again = false;
+
+  /// the person asked to try again: checking from the start, the pair
+  /// listened on again and the phone asked again at once
+  void retry() => _again = true;
+
   Future<void> run() async {
-    final start = clock();
+    var start = clock();
     DateTime? routeAt;
+    DateTime? healedAt;
     String? said;
     stage.value ??= LinkCheckStage.checking;
     while (true) {
       if (over()) return;
+      if (_again) {
+        _again = false;
+        start = clock();
+        healedAt = null;
+        routeAt = null;
+        stage.value = LinkCheckStage.checking;
+      }
       var failed = false;
       try {
         final end = await standing();
@@ -115,7 +145,7 @@ class LinkCheck {
             c == LinkCaught.all ||
             (c == LinkCaught.some &&
                 clock().difference(start) >= kLinkOneStore);
-        if (enough && await drained()) {
+        if ((enough && await drained()) || await vouched()) {
           // the walk may have brought the removal
           final after = await standing();
           if (after != null) return await removed(after);
@@ -136,6 +166,17 @@ class LinkCheck {
         routeAt ??= now;
       } else {
         routeAt = null;
+      }
+      // asked at once and then each kLinkHealEvery while it cannot tell
+      if (healedAt == null ||
+          now.difference(healedAt) >= kLinkHealEvery ||
+          now.isBefore(healedAt)) {
+        healedAt = now;
+        try {
+          await heal();
+        } catch (e) {
+          dlog('link check: heal failed (${e.runtimeType})');
+        }
       }
       if (stage.value == LinkCheckStage.checking &&
           linkCheckStuck(

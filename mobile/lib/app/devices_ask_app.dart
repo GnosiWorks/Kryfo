@@ -156,6 +156,8 @@ extension AppStateAsks on AppState {
     if (!linkedDevicesOn || !linkedRole) return false;
     final r = ownAskedOf(a);
     if (r == null) return false;
+    // the word on this start's ask whether the list still names me
+    if (_stillAnswered(r.id, r.outcome)) return true;
     final d = await live.open();
     final waits = await _askMap(d, kOwnAsksMeta);
     final w = waits.remove(r.id);
@@ -188,7 +190,8 @@ extension AppStateAsks on AppState {
   // a device's ask, as own sync hands it
   Future<bool> _ownAskIn(int ident, OwnPeer from, OwnAsk ask) async {
     if (!linkedDevicesOn || linkedRole) return false;
-    if (ident != kMainIdent || ask.kind != kAskAdd) return false;
+    if (ident != kMainIdent) return false;
+    if (ask.kind != kAskAdd && ask.kind != kAskStill) return false;
     final own = _ownSync;
     if (own == null) return false;
     // a device removed since is no device of mine: it gets no word at all
@@ -197,6 +200,14 @@ extension AppStateAsks on AppState {
     final k = _askKey(ask);
     // one taken already does nothing more
     if (await _answerSeen(d, k) != null) return true;
+    // whether my list still names it: it does, as asker() just said. the
+    // word goes whatever is open here, and names nothing of mine
+    if (ask.kind == kAskStill) {
+      if (!ownAskStands(ask, askClock())) return false;
+      await _answerNote(d, k);
+      await _ownAskSay(from, ask, RemoteAdd()..outcome = kAskOk);
+      return true;
+    }
     // held: it waits in the everyday database with its device, says
     // nothing meanwhile, and runs once the pin opens the everyday side
     if (_asksHeld) {

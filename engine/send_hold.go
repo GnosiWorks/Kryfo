@@ -111,3 +111,72 @@ func nostrSendLast(ident int, peerArg, msg string, opener bool) string {
 	}
 	return nostrSendWrap(c, msg, lane, true)
 }
+
+// a linked computer whose start check cannot tell yet asks its own phone
+// whether its list still names it: a few sealed asks per process go past
+// the hold, to its own phone alone, each taken again until a relay has it.
+// the phone drops anything from a device it removed, so an ask tells a
+// removed computer nothing and reaches no one else
+
+// the most asks let past the hold in one process
+const checkAsksMost = 16
+
+var checkAsks struct {
+	sync.Mutex
+	sums map[[32]byte]int
+}
+
+// [msg] is one of this process's asks: one taken before, or a new one
+// while there is room, each with its own count of wraps
+func checkAskTake(msg string) bool {
+	s := sha256.Sum256([]byte(msg))
+	checkAsks.Lock()
+	defer checkAsks.Unlock()
+	if checkAsks.sums == nil {
+		checkAsks.sums = map[[32]byte]int{}
+	}
+	n, ok := checkAsks.sums[s]
+	if !ok && len(checkAsks.sums) >= checkAsksMost {
+		return false
+	}
+	if n >= lastWordWraps {
+		return false
+	}
+	checkAsks.sums[s] = n + 1
+	return true
+}
+
+// a start check's ask, on the pair [peerArg] names: a seeded pair of this
+// linked device with its own phone, nothing else
+//
+//export HaloNostrSendAsk
+func HaloNostrSendAsk(cIdent C.int, cPeer, cMsg, cHow *C.char) *C.char {
+	return C.CString(nostrSendAsk(identArg(cIdent), goStr(cPeer), goStr(cMsg), goStr(cHow) == "opener"))
+}
+
+func nostrSendAsk(ident int, peerArg, msg string, opener bool) string {
+	c, peerHex, err := pairArg(ident, peerArg)
+	if err != nil {
+		if errors.Is(err, errBadPeer) {
+			return "error: bad peer pubkey"
+		}
+		return fmt.Sprintf("error: wrap: %v", err)
+	}
+	if !isLinked(ident) || c.dev == nil || c.seed == nil ||
+		c.dev.their != phoneDevice || c.peer != c.dev.myIdent {
+		return "error: an ask goes to my own phone alone"
+	}
+	if msg == "" || len(msg) > lastWordMost {
+		return "error: not an ask"
+	}
+	if !checkAskTake(msg) {
+		return "error: no more asks"
+	}
+	lane := sendLane(c, peerHex, false)
+	if opener {
+		if c, err = c.openerOf(); err != nil {
+			return fmt.Sprintf("error: wrap: %v", err)
+		}
+	}
+	return nostrSendWrap(c, msg, lane, true)
+}
