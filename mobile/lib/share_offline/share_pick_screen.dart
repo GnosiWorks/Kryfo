@@ -11,6 +11,7 @@ import '../store.dart' show kPlayBuild;
 import '../theme.dart';
 import '../widgets/motion.dart' show haloRoute;
 import 'share_api.dart';
+import 'share_chat.dart' show hookShareInChat;
 import 'share_flow_screen.dart';
 import 'share_sheets.dart';
 import 'share_session.dart';
@@ -52,8 +53,10 @@ void resetSharePack({bool anyPlatform = true}) {
 /// whether the share entries show: android, not play, a file to give
 final shareReady = ValueNotifier<bool>(false);
 
-/// starts reading the pack; [shareReady] flips once it can be shared
+/// starts reading the pack; [shareReady] flips once it can be shared.
+/// "send in a kryfo chat" hooks in with it
 void warmSharePack() {
+  hookShareInChat();
   sharePack().then((p) => shareReady.value = p != null);
 }
 

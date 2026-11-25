@@ -227,11 +227,6 @@ void main() {
   // play installs and updates apps itself; so does f-droid. kryfo never
   // downloads or installs an apk, in any build
   test('no build updates itself', () {
-    final banned = RegExp(
-      r'REQUEST_INSTALL_PACKAGES|package-archive|PackageInstaller|'
-      r'ACTION_INSTALL_PACKAGE|canRequestPackageInstalls|'
-      r'https?://\S*\.apk\b|releases/latest',
-    );
     final hits = <String>[];
     final roots = [Directory('lib'), Directory('android/app/src')];
     for (final root in roots) {
@@ -240,16 +235,63 @@ void main() {
         if (!RegExp(r'\.(dart|kt|java|xml)$').hasMatch(f.path)) continue;
         // the unit tests that check it is absent name it
         if (f.path.startsWith('android/app/src/test/')) continue;
-        // the two lines that keep it out: the manifest takes the permission
-        // away, and the open and share paths refuse the type
-        final text = f
-            .readAsStringSync()
-            .replaceAll(_takenAway, '')
-            .replaceAll(_refused, '');
-        if (banned.hasMatch(text)) hits.add(f.path);
+        if (_breaksGuard(f.path, f.readAsStringSync())) hits.add(f.path);
       }
     }
     expect(hits, isEmpty);
+  });
+
+  // the allowance is the type alone, and only in those places
+  test('only share kryfo offline names the apk type', () {
+    expect(_mayNameType('lib/share_offline/share_api.dart'), isTrue);
+    expect(_mayNameType('lib/share_offline/x/y.dart'), isTrue);
+    expect(
+      _mayNameType('android/app/src/foss/kotlin/app/kryfo/ShareOffline.kt'),
+      isTrue,
+    );
+    expect(_mayNameType('lib/share_offline.dart'), isFalse);
+    expect(_mayNameType('lib/screens/chat_screen.dart'), isFalse);
+    expect(_mayNameType('lib/share_offline_x/a.dart'), isFalse);
+    expect(
+      _mayNameType('android/app/src/main/kotlin/app/kryfo/ShareOffline.kt'),
+      isFalse,
+    );
+    expect(
+      _mayNameType('android/app/src/play/kotlin/app/kryfo/ShareOffline.kt'),
+      isFalse,
+    );
+    // the play build has no share plugin at all
+    expect(
+      File(
+        'android/app/src/play/kotlin/app/kryfo/ShareOffline.kt',
+      ).existsSync(),
+      isFalse,
+    );
+    for (final f in Directory(
+      'android/app/src/play',
+    ).listSync(recursive: true)) {
+      if (f is! File) continue;
+      expect(
+        f.readAsStringSync(),
+        isNot(contains('ShareOffline')),
+        reason: f.path,
+      );
+    }
+    // there the type alone passes; installing is caught as anywhere
+    const share = 'lib/share_offline/a.dart';
+    expect(_breaksGuard(share, "const t = '$_apkType';"), isFalse);
+    expect(_breaksGuard('lib/a.dart', "const t = '$_apkType';"), isTrue);
+    for (final s in [
+      'REQUEST_INSTALL_PACKAGES',
+      'PackageInstaller',
+      'ACTION_INSTALL_PACKAGE',
+      'canRequestPackageInstalls',
+      'https://x.org/k.apk',
+      'releases/latest',
+      'vnd.android.package-archive2',
+    ]) {
+      expect(_breaksGuard(share, "$_apkType $s"), isTrue, reason: s);
+    }
   });
 
   test('the store is read in one place', () {
@@ -268,3 +310,28 @@ final _takenAway = RegExp(
   r'REQUEST_INSTALL_PACKAGES" tools:node="remove" />',
 );
 const _refused = 'const val MIME = "application/vnd.android.package-archive"';
+
+const _apkType = 'application/vnd.android.package-archive';
+
+final _banned = RegExp(
+  r'REQUEST_INSTALL_PACKAGES|package-archive|PackageInstaller|'
+  r'ACTION_INSTALL_PACKAGE|canRequestPackageInstalls|'
+  r'https?://\S*\.apk\b|releases/latest',
+);
+
+// the two lines that keep it out go first: the manifest takes the
+// permission away, and the open and share paths refuse the type. share
+// kryfo offline hands its own app file on, so it names the type, there and
+// nowhere else; installing stays banned there too
+bool _breaksGuard(String path, String text) {
+  var t = text.replaceAll(_takenAway, '').replaceAll(_refused, '');
+  if (_mayNameType(path)) t = t.replaceAll(_apkType, '');
+  return _banned.hasMatch(t);
+}
+
+// where share kryfo offline lives: its dart folder and the foss plugin
+bool _mayNameType(String path) {
+  final p = path.replaceAll(r'\\', '/');
+  return p.startsWith('lib/share_offline/') ||
+      p == 'android/app/src/foss/kotlin/app/kryfo/ShareOffline.kt';
+}

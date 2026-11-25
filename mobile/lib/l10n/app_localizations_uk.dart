@@ -12974,4 +12974,83 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Попроси прочитати вголос 4 слова, які показує їхній Kryfo. Ось твої.';
+
+  @override
+  String get shareInChat => 'Надіслати в чаті Kryfo';
+
+  @override
+  String get shareInChatHint => 'Контакту з останньою версією Kryfo, який зможе передати далі';
+
+  @override
+  String get shareChatLimit => 'Файли до 50 МБ. Більшим може бути лише власний файл застосунку Kryfo.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version для Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo для Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Потрібна остання версія Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name: потрібна остання версія Kryfo. Після оновлення спробуй знову.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo дізнається версію з повідомлень співрозмовника';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo дізнається версію з повідомлень. Коли $name тобі напише, спробуй знову.';
+  }
+
+  @override
+  String get shareChatCantTake => 'Їхній Kryfo не може приймати файли застосунку';
+
+  @override
+  String get shareChatOnPhone => 'Відкрийте його на телефоні';
+
+  @override
+  String get shareChatNotSent => 'Kryfo не зміг підтвердити підпис цієї копії, тому вона залишається тут.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Надсилання · $done з $total МБ';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Завантажити · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done з $total МБ';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Замало місця. Потрібно $need, вільно $free.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '4 слова: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Зберегти';
+
+  @override
+  String get shareChatPass => 'Передати далі';
+
+  @override
+  String get shareChatInstallLine => 'Збережені файли встановлюються із застосунку «Файли».';
+
+  @override
+  String get shareChatRefused => 'Цей файл не був підписаний Kryfo, тому Kryfo його видалив.';
 }

@@ -12846,4 +12846,83 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Bitte sie, die 4 Wörter vorzulesen, die ihr Kryfo zeigt. Das hier sind deine.';
+
+  @override
+  String get shareInChat => 'In einem Kryfo-Chat senden';
+
+  @override
+  String get shareInChatHint => 'An einen Kontakt mit dem neuesten Kryfo, der es weitergeben kann';
+
+  @override
+  String get shareChatLimit => 'Dateien enden bei 50 MB. Nur Kryfos eigene App-Datei darf größer sein.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version für Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo für Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Braucht das neueste Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name braucht dafür das neueste Kryfo. Nach dem Update versuch es noch einmal.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo sieht die Version, sobald sie dir schreiben';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo sieht, welche Version $name hat, sobald sie dir schreiben. Dann versuch es noch einmal.';
+  }
+
+  @override
+  String get shareChatCantTake => 'Ihr Kryfo kann keine App-Dateien annehmen';
+
+  @override
+  String get shareChatOnPhone => 'Öffne sie auf deinem Handy';
+
+  @override
+  String get shareChatNotSent => 'Kryfo konnte die Signatur dieser Kopie nicht bestätigen, deshalb bleibt sie hier.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Wird gesendet · $done von $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Herunterladen · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done von $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Nicht genug Platz. Nötig sind $need, frei sind $free.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return 'Ihre 4 Wörter: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Speichern';
+
+  @override
+  String get shareChatPass => 'Weitergeben';
+
+  @override
+  String get shareChatInstallLine => 'Gespeicherte Dateien installierst du aus deiner Dateien-App.';
+
+  @override
+  String get shareChatRefused => 'Diese Datei war nicht von Kryfo signiert, deshalb hat Kryfo sie gelöscht.';
 }

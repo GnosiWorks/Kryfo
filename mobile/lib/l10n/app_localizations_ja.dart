@@ -12778,4 +12778,83 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => '相手のKryfoに表示される4つの単語を読み上げてもらいましょう。こちらがあなたの単語です。';
+
+  @override
+  String get shareInChat => 'Kryfoのチャットで送る';
+
+  @override
+  String get shareInChatHint => '最新のKryfoを使っていて、手渡しできる連絡先へ';
+
+  @override
+  String get shareChatLimit => 'ファイルは50 MBまでです。Kryfo自身のアプリファイルだけはそれを超えられます。';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Android版Kryfo $version';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Android版Kryfo';
+
+  @override
+  String get shareChatNeedsLatest => '最新のKryfoが必要です';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$nameがこれを受け取るには最新のKryfoが必要です。アップデート後にもう一度お試しください。';
+  }
+
+  @override
+  String get shareChatUnknown => '相手からメッセージが届くと、Kryfoがバージョンを確認できます';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$nameからメッセージが届くと、Kryfoがバージョンを確認できます。その後もう一度お試しください。';
+  }
+
+  @override
+  String get shareChatCantTake => '相手のKryfoはアプリファイルを受け取れません';
+
+  @override
+  String get shareChatOnPhone => 'スマホで開いてください';
+
+  @override
+  String get shareChatNotSent => 'このコピーの署名を確認できなかったため、ここに残ります。';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return '送信中 · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'ダウンロード · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return '空き容量が足りません。$need必要で、空きは$freeです。';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '4つの単語: $words';
+  }
+
+  @override
+  String get shareChatSave => '保存';
+
+  @override
+  String get shareChatPass => '手渡しする';
+
+  @override
+  String get shareChatInstallLine => '保存したファイルは「ファイル」アプリからインストールできます。';
+
+  @override
+  String get shareChatRefused => 'このファイルはKryfoの署名ではなかったため、Kryfoが削除しました。';
 }

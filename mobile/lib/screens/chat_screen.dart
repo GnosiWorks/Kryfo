@@ -98,6 +98,8 @@ import '../widgets/file_actions.dart'
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
 import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../share_offline/app_file.dart';
+import '../share_offline/share_chat.dart' show AppFileCard, appFileShown;
 import '../file_kind.dart'
     show
         FileShape,
@@ -469,6 +471,8 @@ class ChatScreen extends StatefulWidget {
   final String? nickname;
   final String? initialText;
   final String? jumpToUid;
+  // kryfo's own app file, to send as the chat opens (share kryfo offline)
+  final AppFileSend? appFile;
   // a support chat on the developer's own phone: the composer instead of
   // accept and decline, and the first reply takes it on
   final bool support;
@@ -483,6 +487,7 @@ class ChatScreen extends StatefulWidget {
     this.nickname,
     this.initialText,
     this.jumpToUid,
+    this.appFile,
     this.support = false,
   });
 
@@ -1868,8 +1873,12 @@ class _ChatScreenState extends State<ChatScreen>
     appState.addListener(_onAppStateChanged);
     mediaSendsTick.addListener(_mediaSendsMoved);
     fileWaits.addListener(_waitsMoved);
+    appFiles.addListener(_appFilesMoved);
     lockState.addListener(_lockLifted);
     claimChat(widget.peerHaloId);
+    if (widget.appFile case final a?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sendAppFile(a));
+    }
     (_openChats[widget.peerHaloId] ??= []).add(this);
     // opened under the lock: marked read once it lifts
     lockGuard.isLocked() ? _underLock = true : _markRead();
@@ -2321,6 +2330,59 @@ class _ChatScreenState extends State<ChatScreen>
     if (setEquals(now, _waitUids)) return;
     _waitUids = now;
     if (mounted) setState(() {});
+  }
+
+  // a checked app file's card replaces its plain file card
+  void _appFilesMoved() {
+    if (mounted) setState(() {});
+  }
+
+  // kryfo's own app file: a copy in the chat's media like any file sent,
+  // its facts kept for its card, then sent as a file is. media_send checks
+  // its signature again and cuts it into parts
+  Future<void> _sendAppFile(AppFileSend a) async {
+    if (_isDev && !await _ensureDevStarted()) return;
+    if (!mounted || _requestLocked || _sayMediaLater()) return;
+    final uid = newMsgUid();
+    final facts = AppFileFacts(
+      version: a.version,
+      size: a.size,
+      words: a.words,
+      out: true,
+    );
+    // its card shows at once, while the copy is made
+    setAppFile(uid, facts);
+    final shown = _Msg('out', '', DateTime.now(), sending: true, msgUid: uid)
+      ..fileName = appFileName(a.version)
+      ..preparing = true;
+    setState(() {
+      _messages.add(shown);
+      _normaliseMessages();
+    });
+    _scrollToEnd();
+    try {
+      final mediaDir = await session.mediaDirOf(widget.peerHaloId);
+      final dest = '${mediaDir.path}/f_$uid.apk';
+      await File(a.path).copy(dest);
+      await keepAppFile(
+        await session.chatDb(widget.peerHaloId),
+        uid,
+        facts,
+        cert: a.cert,
+      );
+      if (!mounted) return;
+      await _sendReady(
+        _Ready(uid, dest, fileName: appFileName(a.version)),
+        '',
+        shown: shown,
+      );
+    } catch (e) {
+      dlog('chat: app file not sent (${e.runtimeType})');
+      setAppFile(uid, null);
+      if (!mounted) return;
+      setState(() => _messages.remove(shown));
+      showHaloToast(context, l10n.chatCouldNotReadThat);
+    }
   }
 
   // a beat after the tick, so a send that just let go has written its row
@@ -7137,6 +7199,7 @@ class _ChatScreenState extends State<ChatScreen>
     appState.removeListener(_onAppStateChanged);
     mediaSendsTick.removeListener(_mediaSendsMoved);
     fileWaits.removeListener(_waitsMoved);
+    appFiles.removeListener(_appFilesMoved);
     _followTimer?.cancel();
     wallpaperRevision.removeListener(_loadWall);
     _devOpening
@@ -10512,9 +10575,30 @@ class _Bubble extends StatelessWidget {
                                             ),
                                           ),
                                         ),
+                                      // kryfo's own app file: its own card,
+                                      // waiting, coming, or checked
+                                      if (album == null &&
+                                          msg.fileName != null &&
+                                          appFileShown(msg.msgUid, isOut))
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 2,
+                                          ),
+                                          child: AppFileCard(
+                                            uid: msg.msgUid!,
+                                            isOut: isOut,
+                                            path: msg.filePath,
+                                            sending: isOut && msg.sending,
+                                            onGet: appState.downloadNow,
+                                            onPause: appState.pauseDownload,
+                                            onCancel: onStop == null
+                                                ? null
+                                                : () => onStop!(msg),
+                                          ),
+                                        )
                                       // here before its file: a card that
                                       // brings it, in place of the file
-                                      if (album == null &&
+                                      else if (album == null &&
                                           !isOut &&
                                           fileWaitOf(msg.msgUid) != null)
                                         Padding(

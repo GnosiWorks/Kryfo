@@ -12774,4 +12774,83 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Nhờ họ đọc to 4 từ mà Kryfo của họ hiện. Đây là của bạn.';
+
+  @override
+  String get shareInChat => 'Gửi trong cuộc trò chuyện Kryfo';
+
+  @override
+  String get shareInChatHint => 'Cho một người liên hệ dùng Kryfo bản mới nhất, người có thể chuyền tay tiếp';
+
+  @override
+  String get shareChatLimit => 'Tệp tối đa 50 MB. Chỉ tệp ứng dụng của chính Kryfo mới được lớn hơn.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version cho Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo cho Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Cần Kryfo bản mới nhất';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name cần Kryfo bản mới nhất để nhận tệp này. Khi họ cập nhật xong, hãy thử lại.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo biết phiên bản của họ khi họ nhắn cho bạn';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo biết $name dùng phiên bản nào khi họ nhắn cho bạn. Sau đó hãy thử lại.';
+  }
+
+  @override
+  String get shareChatCantTake => 'Kryfo của họ không nhận được tệp ứng dụng';
+
+  @override
+  String get shareChatOnPhone => 'Mở trên điện thoại của bạn';
+
+  @override
+  String get shareChatNotSent => 'Kryfo không xác nhận được chữ ký của bản này, nên nó vẫn ở đây.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Đang gửi · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Tải xuống · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Không đủ chỗ. Cần $need, còn trống $free.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '4 từ của nó: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Lưu';
+
+  @override
+  String get shareChatPass => 'Chuyền tay';
+
+  @override
+  String get shareChatInstallLine => 'Tệp đã lưu được cài từ ứng dụng Tệp.';
+
+  @override
+  String get shareChatRefused => 'Tệp này không do Kryfo ký, nên Kryfo đã xóa nó.';
 }

@@ -38,3 +38,9 @@ func HaloShareRoute() *C.char { return C.CString("{}") }
 
 //export HaloShareOwnSum
 func HaloShareOwnSum(cReq *C.char) *C.char { return C.CString(`{"ok":false,"why":"build"}`) }
+
+//export HaloAppFileCheck
+func HaloAppFileCheck(cReq *C.char) *C.char { return C.CString(`{"ok":false,"why":"build"}`) }
+
+//export HaloSumsCheck
+func HaloSumsCheck(cReq *C.char) *C.char { return C.CString("error: not in this build") }

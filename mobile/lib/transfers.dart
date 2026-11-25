@@ -227,20 +227,29 @@ class FileWait {
   final double share;
   // a zip's contents as its sender read them, shown before it comes
   final ZipGlance? glance;
+  // kryfo's own app file (share_offline/app_file.dart): its own card
+  final bool app;
+  // the last try found the phone too full for it
+  final bool full;
   const FileWait({
     required this.size,
     required this.state,
     required this.rule,
     this.share = 0,
     this.glance,
+    this.app = false,
+    this.full = false,
   });
 
-  FileWait copyWith({WaitState? state, double? share}) => FileWait(
+  FileWait copyWith({WaitState? state, double? share, bool? full}) => FileWait(
     size: size,
     state: state ?? this.state,
     rule: rule,
     share: share ?? this.share,
     glance: glance,
+    app: app,
+    // a new try starts with room until it finds none
+    full: full ?? (state == WaitState.coming ? false : this.full),
   );
 }
 

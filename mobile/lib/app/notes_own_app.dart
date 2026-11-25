@@ -480,7 +480,7 @@ extension AppStateNotes on AppState {
     final f = await fetchOf(db, uid);
     final frame = f == null ? null : unwrapMessage(f.wire).drop;
     if (f == null || f.sender != kOwnNotes.id || frame == null) return false;
-    engine.fileCancel('f:${frame.id}');
+    dropFetchCancel(frame);
     await _letFetchGo(db, f, frame, live.container.chatKey(kOwnNotes.id));
     return true;
   }

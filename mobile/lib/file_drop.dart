@@ -22,6 +22,14 @@ const kDropWire = 'bl';
 /// size would be chosen in [fileLimit], nothing else changes
 const kFreeFileBytes = 50 * 1024 * 1024;
 
+/// kryfo's own app file, sent in a chat, is the one file past
+/// [kFreeFileBytes]: it goes up as parts of at most [kAppPartBytes] each,
+/// every part an ordinary file on the service, and its frame lists them
+/// (share_offline/app_file.dart)
+const kAppPartBytes = 48 * 1024 * 1024;
+const kAppPartsMost = 10;
+const kAppFileMost = kAppPartBytes * kAppPartsMost;
+
 /// the most a version before the files service takes: its slices run out
 /// at kMaxFileSlices
 const kOldFileBytes = 15 * 1024 * 1024;
@@ -36,6 +44,13 @@ const kDropHost = 'f1';
 const _hosts = {kDropHost};
 
 final _hex32 = RegExp(r'^[0-9a-f]{32}$');
+final _partLeaf = RegExp(r'\.p[0-9]$');
+
+/// where part [i] of the app file fetched to [path] lands
+String partPathOf(String path, int i) => '$path.p$i';
+
+/// where the app file's parts are joined, until it passed its check
+String appJoinPathOf(String path) => '$path.join';
 final _hex64 = RegExp(r'^[0-9a-f]{64}$');
 
 // the engine's sealing: 64 KiB chunks, the count rounded up (dropPadChunks)
@@ -60,6 +75,10 @@ class DropFrame {
   // the file's sha256 as the sender read it, checked once it is opened
   final String sum;
   final String? token;
+  // the app file's parts, in order, each a frame of its own with its own
+  // token. empty for every other file. the frame's own place is its first
+  // part's; [size] and [sum] are the whole file's
+  final List<DropFrame> parts;
   const DropFrame({
     required this.host,
     required this.id,
@@ -68,7 +87,26 @@ class DropFrame {
     required this.chunks,
     required this.sum,
     this.token,
+    this.parts = const [],
   });
+
+  /// the app file's frame from its parts, as one recipient gets them
+  factory DropFrame.whole(List<DropFrame> parts, {required String sum}) {
+    final first = parts.first;
+    return DropFrame(
+      host: first.host,
+      id: first.id,
+      key: first.key,
+      size: parts.fold(0, (n, p) => n + p.size),
+      chunks: parts.fold(0, (n, p) => n + p.chunks),
+      sum: sum,
+      token: first.token,
+      parts: parts,
+    );
+  }
+
+  /// the app file, in parts
+  bool get whole => parts.isNotEmpty;
 
   Map<String, Object> toWire() => {
     'h': host,
@@ -78,6 +116,7 @@ class DropFrame {
     'c': chunks,
     'd': sum,
     't': ?token,
+    if (parts.isNotEmpty) 'p': [for (final p in parts) p.toWire()],
   };
 
   DropFrame withToken(String? t) => DropFrame(
@@ -93,7 +132,36 @@ class DropFrame {
   /// null for anything that is not a whole, sane frame of a file this
   /// version would send. one without a token is no frame: every sender
   /// gives one, and a file nobody can say got for would wait its week
-  static DropFrame? fromWire(Object? raw) => _parse(raw, token: true);
+  static DropFrame? fromWire(Object? raw) => raw is Map && raw.containsKey('p')
+      ? _parseWhole(raw)
+      : _parse(raw, token: true);
+
+  // the app file's frame: every part a whole frame with its token, at
+  // least two of them and no more than [kAppPartsMost], none past
+  // [kAppPartBytes], none twice, and the frame's own fields its first
+  // part's and the parts' sums
+  static DropFrame? _parseWhole(Map<Object?, Object?> raw) {
+    final p = raw['p'], d = raw['d'];
+    if (p is! List || p.length < 2 || p.length > kAppPartsMost) return null;
+    if (d is! String || !_hex64.hasMatch(d)) return null;
+    final parts = <DropFrame>[];
+    final ids = <String>{};
+    for (final x in p) {
+      final f = _parse(x, token: true);
+      if (f == null || f.size > kAppPartBytes || !ids.add(f.id)) return null;
+      parts.add(f);
+    }
+    final w = DropFrame.whole(parts, sum: d);
+    if (raw['h'] != w.host ||
+        raw['i'] != w.id ||
+        raw['k'] != w.key ||
+        raw['t'] != w.token ||
+        raw['s'] != w.size ||
+        raw['c'] != w.chunks) {
+      return null;
+    }
+    return w;
+  }
 
   static DropFrame? _parse(Object? raw, {required bool token}) {
     if (raw is! Map) return null;
@@ -119,7 +187,8 @@ class DropFrame {
   }
 
   /// what the engine fetches it with, into [path]. [blind]: the sealed
-  /// bytes only, with no key to open them (hidden chats closed)
+  /// bytes only, with no key to open them (hidden chats closed). the app
+  /// file is fetched part by part, each with its own job
   String fetchJob(String path, {bool blind = false}) => jsonEncode({
     'host': host,
     'id': id,
@@ -624,9 +693,11 @@ Future<List<File>> strayFetchFiles(Directory media, Set<String> named) async {
     await for (final e in dir.list(followLinks: false)) {
       if (e is! File) continue;
       var base = e.path;
-      for (final s in const ['.part', '.open']) {
+      for (final s in const ['.part', '.open', '.join']) {
         if (base.endsWith(s)) base = base.substring(0, base.length - s.length);
       }
+      // the app file's parts, beside the file they make
+      base = base.replaceFirst(_partLeaf, '');
       if (!named.contains(base)) out.add(e);
     }
   }

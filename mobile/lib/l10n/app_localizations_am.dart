@@ -12844,4 +12844,83 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'Kryfoቸው የሚያሳያቸውን 4 ቃላት እንዲያነቡልዎ ይጠይቁ። እነዚህ የእርስዎ ናቸው።';
+
+  @override
+  String get shareInChat => 'በKryfo ውይይት ይላኩ';
+
+  @override
+  String get shareInChatHint => 'አዲሱ Kryfo ላለው እና ሊያስተላልፈው ለሚችል እውቂያ';
+
+  @override
+  String get shareChatLimit => 'ፋይሎች እስከ 50 MB ናቸው። ከዚያ ማለፍ የሚችለው የKryfo የራሱ የመተግበሪያ ፋይል ብቻ ነው።';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version ለAndroid';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo ለAndroid';
+
+  @override
+  String get shareChatNeedsLatest => 'አዲሱ Kryfo ያስፈልጋል';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name ይህን ለመቀበል አዲሱ Kryfo ያስፈልጋቸዋል። ካዘመኑ በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get shareChatUnknown => 'መልዕክት ሲልኩልዎ Kryfo ስሪታቸውን ያያል';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name መልዕክት ሲልኩልዎ Kryfo ስሪታቸውን ያያል። ከዚያ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get shareChatCantTake => 'የእነሱ Kryfo የመተግበሪያ ፋይሎችን መቀበል አይችልም';
+
+  @override
+  String get shareChatOnPhone => 'በስልክዎ ላይ ይክፈቱት';
+
+  @override
+  String get shareChatNotSent => 'Kryfo የዚህን ቅጂ ፊርማ ማረጋገጥ አልቻለም፣ ስለዚህ እዚህ ይቆያል።';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'በመላክ ላይ · $done ከ$total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'ያውርዱ · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done ከ$total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'በቂ ቦታ የለም። $need ያስፈልጋል፣ ነፃ ያለው $free ነው።';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '4ቱ ቃላቱ፦ $words';
+  }
+
+  @override
+  String get shareChatSave => 'ያስቀምጡ';
+
+  @override
+  String get shareChatPass => 'አስተላልፉት';
+
+  @override
+  String get shareChatInstallLine => 'የተቀመጡ ፋይሎች ከፋይሎች መተግበሪያዎ ይጫናሉ።';
+
+  @override
+  String get shareChatRefused => 'ይህ ፋይል በKryfo የተፈረመ አልነበረም፣ ስለዚህ Kryfo ሰርዞታል።';
 }

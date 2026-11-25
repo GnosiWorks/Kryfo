@@ -343,7 +343,7 @@ func TestPlayEngineHasNoShareCode(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, f := range []string{"share_ffi.go", "share_fetch.go"} {
+	for _, f := range []string{"share_ffi.go", "share_fetch.go", "appfile_ffi.go"} {
 		if strings.Contains(string(files), f) {
 			t.Errorf("the play engine builds %s", f)
 		}

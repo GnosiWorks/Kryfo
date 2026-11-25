@@ -12774,6 +12774,85 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => '请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。';
+
+  @override
+  String get shareInChat => '在 Kryfo 聊天中发送';
+
+  @override
+  String get shareInChatHint => '发给用最新版 Kryfo、能把它传下去的联系人';
+
+  @override
+  String get shareChatLimit => '文件最大 50 MB。只有 Kryfo 自己的应用文件可以超过这个大小。';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version Android 版';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo Android 版';
+
+  @override
+  String get shareChatNeedsLatest => '需要最新版 Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name 需要最新版 Kryfo 才能收到。对方更新后再试一次。';
+  }
+
+  @override
+  String get shareChatUnknown => '对方给你发消息后，Kryfo 就能看到其版本';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name 给你发消息后，Kryfo 就能看到对方的版本。然后再试一次。';
+  }
+
+  @override
+  String get shareChatCantTake => '对方的 Kryfo 无法接收应用文件';
+
+  @override
+  String get shareChatOnPhone => '在手机上打开';
+
+  @override
+  String get shareChatNotSent => 'Kryfo 无法确认这个副本的签名，所以它留在这里。';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return '正在发送 · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return '下载 · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return '空间不足。需要 $need，可用 $free。';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '它的 4 个词：$words';
+  }
+
+  @override
+  String get shareChatSave => '保存';
+
+  @override
+  String get shareChatPass => '传下去';
+
+  @override
+  String get shareChatInstallLine => '保存的文件可在“文件”应用中安装。';
+
+  @override
+  String get shareChatRefused => '这个文件不是 Kryfo 签名的，所以 Kryfo 已将其删除。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25428,4 +25507,83 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareWordsAskLine => '請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。';
+
+  @override
+  String get shareInChat => '在 Kryfo 聊天中傳送';
+
+  @override
+  String get shareInChatHint => '傳給使用最新版 Kryfo、能把它傳下去的聯絡人';
+
+  @override
+  String get shareChatLimit => '檔案最大 50 MB。只有 Kryfo 自己的應用程式檔案可以超過這個大小。';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version Android 版';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo Android 版';
+
+  @override
+  String get shareChatNeedsLatest => '需要最新版 Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name 需要最新版 Kryfo 才能收到。對方更新後再試一次。';
+  }
+
+  @override
+  String get shareChatUnknown => '對方傳訊息給你後，Kryfo 就能看到其版本';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name 傳訊息給你後，Kryfo 就能看到對方的版本。然後再試一次。';
+  }
+
+  @override
+  String get shareChatCantTake => '對方的 Kryfo 無法接收應用程式檔案';
+
+  @override
+  String get shareChatOnPhone => '在手機上開啟';
+
+  @override
+  String get shareChatNotSent => 'Kryfo 無法確認這個副本的簽署，所以它留在這裡。';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return '正在傳送 · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return '下載 · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return '空間不足。需要 $need，可用 $free。';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '它的 4 個字詞：$words';
+  }
+
+  @override
+  String get shareChatSave => '儲存';
+
+  @override
+  String get shareChatPass => '傳下去';
+
+  @override
+  String get shareChatInstallLine => '儲存的檔案可在「檔案」應用程式中安裝。';
+
+  @override
+  String get shareChatRefused => '這個檔案不是由 Kryfo 簽署的，所以 Kryfo 已將其刪除。';
 }

@@ -22305,6 +22305,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
   String get shareWordsAskLine;
+
+  /// the way that sends the app file in a kryfo chat; also the sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Send in a Kryfo chat'**
+  String get shareInChat;
+
+  /// hint under "Send in a Kryfo chat": only contacts on the latest version can take it
+  ///
+  /// In en, this message translates to:
+  /// **'To a contact on the latest Kryfo, who can pass it on'**
+  String get shareInChatHint;
+
+  /// send in a chat sheet: why this one file may be bigger than the chat limit
+  ///
+  /// In en, this message translates to:
+  /// **'Files stop at 50 MB. Kryfo\'s own app file is the one that may go past it.'**
+  String get shareChatLimit;
+
+  /// the app file card in a chat, once checked; version like 0.6.4
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} for Android'**
+  String shareChatAppTitle(String version);
+
+  /// the app file card before it is downloaded and checked: no version shown yet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Android'**
+  String get shareChatAppPlain;
+
+  /// under a contact who cannot take the app file (older Kryfo); yellow
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the latest Kryfo'**
+  String get shareChatNeedsLatest;
+
+  /// toast on tapping that contact; name is their name or three words
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs the latest Kryfo to get this. Once they update, try again.'**
+  String shareChatNeedsLatestLine(String name);
+
+  /// under a contact whose Kryfo version is not known yet: it shows once they send a message
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sees their version once they write to you'**
+  String get shareChatUnknown;
+
+  /// toast on tapping that contact; name is their name or three words
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sees which version {name} has once they write to you. Then try again.'**
+  String shareChatUnknownLine(String name);
+
+  /// under a contact whose Kryfo is a store or computer build, which never takes the app file; yellow, and the toast on tapping them
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo can\'t take app files'**
+  String get shareChatCantTake;
+
+  /// a linked computer, in place of a received Kryfo app file: only the phone keeps it
+  ///
+  /// In en, this message translates to:
+  /// **'Open it on your phone'**
+  String get shareChatOnPhone;
+
+  /// toast: the app file did not pass the signature check, so it is not sent or passed on
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t confirm this copy\'s signature, so it stays here.'**
+  String get shareChatNotSent;
+
+  /// progress under the sent app file; numbers are megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'Sending · {done} of {total} MB'**
+  String shareChatSending(int done, int total);
+
+  /// button on the received app file; size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Download · {size}'**
+  String shareChatDownload(String size);
+
+  /// progress under the app file coming in; numbers are megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} MB'**
+  String shareChatProgress(int done, int total);
+
+  /// the phone is too full for the app file; sizes like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space. It needs {need}, {free} is free.'**
+  String shareChatNoSpace(String need, String free);
+
+  /// the checked app file's 4 words, in English, separated by spaces
+  ///
+  /// In en, this message translates to:
+  /// **'Its 4 words: {words}'**
+  String shareChatWords(String words);
+
+  /// button: save the received app file where the person picks
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get shareChatSave;
+
+  /// button: open Share Kryfo offline with the received app file
+  ///
+  /// In en, this message translates to:
+  /// **'Pass it on'**
+  String get shareChatPass;
+
+  /// under the received app file: Kryfo cannot install apps itself
+  ///
+  /// In en, this message translates to:
+  /// **'Saved files install from your Files app.'**
+  String get shareChatInstallLine;
+
+  /// line added to a message whose app file failed the signature check and was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'This file wasn\'t signed by Kryfo, so Kryfo deleted it.'**
+  String get shareChatRefused;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

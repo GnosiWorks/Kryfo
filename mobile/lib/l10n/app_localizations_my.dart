@@ -12784,4 +12784,83 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get shareWordsAskLine => 'သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။';
+
+  @override
+  String get shareInChat => 'Kryfo ချတ်တွင် ပို့ရန်';
+
+  @override
+  String get shareInChatHint => 'နောက်ဆုံး Kryfo သုံးပြီး လက်ဆင့်ကမ်းပေးနိုင်သော အဆက်အသွယ်ထံ';
+
+  @override
+  String get shareChatLimit => 'ဖိုင်များသည် 50 MB အထိသာ ဖြစ်သည်။ Kryfo ၏ ကိုယ်ပိုင် အက်ပ်ဖိုင်သာ ထိုထက် ကျော်နိုင်သည်။';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Android အတွက် Kryfo $version';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Android အတွက် Kryfo';
+
+  @override
+  String get shareChatNeedsLatest => 'နောက်ဆုံး Kryfo လိုအပ်သည်';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return 'ဤဖိုင်ကို ရရန် $name တွင် နောက်ဆုံး Kryfo လိုအပ်သည်။ အပ်ဒိတ်လုပ်ပြီးနောက် ထပ်စမ်းပါ။';
+  }
+
+  @override
+  String get shareChatUnknown => 'သူတို့ မက်ဆေ့ချ် ပို့လာသောအခါ Kryfo က ဗားရှင်းကို မြင်သည်';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name က သင့်ထံ မက်ဆေ့ချ် ပို့လာသောအခါ Kryfo က မည်သည့်ဗားရှင်းဖြစ်ကြောင်း မြင်သည်။ ထို့နောက် ထပ်စမ်းပါ။';
+  }
+
+  @override
+  String get shareChatCantTake => 'သူတို့၏ Kryfo သည် အက်ပ်ဖိုင်များကို လက်မခံနိုင်ပါ';
+
+  @override
+  String get shareChatOnPhone => 'သင့်ဖုန်းတွင် ဖွင့်ပါ';
+
+  @override
+  String get shareChatNotSent => 'Kryfo သည် ဤမိတ္တူ၏ လက်မှတ်ကို အတည်မပြုနိုင်သဖြင့် ဤနေရာတွင်သာ ရှိနေမည်။';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'ပို့နေသည် · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'ဒေါင်းလုဒ် · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'နေရာ မလုံလောက်ပါ။ $need လိုအပ်ပြီး $free လွတ်နေသည်။';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '၎င်း၏ စကားလုံး 4 လုံး- $words';
+  }
+
+  @override
+  String get shareChatSave => 'သိမ်းရန်';
+
+  @override
+  String get shareChatPass => 'လက်ဆင့်ကမ်းရန်';
+
+  @override
+  String get shareChatInstallLine => 'သိမ်းထားသော ဖိုင်များကို Files အက်ပ်မှ ထည့်သွင်းနိုင်သည်။';
+
+  @override
+  String get shareChatRefused => 'ဤဖိုင်ကို Kryfo လက်မှတ်ထိုးထားခြင်း မဟုတ်သဖြင့် Kryfo က ဖျက်လိုက်သည်။';
 }
