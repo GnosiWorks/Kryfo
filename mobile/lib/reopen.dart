@@ -21,7 +21,9 @@ const kReopenWait = Duration(seconds: 5);
 Future<bool> reopenApp({
   Duration wait = kReopenWait,
   void Function()? end,
+  bool? phone,
 }) async {
+  final android = phone ?? Platform.isAndroid;
   for (final (ch, name) in [(_channel, 'screen'), (_restart, 'process')]) {
     try {
       await ch.invokeMethod<void>('reopen');
@@ -29,19 +31,16 @@ Future<bool> reopenApp({
       dlog('reopen ($name): ${e.runtimeType}');
       continue;
     }
+    // a computer's reopen starts the new run and ends this one itself
+    if (!android) return true;
     // the native side ends this process within seconds
     await Future<void>.delayed(wait);
     dlog('reopen ($name): still here');
   }
-  // asked to restart and nothing would: the process ends all the same, and
-  // the next open is a new one. never on a computer, whose own reopen is
-  // the screen's channel
-  (end ?? _endOnPhone)();
+  // asked to restart and nothing would: on a phone the process ends all
+  // the same, and the next open is a new one
+  if (android) (end ?? () => exit(0))();
   return false;
-}
-
-void _endOnPhone() {
-  if (Platform.isAndroid) exit(0);
 }
 
 const _restart = MethodChannel('halo/restart');

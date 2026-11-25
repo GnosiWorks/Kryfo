@@ -37,7 +37,11 @@ void main() {
       asked.add('process ${c.method}');
       return null;
     });
-    await reopenApp(wait: Duration.zero, end: () => asked.add('end'));
+    await reopenApp(
+      wait: Duration.zero,
+      end: () => asked.add('end'),
+      phone: true,
+    );
     expect(asked, ['process reopen', 'end']);
   });
 
@@ -55,9 +59,21 @@ void main() {
     final ok = await reopenApp(
       wait: Duration.zero,
       end: () => asked.add('end'),
+      phone: true,
     );
     // still here after both: the process ends all the same
     expect(asked, ['screen reopen', 'process reopen', 'end']);
     expect(ok, isFalse);
+  });
+
+  test('a computer reopens on the screen channel alone', () async {
+    final asked = <String>[];
+    messenger.setMockMethodCallHandler(screen, (c) async {
+      asked.add('screen ${c.method}');
+      return null;
+    });
+    final ok = await reopenApp(end: () => asked.add('end'), phone: false);
+    expect(asked, ['screen reopen']);
+    expect(ok, isTrue);
   });
 }
