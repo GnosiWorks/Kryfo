@@ -397,6 +397,35 @@ void main() {
     expect(await queued, isNull);
     expect(shade.up, isEmpty);
   });
+
+  // a computer linked to the phone says so in the shade: with plain on it
+  // says only the plain line, as every other ring does
+  test('a computer linked says only the plain line with plain on', () async {
+    final shade = _start(prefs: {'notif_plain': true});
+    await postComputerLinked();
+    final n = shade.shown.single;
+    expect(n.title, isNull);
+    expect(n.body, l10n.notifPlainLine);
+    expect(n.d.channelId, 'kryfo_plain');
+    expect(n.d.color, isNull);
+    expect(n.d.styleInformation, isNull);
+    expect(n.d.icon, 'ic_plain_dot');
+    expect(shade.payloads.single, kListPayload);
+  });
+
+  test('a computer linked says it by name with plain off', () async {
+    final shade = _start(prefs: {'notif_hide_content': false});
+    await postComputerLinked();
+    final n = shade.shown.single;
+    expect(n.title, l10n.devicesNewComputerNotice);
+    expect(n.body, l10n.devicesNewComputerShade);
+  });
+
+  test('a computer linked shows nothing in a decoy', () async {
+    final shade = _start(prefs: {'notif_plain': true}, quiet: true);
+    await postComputerLinked();
+    expect(shade.shown, isEmpty);
+  });
 }
 
 Future<int?> _ringId(String chat) => showMessageNotification(
