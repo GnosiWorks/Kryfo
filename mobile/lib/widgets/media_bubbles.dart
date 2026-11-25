@@ -10,6 +10,7 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../screen_awake.dart';
 import '../theme.dart';
 import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
@@ -299,6 +300,12 @@ class VoiceBubbleState extends State<VoiceBubble> {
     if (!_coming) _checkExists();
     _player.playerStateStream.listen((st) {
       if (!mounted) return;
+      // the screen stays on while the note plays, and sleeps after
+      st.playing &&
+              st.processingState != ProcessingState.completed &&
+              st.processingState != ProcessingState.idle
+          ? holdScreenAwake(this)
+          : letScreenSleep(this);
       setState(() => _playing = st.playing);
       // android takes the codec back when it wants it, and other audio can
       // stop us too. a lost source has to be loaded again, and _toggle puts
@@ -344,6 +351,7 @@ class VoiceBubbleState extends State<VoiceBubble> {
     _unguard?.call();
     _unguard = null;
     VoiceTurn.letGo(this);
+    letScreenSleep(this);
     // the next tap loads it again and carries on from here
     _ready = false;
     _player.stop();
@@ -488,6 +496,7 @@ class VoiceBubbleState extends State<VoiceBubble> {
     VoiceSpeed.now.removeListener(_speedChanged);
     historyFilesComing.removeListener(_comingChanged);
     VoiceTurn.letGo(this);
+    letScreenSleep(this);
     _unguard?.call();
     // a player let go while it was still coming up can fail to close its
     // streams: the bubble is gone either way
