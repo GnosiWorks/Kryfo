@@ -11115,9 +11115,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notesDropToKeep => 'Отпусти здесь, чтобы сохранить';
 
   @override
-  String get notesOnAllDevices => 'На всех твоих устройствах';
-
-  @override
   String get notesKeepAnything => 'Храни здесь текст, фото и файлы. Они появляются на всех твоих устройствах.';
 
   @override
@@ -13067,4 +13064,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'Этот файл не был подписан Kryfo, поэтому Kryfo его удалил.';
+
+  @override
+  String get linkConfirmTitle => 'Подтвердите на телефоне';
+
+  @override
+  String get linkConfirmLine => 'Откройте Kryfo на телефоне. Как только он подтвердит, что этот компьютер всё ещё связан, сообщения будут уходить отсюда.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Связывайте только свой компьютер, который сейчас перед вами. Любой, кого вы свяжете, сможет читать и отправлять все ваши сообщения.';
+
+  @override
+  String get devicesNewComputerNotice => 'Связан новый компьютер';
+
+  @override
+  String get devicesNewComputerShade => 'Он может читать и отправлять ваши сообщения. Если он не ваш, откройте Kryfo и удалите его.';
+
+  @override
+  String get notesSyncedWithDevices => 'Синхронизировано с вашими устройствами';
 }

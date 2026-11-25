@@ -3124,7 +3124,6 @@
   "chatDeviceRemoved": "{name} একটি ডিভাইস সরিয়েছেন",
   "chatDeviceListUnchecked": "{name}-এর ডিভাইসের তালিকা যাচাই করা যায়নি",
   "notesDropToKeep": "রাখতে এখানে ছেড়ে দিন",
-  "notesOnAllDevices": "আপনার সব ডিভাইসে",
   "notesKeepAnything": "এখানে লেখা, ছবি আর ফাইল রাখুন। এগুলো আপনার সব ডিভাইসে দেখায়।",
   "notesGoneEverywhere": "এটি আপনার সব ডিভাইস থেকে চিরতরে চলে যাবে।",
   "notesDeleteAllEverywhere": "প্রতিটি নোট আপনার সব ডিভাইস থেকে চিরতরে চলে যাবে।",
@@ -3690,5 +3689,11 @@
   "shareChatSave": "সেভ করুন",
   "shareChatPass": "হাতে হাতে দিন",
   "shareChatInstallLine": "সেভ করা ফাইল আপনার Files অ্যাপ থেকে ইনস্টল হয়।",
-  "shareChatRefused": "এই ফাইলটি Kryfo-র সাইন করা ছিল না, তাই Kryfo এটি মুছে দিয়েছে।"
+  "shareChatRefused": "এই ফাইলটি Kryfo-র সাইন করা ছিল না, তাই Kryfo এটি মুছে দিয়েছে।",
+  "linkConfirmTitle": "আপনার ফোনে নিশ্চিত করুন",
+  "linkConfirmLine": "আপনার ফোনে Kryfo খুলুন। এই কম্পিউটার এখনও লিংক করা আছে বলে ফোন নিশ্চিত করলে আপনার মেসেজ এখান থেকে যাবে।",
+  "devicesLinkOwnWarning": "শুধু আপনার নিজের এবং আপনার সামনে থাকা কম্পিউটারই লিংক করুন। যাকে লিংক করবেন সে আপনার সব মেসেজ পড়তে ও পাঠাতে পারবে।",
+  "devicesNewComputerNotice": "নতুন কম্পিউটার লিংক হয়েছে",
+  "devicesNewComputerShade": "এটি আপনার মেসেজ পড়তে ও পাঠাতে পারে। এটি আপনার না হলে Kryfo খুলে সরিয়ে দিন।",
+  "notesSyncedWithDevices": "আপনার ডিভাইসগুলোর সাথে সিঙ্ক করা"
 }

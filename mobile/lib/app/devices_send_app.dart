@@ -53,6 +53,29 @@ class _LastWordWire implements DeviceWire {
 @visibleForTesting
 DeviceWire get lastWordWireForTest => _LastWordWire();
 
+// a linked computer's ask to its phone while its start check cannot tell:
+// only while that check runs, never in the decoy, a quiet session or after
+// a removal, and the engine takes a few sealed asks on this path, to my
+// own phone alone
+class _CheckAskWire implements DeviceWire {
+  static bool get _held =>
+      linkCheck.value == null ||
+      _linkRemoved ||
+      _linkedEnding ||
+      sessionQuiet ||
+      (_madeApp?._quietMarked ?? false);
+
+  @override
+  Future<String> send(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendAsk(ident, arg, cipher);
+  @override
+  Future<String> sendOpener(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendAsk(ident, arg, cipher, opener: true);
+}
+
+@visibleForTesting
+DeviceWire get checkAskWireForTest => _CheckAskWire();
+
 // the device sessions the send and receive loops use. on a linked device
 // a contact's phone, and mine, are devices here: built as the phone's own
 // identity they would be refused, and nothing from device 1 would open

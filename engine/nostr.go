@@ -703,6 +703,19 @@ func pageQuiet() time.Duration {
 	return 20 * time.Second
 }
 
+// a walk that got nowhere on a socket that stays up asks again after this,
+// doubled each time to walkAgainMost. a var for the tests
+var walkAgainSet atomic.Int64
+
+const walkAgainMost = 5 * time.Minute
+
+func walkAgainAfter() time.Duration {
+	if d := walkAgainSet.Load(); d > 0 {
+		return time.Duration(d)
+	}
+	return 30 * time.Second
+}
+
 // how many times its limit a page reads at most while it waits for the
 // eose. a contact's photo is a hundred wraps, and a relay can send them
 // among a page's stored events; only one that ignores the limit pays for
@@ -2818,6 +2831,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 							// walked before, and its walk pauses in junk
 							fc := lane == laneFirstContact
 							skip := m
+							again := walkAgainAfter()
 							if fc && !skip.Started() {
 								skip = junkOf(ck)
 							}
@@ -2887,10 +2901,33 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 									if skip.Started() && from <= skip.Top && from > skip.Cursor {
 										start = skip.Cursor
 									}
-									if cctx.Err() == nil && res.Until < start {
-										r.close()
+									if cctx.Err() != nil {
+										return
 									}
-									return
+									if res.Until < start {
+										r.close()
+										return
+									}
+									// a public relay's read ends as before
+									if !ownEntry {
+										return
+									}
+									// got nowhere on one of our stores: asked
+									// again on this socket in a while, so one
+									// page that went quiet does not leave the
+									// address unwalked for as long as the socket
+									// lives. what waits on this walk is let go
+									// first
+									settled()
+									t := time.NewTimer(again)
+									select {
+									case <-cctx.Done():
+										t.Stop()
+										return
+									case <-t.C:
+									}
+									again = min(again*2, walkAgainMost)
+									continue
 								}
 								break
 							}

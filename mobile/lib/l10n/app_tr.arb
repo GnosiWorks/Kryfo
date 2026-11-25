@@ -3124,7 +3124,6 @@
   "chatDeviceRemoved": "{name} bir cihazı kaldırdı",
   "chatDeviceListUnchecked": "{name} kişisinin cihaz listesi denetlenemedi",
   "notesDropToKeep": "Saklamak için buraya bırak",
-  "notesOnAllDevices": "Tüm cihazlarında",
   "notesKeepAnything": "Yazılarını, fotoğraflarını ve dosyalarını burada sakla. Tüm cihazlarında görünürler.",
   "notesGoneEverywhere": "Tüm cihazlarından kalıcı olarak silinir.",
   "notesDeleteAllEverywhere": "Tüm notlar tüm cihazlarından kalıcı olarak silinir.",
@@ -3690,5 +3689,11 @@
   "shareChatSave": "Kaydet",
   "shareChatPass": "Elden ele ver",
   "shareChatInstallLine": "Kaydedilen dosyalar Dosyalar uygulamasından kurulur.",
-  "shareChatRefused": "Bu dosya Kryfo tarafından imzalanmamıştı, bu yüzden Kryfo onu sildi."
+  "shareChatRefused": "Bu dosya Kryfo tarafından imzalanmamıştı, bu yüzden Kryfo onu sildi.",
+  "linkConfirmTitle": "Telefonundan onayla",
+  "linkConfirmLine": "Telefonunda Kryfo’yu aç. Bu bilgisayarın hâlâ bağlı olduğunu doğruladığında mesajların buradan gider.",
+  "devicesLinkOwnWarning": "Yalnızca sana ait ve önünde duran bir bilgisayarı bağla. Bağladığın herkes tüm mesajlarını okuyabilir ve gönderebilir.",
+  "devicesNewComputerNotice": "Yeni bilgisayar bağlandı",
+  "devicesNewComputerShade": "Mesajlarını okuyabilir ve gönderebilir. Senin değilse Kryfo’yu açıp kaldır.",
+  "notesSyncedWithDevices": "Cihazlarınla eşitlendi"
 }

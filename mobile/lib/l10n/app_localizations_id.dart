@@ -10923,9 +10923,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get notesDropToKeep => 'Lepaskan di sini untuk menyimpannya';
 
   @override
-  String get notesOnAllDevices => 'Di semua perangkatmu';
-
-  @override
   String get notesKeepAnything => 'Simpan tulisan, foto, dan file di sini. Semuanya muncul di semua perangkatmu.';
 
   @override
@@ -12864,4 +12861,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'File ini tidak ditandatangani Kryfo, jadi Kryfo menghapusnya.';
+
+  @override
+  String get linkConfirmTitle => 'Konfirmasi di ponselmu';
+
+  @override
+  String get linkConfirmLine => 'Buka Kryfo di ponselmu. Begitu ponselmu memastikan komputer ini masih tertaut, pesanmu terkirim dari sini.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Tautkan hanya komputer milikmu yang ada di depanmu. Siapa pun yang kamu tautkan bisa membaca dan mengirim semua pesanmu.';
+
+  @override
+  String get devicesNewComputerNotice => 'Komputer baru tertaut';
+
+  @override
+  String get devicesNewComputerShade => 'Komputer ini bisa membaca dan mengirim pesanmu. Kalau bukan milikmu, buka Kryfo dan hapus.';
+
+  @override
+  String get notesSyncedWithDevices => 'Tersinkron dengan perangkatmu';
 }

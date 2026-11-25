@@ -10987,9 +10987,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notesDropToKeep => 'Déposez ici pour le garder';
 
   @override
-  String get notesOnAllDevices => 'Sur tous vos appareils';
-
-  @override
   String get notesKeepAnything => 'Gardez ici des mots, des photos et des fichiers. Ils apparaissent sur tous vos appareils.';
 
   @override
@@ -12936,4 +12933,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'Ce fichier n’était pas signé par Kryfo, Kryfo l’a donc supprimé.';
+
+  @override
+  String get linkConfirmTitle => 'Confirmez depuis votre téléphone';
+
+  @override
+  String get linkConfirmLine => 'Ouvrez Kryfo sur votre téléphone. Dès qu’il confirme que cet ordinateur est toujours associé, vos messages partent d’ici.';
+
+  @override
+  String get devicesLinkOwnWarning => 'N’associez qu’un ordinateur qui vous appartient et que vous avez devant vous. Toute personne associée peut lire et envoyer tous vos messages.';
+
+  @override
+  String get devicesNewComputerNotice => 'Nouvel ordinateur associé';
+
+  @override
+  String get devicesNewComputerShade => 'Il peut lire et envoyer vos messages. S’il n’est pas à vous, ouvrez Kryfo et retirez-le.';
+
+  @override
+  String get notesSyncedWithDevices => 'Synchronisé avec vos appareils';
 }

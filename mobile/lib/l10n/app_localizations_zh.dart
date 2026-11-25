@@ -10923,9 +10923,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notesDropToKeep => '拖到这里松开即可保存';
 
   @override
-  String get notesOnAllDevices => '在你所有的设备上';
-
-  @override
   String get notesKeepAnything => '在这里保存文字、照片和文件。它们会出现在你所有的设备上。';
 
   @override
@@ -12864,6 +12861,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareChatRefused => '这个文件不是 Kryfo 签名的，所以 Kryfo 已将其删除。';
+
+  @override
+  String get linkConfirmTitle => '在手机上确认';
+
+  @override
+  String get linkConfirmLine => '在手机上打开 Kryfo。手机确认这台电脑仍已关联后，你的消息就会从这里发出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只关联你自己的、就在你面前的电脑。你关联的任何人都能读取并发送你的所有消息。';
+
+  @override
+  String get devicesNewComputerNotice => '已关联新电脑';
+
+  @override
+  String get devicesNewComputerShade => '它可以读取和发送你的消息。如果不是你的电脑，请打开 Kryfo 将其移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已与你的设备同步';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23667,9 +23682,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notesDropToKeep => '拖到這裡放開即可保存';
 
   @override
-  String get notesOnAllDevices => '在你所有的裝置上';
-
-  @override
   String get notesKeepAnything => '在這裡保存文字、照片和檔案。它們會出現在你所有的裝置上。';
 
   @override
@@ -25608,4 +25620,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareChatRefused => '這個檔案不是由 Kryfo 簽署的，所以 Kryfo 已將其刪除。';
+
+  @override
+  String get linkConfirmTitle => '在手機上確認';
+
+  @override
+  String get linkConfirmLine => '在手機上開啟 Kryfo。手機確認這台電腦仍已連結後，你的訊息就會從這裡送出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只連結你自己的、就在你面前的電腦。你連結的任何人都能讀取並傳送你的所有訊息。';
+
+  @override
+  String get devicesNewComputerNotice => '已連結新電腦';
+
+  @override
+  String get devicesNewComputerShade => '它可以讀取和傳送你的訊息。如果不是你的電腦，請開啟 Kryfo 將它移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已與你的裝置同步';
 }

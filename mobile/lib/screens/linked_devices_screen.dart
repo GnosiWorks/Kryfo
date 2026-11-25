@@ -116,7 +116,7 @@ String devicesRowValue(List<OwnDevice> all) {
   if (all.length == 1) {
     final n = all.single;
     return (
-      title: l10n.devicesNewNotice,
+      title: l10n.devicesNewComputerNotice,
       line: l10n.devicesNewNoticeLine(
         n.name,
         dayMonthMaybeYear(n.at, now: now),
@@ -158,7 +158,15 @@ class LinkedDevicesScreen extends StatefulWidget {
   final DateTime Function()? now;
   // the history copy's page, opened from a link that took
   final WidgetBuilder? copyPage;
-  const LinkedDevicesScreen({super.key, this.source, this.now, this.copyPage});
+  // a device whose removal is asked as the page opens (a new device's card)
+  final String? removeFirst;
+  const LinkedDevicesScreen({
+    super.key,
+    this.source,
+    this.now,
+    this.copyPage,
+    this.removeFirst,
+  });
 
   @override
   State<LinkedDevicesScreen> createState() => _LinkedDevicesScreenState();
@@ -187,9 +195,22 @@ class _LinkedDevicesScreenState extends State<LinkedDevicesScreen> {
     super.dispose();
   }
 
+  bool _askedFirst = false;
+
   Future<void> _load() async {
     final all = await _source.load();
-    if (mounted) setState(() => _devices = all);
+    if (!mounted) return;
+    setState(() => _devices = all);
+    // the card's Remove: the same question as the row's, once
+    final first = widget.removeFirst;
+    if (first == null || _askedFirst) return;
+    _askedFirst = true;
+    for (final d in all) {
+      if (d.id == first && !d.thisDevice) {
+        await _remove(d);
+        return;
+      }
+    }
   }
 
   List<OwnDevice> get _others => [

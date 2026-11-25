@@ -16,6 +16,17 @@ part of '../main.dart';
 /// deleted or cleared. the notes page reads itself again
 final notesMoved = ValueNotifier<int>(0);
 
+/// whether note to self reaches another device of mine, as last read: the
+/// lines say it is synced then
+final notesSynced = ValueNotifier<bool>(false);
+
+/// read again, after a device was linked or removed, or at a start
+Future<void> notesSyncedRead() async {
+  try {
+    await notesApp.ownNotesShared();
+  } catch (_) {}
+}
+
 /// how long a note waits for its way to my devices before it is let go,
 /// as an own copy is (device_send.dart)
 const kOwnNoteKept = Duration(days: 7);
@@ -48,12 +59,15 @@ extension AppStateNotes on AppState {
   /// side with a device linked. never the decoy's or a quiet session's
   Future<bool> ownNotesShared() async {
     final own = _ownSync;
-    if (own == null || !_ownSends) return false;
-    try {
-      return (await own.others(kMainIdent)).isNotEmpty;
-    } catch (_) {
-      return false;
+    var on = false;
+    if (own != null && _ownSends) {
+      try {
+        on = (await own.others(kMainIdent)).isNotEmpty;
+      } catch (_) {}
     }
+    // the decoy's notes never leave: it reads nothing for the everyday side
+    if (_ownSends) notesSynced.value = on;
+    return on;
   }
 
   /// [uid], a note just kept here, owed to my other devices. nothing is

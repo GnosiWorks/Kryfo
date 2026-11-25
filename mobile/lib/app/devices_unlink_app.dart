@@ -167,6 +167,14 @@ Future<void> _quietTick() async {
 
 /// the devices page's removal: from the everyday side of the phone alone
 Future<void> _unlinkOwn(List<String> uids) async {
+  try {
+    await _unlinkOwnNow(uids);
+  } finally {
+    unawaited(notesSyncedRead());
+  }
+}
+
+Future<void> _unlinkOwnNow(List<String> uids) async {
   await _ownUnlink?.remove(uids, why: kGoneRemoved);
 }
 
@@ -388,6 +396,24 @@ Future<void> _closeUnlinked() async {
 // the 'ou' word to my phone, sealed on its own session
 Future<DevLast?> _sealWord(DeviceSend send, DeviceState ds, String word) async {
   final m = await _devMeOf(kMainIdent);
+  if (m == null) return null;
+  return _sealToPhone(
+    send,
+    ds,
+    '$kEnvelopePrefix${jsonEncode({
+      'u': 'ou:${m.device}',
+      'ou': {'w': word},
+    })}',
+  );
+}
+
+// [frame] sealed on my phone's session now, kept nowhere
+Future<DevLast?> _sealToPhone(
+  DeviceSend send,
+  DeviceState ds,
+  String frame,
+) async {
+  final m = await _devMeOf(kMainIdent);
   final cur = await ds.call(await live.open(), 'current', {
     'ident': kMainIdent,
   });
@@ -403,11 +429,7 @@ Future<DevLast?> _sealWord(DeviceSend send, DeviceState ds, String word) async {
     addr: kOwnDevices,
     pin: phone.first['key'] as String,
     reg: (phone.first['reg'] as num?)?.toInt() ?? 0,
-    frame:
-        '$kEnvelopePrefix${jsonEncode({
-          'u': 'ou:${m.device}',
-          'ou': {'w': word},
-        })}',
+    frame: frame,
   );
 }
 

@@ -10927,9 +10927,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notesDropToKeep => 'ここにドロップして保存';
 
   @override
-  String get notesOnAllDevices => 'すべての端末に';
-
-  @override
   String get notesKeepAnything => '文字、写真、ファイルをここに保存できます。すべての端末に表示されます。';
 
   @override
@@ -12868,4 +12865,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'このファイルはKryfoの署名ではなかったため、Kryfoが削除しました。';
+
+  @override
+  String get linkConfirmTitle => 'スマホで確認してください';
+
+  @override
+  String get linkConfirmLine => 'スマホでKryfoを開いてください。このパソコンがまだリンクされていると確認されると、ここからメッセージを送れます。';
+
+  @override
+  String get devicesLinkOwnWarning => '自分のもので、いま目の前にあるパソコンだけをリンクしてください。リンクした相手は、あなたのメッセージをすべて読んで送ることができます。';
+
+  @override
+  String get devicesNewComputerNotice => '新しいパソコンがリンクされました';
+
+  @override
+  String get devicesNewComputerShade => 'このパソコンはあなたのメッセージを読んで送れます。心当たりがなければ、Kryfoを開いて削除してください。';
+
+  @override
+  String get notesSyncedWithDevices => 'あなたの端末と同期済み';
 }

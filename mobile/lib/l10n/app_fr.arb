@@ -3124,7 +3124,6 @@
   "chatDeviceRemoved": "{name} a retiré un appareil",
   "chatDeviceListUnchecked": "La liste des appareils de {name} n’a pas pu être vérifiée",
   "notesDropToKeep": "Déposez ici pour le garder",
-  "notesOnAllDevices": "Sur tous vos appareils",
   "notesKeepAnything": "Gardez ici des mots, des photos et des fichiers. Ils apparaissent sur tous vos appareils.",
   "notesGoneEverywhere": "Elle est effacée de tous vos appareils pour de bon.",
   "notesDeleteAllEverywhere": "Toutes les notes sont effacées de tous vos appareils, pour de bon.",
@@ -3690,5 +3689,11 @@
   "shareChatSave": "Enregistrer",
   "shareChatPass": "Faire passer",
   "shareChatInstallLine": "Les fichiers enregistrés s’installent depuis votre appli Fichiers.",
-  "shareChatRefused": "Ce fichier n’était pas signé par Kryfo, Kryfo l’a donc supprimé."
+  "shareChatRefused": "Ce fichier n’était pas signé par Kryfo, Kryfo l’a donc supprimé.",
+  "linkConfirmTitle": "Confirmez depuis votre téléphone",
+  "linkConfirmLine": "Ouvrez Kryfo sur votre téléphone. Dès qu’il confirme que cet ordinateur est toujours associé, vos messages partent d’ici.",
+  "devicesLinkOwnWarning": "N’associez qu’un ordinateur qui vous appartient et que vous avez devant vous. Toute personne associée peut lire et envoyer tous vos messages.",
+  "devicesNewComputerNotice": "Nouvel ordinateur associé",
+  "devicesNewComputerShade": "Il peut lire et envoyer vos messages. S’il n’est pas à vous, ouvrez Kryfo et retirez-le.",
+  "notesSyncedWithDevices": "Synchronisé avec vos appareils"
 }

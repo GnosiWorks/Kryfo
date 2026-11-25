@@ -813,7 +813,7 @@ class _NotesScreenState extends State<NotesScreen> {
                   title: l10n.notesNoteToSelf,
                   sub: Text(
                     _shared
-                        ? l10n.notesOnAllDevices
+                        ? l10n.notesSyncedWithDevices
                         : l10n.notesOnlyOnThisPhoneShown,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

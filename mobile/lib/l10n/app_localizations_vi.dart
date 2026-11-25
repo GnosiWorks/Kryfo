@@ -10923,9 +10923,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notesDropToKeep => 'Thả vào đây để giữ lại';
 
   @override
-  String get notesOnAllDevices => 'Trên mọi thiết bị của bạn';
-
-  @override
   String get notesKeepAnything => 'Giữ chữ, ảnh và tệp ở đây. Chúng hiện trên mọi thiết bị của bạn.';
 
   @override
@@ -12864,4 +12861,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'Tệp này không do Kryfo ký, nên Kryfo đã xóa nó.';
+
+  @override
+  String get linkConfirmTitle => 'Xác nhận trên điện thoại của bạn';
+
+  @override
+  String get linkConfirmLine => 'Mở Kryfo trên điện thoại của bạn. Khi điện thoại xác nhận máy tính này vẫn được liên kết, tin nhắn của bạn sẽ gửi từ đây.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Chỉ liên kết máy tính của chính bạn và đang ở ngay trước mặt bạn. Bất kỳ ai bạn liên kết đều có thể đọc và gửi mọi tin nhắn của bạn.';
+
+  @override
+  String get devicesNewComputerNotice => 'Đã liên kết máy tính mới';
+
+  @override
+  String get devicesNewComputerShade => 'Máy này có thể đọc và gửi tin nhắn của bạn. Nếu không phải của bạn, hãy mở Kryfo và gỡ bỏ.';
+
+  @override
+  String get notesSyncedWithDevices => 'Đã đồng bộ với các thiết bị của bạn';
 }

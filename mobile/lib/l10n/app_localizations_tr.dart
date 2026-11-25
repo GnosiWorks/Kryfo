@@ -10979,9 +10979,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notesDropToKeep => 'Saklamak için buraya bırak';
 
   @override
-  String get notesOnAllDevices => 'Tüm cihazlarında';
-
-  @override
   String get notesKeepAnything => 'Yazılarını, fotoğraflarını ve dosyalarını burada sakla. Tüm cihazlarında görünürler.';
 
   @override
@@ -12922,4 +12919,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'Bu dosya Kryfo tarafından imzalanmamıştı, bu yüzden Kryfo onu sildi.';
+
+  @override
+  String get linkConfirmTitle => 'Telefonundan onayla';
+
+  @override
+  String get linkConfirmLine => 'Telefonunda Kryfo’yu aç. Bu bilgisayarın hâlâ bağlı olduğunu doğruladığında mesajların buradan gider.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Yalnızca sana ait ve önünde duran bir bilgisayarı bağla. Bağladığın herkes tüm mesajlarını okuyabilir ve gönderebilir.';
+
+  @override
+  String get devicesNewComputerNotice => 'Yeni bilgisayar bağlandı';
+
+  @override
+  String get devicesNewComputerShade => 'Mesajlarını okuyabilir ve gönderebilir. Senin değilse Kryfo’yu açıp kaldır.';
+
+  @override
+  String get notesSyncedWithDevices => 'Cihazlarınla eşitlendi';
 }

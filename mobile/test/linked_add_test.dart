@@ -47,6 +47,8 @@ import 'package:kryfo/main.dart'
         ownTellMeForTest,
         phoneAdds,
         phoneAddsForTest,
+        phoneSaidStillForTest,
+        stillAsksForTest,
         searchTables,
         useDatabasesForTest,
         useEngineForTest,
@@ -546,6 +548,52 @@ void main() {
       );
       expect(said, isEmpty);
     }, skip: skip);
+
+    test('answers a listed computer\'s ask whether my list still names it, '
+        'to that computer alone, and adds no one', () async {
+      // my list as held here: the word names its version
+      await s.insert('dev_lists', {
+        'ident': 0,
+        'owner': 'me',
+        'version': 7,
+        'wire': [1],
+      });
+      final a = ask(60, text: '-', kind: kAskStill);
+      expect(await take(a), isTrue);
+      expect(doors, isEmpty);
+      expect(told.said, [(a.id, kAskOk, 'v7', _desk)]);
+      // the same ask again: no second word
+      expect(await take(a), isTrue);
+      expect(told.said, hasLength(1));
+      // not counted against its adds this hour
+      expect(
+        await s.query('signal_meta', where: "k LIKE 'own_asks:%'"),
+        isEmpty,
+      );
+      // while the decoy is open: no word, nothing kept; asked again later
+      app.quietMarkedForTest = true;
+      expect(await take(ask(61, text: '-', kind: kAskStill)), isFalse);
+      expect(told.said, hasLength(1));
+      app.quietMarkedForTest = false;
+      expect(await take(ask(61, text: '-', kind: kAskStill)), isTrue);
+      expect(told.said.last, (_id(61), kAskOk, 'v7', _desk));
+    }, skip: skip);
+
+    test('a computer my list no longer names gets no word on whether it is '
+        'still listed', () async {
+      told.listed.remove(_desk);
+      expect(await take(ask(62, text: '-', kind: kAskStill)), isFalse);
+      expect(told.ops, isEmpty);
+      // nor does a stale ask
+      expect(
+        await take(
+          ask(63, text: '-', kind: kAskStill, at: now - 4 * 86400000),
+          from: _lap,
+        ),
+        isFalse,
+      );
+      expect(told.ops, isEmpty);
+    }, skip: skip);
   });
 
   group('a linked computer', () {
@@ -753,6 +801,31 @@ void main() {
       expect(told.ops, isEmpty);
       await ownAsksHeldGoForTest();
       expect(doors, isEmpty);
+    }, skip: skip);
+
+    test('the phone\'s word on this start\'s ask lets the check pass, a '
+        'word on another ask does not', () async {
+      await s.insert('dev_lists', {
+        'ident': 0,
+        'owner': 'me',
+        'version': 4,
+        'wire': [1],
+      });
+      stillAsksForTest.add(_id(70));
+      expect(await word({'a': _id(71), 'x': kAskOk, 'h': 'v4'}), isFalse);
+      expect(phoneSaidStillForTest, isFalse);
+      expect(await word({'a': _id(70), 'x': kAskOnPhone}), isTrue);
+      expect(phoneSaidStillForTest, isFalse);
+      // a yes with no version, or a newer list than the one held here
+      // (a device removed meanwhile): waits for the list
+      expect(await word({'a': _id(70), 'x': kAskOk}), isTrue);
+      expect(phoneSaidStillForTest, isFalse);
+      expect(await word({'a': _id(70), 'x': kAskOk, 'h': 'v5'}), isTrue);
+      expect(phoneSaidStillForTest, isFalse);
+      expect(await word({'a': _id(70), 'x': kAskOk, 'h': 'v4'}), isTrue);
+      expect(phoneSaidStillForTest, isTrue);
+      // said nothing on the screen
+      expect(said, isEmpty);
     }, skip: skip);
   });
 

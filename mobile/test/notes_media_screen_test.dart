@@ -191,7 +191,7 @@ void main() {
     ownSyncForTest(_Mine());
     await page(t, const []);
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.text(l10n.notesOnAllDevices), findsOneWidget);
+    expect(find.text(l10n.notesSyncedWithDevices), findsOneWidget);
     expect(find.text(l10n.notesKeepAnything), findsOneWidget);
     expect(find.text(l10n.notesOnlyOnThisPhone), findsNothing);
     await drain(t);

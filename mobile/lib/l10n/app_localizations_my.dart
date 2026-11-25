@@ -10928,9 +10928,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notesDropToKeep => 'သိမ်းရန် ဤနေရာတွင် ချပါ';
 
   @override
-  String get notesOnAllDevices => 'သင့်စက်အားလုံးတွင်';
-
-  @override
   String get notesKeepAnything => 'စကားလုံး၊ ဓာတ်ပုံနှင့် ဖိုင်များကို ဤနေရာတွင် ထားပါ။ သင့်စက်အားလုံးတွင် ပေါ်သည်။';
 
   @override
@@ -12874,4 +12871,22 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'ဤဖိုင်ကို Kryfo လက်မှတ်ထိုးထားခြင်း မဟုတ်သဖြင့် Kryfo က ဖျက်လိုက်သည်။';
+
+  @override
+  String get linkConfirmTitle => 'သင့်ဖုန်းတွင် အတည်ပြုပါ';
+
+  @override
+  String get linkConfirmLine => 'သင့်ဖုန်းတွင် Kryfo ကို ဖွင့်ပါ။ ဤကွန်ပျူတာ ချိတ်ထားဆဲဖြစ်ကြောင်း အတည်ပြုပြီးသည်နှင့် သင့်မက်ဆေ့ချ်များ ဤနေရာမှ ပို့မည်။';
+
+  @override
+  String get devicesLinkOwnWarning => 'သင်ပိုင်ပြီး သင့်ရှေ့တွင်ရှိသော ကွန်ပျူတာကိုသာ ချိတ်ပါ။ သင်ချိတ်သူ မည်သူမဆို သင့်မက်ဆေ့ချ်အားလုံးကို ဖတ်နိုင်၊ ပို့နိုင်သည်။';
+
+  @override
+  String get devicesNewComputerNotice => 'ကွန်ပျူတာအသစ် ချိတ်ပြီး';
+
+  @override
+  String get devicesNewComputerShade => '၎င်းသည် သင့်မက်ဆေ့ချ်များကို ဖတ်နိုင်၊ ပို့နိုင်သည်။ သင့်ဟာ မဟုတ်ပါက Kryfo ကိုဖွင့်ပြီး ဖယ်ပါ။';
+
+  @override
+  String get notesSyncedWithDevices => 'သင့်စက်များနှင့် ချိန်ကိုက်ထားသည်';
 }

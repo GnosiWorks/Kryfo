@@ -155,7 +155,7 @@ void main() {
     final one = linkNoticeWords([
       (name: 'Desk', at: DateTime(2026, 10, 27), why: null),
     ], _now);
-    expect(one.title, l10n.devicesNewNotice);
+    expect(one.title, l10n.devicesNewComputerNotice);
     expect(one.line, contains('Desk'));
     final two = linkNoticeWords([
       (name: 'Desk', at: DateTime(2026, 10, 27), why: null),

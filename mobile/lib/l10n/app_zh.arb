@@ -3124,7 +3124,6 @@
   "chatDeviceRemoved": "{name} 移除了一台设备",
   "chatDeviceListUnchecked": "无法核对 {name} 的设备列表",
   "notesDropToKeep": "拖到这里松开即可保存",
-  "notesOnAllDevices": "在你所有的设备上",
   "notesKeepAnything": "在这里保存文字、照片和文件。它们会出现在你所有的设备上。",
   "notesGoneEverywhere": "它会从你所有的设备上永久清除。",
   "notesDeleteAllEverywhere": "所有笔记都会从你所有的设备上永久删除。",
@@ -3690,5 +3689,11 @@
   "shareChatSave": "保存",
   "shareChatPass": "传下去",
   "shareChatInstallLine": "保存的文件可在“文件”应用中安装。",
-  "shareChatRefused": "这个文件不是 Kryfo 签名的，所以 Kryfo 已将其删除。"
+  "shareChatRefused": "这个文件不是 Kryfo 签名的，所以 Kryfo 已将其删除。",
+  "linkConfirmTitle": "在手机上确认",
+  "linkConfirmLine": "在手机上打开 Kryfo。手机确认这台电脑仍已关联后，你的消息就会从这里发出。",
+  "devicesLinkOwnWarning": "只关联你自己的、就在你面前的电脑。你关联的任何人都能读取并发送你的所有消息。",
+  "devicesNewComputerNotice": "已关联新电脑",
+  "devicesNewComputerShade": "它可以读取和发送你的消息。如果不是你的电脑，请打开 Kryfo 将其移除。",
+  "notesSyncedWithDevices": "已与你的设备同步"
 }

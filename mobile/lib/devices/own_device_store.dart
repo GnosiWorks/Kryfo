@@ -288,6 +288,18 @@ Future<bool> ownListHeld(DatabaseExecutor db, int ident) async =>
       limit: 1,
     )).isNotEmpty;
 
+/// the version of my own signed list held here for [ident]; null for none
+Future<int?> ownListVersion(DatabaseExecutor db, int ident) async {
+  final r = await db.query(
+    'dev_lists',
+    columns: ['version'],
+    where: "ident = ? AND owner = 'me'",
+    whereArgs: [ident],
+    limit: 1,
+  );
+  return r.isEmpty ? null : (r.first['version'] as num?)?.toInt();
+}
+
 /// a linked device copies what it sends to my other devices only while
 /// its phone was heard this recently: one whose list may have moved since
 /// (a device removed meanwhile) sends to the phone alone until it hears

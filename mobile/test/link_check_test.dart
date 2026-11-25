@@ -21,6 +21,9 @@ class _World {
   final removed = <LinkedEnd>[];
   var confirmed = 0;
   var over = false;
+  // the phone answered this start's ask
+  var vouched = false;
+  var heals = 0;
   // what the turn after [turns] waits does to the world
   final at = <int, void Function()>{};
   var turns = 0;
@@ -44,6 +47,8 @@ class _World {
     over: () => over,
     online: () => online,
     routeUp: () => routeUp,
+    vouched: () async => vouched,
+    heal: () async => heals++,
     clock: () => now,
     wait: (d) async {
       seen.add(stage.value);
@@ -257,5 +262,130 @@ void main() {
     expect(ends(40, up: 20), isTrue);
     expect(ends(44), isFalse);
     expect(ends(45), isTrue);
+  });
+
+  test('a walk that never ends: the phone\'s answer to this start\'s ask '
+      'confirms it', () async {
+    final w = _World()..routeUp = true;
+    w.at[90] = () => w.vouched = true;
+    await w.check().run();
+    expect(w.confirmed, 1);
+    expect(w.stage.value, isNull);
+    expect(w.seen.contains(LinkCheckStage.retrying), isTrue);
+  });
+
+  test(
+    'the phone\'s answer never outweighs a removal the walk brought',
+    () async {
+      final w = _World()..vouched = true;
+      w.standing = LinkedEnd.removed;
+      await w.check().run();
+      expect(w.confirmed, 0);
+      expect(w.removed, [LinkedEnd.removed]);
+    },
+  );
+
+  test('each turn that cannot tell heals, none once it passed', () async {
+    final w = _World()..routeUp = true;
+    w.at[30] = () => w.caught = true;
+    await w.check().run();
+    // turns 0 to 29 could not tell
+    expect(w.heals, 30);
+    expect(w.confirmed, 1);
+  });
+
+  test('retry: checking again from the start', () async {
+    final w = _World()..routeUp = true;
+    late LinkCheck c;
+    w.at[50] = () => c.retry();
+    w.at[52] = () => w.caught = true;
+    c = w.check();
+    await c.run();
+    expect(w.seen[45], LinkCheckStage.retrying);
+    expect(w.seen[51], LinkCheckStage.checking);
+    expect(w.confirmed, 1);
+  });
+
+  group('the phone asker', () {
+    late DateTime now;
+    var up = true;
+    var sealed = 0;
+    var takes = <bool>[];
+    final handed = <int>[];
+
+    PhoneAsker<int> asker() => PhoneAsker<int>(
+      seal: () async => ++sealed,
+      hand: (n) async {
+        handed.add(n);
+        return takes.isEmpty ? true : takes.removeAt(0);
+      },
+      routeUp: () => up,
+      clock: () => now,
+    );
+
+    setUp(() {
+      now = DateTime(2026, 11, 25, 9);
+      up = true;
+      sealed = 0;
+      takes = [];
+      handed.clear();
+    });
+
+    test('nothing sealed or handed while the route is down', () async {
+      final a = asker();
+      up = false;
+      for (var i = 0; i < 100; i++) {
+        await a.tick();
+        now = now.add(const Duration(minutes: 1));
+      }
+      expect(sealed, 0);
+      expect(handed, isEmpty);
+    });
+
+    test('an ask no relay took is handed again, the same one, not sealed '
+        'anew', () async {
+      final a = asker();
+      takes = [false, false, false, true];
+      for (var i = 0; i < 40; i++) {
+        await a.tick();
+        now = now.add(const Duration(seconds: 5));
+      }
+      // one ask handed four times, taken at 30 s; the next a minute later
+      expect(handed.take(4), [1, 1, 1, 1]);
+      expect(handed, hasLength(5));
+      expect(handed.last, 2);
+      expect(sealed, 2);
+    });
+
+    test('the gaps double, retry asks at once, an answer ends it', () async {
+      final a = asker();
+      final at = <int>[];
+      final start = now;
+      for (var i = 0; i < 8 * 60; i++) {
+        final n = handed.length;
+        await a.tick();
+        if (handed.length > n) at.add(now.difference(start).inMinutes);
+        now = now.add(const Duration(minutes: 1));
+      }
+      expect(at.take(5), [0, 1, 3, 7, 15]);
+      a.retry();
+      final n = handed.length;
+      await a.tick();
+      expect(handed.length, n + 1);
+      a.answered = true;
+      now = now.add(const Duration(hours: 2));
+      await a.tick();
+      expect(handed.length, n + 1);
+    });
+
+    test('an ask the engine stops taking gives way to a fresh one', () async {
+      final a = asker();
+      takes = List.filled(PhoneAsker.handsMost, false, growable: true);
+      for (var i = 0; i < PhoneAsker.handsMost + 1; i++) {
+        await a.tick();
+        now = now.add(PhoneAsker.handEvery);
+      }
+      expect(sealed, 2);
+    });
   });
 }

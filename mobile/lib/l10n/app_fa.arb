@@ -3124,7 +3124,6 @@
   "chatDeviceRemoved": "⁨{name}⁩ یک دستگاه را برداشت",
   "chatDeviceListUnchecked": "بررسی فهرست دستگاه‌های ⁨{name}⁩ ممکن نشد",
   "notesDropToKeep": "برای نگه داشتن اینجا رها کنید",
-  "notesOnAllDevices": "روی همه‌ی دستگاه‌هایتان",
   "notesKeepAnything": "نوشته‌ها، عکس‌ها و فایل‌ها را اینجا نگه دارید. روی همه‌ی دستگاه‌هایتان دیده می‌شوند.",
   "notesGoneEverywhere": "برای همیشه از همه‌ی دستگاه‌هایتان پاک می‌شود.",
   "notesDeleteAllEverywhere": "همه‌ی یادداشت‌ها برای همیشه از همه‌ی دستگاه‌هایتان پاک می‌شوند.",
@@ -3690,5 +3689,11 @@
   "shareChatSave": "ذخیره",
   "shareChatPass": "دست به دست کنید",
   "shareChatInstallLine": "فایل‌های ذخیره‌شده از برنامهٔ Files نصب می‌شوند.",
-  "shareChatRefused": "این فایل را Kryfo امضا نکرده بود، پس Kryfo آن را پاک کرد."
+  "shareChatRefused": "این فایل را Kryfo امضا نکرده بود، پس Kryfo آن را پاک کرد.",
+  "linkConfirmTitle": "روی گوشی‌تان تأیید کنید",
+  "linkConfirmLine": "Kryfo را روی گوشی‌تان باز کنید. وقتی تأیید کند که این رایانه هنوز پیوند دارد، پیام‌هایتان از اینجا فرستاده می‌شوند.",
+  "devicesLinkOwnWarning": "فقط رایانه‌ای را پیوند دهید که مال خودتان است و جلوی شماست. هر کسی را پیوند دهید می‌تواند همه‌ی پیام‌هایتان را بخواند و بفرستد.",
+  "devicesNewComputerNotice": "رایانه‌ی تازه پیوند خورد",
+  "devicesNewComputerShade": "می‌تواند پیام‌هایتان را بخواند و بفرستد. اگر مال شما نیست، Kryfo را باز کنید و حذفش کنید.",
+  "notesSyncedWithDevices": "همگام با دستگاه‌هایتان"
 }

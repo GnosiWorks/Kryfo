@@ -10985,9 +10985,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get notesDropToKeep => 'ለማቆየት እዚህ ይጣሉ';
 
   @override
-  String get notesOnAllDevices => 'በሁሉም መሣሪያዎችዎ ላይ';
-
-  @override
   String get notesKeepAnything => 'ቃላትን፣ ፎቶዎችን እና ፋይሎችን እዚህ ያቆዩ። በሁሉም መሣሪያዎችዎ ላይ ይታያሉ።';
 
   @override
@@ -12934,4 +12931,22 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get shareChatRefused => 'ይህ ፋይል በKryfo የተፈረመ አልነበረም፣ ስለዚህ Kryfo ሰርዞታል።';
+
+  @override
+  String get linkConfirmTitle => 'በስልክዎ ላይ ያረጋግጡ';
+
+  @override
+  String get linkConfirmLine => 'Kryfoን በስልክዎ ላይ ይክፈቱ። ይህ ኮምፒውተር አሁንም መገናኘቱን ሲያረጋግጥ መልዕክቶችዎ ከዚህ ይላካሉ።';
+
+  @override
+  String get devicesLinkOwnWarning => 'የእርስዎ የሆነና ፊትዎ ያለ ኮምፒውተር ብቻ ያገናኙ። ያገናኙት ማንኛውም ሰው ሁሉንም መልዕክቶችዎን ማንበብና መላክ ይችላል።';
+
+  @override
+  String get devicesNewComputerNotice => 'አዲስ ኮምፒውተር ተገናኝቷል';
+
+  @override
+  String get devicesNewComputerShade => 'መልዕክቶችዎን ማንበብና መላክ ይችላል። የእርስዎ ካልሆነ Kryfoን ከፍተው ያስወግዱት።';
+
+  @override
+  String get notesSyncedWithDevices => 'ከመሣሪያዎችዎ ጋር ተመሳስሏል';
 }

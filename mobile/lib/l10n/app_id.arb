@@ -3124,7 +3124,6 @@
   "chatDeviceRemoved": "{name} menghapus sebuah perangkat",
   "chatDeviceListUnchecked": "Daftar perangkat {name} tidak dapat diperiksa",
   "notesDropToKeep": "Lepaskan di sini untuk menyimpannya",
-  "notesOnAllDevices": "Di semua perangkatmu",
   "notesKeepAnything": "Simpan tulisan, foto, dan file di sini. Semuanya muncul di semua perangkatmu.",
   "notesGoneEverywhere": "Catatan ini terhapus dari semua perangkatmu untuk selamanya.",
   "notesDeleteAllEverywhere": "Semua catatan terhapus dari semua perangkatmu untuk selamanya.",
@@ -3690,5 +3689,11 @@
   "shareChatSave": "Simpan",
   "shareChatPass": "Teruskan",
   "shareChatInstallLine": "File yang tersimpan dipasang dari aplikasi File.",
-  "shareChatRefused": "File ini tidak ditandatangani Kryfo, jadi Kryfo menghapusnya."
+  "shareChatRefused": "File ini tidak ditandatangani Kryfo, jadi Kryfo menghapusnya.",
+  "linkConfirmTitle": "Konfirmasi di ponselmu",
+  "linkConfirmLine": "Buka Kryfo di ponselmu. Begitu ponselmu memastikan komputer ini masih tertaut, pesanmu terkirim dari sini.",
+  "devicesLinkOwnWarning": "Tautkan hanya komputer milikmu yang ada di depanmu. Siapa pun yang kamu tautkan bisa membaca dan mengirim semua pesanmu.",
+  "devicesNewComputerNotice": "Komputer baru tertaut",
+  "devicesNewComputerShade": "Komputer ini bisa membaca dan mengirim pesanmu. Kalau bukan milikmu, buka Kryfo dan hapus.",
+  "notesSyncedWithDevices": "Tersinkron dengan perangkatmu"
 }

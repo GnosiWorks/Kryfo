@@ -19048,12 +19048,6 @@ abstract class AppLocalizations {
   /// **'Drop here to keep it'**
   String get notesDropToKeep;
 
-  /// note to self's line under its title when it reaches the person's other devices
-  ///
-  /// In en, this message translates to:
-  /// **'On all your devices'**
-  String get notesOnAllDevices;
-
   /// note to self's empty page when it reaches the person's other devices
   ///
   /// In en, this message translates to:
@@ -22449,6 +22443,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This file wasn\'t signed by Kryfo, so Kryfo deleted it.'**
   String get shareChatRefused;
+
+  /// screens/home_screen.dart: a linked computer its phone has not confirmed yet, card title
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm on your phone'**
+  String get linkConfirmTitle;
+
+  /// screens/home_screen.dart: the same card, what to do on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.'**
+  String get linkConfirmLine;
+
+  /// screens/link_screens.dart: the plain warning on the phone before it confirms the numbers of a computer being linked
+  ///
+  /// In en, this message translates to:
+  /// **'Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.'**
+  String get devicesLinkOwnWarning;
+
+  /// a computer was just linked to the account: home card title and notification title
+  ///
+  /// In en, this message translates to:
+  /// **'New computer linked'**
+  String get devicesNewComputerNotice;
+
+  /// notifications.dart: the notification on the phone after a computer was linked
+  ///
+  /// In en, this message translates to:
+  /// **'It can read and send your messages. If it isn\'t yours, open Kryfo and remove it.'**
+  String get devicesNewComputerShade;
+
+  /// home and note to self: the notes reach the phone and every linked computer
+  ///
+  /// In en, this message translates to:
+  /// **'Synced with your devices'**
+  String get notesSyncedWithDevices;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
