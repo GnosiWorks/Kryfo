@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'image_strip.dart' show PictureKind, pictureKind;
+import 'container.dart';
 import 'desktop/desktop_mode.dart' show onDesktop;
 import 'picture_convert.dart' show deskJpeg, drawAsJpeg, kConvertEdge;
 
@@ -39,7 +40,9 @@ PhotoQuality photoQualityOf(String? s) =>
 Future<PhotoQuality> loadPhotoQuality() async {
   try {
     final prefs = await SharedPreferences.getInstance();
-    return photoQualityOf(prefs.getString(kPhotoQualityKey));
+    return photoQualityOf(
+      prefs.getString(HaloContainer.everyday.key(kPhotoQualityKey)),
+    );
   } catch (_) {
     return PhotoQuality.standard;
   }
@@ -47,7 +50,7 @@ Future<PhotoQuality> loadPhotoQuality() async {
 
 Future<void> savePhotoQuality(PhotoQuality q) async {
   final prefs = await SharedPreferences.getInstance();
-  await prefs.setString(kPhotoQualityKey, q.name);
+  await prefs.setString(HaloContainer.everyday.key(kPhotoQualityKey), q.name);
 }
 
 /// the platform's drawing, behind a seam for the tests

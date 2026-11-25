@@ -90,7 +90,7 @@ void main() {
       stage: dir,
       clean: clean,
       put: (_, name, _) async {
-        if (name.contains('0101')) throw const FileSystemException('full');
+        if (name.contains('20260101')) throw const FileSystemException('full');
         return true;
       },
     );

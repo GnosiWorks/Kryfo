@@ -287,7 +287,7 @@ class StickerSheetState extends State<StickerSheet>
     _kindPicked = true;
     if (k == _kind) return;
     unawaited(
-      widget.recents.saveTab(k.name).catchError((Object e) {
+      Future(() => widget.recents.saveTab(k.name)).catchError((Object e) {
         dlog('sticker tab: not kept (${e.runtimeType})');
       }),
     );
