@@ -13,7 +13,8 @@ import 'package:kryfo/main.dart'
         session,
         useDatabasesForTest,
         AppStateVault,
-        AppStateReceive;
+        AppStateReceive,
+        AppStateContacts;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/screens/chat_door.dart' show chatPageForTest, openChatAt;
@@ -77,6 +78,35 @@ class _World {
     await app.receiveOnion([c]);
     await Future<void>.delayed(const Duration(milliseconds: 20));
   }
+
+  // the admin takes this phone out of the group
+  Future<void> removed() => _comes(
+    '',
+    groupId: _g,
+    ctl: const GroupControl(type: 'remove', members: ['me']),
+  );
+
+  // a 1:1 message from the admin
+  Future<void> says(String text) => _comes(text);
+
+  Future<void> _comes(String text, {String? groupId, GroupControl? ctl}) async {
+    final c = 'c${_n++}';
+    io.opens[c] = (
+      _h,
+      await wrapMessage(
+        text,
+        groupId: groupId,
+        groupControl: ctl,
+        sender: asSender(_h),
+      ),
+    );
+    await app.receiveOnion([c]);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+  }
+
+  // the hidden chats open as the session reads them, nothing sealed
+  Future<void> openOnly() async =>
+      useDatabasesForTest(live, await Session.withVault(live, vault));
 
   // the hidden chats PIN: the session reads the vault, then what waited
   Future<void> open() async {
@@ -231,9 +261,7 @@ void main() {
     expect(session.isHidden(_g), isFalse);
   });
 
-  testWidgets('a hide that swapped the session first is not undone', (
-    t,
-  ) async {
+  testWidgets('a hide that swapped the session first is not undone', (t) async {
     final racing = _Racing();
     final w = (await t.runAsync(() => _World.make(racing)))!;
     await t.runAsync(w.addedBack);
@@ -249,5 +277,102 @@ void main() {
     await t.runAsync(() => w.app.drainSealed(racing, 'priv-A'));
     expect(session.vault, same(racing));
     expect(session.isHidden(_g), isFalse);
+  });
+
+  testWidgets('a hidden group added back while the hidden chats are open '
+      'opens from a tap', (t) async {
+    final w = (await t.runAsync(_World.make))!;
+    await t.runAsync(w.openOnly);
+    await t.runAsync(w.addedBack);
+    // straight into the vault, nothing sealed
+    expect(w.store.inbox, isEmpty);
+    expect(w.vault.groupRows.containsKey(_g), isTrue);
+    expect(w.live.groupRows.containsKey(_g), isFalse);
+    expect(session.isHidden(_g), isTrue);
+    expect(session.groupDb(_g), same(w.vault));
+    final listed = (await t.runAsync(session.loadGroups))!;
+    expect([for (final r in listed) r['group_id']], contains(_g));
+    w.live.calls.clear();
+    expect(await _tap(t, groupId: _g), isTrue);
+    expect(find.text('chat $_g null'), findsOneWidget);
+    expect(w.live.calls.where((c) => c.contains(_g)), isEmpty);
+    // and the lock hides it again
+    useDatabasesForTest(w.live, Session(w.live));
+    expect(await _tap(t, groupId: _g), isFalse);
+  });
+
+  testWidgets('a hidden group removed and added back while the hidden chats '
+      'are open opens from a tap', (t) async {
+    final w = (await t.runAsync(_World.make))!;
+    w.vault.group(_g, ['me', _h], admin: _h);
+    await t.runAsync(w.openOnly);
+    expect(session.isHidden(_g), isTrue);
+    await t.runAsync(w.removed);
+    expect(w.vault.groupRows.containsKey(_g), isFalse);
+    expect(await _tap(t, groupId: _g), isFalse);
+    // a hide of another chat reads the session again meanwhile
+    await t.runAsync(w.openOnly);
+    expect(session.isHidden(_g), isFalse);
+    await t.runAsync(w.addedBack);
+    expect(w.store.inbox, isEmpty);
+    expect(w.vault.groupRows.containsKey(_g), isTrue);
+    expect(w.live.groupRows.containsKey(_g), isFalse);
+    expect(session.isHidden(_g), isTrue);
+    final listed = (await t.runAsync(session.loadGroups))!;
+    expect([for (final r in listed) r['group_id']], contains(_g));
+    expect(await _tap(t, groupId: _g), isTrue);
+  });
+
+  testWidgets('a hidden contact deleted while the hidden chats are open '
+      'writes again into the hidden requests', (t) async {
+    final w = (await t.runAsync(_World.make))!;
+    await t.runAsync(w.openOnly);
+    await t.runAsync(() => w.app.deleteConversation(_h));
+    // the row stays, parked, so the session still names them
+    expect(w.vault.people[_h]?['accepted'], 0);
+    expect(w.live.people.containsKey(_h), isFalse);
+    // a hide of another chat reads the session again meanwhile
+    await t.runAsync(w.openOnly);
+    expect(session.isHidden(_h), isTrue);
+    await t.runAsync(() => w.says('back'));
+    expect(w.store.inbox, isEmpty);
+    expect(w.live.people.containsKey(_h), isFalse);
+    expect(session.isHidden(_h), isTrue);
+    final asks = (await t.runAsync(session.pendingRequests))!;
+    expect([for (final r in asks) r['halo_id']], contains(_h));
+    // the everyday side never lists it
+    useDatabasesForTest(w.live, Session(w.live));
+    final none = (await t.runAsync(session.pendingRequests))!;
+    expect([for (final r in none) r['halo_id']], isNot(contains(_h)));
+  });
+
+  testWidgets('a hidden group added back while a decoy is open waits sealed '
+      'and the decoy never finds it', (t) async {
+    final w = (await t.runAsync(_World.make))!;
+    final decoy = ArrivalRows(HaloContainer.decoy);
+    final decoyVault = ArrivalRows(HaloContainer.vault);
+    for (final s in [
+      Session(decoy),
+      (await t.runAsync(() => Session.withVault(decoy, decoyVault)))!,
+    ]) {
+      useDatabasesForTest(w.live, s);
+      await t.runAsync(w.addedBack);
+      expect(session, same(s));
+      expect(w.vault.groupRows.containsKey(_g), isFalse);
+      expect(w.live.groupRows.containsKey(_g), isFalse);
+      expect(decoy.groupRows.containsKey(_g), isFalse);
+      expect(decoyVault.groupRows.containsKey(_g), isFalse);
+      w.vault.calls.clear();
+      expect(session.isHidden(_g), isFalse);
+      expect(await _tap(t, groupId: _g), isFalse);
+      expect(await _tap(t, peer: _h), isFalse);
+      expect(w.vault.calls, isEmpty);
+    }
+    expect(w.store.inbox, hasLength(2));
+    // the hidden chats PIN later files it there
+    await t.runAsync(w.open);
+    expect(w.vault.groupRows.containsKey(_g), isTrue);
+    expect(session.isHidden(_g), isTrue);
+    expect(await _tap(t, groupId: _g), isTrue);
   });
 }
