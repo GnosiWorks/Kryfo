@@ -78,6 +78,10 @@ func requestReaches(t *testing.T, from, to, when, kind string) {
 			return len(connsOn(a.snapshot(), []string{pk})) > 0
 		})
 	}
+	// it comes from another phone: nothing here knows it as sent, not even
+	// while the stand-in fans it out before its ok
+	hearOwnRequests.Store(true)
+	t.Cleanup(func() { hearOwnRequests.Store(false) })
 	body := kind + " " + from + " " + to + " " + when
 	send := func() {
 		be(from)
@@ -90,10 +94,6 @@ func requestReaches(t *testing.T, from, to, when, kind string) {
 		if res != "ok" {
 			t.Fatalf("the %s did not go: %s", kind, res)
 		}
-		// it came from another phone: nothing here knows it as sent
-		nostrMu.Lock()
-		nostrSentIDs = map[string]bool{}
-		nostrMu.Unlock()
 	}
 	switch when {
 	case "stored":
