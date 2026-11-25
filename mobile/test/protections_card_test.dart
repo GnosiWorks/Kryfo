@@ -345,8 +345,8 @@ void main() {
       expect(_read(t, l10n.settingsBlockAi), (false, l10n.settingsOff));
       expect(
         find.text(
-          "Stops screenshots and stops AI assistants like Gemini from "
-          "reading Kryfo's screen.",
+          "Stops screenshots, and stops Gemini and other assistants from "
+          "reading Kryfo. Apps you gave screen access to still can.",
         ),
         findsOneWidget,
       );

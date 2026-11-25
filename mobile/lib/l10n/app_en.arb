@@ -16395,7 +16395,7 @@
   "@settingsBlockAi": {
     "description": "screens/settings_screen.dart: the app-wide switch line in Your protections, phones only. AI and Gemini as each language names them"
   },
-  "settingsBlockAiLine": "Stops screenshots and stops AI assistants like Gemini from reading Kryfo's screen.",
+  "settingsBlockAiLine": "Stops screenshots, and stops Gemini and other assistants from reading Kryfo. Apps you gave screen access to still can.",
   "@settingsBlockAiLine": {
     "description": "screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are"
   },

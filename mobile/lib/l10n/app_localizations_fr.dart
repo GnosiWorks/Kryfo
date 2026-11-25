@@ -12024,7 +12024,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsBlockAi => 'Bloquer l’IA et les captures';
 
   @override
-  String get settingsBlockAiLine => 'Empêche les captures d’écran et empêche les assistants IA comme Gemini de lire l’écran de Kryfo.';
+  String get settingsBlockAiLine => 'Empêche les captures d’écran, et empêche Gemini et les autres assistants de lire Kryfo. Les apps à qui tu as donné l’accès à l’écran le peuvent toujours.';
 
   @override
   String get settingsBlockAiLineDesk => 'Empêche les captures et l’enregistrement de l’écran de la fenêtre Kryfo, et la tient à l’écart de Windows Recall.';

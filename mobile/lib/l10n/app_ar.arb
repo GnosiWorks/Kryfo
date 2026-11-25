@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "افتح في المعرض",
   "pickNotOnPhone": "لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google.",
   "settingsBlockAi": "منع الذكاء الاصطناعي ولقطات الشاشة",
-  "settingsBlockAiLine": "يمنع لقطات الشاشة ويمنع مساعدي الذكاء الاصطناعي مثل Gemini من قراءة شاشة Kryfo.",
+  "settingsBlockAiLine": "يمنع لقطات الشاشة، ويمنع Gemini والمساعدين الآخرين من قراءة Kryfo. التطبيقات التي منحتها الوصول إلى الشاشة ما زالت تستطيع.",
   "settingsBlockAiLineDesk": "يمنع لقطات الشاشة وتسجيل الشاشة لنافذة Kryfo، ويبقيها خارج Windows Recall."
 }

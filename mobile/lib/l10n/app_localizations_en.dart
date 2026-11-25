@@ -12019,7 +12019,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsBlockAi => 'Block AI and screenshots';
 
   @override
-  String get settingsBlockAiLine => 'Stops screenshots and stops AI assistants like Gemini from reading Kryfo\'s screen.';
+  String get settingsBlockAiLine => 'Stops screenshots, and stops Gemini and other assistants from reading Kryfo. Apps you gave screen access to still can.';
 
   @override
   String get settingsBlockAiLineDesk => 'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.';

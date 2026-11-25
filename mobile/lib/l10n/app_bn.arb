@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "গ্যালারিতে খুলুন",
   "pickNotOnPhone": "কোনো ছবি আসেনি। যদি এটি শুধু ক্লাউডে থাকে, তাহলে আগে Google Photos-এ খুলুন।",
   "settingsBlockAi": "AI ও স্ক্রিনশট আটকান",
-  "settingsBlockAiLine": "স্ক্রিনশট আটকায়, আর Gemini-র মতো AI সহকারীকে Kryfo-র স্ক্রিন পড়তে দেয় না।",
+  "settingsBlockAiLine": "স্ক্রিনশট আটকায়, আর Gemini ও অন্য সহকারীদের Kryfo পড়তে দেয় না। যেসব অ্যাপকে আপনি স্ক্রিনে প্রবেশাধিকার দিয়েছেন, তারা এখনও পারে।",
   "settingsBlockAiLineDesk": "Kryfo-র উইন্ডোর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর এটিকে Windows Recall থেকে দূরে রাখে।"
 }

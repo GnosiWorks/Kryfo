@@ -20827,7 +20827,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are
   ///
   /// In en, this message translates to:
-  /// **'Stops screenshots and stops AI assistants like Gemini from reading Kryfo\'s screen.'**
+  /// **'Stops screenshots, and stops Gemini and other assistants from reading Kryfo. Apps you gave screen access to still can.'**
   String get settingsBlockAiLine;
 
   /// settingsBlockAiLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are

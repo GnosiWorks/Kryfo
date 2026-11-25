@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "Galeride aç",
   "pickNotOnPhone": "Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar'da aç.",
   "settingsBlockAi": "Yapay zekâyı ve ekran görüntüsünü engelle",
-  "settingsBlockAiLine": "Ekran görüntüsünü engeller ve Gemini gibi yapay zekâ asistanlarının Kryfo ekranını okumasını durdurur.",
+  "settingsBlockAiLine": "Ekran görüntüsünü engeller ve Gemini ile diğer asistanların Kryfo'yu okumasını durdurur. Ekran erişimi verdiğin uygulamalar yine de okuyabilir.",
   "settingsBlockAiLineDesk": "Kryfo penceresinin ekran görüntüsünü ve ekran kaydını engeller, pencereyi Windows Recall'ın dışında tutar."
 }

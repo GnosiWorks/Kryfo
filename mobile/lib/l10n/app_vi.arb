@@ -3420,6 +3420,6 @@
   "sendSheetOpenInGallery": "Mở trong thư viện",
   "pickNotOnPhone": "Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước.",
   "settingsBlockAi": "Chặn AI và chụp màn hình",
-  "settingsBlockAiLine": "Chặn chụp màn hình và ngăn các trợ lý AI như Gemini đọc màn hình của Kryfo.",
+  "settingsBlockAiLine": "Chặn chụp màn hình, và ngăn Gemini cùng các trợ lý khác đọc Kryfo. Các ứng dụng bạn đã cho quyền truy cập màn hình vẫn đọc được.",
   "settingsBlockAiLineDesk": "Chặn chụp và quay màn hình cửa sổ Kryfo, và giữ nó ngoài Windows Recall."
 }

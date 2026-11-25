@@ -12022,7 +12022,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsBlockAi => 'AI ও স্ক্রিনশট আটকান';
 
   @override
-  String get settingsBlockAiLine => 'স্ক্রিনশট আটকায়, আর Gemini-র মতো AI সহকারীকে Kryfo-র স্ক্রিন পড়তে দেয় না।';
+  String get settingsBlockAiLine => 'স্ক্রিনশট আটকায়, আর Gemini ও অন্য সহকারীদের Kryfo পড়তে দেয় না। যেসব অ্যাপকে আপনি স্ক্রিনে প্রবেশাধিকার দিয়েছেন, তারা এখনও পারে।';
 
   @override
   String get settingsBlockAiLineDesk => 'Kryfo-র উইন্ডোর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর এটিকে Windows Recall থেকে দূরে রাখে।';

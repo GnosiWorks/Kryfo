@@ -12264,7 +12264,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsBlockAi => 'منع الذكاء الاصطناعي ولقطات الشاشة';
 
   @override
-  String get settingsBlockAiLine => 'يمنع لقطات الشاشة ويمنع مساعدي الذكاء الاصطناعي مثل Gemini من قراءة شاشة Kryfo.';
+  String get settingsBlockAiLine => 'يمنع لقطات الشاشة، ويمنع Gemini والمساعدين الآخرين من قراءة Kryfo. التطبيقات التي منحتها الوصول إلى الشاشة ما زالت تستطيع.';
 
   @override
   String get settingsBlockAiLineDesk => 'يمنع لقطات الشاشة وتسجيل الشاشة لنافذة Kryfo، ويبقيها خارج Windows Recall.';

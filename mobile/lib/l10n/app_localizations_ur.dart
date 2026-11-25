@@ -12022,7 +12022,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsBlockAi => 'AI اور اسکرین شاٹ روکیں';
 
   @override
-  String get settingsBlockAiLine => 'اسکرین شاٹ روکتا ہے اور Gemini جیسے AI اسسٹنٹس کو Kryfo کی اسکرین پڑھنے سے روکتا ہے۔';
+  String get settingsBlockAiLine => 'اسکرین شاٹ روکتا ہے، اور Gemini اور دوسرے اسسٹنٹس کو Kryfo پڑھنے سے روکتا ہے۔ جن ایپس کو آپ نے اسکرین تک رسائی دی ہے وہ اب بھی پڑھ سکتی ہیں۔';
 
   @override
   String get settingsBlockAiLineDesk => 'Kryfo کی ونڈو کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور اسے Windows Recall سے باہر رکھتا ہے۔';
