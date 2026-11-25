@@ -399,6 +399,10 @@ String _call1(String fn, String arg) {
   }
 }
 
+// hashing a large file and unpacking a tarball stay off the ui thread
+Future<String> _onIsolate(String fn, String arg) =>
+    Isolate.run(() => _call1(fn, arg));
+
 const _desktop = MethodChannel('halo/platform');
 
 /// the real one: the engine, powershell, the app's own exit
@@ -437,16 +441,12 @@ class SystemPcUpdateHost implements PcUpdateHost {
   }
 
   @override
-  Future<String> check(Map<String, Object?> req) {
-    final r = jsonEncode(req);
-    return Isolate.run(() => _call1('HaloSumsCheck', r));
-  }
+  Future<String> check(Map<String, Object?> req) =>
+      _onIsolate('HaloSumsCheck', jsonEncode(req));
 
   @override
-  Future<String> swap(Map<String, Object?> req) {
-    final r = jsonEncode(req);
-    return Isolate.run(() => _call1('HaloPcUpdateSwap', r));
-  }
+  Future<String> swap(Map<String, Object?> req) =>
+      _onIsolate('HaloPcUpdateSwap', jsonEncode(req));
 
   @override
   Future<bool> startInstaller(String setup, String exe) async {

@@ -399,7 +399,11 @@ UpdateNotice _live() => UpdateNotice(
   get: onDesktop ? pcUpdateGetOnIsolate : updateGetOnIsolate,
   torUp: () =>
       !haloWiping &&
-      ((onDesktop && appState.sendMode != 'private') ||
+      // balanced: once a relay answered on this route, so the net is there
+      ((onDesktop &&
+              appState.sendMode != 'private' &&
+              appState.online &&
+              appState.relayUpAt != null) ||
           (_torLive.contains(appState.torStatus) && !engine.torPaused())),
   quiet: () => sessionQuiet,
   container: () => session.container,
