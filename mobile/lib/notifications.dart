@@ -955,10 +955,15 @@ Future<bool> _isUp(int id, String tag) async {
 /// a computer was just linked to this phone: said once in the shade, as a
 /// trace a person who did not link it can act on. it names nothing of a
 /// chat, and the tap opens the chat list, where its card offers Remove.
-/// nothing in the decoy or a quiet session
+/// nothing in the decoy or a quiet session. with plain on it is the plain
+/// line, as any other ring is
 Future<void> postComputerLinked() async {
   if (onDesktop || await quietNow()) return;
   try {
+    if (await loadNotifPlain()) {
+      await _showPlain(chat: kListPayload, tag: _plainTag);
+      return;
+    }
     final title = l10n.devicesNewComputerNotice;
     final body = l10n.devicesNewComputerShade;
     final details = AndroidNotificationDetails(
