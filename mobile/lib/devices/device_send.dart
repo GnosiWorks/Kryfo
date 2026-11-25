@@ -84,6 +84,11 @@ const kRemovePushKept = Duration(days: 60);
 /// says it holds the list or is heard from again ([DeviceSend.heard])
 const kRemoveKept = 'kept';
 
+/// the dev_marks kind for a contact I deleted who could hold a computer of
+/// mine: my removals still reach their phone, my list alone. its key is the
+/// ids of my computers they may hold, comma separated, and its time 0
+const kGoneReader = 'gone_reader';
+
 /// a removal from my list owed to the hidden chats' contacts, kept on the
 /// everyday side with no names (my identity, the version, when) in the
 /// same write as the everyday pushes, for [kRemovePushKept] whatever the
@@ -1489,16 +1494,60 @@ class DeviceSend {
   /// [identity], a contact of my [ident], is gone (deleted, "not them"):
   /// nothing more is owed or pushed to any device of theirs, and their
   /// device pairs go. the phone's pair (device 1 to 1) is the chat's, not
-  /// this file's
-  Future<void> forget(int ident, String identity) async {
+  /// this file's. [gone]: a delete, read before their row changes. one who
+  /// read my lists and could hold a computer of mine is marked
+  /// ([kGoneReader]), and a removal owed to them stays: the computer that
+  /// went must not go on writing to them as me
+  Future<void> forget(int ident, String identity, {bool gone = false}) async {
     final d = await db();
+    var mark = false;
+    var computers = const <int>[];
+    if (gone && linkedDevicesOn) {
+      final c = await d.query(
+        'contacts',
+        columns: ['caps'],
+        where: 'ident = ? AND ikey = ? AND accepted = 1',
+        whereArgs: [ident, identity],
+        limit: 1,
+      );
+      final reads =
+          c.isNotEmpty &&
+          (c.first['caps'] as String? ?? '').split(',').contains(kCapDevices);
+      if (reads) {
+        computers = await _computers(d, ident) ?? const [];
+        final owed = await d.query(
+          'dev_pushes',
+          columns: ['kind'],
+          where: "ident = ? AND peer = ? AND kind = 'remove'",
+          whereArgs: [ident, identity],
+          limit: 1,
+        );
+        mark = computers.isNotEmpty || owed.isNotEmpty;
+      }
+    }
     await d.transaction((t) async {
       for (final table in const ['dev_out', 'dev_pushes', 'dev_openers']) {
         await t.delete(
           table,
-          where: 'ident = ? AND peer = ?',
+          where: mark && table == 'dev_pushes'
+              ? "ident = ? AND peer = ? AND kind != 'remove'"
+              : 'ident = ? AND peer = ?',
           whereArgs: [ident, identity],
         );
+      }
+      if (mark) {
+        await t.delete(
+          'dev_marks',
+          where: 'ident = ? AND peer = ? AND kind = ?',
+          whereArgs: [ident, identity, kGoneReader],
+        );
+        await t.insert('dev_marks', {
+          'ident': ident,
+          'peer': identity,
+          'kind': kGoneReader,
+          'key': computers.join(','),
+          'at': 0,
+        });
       }
       await t.delete(
         'dev_held_openers',
@@ -1547,7 +1596,7 @@ class DeviceSend {
   ) async {
     if (!linkedDevicesOn) return;
     final d = await db();
-    final now = _clock();
+    final now0 = _clock();
     final spread = <({int ident, String peer, int version, String devs})>[];
     final rows = <Map<String, Object?>>[];
     for (final ch in changes) {
@@ -1558,7 +1607,7 @@ class DeviceSend {
             'peer': peer,
             'version': ch.version,
             'kind': 'remove',
-            'due_at': now,
+            'due_at': now0,
             'devs': '',
           });
         }
@@ -1572,8 +1621,34 @@ class DeviceSend {
         }
       }
     }
+    // a contact I deleted gets a removal of a computer they could hold, and
+    // may hold what my list shows them with it
+    final marks = <({int ident, String peer, String key})>[];
+    for (final ch in changes) {
+      if (!ch.removed) continue;
+      final gone = await _goneReaders(d, ch.ident);
+      if (gone.isEmpty) continue;
+      final mine = await _computers(d, ch.ident);
+      if (mine == null) continue;
+      for (final g in gone) {
+        if (!g.held.any((c) => !mine.contains(c))) continue;
+        rows.add({
+          'ident': ch.ident,
+          'peer': g.peer,
+          'version': ch.version,
+          'kind': 'remove',
+          'due_at': now0,
+          'devs': '',
+        });
+        marks.add((
+          ident: ch.ident,
+          peer: g.peer,
+          key: _idsKey({...g.held, ...mine}),
+        ));
+      }
+    }
     _shuffle(spread);
-    var at = now;
+    var at = now0;
     for (var i = 0; i < spread.length; i++) {
       if (i % kPushPerPass == 0) at += _gap(i == 0);
       final s = spread[i];
@@ -1595,6 +1670,9 @@ class DeviceSend {
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
       }
+      for (final mk in marks) {
+        await _putMark(t, mk.ident, mk.peer, mk.key);
+      }
       if (!hiddenRemovals) return;
       for (final ch in changes) {
         if (!ch.removed) continue;
@@ -1611,7 +1689,7 @@ class DeviceSend {
         if (ch.version <= v) continue;
         await t.insert('signal_meta', {
           'k': k,
-          'v': '${ch.version}:$now',
+          'v': '${ch.version}:$now0',
         }, conflictAlgorithm: ConflictAlgorithm.replace);
       }
     });
@@ -1646,9 +1724,9 @@ class DeviceSend {
     }
   }
 
-  // the identity keys of [ident]'s contacts whose phones read lists. only
-  // current ones: a contact I deleted gets no list, a removal neither, as
-  // it would show them I am still here
+  // the identity keys of [ident]'s contacts whose phones read lists, a
+  // blocked one too. a contact I deleted gets no list here; a removal
+  // reaches them through their mark ([kGoneReader])
   Future<List<String>> _readers(DatabaseExecutor d, int ident) async => [
     for (final r in await d.query(
       'contacts',
@@ -1669,6 +1747,78 @@ class DeviceSend {
         whereArgs: [ident, identity],
         limit: 1,
       )).isNotEmpty;
+
+  // the ids of my computers on [ident]'s list now, null when it does not read
+  Future<List<int>?> _computers(DatabaseExecutor d, int ident) async {
+    try {
+      final own = await state.call(d, 'current', {'ident': ident});
+      return [
+        for (final e in (own['devices'] as List? ?? const []))
+          if (e is Map && e['phone'] != true && e['id'] is int) e['id'] as int,
+      ];
+    } on DevRefused {
+      return null;
+    }
+  }
+
+  static String _idsKey(Set<int> ids) => (ids.toList()..sort()).join(',');
+
+  static Set<int> _idsOf(Object? key) => {
+    for (final s in '${key ?? ''}'.split(','))
+      if (int.tryParse(s) != null) int.parse(s),
+  };
+
+  static Future<void> _putMark(
+    DatabaseExecutor t,
+    int ident,
+    String peer,
+    String key,
+  ) async {
+    await t.delete(
+      'dev_marks',
+      where: 'ident = ? AND peer = ? AND kind = ?',
+      whereArgs: [ident, peer, kGoneReader],
+    );
+    await t.insert('dev_marks', {
+      'ident': ident,
+      'peer': peer,
+      'kind': kGoneReader,
+      'key': key,
+      'at': 0,
+    });
+  }
+
+  // the contacts of my [ident] I deleted who could hold a computer of mine,
+  // with the ones they may hold: their row still here and not a contact now
+  Future<List<({String peer, Set<int> held})>> _goneReaders(
+    DatabaseExecutor d,
+    int ident,
+  ) async => [
+    for (final r in await d.rawQuery(
+      'SELECT m.peer, m.key FROM dev_marks m WHERE m.ident = ? AND m.kind = ? '
+      'AND EXISTS (SELECT 1 FROM contacts c WHERE c.ident = m.ident AND '
+      'c.ikey = m.peer AND c.accepted = 0)',
+      [ident, kGoneReader],
+    ))
+      (peer: r['peer'] as String, held: _idsOf(r['key'])),
+  ];
+
+  static Future<bool> _goneReader(
+    DatabaseExecutor d,
+    int ident,
+    String identity,
+  ) async => (await d.query(
+    'dev_marks',
+    columns: ['at'],
+    where: 'ident = ? AND peer = ? AND kind = ?',
+    whereArgs: [ident, identity, kGoneReader],
+    limit: 1,
+  )).isNotEmpty;
+
+  // sql: the push row's peer is a contact now and not blocked
+  static const _openContact =
+      'EXISTS (SELECT 1 FROM contacts c WHERE c.ident = dev_pushes.ident AND '
+      'c.ikey = dev_pushes.peer AND c.accepted = 1 AND c.blocked = 0)';
 
   /// [identity], a contact of my [ident], showed [kCapDevices] for the
   /// first time: my list goes to them once, with a bundle of each of my
@@ -1821,7 +1971,8 @@ class DeviceSend {
         'next_at': 0,
         'tries': 0,
       },
-      where: 'ident = ? AND peer = ? AND kind = ?',
+      // one deleted or blocked since: theirs went at its window
+      where: 'ident = ? AND peer = ? AND kind = ? AND $_openContact',
       whereArgs: [ident, identity, kRemoveKept],
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
@@ -1836,6 +1987,38 @@ class DeviceSend {
       where: 'ident = ? AND peer = ? AND version <= ? AND sent_at > 0',
       whereArgs: [ident, identity, version],
     );
+    // one I deleted holds my list as it is: they may hold its computers
+    // alone, and with none nothing of them is kept
+    if (!await _goneReader(d, ident, identity)) return;
+    final Map<String, dynamic> own;
+    try {
+      own = await state.call(d, 'current', {'ident': ident});
+    } on DevRefused {
+      return;
+    }
+    if (_listVersion(own['list']) > version) return;
+    final now = [
+      for (final e in (own['devices'] as List? ?? const []))
+        if (e is Map && e['phone'] != true && e['id'] is int) e['id'] as int,
+    ];
+    final left = await d.query(
+      'dev_pushes',
+      columns: ['kind'],
+      where: 'ident = ? AND peer = ?',
+      whereArgs: [ident, identity],
+      limit: 1,
+    );
+    await d.transaction((t) async {
+      if (now.isEmpty && left.isEmpty) {
+        await t.delete(
+          'dev_marks',
+          where: 'ident = ? AND peer = ? AND kind = ?',
+          whereArgs: [ident, identity, kGoneReader],
+        );
+      } else {
+        await _putMark(t, ident, identity, _idsKey({...now}));
+      }
+    });
   }
 
   /// the pushes due now, one burst per contact: the list I hold now (the
@@ -1852,6 +2035,9 @@ class DeviceSend {
     contact,
     required DevPhone Function(DevMe me, DevContact c) phone,
     required Future<bool> Function(DevMe me, DevContact c, String cipher) send,
+    // one I deleted or blocked, with a session held with their phone
+    Future<({DevMe me, DevContact c})?> Function(int ident, String identity)?
+    apart,
   }) async {
     if (!linkedDevicesOn) return;
     final d = await db();
@@ -1860,6 +2046,22 @@ class DeviceSend {
     // for good. it is kept, the newest a contact, and goes again when their
     // phone is heard from
     await d.transaction((t) async {
+      // one I deleted or blocked: theirs goes at its window, nothing kept,
+      // and a kept one of theirs goes too
+      await t.delete(
+        'dev_pushes',
+        where:
+            "((kind = 'remove' AND due_at < ?) OR kind = ?) "
+            'AND NOT $_openContact',
+        whereArgs: [now - kRemovePushKept.inMilliseconds, kRemoveKept],
+      );
+      // a mark of no computer they could hold, with nothing left to send
+      await t.rawDelete(
+        "DELETE FROM dev_marks WHERE kind = ? AND key = '' AND NOT EXISTS "
+        '(SELECT 1 FROM dev_pushes p WHERE p.ident = dev_marks.ident AND '
+        'p.peer = dev_marks.peer)',
+        [kGoneReader],
+      );
       await t.update(
         'dev_pushes',
         {'kind': kRemoveKept},
@@ -1915,9 +2117,11 @@ class DeviceSend {
       final ident = rs.first['ident'] as int;
       final identity = rs.first['peer'] as String;
       _urgent.remove('$ident/$identity');
-      // one not a contact now gets nothing: a removal owed to one deleted
-      // since goes, a list waits for a request to be accepted
-      if (!await _current(d, ident, identity)) {
+      // one not a contact now gets nothing, unless I deleted them while
+      // they could hold a computer of mine ([kGoneReader]): a removal
+      // owed to any other goes, a list waits for a request to be accepted
+      final current = await _current(d, ident, identity);
+      if (!current && !await _goneReader(d, ident, identity)) {
         await d.delete(
           'dev_pushes',
           where: "ident = ? AND peer = ? AND kind = 'remove'",
@@ -1925,8 +2129,18 @@ class DeviceSend {
         );
         continue;
       }
-      final who = await contact(ident, identity);
-      if (who == null) continue;
+      final who = current ? await contact(ident, identity) : null;
+      // deleted or blocked: a removal alone, to their phone alone
+      if (who == null) {
+        final rm = [
+          for (final r in rs)
+            if (r['kind'] == 'remove') r,
+        ];
+        if (rm.isNotEmpty && apart != null) {
+          await _pushApart(d, ident, identity, rm, now, apart, phone, send);
+        }
+        continue;
+      }
       final Map<String, dynamic> own;
       try {
         own = await state.call(d, 'current', {'ident': ident});
@@ -2055,6 +2269,46 @@ class DeviceSend {
         'next_at': 0,
       });
     }
+  }
+
+  // my list as it is now to the phone of [identity], deleted or blocked,
+  // the frame a contact's phone gets and nothing with it: no ask, no
+  // bundle, no copy to a device of theirs. their phone passes it on to
+  // their own devices
+  Future<void> _pushApart(
+    Database d,
+    int ident,
+    String identity,
+    List<Map<String, Object?>> rm,
+    int now,
+    Future<({DevMe me, DevContact c})?> Function(int ident, String identity)
+    apart,
+    DevPhone Function(DevMe me, DevContact c) phone,
+    Future<bool> Function(DevMe me, DevContact c, String cipher) send,
+  ) async {
+    final who = await apart(ident, identity);
+    if (who == null || who.me.device != 1) return;
+    try {
+      final own = await state.call(d, 'current', {'ident': ident});
+      final list = own['list'] as String;
+      final frame =
+          '$kEnvelopePrefix${jsonEncode({'u': 'dl:${_listVersion(list)}', 'dl': list})}';
+      final p = phone(who.me, who.c);
+      final cipher = await p.seal(frame, await p.measure(frame) ?? 0);
+      if (!await send(who.me, who.c, cipher)) {
+        await _pushFailed(d, rm, now);
+        return;
+      }
+    } on Object {
+      await _pushFailed(d, rm, now);
+      return;
+    }
+    await _pushRows(d, rm, {
+      'sent_at': now,
+      'bundles': '',
+      'tries': 0,
+      'next_at': 0,
+    });
   }
 
   // a fresh bundle of this phone for each device of [identity]'s list not

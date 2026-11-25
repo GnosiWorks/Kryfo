@@ -468,6 +468,23 @@ extension AppStateArrivals on AppState {
         if (env.groupId != null) await refreshGroups();
         notifyListeners();
       }
+      // and their phone's word that it holds my list, which ends my
+      // removal to them (DeviceReceive.takePhone takes nothing else)
+      if (takes) {
+        final home = identical(db, live)
+            ? live
+            : identical(db, _vaultDevOf)
+            ? db
+            : null;
+        if (home != null) {
+          await _devPhoneFrames(
+            senderHaloId,
+            wire,
+            home: home,
+            unsealed: into != null,
+          );
+        }
+      }
       return to;
     }
     // linked devices: a contact's phone's lists, bundles and asks, on the

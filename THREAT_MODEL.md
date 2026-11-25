@@ -274,10 +274,11 @@ a computer linked to your phone (linked devices):
   phone's onion address, so it can tell when your phone is online. a
   contact who took one of its bundles before the removal can still start a
   session with it until their app has your new list.
-- a contact you deleted is not told when you remove a computer, so they
-  cannot tell you still use Kryfo. if they still have you, their app may
-  keep sending that computer a copy of what they write to you, until you
-  add them again.
+- when you remove a computer, a contact you deleted or blocked who could
+  have it on your list still gets your new list, on their phone alone and
+  nothing else with it, so the removed computer cannot go on writing to them
+  as you. it shows them you still use Kryfo. a contact deleted before you
+  linked any computer gets nothing.
 - restoring your phone from a backup cuts every linked computer off, but
   cannot tell one that is away: it erases itself once it has heard nothing
   from your phone for 30 days of being online.

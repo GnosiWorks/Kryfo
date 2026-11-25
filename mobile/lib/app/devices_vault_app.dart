@@ -309,6 +309,7 @@ extension AppStateVaultDevices on AppState {
             _devVaultByKey(v, ident, identity, blocked: false),
         blockedChat: (ident, identity) =>
             _devVaultByKey(v, ident, identity, blocked: true),
+        apart: (ident, identity) => _devApartOf(v, ident, identity),
         phone: _devPhoneSend,
         sign: (ident, body) async {
           final ss = await signalOfIdent(ident);

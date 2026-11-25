@@ -460,6 +460,7 @@ Future<void> _pumpDevices(DeviceSend? send, HaloDb home) async {
         final ss = await signalOfIdent(ident);
         return _devWhoOf(ident, r.first['halo_id'] as String, ss, on: home);
       },
+      apart: (ident, identity) => _devApartOf(home, ident, identity),
       phone: (me, c) => _devicePushPhone(me.ident, c.peer),
       send: (me, c, cipher) async {
         final x = await peerXPubOf(c.peer);
@@ -520,7 +521,40 @@ Future<void> _devAdded(String haloId) async {
 @visibleForTesting
 Future<void> devForgetForTest(String haloId) => _devForget(haloId);
 
-Future<void> _devForget(String haloId, {bool sessions = false}) async {
+/// a delete's device part, for the tests
+@visibleForTesting
+Future<void> devDeleteForTest(String haloId) => _devForget(haloId, gone: true);
+
+// one of my [ident] in [home] I deleted or blocked, by their identity key,
+// with a session held with their phone: my removals reach it, nothing
+// else. none is started for it
+Future<({DevMe me, DevContact c})?> _devApartOf(
+  HaloDb home,
+  int ident,
+  String identity,
+) async {
+  final db = await home.open();
+  final r = await db.query(
+    'contacts',
+    columns: ['halo_id'],
+    where: 'ident = ? AND ikey = ? AND (accepted = 0 OR blocked = 1)',
+    whereArgs: [ident, identity],
+    limit: 1,
+  );
+  if (r.isEmpty) return null;
+  final peer = r.first['halo_id'] as String;
+  final ss = await signalOfIdent(ident);
+  if (await ss.sessionInfo(peer) == null) return null;
+  return _devWhoOf(ident, peer, ss, on: home);
+}
+
+// [gone]: a delete. one who could hold a computer of mine is still sent
+// my removals (DeviceSend.forget)
+Future<void> _devForget(
+  String haloId, {
+  bool sessions = false,
+  bool gone = false,
+}) async {
   final ds = _deviceState;
   if (ds == null || !linkedDevicesOn || isDevId(haloId)) return;
   // a hidden chat's from the open vault; nothing while it is shut
@@ -547,7 +581,7 @@ Future<void> _devForget(String haloId, {bool sessions = false}) async {
       if (e.why != 'unknown') rethrow;
     }
     if (vault) _vaultDevPeers.remove(ikey);
-    await _devSendFor(haloId)?.forget(ident, ikey);
+    await _devSendFor(haloId)?.forget(ident, ikey, gone: gone);
     // "not them": their devices' sessions go too, as their phone's does
     if (sessions) {
       final dss = DeviceSessions(

@@ -1613,7 +1613,7 @@ extension AppStateOwn on AppState {
     if (!linkedRole && _routeOf(id, null) != RouteTo.everyday) return false;
     // the shade lets go of them too (a hide on the phone clears its own)
     final tags = {?await live.notifTagOf(id)};
-    await _devForget(id, sessions: true);
+    await _devForget(id, sessions: true, gone: true);
     await live.deleteConversation(id);
     // a linked device keeps no more of them than the phone's everyday side
     // keeps after a hide: a key-only row while a group names them

@@ -137,6 +137,7 @@ class DeviceReceive {
     required this.sign,
     this.shown,
     this.blockedChat,
+    this.apart,
     this.ownHome,
     Future<Database> Function()? mine,
     int Function()? clock,
@@ -186,6 +187,14 @@ class DeviceReceive {
     String identity,
   )?
   blockedChat;
+
+  /// one of my [ident] I deleted or blocked, by their identity key: of what
+  /// their phone sends only its word that it holds my list is taken
+  final Future<({DevMe me, DevContact c})?> Function(
+    int ident,
+    String identity,
+  )?
+  apart;
   final int Function() _clock;
 
   /// what my own devices send beyond lists and bundles: set once
@@ -848,7 +857,18 @@ class DeviceReceive {
     final j = _bodyOf(text);
     if (j == null || !hasDeviceWords(text)) return false;
     final who = await contact(ident, identity);
-    if (who == null) return false;
+    if (who == null) {
+      // deleted or blocked: their phone holds my list, which ends my
+      // removal to them. nothing else is read, nothing answered
+      final dy = j['dy'];
+      if (dy is int && dy > 0) {
+        final a = await apart?.call(ident, identity);
+        if (a != null && a.me.device == 1) {
+          await send.listTaken(a.me.ident, identity, dy);
+        }
+      }
+      return false;
+    }
     final d = await db();
     await _takeWords(d, who.me, who.c, identity, 1, j, remote);
     return deviceWordsOnly(text);
