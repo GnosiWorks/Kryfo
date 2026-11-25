@@ -10430,6 +10430,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Wi-Fi-এর অপেক্ষায় · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'আনতে ট্যাপ করুন';
 
   @override

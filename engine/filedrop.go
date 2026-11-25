@@ -64,6 +64,52 @@ const (
 var dropTries = 4
 var dropPause = 2 * time.Second
 
+// a download with no byte for this long ends as "net", as the app's bar
+// calls it stalled (kWaitStall). a slow circuit still sends a cell every
+// few seconds; a dead one never ends the stream on its own. a var for the
+// tests
+var dropStall = 75 * time.Second
+
+// a request's own context, cancelled once no byte moved for dropStall.
+// the parent's cancel stays a cancel; a stall is only stalled()
+type stallWatch struct {
+	t       *time.Timer
+	stalled atomic.Bool
+}
+
+func watchStall(parent context.Context) (context.Context, *stallWatch, context.CancelFunc) {
+	ctx, cancel := context.WithCancel(parent)
+	w := &stallWatch{}
+	w.t = time.AfterFunc(dropStall, func() {
+		w.stalled.Store(true)
+		cancel()
+	})
+	return ctx, w, func() {
+		w.t.Stop()
+		cancel()
+	}
+}
+
+func (w *stallWatch) moved() {
+	if !w.stalled.Load() {
+		w.t.Reset(dropStall)
+	}
+}
+
+// a body that tells the watch of every byte
+type stallReader struct {
+	r io.Reader
+	w *stallWatch
+}
+
+func (s stallReader) Read(b []byte) (int, error) {
+	n, err := s.r.Read(b)
+	if n > 0 {
+		s.w.moved()
+	}
+	return n, err
+}
+
 func dropPadChunks(n int) int {
 	if n <= 16 {
 		return n
@@ -982,7 +1028,9 @@ func dropFetchFrom(ctx context.Context, c *http.Client, base string, job dropFet
 		return ""
 	}
 	j.done.Store(int64(from) * dropSealed)
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/files/"+job.ID, nil)
+	rctx, watch, stop := watchStall(ctx)
+	defer stop()
+	req, err := http.NewRequestWithContext(rctx, http.MethodGet, base+"/files/"+job.ID, nil)
 	if err != nil {
 		return "bad"
 	}
@@ -1015,8 +1063,9 @@ func dropFetchFrom(ctx context.Context, c *http.Client, base string, job dropFet
 	}
 	buf := make([]byte, dropSealed)
 	aad := dropAAD(job.Chunks)
+	body := stallReader{resp.Body, watch}
 	for i := from; i < job.Chunks; i++ {
-		if _, err := io.ReadFull(resp.Body, buf); err != nil {
+		if _, err := io.ReadFull(body, buf); err != nil {
 			if ctx.Err() != nil {
 				return "cancelled"
 			}

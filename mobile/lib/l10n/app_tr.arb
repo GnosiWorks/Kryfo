@@ -2966,6 +2966,7 @@
   "transferResume": "Sürdür",
   "transferOnWifi": "Wi-Fi’da iner",
   "transferPausedAt": "Duraklatıldı · {detail}",
+  "transferWaitsWifiAt": "Wi-Fi bekleniyor · {detail}",
   "transferTapToDownload": "Almak için dokun",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "Dosya aktarımı",

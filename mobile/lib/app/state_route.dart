@@ -760,6 +760,8 @@ extension AppStateRoute on AppState {
   void netDetailEvent(String json) {
     _lastNetDetail = json;
     engine.networkDetail(json);
+    // wi-fi only downloads follow metered and data saver too
+    unawaited(fileNetChanged());
     bool? on;
     int? net;
     var captive = false;
@@ -828,6 +830,7 @@ extension AppStateRoute on AppState {
     if (flip == false) engine.networkChanged(online: false);
     // online goes by the watch once it has spoken, as the engine does
     noteOnline(_netWatchOn ?? seen);
+    unawaited(fileNetChanged());
   }
 
   // tor's connections belong to the network that went

@@ -2966,6 +2966,7 @@
   "transferResume": "繼續",
   "transferOnWifi": "連上 Wi-Fi 時下載",
   "transferPausedAt": "已暫停 · {detail}",
+  "transferWaitsWifiAt": "等待 Wi-Fi · {detail}",
   "transferTapToDownload": "輕觸即可取得",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "檔案傳輸",

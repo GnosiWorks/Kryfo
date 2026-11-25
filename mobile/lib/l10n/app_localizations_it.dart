@@ -10434,6 +10434,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'In attesa del Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'Tocca per riceverlo';
 
   @override

@@ -10373,6 +10373,11 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Wi-Fi ကို စောင့်နေသည် · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'ရယူရန် နှိပ်ပါ';
 
   @override

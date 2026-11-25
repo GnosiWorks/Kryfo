@@ -10566,6 +10566,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Ждёт Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'Нажми, чтобы получить';
 
   @override

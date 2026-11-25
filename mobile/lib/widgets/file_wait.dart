@@ -30,6 +30,10 @@ String fileWaitLine(FileWait w, {required bool unmetered, int? left}) {
       return l10n.transferPausedAt(doneOfText(w.share, w.size));
     case WaitState.asks:
       final waitsForWifi = w.rule == AutoGet.wifi && !unmetered;
+      // cut part way as the phone left wi-fi: how far it got
+      if (waitsForWifi && w.share > 0) {
+        return l10n.transferWaitsWifiAt(doneOfText(w.share, w.size));
+      }
       return l10n.transferSizeLine(
         size,
         waitsForWifi ? l10n.transferOnWifi : l10n.transferTapToDownload,

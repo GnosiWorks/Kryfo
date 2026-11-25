@@ -2966,6 +2966,7 @@
   "transferResume": "ဆက်လုပ်ရန်",
   "transferOnWifi": "Wi-Fi တွင် ဒေါင်းလုဒ်လုပ်မည်",
   "transferPausedAt": "ခဏရပ် · {detail}",
+  "transferWaitsWifiAt": "Wi-Fi ကို စောင့်နေသည် · {detail}",
   "transferTapToDownload": "ရယူရန် နှိပ်ပါ",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "ဖိုင်လွှဲပြောင်းမှု",

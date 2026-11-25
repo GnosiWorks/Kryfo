@@ -2966,6 +2966,7 @@
   "transferResume": "আবার শুরু করুন",
   "transferOnWifi": "Wi-Fi-তে ডাউনলোড হবে",
   "transferPausedAt": "থেমে আছে · {detail}",
+  "transferWaitsWifiAt": "Wi-Fi-এর অপেক্ষায় · {detail}",
   "transferTapToDownload": "আনতে ট্যাপ করুন",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "ফাইল আদান-প্রদান",

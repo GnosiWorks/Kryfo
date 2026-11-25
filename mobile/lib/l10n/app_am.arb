@@ -2966,6 +2966,7 @@
   "transferResume": "ቀጥል",
   "transferOnWifi": "በWi-Fi ይወርዳል",
   "transferPausedAt": "ቆሟል · {detail}",
+  "transferWaitsWifiAt": "Wi-Fiን በመጠበቅ ላይ · {detail}",
   "transferTapToDownload": "ለማግኘት መታ ያድርጉ",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "የፋይል ዝውውር",

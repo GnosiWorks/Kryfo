@@ -2966,6 +2966,7 @@
   "transferResume": "Fortsetzen",
   "transferOnWifi": "Lädt im WLAN",
   "transferPausedAt": "Pausiert · {detail}",
+  "transferWaitsWifiAt": "Wartet auf WLAN · {detail}",
   "transferTapToDownload": "Zum Holen tippen",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "Dateiübertragung",

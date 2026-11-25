@@ -10430,6 +10430,11 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Wi-Fiን በመጠበቅ ላይ · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'ለማግኘት መታ ያድርጉ';
 
   @override

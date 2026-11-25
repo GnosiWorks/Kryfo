@@ -10373,6 +10373,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Wi-Fi를 기다리는 중 · $detail';
+  }
+
+  @override
   String get transferTapToDownload => '눌러서 받기';
 
   @override

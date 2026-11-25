@@ -156,6 +156,7 @@ func decoyLaneNew() {
 		c.CloseIdleConnections()
 	}
 	delete(cachedNostrClients, "tor:"+old)
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 }
 

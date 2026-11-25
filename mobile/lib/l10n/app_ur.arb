@@ -2966,6 +2966,7 @@
   "transferResume": "جاری رکھیں",
   "transferOnWifi": "Wi-Fi پر ڈاؤن لوڈ ہوگا",
   "transferPausedAt": "رکا ہوا · {detail}",
+  "transferWaitsWifiAt": "Wi-Fi کا انتظار · {detail}",
   "transferTapToDownload": "لینے کے لیے ٹیپ کریں",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "فائل کی منتقلی",

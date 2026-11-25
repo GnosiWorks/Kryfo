@@ -2966,6 +2966,7 @@
   "transferResume": "再開",
   "transferOnWifi": "Wi-Fiでダウンロード",
   "transferPausedAt": "一時停止 · {detail}",
+  "transferWaitsWifiAt": "Wi-Fiを待っています · {detail}",
   "transferTapToDownload": "タップして受け取る",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "ファイルの転送",

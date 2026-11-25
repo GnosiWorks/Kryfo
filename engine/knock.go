@@ -277,25 +277,7 @@ func (it knockItem) at(now time.Time) time.Time {
 // a lane's client through tor's socks port, whatever the route: a route
 // switch cannot hand a registration a direct client
 func knockTorClient(lane string) (*http.Client, error) {
-	key := "tor:" + lane
-	cachedNostrClientMu.Lock()
-	defer cachedNostrClientMu.Unlock()
-	if c := cachedNostrClients[key]; c != nil {
-		return c, nil
-	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil {
-		return nil, fmt.Errorf("tor not started")
-	}
-	d, err := torDialerAs(context.Background(), t, laneName(lane))
-	if err != nil {
-		return nil, fmt.Errorf("tor dialer: %v", err)
-	}
-	c := torLaneClient(torDialCtx(d))
-	cachedNostrClients[key] = c
-	return c, nil
+	return cachedTorClient("tor:"+lane, "", func() string { return laneName(lane) })
 }
 
 // the direct client fast's sockets use, never tor's

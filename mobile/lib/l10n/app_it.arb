@@ -2966,6 +2966,7 @@
   "transferResume": "Riprendi",
   "transferOnWifi": "Si scarica con Wi-Fi",
   "transferPausedAt": "In pausa · {detail}",
+  "transferWaitsWifiAt": "In attesa del Wi-Fi · {detail}",
   "transferTapToDownload": "Tocca per riceverlo",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "Trasferimento file",

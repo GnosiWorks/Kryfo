@@ -2966,6 +2966,7 @@
   "transferResume": "계속",
   "transferOnWifi": "Wi-Fi에서 다운로드",
   "transferPausedAt": "일시 중지 · {detail}",
+  "transferWaitsWifiAt": "Wi-Fi를 기다리는 중 · {detail}",
   "transferTapToDownload": "눌러서 받기",
   "transferSizeLine": "{size} · {state}",
   "transferNoteTitle": "파일 전송",

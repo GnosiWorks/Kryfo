@@ -10374,6 +10374,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return '等待 Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => '点按获取';
 
   @override
@@ -23104,6 +23109,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String transferPausedAt(String detail) {
     return '已暫停 · $detail';
+  }
+
+  @override
+  String transferWaitsWifiAt(String detail) {
+    return '等待 Wi-Fi · $detail';
   }
 
   @override
