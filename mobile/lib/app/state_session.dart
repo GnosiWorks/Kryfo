@@ -735,6 +735,11 @@ extension AppStateSession on AppState {
       await _vaultDevicesIn(v);
       // what came sealed while it was shut
       await _unseal();
+      if (identical(_openVault, v)) {
+        await _heldAgain(v);
+        await refreshContacts();
+        await refreshGroups();
+      }
       // its groups' screenshot blocks, as what came says
       await _groupShotsAtOpen(v);
       // and what its shelf still holds for people it accepted
