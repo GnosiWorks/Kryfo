@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // when a message is in a language the person does not read, and what it
-// would be translated into. the person's languages are the app's own plus
-// the ones they listed; a guess that is unsure or mixed is left alone.
+// would be translated into. the person's languages are the ones they
+// ticked; a guess that is unsure or mixed is left alone.
 import 'catalog.dart';
 import 'detect.dart';
 import 'hant.dart' show HantForm;
@@ -24,9 +24,9 @@ String baseLang(String tag) {
   return i < 0 ? t : t.substring(0, i);
 }
 
-// the person's languages, as bases
-Set<String> readLangs(String appLang, Iterable<String> listed) => {
-  baseLang(appLang),
+// the person's languages, as bases: only the ones they ticked. the app's
+// language is not one by itself, it may be one they are learning
+Set<String> readLangs(Iterable<String> listed) => {
   for (final l in listed) baseLang(l),
 };
 
