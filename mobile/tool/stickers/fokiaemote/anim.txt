@@ -17,7 +17,7 @@ sticker 48 shoulder loop=2400 emoji=😏 since=1
   # then a slow smug blink while the friend glances out too
   node main   root           pivot=170,494
   node arm    flipper_right  @344,300  pivot=shoulder_r
-  node pal    top[0][0]      pivot=344,482
+  node pal    f_seal         pivot=344,482
   node brow   brows[0]       pivot=225,128
   node grin   mouth[2:4]     pivot=262,266
   node look0  f_eyes[1]
@@ -50,7 +50,7 @@ sticker 49 blink loop=2600 emoji=😑 since=1
 sticker 50 pointing loop=2000 emoji=🫵 since=1
   # you! no, you! each jabs in turn with a hop, then both at once
   node left   root               pivot=120,490
-  node right  top[0][1]          pivot=392,490
+  node right  p_seal             pivot=392,490
   node armL   flipper_right      @344,300  pivot=shoulder_r
   node armR   p_flipper_left     @168,300  pivot=shoulder_l
   node ohL    mouth[2]           pivot=256,280
@@ -60,7 +60,7 @@ sticker 50 pointing loop=2000 emoji=🫵 since=1
   x     armL  0:0 80:0 180:7:out 320:0 1080:0 1180:5:out 1320:0
   y     armL  0:0 80:0 180:-10:out 320:0 1080:0 1180:-7:out 1320:0
   y     right 0:0 580:0 680:-20:out 800:0:in 1080:0 1180:-12:out 1300:0:in !
-  sy    right 0:1 800:1 840:0.95:out 920:1 1300:1 1340:0.95:out 1420:1 !
+  sy    right 0:1 800:1 840:0.95:out 920:1 1300:1 1340:0.95:out 1420:1
   x     armR  0:0 580:0 680:-7:out 820:0 1080:0 1180:-5:out 1320:0
   y     armR  0:0 580:0 680:-10:out 820:0 1080:0 1180:-7:out 1320:0
   pulse ohL   1.25 80 400
