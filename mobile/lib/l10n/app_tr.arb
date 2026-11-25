@@ -3681,5 +3681,11 @@
   "photoQualityHint": "Gönderdiğin fotoğraflar için",
   "photoQualitySheetLine": "Fotoğraflarının gönderildiği boyut. Her gönderişte başka birini seçebilirsin.",
   "photoQualityAbout": "yaklaşık {size}",
-  "photoQualitySizeA11y": "{quality}, yaklaşık {size}"
+  "photoQualitySizeA11y": "{quality}, yaklaşık {size}",
+  "voiceHowTitle": "Nasıl çalışır",
+  "voiceHowWhat": "Sesli mesajlar, her birinin hemen altında okuyabileceğin yazıya dönüşür.",
+  "voiceHowHere": "Her şey bu telefonda çalışır, internet olmasa bile. Dinlediğin hiçbir şey bir yere gönderilmez.",
+  "voiceHowHereDesk": "Her şey bu bilgisayarda çalışır, internet olmasa bile. Dinlediğin hiçbir şey bir yere gönderilmez.",
+  "voiceHowSize": "Konuşma modeli Whisper yaklaşık {size}. Bu sayede internetsiz birçok dili anlayabilir. Bir kez indirilir, sen değiştirmedikçe yalnızca Wi-Fi ile.",
+  "voiceHowDelete": "Silmek için {model} yanındaki çöp kutusuna dokun. Önceden yapılan dökümler kalır."
 }

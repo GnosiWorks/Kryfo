@@ -3681,5 +3681,11 @@
   "photoQualityHint": "Cho ảnh bạn gửi",
   "photoQualitySheetLine": "Kích thước ảnh của bạn khi gửi. Mỗi lần gửi bạn có thể chọn kích thước khác.",
   "photoQualityAbout": "khoảng {size}",
-  "photoQualitySizeA11y": "{quality}, khoảng {size}"
+  "photoQualitySizeA11y": "{quality}, khoảng {size}",
+  "voiceHowTitle": "Cách hoạt động",
+  "voiceHowWhat": "Tin nhắn thoại được chuyển thành chữ để bạn đọc ngay bên dưới.",
+  "voiceHowHere": "Mọi thứ chạy ngay trên điện thoại này, kể cả khi không có mạng. Những gì bạn nghe không được gửi đi đâu cả.",
+  "voiceHowHereDesk": "Mọi thứ chạy ngay trên máy tính này, kể cả khi không có mạng. Những gì bạn nghe không được gửi đi đâu cả.",
+  "voiceHowSize": "Mô hình giọng nói Whisper nặng khoảng {size}. Nhờ vậy nó hiểu được nhiều ngôn ngữ mà không cần mạng. Chỉ tải một lần, chỉ qua Wi-Fi trừ khi bạn đổi cài đặt.",
+  "voiceHowDelete": "Để xóa, chạm vào thùng rác cạnh {model}. Các bản chép lời đã tạo vẫn được giữ."
 }

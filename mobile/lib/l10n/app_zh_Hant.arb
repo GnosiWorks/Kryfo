@@ -3681,5 +3681,11 @@
   "photoQualityHint": "用於你傳送的相片",
   "photoQualitySheetLine": "相片傳送時的大小。每次傳送時都可以另選。",
   "photoQualityAbout": "約 {size}",
-  "photoQualitySizeA11y": "{quality}，約 {size}"
+  "photoQualitySizeA11y": "{quality}，約 {size}",
+  "voiceHowTitle": "運作方式",
+  "voiceHowWhat": "語音訊息會變成文字，就顯示在每則訊息下面。",
+  "voiceHowHere": "一切都在這支手機上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。",
+  "voiceHowHereDesk": "一切都在這台電腦上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。",
+  "voiceHowSize": "語音模型 Whisper 約 {size}，正因如此它才能離線聽懂多種語言。只需下載一次，除非你變更設定，否則僅在 Wi-Fi 下下載。",
+  "voiceHowDelete": "要刪除它，請點「{model}」旁邊的垃圾桶。已產生的文字會保留。"
 }

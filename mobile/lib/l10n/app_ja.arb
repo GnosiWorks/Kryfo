@@ -3681,5 +3681,11 @@
   "photoQualityHint": "送る写真に使われます",
   "photoQualitySheetLine": "写真を送るときのサイズです。送るたびに別のサイズも選べます。",
   "photoQualityAbout": "約{size}",
-  "photoQualitySizeA11y": "{quality}、約{size}"
+  "photoQualitySizeA11y": "{quality}、約{size}",
+  "voiceHowTitle": "しくみ",
+  "voiceHowWhat": "ボイスメッセージが文字になり、それぞれのすぐ下で読めます。",
+  "voiceHowHere": "すべてこのスマホの中で動き、ネットがなくても使えます。聞いた内容がどこかに送られることはありません。",
+  "voiceHowHereDesk": "すべてこのパソコンの中で動き、ネットがなくても使えます。聞いた内容がどこかに送られることはありません。",
+  "voiceHowSize": "音声モデル Whisper は約{size}です。そのおかげで、ネットなしで多くの言語を聞き取れます。ダウンロードは一度だけで、設定を変えない限り Wi-Fi のときだけです。",
+  "voiceHowDelete": "削除するには、「{model}」の横にあるごみ箱をタップします。作成済みの文字起こしは残ります。"
 }

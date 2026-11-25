@@ -17360,5 +17360,39 @@
         "type": "String"
       }
     }
+  },
+  "voiceHowTitle": "How it works",
+  "@voiceHowTitle": {
+    "description": "voice transcription settings: heading over the card that explains how it works"
+  },
+  "voiceHowWhat": "Voice messages turn into text you can read, right under each one.",
+  "@voiceHowWhat": {
+    "description": "voice transcription explainer: what it does"
+  },
+  "voiceHowHere": "It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHere": {
+    "description": "voice transcription explainer: where it runs, on a phone"
+  },
+  "voiceHowHereDesk": "It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHereDesk": {
+    "description": "voice transcription explainer: where it runs, on a computer"
+  },
+  "voiceHowSize": "The speech model, Whisper, is about {size}. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.",
+  "@voiceHowSize": {
+    "description": "voice transcription explainer: why the speech model is big and how it downloads. size is like 60 MB. Whisper is the model's name, never translated",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHowDelete": "To delete it, tap the bin next to {model}. Transcripts already made stay.",
+  "@voiceHowDelete": {
+    "description": "voice transcription explainer: how to delete the model. model is the name of the Speech model card, as written above it",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
   }
 }

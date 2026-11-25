@@ -3681,5 +3681,11 @@
   "photoQualityHint": "Para as fotos que você envia",
   "photoQualitySheetLine": "O tamanho com que suas fotos são enviadas. Você pode escolher outro a cada envio.",
   "photoQualityAbout": "cerca de {size}",
-  "photoQualitySizeA11y": "{quality}, cerca de {size}"
+  "photoQualitySizeA11y": "{quality}, cerca de {size}",
+  "voiceHowTitle": "Como funciona",
+  "voiceHowWhat": "As mensagens de voz viram texto que você lê logo abaixo de cada uma.",
+  "voiceHowHere": "Tudo acontece neste celular, até sem internet. Nada do que você ouve é enviado a lugar nenhum.",
+  "voiceHowHereDesk": "Tudo acontece neste computador, até sem internet. Nada do que você ouve é enviado a lugar nenhum.",
+  "voiceHowSize": "O modelo de voz, Whisper, tem cerca de {size}. É isso que o faz entender muitos idiomas sem internet. Ele é baixado uma vez, só no Wi-Fi, a menos que você mude isso.",
+  "voiceHowDelete": "Para apagar, toque na lixeira ao lado de {model}. As transcrições já feitas continuam."
 }

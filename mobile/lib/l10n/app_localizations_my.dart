@@ -81,8 +81,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appearanceSampleButton => 'ပြန်ကြားရန်';
 
   @override
-  String get appearanceAccentHint =>
-      'ခလုတ်များ၊ သင့်ကိုယ်ပိုင် မက်ဆေ့ချ်များနှင့် လင့်ခ်များတွင် ဤအရောင်ကို သုံးသည်။ အက်ပ်အိုင်ကွန်မှာ အဝါရောင်အတိုင်း ရှိနေမည်။';
+  String get appearanceAccentHint => 'ခလုတ်များ၊ သင့်ကိုယ်ပိုင် မက်ဆေ့ချ်များနှင့် လင့်ခ်များတွင် ဤအရောင်ကို သုံးသည်။ အက်ပ်အိုင်ကွန်မှာ အဝါရောင်အတိုင်း ရှိနေမည်။';
 
   @override
   String get appearanceChatWallpaper => 'ချတ်နောက်ခံ';
@@ -91,31 +90,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appearanceEveryChat => 'ချတ်အားလုံး';
 
   @override
-  String get appearanceWallpaperHint =>
-      'ချတ်တစ်ခု၏ မီနူးမှ သတ်မှတ်ထားသော ၎င်း၏ကိုယ်ပိုင်နောက်ခံကို ဦးစားပေးသည်။ ဓာတ်ပုံများသည် ဤဖုန်းပေါ်တွင်သာ သင့်ချတ်များနှင့်အတူ ကုဒ်ဝှက်ထားလျက် ရှိနေသည်။';
+  String get appearanceWallpaperHint => 'ချတ်တစ်ခု၏ မီနူးမှ သတ်မှတ်ထားသော ၎င်း၏ကိုယ်ပိုင်နောက်ခံကို ဦးစားပေးသည်။ ဓာတ်ပုံများသည် ဤဖုန်းပေါ်တွင်သာ သင့်ချတ်များနှင့်အတူ ကုဒ်ဝှက်ထားလျက် ရှိနေသည်။';
 
   @override
-  String get appearanceWallpaperHintDesk =>
-      'ချတ်တစ်ခု၏ မီနူးမှ သတ်မှတ်ထားသော ၎င်း၏ကိုယ်ပိုင်နောက်ခံကို ဦးစားပေးသည်။ ဓာတ်ပုံများသည် ဤကွန်ပျူတာပေါ်တွင်သာ သင့်ချတ်များနှင့်အတူ ကုဒ်ဝှက်ထားလျက် ရှိနေသည်။';
+  String get appearanceWallpaperHintDesk => 'ချတ်တစ်ခု၏ မီနူးမှ သတ်မှတ်ထားသော ၎င်း၏ကိုယ်ပိုင်နောက်ခံကို ဦးစားပေးသည်။ ဓာတ်ပုံများသည် ဤကွန်ပျူတာပေါ်တွင်သာ သင့်ချတ်များနှင့်အတူ ကုဒ်ဝှက်ထားလျက် ရှိနေသည်။';
 
   @override
-  String get backupThatPassphraseDoesNot =>
-      'ထိုစကားဝှက်စာစုဖြင့် ဤဖိုင်ကို မဖွင့်နိုင်ပါ';
+  String get backupThatPassphraseDoesNot => 'ထိုစကားဝှက်စာစုဖြင့် ဤဖိုင်ကို မဖွင့်နိုင်ပါ';
 
   @override
-  String get backupThatFileIsNot =>
-      'ထိုဖိုင်သည် Kryfo အရန်သိမ်းဆည်းမှု မဟုတ်ပါ';
+  String get backupThatFileIsNot => 'ထိုဖိုင်သည် Kryfo အရန်သိမ်းဆည်းမှု မဟုတ်ပါ';
 
   @override
-  String get backupThisBackupIsFrom =>
-      'ဤအရန်သိမ်းဆည်းမှုသည် Kryfo ဗားရှင်းအသစ်မှ ဖြစ်သည်။ အက်ပ်ကို အပ်ဒိတ်လုပ်ပြီး ထပ်ကြိုးစားပါ';
+  String get backupThisBackupIsFrom => 'ဤအရန်သိမ်းဆည်းမှုသည် Kryfo ဗားရှင်းအသစ်မှ ဖြစ်သည်။ အက်ပ်ကို အပ်ဒိတ်လုပ်ပြီး ထပ်ကြိုးစားပါ';
 
   @override
   String get backupThisFileIsDamaged => 'ဤဖိုင် ပျက်စီးနေ၍ ဖတ်၍မရပါ';
 
   @override
-  String get backupTheRestoreStoppedPartway =>
-      'ပြန်ယူခြင်း တစ်ဝက်တွင် ရပ်သွားသည်';
+  String get backupTheRestoreStoppedPartway => 'ပြန်ယူခြင်း တစ်ဝက်တွင် ရပ်သွားသည်';
 
   @override
   String get backupCouldNotMakeThe => 'သော့ ဖန်တီး၍မရပါ';
@@ -124,8 +117,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get contactCardMessageMeOn => 'ကျွန်ုပ်ထံ မက်ဆေ့ချ်ပို့ရန်';
 
   @override
-  String get contactCardScanToAdd =>
-      'ကျွန်ုပ်ကို ထည့်ရန် ၎င်းကို Kryfo ဖြင့် စကင်ဖတ်ပါ။\nဤကတ်သည် ထို့ထက်ပို၍ သင့်အကြောင်း ဘာမျှမသိပါ။';
+  String get contactCardScanToAdd => 'ကျွန်ုပ်ကို ထည့်ရန် ၎င်းကို Kryfo ဖြင့် စကင်ဖတ်ပါ။\nဤကတ်သည် ထို့ထက်ပို၍ သင့်အကြောင်း ဘာမျှမသိပါ။';
 
   @override
   String contactCardMessageMeOnKryfo(Object haloId) {
@@ -136,12 +128,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get contactStatusBlocked => 'ပိတ်ပင်ထားသည်';
 
   @override
-  String get contactStatusKeysVerifiedInPerson =>
-      'သော့များကို လူကိုယ်တိုင် အတည်ပြုပြီး';
+  String get contactStatusKeysVerifiedInPerson => 'သော့များကို လူကိုယ်တိုင် အတည်ပြုပြီး';
 
   @override
-  String get contactStatusWaitingInRequests =>
-      'တောင်းဆိုချက်များတွင် စောင့်နေသည်';
+  String get contactStatusWaitingInRequests => 'တောင်းဆိုချက်များတွင် စောင့်နေသည်';
 
   @override
   String get deliveryModeAlwaysOn => 'အမြဲဖွင့်';
@@ -160,8 +150,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String deliveryModeMinAgo(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -174,8 +163,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String deliveryMode1HourAgo(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -191,8 +179,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String deliveryModeDaysAgo(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -259,8 +246,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String introBudgetInDays(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -276,8 +262,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String introBudgetInHours(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -314,21 +299,13 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String appOf(Object line, int held, int subs, Object c, int p, int e) {
-    final intl.NumberFormat heldNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat heldNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String heldString = heldNumberFormat.format(held);
-    final intl.NumberFormat subsNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat subsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String subsString = subsNumberFormat.format(subs);
-    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String pString = pNumberFormat.format(p);
-    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String eString = eNumberFormat.format(e);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -346,13 +323,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String appConnectSPagesEvents(Object line, Object c, int p, int e) {
-    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat pNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String pString = pNumberFormat.format(p);
-    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat eNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String eString = eNumberFormat.format(e);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -401,25 +374,24 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String appSBy(Object how, int secs, String why) {
-    final intl.NumberFormat secsNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat secsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String secsString = secsNumberFormat.format(secs);
 
-    String _temp0 = intl.Intl.selectLogic(why, {
-      'push': '$how၊ $secsString စက္ကန့်၊ push ဖြင့်',
-      'other': '$how၊ $secsString စက္ကန့်၊ job ဖြင့်',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      why,
+      {
+        'push': '$how၊ $secsString စက္ကန့်၊ push ဖြင့်',
+        'other': '$how၊ $secsString စက္ကန့်၊ job ဖြင့်',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get appAnAttachmentCouldNot =>
-      'ပူးတွဲဖိုင်တစ်ခုကို ဤဖုန်းတွင် သိမ်း၍မရပါ';
+  String get appAnAttachmentCouldNot => 'ပူးတွဲဖိုင်တစ်ခုကို ဤဖုန်းတွင် သိမ်း၍မရပါ';
 
   @override
-  String get appAnAttachmentCouldNotDesk =>
-      'ပူးတွဲဖိုင်တစ်ခုကို ဤကွန်ပျူတာတွင် သိမ်း၍မရပါ';
+  String get appAnAttachmentCouldNotDesk => 'ပူးတွဲဖိုင်တစ်ခုကို ဤကွန်ပျူတာတွင် သိမ်း၍မရပါ';
 
   @override
   String get appGroup2 => 'အဖွဲ့';
@@ -446,8 +418,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appStartingTor => 'Tor စတင်နေသည်';
 
   @override
-  String get appTimedMessagesAreNot =>
-      'အချိန်ကန့်သတ်မက်ဆေ့ချ်များ မပျောက်ပါ။ Kryfo ကို ပြန်စတင်ပါ';
+  String get appTimedMessagesAreNot => 'အချိန်ကန့်သတ်မက်ဆေ့ချ်များ မပျောက်ပါ။ Kryfo ကို ပြန်စတင်ပါ';
 
   @override
   String get appVoiceMessage2 => 'အသံမက်ဆေ့ချ်';
@@ -498,26 +469,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get roomJoinFull => 'ဤအခန်း ပြည့်နေသည်။';
 
   @override
-  String get roomJoinFullLine =>
-      'ယခု နေရာလွတ် မရှိပါ။ နောက်မှ ထပ်ကြိုးစားပါ၊ သို့မဟုတ် လင့်ခ်မျှဝေသူကို မေးပါ။';
+  String get roomJoinFullLine => 'ယခု နေရာလွတ် မရှိပါ။ နောက်မှ ထပ်ကြိုးစားပါ၊ သို့မဟုတ် လင့်ခ်မျှဝေသူကို မေးပါ။';
 
   @override
   String get appBooting => 'စတင်နေသည်...';
 
   @override
-  String get appSettingUpYourIdentity =>
-      'သင့်ကိုယ်ပိုင်အမှတ်အသားကို ပြင်ဆင်နေသည်...';
+  String get appSettingUpYourIdentity => 'သင့်ကိုယ်ပိုင်အမှတ်အသားကို ပြင်ဆင်နေသည်...';
 
   @override
   String get appAddSomeone => 'တစ်ဦးကို ထည့်ရန်';
 
   @override
-  String get appScanTheirCodeOr =>
-      'သူတို့၏ကုဒ်ကို စကင်ဖတ်ပါ၊ သို့မဟုတ် သူတို့ပေးသည်ကို ကူးထည့်ပါ: လင့်ခ်၊ @အသုံးပြုသူအမည် သို့မဟုတ် အခန်းလင့်ခ်။';
+  String get appScanTheirCodeOr => 'သူတို့၏ကုဒ်ကို စကင်ဖတ်ပါ၊ သို့မဟုတ် သူတို့ပေးသည်ကို ကူးထည့်ပါ: လင့်ခ်၊ @အသုံးပြုသူအမည် သို့မဟုတ် အခန်းလင့်ခ်။';
 
   @override
-  String get appScanTheirCodeOrDesk =>
-      'သူတို့ပေးသည်ကို ကူးထည့်ပါ: လင့်ခ်၊ @အသုံးပြုသူအမည် သို့မဟုတ် အခန်းလင့်ခ်။';
+  String get appScanTheirCodeOrDesk => 'သူတို့ပေးသည်ကို ကူးထည့်ပါ: လင့်ခ်၊ @အသုံးပြုသူအမည် သို့မဟုတ် အခန်းလင့်ခ်။';
 
   @override
   String get appScanTheirCode => 'သူတို့၏ကုဒ်ကို စကင်ဖတ်ရန်';
@@ -532,8 +499,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appEveryWayToAdd => 'တစ်ဦးကို ထည့်နိုင်သော နည်းလမ်းအားလုံး';
 
   @override
-  String get appShowYourCodeSend =>
-      'သင့်ကုဒ်ကို ပြပါ၊ လင့်ခ်ပို့ပါ၊ အသုံးပြုသူအမည် ယူပါ';
+  String get appShowYourCodeSend => 'သင့်ကုဒ်ကို ပြပါ၊ လင့်ခ်ပို့ပါ၊ အသုံးပြုသူအမည် ယူပါ';
 
   @override
   String get appHelloFromTheOther => 'ဟိုဘက်မှ မင်္ဂလာပါ';
@@ -548,16 +514,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appStartingTor30s => 'Tor စတင်နေသည် (~30 စက္ကန့်)...';
 
   @override
-  String get appScanOrImportA =>
-      'ပထမဦးစွာ peer တစ်ခုကို စကင်ဖတ်ပါ သို့မဟုတ် တင်သွင်းပါ';
+  String get appScanOrImportA => 'ပထမဦးစွာ peer တစ်ခုကို စကင်ဖတ်ပါ သို့မဟုတ် တင်သွင်းပါ';
 
   @override
-  String get appEncryptingSending30s =>
-      'ကုဒ်ဝှက်ပြီး ပို့နေသည် (~30 စက္ကန့်)...';
+  String get appEncryptingSending30s => 'ကုဒ်ဝှက်ပြီး ပို့နေသည် (~30 စက္ကန့်)...';
 
   @override
-  String get appTapStartListeningFirst =>
-      'ပထမဦးစွာ နားထောင်ခြင်းစတင်ရန် ကို နှိပ်ပါ';
+  String get appTapStartListeningFirst => 'ပထမဦးစွာ နားထောင်ခြင်းစတင်ရန် ကို နှိပ်ပါ';
 
   @override
   String get appYourKryfo => 'သင့် Kryfo';
@@ -628,8 +591,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appDisableAppLock => 'အက်ပ်သော့ကို ပိတ်မလား?';
 
   @override
-  String get appThePinWillBe =>
-      'PIN ကို ဖယ်ရှားမည်။ သင့်ဖုန်းကို ကိုင်ထားသူ မည်သူမဆို ဖွင့်လိုက်သည်နှင့် Kryfo ကို မြင်ရမည်။';
+  String get appThePinWillBe => 'PIN ကို ဖယ်ရှားမည်။ သင့်ဖုန်းကို ကိုင်ထားသူ မည်သူမဆို ဖွင့်လိုက်သည်နှင့် Kryfo ကို မြင်ရမည်။';
 
   @override
   String get appDisable => 'ပိတ်ရန်';
@@ -647,27 +609,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appConnectedRoutedThrough3 => 'ချိတ်ဆက်ပြီး · ရီလေး 3 ခုမှတစ်ဆင့်';
 
   @override
-  String get appReadyToChatAddressFinishing =>
-      'ချတ်ရန် အသင့် · လိပ်စာ ပြီးဆုံးနေသည်';
+  String get appReadyToChatAddressFinishing => 'ချတ်ရန် အသင့် · လိပ်စာ ပြီးဆုံးနေသည်';
 
   @override
   String get appTor => 'Tor';
 
   @override
-  String get appTorIsOffTurn =>
-      'Tor ပိတ်ထားသည်။ ကိုယ်ရေးကိုယ်တာ ချိတ်ဆက်ရန် ဖွင့်ပါ။';
+  String get appTorIsOffTurn => 'Tor ပိတ်ထားသည်။ ကိုယ်ရေးကိုယ်တာ ချိတ်ဆက်ရန် ဖွင့်ပါ။';
 
   @override
-  String get appTheFirstConnectionTakes =>
-      'Tor က သီးသန့်လမ်းကြောင်းတစ်ခု တည်ဆောက်နေစဉ် ပထမဆုံးချိတ်ဆက်မှုသည် တစ်မိနစ် နှစ်မိနစ် ကြာသည်။ ထို့နောက် မှတ်ထားသဖြင့် နောက်ပိုင်း Kryfo ဖွင့်ခြင်းမှာ အလွန်မြန်သည်။';
+  String get appTheFirstConnectionTakes => 'Tor က သီးသန့်လမ်းကြောင်းတစ်ခု တည်ဆောက်နေစဉ် ပထမဆုံးချိတ်ဆက်မှုသည် တစ်မိနစ် နှစ်မိနစ် ကြာသည်။ ထို့နောက် မှတ်ထားသဖြင့် နောက်ပိုင်း Kryfo ဖွင့်ခြင်းမှာ အလွန်မြန်သည်။';
 
   @override
-  String get appTorNoRelayYet =>
-      'Tor ဖွင့်ထားပြီ၊ သို့သော် မည်သည့်ရီလေးမျှ မတုံ့ပြန်သေးပါ။ Kryfo ဆက်ကြိုးစားနေပြီး တစ်ခုခု တုံ့ပြန်သည်အထိ မက်ဆေ့ချ်များ ဤနေရာတွင် စောင့်နေမည်။';
+  String get appTorNoRelayYet => 'Tor ဖွင့်ထားပြီ၊ သို့သော် မည်သည့်ရီလေးမျှ မတုံ့ပြန်သေးပါ။ Kryfo ဆက်ကြိုးစားနေပြီး တစ်ခုခု တုံ့ပြန်သည်အထိ မက်ဆေ့ချ်များ ဤနေရာတွင် စောင့်နေမည်။';
 
   @override
-  String get appRelayAndFastModes =>
-      'အမြန်သည် Tor ကို ကျော်၍ ပိုမြန်သည်။ ၎င်းသည် ဆက်တင်များ၊ အမြန်နှုန်းနှင့် ကိုယ်ရေးကိုယ်တာ အောက်တွင် ရှိပြီး ၎င်း၏ပေးဆပ်ရမှုကို ပြောပြသည်။';
+  String get appRelayAndFastModes => 'အမြန်သည် Tor ကို ကျော်၍ ပိုမြန်သည်။ ၎င်းသည် ဆက်တင်များ၊ အမြန်နှုန်းနှင့် ကိုယ်ရေးကိုယ်တာ အောက်တွင် ရှိပြီး ၎င်း၏ပေးဆပ်ရမှုကို ပြောပြသည်။';
 
   @override
   String get appOffline => 'အော့ဖ်လိုင်း';
@@ -750,16 +707,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get miuiAutostartAlreadyAllowedToRun =>
-      'နောက်ခံတွင် လည်ပတ်ခွင့် ရှိပြီးသား';
+  String get miuiAutostartAlreadyAllowedToRun => 'နောက်ခံတွင် လည်ပတ်ခွင့် ရှိပြီးသား';
 
   @override
-  String get miuiAutostartLetKryfoRunIn =>
-      'Kryfo ကို နောက်ခံတွင် လည်ပတ်ခွင့်ပြုရန်';
+  String get miuiAutostartLetKryfoRunIn => 'Kryfo ကို နောက်ခံတွင် လည်ပတ်ခွင့်ပြုရန်';
 
   @override
-  String get miuiAutostartYourPhonePausesApps =>
-      'သင့်ဖုန်းသည် ဘက်ထရီချွေတာရန် အက်ပ်များကို ရပ်ထားသည်။ ခြွင်းချက်မပေးလျှင် Kryfo ပိတ်ထားစဉ် မက်ဆေ့ချ်များ လက်ခံ၍မရပါ။';
+  String get miuiAutostartYourPhonePausesApps => 'သင့်ဖုန်းသည် ဘက်ထရီချွေတာရန် အက်ပ်များကို ရပ်ထားသည်။ ခြွင်းချက်မပေးလျှင် Kryfo ပိတ်ထားစဉ် မက်ဆေ့ချ်များ လက်ခံ၍မရပါ။';
 
   @override
   String get commonAllow => 'ခွင့်ပြုရန်';
@@ -771,61 +725,49 @@ class AppLocalizationsMy extends AppLocalizations {
   String get miuiAutostartOpenSettings => 'ဆက်တင်များ ဖွင့်ရန်';
 
   @override
-  String get miuiAutostartCouldnTOpenIt =>
-      'ဖွင့်၍မရပါ။ ဖုန်းဆက်တင်များတွင် autostart ကို ရှာပါ';
+  String get miuiAutostartCouldnTOpenIt => 'ဖွင့်၍မရပါ။ ဖုန်းဆက်တင်များတွင် autostart ကို ရှာပါ';
 
   @override
-  String get batteryGuideHuawei =>
-      'Huawei နှင့် Honor သည် ၎င်းတို့ကိုယ်တိုင် စီမံသော အက်ပ်များကို ပိတ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ Manage automatically ကို ပိတ်ပြီး Auto-launch၊ Secondary launch နှင့် Run in background ကို ဖွင့်ထားပါ။';
+  String get batteryGuideHuawei => 'Huawei နှင့် Honor သည် ၎င်းတို့ကိုယ်တိုင် စီမံသော အက်ပ်များကို ပိတ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ Manage automatically ကို ပိတ်ပြီး Auto-launch၊ Secondary launch နှင့် Run in background ကို ဖွင့်ထားပါ။';
 
   @override
-  String get batteryGuideOppo =>
-      'Oppo နှင့် Realme သည် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ Auto launch ကို ခွင့်ပြုပါ။ Battery အောက်တွင်လည်း ၎င်းအတွက် နောက်ခံလုပ်ဆောင်မှုကို ခွင့်ပြုပါ။';
+  String get batteryGuideOppo => 'Oppo နှင့် Realme သည် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ Auto launch ကို ခွင့်ပြုပါ။ Battery အောက်တွင်လည်း ၎င်းအတွက် နောက်ခံလုပ်ဆောင်မှုကို ခွင့်ပြုပါ။';
 
   @override
-  String get batteryGuideVivo =>
-      'Vivo သည် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ နောက်ခံတွင် စတင်ခွင့်ပြုပါ။ Battery အောက်တွင်လည်း ၎င်းအတွက် နောက်ခံ ပါဝါများများသုံးခွင့်ကို ပြုပါ။';
+  String get batteryGuideVivo => 'Vivo သည် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ နောက်ခံတွင် စတင်ခွင့်ပြုပါ။ Battery အောက်တွင်လည်း ၎င်းအတွက် နောက်ခံ ပါဝါများများသုံးခွင့်ကို ပြုပါ။';
 
   @override
-  String get batteryGuideSamsung =>
-      'Samsung သည် မသုံးဟု ယူဆသော အက်ပ်များကို အိပ်စေသည်။ နောက်စခရင်တွင် Background usage limits ကိုဖွင့်ပြီး Kryfo ကို Never sleeping apps ထဲ ထည့်ပါ။';
+  String get batteryGuideSamsung => 'Samsung သည် မသုံးဟု ယူဆသော အက်ပ်များကို အိပ်စေသည်။ နောက်စခရင်တွင် Background usage limits ကိုဖွင့်ပြီး Kryfo ကို Never sleeping apps ထဲ ထည့်ပါ။';
 
   @override
-  String get batteryGuideOnePlus =>
-      'OnePlus သည် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ Auto launch ကို ခွင့်ပြုပါ။ Battery အောက်တွင် Don\'t optimize သို့ ထားပါ။';
+  String get batteryGuideOnePlus => 'OnePlus သည် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ နောက်စခရင်တွင် Kryfo ကိုရှာ၍ Auto launch ကို ခွင့်ပြုပါ။ Battery အောက်တွင် Don\'t optimize သို့ ထားပါ။';
 
   @override
   String get batteryGuideXiaomiTitle => 'Kryfo ကို ဆက်လည်ပတ်စေရန်';
 
   @override
-  String get batteryGuideXiaomi =>
-      'Xiaomi သည် autostart ဖွင့်ထားလျှင်ပင် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ မက်ဆေ့ချ်များ ဆက်ရောက်လာစေရန်:';
+  String get batteryGuideXiaomi => 'Xiaomi သည် autostart ဖွင့်ထားလျှင်ပင် နောက်ခံရှိ အက်ပ်များကို ရပ်သည်။ မက်ဆေ့ချ်များ ဆက်ရောက်လာစေရန်:';
 
   @override
   String get batteryGuideXiaomiStep1 => 'Autostart: Kryfo အတွက် ဖွင့်ပါ။';
 
   @override
-  String get batteryGuideXiaomiStep2 =>
-      'Battery saver: Kryfo ကို No restrictions သို့ ထားပါ။';
+  String get batteryGuideXiaomiStep2 => 'Battery saver: Kryfo ကို No restrictions သို့ ထားပါ။';
 
   @override
-  String get batteryGuideXiaomiStep3 =>
-      'Recent apps: Kryfo ကို ဖိထားပြီး သော့ပုံကို နှိပ်ပါ၊ သို့မှသာ Clear all နှင့် ဖုန်း၏ရှင်းလင်းမှုက ၎င်းကို ဆက်လည်ပတ်စေမည်။';
+  String get batteryGuideXiaomiStep3 => 'Recent apps: Kryfo ကို ဖိထားပြီး သော့ပုံကို နှိပ်ပါ၊ သို့မှသာ Clear all နှင့် ဖုန်း၏ရှင်းလင်းမှုက ၎င်းကို ဆက်လည်ပတ်စေမည်။';
 
   @override
-  String get batteryGuideXiaomiAfter =>
-      'ဖုန်းက Kryfo ကို ရပ်လိုက်လျှင် သင်ပြန်ဖွင့်သည်အထိ ဘာမျှ မရောက်လာပါ။';
+  String get batteryGuideXiaomiAfter => 'ဖုန်းက Kryfo ကို ရပ်လိုက်လျှင် သင်ပြန်ဖွင့်သည်အထိ ဘာမျှ မရောက်လာပါ။';
 
   @override
-  String get notificationsNewEncryptedMessagesFrom =>
-      'သင့်အဆက်အသွယ်များထံမှ ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အသစ်များ';
+  String get notificationsNewEncryptedMessagesFrom => 'သင့်အဆက်အသွယ်များထံမှ ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အသစ်များ';
 
   @override
   String get notificationsNewMessage => 'မက်ဆေ့ချ်အသစ်';
 
   @override
-  String get notificationsNewEncryptedMessagesFromYourContacts =>
-      'သင့်အဆက်အသွယ်များထံမှ ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အသစ်များ';
+  String get notificationsNewEncryptedMessagesFromYourContacts => 'သင့်အဆက်အသွယ်များထံမှ ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အသစ်များ';
 
   @override
   String get notificationsNewMessage2 => 'မက်ဆေ့ချ်အသစ်';
@@ -854,8 +796,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String roomsDays(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -874,8 +815,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String roomsHours(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -888,8 +828,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String roomsAboutHours(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -902,8 +841,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String roomsMinutes(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -946,8 +884,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get scamShieldAsksForSecret =>
-      'ကုဒ်၊ PIN သို့မဟုတ် ပြန်လည်ရယူရေး စကားလုံးများ တောင်းသည်';
+  String get scamShieldAsksForSecret => 'ကုဒ်၊ PIN သို့မဟုတ် ပြန်လည်ရယူရေး စကားလုံးများ တောင်းသည်';
 
   @override
   String get scamShieldAsksForMoneyFast => 'ငွေကို အလျင်စလို တောင်းသည်';
@@ -956,8 +893,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get scamShieldPromisesProfit => 'အမြတ်လွယ်လွယ် ကတိပေးသည်';
 
   @override
-  String get scamShieldClaimsSupport =>
-      'Kryfo သို့မဟုတ် အကူအညီအဖွဲ့ထံမှဟု ဆိုသည်';
+  String get scamShieldClaimsSupport => 'Kryfo သို့မဟုတ် အကူအညီအဖွဲ့ထံမှဟု ဆိုသည်';
 
   @override
   String get scamShieldDismiss => 'ပယ်ရန်';
@@ -968,8 +904,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get scamShieldLinksToALookalike =>
-      'လူသိများသော ဆိုက်နှင့် တူအောင်လုပ်ထားသော ဆိုက်သို့ လင့်ခ်';
+  String get scamShieldLinksToALookalike => 'လူသိများသော ဆိုက်နှင့် တူအောင်လုပ်ထားသော ဆိုက်သို့ လင့်ခ်';
 
   @override
   String get commonBack => 'နောက်သို့';
@@ -1011,30 +946,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get archivedCount10 => 'ဆယ်';
 
   @override
-  String get archivedChatRestingHereIt =>
-      'ချတ်သည် ဤနေရာတွင် အနားယူနေသည်။ သူတို့ စာမရေးမချင်း တိတ်နေပြီး ထို့နောက် ထိပ်ဆုံးသို့ ပြန်တက်လာမည်။';
+  String get archivedChatRestingHereIt => 'ချတ်သည် ဤနေရာတွင် အနားယူနေသည်။ သူတို့ စာမရေးမချင်း တိတ်နေပြီး ထို့နောက် ထိပ်ဆုံးသို့ ပြန်တက်လာမည်။';
 
   @override
-  String get archivedChatsRestingHere =>
-      'ချတ်များသည် ဤနေရာတွင် အနားယူနေသည်။ တစ်ဦးဦး စာမရေးမချင်း တိတ်နေပြီး ထို့နောက် ထိပ်ဆုံးသို့ ပြန်တက်လာမည်။';
+  String get archivedChatsRestingHere => 'ချတ်များသည် ဤနေရာတွင် အနားယူနေသည်။ တစ်ဦးဦး စာမရေးမချင်း တိတ်နေပြီး ထို့နောက် ထိပ်ဆုံးသို့ ပြန်တက်လာမည်။';
 
   @override
   String get archivedNothingArchived => 'မော်ကွန်းတင်ထားသည် မရှိ';
 
   @override
-  String get archivedArchivedChatsAreStill =>
-      'မော်ကွန်းတင်ထားသော ချတ်များသည်လည်း အစမှအဆုံး ကုဒ်ဝှက်ထားဆဲ';
+  String get archivedArchivedChatsAreStill => 'မော်ကွန်းတင်ထားသော ချတ်များသည်လည်း အစမှအဆုံး ကုဒ်ဝှက်ထားဆဲ';
 
   @override
   String get archivedUnarchive => 'မော်ကွန်းမှ ထုတ်ရန်';
 
   @override
-  String get avatarPickerThePeopleYouMessage =>
-      'သင် မက်ဆေ့ချ်ပို့သူများလည်း ဤအရာကို မြင်ရသည်';
+  String get avatarPickerThePeopleYouMessage => 'သင် မက်ဆေ့ချ်ပို့သူများလည်း ဤအရာကို မြင်ရသည်';
 
   @override
-  String get avatarPickerBackToYourInitial =>
-      'သင့်အမည်အစ စာလုံးသို့ ပြန်သွားရန်';
+  String get avatarPickerBackToYourInitial => 'သင့်အမည်အစ စာလုံးသို့ ပြန်သွားရန်';
 
   @override
   String get avatarPickerThatOneIsYours => 'ထိုတစ်ခုမှာ သင့်ဟာ';
@@ -1046,22 +976,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get commonSave => 'သိမ်းရန်';
 
   @override
-  String get backupPassphraseMustBeAt =>
-      'စကားဝှက်စာစုသည် အနည်းဆုံး အက္ခရာ 12 လုံး ရှိရမည်';
+  String get backupPassphraseMustBeAt => 'စကားဝှက်စာစုသည် အနည်းဆုံး အက္ခရာ 12 လုံး ရှိရမည်';
 
   @override
   String get backupPassphrasesDonTMatch => 'စကားဝှက်စာစုများ မတူပါ';
 
   @override
-  String get backupBackupSavedKeepThe =>
-      'အရန်သိမ်းပြီး · စကားဝှက်စာစုကို သေချာသိမ်းထားပါ';
+  String get backupBackupSavedKeepThe => 'အရန်သိမ်းပြီး · စကားဝှက်စာစုကို သေချာသိမ်းထားပါ';
 
   @override
   String get backupKryfoBackup => 'Kryfo အရန်သိမ်းဆည်းမှု';
 
   @override
-  String get backupYourEncryptedKryfoBackup =>
-      'သင့်၏ ကုဒ်ဝှက်ထားသော Kryfo အရန်သိမ်းဆည်းမှု။ ဤဖိုင်နှင့် သင့်စကားဝှက်စာစုကို သေချာသိမ်းထားပါ။ ပြန်ယူရန် နှစ်ခုလုံး လိုသည်။';
+  String get backupYourEncryptedKryfoBackup => 'သင့်၏ ကုဒ်ဝှက်ထားသော Kryfo အရန်သိမ်းဆည်းမှု။ ဤဖိုင်နှင့် သင့်စကားဝှက်စာစုကို သေချာသိမ်းထားပါ။ ပြန်ယူရန် နှစ်ခုလုံး လိုသည်။';
 
   @override
   String get backupBackUpKryfo => 'Kryfo ကို အရန်သိမ်းရန်';
@@ -1070,35 +997,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get backupBackUp => 'အရန်သိမ်းရန်';
 
   @override
-  String get backupACopyToKeep =>
-      'သိမ်းထားရန် မိတ္တူတစ်ခု။ ဤဖုန်းသည် ယခုအတိုင်း ဆက်လည်ပတ်မည်။';
+  String get backupACopyToKeep => 'သိမ်းထားရန် မိတ္တူတစ်ခု။ ဤဖုန်းသည် ယခုအတိုင်း ဆက်လည်ပတ်မည်။';
 
   @override
-  String get backupACopyToKeepDesk =>
-      'သိမ်းထားရန် မိတ္တူတစ်ခု။ ဤကွန်ပျူတာသည် ယခုအတိုင်း ဆက်လည်ပတ်မည်။';
+  String get backupACopyToKeepDesk => 'သိမ်းထားရန် မိတ္တူတစ်ခု။ ဤကွန်ပျူတာသည် ယခုအတိုင်း ဆက်လည်ပတ်မည်။';
 
   @override
   String get backupMoveToAnotherDevice => 'အခြားစက်သို့ ရွှေ့ရန်';
 
   @override
-  String get backupTheFileTakesThis =>
-      'ဖိုင်သည် ဤကိုယ်ပိုင်အမှတ်အသားကို ယူသွားသည်။ ဖန်တီးပြီးသည်နှင့် ဤဖုန်း ရပ်သွားမည်: ဤနေရာသို့ အသစ်ဘာမျှ မရောက်တော့ဘဲ ဤနေရာမှ ပို့သည့်အရာ မည်သူ့ထံမျှ မရောက်တော့ပါ။';
+  String get backupTheFileTakesThis => 'ဖိုင်သည် ဤကိုယ်ပိုင်အမှတ်အသားကို ယူသွားသည်။ ဖန်တီးပြီးသည်နှင့် ဤဖုန်း ရပ်သွားမည်: ဤနေရာသို့ အသစ်ဘာမျှ မရောက်တော့ဘဲ ဤနေရာမှ ပို့သည့်အရာ မည်သူ့ထံမျှ မရောက်တော့ပါ။';
 
   @override
-  String get backupTheFileTakesThisDesk =>
-      'ဖိုင်သည် ဤကိုယ်ပိုင်အမှတ်အသားကို ယူသွားသည်။ ဖန်တီးပြီးသည်နှင့် ဤကွန်ပျူတာ ရပ်သွားမည်: ဤနေရာသို့ အသစ်ဘာမျှ မရောက်တော့ဘဲ ဤနေရာမှ ပို့သည့်အရာ မည်သူ့ထံမျှ မရောက်တော့ပါ။';
+  String get backupTheFileTakesThisDesk => 'ဖိုင်သည် ဤကိုယ်ပိုင်အမှတ်အသားကို ယူသွားသည်။ ဖန်တီးပြီးသည်နှင့် ဤကွန်ပျူတာ ရပ်သွားမည်: ဤနေရာသို့ အသစ်ဘာမျှ မရောက်တော့ဘဲ ဤနေရာမှ ပို့သည့်အရာ မည်သူ့ထံမျှ မရောက်တော့ပါ။';
 
   @override
-  String get backupOneEncryptedFileYour =>
-      'ကုဒ်ဝှက်ထားသော ဖိုင်တစ်ခု: သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များ၊ မက်ဆေ့ချ်တိုင်း၊ ဓာတ်ပုံ၊ အသံမှတ်စုနှင့် ဖိုင်တိုင်း။ အခြားစက်တွင် စကားဝှက်စာစုဖြင့် တင်သွင်းပါ။ မတင်သွင်းမချင်း စိတ်ပြောင်း၍ ဤဖုန်းတွင် ဆက်နေနိုင်သည်။';
+  String get backupOneEncryptedFileYour => 'ကုဒ်ဝှက်ထားသော ဖိုင်တစ်ခု: သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များ၊ မက်ဆေ့ချ်တိုင်း၊ ဓာတ်ပုံ၊ အသံမှတ်စုနှင့် ဖိုင်တိုင်း။ အခြားစက်တွင် စကားဝှက်စာစုဖြင့် တင်သွင်းပါ။ မတင်သွင်းမချင်း စိတ်ပြောင်း၍ ဤဖုန်းတွင် ဆက်နေနိုင်သည်။';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYour =>
-      'ကုဒ်ဝှက်ထားသော ဖိုင်တစ်ခု: သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များ၊ မက်ဆေ့ချ်တိုင်း၊ ယခု ဤဖုန်းပေါ်ရှိ ဓာတ်ပုံ၊ အသံမှတ်စုနှင့် ဖိုင်တိုင်း။ ယနေ့နောက်ပိုင်း ပြောသည်များ မပါဝင်သဖြင့် လိုအပ်လျှင် နောက်တစ်ခု ဖန်တီးပါ။ ပြန်ယူရန် ဖိုင်နှင့် စကားဝှက်စာစု နှစ်ခုလုံး လိုသည်။';
+  String get backupOneEncryptedFileYourIdentityYour => 'ကုဒ်ဝှက်ထားသော ဖိုင်တစ်ခု: သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များ၊ မက်ဆေ့ချ်တိုင်း၊ ယခု ဤဖုန်းပေါ်ရှိ ဓာတ်ပုံ၊ အသံမှတ်စုနှင့် ဖိုင်တိုင်း။ ယနေ့နောက်ပိုင်း ပြောသည်များ မပါဝင်သဖြင့် လိုအပ်လျှင် နောက်တစ်ခု ဖန်တီးပါ။ ပြန်ယူရန် ဖိုင်နှင့် စကားဝှက်စာစု နှစ်ခုလုံး လိုသည်။';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYourDesk =>
-      'ကုဒ်ဝှက်ထားသော ဖိုင်တစ်ခု: သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များ၊ မက်ဆေ့ချ်တိုင်း၊ ယခု ဤကွန်ပျူတာပေါ်ရှိ ဓာတ်ပုံ၊ အသံမှတ်စုနှင့် ဖိုင်တိုင်း။ ယနေ့နောက်ပိုင်း ပြောသည်များ မပါဝင်သဖြင့် လိုအပ်လျှင် နောက်တစ်ခု ဖန်တီးပါ။ ပြန်ယူရန် ဖိုင်နှင့် စကားဝှက်စာစု နှစ်ခုလုံး လိုသည်။';
+  String get backupOneEncryptedFileYourIdentityYourDesk => 'ကုဒ်ဝှက်ထားသော ဖိုင်တစ်ခု: သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များ၊ မက်ဆေ့ချ်တိုင်း၊ ယခု ဤကွန်ပျူတာပေါ်ရှိ ဓာတ်ပုံ၊ အသံမှတ်စုနှင့် ဖိုင်တိုင်း။ ယနေ့နောက်ပိုင်း ပြောသည်များ မပါဝင်သဖြင့် လိုအပ်လျှင် နောက်တစ်ခု ဖန်တီးပါ။ ပြန်ယူရန် ဖိုင်နှင့် စကားဝှက်စာစု နှစ်ခုလုံး လိုသည်။';
 
   @override
   String get backupPassphrase => 'စကားဝှက်စာစု';
@@ -1112,8 +1032,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get backupSaveComesAfter =>
-      'အသင့်ဖြစ်သောအခါ မည်သည့်နေရာတွင် သိမ်းမည်ကို ရွေးရမည်။';
+  String get backupSaveComesAfter => 'အသင့်ဖြစ်သောအခါ မည်သည့်နေရာတွင် သိမ်းမည်ကို ရွေးရမည်။';
 
   @override
   String get backupSaving => 'သိမ်းနေသည်…';
@@ -1124,39 +1043,31 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get backupNotSaved =>
-      'အရန်သိမ်းဆည်းမှု မသိမ်းရသေးပါ။ ဖိုင် ဤနေရာတွင် ရှိနေဆဲ။';
+  String get backupNotSaved => 'အရန်သိမ်းဆည်းမှု မသိမ်းရသေးပါ။ ဖိုင် ဤနေရာတွင် ရှိနေဆဲ။';
 
   @override
-  String get backupNotSavedNoSpace =>
-      'သင်ရွေးသည့်နေရာတွင် နေရာလွတ် မလုံလောက်ပါ။ ဖိုင် ဤနေရာတွင် ရှိနေဆဲဖြစ်၍ အခြားနေရာ ရွေးပါ သို့မဟုတ် နေရာလွတ်ပေးပါ။';
+  String get backupNotSavedNoSpace => 'သင်ရွေးသည့်နေရာတွင် နေရာလွတ် မလုံလောက်ပါ။ ဖိုင် ဤနေရာတွင် ရှိနေဆဲဖြစ်၍ အခြားနေရာ ရွေးပါ သို့မဟုတ် နေရာလွတ်ပေးပါ။';
 
   @override
   String get backupShareInstead => 'မျှဝေရန်';
 
   @override
-  String get backupSavedUnchecked =>
-      'အရန်သိမ်းပြီး၊ သို့သော် Kryfo က မိတ္တူကို စစ်ဆေး၍မရပါ';
+  String get backupSavedUnchecked => 'အရန်သိမ်းပြီး၊ သို့သော် Kryfo က မိတ္တူကို စစ်ဆေး၍မရပါ';
 
   @override
-  String get backupHandedOver =>
-      'သင်ရွေးသည့် အက်ပ်သို့ အရန်ကို ပေးလိုက်ပြီ · ရောက်မရောက် စစ်ကြည့်ပါ';
+  String get backupHandedOver => 'သင်ရွေးသည့် အက်ပ်သို့ အရန်ကို ပေးလိုက်ပြီ · ရောက်မရောက် စစ်ကြည့်ပါ';
 
   @override
-  String get backupMoveReachedTitle =>
-      'ဖိုင်သည် သင့်ဖုန်းအသစ်သို့ ရောက်ပြီလား?';
+  String get backupMoveReachedTitle => 'ဖိုင်သည် သင့်ဖုန်းအသစ်သို့ ရောက်ပြီလား?';
 
   @override
-  String get backupMoveReachedTitleDesk =>
-      'ဖိုင်သည် သင့်စက်အသစ်သို့ ရောက်ပြီလား?';
+  String get backupMoveReachedTitleDesk => 'ဖိုင်သည် သင့်စက်အသစ်သို့ ရောက်ပြီလား?';
 
   @override
-  String get backupMoveReachedLine =>
-      'ထိုနေရာတွင် ဖွင့်ပြီးသည်အထိ ဤဖုန်းကို ထားပါ။';
+  String get backupMoveReachedLine => 'ထိုနေရာတွင် ဖွင့်ပြီးသည်အထိ ဤဖုန်းကို ထားပါ။';
 
   @override
-  String get backupMoveReachedLineDesk =>
-      'ထိုနေရာတွင် ဖွင့်ပြီးသည်အထိ ဤကွန်ပျူတာကို ထားပါ။';
+  String get backupMoveReachedLineDesk => 'ထိုနေရာတွင် ဖွင့်ပြီးသည်အထိ ဤကွန်ပျူတာကို ထားပါ။';
 
   @override
   String get backupFinishTheMove => 'ရွှေ့ခြင်း ပြီးဆုံးရန်';
@@ -1177,20 +1088,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get backupNotMade => 'အရန်သိမ်းဆည်းမှု ဖန်တီး၍မရပါ။ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get backupNoSpace =>
-      'အရန်သိမ်းဆည်းမှု ဖန်တီးရန် ဤဖုန်းတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+  String get backupNoSpace => 'အရန်သိမ်းဆည်းမှု ဖန်တီးရန် ဤဖုန်းတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get backupNoSpaceDesk =>
-      'အရန်သိမ်းဆည်းမှု ဖန်တီးရန် ဤကွန်ပျူတာတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+  String get backupNoSpaceDesk => 'အရန်သိမ်းဆည်းမှု ဖန်တီးရန် ဤကွန်ပျူတာတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get commonPhoneFull =>
-      'ဖုန်းတွင် နေရာလွတ် မကျန်တော့ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+  String get commonPhoneFull => 'ဖုန်းတွင် နေရာလွတ် မကျန်တော့ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get commonPhoneFullDesk =>
-      'ဤကွန်ပျူတာတွင် နေရာလွတ် မကျန်တော့ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+  String get commonPhoneFullDesk => 'ဤကွန်ပျူတာတွင် နေရာလွတ် မကျန်တော့ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
 
   @override
   String get backupHiddenNotIn => 'ဝှက်ထားသော ချတ်များ မပါဝင်ပါ။';
@@ -1199,16 +1106,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get backupHiddenIncluded => 'သင့်ဝှက်ထားသော ချတ်များလည်း ပါဝင်သည်။';
 
   @override
-  String get backupMoveHiddenStay =>
-      'ဝှက်ထားသော ချတ်များသည် ဤဖုန်းတွင် ကျန်ခဲ့ပြီး ဖုန်းနှင့်အတူ ဖျက်ပစ်မည်။';
+  String get backupMoveHiddenStay => 'ဝှက်ထားသော ချတ်များသည် ဤဖုန်းတွင် ကျန်ခဲ့ပြီး ဖုန်းနှင့်အတူ ဖျက်ပစ်မည်။';
 
   @override
-  String get backupMoveHiddenStayDesk =>
-      'ဝှက်ထားသော ချတ်များသည် ဤကွန်ပျူတာတွင် ကျန်ခဲ့ပြီး ကွန်ပျူတာနှင့်အတူ ဖျက်ပစ်မည်။';
+  String get backupMoveHiddenStayDesk => 'ဝှက်ထားသော ချတ်များသည် ဤကွန်ပျူတာတွင် ကျန်ခဲ့ပြီး ကွန်ပျူတာနှင့်အတူ ဖျက်ပစ်မည်။';
 
   @override
-  String get backupHiddenGone =>
-      'Kryfo သော့ခတ်သွားစဉ် သင့်ဝှက်ထားသော ချတ်များ ပိတ်သွားသည်။ ၎င်းတို့၏ PIN ဖြင့် ဖွင့်ပြီး ထိုနေရာမှ အရန်သိမ်းပါ။';
+  String get backupHiddenGone => 'Kryfo သော့ခတ်သွားစဉ် သင့်ဝှက်ထားသော ချတ်များ ပိတ်သွားသည်။ ၎င်းတို့၏ PIN ဖြင့် ဖွင့်ပြီး ထိုနေရာမှ အရန်သိမ်းပါ။';
 
   @override
   String get blockedBlocked => 'ပိတ်ပင်ထားသည်';
@@ -1230,8 +1134,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String bridges1LineSaved(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1243,8 +1146,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get bridgesWhenYouAskFor =>
-      'သင် တံတားများ တောင်းသောအခါ Tor Project က သင့်လိပ်စာကို မြင်သည်။ ၎င်းမှာ ပုံမှန်ဖြစ်သည်: Tor Browser နှင့် Tor အက်ပ်တိုင်း တံတားရယူပုံ ဖြစ်ပြီး ၎င်းတို့ သိရသည်မှာ တစ်ဦးက တံတားတောင်းသည်ဆိုသည်သာ။ သင့်ချတ်များအကြောင်း ဘာမျှမပါ။';
+  String get bridgesWhenYouAskFor => 'သင် တံတားများ တောင်းသောအခါ Tor Project က သင့်လိပ်စာကို မြင်သည်။ ၎င်းမှာ ပုံမှန်ဖြစ်သည်: Tor Browser နှင့် Tor အက်ပ်တိုင်း တံတားရယူပုံ ဖြစ်ပြီး ၎င်းတို့ သိရသည်မှာ တစ်ဦးက တံတားတောင်းသည်ဆိုသည်သာ။ သင့်ချတ်များအကြောင်း ဘာမျှမပါ။';
 
   @override
   String get cameraNoCameraOnThis => 'ဤဖုန်းတွင် ကင်မရာ မရှိပါ';
@@ -1259,8 +1161,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cameraOpenSettings => 'ဆက်တင်များ ဖွင့်ရန်';
 
   @override
-  String get cameraCouldNotStripThat =>
-      'ထိုဓာတ်ပုံမှ အချက်အလက် ဖယ်၍မရသဖြင့် ပယ်လိုက်သည်';
+  String get cameraCouldNotStripThat => 'ထိုဓာတ်ပုံမှ အချက်အလက် ဖယ်၍မရသဖြင့် ပယ်လိုက်သည်';
 
   @override
   String get cameraNoPhotoCameOut => 'ဓာတ်ပုံ မထွက်လာပါ';
@@ -1278,15 +1179,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cameraCouldNotSaveA => 'ဤဖုန်းတွင် မိတ္တူ သိမ်း၍မရပါ';
 
   @override
-  String get cameraTooLongForA =>
-      'မက်ဆေ့ချ်အတွက် ရှည်လွန်းသည် · အများဆုံး 50 MB';
+  String get cameraTooLongForA => 'မက်ဆေ့ချ်အတွက် ရှည်လွန်းသည် · အများဆုံး 50 MB';
 
   @override
   String get cameraNeverSavedToYour => 'သင့်ဓာတ်ပုံများထဲ ဘယ်တော့မှ မသိမ်းပါ';
 
   @override
-  String get cameraNoExifNeverSaved =>
-      'EXIF မပါ၊ သင့်ဓာတ်ပုံများထဲ ဘယ်တော့မှ မသိမ်းပါ';
+  String get cameraNoExifNeverSaved => 'EXIF မပါ၊ သင့်ဓာတ်ပုံများထဲ ဘယ်တော့မှ မသိမ်းပါ';
 
   @override
   String get cameraRec => 'ရိုက်';
@@ -1310,12 +1209,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cameraUseThis => 'ဤအရာကို သုံးရန်';
 
   @override
-  String get chatYouAreOfflineThis =>
-      'သင် အော့ဖ်လိုင်း ဖြစ်နေသည် · ပြန်ချိတ်ဆက်သည်နှင့် ၎င်းကိုယ်တိုင် ပို့မည်';
+  String get chatYouAreOfflineThis => 'သင် အော့ဖ်လိုင်း ဖြစ်နေသည် · ပြန်ချိတ်ဆက်သည်နှင့် ၎င်းကိုယ်တိုင် ပို့မည်';
 
   @override
-  String get chatStillConnectingToTor =>
-      'Tor သို့ ချိတ်ဆက်နေဆဲ · ၎င်းကိုယ်တိုင် ထွက်သွားမည်';
+  String get chatStillConnectingToTor => 'Tor သို့ ချိတ်ဆက်နေဆဲ · ၎င်းကိုယ်တိုင် ထွက်သွားမည်';
 
   @override
   String chatS(Object seconds) {
@@ -1360,8 +1257,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String chatEarlierMessagesArrived(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1413,8 +1309,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String chatThisChatHasPins(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1432,12 +1327,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatPinThisMessage => 'ဤမက်ဆေ့ချ်ကို ပင်ထိုးမလား?';
 
   @override
-  String get chatItLeavesThePinned =>
-      'သင်တို့နှစ်ဦးစလုံးအတွက် ပင်ထိုးစာရင်းမှ ထွက်သွားမည်။';
+  String get chatItLeavesThePinned => 'သင်တို့နှစ်ဦးစလုံးအတွက် ပင်ထိုးစာရင်းမှ ထွက်သွားမည်။';
 
   @override
-  String get chatItGoesUnderThe =>
-      'သင်တို့နှစ်ဦးစလုံးအတွက် ချတ်ထိပ်ရှိ ပင်အောက်တွင် ရောက်မည်။';
+  String get chatItGoesUnderThe => 'သင်တို့နှစ်ဦးစလုံးအတွက် ချတ်ထိပ်ရှိ ပင်အောက်တွင် ရောက်မည်။';
 
   @override
   String get chatPinIt => 'ပင်ထိုးရန်';
@@ -1467,15 +1360,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatGhostTimer => 'အချိန်ကန့်သတ်မက်ဆေ့ချ်များ';
 
   @override
-  String get chatHowLongAfterReading =>
-      'ဖတ်ပြီး မည်မျှကြာလျှင် မက်ဆေ့ချ်များ ပျောက်သွားမလဲ? သင့်မက်ဆေ့ချ်များကို ပို့ချိန်မှ စတင်ရေတွက်သည်။';
+  String get chatHowLongAfterReading => 'ဖတ်ပြီး မည်မျှကြာလျှင် မက်ဆေ့ချ်များ ပျောက်သွားမလဲ? သင့်မက်ဆေ့ချ်များကို ပို့ချိန်မှ စတင်ရေတွက်သည်။';
 
   @override
   String get chatCamera => 'ကင်မရာ';
 
   @override
-  String get chatNoExifNeverSaved =>
-      'EXIF မပါ၊ သင့်ဓာတ်ပုံများထဲ ဘယ်တော့မှ မသိမ်းပါ';
+  String get chatNoExifNeverSaved => 'EXIF မပါ၊ သင့်ဓာတ်ပုံများထဲ ဘယ်တော့မှ မသိမ်းပါ';
 
   @override
   String get chatGallery => 'ဓာတ်ပုံပြခန်း';
@@ -1522,12 +1413,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatTorIsNotUp => 'Tor မချိတ်ဆက်ရသေး · လင့်ခ်အစမ်းကြည့် မရှိ';
 
   @override
-  String get chatCouldnTReachIt =>
-      'စာမျက်နှာသို့ မရောက်နိုင်ပါ · လင့်ခ်အစမ်းကြည့် မရှိ';
+  String get chatCouldnTReachIt => 'စာမျက်နှာသို့ မရောက်နိုင်ပါ · လင့်ခ်အစမ်းကြည့် မရှိ';
 
   @override
-  String get chatNoTitleCameBack =>
-      'ထိုစာမျက်နှာတွင် ခေါင်းစဉ်မရှိ · လင့်ခ်အစမ်းကြည့် မရှိ';
+  String get chatNoTitleCameBack => 'ထိုစာမျက်နှာတွင် ခေါင်းစဉ်မရှိ · လင့်ခ်အစမ်းကြည့် မရှိ';
 
   @override
   String get chatCouldnTFetchIt => 'အစမ်းကြည့် မရယူနိုင်ပါ';
@@ -1581,12 +1470,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatPinnedToTop => 'ထိပ်တွင် ပင်ထိုးပြီး';
 
   @override
-  String get chatJustForYouNever =>
-      'သင့်အတွက်သာ။ ဘယ်တော့မှ မပို့၊ ဤဖုန်းမှ ဘယ်တော့မှ မထွက်ပါ။';
+  String get chatJustForYouNever => 'သင့်အတွက်သာ။ ဘယ်တော့မှ မပို့၊ ဤဖုန်းမှ ဘယ်တော့မှ မထွက်ပါ။';
 
   @override
-  String get chatJustForYouNeverDesk =>
-      'သင့်အတွက်သာ။ ဘယ်တော့မှ မပို့၊ ဤကွန်ပျူတာမှ ဘယ်တော့မှ မထွက်ပါ။';
+  String get chatJustForYouNeverDesk => 'သင့်အတွက်သာ။ ဘယ်တော့မှ မပို့၊ ဤကွန်ပျူတာမှ ဘယ်တော့မှ မထွက်ပါ။';
 
   @override
   String get chatAQuietReminder => 'တိတ်ဆိတ်သော သတိပေးချက်…';
@@ -1595,12 +1482,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatNoteSaved => 'မှတ်စု သိမ်းပြီး';
 
   @override
-  String get chatEveryMessageHereIs =>
-      'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤဖုန်းမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းသည်။ သူတို့၏စက်ကို မထိပါ။';
+  String get chatEveryMessageHereIs => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤဖုန်းမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းသည်။ သူတို့၏စက်ကို မထိပါ။';
 
   @override
-  String get chatEveryMessageHereIsDesk =>
-      'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤကွန်ပျူတာမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းသည်။ သူတို့၏စက်ကို မထိပါ။';
+  String get chatEveryMessageHereIsDesk => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤကွန်ပျူတာမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းသည်။ သူတို့၏စက်ကို မထိပါ။';
 
   @override
   String get chatClear => 'ရှင်းရန်';
@@ -1626,8 +1511,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatBlockThisContact => 'ဤအဆက်အသွယ်ကို ပိတ်ပင်မလား?';
 
   @override
-  String get chatTheirMessagesStopArriving =>
-      'သူတို့၏ မက်ဆေ့ချ်များ ရောက်မလာတော့ဘဲ သင့်ချတ်များမှ ပျောက်သွားမည်။ သူတို့ကို ဘယ်တော့မှ အသိမပေးပါ။ ဆက်တင်များမှ အချိန်မရွေး ပိတ်ပင်မှု ဖြုတ်နိုင်သည်။';
+  String get chatTheirMessagesStopArriving => 'သူတို့၏ မက်ဆေ့ချ်များ ရောက်မလာတော့ဘဲ သင့်ချတ်များမှ ပျောက်သွားမည်။ သူတို့ကို ဘယ်တော့မှ အသိမပေးပါ။ ဆက်တင်များမှ အချိန်မရွေး ပိတ်ပင်မှု ဖြုတ်နိုင်သည်။';
 
   @override
   String get commonBlock => 'ပိတ်ပင်ရန်';
@@ -1657,19 +1541,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatJumpToTheNewest => 'အသစ်ဆုံးသို့ သွားရန်';
 
   @override
-  String get chatBuildingAPrivateRoute =>
-      'သီးသန့်လမ်းကြောင်း တည်ဆောက်နေသည် · ပထမချိတ်ဆက်မှုသာ နှေးပြီး နောက်ပိုင်း မြန်သည်။ ယခုပို့သည်များ စောင့်ဆိုင်းပြီး ၎င်းကိုယ်တိုင် ရောက်သွားမည်။';
+  String get chatBuildingAPrivateRoute => 'သီးသန့်လမ်းကြောင်း တည်ဆောက်နေသည် · ပထမချိတ်ဆက်မှုသာ နှေးပြီး နောက်ပိုင်း မြန်သည်။ ယခုပို့သည်များ စောင့်ဆိုင်းပြီး ၎င်းကိုယ်တိုင် ရောက်သွားမည်။';
 
   @override
-  String get chatTheNextPhotoYou =>
-      'သင်ပို့မည့် နောက်ဓာတ်ပုံကို ကာကွယ်ထားလျက် ဖွင့်မည် · Kryfo က ၎င်း၏ စခရင်ရှော့ များကို ပိတ်သည်';
+  String get chatTheNextPhotoYou => 'သင်ပို့မည့် နောက်ဓာတ်ပုံကို ကာကွယ်ထားလျက် ဖွင့်မည် · Kryfo က ၎င်း၏ စခရင်ရှော့ များကို ပိတ်သည်';
 
   @override
   String get chatPhotoProtectionOff => 'ဓာတ်ပုံကာကွယ်မှု ပိတ်';
 
   @override
-  String get chatAcceptToReplyThey =>
-      'ပြန်ကြားရန် လက်ခံပါ။ မလက်ခံမချင်း သူတို့ နောက်ထပ် မက်ဆေ့ချ်တစ်ခု ပို့နိုင်သည်။';
+  String get chatAcceptToReplyThey => 'ပြန်ကြားရန် လက်ခံပါ။ မလက်ခံမချင်း သူတို့ နောက်ထပ် မက်ဆေ့ချ်တစ်ခု ပို့နိုင်သည်။';
 
   @override
   String chatIntroducedYouAcceptTo(Object introducer) {
@@ -1694,15 +1575,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatTheyNeedToAccept => 'ဆက်ချတ်ရန် သူတို့ လက်ခံရန် လိုသည်။';
 
   @override
-  String get chatWaitingForThemTo =>
-      'သင့်တောင်းဆိုချက်ကို သူတို့ လက်ခံရန် စောင့်နေသည်';
+  String get chatWaitingForThemTo => 'သင့်တောင်းဆိုချက်ကို သူတို့ လက်ခံရန် စောင့်နေသည်';
 
   @override
   String get chatWaitsToSend => 'ပို့ရန် စောင့်နေသည်';
 
   @override
-  String get chatTheyMayNotKnow =>
-      'သင် လက်ခံပြီးကြောင်း သူတို့ မသိသေး ဖြစ်နိုင်သည်';
+  String get chatTheyMayNotKnow => 'သင် လက်ခံပြီးကြောင်း သူတို့ မသိသေး ဖြစ်နိုင်သည်';
 
   @override
   String get chatYouBlockedThisContact => 'သင် ဤအဆက်အသွယ်ကို ပိတ်ပင်ထားသည်';
@@ -1733,12 +1612,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String chatOf(int count, int pos) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat posNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat posNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String posString = posNumberFormat.format(pos);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -1786,8 +1662,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatSayHiSoThey => 'သူတို့ သင့်ကို မြင်ရန် နှုတ်ဆက်ပါ';
 
   @override
-  String get chatTheyWonTKnow =>
-      'သင့်ပထမမက်ဆေ့ချ် မရောက်မချင်း သင် သူတို့ကို ထည့်ထားကြောင်း သူတို့ မသိပါ။';
+  String get chatTheyWonTKnow => 'သင့်ပထမမက်ဆေ့ချ် မရောက်မချင်း သင် သူတို့ကို ထည့်ထားကြောင်း သူတို့ မသိပါ။';
 
   @override
   String get chatWave => 'လက်ပြရန်';
@@ -1878,19 +1753,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatVerify => 'အတည်ပြုရန်';
 
   @override
-  String get cleanKryfoCanTClean =>
-      'Kryfo သည် ဤဖိုင်အမျိုးအစားကို မသန့်စင်နိုင်သေးပါ။';
+  String get cleanKryfoCanTClean => 'Kryfo သည် ဤဖိုင်အမျိုးအစားကို မသန့်စင်နိုင်သေးပါ။';
 
   @override
   String get cleanThisIsAMotion => 'ဤအရာသည် motion photo ဖြစ်သည်။';
 
   @override
-  String get cleanThisPictureIsToo =>
-      'ဤပုံသည် ဤနေရာတွင် သန့်စင်ရန် ကြီးလွန်းသည်။';
+  String get cleanThisPictureIsToo => 'ဤပုံသည် ဤနေရာတွင် သန့်စင်ရန် ကြီးလွန်းသည်။';
 
   @override
-  String get cleanThisFileIsDamaged =>
-      'ဤဖိုင် ပျက်စီးနေသည် သို့မဟုတ် မပြည့်စုံပါ။';
+  String get cleanThisFileIsDamaged => 'ဤဖိုင် ပျက်စီးနေသည် သို့မဟုတ် မပြည့်စုံပါ။';
 
   @override
   String get cleanKryfoCouldNotMake => 'Kryfo က ၎င်းကို မသန့်စင်နိုင်ပါ။';
@@ -1905,40 +1777,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cleanKryfoCouldNotOpen => 'Kryfo က ထိုဖိုင်ကို မဖွင့်နိုင်ပါ။';
 
   @override
-  String get cleanItCleansJpegPng =>
-      '၎င်းသည် JPEG၊ PNG၊ WebP၊ HEIC၊ AVIF၊ GIF၊ MP4 နှင့် MOV ကို သန့်စင်သည်။ ဘာမျှ မပြောင်းလဲပါ။';
+  String get cleanItCleansJpegPng => '၎င်းသည် JPEG၊ PNG၊ WebP၊ HEIC၊ AVIF၊ GIF၊ MP4 နှင့် MOV ကို သန့်စင်သည်။ ဘာမျှ မပြောင်းလဲပါ။';
 
   @override
-  String get cleanItHoldsAShort =>
-      '၎င်းတွင် ပုံ၏ဘေး၌ ဗီဒီယိုတိုတစ်ခု ပါပြီး Kryfo သည် ထိုအပိုင်းကို မသန့်စင်နိုင်သေးပါ။ ကင်မရာတွင် motion ကို ပိတ်ပါ၊ သို့မဟုတ် ၎င်း၏ စခရင်ရှော့ ကို ပို့ပါ။';
+  String get cleanItHoldsAShort => '၎င်းတွင် ပုံ၏ဘေး၌ ဗီဒီယိုတိုတစ်ခု ပါပြီး Kryfo သည် ထိုအပိုင်းကို မသန့်စင်နိုင်သေးပါ။ ကင်မရာတွင် motion ကို ပိတ်ပါ၊ သို့မဟုတ် ၎င်း၏ စခရင်ရှော့ ကို ပို့ပါ။';
 
   @override
-  String get cleanPicturesOver64Mb =>
-      '64 MB ထက်ကြီးသော ပုံများကို ဖုန်းပေါ်တွင် မသန့်စင်ပါ။ ဘာမျှ မပြောင်းလဲပါ။';
+  String get cleanPicturesOver64Mb => '64 MB ထက်ကြီးသော ပုံများကို ဖုန်းပေါ်တွင် မသန့်စင်ပါ။ ဘာမျှ မပြောင်းလဲပါ။';
 
   @override
-  String get cleanPicturesOver64MbDesk =>
-      '64 MB ထက်ကြီးသော ပုံများကို ကွန်ပျူတာပေါ်တွင် မသန့်စင်ပါ။ ဘာမျှ မပြောင်းလဲပါ။';
+  String get cleanPicturesOver64MbDesk => '64 MB ထက်ကြီးသော ပုံများကို ကွန်ပျူတာပေါ်တွင် မသန့်စင်ပါ။ ဘာမျှ မပြောင်းလဲပါ။';
 
   @override
-  String get cleanKryfoCouldNotRead =>
-      'Kryfo က ၎င်းကို အဆုံးထိ မဖတ်နိုင်သဖြင့် သန့်ပြီဟု မဆိုပါ။ မိတ္တူ မဖန်တီးပါ။';
+  String get cleanKryfoCouldNotRead => 'Kryfo က ၎င်းကို အဆုံးထိ မဖတ်နိုင်သဖြင့် သန့်ပြီဟု မဆိုပါ။ မိတ္တူ မဖန်တီးပါ။';
 
   @override
-  String get cleanSomethingInsideIsOf =>
-      'အတွင်း၌ မည်သို့ဖယ်ရမည်ကို မသိသော အမျိုးအစား ပါနေသဖြင့် မိတ္တူ မဖန်တီးပါ။';
+  String get cleanSomethingInsideIsOf => 'အတွင်း၌ မည်သို့ဖယ်ရမည်ကို မသိသော အမျိုးအစား ပါနေသဖြင့် မိတ္တူ မဖန်တီးပါ။';
 
   @override
-  String get cleanFreeSomeSpaceAnd =>
-      'နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။ ဘာမျှ မပြောင်းလဲပါ။';
+  String get cleanFreeSomeSpaceAnd => 'နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။ ဘာမျှ မပြောင်းလဲပါ။';
 
   @override
-  String get cleanTheAppThatShared =>
-      'မျှဝေသော အက်ပ်က ပြန်ယူသွားခြင်း ဖြစ်နိုင်သည်။ ထပ်မျှဝေကြည့်ပါ။';
+  String get cleanTheAppThatShared => 'မျှဝေသော အက်ပ်က ပြန်ယူသွားခြင်း ဖြစ်နိုင်သည်။ ထပ်မျှဝေကြည့်ပါ။';
 
   @override
-  String get cleanTheAppThatSharedDesk =>
-      '၎င်း ရွှေ့သွားခြင်း သို့မဟုတ် အခြားအက်ပ်က ကိုင်ထားခြင်း ဖြစ်နိုင်သည်။ ထပ်ရွေးကြည့်ပါ။';
+  String get cleanTheAppThatSharedDesk => '၎င်း ရွှေ့သွားခြင်း သို့မဟုတ် အခြားအက်ပ်က ကိုင်ထားခြင်း ဖြစ်နိုင်သည်။ ထပ်ရွေးကြည့်ပါ။';
 
   @override
   String get cleanNoAppOnThis => 'ဤဖုန်းရှိ မည်သည့်အက်ပ်မျှ ဖိုင်ကို မယူပါ။';
@@ -1947,16 +1810,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cleanCouldNotSaveIt => 'သိမ်း၍မရပါ။ ဖုန်းတွင် နေရာရှိမရှိ စစ်ပါ။';
 
   @override
-  String get cleanCouldNotSaveItDesk =>
-      'သိမ်း၍မရပါ။ ကွန်ပျူတာတွင် နေရာရှိမရှိ စစ်ပါ။';
+  String get cleanCouldNotSaveItDesk => 'သိမ်း၍မရပါ။ ကွန်ပျူတာတွင် နေရာရှိမရှိ စစ်ပါ။';
 
   @override
-  String get cleanTheOriginalIsGone =>
-      'မူရင်း ပျောက်သွားပြီ။ သန့်စင်ထားသော မိတ္တူ ကျန်နေသည်။';
+  String get cleanTheOriginalIsGone => 'မူရင်း ပျောက်သွားပြီ။ သန့်စင်ထားသော မိတ္တူ ကျန်နေသည်။';
 
   @override
-  String get cleanAndroidWouldNotDelete =>
-      'Android က ၎င်းကို မဖျက်ပါ။ ဓာတ်ပုံပြခန်းမှ ကိုယ်တိုင် ဖယ်ပါ။';
+  String get cleanAndroidWouldNotDelete => 'Android က ၎င်းကို မဖျက်ပါ။ ဓာတ်ပုံပြခန်းမှ ကိုယ်တိုင် ဖယ်ပါ။';
 
   @override
   String get cleanCleanCopy => 'သန့်စင်ထားသော မိတ္တူ';
@@ -1985,12 +1845,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get cleanEverythingStaysOnThis =>
-      'အရာအားလုံး ဤဖုန်းပေါ်တွင်သာ ရှိသည်။';
+  String get cleanEverythingStaysOnThis => 'အရာအားလုံး ဤဖုန်းပေါ်တွင်သာ ရှိသည်။';
 
   @override
-  String get cleanEverythingStaysOnThisDesk =>
-      'အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
+  String get cleanEverythingStaysOnThisDesk => 'အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
 
   @override
   String get cleanAlreadyClean => 'သန့်ပြီးသား။';
@@ -2022,8 +1880,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cleanRemoved2 => 'ဖယ်ရှားပြီး';
 
   @override
-  String get cleanWithTheLocationInside =>
-      'တည်နေရာ ပါလျက်။ ထိုဖိုင်ရသူသည် သင့်လမ်းကို သိသွားမည်။';
+  String get cleanWithTheLocationInside => 'တည်နေရာ ပါလျက်။ ထိုဖိုင်ရသူသည် သင့်လမ်းကို သိသွားမည်။';
 
   @override
   String get cleanWithEverythingItKnew => '၎င်းသိသမျှ အတွင်း၌ ရှိနေဆဲ။';
@@ -2066,12 +1923,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get contactYourNameForThem => 'သူတို့အတွက် သင်ပေးသည့်အမည်';
 
   @override
-  String get contactStaysOnThisPhone =>
-      'ဤဖုန်းပေါ်တွင်သာ ရှိသည်။ သူတို့ ဘယ်တော့မှ မမြင်ရပါ။';
+  String get contactStaysOnThisPhone => 'ဤဖုန်းပေါ်တွင်သာ ရှိသည်။ သူတို့ ဘယ်တော့မှ မမြင်ရပါ။';
 
   @override
-  String get contactStaysOnThisPhoneDesk =>
-      'ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။ သူတို့ ဘယ်တော့မှ မမြင်ရပါ။';
+  String get contactStaysOnThisPhoneDesk => 'ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။ သူတို့ ဘယ်တော့မှ မမြင်ရပါ။';
 
   @override
   String get contactClear => 'ရှင်းရန်';
@@ -2112,30 +1967,25 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get contactTheirMessagesStopArriving =>
-      'သူတို့၏ မက်ဆေ့ချ်များ ရောက်မလာတော့ပါ။ သူတို့ကို အသိမပေးပါ။';
+  String get contactTheirMessagesStopArriving => 'သူတို့၏ မက်ဆေ့ချ်များ ရောက်မလာတော့ပါ။ သူတို့ကို အသိမပေးပါ။';
 
   @override
   String get contactDeleteChat => 'ချတ် ဖျက်ရန်';
 
   @override
-  String get contactMessagesAndContactGone =>
-      'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤဖုန်းမှ ပျောက်မည်';
+  String get contactMessagesAndContactGone => 'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤဖုန်းမှ ပျောက်မည်';
 
   @override
-  String get contactMessagesAndContactGoneDesk =>
-      'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤကွန်ပျူတာမှ ပျောက်မည်';
+  String get contactMessagesAndContactGoneDesk => 'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤကွန်ပျူတာမှ ပျောက်မည်';
 
   @override
   String get contactDeleteThisChat => 'ဤချတ်ကို ဖျက်မလား?';
 
   @override
-  String get contactEveryMessageAndThe =>
-      'မက်ဆေ့ချ်တိုင်းနှင့် အဆက်အသွယ်ကို ဤဖုန်းမှ ဖယ်မည်။ သူတို့ထံ ဘာမျှ မပို့ပါ။';
+  String get contactEveryMessageAndThe => 'မက်ဆေ့ချ်တိုင်းနှင့် အဆက်အသွယ်ကို ဤဖုန်းမှ ဖယ်မည်။ သူတို့ထံ ဘာမျှ မပို့ပါ။';
 
   @override
-  String get contactEveryMessageAndTheDesk =>
-      'မက်ဆေ့ချ်တိုင်းနှင့် အဆက်အသွယ်ကို ဤကွန်ပျူတာမှ ဖယ်မည်။ သူတို့ထံ ဘာမျှ မပို့ပါ။';
+  String get contactEveryMessageAndTheDesk => 'မက်ဆေ့ချ်တိုင်းနှင့် အဆက်အသွယ်ကို ဤကွန်ပျူတာမှ ဖယ်မည်။ သူတို့ထံ ဘာမျှ မပို့ပါ။';
 
   @override
   String get commonDelete => 'ဖျက်ရန်';
@@ -2216,16 +2066,15 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String donateYourEarlierBitcoinPayment(String tier) {
-    String _temp0 = intl.Intl.selectLogic(tier, {
-      'supporter':
-          'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · ထောက်ခံသူ တံဆိပ် ရရှိပြီ',
-      'patron':
-          'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · ပံ့ပိုးသူ တံဆိပ် ရရှိပြီ',
-      'guardian':
-          'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · စောင့်ရှောက်သူ တံဆိပ် ရရှိပြီ',
-      'other':
-          'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · ထောက်ခံသူ တံဆိပ် ရရှိပြီ',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      tier,
+      {
+        'supporter': 'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · ထောက်ခံသူ တံဆိပ် ရရှိပြီ',
+        'patron': 'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · ပံ့ပိုးသူ တံဆိပ် ရရှိပြီ',
+        'guardian': 'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · စောင့်ရှောက်သူ တံဆိပ် ရရှိပြီ',
+        'other': 'သင့်ယခင် bitcoin ငွေပေးချေမှုကို တွေ့ပြီ · ထောက်ခံသူ တံဆိပ် ရရှိပြီ',
+      },
+    );
     return '$_temp0';
   }
 
@@ -2236,34 +2085,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get donateKeepKryfo => 'Kryfo ကို *လွတ်လပ်စွာ* ထားရန်';
 
   @override
-  String get donateNoAdsNoInvestors =>
-      'ကြော်ငြာမရှိ၊ ရင်းနှီးမြှုပ်နှံသူ မရှိ၊ ရောင်းစရာ မရှိ။ ထောက်ခံသူများ ပေးသည်ဖြင့် လည်ပတ်သည်။';
+  String get donateNoAdsNoInvestors => 'ကြော်ငြာမရှိ၊ ရင်းနှီးမြှုပ်နှံသူ မရှိ၊ ရောင်းစရာ မရှိ။ ထောက်ခံသူများ ပေးသည်ဖြင့် လည်ပတ်သည်။';
 
   @override
-  String get donateBackItAnonymouslyBadge =>
-      'အမည်မဖော်ဘဲ ထောက်ခံပါ။ တံဆိပ်မှာ သင့်ဆန္ဒအတိုင်း။\n*ကိုယ်ရေးကိုယ်တာ လုပ်ဆောင်ချက်တိုင်း အခမဲ့ဖြစ်သည်။*';
+  String get donateBackItAnonymouslyBadge => 'အမည်မဖော်ဘဲ ထောက်ခံပါ။ တံဆိပ်မှာ သင့်ဆန္ဒအတိုင်း။\n*ကိုယ်ရေးကိုယ်တာ လုပ်ဆောင်ချက်တိုင်း အခမဲ့ဖြစ်သည်။*';
 
   @override
   String get donateAuditTitle => 'လုံခြုံရေး စစ်ဆေးအကဲဖြတ်မှုအတွက် ကူညီပါ';
 
   @override
-  String get donateAuditLine =>
-      'ဤနေရာမှ လှူဒါန်းငွေများသည် လွတ်လပ်သော စစ်ဆေးအကဲဖြတ်မှုအတွက် ဖြစ်သည်။ အစီရင်ခံစာ အပြည့်အစုံကို လူသိရှင်ကြား ထုတ်ပြန်မည်။';
+  String get donateAuditLine => 'ဤနေရာမှ လှူဒါန်းငွေများသည် လွတ်လပ်သော စစ်ဆေးအကဲဖြတ်မှုအတွက် ဖြစ်သည်။ အစီရင်ခံစာ အပြည့်အစုံကို လူသိရှင်ကြား ထုတ်ပြန်မည်။';
 
   @override
   String get donateCard => 'ကတ်';
 
   @override
-  String get donateCardOneTime =>
-      'သင့်ဘရောက်ဆာတွင် တစ်ကြိမ်လှူဒါန်းမှု။ ပမာဏကို သင်ရွေးပါ။';
+  String get donateCardOneTime => 'သင့်ဘရောက်ဆာတွင် တစ်ကြိမ်လှူဒါန်းမှု။ ပမာဏကို သင်ရွေးပါ။';
 
   @override
-  String get donateCardMarios =>
-      'ကျွန်ုပ်တို့၏ ဘဏ္ဍာရေးကိုယ်စားလှယ် မသတ်မှတ်ရသေးမီ ကတ်ငွေပေးချေမှုများ Marios ထံ တိုက်ရိုက် ရောက်သည်။';
+  String get donateCardMarios => 'ကျွန်ုပ်တို့၏ ဘဏ္ဍာရေးကိုယ်စားလှယ် မသတ်မှတ်ရသေးမီ ကတ်ငွေပေးချေမှုများ Marios ထံ တိုက်ရိုက် ရောက်သည်။';
 
   @override
-  String get donateCardSeesName =>
-      'ငွေပေးချေမှုကုမ္ပဏီက သင့်အမည်ကို မြင်သည်။ crypto သည် ကိုယ်ရေးကိုယ်တာ နည်းလမ်းဖြစ်သည်။';
+  String get donateCardSeesName => 'ငွေပေးချေမှုကုမ္ပဏီက သင့်အမည်ကို မြင်သည်။ crypto သည် ကိုယ်ရေးကိုယ်တာ နည်းလမ်းဖြစ်သည်။';
 
   @override
   String get donateCardPay => 'ကတ်ဖြင့် ပေးရန်';
@@ -2280,23 +2123,19 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get donateAddressCopiedClearsIn =>
-      'လိပ်စာ ကူးယူပြီး · 60 စက္ကန့်အတွင်း ရှင်းမည်';
+  String get donateAddressCopiedClearsIn => 'လိပ်စာ ကူးယူပြီး · 60 စက္ကန့်အတွင်း ရှင်းမည်';
 
   @override
   String get donateCopyAddress => 'လိပ်စာ ကူးယူရန်';
 
   @override
-  String get donateBitcoinIsVerifiedBy =>
-      'bitcoin ကို ကျွန်ုပ်တို့၏ ကိုယ်ပိုင် node က အတည်ပြုသဖြင့် ငွေရောက်သည်နှင့် သင့်တံဆိပ် အလိုအလျောက် ရမည်။';
+  String get donateBitcoinIsVerifiedBy => 'bitcoin ကို ကျွန်ုပ်တို့၏ ကိုယ်ပိုင် node က အတည်ပြုသဖြင့် ငွေရောက်သည်နှင့် သင့်တံဆိပ် အလိုအလျောက် ရမည်။';
 
   @override
-  String get donateWeCanTVerify =>
-      'ပြင်ပဝန်ဆောင်မှုကို သင့်အကြောင်း မမေးဘဲ ဤ chain ကို ကျွန်ုပ်တို့ အတည်မပြုနိုင်ပါ၊ ထို့ကြောင့် မလုပ်ပါ။ ပို့လိုလျှင် ပို့နိုင်သည်။ တံဆိပ် မရပါ။';
+  String get donateWeCanTVerify => 'ပြင်ပဝန်ဆောင်မှုကို သင့်အကြောင်း မမေးဘဲ ဤ chain ကို ကျွန်ုပ်တို့ အတည်မပြုနိုင်ပါ၊ ထို့ကြောင့် မလုပ်ပါ။ ပို့လိုလျှင် ပို့နိုင်သည်။ တံဆိပ် မရပါ။';
 
   @override
-  String get donateBitcoinBadgesNeedOnion =>
-      'bitcoin တံဆိပ်များအတွက် သီးသန့် လိုသည်';
+  String get donateBitcoinBadgesNeedOnion => 'bitcoin တံဆိပ်များအတွက် သီးသန့် လိုသည်';
 
   @override
   String get donateSwitchToOnion => 'သီးသန့်သို့ ပြောင်းရန်';
@@ -2319,40 +2158,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get donateWhatTheBadgeGives => 'တံဆိပ်က ပေးသည်များ';
 
   @override
-  String get donateGivesMark =>
-      'သင့်အမည်ဘေးတွင် အမှတ်အသားတစ်ခု။ မည်သူ မြင်ရမည်၊ မည်သူမျှ မမြင်ရမည်ကို သင်ရွေးသည်။';
+  String get donateGivesMark => 'သင့်အမည်ဘေးတွင် အမှတ်အသားတစ်ခု။ မည်သူ မြင်ရမည်၊ မည်သူမျှ မမြင်ရမည်ကို သင်ရွေးသည်။';
 
   @override
-  String get donateGivesReceipt =>
-      'ဤဖုန်းပေါ်တွင် သိမ်းထားသော လက်မှတ်ထိုး ပြေစာ။ အကောင့်မလိုဘဲ တံဆိပ်ကို သက်သေပြသည်။';
+  String get donateGivesReceipt => 'ဤဖုန်းပေါ်တွင် သိမ်းထားသော လက်မှတ်ထိုး ပြေစာ။ အကောင့်မလိုဘဲ တံဆိပ်ကို သက်သေပြသည်။';
 
   @override
-  String get donateGivesReceiptDesk =>
-      'ဤကွန်ပျူတာပေါ်တွင် သိမ်းထားသော လက်မှတ်ထိုး ပြေစာ။ အကောင့်မလိုဘဲ တံဆိပ်ကို သက်သေပြသည်။';
+  String get donateGivesReceiptDesk => 'ဤကွန်ပျူတာပေါ်တွင် သိမ်းထားသော လက်မှတ်ထိုး ပြေစာ။ အကောင့်မလိုဘဲ တံဆိပ်ကို သက်သေပြသည်။';
 
   @override
-  String get donateGivesFree =>
-      'တံဆိပ်ရှိရှိ မရှိရှိ ကိုယ်ရေးကိုယ်တာ လုပ်ဆောင်ချက်တိုင်း အခမဲ့ဖြစ်နေမည်။';
+  String get donateGivesFree => 'တံဆိပ်ရှိရှိ မရှိရှိ ကိုယ်ရေးကိုယ်တာ လုပ်ဆောင်ချက်တိုင်း အခမဲ့ဖြစ်နေမည်။';
 
   @override
-  String get donateAddressOnTap =>
-      'အောက်တွင် နှိပ်လိုက်သောအခါ လိပ်စာ ဖန်တီးသည်။ တစ်နာရီကြာ သင့်အတွက်သာ ဖြစ်သဖြင့် ပြန်လာလျှင် အတူတူကို ရမည်။';
+  String get donateAddressOnTap => 'အောက်တွင် နှိပ်လိုက်သောအခါ လိပ်စာ ဖန်တီးသည်။ တစ်နာရီကြာ သင့်အတွက်သာ ဖြစ်သဖြင့် ပြန်လာလျှင် အတူတူကို ရမည်။';
 
   @override
-  String get donateBitcoinBusy =>
-      'bitcoin ယခု အလုပ်များနေသည်။ နောက်မှ ထပ်ကြိုးစားပါ သို့မဟုတ် ကတ်ဖြင့် ပေးပါ။';
+  String get donateBitcoinBusy => 'bitcoin ယခု အလုပ်များနေသည်။ နောက်မှ ထပ်ကြိုးစားပါ သို့မဟုတ် ကတ်ဖြင့် ပေးပါ။';
 
   @override
-  String get donateBusyPlainAddress =>
-      'အောက်ပါလိပ်စာသို့ bitcoin ပို့နိုင်သေးသည်။ တံဆိပ် မရပါ။';
+  String get donateBusyPlainAddress => 'အောက်ပါလိပ်စာသို့ bitcoin ပို့နိုင်သေးသည်။ တံဆိပ် မရပါ။';
 
   @override
-  String get donateSameAddressAgain =>
-      'ဤသည်မှာ သင်ယခင်ဖွင့်ခဲ့သော လိပ်စာ ဖြစ်သည်။ ပို့ပြီးလျှင် ဤနေရာတွင် စောင့်ပါ။';
+  String get donateSameAddressAgain => 'ဤသည်မှာ သင်ယခင်ဖွင့်ခဲ့သော လိပ်စာ ဖြစ်သည်။ ပို့ပြီးလျှင် ဤနေရာတွင် စောင့်ပါ။';
 
   @override
-  String get donateReachingThePaymentService =>
-      'Tor ဖြင့် ငွေပေးချေမှုဝန်ဆောင်မှုသို့ ချိတ်ဆက်နေသည်…';
+  String get donateReachingThePaymentService => 'Tor ဖြင့် ငွေပေးချေမှုဝန်ဆောင်မှုသို့ ချိတ်ဆက်နေသည်…';
 
   @override
   String get donateThisCanTakeUp => 'တစ်မိနစ် နှစ်မိနစ် ကြာနိုင်သည်';
@@ -2366,16 +2196,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get donateUseTheAddressInstead => 'လိပ်စာကို သုံးရန်';
 
   @override
-  String get donateThePaymentServiceIs =>
-      'ငွေပေးချေမှုဝန်ဆောင်မှုသည် Onion ဖြစ်ပြီး သီးသန့်ဖြင့်သာ ရောက်နိုင်သည်။ ဘာမျှ မပို့ပါ။';
+  String get donateThePaymentServiceIs => 'ငွေပေးချေမှုဝန်ဆောင်မှုသည် Onion ဖြစ်ပြီး သီးသန့်ဖြင့်သာ ရောက်နိုင်သည်။ ဘာမျှ မပို့ပါ။';
 
   @override
-  String get donateTorWasSlowTo =>
-      'Tor က ငွေပေးချေမှုဝန်ဆောင်မှုသို့ ရောက်ရန် နှေးခဲ့သည်။ အောက်ပါလိပ်စာသို့ လှူဒါန်းနိုင်သော်လည်း သင့်တံဆိပ် အလိုအလျောက် မရပါ။ တံဆိပ်အတွက် နောက်မှ ထပ်ကြိုးစားပါ။';
+  String get donateTorWasSlowTo => 'Tor က ငွေပေးချေမှုဝန်ဆောင်မှုသို့ ရောက်ရန် နှေးခဲ့သည်။ အောက်ပါလိပ်စာသို့ လှူဒါန်းနိုင်သော်လည်း သင့်တံဆိပ် အလိုအလျောက် မရပါ။ တံဆိပ်အတွက် နောက်မှ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get donateThePaymentServiceIsHavingTrouble =>
-      'ငွေပေးချေမှုဝန်ဆောင်မှု ယခု အခက်အခဲ ရှိနေသည်။ အောက်ပါလိပ်စာသို့ လှူဒါန်းနိုင်သေးသော်လည်း သင့်တံဆိပ် အလိုအလျောက် မရပါ။ တံဆိပ်အတွက် နောက်မှ ထပ်ကြိုးစားပါ။';
+  String get donateThePaymentServiceIsHavingTrouble => 'ငွေပေးချေမှုဝန်ဆောင်မှု ယခု အခက်အခဲ ရှိနေသည်။ အောက်ပါလိပ်စာသို့ လှူဒါန်းနိုင်သေးသော်လည်း သင့်တံဆိပ် အလိုအလျောက် မရပါ။ တံဆိပ်အတွက် နောက်မှ ထပ်ကြိုးစားပါ။';
 
   @override
   String get commonTryAgain => 'ထပ်ကြိုးစားရန်';
@@ -2394,19 +2221,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get donateOpenWallet => 'Wallet ဖွင့်ရန်';
 
   @override
-  String get donateThisScreenUpdatesItself =>
-      'သင့်ငွေပေးချေမှုကို တွေ့သည်နှင့် ဤစခရင် ၎င်းကိုယ်တိုင် ပြောင်းမည်။\nဖွင့်ထားပါ။ ဘာမျှ မသိမ်းပါ၊ သင့်ကို ဖော်ထုတ်သည့်အရာလည်း မရှိပါ။';
+  String get donateThisScreenUpdatesItself => 'သင့်ငွေပေးချေမှုကို တွေ့သည်နှင့် ဤစခရင် ၎င်းကိုယ်တိုင် ပြောင်းမည်။\nဖွင့်ထားပါ။ ဘာမျှ မသိမ်းပါ၊ သင့်ကို ဖော်ထုတ်သည့်အရာလည်း မရှိပါ။';
 
   @override
-  String get donateWatchingTheChainFor =>
-      'chain ပေါ်တွင် သင့်ငွေပေးချေမှုကို စောင့်ကြည့်နေသည်';
+  String get donateWatchingTheChainFor => 'chain ပေါ်တွင် သင့်ငွေပေးချေမှုကို စောင့်ကြည့်နေသည်';
 
   @override
   String get donateThisInvoiceExpired => 'ဤ invoice သက်တမ်းကုန်ပြီ';
 
   @override
-  String get donateInvoicesTimeOutIf =>
-      'invoice များ သက်တမ်းကုန်သည်။ ငွေပို့ပြီးပါက ဤစခရင်ကို ဖွင့်ထားပါ: ကျွန်ုပ်တို့ ခဏကြာ မိနစ်တိုင်း ဝန်ဆောင်မှုကို ထပ်မေးမည်၊ နောက်တစ်ကြိမ် ပံ့ပိုးရန် ဖွင့်သည့်အခါလည်း မေးမည်။ အချိန်မရွေး အသစ်စတင်နိုင်သည်။';
+  String get donateInvoicesTimeOutIf => 'invoice များ သက်တမ်းကုန်သည်။ ငွေပို့ပြီးပါက ဤစခရင်ကို ဖွင့်ထားပါ: ကျွန်ုပ်တို့ ခဏကြာ မိနစ်တိုင်း ဝန်ဆောင်မှုကို ထပ်မေးမည်၊ နောက်တစ်ကြိမ် ပံ့ပိုးရန် ဖွင့်သည့်အခါလည်း မေးမည်။ အချိန်မရွေး အသစ်စတင်နိုင်သည်။';
 
   @override
   String get donateNewInvoice => 'invoice အသစ်';
@@ -2415,50 +2239,45 @@ class AppLocalizationsMy extends AppLocalizations {
   String get donateIPaidCheckAgain => 'ပေးပြီးပြီ၊ ထပ်စစ်ပါ';
 
   @override
-  String get donateNoWallet =>
-      'ဤနေရာတွင် bitcoin လင့်ခ်ကို ဖွင့်နိုင်သော wallet အက်ပ် မရှိပါ။ လိပ်စာကို ကူးယူပါ။';
+  String get donateNoWallet => 'ဤနေရာတွင် bitcoin လင့်ခ်ကို ဖွင့်နိုင်သော wallet အက်ပ် မရှိပါ။ လိပ်စာကို ကူးယူပါ။';
 
   @override
   String get donateChecking => 'စစ်နေသည်…';
 
   @override
-  String get donateNotSeenYet =>
-      'မတွေ့ရသေးပါ။ ငွေပေးချေမှု ပေါ်လာရန် မိနစ်အနည်းငယ် ကြာနိုင်သည်။';
+  String get donateNotSeenYet => 'မတွေ့ရသေးပါ။ ငွေပေးချေမှု ပေါ်လာရန် မိနစ်အနည်းငယ် ကြာနိုင်သည်။';
 
   @override
   String get donatePaymentConfirmed => 'ငွေပေးချေမှု အတည်ပြုပြီး';
 
   @override
-  String get donateThankYouForKeeping =>
-      'Kryfo ကို လွတ်လပ်စွာ ထားပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။';
+  String get donateThankYouForKeeping => 'Kryfo ကို လွတ်လပ်စွာ ထားပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။';
 
   @override
   String donateVerifiedOnChainYou(String tier) {
-    String _temp0 = intl.Intl.selectLogic(tier, {
-      'supporter':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု ထောက်ခံသူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
-      'patron':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု ပံ့ပိုးသူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
-      'guardian':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု စောင့်ရှောက်သူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
-      'other':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု ထောက်ခံသူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      tier,
+      {
+        'supporter': 'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု ထောက်ခံသူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
+        'patron': 'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု ပံ့ပိုးသူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
+        'guardian': 'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု စောင့်ရှောက်သူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
+        'other': 'chain ပေါ်တွင် အတည်ပြုပြီး။ သင် ယခု ထောက်ခံသူ ဖြစ်ပြီ။ ၎င်းကို မည်သူမျှ သင့်ထံမှ မယူနိုင်ပါ။',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String donateVerifiedBadgeStays(String tier) {
-    String _temp0 = intl.Intl.selectLogic(tier, {
-      'supporter':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်ထောက်ခံသူ တံဆိပ် ဆက်ရှိနေမည်။',
-      'patron':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်ပံ့ပိုးသူ တံဆိပ် ဆက်ရှိနေမည်။',
-      'guardian':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်စောင့်ရှောက်သူ တံဆိပ် ဆက်ရှိနေမည်။',
-      'other':
-          'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်ထောက်ခံသူ တံဆိပ် ဆက်ရှိနေမည်။',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      tier,
+      {
+        'supporter': 'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်ထောက်ခံသူ တံဆိပ် ဆက်ရှိနေမည်။',
+        'patron': 'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်ပံ့ပိုးသူ တံဆိပ် ဆက်ရှိနေမည်။',
+        'guardian': 'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်စောင့်ရှောက်သူ တံဆိပ် ဆက်ရှိနေမည်။',
+        'other': 'chain ပေါ်တွင် အတည်ပြုပြီး။ ထပ်မံပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။ သင့်ထောက်ခံသူ တံဆိပ် ဆက်ရှိနေမည်။',
+      },
+    );
     return '$_temp0';
   }
 
@@ -2475,12 +2294,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gettingMessagesMostPrivate => 'အကိုယ်ရေးအကျဆုံး';
 
   @override
-  String get gettingMessagesMessagesArriveInstantlyNothing =>
-      'ဘက်ထရီ အများဆုံးသုံးသည်။\nချက်ချင်းရောက်ပြီး ဘာမျှ Tor အပြင်သို့ မထွက်ပါ။';
+  String get gettingMessagesMessagesArriveInstantlyNothing => 'ဘက်ထရီ အများဆုံးသုံးသည်။\nချက်ချင်းရောက်ပြီး ဘာမျှ Tor အပြင်သို့ မထွက်ပါ။';
 
   @override
-  String get gettingMessagesArriveInstantlyFast =>
-      'ဘက်ထရီ အများဆုံးသုံးသည်။\nအမြန်တွင် ချက်ချင်းရောက်သည်။';
+  String get gettingMessagesArriveInstantlyFast => 'ဘက်ထရီ အများဆုံးသုံးသည်။\nအမြန်တွင် ချက်ချင်းရောက်သည်။';
 
   @override
   String get gettingMessagesCheckIns => 'အချိန်အလိုက်စစ်ခြင်း';
@@ -2489,20 +2306,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gettingMessagesLightest => 'အပေါ့ဆုံး';
 
   @override
-  String get gettingMessagesKryfoLooksForMessages =>
-      'Kryfo က 15 မိနစ်တိုင်း စစ်သဖြင့် မက်ဆေ့ချ်များ နောက်ကျနိုင်သည်။\nဘက်ထရီ သက်သာသည်။';
+  String get gettingMessagesKryfoLooksForMessages => 'Kryfo က 15 မိနစ်တိုင်း စစ်သဖြင့် မက်ဆေ့ချ်များ နောက်ကျနိုင်သည်။\nဘက်ထရီ သက်သာသည်။';
 
   @override
-  String get gettingMessagesAGenericAlertWith =>
-      'ပို့သူနှင့် မက်ဆေ့ချ်စာသား မပါသော ယေဘုယျ သတိပေးချက်';
+  String get gettingMessagesAGenericAlertWith => 'ပို့သူနှင့် မက်ဆေ့ချ်စာသား မပါသော ယေဘုယျ သတိပေးချက်';
 
   @override
-  String get gettingMessagesShowsMessageTextIn =>
-      'Kryfo သော့ခတ်ထားစဉ်ပင် အသိပေးချက်များတွင် မက်ဆေ့ချ်စာသားကို ပြသည်။';
+  String get gettingMessagesShowsMessageTextIn => 'Kryfo သော့ခတ်ထားစဉ်ပင် အသိပေးချက်များတွင် မက်ဆေ့ချ်စာသားကို ပြသည်။';
 
   @override
-  String get gettingMessagesWhenThePhoneSits =>
-      'ဖုန်း ငြိမ်နေသောအခါ Android က စစ်ခြင်းများကြား အကွာအဝေး ချဲ့သည်။ အပေါ်စာကြောင်းက တကယ့်နောက်ဆုံးစစ်ခြင်းကို ပြသည်။ Kryfo ဖွင့်ထားစဉ် ချိတ်ဆက်ထားဆဲ ဖြစ်သည်။';
+  String get gettingMessagesWhenThePhoneSits => 'ဖုန်း ငြိမ်နေသောအခါ Android က စစ်ခြင်းများကြား အကွာအဝေး ချဲ့သည်။ အပေါ်စာကြောင်းက တကယ့်နောက်ဆုံးစစ်ခြင်းကို ပြသည်။ Kryfo ဖွင့်ထားစဉ် ချိတ်ဆက်ထားဆဲ ဖြစ်သည်။';
 
   @override
   String get groupChatJumpToTheNewest => 'အသစ်ဆုံးသို့ သွားရန်';
@@ -2523,12 +2336,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupChatTorIsNotUp => 'Tor မချိတ်ဆက်ရသေး · လင့်ခ်အစမ်းကြည့် မရှိ';
 
   @override
-  String get groupChatCouldnTReachIt =>
-      'စာမျက်နှာသို့ မရောက်နိုင်ပါ · လင့်ခ်အစမ်းကြည့် မရှိ';
+  String get groupChatCouldnTReachIt => 'စာမျက်နှာသို့ မရောက်နိုင်ပါ · လင့်ခ်အစမ်းကြည့် မရှိ';
 
   @override
-  String get groupChatNoTitleCameBack =>
-      'ထိုစာမျက်နှာတွင် ခေါင်းစဉ်မရှိ · လင့်ခ်အစမ်းကြည့် မရှိ';
+  String get groupChatNoTitleCameBack => 'ထိုစာမျက်နှာတွင် ခေါင်းစဉ်မရှိ · လင့်ခ်အစမ်းကြည့် မရှိ';
 
   @override
   String get groupChatCouldnTFetchIt => 'အစမ်းကြည့် မရယူနိုင်ပါ';
@@ -2571,8 +2382,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String groupChatThisChatHasPins(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2590,12 +2400,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupChatPinThisMessage => 'ဤမက်ဆေ့ချ်ကို ပင်ထိုးမလား?';
 
   @override
-  String get groupChatItLeavesThePinned =>
-      'ဤနေရာရှိ လူတိုင်းအတွက် ပင်ထိုးစာရင်းမှ ထွက်သွားမည်။';
+  String get groupChatItLeavesThePinned => 'ဤနေရာရှိ လူတိုင်းအတွက် ပင်ထိုးစာရင်းမှ ထွက်သွားမည်။';
 
   @override
-  String get groupChatItGoesUnderThe =>
-      'ဤနေရာရှိ လူတိုင်းအတွက် ချတ်ထိပ်ရှိ ပင်အောက်တွင် ရောက်မည်။';
+  String get groupChatItGoesUnderThe => 'ဤနေရာရှိ လူတိုင်းအတွက် ချတ်ထိပ်ရှိ ပင်အောက်တွင် ရောက်မည်။';
 
   @override
   String get groupChatUnpin => 'ပင်ဖြုတ်ရန်';
@@ -2647,15 +2455,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupChatNoMessagesYet => 'မက်ဆေ့ချ် မရှိသေးပါ။';
 
   @override
-  String get groupChatEveryoneHereReads =>
-      'သင်ရေးသည်ကို ဤနေရာရှိ လူတိုင်း ဖတ်ရသည်။';
+  String get groupChatEveryoneHereReads => 'သင်ရေးသည်ကို ဤနေရာရှိ လူတိုင်း ဖတ်ရသည်။';
 
   @override
   String get groupChatNobodyHereYet => 'ဤနေရာတွင် မည်သူမျှ မရှိသေးပါ။';
 
   @override
-  String get groupChatShareTheRoomLink =>
-      'အခန်းလင့်ခ်ကို မျှဝေပါ။ ဝင်လာသူတိုင်း ထိုအချိန်မှစ၍ ရေးသမျှကို ဖတ်ရမည်။';
+  String get groupChatShareTheRoomLink => 'အခန်းလင့်ခ်ကို မျှဝေပါ။ ဝင်လာသူတိုင်း ထိုအချိန်မှစ၍ ရေးသမျှကို ဖတ်ရမည်။';
 
   @override
   String get groupChatNobodyToReadIt => 'ဖတ်ရန် ဤနေရာတွင် အခြားသူ မရှိပါ။';
@@ -2685,8 +2491,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String groupChatHere(int count, Object time) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2699,8 +2504,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String groupChatMembers(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2739,12 +2543,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String groupChatFileReach(int have, int count) {
-    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String haveString = haveNumberFormat.format(have);
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2758,8 +2559,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String groupChatFileGaveUp(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2803,8 +2603,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get groupInfoTheyWillStopReceiving =>
-      'သူတို့သည် ဤအဖွဲ့မှ မက်ဆေ့ချ်များ မရတော့ပါ။';
+  String get groupInfoTheyWillStopReceiving => 'သူတို့သည် ဤအဖွဲ့မှ မက်ဆေ့ချ်များ မရတော့ပါ။';
 
   @override
   String get groupInfoResetLink => 'လင့်ခ် ပြန်သတ်မှတ်ရန်';
@@ -2813,12 +2612,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoResetTheRoomLink => 'အခန်းလင့်ခ်ကို ပြန်သတ်မှတ်မလား?';
 
   @override
-  String get groupInfoResetLinkLine =>
-      'လင့်ခ်ဟောင်း အလုပ်မလုပ်တော့ပါ။ အခန်းထဲရှိသူများ ဆက်ရှိနေပြီး လင့်ခ်အသစ်ကို ရမည်။';
+  String get groupInfoResetLinkLine => 'လင့်ခ်ဟောင်း အလုပ်မလုပ်တော့ပါ။ အခန်းထဲရှိသူများ ဆက်ရှိနေပြီး လင့်ခ်အသစ်ကို ရမည်။';
 
   @override
-  String get groupInfoRemoveRoomLine =>
-      'သူတို့ အခန်းလင့်ခ်ဖြင့် ပြန်ဝင်နိုင်သည်။ သူတို့ကို အပြင်တွင်ထားရန် လင့်ခ်ကို ပြန်သတ်မှတ်ပါ။ အခန်းထဲရှိနေသူများ အသစ်ကို ရမည်။';
+  String get groupInfoRemoveRoomLine => 'သူတို့ အခန်းလင့်ခ်ဖြင့် ပြန်ဝင်နိုင်သည်။ သူတို့ကို အပြင်တွင်ထားရန် လင့်ခ်ကို ပြန်သတ်မှတ်ပါ။ အခန်းထဲရှိနေသူများ အသစ်ကို ရမည်။';
 
   @override
   String get groupInfoRemoveAndResetLink => 'ဖယ်ပြီး လင့်ခ် ပြန်သတ်မှတ်ရန်';
@@ -2831,8 +2628,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String appGroupHoldsUpTo(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2850,12 +2646,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoClearChat => 'ချတ်ကို ရှင်းမလား?';
 
   @override
-  String get groupInfoEveryMessageHereIs =>
-      'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤဖုန်းမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းပြီး အခြားအဖွဲ့ဝင်များ ၎င်းတို့၏မိတ္တူကို ဆက်ထားသည်။';
+  String get groupInfoEveryMessageHereIs => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤဖုန်းမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းပြီး အခြားအဖွဲ့ဝင်များ ၎င်းတို့၏မိတ္တူကို ဆက်ထားသည်။';
 
   @override
-  String get groupInfoEveryMessageHereIsDesk =>
-      'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤကွန်ပျူတာမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းပြီး အခြားအဖွဲ့ဝင်များ ၎င်းတို့၏မိတ္တူကို ဆက်ထားသည်။';
+  String get groupInfoEveryMessageHereIsDesk => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤကွန်ပျူတာမှ ဖျက်မည်။ ၎င်းက သင့်မိတ္တူကိုသာ ရှင်းပြီး အခြားအဖွဲ့ဝင်များ ၎င်းတို့၏မိတ္တူကို ဆက်ထားသည်။';
 
   @override
   String get groupInfoClear => 'ရှင်းရန်';
@@ -2870,12 +2664,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoLeaveGroup => 'အဖွဲ့မှ ထွက်မလား?';
 
   @override
-  String get groupInfoEverythingInItIs =>
-      'အတွင်းရှိ အရာအားလုံးကို ယခု ဤဖုန်းမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။';
+  String get groupInfoEverythingInItIs => 'အတွင်းရှိ အရာအားလုံးကို ယခု ဤဖုန်းမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။';
 
   @override
-  String get groupInfoEverythingInItIsDesk =>
-      'အတွင်းရှိ အရာအားလုံးကို ယခု ဤကွန်ပျူတာမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။';
+  String get groupInfoEverythingInItIsDesk => 'အတွင်းရှိ အရာအားလုံးကို ယခု ဤကွန်ပျူတာမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။';
 
   @override
   String groupChatYouWereRemovedFrom(Object name) {
@@ -2883,28 +2675,22 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get groupInfoLeaveGroupLine =>
-      '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤဖုန်းမှ အပြီးဖျက်မည်။';
+  String get groupInfoLeaveGroupLine => '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤဖုန်းမှ အပြီးဖျက်မည်။';
 
   @override
-  String get groupInfoLeaveGroupLineDesk =>
-      '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤကွန်ပျူတာမှ အပြီးဖျက်မည်။';
+  String get groupInfoLeaveGroupLineDesk => '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤကွန်ပျူတာမှ အပြီးဖျက်မည်။';
 
   @override
-  String get groupInfoLeaveGroupAdmin =>
-      '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤဖုန်းမှ အပြီးဖျက်မည်။ သင်သည် ၎င်း၏ စီမံသူ ဖြစ်သဖြင့် သင်ထွက်သွားပါက အဖွဲ့ဝင်များကို ပြောင်းရန် သို့မဟုတ် အမည်ပြောင်းရန် မည်သူမျှ မတတ်နိုင်တော့ပါ။';
+  String get groupInfoLeaveGroupAdmin => '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤဖုန်းမှ အပြီးဖျက်မည်။ သင်သည် ၎င်း၏ စီမံသူ ဖြစ်သဖြင့် သင်ထွက်သွားပါက အဖွဲ့ဝင်များကို ပြောင်းရန် သို့မဟုတ် အမည်ပြောင်းရန် မည်သူမျှ မတတ်နိုင်တော့ပါ။';
 
   @override
-  String get groupInfoLeaveGroupAdminDesk =>
-      '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤကွန်ပျူတာမှ အပြီးဖျက်မည်။ သင်သည် ၎င်း၏ စီမံသူ ဖြစ်သဖြင့် သင်ထွက်သွားပါက အဖွဲ့ဝင်များကို ပြောင်းရန် သို့မဟုတ် အမည်ပြောင်းရန် မည်သူမျှ မတတ်နိုင်တော့ပါ။';
+  String get groupInfoLeaveGroupAdminDesk => '၎င်း၏ မက်ဆေ့ချ်များ မရတော့ဘဲ အတွင်းရှိ အရာအားလုံးကို ဤကွန်ပျူတာမှ အပြီးဖျက်မည်။ သင်သည် ၎င်း၏ စီမံသူ ဖြစ်သဖြင့် သင်ထွက်သွားပါက အဖွဲ့ဝင်များကို ပြောင်းရန် သို့မဟုတ် အမည်ပြောင်းရန် မည်သူမျှ မတတ်နိုင်တော့ပါ။';
 
   @override
-  String get groupInfoLeaveRoomMaker =>
-      'အတွင်းရှိ အရာအားလုံးကို ယခု ဤဖုန်းမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။ ဤအခန်းကို သင်ဖန်တီးခဲ့သဖြင့် ၎င်း၏လင့်ခ်က မည်သူ့ကိုမျှ ဝင်ခွင့်မပေးတော့ပါ။';
+  String get groupInfoLeaveRoomMaker => 'အတွင်းရှိ အရာအားလုံးကို ယခု ဤဖုန်းမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။ ဤအခန်းကို သင်ဖန်တီးခဲ့သဖြင့် ၎င်း၏လင့်ခ်က မည်သူ့ကိုမျှ ဝင်ခွင့်မပေးတော့ပါ။';
 
   @override
-  String get groupInfoLeaveRoomMakerDesk =>
-      'အတွင်းရှိ အရာအားလုံးကို ယခု ဤကွန်ပျူတာမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။ ဤအခန်းကို သင်ဖန်တီးခဲ့သဖြင့် ၎င်း၏လင့်ခ်က မည်သူ့ကိုမျှ ဝင်ခွင့်မပေးတော့ပါ။';
+  String get groupInfoLeaveRoomMakerDesk => 'အတွင်းရှိ အရာအားလုံးကို ယခု ဤကွန်ပျူတာမှ အပြီးဖျက်မည်ဖြစ်ပြီး ဤနေရာတွင် သုံးခဲ့သော သော့ အပြီးပျောက်သွားမည်။ ဤအခန်းကို သင်ဖန်တီးခဲ့သဖြင့် ၎င်း၏လင့်ခ်က မည်သူ့ကိုမျှ ဝင်ခွင့်မပေးတော့ပါ။';
 
   @override
   String get groupInfoLeave => 'ထွက်ရန်';
@@ -2914,8 +2700,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String groupInfo1Member(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -2970,22 +2755,19 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage =>
-      'အသုံးပြုသူအမည် ဖျက်ပြီး · စာမျက်နှာ မရှိတော့';
+  String get handleHandleDeletedThePage => 'အသုံးပြုသူအမည် ဖျက်ပြီး · စာမျက်နှာ မရှိတော့';
 
   @override
   String get handlePublicHandle => 'အများမြင် အသုံးပြုသူအမည်';
 
   @override
-  String get handleOptionalYourThreeWords =>
-      'မဖြစ်မနေ မဟုတ်ပါ။ သင့်စကားလုံးသုံးလုံးက မည်သို့ပင်ဖြစ်စေ ဆက်အလုပ်လုပ်မည်။';
+  String get handleOptionalYourThreeWords => 'မဖြစ်မနေ မဟုတ်ပါ။ သင့်စကားလုံးသုံးလုံးက မည်သို့ပင်ဖြစ်စေ ဆက်အလုပ်လုပ်မည်။';
 
   @override
   String get handleHintName => 'name';
 
   @override
-  String get handleALineAboutYou =>
-      'သင့်အကြောင်း စာတစ်ကြောင်း · မဖြစ်မနေ မဟုတ်';
+  String get handleALineAboutYou => 'သင့်အကြောင်း စာတစ်ကြောင်း · မဖြစ်မနေ မဟုတ်';
 
   @override
   String get handleClaiming => 'ယူနေသည်…';
@@ -2994,8 +2776,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleClaimThisHandle => 'ဤအသုံးပြုသူအမည်ကို ယူရန်';
 
   @override
-  String get handleAnyoneWithThisLink =>
-      'ဤလင့်ခ်ရှိသူ မည်သူမဆို သင်နှင့် ကိုယ်ရေးကိုယ်တာချတ် စတင်နိုင်သည်။ ၎င်းတွင် သင့်ဖိတ်ကြားချက်မှလွဲ၍ ဘာမျှမပါ။';
+  String get handleAnyoneWithThisLink => 'ဤလင့်ခ်ရှိသူ မည်သူမဆို သင်နှင့် ကိုယ်ရေးကိုယ်တာချတ် စတင်နိုင်သည်။ ၎င်းတွင် သင့်ဖိတ်ကြားချက်မှလွဲ၍ ဘာမျှမပါ။';
 
   @override
   String get handleLinkCopied => 'လင့်ခ် ကူးယူပြီး';
@@ -3009,8 +2790,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get handleDeleteLine =>
-      'သင့်အများမြင်စာမျက်နှာ ပျောက်သွားပြီး မည်သူမဆို ထိုအမည်ကို ယူနိုင်မည်။ ရှိပြီးသား ချတ်များ ယခုအတိုင်း ရှိနေမည်။';
+  String get handleDeleteLine => 'သင့်အများမြင်စာမျက်နှာ ပျောက်သွားပြီး မည်သူမဆို ထိုအမည်ကို ယူနိုင်မည်။ ရှိပြီးသား ချတ်များ ယခုအတိုင်း ရှိနေမည်။';
 
   @override
   String get handleDeleteYes => 'အသုံးပြုသူအမည် ဖျက်ရန်';
@@ -3034,8 +2814,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleWhatAHandleDoes => 'အသုံးပြုသူအမည်က ဘာလုပ်သလဲ';
 
   @override
-  String get handleAnyoneWhoKnowsIt =>
-      '၎င်းကိုသိသူ မည်သူမဆို သင့်ထံ မက်ဆေ့ချ်ပို့ခွင့် တောင်းနိုင်သည်။ စာမျက်နှာတွင် သင့်ဖိတ်ကြားချက်နှင့် သင်ရေးသော စာကြောင်းသာ ပါပြီး မည်သူဖတ်သည်ကို မှတ်တမ်းမထားပါ။ အချိန်မရွေး ဖျက်နိုင်သည်။';
+  String get handleAnyoneWhoKnowsIt => '၎င်းကိုသိသူ မည်သူမဆို သင့်ထံ မက်ဆေ့ချ်ပို့ခွင့် တောင်းနိုင်သည်။ စာမျက်နှာတွင် သင့်ဖိတ်ကြားချက်နှင့် သင်ရေးသော စာကြောင်းသာ ပါပြီး မည်သူဖတ်သည်ကို မှတ်တမ်းမထားပါ။ အချိန်မရွေး ဖျက်နိုင်သည်။';
 
   @override
   String handleIsNotYoursOn(Object handle) {
@@ -3082,8 +2861,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String homeHours(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3096,8 +2874,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String homeMinutes(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3129,12 +2906,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeKryfoWillCheckIn => 'Kryfo က 15 မိနစ်တိုင်း စစ်မည်';
 
   @override
-  String get homeYourPhoneKeepsStopping =>
-      'သင့်ဖုန်းက Kryfo ကို ထပ်ခါထပ်ခါ ရပ်နေသည်';
+  String get homeYourPhoneKeepsStopping => 'သင့်ဖုန်းက Kryfo ကို ထပ်ခါထပ်ခါ ရပ်နေသည်';
 
   @override
-  String get homeItHasClosedKryfo =>
-      'ယနေ့ Kryfo ကို သုံးကြိမ် ပိတ်ခဲ့သဖြင့် မက်ဆေ့ချ်များ နောက်ကျခဲ့ သို့မဟုတ် စောင့်ခဲ့ရသည်။ အချိန်အလိုက်စစ်ခြင်းက ထိုအခြေအနေကို ကျော်နိုင်သည်: Kryfo က အမြဲချိတ်ဆက်ထားမည့်အစား 15 မိနစ်တိုင်း နိုးမည်။';
+  String get homeItHasClosedKryfo => 'ယနေ့ Kryfo ကို သုံးကြိမ် ပိတ်ခဲ့သဖြင့် မက်ဆေ့ချ်များ နောက်ကျခဲ့ သို့မဟုတ် စောင့်ခဲ့ရသည်။ အချိန်အလိုက်စစ်ခြင်းက ထိုအခြေအနေကို ကျော်နိုင်သည်: Kryfo က အမြဲချိတ်ဆက်ထားမည့်အစား 15 မိနစ်တိုင်း နိုးမည်။';
 
   @override
   String get homeSwitchToCheckIns => 'အချိန်အလိုက်စစ်ခြင်းသို့ ပြောင်းရန်';
@@ -3146,12 +2921,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeNotificationsAreOff => 'အသိပေးချက်များ ပိတ်ထားသည်';
 
   @override
-  String get homeAndroidIsBlockingThem =>
-      'Android က ၎င်းတို့ကို ပိတ်ထားသဖြင့် Kryfo ပိတ်ထားစဉ် သင့်ထံ ဘာမျှ မရောက်ပါ။ ဖွင့်လိုက်လျှင် မက်ဆေ့ချ်များ ရောက်လာဆဲ ဖြစ်သည်။';
+  String get homeAndroidIsBlockingThem => 'Android က ၎င်းတို့ကို ပိတ်ထားသဖြင့် Kryfo ပိတ်ထားစဉ် သင့်ထံ ဘာမျှ မရောက်ပါ။ ဖွင့်လိုက်လျှင် မက်ဆေ့ချ်များ ရောက်လာဆဲ ဖြစ်သည်။';
 
   @override
-  String get homeCouldnTOpenIt =>
-      'ဖွင့်၍မရပါ။ ဖုန်းဆက်တင်များတွင် Kryfo ကို ရှာပါ';
+  String get homeCouldnTOpenIt => 'ဖွင့်၍မရပါ။ ဖုန်းဆက်တင်များတွင် Kryfo ကို ရှာပါ';
 
   @override
   String get homeTurnThemOn => 'ဖွင့်ရန်';
@@ -3163,8 +2936,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeKeepWaiting => 'ဆက်စောင့်ရန်';
 
   @override
-  String get homeFirstRunBridgeHint =>
-      'ချိတ်ဆက်နေဆဲလား? VPN ဖြင့် တစ်ကြိမ် ချိတ်ဆက်ပါ၊ သို့မဟုတ် တံတားများ ကူးထည့်ပါ။';
+  String get homeFirstRunBridgeHint => 'ချိတ်ဆက်နေဆဲလား? VPN ဖြင့် တစ်ကြိမ် ချိတ်ဆက်ပါ၊ သို့မဟုတ် တံတားများ ကူးထည့်ပါ။';
 
   @override
   String get homeOffline => 'အော့ဖ်လိုင်း';
@@ -3177,8 +2949,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String homeWaitingSendsWhenYou(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3193,12 +2964,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeNoKryfosYet => 'သင့်ချတ်များ ဤနေရာတွင် ပေါ်လာပါမည်';
 
   @override
-  String get homeScanTheirCodeSend =>
-      'သူတို့၏ကုဒ်ကို စကင်ဖတ်ပါ၊ လင့်ခ်ပို့ပါ၊ သို့မဟုတ် သူတို့ပေးသော @အသုံးပြုသူအမည်ကို ရိုက်ပါ။';
+  String get homeScanTheirCodeSend => 'သူတို့၏ကုဒ်ကို စကင်ဖတ်ပါ၊ လင့်ခ်ပို့ပါ၊ သို့မဟုတ် သူတို့ပေးသော @အသုံးပြုသူအမည်ကို ရိုက်ပါ။';
 
   @override
-  String get homeScanTheirCodeSendDesk =>
-      'သူတို့ထံ လင့်ခ်ပို့ပါ၊ သို့မဟုတ် သူတို့ပေးသော @အသုံးပြုသူအမည်ကို ရိုက်ပါ။';
+  String get homeScanTheirCodeSendDesk => 'သူတို့ထံ လင့်ခ်ပို့ပါ၊ သို့မဟုတ် သူတို့ပေးသော @အသုံးပြုသူအမည်ကို ရိုက်ပါ။';
 
   @override
   String get homeAddSomeone => 'တစ်ဦးကို ထည့်ရန်';
@@ -3208,8 +2977,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String home1Chat(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3239,8 +3007,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String homeMembers(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3267,12 +3034,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeDeleteChat => 'ချတ် ဖျက်ရန်';
 
   @override
-  String get homeMessagesAndContactGone =>
-      'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤဖုန်းမှ ပျောက်မည်';
+  String get homeMessagesAndContactGone => 'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤဖုန်းမှ ပျောက်မည်';
 
   @override
-  String get homeMessagesAndContactGoneDesk =>
-      'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤကွန်ပျူတာမှ ပျောက်မည်';
+  String get homeMessagesAndContactGoneDesk => 'မက်ဆေ့ချ်များနှင့် အဆက်အသွယ်၊ ဤကွန်ပျူတာမှ ပျောက်မည်';
 
   @override
   String get homeDeleteThisChat => 'ဤချတ်ကို ဖျက်မလား?';
@@ -3337,8 +3102,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String home1PersonWantsTo(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3365,8 +3129,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get introduceCouldNotReachEither =>
-      'နှစ်ဦးစလုံးထံ မရောက်နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ';
+  String get introduceCouldNotReachEither => 'နှစ်ဦးစလုံးထံ မရောက်နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ';
 
   @override
   String introduceIntroduceTo(Object peerName) {
@@ -3374,26 +3137,19 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get introduceBothOfThemGet =>
-      'နှစ်ဦးစလုံး တစ်ဦး၏ကတ်ကို တစ်ဦး ရသည်။ တစ်ဦးအတွက် သင်ပေးထားသော အမည်ကို ကျန်တစ်ဦး မမြင်ရပါ။';
+  String get introduceBothOfThemGet => 'နှစ်ဦးစလုံး တစ်ဦး၏ကတ်ကို တစ်ဦး ရသည်။ တစ်ဦးအတွက် သင်ပေးထားသော အမည်ကို ကျန်တစ်ဦး မမြင်ရပါ။';
 
   @override
-  String get introduceNoOneElseTo =>
-      'မိတ်ဆက်ပေးရန် အခြားသူ မရှိသေးပါ။ အဆက်အသွယ် နောက်တစ်ဦး အရင်ထည့်ပါ။';
+  String get introduceNoOneElseTo => 'မိတ်ဆက်ပေးရန် အခြားသူ မရှိသေးပါ။ အဆက်အသွယ် နောက်တစ်ဦး အရင်ထည့်ပါ။';
 
   @override
-  String get introduceANoteLikeMy =>
-      'မှတ်စု၊ ဥပမာ “ကျွန်ုပ်၏ ဝမ်းကွဲ” (မဖြစ်မနေ မဟုတ်)';
+  String get introduceANoteLikeMy => 'မှတ်စု၊ ဥပမာ “ကျွန်ုပ်၏ ဝမ်းကွဲ” (မဖြစ်မနေ မဟုတ်)';
 
   @override
   String introduceOfIntroductionsLeftThis(int max, int left) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String maxString = maxNumberFormat.format(max);
-    final intl.NumberFormat leftNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat leftNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String leftString = leftNumberFormat.format(left);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3416,12 +3172,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get keyVerificationSafetyNumber => 'လုံခြုံရေးနံပါတ်';
 
   @override
-  String get keyVerificationNewNumber =>
-      'ဤစခရင် ဖွင့်ထားစဉ် သူတို့၏ လုံခြုံရေးကုဒ် ပြောင်းသွားသည်။ ဤသည်မှာ နံပါတ်အသစ်: ထပ်တိုက်ဆိုင်စစ်ပါ။';
+  String get keyVerificationNewNumber => 'ဤစခရင် ဖွင့်ထားစဉ် သူတို့၏ လုံခြုံရေးကုဒ် ပြောင်းသွားသည်။ ဤသည်မှာ နံပါတ်အသစ်: ထပ်တိုက်ဆိုင်စစ်ပါ။';
 
   @override
-  String get keyVerificationKeyMoved =>
-      'သူတို့၏ လုံခြုံရေးကုဒ် ယခုလေးတင် ပြောင်းသွားသည်။ နံပါတ်အသစ်ကို တိုက်ဆိုင်စစ်ပါ။';
+  String get keyVerificationKeyMoved => 'သူတို့၏ လုံခြုံရေးကုဒ် ယခုလေးတင် ပြောင်းသွားသည်။ နံပါတ်အသစ်ကို တိုက်ဆိုင်စစ်ပါ။';
 
   @override
   String keyVerificationNoKeyYet(Object peerName) {
@@ -3439,8 +3193,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get keyVerificationOtherChannel =>
-      'စာဖြင့် တိုက်ဆိုင်စစ်လည်း ရသည်: Kryfo မဟုတ်သော လမ်းကြောင်းဖြင့် ပို့ပါ၊ ဥပမာ အီးမေးလ် သို့မဟုတ် အခြားမက်ဆင်ဂျာ။';
+  String get keyVerificationOtherChannel => 'စာဖြင့် တိုက်ဆိုင်စစ်လည်း ရသည်: Kryfo မဟုတ်သော လမ်းကြောင်းဖြင့် ပို့ပါ၊ ဥပမာ အီးမေးလ် သို့မဟုတ် အခြားမက်ဆင်ဂျာ။';
 
   @override
   String get keyVerificationVerified => 'အတည်ပြုပြီး';
@@ -3455,8 +3208,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lockFileThisFileIsDamaged => 'ဤဖိုင် ပျက်စီးနေသည်။';
 
   @override
-  String get lockFileThisFileWasLocked =>
-      'ဤဖိုင်ကို စကားဝှက်ဖြင့်မဟုတ်ဘဲ သော့ဖြင့် သော့ခတ်ထားသည်။';
+  String get lockFileThisFileWasLocked => 'ဤဖိုင်ကို စကားဝှက်ဖြင့်မဟုတ်ဘဲ သော့ဖြင့် သော့ခတ်ထားသည်။';
 
   @override
   String get lockFileThisIsNotA => 'ဤသည်မှာ သော့ခတ်ထားသော ဖိုင် မဟုတ်ပါ။';
@@ -3471,39 +3223,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lockFileItNeedsAPassword => 'စကားဝှက် လိုသည်။';
 
   @override
-  String get lockFileKryfoCouldNotRead =>
-      'Kryfo က ဖိုင်ကို မဖတ်နိုင် မရေးနိုင်ပါ။';
+  String get lockFileKryfoCouldNotRead => 'Kryfo က ဖိုင်ကို မဖတ်နိုင် မရေးနိုင်ပါ။';
 
   @override
-  String get lockFileCheckCapitalsAndSpaces =>
-      'စာလုံးကြီးနှင့် space များကို စစ်ပါ။ မည်သူမျှ ပြန်သတ်မှတ်ပေး၍မရပါ။';
+  String get lockFileCheckCapitalsAndSpaces => 'စာလုံးကြီးနှင့် space များကို စစ်ပါ။ မည်သူမျှ ပြန်သတ်မှတ်ပေး၍မရပါ။';
 
   @override
-  String get lockFileItMayHaveBeen =>
-      'လမ်းတွင် ပြတ်သွားခြင်း ဖြစ်နိုင်သည်။ ထပ်ပို့ခိုင်းပါ။ ဘာမျှ မသိမ်းရပါ။';
+  String get lockFileItMayHaveBeen => 'လမ်းတွင် ပြတ်သွားခြင်း ဖြစ်နိုင်သည်။ ထပ်ပို့ခိုင်းပါ။ ဘာမျှ မသိမ်းရပါ။';
 
   @override
-  String get lockFileItOpensWithThe =>
-      '၎င်းကို ရည်ရွယ်သူ၏ သော့ဖိုင်ဖြင့် ကွန်ပျူတာရှိ age tool တွင် ဖွင့်ရသည်။ Kryfo သည် စကားဝှက်အမျိုးအစားကို ဖွင့်သည်။';
+  String get lockFileItOpensWithThe => '၎င်းကို ရည်ရွယ်သူ၏ သော့ဖိုင်ဖြင့် ကွန်ပျူတာရှိ age tool တွင် ဖွင့်ရသည်။ Kryfo သည် စကားဝှက်အမျိုးအစားကို ဖွင့်သည်။';
 
   @override
-  String get lockFileKryfoOpensFilesLocked =>
-      'Kryfo သည် age ဖြင့် သော့ခတ်ထားသော ဖိုင်များကို ဖွင့်သည်။ ၎င်းတို့ အများအားဖြင့် .age ဖြင့် အဆုံးသတ်သည်။';
+  String get lockFileKryfoOpensFilesLocked => 'Kryfo သည် age ဖြင့် သော့ခတ်ထားသော ဖိုင်များကို ဖွင့်သည်။ ၎င်းတို့ အများအားဖြင့် .age ဖြင့် အဆုံးသတ်သည်။';
 
   @override
-  String get lockFileCloseAFewApps =>
-      'အက်ပ်အချို့ ပိတ်ပြီး ထပ်ကြိုးစားပါ။ စကားဝှက်စစ်ဆေးမှုသည် ခဏတာ megabyte ရာချီ လိုသည်။';
+  String get lockFileCloseAFewApps => 'အက်ပ်အချို့ ပိတ်ပြီး ထပ်ကြိုးစားပါ။ စကားဝှက်စစ်ဆေးမှုသည် ခဏတာ megabyte ရာချီ လိုသည်။';
 
   @override
   String get lockFileNothingWasSaved => 'ဘာမျှ မသိမ်းရပါ။';
 
   @override
-  String get lockFileTypeOneOrLet =>
-      'ကိုယ်တိုင် ရိုက်ပါ၊ သို့မဟုတ် Kryfo ကို စကားလုံးလေးလုံး အကြံပြုခိုင်းပါ။';
+  String get lockFileTypeOneOrLet => 'ကိုယ်တိုင် ရိုက်ပါ၊ သို့မဟုတ် Kryfo ကို စကားလုံးလေးလုံး အကြံပြုခိုင်းပါ။';
 
   @override
-  String get lockFileTheAppThatHolds =>
-      '၎င်းကို ကိုင်ထားသော အက်ပ်က ပြန်ယူသွားခြင်း ဖြစ်နိုင်သည်။ ထပ်ရွေးပါ။';
+  String get lockFileTheAppThatHolds => '၎င်းကို ကိုင်ထားသော အက်ပ်က ပြန်ယူသွားခြင်း ဖြစ်နိုင်သည်။ ထပ်ရွေးပါ။';
 
   @override
   String get lockFileHidePassword => 'စကားဝှက် ဖုံးရန်';
@@ -3523,19 +3267,16 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get lockFileEverythingStaysOnThis =>
-      'အရာအားလုံး ဤဖုန်းပေါ်တွင်သာ ရှိသည်။';
+  String get lockFileEverythingStaysOnThis => 'အရာအားလုံး ဤဖုန်းပေါ်တွင်သာ ရှိသည်။';
 
   @override
-  String get lockFileEverythingStaysOnThisDesk =>
-      'အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
+  String get lockFileEverythingStaysOnThisDesk => 'အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
 
   @override
   String get lockFileCouldNotMakeOne => 'ဖန်တီး၍မရပါ။ ကိုယ်တိုင် ရိုက်ပါ။';
 
   @override
-  String get lockFileWriteItDownBefore =>
-      'ဖိုင်ကို သော့မခတ်မီ ၎င်းကို ချရေးထားပါ';
+  String get lockFileWriteItDownBefore => 'ဖိုင်ကို သော့မခတ်မီ ၎င်းကို ချရေးထားပါ';
 
   @override
   String get lockFileNoAppOnThis => 'ဤဖုန်းရှိ မည်သည့်အက်ပ်မျှ ဖိုင်ကို မယူပါ။';
@@ -3544,8 +3285,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get linkNoAppOpens => 'ဤဖုန်းရှိ မည်သည့်အက်ပ်မျှ ဤလင့်ခ်ကို မဖွင့်ပါ။';
 
   @override
-  String get linkNoAppOpensDesk =>
-      'ဤကွန်ပျူတာရှိ မည်သည့်အက်ပ်မျှ ဤလင့်ခ်ကို မဖွင့်ပါ။';
+  String get linkNoAppOpensDesk => 'ဤကွန်ပျူတာရှိ မည်သည့်အက်ပ်မျှ ဤလင့်ခ်ကို မဖွင့်ပါ။';
 
   @override
   String get placeStubLocation => 'တည်နေရာ';
@@ -3554,8 +3294,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lockFileSaved => 'သိမ်းပြီး';
 
   @override
-  String get lockFileCouldNotSaveIt =>
-      'ထိုနေရာတွင် သိမ်း၍မရပါ။ အခြားဖိုဒါ ရွေးကြည့်ပါ။';
+  String get lockFileCouldNotSaveIt => 'ထိုနေရာတွင် သိမ်း၍မရပါ။ အခြားဖိုဒါ ရွေးကြည့်ပါ။';
 
   @override
   String get lockFileLocked => 'သော့ခတ်ထားသည်';
@@ -3616,19 +3355,16 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get lockFileTheNameAloneCan =>
-      'အမည်တစ်ခုတည်းကပင် အတွင်း၌ ဘာရှိသည်ကို ပြောနိုင်သည်။';
+  String get lockFileTheNameAloneCan => 'အမည်တစ်ခုတည်းကပင် အတွင်း၌ ဘာရှိသည်ကို ပြောနိုင်သည်။';
 
   @override
-  String get lockFileAnyoneWithThePassword =>
-      'စကားဝှက်ရှိသူ မည်သူမဆို Kryfo တွင် သို့မဟုတ် အခမဲ့ tool age ပါသော မည်သည့်ကွန်ပျူတာတွင်မဆို ဖွင့်နိုင်သည်။ မေ့သွားလျှင် ဖိုင် အပြီးပျောက်သွားမည်။ မည်သူမျှ ပြန်သတ်မှတ်ပေး၍မရပါ။';
+  String get lockFileAnyoneWithThePassword => 'စကားဝှက်ရှိသူ မည်သူမဆို Kryfo တွင် သို့မဟုတ် အခမဲ့ tool age ပါသော မည်သည့်ကွန်ပျူတာတွင်မဆို ဖွင့်နိုင်သည်။ မေ့သွားလျှင် ဖိုင် အပြီးပျောက်သွားမည်။ မည်သူမျှ ပြန်သတ်မှတ်ပေး၍မရပါ။';
 
   @override
   String get lockFileLocked2 => 'သော့ခတ်ပြီး။';
 
   @override
-  String get lockFileOnlyThePasswordOpens =>
-      'စကားဝှက်သာ ၎င်းကို ဖွင့်နိုင်သည်။';
+  String get lockFileOnlyThePasswordOpens => 'စကားဝှက်သာ ၎င်းကို ဖွင့်နိုင်သည်။';
 
   @override
   String lockFileSafeToEmailOr(Object prettySize) {
@@ -3636,12 +3372,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get lockFileNoKryfoOnThe =>
-      'တစ်ဖက်တွင် Kryfo မရှိဘူးလား? ကွန်ပျူတာတွင်:';
+  String get lockFileNoKryfoOnThe => 'တစ်ဖက်တွင် Kryfo မရှိဘူးလား? ကွန်ပျူတာတွင်:';
 
   @override
-  String get lockFileItAsksForThe =>
-      '၎င်းက စကားဝှက်ကို တောင်းမည်။ age ကို age-encryption.org တွင် အခမဲ့ရနိုင်သည်';
+  String get lockFileItAsksForThe => '၎င်းက စကားဝှက်ကို တောင်းမည်။ age ကို age-encryption.org တွင် အခမဲ့ရနိုင်သည်';
 
   @override
   String lockTooManyTriesS(Object lockState) {
@@ -3661,8 +3395,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lockSetupUnlockWithFingerprint => 'လက်ဗွေဖြင့် သော့ဖွင့်မလား?';
 
   @override
-  String get lockSetupThePinStillWorks =>
-      'PIN ကို အချိန်မရွေး သုံးနိုင်ဆဲ။ ဤနည်းက ပိုမြန်ရုံသာ။';
+  String get lockSetupThePinStillWorks => 'PIN ကို အချိန်မရွေး သုံးနိုင်ဆဲ။ ဤနည်းက ပိုမြန်ရုံသာ။';
 
   @override
   String get lockSetupUseFingerprint => 'လက်ဗွေ သုံးရန်';
@@ -3686,8 +3419,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lockSetupTheSameFourDigits => 'ဂဏန်းများကို ထပ်ရိုက်ပါ';
 
   @override
-  String get lockSetupFourDigitsAnythingYou =>
-      'ဂဏန်း လေးလုံး သို့မဟုတ် ထို့ထက်ပို၊ သင်မှတ်မိမည့် အရာ';
+  String get lockSetupFourDigitsAnythingYou => 'ဂဏန်း လေးလုံး သို့မဟုတ် ထို့ထက်ပို၊ သင်မှတ်မိမည့် အရာ';
 
   @override
   String get modesFast => 'အမြန်';
@@ -3711,8 +3443,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get movedWipeThisPhoneDesk => 'ဤကွန်ပျူတာမှ Kryfo ကို အပြီးဖျက်မလား?';
 
   @override
-  String get movedEverythingKryfoHoldsHere =>
-      'Kryfo ဤနေရာတွင် ကိုင်ထားသမျှ ပျောက်မည်: မက်ဆေ့ချ်များ၊ အဆက်အသွယ်များ၊ သော့များ။ အခြားစက်က အားလုံးကို ဆက်ထားသည်။ ပြန်ပြင်၍မရပါ။';
+  String get movedEverythingKryfoHoldsHere => 'Kryfo ဤနေရာတွင် ကိုင်ထားသမျှ ပျောက်မည်: မက်ဆေ့ချ်များ၊ အဆက်အသွယ်များ၊ သော့များ။ အခြားစက်က အားလုံးကို ဆက်ထားသည်။ ပြန်ပြင်၍မရပါ။';
 
   @override
   String get movedWipeIt => 'အပြီးဖျက်ရန်';
@@ -3721,8 +3452,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get movedNotMovingAfterAll => 'မရွှေ့တော့ဘူးလား?';
 
   @override
-  String get movedOnlyDoThisIf =>
-      'အရန်ကို မည်သည့်နေရာတွင်မျှ မတင်သွင်းခဲ့မှသာ ဤသို့ပြုပါ။ တင်သွင်းခဲ့လျှင် ယခု စက်နှစ်ခုတွင် ကိုယ်ပိုင်အမှတ်အသားတစ်ခုတည်း ရှိနေပြီး နှစ်ခုစလုံးတွင် မက်ဆေ့ချ်များ ပျောက်လာမည်။';
+  String get movedOnlyDoThisIf => 'အရန်ကို မည်သည့်နေရာတွင်မျှ မတင်သွင်းခဲ့မှသာ ဤသို့ပြုပါ။ တင်သွင်းခဲ့လျှင် ယခု စက်နှစ်ခုတွင် ကိုယ်ပိုင်အမှတ်အသားတစ်ခုတည်း ရှိနေပြီး နှစ်ခုစလုံးတွင် မက်ဆေ့ချ်များ ပျောက်လာမည်။';
 
   @override
   String get movedIMStayingHere => 'ဤနေရာတွင် ဆက်နေမည်';
@@ -3769,12 +3499,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get movedIMNotMoving => 'မရွှေ့တော့ပါ';
 
   @override
-  String get myKryfoAHandleIs3 =>
-      'အသုံးပြုသူအမည်သည် အက္ခရာ၊ ဂဏန်း သို့မဟုတ် _ 3 မှ 20 လုံး ဖြစ်သည်';
+  String get myKryfoAHandleIs3 => 'အသုံးပြုသူအမည်သည် အက္ခရာ၊ ဂဏန်း သို့မဟုတ် _ 3 မှ 20 လုံး ဖြစ်သည်';
 
   @override
-  String get myKryfoInviteCopiedClearsIn =>
-      'ဖိတ်ကြားချက် ကူးယူပြီး · 60 စက္ကန့်အတွင်း ရှင်းမည်';
+  String get myKryfoInviteCopiedClearsIn => 'ဖိတ်ကြားချက် ကူးယူပြီး · 60 စက္ကန့်အတွင်း ရှင်းမည်';
 
   @override
   String get myKryfoAddMeOnKryfo2 => 'Kryfo တွင် ကျွန်ုပ်ကို ထည့်ပါ';
@@ -3783,12 +3511,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get myKryfoAddSomeone => 'တစ်ဦးကို ထည့်ရန်';
 
   @override
-  String get myKryfoKryfoDoesnTScan =>
-      'Kryfo သည် သင့်အဆက်အသွယ်များကို မစကင်ပါ၊ ၎င်းမှာ အဓိကအချက်ဖြစ်သည်။';
+  String get myKryfoKryfoDoesnTScan => 'Kryfo သည် သင့်အဆက်အသွယ်များကို မစကင်ပါ၊ ၎င်းမှာ အဓိကအချက်ဖြစ်သည်။';
 
   @override
-  String get myKryfoIfThisLinkEnds =>
-      'ဤလင့်ခ်သည် သင်မရည်ရွယ်သော နေရာသို့ ရောက်သွားလျှင် ဆက်တင်များတွင် ပြန်သတ်မှတ်ပါ။ ထိုအခါ ၎င်းရှိသူတိုင်း အသစ်လိုမည်။';
+  String get myKryfoIfThisLinkEnds => 'ဤလင့်ခ်သည် သင်မရည်ရွယ်သော နေရာသို့ ရောက်သွားလျှင် ဆက်တင်များတွင် ပြန်သတ်မှတ်ပါ။ ထိုအခါ ၎င်းရှိသူတိုင်း အသစ်လိုမည်။';
 
   @override
   String get myKryfoWayQr => 'QR ကုဒ် ပြရန်';
@@ -3824,19 +3550,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get myKryfoMakeACode => 'ကုဒ် ဖန်တီးရန်';
 
   @override
-  String get myKryfoAlreadyShareAFriend =>
-      'Kryfo တွင် နှစ်ဦးစလုံးသိသော မိတ်ဆွေ ရှိပြီလား? သူတို့က ၎င်းတို့၏ချတ်မှ သင်တို့နှစ်ဦးကို မိတ်ဆက်ပေးနိုင်ပြီး တောင်းဆိုချက် မလိုတော့ပါ။';
+  String get myKryfoAlreadyShareAFriend => 'Kryfo တွင် နှစ်ဦးစလုံးသိသော မိတ်ဆွေ ရှိပြီလား? သူတို့က ၎င်းတို့၏ချတ်မှ သင်တို့နှစ်ဦးကို မိတ်ဆက်ပေးနိုင်ပြီး တောင်းဆိုချက် မလိုတော့ပါ။';
 
   @override
   String get myKryfoHandleCopied => 'အသုံးပြုသူအမည် ကူးယူပြီး';
 
   @override
-  String get myKryfoPointYourPhonesAt =>
-      'ဖုန်းများကို အချင်းချင်း ချိန်ပါ။ ဘာမျှ server မှတစ်ဆင့် မသွားပါ။';
+  String get myKryfoPointYourPhonesAt => 'ဖုန်းများကို အချင်းချင်း ချိန်ပါ။ ဘာမျှ server မှတစ်ဆင့် မသွားပါ။';
 
   @override
-  String get myKryfoPointYourPhonesAtDesk =>
-      'သူတို့၏ဖုန်းဖြင့် ဤကုဒ်ကို စကင်ဖတ်ပါ။ ဘာမျှ server မှတစ်ဆင့် မသွားပါ။';
+  String get myKryfoPointYourPhonesAtDesk => 'သူတို့၏ဖုန်းဖြင့် ဤကုဒ်ကို စကင်ဖတ်ပါ။ ဘာမျှ server မှတစ်ဆင့် မသွားပါ။';
 
   @override
   String get myKryfoScanTheirsInstead => 'သူတို့ဟာကို စကင်ဖတ်ရန်';
@@ -3845,12 +3568,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get myKryfoTheyReadYouA => 'သူတို့က ကုဒ်ကို ဖတ်ပြသည်';
 
   @override
-  String get myKryfoYourLinkAppearsOnce =>
-      'ချိတ်ဆက်ပြီးသည်နှင့် သင့်လင့်ခ် ပေါ်မည်';
+  String get myKryfoYourLinkAppearsOnce => 'ချိတ်ဆက်ပြီးသည်နှင့် သင့်လင့်ခ် ပေါ်မည်';
 
   @override
-  String get myKryfoTheLinkCarriesYour =>
-      'လင့်ခ်တွင် သင့်စကားလုံးသုံးလုံး၊ သင့်လိပ်စာနှင့် ချတ်စတင်ရန် သော့များ ပါသည်။ ဆက်တင်များတွင် ပြန်မသတ်မှတ်မချင်း အလုပ်လုပ်သည်။';
+  String get myKryfoTheLinkCarriesYour => 'လင့်ခ်တွင် သင့်စကားလုံးသုံးလုံး၊ သင့်လိပ်စာနှင့် ချတ်စတင်ရန် သော့များ ပါသည်။ ဆက်တင်များတွင် ပြန်မသတ်မှတ်မချင်း အလုပ်လုပ်သည်။';
 
   @override
   String get myKryfoSendTheLink => 'လင့်ခ်ပို့ရန်';
@@ -3868,8 +3589,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get myKryfoContactFile => 'အဆက်အသွယ်ဖိုင်';
 
   @override
-  String get myKryfoTheLookupAsksFor =>
-      'ရှာဖွေမှုသည် ထိုအမည်တစ်ခုကိုသာ ပို့ပြီး သင့်အကြောင်း ဘာမျှမပို့ပါ။ သူတို့ထံ သင့်ပထမမက်ဆေ့ချ်သည် တောင်းဆိုချက်အဖြစ် ရောက်ဆဲ။';
+  String get myKryfoTheLookupAsksFor => 'ရှာဖွေမှုသည် ထိုအမည်တစ်ခုကိုသာ ပို့ပြီး သင့်အကြောင်း ဘာမျှမပို့ပါ။ သူတို့ထံ သင့်ပထမမက်ဆေ့ချ်သည် တောင်းဆိုချက်အဖြစ် ရောက်ဆဲ။';
 
   @override
   String get myKryfoLooking => 'ရှာနေသည်…';
@@ -3878,19 +3598,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get myKryfoFindThem => 'သူတို့ကို ရှာရန်';
 
   @override
-  String get myKryfoYourAddressAppearsOnce =>
-      'ချိတ်ဆက်ပြီးသည်နှင့် သင့်လိပ်စာ ပေါ်မည်';
+  String get myKryfoYourAddressAppearsOnce => 'ချိတ်ဆက်ပြီးသည်နှင့် သင့်လိပ်စာ ပေါ်မည်';
 
   @override
   String get myKryfoAPublicHandle => 'အများမြင် အသုံးပြုသူအမည်';
 
   @override
-  String get myKryfoPutItInA =>
-      'bio တွင် ထည့်ပါ။ ၎င်းကိုသိသူ မည်သူမဆို သင့်ကို ရှာနိုင်သည်။';
+  String get myKryfoPutItInA => 'bio တွင် ထည့်ပါ။ ၎င်းကိုသိသူ မည်သူမဆို သင့်ကို ရှာနိုင်သည်။';
 
   @override
-  String get myKryfoANamePeopleCan =>
-      'လူများ သင့်ကို ရှာနိုင်သော အမည်။ သင်မယူမချင်း ပိတ်ထားသည်။';
+  String get myKryfoANamePeopleCan => 'လူများ သင့်ကို ရှာနိုင်သော အမည်။ သင်မယူမချင်း ပိတ်ထားသည်။';
 
   @override
   String get newGroupCouldNotCreate => 'ဖန်တီး၍မရပါ';
@@ -3915,8 +3632,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String newGroupSelected(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -3928,16 +3644,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get newGroupAddAtLeastOne =>
-      'အဖွဲ့မဖန်တီးမီ အနည်းဆုံး အဆက်အသွယ်တစ်ဦး ထည့်ပါ။';
+  String get newGroupAddAtLeastOne => 'အဖွဲ့မဖန်တီးမီ အနည်းဆုံး အဆက်အသွယ်တစ်ဦး ထည့်ပါ။';
 
   @override
-  String get newGroupNeedsContacts =>
-      'အဖွဲ့များကို သင့်အဆက်အသွယ်များဖြင့် ဖန်တီးသည်';
+  String get newGroupNeedsContacts => 'အဖွဲ့များကို သင့်အဆက်အသွယ်များဖြင့် ဖန်တီးသည်';
 
   @override
-  String get newGroupAddSomeoneFirst =>
-      'တစ်ဦးကို အရင်ထည့်ပါ။ အခန်းအတွက် အဆက်အသွယ် မလိုပါ: ၎င်း၏လင့်ခ်ရှိသူ မည်သူမဆို ဝင်နိုင်သည်။';
+  String get newGroupAddSomeoneFirst => 'တစ်ဦးကို အရင်ထည့်ပါ။ အခန်းအတွက် အဆက်အသွယ် မလိုပါ: ၎င်း၏လင့်ခ်ရှိသူ မည်သူမဆို ဝင်နိုင်သည်။';
 
   @override
   String get notesDeleteThisNote => 'ဤမှတ်စုကို ဖျက်မလား?';
@@ -3958,8 +3671,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notesDeleteAllLine => 'ဤဖုန်းပေါ်ရှိ မှတ်စုတိုင်း အပြီးပျောက်မည်။';
 
   @override
-  String get notesDeleteAllLineDesk =>
-      'ဤကွန်ပျူတာပေါ်ရှိ မှတ်စုတိုင်း အပြီးပျောက်မည်။';
+  String get notesDeleteAllLineDesk => 'ဤကွန်ပျူတာပေါ်ရှိ မှတ်စုတိုင်း အပြီးပျောက်မည်။';
 
   @override
   String get notesDeleteAllYes => 'အားလုံး ဖျက်ရန်';
@@ -3992,12 +3704,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notesAQuietPlace => 'တိတ်ဆိတ်သော နေရာ';
 
   @override
-  String get notesJotAnythingDownIt =>
-      'ဘာမဆို ချရေးပါ။ ဤဖုန်းပေါ်တွင်သာ ရှိပြီး ဘယ်တော့မှ မထွက်ပါ။';
+  String get notesJotAnythingDownIt => 'ဘာမဆို ချရေးပါ။ ဤဖုန်းပေါ်တွင်သာ ရှိပြီး ဘယ်တော့မှ မထွက်ပါ။';
 
   @override
-  String get notesJotAnythingDownItDesk =>
-      'ဘာမဆို ချရေးပါ။ ဤကွန်ပျူတာပေါ်တွင်သာ ရှိပြီး ဘယ်တော့မှ မထွက်ပါ။';
+  String get notesJotAnythingDownItDesk => 'ဘာမဆို ချရေးပါ။ ဤကွန်ပျူတာပေါ်တွင်သာ ရှိပြီး ဘယ်တော့မှ မထွက်ပါ။';
 
   @override
   String get notesJotSomethingDown => 'တစ်ခုခု ချရေးပါ…';
@@ -4013,8 +3723,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String notesExportCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -4026,29 +3735,25 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get notesExportZip =>
-      'ဓာတ်ပုံများနှင့် အသံမှတ်စုများ ၎င်းတို့နှင့်အတူ zip တစ်ခုထဲ ပါမည်။';
+  String get notesExportZip => 'ဓာတ်ပုံများနှင့် အသံမှတ်စုများ ၎င်းတို့နှင့်အတူ zip တစ်ခုထဲ ပါမည်။';
 
   @override
   String get notesExportText => 'ရိုးရိုးစာသား';
 
   @override
-  String get notesExportTextLine =>
-      'မည်သည့်နေရာတွင်မဆို ဖွင့်နိုင်သော .txt ဖိုင်';
+  String get notesExportTextLine => 'မည်သည့်နေရာတွင်မဆို ဖွင့်နိုင်သော .txt ဖိုင်';
 
   @override
   String get notesExportMarkdown => 'Markdown';
 
   @override
-  String get notesExportMarkdownLine =>
-      'ခေါင်းစဉ်များပါသော .md ဖိုင်၊ မှတ်စုအက်ပ်များအတွက်';
+  String get notesExportMarkdownLine => 'ခေါင်းစဉ်များပါသော .md ဖိုင်၊ မှတ်စုအက်ပ်များအတွက်';
 
   @override
   String get notesExportLock => 'စကားဝှက်စာစုဖြင့် သော့ခတ်ရန်';
 
   @override
-  String get notesExportLockLine =>
-      'ကိရိယာများရှိ “သော့ခတ်ထားသော ဖိုင်ဖွင့်ရန်” ဖြင့်ဖွင့်ပါ၊ သို့မဟုတ် ကွန်ပျူတာတွင် age ဖြင့်';
+  String get notesExportLockLine => 'ကိရိယာများရှိ “သော့ခတ်ထားသော ဖိုင်ဖွင့်ရန်” ဖြင့်ဖွင့်ပါ၊ သို့မဟုတ် ကွန်ပျူတာတွင် age ဖြင့်';
 
   @override
   String get notesExportPlainTitle => 'စကားဝှက်စာစုမပါဘဲ ထုတ်ယူမလား?';
@@ -4063,20 +3768,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notesExportKeepLock => 'စကားဝှက်စာစု ထားရန်';
 
   @override
-  String get notesExportNotSaved =>
-      'မှတ်စုများ မသိမ်းရပါ။ ဖိုင် ဤနေရာတွင် ရှိနေဆဲ။';
+  String get notesExportNotSaved => 'မှတ်စုများ မသိမ်းရပါ။ ဖိုင် ဤနေရာတွင် ရှိနေဆဲ။';
 
   @override
-  String get notesExportGone =>
-      'Kryfo သော့ခတ်သွားစဉ် ဖိုင်ကို ရှင်းလိုက်သည်။ အသစ်ဖန်တီးရန် ထပ်ထုတ်ယူပါ။';
+  String get notesExportGone => 'Kryfo သော့ခတ်သွားစဉ် ဖိုင်ကို ရှင်းလိုက်သည်။ အသစ်ဖန်တီးရန် ထပ်ထုတ်ယူပါ။';
 
   @override
-  String get notesExportHoldsInstaller =>
-      'ဤထုတ်ယူမှုတွင် အက်ပ်ထည့်သွင်းဖိုင် ပါသဖြင့် မျှဝေ၍မရပါ။ ၎င်းအစား သင့်ဖုန်းတွင် သိမ်းပါ။';
+  String get notesExportHoldsInstaller => 'ဤထုတ်ယူမှုတွင် အက်ပ်ထည့်သွင်းဖိုင် ပါသဖြင့် မျှဝေ၍မရပါ။ ၎င်းအစား သင့်ဖုန်းတွင် သိမ်းပါ။';
 
   @override
-  String get notesExportHoldsInstallerDesk =>
-      'ဤထုတ်ယူမှုတွင် အက်ပ်ထည့်သွင်းဖိုင် ပါသဖြင့် မျှဝေ၍မရပါ။ ၎င်းအစား ဤကွန်ပျူတာတွင် သိမ်းပါ။';
+  String get notesExportHoldsInstallerDesk => 'ဤထုတ်ယူမှုတွင် အက်ပ်ထည့်သွင်းဖိုင် ပါသဖြင့် မျှဝေ၍မရပါ။ ၎င်းအစား ဤကွန်ပျူတာတွင် သိမ်းပါ။';
 
   @override
   String get notesExportSaved => 'မှတ်စုများ သိမ်းပြီး';
@@ -4087,15 +3788,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get notesExportSavedUnchecked =>
-      'မှတ်စုများ သိမ်းပြီး၊ သို့သော် Kryfo က မိတ္တူကို စစ်ဆေး၍မရပါ';
+  String get notesExportSavedUnchecked => 'မှတ်စုများ သိမ်းပြီး၊ သို့သော် Kryfo က မိတ္တူကို စစ်ဆေး၍မရပါ';
 
   @override
   String get notesExportFailed => 'မှတ်စုများ ထုတ်ယူ၍မရပါ။ ဘာမျှ မသိမ်းရပါ။';
 
   @override
-  String get notesExportTooLarge =>
-      'ထုတ်ယူရန် ကြီးလွန်းသည်။ ဓာတ်ပုံများနှင့် အသံမှတ်စုများ 4 GB သို့မဟုတ် ထို့ထက်ပို ရှိသည်။';
+  String get notesExportTooLarge => 'ထုတ်ယူရန် ကြီးလွန်းသည်။ ဓာတ်ပုံများနှင့် အသံမှတ်စုများ 4 GB သို့မဟုတ် ထို့ထက်ပို ရှိသည်။';
 
   @override
   String get notesExportSubject => 'Kryfo မှတ်စုများ';
@@ -4104,20 +3803,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingPrivateByDefault => 'မူလကတည်းက ကိုယ်ရေးကိုယ်တာ';
 
   @override
-  String get onboardingPrivateMessaging =>
-      'ကိုယ်ရေးကိုယ်တာ စာပို့ခြင်း၊\n*ဝှက်ထားသည့် အဖိုးအခ မပါ*။';
+  String get onboardingPrivateMessaging => 'ကိုယ်ရေးကိုယ်တာ စာပို့ခြင်း၊\n*ဝှက်ထားသည့် အဖိုးအခ မပါ*။';
 
   @override
-  String get onboardingYourNameIsThree =>
-      '*သင့်အမည်သည် စကားလုံးသုံးလုံး ဖြစ်သည်။*\nဖုန်းနံပါတ် မလို၊ အီးမေးလ် မလို၊ လိပ်စာစာအုပ် မလို။';
+  String get onboardingYourNameIsThree => '*သင့်အမည်သည် စကားလုံးသုံးလုံး ဖြစ်သည်။*\nဖုန်းနံပါတ် မလို၊ အီးမေးလ် မလို၊ လိပ်စာစာအုပ် မလို။';
 
   @override
-  String get onboardingNobodyGetsInUnless =>
-      '*သင်ခွင့်မပြုလျှင် မည်သူမျှ မဝင်နိုင်ပါ။*\nအများမြင် @name မရှိလျှင် မည်သူမျှ သင့်ကို ရှာမတွေ့နိုင်ပါ။\nသူစိမ်းများ တံခါးခေါက်ရုံသာ တတ်နိုင်သည်။';
+  String get onboardingNobodyGetsInUnless => '*သင်ခွင့်မပြုလျှင် မည်သူမျှ မဝင်နိုင်ပါ။*\nအများမြင် @name မရှိလျှင် မည်သူမျှ သင့်ကို ရှာမတွေ့နိုင်ပါ။\nသူစိမ်းများ တံခါးခေါက်ရုံသာ တတ်နိုင်သည်။';
 
   @override
-  String get onboardingTheFirstConnectionTakes =>
-      '*ပထမဆုံးချိတ်ဆက်မှု တစ်မိနစ် ကြာသည်။*\nKryfo က သီးသန့်လမ်းကြောင်းကို အရင်တည်ဆောက်သည်။ ထို့နောက် မြန်သည်။';
+  String get onboardingTheFirstConnectionTakes => '*ပထမဆုံးချိတ်ဆက်မှု တစ်မိနစ် ကြာသည်။*\nKryfo က သီးသန့်လမ်းကြောင်းကို အရင်တည်ဆောက်သည်။ ထို့နောက် မြန်သည်။';
 
   @override
   String get onboardingBegin => 'စတင်ရန်';
@@ -4132,12 +3827,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingYourKryfoId => 'သင့်အမည်';
 
   @override
-  String get onboardingGeneratedFromAKey =>
-      'ဤဖုန်းတစ်ခုတည်းသာ ကိုင်ထားသော သော့မှ ဖန်တီးသည်။\n*အခြားမည်သူ့တွင်မျှ ဤစကားလုံးများ မရှိပါ။*';
+  String get onboardingGeneratedFromAKey => 'ဤဖုန်းတစ်ခုတည်းသာ ကိုင်ထားသော သော့မှ ဖန်တီးသည်။\n*အခြားမည်သူ့တွင်မျှ ဤစကားလုံးများ မရှိပါ။*';
 
   @override
-  String get onboardingGeneratedFromAKeyDesk =>
-      'ဤကွန်ပျူတာတစ်ခုတည်းသာ ကိုင်ထားသော သော့မှ ဖန်တီးသည်။\n*အခြားမည်သူ့တွင်မျှ ဤစကားလုံးများ မရှိပါ။*';
+  String get onboardingGeneratedFromAKeyDesk => 'ဤကွန်ပျူတာတစ်ခုတည်းသာ ကိုင်ထားသော သော့မှ ဖန်တီးသည်။\n*အခြားမည်သူ့တွင်မျှ ဤစကားလုံးများ မရှိပါ။*';
 
   @override
   String get onboardingTryAnother => 'နောက်တစ်ခု ကြိုးစားရန်';
@@ -4152,24 +3845,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingContinue => 'ဆက်လုပ်ရန် →';
 
   @override
-  String get onboardingKryfoBuildsAPrivateRouteBefore =>
-      'Kryfo က ဘာမျှမပို့မီ သီးသန့်လမ်းကြောင်းကို တည်ဆောက်သည်။ သင် အော့ဖ်လိုင်းဖြစ်နေစဉ် မက်ဆေ့ချ်များ စောင့်ပြီး သင်ပြန်လာသောအခါ ရောက်မည်။';
+  String get onboardingKryfoBuildsAPrivateRouteBefore => 'Kryfo က ဘာမျှမပို့မီ သီးသန့်လမ်းကြောင်းကို တည်ဆောက်သည်။ သင် အော့ဖ်လိုင်းဖြစ်နေစဉ် မက်ဆေ့ချ်များ စောင့်ပြီး သင်ပြန်လာသောအခါ ရောက်မည်။';
 
   @override
-  String get onboardingYourIdentityLivesOn =>
-      'သင့်ကိုယ်ပိုင်အမှတ်အသားသည် ဤဖုန်းပေါ်တွင် ရှိသည်။\nအသင့်ဖြစ်လျှင် ဆက်တင်များတွင် အရန်သိမ်းပါ။';
+  String get onboardingYourIdentityLivesOn => 'သင့်ကိုယ်ပိုင်အမှတ်အသားသည် ဤဖုန်းပေါ်တွင် ရှိသည်။\nအသင့်ဖြစ်လျှင် ဆက်တင်များတွင် အရန်သိမ်းပါ။';
 
   @override
-  String get onboardingYourIdentityLivesOnDesk =>
-      'သင့်ကိုယ်ပိုင်အမှတ်အသားသည် ဤကွန်ပျူတာပေါ်တွင် ရှိသည်။\nအသင့်ဖြစ်လျှင် ဆက်တင်များတွင် အရန်သိမ်းပါ။';
+  String get onboardingYourIdentityLivesOnDesk => 'သင့်ကိုယ်ပိုင်အမှတ်အသားသည် ဤကွန်ပျူတာပေါ်တွင် ရှိသည်။\nအသင့်ဖြစ်လျှင် ဆက်တင်များတွင် အရန်သိမ်းပါ။';
 
   @override
-  String get onboardingSilentAndAtThe =>
-      'အသံမဲ့၊ အသိပေးချက်စာရင်း၏ အောက်ဆုံးတွင်';
+  String get onboardingSilentAndAtThe => 'အသံမဲ့၊ အသိပေးချက်စာရင်း၏ အောက်ဆုံးတွင်';
 
   @override
-  String get onboardingItNeverBuzzesTurn =>
-      '၎င်း ဘယ်တော့မှ မတုန်ခါပါ။\nပိတ်လျှင် Kryfo ကို သင်ဖွင့်သည်အထိ မက်ဆေ့ချ်များ စောင့်မည်။';
+  String get onboardingItNeverBuzzesTurn => '၎င်း ဘယ်တော့မှ မတုန်ခါပါ။\nပိတ်လျှင် Kryfo ကို သင်ဖွင့်သည်အထိ မက်ဆေ့ချ်များ စောင့်မည်။';
 
   @override
   String get onboardingGotIt => 'နားလည်ပြီ →';
@@ -4178,8 +3866,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingEveryWayToAdd => 'တစ်ဦးကို ထည့်နိုင်သော နည်းလမ်းအားလုံး';
 
   @override
-  String get onboardingShowYourCodeSend =>
-      'သင့်ကုဒ်ကို ပြပါ၊ လင့်ခ်မျှဝေပါ၊ သို့မဟုတ် သူတို့၏ @name ကို ရိုက်ပါ။';
+  String get onboardingShowYourCodeSend => 'သင့်ကုဒ်ကို ပြပါ၊ လင့်ခ်မျှဝေပါ၊ သို့မဟုတ် သူတို့၏ @name ကို ရိုက်ပါ။';
 
   @override
   String get onboardingScanTheirs => 'သူတို့ဟာကို စကင်ဖတ်ရန်';
@@ -4232,8 +3919,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get openLockedPassword => 'စကားဝှက်';
 
   @override
-  String get openLockedThePasswordIsChecked =>
-      'စကားဝှက်ကို အရင်စစ်သည်။ ထို့နောက်မှသာ Kryfo က ဖွင့်ထားသော ဖိုင်ကို မည်သည့်နေရာတွင် ထားမည်ကို မေးပြီး ထိုနေရာသို့ တိုက်ရိုက် သွားသည်။';
+  String get openLockedThePasswordIsChecked => 'စကားဝှက်ကို အရင်စစ်သည်။ ထို့နောက်မှသာ Kryfo က ဖွင့်ထားသော ဖိုင်ကို မည်သည့်နေရာတွင် ထားမည်ကို မေးပြီး ထိုနေရာသို့ တိုက်ရိုက် သွားသည်။';
 
   @override
   String get openLockedOpened2 => 'ဖွင့်ပြီး။';
@@ -4254,20 +3940,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pairCodeLooking => 'ရှာနေသည်…';
 
   @override
-  String get pairCodeNothingThereYetTrying =>
-      'ဘာမျှ မရှိသေး · ထပ်ကြိုးစားနေသည်';
+  String get pairCodeNothingThereYetTrying => 'ဘာမျှ မရှိသေး · ထပ်ကြိုးစားနေသည်';
 
   @override
-  String get pairCodeNothingAtThatCode =>
-      'ထိုကုဒ်တွင် ဘာမျှ မရှိပါ။ သက်တမ်းကုန်သွားခြင်း သို့မဟုတ် သူတို့ မမျှဝေရသေးခြင်း ဖြစ်နိုင်သည်။';
+  String get pairCodeNothingAtThatCode => 'ထိုကုဒ်တွင် ဘာမျှ မရှိပါ။ သက်တမ်းကုန်သွားခြင်း သို့မဟုတ် သူတို့ မမျှဝေရသေးခြင်း ဖြစ်နိုင်သည်။';
 
   @override
-  String get pairCodeUnreached =>
-      'ရီလေးများသို့ မရောက်နိုင်ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
+  String get pairCodeUnreached => 'ရီလေးများသို့ မရောက်နိုင်ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get fastRoomsWaitForTor =>
-      'အခန်းများနှင့် တွဲချိတ်ကုဒ်များသည် အမြန်တွင်ပင် Tor ဖြင့်သာ အမြဲသွားသည်။ Tor ချိတ်ဆက်သည်နှင့် အလုပ်လုပ်သည်။';
+  String get fastRoomsWaitForTor => 'အခန်းများနှင့် တွဲချိတ်ကုဒ်များသည် အမြန်တွင်ပင် Tor ဖြင့်သာ အမြဲသွားသည်။ Tor ချိတ်ဆက်သည်နှင့် အလုပ်လုပ်သည်။';
 
   @override
   String get pairCodeFailed => 'မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။';
@@ -4285,39 +3967,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pairCodeEightDigits => 'ဂဏန်း ရှစ်လုံး';
 
   @override
-  String get pairCodeTypeTheEightDigits =>
-      'သူတို့ ဖတ်ပြသော ဂဏန်း ရှစ်လုံးကို ရိုက်ပါ။';
+  String get pairCodeTypeTheEightDigits => 'သူတို့ ဖတ်ပြသော ဂဏန်း ရှစ်လုံးကို ရိုက်ပါ။';
 
   @override
-  String get pairCodeOldCode =>
-      'ထိုကုဒ်သည် Kryfo ဗားရှင်းဟောင်းမှ ဖြစ်သည်။ ဖုန်းနှစ်လုံးစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
+  String get pairCodeOldCode => 'ထိုကုဒ်သည် Kryfo ဗားရှင်းဟောင်းမှ ဖြစ်သည်။ ဖုန်းနှစ်လုံးစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
 
   @override
-  String get pairCodeOldCodeDesk =>
-      'ထိုကုဒ်သည် Kryfo ဗားရှင်းဟောင်းမှ ဖြစ်သည်။ စက်နှစ်ခုစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
+  String get pairCodeOldCodeDesk => 'ထိုကုဒ်သည် Kryfo ဗားရှင်းဟောင်းမှ ဖြစ်သည်။ စက်နှစ်ခုစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
 
   @override
-  String get pairCodeBothNeed06 =>
-      'ဖုန်းနှစ်လုံးစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
+  String get pairCodeBothNeed06 => 'ဖုန်းနှစ်လုံးစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
 
   @override
-  String get pairCodeBothNeed06Desk =>
-      'စက်နှစ်ခုစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
+  String get pairCodeBothNeed06Desk => 'စက်နှစ်ခုစလုံးတွင် Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
 
   @override
   String get pairCodeWaitingForThem => 'သူတို့ကို စောင့်နေသည်…';
 
   @override
-  String get pairCodeStillWaiting =>
-      'စောင့်နေဆဲ။ ကုဒ်မှားရိုက်ကြောင်း သူတို့၏စခရင်က ပြလျှင် ဂဏန်းများကို အတူစစ်ပါ။';
+  String get pairCodeStillWaiting => 'စောင့်နေဆဲ။ ကုဒ်မှားရိုက်ကြောင်း သူတို့၏စခရင်က ပြလျှင် ဂဏန်းများကို အတူစစ်ပါ။';
 
   @override
-  String get pairCodeUnanswered =>
-      'အဖြေ မလာပါ။ သူတို့နှင့် ကုဒ်ကို စစ်ပြီး ထပ်ရိုက်ပါ။';
+  String get pairCodeUnanswered => 'အဖြေ မလာပါ။ သူတို့နှင့် ကုဒ်ကို စစ်ပြီး ထပ်ရိုက်ပါ။';
 
   @override
-  String get pairCodeTooManyTries =>
-      'ဤကုဒ်ကို သုံးကြိမ် ကြိုးစားပြီးပြီ။ အသစ် တောင်းပါ။';
+  String get pairCodeTooManyTries => 'ဤကုဒ်ကို သုံးကြိမ် ကြိုးစားပြီးပြီ။ အသစ် တောင်းပါ။';
 
   @override
   String get pairCodeRanOut => 'ထိုကုဒ် သက်တမ်းကုန်ပြီ။ အသစ် တောင်းပါ။';
@@ -4329,27 +4003,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pairCodeNotThem => 'သူတို့ မဟုတ်ပါ';
 
   @override
-  String get pairCodePanelReadEightDigitsOut =>
-      'ဂဏန်း ရှစ်လုံးကို အသံထွက်ဖတ်ပြလိုက်လျှင် အချင်းချင်း ထည့်ပြီးဖြစ်မည်။ အခြားဘာမျှ လဲလှယ်ရန် မလိုပါ။';
+  String get pairCodePanelReadEightDigitsOut => 'ဂဏန်း ရှစ်လုံးကို အသံထွက်ဖတ်ပြလိုက်လျှင် အချင်းချင်း ထည့်ပြီးဖြစ်မည်။ အခြားဘာမျှ လဲလှယ်ရန် မလိုပါ။';
 
   @override
   String get pairCodePanelOrMakeACode => 'သို့မဟုတ် ဖတ်ပြရန် ကုဒ်ဖန်တီးပါ';
 
   @override
-  String get pairCodePanelTheyOpenKryfoEight =>
-      'သူတို့ Kryfo ဖွင့်၍ ထည့်ရန် ကိုနှိပ်ပြီး တွဲချိတ်ကုဒ် ရွေးကာ ဤဂဏန်း ရှစ်လုံးကို ရိုက်ရမည်။ နောက်တစ်ဦးအတွက် အသစ်ဖန်တီးပါ။';
+  String get pairCodePanelTheyOpenKryfoEight => 'သူတို့ Kryfo ဖွင့်၍ ထည့်ရန် ကိုနှိပ်ပြီး တွဲချိတ်ကုဒ် ရွေးကာ ဤဂဏန်း ရှစ်လုံးကို ရိုက်ရမည်။ နောက်တစ်ဦးအတွက် အသစ်ဖန်တီးပါ။';
 
   @override
-  String get pairCodePanelWrongTyped =>
-      'ကုဒ် မှားရိုက်ထားသည်။ ဖြည်းဖြည်း ထပ်ဖတ်ပြပါ။';
+  String get pairCodePanelWrongTyped => 'ကုဒ် မှားရိုက်ထားသည်။ ဖြည်းဖြည်း ထပ်ဖတ်ပြပါ။';
 
   @override
-  String get pairCodePanelThreeWrong =>
-      'ကုဒ်ကို သုံးကြိမ် မှားရိုက်ခဲ့သဖြင့် ဤကုဒ် ရပ်သွားပြီ။ အသစ်ဖန်တီးပါ။';
+  String get pairCodePanelThreeWrong => 'ကုဒ်ကို သုံးကြိမ် မှားရိုက်ခဲ့သဖြင့် ဤကုဒ် ရပ်သွားပြီ။ အသစ်ဖန်တီးပါ။';
 
   @override
-  String get pairCodePanelNotAdded =>
-      'မထည့်ရပါ။ သူတို့ အသင့်ဖြစ်လျှင် ကုဒ်အသစ် ဖန်တီးပါ။';
+  String get pairCodePanelNotAdded => 'မထည့်ရပါ။ သူတို့ အသင့်ဖြစ်လျှင် ကုဒ်အသစ် ဖန်တီးပါ။';
 
   @override
   String get panicSetupThoseWereDifferentFrom => 'မတူခဲ့ပါ။ အစမှ ပြန်စပါ။';
@@ -4390,12 +4059,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get photoKnowsEverythingStaysOnThis =>
-      'အရာအားလုံး ဤဖုန်းပေါ်တွင်သာ ရှိသည်။';
+  String get photoKnowsEverythingStaysOnThis => 'အရာအားလုံး ဤဖုန်းပေါ်တွင်သာ ရှိသည်။';
 
   @override
-  String get photoKnowsEverythingStaysOnThisDesk =>
-      'အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
+  String get photoKnowsEverythingStaysOnThisDesk => 'အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
 
   @override
   String photoKnowsMapWithAPin(Object place) {
@@ -4423,8 +4090,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get commonOff => 'ပိတ်';
 
   @override
-  String get pinsOpensKryfoFourDigits =>
-      'Kryfo ကို ဖွင့်သည်။ ရှေ့သို့ ရောက်လာတိုင်း တောင်းသည်။';
+  String get pinsOpensKryfoFourDigits => 'Kryfo ကို ဖွင့်သည်။ ရှေ့သို့ ရောက်လာတိုင်း တောင်းသည်။';
 
   @override
   String get pinsChangePin => 'PIN ပြောင်းရန်';
@@ -4439,19 +4105,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pinsTurnOffTheApp => 'အက်ပ်သော့ကို ပိတ်မလား?';
 
   @override
-  String get pinsThePinGoesAnd =>
-      'PIN ပျောက်မည်၊ ၎င်းနှင့်အတူ အပြီးဖျက် PIN နှင့် ဝှက်ထားသော ချတ်များလည်း ပျောက်မည်။ သင့်ဖုန်းကို ကိုင်ထားသူ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
+  String get pinsThePinGoesAnd => 'PIN ပျောက်မည်၊ ၎င်းနှင့်အတူ အပြီးဖျက် PIN နှင့် ဝှက်ထားသော ချတ်များလည်း ပျောက်မည်။ သင့်ဖုန်းကို ကိုင်ထားသူ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
 
   @override
-  String get pinsThePinGoesAndDesk =>
-      'PIN ပျောက်မည်၊ ၎င်းနှင့်အတူ အပြီးဖျက် PIN နှင့် ဝှက်ထားသော ချတ်များလည်း ပျောက်မည်။ သင့်ကွန်ပျူတာရှေ့ရှိ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
+  String get pinsThePinGoesAndDesk => 'PIN ပျောက်မည်၊ ၎င်းနှင့်အတူ အပြီးဖျက် PIN နှင့် ဝှက်ထားသော ချတ်များလည်း ပျောက်မည်။ သင့်ကွန်ပျူတာရှေ့ရှိ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
 
   @override
   String get pinsUnlockWithFingerprint => 'လက်ဗွေဖြင့် သော့ဖွင့်ရန်';
 
   @override
-  String get pinsFingerOpensDecoy =>
-      'အယောင်ဆောင် PIN သတ်မှတ်ထားစဉ် ပိတ်ထားသည်: လက်ဗွေသည် အယောင်ဆောင်ကိုသာ ဖွင့်သည်။';
+  String get pinsFingerOpensDecoy => 'အယောင်ဆောင် PIN သတ်မှတ်ထားစဉ် ပိတ်ထားသည်: လက်ဗွေသည် အယောင်ဆောင်ကိုသာ ဖွင့်သည်။';
 
   @override
   String get pinsWipePin => 'အပြီးဖျက် PIN';
@@ -4472,8 +4135,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pinsRemoveTheWipePin => 'အပြီးဖျက် PIN ကို ဖယ်မလား?';
 
   @override
-  String get pinsTheLockScreenKeeps =>
-      'သော့ခတ်စခရင်က သင့် PIN ကို ဆက်ထားသည်။ အပြီးဖျက် PIN ဘာမျှ မလုပ်တော့ပါ။';
+  String get pinsTheLockScreenKeeps => 'သော့ခတ်စခရင်က သင့် PIN ကို ဆက်ထားသည်။ အပြီးဖျက် PIN ဘာမျှ မလုပ်တော့ပါ။';
 
   @override
   String profileCopied(Object what) {
@@ -4494,12 +4156,15 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String profileYouAreAThank(String tier) {
-    String _temp0 = intl.Intl.selectLogic(tier, {
-      'supporter': 'သင်သည် ထောက်ခံသူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
-      'patron': 'သင်သည် ပံ့ပိုးသူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
-      'guardian': 'သင်သည် စောင့်ရှောက်သူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
-      'other': 'သင်သည် ထောက်ခံသူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      tier,
+      {
+        'supporter': 'သင်သည် ထောက်ခံသူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
+        'patron': 'သင်သည် ပံ့ပိုးသူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
+        'guardian': 'သင်သည် စောင့်ရှောက်သူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
+        'other': 'သင်သည် ထောက်ခံသူ ဖြစ်သည်။ ကျေးဇူးတင်ပါသည်။',
+      },
+    );
     return '$_temp0';
   }
 
@@ -4540,26 +4205,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrLink => 'လင့်ခ်';
 
   @override
-  String get qrYourLinkAsTyped =>
-      'သင်ရိုက်သည့်အတိုင်း လင့်ခ် · ခြေရာခံ redirect မပါ';
+  String get qrYourLinkAsTyped => 'သင်ရိုက်သည့်အတိုင်း လင့်ခ် · ခြေရာခံ redirect မပါ';
 
   @override
   String get qrText => 'စာသား';
 
   @override
-  String get qrStaysInTheCode =>
-      'ကုဒ်ထဲတွင်သာ ရှိသည် · မည်သည့် server မျှ မကိုင်ထားပါ';
+  String get qrStaysInTheCode => 'ကုဒ်ထဲတွင်သာ ရှိသည် · မည်သည့် server မျှ မကိုင်ထားပါ';
 
   @override
   String get qrWiFi => 'Wi-Fi';
 
   @override
-  String get qrMadeOnThisPhone =>
-      'ဤဖုန်းပေါ်တွင် ဖန်တီးသည် · မည်သည့်ဝက်ဘ်ဆိုက်မျှ စကားဝှက်ကို မမြင်ခဲ့ပါ';
+  String get qrMadeOnThisPhone => 'ဤဖုန်းပေါ်တွင် ဖန်တီးသည် · မည်သည့်ဝက်ဘ်ဆိုက်မျှ စကားဝှက်ကို မမြင်ခဲ့ပါ';
 
   @override
-  String get qrMadeOnThisPhoneDesk =>
-      'ဤကွန်ပျူတာပေါ်တွင် ဖန်တီးသည် · မည်သည့်ဝက်ဘ်ဆိုက်မျှ စကားဝှက်ကို မမြင်ခဲ့ပါ';
+  String get qrMadeOnThisPhoneDesk => 'ဤကွန်ပျူတာပေါ်တွင် ဖန်တီးသည် · မည်သည့်ဝက်ဘ်ဆိုက်မျှ စကားဝှက်ကို မမြင်ခဲ့ပါ';
 
   @override
   String get qrNetworkName => 'ကွန်ရက်အမည်';
@@ -4571,8 +4232,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrContact => 'အဆက်အသွယ်';
 
   @override
-  String get qrOnlyWhatYouType =>
-      'သင်ရိုက်သည်သာ · သင့်အဆက်အသွယ်များမှ ဘာမျှမယူ';
+  String get qrOnlyWhatYouType => 'သင်ရိုက်သည်သာ · သင့်အဆက်အသွယ်များမှ ဘာမျှမယူ';
 
   @override
   String get qrName => 'အမည်';
@@ -4584,8 +4244,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrEmail => 'အီးမေးလ်';
 
   @override
-  String get qrOpensTheirMailApp =>
-      'သူတို့၏ မေးလ်အက်ပ်ကို ဖွင့်သည် · ဤနေရာမှ ဘာမျှ မပို့ပါ';
+  String get qrOpensTheirMailApp => 'သူတို့၏ မေးလ်အက်ပ်ကို ဖွင့်သည် · ဤနေရာမှ ဘာမျှ မပို့ပါ';
 
   @override
   String get qrTo => 'သို့';
@@ -4603,8 +4262,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrSms => 'SMS';
 
   @override
-  String get qrOpensTheirMessagesApp =>
-      'သူတို့၏ မက်ဆေ့ချ်အက်ပ်ကို ဖွင့်သည် · ဤနေရာမှ ဘာမျှ မပို့ပါ';
+  String get qrOpensTheirMessagesApp => 'သူတို့၏ မက်ဆေ့ချ်အက်ပ်ကို ဖွင့်သည် · ဤနေရာမှ ဘာမျှ မပို့ပါ';
 
   @override
   String get qrMessage => 'မက်ဆေ့ချ်';
@@ -4613,8 +4271,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrLocation => 'တည်နေရာ';
 
   @override
-  String get qrCoordinatesOnlyNoMap =>
-      'ကိုဩဒိနိတ်သာ · မည်သည့်မြေပုံဝန်ဆောင်မှုကိုမျှ မမေးပါ';
+  String get qrCoordinatesOnlyNoMap => 'ကိုဩဒိနိတ်သာ · မည်သည့်မြေပုံဝန်ဆောင်မှုကိုမျှ မမေးပါ';
 
   @override
   String get qrLatitude => 'လတ္တီတွဒ်';
@@ -4626,8 +4283,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrBitcoin => 'Bitcoin';
 
   @override
-  String get qrAddressAndAmountNo =>
-      'လိပ်စာနှင့် ပမာဏ · ကြားတွင် ငွေပေးချေမှုဆိုက် မရှိ';
+  String get qrAddressAndAmountNo => 'လိပ်စာနှင့် ပမာဏ · ကြားတွင် ငွေပေးချေမှုဆိုက် မရှိ';
 
   @override
   String get qrAddress => 'လိပ်စာ';
@@ -4654,8 +4310,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrCouldNotSaveIt => 'သိမ်း၍မရပါ။ ဖုန်းတွင် နေရာရှိမရှိ စစ်ပါ။';
 
   @override
-  String get qrCouldNotSaveItDesk =>
-      'သိမ်း၍မရပါ။ ကွန်ပျူတာတွင် နေရာရှိမရှိ စစ်ပါ။';
+  String get qrCouldNotSaveItDesk => 'သိမ်း၍မရပါ။ ကွန်ပျူတာတွင် နေရာရှိမရှိ စစ်ပါ။';
 
   @override
   String get qrNoAppOnThis => 'ဤဖုန်းရှိ မည်သည့်အက်ပ်မျှ ပုံကို မယူပါ။';
@@ -4664,8 +4319,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrTooMuchForOne => 'ကုဒ်တစ်ခုအတွက် များလွန်းသည်။ တိုအောင်လုပ်ပါ။';
 
   @override
-  String get qrThisIsALot =>
-      'ကုဒ်တစ်ခုအတွက် များသည်။ ကင်မရာဟောင်းများ မဖတ်နိုင် ဖြစ်နိုင်သည်။';
+  String get qrThisIsALot => 'ကုဒ်တစ်ခုအတွက် များသည်။ ကင်မရာဟောင်းများ မဖတ်နိုင် ဖြစ်နိုင်သည်။';
 
   @override
   String get qrPrivateQrCode => 'ကိုယ်ရေးကိုယ်တာ QR ကုဒ်';
@@ -4674,8 +4328,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrColour => 'အရောင်';
 
   @override
-  String get qrCopiedItLeavesThe =>
-      'ကူးယူပြီး။ တစ်မိနစ်အတွင်း ကလစ်ဘုတ်မှ ထွက်သွားမည်';
+  String get qrCopiedItLeavesThe => 'ကူးယူပြီး။ တစ်မိနစ်အတွင်း ကလစ်ဘုတ်မှ ထွက်သွားမည်';
 
   @override
   String get qrSecurity => 'လုံခြုံရေး';
@@ -4692,8 +4345,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get qrTypeBelowAndThe =>
-      'အောက်တွင် ရိုက်ပါ၊\nကုဒ် ၎င်းကိုယ်တိုင် ပေါ်လာမည်';
+  String get qrTypeBelowAndThe => 'အောက်တွင် ရိုက်ပါ၊\nကုဒ် ၎င်းကိုယ်တိုင် ပေါ်လာမည်';
 
   @override
   String get qrQrCode => 'QR ကုဒ်';
@@ -4722,8 +4374,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get requestsNothingMoreFromThem =>
-      'သူတို့ထံမှ နောက်ထပ်ဘာမျှ သင့်ထံ မရောက်တော့ပါ။ သူတို့၏ တောင်းဆိုချက်နှင့် ၎င်း၏ မက်ဆေ့ချ်များ ပျောက်မည်။';
+  String get requestsNothingMoreFromThem => 'သူတို့ထံမှ နောက်ထပ်ဘာမျှ သင့်ထံ မရောက်တော့ပါ။ သူတို့၏ တောင်းဆိုချက်နှင့် ၎င်း၏ မက်ဆေ့ချ်များ ပျောက်မည်။';
 
   @override
   String get requestsRequests => 'တောင်းဆိုချက်များ';
@@ -4732,8 +4383,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get requestsNoRequests => 'တောင်းဆိုချက် မရှိ';
 
   @override
-  String get requestsMessagesFromPeopleYou =>
-      'သင်မထည့်ရသေးသူများ၏ မက်ဆေ့ချ်များ ဤနေရာတွင် အရင်ပေါ်သည်။';
+  String get requestsMessagesFromPeopleYou => 'သင်မထည့်ရသေးသူများ၏ မက်ဆေ့ချ်များ ဤနေရာတွင် အရင်ပေါ်သည်။';
 
   @override
   String get commonAccept => 'လက်ခံရန်';
@@ -4742,27 +4392,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get requestsDecline => 'ငြင်းရန်';
 
   @override
-  String get restoreThatFileIsNot =>
-      'ထိုဖိုင်သည် Kryfo အရန်သိမ်းဆည်းမှု မဟုတ်ပါ';
+  String get restoreThatFileIsNot => 'ထိုဖိုင်သည် Kryfo အရန်သိမ်းဆည်းမှု မဟုတ်ပါ';
 
   @override
   String get restoreThisFileIsDamaged => 'ဤဖိုင် ပျက်စီးနေ၍ ဖတ်၍မရပါ';
 
   @override
-  String get restoreTypeThePassphraseThe =>
-      'ဖိုင်ကို ဖန်တီးခဲ့သော စကားဝှက်စာစုကို ရိုက်ပါ';
+  String get restoreTypeThePassphraseThe => 'ဖိုင်ကို ဖန်တီးခဲ့သော စကားဝှက်စာစုကို ရိုက်ပါ';
 
   @override
-  String get restoreReplaceTheAccountOn =>
-      'ဤဖုန်းပေါ်ရှိ အကောင့်ကို အစားထိုးမလား?';
+  String get restoreReplaceTheAccountOn => 'ဤဖုန်းပေါ်ရှိ အကောင့်ကို အစားထိုးမလား?';
 
   @override
-  String get restoreReplaceTheAccountOnDesk =>
-      'ဤကွန်ပျူတာပေါ်ရှိ အကောင့်ကို အစားထိုးမလား?';
+  String get restoreReplaceTheAccountOnDesk => 'ဤကွန်ပျူတာပေါ်ရှိ အကောင့်ကို အစားထိုးမလား?';
 
   @override
-  String get restoreWhatIsHereNow =>
-      'ယခု ဤနေရာတွင် ရှိသည်၊ ၎င်း၏ ကိုယ်ပိုင်အမှတ်အသား၊ အဆက်အသွယ်များနှင့် မက်ဆေ့ချ်များ ပျောက်မည်။ ဖိုင်က ၎င်း၏နေရာကို ယူမည်။ ပြန်ပြင်၍မရပါ။';
+  String get restoreWhatIsHereNow => 'ယခု ဤနေရာတွင် ရှိသည်၊ ၎င်း၏ ကိုယ်ပိုင်အမှတ်အသား၊ အဆက်အသွယ်များနှင့် မက်ဆေ့ချ်များ ပျောက်မည်။ ဖိုင်က ၎င်း၏နေရာကို ယူမည်။ ပြန်ပြင်၍မရပါ။';
 
   @override
   String get restoreReplaceIt => 'အစားထိုးရန်';
@@ -4802,23 +4447,19 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get restorePrivacyKept =>
-      'သင့်ကိုယ်ရေးကိုယ်တာ ဆက်တင်များ ပြန်ပါလာသည်။ PIN များ ဘယ်တော့မှ မပါပါ: ဆက်တင်များတွင် ပြန်သတ်မှတ်ပါ။';
+  String get restorePrivacyKept => 'သင့်ကိုယ်ရေးကိုယ်တာ ဆက်တင်များ ပြန်ပါလာသည်။ PIN များ ဘယ်တော့မှ မပါပါ: ဆက်တင်များတွင် ပြန်သတ်မှတ်ပါ။';
 
   @override
-  String get restoreCheckProtections =>
-      'ဆက်တင်များကို အရန်တွင် မထားပါ။ Kryfo ပြန်ဖွင့်ပြီးသည်နှင့် ဆက်တင်များတွင် သင့်ကာကွယ်မှုများကို စစ်ပါ။';
+  String get restoreCheckProtections => 'ဆက်တင်များကို အရန်တွင် မထားပါ။ Kryfo ပြန်ဖွင့်ပြီးသည်နှင့် ဆက်တင်များတွင် သင့်ကာကွယ်မှုများကို စစ်ပါ။';
 
   @override
   String get restoreReopenKryfo => 'Kryfo ပြန်ဖွင့်ရန်';
 
   @override
-  String get restoreTheRestoreDidNot =>
-      'ပြန်ယူခြင်း မပြီးဆုံးပါ။ ဘာမျှ မပြောင်းလဲပါ';
+  String get restoreTheRestoreDidNot => 'ပြန်ယူခြင်း မပြီးဆုံးပါ။ ဘာမျှ မပြောင်းလဲပါ';
 
   @override
-  String get restoreKryfoClosesRestoreAgain =>
-      'ဤနေရာတွင် ရှိခဲ့သည်၏ တစ်စိတ်တစ်ပိုင်း အစားထိုးပြီးပြီ။ Kryfo ယခု ပိတ်မည်။ ပြန်ဖွင့်ပြီး ဖိုင်ကို နောက်တစ်ကြိမ် ပြန်ယူပါ။';
+  String get restoreKryfoClosesRestoreAgain => 'ဤနေရာတွင် ရှိခဲ့သည်၏ တစ်စိတ်တစ်ပိုင်း အစားထိုးပြီးပြီ။ Kryfo ယခု ပိတ်မည်။ ပြန်ဖွင့်ပြီး ဖိုင်ကို နောက်တစ်ကြိမ် ပြန်ယူပါ။';
 
   @override
   String get restoreThisIdentity => 'ဤကိုယ်ပိုင်အမှတ်အသား';
@@ -4845,20 +4486,17 @@ class AppLocalizationsMy extends AppLocalizations {
   String get restoreWhatFollows => 'ပါလာမည့်အရာ';
 
   @override
-  String get restoreYourNameYourCode =>
-      'သင့်အမည်၊ သင့်ကုဒ်နှင့် အဆက်အသွယ်တိုင်း။';
+  String get restoreYourNameYourCode => 'သင့်အမည်၊ သင့်ကုဒ်နှင့် အဆက်အသွယ်တိုင်း။';
 
   @override
   String get restoreEveryConversationBackTo => 'စကားဝိုင်းတိုင်း၊ အစကတည်းက။';
 
   @override
-  String get restoreYourPhotosVoiceNotes =>
-      'သင့်ဓာတ်ပုံများ၊ အသံမှတ်စုများနှင့် ဖိုင်များ။';
+  String get restoreYourPhotosVoiceNotes => 'သင့်ဓာတ်ပုံများ၊ အသံမှတ်စုများနှင့် ဖိုင်များ။';
 
   @override
   String restoreYourPhotosVoiceNotesCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -4870,16 +4508,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get restoreYourOnionAddressSo =>
-      'သင့် Onion လိပ်စာ၊ သို့မှသာ သင့်ထံ တိုက်ရိုက်ရောက်သူများ ဆက်ရောက်နိုင်မည်။';
+  String get restoreYourOnionAddressSo => 'သင့် Onion လိပ်စာ၊ သို့မှသာ သင့်ထံ တိုက်ရိုက်ရောက်သူများ ဆက်ရောက်နိုင်မည်။';
 
   @override
-  String get restoreAnythingSentToYou =>
-      'ဖုန်းဟောင်း ပိတ်ထားစဉ် သင့်ထံ ပို့ခဲ့သမျှ၊ ပို့ပြီး ဆယ့်လေးရက်အထိ။';
+  String get restoreAnythingSentToYou => 'ဖုန်းဟောင်း ပိတ်ထားစဉ် သင့်ထံ ပို့ခဲ့သမျှ၊ ပို့ပြီး ဆယ့်လေးရက်အထိ။';
 
   @override
-  String get restoreAnythingSentToYouDesk =>
-      'စက်ဟောင်း ပိတ်ထားစဉ် သင့်ထံ ပို့ခဲ့သမျှ၊ ပို့ပြီး ဆယ့်လေးရက်အထိ။';
+  String get restoreAnythingSentToYouDesk => 'စက်ဟောင်း ပိတ်ထားစဉ် သင့်ထံ ပို့ခဲ့သမျှ၊ ပို့ပြီး ဆယ့်လေးရက်အထိ။';
 
   @override
   String get restoreYourSupporterBadgeIf => 'သင့်ထောက်ခံသူ တံဆိပ်၊ ရှိလျှင်။';
@@ -4888,32 +4523,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get restoreWhatDoesnT => 'မပါလာမည့်အရာ';
 
   @override
-  String get restoreTheOldPhoneStops =>
-      'ဤနေရာမှ တစ်ခုခု ပို့လိုက်သည်နှင့် ဖုန်းဟောင်း လက်ခံခြင်း ရပ်သွားမည်။ ဤစက်မှ ပို့သော ပထမမက်ဆေ့ချ်သည် ဖုန်းဟောင်း နားလည်နိုင်သော နောက်ဆုံးဖြစ်ပြီး ထို့နောက် ၎င်းထံ ရောက်သမျှကို ထိုနေရာတွင် မဖတ်နိုင်သလို ဤနေရာတွင်လည်း သင့်ကို မစောင့်ပါ။';
+  String get restoreTheOldPhoneStops => 'ဤနေရာမှ တစ်ခုခု ပို့လိုက်သည်နှင့် ဖုန်းဟောင်း လက်ခံခြင်း ရပ်သွားမည်။ ဤစက်မှ ပို့သော ပထမမက်ဆေ့ချ်သည် ဖုန်းဟောင်း နားလည်နိုင်သော နောက်ဆုံးဖြစ်ပြီး ထို့နောက် ၎င်းထံ ရောက်သမျှကို ထိုနေရာတွင် မဖတ်နိုင်သလို ဤနေရာတွင်လည်း သင့်ကို မစောင့်ပါ။';
 
   @override
-  String get restoreTheOldPhoneStopsDesk =>
-      'ဤနေရာမှ တစ်ခုခု ပို့လိုက်သည်နှင့် စက်ဟောင်း လက်ခံခြင်း ရပ်သွားမည်။ ဤကွန်ပျူတာမှ ပို့သော ပထမမက်ဆေ့ချ်သည် စက်ဟောင်း နားလည်နိုင်သော နောက်ဆုံးဖြစ်ပြီး ထို့နောက် ၎င်းထံ ရောက်သမျှကို ထိုနေရာတွင် မဖတ်နိုင်သလို ဤနေရာတွင်လည်း သင့်ကို မစောင့်ပါ။';
+  String get restoreTheOldPhoneStopsDesk => 'ဤနေရာမှ တစ်ခုခု ပို့လိုက်သည်နှင့် စက်ဟောင်း လက်ခံခြင်း ရပ်သွားမည်။ ဤကွန်ပျူတာမှ ပို့သော ပထမမက်ဆေ့ချ်သည် စက်ဟောင်း နားလည်နိုင်သော နောက်ဆုံးဖြစ်ပြီး ထို့နောက် ၎င်းထံ ရောက်သမျှကို ထိုနေရာတွင် မဖတ်နိုင်သလို ဤနေရာတွင်လည်း သင့်ကို မစောင့်ပါ။';
 
   @override
-  String get restoreIfThePhoneThis =>
-      'ဤဖိုင်လာရာ ဖုန်းကို သုံးနေဆဲဆိုလျှင် ဆက်မလုပ်မီ ၎င်းပေါ်ရှိ Kryfo ကို ရပ်ပါ။ Kryfo တစ်ခုတည်းပေါ်တွင် ဖုန်းနှစ်လုံး ရှိလျှင် နှစ်လုံးစလုံးတွင် မက်ဆေ့ချ်များ ပျောက်သည်။';
+  String get restoreIfThePhoneThis => 'ဤဖိုင်လာရာ ဖုန်းကို သုံးနေဆဲဆိုလျှင် ဆက်မလုပ်မီ ၎င်းပေါ်ရှိ Kryfo ကို ရပ်ပါ။ Kryfo တစ်ခုတည်းပေါ်တွင် ဖုန်းနှစ်လုံး ရှိလျှင် နှစ်လုံးစလုံးတွင် မက်ဆေ့ချ်များ ပျောက်သည်။';
 
   @override
-  String get restoreIfThePhoneThisDesk =>
-      'ဤဖိုင်လာရာ စက်ကို သုံးနေဆဲဆိုလျှင် ဆက်မလုပ်မီ ၎င်းပေါ်ရှိ Kryfo ကို ရပ်ပါ။ Kryfo တစ်ခုတည်းပေါ်တွင် စက်နှစ်ခု ရှိလျှင် နှစ်ခုစလုံးတွင် မက်ဆေ့ချ်များ ပျောက်သည်။';
+  String get restoreIfThePhoneThisDesk => 'ဤဖိုင်လာရာ စက်ကို သုံးနေဆဲဆိုလျှင် ဆက်မလုပ်မီ ၎င်းပေါ်ရှိ Kryfo ကို ရပ်ပါ။ Kryfo တစ်ခုတည်းပေါ်တွင် စက်နှစ်ခု ရှိလျှင် နှစ်ခုစလုံးတွင် မက်ဆေ့ချ်များ ပျောက်သည်။';
 
   @override
-  String get restoreNotificationsNeedSettingUp =>
-      'ဤစက်တွင် အသိပေးချက်များကို ပြန်သတ်မှတ်ရမည်။';
+  String get restoreNotificationsNeedSettingUp => 'ဤစက်တွင် အသိပေးချက်များကို ပြန်သတ်မှတ်ရမည်။';
 
   @override
-  String get restoreDeletedComeBack =>
-      'ဤအရန် ဖန်တီးပြီးနောက် သင်ဖျက်ခဲ့သော ချတ်များ ပြန်ပါလာမည်ဖြစ်ပြီး ထိုအဆက်အသွယ်များက သင် Kryfo ကို ပြန်သတ်မှတ်ကြောင်း မြင်နိုင်သည်။';
+  String get restoreDeletedComeBack => 'ဤအရန် ဖန်တီးပြီးနောက် သင်ဖျက်ခဲ့သော ချတ်များ ပြန်ပါလာမည်ဖြစ်ပြီး ထိုအဆက်အသွယ်များက သင် Kryfo ကို ပြန်သတ်မှတ်ကြောင်း မြင်နိုင်သည်။';
 
   @override
-  String get restoreRoomsMayShow =>
-      'ခဏသုံးအခန်းများတွင် ဖယ်ရှားခဲ့သော မက်ဆေ့ချ်များ ရက်အနည်းငယ်ကြာ ပြနိုင်သည်။';
+  String get restoreRoomsMayShow => 'ခဏသုံးအခန်းများတွင် ဖယ်ရှားခဲ့သော မက်ဆေ့ချ်များ ရက်အနည်းငယ်ကြာ ပြနိုင်သည်။';
 
   @override
   String get restoreMoveItHere => 'ဤနေရာသို့ ရွှေ့ရန်';
@@ -4928,12 +4556,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get restoreFromABackupFile => 'အရန်ဖိုင်မှ';
 
   @override
-  String get restoreABackupBringsBack =>
-      'အရန်သည် သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များနှင့် ဖိုင်ဖန်တီးစဉ် ဖုန်းပေါ်ရှိ မက်ဆေ့ချ်များကို ပြန်ယူလာသည်။ ထို့နောက် ပြောသည်များ မပါပါ။';
+  String get restoreABackupBringsBack => 'အရန်သည် သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များနှင့် ဖိုင်ဖန်တီးစဉ် ဖုန်းပေါ်ရှိ မက်ဆေ့ချ်များကို ပြန်ယူလာသည်။ ထို့နောက် ပြောသည်များ မပါပါ။';
 
   @override
-  String get restoreABackupBringsBackDesk =>
-      'အရန်သည် သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များနှင့် ဖိုင်ဖန်တီးစဉ် စက်ပေါ်ရှိ မက်ဆေ့ချ်များကို ပြန်ယူလာသည်။ ထို့နောက် ပြောသည်များ မပါပါ။';
+  String get restoreABackupBringsBackDesk => 'အရန်သည် သင့်ကိုယ်ပိုင်အမှတ်အသား၊ သင့်အဆက်အသွယ်များနှင့် ဖိုင်ဖန်တီးစဉ် စက်ပေါ်ရှိ မက်ဆေ့ချ်များကို ပြန်ယူလာသည်။ ထို့နောက် ပြောသည်များ မပါပါ။';
 
   @override
   String get restoreTheFile => 'ဖိုင်';
@@ -4957,8 +4583,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get restoreCheckTheFile => 'ဖိုင် စစ်ရန်';
 
   @override
-  String get restoreReleasingYourHandle =>
-      'သင့်အသုံးပြုသူအမည်ကို လွှတ်ပေးနေသည်…';
+  String get restoreReleasingYourHandle => 'သင့်အသုံးပြုသူအမည်ကို လွှတ်ပေးနေသည်…';
 
   @override
   String restoreMoving(Object progress) {
@@ -4981,8 +4606,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get restoreAnIdentity => 'ကိုယ်ပိုင်အမှတ်အသားတစ်ခု';
 
   @override
-  String get restoreMessagesSentOrReceived =>
-      'ထိုရက်နောက်ပိုင်း ပို့ခဲ့ သို့မဟုတ် ရခဲ့သော မက်ဆေ့ချ်များ ဤဖိုင်တွင် မပါပါ။';
+  String get restoreMessagesSentOrReceived => 'ထိုရက်နောက်ပိုင်း ပို့ခဲ့ သို့မဟုတ် ရခဲ့သော မက်ဆေ့ချ်များ ဤဖိုင်တွင် မပါပါ။';
 
   @override
   String restoreGb(Object bytes) {
@@ -5001,12 +4625,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get roomCreateBurnerRoom => 'ခဏသုံးအခန်း';
 
   @override
-  String get roomCreateARoomThatEnds =>
-      'ပြီးဆုံးသွားမည့် အခန်း။ လူတိုင်း ၎င်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်ပြီး ပြီးဆုံးသောအခါ မည်သည့်ဖုန်းပေါ်တွင်မျှ ဘာမျှ မကျန်ပါ။';
+  String get roomCreateARoomThatEnds => 'ပြီးဆုံးသွားမည့် အခန်း။ လူတိုင်း ၎င်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်ပြီး ပြီးဆုံးသောအခါ မည်သည့်ဖုန်းပေါ်တွင်မျှ ဘာမျှ မကျန်ပါ။';
 
   @override
-  String get roomCreateARoomThatEndsDesk =>
-      'ပြီးဆုံးသွားမည့် အခန်း။ လူတိုင်း ၎င်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်ပြီး ပြီးဆုံးသောအခါ မည်သည့်စက်ပေါ်တွင်မျှ ဘာမျှ မကျန်ပါ။';
+  String get roomCreateARoomThatEndsDesk => 'ပြီးဆုံးသွားမည့် အခန်း။ လူတိုင်း ၎င်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်ပြီး ပြီးဆုံးသောအခါ မည်သည့်စက်ပေါ်တွင်မျှ ဘာမျှ မကျန်ပါ။';
 
   @override
   String get roomCreateRoomName => 'အခန်းအမည်';
@@ -5019,8 +4641,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String roomCreateNoOnePastThe(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5033,8 +4654,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String roomCreateOffUpTo(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5060,8 +4680,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get roomLinkSendTheRoomTo => 'အခန်းကို ပို့ရန်';
 
   @override
-  String get roomLinkTheyWillKnowThis =>
-      'ဤအခန်းသည် သင့်ထံမှ လာကြောင်း သူတို့ သိမည်။ အတွင်း၌ သူတို့သည် အခြားသူများကဲ့သို့ သော့တစ်ခုသာ ဖြစ်သည်။';
+  String get roomLinkTheyWillKnowThis => 'ဤအခန်းသည် သင့်ထံမှ လာကြောင်း သူတို့ သိမည်။ အတွင်း၌ သူတို့သည် အခြားသူများကဲ့သို့ သော့တစ်ခုသာ ဖြစ်သည်။';
 
   @override
   String get roomLinkNoContactsYet => 'အဆက်အသွယ် မရှိသေး';
@@ -5072,8 +4691,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get roomLinkAnyoneWithThisCan =>
-      '၎င်းရှိသူ မည်သူမဆို အခန်း မပြီးဆုံးမီ ဝင်နိုင်သည်။ သူတို့သည် ဤအခန်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်ပြီး မရောက်မီ ပို့ခဲ့သည်များကို ဘာမျှ မမြင်ရပါ။';
+  String get roomLinkAnyoneWithThisCan => '၎င်းရှိသူ မည်သူမဆို အခန်း မပြီးဆုံးမီ ဝင်နိုင်သည်။ သူတို့သည် ဤအခန်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်ပြီး မရောက်မီ ပို့ခဲ့သည်များကို ဘာမျှ မမြင်ရပါ။';
 
   @override
   String get roomLinkRoomLinkCopied => 'အခန်းလင့်ခ် ကူးယူပြီး';
@@ -5103,8 +4721,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get savedChatGoneDesk => 'ထိုချတ် ဤကွန်ပျူတာပေါ်တွင် မရှိတော့ပါ';
 
   @override
-  String get savedLongPressAnyMessage =>
-      'မည်သည့်မက်ဆေ့ချ်ကိုမဆို ဖိထားပြီး ဤနေရာတွင် ထားရန် သိမ်းရန် ကိုနှိပ်ပါ။';
+  String get savedLongPressAnyMessage => 'မည်သည့်မက်ဆေ့ချ်ကိုမဆို ဖိထားပြီး ဤနေရာတွင် ထားရန် သိမ်းရန် ကိုနှိပ်ပါ။';
 
   @override
   String get savedViewInChat => 'ချတ်တွင် ကြည့်ရန်';
@@ -5122,8 +4739,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get scanFlash => 'ဖလက်ရှ်';
 
   @override
-  String get scanPointAtAKryfo =>
-      'Kryfo QR သို့ ချိန်ပါ · သင့်ဖုန်းမှ ဘာမျှ မထွက်ပါ';
+  String get scanPointAtAKryfo => 'Kryfo QR သို့ ချိန်ပါ · သင့်ဖုန်းမှ ဘာမျှ မထွက်ပါ';
 
   @override
   String get scanFromGallery => 'ဓာတ်ပုံပြခန်းမှ ရွေးရန်';
@@ -5135,27 +4751,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get scanQrFound => 'QR ကုဒ် တွေ့ပြီ';
 
   @override
-  String get scanPictureNoCode =>
-      'ဤပုံတွင် QR ကုဒ် မရှိပါ။ နောက်တစ်ပုံ ကြိုးစားပါ';
+  String get scanPictureNoCode => 'ဤပုံတွင် QR ကုဒ် မရှိပါ။ နောက်တစ်ပုံ ကြိုးစားပါ';
 
   @override
-  String get scanPictureNotKryfo =>
-      'ထိုအရာ QR ကုဒ် ဖြစ်သော်လည်း Kryfo ၏ မဟုတ်ပါ';
+  String get scanPictureNotKryfo => 'ထိုအရာ QR ကုဒ် ဖြစ်သော်လည်း Kryfo ၏ မဟုတ်ပါ';
 
   @override
   String get seenWhatWeCanSee => 'ကျွန်ုပ်တို့ မြင်နိုင်သည်များ';
 
   @override
-  String get seenEveryMessengerClaimsPrivacy =>
-      'ဤသည်မှာ စာရင်း၊ လမ်းကြောင်းအလိုက်၊ အားနည်းချက်များ ပါဝင်သည်။ အကြောင်းရင်းသိရန် အတန်းတစ်ခုကို နှိပ်ပါ။';
+  String get seenEveryMessengerClaimsPrivacy => 'ဤသည်မှာ စာရင်း၊ လမ်းကြောင်းအလိုက်၊ အားနည်းချက်များ ပါဝင်သည်။ အကြောင်းရင်းသိရန် အတန်းတစ်ခုကို နှိပ်ပါ။';
 
   @override
-  String get seenHonestAboutTheLast =>
-      'နောက်ဆုံးအတန်းများအတွက် အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှု ရှိသည်၊ သင့်ဖွင့်ထားသော ဖုန်းကို ကိုင်ထားသူထံမှ မည်သည့် tool ကမျှ သင့်ကို မကယ်နိုင်ပါ။ ခြိမ်းခြောက်မှုပုံစံ အပြည့်အစုံကို repo ရှိ THREAT_MODEL.md တွင် LINDDUN အရ ရေးထားသည်။ ကုဒ် ပွင့်လင်းသဖြင့် ဤအရာအားလုံးကို သင်ကိုယ်တိုင် စစ်ဆေးနိုင်သည်။';
+  String get seenHonestAboutTheLast => 'နောက်ဆုံးအတန်းများအတွက် အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှု ရှိသည်၊ သင့်ဖွင့်ထားသော ဖုန်းကို ကိုင်ထားသူထံမှ မည်သည့် tool ကမျှ သင့်ကို မကယ်နိုင်ပါ။ ခြိမ်းခြောက်မှုပုံစံ အပြည့်အစုံကို repo ရှိ THREAT_MODEL.md တွင် LINDDUN အရ ရေးထားသည်။ ကုဒ် ပွင့်လင်းသဖြင့် ဤအရာအားလုံးကို သင်ကိုယ်တိုင် စစ်ဆေးနိုင်သည်။';
 
   @override
-  String get seenHonestAboutTheLastDesk =>
-      'နောက်ဆုံးအတန်းများအတွက် အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှု ရှိသည်၊ သင့်သော့ဖွင့်ထားသော ကွန်ပျူတာရှေ့ ထိုင်နေသူထံမှ မည်သည့် tool ကမျှ သင့်ကို မကယ်နိုင်ပါ။ ခြိမ်းခြောက်မှုပုံစံ အပြည့်အစုံကို repo ရှိ THREAT_MODEL.md တွင် LINDDUN အရ ရေးထားသည်။ ကုဒ် ပွင့်လင်းသဖြင့် ဤအရာအားလုံးကို သင်ကိုယ်တိုင် စစ်ဆေးနိုင်သည်။';
+  String get seenHonestAboutTheLastDesk => 'နောက်ဆုံးအတန်းများအတွက် အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှု ရှိသည်၊ သင့်သော့ဖွင့်ထားသော ကွန်ပျူတာရှေ့ ထိုင်နေသူထံမှ မည်သည့် tool ကမျှ သင့်ကို မကယ်နိုင်ပါ။ ခြိမ်းခြောက်မှုပုံစံ အပြည့်အစုံကို repo ရှိ THREAT_MODEL.md တွင် LINDDUN အရ ရေးထားသည်။ ကုဒ် ပွင့်လင်းသဖြင့် ဤအရာအားလုံးကို သင်ကိုယ်တိုင် စစ်ဆေးနိုင်သည်။';
 
   @override
   String get seenHidden => 'ဝှက်ထားသည်';
@@ -5176,15 +4787,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get seenWhoYouTalkTo => 'သင် မည်သူနှင့် ပြောသည်';
 
   @override
-  String get seenEachConversationGetsIts =>
-      'စကားဝိုင်းတိုင်းသည် သော့နှစ်ခုမှ ဆင့်ပွားသော ကိုယ်ပိုင်လိပ်စာ ရသည်။ ရီလေးက ဆက်စပ်မှုမရှိသော drop box များကိုသာ မြင်ပြီး လူနှစ်ဦးတွဲကို မမြင်ပါ။ အမြန်တွင် ကျွန်ုပ်တို့၏ server များက သင်သုံးသော drop box များပေါ်ရှိ သင့် IP လိပ်စာကို မြင်ပြီး ချတ်တစ်ခုရှိ နှစ်ဦးစလုံး အမြန်ကို သုံးလျှင် IP လိပ်စာနှစ်ခု box တစ်ခုကို မျှသုံးကြောင်းလည်း မြင်သည်။';
+  String get seenEachConversationGetsIts => 'စကားဝိုင်းတိုင်းသည် သော့နှစ်ခုမှ ဆင့်ပွားသော ကိုယ်ပိုင်လိပ်စာ ရသည်။ ရီလေးက ဆက်စပ်မှုမရှိသော drop box များကိုသာ မြင်ပြီး လူနှစ်ဦးတွဲကို မမြင်ပါ။ အမြန်တွင် ကျွန်ုပ်တို့၏ server များက သင်သုံးသော drop box များပေါ်ရှိ သင့် IP လိပ်စာကို မြင်ပြီး ချတ်တစ်ခုရှိ နှစ်ဦးစလုံး အမြန်ကို သုံးလျှင် IP လိပ်စာနှစ်ခု box တစ်ခုကို မျှသုံးကြောင်းလည်း မြင်သည်။';
 
   @override
   String get seenWhatYouSay => 'သင် ပြောသည်များ';
 
   @override
-  String get seenEndToEndEncrypted =>
-      'Signal double ratchet ဖြင့် အစမှအဆုံး ကုဒ်ဝှက်ပြီး gift wrap အတွင်း ထပ်မံ တံဆိပ်ခတ်ထားသည်။ ကျွန်ုပ်တို့ မဖတ်နိုင်ပါ။';
+  String get seenEndToEndEncrypted => 'Signal double ratchet ဖြင့် အစမှအဆုံး ကုဒ်ဝှက်ပြီး gift wrap အတွင်း ထပ်မံ တံဆိပ်ခတ်ထားသည်။ ကျွန်ုပ်တို့ မဖတ်နိုင်ပါ။';
 
   @override
   String get seenYourIpAddress => 'သင့် IP လိပ်စာ';
@@ -5193,26 +4802,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get seenYourContactGraph => 'သင့်အဆက်အသွယ် ကွန်ရက်ပုံ';
 
   @override
-  String get seenKryfoDoesNotScan =>
-      'Kryfo သည် သင့်အဆက်အသွယ်များကို မစကင်ပါ။ ဤနေရာတွင် ပေါက်ကြားစရာ ဖုန်းနံပါတ်ပင် မရှိပါ။ အမြန်တွင် မည်သည့် IP လိပ်စာများ drop box မျှသုံးသည်ကို ကြည့်၍ ကျွန်ုပ်တို့၏ server များက ၎င်း၏ တစ်စိတ်တစ်ပိုင်းကို ဆက်စပ်နိုင်ခဲ့သည်။ ၎င်းတို့ မည်သည့်မှတ်တမ်းမျှ မထားပါ။';
+  String get seenKryfoDoesNotScan => 'Kryfo သည် သင့်အဆက်အသွယ်များကို မစကင်ပါ။ ဤနေရာတွင် ပေါက်ကြားစရာ ဖုန်းနံပါတ်ပင် မရှိပါ။ အမြန်တွင် မည်သည့် IP လိပ်စာများ drop box မျှသုံးသည်ကို ကြည့်၍ ကျွန်ုပ်တို့၏ server များက ၎င်း၏ တစ်စိတ်တစ်ပိုင်းကို ဆက်စပ်နိုင်ခဲ့သည်။ ၎င်းတို့ မည်သည့်မှတ်တမ်းမျှ မထားပါ။';
 
   @override
   String get seenIntroducer => 'မိတ်ဆက်ပေးသူ';
 
   @override
-  String get seenWhenAContactIntroduces =>
-      'အဆက်အသွယ်တစ်ဦးက သင့်ကို တစ်စုံတစ်ဦးနှင့် မိတ်ဆက်ပေးသောအခါ သင်တို့နှစ်ဦး ယခု ချိတ်ဆက်ထားကြောင်း ထိုအဆက်အသွယ် သိသည်။ အခြားမည်သူမျှ မသိပါ။ ရီလေးက ciphertext ကိုသာ မြင်ပြီး မည်သည့် server မျှ ကွန်ရက်ပုံကို ဘယ်တော့မှ မမြင်ပါ။';
+  String get seenWhenAContactIntroduces => 'အဆက်အသွယ်တစ်ဦးက သင့်ကို တစ်စုံတစ်ဦးနှင့် မိတ်ဆက်ပေးသောအခါ သင်တို့နှစ်ဦး ယခု ချိတ်ဆက်ထားကြောင်း ထိုအဆက်အသွယ် သိသည်။ အခြားမည်သူမျှ မသိပါ။ ရီလေးက ciphertext ကိုသာ မြင်ပြီး မည်သည့် server မျှ ကွန်ရက်ပုံကို ဘယ်တော့မှ မမြင်ပါ။';
 
   @override
   String get seenTheScamShield => 'လိမ်လည်မှုကာကွယ်ရေး';
 
   @override
-  String get seenScamShieldRequestsOnly =>
-      'အက်ပ်နှင့်အတူ ပါလာသော စည်းမျဉ်းများဖြင့် သင့်ဖုန်းပေါ်တွင် လည်ပတ်သည်။ ကွန်ရက် မလို၊ စာရင်းဒေါင်းလုဒ် မရှိ။ သူစိမ်းများ၏ မက်ဆေ့ချ် တောင်းဆိုချက်များကိုသာ ဖတ်ပြီး အဆက်အသွယ် သို့မဟုတ် အဖွဲ့က ပို့သည်ကို ဘယ်တော့မှ မဖတ်ပါ။';
+  String get seenScamShieldRequestsOnly => 'အက်ပ်နှင့်အတူ ပါလာသော စည်းမျဉ်းများဖြင့် သင့်ဖုန်းပေါ်တွင် လည်ပတ်သည်။ ကွန်ရက် မလို၊ စာရင်းဒေါင်းလုဒ် မရှိ။ သူစိမ်းများ၏ မက်ဆေ့ချ် တောင်းဆိုချက်များကိုသာ ဖတ်ပြီး အဆက်အသွယ် သို့မဟုတ် အဖွဲ့က ပို့သည်ကို ဘယ်တော့မှ မဖတ်ပါ။';
 
   @override
-  String get seenScamShieldRequestsOnlyDesk =>
-      'အက်ပ်နှင့်အတူ ပါလာသော စည်းမျဉ်းများဖြင့် သင့်ကွန်ပျူတာပေါ်တွင် လည်ပတ်သည်။ ကွန်ရက် မလို၊ စာရင်းဒေါင်းလုဒ် မရှိ။ သူစိမ်းများ၏ မက်ဆေ့ချ် တောင်းဆိုချက်များကိုသာ ဖတ်ပြီး အဆက်အသွယ် သို့မဟုတ် အဖွဲ့က ပို့သည်ကို ဘယ်တော့မှ မဖတ်ပါ။';
+  String get seenScamShieldRequestsOnlyDesk => 'အက်ပ်နှင့်အတူ ပါလာသော စည်းမျဉ်းများဖြင့် သင့်ကွန်ပျူတာပေါ်တွင် လည်ပတ်သည်။ ကွန်ရက် မလို၊ စာရင်းဒေါင်းလုဒ် မရှိ။ သူစိမ်းများ၏ မက်ဆေ့ချ် တောင်းဆိုချက်များကိုသာ ဖတ်ပြီး အဆက်အသွယ် သို့မဟုတ် အဖွဲ့က ပို့သည်ကို ဘယ်တော့မှ မဖတ်ပါ။';
 
   @override
   String get seenBurnerRooms => 'ခဏသုံးအခန်းများ';
@@ -5221,8 +4826,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get seenRoomKeys => 'အခန်းသော့များ';
 
   @override
-  String get seenYouJoinARoom =>
-      'သင်သည် အခန်းကို ၎င်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်သဖြင့် အတွင်းရှိသူများ အခြားနေရာတွင် အသုံးဝင်မည့် ဘာကိုမျှ မသိရပါ။ နောက်မှ ဝင်သူများ ယခင်စာများ မရပါ။ သက်တမ်းကုန်လျှင် သော့များ၊ မက်ဆေ့ချ်များနှင့် မီဒီယာများကို ဖျက်ဆီးသည်။';
+  String get seenYouJoinARoom => 'သင်သည် အခန်းကို ၎င်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်သဖြင့် အတွင်းရှိသူများ အခြားနေရာတွင် အသုံးဝင်မည့် ဘာကိုမျှ မသိရပါ။ နောက်မှ ဝင်သူများ ယခင်စာများ မရပါ။ သက်တမ်းကုန်လျှင် သော့များ၊ မက်ဆေ့ချ်များနှင့် မီဒီယာများကို ဖျက်ဆီးသည်။';
 
   @override
   String get seenLinkPreviews => 'လင့်ခ် အစမ်းကြည့်များ';
@@ -5231,35 +4835,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get seenOverTor => 'Tor ဖြင့်';
 
   @override
-  String get seenAPreviewIsFetched =>
-      'အစမ်းကြည့်ကို ပို့သူက Tor ဖြင့် ရယူပြီး ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အတွင်း ပါသွားသည်။ လက်ခံသောဖုန်းက မည်သည့်တောင်းဆိုမှုမျှ မပြုပါ။ ဝက်ဘ်ဆိုက်က Tor သုံးသူတစ်ဦး စာမျက်နှာတစ်ခု တောင်းသည်ကိုသာ သိပြီး အခြားဘာမျှ မသိပါ။ ပုံ ဘယ်တော့မှ မဖွင့်ပါ၊ သူစိမ်း၏ လင့်ခ်သည် ရိုးရိုးစာသားအဖြစ် ရှိနေသည်။';
+  String get seenAPreviewIsFetched => 'အစမ်းကြည့်ကို ပို့သူက Tor ဖြင့် ရယူပြီး ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အတွင်း ပါသွားသည်။ လက်ခံသောဖုန်းက မည်သည့်တောင်းဆိုမှုမျှ မပြုပါ။ ဝက်ဘ်ဆိုက်က Tor သုံးသူတစ်ဦး စာမျက်နှာတစ်ခု တောင်းသည်ကိုသာ သိပြီး အခြားဘာမျှ မသိပါ။ ပုံ ဘယ်တော့မှ မဖွင့်ပါ၊ သူစိမ်း၏ လင့်ခ်သည် ရိုးရိုးစာသားအဖြစ် ရှိနေသည်။';
 
   @override
-  String get seenAPreviewIsFetchedDesk =>
-      'အစမ်းကြည့်ကို ပို့သူက Tor ဖြင့် ရယူပြီး ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အတွင်း ပါသွားသည်။ လက်ခံသောစက်က မည်သည့်တောင်းဆိုမှုမျှ မပြုပါ။ ဝက်ဘ်ဆိုက်က Tor သုံးသူတစ်ဦး စာမျက်နှာတစ်ခု တောင်းသည်ကိုသာ သိပြီး အခြားဘာမျှ မသိပါ။ ပုံ ဘယ်တော့မှ မဖွင့်ပါ၊ သူစိမ်း၏ လင့်ခ်သည် ရိုးရိုးစာသားအဖြစ် ရှိနေသည်။';
+  String get seenAPreviewIsFetchedDesk => 'အစမ်းကြည့်ကို ပို့သူက Tor ဖြင့် ရယူပြီး ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်အတွင်း ပါသွားသည်။ လက်ခံသောစက်က မည်သည့်တောင်းဆိုမှုမျှ မပြုပါ။ ဝက်ဘ်ဆိုက်က Tor သုံးသူတစ်ဦး စာမျက်နှာတစ်ခု တောင်းသည်ကိုသာ သိပြီး အခြားဘာမျှ မသိပါ။ ပုံ ဘယ်တော့မှ မဖွင့်ပါ၊ သူစိမ်း၏ လင့်ခ်သည် ရိုးရိုးစာသားအဖြစ် ရှိနေသည်။';
 
   @override
-  String get seenASeizedUnlockedPhone =>
-      'သိမ်းဆည်းခံရသော သော့ဖွင့်ထားသည့် ဖုန်း';
+  String get seenASeizedUnlockedPhone => 'သိမ်းဆည်းခံရသော သော့ဖွင့်ထားသည့် ဖုန်း';
 
   @override
-  String get seenASeizedUnlockedPhoneDesk =>
-      'သိမ်းဆည်းခံရသော သော့ဖွင့်ထားသည့် ကွန်ပျူတာ';
+  String get seenASeizedUnlockedPhoneDesk => 'သိမ်းဆည်းခံရသော သော့ဖွင့်ထားသည့် ကွန်ပျူတာ';
 
   @override
-  String get seenIfSomeoneHoldsYour =>
-      'တစ်စုံတစ်ဦးက သင့်ဖုန်းကို ဖွင့်ထားလျက် ကိုင်ထားလျှင် သင့်မက်ဆေ့ချ်များကို ဖတ်နိုင်သည်။ အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှုသည် ထိုအချိန်မတိုင်မီ ကူညီသည်၊ နောက်မှ မဟုတ်ပါ။';
+  String get seenIfSomeoneHoldsYour => 'တစ်စုံတစ်ဦးက သင့်ဖုန်းကို ဖွင့်ထားလျက် ကိုင်ထားလျှင် သင့်မက်ဆေ့ချ်များကို ဖတ်နိုင်သည်။ အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှုသည် ထိုအချိန်မတိုင်မီ ကူညီသည်၊ နောက်မှ မဟုတ်ပါ။';
 
   @override
-  String get seenIfSomeoneHoldsYourDesk =>
-      'တစ်စုံတစ်ဦးက သင့်သော့ဖွင့်ထားသော ကွန်ပျူတာရှေ့ ထိုင်လျှင် သင့်မက်ဆေ့ချ်များကို ဖတ်နိုင်သည်။ အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှုသည် ထိုအချိန်မတိုင်မီ ကူညီသည်၊ နောက်မှ မဟုတ်ပါ။';
+  String get seenIfSomeoneHoldsYourDesk => 'တစ်စုံတစ်ဦးက သင့်သော့ဖွင့်ထားသော ကွန်ပျူတာရှေ့ ထိုင်လျှင် သင့်မက်ဆေ့ချ်များကို ဖတ်နိုင်သည်။ အက်ပ်သော့၊ အပြီးဖျက် PIN နှင့် ကုဒ်ဝှက်ထားသော သိုလှောင်မှုသည် ထိုအချိန်မတိုင်မီ ကူညီသည်၊ နောက်မှ မဟုတ်ပါ။';
 
   @override
   String get seenTheCryptoItself => 'crypto ကိုယ်တိုင်';
 
   @override
-  String get seenTheRatchetAndStorage =>
-      'ratchet နှင့် သိုလှောင်မှုအလွှာများသည် စံဖြစ်သည်။ ၎င်းတို့ကို ဆက်သွယ်ပေးသော အလွှာမှာ ကျွန်ုပ်တို့၏ကိုယ်ပိုင်ဖြစ်ပြီး လွတ်လပ်သူ မည်သူမျှ မစစ်ဆေးရသေးပါ။ ၎င်းသည် alpha software ဖြစ်သည်။';
+  String get seenTheRatchetAndStorage => 'ratchet နှင့် သိုလှောင်မှုအလွှာများသည် စံဖြစ်သည်။ ၎င်းတို့ကို ဆက်သွယ်ပေးသော အလွှာမှာ ကျွန်ုပ်တို့၏ကိုယ်ပိုင်ဖြစ်ပြီး လွတ်လပ်သူ မည်သူမျှ မစစ်ဆေးရသေးပါ။ ၎င်းသည် alpha software ဖြစ်သည်။';
 
   @override
   String get seenFast => 'အမြန်';
@@ -5268,12 +4865,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsWipeKryfo => 'Kryfo ကို အပြီးဖျက်မလား?';
 
   @override
-  String get settingsIdentityMessagesContactsAnd =>
-      'ဤဖုန်းပေါ်ရှိ ကိုယ်ပိုင်အမှတ်အသား၊ မက်ဆေ့ချ်များ၊ အဆက်အသွယ်များနှင့် ဆက်တင်များ။ အရန်မရှိလျှင် အပြီးပျောက်မည်။';
+  String get settingsIdentityMessagesContactsAnd => 'ဤဖုန်းပေါ်ရှိ ကိုယ်ပိုင်အမှတ်အသား၊ မက်ဆေ့ချ်များ၊ အဆက်အသွယ်များနှင့် ဆက်တင်များ။ အရန်မရှိလျှင် အပြီးပျောက်မည်။';
 
   @override
-  String get settingsIdentityMessagesContactsAndDesk =>
-      'ဤကွန်ပျူတာပေါ်ရှိ ကိုယ်ပိုင်အမှတ်အသား၊ မက်ဆေ့ချ်များ၊ အဆက်အသွယ်များနှင့် ဆက်တင်များ။ အရန်မရှိလျှင် အပြီးပျောက်မည်။';
+  String get settingsIdentityMessagesContactsAndDesk => 'ဤကွန်ပျူတာပေါ်ရှိ ကိုယ်ပိုင်အမှတ်အသား၊ မက်ဆေ့ချ်များ၊ အဆက်အသွယ်များနှင့် ဆက်တင်များ။ အရန်မရှိလျှင် အပြီးပျောက်မည်။';
 
   @override
   String get commonContinue => 'ဆက်လုပ်ရန်';
@@ -5345,19 +4940,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsAcceptIntroductions => 'မိတ်ဆက်မှုများ လက်ခံရန်';
 
   @override
-  String get settingsFriendsCanIntroduceYou =>
-      'မိတ်ဆွေများက ၎င်းတို့၏ အသိများနှင့် သင့်ကို မိတ်ဆက်ပေးနိုင်သည်';
+  String get settingsFriendsCanIntroduceYou => 'မိတ်ဆွေများက ၎င်းတို့၏ အသိများနှင့် သင့်ကို မိတ်ဆက်ပေးနိုင်သည်';
 
   @override
   String get settingsScamShield => 'လိမ်လည်မှုကာကွယ်ရေး';
 
   @override
-  String get settingsScamShieldHint =>
-      'သင့်ဖုန်းပေါ်တွင်သာ စစ်သည်၊ ဘာမျှ မထွက်ပါ';
+  String get settingsScamShieldHint => 'သင့်ဖုန်းပေါ်တွင်သာ စစ်သည်၊ ဘာမျှ မထွက်ပါ';
 
   @override
-  String get settingsScamShieldHintDesk =>
-      'သင့်ကွန်ပျူတာပေါ်တွင်သာ စစ်သည်၊ ဘာမျှ မထွက်ပါ';
+  String get settingsScamShieldHintDesk => 'သင့်ကွန်ပျူတာပေါ်တွင်သာ စစ်သည်၊ ဘာမျှ မထွက်ပါ';
 
   @override
   String get typingNow => 'ရိုက်နေသည်';
@@ -5366,19 +4958,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsTypingIndicator => 'ရိုက်နေကြောင်း ပြသခြင်း';
 
   @override
-  String get settingsTypingIndicatorHint =>
-      'တစ်ဦး ရိုက်နေကြောင်း နှစ်ဦးစလုံး မြင်ရသည်။ ၎င်းသည် Tor ဖြင့် သူတို့ထံ တိုက်ရိုက်သွားပြီး ရီလေးမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
+  String get settingsTypingIndicatorHint => 'တစ်ဦး ရိုက်နေကြောင်း နှစ်ဦးစလုံး မြင်ရသည်။ ၎င်းသည် Tor ဖြင့် သူတို့ထံ တိုက်ရိုက်သွားပြီး ရီလေးမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
 
   @override
   String get settingsTypingOnionOnly => 'သီးသန့်တွင် ရနိုင်သည်';
 
   @override
-  String get settingsTypingBridgesOff =>
-      'တံတားများ သုံးနေစဉ် ပိတ်ထားသည်: သင့်ချိတ်ဆက်မှုကို စောင့်ကြည့်သူက ရိုက်နေသည့် အချက်ပြမှုများကို တိုက်ဆိုင်နိုင်သည်။ တံတားများ ပိတ်လျှင် ၎င်းကိုယ်တိုင် ပြန်လာမည်။';
+  String get settingsTypingBridgesOff => 'တံတားများ သုံးနေစဉ် ပိတ်ထားသည်: သင့်ချိတ်ဆက်မှုကို စောင့်ကြည့်သူက ရိုက်နေသည့် အချက်ပြမှုများကို တိုက်ဆိုင်နိုင်သည်။ တံတားများ ပိတ်လျှင် ၎င်းကိုယ်တိုင် ပြန်လာမည်။';
 
   @override
-  String get contactTypingPhoneOnly =>
-      'ရိုက်နေကြောင်းကို သင့်ဖုန်းတွင်သာ ပြသည်။';
+  String get contactTypingPhoneOnly => 'ရိုက်နေကြောင်းကို သင့်ဖုန်းတွင်သာ ပြသည်။';
 
   @override
   String get settingsLightTheme => 'အလင်း theme';
@@ -5423,26 +5012,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsHowItProtectsYou => 'သင့်ကို ကာကွယ်ပုံ';
 
   @override
-  String get settingsResetMyInviteLink =>
-      'ကျွန်ုပ်၏ ဖိတ်ကြားလင့်ခ်ကို ပြန်သတ်မှတ်ရန်';
+  String get settingsResetMyInviteLink => 'ကျွန်ုပ်၏ ဖိတ်ကြားလင့်ခ်ကို ပြန်သတ်မှတ်ရန်';
 
   @override
-  String get settingsOldLinksAndCodes =>
-      'လင့်ခ်ဟောင်းများနှင့် ကုဒ်ဟောင်းများ လူတိုင်းအတွက် အလုပ်မလုပ်တော့ပါ';
+  String get settingsOldLinksAndCodes => 'လင့်ခ်ဟောင်းများနှင့် ကုဒ်ဟောင်းများ လူတိုင်းအတွက် အလုပ်မလုပ်တော့ပါ';
 
   @override
   String get settingsResetInviteLink => 'ဖိတ်ကြားလင့်ခ်ကို ပြန်သတ်မှတ်မလား?';
 
   @override
-  String get settingsAnyoneWithAnOld =>
-      'ကုဒ်ဟောင်း သို့မဟုတ် လင့်ခ်ဟောင်းရှိသူ မည်သူမဆို မည်သည့်လမ်းကြောင်းမှမျှ သင့်ထံ မရောက်နိုင်တော့ပါ။ ၎င်းရှိသော်လည်း မသုံးဖူးသူများ သင့်ထံမှ အသစ်လိုမည်။ အဆက်အသွယ်များ၊ ချတ်များနှင့် မှတ်တမ်းများ ကျန်ရှိမည်။';
+  String get settingsAnyoneWithAnOld => 'ကုဒ်ဟောင်း သို့မဟုတ် လင့်ခ်ဟောင်းရှိသူ မည်သူမဆို မည်သည့်လမ်းကြောင်းမှမျှ သင့်ထံ မရောက်နိုင်တော့ပါ။ ၎င်းရှိသော်လည်း မသုံးဖူးသူများ သင့်ထံမှ အသစ်လိုမည်။ အဆက်အသွယ်များ၊ ချတ်များနှင့် မှတ်တမ်းများ ကျန်ရှိမည်။';
 
   @override
   String get settingsReset => 'ပြန်သတ်မှတ်ရန်';
 
   @override
-  String get settingsInviteResetShareThe =>
-      'ဖိတ်ကြားချက် ပြန်သတ်မှတ်ပြီး · ကုဒ်အသစ် မျှဝေပါ';
+  String get settingsInviteResetShareThe => 'ဖိတ်ကြားချက် ပြန်သတ်မှတ်ပြီး · ကုဒ်အသစ် မျှဝေပါ';
 
   @override
   String get settingsWhatWeCanSee => 'ကျွန်ုပ်တို့ မြင်နိုင်သည်များ';
@@ -5460,19 +5045,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsReportInKryfo => 'Kryfo တွင် ရေးရန်';
 
   @override
-  String get settingsReportInKryfoSub =>
-      'Marios နှင့် ချတ်။ အမည်မဖော်ဘဲ ရေးနိုင်သည်။';
+  String get settingsReportInKryfoSub => 'Marios နှင့် ချတ်။ အမည်မဖော်ဘဲ ရေးနိုင်သည်။';
 
   @override
   String get settingsReportByEmail => 'အီးမေးလ် ပို့ရန်';
 
   @override
-  String get settingsReportByEmailSub =>
-      'gnosiworks@proton.me၊ သင့်မေးလ်အက်ပ်မှ';
+  String get settingsReportByEmailSub => 'gnosiworks@proton.me၊ သင့်မေးလ်အက်ပ်မှ';
 
   @override
-  String get settingsBugOrSecurityFlaw =>
-      'bug သို့မဟုတ် လုံခြုံရေး ချို့ယွင်းချက်';
+  String get settingsBugOrSecurityFlaw => 'bug သို့မဟုတ် လုံခြုံရေး ချို့ယွင်းချက်';
 
   @override
   String get settingsOpenSource => 'ပွင့်လင်းရင်းမြစ်';
@@ -5481,19 +5063,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsLinkCopied => 'လင့်ခ် ကူးယူပြီး';
 
   @override
-  String get settingsTheOfflineMapIn =>
-      'ကိရိယာများရှိ အော့ဖ်လိုင်းမြေပုံကို Natural Earth (public domain) မှ ဆွဲထားသည်။ မြို့အမည်များမှာ GeoNames၊ geonames.org မှ ဖြစ်ပြီး CC BY 4.0 အောက်တွင် ရှိသည်။';
+  String get settingsTheOfflineMapIn => 'ကိရိယာများရှိ အော့ဖ်လိုင်းမြေပုံကို Natural Earth (public domain) မှ ဆွဲထားသည်။ မြို့အမည်များမှာ GeoNames၊ geonames.org မှ ဖြစ်ပြီး CC BY 4.0 အောက်တွင် ရှိသည်။';
 
   @override
-  String get settingsNotIndependentlyAuditedPre =>
-      'လွတ်လပ်စွာ စစ်ဆေးအကဲဖြတ်ခြင်း မခံရသေး။ Alpha: စမ်းသပ်ရန် ကောင်းသည်၊ အန္တရာယ်မြင့်သော အသုံးအတွက် မဟုတ်သေးပါ။';
+  String get settingsNotIndependentlyAuditedPre => 'လွတ်လပ်စွာ စစ်ဆေးအကဲဖြတ်ခြင်း မခံရသေး။ Alpha: စမ်းသပ်ရန် ကောင်းသည်၊ အန္တရာယ်မြင့်သော အသုံးအတွက် မဟုတ်သေးပါ။';
 
   @override
   String get settingsFollowTitle => 'GnosiWorks (developer) ကို follow လုပ်ရန်';
 
   @override
-  String get settingsFollowBrowserNote =>
-      'သင့်ဘရောက်ဆာတွင် Kryfo အပြင်ဘက်၌ ဖွင့်သည်။';
+  String get settingsFollowBrowserNote => 'သင့်ဘရောက်ဆာတွင် Kryfo အပြင်ဘက်၌ ဖွင့်သည်။';
 
   @override
   String get settingsFollowOpen => 'ဖွင့်ရန်';
@@ -5510,8 +5089,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsWipeKryfoFromThis => 'ဤဖုန်းမှ Kryfo ကို အပြီးဖျက်ရန်';
 
   @override
-  String get settingsWipeKryfoFromThisDesk =>
-      'ဤကွန်ပျူတာမှ Kryfo ကို အပြီးဖျက်ရန်';
+  String get settingsWipeKryfoFromThisDesk => 'ဤကွန်ပျူတာမှ Kryfo ကို အပြီးဖျက်ရန်';
 
   @override
   String get toolsMoreTools => 'ကိရိယာ နောက်ထပ်';
@@ -5520,26 +5098,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get toolsMakeAPrivateQr => 'ကိုယ်ရေးကိုယ်တာ QR ကုဒ် ဖန်တီးရန်';
 
   @override
-  String get toolsLinksWiFiContacts =>
-      'လင့်ခ်၊ Wi-Fi၊ အဆက်အသွယ်နှင့် အခြား။ အော့ဖ်လိုင်း ဖန်တီးသည်';
+  String get toolsLinksWiFiContacts => 'လင့်ခ်၊ Wi-Fi၊ အဆက်အသွယ်နှင့် အခြား။ အော့ဖ်လိုင်း ဖန်တီးသည်';
 
   @override
   String get toolsLockAFile => 'ဖိုင် သော့ခတ်ရန်';
 
   @override
-  String get toolsWithAPasswordOpens =>
-      'စကားဝှက်ဖြင့်။ age ဖြင့် မည်သည့်နေရာတွင်မဆို ဖွင့်နိုင်သည်';
+  String get toolsWithAPasswordOpens => 'စကားဝှက်ဖြင့်။ age ဖြင့် မည်သည့်နေရာတွင်မဆို ဖွင့်နိုင်သည်';
 
   @override
   String get toolsOpenALockedFile => 'သော့ခတ်ထားသော ဖိုင်ဖွင့်ရန်';
 
   @override
-  String get toolsAnyAgeFileSomeone =>
-      'တစ်စုံတစ်ဦး ပို့သော မည်သည့် .age ဖိုင်မဆို';
+  String get toolsAnyAgeFileSomeone => 'တစ်စုံတစ်ဦး ပို့သော မည်သည့် .age ဖိုင်မဆို';
 
   @override
-  String get toolsWorksOfflineNoContacts =>
-      'အော့ဖ်လိုင်း အလုပ်လုပ်သည် · အဆက်အသွယ် မလို';
+  String get toolsWorksOfflineNoContacts => 'အော့ဖ်လိုင်း အလုပ်လုပ်သည် · အဆက်အသွယ် မလို';
 
   @override
   String get toolsUsefulFrom => 'အသုံးဝင်သည်';
@@ -5548,27 +5122,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get toolsTheFirstMinute => 'ပထမမိနစ်ကတည်းက။';
 
   @override
-  String get toolsEverythingHereHappensOn =>
-      'ဤနေရာရှိ အရာအားလုံး ဤဖုန်းပေါ်တွင် ဖြစ်သည်။ ဘာမျှ upload မလုပ်ပါ၊ အခြားမည်သူမျှ Kryfo သုံးရန် မလိုပါ။';
+  String get toolsEverythingHereHappensOn => 'ဤနေရာရှိ အရာအားလုံး ဤဖုန်းပေါ်တွင် ဖြစ်သည်။ ဘာမျှ upload မလုပ်ပါ၊ အခြားမည်သူမျှ Kryfo သုံးရန် မလိုပါ။';
 
   @override
-  String get toolsEverythingHereHappensOnDesk =>
-      'ဤနေရာရှိ အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင် ဖြစ်သည်။ ဘာမျှ upload မလုပ်ပါ၊ အခြားမည်သူမျှ Kryfo သုံးရန် မလိုပါ။';
+  String get toolsEverythingHereHappensOnDesk => 'ဤနေရာရှိ အရာအားလုံး ဤကွန်ပျူတာပေါ်တွင် ဖြစ်သည်။ ဘာမျှ upload မလုပ်ပါ၊ အခြားမည်သူမျှ Kryfo သုံးရန် မလိုပါ။';
 
   @override
   String get toolsPhotoCleaner => 'ဓာတ်ပုံသန့်စင်ရန်';
 
   @override
-  String get toolsRemovesHiddenInfo =>
-      'နေရာ၊ အချိန်နှင့် ဖုန်းမော်ဒယ်ကဲ့သို့ ဝှက်ထားသော အချက်အလက် (မက်တာဒေတာ) ကို ဖယ်သည်';
+  String get toolsRemovesHiddenInfo => 'နေရာ၊ အချိန်နှင့် ဖုန်းမော်ဒယ်ကဲ့သို့ ဝှက်ထားသော အချက်အလက် (မက်တာဒေတာ) ကို ဖယ်သည်';
 
   @override
-  String get toolsPickAPhotoAnd =>
-      'ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုတစ်ခု ရွေး၍ ၎င်းက ဘာတွေ ပေါက်ကြားစေသည်ကို ကြည့်ပြီး တစ်ချက်နှိပ်ရုံဖြင့် အားလုံး ဖယ်ပါ။ ဓာတ်ပုံပြခန်းမှ Kryfo သို့လည်း မျှဝေနိုင်သည်။';
+  String get toolsPickAPhotoAnd => 'ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုတစ်ခု ရွေး၍ ၎င်းက ဘာတွေ ပေါက်ကြားစေသည်ကို ကြည့်ပြီး တစ်ချက်နှိပ်ရုံဖြင့် အားလုံး ဖယ်ပါ။ ဓာတ်ပုံပြခန်းမှ Kryfo သို့လည်း မျှဝေနိုင်သည်။';
 
   @override
-  String get toolsPickAPhotoAndDesk =>
-      'ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုတစ်ခု ရွေး၍ ၎င်းက ဘာတွေ ပေါက်ကြားစေသည်ကို ကြည့်ပြီး တစ်ချက်နှိပ်ရုံဖြင့် အားလုံး ဖယ်ပါ။ ဤနေရာသို့ ဆွဲချ သို့မဟုတ် ကူးထည့်နိုင်သည်။';
+  String get toolsPickAPhotoAndDesk => 'ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုတစ်ခု ရွေး၍ ၎င်းက ဘာတွေ ပေါက်ကြားစေသည်ကို ကြည့်ပြီး တစ်ချက်နှိပ်ရုံဖြင့် အားလုံး ဖယ်ပါ။ ဤနေရာသို့ ဆွဲချ သို့မဟုတ် ကူးထည့်နိုင်သည်။';
 
   @override
   String get toolsPickAPhoto => 'ဓာတ်ပုံ ရွေးရန်';
@@ -5580,12 +5149,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get transportTransport => 'ပို့ဆောင်မှု';
 
   @override
-  String get transportNothingHereLeavesThe =>
-      'ဤနေရာမှ ဘာမျှ ဖုန်းအပြင်သို့ မထွက်ပါ။ ၎င်းသည် engine က ဘာလုပ်ရမည်ကို ဆုံးဖြတ်ရန် သုံးသော အခြေအနေ အတူတူ ဖြစ်သည်။';
+  String get transportNothingHereLeavesThe => 'ဤနေရာမှ ဘာမျှ ဖုန်းအပြင်သို့ မထွက်ပါ။ ၎င်းသည် engine က ဘာလုပ်ရမည်ကို ဆုံးဖြတ်ရန် သုံးသော အခြေအနေ အတူတူ ဖြစ်သည်။';
 
   @override
-  String get transportNothingHereLeavesTheDesk =>
-      'ဤနေရာမှ ဘာမျှ ကွန်ပျူတာအပြင်သို့ မထွက်ပါ။ ၎င်းသည် engine က ဘာလုပ်ရမည်ကို ဆုံးဖြတ်ရန် သုံးသော အခြေအနေ အတူတူ ဖြစ်သည်။';
+  String get transportNothingHereLeavesTheDesk => 'ဤနေရာမှ ဘာမျှ ကွန်ပျူတာအပြင်သို့ မထွက်ပါ။ ၎င်းသည် engine က ဘာလုပ်ရမည်ကို ဆုံးဖြတ်ရန် သုံးသော အခြေအနေ အတူတူ ဖြစ်သည်။';
 
   @override
   String get transportStayingAlive => 'ဆက်ရှင်သန်နေသည်';
@@ -5628,8 +5195,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String transportFails(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5666,12 +5232,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get transportWithNoContactsThe =>
-      'အဆက်အသွယ် မရှိလျှင် အက်ပ်သည် ရီလေးလိပ်စာ မည်သည့်တစ်ခုကိုမျှ subscribe မလုပ်သဖြင့် မည်သည့်မက်ဆေ့ချ်မျှ သင့်ထံ မရောက်နိုင်ပါ။ ပြင်ရန် တစ်ဦးကို စကင်ဖတ်ပါ။';
+  String get transportWithNoContactsThe => 'အဆက်အသွယ် မရှိလျှင် အက်ပ်သည် ရီလေးလိပ်စာ မည်သည့်တစ်ခုကိုမျှ subscribe မလုပ်သဖြင့် မည်သည့်မက်ဆေ့ချ်မျှ သင့်ထံ မရောက်နိုင်ပါ။ ပြင်ရန် တစ်ဦးကို စကင်ဖတ်ပါ။';
 
   @override
-  String get transportWithNoContactsTheDesk =>
-      'အဆက်အသွယ် မရှိလျှင် အက်ပ်သည် ရီလေးလိပ်စာ မည်သည့်တစ်ခုကိုမျှ subscribe မလုပ်သဖြင့် မည်သည့်မက်ဆေ့ချ်မျှ သင့်ထံ မရောက်နိုင်ပါ။ ပြင်ရန် တစ်ဦးကို ထည့်ပါ။';
+  String get transportWithNoContactsTheDesk => 'အဆက်အသွယ် မရှိလျှင် အက်ပ်သည် ရီလေးလိပ်စာ မည်သည့်တစ်ခုကိုမျှ subscribe မလုပ်သဖြင့် မည်သည့်မက်ဆေ့ချ်မျှ သင့်ထံ မရောက်နိုင်ပါ။ ပြင်ရန် တစ်ဦးကို ထည့်ပါ။';
 
   @override
   String get transportSendAnythingWaitingNow => 'စောင့်နေသမျှ ယခု ပို့ရန်';
@@ -5878,11 +5442,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String transportDialsTimeouts(int dials, int timeouts) {
-    final intl.NumberFormat dialsNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat dialsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String dialsString = dialsNumberFormat.format(dials);
-    final intl.NumberFormat timeoutsNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat timeoutsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String timeoutsString = timeoutsNumberFormat.format(timeouts);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5935,8 +5497,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String vouchersVouchedBy(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -5952,8 +5513,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get wallpaperAtmosphere => 'လေထုအငွေ့အသက်';
 
   @override
-  String get wallpaperJustForYouThey =>
-      'သင့်အတွက်သာ။ သူတို့ ကိုယ့်ဟာကိုယ် မြင်ရသည်။';
+  String get wallpaperJustForYouThey => 'သင့်အတွက်သာ။ သူတို့ ကိုယ့်ဟာကိုယ် မြင်ရသည်။';
 
   @override
   String get wallpaperYourPhoto => 'သင့်ဓာတ်ပုံ';
@@ -5977,55 +5537,46 @@ class AppLocalizationsMy extends AppLocalizations {
   String get whyKryfoWhyKryfo => 'ဘာကြောင့် Kryfo လဲ';
 
   @override
-  String get whyKryfoKryfoKreeFoGreek =>
-      'Kryfo · ခရီ-ဖို · ဂရိဘာသာဖြင့် “ဝှက်ထားသော”။\nမည်သူမျှ စောင့်ကြည့်မနေစေရန် တည်ဆောက်ထားသော တိတ်ဆိတ်သည့် စကားပြောရာနေရာ။';
+  String get whyKryfoKryfoKreeFoGreek => 'Kryfo · ခရီ-ဖို · ဂရိဘာသာဖြင့် “ဝှက်ထားသော”။\nမည်သူမျှ စောင့်ကြည့်မနေစေရန် တည်ဆောက်ထားသော တိတ်ဆိတ်သည့် စကားပြောရာနေရာ။';
 
   @override
   String get whyKryfoRoutedThroughTor => 'Tor မှတစ်ဆင့်';
 
   @override
-  String get whyKryfoByDefaultEveryMessage =>
-      'မူလအားဖြင့် မက်ဆေ့ချ်တိုင်းသည် ရီလေးကွင်းဆက်ဖြစ်သော Tor မှတစ်ဆင့် သွားသည်။ ကျွန်ုပ်တို့ပင် မဟုတ်၊ သင့်ကွန်ရက်ပင် မဟုတ်၊ မည်သူမျှ သင် မည်သူနှင့် ပြောသည် သို့မဟုတ် သင်ဘယ်မှာရှိသည်ကို မမြင်နိုင်ပါ။';
+  String get whyKryfoByDefaultEveryMessage => 'မူလအားဖြင့် မက်ဆေ့ချ်တိုင်းသည် ရီလေးကွင်းဆက်ဖြစ်သော Tor မှတစ်ဆင့် သွားသည်။ ကျွန်ုပ်တို့ပင် မဟုတ်၊ သင့်ကွန်ရက်ပင် မဟုတ်၊ မည်သူမျှ သင် မည်သူနှင့် ပြောသည် သို့မဟုတ် သင်ဘယ်မှာရှိသည်ကို မမြင်နိုင်ပါ။';
 
   @override
   String get whyKryfoEndToEndEncrypted => 'အစမှအဆုံး ကုဒ်ဝှက်ထားသည်';
 
   @override
-  String get whyKryfoMessagesAreSealedWith =>
-      'မက်ဆေ့ချ်များကို သင်နှင့် သင်ပြောနေသူသာ ကိုင်ထားသော သော့များဖြင့် တံဆိပ်ခတ်ထားသည်။ ကျွန်ုပ်တို့ မဖတ်နိုင်ပါ။';
+  String get whyKryfoMessagesAreSealedWith => 'မက်ဆေ့ချ်များကို သင်နှင့် သင်ပြောနေသူသာ ကိုင်ထားသော သော့များဖြင့် တံဆိပ်ခတ်ထားသည်။ ကျွန်ုပ်တို့ မဖတ်နိုင်ပါ။';
 
   @override
-  String get whyKryfoNoServersHoldingYour =>
-      'သင့်ဘဝကို ကိုင်ထားသော server မရှိ';
+  String get whyKryfoNoServersHoldingYour => 'သင့်ဘဝကို ကိုင်ထားသော server မရှိ';
 
   @override
-  String get whyKryfoNoAccountNoPhone =>
-      'အကောင့်မရှိ၊ ဖုန်းနံပါတ်မရှိ၊ သင့်ချတ်များကို သိမ်းသော ဗဟို server မရှိ။ ၎င်းတို့ ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်ထားလျက် ရှိသည်။';
+  String get whyKryfoNoAccountNoPhone => 'အကောင့်မရှိ၊ ဖုန်းနံပါတ်မရှိ၊ သင့်ချတ်များကို သိမ်းသော ဗဟို server မရှိ။ ၎င်းတို့ ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်ထားလျက် ရှိသည်။';
 
   @override
-  String get whyKryfoNoAccountNoPhoneDesk =>
-      'အကောင့်မရှိ၊ ဖုန်းနံပါတ်မရှိ၊ သင့်ချတ်များကို သိမ်းသော ဗဟို server မရှိ။ ၎င်းတို့ ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်ထားလျက် ရှိသည်။';
+  String get whyKryfoNoAccountNoPhoneDesk => 'အကောင့်မရှိ၊ ဖုန်းနံပါတ်မရှိ၊ သင့်ချတ်များကို သိမ်းသော ဗဟို server မရှိ။ ၎င်းတို့ ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်ထားလျက် ရှိသည်။';
 
   @override
   String get whyKryfoNothingLeaks => 'ဘာမျှ မပေါက်ကြားပါ';
 
   @override
-  String get whyKryfoNoReceiptsTyping =>
-      'ဖတ်ပြီးကြောင်း ပြေစာ မရှိ၊ အဆက်အသွယ်စာရင်း upload မရှိ။ ရိုက်နေကြောင်းကို သင်စာရေးနေသူထံသာ Tor ဖြင့် တိုက်ရိုက်ပြပြီး server မှတစ်ဆင့် ဘယ်တော့မှ မပြပါ။ အက်ပ်အများစုက မက်တာဒေတာ ပေါက်ကြားစေသည်။ Kryfo ကို မပေါက်ကြားစေရန် တည်ဆောက်ထားသည်။';
+  String get whyKryfoNoReceiptsTyping => 'ဖတ်ပြီးကြောင်း ပြေစာ မရှိ၊ အဆက်အသွယ်စာရင်း upload မရှိ။ ရိုက်နေကြောင်းကို သင်စာရေးနေသူထံသာ Tor ဖြင့် တိုက်ရိုက်ပြပြီး server မှတစ်ဆင့် ဘယ်တော့မှ မပြပါ။ အက်ပ်အများစုက မက်တာဒေတာ ပေါက်ကြားစေသည်။ Kryfo ကို မပေါက်ကြားစေရန် တည်ဆောက်ထားသည်။';
 
   @override
   String get whyKryfoVerifyItIsReally => 'တကယ် သူတို့ ဖြစ်ကြောင်း အတည်ပြုပါ';
 
   @override
-  String get whyKryfoCompareASafetyNumber =>
-      'လူကိုယ်တိုင် သို့မဟုတ် ယုံကြည်ရသော လမ်းကြောင်းဖြင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ၊ သို့မှသာ သင့်အဆက်အသွယ်ကို မည်သူမျှ အယောင်ဆောင်မနေကြောင်း သိမည်။';
+  String get whyKryfoCompareASafetyNumber => 'လူကိုယ်တိုင် သို့မဟုတ် ယုံကြည်ရသော လမ်းကြောင်းဖြင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ၊ သို့မှသာ သင့်အဆက်အသွယ်ကို မည်သူမျှ အယောင်ဆောင်မနေကြောင်း သိမည်။';
 
   @override
   String get whyKryfoTheHonestPart => 'ရိုးသားသော အပိုင်း';
 
   @override
-  String get whyKryfoKryfoIsPreAlpha =>
-      'Kryfo သည် alpha အဆင့်တွင် ရှိပြီး စစ်ဆေးအကဲဖြတ်ခြင်း မခံရသေးပါ။ crypto သည် အစစ်ဖြစ်သော်လည်း ပြင်ပကျွမ်းကျင်သူ မစစ်ဆေးရသေးသဖြင့် သင့်ဘေးကင်းမှု မူတည်နေသည့်နေရာတွင် ယခုထိ အားမကိုးပါနှင့်။';
+  String get whyKryfoKryfoIsPreAlpha => 'Kryfo သည် alpha အဆင့်တွင် ရှိပြီး စစ်ဆေးအကဲဖြတ်ခြင်း မခံရသေးပါ။ crypto သည် အစစ်ဖြစ်သော်လည်း ပြင်ပကျွမ်းကျင်သူ မစစ်ဆေးရသေးသဖြင့် သင့်ဘေးကင်းမှု မူတည်နေသည့်နေရာတွင် ယခုထိ အားမကိုးပါနှင့်။';
 
   @override
   String get cleanerLocation => 'တည်နေရာ';
@@ -6059,8 +5610,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String cleaner1OtherField(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6072,13 +5622,11 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get lockWordsFourRandomWordsBeat =>
-      'ကျပန်းစကားလုံး လေးလုံးသည် ဉာဏ်ကောင်းသော စကားလုံးတစ်လုံးထက် ပိုကောင်းသည်။';
+  String get lockWordsFourRandomWordsBeat => 'ကျပန်းစကားလုံး လေးလုံးသည် ဉာဏ်ကောင်းသော စကားလုံးတစ်လုံးထက် ပိုကောင်းသည်။';
 
   @override
   String lockWordsTooShortAtLeast(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6090,15 +5638,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get lockWordsWeakWhoeverGetsThe =>
-      'အားနည်းသည်။ ဖိုင်ရသူ မည်သူမဆို လိုသလောက် မြန်မြန် ခန့်မှန်းနိုင်သည်။';
+  String get lockWordsWeakWhoeverGetsThe => 'အားနည်းသည်။ ဖိုင်ရသူ မည်သူမဆို လိုသလောက် မြန်မြန် ခန့်မှန်းနိုင်သည်။';
 
   @override
   String get lockWordsFairLongerIsStronger => 'အသင့်အတင့်။ ရှည်လေ ခိုင်လေ။';
 
   @override
-  String get lockWordsStrongFourRandomWords =>
-      'ခိုင်မာသည်။ ကျပန်းစကားလုံး လေးလုံးသည် ဉာဏ်ကောင်းသော စကားလုံးတစ်လုံးထက် ပိုကောင်းသည်။';
+  String get lockWordsStrongFourRandomWords => 'ခိုင်မာသည်။ ကျပန်းစကားလုံး လေးလုံးသည် ဉာဏ်ကောင်းသော စကားလုံးတစ်လုံးထက် ပိုကောင်းသည်။';
 
   @override
   String photoStoryKm(Object m) {
@@ -6107,8 +5653,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String photoStory1Metre(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6149,12 +5694,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoStorySoItWillNot => 'ထို့ကြောင့် ခန့်မှန်းမည် မဟုတ်ပါ။';
 
   @override
-  String get photoStoryThisFileIsDamaged =>
-      'ဤဖိုင် ပျက်စီးနေသည် သို့မဟုတ် မပြည့်စုံပါ။';
+  String get photoStoryThisFileIsDamaged => 'ဤဖိုင် ပျက်စီးနေသည် သို့မဟုတ် မပြည့်စုံပါ။';
 
   @override
-  String get photoStoryKryfoCouldNotRead =>
-      'Kryfo က ၎င်းကို အဆုံးထိ မဖတ်နိုင်ပါ။';
+  String get photoStoryKryfoCouldNotRead => 'Kryfo က ၎င်းကို အဆုံးထိ မဖတ်နိုင်ပါ။';
 
   @override
   String get photoStoryWhereItWasRecorded => 'ရိုက်ကူးခဲ့သည့်နေရာ';
@@ -6173,16 +5716,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get photoStoryLocationHiddenByAndroid =>
-      'Android က တည်နေရာကို ဖုံးထားသည်';
+  String get photoStoryLocationHiddenByAndroid => 'Android က တည်နေရာကို ဖုံးထားသည်';
 
   @override
-  String get photoStoryAndroidBlanksItWhen =>
-      'ဤနည်းဖြင့် ဓာတ်ပုံရွေးလျှင် Android က ၎င်းကို ဖျက်သည်။ ဓာတ်ပုံပြခန်းမှ Kryfo သို့ မျှဝေလျှင် များသောအားဖြင့် ကျန်နေသည်။ သင့်ဓာတ်ပုံပြခန်းရှိ ပုံတွင် ရှိနေဆဲ ဖြစ်နိုင်သည်။';
+  String get photoStoryAndroidBlanksItWhen => 'ဤနည်းဖြင့် ဓာတ်ပုံရွေးလျှင် Android က ၎င်းကို ဖျက်သည်။ ဓာတ်ပုံပြခန်းမှ Kryfo သို့ မျှဝေလျှင် များသောအားဖြင့် ကျန်နေသည်။ သင့်ဓာတ်ပုံပြခန်းရှိ ပုံတွင် ရှိနေဆဲ ဖြစ်နိုင်သည်။';
 
   @override
-  String get photoStoryLocationBlankedByAndroid =>
-      'တည်နေရာ: Kryfo မမြင်မီ Android က ဖျက်ထားသည်';
+  String get photoStoryLocationBlankedByAndroid => 'တည်နေရာ: Kryfo မမြင်မီ Android က ဖျက်ထားသည်';
 
   @override
   String photoStoryF(Object r) {
@@ -6247,29 +5787,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoStoryHiddenThumbnail => 'ဝှက်ထားသော thumbnail';
 
   @override
-  String get photoStoryASmallCopyOf =>
-      'ဖိုင်အတွင်းရှိ ပုံ၏ မိတ္တူငယ်။ ဖြတ်ထုတ်ခဲ့သည်ကို ပြနိုင်သည်';
+  String get photoStoryASmallCopyOf => 'ဖိုင်အတွင်းရှိ ပုံ၏ မိတ္တူငယ်။ ဖြတ်ထုတ်ခဲ့သည်ကို ပြနိုင်သည်';
 
   @override
   String get photoStoryMakerNotes => 'ထုတ်လုပ်သူ မှတ်စုများ';
 
   @override
-  String get photoStoryMakerNotesABlock =>
-      'ထုတ်လုပ်သူ မှတ်စုများ: ထုတ်လုပ်သူသာ ဖတ်နိုင်သော အပိုင်း';
+  String get photoStoryMakerNotesABlock => 'ထုတ်လုပ်သူ မှတ်စုများ: ထုတ်လုပ်သူသာ ဖတ်နိုင်သော အပိုင်း';
 
   @override
   String get photoStoryEditingHistory => 'ပြင်ဆင်မှု မှတ်တမ်း';
 
   @override
-  String get photoStoryXmpEditingHistoryAnd =>
-      'XMP: ပြင်ဆင်မှု မှတ်တမ်းနှင့် tag များ';
+  String get photoStoryXmpEditingHistoryAnd => 'XMP: ပြင်ဆင်မှု မှတ်တမ်းနှင့် tag များ';
 
   @override
   String get photoStoryCaptions => 'စာတန်းများ';
 
   @override
-  String get photoStoryIptcCaptionsAndCredits =>
-      'IPTC: စာတန်းများနှင့် အသိအမှတ်ပြုချက်များ';
+  String get photoStoryIptcCaptionsAndCredits => 'IPTC: စာတန်းများနှင့် အသိအမှတ်ပြုချက်များ';
 
   @override
   String get photoStoryComment => 'မှတ်ချက်';
@@ -6309,8 +5845,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String photoStoryDataAfterTheEnd(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6338,8 +5873,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String photoStoryCameraSettingsFlashFocus(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6352,8 +5886,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String photoStory1MoreField(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6388,12 +5921,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoStoryDownToTheBuilding => 'အဆောက်အအုံအထိ။';
 
   @override
-  String get photoStoryAndroidHidTheLocation =>
-      'Android က တည်နေရာကို ဖုံးထားသည်။';
+  String get photoStoryAndroidHidTheLocation => 'Android က တည်နေရာကို ဖုံးထားသည်။';
 
   @override
-  String get photoStoryTheOriginalMayStill =>
-      'မူရင်းတွင် ရှိနေဆဲ ဖြစ်နိုင်သည်။';
+  String get photoStoryTheOriginalMayStill => 'မူရင်းတွင် ရှိနေဆဲ ဖြစ်နိုင်သည်။';
 
   @override
   String get photoStoryNoLocationInThis => 'ဤတစ်ခုတွင် တည်နေရာ မပါပါ။';
@@ -6427,12 +5958,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get qrPayloadANetworkNameIs =>
-      'ကွန်ရက်အမည်သည် အများဆုံး အက္ခရာ 32 လုံး ဖြစ်သည်။';
+  String get qrPayloadANetworkNameIs => 'ကွန်ရက်အမည်သည် အများဆုံး အက္ခရာ 32 လုံး ဖြစ်သည်။';
 
   @override
-  String get qrPayloadAWiFiPassword =>
-      'Wi-Fi စကားဝှက်တွင် အနည်းဆုံး အက္ခရာ 8 လုံး ရှိသည်။';
+  String get qrPayloadAWiFiPassword => 'Wi-Fi စကားဝှက်တွင် အနည်းဆုံး အက္ခရာ 8 လုံး ရှိသည်။';
 
   @override
   String get qrPayloadSavesAContact => 'အဆက်အသွယ်ကို သိမ်းသည်';
@@ -6453,19 +5982,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get qrPayloadOpensAMap => 'မြေပုံကို ဖွင့်သည်';
 
   @override
-  String get qrPayloadLatitudeRunsFrom90 =>
-      'လတ္တီတွဒ်သည် -90 မှ 90 ထိ၊ လောင်ဂျီတွဒ်သည် -180 မှ 180 ထိ ဖြစ်သည်။';
+  String get qrPayloadLatitudeRunsFrom90 => 'လတ္တီတွဒ်သည် -90 မှ 90 ထိ၊ လောင်ဂျီတွဒ်သည် -180 မှ 180 ထိ ဖြစ်သည်။';
 
   @override
   String get qrPayloadPayThisAddress => 'ဤလိပ်စာသို့ ပေးချေရန်';
 
   @override
-  String get qrPayloadABitcoinAddressIs =>
-      'bitcoin လိပ်စာသည် အက္ခရာနှင့် ဂဏန်းများသာ ဖြစ်သည်။';
+  String get qrPayloadABitcoinAddressIs => 'bitcoin လိပ်စာသည် အက္ခရာနှင့် ဂဏန်းများသာ ဖြစ်သည်။';
 
   @override
-  String get qrPayloadTheAmountIsIn =>
-      'ပမာဏသည် BTC ဖြင့် ဖြစ်ပြီး ဒသမ 8 နေရာအထိ။';
+  String get qrPayloadTheAmountIsIn => 'ပမာဏသည် BTC ဖြင့် ဖြစ်ပြီး ဒသမ 8 နေရာအထိ။';
 
   @override
   String vouchTextAnd(Object names, Object names2) {
@@ -6474,9 +6000,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String vouchTextAndOtherYouKnow(Object names, Object names2, int rest) {
-    final intl.NumberFormat restNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat restNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String restString = restNumberFormat.format(rest);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6506,16 +6030,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bootFailedKryfoCouldNotStart => 'Kryfo မစတင်နိုင်ပါ';
 
   @override
-  String get bootFailedThisIsAFault =>
-      'ဤသည်မှာ ဤစက်၏ ချို့ယွင်းချက်ဖြစ်ပြီး ကွန်ရက်၏ မဟုတ်ပါ။ Tor မပါဝင်ပါ။';
+  String get bootFailedThisIsAFault => 'ဤသည်မှာ ဤစက်၏ ချို့ယွင်းချက်ဖြစ်ပြီး ကွန်ရက်၏ မဟုတ်ပါ။ Tor မပါဝင်ပါ။';
 
   @override
-  String get bootFailedKeysDidNotAnswer =>
-      'သင့်ဖုန်း၏ သော့သိုလှောင်မှု မတုံ့ပြန်တော့ပါ။ Kryfo ကို ပိတ်ပြီး ပြန်ဖွင့်လျှင် များသောအားဖြင့် ပြေလည်သည်။';
+  String get bootFailedKeysDidNotAnswer => 'သင့်ဖုန်း၏ သော့သိုလှောင်မှု မတုံ့ပြန်တော့ပါ။ Kryfo ကို ပိတ်ပြီး ပြန်ဖွင့်လျှင် များသောအားဖြင့် ပြေလည်သည်။';
 
   @override
-  String get bootFailedKeysDidNotAnswerDesk =>
-      'ဤကွန်ပျူတာ၏ သော့သိုလှောင်မှု မတုံ့ပြန်တော့ပါ။ Kryfo ကို ပိတ်ပြီး ပြန်ဖွင့်လျှင် များသောအားဖြင့် ပြေလည်သည်။';
+  String get bootFailedKeysDidNotAnswerDesk => 'ဤကွန်ပျူတာ၏ သော့သိုလှောင်မှု မတုံ့ပြန်တော့ပါ။ Kryfo ကို ပိတ်ပြီး ပြန်ဖွင့်လျှင် များသောအားဖြင့် ပြေလည်သည်။';
 
   @override
   String get bootFailedCloseAndReopen => 'Kryfo ကို ပိတ်ပြီး ပြန်ဖွင့်ရန်';
@@ -6533,12 +6054,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bootFailedStartFreshTitle => 'အသစ်မှ စတင်မလား?';
 
   @override
-  String get bootFailedStartFreshLine =>
-      'ဤအရာက Kryfo ဤဖုန်းပေါ်တွင် ထားသမျှကို ဖျက်မည်: ချတ်များ၊ အဆက်အသွယ်များ၊ မီဒီယာ၊ ဝှက်ထားသော ချတ်များနှင့် သင့်စကားလုံးသုံးလုံး။ အခြားနေရာတွင် သိမ်းထားသော အရန်ဖိုင်ကို မထိပါ။';
+  String get bootFailedStartFreshLine => 'ဤအရာက Kryfo ဤဖုန်းပေါ်တွင် ထားသမျှကို ဖျက်မည်: ချတ်များ၊ အဆက်အသွယ်များ၊ မီဒီယာ၊ ဝှက်ထားသော ချတ်များနှင့် သင့်စကားလုံးသုံးလုံး။ အခြားနေရာတွင် သိမ်းထားသော အရန်ဖိုင်ကို မထိပါ။';
 
   @override
-  String get bootFailedStartFreshLineDesk =>
-      'ဤအရာက Kryfo ဤကွန်ပျူတာပေါ်တွင် ထားသမျှကို ဖျက်မည်: ချတ်များ၊ အဆက်အသွယ်များ၊ မီဒီယာ၊ ဝှက်ထားသော ချတ်များနှင့် သင့်စကားလုံးသုံးလုံး။ အခြားနေရာတွင် သိမ်းထားသော အရန်ဖိုင်ကို မထိပါ။';
+  String get bootFailedStartFreshLineDesk => 'ဤအရာက Kryfo ဤကွန်ပျူတာပေါ်တွင် ထားသမျှကို ဖျက်မည်: ချတ်များ၊ အဆက်အသွယ်များ၊ မီဒီယာ၊ ဝှက်ထားသော ချတ်များနှင့် သင့်စကားလုံးသုံးလုံး။ အခြားနေရာတွင် သိမ်းထားသော အရန်ဖိုင်ကို မထိပါ။';
 
   @override
   String get bootFailedStartFreshNext => 'ဆက်လုပ်ရန်';
@@ -6547,12 +6066,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bootFailedStartFreshSure => 'ဤဖုန်းပေါ်ရှိ အရာအားလုံး ဖျက်မလား?';
 
   @override
-  String get bootFailedStartFreshSureDesk =>
-      'ဤကွန်ပျူတာပေါ်ရှိ အရာအားလုံး ဖျက်မလား?';
+  String get bootFailedStartFreshSureDesk => 'ဤကွန်ပျူတာပေါ်ရှိ အရာအားလုံး ဖျက်မလား?';
 
   @override
-  String get bootFailedStartFreshSureLine =>
-      'ပြန်ပြင်၍မရပါ။ Kryfo ပိတ်ပြီး အသစ်ထည့်သွင်းထားသကဲ့သို့ ပြန်ဖွင့်မည်။';
+  String get bootFailedStartFreshSureLine => 'ပြန်ပြင်၍မရပါ။ Kryfo ပိတ်ပြီး အသစ်ထည့်သွင်းထားသကဲ့သို့ ပြန်ဖွင့်မည်။';
 
   @override
   String get bootFailedStartFreshYes => 'ဖျက်ပြီး အသစ်မှ စတင်ရန်';
@@ -6612,9 +6129,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String kryfoLinkTextClosesInUpTo(int cap, Object time) {
-    final intl.NumberFormat capNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat capNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String capString = capNumberFormat.format(cap);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -6629,15 +6144,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get kryfoLinkTextJoin2 => 'ဝင်ရန်';
 
   @override
-  String get kryfoLinkTextYouJoinUnderA =>
-      'သင်သည် ဤအခန်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်သည်။ အတွင်းရှိ မည်သူမျှ သင့်စကားလုံးသုံးလုံးကို မမြင်ရပါ။';
+  String get kryfoLinkTextYouJoinUnderA => 'သင်သည် ဤအခန်းအတွက် ဖန်တီးထားသော သော့ဖြင့် ဝင်သည်။ အတွင်းရှိ မည်သူမျှ သင့်စကားလုံးသုံးလုံးကို မမြင်ရပါ။';
 
   @override
   String get linkStubFetchedOverTorBy => 'Tor ဖြင့် ရယူသည် · သင့်စက်က';
 
   @override
-  String get linkStubFetchedOverTorByTheirDevice =>
-      'Tor ဖြင့် ရယူသည် · သူတို့၏စက်က';
+  String get linkStubFetchedOverTorByTheirDevice => 'Tor ဖြင့် ရယူသည် · သူတို့၏စက်က';
 
   @override
   String mediaBubblesB(Object bytes) {
@@ -6706,28 +6219,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get motionReadyToChat => 'ချတ်ရန် အသင့်';
 
   @override
-  String get motionTorIsStartingIn =>
-      'Tor သည် နောက်ခံတွင် စတင်နေသည်။ ချိတ်ဆက်မှု ဖြစ်လာသည်နှင့်အမျှ ဤပုံ လင်းလာမည်။';
+  String get motionTorIsStartingIn => 'Tor သည် နောက်ခံတွင် စတင်နေသည်။ ချိတ်ဆက်မှု ဖြစ်လာသည်နှင့်အမျှ ဤပုံ လင်းလာမည်။';
 
   @override
-  String get motionMakingAFreshRoute =>
-      'အမည်မသိ ရီလေးများမှတစ်ဆင့် လမ်းကြောင်းအသစ် ဖန်တီးနေသည်။';
+  String get motionMakingAFreshRoute => 'အမည်မသိ ရီလေးများမှတစ်ဆင့် လမ်းကြောင်းအသစ် ဖန်တီးနေသည်။';
 
   @override
-  String get motionBouncingThroughRelaysSo =>
-      'မည်သူမျှ ဤအရာကို သင့်ထံ ပြန်ခြေရာမခံနိုင်စေရန် ရီလေးများမှတစ်ဆင့် ဖြတ်သန်းနေသည်။';
+  String get motionBouncingThroughRelaysSo => 'မည်သူမျှ ဤအရာကို သင့်ထံ ပြန်ခြေရာမခံနိုင်စေရန် ရီလေးများမှတစ်ဆင့် ဖြတ်သန်းနေသည်။';
 
   @override
-  String get motionTellingTheNetworkYou =>
-      'သင် ဘယ်မှာရှိသည်ကို မဖော်ပြဘဲ အွန်လိုင်းဖြစ်ကြောင်း ကွန်ရက်ကို ပြောနေသည်။';
+  String get motionTellingTheNetworkYou => 'သင် ဘယ်မှာရှိသည်ကို မဖော်ပြဘဲ အွန်လိုင်းဖြစ်ကြောင်း ကွန်ရက်ကို ပြောနေသည်။';
 
   @override
-  String get motionYourIpIsHidden =>
-      'သင့် IP ကို ဖုံးထားသည်။ သင့် Kryfo ရှိသူများသာ သင့်ထံ ရောက်နိုင်သည်။';
+  String get motionYourIpIsHidden => 'သင့် IP ကို ဖုံးထားသည်။ သင့် Kryfo ရှိသူများသာ သင့်ထံ ရောက်နိုင်သည်။';
 
   @override
-  String get motionAddressFinishing =>
-      'မက်ဆေ့ချ်များ Tor ဖြင့် ထွက်နေပြီ။ သင့်သီးသန့်လိပ်စာ နောက်ခံတွင် ပြီးဆုံးနေသည်။';
+  String get motionAddressFinishing => 'မက်ဆေ့ချ်များ Tor ဖြင့် ထွက်နေပြီ။ သင့်သီးသန့်လိပ်စာ နောက်ခံတွင် ပြီးဆုံးနေသည်။';
 
   @override
   String get motionBuilding2 => 'တည်ဆောက်နေသည်';
@@ -6756,8 +6263,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get motion3Hops => '3 အဆင့်';
 
   @override
-  String get movedStripThisKryfoHasMoved =>
-      'ဤ Kryfo အခြားစက်သို့ ရွှေ့သွားပြီ။ ဤနေရာမှ ပို့သည့်အရာ မည်သူ့ထံမျှ မရောက်ပါ။';
+  String get movedStripThisKryfoHasMoved => 'ဤ Kryfo အခြားစက်သို့ ရွှေ့သွားပြီ။ ဤနေရာမှ ပို့သည့်အရာ မည်သူ့ထံမျှ မရောက်ပါ။';
 
   @override
   String get navBarChats => 'ချတ်များ';
@@ -6772,8 +6278,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get navBarMe => 'ကျွန်ုပ်';
 
   @override
-  String get pairCodePanelPuttingYourInviteIn =>
-      'သင့်ဖိတ်ကြားချက်ကို နေရာချနေသည်';
+  String get pairCodePanelPuttingYourInviteIn => 'သင့်ဖိတ်ကြားချက်ကို နေရာချနေသည်';
 
   @override
   String get pairCodePanelYourInviteIsNot => 'သင့်ဖိတ်ကြားချက် အသင့်မဖြစ်သေးပါ';
@@ -6782,8 +6287,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pairCodePanelWorking => 'လုပ်ဆောင်နေသည်';
 
   @override
-  String get pairCodePanelBurned =>
-      'ထိုကုဒ် သက်တမ်းကုန်ပြီ။ သူတို့ အသင့်ဖြစ်လျှင် အသစ်ဖန်တီးပါ။';
+  String get pairCodePanelBurned => 'ထိုကုဒ် သက်တမ်းကုန်ပြီ။ သူတို့ အသင့်ဖြစ်လျှင် အသစ်ဖန်တီးပါ။';
 
   @override
   String get pairCodePanelCodeCopied => 'ကုဒ် ကူးယူပြီး';
@@ -6794,8 +6298,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get pairCodePanelTheyTapAddChoose =>
-      'သူတို့က ထည့်ရန် ကိုနှိပ်၍ ကုဒ်ရွေးပြီး ဤဂဏန်းများကို ရိုက်ရမည်။';
+  String get pairCodePanelTheyTapAddChoose => 'သူတို့က ထည့်ရန် ကိုနှိပ်၍ ကုဒ်ရွေးပြီး ဤဂဏန်းများကို ရိုက်ရမည်။';
 
   @override
   String pinsPinnedMessages(Object count) {
@@ -6828,8 +6331,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get pinsNothingPinnedHereYet =>
-      'ဤနေရာတွင် ပင်ထိုးထားသည် မရှိသေးပါ။ မက်ဆေ့ချ်ကို ဖိထားပြီး ပင်ထိုးရန် ရွေးလျှင် ချတ်ထဲရှိ လူတိုင်းအတွက် ဤနေရာတွင် ရှိနေမည်။';
+  String get pinsNothingPinnedHereYet => 'ဤနေရာတွင် ပင်ထိုးထားသည် မရှိသေးပါ။ မက်ဆေ့ချ်ကို ဖိထားပြီး ပင်ထိုးရန် ရွေးလျှင် ချတ်ထဲရှိ လူတိုင်းအတွက် ဤနေရာတွင် ရှိနေမည်။';
 
   @override
   String get pinsJump => 'သွားရန်';
@@ -6870,20 +6372,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get torBootSplashNoShortcutsNoTraces => 'ဖြတ်လမ်းမရှိ၊ ခြေရာမရှိ';
 
   @override
-  String get torBootSplashTheNetworkThatKeeps =>
-      'သင့်ကို ကိုယ်ရေးကိုယ်တာ ထိန်းပေးသော ကွန်ရက် နိုးလာနေသည်';
+  String get torBootSplashTheNetworkThatKeeps => 'သင့်ကို ကိုယ်ရေးကိုယ်တာ ထိန်းပေးသော ကွန်ရက် နိုးလာနေသည်';
 
   @override
-  String get torBootSplashMadeOnThisPhone =>
-      'ဤဖုန်းပေါ်တွင် ဖန်တီးသည်။ ဘာမျှ ဘယ်ကိုမှ မပို့ပါ။';
+  String get torBootSplashMadeOnThisPhone => 'ဤဖုန်းပေါ်တွင် ဖန်တီးသည်။ ဘာမျှ ဘယ်ကိုမှ မပို့ပါ။';
 
   @override
-  String get torBootSplashMadeOnThisPhoneDesk =>
-      'ဤကွန်ပျူတာပေါ်တွင် ဖန်တီးသည်။ ဘာမျှ ဘယ်ကိုမှ မပို့ပါ။';
+  String get torBootSplashMadeOnThisPhoneDesk => 'ဤကွန်ပျူတာပေါ်တွင် ဖန်တီးသည်။ ဘာမျှ ဘယ်ကိုမှ မပို့ပါ။';
 
   @override
-  String get torBootSplashFirstLaunchTakesA =>
-      'ပထမအကြိမ် ဖွင့်ခြင်း ခဏကြာသည် · စတင်ချိန်တွင်သာ';
+  String get torBootSplashFirstLaunchTakesA => 'ပထမအကြိမ် ဖွင့်ခြင်း ခဏကြာသည် · စတင်ချိန်တွင်သာ';
 
   @override
   String get torBootSplashTakingLonger => 'ပုံမှန်ထက် ကြာနေသည်';
@@ -6898,8 +6396,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get torBootSplashHopExit => 'အထွက်';
 
   @override
-  String get videoBubbleNothingHereOpensThat =>
-      'ဤနေရာတွင် ဖွင့်နိုင်သည် မရှိ · မျှဝေနေသည်';
+  String get videoBubbleNothingHereOpensThat => 'ဤနေရာတွင် ဖွင့်နိုင်သည် မရှိ · မျှဝေနေသည်';
 
   @override
   String videoBubbleMb(Object b) {
@@ -6981,16 +6478,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get restoreHiddenChats => 'ဝှက်ထားသော ချတ်များ';
 
   @override
-  String get restoreHiddenFollow =>
-      'သင့်ဝှက်ထားသော ချတ်များ၊ နောက်ဆုံးတွင် သင်ရွေးမည့် ဝှက်ထားသော ချတ်များ PIN အသစ်အောက်တွင်။';
+  String get restoreHiddenFollow => 'သင့်ဝှက်ထားသော ချတ်များ၊ နောက်ဆုံးတွင် သင်ရွေးမည့် ဝှက်ထားသော ချတ်များ PIN အသစ်အောက်တွင်။';
 
   @override
-  String get restoreChooseHiddenPin =>
-      'ဤအရန်တွင် ဝှက်ထားသော ချတ်များ ပါသည်။ ၎င်းတို့အတွက် ဝှက်ထားသော ချတ်များ PIN ရွေးပါ။';
+  String get restoreChooseHiddenPin => 'ဤအရန်တွင် ဝှက်ထားသော ချတ်များ ပါသည်။ ၎င်းတို့အတွက် ဝှက်ထားသော ချတ်များ PIN ရွေးပါ။';
 
   @override
-  String get restoreHiddenLockFirst =>
-      'ဝှက်ထားသော ချတ်များအတွက် အက်ပ်သော့ လိုသဖြင့် Kryfo အတွက် ကိုယ်ပိုင် PIN တစ်ခု အရင်ရရမည်။';
+  String get restoreHiddenLockFirst => 'ဝှက်ထားသော ချတ်များအတွက် အက်ပ်သော့ လိုသဖြင့် Kryfo အတွက် ကိုယ်ပိုင် PIN တစ်ခု အရင်ရရမည်။';
 
   @override
   String get profileIdentity => 'ကိုယ်ပိုင်အမှတ်အသား';
@@ -7006,12 +6500,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String avatarPickerOption(String what, int n, int count) {
-    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String nString = nNumberFormat.format(n);
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     return '$what၊ $nString/$countString';
@@ -7124,8 +6615,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesScanABridgeCode => 'တံတားကုဒ် စကင်ဖတ်ရန်';
 
   @override
-  String get settingsBridgesForNetworksThat =>
-      'တံတားများ၊ Tor ကို ပိတ်ထားသော ကွန်ရက်များအတွက်';
+  String get settingsBridgesForNetworksThat => 'တံတားများ၊ Tor ကို ပိတ်ထားသော ကွန်ရက်များအတွက်';
 
   @override
   String get bridgesCouldNotReachTheTor => 'Tor Project သို့ မရောက်နိုင်ပါ';
@@ -7143,8 +6633,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesPasteABridge => 'တံတား ကူးထည့်ရန်';
 
   @override
-  String get bridgesKryfoCanAskThe =>
-      '၎င်းကို ကျော်ရန် Kryfo က Tor Project ထံ တံတား တောင်းနိုင်သည်။';
+  String get bridgesKryfoCanAskThe => '၎င်းကို ကျော်ရန် Kryfo က Tor Project ထံ တံတား တောင်းနိုင်သည်။';
 
   @override
   String get bridgesNotNeededRightNow => 'ယခု မလိုပါ';
@@ -7153,8 +6642,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesBuiltInBridges => 'ပါပြီးသား တံတားများ';
 
   @override
-  String get bridgesKryfoCanGetAround =>
-      'Kryfo သည် ယခု Tor ပိတ်ဆို့မှုများကို ကျော်နိုင်ပြီ';
+  String get bridgesKryfoCanGetAround => 'Kryfo သည် ယခု Tor ပိတ်ဆို့မှုများကို ကျော်နိုင်ပြီ';
 
   @override
   String get bridgesThatSNotABridge => 'ထိုအရာ တံတားစာကြောင်း မဟုတ်ပါ';
@@ -7166,12 +6654,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesDirect => 'တိုက်ရိုက်';
 
   @override
-  String get bridgesAskingTheTorProject =>
-      'ဤနေရာတွင် ဘာအလုပ်လုပ်သည်ကို Tor Project ကို မေးနေသည်…';
+  String get bridgesAskingTheTorProject => 'ဤနေရာတွင် ဘာအလုပ်လုပ်သည်ကို Tor Project ကို မေးနေသည်…';
 
   @override
-  String get bridgesNoneOfTheseAre =>
-      'ဤစာကြောင်းများအနက် Kryfo နားလည်သော တံတားစာကြောင်း တစ်ခုမျှ မရှိပါ။';
+  String get bridgesNoneOfTheseAre => 'ဤစာကြောင်းများအနက် Kryfo နားလည်သော တံတားစာကြောင်း တစ်ခုမျှ မရှိပါ။';
 
   @override
   String get bridgesAutomatic => 'အလိုအလျောက်';
@@ -7180,8 +6666,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesStraightToTor => 'Tor သို့ တိုက်ရိုက်၊ တံတား မလို';
 
   @override
-  String get bridgesKryfoConnectsAsSoon =>
-      'သင် အွန်လိုင်းပြန်ရောက်သည်နှင့် Kryfo ချိတ်ဆက်မည်။';
+  String get bridgesKryfoConnectsAsSoon => 'သင် အွန်လိုင်းပြန်ရောက်သည်နှင့် Kryfo ချိတ်ဆက်မည်။';
 
   @override
   String get bridgesMore => 'နောက်ထပ်';
@@ -7195,8 +6680,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesLookingForAVolunteer => 'စေတနာ့ဝန်ထမ်း ရှာနေသည်';
 
   @override
-  String get bridgesFastestWhereTorIsnt =>
-      'Tor မပိတ်ထားသောနေရာတွင် အမြန်ဆုံး။ Kryfo သည် Tor အပြင်ဘက်တွင် ဘယ်တော့မှ မချိတ်ဆက်ပါ။';
+  String get bridgesFastestWhereTorIsnt => 'Tor မပိတ်ထားသောနေရာတွင် အမြန်ဆုံး။ Kryfo သည် Tor အပြင်ဘက်တွင် ဘယ်တော့မှ မချိတ်ဆက်ပါ။';
 
   @override
   String get transportBridgePhase => 'အဆင့်';
@@ -7208,15 +6692,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesThroughABridge => 'တံတားမှတစ်ဆင့်';
 
   @override
-  String get bridgesAskingForAFreshBridge =>
-      'Tor Project ထံ တံတားအသစ် တောင်းနေသည်';
+  String get bridgesAskingForAFreshBridge => 'Tor Project ထံ တံတားအသစ် တောင်းနေသည်';
 
   @override
   String get bridgesBuiltIn => 'ပါပြီးသား';
 
   @override
-  String get bridgesPasteOrScanALineDesk =>
-      'Tor Project သို့မဟုတ် သင်ယုံကြည်သူထံမှ စာကြောင်းကို ကူးထည့်ပါ။';
+  String get bridgesPasteOrScanALineDesk => 'Tor Project သို့မဟုတ် သင်ယုံကြည်သူထံမှ စာကြောင်းကို ကူးထည့်ပါ။';
 
   @override
   String get bridgesDetails => 'အသေးစိတ်';
@@ -7228,23 +6710,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesYourBridgeCouldNot => 'သင့်တံတား မစတင်နိုင်ပါ';
 
   @override
-  String get bridgesKryfoStaysOfflineRather =>
-      '၎င်းမပါဘဲ ချိတ်ဆက်မည့်အစား Kryfo အော့ဖ်လိုင်း နေမည်။';
+  String get bridgesKryfoStaysOfflineRather => '၎င်းမပါဘဲ ချိတ်ဆက်မည့်အစား Kryfo အော့ဖ်လိုင်း နေမည်။';
 
   @override
   String get bridgesSignInToThisWifi => 'ဤ Wi-Fi သို့ ဝင်ရောက်ရန်';
 
   @override
-  String get bridgesThisNetworkWantsA =>
-      'ဤကွန်ရက်သည် ဝင်ရောက်ခြင်းကို အရင်လိုသည်။ ဝင်ပြီးသည်နှင့် Kryfo ချိတ်ဆက်မည်။';
+  String get bridgesThisNetworkWantsA => 'ဤကွန်ရက်သည် ဝင်ရောက်ခြင်းကို အရင်လိုသည်။ ဝင်ပြီးသည်နှင့် Kryfo ချိတ်ဆက်မည်။';
 
   @override
-  String get bridgesThisNetworkWantsADesk =>
-      'ဤကွန်ရက်သည် ဝင်ရောက်ခြင်းကို အရင်လိုသည်။ သင့်ဘရောက်ဆာမှ ဝင်ပါ၊ သို့မဟုတ် ကွန်ပျူတာ၏ ကွန်ရက်ချိတ်ဆက်မှုကို စစ်ပါ။ ဝင်ပြီးသည်နှင့် Kryfo ချိတ်ဆက်မည်။';
+  String get bridgesThisNetworkWantsADesk => 'ဤကွန်ရက်သည် ဝင်ရောက်ခြင်းကို အရင်လိုသည်။ သင့်ဘရောက်ဆာမှ ဝင်ပါ၊ သို့မဟုတ် ကွန်ပျူတာ၏ ကွန်ရက်ချိတ်ဆက်မှုကို စစ်ပါ။ ဝင်ပြီးသည်နှင့် Kryfo ချိတ်ဆက်မည်။';
 
   @override
-  String get bridgesWaitingForWifiSignIn =>
-      'Wi-Fi ဝင်ရောက်ခြင်းကို စောင့်နေသည်';
+  String get bridgesWaitingForWifiSignIn => 'Wi-Fi ဝင်ရောက်ခြင်းကို စောင့်နေသည်';
 
   @override
   String get bridgesOpenWifiSettings => 'Wi-Fi ဆက်တင်များ ဖွင့်ရန်';
@@ -7279,23 +6757,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesInUse => 'သုံးနေသည်';
 
   @override
-  String get bridgesPasteTheLineThey =>
-      'တံတားစာကြောင်းကို ကူးထည့်ပါ၊ သို့မဟုတ် ၎င်း၏ကုဒ်ကို စကင်ဖတ်ပါ။ စာကြောင်းများကို Tor Project သို့မဟုတ် သင်သိသူများထံမှ ယူပါ။';
+  String get bridgesPasteTheLineThey => 'တံတားစာကြောင်းကို ကူးထည့်ပါ၊ သို့မဟုတ် ၎င်း၏ကုဒ်ကို စကင်ဖတ်ပါ။ စာကြောင်းများကို Tor Project သို့မဟုတ် သင်သိသူများထံမှ ယူပါ။';
 
   @override
-  String get bridgesYouReOnAMode =>
-      'သင့်မုဒ်သည် Tor မသုံးပါ။ ပြန်ပြောင်းသောအခါ ဤရွေးချယ်မှုများ အသက်ဝင်မည်။';
+  String get bridgesYouReOnAMode => 'သင့်မုဒ်သည် Tor မသုံးပါ။ ပြန်ပြောင်းသောအခါ ဤရွေးချယ်မှုများ အသက်ဝင်မည်။';
 
   @override
-  String get bridgesPasteOrScanALine =>
-      'Tor Project သို့မဟုတ် သင်ယုံကြည်သူထံမှ စာကြောင်းကို ကူးထည့်ပါ သို့မဟုတ် စကင်ဖတ်ပါ။';
+  String get bridgesPasteOrScanALine => 'Tor Project သို့မဟုတ် သင်ယုံကြည်သူထံမှ စာကြောင်းကို ကူးထည့်ပါ သို့မဟုတ် စကင်ဖတ်ပါ။';
 
   @override
   String get bridgesNothingYet => 'ဘာမျှ မရှိသေး';
 
   @override
-  String get torBootSplashIfTorIsBlocked =>
-      'သင်ရှိရာတွင် Tor ကို ပိတ်ထား သို့မဟုတ် စောင့်ကြည့်ထားလျှင် Kryfo က တံတားမှတစ်ဆင့် စတင်နိုင်သည်။';
+  String get torBootSplashIfTorIsBlocked => 'သင်ရှိရာတွင် Tor ကို ပိတ်ထား သို့မဟုတ် စောင့်ကြည့်ထားလျှင် Kryfo က တံတားမှတစ်ဆင့် စတင်နိုင်သည်။';
 
   @override
   String get bridgesScanACode => 'ကုဒ် စကင်ဖတ်ရန်';
@@ -7304,12 +6778,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesSwitchToAutomatic => 'အလိုအလျောက်သို့ ပြောင်းရန်';
 
   @override
-  String get bridgesClockWrong =>
-      'ဖုန်း၏ ရက်စွဲ သို့မဟုတ် အချိန် မှားနေပုံရသည်';
+  String get bridgesClockWrong => 'ဖုန်း၏ ရက်စွဲ သို့မဟုတ် အချိန် မှားနေပုံရသည်';
 
   @override
-  String get bridgesClockWrongDesk =>
-      'ကွန်ပျူတာ၏ ရက်စွဲ သို့မဟုတ် အချိန် မှားနေပုံရသည်';
+  String get bridgesClockWrongDesk => 'ကွန်ပျူတာ၏ ရက်စွဲ သို့မဟုတ် အချိန် မှားနေပုံရသည်';
 
   @override
   String get bridgesClockWrongFix => 'ဖုန်း၏ ဆက်တင်များတွင် ပြင်ပါ။';
@@ -7318,15 +6790,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesClockWrongFixDesk => 'ကွန်ပျူတာ၏ ဆက်တင်များတွင် ပြင်ပါ။';
 
   @override
-  String get torBootSplashTorIsBlockedHere =>
-      'ဤနေရာတွင် Tor ကို ပိတ်ထား သို့မဟုတ် စောင့်ကြည့်ထားသည်';
+  String get torBootSplashTorIsBlockedHere => 'ဤနေရာတွင် Tor ကို ပိတ်ထား သို့မဟုတ် စောင့်ကြည့်ထားသည်';
 
   @override
   String get torBootSplashStartThroughABridge => 'တံတားမှတစ်ဆင့် စတင်ရန်';
 
   @override
-  String get torBootSplashNeverTriesTorPlainly =>
-      'ဤနေရာတွင် Kryfo သည် Tor ကို တိုက်ရိုက် ဘယ်တော့မှ မကြိုးစားပါ။ အလုပ်လုပ်သော တံတားကို ရှာမည်၊ သို့မဟုတ် နောက်အဆင့်တွင် သင်ကိုယ်တိုင် ရွေးနိုင်သည်။';
+  String get torBootSplashNeverTriesTorPlainly => 'ဤနေရာတွင် Kryfo သည် Tor ကို တိုက်ရိုက် ဘယ်တော့မှ မကြိုးစားပါ။ အလုပ်လုပ်သော တံတားကို ရှာမည်၊ သို့မဟုတ် နောက်အဆင့်တွင် သင်ကိုယ်တိုင် ရွေးနိုင်သည်။';
 
   @override
   String get bridgesTryingAnotherWay => 'အခြားနည်း ကြိုးစားနေသည်…';
@@ -7335,8 +6805,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesFindingAWayIn => 'ဝင်လမ်း ရှာနေသည်…';
 
   @override
-  String get bridgesGoesThroughAVolunteer =>
-      'စေတနာ့ဝန်ထမ်း၏ ကွန်ပျူတာမှတစ်ဆင့် သွားသည်။ ပိတ်ရခက်ပြီး စတင်ရန် နှေးသည်။';
+  String get bridgesGoesThroughAVolunteer => 'စေတနာ့ဝန်ထမ်း၏ ကွန်ပျူတာမှတစ်ဆင့် သွားသည်။ ပိတ်ရခက်ပြီး စတင်ရန် နှေးသည်။';
 
   @override
   String get bridgesTorSeemsBlocked => 'ဤကွန်ရက်တွင် Tor ပိတ်ထားပုံရသည်';
@@ -7346,8 +6815,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String bridgesKryfoCouldNotRead(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -7362,19 +6830,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesTorNoBridge => 'Tor၊ တံတားမပါ';
 
   @override
-  String get bridgesKryfoFindsAWay =>
-      'သင်ရှိရာတွင် အလုပ်လုပ်သော နည်းကို Kryfo ရှာပေးသည်။';
+  String get bridgesKryfoFindsAWay => 'သင်ရှိရာတွင် အလုပ်လုပ်သော နည်းကို Kryfo ရှာပေးသည်။';
 
   @override
-  String get bridgesTorVpnLine =>
-      'Orbot ကဲ့သို့ Tor VPN အတွင်းတွင် Kryfo သည် တံတားဖြင့် စတင်သည်။';
+  String get bridgesTorVpnLine => 'Orbot ကဲ့သို့ Tor VPN အတွင်းတွင် Kryfo သည် တံတားဖြင့် စတင်သည်။';
 
   @override
   String get bridgesThisBridgeIsnTGetting => 'ဤတံတား မဖြတ်ကျော်နိုင်ပါ';
 
   @override
-  String get bridgesBridgesTheTorProject =>
-      'Tor Project က ယခင်က သင့်ကိုပေးခဲ့သော တံတားများ။';
+  String get bridgesBridgesTheTorProject => 'Tor Project က ယခင်က သင့်ကိုပေးခဲ့သော တံတားများ။';
 
   @override
   String get bridgesConnectingDots => 'ချိတ်ဆက်နေသည်…';
@@ -7383,12 +6848,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesNotNow => 'ယခု မဟုတ်ပါ';
 
   @override
-  String get bridgesObfs4BridgesThatCome =>
-      'Kryfo နှင့်အတူ ပါလာသော တံတားများ (obfs4)။ စမ်းရန် မြန်သော်လည်း မကြာခဏ ပိတ်ခံရသည်။';
+  String get bridgesObfs4BridgesThatCome => 'Kryfo နှင့်အတူ ပါလာသော တံတားများ (obfs4)။ စမ်းရန် မြန်သော်လည်း မကြာခဏ ပိတ်ခံရသည်။';
 
   @override
-  String get bridgesYourNetworkMayBe =>
-      'သင့်ကွန်ရက် ကန့်သတ်ခံထားရ ဖြစ်နိုင်သည်';
+  String get bridgesYourNetworkMayBe => 'သင့်ကွန်ရက် ကန့်သတ်ခံထားရ ဖြစ်နိုင်သည်';
 
   @override
   String get bridgesCheckingForMessages => 'မက်ဆေ့ချ်များ စစ်နေသည်…';
@@ -7397,8 +6860,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesSavedLines => 'သိမ်းထားသော စာကြောင်းများ';
 
   @override
-  String get bridgesPasteTheLineTheyDesk =>
-      'တံတားစာကြောင်းကို ကူးထည့်ပါ။ စာကြောင်းများကို Tor Project သို့မဟုတ် သင်သိသူများထံမှ ယူပါ။';
+  String get bridgesPasteTheLineTheyDesk => 'တံတားစာကြောင်းကို ကူးထည့်ပါ။ စာကြောင်းများကို Tor Project သို့မဟုတ် သင်သိသူများထံမှ ယူပါ။';
 
   @override
   String get bridgesPastedLower => 'ကူးထည့်ထားသည်';
@@ -7411,8 +6873,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String bridgesUseTheseBridges(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -7430,35 +6891,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesPointAtTheBridge => 'တံတား၏ QR ကုဒ်သို့ ချိန်ပါ';
 
   @override
-  String get bridgesConnectingThroughYourBridge =>
-      'သင့်တံတားမှတစ်ဆင့် ချိတ်ဆက်နေသည်…';
+  String get bridgesConnectingThroughYourBridge => 'သင့်တံတားမှတစ်ဆင့် ချိတ်ဆက်နေသည်…';
 
   @override
-  String get bridgesThisLineIsTooLong =>
-      'ဤစာကြောင်းသည် Tor သုံးရန် ရှည်လွန်းသည်။';
+  String get bridgesThisLineIsTooLong => 'ဤစာကြောင်းသည် Tor သုံးရန် ရှည်လွန်းသည်။';
 
   @override
-  String get bridgesAutomaticFindsAWay =>
-      'Tor ပိတ်ထားလျှင် အလိုအလျောက်က နည်းလမ်းကို ကိုယ်တိုင်ရှာသည်။ တံတားရှာရန် သင်သဘောတူလျှင် Kryfo က Tor Project ကို မေးနိုင်သည်။';
+  String get bridgesAutomaticFindsAWay => 'Tor ပိတ်ထားလျှင် အလိုအလျောက်က နည်းလမ်းကို ကိုယ်တိုင်ရှာသည်။ တံတားရှာရန် သင်သဘောတူလျှင် Kryfo က Tor Project ကို မေးနိုင်သည်။';
 
   @override
   String get bridgesFromTheTorProjectLower => 'Tor Project မှ';
 
   @override
-  String get bridgesBridgesGoDeadWithout =>
-      'တံတားများ သတိပေးချက်မရှိဘဲ အလုပ်မလုပ်တော့နိုင်သည်။ အလိုအလျောက်က အခြားနည်း ရှာနိုင်သည်။';
+  String get bridgesBridgesGoDeadWithout => 'တံတားများ သတိပေးချက်မရှိဘဲ အလုပ်မလုပ်တော့နိုင်သည်။ အလိုအလျောက်က အခြားနည်း ရှာနိုင်သည်။';
 
   @override
-  String get bridgesWhenTorIsBlockedAutomatic =>
-      'Tor ပိတ်ထားလျှင် အလိုအလျောက်က သင့်နိုင်ငံတွင် ဘာအလုပ်လုပ်သည်ကို Tor Project ကို မေးသည်။';
+  String get bridgesWhenTorIsBlockedAutomatic => 'Tor ပိတ်ထားလျှင် အလိုအလျောက်က သင့်နိုင်ငံတွင် ဘာအလုပ်လုပ်သည်ကို Tor Project ကို မေးသည်။';
 
   @override
-  String get bridgesPlainAdvice =>
-      'Kryfo က တံတားများကို အလိုအလျောက် ရွေးသည်။ Snowflake နှင့် WebTunnel သည် နေရာအများစုတွင် အလုပ်လုပ်သည်။ တစ်ခု မချိတ်ဆက်လျှင် နောက်တစ်ခု စမ်းပါ၊ Tor Project ထံမှ ကိုယ်ပိုင်တံတား ယူပါ၊ သို့မဟုတ် မိတ်ဆွေထံ တံတားစာကြောင်း တောင်းပါ။';
+  String get bridgesPlainAdvice => 'Kryfo က တံတားများကို အလိုအလျောက် ရွေးသည်။ Snowflake နှင့် WebTunnel သည် နေရာအများစုတွင် အလုပ်လုပ်သည်။ တစ်ခု မချိတ်ဆက်လျှင် နောက်တစ်ခု စမ်းပါ၊ Tor Project ထံမှ ကိုယ်ပိုင်တံတား ယူပါ၊ သို့မဟုတ် မိတ်ဆွေထံ တံတားစာကြောင်း တောင်းပါ။';
 
   @override
-  String get bridgesPrivateHint =>
-      'အလိုအလျောက် မချိတ်ဆက်နိုင်ဘူးလား? Tor Project ထံမှ ကိုယ်ပိုင်တံတား ယူပြီး အောက်တွင် ကူးထည့်ပါ။';
+  String get bridgesPrivateHint => 'အလိုအလျောက် မချိတ်ဆက်နိုင်ဘူးလား? Tor Project ထံမှ ကိုယ်ပိုင်တံတား ယူပြီး အောက်တွင် ကူးထည့်ပါ။';
 
   @override
   String get bridgesPrivateWebsite => 'ဝက်ဘ်ဆိုက်';
@@ -7488,20 +6942,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesWatchedTitle => 'ကျွန်ုပ်၏ကွန်ရက်ကို စောင့်ကြည့်ထားသည်';
 
   @override
-  String get bridgesWatchedLine =>
-      'Kryfo သည် တံတားမပါဘဲ Tor ကို ဘယ်တော့မှ မကြိုးစားပါ။';
+  String get bridgesWatchedLine => 'Kryfo သည် တံတားမပါဘဲ Tor ကို ဘယ်တော့မှ မကြိုးစားပါ။';
 
   @override
-  String get bridgesWatchedFastCost =>
-      'သင် Kryfo သုံးသည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
+  String get bridgesWatchedFastCost => 'သင် Kryfo သုံးသည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
 
   @override
-  String get bridgesWatchedDirectCost =>
-      'သင် Tor သုံးသည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
+  String get bridgesWatchedDirectCost => 'သင် Tor သုံးသည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
 
   @override
-  String get bridgesWatchedNowAuto =>
-      'ယခု အလိုအလျောက်တွင် ဖြစ်သဖြင့် Tor သည် တံတားဖြင့် အမြဲစတင်သည်';
+  String get bridgesWatchedNowAuto => 'ယခု အလိုအလျောက်တွင် ဖြစ်သဖြင့် Tor သည် တံတားဖြင့် အမြဲစတင်သည်';
 
   @override
   String get bridgesAskTorProject => 'Tor Project ကို မေးရန်';
@@ -7549,8 +6999,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get languageRedrawLine =>
-      'Kryfo သည် ဘာသာစကားအသစ်ဖြင့် ပြန်ဆွဲပြီး သင့်ချတ်များတွင် ဖွင့်မည်။';
+  String get languageRedrawLine => 'Kryfo သည် ဘာသာစကားအသစ်ဖြင့် ပြန်ဆွဲပြီး သင့်ချတ်များတွင် ဖွင့်မည်။';
 
   @override
   String languageButton(Object language) {
@@ -7561,15 +7010,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get androidServiceTitle => 'Kryfo ဖွင့်ထားသည်';
 
   @override
-  String get androidServiceText =>
-      'မက်ဆေ့ချ်များ ရောက်စေရန် သင့်ကုဒ်ဝှက်ထားသော လိုင်း ဖွင့်ထားသည်';
+  String get androidServiceText => 'မက်ဆေ့ချ်များ ရောက်စေရန် သင့်ကုဒ်ဝှက်ထားသော လိုင်း ဖွင့်ထားသည်';
 
   @override
   String get androidChannelName => 'ချိတ်ဆက်ထားခြင်း';
 
   @override
-  String get androidChannelDescription =>
-      'ပိတ်ထားစဉ် ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်များ ရောက်စေရန် Kryfo ကို ချိတ်ဆက်ထားသည်။ ၎င်းကို ပိတ်လျှင် မက်ဆေ့ချ်ရောက်ခြင်း ရပ်မည်။';
+  String get androidChannelDescription => 'ပိတ်ထားစဉ် ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်များ ရောက်စေရန် Kryfo ကို ချိတ်ဆက်ထားသည်။ ၎င်းကို ပိတ်လျှင် မက်ဆေ့ချ်ရောက်ခြင်း ရပ်မည်။';
 
   @override
   String get videoViewerPlay => 'ဖွင့်ရန်';
@@ -7581,12 +7028,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get videoViewerPlayAgain => 'ပြန်ဖွင့်ရန်';
 
   @override
-  String get videoViewerCannotPlay =>
-      'ဤဖုန်းသည် ဤဗီဒီယိုကို ဤနေရာတွင် မဖွင့်နိုင်ပါ။';
+  String get videoViewerCannotPlay => 'ဤဖုန်းသည် ဤဗီဒီယိုကို ဤနေရာတွင် မဖွင့်နိုင်ပါ။';
 
   @override
-  String get videoViewerCannotPlayDesk =>
-      'ဤကွန်ပျူတာသည် ဤဗီဒီယိုကို ဤနေရာတွင် မဖွင့်နိုင်ပါ။';
+  String get videoViewerCannotPlayDesk => 'ဤကွန်ပျူတာသည် ဤဗီဒီယိုကို ဤနေရာတွင် မဖွင့်နိုင်ပါ။';
 
   @override
   String get videoViewerOpenElsewhere => 'အခြားအက်ပ်တွင် ဖွင့်ရန်';
@@ -7749,8 +7194,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pollCloseTitle => 'ဤစစ်တမ်းကို ပိတ်မလား?';
 
   @override
-  String get pollCloseLine =>
-      'လူတိုင်း နောက်ဆုံးရလဒ်ကို မြင်မည်ဖြစ်ပြီး ထို့နောက် မည်သူမျှ မဲမပေးနိုင်တော့ပါ။';
+  String get pollCloseLine => 'လူတိုင်း နောက်ဆုံးရလဒ်ကို မြင်မည်ဖြစ်ပြီး ထို့နောက် မည်သူမျှ မဲမပေးနိုင်တော့ပါ။';
 
   @override
   String get pollCloseYes => 'ပိတ်ရန်';
@@ -7808,19 +7252,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get searchIntroTitle => 'သင့်ချတ်များတွင် ရှာရန်';
 
   @override
-  String get searchIntroLine =>
-      'အမည်များ၊ စကားလုံးများ၊ ဓာတ်ပုံများ၊ ဖိုင်များနှင့် လင့်ခ်များ။ ရှာဖွေမှုသည် ဤဖုန်းပေါ်တွင် လည်ပတ်ပြီး ဘယ်ကိုမှ ဘာမျှ မပို့ပါ။';
+  String get searchIntroLine => 'အမည်များ၊ စကားလုံးများ၊ ဓာတ်ပုံများ၊ ဖိုင်များနှင့် လင့်ခ်များ။ ရှာဖွေမှုသည် ဤဖုန်းပေါ်တွင် လည်ပတ်ပြီး ဘယ်ကိုမှ ဘာမျှ မပို့ပါ။';
 
   @override
-  String get searchIntroLineDesk =>
-      'အမည်များ၊ စကားလုံးများ၊ ဓာတ်ပုံများ၊ ဖိုင်များနှင့် လင့်ခ်များ။ ရှာဖွေမှုသည် ဤကွန်ပျူတာပေါ်တွင် လည်ပတ်ပြီး ဘယ်ကိုမှ ဘာမျှ မပို့ပါ။';
+  String get searchIntroLineDesk => 'အမည်များ၊ စကားလုံးများ၊ ဓာတ်ပုံများ၊ ဖိုင်များနှင့် လင့်ခ်များ။ ရှာဖွေမှုသည် ဤကွန်ပျူတာပေါ်တွင် လည်ပတ်ပြီး ဘယ်ကိုမှ ဘာမျှ မပို့ပါ။';
 
   @override
   String get searchNothing => 'ဘာမျှ မတွေ့ပါ';
 
   @override
-  String get searchNothingLine =>
-      'အခြားစကားလုံး သို့မဟုတ် အခြား filter စမ်းပါ။';
+  String get searchNothingLine => 'အခြားစကားလုံး သို့မဟုတ် အခြား filter စမ်းပါ။';
 
   @override
   String searchMatches(int count) {
@@ -7854,8 +7295,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleShowInSearch => 'ရှာဖွေမှုတွင် ကျွန်ုပ်ကို ပြရန်';
 
   @override
-  String get handleShowInSearchLine =>
-      'မည်သူမဆို ဤအသုံးပြုသူအမည်ကို ရှာ၍ သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်သည်။';
+  String get handleShowInSearchLine => 'မည်သူမဆို ဤအသုံးပြုသူအမည်ကို ရှာ၍ သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်သည်။';
 
   @override
   String handleShownAs(Object name) {
@@ -7866,8 +7306,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleNameInSearch => 'ရှာဖွေမှုတွင် အမည်';
 
   @override
-  String get handleNameInSearchLine =>
-      'မဖြစ်မနေ မဟုတ်ပါ။ တစ်ဦးက ရှာသောအခါ သင့်အသုံးပြုသူအမည်ဘေးတွင် ပေါ်သည်။ မည်သူမဆို ဤအသုံးပြုသူအမည်ကို ရှာ၍ သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်သည်။';
+  String get handleNameInSearchLine => 'မဖြစ်မနေ မဟုတ်ပါ။ တစ်ဦးက ရှာသောအခါ သင့်အသုံးပြုသူအမည်ဘေးတွင် ပေါ်သည်။ မည်သူမဆို ဤအသုံးပြုသူအမည်ကို ရှာ၍ သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်သည်။';
 
   @override
   String get handleNameHint => 'သင့်အမည်၊ သို့မဟုတ် အလွတ်ထားပါ';
@@ -7884,44 +7323,34 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get handleRegistryFailed =>
-      'မှတ်ပုံတင်စာရင်း သို့ မရောက်နိုင်ပါ။\nတစ်မိနစ်နေ ထပ်ကြိုးစားပါ။';
+  String get handleRegistryFailed => 'မှတ်ပုံတင်စာရင်း သို့ မရောက်နိုင်ပါ။\nတစ်မိနစ်နေ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get handleStillReaching =>
-      'မှတ်ပုံတင်စာရင်း သို့ ရောက်ရန် ကြိုးစားနေဆဲ။\nTor ဖြင့် ခဏကြာနိုင်သည်။';
+  String get handleStillReaching => 'မှတ်ပုံတင်စာရင်း သို့ ရောက်ရန် ကြိုးစားနေဆဲ။\nTor ဖြင့် ခဏကြာနိုင်သည်။';
 
   @override
-  String get handleSearchNeedsTor =>
-      'အသုံးပြုသူအမည် ရှာဖွေမှုအတွက် Tor လိုသည်။ ထိုအတောအတွင်း QR သို့မဟုတ် လင့်ခ်ဖြင့် ထည့်ပါ။';
+  String get handleSearchNeedsTor => 'အသုံးပြုသူအမည် ရှာဖွေမှုအတွက် Tor လိုသည်။ ထိုအတောအတွင်း QR သို့မဟုတ် လင့်ခ်ဖြင့် ထည့်ပါ။';
 
   @override
-  String get handleNeedsTor =>
-      'အသုံးပြုသူအမည်များ Tor ဖြင့် သွားသည်။\nTor ချိတ်ဆက်သည်နှင့် အလုပ်လုပ်သည်။';
+  String get handleNeedsTor => 'အသုံးပြုသူအမည်များ Tor ဖြင့် သွားသည်။\nTor ချိတ်ဆက်သည်နှင့် အလုပ်လုပ်သည်။';
 
   @override
-  String get handleRegistryBusy =>
-      'မှတ်ပုံတင်စာရင်း အလုပ်များနေသည်။\nတစ်မိနစ်နေ ထပ်ကြိုးစားပါ။';
+  String get handleRegistryBusy => 'မှတ်ပုံတင်စာရင်း အလုပ်များနေသည်။\nတစ်မိနစ်နေ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get handleRefusedFull =>
-      'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ယခု ပြည့်နေသည်။';
+  String get handleRefusedFull => 'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ယခု ပြည့်နေသည်။';
 
   @override
-  String get handleRefusedOlder =>
-      'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ၎င်းတွင် ပြောင်းလဲမှုအသစ် ရှိပြီးသား။\nနာရီကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
+  String get handleRefusedOlder => 'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ၎င်းတွင် ပြောင်းလဲမှုအသစ် ရှိပြီးသား။\nနာရီကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get handleRefusedBadInvite =>
-      'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: သင့်ဖိတ်ကြားချက်ကို မဖတ်နိုင်ပါ။';
+  String get handleRefusedBadInvite => 'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: သင့်ဖိတ်ကြားချက်ကို မဖတ်နိုင်ပါ။';
 
   @override
-  String get handleRefusedNotYourInvite =>
-      'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ဖိတ်ကြားချက်သည် သင့်သော့မှ မဟုတ်ပါ။';
+  String get handleRefusedNotYourInvite => 'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ဖိတ်ကြားချက်သည် သင့်သော့မှ မဟုတ်ပါ။';
 
   @override
-  String get handleRefusedUpdate =>
-      'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ဤ Kryfo ဗားရှင်း ဟောင်းလွန်းသည်။\nအသုံးပြုသူအမည်များ သုံးရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
+  String get handleRefusedUpdate => 'မှတ်ပုံတင်စာရင်း က ငြင်းသည်: ဤ Kryfo ဗားရှင်း ဟောင်းလွန်းသည်။\nအသုံးပြုသူအမည်များ သုံးရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
 
   @override
   String get handleRefused => 'မှတ်ပုံတင်စာရင်း က ငြင်းသည်။';
@@ -7930,12 +7359,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleGetABridge => 'တံတား ရယူရန်';
 
   @override
-  String get handleCheckClock =>
-      'ဖုန်း၏ ရက်စွဲနှင့် အချိန်ကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
+  String get handleCheckClock => 'ဖုန်း၏ ရက်စွဲနှင့် အချိန်ကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get handleCheckClockDesk =>
-      'ကွန်ပျူတာ၏ ရက်စွဲနှင့် အချိန်ကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
+  String get handleCheckClockDesk => 'ကွန်ပျူတာ၏ ရက်စွဲနှင့် အချိန်ကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
   String get searchPeople => 'လူများ';
@@ -7946,8 +7373,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get searchPeopleLine =>
-      'Tor ဖြင့် မေးသည်။ မှတ်ပုံတင်စာရင်း က မှတ်တမ်းမထားပါ။';
+  String get searchPeopleLine => 'Tor ဖြင့် မေးသည်။ မှတ်ပုံတင်စာရင်း က မှတ်တမ်းမထားပါ။';
 
   @override
   String get searchPeopleNone => 'ကိုက်ညီသော အများမြင် အသုံးပြုသူအမည် မရှိ';
@@ -7956,8 +7382,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get searchPeopleOffline => 'Tor အသင့်မဖြစ်သေးပါ';
 
   @override
-  String get searchPeopleBusy =>
-      'ယခု ရှာဖွေမှု များလွန်းသည်။ ခဏနေ ထပ်ကြိုးစားပါ။';
+  String get searchPeopleBusy => 'ယခု ရှာဖွေမှု များလွန်းသည်။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
   String get searchPeopleUnreachable => 'မှတ်ပုံတင်စာရင်း သို့ မရောက်နိုင်ပါ';
@@ -7974,8 +7399,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get peopleFingerprintLine =>
-      'သူတို့၏အက်ပ်တွင် မြင်ရသည်နှင့် ကိုက်ညီမှု ရှိမရှိ စစ်ပါ။';
+  String get peopleFingerprintLine => 'သူတို့၏အက်ပ်တွင် မြင်ရသည်နှင့် ကိုက်ညီမှု ရှိမရှိ စစ်ပါ။';
 
   @override
   String get peopleAdding => 'ထည့်နေသည်…';
@@ -7992,50 +7416,40 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pinPickDifferent => 'အခြား PIN ရွေးပါ';
 
   @override
-  String get lockFingerAfterPin =>
-      'လက်ဗွေကို ပြန်သုံးရန် သင့် PIN ကို တစ်ကြိမ် ရိုက်ပါ။';
+  String get lockFingerAfterPin => 'လက်ဗွေကို ပြန်သုံးရန် သင့် PIN ကို တစ်ကြိမ် ရိုက်ပါ။';
 
   @override
-  String get lockFingerLockedOut =>
-      'လက်ဗွေဖြင့် ကြိုးစားမှု များလွန်းသည်။ သင့် PIN ကို သုံးပါ၊ သို့မဟုတ် လက်ဗွေကို ပြန်သုံးရန် ဖုန်း၏ကိုယ်ပိုင် screen lock ဖြင့် တစ်ကြိမ် သော့ဖွင့်ပါ။';
+  String get lockFingerLockedOut => 'လက်ဗွေဖြင့် ကြိုးစားမှု များလွန်းသည်။ သင့် PIN ကို သုံးပါ၊ သို့မဟုတ် လက်ဗွေကို ပြန်သုံးရန် ဖုန်း၏ကိုယ်ပိုင် screen lock ဖြင့် တစ်ကြိမ် သော့ဖွင့်ပါ။';
 
   @override
-  String get lockFingerRefused =>
-      'သင့်ဖုန်းက Kryfo အတွက် လက်ဗွေသော့ဖွင့်ခြင်းကို မထားပေးသဖြင့် ပိတ်ထားသည်။ သင့် PIN အလုပ်လုပ်ဆဲ။';
+  String get lockFingerRefused => 'သင့်ဖုန်းက Kryfo အတွက် လက်ဗွေသော့ဖွင့်ခြင်းကို မထားပေးသဖြင့် ပိတ်ထားသည်။ သင့် PIN အလုပ်လုပ်ဆဲ။';
 
   @override
-  String get lockFingerTryAgain =>
-      'ထိုအချိန်တွင် သင့်ဖုန်း အလုပ်များနေသည်။ လက်ဗွေကို ထပ်စမ်းပါ၊ သို့မဟုတ် PIN ကို သုံးပါ။';
+  String get lockFingerTryAgain => 'ထိုအချိန်တွင် သင့်ဖုန်း အလုပ်များနေသည်။ လက်ဗွေကို ထပ်စမ်းပါ၊ သို့မဟုတ် PIN ကို သုံးပါ။';
 
   @override
-  String get pinsFingerRefused =>
-      'သင့်ဖုန်းက Kryfo အတွက် လက်ဗွေသော့ဖွင့်ခြင်းကို မဖွင့်ပေးပါ။ သင့် PIN အလုပ်လုပ်ဆဲ။';
+  String get pinsFingerRefused => 'သင့်ဖုန်းက Kryfo အတွက် လက်ဗွေသော့ဖွင့်ခြင်းကို မဖွင့်ပေးပါ။ သင့် PIN အလုပ်လုပ်ဆဲ။';
 
   @override
   String get pinsAdvanced => 'အဆင့်မြင့် ကာကွယ်မှု';
 
   @override
-  String get pinsAdvancedLine =>
-      'တစ်စုံတစ်ဦးက သင့်ဖုန်းကို သော့ဖွင့်ခိုင်းသည့်အခါအတွက်။';
+  String get pinsAdvancedLine => 'တစ်စုံတစ်ဦးက သင့်ဖုန်းကို သော့ဖွင့်ခိုင်းသည့်အခါအတွက်။';
 
   @override
-  String get pinsAdvancedLineDesk =>
-      'တစ်စုံတစ်ဦးက သင့်ကွန်ပျူတာကို သော့ဖွင့်ခိုင်းသည့်အခါအတွက်။';
+  String get pinsAdvancedLineDesk => 'တစ်စုံတစ်ဦးက သင့်ကွန်ပျူတာကို သော့ဖွင့်ခိုင်းသည့်အခါအတွက်။';
 
   @override
-  String get pinsWipeLine =>
-      'သော့ခတ်စခရင်တွင် ရိုက်လျှင် ဤဖုန်းမှ Kryfo ကို အပြီးဖျက်သည်။';
+  String get pinsWipeLine => 'သော့ခတ်စခရင်တွင် ရိုက်လျှင် ဤဖုန်းမှ Kryfo ကို အပြီးဖျက်သည်။';
 
   @override
-  String get pinsWipeLineDesk =>
-      'သော့ခတ်စခရင်တွင် ရိုက်လျှင် ဤကွန်ပျူတာမှ Kryfo ကို အပြီးဖျက်သည်။';
+  String get pinsWipeLineDesk => 'သော့ခတ်စခရင်တွင် ရိုက်လျှင် ဤကွန်ပျူတာမှ Kryfo ကို အပြီးဖျက်သည်။';
 
   @override
   String get pinsDecoyPin => 'အယောင်ဆောင် PIN';
 
   @override
-  String get pinsDecoyLine =>
-      'အသစ်ထည့်သွင်းထားသကဲ့သို့ အလွတ် Kryfo ကို ဖွင့်သည်။';
+  String get pinsDecoyLine => 'အသစ်ထည့်သွင်းထားသကဲ့သို့ အလွတ် Kryfo ကို ဖွင့်သည်။';
 
   @override
   String get pinsChangeDecoyPin => 'အယောင်ဆောင် PIN ပြောင်းရန်';
@@ -8047,12 +7461,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pinsTheDecoyGoes => '၎င်းဖွင့်သော အလွတ် Kryfo လည်း အတူပါသွားမည်။';
 
   @override
-  String get pinsTurnOffWithDecoy =>
-      'PIN တိုင်း ပျောက်မည်၊ အယောင်ဆောင်နှင့် ၎င်း၏ Kryfo နှင့် ဝှက်ထားသော ချတ်များလည်း အတူပျောက်မည်။ သင့်ဖုန်းကို ကိုင်ထားသူ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
+  String get pinsTurnOffWithDecoy => 'PIN တိုင်း ပျောက်မည်၊ အယောင်ဆောင်နှင့် ၎င်း၏ Kryfo နှင့် ဝှက်ထားသော ချတ်များလည်း အတူပျောက်မည်။ သင့်ဖုန်းကို ကိုင်ထားသူ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
 
   @override
-  String get pinsTurnOffWithDecoyDesk =>
-      'PIN တိုင်း ပျောက်မည်၊ အယောင်ဆောင်နှင့် ၎င်း၏ Kryfo နှင့် ဝှက်ထားသော ချတ်များလည်း အတူပျောက်မည်။ သင့်ကွန်ပျူတာရှေ့ရှိ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
+  String get pinsTurnOffWithDecoyDesk => 'PIN တိုင်း ပျောက်မည်၊ အယောင်ဆောင်နှင့် ၎င်း၏ Kryfo နှင့် ဝှက်ထားသော ချတ်များလည်း အတူပျောက်မည်။ သင့်ကွန်ပျူတာရှေ့ရှိ မည်သူမဆို Kryfo ကို သင့်အဖြစ် ဖွင့်နိုင်မည်။';
 
   @override
   String get pinsHowThisWorks => 'ဤအရာ အလုပ်လုပ်ပုံ';
@@ -8067,16 +7479,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowWipeTitle => 'အပြီးဖျက် PIN';
 
   @override
-  String get flowWipe1 =>
-      'သော့ခတ်စခရင်တွင် သင့် PIN အစား ရိုက်လျှင် ဤဖုန်းမှ Kryfo ကို အပြီးဖျက်ပြီး ပိတ်သည်။ ကြည့်နေသူအတွက် အက်ပ် ရပ်သွားရုံသာ ဖြစ်သည်။';
+  String get flowWipe1 => 'သော့ခတ်စခရင်တွင် သင့် PIN အစား ရိုက်လျှင် ဤဖုန်းမှ Kryfo ကို အပြီးဖျက်ပြီး ပိတ်သည်။ ကြည့်နေသူအတွက် အက်ပ် ရပ်သွားရုံသာ ဖြစ်သည်။';
 
   @override
-  String get flowWipe1Desk =>
-      'သော့ခတ်စခရင်တွင် သင့် PIN အစား ရိုက်လျှင် ဤကွန်ပျူတာမှ Kryfo ကို အပြီးဖျက်ပြီး ပိတ်သည်။ ကြည့်နေသူအတွက် အက်ပ် ရပ်သွားရုံသာ ဖြစ်သည်။';
+  String get flowWipe1Desk => 'သော့ခတ်စခရင်တွင် သင့် PIN အစား ရိုက်လျှင် ဤကွန်ပျူတာမှ Kryfo ကို အပြီးဖျက်ပြီး ပိတ်သည်။ ကြည့်နေသူအတွက် အက်ပ် ရပ်သွားရုံသာ ဖြစ်သည်။';
 
   @override
-  String get flowWipe2 =>
-      'ချတ်တိုင်းနှင့် သင့်ကိုယ်ပိုင်အမှတ်အသားကို ယူသွားပြီး အယောင်ဆောင် ရှိလျှင် ၎င်းကိုပါ ယူသွားသည်။';
+  String get flowWipe2 => 'ချတ်တိုင်းနှင့် သင့်ကိုယ်ပိုင်အမှတ်အသားကို ယူသွားပြီး အယောင်ဆောင် ရှိလျှင် ၎င်းကိုပါ ယူသွားသည်။';
 
   @override
   String get flowWipeChoose => 'အပြီးဖျက် PIN ရွေးပါ';
@@ -8094,20 +7503,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowDecoy1 => 'အသစ်ထည့်သွင်းထားသကဲ့သို့ အလွတ် Kryfo ကို ဖွင့်သည်။';
 
   @override
-  String get flowDecoyFinger =>
-      'အယောင်ဆောင် PIN သတ်မှတ်ထားစဉ် ဤအက်ပ်သည် သင့် PIN ဖြင့်သာ ပွင့်သည်။ အယောင်ဆောင်တွင် လက်ဗွေ ဖွင့်ထားလျှင် လက်ဗွေသည် အယောင်ဆောင်ကို ဖွင့်ပြီး ဤအက်ပ်ကို ဘယ်တော့မှ မဖွင့်ပါ။';
+  String get flowDecoyFinger => 'အယောင်ဆောင် PIN သတ်မှတ်ထားစဉ် ဤအက်ပ်သည် သင့် PIN ဖြင့်သာ ပွင့်သည်။ အယောင်ဆောင်တွင် လက်ဗွေ ဖွင့်ထားလျှင် လက်ဗွေသည် အယောင်ဆောင်ကို ဖွင့်ပြီး ဤအက်ပ်ကို ဘယ်တော့မှ မဖွင့်ပါ။';
 
   @override
-  String get flowDecoyDigits =>
-      'ကြည့်နေသူက အစက်များကို ရေတွက်နိုင်သဖြင့် သင့် PIN နှင့် ဂဏန်းအရေအတွက် တူအောင် သုံးပါ။';
+  String get flowDecoyDigits => 'ကြည့်နေသူက အစက်များကို ရေတွက်နိုင်သဖြင့် သင့် PIN နှင့် ဂဏန်းအရေအတွက် တူအောင် သုံးပါ။';
 
   @override
-  String get flowDecoyShade =>
-      'အသိပေးချက်စာရင်းတွင် ရှိပြီးသား အသိပေးချက်များကို မြင်ပြီးဖြစ်သည်။ အယောင်ဆောင် ဖွင့်ထားစဉ် အသစ်များ မပေါ်ပါ။';
+  String get flowDecoyShade => 'အသိပေးချက်စာရင်းတွင် ရှိပြီးသား အသိပေးချက်များကို မြင်ပြီးဖြစ်သည်။ အယောင်ဆောင် ဖွင့်ထားစဉ် အသစ်များ မပေါ်ပါ။';
 
   @override
-  String get flowDecoyShadeDesk =>
-      'စခရင်ပေါ်တွင် ရှိပြီးသား အသိပေးချက်များကို မြင်ပြီးဖြစ်သည်။ အယောင်ဆောင် ဖွင့်ထားစဉ် အသစ်များ မပေါ်ပါ။';
+  String get flowDecoyShadeDesk => 'စခရင်ပေါ်တွင် ရှိပြီးသား အသိပေးချက်များကို မြင်ပြီးဖြစ်သည်။ အယောင်ဆောင် ဖွင့်ထားစဉ် အသစ်များ မပေါ်ပါ။';
 
   @override
   String get flowDecoyChoose => 'အယောင်ဆောင် PIN ရွေးပါ';
@@ -8116,24 +7521,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowDecoyDone => 'အယောင်ဆောင် PIN သတ်မှတ်ပြီး';
 
   @override
-  String get flowDecoyDoneLine =>
-      'အလွတ် Kryfo ကို ဖွင့်ရန် သော့ခတ်စခရင်တွင် ရိုက်ပါ။ ထွက်ရန် အခြားအက်ပ်သို့ ပြောင်းပြီး သင့် PIN ကို ထည့်ပါ။';
+  String get flowDecoyDoneLine => 'အလွတ် Kryfo ကို ဖွင့်ရန် သော့ခတ်စခရင်တွင် ရိုက်ပါ။ ထွက်ရန် အခြားအက်ပ်သို့ ပြောင်းပြီး သင့် PIN ကို ထည့်ပါ။';
 
   @override
-  String get flowLaw =>
-      'အချို့နိုင်ငံများတွင် ဖုန်းသော့ဖွင့်ရန် ငြင်းခြင်း သို့မဟုတ် အာဏာပိုင်များထံမှ ဒေတာဝှက်ခြင်းသည် ကိုယ်တိုင် ပြစ်မှုဖြစ်သည်။ သင်သွားရာ နိုင်ငံ၏ ဥပဒေကို သိထားပါ။';
+  String get flowLaw => 'အချို့နိုင်ငံများတွင် ဖုန်းသော့ဖွင့်ရန် ငြင်းခြင်း သို့မဟုတ် အာဏာပိုင်များထံမှ ဒေတာဝှက်ခြင်းသည် ကိုယ်တိုင် ပြစ်မှုဖြစ်သည်။ သင်သွားရာ နိုင်ငံ၏ ဥပဒေကို သိထားပါ။';
 
   @override
-  String get flowLawDesk =>
-      'အချို့နိုင်ငံများတွင် စက်သော့ဖွင့်ရန် ငြင်းခြင်း သို့မဟုတ် အာဏာပိုင်များထံမှ ဒေတာဝှက်ခြင်းသည် ကိုယ်တိုင် ပြစ်မှုဖြစ်သည်။ သင်သွားရာ နိုင်ငံ၏ ဥပဒေကို သိထားပါ။';
+  String get flowLawDesk => 'အချို့နိုင်ငံများတွင် စက်သော့ဖွင့်ရန် ငြင်းခြင်း သို့မဟုတ် အာဏာပိုင်များထံမှ ဒေတာဝှက်ခြင်းသည် ကိုယ်တိုင် ပြစ်မှုဖြစ်သည်။ သင်သွားရာ နိုင်ငံ၏ ဥပဒေကို သိထားပါ။';
 
   @override
-  String get howWipe =>
-      'သော့ခတ်စခရင်တွင် ရိုက်လျှင် အပြီးဖျက် PIN သည် ချတ်တိုင်း၊ သင့်ကိုယ်ပိုင်အမှတ်အသားနှင့် အယောင်ဆောင်ကို ဖျက်ပြီး Kryfo ကို ပိတ်သည်။ မှားယွင်းကြိုးစားမှုများနောက် pad ကို ကိုင်ထားစဉ်ပင် အလုပ်လုပ်သည်။';
+  String get howWipe => 'သော့ခတ်စခရင်တွင် ရိုက်လျှင် အပြီးဖျက် PIN သည် ချတ်တိုင်း၊ သင့်ကိုယ်ပိုင်အမှတ်အသားနှင့် အယောင်ဆောင်ကို ဖျက်ပြီး Kryfo ကို ပိတ်သည်။ မှားယွင်းကြိုးစားမှုများနောက် pad ကို ကိုင်ထားစဉ်ပင် အလုပ်လုပ်သည်။';
 
   @override
-  String get howDecoy =>
-      'အယောင်ဆောင် PIN သည် ကိုယ်ပိုင်စကားလုံးသုံးလုံးပါသော ဒုတိယ အလွတ် Kryfo ကို ဖွင့်သည်။ သင့် Kryfo အစစ်ထံ မက်ဆေ့ချ်များ နောက်ကွယ်တွင် တိတ်တဆိတ် ဆက်ရောက်နေမည်။ အယောင်ဆောင်မှ ထွက်ရန် အခြားအက်ပ်သို့ ပြောင်းပြီး သင့် PIN ကို ထည့်ပါ။';
+  String get howDecoy => 'အယောင်ဆောင် PIN သည် ကိုယ်ပိုင်စကားလုံးသုံးလုံးပါသော ဒုတိယ အလွတ် Kryfo ကို ဖွင့်သည်။ သင့် Kryfo အစစ်ထံ မက်ဆေ့ချ်များ နောက်ကွယ်တွင် တိတ်တဆိတ် ဆက်ရောက်နေမည်။ အယောင်ဆောင်မှ ထွက်ရန် အခြားအက်ပ်သို့ ပြောင်းပြီး သင့် PIN ကို ထည့်ပါ။';
 
   @override
   String get flowNotSet => 'သတ်မှတ်၍မရပါ။ ထပ်ကြိုးစားပါ။';
@@ -8142,8 +7542,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pinsHiddenChats => 'ဝှက်ထားသော ချတ်များ';
 
   @override
-  String get pinsHiddenLine =>
-      'ရွေးထားသော ချတ်များသည် သင့် ဝှက်ထားသော ချတ်များ PIN မထည့်မချင်း မမြင်ရပါ: စာရင်းတွင် မပါ၊ ရှာဖွေမှုတွင် မပါ၊ အသိပေးချက် မရှိ။';
+  String get pinsHiddenLine => 'ရွေးထားသော ချတ်များသည် သင့် ဝှက်ထားသော ချတ်များ PIN မထည့်မချင်း မမြင်ရပါ: စာရင်းတွင် မပါ၊ ရှာဖွေမှုတွင် မပါ၊ အသိပေးချက် မရှိ။';
 
   @override
   String get pinsSetUp => 'သတ်မှတ်ရန်';
@@ -8161,39 +7560,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pinsRemoveHiddenTitle => 'ဝှက်ထားသော ချတ်များကို ဖယ်မလား?';
 
   @override
-  String get pinsRemoveHiddenLine =>
-      '၎င်းတို့ သင့်ချတ်စာရင်းသို့ ပြန်လာမည်ဖြစ်ပြီး ဝှက်ထားသော ချတ်များ PIN သည် ဘာမျှ မဖွင့်တော့ပါ။';
+  String get pinsRemoveHiddenLine => '၎င်းတို့ သင့်ချတ်စာရင်းသို့ ပြန်လာမည်ဖြစ်ပြီး ဝှက်ထားသော ချတ်များ PIN သည် ဘာမျှ မဖွင့်တော့ပါ။';
 
   @override
-  String get pinsTurnOffHiddenFirst =>
-      'ဝှက်ထားသော ချတ်များအတွက် အက်ပ်သော့ လိုသည်။ ၎င်းတို့ကို အရင်ဖယ်ပါ၊ သို့ဆိုလျှင် သင့်ချတ်စာရင်းသို့ ပြန်လာမည်။';
+  String get pinsTurnOffHiddenFirst => 'ဝှက်ထားသော ချတ်များအတွက် အက်ပ်သော့ လိုသည်။ ၎င်းတို့ကို အရင်ဖယ်ပါ၊ သို့ဆိုလျှင် သင့်ချတ်စာရင်းသို့ ပြန်လာမည်။';
 
   @override
   String get flowVaultTitle => 'ဝှက်ထားသော ချတ်များ';
 
   @override
-  String get flowVault1 =>
-      'ဝှက်ရန် ချတ်များနှင့် အဖွဲ့များကို ရွေးပါ။ သင့် PIN သည် ၎င်းတို့မပါဘဲ Kryfo ကို ဖွင့်သည်။ ဝှက်ထားသော ချတ်များ PIN သည် ဝှက်ထားသော ချတ်များအပါအဝင် အားလုံးကို ဖွင့်သည်။';
+  String get flowVault1 => 'ဝှက်ရန် ချတ်များနှင့် အဖွဲ့များကို ရွေးပါ။ သင့် PIN သည် ၎င်းတို့မပါဘဲ Kryfo ကို ဖွင့်သည်။ ဝှက်ထားသော ချတ်များ PIN သည် ဝှက်ထားသော ချတ်များအပါအဝင် အားလုံးကို ဖွင့်သည်။';
 
   @override
-  String get flowVault2 =>
-      'မမြင်ရစဉ် ၎င်းတို့ ဘယ်တော့မှ အသိမပေး၊ badge မပြပါ။ ၎င်းတို့၏ မက်ဆေ့ချ်များ ဆက်ရောက်နေပြီး သင့် ဝှက်ထားသော ချတ်များ PIN ကို တံဆိပ်ခတ်ထားလျက် စောင့်နေသည်။';
+  String get flowVault2 => 'မမြင်ရစဉ် ၎င်းတို့ ဘယ်တော့မှ အသိမပေး၊ badge မပြပါ။ ၎င်းတို့၏ မက်ဆေ့ချ်များ ဆက်ရောက်နေပြီး သင့် ဝှက်ထားသော ချတ်များ PIN ကို တံဆိပ်ခတ်ထားလျက် စောင့်နေသည်။';
 
   @override
-  String get flowVaultFinger =>
-      'သင့်လက်ဗွေသည် ဝှက်ထားသော ချတ်များမပါဘဲ Kryfo ကို ဖွင့်သည်။';
+  String get flowVaultFinger => 'သင့်လက်ဗွေသည် ဝှက်ထားသော ချတ်များမပါဘဲ Kryfo ကို ဖွင့်သည်။';
 
   @override
-  String get flowVaultDigits =>
-      'ကြည့်နေသူက အစက်များကို ရေတွက်နိုင်သဖြင့် သင့် PIN ကိုလည်း ဂဏန်း ခြောက်လုံး သို့မဟုတ် ပို ထားပါ။';
+  String get flowVaultDigits => 'ကြည့်နေသူက အစက်များကို ရေတွက်နိုင်သဖြင့် သင့် PIN ကိုလည်း ဂဏန်း ခြောက်လုံး သို့မဟုတ် ပို ထားပါ။';
 
   @override
-  String get flowVaultReplace =>
-      'ဤဖုန်းတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
+  String get flowVaultReplace => 'ဤဖုန်းတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
 
   @override
-  String get flowVaultReplaceDesk =>
-      'ဤကွန်ပျူတာတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
+  String get flowVaultReplaceDesk => 'ဤကွန်ပျူတာတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
 
   @override
   String get flowVaultChoose => 'ဝှက်ထားသော ချတ်များ PIN ရွေးပါ';
@@ -8202,15 +7593,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultChooseLine => 'ဂဏန်း ခြောက်လုံး သို့မဟုတ် ပို။';
 
   @override
-  String get flowEnterHiddenPinLine =>
-      'သင့်ဝှက်ထားသော ချတ်များကို ဖွင့်သော PIN။';
+  String get flowEnterHiddenPinLine => 'သင့်ဝှက်ထားသော ချတ်များကို ဖွင့်သော PIN။';
 
   @override
   String get flowVaultForgetTitle => 'ဤ PIN ကို မှတ်ထားပါ';
 
   @override
-  String get flowVaultForget =>
-      'ဤ PIN ကို မေ့လျှင် သင့်ဝှက်ထားသော ချတ်များ အပြီးပျောက်မည်။ မည်သူမျှ ပြန်မယူနိုင်ပါ။';
+  String get flowVaultForget => 'ဤ PIN ကို မေ့လျှင် သင့်ဝှက်ထားသော ချတ်များ အပြီးပျောက်မည်။ မည်သူမျှ ပြန်မယူနိုင်ပါ။';
 
   @override
   String get flowVaultForgetOk => 'နားလည်ပါပြီ';
@@ -8219,13 +7608,11 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultPickTitle => 'ဝှက်ရန် ချတ်များ ရွေးပါ';
 
   @override
-  String get flowVaultPickLine =>
-      '၎င်းတို့ ယခု သင့်ချတ်စာရင်းမှ ထွက်သွားမည်။ သင့် ဝှက်ထားသော ချတ်များ PIN က ၎င်းတို့ကို ပြန်မြင်စေသည်။';
+  String get flowVaultPickLine => '၎င်းတို့ ယခု သင့်ချတ်စာရင်းမှ ထွက်သွားမည်။ သင့် ဝှက်ထားသော ချတ်များ PIN က ၎င်းတို့ကို ပြန်မြင်စေသည်။';
 
   @override
   String flowVaultPickButton(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8247,8 +7634,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowBackupFirst => 'ဦးစွာ အရန်သိမ်းမလား?';
 
   @override
-  String get flowVaultBackupLine =>
-      'ယခု ဖန်တီးသော အရန်တွင် သင့်ဝှက်ထားသော ချတ်များလည်း ကိုယ်ပိုင်စကားဝှက်စာစုအောက်တွင် ပါမည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ထံ ပြန်ရောက်နိုင်သော တစ်ခုတည်းသော နည်းလမ်း ဖြစ်သည်။';
+  String get flowVaultBackupLine => 'ယခု ဖန်တီးသော အရန်တွင် သင့်ဝှက်ထားသော ချတ်များလည်း ကိုယ်ပိုင်စကားဝှက်စာစုအောက်တွင် ပါမည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ထံ ပြန်ရောက်နိုင်သော တစ်ခုတည်းသော နည်းလမ်း ဖြစ်သည်။';
 
   @override
   String get flowVaultBackupNow => 'အရန်သိမ်းရန်';
@@ -8260,23 +7646,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultDone => 'ဝှက်ထားသော ချတ်များ သတ်မှတ်ပြီး';
 
   @override
-  String get flowVaultDoneLine =>
-      '၎င်းတို့ကို မြင်ရန် သော့ခတ်စခရင်တွင် သင့် ဝှက်ထားသော ချတ်များ PIN ကို ရိုက်ပါ။ အခြားအက်ပ်သို့ ပြောင်းလျှင် ပြန်မမြင်ရတော့ပါ။';
+  String get flowVaultDoneLine => '၎င်းတို့ကို မြင်ရန် သော့ခတ်စခရင်တွင် သင့် ဝှက်ထားသော ချတ်များ PIN ကို ရိုက်ပါ။ အခြားအက်ပ်သို့ ပြောင်းလျှင် ပြန်မမြင်ရတော့ပါ။';
 
   @override
   String get flowVaultChanged => 'ဝှက်ထားသော ချတ်များ PIN ပြောင်းပြီး';
 
   @override
-  String get flowVaultChangedLine =>
-      'သင့်ဝှက်ထားသော ချတ်များ အသစ်ဖြင့် ပွင့်သည်။ အဟောင်းသည် ယခု ဘာမျှ မဖွင့်ပါ။';
+  String get flowVaultChangedLine => 'သင့်ဝှက်ထားသော ချတ်များ အသစ်ဖြင့် ပွင့်သည်။ အဟောင်းသည် ယခု ဘာမျှ မဖွင့်ပါ။';
 
   @override
-  String get howVault =>
-      'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN နှင့် လက်ဗွေသည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤဖုန်းတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
+  String get howVault => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN နှင့် လက်ဗွေသည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤဖုန်းတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
 
   @override
-  String get howVaultDesk =>
-      'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN သည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤကွန်ပျူတာတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
+  String get howVaultDesk => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN သည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤကွန်ပျူတာတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
 
   @override
   String get chatHide => 'ချတ် ဝှက်ရန်';
@@ -8320,8 +7702,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get stickerNewer => 'Kryfo ဗားရှင်းအသစ်မှ';
 
   @override
-  String get devLinkMismatch =>
-      'ဤလင့်ခ်က Marios ဟု ဆိုသော်လည်း ၎င်း၏သော့ မကိုက်ညီပါ။ မထည့်ပါ။';
+  String get devLinkMismatch => 'ဤလင့်ခ်က Marios ဟု ဆိုသော်လည်း ၎င်း၏သော့ မကိုက်ညီပါ။ မထည့်ပါ။';
 
   @override
   String get devName => 'Marios';
@@ -8330,8 +7711,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devRowTitle => 'Marios · Kryfo ကို တည်ဆောက်သူ';
 
   @override
-  String get devWelcome =>
-      'မင်္ဂလာပါ၊ ကျွန်တော် Marios ပါ၊ Kryfo ကို တည်ဆောက်သူပါ။ ဘာမဆို ပြောပါ: bug များ၊ အကြံများ၊ မေးခွန်းများ။ အားလုံး ဖတ်ပါတယ်။';
+  String get devWelcome => 'မင်္ဂလာပါ၊ ကျွန်တော် Marios ပါ၊ Kryfo ကို တည်ဆောက်သူပါ။ ဘာမဆို ပြောပါ: bug များ၊ အကြံများ၊ မေးခွန်းများ။ အားလုံး ဖတ်ပါတယ်။';
 
   @override
   String get devPinned => 'Kryfo တွင် ထည့်သွင်းထားသည်';
@@ -8340,27 +7720,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devAnonymous => 'အမည်မဖော်';
 
   @override
-  String get devAboutLine =>
-      'Marios ၏ သော့ကို Kryfo တွင် ထည့်သွင်းထားသည်။ သူ၏ မက်ဆေ့ချ်တိုင်းကို ၎င်းနှင့် တိုက်စစ်သဖြင့် အခြားမည်သူမျှ သူ့အဖြစ် မရေးနိုင်ပါ။';
+  String get devAboutLine => 'Marios ၏ သော့ကို Kryfo တွင် ထည့်သွင်းထားသည်။ သူ၏ မက်ဆေ့ချ်တိုင်းကို ၎င်းနှင့် တိုက်စစ်သဖြင့် အခြားမည်သူမျှ သူ့အဖြစ် မရေးနိုင်ပါ။';
 
   @override
   String get devKeyLabel => 'သူ၏သော့';
 
   @override
-  String get devDeleteLine =>
-      'မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။';
+  String get devDeleteLine => 'မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။';
 
   @override
-  String get devDeleteLineAnon =>
-      'မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။';
+  String get devDeleteLineAnon => 'မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။';
 
   @override
-  String get devDeleteLineBack =>
-      'မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
+  String get devDeleteLineBack => 'မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
 
   @override
-  String get devDeleteLineAnonBack =>
-      'မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
+  String get devDeleteLineAnonBack => 'မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
 
   @override
   String devDeleteNotTakenBack(int count) {
@@ -8380,8 +7755,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String supportWaiting(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8407,8 +7781,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get supportEmpty => 'No one has written yet';
 
   @override
-  String get supportEmptyLine =>
-      'Chats people start from the Marios row land here, not in requests.';
+  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
 
   @override
   String get supportMarkDone => 'Done';
@@ -8423,13 +7796,11 @@ class AppLocalizationsMy extends AppLocalizations {
   String get supportMenu => 'Inbox options';
 
   @override
-  String get supportDeleteLine =>
-      'Every message in this chat goes from this phone. If they write again, it comes back here.';
+  String get supportDeleteLine => 'Every message in this chat goes from this phone. If they write again, it comes back here.';
 
   @override
   String supportNotifNewChats(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8443,8 +7814,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String supportNotifNewMessages(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8463,8 +7833,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get supportChannelLine => 'Chats people start from the Marios row';
 
   @override
-  String get supportResetPinned =>
-      'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+  String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
 
   @override
   String get supportViaDev => 'Via developer chat';
@@ -8473,8 +7842,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get supportMoveAsk => 'Move your inbox chat with them into this chat?';
 
   @override
-  String get supportMoveLine =>
-      'It leaves the inbox and shows in Chats. Keep apart leaves both as they are.';
+  String get supportMoveLine => 'It leaves the inbox and shows in Chats. Keep apart leaves both as they are.';
 
   @override
   String get supportMove => 'Move';
@@ -8498,8 +7866,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get supportCopyDevCard => 'Copy my developer card';
 
   @override
-  String get supportDevCardOff =>
-      'This card does not match the pinned one. Nothing was copied.';
+  String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
 
   @override
   String get settingsWriteToMarios => 'Marios ထံ ရေးရန်';
@@ -8514,8 +7881,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get seenDevChatCell => 'သင် ရေးလျှင်';
 
   @override
-  String get seenDevChatLine =>
-      'သင်မရေးမချင်း ဘာမျှမမြင်ရ။ ထို့နောက် သင်ပို့သည်များနှင့် အမည်မဖော်ဘဲ မရေးလျှင် သင့်စကားလုံးသုံးလုံး။';
+  String get seenDevChatLine => 'သင်မရေးမချင်း ဘာမျှမမြင်ရ။ ထို့နောက် သင်ပို့သည်များနှင့် အမည်မဖော်ဘဲ မရေးလျှင် သင့်စကားလုံးသုံးလုံး။';
 
   @override
   String get devWriteAnonymously => 'အမည်မဖော်ဘဲ ရေးရန်';
@@ -8527,38 +7893,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devWhoSeesWhat => 'ဤအရာ အလုပ်လုပ်ပုံ';
 
   @override
-  String get devWhoWords =>
-      'သင့်စကားလုံးသုံးလုံးဖြင့် ဆိုလျှင် အခြားချတ်များကဲ့သို့ပင်: Marios ပြန်စာရေးနိုင်ပြီး သင့်မျက်နှာနှင့် ထောက်ခံသူတံဆိပ် သင့်နှင့်အတူ ရှိနေသည်။';
+  String get devWhoWords => 'သင့်စကားလုံးသုံးလုံးဖြင့် ဆိုလျှင် အခြားချတ်များကဲ့သို့ပင်: Marios ပြန်စာရေးနိုင်ပြီး သင့်မျက်နှာနှင့် ထောက်ခံသူတံဆိပ် သင့်နှင့်အတူ ရှိနေသည်။';
 
   @override
-  String get devWhoAnon =>
-      'အမည်မဖော်ဘဲ ဆိုလျှင် Kryfo က ဤချတ်အတွက်သာ အမည်နှင့် သော့အသစ်များ ဖန်တီးသည်။ ၎င်းတို့ ဤဖုန်းပေါ်တွင်သာ ရှိပြီး အခြားနေရာတွင် ဘယ်တော့မှ မသုံးပါ။';
+  String get devWhoAnon => 'အမည်မဖော်ဘဲ ဆိုလျှင် Kryfo က ဤချတ်အတွက်သာ အမည်နှင့် သော့အသစ်များ ဖန်တီးသည်။ ၎င်းတို့ ဤဖုန်းပေါ်တွင်သာ ရှိပြီး အခြားနေရာတွင် ဘယ်တော့မှ မသုံးပါ။';
 
   @override
-  String get devWhoAnonDesk =>
-      'အမည်မဖော်ဘဲ ဆိုလျှင် Kryfo က ဤချတ်အတွက်သာ အမည်နှင့် သော့အသစ်များ ဖန်တီးသည်။ ၎င်းတို့ ဤကွန်ပျူတာပေါ်တွင်သာ ရှိပြီး အခြားနေရာတွင် ဘယ်တော့မှ မသုံးပါ။';
+  String get devWhoAnonDesk => 'အမည်မဖော်ဘဲ ဆိုလျှင် Kryfo က ဤချတ်အတွက်သာ အမည်နှင့် သော့အသစ်များ ဖန်တီးသည်။ ၎င်းတို့ ဤကွန်ပျူတာပေါ်တွင်သာ ရှိပြီး အခြားနေရာတွင် ဘယ်တော့မှ မသုံးပါ။';
 
   @override
-  String get devWhoNothingYet =>
-      'သင့်ပထမမက်ဆေ့ချ် မပို့မချင်း သင့်ဖုန်းမှ ဘာမျှ မထွက်ပါ။';
+  String get devWhoNothingYet => 'သင့်ပထမမက်ဆေ့ချ် မပို့မချင်း သင့်ဖုန်းမှ ဘာမျှ မထွက်ပါ။';
 
   @override
-  String get devWhoNothingYetDesk =>
-      'သင့်ပထမမက်ဆေ့ချ် မပို့မချင်း သင့်ကွန်ပျူတာမှ ဘာမျှ မထွက်ပါ။';
+  String get devWhoNothingYetDesk => 'သင့်ပထမမက်ဆေ့ချ် မပို့မချင်း သင့်ကွန်ပျူတာမှ ဘာမျှ မထွက်ပါ။';
 
   @override
   String get devWhoChoiceStays => 'သင့်ရွေးချယ်မှုသည် ဤချတ်နှင့်အတူ ရှိနေမည်။';
 
   @override
-  String get devUpdateToWrite =>
-      'Marios ထံ မက်ဆေ့ချ်ပို့ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
+  String get devUpdateToWrite => 'Marios ထံ မက်ဆေ့ချ်ပို့ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
 
   @override
   String get devKeyCheckFailed => 'Marios ၏သော့ကို မစစ်နိုင်ပါ။ ဘာမျှ မပို့ပါ။';
 
   @override
-  String get devLockLine =>
-      'Marios ဤစာများကို ဖတ်မည်။ သူပြန်ကြားပြီးနောက် ထပ်ရေးနိုင်မည်။';
+  String get devLockLine => 'Marios ဤစာများကို ဖတ်မည်။ သူပြန်ကြားပြီးနောက် ထပ်ရေးနိုင်မည်။';
 
   @override
   String get devNewKey => 'Marios တွင် သော့အသစ် ရှိသည်';
@@ -8567,20 +7926,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devStartNewChat => 'ချတ်အသစ် စတင်ရန်';
 
   @override
-  String get devKeyRetired =>
-      'ဤသော့ကို အနားပေးလိုက်ပြီ။ ဤနေရာတွင် ဘာမျှ ထပ်မပို့ မရနိုင်ပါ။';
+  String get devKeyRetired => 'ဤသော့ကို အနားပေးလိုက်ပြီ။ ဤနေရာတွင် ဘာမျှ ထပ်မပို့ မရနိုင်ပါ။';
 
   @override
-  String get devNamelessLine =>
-      'ဤချတ်အတွက် ဖန်တီးထားသော အမည်သည် ဖန်တီးခဲ့သော ဖုန်းပေါ်တွင်သာ ရှိသဖြင့် ဤနေရာတွင် ဖတ်ရုံသာ ရသည်။';
+  String get devNamelessLine => 'ဤချတ်အတွက် ဖန်တီးထားသော အမည်သည် ဖန်တီးခဲ့သော ဖုန်းပေါ်တွင်သာ ရှိသဖြင့် ဤနေရာတွင် ဖတ်ရုံသာ ရသည်။';
 
   @override
-  String get devNamelessLineDesk =>
-      'ဤချတ်အတွက် ဖန်တီးထားသော အမည်သည် ဖန်တီးခဲ့သော စက်ပေါ်တွင်သာ ရှိသဖြင့် ဤနေရာတွင် ဖတ်ရုံသာ ရသည်။';
+  String get devNamelessLineDesk => 'ဤချတ်အတွက် ဖန်တီးထားသော အမည်သည် ဖန်တီးခဲ့သော စက်ပေါ်တွင်သာ ရှိသဖြင့် ဤနေရာတွင် ဖတ်ရုံသာ ရသည်။';
 
   @override
-  String get devStartNewLine =>
-      'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်း ပျောက်ပြီး ချတ်အသစ် ပွင့်မည်။';
+  String get devStartNewLine => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်း ပျောက်ပြီး ချတ်အသစ် ပွင့်မည်။';
 
   @override
   String get devVoiceDisguised => 'ဤချတ်တွင် သင့်အသံကို ပြောင်းထားသည်';
@@ -8595,24 +7950,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get nameTakenTitle => 'အခြားသူတစ်ဦး ဤစကားလုံးများကို သုံးသည်';
 
   @override
-  String get nameTakenLine =>
-      'ဤနေရာရှိ တစ်ဦးသည် ဤစကားလုံးများကို တောင်းဆိုချက်၊ မိတ်ဆက်မှု သို့မဟုတ် အဖွဲ့မှ အခြားသော့ဖြင့် ရခဲ့ပြီး မည်သူမျှ မစစ်ဆေးခဲ့ပါ။ စကားလုံးများကို ကူးယူ၍ရသည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
+  String get nameTakenLine => 'ဤနေရာရှိ တစ်ဦးသည် ဤစကားလုံးများကို တောင်းဆိုချက်၊ မိတ်ဆက်မှု သို့မဟုတ် အဖွဲ့မှ အခြားသော့ဖြင့် ရခဲ့ပြီး မည်သူမျှ မစစ်ဆေးခဲ့ပါ။ စကားလုံးများကို ကူးယူ၍ရသည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
 
   @override
-  String get nameTakenChatLine =>
-      'ဤစကားလုံးများအောက်ရှိ သင့်ချတ်သည် တောင်းဆိုချက်၊ မိတ်ဆက်မှု သို့မဟုတ် အဖွဲ့မှ အခြားသော့ဖြင့် လာခဲ့ပြီး မည်သူမျှ မစစ်ဆေးခဲ့ပါ။ စကားလုံးများကို ကူးယူ၍ရသည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ: ထိုချတ်ကို ဖျက်မည်ဖြစ်ပြီး အသစ်တွင် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ရမည်။ လင့်ခ် ဘယ်ကလာသည် မသေချာဘူးလား? ရှိပြီးသားကို ထားပါ။';
+  String get nameTakenChatLine => 'ဤစကားလုံးများအောက်ရှိ သင့်ချတ်သည် တောင်းဆိုချက်၊ မိတ်ဆက်မှု သို့မဟုတ် အဖွဲ့မှ အခြားသော့ဖြင့် လာခဲ့ပြီး မည်သူမျှ မစစ်ဆေးခဲ့ပါ။ စကားလုံးများကို ကူးယူ၍ရသည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ: ထိုချတ်ကို ဖျက်မည်ဖြစ်ပြီး အသစ်တွင် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ရမည်။ လင့်ခ် ဘယ်ကလာသည် မသေချာဘူးလား? ရှိပြီးသားကို ထားပါ။';
 
   @override
-  String get nameTakenDeletedLine =>
-      'အခြားသော့ဖြင့် လည်ပတ်ခဲ့သော ဤစကားလုံးများအောက်ရှိ ချတ်တစ်ခုကို သင် ဖျက်ခဲ့သည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
+  String get nameTakenDeletedLine => 'အခြားသော့ဖြင့် လည်ပတ်ခဲ့သော ဤစကားလုံးများအောက်ရှိ ချတ်တစ်ခုကို သင် ဖျက်ခဲ့သည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
 
   @override
-  String get nameTakenTombLine =>
-      'သူတို့ ပြောသူ မဟုတ်သဖြင့် ဤစကားလုံးများအောက်ရှိ တစ်ဦးကို ဤဖုန်းမှ သင် ဖယ်ခဲ့သည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
+  String get nameTakenTombLine => 'သူတို့ ပြောသူ မဟုတ်သဖြင့် ဤစကားလုံးများအောက်ရှိ တစ်ဦးကို ဤဖုန်းမှ သင် ဖယ်ခဲ့သည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
 
   @override
-  String get nameTakenTombLineDesk =>
-      'သူတို့ ပြောသူ မဟုတ်သဖြင့် ဤစကားလုံးများအောက်ရှိ တစ်ဦးကို ဤကွန်ပျူတာမှ သင် ဖယ်ခဲ့သည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
+  String get nameTakenTombLineDesk => 'သူတို့ ပြောသူ မဟုတ်သဖြင့် ဤစကားလုံးများအောက်ရှိ တစ်ဦးကို ဤကွန်ပျူတာမှ သင် ဖယ်ခဲ့သည်။ ဤလင့်ခ်သည် သင်သိသူထံမှ လာလျှင် သုံးပါ၊ ထို့နောက် သူတို့နှင့် လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
 
   @override
   String get nameTakenUse => 'ဤလင့်ခ်ကို သုံးရန်';
@@ -8621,8 +7971,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get nameTakenKeep => 'ရှိပြီးသားကို ထားရန်';
 
   @override
-  String get appYourOwnInvite =>
-      'ဤသည်မှာ သင့်ကိုယ်ပိုင် ဖိတ်ကြားချက် ဖြစ်သည်။ ချိတ်ဆက်ရန် အခြားသူနှင့် မျှဝေပါ။';
+  String get appYourOwnInvite => 'ဤသည်မှာ သင့်ကိုယ်ပိုင် ဖိတ်ကြားချက် ဖြစ်သည်။ ချိတ်ဆက်ရန် အခြားသူနှင့် မျှဝေပါ။';
 
   @override
   String appLinkNeedsUpdate(Object id) {
@@ -8648,23 +7997,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notThemNumbersDiffer => 'နံပါတ်များ မတူပါ';
 
   @override
-  String get notThemLine =>
-      'နံပါတ်များ အမှန်တကယ် မတူလျှင် အခြားသူတစ်ဦးက သူတို့၏အမည်ကို သုံးနေခြင်း သို့မဟုတ် သင်တို့ကြားတွင် ရှိနေခြင်း ဖြစ်နိုင်သည်။';
+  String get notThemLine => 'နံပါတ်များ အမှန်တကယ် မတူလျှင် အခြားသူတစ်ဦးက သူတို့၏အမည်ကို သုံးနေခြင်း သို့မဟုတ် သင်တို့ကြားတွင် ရှိနေခြင်း ဖြစ်နိုင်သည်။';
 
   @override
   String get notThemButton => 'ဤသူ မဟုတ်ပါ';
 
   @override
-  String get notThemSheetTitle =>
-      'ဤအဆက်အသွယ်ကို ဖယ်ပြီး ၎င်း၏သော့ကို ပိတ်ပင်မလား?';
+  String get notThemSheetTitle => 'ဤအဆက်အသွယ်ကို ဖယ်ပြီး ၎င်း၏သော့ကို ပိတ်ပင်မလား?';
 
   @override
-  String get notThemSheetLine =>
-      'ချတ်၊ ၎င်း၏ မက်ဆေ့ချ်များနှင့် ဖိုင်များ ဤဖုန်းမှ ပျောက်မည်။ သင်ထည့်သော လင့်ခ် သို့မဟုတ် ကုဒ်သာ သူတို့၏ စကားလုံးသုံးလုံးကို ပြန်ယူမည်။ သင်ထည့်သူ မည်သူနှင့်မဆို လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
+  String get notThemSheetLine => 'ချတ်၊ ၎င်း၏ မက်ဆေ့ချ်များနှင့် ဖိုင်များ ဤဖုန်းမှ ပျောက်မည်။ သင်ထည့်သော လင့်ခ် သို့မဟုတ် ကုဒ်သာ သူတို့၏ စကားလုံးသုံးလုံးကို ပြန်ယူမည်။ သင်ထည့်သူ မည်သူနှင့်မဆို လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
 
   @override
-  String get notThemSheetLineDesk =>
-      'ချတ်၊ ၎င်း၏ မက်ဆေ့ချ်များနှင့် ဖိုင်များ ဤကွန်ပျူတာမှ ပျောက်မည်။ သင်ထည့်သော လင့်ခ် သို့မဟုတ် ကုဒ်သာ သူတို့၏ စကားလုံးသုံးလုံးကို ပြန်ယူမည်။ သင်ထည့်သူ မည်သူနှင့်မဆို လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
+  String get notThemSheetLineDesk => 'ချတ်၊ ၎င်း၏ မက်ဆေ့ချ်များနှင့် ဖိုင်များ ဤကွန်ပျူတာမှ ပျောက်မည်။ သင်ထည့်သော လင့်ခ် သို့မဟုတ် ကုဒ်သာ သူတို့၏ စကားလုံးသုံးလုံးကို ပြန်ယူမည်။ သင်ထည့်သူ မည်သူနှင့်မဆို လုံခြုံရေးနံပါတ်ကို တိုက်ဆိုင်စစ်ပါ။';
 
   @override
   String get notThemRemove => 'ဖယ်ပြီး ပိတ်ပင်ရန်';
@@ -8673,23 +8018,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notThemDone => 'ဖယ်ပြီး၊ သူတို့၏သော့ကို ပိတ်ပင်ထားသည်';
 
   @override
-  String get groupAdminGoneLine =>
-      '၎င်း၏ စီမံသူကို ဤဖုန်းမှ ဖယ်ထားသည်။ အဖွဲ့ပြောင်းလဲမှုများ သင့်ထံ မရောက်တော့ပါ။';
+  String get groupAdminGoneLine => '၎င်း၏ စီမံသူကို ဤဖုန်းမှ ဖယ်ထားသည်။ အဖွဲ့ပြောင်းလဲမှုများ သင့်ထံ မရောက်တော့ပါ။';
 
   @override
-  String get groupAdminGoneLineDesk =>
-      '၎င်း၏ စီမံသူကို ဤကွန်ပျူတာမှ ဖယ်ထားသည်။ အဖွဲ့ပြောင်းလဲမှုများ သင့်ထံ မရောက်တော့ပါ။';
+  String get groupAdminGoneLineDesk => '၎င်း၏ စီမံသူကို ဤကွန်ပျူတာမှ ဖယ်ထားသည်။ အဖွဲ့ပြောင်းလဲမှုများ သင့်ထံ မရောက်တော့ပါ။';
 
   @override
   String get blockedKey => 'ပိတ်ပင်ထားသော သော့';
 
   @override
-  String get appKeyBlocked =>
-      'သင် ဤသော့ကို ပိတ်ပင်ထားသည်။ ထည့်ရန် ဆက်တင်များရှိ ပိတ်ပင်ထားသည် အောက်တွင် ပိတ်ပင်မှု ဖြုတ်ပါ။';
+  String get appKeyBlocked => 'သင် ဤသော့ကို ပိတ်ပင်ထားသည်။ ထည့်ရန် ဆက်တင်များရှိ ပိတ်ပင်ထားသည် အောက်တွင် ပိတ်ပင်မှု ဖြုတ်ပါ။';
 
   @override
-  String get devLinkGone =>
-      'သင် Marios နှင့် ချတ်ကို ဖျက်ခဲ့သည်။ အသစ်စရန် ဆက်တင်များရှိ Marios ထံ ရေးရန် ကိုနှိပ်ပါ။';
+  String get devLinkGone => 'သင် Marios နှင့် ချတ်ကို ဖျက်ခဲ့သည်။ အသစ်စရန် ဆက်တင်များရှိ Marios ထံ ရေးရန် ကိုနှိပ်ပါ။';
 
   @override
   String lockTooManyTriesFor(Object left) {
@@ -8709,8 +8050,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gifOptInTitle => 'GIF များကို ကိုယ်ရေးကိုယ်တာ ရှာရန်';
 
   @override
-  String get gifOptInLead =>
-      'GIF ရှာဖွေမှုသည် အင်တာနက် လိုသဖြင့် သင်မလိုချင်မချင်း ပိတ်ထားသည်။';
+  String get gifOptInLead => 'GIF ရှာဖွေမှုသည် အင်တာနက် လိုသဖြင့် သင်မလိုချင်မချင်း ပိတ်ထားသည်။';
 
   @override
   String get gifOptInOverTor => 'Tor ဖြင့် ရှာသည်';
@@ -8719,27 +8059,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gifOptInThroughKryfo => 'Kryfo မှတစ်ဆင့် ရှာသည်';
 
   @override
-  String get gifOptInAsksForYou =>
-      'Kryfo ၏ server က သင့်ကိုယ်စား GIF ဝန်ဆောင်မှုကို မေးသည်။ ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ၊ server က သင်ရှာသည်ကို မှတ်တမ်းမထားပါ။';
+  String get gifOptInAsksForYou => 'Kryfo ၏ server က သင့်ကိုယ်စား GIF ဝန်ဆောင်မှုကို မေးသည်။ ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ၊ server က သင်ရှာသည်ကို မှတ်တမ်းမထားပါ။';
 
   @override
-  String get gifOptInAsksForYouFast =>
-      'Kryfo ၏ server က သင့်ကိုယ်စား GIF ဝန်ဆောင်မှုကို မေးသဖြင့် ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ။ အမြန်တွင် သင်ရှာနေစဉ် ကျွန်ုပ်တို့၏ server က သင့် IP လိပ်စာကို မြင်ပြီး ၎င်း သို့မဟုတ် သင်ရှာသည်ကို မှတ်တမ်းမထားပါ။';
+  String get gifOptInAsksForYouFast => 'Kryfo ၏ server က သင့်ကိုယ်စား GIF ဝန်ဆောင်မှုကို မေးသဖြင့် ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ။ အမြန်တွင် သင်ရှာနေစဉ် ကျွန်ုပ်တို့၏ server က သင့် IP လိပ်စာကို မြင်ပြီး ၎င်း သို့မဟုတ် သင်ရှာသည်ကို မှတ်တမ်းမထားပါ။';
 
   @override
-  String get gifOptInLikeAPhoto =>
-      'GIF သည် ဓာတ်ပုံကဲ့သို့ ကုဒ်ဝှက်ထားလျက် သွားသည်။ သင့်မိတ်ဆွေ၏ဖုန်းက ဘာမျှ မရယူပါ။';
+  String get gifOptInLikeAPhoto => 'GIF သည် ဓာတ်ပုံကဲ့သို့ ကုဒ်ဝှက်ထားလျက် သွားသည်။ သင့်မိတ်ဆွေ၏ဖုန်းက ဘာမျှ မရယူပါ။';
 
   @override
   String get gifOptInOffWhenever => 'အချိန်မရွေး ပိတ်နိုင်သည်';
 
   @override
-  String get gifOptInWhereToTurnOff =>
-      'ဆက်တင်များ၊ ကိုယ်ရေးကိုယ်တာ၊ GIF ရှာဖွေမှု။ သင့်ဖုန်းပေါ်ရှိ GIF များ ၎င်းမပါဘဲ အမြဲအလုပ်လုပ်သည်။';
+  String get gifOptInWhereToTurnOff => 'ဆက်တင်များ၊ ကိုယ်ရေးကိုယ်တာ၊ GIF ရှာဖွေမှု။ သင့်ဖုန်းပေါ်ရှိ GIF များ ၎င်းမပါဘဲ အမြဲအလုပ်လုပ်သည်။';
 
   @override
-  String get gifOptInWhereToTurnOffDesk =>
-      'ဆက်တင်များ၊ ကိုယ်ရေးကိုယ်တာ၊ GIF ရှာဖွေမှု။ သင့်ကွန်ပျူတာပေါ်ရှိ GIF များ ၎င်းမပါဘဲ အမြဲအလုပ်လုပ်သည်။';
+  String get gifOptInWhereToTurnOffDesk => 'ဆက်တင်များ၊ ကိုယ်ရေးကိုယ်တာ၊ GIF ရှာဖွေမှု။ သင့်ကွန်ပျူတာပေါ်ရှိ GIF များ ၎င်းမပါဘဲ အမြဲအလုပ်လုပ်သည်။';
 
   @override
   String get gifTurnOn => 'GIF ရှာဖွေမှု ဖွင့်ရန်';
@@ -8764,12 +8099,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gifSearchOff => 'GIF ရှာဖွေမှု ပိတ်ထားသည်';
 
   @override
-  String get gifSavedOnPhone =>
-      'သင့်ဖုန်းတွင် သိမ်းထားသော GIF များ *ဤဖုန်းပေါ်တွင်* တွင် ရှိသည်။';
+  String get gifSavedOnPhone => 'သင့်ဖုန်းတွင် သိမ်းထားသော GIF များ *ဤဖုန်းပေါ်တွင်* တွင် ရှိသည်။';
 
   @override
-  String get gifSavedOnPhoneDesk =>
-      'သင့်ကွန်ပျူတာတွင် သိမ်းထားသော GIF များ *ဤကွန်ပျူတာပေါ်တွင်* တွင် ရှိသည်။';
+  String get gifSavedOnPhoneDesk => 'သင့်ကွန်ပျူတာတွင် သိမ်းထားသော GIF များ *ဤကွန်ပျူတာပေါ်တွင်* တွင် ရှိသည်။';
 
   @override
   String get gifTab => 'GIF များ';
@@ -8787,15 +8120,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gifClear => 'ရှာဖွေမှု ရှင်းရန်';
 
   @override
-  String get gifServiceNeverSeesYou =>
-      'GIF ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ';
+  String get gifServiceNeverSeesYou => 'GIF ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ';
 
   @override
   String get gifTrending => 'ရေပန်းစား';
 
   @override
-  String get gifOffline =>
-      'Tor ချိတ်ဆက်နေဆဲ။ ချိတ်ဆက်ပြီးသည်နှင့် GIF များ ပေါ်မည်။';
+  String get gifOffline => 'Tor ချိတ်ဆက်နေဆဲ။ ချိတ်ဆက်ပြီးသည်နှင့် GIF များ ပေါ်မည်။';
 
   @override
   String get gifBusy => 'ယခု ရှာဖွေမှု များနေသည်။ ခဏနေ ထပ်ကြိုးစားပါ။';
@@ -8831,12 +8162,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get gifPhoneLine =>
-      'ဤဖုန်းတွင် သိမ်းထားသော GIF များ။ ဘာမျှ အွန်လိုင်းမတက်ပါ။';
+  String get gifPhoneLine => 'ဤဖုန်းတွင် သိမ်းထားသော GIF များ။ ဘာမျှ အွန်လိုင်းမတက်ပါ။';
 
   @override
-  String get gifPhoneLineDesk =>
-      'ဤကွန်ပျူတာတွင် သိမ်းထားသော GIF များ။ ဘာမျှ အွန်လိုင်းမတက်ပါ။';
+  String get gifPhoneLineDesk => 'ဤကွန်ပျူတာတွင် သိမ်းထားသော GIF များ။ ဘာမျှ အွန်လိုင်းမတက်ပါ။';
 
   @override
   String get gifPhoneChoose => 'GIF ရွေးရန်';
@@ -8845,8 +8174,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsGifSearch => 'GIF ရှာဖွေမှု';
 
   @override
-  String get settingsGifSearchHint =>
-      'သင်မဖွင့်မချင်း ပိတ်ထားသည်။ Kryfo ၏ server က သင့်ကိုယ်စား ရှာသဖြင့် GIF ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ။';
+  String get settingsGifSearchHint => 'သင်မဖွင့်မချင်း ပိတ်ထားသည်။ Kryfo ၏ server က သင့်ကိုယ်စား ရှာသဖြင့် GIF ဝန်ဆောင်မှုက သင့်ကို ဘယ်တော့မှ မမြင်ရပါ။';
 
   @override
   String get shareChooseChat => 'ချတ် ရွေးရန်';
@@ -8864,8 +8192,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareCheckVideo => 'ဤဗီဒီယိုကို စစ်ရန်';
 
   @override
-  String get shareSendCleanLine =>
-      '၎င်း၏ ဝှက်ထားသော အသေးစိတ်များကို အရင်ဖယ်သည်';
+  String get shareSendCleanLine => '၎င်း၏ ဝှက်ထားသော အသေးစိတ်များကို အရင်ဖယ်သည်';
 
   @override
   String get shareCheckLine => '၎င်းတွင် ဘာပါသည်ကို ဤဖုန်းပေါ်တွင်ပင် ကြည့်ပါ';
@@ -8899,12 +8226,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get valveStillConnecting =>
-      'ချိတ်ဆက်နေဆဲ… ချိတ်ဆက်မှု ပြန်ရသည်နှင့် သင့်မက်ဆေ့ချ်များ ထွက်မည်။';
+  String get valveStillConnecting => 'ချိတ်ဆက်နေဆဲ… ချိတ်ဆက်မှု ပြန်ရသည်နှင့် သင့်မက်ဆေ့ချ်များ ထွက်မည်။';
 
   @override
-  String get valveCouldNotReconnect =>
-      'Kryfo ပြန်မချိတ်ဆက်နိုင်ပါ။ ပြန်စတင်လျှင် ပြေလည်ပြီး သင့်မက်ဆေ့ချ်များ ကျန်ရှိမည်။';
+  String get valveCouldNotReconnect => 'Kryfo ပြန်မချိတ်ဆက်နိုင်ပါ။ ပြန်စတင်လျှင် ပြေလည်ပြီး သင့်မက်ဆေ့ချ်များ ကျန်ရှိမည်။';
 
   @override
   String get valveRestartKryfo => 'Kryfo ပြန်စတင်ရန်';
@@ -8921,8 +8246,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsCheckForUpdates => 'အပ်ဒိတ် စစ်ရန်';
 
   @override
-  String get settingsCheckForUpdatesHint =>
-      'တစ်နေ့တစ်ကြိမ် Tor ဖြင့်။ kryfo.app ကို နောက်ဆုံးဗားရှင်း မေးပြီး သင့်အကြောင်း ဘာမျှ မပို့ပါ။';
+  String get settingsCheckForUpdatesHint => 'တစ်နေ့တစ်ကြိမ် Tor ဖြင့်။ kryfo.app ကို နောက်ဆုံးဗားရှင်း မေးပြီး သင့်အကြောင်း ဘာမျှ မပို့ပါ။';
 
   @override
   String get settingsCheckNow => 'ယခု စစ်ရန်';
@@ -8946,37 +8270,29 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatBlockScreenshots => 'စခရင်ရှော့ ပိတ်ရန်';
 
   @override
-  String get chatShotsWhenTheyUpdate =>
-      'သူတို့ ဖုန်းတွင် နောက်ဆုံး Kryfo သုံးလျှင် ရနိုင်သည်';
+  String get chatShotsWhenTheyUpdate => 'သူတို့ ဖုန်းတွင် နောက်ဆုံး Kryfo သုံးလျှင် ရနိုင်သည်';
 
   @override
-  String get chatShotsWhenTheyUpdateDesk =>
-      'Android အတွက် Kryfo တွင် ရနိုင်သည်';
+  String get chatShotsWhenTheyUpdateDesk => 'Android အတွက် Kryfo တွင် ရနိုင်သည်';
 
   @override
-  String get chatShotsBothPhones =>
-      'Kryfo သည် ဖုန်းနှစ်လုံးစလုံးတွင် ဤချတ်၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
+  String get chatShotsBothPhones => 'Kryfo သည် ဖုန်းနှစ်လုံးစလုံးတွင် ဤချတ်၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
 
   @override
-  String get chatShotsBlocksBoth =>
-      'ဖုန်းနှစ်လုံးစလုံးတွင် စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
+  String get chatShotsBlocksBoth => 'ဖုန်းနှစ်လုံးစလုံးတွင် စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
 
   @override
-  String get chatShotsBlockedHere =>
-      'Kryfo သည် ဤချတ်တွင် စခရင်ရှော့ များကို ပိတ်သည်';
+  String get chatShotsBlockedHere => 'Kryfo သည် ဤချတ်တွင် စခရင်ရှော့ များကို ပိတ်သည်';
 
   @override
-  String get chatShotsMenuNote =>
-      'ဤချတ်တွင် သူတို့၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
+  String get chatShotsMenuNote => 'ဤချတ်တွင် သူတို့၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
 
   @override
-  String get chatShotsKeptOpen =>
-      'ဤချတ်တွင် သူတို့၏ဖိုင်များကို အခြားအက်ပ်များတွင် ဖွင့်ခြင်း ပိတ်ထားသည်';
+  String get chatShotsKeptOpen => 'ဤချတ်တွင် သူတို့၏ဖိုင်များကို အခြားအက်ပ်များတွင် ဖွင့်ခြင်း ပိတ်ထားသည်';
 
   @override
   String searchKeptMatches(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -8988,27 +8304,22 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get savedKeptInChat =>
-      'စခရင်ရှော့ ပိတ်ထားသော ချတ်မှ သိမ်းထားသည် · ကြည့်ရန် ချတ်ကို ဖွင့်ပါ';
+  String get savedKeptInChat => 'စခရင်ရှော့ ပိတ်ထားသော ချတ်မှ သိမ်းထားသည် · ကြည့်ရန် ချတ်ကို ဖွင့်ပါ';
 
   @override
-  String get roomShotsMenuNote =>
-      'ဤအခန်းတွင် အခြားသူများ၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
+  String get roomShotsMenuNote => 'ဤအခန်းတွင် အခြားသူများ၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
 
   @override
-  String get roomShotsKeptOpen =>
-      'ဤအခန်းတွင် အခြားသူများ၏ဖိုင်များကို အခြားအက်ပ်များတွင် ဖွင့်ခြင်း ပိတ်ထားသည်';
+  String get roomShotsKeptOpen => 'ဤအခန်းတွင် အခြားသူများ၏ဖိုင်များကို အခြားအက်ပ်များတွင် ဖွင့်ခြင်း ပိတ်ထားသည်';
 
   @override
-  String get chatShotsYouTurnedOn =>
-      'သင် စခရင်ရှော့ ပိတ်ခြင်းကို ဖွင့်ခဲ့သည်။ အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းလည်း ပိတ်ထားသည်။';
+  String get chatShotsYouTurnedOn => 'သင် စခရင်ရှော့ ပိတ်ခြင်းကို ဖွင့်ခဲ့သည်။ အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းလည်း ပိတ်ထားသည်။';
 
   @override
   String get chatShotsYouTurnedOff => 'သင် စခရင်ရှော့ ပိတ်ခြင်းကို ပိတ်ခဲ့သည်';
 
   @override
-  String get chatNowPostQuantum =>
-      'ဤချတ်ရှိ မက်ဆေ့ချ်များ ယခု post-quantum ကုဒ်ဝှက်ခြင်းကို သုံးသည်';
+  String get chatNowPostQuantum => 'ဤချတ်ရှိ မက်ဆေ့ချ်များ ယခု post-quantum ကုဒ်ဝှက်ခြင်းကို သုံးသည်';
 
   @override
   String chatShotsTheyTurnedOn(String name) {
@@ -9021,24 +8332,19 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked =>
-      'Kryfo သည် ဤအခန်းရှိ ဖုန်းတိုင်းတွင် ၎င်း၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
+  String get roomShotsBlocked => 'Kryfo သည် ဤအခန်းရှိ ဖုန်းတိုင်းတွင် ၎င်း၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
 
   @override
-  String get roomShotsBlockedDesk =>
-      'ဤအခန်းတွင် အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်။ Android အတွက် Kryfo က ၎င်း၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကိုလည်း ပိတ်သည်။';
+  String get roomShotsBlockedDesk => 'ဤအခန်းတွင် အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်။ Android အတွက် Kryfo က ၎င်း၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကိုလည်း ပိတ်သည်။';
 
   @override
-  String get roomShotsAlwaysOn =>
-      'အခန်းတွင် အမြဲဖွင့်ထားသည်၊ ၎င်းရှိ ဖုန်းတိုင်းတွင်';
+  String get roomShotsAlwaysOn => 'အခန်းတွင် အမြဲဖွင့်ထားသည်၊ ၎င်းရှိ ဖုန်းတိုင်းတွင်';
 
   @override
-  String get roomShotsAlwaysOnDesk =>
-      'အခန်းတွင် အမြဲဖွင့်ထားသည်၊ Android အတွက် Kryfo တွင်';
+  String get roomShotsAlwaysOnDesk => 'အခန်းတွင် အမြဲဖွင့်ထားသည်၊ Android အတွက် Kryfo တွင်';
 
   @override
-  String get homeShotsPerChat =>
-      'စခရင်ရှော့ ပိတ်ခြင်းသည် ယခု ချတ်တစ်ခုချင်းအလိုက် ဖြစ်သည်။';
+  String get homeShotsPerChat => 'စခရင်ရှော့ ပိတ်ခြင်းသည် ယခု ချတ်တစ်ခုချင်းအလိုက် ဖြစ်သည်။';
 
   @override
   String get homeShotsTurnOnForAll => 'သင့်ချတ်အားလုံးအတွက် ဖွင့်မလား?';
@@ -9050,20 +8356,17 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeShotsLeaveOff => 'ပိတ်ထားရန်';
 
   @override
-  String get homeShotsTheySeeIt =>
-      'Kryfo က အခြားဖုန်းတွင်လည်း ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်သွားမည်။ သင်ဖွင့်ခဲ့ကြောင်း သူတို့ မြင်ရမည်။';
+  String get homeShotsTheySeeIt => 'Kryfo က အခြားဖုန်းတွင်လည်း ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်သွားမည်။ သင်ဖွင့်ခဲ့ကြောင်း သူတို့ မြင်ရမည်။';
 
   @override
   String homeShotsTurnedOn(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Kryfo သည် ယခု ချတ် $countString ခုတွင် စခရင်ရှော့ များကို ပိတ်သည်',
+      other: 'Kryfo သည် ယခု ချတ် $countString ခုတွင် စခရင်ရှော့ များကို ပိတ်သည်',
     );
     return '$_temp0';
   }
@@ -9093,23 +8396,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get voiceNotDisguised => 'ဤမှတ်စု၏ အသံကို မပြောင်းနိုင်သဖြင့် မပို့ပါ';
 
   @override
-  String get voiceNoRoom =>
-      'ဤဖုန်းတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+  String get voiceNoRoom => 'ဤဖုန်းတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get voiceNoRoomDesk =>
-      'ဤကွန်ပျူတာတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
+  String get voiceNoRoomDesk => 'ဤကွန်ပျူတာတွင် နေရာလွတ် မလုံလောက်ပါ။ နေရာလွတ်ပေးပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get voiceNoRoomNotSent =>
-      'ဤမှတ်စု၏ အသံပြောင်းရန် နေရာလွတ် မလုံလောက်သဖြင့် မပို့ပါ';
+  String get voiceNoRoomNotSent => 'ဤမှတ်စု၏ အသံပြောင်းရန် နေရာလွတ် မလုံလောက်သဖြင့် မပို့ပါ';
 
   @override
   String get voiceDisguising => 'အသံ ပြောင်းနေသည်';
 
   @override
-  String get voiceLockedNotSent =>
-      'သင့်အသံမှတ်စု မထွက်မီ Kryfo သော့ခတ်သွားသဖြင့် မပို့ပါ';
+  String get voiceLockedNotSent => 'သင့်အသံမှတ်စု မထွက်မီ Kryfo သော့ခတ်သွားသဖြင့် မပို့ပါ';
 
   @override
   String get voiceNotSent => 'သင့်အသံမှတ်စု မပို့ရပါ';
@@ -9118,12 +8417,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsDisguiseByDefault => 'မူလအားဖြင့် ကျွန်ုပ်၏အသံ ပြောင်းရန်';
 
   @override
-  String get settingsDisguiseByDefaultHint =>
-      'ချတ်တစ်ခုချင်းစီက ၎င်း၏မီနူးတွင် ပြောင်းနိုင်သည်';
+  String get settingsDisguiseByDefaultHint => 'ချတ်တစ်ခုချင်းစီက ၎င်း၏မီနူးတွင် ပြောင်းနိုင်သည်';
 
   @override
-  String get fileInstallerLine =>
-      'ဤဖိုင်သည် အက်ပ်ထည့်သွင်းဖိုင် ဖြစ်သည်။ သင်ယုံကြည်သူများထံမှ အက်ပ်များကိုသာ ထည့်သွင်းပါ။';
+  String get fileInstallerLine => 'ဤဖိုင်သည် အက်ပ်ထည့်သွင်းဖိုင် ဖြစ်သည်။ သင်ယုံကြည်သူများထံမှ အက်ပ်များကိုသာ ထည့်သွင်းပါ။';
 
   @override
   String get fileAppInstaller => 'အက်ပ်ထည့်သွင်းဖိုင်';
@@ -9143,15 +8440,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get fileSavedUnchecked =>
-      'သိမ်းပြီး၊ သို့သော် Kryfo က မိတ္တူကို စစ်ဆေး၍မရပါ';
+  String get fileSavedUnchecked => 'သိမ်းပြီး၊ သို့သော် Kryfo က မိတ္တူကို စစ်ဆေး၍မရပါ';
 
   @override
   String get fileNotSaved => 'ဖိုင် သိမ်း၍မရပါ';
 
   @override
-  String get fileNotSavedNoSpace =>
-      'မသိမ်းရပါ: ထိုနေရာတွင် နေရာလွတ် မလုံလောက်ပါ';
+  String get fileNotSavedNoSpace => 'မသိမ်းရပါ: ထိုနေရာတွင် နေရာလွတ် မလုံလောက်ပါ';
 
   @override
   String fileTooBig(String size, String max) {
@@ -9159,20 +8454,16 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs =>
-      'ဤဖိုင်ကို ရှိသည့်အတိုင်း ပို့မည်။ Kryfo သည် ဓာတ်ပုံ၊ ဗီဒီယို၊ PDF၊ Office နှင့် OpenDocument ဖိုင်များနှင့် အသံဖိုင်များကို သန့်စင်သည်။';
+  String get fileGoesAsItIs => 'ဤဖိုင်ကို ရှိသည့်အတိုင်း ပို့မည်။ Kryfo သည် ဓာတ်ပုံ၊ ဗီဒီယို၊ PDF၊ Office နှင့် OpenDocument ဖိုင်များနှင့် အသံဖိုင်များကို သန့်စင်သည်။';
 
   @override
-  String get fileSomeGoAsTheyAre =>
-      'ဓာတ်ပုံ၊ ဗီဒီယို၊ စာရွက်စာတမ်းနှင့် အသံဖိုင်များကို သန့်စင်သည်။ အခြားဖိုင်များ ရှိသည့်အတိုင်း သွားသည်။';
+  String get fileSomeGoAsTheyAre => 'ဓာတ်ပုံ၊ ဗီဒီယို၊ စာရွက်စာတမ်းနှင့် အသံဖိုင်များကို သန့်စင်သည်။ အခြားဖိုင်များ ရှိသည့်အတိုင်း သွားသည်။';
 
   @override
-  String get voiceStoppedAtLimit =>
-      'အသံမှတ်စုများ 30 မိနစ်တွင် ရပ်သည်။ နားထောင်ပြီးမှ ပို့ပါ။';
+  String get voiceStoppedAtLimit => 'အသံမှတ်စုများ 30 မိနစ်တွင် ရပ်သည်။ နားထောင်ပြီးမှ ပို့ပါ။';
 
   @override
-  String get gettingMessagesHelperBody =>
-      '၎င်း၏ server က သင့် IP လိပ်စာနှင့် မက်ဆေ့ချ်ရောက်ချိန်ကို မြင်သည်။\nဘာပြောသည်ကို ဘယ်တော့မှ မမြင်ရ။ ချက်ချင်းနှင့် ပေါ့ပါးသည်။';
+  String get gettingMessagesHelperBody => '၎င်း၏ server က သင့် IP လိပ်စာနှင့် မက်ဆေ့ချ်ရောက်ချိန်ကို မြင်သည်။\nဘာပြောသည်ကို ဘယ်တော့မှ မမြင်ရ။ ချက်ချင်းနှင့် ပေါ့ပါးသည်။';
 
   @override
   String get gettingMessagesHelperUseOnion => 'သီးသန့်သို့ ပြောင်းရန်';
@@ -9181,8 +8472,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gettingMessagesHelperSetUp => 'သတ်မှတ်ရန်';
 
   @override
-  String get gettingMessagesHelperNote =>
-      'အတုနှိုးမှုများ ရောထည့်ထားသဖြင့် အကူ၏ server အတွက် မက်ဆေ့ချ်အစစ် ဘယ်အချိန်ရောက်သည်ကို ခွဲခြားရ ခက်သည်။ သင့်ကိုယ်ပိုင် အကူ server က ၎င်း၏လိပ်စာကို ကျွန်ုပ်တို့၏ ရီလေးထံ ပြောသည်။ ဝှက်ထားသော ချတ်များ၊ ပထမအနည်းငယ်ပြီးနောက် အခန်းများနှင့် ရံဖန်ရံခါ သာမန်အဆက်အသွယ် တစ်ဦး (ငါးလလျှင် တစ်လခန့်) သည် Kryfo က 15 မိနစ်တိုင်း ဆက်လုပ်နေသော စစ်ခြင်းကို စောင့်သည်။';
+  String get gettingMessagesHelperNote => 'အတုနှိုးမှုများ ရောထည့်ထားသဖြင့် အကူ၏ server အတွက် မက်ဆေ့ချ်အစစ် ဘယ်အချိန်ရောက်သည်ကို ခွဲခြားရ ခက်သည်။ သင့်ကိုယ်ပိုင် အကူ server က ၎င်း၏လိပ်စာကို ကျွန်ုပ်တို့၏ ရီလေးထံ ပြောသည်။ ဝှက်ထားသော ချတ်များ၊ ပထမအနည်းငယ်ပြီးနောက် အခန်းများနှင့် ရံဖန်ရံခါ သာမန်အဆက်အသွယ် တစ်ဦး (ငါးလလျှင် တစ်လခန့်) သည် Kryfo က 15 မိနစ်တိုင်း ဆက်လုပ်နေသော စစ်ခြင်းကို စောင့်သည်။';
 
   @override
   String get gettingMessagesHelperOnionOnly => 'သီးသန့် လိုသည်';
@@ -9191,15 +8481,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gettingMessagesHelperChecking => 'စစ်နေသည်…';
 
   @override
-  String get gettingMessagesHelperRelayNotYet =>
-      'ကျွန်ုပ်တို့၏ ရီလေးက ဤအရာကို မပေးသေးပါ';
+  String get gettingMessagesHelperRelayNotYet => 'ကျွန်ုပ်တို့၏ ရီလေးက ဤအရာကို မပေးသေးပါ';
 
   @override
   String get helperSheetNeedTitle => 'သင့်အတွက် အကူအက်ပ် လိုသည်';
 
   @override
-  String get helperSheetNeedLine =>
-      'အကူအက်ပ်သည် သင့်အက်ပ်အားလုံးအတွက် ပေါ့ပါးသော ချိတ်ဆက်မှုတစ်ခု ထားပြီး တစ်ခုခု ရောက်လာလျှင် Kryfo ကို နှိုးသည်။ မည်သည့် UnifiedPush အကူမဆို အလုပ်လုပ်သည်၊ ntfy ဖြင့် စတင်ခြင်း ကောင်းသည်။';
+  String get helperSheetNeedLine => 'အကူအက်ပ်သည် သင့်အက်ပ်အားလုံးအတွက် ပေါ့ပါးသော ချိတ်ဆက်မှုတစ်ခု ထားပြီး တစ်ခုခု ရောက်လာလျှင် Kryfo ကို နှိုးသည်။ မည်သည့် UnifiedPush အကူမဆို အလုပ်လုပ်သည်၊ ntfy ဖြင့် စတင်ခြင်း ကောင်းသည်။';
 
   @override
   String get helperSheetGetNtfy => 'ntfy ရယူရန်';
@@ -9211,8 +8499,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get helperSheetPickTitle => 'အကူအက်ပ် ရွေးရန်';
 
   @override
-  String get helperSheetPickLine =>
-      'Kryfo က ၎င်းကို အက်ပ်နှိုးရန်သာ ပြောသည်။ သင့်မက်ဆေ့ချ်များ ၎င်းမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
+  String get helperSheetPickLine => 'Kryfo က ၎င်းကို အက်ပ်နှိုးရန်သာ ပြောသည်။ သင့်မက်ဆေ့ချ်များ ၎င်းမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
 
   @override
   String helperSheetSetUp(Object name) {
@@ -9228,8 +8515,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeHelperGoneTitle => 'သင့်အကူအက်ပ် မရှိတော့ပါ';
 
   @override
-  String get homeHelperGoneLine =>
-      'သင် အခြားနည်း မရွေးမချင်း Kryfo က 15 မိနစ်တိုင်း စစ်မည်။';
+  String get homeHelperGoneLine => 'သင် အခြားနည်း မရွေးမချင်း Kryfo က 15 မိနစ်တိုင်း စစ်မည်။';
 
   @override
   String get homeHelperGoneChoose => 'အခြားနည်း ရွေးရန်';
@@ -9238,8 +8524,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeHelperRelayTitle => 'ရီလေးက Kryfo ကို နှိုးခြင်း ရပ်လိုက်သည်';
 
   @override
-  String get gettingMessagesHelperRefused =>
-      'ကျွန်ုပ်တို့၏ ရီလေးက ဤဖုန်း၏ မှတ်ပုံတင်မှုအချို့ကို ယခု မလက်ခံပါ။ ထိုချတ်များ 15 မိနစ်တိုင်း စစ်ခြင်းဖြင့် ရောက်ပြီး Kryfo ဆက်ကြိုးစားနေသည်။ အခြား အကူအက်ပ် သို့မဟုတ် server ရွေးခြင်းလည်း ကူညီနိုင်သည်။';
+  String get gettingMessagesHelperRefused => 'ကျွန်ုပ်တို့၏ ရီလေးက ဤဖုန်း၏ မှတ်ပုံတင်မှုအချို့ကို ယခု မလက်ခံပါ။ ထိုချတ်များ 15 မိနစ်တိုင်း စစ်ခြင်းဖြင့် ရောက်ပြီး Kryfo ဆက်ကြိုးစားနေသည်။ အခြား အကူအက်ပ် သို့မဟုတ် server ရွေးခြင်းလည်း ကူညီနိုင်သည်။';
 
   @override
   String albumLabel(Object count) {
@@ -9286,12 +8571,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get mediaSendVideo => 'ဗီဒီယို ပို့ရန်';
 
   @override
-  String get requestSenderMediaLater =>
-      'နှစ်ဦးစလုံး ဘေးကင်းစေရန် သူတို့ သင့်ကို လက်ခံပြီးမှ ဓာတ်ပုံနှင့် ဖိုင်များ ပွင့်မည်။';
+  String get requestSenderMediaLater => 'နှစ်ဦးစလုံး ဘေးကင်းစေရန် သူတို့ သင့်ကို လက်ခံပြီးမှ ဓာတ်ပုံနှင့် ဖိုင်များ ပွင့်မည်။';
 
   @override
-  String get requestReceiverMediaLater =>
-      'သင်ဘေးကင်းစေရန် သင် သူတို့ကို လက်ခံပြီးမှ ဓာတ်ပုံနှင့် ဖိုင်များ ပွင့်မည်။';
+  String get requestReceiverMediaLater => 'သင်ဘေးကင်းစေရန် သင် သူတို့ကို လက်ခံပြီးမှ ဓာတ်ပုံနှင့် ဖိုင်များ ပွင့်မည်။';
 
   @override
   String get groupEndedYou => 'သင် ဤအဖွဲ့ကို အဆုံးသတ်ခဲ့သည်';
@@ -9311,12 +8594,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoEndThisGroup => 'ဤအဖွဲ့ကို လူတိုင်းအတွက် အဆုံးသတ်မလား?';
 
   @override
-  String get groupInfoEndGroupLine =>
-      'လူတိုင်းအတွက် ဖျက်မည်: အပ်ဒိတ်လုပ်ထားသော အဖွဲ့ဝင်တိုင်း၏ ဖုန်းမှ ၎င်း၏ မက်ဆေ့ချ်များနှင့် မီဒီယာများကို ဖယ်မည်။';
+  String get groupInfoEndGroupLine => 'လူတိုင်းအတွက် ဖျက်မည်: အပ်ဒိတ်လုပ်ထားသော အဖွဲ့ဝင်တိုင်း၏ ဖုန်းမှ ၎င်း၏ မက်ဆေ့ချ်များနှင့် မီဒီယာများကို ဖယ်မည်။';
 
   @override
-  String get groupInfoEndGroupLineDesk =>
-      'လူတိုင်းအတွက် ဖျက်မည်: အပ်ဒိတ်လုပ်ထားသော အဖွဲ့ဝင်တိုင်း၏ စက်မှ ၎င်း၏ မက်ဆေ့ချ်များနှင့် မီဒီယာများကို ဖယ်မည်။';
+  String get groupInfoEndGroupLineDesk => 'လူတိုင်းအတွက် ဖျက်မည်: အပ်ဒိတ်လုပ်ထားသော အဖွဲ့ဝင်တိုင်း၏ စက်မှ ၎င်း၏ မက်ဆေ့ချ်များနှင့် မီဒီယာများကို ဖယ်မည်။';
 
   @override
   String get groupInfoDeleteGroup => 'အဖွဲ့ ဖျက်ရန်';
@@ -9325,20 +8606,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupInfoDeleteThisGroup => 'ဤအဖွဲ့ကို ဖျက်မလား?';
 
   @override
-  String get groupInfoDeleteGroupLine =>
-      'ပြီးဆုံးသွားသော အဖွဲ့သည် သင့်ချတ်စာရင်းမှ ထွက်သွားမည်။';
+  String get groupInfoDeleteGroupLine => 'ပြီးဆုံးသွားသော အဖွဲ့သည် သင့်ချတ်စာရင်းမှ ထွက်သွားမည်။';
 
   @override
-  String get groupEndedOldNotice =>
-      'ဤအဖွဲ့ကို ကျွန်ုပ် အဆုံးသတ်လိုက်ပြီဖြစ်၍ မည်သူမျှ ထပ်မပို့နိုင်တော့ပါ။ ပြီးဆုံးသွားကြောင်း မြင်ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
+  String get groupEndedOldNotice => 'ဤအဖွဲ့ကို ကျွန်ုပ် အဆုံးသတ်လိုက်ပြီဖြစ်၍ မည်သူမျှ ထပ်မပို့နိုင်တော့ပါ။ ပြီးဆုံးသွားကြောင်း မြင်ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
 
   @override
-  String get groupInfoEndGroupDetail =>
-      'Kryfo သည် အပ်ဒိတ်ရှိသော အဖွဲ့ဝင်တိုင်း၏ ဖုန်းမှ ၎င်းကို ဖယ်သည်။';
+  String get groupInfoEndGroupDetail => 'Kryfo သည် အပ်ဒိတ်ရှိသော အဖွဲ့ဝင်တိုင်း၏ ဖုန်းမှ ၎င်းကို ဖယ်သည်။';
 
   @override
-  String get groupInfoEndGroupDetailDesk =>
-      'Kryfo သည် အပ်ဒိတ်ရှိသော အဖွဲ့ဝင်တိုင်း၏ စက်မှ ၎င်းကို ဖယ်သည်။';
+  String get groupInfoEndGroupDetailDesk => 'Kryfo သည် အပ်ဒိတ်ရှိသော အဖွဲ့ဝင်တိုင်း၏ စက်မှ ၎င်းကို ဖယ်သည်။';
 
   @override
   String get translateAction => 'ဘာသာပြန်ရန်';
@@ -9418,8 +8695,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translatePackNoLib => 'ဤဖုန်းတွင် ဘာသာပြန်ခြင်း အလုပ်မလုပ်ပါ။';
 
   @override
-  String get translatePackNoLibDesk =>
-      'ဤကွန်ပျူတာတွင် ဘာသာပြန်ခြင်း အလုပ်မလုပ်ပါ။';
+  String get translatePackNoLibDesk => 'ဤကွန်ပျူတာတွင် ဘာသာပြန်ခြင်း အလုပ်မလုပ်ပါ။';
 
   @override
   String translateDownload(Object size) {
@@ -9427,8 +8703,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get translateDownloadAnyway =>
-      'မည်သို့ပင်ဖြစ်စေ ယခု ဒေါင်းလုဒ်လုပ်ရန်';
+  String get translateDownloadAnyway => 'မည်သို့ပင်ဖြစ်စေ ယခု ဒေါင်းလုဒ်လုပ်ရန်';
 
   @override
   String get translateResume => 'ဒေါင်းလုဒ် ဆက်လုပ်ရန်';
@@ -9452,32 +8727,25 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get translateNeedsWifi =>
-      'Wi-Fi သာ ဖွင့်ထားပြီး ဤဖုန်း Wi-Fi ပေါ်တွင် မရှိပါ။';
+  String get translateNeedsWifi => 'Wi-Fi သာ ဖွင့်ထားပြီး ဤဖုန်း Wi-Fi ပေါ်တွင် မရှိပါ။';
 
   @override
-  String get translateNeedsWifiDesk =>
-      'Wi-Fi သာ ဖွင့်ထားပြီး ဤကွန်ပျူတာ Wi-Fi ပေါ်တွင် မရှိပါ။';
+  String get translateNeedsWifiDesk => 'Wi-Fi သာ ဖွင့်ထားပြီး ဤကွန်ပျူတာ Wi-Fi ပေါ်တွင် မရှိပါ။';
 
   @override
-  String get translateFailNoTor =>
-      'Tor မချိတ်ဆက်ရသေးပါ။ ချိတ်ဆက်ပြီးမှ ထပ်ကြိုးစားပါ။';
+  String get translateFailNoTor => 'Tor မချိတ်ဆက်ရသေးပါ။ ချိတ်ဆက်ပြီးမှ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get translateFailNetwork =>
-      'ဒေါင်းလုဒ် ရပ်သွားသည်။ ထပ်ကြိုးစားလျှင် ရပ်ခဲ့သည့်နေရာမှ ဆက်မည်။';
+  String get translateFailNetwork => 'ဒေါင်းလုဒ် ရပ်သွားသည်။ ထပ်ကြိုးစားလျှင် ရပ်ခဲ့သည့်နေရာမှ ဆက်မည်။';
 
   @override
-  String get translateFailBadFile =>
-      'ဖိုင်တစ်ခုသည် Kryfo မျှော်လင့်ထားသည်နှင့် မကိုက်ညီသဖြင့် ပစ်လိုက်သည်။ ထပ်ကြိုးစားပါ။';
+  String get translateFailBadFile => 'ဖိုင်တစ်ခုသည် Kryfo မျှော်လင့်ထားသည်နှင့် မကိုက်ညီသဖြင့် ပစ်လိုက်သည်။ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get translateFailNoEngine =>
-      'ဤဖုန်းတွင် ဘာသာစကား pack များကို ဒေါင်းလုဒ်လုပ်၍မရပါ။';
+  String get translateFailNoEngine => 'ဤဖုန်းတွင် ဘာသာစကား pack များကို ဒေါင်းလုဒ်လုပ်၍မရပါ။';
 
   @override
-  String get translateFailNoEngineDesk =>
-      'ဤကွန်ပျူတာတွင် ဘာသာစကား pack များကို ဒေါင်းလုဒ်လုပ်၍မရပါ။';
+  String get translateFailNoEngineDesk => 'ဤကွန်ပျူတာတွင် ဘာသာစကား pack များကို ဒေါင်းလုဒ်လုပ်၍မရပါ။';
 
   @override
   String translatePaused(Object size) {
@@ -9491,12 +8759,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translateSettingsRow => 'မက်ဆေ့ချ်များ ဘာသာပြန်ရန်';
 
   @override
-  String get translateSettingsHint =>
-      'ဤဖုန်းပေါ်တွင်၊ server ပေါ်တွင် ဘယ်တော့မှ မဟုတ်';
+  String get translateSettingsHint => 'ဤဖုန်းပေါ်တွင်၊ server ပေါ်တွင် ဘယ်တော့မှ မဟုတ်';
 
   @override
-  String get translateSettingsHintDesk =>
-      'ဤကွန်ပျူတာပေါ်တွင်၊ server ပေါ်တွင် ဘယ်တော့မှ မဟုတ်';
+  String get translateSettingsHintDesk => 'ဤကွန်ပျူတာပေါ်တွင်၊ server ပေါ်တွင် ဘယ်တော့မှ မဟုတ်';
 
   @override
   String get translatePacksSection => 'ဘာသာစကား pack များ';
@@ -9519,8 +8785,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translateMyLanguages => 'ကျွန်ုပ် ဖတ်တတ်သော ဘာသာစကားများ';
 
   @override
-  String get translateMyLanguagesHint =>
-      'ဤဘာသာစကားများရှိ မက်ဆေ့ချ်များကို ဘာသာပြန်ရန် မပြပါ။ အက်ပ်၏ဘာသာစကားသည် အမြဲ ၎င်းတို့အနက် တစ်ခု ဖြစ်သည်။';
+  String get translateMyLanguagesHint => 'ဤဘာသာစကားများရှိ မက်ဆေ့ချ်များကို ဘာသာပြန်ရန် မပြပါ။ အက်ပ်၏ဘာသာစကားသည် အမြဲ ၎င်းတို့အနက် တစ်ခု ဖြစ်သည်။';
 
   @override
   String get translateInto => 'ဘာသာပြန်မည့် ဘာသာ';
@@ -9535,8 +8800,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translateAutoDefault => 'ချတ်များကို အလိုအလျောက် ဘာသာပြန်ရန်';
 
   @override
-  String get translateAutoDefaultHint =>
-      'သင်ကိုယ်တိုင် မသတ်မှတ်ရသေးသော ချတ်များအတွက်။ ချတ်တစ်ခုချင်းစီက ဖွင့် သို့မဟုတ် ပိတ်နိုင်သည်။';
+  String get translateAutoDefaultHint => 'သင်ကိုယ်တိုင် မသတ်မှတ်ရသေးသော ချတ်များအတွက်။ ချတ်တစ်ခုချင်းစီက ဖွင့် သို့မဟုတ် ပိတ်နိုင်သည်။';
 
   @override
   String get translateWifiOnly => 'pack များကို Wi-Fi တွင်သာ ဒေါင်းလုဒ်လုပ်ရန်';
@@ -9545,27 +8809,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translatePrivacyTitle => 'ကိုယ်ရေးကိုယ်တာ ကျန်ရှိသည်များ';
 
   @override
-  String get translatePrivacyNote =>
-      'ဘာသာပြန်ခြင်းကို ဤဖုန်းပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ ၎င်းသည် Tor ဖြင့် လာသဖြင့် မည်သူတောင်းသည်ကို host မသိပါ။';
+  String get translatePrivacyNote => 'ဘာသာပြန်ခြင်းကို ဤဖုန်းပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ ၎င်းသည် Tor ဖြင့် လာသဖြင့် မည်သူတောင်းသည်ကို host မသိပါ။';
 
   @override
-  String get translatePrivacyNoteDesk =>
-      'ဘာသာပြန်ခြင်းကို ဤကွန်ပျူတာပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ ၎င်းသည် Tor ဖြင့် လာသဖြင့် မည်သူတောင်းသည်ကို host မသိပါ။';
+  String get translatePrivacyNoteDesk => 'ဘာသာပြန်ခြင်းကို ဤကွန်ပျူတာပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ ၎င်းသည် Tor ဖြင့် လာသဖြင့် မည်သူတောင်းသည်ကို host မသိပါ။';
 
   @override
-  String get translatePrivacyNoteFast =>
-      'ဘာသာပြန်ခြင်းကို ဤဖုန်းပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ အမြန်တွင် ၎င်းသည် ကျွန်ုပ်တို့၏ server မှ တိုက်ရိုက် လာသည်။ မည်သည့် pack ဖြစ်သည်ကို ကျွန်ုပ်တို့ မြင်ရပြီး မှတ်တမ်း မထားပါ။';
+  String get translatePrivacyNoteFast => 'ဘာသာပြန်ခြင်းကို ဤဖုန်းပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ အမြန်တွင် ၎င်းသည် ကျွန်ုပ်တို့၏ server မှ တိုက်ရိုက် လာသည်။ မည်သည့် pack ဖြစ်သည်ကို ကျွန်ုပ်တို့ မြင်ရပြီး မှတ်တမ်း မထားပါ။';
 
   @override
-  String get translatePrivacyNoteFastDesk =>
-      'ဘာသာပြန်ခြင်းကို ဤကွန်ပျူတာပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ အမြန်တွင် ၎င်းသည် ကျွန်ုပ်တို့၏ server မှ တိုက်ရိုက် လာသည်။ မည်သည့် pack ဖြစ်သည်ကို ကျွန်ုပ်တို့ မြင်ရပြီး မှတ်တမ်း မထားပါ။';
+  String get translatePrivacyNoteFastDesk => 'ဘာသာပြန်ခြင်းကို ဤကွန်ပျူတာပေါ်တွင် ပြုလုပ်သည်။ ဘာသာပြန်ရန် မည်သည့်မက်ဆေ့ချ်ကိုမျှ ဘယ်ကိုမှ ဘယ်တော့မှ မပို့ပါ။ pack ဒေါင်းလုဒ်လုပ်လျှင် host က မည်သည့် pack ဖြစ်သည်ကို သိသည်။ အမြန်တွင် ၎င်းသည် ကျွန်ုပ်တို့၏ server မှ တိုက်ရိုက် လာသည်။ မည်သည့် pack ဖြစ်သည်ကို ကျွန်ုပ်တို့ မြင်ရပြီး မှတ်တမ်း မထားပါ။';
 
   @override
   String get translateAutoInChat => 'အလိုအလျောက် ဘာသာပြန်ရန်';
 
   @override
-  String get translateAutoInChatHint =>
-      'အခြားဘာသာစကားရှိ မက်ဆေ့ချ်များကို ဘာသာပြန်ပြီး ပြသည်။ မူရင်းမှာ တစ်ချက်နှိပ်ရုံသာ။';
+  String get translateAutoInChatHint => 'အခြားဘာသာစကားရှိ မက်ဆေ့ချ်များကို ဘာသာပြန်ပြီး ပြသည်။ မူရင်းမှာ တစ်ချက်နှိပ်ရုံသာ။';
 
   @override
   String get translateAlwaysChat => 'ဤချတ်ကို အမြဲ ဘာသာပြန်ရန်';
@@ -9591,23 +8850,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get translateOnHint => 'အခြားဘာသာစကားရှိ မက်ဆေ့ချ်များအောက်တွင် ပြသည်';
 
   @override
-  String get translatePrivacyKept =>
-      'ဘာသာပြန်ချက်များကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
+  String get translatePrivacyKept => 'ဘာသာပြန်ချက်များကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
 
   @override
-  String get translatePrivacyKeptDesk =>
-      'ဘာသာပြန်ချက်များကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
+  String get translatePrivacyKeptDesk => 'ဘာသာပြန်ချက်များကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
 
   @override
-  String get translateOffDeletes =>
-      'ဤအရာကို ပိတ်လျှင် သိမ်းထားသော ဘာသာပြန်ချက်များကို ဖျက်မည်။';
+  String get translateOffDeletes => 'ဤအရာကို ပိတ်လျှင် သိမ်းထားသော ဘာသာပြန်ချက်များကို ဖျက်မည်။';
 
   @override
   String get bridgesNoneUntilOnion => 'Onion မဖွင့်မချင်း မရှိ';
 
   @override
-  String get bridgesRelayThisNetworkSees =>
-      'Tor ပိတ်ထားသောနေရာတွင် အမြန်က ဖြတ်ကျော်နိုင်သော်လည်း သင် Kryfo သို့ ချိတ်ဆက်သည်ကို ဤကွန်ရက်က မြင်နိုင်သည်။';
+  String get bridgesRelayThisNetworkSees => 'Tor ပိတ်ထားသောနေရာတွင် အမြန်က ဖြတ်ကျော်နိုင်သော်လည်း သင် Kryfo သို့ ချိတ်ဆက်သည်ကို ဤကွန်ရက်က မြင်နိုင်သည်။';
 
   @override
   String get settingsLicences => 'လိုင်စင်များ';
@@ -9616,8 +8871,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsLicencesValue => 'Kryfo တည်ဆောက်ထားသည့်အရာ';
 
   @override
-  String get licencesKryfoLine =>
-      'Kryfo သည် GNU General Public License ဗားရှင်း 3 သို့မဟုတ် နောက်ပိုင်းအောက်ရှိ free software ဖြစ်သည်။ မည်သူမဆို ၎င်း၏ကုဒ်ကို ဖတ်၊ ပြင်၊ မျှဝေနိုင်သည်။';
+  String get licencesKryfoLine => 'Kryfo သည် GNU General Public License ဗားရှင်း 3 သို့မဟုတ် နောက်ပိုင်းအောက်ရှိ free software ဖြစ်သည်။ မည်သူမဆို ၎င်း၏ကုဒ်ကို ဖတ်၊ ပြင်၊ မျှဝေနိုင်သည်။';
 
   @override
   String get licencesSourceCode => 'ရင်းမြစ်ကုဒ်';
@@ -9647,8 +8901,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String licencesPartCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -9684,8 +8937,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get motionTheRouteIsUp => 'လမ်းကြောင်း ရပြီ';
 
   @override
-  String get motionMessagesGoOnceARelay =>
-      'ဤလမ်းကြောင်းမှတစ်ဆင့် ရီလေးတစ်ခု တုံ့ပြန်သည်နှင့် မက်ဆေ့ချ်များ ထွက်မည်။';
+  String get motionMessagesGoOnceARelay => 'ဤလမ်းကြောင်းမှတစ်ဆင့် ရီလေးတစ်ခု တုံ့ပြန်သည်နှင့် မက်ဆေ့ချ်များ ထွက်မည်။';
 
   @override
   String get motionOffline => 'အော့ဖ်လိုင်း';
@@ -9694,8 +8946,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get motionNoNetwork => 'ကွန်ရက် မရှိ';
 
   @override
-  String get motionTorPicksUpAgain =>
-      'ကွန်ရက်မရှိဘဲ ဘာမျှ မထွက်ပါ။ ကွန်ရက် ပြန်ရလျှင် Tor ပြန်စမည်။';
+  String get motionTorPicksUpAgain => 'ကွန်ရက်မရှိဘဲ ဘာမျှ မထွက်ပါ။ ကွန်ရက် ပြန်ရလျှင် Tor ပြန်စမည်။';
 
   @override
   String deliveryModeStateLast(String state, Object last) {
@@ -9724,12 +8975,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get iconSectionTitle => 'အက်ပ်အိုင်ကွန်';
 
   @override
-  String get iconHint =>
-      'သင့် home screen နှင့် အက်ပ်စာရင်းတွင် Kryfo အစား ဤအိုင်ကွန်နှင့် အမည်ကို ပြသည်။';
+  String get iconHint => 'သင့် home screen နှင့် အက်ပ်စာရင်းတွင် Kryfo အစား ဤအိုင်ကွန်နှင့် အမည်ကို ပြသည်။';
 
   @override
-  String get iconHintKryfo =>
-      'သင့် home screen နှင့် အက်ပ်စာရင်းအတွက် ရိုးရိုးအိုင်ကွန်နှင့် အမည်ကို ရွေးပါ။';
+  String get iconHintKryfo => 'သင့် home screen နှင့် အက်ပ်စာရင်းအတွက် ရိုးရိုးအိုင်ကွန်နှင့် အမည်ကို ရွေးပါ။';
 
   @override
   String get iconWhatChanges => 'ဤအရာက ဘာပြောင်းသလဲ';
@@ -9748,8 +8997,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get iconConfirmButton => 'အိုင်ကွန် ပြောင်းရန်';
 
   @override
-  String get iconNoPinLine =>
-      '၎င်းကို နှိပ်သူ မည်သူမဆို Kryfo ကို မြင်မည်။ ၎င်းအစား PIN pad မြင်ရစေရန် အက်ပ် PIN သတ်မှတ်ပါ။';
+  String get iconNoPinLine => '၎င်းကို နှိပ်သူ မည်သူမဆို Kryfo ကို မြင်မည်။ ၎င်းအစား PIN pad မြင်ရစေရန် အက်ပ် PIN သတ်မှတ်ပါ။';
 
   @override
   String get iconSetPin => 'PIN သတ်မှတ်ရန်';
@@ -9779,8 +9027,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notifShowPlain => 'ရိုးရိုး';
 
   @override
-  String get notifPlainHint =>
-      'အမည်မပါ၊ မက်ဆေ့ချ်မပါ၊ Kryfo အရောင်မပါ။ ကြားနေအိုင်ကွန်တစ်ခုနှင့် စာတစ်ကြောင်း။';
+  String get notifPlainHint => 'အမည်မပါ၊ မက်ဆေ့ချ်မပါ၊ Kryfo အရောင်မပါ။ ကြားနေအိုင်ကွန်တစ်ခုနှင့် စာတစ်ကြောင်း။';
 
   @override
   String get notifPlainLine => 'အသစ်တစ်ခု';
@@ -9789,8 +9036,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notifPlainChannel => 'သတိပေးချက်များ';
 
   @override
-  String get notifHeaderLimit =>
-      'အသိပေးချက်တိုင်း၏ ထိပ်တွင် Kryfo ဟု ရှိနေဆဲ။ Android က အက်ပ်ကို ၎င်းပြောင်းခွင့် မပေးပါ။';
+  String get notifHeaderLimit => 'အသိပေးချက်တိုင်း၏ ထိပ်တွင် Kryfo ဟု ရှိနေဆဲ။ Android က အက်ပ်ကို ၎င်းပြောင်းခွင့် မပေးပါ။';
 
   @override
   String get gettingMessagesWhatShows => 'အသိပေးချက်များတွင် ပြသည်များ';
@@ -9799,31 +9045,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get iconSheetChangesTitle => 'ပြောင်းသည်များ';
 
   @override
-  String get iconSheetChanges =>
-      'သင့် home screen၊ အက်ပ်စာရင်း၊ မျှဝေမီနူးနှင့် app switcher ရှိ အိုင်ကွန်နှင့် အမည်။ ရိုးရိုးဖြင့် ဆိုလျှင် အသိပေးချက်များတွင် ပြသည်များပါ။';
+  String get iconSheetChanges => 'သင့် home screen၊ အက်ပ်စာရင်း၊ မျှဝေမီနူးနှင့် app switcher ရှိ အိုင်ကွန်နှင့် အမည်။ ရိုးရိုးဖြင့် ဆိုလျှင် အသိပေးချက်များတွင် ပြသည်များပါ။';
 
   @override
   String get iconSheetStaysTitle => 'Kryfo အဖြစ် ကျန်သည်များ';
 
   @override
-  String get iconSheetStays =>
-      'အသိပေးချက်တိုင်း၏ ထိပ်စာကြောင်း၊ သင့်ဖုန်း၏ ဆက်တင်နှင့် ဘက်ထရီစာမျက်နှာများ၊ app store နှင့် တစ်စုံတစ်ဦး ဖွင့်သည့်အခါ Kryfo ကိုယ်တိုင်။';
+  String get iconSheetStays => 'အသိပေးချက်တိုင်း၏ ထိပ်စာကြောင်း၊ သင့်ဖုန်း၏ ဆက်တင်နှင့် ဘက်ထရီစာမျက်နှာများ၊ app store နှင့် တစ်စုံတစ်ဦး ဖွင့်သည့်အခါ Kryfo ကိုယ်တိုင်။';
 
   @override
-  String get iconSheetGlance =>
-      'home screen ကို တစ်ချက်ကြည့်ရုံဖြင့် မသိသာပါ။ သင့်ဖုန်းဆက်တင်များကို လှန်ကြည့်သူထံမှ Kryfo ကို မဖုံးနိုင်ပါ။';
+  String get iconSheetGlance => 'home screen ကို တစ်ချက်ကြည့်ရုံဖြင့် မသိသာပါ။ သင့်ဖုန်းဆက်တင်များကို လှန်ကြည့်သူထံမှ Kryfo ကို မဖုံးနိုင်ပါ။';
 
   @override
-  String get iconSheetPrivateSpace =>
-      'သင့်ဖုန်းတွင် အက်ပ်များဝှက်ရန် ကိုယ်ပိုင်နည်း ရှိနိုင်သည်: ၎င်း၏ဆက်တင်များရှိ private space။';
+  String get iconSheetPrivateSpace => 'သင့်ဖုန်းတွင် အက်ပ်များဝှက်ရန် ကိုယ်ပိုင်နည်း ရှိနိုင်သည်: ၎င်း၏ဆက်တင်များရှိ private space။';
 
   @override
-  String get iconSheetSecureFolder =>
-      'သင့်ဖုန်းတွင် အက်ပ်များဝှက်ရန် ကိုယ်ပိုင်နည်း ရှိနိုင်သည်: ၎င်း၏ဆက်တင်များရှိ Secure Folder။';
+  String get iconSheetSecureFolder => 'သင့်ဖုန်းတွင် အက်ပ်များဝှက်ရန် ကိုယ်ပိုင်နည်း ရှိနိုင်သည်: ၎င်း၏ဆက်တင်များရှိ Secure Folder။';
 
   @override
-  String get iconSheetXiaomi =>
-      'သင့်ဖုန်းတွင် အက်ပ်များဝှက်ရန် ကိုယ်ပိုင်နည်း ရှိနိုင်သည်: ၎င်း၏ဆက်တင်များရှိ hidden apps။';
+  String get iconSheetXiaomi => 'သင့်ဖုန်းတွင် အက်ပ်များဝှက်ရန် ကိုယ်ပိုင်နည်း ရှိနိုင်သည်: ၎င်း၏ဆက်တင်များရှိ hidden apps။';
 
   @override
   String get androidIconNotes => 'မှတ်စုများ';
@@ -9844,12 +9084,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lockStateUnlockPlain => 'သော့ဖွင့်ရန်';
 
   @override
-  String get iconSheetOthers =>
-      'သင့်ဖုန်းရှိ အက်ပ်များက Kryfo ထည့်သွင်းထားကြောင်း မြင်နိုင်ဆဲဖြစ်ပြီး Android ၏ ကိုယ်ပိုင် dialog နှင့် prompt များတွင် ၎င်း၏အမည် ပေါ်နိုင်သည်။';
+  String get iconSheetOthers => 'သင့်ဖုန်းရှိ အက်ပ်များက Kryfo ထည့်သွင်းထားကြောင်း မြင်နိုင်ဆဲဖြစ်ပြီး Android ၏ ကိုယ်ပိုင် dialog နှင့် prompt များတွင် ၎င်း၏အမည် ပေါ်နိုင်သည်။';
 
   @override
-  String get iconSheetSaves =>
-      'ရိုးရိုးအိုင်ကွန် ဖွင့်ထားစဉ် ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် ဖိုင်အသစ်များကို ရိုးရိုးအမည်များဖြင့် သင့်ဖုန်း၏ ပုံမှန်ဖိုဒါများတွင် သိမ်းသည်။ ယခင်သိမ်းထားသည်များ နေရာမပြောင်းပါ။';
+  String get iconSheetSaves => 'ရိုးရိုးအိုင်ကွန် ဖွင့်ထားစဉ် ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် ဖိုင်အသစ်များကို ရိုးရိုးအမည်များဖြင့် သင့်ဖုန်း၏ ပုံမှန်ဖိုဒါများတွင် သိမ်းသည်။ ယခင်သိမ်းထားသည်များ နေရာမပြောင်းပါ။';
 
   @override
   String get deliveryModeGooglePush => 'Google ပုရှ်';
@@ -9858,12 +9096,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get deliveryModeGoogle => 'Google';
 
   @override
-  String get notificationsLead =>
-      'မက်ဆေ့ချ်အသစ်များ ဤဖုန်းသို့ မည်သို့ရောက်သည်၊ မည်သို့ အသံမြည်သည်နှင့် ဘာပြသည်။ အချိန်မရွေး ပြောင်းနိုင်သည်။';
+  String get notificationsLead => 'မက်ဆေ့ချ်အသစ်များ ဤဖုန်းသို့ မည်သို့ရောက်သည်၊ မည်သို့ အသံမြည်သည်နှင့် ဘာပြသည်။ အချိန်မရွေး ပြောင်းနိုင်သည်။';
 
   @override
-  String get notificationsLeadDesk =>
-      'မက်ဆေ့ချ်အသစ်များ ဤကွန်ပျူတာသို့ မည်သို့ရောက်သည်၊ မည်သို့ အသံမြည်သည်နှင့် ဘာပြသည်။ အချိန်မရွေး ပြောင်းနိုင်သည်။';
+  String get notificationsLeadDesk => 'မက်ဆေ့ချ်အသစ်များ ဤကွန်ပျူတာသို့ မည်သို့ရောက်သည်၊ မည်သို့ အသံမြည်သည်နှင့် ဘာပြသည်။ အချိန်မရွေး ပြောင်းနိုင်သည်။';
 
   @override
   String get notificationsHowTheyReachYou => 'မက်ဆေ့ချ်များ သင့်ထံ ရောက်ပုံ';
@@ -9872,34 +9108,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notificationsRecommended => 'အကြံပြုထားသည်';
 
   @override
-  String get notificationsGoogleBody =>
-      'သင့်ဖုန်း နိုးချိန်ကို Google မြင်သည်။\nမည်သူရေးသည် သို့မဟုတ် ဘာပြောသည်ကို ဘယ်တော့မှ မမြင်ရ။\nချက်ချင်းနှင့် ဘက်ထရီ သက်သာသည်။';
+  String get notificationsGoogleBody => 'သင့်ဖုန်း နိုးချိန်ကို Google မြင်သည်။\nမည်သူရေးသည် သို့မဟုတ် ဘာပြောသည်ကို ဘယ်တော့မှ မမြင်ရ။\nချက်ချင်းနှင့် ဘက်ထရီ သက်သာသည်။';
 
   @override
-  String get notificationsGoogleOnFast =>
-      'အမြန်တွင် သင့်ဖုန်းကို နှိုးနေစဉ် ကျွန်ုပ်တို့၏ server များက သင့် IP ကို မြင်သော်လည်း ကျွန်ုပ်တို့ ဘယ်တော့မှ မထားပါ။';
+  String get notificationsGoogleOnFast => 'အမြန်တွင် သင့်ဖုန်းကို နှိုးနေစဉ် ကျွန်ုပ်တို့၏ server များက သင့် IP ကို မြင်သော်လည်း ကျွန်ုပ်တို့ ဘယ်တော့မှ မထားပါ။';
 
   @override
   String get notificationsGoogleStarting => 'ဖွင့်နေသည်…';
 
   @override
-  String get notificationsGoogleNoStart =>
-      'Google ပုရှ် မစတင်နိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
+  String get notificationsGoogleNoStart => 'Google ပုရှ် မစတင်နိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
-  String get notificationsGoogleNote =>
-      'အတုနှိုးမှုများ ရောထည့်ထားသဖြင့် Google အတွက် မက်ဆေ့ချ်အစစ် ဘယ်အချိန်ရောက်သည်ကို ခွဲခြားရ ခက်သည်။ ကျွန်ုပ်တို့၏ ရီလေးက ချိတ်ဆက်၍မရသော လိပ်စာများကိုသာ သိမ်းသည်။ push ဝန်ဆောင်မှုသည် ကျွန်ုပ်တို့၏ ဒုတိယ server ပေါ်တွင် လည်ပတ်သည်။ server နှစ်ခုပေါင်းလျှင် ၎င်းတို့ကို ချိတ်ဆက်နိုင်ခဲ့ပြီး Google ၏အကူအညီဖြင့် သင့် Google အကောင့်နှင့်ပါ ချိတ်ဆက်နိုင်ခဲ့သည်။ တစ်ခုကို သိမ်းဆည်းရုံဖြင့် မလုံလောက်ပါ၊ သို့သော် နှစ်ခုလုံးကို ကျွန်ုပ်တို့ လည်ပတ်သဖြင့် ကျွန်ုပ်တို့ လုပ်နိုင်ခဲ့သည်။ ဤအရာ သင့်အတွက် အရေးကြီးလျှင် အခြားနည်း ရွေးပါ။ ဝှက်ထားသော ချတ်များ၊ ပထမအနည်းငယ်ပြီးနောက် အခန်းများနှင့် ရံဖန်ရံခါ သာမန်အဆက်အသွယ် တစ်ဦး (ငါးလလျှင် တစ်လခန့်) သည် Kryfo က 15 မိနစ်တိုင်း ဆက်လုပ်နေသော စစ်ခြင်းကို စောင့်သည်။';
+  String get notificationsGoogleNote => 'အတုနှိုးမှုများ ရောထည့်ထားသဖြင့် Google အတွက် မက်ဆေ့ချ်အစစ် ဘယ်အချိန်ရောက်သည်ကို ခွဲခြားရ ခက်သည်။ ကျွန်ုပ်တို့၏ ရီလေးက ချိတ်ဆက်၍မရသော လိပ်စာများကိုသာ သိမ်းသည်။ push ဝန်ဆောင်မှုသည် ကျွန်ုပ်တို့၏ ဒုတိယ server ပေါ်တွင် လည်ပတ်သည်။ server နှစ်ခုပေါင်းလျှင် ၎င်းတို့ကို ချိတ်ဆက်နိုင်ခဲ့ပြီး Google ၏အကူအညီဖြင့် သင့် Google အကောင့်နှင့်ပါ ချိတ်ဆက်နိုင်ခဲ့သည်။ တစ်ခုကို သိမ်းဆည်းရုံဖြင့် မလုံလောက်ပါ၊ သို့သော် နှစ်ခုလုံးကို ကျွန်ုပ်တို့ လည်ပတ်သဖြင့် ကျွန်ုပ်တို့ လုပ်နိုင်ခဲ့သည်။ ဤအရာ သင့်အတွက် အရေးကြီးလျှင် အခြားနည်း ရွေးပါ။ ဝှက်ထားသော ချတ်များ၊ ပထမအနည်းငယ်ပြီးနောက် အခန်းများနှင့် ရံဖန်ရံခါ သာမန်အဆက်အသွယ် တစ်ဦး (ငါးလလျှင် တစ်လခန့်) သည် Kryfo က 15 မိနစ်တိုင်း ဆက်လုပ်နေသော စစ်ခြင်းကို စောင့်သည်။';
 
   @override
-  String get notificationsGoogleRefused =>
-      'ကျွန်ုပ်တို့၏ ရီလေးက ဤဖုန်း၏ မှတ်ပုံတင်မှုအချို့ကို ယခု မလက်ခံပါ။ ထိုချတ်များ 15 မိနစ်တိုင်း စစ်ခြင်းဖြင့် ရောက်ပြီး Kryfo ဆက်ကြိုးစားနေသည်။';
+  String get notificationsGoogleRefused => 'ကျွန်ုပ်တို့၏ ရီလေးက ဤဖုန်း၏ မှတ်ပုံတင်မှုအချို့ကို ယခု မလက်ခံပါ။ ထိုချတ်များ 15 မိနစ်တိုင်း စစ်ခြင်းဖြင့် ရောက်ပြီး Kryfo ဆက်ကြိုးစားနေသည်။';
 
   @override
   String get notificationsSoundAndVibration => 'အသံနှင့် တုန်ခါမှု';
 
   @override
-  String get notificationsSoundHint =>
-      'Android ၏ ကိုယ်ပိုင်ဆက်တင်များတွင် သတ်မှတ်သည်';
+  String get notificationsSoundHint => 'Android ၏ ကိုယ်ပိုင်ဆက်တင်များတွင် သတ်မှတ်သည်';
 
   @override
   String get notificationsEachShows => 'အသိပေးချက်တိုင်း ပြသည်';
@@ -9920,46 +9150,37 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingHowYourMessages => 'သင့်မက်ဆေ့ချ်များ *သွားပုံ*။';
 
   @override
-  String get onboardingRouteLead =>
-      'ဆက်တင်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်။';
+  String get onboardingRouteLead => 'ဆက်တင်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်။';
 
   @override
-  String get onboardingRoutePrivateCost =>
-      'Tor ဖြင့်။ မက်ဆေ့ချ်တစ်ခု စက္ကန့်အနည်းငယ် ကြာသည်။';
+  String get onboardingRoutePrivateCost => 'Tor ဖြင့်။ မက်ဆေ့ချ်တစ်ခု စက္ကန့်အနည်းငယ် ကြာသည်။';
 
   @override
-  String get onboardingRoutePrivateGain =>
-      'သင့် IP လိပ်စာကို မည်သူမျှ မသိရ၊ ကျွန်ုပ်တို့၏ server များပင် မသိရ။';
+  String get onboardingRoutePrivateGain => 'သင့် IP လိပ်စာကို မည်သူမျှ မသိရ၊ ကျွန်ုပ်တို့၏ server များပင် မသိရ။';
 
   @override
-  String get onboardingRouteFastCost =>
-      'သင်ချိတ်ဆက်ထားစဉ် ကျွန်ုပ်တို့၏ server များက သင့် IP လိပ်စာကို မြင်သည်။\nသင် Kryfo သုံးသည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
+  String get onboardingRouteFastCost => 'သင်ချိတ်ဆက်ထားစဉ် ကျွန်ုပ်တို့၏ server များက သင့် IP လိပ်စာကို မြင်သည်။\nသင် Kryfo သုံးသည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
 
   @override
-  String get onboardingRouteFastGain =>
-      'Tor ကို ကျော်သည်: ပိုမြန်ပြီး ဘက်ထရီ သက်သာသည်။';
+  String get onboardingRouteFastGain => 'Tor ကို ကျော်သည်: ပိုမြန်ပြီး ဘက်ထရီ သက်သာသည်။';
 
   @override
-  String get onboardingRouteBlockedLead =>
-      'Kryfo သည် Tor ပေါ်တွင် ရှိနေပြီး လိုအပ်လျှင် တံတားဖြင့် သွားသည်။\nလိုအပ်လျှင် အမြန်ကို ဆက်တင်များတွင် ရနိုင်သည်။';
+  String get onboardingRouteBlockedLead => 'Kryfo သည် Tor ပေါ်တွင် ရှိနေပြီး လိုအပ်လျှင် တံတားဖြင့် သွားသည်။\nလိုအပ်လျှင် အမြန်ကို ဆက်တင်များတွင် ရနိုင်သည်။';
 
   @override
-  String get onboardingRouteBlockedGain =>
-      'ပိတ်ဆို့မှုများကို ကျော်မည့်နည်းကို ကိုယ်တိုင် ရှာသည်။';
+  String get onboardingRouteBlockedGain => 'ပိတ်ဆို့မှုများကို ကျော်မည့်နည်းကို ကိုယ်တိုင် ရှာသည်။';
 
   @override
   String get onboardingDeliveryHeadline => 'မက်ဆေ့ချ်များ *ရောက်ချိန်*။';
 
   @override
-  String get onboardingDeliveryLead =>
-      'အသိပေးချက်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်။';
+  String get onboardingDeliveryLead => 'အသိပေးချက်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်။';
 
   @override
   String get homeGoogleTitle => 'Google ပုရှ် ရောက်ပြီ';
 
   @override
-  String get homeGoogleLine =>
-      'ချက်ချင်းနှင့် ဘက်ထရီ သက်သာသည်။ သင့်ဖုန်းကို ဘယ်အချိန် နှိုးသည်ကို Google မြင်နိုင်သော်လည်း မည်သူရေးသည် သို့မဟုတ် ဘာပြောသည်ကို ဘယ်တော့မှ မမြင်ရ။';
+  String get homeGoogleLine => 'ချက်ချင်းနှင့် ဘက်ထရီ သက်သာသည်။ သင့်ဖုန်းကို ဘယ်အချိန် နှိုးသည်ကို Google မြင်နိုင်သော်လည်း မည်သူရေးသည် သို့မဟုတ် ဘာပြောသည်ကို ဘယ်တော့မှ မမြင်ရ။';
 
   @override
   String get homeGoogleUse => 'သုံးရန်';
@@ -10002,19 +9223,16 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get lockKeyBusy =>
-      'ဖုန်း၏ လုံခြုံရေး chip အလုပ်များနေသည်။ ခဏနေ ထပ်ကြိုးစားပါ။';
+  String get lockKeyBusy => 'ဖုန်း၏ လုံခြုံရေး chip အလုပ်များနေသည်။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get lockKeyLocked =>
-      'ဖုန်း၏ ကိုယ်ပိုင် PIN ဖြင့် တစ်ကြိမ် သော့ဖွင့်ပြီး ထပ်ကြိုးစားပါ။';
+  String get lockKeyLocked => 'ဖုန်း၏ ကိုယ်ပိုင် PIN ဖြင့် တစ်ကြိမ် သော့ဖွင့်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
   String get lockKeyWaiting => 'ဖုန်း၏ လုံခြုံရေး chip နှင့် စစ်နေဆဲ';
 
   @override
-  String get lockKeyLost =>
-      'ဤဖုန်းသည် သင့် PIN များကို စစ်သော သော့ကို ဆုံးရှုံးသွားသဖြင့် PIN အချို့ မပွင့်နိုင်ပါ။ Kryfo ကို ပြန်သတ်မှတ်ပြီး အရန်ကို ပြန်ယူနိုင်သည်။';
+  String get lockKeyLost => 'ဤဖုန်းသည် သင့် PIN များကို စစ်သော သော့ကို ဆုံးရှုံးသွားသဖြင့် PIN အချို့ မပွင့်နိုင်ပါ။ Kryfo ကို ပြန်သတ်မှတ်ပြီး အရန်ကို ပြန်ယူနိုင်သည်။';
 
   @override
   String get lockKeyReset => 'Kryfo ပြန်သတ်မှတ်ရန်';
@@ -10023,26 +9241,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lockKeyResetTitle => 'Kryfo ကို ပြန်သတ်မှတ်မလား?';
 
   @override
-  String get lockKeyResetLine =>
-      'ဤဖုန်းပေါ်ရှိ Kryfo အတွင်းမှ အရာအားလုံး ဖျက်ပြီး Kryfo ပိတ်မည်။ ထို့နောက် အရန်ကို ပြန်ယူနိုင်သည်။ ဝှက်ထားသော ချတ်များကို ၎င်းတို့ ပွင့်နေစဉ် ဖန်တီးထားသော အရန်မှသာ ပြန်ရမည်။';
+  String get lockKeyResetLine => 'ဤဖုန်းပေါ်ရှိ Kryfo အတွင်းမှ အရာအားလုံး ဖျက်ပြီး Kryfo ပိတ်မည်။ ထို့နောက် အရန်ကို ပြန်ယူနိုင်သည်။ ဝှက်ထားသော ချတ်များကို ၎င်းတို့ ပွင့်နေစဉ် ဖန်တီးထားသော အရန်မှသာ ပြန်ရမည်။';
 
   @override
   String get lockKeyResetSureTitle => 'ပြန်ပြင်၍မရပါ';
 
   @override
-  String get lockKeyResetSureLine =>
-      'ဤဖုန်းပေါ်ရှိ Kryfo ၏ ချတ်၊ သော့နှင့် ဆက်တင်အားလုံး ယခု ပျောက်မည်။';
+  String get lockKeyResetSureLine => 'ဤဖုန်းပေါ်ရှိ Kryfo ၏ ချတ်၊ သော့နှင့် ဆက်တင်အားလုံး ယခု ပျောက်မည်။';
 
   @override
   String get lockKeyResetSure => 'အားလုံး ဖျက်ရန်';
 
   @override
-  String get flowVaultPassLine =>
-      'အနည်းဆုံး အက္ခရာ 12 လုံး။ ဖုန်း၏ keyboard က သင်ရိုက်သည်ကို မြင်သဖြင့် စကားလုံးများ မသင်ယူ၊ sync မလုပ်သော keyboard ကို သုံးပါ။';
+  String get flowVaultPassLine => 'အနည်းဆုံး အက္ခရာ 12 လုံး။ ဖုန်း၏ keyboard က သင်ရိုက်သည်ကို မြင်သဖြင့် စကားလုံးများ မသင်ယူ၊ sync မလုပ်သော keyboard ကို သုံးပါ။';
 
   @override
-  String get flowVaultPassLineDesk =>
-      'အနည်းဆုံး အက္ခရာ 12 လုံး။ အခြားနေရာတွင် မသုံးသော တစ်ခုကို ရွေးပါ။';
+  String get flowVaultPassLineDesk => 'အနည်းဆုံး အက္ခရာ 12 လုံး။ အခြားနေရာတွင် မသုံးသော တစ်ခုကို ရွေးပါ။';
 
   @override
   String get flowVaultPassAgain => 'စကားဝှက်စာစု အတူတူကို ထပ်ရိုက်ပါ';
@@ -10057,24 +9271,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cardType => 'PIN ရိုက်ရန်';
 
   @override
-  String get cardAnswer =>
-      'ပြီးပြီ။ နောက်တစ်ခု ရိုက်ပါ၊ သို့မဟုတ် ပြီးလျှင် ပြီးပြီ ကိုနှိပ်ပါ။';
+  String get cardAnswer => 'ပြီးပြီ။ နောက်တစ်ခု ရိုက်ပါ၊ သို့မဟုတ် ပြီးလျှင် ပြီးပြီ ကိုနှိပ်ပါ။';
 
   @override
-  String get keyLine =>
-      'သင့် PIN များ ဤဖုန်းပေါ်တွင်သာ အလုပ်လုပ်သည်။ ဖုန်းသည် ၎င်းတို့ကို စစ်သော သော့ကို ဆုံးရှုံးခဲ့လျှင် Kryfo ကို ပြန်သတ်မှတ်ပြီး အရန်ကို ပြန်ယူရမည်။ ဝှက်ထားသော ချတ်များကို ၎င်းတို့ ပွင့်နေစဉ် ဖန်တီးထားသော အရန်မှသာ ပြန်ရမည်။';
+  String get keyLine => 'သင့် PIN များ ဤဖုန်းပေါ်တွင်သာ အလုပ်လုပ်သည်။ ဖုန်းသည် ၎င်းတို့ကို စစ်သော သော့ကို ဆုံးရှုံးခဲ့လျှင် Kryfo ကို ပြန်သတ်မှတ်ပြီး အရန်ကို ပြန်ယူရမည်။ ဝှက်ထားသော ချတ်များကို ၎င်းတို့ ပွင့်နေစဉ် ဖန်တီးထားသော အရန်မှသာ ပြန်ရမည်။';
 
   @override
-  String get keyLineUnlocked =>
-      'သင့် PIN များ ဤဖုန်းပေါ်တွင်သာ၊ ၎င်း သော့ဖွင့်ထားစဉ်သာ အလုပ်လုပ်သည်။ ဖုန်းသည် ၎င်းတို့ကို စစ်သော သော့ကို ဆုံးရှုံးခဲ့လျှင် Kryfo ကို ပြန်သတ်မှတ်ပြီး အရန်ကို ပြန်ယူရမည်။ ဝှက်ထားသော ချတ်များကို ၎င်းတို့ ပွင့်နေစဉ် ဖန်တီးထားသော အရန်မှသာ ပြန်ရမည်။';
+  String get keyLineUnlocked => 'သင့် PIN များ ဤဖုန်းပေါ်တွင်သာ၊ ၎င်း သော့ဖွင့်ထားစဉ်သာ အလုပ်လုပ်သည်။ ဖုန်းသည် ၎င်းတို့ကို စစ်သော သော့ကို ဆုံးရှုံးခဲ့လျှင် Kryfo ကို ပြန်သတ်မှတ်ပြီး အရန်ကို ပြန်ယူရမည်။ ဝှက်ထားသော ချတ်များကို ၎င်းတို့ ပွင့်နေစဉ် ဖန်တီးထားသော အရန်မှသာ ပြန်ရမည်။';
 
   @override
-  String get keyLineScreenLock =>
-      'ဖုန်း သော့ခတ်ထားစဉ် ဤကာကွယ်မှု ဆက်တည်ရန် သင့်ဖုန်းတွင် screen lock သတ်မှတ်ပါ။';
+  String get keyLineScreenLock => 'ဖုန်း သော့ခတ်ထားစဉ် ဤကာကွယ်မှု ဆက်တည်ရန် သင့်ဖုန်းတွင် screen lock သတ်မှတ်ပါ။';
 
   @override
-  String get fileServerTryLater =>
-      'ဖိုင် server ယခု ပြည့်နေသည်။ ခဏနေ ထပ်ကြိုးစားပါ။';
+  String get fileServerTryLater => 'ဖိုင် server ယခု ပြည့်နေသည်။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
   String fileTooBigUntilUpdate(String size, String max) {
@@ -10082,20 +9291,16 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get fileDayLimit =>
-      'ယနေ့ ဖိုင်ကြီးများ အများအပြား ပို့ခဲ့သည်။ မနက်ဖြန် ထပ်ကြိုးစားပါ။';
+  String get fileDayLimit => 'ယနေ့ ဖိုင်ကြီးများ အများအပြား ပို့ခဲ့သည်။ မနက်ဖြန် ထပ်ကြိုးစားပါ။';
 
   @override
-  String get groupShotsBlocksAll =>
-      'ဤအဖွဲ့ရှိ ဖုန်းတိုင်းတွင် စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
+  String get groupShotsBlocksAll => 'ဤအဖွဲ့ရှိ ဖုန်းတိုင်းတွင် စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကို ပိတ်ပြီး အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်း သို့မဟုတ် သိမ်းခြင်းကိုလည်း ပိတ်သည်။ စခရင်ကို ဖတ်ခွင့်ရသော အက်ပ်များ သို့မဟုတ် ၎င်းကို ကျော်ရန် ပြင်ထားသော ဖုန်း သို့မဟုတ် အက်ပ်ကို မတားနိုင်ပါ။';
 
   @override
-  String get groupShotsBlocksAllDesk =>
-      'ဤနေရာတွင် အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းကို ပိတ်သည်။ Android အတွက် Kryfo က စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကိုလည်း ပိတ်သည်။';
+  String get groupShotsBlocksAllDesk => 'ဤနေရာတွင် အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းကို ပိတ်သည်။ Android အတွက် Kryfo က စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှု ကိုလည်း ပိတ်သည်။';
 
   @override
-  String get groupShotsStartsWhenAll =>
-      'ဤနေရာရှိ လူတိုင်း ၎င်းတို့၏စက်တွင် စခရင်ရှော့ ပိတ်နိုင်သည်အထိ စောင့်နေသည်';
+  String get groupShotsStartsWhenAll => 'ဤနေရာရှိ လူတိုင်း ၎င်းတို့၏စက်တွင် စခရင်ရှော့ ပိတ်နိုင်သည်အထိ စောင့်နေသည်';
 
   @override
   String get groupShotsOnForAll => 'ဤနေရာရှိ လူတိုင်းအတွက် ဖွင့်ထားသည်';
@@ -10107,21 +9312,17 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupShotsOffAdminOnly => 'ပိတ်။ စီမံသူသာ ပြောင်းနိုင်သည်';
 
   @override
-  String get groupShotsWaitAdminOnly =>
-      'ဤနေရာရှိ လူတိုင်း ၎င်းတို့၏စက်တွင် စခရင်ရှော့ ပိတ်နိုင်သည်အထိ စောင့်နေသည်။ စီမံသူသာ ပြောင်းနိုင်သည်';
+  String get groupShotsWaitAdminOnly => 'ဤနေရာရှိ လူတိုင်း ၎င်းတို့၏စက်တွင် စခရင်ရှော့ ပိတ်နိုင်သည်အထိ စောင့်နေသည်။ စီမံသူသာ ပြောင်းနိုင်သည်';
 
   @override
-  String get groupShotsOnAdminOnly =>
-      'ဤနေရာရှိ လူတိုင်းအတွက် ဖွင့်ထားသည်။ စီမံသူသာ ပြောင်းနိုင်သည်';
+  String get groupShotsOnAdminOnly => 'ဤနေရာရှိ လူတိုင်းအတွက် ဖွင့်ထားသည်။ စီမံသူသာ ပြောင်းနိုင်သည်';
 
   @override
-  String get groupShotsOnAdminOnlyDesk =>
-      'Android အတွက် Kryfo တွင် ဖွင့်ထားသည်။ စီမံသူသာ ပြောင်းနိုင်သည်';
+  String get groupShotsOnAdminOnlyDesk => 'Android အတွက် Kryfo တွင် ဖွင့်ထားသည်။ စီမံသူသာ ပြောင်းနိုင်သည်';
 
   @override
   String groupShotsWaitingFor(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -10136,19 +9337,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupShotsWaitingTitle => 'မပါဝင်သေး';
 
   @override
-  String get groupShotsWaitingHint =>
-      'ဤသူများ၏စက်များ စခရင်ရှော့ ပိတ်နိုင်သည်နှင့် စခရင်ရှော့ ပိတ်ခြင်းသည် လူတိုင်းကို လွှမ်းခြုံမည်။ အဖွဲ့မှ ဖယ်ရန် တစ်ဦးကို နှိပ်ပါ။';
+  String get groupShotsWaitingHint => 'ဤသူများ၏စက်များ စခရင်ရှော့ ပိတ်နိုင်သည်နှင့် စခရင်ရှော့ ပိတ်ခြင်းသည် လူတိုင်းကို လွှမ်းခြုံမည်။ အဖွဲ့မှ ဖယ်ရန် တစ်ဦးကို နှိပ်ပါ။';
 
   @override
-  String get groupShotsNeedsUpdate =>
-      '၎င်းတို့၏စက်တွင် စခရင်ရှော့ မပိတ်နိုင်သေး၊ သို့မဟုတ် ထိုအချိန်မှစ၍ အွန်လိုင်း မတက်ရသေး';
+  String get groupShotsNeedsUpdate => '၎င်းတို့၏စက်တွင် စခရင်ရှော့ မပိတ်နိုင်သေး၊ သို့မဟုတ် ထိုအချိန်မှစ၍ အွန်လိုင်း မတက်ရသေး';
 
   @override
   String get groupShotsBlockedByYou => 'သင် ပိတ်ပင်ထားသည်';
 
   @override
-  String get groupShotsYouTurnedOnWait =>
-      'သင် စခရင်ရှော့ ပိတ်ခြင်းကို ဖွင့်ခဲ့သည်။ ဤနေရာရှိ လူတိုင်း ၎င်းတို့၏စက်တွင် စခရင်ရှော့ ပိတ်နိုင်သည်နှင့် လူတိုင်းကို လွှမ်းခြုံမည်။';
+  String get groupShotsYouTurnedOnWait => 'သင် စခရင်ရှော့ ပိတ်ခြင်းကို ဖွင့်ခဲ့သည်။ ဤနေရာရှိ လူတိုင်း ၎င်းတို့၏စက်တွင် စခရင်ရှော့ ပိတ်နိုင်သည်နှင့် လူတိုင်းကို လွှမ်းခြုံမည်။';
 
   @override
   String groupShotsTheyTurnedOnWait(String name) {
@@ -10156,16 +9354,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get groupShotsStarted =>
-      'ဤနေရာရှိ လူတိုင်းအတွက် စခရင်ရှော့ ပိတ်ခြင်း ဖွင့်ထားသည်။ အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းလည်း ပိတ်ထားသည်။';
+  String get groupShotsStarted => 'ဤနေရာရှိ လူတိုင်းအတွက် စခရင်ရှော့ ပိတ်ခြင်း ဖွင့်ထားသည်။ အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းလည်း ပိတ်ထားသည်။';
 
   @override
-  String get groupShotsStartedDesk =>
-      'Android အတွက် Kryfo တွင် စခရင်ရှော့ ပိတ်ခြင်း ဖွင့်ထားသည်။ အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းလည်း ပိတ်ထားသည်။';
+  String get groupShotsStartedDesk => 'Android အတွက် Kryfo တွင် စခရင်ရှော့ ပိတ်ခြင်း ဖွင့်ထားသည်။ အချင်းချင်း၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်းလည်း ပိတ်ထားသည်။';
 
   @override
-  String get groupShotsPaused =>
-      'ဤနေရာရှိ တစ်ဦးသည် ၎င်း၏စက်တွင် စခရင်ရှော့ မပိတ်နိုင်သေးပါ။ ပိတ်နိုင်သည်နှင့် လူတိုင်းကို ပြန်လွှမ်းခြုံမည်။';
+  String get groupShotsPaused => 'ဤနေရာရှိ တစ်ဦးသည် ၎င်း၏စက်တွင် စခရင်ရှော့ မပိတ်နိုင်သေးပါ။ ပိတ်နိုင်သည်နှင့် လူတိုင်းကို ပြန်လွှမ်းခြုံမည်။';
 
   @override
   String get groupShotsCantYet => 'စခရင်ရှော့ မပိတ်နိုင်သေး';
@@ -10174,40 +9369,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupShotsAddTitle => 'မည်သို့ပင်ဖြစ်စေ ထည့်မလား?';
 
   @override
-  String get groupShotsAddPauses =>
-      'သူတို့၏စက်တွင် စခရင်ရှော့ မပိတ်နိုင်မချင်း စခရင်ရှော့ ပိတ်ခြင်းသည် ဤနေရာရှိ လူတိုင်းကို မလွှမ်းခြုံပါ။';
+  String get groupShotsAddPauses => 'သူတို့၏စက်တွင် စခရင်ရှော့ မပိတ်နိုင်မချင်း စခရင်ရှော့ ပိတ်ခြင်းသည် ဤနေရာရှိ လူတိုင်းကို မလွှမ်းခြုံပါ။';
 
   @override
-  String get groupShotsLeaveStays =>
-      'စခရင်ရှော့ ပိတ်ခြင်း ယခုအတိုင်း ရှိနေမည်။';
+  String get groupShotsLeaveStays => 'စခရင်ရှော့ ပိတ်ခြင်း ယခုအတိုင်း ရှိနေမည်။';
 
   @override
-  String get groupShotsBlockedHere =>
-      'Kryfo သည် ဤအဖွဲ့တွင် စခရင်ရှော့ များကို ပိတ်သည်';
+  String get groupShotsBlockedHere => 'Kryfo သည် ဤအဖွဲ့တွင် စခရင်ရှော့ များကို ပိတ်သည်';
 
   @override
-  String get groupShotsBlockedHereDesk =>
-      'ဤအဖွဲ့တွင် ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
+  String get groupShotsBlockedHereDesk => 'ဤအဖွဲ့တွင် ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
 
   @override
-  String get groupShotsMenuNote =>
-      'ဤအဖွဲ့တွင် အခြားသူများ၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
+  String get groupShotsMenuNote => 'ဤအဖွဲ့တွင် အခြားသူများ၏ မက်ဆေ့ချ်များ ကူးယူခြင်း၊ ထပ်ဆင့်ပို့ခြင်းနှင့် သိမ်းခြင်း ပိတ်ထားသည်';
 
   @override
-  String get groupShotsKeptOpen =>
-      'ဤအဖွဲ့တွင် အခြားသူများ၏ဖိုင်များကို အခြားအက်ပ်များတွင် ဖွင့်ခြင်း ပိတ်ထားသည်';
+  String get groupShotsKeptOpen => 'ဤအဖွဲ့တွင် အခြားသူများ၏ဖိုင်များကို အခြားအက်ပ်များတွင် ဖွင့်ခြင်း ပိတ်ထားသည်';
 
   @override
-  String get groupShotsOldNotice =>
-      'ဤအဖွဲ့တွင် စခရင်ရှော့ ပိတ်ခြင်းကို ကျွန်ုပ် ဖွင့်ထားသည်။ သင့် Kryfo က ၎င်းကို မလုပ်နိုင်သေးသဖြင့် ကျေးဇူးပြု၍ အပ်ဒိတ်လုပ်ပါ။';
+  String get groupShotsOldNotice => 'ဤအဖွဲ့တွင် စခရင်ရှော့ ပိတ်ခြင်းကို ကျွန်ုပ် ဖွင့်ထားသည်။ သင့် Kryfo က ၎င်းကို မလုပ်နိုင်သေးသဖြင့် ကျေးဇူးပြု၍ အပ်ဒိတ်လုပ်ပါ။';
 
   @override
-  String get captureShotTaken =>
-      'စခရင်ရှော့ ရိုက်ခဲ့သည်။ အခြားမည်သူ့ကိုမျှ အသိမပေးပါ။';
+  String get captureShotTaken => 'စခရင်ရှော့ ရိုက်ခဲ့သည်။ အခြားမည်သူ့ကိုမျှ အသိမပေးပါ။';
 
   @override
-  String get captureRecording =>
-      'ဤစခရင်ကို ရိုက်ကူးနေသည်။ အခြားမည်သူ့ကိုမျှ အသိမပေးပါ။';
+  String get captureRecording => 'ဤစခရင်ကို ရိုက်ကူးနေသည်။ အခြားမည်သူ့ကိုမျှ အသိမပေးပါ။';
 
   @override
   String get settingsDevices => 'စက်များ';
@@ -10231,12 +9417,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesThisPhoneDesk => 'ဤကွန်ပျူတာ';
 
   @override
-  String get devicesOnlyThisPhone =>
-      'ဤဖုန်းသာ စက်များကို ချိတ်ရန် သို့မဟုတ် ဖယ်ရန် တတ်နိုင်သည်';
+  String get devicesOnlyThisPhone => 'ဤဖုန်းသာ စက်များကို ချိတ်ရန် သို့မဟုတ် ဖယ်ရန် တတ်နိုင်သည်';
 
   @override
-  String get devicesOnlyThisPhoneDesk =>
-      'ဤကွန်ပျူတာသာ စက်များကို ချိတ်ရန် သို့မဟုတ် ဖယ်ရန် တတ်နိုင်သည်';
+  String get devicesOnlyThisPhoneDesk => 'ဤကွန်ပျူတာသာ စက်များကို ချိတ်ရန် သို့မဟုတ် ဖယ်ရန် တတ်နိုင်သည်';
 
   @override
   String devicesLinkedOn(Object date) {
@@ -10259,14 +9443,11 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesUnlinksToday => 'မဖွင့်လျှင် ယနေ့ ချိတ်ဆက်မှု ဖြုတ်မည်';
 
   @override
-  String get devicesUnlinksTomorrow =>
-      'မဖွင့်လျှင် မနက်ဖြန် ချိတ်ဆက်မှု ဖြုတ်မည်';
+  String get devicesUnlinksTomorrow => 'မဖွင့်လျှင် မနက်ဖြန် ချိတ်ဆက်မှု ဖြုတ်မည်';
 
   @override
   String devicesUnlinksSoon(int days) {
-    final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -10281,20 +9462,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesEmptyTitle => 'သင့်ကွန်ပျူတာပေါ်ရှိ Kryfo';
 
   @override
-  String get devicesEmptyLine =>
-      'သင့်မက်ဆေ့ချ်များကို ထိုနေရာတွင် ဖတ်ပြီး ပို့ရန် ကွန်ပျူတာကို ချိတ်ပါ။';
+  String get devicesEmptyLine => 'သင့်မက်ဆေ့ချ်များကို ထိုနေရာတွင် ဖတ်ပြီး ပို့ရန် ကွန်ပျူတာကို ချိတ်ပါ။';
 
   @override
-  String get devicesContactsSeeNothing =>
-      'သင့်အဆက်အသွယ်များ၏ အက်ပ်များက သင့်စက်များကို မပြပါ။';
+  String get devicesContactsSeeNothing => 'သင့်အဆက်အသွယ်များ၏ အက်ပ်များက သင့်စက်များကို မပြပါ။';
 
   @override
-  String get devicesUnusedRule =>
-      '30 ရက် မဖွင့်သော စက်သည် ကိုယ်တိုင် ချိတ်ဆက်မှု ဖြုတ်ပြီး ၎င်းပေါ်ရှိ သင့်ချတ်များကို ဖျက်သည်။';
+  String get devicesUnusedRule => '30 ရက် မဖွင့်သော စက်သည် ကိုယ်တိုင် ချိတ်ဆက်မှု ဖြုတ်ပြီး ၎င်းပေါ်ရှိ သင့်ချတ်များကို ဖျက်သည်။';
 
   @override
-  String get devicesFull =>
-      'သင့်စက်နေရာများ အားလုံး သုံးထားသည်။ နောက်တစ်ခု ချိတ်ရန် တစ်ခုကို ဖယ်ပါ။';
+  String get devicesFull => 'သင့်စက်နေရာများ အားလုံး သုံးထားသည်။ နောက်တစ်ခု ချိတ်ရန် တစ်ခုကို ဖယ်ပါ။';
 
   @override
   String get devicesLinkADevice => 'စက် ချိတ်ရန်';
@@ -10306,8 +9483,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesRemoveAllTitle => 'အခြားစက်အားလုံးကို ဖယ်မလား?';
 
   @override
-  String get devicesRemoveAllLine =>
-      'သင့်အဆက်အသွယ်များ၏ အက်ပ်များ ပြောင်းလဲမှုကို ရသည်နှင့် ၎င်းတို့ မက်ဆေ့ချ်အသစ် မရတော့ဘဲ သင့်အဖြစ် မပို့နိုင်တော့ပါ။ ဤဖုန်းက အရာအားလုံးကို ဆက်ထားသည်။';
+  String get devicesRemoveAllLine => 'သင့်အဆက်အသွယ်များ၏ အက်ပ်များ ပြောင်းလဲမှုကို ရသည်နှင့် ၎င်းတို့ မက်ဆေ့ချ်အသစ် မရတော့ဘဲ သင့်အဖြစ် မပို့နိုင်တော့ပါ။ ဤဖုန်းက အရာအားလုံးကို ဆက်ထားသည်။';
 
   @override
   String get devicesRemoveAllYes => 'အားလုံး ဖယ်ရန်';
@@ -10321,8 +9497,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine =>
-      'သင့်အဆက်အသွယ်များ၏ အက်ပ်များ ပြောင်းလဲမှုကို ရသည်နှင့် ၎င်း မက်ဆေ့ချ်အသစ် မရတော့ဘဲ သင့်အဖြစ် မပို့နိုင်တော့ပါ။ နောက်တစ်ကြိမ် အွန်လိုင်းတက်သည့်အခါ ၎င်းပေါ်ရှိ သင့်ချတ်များကို ကိုယ်တိုင် ဖျက်မည်။ တစ်စုံတစ်ဦး ပြင်ဆင်ထားသော စက်သည် ရှိပြီးသားကို ဆက်ထားနိုင်သည်။';
+  String get devicesRemoveLine => 'သင့်အဆက်အသွယ်များ၏ အက်ပ်များ ပြောင်းလဲမှုကို ရသည်နှင့် ၎င်း မက်ဆေ့ချ်အသစ် မရတော့ဘဲ သင့်အဖြစ် မပို့နိုင်တော့ပါ။ နောက်တစ်ကြိမ် အွန်လိုင်းတက်သည့်အခါ ၎င်းပေါ်ရှိ သင့်ချတ်များကို ကိုယ်တိုင် ဖျက်မည်။ တစ်စုံတစ်ဦး ပြင်ဆင်ထားသော စက်သည် ရှိပြီးသားကို ဆက်ထားနိုင်သည်။';
 
   @override
   String get devicesRemove => 'ဖယ်ရန်';
@@ -10341,8 +9516,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get devicesRenameLine =>
-      'ဤအမည်ကို သင်သာ မြင်ရသည်။ သင့်အဆက်အသွယ်များ ဘယ်တော့မှ မမြင်ရ။';
+  String get devicesRenameLine => 'ဤအမည်ကို သင်သာ မြင်ရသည်။ သင့်အဆက်အသွယ်များ ဘယ်တော့မှ မမြင်ရ။';
 
   @override
   String get devicesNameComputer => 'ကွန်ပျူတာ';
@@ -10351,19 +9525,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesDeviceCode => 'စက်ကုဒ်';
 
   @override
-  String get devicesDeviceCodeLine =>
-      'စက်ကိုယ်တိုင်၏ ဆက်တင်များတွင်လည်း ကုဒ်အတူတူ ပေါ်သည်။';
+  String get devicesDeviceCodeLine => 'စက်ကိုယ်တိုင်၏ ဆက်တင်များတွင်လည်း ကုဒ်အတူတူ ပေါ်သည်။';
 
   @override
-  String get devicesLinkStep1 =>
-      'သင့်ကွန်ပျူတာတွင် Kryfo ကို ဖွင့်ပါ။ ၎င်းက ကုဒ်တစ်ခု ပြသည်။';
+  String get devicesLinkStep1 => 'သင့်ကွန်ပျူတာတွင် Kryfo ကို ဖွင့်ပါ။ ၎င်းက ကုဒ်တစ်ခု ပြသည်။';
 
   @override
   String get devicesLinkStep2 => 'ဤဖုန်းဖြင့် ကုဒ်ကို စကင်ဖတ်ပါ။';
 
   @override
-  String get devicesLinkStep3 =>
-      'စခရင်နှစ်ခုစလုံးတွင် နံပါတ်ခြောက်လုံး အတူတူ ပြကြောင်း စစ်ပါ။';
+  String get devicesLinkStep3 => 'စခရင်နှစ်ခုစလုံးတွင် နံပါတ်ခြောက်လုံး အတူတူ ပြကြောင်း စစ်ပါ။';
 
   @override
   String get devicesHistory => 'မှတ်တမ်း';
@@ -10372,8 +9543,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesHistoryCopy => 'ကျွန်ုပ်၏ ချတ်များကို ကူးရန်';
 
   @override
-  String get devicesHistoryCopyHint =>
-      'သင့်မက်ဆေ့ချ်များ၊ ပြီးခဲ့သော 30 ရက်၏ ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် အသံမှတ်စုများနှင့်အတူ။';
+  String get devicesHistoryCopyHint => 'သင့်မက်ဆေ့ချ်များ၊ ပြီးခဲ့သော 30 ရက်၏ ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် အသံမှတ်စုများနှင့်အတူ။';
 
   @override
   String get devicesHistoryNone => 'အဆက်အသွယ်နှင့် အဖွဲ့များသာ';
@@ -10385,16 +9555,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesSkipMedia => 'ဓာတ်ပုံနှင့် ဗီဒီယို ကျော်ရန်';
 
   @override
-  String get devicesSkipMediaHint =>
-      'စာသားသာ ရောက်လာသည်။ ပိုမြန်ပြီး စက်ပေါ်တွင် ထားစရာ နည်းသည်။';
+  String get devicesSkipMediaHint => 'စာသားသာ ရောက်လာသည်။ ပိုမြန်ပြီး စက်ပေါ်တွင် ထားစရာ နည်းသည်။';
 
   @override
-  String get devicesHiddenStay =>
-      'ဝှက်ထားသော ချတ်များနှင့် အယောင်ဆောင်သည် ဤဖုန်းပေါ်တွင် ရှိနေမည်။';
+  String get devicesHiddenStay => 'ဝှက်ထားသော ချတ်များနှင့် အယောင်ဆောင်သည် ဤဖုန်းပေါ်တွင် ရှိနေမည်။';
 
   @override
-  String get devicesHiddenStayDesk =>
-      'ဝှက်ထားသော ချတ်များနှင့် အယောင်ဆောင်သည် ဤကွန်ပျူတာပေါ်တွင် ရှိနေမည်။';
+  String get devicesHiddenStayDesk => 'ဝှက်ထားသော ချတ်များနှင့် အယောင်ဆောင်သည် ဤကွန်ပျူတာပေါ်တွင် ရှိနေမည်။';
 
   @override
   String get devicesScanCode => 'ကုဒ် စကင်ဖတ်ရန်';
@@ -10403,15 +9570,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesLinkReaching => 'စက်ထံ ရောက်ရန် ကြိုးစားနေသည်';
 
   @override
-  String get devicesLinkReachingLine =>
-      'နှစ်ခုစလုံးတွင် Kryfo ကို ဖွင့်ထားပါ။ Tor ဖြင့် တစ်မိနစ် ကြာနိုင်သည်။';
+  String get devicesLinkReachingLine => 'နှစ်ခုစလုံးတွင် Kryfo ကို ဖွင့်ထားပါ။ Tor ဖြင့် တစ်မိနစ် ကြာနိုင်သည်။';
 
   @override
   String get devicesLinkCompare => 'နံပါတ်များ ကိုက်ညီသလား?';
 
   @override
-  String get devicesLinkCompareLine =>
-      'စက်အသစ်လည်း နံပါတ်ခြောက်လုံး ပြသည်။ တူမှသာ ချိတ်ပါ။';
+  String get devicesLinkCompareLine => 'စက်အသစ်လည်း နံပါတ်ခြောက်လုံး ပြသည်။ တူမှသာ ချိတ်ပါ။';
 
   @override
   String get devicesLinkMatch => 'ကိုက်ညီသည်';
@@ -10423,37 +9588,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesLinkLinking => 'ချိတ်နေသည်';
 
   @override
-  String get devicesLinkLinkingLine =>
-      'စက်အသစ်ကို ပြင်ဆင်နေသည်။ နှစ်ခုစလုံး ဖွင့်ထားပါ။';
+  String get devicesLinkLinkingLine => 'စက်အသစ်ကို ပြင်ဆင်နေသည်။ နှစ်ခုစလုံး ဖွင့်ထားပါ။';
 
   @override
   String get devicesLinkDone => 'စက် ချိတ်ပြီး';
 
   @override
-  String get devicesLinkDoneLine =>
-      'ချိတ်ထားသော စက်များတွင် ပေါ်ပြီး ထိုနေရာတွင် အမည်ပြောင်း သို့မဟုတ် ဖယ်နိုင်သည်။';
+  String get devicesLinkDoneLine => 'ချိတ်ထားသော စက်များတွင် ပေါ်ပြီး ထိုနေရာတွင် အမည်ပြောင်း သို့မဟုတ် ဖယ်နိုင်သည်။';
 
   @override
   String get devicesLinkUnreached => 'စက်ထံ မရောက်နိုင်ပါ';
 
   @override
-  String get devicesLinkUnreachedLine =>
-      'စက်အသစ်တွင် Kryfo ဖွင့်ထားပြီး ၎င်း၏ကုဒ်ကို ပြနေကြောင်း စစ်ပြီး ထပ်ကြိုးစားပါ။';
+  String get devicesLinkUnreachedLine => 'စက်အသစ်တွင် Kryfo ဖွင့်ထားပြီး ၎င်း၏ကုဒ်ကို ပြနေကြောင်း စစ်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
   String get devicesLinkStopped => 'ဘာမျှ မချိတ်ရပါ';
 
   @override
-  String get devicesLinkStoppedLine =>
-      'နံပါတ်များ ကိုက်ညီရမည်။ ကုဒ်အသစ်ဖြင့် ပြန်စပါ။';
+  String get devicesLinkStoppedLine => 'နံပါတ်များ ကိုက်ညီရမည်။ ကုဒ်အသစ်ဖြင့် ပြန်စပါ။';
 
   @override
-  String get devicesLinkInterruptedLine =>
-      'တစ်ခုခုက ချိတ်ခြင်းကို နှောင့်ယှက်သည်။ ကုဒ်အသစ်ဖြင့် ပြန်စပါ။';
+  String get devicesLinkInterruptedLine => 'တစ်ခုခုက ချိတ်ခြင်းကို နှောင့်ယှက်သည်။ ကုဒ်အသစ်ဖြင့် ပြန်စပါ။';
 
   @override
-  String get devicesLinkAlreadyLine =>
-      'ဤကွန်ပျူတာ ချိတ်ပြီးသား။ ချိတ်ထားသော စက်များတွင် ဖယ်ပြီး ပြန်ချိတ်ပါ။';
+  String get devicesLinkAlreadyLine => 'ဤကွန်ပျူတာ ချိတ်ပြီးသား။ ချိတ်ထားသော စက်များတွင် ဖယ်ပြီး ပြန်ချိတ်ပါ။';
 
   @override
   String get scanLinkTitle => 'စက်၏ကုဒ်ကို စကင်ဖတ်ရန်';
@@ -10474,8 +9633,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get joinStep1 => 'သင့်ဖုန်းတွင် Kryfo ကို ဖွင့်ပါ။';
 
   @override
-  String get joinStep2 =>
-      'ဆက်တင်များ၊ ထို့နောက် ချိတ်ထားသော စက်များ၊ ထို့နောက် စက် ချိတ်ရန် သို့ သွားပါ။';
+  String get joinStep2 => 'ဆက်တင်များ၊ ထို့နောက် ချိတ်ထားသော စက်များ၊ ထို့နောက် စက် ချိတ်ရန် သို့ သွားပါ။';
 
   @override
   String get joinStep3 => 'သင့်ဖုန်းဖြင့် ဤကုဒ်ကို စကင်ဖတ်ပါ။';
@@ -10487,12 +9645,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get joinPreparing => 'သင့်ကုဒ်ကို ပြင်ဆင်နေသည်';
 
   @override
-  String get joinPreparingLine =>
-      'Kryfo ချိတ်ဆက်နေသည်။ ဤကွန်ပျူတာ အွန်လိုင်းဖြစ်သည်နှင့် သင့်ကုဒ် ပေါ်မည်။';
+  String get joinPreparingLine => 'Kryfo ချိတ်ဆက်နေသည်။ ဤကွန်ပျူတာ အွန်လိုင်းဖြစ်သည်နှင့် သင့်ကုဒ် ပေါ်မည်။';
 
   @override
-  String get joinPreparingSlow =>
-      'Tor ချိတ်ဆက်နေစဉ် ပထမအကြိမ် စတင်ခြင်း တစ်မိနစ် နှစ်မိနစ် ကြာနိုင်သည်။';
+  String get joinPreparingSlow => 'Tor ချိတ်ဆက်နေစဉ် ပထမအကြိမ် စတင်ခြင်း တစ်မိနစ် နှစ်မိနစ် ကြာနိုင်သည်။';
 
   @override
   String get homeLinkedChatsComing => 'သင့်ချတ်များ သင့်ဖုန်းမှ ရောက်လာနေဆဲ။';
@@ -10501,22 +9657,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get joinCodeLife => 'ကုဒ် ဆယ်မိနစ် အလုပ်လုပ်သည်။';
 
   @override
-  String get joinCompareLine =>
-      'သင့်ဖုန်းလည်း နံပါတ်ခြောက်လုံး ပြသည်။ တူမှသာ ဆက်လုပ်ပါ။';
+  String get joinCompareLine => 'သင့်ဖုန်းလည်း နံပါတ်ခြောက်လုံး ပြသည်။ တူမှသာ ဆက်လုပ်ပါ။';
 
   @override
   String get joinLinking => 'သင့်ဖုန်းနှင့် ချိတ်နေသည်';
 
   @override
-  String get joinLinkingLine =>
-      'ဤအရာ မပြီးမချင်း သင့်ဖုန်းတွင် Kryfo ကို ဖွင့်ထားပါ။';
+  String get joinLinkingLine => 'ဤအရာ မပြီးမချင်း သင့်ဖုန်းတွင် Kryfo ကို ဖွင့်ထားပါ။';
 
   @override
   String get joinDone => 'သင့်ဖုန်းနှင့် ချိတ်ပြီး';
 
   @override
-  String get joinDoneLine =>
-      'မက်ဆေ့ချ်အသစ်များ ဤစက်သို့လည်း ရောက်သည်။ သင့်အကောင့်၏ သော့နံပါတ်:';
+  String get joinDoneLine => 'မက်ဆေ့ချ်အသစ်များ ဤစက်သို့လည်း ရောက်သည်။ သင့်အကောင့်၏ သော့နံပါတ်:';
 
   @override
   String get joinOpen => 'Kryfo ဖွင့်ရန်';
@@ -10525,8 +9678,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get joinUnreached => 'သင့်ဖုန်းထံ မရောက်နိုင်ပါ';
 
   @override
-  String get joinUnreachedLine =>
-      'သင့်ဖုန်း Kryfo ဖွင့်ထားလျက် အွန်လိုင်းဖြစ်ကြောင်း စစ်ပြီး ကုဒ်အသစ်ဖြင့် ကြိုးစားပါ။';
+  String get joinUnreachedLine => 'သင့်ဖုန်း Kryfo ဖွင့်ထားလျက် အွန်လိုင်းဖြစ်ကြောင်း စစ်ပြီး ကုဒ်အသစ်ဖြင့် ကြိုးစားပါ။';
 
   @override
   String get devicesNewNotice => 'စက်အသစ် ချိတ်ပြီး';
@@ -10548,8 +9700,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesNewNoticeOpen => 'ဖွင့်ရန်';
 
   @override
-  String get settingsLinkedToLine =>
-      'သင့်ဖုန်းနှင့် ချိတ်ထားသည်။ အရန်နှင့် ဖိတ်ကြားချက်များ ဖုန်းပေါ်တွင် ရှိနေမည်။';
+  String get settingsLinkedToLine => 'သင့်ဖုန်းနှင့် ချိတ်ထားသည်။ အရန်နှင့် ဖိတ်ကြားချက်များ ဖုန်းပေါ်တွင် ရှိနေမည်။';
 
   @override
   String get devicesYourPhone => 'သင့်ဖုန်း';
@@ -10564,16 +9715,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopLockNewTitle => 'ဤကွန်ပျူတာပေါ်ရှိ Kryfo ကို သော့ခတ်ရန်';
 
   @override
-  String get desktopLockNewBody =>
-      'Kryfo စတင်တိုင်း ဤစကားဝှက်စာစုကို တောင်းမည်။ ၎င်းက ဤကွန်ပျူတာပေါ်ရှိ သင့်မက်ဆေ့ချ်၊ ဓာတ်ပုံ၊ အသံမှတ်စု၊ ဖိုင်၊ အဆက်အသွယ်နှင့် သော့များကို သော့ခတ်သည်။';
+  String get desktopLockNewBody => 'Kryfo စတင်တိုင်း ဤစကားဝှက်စာစုကို တောင်းမည်။ ၎င်းက ဤကွန်ပျူတာပေါ်ရှိ သင့်မက်ဆေ့ချ်၊ ဓာတ်ပုံ၊ အသံမှတ်စု၊ ဖိုင်၊ အဆက်အသွယ်နှင့် သော့များကို သော့ခတ်သည်။';
 
   @override
-  String get desktopLockHonest =>
-      'Kryfo ၏ ဖိုဒါကို ကူးယူသူက ၎င်း၏ကွန်ပျူတာပေါ်တွင် ခွင့်ပြုသလောက် မြန်မြန် စကားဝှက်စာစုများ စမ်းနိုင်သည်။ ကျပန်းစကားလုံး လေးလုံး သို့မဟုတ် ပို ခံနိုင်သည်။ တိုသော စကားဝှက်စာစု မခံနိုင်ပါ။';
+  String get desktopLockHonest => 'Kryfo ၏ ဖိုဒါကို ကူးယူသူက ၎င်း၏ကွန်ပျူတာပေါ်တွင် ခွင့်ပြုသလောက် မြန်မြန် စကားဝှက်စာစုများ စမ်းနိုင်သည်။ ကျပန်းစကားလုံး လေးလုံး သို့မဟုတ် ပို ခံနိုင်သည်။ တိုသော စကားဝှက်စာစု မခံနိုင်ပါ။';
 
   @override
-  String get desktopLockForgot =>
-      'စကားဝှက်စာစု မရှိလျှင် ဤနေရာရှိ သင့်မက်ဆေ့ချ်၊ ဖိုင် သို့မဟုတ် သော့ မည်သည့်တစ်ခုမျှ မဖွင့်နိုင်ပါ၊ ကျွန်ုပ်တို့ပင် မဖွင့်နိုင်ပါ။';
+  String get desktopLockForgot => 'စကားဝှက်စာစု မရှိလျှင် ဤနေရာရှိ သင့်မက်ဆေ့ချ်၊ ဖိုင် သို့မဟုတ် သော့ မည်သည့်တစ်ခုမျှ မဖွင့်နိုင်ပါ၊ ကျွန်ုပ်တို့ပင် မဖွင့်နိုင်ပါ။';
 
   @override
   String get desktopLockField => 'စကားဝှက်စာစု';
@@ -10589,8 +9737,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String desktopLockShort(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     return 'အနည်းဆုံး အက္ခရာ $countString လုံး';
@@ -10603,8 +9750,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopLockWrong => 'ထိုအရာ စကားဝှက်စာစု မဟုတ်ပါ';
 
   @override
-  String get desktopLockFailed =>
-      'Kryfo သည် ဤနေရာတွင် ၎င်း၏သော့ကို မဖွင့်နိုင်ပါ။ ပြန်စတင်ကြည့်ပါ။';
+  String get desktopLockFailed => 'Kryfo သည် ဤနေရာတွင် ၎င်း၏သော့ကို မဖွင့်နိုင်ပါ။ ပြန်စတင်ကြည့်ပါ။';
 
   @override
   String get desktopTrayQuit => 'Kryfo မှ ထွက်ရန်';
@@ -10616,8 +9762,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopTrayLockedTip => 'မက်ဆေ့ချ် စတင်လက်ခံရန် Kryfo ကို ဖွင့်ပါ';
 
   @override
-  String get desktopTrayStillRunning =>
-      'Kryfo သည် tray တွင် လည်ပတ်နေဆဲ။ tray အိုင်ကွန်မှ ထွက်ပါ။';
+  String get desktopTrayStillRunning => 'Kryfo သည် tray တွင် လည်ပတ်နေဆဲ။ tray အိုင်ကွန်မှ ထွက်ပါ။';
 
   @override
   String get desktopRunSection => 'ဤကွန်ပျူတာပေါ်တွင်';
@@ -10626,69 +9771,55 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopTrayRow => 'tray တွင် ဆက်လည်ပတ်ရန်';
 
   @override
-  String get desktopTrayHint =>
-      'window ပိတ်ထားစဉ် မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။';
+  String get desktopTrayHint => 'window ပိတ်ထားစဉ် မက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။';
 
   @override
-  String get desktopTrayOffLine =>
-      'window ပိတ်လျှင် Kryfo ထွက်မည်။\nပြန်ဖွင့်လျှင် မက်ဆေ့ချ်များ ရောက်မည်။';
+  String get desktopTrayOffLine => 'window ပိတ်လျှင် Kryfo ထွက်မည်။\nပြန်ဖွင့်လျှင် မက်ဆေ့ချ်များ ရောက်မည်။';
 
   @override
-  String get desktopTrayNoneLine =>
-      'ဤ desktop တွင် tray အိုင်ကွန် မရှိပါ။\nwindow ပိတ်လျှင် Kryfo ထွက်မည်။';
+  String get desktopTrayNoneLine => 'ဤ desktop တွင် tray အိုင်ကွန် မရှိပါ။\nwindow ပိတ်လျှင် Kryfo ထွက်မည်။';
 
   @override
   String get desktopStartRow => 'ကျွန်ုပ်၏ကွန်ပျူတာနှင့်အတူ စတင်ရန်';
 
   @override
-  String get desktopStartHint =>
-      'ဤကွန်ပျူတာသို့ ဝင်ရောက်သည့်အခါ Kryfo သည် tray တွင် စတင်သည်။';
+  String get desktopStartHint => 'ဤကွန်ပျူတာသို့ ဝင်ရောက်သည့်အခါ Kryfo သည် tray တွင် စတင်သည်။';
 
   @override
-  String get desktopStartRefused =>
-      'ဤကွန်ပျူတာက Kryfo ကို ၎င်းနှင့်အတူ စတင်ခွင့် မပေးပါ။\nသင်ကိုယ်တိုင် စတင်လျှင် Kryfo ပွင့်မည်။';
+  String get desktopStartRefused => 'ဤကွန်ပျူတာက Kryfo ကို ၎င်းနှင့်အတူ စတင်ခွင့် မပေးပါ။\nသင်ကိုယ်တိုင် စတင်လျှင် Kryfo ပွင့်မည်။';
 
   @override
-  String get desktopStartHeldOff =>
-      'Windows က ၎င်း၏ startup အက်ပ်များတွင် Kryfo ကို ပိတ်ထားသည်။\nWindows Settings၊ Apps၊ Startup တွင် ဖွင့်ပါ။';
+  String get desktopStartHeldOff => 'Windows က ၎င်း၏ startup အက်ပ်များတွင် Kryfo ကို ပိတ်ထားသည်။\nWindows Settings၊ Apps၊ Startup တွင် ဖွင့်ပါ။';
 
   @override
-  String get desktopMicBlocked =>
-      'Windows က desktop အက်ပ်များကို မိုက်ခရိုဖုန်း သုံးခွင့်ပေးလျှင် Kryfo အသံဖမ်းနိုင်မည်၊ Settings၊ Privacy and security၊ Microphone တွင်။';
+  String get desktopMicBlocked => 'Windows က desktop အက်ပ်များကို မိုက်ခရိုဖုန်း သုံးခွင့်ပေးလျှင် Kryfo အသံဖမ်းနိုင်မည်၊ Settings၊ Privacy and security၊ Microphone တွင်။';
 
   @override
   String get desktopMicNone => 'အသံမှတ်စု ဖမ်းရန် မိုက်ခရိုဖုန်း တပ်ပါ။';
 
   @override
-  String get desktopNoCamera =>
-      'Kryfo သည် ဤကွန်ပျူတာပေါ်တွင် ကင်မရာ မသုံးနိုင်သေးပါ။ လင့်ခ် သို့မဟုတ် ကုဒ်ကို သုံးပါ။';
+  String get desktopNoCamera => 'Kryfo သည် ဤကွန်ပျူတာပေါ်တွင် ကင်မရာ မသုံးနိုင်သေးပါ။ လင့်ခ် သို့မဟုတ် ကုဒ်ကို သုံးပါ။';
 
   @override
   String get desktopAlreadyOpen => 'Kryfo သည် ဤကွန်ပျူတာပေါ်တွင် ဖွင့်ပြီးသား။';
 
   @override
-  String get desktopFolderNotYours =>
-      'Kryfo ၏ ဖိုဒါသည် ဤကွန်ပျူတာပေါ်ရှိ အခြားအကောင့်၏ ဖြစ်သဖြင့် Kryfo မဖွင့်ပါ။';
+  String get desktopFolderNotYours => 'Kryfo ၏ ဖိုဒါသည် ဤကွန်ပျူတာပေါ်ရှိ အခြားအကောင့်၏ ဖြစ်သဖြင့် Kryfo မဖွင့်ပါ။';
 
   @override
-  String get desktopFolderNotPrivate =>
-      'Kryfo သည် ၎င်း၏ဖိုဒါကို သင့်အတွက်သာ သီးသန့် မလုပ်နိုင်သဖြင့် မပွင့်ပါ။';
+  String get desktopFolderNotPrivate => 'Kryfo သည် ၎င်း၏ဖိုဒါကို သင့်အတွက်သာ သီးသန့် မလုပ်နိုင်သဖြင့် မပွင့်ပါ။';
 
   @override
-  String get desktopLockOtherVersion =>
-      'ဤသော့ကို Kryfo ၏ အခြားဗားရှင်းက ပြုလုပ်ခဲ့ပြီး ဤဗားရှင်း မဖတ်နိုင်ပါ။';
+  String get desktopLockOtherVersion => 'ဤသော့ကို Kryfo ၏ အခြားဗားရှင်းက ပြုလုပ်ခဲ့ပြီး ဤဗားရှင်း မဖတ်နိုင်ပါ။';
 
   @override
-  String get desktopNoMemoryFolder =>
-      'Kryfo လည်ပတ်နေစဉ် memory တွင် သီးသန့်ဖိုဒါ လိုသော်လည်း ဤကွန်ပျူတာက မပေးသဖြင့် မပွင့်ပါ။';
+  String get desktopNoMemoryFolder => 'Kryfo လည်ပတ်နေစဉ် memory တွင် သီးသန့်ဖိုဒါ လိုသော်လည်း ဤကွန်ပျူတာက မပေးသဖြင့် မပွင့်ပါ။';
 
   @override
-  String get inviteNotYet =>
-      'ဤဖိတ်ကြားချက် မမှန်ကန်သေးပါ။ သင့်ဖုန်း၏ အချိန်ကို စစ်ပါ။';
+  String get inviteNotYet => 'ဤဖိတ်ကြားချက် မမှန်ကန်သေးပါ။ သင့်ဖုန်း၏ အချိန်ကို စစ်ပါ။';
 
   @override
-  String get inviteNotYetDesk =>
-      'ဤဖိတ်ကြားချက် မမှန်ကန်သေးပါ။ သင့်ကွန်ပျူတာ၏ အချိန်ကို စစ်ပါ။';
+  String get inviteNotYetDesk => 'ဤဖိတ်ကြားချက် မမှန်ကန်သေးပါ။ သင့်ကွန်ပျူတာ၏ အချိန်ကို စစ်ပါ။';
 
   @override
   String get inviteExpired => 'ဤဖိတ်ကြားချက် သက်တမ်းကုန်ပြီ။ အသစ် တောင်းပါ။';
@@ -10697,19 +9828,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get inviteDamaged => 'ဤဖိတ်ကြားချက် ပျက်စီးနေသည်။ အသစ် တောင်းပါ။';
 
   @override
-  String get helloSent =>
-      'တောင်းဆိုချက် ပို့ပြီး။ သူတို့ အွန်လိုင်းဖြစ်လျှင် မြင်မည်။';
+  String get helloSent => 'တောင်းဆိုချက် ပို့ပြီး။ သူတို့ အွန်လိုင်းဖြစ်လျှင် မြင်မည်။';
 
   @override
   String get inviteNeeds06 => 'Kryfo 0.6 သို့မဟုတ် အသစ် လိုသည်။';
 
   @override
-  String get helloSentOld =>
-      'တောင်းဆိုချက် ပို့ပြီး။ သူတို့ Kryfo ဗားရှင်းဟောင်း သုံးလျှင် အရင် အပ်ဒိတ်လုပ်ရမည်။';
+  String get helloSentOld => 'တောင်းဆိုချက် ပို့ပြီး။ သူတို့ Kryfo ဗားရှင်းဟောင်း သုံးလျှင် အရင် အပ်ဒိတ်လုပ်ရမည်။';
 
   @override
-  String get modesPickHow =>
-      'သင့်မက်ဆေ့ချ်များ သွားပုံကို ရွေးပါ။ အချိန်မရွေး ပြောင်းနိုင်သည်။';
+  String get modesPickHow => 'သင့်မက်ဆေ့ချ်များ သွားပုံကို ရွေးပါ။ အချိန်မရွေး ပြောင်းနိုင်သည်။';
 
   @override
   String get modesPrivate => 'သီးသန့်';
@@ -10718,8 +9846,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get modesPrivateTag => 'Tor · လိုအပ်လျှင် တံတားများ';
 
   @override
-  String get modesPrivateLine =>
-      'သင့် IP လိပ်စာ သို့မဟုတ် သင်မည်သူဖြစ်သည်ကို မည်သူမျှ မသိရ၊ ကျွန်ုပ်တို့၏ server များပင် မသိရ။ ပိတ်ဆို့မှုများကို ကျော်မည့်နည်းကို ကိုယ်တိုင် ရှာသည်။';
+  String get modesPrivateLine => 'သင့် IP လိပ်စာ သို့မဟုတ် သင်မည်သူဖြစ်သည်ကို မည်သူမျှ မသိရ၊ ကျွန်ုပ်တို့၏ server များပင် မသိရ။ ပိတ်ဆို့မှုများကို ကျော်မည့်နည်းကို ကိုယ်တိုင် ရှာသည်။';
 
   @override
   String get modesDefault => 'မူလ';
@@ -10728,8 +9855,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get modesFastTag => 'ကျွန်ုပ်တို့၏ server များသို့ တိုက်ရိုက်';
 
   @override
-  String get modesFastLine =>
-      'Tor ကို ကျော်သဖြင့် မက်ဆေ့ချ်များ ပိုမြန်ရောက်ပြီး ဘက်ထရီ နည်းနည်းသုံးသည်။ ကျွန်ုပ်တို့၏ server များက သင်ချိတ်ဆက်ထားစဉ်သာ သင့် IP လိပ်စာကို မြင်ပြီး ဘယ်တော့မှ မှတ်တမ်းမတင်၊ မထားပါ။ သင့်အဆက်အသွယ်များ ဘယ်တော့မှ မမြင်ရပါ။ သင် Kryfo သို့ ချိတ်ဆက်သည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
+  String get modesFastLine => 'Tor ကို ကျော်သဖြင့် မက်ဆေ့ချ်များ ပိုမြန်ရောက်ပြီး ဘက်ထရီ နည်းနည်းသုံးသည်။ ကျွန်ုပ်တို့၏ server များက သင်ချိတ်ဆက်ထားစဉ်သာ သင့် IP လိပ်စာကို မြင်ပြီး ဘယ်တော့မှ မှတ်တမ်းမတင်၊ မထားပါ။ သင့်အဆက်အသွယ်များ ဘယ်တော့မှ မမြင်ရပါ။ သင် Kryfo သို့ ချိတ်ဆက်သည်ကို သင့်ကွန်ရက်က မြင်နိုင်သည်။';
 
   @override
   String get modesFastConnected => 'အမြန် · ချိတ်ဆက်ပြီး';
@@ -10741,29 +9867,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get modesFastDown => 'အမြန် · ကျွန်ုပ်တို့၏ server များ မတုံ့ပြန်ပါ';
 
   @override
-  String get modesBackupReady =>
-      'အရန်တစ်ခု အမြဲအသင့်ရှိသဖြင့် တစ်ခု ကျသွားလျှင်ပင် ချိတ်ဆက်ထားဆဲ ဖြစ်သည်။';
+  String get modesBackupReady => 'အရန်တစ်ခု အမြဲအသင့်ရှိသဖြင့် တစ်ခု ကျသွားလျှင်ပင် ချိတ်ဆက်ထားဆဲ ဖြစ်သည်။';
 
   @override
   String get modesDetails => 'အသေးစိတ်';
 
   @override
-  String get modesBothLine =>
-      'နှစ်ခုစလုံးက မက်ဆေ့ချ်တိုင်းကို အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။ သင့် IP လိပ်စာကို မည်သူ မြင်နိုင်သည်ကသာ ပြောင်းသည်။';
+  String get modesBothLine => 'နှစ်ခုစလုံးက မက်ဆေ့ချ်တိုင်းကို အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။ သင့် IP လိပ်စာကို မည်သူ မြင်နိုင်သည်ကသာ ပြောင်းသည်။';
 
   @override
   String get modesConnectionBridges => 'ချိတ်ဆက်မှုနှင့် တံတားများ';
 
   @override
-  String get modesWhatServersSee =>
-      'ကျွန်ုပ်တို့၏ server များ မြင်နိုင်သည်များ';
+  String get modesWhatServersSee => 'ကျွန်ုပ်တို့၏ server များ မြင်နိုင်သည်များ';
 
   @override
   String get serversTitle => 'အမြန် server များ';
 
   @override
-  String get serversLine =>
-      'မက်ဆေ့ချ်တိုင်း server နှစ်ခုစလုံးသို့ တစ်ပြိုင်နက် သွားသည်။ အရင်တုံ့ပြန်သည့်တစ်ခုက သယ်ဆောင်ပြီး တစ်ခု ရပ်လျှင် ကျန်တစ်ခုက ဆက်လုပ်သည်။';
+  String get serversLine => 'မက်ဆေ့ချ်တိုင်း server နှစ်ခုစလုံးသို့ တစ်ပြိုင်နက် သွားသည်။ အရင်တုံ့ပြန်သည့်တစ်ခုက သယ်ဆောင်ပြီး တစ်ခု ရပ်လျှင် ကျန်တစ်ခုက ဆက်လုပ်သည်။';
 
   @override
   String get serversOne => 'ဆာဗာ 1';
@@ -10792,8 +9914,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get serversBackups => 'အများသုံး ရီလေးများ';
 
   @override
-  String get serversBackupsLine =>
-      'ဆာဗာ 1 ကျနေစဉ် Tor ဖြင့်သာ သုံးသဖြင့် ၎င်းတို့ သင့် IP လိပ်စာကို ဘယ်တော့မှ မမြင်ရပါ။';
+  String get serversBackupsLine => 'ဆာဗာ 1 ကျနေစဉ် Tor ဖြင့်သာ သုံးသဖြင့် ၎င်းတို့ သင့် IP လိပ်စာကို ဘယ်တော့မှ မမြင်ရပါ။';
 
   @override
   String get serversStandingBy => 'အသင့်စောင့်';
@@ -10805,8 +9926,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeMergedTitle => 'ရီလေးနှင့် အမြန် ယခု တစ်ခုတည်း ဖြစ်ပြီ';
 
   @override
-  String get homeMergedLine =>
-      'သင် အမြန်ပေါ်တွင် ရှိသည်။ အရန် server တစ်ခု အမြဲအသင့်ရှိသဖြင့် တစ်ခု ကျသွားလျှင်ပင် ချိတ်ဆက်ထားဆဲ ဖြစ်သည်။ ကျွန်ုပ်တို့၏ server များက သင့် IP လိပ်စာကို မြင်သော်လည်း သင်ပြောသည်ကို ဘယ်တော့မှ မမြင်ရပါ။';
+  String get homeMergedLine => 'သင် အမြန်ပေါ်တွင် ရှိသည်။ အရန် server တစ်ခု အမြဲအသင့်ရှိသဖြင့် တစ်ခု ကျသွားလျှင်ပင် ချိတ်ဆက်ထားဆဲ ဖြစ်သည်။ ကျွန်ုပ်တို့၏ server များက သင့် IP လိပ်စာကို မြင်သော်လည်း သင်ပြောသည်ကို ဘယ်တော့မှ မမြင်ရပါ။';
 
   @override
   String get homeMergedGotIt => 'နားလည်ပြီ';
@@ -10818,8 +9938,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeOursDownTitle => 'ကျွန်ုပ်တို့၏ server များ မတုံ့ပြန်ပါ';
 
   @override
-  String get homeOursDownLine =>
-      'မိနစ်အနည်းငယ်အကြာ Tor ဖြတ်ကျော်သည်နှင့် မက်ဆေ့ချ်များ အများသုံး ရီလေးများမှတစ်ဆင့်လည်း သွားပြီး ကျွန်ုပ်တို့၏ server တစ်ခု တုံ့ပြန်သည်နှင့် ပြန်သွားမည်။';
+  String get homeOursDownLine => 'မိနစ်အနည်းငယ်အကြာ Tor ဖြတ်ကျော်သည်နှင့် မက်ဆေ့ချ်များ အများသုံး ရီလေးများမှတစ်ဆင့်လည်း သွားပြီး ကျွန်ုပ်တို့၏ server တစ်ခု တုံ့ပြန်သည်နှင့် ပြန်သွားမည်။';
 
   @override
   String get homeUsePrivate => 'သီးသန့် သုံးရန်';
@@ -10834,8 +9953,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homeSwitchedToFastRoute => 'အမြန်သို့ ပြောင်းပြီး';
 
   @override
-  String get bridgesBridgeFirstFastSeen =>
-      'ဖြတ်ကျော်နိုင်သော တံတားကို Kryfo ရှာပါစေ။ အမြန်လည်း အလုပ်လုပ်သော်လည်း သင် Kryfo သို့ ချိတ်ဆက်သည်ကို ဤကွန်ရက်က မြင်နိုင်သည်။';
+  String get bridgesBridgeFirstFastSeen => 'ဖြတ်ကျော်နိုင်သော တံတားကို Kryfo ရှာပါစေ။ အမြန်လည်း အလုပ်လုပ်သော်လည်း သင် Kryfo သို့ ချိတ်ဆက်သည်ကို ဤကွန်ရက်က မြင်နိုင်သည်။';
 
   @override
   String get appServersNotAnswering => 'server များ မတုံ့ပြန်ပါ';
@@ -10850,8 +9968,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get seenOurServersCould => 'ကျွန်ုပ်တို့၏ server များ တတ်နိုင်ခဲ့သည်';
 
   @override
-  String get seenIpWhy =>
-      'သီးသန့်တွင် အရာအားလုံး Tor ဖြင့် ထွက်ပြီး ကျွန်ုပ်တို့၏ server များက exit node ကိုသာ မြင်ပြီး သင့်ကို ဘယ်တော့မှ မမြင်ရပါ။ အမြန်တွင် ချိတ်ဆက်မှုသည် ကျွန်ုပ်တို့၏ server နှစ်ခုသို့ တိုက်ရိုက်သွားသည်: သင်ချိတ်ဆက်ထားစဉ် သင့် IP လိပ်စာကို မြင်ပြီး မှတ်တမ်းမထားပါ။ ပထမတစ်ခု ကျနေစဉ် အမြန်က အများသုံး ရီလေးများကိုလည်း Tor ဖြင့်သာ သုံးသည်။';
+  String get seenIpWhy => 'သီးသန့်တွင် အရာအားလုံး Tor ဖြင့် ထွက်ပြီး ကျွန်ုပ်တို့၏ server များက exit node ကိုသာ မြင်ပြီး သင့်ကို ဘယ်တော့မှ မမြင်ရပါ။ အမြန်တွင် ချိတ်ဆက်မှုသည် ကျွန်ုပ်တို့၏ server နှစ်ခုသို့ တိုက်ရိုက်သွားသည်: သင်ချိတ်ဆက်ထားစဉ် သင့် IP လိပ်စာကို မြင်ပြီး မှတ်တမ်းမထားပါ။ ပထမတစ်ခု ကျနေစဉ် အမြန်က အများသုံး ရီလေးများကိုလည်း Tor ဖြင့်သာ သုံးသည်။';
 
   @override
   String get chatAlbumItDisappearsWithNo => 'လူတိုင်းအတွက် ဖျက်မည်။';
@@ -10866,8 +9983,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingNameHeadline => 'လိုလျှင် အများမြင် *@name* တစ်ခု။';
 
   @override
-  String get onboardingNameLine =>
-      'အများမြင် @name ရှိလျှင် လူများ သင့်ကို ရှာနိုင်သည်။\nကျော်လျှင် ပိုကိုယ်ရေးကိုယ်တာ ဖြစ်သည်။\nနောက်မှ ထည့်နိုင်သည်။';
+  String get onboardingNameLine => 'အများမြင် @name ရှိလျှင် လူများ သင့်ကို ရှာနိုင်သည်။\nကျော်လျှင် ပိုကိုယ်ရေးကိုယ်တာ ဖြစ်သည်။\nနောက်မှ ထည့်နိုင်သည်။';
 
   @override
   String get onboardingNameSkip => 'ယခု ကျော်ရန် →';
@@ -10881,8 +9997,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingInviteHeadline => 'ယခု *တစ်ဦးကို ဖိတ်ပါ*။';
 
   @override
-  String get onboardingInviteLead =>
-      'မည်သည့်မက်ဆင်ဂျာတွင်မဆို လင့်ခ်ပို့ပါ။\nKryfo ကို ဖွင့်မည်၊ သို့မဟုတ် ဘယ်မှာရနိုင်သည်ကို ပြမည်။';
+  String get onboardingInviteLead => 'မည်သည့်မက်ဆင်ဂျာတွင်မဆို လင့်ခ်ပို့ပါ။\nKryfo ကို ဖွင့်မည်၊ သို့မဟုတ် ဘယ်မှာရနိုင်သည်ကို ပြမည်။';
 
   @override
   String get onboardingInviteSomeone => 'တစ်ဦးကို ဖိတ်ရန် →';
@@ -10905,12 +10020,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoCropUse => 'ဓာတ်ပုံ သုံးရန်';
 
   @override
-  String get photoCropLabel =>
-      'စက်ဝိုင်းထဲရှိ သင့်ဓာတ်ပုံ။ zoom ရန် ညှပ်ပါ၊ ရွှေ့ရန် ဆွဲပါ';
+  String get photoCropLabel => 'စက်ဝိုင်းထဲရှိ သင့်ဓာတ်ပုံ။ zoom ရန် ညှပ်ပါ၊ ရွှေ့ရန် ဆွဲပါ';
 
   @override
-  String get photoCouldNotUse =>
-      'အခြားဓာတ်ပုံ စမ်းပါ။ ဤဓာတ်ပုံကို မဖတ်နိုင်ပါ။';
+  String get photoCouldNotUse => 'အခြားဓာတ်ပုံ စမ်းပါ။ ဤဓာတ်ပုံကို မဖတ်နိုင်ပါ။';
 
   @override
   String get photoTake => 'ဓာတ်ပုံရိုက်ရန်';
@@ -10931,8 +10044,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoYourPhoto => 'သင့်ဓာတ်ပုံ';
 
   @override
-  String get photoYourPhotoLine =>
-      'သင့်အဆက်အသွယ်များသာ မြင်ရပြီး အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
+  String get photoYourPhotoLine => 'သင့်အဆက်အသွယ်များသာ မြင်ရပြီး အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
 
   @override
   String get photoSetTheirs => 'ဓာတ်ပုံ သတ်မှတ်ရန်';
@@ -10955,8 +10067,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoOnlyHereLine => 'သင်သာ မြင်ရသည်။ ဤဖုန်းပေါ်တွင်သာ ရှိသည်။';
 
   @override
-  String get photoOnlyHereLineDesk =>
-      'သင်သာ မြင်ရသည်။ ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
+  String get photoOnlyHereLineDesk => 'သင်သာ မြင်ရသည်။ ဤကွန်ပျူတာပေါ်တွင်သာ ရှိသည်။';
 
   @override
   String photoOf(Object name) {
@@ -10967,12 +10078,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupPhotoTitle => 'အဖွဲ့ ဓာတ်ပုံ';
 
   @override
-  String get groupPhotoLine =>
-      'အဖွဲ့ရှိ လူတိုင်း မြင်ရပြီး အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
+  String get groupPhotoLine => 'အဖွဲ့ရှိ လူတိုင်း မြင်ရပြီး အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
 
   @override
-  String get historyChatStaysShots =>
-      'ဤချတ်တွင် စခရင်ရှော့ ပိတ်ထားသဖြင့် သင့်ဖုန်းပေါ်တွင် ရှိနေမည်။';
+  String get historyChatStaysShots => 'ဤချတ်တွင် စခရင်ရှော့ ပိတ်ထားသဖြင့် သင့်ဖုန်းပေါ်တွင် ရှိနေမည်။';
 
   @override
   String chatDeviceOlderKryfo(String name) {
@@ -10995,16 +10104,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get linkedClearHereOnly =>
-      'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤကွန်ပျူတာမှသာ ဖျက်မည်။ သင့်ဖုန်းက ဆက်ထားသည်။';
+  String get linkedClearHereOnly => 'ဤနေရာရှိ မက်ဆေ့ချ်တိုင်းကို ဤကွန်ပျူတာမှသာ ဖျက်မည်။ သင့်ဖုန်းက ဆက်ထားသည်။';
 
   @override
-  String get linkedDeleteHereOnly =>
-      'မက်ဆေ့ချ်တိုင်းနှင့် အဆက်အသွယ်ကို ဤကွန်ပျူတာမှသာ ဖယ်မည်။ သင့်ဖုန်းက ချတ်ကို ဆက်ထားသည်။';
+  String get linkedDeleteHereOnly => 'မက်ဆေ့ချ်တိုင်းနှင့် အဆက်အသွယ်ကို ဤကွန်ပျူတာမှသာ ဖယ်မည်။ သင့်ဖုန်းက ချတ်ကို ဆက်ထားသည်။';
 
   @override
-  String get linkedBlockHereOnly =>
-      'သူတို့၏ မက်ဆေ့ချ်များ ဤကွန်ပျူတာသို့ မရောက်တော့ပါ။ သူတို့ကို အသိမပေးပါ။ ထိုနေရာတွင်လည်း ရပ်ရန် သင့်ဖုန်းတွင် ပိတ်ပင်ပါ။';
+  String get linkedBlockHereOnly => 'သူတို့၏ မက်ဆေ့ချ်များ ဤကွန်ပျူတာသို့ မရောက်တော့ပါ။ သူတို့ကို အသိမပေးပါ။ ထိုနေရာတွင်လည်း ရပ်ရန် သင့်ဖုန်းတွင် ပိတ်ပင်ပါ။';
 
   @override
   String get historyCopyTitle => 'ချတ်မှတ်တမ်း';
@@ -11013,15 +10119,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get historyCopyMaking => 'သင့်ချတ်များကို ပြင်ဆင်နေသည်';
 
   @override
-  String get historyCopyMakingLine =>
-      'သင့်ဖုန်းက ကူးရန်အရာများ စုနေသည်။ ခဏနေ စမည်။';
+  String get historyCopyMakingLine => 'သင့်ဖုန်းက ကူးရန်အရာများ စုနေသည်။ ခဏနေ စမည်။';
 
   @override
   String get historyCopyGoing => 'သင့်ချတ်များကို ကူးနေသည်';
 
   @override
-  String get historyCopyGoingLine =>
-      'ပြီးသည်အထိ စက်နှစ်ခုစလုံး အွန်လိုင်းထားပါ။';
+  String get historyCopyGoingLine => 'ပြီးသည်အထိ စက်နှစ်ခုစလုံး အွန်လိုင်းထားပါ။';
 
   @override
   String historyCopySize(Object size) {
@@ -11032,8 +10136,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get historyCopyWaiting => 'အခြားစက်ကို စောင့်နေသည်';
 
   @override
-  String get historyCopyWaitingLine =>
-      'စက်နှစ်ခုစလုံး အွန်လိုင်းဖြစ်လျှင် ကူးခြင်း ကိုယ်တိုင် ဆက်မည်။';
+  String get historyCopyWaitingLine => 'စက်နှစ်ခုစလုံး အွန်လိုင်းဖြစ်လျှင် ကူးခြင်း ကိုယ်တိုင် ဆက်မည်။';
 
   @override
   String get historyCopyPaused => 'ကူးခြင်း ခဏနားနေသည်';
@@ -11051,15 +10154,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get historyCopyRows => 'သင့်အဆက်အသွယ်နှင့် အဖွဲ့များ ရောက်ပြီ';
 
   @override
-  String get historyCopyRowsLine =>
-      'မက်ဆေ့ချ်မပါဘဲ ရောက်ခဲ့သည်။ ယခုမှစ၍ မက်ဆေ့ချ်အသစ်များ စက်ပေါ်တွင် ပေါ်မည်။';
+  String get historyCopyRowsLine => 'မက်ဆေ့ချ်မပါဘဲ ရောက်ခဲ့သည်။ ယခုမှစ၍ မက်ဆေ့ချ်အသစ်များ စက်ပေါ်တွင် ပေါ်မည်။';
 
   @override
   String get historyCopyGaps => 'သင့်ချတ်အများစု ရောက်ပြီ';
 
   @override
-  String get historyCopyGapsLine =>
-      'ဤချတ်များတွင် စက်အသစ်ပေါ်၌ သင့်ဖုန်းထက် နည်းသည်။';
+  String get historyCopyGapsLine => 'ဤချတ်များတွင် စက်အသစ်ပေါ်၌ သင့်ဖုန်းထက် နည်းသည်။';
 
   @override
   String historyCopyGapMessages(Object got, Object want) {
@@ -11073,8 +10174,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String historyCopyLeft(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -11090,8 +10190,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String historyCopyLeftChats(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -11106,8 +10205,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get historyCopyEnded => 'ကူးခြင်း ရပ်သွားပြီ';
 
   @override
-  String get historyCopyEndedLine =>
-      'နောက်ထပ် ဘာမျှ မရောက်တော့ပါ။ မိတ္တူအသစ်အတွက် စက်ကို ပြန်ချိတ်ပါ။';
+  String get historyCopyEndedLine => 'နောက်ထပ် ဘာမျှ မရောက်တော့ပါ။ မိတ္တူအသစ်အတွက် စက်ကို ပြန်ချိတ်ပါ။';
 
   @override
   String get historyCopyFailed => 'ကူးခြင်း မပြီးဆုံးနိုင်ပါ';
@@ -11123,8 +10221,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String a11yPinDigits(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -11138,8 +10235,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String a11yPassChars(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -11197,8 +10293,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String a11yNewMessages(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -11292,15 +10387,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get transferChannel => 'ဖိုင်လွှဲပြောင်းမှုများ';
 
   @override
-  String get transferChannelLine =>
-      'ဖိုင်များ ပို့နေ သို့မဟုတ် ဒေါင်းလုဒ်လုပ်နေစဉ် ပြသည်။ ချတ် သို့မဟုတ် ဖိုင်အမည်ကို ဘယ်တော့မှ မဖော်ပြပါ။';
+  String get transferChannelLine => 'ဖိုင်များ ပို့နေ သို့မဟုတ် ဒေါင်းလုဒ်လုပ်နေစဉ် ပြသည်။ ချတ် သို့မဟုတ် ဖိုင်အမည်ကို ဘယ်တော့မှ မဖော်ပြပါ။';
 
   @override
   String get autoGetTitle => 'အလိုအလျောက် ဒေါင်းလုဒ်';
 
   @override
-  String get autoGetLine =>
-      'ဤနေရာတွင် သတ်မှတ်သည့်အတိုင်း ဖိုင်များ နှိပ်စရာမလိုဘဲ ရောက်မည်။ စောင့်နေသော ဖိုင်သည် ဖိုင် server ပေါ်တွင် အများဆုံး တစ်ပတ် သင့်အတွက် ရှိနေမည်။';
+  String get autoGetLine => 'ဤနေရာတွင် သတ်မှတ်သည့်အတိုင်း ဖိုင်များ နှိပ်စရာမလိုဘဲ ရောက်မည်။ စောင့်နေသော ဖိုင်သည် ဖိုင် server ပေါ်တွင် အများဆုံး တစ်ပတ် သင့်အတွက် ရှိနေမည်။';
 
   @override
   String get autoGetPhotos => 'ဓာတ်ပုံများ';
@@ -11327,45 +10420,37 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsFiles => 'ဖိုင်များ';
 
   @override
-  String get desktopLockAccountBody =>
-      'Kryfo ဤကွန်ပျူတာပေါ်တွင် ထားသမျှ ကုဒ်ဝှက်ထားသည်။ သင့်ကွန်ပျူတာအကောင့်ဖြင့် ပွင့်သည်။';
+  String get desktopLockAccountBody => 'Kryfo ဤကွန်ပျူတာပေါ်တွင် ထားသမျှ ကုဒ်ဝှက်ထားသည်။ သင့်ကွန်ပျူတာအကောင့်ဖြင့် ပွင့်သည်။';
 
   @override
   String get desktopLockAddPassphrase => 'စကားဝှက်စာစု ထည့်ရန်';
 
   @override
-  String get desktopLockWithoutPassphrase =>
-      '၎င်းမရှိလျှင် သင့်ကွန်ပျူတာအကောင့် သုံးသူ မည်သူမဆို Kryfo ကို ဖွင့်နိုင်သည်။';
+  String get desktopLockWithoutPassphrase => '၎င်းမရှိလျှင် သင့်ကွန်ပျူတာအကောင့် သုံးသူ မည်သူမဆို Kryfo ကို ဖွင့်နိုင်သည်။';
 
   @override
-  String get desktopLockKeyringRefused =>
-      'Kryfo သည် ဤကွန်ပျူတာ၏ keyring တွင် ၎င်း၏သော့ကို မထားနိုင်ပါ။ စကားဝှက်စာစု ထည့်ပါ။';
+  String get desktopLockKeyringRefused => 'Kryfo သည် ဤကွန်ပျူတာ၏ keyring တွင် ၎င်း၏သော့ကို မထားနိုင်ပါ။ စကားဝှက်စာစု ထည့်ပါ။';
 
   @override
-  String get desktopKeyMissing =>
-      'ဤကွန်ပျူတာအကောင့်တွင် Kryfo ဒေတာ၏ သော့ မရှိပါ။ Kryfo အရန်က အရာအားလုံးကို ပြန်ယူလာသည်။ Kryfo ၏ဖိုဒါကို ရွှေ့ခဲ့လျှင် ၎င်းလာရာ ကွန်ပျူတာအကောင့်တွင် စကားဝှက်စာစု ထည့်ပြီး ပြန်ကူးပါ။';
+  String get desktopKeyMissing => 'ဤကွန်ပျူတာအကောင့်တွင် Kryfo ဒေတာ၏ သော့ မရှိပါ။ Kryfo အရန်က အရာအားလုံးကို ပြန်ယူလာသည်။ Kryfo ၏ဖိုဒါကို ရွှေ့ခဲ့လျှင် ၎င်းလာရာ ကွန်ပျူတာအကောင့်တွင် စကားဝှက်စာစု ထည့်ပြီး ပြန်ကူးပါ။';
 
   @override
-  String get desktopKeyUnreachable =>
-      'Kryfo သည် ယခု ဤကွန်ပျူတာပေါ်ရှိ ၎င်း၏သော့ထံ မရောက်နိုင်ပါ။ ကွန်ပျူတာက တောင်းလျှင် keyring ကို သော့ဖွင့်ပြီး ထပ်ကြိုးစားပါ။';
+  String get desktopKeyUnreachable => 'Kryfo သည် ယခု ဤကွန်ပျူတာပေါ်ရှိ ၎င်း၏သော့ထံ မရောက်နိုင်ပါ။ ကွန်ပျူတာက တောင်းလျှင် keyring ကို သော့ဖွင့်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
   String get desktopPassRow => 'ဤကွန်ပျူတာ၏ စကားဝှက်စာစု';
 
   @override
-  String get desktopPassWindowsAccount =>
-      'သင့် Windows အကောင့်ဖြင့် သော့ခတ်ထားသည်';
+  String get desktopPassWindowsAccount => 'သင့် Windows အကောင့်ဖြင့် သော့ခတ်ထားသည်';
 
   @override
   String get desktopPassKeyring => 'သင့် keyring ဖြင့် သော့ခတ်ထားသည်';
 
   @override
-  String get desktopPassOffBody =>
-      'Kryfo သည် သင့်ကွန်ပျူတာအကောင့်ဖြင့် ပွင့်သည်။';
+  String get desktopPassOffBody => 'Kryfo သည် သင့်ကွန်ပျူတာအကောင့်ဖြင့် ပွင့်သည်။';
 
   @override
-  String get desktopPassOnBody =>
-      'Kryfo စတင်တိုင်း ဤစကားဝှက်စာစုကို တောင်းသည်။';
+  String get desktopPassOnBody => 'Kryfo စတင်တိုင်း ဤစကားဝှက်စာစုကို တောင်းသည်။';
 
   @override
   String get desktopPassChange => 'စကားဝှက်စာစု ပြောင်းရန်';
@@ -11380,8 +10465,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopPassNew => 'စကားဝှက်စာစု အသစ်';
 
   @override
-  String get desktopPassStays =>
-      'ဤကွန်ပျူတာတွင် Kryfo သုံးနိုင်သော keyring မရှိသဖြင့် စကားဝှက်စာစု ဆက်ရှိနေမည်။';
+  String get desktopPassStays => 'ဤကွန်ပျူတာတွင် Kryfo သုံးနိုင်သော keyring မရှိသဖြင့် စကားဝှက်စာစု ဆက်ရှိနေမည်။';
 
   @override
   String get desktopPassAdded => 'စကားဝှက်စာစု ထည့်ပြီး';
@@ -11393,31 +10477,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get desktopPassChanged => 'စကားဝှက်စာစု ပြောင်းပြီး';
 
   @override
-  String get desktopPassRemoveBody =>
-      'ဖယ်ရန် သင့်စကားဝှက်စာစုကို ရိုက်ပါ။ ထို့နောက် Kryfo သည် သင့်ကွန်ပျူတာအကောင့်ဖြင့် ပွင့်မည်။';
+  String get desktopPassRemoveBody => 'ဖယ်ရန် သင့်စကားဝှက်စာစုကို ရိုက်ပါ။ ထို့နောက် Kryfo သည် သင့်ကွန်ပျူတာအကောင့်ဖြင့် ပွင့်မည်။';
 
   @override
-  String get desktopKeyUnreachableWindows =>
-      'Kryfo သည် ယခု ဤကွန်ပျူတာ၏ လုံခြုံရေး chip ရှိ ၎င်း၏သော့ထံ မရောက်နိုင်ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
+  String get desktopKeyUnreachableWindows => 'Kryfo သည် ယခု ဤကွန်ပျူတာ၏ လုံခြုံရေး chip ရှိ ၎င်း၏သော့ထံ မရောက်နိုင်ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get desktopLockAccountRefused =>
-      'Kryfo သည် ၎င်း၏သော့ကို သင့် Windows အကောင့်နှင့် မထားနိုင်ပါ။ စကားဝှက်စာစု ထည့်ပါ။';
+  String get desktopLockAccountRefused => 'Kryfo သည် ၎င်း၏သော့ကို သင့် Windows အကောင့်နှင့် မထားနိုင်ပါ။ စကားဝှက်စာစု ထည့်ပါ။';
 
   @override
-  String get desktopPassStaysWindows =>
-      'Kryfo သည် ၎င်း၏သော့ကို သင့် Windows အကောင့်နှင့် မထားနိုင်သဖြင့် စကားဝှက်စာစု ဆက်ရှိနေမည်။';
+  String get desktopPassStaysWindows => 'Kryfo သည် ၎င်း၏သော့ကို သင့် Windows အကောင့်နှင့် မထားနိုင်သဖြင့် စကားဝှက်စာစု ဆက်ရှိနေမည်။';
 
   @override
   String get desktopBackupCardTitle => 'ရံဖန်ရံခါ အရန်သိမ်းပါ';
 
   @override
-  String get desktopBackupCardLine =>
-      'တစ်ခုခုဖြစ်လျှင် အရန်က အရာအားလုံးကို ပြန်ယူလာသည်။';
+  String get desktopBackupCardLine => 'တစ်ခုခုဖြစ်လျှင် အရန်က အရာအားလုံးကို ပြန်ယူလာသည်။';
 
   @override
-  String get desktopBackupHint =>
-      'ဤကွန်ပျူတာ ပြန်သတ်မှတ်ခံရလျှင် အရာအားလုံးကို ပြန်ယူလာသည်။';
+  String get desktopBackupHint => 'ဤကွန်ပျူတာ ပြန်သတ်မှတ်ခံရလျှင် အရာအားလုံးကို ပြန်ယူလာသည်။';
 
   @override
   String chatHealRestored(Object name) {
@@ -11481,16 +10559,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingDeskRunTitle => 'Kryfo *ဆက်လည်ပတ်*နေသည်။';
 
   @override
-  String get onboardingDeskRunLead =>
-      'window ပိတ်လျှင် Kryfo သည် tray တွင် စောင့်နေမည်။\nမက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။\nနှစ်ခုစလုံးကို ဆက်တင်များ၊ အသိပေးချက်များတွင် ပြောင်းနိုင်သည်။';
+  String get onboardingDeskRunLead => 'window ပိတ်လျှင် Kryfo သည် tray တွင် စောင့်နေမည်။\nမက်ဆေ့ချ်များ ဆက်ရောက်နေမည်။\nနှစ်ခုစလုံးကို ဆက်တင်များ၊ အသိပေးချက်များတွင် ပြောင်းနိုင်သည်။';
 
   @override
-  String get savedLongPressAnyMessageDesk =>
-      'မည်သည့်မက်ဆေ့ချ်ကိုမဆို right-click နှိပ်ပြီး ဤနေရာတွင် ထားရန် သိမ်းရန် ကိုရွေးပါ။';
+  String get savedLongPressAnyMessageDesk => 'မည်သည့်မက်ဆေ့ချ်ကိုမဆို right-click နှိပ်ပြီး ဤနေရာတွင် ထားရန် သိမ်းရန် ကိုရွေးပါ။';
 
   @override
-  String get chatFailedTapToRetryDesk =>
-      'မအောင်မြင် · ထပ်ကြိုးစားရန် ကလစ်နှိပ်ပါ';
+  String get chatFailedTapToRetryDesk => 'မအောင်မြင် · ထပ်ကြိုးစားရန် ကလစ်နှိပ်ပါ';
 
   @override
   String get groupChatTapToRetryDesk => '! ထပ်ကြိုးစားရန် ကလစ်နှိပ်ပါ';
@@ -11548,8 +10623,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get voiceOnHint => 'အသံမက်ဆေ့ချ်တိုင်းအောက်တွင် ပြသည်';
 
   @override
-  String get voiceOffDeletes =>
-      'ဤအရာကို ပိတ်လျှင် သိမ်းထားသော စာသားများကို ဖျက်မည်။';
+  String get voiceOffDeletes => 'ဤအရာကို ပိတ်လျှင် သိမ်းထားသော စာသားများကို ဖျက်မည်။';
 
   @override
   String get voiceModelTitle => 'စကားပြော model';
@@ -11560,69 +10634,55 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get voiceModelPrivacy =>
-      'Tor ဖြင့် ဒေါင်းလုဒ်လုပ်ပြီး ဤဖုန်းပေါ်တွင် ထားသည်။ သင့်အသံမက်ဆေ့ချ်များ ဘယ်တော့မှ မထွက်ပါ။';
+  String get voiceModelPrivacy => 'Tor ဖြင့် ဒေါင်းလုဒ်လုပ်ပြီး ဤဖုန်းပေါ်တွင် ထားသည်။ သင့်အသံမက်ဆေ့ချ်များ ဘယ်တော့မှ မထွက်ပါ။';
 
   @override
-  String get voiceModelPrivacyDesk =>
-      'Tor ဖြင့် ဒေါင်းလုဒ်လုပ်ပြီး ဤကွန်ပျူတာပေါ်တွင် ထားသည်။ သင့်အသံမက်ဆေ့ချ်များ ဘယ်တော့မှ မထွက်ပါ။';
+  String get voiceModelPrivacyDesk => 'Tor ဖြင့် ဒေါင်းလုဒ်လုပ်ပြီး ဤကွန်ပျူတာပေါ်တွင် ထားသည်။ သင့်အသံမက်ဆေ့ချ်များ ဘယ်တော့မှ မထွက်ပါ။';
 
   @override
-  String get voiceModelFailNoTor =>
-      'Tor မချိတ်ဆက်ရသေးပါ။ model ကို Tor ဖြင့်သာ ဒေါင်းလုဒ်လုပ်သဖြင့် ချိတ်ဆက်ပြီးမှ ထပ်ကြိုးစားပါ။';
+  String get voiceModelFailNoTor => 'Tor မချိတ်ဆက်ရသေးပါ။ model ကို Tor ဖြင့်သာ ဒေါင်းလုဒ်လုပ်သဖြင့် ချိတ်ဆက်ပြီးမှ ထပ်ကြိုးစားပါ။';
 
   @override
   String get voiceModelRemoveTitle => 'စကားပြော model ကို ဖယ်မလား?';
 
   @override
-  String get voiceModelRemoveLine =>
-      'ပြုလုပ်ပြီးသား စာသားများ ကျန်မည်။ အသစ်များအတွက် model ထပ်လိုမည်။';
+  String get voiceModelRemoveLine => 'ပြုလုပ်ပြီးသား စာသားများ ကျန်မည်။ အသစ်များအတွက် model ထပ်လိုမည်။';
 
   @override
-  String get voiceKeptNote =>
-      'စာသားများကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
+  String get voiceKeptNote => 'စာသားများကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
 
   @override
-  String get voiceKeptNoteDesk =>
-      'စာသားများကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
+  String get voiceKeptNoteDesk => 'စာသားများကို ၎င်းတို့၏ချတ်နှင့်အတူ ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်၍ ထားပြီး ချတ်နှင့်အတူ ဖျက်သည်။';
 
   @override
   String get voiceNotNow => 'ယခု မဟုတ်ပါ';
 
   @override
-  String get linkCheckWaitLine =>
-      'ဤကွန်ပျူတာ ချိတ်ထားကြောင်း အတည်ပြုသည်အထိ ပို့ခြင်း စောင့်နေမည်။';
+  String get linkCheckWaitLine => 'ဤကွန်ပျူတာ ချိတ်ထားကြောင်း အတည်ပြုသည်အထိ ပို့ခြင်း စောင့်နေမည်။';
 
   @override
   String get unlinkedTitle => 'ဤစက်၏ ချိတ်ဆက်မှု ဖြုတ်ပြီ';
 
   @override
-  String get unlinkedRemovedLine =>
-      'သင့်ဖုန်းက ၎င်းကို သင့်အကောင့်မှ ဖယ်လိုက်သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
+  String get unlinkedRemovedLine => 'သင့်ဖုန်းက ၎င်းကို သင့်အကောင့်မှ ဖယ်လိုက်သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
 
   @override
-  String get unlinkedUnusedLine =>
-      '30 ရက် မဖွင့်ခဲ့သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
+  String get unlinkedUnusedLine => '30 ရက် မဖွင့်ခဲ့သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
 
   @override
-  String get unlinkedSilentLine =>
-      '30 ရက် သင့်ဖုန်းထံမှ ဘာမျှ မကြားခဲ့သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
+  String get unlinkedSilentLine => '30 ရက် သင့်ဖုန်းထံမှ ဘာမျှ မကြားခဲ့သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
 
   @override
-  String get unlinkedClockLine =>
-      '၎င်း၏နာရီကို နောက်ပြန်ဆုတ်ထားသဖြင့် သင့်ချတ်များ ဘေးကင်းစေရန် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
+  String get unlinkedClockLine => '၎င်း၏နာရီကို နောက်ပြန်ဆုတ်ထားသဖြင့် သင့်ချတ်များ ဘေးကင်းစေရန် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
 
   @override
-  String get unlinkedBrokenLine =>
-      'နောက်ဆုံး ဘယ်အချိန်ဖွင့်ခဲ့သည်ကို Kryfo မသိနိုင်သဖြင့် သင့်ချတ်များ ဘေးကင်းစေရန် ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
+  String get unlinkedBrokenLine => 'နောက်ဆုံး ဘယ်အချိန်ဖွင့်ခဲ့သည်ကို Kryfo မသိနိုင်သဖြင့် သင့်ချတ်များ ဘေးကင်းစေရန် ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
 
   @override
-  String get unlinkedSelfLine =>
-      'သင် ချိတ်ဆက်မှု ဖြုတ်ခဲ့သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
+  String get unlinkedSelfLine => 'သင် ချိတ်ဆက်မှု ဖြုတ်ခဲ့သဖြင့် Kryfo က ဤနေရာတွင် ထားသမျှကို ဖျက်လိုက်သည်။';
 
   @override
-  String get unlinkedAgainLine =>
-      'သင့်ဖုန်းက သင့်ချတ်များကို ဆက်ထားသည်။ ဤနေရာတွင် Kryfo ကို ပြန်သုံးရန် ဤစက်ကို သင့်ဖုန်းနှင့် ချိတ်ပါ။';
+  String get unlinkedAgainLine => 'သင့်ဖုန်းက သင့်ချတ်များကို ဆက်ထားသည်။ ဤနေရာတွင် Kryfo ကို ပြန်သုံးရန် ဤစက်ကို သင့်ဖုန်းနှင့် ချိတ်ပါ။';
 
   @override
   String get unlinkedClose => 'Kryfo ပိတ်ရန်';
@@ -11634,8 +10694,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesLeaveTitle => 'ဤစက်၏ ချိတ်ဆက်မှုကို ဖြုတ်မလား?';
 
   @override
-  String get devicesLeaveLine =>
-      'Kryfo က သင့်ဖုန်းကို ပြောပြီး ဤနေရာတွင် ထားသမျှကို ဖျက်မည်။ သင့်ဖုန်းက သင့်ချတ်များကို ဆက်ထားသည်။';
+  String get devicesLeaveLine => 'Kryfo က သင့်ဖုန်းကို ပြောပြီး ဤနေရာတွင် ထားသမျှကို ဖျက်မည်။ သင့်ဖုန်းက သင့်ချတ်များကို ဆက်ထားသည်။';
 
   @override
   String get devicesLeaveYes => 'ဖြုတ်ပြီး ဖျက်ရန်';
@@ -11662,15 +10721,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get devicesChangedNotice => 'သင့်စက်များ ပြောင်းသွားသည်';
 
   @override
-  String get devicesChangedLine =>
-      'ဘာပြောင်းသည်ကို ကြည့်ရန် ချိတ်ထားသော စက်များကို ဖွင့်ပါ။';
+  String get devicesChangedLine => 'ဘာပြောင်းသည်ကို ကြည့်ရန် ချိတ်ထားသော စက်များကို ဖွင့်ပါ။';
 
   @override
   String get devicesUnknownNotice => 'အခြားနေရာတွင် စက် ချိတ်ခဲ့သည်';
 
   @override
-  String get devicesUnknownLine =>
-      'Kryfo ၏ အခြားမိတ္တူတစ်ခုက သင့်အကောင့်နှင့် စက်တစ်ခု ချိတ်ခဲ့သည်။ ဤဖုန်းက ၎င်းကို သင့်စာရင်းမှ ဖယ်လိုက်သည်။';
+  String get devicesUnknownLine => 'Kryfo ၏ အခြားမိတ္တူတစ်ခုက သင့်အကောင့်နှင့် စက်တစ်ခု ချိတ်ခဲ့သည်။ ဤဖုန်းက ၎င်းကို သင့်စာရင်းမှ ဖယ်လိုက်သည်။';
 
   @override
   String get albumPrevious => 'ယခင်';
@@ -11679,12 +10736,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get albumNext => 'နောက်';
 
   @override
-  String get notesHoldHintDesk =>
-      'ကူးယူရန် သို့မဟုတ် ဖျက်ရန် မှတ်စုကို right-click နှိပ်ပါ။';
+  String get notesHoldHintDesk => 'ကူးယူရန် သို့မဟုတ် ဖျက်ရန် မှတ်စုကို right-click နှိပ်ပါ။';
 
   @override
-  String get pinsNothingPinnedHereYetDesk =>
-      'ဤနေရာတွင် ပင်ထိုးထားသည် မရှိသေးပါ။ မက်ဆေ့ချ်ကို right-click နှိပ်ပြီး ပင်ထိုးရန် ရွေးလျှင် ချတ်ထဲရှိ လူတိုင်းအတွက် ဤနေရာတွင် ရှိနေမည်။';
+  String get pinsNothingPinnedHereYetDesk => 'ဤနေရာတွင် ပင်ထိုးထားသည် မရှိသေးပါ။ မက်ဆေ့ချ်ကို right-click နှိပ်ပြီး ပင်ထိုးရန် ရွေးလျှင် ချတ်ထဲရှိ လူတိုင်းအတွက် ဤနေရာတွင် ရှိနေမည်။';
 
   @override
   String get chatGalleryDesk => 'ပုံများ';
@@ -11711,8 +10766,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notificationsDeskSoundSystem => 'စနစ် အသံ';
 
   @override
-  String get notificationsPlaySoundHint =>
-      'ဤကွန်ပျူတာပေါ်ရှိ အသိပေးချက်တိုင်းနှင့်';
+  String get notificationsPlaySoundHint => 'ဤကွန်ပျူတာပေါ်ရှိ အသိပေးချက်တိုင်းနှင့်';
 
   @override
   String bridgesShareBridgeN(String n) {
@@ -11723,8 +10777,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesShareThisBridge => 'ဤတံတားကို မျှဝေရန်';
 
   @override
-  String get bridgesShareItPrivately =>
-      'သင်ယုံကြည်သူများနှင့် သီးသန့် မျှဝေပါ။ အများမြင် စာမျက်နှာများနှင့် ဝေးဝေးထားသော တံတားက ပိုကြာကြာ အလုပ်လုပ်သည်။';
+  String get bridgesShareItPrivately => 'သင်ယုံကြည်သူများနှင့် သီးသန့် မျှဝေပါ။ အများမြင် စာမျက်နှာများနှင့် ဝေးဝေးထားသော တံတားက ပိုကြာကြာ အလုပ်လုပ်သည်။';
 
   @override
   String get bridgesCopyBridge => 'တံတား ကူးယူရန်';
@@ -11736,12 +10789,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get bridgesSendBridgeTo => 'တံတားကို ပို့ရန်';
 
   @override
-  String get linkedAddOnPhone =>
-      'လူများကို သင့်ဖုန်းတွင် ထည့်ပါ။ ဤနေရာတွင်လည်း ပေါ်မည်။';
+  String get linkedAddOnPhone => 'လူများကို သင့်ဖုန်းတွင် ထည့်ပါ။ ဤနေရာတွင်လည်း ပေါ်မည်။';
 
   @override
-  String get linkedGroupOnPhone =>
-      'အဖွဲ့များကို သင့်ဖုန်းတွင် ဖန်တီးပါ။ ဤနေရာတွင်လည်း ပေါ်မည်။';
+  String get linkedGroupOnPhone => 'အဖွဲ့များကို သင့်ဖုန်းတွင် ဖန်တီးပါ။ ဤနေရာတွင်လည်း ပေါ်မည်။';
 
   @override
   String get linkedLinkOnPhone => 'ဤလင့်ခ်ကို သင့်ဖုန်းတွင် ဖွင့်ပါ။';
@@ -11750,8 +10801,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get linkedDoOnPhone => 'ဤအရာကို သင့်ဖုန်းတွင် လုပ်ပါ။';
 
   @override
-  String get linkedAskSent =>
-      'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက ထည့်ပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+  String get linkedAskSent => 'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက ထည့်ပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
 
   @override
   String linkedAskAdded(String name) {
@@ -11765,8 +10815,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get tipsHeadline => 'Kryfo ကို *လူတိုင်းအတွက် အခမဲ့* ထားရန်';
 
   @override
-  String get tipsLine =>
-      'ကြော်ငြာမရှိ၊ ရင်းနှီးမြှုပ်နှံသူမရှိ၊ အကောင့်မရှိ။ tip တစ်ခုက server များနှင့် Kryfo ပေါ်ရှိ လုပ်ငန်းအတွက် ကူညီသည်။';
+  String get tipsLine => 'ကြော်ငြာမရှိ၊ ရင်းနှီးမြှုပ်နှံသူမရှိ၊ အကောင့်မရှိ။ tip တစ်ခုက server များနှင့် Kryfo ပေါ်ရှိ လုပ်ငန်းအတွက် ကူညီသည်။';
 
   @override
   String get tipsLeave => 'tip ပေးရန်';
@@ -11778,32 +10827,31 @@ class AppLocalizationsMy extends AppLocalizations {
   String get tipsAsking => 'Google Play ကို ဈေးနှုန်းများ မေးနေသည်';
 
   @override
-  String get tipsBadgeOnly =>
-      'tip က သင့်ကို ထောက်ခံသူ တံဆိပ်ပေးပြီး အခြားဘာမျှ မပေးပါ။ Kryfo ရှိ အရာအားလုံး တံဆိပ်ရှိရှိ မရှိရှိ လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။';
+  String get tipsBadgeOnly => 'tip က သင့်ကို ထောက်ခံသူ တံဆိပ်ပေးပြီး အခြားဘာမျှ မပေးပါ။ Kryfo ရှိ အရာအားလုံး တံဆိပ်ရှိရှိ မရှိရှိ လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။';
 
   @override
-  String get tipsThroughPlay =>
-      'ငွေပေးချေမှုကို Google Play ဖြင့် ပြုလုပ်သည်။ ကျွန်ုပ်တို့ သင့်ကတ်အသေးစိတ် သို့မဟုတ် အမည်ကို ဘယ်တော့မှ မမြင်ရပါ။';
+  String get tipsThroughPlay => 'ငွေပေးချေမှုကို Google Play ဖြင့် ပြုလုပ်သည်။ ကျွန်ုပ်တို့ သင့်ကတ်အသေးစိတ် သို့မဟုတ် အမည်ကို ဘယ်တော့မှ မမြင်ရပါ။';
 
   @override
-  String get tipsBadgeStays =>
-      'တံဆိပ်သည် ဤဖုန်းပေါ်တွင် ရှိသည်။ ကျွန်ုပ် တွင် ၎င်းကို ပြမပြနှင့် သင့်အဆက်အသွယ်များ မြင်မမြင် သင်ရွေးသည်။';
+  String get tipsBadgeStays => 'တံဆိပ်သည် ဤဖုန်းပေါ်တွင် ရှိသည်။ ကျွန်ုပ် တွင် ၎င်းကို ပြမပြနှင့် သင့်အဆက်အသွယ်များ မြင်မမြင် သင်ရွေးသည်။';
 
   @override
   String get tipsRestore => 'ကျွန်ုပ်၏တံဆိပ် ပြန်ယူရန်';
 
   @override
-  String get tipsRestoreLine =>
-      'ယခင်က tip ပေးခဲ့ဖူးလား? Google အကောင့်အတူတူဖြင့် ဝင်ထားသော မည်သည့်ဖုန်းတွင်မဆို သင့်တံဆိပ် ပြန်ရမည်။';
+  String get tipsRestoreLine => 'ယခင်က tip ပေးခဲ့ဖူးလား? Google အကောင့်အတူတူဖြင့် ဝင်ထားသော မည်သည့်ဖုန်းတွင်မဆို သင့်တံဆိပ် ပြန်ရမည်။';
 
   @override
   String tipsRestored(String tier) {
-    String _temp0 = intl.Intl.selectLogic(tier, {
-      'supporter': 'သင့်ထောက်ခံသူ တံဆိပ် ပြန်ရပြီ',
-      'patron': 'သင့်ပံ့ပိုးသူ တံဆိပ် ပြန်ရပြီ',
-      'guardian': 'သင့်စောင့်ရှောက်သူ တံဆိပ် ပြန်ရပြီ',
-      'other': 'သင့်ထောက်ခံသူ တံဆိပ် ပြန်ရပြီ',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      tier,
+      {
+        'supporter': 'သင့်ထောက်ခံသူ တံဆိပ် ပြန်ရပြီ',
+        'patron': 'သင့်ပံ့ပိုးသူ တံဆိပ် ပြန်ရပြီ',
+        'guardian': 'သင့်စောင့်ရှောက်သူ တံဆိပ် ပြန်ရပြီ',
+        'other': 'သင့်ထောက်ခံသူ တံဆိပ် ပြန်ရပြီ',
+      },
+    );
     return '$_temp0';
   }
 
@@ -11811,50 +10859,45 @@ class AppLocalizationsMy extends AppLocalizations {
   String get tipsNothingToRestore => 'ဤ Google အကောင့်တွင် tip မရှိသေးပါ';
 
   @override
-  String get tipsUnavailable =>
-      'tip များကို Google Play ဖြင့် ပေးသည်။ ဤဖုန်းတွင် Google Play အလုပ်လုပ်သည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+  String get tipsUnavailable => 'tip များကို Google Play ဖြင့် ပေးသည်။ ဤဖုန်းတွင် Google Play အလုပ်လုပ်သည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
 
   @override
   String get tipsSoon => 'tip များ မကြာမီ ဤနေရာတွင် ဖွင့်မည်။';
 
   @override
-  String get tipsPending =>
-      'Google Play သည် သင့်ငွေပေးချေမှုကို ပြီးဆုံးအောင် လုပ်နေဆဲ။ ပြီးသည်နှင့် သင့်တံဆိပ် ရောက်မည်။';
+  String get tipsPending => 'Google Play သည် သင့်ငွေပေးချေမှုကို ပြီးဆုံးအောင် လုပ်နေဆဲ။ ပြီးသည်နှင့် သင့်တံဆိပ် ရောက်မည်။';
 
   @override
-  String get tipsFailed =>
-      'Google Play က ငွေပေးချေမှုကို မပြီးဆုံးခဲ့ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
+  String get tipsFailed => 'Google Play က ငွေပေးချေမှုကို မပြီးဆုံးခဲ့ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
   String get tipsThanks => 'ကျေးဇူးတင်ပါသည်';
 
   @override
   String tipsGranted(String tier) {
-    String _temp0 = intl.Intl.selectLogic(tier, {
-      'supporter':
-          'ယခု သင့်တွင် ထောက်ခံသူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
-      'patron':
-          'ယခု သင့်တွင် ပံ့ပိုးသူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
-      'guardian':
-          'ယခု သင့်တွင် စောင့်ရှောက်သူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
-      'other':
-          'ယခု သင့်တွင် ထောက်ခံသူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      tier,
+      {
+        'supporter': 'ယခု သင့်တွင် ထောက်ခံသူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
+        'patron': 'ယခု သင့်တွင် ပံ့ပိုးသူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
+        'guardian': 'ယခု သင့်တွင် စောင့်ရှောက်သူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
+        'other': 'ယခု သင့်တွင် ထောက်ခံသူ တံဆိပ် ရှိပြီ။ အခြားဘာမျှ မဖွင့်ပေးပါ: Kryfo ရှိ အရာအားလုံး လူတိုင်းအတွက် အခမဲ့ ဖြစ်နေမည်။',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String tipsKept(String tier) {
-    String _temp0 = intl.Intl.selectLogic(tier, {
-      'supporter':
-          'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော ထောက်ခံသူ ဆက်ရှိနေမည်။',
-      'patron':
-          'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော ပံ့ပိုးသူ ဆက်ရှိနေမည်။',
-      'guardian':
-          'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော စောင့်ရှောက်သူ ဆက်ရှိနေမည်။',
-      'other':
-          'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော ထောက်ခံသူ ဆက်ရှိနေမည်။',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      tier,
+      {
+        'supporter': 'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော ထောက်ခံသူ ဆက်ရှိနေမည်။',
+        'patron': 'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော ပံ့ပိုးသူ ဆက်ရှိနေမည်။',
+        'guardian': 'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော စောင့်ရှောက်သူ ဆက်ရှိနေမည်။',
+        'other': 'tip အတွက် ကျေးဇူးတင်ပါသည်။ သင့်အမြင့်ဆုံး တံဆိပ်ဖြစ်သော ထောက်ခံသူ ဆက်ရှိနေမည်။',
+      },
+    );
     return '$_temp0';
   }
 
@@ -11883,19 +10926,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notesOnAllDevices => 'သင့်စက်အားလုံးတွင်';
 
   @override
-  String get notesKeepAnything =>
-      'စကားလုံး၊ ဓာတ်ပုံနှင့် ဖိုင်များကို ဤနေရာတွင် ထားပါ။ သင့်စက်အားလုံးတွင် ပေါ်သည်။';
+  String get notesKeepAnything => 'စကားလုံး၊ ဓာတ်ပုံနှင့် ဖိုင်များကို ဤနေရာတွင် ထားပါ။ သင့်စက်အားလုံးတွင် ပေါ်သည်။';
 
   @override
   String get notesGoneEverywhere => 'သင့်စက်အားလုံးမှ အပြီးပျောက်မည်။';
 
   @override
-  String get notesDeleteAllEverywhere =>
-      'မှတ်စုတိုင်း သင့်စက်အားလုံးမှ အပြီးပျောက်မည်။';
+  String get notesDeleteAllEverywhere => 'မှတ်စုတိုင်း သင့်စက်အားလုံးမှ အပြီးပျောက်မည်။';
 
   @override
-  String get notesDeleteAllHereOnly =>
-      'မှတ်စုတိုင်း ဤစက်မှသာ ပျောက်မည်။ သင့်ဖုန်းက ဆက်ထားသည်။';
+  String get notesDeleteAllHereOnly => 'မှတ်စုတိုင်း ဤစက်မှသာ ပျောက်မည်။ သင့်ဖုန်းက ဆက်ထားသည်။';
 
   @override
   String get notesAddItem => 'ဓာတ်ပုံ သို့မဟုတ် ဖိုင် ထည့်ရန်';
@@ -11904,8 +10944,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notesVoiceNotKept => 'သင့်အသံမှတ်စုကို မသိမ်းနိုင်ပါ';
 
   @override
-  String get handleOlderKryfo =>
-      'သူတို့ Kryfo ဗားရှင်းဟောင်း သုံးသည်။ အပ်ဒိတ်လုပ်ရန် ပြောပြီးမှ ထည့်ပါ။';
+  String get handleOlderKryfo => 'သူတို့ Kryfo ဗားရှင်းဟောင်း သုံးသည်။ အပ်ဒိတ်လုပ်ရန် ပြောပြီးမှ ထည့်ပါ။';
 
   @override
   String groupMemberNeedsUpdate(Object name) {
@@ -11913,12 +10952,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get groupMembersNeedUpdate =>
-      'အဖွဲ့ဝင်အချို့ Kryfo ဗားရှင်းဟောင်း သုံးသည်။ ဤနေရာမှ မက်ဆေ့ချ်များ ရရန် အပ်ဒိတ်လုပ်ရမည်။';
+  String get groupMembersNeedUpdate => 'အဖွဲ့ဝင်အချို့ Kryfo ဗားရှင်းဟောင်း သုံးသည်။ ဤနေရာမှ မက်ဆေ့ချ်များ ရရန် အပ်ဒိတ်လုပ်ရမည်။';
 
   @override
-  String get onboardingAlwaysOnNotice =>
-      'Kryfo ပိတ်ထားစဉ် မက်ဆေ့ချ်များ ရောက်စေရန် Android က ဆက်ရှိနေမည့် အသံမဲ့ အသိပေးချက်တစ်ခု လိုသည်။';
+  String get onboardingAlwaysOnNotice => 'Kryfo ပိတ်ထားစဉ် မက်ဆေ့ချ်များ ရောက်စေရန် Android က ဆက်ရှိနေမည့် အသံမဲ့ အသိပေးချက်တစ်ခု လိုသည်။';
 
   @override
   String get toolsSendToAChat => 'ချတ်သို့ ပို့ရန်';
@@ -11930,12 +10967,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get toolsLockThisFile => 'ဤဖိုင်ကို သော့ခတ်ရန်';
 
   @override
-  String get toolsLockThisFileLine =>
-      'Kryfo က စကားဝှက်ဖြင့် သော့ခတ်နိုင်သဖြင့် ၎င်းကိုသိသူသာ ဖွင့်နိုင်မည်။';
+  String get toolsLockThisFileLine => 'Kryfo က စကားဝှက်ဖြင့် သော့ခတ်နိုင်သဖြင့် ၎င်းကိုသိသူသာ ဖွင့်နိုင်မည်။';
 
   @override
-  String get toolsDropHere =>
-      'ကိရိယာတစ်ခုတွင် ဖွင့်ရန် ဖိုင်ကို ဤနေရာတွင် ချပါ';
+  String get toolsDropHere => 'ကိရိယာတစ်ခုတွင် ဖွင့်ရန် ဖိုင်ကို ဤနေရာတွင် ချပါ';
 
   @override
   String get toolsCopyPicture => 'ပုံ ကူးယူရန်';
@@ -11950,8 +10985,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cleanNotYetHere => 'ဤပုံကို ဤနေရာတွင် မသန့်စင်နိုင်သေးပါ';
 
   @override
-  String get cleanNotYetHereLine =>
-      'လာမည့်အပ်ဒိတ်တွင် ဤကဲ့သို့ ပုံများကို ကွန်ပျူတာပေါ်တွင် သန့်စင်နိုင်မည်။ သင့်ပုံ ယခင်အတိုင်း ရှိသည်။';
+  String get cleanNotYetHereLine => 'လာမည့်အပ်ဒိတ်တွင် ဤကဲ့သို့ ပုံများကို ကွန်ပျူတာပေါ်တွင် သန့်စင်နိုင်မည်။ သင့်ပုံ ယခင်အတိုင်း ရှိသည်။';
 
   @override
   String get deskLinkRowHint => 'သင့်ဖုန်းပေါ်ရှိ Kryfo ကို ဤနေရာတွင် သုံးရန်';
@@ -11960,69 +10994,58 @@ class AppLocalizationsMy extends AppLocalizations {
   String get deskLinkHead => 'သင့်ဖုန်း၏ Kryfo ကို ဤနေရာတွင် သုံးရန်';
 
   @override
-  String get deskLinkLine =>
-      'ထို့နောက် ဤကွန်ပျူတာက သင့်ဖုန်းပေါ်ရှိ ချတ်များနှင့် အဆက်အသွယ်များကို ပြပြီး သင့်အဖြစ် ပို့မည်။';
+  String get deskLinkLine => 'ထို့နောက် ဤကွန်ပျူတာက သင့်ဖုန်းပေါ်ရှိ ချတ်များနှင့် အဆက်အသွယ်များကို ပြပြီး သင့်အဖြစ် ပို့မည်။';
 
   @override
   String get deskLinkGoesTitle => 'ပထမဦးစွာ ဤကွန်ပျူတာကို ဖျက်မည်';
 
   @override
-  String get deskLinkGoesLine =>
-      'ဤကွန်ပျူတာ၏ ကိုယ်ပိုင်အမှတ်အသား၊ ချတ်များနှင့် အဆက်အသွယ်များကို ဖယ်မည်။ ဝှက်ထားသော ချတ်များ၊ အယောင်ဆောင်နှင့် ကိုယ့်အတွက် မှတ်စုလည်း ပျောက်မည်။ သင့်ကိုယ်ပိုင် ဖိုဒါများတွင် သိမ်းထားသော ဖိုင်များ ကျန်မည်။';
+  String get deskLinkGoesLine => 'ဤကွန်ပျူတာ၏ ကိုယ်ပိုင်အမှတ်အသား၊ ချတ်များနှင့် အဆက်အသွယ်များကို ဖယ်မည်။ ဝှက်ထားသော ချတ်များ၊ အယောင်ဆောင်နှင့် ကိုယ့်အတွက် မှတ်စုလည်း ပျောက်မည်။ သင့်ကိုယ်ပိုင် ဖိုဒါများတွင် သိမ်းထားသော ဖိုင်များ ကျန်မည်။';
 
   @override
   String get deskLinkBackupRow => 'အရင် အရန်သိမ်းရန်';
 
   @override
-  String get deskLinkBackupHint =>
-      'ဤကွန်ပျူတာ၏ ချတ်များကို အက္ခရာ 12 လုံး သို့မဟုတ် ပိုသော စကားဝှက်စာစုအောက်ရှိ ဖိုင်တစ်ခုတွင် ထားသည်';
+  String get deskLinkBackupHint => 'ဤကွန်ပျူတာ၏ ချတ်များကို အက္ခရာ 12 လုံး သို့မဟုတ် ပိုသော စကားဝှက်စာစုအောက်ရှိ ဖိုင်တစ်ခုတွင် ထားသည်';
 
   @override
-  String get deskLinkConfirmLine =>
-      'ဤကွန်ပျူတာ၏ ကိုယ်ပိုင်အမှတ်အသားနှင့် ချတ်များကို ဖျက်မည်။ ထို့နောက် Kryfo သည် စကင်ဖတ်ရန် ကုဒ်နှင့်အတူ ပြန်ပွင့်မည်။';
+  String get deskLinkConfirmLine => 'ဤကွန်ပျူတာ၏ ကိုယ်ပိုင်အမှတ်အသားနှင့် ချတ်များကို ဖျက်မည်။ ထို့နောက် Kryfo သည် စကင်ဖတ်ရန် ကုဒ်နှင့်အတူ ပြန်ပွင့်မည်။';
 
   @override
   String get deskLinkConfirmYes => 'ဖျက်ပြီး ချိတ်ရန်';
 
   @override
-  String get deskLinkReplace =>
-      'ဤကွန်ပျူတာ၏ ကိုယ်ပိုင်အမှတ်အသားကို အစားထိုးရန်';
+  String get deskLinkReplace => 'ဤကွန်ပျူတာ၏ ကိုယ်ပိုင်အမှတ်အသားကို အစားထိုးရန်';
 
   @override
   String get deskLinkErasing => 'ဤကွန်ပျူတာကို ဖျက်နေသည်';
 
   @override
-  String get deskLinkErasingLine =>
-      'Kryfo သည် စကင်ဖတ်ရန် ကုဒ်နှင့်အတူ ခဏနေ ပြန်ပွင့်မည်။';
+  String get deskLinkErasingLine => 'Kryfo သည် စကင်ဖတ်ရန် ကုဒ်နှင့်အတူ ခဏနေ ပြန်ပွင့်မည်။';
 
   @override
-  String get deskLinkNotStarted =>
-      'ချိတ်ခြင်း မစတင်နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။';
+  String get deskLinkNotStarted => 'ချိတ်ခြင်း မစတင်နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။';
 
   @override
   String get settingsLinkedToYourPhone => 'သင့်ဖုန်းနှင့် ချိတ်ထားသည်';
 
   @override
-  String get settingsLinkedPhoneHint =>
-      'အရန်နှင့် ဖိတ်ကြားချက်များ ဖုန်းပေါ်တွင် ရှိနေမည်';
+  String get settingsLinkedPhoneHint => 'အရန်နှင့် ဖိတ်ကြားချက်များ ဖုန်းပေါ်တွင် ရှိနေမည်';
 
   @override
   String get settingsUnlinkComputer => 'ဤကွန်ပျူတာ၏ ချိတ်ဆက်မှု ဖြုတ်ရန်';
 
   @override
-  String get settingsUnlinkComputerTitle =>
-      'ဤကွန်ပျူတာ၏ ချိတ်ဆက်မှုကို ဖြုတ်မလား?';
+  String get settingsUnlinkComputerTitle => 'ဤကွန်ပျူတာ၏ ချိတ်ဆက်မှုကို ဖြုတ်မလား?';
 
   @override
-  String get settingsUnlinkComputerLine =>
-      'ဤကွန်ပျူတာပေါ်ရှိ ချတ်များကို ဖယ်မည်။ သင့်ဖုန်းက အရာအားလုံးကို ဆက်ထားသည်။';
+  String get settingsUnlinkComputerLine => 'ဤကွန်ပျူတာပေါ်ရှိ ချတ်များကို ဖယ်မည်။ သင့်ဖုန်းက အရာအားလုံးကို ဆက်ထားသည်။';
 
   @override
   String get metaReaderColourProfileName => 'အရောင် profile အမည်';
 
   @override
-  String get cleanPixelMarksStay =>
-      'pixel များအတွင်း ဝှက်ထားသော အမှတ်အသားများ (ပုံထုတ်ကိရိယာများ ဝှက်ထားသော watermark ကဲ့သို့) နှင့် ပုံတွင် မြင်ရသမျှ ယခုအတိုင်း ကျန်မည်။';
+  String get cleanPixelMarksStay => 'pixel များအတွင်း ဝှက်ထားသော အမှတ်အသားများ (ပုံထုတ်ကိရိယာများ ဝှက်ထားသော watermark ကဲ့သို့) နှင့် ပုံတွင် မြင်ရသမျှ ယခုအတိုင်း ကျန်မည်။';
 
   @override
   String translateOfferDownload(Object language, Object size) {
@@ -12045,12 +11068,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get translateWaitsWifi =>
-      'Wi-Fi ကို စောင့်နေသည်။ ဤဖုန်း Wi-Fi ပေါ်ရောက်သည်နှင့် ဒေါင်းလုဒ် ကိုယ်တိုင် စမည်။';
+  String get translateWaitsWifi => 'Wi-Fi ကို စောင့်နေသည်။ ဤဖုန်း Wi-Fi ပေါ်ရောက်သည်နှင့် ဒေါင်းလုဒ် ကိုယ်တိုင် စမည်။';
 
   @override
-  String get translateWaitsWifiDesk =>
-      'Wi-Fi ကို စောင့်နေသည်။ ဤကွန်ပျူတာ Wi-Fi ပေါ်ရောက်သည်နှင့် ဒေါင်းလုဒ် ကိုယ်တိုင် စမည်။';
+  String get translateWaitsWifiDesk => 'Wi-Fi ကို စောင့်နေသည်။ ဤကွန်ပျူတာ Wi-Fi ပေါ်ရောက်သည်နှင့် ဒေါင်းလုဒ် ကိုယ်တိုင် စမည်။';
 
   @override
   String get translateWaitsWifiShort => 'Wi-Fi ကို စောင့်နေသည်';
@@ -12071,21 +11092,15 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String translatePackLineTwoFastDesk(
-    Object language,
-    Object other,
-    Object size,
-  ) {
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
     return 'မက်ဆေ့ချ်များကို ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်ပြီး ဘယ်တော့မှ မထွက်ပါ။ ၎င်းအတွက် $language နှင့် $other ဘာသာစကား pack များ လိုပြီး စုစုပေါင်း $size ခန့် ရှိကာ ကျွန်ုပ်တို့၏ server မှ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ရမည်။';
   }
 
   @override
-  String get translateLanguagesHint =>
-      'တစ်ခုစီ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ပြီးနောက် ဤဖုန်းပေါ်တွင် ဘာသာပြန်သည်';
+  String get translateLanguagesHint => 'တစ်ခုစီ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ပြီးနောက် ဤဖုန်းပေါ်တွင် ဘာသာပြန်သည်';
 
   @override
-  String get translateLanguagesHintDesk =>
-      'တစ်ခုစီ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ပြီးနောက် ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်သည်';
+  String get translateLanguagesHintDesk => 'တစ်ခုစီ တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ပြီးနောက် ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်သည်';
 
   @override
   String get translateSuggested => 'အကြံပြုထားသည်';
@@ -12131,8 +11146,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatInboxAnswerFromPhone => 'ဤချတ်ကို သင့်ဖုန်းမှ ပြန်ကြားပါ။';
 
   @override
-  String get chatInboxSendsWhenPhoneOnline =>
-      'သင့်ဖုန်း အွန်လိုင်းဖြစ်လျှင် ပို့မည်။';
+  String get chatInboxSendsWhenPhoneOnline => 'သင့်ဖုန်း အွန်လိုင်းဖြစ်လျှင် ပို့မည်။';
 
   @override
   String get chatInboxFilesFromPhone => 'ဖိုင်များကို သင့်ဖုန်းမှ ပို့ပါ။';
@@ -12157,8 +11171,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get fileOpenWith => 'အခြားဖြင့် ဖွင့်ရန်…';
 
   @override
-  String get fileOpenWithNote =>
-      'အခြားအက်ပ်က ဤဖိုင်ကို မြင်နိုင်သည်။ ထိုအချိန်အထိ Kryfo က ကုဒ်ဝှက်ထားသည်။';
+  String get fileOpenWithNote => 'အခြားအက်ပ်က ဤဖိုင်ကို မြင်နိုင်သည်။ ထိုအချိန်အထိ Kryfo က ကုဒ်ဝှက်ထားသည်။';
 
   @override
   String get fileOtherAppKeepsCopy => 'အခြားအက်ပ်က မိတ္တူတစ်ခု ထားသည်။';
@@ -12180,8 +11193,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get fileNotWords =>
-      'ဤဖိုင်သည် စာသား မဟုတ်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
+  String get fileNotWords => 'ဤဖိုင်သည် စာသား မဟုတ်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
 
   @override
   String fileShowsFirst(String size) {
@@ -12222,12 +11234,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get fileZoomOut => 'ချုံ့ရန်';
 
   @override
-  String get filePdfLocked =>
-      'ဤ PDF တွင် စကားဝှက် ရှိသည်။ ဖတ်ရန် အခြားအက်ပ်ဖြင့် ဖွင့်ပါ။';
+  String get filePdfLocked => 'ဤ PDF တွင် စကားဝှက် ရှိသည်။ ဖတ်ရန် အခြားအက်ပ်ဖြင့် ဖွင့်ပါ။';
 
   @override
-  String get filePdfUnreadable =>
-      'Kryfo သည် ဤ PDF ကို မပြနိုင်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
+  String get filePdfUnreadable => 'Kryfo သည် ဤ PDF ကို မပြနိုင်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
 
   @override
   String get soundOpenPlayer => 'player ကို ဖွင့်သည်';
@@ -12280,8 +11290,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sendSheetBrowseFiles => 'ဤဖုန်းပေါ်ရှိ ဖိုင်အားလုံး ကြည့်ရန်';
 
   @override
-  String get sendSheetNoRecent =>
-      'သင့်ချတ်များတွင် ပို့ပြီး ရသော ဖိုင်များ ဤနေရာတွင် ပေါ်မည်။';
+  String get sendSheetNoRecent => 'သင့်ချတ်များတွင် ပို့ပြီး ရသော ဖိုင်များ ဤနေရာတွင် ပေါ်မည်။';
 
   @override
   String sendSheetChosen(String n) {
@@ -12328,15 +11337,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sharedTabLinks => 'လင့်ခ်များ';
 
   @override
-  String get sharedNoPhotos =>
-      'ဤချတ်တွင် ပို့သော ဓာတ်ပုံများ ဤနေရာတွင် ပေါ်မည်။';
+  String get sharedNoPhotos => 'ဤချတ်တွင် ပို့သော ဓာတ်ပုံများ ဤနေရာတွင် ပေါ်မည်။';
 
   @override
   String get sharedNoFiles => 'ဤချတ်တွင် ပို့သော ဖိုင်များ ဤနေရာတွင် ပေါ်မည်။';
 
   @override
-  String get sharedNoVoice =>
-      'ဤချတ်တွင် ပို့သော အသံမက်ဆေ့ချ်များ ဤနေရာတွင် ပေါ်မည်။';
+  String get sharedNoVoice => 'ဤချတ်တွင် ပို့သော အသံမက်ဆေ့ချ်များ ဤနေရာတွင် ပေါ်မည်။';
 
   @override
   String get sharedNoLinks => 'ဤချတ်တွင် ပို့သော လင့်ခ်များ ဤနေရာတွင် ပေါ်မည်။';
@@ -12388,8 +11395,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get notifRequestPopups => 'မက်ဆေ့ချ် တောင်းဆိုချက် pop-up များ';
 
   @override
-  String get notifRequestPopupsHint =>
-      'ဖွင့်ထားလျှင် တောင်းဆိုချက်အသစ်သည် အသံနှင့်အတူ pop-up ပေါ်သည်။ ပိတ်ထားလျှင် သင့်အသိပေးချက်များတွင် တိတ်တဆိတ် စောင့်နေသည်။';
+  String get notifRequestPopupsHint => 'ဖွင့်ထားလျှင် တောင်းဆိုချက်အသစ်သည် အသံနှင့်အတူ pop-up ပေါ်သည်။ ပိတ်ထားလျှင် သင့်အသိပေးချက်များတွင် တိတ်တဆိတ် စောင့်နေသည်။';
 
   @override
   String homeGroupLine(String name, String preview) {
@@ -12406,8 +11412,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String bannerNewMessages(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -12456,12 +11461,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get trayHint =>
-      'အမည်ပြောင်းရန် ဖိုင်ကို ဖိထားပါ။ ဖိုင်တိုင်းကို မပို့မီ သန့်စင်သည်။';
+  String get trayHint => 'အမည်ပြောင်းရန် ဖိုင်ကို ဖိထားပါ။ ဖိုင်တိုင်းကို မပို့မီ သန့်စင်သည်။';
 
   @override
-  String get trayHintSome =>
-      'အမည်ပြောင်းရန် ဖိုင်ကို ဖိထားပါ။ ဓာတ်ပုံနှင့် ဗီဒီယိုများကို သန့်စင်သည်။ အခြားဖိုင်များ ရှိသည့်အတိုင်း သွားသည်။';
+  String get trayHintSome => 'အမည်ပြောင်းရန် ဖိုင်ကို ဖိထားပါ။ ဓာတ်ပုံနှင့် ဗီဒီယိုများကို သန့်စင်သည်။ အခြားဖိုင်များ ရှိသည့်အတိုင်း သွားသည်။';
 
   @override
   String get trayTimeSoon => 'Tor ဖြင့် တစ်မိနစ်အောက်';
@@ -12593,8 +11596,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get filesRemoveDownload => 'ဒေါင်းလုဒ် ဖယ်ရန်';
 
   @override
-  String get filesRemoveDownloadLine =>
-      'ဤဖုန်းပေါ်ရှိ ၎င်း၏နေရာ လွတ်မည်။ မက်ဆေ့ချ် ကျန်မည်။ ဖိုင်ကို ထပ်ဒေါင်းလုဒ်လုပ်၍မရပါ: လိုလျှင် ထပ်ပို့ခိုင်းပါ။';
+  String get filesRemoveDownloadLine => 'ဤဖုန်းပေါ်ရှိ ၎င်း၏နေရာ လွတ်မည်။ မက်ဆေ့ချ် ကျန်မည်။ ဖိုင်ကို ထပ်ဒေါင်းလုဒ်လုပ်၍မရပါ: လိုလျှင် ထပ်ပို့ခိုင်းပါ။';
 
   @override
   String get filesRemoveDownloadYes => 'ဖယ်ရန်';
@@ -12623,12 +11625,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sendSheetKeep => 'ဆက်ထားရန်';
 
   @override
-  String get fileDocUnreadable =>
-      'ဤစာရွက်စာတမ်းကို ဤနေရာတွင် မပြနိုင်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
+  String get fileDocUnreadable => 'ဤစာရွက်စာတမ်းကို ဤနေရာတွင် မပြနိုင်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
 
   @override
-  String get fileDocCut =>
-      'ဤစာရွက်စာတမ်း၏ ကျန်အပိုင်းသည် ဤနေရာတွင် ပြရန် ရှည်လွန်းသည်။';
+  String get fileDocCut => 'ဤစာရွက်စာတမ်း၏ ကျန်အပိုင်းသည် ဤနေရာတွင် ပြရန် ရှည်လွန်းသည်။';
 
   @override
   String get mediaProgressPreparingNow => 'ပြင်ဆင်နေသည်';
@@ -12653,27 +11653,22 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsShareMenu => 'မျှဝေမီနူးတွင် ချတ်များ ပြရန်';
 
   @override
-  String get settingsShareMenuHint =>
-      'အခြားအက်ပ်မှ မျှဝေသည့်အခါ သင့်နောက်ဆုံးချတ်များ အမည်ဖြင့် ပေါ်သည်။';
+  String get settingsShareMenuHint => 'အခြားအက်ပ်မှ မျှဝေသည့်အခါ သင့်နောက်ဆုံးချတ်များ အမည်ဖြင့် ပေါ်သည်။';
 
   @override
-  String get settingsShareMenuHintLocked =>
-      'Kryfo သော့ဖွင့်ထားစဉ်သာ သင့်နောက်ဆုံးချတ်များ အခြားအက်ပ်များ၏ မျှဝေမီနူးတွင် အမည်ဖြင့် ပေါ်သည်။';
+  String get settingsShareMenuHintLocked => 'Kryfo သော့ဖွင့်ထားစဉ်သာ သင့်နောက်ဆုံးချတ်များ အခြားအက်ပ်များ၏ မျှဝေမီနူးတွင် အမည်ဖြင့် ပေါ်သည်။';
 
   @override
-  String get settingsShareMenuDisguised =>
-      'Kryfo အခြားအိုင်ကွန် သုံးထားစဉ် သင့်ချတ်များ မျှဝေမီနူးတွင် မပေါ်ပါ။';
+  String get settingsShareMenuDisguised => 'Kryfo အခြားအိုင်ကွန် သုံးထားစဉ် သင့်ချတ်များ မျှဝေမီနူးတွင် မပေါ်ပါ။';
 
   @override
   String get connCheckTitle => 'ကျွန်ုပ်၏ ချိတ်ဆက်မှုကို စစ်ရန်';
 
   @override
-  String get connCheckLine =>
-      'မျှဝေမည့်အရာ အားလုံးမှာ ဤသည်ပင်: ဤနေရာတွင် Tor ထွက်ပုံ၊ ကြာချိန်နှင့် မဖြတ်ကျော်နိုင်ခဲ့သည်များ။ IP လိပ်စာမပါ၊ တည်နေရာမပါ၊ တံတားစာကြောင်းမပါ၊ သင့်စက်ကို ဖော်ပြသည့်အရာ မပါ။ သင် ကူးယူ သို့မဟုတ် ပို့ခြင်း မပြုမချင်း ဘာမျှ မထွက်ပါ။';
+  String get connCheckLine => 'မျှဝေမည့်အရာ အားလုံးမှာ ဤသည်ပင်: ဤနေရာတွင် Tor ထွက်ပုံ၊ ကြာချိန်နှင့် မဖြတ်ကျော်နိုင်ခဲ့သည်များ။ IP လိပ်စာမပါ၊ တည်နေရာမပါ၊ တံတားစာကြောင်းမပါ၊ သင့်စက်ကို ဖော်ပြသည့်အရာ မပါ။ သင် ကူးယူ သို့မဟုတ် ပို့ခြင်း မပြုမချင်း ဘာမျှ မထွက်ပါ။';
 
   @override
-  String get connCheckEnglish =>
-      'စစ်ဆေးချက်သည် အင်္ဂလိပ်ဘာသာဖြင့် ဖြစ်၍ နေရာတိုင်းတွင် အတူတူ ဖတ်ရသည်။';
+  String get connCheckEnglish => 'စစ်ဆေးချက်သည် အင်္ဂလိပ်ဘာသာဖြင့် ဖြစ်၍ နေရာတိုင်းတွင် အတူတူ ဖတ်ရသည်။';
 
   @override
   String get connCheckAgain => 'ထပ်စစ်ရန်';
@@ -12685,16 +11680,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get storyRow => 'သင့်ဇာတ်လမ်းကို မျှဝေရန်';
 
   @override
-  String get storyHint =>
-      'သင် Kryfo ကို ဘာကြောင့် သုံးသည်ကို သင့်စကားဖြင့်။ ဇာတ်လမ်းများကို သင့်ခွင့်ပြုချက်ဖြင့်သာ မျှဝေသည်။';
+  String get storyHint => 'သင် Kryfo ကို ဘာကြောင့် သုံးသည်ကို သင့်စကားဖြင့်။ ဇာတ်လမ်းများကို သင့်ခွင့်ပြုချက်ဖြင့်သာ မျှဝေသည်။';
 
   @override
-  String get storyHintAnon =>
-      'သင် Kryfo ကို ဘာကြောင့် သုံးသည်ကို သင့်စကားဖြင့်။ အမည်မဖော်ဘဲ ရေးနိုင်ပြီး ဇာတ်လမ်းများကို သင့်ခွင့်ပြုချက်ဖြင့်သာ မျှဝေသည်။';
+  String get storyHintAnon => 'သင် Kryfo ကို ဘာကြောင့် သုံးသည်ကို သင့်စကားဖြင့်။ အမည်မဖော်ဘဲ ရေးနိုင်ပြီး ဇာတ်လမ်းများကို သင့်ခွင့်ပြုချက်ဖြင့်သာ မျှဝေသည်။';
 
   @override
-  String get storyTemplate =>
-      'ကျွန်ုပ် Kryfo သုံးရသည့် အကြောင်း:\n\nကျွန်ုပ်နေထိုင်ရာတွင် ပိတ်ထားသည်များ:\n\nဒေသ (မဖြစ်မနေ မဟုတ်):\n';
+  String get storyTemplate => 'ကျွန်ုပ် Kryfo သုံးရသည့် အကြောင်း:\n\nကျွန်ုပ်နေထိုင်ရာတွင် ပိတ်ထားသည်များ:\n\nဒေသ (မဖြစ်မနေ မဟုတ်):\n';
 
   @override
   String get chatFindingMessage => 'မက်ဆေ့ချ်ကို ရှာနေသည်';
@@ -12727,23 +11719,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get gifFavEditTitle => 'သင့် *အကြိုက်များ*';
 
   @override
-  String get gifFavEditHint =>
-      'အစီအစဉ် ပြောင်းရန် ဖိပြီး ဆွဲပါ။ ဖယ်ရန် ကြက်ခြေခတ်ကို နှိပ်ပါ။';
+  String get gifFavEditHint => 'အစီအစဉ် ပြောင်းရန် ဖိပြီး ဆွဲပါ။ ဖယ်ရန် ကြက်ခြေခတ်ကို နှိပ်ပါ။';
 
   @override
-  String get gifFavKept =>
-      'ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်၍ ထားသည်။ GIF ရှာဖွေမှု မလိုဘဲ အလုပ်လုပ်သည်။';
+  String get gifFavKept => 'ဤဖုန်းပေါ်တွင် ကုဒ်ဝှက်၍ ထားသည်။ GIF ရှာဖွေမှု မလိုဘဲ အလုပ်လုပ်သည်။';
 
   @override
-  String get gifFavKeptDesk =>
-      'ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်၍ ထားသည်။ GIF ရှာဖွေမှု မလိုဘဲ အလုပ်လုပ်သည်။';
+  String get gifFavKeptDesk => 'ဤကွန်ပျူတာပေါ်တွင် ကုဒ်ဝှက်၍ ထားသည်။ GIF ရှာဖွေမှု မလိုဘဲ အလုပ်လုပ်သည်။';
 
   @override
   String get gifFavEmptyTitle => 'အကြိုက်များ မရှိသေး';
 
   @override
-  String get gifFavEmptyLine =>
-      'ဤနေရာတွင် ထည့်ရန် ချတ် သို့မဟုတ် GIF များထဲရှိ GIF တစ်ခုကို ဖိထားပါ။';
+  String get gifFavEmptyLine => 'ဤနေရာတွင် ထည့်ရန် ချတ် သို့မဟုတ် GIF များထဲရှိ GIF တစ်ခုကို ဖိထားပါ။';
 
   @override
   String get gifFavMoveEarlier => 'ရှေ့သို့ ရွှေ့ရန်';
@@ -12814,20 +11802,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get docSendAsItIsTitle => 'ရှိသည့်အတိုင်း ပို့မလား?';
 
   @override
-  String get docCantCleanLine =>
-      'Kryfo ဤဖိုင်ကို မသန့်စင်နိုင်ပါ။ ရှိသည့်အတိုင်း သွားမည်။';
+  String get docCantCleanLine => 'Kryfo ဤဖိုင်ကို မသန့်စင်နိုင်ပါ။ ရှိသည့်အတိုင်း သွားမည်။';
 
   @override
-  String get docCantCleanLocked =>
-      'စကားဝှက်ဖြင့် ကာကွယ်ထားသဖြင့် Kryfo မသန့်စင်နိုင်ပါ။ ရှိသည့်အတိုင်း သွားမည်။';
+  String get docCantCleanLocked => 'စကားဝှက်ဖြင့် ကာကွယ်ထားသဖြင့် Kryfo မသန့်စင်နိုင်ပါ။ ရှိသည့်အတိုင်း သွားမည်။';
 
   @override
-  String get docCantCleanSigned =>
-      'လက်မှတ်ထိုးထားပြီး သန့်စင်လျှင် လက်မှတ် ပျက်မည်။ ရှိသည့်အတိုင်း သွားမည်။';
+  String get docCantCleanSigned => 'လက်မှတ်ထိုးထားပြီး သန့်စင်လျှင် လက်မှတ် ပျက်မည်။ ရှိသည့်အတိုင်း သွားမည်။';
 
   @override
-  String get docCantCleanPhoto =>
-      'Kryfo ဤဓာတ်ပုံကို မသန့်စင်နိုင်ပါ။ ရှိသည့်အတိုင်း သွားမည်။';
+  String get docCantCleanPhoto => 'Kryfo ဤဓာတ်ပုံကို မသန့်စင်နိုင်ပါ။ ရှိသည့်အတိုင်း သွားမည်။';
 
   @override
   String get docSendAsItIs => 'ရှိသည့်အတိုင်း ပို့ရန်';
@@ -12845,8 +11829,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appearanceSystemBar => 'စနစ်၏ ခေါင်းစဉ်ဘား သုံးရန်';
 
   @override
-  String get appearanceSystemBarHint =>
-      'နောက်တစ်ကြိမ် Kryfo စတင်သည့်အခါ အသက်ဝင်မည်';
+  String get appearanceSystemBarHint => 'နောက်တစ်ကြိမ် Kryfo စတင်သည့်အခါ အသက်ဝင်မည်';
 
   @override
   String get reactHeart => 'နှလုံး';
@@ -12959,8 +11942,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get fmtCopyCode => 'ကုဒ် ကူးယူရန်';
 
   @override
-  String get reactHoldPill =>
-      'ကြီးမားသော effect အတွက် ❤️ 🔥 😂 သို့မဟုတ် Fokia ကို ဖိထားပါ';
+  String get reactHoldPill => 'ကြီးမားသော effect အတွက် ❤️ 🔥 😂 သို့မဟုတ် Fokia ကို ဖိထားပါ';
 
   @override
   String get fmtTipLead => 'ပုံစံချရန် စာသားကို ရွေးပါ၊ သို့မဟုတ် ရိုက်ပါ';
@@ -12969,8 +11951,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get fmtTipSamples => '**ထူ** _စောင်း_ ||ဖုံး||';
 
   @override
-  String get backupTipPill =>
-      'တစ်ခုခုဖြစ်လျှင် အသုံးဝင်ရန် ရံဖန်ရံခါ အရန်သိမ်းပါ';
+  String get backupTipPill => 'တစ်ခုခုဖြစ်လျှင် အသုံးဝင်ရန် ရံဖန်ရံခါ အရန်သိမ်းပါ';
 
   @override
   String get linkCheckPillChecking => 'ချိတ်ဆက်မှု စစ်နေသည်…';
@@ -12982,8 +11963,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sendSheetOpenInGallery => 'ဓာတ်ပုံပြခန်းတွင် ဖွင့်ရန်';
 
   @override
-  String get pickNotOnPhone =>
-      'ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။';
+  String get pickNotOnPhone => 'ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။';
 
   @override
   String get shareOfflineRow => 'Kryfo ကို အင်တာနက်မလိုဘဲ မျှဝေရန်';
@@ -13004,8 +11984,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sharePickHead => 'အင်တာနက် မရှိဘူးလား။\n*လက်ဆင့်ကမ်းပါ။*';
 
   @override
-  String get sharePickLine =>
-      'Kryfo ကို ဘေးနားက လူကို ပေးပါ။ အက်ပ်စတိုး မလို၊ အင်တာနက် မလို၊ ကြားလူ မရှိပါ။';
+  String get sharePickLine => 'Kryfo ကို ဘေးနားက လူကို ပေးပါ။ အက်ပ်စတိုး မလို၊ အင်တာနက် မလို၊ ကြားလူ မရှိပါ။';
 
   @override
   String get shareHow => 'နည်းလမ်း';
@@ -13017,16 +11996,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareBest => 'အကောင်းဆုံး';
 
   @override
-  String get sharePhoneHint =>
-      'သင့်ဖုန်းက Wi-Fi သေးသေးလေး တစ်ခု ဖန်တီးသည်။ သူတို့ စကင်ဖတ်ပြီး ဒေါင်းလုဒ်လုပ်သည်။';
+  String get sharePhoneHint => 'သင့်ဖုန်းက Wi-Fi သေးသေးလေး တစ်ခု ဖန်တီးသည်။ သူတို့ စကင်ဖတ်ပြီး ဒေါင်းလုဒ်လုပ်သည်။';
 
   @override
-  String get sharePhoneHintOwn =>
-      'သင့် ဟော့စပေါ့ကို ဖွင့်ပါ။ သူတို့ စကင်ဖတ်ပြီး ဒေါင်းလုဒ်လုပ်သည်။';
+  String get sharePhoneHintOwn => 'သင့် ဟော့စပေါ့ကို ဖွင့်ပါ။ သူတို့ စကင်ဖတ်ပြီး ဒေါင်းလုဒ်လုပ်သည်။';
 
   @override
-  String get shareSendFileHint =>
-      'Quick Share၊ Bluetooth သို့မဟုတ် မည်သည့်အက်ပ်မဆို';
+  String get shareSendFileHint => 'Quick Share၊ Bluetooth သို့မဟုတ် မည်သည့်အက်ပ်မဆို';
 
   @override
   String get shareUsb => 'USB သို့မဟုတ် SD ကတ်တွင် သိမ်းရန်';
@@ -13038,8 +12014,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareYourWords => 'သင့် Kryfo ၏ စကားလုံး 4 လုံး';
 
   @override
-  String get shareTheirsShowSame =>
-      'သူတို့၏ Kryfo သည် ထည့်သွင်းပြီးသည်နှင့် တူညီသော စကားလုံး 4 လုံးကို ပြသည်။';
+  String get shareTheirsShowSame => 'သူတို့၏ Kryfo သည် ထည့်သွင်းပြီးသည်နှင့် တူညီသော စကားလုံး 4 လုံးကို ပြသည်။';
 
   @override
   String sharePickFoot(String version, String size) {
@@ -13048,9 +12023,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String shareMb(int mb) {
-    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String mbString = mbNumberFormat.format(mb);
 
     return '$mbString MB';
@@ -13063,8 +12036,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareMakingWifi => 'Wi-Fi သေးသေးလေး ဖန်တီးနေသည်';
 
   @override
-  String get shareMakingWifiLine =>
-      'ဤဖုန်းနှင့် သူတို့ဖုန်းအတွက်သာ။ စက္ကန့်အနည်းငယ်။';
+  String get shareMakingWifiLine => 'ဤဖုန်းနှင့် သူတို့ဖုန်းအတွက်သာ။ စက္ကန့်အနည်းငယ်။';
 
   @override
   String get shareScanToJoin => 'ကျွန်ုပ်၏ Wi-Fi သို့ ချိတ်ရန် စကင်ဖတ်ပါ';
@@ -13079,12 +12051,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sharePassword => 'စကားဝှက်';
 
   @override
-  String get shareOnlyTheseTwo =>
-      'ဤဖုန်းနှင့် သူတို့ဖုန်းအတွက်သာ။ အင်တာနက်နှင့် မချိတ်ထားပါ။';
+  String get shareOnlyTheseTwo => 'ဤဖုန်းနှင့် သူတို့ဖုန်းအတွက်သာ။ အင်တာနက်နှင့် မချိတ်ထားပါ။';
 
   @override
-  String get shareLeftWifi =>
-      'ဤအတွက် သင့်ဖုန်းသည် ၎င်း၏ Wi-Fi မှ ထွက်လိုက်သည်။ မျှဝေခြင်း ရပ်သည်အထိ Kryfo သည် မိုဘိုင်းဒေတာ သုံးသည်။';
+  String get shareLeftWifi => 'ဤအတွက် သင့်ဖုန်းသည် ၎င်း၏ Wi-Fi မှ ထွက်လိုက်သည်။ မျှဝေခြင်း ရပ်သည်အထိ Kryfo သည် မိုဘိုင်းဒေတာ သုံးသည်။';
 
   @override
   String get shareTheyreConnected => 'သူတို့ ချိတ်ပြီးပြီ';
@@ -13096,8 +12066,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareTurnOnHotspot => 'သင့် ဟော့စပေါ့ကို ဖွင့်ပါ';
 
   @override
-  String get shareOwnLine =>
-      'ဤ Android ဗားရှင်းတွင် Kryfo သည် Wi-Fi ကို ကိုယ်တိုင် မဖန်တီးနိုင်ပါ။ ဆက်တင်ထဲတွင် ခလုတ်တစ်ခုသာ ဖြစ်သည်။';
+  String get shareOwnLine => 'ဤ Android ဗားရှင်းတွင် Kryfo သည် Wi-Fi ကို ကိုယ်တိုင် မဖန်တီးနိုင်ပါ။ ဆက်တင်ထဲတွင် ခလုတ်တစ်ခုသာ ဖြစ်သည်။';
 
   @override
   String get shareOpenHotspotSettings => 'ဟော့စပေါ့ ဆက်တင် ဖွင့်ရန်';
@@ -13115,8 +12084,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareWaitingHotspot => 'သင့် ဟော့စပေါ့ကို စောင့်နေသည်';
 
   @override
-  String get shareOwnJoinLine =>
-      'သူတို့သည် ၎င်းတို့၏ Wi-Fi ဆက်တင်မှ သင့်ဆက်တင်တွင် ပြသော အမည်နှင့် စကားဝှက်ဖြင့် ချိတ်သည်။ သင့် မိုဘိုင်းဒေတာ ဖွင့်ထားပါက ချိတ်ထားစဉ် သူတို့ သုံးနိုင်သည်။';
+  String get shareOwnJoinLine => 'သူတို့သည် ၎င်းတို့၏ Wi-Fi ဆက်တင်မှ သင့်ဆက်တင်တွင် ပြသော အမည်နှင့် စကားဝှက်ဖြင့် ချိတ်သည်။ သင့် မိုဘိုင်းဒေတာ ဖွင့်ထားပါက ချိတ်ထားစဉ် သူတို့ သုံးနိုင်သည်။';
 
   @override
   String get shareStepTwo => 'အဆင့် 2/2 · သူတို့၏ ကင်မရာ';
@@ -13147,12 +12115,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String shareDownloading(int done, int total) {
-    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String doneString = doneNumberFormat.format(done);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
     return 'ဒေါင်းလုဒ်လုပ်နေသည် · $doneString / $totalString MB';
@@ -13183,8 +12148,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareSameWords => 'တူညီသော *စကားလုံး 4 လုံးလား။*';
 
   @override
-  String get shareSameOk =>
-      'စကားလုံး 4 လုံးက မှားလဲမှုကို သတိထားမိစေသည်။ အစစ်ဖြစ်ကြောင်း သေချာစေရန် သင့်ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် ကေဘယ်ကြိုးဖြင့် မျှဝေပါ။';
+  String get shareSameOk => 'စကားလုံး 4 လုံးက မှားလဲမှုကို သတိထားမိစေသည်။ အစစ်ဖြစ်ကြောင်း သေချာစေရန် သင့်ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် ကေဘယ်ကြိုးဖြင့် မျှဝေပါ။';
 
   @override
   String get shareSameBad => 'စကားလုံး မတူပါ- မသုံးဘဲ ဖျက်ပစ်ရန် ပြောပါ။';
@@ -13197,8 +12161,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String shareDoneLine(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -13210,15 +12173,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get shareDoneOwn =>
-      'မျှဝေခြင်း ပိတ်ထားသည်။ သင့် ဟော့စပေါ့ ဖွင့်ထားဆဲ ဖြစ်၍ ပြီးလျှင် ပိတ်ပါ။';
+  String get shareDoneOwn => 'မျှဝေခြင်း ပိတ်ထားသည်။ သင့် ဟော့စပေါ့ ဖွင့်ထားဆဲ ဖြစ်၍ ပြီးလျှင် ပိတ်ပါ။';
 
   @override
   String get shareNothingKept => 'မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို ဘာမျှ မသိမ်းပါ။';
 
   @override
-  String get shareWifiOffKept =>
-      'Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။ မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို ဘာမျှ မသိမ်းပါ။';
+  String get shareWifiOffKept => 'Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။ မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို ဘာမျှ မသိမ်းပါ။';
 
   @override
   String shareCheckVersionLine(String version) {
@@ -13236,24 +12197,19 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get sharePageAfter =>
-      'ထည့်သွင်းပြီးနောက် ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်ကို ဖျက်ပြီး ဤ Wi-Fi ကို မေ့ထားပါ။';
+  String get sharePageAfter => 'ထည့်သွင်းပြီးနောက် ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်ကို ဖျက်ပြီး ဤ Wi-Fi ကို မေ့ထားပါ။';
 
   @override
-  String get shareDeskOwnUnchecked =>
-      'တရားဝင် ထုတ်ဝေမှုနှင့် မတိုက်စစ်ရသေးပါ။ Tor ချိတ်မိသည်နှင့် Kryfo က စစ်ဆေးမည်။';
+  String get shareDeskOwnUnchecked => 'တရားဝင် ထုတ်ဝေမှုနှင့် မတိုက်စစ်ရသေးပါ။ Tor ချိတ်မိသည်နှင့် Kryfo က စစ်ဆေးမည်။';
 
   @override
-  String get shareDeskOwnOther =>
-      'တရားဝင် ထုတ်ဝေမှုနှင့် မကိုက်ညီသဖြင့် Kryfo က မပေးပါ။';
+  String get shareDeskOwnOther => 'တရားဝင် ထုတ်ဝေမှုနှင့် မကိုက်ညီသဖြင့် Kryfo က မပေးပါ။';
 
   @override
-  String get shareDeskOwnCheckHead =>
-      'Kryfo သည် စစ်ဆေးပြီးသော ထည့်သွင်းကိရိယာများကိုသာ ပေးသည်';
+  String get shareDeskOwnCheckHead => 'Kryfo သည် စစ်ဆေးပြီးသော ထည့်သွင်းကိရိယာများကိုသာ ပေးသည်';
 
   @override
-  String get shareWifiOffKryfoKept =>
-      'Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။ မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို Kryfo က ဘာမျှ မသိမ်းပါ။';
+  String get shareWifiOffKryfoKept => 'Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။ မည်သူ ဒေါင်းလုဒ်လုပ်သည်ကို Kryfo က ဘာမျှ မသိမ်းပါ။';
 
   @override
   String get shareShowMyQr => 'ကျွန်ုပ်ကို ထည့်ရန် QR ပြပါ';
@@ -13262,24 +12218,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareStopped => 'မျှဝေခြင်း ရပ်လိုက်ပြီ';
 
   @override
-  String get shareStoppedZero =>
-      'ဤတစ်ကြိမ် မည်သူမျှ ဒေါင်းလုဒ်မလုပ်ပါ။ Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။';
+  String get shareStoppedZero => 'ဤတစ်ကြိမ် မည်သူမျှ ဒေါင်းလုဒ်မလုပ်ပါ။ Wi-Fi သေးသေးလေး ပြန်ပိတ်ပြီးပြီ။';
 
   @override
-  String get shareStoppedZeroOwn =>
-      'ဤတစ်ကြိမ် မည်သူမျှ ဒေါင်းလုဒ်မလုပ်ပါ။ သင့် ဟော့စပေါ့ ဖွင့်ထားဆဲ ဖြစ်၍ ဆက်တင်တွင် ကြိုက်သည့်အချိန် ပိတ်ပါ။';
+  String get shareStoppedZeroOwn => 'ဤတစ်ကြိမ် မည်သူမျှ ဒေါင်းလုဒ်မလုပ်ပါ။ သင့် ဟော့စပေါ့ ဖွင့်ထားဆဲ ဖြစ်၍ ဆက်တင်တွင် ကြိုက်သည့်အချိန် ပိတ်ပါ။';
 
   @override
-  String get shareStoppedLeft =>
-      'မျှဝေမျက်နှာပြင်မှ ထွက်သွား၍ Kryfo သည် မျှဝေခြင်းကို ရပ်လိုက်သည်။ လုပ်နေဆဲ ဒေါင်းလုဒ်ကို ပြီးရန် 2 မိနစ် ပေးခဲ့သည်။';
+  String get shareStoppedLeft => 'မျှဝေမျက်နှာပြင်မှ ထွက်သွား၍ Kryfo သည် မျှဝေခြင်းကို ရပ်လိုက်သည်။ လုပ်နေဆဲ ဒေါင်းလုဒ်ကို ပြီးရန် 2 မိနစ် ပေးခဲ့သည်။';
 
   @override
-  String get shareStoppedLock =>
-      'Kryfo လော့ခ်ကျသွား၍ မျှဝေခြင်း ရပ်သွားသည်။ လုပ်နေဆဲ ဒေါင်းလုဒ်ကို ပြီးရန် 2 မိနစ် ပေးခဲ့သည်။';
+  String get shareStoppedLock => 'Kryfo လော့ခ်ကျသွား၍ မျှဝေခြင်း ရပ်သွားသည်။ လုပ်နေဆဲ ဒေါင်းလုဒ်ကို ပြီးရန် 2 မိနစ် ပေးခဲ့သည်။';
 
   @override
-  String get shareStoppedGuess =>
-      'တစ်ယောက်ယောက်က မှားသော လင့်ခ်များကို အကြိမ်များစွာ စမ်း၍ လုံခြုံရေးအတွက် Kryfo ရပ်လိုက်သည်။ ကုဒ်အသစ်ရရန် ပြန်စပါ။';
+  String get shareStoppedGuess => 'တစ်ယောက်ယောက်က မှားသော လင့်ခ်များကို အကြိမ်များစွာ စမ်း၍ လုံခြုံရေးအတွက် Kryfo ရပ်လိုက်သည်။ ကုဒ်အသစ်ရရန် ပြန်စပါ။';
 
   @override
   String get shareStartAgain => 'ပြန်စရန်';
@@ -13288,8 +12239,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareFailedHead => 'သင့်ဖုန်းက Wi-Fi ကို မစတင်ခဲ့ပါ';
 
   @override
-  String get shareFailedLine =>
-      'သင့် ဟော့စပေါ့ သို့မဟုတ် အခြား Wi-Fi မျှဝေမှု ဖွင့်ထားပြီးပါက ဤသို့ ဖြစ်တတ်သည်။ ပိတ်ပြီး ထပ်ကြိုးစားပါ။';
+  String get shareFailedLine => 'သင့် ဟော့စပေါ့ သို့မဟုတ် အခြား Wi-Fi မျှဝေမှု ဖွင့်ထားပြီးပါက ဤသို့ ဖြစ်တတ်သည်။ ပိတ်ပြီး ထပ်ကြိုးစားပါ။';
 
   @override
   String get shareFileInstead => 'အစား အက်ပ်ဖိုင် ပို့ရန်';
@@ -13300,15 +12250,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get shareFileLine =>
-      'Quick Share နှင့် Bluetooth သည် အင်တာနက်မလိုဘဲ အလုပ်လုပ်သည်။ ထည့်သွင်းပြီးနောက် စကားလုံး 4 လုံးကို အတူ စစ်ပါ။';
+  String get shareFileLine => 'Quick Share နှင့် Bluetooth သည် အင်တာနက်မလိုဘဲ အလုပ်လုပ်သည်။ ထည့်သွင်းပြီးနောက် စကားလုံး 4 လုံးကို အတူ စစ်ပါ။';
 
   @override
   String get shareChooseApp => 'အက်ပ် ရွေးရန်';
 
   @override
-  String get shareUsbLine =>
-      'USB ကို တပ်ပါ သို့မဟုတ် ကတ်ကို ထည့်ပါ၊ ပြီးမှ ရွေးပါ။ Kryfo သည် အက်ပ်ဖိုင်နှင့် စကားလုံး 4 လုံးပါသော မှတ်စုတိုကို သိမ်းသည်။';
+  String get shareUsbLine => 'USB ကို တပ်ပါ သို့မဟုတ် ကတ်ကို ထည့်ပါ၊ ပြီးမှ ရွေးပါ။ Kryfo သည် အက်ပ်ဖိုင်နှင့် စကားလုံး 4 လုံးပါသော မှတ်စုတိုကို သိမ်းသည်။';
 
   @override
   String get shareUsbNoteHint => 'စကားလုံး 4 လုံးနှင့် စစ်နည်း';
@@ -13336,8 +12284,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get shareSavedLater =>
-      'နောက်မှ ရမည့်သူအတွက်- အက်ပ်ကို ထည့်သွင်းပြီး ၎င်း၏ စကားလုံး 4 လုံးသည် မှတ်စုနှင့် ကိုက်ညီကြောင်း စစ်ပါ။';
+  String get shareSavedLater => 'နောက်မှ ရမည့်သူအတွက်- အက်ပ်ကို ထည့်သွင်းပြီး ၎င်း၏ စကားလုံး 4 လုံးသည် မှတ်စုနှင့် ကိုက်ညီကြောင်း စစ်ပါ။';
 
   @override
   String shareNoSpace(String place) {
@@ -13353,8 +12300,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareSaveFailed => 'Kryfo ထိုနေရာတွင် မသိမ်းနိုင်ပါ';
 
   @override
-  String get shareSaveFailedLine =>
-      'USB သို့မဟုတ် ကတ် ထွက်သွားနိုင်သည်။ ထပ်ကြိုးစားပါ သို့မဟုတ် အခြားနေရာ ရွေးပါ။';
+  String get shareSaveFailedLine => 'USB သို့မဟုတ် ကတ် ထွက်သွားနိုင်သည်။ ထပ်ကြိုးစားပါ သို့မဟုတ် အခြားနေရာ ရွေးပါ။';
 
   @override
   String get shareChooseAnother => 'အခြားနေရာ ရွေးရန်';
@@ -13370,8 +12316,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get shareNoteSame =>
-      'F-Droid၊ GitHub နှင့် kryfo.app မှ မိတ္တူတိုင်းသည် ဤစကားလုံးများကိုပင် ပြသည်။ စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပါ။';
+  String get shareNoteSame => 'F-Droid၊ GitHub နှင့် kryfo.app မှ မိတ္တူတိုင်းသည် ဤစကားလုံးများကိုပင် ပြသည်။ စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပါ။';
 
   @override
   String shareWordsSaid(String words) {
@@ -13379,8 +12324,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get sharePageFriend =>
-      'တစ်ယောက်ယောက်က Kryfo ကို သင်နှင့် မျှဝေနေသည်။ အင်တာနက် မလိုပါ။';
+  String get sharePageFriend => 'တစ်ယောက်ယောက်က Kryfo ကို သင်နှင့် မျှဝေနေသည်။ အင်တာနက် မလိုပါ။';
 
   @override
   String sharePageDownload(String size) {
@@ -13396,8 +12340,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sharePageForAndroid => 'Android ဖုန်းများအတွက်';
 
   @override
-  String get sharePageForAndroidNewer =>
-      'Android ဖုန်းများအတွက်။ ဤဖိုင်သည် ဖုန်းအသစ်များအတွက် ဖြစ်သည်။ ဖုန်းအဟောင်းက “အက်ပ်ကို ထည့်သွင်းမထားပါ” ဟုပြလျှင် နောက်မှ kryfo.app သို့မဟုတ် F-Droid မှ Kryfo ကို ယူပါ။';
+  String get sharePageForAndroidNewer => 'Android ဖုန်းများအတွက်။ ဤဖိုင်သည် ဖုန်းအသစ်များအတွက် ဖြစ်သည်။ ဖုန်းအဟောင်းက “အက်ပ်ကို ထည့်သွင်းမထားပါ” ဟုပြလျှင် နောက်မှ kryfo.app သို့မဟုတ် F-Droid မှ Kryfo ကို ယူပါ။';
 
   @override
   String get sharePageThen => 'ထို့နောက်';
@@ -13406,20 +12349,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sharePageStep1 => 'ဘရောက်ဇာက မေးလျှင် ထားရှိရန် ကို နှိပ်ပါ';
 
   @override
-  String get sharePageStep2 =>
-      'ဖိုင်ကို ဖွင့်ပြီး ဤဘရောက်ဇာမှ ထည့်သွင်းခွင့် ပေးပါ';
+  String get sharePageStep2 => 'ဖိုင်ကို ဖွင့်ပြီး ဤဘရောက်ဇာမှ ထည့်သွင်းခွင့် ပေးပါ';
 
   @override
-  String get sharePageStep3 =>
-      'Kryfo ကို ဖွင့်ပြီး မျှဝေသူနှင့် စကားလုံး 4 လုံးကို စစ်ပါ';
+  String get sharePageStep3 => 'Kryfo ကို ဖွင့်ပြီး မျှဝေသူနှင့် စကားလုံး 4 လုံးကို စစ်ပါ';
 
   @override
-  String get sharePageWordsLabel =>
-      'မျှဝေသူ၏ Kryfo သည် ဤစကားလုံး 4 လုံးကို ပြသည်';
+  String get sharePageWordsLabel => 'မျှဝေသူ၏ Kryfo သည် ဤစကားလုံး 4 လုံးကို ပြသည်';
 
   @override
-  String get sharePageWordsLine =>
-      'ပထမဆုံး ဖွင့်သည့်အခါ Kryfo က ၎င်းတို့ကို ပြသည်။ စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပါ။';
+  String get sharePageWordsLine => 'ပထမဆုံး ဖွင့်သည့်အခါ Kryfo က ၎င်းတို့ကို ပြသည်။ စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပါ။';
 
   @override
   String sharePageVerifier(String start, String end) {
@@ -13427,12 +12366,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get sharePageIosA =>
-      'ဤစာမျက်နှာတွင် Android ဖုန်းများအတွက် Kryfo ရှိသည်။';
+  String get sharePageIosA => 'ဤစာမျက်နှာတွင် Android ဖုန်းများအတွက် Kryfo ရှိသည်။';
 
   @override
-  String get sharePageIosB =>
-      'iPhone သည် App Store မှသာ အက်ပ်များ ထည့်သွင်းနိုင်သည်။';
+  String get sharePageIosB => 'iPhone သည် App Store မှသာ အက်ပ်များ ထည့်သွင်းနိုင်သည်။';
 
   @override
   String get shareRxIsReal => 'ဤသည် Kryfo အစစ်လား။';
@@ -13441,16 +12378,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareRxCompare => 'ဤ *စကားလုံး 4 လုံး* ကို တိုက်ကြည့်ပါ';
 
   @override
-  String get shareRxLine =>
-      'မျှဝေသူသည်လည်း တူညီသော စကားလုံး 4 လုံးကို မြင်သည်။ ၎င်းတို့က မှားလဲမှုကို သတိထားမိစေသည်။ အစစ်ဖြစ်ကြောင်း သေချာစေရန် သင့်သူငယ်ချင်း၏ ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် ကေဘယ်ကြိုးဖြင့် ရယူပါ။';
+  String get shareRxLine => 'မျှဝေသူသည်လည်း တူညီသော စကားလုံး 4 လုံးကို မြင်သည်။ ၎င်းတို့က မှားလဲမှုကို သတိထားမိစေသည်။ အစစ်ဖြစ်ကြောင်း သေချာစေရန် သင့်သူငယ်ချင်း၏ ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် ကေဘယ်ကြိုးဖြင့် ရယူပါ။';
 
   @override
-  String get shareRxSigned =>
-      'F-Droid၊ GitHub နှင့် kryfo.app မှ Android မိတ္တူတိုင်းတွင် စကားလုံးတူ';
+  String get shareRxSigned => 'F-Droid၊ GitHub နှင့် kryfo.app မှ Android မိတ္တူတိုင်းတွင် စကားလုံးတူ';
 
   @override
-  String get shareRxDifferent =>
-      'စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပြီး Kryfo ကို ပြန်ယူပါ။';
+  String get shareRxDifferent => 'စကားလုံး မတူလား။ မသုံးပါနှင့်။ ဖျက်ပြီး Kryfo ကို ပြန်ယူပါ။';
 
   @override
   String get shareRxTheyDont => 'မကိုက်ပါ';
@@ -13462,8 +12396,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareRxWelcome => '*Kryfo* မှ ကြိုဆိုပါသည်';
 
   @override
-  String get shareRxWelcomeLine =>
-      'စကားလုံးများ ကိုက်ညီသည်။ စတင်သတ်မှတ်ကြစို့။';
+  String get shareRxWelcomeLine => 'စကားလုံးများ ကိုက်ညီသည်။ စတင်သတ်မှတ်ကြစို့။';
 
   @override
   String get shareRxSetUp => 'Kryfo သတ်မှတ်ရန်';
@@ -13481,45 +12414,37 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareKryfoAndroid => 'Android ဖုန်းများအတွက် Kryfo';
 
   @override
-  String get shareDeskPickLine =>
-      'အနီးရှိလူများကို Kryfo ကို ဤကွန်ပျူတာမှ တိုက်ရိုက်ပေးပါ။ အက်ပ်စတိုး မလို၊ ကြားလူ မရှိ။';
+  String get shareDeskPickLine => 'အနီးရှိလူများကို Kryfo ကို ဤကွန်ပျူတာမှ တိုက်ရိုက်ပေးပါ။ အက်ပ်စတိုး မလို၊ ကြားလူ မရှိ။';
 
   @override
   String get shareDeskSmallWifi => 'Wi-Fi သေးသေးလေး ဖန်တီးရန်';
 
   @override
-  String get shareDeskSmallHintWin =>
-      'ဤကွန်ပျူတာနှင့် သူတို့အတွက်သာ၊ အများသုံးနေရာများတွင် အလုံခြုံဆုံးနည်း။ Windows မဖန်တီးနိုင်လျှင် ၎င်း၏ ဟော့စပေါ့ ဆက်တင်များကို ဖွင့်ပေးပါမည်။';
+  String get shareDeskSmallHintWin => 'ဤကွန်ပျူတာနှင့် သူတို့အတွက်သာ၊ အများသုံးနေရာများတွင် အလုံခြုံဆုံးနည်း။ Windows မဖန်တီးနိုင်လျှင် ၎င်း၏ ဟော့စပေါ့ ဆက်တင်များကို ဖွင့်ပေးပါမည်။';
 
   @override
-  String get shareDeskSmallHintLinux =>
-      'ဤကွန်ပျူတာနှင့် သူတို့အတွက်သာ၊ အများသုံးနေရာများတွင် အလုံခြုံဆုံးနည်း။';
+  String get shareDeskSmallHintLinux => 'ဤကွန်ပျူတာနှင့် သူတို့အတွက်သာ၊ အများသုံးနေရာများတွင် အလုံခြုံဆုံးနည်း။';
 
   @override
   String get shareDeskLan => 'ဤ Wi-Fi သို့မဟုတ် ကွန်ရက်ပေါ်တွင်';
 
   @override
-  String get shareDeskLanHint =>
-      'အခြားကွန်ပျူတာများအတွက်။ သူတို့က လင့်ခ်ဖွင့်ပြီး ဒေါင်းလုဒ်လုပ်သည်။';
+  String get shareDeskLanHint => 'အခြားကွန်ပျူတာများအတွက်။ သူတို့က လင့်ခ်ဖွင့်ပြီး ဒေါင်းလုဒ်လုပ်သည်။';
 
   @override
-  String get shareDeskLanPhones =>
-      'Android ဖုန်းများက Wi-Fi သေးသေးလေး သို့မဟုတ် USB မှ ရယူသည်။ ထို့ကြောင့် ဤကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။';
+  String get shareDeskLanPhones => 'Android ဖုန်းများက Wi-Fi သေးသေးလေး သို့မဟုတ် USB မှ ရယူသည်။ ထို့ကြောင့် ဤကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။';
 
   @override
-  String get shareDeskLanPhonesUsb =>
-      'Android ဖုန်းများက USB မှ ရယူသည်။ ထို့ကြောင့် ဤကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။';
+  String get shareDeskLanPhonesUsb => 'Android ဖုန်းများက USB မှ ရယူသည်။ ထို့ကြောင့် ဤကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။';
 
   @override
-  String get sharePageAndroidLan =>
-      'ဤကွန်ပျူတာသည် Android အတွက် Kryfo ကို ၎င်း၏ ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် USB ဖြင့်သာ ပေးသည်။ ထို့ကြောင့် မျှဝေသုံးကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။ သင့်သူငယ်ချင်းထံ တစ်ခုခုကို တောင်းပါ။';
+  String get sharePageAndroidLan => 'ဤကွန်ပျူတာသည် Android အတွက် Kryfo ကို ၎င်း၏ ကိုယ်ပိုင် Wi-Fi သို့မဟုတ် USB ဖြင့်သာ ပေးသည်။ ထို့ကြောင့် မျှဝေသုံးကွန်ရက်ပေါ်ရှိ မည်သူမျှ ဖိုင်ကို လဲလှယ်၍ မရပါ။ သင့်သူငယ်ချင်းထံ တစ်ခုခုကို တောင်းပါ။';
 
   @override
   String get shareDeskReplaceHead => 'အမည်တူ ဖိုင်များကို အစားထိုးမလား။';
 
   @override
-  String get shareDeskReplaceLine =>
-      'ဤဖိုင်တွဲတွင် ဤအမည်များဖြင့် ဖိုင်များ ရှိပြီးသားဖြစ်သည်။ Kryfo ၏ မိတ္တူများက ၎င်းတို့နေရာကို ယူမည်။';
+  String get shareDeskReplaceLine => 'ဤဖိုင်တွဲတွင် ဤအမည်များဖြင့် ဖိုင်များ ရှိပြီးသားဖြစ်သည်။ Kryfo ၏ မိတ္တူများက ၎င်းတို့နေရာကို ယူမည်။';
 
   @override
   String get shareDeskReplace => 'အစားထိုးရန်';
@@ -13534,42 +12459,34 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskReady => 'အသင့်';
 
   @override
-  String get shareDeskNoCopy =>
-      'ဤကွန်ပျူတာတွင် ထည့်သွင်းကိရိယာ မိတ္တူ မရှိသေးပါ';
+  String get shareDeskNoCopy => 'ဤကွန်ပျူတာတွင် ထည့်သွင်းကိရိယာ မိတ္တူ မရှိသေးပါ';
 
   @override
   String get shareDeskAndroidRow => 'Android ဖုန်းများ';
 
   @override
-  String get shareDeskAndroidGet =>
-      'ဤကွန်ပျူတာတွင် မရှိသေးပါ။ Tor မှတစ်ဆင့် တစ်ကြိမ် ရယူပါ။';
+  String get shareDeskAndroidGet => 'ဤကွန်ပျူတာတွင် မရှိသေးပါ။ Tor မှတစ်ဆင့် တစ်ကြိမ် ရယူပါ။';
 
   @override
-  String get shareDeskMakingLine =>
-      'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ စက္ကန့်အနည်းငယ်။';
+  String get shareDeskMakingLine => 'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ စက္ကန့်အနည်းငယ်။';
 
   @override
-  String get shareDeskOnlyTwo =>
-      'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ အင်တာနက်နှင့် မချိတ်ထားပါ။';
+  String get shareDeskOnlyTwo => 'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ အင်တာနက်နှင့် မချိတ်ထားပါ။';
 
   @override
-  String get shareDeskOnlineLine =>
-      'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ ချိတ်ထားစဉ် ဤကွန်ပျူတာ၏ အင်တာနက်ကို သုံးနိုင်သည်။';
+  String get shareDeskOnlineLine => 'ဤကွန်ပျူတာနှင့် သူတို့ဖုန်းအတွက်သာ။ ချိတ်ထားစဉ် ဤကွန်ပျူတာ၏ အင်တာနက်ကို သုံးနိုင်သည်။';
 
   @override
-  String get shareDeskLeftWifi =>
-      'ဤကွန်ပျူတာသည် ယင်းအတွက် ၎င်း၏ Wi-Fi ကို ထွက်ခဲ့သည်။ မျှဝေခြင်း ရပ်လိုက်သောအခါ ပြန်ချိတ်ပါမည်။';
+  String get shareDeskLeftWifi => 'ဤကွန်ပျူတာသည် ယင်းအတွက် ၎င်း၏ Wi-Fi ကို ထွက်ခဲ့သည်။ မျှဝေခြင်း ရပ်လိုက်သောအခါ ပြန်ချိတ်ပါမည်။';
 
   @override
   String get shareDeskStepWin => 'အဆင့် 2 ခုအနက် 1 · Windows ဟော့စပေါ့';
 
   @override
-  String get shareDeskTurnOnWin =>
-      'Windows တွင် မိုဘိုင်း ဟော့စပေါ့ကို ဖွင့်ပါ';
+  String get shareDeskTurnOnWin => 'Windows တွင် မိုဘိုင်း ဟော့စပေါ့ကို ဖွင့်ပါ';
 
   @override
-  String get shareDeskWinLine =>
-      'ဤကွန်ပျူတာ၏ Wi-Fi သည် Kryfo အတွက် ကွန်ရက် မဖန်တီးနိုင်ပါ။ Windows က ခလုတ်တစ်ခုဖြင့် ဖန်တီးနိုင်သည်။';
+  String get shareDeskWinLine => 'ဤကွန်ပျူတာ၏ Wi-Fi သည် Kryfo အတွက် ကွန်ရက် မဖန်တီးနိုင်ပါ။ Windows က ခလုတ်တစ်ခုဖြင့် ဖန်တီးနိုင်သည်။';
 
   @override
   String get shareDeskWinStep2 => 'မိုဘိုင်း ဟော့စပေါ့ကို ဖွင့်ပါ';
@@ -13581,19 +12498,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskWinWaiting => 'မိုဘိုင်း ဟော့စပေါ့ကို စောင့်နေသည်';
 
   @override
-  String get shareDeskWinJoin =>
-      'Windows က ထိုနေရာတွင် ပြသည့် အမည်နှင့် စကားဝှက်ဖြင့် သူတို့ ချိတ်ဆက်သည်။ ဤကွန်ပျူတာ အွန်လိုင်းဖြစ်ပါက ချိတ်ထားစဉ် ၎င်း၏ အင်တာနက်ကို သုံးနိုင်သည်။';
+  String get shareDeskWinJoin => 'Windows က ထိုနေရာတွင် ပြသည့် အမည်နှင့် စကားဝှက်ဖြင့် သူတို့ ချိတ်ဆက်သည်။ ဤကွန်ပျူတာ အွန်လိုင်းဖြစ်ပါက ချိတ်ထားစဉ် ၎င်း၏ အင်တာနက်ကို သုံးနိုင်သည်။';
 
   @override
   String get shareDeskOnWifi => 'ဤ Wi-Fi ပေါ်တွင်';
 
   @override
-  String get shareDeskFirewall =>
-      'Kryfo ကို ဤကွန်ရက်သို့ ဝင်ခွင့်ပေးမလား Windows က မေးသည်။ ကိုယ်ပိုင်ကွန်ရက်များကို ရွေးပါ။';
+  String get shareDeskFirewall => 'Kryfo ကို ဤကွန်ရက်သို့ ဝင်ခွင့်ပေးမလား Windows က မေးသည်။ ကိုယ်ပိုင်ကွန်ရက်များကို ရွေးပါ။';
 
   @override
-  String get shareDeskOnlyNetwork =>
-      'ဤကွန်ရက်ပေါ်တွင်သာ။ အင်တာနက်မှ မရောက်နိုင်ပါ။';
+  String get shareDeskOnlyNetwork => 'ဤကွန်ရက်ပေါ်တွင်သာ။ အင်တာနက်မှ မရောက်နိုင်ပါ။';
 
   @override
   String get shareDeskOnlySmall => 'ဤ Wi-Fi သေးသေးလေးပေါ်တွင်သာ။';
@@ -13602,16 +12516,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskNewLink => 'ဤနေရာကို ဖွင့်တိုင်း လင့်ခ်အသစ် ဖြစ်သည်။';
 
   @override
-  String get shareDeskPublicHint =>
-      'ကဖေး သို့မဟုတ် အခြား အများသုံး Wi-Fi တွင် ယင်းအစား Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
+  String get shareDeskPublicHint => 'ကဖေး သို့မဟုတ် အခြား အများသုံး Wi-Fi တွင် ယင်းအစား Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
 
   @override
-  String get shareDeskPublicHintUsb =>
-      'ကဖေး သို့မဟုတ် အခြား အများသုံး Wi-Fi တွင် ယင်းအစား USB သုံးပါ။';
+  String get shareDeskPublicHintUsb => 'ကဖေး သို့မဟုတ် အခြား အများသုံး Wi-Fi တွင် ယင်းအစား USB သုံးပါ။';
 
   @override
-  String get shareDeskCanGet =>
-      'သူတို့ ရနိုင်သည့်အရာ · စကားလုံး 4 လုံးကို စစ်ပါ';
+  String get shareDeskCanGet => 'သူတို့ ရနိုင်သည့်အရာ · စကားလုံး 4 လုံးကို စစ်ပါ';
 
   @override
   String shareDeskStartsWith(String command, String hex) {
@@ -13619,8 +12530,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get shareDeskSameAndroid =>
-      'F-Droid၊ GitHub နှင့် kryfo.app မှ Android မိတ္တူတိုင်းတွင် စကားလုံးတူ';
+  String get shareDeskSameAndroid => 'F-Droid၊ GitHub နှင့် kryfo.app မှ Android မိတ္တူတိုင်းတွင် စကားလုံးတူ';
 
   @override
   String shareDeskPhonesSee(String name) {
@@ -13634,12 +12544,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskBlockedHead => 'အခြားစက်က ဤကွန်ပျူတာသို့ မရောက်နိုင်ပါ';
 
   @override
-  String get shareDeskBlockedWin =>
-      'Wi-Fi တစ်ခုတည်းပေါ်တွင် ရှိမရှိ စစ်ပါ။ Windows က Kryfo အကြောင်း မေးခဲ့ပါက ကိုယ်ပိုင်ကွန်ရက်များတွင် ခွင့်ပြုပါ။';
+  String get shareDeskBlockedWin => 'Wi-Fi တစ်ခုတည်းပေါ်တွင် ရှိမရှိ စစ်ပါ။ Windows က Kryfo အကြောင်း မေးခဲ့ပါက ကိုယ်ပိုင်ကွန်ရက်များတွင် ခွင့်ပြုပါ။';
 
   @override
-  String get shareDeskBlockedLinux =>
-      'ဤကွန်ပျူတာရှိ firewall က Kryfo ကို ပိတ်ထားနိုင်သည်။ ခွင့်ပြုပါ သို့မဟုတ် USB သုံးပါ။';
+  String get shareDeskBlockedLinux => 'ဤကွန်ပျူတာရှိ firewall က Kryfo ကို ပိတ်ထားနိုင်သည်။ ခွင့်ပြုပါ သို့မဟုတ် USB သုံးပါ။';
 
   @override
   String get shareDeskUseUsb => 'ယင်းအစား USB သုံးပါ';
@@ -13651,35 +12559,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskPublicHead => 'ဤကွန်ရက်ကို မျှဝေရန် မသုံးနိုင်ပါ';
 
   @override
-  String get shareDeskPublicLine =>
-      'ဤနေရာတွင် ဤကွန်ပျူတာကို အင်တာနက်မှ ရောက်နိုင်သဖြင့် Kryfo က စာမျက်နှာ မဖွင့်ပါ။ ယင်းအစား Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
+  String get shareDeskPublicLine => 'ဤနေရာတွင် ဤကွန်ပျူတာကို အင်တာနက်မှ ရောက်နိုင်သဖြင့် Kryfo က စာမျက်နှာ မဖွင့်ပါ။ ယင်းအစား Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
 
   @override
-  String get shareDeskPublicLineUsb =>
-      'ဤနေရာတွင် ဤကွန်ပျူတာကို အင်တာနက်မှ ရောက်နိုင်သဖြင့် Kryfo က စာမျက်နှာ မဖွင့်ပါ။ ယင်းအစား USB သုံးပါ။';
+  String get shareDeskPublicLineUsb => 'ဤနေရာတွင် ဤကွန်ပျူတာကို အင်တာနက်မှ ရောက်နိုင်သဖြင့် Kryfo က စာမျက်နှာ မဖွင့်ပါ။ ယင်းအစား USB သုံးပါ။';
 
   @override
-  String get shareDeskOfflineHead =>
-      'ဤကွန်ပျူတာသည် မည်သည့်ကွန်ရက်ပေါ်တွင်မျှ မရှိပါ';
+  String get shareDeskOfflineHead => 'ဤကွန်ပျူတာသည် မည်သည့်ကွန်ရက်ပေါ်တွင်မျှ မရှိပါ';
 
   @override
-  String get shareDeskOfflineLine =>
-      'Wi-Fi တစ်ခုနှင့် ချိတ်ပါ၊ Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
+  String get shareDeskOfflineLine => 'Wi-Fi တစ်ခုနှင့် ချိတ်ပါ၊ Wi-Fi သေးသေးလေး ဖန်တီးပါ သို့မဟုတ် USB သုံးပါ။';
 
   @override
-  String get shareDeskOfflineLineUsb =>
-      'Wi-Fi သို့မဟုတ် ကွန်ရက်တစ်ခုနှင့် ချိတ်ပါ၊ သို့မဟုတ် USB သုံးပါ။';
+  String get shareDeskOfflineLineUsb => 'Wi-Fi သို့မဟုတ် ကွန်ရက်တစ်ခုနှင့် ချိတ်ပါ၊ သို့မဟုတ် USB သုံးပါ။';
 
   @override
   String get shareDeskFailedHead => 'ဤကွန်ပျူတာက Wi-Fi ကို မစတင်ခဲ့ပါ';
 
   @override
-  String get shareDeskFailedLine =>
-      '၎င်း၏ Wi-Fi အလုပ်များနေခြင်း သို့မဟုတ် ပိတ်ထားခြင်း ဖြစ်နိုင်သည်။ ထပ်စမ်းပါ သို့မဟုတ် ဤ Wi-Fi ပေါ်တွင် မျှဝေပါ။';
+  String get shareDeskFailedLine => '၎င်း၏ Wi-Fi အလုပ်များနေခြင်း သို့မဟုတ် ပိတ်ထားခြင်း ဖြစ်နိုင်သည်။ ထပ်စမ်းပါ သို့မဟုတ် ဤ Wi-Fi ပေါ်တွင် မျှဝေပါ။';
 
   @override
-  String get shareDeskNoPageHead =>
-      'Kryfo က ၎င်း၏ စာမျက်နှာကို မဖွင့်နိုင်ခဲ့ပါ';
+  String get shareDeskNoPageHead => 'Kryfo က ၎င်း၏ စာမျက်နှာကို မဖွင့်နိုင်ခဲ့ပါ';
 
   @override
   String get shareDeskNoPageLine => 'ထပ်စမ်းပါ။ ဆက်ဖြစ်နေပါက USB သုံးပါ။';
@@ -13688,16 +12589,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskPageOff => 'စာမျက်နှာ ပိတ်ပြီး ၎င်း၏ port လည်း ပိတ်ပြီ။';
 
   @override
-  String get shareDeskWinOffLine =>
-      'Kryfo ၏ စာမျက်နှာ ပိတ်ပြီ။ ပြီးလျှင် Windows ဆက်တင်တွင် မိုဘိုင်း ဟော့စပေါ့ကို ပိတ်ပါ။';
+  String get shareDeskWinOffLine => 'Kryfo ၏ စာမျက်နှာ ပိတ်ပြီ။ ပြီးလျှင် Windows ဆက်တင်တွင် မိုဘိုင်း ဟော့စပေါ့ကို ပိတ်ပါ။';
 
   @override
-  String get shareDeskStoppedZero =>
-      'ဤတစ်ကြိမ် မည်သူမျှ ဒေါင်းလုဒ် မလုပ်ခဲ့ပါ။ စာမျက်နှာ ပိတ်ပြီး ၎င်း၏ port လည်း ပိတ်ပြီ။';
+  String get shareDeskStoppedZero => 'ဤတစ်ကြိမ် မည်သူမျှ ဒေါင်းလုဒ် မလုပ်ခဲ့ပါ။ စာမျက်နှာ ပိတ်ပြီး ၎င်း၏ port လည်း ပိတ်ပြီ။';
 
   @override
-  String get shareDeskUsbLine =>
-      'သိမ်းမည့်အရာကို ရွေးပါ၊ ထို့နောက် USB သို့မဟုတ် ဖိုင်တွဲကို ရွေးပါ။ စကားလုံး 4 လုံးပါ မှတ်စုတို တစ်ခု ပါသွားမည်။';
+  String get shareDeskUsbLine => 'သိမ်းမည့်အရာကို ရွေးပါ၊ ထို့နောက် USB သို့မဟုတ် ဖိုင်တွဲကို ရွေးပါ။ စကားလုံး 4 လုံးပါ မှတ်စုတို တစ်ခု ပါသွားမည်။';
 
   @override
   String get shareDeskNoteHint => 'စကားလုံး 4 လုံးနှင့် hash command များ';
@@ -13712,12 +12610,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskOpenFolder => 'ဖိုင်တွဲ ဖွင့်ရန်';
 
   @override
-  String get shareDeskSavedLater =>
-      'နောက်မှ ရရှိမည့်သူ- မဖွင့်မီ ဖိုင်၏ စကားလုံး 4 လုံး သို့မဟုတ် hash ကို မှတ်စုနှင့် တိုက်စစ်ပါ။';
+  String get shareDeskSavedLater => 'နောက်မှ ရရှိမည့်သူ- မဖွင့်မီ ဖိုင်၏ စကားလုံး 4 လုံး သို့မဟုတ် hash ကို မှတ်စုနှင့် တိုက်စစ်ပါ။';
 
   @override
-  String get shareDeskSpaceFewer =>
-      'ဖိုင်တစ်ခု၏ အမှန်ခြစ်ကို ဖြုတ်ပါ သို့မဟုတ် အခြားနေရာ ရွေးပါ။';
+  String get shareDeskSpaceFewer => 'ဖိုင်တစ်ခု၏ အမှန်ခြစ်ကို ဖြုတ်ပါ သို့မဟုတ် အခြားနေရာ ရွေးပါ။';
 
   @override
   String get shareDeskSpaceOther => 'အခြားနေရာ ရွေးပါ။';
@@ -13731,28 +12627,22 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get shareDeskNoteCheck =>
-      'ဖိုင်ကို မဖွင့်မီ သို့မဟုတ် မထည့်သွင်းမီ စစ်ပါ။ ကွန်ပျူတာဖိုင်၏ SHA-256 hash သည် အောက်ပါ စာလုံးများဖြင့်ပင် စသည်။ Android ဖိုင်သည် Kryfo ပထမဆုံးဖွင့်သည့်အခါ ၎င်း၏ စကားလုံး 4 လုံးကို ပြသည်။';
+  String get shareDeskNoteCheck => 'ဖိုင်ကို မဖွင့်မီ သို့မဟုတ် မထည့်သွင်းမီ စစ်ပါ။ ကွန်ပျူတာဖိုင်၏ SHA-256 hash သည် အောက်ပါ စာလုံးများဖြင့်ပင် စသည်။ Android ဖိုင်သည် Kryfo ပထမဆုံးဖွင့်သည့်အခါ ၎င်း၏ စကားလုံး 4 လုံးကို ပြသည်။';
 
   @override
-  String get shareDeskNoCopyHead =>
-      'ဤကွန်ပျူတာတွင် ၎င်း၏ ထည့်သွင်းကိရိယာ မိတ္တူ မရှိသေးပါ';
+  String get shareDeskNoCopyHead => 'ဤကွန်ပျူတာတွင် ၎င်း၏ ထည့်သွင်းကိရိယာ မိတ္တူ မရှိသေးပါ';
 
   @override
-  String get shareDeskNoCopyWin =>
-      'setup ဖိုင်ဖြင့် ထည့်သွင်းသည့်အခါ Kryfo က မိတ္တူတစ်ခု သိမ်းထားသည်။ zip နှင့် အဟောင်း ထည့်သွင်းမှုများတွင် မရှိပါ။';
+  String get shareDeskNoCopyWin => 'setup ဖိုင်ဖြင့် ထည့်သွင်းသည့်အခါ Kryfo က မိတ္တူတစ်ခု သိမ်းထားသည်။ zip နှင့် အဟောင်း ထည့်သွင်းမှုများတွင် မရှိပါ။';
 
   @override
-  String get shareDeskNoCopyLinux =>
-      'install.sh ကို ၎င်းလာခဲ့သည့် tar.gz ပေးသည့်အခါ Kryfo က မိတ္တူတစ်ခု သိမ်းထားသည်။';
+  String get shareDeskNoCopyLinux => 'install.sh ကို ၎င်းလာခဲ့သည့် tar.gz ပေးသည့်အခါ Kryfo က မိတ္တူတစ်ခု သိမ်းထားသည်။';
 
   @override
-  String get shareDeskStillAndroid =>
-      'Android ဖုန်းများအတွက် Kryfo ကိုမူ ပေးနိုင်ဆဲ ဖြစ်သည်။';
+  String get shareDeskStillAndroid => 'Android ဖုန်းများအတွက် Kryfo ကိုမူ ပေးနိုင်ဆဲ ဖြစ်သည်။';
 
   @override
-  String get shareDeskGetAndroidLine =>
-      'Tor မှတစ်ဆင့် ရယူပြီးနောက် Android ဖုန်းများအတွက် Kryfo ကို ပေးနိုင်သည်။';
+  String get shareDeskGetAndroidLine => 'Tor မှတစ်ဆင့် ရယူပြီးနောက် Android ဖုန်းများအတွက် Kryfo ကို ပေးနိုင်သည်။';
 
   @override
   String get shareDeskGetAndroid => 'Android ဗားရှင်း ရယူရန်';
@@ -13767,15 +12657,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskOtherHeadRunning => '*Tor မှတစ်ဆင့်* ရယူနေသည်';
 
   @override
-  String get shareDeskOtherLine =>
-      'Kryfo ၏ ထုတ်ဝေမှု စာမျက်နှာမှ။ ဖိုင်တိုင်းကို မသိမ်းမီ Kryfo ၏ checksum များနှင့် လက်မှတ်သော့ဖြင့် စစ်ဆေးသည်။';
+  String get shareDeskOtherLine => 'Kryfo ၏ ထုတ်ဝေမှု စာမျက်နှာမှ။ ဖိုင်တိုင်းကို မသိမ်းမီ Kryfo ၏ checksum များနှင့် လက်မှတ်သော့ဖြင့် စစ်ဆေးသည်။';
 
   @override
   String get shareDeskOtherKeep => 'ယင်းအတောအတွင်း Kryfo ကို ဆက်သုံးနိုင်သည်။';
 
   @override
-  String get shareDeskOtherTor =>
-      'ဤ Kryfo ဗားရှင်း၏ ဖိုင်များသာ။ ဘာမှ အလိုလို မစပါ။';
+  String get shareDeskOtherTor => 'ဤ Kryfo ဗားရှင်း၏ ဖိုင်များသာ။ ဘာမှ အလိုလို မစပါ။';
 
   @override
   String shareDeskAlready(String size) {
@@ -13815,19 +12703,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareDeskFetchSig => 'Kryfo လက်မှတ် မထိုးထားသဖြင့် ဖျက်လိုက်သည်';
 
   @override
-  String get shareDeskFetchHash =>
-      'Kryfo ၏ checksum များနှင့် မကိုက်ညီသဖြင့် ဖျက်လိုက်သည်';
+  String get shareDeskFetchHash => 'Kryfo ၏ checksum များနှင့် မကိုက်ညီသဖြင့် ဖျက်လိုက်သည်';
 
   @override
   String get shareDeskFetchSpace => 'ဤကွန်ပျူတာတွင် နေရာ မလုံလောက်ပါ';
 
   @override
-  String get shareDeskFetchNet =>
-      'ချိတ်ဆက်မှု ပြတ်သွားသည်။ ရပ်ခဲ့သည့်နေရာမှ ဆက်ရန် ထပ်စမ်းပါ။';
+  String get shareDeskFetchNet => 'ချိတ်ဆက်မှု ပြတ်သွားသည်။ ရပ်ခဲ့သည့်နေရာမှ ဆက်ရန် ထပ်စမ်းပါ။';
 
   @override
-  String get shareDeskStoppedGetting =>
-      'ရပ်လိုက်သည်။ ရပ်ခဲ့သည့်နေရာမှ ဆက်ရန် ထပ်စမ်းပါ။';
+  String get shareDeskStoppedGetting => 'ရပ်လိုက်သည်။ ရပ်ခဲ့သည့်နေရာမှ ဆက်ရန် ထပ်စမ်းပါ။';
 
   @override
   String get shareDeskGetThem => 'ရယူပါ';
@@ -13858,8 +12743,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get sharePageSmartScreen =>
-      'Windows က သင့် PC ကို ကာကွယ်ခဲ့သည်ဟု ပြောနိုင်သည်။ \"More info\" ကို ရွေးပြီး \"Run anyway\" ကို ရွေးပါ။';
+  String get sharePageSmartScreen => 'Windows က သင့် PC ကို ကာကွယ်ခဲ့သည်ဟု ပြောနိုင်သည်။ \"More info\" ကို ရွေးပြီး \"Run anyway\" ကို ရွေးပါ။';
 
   @override
   String get sharePageDiffStart => 'အစ မတူဘူးလား။ မဖွင့်ပါနှင့်။ ဖျက်ပါ။';
@@ -13870,15 +12754,13 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get sharePageAskAndroid =>
-      'သင့်သူငယ်ချင်းကို Android ဗားရှင်းကို အရင်ရယူရန် သို့မဟုတ် အက်ပ်ဖိုင်ကို အခြားနည်းဖြင့် ပို့ပေးရန် ပြောပါ။';
+  String get sharePageAskAndroid => 'သင့်သူငယ်ချင်းကို Android ဗားရှင်းကို အရင်ရယူရန် သို့မဟုတ် အက်ပ်ဖိုင်ကို အခြားနည်းဖြင့် ပို့ပေးရန် ပြောပါ။';
 
   @override
   String get shareRxBadHead => 'ဤမိတ္တူကို မသုံးပါနှင့်';
 
   @override
-  String get shareRxBadLine =>
-      'ယခုပင် ဖျက်ပါ။ ထို့နောက် kryfo.app၊ F-Droid သို့မဟုတ် ယုံကြည်ရသူထံမှ Kryfo ကို ယူပါ။';
+  String get shareRxBadLine => 'ယခုပင် ဖျက်ပါ။ ထို့နောက် kryfo.app၊ F-Droid သို့မဟုတ် ယုံကြည်ရသူထံမှ Kryfo ကို ယူပါ။';
 
   @override
   String get shareRxDelete => 'ဤအက်ပ်ကို ဖျက်ရန်';
@@ -13890,8 +12772,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareRxRedHead => 'ဤမိတ္တူကို Kryfo လက်မှတ်ထိုးထားခြင်း မဟုတ်ပါ';
 
   @override
-  String get shareRxRedLine =>
-      '၎င်း၏ စကားလုံး 4 လုံးသည် Kryfo ၏ စကားလုံးများ မဟုတ်ပါ။ မသုံးပါနှင့်။ ဖျက်ပြီး Kryfo ကို ပြန်ယူပါ။';
+  String get shareRxRedLine => '၎င်း၏ စကားလုံး 4 လုံးသည် Kryfo ၏ စကားလုံးများ မဟုတ်ပါ။ မသုံးပါနှင့်။ ဖျက်ပြီး Kryfo ကို ပြန်ယူပါ။';
 
   @override
   String shareRxRedCard(String words) {
@@ -13902,8 +12783,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get shareAppFile => 'အက်ပ်ဖိုင် ပို့ရန်';
 
   @override
-  String get shareWordsAskLine =>
-      'သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။';
+  String get shareWordsAskLine => 'သူတို့၏ Kryfo ပြသော စကားလုံး 4 လုံးကို ဖတ်ပြခိုင်းပါ။ ဤစကားလုံးများသည် သင့်ဟာ ဖြစ်သည်။';
 
   @override
   String mediaSetPhotosSaved(int count, String n) {
@@ -13953,12 +12833,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoQualityLight => 'ပေါ့ပါး';
 
   @override
-  String get photoQualityOriginalLine =>
-      'ရိုက်ထားသည့်အတိုင်း ပစ်ဆယ်တိုင်း။ တည်နေရာနှင့် ကင်မရာ အသေးစိတ်ကို ဆက်လက် ဖယ်ရှားပါသည်။';
+  String get photoQualityOriginalLine => 'ရိုက်ထားသည့်အတိုင်း ပစ်ဆယ်တိုင်း။ တည်နေရာနှင့် ကင်မရာ အသေးစိတ်ကို ဆက်လက် ဖယ်ရှားပါသည်။';
 
   @override
-  String get photoQualityStandardLine =>
-      'မည်သည့် မျက်နှာပြင်တွင်မဆို ပြတ်သားပြီး မြန်မြန် ပို့နိုင်သည်။';
+  String get photoQualityStandardLine => 'မည်သည့် မျက်နှာပြင်တွင်မဆို ပြတ်သားပြီး မြန်မြန် ပို့နိုင်သည်။';
 
   @override
   String get photoQualityLightLine => 'အသေးဆုံး၊ နှေးသော ကွန်ရက်များအတွက်။';
@@ -13967,8 +12845,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get photoQualityHint => 'သင်ပို့သော ဓာတ်ပုံများအတွက်';
 
   @override
-  String get photoQualitySheetLine =>
-      'သင့်ဓာတ်ပုံများ ပို့သည့် အရွယ်အစား။ ပို့တိုင်း အခြားတစ်ခုကို ရွေးနိုင်သည်။';
+  String get photoQualitySheetLine => 'သင့်ဓာတ်ပုံများ ပို့သည့် အရွယ်အစား။ ပို့တိုင်း အခြားတစ်ခုကို ရွေးနိုင်သည်။';
 
   @override
   String photoQualityAbout(String size) {
@@ -13978,5 +12855,27 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String photoQualitySizeA11y(String quality, String size) {
     return '$quality၊ $size ခန့်';
+  }
+
+  @override
+  String get voiceHowTitle => 'အလုပ်လုပ်ပုံ';
+
+  @override
+  String get voiceHowWhat => 'အသံမက်ဆေ့ချ်များကို တစ်ခုချင်းစီ၏ အောက်တွင် ဖတ်နိုင်သော စာအဖြစ် ပြောင်းပေးသည်။';
+
+  @override
+  String get voiceHowHere => 'အားလုံးကို ဤဖုန်းပေါ်တွင်သာ လုပ်ဆောင်ပြီး အင်တာနက် မရှိလည်း ရသည်။ သင်ကြားရသည့်အရာ ဘယ်နေရာမှ မပို့ပါ။';
+
+  @override
+  String get voiceHowHereDesk => 'အားလုံးကို ဤကွန်ပျူတာပေါ်တွင်သာ လုပ်ဆောင်ပြီး အင်တာနက် မရှိလည်း ရသည်။ သင်ကြားရသည့်အရာ ဘယ်နေရာမှ မပို့ပါ။';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'စကားပြော မော်ဒယ် Whisper သည် $size ခန့် ရှိသည်။ ထို့ကြောင့် အင်တာနက်မပါဘဲ ဘာသာစကားများစွာကို နားလည်နိုင်သည်။ တစ်ကြိမ်သာ ဒေါင်းလုဒ်လုပ်ပြီး သင်မပြောင်းလျှင် Wi-Fi ဖြင့်သာ ဖြစ်သည်။';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'ဖျက်ရန် $model ဘေးရှိ အမှိုက်ပုံးကို နှိပ်ပါ။ ပြုလုပ်ပြီးသား စာသားများ ကျန်ရှိနေမည်။';
   }
 }

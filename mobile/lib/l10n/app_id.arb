@@ -3681,5 +3681,11 @@
   "photoQualityHint": "Untuk foto yang kamu kirim",
   "photoQualitySheetLine": "Ukuran foto yang kamu kirim. Kamu bisa memilih yang lain setiap kali mengirim.",
   "photoQualityAbout": "sekitar {size}",
-  "photoQualitySizeA11y": "{quality}, sekitar {size}"
+  "photoQualitySizeA11y": "{quality}, sekitar {size}",
+  "voiceHowTitle": "Cara kerjanya",
+  "voiceHowWhat": "Pesan suara berubah jadi teks yang bisa kamu baca tepat di bawahnya.",
+  "voiceHowHere": "Semuanya berjalan di ponsel ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.",
+  "voiceHowHereDesk": "Semuanya berjalan di komputer ini, bahkan tanpa internet. Tidak ada yang kamu dengar dikirim ke mana pun.",
+  "voiceHowSize": "Model suara, Whisper, sekitar {size}. Itulah yang membuatnya bisa memahami banyak bahasa tanpa internet. Diunduh sekali, hanya lewat Wi-Fi kecuali kamu mengubahnya.",
+  "voiceHowDelete": "Untuk menghapusnya, ketuk tempat sampah di samping {model}. Transkrip yang sudah dibuat tetap ada."
 }

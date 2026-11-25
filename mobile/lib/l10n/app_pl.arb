@@ -3681,5 +3681,11 @@
   "photoQualityHint": "Dla wysyłanych zdjęć",
   "photoQualitySheetLine": "Rozmiar, w jakim wysyłane są zdjęcia. Przy każdym wysyłaniu możesz wybrać inny.",
   "photoQualityAbout": "ok. {size}",
-  "photoQualitySizeA11y": "{quality}, ok. {size}"
+  "photoQualitySizeA11y": "{quality}, ok. {size}",
+  "voiceHowTitle": "Jak to działa",
+  "voiceHowWhat": "Wiadomości głosowe zamieniają się w tekst, który czytasz tuż pod każdą z nich.",
+  "voiceHowHere": "Wszystko działa na tym telefonie, nawet bez internetu. Nic z tego, co słyszysz, nigdzie nie trafia.",
+  "voiceHowHereDesk": "Wszystko działa na tym komputerze, nawet bez internetu. Nic z tego, co słyszysz, nigdzie nie trafia.",
+  "voiceHowSize": "Model mowy, Whisper, ma około {size}. Dzięki temu rozumie wiele języków bez internetu. Pobiera się raz, tylko przez Wi-Fi, chyba że to zmienisz.",
+  "voiceHowDelete": "Aby go usunąć, stuknij kosz obok pozycji {model}. Gotowe transkrypcje zostaną."
 }

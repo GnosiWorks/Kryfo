@@ -3681,5 +3681,11 @@
   "photoQualityHint": "ለሚልኳቸው ፎቶዎች",
   "photoQualitySheetLine": "ፎቶዎችዎ የሚላኩበት መጠን። በእያንዳንዱ ጊዜ ሲልኩ ሌላ መምረጥ ይችላሉ።",
   "photoQualityAbout": "በግምት {size}",
-  "photoQualitySizeA11y": "{quality}፣ በግምት {size}"
+  "photoQualitySizeA11y": "{quality}፣ በግምት {size}",
+  "voiceHowTitle": "እንዴት እንደሚሰራ",
+  "voiceHowWhat": "የድምፅ መልዕክቶች ከእያንዳንዳቸው ስር ሊያነቡት ወደሚችሉት ጽሑፍ ይቀየራሉ።",
+  "voiceHowHere": "ሁሉም ነገር በዚህ ስልክ ላይ ይሰራል፣ ኢንተርኔት ባይኖርም። የሚሰሙት ምንም ነገር ወደየትም አይላክም።",
+  "voiceHowHereDesk": "ሁሉም ነገር በዚህ ኮምፒውተር ላይ ይሰራል፣ ኢንተርኔት ባይኖርም። የሚሰሙት ምንም ነገር ወደየትም አይላክም።",
+  "voiceHowSize": "የንግግር ሞዴሉ Whisper በግምት {size} ነው። ብዙ ቋንቋዎችን ያለ ኢንተርኔት እንዲረዳ የሚያስችለው ይህ ነው። አንድ ጊዜ ይወርዳል፣ ካልቀየሩት በስተቀር በWi-Fi ብቻ።",
+  "voiceHowDelete": "ለማጥፋት ከ{model} አጠገብ ያለውን የቆሻሻ መጣያ ይንኩ። አስቀድመው የተሰሩ ግልባጮች ይቆያሉ።"
 }

@@ -3681,5 +3681,11 @@
   "photoQualityHint": "보내는 사진에 적용돼요",
   "photoQualitySheetLine": "사진을 보낼 때의 크기예요. 보낼 때마다 다른 크기를 고를 수 있어요.",
   "photoQualityAbout": "약 {size}",
-  "photoQualitySizeA11y": "{quality}, 약 {size}"
+  "photoQualitySizeA11y": "{quality}, 약 {size}",
+  "voiceHowTitle": "작동 방식",
+  "voiceHowWhat": "음성 메시지가 글자로 바뀌어 각 메시지 바로 아래에서 읽을 수 있어요.",
+  "voiceHowHere": "모든 과정이 이 휴대폰에서 이루어지고 인터넷이 없어도 돼요. 듣는 내용은 어디에도 보내지지 않아요.",
+  "voiceHowHereDesk": "모든 과정이 이 컴퓨터에서 이루어지고 인터넷이 없어도 돼요. 듣는 내용은 어디에도 보내지지 않아요.",
+  "voiceHowSize": "음성 모델 Whisper는 약 {size}예요. 덕분에 인터넷 없이도 여러 언어를 알아들어요. 한 번만 내려받고, 바꾸지 않으면 Wi-Fi에서만 받아요.",
+  "voiceHowDelete": "지우려면 {model} 옆의 휴지통을 누르세요. 이미 만든 텍스트는 남아 있어요."
 }
