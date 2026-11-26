@@ -1060,6 +1060,25 @@ Map<String, String>? linkPartsOf(String link) {
   }
 }
 
+/// find by @name: one exact lookup of [name], on the route adding by @name
+/// takes. the caller checks registryReady first. a quiet session looks up
+/// as the everyday one does (kDecoyLooksUp), or answers as unreachable
+Future<({PublicHandle? who, PeopleError error})> lookupNameExact(String name) {
+  if (sessionQuiet && !kDecoyLooksUp) {
+    return unreachedLater((who: null, error: PeopleError.unreachable));
+  }
+  return lookupExact(
+    name,
+    sessionQuiet ? engine.decoyTorGetJson : _torGetJsonOnIsolate,
+    idOf: nameIdOfForTest ?? engine.idFromEdPub,
+    v4FaceOf: v4FaceOfLink,
+  );
+}
+
+/// the words of a key, stood in by a test of find by @name
+@visibleForTesting
+String Function(String pub)? nameIdOfForTest;
+
 /// the face key (hex) of a v4 link that passes every reader check and
 /// shows a face, null for any other
 String? v4FaceOfLink(String link) {

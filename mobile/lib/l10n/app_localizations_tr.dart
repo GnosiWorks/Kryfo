@@ -13089,4 +13089,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Güncelleme başlatılamadı. Birazdan tekrar deneyin.';
+
+  @override
+  String get findNameRow => '@name ile bul';
+
+  @override
+  String get findNameRowLine => 'Birini herkese açık adıyla bulun';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'En az 3 harf ya da rakam yazın';
 }

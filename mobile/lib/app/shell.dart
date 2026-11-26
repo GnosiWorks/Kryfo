@@ -133,6 +133,17 @@ Future<void> showAddContact(BuildContext context) async {
     await (onDesktop ? openDeskShare(context) : openShareKryfo(context));
     return;
   }
+  if (action == 'find') {
+    final line = await showHaloSheet<String>(
+      context,
+      builder: (_) => const FindNameSheet(),
+    );
+    if (line == null || !context.mounted) return;
+    await appState.refreshContacts();
+    if (!context.mounted) return;
+    showHaloToast(context, line);
+    return;
+  }
 
   String uri;
   if (action == 'scan') {
@@ -296,6 +307,15 @@ class _AddSheetState extends State<_AddSheet>
                 ),
               ),
             ],
+            // find by @name: its own row, the one exact lookup of a name
+            if (findNameNew)
+              _ShareRow(
+                key: const ValueKey('findNameRow'),
+                icon: Icons.alternate_email_rounded,
+                title: l10n.findNameRow,
+                hint: l10n.findNameRowLine,
+                onTap: () => Navigator.pop(sheetCtx, 'find'),
+              ),
             const SizedBox(height: 14),
             AnimatedBuilder(
               animation: _shake,
@@ -481,7 +501,15 @@ class _AddSheetState extends State<_AddSheet>
 class _ShareRow extends StatelessWidget {
   final VoidCallback onTap;
   final String hint;
-  const _ShareRow({required this.onTap, required this.hint});
+  final String? title;
+  final IconData icon;
+  const _ShareRow({
+    super.key,
+    required this.onTap,
+    required this.hint,
+    this.title,
+    this.icon = Icons.wifi_rounded,
+  });
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -505,11 +533,7 @@ class _ShareRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 alignment: Alignment.center,
-                child: Icon(
-                  Icons.wifi_rounded,
-                  size: 20,
-                  color: HaloColors.amber,
-                ),
+                child: Icon(icon, size: 20, color: HaloColors.amber),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -517,7 +541,7 @@ class _ShareRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.shareNoKryfoYet,
+                      title ?? l10n.shareNoKryfoYet,
                       style: HaloType.sans(
                         size: 14.5,
                         weight: FontWeight.w600,

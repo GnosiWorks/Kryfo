@@ -22683,6 +22683,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t start the update. Try again in a moment.'**
   String get pcUpdateCouldNotStart;
+
+  /// add someone sheet: the row that opens find by @name (an exact lookup of one public name)
+  ///
+  /// In en, this message translates to:
+  /// **'Find by @name'**
+  String get findNameRow;
+
+  /// add someone sheet: the line under find by @name, what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Look someone up by their public name'**
+  String get findNameRowLine;
+
+  /// find by @name: the field hint after the fixed @; a public name is a-z, 0-9 and _, so it stays as is
+  ///
+  /// In en, this message translates to:
+  /// **'name'**
+  String get findNameHint;
+
+  /// find by @name and search: shown while fewer than 3 letters or digits are typed; nothing is asked yet
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 letters or digits'**
+  String get findNameShort;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

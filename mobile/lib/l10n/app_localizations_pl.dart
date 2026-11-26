@@ -13281,4 +13281,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Nie udało się rozpocząć aktualizacji. Spróbuj ponownie za chwilę.';
+
+  @override
+  String get findNameRow => 'Znajdź po @name';
+
+  @override
+  String get findNameRowLine => 'Znajdź kogoś po jego publicznej nazwie';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Wpisz co najmniej 3 litery lub cyfry';
 }
