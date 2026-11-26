@@ -69,7 +69,7 @@ String fileMetaLine(
       facts.ext.isEmpty ||
       fileToneOf(facts) == FileTone.audio ||
       fileToneOf(facts) == FileTone.video ||
-      officeFile(facts);
+      (officeFile(facts) && facts.ext.isEmpty);
   return [
     if (glyph) kind,
     if (pages != null) l10n.filePages(pages, whole(pages)),

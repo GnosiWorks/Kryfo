@@ -102,6 +102,18 @@ Future<FileSheetPick?> showFileSheet(
                 ),
               ],
             ),
+            // a picture that came here: said plainly that it is not shown
+            if (facts.kind == FileKind.picture) ...[
+              const SizedBox(height: 12),
+              Text(
+                l10n.filePictureNotHere,
+                style: HaloType.sans(
+                  size: 13.5,
+                  color: HaloColors.text,
+                  height: 1.4,
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             for (final p in fileSheetPicks(facts)) ...[
               _PickLine(

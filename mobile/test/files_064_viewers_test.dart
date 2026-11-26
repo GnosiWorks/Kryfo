@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/csv_read.dart';
+import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
 import 'package:kryfo/file_kind.dart';
 import 'package:kryfo/file_pages.dart';
 import 'package:kryfo/l10n/l10n.dart';
@@ -312,9 +313,9 @@ void main() {
     }
     expect(find.byType(SvgGlance), findsOneWidget);
     if (real) {
-      expect(find.textContaining('XLSX · 3 sheets · '), findsOneWidget);
-      expect(find.textContaining('PPTX · 2 slides · '), findsOneWidget);
-      expect(find.textContaining('ODS · '), findsOneWidget);
+      expect(find.textContaining('3 sheets · '), findsOneWidget);
+      expect(find.textContaining('2 slides · '), findsOneWidget);
+      expect(find.text('ODS'), findsOneWidget);
     }
     await shot(t, '1_chat_cards');
     // what a tap opens
@@ -825,5 +826,145 @@ void main() {
     await settle(t);
     expect(find.text(l10n.fileSvgSimple), findsOneWidget);
     await shot(t, '10_svg_simple');
+  });
+
+  group('on a computer', () {
+    setUp(() {
+      onDesktop = true;
+      // the computer's own rules, not a test's
+      pictureApartHereForTest = null;
+      pdfViewHereForTest = null;
+    });
+    tearDown(() => onDesktop = false);
+
+    test('every kind goes to its viewer or to its card, never a broken '
+        'view', () {
+      FileView? v(String n) => fileViewOf(FileFacts(kindOfName(n), extOf(n)));
+      expect(v('notes.txt'), FileView.text);
+      expect(v('README.md'), FileView.text);
+      expect(v('kryfo.log'), FileView.text);
+      expect(v('data.json'), FileView.text);
+      expect(v('main.py'), FileView.text);
+      expect(v('budget.csv'), FileView.table);
+      expect(v('people.tsv'), FileView.table);
+      expect(v('logo.svg'), FileView.svg);
+      expect(v('voice.ogg'), FileView.audio);
+      // no pdf renderer, no heic or avif decoder here: their cards
+      expect(v('paper.pdf'), isNull);
+      expect(v('IMG_1.heic'), isNull);
+      expect(v('IMG_1.heif'), isNull);
+      expect(v('IMG_1.avif'), isNull);
+      expect(v('numbers.xlsx'), isNull);
+      expect(v('deck.pptx'), isNull);
+      expect(v('minutes.odt'), isNull);
+      expect(pictureApartHere, isFalse);
+    });
+
+    testWidgets('the text, table and svg viewers draw', (t) async {
+      final txt = _put('in_d.log', _log);
+      await show(
+        t,
+        TextViewer(
+          path: txt.path,
+          name: 'd.log',
+          facts: facts(txt.path, 'd.log'),
+        ),
+      );
+      await settle(t);
+      expect(find.byType(TextLinesView), findsOneWidget);
+      expect(find.byTooltip(l10n.fileSearchIn), findsOneWidget);
+      final csv = _put('in_d.csv', _budget(30));
+      await show(
+        t,
+        TableViewer(
+          key: const ValueKey('t'),
+          path: csv.path,
+          name: 'd.csv',
+          facts: facts(csv.path, 'd.csv'),
+        ),
+      );
+      await settle(t);
+      expect(
+        t.state<TableViewerState>(find.byType(TableViewer)).table,
+        isNotNull,
+      );
+      final svg = _put(
+        'in_d.svg',
+        File('assets/icon/kryfo_ring.svg').readAsStringSync(),
+      );
+      await show(
+        t,
+        SvgViewer(
+          key: const ValueKey('s'),
+          path: svg.path,
+          name: 'd.svg',
+          facts: facts(svg.path, 'd.svg'),
+        ),
+      );
+      await settle(t);
+      expect(t.state<SvgViewerState>(find.byType(SvgViewer)).art, isNotNull);
+      expect(find.text(l10n.filePictureNotHere), findsNothing);
+    });
+
+    Future<void> sheetOf(WidgetTester t, File f, String name) async {
+      final fx = await t.runAsync(() => readFileFacts(f.path, name));
+      await t.runAsync(() => pdfPageCount(f.path));
+      await t.runAsync(() => officeParts(f.path, fx!));
+      await show(
+        t,
+        Builder(
+          builder: (ctx) => Center(
+            child: TextButton(
+              onPressed: () =>
+                  showFileSheet(ctx, path: f.path, name: name, facts: fx!),
+              child: const Text('file'),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.text('file'));
+      for (
+        var i = 0;
+        i < 40 && find.text(l10n.fileOpenWith).evaluate().isEmpty;
+        i++
+      ) {
+        await settle(t, 1);
+      }
+      await t.pumpAndSettle();
+      expect(find.text(l10n.fileOpenWith), findsOneWidget);
+    }
+
+    testWidgets('a pdf: its card with its pages and the way out', (t) async {
+      final src = File('$_corpus/doc-corpus/pdf/pdfjs-tracemonkey.pdf');
+      final f = _put(
+        'in_paper.pdf',
+        src.existsSync()
+            ? src.readAsBytesSync()
+            : utf8.encode('%PDF-1.4\n<< /Type /Pages /Count 14 >>\n'),
+      );
+      await sheetOf(t, f, 'paper.pdf');
+      expect(find.textContaining('14 pages'), findsOneWidget);
+    });
+
+    testWidgets('an office file: its card, its sheets, the way out', (t) async {
+      final src = File('$_corpus/doc-corpus/office/SampleSS.xlsx');
+      final f = _put(
+        'in_numbers.xlsx',
+        src.existsSync() ? src.readAsBytesSync() : List.filled(900, 7),
+      );
+      await sheetOf(t, f, 'numbers.xlsx');
+      if (src.existsSync()) {
+        expect(find.textContaining('3 sheets'), findsOneWidget);
+      }
+    });
+
+    testWidgets('a heic: its card says plainly it is not shown here', (
+      t,
+    ) async {
+      final f = _put('in_IMG_1.heic', [..._heicHead(), ...List.filled(64, 3)]);
+      await sheetOf(t, f, 'IMG_1.heic');
+      expect(find.text(l10n.filePictureNotHere), findsOneWidget);
+      await shot(t, '11_desktop_heic_sheet');
+    });
   });
 }

@@ -149,11 +149,6 @@ String fileBadgeLabel(FileFacts facts) {
   return e.length <= 4 ? e : e.substring(0, 4);
 }
 
-/// whether the tile shows a glyph in place of the extension: the line
-/// under the name then says the extension
-bool fileBadgeGlyphed(FileFacts facts) =>
-    _glyphOf(fileToneOf(facts), facts) != null || facts.ext == 'zip';
-
 IconData? _glyphOf(FileTone t, FileFacts facts) {
   if (facts.installer) return Icons.install_mobile_outlined;
   if (officeFile(facts)) {
@@ -206,6 +201,27 @@ class FileBadge extends StatelessWidget {
         ),
         child: zip
             ? ZipMark(color: ink, size: size * 0.5)
+            // an office file: its glyph, and its extension small under it,
+            // so the tile says what it is wherever it stands
+            : glyph != null && officeFile(facts) && label.isNotEmpty
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(glyph, size: size * 0.4, color: ink),
+                  SizedBox(height: size * 0.02),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    textScaler: TextScaler.noScaling,
+                    textDirection: TextDirection.ltr,
+                    style: HaloType.mono(
+                      size: size * 0.2,
+                      weight: FontWeight.w700,
+                      color: ink,
+                    ).copyWith(height: 1),
+                  ),
+                ],
+              )
             : glyph != null
             ? Icon(glyph, size: size * 0.5, color: ink)
             : FittedBox(

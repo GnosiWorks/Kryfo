@@ -14,7 +14,7 @@ import '../l10n/l10n.dart';
 import '../lock_state.dart';
 import '../main.dart' show session;
 import '../open_file.dart';
-import '../picture_apart.dart' show apartViewable, bytesSayApart;
+import '../picture_apart.dart' show apartViewable, bytesSayApart, kApartExts;
 import '../picture_gate.dart' show arrivedHere, fileMayDecode;
 import '../screens/dev_about_sheet.dart' show devForwardTarget;
 import '../screens/forward_sheet.dart' show pickWordsChat;
@@ -67,6 +67,9 @@ FileFacts fileFactsOrName(String path, String? name) =>
 /// installer never opens
 FileView? fileViewOf(FileFacts facts) {
   if (facts.installer) return null;
+  // a computer has no decoder for a heic or an avif: never a broken photo,
+  // its card and the way out instead
+  if (onDesktop && kApartExts.contains(facts.ext)) return null;
   if (fileShapeOf(facts) == FileShape.picture) return FileView.picture;
   if (fileShapeOf(facts) == FileShape.video) return FileView.video;
   if (facts.kind == FileKind.pdf) return pdfViewHere ? FileView.pdf : null;
