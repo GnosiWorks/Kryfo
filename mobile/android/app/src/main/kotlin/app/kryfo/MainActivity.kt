@@ -14,7 +14,6 @@ import android.content.ClipboardManager
 import android.os.PersistableBundle
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.content.res.Configuration
 import android.graphics.Color
 import java.io.ByteArrayOutputStream
 import android.graphics.Matrix
@@ -433,12 +432,7 @@ open class MainActivity : FlutterFragmentActivity() {
     private fun underBars() {
         if (Build.VERSION.SDK_INT >= 35) return
         val clear = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
-        val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
-        val nav = when (NavLook.of(Build.VERSION.SDK_INT, night)) {
-            NavLook.DARK -> SystemBarStyle.dark(Color.TRANSPARENT)
-            NavLook.LIGHT -> SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        }
+        val nav = if (Build.VERSION.SDK_INT >= 29) clear else SystemBarStyle.dark(Color.TRANSPARENT)
         enableEdgeToEdge(clear, nav)
     }
 
