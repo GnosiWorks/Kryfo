@@ -265,6 +265,15 @@ func torDialNoteAt(addr string, err error, now time.Time) {
 	torHealth.fails++
 }
 
+// tor dropped its onion memory (a NEWNYM): the onion refusals so far start
+// over. torHealth is a leaf lock, taken under routeMu too
+func torOnionForget() {
+	torHealth.Lock()
+	torHealth.onionFails, torHealth.onionCoded = 0, 0
+	torHealth.firstOnionFail = time.Time{}
+	torHealth.Unlock()
+}
+
 // a new route: what the old one did proves nothing about it
 func torHealthReset() {
 	torHealth.Lock()

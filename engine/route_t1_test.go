@@ -102,14 +102,21 @@ func TestRelaysDownWhileTorCarriesIsNoDeafTor(t *testing.T) {
 			}
 		}
 		torRestartable = old
-		bounces := 0
+		bounces, nyms := 0, 0
 		for _, w := range whys {
 			switch {
-			case strings.HasPrefix(w, deafNewnymWhy), strings.HasPrefix(w, deafRestartWhy):
+			case strings.HasPrefix(w, deafRestartWhy):
 				t.Errorf("own process %t: %q while tor carries", own, w)
+			case strings.HasPrefix(w, deafNewnymWhy):
+				// review f1: the one NEWNYM comes first, the refusals going on
+				// after it are what reads as our relays down
+				nyms++
 			case !rescueIsStep(w):
 				bounces++
 			}
+		}
+		if nyms != 1 {
+			t.Errorf("own process %t: %d newnyms in 40 min, want the one: %q", own, nyms, whys)
 		}
 		if restartWanted() {
 			t.Errorf("own process %t: a new process wanted while tor carries", own)
@@ -177,5 +184,41 @@ func TestWhatCountsAsCarriedForOthers(t *testing.T) {
 	torOtherNoteAt("example.org:443", errors.New("socks connect tcp a->b: unknown error connection refused"), t0)
 	if !otherOKAt().Equal(t0) {
 		t.Fatal("a clearnet host's refusal did not count")
+	}
+}
+
+// review f1: our onions refused from tor's own memory after a silent wifi,
+// while public relays and doors open again, look like our relays down. the
+// one NEWNYM comes first: relays down is read only once the refusals go on
+// after it. here they stop: our relay answers, nothing ever reads down
+func TestStaleOnionMemoryGetsItsNewnymBeforeRelaysDown(t *testing.T) {
+	t0 := deafRoute(t)
+	refused := errors.New("socks connect tcp a->b: unknown error unknown code: 240")
+	var nymAt time.Time
+	for now := t0; now.Before(t0.Add(10 * time.Minute)); now = now.Add(10 * time.Second) {
+		if nymAt.IsZero() {
+			torDialNoteAt("ours.onion:80", refused, now)
+		}
+		torOtherNoteAt("peer.onion:80", nil, now)
+		if nymAt.IsZero() && relaysDownNow(now) {
+			t.Fatalf("relays down read at %s, before any newnym", now.Sub(t0))
+		}
+		why := routeNeedsRescue(now)
+		if strings.HasPrefix(why, deafNewnymWhy) {
+			nymAt = now
+			// tor forgot its onion memory: our relay answers
+			torDialNoteAt("ours.onion:80", nil, now.Add(5*time.Second))
+			routeNoteOK()
+			continue
+		}
+		if why != "" && !rescueIsStep(why) {
+			routeBump()
+		}
+	}
+	if nymAt.IsZero() {
+		t.Fatal("no newnym for our onions refused from memory")
+	}
+	if relaysDownNow(t0.Add(10 * time.Minute)) {
+		t.Fatal("our relays read down after the newnym cured it")
 	}
 }

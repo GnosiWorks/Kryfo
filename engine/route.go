@@ -532,6 +532,14 @@ func routeNeedsRescue(now time.Time) string {
 		case !rescueIsStep(why):
 			kicked := deafSteps >= 1
 			deafSteps = max(deafSteps, 1) + 1
+			// our onions refused from tor's memory: a bounce clears none
+			// of it, the one NEWNYM in half an hour does. before the
+			// relays-down look (review f1): stale memory and a relay that
+			// is down look alike until the memory is gone
+			if kicked && !deafRelaysDown && deafNewnymDueLocked(now, onionCoded) {
+				deafStepAt = now
+				return deafNewnymWhy + why
+			}
 			// tor carries for others: our relays are down, and nothing
 			// past a bounce helps (t1)
 			if relaysDownLocked(now, others, onionCoded) {
@@ -546,11 +554,6 @@ func routeNeedsRescue(now time.Time) string {
 					return deafRestartWhy + why
 				}
 				noteRestartWanted(now)
-			}
-			// our onions refused from tor's memory: a bounce clears none
-			// of it, the one NEWNYM in half an hour does
-			if kicked && deafNewnymDueLocked(now, onionCoded) {
-				why = deafNewnymWhy + why
 			}
 		case deafSteps == 0:
 			deafSteps = 1
@@ -1445,9 +1448,14 @@ func deafRescueLocked(now time.Time, l deafLook) string {
 	deafStepAt = now
 	noteRescue(now, live)
 	why := "tor says ready but no relay answered for " + spell
+	// the one NEWNYM first (review f1): tor's onion memory after a dead
+	// spell looks like our relays down until it is gone
+	if !deafRelaysDown && deafNewnymDueLocked(now, onionCoded) {
+		return deafNewnymWhy + why
+	}
 	// tor carries for others: our relays are down. bounces at the spell's
-	// gaps only, no NEWNYM, no new tor, no new process (t1). the check
-	// comes before every step past a bounce
+	// gaps only, no new tor, no new process (t1). the check comes before
+	// every step past a bounce
 	if relaysDownLocked(now, l.others, l.onionCoded) {
 		return why
 	}
@@ -1456,9 +1464,6 @@ func deafRescueLocked(now time.Time, l deafLook) string {
 			return deafRestartWhy + why
 		}
 		noteRestartWanted(now)
-	}
-	if deafNewnymDueLocked(now, onionCoded) {
-		return deafNewnymWhy + why
 	}
 	return why
 }
@@ -1474,6 +1479,9 @@ func deafNewnymDueLocked(now time.Time, onionCoded bool) bool {
 		return false
 	}
 	deafNewnymAt = now
+	// what tor refused from the memory it now drops says nothing more:
+	// refusals after this are new ones
+	torOnionForget()
 	return true
 }
 
@@ -1500,6 +1508,11 @@ func torCarriesOthersLocked(now, others time.Time) bool {
 func relaysDownLocked(now, others time.Time, onionCoded bool) bool {
 	if deafRelaysDown {
 		return true
+	}
+	// only once a NEWNYM cleared tor's onion memory and the refusals came
+	// again after it (the counts start over at the NEWNYM, review f1)
+	if deafNewnymAt.IsZero() {
+		return false
 	}
 	if onionCoded && torCarriesOthersLocked(now, others) {
 		deafRelaysDown = true
