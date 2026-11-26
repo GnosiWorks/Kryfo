@@ -64,7 +64,7 @@ MaterialApp haloAppShell({
             right: mq.padding.right,
           );
           return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: haloOverlayStyle(underNav: mq.viewPadding.bottom > 0),
+            value: haloOverlayFor(ctx),
             child: SideBandPaint(
               page: HaloColors.surface,
               side: side,
