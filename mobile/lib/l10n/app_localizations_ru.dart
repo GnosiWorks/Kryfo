@@ -11006,6 +11006,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'Удаляйте участников на телефоне.';
+
+  @override
   String get tipsTitle => 'Поддержать Kryfo';
 
   @override

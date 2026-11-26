@@ -3100,6 +3100,7 @@
   "linkedGroupAskSent": "Dikirim ke ponselmu. Grupnya muncul di sini setelah ponselmu membuatnya.",
   "linkedChangeAskSent": "Dikirim ke ponselmu. Perubahannya muncul di sini setelah ponselmu membuatnya.",
   "linkedGroupMade": "{name} sekarang ada di grupmu.",
+  "linkedRemoveOnPhone": "Hapus orang dari ponselmu.",
   "tipsTitle": "Dukung Kryfo",
   "tipsHeadline": "Jaga Kryfo tetap *gratis untuk semua*",
   "tipsLine": "Tanpa iklan, tanpa investor, tanpa akun. Tip membantu membayar server dan pekerjaan di Kryfo.",

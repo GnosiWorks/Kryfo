@@ -10818,6 +10818,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'メンバーの削除はスマホで行ってください。';
+
+  @override
   String get tipsTitle => 'Kryfoを支援';
 
   @override

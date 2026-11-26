@@ -10814,6 +10814,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'Hapus orang dari ponselmu.';
+
+  @override
   String get tipsTitle => 'Dukung Kryfo';
 
   @override

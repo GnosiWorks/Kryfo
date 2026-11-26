@@ -10814,6 +10814,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => '在手机上移除成员。';
+
+  @override
   String get tipsTitle => '支持 Kryfo';
 
   @override
@@ -23743,6 +23746,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String linkedGroupMade(String name) {
     return '$name 已在你的群組中。';
   }
+
+  @override
+  String get linkedRemoveOnPhone => '在手機上移除成員。';
 
   @override
   String get tipsTitle => '支持 Kryfo';

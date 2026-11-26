@@ -18904,6 +18904,12 @@ abstract class AppLocalizations {
   /// **'{name} is in your groups now.'**
   String linkedGroupMade(String name);
 
+  /// screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Remove people on your phone.'**
+  String get linkedRemoveOnPhone;
+
   /// screens/tip_screen.dart: the play build support tab title and the section on me
   ///
   /// In en, this message translates to:

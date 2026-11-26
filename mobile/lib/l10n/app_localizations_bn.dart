@@ -10876,6 +10876,9 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'আপনার ফোন থেকে লোকজন সরান।';
+
+  @override
   String get tipsTitle => 'Kryfo-কে সমর্থন করুন';
 
   @override

@@ -14770,6 +14770,10 @@
       }
     }
   },
+  "linkedRemoveOnPhone": "Remove people on your phone.",
+  "@linkedRemoveOnPhone": {
+    "description": "screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone"
+  },
   "tipsTitle": "Support Kryfo",
   "@tipsTitle": {
     "description": "screens/tip_screen.dart: the play build support tab title and the section on me"

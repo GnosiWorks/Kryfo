@@ -3100,6 +3100,7 @@
   "linkedGroupAskSent": "Enviado a tu teléfono. El grupo aparecerá aquí en cuanto tu teléfono lo cree.",
   "linkedChangeAskSent": "Enviado a tu teléfono. El cambio aparecerá aquí en cuanto tu teléfono lo haga.",
   "linkedGroupMade": "{name} ya está en tus grupos.",
+  "linkedRemoveOnPhone": "Quita a personas desde tu teléfono.",
   "tipsTitle": "Apoyar Kryfo",
   "tipsHeadline": "Mantén Kryfo *gratis para todos*",
   "tipsLine": "Sin anuncios, sin inversores, sin cuentas. Una propina ayuda a pagar los servidores y el trabajo en Kryfo.",

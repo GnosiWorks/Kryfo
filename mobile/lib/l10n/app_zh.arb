@@ -3100,6 +3100,7 @@
   "linkedGroupAskSent": "已发送到手机。手机创建后，群组会出现在这里。",
   "linkedChangeAskSent": "已发送到手机。手机完成更改后，会显示在这里。",
   "linkedGroupMade": "{name} 已在你的群组中。",
+  "linkedRemoveOnPhone": "在手机上移除成员。",
   "tipsTitle": "支持 Kryfo",
   "tipsHeadline": "让 Kryfo *对所有人免费*",
   "tipsLine": "没有广告，没有投资人，没有账号。打赏帮忙支付服务器和 Kryfo 的开发工作。",

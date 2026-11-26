@@ -10879,6 +10879,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'Quita a personas desde tu teléfono.';
+
+  @override
   String get tipsTitle => 'Apoyar Kryfo';
 
   @override

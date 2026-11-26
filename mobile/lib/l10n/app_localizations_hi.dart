@@ -10867,6 +10867,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'लोगों को अपने फ़ोन पर हटाएँ।';
+
+  @override
   String get tipsTitle => 'Kryfo का सहयोग करें';
 
   @override

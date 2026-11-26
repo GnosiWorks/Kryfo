@@ -10876,6 +10876,9 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'ሰዎችን በስልክዎ ላይ ያስወግዱ።';
+
+  @override
   String get tipsTitle => 'Kryfoን ይደግፉ';
 
   @override

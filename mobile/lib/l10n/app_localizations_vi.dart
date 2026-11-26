@@ -10814,6 +10814,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get linkedRemoveOnPhone => 'Xóa người trên điện thoại của bạn.';
+
+  @override
   String get tipsTitle => 'Ủng hộ Kryfo';
 
   @override

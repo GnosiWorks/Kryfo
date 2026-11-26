@@ -998,8 +998,14 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                     ),
                   ),
                   // where the admin's add, remove and rename would be
+                  // with rename and add asked from here, removing is left
                   if (linkedRole && _isAdmin && !_ended && !_isRoom)
-                    const _OnPhoneLine(key: ValueKey('members-on-phone')),
+                    _OnPhoneLine(
+                      key: const ValueKey('members-on-phone'),
+                      line: _asks
+                          ? l10n.linkedRemoveOnPhone
+                          : l10n.linkedDoOnPhone,
+                    ),
                 ],
               ),
             ),
@@ -1601,7 +1607,8 @@ class _AddMemberSheetState extends State<_AddMemberSheet> {
 // a linked device's line where a group's controls would be: they are the
 // phone's (GroupOnPhone)
 class _OnPhoneLine extends StatelessWidget {
-  const _OnPhoneLine({super.key});
+  const _OnPhoneLine({super.key, required this.line});
+  final String line;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -1612,7 +1619,7 @@ class _OnPhoneLine extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Text(
-            l10n.linkedDoOnPhone,
+            line,
             style: HaloType.sans(size: 12.5, color: HaloColors.text),
           ),
         ),
