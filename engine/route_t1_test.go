@@ -222,3 +222,60 @@ func TestStaleOnionMemoryGetsItsNewnymBeforeRelaysDown(t *testing.T) {
 		t.Fatal("our relays read down after the newnym cured it")
 	}
 }
+
+// re-review r1: the status line's look reads the refusal flag before the
+// route lock. a NEWNYM taken in between starts the refusals over, and the
+// stale flag must not latch relays down
+func TestAStaleRefusalFlagDoesNotLatchAfterTheNewnym(t *testing.T) {
+	t0 := deafRoute(t)
+	refused := errors.New("socks connect tcp a->b: unknown error unknown code: 240")
+	var nymAt time.Time
+	for now := t0; now.Before(t0.Add(10*time.Minute)) && nymAt.IsZero(); now = now.Add(10 * time.Second) {
+		torDialNoteAt("ours.onion:80", refused, now)
+		torOtherNoteAt("peer.onion:80", nil, now)
+		why := routeNeedsRescue(now)
+		if strings.HasPrefix(why, deafNewnymWhy) {
+			nymAt = now
+		} else if why != "" && !rescueIsStep(why) {
+			routeBump()
+		}
+	}
+	if nymAt.IsZero() {
+		t.Fatal("no newnym")
+	}
+	// the flag as read before the lock: still true from before the NEWNYM
+	at := nymAt.Add(70 * time.Second)
+	torOtherNoteAt("peer.onion:80", nil, at)
+	routeMu.Lock()
+	down := relaysDownLocked(at, otherOKAt(), true)
+	routeMu.Unlock()
+	if down {
+		t.Fatal("relays down latched on refusals from before the newnym")
+	}
+}
+
+// re-review r2: a NEWNYM of an earlier spell, past its half hour, is not
+// this spell's: the next spell takes its own before it reads relays down
+func TestAnEarlierSpellsNewnymDoesNotCount(t *testing.T) {
+	t0 := deafRoute(t)
+	routeMu.Lock()
+	deafNewnymAt = t0.Add(-40 * time.Minute)
+	routeMu.Unlock()
+	refused := errors.New("socks connect tcp a->b: unknown error unknown code: 240")
+	for now := t0; now.Before(t0.Add(10 * time.Minute)); now = now.Add(10 * time.Second) {
+		torDialNoteAt("ours.onion:80", refused, now)
+		torOtherNoteAt("peer.onion:80", nil, now)
+		if relaysDownNow(now) {
+			routeMu.Lock()
+			nym := deafNewnymAt
+			routeMu.Unlock()
+			if nym.Before(t0) {
+				t.Fatalf("relays down at %s on an earlier spell's newnym", now.Sub(t0))
+			}
+		}
+		why := routeNeedsRescue(now)
+		if why != "" && !rescueIsStep(why) && !strings.HasPrefix(why, deafNewnymWhy) {
+			routeBump()
+		}
+	}
+}

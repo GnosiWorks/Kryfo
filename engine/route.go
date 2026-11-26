@@ -1510,11 +1510,23 @@ func relaysDownLocked(now, others time.Time, onionCoded bool) bool {
 		return true
 	}
 	// only once a NEWNYM cleared tor's onion memory and the refusals came
-	// again after it (the counts start over at the NEWNYM, review f1)
+	// again after it (the counts start over at the NEWNYM, review f1). the
+	// NEWNYM is this spell's, or one so recent that no other may come yet
+	// (re-review r2)
 	if deafNewnymAt.IsZero() {
 		return false
 	}
-	if onionCoded && torCarriesOthersLocked(now, others) {
+	ours := !deafFrom.IsZero() && !deafNewnymAt.Before(deafFrom)
+	if !ours && now.Sub(deafNewnymAt) >= deafNewnymGap {
+		return false
+	}
+	// the flag the caller read before routeMu may be from before the
+	// NEWNYM: the refusals are looked at again here (re-review r1).
+	// torHealth is a leaf lock
+	if !onionCoded || !onionRefusedSince(now, deafNewnymAt) {
+		return false
+	}
+	if torCarriesOthersLocked(now, others) {
 		deafRelaysDown = true
 	}
 	return deafRelaysDown
@@ -1539,6 +1551,14 @@ func relaysDownNow(now time.Time) bool {
 		return false
 	}
 	return relaysDownLocked(now, others, coded)
+}
+
+// the same, with the refusals begun after from
+func onionRefusedSince(now, from time.Time) bool {
+	torHealth.Lock()
+	first := torHealth.firstOnionFail
+	torHealth.Unlock()
+	return !first.IsZero() && first.After(from) && onionRefusedNow(now)
 }
 
 // our onions turned down by tor itself, most of the failures since the
