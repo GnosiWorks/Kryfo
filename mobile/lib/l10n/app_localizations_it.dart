@@ -4991,10 +4991,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get typingNow => 'Sta scrivendo';
 
   @override
+  String get recordingVoiceNow => 'Sta registrando un messaggio vocale';
+
+  @override
+  String get recordingVoiceShort => 'Sta registrando';
+
+  @override
   String get settingsTypingIndicator => 'Indicatore di scrittura';
 
   @override
-  String get settingsTypingIndicatorHint => 'Vedete entrambi quando l’altro sta scrivendo. Arriva direttamente via Tor, mai attraverso un relay.';
+  String get settingsTypingIndicatorHint => 'Vedete entrambi quando l’altro sta scrivendo o registrando un messaggio vocale. Arriva direttamente via Tor, mai attraverso un relay.';
 
   @override
   String get settingsTypingOnionOnly => 'Disponibile su Privato';

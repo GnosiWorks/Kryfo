@@ -5072,10 +5072,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get typingNow => 'Pisze';
 
   @override
+  String get recordingVoiceNow => 'Nagrywa wiadomość głosową';
+
+  @override
+  String get recordingVoiceShort => 'Nagrywa';
+
+  @override
   String get settingsTypingIndicator => 'Wskaźnik pisania';
 
   @override
-  String get settingsTypingIndicatorHint => 'Oboje widzicie, kiedy druga osoba pisze. Trafia to prosto do niej przez Tor, nigdy przez przekaźnik.';
+  String get settingsTypingIndicatorHint => 'Oboje widzicie, kiedy druga osoba pisze lub nagrywa wiadomość głosową. Trafia to prosto do niej przez Tor, nigdy przez przekaźnik.';
 
   @override
   String get settingsTypingOnionOnly => 'Dostępne w trybie Prywatny';

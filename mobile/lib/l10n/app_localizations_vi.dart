@@ -4956,10 +4956,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get typingNow => 'Đang nhập';
 
   @override
+  String get recordingVoiceNow => 'Đang ghi âm tin nhắn thoại';
+
+  @override
+  String get recordingVoiceShort => 'Đang ghi âm';
+
+  @override
   String get settingsTypingIndicator => 'Báo đang nhập';
 
   @override
-  String get settingsTypingIndicatorHint => 'Cả hai đều thấy khi người kia đang nhập. Tín hiệu đi thẳng tới họ qua Tor, không bao giờ qua máy chuyển tiếp.';
+  String get settingsTypingIndicatorHint => 'Cả hai đều thấy khi người kia đang nhập hoặc đang ghi âm tin nhắn thoại. Tín hiệu đi thẳng tới họ qua Tor, không bao giờ qua máy chuyển tiếp.';
 
   @override
   String get settingsTypingOnionOnly => 'Có trên Riêng tư';

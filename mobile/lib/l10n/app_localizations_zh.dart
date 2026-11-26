@@ -4956,10 +4956,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get typingNow => '正在输入';
 
   @override
+  String get recordingVoiceNow => '正在录制语音消息';
+
+  @override
+  String get recordingVoiceShort => '正在录音';
+
+  @override
   String get settingsTypingIndicator => '输入状态提示';
 
   @override
-  String get settingsTypingIndicatorHint => '对方在输入时，你们双方都能看到。提示经 Tor 直接发给对方，从不经过中继。';
+  String get settingsTypingIndicatorHint => '对方在输入或录制语音消息时，你们双方都能看到。提示经 Tor 直接发给对方，从不经过中继。';
 
   @override
   String get settingsTypingOnionOnly => '在私密下可用';
@@ -18074,10 +18080,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get typingNow => '正在輸入';
 
   @override
+  String get recordingVoiceNow => '正在錄製語音訊息';
+
+  @override
+  String get recordingVoiceShort => '正在錄音';
+
+  @override
   String get settingsTypingIndicator => '輸入狀態提示';
 
   @override
-  String get settingsTypingIndicatorHint => '對方在輸入時，你們雙方都看得到。提示經 Tor 直接傳給對方，從不經過中繼。';
+  String get settingsTypingIndicatorHint => '對方在輸入或錄製語音訊息時，你們雙方都看得到。提示經 Tor 直接傳給對方，從不經過中繼。';
 
   @override
   String get settingsTypingOnionOnly => '在私密下可用';

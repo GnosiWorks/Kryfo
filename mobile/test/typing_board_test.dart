@@ -93,4 +93,47 @@ void main() {
     expect(board.showing(v), isTrue);
     expect(board.showing(a), isFalse);
   });
+
+  group('a voice note', () {
+    test('it shows as recording and times out like typing', () {
+      board.heard(a, recording: true, written: 10);
+      expect(board.showing(a), isTrue);
+      expect(board.recording(a), isTrue);
+      expect(board.recordingOf(a).value, isTrue);
+      expect(timers.single.after, kTypingShowFor);
+      runOut();
+      expect(board.showing(a), isFalse);
+      expect(board.recording(a), isFalse);
+    });
+
+    test('the newest frame wins: typing after it is typing', () {
+      board.heard(a, recording: true, written: 10);
+      board.heard(a, written: 20);
+      expect(board.showing(a), isTrue);
+      expect(board.recording(a), isFalse);
+      board.heard(a, recording: true, written: 30);
+      expect(board.recording(a), isTrue);
+    });
+
+    test('a stop ends it, one written before the frame that shows does '
+        'not', () {
+      board.heard(a, recording: true, written: 10);
+      board.stopped(a, 5);
+      expect(board.recording(a), isTrue);
+      board.stopped(a, 10);
+      expect(board.showing(a), isFalse);
+      expect(board.recording(a), isFalse);
+      expect(timers.where((t) => t.live), isEmpty);
+    });
+
+    test('their message, a lock or a switch of session ends it', () {
+      board.heard(a, recording: true, written: 10);
+      board.message(a, 11);
+      expect(board.recording(a), isFalse);
+      board.heard(b, recording: true, written: 10);
+      board.clearAll();
+      expect(board.recording(b), isFalse);
+      expect(board.showing(b), isFalse);
+    });
+  });
 }

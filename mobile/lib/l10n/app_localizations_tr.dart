@@ -4990,10 +4990,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get typingNow => 'Yazıyor';
 
   @override
+  String get recordingVoiceNow => 'Sesli mesaj kaydediyor';
+
+  @override
+  String get recordingVoiceShort => 'Kaydediyor';
+
+  @override
   String get settingsTypingIndicator => 'Yazıyor göstergesi';
 
   @override
-  String get settingsTypingIndicatorHint => 'Karşı taraf yazarken ikiniz de görürsünüz. Doğrudan Tor üzerinden ona gider, asla bir aktarıcıdan geçmez.';
+  String get settingsTypingIndicatorHint => 'Karşı taraf yazarken ya da sesli mesaj kaydederken ikiniz de görürsünüz. Doğrudan Tor üzerinden ona gider, asla bir aktarıcıdan geçmez.';
 
   @override
   String get settingsTypingOnionOnly => 'Özel’de kullanılabilir';

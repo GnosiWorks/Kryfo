@@ -5057,10 +5057,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get typingNow => 'Печатает';
 
   @override
+  String get recordingVoiceNow => 'Записывает голосовое сообщение';
+
+  @override
+  String get recordingVoiceShort => 'Записывает';
+
+  @override
   String get settingsTypingIndicator => 'Индикатор набора';
 
   @override
-  String get settingsTypingIndicatorHint => 'Вы оба видите, когда собеседник печатает. Это идёт к нему напрямую через Tor, никогда через ретранслятор.';
+  String get settingsTypingIndicatorHint => 'Вы оба видите, когда собеседник печатает или записывает голосовое сообщение. Это идёт к нему напрямую через Tor, никогда через ретранслятор.';
 
   @override
   String get settingsTypingOnionOnly => 'Доступно в режиме «Приватный»';

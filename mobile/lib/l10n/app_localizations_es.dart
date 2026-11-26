@@ -4989,10 +4989,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get typingNow => 'Escribiendo';
 
   @override
+  String get recordingVoiceNow => 'Grabando mensaje de voz';
+
+  @override
+  String get recordingVoiceShort => 'Grabando';
+
+  @override
   String get settingsTypingIndicator => 'Indicador de escritura';
 
   @override
-  String get settingsTypingIndicatorHint => 'Los dos veis cuándo el otro está escribiendo. Va directo a esa persona por Tor, nunca por un relé.';
+  String get settingsTypingIndicatorHint => 'Los dos veis cuándo el otro está escribiendo o grabando un mensaje de voz. Va directo a esa persona por Tor, nunca por un relé.';
 
   @override
   String get settingsTypingOnionOnly => 'Disponible en Privado';

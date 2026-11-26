@@ -4987,10 +4987,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get typingNow => 'لکھ رہے ہیں';
 
   @override
+  String get recordingVoiceNow => 'صوتی پیغام ریکارڈ کر رہے ہیں';
+
+  @override
+  String get recordingVoiceShort => 'ریکارڈ کر رہے ہیں';
+
+  @override
   String get settingsTypingIndicator => 'لکھنے کا اشارہ';
 
   @override
-  String get settingsTypingIndicatorHint => 'آپ دونوں دیکھتے ہیں کہ دوسرا کب لکھ رہا ہے۔ یہ Tor کے ذریعے سیدھا ان تک جاتا ہے، کبھی کسی ریلے سے نہیں۔';
+  String get settingsTypingIndicatorHint => 'آپ دونوں دیکھتے ہیں کہ دوسرا کب لکھ رہا ہے یا صوتی پیغام ریکارڈ کر رہا ہے۔ یہ Tor کے ذریعے سیدھا ان تک جاتا ہے، کبھی کسی ریلے سے نہیں۔';
 
   @override
   String get settingsTypingOnionOnly => 'نجی پر دستیاب';

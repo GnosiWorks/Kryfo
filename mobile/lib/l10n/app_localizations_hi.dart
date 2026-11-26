@@ -4984,10 +4984,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get typingNow => 'टाइप कर रहे हैं';
 
   @override
+  String get recordingVoiceNow => 'वॉइस मैसेज रिकॉर्ड कर रहे हैं';
+
+  @override
+  String get recordingVoiceShort => 'रिकॉर्ड कर रहे हैं';
+
+  @override
   String get settingsTypingIndicator => 'टाइपिंग संकेत';
 
   @override
-  String get settingsTypingIndicatorHint => 'आप दोनों देखते हैं कि दूसरा कब टाइप कर रहा है। यह Tor से सीधे उन तक जाता है, कभी किसी रिले से नहीं।';
+  String get settingsTypingIndicatorHint => 'आप दोनों देखते हैं कि दूसरा कब टाइप कर रहा है या वॉइस मैसेज रिकॉर्ड कर रहा है। यह Tor से सीधे उन तक जाता है, कभी किसी रिले से नहीं।';
 
   @override
   String get settingsTypingOnionOnly => 'प्राइवेट पर उपलब्ध';

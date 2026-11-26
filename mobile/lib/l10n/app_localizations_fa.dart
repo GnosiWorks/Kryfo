@@ -4984,10 +4984,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get typingNow => 'در حال نوشتن';
 
   @override
+  String get recordingVoiceNow => 'در حال ضبط پیام صوتی';
+
+  @override
+  String get recordingVoiceShort => 'در حال ضبط';
+
+  @override
   String get settingsTypingIndicator => 'نشانگر نوشتن';
 
   @override
-  String get settingsTypingIndicatorHint => 'هر دو می‌بینید کِی دیگری در حال نوشتن است. این نشانه مستقیم از راه Tor به او می‌رسد و هرگز از رله نمی‌گذرد.';
+  String get settingsTypingIndicatorHint => 'هر دو می‌بینید کِی دیگری در حال نوشتن یا ضبط پیام صوتی است. این نشانه مستقیم از راه Tor به او می‌رسد و هرگز از رله نمی‌گذرد.';
 
   @override
   String get settingsTypingOnionOnly => 'در خصوصی در دسترس است';

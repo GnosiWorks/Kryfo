@@ -4023,6 +4023,9 @@ class _Row extends StatelessWidget {
                                   : appState.typing.board.of(
                                       appState.typingKey(c.haloId),
                                     ),
+                              recording: appState.typing.board.recordingOf(
+                                appState.typingKey(c.haloId),
+                              ),
                               style: typingStyle(size: 12),
                               // a draft takes the last message's place
                               child: ValueListenableBuilder(

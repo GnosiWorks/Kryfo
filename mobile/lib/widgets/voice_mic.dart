@@ -141,12 +141,18 @@ class HoldToTalkMic extends StatefulWidget {
   final void Function(VoiceTake take) onSend;
   // asked as the hold begins: false and the mic never opens
   final bool Function()? mayRecord;
+  // the recorder runs (true) or stopped (false), for the recording
+  // indicator. [onRecordingTick] each second between
+  final void Function(bool on)? onRecording;
+  final VoidCallback? onRecordingTick;
   const HoldToTalkMic({
     super.key,
     required this.disguise,
     this.disguiseLocked = false,
     required this.onSend,
     this.mayRecord,
+    this.onRecording,
+    this.onRecordingTick,
   });
 
   // how far up the finger goes before the note records hands free
@@ -186,6 +192,8 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
   final List<double> _levels = [];
   StreamSubscription<Amplitude>? _level;
   VoidCallback? _unguard;
+  // the chat was told the recorder runs, and not yet that it stopped
+  bool _told = false;
 
   VoiceStage _stage = VoiceStage.idle;
   @visibleForTesting
@@ -290,10 +298,17 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
 
   // the note no longer holds a restart back or counts as recording
   void _release() {
+    _recorderStopped();
     _unguard?.call();
     _unguard = null;
     restartHolds.remove(this);
     letScreenSleep(this);
+  }
+
+  void _recorderStopped() {
+    if (!_told) return;
+    _told = false;
+    widget.onRecording?.call(false);
   }
 
   Future<void> _start() async {
@@ -358,8 +373,11 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
         final from = _heardAt;
         _ms = from == null ? 0 : (t.tick - from) * 100;
         _overlay?.rebuild();
+        if (_told && t.tick % 10 == 0) widget.onRecordingTick?.call();
         if (_ms >= maxLength.inMilliseconds) _atLimit();
       });
+      _told = true;
+      widget.onRecording?.call(true);
       if (mounted) {
         // the safe area and the scaffold strip both insets from the media
         // query here, so they come from the view itself
@@ -388,6 +406,7 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
       }).ignore();
     } catch (e) {
       dlog('voice: could not start: $e');
+      _recorderStopped();
       _ticker?.cancel();
       _ticker = null;
       _level?.cancel();
@@ -511,6 +530,8 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
     if (_stage != VoiceStage.locked || _stopping) return;
     if (_ms < 400) return _abort();
     _stopping = true;
+    // the preview plays a stopped take: nothing records now
+    _recorderStopped();
     _ticker?.cancel();
     _ticker = null;
     _level?.cancel();

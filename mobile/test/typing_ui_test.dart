@@ -189,4 +189,148 @@ void main() {
     );
     expect(t.takeException(), isNull);
   });
+
+  group('a voice note being recorded', () {
+    final rec = ValueNotifier(false);
+    setUp(() => rec.value = false);
+
+    Widget recHeader() => TypingSwap(
+      showing: on,
+      recording: rec,
+      style: typingStyle(size: 10, mono: true),
+      child: routeLine(),
+    );
+
+    testWidgets('the line shows a mic, the words and the dots, and swaps '
+        'with typing and back', (t) async {
+      await t.pumpWidget(host(recHeader()));
+      rec.value = true;
+      on.value = true;
+      await swapped(t);
+      expect(find.text(l10n.recordingVoiceNow), findsOneWidget);
+      expect(find.text('Recording voice message'), findsOneWidget);
+      expect(find.byIcon(Icons.mic_rounded), findsOneWidget);
+      expect(find.byType(TypingMark), findsOneWidget);
+      expect(find.text('Typing'), findsNothing);
+      rec.value = false;
+      await swapped(t);
+      expect(find.text('Typing'), findsOneWidget);
+      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+      on.value = false;
+      await t.pumpAndSettle();
+      expect(find.text('Encrypted · over Tor'), findsOneWidget);
+    });
+
+    testWidgets('recording alone, with nothing showing, shows nothing', (
+      t,
+    ) async {
+      rec.value = true;
+      await t.pumpWidget(host(recHeader(), still: true));
+      expect(find.text('Encrypted · over Tor'), findsOneWidget);
+      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+    });
+
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('the header and a list row keep their height at text '
+          'size $scale', (t) async {
+        for (final w in [
+          recHeader(),
+          TypingSwap(
+            showing: on,
+            recording: rec,
+            style: typingStyle(size: 12),
+            child: Text(
+              'Draft: see you at eight',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: HaloType.sans(size: 12, color: HaloColors.text2),
+            ),
+          ),
+        ]) {
+          on.value = false;
+          rec.value = false;
+          await t.pumpWidget(host(w, scale: scale, still: true));
+          final quiet = t.getSize(find.byType(TypingSwap)).height;
+          rec.value = true;
+          on.value = true;
+          await t.pump();
+          expect(t.getSize(find.byType(TypingSwap)).height, quiet);
+          expect(t.takeException(), isNull);
+          await t.pumpWidget(const SizedBox());
+        }
+      });
+    }
+
+    testWidgets('the longest language at 200% ends in an ellipsis, the mic '
+        'and the dots stay', (t) async {
+      for (final lang in ['ru', 'de', 'it', 'my', 'hi', 'ar']) {
+        setL10nLocale(Locale(lang));
+        rec.value = true;
+        on.value = true;
+        await t.pumpWidget(
+          host(
+            recHeader(),
+            scale: 2,
+            still: true,
+            dir: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+          ),
+        );
+        expect(t.takeException(), isNull, reason: lang);
+        expect(find.byIcon(Icons.mic_rounded), findsOneWidget);
+        expect(find.byType(TypingMark), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+      }
+      setL10nLocale(const Locale('en'));
+    });
+
+    testWidgets('right to left, the mic leads the words and the dots follow '
+        'them', (t) async {
+      rec.value = true;
+      on.value = true;
+      await t.pumpWidget(
+        host(recHeader(), dir: TextDirection.rtl, still: true),
+      );
+      final word = t.getRect(find.text(l10n.recordingVoiceNow));
+      final mic = t.getRect(find.byIcon(Icons.mic_rounded));
+      final dots = t.getRect(find.byType(TypingMark));
+      expect(mic.left, greaterThanOrEqualTo(word.right));
+      expect(dots.right, lessThanOrEqualTo(word.left));
+    });
+
+    testWidgets('a screen reader reads the words, not the mic or the dots, '
+        'and in the accent tone', (t) async {
+      final h = t.ensureSemantics();
+      rec.value = true;
+      on.value = true;
+      await t.pumpWidget(host(recHeader(), still: true));
+      expect(find.bySemanticsLabel(l10n.recordingVoiceNow), findsOneWidget);
+      final word = t.widget<Text>(find.text(l10n.recordingVoiceNow));
+      expect(word.style!.color, HaloColors.amberText);
+      final mic = t.widget<Icon>(find.byIcon(Icons.mic_rounded));
+      expect(mic.color, HaloColors.amberText);
+      h.dispose();
+    });
+
+    testWidgets('the header says it in one word, read out in full', (t) async {
+      final h = t.ensureSemantics();
+      rec.value = true;
+      on.value = true;
+      await t.pumpWidget(
+        host(
+          TypingSwap(
+            showing: on,
+            recording: rec,
+            shortRecording: true,
+            style: typingStyle(size: 10, mono: true),
+            child: routeLine(),
+          ),
+          still: true,
+        ),
+      );
+      expect(find.text('Recording'), findsOneWidget);
+      expect(find.byIcon(Icons.mic_rounded), findsOneWidget);
+      expect(find.bySemanticsLabel(l10n.recordingVoiceNow), findsOneWidget);
+      h.dispose();
+    });
+  });
 }

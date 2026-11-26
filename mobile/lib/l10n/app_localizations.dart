@@ -8632,6 +8632,18 @@ abstract class AppLocalizations {
   /// **'Typing'**
   String get typingNow;
 
+  /// widgets/typing_mark.dart: under a contact's name and in their chat list row while they record a voice note, in place of Typing. a small mic before it, three dots after it. sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording voice message'**
+  String get recordingVoiceNow;
+
+  /// screens/chat_screen.dart: under a contact's name in the chat header while they record a voice note, where the long line does not fit. a small mic before it, three dots after it. one or two words, sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingVoiceShort;
+
   /// screens/settings_screen.dart: the typing indicator switch in privacy
   ///
   /// In en, this message translates to:
@@ -8641,7 +8653,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: under the typing indicator switch
   ///
   /// In en, this message translates to:
-  /// **'You both see when the other is typing. It goes straight to them over Tor, never through a relay.'**
+  /// **'You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.'**
   String get settingsTypingIndicatorHint;
 
   /// screens/settings_screen.dart: under the typing indicator switch, dimmed, while the route is relay or fast. same words as gettingMessagesHelperOnionOnly

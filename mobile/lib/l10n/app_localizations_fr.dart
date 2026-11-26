@@ -4988,10 +4988,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get typingNow => 'Écrit';
 
   @override
+  String get recordingVoiceNow => 'Enregistre un message vocal';
+
+  @override
+  String get recordingVoiceShort => 'Enregistre';
+
+  @override
   String get settingsTypingIndicator => 'Indicateur de saisie';
 
   @override
-  String get settingsTypingIndicatorHint => 'Vous voyez tous les deux quand l’autre écrit. L’info part directement par Tor, jamais par un relais.';
+  String get settingsTypingIndicatorHint => 'Vous voyez tous les deux quand l’autre écrit ou enregistre un message vocal. L’info part directement par Tor, jamais par un relais.';
 
   @override
   String get settingsTypingOnionOnly => 'Disponible sur Privé';

@@ -4987,10 +4987,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get typingNow => 'লিখছেন';
 
   @override
+  String get recordingVoiceNow => 'ভয়েস মেসেজ রেকর্ড করছেন';
+
+  @override
+  String get recordingVoiceShort => 'রেকর্ড করছেন';
+
+  @override
   String get settingsTypingIndicator => 'লেখার ইঙ্গিত';
 
   @override
-  String get settingsTypingIndicatorHint => 'অন্যজন লিখছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।';
+  String get settingsTypingIndicatorHint => 'অন্যজন লিখছেন বা ভয়েস মেসেজ রেকর্ড করছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।';
 
   @override
   String get settingsTypingOnionOnly => 'প্রাইভেটে পাওয়া যায়';

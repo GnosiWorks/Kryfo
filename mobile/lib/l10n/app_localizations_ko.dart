@@ -4955,10 +4955,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get typingNow => '입력 중';
 
   @override
+  String get recordingVoiceNow => '음성 메시지 녹음 중';
+
+  @override
+  String get recordingVoiceShort => '녹음 중';
+
+  @override
   String get settingsTypingIndicator => '입력 중 표시';
 
   @override
-  String get settingsTypingIndicatorHint => '상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
+  String get settingsTypingIndicatorHint => '상대가 입력하거나 음성 메시지를 녹음 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
 
   @override
   String get settingsTypingOnionOnly => '비공개에서 쓸 수 있어요';

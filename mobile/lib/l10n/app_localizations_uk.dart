@@ -5054,10 +5054,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get typingNow => 'Друкує';
 
   @override
+  String get recordingVoiceNow => 'Записує голосове повідомлення';
+
+  @override
+  String get recordingVoiceShort => 'Записує';
+
+  @override
   String get settingsTypingIndicator => 'Індикатор набору';
 
   @override
-  String get settingsTypingIndicatorHint => 'Ви обоє бачите, коли співрозмовник друкує. Це йде до нього напряму через Tor, ніколи через ретранслятор.';
+  String get settingsTypingIndicatorHint => 'Ви обоє бачите, коли співрозмовник друкує або записує голосове повідомлення. Це йде до нього напряму через Tor, ніколи через ретранслятор.';
 
   @override
   String get settingsTypingOnionOnly => 'Доступно в режимі «Приватний»';

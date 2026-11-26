@@ -4984,10 +4984,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typingNow => 'Typing';
 
   @override
+  String get recordingVoiceNow => 'Recording voice message';
+
+  @override
+  String get recordingVoiceShort => 'Recording';
+
+  @override
   String get settingsTypingIndicator => 'Typing indicator';
 
   @override
-  String get settingsTypingIndicatorHint => 'You both see when the other is typing. It goes straight to them over Tor, never through a relay.';
+  String get settingsTypingIndicatorHint => 'You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.';
 
   @override
   String get settingsTypingOnionOnly => 'Available on Private';

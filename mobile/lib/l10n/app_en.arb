@@ -6631,11 +6631,19 @@
   "@typingNow": {
     "description": "screens/chat_screen.dart and home_screen.dart: under a contact's name and in their chat list row while they type, three dots follow it. one word, sentence case"
   },
+  "recordingVoiceNow": "Recording voice message",
+  "@recordingVoiceNow": {
+    "description": "widgets/typing_mark.dart: under a contact's name and in their chat list row while they record a voice note, in place of Typing. a small mic before it, three dots after it. sentence case"
+  },
+  "recordingVoiceShort": "Recording",
+  "@recordingVoiceShort": {
+    "description": "screens/chat_screen.dart: under a contact's name in the chat header while they record a voice note, where the long line does not fit. a small mic before it, three dots after it. one or two words, sentence case"
+  },
   "settingsTypingIndicator": "Typing indicator",
   "@settingsTypingIndicator": {
     "description": "screens/settings_screen.dart: the typing indicator switch in privacy"
   },
-  "settingsTypingIndicatorHint": "You both see when the other is typing. It goes straight to them over Tor, never through a relay.",
+  "settingsTypingIndicatorHint": "You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.",
   "@settingsTypingIndicatorHint": {
     "description": "screens/settings_screen.dart: under the typing indicator switch"
   },

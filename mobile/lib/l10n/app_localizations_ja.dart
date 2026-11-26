@@ -4955,10 +4955,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get typingNow => '入力中';
 
   @override
+  String get recordingVoiceNow => 'ボイスメッセージを録音中';
+
+  @override
+  String get recordingVoiceShort => '録音中';
+
+  @override
   String get settingsTypingIndicator => '入力中の表示';
 
   @override
-  String get settingsTypingIndicatorHint => '相手が入力中のとき、お互いに分かります。リレーを通らず、Tor経由で相手に直接届きます。';
+  String get settingsTypingIndicatorHint => '相手が入力中やボイスメッセージを録音中のとき、お互いに分かります。リレーを通らず、Tor経由で相手に直接届きます。';
 
   @override
   String get settingsTypingOnionOnly => 'プライベートで使えます';

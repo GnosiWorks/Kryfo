@@ -4989,10 +4989,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get typingNow => 'Schreibt';
 
   @override
+  String get recordingVoiceNow => 'Nimmt Sprachnachricht auf';
+
+  @override
+  String get recordingVoiceShort => 'Nimmt auf';
+
+  @override
   String get settingsTypingIndicator => 'Tippanzeige';
 
   @override
-  String get settingsTypingIndicatorHint => 'Ihr seht beide, wenn die andere Person schreibt. Das geht direkt über Tor, nie über ein Relay.';
+  String get settingsTypingIndicatorHint => 'Ihr seht beide, wenn die andere Person schreibt oder eine Sprachnachricht aufnimmt. Das geht direkt über Tor, nie über ein Relay.';
 
   @override
   String get settingsTypingOnionOnly => 'Verfügbar auf Privat';

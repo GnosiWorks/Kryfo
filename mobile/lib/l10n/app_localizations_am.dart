@@ -4987,10 +4987,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get typingNow => 'እየጻፉ ነው';
 
   @override
+  String get recordingVoiceNow => 'የድምፅ መልእክት እየቀዱ ነው';
+
+  @override
+  String get recordingVoiceShort => 'እየቀዱ ነው';
+
+  @override
   String get settingsTypingIndicator => 'የመጻፍ አመልካች';
 
   @override
-  String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
+  String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ወይም የድምፅ መልእክት ሲቀዳ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
 
   @override
   String get settingsTypingOnionOnly => 'በግላዊ ይገኛል';
