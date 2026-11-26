@@ -174,4 +174,6 @@ SharePack testPack({PageFile? older}) => SharePack(
   ],
   main: const PageFile('arm64', 92300000),
   older: older,
+  missing: older == null ? PackageKind.arm32 : null,
+  missingSize: older == null ? 86300000 : 0,
 );

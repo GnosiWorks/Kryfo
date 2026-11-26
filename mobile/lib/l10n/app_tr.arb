@@ -3736,5 +3736,8 @@
   "findNameShort": "En az 3 harf ya da rakam yazın",
   "shareKryfoOlder": "Eski telefonlar için Kryfo",
   "sharePickFirst": "İlkini seç. Yüklenmezse diğerini dene.",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Önce indir · {size}",
+  "shareOlderHint": "İlkinin yüklenmediği telefonlar için",
+  "shareFetchSpacePhone": "Bu telefonda yeterli alan yok"
 }

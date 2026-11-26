@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// how a person reads in a list: the name you gave them first with their
-// three words under it, or the three words alone. every picker uses this
+// how a person reads in a list: the name you gave them, else their @name,
+// else their three words, with the words under a name. every list uses this
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import 'text_fold.dart';
 
 class ContactName {
@@ -14,20 +16,19 @@ class ContactName {
   bool get named => words != null;
 }
 
-/// the names rule, off by default: the name you gave them, else their
-/// @name, else their three words. off, a list shows what it always did
-bool namesRuleOn = const bool.fromEnvironment('KRYFO_NAMES_RULE');
+/// the @names this session's contacts were added by, by id. refreshContacts
+/// fills it from the rows; a decoy has its own rows and so its own names
+Map<String, String> contactHandles = const {};
 
-/// their @name, when this phone knows it. nothing keeps one yet: the
-/// mockups fill it, a later change keeps the one an add by @name found
+/// a stand-in for [contactHandles] in tests
+@visibleForTesting
 String? Function(String id)? contactHandleOf;
 
 final _handleShape = RegExp(r'^[a-z0-9_]{3,20}$');
 
-/// [id]'s @name under the rule, null when off or unknown
+/// [id]'s @name without the @, null when none was kept
 String? handleFor(String id) {
-  if (!namesRuleOn) return null;
-  final h = contactHandleOf?.call(id);
+  final h = contactHandleOf != null ? contactHandleOf!(id) : contactHandles[id];
   return h != null && _handleShape.hasMatch(h) ? h : null;
 }
 
@@ -41,14 +42,19 @@ ContactName contactName(String id, String? nickname) {
   return ContactName._(n, id, h);
 }
 
-/// the first line a row shows: today's nickname-or-words with the rule off
-String shownName(String id, String? nickname) =>
-    namesRuleOn ? contactName(id, nickname).main : (nickname ?? id);
+/// the first line a row shows: the name you gave them, else their @name,
+/// else their three words. never for a place that proves who someone is:
+/// those keep [nickname] or the words
+String shownName(String id, String? nickname) => contactName(id, nickname).main;
 
 // a search hits the name you gave them or their three words
 bool contactMatches(String query, String id, String? nickname) {
   if (fold(query.trim()).isEmpty) return true;
   if (nameMatches(query, id)) return true;
+  final h = handleFor(id);
+  if (h != null && nameMatches(query.trim().replaceFirst('@', ''), h)) {
+    return true;
+  }
   final n = nickname?.trim();
   return n != null && n.isNotEmpty && nameMatches(query, n);
 }

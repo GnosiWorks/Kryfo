@@ -3736,5 +3736,8 @@
   "findNameShort": "Nhập ít nhất 3 chữ cái hoặc chữ số",
   "shareKryfoOlder": "Kryfo cho điện thoại cũ",
   "sharePickFirst": "Chọn cái đầu tiên. Nếu không cài được, hãy thử cái còn lại.",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Tải trước · {size}",
+  "shareOlderHint": "Cho điện thoại không cài được cái đầu tiên",
+  "shareFetchSpacePhone": "Điện thoại này không đủ dung lượng"
 }

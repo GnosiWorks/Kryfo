@@ -13266,4 +13266,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Сначала скачать · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Для телефонов, где первый не ставится';
+
+  @override
+  String get shareFetchSpacePhone => 'На этом телефоне мало места';
 }

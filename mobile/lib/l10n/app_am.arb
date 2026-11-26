@@ -3736,5 +3736,8 @@
   "findNameShort": "ቢያንስ 3 ፊደሎች ወይም አሃዞች ይተይቡ",
   "shareKryfoOlder": "Kryfo ለቆዩ ስልኮች",
   "sharePickFirst": "የመጀመሪያውን ይምረጡ። ካልተጫነ ሌላውን ይሞክሩ።",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "መጀመሪያ ያግኙት · {size}",
+  "shareOlderHint": "የመጀመሪያው ላይጫንባቸው ለሚችሉ ስልኮች",
+  "shareFetchSpacePhone": "በዚህ ስልክ ላይ በቂ ቦታ የለም"
 }

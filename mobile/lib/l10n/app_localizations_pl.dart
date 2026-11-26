@@ -13304,4 +13304,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Najpierw pobierz · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Na telefony, na których pierwszy się nie instaluje';
+
+  @override
+  String get shareFetchSpacePhone => 'Za mało miejsca na tym telefonie';
 }

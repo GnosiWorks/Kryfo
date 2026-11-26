@@ -3736,5 +3736,8 @@
   "findNameShort": "دست‌کم ۳ حرف یا رقم بنویسید",
   "shareKryfoOlder": "Kryfo برای گوشی‌های قدیمی‌تر",
   "sharePickFirst": "اولی را انتخاب کنید. اگر نصب نشد، دیگری را امتحان کنید.",
-  "shareNameSize": "{name} · ⁨{size}⁩"
+  "shareNameSize": "{name} · ⁨{size}⁩",
+  "shareGetFirst": "اول آن را بگیرید · ⁨{size}⁩",
+  "shareOlderHint": "برای گوشی‌هایی که اولی روی آن‌ها نصب نمی‌شود",
+  "shareFetchSpacePhone": "فضای کافی روی این گوشی نیست"
 }

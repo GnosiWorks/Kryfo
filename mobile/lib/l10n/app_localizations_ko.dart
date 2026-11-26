@@ -13055,4 +13055,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return '먼저 받기 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '첫 번째가 설치되지 않는 휴대폰용';
+
+  @override
+  String get shareFetchSpacePhone => '이 휴대폰에 공간이 부족합니다';
 }

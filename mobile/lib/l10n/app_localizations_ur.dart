@@ -13122,6 +13122,17 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String shareNameSize(String name, String size) {
-    return '$name · ⁨$size⁩';
+    return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'پہلے اسے حاصل کریں · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'ان فونز کے لیے جن پر پہلا انسٹال نہیں ہوتا';
+
+  @override
+  String get shareFetchSpacePhone => 'اس فون پر کافی جگہ نہیں';
 }

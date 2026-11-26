@@ -1552,6 +1552,8 @@ void main() {
         true,
       ));
       expect(live.people[q.words], containsPair('accepted', 1));
+      // the @name it was added by is kept, for the key the registry named
+      expect(live.people[q.words], containsPair('handle', 'newcard'));
     });
 
     test('no answer: the hello goes again soon at first, then twice a day '

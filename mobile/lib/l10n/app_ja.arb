@@ -3736,5 +3736,8 @@
   "findNameShort": "3文字以上の英数字を入力してください",
   "shareKryfoOlder": "古いスマホ用 Kryfo",
   "sharePickFirst": "まず上のほうを選んでください。インストールできなければ、もう一方を。",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "先に入手 · {size}",
+  "shareOlderHint": "最初のものが入らないスマホ用",
+  "shareFetchSpacePhone": "このスマホの空き容量が足りません"
 }

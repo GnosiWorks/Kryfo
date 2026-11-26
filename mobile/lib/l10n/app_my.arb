@@ -3736,5 +3736,8 @@
   "findNameShort": "အက္ခရာ သို့မဟုတ် ဂဏန်း အနည်းဆုံး ၃ လုံး ရိုက်ပါ",
   "shareKryfoOlder": "ဖုန်းအဟောင်းများအတွက် Kryfo",
   "sharePickFirst": "ပထမတစ်ခုကို ရွေးပါ။ မထည့်သွင်းနိုင်လျှင် နောက်တစ်ခုကို စမ်းပါ။",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "အရင်ရယူပါ · {size}",
+  "shareOlderHint": "ပထမတစ်ခု မထည့်သွင်းနိုင်သော ဖုန်းများအတွက်",
+  "shareFetchSpacePhone": "ဤဖုန်းတွင် နေရာ မလုံလောက်ပါ"
 }

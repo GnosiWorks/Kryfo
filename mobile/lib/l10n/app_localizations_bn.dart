@@ -13124,4 +13124,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'আগে এটি নিন · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'যেসব ফোনে প্রথমটি ইনস্টল হয় না';
+
+  @override
+  String get shareFetchSpacePhone => 'এই ফোনে যথেষ্ট জায়গা নেই';
 }

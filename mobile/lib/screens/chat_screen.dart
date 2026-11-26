@@ -1408,8 +1408,10 @@ class _ChatScreenState extends State<ChatScreen>
       final row = await session.getContact(widget.peerHaloId);
       if (row == null || !mounted) return;
       // a long name cut, so the line stays a few lines on a narrow window
-      final full =
-          _nickname ?? (row['nickname'] as String?) ?? widget.peerHaloId;
+      final full = shownName(
+        widget.peerHaloId,
+        _nickname ?? (row['nickname'] as String?),
+      );
       final c = full.characters;
       final name = c.length > 24 ? '${c.take(22)}\u2026' : full;
       final String? line;
@@ -5168,7 +5170,7 @@ class _ChatScreenState extends State<ChatScreen>
       context,
       most: most,
       spoilers: spoilers,
-      to: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
+      to: _isDev ? l10n.devName : shownName(widget.peerHaloId, _nickname),
       start: start,
       pickGallery: galleryPicksForSheet,
       pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
@@ -6793,7 +6795,7 @@ class _ChatScreenState extends State<ChatScreen>
       text: shotsLineText(
         on: s.on,
         mine: s.by == kShotsByMe,
-        name: _nickname ?? widget.peerHaloId,
+        name: shownName(widget.peerHaloId, _nickname),
       ),
     );
   }
@@ -6818,7 +6820,7 @@ class _ChatScreenState extends State<ChatScreen>
   // under the newest row, the wait for their update after a restore here
   List<Widget> _healLinesAt(int ix, {required bool below}) {
     if (_messages.isEmpty) return const [];
-    final name = _nickname ?? widget.peerHaloId;
+    final name = shownName(widget.peerHaloId, _nickname);
     return [
       for (final l in _healLines)
         if (_lineHere(ix, DateTime.fromMillisecondsSinceEpoch(l.at), below))
@@ -7364,7 +7366,7 @@ class _ChatScreenState extends State<ChatScreen>
   Future<void> _openMediaGallery() => openShared(
     context,
     chatId: widget.peerHaloId,
-    title: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
+    title: _isDev ? l10n.devName : shownName(widget.peerHaloId, _nickname),
     blocking: _shots.blocking,
   );
 
@@ -7960,7 +7962,7 @@ class _ChatScreenState extends State<ChatScreen>
       ? null
       : _isDev
       ? l10n.devName
-      : _nickname ?? widget.peerHaloId;
+      : shownName(widget.peerHaloId, _nickname);
 
   Future<void> _forwardMessage(_Msg m) async {
     final id = await pickWordsChat(

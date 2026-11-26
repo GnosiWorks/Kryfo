@@ -13124,4 +13124,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'መጀመሪያ ያግኙት · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'የመጀመሪያው ላይጫንባቸው ለሚችሉ ስልኮች';
+
+  @override
+  String get shareFetchSpacePhone => 'በዚህ ስልክ ላይ በቂ ቦታ የለም';
 }

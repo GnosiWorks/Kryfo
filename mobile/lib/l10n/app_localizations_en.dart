@@ -13121,4 +13121,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Get it first · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'For phones the first one won\'t install on';
+
+  @override
+  String get shareFetchSpacePhone => 'Not enough space on this phone';
 }

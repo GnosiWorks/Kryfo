@@ -9,8 +9,8 @@ import 'package:flutter/foundation.dart';
 import 'share_api.dart';
 import 'share_page.dart';
 
-/// a package kept by this app besides its own file ("get the other
-/// versions"), already checked against the release key
+/// a package kept by this app besides its own file, fetched once over the
+/// normal route and checked against the release's sums and key
 class ExtraPackage {
   final PackageKind kind;
   final String path;
@@ -18,11 +18,25 @@ class ExtraPackage {
   const ExtraPackage(this.kind, this.path, this.size);
 }
 
-/// the packages kept besides the app's own, for this version. none until
-/// "get the other versions" fills it
+/// the packages kept besides the app's own, for this version
 Future<List<ExtraPackage>> Function(String version)? shareExtraPackages;
 
-/// what this phone can hand out, read once per share screen
+/// the id a package goes by on the page and in the engine's fetch
+String packageId(PackageKind k) => switch (k) {
+  PackageKind.arm64 => 'arm64',
+  PackageKind.universal => 'universal',
+  PackageKind.arm32 => 'arm32',
+  PackageKind.x86 => 'x86',
+};
+
+// how the 32-bit file's size stands to the 64-bit one's (0.6.3: 86.8 MB
+// to 92.8 MB), and to the universal one's (174.0 MB)
+const _k32of64 = 0.935;
+const _k32ofAll = 0.499;
+
+/// what this phone can hand out, read once per share screen. "Kryfo" is
+/// the 64-bit file (or this phone's own), "Kryfo for older phones" the
+/// 32-bit one, as on kryfo.app
 class SharePack {
   final OwnPackage own;
   final String version;
@@ -31,6 +45,9 @@ class SharePack {
   final List<ShareFile> files;
   final PageFile main;
   final PageFile? older;
+  // the file still to get, and about how big it is
+  final PackageKind? missing;
+  final int missingSize;
   const SharePack({
     required this.own,
     required this.version,
@@ -39,25 +56,17 @@ class SharePack {
     required this.files,
     required this.main,
     this.older,
+    this.missing,
+    this.missingSize = 0,
   });
 
-  /// the size most people get
-  int get size => main.size;
-
-  /// the file for older phones, when this phone keeps it
-  ShareFile? get olderFile {
-    if (older == null) return null;
-    for (final f in files) {
-      if (f.id == older!.id) return f;
-    }
-    return null;
-  }
-
+  /// the size of this phone's own file
+  int get size => own.size;
   String get fileName => 'Kryfo-$version.apk';
 }
 
-/// the app's own file, if it may be handed out, plus what else is kept.
-/// most phones get the newer-phones file, older phones the universal one
+/// the app's own file, if it may be handed out, plus the other one when it
+/// was got. most phones get the 64-bit file, older phones the 32-bit one
 Future<SharePack?> loadPack(
   SharePlatform platform,
   ShareServer server, {
@@ -71,43 +80,52 @@ Future<SharePack?> loadPack(
   final extra =
       await (shareExtraPackages?.call(version) ??
           Future.value(const <ExtraPackage>[]));
-  String id(PackageKind k) => switch (k) {
-    PackageKind.arm64 => 'arm64',
-    PackageKind.universal => 'universal',
-    PackageKind.arm32 => 'arm32',
-    PackageKind.x86 => 'x86',
-  };
-  final ownId = id(own.kind);
+  final ownId = packageId(own.kind);
   final files = [
     ShareFile(id: ownId, path: own.path, name: 'Kryfo-$version.apk'),
   ];
-  var main = PageFile(ownId, own.size);
-  PageFile? older;
-  // the universal file for older phones, when this phone runs the arm64 one
-  // and keeps the other too
-  if (own.kind == PackageKind.arm64) {
-    for (final e in extra) {
-      if (e.kind == PackageKind.universal) {
-        files.add(
-          ShareFile(
-            id: 'universal',
-            path: e.path,
-            name: 'Kryfo-$version-universal.apk',
-          ),
-        );
-        older = PageFile('universal', e.size);
-        break;
-      }
+  PageFile? first;
+  PageFile? second;
+  if (own.kind == PackageKind.arm32) {
+    second = PageFile(ownId, own.size);
+  } else {
+    first = PageFile(ownId, own.size);
+  }
+  for (final e in extra) {
+    if (e.kind == PackageKind.arm32 && second == null) {
+      files.add(
+        ShareFile(id: 'arm32', path: e.path, name: 'Kryfo-$version-older.apk'),
+      );
+      second = PageFile('arm32', e.size);
+    } else if (e.kind == PackageKind.arm64 && first == null) {
+      files.add(
+        ShareFile(id: 'arm64', path: e.path, name: 'Kryfo-$version.apk'),
+      );
+      first = PageFile('arm64', e.size);
     }
   }
+  final missing = first == null
+      ? PackageKind.arm64
+      : second == null
+      ? PackageKind.arm32
+      : null;
+  final missingSize = switch (missing) {
+    PackageKind.arm64 => (own.size / _k32of64).round(),
+    PackageKind.arm32 =>
+      (own.size * (own.kind == PackageKind.universal ? _k32ofAll : _k32of64))
+          .round(),
+    _ => 0,
+  };
   return SharePack(
     own: own,
     version: version,
     cert: own.cert!,
     words: words,
     files: files,
-    main: main,
-    older: older,
+    main: first ?? second!,
+    older: first == null ? null : second,
+    missing: missing,
+    missingSize: missingSize,
   );
 }
 

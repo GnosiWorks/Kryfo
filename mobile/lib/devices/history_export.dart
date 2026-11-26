@@ -61,6 +61,7 @@ const kHistoryContactCols = [
   'last_seen',
   'back_paired',
   'nickname',
+  'handle',
   'blocked',
   'muted',
   'archived',

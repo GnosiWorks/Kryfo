@@ -13055,4 +13055,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return '先に入手 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '最初のものが入らないスマホ用';
+
+  @override
+  String get shareFetchSpacePhone => 'このスマホの空き容量が足りません';
 }

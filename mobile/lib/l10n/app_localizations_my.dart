@@ -13061,4 +13061,15 @@ class AppLocalizationsMy extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'အရင်ရယူပါ · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'ပထမတစ်ခု မထည့်သွင်းနိုင်သော ဖုန်းများအတွက်';
+
+  @override
+  String get shareFetchSpacePhone => 'ဤဖုန်းတွင် နေရာ မလုံလောက်ပါ';
 }

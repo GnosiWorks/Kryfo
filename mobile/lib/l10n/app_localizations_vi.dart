@@ -13051,4 +13051,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Tải trước · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Cho điện thoại không cài được cái đầu tiên';
+
+  @override
+  String get shareFetchSpacePhone => 'Điện thoại này không đủ dung lượng';
 }

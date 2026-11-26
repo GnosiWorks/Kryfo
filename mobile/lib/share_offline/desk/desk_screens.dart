@@ -18,7 +18,6 @@ import '../../wide/wide_pane.dart' show deskPush;
 import '../../widgets/motion.dart' show haloRoute;
 import '../share_api.dart';
 import '../share_flow_screen.dart' show ShareQr;
-import '../share_page.dart' show shareBothOn;
 import '../share_session.dart' show StopWhy;
 import '../share_widgets.dart';
 import 'desk_api.dart';
@@ -1361,8 +1360,8 @@ class DeskOtherScreen extends StatefulWidget {
 }
 
 class _DeskOtherScreenState extends State<DeskOtherScreen> {
-  // both apps by default when every share screen offers both
-  final _on = <DeskKind>{DeskKind.arm64, if (shareBothOn) DeskKind.universal};
+  // both apps, as every share screen offers them
+  final _on = <DeskKind>{DeskKind.arm64, DeskKind.arm32};
   FetchStatus _st = const FetchStatus();
   bool _started = false;
   Timer? _t;
@@ -1384,7 +1383,7 @@ class _DeskOtherScreenState extends State<DeskOtherScreen> {
         _on
           ..clear()
           ..addAll([
-            for (final k in [DeskKind.arm64, DeskKind.universal])
+            for (final k in [DeskKind.arm64, DeskKind.arm32])
               if (s.files.containsKey(k.name)) k,
           ]);
       }
@@ -1413,7 +1412,7 @@ class _DeskOtherScreenState extends State<DeskOtherScreen> {
 
   Future<void> _start() async {
     final kinds = [
-      for (final k in [DeskKind.arm64, DeskKind.universal])
+      for (final k in [DeskKind.arm64, DeskKind.arm32])
         if (_on.contains(k)) k,
     ];
     if (kinds.isEmpty) return;
@@ -1557,9 +1556,9 @@ class _DeskOtherScreenState extends State<DeskOtherScreen> {
               l10n.shareDeskMostHint,
             ),
             _row(
-              DeskKind.universal,
+              DeskKind.arm32,
               l10n.shareDeskAndroidOlder,
-              l10n.shareDeskOlderHint,
+              l10n.shareOlderHint,
             ),
           ],
         ),

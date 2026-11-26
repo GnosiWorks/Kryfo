@@ -3736,5 +3736,8 @@
   "findNameShort": "Ketik minimal 3 huruf atau angka",
   "shareKryfoOlder": "Kryfo untuk ponsel lama",
   "sharePickFirst": "Pilih yang pertama. Jika tidak bisa dipasang, coba yang lain.",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Ambil dulu · {size}",
+  "shareOlderHint": "Untuk ponsel yang tidak bisa memasang yang pertama",
+  "shareFetchSpacePhone": "Ruang di ponsel ini tidak cukup"
 }

@@ -13051,6 +13051,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return '先获取 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '适用于装不上第一个的手机';
+
+  @override
+  String get shareFetchSpacePhone => '这部手机空间不足';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25982,4 +25993,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return '先取得 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '適用於裝不上第一個的手機';
+
+  @override
+  String get shareFetchSpacePhone => '這支手機空間不足';
 }

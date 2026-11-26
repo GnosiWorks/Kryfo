@@ -13389,4 +13389,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · ⁨$size⁩';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'احصل عليه أولًا · ⁨$size⁩';
+  }
+
+  @override
+  String get shareOlderHint => 'للهواتف التي لا يُثبَّت عليها الأول';
+
+  @override
+  String get shareFetchSpacePhone => 'لا توجد مساحة كافية على هذا الهاتف';
 }

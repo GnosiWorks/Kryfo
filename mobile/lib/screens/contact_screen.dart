@@ -7,7 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../contact_name.dart' show handleFor, namesRuleOn, shownName;
+import '../contact_name.dart' show handleFor, shownName;
 import '../chat_shots.dart' show ChatShots, ShotsPacer;
 import '../contact_status.dart';
 import '../devchat/dev_key.dart' show isDevChat;
@@ -473,6 +473,9 @@ class _ContactScreenState extends State<ContactScreen> {
       ? _c!['nickname'] as String?
       : widget.nickname ?? _seen?.nickname;
   String get _name => shownName(widget.haloId, _nickname);
+  // where the page proves who they are: your name for them or their words,
+  // never an @name, which can change owner
+  String get _idName => _nickname ?? widget.haloId;
 
   Future<void> _openShared(SharedTab tab) => openShared(
     context,
@@ -522,7 +525,7 @@ class _ContactScreenState extends State<ContactScreen> {
       haloRoute(
         KeyVerificationScreen(
           peerHaloId: widget.haloId,
-          peerName: _name,
+          peerName: _idName,
           myXpub: appState.sessionXPub,
           peerXpub: widget.peerXPub,
           initialVerified: verified,
@@ -541,7 +544,7 @@ class _ContactScreenState extends State<ContactScreen> {
       // a heal's way out: the mark stays, sending goes on
       HapticFeedback.mediumImpact();
       await appState.releaseHealHold(widget.haloId);
-    } else if (!await acceptNewKeyAsked(context, widget.haloId, _name)) {
+    } else if (!await acceptNewKeyAsked(context, widget.haloId, _idName)) {
       return;
     }
     await _load();
@@ -686,8 +689,7 @@ class _ContactScreenState extends State<ContactScreen> {
                     ),
                     // the names rule: their @name and their three words
                     // both, whatever the first line says
-                    if (namesRuleOn &&
-                        _nickname != null &&
+                    if (_nickname != null &&
                         handleFor(widget.haloId) != null) ...[
                       const SizedBox(height: 4),
                       Text(
@@ -700,7 +702,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       ),
                     ],
                     if (_nickname != null ||
-                        (namesRuleOn && handleFor(widget.haloId) != null)) ...[
+                        handleFor(widget.haloId) != null) ...[
                       const SizedBox(height: 4),
                       Text(
                         widget.haloId,
@@ -767,7 +769,7 @@ class _ContactScreenState extends State<ContactScreen> {
                     ? KeyHeldCard(
                         // a heal's card and a new key's card cross
                         key: ValueKey('held_${_healHold ?? 'key'}'),
-                        peerName: _name,
+                        peerName: _idName,
                         healKind: _healHold,
                         margin: const EdgeInsets.only(top: 18),
                         onCheck: () => _checkNumber(verified),
@@ -785,7 +787,7 @@ class _ContactScreenState extends State<ContactScreen> {
                 child: _compare && !verified && !blocked && !_held
                     ? _CompareCard(
                         key: const ValueKey('compare'),
-                        peerName: _name,
+                        peerName: _idName,
                         onVerify: () => _checkNumber(verified),
                         onLater: () => setState(() => _compare = false),
                         onNotThem: () => _checkNumber(verified, notThem: true),

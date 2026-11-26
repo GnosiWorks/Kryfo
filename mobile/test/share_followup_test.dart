@@ -34,7 +34,7 @@ void main() {
 
   DeskPack both() => DeskPack(
     own: winFile(),
-    android: [apkFile(DeskKind.arm64), apkFile(DeskKind.universal)],
+    android: [apkFile(DeskKind.arm64), apkFile(DeskKind.arm32)],
   );
 
   DeskShareSession session(DeskPack p, DeskMode mode) => DeskShareSession(
@@ -58,7 +58,7 @@ void main() {
       expect(served(), ['windows']);
       final pages = sv.pages!;
       expect(pages['en'], isNot(contains('{base}f/arm64')));
-      expect(pages['en'], isNot(contains('{base}f/universal')));
+      expect(pages['en'], isNot(contains('{base}f/arm32')));
       for (final loc in AppLocalizations.supportedLocales) {
         final tag = pageTag(loc);
         final a = pages['android:$tag']!;
@@ -76,7 +76,7 @@ void main() {
       final s = session(both(), DeskMode.small);
       await s.begin();
       await s.connected();
-      expect(served(), ['windows', 'arm64', 'universal']);
+      expect(served(), ['windows', 'arm64', 'arm32']);
       expect(sv.pages!['android:en'], contains('{base}f/arm64'));
       s.dispose();
     });
@@ -90,7 +90,7 @@ void main() {
       s.windowsIp = '192.168.137.1';
       await s.connected();
       expect(s.viaWindows, isTrue);
-      expect(served(), ['windows', 'arm64', 'universal']);
+      expect(served(), ['windows', 'arm64', 'arm32']);
       s.dispose();
     });
 
@@ -112,7 +112,7 @@ void main() {
       s.mode = DeskMode.small;
       await s.begin();
       await s.connected();
-      expect(served(), ['windows', 'arm64', 'universal']);
+      expect(served(), ['windows', 'arm64', 'arm32']);
       s.dispose();
     });
 

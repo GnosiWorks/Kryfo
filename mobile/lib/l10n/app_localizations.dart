@@ -22708,7 +22708,7 @@ abstract class AppLocalizations {
   /// **'Type at least 3 letters or digits'**
   String get findNameShort;
 
-  /// share_offline: the universal app file, offered next to the main one on every share screen
+  /// share_offline: the 32-bit app file (armeabi-v7a), offered next to the main one on every share screen, as on kryfo.app
   ///
   /// In en, this message translates to:
   /// **'Kryfo for older phones'**
@@ -22725,6 +22725,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} · {size}'**
   String shareNameSize(String name, String size);
+
+  /// share_offline: the button on the missing app file, gets it once over Tor before it can be shared
+  ///
+  /// In en, this message translates to:
+  /// **'Get it first · {size}'**
+  String shareGetFirst(String size);
+
+  /// share_offline, computer: the hint under "Android · older phones" (the 32-bit file)
+  ///
+  /// In en, this message translates to:
+  /// **'For phones the first one won\'t install on'**
+  String get shareOlderHint;
+
+  /// share_offline: getting the other app file stopped, the phone is full
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on this phone'**
+  String get shareFetchSpacePhone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

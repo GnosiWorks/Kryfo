@@ -3736,5 +3736,8 @@
   "findNameShort": "글자나 숫자를 3개 이상 입력하세요",
   "shareKryfoOlder": "오래된 휴대폰용 Kryfo",
   "sharePickFirst": "먼저 첫 번째를 고르세요. 설치되지 않으면 다른 하나를 써 보세요.",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "먼저 받기 · {size}",
+  "shareOlderHint": "첫 번째가 설치되지 않는 휴대폰용",
+  "shareFetchSpacePhone": "이 휴대폰에 공간이 부족합니다"
 }

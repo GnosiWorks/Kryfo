@@ -78,10 +78,6 @@ String _shell(String tag, String body) {
       '<div class="k" aria-hidden="true">K</div><h1>Kryfo</h1>$body</main></body></html>';
 }
 
-/// both apps the same way on every share screen, off by default: "Kryfo"
-/// and "Kryfo for older phones", the first one first, one line under them
-bool shareBothOn = const bool.fromEnvironment('KRYFO_SHARE_BOTH');
-
 /// the android page in [l]'s words. [main] is the file most phones get,
 /// [older] the one for older phones when this phone has it
 String androidPage(
@@ -93,8 +89,9 @@ String androidPage(
   required String cert,
 }) {
   final newerOnly = older == null && main.id == 'arm64';
-  final both = shareBothOn && older != null;
+  final both = older != null;
   final b = StringBuffer()..write('<p>${_esc(l.sharePageFriend)}</p>');
+  // both apps the same way, the first one first, one line under them
   if (both) {
     for (final (f, name) in [(main, 'Kryfo'), (older, l.shareKryfoOlder)]) {
       b.write(
@@ -107,12 +104,6 @@ String androidPage(
     b.write(
       '<a class="btn" href="{base}f/${main.id}">$_down<span>'
       '${_esc(l.sharePageDownload(l.shareMb(megabytes(main.size))))}</span></a>',
-    );
-  }
-  if (older != null && !both) {
-    b.write(
-      '<a class="btn g" href="{base}f/${older.id}">'
-      '${_esc(l.sharePageOlder(l.shareMb(megabytes(older.size))))}</a>',
     );
   }
   b

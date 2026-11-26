@@ -13112,4 +13112,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Önce indir · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'İlkinin yüklenmediği telefonlar için';
+
+  @override
+  String get shareFetchSpacePhone => 'Bu telefonda yeterli alan yok';
 }

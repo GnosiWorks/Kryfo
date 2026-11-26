@@ -3736,5 +3736,8 @@
   "findNameShort": "Введіть щонайменше 3 літери або цифри",
   "shareKryfoOlder": "Kryfo для старих телефонів",
   "sharePickFirst": "Вибери перший. Якщо не встановиться, спробуй інший.",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Спершу завантажити · {size}",
+  "shareOlderHint": "Для телефонів, де перший не встановлюється",
+  "shareFetchSpacePhone": "На цьому телефоні замало місця"
 }

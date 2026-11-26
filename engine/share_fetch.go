@@ -3,8 +3,9 @@
 
 package main
 
-// "get the other versions": a computer fetches kryfo's android files once,
-// over tor, from the release of its own version, so it can hand them on.
+// "get the other versions": a computer or a phone fetches kryfo's android
+// files once, over the app's route (tor in private), from the release of
+// its own version, so it can hand them on.
 // a file is kept only once its sha-256 matches the release's SHA256SUMS
 // and its apk signature checks out against the pinned release key, with
 // package app.kryfo and this exact version. anything else is deleted and
@@ -62,6 +63,7 @@ var (
 // the android files a computer can fetch, by the id the app uses
 var shareAssets = map[string]string{
 	"arm64":     "app-arm64-v8a-release.apk",
+	"arm32":     "app-armeabi-v7a-release.apk",
 	"universal": "app-universal-release.apk",
 }
 

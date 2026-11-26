@@ -3736,5 +3736,8 @@
   "findNameShort": "اكتب 3 أحرف أو أرقام على الأقل",
   "shareKryfoOlder": "Kryfo للهواتف الأقدم",
   "sharePickFirst": "اختر الأول. إن لم يُثبَّت، جرّب الآخر.",
-  "shareNameSize": "{name} · ⁨{size}⁩"
+  "shareNameSize": "{name} · ⁨{size}⁩",
+  "shareGetFirst": "احصل عليه أولًا · ⁨{size}⁩",
+  "shareOlderHint": "للهواتف التي لا يُثبَّت عليها الأول",
+  "shareFetchSpacePhone": "لا توجد مساحة كافية على هذا الهاتف"
 }

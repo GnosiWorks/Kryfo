@@ -17677,5 +17677,22 @@
         "type": "String"
       }
     }
+  },
+  "shareGetFirst": "Get it first · {size}",
+  "@shareGetFirst": {
+    "description": "share_offline: the button on the missing app file, gets it once over Tor before it can be shared",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareOlderHint": "For phones the first one won't install on",
+  "@shareOlderHint": {
+    "description": "share_offline, computer: the hint under \"Android · older phones\" (the 32-bit file)"
+  },
+  "shareFetchSpacePhone": "Not enough space on this phone",
+  "@shareFetchSpacePhone": {
+    "description": "share_offline: getting the other app file stopped, the phone is full"
   }
 }

@@ -3736,5 +3736,8 @@
   "findNameShort": "کم از کم 3 حروف یا ہندسے لکھیں",
   "shareKryfoOlder": "پرانے فونز کے لیے Kryfo",
   "sharePickFirst": "پہلا چنیں۔ اگر انسٹال نہ ہو تو دوسرا آزمائیں۔",
-  "shareNameSize": "{name} · ⁨{size}⁩"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "پہلے اسے حاصل کریں · {size}",
+  "shareOlderHint": "ان فونز کے لیے جن پر پہلا انسٹال نہیں ہوتا",
+  "shareFetchSpacePhone": "اس فون پر کافی جگہ نہیں"
 }

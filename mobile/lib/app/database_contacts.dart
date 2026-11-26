@@ -496,6 +496,7 @@ mixin _ContactRows {
           'archived': 1,
           'unread': 0,
           'nickname': null,
+          'handle': null,
           'note': null,
           'atmosphere': null,
           'voice_disguise': null,
@@ -636,6 +637,7 @@ mixin _ContactRows {
           'vouched_by': null,
           'vouched_at': null,
           'nickname': null,
+          'handle': null,
           'note': null,
           'atmosphere': null,
           'pinned': 0,
@@ -756,6 +758,17 @@ mixin _ContactRows {
       [peerId, 'out'],
     );
     return (r.first['c'] as int?) ?? 0;
+  }
+
+  /// their @name as the registry answered it for this very key, or null
+  Future<void> setContactHandle(String haloId, String? handle) async {
+    final db = await open();
+    await db.update(
+      'contacts',
+      {'handle': handle},
+      where: 'halo_id = ?',
+      whereArgs: [haloId],
+    );
   }
 
   Future<void> setNickname(String haloId, String? name) async {

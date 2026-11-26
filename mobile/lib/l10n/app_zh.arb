@@ -3736,5 +3736,8 @@
   "findNameShort": "至少输入 3 个字母或数字",
   "shareKryfoOlder": "适用于旧手机的 Kryfo",
   "sharePickFirst": "先选第一个。装不上的话，再试另一个。",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "先获取 · {size}",
+  "shareOlderHint": "适用于装不上第一个的手机",
+  "shareFetchSpacePhone": "这部手机空间不足"
 }

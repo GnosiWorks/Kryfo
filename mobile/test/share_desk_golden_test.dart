@@ -86,7 +86,7 @@ void main() {
           own: own ? (d.os == DeskOs.windows ? winFile() : linFile()) : null,
           android: [
             if (phone) apkFile(DeskKind.arm64),
-            if (older) apkFile(DeskKind.universal),
+            if (older) apkFile(DeskKind.arm32),
           ],
         );
 
@@ -350,7 +350,7 @@ void main() {
                 done: 92400000,
                 total: 92400000,
               ),
-              'universal': FetchFile(
+              'arm32': FetchFile(
                 state: 'running',
                 done: 100200000,
                 total: 172700000,
@@ -376,7 +376,7 @@ void main() {
                 done: 92400000,
                 total: 92400000,
               ),
-              'universal': FetchFile(state: 'failed', why: 'sig'),
+              'arm32': FetchFile(state: 'failed', why: 'sig'),
             },
           );
           await show(t, DeskOtherScreen(pack: pack(), os: d.os));

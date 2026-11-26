@@ -402,3 +402,16 @@ func TestCheckApkPinsTheVersion(t *testing.T) {
 		}
 	}
 }
+
+// the older phones' file is the 32-bit one, as kryfo.app names it
+func TestFetchTheOlderPhonesFile(t *testing.T) {
+	files := map[string][]byte{"app-armeabi-v7a-release.apk": readTiny(t, "tiny.apk")}
+	files["SHA256SUMS"] = sumsOf(files)
+	newRel(t, files)
+	dir := t.TempDir()
+	startFetch(t, dir, "arm32")
+	a := waitFetch(t)["arm32"]
+	if a.State != "done" || a.Path != filepath.Join(dir, "Kryfo-0.6.4-arm32.apk") {
+		t.Fatalf("state %+v", a)
+	}
+}

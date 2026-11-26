@@ -3736,5 +3736,8 @@
   "findNameShort": "Scrivi almeno 3 lettere o cifre",
   "shareKryfoOlder": "Kryfo per telefoni meno recenti",
   "sharePickFirst": "Scegli il primo. Se non si installa, prova l'altro.",
-  "shareNameSize": "{name} · {size}"
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Prima scaricalo · {size}",
+  "shareOlderHint": "Per i telefoni su cui il primo non si installa",
+  "shareFetchSpacePhone": "Spazio insufficiente su questo telefono"
 }

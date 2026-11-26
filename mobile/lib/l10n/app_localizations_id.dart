@@ -13051,4 +13051,15 @@ class AppLocalizationsId extends AppLocalizations {
   String shareNameSize(String name, String size) {
     return '$name · $size';
   }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Ambil dulu · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Untuk ponsel yang tidak bisa memasang yang pertama';
+
+  @override
+  String get shareFetchSpacePhone => 'Ruang di ponsel ini tidak cukup';
 }
