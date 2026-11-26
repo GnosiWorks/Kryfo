@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "经 Tor 不到一分钟",
   "trayTimeMinutes": "经 Tor 约 {n} 分钟",
   "trayMost": "每个文件最多 {size}",
-  "trayTooBig": "文件过大",
   "trayRenameHint": "长按以重命名",
   "trayRenameTitle": "重命名文件",
   "traySpoiler": "剧透",
@@ -3733,5 +3732,8 @@
   "findNameRow": "按 @name 查找",
   "findNameRowLine": "用公开名称查找某人",
   "findNameHint": "name",
-  "findNameShort": "至少输入 3 个字母或数字"
+  "findNameShort": "至少输入 3 个字母或数字",
+  "videoQualityTitle": "视频质量",
+  "mediaQualityTitle": "照片和视频质量",
+  "trayVideoDeskLine": "从电脑发送时，视频保持原画质。"
 }

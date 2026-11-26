@@ -11482,9 +11482,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'ပို့ရန် ကြီးလွန်းသည်';
-
-  @override
   String get trayRenameHint => 'အမည်ပြောင်းရန် ဖိထားပါ';
 
   @override
@@ -13050,4 +13047,13 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get findNameShort => 'အက္ခရာ သို့မဟုတ် ဂဏန်း အနည်းဆုံး ၃ လုံး ရိုက်ပါ';
+
+  @override
+  String get videoQualityTitle => 'ဗီဒီယို အရည်အသွေး';
+
+  @override
+  String get mediaQualityTitle => 'ဓာတ်ပုံနှင့် ဗီဒီယို အရည်အသွေး';
+
+  @override
+  String get trayVideoDeskLine => 'ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။';
 }

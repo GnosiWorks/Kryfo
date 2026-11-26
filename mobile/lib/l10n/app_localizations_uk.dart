@@ -11672,9 +11672,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Завеликий';
-
-  @override
   String get trayRenameHint => 'Утримуйте, щоб перейменувати';
 
   @override
@@ -13252,4 +13249,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get findNameShort => 'Введіть щонайменше 3 літери або цифри';
+
+  @override
+  String get videoQualityTitle => 'Якість відео';
+
+  @override
+  String get mediaQualityTitle => 'Якість фото й відео';
+
+  @override
+  String get trayVideoDeskLine => 'З комп\'ютера відео йдуть у повній якості.';
 }

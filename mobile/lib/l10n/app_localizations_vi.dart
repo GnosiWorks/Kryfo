@@ -11474,9 +11474,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Quá lớn để gửi';
-
-  @override
   String get trayRenameHint => 'Nhấn giữ để đổi tên';
 
   @override
@@ -13040,4 +13037,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get findNameShort => 'Nhập ít nhất 3 chữ cái hoặc chữ số';
+
+  @override
+  String get videoQualityTitle => 'Chất lượng video';
+
+  @override
+  String get mediaQualityTitle => 'Chất lượng ảnh và video';
+
+  @override
+  String get trayVideoDeskLine => 'Từ máy tính, video được gửi với chất lượng đầy đủ.';
 }

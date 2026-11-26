@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Moins d'une minute via Tor",
   "trayTimeMinutes": "Environ {n} min via Tor",
   "trayMost": "jusqu'à {size} par fichier",
-  "trayTooBig": "Trop lourd à envoyer",
   "trayRenameHint": "Maintenir pour renommer",
   "trayRenameTitle": "Renommer le fichier",
   "traySpoiler": "Spoiler",
@@ -3733,5 +3732,8 @@
   "findNameRow": "Trouver par @name",
   "findNameRowLine": "Trouvez quelqu'un par son nom public",
   "findNameHint": "name",
-  "findNameShort": "Tapez au moins 3 lettres ou chiffres"
+  "findNameShort": "Tapez au moins 3 lettres ou chiffres",
+  "videoQualityTitle": "Qualité de la vidéo",
+  "mediaQualityTitle": "Qualité des photos et vidéos",
+  "trayVideoDeskLine": "Depuis un ordinateur, les vidéos partent en qualité d'origine."
 }

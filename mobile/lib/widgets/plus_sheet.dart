@@ -40,9 +40,10 @@ const _chevGlyph = ['M9.5 6l6 6-6 6'];
 /// what the sheet can hold under its timer row
 enum PlusKind { photos, file, poll, introduce }
 
-/// the tiles a chat gets, in order. a computer has its file button in the
-/// bar; a poll is a group's, an introduction a chat's. [media] off: a
-/// request still waiting sends words alone
+/// the tiles a chat gets, in order. files are a tab of the photos sheet,
+/// one place for them; a computer has its file button in the bar too. a
+/// poll is a group's, an introduction a chat's. [media] off: a request
+/// still waiting sends words alone
 List<PlusKind> plusKinds({
   required bool group,
   required bool desktop,
@@ -50,7 +51,6 @@ List<PlusKind> plusKinds({
   bool introduce = true,
 }) => [
   if (media) PlusKind.photos,
-  if (media && !desktop) PlusKind.file,
   if (group) PlusKind.poll else if (introduce) PlusKind.introduce,
 ];
 

@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Tor ဖြင့် တစ်မိနစ်အောက်",
   "trayTimeMinutes": "Tor ဖြင့် {n} မိနစ်ခန့်",
   "trayMost": "ဖိုင်တစ်ခုလျှင် {size} အထိ",
-  "trayTooBig": "ပို့ရန် ကြီးလွန်းသည်",
   "trayRenameHint": "အမည်ပြောင်းရန် ဖိထားပါ",
   "trayRenameTitle": "ဖိုင်အမည် ပြောင်းရန်",
   "traySpoiler": "ဖုံးထားသည်",
@@ -3733,5 +3732,8 @@
   "findNameRow": "@name ဖြင့် ရှာရန်",
   "findNameRowLine": "အများသိအမည်ဖြင့် တစ်ဦးဦးကို ရှာပါ",
   "findNameHint": "name",
-  "findNameShort": "အက္ခရာ သို့မဟုတ် ဂဏန်း အနည်းဆုံး ၃ လုံး ရိုက်ပါ"
+  "findNameShort": "အက္ခရာ သို့မဟုတ် ဂဏန်း အနည်းဆုံး ၃ လုံး ရိုက်ပါ",
+  "videoQualityTitle": "ဗီဒီယို အရည်အသွေး",
+  "mediaQualityTitle": "ဓာတ်ပုံနှင့် ဗီဒီယို အရည်အသွေး",
+  "trayVideoDeskLine": "ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။"
 }

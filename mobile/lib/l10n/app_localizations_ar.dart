@@ -11780,9 +11780,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'أكبر من أن يُرسَل';
-
-  @override
   String get trayRenameHint => 'اضغط مطولًا لإعادة التسمية';
 
   @override
@@ -13378,4 +13375,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get findNameShort => 'اكتب 3 أحرف أو أرقام على الأقل';
+
+  @override
+  String get videoQualityTitle => 'جودة الفيديو';
+
+  @override
+  String get mediaQualityTitle => 'جودة الصور والفيديو';
+
+  @override
+  String get trayVideoDeskLine => 'من الحاسوب تُرسل مقاطع الفيديو بجودتها الكاملة.';
 }

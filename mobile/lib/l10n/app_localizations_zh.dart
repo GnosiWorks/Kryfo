@@ -11474,9 +11474,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => '文件过大';
-
-  @override
   String get trayRenameHint => '长按以重命名';
 
   @override
@@ -13040,6 +13037,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get findNameShort => '至少输入 3 个字母或数字';
+
+  @override
+  String get videoQualityTitle => '视频质量';
+
+  @override
+  String get mediaQualityTitle => '照片和视频质量';
+
+  @override
+  String get trayVideoDeskLine => '从电脑发送时，视频保持原画质。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -24394,9 +24400,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get trayTooBig => '檔案過大';
-
-  @override
   String get trayRenameHint => '長按以重新命名';
 
   @override
@@ -25960,4 +25963,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get findNameShort => '至少輸入 3 個字母或數字';
+
+  @override
+  String get videoQualityTitle => '影片品質';
+
+  @override
+  String get mediaQualityTitle => '相片和影片品質';
+
+  @override
+  String get trayVideoDeskLine => '從電腦傳送時，影片保持原始畫質。';
 }

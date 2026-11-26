@@ -11537,9 +11537,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Too big to send';
-
-  @override
   String get trayRenameHint => 'Hold to rename';
 
   @override
@@ -13110,4 +13107,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get findNameShort => 'Type at least 3 letters or digits';
+
+  @override
+  String get videoQualityTitle => 'Video quality';
+
+  @override
+  String get mediaQualityTitle => 'Photo and video quality';
+
+  @override
+  String get trayVideoDeskLine => 'Videos go in full quality from a computer.';
 }

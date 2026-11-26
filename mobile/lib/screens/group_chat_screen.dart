@@ -24,7 +24,7 @@ import '../widgets/sealed_picture.dart';
 import '../widgets/photo_shape.dart';
 import 'forward_sheet.dart';
 import '../picked.dart';
-import '../picture_convert.dart' show photoLaneBytes;
+import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../album.dart';
 import '../widgets/file_stack.dart';
 import '../widgets/preview_bleed.dart' show BubbleWidth;
@@ -40,6 +40,8 @@ import '../widgets/album_grid.dart';
 import '../widgets/album_viewer.dart';
 import 'media_send_screen.dart';
 import '../sent_name.dart';
+import '../photo_quality.dart' show loadPhotoQuality;
+import '../video_shrink.dart' show shrinkVideo;
 import '../widgets/press_scale.dart';
 import '../widgets/confirm_sheet.dart';
 import '../widgets/pins.dart';
@@ -2851,7 +2853,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       spoilers: spoilers,
       to: _groupName,
       start: start,
-      pickGallery: galleryPicksForSheet,
+      pickGallery: () => galleryPicksForSheet(quiet: !onDesktop),
       pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () =>
@@ -2877,12 +2879,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           l10n.pollAttach,
           HaloColors.green,
           _newPoll,
-        ),
-        SendShortcut(
-          (c) => Icon(Icons.gif_box_outlined, color: c),
-          l10n.groupChatGifFromPhoneShown,
-          HaloColors.violet,
-          _pickGroupGif,
         ),
       ],
     );
@@ -3071,13 +3067,21 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
     _scrollToEnd();
     final ready = <(_GMsg, _GReady)>[];
+    final quality = await loadPhotoQuality();
     for (final (k, go) in plan.indexed) {
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
+      // smaller first, at the photos' size choice (video_shrink.dart)
+      final small = v == null ? null : await shrinkVideo(v.path, quality);
       final one = v != null
-          ? await _readyGroupFile(v.path, madeVideoName(v.name), uid: m.msgUid)
+          ? await _readyGroupFile(
+              small ?? v.path,
+              madeVideoName(small != null ? 'v.mp4' : v.name),
+              uid: m.msgUid,
+            )
           : await _readyGroupPhoto(go.item.photo!, uid: m.msgUid);
+      if (small != null) await shredFile(small);
       if (one != null) ready.add((m, one));
     }
     if (!mounted) {
@@ -3134,7 +3138,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final data = path == null ? null : await File(path).readAsBytes();
     await shredPicked([res]);
     if (data == null) return;
-    if (data.length > 8 * 1024 * 1024) {
+    if (data.length > kGifMostBytes) {
       if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
       return;
     }
@@ -3158,6 +3162,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // a photo cleaned of what the gallery's re-encode copied across and
   // written under its own uid: nothing shows or leaves yet
   Future<_GReady?> _readyGroupPhoto(Uint8List raw, {String? uid}) async {
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(raw) == PictureKind.gif && raw.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
+      return null;
+    }
     // a jpeg, png or gif as it is; any other kind drawn again as a jpeg
     final bytes = await photoLaneBytes(raw);
     if (bytes == null) {

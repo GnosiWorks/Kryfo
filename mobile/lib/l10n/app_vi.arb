@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Dưới một phút qua Tor",
   "trayTimeMinutes": "Khoảng {n} phút qua Tor",
   "trayMost": "tối đa {size} mỗi tệp",
-  "trayTooBig": "Quá lớn để gửi",
   "trayRenameHint": "Nhấn giữ để đổi tên",
   "trayRenameTitle": "Đổi tên tệp",
   "traySpoiler": "Ẩn",
@@ -3733,5 +3732,8 @@
   "findNameRow": "Tìm theo @name",
   "findNameRowLine": "Tìm ai đó bằng tên công khai",
   "findNameHint": "name",
-  "findNameShort": "Nhập ít nhất 3 chữ cái hoặc chữ số"
+  "findNameShort": "Nhập ít nhất 3 chữ cái hoặc chữ số",
+  "videoQualityTitle": "Chất lượng video",
+  "mediaQualityTitle": "Chất lượng ảnh và video",
+  "trayVideoDeskLine": "Từ máy tính, video được gửi với chất lượng đầy đủ."
 }

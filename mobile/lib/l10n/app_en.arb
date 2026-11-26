@@ -15735,10 +15735,6 @@
       }
     }
   },
-  "trayTooBig": "Too big to send",
-  "@trayTooBig": {
-    "description": "sending sheet tray: on a card whose file is bigger than one file may be"
-  },
   "trayRenameHint": "Hold to rename",
   "@trayRenameHint": {
     "description": "screen reader hint on a tray card: holding it renames the file"
@@ -17657,5 +17653,17 @@
   "findNameShort": "Type at least 3 letters or digits",
   "@findNameShort": {
     "description": "find by @name and search: shown while fewer than 3 letters or digits are typed; nothing is asked yet"
+  },
+  "videoQualityTitle": "Video quality",
+  "@videoQualityTitle": {
+    "description": "the size choice's title when only videos are picked"
+  },
+  "mediaQualityTitle": "Photo and video quality",
+  "@mediaQualityTitle": {
+    "description": "the size choice's title when photos and videos are picked"
+  },
+  "trayVideoDeskLine": "Videos go in full quality from a computer.",
+  "@trayVideoDeskLine": {
+    "description": "send sheet on a computer: videos are not made smaller there"
   }
 }

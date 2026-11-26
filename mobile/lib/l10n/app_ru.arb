@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Меньше минуты через Tor",
   "trayTimeMinutes": "Около {n} мин через Tor",
   "trayMost": "до {size} на файл",
-  "trayTooBig": "Слишком большой",
   "trayRenameHint": "Удерживайте, чтобы переименовать",
   "trayRenameTitle": "Переименовать файл",
   "traySpoiler": "Спойлер",
@@ -3733,5 +3732,8 @@
   "findNameRow": "Найти по @name",
   "findNameRowLine": "Найдите человека по публичному имени",
   "findNameHint": "name",
-  "findNameShort": "Введите не меньше 3 букв или цифр"
+  "findNameShort": "Введите не меньше 3 букв или цифр",
+  "videoQualityTitle": "Качество видео",
+  "mediaQualityTitle": "Качество фото и видео",
+  "trayVideoDeskLine": "С компьютера видео уходят в полном качестве."
 }

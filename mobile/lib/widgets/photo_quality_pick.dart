@@ -32,7 +32,11 @@ class PhotoQualityPick extends StatelessWidget {
     required this.on,
     required this.onPick,
     this.sizes,
+    this.title,
   });
+
+  // the row's title when it is for more than photos
+  final String? title;
 
   final PhotoQuality on;
   final ValueChanged<PhotoQuality> onPick;
@@ -46,7 +50,7 @@ class PhotoQualityPick extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          l10n.photoQualityTitle,
+          title ?? l10n.photoQualityTitle,
           style: HaloType.sans(
             size: 14.5,
             weight: FontWeight.w600,

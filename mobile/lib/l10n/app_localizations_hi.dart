@@ -11530,9 +11530,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'भेजने के लिए बहुत बड़ी';
-
-  @override
   String get trayRenameHint => 'नाम बदलने के लिए दबाकर रखो';
 
   @override
@@ -13103,4 +13100,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get findNameShort => 'कम से कम 3 अक्षर या अंक लिखें';
+
+  @override
+  String get videoQualityTitle => 'वीडियो क्वालिटी';
+
+  @override
+  String get mediaQualityTitle => 'फ़ोटो और वीडियो क्वालिटी';
+
+  @override
+  String get trayVideoDeskLine => 'कंप्यूटर से वीडियो पूरी क्वालिटी में जाते हैं।';
 }

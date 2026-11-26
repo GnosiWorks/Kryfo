@@ -34,7 +34,10 @@ import 'sheet_handle.dart';
 import 'send_tray.dart';
 import 'confirm_sheet.dart' show showConfirmSheet, showInputSheet;
 import '../file_drop.dart' show kFreeFileBytes;
+import '../open_file.dart' show VideoInfo, videoInfoFor, videoLength;
 import '../photo_quality.dart';
+import '../sent_name.dart' show nameIsOnlyId;
+import '../video_shrink.dart' show videoShrinkHere, videoSizeAbout;
 import '../photo_sizes.dart';
 import 'photo_quality_pick.dart';
 
@@ -95,12 +98,16 @@ class SendSheetResult {
   final Set<String> spoilers;
   // the size the photos go at; the setting when null
   final PhotoQuality? quality;
+  // what each pick weighs as it goes, by its path: a video made smaller
+  // is its guess
+  final Map<String, int> goesAs;
   const SendSheetResult(
     this.picks, {
     this.asFiles = false,
     this.caption = '',
     this.spoilers = const {},
     this.quality,
+    this.goesAs = const {},
   });
 
   /// what goes through the photo preview, in order
@@ -130,7 +137,7 @@ class SendSheetResult {
 
   /// every pick's size together: the tray's total, which its time over tor
   /// and the question before a big send are both of
-  int get total => picks.fold(0, (a, p) => a + p.size);
+  int get total => picks.fold(0, (a, p) => a + (goesAs[p.path] ?? p.size));
 
   /// the copies let go, once the chat is done with them
   Future<void> release() async {
@@ -198,6 +205,10 @@ Future<SendSheetResult?> showSendSheet(
   int most = kFreeFileBytes,
   // photos may be marked spoilers: every phone on the other end blurs one
   bool spoilers = false,
+  // a pick past [most]: their phone is asked for its list, true when it
+  // was; [mostAgain] reads the limit again after
+  Future<bool> Function(int bytes)? askBigger,
+  Future<int> Function()? mostAgain,
 }) {
   HapticFeedback.selectionClick();
   return showHaloSheet<SendSheetResult>(
@@ -214,6 +225,8 @@ Future<SendSheetResult?> showSendSheet(
       galleryLabel: galleryLabel,
       most: most,
       spoilers: spoilers,
+      askBigger: askBigger,
+      mostAgain: mostAgain,
     ),
   );
 }
@@ -229,6 +242,8 @@ class SendSheet extends StatefulWidget {
   final String? galleryLabel;
   final int most;
   final bool spoilers;
+  final Future<bool> Function(int bytes)? askBigger;
+  final Future<int> Function()? mostAgain;
   const SendSheet({
     super.key,
     required this.to,
@@ -241,6 +256,8 @@ class SendSheet extends StatefulWidget {
     this.galleryLabel,
     this.most = kFreeFileBytes,
     this.spoilers = false,
+    this.askBigger,
+    this.mostAgain,
   });
 
   @override
@@ -274,6 +291,95 @@ class SendSheetState extends State<SendSheet> {
   bool get _everyCleaned =>
       _chosen.isNotEmpty && _chosen.every((p) => _cleans[p.path] == true);
   bool _asFiles = false;
+  // the most one file may be: their phone's list, read again after an ask
+  late int _most = widget.most;
+  bool _asked = false;
+  // a video's frame and length, read once it is picked
+  final Map<String, VideoInfo?> _videoInfos = {};
+
+  void _readVideos() {
+    for (final p in {..._chosen, ..._gallery}) {
+      if (!p.video || _videoInfos.containsKey(p.path)) continue;
+      _videoInfos[p.path] = null;
+      videoInfoFor(p.path).then((i) {
+        if (mounted && i != null) setState(() => _videoInfos[p.path] = i);
+      }, onError: (Object _) {});
+    }
+  }
+
+  /// what [p] weighs as it goes: a video made smaller at the chosen
+  /// quality is guessed from its length, anything else is its own size
+  int _goesAs(SendPick p) {
+    if (!p.video || _asFiles) return p.size;
+    final q = _quality;
+    final secs = _videoInfos[p.path]?.length.inMilliseconds;
+    if (q == null || secs == null || secs <= 0) return p.size;
+    final about = videoSizeAbout(secs / 1000, q);
+    return about == null ? p.size : math.min(about, p.size);
+  }
+
+  // the size choice, scrolled into view when a pick will not go: it is
+  // the way out
+  final _qualityKey = GlobalKey();
+  bool _wasOver = false;
+
+  void _showWayOut() {
+    final over = _over.isNotEmpty;
+    if (over && !_wasOver) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final c = _qualityKey.currentContext;
+        if (c == null || !mounted) return;
+        Scrollable.ensureVisible(
+          c,
+          duration: motionStill(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 260),
+          curve: kHouseCurve,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        );
+      });
+    }
+    _wasOver = over;
+  }
+
+  /// the picks that will not go as they stand
+  List<SendPick> get _over => [
+    for (final p in _chosen)
+      if (_goesAs(p) > _most) p,
+  ];
+
+  // a pick past the old limit asks their phone once; a newer list lifts it
+  void _askIfOver() {
+    final over = _over;
+    if (over.isEmpty || _asked || widget.askBigger == null) return;
+    _asked = true;
+    final big = over.map(_goesAs).reduce(math.max);
+    widget.askBigger!(big).then((went) async {
+      if (!went || widget.mostAgain == null) return;
+      for (final wait in const [3, 6, 12]) {
+        await Future<void>.delayed(Duration(seconds: wait));
+        if (!mounted) return;
+        final m = await widget.mostAgain!();
+        if (m > _most) {
+          if (mounted) setState(() => _most = m);
+          return;
+        }
+      }
+    }, onError: (Object _) {});
+  }
+
+  /// the name a pick shows: a gallery video whose name is only an id
+  /// shows as a video, with its length once it is read
+  String _shownName(SendPick p) {
+    final typed = _names[p];
+    if (typed != null) return typed;
+    if (!p.video || !nameIsOnlyId(p.name)) return p.name;
+    final len = _videoInfos[p.path]?.length;
+    return len == null || len <= Duration.zero
+        ? l10n.videoBubbleVideo
+        : '${l10n.videoBubbleVideo} · ${videoLength(len)}';
+  }
+
   // the size photos go at, the setting until one is picked here
   PhotoQuality? _quality;
   // about how big the chosen photos are at each, for the chosen set
@@ -283,6 +389,8 @@ class SendSheetState extends State<SendSheet> {
   final _names = <SendPick, String>{};
   final _spoilers = <SendPick>{};
   bool _picking = false;
+  // the last gallery pick came back with nothing
+  bool _noneCame = false;
   // the gallery app is the one open: its row spins, not the picker's
   bool _pickingPhone = false;
   bool _sent = false;
@@ -300,6 +408,32 @@ class SendSheetState extends State<SendSheet> {
     for (final p in _chosen)
       if (p.media && !p.video) p,
   ];
+
+  // and the videos, which a quality makes smaller on a phone
+  List<SendPick> get _videos => [
+    for (final p in _chosen)
+      if (p.video) p,
+  ];
+
+  // what the photos and the videos weigh together at each quality, once
+  // every one is known
+  Map<PhotoQuality, int>? get _mediaSizes {
+    final photos = _photos.isEmpty ? <PhotoQuality, int>{} : _sizes;
+    if (photos == null) return null;
+    final vids = videoShrinkHere ? _videos : const <SendPick>[];
+    final out = <PhotoQuality, int>{};
+    for (final q in PhotoQuality.values) {
+      var n = photos[q] ?? 0;
+      for (final v in vids) {
+        final secs = _videoInfos[v.path]?.length.inMilliseconds;
+        if (secs == null) return null;
+        final about = videoSizeAbout(secs / 1000, q);
+        n += about == null ? v.size : math.min(about, v.size);
+      }
+      out[q] = n;
+    }
+    return out;
+  }
 
   // the sizes guessed again whenever the chosen photos change
   void _guessSizes() {
@@ -379,6 +513,11 @@ class SendSheetState extends State<SendSheet> {
         }
         return;
       }
+      // the picker gave nothing on the gallery tab: the line with its way
+      // out shows (android only, where the gallery app can be opened)
+      if (tab == SendTab.gallery && !phone) {
+        setState(() => _noneCame = got.isEmpty);
+      }
       if (got.isEmpty) return;
       HapticFeedback.selectionClick();
       setState(() {
@@ -400,7 +539,7 @@ class SendSheetState extends State<SendSheet> {
   bool _leaving = false;
 
   Future<void> _send() async {
-    if (_chosen.isEmpty || _leaving) return;
+    if (_chosen.isEmpty || _leaving || _over.isNotEmpty) return;
     HapticFeedback.mediumImpact();
     // what was picked and not chosen goes now; the chosen go after the send
     for (final p in [..._gallery, ..._files]) {
@@ -418,6 +557,7 @@ class SendSheetState extends State<SendSheet> {
         asFiles: _asFiles,
         caption: _caption.text.trim(),
         quality: _quality,
+        goesAs: {for (final p in _chosen) p.path: _goesAs(p)},
         // a photo that goes as a file is no spoiler
         spoilers: _asFiles || !widget.spoilers
             ? const {}
@@ -468,19 +608,25 @@ class SendSheetState extends State<SendSheet> {
     for (final p in _chosen)
       TrayCard(
         key: p,
-        name: _names[p] ?? p.name,
-        size: p.size,
+        name: _shownName(p),
+        size: _goesAs(p),
         path: p.path,
         photo: p.media && !p.video && !_asFiles,
         video: p.video,
+        still: _videoInfos[p.path]?.jpeg,
+        length: _videoInfos[p.path]?.length,
+        smaller: _goesAs(p) < p.size,
         spoiler: _spoilers.contains(p),
-        tooBig: p.size > widget.most,
+        tooBig: _goesAs(p) > _most,
       ),
   ];
 
   @override
   Widget build(BuildContext context) {
     _readCleans();
+    _readVideos();
+    _askIfOver();
+    _showWayOut();
     final every = _everyCleaned;
     final mq = MediaQuery.of(context);
     final still = motionStill(context);
@@ -497,9 +643,7 @@ class SendSheetState extends State<SendSheet> {
         ((_tab == SendTab.gallery && widget.shortcuts.isNotEmpty
                     ? 330.0
                     : 250.0) +
-                (_tab == SendTab.gallery && widget.pickPhoneGallery != null
-                    ? 60.0
-                    : 0.0)) *
+                (_tab == SendTab.gallery && _noneCame ? 96.0 : 0.0)) *
             mq.textScaler.scale(10) /
             10 +
         mq.padding.bottom;
@@ -614,21 +758,35 @@ class SendSheetState extends State<SendSheet> {
                         everyCleaned: every,
                         lifting: _leaving,
                         cards: _cards,
-                        most: widget.most,
+                        most: _most,
+                        // the one that will not go, said whole
+                        over: _over.isEmpty ? null : _over.first.size,
+                        deskVideos: !videoShrinkHere && _videos.isNotEmpty,
                         onRemove: _remove,
                         onRename: _rename,
                         onSpoiler: widget.spoilers ? _spoiler : null,
                       ),
                 count: _chosen.length,
                 showAsFiles: anyMedia,
+                blocked: _over.isNotEmpty,
                 asFiles: _asFiles,
                 onAsFiles: (v) => setState(() => _asFiles = v),
                 // photos as files go as they are: no size to pick
-                quality: _asFiles || quality == null || _photos.isEmpty
+                quality:
+                    _asFiles ||
+                        quality == null ||
+                        (_photos.isEmpty &&
+                            (_videos.isEmpty || !videoShrinkHere))
                     ? null
                     : PhotoQualityPick(
+                        key: _qualityKey,
                         on: quality,
-                        sizes: _sizes,
+                        sizes: _mediaSizes,
+                        title: _photos.isEmpty
+                            ? l10n.videoQualityTitle
+                            : _videos.isEmpty || !videoShrinkHere
+                            ? null
+                            : l10n.mediaQualityTitle,
                         onPick: (q) => setState(() => _quality = q),
                       ),
                 caption: _caption,
@@ -686,14 +844,15 @@ class SendSheetState extends State<SendSheet> {
               off: _picking,
               onTap: () => _pick(SendTab.gallery),
             ),
-            if (widget.pickPhoneGallery != null) ...[
-              const SizedBox(height: 8),
-              _BigPick(
-                icon: Icons.photo_outlined,
-                label: l10n.sendSheetOpenInGallery,
+            // nothing came back from the picker: the phone's own gallery
+            // app is the way out, inside the line that says so
+            if (_noneCame && widget.pickPhoneGallery != null) ...[
+              const SizedBox(height: 10),
+              _NoneCame(
                 busy: _pickingPhone,
-                off: _picking,
-                onTap: () => _pick(SendTab.gallery, phone: true),
+                onGallery: _picking
+                    ? null
+                    : () => _pick(SendTab.gallery, phone: true),
               ),
             ],
           ],
@@ -742,7 +901,12 @@ class SendSheetState extends State<SendSheet> {
           ),
         ),
       for (final p in items)
-        _PickRow(pick: p, order: _chosen.indexOf(p), onTap: () => _toggle(p)),
+        _PickRow(
+          pick: p,
+          order: _chosen.indexOf(p),
+          onTap: () => _toggle(p),
+          label: p.video ? _shownName(p) : null,
+        ),
     ],
   );
 }
@@ -863,10 +1027,13 @@ class _PickRow extends StatelessWidget {
   // its place among the chosen, -1 when it is not
   final int order;
   final VoidCallback onTap;
+  // a video's own words: "Video · 0:41" once its length is read
+  final String? label;
   const _PickRow({
     required this.pick,
     required this.order,
     required this.onTap,
+    this.label,
   });
 
   @override
@@ -879,9 +1046,11 @@ class _PickRow extends StatelessWidget {
     final named = safeFileName(pick.name, facts: facts);
     // a gallery pick is named by the phone's own number for it: it reads
     // as the photo or video it is, its kind beside its size
-    final media = pick.media && RegExp(r'^\d+\.\w+$').hasMatch(named);
+    final media =
+        pick.media &&
+        (RegExp(r'^\d+\.\w+$').hasMatch(named) || nameIsOnlyId(named));
     final shown = media
-        ? (pick.video ? l10n.videoBubbleVideo : l10n.appPhoto)
+        ? (pick.video ? (label ?? l10n.videoBubbleVideo) : l10n.appPhoto)
         : named;
     final (stem, ext) = media ? (shown, '') : splitFileName(shown);
     final on = order >= 0;
@@ -1039,6 +1208,8 @@ class _Foot extends StatelessWidget {
   final Widget? quality;
   final TextEditingController caption;
   final VoidCallback onSend;
+  // something in the tray will not go: send waits until it is changed
+  final bool blocked;
   const _Foot({
     required this.tray,
     this.lifting = false,
@@ -1049,6 +1220,7 @@ class _Foot extends StatelessWidget {
     this.quality,
     required this.caption,
     required this.onSend,
+    this.blocked = false,
   });
 
   @override
@@ -1186,16 +1358,22 @@ class _Foot extends StatelessWidget {
                         button: true,
                         label: l10n.sendSheetSend(count, whole(count)),
                         excludeSemantics: true,
+                        enabled: !blocked,
                         child: PressScale(
                           scale: 0.94,
                           haptic: false,
-                          onTap: onSend,
-                          child: Container(
+                          onTap: blocked ? null : onSend,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
                             height: 46,
                             padding: const EdgeInsets.symmetric(horizontal: 18),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: HaloColors.amber,
+                              // off: the surface's own colour, its words
+                              // still in full ink
+                              color: blocked
+                                  ? HaloColors.surface3
+                                  : HaloColors.amber,
                               borderRadius: BorderRadius.circular(23),
                             ),
                             child: Row(
@@ -1206,7 +1384,9 @@ class _Foot extends StatelessWidget {
                                   style: HaloType.sans(
                                     size: 14.5,
                                     weight: FontWeight.w700,
-                                    color: HaloColors.onAmber,
+                                    color: blocked
+                                        ? HaloColors.text
+                                        : HaloColors.onAmber,
                                   ),
                                 ),
                                 const SizedBox(width: 6),
@@ -1216,7 +1396,9 @@ class _Foot extends StatelessWidget {
                                       ? Icons.arrow_back_rounded
                                       : Icons.arrow_forward_rounded,
                                   size: 18,
-                                  color: HaloColors.onAmber,
+                                  color: blocked
+                                      ? HaloColors.text
+                                      : HaloColors.onAmber,
                                 ),
                               ],
                             ),
@@ -1228,6 +1410,65 @@ class _Foot extends StatelessWidget {
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// the line for a pick that came back empty, with the phone's own gallery
+/// app as its way out
+class _NoneCame extends StatelessWidget {
+  final bool busy;
+  final VoidCallback? onGallery;
+  const _NoneCame({required this.busy, required this.onGallery});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 8, 12),
+      decoration: BoxDecoration(
+        color: HaloColors.surface2,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: HaloColors.line2),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              l10n.pickNotOnPhone,
+              style: HaloType.sans(size: 13, color: HaloColors.text),
+            ),
+          ),
+          const SizedBox(width: 8),
+          PressScale(
+            label: l10n.sendSheetOpenInGallery,
+            onTap: onGallery,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              decoration: BoxDecoration(
+                color: HaloColors.amber.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: busy
+                  ? SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: HaloColors.amberText,
+                      ),
+                    )
+                  : Text(
+                      l10n.sendSheetOpenInGallery,
+                      style: HaloType.sans(
+                        size: 13,
+                        weight: FontWeight.w600,
+                        color: HaloColors.amberText,
+                      ),
+                    ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

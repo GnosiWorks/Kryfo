@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Tor سے ایک منٹ سے کم",
   "trayTimeMinutes": "Tor سے تقریباً {n} منٹ",
   "trayMost": "ہر فائل زیادہ سے زیادہ {size}",
-  "trayTooBig": "بھیجنے کے لیے بہت بڑی",
   "trayRenameHint": "نام بدلنے کے لیے دبائے رکھیں",
   "trayRenameTitle": "فائل کا نام بدلیں",
   "traySpoiler": "اسپوائلر",
@@ -3733,5 +3732,8 @@
   "findNameRow": "‎@name سے تلاش کریں",
   "findNameRowLine": "کسی کو اس کے عوامی نام سے تلاش کریں",
   "findNameHint": "name",
-  "findNameShort": "کم از کم 3 حروف یا ہندسے لکھیں"
+  "findNameShort": "کم از کم 3 حروف یا ہندسے لکھیں",
+  "videoQualityTitle": "ویڈیو کا معیار",
+  "mediaQualityTitle": "تصویر اور ویڈیو کا معیار",
+  "trayVideoDeskLine": "کمپیوٹر سے ویڈیوز پورے معیار میں جاتی ہیں۔"
 }

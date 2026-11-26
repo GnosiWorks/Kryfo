@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "በTor ከአንድ ደቂቃ በታች",
   "trayTimeMinutes": "በTor ወደ {n} ደቂቃ ገደማ",
   "trayMost": "በአንድ ፋይል እስከ {size}",
-  "trayTooBig": "ለመላክ በጣም ትልቅ",
   "trayRenameHint": "እንደገና ለመሰየም ተጭነው ይያዙ",
   "trayRenameTitle": "ፋይሉን እንደገና ሰይም",
   "traySpoiler": "የተሸፈነ",
@@ -3733,5 +3732,8 @@
   "findNameRow": "በ@name ፈልግ",
   "findNameRowLine": "ሰውን በይፋዊ ስማቸው ይፈልጉ",
   "findNameHint": "name",
-  "findNameShort": "ቢያንስ 3 ፊደሎች ወይም አሃዞች ይተይቡ"
+  "findNameShort": "ቢያንስ 3 ፊደሎች ወይም አሃዞች ይተይቡ",
+  "videoQualityTitle": "የቪዲዮ ጥራት",
+  "mediaQualityTitle": "የፎቶ እና የቪዲዮ ጥራት",
+  "trayVideoDeskLine": "ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።"
 }

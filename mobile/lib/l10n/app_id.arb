@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Kurang dari semenit lewat Tor",
   "trayTimeMinutes": "Sekitar {n} menit lewat Tor",
   "trayMost": "hingga {size} per file",
-  "trayTooBig": "Terlalu besar",
   "trayRenameHint": "Tahan untuk mengganti nama",
   "trayRenameTitle": "Ganti nama file",
   "traySpoiler": "Spoiler",
@@ -3733,5 +3732,8 @@
   "findNameRow": "Cari lewat @name",
   "findNameRowLine": "Cari seseorang lewat nama publiknya",
   "findNameHint": "name",
-  "findNameShort": "Ketik minimal 3 huruf atau angka"
+  "findNameShort": "Ketik minimal 3 huruf atau angka",
+  "videoQualityTitle": "Kualitas video",
+  "mediaQualityTitle": "Kualitas foto dan video",
+  "trayVideoDeskLine": "Dari komputer, video dikirim dalam kualitas penuh."
 }

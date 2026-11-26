@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "کمتر از یک دقیقه از طریق Tor",
   "trayTimeMinutes": "حدود {n} دقیقه از طریق Tor",
   "trayMost": "تا {size} برای هر فایل",
-  "trayTooBig": "برای ارسال خیلی بزرگ است",
   "trayRenameHint": "برای تغییر نام نگه دار",
   "trayRenameTitle": "تغییر نام فایل",
   "traySpoiler": "پنهان",
@@ -3733,5 +3732,8 @@
   "findNameRow": "جستجو با ‎@name",
   "findNameRowLine": "کسی را با نام عمومی‌اش پیدا کنید",
   "findNameHint": "name",
-  "findNameShort": "دست‌کم ۳ حرف یا رقم بنویسید"
+  "findNameShort": "دست‌کم ۳ حرف یا رقم بنویسید",
+  "videoQualityTitle": "کیفیت ویدیو",
+  "mediaQualityTitle": "کیفیت عکس و ویدیو",
+  "trayVideoDeskLine": "از رایانه، ویدیوها با کیفیت کامل می‌روند."
 }

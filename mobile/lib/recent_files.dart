@@ -107,6 +107,8 @@ void Function() sayNotOnPhone = () {
 Future<List<SendPick>> galleryPicksForSheet({
   @visibleForTesting Future<List<XFile>> Function()? pick,
   @visibleForTesting Future<void> Function()? back,
+  // the sheet says the line itself, with its way out
+  bool quiet = false,
 }) async {
   final List<XFile>? got;
   try {
@@ -122,11 +124,11 @@ Future<List<SendPick>> galleryPicksForSheet({
     return const [];
   } catch (e) {
     dlog('send sheet: gallery (${e.runtimeType})');
-    sayNotOnPhone();
+    if (!quiet) sayNotOnPhone();
     return const [];
   }
   if (got == null || got.isEmpty) {
-    sayNotOnPhone();
+    if (!quiet) sayNotOnPhone();
     return const [];
   }
   return [for (final x in got) await _galleryPick(x)];

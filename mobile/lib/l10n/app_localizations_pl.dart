@@ -11706,9 +11706,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Za duży do wysłania';
-
-  @override
   String get trayRenameHint => 'Przytrzymaj, aby zmienić nazwę';
 
   @override
@@ -13293,4 +13290,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get findNameShort => 'Wpisz co najmniej 3 litery lub cyfry';
+
+  @override
+  String get videoQualityTitle => 'Jakość wideo';
+
+  @override
+  String get mediaQualityTitle => 'Jakość zdjęć i wideo';
+
+  @override
+  String get trayVideoDeskLine => 'Z komputera filmy idą w pełnej jakości.';
 }

@@ -11474,9 +11474,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Terlalu besar';
-
-  @override
   String get trayRenameHint => 'Tahan untuk mengganti nama';
 
   @override
@@ -13040,4 +13037,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get findNameShort => 'Ketik minimal 3 huruf atau angka';
+
+  @override
+  String get videoQualityTitle => 'Kualitas video';
+
+  @override
+  String get mediaQualityTitle => 'Kualitas foto dan video';
+
+  @override
+  String get trayVideoDeskLine => 'Dari komputer, video dikirim dalam kualitas penuh.';
 }

@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Tor দিয়ে এক মিনিটের কম",
   "trayTimeMinutes": "Tor দিয়ে প্রায় {n} মিনিট",
   "trayMost": "প্রতি ফাইল সর্বোচ্চ {size}",
-  "trayTooBig": "পাঠানোর জন্য খুব বড়",
   "trayRenameHint": "নাম বদলাতে চেপে ধরুন",
   "trayRenameTitle": "ফাইলের নাম বদলান",
   "traySpoiler": "স্পয়লার",
@@ -3733,5 +3732,8 @@
   "findNameRow": "@name দিয়ে খুঁজুন",
   "findNameRowLine": "কাউকে তাদের সর্বজনীন নাম দিয়ে খুঁজুন",
   "findNameHint": "name",
-  "findNameShort": "অন্তত ৩টি অক্ষর বা সংখ্যা লিখুন"
+  "findNameShort": "অন্তত ৩টি অক্ষর বা সংখ্যা লিখুন",
+  "videoQualityTitle": "ভিডিওর মান",
+  "mediaQualityTitle": "ছবি ও ভিডিওর মান",
+  "trayVideoDeskLine": "কম্পিউটার থেকে ভিডিও পূর্ণ মানে যায়।"
 }

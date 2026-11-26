@@ -25,7 +25,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import '../photo_blur.dart' show makeBlurSoon;
 import '../picked.dart';
-import '../picture_convert.dart' show photoLaneBytes;
+import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
 import '../album.dart';
@@ -48,6 +48,8 @@ import '../widgets/shared_media.dart' show openShared;
 import '../widgets/photo_shape.dart';
 import 'media_send_screen.dart';
 import '../sent_name.dart';
+import '../photo_quality.dart' show loadPhotoQuality;
+import '../video_shrink.dart' show shrinkVideo;
 import '../desktop/desktop_mode.dart' show canShareOut, onDesktop;
 import '../desktop/attach_tray.dart';
 import '../desktop/drag_in.dart' show DragInZone;
@@ -5167,9 +5169,12 @@ class _ChatScreenState extends State<ChatScreen>
       context,
       most: most,
       spoilers: spoilers,
+      // a pick past the old limit asks their phone what it takes now
+      askBigger: (b) => appState.askCapsFor(widget.peerHaloId, b),
+      mostAgain: () => appState.fileLimitFor(widget.peerHaloId),
       to: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
       start: start,
-      pickGallery: galleryPicksForSheet,
+      pickGallery: () => galleryPicksForSheet(quiet: !onDesktop),
       pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () => recentFilesIn(
@@ -5191,12 +5196,6 @@ class _ChatScreenState extends State<ChatScreen>
           l10n.chatVideo,
           HaloColors.rose,
           _pickAndSendVideo,
-        ),
-        SendShortcut(
-          (c) => Icon(Icons.gif_box_outlined, color: c),
-          l10n.chatGifFromPhoneShown,
-          HaloColors.violet,
-          _pickAndSendGif,
         ),
       ],
     );
@@ -5739,6 +5738,12 @@ class _ChatScreenState extends State<ChatScreen>
   // a photo made ready the same way: cleaned of what the gallery's
   // re-encode copied across, and written under its own uid
   Future<_Ready?> _readyPhoto(Uint8List raw, {String? uid}) async {
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(raw) == PictureKind.gif && raw.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
+      return null;
+    }
     // a jpeg, png or gif as it is; any other kind drawn again as a jpeg
     final bytes = await photoLaneBytes(raw);
     if (bytes == null) {
@@ -5904,18 +5909,24 @@ class _ChatScreenState extends State<ChatScreen>
     _keepDraft();
     _scrollToEnd();
     final ready = <(_Msg, _Ready)>[];
+    final quality = await loadPhotoQuality();
     for (final (k, go) in plan.indexed) {
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
+      // a video made smaller first, at the photos' size choice: standard
+      // about 720p, original as it was taken
+      final small = v == null ? null : await shrinkVideo(v.path, quality);
       final one = v != null
           ? await _readyFile(
-              v.path,
-              madeVideoName(v.name),
+              small ?? v.path,
+              // made smaller it is an mp4, whatever it was picked as
+              madeVideoName(small != null ? 'v.mp4' : v.name),
               uid: m.msgUid,
               asked: true,
             )
           : await _readyPhoto(go.item.photo!, uid: m.msgUid);
+      if (small != null) await shredFile(small);
       if (one != null) ready.add((m, one));
     }
     if (!mounted) {
@@ -5971,7 +5982,8 @@ class _ChatScreenState extends State<ChatScreen>
     for (final run in r.runs) {
       for (final p in run.picks) {
         if (run.media && !p.video) continue;
-        weighs += p.size;
+        // a video made smaller is asked about at what it goes as
+        weighs += r.goesAs[p.path] ?? p.size;
         if (!run.media) files.add(p);
       }
     }
@@ -6202,7 +6214,7 @@ class _ChatScreenState extends State<ChatScreen>
     if (data == null) return;
     // a gif must not be re-encoded, that kills the animation, so it skips the
     // resize path. capped to keep send time and memory sane over tor.
-    if (data.length > 8 * 1024 * 1024) {
+    if (data.length > kGifMostBytes) {
       if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
       return;
     }

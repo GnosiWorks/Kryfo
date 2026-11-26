@@ -11524,9 +11524,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'برای ارسال خیلی بزرگ است';
-
-  @override
   String get trayRenameHint => 'برای تغییر نام نگه دار';
 
   @override
@@ -13095,4 +13092,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get findNameShort => 'دست‌کم ۳ حرف یا رقم بنویسید';
+
+  @override
+  String get videoQualityTitle => 'کیفیت ویدیو';
+
+  @override
+  String get mediaQualityTitle => 'کیفیت عکس و ویدیو';
+
+  @override
+  String get trayVideoDeskLine => 'از رایانه، ویدیوها با کیفیت کامل می‌روند.';
 }

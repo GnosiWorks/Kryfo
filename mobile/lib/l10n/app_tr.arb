@@ -3273,7 +3273,6 @@
   "trayTimeSoon": "Tor üzerinden bir dakikadan az",
   "trayTimeMinutes": "Tor üzerinden yaklaşık {n} dk",
   "trayMost": "dosya başına {size} kadar",
-  "trayTooBig": "Göndermek için çok büyük",
   "trayRenameHint": "Yeniden adlandırmak için basılı tut",
   "trayRenameTitle": "Dosyayı yeniden adlandır",
   "traySpoiler": "Spoiler",
@@ -3733,5 +3732,8 @@
   "findNameRow": "@name ile bul",
   "findNameRowLine": "Birini herkese açık adıyla bulun",
   "findNameHint": "name",
-  "findNameShort": "En az 3 harf ya da rakam yazın"
+  "findNameShort": "En az 3 harf ya da rakam yazın",
+  "videoQualityTitle": "Video kalitesi",
+  "mediaQualityTitle": "Fotoğraf ve video kalitesi",
+  "trayVideoDeskLine": "Bilgisayardan videolar tam kalitede gider."
 }

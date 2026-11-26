@@ -11478,9 +11478,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => '大きすぎて送れません';
-
-  @override
   String get trayRenameHint => '長押しで名前を変更';
 
   @override
@@ -13044,4 +13041,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get findNameShort => '3文字以上の英数字を入力してください';
+
+  @override
+  String get videoQualityTitle => '動画の画質';
+
+  @override
+  String get mediaQualityTitle => '写真と動画の画質';
+
+  @override
+  String get trayVideoDeskLine => 'パソコンからは動画を元の画質で送ります。';
 }
