@@ -247,6 +247,8 @@ void main() {
     double scale = 1,
     Size size = const Size(1000, 1800),
     bool reader = false,
+    void Function(bool on)? onRecording,
+    VoidCallback? onRecordingTick,
   }) => devOpen(
     t,
     Scaffold(
@@ -258,7 +260,12 @@ void main() {
             child: Builder(
               builder: (ctx) => MediaQuery(
                 data: MediaQuery.of(ctx).copyWith(accessibleNavigation: reader),
-                child: HoldToTalkMic(disguise: disguise, onSend: sent.add),
+                child: HoldToTalkMic(
+                  disguise: disguise,
+                  onSend: sent.add,
+                  onRecording: onRecording,
+                  onRecordingTick: onRecordingTick,
+                ),
               ),
             ),
           ),
@@ -365,6 +372,85 @@ void main() {
       await g.up();
       await close(t);
       expect(screenHeldAwake, isFalse);
+    });
+  });
+
+  group('the recording indicator', () {
+    final said = <bool>[];
+    var ticks = 0;
+    setUp(() {
+      said.clear();
+      ticks = 0;
+    });
+    Future<void> openTold(WidgetTester t) =>
+        open(t, onRecording: said.add, onRecordingTick: () => ticks++);
+
+    testWidgets('told as it records and once as the note goes', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      expect(said, [true]);
+      await t.pump(const Duration(seconds: 3));
+      expect(ticks, greaterThanOrEqualTo(2));
+      await g.up();
+      await settle(t);
+      expect(sent, hasLength(1));
+      expect(said, [true, false]);
+      await close(t);
+      expect(said, [true, false]);
+    });
+
+    testWidgets('thrown away, it stops', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(-60, 0));
+      await t.pump();
+      await g.moveBy(const Offset(-60, 0));
+      await t.pump();
+      await g.up();
+      await shredded(t, recording!);
+      expect(said, [true, false]);
+      await close(t);
+    });
+
+    testWidgets('stopped into the preview it stops, and the send says '
+        'nothing more', (t) async {
+      await openTold(t);
+      await toPreview(t);
+      expect(said, [true, false]);
+      final n = ticks;
+      await t.pump(const Duration(seconds: 3));
+      expect(ticks, n);
+      await t.tap(find.bySemanticsLabel(l10n.commonSend));
+      await settle(t);
+      expect(said, [true, false]);
+      await close(t);
+    });
+
+    testWidgets('the chat closed while it records: it stops', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await t.pump();
+      expect(said, [true]);
+      await close(t);
+      expect(sent, isEmpty);
+      expect(said.last, isFalse);
+      expect(said.where((x) => !x), hasLength(1));
+    });
+
+    testWidgets('the app lock while it records: it stops', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await t.pump();
+      lockGuard.locking();
+      await settle(t);
+      expect(said, [true, false]);
+      await close(t);
     });
   });
 

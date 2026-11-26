@@ -8064,6 +8064,18 @@ class _ChatScreenState extends State<ChatScreen>
     );
   }
 
+  // a voice note records in this chat, or stopped: the same frames and
+  // rules as typing (typing.dart)
+  void _recording(bool on) {
+    if (_isDev || widget.support) return;
+    unawaited(appState.recordingNow(widget.peerHaloId, on: on));
+  }
+
+  void _recordingTick() {
+    if (_isDev || widget.support) return;
+    unawaited(appState.recordingBeat(widget.peerHaloId));
+  }
+
   // where this chat's draft is kept, while the session still holds the
   // chat where it did when the chat opened: a chat left behind by a lock
   // or a hide writes nothing
@@ -9218,6 +9230,8 @@ class _ChatScreenState extends State<ChatScreen>
                                 disguise: _voiceDisguise,
                                 disguiseLocked: _devAnon,
                                 onVoice: _sendVoice,
+                                onRecording: _recording,
+                                onRecordingTick: _recordingTick,
                               ),
                             ),
                           ],
@@ -9835,6 +9849,11 @@ class _ChatHead extends StatelessWidget {
                       showing: appState.typing.board.of(
                         appState.typingKey(haloId),
                       ),
+                      recording: appState.typing.board.recordingOf(
+                        appState.typingKey(haloId),
+                      ),
+                      // the header's line is narrow: one word
+                      shortRecording: true,
                       style: typingStyle(size: 10, mono: true),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -12140,6 +12159,9 @@ class _Composer extends StatelessWidget {
   // on for good in this chat: the anonymous dev chat
   final bool disguiseLocked;
   final void Function(VoiceTake take) onVoice;
+  // the recorder runs or stopped, and its tick: the recording indicator
+  final void Function(bool on)? onRecording;
+  final VoidCallback? onRecordingTick;
   // photos, files, the camera and voice notes: off in a request to a
   // stranger until they accept
   final bool media;
@@ -12169,6 +12191,8 @@ class _Composer extends StatelessWidget {
     required this.disguise,
     this.disguiseLocked = false,
     required this.onVoice,
+    this.onRecording,
+    this.onRecordingTick,
     this.voice = true,
   });
 
@@ -12420,6 +12444,8 @@ class _Composer extends StatelessWidget {
                             disguise: disguise,
                             disguiseLocked: disguiseLocked,
                             onSend: onVoice,
+                            onRecording: onRecording,
+                            onRecordingTick: onRecordingTick,
                           ),
                         )
                       : KeyedSubtree(

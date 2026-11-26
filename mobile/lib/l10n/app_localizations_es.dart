@@ -4989,10 +4989,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get typingNow => 'Escribiendo';
 
   @override
+  String get recordingVoiceNow => 'Grabando mensaje de voz';
+
+  @override
+  String get recordingVoiceShort => 'Grabando';
+
+  @override
   String get settingsTypingIndicator => 'Indicador de escritura';
 
   @override
-  String get settingsTypingIndicatorHint => 'Los dos veis cuándo el otro está escribiendo. Va directo a esa persona por Tor, nunca por un relé.';
+  String get settingsTypingIndicatorHint => 'Los dos veis cuándo el otro está escribiendo o grabando un mensaje de voz. Va directo a esa persona por Tor, nunca por un relé.';
 
   @override
   String get settingsTypingOnionOnly => 'Disponible en Privado';
@@ -10868,6 +10874,28 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Enviado a tu teléfono. El grupo aparecerá aquí en cuanto tu teléfono lo cree.';
+
+  @override
+  String get linkedChangeAskSent => 'Enviado a tu teléfono. El cambio aparecerá aquí en cuanto tu teléfono lo haga.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name ya está en tus grupos.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Quita a personas desde tu teléfono.';
+
+  @override
+  String get groupMadeFromComputer => 'Creado desde tu ordenador.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Creado desde $name.';
+  }
+
+  @override
   String get tipsTitle => 'Apoyar Kryfo';
 
   @override
@@ -13113,6 +13141,72 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get findNameShort => 'Escribe al menos 3 letras o cifras';
+
+  @override
+  String get settingsCantStop => 'Lo que Kryfo no puede impedir';
+
+  @override
+  String get cantStopLede => 'Cada función de Kryfo hace lo que dice. Aquí está dónde termina cada una.';
+
+  @override
+  String get cantStopShotsHead => 'El bloqueo de capturas en chats, grupos y salas';
+
+  @override
+  String get cantStopShotsA11y => 'Las apps a las que diste permiso para leer la pantalla (apps de accesibilidad) pueden seguir leyendo el chat.';
+
+  @override
+  String get cantStopShotsMod => 'Un teléfono rooteado o modificado, o una copia de Kryfo cambiada para ignorar el bloqueo.';
+
+  @override
+  String get cantStopShotsDesk => 'En computadoras con Linux las capturas no se pueden bloquear. En Windows lo cubre Bloquear IA y capturas.';
+
+  @override
+  String get cantStopAiHead => 'Bloquear IA y capturas';
+
+  @override
+  String get cantStopAiA11y => 'En Android 8 a 13, las apps a las que diste acceso a la pantalla (accesibilidad) pueden seguir leyendo Kryfo. Desde Android 14, solo pueden las herramientas de accesibilidad reales como TalkBack.';
+
+  @override
+  String get cantStopAiGemini => 'La automatización de pantalla más reciente de Gemini (Android 16, algunos teléfonos Pixel y Galaxy) solo funciona en las apps que tú eliges, y Kryfo no es una de ellas. Aún no hemos podido probarla.';
+
+  @override
+  String get cantStopAiKeyboard => 'La app de tu teclado ve lo que escribes, en Kryfo como en cualquier app. Usa un teclado en el que confíes.';
+
+  @override
+  String get cantStopAiDesk => 'En Windows, Recall y la captura de pantalla están bloqueados. Linux no puede bloquearlos.';
+
+  @override
+  String get cantStopIconHead => 'Ocultar el icono de la app';
+
+  @override
+  String get cantStopIconApps => 'Otras apps de tu teléfono pueden seguir viendo que Kryfo está instalado.';
+
+  @override
+  String get cantStopIconAndroid => 'Los propios diálogos y avisos de Android pueden mostrar su nombre.';
+
+  @override
+  String get cantStopDeviceHead => 'Quitar un dispositivo vinculado';
+
+  @override
+  String get cantStopDeviceKept => 'Un dispositivo que alguien haya manipulado puede quedarse con los mensajes que ya tiene.';
+
+  @override
+  String get cantStopCleanHead => 'Limpiar fotos y videos';
+
+  @override
+  String get cantStopCleanMarks => 'Las marcas de agua invisibles y la huella propia del sensor de la cámara se quedan en la imagen.';
+
+  @override
+  String get cantStopCleanShown => 'Lo que muestra la imagen (caras, lugares, reflejos) también se queda.';
+
+  @override
+  String get cantStopPassHead => 'La frase de contraseña en una computadora';
+
+  @override
+  String get cantStopPassGuess => 'Quien copie la carpeta de Kryfo puede probar frases de contraseña en su propia computadora. Cuatro o más palabras al azar aguantan; una frase corta no.';
+
+  @override
+  String get cantStopOnSite => 'Leerlo en kryfo.app';
 
   @override
   String get videoQualityTitle => 'Calidad del video';

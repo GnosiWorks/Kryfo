@@ -4955,10 +4955,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get typingNow => '입력 중';
 
   @override
+  String get recordingVoiceNow => '음성 메시지 녹음 중';
+
+  @override
+  String get recordingVoiceShort => '녹음 중';
+
+  @override
   String get settingsTypingIndicator => '입력 중 표시';
 
   @override
-  String get settingsTypingIndicatorHint => '상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
+  String get settingsTypingIndicatorHint => '상대가 입력하거나 음성 메시지를 녹음 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
 
   @override
   String get settingsTypingOnionOnly => '비공개에서 쓸 수 있어요';
@@ -10807,6 +10813,28 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => '휴대폰으로 보냈어요. 휴대폰에서 그룹을 만들면 여기에도 표시돼요.';
+
+  @override
+  String get linkedChangeAskSent => '휴대폰으로 보냈어요. 휴대폰에서 변경하면 여기에도 표시돼요.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name 그룹이 만들어졌어요.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => '사람 내보내기는 휴대폰에서 하세요.';
+
+  @override
+  String get groupMadeFromComputer => '컴퓨터에서 만들었어요.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name에서 만들었어요.';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo 후원';
 
   @override
@@ -13041,6 +13069,72 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get findNameShort => '글자나 숫자를 3개 이상 입력하세요';
+
+  @override
+  String get settingsCantStop => 'Kryfo가 막을 수 없는 것';
+
+  @override
+  String get cantStopLede => 'Kryfo의 모든 기능은 설명한 그대로 작동해요. 여기에는 각 기능이 어디까지인지 적혀 있어요.';
+
+  @override
+  String get cantStopShotsHead => '채팅, 그룹, 방의 스크린샷 차단';
+
+  @override
+  String get cantStopShotsA11y => '화면 읽기를 허용한 앱(접근성 앱)은 여전히 채팅을 읽을 수 있어요.';
+
+  @override
+  String get cantStopShotsMod => '루팅되거나 변경된 휴대폰, 또는 차단을 무시하도록 변경된 Kryfo.';
+
+  @override
+  String get cantStopShotsDesk => 'Linux 컴퓨터에서는 스크린샷을 막을 수 없어요. Windows에서는 AI와 스크린샷 막기가 막아 줘요.';
+
+  @override
+  String get cantStopAiHead => 'AI와 스크린샷 막기';
+
+  @override
+  String get cantStopAiA11y => 'Android 8~13에서는 화면 접근을 허용한 앱(접근성)이 여전히 Kryfo를 읽을 수 있어요. Android 14부터는 TalkBack 같은 실제 접근성 도구만 읽을 수 있어요.';
+
+  @override
+  String get cantStopAiGemini => 'Gemini의 새로운 화면 자동화(Android 16, 일부 Pixel 및 Galaxy 휴대폰)는 직접 고른 앱에서만 작동하고, Kryfo는 거기에 포함되지 않아요. 아직 테스트해 보지 못했어요.';
+
+  @override
+  String get cantStopAiKeyboard => '키보드 앱은 다른 모든 앱에서처럼 Kryfo에서도 입력하는 내용을 봐요. 믿을 수 있는 키보드를 쓰세요.';
+
+  @override
+  String get cantStopAiDesk => 'Windows에서는 Recall과 화면 캡처가 차단돼요. Linux에서는 막을 수 없어요.';
+
+  @override
+  String get cantStopIconHead => '앱 아이콘 숨기기';
+
+  @override
+  String get cantStopIconApps => '휴대폰의 다른 앱은 여전히 Kryfo가 설치된 것을 볼 수 있어요.';
+
+  @override
+  String get cantStopIconAndroid => 'Android 자체의 대화상자와 안내 창에 앱 이름이 나올 수 있어요.';
+
+  @override
+  String get cantStopDeviceHead => '연결된 기기 삭제';
+
+  @override
+  String get cantStopDeviceKept => '누군가 손댄 기기에는 이미 받은 메시지가 남아 있을 수 있어요.';
+
+  @override
+  String get cantStopCleanHead => '사진과 동영상 정리';
+
+  @override
+  String get cantStopCleanMarks => '보이지 않는 워터마크와 카메라 센서 고유의 지문은 사진에 남아요.';
+
+  @override
+  String get cantStopCleanShown => '사진에 보이는 것(얼굴, 장소, 반사)도 그대로 남아요.';
+
+  @override
+  String get cantStopPassHead => '컴퓨터의 암호 문구';
+
+  @override
+  String get cantStopPassGuess => 'Kryfo 폴더를 복사한 사람은 자기 컴퓨터에서 암호 문구를 시도해 볼 수 있어요. 무작위 단어 4개 이상이면 버티지만, 짧은 암호 문구는 버티지 못해요.';
+
+  @override
+  String get cantStopOnSite => 'kryfo.app에서 읽기';
 
   @override
   String get videoQualityTitle => '동영상 화질';

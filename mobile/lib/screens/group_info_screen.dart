@@ -4,11 +4,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../devices/own_ask.dart' show kAskGroupAdd, kAskGroupName;
 import '../lock_state.dart' show lockState;
 import '../main.dart'
     show
         ownClearLine,
         linkedRole,
+        phoneGroups,
+        AppStateAsks,
         appState,
         session,
         sessionQuiet,
@@ -123,6 +126,11 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
   // a group's controls are its phone's on a linked device (GroupOnPhone):
   // the admin's ways to change it are not offered here
   bool get _changes => _isAdmin && !_ended && !linkedRole;
+
+  // a linked device asks its phone to rename the group or add people; the
+  // phone makes the change and it comes back as all do. removing someone,
+  // the block, the photo and the end stay the phone's
+  bool get _asks => _isAdmin && !_ended && linkedRole && phoneGroups.value;
   // room fields, null for a plain group
   String? _roomPub;
   bool get _isRoom => _roomPub != null;
@@ -376,6 +384,15 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       save: l10n.groupInfoRename,
     ))?.trim();
     if (newName != null && newName.isNotEmpty && newName != _name) {
+      if (linkedRole) {
+        final line = await appState.askPhoneForGroup(
+          kAskGroupName,
+          group: widget.groupId,
+          name: newName,
+        );
+        if (mounted) showHaloToast(context, line);
+        return;
+      }
       await appState.renameGroupAndAnnounce(widget.groupId, newName);
       await _load();
     }
@@ -423,6 +440,20 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
         yes: l10n.commonAdd,
       );
       if (!ok) return;
+    }
+    if (picked != null && picked.isNotEmpty && linkedRole) {
+      // an add that would pause the block is asked on the phone
+      if (_shots.on) {
+        if (mounted) showHaloToast(context, l10n.linkedDoOnPhone);
+        return;
+      }
+      final line = await appState.askPhoneForGroup(
+        kAskGroupAdd,
+        group: widget.groupId,
+        members: picked.toList(),
+      );
+      if (mounted) showHaloToast(context, line);
+      return;
     }
     if (picked != null && picked.isNotEmpty) {
       try {
@@ -704,7 +735,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                     ),
                     const SizedBox(height: 14),
                     PressScale(
-                      onTap: _changes && !_isRoom ? _rename : null,
+                      onTap: (_changes || _asks) && !_isRoom ? _rename : null,
                       scale: 0.97,
                       haptic: false,
                       child: Row(
@@ -723,7 +754,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                               ),
                             ),
                           ),
-                          if (_changes && !_isRoom) ...[
+                          if ((_changes || _asks) && !_isRoom) ...[
                             const SizedBox(width: 8),
                             Icon(
                               Icons.edit_outlined,
@@ -932,7 +963,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                             }
                           },
                         ),
-                      if (_changes && !_isRoom)
+                      if ((_changes || _asks) && !_isRoom)
                         _Pill(
                           icon: Icons.add_rounded,
                           label: l10n.commonAdd,
@@ -967,8 +998,14 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                     ),
                   ),
                   // where the admin's add, remove and rename would be
+                  // with rename and add asked from here, removing is left
                   if (linkedRole && _isAdmin && !_ended && !_isRoom)
-                    const _OnPhoneLine(key: ValueKey('members-on-phone')),
+                    _OnPhoneLine(
+                      key: const ValueKey('members-on-phone'),
+                      line: _asks
+                          ? l10n.linkedRemoveOnPhone
+                          : l10n.linkedDoOnPhone,
+                    ),
                 ],
               ),
             ),
@@ -1570,7 +1607,8 @@ class _AddMemberSheetState extends State<_AddMemberSheet> {
 // a linked device's line where a group's controls would be: they are the
 // phone's (GroupOnPhone)
 class _OnPhoneLine extends StatelessWidget {
-  const _OnPhoneLine({super.key});
+  const _OnPhoneLine({super.key, required this.line});
+  final String line;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -1581,7 +1619,7 @@ class _OnPhoneLine extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Text(
-            l10n.linkedDoOnPhone,
+            line,
             style: HaloType.sans(size: 12.5, color: HaloColors.text),
           ),
         ),

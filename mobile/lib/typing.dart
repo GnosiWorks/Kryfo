@@ -41,6 +41,14 @@ const kCapSpoilers = 'sv';
 const kCapGroupPhoto = 'gp';
 // 'cc': it takes a clear for both of a 1:1 chat (clear_chat.dart)
 const kCapClear = 'cc';
+// 'vr': it shows a voice note being recorded. a recording frame is a
+// typing frame with [kRecordingWire] on it, so an older phone that never
+// says 'vr' would read it as typing: it is sent only to a phone that does
+const kCapRecording = 'vr';
+
+/// the envelope's word on a typing frame: 1 a voice note records, 0 it
+/// stopped. a phone before 0.6.4 does not read it
+const kRecordingWire = 'vr';
 
 // 'ak': it takes kryfo's own app file in a 1:1 chat, past the files
 // limit, and checks its signature before it offers it
@@ -69,6 +77,7 @@ const kKnownCaps = {
   kCapSpoilers,
   kCapGroupPhoto,
   kCapClear,
+  kCapRecording,
 };
 const kMyCaps = [
   kCapGroupShots,
@@ -79,6 +88,7 @@ const kMyCaps = [
   kCapSpoilers,
   kCapGroupPhoto,
   kCapClear,
+  kCapRecording,
 ];
 
 // a list longer than this is no phone's, and is read as none
@@ -106,6 +116,20 @@ const kTypingBackoff = [
 /// to the size a short text is
 String wrapTyping({required int writtenAt}) =>
     'halo/1:{"$kTypingWire":1,"w":$writtenAt}';
+
+/// a typing frame that says a voice note records ([on]) or stopped. still
+/// 'ty' 1, so every rule a typing frame meets holds for it too
+String wrapRecording({required int writtenAt, required bool on}) =>
+    'halo/1:{"$kTypingWire":1,"$kRecordingWire":${on ? 1 : 0},'
+    '"w":$writtenAt}';
+
+/// what a typing frame says of a voice note: true records, false stopped,
+/// null it says nothing (plain typing)
+bool? recordingFromWire(Object? raw) => switch (raw) {
+  1 => true,
+  0 => false,
+  _ => null,
+};
 
 // the linked devices word: read and sent only with the switch on
 bool _known(Object? c) =>
@@ -189,6 +213,14 @@ class Typing {
 
   final TypingPacer pacer;
   final TypingBoard board;
+  // chats a voice note's frame went to, so its stop follows
+  final recSent = <String>{};
+  // chats where a voice note records now
+  final recLive = <String>{};
+  // chats whose note goes to a phone without 'vr': nothing is sent
+  final recNo = <String>{};
+  // chats whose last frame was a voice note's
+  final recLast = <String>{};
   // the everyday identity's switch, read at the start
   bool on = true;
   bool watching = false;
@@ -374,17 +406,28 @@ class TypingPacer {
   final _fails = <String, int>{};
   final _heldTill = <String, DateTime>{};
 
-  /// [chat] may send now. true takes the slot: [done] or [spent] follows
-  bool take(String chat, {required String peer}) {
-    final now = _clock();
+  /// [chat] may send now. true takes the slot: [done] or [spent] follows.
+  /// [now]: a voice note started or stopped, which goes past the gap
+  bool take(String chat, {required String peer, bool now = false}) {
+    final at = _clock();
     if (_flying.contains(chat)) return false;
     final held = _heldTill[peer];
-    if (held != null && now.isBefore(held)) return false;
+    if (held != null && at.isBefore(held)) return false;
     final last = _last[chat];
-    if (last != null && now.difference(last) < kTypingEvery) return false;
-    _last[chat] = now;
+    if (!now && last != null && at.difference(last) < kTypingEvery) {
+      return false;
+    }
+    _last[chat] = at;
     _flying.add(chat);
     return true;
+  }
+
+  /// [chat] would wait for the gap now: a voice note's tick asks before
+  /// it reads anything
+  bool wouldWait(String chat) {
+    if (_flying.contains(chat)) return true;
+    final last = _last[chat];
+    return last != null && _clock().difference(last) < kTypingEvery;
   }
 
   /// the slot [take] gave went unused: a gate held, or the seal would not.
@@ -427,32 +470,56 @@ class TypingPacer {
 
 // ---- what shows ----
 
-/// who is typing now, by chat key (HaloContainer.chatKey). in memory only,
-/// and apart from the app state's notifier, so a frame repaints the one
-/// header and the one row that show it
+/// who is typing now, by chat key (HaloContainer.chatKey), and whether it
+/// is a voice note they record. in memory only, and apart from the app
+/// state's notifier, so a frame repaints the one header and the one row
+/// that show it
 class TypingBoard {
   TypingBoard({Timer Function(Duration, void Function())? timer})
     : _timer = timer ?? Timer.new;
 
   final Timer Function(Duration, void Function()) _timer;
   final _shown = <String, ValueNotifier<bool>>{};
+  final _rec = <String, ValueNotifier<bool>>{};
   final _ends = <String, Timer>{};
   final _floor = <String, int>{};
+  // the 'w' of the frame that shows: a stop written before it is late
+  final _heardW = <String, int>{};
+  // the 'w' of the last stop: a beat written before it is late
+  final _stopW = <String, int>{};
 
   /// whether [key] shows typing, to listen to
   ValueListenable<bool> of(String key) =>
       _shown.putIfAbsent(key, () => ValueNotifier(false));
 
+  /// whether what [key] shows is a voice note being recorded
+  ValueListenable<bool> recordingOf(String key) =>
+      _rec.putIfAbsent(key, () => ValueNotifier(false));
+
   bool showing(String key) => _shown[key]?.value ?? false;
+
+  bool recording(String key) => showing(key) && (_rec[key]?.value ?? false);
 
   /// the newest 'w' of their messages shown in [key] since the start
   int floorOf(String key) => _floor[key] ?? 0;
 
-  /// a frame from [key]'s contact: it shows, until [kTypingShowFor] from now
-  void heard(String key) {
+  /// a frame from [key]'s contact: it shows, until [kTypingShowFor] from
+  /// now. [recording]: a voice note, else typing. the newest frame wins
+  void heard(String key, {bool recording = false, int? written}) {
+    if (written != null && written <= (_stopW[key] ?? 0)) return;
     _ends.remove(key)?.cancel();
     _ends[key] = _timer(kTypingShowFor, () => _off(key));
+    if (written != null) _heardW[key] = written;
+    (recordingOf(key) as ValueNotifier<bool>).value = recording;
     (of(key) as ValueNotifier<bool>).value = true;
+  }
+
+  /// their voice note stopped, sent or thrown away: what shows goes, unless
+  /// a frame written after the stop shows
+  void stopped(String key, int written) {
+    if (written > (_stopW[key] ?? 0)) _stopW[key] = written;
+    if (written < (_heardW[key] ?? 0)) return;
+    _off(key);
   }
 
   /// a message of theirs shown in [key]: what showed goes, and no frame
@@ -476,5 +543,7 @@ class TypingBoard {
     _ends.remove(key)?.cancel();
     final n = _shown[key];
     if (n != null) n.value = false;
+    final r = _rec[key];
+    if (r != null) r.value = false;
   }
 }

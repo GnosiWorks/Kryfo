@@ -8632,6 +8632,18 @@ abstract class AppLocalizations {
   /// **'Typing'**
   String get typingNow;
 
+  /// widgets/typing_mark.dart: under a contact's name and in their chat list row while they record a voice note, in place of Typing. a small mic before it, three dots after it. sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording voice message'**
+  String get recordingVoiceNow;
+
+  /// screens/chat_screen.dart: under a contact's name in the chat header while they record a voice note, where the long line does not fit. a small mic before it, three dots after it. one or two words, sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingVoiceShort;
+
   /// screens/settings_screen.dart: the typing indicator switch in privacy
   ///
   /// In en, this message translates to:
@@ -8641,7 +8653,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: under the typing indicator switch
   ///
   /// In en, this message translates to:
-  /// **'You both see when the other is typing. It goes straight to them over Tor, never through a relay.'**
+  /// **'You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.'**
   String get settingsTypingIndicatorHint;
 
   /// screens/settings_screen.dart: under the typing indicator switch, dimmed, while the route is relay or fast. same words as gettingMessagesHelperOnionOnly
@@ -18886,6 +18898,42 @@ abstract class AppLocalizations {
   /// **'{name} is in your contacts now.'**
   String linkedAskAdded(String name);
 
+  /// app/devices_ask_app.dart: on a linked computer, after New group: the ask went to the phone, which makes the group
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. The group shows up here once your phone makes it.'**
+  String get linkedGroupAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, after a rename or an add in a group: the ask went to the phone, which makes the change
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. The change shows up here once your phone makes it.'**
+  String get linkedChangeAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast once its phone made the group it was asked to make. name is the group's name
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your groups now.'**
+  String linkedGroupMade(String name);
+
+  /// screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Remove people on your phone.'**
+  String get linkedRemoveOnPhone;
+
+  /// app/devices_ask_app.dart: on the phone, the line in a group and its notification when a linked computer had the phone make the group
+  ///
+  /// In en, this message translates to:
+  /// **'Made from your computer.'**
+  String get groupMadeFromComputer;
+
+  /// app/devices_ask_app.dart: as groupMadeFromComputer, when the computer has a name the person gave it. name is that name
+  ///
+  /// In en, this message translates to:
+  /// **'Made from {name}.'**
+  String groupMadeFromNamed(String name);
+
   /// screens/tip_screen.dart: the play build support tab title and the section on me
   ///
   /// In en, this message translates to:
@@ -22701,6 +22749,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type at least 3 letters or digits'**
   String get findNameShort;
+
+  /// screens/settings_screen.dart: last line of the Your protections card, opens the in-app screen of what each protection cannot stop; also that screen's title
+  ///
+  /// In en, this message translates to:
+  /// **'What Kryfo can\'t stop'**
+  String get settingsCantStop;
+
+  /// screens/cant_stop_screen.dart: the screen's first line, the site's threat.cant.lede
+  ///
+  /// In en, this message translates to:
+  /// **'Every feature in Kryfo does what it says. This is where each one ends.'**
+  String get cantStopLede;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.h
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot blocking in chats, groups and rooms'**
+  String get cantStopShotsHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.a11y
+  ///
+  /// In en, this message translates to:
+  /// **'Apps you allowed to read the screen (accessibility apps) can still read the chat.'**
+  String get cantStopShotsA11y;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.mod
+  ///
+  /// In en, this message translates to:
+  /// **'A rooted or modified phone, or a copy of Kryfo changed to ignore the block.'**
+  String get cantStopShotsMod;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.desk
+  ///
+  /// In en, this message translates to:
+  /// **'On Linux computers screenshots can\'t be blocked. On Windows, Block AI and screenshots covers it.'**
+  String get cantStopShotsDesk;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.h
+  ///
+  /// In en, this message translates to:
+  /// **'Block AI and screenshots'**
+  String get cantStopAiHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.a11y
+  ///
+  /// In en, this message translates to:
+  /// **'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.'**
+  String get cantStopAiA11y;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.gemini
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.'**
+  String get cantStopAiGemini;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.keyboard
+  ///
+  /// In en, this message translates to:
+  /// **'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.'**
+  String get cantStopAiKeyboard;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.desk
+  ///
+  /// In en, this message translates to:
+  /// **'On Windows, Recall and screen capture are blocked. Linux can\'t block them.'**
+  String get cantStopAiDesk;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.h
+  ///
+  /// In en, this message translates to:
+  /// **'Hiding the app icon'**
+  String get cantStopIconHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.apps
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps on your phone can still see that Kryfo is installed.'**
+  String get cantStopIconApps;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.android
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own dialogs and prompts may show its name.'**
+  String get cantStopIconAndroid;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.device.h
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a linked device'**
+  String get cantStopDeviceHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.device.kept
+  ///
+  /// In en, this message translates to:
+  /// **'A device someone has tampered with may keep the messages it already has.'**
+  String get cantStopDeviceKept;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.h
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning photos and videos'**
+  String get cantStopCleanHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.marks
+  ///
+  /// In en, this message translates to:
+  /// **'Invisible watermarks and the camera sensor\'s own fingerprint stay in the picture.'**
+  String get cantStopCleanMarks;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.shown
+  ///
+  /// In en, this message translates to:
+  /// **'What the picture shows (faces, places, reflections) stays too.'**
+  String get cantStopCleanShown;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.pass.h
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase on a computer'**
+  String get cantStopPassHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.pass.guess
+  ///
+  /// In en, this message translates to:
+  /// **'Someone who copies Kryfo\'s folder can try passphrases on their own computer. Four or more random words hold up; a short passphrase doesn\'t.'**
+  String get cantStopPassGuess;
+
+  /// screens/cant_stop_screen.dart: last line of the screen, opens kryfo.app/threat#cant-stop in the browser
+  ///
+  /// In en, this message translates to:
+  /// **'Read it on kryfo.app'**
+  String get cantStopOnSite;
 
   /// the size choice's title when only videos are picked
   ///

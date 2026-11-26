@@ -64,7 +64,7 @@ sticker 30 writing-fire loop=2000 emoji=✍️ since=1
   drop  emb3 -28 1075 1355 back=130 !
   drop  emb3 -28 1575 1855 back=130 !
 
-sticker 31 victory-dance loop=2000 emoji=🙌 since=1
+sticker 31 victory-dance loop=2000 emoji=🙌 since=1 retired
   # dances: sways from far below the feet, drops on every beat, one paw
   # reaches up while the other comes down, the big and small stars swap sizes
   # on the beat. the arms stretch from the shoulder to stay on the paws

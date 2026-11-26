@@ -4956,10 +4956,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get typingNow => 'Đang nhập';
 
   @override
+  String get recordingVoiceNow => 'Đang ghi âm tin nhắn thoại';
+
+  @override
+  String get recordingVoiceShort => 'Đang ghi âm';
+
+  @override
   String get settingsTypingIndicator => 'Báo đang nhập';
 
   @override
-  String get settingsTypingIndicatorHint => 'Cả hai đều thấy khi người kia đang nhập. Tín hiệu đi thẳng tới họ qua Tor, không bao giờ qua máy chuyển tiếp.';
+  String get settingsTypingIndicatorHint => 'Cả hai đều thấy khi người kia đang nhập hoặc đang ghi âm tin nhắn thoại. Tín hiệu đi thẳng tới họ qua Tor, không bao giờ qua máy chuyển tiếp.';
 
   @override
   String get settingsTypingOnionOnly => 'Có trên Riêng tư';
@@ -10803,6 +10809,28 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Đã gửi tới điện thoại của bạn. Nhóm sẽ hiện ở đây khi điện thoại tạo xong.';
+
+  @override
+  String get linkedChangeAskSent => 'Đã gửi tới điện thoại của bạn. Thay đổi sẽ hiện ở đây khi điện thoại thực hiện xong.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name giờ đã có trong các nhóm của bạn.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Xóa người trên điện thoại của bạn.';
+
+  @override
+  String get groupMadeFromComputer => 'Được tạo từ máy tính của bạn.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Được tạo từ $name.';
+  }
+
+  @override
   String get tipsTitle => 'Ủng hộ Kryfo';
 
   @override
@@ -13037,6 +13065,72 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get findNameShort => 'Nhập ít nhất 3 chữ cái hoặc chữ số';
+
+  @override
+  String get settingsCantStop => 'Những gì Kryfo không thể ngăn';
+
+  @override
+  String get cantStopLede => 'Mỗi tính năng trong Kryfo làm đúng như nó nói. Đây là nơi mỗi tính năng dừng lại.';
+
+  @override
+  String get cantStopShotsHead => 'Chặn chụp màn hình trong trò chuyện, nhóm và phòng';
+
+  @override
+  String get cantStopShotsA11y => 'Các ứng dụng bạn cho phép đọc màn hình (ứng dụng hỗ trợ tiếp cận) vẫn đọc được cuộc trò chuyện.';
+
+  @override
+  String get cantStopShotsMod => 'Một điện thoại đã root hoặc bị sửa đổi, hay một bản Kryfo bị sửa để bỏ qua việc chặn.';
+
+  @override
+  String get cantStopShotsDesk => 'Trên máy tính Linux không thể chặn chụp màn hình. Trên Windows, Chặn AI và chụp màn hình lo việc này.';
+
+  @override
+  String get cantStopAiHead => 'Chặn AI và chụp màn hình';
+
+  @override
+  String get cantStopAiA11y => 'Trên Android 8 đến 13, các ứng dụng bạn cho quyền truy cập màn hình (hỗ trợ tiếp cận) vẫn đọc được Kryfo. Từ Android 14, chỉ những công cụ hỗ trợ tiếp cận thật như TalkBack mới đọc được.';
+
+  @override
+  String get cantStopAiGemini => 'Tính năng tự động thao tác màn hình mới hơn của Gemini (Android 16, một số điện thoại Pixel và Galaxy) chỉ chạy trong các ứng dụng bạn chọn, và Kryfo không nằm trong số đó. Chúng tôi chưa thử được.';
+
+  @override
+  String get cantStopAiKeyboard => 'Ứng dụng bàn phím thấy những gì bạn gõ, trong Kryfo cũng như trong mọi ứng dụng. Hãy dùng bàn phím bạn tin tưởng.';
+
+  @override
+  String get cantStopAiDesk => 'Trên Windows, Recall và việc quay chụp màn hình bị chặn. Linux không chặn được chúng.';
+
+  @override
+  String get cantStopIconHead => 'Ẩn biểu tượng ứng dụng';
+
+  @override
+  String get cantStopIconApps => 'Các ứng dụng khác trên điện thoại vẫn thấy được Kryfo đã được cài.';
+
+  @override
+  String get cantStopIconAndroid => 'Các hộp thoại và lời nhắc riêng của Android có thể hiện tên của nó.';
+
+  @override
+  String get cantStopDeviceHead => 'Gỡ một thiết bị đã liên kết';
+
+  @override
+  String get cantStopDeviceKept => 'Thiết bị đã bị ai đó can thiệp có thể giữ lại những tin nhắn nó đã có.';
+
+  @override
+  String get cantStopCleanHead => 'Làm sạch ảnh và video';
+
+  @override
+  String get cantStopCleanMarks => 'Hình mờ vô hình và dấu vân tay riêng của cảm biến máy ảnh vẫn còn trong ảnh.';
+
+  @override
+  String get cantStopCleanShown => 'Những gì bức ảnh cho thấy (khuôn mặt, địa điểm, hình phản chiếu) cũng vẫn còn.';
+
+  @override
+  String get cantStopPassHead => 'Cụm mật khẩu trên máy tính';
+
+  @override
+  String get cantStopPassGuess => 'Ai sao chép thư mục của Kryfo có thể thử cụm mật khẩu trên máy tính của họ. Bốn từ ngẫu nhiên trở lên trụ được; một cụm mật khẩu ngắn thì không.';
+
+  @override
+  String get cantStopOnSite => 'Đọc trên kryfo.app';
 
   @override
   String get videoQualityTitle => 'Chất lượng video';

@@ -4987,10 +4987,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get typingNow => 'লিখছেন';
 
   @override
+  String get recordingVoiceNow => 'ভয়েস মেসেজ রেকর্ড করছেন';
+
+  @override
+  String get recordingVoiceShort => 'রেকর্ড করছেন';
+
+  @override
   String get settingsTypingIndicator => 'লেখার ইঙ্গিত';
 
   @override
-  String get settingsTypingIndicatorHint => 'অন্যজন লিখছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।';
+  String get settingsTypingIndicatorHint => 'অন্যজন লিখছেন বা ভয়েস মেসেজ রেকর্ড করছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।';
 
   @override
   String get settingsTypingOnionOnly => 'প্রাইভেটে পাওয়া যায়';
@@ -10865,6 +10871,28 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'আপনার ফোনে পাঠানো হয়েছে। ফোন গ্রুপটি তৈরি করলে এটি এখানে দেখা যাবে।';
+
+  @override
+  String get linkedChangeAskSent => 'আপনার ফোনে পাঠানো হয়েছে। ফোন পরিবর্তনটি করলে এটি এখানে দেখা যাবে।';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name এখন আপনার গ্রুপগুলোতে আছে।';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'আপনার ফোন থেকে লোকজন সরান।';
+
+  @override
+  String get groupMadeFromComputer => 'আপনার কম্পিউটার থেকে তৈরি।';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name থেকে তৈরি।';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo-কে সমর্থন করুন';
 
   @override
@@ -13110,6 +13138,72 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get findNameShort => 'অন্তত ৩টি অক্ষর বা সংখ্যা লিখুন';
+
+  @override
+  String get settingsCantStop => 'Kryfo যা আটকাতে পারে না';
+
+  @override
+  String get cantStopLede => 'Kryfo-র প্রতিটি ফিচার যা বলে তা-ই করে। প্রতিটি কোথায় শেষ হয়, তা এখানে আছে।';
+
+  @override
+  String get cantStopShotsHead => 'চ্যাট, গ্রুপ আর রুমে স্ক্রিনশট আটকানো';
+
+  @override
+  String get cantStopShotsA11y => 'যে অ্যাপগুলোকে আপনি স্ক্রিন পড়ার অনুমতি দিয়েছেন (অ্যাক্সেসিবিলিটি অ্যাপ), সেগুলো এখনও চ্যাট পড়তে পারে।';
+
+  @override
+  String get cantStopShotsMod => 'রুট করা বা বদলানো ফোন, অথবা আটকানো উপেক্ষা করতে বদলানো Kryfo-র কপি।';
+
+  @override
+  String get cantStopShotsDesk => 'Linux কম্পিউটারে স্ক্রিনশট আটকানো যায় না। Windows-এ AI ও স্ক্রিনশট আটকান এটা সামলায়।';
+
+  @override
+  String get cantStopAiHead => 'AI ও স্ক্রিনশট আটকান';
+
+  @override
+  String get cantStopAiA11y => 'Android 8 থেকে 13-এ, যে অ্যাপগুলোকে আপনি স্ক্রিন অ্যাক্সেস দিয়েছেন (অ্যাক্সেসিবিলিটি), সেগুলো এখনও Kryfo পড়তে পারে। Android 14 থেকে শুধু TalkBack-এর মতো আসল অ্যাক্সেসিবিলিটি টুলই পারে।';
+
+  @override
+  String get cantStopAiGemini => 'Gemini-এর নতুন স্ক্রিন অটোমেশন (Android 16, কিছু Pixel ও Galaxy ফোন) শুধু আপনার বেছে নেওয়া অ্যাপে কাজ করে, আর Kryfo সেগুলোর একটি নয়। আমরা এখনও এটা পরীক্ষা করতে পারিনি।';
+
+  @override
+  String get cantStopAiKeyboard => 'আপনার কিবোর্ড অ্যাপ আপনি যা টাইপ করেন তা দেখে, অন্য সব অ্যাপের মতো Kryfo-তেও। এমন কিবোর্ড ব্যবহার করুন যাকে আপনি বিশ্বাস করেন।';
+
+  @override
+  String get cantStopAiDesk => 'Windows-এ Recall আর স্ক্রিন ক্যাপচার আটকানো থাকে। Linux এগুলো আটকাতে পারে না।';
+
+  @override
+  String get cantStopIconHead => 'অ্যাপের আইকন লুকানো';
+
+  @override
+  String get cantStopIconApps => 'আপনার ফোনের অন্য অ্যাপগুলো এখনও দেখতে পারে যে Kryfo ইনস্টল করা আছে।';
+
+  @override
+  String get cantStopIconAndroid => 'Android-এর নিজের ডায়ালগ আর প্রম্পটে এর নাম দেখা যেতে পারে।';
+
+  @override
+  String get cantStopDeviceHead => 'লিংক করা ডিভাইস সরানো';
+
+  @override
+  String get cantStopDeviceKept => 'যে ডিভাইসে কেউ কারসাজি করেছে, সেটিতে আগে থেকে থাকা মেসেজগুলো থেকে যেতে পারে।';
+
+  @override
+  String get cantStopCleanHead => 'ছবি আর ভিডিও পরিষ্কার করা';
+
+  @override
+  String get cantStopCleanMarks => 'অদৃশ্য ওয়াটারমার্ক আর ক্যামেরা সেন্সরের নিজস্ব ছাপ ছবিতে থেকে যায়।';
+
+  @override
+  String get cantStopCleanShown => 'ছবিতে যা দেখা যায় (মুখ, জায়গা, প্রতিফলন) তা-ও থেকে যায়।';
+
+  @override
+  String get cantStopPassHead => 'কম্পিউটারে পাসফ্রেজ';
+
+  @override
+  String get cantStopPassGuess => 'যে Kryfo-র ফোল্ডার কপি করে, সে নিজের কম্পিউটারে পাসফ্রেজ চেষ্টা করে দেখতে পারে। চার বা তার বেশি এলোমেলো শব্দ টিকে থাকে; ছোট পাসফ্রেজ টেকে না।';
+
+  @override
+  String get cantStopOnSite => 'kryfo.app-এ পড়ুন';
 
   @override
   String get videoQualityTitle => 'ভিডিওর মান';

@@ -4987,10 +4987,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get typingNow => 'እየጻፉ ነው';
 
   @override
+  String get recordingVoiceNow => 'የድምፅ መልእክት እየቀዱ ነው';
+
+  @override
+  String get recordingVoiceShort => 'እየቀዱ ነው';
+
+  @override
   String get settingsTypingIndicator => 'የመጻፍ አመልካች';
 
   @override
-  String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
+  String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ወይም የድምፅ መልእክት ሲቀዳ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
 
   @override
   String get settingsTypingOnionOnly => 'በግላዊ ይገኛል';
@@ -10865,6 +10871,28 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'ወደ ስልክዎ ተልኳል። ስልኩ ሲፈጥረው ቡድኑ እዚህ ይታያል።';
+
+  @override
+  String get linkedChangeAskSent => 'ወደ ስልክዎ ተልኳል። ስልኩ ሲያደርገው ለውጡ እዚህ ይታያል።';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name አሁን በቡድኖችዎ ውስጥ ነው።';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'ሰዎችን በስልክዎ ላይ ያስወግዱ።';
+
+  @override
+  String get groupMadeFromComputer => 'ከኮምፒውተርዎ የተፈጠረ።';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'ከ$name የተፈጠረ።';
+  }
+
+  @override
   String get tipsTitle => 'Kryfoን ይደግፉ';
 
   @override
@@ -13110,6 +13138,72 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get findNameShort => 'ቢያንስ 3 ፊደሎች ወይም አሃዞች ይተይቡ';
+
+  @override
+  String get settingsCantStop => 'Kryfo ማስቆም የማይችለው';
+
+  @override
+  String get cantStopLede => 'በKryfo ውስጥ ያለ እያንዳንዱ ባህሪ የሚለውን ያደርጋል። እያንዳንዱ የት እንደሚያበቃ እዚህ ተጽፏል።';
+
+  @override
+  String get cantStopShotsHead => 'በውይይቶች፣ በቡድኖች እና በክፍሎች ውስጥ ስክሪንሾትን ማገድ';
+
+  @override
+  String get cantStopShotsA11y => 'ስክሪኑን እንዲያነቡ የፈቀዱላቸው መተግበሪያዎች (የተደራሽነት መተግበሪያዎች) አሁንም ውይይቱን ማንበብ ይችላሉ።';
+
+  @override
+  String get cantStopShotsMod => 'ሩት የተደረገ ወይም የተቀየረ ስልክ፣ ወይም እገዳውን ችላ እንዲል የተቀየረ የKryfo ቅጂ።';
+
+  @override
+  String get cantStopShotsDesk => 'በLinux ኮምፒውተሮች ላይ ስክሪንሾቶች ሊታገዱ አይችሉም። በWindows ላይ AIን እና ስክሪንሾቶችን አግድ ይሸፍነዋል።';
+
+  @override
+  String get cantStopAiHead => 'AIን እና ስክሪንሾቶችን አግድ';
+
+  @override
+  String get cantStopAiA11y => 'በAndroid 8 እስከ 13፣ የስክሪን መዳረሻ የሰጧቸው መተግበሪያዎች (ተደራሽነት) አሁንም Kryfoን ማንበብ ይችላሉ። ከAndroid 14 ጀምሮ እንደ TalkBack ያሉ እውነተኛ የተደራሽነት መሣሪያዎች ብቻ ይችላሉ።';
+
+  @override
+  String get cantStopAiGemini => 'የGemini አዲሱ የስክሪን አውቶሜሽን (Android 16፣ አንዳንድ Pixel እና Galaxy ስልኮች) እርስዎ በሚመርጧቸው መተግበሪያዎች ብቻ ይሠራል፣ Kryfo ደግሞ ከእነሱ አንዱ አይደለም። እስካሁን ልንሞክረው አልቻልንም።';
+
+  @override
+  String get cantStopAiKeyboard => 'የቁልፍ ሰሌዳ መተግበሪያዎ እንደማንኛውም መተግበሪያ በKryfo ውስጥም የሚተይቡትን ያያል። የሚያምኑትን የቁልፍ ሰሌዳ ይጠቀሙ።';
+
+  @override
+  String get cantStopAiDesk => 'በWindows ላይ Recall እና የስክሪን ቀረጻ ታግደዋል። Linux ሊያግዳቸው አይችልም።';
+
+  @override
+  String get cantStopIconHead => 'የመተግበሪያውን አዶ መደበቅ';
+
+  @override
+  String get cantStopIconApps => 'በስልክዎ ላይ ያሉ ሌሎች መተግበሪያዎች አሁንም Kryfo መጫኑን ማየት ይችላሉ።';
+
+  @override
+  String get cantStopIconAndroid => 'የAndroid የራሱ መገናኛዎች እና ጥያቄዎች ስሙን ሊያሳዩ ይችላሉ።';
+
+  @override
+  String get cantStopDeviceHead => 'የተገናኘ መሣሪያን ማስወገድ';
+
+  @override
+  String get cantStopDeviceKept => 'አንድ ሰው የነካካው መሣሪያ አስቀድሞ ያሉትን መልእክቶች ሊይዝ ይችላል።';
+
+  @override
+  String get cantStopCleanHead => 'ፎቶዎችን እና ቪዲዮዎችን ማጽዳት';
+
+  @override
+  String get cantStopCleanMarks => 'የማይታዩ የውሃ ምልክቶች እና የካሜራው ሴንሰር የራሱ አሻራ በምስሉ ውስጥ ይቀራሉ።';
+
+  @override
+  String get cantStopCleanShown => 'ምስሉ የሚያሳየውም (ፊቶች፣ ቦታዎች፣ ነጸብራቆች) ይቀራል።';
+
+  @override
+  String get cantStopPassHead => 'በኮምፒውተር ላይ የይለፍ ሐረግ';
+
+  @override
+  String get cantStopPassGuess => 'የKryfoን አቃፊ የሚቀዳ ሰው በራሱ ኮምፒውተር ላይ የይለፍ ሐረጎችን መሞከር ይችላል። አራት ወይም ከዚያ በላይ የዘፈቀደ ቃላት ይቋቋማሉ፤ አጭር የይለፍ ሐረግ ግን አይቋቋምም።';
+
+  @override
+  String get cantStopOnSite => 'በkryfo.app ላይ ያንብቡ';
 
   @override
   String get videoQualityTitle => 'የቪዲዮ ጥራት';

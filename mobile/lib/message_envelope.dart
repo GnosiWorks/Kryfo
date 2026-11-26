@@ -19,7 +19,14 @@ import 'pow_grind.dart';
 import 'profile_photo.dart' show PhotoFrame, kPhotoWire;
 import 'stickers/sticker_wire.dart' show StickerWire;
 import 'typing.dart'
-    show capsFromWire, kCapsAskWire, kCapsWire, kTypingWire, myGroupCaps;
+    show
+        capsFromWire,
+        kCapsAskWire,
+        kCapsWire,
+        kRecordingWire,
+        kTypingWire,
+        myGroupCaps,
+        recordingFromWire;
 import 'voice_format.dart' show kOpusWire;
 import 'zip_glance.dart' show ZipGlance, kZipGlanceWire;
 
@@ -101,6 +108,9 @@ class UnwrappedMessage {
   // 'ca': asks their phone for its caps list (typing.dart): an answer
   // carries it. no uid and nothing to draw, so an older app shows nothing
   final bool capsAsk;
+  // 'vr' on a typing frame: true a voice note records, false it stopped,
+  // null plain typing
+  final bool? recording;
   // 'cp': what the sender's phone understands, on every 1:1 and group
   // frame. null from a version without it
   final List<String>? caps;
@@ -190,6 +200,7 @@ class UnwrappedMessage {
     this.playsOpus = false,
     this.typing = false,
     this.capsAsk = false,
+    this.recording,
     this.caps,
     this.drop,
     this.protoGen,
@@ -792,6 +803,9 @@ UnwrappedMessage unwrapMessage(String wrapped) {
       playsOpus: json[kOpusWire] == 1,
       typing: json[kTypingWire] == 1,
       capsAsk: json[kCapsAskWire] == 1,
+      recording: json[kTypingWire] == 1
+          ? recordingFromWire(json[kRecordingWire])
+          : null,
       caps: capsFromWire(json[kCapsWire]),
       drop: DropFrame.fromWire(sent[kDropWire]),
       protoGen: switch (json['pg']) {

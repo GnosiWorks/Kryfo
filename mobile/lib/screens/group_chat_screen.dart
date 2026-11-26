@@ -132,6 +132,7 @@ import '../main.dart'
         kAdminGone,
         themeRevision,
         AppStateOutbox,
+        AppStateAsks,
         AppStateOldPeers,
         kOldPeerWait,
         AppStateMessages,
@@ -663,6 +664,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // its admin was taken off this phone ("this isn't them"): no change to
   // the group reaches it any more
   bool _adminGone = false;
+  // on the phone: a linked computer had it made. the line says so until
+  // the person closes it
+  String? _madeFrom;
   // members on an older Kryfo whom no session here reaches: they get
   // nothing from this phone until they update
   List<String> _needUpdate = const [];
@@ -1416,6 +1420,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       final reach = await session.groupFileReach(widget.groupId);
       await _readWaits(_unsentOut(rows));
       final needUpdate = await appState.groupWaitsForUpdate(widget.groupId);
+      final madeFrom = await appState.groupMadeFrom(widget.groupId);
       // local nickname is the display source of truth. fall back to the 3-word
       // id when we have no nickname for that member.
       final nickById = <String, String>{};
@@ -1459,6 +1464,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _joiningAt = joining;
         _isAdmin = ((g['is_admin'] as int?) ?? 0) == 1;
         _adminGone = g['admin_id'] == kAdminGone && g['room_pub'] == null;
+        _madeFrom = madeFrom;
         _needUpdate = needUpdate;
         _end = groupEndOf(g);
         _shots = GroupShots.ofRow(g, quiet: sessionQuiet);
@@ -6188,6 +6194,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       )
                     : const SizedBox(width: double.infinity, height: 0),
               ),
+              // a linked computer had this phone make it
+              EaseSize(
+                child: _madeFrom != null && _end == null
+                    ? _MadeFromLine(
+                        key: const ValueKey('made-from'),
+                        line: _madeFrom!,
+                        onClose: () {
+                          setState(() => _madeFrom = null);
+                          unawaited(appState.dropGroupMadeFrom(widget.groupId));
+                        },
+                      )
+                    : const SizedBox(width: double.infinity, height: 0),
+              ),
               // a send that has waited on tor a minute gets a way out
               ReconnectValve(
                 valve: torValve,
@@ -8979,6 +8998,66 @@ class _MissingPhoto extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: HaloType.mono(size: 11, color: HaloColors.text),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// the line in a group a linked computer had this phone make, and a way to
+// close it
+class _MadeFromLine extends StatelessWidget {
+  final String line;
+  final VoidCallback onClose;
+  const _MadeFromLine({super.key, required this.line, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
+      decoration: BoxDecoration(
+        color: HaloColors.amber.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: HaloColors.amber.withValues(alpha: 0.3),
+          width: 0.5,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.computer_outlined, size: 15, color: HaloColors.amber),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(
+                line,
+                style: HaloType.sans(
+                  size: 12.5,
+                  color: HaloColors.text,
+                  height: 1.4,
+                ),
+              ),
+            ),
+          ),
+          Semantics(
+            button: true,
+            label: l10n.commonClose,
+            child: PressScale(
+              onTap: onClose,
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                alignment: Alignment.center,
+                color: Colors.transparent,
+                child: Icon(
+                  Icons.close_rounded,
+                  size: 16,
+                  color: HaloColors.text2,
+                ),
+              ),
+            ),
           ),
         ],
       ),

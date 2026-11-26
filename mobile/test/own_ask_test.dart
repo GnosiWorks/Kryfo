@@ -150,4 +150,81 @@ void main() {
       expect(ownAskedOf(bad), isNull, reason: '$bad');
     }
   });
+
+  group('group asks', () {
+    const id = '00112233445566778899aabbccddeeff';
+    OwnAsk g(String kind, String text, {int at = 1_780_000_000_000}) =>
+        (id: id, kind: kind, text: text, at: at);
+
+    test('a new group, a rename and an add read back as made', () {
+      final t = ownGroupAskText(name: ' Night shift ', members: ['b', 'c']);
+      final n = g(kAskNewGroup, t);
+      expect(ownAskOf(ownAskBody(n), ownAskUid(n)), n);
+      // a record holds its list as it is: compared as words
+      String read(OwnAsk x) {
+        final r = ownGroupAskOf(x);
+        return '${r?.group} ${r?.name} ${r?.members}';
+      }
+
+      expect(read(n), 'null Night shift [b, c]');
+      final r = g(kAskGroupName, ownGroupAskText(group: 'g1', name: 'Day'));
+      expect(read(r), 'g1 Day null');
+      final a = g(kAskGroupAdd, ownGroupAskText(group: 'g1', members: ['d']));
+      expect(read(a), 'g1 null [d]');
+    });
+
+    test('a group ask that does not fit its kind reads as none', () {
+      for (final (kind, text) in [
+        // a new group needs a name and someone besides me
+        (kAskNewGroup, '{"m":["b"]}'),
+        (kAskNewGroup, '{"n":"  ","m":["b"]}'),
+        (kAskNewGroup, '{"n":"x","m":[]}'),
+        (kAskNewGroup, '{"n":"x","m":["b","b"]}'),
+        (kAskNewGroup, '{"n":"x","m":["b",7]}'),
+        (kAskNewGroup, '{"n":"x","m":["b"],"g":"g1"}'),
+        (kAskNewGroup, '{"n":"${'x' * (kGroupAskNameMost + 1)}","m":["b"]}'),
+        (kAskNewGroup, '{"n":"x","m":["${'b' * 129}"]}'),
+        // a rename names its group and a name, nothing else
+        (kAskGroupName, '{"n":"x"}'),
+        (kAskGroupName, '{"g":"g1","n":"x","m":["b"]}'),
+        // an add names its group and who, nothing else
+        (kAskGroupAdd, '{"g":"g1"}'),
+        (kAskGroupAdd, '{"g":"g1","m":["b"],"n":"x"}'),
+        (kAskGroupAdd, '{"g":"","m":["b"]}'),
+        // not json, or not a map
+        (kAskNewGroup, 'night shift'),
+        (kAskNewGroup, '["b"]'),
+        // an add of someone is no group ask
+        (kAskAdd, '{"n":"x","m":["b"]}'),
+      ]) {
+        expect(ownGroupAskOf(g(kind, text)), isNull, reason: '$kind $text');
+      }
+    });
+
+    test('a new group stands a day, a rename or an add ten minutes', () {
+      const t = 1_780_000_000_000;
+      final n = g(kAskNewGroup, ownGroupAskText(name: 'x', members: ['b']));
+      expect(
+        ownAskStands(n, t + const Duration(days: 1).inMilliseconds),
+        isTrue,
+      );
+      expect(
+        ownAskStands(n, t + const Duration(days: 1).inMilliseconds + 1),
+        isFalse,
+      );
+      for (final k in [kAskGroupName, kAskGroupAdd]) {
+        final c = g(k, '{}');
+        final life = ownAskLife(k).inMilliseconds;
+        expect(life, const Duration(minutes: 10).inMilliseconds);
+        expect(ownAskStands(c, t + life), isTrue);
+        expect(ownAskStands(c, t + life + 1), isFalse);
+      }
+      // an add of someone keeps its three days
+      expect(ownAskLife(kAskAdd), kOwnAskFor);
+    });
+
+    test('a full group is a word the phone may say', () {
+      expect(ownAskedOf({'a': id, 'x': kAskFull})?.outcome, kAskFull);
+    });
+  });
 }

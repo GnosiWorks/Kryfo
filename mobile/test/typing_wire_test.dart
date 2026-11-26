@@ -11,6 +11,7 @@ import 'package:kryfo/typing.dart';
 import 'package:kryfo/wire_pad.dart';
 
 import 'old_wire/envelope_051.dart' as v051;
+import 'old_wire/typing_063.dart' as v063;
 
 // a 1:1 frame as the seal takes it: the block's word and the list on it
 String sealed(String wrapped) {
@@ -138,6 +139,56 @@ void main() {
       ));
       expect(capsAfter('', 0, carried: null, counts: true), isNull);
       expect(capsAfter('', 0, carried: ['ty'], counts: false), isNull);
+    });
+  });
+
+  group('a voice note\'s frame', () {
+    test('reads back as a typing frame that records, or that stopped', () {
+      final rec = unwrapMessage(wrapRecording(writtenAt: 7, on: true));
+      expect(rec.typing, isTrue);
+      expect(rec.recording, isTrue);
+      expect(rec.writtenAt, 7);
+      expect(rec.message, '');
+      expect(rec.msgUid, isNull);
+      final stop = unwrapMessage(wrapRecording(writtenAt: 8, on: false));
+      expect(stop.typing, isTrue);
+      expect(stop.recording, isFalse);
+      expect(unwrapMessage(wrapTyping(writtenAt: 9)).recording, isNull);
+      // the word alone, on no typing frame, is nothing
+      expect(unwrapMessage('halo/1:{"vr":1,"w":5}').recording, isNull);
+      expect(unwrapMessage('halo/1:{"ty":1,"vr":"1","w":5}').recording, isNull);
+    });
+
+    test('sealed, it is as long as a typing frame and a short text', () {
+      for (final on in [true, false]) {
+        final rec = sealed(wrapRecording(writtenAt: 1760000000123, on: on));
+        expect(utf8Length(rec), kSealSizes.first);
+        expect(unwrapMessage(unpad(rec)).recording, on);
+      }
+    });
+
+    test('this build says vr, and still fits a list 0.6.3 reads', () async {
+      expect(kMyCaps, contains(kCapRecording));
+      expect(myCaps.length, lessThanOrEqualTo(v063.kCapsMost));
+      final body = shotsBodyOf(await wrapMessage('hi', msgUid: 'u1'))!;
+      capsPut(body);
+      final old = v063.unwrapTyping('halo/1:${jsonEncode(body)}');
+      expect(old.typing, isFalse);
+      expect(old.message, 'hi');
+      expect(old.caps, isNotNull);
+      expect(old.caps, isNot(contains('vr')));
+      expect(old.caps, contains('ty'));
+    });
+
+    // never sent to it (no vr on its row), and were it, plain typing at worst
+    test('0.6.3 would read it as typing, with nothing else in it', () {
+      for (final on in [true, false]) {
+        final old = v063.unwrapTyping(
+          unpad(sealed(wrapRecording(writtenAt: 5, on: on))),
+        );
+        expect(old.typing, isTrue);
+        expect(old.message, '');
+      }
     });
   });
 }

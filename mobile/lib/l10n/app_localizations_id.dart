@@ -4956,10 +4956,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get typingNow => 'Mengetik';
 
   @override
+  String get recordingVoiceNow => 'Merekam pesan suara';
+
+  @override
+  String get recordingVoiceShort => 'Merekam';
+
+  @override
   String get settingsTypingIndicator => 'Indikator mengetik';
 
   @override
-  String get settingsTypingIndicatorHint => 'Kalian berdua melihat saat yang lain sedang mengetik. Sinyalnya langsung ke dia lewat Tor, tidak pernah melalui relay.';
+  String get settingsTypingIndicatorHint => 'Kalian berdua melihat saat yang lain sedang mengetik atau merekam pesan suara. Sinyalnya langsung ke dia lewat Tor, tidak pernah melalui relay.';
 
   @override
   String get settingsTypingOnionOnly => 'Tersedia di Privat';
@@ -10803,6 +10809,28 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Dikirim ke ponselmu. Grupnya muncul di sini setelah ponselmu membuatnya.';
+
+  @override
+  String get linkedChangeAskSent => 'Dikirim ke ponselmu. Perubahannya muncul di sini setelah ponselmu membuatnya.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name sekarang ada di grupmu.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Hapus orang dari ponselmu.';
+
+  @override
+  String get groupMadeFromComputer => 'Dibuat dari komputermu.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Dibuat dari $name.';
+  }
+
+  @override
   String get tipsTitle => 'Dukung Kryfo';
 
   @override
@@ -13037,6 +13065,72 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get findNameShort => 'Ketik minimal 3 huruf atau angka';
+
+  @override
+  String get settingsCantStop => 'Yang tidak bisa dicegah Kryfo';
+
+  @override
+  String get cantStopLede => 'Setiap fitur di Kryfo melakukan apa yang dikatakannya. Di sinilah batas masing-masing.';
+
+  @override
+  String get cantStopShotsHead => 'Blokir tangkapan layar di obrolan, grup, dan ruang';
+
+  @override
+  String get cantStopShotsA11y => 'Aplikasi yang kamu izinkan membaca layar (aplikasi aksesibilitas) tetap bisa membaca obrolan.';
+
+  @override
+  String get cantStopShotsMod => 'Ponsel yang di-root atau dimodifikasi, atau salinan Kryfo yang diubah untuk mengabaikan blokir.';
+
+  @override
+  String get cantStopShotsDesk => 'Di komputer Linux tangkapan layar tidak bisa diblokir. Di Windows, Blokir AI dan tangkapan layar menanganinya.';
+
+  @override
+  String get cantStopAiHead => 'Blokir AI dan tangkapan layar';
+
+  @override
+  String get cantStopAiA11y => 'Di Android 8 sampai 13, aplikasi yang kamu beri akses layar (aksesibilitas) tetap bisa membaca Kryfo. Mulai Android 14, hanya alat aksesibilitas sungguhan seperti TalkBack yang bisa.';
+
+  @override
+  String get cantStopAiGemini => 'Otomatisasi layar Gemini yang lebih baru (Android 16, sebagian ponsel Pixel dan Galaxy) hanya bekerja di aplikasi yang kamu pilih, dan Kryfo bukan salah satunya. Kami belum bisa mengujinya.';
+
+  @override
+  String get cantStopAiKeyboard => 'Aplikasi keyboard-mu melihat apa yang kamu ketik, di Kryfo seperti di semua aplikasi. Pakai keyboard yang kamu percaya.';
+
+  @override
+  String get cantStopAiDesk => 'Di Windows, Recall dan perekaman layar diblokir. Linux tidak bisa memblokirnya.';
+
+  @override
+  String get cantStopIconHead => 'Menyembunyikan ikon aplikasi';
+
+  @override
+  String get cantStopIconApps => 'Aplikasi lain di ponselmu tetap bisa melihat bahwa Kryfo terpasang.';
+
+  @override
+  String get cantStopIconAndroid => 'Dialog dan permintaan bawaan Android bisa menampilkan namanya.';
+
+  @override
+  String get cantStopDeviceHead => 'Menghapus perangkat tertaut';
+
+  @override
+  String get cantStopDeviceKept => 'Perangkat yang sudah diutak-atik orang bisa menyimpan pesan yang sudah ada di dalamnya.';
+
+  @override
+  String get cantStopCleanHead => 'Membersihkan foto dan video';
+
+  @override
+  String get cantStopCleanMarks => 'Tanda air tak terlihat dan sidik jari khas sensor kamera tetap ada di gambar.';
+
+  @override
+  String get cantStopCleanShown => 'Apa yang ditunjukkan gambar (wajah, tempat, pantulan) juga tetap ada.';
+
+  @override
+  String get cantStopPassHead => 'Frasa sandi di komputer';
+
+  @override
+  String get cantStopPassGuess => 'Orang yang menyalin folder Kryfo bisa mencoba frasa sandi di komputernya sendiri. Empat kata acak atau lebih bertahan; frasa sandi yang pendek tidak.';
+
+  @override
+  String get cantStopOnSite => 'Baca di kryfo.app';
 
   @override
   String get videoQualityTitle => 'Kualitas video';
