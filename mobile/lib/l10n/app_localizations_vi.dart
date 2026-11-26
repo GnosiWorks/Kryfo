@@ -12324,11 +12324,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Cho điện thoại cũ · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Cho điện thoại Android';
 
   @override
@@ -12670,9 +12665,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'Tệp nhỏ hơn, cho hầu hết điện thoại';
-
-  @override
-  String get shareDeskOlderHint => 'Cho cả điện thoại cũ, tệp lớn hơn';
 
   @override
   String get shareDeskChecked => 'Đã kiểm tra';

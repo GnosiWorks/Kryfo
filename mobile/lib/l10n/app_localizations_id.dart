@@ -12324,11 +12324,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Untuk ponsel lama · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Untuk ponsel Android';
 
   @override
@@ -12670,9 +12665,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'File yang lebih kecil, untuk kebanyakan ponsel';
-
-  @override
-  String get shareDeskOlderHint => 'Juga untuk ponsel lama, file yang lebih besar';
 
   @override
   String get shareDeskChecked => 'Dicek';

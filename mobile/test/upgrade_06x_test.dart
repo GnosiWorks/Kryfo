@@ -350,7 +350,7 @@ void main() {
           p.basename(e.path).replaceAll('.gz', ''),
       };
       for (final name in _dbs) {
-        test('$name opens at 98 as a new install, with what $back wrote, '
+        test('$name opens at 99 as a new install, with what $back wrote, '
             'and a second open changes nothing', () async {
           if (skip()) return;
           if (!kept.contains(f.file(name))) {
@@ -360,7 +360,7 @@ void main() {
           }
           final db = await start(f, name);
           final raw = await db.open();
-          expect(await raw.getVersion(), 98);
+          expect(await raw.getVersion(), 99);
           final got = await _schema(raw);
           for (final k in fresh[name]!.keys) {
             expect(got[k], fresh[name]![k], reason: k);
@@ -454,12 +454,12 @@ void main() {
       });
 
       for (final name in _dbs) {
-        test('$name opens at 98 with every table, column, index and trigger '
+        test('$name opens at 99 with every table, column, index and trigger '
             'of a new install', () async {
           if (skip()) return;
           final db = await start(f, name);
           final raw = await db.open();
-          expect(await raw.getVersion(), 98);
+          expect(await raw.getVersion(), 99);
           final got = await _schema(raw);
           for (final k in fresh[name]!.keys) {
             expect(got[k], fresh[name]![k], reason: k);
@@ -501,7 +501,7 @@ void main() {
           final again = await start(f, name);
           final raw = await again.open();
           final said = sql!.said.sublist(from);
-          expect(await raw.getVersion(), 98);
+          expect(await raw.getVersion(), 99);
           expect(
             said.where(
               (s) => RegExp(
@@ -874,7 +874,7 @@ void main() {
           final restart = HaloDb();
           useDatabasesForTest(restart, Session(restart));
           final raw = await restart.open();
-          expect(await raw.getVersion(), 98);
+          expect(await raw.getVersion(), 99);
           expect((await restart.loadIdentity())!['id'], _me);
           expect(eng.restored, hasLength(1));
           expect((await restart.getContact(_alice))!['nickname'], 'Alice');

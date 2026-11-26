@@ -16923,15 +16923,6 @@
       }
     }
   },
-  "sharePageOlder": "For older phones · {size}",
-  "@sharePageOlder": {
-    "description": "web page second button: the bigger file that also runs on older phones",
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "sharePageForAndroid": "For Android phones",
   "@sharePageForAndroid": {
     "description": "web page, under the button"
@@ -17163,7 +17154,6 @@
   "shareDeskAndroidMost": "Android · most phones",
   "shareDeskAndroidOlder": "Android · older phones",
   "shareDeskMostHint": "The smaller file, for most phones",
-  "shareDeskOlderHint": "For older phones too, a bigger file",
   "shareDeskChecked": "Checked",
   "shareDeskNext": "Next",
   "shareDeskNotKept": "Not kept",

@@ -12328,11 +12328,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return '오래된 휴대폰용 · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Android 휴대폰용';
 
   @override
@@ -12674,9 +12669,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => '더 작은 파일, 대부분의 휴대폰용';
-
-  @override
-  String get shareDeskOlderHint => '오래된 휴대폰에도 맞는 더 큰 파일';
 
   @override
   String get shareDeskChecked => '확인됨';

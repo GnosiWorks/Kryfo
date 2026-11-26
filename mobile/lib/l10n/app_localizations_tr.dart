@@ -12382,11 +12382,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Eski telefonlar için · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Android telefonlar için';
 
   @override
@@ -12728,9 +12723,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'Küçük dosya, çoğu telefon için';
-
-  @override
-  String get shareDeskOlderHint => 'Eski telefonlar için de, daha büyük bir dosya';
 
   @override
   String get shareDeskChecked => 'Kontrol edildi';

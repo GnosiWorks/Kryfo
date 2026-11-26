@@ -12324,11 +12324,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return '适用于旧手机 · $size';
-  }
-
-  @override
   String get sharePageForAndroid => '适用于 Android 手机';
 
   @override
@@ -12670,9 +12665,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => '较小的文件，适合大多数手机';
-
-  @override
-  String get shareDeskOlderHint => '也适合较旧的手机，文件较大';
 
   @override
   String get shareDeskChecked => '已核对';
@@ -25266,11 +25258,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return '適用於舊手機 · $size';
-  }
-
-  @override
   String get sharePageForAndroid => '適用於 Android 手機';
 
   @override
@@ -25612,9 +25599,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareDeskMostHint => '較小的檔案，適合大多數手機';
-
-  @override
-  String get shareDeskOlderHint => '也適合較舊的手機，檔案較大';
 
   @override
   String get shareDeskChecked => '已核對';

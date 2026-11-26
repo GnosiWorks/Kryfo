@@ -12334,11 +12334,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'ဖုန်းအဟောင်းများအတွက် · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Android ဖုန်းများအတွက်';
 
   @override
@@ -12680,9 +12675,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'ဖိုင်အသေး၊ ဖုန်းအများစုအတွက်';
-
-  @override
-  String get shareDeskOlderHint => 'ဖုန်းအဟောင်းများအတွက်ပါ၊ ဖိုင်အကြီး';
 
   @override
   String get shareDeskChecked => 'စစ်ပြီး';

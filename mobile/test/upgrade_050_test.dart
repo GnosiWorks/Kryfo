@@ -296,7 +296,7 @@ void main() {
       if (skip()) return;
       final db = await _start(f);
       final raw = await db.open();
-      expect(await raw.getVersion(), 98);
+      expect(await raw.getVersion(), 99);
       final got = await _schema(raw);
       // key by key, so a miss names the table and the column
       for (final k in {...fresh[f]!.keys, ...got.keys}) {
@@ -383,7 +383,7 @@ void main() {
       final again = await _start(f);
       final raw = await again.open();
       final said = sql!.said.sublist(from);
-      expect(await raw.getVersion(), 98);
+      expect(await raw.getVersion(), 99);
       expect(
         said.where(
           (s) => RegExp(
@@ -594,7 +594,7 @@ void main() {
     final raw = await db.open();
     final other = HaloDb(HaloContainer.decoy);
     final otherRaw = await other.open();
-    expect(await otherRaw.getVersion(), 98);
+    expect(await otherRaw.getVersion(), 99);
     final mine = await _store(raw, (await peerIdentityHex(otherRaw, _me))!);
     final hers = await _store(
       otherRaw,

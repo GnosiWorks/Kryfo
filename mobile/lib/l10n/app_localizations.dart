@@ -21442,12 +21442,6 @@ abstract class AppLocalizations {
   /// **'Download Kryfo · {size}'**
   String sharePageDownload(String size);
 
-  /// web page second button: the bigger file that also runs on older phones
-  ///
-  /// In en, this message translates to:
-  /// **'For older phones · {size}'**
-  String sharePageOlder(String size);
-
   /// web page, under the button
   ///
   /// In en, this message translates to:
@@ -22113,12 +22107,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The smaller file, for most phones'**
   String get shareDeskMostHint;
-
-  /// No description provided for @shareDeskOlderHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For older phones too, a bigger file'**
-  String get shareDeskOlderHint;
 
   /// No description provided for @shareDeskChecked.
   ///

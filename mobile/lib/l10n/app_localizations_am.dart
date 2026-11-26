@@ -12394,11 +12394,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'ለቆዩ ስልኮች · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'ለAndroid ስልኮች';
 
   @override
@@ -12740,9 +12735,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'ትንሹ ፋይል፣ ለአብዛኞቹ ስልኮች';
-
-  @override
-  String get shareDeskOlderHint => 'ለቆዩ ስልኮችም፣ ትልቅ ፋይል';
 
   @override
   String get shareDeskChecked => 'ተረጋግጧል';

@@ -12527,11 +12527,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Для старых телефонов · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Для телефонов на Android';
 
   @override
@@ -12873,9 +12868,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'Файл поменьше, для большинства телефонов';
-
-  @override
-  String get shareDeskOlderHint => 'Подходит и старым телефонам, файл побольше';
 
   @override
   String get shareDeskChecked => 'Проверено';
