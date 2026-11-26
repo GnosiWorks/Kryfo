@@ -10808,6 +10808,20 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက အဖွဲ့ကို ဖန်တီးပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+
+  @override
+  String get linkedChangeAskSent => 'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက ပြောင်းလဲပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name သည် ယခု သင့်အဖွဲ့များထဲတွင် ရှိပြီ။';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'လူများကို သင့်ဖုန်းတွင် ဖယ်ရှားပါ။';
+
+  @override
   String get tipsTitle => 'Kryfo ကို ပံ့ပိုးရန်';
 
   @override

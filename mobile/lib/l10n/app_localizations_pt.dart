@@ -10867,6 +10867,20 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Enviado para o seu celular. O grupo aparece aqui assim que ele o criar.';
+
+  @override
+  String get linkedChangeAskSent => 'Enviado para o seu celular. A mudança aparece aqui assim que ele a fizer.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name já está nos seus grupos.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Remova pessoas no seu celular.';
+
+  @override
   String get tipsTitle => 'Apoiar o Kryfo';
 
   @override

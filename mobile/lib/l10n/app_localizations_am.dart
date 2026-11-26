@@ -10865,6 +10865,20 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'ወደ ስልክዎ ተልኳል። ስልኩ ሲፈጥረው ቡድኑ እዚህ ይታያል።';
+
+  @override
+  String get linkedChangeAskSent => 'ወደ ስልክዎ ተልኳል። ስልኩ ሲያደርገው ለውጡ እዚህ ይታያል።';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name አሁን በቡድኖችዎ ውስጥ ነው።';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'ሰዎችን በስልክዎ ላይ ያስወግዱ።';
+
+  @override
   String get tipsTitle => 'Kryfoን ይደግፉ';
 
   @override

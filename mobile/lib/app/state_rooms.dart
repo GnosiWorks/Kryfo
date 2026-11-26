@@ -35,13 +35,18 @@ extension AppStateRooms on AppState {
       // linked devices: a member a linked device cannot reach is my phone's
       // to send to; one copy of mine per frame goes to my other devices
       if (linkedDevicesOn && linkedRole) {
-        final r = await _sendFromDevice(memberId, wrapped);
+        // one my phone's create has not reached yet is the phone's to send
+        // to, behind it (_passGroupOn)
+        final behind = await _ownCreateWaits(groupId, memberId);
+        final r = behind
+            ? _DeviceSend.handed
+            : await _sendFromDevice(memberId, wrapped);
         via?[memberId] = r;
         _ownGroupCopy(
           groupId,
           memberId,
           wrapped,
-          reached: r != _DeviceSend.cannot,
+          reached: !behind && r != _DeviceSend.cannot,
         );
         return r != _DeviceSend.failed;
       }
@@ -890,6 +895,14 @@ extension AppStateRooms on AppState {
     }
     return out;
   }
+
+  /// a group frame of mine to one member, as a group send hands it
+  @visibleForTesting
+  Future<bool> sendGroupEnvelopeForTest(
+    String groupId,
+    String memberId,
+    String wrapped,
+  ) => _sendGroupEnvelope(groupId, memberId, wrapped, message: true);
 
   // one pass of the burn sweep: the everyday container, the open vault
   // and a decoy session's own. gives how many went. [stray]: old votes too

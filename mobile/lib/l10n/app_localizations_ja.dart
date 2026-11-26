@@ -10807,6 +10807,20 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'スマホに送りました。スマホでグループが作成されると、ここにも表示されます。';
+
+  @override
+  String get linkedChangeAskSent => 'スマホに送りました。スマホで変更されると、ここにも表示されます。';
+
+  @override
+  String linkedGroupMade(String name) {
+    return 'グループ「$name」ができました。';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'メンバーの削除はスマホで行ってください。';
+
+  @override
   String get tipsTitle => 'Kryfoを支援';
 
   @override

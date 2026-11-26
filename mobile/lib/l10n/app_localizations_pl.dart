@@ -11026,6 +11026,20 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Wysłano na telefon. Grupa pojawi się tutaj, gdy telefon ją utworzy.';
+
+  @override
+  String get linkedChangeAskSent => 'Wysłano na telefon. Zmiana pojawi się tutaj, gdy telefon ją wprowadzi.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name jest teraz w Twoich grupach.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Usuwaj osoby na telefonie.';
+
+  @override
   String get tipsTitle => 'Wesprzyj Kryfo';
 
   @override

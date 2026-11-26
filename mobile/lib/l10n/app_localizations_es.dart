@@ -10868,6 +10868,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Enviado a tu teléfono. El grupo aparecerá aquí en cuanto tu teléfono lo cree.';
+
+  @override
+  String get linkedChangeAskSent => 'Enviado a tu teléfono. El cambio aparecerá aquí en cuanto tu teléfono lo haga.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name ya está en tus grupos.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Quita a personas desde tu teléfono.';
+
+  @override
   String get tipsTitle => 'Apoyar Kryfo';
 
   @override

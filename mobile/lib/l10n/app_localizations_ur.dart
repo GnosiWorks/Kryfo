@@ -10865,6 +10865,20 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'آپ کے فون کو بھیج دیا۔ فون کے گروپ بنانے کے بعد وہ یہاں دکھے گا۔';
+
+  @override
+  String get linkedChangeAskSent => 'آپ کے فون کو بھیج دیا۔ فون کے تبدیلی کرنے کے بعد وہ یہاں دکھے گی۔';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name اب آپ کے گروپس میں ہے۔';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'لوگوں کو اپنے فون پر ہٹائیں۔';
+
+  @override
   String get tipsTitle => 'Kryfo کے ساتھ تعاون کریں';
 
   @override

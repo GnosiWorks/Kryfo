@@ -10803,6 +10803,20 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Đã gửi tới điện thoại của bạn. Nhóm sẽ hiện ở đây khi điện thoại tạo xong.';
+
+  @override
+  String get linkedChangeAskSent => 'Đã gửi tới điện thoại của bạn. Thay đổi sẽ hiện ở đây khi điện thoại thực hiện xong.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name giờ đã có trong các nhóm của bạn.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Xóa người trên điện thoại của bạn.';
+
+  @override
   String get tipsTitle => 'Ủng hộ Kryfo';
 
   @override

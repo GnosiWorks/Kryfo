@@ -10859,6 +10859,20 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Telefonuna gönderildi. Telefonun grubu oluşturunca burada görünür.';
+
+  @override
+  String get linkedChangeAskSent => 'Telefonuna gönderildi. Telefonun değişikliği yapınca burada görünür.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name artık gruplarında.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Kişileri telefonundan çıkar.';
+
+  @override
   String get tipsTitle => 'Kryfo’yu destekle';
 
   @override

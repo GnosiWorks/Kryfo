@@ -10803,6 +10803,20 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Dikirim ke ponselmu. Grupnya muncul di sini setelah ponselmu membuatnya.';
+
+  @override
+  String get linkedChangeAskSent => 'Dikirim ke ponselmu. Perubahannya muncul di sini setelah ponselmu membuatnya.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name sekarang ada di grupmu.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Hapus orang dari ponselmu.';
+
+  @override
   String get tipsTitle => 'Dukung Kryfo';
 
   @override

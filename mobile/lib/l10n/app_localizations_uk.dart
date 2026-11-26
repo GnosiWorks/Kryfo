@@ -10992,6 +10992,20 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Надіслано на телефон. Група з’явиться тут, щойно телефон її створить.';
+
+  @override
+  String get linkedChangeAskSent => 'Надіслано на телефон. Зміна з’явиться тут, щойно телефон її внесе.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name тепер у ваших групах.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Вилучайте учасників на телефоні.';
+
+  @override
   String get tipsTitle => 'Підтримати Kryfo';
 
   @override

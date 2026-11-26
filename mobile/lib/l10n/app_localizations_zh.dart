@@ -10803,6 +10803,20 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => '已发送到手机。手机创建后，群组会出现在这里。';
+
+  @override
+  String get linkedChangeAskSent => '已发送到手机。手机完成更改后，会显示在这里。';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name 已在你的群组中。';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => '在手机上移除成员。';
+
+  @override
   String get tipsTitle => '支持 Kryfo';
 
   @override
@@ -23787,6 +23801,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String linkedAskAdded(String name) {
     return '$name 已在聯絡人中。';
   }
+
+  @override
+  String get linkedGroupAskSent => '已傳送到手機。手機建立後，群組會出現在這裡。';
+
+  @override
+  String get linkedChangeAskSent => '已傳送到手機。手機完成變更後，會顯示在這裡。';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name 已在你的群組中。';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => '在手機上移除成員。';
 
   @override
   String get tipsTitle => '支持 Kryfo';
