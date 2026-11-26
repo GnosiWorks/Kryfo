@@ -113,27 +113,6 @@ void askBackgroundAgainForTest() => _miuiPromptChecked = false;
 @visibleForTesting
 DateTime Function() homeClock = DateTime.now;
 
-/// home header layouts to pick from (0.6.4 mockups). [now] is
-/// the one in the app; the others only show in the mockup shots
-enum HomeHeadLook {
-  /// date, buttons and tor in one row, the words beside the buttons
-  now,
-
-  /// the words always on their own line under the row, at full size
-  wordsUnder,
-
-  /// the words under, and tor's state under the buttons: the date gets
-  /// the room tor took
-  torUnder,
-
-  /// tor and the buttons in a row of their own on top, the date and the
-  /// words under it at full width
-  barOnTop,
-}
-
-@visibleForTesting
-HomeHeadLook homeHeadLook = HomeHeadLook.now;
-
 class HomeScreen extends StatefulWidget {
   final String haloId; // "neon-tiger-saturn"
   final List<ContactPreview> contacts;
@@ -1058,9 +1037,6 @@ class _GearButton extends StatelessWidget {
   }
 }
 
-/// the text size from which home's id line sits under the header buttons
-const kIdUnderScale = 1.3;
-
 class _HomeHead extends StatelessWidget {
   final DateTime now;
   final String haloId;
@@ -1074,13 +1050,12 @@ class _HomeHead extends StatelessWidget {
     required this.onSettings,
     required this.onSearch,
   });
-  // the three words and their label. the list beside a chat is narrower
-  // than a phone: there they take a line of their own under the buttons,
-  // at the phone's size
+  // the three words and their label, on a line of their own under the
+  // date and the buttons
   List<Widget> _name() => [
     const SizedBox(height: 8),
-    // one line, shrunk to fit: at large text the column beside the buttons
-    // is narrow and the label would break inside its words
+    // one line, shrunk to fit: at large text in a long language the label
+    // would break inside its words
     FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,
@@ -1088,7 +1063,7 @@ class _HomeHead extends StatelessWidget {
         l10n.homeYourKryfo,
         maxLines: 1,
         softWrap: false,
-        style: HaloType.mono(size: 9.5, color: HaloColors.text, letter: 0.14),
+        style: HaloType.mono(size: 12, color: HaloColors.text, letter: 0.1),
       ),
     ),
     const SizedBox(height: 3),
@@ -1111,13 +1086,6 @@ class _HomeHead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // at large text the column beside the buttons is too narrow for the
-    // id: it goes under them, as on a computer
-    final look = onDesktop ? HomeHeadLook.now : homeHeadLook;
-    final under =
-        look != HomeHeadLook.now ||
-        onDesktop ||
-        MediaQuery.textScalerOf(context).scale(1) >= kIdUnderScale;
     final date = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1155,7 +1123,6 @@ class _HomeHead extends StatelessWidget {
             ),
           ),
         ),
-        if (!under) ..._name(),
       ],
     );
     // the rooms meet edge to edge: their margins make the gaps between the
@@ -1171,62 +1138,47 @@ class _HomeHead extends StatelessWidget {
             addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
       ),
     ];
-    final Widget row = switch (look) {
-      HomeHeadLook.now || HomeHeadLook.wordsUnder => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: date),
-          ...buttons,
-          const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
-          TorHalo(label: true),
-        ],
-      ),
-      HomeHeadLook.torUnder => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: date),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+    // a computer: date, buttons and tor in one row. a phone: tor's state
+    // over the buttons, so the date beside them gets its full size
+    final Widget row = onDesktop
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(mainAxisSize: MainAxisSize.min, children: buttons),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  end: (kDoorBox - kDoorRound) / 2,
-                ),
-                child: TorHalo(label: true),
-              ),
-            ],
-          ),
-        ],
-      ),
-      HomeHeadLook.barOnTop => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TorHalo(label: true),
-                ),
-              ),
+              Expanded(child: date),
               ...buttons,
+              const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
+              TorHalo(label: true),
             ],
-          ),
-          const SizedBox(height: 6),
-          date,
-        ],
-      ),
-    };
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: date),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  // in line with the last round's edge, not its room's
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: (kDoorBox - kDoorRound) / 2,
+                    ),
+                    child: TorHalo(label: true),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(mainAxisSize: MainAxisSize.min, children: buttons),
+                ],
+              ),
+            ],
+          );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
-      child: !under
-          ? row
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [row, ..._name()],
-            ),
+      // the words on their own line under it, full size: beside the
+      // buttons they shrank to a few points
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [row, ..._name()],
+      ),
     );
   }
 }
