@@ -50,6 +50,7 @@ class _Arrivals extends ArrivalRows {
     ShotsWord? word, {
     required bool counts,
     int? written,
+    bool fromDevice = false,
   }) async => false;
 }
 

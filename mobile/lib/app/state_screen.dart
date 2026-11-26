@@ -119,11 +119,21 @@ extension AppStateScreen on AppState {
   }
 
   // what a 1:1 envelope says of the chat's block, and of their phone
-  Future<void> _takeShots(String peer, UnwrappedMessage env, HaloDb db) async {
+  Future<void> _takeShots(
+    String peer,
+    UnwrappedMessage env,
+    HaloDb db, {
+    required bool fromDevice,
+  }) async {
     if (env.groupId != null || isDevId(peer)) return;
     // written in the developer chat, whose frames never carry the word: it
     // says nothing of their phone, and must not undo what their chat said
     if (env.supportMarker != null) return;
+    // a device's copy: a contact's computer never carries the word, so
+    // none says nothing of their phone. only a phone's own frames move
+    // what it can, a downgrade's too. one that carries it (their phone's,
+    // passed on to my computer) still sets the block
+    if (fromDevice && env.shots == null) return;
     try {
       final was = (await db.shotsOf(peer)).blocking;
       final changed = await db.takeShots(
@@ -131,6 +141,7 @@ extension AppStateScreen on AppState {
         env.shots,
         counts: AppState._dataFrame(env) && env.msgUid != null,
         written: env.writtenAt,
+        fromDevice: fromDevice,
       );
       if (!changed) return;
       final now = (await db.shotsOf(peer)).blocking;

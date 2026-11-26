@@ -304,12 +304,14 @@ mixin _ChatSettingRows {
   }
 
   // what a 1:1 envelope from [peer] says of the block. [counts]: a message
-  // of theirs (shotsCanAfter). true when anything changed
+  // of theirs (shotsCanAfter). [fromDevice]: a device's copy, which says
+  // nothing of their phone. true when anything changed
   Future<bool> takeShots(
     String peer,
     ShotsWord? word, {
     required bool counts,
     int? written,
+    bool fromDevice = false,
   }) async {
     final db = await open();
     return db.transaction((t) async {
@@ -325,12 +327,14 @@ mixin _ChatSettingRows {
       // a request sets nothing on this screen: it could keep its own words
       // from being kept
       final accepted = rows.first['accepted'] == 1;
-      final can = shotsCanAfter(
-        was.can,
-        carried: word != null,
-        counts: counts,
-        written: written,
-      );
+      final can = fromDevice
+          ? null
+          : shotsCanAfter(
+              was.can,
+              carried: word != null,
+              counts: counts,
+              written: written,
+            );
       final now = DateTime.now().millisecondsSinceEpoch;
       final took =
           accepted &&
