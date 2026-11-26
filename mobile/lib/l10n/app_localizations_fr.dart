@@ -10887,6 +10887,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedRemoveOnPhone => 'Retirez des personnes depuis votre téléphone.';
 
   @override
+  String get groupMadeFromComputer => 'Créé depuis votre ordinateur.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Créé depuis $name.';
+  }
+
+  @override
   String get tipsTitle => 'Soutenir Kryfo';
 
   @override

@@ -10828,6 +10828,14 @@ class AppLocalizationsMy extends AppLocalizations {
   String get linkedRemoveOnPhone => 'လူများကို သင့်ဖုန်းတွင် ဖယ်ရှားပါ။';
 
   @override
+  String get groupMadeFromComputer => 'သင့်ကွန်ပျူတာမှ ဖန်တီးထားသည်။';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name မှ ဖန်တီးထားသည်။';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo ကို ပံ့ပိုးရန်';
 
   @override

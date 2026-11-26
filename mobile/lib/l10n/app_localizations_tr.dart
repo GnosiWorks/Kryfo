@@ -10879,6 +10879,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkedRemoveOnPhone => 'Kişileri telefonundan çıkar.';
 
   @override
+  String get groupMadeFromComputer => 'Bilgisayarından oluşturuldu.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name üzerinden oluşturuldu.';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo’yu destekle';
 
   @override

@@ -10827,6 +10827,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkedRemoveOnPhone => '사람 내보내기는 휴대폰에서 하세요.';
 
   @override
+  String get groupMadeFromComputer => '컴퓨터에서 만들었어요.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name에서 만들었어요.';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo 후원';
 
   @override

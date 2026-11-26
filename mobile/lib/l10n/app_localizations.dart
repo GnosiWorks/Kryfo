@@ -18922,6 +18922,18 @@ abstract class AppLocalizations {
   /// **'Remove people on your phone.'**
   String get linkedRemoveOnPhone;
 
+  /// app/devices_ask_app.dart: on the phone, the line in a group and its notification when a linked computer had the phone make the group
+  ///
+  /// In en, this message translates to:
+  /// **'Made from your computer.'**
+  String get groupMadeFromComputer;
+
+  /// app/devices_ask_app.dart: as groupMadeFromComputer, when the computer has a name the person gave it. name is that name
+  ///
+  /// In en, this message translates to:
+  /// **'Made from {name}.'**
+  String groupMadeFromNamed(String name);
+
   /// screens/tip_screen.dart: the play build support tab title and the section on me
   ///
   /// In en, this message translates to:

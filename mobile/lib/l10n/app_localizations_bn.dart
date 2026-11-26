@@ -10885,6 +10885,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get linkedRemoveOnPhone => 'আপনার ফোন থেকে লোকজন সরান।';
 
   @override
+  String get groupMadeFromComputer => 'আপনার কম্পিউটার থেকে তৈরি।';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name থেকে তৈরি।';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo-কে সমর্থন করুন';
 
   @override

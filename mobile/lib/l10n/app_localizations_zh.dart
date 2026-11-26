@@ -10823,6 +10823,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkedRemoveOnPhone => '在手机上移除成员。';
 
   @override
+  String get groupMadeFromComputer => '由你的电脑创建。';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '由 $name 创建。';
+  }
+
+  @override
   String get tipsTitle => '支持 Kryfo';
 
   @override
@@ -23827,6 +23835,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linkedRemoveOnPhone => '在手機上移除成員。';
+
+  @override
+  String get groupMadeFromComputer => '由你的電腦建立。';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '由 $name 建立。';
+  }
 
   @override
   String get tipsTitle => '支持 Kryfo';

@@ -14782,6 +14782,19 @@
   "@linkedRemoveOnPhone": {
     "description": "screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone"
   },
+  "groupMadeFromComputer": "Made from your computer.",
+  "@groupMadeFromComputer": {
+    "description": "app/devices_ask_app.dart: on the phone, the line in a group and its notification when a linked computer had the phone make the group"
+  },
+  "groupMadeFromNamed": "Made from {name}.",
+  "@groupMadeFromNamed": {
+    "description": "app/devices_ask_app.dart: as groupMadeFromComputer, when the computer has a name the person gave it. name is that name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "tipsTitle": "Support Kryfo",
   "@tipsTitle": {
     "description": "screens/tip_screen.dart: the play build support tab title and the section on me"

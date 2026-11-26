@@ -10823,6 +10823,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get linkedRemoveOnPhone => 'Xóa người trên điện thoại của bạn.';
 
   @override
+  String get groupMadeFromComputer => 'Được tạo từ máy tính của bạn.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Được tạo từ $name.';
+  }
+
+  @override
   String get tipsTitle => 'Ủng hộ Kryfo';
 
   @override

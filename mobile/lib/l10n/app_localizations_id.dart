@@ -10823,6 +10823,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get linkedRemoveOnPhone => 'Hapus orang dari ponselmu.';
 
   @override
+  String get groupMadeFromComputer => 'Dibuat dari komputermu.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Dibuat dari $name.';
+  }
+
+  @override
   String get tipsTitle => 'Dukung Kryfo';
 
   @override

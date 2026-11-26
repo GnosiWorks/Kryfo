@@ -11015,6 +11015,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get linkedRemoveOnPhone => 'Удаляйте участников на телефоне.';
 
   @override
+  String get groupMadeFromComputer => 'Создано на вашем компьютере.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Создано на устройстве $name.';
+  }
+
+  @override
   String get tipsTitle => 'Поддержать Kryfo';
 
   @override

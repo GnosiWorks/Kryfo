@@ -186,6 +186,7 @@ void main() {
   late _Rows db;
   late AppState app;
   late _Told told;
+  late ArrivalIo io;
   // what the door was asked to add
   final doors = <String>[];
   // what the door answers with
@@ -251,7 +252,8 @@ void main() {
     final router = VaultRouter(store, ArrivalSeal());
     await router.load();
     useDatabasesForTest(db, Session(db));
-    app = AppState(io: ArrivalIo(), router: router)
+    io = ArrivalIo();
+    app = AppState(io: io, router: router)
       ..myId = 'me'
       ..sendModeForTest = 'fast';
     told = _Told();
@@ -282,7 +284,7 @@ void main() {
     phoneAddsForTest = false;
     phoneGroupsForTest = false;
     groupAskBeforeWrite = null;
-    groupAsksCappedForTest = false;
+    groupAsksCappedForTest = true;
     lockState.inVault = false;
     askClock = () => DateTime.now().millisecondsSinceEpoch;
     askDoor = (raw, out, a) => handleHaloUriAdded(raw, remote: out, app: a);
@@ -889,39 +891,87 @@ void main() {
       expect(await other.query('group_members'), isEmpty);
     }, skip: skip);
 
-    test('a cap of new groups a day for each computer, off until it is '
-        'turned on', () async {
-      for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
-        await take(
-          groupAsk(80 + i, kAskNewGroup, name: 'g$i', members: ['wren']),
-        );
-      }
-      expect(await s.query('groups'), hasLength(kOwnNewGroupsADay + 1));
-      groupAsksCappedForTest = true;
-      await s.delete('groups');
-      final made = <String>[];
-      for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
-        final a = groupAsk(
-          90 + i,
-          kAskNewGroup,
-          name: 'c$i',
-          members: ['wren'],
-        );
-        await take(a);
-        made.add(told.said.last.$2);
-      }
-      expect(made, [
-        for (var i = 0; i < kOwnNewGroupsADay; i++) kAskOk,
-        kAskOnPhone,
-      ]);
-      // the laptop has its own day, and the day passes
-      final lap = groupAsk(99, kAskNewGroup, name: 'l', members: ['wren']);
-      await take(lap, from: _lap);
-      expect(told.said.last.$2, kAskOk);
-      now += const Duration(days: 1).inMilliseconds + 1;
-      final next = groupAsk(100, kAskNewGroup, name: 'n', members: ['wren']);
-      await take(next);
-      expect(told.said.last.$2, kAskOk);
+    test(
+      'three new groups a day for each computer: the fourth is the '
+      'phone\'s, another computer has its own day, and the day passes',
+      () async {
+        final made = <String>[];
+        for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
+          final a = groupAsk(
+            90 + i,
+            kAskNewGroup,
+            name: 'c$i',
+            members: ['wren'],
+          );
+          await take(a);
+          made.add(told.said.last.$2);
+        }
+        expect(made, [
+          for (var i = 0; i < kOwnNewGroupsADay; i++) kAskOk,
+          kAskOnPhone,
+        ]);
+        expect(await s.query('groups'), hasLength(kOwnNewGroupsADay));
+        // renames and adds are not counted here
+        final id = (await s.query('groups')).first['group_id'] as String;
+        await take(groupAsk(95, kAskGroupName, group: id, name: 'r'));
+        expect(told.said.last.$2, kAskOk);
+        final lap = groupAsk(99, kAskNewGroup, name: 'l', members: ['wren']);
+        await take(lap, from: _lap);
+        expect(told.said.last.$2, kAskOk);
+        now += const Duration(days: 1).inMilliseconds + 1;
+        final next = groupAsk(100, kAskNewGroup, name: 'n', members: ['wren']);
+        await take(next);
+        expect(told.said.last.$2, kAskOk);
+        // off, nothing is counted
+        groupAsksCappedForTest = false;
+        for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
+          await take(
+            groupAsk(110 + i, kAskNewGroup, name: 'o$i', members: ['wren']),
+          );
+          expect(told.said.last.$2, kAskOk);
+        }
+      },
+      skip: skip,
+    );
+
+    test('a group a computer had made says so on the phone: a line in the '
+        'group and a notification, by the computer\'s name once it has '
+        'one', () async {
+      final a = groupAsk(120, kAskNewGroup, name: 'Night', members: ['wren']);
+      await take(a);
+      final id = told.said.last.$3!;
+      expect(await app.groupMadeFrom(id), l10n.groupMadeFromComputer);
+      expect(io.rang, contains('group:$id'));
+      expect(io.shown.last, ('Night', l10n.groupMadeFromComputer));
+      // the line goes once the person closed it
+      await app.dropGroupMadeFrom(id);
+      expect(await app.groupMadeFrom(id), isNull);
+      // a computer the person named
+      await s.insert('own_devices', {
+        'uid': 'u-desk',
+        'name': 'Studio',
+        'kind': 'computer',
+        'linked_at': 1,
+        'notice': 0,
+      });
+      await s.insert('own_device_keys', {
+        'uid': 'u-desk',
+        'ident': 0,
+        'dev_id': _desk.id,
+        'key': _desk.key,
+        'reg': _desk.reg,
+      });
+      await take(groupAsk(121, kAskNewGroup, name: 'Day', members: ['wren']));
+      final named = told.said.last.$3!;
+      expect(await app.groupMadeFrom(named), l10n.groupMadeFromNamed('Studio'));
+      expect(io.shown.last, ('Day', l10n.groupMadeFromNamed('Studio')));
+      // a rename or an add rings nothing and adds no line
+      final rung = io.rang.length;
+      await take(groupAsk(122, kAskGroupName, group: named, name: 'Days'));
+      expect(io.rang, hasLength(rung));
+      // a group made on the phone itself has no line
+      final own = await app.createGroupAndAnnounce('Mine', ['wren']);
+      expect(await app.groupMadeFrom(own), isNull);
     }, skip: skip);
   });
 

@@ -10871,6 +10871,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get linkedRemoveOnPhone => 'افراد را از روی گوشی‌تان حذف کنید.';
 
   @override
+  String get groupMadeFromComputer => 'از رایانهٔ شما ساخته شد.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'از $name ساخته شد.';
+  }
+
+  @override
   String get tipsTitle => 'حمایت از Kryfo';
 
   @override

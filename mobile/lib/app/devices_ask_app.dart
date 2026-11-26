@@ -53,8 +53,13 @@ void Function()? groupAskBeforeWrite;
 const kOwnNewGroupsADay = 3;
 
 // whether new groups asked from a computer are capped a day and noted on
-// the phone. off until decided
-bool _groupAsksCapped = false;
+// the phone
+bool _groupAsksCapped = true;
+
+/// on the phone, signal_meta and a group id: the group a linked computer
+/// had this phone make, the computer's name ('' when it has none). its
+/// line shows in the group until the person closes it
+const kGroupMadeMeta = 'own_gmade:';
 
 @visibleForTesting
 set groupAsksCappedForTest(bool on) => _groupAsksCapped = on;
@@ -446,7 +451,8 @@ extension AppStateAsks on AppState {
       if (_groupAsksCapped && !await _ownNewGroupCounted(from)) return phone;
       if (held()) return phone;
       final id = await createGroupAndAnnounce(g.name!, g.members!, on: live);
-      // the line on the phone that is picked goes here, with the cap (F1)
+      // the person sees on the phone that a computer made it
+      if (_groupAsksCapped) await _groupMadeNote(from, id, g.name!);
       return (kAskOk, id);
     }
     final id = g.group!;
@@ -472,6 +478,64 @@ extension AppStateAsks on AppState {
       await addMembersToGroup(id, add, on: live);
     }
     return (kAskOk, id);
+  }
+
+  // a group [from] had made: its line in the group and a notification, by
+  // the computer's name when the person gave it one
+  Future<void> _groupMadeNote(OwnPeer from, String groupId, String name) async {
+    try {
+      final d = await live.open();
+      final r = await d.rawQuery(
+        'SELECT d.name FROM own_devices d JOIN own_device_keys k ON '
+        'k.uid = d.uid WHERE k.ident = ? AND k.dev_id = ? AND k.key = ? '
+        'AND d.removed_at IS NULL LIMIT 1',
+        [kMainIdent, from.id, from.key],
+      );
+      final n = r.isEmpty ? null : (r.first['name'] as String?)?.trim();
+      final named = n == null || n.isEmpty || n == l10n.devicesNameComputer
+          ? ''
+          : n;
+      await d.insert('signal_meta', {
+        'k': '$kGroupMadeMeta$groupId',
+        'v': named,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+      await _io.notify(
+        title: name,
+        body: _groupMadeLine(named),
+        payload: 'group:$groupId',
+        on: live,
+      );
+    } catch (e) {
+      dlog('asks: a made group not noted (${e.runtimeType})');
+    }
+  }
+
+  String _groupMadeLine(String named) => named.isEmpty
+      ? l10n.groupMadeFromComputer
+      : l10n.groupMadeFromNamed(named);
+
+  /// on the phone: the line a group a computer had made shows, or null
+  Future<String?> groupMadeFrom(String groupId) async {
+    if (linkedRole || sessionQuiet) return null;
+    try {
+      final v = await devMeta(await live.open(), '$kGroupMadeMeta$groupId');
+      return v == null ? null : _groupMadeLine(v);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// the person closed the line: it does not come back
+  Future<void> dropGroupMadeFrom(String groupId) async {
+    try {
+      await (await live.open()).delete(
+        'signal_meta',
+        where: 'k = ?',
+        whereArgs: ['$kGroupMadeMeta$groupId'],
+      );
+    } catch (e) {
+      dlog('asks: a made line not closed (${e.runtimeType})');
+    }
   }
 
   // one more new group of [from]'s today, or none past the cap. read and

@@ -11113,6 +11113,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get linkedRemoveOnPhone => 'أزل الأشخاص من هاتفك.';
 
   @override
+  String get groupMadeFromComputer => 'أُنشئت من حاسوبك.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'أُنشئت من $name.';
+  }
+
+  @override
   String get tipsTitle => 'ادعم Kryfo';
 
   @override

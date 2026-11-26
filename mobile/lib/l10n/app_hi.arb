@@ -3103,6 +3103,8 @@
   "linkedChangeAskSent": "आपके फ़ोन पर भेजा गया। फ़ोन के बदलाव करते ही वह यहाँ दिखेगा।",
   "linkedGroupMade": "{name} अब आपके ग्रुप में है।",
   "linkedRemoveOnPhone": "लोगों को अपने फ़ोन पर हटाएँ।",
+  "groupMadeFromComputer": "आपके कंप्यूटर से बनाया गया।",
+  "groupMadeFromNamed": "{name} से बनाया गया।",
   "tipsTitle": "Kryfo का सहयोग करें",
   "tipsHeadline": "Kryfo को *सबके लिए मुफ़्त* रखें",
   "tipsLine": "न विज्ञापन, न निवेशक, न अकाउंट। टिप से सर्वरों और Kryfo पर होने वाले काम का खर्च चलता है।",

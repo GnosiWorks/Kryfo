@@ -3103,6 +3103,8 @@
   "linkedChangeAskSent": "スマホに送りました。スマホで変更されると、ここにも表示されます。",
   "linkedGroupMade": "グループ「{name}」ができました。",
   "linkedRemoveOnPhone": "メンバーの削除はスマホで行ってください。",
+  "groupMadeFromComputer": "パソコンから作成されました。",
+  "groupMadeFromNamed": "{name}から作成されました。",
   "tipsTitle": "Kryfoを支援",
   "tipsHeadline": "Kryfoを*誰でも無料*のままに",
   "tipsLine": "広告も投資家もアカウントもありません。チップはサーバーとKryfoの開発の費用になります。",

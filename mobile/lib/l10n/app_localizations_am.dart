@@ -10885,6 +10885,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get linkedRemoveOnPhone => 'ሰዎችን በስልክዎ ላይ ያስወግዱ።';
 
   @override
+  String get groupMadeFromComputer => 'ከኮምፒውተርዎ የተፈጠረ።';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'ከ$name የተፈጠረ።';
+  }
+
+  @override
   String get tipsTitle => 'Kryfoን ይደግፉ';
 
   @override

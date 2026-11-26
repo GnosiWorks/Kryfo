@@ -3103,6 +3103,8 @@
   "linkedChangeAskSent": "به گوشی‌تان فرستاده شد. وقتی گوشی تغییر را انجام دهد، اینجا نشان داده می‌شود.",
   "linkedGroupMade": "{name} حالا در گروه‌های شماست.",
   "linkedRemoveOnPhone": "افراد را از روی گوشی‌تان حذف کنید.",
+  "groupMadeFromComputer": "از رایانهٔ شما ساخته شد.",
+  "groupMadeFromNamed": "از {name} ساخته شد.",
   "tipsTitle": "حمایت از Kryfo",
   "tipsHeadline": "Kryfo را *برای همه رایگان* نگه دارید",
   "tipsLine": "بدون تبلیغ، بدون سرمایه‌گذار، بدون حساب کاربری. انعام به پرداخت هزینه‌ی سرورها و کار روی Kryfo کمک می‌کند.",

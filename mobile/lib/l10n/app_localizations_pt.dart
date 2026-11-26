@@ -10887,6 +10887,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get linkedRemoveOnPhone => 'Remova pessoas no seu celular.';
 
   @override
+  String get groupMadeFromComputer => 'Criado pelo seu computador.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Criado por $name.';
+  }
+
+  @override
   String get tipsTitle => 'Apoiar o Kryfo';
 
   @override

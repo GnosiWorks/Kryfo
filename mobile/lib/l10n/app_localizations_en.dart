@@ -10882,6 +10882,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedRemoveOnPhone => 'Remove people on your phone.';
 
   @override
+  String get groupMadeFromComputer => 'Made from your computer.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Made from $name.';
+  }
+
+  @override
   String get tipsTitle => 'Support Kryfo';
 
   @override

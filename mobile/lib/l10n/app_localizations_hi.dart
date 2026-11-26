@@ -10876,6 +10876,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get linkedRemoveOnPhone => 'लोगों को अपने फ़ोन पर हटाएँ।';
 
   @override
+  String get groupMadeFromComputer => 'आपके कंप्यूटर से बनाया गया।';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name से बनाया गया।';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo का सहयोग करें';
 
   @override

@@ -10827,6 +10827,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkedRemoveOnPhone => 'メンバーの削除はスマホで行ってください。';
 
   @override
+  String get groupMadeFromComputer => 'パソコンから作成されました。';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$nameから作成されました。';
+  }
+
+  @override
   String get tipsTitle => 'Kryfoを支援';
 
   @override

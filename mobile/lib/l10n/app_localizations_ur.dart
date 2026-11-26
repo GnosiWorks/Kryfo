@@ -10885,6 +10885,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get linkedRemoveOnPhone => 'لوگوں کو اپنے فون پر ہٹائیں۔';
 
   @override
+  String get groupMadeFromComputer => 'آپ کے کمپیوٹر سے بنایا گیا۔';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name سے بنایا گیا۔';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo کے ساتھ تعاون کریں';
 
   @override
