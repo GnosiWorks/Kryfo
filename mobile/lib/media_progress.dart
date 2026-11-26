@@ -203,7 +203,28 @@ void mediaProgressStart(
   _bump();
 }
 
+/// when a transfer last moved a byte, either way, ms since the epoch: bytes
+/// moving over tor are the connection working, whatever else says
+int _movedAtMs = 0;
+
+/// how long after the last byte moved a transfer still speaks for the route
+const kTransferMovingFor = Duration(seconds: 30);
+
+/// a transfer moved within [kTransferMovingFor] of [now]
+bool transferMovingNow([DateTime? now]) =>
+    _movedAtMs != 0 &&
+    (now ?? DateTime.now()).millisecondsSinceEpoch - _movedAtMs <
+        kTransferMovingFor.inMilliseconds;
+
+/// for the tests
+@visibleForTesting
+void transferMovedAt(DateTime? at) =>
+    _movedAtMs = at?.millisecondsSinceEpoch ?? 0;
+
 void mediaProgressUpdate(String msgUid, double v) {
+  if (v > (mediaSendProgress[msgUid] ?? 0)) {
+    _movedAtMs = DateTime.now().millisecondsSinceEpoch;
+  }
   mediaSendProgress[msgUid] = v;
   _paceAdd(msgUid, v);
   _bump();
@@ -235,6 +256,9 @@ void incomingMediaUpdate(
   int? bytes,
 }) {
   if (total <= 0) return;
+  if (received > (_incomingCount[chatKey]?.$1 ?? 0)) {
+    _movedAtMs = DateTime.now().millisecondsSinceEpoch;
+  }
   incomingMediaProgress[chatKey] = received / total;
   _incomingCount[chatKey] = (received, total);
   incomingMediaStalled.remove(chatKey);

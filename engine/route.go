@@ -522,6 +522,12 @@ func routeNeedsRescue(now time.Time) string {
 	gapOver := lastRescue.IsZero() || now.Sub(lastRescue) >= rescueWait
 	switch {
 	case st == "bootstrapped" || st == "publishing" || st == "reachable":
+		// bytes of ours moving over tor: no spell, no step that could cut
+		// the transfer (a big upload holds the probes' pongs back)
+		if torFlowingAt(now) {
+			deafClearLocked()
+			return ""
+		}
 		why := readyRescueLocked(now, stallWhy, valid, since, gapOver, live)
 		if why == "" {
 			return deafRescueLocked(now, deafLook{live: live, bridged: bridged, onionCoded: onionCoded, bouncedAt: bouncedAt, unchecked: unchecked, others: others})
@@ -1330,6 +1336,10 @@ func deafClearLocked() {
 // two relays failed with no answer since and the live sockets' ask is
 // over. routeMu
 func routeDeafLocked(now time.Time) bool {
+	// a transfer moving over tor: the route carries, whatever the probes
+	if torFlowingAt(now) {
+		return false
+	}
 	if okGen != routeGen {
 		return true
 	}

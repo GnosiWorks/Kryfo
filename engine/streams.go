@@ -14,6 +14,7 @@ import (
 	"net"
 	"sync"
 	"sync/atomic"
+	"time"
 )
 
 // the most streams through tor at once. vars for the tests
@@ -54,10 +55,63 @@ func streamRoomForOthers() bool {
 	return torStreams.Load() < torStreamCap-torStreamOwnShare
 }
 
-// a stream through tor, counted until it closes
+// a stream through tor, counted until it closes. it also says when bytes
+// move on it for real (torFlowAt)
 type countedConn struct {
 	net.Conn
 	once sync.Once
+	// bytes each way, and when the first byte went. under the conn's own use
+	read, written atomic.Int64
+	firstWrite    atomic.Int64
+}
+
+// a transfer moving over tor is the route carrying, whatever the probes say:
+// a big upload can hold the relays' pongs back for minutes, and a rescue
+// then would cut the transfer. counted only where the far end must be in
+// it: bytes read past readPast on one stream (a download, a catch-up), a
+// read on a stream that wrote past flowWritePast (the answers to a stream of
+// slices), or a write that completes flowWriteAfter after the stream's
+// first and past flowWritePast: tor stops taking a stream's bytes once its
+// window is out until the far end acks, and the buffers on the way fill in
+// milliseconds, so writes that still complete later are acked. pings and
+// small frames never count: relays down while tor carries stays readable
+var (
+	torFlowAt      atomic.Int64
+	torFlowFresh   = 20 * time.Second
+	flowReadPast   = int64(64 << 10)
+	flowWritePast  = int64(256 << 10)
+	flowWriteAfter = 5 * time.Second
+)
+
+func noteTorFlowAt(t time.Time) { torFlowAt.Store(t.UnixNano()) }
+
+// bytes moved for us within torFlowFresh of now
+func torFlowingAt(now time.Time) bool {
+	at := torFlowAt.Load()
+	return at != 0 && now.Sub(time.Unix(0, at)) < torFlowFresh
+}
+
+func (c *countedConn) Read(b []byte) (int, error) {
+	n, err := c.Conn.Read(b)
+	if n > 0 {
+		if r := c.read.Add(int64(n)); r >= flowReadPast || c.written.Load() >= flowWritePast {
+			noteTorFlowAt(time.Now())
+		}
+	}
+	return n, err
+}
+
+func (c *countedConn) Write(b []byte) (int, error) {
+	now := time.Now()
+	c.firstWrite.CompareAndSwap(0, now.UnixNano())
+	n, err := c.Conn.Write(b)
+	if n > 0 {
+		w := c.written.Add(int64(n))
+		if w >= flowWritePast && time.Since(time.Unix(0, c.firstWrite.Load())) >= flowWriteAfter {
+			noteTorFlowAt(time.Now())
+		}
+	}
+	return n, err
 }
 
 func (c *countedConn) Close() error {
