@@ -517,6 +517,10 @@ extension AppStateArrivals on AppState {
     await _takeShots(senderHaloId, env, db);
     // a device's copy carries no caps of the phone's: they stay as they are
     final capsMoved = !fromDevice && await _takeCaps(senderHaloId, env, db);
+    // their phone asks for this one's list: a frame of nothing carries it
+    if (env.capsAsk && !fromDevice && !fromBackPair && env.groupId == null) {
+      unawaited(_answerCapsAsk(senderHaloId, db));
+    }
     if (!fromDevice) {
       await _memberCaps(senderHaloId, env, db, oneToOneMoved: capsMoved);
     }

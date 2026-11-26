@@ -361,6 +361,13 @@ extension AppStateMessages on AppState {
           sender: _mySender(),
           writtenAt: writtenAt,
         ),
+        // nothing but the ask; the seal puts the list on
+        kFrameCapsAsk => await wrapMessage(
+          '',
+          capsAsk: true,
+          sender: _mySender(),
+          writtenAt: writtenAt,
+        ),
         // nothing but the block, which the seal puts on
         kFrameShots => await wrapMessage(
           '',

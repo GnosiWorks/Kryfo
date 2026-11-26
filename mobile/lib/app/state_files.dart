@@ -22,6 +22,10 @@ bool _dropFetchAgain = false;
 // the network as the last change found it: metered or not, null before one
 bool? _filesUnmetered;
 
+// asks for a contact's caps list, and answers to theirs (caps_ask.dart)
+final _capsAsks = CapsAskPacer();
+final _capsAnswers = CapsAskPacer();
+
 extension AppStateFiles on AppState {
   // ---- which phones fetch from the files service ----
 
@@ -80,14 +84,80 @@ extension AppStateFiles on AppState {
     }
   }
 
-  /// the most a file to this 1:1 chat may be. off the private route tor
-  /// may not be there to carry the files service: then the relay's
-  /// slices are all there is
+  /// the most a file to this 1:1 chat may be: what their phone takes.
+  /// never the route of the moment: off the private route tor may be
+  /// asleep or still starting, and a file past the relay's slices waits
+  /// for it (sendDrop) rather than being refused for a reason that is not
+  /// theirs
   Future<int> fileLimitFor(String peer) async =>
-      fileLimit(drops: _dropsRoute && await dropsFor(peer));
+      fileLimit(drops: await dropsFor(peer));
 
   Future<int> fileLimitForGroup(String groupId) async =>
-      fileLimit(drops: _dropsRoute && await dropsForGroup(groupId));
+      fileLimit(drops: await dropsForGroup(groupId));
+
+  // ---- their caps list, asked for (caps_ask.dart) ----
+
+  /// a file of [bytes] to [peer] is past what their row says they take:
+  /// one small frame asks their phone for its list, at most every
+  /// [kCapsAskEvery]. their answer moves the row as any frame does, and the
+  /// limit is read again from it. true when an ask went
+  Future<bool> askCapsFor(String peer, int bytes) async {
+    if (bytes <= kOldFileBytes || isDevId(peer) || linkedRole) return false;
+    if (inDecoyView || everydayHeld) return false;
+    try {
+      final db = session.peerDb(peer);
+      final row = await db.getContact(peer);
+      if (row == null || row['accepted'] != 1) return false;
+      if (await peerTakesDrops(await session.chatDb(peer), peer)) return false;
+      if (await blockedAnywhere(peer)) return false;
+      if (!_capsAsks.take(peer)) return false;
+      dlog('caps: asked');
+      await _frameNow(peer, capsAskUid(peer), kFrameCapsAsk, '');
+      return true;
+    } catch (e) {
+      dlog('caps: not asked (${e.runtimeType})');
+      return false;
+    }
+  }
+
+  /// an ask from [peer]'s phone: a frame of nothing goes back, which the
+  /// seal puts this phone's list on. an accepted contact's alone, at most
+  /// every [kCapsAskEvery], and never from a linked computer
+  Future<void> _answerCapsAsk(String peer, HaloDb db) async {
+    if (isDevId(peer) || linkedRole || inDecoyView) return;
+    try {
+      final row = await db.getContact(peer);
+      if (row == null || row['accepted'] != 1 || row['blocked'] == 1) return;
+      if (!_capsAnswers.take(peer)) return;
+      await _frameNow(peer, capsAskUid(peer), kFrameShots, '');
+    } catch (e) {
+      dlog('caps: not answered (${e.runtimeType})');
+    }
+  }
+
+  /// the files service can be reached now, or within [wait]: off the
+  /// private route tor sleeps in the background and starts again when the
+  /// app comes back, and a file past the slices waits for it here. a held
+  /// tor is woken. [uid]'s bubble says it waits on the network meanwhile,
+  /// and a stop ends the wait
+  Future<bool> filesLaneUp(
+    String uid, {
+    Duration wait = const Duration(minutes: 5),
+  }) async {
+    if (servicesReady) return true;
+    if (torHeld) unawaited(_torWake());
+    mediaWaitingNetSet(uid, true);
+    try {
+      final until = DateTime.now().add(wait);
+      while (!servicesReady && DateTime.now().isBefore(until)) {
+        if (mediaCancelled.contains(uid)) return false;
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+      }
+    } finally {
+      mediaWaitingNetSet(uid, false);
+    }
+    return servicesReady;
+  }
 
   bool get _dropsRoute => sendMode == 'private' || servicesReady;
 
@@ -102,6 +172,8 @@ extension AppStateFiles on AppState {
     required String uid,
     required List<String> members,
     bool progress = true,
+    // the message the bubble shows, when [uid] is one part of it
+    String? owner,
   }) async {
     // in memory only: a count on disk would say what this container sent,
     // and a restart that starts the day over binds an honest app as well
@@ -114,6 +186,16 @@ extension AppStateFiles on AppState {
       return (null, 'error: read');
     }
     if (!dropDayFits(day, size)) return (null, 'error: limit');
+    // past the slices only the files service carries it: tor is waited
+    // for. a smaller one falls back to slices at once (dropFallsBack)
+    if (size > kOldFileBytes && !await filesLaneUp(owner ?? uid)) {
+      return (
+        null,
+        mediaCancelled.contains(owner ?? uid)
+            ? 'error: cancelled'
+            : 'error: tor',
+      );
+    }
     final key = 's:$uid';
     final watch = Timer.periodic(const Duration(milliseconds: 400), (_) {
       if (mediaCancelled.contains(uid)) engine.fileCancel(key);
@@ -1292,6 +1374,7 @@ extension AppStateFiles on AppState {
             uid: '$uid-p$n',
             members: [peer],
             progress: false,
+            owner: uid,
           );
         } finally {
           watch.cancel();

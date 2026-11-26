@@ -475,17 +475,10 @@ void main() {
     expect(mediaPreparing, isNot(contains('p1')));
   });
 
-  test('off the private route, 50 mb only while tor carries the service', () {
+  test('the limit is their phone\'s; a big file waits for the service', () {
     final src = File('lib/app/state_files.dart').readAsStringSync();
-    expect(
-      src,
-      contains(
-        "bool get _dropsRoute => sendMode == 'private' || servicesReady;",
-      ),
-    );
-    expect(
-      src,
-      contains('fileLimit(drops: _dropsRoute && await dropsFor(peer))'),
-    );
+    expect(src, contains('fileLimit(drops: await dropsFor(peer))'));
+    expect(src, contains('fileLimit(drops: await dropsForGroup(groupId))'));
+    expect(src, contains('size > kOldFileBytes && !await filesLaneUp('));
   });
 }
