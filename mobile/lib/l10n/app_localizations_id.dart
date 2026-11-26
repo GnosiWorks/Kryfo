@@ -13046,4 +13046,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'Dari komputer, video dikirim dalam kualitas penuh.';
+
+  @override
+  String get fileNeedsTor => 'File besar dikirim lewat Tor. Ketuk untuk mengirim setelah Tor terhubung.';
 }

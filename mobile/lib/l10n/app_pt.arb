@@ -3735,5 +3735,6 @@
   "findNameShort": "Escreva pelo menos 3 letras ou números",
   "videoQualityTitle": "Qualidade do vídeo",
   "mediaQualityTitle": "Qualidade de fotos e vídeos",
-  "trayVideoDeskLine": "De um computador, os vídeos vão em qualidade total."
+  "trayVideoDeskLine": "De um computador, os vídeos vão em qualidade total.",
+  "fileNeedsTor": "Arquivos grandes vão pelo Tor. Toque nele para enviar assim que o Tor estiver conectado."
 }

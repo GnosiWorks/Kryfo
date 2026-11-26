@@ -3735,5 +3735,6 @@
   "findNameShort": "Nhập ít nhất 3 chữ cái hoặc chữ số",
   "videoQualityTitle": "Chất lượng video",
   "mediaQualityTitle": "Chất lượng ảnh và video",
-  "trayVideoDeskLine": "Từ máy tính, video được gửi với chất lượng đầy đủ."
+  "trayVideoDeskLine": "Từ máy tính, video được gửi với chất lượng đầy đủ.",
+  "fileNeedsTor": "Tệp lớn đi qua Tor. Chạm vào để gửi khi Tor đã kết nối."
 }

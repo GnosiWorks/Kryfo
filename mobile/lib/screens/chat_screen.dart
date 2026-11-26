@@ -99,7 +99,7 @@ import '../widgets/file_actions.dart'
         viewInKryfo;
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
-import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../file_drop.dart' show dropDayDone, dropNeedsTor, dropTryLater;
 import '../share_offline/app_file.dart';
 import '../share_offline/share_chat.dart' show AppFileCard, appFileShown;
 import '../file_kind.dart'
@@ -5237,7 +5237,13 @@ class _ChatScreenState extends State<ChatScreen>
           );
           try {
             if (items.isEmpty || !mounted) break;
-            await _sendPicked(MediaSendResult(items: items, caption: caption));
+            await _sendPicked(
+              MediaSendResult(
+                items: items,
+                caption: caption,
+                quality: r.quality,
+              ),
+            );
           } finally {
             await shredPickedImages([for (final m in items) ?m.video]);
           }
@@ -5909,14 +5915,20 @@ class _ChatScreenState extends State<ChatScreen>
     _keepDraft();
     _scrollToEnd();
     final ready = <(_Msg, _Ready)>[];
-    final quality = await loadPhotoQuality();
+    // the size the sheet picked for this send, the setting otherwise
+    final quality = r.quality ?? await loadPhotoQuality();
     for (final (k, go) in plan.indexed) {
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
       // a video made smaller first, at the photos' size choice: standard
       // about 720p, original as it was taken
-      final small = v == null ? null : await shrinkVideo(v.path, quality);
+      final shrunk = v == null
+          ? null
+          : await shrinkVideo(v.path, quality, uid: m.msgUid);
+      final small = shrunk?.path;
+      // stopped on its bubble while it was made smaller: it does not go
+      if (shrunk?.stopped ?? false) continue;
       final one = v != null
           ? await _readyFile(
               small ?? v.path,
@@ -6166,9 +6178,11 @@ class _ChatScreenState extends State<ChatScreen>
     final shown = _messages.where(
       (m) => m.msgUid != null && m.msgUid == msg.msgUid,
     );
-    final later = dropTryLater(result) || dropDayDone(result);
+    final later =
+        dropTryLater(result) || dropDayDone(result) || dropNeedsTor(result);
     if (dropTryLater(result)) showHaloToast(context, l10n.fileServerTryLater);
     if (dropDayDone(result)) showHaloToast(context, l10n.fileDayLimit);
+    if (dropNeedsTor(result)) showHaloToast(context, l10n.fileNeedsTor);
     setState(() {
       for (final m in {msg, ...shown}) {
         m.sending = false;

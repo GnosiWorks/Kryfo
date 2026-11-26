@@ -22719,6 +22719,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Videos go in full quality from a computer.'**
   String get trayVideoDeskLine;
+
+  /// toast: a file over 15 MB waited for Tor and Tor did not connect; its bubble can be tapped to try again
+  ///
+  /// In en, this message translates to:
+  /// **'Big files go over Tor. Tap it to send once Tor is connected.'**
+  String get fileNeedsTor;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

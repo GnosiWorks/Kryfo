@@ -110,6 +110,10 @@ extension AppStateFiles on AppState {
       if (row == null || row['accepted'] != 1) return false;
       if (await peerTakesDrops(await session.chatDb(peer), peer)) return false;
       if (await blockedAnywhere(peer)) return false;
+      // only a phone that takes the screenshot block's word, a frame of
+      // nothing like this one: from 0.5, which drops a frame with no uid
+      // and nothing to draw. an older one could show it as an empty row
+      if (!(await db.shotsOf(peer)).peerCan) return false;
       if (!_capsAsks.take(peer)) return false;
       dlog('caps: asked');
       await _frameNow(peer, capsAskUid(peer), kFrameCapsAsk, '');

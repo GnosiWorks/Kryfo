@@ -3735,5 +3735,6 @@
   "findNameShort": "至少輸入 3 個字母或數字",
   "videoQualityTitle": "影片品質",
   "mediaQualityTitle": "相片和影片品質",
-  "trayVideoDeskLine": "從電腦傳送時，影片保持原始畫質。"
+  "trayVideoDeskLine": "從電腦傳送時，影片保持原始畫質。",
+  "fileNeedsTor": "大型檔案經由 Tor 傳送。Tor 連線後輕觸即可傳送。"
 }

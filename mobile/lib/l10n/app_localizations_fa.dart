@@ -13101,4 +13101,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'از رایانه، ویدیوها با کیفیت کامل می‌روند.';
+
+  @override
+  String get fileNeedsTor => 'فایل‌های بزرگ از طریق Tor می‌روند. وقتی Tor وصل شد، برای ارسال روی آن بزنید.';
 }

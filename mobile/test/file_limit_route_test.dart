@@ -12,6 +12,7 @@ import 'package:kryfo/caps_ask.dart';
 import 'package:kryfo/file_drop.dart';
 import 'package:kryfo/file_kind.dart' show fileFits;
 import 'package:kryfo/main.dart';
+import 'package:kryfo/media_send.dart' show mediaCancelled;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/widgets/media_bubbles.dart' show fileTooBigLine;
@@ -102,6 +103,32 @@ void main() {
         expect(src, contains('size > kOldFileBytes && !await filesLaneUp('));
       },
     );
+  });
+
+  group('the wait for the files service', () {
+    test('off the private route a big file waits, then says tor', () async {
+      appState.sendModeForTest = 'balanced';
+      expect(appState.servicesReady, isFalse);
+      final t = Stopwatch()..start();
+      expect(
+        await appState.filesLaneUp('w1', wait: const Duration(seconds: 1)),
+        isFalse,
+      );
+      expect(t.elapsedMilliseconds, greaterThanOrEqualTo(900));
+      expect(dropNeedsTor('error: drop tor'), isTrue);
+    });
+
+    test('a stop on the bubble ends the wait at once', () async {
+      appState.sendModeForTest = 'balanced';
+      mediaCancelled.add('w2');
+      addTearDown(mediaCancelled.clear);
+      final t = Stopwatch()..start();
+      expect(
+        await appState.filesLaneUp('w2', wait: const Duration(seconds: 5)),
+        isFalse,
+      );
+      expect(t.elapsedMilliseconds, lessThan(1500));
+    });
   });
 
   group('the ask', () {

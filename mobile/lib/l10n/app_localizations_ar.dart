@@ -13384,4 +13384,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'من الحاسوب تُرسل مقاطع الفيديو بجودتها الكاملة.';
+
+  @override
+  String get fileNeedsTor => 'تمر الملفات الكبيرة عبر Tor. اضغط عليه لإرساله عند اتصال Tor.';
 }

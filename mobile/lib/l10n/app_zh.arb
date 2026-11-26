@@ -3735,5 +3735,6 @@
   "findNameShort": "至少输入 3 个字母或数字",
   "videoQualityTitle": "视频质量",
   "mediaQualityTitle": "照片和视频质量",
-  "trayVideoDeskLine": "从电脑发送时，视频保持原画质。"
+  "trayVideoDeskLine": "从电脑发送时，视频保持原画质。",
+  "fileNeedsTor": "大文件通过 Tor 发送。Tor 连接后点按即可发送。"
 }

@@ -3735,5 +3735,6 @@
   "findNameShort": "글자나 숫자를 3개 이상 입력하세요",
   "videoQualityTitle": "동영상 화질",
   "mediaQualityTitle": "사진 및 동영상 화질",
-  "trayVideoDeskLine": "컴퓨터에서는 동영상이 원본 화질로 전송됩니다."
+  "trayVideoDeskLine": "컴퓨터에서는 동영상이 원본 화질로 전송됩니다.",
+  "fileNeedsTor": "큰 파일은 Tor로 보냅니다. Tor가 연결되면 눌러서 보내세요."
 }

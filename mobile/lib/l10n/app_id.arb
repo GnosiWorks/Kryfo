@@ -3735,5 +3735,6 @@
   "findNameShort": "Ketik minimal 3 huruf atau angka",
   "videoQualityTitle": "Kualitas video",
   "mediaQualityTitle": "Kualitas foto dan video",
-  "trayVideoDeskLine": "Dari komputer, video dikirim dalam kualitas penuh."
+  "trayVideoDeskLine": "Dari komputer, video dikirim dalam kualitas penuh.",
+  "fileNeedsTor": "File besar dikirim lewat Tor. Ketuk untuk mengirim setelah Tor terhubung."
 }

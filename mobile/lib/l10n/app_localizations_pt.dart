@@ -13121,4 +13121,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'De um computador, os vídeos vão em qualidade total.';
+
+  @override
+  String get fileNeedsTor => 'Arquivos grandes vão pelo Tor. Toque nele para enviar assim que o Tor estiver conectado.';
 }

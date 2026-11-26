@@ -13107,4 +13107,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'Bilgisayardan videolar tam kalitede gider.';
+
+  @override
+  String get fileNeedsTor => 'Büyük dosyalar Tor üzerinden gider. Tor bağlanınca göndermek için dokun.';
 }

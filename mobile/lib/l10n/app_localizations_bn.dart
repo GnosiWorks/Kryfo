@@ -13119,4 +13119,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'কম্পিউটার থেকে ভিডিও পূর্ণ মানে যায়।';
+
+  @override
+  String get fileNeedsTor => 'বড় ফাইল Tor দিয়ে যায়। Tor যুক্ত হলে পাঠাতে এতে ট্যাপ করুন।';
 }

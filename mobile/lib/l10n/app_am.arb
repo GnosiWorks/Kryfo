@@ -3735,5 +3735,6 @@
   "findNameShort": "ቢያንስ 3 ፊደሎች ወይም አሃዞች ይተይቡ",
   "videoQualityTitle": "የቪዲዮ ጥራት",
   "mediaQualityTitle": "የፎቶ እና የቪዲዮ ጥራት",
-  "trayVideoDeskLine": "ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።"
+  "trayVideoDeskLine": "ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።",
+  "fileNeedsTor": "ትላልቅ ፋይሎች በTor ይሄዳሉ። Tor ሲገናኝ ለመላክ ይንኩት።"
 }

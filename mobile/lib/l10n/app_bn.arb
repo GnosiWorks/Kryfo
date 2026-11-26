@@ -3735,5 +3735,6 @@
   "findNameShort": "অন্তত ৩টি অক্ষর বা সংখ্যা লিখুন",
   "videoQualityTitle": "ভিডিওর মান",
   "mediaQualityTitle": "ছবি ও ভিডিওর মান",
-  "trayVideoDeskLine": "কম্পিউটার থেকে ভিডিও পূর্ণ মানে যায়।"
+  "trayVideoDeskLine": "কম্পিউটার থেকে ভিডিও পূর্ণ মানে যায়।",
+  "fileNeedsTor": "বড় ফাইল Tor দিয়ে যায়। Tor যুক্ত হলে পাঠাতে এতে ট্যাপ করুন।"
 }

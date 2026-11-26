@@ -13046,6 +13046,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => '从电脑发送时，视频保持原画质。';
+
+  @override
+  String get fileNeedsTor => '大文件通过 Tor 发送。Tor 连接后点按即可发送。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25972,4 +25975,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get trayVideoDeskLine => '從電腦傳送時，影片保持原始畫質。';
+
+  @override
+  String get fileNeedsTor => '大型檔案經由 Tor 傳送。Tor 連線後輕觸即可傳送。';
 }

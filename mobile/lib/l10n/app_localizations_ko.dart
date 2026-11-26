@@ -13050,4 +13050,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => '컴퓨터에서는 동영상이 원본 화질로 전송됩니다.';
+
+  @override
+  String get fileNeedsTor => '큰 파일은 Tor로 보냅니다. Tor가 연결되면 눌러서 보내세요.';
 }

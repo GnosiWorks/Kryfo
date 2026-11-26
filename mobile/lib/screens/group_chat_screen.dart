@@ -49,7 +49,7 @@ import '../widgets/owned_text.dart';
 import '../widgets/video_bubble.dart';
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
-import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../file_drop.dart' show dropDayDone, dropNeedsTor, dropTryLater;
 import '../file_kind.dart'
     show
         FileShape,
@@ -2905,7 +2905,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           );
           try {
             if (items.isEmpty || !mounted) break;
-            await _sendPicked(MediaSendResult(items: items, caption: caption));
+            await _sendPicked(
+              MediaSendResult(
+                items: items,
+                caption: caption,
+                quality: r.quality,
+              ),
+            );
           } finally {
             await shredPickedImages([for (final m in items) ?m.video]);
           }
@@ -3067,13 +3073,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
     _scrollToEnd();
     final ready = <(_GMsg, _GReady)>[];
-    final quality = await loadPhotoQuality();
+    // the size the sheet picked for this send, the setting otherwise
+    final quality = r.quality ?? await loadPhotoQuality();
     for (final (k, go) in plan.indexed) {
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
       // smaller first, at the photos' size choice (video_shrink.dart)
-      final small = v == null ? null : await shrinkVideo(v.path, quality);
+      final shrunk = v == null
+          ? null
+          : await shrinkVideo(v.path, quality, uid: m.msgUid);
+      final small = shrunk?.path;
+      // stopped on its bubble while it was made smaller: it does not go
+      if (shrunk?.stopped ?? false) continue;
       final one = v != null
           ? await _readyGroupFile(
               small ?? v.path,
@@ -3956,6 +3968,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     if (dropTryLater(result)) showHaloToast(context, l10n.fileServerTryLater);
     if (dropDayDone(result)) showHaloToast(context, l10n.fileDayLimit);
+    if (dropNeedsTor(result)) showHaloToast(context, l10n.fileNeedsTor);
     // re-find the on-screen object; a reload may have replaced m.
     final live = _liveMsg(uid) ?? m;
     setState(() {

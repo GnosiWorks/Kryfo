@@ -3735,5 +3735,6 @@
   "findNameShort": "Mindestens 3 Buchstaben oder Ziffern eingeben",
   "videoQualityTitle": "Videoqualität",
   "mediaQualityTitle": "Foto- und Videoqualität",
-  "trayVideoDeskLine": "Vom Computer gehen Videos in voller Qualität."
+  "trayVideoDeskLine": "Vom Computer gehen Videos in voller Qualität.",
+  "fileNeedsTor": "Große Dateien gehen über Tor. Tippe darauf, um sie zu senden, sobald Tor verbunden ist."
 }

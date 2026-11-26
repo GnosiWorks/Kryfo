@@ -3735,5 +3735,6 @@
   "findNameShort": "دست‌کم ۳ حرف یا رقم بنویسید",
   "videoQualityTitle": "کیفیت ویدیو",
   "mediaQualityTitle": "کیفیت عکس و ویدیو",
-  "trayVideoDeskLine": "از رایانه، ویدیوها با کیفیت کامل می‌روند."
+  "trayVideoDeskLine": "از رایانه، ویدیوها با کیفیت کامل می‌روند.",
+  "fileNeedsTor": "فایل‌های بزرگ از طریق Tor می‌روند. وقتی Tor وصل شد، برای ارسال روی آن بزنید."
 }

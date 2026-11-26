@@ -3735,5 +3735,6 @@
   "findNameShort": "3文字以上の英数字を入力してください",
   "videoQualityTitle": "動画の画質",
   "mediaQualityTitle": "写真と動画の画質",
-  "trayVideoDeskLine": "パソコンからは動画を元の画質で送ります。"
+  "trayVideoDeskLine": "パソコンからは動画を元の画質で送ります。",
+  "fileNeedsTor": "大きなファイルは Tor 経由で送ります。Tor につながったらタップして送信してください。"
 }

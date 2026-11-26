@@ -6,6 +6,7 @@
 // taken and the phone never reach it; the send lane cleans it after all
 // the same. a computer has no codec to call without bundling one, so it
 // sends videos as they are, and the sheet says so
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
@@ -13,6 +14,9 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
 import 'desktop/desktop_mode.dart' show onDesktop;
+import 'dlog.dart';
+import 'media_progress.dart' show mediaPreparingSet;
+import 'media_send.dart' show mediaCancelled;
 import 'photo_quality.dart';
 import 'shred.dart' show shredFile;
 
@@ -69,16 +73,42 @@ Future<void> cancelVideoShrink() async {
   } catch (_) {}
 }
 
-/// [path] made smaller at [q], into a new file beside it: its path, or
-/// null when it goes as it is (original, a computer, a codec that will
-/// not, or a result no smaller). never throws
-Future<String?> shrinkVideo(String path, PhotoQuality q) async {
+/// what a shrink came to: the smaller file, or none (it goes as it is),
+/// or stopped by the person, when nothing goes
+typedef Shrunk = ({String? path, bool stopped});
+
+// the codec takes one video at a time: the rest wait their turn
+Future<void> _turn = Future.value();
+
+/// [path] made smaller at [q], into a new file beside it. null path: it
+/// goes as it is (original, a computer, a codec that will not, or a result
+/// no smaller). [uid]'s bubble shows it being prepared, and a stop on it
+/// ends the shrink and the send. never throws
+Future<Shrunk> shrinkVideo(String path, PhotoQuality q, {String? uid}) {
   final d = videoDrawOf(q);
-  if (d == null || !videoShrinkHere) return null;
+  if (d == null || !videoShrinkHere) {
+    return Future.value((path: null, stopped: false));
+  }
+  final done = _turn.then((_) => _shrinkNow(path, d, uid));
+  _turn = done.then((_) {}, onError: (_) {});
+  return done;
+}
+
+Future<Shrunk> _shrinkNow(String path, VideoDraw d, String? uid) async {
+  if (uid != null && mediaCancelled.contains(uid)) {
+    return (path: null, stopped: true);
+  }
   final out = p.join(
     p.dirname(path),
     'shrunk_${DateTime.now().microsecondsSinceEpoch}.mp4',
   );
+  if (uid != null) mediaPreparingSet(uid, true);
+  // a stop on the bubble stops the codec
+  final watch = uid == null
+      ? null
+      : Timer.periodic(const Duration(milliseconds: 400), (_) {
+          if (mediaCancelled.contains(uid)) unawaited(cancelVideoShrink());
+        });
   try {
     final r = await shrinkCall({
       'in': path,
@@ -87,19 +117,29 @@ Future<String?> shrinkVideo(String path, PhotoQuality q) async {
       'bitrate': d.bitrate,
     });
     final f = File(out);
-    if (r != 'ok' || !await f.exists()) {
+    if (r == 'error: cancelled' ||
+        (uid != null && mediaCancelled.contains(uid))) {
       await _drop(out);
-      return null;
+      return (path: null, stopped: true);
+    }
+    if (r != 'ok' || !await f.exists()) {
+      dlog('video shrink: $r');
+      await _drop(out);
+      return (path: null, stopped: false);
     }
     // a clip already small keeps its own bytes
     if (await f.length() >= await File(path).length()) {
       await _drop(out);
-      return null;
+      return (path: null, stopped: false);
     }
-    return out;
-  } catch (_) {
+    return (path: out, stopped: false);
+  } catch (e) {
+    dlog('video shrink: ${e.runtimeType}');
     await _drop(out);
-    return null;
+    return (path: null, stopped: false);
+  } finally {
+    watch?.cancel();
+    if (uid != null) mediaPreparingSet(uid, false);
   }
 }
 

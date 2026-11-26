@@ -3735,5 +3735,6 @@
   "findNameShort": "En az 3 harf ya da rakam yazın",
   "videoQualityTitle": "Video kalitesi",
   "mediaQualityTitle": "Fotoğraf ve video kalitesi",
-  "trayVideoDeskLine": "Bilgisayardan videolar tam kalitede gider."
+  "trayVideoDeskLine": "Bilgisayardan videolar tam kalitede gider.",
+  "fileNeedsTor": "Büyük dosyalar Tor üzerinden gider. Tor bağlanınca göndermek için dokun."
 }

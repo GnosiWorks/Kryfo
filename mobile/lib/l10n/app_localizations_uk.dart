@@ -13258,4 +13258,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'З комп\'ютера відео йдуть у повній якості.';
+
+  @override
+  String get fileNeedsTor => 'Великі файли йдуть через Tor. Торкніться, щоб надіслати, коли Tor під\'єднається.';
 }

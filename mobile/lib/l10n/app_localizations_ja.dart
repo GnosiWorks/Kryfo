@@ -13050,4 +13050,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'パソコンからは動画を元の画質で送ります。';
+
+  @override
+  String get fileNeedsTor => '大きなファイルは Tor 経由で送ります。Tor につながったらタップして送信してください。';
 }

@@ -13119,4 +13119,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።';
+
+  @override
+  String get fileNeedsTor => 'ትላልቅ ፋይሎች በTor ይሄዳሉ። Tor ሲገናኝ ለመላክ ይንኩት።';
 }

@@ -13056,4 +13056,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get trayVideoDeskLine => 'ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။';
+
+  @override
+  String get fileNeedsTor => 'ဖိုင်ကြီးများကို Tor မှတစ်ဆင့် ပို့သည်။ Tor ချိတ်ဆက်ပြီးလျှင် ပို့ရန် တို့ပါ။';
 }
