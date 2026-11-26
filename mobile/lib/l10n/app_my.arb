@@ -3542,7 +3542,6 @@
   "shareWordsSaid": "စကားလုံး 4 လုံး- {words}",
   "sharePageFriend": "တစ်ယောက်ယောက်က Kryfo ကို သင်နှင့် မျှဝေနေသည်။ အင်တာနက် မလိုပါ။",
   "sharePageDownload": "Kryfo ဒေါင်းလုဒ်လုပ်ရန် · {size}",
-  "sharePageOlder": "ဖုန်းအဟောင်းများအတွက် · {size}",
   "sharePageForAndroid": "Android ဖုန်းများအတွက်",
   "sharePageForAndroidNewer": "Android ဖုန်းများအတွက်။ ဤဖိုင်သည် ဖုန်းအသစ်များအတွက် ဖြစ်သည်။ ဖုန်းအဟောင်းက “အက်ပ်ကို ထည့်သွင်းမထားပါ” ဟုပြလျှင် နောက်မှ kryfo.app သို့မဟုတ် F-Droid မှ Kryfo ကို ယူပါ။",
   "sharePageThen": "ထို့နောက်",
@@ -3654,7 +3653,6 @@
   "shareDeskAndroidMost": "Android · ဖုန်းအများစု",
   "shareDeskAndroidOlder": "Android · ဖုန်းအဟောင်းများ",
   "shareDeskMostHint": "ဖိုင်အသေး၊ ဖုန်းအများစုအတွက်",
-  "shareDeskOlderHint": "ဖုန်းအဟောင်းများအတွက်ပါ၊ ဖိုင်အကြီး",
   "shareDeskChecked": "စစ်ပြီး",
   "shareDeskNext": "နောက်တစ်ခု",
   "shareDeskNotKept": "မသိမ်းပါ",
@@ -3841,5 +3839,12 @@
   "videoQualityTitle": "ဗီဒီယို အရည်အသွေး",
   "mediaQualityTitle": "ဓာတ်ပုံနှင့် ဗီဒီယို အရည်အသွေး",
   "trayVideoDeskLine": "ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။",
-  "fileNeedsTor": "ဖိုင်ကြီးများကို Tor မှတစ်ဆင့် ပို့သည်။ Tor ချိတ်ဆက်ပြီးလျှင် ပို့ရန် တို့ပါ။"
+  "fileNeedsTor": "ဖိုင်ကြီးများကို Tor မှတစ်ဆင့် ပို့သည်။ Tor ချိတ်ဆက်ပြီးလျှင် ပို့ရန် တို့ပါ။",
+  "shareKryfoOlder": "ဖုန်းအဟောင်းများအတွက် Kryfo",
+  "sharePickFirst": "ပထမတစ်ခုကို ရွေးပါ။ မထည့်သွင်းနိုင်လျှင် နောက်တစ်ခုကို စမ်းပါ။",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "အရင်ရယူပါ · {size}",
+  "shareOlderHint": "ပထမတစ်ခု မထည့်သွင်းနိုင်သော ဖုန်းများအတွက်",
+  "shareFetchSpacePhone": "ဤဖုန်းတွင် နေရာ မလုံလောက်ပါ",
+  "shareGetFirstAbout": "အရင်ရယူပါ · {size} ခန့်"
 }

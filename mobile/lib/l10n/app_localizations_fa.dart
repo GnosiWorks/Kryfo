@@ -12467,11 +12467,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'برای گوشی‌های قدیمی‌تر · ⁨$size⁩';
-  }
-
-  @override
   String get sharePageForAndroid => 'برای گوشی‌های Android';
 
   @override
@@ -12813,9 +12808,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'فایل کوچک‌تر، برای بیشتر گوشی‌ها';
-
-  @override
-  String get shareDeskOlderHint => 'برای گوشی‌های قدیمی‌تر هم، فایل بزرگ‌تر';
 
   @override
   String get shareDeskChecked => 'بررسی شد';
@@ -13264,4 +13256,31 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'فایل‌های بزرگ از طریق Tor می‌روند. وقتی Tor وصل شد، برای ارسال روی آن بزنید.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo برای گوشی‌های قدیمی‌تر';
+
+  @override
+  String get sharePickFirst => 'اولی را انتخاب کنید. اگر نصب نشد، دیگری را امتحان کنید.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · ⁨$size⁩';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'اول آن را بگیرید · ⁨$size⁩';
+  }
+
+  @override
+  String get shareOlderHint => 'برای گوشی‌هایی که اولی روی آن‌ها نصب نمی‌شود';
+
+  @override
+  String get shareFetchSpacePhone => 'فضای کافی روی این گوشی نیست';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'اول آن را بگیرید · حدود ⁨$size⁩';
+  }
 }

@@ -12470,11 +12470,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Eski telefonlar için · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Android telefonlar için';
 
   @override
@@ -12816,9 +12811,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'Küçük dosya, çoğu telefon için';
-
-  @override
-  String get shareDeskOlderHint => 'Eski telefonlar için de, daha büyük bir dosya';
 
   @override
   String get shareDeskChecked => 'Kontrol edildi';
@@ -13267,4 +13259,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'Büyük dosyalar Tor üzerinden gider. Tor bağlanınca göndermek için dokun.';
+
+  @override
+  String get shareKryfoOlder => 'Eski telefonlar için Kryfo';
+
+  @override
+  String get sharePickFirst => 'İlkini seç. Yüklenmezse diğerini dene.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Önce indir · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'İlkinin yüklenmediği telefonlar için';
+
+  @override
+  String get shareFetchSpacePhone => 'Bu telefonda yeterli alan yok';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Önce indir · yaklaşık $size';
+  }
 }

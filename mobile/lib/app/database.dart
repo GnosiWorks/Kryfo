@@ -48,7 +48,7 @@ class HaloDb
 
   // the schema open() upgrades every file to
   // moves with version: below
-  static const schema = 98;
+  static const schema = 99;
 
   Database? _db;
   String? _given;
@@ -181,7 +181,7 @@ class HaloDb
       path,
       password: pw,
       // the upgrade tests read this line: it stays the number, = schema
-      version: 98,
+      version: 99,
       onConfigure: eraseFreedPages,
       onCreate: (db, _) async {
         await db.execute('''
@@ -231,7 +231,8 @@ class HaloDb
             ident INTEGER NOT NULL DEFAULT 0,
             ikey TEXT,
             heal_last INTEGER,
-            chat_burn INTEGER
+            chat_burn INTEGER,
+            handle TEXT
           )
         ''');
         await db.execute('''
@@ -971,6 +972,10 @@ class HaloDb
         // each chat's own flame timer (batch 3)
         if (oldV < 98) {
           await chatBurnColumns(db);
+        }
+        // their @name, kept from the registry's answer on an add
+        if (oldV < 99) {
+          await contactHandleColumn(db);
         }
         // profile photos (profile_photo.dart), first made at 93. every
         // step is safe twice and runs on any upgrade, last, so a file that
@@ -2215,6 +2220,11 @@ Future<void> rosterTableAtOpen(DatabaseExecutor db) async {
     );
   }
 }
+
+/// the upgrade to 99: a contact's @name, as the registry answered it when
+/// they were added by it (contact_name.dart)
+Future<void> contactHandleColumn(DatabaseExecutor db) =>
+    addColumn(db, 'ALTER TABLE contacts ADD COLUMN handle TEXT');
 
 // my identity for each contact, and their identity key (0x05 and the x
 // key, hex): one contact per key

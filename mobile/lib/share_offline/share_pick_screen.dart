@@ -6,12 +6,15 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 
+import '../dlog.dart';
 import '../l10n/l10n.dart';
 import '../store.dart' show kPlayBuild;
 import '../theme.dart';
 import '../widgets/motion.dart' show haloRoute;
 import 'share_api.dart';
+import 'share_both.dart';
 import 'share_chat.dart' show hookShareInChat;
+import 'share_fetch.dart' show hookPhoneFetch;
 import 'share_flow_screen.dart';
 import 'share_sheets.dart';
 import 'share_session.dart';
@@ -57,12 +60,28 @@ final shareReady = ValueNotifier<bool>(false);
 /// "send in a kryfo chat" hooks in with it
 void warmSharePack() {
   hookShareInChat();
-  sharePack().then((p) => shareReady.value = p != null);
+  hookPhoneFetch();
+  sharePack().then(
+    (p) => shareReady.value = p != null,
+    onError: (Object e) => dlog('share: pack not read (${e.runtimeType})'),
+  );
 }
 
-class SharePickScreen extends StatelessWidget {
+/// the pack read again, after the other file came
+Future<SharePack?> reloadSharePack() {
+  _pack = null;
+  return sharePack();
+}
+
+class SharePickScreen extends StatefulWidget {
   final SharePack pack;
   const SharePickScreen({super.key, required this.pack});
+  @override
+  State<SharePickScreen> createState() => _SharePickScreenState();
+}
+
+class _SharePickScreenState extends State<SharePickScreen> {
+  late SharePack pack = widget.pack;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +118,13 @@ class SharePickScreen extends StatelessWidget {
                   ),
                   _Ways(pack: pack),
                   const SizedBox(height: 16),
+                  if (pack.older != null || pack.missing != null) ...[
+                    BothApps(
+                      pack: pack,
+                      onPack: (p) => setState(() => pack = p),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   ShareCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

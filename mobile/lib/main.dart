@@ -174,6 +174,8 @@ import 'share_offline/share_pick_screen.dart'
 import 'share_offline/receiver_check_screen.dart'
     show ReceiverCheck, ReceiverCheckScreen, decideReceiverCheck, receiverCheck;
 import 'contact_card.dart' show sweepCardLeftovers;
+import 'contact_name.dart' show contactHandles;
+import 'old_display_name.dart' show dropOldDisplayName;
 import 'container.dart';
 import 'lock_state.dart';
 import 'app_shell.dart';

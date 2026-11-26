@@ -3542,7 +3542,6 @@
   "shareWordsSaid": "الكلمات الأربع: ⁨{words}⁩",
   "sharePageFriend": "يشاركك أحدهم Kryfo. لا حاجة إلى الإنترنت.",
   "sharePageDownload": "تنزيل Kryfo · ⁨{size}⁩",
-  "sharePageOlder": "للهواتف الأقدم · ⁨{size}⁩",
   "sharePageForAndroid": "لهواتف Android",
   "sharePageForAndroidNewer": "لهواتف Android. هذا الملف للهواتف الأحدث. إن ظهر على هاتف أقدم «لم يتم تثبيت التطبيق»، احصل على Kryfo لاحقًا من kryfo.app أو F-Droid.",
   "sharePageThen": "بعد ذلك",
@@ -3654,7 +3653,6 @@
   "shareDeskAndroidMost": "Android · معظم الهواتف",
   "shareDeskAndroidOlder": "Android · الهواتف الأقدم",
   "shareDeskMostHint": "الملف الأصغر، لمعظم الهواتف",
-  "shareDeskOlderHint": "للهواتف الأقدم أيضًا، ملف أكبر",
   "shareDeskChecked": "تم التحقق",
   "shareDeskNext": "التالي",
   "shareDeskNotKept": "لم يُحتفَظ به",
@@ -3781,5 +3779,12 @@
   "videoQualityTitle": "جودة الفيديو",
   "mediaQualityTitle": "جودة الصور والفيديو",
   "trayVideoDeskLine": "من الحاسوب تُرسل مقاطع الفيديو بجودتها الكاملة.",
-  "fileNeedsTor": "تمر الملفات الكبيرة عبر Tor. اضغط عليه لإرساله عند اتصال Tor."
+  "fileNeedsTor": "تمر الملفات الكبيرة عبر Tor. اضغط عليه لإرساله عند اتصال Tor.",
+  "shareKryfoOlder": "Kryfo للهواتف الأقدم",
+  "sharePickFirst": "اختر الأول. إن لم يُثبَّت، جرّب الآخر.",
+  "shareNameSize": "{name} · ⁨{size}⁩",
+  "shareGetFirst": "احصل عليه أولًا · ⁨{size}⁩",
+  "shareOlderHint": "للهواتف التي لا يُثبَّت عليها الأول",
+  "shareFetchSpacePhone": "لا توجد مساحة كافية على هذا الهاتف",
+  "shareGetFirstAbout": "احصل عليه أولًا · نحو ⁨{size}⁩"
 }

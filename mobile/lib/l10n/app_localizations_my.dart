@@ -12425,11 +12425,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'ဖုန်းအဟောင်းများအတွက် · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Android ဖုန်းများအတွက်';
 
   @override
@@ -12771,9 +12766,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'ဖိုင်အသေး၊ ဖုန်းအများစုအတွက်';
-
-  @override
-  String get shareDeskOlderHint => 'ဖုန်းအဟောင်းများအတွက်ပါ၊ ဖိုင်အကြီး';
 
   @override
   String get shareDeskChecked => 'စစ်ပြီး';
@@ -13219,4 +13211,31 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'ဖိုင်ကြီးများကို Tor မှတစ်ဆင့် ပို့သည်။ Tor ချိတ်ဆက်ပြီးလျှင် ပို့ရန် တို့ပါ။';
+
+  @override
+  String get shareKryfoOlder => 'ဖုန်းအဟောင်းများအတွက် Kryfo';
+
+  @override
+  String get sharePickFirst => 'ပထမတစ်ခုကို ရွေးပါ။ မထည့်သွင်းနိုင်လျှင် နောက်တစ်ခုကို စမ်းပါ။';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'အရင်ရယူပါ · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'ပထမတစ်ခု မထည့်သွင်းနိုင်သော ဖုန်းများအတွက်';
+
+  @override
+  String get shareFetchSpacePhone => 'ဤဖုန်းတွင် နေရာ မလုံလောက်ပါ';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'အရင်ရယူပါ · $size ခန့်';
+  }
 }

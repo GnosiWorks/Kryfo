@@ -447,6 +447,9 @@ class Session {
       _ofPeer(haloId).setKeyChanged(haloId, changed);
   Future<void> setMuted(String haloId, bool muted) =>
       _ofPeer(haloId).setMuted(haloId, muted);
+  Future<void> setContactHandle(String haloId, String? handle) =>
+      _ofPeer(haloId).setContactHandle(haloId, handle);
+
   Future<void> setNickname(String haloId, String? name) =>
       _ofPeer(haloId).setNickname(haloId, name);
   Future<void> setNote(String haloId, String note) =>
@@ -813,6 +816,7 @@ class Session {
     uid,
     group: groupId,
   )).closePollRow(uid, spec, finals, groupId);
+
   /// a file that came in, its downloaded copy shredded to free the space:
   /// the message stays, with no file
   Future<void> removeDownload(String msgUid) async {

@@ -80,15 +80,12 @@ void main() {
       final m = pages(
         DeskPack(
           own: winFile(),
-          android: [apkFile(DeskKind.universal), apkFile(DeskKind.arm64)],
+          android: [apkFile(DeskKind.arm32), apkFile(DeskKind.arm64)],
         ),
         mode: DeskMode.small,
       );
       final a = m['android:en']!;
-      expect(
-        a.indexOf('{base}f/arm64'),
-        lessThan(a.indexOf('{base}f/universal')),
-      );
+      expect(a.indexOf('{base}f/arm64'), lessThan(a.indexOf('{base}f/arm32')));
       expect(a, contains('awesome'));
       expect(m['en'], contains('{base}f/arm64'));
     });
@@ -298,7 +295,7 @@ void main() {
   });
 
   testWidgets(
-    'get the other versions: most phones by default, nothing before the tap',
+    'get the other versions: both apps by default, nothing before the tap',
     (t) async {
       await show(
         t,
@@ -308,15 +305,13 @@ void main() {
         ),
       );
       expect(d.fetched, isNull);
-      await t.tap(find.text('Android · older phones'));
-      await t.pumpAndSettle();
       await t.tap(find.text('Get them'));
       await t.pump();
-      expect(d.fetched, [DeskKind.arm64, DeskKind.universal]);
+      expect(d.fetched, [DeskKind.arm64, DeskKind.arm32]);
       d.fetchNow = const FetchStatus(
         files: {
           'arm64': FetchFile(state: 'done', total: 92400000, done: 92400000),
-          'universal': FetchFile(state: 'failed', why: 'sig'),
+          'arm32': FetchFile(state: 'failed', why: 'sig'),
         },
       );
       await t.pump(const Duration(milliseconds: 600));

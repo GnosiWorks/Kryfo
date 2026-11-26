@@ -12416,11 +12416,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return '오래된 휴대폰용 · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Android 휴대폰용';
 
   @override
@@ -12762,9 +12757,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => '더 작은 파일, 대부분의 휴대폰용';
-
-  @override
-  String get shareDeskOlderHint => '오래된 휴대폰에도 맞는 더 큰 파일';
 
   @override
   String get shareDeskChecked => '확인됨';
@@ -13210,4 +13202,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fileNeedsTor => '큰 파일은 Tor로 보냅니다. Tor가 연결되면 눌러서 보내세요.';
+
+  @override
+  String get shareKryfoOlder => '오래된 휴대폰용 Kryfo';
+
+  @override
+  String get sharePickFirst => '먼저 첫 번째를 고르세요. 설치되지 않으면 다른 하나를 써 보세요.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return '먼저 받기 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '첫 번째가 설치되지 않는 휴대폰용';
+
+  @override
+  String get shareFetchSpacePhone => '이 휴대폰에 공간이 부족합니다';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '먼저 받기 · 약 $size';
+  }
 }

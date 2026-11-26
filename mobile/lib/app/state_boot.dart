@@ -489,6 +489,7 @@ extension AppStateBoot on AppState {
     await loadSendMode();
     await loadMyHandle();
     await loadMyAvatar();
+    await dropOldDisplayName(secureStore);
     // 'normal' was the old name for private. migrating here rather than on
     // the modes screen means the rest of the app never sees it.
     if (_sendMode == 'normal') await setSendMode('private');

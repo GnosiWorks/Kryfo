@@ -24,7 +24,7 @@ import '../share_api.dart' show shareServer, stopDeskSharing;
 enum DeskOs { windows, linux }
 
 /// what a file on the page is
-enum DeskKind { windows, linux, arm64, universal }
+enum DeskKind { windows, linux, arm64, arm32 }
 
 /// one file a computer hands out, checked and with its 4 words
 class DeskFile {
@@ -42,7 +42,7 @@ class DeskFile {
     required this.words,
   });
 
-  bool get android => kind == DeskKind.arm64 || kind == DeskKind.universal;
+  bool get android => kind == DeskKind.arm64 || kind == DeskKind.arm32;
   String get id => kind.name;
   // either separator: a windows path reads the same anywhere
   String get name => path.split(RegExp(r'[\\/]')).last;
@@ -362,7 +362,7 @@ class SystemDeskShare implements DeskSharePlatform {
   @override
   Future<List<DeskFile>> androidFiles() async {
     final out = <DeskFile>[];
-    for (final k in [DeskKind.arm64, DeskKind.universal]) {
+    for (final k in [DeskKind.arm64, DeskKind.arm32]) {
       final path = p.join(keepDir, 'Kryfo-$version-${k.name}.apk');
       if (!await File(path).exists()) continue;
       final r = await compute(
