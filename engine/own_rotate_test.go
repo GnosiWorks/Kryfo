@@ -510,3 +510,49 @@ var _ = fmt.Sprintf
 type nopConn struct{ net.Conn }
 
 func (nopConn) Close() error { return nil }
+
+// pages asked for addr, every connection's
+func pagesFor(r *relayStandIn, addr string) int {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	n := 0
+	for _, c := range r.conns {
+		for _, q := range c.reqs {
+			if q.filter.Until != 0 && slices.Contains(q.filter.Tags["p"], addr) {
+				n++
+			}
+		}
+	}
+	return n
+}
+
+// a visit asks again for the last 12 hours, as every new connection does
+// (wraps are stamped up to ~10 h back; the seen ids drop the refetch). on a
+// rotated address that is each visit: bounded by the window, never more
+func TestAVisitAsksNoMoreThanItsWindow(t *testing.T) {
+	setRotation(t, 0, 0, 4, 1500*time.Millisecond)
+	socks := newSocksStandIn(t)
+	own := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, own)
+	shortTurns(t)
+	freshInbox(t)
+	p := newXid(t)
+	rcv := mustRcv(t, p)
+	const n = 260
+	for i := 0; i < n; i++ {
+		own.store(wrapToAt(t, p, myXPub, "old "+strconv.Itoa(i), time.Now().Add(-time.Duration(i+1)*time.Minute)))
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go nostrSubscribeRunner(ctx, hex.EncodeToString(p.pub[:]), mainPair(p.pub), rcv)
+	waitFor(t, "the backlog walked and three more visits", 30*time.Second, func() bool {
+		return everOn(own, rcv) >= 4
+	})
+	pages, reads := pagesFor(own, rcv), everOn(own, rcv)
+	waitFor(t, "four more visits", 30*time.Second, func() bool { return everOn(own, rcv) >= reads+4 })
+	more, visits := pagesFor(own, rcv)-pages, everOn(own, rcv)-reads
+	t.Logf("%d wraps in the window: %d pages over %d visits after the first walk (%d in it)", n, more, visits, pages)
+	if per := float64(more) / float64(visits); per > float64(n/catchupPage+3) {
+		t.Fatalf("%.1f pages a visit for %d wraps", per, n)
+	}
+}

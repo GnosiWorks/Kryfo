@@ -97,7 +97,10 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	type seeded struct {
 		at    time.Time
 		class string
+		// a group post was going out as it was seeded
+		post bool
 	}
+	var posting atomic.Bool
 	var pmu sync.Mutex
 	pending := map[string]seeded{}
 	var smu sync.Mutex
@@ -192,7 +195,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		ltSeed(t, evs, s.r1.direct(), s.r2.direct())
 		pmu.Lock()
 		for i, m := range marks {
-			pending[m] = seeded{at, classes[i]}
+			pending[m] = seeded{at, classes[i], posting.Load()}
 		}
 		pmu.Unlock()
 		if len(contacts) > 0 {
@@ -201,8 +204,10 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		if minute%5 == 0 && len(members) > 0 {
 			// the group post: a send to every member at once, as the app's
 			fanWG.Add(1)
+			posting.Store(true)
 			go func() {
 				defer fanWG.Done()
+				defer posting.Store(false)
 				g0 := time.Now()
 				var wg sync.WaitGroup
 				for _, w := range members {
@@ -271,7 +276,12 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	s.in.mu.Lock()
 	for m, p := range pending {
 		if got, ok := s.in.seen[m]; ok {
-			by[p.class] = append(by[p.class], got.Sub(p.at))
+			d := got.Sub(p.at)
+			if strings.HasSuffix(p.class, "live") && d > 5*time.Second {
+				s.note("4 soak: slow %s wrap %s: %s, seeded %s into the soak, during a group post %v",
+					p.class, m, d.Round(100*time.Millisecond), p.at.Sub(t0).Round(time.Second), p.post)
+			}
+			by[p.class] = append(by[p.class], d)
 		} else {
 			lost[p.class]++
 		}
