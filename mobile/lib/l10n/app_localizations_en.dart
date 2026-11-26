@@ -10862,6 +10862,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Sent to your phone. The group shows up here once your phone makes it.';
+
+  @override
+  String get linkedChangeAskSent => 'Sent to your phone. The change shows up here once your phone makes it.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name is in your groups now.';
+  }
+
+  @override
   String get tipsTitle => 'Support Kryfo';
 
   @override

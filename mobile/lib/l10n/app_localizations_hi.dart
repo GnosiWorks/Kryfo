@@ -10856,6 +10856,17 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'आपके फ़ोन पर भेजा गया। फ़ोन के ग्रुप बनाते ही वह यहाँ दिखेगा।';
+
+  @override
+  String get linkedChangeAskSent => 'आपके फ़ोन पर भेजा गया। फ़ोन के बदलाव करते ही वह यहाँ दिखेगा।';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name अब आपके ग्रुप में है।';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo का सहयोग करें';
 
   @override

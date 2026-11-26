@@ -11093,6 +11093,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'أُرسل إلى هاتفك. ستظهر المجموعة هنا بعد أن ينشئها.';
+
+  @override
+  String get linkedChangeAskSent => 'أُرسل إلى هاتفك. سيظهر التغيير هنا بعد أن يجريه.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name ضمن مجموعاتك الآن.';
+  }
+
+  @override
   String get tipsTitle => 'ادعم Kryfo';
 
   @override

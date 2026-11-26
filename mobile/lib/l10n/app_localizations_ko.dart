@@ -10807,6 +10807,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => '휴대폰으로 보냈어요. 휴대폰에서 그룹을 만들면 여기에도 표시돼요.';
+
+  @override
+  String get linkedChangeAskSent => '휴대폰으로 보냈어요. 휴대폰에서 변경하면 여기에도 표시돼요.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name 그룹이 만들어졌어요.';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo 후원';
 
   @override

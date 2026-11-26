@@ -14753,6 +14753,23 @@
       }
     }
   },
+  "linkedGroupAskSent": "Sent to your phone. The group shows up here once your phone makes it.",
+  "@linkedGroupAskSent": {
+    "description": "app/devices_ask_app.dart: on a linked computer, after New group: the ask went to the phone, which makes the group"
+  },
+  "linkedChangeAskSent": "Sent to your phone. The change shows up here once your phone makes it.",
+  "@linkedChangeAskSent": {
+    "description": "app/devices_ask_app.dart: on a linked computer, after a rename or an add in a group: the ask went to the phone, which makes the change"
+  },
+  "linkedGroupMade": "{name} is in your groups now.",
+  "@linkedGroupMade": {
+    "description": "app/devices_ask_app.dart: on a linked computer, a toast once its phone made the group it was asked to make. name is the group's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "tipsTitle": "Support Kryfo",
   "@tipsTitle": {
     "description": "screens/tip_screen.dart: the play build support tab title and the section on me"

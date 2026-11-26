@@ -10995,6 +10995,17 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'Отправлено на телефон. Группа появится здесь, как только телефон её создаст.';
+
+  @override
+  String get linkedChangeAskSent => 'Отправлено на телефон. Изменение появится здесь, как только телефон его внесёт.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name теперь в ваших группах.';
+  }
+
+  @override
   String get tipsTitle => 'Поддержать Kryfo';
 
   @override

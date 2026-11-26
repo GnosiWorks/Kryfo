@@ -4,11 +4,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../devices/own_ask.dart' show kAskGroupAdd, kAskGroupName;
 import '../lock_state.dart' show lockState;
 import '../main.dart'
     show
         ownClearLine,
         linkedRole,
+        phoneGroups,
+        AppStateAsks,
         appState,
         session,
         sessionQuiet,
@@ -123,6 +126,11 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
   // a group's controls are its phone's on a linked device (GroupOnPhone):
   // the admin's ways to change it are not offered here
   bool get _changes => _isAdmin && !_ended && !linkedRole;
+
+  // a linked device asks its phone to rename the group or add people; the
+  // phone makes the change and it comes back as all do. removing someone,
+  // the block, the photo and the end stay the phone's
+  bool get _asks => _isAdmin && !_ended && linkedRole && phoneGroups.value;
   // room fields, null for a plain group
   String? _roomPub;
   bool get _isRoom => _roomPub != null;
@@ -376,6 +384,15 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       save: l10n.groupInfoRename,
     ))?.trim();
     if (newName != null && newName.isNotEmpty && newName != _name) {
+      if (linkedRole) {
+        final line = await appState.askPhoneForGroup(
+          kAskGroupName,
+          group: widget.groupId,
+          name: newName,
+        );
+        if (mounted) showHaloToast(context, line);
+        return;
+      }
       await appState.renameGroupAndAnnounce(widget.groupId, newName);
       await _load();
     }
@@ -423,6 +440,15 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
         yes: l10n.commonAdd,
       );
       if (!ok) return;
+    }
+    if (picked != null && picked.isNotEmpty && linkedRole) {
+      final line = await appState.askPhoneForGroup(
+        kAskGroupAdd,
+        group: widget.groupId,
+        members: picked.toList(),
+      );
+      if (mounted) showHaloToast(context, line);
+      return;
     }
     if (picked != null && picked.isNotEmpty) {
       try {
@@ -704,7 +730,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                     ),
                     const SizedBox(height: 14),
                     PressScale(
-                      onTap: _changes && !_isRoom ? _rename : null,
+                      onTap: (_changes || _asks) && !_isRoom ? _rename : null,
                       scale: 0.97,
                       haptic: false,
                       child: Row(
@@ -723,7 +749,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                               ),
                             ),
                           ),
-                          if (_changes && !_isRoom) ...[
+                          if ((_changes || _asks) && !_isRoom) ...[
                             const SizedBox(width: 8),
                             Icon(
                               Icons.edit_outlined,
@@ -932,7 +958,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                             }
                           },
                         ),
-                      if (_changes && !_isRoom)
+                      if ((_changes || _asks) && !_isRoom)
                         _Pill(
                           icon: Icons.add_rounded,
                           label: l10n.commonAdd,

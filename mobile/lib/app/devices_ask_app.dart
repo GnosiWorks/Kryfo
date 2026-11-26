@@ -5,12 +5,19 @@
 // pasted there goes through, on its own keys, and the contact comes back
 // as every contact of the phone's does. the phone takes an ask only from a
 // device still on its list, once, so many an hour, never while the decoy
-// is open, and never asks the person at the phone anything for it
+// is open, and never asks the person at the phone anything for it.
+// a group goes the same way: the computer names who and what, the phone
+// checks them against its own, makes the group or the change itself and
+// passes it to every device as it passes any group
 
 part of '../main.dart';
 
 /// on a linked device, signal_meta: '1' once its phone said it takes asks
 const kOwnPhoneAsksMeta = 'own_phone_asks';
+
+/// on a linked device, signal_meta: '1' once its phone said it makes
+/// groups for it
+const kOwnPhoneGroupsMeta = 'own_phone_groups';
 
 /// on a linked device, signal_meta: its asks the phone has not answered
 const kOwnAsksMeta = 'own_asks';
@@ -24,6 +31,17 @@ final phoneAdds = ValueNotifier<bool>(false);
 
 @visibleForTesting
 set phoneAddsForTest(bool on) => phoneAdds.value = on;
+
+/// on a linked device: its phone makes groups for it, renames them and
+/// adds people. an older phone does not, and the computer says so
+final phoneGroups = ValueNotifier<bool>(false);
+
+@visibleForTesting
+set phoneGroupsForTest(bool on) => phoneGroups.value = on;
+
+/// whether a group is made from here: always on a phone, on a linked
+/// device once its phone said it makes them
+bool get groupsHere => !linkedRole || phoneGroups.value;
 
 /// the door an ask goes through on the phone. a test hands in its own
 @visibleForTesting
@@ -42,6 +60,17 @@ void _askToast(String line) => showHaloToastAnywhere(line);
 
 Future<void> _ownPhoneAsksLoad(Database d) async {
   phoneAdds.value = await devMeta(d, kOwnPhoneAsksMeta) == '1';
+  phoneGroups.value = await devMeta(d, kOwnPhoneGroupsMeta) == '1';
+}
+
+// the phone's word in its profile op that it makes groups for me
+Future<void> _ownPhoneGroupsPut(Database d, Object? on) async {
+  final takes = on == true;
+  await d.insert('signal_meta', {
+    'k': kOwnPhoneGroupsMeta,
+    'v': takes ? '1' : '0',
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
+  phoneGroups.value = takes;
 }
 
 // the phone's word in its profile op
@@ -118,23 +147,89 @@ extension AppStateAsks on AppState {
       text = link;
     }
     if (text.length > kOwnAskTextMost) return l10n.appInvalidUri;
+    return _askPhone(
+      own,
+      kAskAdd,
+      text,
+      sent: l10n.linkedAskSent,
+      notSent: l10n.linkedAddOnPhone,
+    );
+  }
+
+  /// on a linked device: a group made with [name] and [members], or my
+  /// group [group] renamed to [name], or [members] added to it, asked of
+  /// the phone, which makes it. the line says it went, or why not. a
+  /// removal, the screenshot block, the end, the photo and rooms stay on
+  /// the phone
+  Future<String> askPhoneForGroup(
+    String kind, {
+    String? group,
+    String? name,
+    List<String>? members,
+  }) async {
+    final make = kind == kAskNewGroup;
+    final onPhone = make ? l10n.linkedGroupOnPhone : l10n.linkedDoOnPhone;
+    if (!kOwnGroupAsks.contains(kind)) return l10n.linkedDoOnPhone;
+    if (!linkedDevicesOn || !linkedRole) return onPhone;
+    if (linkSendsHeld) return l10n.linkCheckWaitLine;
+    final own = _ownSync;
+    // an older phone makes no group for me: nothing leaves
+    if (!phoneGroups.value || own == null || !_ownSends) return onPhone;
+    final people = [
+      for (final m in members ?? const <String>[])
+        if (m != myId && m != _ownPhoneId) m,
+    ];
+    if (make && people.length + 1 > AppState.kGroupMemberCap) {
+      return const GroupFull().message;
+    }
+    final text = ownGroupAskText(
+      group: make ? null : group,
+      name: kind == kAskGroupAdd ? null : name,
+      members: kind == kAskGroupName ? null : people.toSet().toList(),
+    );
+    final ask = (id: newAskId(), kind: kind, text: text, at: askClock());
+    // what the phone would not read is never sent
+    if (text.length > kOwnAskTextMost || ownGroupAskOf(ask) == null) {
+      return onPhone;
+    }
+    return _askPhone(
+      own,
+      kind,
+      text,
+      sent: make ? l10n.linkedGroupAskSent : l10n.linkedChangeAskSent,
+      notSent: onPhone,
+    );
+  }
+
+  // [text] asked of the phone as a [kind], kept here until its word comes
+  // or the ask's life is over. [sent] once it went, [notSent] if not
+  Future<String> _askPhone(
+    OwnSync own,
+    String kind,
+    String text, {
+    required String sent,
+    required String notSent,
+  }) async {
     final d = await live.open();
     final now = askClock();
     final waits = await _askMap(d, kOwnAsksMeta);
     // what the phone never answered in time waits no more
     waits.removeWhere((_, w) {
       final t = w is Map ? w['t'] : null;
-      return t is! int || now - t > kOwnAskFor.inMilliseconds || t > now;
+      final k = w is Map && w['k'] is String ? w['k'] as String : kAskAdd;
+      return t is! int || now - t > ownAskLife(k).inMilliseconds || t > now;
     });
     // the same one asked already: it is on its way
-    if (waits.values.any((w) => w is Map && w['l'] == text)) {
+    if (waits.values.any(
+      (w) => w is Map && w['l'] == text && (w['k'] ?? kAskAdd) == kind,
+    )) {
       await _askMapPut(d, kOwnAsksMeta, waits);
-      return l10n.linkedAskSent;
+      return sent;
     }
     if (waits.length >= kOwnAsksWaitMost) return l10n.linkedDoOnPhone;
-    final ask = (id: newAskId(), kind: kAskAdd, text: text, at: now);
+    final ask = (id: newAskId(), kind: kind, text: text, at: now);
     // kept before it goes, so the phone's word finds it
-    waits[ask.id] = {'l': text, 't': now};
+    waits[ask.id] = {'l': text, 't': now, if (kind != kAskAdd) 'k': kind};
     await _askMapPut(d, kOwnAsksMeta, waits);
     var went = false;
     try {
@@ -145,9 +240,9 @@ extension AppStateAsks on AppState {
     if (!went) {
       waits.remove(ask.id);
       await _askMapPut(d, kOwnAsksMeta, waits);
-      return linkSendsHeld ? l10n.linkCheckWaitLine : l10n.linkedAddOnPhone;
+      return linkSendsHeld ? l10n.linkCheckWaitLine : notSent;
     }
-    return l10n.linkedAskSent;
+    return sent;
   }
 
   // the phone's word on an ask of this device's: said once, for an ask
@@ -165,6 +260,20 @@ extension AppStateAsks on AppState {
     await _askMapPut(d, kOwnAsksMeta, waits);
     final asked = w['l'] is String ? w['l'] as String : '';
     final who = r.who ?? '';
+    final kind = w['k'] is String ? w['k'] as String : kAskAdd;
+    if (kOwnGroupAsks.contains(kind)) {
+      final g = ownGroupAskOf((id: r.id, kind: kind, text: asked, at: 1));
+      final line = switch (r.outcome) {
+        kAskOk when kind == kAskNewGroup && g?.name != null =>
+          l10n.linkedGroupMade(g!.name!),
+        // a rename or an add shows in the group itself
+        kAskOk => null,
+        kAskFull => const GroupFull().message,
+        _ => l10n.linkedDoOnPhone,
+      };
+      if (line != null) askSaid(line);
+      return true;
+    }
     final line = switch (r.outcome) {
       kAskOk when who.isNotEmpty => l10n.linkedAskAdded(who),
       kAskHave when who.isNotEmpty => l10n.appAlreadySaved(who),
@@ -191,7 +300,7 @@ extension AppStateAsks on AppState {
   Future<bool> _ownAskIn(int ident, OwnPeer from, OwnAsk ask) async {
     if (!linkedDevicesOn || linkedRole) return false;
     if (ident != kMainIdent) return false;
-    if (ask.kind != kAskAdd && ask.kind != kAskStill) return false;
+    if (!kOwnAskKinds.contains(ask.kind)) return false;
     final own = _ownSync;
     if (own == null) return false;
     // a device removed since is no device of mine: it gets no word at all
@@ -229,6 +338,7 @@ extension AppStateAsks on AppState {
       held[ask.id] = {
         'l': ask.text,
         't': ask.at,
+        if (ask.kind != kAskAdd) 'k': ask.kind,
         'dev': from.id,
         'dkey': from.key,
         'reg': from.reg,
@@ -258,6 +368,7 @@ extension AppStateAsks on AppState {
   // the add itself, and the word back. nothing opens here and nothing is
   // asked of the person at the phone
   Future<void> _ownAskGo(OwnPeer from, OwnAsk ask) async {
+    if (kOwnGroupAsks.contains(ask.kind)) return _ownGroupAskGo(from, ask);
     final out = RemoteAdd();
     try {
       await askDoor(ask.text, out, this);
@@ -270,6 +381,58 @@ extension AppStateAsks on AppState {
     // their row first, so the computer has them when it hears the word
     if (out.outcome == kAskOk || out.outcome == kAskSent) await _ownPass();
     await _ownAskSay(from, ask, out);
+  }
+
+  // a group ask: made here, on this phone's keys, as if made on its own
+  // screen; the group goes to every device first, then the word
+  Future<void> _ownGroupAskGo(OwnPeer from, OwnAsk ask) async {
+    final out = RemoteAdd();
+    try {
+      final (x, who) = await _ownGroupAskRun(ask);
+      out
+        ..outcome = x
+        ..who = who;
+    } on GroupFull {
+      out.outcome = kAskFull;
+    } catch (e) {
+      dlog('asks: a group ask failed (${e.runtimeType})');
+      out.outcome = kAskOnPhone;
+    }
+    if (out.outcome == kAskOk) await _ownPass();
+    await _ownAskSay(from, ask, out);
+  }
+
+  // what a group ask asks, checked against this phone's own: people who
+  // are contacts my devices hold and none blocked, a group of mine that
+  // runs, is no room and my devices hold. anything else is the phone's
+  Future<(String, String?)> _ownGroupAskRun(OwnAsk ask) async {
+    const phone = (kAskOnPhone, null);
+    final g = ownGroupAskOf(ask);
+    if (g == null || sessionQuiet || _asksHeld) return phone;
+    for (final m in g.members ?? const <String>[]) {
+      if (m == myId || await live.getContact(m) == null) return phone;
+      if (await blockedAnywhere(m)) return phone;
+      if (!await _ownChatKnown((id: m, group: false))) return phone;
+    }
+    if (ask.kind == kAskNewGroup) {
+      return (kAskOk, await createGroupAndAnnounce(g.name!, g.members!));
+    }
+    final id = g.group!;
+    final row = await live.getGroup(id);
+    if (row == null || groupEndOf(row) != null) return phone;
+    if ((row['is_admin'] as int? ?? 0) != 1) return phone;
+    if (!await _ownChatKnown((id: id, group: true))) return phone;
+    if (ask.kind == kAskGroupName) {
+      await renameGroupAndAnnounce(id, g.name!);
+      return (kAskOk, id);
+    }
+    final there = await live.getGroupMembers(id);
+    final add = [
+      for (final m in g.members!)
+        if (!there.contains(m)) m,
+    ];
+    if (add.isNotEmpty) await addMembersToGroup(id, add);
+    return (kAskOk, id);
   }
 
   // the word on [ask], to the device that asked and no other
@@ -303,7 +466,11 @@ extension AppStateAsks on AppState {
         continue;
       }
       final from = (id: dev, key: dkey, reg: (w['reg'] as num?)?.toInt() ?? 0);
-      final ask = (id: e.key, kind: kAskAdd, text: l, at: t);
+      final k = w['k'];
+      final kind = k is String && kOwnAskKinds.contains(k) && k != kAskStill
+          ? k
+          : kAskAdd;
+      final ask = (id: e.key, kind: kind, text: l, at: t);
       // a device removed meanwhile asks nothing, held or not
       if (!await own.asker(kMainIdent, from)) continue;
       // the decoy came back up between two of them: the rest wait again

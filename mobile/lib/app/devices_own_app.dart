@@ -1691,6 +1691,7 @@ extension AppStateOwn on AppState {
     await _ownClearOnPut(d, a['oc']);
     // my phone adds people this device asks for
     await _ownPhoneAsksPut(d, a['aq']);
+    await _ownPhoneGroupsPut(d, a['ag']);
     await _ownMarkPass(null);
     // the word often lands after the history copy's last refresh: home
     // swaps the developer row for the inbox now, not at the next start
@@ -1736,6 +1737,8 @@ extension AppStateOwn on AppState {
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
         'aq': true,
+        // and makes groups for them
+        'ag': true,
         // the phone passes on a device's words it cannot send itself
         'po': true,
         // and its pictures, stickers and files, which it looks at first
@@ -1970,6 +1973,8 @@ extension AppStateOwn on AppState {
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
         'aq': true,
+        // and makes groups for them
+        'ag': true,
         // the phone passes on a device's words it cannot send itself
         'po': true,
         // and its pictures, stickers and files, which it looks at first

@@ -10851,6 +10851,17 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'به گوشی‌تان فرستاده شد. وقتی گوشی گروه را بسازد، اینجا نشان داده می‌شود.';
+
+  @override
+  String get linkedChangeAskSent => 'به گوشی‌تان فرستاده شد. وقتی گوشی تغییر را انجام دهد، اینجا نشان داده می‌شود.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name حالا در گروه‌های شماست.';
+  }
+
+  @override
   String get tipsTitle => 'حمایت از Kryfo';
 
   @override

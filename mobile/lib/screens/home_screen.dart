@@ -2943,7 +2943,8 @@ class _GroupsHead extends StatelessWidget {
               icon: Icons.add_rounded,
               label: l10n.homeNew,
               color: HaloColors.amber,
-              onTap: linkedRole ? onPhone : onNewGroup,
+              // a linked device's phone makes groups for it, once it said so
+              onTap: () => groupsHere ? onNewGroup() : onPhone(),
             ),
           ],
         ),
