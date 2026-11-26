@@ -13,7 +13,10 @@ package main
 import (
 	"context"
 	"fmt"
+	"net"
+	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -105,4 +108,153 @@ func TestRotationCosts(t *testing.T) {
 	rotRound(t, "D after 5 min idle", onion, names, 8)
 	time.Sleep(6 * time.Minute)
 	rotRound(t, "E after 11.5 min (past MaxCircuitDirtiness)", onion, names, 8)
+}
+
+// the rotation's rate on a real tor (the merge gate): 1000
+// contacts past the cap are about 130 rotated units, visited at 0.75 a
+// second for both stores, so 1.5 new onion circuits a second, each under a
+// socks name of its own, while ~200 live sockets stay open. this test's own
+// onion stands in for our relays (its service side builds circuits too,
+// through the same guard: worse than a phone has it). ROT_MIN minutes, 30 by
+// default. pass: under 5 % of visits fail, their p90 under 15 s, and the
+// live streams live through it
+//
+//	ROT_MIN=30 go test -tags torconf -run TestRotationRateOnRealTor -v -timeout 60m .
+func TestRotationRateOnRealTor(t *testing.T) {
+	mins := 30
+	if v := os.Getenv("ROT_MIN"); v != "" {
+		mins, _ = strconv.Atoi(v)
+	}
+	setNetInfo(netInfo{On: true, Validated: true, Kind: "wifi", Net: 7})
+	addr := startListener(t.TempDir())
+	if strings.HasPrefix(addr, "error:") {
+		t.Fatalf("start: %s", addr)
+	}
+	if pct, took := waitBoot(4 * time.Minute); pct < 100 {
+		t.Skipf("tor only reached %d%% here", pct)
+	} else {
+		t.Logf("cold start: 100%% in %s", took.Round(time.Millisecond))
+	}
+	onion := addr + ":80"
+	for up := time.Now(); time.Since(up) < 5*time.Minute; time.Sleep(5 * time.Second) {
+		if _, err := rotProbe("warm", onion, 60*time.Second); err == nil {
+			break
+		}
+	}
+	dial := func(name string, limit time.Duration) (net.Conn, time.Duration, error) {
+		d, err := proxy.SOCKS5("tcp", fmt.Sprintf("127.0.0.1:%d", socksPin()), &proxy.Auth{User: name, Password: name}, nil)
+		if err != nil {
+			return nil, 0, err
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), limit)
+		defer cancel()
+		t0 := time.Now()
+		c, err := d.(proxy.ContextDialer).DialContext(ctx, "tcp", onion)
+		return c, time.Since(t0), err
+	}
+	// the live set: 100 units on 2 stores, opened 8 at a time as the tor line does
+	var live []net.Conn
+	var lmu sync.Mutex
+	sem := make(chan struct{}, 8)
+	var wg sync.WaitGroup
+	for i := 0; i < 200; i++ {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(i int) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			c, _, err := dial(fmt.Sprintf("live%d-%d", i, time.Now().UnixNano()), 60*time.Second)
+			if err == nil {
+				lmu.Lock()
+				live = append(live, c)
+				lmu.Unlock()
+			}
+		}(i)
+	}
+	wg.Wait()
+	t.Logf("live set: %d of 200 streams open", len(live))
+	defer func() {
+		for _, c := range live {
+			c.Close()
+		}
+	}()
+	// a live stream the far end closed reads EOF at once
+	alive := func() int {
+		n := 0
+		lmu.Lock()
+		defer lmu.Unlock()
+		for _, c := range live {
+			c.SetReadDeadline(time.Now().Add(10 * time.Millisecond))
+			if _, err := c.Read(make([]byte, 1)); err != nil {
+				if ne, ok := err.(net.Error); ok && ne.Timeout() {
+					n++
+				}
+			}
+		}
+		return n
+	}
+	var mu sync.Mutex
+	var took []time.Duration
+	fails, all := 0, 0
+	minute := func(label string) {
+		mu.Lock()
+		s := append([]time.Duration(nil), took...)
+		f, a := fails, all
+		took, fails, all = nil, 0, 0
+		mu.Unlock()
+		sort.Slice(s, func(i, j int) bool { return s[i] < s[j] })
+		q := func(p float64) time.Duration {
+			if len(s) == 0 {
+				return 0
+			}
+			return s[int(p*float64(len(s)-1))].Round(10 * time.Millisecond)
+		}
+		t.Logf("%s: %d visits, %d failed, p50 %s p90 %s max %s; live streams alive %d", label, a, f, q(0.5), q(0.9), q(1), alive())
+	}
+	end := time.Now().Add(time.Duration(mins) * time.Minute)
+	tick := time.NewTicker(time.Second * 2 / 3)
+	defer tick.Stop()
+	next := time.Now().Add(time.Minute)
+	var totalFail, totalAll int
+	var allTook []time.Duration
+	m := 0
+	for time.Now().Before(end) {
+		<-tick.C
+		go func() {
+			c, d, err := dial(fmt.Sprintf("v-%d", time.Now().UnixNano()), 45*time.Second)
+			mu.Lock()
+			all++
+			totalAll++
+			if err != nil {
+				fails++
+				totalFail++
+			} else {
+				took = append(took, d)
+				allTook = append(allTook, d)
+			}
+			mu.Unlock()
+			if c != nil {
+				// the visit's read, then the socket closes
+				time.Sleep(3 * time.Second)
+				c.Close()
+			}
+		}()
+		if time.Now().After(next) {
+			m++
+			minute(fmt.Sprintf("min %d", m))
+			next = next.Add(time.Minute)
+		}
+	}
+	time.Sleep(50 * time.Second)
+	minute("tail")
+	sort.Slice(allTook, func(i, j int) bool { return allTook[i] < allTook[j] })
+	p90 := time.Duration(0)
+	if len(allTook) > 0 {
+		p90 = allTook[int(0.9*float64(len(allTook)-1))]
+	}
+	a := alive()
+	t.Logf("all: %d visits, %d failed (%.1f %%), p90 %s; live streams alive at the end %d of %d", totalAll, totalFail, 100*float64(totalFail)/float64(max(totalAll, 1)), p90.Round(10*time.Millisecond), a, len(live))
+	if float64(totalFail) > 0.05*float64(totalAll) || p90 > 15*time.Second || a < len(live)*95/100 {
+		t.Fatal("the rotation's rate does not hold on this tor")
+	}
 }
