@@ -79,6 +79,9 @@ List<PublicHandle> parsePeople(String body) {
   }
 }
 
+/// the registry's search, stood in by a test (find by @name pictures)
+Future<String> Function(String url, String body)? peoplePostForTest;
+
 /// what went wrong, so the screen can say it plainly
 enum PeopleError { none, offline, busy, unreachable }
 

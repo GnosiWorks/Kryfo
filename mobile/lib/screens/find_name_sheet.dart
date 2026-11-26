@@ -42,14 +42,15 @@ class _FindNameSheetState extends State<FindNameSheet>
   bool _torUp = appState.registryReady;
   bool _adding = false;
   String? _why;
-  late final _shake = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 380),
-  );
+  late final AnimationController _shake;
 
   @override
   void initState() {
     super.initState();
+    _shake = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 380),
+    );
     _ctrl.addListener(_changed);
     _focus.addListener(_repaint);
     appState.addListener(_torMoved);
@@ -142,9 +143,12 @@ class _FindNameSheetState extends State<FindNameSheet>
   Widget _line(String text, {Key? key}) => Padding(
     key: key,
     padding: const EdgeInsets.fromLTRB(4, 14, 4, 0),
-    child: Text(
-      text,
-      style: HaloType.sans(size: 13.5, color: HaloColors.text, height: 1.4),
+    child: SizedBox(
+      width: double.infinity,
+      child: Text(
+        text,
+        style: HaloType.sans(size: 13.5, color: HaloColors.text, height: 1.4),
+      ),
     ),
   );
 

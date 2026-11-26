@@ -12,6 +12,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:kryfo/find_name.dart';
+import 'package:kryfo/handle_search.dart' show peoplePostForTest;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
@@ -215,6 +216,7 @@ void main() {
     if (!on) return;
     await loadAppFonts();
     await _icons();
+    WidgetsApp.debugAllowBannerOverride = false;
     Directory('test/mock').createSync(recursive: true);
   });
 
@@ -263,9 +265,8 @@ void main() {
               });
               // the search's canned answer, per case
               final q = c.text.replaceAll('@', '');
-              File(
-                '${docs.path}/people_fixture.json',
-              ).writeAsStringSync(_search(q, c.busy));
+              peoplePostForTest = (url, body) async => _search(q, c.busy);
+              addTearDown(() => peoplePostForTest = null);
               handleFetchForTest = (url) async => _exact(url, c.busy);
               nameIdOfForTest = (pub) => pub == _pub ? _words : 'no-such-id';
               addTearDown(() {

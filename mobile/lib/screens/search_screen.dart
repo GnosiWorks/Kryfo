@@ -298,6 +298,8 @@ class _SearchScreenState extends State<SearchScreen> {
   // a release build has only the tor request. a quiet session asks as the
   // everyday one does (kDecoyLooksUp), or answers as adding by handle does
   Future<String> _peoplePost(String url, String body) async {
+    final stood = peoplePostForTest;
+    if (stood != null) return stood(url, body);
     if (sessionQuiet && !kDecoyLooksUp) {
       return unreachedLater(kRegistryNotReached);
     }
