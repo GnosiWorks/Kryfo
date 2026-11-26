@@ -1165,7 +1165,7 @@ class _HomeHead extends StatelessWidget {
                     ),
                     child: TorHalo(label: true),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 10),
                   Row(mainAxisSize: MainAxisSize.min, children: buttons),
                 ],
               ),
