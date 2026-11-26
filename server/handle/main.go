@@ -1336,6 +1336,24 @@ func (s *store) search(q string) []hit {
 	return out
 }
 
+// the card of one handle, listed or not, or nil. an unlisted one shows only
+// what its page shows without a bio: the handle and the key's print
+func (s *store) exact(h string) *hit {
+	e, ok := s.get(h)
+	if !ok {
+		return nil
+	}
+	c := hit{Handle: h, Verified: true, FP: fingerprint(e.Pubkey)}
+	if e.Listed {
+		bio := []rune(e.Bio)
+		if len(bio) > bioInSearch {
+			bio = append(bio[:bioInSearch], '…')
+		}
+		c.Name, c.Bio = e.Name, string(bio)
+	}
+	return &c
+}
+
 // a token bucket for the whole service: rate a second, up to burst at once
 type limiter struct {
 	mu     sync.Mutex
@@ -1373,15 +1391,26 @@ func searchHandler(st *store, lim *limiter) http.HandlerFunc {
 			refuseCode(w, http.StatusMethodNotAllowed, "post the question in the body")
 			return
 		}
+		// exact: one whole handle, found listed or not. it is a lookup of a
+		// name the asker already has, as the handle's page is, never a browse
 		var body struct {
-			Q string `json:"q"`
+			Q     string  `json:"q"`
+			Exact *string `json:"exact"`
 		}
 		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<10)).Decode(&body) != nil {
 			refuseCode(w, http.StatusBadRequest, "bad request")
 			return
 		}
 		q, ok := searchQuery(body.Q)
-		if !ok {
+		exact := ""
+		if body.Exact != nil {
+			exact = strings.TrimPrefix(strings.ToLower(strings.TrimSpace(*body.Exact)), "@")
+			if !handleOK.MatchString(exact) {
+				refuseCode(w, http.StatusBadRequest, "exact takes one handle")
+				return
+			}
+		}
+		if !ok && (exact == "" || strings.TrimSpace(body.Q) != "") {
 			refuseCode(w, http.StatusBadRequest, "at least three letters or digits, nothing else")
 			return
 		}
@@ -1389,6 +1418,13 @@ func searchHandler(st *store, lim *limiter) http.HandlerFunc {
 			refuseCode(w, http.StatusTooManyRequests, "slow down")
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"results": st.search(q)})
+		out := map[string]any{"results": []hit{}}
+		if ok {
+			out["results"] = st.search(q)
+		}
+		if exact != "" {
+			out["exact"] = st.exact(exact)
+		}
+		writeJSON(w, http.StatusOK, out)
 	}
 }
