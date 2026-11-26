@@ -1,19 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// find by @name (0.6.4, a mockup for now): its own row on the add sheet, and
-// people as you type in search with the exact @name on top. the exact one is
-// a lookup of that one name, never a browse of names that are not listed
+// find by @name: its own row on the add sheet, and people in search once the
+// typing rests, the exact @name on top. the exact one is a lookup of that one
+// name, never a browse of names that are not listed. it goes in the search's
+// body; a registry that does not answer it yet is asked the old way, by url
 import 'dart:convert';
 
 import 'handle_lookup.dart' show inviteFromRegistryJson, kHandleRegistry;
 import 'handle_search.dart';
-
-/// off: today's look and today's asks. on: the add sheet's own row and
-/// people as you type. stays off until picked
-bool findNameNew = false;
-
-/// with [findNameNew]: under All a plain word asks for people too, not only
-/// @name. off: plain words wait for the tap, as today, and People asks
-bool findNameOnWords = true;
 
 /// the pause after the last key before anything is asked
 const kFindNameWait = Duration(milliseconds: 400);
@@ -63,8 +56,69 @@ PublicHandle? exactFromRegistryJson(
   }
 }
 
-/// one exact lookup. no one by that name: who null, error none
+/// a registry card as a person, or null when it is not a card for [name]
+PublicHandle? cardOf(Object? e, String name) {
+  if (e is! Map || e['handle'] != name || !_nameRe.hasMatch(name)) return null;
+  final cards = parsePeople(
+    jsonEncode({
+      'results': [e],
+    }),
+  );
+  return cards.isEmpty ? null : cards.first;
+}
+
+/// the exact part of a search answer: answered false when the registry
+/// does not know the field yet
+({bool answered, PublicHandle? who}) exactOf(String body, String name) {
+  try {
+    final j = jsonDecode(body);
+    if (j is! Map || !j.containsKey('exact')) {
+      return (answered: false, who: null);
+    }
+    return (answered: true, who: cardOf(j['exact'], name));
+  } catch (_) {
+    return (answered: false, who: null);
+  }
+}
+
+PeopleError _errorOf(String body) => body.contains('status 429')
+    ? PeopleError.busy
+    : body.contains('tor')
+    ? PeopleError.offline
+    : PeopleError.unreachable;
+
+/// one exact lookup, in the search's body. a registry that refuses the field
+/// (status 400) is asked by url instead. no one by that name: who null
 Future<({PublicHandle? who, PeopleError error})> lookupExact(
+  String name, {
+  required Future<String> Function(String url, String body) post,
+  required Future<String> Function(String url) fetch,
+  String Function(String pub)? idOf,
+  String? Function(String invite)? v4FaceOf,
+}) async {
+  final h = exactName(name);
+  if (h == null) return (who: null, error: PeopleError.none);
+  final String body;
+  try {
+    body = await post(
+      '$kHandleRegistry/handle/search',
+      jsonEncode({'exact': h}),
+    );
+  } catch (_) {
+    return (who: null, error: PeopleError.unreachable);
+  }
+  if (body.startsWith('error:') && !body.contains('status 400')) {
+    return (who: null, error: _errorOf(body));
+  }
+  final e = body.startsWith('error:')
+      ? (answered: false, who: null)
+      : exactOf(body, h);
+  if (e.answered) return (who: e.who, error: PeopleError.none);
+  return exactByUrl(h, fetch, idOf: idOf, v4FaceOf: v4FaceOf);
+}
+
+/// the old exact lookup, by url: for a registry without the exact field
+Future<({PublicHandle? who, PeopleError error})> exactByUrl(
   String name,
   Future<String> Function(String url) fetch, {
   String Function(String pub)? idOf,
@@ -82,14 +136,7 @@ Future<({PublicHandle? who, PeopleError error})> lookupExact(
     if (body.contains('status 404')) {
       return (who: null, error: PeopleError.none);
     }
-    return (
-      who: null,
-      error: body.contains('status 429')
-          ? PeopleError.busy
-          : body.contains('tor')
-          ? PeopleError.offline
-          : PeopleError.unreachable,
-    );
+    return (who: null, error: _errorOf(body));
   }
   return (
     who: exactFromRegistryJson(body, h, idOf: idOf, v4FaceOf: v4FaceOf),

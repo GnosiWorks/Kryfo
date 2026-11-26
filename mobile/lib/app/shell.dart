@@ -308,14 +308,13 @@ class _AddSheetState extends State<_AddSheet>
               ),
             ],
             // find by @name: its own row, the one exact lookup of a name
-            if (findNameNew)
-              _ShareRow(
-                key: const ValueKey('findNameRow'),
-                icon: Icons.alternate_email_rounded,
-                title: l10n.findNameRow,
-                hint: l10n.findNameRowLine,
-                onTap: () => Navigator.pop(sheetCtx, 'find'),
-              ),
+            _ShareRow(
+              key: const ValueKey('findNameRow'),
+              icon: Icons.alternate_email_rounded,
+              title: l10n.findNameRow,
+              hint: l10n.findNameRowLine,
+              onTap: () => Navigator.pop(sheetCtx, 'find'),
+            ),
             const SizedBox(height: 14),
             AnimatedBuilder(
               animation: _shake,

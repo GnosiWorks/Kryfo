@@ -23,7 +23,6 @@ import '../main.dart' hide live;
 import '../widgets/sealed_picture.dart';
 import 'group_info_screen.dart' show endedLine;
 import '../polls.dart';
-import '../quiet_wait.dart';
 import '../rooms.dart';
 import '../search.dart';
 import '../text_fold.dart';
@@ -231,21 +230,17 @@ class _SearchScreenState extends State<SearchScreen> {
     _peopleWait?.cancel();
     final t = _ctrl.text;
     if (_asksAlone(t) && peopleQuery(t) != null) {
-      _peopleWait = Timer(
-        findNameNew ? kFindNameWait : const Duration(milliseconds: 600),
-        _askPeople,
-      );
+      _peopleWait = Timer(kFindNameWait, _askPeople);
     }
     setState(() {});
   }
 
-  // people asked once the typing rests, without a tap: on @ as today, and
-  // with find by @name on any word too (findNameOnWords) and under People
+  // people asked once the typing rests, without a tap: on @, and anything
+  // typed under People. a plain word under All waits for the tap: it may be
+  // meant for the chats alone
   bool _asksAlone(String t) {
-    if (!findNameNew) return looksLikePerson(t);
     if (_kind == SearchKind.people) return true;
-    if (_kind != SearchKind.all) return false;
-    return looksLikePerson(t) || findNameOnWords;
+    return _kind == SearchKind.all && looksLikePerson(t);
   }
 
   Future<void> _askPeople() async {
@@ -273,18 +268,17 @@ class _SearchScreenState extends State<SearchScreen> {
       _peopleBusy = true;
       _peopleSlow = false;
     });
-    // find by @name: the exact name beside the listed ones, so a name that
-    // is not listed is found when typed in full. never a browse of those
-    final ex = findNameNew ? exactName(_ctrl.text) : null;
-    final both = await Future.wait<Object?>([
-      searchPeople(q, _peoplePost),
-      if (ex != null) lookupNameExact(ex),
-    ]);
+    // the exact name beside the listed ones, so a name that is not listed
+    // is found when typed in full. never a browse of those
+    final ex = exactName(_ctrl.text);
+    final r = await searchPeople(q, _peoplePost, exact: ex);
     if (!mounted || _peopleAsked != q) return;
-    final r = both[0] as ({List<PublicHandle> people, PeopleError error});
-    final exact = both.length > 1
-        ? (both[1] as ({PublicHandle? who, PeopleError error})).who
-        : null;
+    var exact = r.exact;
+    // a registry without the exact field yet: the old lookup by url
+    if (ex != null && !r.exactAnswered && r.error == PeopleError.none) {
+      exact = (await nameExactByUrl(ex)).who;
+      if (!mounted || _peopleAsked != q) return;
+    }
     _peopleSlowTimer?.cancel();
     setState(() {
       _peopleBusy = false;
@@ -298,12 +292,7 @@ class _SearchScreenState extends State<SearchScreen> {
   // a release build has only the tor request. a quiet session asks as the
   // everyday one does (kDecoyLooksUp), or answers as adding by handle does
   Future<String> _peoplePost(String url, String body) async {
-    final stood = peoplePostForTest;
-    if (stood != null) return stood(url, body);
-    if (sessionQuiet && !kDecoyLooksUp) {
-      return unreachedLater(kRegistryNotReached);
-    }
-    if (kDebugMode) {
+    if (kDebugMode && peoplePostForTest == null && !sessionQuiet) {
       final dir = await getApplicationDocumentsDirectory();
       final f = File('${dir.path}/people_fixture.json');
       if (await f.exists()) {
@@ -313,9 +302,7 @@ class _SearchScreenState extends State<SearchScreen> {
     }
     // the decoy on a lane of its own, never the everyday one's circuits;
     // each everyday search on a circuit of its own
-    return sessionQuiet
-        ? engine.decoyTorPost(url, body)
-        : engine.searchPost(url, body);
+    return registryPost(url, body);
   }
 
   void _openPerson(PublicHandle p) {
@@ -543,7 +530,6 @@ class _SearchScreenState extends State<SearchScreen> {
         ? peopleQuery(q)
         : null;
     final short =
-        findNameNew &&
         pq == null &&
         (looksLikePerson(q) || _shown == SearchKind.people) &&
         tooShortToAsk(q);
@@ -981,7 +967,7 @@ class _SearchFiltersState extends State<SearchFilters> {
     final kind = widget.kind;
     final items = [
       (SearchKind.all, l10n.searchFilterAll),
-      if (findNameNew) (SearchKind.people, l10n.searchPeople),
+      (SearchKind.people, l10n.searchPeople),
       (SearchKind.photos, l10n.searchFilterPhotos),
       (SearchKind.videos, l10n.searchFilterVideos),
       (SearchKind.files, l10n.searchFilterFiles),
@@ -1426,8 +1412,8 @@ class _People extends StatelessWidget {
             child: inner,
           ),
         ),
-        // find by @name says tor only where it is tor: fast asks straight
-        if (!findNameNew || appState.sendMode == 'private')
+        // tor only where it is tor: fast asks the registry straight
+        if (appState.sendMode == 'private')
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
             child: Text(
