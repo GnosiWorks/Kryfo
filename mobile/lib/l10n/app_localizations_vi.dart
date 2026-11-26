@@ -2809,7 +2809,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get handleAlreadyTaken => 'Đã có người dùng';
 
   @override
-  String get handleNameRule => 'Từ 3 đến 20 ký tự: a-z, 0-9 hoặc _';
+  String get handleNameRule => 'Từ 5 đến 20 ký tự: a-z, 0-9 hoặc _';
 
   @override
   String get handleWhatAHandleDoes => 'Tên người dùng để làm gì';
@@ -8277,10 +8277,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Dùng được trong Kryfo cho Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo chặn chụp màn hình và quay màn hình cuộc trò chuyện này trên cả hai điện thoại, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của nhau. Nó không chặn được các ứng dụng được phép đọc màn hình, hay điện thoại hoặc ứng dụng đã bị sửa để lách qua.';
+  String get chatShotsBothPhones => 'Kryfo chặn chụp màn hình và quay màn hình cuộc trò chuyện này trên cả hai điện thoại, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của nhau.';
 
   @override
-  String get chatShotsBlocksBoth => 'Chặn chụp màn hình và quay màn hình trên cả hai điện thoại, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của nhau. Nó không chặn được các ứng dụng được phép đọc màn hình, hay điện thoại hoặc ứng dụng đã bị sửa để lách qua.';
+  String get chatShotsBlocksBoth => 'Chặn chụp màn hình và quay màn hình trên cả hai điện thoại, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của nhau.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo chặn chụp màn hình trong cuộc trò chuyện này';
@@ -8333,7 +8333,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo chặn chụp màn hình và quay màn hình phòng này trên mọi điện thoại trong đó, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của người khác. Nó không chặn được các ứng dụng được phép đọc màn hình, hay điện thoại hoặc ứng dụng đã bị sửa để lách qua.';
+  String get roomShotsBlocked => 'Kryfo chặn chụp màn hình và quay màn hình phòng này trên mọi điện thoại trong đó, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của người khác.';
 
   @override
   String get roomShotsBlockedDesk => 'Không thể sao chép, chuyển tiếp hoặc lưu tin nhắn của nhau trong phòng này. Kryfo cho Android còn chặn chụp màn hình và quay màn hình.';
@@ -9085,9 +9085,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lockStateUnlockPlain => 'Mở khóa';
 
   @override
-  String get iconSheetOthers => 'Các ứng dụng trên điện thoại vẫn có thể thấy Kryfo đã được cài đặt, và các hộp thoại, lời nhắc của chính Android có thể hiện tên của nó.';
-
-  @override
   String get iconSheetSaves => 'Khi đang dùng biểu tượng đơn giản, ảnh, video và tệp mới được lưu với tên bình thường vào các thư mục quen thuộc của điện thoại. Những gì đã lưu trước đó vẫn ở nguyên chỗ cũ.';
 
   @override
@@ -9295,7 +9292,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fileDayLimit => 'Hôm nay bạn đã gửi nhiều tệp lớn. Hãy thử lại vào ngày mai.';
 
   @override
-  String get groupShotsBlocksAll => 'Chặn chụp màn hình và quay màn hình trên mọi điện thoại trong nhóm này, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của nhau. Nó không chặn được các ứng dụng được phép đọc màn hình, hay điện thoại hoặc ứng dụng đã bị sửa để lách qua.';
+  String get groupShotsBlocksAll => 'Chặn chụp màn hình và quay màn hình trên mọi điện thoại trong nhóm này, cũng như sao chép, chuyển tiếp hoặc lưu tin nhắn của nhau.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Tắt việc sao chép, chuyển tiếp và lưu tin nhắn của nhau ở đây. Kryfo cho Android còn chặn chụp màn hình và quay màn hình.';
@@ -9498,7 +9495,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Khi ứng dụng của danh bạ bạn nhận được thay đổi, thiết bị sẽ không nhận tin nhắn mới và không gửi được dưới tên bạn. Nó tự xóa các cuộc trò chuyện của bạn vào lần trực tuyến tới. Thiết bị đã bị ai đó can thiệp có thể giữ lại những gì nó đã có.';
+  String get devicesRemoveLine => 'Khi ứng dụng của danh bạ bạn nhận được thay đổi, thiết bị sẽ không nhận tin nhắn mới và không gửi được dưới tên bạn. Nó tự xóa các cuộc trò chuyện của bạn vào lần trực tuyến tới.';
 
   @override
   String get devicesRemove => 'Gỡ bỏ';
@@ -13031,4 +13028,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Không thể bắt đầu cập nhật. Hãy thử lại sau giây lát.';
+
+  @override
+  String get findNameRow => 'Tìm theo @name';
+
+  @override
+  String get findNameRowLine => 'Tìm ai đó bằng tên công khai';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Nhập ít nhất 3 chữ cái hoặc chữ số';
 }

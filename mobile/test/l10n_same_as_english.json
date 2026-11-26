@@ -3,7 +3,8 @@
   "notesExportMarkdown",
   "gifPoweredBy",
   "voiceSpeedLabel",
-  "handleHintName"
+  "handleHintName",
+  "findNameHint"
  ],
  "ar": [
   "appTor",
@@ -19,14 +20,16 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "bn": [
   "notesExportMarkdown",
   "gifPoweredBy",
   "serversMs",
   "voiceSpeedLabel",
-  "handleHintName"
+  "handleHintName",
+  "findNameHint"
  ],
  "de": [
   "sharedTabLinks",
@@ -134,7 +137,8 @@
   "fmtCodeLabel",
   "languageNameUr",
   "photoQualityOriginal",
-  "photoQualityStandard"
+  "photoQualityStandard",
+  "findNameHint"
  ],
  "es": [
   "a11yVideoOn",
@@ -235,7 +239,8 @@
   "fmtSpoiler",
   "languageNameUr",
   "shareDeskTotal",
-  "photoQualityOriginal"
+  "photoQualityOriginal",
+  "findNameHint"
  ],
  "fa": [
   "appTor",
@@ -251,7 +256,8 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "fr": [
   "a11yPhotoOn",
@@ -343,7 +349,8 @@
   "fmtCodeLabel",
   "languageNameBn",
   "shareDeskTotal",
-  "photoQualityStandard"
+  "photoQualityStandard",
+  "findNameHint"
  ],
  "hi": [
   "appTor",
@@ -375,7 +382,8 @@
   "transportMb",
   "videoBubbleKb",
   "videoBubbleMb",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "id": [
   "sharedTabMedia",
@@ -456,7 +464,8 @@
   "filesTypeVideo",
   "plusFile",
   "fmtSpoiler",
-  "shareDeskTotal"
+  "shareDeskTotal",
+  "findNameHint"
  ],
  "it": [
   "sharedTabMedia",
@@ -559,27 +568,31 @@
   "fmtSpoiler",
   "fmtLink",
   "languageNameUr",
-  "photoQualityStandard"
+  "photoQualityStandard",
+  "findNameHint"
  ],
  "ja": [
   "gifPoweredBy",
   "handleHintName",
   "notesExportMarkdown",
   "serversMs",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "ko": [
   "gifPoweredBy",
   "handleHintName",
   "notesExportMarkdown",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "my": [
   "notesExportMarkdown",
   "gifPoweredBy",
   "serversMs",
   "voiceSpeedLabel",
-  "handleHintName"
+  "handleHintName",
+  "findNameHint"
  ],
  "pl": [
   "albumQuoted",
@@ -606,7 +619,8 @@
   "fmtSpoiler",
   "fmtLink",
   "languageNameUr",
-  "photoQualityStandard"
+  "photoQualityStandard",
+  "findNameHint"
  ],
  "pt": [
   "sharedTabLinks",
@@ -696,7 +710,8 @@
   "languageNameBn",
   "languageNameUr",
   "shareDeskTotal",
-  "photoQualityOriginal"
+  "photoQualityOriginal",
+  "findNameHint"
  ],
  "ru": [
   "appTor",
@@ -717,7 +732,8 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "tr": [
   "a11yVideoOn",
@@ -766,7 +782,8 @@
   "videoBubbleVideo",
   "voiceSpeedLabel",
   "traySpoiler",
-  "fmtSpoiler"
+  "fmtSpoiler",
+  "findNameHint"
  ],
  "uk": [
   "appTor",
@@ -787,14 +804,16 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "ur": [
   "notesExportMarkdown",
   "gifPoweredBy",
   "serversMs",
   "voiceSpeedLabel",
-  "handleHintName"
+  "handleHintName",
+  "findNameHint"
  ],
  "vi": [
   "a11yVideoOn",
@@ -854,7 +873,8 @@
   "videoBubbleKb",
   "videoBubbleMb",
   "videoBubbleVideo",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "zh": [
   "appTor",
@@ -883,7 +903,8 @@
   "voiceSpeedLabel",
   "mediaBubblesB",
   "mediaBubblesKb",
-  "mediaBubblesMb"
+  "mediaBubblesMb",
+  "findNameHint"
  ],
  "zh_Hant": [
   "appTor",
@@ -916,6 +937,7 @@
   "transportMb",
   "videoBubbleKb",
   "videoBubbleMb",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ]
 }

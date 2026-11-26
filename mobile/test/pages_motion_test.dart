@@ -138,7 +138,7 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const HandleScreen()));
       await rest(t);
-      await t.enterText(find.byType(TextField).first, 'wren');
+      await t.enterText(find.byType(TextField).first, 'wrens');
       await t.pump();
       await t.pump(const Duration(seconds: 2));
       expect(find.text(l10n.handleChecking), findsOneWidget);
@@ -153,7 +153,7 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const HandleScreen()));
       await rest(t);
-      await t.enterText(find.byType(TextField).first, 'wren');
+      await t.enterText(find.byType(TextField).first, 'wrens');
       await t.pump();
       await t.pump(const Duration(milliseconds: 60));
       expect(find.text(l10n.handleChecking), findsOneWidget);
@@ -201,7 +201,7 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const HandleScreen(), still: true));
       await t.pump();
-      await t.enterText(find.byType(TextField).first, 'wren');
+      await t.enterText(find.byType(TextField).first, 'wrens');
       await t.pump();
       await t.pump(const Duration(milliseconds: 600));
       await t.pump();

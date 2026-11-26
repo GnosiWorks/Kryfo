@@ -2809,7 +2809,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get handleAlreadyTaken => 'Sudah dipakai';
 
   @override
-  String get handleNameRule => '3 sampai 20 karakter: a-z, 0-9 atau _';
+  String get handleNameRule => '5 sampai 20 karakter: a-z, 0-9 atau _';
 
   @override
   String get handleWhatAHandleDoes => 'Guna nama pengguna';
@@ -8277,10 +8277,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Tersedia di Kryfo untuk Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo memblokir tangkapan layar dan rekaman layar obrolan ini di kedua ponsel, juga menyalin, meneruskan, atau menyimpan pesan satu sama lain. Ini tidak bisa mencegah aplikasi yang diizinkan membaca layar, atau ponsel maupun aplikasi yang diubah untuk mengakalinya.';
+  String get chatShotsBothPhones => 'Kryfo memblokir tangkapan layar dan rekaman layar obrolan ini di kedua ponsel, juga menyalin, meneruskan, atau menyimpan pesan satu sama lain.';
 
   @override
-  String get chatShotsBlocksBoth => 'Memblokir tangkapan layar dan rekaman layar di kedua ponsel, juga menyalin, meneruskan, atau menyimpan pesan satu sama lain. Ini tidak bisa mencegah aplikasi yang diizinkan membaca layar, atau ponsel maupun aplikasi yang diubah untuk mengakalinya.';
+  String get chatShotsBlocksBoth => 'Memblokir tangkapan layar dan rekaman layar di kedua ponsel, juga menyalin, meneruskan, atau menyimpan pesan satu sama lain.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo memblokir tangkapan layar di obrolan ini';
@@ -8333,7 +8333,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo memblokir tangkapan layar dan rekaman layar ruang ini di setiap ponsel di dalamnya, juga menyalin, meneruskan, atau menyimpan pesan orang lain. Ini tidak bisa mencegah aplikasi yang diizinkan membaca layar, atau ponsel maupun aplikasi yang diubah untuk mengakalinya.';
+  String get roomShotsBlocked => 'Kryfo memblokir tangkapan layar dan rekaman layar ruang ini di setiap ponsel di dalamnya, juga menyalin, meneruskan, atau menyimpan pesan orang lain.';
 
   @override
   String get roomShotsBlockedDesk => 'Menyalin, meneruskan, dan menyimpan pesan satu sama lain mati di ruang ini. Kryfo untuk Android juga memblokir tangkapan layar dan rekaman layar.';
@@ -9085,9 +9085,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get lockStateUnlockPlain => 'Buka kunci';
 
   @override
-  String get iconSheetOthers => 'Aplikasi di ponselmu tetap bisa melihat bahwa Kryfo terpasang, dan dialog serta permintaan Android sendiri bisa menampilkan namanya.';
-
-  @override
   String get iconSheetSaves => 'Selama ikon polos aktif, foto, video, dan file baru disimpan dengan nama biasa di folder ponselmu yang biasa. Yang sudah tersimpan tetap di tempatnya.';
 
   @override
@@ -9295,7 +9292,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get fileDayLimit => 'Hari ini kamu sudah mengirim banyak file besar. Coba lagi besok.';
 
   @override
-  String get groupShotsBlocksAll => 'Memblokir tangkapan layar dan rekaman layar di setiap ponsel dalam grup ini, juga menyalin, meneruskan, atau menyimpan pesan satu sama lain. Ini tidak bisa mencegah aplikasi yang diizinkan membaca layar, atau ponsel maupun aplikasi yang diubah untuk mengakalinya.';
+  String get groupShotsBlocksAll => 'Memblokir tangkapan layar dan rekaman layar di setiap ponsel dalam grup ini, juga menyalin, meneruskan, atau menyimpan pesan satu sama lain.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Mematikan menyalin, meneruskan, dan menyimpan pesan satu sama lain di sini. Kryfo untuk Android juga memblokir tangkapan layar dan rekaman layar.';
@@ -9498,7 +9495,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Begitu aplikasi kontakmu menerima perubahannya, perangkat itu berhenti menerima pesan baru dan tidak bisa mengirim atas namamu. Obrolanmu terhapus darinya saat ia online lagi. Perangkat yang sudah diutak-atik orang bisa menyimpan apa yang sudah ada di dalamnya.';
+  String get devicesRemoveLine => 'Begitu aplikasi kontakmu menerima perubahannya, perangkat itu berhenti menerima pesan baru dan tidak bisa mengirim atas namamu. Obrolanmu terhapus darinya saat ia online lagi.';
 
   @override
   String get devicesRemove => 'Hapus';
@@ -13031,4 +13028,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi.';
+
+  @override
+  String get findNameRow => 'Cari lewat @name';
+
+  @override
+  String get findNameRowLine => 'Cari seseorang lewat nama publiknya';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Ketik minimal 3 huruf atau angka';
 }

@@ -2833,7 +2833,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get handleAlreadyTaken => 'Schon vergeben';
 
   @override
-  String get handleNameRule => '3 bis 20 Zeichen: a-z, 0-9 oder _';
+  String get handleNameRule => '5 bis 20 Zeichen: a-z, 0-9 oder _';
 
   @override
   String get handleWhatAHandleDoes => 'Was ein Benutzername bewirkt';
@@ -8327,10 +8327,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Verfügbar in Kryfo für Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo blockiert Screenshots und Bildschirmaufnahmen dieses Chats auf beiden Handys und das Kopieren, Weiterleiten oder Speichern der Nachrichten des anderen. Gegen Apps, die den Bildschirm lesen dürfen, oder ein Handy oder eine App, die verändert wurden, um es zu umgehen, hilft es nicht.';
+  String get chatShotsBothPhones => 'Kryfo blockiert Screenshots und Bildschirmaufnahmen dieses Chats auf beiden Handys und das Kopieren, Weiterleiten oder Speichern der Nachrichten des anderen.';
 
   @override
-  String get chatShotsBlocksBoth => 'Blockiert Screenshots und Bildschirmaufnahmen auf beiden Handys und das Kopieren, Weiterleiten oder Speichern der Nachrichten des anderen. Gegen Apps, die den Bildschirm lesen dürfen, oder ein Handy oder eine App, die verändert wurden, um es zu umgehen, hilft es nicht.';
+  String get chatShotsBlocksBoth => 'Blockiert Screenshots und Bildschirmaufnahmen auf beiden Handys und das Kopieren, Weiterleiten oder Speichern der Nachrichten des anderen.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo blockiert Screenshots in diesem Chat';
@@ -8384,7 +8384,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo blockiert Screenshots und Bildschirmaufnahmen dieses Raums auf jedem Handy darin und das Kopieren, Weiterleiten oder Speichern der Nachrichten der anderen. Gegen Apps, die den Bildschirm lesen dürfen, oder ein Handy oder eine App, die verändert wurden, um es zu umgehen, hilft es nicht.';
+  String get roomShotsBlocked => 'Kryfo blockiert Screenshots und Bildschirmaufnahmen dieses Raums auf jedem Handy darin und das Kopieren, Weiterleiten oder Speichern der Nachrichten der anderen.';
 
   @override
   String get roomShotsBlockedDesk => 'Kopieren, Weiterleiten und Speichern der Nachrichten der anderen ist in diesem Raum aus. Kryfo für Android blockiert dort auch Screenshots und Bildschirmaufnahmen.';
@@ -9139,9 +9139,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lockStateUnlockPlain => 'Entsperren';
 
   @override
-  String get iconSheetOthers => 'Apps auf deinem Handy können weiterhin sehen, dass Kryfo installiert ist, und Androids eigene Dialoge und Abfragen können seinen Namen zeigen.';
-
-  @override
   String get iconSheetSaves => 'Solange ein schlichtes Symbol an ist, werden neue Fotos, Videos und Dateien mit gewöhnlichen Namen in den üblichen Ordnern deines Handys gespeichert. Was schon gespeichert ist, bleibt, wo es ist.';
 
   @override
@@ -9349,7 +9346,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fileDayLimit => 'Du hast heute schon viele große Dateien gesendet. Versuch es morgen wieder.';
 
   @override
-  String get groupShotsBlocksAll => 'Blockiert Screenshots und Bildschirmaufnahmen auf jedem Handy in dieser Gruppe und das Kopieren, Weiterleiten oder Speichern der Nachrichten der anderen. Gegen Apps, die den Bildschirm lesen dürfen, oder ein Handy oder eine App, die verändert wurden, um es zu umgehen, hilft es nicht.';
+  String get groupShotsBlocksAll => 'Blockiert Screenshots und Bildschirmaufnahmen auf jedem Handy in dieser Gruppe und das Kopieren, Weiterleiten oder Speichern der Nachrichten der anderen.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Schaltet hier das Kopieren, Weiterleiten und Speichern der Nachrichten der anderen aus. Kryfo für Android blockiert auch Screenshots und Bildschirmaufnahmen.';
@@ -9553,7 +9550,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Sobald die Apps deiner Kontakte die Änderung haben, bekommt es keine neuen Nachrichten mehr und kann nicht als du senden. Es löscht deine Chats, sobald es das nächste Mal online ist. Ein Gerät, an dem jemand etwas verändert hat, kann behalten, was es schon hat.';
+  String get devicesRemoveLine => 'Sobald die Apps deiner Kontakte die Änderung haben, bekommt es keine neuen Nachrichten mehr und kann nicht als du senden. Es löscht deine Chats, sobald es das nächste Mal online ist.';
 
   @override
   String get devicesRemove => 'Entfernen';
@@ -13106,4 +13103,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Das Update konnte nicht starten. Versuch es gleich noch einmal.';
+
+  @override
+  String get findNameRow => 'Per @name finden';
+
+  @override
+  String get findNameRowLine => 'Jemanden über seinen öffentlichen Namen finden';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Mindestens 3 Buchstaben oder Ziffern eingeben';
 }

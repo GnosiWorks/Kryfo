@@ -27,8 +27,11 @@ Future<void> openNewGroup(
   BuildContext context, {
   required Future<void> Function() onAdd,
 }) async {
-  // groups are made on the phone a device is linked to
-  if (linkedRole) return;
+  // groups are made on the phone a device is linked to: one line says so
+  if (linkedRole) {
+    showHaloToast(context, l10n.linkedGroupOnPhone);
+    return;
+  }
   if (canMakeGroupWith(appState.contacts)) {
     await deskPush(context, haloRoute(const NewGroupScreen()));
     return;

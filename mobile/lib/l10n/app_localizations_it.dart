@@ -2834,7 +2834,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get handleAlreadyTaken => 'Già preso';
 
   @override
-  String get handleNameRule => 'Da 3 a 20 caratteri: a-z, 0-9 o _';
+  String get handleNameRule => 'Da 5 a 20 caratteri: a-z, 0-9 o _';
 
   @override
   String get handleWhatAHandleDoes => 'A cosa serve un nome utente';
@@ -8329,10 +8329,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Disponibile in Kryfo per Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo blocca screenshot e registrazione dello schermo di questa chat su entrambi i telefoni, e anche copiare, inoltrare o salvare i messaggi dell\'altro. Non può fermare le app autorizzate a leggere lo schermo, né un telefono o un\'app modificati per aggirarlo.';
+  String get chatShotsBothPhones => 'Kryfo blocca screenshot e registrazione dello schermo di questa chat su entrambi i telefoni, e anche copiare, inoltrare o salvare i messaggi dell\'altro.';
 
   @override
-  String get chatShotsBlocksBoth => 'Blocca screenshot e registrazione dello schermo su entrambi i telefoni, e anche copiare, inoltrare o salvare i messaggi dell\'altro. Non può fermare le app autorizzate a leggere lo schermo, né un telefono o un\'app modificati per aggirarlo.';
+  String get chatShotsBlocksBoth => 'Blocca screenshot e registrazione dello schermo su entrambi i telefoni, e anche copiare, inoltrare o salvare i messaggi dell\'altro.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo blocca gli screenshot in questa chat';
@@ -8386,7 +8386,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo blocca screenshot e registrazione dello schermo di questa stanza su ogni telefono, e anche copiare, inoltrare o salvare i messaggi degli altri. Non può fermare le app autorizzate a leggere lo schermo, né un telefono o un\'app modificati per aggirarlo.';
+  String get roomShotsBlocked => 'Kryfo blocca screenshot e registrazione dello schermo di questa stanza su ogni telefono, e anche copiare, inoltrare o salvare i messaggi degli altri.';
 
   @override
   String get roomShotsBlockedDesk => 'Copiare, inoltrare e salvare i messaggi degli altri è disattivato in questa stanza. Kryfo per Android blocca anche screenshot e registrazione dello schermo.';
@@ -9140,9 +9140,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lockStateUnlockPlain => 'Sblocca';
 
   @override
-  String get iconSheetOthers => 'Le app sul telefono possono comunque vedere che Kryfo è installato, e le finestre e le richieste di Android possono mostrarne il nome.';
-
-  @override
   String get iconSheetSaves => 'Finché è attiva un\'icona neutra, le nuove foto, i video e i file vengono salvati con nomi comuni nelle cartelle abituali del telefono. Ciò che è già salvato resta dov\'è.';
 
   @override
@@ -9350,7 +9347,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get fileDayLimit => 'Oggi hai già inviato molti file grandi. Riprova domani.';
 
   @override
-  String get groupShotsBlocksAll => 'Blocca screenshot e registrazione dello schermo su ogni telefono di questo gruppo, e anche copiare, inoltrare o salvare i messaggi degli altri. Non può fermare le app autorizzate a leggere lo schermo, né un telefono o un\'app modificati per aggirarlo.';
+  String get groupShotsBlocksAll => 'Blocca screenshot e registrazione dello schermo su ogni telefono di questo gruppo, e anche copiare, inoltrare o salvare i messaggi degli altri.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Disattiva qui copiare, inoltrare e salvare i messaggi degli altri. Kryfo per Android blocca anche screenshot e registrazione dello schermo.';
@@ -9554,7 +9551,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Quando le app dei tuoi contatti ricevono la modifica, smette di ricevere nuovi messaggi e non può inviare a nome tuo. Cancella le tue chat la prossima volta che è online. Un dispositivo manomesso da qualcuno può tenere ciò che ha già.';
+  String get devicesRemoveLine => 'Quando le app dei tuoi contatti ricevono la modifica, smette di ricevere nuovi messaggi e non può inviare a nome tuo. Cancella le tue chat la prossima volta che è online.';
 
   @override
   String get devicesRemove => 'Rimuovi';
@@ -13108,4 +13105,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Impossibile avviare l\'aggiornamento. Riprova tra un momento.';
+
+  @override
+  String get findNameRow => 'Trova per @name';
+
+  @override
+  String get findNameRowLine => 'Cerca qualcuno con il suo nome pubblico';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Scrivi almeno 3 lettere o cifre';
 }

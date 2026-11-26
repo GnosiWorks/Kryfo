@@ -2932,7 +2932,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get handleAlreadyTaken => 'محجوز بالفعل';
 
   @override
-  String get handleNameRule => 'من ٣ إلى ٢٠ حرفًا: أحرف لاتينية صغيرة أو أرقام أو _';
+  String get handleNameRule => 'من ٥ إلى ٢٠ حرفًا: أحرف لاتينية صغيرة أو أرقام أو _';
 
   @override
   String get handleWhatAHandleDoes => 'ما فائدة اسم المستخدم';
@@ -8525,10 +8525,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'متاح في Kryfo لأندرويد';
 
   @override
-  String get chatShotsBothPhones => 'يمنع Kryfo لقطات الشاشة وتسجيل الشاشة لهذه المحادثة على الهاتفين، ونسخ رسائل كل منكما أو إعادة توجيهها أو حفظها. لا يستطيع منع التطبيقات المسموح لها بقراءة الشاشة، ولا هاتفًا أو تطبيقًا عُدِّل للالتفاف عليه.';
+  String get chatShotsBothPhones => 'يمنع Kryfo لقطات الشاشة وتسجيل الشاشة لهذه المحادثة على الهاتفين، ونسخ رسائل كل منكما أو إعادة توجيهها أو حفظها.';
 
   @override
-  String get chatShotsBlocksBoth => 'يمنع لقطات الشاشة وتسجيل الشاشة على الهاتفين، ونسخ رسائل كل منكما أو إعادة توجيهها أو حفظها. لا يستطيع منع التطبيقات المسموح لها بقراءة الشاشة، ولا هاتفًا أو تطبيقًا عُدِّل للالتفاف عليه.';
+  String get chatShotsBlocksBoth => 'يمنع لقطات الشاشة وتسجيل الشاشة على الهاتفين، ونسخ رسائل كل منكما أو إعادة توجيهها أو حفظها.';
 
   @override
   String get chatShotsBlockedHere => 'يمنع Kryfo لقطات الشاشة في هذه المحادثة';
@@ -8586,7 +8586,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'يمنع Kryfo لقطات الشاشة وتسجيل الشاشة لهذه الغرفة على كل هاتف فيها، ونسخ رسائل الآخرين أو إعادة توجيهها أو حفظها. لا يستطيع منع التطبيقات المسموح لها بقراءة الشاشة، ولا هاتفًا أو تطبيقًا عُدِّل للالتفاف عليه.';
+  String get roomShotsBlocked => 'يمنع Kryfo لقطات الشاشة وتسجيل الشاشة لهذه الغرفة على كل هاتف فيها، ونسخ رسائل الآخرين أو إعادة توجيهها أو حفظها.';
 
   @override
   String get roomShotsBlockedDesk => 'نسخ رسائل بعضكم وإعادة توجيهها وحفظها متوقف في هذه الغرفة. ويمنع Kryfo لأندرويد أيضًا لقطات الشاشة وتسجيلها.';
@@ -9348,9 +9348,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lockStateUnlockPlain => 'فتح القفل';
 
   @override
-  String get iconSheetOthers => 'لا تزال التطبيقات على هاتفك قادرة على معرفة أن Kryfo مثبّت، وقد تعرض نوافذ Android وطلباته الخاصة اسمه.';
-
-  @override
   String get iconSheetSaves => 'ما دامت أيقونة بسيطة مفعّلة، تُحفظ الصور والفيديوهات والملفات الجديدة بأسماء عادية في مجلدات هاتفك المعتادة. وما حُفظ من قبل يبقى في مكانه.';
 
   @override
@@ -9558,7 +9555,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fileDayLimit => 'أرسلت اليوم ملفات كبيرة كثيرة. حاول مرة أخرى غدًا.';
 
   @override
-  String get groupShotsBlocksAll => 'يمنع لقطات الشاشة وتسجيل الشاشة على كل هاتف في هذه المجموعة، ونسخ رسائل بعضكم أو إعادة توجيهها أو حفظها. لا يستطيع منع التطبيقات المسموح لها بقراءة الشاشة، ولا هاتفًا أو تطبيقًا عُدِّل للالتفاف عليه.';
+  String get groupShotsBlocksAll => 'يمنع لقطات الشاشة وتسجيل الشاشة على كل هاتف في هذه المجموعة، ونسخ رسائل بعضكم أو إعادة توجيهها أو حفظها.';
 
   @override
   String get groupShotsBlocksAllDesk => 'يوقف هنا نسخ رسائل بعضكم وإعادة توجيهها وحفظها. ويمنع Kryfo لأندرويد أيضًا لقطات الشاشة وتسجيلها.';
@@ -9769,7 +9766,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'بعد أن تتلقى تطبيقات جهات اتصالك التغيير، يتوقف عن تلقي رسائل جديدة ولا يمكنه الإرسال باسمك. يمسح محادثاتك من نفسه في المرة القادمة التي يتصل فيها. الجهاز الذي عبث به أحد قد يحتفظ بما لديه أصلًا.';
+  String get devicesRemoveLine => 'بعد أن تتلقى تطبيقات جهات اتصالك التغيير، يتوقف عن تلقي رسائل جديدة ولا يمكنه الإرسال باسمك. يمسح محادثاتك من نفسه في المرة القادمة التي يتصل فيها.';
 
   @override
   String get devicesRemove => 'إزالة';
@@ -13369,4 +13366,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'تعذّر بدء التحديث. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get findNameRow => 'البحث بـ ‎@name';
+
+  @override
+  String get findNameRowLine => 'ابحث عن شخص باسمه العام';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'اكتب 3 أحرف أو أرقام على الأقل';
 }

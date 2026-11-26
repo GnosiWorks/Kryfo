@@ -176,6 +176,18 @@ func (c *hubConn) heardWithin(d time.Duration) bool {
 	return time.Since(time.UnixMilli(c.heard.Load())) < d
 }
 
+// the socket proved itself within d: something came on it, or a ping got
+// its pong (it crossed the whole way to the relay)
+func (c *hubConn) aliveWithin(d time.Duration) bool {
+	return c.heardWithin(d) || (c.relay != nil && time.Since(c.relay.PongAt()) < d)
+}
+
+// a probe is skipped on a socket that proved itself this lately: every
+// address on it runs its own quiet timer, and the socket's need is one
+// probe per quiet span, not one per address (hunt d1). the shortest span
+// our relay's timer draws (quietFor of 75 s)
+var hubProbeFresh = 75 * time.Second * 3 / 4
+
 // the socket goes, and every join on it with it
 func (c *hubConn) close() {
 	c.cancel()
@@ -769,7 +781,7 @@ func (m *hubMember) feed(f nostr.Filter, win *nostr.Subscription, events chan no
 // ask while one is out wait for its answer
 func (m *hubMember) probe(ctx context.Context, rcvPk string) bool {
 	c := m.c
-	if c.heardWithin(hubFresh) {
+	if c.aliveWithin(hubProbeFresh) {
 		return true
 	}
 	c.mu.Lock()
@@ -884,6 +896,10 @@ func (s soloLink) byIDs(ctx context.Context, rcvPk string, ids []nostr.ID, take 
 }
 
 func (s soloLink) probe(ctx context.Context, rcvPk string) bool {
+	// a pong this lately proved the socket already
+	if time.Since(s.r.PongAt()) < hubProbeFresh {
+		return true
+	}
 	return relayResponds(ctx, s.r, rcvPk)
 }
 

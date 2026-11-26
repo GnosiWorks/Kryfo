@@ -2833,7 +2833,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get handleAlreadyTaken => 'আগেই নেওয়া হয়েছে';
 
   @override
-  String get handleNameRule => '3 থেকে 20 অক্ষর: a-z, 0-9 বা _';
+  String get handleNameRule => '5 থেকে 20 অক্ষর: a-z, 0-9 বা _';
 
   @override
   String get handleWhatAHandleDoes => 'ইউজারনেম কী করে';
@@ -8325,10 +8325,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Android-এর Kryfo-তে পাওয়া যায়';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo দুটো ফোনেই এই চ্যাটের স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়। স্ক্রিন পড়ার অনুমতি পাওয়া অ্যাপ, অথবা এটি এড়াতে বদলানো কোনো ফোন বা অ্যাপ, এটি থামাতে পারে না।';
+  String get chatShotsBothPhones => 'Kryfo দুটো ফোনেই এই চ্যাটের স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়।';
 
   @override
-  String get chatShotsBlocksBoth => 'দুটো ফোনেই স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়। স্ক্রিন পড়ার অনুমতি পাওয়া অ্যাপ, অথবা এটি এড়াতে বদলানো কোনো ফোন বা অ্যাপ, এটি থামাতে পারে না।';
+  String get chatShotsBlocksBoth => 'দুটো ফোনেই স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়।';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo এই চ্যাটে স্ক্রিনশট আটকায়';
@@ -8382,7 +8382,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo এই রুমের প্রতিটি ফোনে এর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়। স্ক্রিন পড়ার অনুমতি পাওয়া অ্যাপ, অথবা এটি এড়াতে বদলানো কোনো ফোন বা অ্যাপ, এটি থামাতে পারে না।';
+  String get roomShotsBlocked => 'Kryfo এই রুমের প্রতিটি ফোনে এর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়।';
 
   @override
   String get roomShotsBlockedDesk => 'এই রুমে একে অপরের মেসেজ কপি, ফরোয়ার্ড আর সেভ করা বন্ধ। Android-এর Kryfo এর স্ক্রিনশট আর স্ক্রিন রেকর্ডিংও আটকায়।';
@@ -9136,9 +9136,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lockStateUnlockPlain => 'আনলক';
 
   @override
-  String get iconSheetOthers => 'আপনার ফোনের অ্যাপগুলো তবুও দেখতে পায় যে Kryfo ইনস্টল করা আছে, আর Android-এর নিজস্ব ডায়ালগ ও প্রম্পটে এর নাম দেখাতে পারে।';
-
-  @override
   String get iconSheetSaves => 'সাধারণ আইকন চালু থাকলে নতুন ছবি, ভিডিও আর ফাইল সাধারণ নামে আপনার ফোনের চেনা ফোল্ডারে সেভ হয়। আগে যা সেভ হয়েছে তা যেখানে ছিল সেখানেই থাকে।';
 
   @override
@@ -9346,7 +9343,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get fileDayLimit => 'আজ আপনি অনেক বড় ফাইল পাঠিয়েছেন। কাল আবার চেষ্টা করুন।';
 
   @override
-  String get groupShotsBlocksAll => 'এই গ্রুপের প্রতিটি ফোনে স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়। স্ক্রিন পড়ার অনুমতি পাওয়া অ্যাপ, অথবা এটি এড়াতে বদলানো কোনো ফোন বা অ্যাপ, এটি থামাতে পারে না।';
+  String get groupShotsBlocksAll => 'এই গ্রুপের প্রতিটি ফোনে স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর একে অপরের মেসেজ কপি, ফরোয়ার্ড বা সেভ করাও আটকায়।';
 
   @override
   String get groupShotsBlocksAllDesk => 'এখানে একে অপরের মেসেজ কপি, ফরোয়ার্ড আর সেভ করা বন্ধ করে। Android-এর Kryfo স্ক্রিনশট আর স্ক্রিন রেকর্ডিংও আটকায়।';
@@ -9550,7 +9547,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'আপনার কন্টাক্টদের অ্যাপে পরিবর্তনটি পৌঁছালে এটি আর নতুন মেসেজ পাবে না এবং আপনার হয়ে পাঠাতে পারবে না। পরেরবার অনলাইনে এলে এটি নিজে থেকে আপনার চ্যাট মুছে ফেলবে। কেউ কারসাজি করা ডিভাইসে যা আগে থেকে আছে তা হয়তো রেখে দিতে পারে।';
+  String get devicesRemoveLine => 'আপনার কন্টাক্টদের অ্যাপে পরিবর্তনটি পৌঁছালে এটি আর নতুন মেসেজ পাবে না এবং আপনার হয়ে পাঠাতে পারবে না। পরেরবার অনলাইনে এলে এটি নিজে থেকে আপনার চ্যাট মুছে ফেলবে।';
 
   @override
   String get devicesRemove => 'সরান';
@@ -13104,4 +13101,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'আপডেট শুরু করা যায়নি। একটু পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get findNameRow => '@name দিয়ে খুঁজুন';
+
+  @override
+  String get findNameRowLine => 'কাউকে তাদের সর্বজনীন নাম দিয়ে খুঁজুন';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'অন্তত ৩টি অক্ষর বা সংখ্যা লিখুন';
 }

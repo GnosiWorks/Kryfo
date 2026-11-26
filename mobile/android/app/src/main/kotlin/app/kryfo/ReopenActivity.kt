@@ -3,11 +3,10 @@ package app.kryfo
 import android.app.Activity
 import android.app.Application
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.Process
 import java.io.File
 
@@ -31,9 +30,10 @@ class ReopenActivity : Activity() {
         private const val PID = "pid"
         private const val PROCESS = ":reopen"
 
-        // from the app's screen while it is in front: android lets a
-        // screen in front start another
-        fun start(from: Activity) {
+        // from the app's screen while it is in front, or from the process
+        // itself when the screen's channel is gone: android lets an app in
+        // front start a screen either way
+        fun start(from: Context) {
             val me = Process.myPid()
             try {
                 from.startActivity(
@@ -42,10 +42,9 @@ class ReopenActivity : Activity() {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             } catch (e: Exception) {
-                Process.killProcess(me)
+                // nothing comes up to take over: this process stays
             }
-            // closed even if the new process never comes up
-            Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(me) }, 3000)
+            // the reopen screen ends this process once it runs, never before
         }
 
         // the application skips its own start in this process

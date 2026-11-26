@@ -4819,7 +4819,7 @@ abstract class AppLocalizations {
   /// screens/handle_screen.dart: under the handle field when the typed name cannot be a handle
   ///
   /// In en, this message translates to:
-  /// **'3 to 20 characters: a-z, 0-9 or _'**
+  /// **'5 to 20 characters: a-z, 0-9 or _'**
   String get handleNameRule;
 
   /// screens/handle_screen.dart
@@ -14419,13 +14419,13 @@ abstract class AppLocalizations {
   /// screens/contact_screen.dart: under the switch while it is on
   ///
   /// In en, this message translates to:
-  /// **'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.'**
   String get chatShotsBothPhones;
 
   /// screens/contact_screen.dart: under the switch while it is off, what it does
   ///
   /// In en, this message translates to:
-  /// **'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.'**
   String get chatShotsBlocksBoth;
 
   /// screens/chat_screen.dart: screen reader label of the small mark in the chat header
@@ -14503,7 +14503,7 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart: the line a room shows on its first open
   ///
   /// In en, this message translates to:
-  /// **'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.'**
   String get roomShotsBlocked;
 
   /// roomShotsBlocked as a computer shows it (linux and windows): a computer cannot block screenshots, so only the copying, forwarding and saving limits are its own
@@ -15814,12 +15814,6 @@ abstract class AppLocalizations {
   /// **'Unlock'**
   String get lockStateUnlockPlain;
 
-  /// screens/icon_screen.dart: the sheet, what other apps and Android itself still show
-  ///
-  /// In en, this message translates to:
-  /// **'Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.'**
-  String get iconSheetOthers;
-
   /// screens/icon_screen.dart: the sheet, where new saves go while a plain icon is on
   ///
   /// In en, this message translates to:
@@ -16225,7 +16219,7 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart: the admin's switch while it is off: what it does
   ///
   /// In en, this message translates to:
-  /// **'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages.'**
   String get groupShotsBlocksAll;
 
   /// groupShotsBlocksAll as a computer shows it (linux and windows): a computer cannot block screenshots, so only the copying, forwarding and saving limits are its own
@@ -16576,10 +16570,10 @@ abstract class AppLocalizations {
   /// **'Remove {name}?'**
   String devicesRemoveTitle(Object name);
 
-  /// screens/linked_devices_screen.dart: under the question; the last sentence is the honest part
+  /// screens/linked_devices_screen.dart: under the question
   ///
   /// In en, this message translates to:
-  /// **'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online. A device someone has tampered with may keep what it already has.'**
+  /// **'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online.'**
   String get devicesRemoveLine;
 
   /// screens/linked_devices_screen.dart: the rose row in a device sheet, and the button that removes it
@@ -22689,6 +22683,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t start the update. Try again in a moment.'**
   String get pcUpdateCouldNotStart;
+
+  /// add someone sheet: the row that opens find by @name (an exact lookup of one public name)
+  ///
+  /// In en, this message translates to:
+  /// **'Find by @name'**
+  String get findNameRow;
+
+  /// add someone sheet: the line under find by @name, what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Look someone up by their public name'**
+  String get findNameRowLine;
+
+  /// find by @name: the field hint after the fixed @; a public name is a-z, 0-9 and _, so it stays as is
+  ///
+  /// In en, this message translates to:
+  /// **'name'**
+  String get findNameHint;
+
+  /// find by @name and search: shown while fewer than 3 letters or digits are typed; nothing is asked yet
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 letters or digits'**
+  String get findNameShort;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

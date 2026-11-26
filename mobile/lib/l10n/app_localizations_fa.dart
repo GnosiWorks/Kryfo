@@ -2830,7 +2830,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get handleAlreadyTaken => 'قبلاً گرفته شده';
 
   @override
-  String get handleNameRule => '۳ تا ۲۰ نویسه: حروف کوچک لاتین، رقم یا _';
+  String get handleNameRule => '۵ تا ۲۰ نویسه: حروف کوچک لاتین، رقم یا _';
 
   @override
   String get handleWhatAHandleDoes => 'نام کاربری چه می‌کند';
@@ -8322,10 +8322,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'در Kryfo برای اندروید در دسترس است';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این گفت‌وگو را در هر دو گوشی مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get chatShotsBothPhones => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این گفت‌وگو را در هر دو گوشی مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم.';
 
   @override
-  String get chatShotsBlocksBoth => 'جلوی اسکرین‌شات و ضبط صفحه را در هر دو گوشی می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get chatShotsBlocksBoth => 'جلوی اسکرین‌شات و ضبط صفحه را در هر دو گوشی می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo در این گفت‌وگو جلوی اسکرین‌شات را می‌گیرد';
@@ -8379,7 +8379,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این اتاق را در همه‌ی گوشی‌های آن مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های دیگران را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get roomShotsBlocked => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این اتاق را در همه‌ی گوشی‌های آن مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های دیگران را هم.';
 
   @override
   String get roomShotsBlockedDesk => 'کپی، بازارسال و ذخیره‌ی پیام‌های یکدیگر در این اتاق خاموش است. Kryfo برای اندروید جلوی اسکرین‌شات و ضبط صفحه را هم می‌گیرد.';
@@ -9132,9 +9132,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get lockStateUnlockPlain => 'باز کردن قفل';
 
   @override
-  String get iconSheetOthers => 'برنامه‌های گوشی‌تان همچنان می‌توانند ببینند Kryfo نصب است، و پنجره‌ها و درخواست‌های خود Android ممکن است نامش را نشان دهند.';
-
-  @override
   String get iconSheetSaves => 'تا وقتی یک نماد ساده روشن است، عکس‌ها، ویدیوها و فایل‌های تازه با نام‌های معمولی در پوشه‌های همیشگی گوشی‌تان ذخیره می‌شوند. آنچه از قبل ذخیره شده سر جایش می‌ماند.';
 
   @override
@@ -9342,7 +9339,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get fileDayLimit => 'امروز فایل‌های بزرگ زیادی فرستاده‌ای. فردا دوباره امتحان کن.';
 
   @override
-  String get groupShotsBlocksAll => 'جلوی اسکرین‌شات و ضبط صفحه را در همه‌ی گوشی‌های این گروه می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get groupShotsBlocksAll => 'جلوی اسکرین‌شات و ضبط صفحه را در همه‌ی گوشی‌های این گروه می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم.';
 
   @override
   String get groupShotsBlocksAllDesk => 'کپی، بازارسال و ذخیره‌ی پیام‌های یکدیگر را اینجا خاموش می‌کند. Kryfo برای اندروید جلوی اسکرین‌شات و ضبط صفحه را هم می‌گیرد.';
@@ -9546,7 +9543,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'وقتی برنامه‌ی مخاطبانتان این تغییر را بگیرد، دیگر پیام تازه نمی‌گیرد و نمی‌تواند به نام شما بفرستد. دفعه‌ی بعد که آنلاین شود گفت‌وگوهایتان را از روی خودش پاک می‌کند. دستگاهی که کسی در آن دست برده ممکن است آنچه را از قبل دارد نگه دارد.';
+  String get devicesRemoveLine => 'وقتی برنامه‌ی مخاطبانتان این تغییر را بگیرد، دیگر پیام تازه نمی‌گیرد و نمی‌تواند به نام شما بفرستد. دفعه‌ی بعد که آنلاین شود گفت‌وگوهایتان را از روی خودش پاک می‌کند.';
 
   @override
   String get devicesRemove => 'حذف';
@@ -13086,4 +13083,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'به‌روزرسانی شروع نشد. چند لحظه بعد دوباره امتحان کنید.';
+
+  @override
+  String get findNameRow => 'جستجو با ‎@name';
+
+  @override
+  String get findNameRowLine => 'کسی را با نام عمومی‌اش پیدا کنید';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'دست‌کم ۳ حرف یا رقم بنویسید';
 }

@@ -2833,7 +2833,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get handleAlreadyTaken => 'پہلے سے لیا جا چکا';
 
   @override
-  String get handleNameRule => '3 سے 20 حروف: a-z، 0-9 یا _';
+  String get handleNameRule => '5 سے 20 حروف: a-z، 0-9 یا _';
 
   @override
   String get handleWhatAHandleDoes => 'یوزر نیم کیا کرتا ہے';
@@ -8325,10 +8325,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Android کے Kryfo میں دستیاب';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo دونوں فونز پر اس چیٹ کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔ یہ اسکرین پڑھنے کی اجازت والی ایپس کو، یا اسے بائی پاس کرنے کے لیے بدلے گئے فون یا ایپ کو نہیں روک سکتا۔';
+  String get chatShotsBothPhones => 'Kryfo دونوں فونز پر اس چیٹ کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔';
 
   @override
-  String get chatShotsBlocksBoth => 'دونوں فونز پر اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔ یہ اسکرین پڑھنے کی اجازت والی ایپس کو، یا اسے بائی پاس کرنے کے لیے بدلے گئے فون یا ایپ کو نہیں روک سکتا۔';
+  String get chatShotsBlocksBoth => 'دونوں فونز پر اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo اس چیٹ میں اسکرین شاٹ روکتا ہے';
@@ -8382,7 +8382,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo اس روم کے ہر فون پر اس کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔ یہ اسکرین پڑھنے کی اجازت والی ایپس کو، یا اسے بائی پاس کرنے کے لیے بدلے گئے فون یا ایپ کو نہیں روک سکتا۔';
+  String get roomShotsBlocked => 'Kryfo اس روم کے ہر فون پر اس کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔';
 
   @override
   String get roomShotsBlockedDesk => 'اس روم میں ایک دوسرے کے پیغامات کاپی، آگے بھیجنا اور سیو کرنا بند ہے۔ Android کا Kryfo اس کے اسکرین شاٹ اور اسکرین ریکارڈنگ بھی روکتا ہے۔';
@@ -9136,9 +9136,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get lockStateUnlockPlain => 'ان لاک';
 
   @override
-  String get iconSheetOthers => 'آپ کے فون کی ایپس اب بھی دیکھ سکتی ہیں کہ Kryfo انسٹال ہے، اور Android کے اپنے ڈائیلاگ اور پرامپٹ اس کا نام دکھا سکتے ہیں۔';
-
-  @override
   String get iconSheetSaves => 'سادہ آئیکن آن ہونے پر نئی تصویریں، ویڈیوز اور فائلیں عام ناموں سے آپ کے فون کے معمول کے فولڈرز میں سیو ہوتی ہیں۔ پہلے سیو کی گئی چیزیں وہیں رہتی ہیں جہاں ہیں۔';
 
   @override
@@ -9346,7 +9343,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get fileDayLimit => 'آپ نے آج بہت سی بڑی فائلیں بھیجی ہیں۔ کل دوبارہ کوشش کریں۔';
 
   @override
-  String get groupShotsBlocksAll => 'اس گروپ کے ہر فون پر اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔ یہ اسکرین پڑھنے کی اجازت والی ایپس کو، یا اسے بائی پاس کرنے کے لیے بدلے گئے فون یا ایپ کو نہیں روک سکتا۔';
+  String get groupShotsBlocksAll => 'اس گروپ کے ہر فون پر اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور ایک دوسرے کے پیغامات کاپی، آگے بھیجنا یا سیو کرنا بھی۔';
 
   @override
   String get groupShotsBlocksAllDesk => 'یہاں ایک دوسرے کے پیغامات کاپی، آگے بھیجنا اور سیو کرنا بند کرتا ہے۔ Android کا Kryfo اسکرین شاٹ اور اسکرین ریکارڈنگ بھی روکتا ہے۔';
@@ -9550,7 +9547,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'جب آپ کے رابطوں کی ایپس کو یہ تبدیلی ملے گی تو اسے نئے پیغامات نہیں ملیں گے اور یہ آپ کی طرف سے بھیج نہیں سکے گی۔ اگلی بار آن لائن ہونے پر یہ خود سے آپ کی چیٹس مٹا دیتی ہے۔ جس ڈیوائس میں کسی نے چھیڑ چھاڑ کی ہو وہ شاید جو پہلے سے ہے وہ رکھ لے۔';
+  String get devicesRemoveLine => 'جب آپ کے رابطوں کی ایپس کو یہ تبدیلی ملے گی تو اسے نئے پیغامات نہیں ملیں گے اور یہ آپ کی طرف سے بھیج نہیں سکے گی۔ اگلی بار آن لائن ہونے پر یہ خود سے آپ کی چیٹس مٹا دیتی ہے۔';
 
   @override
   String get devicesRemove => 'ہٹائیں';
@@ -13104,4 +13101,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'اپ ڈیٹ شروع نہیں ہو سکی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get findNameRow => '‎@name سے تلاش کریں';
+
+  @override
+  String get findNameRowLine => 'کسی کو اس کے عوامی نام سے تلاش کریں';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'کم از کم 3 حروف یا ہندسے لکھیں';
 }

@@ -3720,7 +3720,7 @@
   "@handleAlreadyTaken": {
     "description": "screens/handle_screen.dart"
   },
-  "handleNameRule": "3 to 20 characters: a-z, 0-9 or _",
+  "handleNameRule": "5 to 20 characters: a-z, 0-9 or _",
   "@handleNameRule": {
     "description": "screens/handle_screen.dart: under the handle field when the typed name cannot be a handle"
   },
@@ -11181,11 +11181,11 @@
   "@chatShotsWhenTheyUpdateDesk": {
     "description": "chatShotsWhenTheyUpdate as a computer shows it (linux and windows): a computer cannot block screenshots, so the switch is not offered there"
   },
-  "chatShotsBothPhones": "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "chatShotsBothPhones": "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.",
   "@chatShotsBothPhones": {
     "description": "screens/contact_screen.dart: under the switch while it is on"
   },
-  "chatShotsBlocksBoth": "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "chatShotsBlocksBoth": "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.",
   "@chatShotsBlocksBoth": {
     "description": "screens/contact_screen.dart: under the switch while it is off, what it does"
   },
@@ -11253,7 +11253,7 @@
       }
     }
   },
-  "roomShotsBlocked": "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "roomShotsBlocked": "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.",
   "@roomShotsBlocked": {
     "description": "screens/group_chat_screen.dart: the line a room shows on its first open"
   },
@@ -12340,12 +12340,8 @@
     "description": "android: the staying-connected notification's title with plain notifications on, one plain word"
   },
   "lockStateUnlockPlain": "Unlock",
-  "iconSheetOthers": "Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.",
   "@lockStateUnlockPlain": {
     "description": "lock_state.dart: the fingerprint prompt's title while a plain icon is on. says nothing of Kryfo"
-  },
-  "@iconSheetOthers": {
-    "description": "screens/icon_screen.dart: the sheet, what other apps and Android itself still show"
   },
   "iconSheetSaves": "While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.",
   "@iconSheetSaves": {
@@ -12636,7 +12632,7 @@
   "@fileDayLimit": {
     "description": "chat and group: toast when this phone has sent its day of big files through the files service. calm, says when it works again"
   },
-  "groupShotsBlocksAll": "Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "groupShotsBlocksAll": "Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages.",
   "@groupShotsBlocksAll": {
     "description": "screens/group_info_screen.dart: the admin's switch while it is off: what it does"
   },
@@ -12899,9 +12895,9 @@
       }
     }
   },
-  "devicesRemoveLine": "Once your contacts' apps get the change, it stops getting new messages and can't send as you. It wipes your chats from itself the next time it's online. A device someone has tampered with may keep what it already has.",
+  "devicesRemoveLine": "Once your contacts' apps get the change, it stops getting new messages and can't send as you. It wipes your chats from itself the next time it's online.",
   "@devicesRemoveLine": {
-    "description": "screens/linked_devices_screen.dart: under the question; the last sentence is the honest part"
+    "description": "screens/linked_devices_screen.dart: under the question"
   },
   "devicesRemove": "Remove",
   "@devicesRemove": {
@@ -17645,5 +17641,21 @@
   "pcUpdateCouldNotStart": "Couldn't start the update. Try again in a moment.",
   "@pcUpdateCouldNotStart": {
     "description": "widgets/update_card.dart: computer only, the installer could not be started"
+  },
+  "findNameRow": "Find by @name",
+  "@findNameRow": {
+    "description": "add someone sheet: the row that opens find by @name (an exact lookup of one public name)"
+  },
+  "findNameRowLine": "Look someone up by their public name",
+  "@findNameRowLine": {
+    "description": "add someone sheet: the line under find by @name, what it does"
+  },
+  "findNameHint": "name",
+  "@findNameHint": {
+    "description": "find by @name: the field hint after the fixed @; a public name is a-z, 0-9 and _, so it stays as is"
+  },
+  "findNameShort": "Type at least 3 letters or digits",
+  "@findNameShort": {
+    "description": "find by @name and search: shown while fewer than 3 letters or digits are typed; nothing is asked yet"
   }
 }

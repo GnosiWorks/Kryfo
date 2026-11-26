@@ -2886,7 +2886,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get handleAlreadyTaken => 'Уже занято';
 
   @override
-  String get handleNameRule => 'От 3 до 20 символов: a-z, 0-9 или _';
+  String get handleNameRule => 'От 5 до 20 символов: a-z, 0-9 или _';
 
   @override
   String get handleWhatAHandleDoes => 'Зачем нужно имя пользователя';
@@ -8440,10 +8440,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Доступно в Kryfo для Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo запрещает скриншоты и запись экрана этого чата на обоих телефонах, а также копировать, пересылать и сохранять сообщения друг друга. Это не остановит приложения с доступом к экрану или телефон и приложение, изменённые, чтобы это обойти.';
+  String get chatShotsBothPhones => 'Kryfo запрещает скриншоты и запись экрана этого чата на обоих телефонах, а также копировать, пересылать и сохранять сообщения друг друга.';
 
   @override
-  String get chatShotsBlocksBoth => 'Запрещает скриншоты и запись экрана на обоих телефонах, а также копировать, пересылать и сохранять сообщения друг друга. Это не остановит приложения с доступом к экрану или телефон и приложение, изменённые, чтобы это обойти.';
+  String get chatShotsBlocksBoth => 'Запрещает скриншоты и запись экрана на обоих телефонах, а также копировать, пересылать и сохранять сообщения друг друга.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo запрещает скриншоты в этом чате';
@@ -8499,7 +8499,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo запрещает скриншоты и запись экрана этой комнаты на каждом телефоне в ней, а также копировать, пересылать и сохранять чужие сообщения. Это не остановит приложения с доступом к экрану или телефон и приложение, изменённые, чтобы это обойти.';
+  String get roomShotsBlocked => 'Kryfo запрещает скриншоты и запись экрана этой комнаты на каждом телефоне в ней, а также копировать, пересылать и сохранять чужие сообщения.';
 
   @override
   String get roomShotsBlockedDesk => 'В этой комнате нельзя копировать, пересылать и сохранять сообщения друг друга. Kryfo для Android также запрещает скриншоты и запись экрана.';
@@ -9257,9 +9257,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lockStateUnlockPlain => 'Разблокировать';
 
   @override
-  String get iconSheetOthers => 'Приложения на телефоне по-прежнему могут видеть, что Kryfo установлен, а окна и запросы самого Android могут показывать его название.';
-
-  @override
   String get iconSheetSaves => 'Пока включён простой значок, новые фото, видео и файлы сохраняются с обычными названиями в обычные папки телефона. То, что уже сохранено, остаётся на месте.';
 
   @override
@@ -9467,7 +9464,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fileDayLimit => 'Сегодня ты уже отправил много больших файлов. Попробуй завтра.';
 
   @override
-  String get groupShotsBlocksAll => 'Запрещает скриншоты и запись экрана на каждом телефоне в этой группе, а также копировать, пересылать и сохранять сообщения друг друга. Это не остановит приложения с доступом к экрану или телефон и приложение, изменённые, чтобы это обойти.';
+  String get groupShotsBlocksAll => 'Запрещает скриншоты и запись экрана на каждом телефоне в этой группе, а также копировать, пересылать и сохранять сообщения друг друга.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Запрещает здесь копировать, пересылать и сохранять сообщения друг друга. Kryfo для Android также запрещает скриншоты и запись экрана.';
@@ -9676,7 +9673,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Когда приложения ваших контактов получат изменение, оно перестанет получать новые сообщения и не сможет писать от вашего имени. Оно сотрёт ваши чаты, когда в следующий раз выйдет в сеть. Устройство, которое кто-то взломал, может сохранить то, что на нём уже есть.';
+  String get devicesRemoveLine => 'Когда приложения ваших контактов получат изменение, оно перестанет получать новые сообщения и не сможет писать от вашего имени. Оно сотрёт ваши чаты, когда в следующий раз выйдет в сеть.';
 
   @override
   String get devicesRemove => 'Удалить';
@@ -13246,4 +13243,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Не удалось начать обновление. Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get findNameRow => 'Найти по @name';
+
+  @override
+  String get findNameRowLine => 'Найдите человека по публичному имени';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Введите не меньше 3 букв или цифр';
 }

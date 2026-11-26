@@ -280,11 +280,7 @@ class _VideoViewerState extends State<_VideoViewer>
         return SideTint(
           amount: dark,
           child: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: dark > 0.5
-                ? haloOverlayOnDark
-                : haloOverlayStyle(
-                    underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
-                  ),
+            value: dark > 0.5 ? haloOverlayOnDark : haloOverlayFor(context),
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onVerticalDragUpdate: _dragUpdate,

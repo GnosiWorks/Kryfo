@@ -42,6 +42,9 @@ AutoView _view({
   int ctrlSilent = 0,
   DateTime? stuckSince,
   bool passRuns = false,
+  bool restartWanted = false,
+  bool relaysDown = false,
+  DateTime? downSince,
 }) => AutoView(
   inFront: inFront,
   alwaysOn: alwaysOn,
@@ -54,6 +57,9 @@ AutoView _view({
   ctrlSilent: ctrlSilent,
   stuckSince: stuckSince,
   passRuns: passRuns,
+  restartWanted: restartWanted,
+  relaysDown: relaysDown,
+  downSince: downSince,
 );
 
 class _Engine implements HaloEngine {
@@ -117,6 +123,41 @@ void main() {
     endProcessForTest();
   });
 
+  group('screen off, stuck ten minutes', () {
+    test('a deaf tor down nine minutes waits, at ten it restarts', () {
+      final v = _view(restartWanted: true, downSince: t0);
+      expect(autoStepAt(v, now: at(9)), AutoStep.none);
+      expect(autoStepAt(v, now: at(10)), AutoStep.restart);
+    });
+
+    test('a route down since an unknown time is not ten minutes', () {
+      expect(
+        autoStepAt(_view(restartWanted: true), now: at(30)),
+        AutoStep.none,
+      );
+    });
+
+    test('our relays down while tor carries: never a restart', () {
+      final v = _view(restartWanted: true, relaysDown: true, downSince: t0);
+      expect(autoStepAt(v, now: at(30)), AutoStep.none);
+      // nor after a reconnect of ours that failed
+      expect(
+        autoStepAt(
+          _view(relaysDown: true, stuckSince: t0, downSince: t0),
+          now: at(30),
+          reconnectedAt: at(29),
+          reconnectFailed: true,
+        ),
+        AutoStep.none,
+      );
+    });
+
+    test('never in front, ten minutes or not', () {
+      final v = _view(restartWanted: true, inFront: true, downSince: t0);
+      expect(autoStepAt(v, now: at(60)), AutoStep.none);
+    });
+  });
+
   group('when', () {
     // stalled since t0, a reconnect at nine minutes that failed
     final stalled = _view(ctrlSilent: 2, stuckSince: t0);
@@ -144,6 +185,27 @@ void main() {
 
     test('a failed reconnect restarts', () {
       expect(failed(stalled), AutoStep.restart);
+    });
+
+    test('a deaf tor the engine gave up on restarts without a reconnect', () {
+      // tor at 100 % since just now, nothing answered past the engine's
+      // own bounces: no five minutes of stall, no reconnect of ours first.
+      // the route down for ten minutes
+      final deaf = _view(restartWanted: true, stuckSince: at(9), downSince: t0);
+      expect(autoStepAt(deaf, now: at(10)), AutoStep.restart);
+      expect(autoStepAt(deaf, now: at(10), due: false), AutoStep.none);
+      expect(
+        autoStepAt(_view(restartWanted: true, held: true), now: at(10)),
+        AutoStep.none,
+      );
+      expect(
+        autoStepAt(_view(restartWanted: true, inFront: true), now: at(10)),
+        AutoStep.none,
+      );
+      expect(
+        autoStepAt(_view(restartWanted: true, torReady: true), now: at(10)),
+        AutoStep.none,
+      );
     });
 
     test('never on screen', () {

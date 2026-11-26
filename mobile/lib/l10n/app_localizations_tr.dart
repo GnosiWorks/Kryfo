@@ -2832,7 +2832,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get handleAlreadyTaken => 'Zaten alınmış';
 
   @override
-  String get handleNameRule => '3 ile 20 karakter: a-z, 0-9 veya _';
+  String get handleNameRule => '5 ile 20 karakter: a-z, 0-9 veya _';
 
   @override
   String get handleWhatAHandleDoes => 'Kullanıcı adı ne işe yarar';
@@ -8329,10 +8329,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Android için Kryfo\'da kullanılabilir';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo bu sohbetin ekran görüntüsünü ve ekran kaydını iki telefonda da engeller; birbirinizin mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de. Ekranı okumasına izin verilen uygulamaları ya da bunu aşmak için değiştirilmiş bir telefonu veya uygulamayı durduramaz.';
+  String get chatShotsBothPhones => 'Kryfo bu sohbetin ekran görüntüsünü ve ekran kaydını iki telefonda da engeller; birbirinizin mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de.';
 
   @override
-  String get chatShotsBlocksBoth => 'İki telefonda da ekran görüntüsünü ve ekran kaydını engeller; birbirinizin mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de. Ekranı okumasına izin verilen uygulamaları ya da bunu aşmak için değiştirilmiş bir telefonu veya uygulamayı durduramaz.';
+  String get chatShotsBlocksBoth => 'İki telefonda da ekran görüntüsünü ve ekran kaydını engeller; birbirinizin mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo bu sohbette ekran görüntüsünü engeller';
@@ -8386,7 +8386,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo bu odanın ekran görüntüsünü ve ekran kaydını içindeki her telefonda engeller; başkalarının mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de. Ekranı okumasına izin verilen uygulamaları ya da bunu aşmak için değiştirilmiş bir telefonu veya uygulamayı durduramaz.';
+  String get roomShotsBlocked => 'Kryfo bu odanın ekran görüntüsünü ve ekran kaydını içindeki her telefonda engeller; başkalarının mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de.';
 
   @override
   String get roomShotsBlockedDesk => 'Bu odada birbirinizin mesajlarını kopyalamak, iletmek ve kaydetmek kapalı. Android için Kryfo ekran görüntüsünü ve ekran kaydını da engeller.';
@@ -9140,9 +9140,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lockStateUnlockPlain => 'Kilidi aç';
 
   @override
-  String get iconSheetOthers => 'Telefonundaki uygulamalar Kryfo’nun yüklü olduğunu yine görebilir, Android’in kendi pencereleri ve istekleri de adını gösterebilir.';
-
-  @override
   String get iconSheetSaves => 'Sade bir simge açıkken yeni fotoğraflar, videolar ve dosyalar telefonunun olağan klasörlerine sıradan adlarla kaydedilir. Daha önce kaydedilenler olduğu yerde kalır.';
 
   @override
@@ -9350,7 +9347,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fileDayLimit => 'Bugün çok sayıda büyük dosya gönderdin. Yarın tekrar dene.';
 
   @override
-  String get groupShotsBlocksAll => 'Bu gruptaki her telefonda ekran görüntüsünü ve ekran kaydını engeller; birbirinizin mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de. Ekranı okumasına izin verilen uygulamaları ya da bunu aşmak için değiştirilmiş bir telefonu veya uygulamayı durduramaz.';
+  String get groupShotsBlocksAll => 'Bu gruptaki her telefonda ekran görüntüsünü ve ekran kaydını engeller; birbirinizin mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi de.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Burada birbirinizin mesajlarını kopyalamayı, iletmeyi ve kaydetmeyi kapatır. Android için Kryfo ekran görüntüsünü ve ekran kaydını da engeller.';
@@ -9554,7 +9551,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Kişilerinin uygulamaları değişikliği aldığında yeni mesaj almayı bırakır ve senin adına gönderemez. Bir sonraki çevrimiçi oluşunda sohbetlerini kendinden siler. Biri tarafından kurcalanmış bir cihaz elindekini saklayabilir.';
+  String get devicesRemoveLine => 'Kişilerinin uygulamaları değişikliği aldığında yeni mesaj almayı bırakır ve senin adına gönderemez. Bir sonraki çevrimiçi oluşunda sohbetlerini kendinden siler.';
 
   @override
   String get devicesRemove => 'Kaldır';
@@ -13092,4 +13089,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Güncelleme başlatılamadı. Birazdan tekrar deneyin.';
+
+  @override
+  String get findNameRow => '@name ile bul';
+
+  @override
+  String get findNameRowLine => 'Birini herkese açık adıyla bulun';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'En az 3 harf ya da rakam yazın';
 }

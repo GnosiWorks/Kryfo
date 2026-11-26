@@ -11,14 +11,12 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
 
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart' show PaintingBinding;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../desktop/desktop_mode.dart' show onDesktop;
 import '../dlog.dart' show dlog;
 import '../engine_strings.dart';
 import '../l10n/app_locale.dart' show currentLanguage;
@@ -28,7 +26,6 @@ import '../native_libs.dart';
 import '../translate/downloads.dart';
 import '../translate/engine_bridge.dart' show FetchStatus;
 import '../translate/hant.dart' show HantConverter, HantForm;
-import '../transfers.dart' show unmeteredNow;
 import '../translate/hub_live.dart' show translationHubIfOn;
 import 'hant_reader.dart';
 import 'transcript_store.dart';
@@ -638,8 +635,7 @@ VoiceTranscripts _live() {
     // wi-fi only as translation has it: one rule for the phone's downloads
     downloads: ModelDownloads(
       backend: VoiceModelBackend(models),
-      onWifi: _onWifi,
-      wifiOnly: () => translationHubIfOn()?.settings.wifiOnly ?? true,
+        wifiOnly: () => translationHubIfOn()?.settings.wifiOnly ?? true,
       quiet: () => sessionQuiet,
     ),
     scope: () => session.container.id,
@@ -652,17 +648,6 @@ VoiceTranscripts _live() {
   return t;
 }
 
-// a computer: a cable or a vpn counts as wi-fi does for its downloads
-Future<bool> _onWifi() async {
-  if (onDesktop) return unmeteredNow();
-  try {
-    return (await Connectivity().checkConnectivity()).contains(
-      ConnectivityResult.wifi,
-    );
-  } catch (_) {
-    return false;
-  }
-}
 
 typedef _S0 = Pointer<Utf8> Function();
 typedef _S1 = Pointer<Utf8> Function(Pointer<Utf8>);

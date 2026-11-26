@@ -2833,7 +2833,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get handleAlreadyTaken => 'Ya está en uso';
 
   @override
-  String get handleNameRule => 'De 3 a 20 caracteres: a-z, 0-9 o _';
+  String get handleNameRule => 'De 5 a 20 caracteres: a-z, 0-9 o _';
 
   @override
   String get handleWhatAHandleDoes => 'Qué es un nombre de usuario';
@@ -8328,10 +8328,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Disponible en Kryfo para Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo bloquea las capturas y la grabación de pantalla de este chat en los dos teléfonos, y copiar, reenviar o guardar los mensajes del otro. No puede impedir las apps con permiso para leer la pantalla ni un teléfono o una app modificados para saltárselo.';
+  String get chatShotsBothPhones => 'Kryfo bloquea las capturas y la grabación de pantalla de este chat en los dos teléfonos, y copiar, reenviar o guardar los mensajes del otro.';
 
   @override
-  String get chatShotsBlocksBoth => 'Bloquea las capturas y la grabación de pantalla en los dos teléfonos, y copiar, reenviar o guardar los mensajes del otro. No puede impedir las apps con permiso para leer la pantalla ni un teléfono o una app modificados para saltárselo.';
+  String get chatShotsBlocksBoth => 'Bloquea las capturas y la grabación de pantalla en los dos teléfonos, y copiar, reenviar o guardar los mensajes del otro.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo bloquea las capturas en este chat';
@@ -8385,7 +8385,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo bloquea las capturas y la grabación de pantalla de esta sala en todos sus teléfonos, y copiar, reenviar o guardar los mensajes de los demás. No puede impedir las apps con permiso para leer la pantalla ni un teléfono o una app modificados para saltárselo.';
+  String get roomShotsBlocked => 'Kryfo bloquea las capturas y la grabación de pantalla de esta sala en todos sus teléfonos, y copiar, reenviar o guardar los mensajes de los demás.';
 
   @override
   String get roomShotsBlockedDesk => 'Copiar, reenviar y guardar los mensajes de los demás está desactivado en esta sala. Kryfo para Android también bloquea las capturas y la grabación de pantalla.';
@@ -9139,9 +9139,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lockStateUnlockPlain => 'Desbloquear';
 
   @override
-  String get iconSheetOthers => 'Las apps de tu teléfono aún pueden ver que Kryfo está instalado, y los diálogos y avisos propios de Android pueden mostrar su nombre.';
-
-  @override
   String get iconSheetSaves => 'Mientras un icono neutro esté activo, las fotos, los vídeos y los archivos nuevos se guardan con nombres corrientes en las carpetas habituales de tu teléfono. Lo que ya se guardó se queda donde está.';
 
   @override
@@ -9349,7 +9346,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fileDayLimit => 'Hoy ya has enviado muchos archivos grandes. Vuelve a intentarlo mañana.';
 
   @override
-  String get groupShotsBlocksAll => 'Bloquea las capturas y la grabación de pantalla en todos los teléfonos de este grupo, y copiar, reenviar o guardar los mensajes de los demás. No puede impedir las apps con permiso para leer la pantalla ni un teléfono o una app modificados para saltárselo.';
+  String get groupShotsBlocksAll => 'Bloquea las capturas y la grabación de pantalla en todos los teléfonos de este grupo, y copiar, reenviar o guardar los mensajes de los demás.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Desactiva aquí copiar, reenviar y guardar los mensajes de los demás. Kryfo para Android también bloquea las capturas y la grabación de pantalla.';
@@ -9553,7 +9550,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Cuando las apps de tus contactos reciban el cambio, dejará de recibir mensajes nuevos y no podrá enviar como tú. Borra tus chats la próxima vez que se conecte. Un dispositivo que alguien haya manipulado puede quedarse con lo que ya tiene.';
+  String get devicesRemoveLine => 'Cuando las apps de tus contactos reciban el cambio, dejará de recibir mensajes nuevos y no podrá enviar como tú. Borra tus chats la próxima vez que se conecte.';
 
   @override
   String get devicesRemove => 'Quitar';
@@ -13107,4 +13104,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'No se pudo iniciar la actualización. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get findNameRow => 'Buscar por @name';
+
+  @override
+  String get findNameRowLine => 'Busca a alguien por su nombre público';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Escribe al menos 3 letras o cifras';
 }

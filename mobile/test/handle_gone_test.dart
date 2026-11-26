@@ -151,6 +151,30 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a 3 letter handle from before the 5 rule shows and lets go', (
+    t,
+  ) async {
+    _phone(t);
+    registry();
+    await devWorld();
+    await appState.setMyHandle('ann', invite: 'halo:old');
+    addTearDown(() => appState.setMyHandle(null));
+    await t.pumpWidget(_app());
+    await t.tap(find.text('open'));
+    await _rest(t);
+    expect(find.textContaining('ann'), findsWidgets);
+    expect(find.text(l10n.handleNameRule), findsNothing);
+    await t.tap(find.text(l10n.handleDeleteThisHandle));
+    await _rest(t);
+    await t.tap(find.text(l10n.handleDeleteYes));
+    await _rest(t);
+    expect(reg.asked, ['release ann']);
+    reg.release.complete('ok');
+    await _rest(t);
+    expect(appState.myHandle, isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('a handle claimed while the page is taken away is kept', (
     t,
   ) async {
@@ -161,7 +185,7 @@ void main() {
     await t.pumpWidget(_app());
     await t.tap(find.text('open'));
     await _rest(t);
-    await t.enterText(find.byType(TextField).first, 'wren');
+    await t.enterText(find.byType(TextField).first, 'wrens');
     await t.pump();
     await _rest(t);
     await t.enterText(find.byType(TextField).at(1), 'hello');
@@ -169,13 +193,13 @@ void main() {
     await t.ensureVisible(find.text(l10n.handleClaimThisHandle));
     await t.tap(find.text(l10n.handleClaimThisHandle));
     await t.pump();
-    expect(reg.asked, ['claim wren']);
+    expect(reg.asked, ['claim wrens']);
     // the lock renews the navigator: the page is gone mid-request
     await t.pumpWidget(const SizedBox());
     reg.claim.complete('ok');
     await _rest(t);
-    expect(appState.myHandle, 'wren');
-    expect(await secureStore.read(key: 'my_handle'), 'wren');
+    expect(appState.myHandle, 'wrens');
+    expect(await secureStore.read(key: 'my_handle'), 'wrens');
     expect(await secureStore.read(key: 'my_handle_bio'), 'hello');
     expect(await secureStore.read(key: kHandleClaimedKey), isNotNull);
   });
@@ -197,7 +221,7 @@ void main() {
         await t.pumpWidget(_app());
         await t.tap(find.text('open'));
         await _rest(t);
-        await t.enterText(find.byType(TextField).first, 'wren');
+        await t.enterText(find.byType(TextField).first, 'wrens');
         await t.pump();
         await _rest(t);
         await t.ensureVisible(find.text(l10n.handleClaimThisHandle));
@@ -212,7 +236,7 @@ void main() {
         reg.claim.complete('ok');
         await _rest(t);
         expect(find.text(l10n.handleStillReaching), findsNothing);
-        expect(appState.myHandle, 'wren');
+        expect(appState.myHandle, 'wrens');
         await t.pumpWidget(const SizedBox());
         await _rest(t);
       },

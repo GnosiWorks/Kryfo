@@ -80,8 +80,8 @@ void main() {
   }
 
   testWidgets('tor not up: nothing goes, and the line says tor', (t) async {
-    final c = HandleClaimer(TextEditingController(text: 'wren'));
-    c.onTyped('wren');
+    final c = HandleClaimer(TextEditingController(text: 'wrens'));
+    c.onTyped('wrens');
     await answered(t);
     expect(engine.asks, isEmpty);
     expect(c.state, kNoTor);
@@ -96,35 +96,35 @@ void main() {
   ) async {
     appState.sendModeForTest = 'balanced';
     appState.setTorStatusForTest(TorStatus.off);
-    final c = HandleClaimer(TextEditingController(text: 'wren'));
-    c.onTyped('wren');
+    final c = HandleClaimer(TextEditingController(text: 'wrens'));
+    c.onTyped('wrens');
     await answered(t);
-    expect(engine.asks, ['wren']);
+    expect(engine.asks, ['wrens']);
     expect(c.state, 'free');
     c.dispose();
   });
 
   testWidgets('tor coming up asks again', (t) async {
-    final c = HandleClaimer(TextEditingController(text: 'wren'));
-    c.onTyped('wren');
+    final c = HandleClaimer(TextEditingController(text: 'wrens'));
+    c.onTyped('wrens');
     await answered(t);
     expect(c.state, kNoTor);
     appState.setTorStatusForTest(TorStatus.reachable);
     await answered(t);
-    expect(engine.asks, ['wren']);
+    expect(engine.asks, ['wrens']);
     expect(c.state, 'free');
     // asked once: a later change of tor's asks nothing more
     appState.setTorStatusForTest(TorStatus.publishing);
     await answered(t);
-    expect(engine.asks, ['wren']);
+    expect(engine.asks, ['wrens']);
     c.dispose();
   });
 
   testWidgets('a busy registry is said as busy', (t) async {
     appState.setTorStatusForTest(TorStatus.reachable);
     engine.answer = 'error: busy';
-    final c = HandleClaimer(TextEditingController(text: 'wren'));
-    c.onTyped('wren');
+    final c = HandleClaimer(TextEditingController(text: 'wrens'));
+    c.onTyped('wrens');
     await answered(t);
     expect(c.state, 'error: busy');
     await t.pumpWidget(_line(c.state));
@@ -133,18 +133,18 @@ void main() {
   });
 
   test('claims and lookups say busy and no tor as such', () async {
-    expect(handleRefusalLine('error: busy', 'wren'), l10n.handleRegistryBusy);
-    expect(handleRefusalLine('error: no tor', 'wren'), l10n.handleNeedsTor);
+    expect(handleRefusalLine('error: busy', 'wrens'), l10n.handleRegistryBusy);
+    expect(handleRefusalLine('error: no tor', 'wrens'), l10n.handleNeedsTor);
     expect(
-      handleRefusalLine('error: context deadline exceeded', 'wren'),
+      handleRefusalLine('error: context deadline exceeded', 'wrens'),
       l10n.handleRegistryFailed,
     );
     expect(
-      await resolveHandle('wren', (_) async => 'error: status 429'),
+      await resolveHandle('wrens', (_) async => 'error: status 429'),
       'error: the registry is busy',
     );
     expect(
-      await resolveHandle('wren', (_) async => 'error: get: EOF'),
+      await resolveHandle('wrens', (_) async => 'error: get: EOF'),
       "error: couldn't reach the registry",
     );
   });
@@ -153,22 +153,22 @@ void main() {
     appState.setTorStatusForTest(TorStatus.reachable);
     // tor says it carries, the engine found it did not
     engine.answer = kNoTor;
-    final c = HandleClaimer(TextEditingController(text: 'wren'));
-    c.onTyped('wren');
+    final c = HandleClaimer(TextEditingController(text: 'wrens'));
+    c.onTyped('wrens');
     await answered(t);
-    expect(engine.asks, ['wren']);
+    expect(engine.asks, ['wrens']);
     for (var i = 0; i < 3; i++) {
       appState.setRouteOKForTest(true);
       await answered(t);
     }
-    expect(engine.asks, ['wren']);
+    expect(engine.asks, ['wrens']);
     // down and up again: asked once more
     engine.answer = 'free';
     appState.setTorStatusForTest(TorStatus.starting);
     await answered(t);
     appState.setTorStatusForTest(TorStatus.reachable);
     await answered(t);
-    expect(engine.asks, ['wren', 'wren']);
+    expect(engine.asks, ['wrens', 'wrens']);
     expect(c.state, 'free');
     c.dispose();
   });
@@ -194,14 +194,14 @@ void main() {
     addTearDown(() => claimInvite = was);
     addTearDown(() => appState.setMyHandle(null));
     engine.claimAnswer = 'error: no answer: EOF';
-    engine.lookupBody = '{"names":{"wren":"AB12"},"invite":"$inv"}';
-    final c = HandleClaimer(TextEditingController(text: 'wren'));
-    c.onTyped('wren');
+    engine.lookupBody = '{"names":{"wrens":"AB12"},"invite":"$inv"}';
+    final c = HandleClaimer(TextEditingController(text: 'wrens'));
+    c.onTyped('wrens');
     await answered(t);
     expect(c.state, 'free');
     expect(await c.claim(), 'ok');
     expect(engine.looked, hasLength(1));
-    expect(appState.myHandle, 'wren');
+    expect(appState.myHandle, 'wrens');
     c.dispose();
   });
 }

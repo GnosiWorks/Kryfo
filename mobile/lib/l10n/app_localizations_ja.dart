@@ -2808,7 +2808,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get handleAlreadyTaken => '既に使われています';
 
   @override
-  String get handleNameRule => '3〜20文字: a-z、0-9、_';
+  String get handleNameRule => '5〜20文字: a-z、0-9、_';
 
   @override
   String get handleWhatAHandleDoes => 'ユーザー名でできること';
@@ -8276,10 +8276,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Android版のKryfoで利用できます';
 
   @override
-  String get chatShotsBothPhones => 'Kryfoは両方のスマホで、このチャットのスクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。画面の読み取りを許可されたアプリや、回避するよう改造されたスマホやアプリは止められません。';
+  String get chatShotsBothPhones => 'Kryfoは両方のスマホで、このチャットのスクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。';
 
   @override
-  String get chatShotsBlocksBoth => '両方のスマホで、スクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。画面の読み取りを許可されたアプリや、回避するよう改造されたスマホやアプリは止められません。';
+  String get chatShotsBlocksBoth => '両方のスマホで、スクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。';
 
   @override
   String get chatShotsBlockedHere => 'このチャットではKryfoがスクリーンショットをブロックしています';
@@ -8332,7 +8332,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfoはこのルームにいる全員のスマホで、このルームのスクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。画面の読み取りを許可されたアプリや、回避するよう改造されたスマホやアプリは止められません。';
+  String get roomShotsBlocked => 'Kryfoはこのルームにいる全員のスマホで、このルームのスクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。';
 
   @override
   String get roomShotsBlockedDesk => 'このルームでは、お互いのメッセージのコピー・転送・保存はオフです。Android版のKryfoでは、スクリーンショットと画面録画もブロックします。';
@@ -9084,9 +9084,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lockStateUnlockPlain => 'ロック解除';
 
   @override
-  String get iconSheetOthers => 'スマホの他のアプリからはKryfoがインストールされていることが分かり、Android自体のダイアログや確認画面にその名前が出ることがあります。';
-
-  @override
   String get iconSheetSaves => 'ありふれたアイコンを使っている間、新しい写真、動画、ファイルはありふれた名前でスマホのいつものフォルダに保存されます。前に保存したものはそのままです。';
 
   @override
@@ -9294,7 +9291,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fileDayLimit => '今日は大きなファイルをたくさん送りました。明日もう一度お試しください。';
 
   @override
-  String get groupShotsBlocksAll => 'このグループの全員のスマホで、スクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。画面の読み取りを許可されたアプリや、回避するよう改造されたスマホやアプリは止められません。';
+  String get groupShotsBlocksAll => 'このグループの全員のスマホで、スクリーンショットと画面録画、お互いのメッセージのコピー・転送・保存をブロックします。';
 
   @override
   String get groupShotsBlocksAllDesk => 'ここでは、お互いのメッセージのコピー・転送・保存をオフにします。Android版のKryfoでは、スクリーンショットと画面録画もブロックします。';
@@ -9497,7 +9494,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => '連絡先のアプリに変更が届くと、このデバイスには新しいメッセージが届かなくなり、あなたとして送信することもできなくなります。次にオンラインになったとき、デバイス自身からチャットを消去します。誰かに改ざんされたデバイスには、すでにある内容が残る可能性があります。';
+  String get devicesRemoveLine => '連絡先のアプリに変更が届くと、このデバイスには新しいメッセージが届かなくなり、あなたとして送信することもできなくなります。次にオンラインになったとき、デバイス自身からチャットを消去します。';
 
   @override
   String get devicesRemove => '削除';
@@ -13035,4 +13032,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '更新を開始できませんでした。少ししてからもう一度お試しください。';
+
+  @override
+  String get findNameRow => '@nameで探す';
+
+  @override
+  String get findNameRowLine => '公開名で相手を探します';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '3文字以上の英数字を入力してください';
 }

@@ -182,6 +182,49 @@ put you in danger, read all of it.
   has not had an independent review.
 
 docs/FORWARD_SECRECY.md says what a key taken from a phone can open later.
+what each feature can't stop is listed below, in
+[what Kryfo can't stop](#what-kryfo-cant-stop).
+
+## what Kryfo can't stop
+
+every feature in Kryfo does what it says. this is where each one ends.
+
+screenshot blocking in chats, groups and rooms
+- apps you allowed to read the screen (accessibility apps) can still read
+  the chat.
+- a rooted or modified phone, or a copy of Kryfo changed to ignore the
+  block.
+- a second camera pointed at the screen.
+- on linux computers screenshots can't be blocked. on windows, block ai and
+  screenshots covers it.
+
+block ai and screenshots
+- on android 8 to 13, apps you gave screen access to (accessibility) can
+  still read Kryfo. from android 14, only real accessibility tools like
+  talkback can.
+- gemini's newer screen automation (android 16, some pixel and galaxy
+  phones) only works in apps you pick, and Kryfo isn't one of them. we
+  haven't been able to test it yet.
+- your keyboard app sees what you type, in Kryfo as in every app. use a
+  keyboard you trust.
+- on windows, recall and screen capture are blocked. linux can't block
+  them.
+
+hiding the app icon
+- other apps on your phone can still see that Kryfo is installed.
+- android's own dialogs and prompts may show its name.
+
+removing a linked device
+- a device someone has tampered with may keep the messages it already has.
+
+cleaning photos and videos
+- invisible watermarks and the camera sensor's own fingerprint stay in the
+  picture.
+- what the picture shows (faces, places, reflections) stays too.
+
+passphrase on a computer
+- someone who copies Kryfo's folder can try passphrases on their own
+  computer. four or more random words hold up; a short passphrase doesn't.
 
 ## on a computer
 

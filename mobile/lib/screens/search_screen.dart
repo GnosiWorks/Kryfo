@@ -14,6 +14,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../contact_name.dart';
 import '../dlog.dart';
+import '../find_name.dart';
 import '../handle_search.dart';
 import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
@@ -22,7 +23,6 @@ import '../main.dart' hide live;
 import '../widgets/sealed_picture.dart';
 import 'group_info_screen.dart' show endedLine;
 import '../polls.dart';
-import '../quiet_wait.dart';
 import '../rooms.dart';
 import '../search.dart';
 import '../text_fold.dart';
@@ -229,10 +229,18 @@ class _SearchScreenState extends State<SearchScreen> {
     _wait = Timer(const Duration(milliseconds: 110), _run);
     _peopleWait?.cancel();
     final t = _ctrl.text;
-    if (looksLikePerson(t) && peopleQuery(t) != null) {
-      _peopleWait = Timer(const Duration(milliseconds: 600), _askPeople);
+    if (_asksAlone(t) && peopleQuery(t) != null) {
+      _peopleWait = Timer(kFindNameWait, _askPeople);
     }
     setState(() {});
+  }
+
+  // people asked once the typing rests, without a tap: on @, and anything
+  // typed under People. a plain word under All waits for the tap: it may be
+  // meant for the chats alone
+  bool _asksAlone(String t) {
+    if (_kind == SearchKind.people) return true;
+    return _kind == SearchKind.all && looksLikePerson(t);
   }
 
   Future<void> _askPeople() async {
@@ -260,14 +268,23 @@ class _SearchScreenState extends State<SearchScreen> {
       _peopleBusy = true;
       _peopleSlow = false;
     });
-    final r = await searchPeople(q, _peoplePost);
+    // the exact name beside the listed ones, so a name that is not listed
+    // is found when typed in full. never a browse of those
+    final ex = exactName(_ctrl.text);
+    final r = await searchPeople(q, _peoplePost, exact: ex);
     if (!mounted || _peopleAsked != q) return;
+    var exact = r.exact;
+    // a registry without the exact field yet: the old lookup by url
+    if (ex != null && !r.exactAnswered && r.error == PeopleError.none) {
+      exact = (await nameExactByUrl(ex)).who;
+      if (!mounted || _peopleAsked != q) return;
+    }
     _peopleSlowTimer?.cancel();
     setState(() {
       _peopleBusy = false;
       _peopleSlow = false;
-      _people = r.people;
-      _peopleErr = r.error;
+      _people = exactFirst(exact, r.people);
+      _peopleErr = exact != null ? PeopleError.none : r.error;
     });
   }
 
@@ -275,10 +292,7 @@ class _SearchScreenState extends State<SearchScreen> {
   // a release build has only the tor request. a quiet session asks as the
   // everyday one does (kDecoyLooksUp), or answers as adding by handle does
   Future<String> _peoplePost(String url, String body) async {
-    if (sessionQuiet && !kDecoyLooksUp) {
-      return unreachedLater(kRegistryNotReached);
-    }
-    if (kDebugMode) {
+    if (kDebugMode && peoplePostForTest == null && !sessionQuiet) {
       final dir = await getApplicationDocumentsDirectory();
       final f = File('${dir.path}/people_fixture.json');
       if (await f.exists()) {
@@ -288,9 +302,7 @@ class _SearchScreenState extends State<SearchScreen> {
     }
     // the decoy on a lane of its own, never the everyday one's circuits;
     // each everyday search on a circuit of its own
-    return sessionQuiet
-        ? engine.decoyTorPost(url, body)
-        : engine.searchPost(url, body);
+    return registryPost(url, body);
   }
 
   void _openPerson(PublicHandle p) {
@@ -304,6 +316,12 @@ class _SearchScreenState extends State<SearchScreen> {
     HapticFeedback.selectionClick();
     setState(() => _kind = k);
     _run();
+    final t = _ctrl.text;
+    if (k == SearchKind.people &&
+        peopleQuery(t) != null &&
+        _peopleAsked != peopleQuery(t)) {
+      _askPeople();
+    }
   }
 
   String _nameOfPeer(String id) {
@@ -339,6 +357,27 @@ class _SearchScreenState extends State<SearchScreen> {
     final q = _ctrl.text;
     final kind = _kind;
     final my = ++_stamp;
+    // people: contacts by name or words, no messages
+    if (kind == SearchKind.people) {
+      final bare = q.trim().startsWith('@') ? q.trim().substring(1) : q;
+      setState(() {
+        _names = [
+          if (fold(bare.trim()).isNotEmpty)
+            for (final c in appState.contacts)
+              if (!c.blocked && contactMatches(bare, c.haloId, c.nickname))
+                _Name(
+                  peer: c.haloId,
+                  name: contactName(c.haloId, c.nickname).main,
+                  sub: c.haloId,
+                  avatar: c.avatar,
+                ),
+        ];
+        _chats = const [];
+        _done = true;
+        _shown = kind;
+      });
+      return;
+    }
     final match = ftsMatch(q);
     if (match == null && kind == SearchKind.all) {
       setState(() {
@@ -487,10 +526,29 @@ class _SearchScreenState extends State<SearchScreen> {
     final q = _ctrl.text;
     final Widget body;
     final String bodyKey;
-    final pq = _shown == SearchKind.all ? peopleQuery(q) : null;
-    final people = pq == null
+    final pq = _shown == SearchKind.all || _shown == SearchKind.people
+        ? peopleQuery(q)
+        : null;
+    final short =
+        pq == null &&
+        (looksLikePerson(q) || _shown == SearchKind.people) &&
+        tooShortToAsk(q);
+    final people = short
+        ? _People(
+            query: '',
+            asked: true,
+            busy: false,
+            short: true,
+            people: const [],
+            error: PeopleError.none,
+            onAsk: () {},
+            onOpen: _openPerson,
+            onAdd: () {},
+          )
+        : pq == null
         ? null
         : _People(
+            auto: _asksAlone(q),
             query: pq,
             asked: _peopleAsked == pq,
             busy: _peopleBusy,
@@ -507,7 +565,8 @@ class _SearchScreenState extends State<SearchScreen> {
               showAddContact(context);
             },
           );
-    if (ftsMatch(q) == null && _kind == SearchKind.all) {
+    if ((ftsMatch(q) == null && _kind == SearchKind.all) ||
+        (_kind == SearchKind.people && q.trim().replaceAll('@', '').isEmpty)) {
       body = const _Intro();
       bodyKey = 'intro';
     } else if (_done && _names.isEmpty && _chats.isEmpty && people == null) {
@@ -521,7 +580,7 @@ class _SearchScreenState extends State<SearchScreen> {
         kind: _shown,
         onOpen: _open,
         people: people,
-        peopleFirst: looksLikePerson(q),
+        peopleFirst: looksLikePerson(q) && _shown != SearchKind.people,
       );
       bodyKey = 'r$_shown';
     }
@@ -908,6 +967,7 @@ class _SearchFiltersState extends State<SearchFilters> {
     final kind = widget.kind;
     final items = [
       (SearchKind.all, l10n.searchFilterAll),
+      (SearchKind.people, l10n.searchPeople),
       (SearchKind.photos, l10n.searchFilterPhotos),
       (SearchKind.videos, l10n.searchFilterVideos),
       (SearchKind.files, l10n.searchFilterFiles),
@@ -1168,7 +1228,9 @@ class _Results extends StatelessWidget {
       children: [
         if (peopleFirst && people != null) people!,
         if (names.isNotEmpty) ...[
-          _Label(l10n.searchChats),
+          _Label(
+            kind == SearchKind.people ? l10n.restoreContacts : l10n.searchChats,
+          ),
           for (final n in names)
             _NameRow(
               n: n,
@@ -1208,7 +1270,13 @@ class _People extends StatelessWidget {
   final ValueChanged<PublicHandle> onOpen;
   // the qr and link ways in
   final VoidCallback onAdd;
+  // asked once the typing rests (find by @name): a wait, never the tap row
+  final bool auto;
+  // too short to ask yet
+  final bool short;
   const _People({
+    this.auto = false,
+    this.short = false,
     required this.query,
     required this.asked,
     required this.busy,
@@ -1225,7 +1293,22 @@ class _People extends StatelessWidget {
   Widget build(BuildContext context) {
     final still = MediaQuery.of(context).disableAnimations;
     final Widget inner;
-    if (!asked) {
+    if (short) {
+      inner = Padding(
+        key: const ValueKey('short'),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
+        child: Text(
+          l10n.findNameShort,
+          style: HaloType.sans(size: 13, color: HaloColors.text),
+        ),
+      );
+    } else if (!asked && auto) {
+      inner = const Padding(
+        key: ValueKey('busy'),
+        padding: EdgeInsets.fromLTRB(20, 10, 20, 10),
+        child: HaloBar(value: null, height: 3),
+      );
+    } else if (!asked) {
       inner = PressScale(
         key: const ValueKey('ask'),
         scale: 0.98,
@@ -1329,23 +1412,25 @@ class _People extends StatelessWidget {
             child: inner,
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
-          child: Text(
-            l10n.searchPeopleLine,
-            style: HaloType.mono(size: 9.5, color: HaloColors.text),
+        // tor only where it is tor: fast asks the registry straight
+        if (appState.sendMode == 'private')
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+            child: Text(
+              l10n.searchPeopleLine,
+              style: HaloType.mono(size: 9.5, color: HaloColors.text),
+            ),
           ),
-        ),
       ],
     );
   }
 }
 
 // the round seal the public page shows, its letter the handle's first
-class _Seal extends StatelessWidget {
+class PersonSeal extends StatelessWidget {
   final String handle;
   final double size;
-  const _Seal({required this.handle, required this.size});
+  const PersonSeal({super.key, required this.handle, required this.size});
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -1372,9 +1457,9 @@ class _Seal extends StatelessWidget {
   }
 }
 
-class _Tick extends StatelessWidget {
+class PersonTick extends StatelessWidget {
   final double size;
-  const _Tick({this.size = 14});
+  const PersonTick({super.key, this.size = 14});
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -1410,7 +1495,7 @@ class _PersonRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
         child: Row(
           children: [
-            _Seal(handle: p.handle, size: 42),
+            PersonSeal(handle: p.handle, size: 42),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -1432,7 +1517,7 @@ class _PersonRow extends StatelessWidget {
                       ),
                       if (p.verified) ...[
                         const SizedBox(width: 6),
-                        const _Tick(),
+                        const PersonTick(),
                       ],
                     ],
                   ),
@@ -1521,7 +1606,7 @@ class _PersonSheetState extends State<_PersonSheet>
           children: [
             const SheetHandle(),
             const SizedBox(height: 14),
-            _Seal(handle: p.handle, size: 68),
+            PersonSeal(handle: p.handle, size: 68),
             const SizedBox(height: 14),
             Text(
               ltr('@${p.handle}'),
@@ -1532,7 +1617,7 @@ class _PersonSheetState extends State<_PersonSheet>
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const _Tick(size: 13),
+                  const PersonTick(size: 13),
                   const SizedBox(width: 6),
                   Text(
                     l10n.peopleVerified,

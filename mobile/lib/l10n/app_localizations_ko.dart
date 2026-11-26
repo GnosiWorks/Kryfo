@@ -2808,7 +2808,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleAlreadyTaken => '이미 사용 중';
 
   @override
-  String get handleNameRule => '3~20자: a-z, 0-9, _';
+  String get handleNameRule => '5~20자: a-z, 0-9, _';
 
   @override
   String get handleWhatAHandleDoes => '사용자 이름으로 할 수 있는 것';
@@ -8276,10 +8276,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Android용 Kryfo에서 쓸 수 있어요';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo는 두 휴대폰 모두에서 이 채팅의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get chatShotsBothPhones => 'Kryfo는 두 휴대폰 모두에서 이 채팅의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요.';
 
   @override
-  String get chatShotsBlocksBoth => '두 휴대폰 모두에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get chatShotsBlocksBoth => '두 휴대폰 모두에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요.';
 
   @override
   String get chatShotsBlockedHere => '이 채팅에서는 Kryfo가 스크린샷을 막아요';
@@ -8332,7 +8332,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo는 이 방에 있는 모든 휴대폰에서 이 방의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get roomShotsBlocked => 'Kryfo는 이 방에 있는 모든 휴대폰에서 이 방의 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요.';
 
   @override
   String get roomShotsBlockedDesk => '이 방에서는 서로의 메시지 복사·전달·저장이 꺼져 있어요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
@@ -9084,9 +9084,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockStateUnlockPlain => '잠금 해제';
 
   @override
-  String get iconSheetOthers => '휴대폰의 다른 앱은 여전히 Kryfo가 설치된 걸 볼 수 있고, Android 자체 대화상자나 안내에 그 이름이 나올 수 있어요.';
-
-  @override
   String get iconSheetSaves => '평범한 아이콘을 쓰는 동안 새 사진, 동영상, 파일은 평범한 이름으로 휴대폰의 늘 쓰는 폴더에 저장돼요. 전에 저장한 것은 그대로예요.';
 
   @override
@@ -9294,7 +9291,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileDayLimit => '오늘 큰 파일을 많이 보냈어요. 내일 다시 시도해 주세요.';
 
   @override
-  String get groupShotsBlocksAll => '이 그룹의 모든 휴대폰에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요. 화면을 읽도록 허용된 앱이나, 이를 우회하도록 바꾼 휴대폰이나 앱은 막을 수 없어요.';
+  String get groupShotsBlocksAll => '이 그룹의 모든 휴대폰에서 스크린샷과 화면 녹화, 서로의 메시지 복사·전달·저장을 막아요.';
 
   @override
   String get groupShotsBlocksAllDesk => '여기서는 서로의 메시지 복사·전달·저장을 꺼요. Android용 Kryfo에서는 스크린샷과 화면 녹화도 막아요.';
@@ -9497,7 +9494,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => '연락처의 앱이 이 변경을 받으면, 그 기기는 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 다음에 온라인이 되면 그 기기에서 채팅을 완전히 지워요. 누군가 조작한 기기라면 이미 가진 것을 남겨 둘 수 있어요.';
+  String get devicesRemoveLine => '연락처의 앱이 이 변경을 받으면, 그 기기는 새 메시지를 받지 못하고 나로서 보낼 수도 없어요. 다음에 온라인이 되면 그 기기에서 채팅을 완전히 지워요.';
 
   @override
   String get devicesRemove => '제거';
@@ -13035,4 +13032,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get findNameRow => '@name으로 찾기';
+
+  @override
+  String get findNameRowLine => '공개 이름으로 사람을 찾습니다';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '글자나 숫자를 3개 이상 입력하세요';
 }
