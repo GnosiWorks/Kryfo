@@ -13,27 +13,19 @@ pivot shoulder_l 168,300
 pivot shoulder_r 344,300
 
 sticker 48 shoulder loop=2400 emoji=😏 since=1
-  # a close-up: the big one squeezes the small friend by the shoulders and
-  # leans in, smug at the viewer: a brow waggle, the grin widens, a slow
-  # smug blink. the friend sweats and glances up at him
-  node main   root           pivot=190,560
-  node pal    f_seal         pivot=400,520
+  # a close-up: the big one hugs a smaller friend seen from behind and
+  # squeezes him in, smug at the viewer: a brow waggle, the grin widens,
+  # a slow smug blink
+  node pal    f_back         pivot=385,560
   node arm    flipper_right  @344,300  pivot=shoulder_r
   node brow   brows[0]       pivot=224,124
   node grin   mouth[2:5]     pivot=260,270
-  node look0  f_eyes[1]
-  node look1  f_eyes[4]
-  rot   arm   0:0 150:0 330:-6:out 1000:-6 1250:0
-  y     pal   0:0 150:0 330:5:out 1000:5 1250:0
-  rot   main  0:0 150:0 330:-0.6:out 1000:-0.6 1250:0
+  rot   arm   0:0 150:0 330:-5:out 1000:-5 1250:0
+  y     pal   0:0 150:0 330:6:out 1000:6 1250:0
+  rot   pal   0:0 150:0 330:-2:out 1000:-2 1250:0
   rot   head  0:0 150:0 330:-2:out 1000:-2 1250:0  pivot=neck
   y     brow  0:0 450:0 550:-14:out 650:0 750:-14:out 870:0 !
   scale grin  0:1 450:1 600:1.12 1000:1
-  drop  f_sweat 16 300 1100 back=300 !
-  x     look0 0:0 1300:0 1420:6 1900:6 2050:0
-  x     look1 0:0 1300:0 1420:6 1900:6 2050:0
-  y     look0 0:0 1300:0 1420:-4 1900:-4 2050:0
-  y     look1 0:0 1300:0 1420:-4 1900:-4 2050:0
   blink 1600 slow
 
 sticker 49 blink loop=2600 emoji=😑 since=1
