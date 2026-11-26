@@ -42,6 +42,8 @@ import 'package:kryfo/main.dart'
         ownApplyForTest,
         ownPassForTest,
         ownGroupFlushForTest,
+        ownPassDueForTest,
+        ownPassSoonResetForTest,
         AppStateRooms,
         AppStateGroupLanes,
         ownTellMeForTest,
@@ -1626,6 +1628,32 @@ void main() {
       expect(went.last, contains('from the desk'));
       expect(await s.query('group_ctl_out'), isEmpty);
     }, skip: skip);
+
+    test('a create that leaves the lane unsent, for a member no longer in '
+        'the group, tells my devices too', () async {
+      await owedCreate('old-friend');
+      await s.delete('group_members', where: "halo_id = 'old-friend'");
+      ownPassSoonResetForTest();
+      await app.owedDueForTest('old-friend');
+      await app.ctlPassForTest;
+      expect(await s.query('group_ctl_out'), isEmpty);
+      expect(ownPassDueForTest, isTrue);
+    }, skip: skip);
+
+    test(
+      'only a create row counts as owed, whatever a frame row says',
+      () async {
+        await owedCreate('old-friend');
+        await db.queueGroupWrapped(
+          'g1',
+          ['bob'],
+          _f({'u': 'u-c', 'm': '"t":"create"', 'g': 'g1'}),
+          now: 1,
+        );
+        expect(await db.groupCreateOwed('g1'), ['old-friend']);
+      },
+      skip: skip,
+    );
 
     test('a linked computer sends nothing itself to a member its phone says '
         'still waits for the create: the phone gets it, naming them', () async {

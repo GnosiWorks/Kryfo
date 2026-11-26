@@ -606,17 +606,17 @@ mixin _GroupOwedRows implements GroupOwedStore {
     await db.delete('group_ctl_out', where: 'id = ?', whereArgs: [id]);
   }
 
-  /// the members still to get a control of [groupId]
   /// the members of [groupId] still to get its create: the group is not
   /// there for them yet, and a frame that reaches them first is dropped
   Future<List<String>> groupCreateOwed(String groupId) async {
     final db = await open();
     final out = <String>{};
+    // only rows that may be a create are read, then each is checked
     for (final r in await db.query(
       'group_ctl_out',
       columns: ['member', 'ctl'],
-      where: 'group_id = ?',
-      whereArgs: [groupId],
+      where: 'group_id = ? AND ctl LIKE ?',
+      whereArgs: [groupId, '%"t":"create"%'],
     )) {
       final c = r['ctl'];
       if (groupUnsendOf(c) != null ||
@@ -634,6 +634,7 @@ mixin _GroupOwedRows implements GroupOwedStore {
     return out.toList()..sort();
   }
 
+  /// the members still to get a control of [groupId]
   Future<Set<String>> groupCtlWaiting(String groupId) async {
     final db = await open();
     final rows = await db.query(

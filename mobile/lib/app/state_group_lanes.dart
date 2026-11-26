@@ -309,6 +309,7 @@ extension AppStateGroupLanes on AppState {
             gc != null && await _ctlStillOwed(d, groupId, member, gc);
         if (!owed) {
           await d.dropGroupCtl(id);
+          _createLeft(gc);
           continue;
         }
         if ((r['tries'] as int? ?? 0) >= kGroupOwedTries) {
@@ -323,6 +324,7 @@ extension AppStateGroupLanes on AppState {
               gc?.type == 'end' && await d.groupExists(groupId);
           if (un == null && !kept) {
             await d.dropGroupCtl(id);
+            _createLeft(gc);
             continue;
           }
           if (!force) return false;
@@ -371,10 +373,7 @@ extension AppStateGroupLanes on AppState {
         }
         await d.dropGroupCtl(id);
         sent = true;
-        // the group is there for them now: my devices may send them again
-        if (gc?.type == 'create' && linkedDevicesOn && !linkedRole) {
-          _ownPassSoon();
-        }
+        _createLeft(gc);
       }
     } catch (e) {
       dlog('group ctl: ${e.runtimeType}');
@@ -389,6 +388,14 @@ extension AppStateGroupLanes on AppState {
       }
     }
     return true;
+  }
+
+  // a create gone from a lane, sent or not: the members my phone tells my
+  // devices still wait for one change, and they may send them again
+  void _createLeft(GroupControl? gc) {
+    if (gc?.type == 'create' && linkedDevicesOn && !linkedRole) {
+      _ownPassSoon();
+    }
   }
 
   Future<bool> _frameStillOwed(

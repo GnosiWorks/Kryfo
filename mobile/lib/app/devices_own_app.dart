@@ -2202,5 +2202,16 @@ bool _ownPaused = false;
 const kOwnHeldMost = 2048;
 Timer? _ownPassTimer;
 
+/// whether a pass of my state to my devices is due
+@visibleForTesting
+bool get ownPassDueForTest => _ownPassTimer != null;
+
+/// no pass due, as at a start
+@visibleForTesting
+void ownPassSoonResetForTest() {
+  _ownPassTimer?.cancel();
+  _ownPassTimer = null;
+}
+
 /// how long after the lists moved the chats' state is told
 const kOwnPassAfter = Duration(seconds: 3);
