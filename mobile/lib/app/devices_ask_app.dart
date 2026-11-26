@@ -213,15 +213,20 @@ extension AppStateAsks on AppState {
     final d = await live.open();
     final now = askClock();
     final waits = await _askMap(d, kOwnAsksMeta);
-    // what the phone never answered in time waits no more
+    // what the phone never answered waits no more. a short-lived one is
+    // kept as long as any, so the phone's late no is still said here
     waits.removeWhere((_, w) {
       final t = w is Map ? w['t'] : null;
-      final k = w is Map && w['k'] is String ? w['k'] as String : kAskAdd;
-      return t is! int || now - t > ownAskLife(k).inMilliseconds || t > now;
+      return t is! int || now - t > kOwnAskFor.inMilliseconds || t > now;
     });
-    // the same one asked already: it is on its way
+    // the same one asked already, still standing: it is on its way
     if (waits.values.any(
-      (w) => w is Map && w['l'] == text && (w['k'] ?? kAskAdd) == kind,
+      (w) =>
+          w is Map &&
+          w['l'] == text &&
+          (w['k'] ?? kAskAdd) == kind &&
+          w['t'] is int &&
+          now - (w['t'] as int) <= ownAskLife(kind).inMilliseconds,
     )) {
       await _askMapPut(d, kOwnAsksMeta, waits);
       return sent;
@@ -426,6 +431,9 @@ extension AppStateAsks on AppState {
       await renameGroupAndAnnounce(id, g.name!);
       return (kAskOk, id);
     }
+    // an add can pause the screenshot block for everyone, which the phone
+    // asks the person about first: with the block on, adds are the phone's
+    if (row['shots_on'] == 1) return phone;
     final there = await live.getGroupMembers(id);
     final add = [
       for (final m in g.members!)

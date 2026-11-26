@@ -442,6 +442,11 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       if (!ok) return;
     }
     if (picked != null && picked.isNotEmpty && linkedRole) {
+      // an add that would pause the block is asked on the phone
+      if (_shots.on) {
+        if (mounted) showHaloToast(context, l10n.linkedDoOnPhone);
+        return;
+      }
       final line = await appState.askPhoneForGroup(
         kAskGroupAdd,
         group: widget.groupId,

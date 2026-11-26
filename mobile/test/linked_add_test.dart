@@ -11,6 +11,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart' hide LockState;
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,6 +27,7 @@ import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/main.dart'
     show
         AppState,
+        appState,
         HaloDb,
         HaloEngine,
         RemoteAdd,
@@ -61,6 +63,9 @@ import 'package:kryfo/main.dart'
         AppStateOutbox,
         AppStateRoute;
 import 'package:kryfo/restore_undo.dart' show takenTables;
+import 'package:kryfo/screens/home_screen.dart' show ContactPreview;
+import 'package:kryfo/screens/new_group_screen.dart';
+import 'package:kryfo/theme.dart' show buildHaloTheme;
 import 'package:kryfo/rooms.dart' show RoomLink;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
@@ -676,6 +681,11 @@ void main() {
       final kinds = [for (final (k, _, _) in told.ops) k];
       expect(kinds, ['group', 'asked']);
       expect(told.ops.first.$3, isNull);
+      // as the phone holds it: me among the members, mine to run
+      final op = told.ops.first.$2;
+      expect((op['m'] as List).toSet(), {'me', 'wren', 'robin'});
+      expect((op['r'] as Map)['is_admin'], 1);
+      expect((op['r'] as Map)['admin_id'], 'me');
       expect(told.said.single, (a.id, kAskOk, id, _desk));
       // the same ask again makes nothing more
       expect(await take(a), isTrue);
@@ -753,6 +763,14 @@ void main() {
       );
       expect(await take(late), isFalse);
       expect((await s.query('groups')).single['name'], 'Night');
+      // with the block on, an add could pause it: that is the phone's
+      await s.update('groups', {'shots_on': 1});
+      await contact('jay');
+      final shots = groupAsk(44, kAskGroupAdd, group: id, members: ['jay']);
+      await take(shots);
+      expect(told.said.last, (shots.id, kAskOnPhone, null, _desk));
+      expect(await s.query('group_members', where: "halo_id = 'jay'"), isEmpty);
+      await s.update('groups', {'shots_on': 0});
       // a group someone else runs is theirs
       await s.update('groups', {'is_admin': 0, 'admin_id': 'wren'});
       final theirs = groupAsk(43, kAskGroupName, group: id, name: 'Mine');
@@ -1100,13 +1118,18 @@ void main() {
       expect(said, isEmpty);
     }, skip: skip);
 
-    test('a rename it never heard back about stops waiting after ten '
-        'minutes', () async {
+    test('a rename past its ten minutes is asked again, and the phone\'s '
+        'late no on the old one is still said', () async {
       await app.askPhoneForGroup(kAskGroupName, group: 'g1', name: 'Night');
-      expect(await meta(kOwnAsksMeta), hasLength(1));
+      final old = told.asks.single;
       now += kOwnGroupChangeFor.inMilliseconds + 1;
-      await app.askPhoneForGroup(kAskGroupName, group: 'g1', name: 'Day');
-      expect((await meta(kOwnAsksMeta)).values.single['l'], contains('Day'));
+      expect(
+        await app.askPhoneForGroup(kAskGroupName, group: 'g1', name: 'Night'),
+        l10n.linkedChangeAskSent,
+      );
+      expect(told.asks, hasLength(2));
+      expect(await word({'a': old.id, 'x': kAskOnPhone}), isTrue);
+      expect(said, [l10n.linkedDoOnPhone]);
     }, skip: skip);
 
     test('an older phone gets no ask: the computer says it is the '
@@ -1152,5 +1175,80 @@ void main() {
       );
       expect(told.asks, isEmpty);
     }, skip: skip);
+  });
+
+  group('a linked computer\'s new group screen', () {
+    late List<ContactPreview> was;
+    setUp(() {
+      if (skip != null) return;
+      linkedRoleForTest = true;
+      phoneGroupsForTest = true;
+      was = appState.contacts;
+      appState.contacts = [ContactPreview(haloId: 'wren', avatarSeed: 'w')];
+    });
+    tearDown(() {
+      if (skip != null) return;
+      appState.contacts = was;
+    });
+
+    Future<void> open(WidgetTester t) async {
+      await t.pumpWidget(
+        MaterialApp(
+          theme: buildHaloTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (c) => Scaffold(
+              body: TextButton(
+                onPressed: () => openNewGroup(c, onAdd: () async {}),
+                child: const Text('go'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.text('go'));
+      await t.pumpAndSettle();
+    }
+
+    Future<void> fillAndCreate(WidgetTester t) async {
+      await t.enterText(find.byType(TextField).first, 'Night shift');
+      await t.tap(find.text('wren'));
+      await t.pump();
+      await t.tap(find.text(l10n.newGroupCreate));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+    }
+
+    testWidgets('create asks the phone, says so and closes', (t) async {
+      await open(t);
+      expect(find.byType(NewGroupScreen), findsOneWidget);
+      await fillAndCreate(t);
+      expect(told.asks.single.kind, kAskNewGroup);
+      expect(ownGroupAskOf(told.asks.single)?.members, ['wren']);
+      expect(find.text(l10n.linkedGroupAskSent), findsOneWidget);
+      await t.pumpAndSettle(const Duration(seconds: 5));
+      expect(find.byType(NewGroupScreen), findsNothing);
+      // nothing was made here
+      expect(await s.query('groups'), isEmpty);
+    }, skip: skip != null);
+
+    testWidgets('an ask that cannot leave keeps the screen and says '
+        'why', (t) async {
+      told.mayAsk = false;
+      await open(t);
+      await fillAndCreate(t);
+      expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
+      await t.pumpAndSettle(const Duration(seconds: 5));
+      expect(find.byType(NewGroupScreen), findsOneWidget);
+    }, skip: skip != null);
+
+    testWidgets('an older phone: no screen, one line', (t) async {
+      phoneGroupsForTest = false;
+      await open(t);
+      expect(find.byType(NewGroupScreen), findsNothing);
+      expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
+      await t.pumpAndSettle(const Duration(seconds: 5));
+    }, skip: skip != null);
   });
 }
