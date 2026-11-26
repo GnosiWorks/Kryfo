@@ -13115,4 +13115,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get findNameShort => 'Tapez au moins 3 lettres ou chiffres';
+
+  @override
+  String get settingsCantStop => 'Ce que Kryfo ne peut pas empêcher';
+
+  @override
+  String get cantStopLede => 'Chaque fonction de Kryfo fait ce qu’elle annonce. Voici où chacune s’arrête.';
+
+  @override
+  String get cantStopShotsHead => 'Le blocage des captures dans les discussions, groupes et salons';
+
+  @override
+  String get cantStopShotsA11y => 'Les applis que vous avez autorisées à lire l’écran (applis d’accessibilité) peuvent toujours lire la discussion.';
+
+  @override
+  String get cantStopShotsMod => 'Un téléphone rooté ou modifié, ou une copie de Kryfo modifiée pour ignorer le blocage.';
+
+  @override
+  String get cantStopShotsDesk => 'Sur les ordinateurs Linux, les captures ne peuvent pas être bloquées. Sous Windows, Bloquer l’IA et les captures s’en charge.';
+
+  @override
+  String get cantStopAiHead => 'Bloquer l’IA et les captures';
+
+  @override
+  String get cantStopAiA11y => 'Sous Android 8 à 13, les applis à qui vous avez donné accès à l’écran (accessibilité) peuvent toujours lire Kryfo. À partir d’Android 14, seuls de vrais outils d’accessibilité comme TalkBack le peuvent.';
+
+  @override
+  String get cantStopAiGemini => 'L’automatisation d’écran plus récente de Gemini (Android 16, certains téléphones Pixel et Galaxy) ne fonctionne que dans les applis que vous choisissez, et Kryfo n’en fait pas partie. Nous n’avons pas encore pu la tester.';
+
+  @override
+  String get cantStopAiKeyboard => 'Votre appli de clavier voit ce que vous tapez, dans Kryfo comme dans toute appli. Utilisez un clavier en qui vous avez confiance.';
+
+  @override
+  String get cantStopAiDesk => 'Sous Windows, Recall et la capture d’écran sont bloqués. Linux ne peut pas les bloquer.';
+
+  @override
+  String get cantStopIconHead => 'Masquer l’icône de l’appli';
+
+  @override
+  String get cantStopIconApps => 'Les autres applis de votre téléphone peuvent toujours voir que Kryfo est installé.';
+
+  @override
+  String get cantStopIconAndroid => 'Les propres boîtes de dialogue et demandes d’Android peuvent afficher son nom.';
+
+  @override
+  String get cantStopDeviceHead => 'Retirer un appareil lié';
+
+  @override
+  String get cantStopDeviceKept => 'Un appareil que quelqu’un a trafiqué peut garder les messages qu’il a déjà.';
+
+  @override
+  String get cantStopCleanHead => 'Nettoyer les photos et vidéos';
+
+  @override
+  String get cantStopCleanMarks => 'Les filigranes invisibles et l’empreinte propre au capteur de l’appareil photo restent dans l’image.';
+
+  @override
+  String get cantStopCleanShown => 'Ce que l’image montre (visages, lieux, reflets) reste aussi.';
+
+  @override
+  String get cantStopPassHead => 'La phrase de passe sur un ordinateur';
+
+  @override
+  String get cantStopPassGuess => 'Quelqu’un qui copie le dossier de Kryfo peut essayer des phrases de passe sur son propre ordinateur. Quatre mots aléatoires ou plus tiennent bon, une phrase de passe courte non.';
+
+  @override
+  String get cantStopOnSite => 'Lire sur kryfo.app';
 }

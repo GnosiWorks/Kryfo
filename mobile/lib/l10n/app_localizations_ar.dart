@@ -13378,4 +13378,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get findNameShort => 'اكتب 3 أحرف أو أرقام على الأقل';
+
+  @override
+  String get settingsCantStop => 'ما لا يستطيع Kryfo منعه';
+
+  @override
+  String get cantStopLede => 'كل ميزة في Kryfo تفعل ما تقوله. هنا تجد أين تنتهي كل واحدة منها.';
+
+  @override
+  String get cantStopShotsHead => 'منع لقطات الشاشة في المحادثات والمجموعات والغرف';
+
+  @override
+  String get cantStopShotsA11y => 'التطبيقات التي سمحت لها بقراءة الشاشة (تطبيقات تسهيل الاستخدام) لا تزال تستطيع قراءة المحادثة.';
+
+  @override
+  String get cantStopShotsMod => 'هاتف مُروَّت أو معدَّل، أو نسخة من Kryfo عُدِّلت لتتجاهل المنع.';
+
+  @override
+  String get cantStopShotsDesk => 'على حواسيب Linux لا يمكن منع لقطات الشاشة. على Windows يتولّى ذلك «منع الذكاء الاصطناعي ولقطات الشاشة».';
+
+  @override
+  String get cantStopAiHead => 'منع الذكاء الاصطناعي ولقطات الشاشة';
+
+  @override
+  String get cantStopAiA11y => 'على Android من 8 إلى 13، التطبيقات التي منحتها الوصول إلى الشاشة (تسهيل الاستخدام) لا تزال تستطيع قراءة Kryfo. ابتداءً من Android 14، لا تستطيع ذلك إلا أدوات تسهيل الاستخدام الحقيقية مثل TalkBack.';
+
+  @override
+  String get cantStopAiGemini => 'أتمتة الشاشة الأحدث في Gemini (Android 16، بعض هواتف Pixel وGalaxy) تعمل فقط في التطبيقات التي تختارها، وKryfo ليس منها. لم نتمكن من اختبارها بعد.';
+
+  @override
+  String get cantStopAiKeyboard => 'تطبيق لوحة المفاتيح يرى ما تكتبه، في Kryfo كما في كل تطبيق. استخدم لوحة مفاتيح تثق بها.';
+
+  @override
+  String get cantStopAiDesk => 'على Windows يُمنع Recall والتقاط الشاشة. لا يستطيع Linux منعهما.';
+
+  @override
+  String get cantStopIconHead => 'إخفاء أيقونة التطبيق';
+
+  @override
+  String get cantStopIconApps => 'التطبيقات الأخرى على هاتفك لا تزال ترى أن Kryfo مثبّت.';
+
+  @override
+  String get cantStopIconAndroid => 'قد تعرض نوافذ Android وطلباته الخاصة اسمه.';
+
+  @override
+  String get cantStopDeviceHead => 'إزالة جهاز مرتبط';
+
+  @override
+  String get cantStopDeviceKept => 'الجهاز الذي عبث به أحد قد يحتفظ بالرسائل التي لديه أصلًا.';
+
+  @override
+  String get cantStopCleanHead => 'تنظيف الصور ومقاطع الفيديو';
+
+  @override
+  String get cantStopCleanMarks => 'العلامات المائية غير المرئية وبصمة مستشعر الكاميرا نفسه تبقى في الصورة.';
+
+  @override
+  String get cantStopCleanShown => 'وما تُظهره الصورة (الوجوه والأماكن والانعكاسات) يبقى أيضًا.';
+
+  @override
+  String get cantStopPassHead => 'عبارة المرور على الحاسوب';
+
+  @override
+  String get cantStopPassGuess => 'من ينسخ مجلد Kryfo يستطيع تجربة عبارات المرور على حاسوبه. أربع كلمات عشوائية أو أكثر تصمد، أما عبارة المرور القصيرة فلا.';
+
+  @override
+  String get cantStopOnSite => 'اقرأها على kryfo.app';
 }

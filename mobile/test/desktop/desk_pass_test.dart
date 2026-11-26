@@ -189,7 +189,7 @@ void main() {
   // a computer has no store: the switch and a check by hand are its only
   // way to hear of a new version, over tor and signed as on the phone
   testWidgets('a computer offers the update check and a check now', (t) async {
-    await _world(t, size: const Size(1280, 2600));
+    await _world(t, size: const Size(1280, 2800));
     final k = ed.generateKey();
     var served = '9.0.0';
     var tor = true;

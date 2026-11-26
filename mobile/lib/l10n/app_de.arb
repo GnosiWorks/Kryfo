@@ -3733,5 +3733,30 @@
   "findNameRow": "Per @name finden",
   "findNameRowLine": "Jemanden über seinen öffentlichen Namen finden",
   "findNameHint": "name",
-  "findNameShort": "Mindestens 3 Buchstaben oder Ziffern eingeben"
+  "findNameShort": "Mindestens 3 Buchstaben oder Ziffern eingeben",
+  "cantStopLede": "Jede Funktion in Kryfo tut, was sie sagt. Hier steht, wo jede endet.",
+  "cantStopShotsHead": "Screenshot-Sperre in Chats, Gruppen und Räumen",
+  "cantStopShotsA11y": "Apps, denen du erlaubt hast, den Bildschirm zu lesen (Bedienungshilfen), können den Chat weiterhin lesen.",
+  "cantStopShotsMod": "Ein gerootetes oder verändertes Handy, oder eine Kopie von Kryfo, die so verändert wurde, dass sie die Sperre ignoriert.",
+  "cantStopShotsDesk": "Auf Linux-Computern lassen sich Screenshots nicht sperren. Unter Windows übernimmt das KI und Screenshots blockieren.",
+  "cantStopAiHead": "KI und Screenshots blockieren",
+  "cantStopAiA11y": "Unter Android 8 bis 13 können Apps, denen du Bildschirmzugriff gegeben hast (Bedienungshilfen), Kryfo weiterhin lesen. Ab Android 14 können das nur echte Bedienungshilfen wie TalkBack.",
+  "cantStopAiGemini": "Geminis neuere Bildschirmautomatisierung (Android 16, einige Pixel- und Galaxy-Handys) funktioniert nur in Apps, die du auswählst, und Kryfo gehört nicht dazu. Wir konnten sie noch nicht testen.",
+  "cantStopAiKeyboard": "Deine Tastatur-App sieht, was du tippst, in Kryfo wie in jeder App. Nimm eine Tastatur, der du vertraust.",
+  "cantStopAiDesk": "Unter Windows sind Recall und Bildschirmaufnahmen blockiert. Linux kann sie nicht blockieren.",
+  "cantStopIconHead": "Das App-Symbol verstecken",
+  "cantStopIconApps": "Andere Apps auf deinem Handy können weiterhin sehen, dass Kryfo installiert ist.",
+  "cantStopIconAndroid": "Androids eigene Dialoge und Abfragen können seinen Namen zeigen.",
+  "cantStopDeviceHead": "Ein verknüpftes Gerät entfernen",
+  "cantStopDeviceKept": "Ein Gerät, an dem jemand etwas verändert hat, kann die Nachrichten behalten, die es schon hat.",
+  "cantStopCleanHead": "Fotos und Videos bereinigen",
+  "cantStopCleanMarks": "Unsichtbare Wasserzeichen und der eigene Fingerabdruck des Kamerasensors bleiben im Bild.",
+  "cantStopCleanShown": "Was das Bild zeigt (Gesichter, Orte, Spiegelungen), bleibt ebenfalls.",
+  "cantStopPassHead": "Passphrase auf einem Computer",
+  "cantStopPassGuess": "Wer den Ordner von Kryfo kopiert, kann auf dem eigenen Computer Passphrasen ausprobieren. Vier oder mehr zufällige Wörter halten stand, eine kurze Passphrase nicht.",
+  "cantStopOnSite": "Auf kryfo.app lesen",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Was Kryfo nicht verhindern kann"
 }
