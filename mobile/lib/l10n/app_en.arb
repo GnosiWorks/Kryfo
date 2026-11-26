@@ -17641,5 +17641,97 @@
   "pcUpdateCouldNotStart": "Couldn't start the update. Try again in a moment.",
   "@pcUpdateCouldNotStart": {
     "description": "widgets/update_card.dart: computer only, the installer could not be started"
+  },
+  "settingsCantStop": "What Kryfo can't stop",
+  "@settingsCantStop": {
+    "description": "screens/settings_screen.dart: last line of the Your protections card, opens the in-app screen of what each protection cannot stop; also that screen's title"
+  },
+  "cantStopLede": "Every feature in Kryfo does what it says. This is where each one ends.",
+  "@cantStopLede": {
+    "description": "screens/cant_stop_screen.dart: the screen's first line, the site's threat.cant.lede"
+  },
+  "cantStopShotsHead": "Screenshot blocking in chats, groups and rooms",
+  "@cantStopShotsHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.h"
+  },
+  "cantStopShotsA11y": "Apps you allowed to read the screen (accessibility apps) can still read the chat.",
+  "@cantStopShotsA11y": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.a11y"
+  },
+  "cantStopShotsMod": "A rooted or modified phone, or a copy of Kryfo changed to ignore the block.",
+  "@cantStopShotsMod": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.mod"
+  },
+  "cantStopShotsCamera": "A second camera pointed at the screen.",
+  "@cantStopShotsCamera": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.camera"
+  },
+  "cantStopShotsDesk": "On Linux computers screenshots can't be blocked. On Windows, Block AI and screenshots covers it.",
+  "@cantStopShotsDesk": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.desk"
+  },
+  "cantStopAiHead": "Block AI and screenshots",
+  "@cantStopAiHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.h"
+  },
+  "cantStopAiA11y": "On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.",
+  "@cantStopAiA11y": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.a11y"
+  },
+  "cantStopAiGemini": "Gemini's newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn't one of them. We haven't been able to test it yet.",
+  "@cantStopAiGemini": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.gemini"
+  },
+  "cantStopAiKeyboard": "Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.",
+  "@cantStopAiKeyboard": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.keyboard"
+  },
+  "cantStopAiDesk": "On Windows, Recall and screen capture are blocked. Linux can't block them.",
+  "@cantStopAiDesk": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.desk"
+  },
+  "cantStopIconHead": "Hiding the app icon",
+  "@cantStopIconHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.icon.h"
+  },
+  "cantStopIconApps": "Other apps on your phone can still see that Kryfo is installed.",
+  "@cantStopIconApps": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.icon.apps"
+  },
+  "cantStopIconAndroid": "Android's own dialogs and prompts may show its name.",
+  "@cantStopIconAndroid": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.icon.android"
+  },
+  "cantStopDeviceHead": "Removing a linked device",
+  "@cantStopDeviceHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.device.h"
+  },
+  "cantStopDeviceKept": "A device someone has tampered with may keep the messages it already has.",
+  "@cantStopDeviceKept": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.device.kept"
+  },
+  "cantStopCleanHead": "Cleaning photos and videos",
+  "@cantStopCleanHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.clean.h"
+  },
+  "cantStopCleanMarks": "Invisible watermarks and the camera sensor's own fingerprint stay in the picture.",
+  "@cantStopCleanMarks": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.clean.marks"
+  },
+  "cantStopCleanShown": "What the picture shows (faces, places, reflections) stays too.",
+  "@cantStopCleanShown": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.clean.shown"
+  },
+  "cantStopPassHead": "Passphrase on a computer",
+  "@cantStopPassHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.pass.h"
+  },
+  "cantStopPassGuess": "Someone who copies Kryfo's folder can try passphrases on their own computer. Four or more random words hold up; a short passphrase doesn't.",
+  "@cantStopPassGuess": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.pass.guess"
+  },
+  "cantStopOnSite": "Read it on kryfo.app",
+  "@cantStopOnSite": {
+    "description": "screens/cant_stop_screen.dart: last line of the screen, opens kryfo.app/threat#cant-stop in the browser"
   }
 }

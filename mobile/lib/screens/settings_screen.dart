@@ -63,6 +63,7 @@ import '../desktop/desktop_mode.dart'
     show ComputerLockView, ComputerSeal, computerLock, desktopRun, onDesktop;
 import '../last_backup.dart' show backupFresh, backupWhen, loadLastBackup;
 import 'notifications_screen.dart';
+import 'cant_stop_screen.dart';
 import 'icon_screen.dart';
 import '../app_icon.dart' show AppFace, AppFaceWords, appFaceNow, readAppFace;
 import '../widgets/halo_rows.dart';
@@ -86,6 +87,58 @@ import '../wipe_word.dart';
 import '../first_contact.dart' show firstFails;
 import '../update_check.dart' show UpdateAnswer, updateNotice;
 import '../widgets/update_card.dart' show openDownloadPage;
+
+/// the card's last line: where each protection ends, read in the app. not
+/// a protection: no mark of its own and not in the meter
+class CantStopLine extends StatelessWidget {
+  final VoidCallback onTap;
+  const CantStopLine({super.key, required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          child: Divider(height: 1, thickness: 0.5, color: HaloColors.line),
+        ),
+        Semantics(
+          button: true,
+          child: PressScale(
+            scale: 0.98,
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+                child: Row(
+                  children: [
+                    Icon(Icons.info_outline, size: 18, color: HaloColors.text2),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        l10n.settingsCantStop,
+                        style: HaloType.sans(size: 13, color: HaloColors.text),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Icon(
+                      Directionality.of(context) == TextDirection.rtl
+                          ? Icons.chevron_left
+                          : Icons.chevron_right,
+                      size: 16,
+                      color: HaloColors.text3,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
 
 // one protection: a ring that fills on the house spring and ticks, and its
 // state, which rises in when it changes. turning on washes the line amber
@@ -776,6 +829,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               onTap: _openNotifications,
                             ),
                           ),
+                        ),
+                        CantStopLine(
+                          key: const ValueKey('cantStopLine'),
+                          onTap: () => Navigator.of(
+                            context,
+                            // with block ai: CantStopScreen(blockAi: blockAiHere)
+                          ).push(haloRoute(const CantStopScreen())),
                         ),
                       ],
                     ),

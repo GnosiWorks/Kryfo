@@ -3729,5 +3729,94 @@
   "pcUpdateLater": "በኋላ",
   "pcUpdateRefused": "ይህ ውርድ ከተፈረመው ልቀት ጋር አልተዛመደም፣ ስለዚህ ምንም አልተጫነም። Kryfoን ከማውረጃ ገጹ ያግኙ።",
   "pcUpdateNoFolder": "Kryfo እዚህ የራሱን አቃፊ ማዘመን አይችልም። አዲሱ ስሪት በማውረጃ ገጹ ላይ አለ።",
-  "pcUpdateCouldNotStart": "ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።"
+  "pcUpdateCouldNotStart": "ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።",
+  "cantStopLede": "በKryfo ውስጥ ያለ እያንዳንዱ ባህሪ የሚለውን ያደርጋል። እያንዳንዱ የት እንደሚያበቃ እዚህ ተጽፏል።",
+  "@cantStopLede": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsHead": "በውይይቶች፣ በቡድኖች እና በክፍሎች ውስጥ ስክሪንሾትን ማገድ",
+  "@cantStopShotsHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsA11y": "ስክሪኑን እንዲያነቡ የፈቀዱላቸው መተግበሪያዎች (የተደራሽነት መተግበሪያዎች) አሁንም ውይይቱን ማንበብ ይችላሉ።",
+  "@cantStopShotsA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsMod": "ሩት የተደረገ ወይም የተቀየረ ስልክ፣ ወይም እገዳውን ችላ እንዲል የተቀየረ የKryfo ቅጂ።",
+  "@cantStopShotsMod": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsCamera": "ወደ ስክሪኑ የተመለከተ ሌላ ካሜራ።",
+  "@cantStopShotsCamera": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsDesk": "በLinux ኮምፒውተሮች ላይ ስክሪንሾቶች ሊታገዱ አይችሉም። በWindows ላይ AIን እና ስክሪንሾቶችን አግድ ይሸፍነዋል።",
+  "@cantStopShotsDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiHead": "AIን እና ስክሪንሾቶችን አግድ",
+  "@cantStopAiHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiA11y": "በAndroid 8 እስከ 13፣ የስክሪን መዳረሻ የሰጧቸው መተግበሪያዎች (ተደራሽነት) አሁንም Kryfoን ማንበብ ይችላሉ። ከAndroid 14 ጀምሮ እንደ TalkBack ያሉ እውነተኛ የተደራሽነት መሣሪያዎች ብቻ ይችላሉ።",
+  "@cantStopAiA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiGemini": "የGemini አዲሱ የስክሪን አውቶሜሽን (Android 16፣ አንዳንድ Pixel እና Galaxy ስልኮች) እርስዎ በሚመርጧቸው መተግበሪያዎች ብቻ ይሠራል፣ Kryfo ደግሞ ከእነሱ አንዱ አይደለም። እስካሁን ልንሞክረው አልቻልንም።",
+  "@cantStopAiGemini": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiKeyboard": "የቁልፍ ሰሌዳ መተግበሪያዎ እንደማንኛውም መተግበሪያ በKryfo ውስጥም የሚተይቡትን ያያል። የሚያምኑትን የቁልፍ ሰሌዳ ይጠቀሙ።",
+  "@cantStopAiKeyboard": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiDesk": "በWindows ላይ Recall እና የስክሪን ቀረጻ ታግደዋል። Linux ሊያግዳቸው አይችልም።",
+  "@cantStopAiDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconHead": "የመተግበሪያውን አዶ መደበቅ",
+  "@cantStopIconHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconApps": "በስልክዎ ላይ ያሉ ሌሎች መተግበሪያዎች አሁንም Kryfo መጫኑን ማየት ይችላሉ።",
+  "@cantStopIconApps": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconAndroid": "የAndroid የራሱ መገናኛዎች እና ጥያቄዎች ስሙን ሊያሳዩ ይችላሉ።",
+  "@cantStopIconAndroid": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceHead": "የተገናኘ መሣሪያን ማስወገድ",
+  "@cantStopDeviceHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceKept": "አንድ ሰው የነካካው መሣሪያ አስቀድሞ ያሉትን መልእክቶች ሊይዝ ይችላል።",
+  "@cantStopDeviceKept": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanHead": "ፎቶዎችን እና ቪዲዮዎችን ማጽዳት",
+  "@cantStopCleanHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanMarks": "የማይታዩ የውሃ ምልክቶች እና የካሜራው ሴንሰር የራሱ አሻራ በምስሉ ውስጥ ይቀራሉ።",
+  "@cantStopCleanMarks": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanShown": "ምስሉ የሚያሳየውም (ፊቶች፣ ቦታዎች፣ ነጸብራቆች) ይቀራል።",
+  "@cantStopCleanShown": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassHead": "በኮምፒውተር ላይ የይለፍ ሐረግ",
+  "@cantStopPassHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassGuess": "የKryfoን አቃፊ የሚቀዳ ሰው በራሱ ኮምፒውተር ላይ የይለፍ ሐረጎችን መሞከር ይችላል። አራት ወይም ከዚያ በላይ የዘፈቀደ ቃላት ይቋቋማሉ፤ አጭር የይለፍ ሐረግ ግን አይቋቋምም።",
+  "@cantStopPassGuess": {
+    "description": "needs-native-check"
+  },
+  "cantStopOnSite": "በkryfo.app ላይ ያንብቡ",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Kryfo ማስቆም የማይችለው"
 }

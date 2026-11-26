@@ -3729,5 +3729,31 @@
   "pcUpdateLater": "Nanti",
   "pcUpdateRefused": "Unduhan ini tidak cocok dengan rilis yang ditandatangani, jadi tidak ada yang dipasang. Dapatkan Kryfo dari halaman unduhan.",
   "pcUpdateNoFolder": "Kryfo tidak bisa memperbarui foldernya sendiri di sini. Halaman unduhan punya versi barunya.",
-  "pcUpdateCouldNotStart": "Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi."
+  "pcUpdateCouldNotStart": "Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi.",
+  "cantStopLede": "Setiap fitur di Kryfo melakukan apa yang dikatakannya. Di sinilah batas masing-masing.",
+  "cantStopShotsHead": "Blokir tangkapan layar di obrolan, grup, dan ruang",
+  "cantStopShotsA11y": "Aplikasi yang kamu izinkan membaca layar (aplikasi aksesibilitas) tetap bisa membaca obrolan.",
+  "cantStopShotsMod": "Ponsel yang di-root atau dimodifikasi, atau salinan Kryfo yang diubah untuk mengabaikan blokir.",
+  "cantStopShotsCamera": "Kamera kedua yang diarahkan ke layar.",
+  "cantStopShotsDesk": "Di komputer Linux tangkapan layar tidak bisa diblokir. Di Windows, Blokir AI dan tangkapan layar menanganinya.",
+  "cantStopAiHead": "Blokir AI dan tangkapan layar",
+  "cantStopAiA11y": "Di Android 8 sampai 13, aplikasi yang kamu beri akses layar (aksesibilitas) tetap bisa membaca Kryfo. Mulai Android 14, hanya alat aksesibilitas sungguhan seperti TalkBack yang bisa.",
+  "cantStopAiGemini": "Otomatisasi layar Gemini yang lebih baru (Android 16, sebagian ponsel Pixel dan Galaxy) hanya bekerja di aplikasi yang kamu pilih, dan Kryfo bukan salah satunya. Kami belum bisa mengujinya.",
+  "cantStopAiKeyboard": "Aplikasi keyboard-mu melihat apa yang kamu ketik, di Kryfo seperti di semua aplikasi. Pakai keyboard yang kamu percaya.",
+  "cantStopAiDesk": "Di Windows, Recall dan perekaman layar diblokir. Linux tidak bisa memblokirnya.",
+  "cantStopIconHead": "Menyembunyikan ikon aplikasi",
+  "cantStopIconApps": "Aplikasi lain di ponselmu tetap bisa melihat bahwa Kryfo terpasang.",
+  "cantStopIconAndroid": "Dialog dan permintaan bawaan Android bisa menampilkan namanya.",
+  "cantStopDeviceHead": "Menghapus perangkat tertaut",
+  "cantStopDeviceKept": "Perangkat yang sudah diutak-atik orang bisa menyimpan pesan yang sudah ada di dalamnya.",
+  "cantStopCleanHead": "Membersihkan foto dan video",
+  "cantStopCleanMarks": "Tanda air tak terlihat dan sidik jari khas sensor kamera tetap ada di gambar.",
+  "cantStopCleanShown": "Apa yang ditunjukkan gambar (wajah, tempat, pantulan) juga tetap ada.",
+  "cantStopPassHead": "Frasa sandi di komputer",
+  "cantStopPassGuess": "Orang yang menyalin folder Kryfo bisa mencoba frasa sandi di komputernya sendiri. Empat kata acak atau lebih bertahan; frasa sandi yang pendek tidak.",
+  "cantStopOnSite": "Baca di kryfo.app",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Yang tidak bisa dicegah Kryfo"
 }

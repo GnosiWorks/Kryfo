@@ -3729,5 +3729,31 @@
   "pcUpdateLater": "Plus tard",
   "pcUpdateRefused": "Ce téléchargement ne correspondait pas à la version signée, rien n'a donc été installé. Récupère Kryfo sur la page de téléchargement.",
   "pcUpdateNoFolder": "Kryfo ne peut pas mettre à jour son propre dossier ici. La nouvelle version est sur la page de téléchargement.",
-  "pcUpdateCouldNotStart": "Impossible de lancer la mise à jour. Réessaie dans un instant."
+  "pcUpdateCouldNotStart": "Impossible de lancer la mise à jour. Réessaie dans un instant.",
+  "cantStopLede": "Chaque fonction de Kryfo fait ce qu’elle annonce. Voici où chacune s’arrête.",
+  "cantStopShotsHead": "Le blocage des captures dans les discussions, groupes et salons",
+  "cantStopShotsA11y": "Les applis que vous avez autorisées à lire l’écran (applis d’accessibilité) peuvent toujours lire la discussion.",
+  "cantStopShotsMod": "Un téléphone rooté ou modifié, ou une copie de Kryfo modifiée pour ignorer le blocage.",
+  "cantStopShotsCamera": "Un second appareil photo pointé vers l’écran.",
+  "cantStopShotsDesk": "Sur les ordinateurs Linux, les captures ne peuvent pas être bloquées. Sous Windows, Bloquer l’IA et les captures s’en charge.",
+  "cantStopAiHead": "Bloquer l’IA et les captures",
+  "cantStopAiA11y": "Sous Android 8 à 13, les applis à qui vous avez donné accès à l’écran (accessibilité) peuvent toujours lire Kryfo. À partir d’Android 14, seuls de vrais outils d’accessibilité comme TalkBack le peuvent.",
+  "cantStopAiGemini": "L’automatisation d’écran plus récente de Gemini (Android 16, certains téléphones Pixel et Galaxy) ne fonctionne que dans les applis que vous choisissez, et Kryfo n’en fait pas partie. Nous n’avons pas encore pu la tester.",
+  "cantStopAiKeyboard": "Votre appli de clavier voit ce que vous tapez, dans Kryfo comme dans toute appli. Utilisez un clavier en qui vous avez confiance.",
+  "cantStopAiDesk": "Sous Windows, Recall et la capture d’écran sont bloqués. Linux ne peut pas les bloquer.",
+  "cantStopIconHead": "Masquer l’icône de l’appli",
+  "cantStopIconApps": "Les autres applis de votre téléphone peuvent toujours voir que Kryfo est installé.",
+  "cantStopIconAndroid": "Les propres boîtes de dialogue et demandes d’Android peuvent afficher son nom.",
+  "cantStopDeviceHead": "Retirer un appareil lié",
+  "cantStopDeviceKept": "Un appareil que quelqu’un a trafiqué peut garder les messages qu’il a déjà.",
+  "cantStopCleanHead": "Nettoyer les photos et vidéos",
+  "cantStopCleanMarks": "Les filigranes invisibles et l’empreinte propre au capteur de l’appareil photo restent dans l’image.",
+  "cantStopCleanShown": "Ce que l’image montre (visages, lieux, reflets) reste aussi.",
+  "cantStopPassHead": "La phrase de passe sur un ordinateur",
+  "cantStopPassGuess": "Quelqu’un qui copie le dossier de Kryfo peut essayer des phrases de passe sur son propre ordinateur. Quatre mots aléatoires ou plus tiennent bon, une phrase de passe courte non.",
+  "cantStopOnSite": "Lire sur kryfo.app",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Ce que Kryfo ne peut pas empêcher"
 }

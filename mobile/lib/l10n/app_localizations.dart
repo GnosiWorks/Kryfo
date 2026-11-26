@@ -22683,6 +22683,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t start the update. Try again in a moment.'**
   String get pcUpdateCouldNotStart;
+
+  /// screens/settings_screen.dart: last line of the Your protections card, opens the in-app screen of what each protection cannot stop; also that screen's title
+  ///
+  /// In en, this message translates to:
+  /// **'What Kryfo can\'t stop'**
+  String get settingsCantStop;
+
+  /// screens/cant_stop_screen.dart: the screen's first line, the site's threat.cant.lede
+  ///
+  /// In en, this message translates to:
+  /// **'Every feature in Kryfo does what it says. This is where each one ends.'**
+  String get cantStopLede;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.h
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot blocking in chats, groups and rooms'**
+  String get cantStopShotsHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.a11y
+  ///
+  /// In en, this message translates to:
+  /// **'Apps you allowed to read the screen (accessibility apps) can still read the chat.'**
+  String get cantStopShotsA11y;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.mod
+  ///
+  /// In en, this message translates to:
+  /// **'A rooted or modified phone, or a copy of Kryfo changed to ignore the block.'**
+  String get cantStopShotsMod;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.camera
+  ///
+  /// In en, this message translates to:
+  /// **'A second camera pointed at the screen.'**
+  String get cantStopShotsCamera;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.desk
+  ///
+  /// In en, this message translates to:
+  /// **'On Linux computers screenshots can\'t be blocked. On Windows, Block AI and screenshots covers it.'**
+  String get cantStopShotsDesk;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.h
+  ///
+  /// In en, this message translates to:
+  /// **'Block AI and screenshots'**
+  String get cantStopAiHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.a11y
+  ///
+  /// In en, this message translates to:
+  /// **'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.'**
+  String get cantStopAiA11y;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.gemini
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.'**
+  String get cantStopAiGemini;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.keyboard
+  ///
+  /// In en, this message translates to:
+  /// **'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.'**
+  String get cantStopAiKeyboard;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.desk
+  ///
+  /// In en, this message translates to:
+  /// **'On Windows, Recall and screen capture are blocked. Linux can\'t block them.'**
+  String get cantStopAiDesk;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.h
+  ///
+  /// In en, this message translates to:
+  /// **'Hiding the app icon'**
+  String get cantStopIconHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.apps
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps on your phone can still see that Kryfo is installed.'**
+  String get cantStopIconApps;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.android
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own dialogs and prompts may show its name.'**
+  String get cantStopIconAndroid;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.device.h
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a linked device'**
+  String get cantStopDeviceHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.device.kept
+  ///
+  /// In en, this message translates to:
+  /// **'A device someone has tampered with may keep the messages it already has.'**
+  String get cantStopDeviceKept;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.h
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning photos and videos'**
+  String get cantStopCleanHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.marks
+  ///
+  /// In en, this message translates to:
+  /// **'Invisible watermarks and the camera sensor\'s own fingerprint stay in the picture.'**
+  String get cantStopCleanMarks;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.shown
+  ///
+  /// In en, this message translates to:
+  /// **'What the picture shows (faces, places, reflections) stays too.'**
+  String get cantStopCleanShown;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.pass.h
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase on a computer'**
+  String get cantStopPassHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.pass.guess
+  ///
+  /// In en, this message translates to:
+  /// **'Someone who copies Kryfo\'s folder can try passphrases on their own computer. Four or more random words hold up; a short passphrase doesn\'t.'**
+  String get cantStopPassGuess;
+
+  /// screens/cant_stop_screen.dart: last line of the screen, opens kryfo.app/threat#cant-stop in the browser
+  ///
+  /// In en, this message translates to:
+  /// **'Read it on kryfo.app'**
+  String get cantStopOnSite;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

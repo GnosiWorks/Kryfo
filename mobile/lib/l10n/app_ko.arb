@@ -3729,5 +3729,94 @@
   "pcUpdateLater": "나중에",
   "pcUpdateRefused": "이 다운로드가 서명된 릴리스와 일치하지 않아 아무것도 설치하지 않았어요. 다운로드 페이지에서 Kryfo를 받으세요.",
   "pcUpdateNoFolder": "여기서는 Kryfo가 자기 폴더를 업데이트할 수 없어요. 새 버전은 다운로드 페이지에 있어요.",
-  "pcUpdateCouldNotStart": "업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요."
+  "pcUpdateCouldNotStart": "업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요.",
+  "cantStopLede": "Kryfo의 모든 기능은 설명한 그대로 작동해요. 여기에는 각 기능이 어디까지인지 적혀 있어요.",
+  "@cantStopLede": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsHead": "채팅, 그룹, 방의 스크린샷 차단",
+  "@cantStopShotsHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsA11y": "화면 읽기를 허용한 앱(접근성 앱)은 여전히 채팅을 읽을 수 있어요.",
+  "@cantStopShotsA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsMod": "루팅되거나 변경된 휴대폰, 또는 차단을 무시하도록 변경된 Kryfo.",
+  "@cantStopShotsMod": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsCamera": "화면을 향한 다른 카메라.",
+  "@cantStopShotsCamera": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsDesk": "Linux 컴퓨터에서는 스크린샷을 막을 수 없어요. Windows에서는 AI와 스크린샷 막기가 막아 줘요.",
+  "@cantStopShotsDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiHead": "AI와 스크린샷 막기",
+  "@cantStopAiHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiA11y": "Android 8~13에서는 화면 접근을 허용한 앱(접근성)이 여전히 Kryfo를 읽을 수 있어요. Android 14부터는 TalkBack 같은 실제 접근성 도구만 읽을 수 있어요.",
+  "@cantStopAiA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiGemini": "Gemini의 새로운 화면 자동화(Android 16, 일부 Pixel 및 Galaxy 휴대폰)는 직접 고른 앱에서만 작동하고, Kryfo는 거기에 포함되지 않아요. 아직 테스트해 보지 못했어요.",
+  "@cantStopAiGemini": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiKeyboard": "키보드 앱은 다른 모든 앱에서처럼 Kryfo에서도 입력하는 내용을 봐요. 믿을 수 있는 키보드를 쓰세요.",
+  "@cantStopAiKeyboard": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiDesk": "Windows에서는 Recall과 화면 캡처가 차단돼요. Linux에서는 막을 수 없어요.",
+  "@cantStopAiDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconHead": "앱 아이콘 숨기기",
+  "@cantStopIconHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconApps": "휴대폰의 다른 앱은 여전히 Kryfo가 설치된 것을 볼 수 있어요.",
+  "@cantStopIconApps": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconAndroid": "Android 자체의 대화상자와 안내 창에 앱 이름이 나올 수 있어요.",
+  "@cantStopIconAndroid": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceHead": "연결된 기기 삭제",
+  "@cantStopDeviceHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceKept": "누군가 손댄 기기에는 이미 받은 메시지가 남아 있을 수 있어요.",
+  "@cantStopDeviceKept": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanHead": "사진과 동영상 정리",
+  "@cantStopCleanHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanMarks": "보이지 않는 워터마크와 카메라 센서 고유의 지문은 사진에 남아요.",
+  "@cantStopCleanMarks": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanShown": "사진에 보이는 것(얼굴, 장소, 반사)도 그대로 남아요.",
+  "@cantStopCleanShown": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassHead": "컴퓨터의 암호 문구",
+  "@cantStopPassHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassGuess": "Kryfo 폴더를 복사한 사람은 자기 컴퓨터에서 암호 문구를 시도해 볼 수 있어요. 무작위 단어 4개 이상이면 버티지만, 짧은 암호 문구는 버티지 못해요.",
+  "@cantStopPassGuess": {
+    "description": "needs-native-check"
+  },
+  "cantStopOnSite": "kryfo.app에서 읽기",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Kryfo가 막을 수 없는 것"
 }

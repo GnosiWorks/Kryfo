@@ -13028,6 +13028,75 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '无法开始更新。请稍后再试。';
+
+  @override
+  String get settingsCantStop => 'Kryfo 无法阻止的事';
+
+  @override
+  String get cantStopLede => 'Kryfo 的每项功能都做到它所说的。这里写明每一项在哪里止步。';
+
+  @override
+  String get cantStopShotsHead => '聊天、群组和房间里的截屏禁止';
+
+  @override
+  String get cantStopShotsA11y => '你允许读取屏幕的应用（无障碍应用）仍能读取聊天内容。';
+
+  @override
+  String get cantStopShotsMod => '已 root 或被改动的手机，或被改成无视禁止的 Kryfo 副本。';
+
+  @override
+  String get cantStopShotsCamera => '对着屏幕的另一台相机。';
+
+  @override
+  String get cantStopShotsDesk => '在 Linux 电脑上无法禁止截屏。在 Windows 上，由“阻止 AI 和截屏”负责。';
+
+  @override
+  String get cantStopAiHead => '阻止 AI 和截屏';
+
+  @override
+  String get cantStopAiA11y => '在 Android 8 到 13 上，你给了屏幕访问权限的应用（无障碍）仍能读取 Kryfo。从 Android 14 起，只有 TalkBack 这类真正的无障碍工具可以。';
+
+  @override
+  String get cantStopAiGemini => 'Gemini 较新的屏幕自动操作（Android 16，部分 Pixel 和 Galaxy 手机）只在你选定的应用里工作，Kryfo 不在其中。我们还没能测试它。';
+
+  @override
+  String get cantStopAiKeyboard => '你的键盘应用能看到你输入的内容，在 Kryfo 里和在任何应用里一样。请使用你信任的键盘。';
+
+  @override
+  String get cantStopAiDesk => '在 Windows 上，Recall 和屏幕捕获都被阻止。Linux 无法阻止它们。';
+
+  @override
+  String get cantStopIconHead => '隐藏应用图标';
+
+  @override
+  String get cantStopIconApps => '手机上的其他应用仍能看到 Kryfo 已安装。';
+
+  @override
+  String get cantStopIconAndroid => 'Android 自己的对话框和提示可能会显示它的名字。';
+
+  @override
+  String get cantStopDeviceHead => '移除已关联的设备';
+
+  @override
+  String get cantStopDeviceKept => '被人动过手脚的设备可能会留下它已有的消息。';
+
+  @override
+  String get cantStopCleanHead => '清理照片和视频';
+
+  @override
+  String get cantStopCleanMarks => '不可见的水印和相机传感器自身的指纹会留在图片里。';
+
+  @override
+  String get cantStopCleanShown => '图片里拍到的内容（人脸、地点、倒影）也会留下。';
+
+  @override
+  String get cantStopPassHead => '电脑上的密码短语';
+
+  @override
+  String get cantStopPassGuess => '复制了 Kryfo 文件夹的人可以在自己的电脑上尝试密码短语。四个或更多随机单词撑得住，短的密码短语撑不住。';
+
+  @override
+  String get cantStopOnSite => '在 kryfo.app 上阅读';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25936,4 +26005,73 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pcUpdateCouldNotStart => '無法開始更新。請稍後再試。';
+
+  @override
+  String get settingsCantStop => 'Kryfo 無法阻止的事';
+
+  @override
+  String get cantStopLede => 'Kryfo 的每項功能都做到它所說的。這裡寫明每一項在哪裡止步。';
+
+  @override
+  String get cantStopShotsHead => '聊天、群組和房間裡的截圖禁止';
+
+  @override
+  String get cantStopShotsA11y => '你允許讀取螢幕的應用程式（無障礙應用程式）仍能讀取聊天內容。';
+
+  @override
+  String get cantStopShotsMod => '已 root 或被改動的手機，或被改成無視禁止的 Kryfo 副本。';
+
+  @override
+  String get cantStopShotsCamera => '對著螢幕的另一台相機。';
+
+  @override
+  String get cantStopShotsDesk => '在 Linux 電腦上無法禁止截圖。在 Windows 上，由「阻擋 AI 和截圖」負責。';
+
+  @override
+  String get cantStopAiHead => '阻擋 AI 和截圖';
+
+  @override
+  String get cantStopAiA11y => '在 Android 8 到 13 上，你給了螢幕存取權限的應用程式（無障礙）仍能讀取 Kryfo。從 Android 14 起，只有 TalkBack 這類真正的無障礙工具可以。';
+
+  @override
+  String get cantStopAiGemini => 'Gemini 較新的螢幕自動操作（Android 16，部分 Pixel 和 Galaxy 手機）只在你選定的應用程式裡運作，Kryfo 不在其中。我們還沒能測試它。';
+
+  @override
+  String get cantStopAiKeyboard => '你的鍵盤應用程式能看到你輸入的內容，在 Kryfo 裡和在任何應用程式裡一樣。請使用你信任的鍵盤。';
+
+  @override
+  String get cantStopAiDesk => '在 Windows 上，Recall 和螢幕擷取都被阻擋。Linux 無法阻擋它們。';
+
+  @override
+  String get cantStopIconHead => '隱藏應用程式圖示';
+
+  @override
+  String get cantStopIconApps => '手機上的其他應用程式仍能看到 Kryfo 已安裝。';
+
+  @override
+  String get cantStopIconAndroid => 'Android 自己的對話框和提示可能會顯示它的名字。';
+
+  @override
+  String get cantStopDeviceHead => '移除已連結的裝置';
+
+  @override
+  String get cantStopDeviceKept => '被人動過手腳的裝置可能會留下它已有的訊息。';
+
+  @override
+  String get cantStopCleanHead => '清理照片和影片';
+
+  @override
+  String get cantStopCleanMarks => '看不見的浮水印和相機感光元件自身的指紋會留在圖片裡。';
+
+  @override
+  String get cantStopCleanShown => '圖片裡拍到的內容（人臉、地點、倒影）也會留下。';
+
+  @override
+  String get cantStopPassHead => '電腦上的密碼短語';
+
+  @override
+  String get cantStopPassGuess => '複製了 Kryfo 資料夾的人可以在自己的電腦上嘗試密碼短語。四個或更多隨機單字撐得住，短的密碼短語撐不住。';
+
+  @override
+  String get cantStopOnSite => '在 kryfo.app 上閱讀';
 }

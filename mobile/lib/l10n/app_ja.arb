@@ -3729,5 +3729,94 @@
   "pcUpdateLater": "後で",
   "pcUpdateRefused": "このダウンロードは署名済みのリリースと一致しなかったため、何もインストールしていません。ダウンロードページからKryfoを入手してください。",
   "pcUpdateNoFolder": "ここではKryfoが自分のフォルダを更新できません。新しいバージョンはダウンロードページにあります。",
-  "pcUpdateCouldNotStart": "更新を開始できませんでした。少ししてからもう一度お試しください。"
+  "pcUpdateCouldNotStart": "更新を開始できませんでした。少ししてからもう一度お試しください。",
+  "cantStopLede": "Kryfo の各機能は、説明どおりに動きます。ここでは、それぞれの機能が届かないところを説明します。",
+  "@cantStopLede": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsHead": "チャット、グループ、ルームでのスクリーンショットのブロック",
+  "@cantStopShotsHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsA11y": "画面の読み取りを許可したアプリ（ユーザー補助アプリ）は、引き続きチャットを読み取れます。",
+  "@cantStopShotsA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsMod": "root 化または改造されたスマホ、またはブロックを無視するよう改変された Kryfo。",
+  "@cantStopShotsMod": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsCamera": "画面に向けられた別のカメラ。",
+  "@cantStopShotsCamera": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsDesk": "Linux のパソコンではスクリーンショットをブロックできません。Windows では「AIとスクリーンショットをブロック」で防げます。",
+  "@cantStopShotsDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiHead": "AIとスクリーンショットをブロック",
+  "@cantStopAiHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiA11y": "Android 8〜13 では、画面へのアクセスを許可したアプリ（ユーザー補助）は引き続き Kryfo を読み取れます。Android 14 以降は、TalkBack のような本来のユーザー補助ツールだけが読み取れます。",
+  "@cantStopAiA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiGemini": "Gemini の新しい画面操作機能（Android 16、一部の Pixel と Galaxy）は、あなたが選んだアプリでしか動かず、Kryfo はそこに含まれません。まだテストはできていません。",
+  "@cantStopAiGemini": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiKeyboard": "キーボードアプリは、どのアプリでも同じように、Kryfo で入力する内容も見ています。信頼できるキーボードを使ってください。",
+  "@cantStopAiKeyboard": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiDesk": "Windows では Recall と画面キャプチャがブロックされます。Linux ではブロックできません。",
+  "@cantStopAiDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconHead": "アプリアイコンを隠す",
+  "@cantStopIconHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconApps": "スマホの他のアプリからは、Kryfo がインストールされていることが引き続き見えます。",
+  "@cantStopIconApps": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconAndroid": "Android 自体のダイアログや確認画面に、アプリ名が表示されることがあります。",
+  "@cantStopIconAndroid": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceHead": "リンクした端末の削除",
+  "@cantStopDeviceHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceKept": "誰かに改ざんされた端末には、すでに届いたメッセージが残ることがあります。",
+  "@cantStopDeviceKept": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanHead": "写真と動画のクリーンアップ",
+  "@cantStopCleanHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanMarks": "見えない透かしや、カメラのセンサー固有の指紋は写真に残ります。",
+  "@cantStopCleanMarks": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanShown": "写っているもの（顔、場所、映り込み）もそのまま残ります。",
+  "@cantStopCleanShown": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassHead": "パソコンのパスフレーズ",
+  "@cantStopPassHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassGuess": "Kryfo のフォルダをコピーした人は、自分のパソコンでパスフレーズを試せます。ランダムな単語が4つ以上なら持ちこたえますが、短いパスフレーズでは持ちこたえられません。",
+  "@cantStopPassGuess": {
+    "description": "needs-native-check"
+  },
+  "cantStopOnSite": "kryfo.app で読む",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Kryfo が防げないこと"
 }

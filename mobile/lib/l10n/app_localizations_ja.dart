@@ -13032,4 +13032,73 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '更新を開始できませんでした。少ししてからもう一度お試しください。';
+
+  @override
+  String get settingsCantStop => 'Kryfo が防げないこと';
+
+  @override
+  String get cantStopLede => 'Kryfo の各機能は、説明どおりに動きます。ここでは、それぞれの機能が届かないところを説明します。';
+
+  @override
+  String get cantStopShotsHead => 'チャット、グループ、ルームでのスクリーンショットのブロック';
+
+  @override
+  String get cantStopShotsA11y => '画面の読み取りを許可したアプリ（ユーザー補助アプリ）は、引き続きチャットを読み取れます。';
+
+  @override
+  String get cantStopShotsMod => 'root 化または改造されたスマホ、またはブロックを無視するよう改変された Kryfo。';
+
+  @override
+  String get cantStopShotsCamera => '画面に向けられた別のカメラ。';
+
+  @override
+  String get cantStopShotsDesk => 'Linux のパソコンではスクリーンショットをブロックできません。Windows では「AIとスクリーンショットをブロック」で防げます。';
+
+  @override
+  String get cantStopAiHead => 'AIとスクリーンショットをブロック';
+
+  @override
+  String get cantStopAiA11y => 'Android 8〜13 では、画面へのアクセスを許可したアプリ（ユーザー補助）は引き続き Kryfo を読み取れます。Android 14 以降は、TalkBack のような本来のユーザー補助ツールだけが読み取れます。';
+
+  @override
+  String get cantStopAiGemini => 'Gemini の新しい画面操作機能（Android 16、一部の Pixel と Galaxy）は、あなたが選んだアプリでしか動かず、Kryfo はそこに含まれません。まだテストはできていません。';
+
+  @override
+  String get cantStopAiKeyboard => 'キーボードアプリは、どのアプリでも同じように、Kryfo で入力する内容も見ています。信頼できるキーボードを使ってください。';
+
+  @override
+  String get cantStopAiDesk => 'Windows では Recall と画面キャプチャがブロックされます。Linux ではブロックできません。';
+
+  @override
+  String get cantStopIconHead => 'アプリアイコンを隠す';
+
+  @override
+  String get cantStopIconApps => 'スマホの他のアプリからは、Kryfo がインストールされていることが引き続き見えます。';
+
+  @override
+  String get cantStopIconAndroid => 'Android 自体のダイアログや確認画面に、アプリ名が表示されることがあります。';
+
+  @override
+  String get cantStopDeviceHead => 'リンクした端末の削除';
+
+  @override
+  String get cantStopDeviceKept => '誰かに改ざんされた端末には、すでに届いたメッセージが残ることがあります。';
+
+  @override
+  String get cantStopCleanHead => '写真と動画のクリーンアップ';
+
+  @override
+  String get cantStopCleanMarks => '見えない透かしや、カメラのセンサー固有の指紋は写真に残ります。';
+
+  @override
+  String get cantStopCleanShown => '写っているもの（顔、場所、映り込み）もそのまま残ります。';
+
+  @override
+  String get cantStopPassHead => 'パソコンのパスフレーズ';
+
+  @override
+  String get cantStopPassGuess => 'Kryfo のフォルダをコピーした人は、自分のパソコンでパスフレーズを試せます。ランダムな単語が4つ以上なら持ちこたえますが、短いパスフレーズでは持ちこたえられません。';
+
+  @override
+  String get cantStopOnSite => 'kryfo.app で読む';
 }

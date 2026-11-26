@@ -13098,4 +13098,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Couldn\'t start the update. Try again in a moment.';
+
+  @override
+  String get settingsCantStop => 'What Kryfo can\'t stop';
+
+  @override
+  String get cantStopLede => 'Every feature in Kryfo does what it says. This is where each one ends.';
+
+  @override
+  String get cantStopShotsHead => 'Screenshot blocking in chats, groups and rooms';
+
+  @override
+  String get cantStopShotsA11y => 'Apps you allowed to read the screen (accessibility apps) can still read the chat.';
+
+  @override
+  String get cantStopShotsMod => 'A rooted or modified phone, or a copy of Kryfo changed to ignore the block.';
+
+  @override
+  String get cantStopShotsCamera => 'A second camera pointed at the screen.';
+
+  @override
+  String get cantStopShotsDesk => 'On Linux computers screenshots can\'t be blocked. On Windows, Block AI and screenshots covers it.';
+
+  @override
+  String get cantStopAiHead => 'Block AI and screenshots';
+
+  @override
+  String get cantStopAiA11y => 'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.';
+
+  @override
+  String get cantStopAiGemini => 'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.';
+
+  @override
+  String get cantStopAiKeyboard => 'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.';
+
+  @override
+  String get cantStopAiDesk => 'On Windows, Recall and screen capture are blocked. Linux can\'t block them.';
+
+  @override
+  String get cantStopIconHead => 'Hiding the app icon';
+
+  @override
+  String get cantStopIconApps => 'Other apps on your phone can still see that Kryfo is installed.';
+
+  @override
+  String get cantStopIconAndroid => 'Android\'s own dialogs and prompts may show its name.';
+
+  @override
+  String get cantStopDeviceHead => 'Removing a linked device';
+
+  @override
+  String get cantStopDeviceKept => 'A device someone has tampered with may keep the messages it already has.';
+
+  @override
+  String get cantStopCleanHead => 'Cleaning photos and videos';
+
+  @override
+  String get cantStopCleanMarks => 'Invisible watermarks and the camera sensor\'s own fingerprint stay in the picture.';
+
+  @override
+  String get cantStopCleanShown => 'What the picture shows (faces, places, reflections) stays too.';
+
+  @override
+  String get cantStopPassHead => 'Passphrase on a computer';
+
+  @override
+  String get cantStopPassGuess => 'Someone who copies Kryfo\'s folder can try passphrases on their own computer. Four or more random words hold up; a short passphrase doesn\'t.';
+
+  @override
+  String get cantStopOnSite => 'Read it on kryfo.app';
 }

@@ -3729,5 +3729,94 @@
   "pcUpdateLater": "بعد میں",
   "pcUpdateRefused": "یہ ڈاؤن لوڈ دستخط شدہ ریلیز سے میل نہیں کھاتا تھا، اس لیے کچھ انسٹال نہیں ہوا۔ Kryfo ڈاؤن لوڈ صفحے سے حاصل کریں۔",
   "pcUpdateNoFolder": "Kryfo یہاں اپنا فولڈر اپ ڈیٹ نہیں کر سکتا۔ نیا ورژن ڈاؤن لوڈ صفحے پر ہے۔",
-  "pcUpdateCouldNotStart": "اپ ڈیٹ شروع نہیں ہو سکی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔"
+  "pcUpdateCouldNotStart": "اپ ڈیٹ شروع نہیں ہو سکی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
+  "cantStopLede": "Kryfo کا ہر فیچر وہی کرتا ہے جو وہ کہتا ہے۔ یہاں لکھا ہے کہ ہر ایک کہاں ختم ہوتا ہے۔",
+  "@cantStopLede": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsHead": "چیٹس، گروپس اور رومز میں اسکرین شاٹ روکنا",
+  "@cantStopShotsHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsA11y": "جن ایپس کو آپ نے اسکرین پڑھنے کی اجازت دی ہے (رسائی کی ایپس) وہ اب بھی چیٹ پڑھ سکتی ہیں۔",
+  "@cantStopShotsA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsMod": "روٹ کیا گیا یا بدلا ہوا فون، یا Kryfo کی ایسی کاپی جسے روک کو نظرانداز کرنے کے لیے بدلا گیا ہو۔",
+  "@cantStopShotsMod": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsCamera": "اسکرین کی طرف کیا گیا کوئی دوسرا کیمرا۔",
+  "@cantStopShotsCamera": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsDesk": "Linux کمپیوٹرز پر اسکرین شاٹ نہیں روکے جا سکتے۔ Windows پر AI اور اسکرین شاٹ روکیں یہ کام کرتا ہے۔",
+  "@cantStopShotsDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiHead": "AI اور اسکرین شاٹ روکیں",
+  "@cantStopAiHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiA11y": "Android 8 سے 13 پر، جن ایپس کو آپ نے اسکرین تک رسائی دی ہے (رسائی کی سہولت) وہ اب بھی Kryfo پڑھ سکتی ہیں۔ Android 14 سے صرف TalkBack جیسے اصل رسائی کے ٹولز پڑھ سکتے ہیں۔",
+  "@cantStopAiA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiGemini": "Gemini کی نئی اسکرین آٹومیشن (Android 16، کچھ Pixel اور Galaxy فونز) صرف اُن ایپس میں کام کرتی ہے جنہیں آپ چنتے ہیں، اور Kryfo ان میں سے نہیں ہے۔ ہم ابھی تک اسے ٹیسٹ نہیں کر سکے۔",
+  "@cantStopAiGemini": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiKeyboard": "آپ کی کی بورڈ ایپ دیکھتی ہے کہ آپ کیا ٹائپ کرتے ہیں، ہر ایپ کی طرح Kryfo میں بھی۔ ایسا کی بورڈ استعمال کریں جس پر آپ بھروسا کرتے ہیں۔",
+  "@cantStopAiKeyboard": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiDesk": "Windows پر Recall اور اسکرین کیپچر روکے جاتے ہیں۔ Linux انہیں نہیں روک سکتا۔",
+  "@cantStopAiDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconHead": "ایپ کا آئیکن چھپانا",
+  "@cantStopIconHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconApps": "آپ کے فون کی دوسری ایپس اب بھی دیکھ سکتی ہیں کہ Kryfo انسٹال ہے۔",
+  "@cantStopIconApps": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconAndroid": "Android کے اپنے ڈائیلاگ اور اشارے اس کا نام دکھا سکتے ہیں۔",
+  "@cantStopIconAndroid": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceHead": "منسلک ڈیوائس ہٹانا",
+  "@cantStopDeviceHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceKept": "جس ڈیوائس میں کسی نے چھیڑ چھاڑ کی ہو وہ پہلے سے موجود پیغامات رکھ سکتی ہے۔",
+  "@cantStopDeviceKept": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanHead": "تصاویر اور ویڈیوز صاف کرنا",
+  "@cantStopCleanHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanMarks": "نظر نہ آنے والے واٹرمارک اور کیمرا سینسر کا اپنا فنگرپرنٹ تصویر میں رہ جاتے ہیں۔",
+  "@cantStopCleanMarks": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanShown": "تصویر جو دکھاتی ہے (چہرے، جگہیں، عکس) وہ بھی رہ جاتا ہے۔",
+  "@cantStopCleanShown": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassHead": "کمپیوٹر پر پاس فریز",
+  "@cantStopPassHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassGuess": "جو Kryfo کا فولڈر کاپی کرے وہ اپنے کمپیوٹر پر پاس فریز آزما سکتا ہے۔ چار یا زیادہ بے ترتیب الفاظ ٹک جاتے ہیں؛ چھوٹا پاس فریز نہیں ٹکتا۔",
+  "@cantStopPassGuess": {
+    "description": "needs-native-check"
+  },
+  "cantStopOnSite": "kryfo.app پر پڑھیں",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "جو Kryfo نہیں روک سکتا"
 }

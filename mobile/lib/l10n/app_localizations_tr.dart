@@ -13089,4 +13089,73 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Güncelleme başlatılamadı. Birazdan tekrar deneyin.';
+
+  @override
+  String get settingsCantStop => 'Kryfo\'nun durduramadıkları';
+
+  @override
+  String get cantStopLede => 'Kryfo\'daki her özellik söylediğini yapar. Burada her birinin nerede bittiği yazıyor.';
+
+  @override
+  String get cantStopShotsHead => 'Sohbetlerde, gruplarda ve odalarda ekran görüntüsü engeli';
+
+  @override
+  String get cantStopShotsA11y => 'Ekranı okumasına izin verdiğin uygulamalar (erişilebilirlik uygulamaları) sohbeti yine de okuyabilir.';
+
+  @override
+  String get cantStopShotsMod => 'Root\'lu ya da değiştirilmiş bir telefon veya engeli yok sayacak şekilde değiştirilmiş bir Kryfo kopyası.';
+
+  @override
+  String get cantStopShotsCamera => 'Ekrana tutulan ikinci bir kamera.';
+
+  @override
+  String get cantStopShotsDesk => 'Linux bilgisayarlarda ekran görüntüsü engellenemez. Windows\'ta bunu Yapay zekâyı ve ekran görüntüsünü engelle karşılar.';
+
+  @override
+  String get cantStopAiHead => 'Yapay zekâyı ve ekran görüntüsünü engelle';
+
+  @override
+  String get cantStopAiA11y => 'Android 8 ile 13 arasında, ekran erişimi verdiğin uygulamalar (erişilebilirlik) Kryfo\'yu yine de okuyabilir. Android 14\'ten itibaren bunu yalnızca TalkBack gibi gerçek erişilebilirlik araçları yapabilir.';
+
+  @override
+  String get cantStopAiGemini => 'Gemini\'nin yeni ekran otomasyonu (Android 16, bazı Pixel ve Galaxy telefonlar) yalnızca senin seçtiğin uygulamalarda çalışır ve Kryfo bunlardan biri değil. Henüz test edemedik.';
+
+  @override
+  String get cantStopAiKeyboard => 'Klavye uygulaman, her uygulamada olduğu gibi Kryfo\'da da yazdığını görür. Güvendiğin bir klavye kullan.';
+
+  @override
+  String get cantStopAiDesk => 'Windows\'ta Recall ve ekran yakalama engellenir. Linux bunları engelleyemez.';
+
+  @override
+  String get cantStopIconHead => 'Uygulama simgesini gizlemek';
+
+  @override
+  String get cantStopIconApps => 'Telefonundaki diğer uygulamalar Kryfo\'nun yüklü olduğunu yine de görebilir.';
+
+  @override
+  String get cantStopIconAndroid => 'Android\'in kendi pencereleri ve istemleri adını gösterebilir.';
+
+  @override
+  String get cantStopDeviceHead => 'Bağlı bir cihazı kaldırmak';
+
+  @override
+  String get cantStopDeviceKept => 'Biri tarafından kurcalanmış bir cihaz elindeki mesajları saklayabilir.';
+
+  @override
+  String get cantStopCleanHead => 'Fotoğraf ve videoları temizlemek';
+
+  @override
+  String get cantStopCleanMarks => 'Görünmez filigranlar ve kamera sensörünün kendi parmak izi resimde kalır.';
+
+  @override
+  String get cantStopCleanShown => 'Resmin gösterdikleri (yüzler, yerler, yansımalar) de kalır.';
+
+  @override
+  String get cantStopPassHead => 'Bilgisayarda parola cümlesi';
+
+  @override
+  String get cantStopPassGuess => 'Kryfo\'nun klasörünü kopyalayan biri kendi bilgisayarında parola cümleleri deneyebilir. Dört ya da daha fazla rastgele kelime dayanır, kısa bir parola cümlesi dayanmaz.';
+
+  @override
+  String get cantStopOnSite => 'kryfo.app\'te oku';
 }

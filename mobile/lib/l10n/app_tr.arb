@@ -3729,5 +3729,31 @@
   "pcUpdateLater": "Sonra",
   "pcUpdateRefused": "Bu indirme imzalı sürümle eşleşmedi, bu yüzden hiçbir şey yüklenmedi. Kryfo'yu indirme sayfasından alın.",
   "pcUpdateNoFolder": "Kryfo burada kendi klasörünü güncelleyemiyor. Yeni sürüm indirme sayfasında.",
-  "pcUpdateCouldNotStart": "Güncelleme başlatılamadı. Birazdan tekrar deneyin."
+  "pcUpdateCouldNotStart": "Güncelleme başlatılamadı. Birazdan tekrar deneyin.",
+  "cantStopLede": "Kryfo'daki her özellik söylediğini yapar. Burada her birinin nerede bittiği yazıyor.",
+  "cantStopShotsHead": "Sohbetlerde, gruplarda ve odalarda ekran görüntüsü engeli",
+  "cantStopShotsA11y": "Ekranı okumasına izin verdiğin uygulamalar (erişilebilirlik uygulamaları) sohbeti yine de okuyabilir.",
+  "cantStopShotsMod": "Root'lu ya da değiştirilmiş bir telefon veya engeli yok sayacak şekilde değiştirilmiş bir Kryfo kopyası.",
+  "cantStopShotsCamera": "Ekrana tutulan ikinci bir kamera.",
+  "cantStopShotsDesk": "Linux bilgisayarlarda ekran görüntüsü engellenemez. Windows'ta bunu Yapay zekâyı ve ekran görüntüsünü engelle karşılar.",
+  "cantStopAiHead": "Yapay zekâyı ve ekran görüntüsünü engelle",
+  "cantStopAiA11y": "Android 8 ile 13 arasında, ekran erişimi verdiğin uygulamalar (erişilebilirlik) Kryfo'yu yine de okuyabilir. Android 14'ten itibaren bunu yalnızca TalkBack gibi gerçek erişilebilirlik araçları yapabilir.",
+  "cantStopAiGemini": "Gemini'nin yeni ekran otomasyonu (Android 16, bazı Pixel ve Galaxy telefonlar) yalnızca senin seçtiğin uygulamalarda çalışır ve Kryfo bunlardan biri değil. Henüz test edemedik.",
+  "cantStopAiKeyboard": "Klavye uygulaman, her uygulamada olduğu gibi Kryfo'da da yazdığını görür. Güvendiğin bir klavye kullan.",
+  "cantStopAiDesk": "Windows'ta Recall ve ekran yakalama engellenir. Linux bunları engelleyemez.",
+  "cantStopIconHead": "Uygulama simgesini gizlemek",
+  "cantStopIconApps": "Telefonundaki diğer uygulamalar Kryfo'nun yüklü olduğunu yine de görebilir.",
+  "cantStopIconAndroid": "Android'in kendi pencereleri ve istemleri adını gösterebilir.",
+  "cantStopDeviceHead": "Bağlı bir cihazı kaldırmak",
+  "cantStopDeviceKept": "Biri tarafından kurcalanmış bir cihaz elindeki mesajları saklayabilir.",
+  "cantStopCleanHead": "Fotoğraf ve videoları temizlemek",
+  "cantStopCleanMarks": "Görünmez filigranlar ve kamera sensörünün kendi parmak izi resimde kalır.",
+  "cantStopCleanShown": "Resmin gösterdikleri (yüzler, yerler, yansımalar) de kalır.",
+  "cantStopPassHead": "Bilgisayarda parola cümlesi",
+  "cantStopPassGuess": "Kryfo'nun klasörünü kopyalayan biri kendi bilgisayarında parola cümleleri deneyebilir. Dört ya da daha fazla rastgele kelime dayanır, kısa bir parola cümlesi dayanmaz.",
+  "cantStopOnSite": "kryfo.app'te oku",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Kryfo'nun durduramadıkları"
 }

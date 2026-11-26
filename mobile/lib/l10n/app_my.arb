@@ -3729,5 +3729,94 @@
   "pcUpdateLater": "နောက်မှ",
   "pcUpdateRefused": "ဤဒေါင်းလုဒ်သည် လက်မှတ်ထိုးထားသော ထုတ်ဝေမှုနှင့် မကိုက်ညီသဖြင့် ဘာမှ မထည့်သွင်းခဲ့ပါ။ Kryfo ကို ဒေါင်းလုဒ်စာမျက်နှာမှ ရယူပါ။",
   "pcUpdateNoFolder": "Kryfo သည် ဤနေရာတွင် ၎င်း၏ဖိုင်တွဲကို အပ်ဒိတ်မလုပ်နိုင်ပါ။ ဗားရှင်းအသစ်ကို ဒေါင်းလုဒ်စာမျက်နှာတွင် ရနိုင်ပါသည်။",
-  "pcUpdateCouldNotStart": "အပ်ဒိတ်ကို မစတင်နိုင်ပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။"
+  "pcUpdateCouldNotStart": "အပ်ဒိတ်ကို မစတင်နိုင်ပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။",
+  "cantStopLede": "Kryfo ရှိ လုပ်ဆောင်ချက်တိုင်းသည် ပြောထားသည့်အတိုင်း လုပ်ပါသည်။ တစ်ခုချင်းစီ မည်သည့်နေရာတွင် ဆုံးသည်ကို ဤနေရာတွင် ဖော်ပြထားပါသည်။",
+  "@cantStopLede": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsHead": "ချတ်များ၊ အဖွဲ့များနှင့် အခန်းများတွင် စခရင်ရှော့ ပိတ်ခြင်း",
+  "@cantStopShotsHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsA11y": "စခရင်ကို ဖတ်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု အက်ပ်များ) သည် ချတ်ကို ဆက်ဖတ်နိုင်ပါသည်။",
+  "@cantStopShotsA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsMod": "root လုပ်ထားသော သို့မဟုတ် ပြင်ဆင်ထားသော ဖုန်း၊ သို့မဟုတ် ပိတ်ခြင်းကို လျစ်လျူရှုရန် ပြင်ထားသော Kryfo မိတ္တူ။",
+  "@cantStopShotsMod": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsCamera": "စခရင်ကို ချိန်ထားသော နောက်ထပ်ကင်မရာတစ်လုံး။",
+  "@cantStopShotsCamera": {
+    "description": "needs-native-check"
+  },
+  "cantStopShotsDesk": "Linux ကွန်ပျူတာများတွင် စခရင်ရှော့ကို ပိတ်၍ မရပါ။ Windows တွင် AI နှင့် စခရင်ရှော့ ပိတ်ရန် က ကာကွယ်ပေးပါသည်။",
+  "@cantStopShotsDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiHead": "AI နှင့် စခရင်ရှော့ ပိတ်ရန်",
+  "@cantStopAiHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiA11y": "Android 8 မှ 13 တွင် စခရင်ဝင်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု) သည် Kryfo ကို ဆက်ဖတ်နိုင်ပါသည်။ Android 14 မှစ၍ TalkBack ကဲ့သို့ အစစ်အမှန် အများသုံးစွဲနိုင်မှု ကိရိယာများသာ ဖတ်နိုင်ပါသည်။",
+  "@cantStopAiA11y": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiGemini": "Gemini ၏ ပိုသစ်သော စခရင်အလိုအလျောက်စနစ် (Android 16၊ Pixel နှင့် Galaxy ဖုန်းအချို့) သည် သင်ရွေးသော အက်ပ်များတွင်သာ အလုပ်လုပ်ပြီး Kryfo သည် ၎င်းတို့ထဲတွင် မပါပါ။ ၎င်းကို ကျွန်ုပ်တို့ မစမ်းသပ်နိုင်သေးပါ။",
+  "@cantStopAiGemini": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiKeyboard": "သင့်ကီးဘုတ်အက်ပ်သည် အက်ပ်တိုင်းတွင်ကဲ့သို့ Kryfo တွင်လည်း သင်ရိုက်သည်ကို မြင်ပါသည်။ ယုံကြည်ရသော ကီးဘုတ်ကို သုံးပါ။",
+  "@cantStopAiKeyboard": {
+    "description": "needs-native-check"
+  },
+  "cantStopAiDesk": "Windows တွင် Recall နှင့် စခရင်ဖမ်းယူမှုကို ပိတ်ထားပါသည်။ Linux က ၎င်းတို့ကို မပိတ်နိုင်ပါ။",
+  "@cantStopAiDesk": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconHead": "အက်ပ်အိုင်ကွန်ကို ဖျောက်ခြင်း",
+  "@cantStopIconHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconApps": "သင့်ဖုန်းရှိ အခြားအက်ပ်များသည် Kryfo ထည့်သွင်းထားကြောင်းကို ဆက်မြင်နိုင်ပါသည်။",
+  "@cantStopIconApps": {
+    "description": "needs-native-check"
+  },
+  "cantStopIconAndroid": "Android ၏ ကိုယ်ပိုင် ဒိုင်ယာလော့ဂ်များနှင့် မေးမြန်းချက်များတွင် ၎င်း၏အမည် ပေါ်နိုင်ပါသည်။",
+  "@cantStopIconAndroid": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceHead": "ချိတ်ထားသော စက်ကို ဖယ်ရှားခြင်း",
+  "@cantStopDeviceHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopDeviceKept": "တစ်စုံတစ်ယောက် ပြင်ဆင်ထားသော စက်သည် ၎င်းတွင် ရှိပြီးသား မက်ဆေ့ချ်များကို ဆက်ထားနိုင်ပါသည်။",
+  "@cantStopDeviceKept": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanHead": "ဓာတ်ပုံနှင့် ဗီဒီယိုများကို သန့်ရှင်းခြင်း",
+  "@cantStopCleanHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanMarks": "မမြင်ရသော ရေစာများနှင့် ကင်မရာ အာရုံခံကိရိယာ၏ ကိုယ်ပိုင်လက်ဗွေသည် ပုံထဲတွင် ကျန်ရှိပါသည်။",
+  "@cantStopCleanMarks": {
+    "description": "needs-native-check"
+  },
+  "cantStopCleanShown": "ပုံက ပြသည့်အရာ (မျက်နှာများ၊ နေရာများ၊ ရောင်ပြန်များ) လည်း ကျန်ရှိပါသည်။",
+  "@cantStopCleanShown": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassHead": "ကွန်ပျူတာပေါ်ရှိ စကားဝှက်စာစု",
+  "@cantStopPassHead": {
+    "description": "needs-native-check"
+  },
+  "cantStopPassGuess": "Kryfo ၏ ဖိုင်တွဲကို ကူးယူသူသည် ၎င်းတို့၏ ကွန်ပျူတာပေါ်တွင် စကားဝှက်စာစုများကို စမ်းကြည့်နိုင်ပါသည်။ ကျပန်းစကားလုံး လေးလုံး သို့မဟုတ် ထို့ထက်ပိုလျှင် ခံနိုင်ပါသည်၊ တိုသော စကားဝှက်စာစုမှာမူ မခံနိုင်ပါ။",
+  "@cantStopPassGuess": {
+    "description": "needs-native-check"
+  },
+  "cantStopOnSite": "kryfo.app တွင် ဖတ်ရန်",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Kryfo တားဆီးမပေးနိုင်သည့်အရာများ"
 }
