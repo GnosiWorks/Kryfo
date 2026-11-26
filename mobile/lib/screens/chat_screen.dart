@@ -10233,6 +10233,10 @@ class _NavBtn extends StatelessWidget {
 // a voice note's bubble, by its message: the key play-on finds it by
 String _voiceKeyOf(_Msg m) => 'vb_${m.msgUid ?? m.filePath}';
 
+/// a photo, video or file of ours that went and has no receipt this long
+/// after it was written says it waits for them
+const kWaitsThemAfter = Duration(minutes: 2);
+
 class _Bubble extends StatelessWidget {
   // uids whose entrance animation already played, so a list rebuild doesn't
   // replay it
@@ -10467,8 +10471,19 @@ class _Bubble extends StatelessWidget {
         unconfirmed;
     // ours kept until it can go says so in its bubble: its time and a clock
     final showStamp = (showTime || (isOut && parked)) && !frameless;
+    // ours that cannot go yet, or went and is not with them after a while
+    // (a session starting afresh, their phone away): never a bare clock,
+    // the pill says what it waits for
+    final waitsThem =
+        isOut &&
+        !pending &&
+        !failedShown &&
+        (parked ||
+            (waitsAck &&
+                DateTime.now().difference(msg.when) > kWaitsThemAfter));
     // a set of files shows each row's own ring: no pill under it
-    final showPill = isOut && pending && !(album?.tag.files ?? false);
+    final showPill =
+        isOut && (pending || waitsThem) && !(album?.tag.files ?? false);
     final reacted = msg.reactions.isNotEmpty;
     final roomTime = motionStill(context) ? Duration.zero : kHouseTime;
     // full ink for 4.5:1 on every accent: the small mono size keeps it
@@ -11529,7 +11544,7 @@ class _Bubble extends StatelessWidget {
                                   ),
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
-                                  waiting: waitsAccept,
+                                  waiting: waitsAccept || waitsThem,
                                 ),
                               ],
                             ),

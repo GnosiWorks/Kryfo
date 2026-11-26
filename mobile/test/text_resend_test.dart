@@ -511,6 +511,41 @@ void main() {
     ),
   );
 
+  // a file of ours that went and has no receipt after a while is never a
+  // bare clock: the pill says it waits for them (a video
+  // sat on its clock for hours). a fresh one still shows just its time
+  for (final old in [true, false]) {
+    testWidgets(
+      'a sent file with no receipt ${old ? 'after a while says it '
+                'waits for them' : 'just sent shows no wait'}',
+      (t) async {
+        final f = File(
+          '${Directory.systemTemp.createTempSync('wt').path}/a.pdf',
+        )..writeAsBytesSync(List.filled(2000, 1));
+        final at =
+            DateTime.now().millisecondsSinceEpoch -
+            (old ? kWaitsThemAfter.inMilliseconds + 60000 : 1000);
+        await mem.insert('messages', {
+          'peer_id': _peer,
+          'direction': 'out',
+          'plaintext': '',
+          'sent_at': at,
+          'msg_uid': 'wt${old ? 1 : 2}',
+          'sent': 1,
+          'file_path': f.path,
+          'file_name': 'notes.pdf',
+        });
+        await openChat(t);
+        await settle(t);
+        expect(
+          find.text(l10n.pairCodeWaitingForThem),
+          old ? findsOneWidget : findsNothing,
+        );
+        await devClose(t);
+      },
+    );
+  }
+
   // written offline, a typo fixed with edit, then the retry comes round
   testWidgets('a short reply under a long quote starts where its words '
       'start', (t) async {
