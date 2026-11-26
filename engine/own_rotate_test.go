@@ -128,8 +128,11 @@ func TestPastTheCapTheLatestHeardStayLive(t *testing.T) {
 // the schedule on a fake clock: visits keep to the budget, every rotated
 // unit is visited each round, and the worst gap between two visits of one
 // unit is what a quiet contact waits at most, before the visit's own cost
-func rotSchedule(t *testing.T, units int) (worst, round time.Duration, perMin float64) {
+func rotSchedule(t *testing.T, units int, mode string) (worst, round time.Duration, perMin float64) {
 	t.Helper()
+	old := currentMode()
+	transportMode.Store(mode)
+	t.Cleanup(func() { transportMode.Store(old) })
 	setRotation(t, 100, 16, 0.75, 30*time.Second)
 	c := &rotClock{}
 	c.use(t)
@@ -185,7 +188,7 @@ func rotSchedule(t *testing.T, units int) (worst, round time.Duration, perMin fl
 		j := sort.Search(len(all), func(k int) bool { return !all[k].Before(all[i].Add(time.Minute)) })
 		most = max(most, j-i)
 	}
-	if lim := int(math.Ceil(rotVisitRate*60 + rotBurst)); most > lim {
+	if lim := int(math.Ceil(rotRate()*60 + rotBurst)); most > lim {
 		t.Fatalf("%d visits in one minute, the budget is %d", most, lim)
 	}
 	t.Logf("%d units, %d rotated: round %s, worst gap %s, at most %d visits in a minute (%.2f a second, %.1f onion sockets)",
@@ -199,7 +202,7 @@ const rotVisitP90 = 10600*time.Millisecond + time.Second
 
 func TestAQuietContactsWorstDelayAt1000(t *testing.T) {
 	// 1000 contacts: 125 batches, 25 past the cap
-	worst, round, _ := rotSchedule(t, 125)
+	worst, round, _ := rotSchedule(t, 125, modePrivate)
 	total := worst + rotVisitP90
 	t.Logf("1000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
 		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
@@ -210,13 +213,26 @@ func TestAQuietContactsWorstDelayAt1000(t *testing.T) {
 
 func TestAQuietContactsWorstDelayAt2000(t *testing.T) {
 	// 2000 contacts: 250 batches, 150 past the cap
-	worst, round, _ := rotSchedule(t, 250)
+	worst, round, _ := rotSchedule(t, 250, modePrivate)
 	total := worst + rotVisitP90
 	t.Logf("2000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
 		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
 	// the round is the budget's: 150 / (0.75 x 0.9) = 222 s, 15 % either way
 	if worst > round*125/100 {
 		t.Fatalf("worst gap %s, round %s", worst, round)
+	}
+}
+
+// fast: the same cap, visits over direct sockets at 1.5 a second (no
+// circuit to build, a tls handshake each)
+func TestAQuietContactsWorstDelayOnFast(t *testing.T) {
+	for _, units := range []int{125, 250} {
+		worst, round, _ := rotSchedule(t, units, modeBalanced)
+		t.Logf("fast, %d contacts: a quiet contact's message waits at most %s (schedule %s + a direct visit ~1 s), round %s",
+			units*8, (worst + time.Second).Round(time.Second), worst.Round(time.Second), round.Round(time.Second))
+		if worst > round*125/100 {
+			t.Fatalf("worst gap %s, round %s", worst, round)
+		}
 	}
 }
 
@@ -354,6 +370,15 @@ func TestAVisitsClearnetNameStandsBy(t *testing.T) {
 // socks name, and a wrap to a quiet contact comes within the round.
 // ROT_OFF=1: the cap out of the way, as dev-062 is
 func TestRotatedBatchesVisitOurRelay(t *testing.T) {
+	rotatedBatchesVisit(t, modePrivate)
+}
+
+// fast's direct sockets rotate the same way (the redmi on fast: 159 sockets)
+func TestRotatedBatchesVisitOurRelayOnFast(t *testing.T) {
+	rotatedBatchesVisit(t, modeFast)
+}
+
+func rotatedBatchesVisit(t *testing.T, mode string) {
 	cap := 2
 	if os.Getenv("ROT_OFF") == "1" {
 		cap = 1 << 20
@@ -361,7 +386,11 @@ func TestRotatedBatchesVisitOurRelay(t *testing.T) {
 	setRotation(t, cap, 0, 4, 2*time.Second)
 	socks := newSocksStandIn(t)
 	own := newRelayStandIn(t, 0)
-	useStandIns(t, modePrivate, socks, own)
+	if mode == modePrivate {
+		useStandIns(t, modePrivate, socks, own)
+	} else {
+		useStandIns(t, mode, nil, own)
+	}
 	shortTurns(t)
 	freshInbox(t)
 	ctx, cancel := context.WithCancel(context.Background())
@@ -433,12 +462,18 @@ func TestRotatedBatchesVisitOurRelay(t *testing.T) {
 	}
 	// every visit under a name of its own: more names than batches
 	names := map[string]bool{}
+	if mode != modePrivate {
+		names = nil
+	}
 	for _, c := range own.snapshot() {
+		if names == nil {
+			break
+		}
 		if n, ok := socks.nameOf(c.remote); ok {
 			names[n] = true
 		}
 	}
-	if len(names) <= len(byLane) {
+	if names != nil && len(names) <= len(byLane) {
 		t.Fatalf("%d socks names over %d batches and %d visits", len(names), len(byLane), begun)
 	}
 	// nothing of a visit's close reads as a loss of our relay
@@ -545,11 +580,11 @@ func TestAVisitAsksNoMoreThanItsWindow(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	go nostrSubscribeRunner(ctx, hex.EncodeToString(p.pub[:]), mainPair(p.pub), rcv)
-	waitFor(t, "the backlog walked and three more visits", 30*time.Second, func() bool {
+	waitFor(t, "the backlog walked and three more visits", 60*time.Second, func() bool {
 		return everOn(own, rcv) >= 4
 	})
 	pages, reads := pagesFor(own, rcv), everOn(own, rcv)
-	waitFor(t, "four more visits", 30*time.Second, func() bool { return everOn(own, rcv) >= reads+4 })
+	waitFor(t, "four more visits", 60*time.Second, func() bool { return everOn(own, rcv) >= reads+4 })
 	more, visits := pagesFor(own, rcv)-pages, everOn(own, rcv)-reads
 	t.Logf("%d wraps in the window: %d pages over %d visits after the first walk (%d in it)", n, more, visits, pages)
 	if per := float64(more) / float64(visits); per > float64(n/catchupPage+3) {

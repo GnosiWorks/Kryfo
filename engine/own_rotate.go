@@ -37,6 +37,9 @@ var (
 	// 3 circuit builds a second, what a guard takes from one client for good
 	rotVisitRate = 0.75
 	rotBurst     = 3.0
+	// on a direct route (fast) a visit is a tls handshake and no circuit:
+	// 3 sockets a second, under the direct dial pace's 3.3
+	rotVisitRateDirect = 1.5
 	// no round shorter than this, however few rotate
 	rotRoundMin = 30 * time.Second
 	// at most this many units in a visit at once, each counted no longer
@@ -224,8 +227,16 @@ func rotRoundLocked() time.Duration {
 		}
 	}
 	// a tenth spare, so the draws' spread does not queue for good
-	r := time.Duration(float64(n) / (rotVisitRate * 0.9) * float64(time.Second))
+	r := time.Duration(float64(n) / (rotRate() * 0.9) * float64(time.Second))
 	return max(r, rotRoundMin)
+}
+
+// visits a second for the route now. modeNeedsTor takes no lock rot guards
+func rotRate() float64 {
+	if modeNeedsTor() {
+		return rotVisitRate
+	}
+	return rotVisitRateDirect
 }
 
 // a visit's next, drawn: the round, 15 % either way
@@ -434,7 +445,7 @@ func rotNextLocked(now time.Time) (*rotUnit, time.Duration) {
 	if rot.tokenAt.IsZero() {
 		dt = 0
 	}
-	rot.tokens = min(rotBurst, rot.tokens+dt*rotVisitRate)
+	rot.tokens = min(rotBurst, rot.tokens+dt*rotRate())
 	rot.tokenAt = now
 	var best *rotUnit
 	var urgent []*rotUnit
@@ -459,7 +470,7 @@ func rotNextLocked(now time.Time) (*rotUnit, time.Duration) {
 	}
 	wait := best.due.Sub(now)
 	if t := rot.tokens; t < 1 {
-		wait = max(wait, time.Duration((1-t)/rotVisitRate*float64(time.Second))+time.Millisecond)
+		wait = max(wait, time.Duration((1-t)/rotRate()*float64(time.Second))+time.Millisecond)
 	}
 	if rotInFlightLocked(now) >= rotInFlightMax || !streamRoomForVisit() {
 		// looked at again when one ends, or a second on

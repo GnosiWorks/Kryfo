@@ -2244,7 +2244,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				// a rotated unit waits for its visit. a kick, a wake or a
 				// network change does not bring it forward: every rotated
 				// unit at once is the pile the rotation exists to avoid
-				rotating := unit != nil && relayOverTor(lane, u)
+				rotating := unit != nil
 				// the run's count not in yet: live until it is placed
 				var rotPlaced <-chan struct{}
 				if rotating && !owed {

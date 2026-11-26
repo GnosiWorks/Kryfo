@@ -356,11 +356,7 @@ func TestAGroupPostKeepsToThePublishCap(t *testing.T) {
 			}
 			pubMu.Lock()
 			n := 0
-			for _, s := range pubSocks {
-				if s.tor {
-					n++
-				}
-			}
+			n = len(pubSocks)
 			pubMu.Unlock()
 			most = max(most, n)
 			time.Sleep(time.Millisecond)
