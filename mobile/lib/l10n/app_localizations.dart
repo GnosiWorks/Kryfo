@@ -22731,6 +22731,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not enough space on this phone'**
   String get shareFetchSpacePhone;
+
+  /// share_offline: the button on the missing app file before its real size is known (an estimate)
+  ///
+  /// In en, this message translates to:
+  /// **'Get it first · about {size}'**
+  String shareGetFirstAbout(String size);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -91,12 +91,17 @@ class FakeSharePlatform implements SharePlatform {
     required String name,
     required String note,
     required void Function(int percent) progress,
+    String? path,
   }) {
+    saved.add((path, name));
     this.note = note;
     this.progress = progress;
     saving = Completer<SaveOutcome>();
     return saving!.future;
   }
+
+  // what each save copied: its path (null: the own file) and name
+  final saved = <(String?, String)>[];
 
   @override
   Future<void> cancelSave() async =>

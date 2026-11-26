@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "Спершу завантажити · {size}",
   "shareOlderHint": "Для телефонів, де перший не встановлюється",
-  "shareFetchSpacePhone": "На цьому телефоні замало місця"
+  "shareFetchSpacePhone": "На цьому телефоні замало місця",
+  "shareGetFirstAbout": "Спершу завантажити · близько {size}"
 }

@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "Baixe primeiro · {size}",
   "shareOlderHint": "Para celulares em que o primeiro não instala",
-  "shareFetchSpacePhone": "Não há espaço suficiente neste celular"
+  "shareFetchSpacePhone": "Não há espaço suficiente neste celular",
+  "shareGetFirstAbout": "Baixe primeiro · cerca de {size}"
 }

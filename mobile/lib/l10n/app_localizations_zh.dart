@@ -13054,6 +13054,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => '这部手机空间不足';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '先获取 · 约 $size';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25988,4 +25993,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareFetchSpacePhone => '這支手機空間不足';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '先取得 · 約 $size';
+  }
 }

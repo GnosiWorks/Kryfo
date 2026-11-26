@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "Önce indir · {size}",
   "shareOlderHint": "İlkinin yüklenmediği telefonlar için",
-  "shareFetchSpacePhone": "Bu telefonda yeterli alan yok"
+  "shareFetchSpacePhone": "Bu telefonda yeterli alan yok",
+  "shareGetFirstAbout": "Önce indir · yaklaşık {size}"
 }

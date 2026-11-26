@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "먼저 받기 · {size}",
   "shareOlderHint": "첫 번째가 설치되지 않는 휴대폰용",
-  "shareFetchSpacePhone": "이 휴대폰에 공간이 부족합니다"
+  "shareFetchSpacePhone": "이 휴대폰에 공간이 부족합니다",
+  "shareGetFirstAbout": "먼저 받기 · 약 {size}"
 }

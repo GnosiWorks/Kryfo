@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "پہلے اسے حاصل کریں · {size}",
   "shareOlderHint": "ان فونز کے لیے جن پر پہلا انسٹال نہیں ہوتا",
-  "shareFetchSpacePhone": "اس فون پر کافی جگہ نہیں"
+  "shareFetchSpacePhone": "اس فون پر کافی جگہ نہیں",
+  "shareGetFirstAbout": "پہلے اسے حاصل کریں · تقریباً {size}"
 }

@@ -13058,4 +13058,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => '이 휴대폰에 공간이 부족합니다';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '먼저 받기 · 약 $size';
+  }
 }

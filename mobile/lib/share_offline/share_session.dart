@@ -62,6 +62,9 @@ class SharePack {
 
   /// the size of this phone's own file
   int get size => own.size;
+
+  /// the file behind a button
+  ShareFile fileOf(PageFile f) => files.firstWhere((x) => x.id == f.id);
   String get fileName => 'Kryfo-$version.apk';
 }
 

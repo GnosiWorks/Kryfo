@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "መጀመሪያ ያግኙት · {size}",
   "shareOlderHint": "የመጀመሪያው ላይጫንባቸው ለሚችሉ ስልኮች",
-  "shareFetchSpacePhone": "በዚህ ስልክ ላይ በቂ ቦታ የለም"
+  "shareFetchSpacePhone": "በዚህ ስልክ ላይ በቂ ቦታ የለም",
+  "shareGetFirstAbout": "መጀመሪያ ያግኙት · {size} ገደማ"
 }

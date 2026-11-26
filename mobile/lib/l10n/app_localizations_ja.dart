@@ -13058,4 +13058,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'このスマホの空き容量が足りません';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '先に入手 · 約 $size';
+  }
 }

@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "先获取 · {size}",
   "shareOlderHint": "适用于装不上第一个的手机",
-  "shareFetchSpacePhone": "这部手机空间不足"
+  "shareFetchSpacePhone": "这部手机空间不足",
+  "shareGetFirstAbout": "先获取 · 约 {size}"
 }

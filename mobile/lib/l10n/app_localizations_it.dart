@@ -13131,4 +13131,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'Spazio insufficiente su questo telefono';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Prima scaricalo · circa $size';
+  }
 }

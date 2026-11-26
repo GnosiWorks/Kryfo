@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "Ambil dulu · {size}",
   "shareOlderHint": "Untuk ponsel yang tidak bisa memasang yang pertama",
-  "shareFetchSpacePhone": "Ruang di ponsel ini tidak cukup"
+  "shareFetchSpacePhone": "Ruang di ponsel ini tidak cukup",
+  "shareGetFirstAbout": "Ambil dulu · sekitar {size}"
 }

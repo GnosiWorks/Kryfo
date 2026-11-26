@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "Erst holen · {size}",
   "shareOlderHint": "Für Handys, auf denen der erste nicht installiert",
-  "shareFetchSpacePhone": "Nicht genug Platz auf diesem Handy"
+  "shareFetchSpacePhone": "Nicht genug Platz auf diesem Handy",
+  "shareGetFirstAbout": "Erst holen · etwa {size}"
 }

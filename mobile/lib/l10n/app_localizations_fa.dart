@@ -13109,4 +13109,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'فضای کافی روی این گوشی نیست';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'اول آن را بگیرید · حدود ⁨$size⁩';
+  }
 }

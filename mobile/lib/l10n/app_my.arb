@@ -3737,5 +3737,6 @@
   "shareNameSize": "{name} · {size}",
   "shareGetFirst": "အရင်ရယူပါ · {size}",
   "shareOlderHint": "ပထမတစ်ခု မထည့်သွင်းနိုင်သော ဖုန်းများအတွက်",
-  "shareFetchSpacePhone": "ဤဖုန်းတွင် နေရာ မလုံလောက်ပါ"
+  "shareFetchSpacePhone": "ဤဖုန်းတွင် နေရာ မလုံလောက်ပါ",
+  "shareGetFirstAbout": "အရင်ရယူပါ · {size} ခန့်"
 }

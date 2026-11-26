@@ -13127,4 +13127,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'በዚህ ስልክ ላይ በቂ ቦታ የለም';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'መጀመሪያ ያግኙት · $size ገደማ';
+  }
 }

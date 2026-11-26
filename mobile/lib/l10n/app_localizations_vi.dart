@@ -13054,4 +13054,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'Điện thoại này không đủ dung lượng';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Tải trước · khoảng $size';
+  }
 }

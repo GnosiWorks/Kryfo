@@ -13054,4 +13054,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'Ruang di ponsel ini tidak cukup';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Ambil dulu · sekitar $size';
+  }
 }

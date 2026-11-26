@@ -13269,4 +13269,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'На этом телефоне мало места';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Сначала скачать · около $size';
+  }
 }

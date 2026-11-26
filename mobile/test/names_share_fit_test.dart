@@ -25,10 +25,14 @@ import 'package:kryfo/screens/contact_screen.dart';
 import 'package:kryfo/screens/group_info_screen.dart' show MembersCard;
 import 'package:kryfo/screens/home_screen.dart';
 import 'package:kryfo/session.dart';
+import 'package:kryfo/share_offline/desk/desk_api.dart'
+    show FetchFile, FetchStatus;
 import 'package:kryfo/share_offline/share_api.dart';
+import 'package:kryfo/share_offline/share_fetch.dart';
 import 'package:kryfo/share_offline/share_page.dart';
 import 'package:kryfo/share_offline/share_pick_screen.dart';
 import 'package:kryfo/share_offline/share_session.dart';
+import 'package:kryfo/share_offline/share_sheets.dart';
 import 'package:kryfo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -53,7 +57,11 @@ SharePack _pack({bool both = false}) => SharePack(
   cert: kReleaseCert,
   words: kReleaseWords,
   files: [
-    const ShareFile(id: 'arm64', path: '/a/base.apk', name: 'Kryfo-0.6.3.apk'),
+    const ShareFile(
+      id: 'arm64',
+      path: '/data/app/app.kryfo-1/base.apk',
+      name: 'Kryfo-0.6.3.apk',
+    ),
     if (both)
       const ShareFile(
         id: 'arm32',
@@ -212,6 +220,71 @@ void main() {
     setL10nLocale(const Locale('en'));
   });
 
+  testWidgets('the other app: about its size, then the real one, then '
+      'offered beside the first once it came', (t) async {
+    final f = _Fetch();
+    phoneFetch = f;
+    addTearDown(() => phoneFetch = EnginePhoneFetch());
+    shareExtraPackages = (v) async => f.have;
+    addTearDown(() => shareExtraPackages = null);
+    resetSharePack();
+    t.view.physicalSize = const Size(360, 760) * 2;
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    final pack = (await t.runAsync(() => sharePack()))!;
+    expect(pack.missing, PackageKind.arm32);
+    await t.pumpWidget(_app(SharePickScreen(pack: pack)));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Get it first · about'));
+    await t.pump();
+    expect(f.asked, [PackageKind.arm32]);
+    f.now = const FetchStatus(
+      running: true,
+      files: {
+        'arm32': FetchFile(state: 'running', done: 40000000, total: 86759337),
+      },
+    );
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text('40 of 87 MB'), findsOneWidget);
+    f.have = [const ExtraPackage(PackageKind.arm32, '/k/o.apk', 86759337)];
+    f.now = const FetchStatus(
+      files: {
+        'arm32': FetchFile(state: 'done', done: 86759337, total: 86759337),
+      },
+    );
+    await t.pump(const Duration(milliseconds: 600));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await t.pumpAndSettle();
+    expect(find.textContaining('Get it first'), findsNothing);
+    expect(find.text('87 MB · signed by Kryfo'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the stick gets both apps, the older one first, its sum in '
+      'the note beside the other', (t) async {
+    final pf = sharePlatform as FakeSharePlatform;
+    t.view.physicalSize = const Size(360, 760) * 2;
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      _app(UsbSaveScreen(pack: _pack(both: true), uri: 'content://t/1')),
+    );
+    await t.pump();
+    expect(pf.saved, [('/a/older.apk', 'Kryfo-0.6.3-older.apk')]);
+    expect(pf.note, isEmpty);
+    pf.saving!.complete(const SaveOutcome(ok: true, sum: 'feedc0de'));
+    await t.pump();
+    await t.pump();
+    expect(pf.saved.last, (null, 'Kryfo-0.6.3.apk'));
+    expect(pf.note, contains('SHA-256 Kryfo-0.6.3-older.apk:\n    feedc0de'));
+    expect(pf.note, contains("Pick the first one. If it won't install"));
+    pf.saving!.complete(const SaveOutcome(ok: true, sum: 'abcd'));
+    await t.pumpAndSettle();
+    await t.pumpWidget(const SizedBox());
+  });
+
   test('a notification: your name for them, else someone, never @name', () {
     expect(shadeName({'nickname': 'Lena', 'handle': 'lena_m'}), 'Lena');
     expect(shadeName({'nickname': null, 'handle': 'wren_k'}), 'Someone');
@@ -271,7 +344,7 @@ void main() {
           expect(find.text(_lena), findsOneWidget);
         }
         if (e.key == 'pick_get_first' && lang == 'en') {
-          expect(find.text('Get it first · 87 MB'), findsOneWidget);
+          expect(find.text('Get it first · about 87 MB'), findsOneWidget);
           expect(
             find.text(
               "Pick the first one. If it won't install, try the other.",
@@ -293,4 +366,20 @@ void main() {
       });
     }
   }
+}
+
+class _Fetch implements PhoneFetch {
+  final asked = <PackageKind>[];
+  FetchStatus now = const FetchStatus();
+  List<ExtraPackage> have = const [];
+  @override
+  Future<bool> start(String version, PackageKind kind) async {
+    asked.add(kind);
+    return true;
+  }
+
+  @override
+  Future<FetchStatus> status() async => now;
+  @override
+  Future<List<ExtraPackage>> kept(String version) async => have;
 }

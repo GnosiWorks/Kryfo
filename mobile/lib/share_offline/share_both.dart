@@ -27,6 +27,22 @@ class BothApps extends StatefulWidget {
 
 class _BothAppsState extends State<BothApps> {
   PhoneFetchJob? _job;
+  // the size an earlier try in this run was told
+  int _knownTotal = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final k = widget.pack.missing;
+    if (k != null) {
+      unawaited(
+        phoneFetch.status().then((s) {
+          final t = s.files[packageId(k)]?.total ?? 0;
+          if (mounted && t > 0) setState(() => _knownTotal = t);
+        }),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -75,8 +91,9 @@ class _BothAppsState extends State<BothApps> {
       end = const SizedBox.shrink();
     } else if (j != null && j.running) {
       final f = j.file;
+      // no words while it connects: direct in fast, over tor in private
       line = f.total == 0
-          ? l10n.shareDeskConnecting
+          ? null
           : l10n.shareDeskOf(
               megabytesOf(f.done),
               l10n.shareMb(megabytesOf(f.total)),
@@ -92,10 +109,14 @@ class _BothAppsState extends State<BothApps> {
       );
     } else {
       if (j != null && j.failed) line = _why(j.file.why);
+      // the real size once a try has told it, about the estimate before
+      final known = j?.file.total ?? _knownTotal;
       end = _GetButton(
-        label: l10n.shareGetFirst(
-          l10n.shareMb(megabytesOf(widget.pack.missingSize)),
-        ),
+        label: known > 0
+            ? l10n.shareGetFirst(l10n.shareMb(megabytesOf(known)))
+            : l10n.shareGetFirstAbout(
+                l10n.shareMb(megabytesOf(widget.pack.missingSize)),
+              ),
         onTap: _get,
       );
     }

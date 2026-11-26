@@ -13392,4 +13392,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareFetchSpacePhone => 'لا توجد مساحة كافية على هذا الهاتف';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'احصل عليه أولًا · نحو ⁨$size⁩';
+  }
 }

@@ -11,7 +11,8 @@ import '../theme.dart';
 import '../widgets/halo_sheet.dart';
 import '../widgets/motion.dart' show haloRoute, motionStill;
 import '../widgets/sheet_handle.dart';
-import 'share_api.dart' show sharePlatform;
+import 'share_api.dart' show SaveOutcome, sharePlatform;
+import 'share_page.dart' show PageFile;
 import 'share_pick_screen.dart' show megabytesOf;
 import 'share_session.dart';
 import 'share_widgets.dart';
@@ -21,8 +22,86 @@ Widget _sheetTitle(String t) => Text(
   style: HaloType.serif(size: 22, italic: true, color: HaloColors.text),
 );
 
-/// the app file, then android's own share sheet
+/// one app file as the sheets show it: its tile, its name, its size
+Widget _appCard(String name, int size) => ShareCard(
+  child: Row(
+    children: [
+      const KTile(size: 42),
+      const SizedBox(width: 12),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              name,
+              style: HaloType.sans(
+                size: 14.5,
+                weight: FontWeight.w600,
+                color: HaloColors.text,
+              ),
+            ),
+            Text(
+              l10n.shareSignedSize(l10n.shareMb(megabytesOf(size))),
+              style: shareSm(),
+            ),
+          ],
+        ),
+      ),
+    ],
+  ),
+);
+
+/// both apps the same way: kryfo, then kryfo for older phones, each with a
+/// button of its own to send it, and the one line under them
+Future<void> _showBothSheet(BuildContext context, SharePack pack) {
+  final older = pack.older!;
+  Widget send(BuildContext ctx, String label, PageFile f) => ShareButton(
+    label: label,
+    icon: Icons.share_outlined,
+    onTap: () async {
+      Navigator.of(ctx).pop();
+      final file = pack.fileOf(f);
+      await sharePlatform.shareApk(file.path, file.name);
+    },
+  );
+  return showHaloSheet<void>(
+    context,
+    builder: (ctx) => SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(kShareSide, 0, kShareSide, 22),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SheetHandle(),
+            const SizedBox(height: 16),
+            _sheetTitle(l10n.shareAppFile),
+            const SizedBox(height: 14),
+            _appCard('Kryfo', pack.main.size),
+            const SizedBox(height: 8),
+            _appCard(l10n.shareKryfoOlder, older.size),
+            const SizedBox(height: 12),
+            Text(l10n.sharePickFirst, style: shareSm()),
+            const SizedBox(height: 14),
+            Text(l10n.shareFileLine, style: shareSm()),
+            const SizedBox(height: 12),
+            WordTiles(pack.words),
+            const SizedBox(height: 16),
+            send(ctx, 'Kryfo', pack.main),
+            const SizedBox(height: 8),
+            send(ctx, l10n.shareKryfoOlder, older),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// the app file, then android's own share sheet. both apps once the other
+/// one is on the phone
 Future<void> showFileSheet(BuildContext context, SharePack pack) {
+  if (pack.older != null) return _showBothSheet(context, pack);
   return showHaloSheet<void>(
     context,
     builder: (ctx) => SafeArea(
@@ -105,6 +184,10 @@ Future<void> showUsbSheet(BuildContext context, SharePack pack) async {
             Text(l10n.shareUsbLine, style: shareSm()),
             const SizedBox(height: 14),
             _SavedFiles(pack: pack, hints: true),
+            if (pack.older != null) ...[
+              const SizedBox(height: 12),
+              Text(l10n.sharePickFirst, style: shareSm()),
+            ],
             const SizedBox(height: 16),
             ShareButton(
               label: l10n.shareChooseWhere,
@@ -173,15 +256,24 @@ class _SavedFiles extends StatelessWidget {
       ),
       child: Column(
         children: [
-          row(
-            const KTile(size: 34),
-            pack.fileName,
-            l10n.shareMb(megabytesOf(pack.size)),
-          ),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 58),
-            child: Container(height: 0.5, color: HaloColors.line),
-          ),
+          // both apps once the other one is on the phone, as they are named
+          // on the stick
+          for (final f in [pack.main, ?pack.older]) ...[
+            row(
+              const KTile(size: 34),
+              pack.older == null ? pack.fileName : pack.fileOf(f).name,
+              pack.older == null
+                  ? l10n.shareMb(megabytesOf(pack.size))
+                  : l10n.shareNameSize(
+                      f == pack.main ? 'Kryfo' : l10n.shareKryfoOlder,
+                      l10n.shareMb(megabytesOf(f.size)),
+                    ),
+            ),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 58),
+              child: Container(height: 0.5, color: HaloColors.line),
+            ),
+          ],
           row(
             Container(
               width: 34,
@@ -209,19 +301,28 @@ const kNoteName = 'README-CHECK.txt';
 
 /// the note saved next to the app file: the words in the sharer's language,
 /// and the two sums for anyone who checks by hand
-String shareNote(SharePack pack) {
+String shareNote(SharePack pack, {String? olderSum}) {
+  final main = pack.older == null ? pack.fileName : pack.fileOf(pack.main).name;
   final b = StringBuffer()
     ..writeln(l10n.shareNoteTitle(pack.version))
     ..writeln()
-    ..writeln(l10n.shareNoteHow(pack.fileName))
+    ..writeln(l10n.shareNoteHow(main));
+  if (pack.older != null) b.writeln(l10n.sharePickFirst);
+  b
     ..writeln()
     ..writeln('    ${pack.words.join(' ')}')
     ..writeln()
     ..writeln(l10n.shareNoteSame)
     ..writeln()
-    ..writeln('SHA-256 ${pack.fileName}:')
+    ..writeln('SHA-256 $main:')
     // the copy fills this in as it writes the file
-    ..writeln('    {sha256}')
+    ..writeln('    {sha256}');
+  if (pack.older != null && olderSum != null) {
+    b
+      ..writeln('SHA-256 ${pack.fileOf(pack.older!).name}:')
+      ..writeln('    $olderSum');
+  }
+  b
     ..writeln('SHA-256 signing certificate:')
     ..writeln('    ${pack.cert}');
   return b.toString();
@@ -257,13 +358,53 @@ class _UsbSaveScreenState extends State<UsbSaveScreen> {
 
   String get _place => widget.place ?? l10n.shareUsbPlace;
 
+  // a file's path for the copy: null for this app's own
+  String? _pathOf(PageFile f) {
+    final path = widget.pack.fileOf(f).path;
+    return path == widget.pack.own.path ? null : path;
+  }
+
+  bool _failed(SaveOutcome out) {
+    if (!mounted || out.cancelled) return true;
+    if (out.ok) return false;
+    setState(() {
+      _state = out.space ? _Save.space : _Save.failed;
+      _free = out.free;
+      _need = out.need;
+    });
+    return true;
+  }
+
   Future<void> _copy() async {
+    final pack = widget.pack;
+    final older = pack.older;
+    // both apps: the older phones' one first, its sum goes in the note
+    // written beside the other
+    final total = pack.main.size + (older?.size ?? 0);
+    String? olderSum;
+    if (older != null) {
+      final out = await sharePlatform.saveToFolder(
+        uri: widget.uri,
+        name: pack.fileOf(older).name,
+        note: '',
+        path: _pathOf(older),
+        progress: (p) {
+          if (mounted) setState(() => _pct = p * older.size ~/ total);
+        },
+      );
+      if (_failed(out)) return;
+      olderSum = out.sum;
+    }
+    final before = older?.size ?? 0;
     final out = await sharePlatform.saveToFolder(
       uri: widget.uri,
-      name: widget.pack.fileName,
-      note: shareNote(widget.pack),
+      name: older == null ? pack.fileName : pack.fileOf(pack.main).name,
+      note: shareNote(pack, olderSum: olderSum),
+      path: _pathOf(pack.main),
       progress: (p) {
-        if (mounted) setState(() => _pct = p);
+        if (mounted) {
+          setState(() => _pct = (before * 100 + p * pack.main.size) ~/ total);
+        }
       },
     );
     if (!mounted || out.cancelled) return;

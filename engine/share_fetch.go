@@ -4,8 +4,8 @@
 package main
 
 // "get the other versions": a computer or a phone fetches kryfo's android
-// files once, over the app's route (tor in private), from the release of
-// its own version, so it can hand them on.
+// files once, the way the person chose (direct in fast, tor in private),
+// from the release of its own version, so it can hand them on.
 // a file is kept only once its sha-256 matches the release's SHA256SUMS
 // and its apk signature checks out against the pinned release key, with
 // package app.kryfo and this exact version. anything else is deleted and
@@ -24,6 +24,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -57,7 +58,11 @@ var (
 	shareFetchDial = func(name string) (dialFn, error) { return updateDial(name) }
 	// whether tor can carry the fetch now; tests say yes
 	shareFetchReady = func() bool { return translateNetReady() }
-	shareRouteIP    = shareserve.RouteIP
+	// fast: the person chose direct, so the release comes straight from
+	// github; private: over tor. tests pick
+	shareFetchFast         = func() bool { return currentMode() != modePrivate }
+	shareDirectDial dialFn = (&net.Dialer{Timeout: 15 * time.Second, KeepAlive: 30 * time.Second}).DialContext
+	shareRouteIP           = shareserve.RouteIP
 )
 
 // the android files a computer can fetch, by the id the app uses
@@ -100,12 +105,21 @@ var (
 	shareFetchOn     bool
 )
 
+// a direct fetch needs no tor; a private one waits for it
+func shareCanFetch() bool { return shareFetchFast() || shareFetchReady() }
+
 func shareFetchClient() (*http.Client, error) {
-	b := make([]byte, 16)
-	rand.Read(b)
-	dial, err := shareFetchDial("share:" + hex.EncodeToString(b))
-	if err != nil {
-		return nil, err
+	var dial dialFn
+	if shareFetchFast() {
+		dial = shareDirectDial
+	} else {
+		b := make([]byte, 16)
+		rand.Read(b)
+		d, err := shareFetchDial("share:" + hex.EncodeToString(b))
+		if err != nil {
+			return nil, err
+		}
+		dial = d
 	}
 	return &http.Client{
 		Transport: &http.Transport{
@@ -391,7 +405,7 @@ func shareFetchOne(ctx context.Context, c *http.Client, version, id, dir string,
 		return translate.HTTPGetter(cl), cl.CloseIdleConnections
 	}
 	f.Log = nil
-	f.Ready = shareFetchReady
+	f.Ready = shareCanFetch
 	err = f.FetchPlain(ctx, url, size, part, got, func(done, total int64) {
 		shareSet(id, func(s *shareFetchState) { s.Done, s.Total = done, total })
 	})
@@ -530,7 +544,7 @@ func shareOwnSum(ctx context.Context, req string) string {
 	if strings.HasPrefix(m[3], "windows") {
 		file = "SHA256SUMS-windows"
 	}
-	if !shareFetchReady() {
+	if !shareCanFetch() {
 		return fail("tor")
 	}
 	c, err := shareFetchClient()

@@ -17684,5 +17684,14 @@
   "shareFetchSpacePhone": "Not enough space on this phone",
   "@shareFetchSpacePhone": {
     "description": "share_offline: getting the other app file stopped, the phone is full"
+  },
+  "shareGetFirstAbout": "Get it first · about {size}",
+  "@shareGetFirstAbout": {
+    "description": "share_offline: the button on the missing app file before its real size is known (an estimate)",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
   }
 }
