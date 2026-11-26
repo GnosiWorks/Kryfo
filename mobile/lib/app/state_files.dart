@@ -1202,7 +1202,9 @@ extension AppStateFiles on AppState {
     var r = '';
     try {
       if (d.container.wrapped) return r = await _fetchSealedIn(f, frame);
-      return r = await engine.fileFetch(frame.fetchJob(f.path));
+      return r = await engine.fileFetch(
+        frame.fetchJob(f.path, tor: d.container.wrapped),
+      );
     } catch (e) {
       return r = 'error: ${e.runtimeType}';
     } finally {
@@ -1454,7 +1456,9 @@ extension AppStateFiles on AppState {
           });
           String r;
           try {
-            r = await engine.fileFetch(part.fetchJob(to));
+            r = await engine.fileFetch(
+              part.fetchJob(to, tor: d.container.wrapped),
+            );
           } catch (e) {
             r = 'error: ${e.runtimeType}';
           } finally {

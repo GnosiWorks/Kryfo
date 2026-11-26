@@ -28,6 +28,7 @@ import (
 	"fmt"
 	"io"
 	"math/bits"
+	"net"
 	"net/http"
 	"os"
 	"strconv"
@@ -135,11 +136,19 @@ var dropDial = func(lane string) (dialFn, error) {
 	return torDialCtx(d), nil
 }
 
+// a download off tor (fast): the files service straight, as fast's relay
+// sockets. tests stand their own in
+var dropDirectDial dialFn = (&net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}).DialContext
+
 func dropClient(lane string) (*http.Client, error) {
 	dial, err := dropDial(lane)
 	if err != nil {
 		return nil, err
 	}
+	return dropClientOn(dial), nil
+}
+
+func dropClientOn(dial dialFn) *http.Client {
 	return &http.Client{
 		Transport: &http.Transport{
 			DialContext:           dial,
@@ -147,7 +156,7 @@ func dropClient(lane string) (*http.Client, error) {
 			ResponseHeaderTimeout: 60 * time.Second,
 		},
 		CheckRedirect: noRedirect,
-	}, nil
+	}
 }
 
 // ---- progress and cancel: "s:<message id>" for a send, "f:<file id>" for
@@ -890,6 +899,9 @@ type dropFetchJob struct {
 	// the sealed bytes only, into path.part, with no key to open them:
 	// hidden chats closed. "held" once all are in
 	Blind bool `json:"blind"`
+	// over tor whatever the mode: a hidden chat's file. otherwise a download
+	// follows the mode, direct in fast, tor in private
+	Tor bool `json:"tor"`
 }
 
 // a fetch whose bytes on disk do not open is fetched again from the chunk
@@ -945,9 +957,21 @@ func dropFetch(jobJSON string) string {
 	defer dropLane("files:" + job.ID)
 	sealed := int64(job.Chunks) * dropSealed
 	j.total.Store(sealed)
-	c, err := dropClient("files:" + job.ID)
-	if err != nil {
-		return "error: tor"
+	// the route it is taken on: a switch to private cuts a direct one, and
+	// the next try goes the new way
+	routeC := routeEnded()
+	jobCtx := ctx
+	var c *http.Client
+	if job.Tor || job.Blind || currentMode() == modePrivate {
+		var err error
+		if c, err = dropClient("files:" + job.ID); err != nil {
+			return "error: tor"
+		}
+	} else {
+		c = dropClientOn(dropDirectDial)
+		var cancel context.CancelFunc
+		ctx, cancel = onRoute(ctx, routeC)
+		defer cancel()
 	}
 	defer c.CloseIdleConnections()
 	part := job.Path + ".part"
@@ -977,6 +1001,11 @@ func dropFetch(jobJSON string) string {
 		}
 	}
 	f.Close()
+	// a direct one the mode switch cut: the app's next try goes over tor,
+	// on from what is on disk
+	if word == "cancelled" && routeGone(routeC) && jobCtx.Err() == nil {
+		word = "net"
+	}
 	switch word {
 	case "held":
 		return "held"
