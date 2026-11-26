@@ -113,6 +113,7 @@ import 'media_names.dart' show mediaNamesAtOpen;
 import 'media_progress.dart';
 import 'media_trace.dart' show traceCode;
 import 'transfers.dart';
+import 'translate/downloads.dart' show ModelDownloads;
 import 'transfer_note.dart';
 import 'media_send.dart';
 import 'msg_order.dart';
