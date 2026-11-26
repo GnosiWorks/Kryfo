@@ -415,14 +415,57 @@ extension AppStateMessages on AppState {
   }
 
   int chatRevOf(String haloId) => _chatRev[haloId] ?? 0;
-  void _bumpChatRev(String haloId) {
-    _chatRev[haloId] = (_chatRev[haloId] ?? 0) + 1;
+
+  // [only]: the rows this bump is about; none named means any row.
+  // [marked]: the bump a payload makes once all of it is written, about the
+  // rows it noted on the way (_noteTouch)
+  void _bumpChatRev(String haloId, {Set<String>? only, bool marked = false}) {
+    final rev = (_chatRev[haloId] ?? 0) + 1;
+    _chatRev[haloId] = rev;
+    final noted = marked ? _touchPending.remove(haloId) : null;
+    final rows = only ?? noted;
+    final log = _chatTouch[haloId] ??= [];
+    log.add((rev, rows == null ? null : {...rows}));
+    if (log.length > 16) log.removeAt(0);
+  }
+
+  // a payload changed [uid] of [haloId] (null: something it does not name)
+  void _noteTouch(String haloId, String? uid) {
+    if (_touchPending.containsKey(haloId) && _touchPending[haloId] == null) {
+      return;
+    }
+    if (uid == null) {
+      _touchPending[haloId] = null;
+      return;
+    }
+    (_touchPending[haloId] ??= {}).add(uid);
+  }
+
+  /// the rows of [haloId] changed since rev [rev], when every bump since
+  /// named them; null when one did not, or the log no longer reaches back
+  Set<String>? chatTouchedSince(String haloId, int rev) {
+    final log = _chatTouch[haloId];
+    if (log == null || log.isEmpty || rev < 0) return null;
+    if (log.first.$1 > rev + 1) return null;
+    final out = <String>{};
+    for (final (r, rows) in log) {
+      if (r <= rev) continue;
+      if (rows == null) return null;
+      out.addAll(rows);
+    }
+    return out;
   }
 
   // a chat's rows changed from outside it: an upload that a screen since
   // closed started, finishing. whichever screen shows the chat now re-reads.
   void chatChanged(String haloId) {
     _bumpChatRev(haloId);
+    notifyListeners();
+  }
+
+  // only [uids] of the chat changed (a receipt, a reaction, an edit)
+  void chatRowsChanged(String haloId, Set<String> uids) {
+    _bumpChatRev(haloId, only: uids);
     notifyListeners();
   }
 }
