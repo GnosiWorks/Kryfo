@@ -383,10 +383,28 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
 
     // ---- the share sheet
 
+    // the files this app may hand out, whatever dart passed: its own installed
+    // file, or the other one it got from the release (share_fetch.dart), kept
+    // in its own folder under the engine's name for it
+    private fun handable(ctx: Context, path: String?): File? {
+        if (path == null) return null
+        if (path == ctx.applicationInfo.sourceDir) return File(path)
+        return try {
+            val f = File(path).canonicalFile
+            val root = File(ctx.filesDir, "share-pkgs").canonicalFile
+            val ok = f.parentFile?.parentFile == root &&
+                Regex("^Kryfo-[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}-(arm64|arm32)\\.apk$").matches(f.name) &&
+                f.isFile
+            if (ok) f else null
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     private fun shareApk(ctx: Context, path: String?, name: String?, result: MethodChannel.Result) {
         val a = activity ?: return result.success(false)
-        // only the app's own installed file, whatever dart passed
-        if (path == null || name == null || path != ctx.applicationInfo.sourceDir) return result.success(false)
+        val src = handable(ctx, path)
+        if (src == null || name == null) return result.success(false)
         val safe = name.filter { it.isLetterOrDigit() || it == '.' || it == '-' }
         if (!safe.endsWith(".apk")) return result.success(false)
         Thread {
@@ -395,7 +413,7 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
                 dir.deleteRecursively()
                 dir.mkdirs()
                 val out = File(dir, safe)
-                File(path).inputStream().use { i -> out.outputStream().use { o -> i.copyTo(o, 1 shl 16) } }
+                src.inputStream().use { i -> out.outputStream().use { o -> i.copyTo(o, 1 shl 16) } }
                 val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".open", out)
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = APK_MIME
@@ -473,7 +491,10 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
         val name = call.argument<String>("name") ?: return result.success(mapOf("error" to "bad"))
         val note = call.argument<String>("note") ?: ""
         val noteName = call.argument<String>("noteName") ?: "README-CHECK.txt"
-        val src = File(ctx.applicationInfo.sourceDir)
+        // the own file unless dart names the other one it may hand out
+        val asked = call.argument<String>("path")
+        val src = if (asked == null) File(ctx.applicationInfo.sourceDir)
+        else handable(ctx, asked) ?: return result.success(mapOf("error" to "bad"))
         copyCancelled = false
         copyThread = Thread {
             val cr = ctx.contentResolver
@@ -514,12 +535,15 @@ class ShareOffline : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandl
                             }
                         }
                     }
-                    noteDoc = DocumentsContract.createDocument(cr, parent, "text/plain", noteName)
-                    // the note names the file's own sha-256, read as it was written
+                    // the note names the file's own sha-256, read as it was written.
+                    // no note asked for: the sum goes back for the next one
                     val sum = md.digest().joinToString("") { "%02x".format(it) }
-                    val text = note.replace("{sha256}", sum)
-                    noteDoc?.let { d -> cr.openOutputStream(d, "w")?.use { it.write(text.toByteArray()) } }
-                    mapOf("ok" to true)
+                    if (note.isNotEmpty()) {
+                        noteDoc = DocumentsContract.createDocument(cr, parent, "text/plain", noteName)
+                        val text = note.replace("{sha256}", sum)
+                        noteDoc?.let { d -> cr.openOutputStream(d, "w")?.use { it.write(text.toByteArray()) } }
+                    }
+                    mapOf("ok" to true, "sum" to sum)
                 }
             } catch (e: Exception) {
                 // a half file on the stick would only puzzle whoever finds it

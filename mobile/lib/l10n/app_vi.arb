@@ -3541,7 +3541,6 @@
   "shareWordsSaid": "4 từ: {words}",
   "sharePageFriend": "Có người đang chia sẻ Kryfo với bạn. Không cần internet.",
   "sharePageDownload": "Tải Kryfo · {size}",
-  "sharePageOlder": "Cho điện thoại cũ · {size}",
   "sharePageForAndroid": "Cho điện thoại Android",
   "sharePageForAndroidNewer": "Cho điện thoại Android. Tệp này dành cho điện thoại mới hơn. Nếu điện thoại cũ báo “Chưa cài đặt ứng dụng”, hãy lấy Kryfo sau từ kryfo.app hoặc F-Droid.",
   "sharePageThen": "Sau đó",
@@ -3653,7 +3652,6 @@
   "shareDeskAndroidMost": "Android · hầu hết điện thoại",
   "shareDeskAndroidOlder": "Android · điện thoại cũ",
   "shareDeskMostHint": "Tệp nhỏ hơn, cho hầu hết điện thoại",
-  "shareDeskOlderHint": "Cho cả điện thoại cũ, tệp lớn hơn",
   "shareDeskChecked": "Đã kiểm tra",
   "shareDeskNext": "Tiếp theo",
   "shareDeskNotKept": "Không giữ",
@@ -3780,5 +3778,12 @@
   "videoQualityTitle": "Chất lượng video",
   "mediaQualityTitle": "Chất lượng ảnh và video",
   "trayVideoDeskLine": "Từ máy tính, video được gửi với chất lượng đầy đủ.",
-  "fileNeedsTor": "Tệp lớn đi qua Tor. Chạm vào để gửi khi Tor đã kết nối."
+  "fileNeedsTor": "Tệp lớn đi qua Tor. Chạm vào để gửi khi Tor đã kết nối.",
+  "shareKryfoOlder": "Kryfo cho điện thoại cũ",
+  "sharePickFirst": "Chọn cái đầu tiên. Nếu không cài được, hãy thử cái còn lại.",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Tải trước · {size}",
+  "shareOlderHint": "Cho điện thoại không cài được cái đầu tiên",
+  "shareFetchSpacePhone": "Điện thoại này không đủ dung lượng",
+  "shareGetFirstAbout": "Tải trước · khoảng {size}"
 }

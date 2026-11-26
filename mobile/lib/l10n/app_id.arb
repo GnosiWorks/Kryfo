@@ -3541,7 +3541,6 @@
   "shareWordsSaid": "4 kata: {words}",
   "sharePageFriend": "Seseorang membagikan Kryfo kepadamu. Tanpa internet.",
   "sharePageDownload": "Unduh Kryfo · {size}",
-  "sharePageOlder": "Untuk ponsel lama · {size}",
   "sharePageForAndroid": "Untuk ponsel Android",
   "sharePageForAndroidNewer": "Untuk ponsel Android. File ini untuk ponsel yang lebih baru. Jika ponsel lama bilang “Aplikasi tidak terpasang”, ambil Kryfo nanti dari kryfo.app atau F-Droid.",
   "sharePageThen": "Lalu",
@@ -3653,7 +3652,6 @@
   "shareDeskAndroidMost": "Android · kebanyakan ponsel",
   "shareDeskAndroidOlder": "Android · ponsel lama",
   "shareDeskMostHint": "File yang lebih kecil, untuk kebanyakan ponsel",
-  "shareDeskOlderHint": "Juga untuk ponsel lama, file yang lebih besar",
   "shareDeskChecked": "Dicek",
   "shareDeskNext": "Berikutnya",
   "shareDeskNotKept": "Tidak disimpan",
@@ -3780,5 +3778,12 @@
   "videoQualityTitle": "Kualitas video",
   "mediaQualityTitle": "Kualitas foto dan video",
   "trayVideoDeskLine": "Dari komputer, video dikirim dalam kualitas penuh.",
-  "fileNeedsTor": "File besar dikirim lewat Tor. Ketuk untuk mengirim setelah Tor terhubung."
+  "fileNeedsTor": "File besar dikirim lewat Tor. Ketuk untuk mengirim setelah Tor terhubung.",
+  "shareKryfoOlder": "Kryfo untuk ponsel lama",
+  "sharePickFirst": "Pilih yang pertama. Jika tidak bisa dipasang, coba yang lain.",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Ambil dulu · {size}",
+  "shareOlderHint": "Untuk ponsel yang tidak bisa memasang yang pertama",
+  "shareFetchSpacePhone": "Ruang di ponsel ini tidak cukup",
+  "shareGetFirstAbout": "Ambil dulu · sekitar {size}"
 }

@@ -142,6 +142,45 @@ Future<(String, bool)> handleHaloUriAdded(
   RemoteAdd? remote,
   @visibleForTesting AppState? app,
 }) async {
+  // an add by @name keeps the name: the registry answered it for the very
+  // key that was added (resolveHandle checks the invite is the claimer's)
+  final via = <String>[];
+  final out = await _uriAdded(
+    raw,
+    hidden: hidden,
+    shutKeys: shutKeys,
+    scanned: scanned,
+    pairOut: pairOut,
+    remote: remote,
+    app: app,
+    via: via,
+  );
+  if (out.$2 && via.length == 2) {
+    try {
+      await session.setContactHandle(via[1], via[0]);
+    } catch (e) {
+      dlog('handle: not kept (${e.runtimeType})');
+      return out;
+    }
+    try {
+      await (app ?? _app).refreshContacts();
+    } catch (e) {
+      dlog('handle: list not read again (${e.runtimeType})');
+    }
+  }
+  return out;
+}
+
+Future<(String, bool)> _uriAdded(
+  String raw, {
+  bool Function(String id)? hidden,
+  bool Function(String keyHex)? shutKeys,
+  bool scanned = false,
+  InviteRow? pairOut,
+  RemoteAdd? remote,
+  AppState? app,
+  required List<String> via,
+}) async {
   // the one app on a phone; a test hands in the one it built
   final appState = app ?? _app;
   // a linked device adds no one: it asks its phone, which does
@@ -202,6 +241,7 @@ Future<(String, bool)> handleHaloUriAdded(
       );
     }
     raw = r;
+    via.add(h);
   }
   // the link, out of whatever was pasted around it
   raw = firstKryfoLink(raw) ?? raw;
@@ -241,6 +281,7 @@ Future<(String, bool)> handleHaloUriAdded(
   }
   // one's own invite adds no one: a row and a session with oneself would
   // only put oneself in the chat list
+  if (via.length == 1) via.add(parsed['id']!);
   if (parsed['id'] == appState.sessionId) {
     remote?.outcome = kAskOwn;
     return (l10n.appYourOwnInvite, false);

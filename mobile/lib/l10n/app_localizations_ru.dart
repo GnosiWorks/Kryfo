@@ -12621,11 +12621,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Для старых телефонов · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Для телефонов на Android';
 
   @override
@@ -12967,9 +12962,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'Файл поменьше, для большинства телефонов';
-
-  @override
-  String get shareDeskOlderHint => 'Подходит и старым телефонам, файл побольше';
 
   @override
   String get shareDeskChecked => 'Проверено';
@@ -13427,4 +13419,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'Большие файлы идут через Tor. Нажмите, чтобы отправить, когда Tor подключится.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo для старых телефонов';
+
+  @override
+  String get sharePickFirst => 'Выбери первый. Если не установится, попробуй другой.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Сначала скачать · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Для телефонов, где первый не ставится';
+
+  @override
+  String get shareFetchSpacePhone => 'На этом телефоне мало места';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Сначала скачать · около $size';
+  }
 }

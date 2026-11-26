@@ -89,16 +89,21 @@ String androidPage(
   required String cert,
 }) {
   final newerOnly = older == null && main.id == 'arm64';
-  final b = StringBuffer()
-    ..write('<p>${_esc(l.sharePageFriend)}</p>')
-    ..write(
+  final both = older != null;
+  final b = StringBuffer()..write('<p>${_esc(l.sharePageFriend)}</p>');
+  // both apps the same way, the first one first, one line under them
+  if (both) {
+    for (final (f, name) in [(main, 'Kryfo'), (older, l.shareKryfoOlder)]) {
+      b.write(
+        '<a class="btn" href="{base}f/${f.id}">$_down<span>'
+        '${_esc(l.shareNameSize(name, l.shareMb(megabytes(f.size))))}</span></a>',
+      );
+    }
+    b.write('<p class="sm">${_esc(l.sharePickFirst)}</p>');
+  } else {
+    b.write(
       '<a class="btn" href="{base}f/${main.id}">$_down<span>'
       '${_esc(l.sharePageDownload(l.shareMb(megabytes(main.size))))}</span></a>',
-    );
-  if (older != null) {
-    b.write(
-      '<a class="btn g" href="{base}f/${older.id}">'
-      '${_esc(l.sharePageOlder(l.shareMb(megabytes(older.size))))}</a>',
     );
   }
   b

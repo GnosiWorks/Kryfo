@@ -248,7 +248,12 @@ import '../desktop/title_bar.dart' show deskBoxRect;
 // our nickname for a member, or nothing so the id shows. a room member is a
 // key, not a person we know, so it gets the short tag instead.
 String? _senderLabel(Map<String, String> nickById, String peer) =>
-    nickById[peer] ?? (looksLikeRoomKey(peer) ? roomTag(peer) : null);
+    nickById[peer] ??
+    (looksLikeRoomKey(peer)
+        ? roomTag(peer)
+        : handleFor(peer) == null
+        ? null
+        : '@${handleFor(peer)}');
 
 /// the widest a group bubble is drawn: the 1:1 cap, so a long line leaves
 /// a gap on the start side, or what its media is drawn at if that is wider

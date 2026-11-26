@@ -28,6 +28,10 @@ const _apart = {
   'halo.lock.until',
   // legacy keys a sweep deletes, and a backup field
   'push_mode',
+  // the 0.2 name typed for oneself, dropped once at a start, and the mark
+  // that it was (old_display_name.dart)
+  'display_name',
+  'old_display_name_gone',
   'ntfy_topic',
   'ntfy_server',
   'onboarding.complete',

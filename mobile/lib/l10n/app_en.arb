@@ -17044,15 +17044,6 @@
       }
     }
   },
-  "sharePageOlder": "For older phones · {size}",
-  "@sharePageOlder": {
-    "description": "web page second button: the bigger file that also runs on older phones",
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "sharePageForAndroid": "For Android phones",
   "@sharePageForAndroid": {
     "description": "web page, under the button"
@@ -17284,7 +17275,6 @@
   "shareDeskAndroidMost": "Android · most phones",
   "shareDeskAndroidOlder": "Android · older phones",
   "shareDeskMostHint": "The smaller file, for most phones",
-  "shareDeskOlderHint": "For older phones too, a bigger file",
   "shareDeskChecked": "Checked",
   "shareDeskNext": "Next",
   "shareDeskNotKept": "Not kept",
@@ -17882,5 +17872,51 @@
   "fileNeedsTor": "Big files go over Tor. Tap it to send once Tor is connected.",
   "@fileNeedsTor": {
     "description": "toast: a file over 15 MB waited for Tor and Tor did not connect; its bubble can be tapped to try again"
+  },
+  "shareKryfoOlder": "Kryfo for older phones",
+  "@shareKryfoOlder": {
+    "description": "share_offline: the 32-bit app file (armeabi-v7a), offered next to the main one on every share screen, as on kryfo.app"
+  },
+  "sharePickFirst": "Pick the first one. If it won't install, try the other.",
+  "@sharePickFirst": {
+    "description": "share_offline: one line under the two app files on every share screen and the download page"
+  },
+  "shareNameSize": "{name} · {size}",
+  "@shareNameSize": {
+    "description": "share_offline: an app file and its size, as \"Kryfo · 93 MB\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareGetFirst": "Get it first · {size}",
+  "@shareGetFirst": {
+    "description": "share_offline: the button on the missing app file, gets it once over Tor before it can be shared",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareOlderHint": "For phones the first one won't install on",
+  "@shareOlderHint": {
+    "description": "share_offline, computer: the hint under \"Android · older phones\" (the 32-bit file)"
+  },
+  "shareFetchSpacePhone": "Not enough space on this phone",
+  "@shareFetchSpacePhone": {
+    "description": "share_offline: getting the other app file stopped, the phone is full"
+  },
+  "shareGetFirstAbout": "Get it first · about {size}",
+  "@shareGetFirstAbout": {
+    "description": "share_offline: the button on the missing app file before its real size is known (an estimate)",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
   }
 }
