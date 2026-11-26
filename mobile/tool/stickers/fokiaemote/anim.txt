@@ -12,22 +12,6 @@ pivot neck 256,276
 pivot shoulder_l 168,300
 pivot shoulder_r 344,300
 
-sticker 48 shoulder loop=2400 emoji=😏 since=1
-  # a close-up: the big one hugs a smaller friend seen from behind and
-  # squeezes him in, smug at the viewer: a brow waggle, the grin widens,
-  # a slow smug blink
-  node pal    f_back         pivot=385,560
-  node arm    flipper_right  @344,300  pivot=shoulder_r
-  node brow   brows[0]       pivot=224,124
-  node grin   mouth[2:5]     pivot=260,270
-  rot   arm   0:0 150:0 330:-5:out 1000:-5 1250:0
-  y     pal   0:0 150:0 330:6:out 1000:6 1250:0
-  rot   pal   0:0 150:0 330:-2:out 1000:-2 1250:0
-  rot   head  0:0 150:0 330:-2:out 1000:-2 1250:0  pivot=neck
-  y     brow  0:0 450:0 550:-14:out 650:0 750:-14:out 870:0 !
-  scale grin  0:1 450:1 600:1.12 1000:1
-  blink 1600 slow
-
 sticker 49 blink loop=2600 emoji=😑 since=1
   # a double-take: two blinks, the head jerks back, brows up, eyes pop
   node whole  root           pivot=256,452

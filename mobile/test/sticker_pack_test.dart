@@ -39,7 +39,7 @@ void main() {
   group('fokia emotes', () {
     _packTests(
       emoteFiles,
-      ids: [for (var i = 48; i <= 54; i++) i],
+      ids: [for (var i = 49; i <= 54; i++) i],
       title: 'Fokia Emotes',
       format: 2,
     );
@@ -73,7 +73,7 @@ void main() {
       }
       expect(pack.offered, hasLength(pack.ids.length - e.value.length));
     }
-    expect(lib.pack('fokiaemote')!.offered, hasLength(7));
+    expect(lib.pack('fokiaemote')!.offered, hasLength(6));
   });
 
   test('each pack loads once, and one that fails leaves the other', () async {

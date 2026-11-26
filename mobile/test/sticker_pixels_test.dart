@@ -134,7 +134,7 @@ void main() {
     _pixelTests(emoteFiles);
     test('the picker offers every sticker', () {
       final pack = loadPack(emoteFiles);
-      expect(pack.playable, [for (var i = 48; i <= 54; i++) i]);
+      expect(pack.playable, [for (var i = 49; i <= 54; i++) i]);
       expect(pack.offered, pack.playable);
     });
   });
