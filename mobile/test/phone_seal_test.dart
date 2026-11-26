@@ -228,6 +228,8 @@ void main() {
         // a second sweep finds nothing to do
         expect((await sweepContainer(HaloContainer.vault))!.sealed, 0);
       },
+      // over 50 MB of real files: about 17 s alone, longer on a busy machine
+      timeout: const Timeout(Duration(minutes: 2)),
       skip: engine
           ? null
           : 'no host engine: 50 MB through the toy crypto outlasts the timeout',
