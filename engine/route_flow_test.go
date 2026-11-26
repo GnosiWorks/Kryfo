@@ -61,10 +61,14 @@ func TestASlowUploadIsNoDeafRoute(t *testing.T) {
 }
 
 // what counts as bytes moving: a download's, a stream of slices' answers, a
-// big write still completing after the buffers would have filled. never a
-// ping or a small frame
+// big write still completing after the buffers would have filled, all in
+// the window now. never a ping or a small frame, and never a stream's
+// history: a batch socket that caught up a megabyte once and then only
+// pongs is no transfer
 func TestWhatCountsAsATransferMoving(t *testing.T) {
-	t.Cleanup(func() { torFlowAt.Store(0) })
+	t.Cleanup(func() { torFlowAt.Store(0); flowNow = time.Now })
+	now := time.Unix(1_800_000_000, 0)
+	flowNow = func() time.Time { return now }
 	torFlowAt.Store(0)
 	small := &countedConn{Conn: fakeIO{}}
 	small.Read(make([]byte, 200))
@@ -76,19 +80,54 @@ func TestWhatCountsAsATransferMoving(t *testing.T) {
 	for i := 0; i < 5; i++ {
 		down.Read(make([]byte, 16<<10))
 	}
+	if torFlowAt.Load() != 0 {
+		t.Fatal("a burst of 80 KB at once (a catch-up) counted as a transfer")
+	}
+	now = now.Add(6 * time.Second)
+	for i := 0; i < 3; i++ {
+		down.Read(make([]byte, 16<<10))
+	}
 	if torFlowAt.Load() == 0 {
-		t.Fatal("80 KB read did not count")
+		t.Fatal("a download still reading after 6 s did not count")
+	}
+	// the same socket a minute on: a megabyte behind it, a pong now
+	torFlowAt.Store(0)
+	for i := 0; i < 64; i++ {
+		down.Read(make([]byte, 16<<10))
 	}
 	torFlowAt.Store(0)
+	now = now.Add(time.Minute)
+	down.Read(make([]byte, 64))
+	down.Write(make([]byte, 64))
+	if torFlowAt.Load() != 0 {
+		t.Fatal("a pong on a socket with a megabyte of history counted as a transfer")
+	}
+	// a big upload: its first burst fills the buffers and says nothing
 	up := &countedConn{Conn: fakeIO{}}
 	up.Write(make([]byte, 512<<10))
 	if torFlowAt.Load() != 0 {
 		t.Fatal("a write into the buffers counted at once")
 	}
-	up.firstWrite.Store(time.Now().Add(-10 * time.Second).UnixNano())
-	up.Write(make([]byte, 16<<10))
+	// still writing 6 s on: the far end acks
+	now = now.Add(6 * time.Second)
+	for i := 0; i < 3; i++ {
+		up.Write(make([]byte, 16<<10))
+	}
 	if torFlowAt.Load() == 0 {
-		t.Fatal("a big upload still writing after 10 s did not count")
+		t.Fatal("an upload still writing after 6 s did not count")
+	}
+	// a long upload ended; its socket pings a minute later
+	torFlowAt.Store(0)
+	now = now.Add(time.Minute)
+	up.Write(make([]byte, 64))
+	up.Read(make([]byte, 64))
+	if torFlowAt.Load() != 0 {
+		t.Fatal("a ping after an upload counted as a transfer")
+	}
+	// a stamp from after now (a clock set back) is no flow
+	noteTorFlowAt(now.Add(time.Hour))
+	if torFlowingAt(now) {
+		t.Fatal("a stamp from the future reads as bytes moving")
 	}
 }
 

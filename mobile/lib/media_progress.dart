@@ -211,10 +211,12 @@ int _movedAtMs = 0;
 const kTransferMovingFor = Duration(seconds: 30);
 
 /// a transfer moved within [kTransferMovingFor] of [now]
-bool transferMovingNow([DateTime? now]) =>
-    _movedAtMs != 0 &&
-    (now ?? DateTime.now()).millisecondsSinceEpoch - _movedAtMs <
-        kTransferMovingFor.inMilliseconds;
+bool transferMovingNow([DateTime? now]) {
+  if (_movedAtMs == 0) return false;
+  final d = (now ?? DateTime.now()).millisecondsSinceEpoch - _movedAtMs;
+  // a stamp after now (a clock set back) says nothing
+  return d >= 0 && d < kTransferMovingFor.inMilliseconds;
+}
 
 /// for the tests
 @visibleForTesting

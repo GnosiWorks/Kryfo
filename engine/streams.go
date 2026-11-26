@@ -60,68 +60,118 @@ func streamRoomForOthers() bool {
 type countedConn struct {
 	net.Conn
 	once sync.Once
-	// bytes each way, and when the first byte went. under the conn's own use
-	read, written atomic.Int64
-	firstWrite    atomic.Int64
+	// this stream's bytes each way in the flow window now, the window (unix
+	// seconds / flowWindow), and when this run of writes began
+	mu            sync.Mutex
+	win           int64
+	read, written int64
+	// when this run of reads, of writes, began
+	readingSince, writingSince time.Time
 }
 
 // a transfer moving over tor is the route carrying, whatever the probes say:
 // a big upload can hold the relays' pongs back for minutes, and a rescue
-// then would cut the transfer. counted only where the far end must be in
-// it: bytes read past readPast on one stream (a download, a catch-up), a
-// read on a stream that wrote past flowWritePast (the answers to a stream of
-// slices), or a write that completes flowWriteAfter after the stream's
-// first and past flowWritePast: tor stops taking a stream's bytes once its
-// window is out until the far end acks, and the buffers on the way fill in
-// milliseconds, so writes that still complete later are acked. pings and
-// small frames never count: relays down while tor carries stays readable
+// then would cut the transfer. counted only where the far end must be in it,
+// and only on what moved lately, never on a stream's history: past
+// flowReadPast read in one window of a stream reading for flowWriteAfter (a
+// download; a catch-up's burst is over before), a read on a
+// stream that wrote past flowWritePast in the window (the answers to a
+// stream of slices), or a write past flowWritePast in the window on a
+// stream writing for flowWriteAfter: tor takes no more of a stream's bytes
+// once its window is out until the far end acks, and the buffers on the way
+// fill in milliseconds. pings, pongs and probes never count: relays down
+// while tor carries stays readable
 var (
 	torFlowAt      atomic.Int64
 	torFlowFresh   = 20 * time.Second
-	flowReadPast   = int64(64 << 10)
-	flowWritePast  = int64(256 << 10)
+	flowWindow     = int64(10)
+	flowReadPast   = int64(32 << 10)
+	flowWritePast  = int64(32 << 10)
 	flowWriteAfter = 5 * time.Second
+	// the clock, a seam for the tests
+	flowNow = time.Now
 )
 
 func noteTorFlowAt(t time.Time) { torFlowAt.Store(t.UnixNano()) }
 
-// bytes moved for us within torFlowFresh of now
+// bytes moved for us within torFlowFresh before now. a stamp after now (a
+// clock set back) says nothing
 func torFlowingAt(now time.Time) bool {
 	at := torFlowAt.Load()
-	return at != 0 && now.Sub(time.Unix(0, at)) < torFlowFresh
+	if at == 0 {
+		return false
+	}
+	d := now.Sub(time.Unix(0, at))
+	return d >= 0 && d < torFlowFresh
+}
+
+// under c.mu: the window now, the counts started again in a new one
+func (c *countedConn) windowLocked(now time.Time) {
+	if w := now.Unix() / flowWindow; w != c.win {
+		// a pause: a new run
+		if c.written == 0 || w != c.win+1 {
+			c.writingSince = time.Time{}
+		}
+		if c.read == 0 || w != c.win+1 {
+			c.readingSince = time.Time{}
+		}
+		c.win, c.read, c.written = w, 0, 0
+	}
 }
 
 func (c *countedConn) Read(b []byte) (int, error) {
 	n, err := c.Conn.Read(b)
 	if n > 0 {
-		if r := c.read.Add(int64(n)); r >= flowReadPast || c.written.Load() >= flowWritePast {
-			noteTorFlowAt(time.Now())
+		now := flowNow()
+		c.mu.Lock()
+		c.windowLocked(now)
+		if c.readingSince.IsZero() {
+			c.readingSince = now
+		}
+		c.read += int64(n)
+		// a catch-up's burst is no transfer: reads going on flowWriteAfter
+		moving := (c.read >= flowReadPast && now.Sub(c.readingSince) >= flowWriteAfter) || c.written >= flowWritePast
+		c.mu.Unlock()
+		if moving {
+			noteTorFlowAt(now)
 		}
 	}
 	return n, err
 }
 
 func (c *countedConn) Write(b []byte) (int, error) {
-	now := time.Now()
-	c.firstWrite.CompareAndSwap(0, now.UnixNano())
+	c.mu.Lock()
+	c.windowLocked(flowNow())
+	if c.writingSince.IsZero() {
+		c.writingSince = flowNow()
+	}
+	c.mu.Unlock()
 	n, err := c.Conn.Write(b)
 	if n > 0 {
-		w := c.written.Add(int64(n))
-		if w >= flowWritePast && time.Since(time.Unix(0, c.firstWrite.Load())) >= flowWriteAfter {
-			noteTorFlowAt(time.Now())
+		now := flowNow()
+		c.mu.Lock()
+		c.windowLocked(now)
+		c.written += int64(n)
+		moving := c.written >= flowWritePast && !c.writingSince.IsZero() && now.Sub(c.writingSince) >= flowWriteAfter
+		c.mu.Unlock()
+		if moving {
+			noteTorFlowAt(now)
 		}
 	}
 	return n, err
 }
 
 func (c *countedConn) Close() error {
-	c.once.Do(func() {
-		// back under the line's room: what waits there may go
-		if n := torStreams.Add(-1); n == torStreamCap-torStreamOwnShare-1 {
-			go torLineRun()
-		}
-	})
+	c.once.Do(func() { streamFreed(torStreams.Add(-1)) })
 	return c.Conn.Close()
+}
+
+// a stream closed, n now open: back under the line's room, what waits
+// there may go
+func streamFreed(n int64) {
+	if n == torStreamCap-torStreamOwnShare-1 {
+		go torLineRun()
+	}
 }
 
 func countStream(c net.Conn) net.Conn {

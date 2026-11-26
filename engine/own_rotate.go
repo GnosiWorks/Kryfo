@@ -52,6 +52,11 @@ var (
 	rotSettleMax = 30 * time.Second
 )
 
+type rotPick struct {
+	run    int
+	placed int8
+}
+
 type rotUnit struct {
 	lane string
 	// address -> runners on it
@@ -79,6 +84,9 @@ var rot struct {
 	units map[string]*rotUnit
 	// addr -> its unit's lane
 	byAddr map[string]string
+	// the run's place per lane, kept when nobody listens on it for a while:
+	// a unit that comes back takes no second place (as public_live's picks)
+	picks map[string]rotPick
 	run    int
 	runAt  time.Time
 	joinAt time.Time
@@ -106,6 +114,7 @@ func rotInit() {
 	if rot.units == nil {
 		rot.units = map[string]*rotUnit{}
 		rot.byAddr = map[string]string{}
+		rot.picks = map[string]rotPick{}
 		rot.wakeC = make(chan struct{})
 		rot.tokens = rotBurst
 	}
@@ -127,6 +136,17 @@ func rotJoin(lane, addr string, heard int64, fresh bool) *rotUnit {
 	if u == nil {
 		u = &rotUnit{lane: lane, addrs: map[string]int{}, visitC: make(chan struct{}), placedC: make(chan struct{})}
 		rot.units[lane] = u
+		// back in the same run: the place it had
+		if p, ok := rot.picks[lane]; ok && p.run == rot.run && p.placed != 0 {
+			u.run, u.placed = p.run, p.placed
+			if p.placed < 0 {
+				u.due = rotNow().Add(time.Duration(mrand.Int64N(int64(rotRoundLocked()) + 1)))
+				if !rot.looping {
+					rot.looping = true
+					go rotLoop()
+				}
+			}
+		}
 		if rot.runAt.IsZero() {
 			rot.runAt = rotNow()
 		}
@@ -156,6 +176,9 @@ func rotLeave(u *rotUnit, addr string) {
 		}
 	}
 	if len(u.addrs) == 0 && rot.units[u.lane] == u {
+		if u.run == rot.run && u.placed != 0 {
+			rot.picks[u.lane] = rotPick{u.run, u.placed}
+		}
 		delete(rot.units, u.lane)
 		rotWakeLocked()
 	}
@@ -168,6 +191,7 @@ func rotNewRun() {
 	rotInit()
 	rot.run++
 	rot.taken, rot.extra = 0, 0
+	rot.picks = map[string]rotPick{}
 	rot.runAt, rot.joinAt = rotNow(), time.Time{}
 	rotWakeLocked()
 }
@@ -266,7 +290,8 @@ func rotPlace(u *rotUnit) (live bool, visit, placed <-chan struct{}) {
 // under rot: u placed now, live if it ranks and the cap has room
 func rotPlaceLocked(u *rotUnit, now time.Time, ranked bool) {
 	u.run = rot.run
-	if ranked && rot.taken < ownLiveCap {
+	// at or below the cap every unit is live, whatever was counted
+	if len(rot.units) <= ownLiveCap || (ranked && rot.taken < ownLiveCap) {
 		u.placed = 1
 		rot.taken++
 	} else {
@@ -401,9 +426,10 @@ func rotBeginLocked(u *rotUnit, now time.Time) {
 	u.now = false
 	u.visitAt = now
 	u.visits++
+	// every runner of the unit, one per address and entry
 	u.inVisit = 0
-	for range u.addrs {
-		u.inVisit++
+	for _, n := range u.addrs {
+		u.inVisit += n
 	}
 	u.due = now.Add(rotDraw(rotRoundLocked()))
 	rot.begun++
@@ -540,7 +566,7 @@ func rotCounts() (live, rotated, begun int) {
 func rotReset() {
 	rot.Lock()
 	defer rot.Unlock()
-	rot.units, rot.byAddr = nil, nil
+	rot.units, rot.byAddr, rot.picks = nil, nil, nil
 	rot.run, rot.taken, rot.extra, rot.begun, rot.armed = 0, 0, 0, 0, false
 	rot.runAt, rot.joinAt, rot.tokenAt = time.Time{}, time.Time{}, time.Time{}
 	rotInit()
