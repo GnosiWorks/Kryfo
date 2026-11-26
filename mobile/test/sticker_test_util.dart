@@ -23,6 +23,7 @@ class PackFiles {
 
 const fokiaFiles = PackFiles('fokia');
 const remixFiles = PackFiles('fokiaremix');
+const emoteFiles = PackFiles('fokiaemote');
 
 StickerPack loadPack([PackFiles f = fokiaFiles]) =>
     StickerPack.parse(ByteData.sublistView(File(f.file).readAsBytesSync()));

@@ -947,6 +947,7 @@ class Sticker:
         self.clears = []
         self.cmds = []
         self.svg = None
+        self.retired = False
 
 
 def parse_pair(s, where):
@@ -979,17 +980,22 @@ class Anim:
             elif words[0] == 'pivot' and not raw[0].isspace():
                 self.pivots[words[1]] = parse_pair(words[2], where)
             elif words[0] == 'sticker':
-                kv = dict(w.split('=', 1) for w in words[3:])
+                # retired: kept as a still so sent ones still draw, but no
+                # longer offered (a pack with motion offers only what moves)
+                retired = 'retired' in words[3:]
+                kv = dict(w.split('=', 1) for w in words[3:] if w != 'retired')
                 num = int(words[1])
-                cur = Sticker(num, words[2], int(kv.get('loop', 0)), kv['emoji'],
+                cur = Sticker(num, words[2], 0 if retired else int(kv.get('loop', 0)), kv['emoji'],
                               int(kv.get('since', 1)), where)
+                cur.retired = retired
                 if num in self.stickers:
                     fail(f'{where}: sticker {num} twice')
                 self.stickers[num] = cur
             else:
                 if cur is None or not raw[0].isspace():
                     fail(f'{where}: {words[0]} outside a sticker')
-                cur.cmds.append((where, words))
+                if not cur.retired:
+                    cur.cmds.append((where, words))
 
 
 # macros, expanded into nodes and tracks against the loaded svg
