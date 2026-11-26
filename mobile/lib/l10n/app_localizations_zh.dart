@@ -11243,6 +11243,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fileSearchHint => '在此 PDF 中查找文字';
 
   @override
+  String get fileFindHint => '在此文件中查找';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 行',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => '以表格显示';
+
+  @override
+  String get fileShowText => '以文本显示';
+
+  @override
+  String fileTableRow(String n) {
+    return '第 $n 行';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return '这里显示前 $n 行。其他应用可以打开全部内容。';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return '这里显示前 $n 列。其他应用可以打开全部内容。';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo 无法在这里显示此图片。你可以保存它，或用其他应用打开。';
+
+  @override
+  String get fileSvgSimple => '以简化形式显示。其他应用可以显示全部细节。';
+
+  @override
   String get fileZoomIn => '放大';
 
   @override
@@ -24247,6 +24287,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fileSearchHint => '在此 PDF 中尋找文字';
+
+  @override
+  String get fileFindHint => '在此檔案中尋找';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 列',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => '以表格顯示';
+
+  @override
+  String get fileShowText => '以文字顯示';
+
+  @override
+  String fileTableRow(String n) {
+    return '第 $n 列';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return '這裡顯示前 $n 列。其他 App 可以開啟全部內容。';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return '這裡顯示前 $n 欄。其他 App 可以開啟全部內容。';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo 無法在這裡顯示此圖片。你可以儲存它，或用其他 App 開啟。';
+
+  @override
+  String get fileSvgSimple => '以簡化形式顯示。其他 App 可以顯示所有細節。';
 
   @override
   String get fileZoomIn => '放大';

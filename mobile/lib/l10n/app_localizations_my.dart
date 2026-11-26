@@ -11250,6 +11250,47 @@ class AppLocalizationsMy extends AppLocalizations {
   String get fileSearchHint => 'ဤ PDF တွင် စကားလုံးများ ရှာရန်';
 
   @override
+  String get fileFindHint => 'ဤဖိုင်တွင် ရှာရန်';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n တန်း',
+      one: '$n တန်း',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'ဇယားအဖြစ် ပြရန်';
+
+  @override
+  String get fileShowText => 'စာသားအဖြစ် ပြရန်';
+
+  @override
+  String fileTableRow(String n) {
+    return 'တန်း $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'ပထမ $n တန်းကို ပြထားသည်။ အခြားအက်ပ်က အားလုံးကို ဖွင့်နိုင်သည်။';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'ပထမ $n ကော်လံကို ပြထားသည်။ အခြားအက်ပ်က အားလုံးကို ဖွင့်နိုင်သည်။';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo သည် ဤပုံကို ဤနေရာတွင် မပြနိုင်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
+
+  @override
+  String get fileSvgSimple => 'ရိုးရှင်းသောပုံစံဖြင့် ပြထားသည်။ အခြားအက်ပ်က အသေးစိတ်အားလုံးကို ပြနိုင်သည်။';
+
+  @override
   String get fileZoomIn => 'ချဲ့ရန်';
 
   @override

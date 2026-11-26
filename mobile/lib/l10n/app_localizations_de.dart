@@ -11310,6 +11310,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fileSearchHint => 'Wörter in diesem PDF finden';
 
   @override
+  String get fileFindHint => 'In dieser Datei suchen';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n Zeilen',
+      one: '$n Zeile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Als Tabelle zeigen';
+
+  @override
+  String get fileShowText => 'Als Text zeigen';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Zeile $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'Hier stehen die ersten $n Zeilen. Eine andere App kann alle öffnen.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'Hier stehen die ersten $n Spalten. Eine andere App kann alle öffnen.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo kann dieses Bild hier nicht anzeigen. Du kannst es speichern oder mit einer anderen App öffnen.';
+
+  @override
+  String get fileSvgSimple => 'In einfacher Form gezeigt. Eine andere App zeigt jedes Detail.';
+
+  @override
   String get fileZoomIn => 'Vergrößern';
 
   @override

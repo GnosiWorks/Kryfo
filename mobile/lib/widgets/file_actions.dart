@@ -14,6 +14,7 @@ import '../l10n/l10n.dart';
 import '../lock_state.dart';
 import '../main.dart' show session;
 import '../open_file.dart';
+import '../picture_apart.dart' show apartViewable, bytesSayApart;
 import '../picture_gate.dart' show arrivedHere, fileMayDecode;
 import '../screens/dev_about_sheet.dart' show devForwardTarget;
 import '../screens/forward_sheet.dart' show pickWordsChat;
@@ -22,18 +23,23 @@ import '../share_files.dart' show SharedCopy;
 import '../sound_player.dart';
 import '../theme.dart';
 import '../voice_format.dart' show isVoiceName;
+import 'apart_viewer.dart' show openApartFile;
 import 'doc_viewer.dart' show kDocViewExts, openDocFile;
 import 'file_badge.dart';
 import 'pdf_viewer.dart';
 import 'photo_viewer.dart';
 import 'sound_views.dart' show openSoundPlayer, soundsKept;
+import 'svg_view.dart' show openSvgFile;
+import 'table_viewer.dart' show kTableViewExts, openTableFile;
 import 'text_viewer.dart';
 import 'video_viewer.dart';
 
 export 'file_viewer_parts.dart' show fileHeroTag;
 
 /// kryfo's own viewers
-enum FileView { picture, video, text, pdf, audio, doc }
+// table: a csv or tsv. svg: drawn by kryfo's own reader. apart: a heic or
+// an avif drawn in the parse process
+enum FileView { picture, video, text, pdf, audio, doc, table, svg, apart }
 
 /// the pdf viewer draws with the phone's own renderer, which only android
 /// has. tests turn it on and off
@@ -67,6 +73,10 @@ FileView? fileViewOf(FileFacts facts) {
   if (facts.kind == FileKind.audio) {
     return audioViewHere(facts) ? FileView.audio : null;
   }
+  // a heic or an avif shown as a card: drawn apart when tapped
+  if (apartViewable(facts)) return FileView.apart;
+  if (facts.kind == FileKind.picture && facts.ext == 'svg') return FileView.svg;
+  if (kTableViewExts.contains(facts.ext)) return FileView.table;
   if (textViewable(facts.ext)) return FileView.text;
   // a word document: its words and tables in kryfo's own reader
   if (kDocViewExts.contains(facts.ext)) return FileView.doc;
@@ -80,7 +90,8 @@ FileView? fileViewAt(String path, FileFacts facts) {
   if (v == FileView.picture &&
       arrivedHere(path) &&
       !const {'jpg', 'jpeg', 'png', 'gif'}.contains(facts.ext)) {
-    return null;
+    // a heic of theirs: drawn apart, never by a decoder here
+    return apartViewable(facts) ? FileView.apart : null;
   }
   return v;
 }
@@ -88,7 +99,10 @@ FileView? fileViewAt(String path, FileFacts facts) {
 /// the same, told by the file's first bytes: what a tap opens
 Future<FileView?> fileViewFor(String path, FileFacts facts) async {
   final v = fileViewAt(path, facts);
-  if (v == FileView.picture && !await fileMayDecode(path)) return null;
+  if (v == FileView.picture && !await fileMayDecode(path)) {
+    // a heic under a photo's name: drawn apart, or not here at all
+    return await bytesSayApart(path) ? FileView.apart : null;
+  }
   return v;
 }
 
@@ -139,6 +153,36 @@ Future<bool> viewInKryfo(
         from: from,
         heroTag: heroTag,
         size: size,
+      );
+    case FileView.table:
+      await openTableFile(
+        context,
+        path: path,
+        name: name,
+        facts: facts,
+        kept: kept,
+        from: from,
+        heroTag: heroTag,
+      );
+    case FileView.svg:
+      await openSvgFile(
+        context,
+        path: path,
+        name: name,
+        facts: facts,
+        kept: kept,
+        from: from,
+        heroTag: heroTag,
+      );
+    case FileView.apart:
+      await openApartFile(
+        context,
+        path: path,
+        name: name,
+        facts: facts,
+        kept: kept,
+        from: from,
+        heroTag: heroTag,
       );
     case FileView.doc:
       await openDocFile(

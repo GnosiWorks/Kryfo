@@ -14,6 +14,10 @@ object ParseWire {
     const val FIND = 3
     const val CLOSE = 4
 
+    // a picture (heic, avif) drawn apart: a descriptor and a long edge in,
+    // a width, a height and its pixels out. one call, nothing kept
+    const val PICTURE = 5
+
     // the first number of every answer. an empty answer reads as 0, so
     // nothing here is 0
     const val OK = 1
@@ -36,6 +40,16 @@ object ParseWire {
     const val RENDER_MS = 30_000L
     const val FIND_MS = 120_000L
     const val CLOSE_MS = 5_000L
+    const val PICTURE_MS = 20_000L
+
+    // the most a picture file may be, and the most a side of it may claim
+    const val MOST_PICTURE_BYTES = 64 * 1024 * 1024
+    const val MOST_PICTURE_SIDE = 65_535
+
+    // a drawn picture's size: no longer than the edge asked, within the
+    // pixel limit. the byte count follows from it
+    fun pictured(w: Int, h: Int, edge: Int): Boolean =
+        w in 1..edge && h in 1..edge && w.toLong() * h <= MOST_PIXELS
 
     // an open's answer: pages in range, a width and a height for the first
     // page or for every page, each a size a page can have

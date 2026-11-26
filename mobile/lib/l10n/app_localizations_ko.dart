@@ -11247,6 +11247,46 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileSearchHint => '이 PDF에서 단어 찾기';
 
   @override
+  String get fileFindHint => '이 파일에서 찾기';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n행',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => '표로 보기';
+
+  @override
+  String get fileShowText => '텍스트로 보기';
+
+  @override
+  String fileTableRow(String n) {
+    return '$n행';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return '처음 $n행만 보여요. 다른 앱으로 모두 열 수 있어요.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return '처음 $n열만 보여요. 다른 앱으로 모두 열 수 있어요.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo가 이 이미지를 여기서 표시할 수 없어요. 저장하거나 다른 앱으로 열 수 있어요.';
+
+  @override
+  String get fileSvgSimple => '간단한 형태로 보여요. 다른 앱에서는 모든 세부 사항을 볼 수 있어요.';
+
+  @override
   String get fileZoomIn => '확대';
 
   @override

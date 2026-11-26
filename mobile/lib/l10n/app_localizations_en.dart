@@ -11304,6 +11304,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileSearchHint => 'Find words in this PDF';
 
   @override
+  String get fileFindHint => 'Find in this file';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows',
+      one: '$n row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Show as table';
+
+  @override
+  String get fileShowText => 'Show as text';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Row $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'This shows the first $n rows. Another app can open all of them.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'This shows the first $n columns. Another app can open all of them.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo can\'t draw this picture here. You can save it or open it with another app.';
+
+  @override
+  String get fileSvgSimple => 'Shown in a simple form. Another app can show every detail.';
+
+  @override
   String get fileZoomIn => 'Zoom in';
 
   @override

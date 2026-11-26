@@ -11307,6 +11307,47 @@ class AppLocalizationsUr extends AppLocalizations {
   String get fileSearchHint => 'اس PDF میں الفاظ تلاش کریں';
 
   @override
+  String get fileFindHint => 'اس فائل میں تلاش کریں';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n قطاریں',
+      one: '$n قطار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'جدول کی شکل میں دکھائیں';
+
+  @override
+  String get fileShowText => 'متن کی شکل میں دکھائیں';
+
+  @override
+  String fileTableRow(String n) {
+    return 'قطار $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'یہ پہلی $n قطاریں دکھا رہا ہے۔ کوئی اور ایپ سب کھول سکتی ہے۔';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'یہ پہلے $n کالم دکھا رہا ہے۔ کوئی اور ایپ سب کھول سکتی ہے۔';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo یہ تصویر یہاں نہیں دکھا سکتا۔ آپ اسے سیو کر سکتے ہیں یا کسی اور ایپ میں کھول سکتے ہیں۔';
+
+  @override
+  String get fileSvgSimple => 'سادہ شکل میں دکھائی گئی ہے۔ کوئی اور ایپ ہر تفصیل دکھا سکتی ہے۔';
+
+  @override
   String get fileZoomIn => 'زوم ان';
 
   @override

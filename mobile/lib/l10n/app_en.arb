@@ -15393,6 +15393,65 @@
   "@fileSearchHint": {
     "description": "pdf viewer search field hint"
   },
+  "fileFindHint": "Find in this file",
+  "@fileFindHint": {
+    "description": "text and table viewer search field hint"
+  },
+  "fileTableRows": "{count, plural, =1{{n} row} other{{n} rows}}",
+  "@fileTableRows": {
+    "description": "table viewer head: how many rows the csv has. n is count in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileShowTable": "Show as table",
+  "@fileShowTable": {
+    "description": "table viewer head button: show the csv as a table again"
+  },
+  "fileShowText": "Show as text",
+  "@fileShowText": {
+    "description": "table viewer head button: show the csv's raw lines"
+  },
+  "fileTableRow": "Row {n}",
+  "@fileTableRow": {
+    "description": "table viewer: title of the sheet that shows one row, n in the language's digits",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTableShowsRows": "This shows the first {n} rows. Another app can open all of them.",
+  "@fileTableShowsRows": {
+    "description": "table viewer foot: the table stops at n rows",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTableShowsColumns": "This shows the first {n} columns. Another app can open all of them.",
+  "@fileTableShowsColumns": {
+    "description": "table viewer foot: the table stops at n columns",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "filePictureNotHere": "Kryfo can't draw this picture here. You can save it or open it with another app.",
+  "@filePictureNotHere": {
+    "description": "picture viewer (heic, avif, svg): it cannot be drawn in the app"
+  },
+  "fileSvgSimple": "Shown in a simple form. Another app can show every detail.",
+  "@fileSvgSimple": {
+    "description": "svg viewer: text, masks or effects in the drawing were left out"
+  },
   "fileZoomIn": "Zoom in",
   "@fileZoomIn": {
     "description": "pdf viewer zoom button"
