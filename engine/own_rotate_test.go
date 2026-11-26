@@ -13,6 +13,8 @@ import (
 	"strconv"
 	"testing"
 	"time"
+
+	"fiatjaf.com/nostr"
 )
 
 // the rotation's knobs for one test, and a clean slate
@@ -461,7 +463,7 @@ func rotatedBatchesVisit(t *testing.T, mode string) {
 	waitFor(t, "the quiet contact's wrap", 15*time.Second, func() bool {
 		return inboxHasAt(subKey(mainIdent, tag), "to a quiet contact") || inboxHas(tag+"|to a quiet contact")
 	})
-	t.Logf("a quiet contact's wrap in after %s (round %s)", time.Since(sent).Round(10*time.Millisecond), rotRound())
+	t.Logf("a quiet contact's wrap in after %s (round %s)", time.Since(sent).Round(10*time.Millisecond), rotRoundNow())
 	if n := everOn(own, l.contacts[quiet]); n <= reads {
 		t.Fatal("the wrap came without a visit")
 	}
@@ -488,7 +490,7 @@ func rotatedBatchesVisit(t *testing.T, mode string) {
 }
 
 // the round now, for the logs
-func rotRound() time.Duration {
+func rotRoundNow() time.Duration {
 	rot.Lock()
 	defer rot.Unlock()
 	return rotRoundLocked()
@@ -633,5 +635,49 @@ func TestAUnitThatComesBackKeepsItsPlace(t *testing.T) {
 	// a unit new to the run still gets a place
 	if live, _, _ := rotPlace(rotJoin(laneEveryday+":0:77", "new", 0, false)); !live {
 		t.Fatal("a new unit rotates below the cap")
+	}
+}
+
+// a visit after one that read to its end asks from 12 h before that visit,
+// not from 12 h before the anchor: the anchor is a stamp, jittered up to
+// 10 h back, so each visit asked up to 10 h more than it had to. ROTSINCE_OFF=1
+// shows the old window
+func TestAVisitAsksFromItsLastReadNotTheAnchor(t *testing.T) {
+	setRotation(t, 0, 0, 4, 1500*time.Millisecond)
+	if os.Getenv("ROTSINCE_OFF") == "1" {
+		rotSinceOff = true
+		t.Cleanup(func() { rotSinceOff = false })
+	}
+	socks := newSocksStandIn(t)
+	own := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, own)
+	shortTurns(t)
+	freshInbox(t)
+	p := newXid(t)
+	rcv := mustRcv(t, p)
+	// what came lately, stamped 9 h back as the jitter may
+	for i := 0; i < 5; i++ {
+		own.store(wrapToAt(t, p, myXPub, "jittered "+strconv.Itoa(i), time.Now().Add(-9*time.Hour-time.Duration(i)*time.Minute)))
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go nostrSubscribeRunner(ctx, hex.EncodeToString(p.pub[:]), mainPair(p.pub), rcv)
+	waitFor(t, "four visits", 60*time.Second, func() bool { return everOn(own, rcv) >= 4 })
+	var sinces []nostr.Timestamp
+	for _, c := range own.snapshot() {
+		for _, q := range c.reqs {
+			f := q.filter
+			if f.LimitZero || len(f.IDs) > 0 || f.Until != 0 || !slices.Contains(f.Tags["p"], rcv) {
+				continue
+			}
+			sinces = append(sinces, f.Since)
+		}
+	}
+	slices.Sort(sinces)
+	last := sinces[len(sinces)-1]
+	floor := nostr.Timestamp(time.Now().Add(-12*time.Hour - time.Minute).Unix())
+	t.Logf("windows asked from %v hours ago at the latest", time.Since(time.Unix(int64(last), 0)).Hours())
+	if last < floor {
+		t.Fatalf("the last visit asked from %s ago, more than 12 h before it", time.Since(time.Unix(int64(last), 0)).Round(time.Minute))
 	}
 }

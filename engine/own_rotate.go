@@ -86,7 +86,7 @@ var rot struct {
 	byAddr map[string]string
 	// the run's place per lane, kept when nobody listens on it for a while:
 	// a unit that comes back takes no second place (as public_live's picks)
-	picks map[string]rotPick
+	picks  map[string]rotPick
 	run    int
 	runAt  time.Time
 	joinAt time.Time
@@ -106,6 +106,9 @@ var rot struct {
 
 // for the tests: the visit's start, under rot
 var rotVisitHook func(lane string, at time.Time)
+
+// the tests' switch for the visit's own since (ROTSINCE_OFF)
+var rotSinceOff = false
 
 // the clock, a seam for the tests
 var rotNow = time.Now

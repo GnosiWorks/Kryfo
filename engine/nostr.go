@@ -2192,6 +2192,12 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				defer rotLeave(unit, rcvPk)
 			}
 			owed, inVisit := false, false
+			// when this entry's last visit that read to its end connected,
+			// in memory only. the next visit asks from 12 h before it (the
+			// stamp jitter, see the since below), not from 12 h before the
+			// anchor: an anchor is a stamp, up to 10 h older than the visit
+			// that saw it, so a visit asked up to 10 h more than it had to
+			var rotReadAt time.Time
 			visitOver := func() {
 				if inVisit {
 					inVisit = false
@@ -2566,6 +2572,13 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					// so pull the window back or a late-stamped fresh wrap gets
 					// filtered out. the dedup layers eat the refetch.
 					since := base - nostr.Timestamp(12*3600)
+					// a rotated unit's visit after one that read to its end:
+					// what reached the relay before that visit came then, and
+					// whatever came after is stamped no earlier than 10 h
+					// before it
+					if unit != nil && !rotReadAt.IsZero() && !resumed && !rotSinceOff {
+						since = max(since, nostr.Timestamp(rotReadAt.Unix())-nostr.Timestamp(12*3600))
+					}
 					if since > 0 {
 						f.Since = since
 					}
@@ -3214,6 +3227,9 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				rotCut := false
 				if unit != nil && sweeping {
 					if swept || atomic.LoadInt32(&caughtUp) == 1 {
+						if atomic.LoadInt32(&caughtUp) == 1 {
+							rotReadAt = connected
+						}
 						owed = false
 						visitOver()
 					} else {
