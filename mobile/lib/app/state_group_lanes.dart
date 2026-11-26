@@ -371,6 +371,10 @@ extension AppStateGroupLanes on AppState {
         }
         await d.dropGroupCtl(id);
         sent = true;
+        // the group is there for them now: my devices may send them again
+        if (gc?.type == 'create' && linkedDevicesOn && !linkedRole) {
+          _ownPassSoon();
+        }
       }
     } catch (e) {
       dlog('group ctl: ${e.runtimeType}');

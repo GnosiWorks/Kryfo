@@ -22,6 +22,7 @@ import 'package:kryfo/devices/device_state.dart';
 import 'package:kryfo/devices/device_store.dart' show deviceTables;
 import 'package:kryfo/devices/own_gone.dart';
 import 'package:kryfo/heal.dart' show restoreCutsLinkedDevices;
+import 'package:kryfo/message_envelope.dart' show GroupControl;
 import 'package:kryfo/devices/own_sync.dart';
 import 'package:kryfo/main.dart'
     show
@@ -40,6 +41,9 @@ import 'package:kryfo/main.dart'
         AppStateSession,
         ownApplyForTest,
         ownPassForTest,
+        ownGroupFlushForTest,
+        AppStateRooms,
+        AppStateGroupLanes,
         ownTellMeForTest,
         AppStateRefresh,
         ownHeldGoForTest,
@@ -142,6 +146,9 @@ class _Told extends OwnSync {
     return true;
   }
 
+  // each own copy: the chat it names, and who it says were not reached
+  final copies = <(String, List<String>)>[];
+
   @override
   Future<bool> copy(
     int ident,
@@ -149,7 +156,20 @@ class _Told extends OwnSync {
     String frame, {
     List<String> notReached = const [],
     OwnPeer? only,
-  }) async => true;
+  }) async {
+    copies.add((ownChatName(chat), notReached));
+    return true;
+  }
+}
+
+// the io that also notes whom a linked device sealed for
+class _SealIo extends ArrivalIo {
+  final sealed = <String>[];
+  @override
+  Future<({int ident, String cipher})> seal(String peer, String plain) {
+    sealed.add(peer);
+    return super.seal(peer, plain);
+  }
 }
 
 String _f(Map<String, Object?> j) => 'halo/1:${jsonEncode(j)}';
@@ -176,7 +196,7 @@ void main() {
   late Directory docs;
   late SqliteMem s;
   late _Rows db;
-  late ArrivalIo io;
+  late _SealIo io;
   late ArrivalStore store;
   late AppState app;
   late _Told told;
@@ -259,7 +279,7 @@ void main() {
       1,
     );
     db = _Rows(s);
-    io = ArrivalIo();
+    io = _SealIo();
     app = await start();
     told = _Told();
     ownSyncForTest(told);
@@ -1539,6 +1559,100 @@ void main() {
         ], now: t + kOwnGoneFor.inMilliseconds + 1)).gone,
         isFalse,
       );
+    }, skip: skip);
+  });
+
+  group('a group whose create is still on its way to a member', () {
+    // the phone's create for [m] in g1, still in its lane
+    Future<void> owedCreate(String m) => db.queueGroupCtl(
+      'g1',
+      [m],
+      const GroupControl(type: 'create', name: 'Friends', members: ['me']),
+      now: 1,
+    );
+
+    List<Object?> groupOps(String chat) => [
+      for (final (k, c, a) in told.ops)
+        if (k == 'group' && c == chat) a['w'],
+    ];
+
+    test('the phone names, in the group it tells my devices, who still waits '
+        'for the create, and no one once it went', () async {
+      await ownPassForTest();
+      told.ops.clear();
+      await owedCreate('old-friend');
+      await ownPassForTest();
+      expect(groupOps('g:g1'), [
+        ['old-friend'],
+      ]);
+      told.ops.clear();
+      await s.delete('group_ctl_out');
+      await ownPassForTest();
+      expect(groupOps('g:g1'), [null]);
+    }, skip: skip);
+
+    test('a desk frame for a member still to get the create waits behind '
+        'it, and the member gets both, in order, once the create lands '
+        'late', () async {
+      // the create waits out its lane's gap; the member is reachable now
+      await db.queueGroupCtl(
+        'g1',
+        ['old-friend'],
+        const GroupControl(type: 'create', name: 'Friends', members: ['me']),
+        now: DateTime.now().millisecondsSinceEpoch + 3600000,
+      );
+      final g = _f({'u': 'u-late', 'm': 'from the desk', 'g': 'g1'});
+      expect(await copy('g:g1', g, n: ['old-friend']), isTrue);
+      // nothing went ahead of the create
+      expect([
+        for (final (_, c) in io.sent)
+          if (c.contains('from the desk')) c,
+      ], isEmpty);
+      final lane = await s.query(
+        'group_ctl_out',
+        where: "member = 'old-friend'",
+        orderBy: 'id',
+      );
+      expect(lane, hasLength(2));
+      // the create's time comes: the create first, then the message
+      await app.owedDueForTest('old-friend');
+      await app.ctlPassForTest;
+      final went = [
+        for (final (_, c) in io.sent)
+          if (c.contains('Friends') || c.contains('from the desk')) c,
+      ];
+      expect(went, hasLength(2));
+      expect(went.first, contains('Friends'));
+      expect(went.last, contains('from the desk'));
+      expect(await s.query('group_ctl_out'), isEmpty);
+    }, skip: skip);
+
+    test('a linked computer sends nothing itself to a member its phone says '
+        'still waits for the create: the phone gets it, naming them', () async {
+      linkedRoleForTest = true;
+      expect(
+        await op('group', 'g:g2', {
+          'r': {'name': 'Climbing', 'created_at': 7, 'is_admin': 1},
+          'm': ['me', 'bob', 'old-friend'],
+          'w': ['old-friend'],
+        }),
+        isTrue,
+      );
+      final f = _f({'u': 'u-d', 'm': 'hi all', 'g': 'g2'});
+      await app.sendGroupEnvelopeForTest('g2', 'old-friend', f);
+      await app.sendGroupEnvelopeForTest('g2', 'bob', f);
+      expect(io.sealed, ['bob']);
+      await ownGroupFlushForTest();
+      expect(told.copies.single.$1, 'g:g2');
+      expect(told.copies.single.$2, contains('old-friend'));
+      // the phone's next word without it: the computer sends itself again
+      await op('group', 'g:g2', {
+        'r': {'name': 'Climbing', 'created_at': 7, 'is_admin': 1},
+        'm': ['me', 'bob', 'old-friend'],
+      });
+      io.sealed.clear();
+      await app.sendGroupEnvelopeForTest('g2', 'old-friend', f);
+      expect(io.sealed, ['old-friend']);
     }, skip: skip);
   });
 }
