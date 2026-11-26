@@ -165,6 +165,8 @@ func torDialCtx(d *tor.Dialer) func(ctx context.Context, network, addr string) (
 		if own {
 			torDialEnd(id)
 			torDialNote(addr, err, ctx)
+		} else if err == nil || ctx.Err() != context.Canceled {
+			torOtherNoteAt(addr, err, time.Now())
 		}
 		return c, err
 	}

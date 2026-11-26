@@ -49,6 +49,9 @@ type Relay struct {
 	URL           string
 	requestHeader http.Header // e.g. for origin header
 
+	// kryfo: when a ping last got its pong, unix nanoseconds, 0 for never
+	pongAt atomic.Int64
+
 	// websocket connection
 	conn       *ws.Conn
 	writeQueue chan writeRequest
@@ -188,6 +191,15 @@ func (r *Relay) String() string {
 // Context retrieves the context that is associated with this relay connection.
 // It will be closed when the relay is disconnected.
 func (r *Relay) Context() context.Context { return r.connectionContext }
+
+// kryfo: when a ping last got its pong on this connection, zero for never.
+// a pong crossed the whole way to the relay and back
+func (r *Relay) PongAt() time.Time {
+	if n := r.pongAt.Load(); n != 0 {
+		return time.Unix(0, n)
+	}
+	return time.Time{}
+}
 
 // IsConnected returns true if the connection to this relay seems to be active.
 func (r *Relay) IsConnected() bool {
@@ -341,6 +353,7 @@ func (r *Relay) newConnection(ctx context.Context, httpClient *http.Client) erro
 				// ping was OK
 				debugLogf("{%s} ping OK", r.URL)
 				pingAttempt = 0
+				r.pongAt.Store(time.Now().UnixNano())
 			}
 		}
 	}()
