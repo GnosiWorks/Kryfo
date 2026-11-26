@@ -80,24 +80,24 @@ func TestFailureBegunBeforeAnAnswerIsTheRelaysOwn(t *testing.T) {
 }
 
 // the line the app reads: tor's status and the route's verdict from one
-// reading, so a view never pairs a status with another moment's verdict
+// reading, our relays down (t1) last, so a view never pairs a status with another moment's verdict
 func TestStatusLineIsOneReading(t *testing.T) {
 	useStandIns(t, modePrivate, nil)
 	resetRoute(t, "publishing", 100)
-	if got := statusLine(); !strings.HasPrefix(got, "publishing|100|") || !strings.HasSuffix(got, "|0|0") {
+	if got := statusLine(); !strings.HasPrefix(got, "publishing|100|") || !strings.HasSuffix(got, "|0|0|0") {
 		t.Fatalf("nothing answered yet: %q", got)
 	}
 	routeNoteOK()
-	if got := statusLine(); !strings.HasSuffix(got, "|1|0") {
+	if got := statusLine(); !strings.HasSuffix(got, "|1|0|0") {
 		t.Fatalf("answered: %q", got)
 	}
 	// tor torn down: its status says starting and the verdict follows it
 	setTestStatus("starting", 10)
-	if got := statusLine(); !strings.HasPrefix(got, "starting|10|") || !strings.HasSuffix(got, "|0|0") {
+	if got := statusLine(); !strings.HasPrefix(got, "starting|10|") || !strings.HasSuffix(got, "|0|0|0") {
 		t.Fatalf("starting: %q", got)
 	}
 	g := routeBump()
-	if got := statusLine(); !strings.HasSuffix(got, "|0|"+strconv.FormatInt(g, 10)) {
+	if got := statusLine(); !strings.HasSuffix(got, "|0|"+strconv.FormatInt(g, 10)+"|0") {
 		t.Fatalf("after a bump: %q", got)
 	}
 }

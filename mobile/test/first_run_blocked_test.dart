@@ -15,6 +15,7 @@ import 'package:kryfo/screens/bridges_screen.dart';
 import 'package:kryfo/screens/modes_screen.dart';
 import 'package:kryfo/screens/onboarding_screen.dart';
 import 'package:kryfo/widgets/card_action.dart';
+import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:kryfo/widgets/tor_boot_splash.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -430,6 +431,9 @@ void main() {
     appState.bridgeSetupForTest = const BridgeSetup(
       choice: BridgeChoice.direct,
     );
+    // tor trying and not getting anywhere: off would be tor not trying
+    appState.setTorStatusForTest(TorStatus.starting);
+    addTearDown(() => appState.setTorStatusForTest(TorStatus.off));
     appState.torTryingSinceForTest = DateTime.now().subtract(
       const Duration(minutes: 5),
     );

@@ -699,6 +699,8 @@ class AppState extends ChangeNotifier {
   // how many times it has been torn down on purpose. see engine/route.go.
   bool _routeOK = true;
   int _routeGen = 0;
+  // the engine says our relays are down while tor carries
+  bool _relaysDown = false;
   // the last time a relay answered (the transport rows' up), for the
   // linked devices' clocks: a network alone is not being in touch
   int? _relayUpAt;
@@ -745,6 +747,9 @@ class AppState extends ChangeNotifier {
   // network; a stuck one under half way is a blocked one.
   int _pctBest = -1;
   DateTime? _pctMovedAt;
+  // when tor last went from up back to starting (a bounce), null once it
+  // left starting again
+  DateTime? _bounceAt;
 
   // neither of our servers answers, and fast uses nothing else.
   DateTime? _relayDownSince;

@@ -274,6 +274,20 @@ var kickSpread = time.Minute
 
 func kickDelay() time.Duration { return spreadDelay(kickSpread, autoNow()) }
 
+// in the background our relays' sockets wait longer before they ask:
+// what comes on them is pushed at once either way, the timer only finds a
+// socket that died without a word, and the pings (torPingInterval) look too
+var ownDeafBack = 3 * time.Minute
+
+// the quiet span now: ownDeafBack for our relays while the app is out of
+// sight, deaf otherwise
+func deafNow(deaf time.Duration, own bool) time.Duration {
+	if own && appAway.Load() && deaf < ownDeafBack {
+		return ownDeafBack
+	}
+	return deaf
+}
+
 // the quiet timer, spread a quarter either way, so sockets that opened
 // together do not probe together
 func quietFor(deaf time.Duration) time.Duration {
@@ -1521,6 +1535,11 @@ func cachedTorClient(key, kind string, name func() string) (*http.Client, error)
 	return c, nil
 }
 
+// how long a lane's client keeps an idle connection. each is a socks
+// stream on the lane's own circuit, and with no limit one or two per lane
+// and relay stayed open for good. a var for the tests
+var laneIdleFor = 30 * time.Second
+
 // a lane's client over tor
 func torLaneClient(dial func(ctx context.Context, network, addr string) (net.Conn, error)) *http.Client {
 	return &http.Client{
@@ -1528,6 +1547,8 @@ func torLaneClient(dial func(ctx context.Context, network, addr string) (net.Con
 			DialContext:           dial,
 			TLSHandshakeTimeout:   10 * time.Second,
 			ResponseHeaderTimeout: 10 * time.Second,
+			IdleConnTimeout:       laneIdleFor,
+			MaxIdleConnsPerHost:   1,
 		},
 		Timeout:       60 * time.Second,
 		CheckRedirect: noRedirect,
@@ -2580,7 +2601,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				// error, no channel close. quiet too long gets a probe, and a
 				// reconnect if nothing answers; the since window refetches
 				// whatever we missed.
-				idle := time.NewTimer(quietFor(deaf))
+				idle := time.NewTimer(quietFor(deafNow(deaf, own)))
 				// a kick is answered after this socket's own delay
 				var kickT *time.Timer
 				var kickC <-chan time.Time
@@ -2645,6 +2666,9 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				if backup {
 					backupWake = liveWakeChan()
 				}
+				// back in front: a timer drawn with the long away span is
+				// drawn again with the short one
+				frontC := frontChan()
 				// a clearnet name leaves once its onion carries again
 				var standC <-chan struct{}
 				if standOn != nil {
@@ -2791,7 +2815,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 							default:
 							}
 						}
-						idle.Reset(quietFor(deaf))
+						idle.Reset(quietFor(deafNow(deaf, own)))
 					case <-eose:
 						eose = nil
 						firstOpen.Store(false)
@@ -2960,6 +2984,11 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						stopKick()
 						r.close()
 						goto reconnect
+					case <-frontC:
+						frontC = frontChan()
+						if own {
+							idle.Reset(quietFor(deafNow(deaf, own)))
+						}
 					case <-sweptC:
 						sweptC = nil
 						log.Printf("nostr: %s read for addr %s..., closed until the next round", u, rcvPk[:12])
@@ -2977,7 +3006,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						// carries data.
 						if probe() {
 							askWanted()
-							idle.Reset(quietFor(deaf))
+							idle.Reset(quietFor(deafNow(deaf, own)))
 							continue
 						}
 						log.Printf("nostr: %s did not answer a probe, cycling the sub", u)
@@ -3004,7 +3033,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 								default:
 								}
 							}
-							idle.Reset(quietFor(deaf))
+							idle.Reset(quietFor(deafNow(deaf, own)))
 						}
 					case <-kickChan():
 						// the job knocks every fifteen minutes so sockets that
@@ -3045,7 +3074,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 								default:
 								}
 							}
-							idle.Reset(quietFor(deaf))
+							idle.Reset(quietFor(deafNow(deaf, own)))
 							continue
 						}
 						log.Printf("nostr: %s kicked, reconnecting now", u)

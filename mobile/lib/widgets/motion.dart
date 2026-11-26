@@ -125,6 +125,13 @@ bool parseRouteOK(String raw) {
   return parts[3] == '1';
 }
 
+// our relays down while tor carries other streams: the engine's word,
+// false from an engine that does not say it
+bool parseRelaysDown(String raw) {
+  final parts = raw.split('|');
+  return parts.length >= 6 && parts[5] == '1';
+}
+
 // bumped every time the route is torn down on purpose
 int parseRouteGen(String raw) {
   final parts = raw.split('|');

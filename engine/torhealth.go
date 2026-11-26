@@ -147,6 +147,53 @@ func torDialNote(addr string, err error, ctx context.Context) {
 	torDialNoteAt(addr, err, time.Now())
 }
 
+// ---- tor carrying for others (t1) ----
+//
+// our relays down looks like a deaf tor from our side: nothing of ours
+// answers. what tells them apart is tor itself carrying other streams the
+// app makes anyway (a contact's door, a public relay, a service): no stream
+// of our own for it, nothing to a third party. when it opened one lately,
+// tor is not the trouble. only the time is kept, never a target
+
+var otherOK struct {
+	sync.Mutex
+	at time.Time
+}
+
+// one dial through tor to something not ours ended
+func torOtherNoteAt(addr string, err error, now time.Time) {
+	host := addr
+	if h, _, e := net.SplitHostPort(addr); e == nil {
+		host = h
+	}
+	if err != nil {
+		// a clearnet host's own refusal: an exit reached it. an onion's
+		// codes may come from tor's memory, and a timeout says nothing
+		code := socksCode(err)
+		if strings.HasSuffix(host, ".onion") || (code != 4 && code != 5) {
+			return
+		}
+	}
+	otherOK.Lock()
+	if now.After(otherOK.at) {
+		otherOK.at = now
+	}
+	otherOK.Unlock()
+}
+
+// when tor last carried a stream not ours, zero for never
+func otherOKAt() time.Time {
+	otherOK.Lock()
+	defer otherOK.Unlock()
+	return otherOK.at
+}
+
+func otherOKReset() {
+	otherOK.Lock()
+	otherOK.at = time.Time{}
+	otherOK.Unlock()
+}
+
 // addr (host:port) is one of our relay's entries in the list now set
 func ownRelayAddr(addr string) bool {
 	host := addr
@@ -218,6 +265,15 @@ func torDialNoteAt(addr string, err error, now time.Time) {
 	torHealth.fails++
 }
 
+// tor dropped its onion memory (a NEWNYM): the onion refusals so far start
+// over. torHealth is a leaf lock, taken under routeMu too
+func torOnionForget() {
+	torHealth.Lock()
+	torHealth.onionFails, torHealth.onionCoded = 0, 0
+	torHealth.firstOnionFail = time.Time{}
+	torHealth.Unlock()
+}
+
 // a new route: what the old one did proves nothing about it
 func torHealthReset() {
 	torHealth.Lock()
@@ -261,7 +317,9 @@ func torStalledAt(now time.Time) time.Duration {
 //     (0xF2) for about two minutes after the path is fine again, and a
 //     descriptor its directories failed to give is not asked again for 15
 //     minutes (0xF0). only SIGNAL NEWNYM forgets both
-//     (hs_client_purge_state), and it costs more than it saves: no step.
+//     (hs_client_purge_state). it drops the vanguards too, so it is never
+//     a light step: the deaf spell sends it only when our relay onions are
+//     refused like this, after the kick, once in 30 min (route.go).
 //   - the guard: the onion streams time out with no reason while others
 //     open over circuits tor still has. tor does not leave a guard whose
 //     connection takes bytes and carries none (5 minutes and counting in
