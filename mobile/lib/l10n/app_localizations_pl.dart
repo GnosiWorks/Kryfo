@@ -9007,7 +9007,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get translateAutoInChat => 'Tłumacz automatycznie';
 
   @override
-  String get translateAutoInChatHint => 'Wiadomości w innych językach pokazują się przetłumaczone. Kliknij, aby zobaczyć oryginał.';
+  String get translateAutoInChatHint => 'Wiadomości w innych językach pokazują się przetłumaczone. Stuknij, aby zobaczyć oryginał.';
 
   @override
   String get translateAlwaysChat => 'Zawsze tłumacz ten czat';

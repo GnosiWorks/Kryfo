@@ -2510,7 +2510,7 @@
   "translatePrivacyNoteFast": "Tłumaczenie odbywa się na tym telefonie. Żadna wiadomość nigdy nie jest nigdzie wysyłana do tłumaczenia. Pobranie pakietu mówi serwerowi, który to pakiet. W trybie Szybki przychodzi prosto z naszego serwera. Widzimy, który to pakiet, i niczego nie zapisujemy.",
   "translatePrivacyNoteFastDesk": "Tłumaczenie odbywa się na tym komputerze. Żadna wiadomość nigdy nie jest nigdzie wysyłana do tłumaczenia. Pobranie pakietu mówi serwerowi, który to pakiet. W trybie Szybki przychodzi prosto z naszego serwera. Widzimy, który to pakiet, i niczego nie zapisujemy.",
   "translateAutoInChat": "Tłumacz automatycznie",
-  "translateAutoInChatHint": "Wiadomości w innych językach pokazują się przetłumaczone. Kliknij, aby zobaczyć oryginał.",
+  "translateAutoInChatHint": "Wiadomości w innych językach pokazują się przetłumaczone. Stuknij, aby zobaczyć oryginał.",
   "translateAlwaysChat": "Zawsze tłumacz ten czat",
   "translateNeverDone": "Wiadomości w języku {language} zostają bez zmian",
   "translateUndo": "Cofnij",
