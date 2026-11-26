@@ -15,7 +15,7 @@ import 'package:path/path.dart' as p;
 
 import 'desktop/desktop_mode.dart' show onDesktop;
 import 'dlog.dart';
-import 'media_progress.dart' show mediaPreparingSet;
+import 'media_progress.dart' show mediaPreparingSet, mediaShrinkSet;
 import 'media_send.dart' show mediaCancelled;
 import 'photo_quality.dart';
 import 'shred.dart' show shredFile;
@@ -56,6 +56,10 @@ const _channel = MethodChannel('kryfo/shrink');
 @visibleForTesting
 Future<String> Function(Map<String, Object> args) shrinkCall = (a) async =>
     await _channel.invokeMethod<String>('shrink', a) ?? 'error: none';
+
+/// how far the shrink under way is, behind a seam for the tests
+@visibleForTesting
+Future<double> Function() shrinkProgressCall = videoShrinkProgress;
 
 /// how far the shrink under way is, 0 to 1
 Future<double> videoShrinkProgress() async {
@@ -102,12 +106,19 @@ Future<Shrunk> _shrinkNow(String path, VideoDraw d, String? uid) async {
     p.dirname(path),
     'shrunk_${DateTime.now().microsecondsSinceEpoch}.mp4',
   );
-  if (uid != null) mediaPreparingSet(uid, true);
+  var done = false;
+  if (uid != null) {
+    mediaPreparingSet(uid, true);
+    mediaShrinkSet(uid, 0);
+  }
   // a stop on the bubble stops the codec
   final watch = uid == null
       ? null
-      : Timer.periodic(const Duration(milliseconds: 400), (_) {
+      : Timer.periodic(const Duration(milliseconds: 400), (_) async {
           if (mediaCancelled.contains(uid)) unawaited(cancelVideoShrink());
+          // the codec's place in the clip, as "Preparing · 42%"
+          final v = await shrinkProgressCall();
+          if (!done) mediaShrinkSet(uid, v.clamp(0.0, 0.99));
         });
   try {
     final r = await shrinkCall({
@@ -138,8 +149,12 @@ Future<Shrunk> _shrinkNow(String path, VideoDraw d, String? uid) async {
     await _drop(out);
     return (path: null, stopped: false);
   } finally {
+    done = true;
     watch?.cancel();
-    if (uid != null) mediaPreparingSet(uid, false);
+    if (uid != null) {
+      mediaPreparingSet(uid, false);
+      mediaShrinkSet(uid, null);
+    }
   }
 }
 

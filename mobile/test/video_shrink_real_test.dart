@@ -9,6 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/clean_media.dart';
 import 'package:kryfo/mp4_strip.dart';
 import 'package:kryfo/photo_quality.dart';
+import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/l10n/numbers.dart' show percent;
+import 'package:kryfo/media_progress.dart' show sendProgressText;
 import 'package:kryfo/media_send.dart' show mediaCancelled;
 import 'package:kryfo/video_shrink.dart';
 
@@ -85,6 +88,22 @@ void main() {
       ]);
       expect(calls, hasLength(2));
       expect(most, 1);
+    });
+
+    test('its place shows as preparing with a percent, gone after', () async {
+      shrinkProgressCall = () async => 0.42;
+      addTearDown(() => shrinkProgressCall = videoShrinkProgress);
+      shrinkCall = (a) async {
+        await Future<void>.delayed(const Duration(milliseconds: 900));
+        expect(
+          sendProgressText('u9'),
+          '${l10n.mediaProgressPreparingNow} · ${percent(0.42)}',
+        );
+        File(a['out']! as String).writeAsBytesSync(List.filled(1000, 2));
+        return 'ok';
+      };
+      await shrinkVideo(src.path, PhotoQuality.standard, uid: 'u9');
+      expect(sendProgressText('u9'), isNull);
     });
 
     test('a stop on the bubble: nothing goes', () async {
