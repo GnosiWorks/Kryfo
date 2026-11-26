@@ -293,9 +293,11 @@ void main() {
             expect(node.height, greaterThanOrEqualTo(48), reason: label);
             expect(r.top, door.top, reason: label);
           }
-          // in reading order, mirrored right to left
+          // tor's state over the buttons, the buttons in reading order,
+          // mirrored right to left
+          expect(tor.bottom, lessThanOrEqualTo(door.top + 1));
           final rtl = code == 'fa' || code == 'ar';
-          final order = [door, gear, add, tor];
+          final order = [door, gear, add];
           for (var i = 0; i + 1 < order.length; i++) {
             if (rtl) {
               expect(order[i].left, greaterThanOrEqualTo(order[i + 1].right));
