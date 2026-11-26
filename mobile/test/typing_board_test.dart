@@ -126,6 +126,15 @@ void main() {
       expect(timers.where((t) => t.live), isEmpty);
     });
 
+    test('a beat written before the stop, come after it, does not show', () {
+      board.heard(a, recording: true, written: 10);
+      board.stopped(a, 20);
+      board.heard(a, recording: true, written: 15);
+      expect(board.showing(a), isFalse);
+      board.heard(a, recording: true, written: 25);
+      expect(board.recording(a), isTrue);
+    });
+
     test('their message, a lock or a switch of session ends it', () {
       board.heard(a, recording: true, written: 10);
       board.message(a, 11);

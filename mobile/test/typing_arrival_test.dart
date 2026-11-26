@@ -707,7 +707,6 @@ void main() {
       await w.app.recordingBeat(_f);
       await w.app.recordingNow(_f, on: false);
       expect(w.io.sent, isEmpty);
-      w.app.typing.pacer.reset();
       await w.type(_f);
       expect(w.io.typingSeals.single, startsWith('$_f halo/1:{"ty":1,"w":'));
     });
@@ -754,6 +753,38 @@ void main() {
       claimChat(_h);
       await w.app.recordingNow(_h, on: true);
       expect(w.typingSends, ['typing o-$_h']);
+    });
+
+    test('record and cancel over and over keeps typing\'s pace: one start '
+        'and its stop, then nothing until the gap', () async {
+      final w = await _World.make();
+      w.readsRecording(_f);
+      claimChat(_f);
+      for (var i = 0; i < 10; i++) {
+        await w.app.recordingNow(_f, on: true);
+        await w.app.recordingBeat(_f);
+        await w.app.recordingNow(_f, on: false);
+      }
+      expect(w.typingSends, hasLength(2));
+    });
+
+    test('the stop goes after the chat closed, and a note stopped while its '
+        'start was sealed sends nothing', () async {
+      final w = await _World.make();
+      w.readsRecording(_f);
+      claimChat(_f);
+      await w.app.recordingNow(_f, on: true);
+      releaseChat(_f);
+      await w.app.recordingNow(_f, on: false);
+      expect(w.typingSends, hasLength(2));
+      expect(w.io.typingSeals.last, contains('"vr":0'));
+      w.app.typing.pacer.reset();
+      w.app.typing.recLast.clear();
+      claimChat(_f);
+      w.io.onTypingSeal = () => w.app.recordingNow(_f, on: false);
+      await w.app.recordingNow(_f, on: true);
+      w.io.onTypingSeal = null;
+      expect(w.typingSends, hasLength(2));
     });
 
     test('a start that failed sends no stop', () async {

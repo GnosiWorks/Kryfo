@@ -142,7 +142,7 @@ class HoldToTalkMic extends StatefulWidget {
   // asked as the hold begins: false and the mic never opens
   final bool Function()? mayRecord;
   // the recorder runs (true) or stopped (false), for the recording
-  // indicator. [onRecordingTick] each second between
+  // indicator. [onRecordingTick] every 200 ms between
   final void Function(bool on)? onRecording;
   final VoidCallback? onRecordingTick;
   const HoldToTalkMic({
@@ -373,7 +373,7 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
         final from = _heardAt;
         _ms = from == null ? 0 : (t.tick - from) * 100;
         _overlay?.rebuild();
-        if (_told && t.tick % 10 == 0) widget.onRecordingTick?.call();
+        if (_told && t.tick % 2 == 0) widget.onRecordingTick?.call();
         if (_ms >= maxLength.inMilliseconds) _atLimit();
       });
       _told = true;

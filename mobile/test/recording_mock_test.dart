@@ -27,6 +27,7 @@ import 'package:kryfo/screens/home_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
@@ -116,6 +117,8 @@ void main() {
     useDatabasesForTest(db, Session(db));
     await appState.refreshContacts();
     HaloColors.setLight(false);
+    appState.setTorStatusForTest(TorStatus.reachable);
+    appState.setRouteOKForTest(true);
   });
 
   tearDown(() {

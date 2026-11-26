@@ -211,6 +211,12 @@ class Typing {
   final TypingBoard board;
   // chats a voice note's frame went to, so its stop follows
   final recSent = <String>{};
+  // chats where a voice note records now
+  final recLive = <String>{};
+  // chats whose note goes to a phone without 'vr': nothing is sent
+  final recNo = <String>{};
+  // chats whose last frame was a voice note's
+  final recLast = <String>{};
   // the everyday identity's switch, read at the start
   bool on = true;
   bool watching = false;
@@ -475,6 +481,8 @@ class TypingBoard {
   final _floor = <String, int>{};
   // the 'w' of the frame that shows: a stop written before it is late
   final _heardW = <String, int>{};
+  // the 'w' of the last stop: a beat written before it is late
+  final _stopW = <String, int>{};
 
   /// whether [key] shows typing, to listen to
   ValueListenable<bool> of(String key) =>
@@ -494,6 +502,7 @@ class TypingBoard {
   /// a frame from [key]'s contact: it shows, until [kTypingShowFor] from
   /// now. [recording]: a voice note, else typing. the newest frame wins
   void heard(String key, {bool recording = false, int? written}) {
+    if (written != null && written <= (_stopW[key] ?? 0)) return;
     _ends.remove(key)?.cancel();
     _ends[key] = _timer(kTypingShowFor, () => _off(key));
     if (written != null) _heardW[key] = written;
@@ -504,6 +513,7 @@ class TypingBoard {
   /// their voice note stopped, sent or thrown away: what shows goes, unless
   /// a frame written after the stop shows
   void stopped(String key, int written) {
+    if (written > (_stopW[key] ?? 0)) _stopW[key] = written;
     if (written < (_heardW[key] ?? 0)) return;
     _off(key);
   }
