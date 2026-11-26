@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 
 import '../desktop/desktop_mode.dart' show canShareOut;
 import '../file_kind.dart';
+import '../file_pages.dart' show pdfPageCount;
+import '../l10n/numbers.dart' show whole;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'halo_sheet.dart';
@@ -45,6 +47,7 @@ Future<FileSheetPick?> showFileSheet(
   } catch (_) {
     // gone or unreadable: the sheet shows no size
   }
+  final pages = facts.kind == FileKind.pdf ? await pdfPageCount(path) : null;
   if (!context.mounted) return null;
   final shown = safeFileName(name, facts: facts);
   final kind = facts.ext.isEmpty
@@ -81,7 +84,12 @@ Future<FileSheetPick?> showFileSheet(
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        size == null ? kind : '$kind · ${humanFileSize(size)}',
+                        [
+                          kind,
+                          if (pages != null)
+                            l10n.filePages(pages, whole(pages)),
+                          if (size != null) humanFileSize(size),
+                        ].join(' · '),
                         style: HaloType.mono(size: 11, color: HaloColors.text),
                       ),
                     ],
