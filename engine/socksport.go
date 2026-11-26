@@ -168,6 +168,9 @@ func torDialCtx(d *tor.Dialer) func(ctx context.Context, network, addr string) (
 		} else if err == nil || ctx.Err() != context.Canceled {
 			torOtherNoteAt(addr, err, time.Now())
 		}
-		return c, err
+		if err != nil {
+			return c, err
+		}
+		return countStream(c), nil
 	}
 }

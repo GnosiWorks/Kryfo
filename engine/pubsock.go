@@ -47,6 +47,68 @@ type pubSock struct {
 	busy   int
 	idle   *time.Timer
 	heard  atomic.Int64 // unix nanos of the dial or the last ok
+	// through tor: counted against pubCap
+	tor bool
+}
+
+// the most publish sockets through tor at once, a stream each. a group of
+// 500 is 499 addresses on each of our two stores: all at once that was
+// about a thousand streams for one post. an idle socket gives its place to
+// a wrap that needs one, and a send from the open chat goes before the
+// rest. a var for the tests
+var pubCap = 64
+
+var (
+	// closed and made again when a place may have come free. under pubMu
+	pubRoomC = make(chan struct{})
+	// sends from the open chat waiting for a place. under pubMu
+	pubFirstWaiting int
+)
+
+// under pubMu
+func pubRoomLocked() {
+	close(pubRoomC)
+	pubRoomC = make(chan struct{})
+}
+
+// under pubMu: a place for one more socket through tor, an idle one closed
+// for it if need be, the one quiet longest
+func pubMakeRoomLocked() bool {
+	n := 0
+	var idle *pubSock
+	for _, s := range pubSocks {
+		if !s.tor {
+			continue
+		}
+		n++
+		if s.busy == 0 && s.r != nil && (idle == nil || s.heard.Load() < idle.heard.Load()) {
+			idle = s
+		}
+	}
+	if n < pubCap {
+		return true
+	}
+	if idle == nil {
+		return false
+	}
+	delete(pubSocks, idle.key)
+	if idle.idle != nil {
+		idle.idle.Stop()
+	}
+	pubCloseLocked(idle)
+	return true
+}
+
+// a send from the open chat: it takes the first place that comes free
+type firstSendKey struct{}
+
+func asFirstSend(ctx context.Context) context.Context {
+	return context.WithValue(ctx, firstSendKey{}, true)
+}
+
+func firstSendOf(ctx context.Context) bool {
+	f, _ := ctx.Value(firstSendKey{}).(bool)
+	return f
 }
 
 var (
@@ -71,7 +133,11 @@ func wrapAddr(ev nostr.Event) string {
 // the socket for key, dialled now when there is none. fresh says it was
 // dialled for this call. every sock handed out goes back through pubDone.
 func pubGet(ctx context.Context, key pubKey, client *http.Client) (s *pubSock, fresh bool, err error) {
+	// before pubMu: it may take nostrMu
+	tor := relayOverTor(key.lane, key.url)
+	first := firstSendOf(ctx)
 	pubMu.Lock()
+again:
 	s = pubSocks[key]
 	if s != nil && s.client == client && (!s.dialled() || s.r.IsConnected()) {
 		// a socket that sat idle has had nothing to answer; its quiet
@@ -99,7 +165,29 @@ func pubGet(ctx context.Context, key pubKey, client *http.Client) (s *pubSock, f
 	if s != nil {
 		pubDropLocked(s)
 	}
-	s = &pubSock{key: key, client: client, ready: make(chan struct{}), busy: 1}
+	if tor && (!pubMakeRoomLocked() || (!first && pubFirstWaiting > 0)) {
+		// every place is busy: the next one that comes free
+		if first {
+			pubFirstWaiting++
+		}
+		ch := pubRoomC
+		pubMu.Unlock()
+		select {
+		case <-ch:
+		case <-ctx.Done():
+		}
+		pubMu.Lock()
+		if first {
+			pubFirstWaiting--
+			pubRoomLocked()
+		}
+		if ctx.Err() != nil {
+			pubMu.Unlock()
+			return nil, false, ctx.Err()
+		}
+		goto again
+	}
+	s = &pubSock{key: key, client: client, ready: make(chan struct{}), busy: 1, tor: tor}
 	pubSocks[key] = s
 	pubMu.Unlock()
 
@@ -161,6 +249,8 @@ func pubDone(s *pubSock) {
 	if s.busy > 0 {
 		return
 	}
+	// idle now: a wrap waiting for a place may take it
+	pubRoomLocked()
 	if s.r == nil || pubSocks[s.key] != s {
 		pubCloseLocked(s)
 		return
@@ -196,6 +286,7 @@ func pubCloseLocked(s *pubSock) {
 	if s.r != nil {
 		s.r.Close()
 	}
+	pubRoomLocked()
 }
 
 // a socket that failed a wrap is not handed out again
@@ -208,6 +299,7 @@ func pubDrop(s *pubSock) {
 	if s.r != nil {
 		s.r.Close()
 	}
+	pubRoomLocked()
 }
 
 // every publish socket, or one lane's, closed now: a mode change, a tor
@@ -227,6 +319,7 @@ func pubCloseAll(lane string) {
 			s.r.Close()
 		}
 	}
+	pubRoomLocked()
 }
 
 // every kept socket to relay u goes
@@ -245,6 +338,7 @@ func pubCloseURL(u string) {
 			s.r.Close()
 		}
 	}
+	pubRoomLocked()
 }
 
 // one wrap to one relay: on the burst's socket for its address, once more on
