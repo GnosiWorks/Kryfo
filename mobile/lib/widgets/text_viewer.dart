@@ -7,6 +7,7 @@ import 'dart:io';
 import 'dart:typed_data' show BytesBuilder;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 
 import '../file_kind.dart';
 import '../file_peek.dart' show looksLikeText, visibleText;
@@ -297,7 +298,7 @@ class _TextViewerState extends State<TextViewer> {
 
 /// what a text file reads as: its lines, whether some were left out at
 /// its end, and its size. no lines: its bytes are not words
-typedef TextRead = ({List<String>? lines, bool cut, int? size});
+typedef TextRead = ({List<String>? lines, String? raw, bool cut, int? size});
 
 /// the first [kTextViewMost] of [path] as lines, read as the app reads it
 Future<TextRead> readTextFile(String path) async {
@@ -314,10 +315,12 @@ Future<TextRead> readTextFile(String path) async {
   final bytes = b.takeBytes();
   try {
     if (!looksLikeText(bytes.take(8192).toList())) {
-      return (lines: null, cut: false, size: size);
+      return (lines: null, raw: null, cut: false, size: size);
     }
     final r = textLinesOf(bytes, whole: size);
-    return (lines: r.lines, cut: r.cut, size: size);
+    // the words as they are, tabs and all, for a table's own reader
+    final raw = utf8.decode(bytes, allowMalformed: true);
+    return (lines: r.lines, raw: raw, cut: r.cut, size: size);
   } finally {
     bytes.fillRange(0, bytes.length, 0);
   }
@@ -384,6 +387,19 @@ class TextLinesViewState extends State<TextLinesView> {
   // the rows' heights as last guessed, for jumps far off
   List<double>? _tops;
   double _width = 0;
+  // the rows built in the last frame, to steer by when the guess was off
+  int _lo = 0, _hi = -1;
+  Duration? _stamp;
+
+  /// whether the hit in view is laid out inside the screen
+  @visibleForTesting
+  bool get hitInView {
+    final box = _targetKey.currentContext?.findRenderObject() as RenderBox?;
+    final view = context.findRenderObject() as RenderBox?;
+    if (box == null || view == null || !box.attached) return false;
+    final top = box.localToGlobal(Offset.zero, ancestor: view).dy;
+    return top >= 0 && top + box.size.height <= view.size.height + 1;
+  }
 
   @override
   void didUpdateWidget(TextLinesView oldWidget) {
@@ -440,32 +456,20 @@ class TextLinesViewState extends State<TextLinesView> {
       );
       return;
     }
-    // the guess was off by more than a screen: walk to it
-    if (tries > 6 || !_scroll.hasClients) return;
+    // the guess was off: steer by the rows that were built, at their own
+    // height, until it is there
+    if (tries > 40 || !_scroll.hasClients) return;
     final p = _scroll.position;
-    final seen = _firstSeen();
-    if (seen == null) return;
-    final by = row < seen ? -p.viewportDimension : p.viewportDimension;
-    _scroll.jumpTo((p.pixels + by).clamp(0.0, p.maxScrollExtent));
+    final lo = _lo, hi = _hi;
+    if (hi < lo) return;
+    final each = p.viewportDimension / (hi - lo + 1).clamp(1, 1 << 20);
+    final by = row < lo ? -(lo - row + 2) * each : (row - hi + 2) * each;
+    final to = (p.pixels + by).clamp(0.0, p.maxScrollExtent);
+    if (to == p.pixels) return;
+    _scroll.jumpTo(to);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _settle(row, tries + 1),
     );
-  }
-
-  // the first row laid out now, from the guess
-  int? _firstSeen() {
-    final tops = _tops ??= _guessTops();
-    final at = _scroll.position.pixels;
-    var lo = 0, hi = tops.length - 1;
-    while (lo < hi) {
-      final mid = (lo + hi + 1) >> 1;
-      if (tops[mid] <= at) {
-        lo = mid;
-      } else {
-        hi = mid - 1;
-      }
-    }
-    return lo;
   }
 
   // where each row starts, guessed from its length: the face is monospace
@@ -530,6 +534,15 @@ class TextLinesViewState extends State<TextLinesView> {
             padding: const EdgeInsets.fromLTRB(0, 10, 14, 24),
             itemCount: rows.length + (cut ? 1 : 0),
             itemBuilder: (_, i) {
+              final now = SchedulerBinding.instance.currentSystemFrameTimeStamp;
+              if (now != _stamp) {
+                _stamp = now;
+                _lo = i;
+                _hi = i;
+              } else {
+                if (i < _lo) _lo = i;
+                if (i > _hi) _hi = i;
+              }
               if (i == rows.length) {
                 return Padding(
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),

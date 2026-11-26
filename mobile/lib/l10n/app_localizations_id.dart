@@ -11243,6 +11243,26 @@ class AppLocalizationsId extends AppLocalizations {
   String get fileSearchHint => 'Cari kata di PDF ini';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n sheet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n slide',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fileFindHint => 'Cari di file ini';
 
   @override

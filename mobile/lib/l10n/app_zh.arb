@@ -3214,6 +3214,8 @@
   "filePage": "第 {page} 页",
   "fileSearchIn": "在文件中搜索",
   "fileSearchHint": "在此 PDF 中查找文字",
+  "fileSheets": "{count, plural, other{{n} 个工作表}}",
+  "fileSlides": "{count, plural, other{{n} 张幻灯片}}",
   "fileFindHint": "在此文件中查找",
   "fileTableRows": "{count, plural, other{{n} 行}}",
   "fileShowTable": "以表格显示",

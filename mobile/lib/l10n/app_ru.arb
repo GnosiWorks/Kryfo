@@ -3214,6 +3214,8 @@
   "filePage": "Страница {page}",
   "fileSearchIn": "Поиск в файле",
   "fileSearchHint": "Найти слова в этом PDF",
+  "fileSheets": "{count, plural, one{{n} лист} few{{n} листа} many{{n} листов} other{{n} листа}}",
+  "fileSlides": "{count, plural, one{{n} слайд} few{{n} слайда} many{{n} слайдов} other{{n} слайда}}",
   "fileFindHint": "Найти в этом файле",
   "fileTableRows": "{count, plural, one{{n} строка} few{{n} строки} many{{n} строк} other{{n} строки}}",
   "fileShowTable": "Показать таблицей",

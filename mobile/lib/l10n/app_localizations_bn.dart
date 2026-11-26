@@ -11307,6 +11307,28 @@ class AppLocalizationsBn extends AppLocalizations {
   String get fileSearchHint => 'এই PDF-এ শব্দ খুঁজুন';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nটি শিট',
+      one: '$nটি শিট',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nটি স্লাইড',
+      one: '$nটি স্লাইড',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fileFindHint => 'এই ফাইলে খুঁজুন';
 
   @override

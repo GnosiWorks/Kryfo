@@ -3214,6 +3214,8 @@
   "filePage": "Halaman {page}",
   "fileSearchIn": "Cari di file",
   "fileSearchHint": "Cari kata di PDF ini",
+  "fileSheets": "{count, plural, other{{n} sheet}}",
+  "fileSlides": "{count, plural, other{{n} slide}}",
   "fileFindHint": "Cari di file ini",
   "fileTableRows": "{count, plural, other{{n} baris}}",
   "fileShowTable": "Tampilkan sebagai tabel",

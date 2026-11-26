@@ -3214,6 +3214,8 @@
   "filePage": "Sayfa {page}",
   "fileSearchIn": "Dosyada ara",
   "fileSearchHint": "Bu PDF'te kelime bul",
+  "fileSheets": "{count, plural, other{{n} sayfa}}",
+  "fileSlides": "{count, plural, other{{n} slayt}}",
   "fileFindHint": "Bu dosyada ara",
   "fileTableRows": "{count, plural, other{{n} satır}}",
   "fileShowTable": "Tablo olarak göster",

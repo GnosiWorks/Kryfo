@@ -3214,6 +3214,8 @@
   "filePage": "الصفحة {page}",
   "fileSearchIn": "البحث في الملف",
   "fileSearchHint": "ابحث عن كلمات في ملف PDF هذا",
+  "fileSheets": "{count, plural, =0{لا أوراق} =1{ورقة واحدة} =2{ورقتان} few{{n} أوراق} many{{n} ورقة} other{{n} ورقة}}",
+  "fileSlides": "{count, plural, =0{لا شرائح} =1{شريحة واحدة} =2{شريحتان} few{{n} شرائح} many{{n} شريحة} other{{n} شريحة}}",
   "fileFindHint": "ابحث في هذا الملف",
   "fileTableRows": "{count, plural, =0{لا صفوف} =1{صف واحد} =2{صفان} few{{n} صفوف} many{{n} صفًا} other{{n} صف}}",
   "fileShowTable": "عرض كجدول",

@@ -19588,6 +19588,18 @@ abstract class AppLocalizations {
   /// **'Find words in this PDF'**
   String get fileSearchHint;
 
+  /// file card: how many sheets a workbook has, counted from its zip directory. n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} sheet} other{{n} sheets}}'**
+  String fileSheets(int count, String n);
+
+  /// file card: how many slides a deck has, counted from its zip directory. n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} slide} other{{n} slides}}'**
+  String fileSlides(int count, String n);
+
   /// text and table viewer search field hint
   ///
   /// In en, this message translates to:

@@ -11,6 +11,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
+import 'file_kind.dart' show FileFacts, zipDirOf;
+
 /// the most of a file the count looks through
 const kPagesScanMost = 48 << 20;
 
@@ -26,7 +28,62 @@ final LinkedHashMap<String, int?> _known = LinkedHashMap();
 int? filePagesNow(String path) => _known[path];
 
 /// forgets every count read, as the lock goes up
-void forgetFilePages() => _known.clear();
+void forgetFilePages() {
+  _known.clear();
+  _parts.clear();
+}
+
+// ---- a workbook's sheets and a deck's slides, by name alone
+
+final LinkedHashMap<String, ({int? sheets, int? slides})?> _parts =
+    LinkedHashMap();
+
+final _sheetName = RegExp(r'^xl/worksheets/[^/]+\.xml$');
+final _slideName = RegExp(r'^ppt/slides/slide\d+\.xml$');
+
+/// the sheets of an xlsx and the slides of a pptx, counted from the names
+/// in its zip directory: nothing inside is unpacked or read. null for
+/// anything else
+@visibleForTesting
+({int? sheets, int? slides})? officePartsOf(
+  String ext,
+  Iterable<String> names,
+) {
+  if (ext == 'xlsx' || ext == 'xlsm') {
+    final n = names.where(_sheetName.hasMatch).length;
+    return n > 0 && n <= kPagesMost ? (sheets: n, slides: null) : null;
+  }
+  if (ext == 'pptx') {
+    final n = names.where(_slideName.hasMatch).length;
+    return n > 0 && n <= kPagesMost ? (sheets: null, slides: n) : null;
+  }
+  return null;
+}
+
+/// what was counted for [path], if anything
+({int? sheets, int? slides})? officePartsNow(String path) => _parts[path];
+
+Future<({int? sheets, int? slides})?> officeParts(
+  String path,
+  FileFacts facts,
+) async {
+  if (_parts.containsKey(path)) return _parts[path];
+  ({int? sheets, int? slides})? r;
+  if (const {'xlsx', 'xlsm', 'pptx'}.contains(facts.ext)) {
+    try {
+      final dir = await zipDirOf(path);
+      final names = dir.names;
+      r = names == null ? null : officePartsOf(facts.ext, names);
+    } catch (_) {
+      r = null;
+    }
+  }
+  _parts[path] = r;
+  while (_parts.length > 400) {
+    _parts.remove(_parts.keys.first);
+  }
+  return r;
+}
 
 /// the pages of the pdf at [path]; null when its bytes do not say
 Future<int?> pdfPageCount(String path) async {

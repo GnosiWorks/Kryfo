@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 
 import '../csv_read.dart';
 import '../file_kind.dart';
+import '../file_peek.dart' show visibleText;
 import '../file_save.dart';
 import '../l10n/l10n.dart';
 import '../l10n/numbers.dart' show whole;
@@ -53,20 +54,26 @@ Future<void> openTableFile(
   ),
 );
 
-({String text, String? sep, bool cut}) _csvArgs(
-  List<String> lines,
-  String ext,
-  bool cut,
-) => (text: lines.join('\n'), sep: ext == 'tsv' ? '\t' : null, cut: cut);
+CsvTable _readApart(({String text, String? sep, bool cut}) a) {
+  final t = readCsv(a.text, sep: a.sep, cut: a.cut);
+  // no mark that turns words around, no control character: a cell reads
+  // as what it is, as the text viewer's lines do
+  for (final r in [if (t.head != null) t.head!, ...t.rows]) {
+    for (var c = 0; c < r.length; c++) {
+      r[c] = visibleText(r[c]);
+    }
+  }
+  return t;
+}
 
-CsvTable _readApart(({String text, String? sep, bool cut}) a) =>
-    readCsv(a.text, sep: a.sep, cut: a.cut);
-
-/// [lines] read as a table off the ui isolate. tests put their own in
+/// [text] read as a table off the ui isolate. tests put their own in
 @visibleForTesting
-Future<CsvTable> Function(List<String> lines, String ext, bool cut)
-readTableLines = (lines, ext, cut) =>
-    compute(_readApart, _csvArgs(lines, ext, cut));
+Future<CsvTable> Function(String text, String ext, bool cut) readTableText =
+    (text, ext, cut) => compute(_readApart, (
+      text: text,
+      sep: ext == 'tsv' ? '\t' : null,
+      cut: cut,
+    ));
 
 class TableViewer extends StatefulWidget {
   final String path;
@@ -146,7 +153,11 @@ class TableViewerState extends State<TableViewer> {
     }
     CsvTable? t;
     try {
-      t = await readTableLines(lines, widget.facts.ext, r.cut);
+      t = await readTableText(
+        r.raw ?? lines.join('\n'),
+        widget.facts.ext,
+        r.cut,
+      );
     } catch (_) {
       // not a table after all: its words are still shown
       t = null;
@@ -494,7 +505,7 @@ class _GridState extends State<_Grid> {
       (marks[h.at] ??= []).add((h.start, h.end, i == widget.hit));
     }
     final notes = [
-      if (t.long) l10n.fileTableShowsRows(whole(kCsvRowsMost)),
+      if (t.long) l10n.fileTableShowsRows(whole(t.rows.length)),
       if (widget.cut) l10n.fileShowsFirst(humanFileSize(kTextViewMost)),
       if (t.wide) l10n.fileTableShowsColumns(whole(kCsvColsMost)),
     ];
@@ -687,7 +698,7 @@ class _RowField extends StatelessWidget {
             style: HaloType.sans(
               size: 12,
               weight: FontWeight.w700,
-              color: HaloColors.amber,
+              color: HaloColors.amberText,
             ),
           ),
           const SizedBox(height: 3),

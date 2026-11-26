@@ -85,4 +85,28 @@ void main() {
     },
     skip: root == null || !Directory('$root/doc-corpus/pdf').existsSync(),
   );
+
+  test('sheets and slides are counted by the names in the zip alone', () {
+    expect(
+      officePartsOf('xlsx', [
+        '[Content_Types].xml',
+        'xl/workbook.xml',
+        'xl/worksheets/sheet1.xml',
+        'xl/worksheets/sheet2.xml',
+        'xl/worksheets/_rels/sheet1.xml.rels',
+      ]),
+      (sheets: 2, slides: null),
+    );
+    expect(
+      officePartsOf('pptx', [
+        'ppt/slides/slide1.xml',
+        'ppt/slides/slide12.xml',
+        'ppt/slides/_rels/slide1.xml.rels',
+        'ppt/slideLayouts/slideLayout1.xml',
+      ]),
+      (sheets: null, slides: 2),
+    );
+    expect(officePartsOf('xlsx', ['word/document.xml']), isNull);
+    expect(officePartsOf('docx', ['xl/worksheets/sheet1.xml']), isNull);
+  });
 }

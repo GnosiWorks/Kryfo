@@ -28,6 +28,21 @@ const kSvgUseDepthMost = 6;
 /// the most path pieces, all paths together
 const kSvgPiecesMost = 600000;
 
+/// the most steps of reading styles and clips, all together
+const kSvgStepsMost = 4000000;
+
+/// the most layers (a group's opacity), and how many times over the whole
+/// picture its shapes may cover it, together
+const kSvgLayersMost = 48;
+const kSvgCoverMost = 100.0;
+
+/// the most an attribute other than a path's may be, and a style sheet
+const kSvgAttrMost = 4096;
+const kSvgStyleMost = 256 << 10;
+
+/// the most rules a style sheet keeps
+const kSvgRulesMost = 400;
+
 /// the size a picture without one is taken to have
 const kSvgDefaultW = 300.0;
 const kSvgDefaultH = 150.0;
@@ -164,6 +179,10 @@ class _El {
   final StringBuffer text = StringBuffer();
   _El? parent;
   _El(this.name, this.at);
+  late final Set<String> classes = (at['class'] ?? '')
+      .split(RegExp(r'\s+'))
+      .where((c) => c.isNotEmpty)
+      .toSet();
 }
 
 const _ents = {'lt': '<', 'gt': '>', 'amp': '&', 'quot': '"', 'apos': "'"};
@@ -215,7 +234,9 @@ _El _parseXml(String src) {
       cur.text.write(src.substring(i));
       break;
     }
-    if (lt > i && cur.name == 'style') cur.text.write(src.substring(i, lt));
+    if (lt > i && cur.name == 'style' && cur.text.length < kSvgStyleMost) {
+      cur.text.write(src.substring(i, lt));
+    }
     i = lt;
     if (src.startsWith('<!--', i)) {
       final e = src.indexOf('-->', i + 4);
@@ -225,7 +246,9 @@ _El _parseXml(String src) {
     if (src.startsWith('<![CDATA[', i)) {
       final e = src.indexOf(']]>', i + 9);
       final t = src.substring(i + 9, e < 0 ? n : e);
-      if (cur.name == 'style') cur.text.write(t);
+      if (cur.name == 'style' && cur.text.length < kSvgStyleMost) {
+        cur.text.write(t);
+      }
       i = e < 0 ? n : e + 3;
       continue;
     }
@@ -308,14 +331,19 @@ _El _parseXml(String src) {
             j = n;
             break;
           }
-          if (at.length < 200) at[key] = _unescape(src.substring(j + 1, e));
+          // a path's data and points may be long; nothing else
+          if (at.length < 200 &&
+              (e - j <= kSvgAttrMost || key == 'd' || key == 'points')) {
+            at[key] = _unescape(src.substring(j + 1, e));
+          }
           j = e + 1;
         }
       }
     }
     if (++count > kSvgElementsMost) throw const SvgRefused('elements');
+    if (depth >= kSvgDepthMost) throw const SvgRefused('depth');
     final el = _El(_local(name), at)..parent = cur;
-    if (depth < kSvgDepthMost) cur.kids.add(el);
+    cur.kids.add(el);
     if (!selfClose) {
       cur = el;
       depth++;
@@ -559,10 +587,7 @@ class _Rule {
   bool matches(_El e) {
     if (tag != null && tag != e.name) return false;
     if (id != null && e.at['id'] != id) return false;
-    if (cls != null &&
-        !(e.at['class'] ?? '').split(RegExp(r'\s+')).contains(cls)) {
-      return false;
-    }
+    if (cls != null && !e.classes.contains(cls)) return false;
     return true;
   }
 }
@@ -581,43 +606,92 @@ Map<String, String> _decls(String s) {
 }
 
 final _selRe = RegExp(r'^([a-zA-Z][\w-]*)?(?:\.([\w-]+))?(?:#([\w-]+))?$');
+final _idSel = RegExp(r'^#[\w-]+$');
 
+// a style sheet read in one pass: comments and @rules skipped, each rule's
+// selectors and declarations kept. no pattern runs over the whole of it
 List<_Rule> _sheet(String css) {
-  // no @rule is read: an @import is never fetched, a @font-face never loaded
-  final text = css
-      .replaceAll(RegExp(r'/\*.*?\*/', dotAll: true), '')
-      .replaceAll(RegExp(r'@[^{;]*;'), '');
+  final text = css.length > kSvgStyleMost
+      ? css.substring(0, kSvgStyleMost)
+      : css;
   final rules = <_Rule>[];
   var order = 0;
-  for (final m in RegExp(r'([^{}@]+)\{([^{}]*)\}').allMatches(text)) {
-    final decl = _decls(m[2]!);
-    if (decl.isEmpty) continue;
-    for (final sel in m[1]!.split(',')) {
-      final s = sel.trim();
-      // id selector first in the order it may appear: #a.b is rare
-      final sm = _selRe.firstMatch(s) ?? RegExp(r'^#([\w-]+)$').firstMatch(s);
-      if (sm == null) continue;
-      String? tag, cls, id;
-      if (sm.groupCount == 3) {
-        tag = sm[1];
-        cls = sm[2];
-        id = sm[3];
-      } else {
-        id = sm[1];
-      }
-      if (tag == null && cls == null && id == null) continue;
-      final w =
-          (id != null ? 100 : 0) +
-          (cls != null ? 10 : 0) +
-          (tag != null ? 1 : 0);
-      rules.add(_Rule(tag, cls, id, w, order++, decl));
-      if (rules.length > 5000) return rules;
+  var i = 0;
+  final n = text.length;
+  final sel = StringBuffer();
+  while (i < n && rules.length < kSvgRulesMost) {
+    if (text.startsWith('/*', i)) {
+      final e = text.indexOf('*/', i + 2);
+      if (e < 0) break;
+      i = e + 2;
+      continue;
     }
+    final c = text.codeUnitAt(i);
+    if (c == 0x40 && sel.toString().trim().isEmpty) {
+      // an @rule: up to its ; or past its block. none is read: an @import
+      // is never fetched, a @font-face never loaded
+      var depth = 0;
+      while (i < n) {
+        final d = text.codeUnitAt(i);
+        if (d == 0x3B && depth == 0) break;
+        if (d == 0x7B) depth++;
+        if (d == 0x7D) {
+          depth--;
+          if (depth <= 0) break;
+        }
+        i++;
+      }
+      i++;
+      sel.clear();
+      continue;
+    }
+    if (c == 0x7B) {
+      final e = text.indexOf('}', i + 1);
+      if (e < 0) break;
+      final decl = _decls(text.substring(i + 1, e));
+      if (decl.isNotEmpty) {
+        for (final one in sel.toString().split(',')) {
+          final r = _ruleOf(one.trim(), decl, order++);
+          if (r != null) rules.add(r);
+        }
+      }
+      sel.clear();
+      i = e + 1;
+      continue;
+    }
+    if (c == 0x7D) {
+      sel.clear();
+      i++;
+      continue;
+    }
+    if (sel.length < 512) sel.writeCharCode(c);
+    i++;
   }
   rules.sort(
     (a, b) => a.weight != b.weight ? a.weight - b.weight : a.order - b.order,
   );
   return rules;
+}
+
+_Rule? _ruleOf(String s, Map<String, String> decl, int order) {
+  if (s.isEmpty || s.length > 120) return null;
+  final m = _selRe.firstMatch(s);
+  final String? tag, cls, id;
+  if (m != null) {
+    tag = m[1];
+    cls = m[2];
+    id = m[3];
+  } else if (_idSel.hasMatch(s)) {
+    tag = null;
+    cls = null;
+    id = s.substring(1);
+  } else {
+    return null;
+  }
+  if (tag == null && cls == null && id == null) return null;
+  final w =
+      (id != null ? 100 : 0) + (cls != null ? 10 : 0) + (tag != null ? 1 : 0);
+  return _Rule(tag, cls, id, w, order, decl);
 }
 
 // ---- paths
@@ -677,7 +751,17 @@ class _PathB {
 class _Budget {
   int pieces = 0;
   int draws = 0;
+  int steps = 0;
+  int layers = 0;
+  double cover = 0;
   bool spent = false;
+
+  /// [n] steps more; false once the budget is spent
+  bool step(int n) {
+    steps += n;
+    if (steps > kSvgStepsMost) spent = true;
+    return !spent;
+  }
 }
 
 final _cmdRe = RegExp(
@@ -947,8 +1031,16 @@ class _Reader {
     rules = css.isEmpty ? const [] : _sheet(css.toString());
   }
 
-  // the element's own properties: attributes, then the sheet, then style=""
-  Map<String, String> props(_El e) {
+  final _props = Map<_El, Map<String, String>>.identity();
+  final _clips = Map<_El, (SvgPath, bool)>.identity();
+  final _clipCost = Map<_El, double>.identity();
+
+  // the element's own properties: attributes, then the sheet, then style="".
+  // read once per element, however often it is used
+  Map<String, String> props(_El e) => _props[e] ??= _propsOf(e);
+
+  Map<String, String> _propsOf(_El e) {
+    budget.step(rules.length + 1);
     final out = <String, String>{};
     for (final k in _inherited) {
       final v = e.at[k];
@@ -988,6 +1080,10 @@ class _Reader {
     }
     w ??= kSvgDefaultW;
     h ??= kSvgDefaultH;
+    if (!hasVb) {
+      vw = w;
+      vh = h;
+    }
     if (!(w > 0) || !(h > 0) || !w.isFinite || !h.isFinite) {
       throw const SvgRefused('size');
     }
@@ -1094,9 +1190,13 @@ class _Reader {
     final op = (_num(own['opacity']) ?? 1).clamp(0.0, 1.0);
     if (op == 0) return;
     final clip = _clipOf(own['clip-path'], m);
-    final layered =
-        op < 1 &&
-        (e.name == 'g' || e.name == 'use' || e.name == 'svg' || e.name == 'a');
+    if (budget.spent) return;
+    final isGroup =
+        e.name == 'g' || e.name == 'use' || e.name == 'svg' || e.name == 'a';
+    // past the layers' cap a group is drawn whole, in a simple form
+    final layered = op < 1 && isGroup && budget.layers < kSvgLayersMost;
+    if (op < 1 && isGroup && !layered) simple = true;
+    if (layered) budget.layers++;
     if (clip != null) {
       ops.add(const SvgSave());
       ops.addAll(clip);
@@ -1130,7 +1230,7 @@ class _Reader {
           }
         }
       default:
-        shape(e, m, inh, layered ? 1 : op);
+        shape(e, m, inh, op);
     }
     if (layered) ops.add(const SvgRestore());
     if (clip != null) ops.add(const SvgRestore());
@@ -1150,10 +1250,30 @@ class _Reader {
     if (id == null) return null;
     final c = ids[id];
     if (c == null || c.name != 'clipPath') return null;
+    if (++budget.draws > kSvgDrawsMost) {
+      budget.spent = true;
+      return null;
+    }
     final cm = _mul(m, _transform(c.at['transform']));
+    // read once per clip, however often it is used
+    final (path, evenOdd) = _clips[c] ??= _clipPathOf(c);
+    // a clip of many pieces costs the raster as much as covering the
+    // picture many times over: each use is counted so
+    final cost = _clipCost[c] ??= 1 + path.verbs.length / 200;
+    budget.cover += cost;
+    if (budget.cover > kSvgCoverMost) {
+      budget.spent = true;
+      return null;
+    }
+    // a clip with nothing in it hides all
+    return [SvgClip(path, cm, evenOdd)];
+  }
+
+  (SvgPath, bool) _clipPathOf(_El c) {
     final p = _PathB();
     var evenOdd = false;
     for (final k in c.kids) {
+      if (!budget.step(1)) break;
       final kp = props(k);
       final km = _transform(k.at['transform']);
       final one = _PathB();
@@ -1192,8 +1312,7 @@ class _Reader {
         }
       }
     }
-    // a clip with nothing in it hides all
-    return [SvgClip(p.done(), cm, evenOdd)];
+    return (p.done(), evenOdd);
   }
 
   void _geometry(_El e, _PathB p, _Budget b) {
@@ -1298,6 +1417,16 @@ class _Reader {
       // an open line has no inside to fill
       if (stroke == null) return;
     }
+    // how much of the picture it covers, as the raster will draw it: a
+    // file of many full size shapes stops at its cap
+    if (!_covers(
+      p,
+      m,
+      sw,
+      shaded: fill?.gradient != null || stroke?.gradient != null,
+    )) {
+      return;
+    }
     final fa = ((_num(inh['fill-opacity']) ?? 1) * op).clamp(0.0, 1.0);
     final sa = ((_num(inh['stroke-opacity']) ?? 1) * op).clamp(0.0, 1.0);
     ops.add(
@@ -1323,6 +1452,33 @@ class _Reader {
         miter: (_num(inh['stroke-miterlimit']) ?? 4).clamp(1, 100),
       ),
     );
+  }
+
+  bool _covers(_PathB p, _M m, double sw, {bool shaded = false}) {
+    final pad = sw / 2;
+    final xs = <double>[], ys = <double>[];
+    for (final (x, y) in [
+      (p.minX - pad, p.minY - pad),
+      (p.maxX + pad, p.minY - pad),
+      (p.minX - pad, p.maxY + pad),
+      (p.maxX + pad, p.maxY + pad),
+    ]) {
+      xs.add(m[0] * x + m[2] * y + m[4]);
+      ys.add(m[1] * x + m[3] * y + m[5]);
+    }
+    double lo(List<double> v) => v.reduce(math.min);
+    double hi(List<double> v) => v.reduce(math.max);
+    final w = (hi(xs).clamp(0.0, vw) - lo(xs).clamp(0.0, vw));
+    final h = (hi(ys).clamp(0.0, vh) - lo(ys).clamp(0.0, vh));
+    final share = vw * vh <= 0 ? 1.0 : (w * h / (vw * vh));
+    if (!share.isFinite) return false;
+    // a gradient costs the raster about twice a flat colour
+    budget.cover += share.clamp(0.0, 1.0) * (shaded ? 2 : 1);
+    if (budget.cover > kSvgCoverMost) {
+      budget.spent = true;
+      return false;
+    }
+    return true;
   }
 
   SvgPaint? _paint(

@@ -67,11 +67,16 @@ PictureApartBackend _backend = _PhoneBackend();
 set pictureApartBackendForTest(PictureApartBackend? b) =>
     _backend = b ?? _PhoneBackend();
 
-/// the parse process draws pictures on android phones. tests turn it on
+/// off until the security review and a device round: a heic or an avif of
+/// theirs stays a card with "Open with…", as before. on, the parse process
+/// draws them on android phones
+const kApartOn = false;
+
+/// tests turn it on
 @visibleForTesting
 bool? pictureApartHereForTest;
 bool get pictureApartHere =>
-    pictureApartHereForTest ?? (Platform.isAndroid && !onDesktop);
+    pictureApartHereForTest ?? (kApartOn && Platform.isAndroid && !onDesktop);
 
 /// whether [facts] are a picture drawn apart here
 bool apartViewable(FileFacts facts) =>
@@ -99,6 +104,8 @@ void resetPictureApartForTest() => _struck.clear();
 /// cannot be, or the lock went up
 Future<ui.Image?> drawPictureApart(String path, int edge) async {
   if (picturesShut.value || _struck.contains(path) || edge <= 0) return null;
+  // by its bytes, never its name: only a heic or an avif goes over
+  if (!await bytesSayApart(path)) return null;
   PlainView? view;
   ({int w, int h, Uint8List rgba})? px;
   try {

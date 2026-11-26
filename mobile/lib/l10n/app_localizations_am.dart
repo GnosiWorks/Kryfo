@@ -11307,6 +11307,28 @@ class AppLocalizationsAm extends AppLocalizations {
   String get fileSearchHint => 'በዚህ PDF ውስጥ ቃላትን ያግኙ';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ሉሆች',
+      one: '$n ሉህ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ስላይዶች',
+      one: '$n ስላይድ',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fileFindHint => 'በዚህ ፋይል ውስጥ ፈልግ';
 
   @override

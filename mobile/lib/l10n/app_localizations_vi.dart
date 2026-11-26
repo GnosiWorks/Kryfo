@@ -11243,6 +11243,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fileSearchHint => 'Tìm từ trong PDF này';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n trang tính',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n trang chiếu',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fileFindHint => 'Tìm trong tệp này';
 
   @override

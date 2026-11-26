@@ -11299,6 +11299,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fileSearchHint => 'Bu PDF\'te kelime bul';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n sayfa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n slayt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fileFindHint => 'Bu dosyada ara';
 
   @override

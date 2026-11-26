@@ -3214,6 +3214,8 @@
   "filePage": "第 {page} 頁",
   "fileSearchIn": "在檔案中搜尋",
   "fileSearchHint": "在此 PDF 中尋找文字",
+  "fileSheets": "{count, plural, other{{n} 個工作表}}",
+  "fileSlides": "{count, plural, other{{n} 張投影片}}",
   "fileFindHint": "在此檔案中尋找",
   "fileTableRows": "{count, plural, other{{n} 列}}",
   "fileShowTable": "以表格顯示",

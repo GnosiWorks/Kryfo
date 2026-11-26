@@ -15393,6 +15393,30 @@
   "@fileSearchHint": {
     "description": "pdf viewer search field hint"
   },
+  "fileSheets": "{count, plural, =1{{n} sheet} other{{n} sheets}}",
+  "@fileSheets": {
+    "description": "file card: how many sheets a workbook has, counted from its zip directory. n in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSlides": "{count, plural, =1{{n} slide} other{{n} slides}}",
+  "@fileSlides": {
+    "description": "file card: how many slides a deck has, counted from its zip directory. n in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "fileFindHint": "Find in this file",
   "@fileFindHint": {
     "description": "text and table viewer search field hint"

@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../desktop/desktop_mode.dart' show canShareOut;
 import '../file_kind.dart';
-import '../file_pages.dart' show pdfPageCount;
+import '../file_pages.dart' show officeParts, pdfPageCount;
 import '../l10n/numbers.dart' show whole;
 import '../l10n/l10n.dart';
 import '../theme.dart';
@@ -48,6 +48,7 @@ Future<FileSheetPick?> showFileSheet(
     // gone or unreadable: the sheet shows no size
   }
   final pages = facts.kind == FileKind.pdf ? await pdfPageCount(path) : null;
+  final parts = await officeParts(path, facts);
   if (!context.mounted) return null;
   final shown = safeFileName(name, facts: facts);
   final kind = facts.ext.isEmpty
@@ -88,6 +89,10 @@ Future<FileSheetPick?> showFileSheet(
                           kind,
                           if (pages != null)
                             l10n.filePages(pages, whole(pages)),
+                          if (parts?.sheets case final n?)
+                            l10n.fileSheets(n, whole(n)),
+                          if (parts?.slides case final n?)
+                            l10n.fileSlides(n, whole(n)),
                           if (size != null) humanFileSize(size),
                         ].join(' · '),
                         style: HaloType.mono(size: 11, color: HaloColors.text),

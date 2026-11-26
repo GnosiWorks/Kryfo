@@ -3214,6 +3214,8 @@
   "filePage": "صفحہ {page}",
   "fileSearchIn": "فائل میں تلاش کریں",
   "fileSearchHint": "اس PDF میں الفاظ تلاش کریں",
+  "fileSheets": "{count, plural, =1{{n} شیٹ} other{{n} شیٹس}}",
+  "fileSlides": "{count, plural, =1{{n} سلائیڈ} other{{n} سلائیڈز}}",
   "fileFindHint": "اس فائل میں تلاش کریں",
   "fileTableRows": "{count, plural, =1{{n} قطار} one{{n} قطار} other{{n} قطاریں}}",
   "fileShowTable": "جدول کی شکل میں دکھائیں",

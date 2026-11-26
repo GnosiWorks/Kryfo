@@ -3214,6 +3214,8 @@
   "filePage": "စာမျက်နှာ {page}",
   "fileSearchIn": "ဖိုင်တွင် ရှာရန်",
   "fileSearchHint": "ဤ PDF တွင် စကားလုံးများ ရှာရန်",
+  "fileSheets": "{count, plural, =1{{n} စာရွက်} other{{n} စာရွက်}}",
+  "fileSlides": "{count, plural, =1{{n} ဆလိုက်} other{{n} ဆလိုက်}}",
   "fileFindHint": "ဤဖိုင်တွင် ရှာရန်",
   "fileTableRows": "{count, plural, =1{{n} တန်း} other{{n} တန်း}}",
   "fileShowTable": "ဇယားအဖြစ် ပြရန်",

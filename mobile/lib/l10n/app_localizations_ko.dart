@@ -11247,6 +11247,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileSearchHint => '이 PDF에서 단어 찾기';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n개 시트',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n개 슬라이드',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fileFindHint => '이 파일에서 찾기';
 
   @override

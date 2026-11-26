@@ -15,6 +15,9 @@ const kCsvColsMost = 60;
 /// the most of one cell it keeps
 const kCsvCellMost = 2000;
 
+/// the most cells, all rows together: a wide file keeps fewer rows
+const kCsvCellsMost = 2000000;
+
 class CsvTable {
   // the first row, when it reads as names for the columns
   final List<String>? head;
@@ -183,6 +186,11 @@ CsvTable readCsv(String text, {String? sep, bool cut = false}) {
     long = true;
   }
   final cols = widest == 0 ? 1 : widest;
+  final most = kCsvCellsMost ~/ cols;
+  if (rows.length > most) {
+    rows.removeRange(most, rows.length);
+    long = true;
+  }
   for (final r in rows) {
     while (r.length < cols) {
       r.add('');

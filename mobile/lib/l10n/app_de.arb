@@ -3214,6 +3214,8 @@
   "filePage": "Seite {page}",
   "fileSearchIn": "In Datei suchen",
   "fileSearchHint": "Wörter in diesem PDF finden",
+  "fileSheets": "{count, plural, =1{{n} Blatt} other{{n} Blätter}}",
+  "fileSlides": "{count, plural, =1{{n} Folie} other{{n} Folien}}",
   "fileFindHint": "In dieser Datei suchen",
   "fileTableRows": "{count, plural, =1{{n} Zeile} other{{n} Zeilen}}",
   "fileShowTable": "Als Tabelle zeigen",

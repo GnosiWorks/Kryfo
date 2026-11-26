@@ -11243,6 +11243,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fileSearchHint => '在此 PDF 中查找文字';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 个工作表',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 张幻灯片',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fileFindHint => '在此文件中查找';
 
   @override
@@ -24287,6 +24307,26 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fileSearchHint => '在此 PDF 中尋找文字';
+
+  @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 個工作表',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 張投影片',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get fileFindHint => '在此檔案中尋找';

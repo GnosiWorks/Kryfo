@@ -35,6 +35,17 @@ const kSvgPixelsMost = 4200000;
 /// the paper an svg is drawn on
 const kSvgPaper = Color(0xFFF6F3EE);
 
+/// how long a picture may take to read and draw before the page says it
+/// cannot
+const kSvgReadMost = Duration(seconds: 8);
+
+/// svgs the person opened in the viewer this run: their picture may show
+/// in the bubble whoever sent them
+final Set<String> svgOpenedByHand = {};
+
+// glances that could not be drawn this run: not read again on every scroll
+final Set<String> _noGlance = {};
+
 /// what an svg file read as: its drawing, or why it is not drawn
 typedef SvgRead = ({SvgArt? art, bool refused});
 
@@ -264,18 +275,21 @@ void forgetSvgGlances() {
   }
   _glances.clear();
   _going.clear();
+  _noGlance.clear();
 }
 
 Future<_Glance?> _glanceOf(String path, double edge) {
   _hook();
   final have = _glances[path];
   if (have != null) return Future.value(have);
+  if (_noGlance.contains(path)) return Future.value(null);
   return _going[path] ??= () async {
     try {
-      final r = await readSvgFile(path);
+      final r = await readSvgFile(path).timeout(kSvgReadMost);
       final art = r.art;
+      if (art == null || art.blank) _noGlance.add(path);
       if (art == null || art.blank || picturesShut.value) return null;
-      final img = await drawSvgArt(art, edge);
+      final img = await drawSvgArt(art, edge).timeout(kSvgReadMost);
       if (picturesShut.value) {
         img.dispose();
         return null;
@@ -287,6 +301,7 @@ Future<_Glance?> _glanceOf(String path, double edge) {
       }
       return g;
     } catch (_) {
+      _noGlance.add(path);
       return null;
     } finally {
       _going.remove(path);
@@ -424,6 +439,7 @@ class SvgViewerState extends State<SvgViewer> {
   @override
   void initState() {
     super.initState();
+    svgOpenedByHand.add(widget.path);
     picturesShut.addListener(_lock);
     _read();
   }
@@ -454,21 +470,25 @@ class SvgViewerState extends State<SvgViewer> {
     try {
       size = await File(widget.path).length();
     } catch (_) {}
-    final r = await readSvgFile(widget.path);
-    final art = r.art;
+    SvgArt? art;
     ui.Image? img;
-    if (art != null && !art.blank && !picturesShut.value) {
-      try {
-        // sharp at twice the screen's long edge, so a zoom still reads
+    try {
+      // a file that takes too long says so, as a broken one does
+      art = (await readSvgFile(widget.path).timeout(kSvgReadMost)).art;
+      if (art != null && !art.blank && !picturesShut.value) {
+        // sharp past the screen's long edge, so a zoom still reads
         final view = WidgetsBinding.instance.platformDispatcher.views.first;
         final edge = math.max(
           view.physicalSize.width,
           view.physicalSize.height,
         );
-        img = await drawSvgArt(art, math.min(edge * 1.5, 3072));
-      } catch (_) {
-        img = null;
+        img = await drawSvgArt(
+          art,
+          math.min(edge * 1.5, 3072),
+        ).timeout(kSvgReadMost);
       }
+    } catch (_) {
+      img = null;
     }
     if (!mounted || picturesShut.value) {
       img?.dispose();
