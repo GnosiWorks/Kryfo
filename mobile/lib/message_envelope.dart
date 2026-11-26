@@ -21,6 +21,7 @@ import 'stickers/sticker_wire.dart' show StickerWire;
 import 'typing.dart'
     show
         capsFromWire,
+        kCapsAskWire,
         kCapsWire,
         kRecordingWire,
         kTypingWire,
@@ -104,6 +105,9 @@ class UnwrappedMessage {
   // 'ty': the sender is typing in a 1:1 chat (typing.dart). nothing else
   // in the frame counts
   final bool typing;
+  // 'ca': asks their phone for its caps list (typing.dart): an answer
+  // carries it. no uid and nothing to draw, so an older app shows nothing
+  final bool capsAsk;
   // 'vr' on a typing frame: true a voice note records, false it stopped,
   // null plain typing
   final bool? recording;
@@ -195,6 +199,7 @@ class UnwrappedMessage {
     this.endNotice = false,
     this.playsOpus = false,
     this.typing = false,
+    this.capsAsk = false,
     this.recording,
     this.caps,
     this.drop,
@@ -525,9 +530,12 @@ Future<String> wrapMessage(
   bool silent = false,
   // what a zip holds, with the file's place on the files service
   ZipGlance? zipGlance,
+  // a frame that asks for their caps list
+  bool capsAsk = false,
 }) async {
   final body = <String, dynamic>{'m': plain};
   body['w'] = writtenAt ?? DateTime.now().millisecondsSinceEpoch;
+  if (capsAsk) body[kCapsAskWire] = 1;
   body[kOpusWire] = 1;
   if (drop != null) body[kDropWire] = drop.toWire();
   if (sticker != null) body['st'] = sticker;
@@ -794,6 +802,7 @@ UnwrappedMessage unwrapMessage(String wrapped) {
       endNotice: json['ge'] == 1,
       playsOpus: json[kOpusWire] == 1,
       typing: json[kTypingWire] == 1,
+      capsAsk: json[kCapsAskWire] == 1,
       recording: json[kTypingWire] == 1
           ? recordingFromWire(json[kRecordingWire])
           : null,

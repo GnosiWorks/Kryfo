@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "經 Tor 不到一分鐘",
   "trayTimeMinutes": "經 Tor 約 {n} 分鐘",
   "trayMost": "每個檔案最多 {size}",
-  "trayTooBig": "檔案過大",
   "trayRenameHint": "長按以重新命名",
   "trayRenameTitle": "重新命名檔案",
   "traySpoiler": "劇透",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Kryfo 無法阻止的事"
+  "settingsCantStop": "Kryfo 無法阻止的事",
+  "videoQualityTitle": "影片品質",
+  "mediaQualityTitle": "相片和影片品質",
+  "trayVideoDeskLine": "從電腦傳送時，影片保持原始畫質。",
+  "fileNeedsTor": "大型檔案經由 Tor 傳送。Tor 連線後輕觸即可傳送。"
 }

@@ -11562,9 +11562,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Quá lớn để gửi';
-
-  @override
   String get trayRenameHint => 'Nhấn giữ để đổi tên';
 
   @override
@@ -13194,4 +13191,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'Đọc trên kryfo.app';
+
+  @override
+  String get videoQualityTitle => 'Chất lượng video';
+
+  @override
+  String get mediaQualityTitle => 'Chất lượng ảnh và video';
+
+  @override
+  String get trayVideoDeskLine => 'Từ máy tính, video được gửi với chất lượng đầy đủ.';
+
+  @override
+  String get fileNeedsTor => 'Tệp lớn đi qua Tor. Chạm vào để gửi khi Tor đã kết nối.';
 }

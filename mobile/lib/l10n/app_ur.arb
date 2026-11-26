@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Tor سے ایک منٹ سے کم",
   "trayTimeMinutes": "Tor سے تقریباً {n} منٹ",
   "trayMost": "ہر فائل زیادہ سے زیادہ {size}",
-  "trayTooBig": "بھیجنے کے لیے بہت بڑی",
   "trayRenameHint": "نام بدلنے کے لیے دبائے رکھیں",
   "trayRenameTitle": "فائل کا نام بدلیں",
   "traySpoiler": "اسپوائلر",
@@ -3837,5 +3836,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "جو Kryfo نہیں روک سکتا"
+  "settingsCantStop": "جو Kryfo نہیں روک سکتا",
+  "videoQualityTitle": "ویڈیو کا معیار",
+  "mediaQualityTitle": "تصویر اور ویڈیو کا معیار",
+  "trayVideoDeskLine": "کمپیوٹر سے ویڈیوز پورے معیار میں جاتی ہیں۔",
+  "fileNeedsTor": "بڑی فائلیں Tor سے جاتی ہیں۔ Tor جڑتے ہی بھیجنے کے لیے اس پر ٹیپ کریں۔"
 }

@@ -11618,9 +11618,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Göndermek için çok büyük';
-
-  @override
   String get trayRenameHint => 'Yeniden adlandırmak için basılı tut';
 
   @override
@@ -13255,4 +13252,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app\'te oku';
+
+  @override
+  String get videoQualityTitle => 'Video kalitesi';
+
+  @override
+  String get mediaQualityTitle => 'Fotoğraf ve video kalitesi';
+
+  @override
+  String get trayVideoDeskLine => 'Bilgisayardan videolar tam kalitede gider.';
+
+  @override
+  String get fileNeedsTor => 'Büyük dosyalar Tor üzerinden gider. Tor bağlanınca göndermek için dokun.';
 }

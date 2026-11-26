@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Меньше минуты через Tor",
   "trayTimeMinutes": "Около {n} мин через Tor",
   "trayMost": "до {size} на файл",
-  "trayTooBig": "Слишком большой",
   "trayRenameHint": "Удерживайте, чтобы переименовать",
   "trayRenameTitle": "Переименовать файл",
   "traySpoiler": "Спойлер",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Что Kryfo не может остановить"
+  "settingsCantStop": "Что Kryfo не может остановить",
+  "videoQualityTitle": "Качество видео",
+  "mediaQualityTitle": "Качество фото и видео",
+  "trayVideoDeskLine": "С компьютера видео уходят в полном качестве.",
+  "fileNeedsTor": "Большие файлы идут через Tor. Нажмите, чтобы отправить, когда Tor подключится."
 }

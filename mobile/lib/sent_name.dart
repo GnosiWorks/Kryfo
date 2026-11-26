@@ -86,3 +86,17 @@ String madeVideoName([String picked = '']) =>
 /// a file picked by hand keeps the name it was given, unless that name
 /// tells when it was made
 String sentFileName(String name) => nameTellsTime(name) ? madeName(name) : name;
+
+// a uuid, or a long run of hex or digits: a name that is only an id
+final _onlyId = RegExp(
+  r'^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f_-]{16,}|\d{6,})$',
+  caseSensitive: false,
+);
+
+/// [name] says nothing a person would know it by: a picker's uuid, a
+/// hash, a long number. its extension aside
+bool nameIsOnlyId(String name) {
+  final dot = name.lastIndexOf('.');
+  final stem = dot > 0 ? name.substring(0, dot) : name;
+  return _onlyId.hasMatch(stem);
+}

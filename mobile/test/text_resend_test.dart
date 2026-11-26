@@ -34,6 +34,7 @@ import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
+import 'package:kryfo/widgets/burn_fade.dart' show BurnFade;
 import 'package:kryfo/widgets/motion.dart' show SendPill, TorStatus;
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -434,6 +435,50 @@ void main() {
     await devClose(t);
   });
 
+  // a pill wider than a short bubble never pulls the bubble off its edge
+  // (reported on 0.6.3 and the 0.6.4 test build: "Yooo" left of the end
+  // while it went). the 3 hops pill is the wide one: private route only
+  for (final rtl in [false, true]) {
+    testWidgets('a short own bubble stays at the ${rtl ? 'left' : 'right'} '
+        'edge, its pill under its end, while it goes', (t) async {
+      appState.sendModeForTest = 'private';
+      addTearDown(() => appState.sendModeForTest = 'balanced');
+      await devOpen(
+        t,
+        ChatScreen(
+          peerHaloId: _peer,
+          peerOnion: '',
+          peerXPub: 'ab' * 32,
+          avatarSeed: _peer,
+        ),
+        locale: rtl ? const Locale('ar') : const Locale('en'),
+        size: const Size(720, 1600),
+      );
+      await t.enterText(find.byType(TextField).last, 'Yo');
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      await t.tap(find.byIcon(Icons.arrow_upward));
+      await settle(t);
+      final width = t.view.physicalSize.width / t.view.devicePixelRatio;
+      final box = t.getRect(
+        find
+            .ancestor(of: find.text('Yo').last, matching: find.byType(BurnFade))
+            .first,
+      );
+      expect(find.byType(SendPill), findsOneWidget);
+      final pill = t.getRect(find.byType(SendPill));
+      // the pill is wider than the bubble, and neither moves the bubble
+      expect(pill.width, greaterThan(box.width), reason: '$pill $box');
+      final boxEdge = rtl ? box.left : width - box.right;
+      final pillEdge = rtl ? pill.left : width - pill.right;
+      expect(boxEdge, closeTo(16, 0.5), reason: '$box in $width');
+      expect(pillEdge, closeTo(20, 0.5), reason: '$pill in $width');
+      await t.pumpWidget(const SizedBox());
+      // the route's own wait for tor runs out
+      await t.pump(const Duration(minutes: 10));
+    });
+  }
+
   // what amber reads of a cipher of ours
   Future<Map<String, dynamic>> ambersRead(String cipher) async {
     final w = base64Decode(cipher);
@@ -465,6 +510,41 @@ void main() {
       avatarSeed: _peer,
     ),
   );
+
+  // a file of ours that went and has no receipt after a while is never a
+  // bare clock: the pill says it waits for them (a video
+  // sat on its clock for hours). a fresh one still shows just its time
+  for (final old in [true, false]) {
+    testWidgets(
+      'a sent file with no receipt ${old ? 'after a while says it '
+                'waits for them' : 'just sent shows no wait'}',
+      (t) async {
+        final f = File(
+          '${Directory.systemTemp.createTempSync('wt').path}/a.pdf',
+        )..writeAsBytesSync(List.filled(2000, 1));
+        final at =
+            DateTime.now().millisecondsSinceEpoch -
+            (old ? kWaitsThemAfter.inMilliseconds + 60000 : 1000);
+        await mem.insert('messages', {
+          'peer_id': _peer,
+          'direction': 'out',
+          'plaintext': '',
+          'sent_at': at,
+          'msg_uid': 'wt${old ? 1 : 2}',
+          'sent': 1,
+          'file_path': f.path,
+          'file_name': 'notes.pdf',
+        });
+        await openChat(t);
+        await settle(t);
+        expect(
+          find.text(l10n.pairCodeWaitingForThem),
+          old ? findsOneWidget : findsNothing,
+        );
+        await devClose(t);
+      },
+    );
+  }
 
   // written offline, a typo fixed with edit, then the retry comes round
   testWidgets('a short reply under a long quote starts where its words '

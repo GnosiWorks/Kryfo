@@ -148,6 +148,13 @@ void main() {
     }
     expect(find.text('…'), findsNothing);
     expect(t.takeException(), isNull);
+    // no frame grabber (a computer answers no frame): a clean card that
+    // still says it is a video, with its size
+    final tag = find.descendant(
+      of: find.byType(VideoBubble),
+      matching: find.textContaining(l10n.videoBubbleVideo),
+    );
+    expect(tag, findsOneWidget);
     expect(find.textContaining('video_77aa01'), findsNothing);
     expect(
       find.bySemanticsLabel(RegExp('^${l10n.videoBubbleVideo}')),

@@ -711,6 +711,14 @@ extension AppStateGroups on AppState {
       if (fileName == null && !voice && await cleanSavedPhoto(path) == null) {
         return 'error: not clean';
       }
+      // past the slices only the files service carries it: tor is waited
+      // for (filesLaneUp), never refused
+      if (await File(path).length() > kOldFileBytes &&
+          !await filesLaneUp(msgUid)) {
+        return mediaCancelled.contains(msgUid)
+            ? 'cancelled'
+            : 'error: drop tor';
+      }
       if (owed == null) {
         mediaProgressStart(
           msgUid,

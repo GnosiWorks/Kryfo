@@ -156,6 +156,9 @@ Future<Uint8List?> Function(Uint8List b)? photoLaneDrawForTest;
 /// a webp, bmp, heic, avif, tiff or anything else drawn again as a clean
 /// jpeg, at the size a gallery pick gets. null: it does not go, and never
 /// as it came
+/// a gif goes as it is, never drawn again: this is the most it may be
+const kGifMostBytes = 8 * 1024 * 1024;
+
 Future<Uint8List?> photoLaneBytes(Uint8List raw) async {
   if (photoLaneKeeps(pictureKind(raw))) return photoToSendOffUi(raw);
   final draw =

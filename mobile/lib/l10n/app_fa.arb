@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "کمتر از یک دقیقه از طریق Tor",
   "trayTimeMinutes": "حدود {n} دقیقه از طریق Tor",
   "trayMost": "تا {size} برای هر فایل",
-  "trayTooBig": "برای ارسال خیلی بزرگ است",
   "trayRenameHint": "برای تغییر نام نگه دار",
   "trayRenameTitle": "تغییر نام فایل",
   "traySpoiler": "پنهان",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "آنچه Kryfo نمی‌تواند جلویش را بگیرد"
+  "settingsCantStop": "آنچه Kryfo نمی‌تواند جلویش را بگیرد",
+  "videoQualityTitle": "کیفیت ویدیو",
+  "mediaQualityTitle": "کیفیت عکس و ویدیو",
+  "trayVideoDeskLine": "از رایانه، ویدیوها با کیفیت کامل می‌روند.",
+  "fileNeedsTor": "فایل‌های بزرگ از طریق Tor می‌روند. وقتی Tor وصل شد، برای ارسال روی آن بزنید."
 }

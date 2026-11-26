@@ -11631,9 +11631,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'ለመላክ በጣም ትልቅ';
-
-  @override
   String get trayRenameHint => 'እንደገና ለመሰየም ተጭነው ይያዙ';
 
   @override
@@ -13270,4 +13267,16 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'በkryfo.app ላይ ያንብቡ';
+
+  @override
+  String get videoQualityTitle => 'የቪዲዮ ጥራት';
+
+  @override
+  String get mediaQualityTitle => 'የፎቶ እና የቪዲዮ ጥራት';
+
+  @override
+  String get trayVideoDeskLine => 'ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።';
+
+  @override
+  String get fileNeedsTor => 'ትላልቅ ፋይሎች በTor ይሄዳሉ። Tor ሲገናኝ ለመላክ ይንኩት።';
 }

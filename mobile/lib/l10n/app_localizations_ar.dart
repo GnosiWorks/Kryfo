@@ -11883,9 +11883,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'أكبر من أن يُرسَل';
-
-  @override
   String get trayRenameHint => 'اضغط مطولًا لإعادة التسمية';
 
   @override
@@ -13547,4 +13544,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'اقرأها على kryfo.app';
+
+  @override
+  String get videoQualityTitle => 'جودة الفيديو';
+
+  @override
+  String get mediaQualityTitle => 'جودة الصور والفيديو';
+
+  @override
+  String get trayVideoDeskLine => 'من الحاسوب تُرسل مقاطع الفيديو بجودتها الكاملة.';
+
+  @override
+  String get fileNeedsTor => 'تمر الملفات الكبيرة عبر Tor. اضغط عليه لإرساله عند اتصال Tor.';
 }

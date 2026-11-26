@@ -275,6 +275,7 @@ import 'widgets/shift_tap_guard.dart';
 import 'wire_pad.dart';
 import 'twin_triggers.dart';
 import 'typing.dart';
+import 'caps_ask.dart';
 import 'profile_photo.dart';
 import 'reactions/react_hooks.dart';
 import 'format/format_store.dart' show hookFormatWire;

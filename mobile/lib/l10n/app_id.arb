@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Kurang dari semenit lewat Tor",
   "trayTimeMinutes": "Sekitar {n} menit lewat Tor",
   "trayMost": "hingga {size} per file",
-  "trayTooBig": "Terlalu besar",
   "trayRenameHint": "Tahan untuk mengganti nama",
   "trayRenameTitle": "Ganti nama file",
   "traySpoiler": "Spoiler",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Yang tidak bisa dicegah Kryfo"
+  "settingsCantStop": "Yang tidak bisa dicegah Kryfo",
+  "videoQualityTitle": "Kualitas video",
+  "mediaQualityTitle": "Kualitas foto dan video",
+  "trayVideoDeskLine": "Dari komputer, video dikirim dalam kualitas penuh.",
+  "fileNeedsTor": "File besar dikirim lewat Tor. Ketuk untuk mengirim setelah Tor terhubung."
 }

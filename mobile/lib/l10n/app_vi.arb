@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Dưới một phút qua Tor",
   "trayTimeMinutes": "Khoảng {n} phút qua Tor",
   "trayMost": "tối đa {size} mỗi tệp",
-  "trayTooBig": "Quá lớn để gửi",
   "trayRenameHint": "Nhấn giữ để đổi tên",
   "trayRenameTitle": "Đổi tên tệp",
   "traySpoiler": "Ẩn",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Những gì Kryfo không thể ngăn"
+  "settingsCantStop": "Những gì Kryfo không thể ngăn",
+  "videoQualityTitle": "Chất lượng video",
+  "mediaQualityTitle": "Chất lượng ảnh và video",
+  "trayVideoDeskLine": "Từ máy tính, video được gửi với chất lượng đầy đủ.",
+  "fileNeedsTor": "Tệp lớn đi qua Tor. Chạm vào để gửi khi Tor đã kết nối."
 }

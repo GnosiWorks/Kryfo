@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Unter einer Minute über Tor",
   "trayTimeMinutes": "Etwa {n} Min. über Tor",
   "trayMost": "bis {size} pro Datei",
-  "trayTooBig": "Zu groß zum Senden",
   "trayRenameHint": "Gedrückt halten zum Umbenennen",
   "trayRenameTitle": "Datei umbenennen",
   "traySpoiler": "Spoiler",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Was Kryfo nicht verhindern kann"
+  "settingsCantStop": "Was Kryfo nicht verhindern kann",
+  "videoQualityTitle": "Videoqualität",
+  "mediaQualityTitle": "Foto- und Videoqualität",
+  "trayVideoDeskLine": "Vom Computer gehen Videos in voller Qualität.",
+  "fileNeedsTor": "Große Dateien gehen über Tor. Tippe darauf, um sie zu senden, sobald Tor verbunden ist."
 }

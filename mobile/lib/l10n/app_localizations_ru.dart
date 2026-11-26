@@ -11772,9 +11772,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'Слишком большой';
-
-  @override
   String get trayRenameHint => 'Удерживайте, чтобы переименовать';
 
   @override
@@ -13418,4 +13415,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'Читать на kryfo.app';
+
+  @override
+  String get videoQualityTitle => 'Качество видео';
+
+  @override
+  String get mediaQualityTitle => 'Качество фото и видео';
+
+  @override
+  String get trayVideoDeskLine => 'С компьютера видео уходят в полном качестве.';
+
+  @override
+  String get fileNeedsTor => 'Большие файлы идут через Tor. Нажмите, чтобы отправить, когда Tor подключится.';
 }

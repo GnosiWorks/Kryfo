@@ -22,6 +22,10 @@ bool _dropFetchAgain = false;
 // the network as the last change found it: metered or not, null before one
 bool? _filesUnmetered;
 
+// asks for a contact's caps list, and answers to theirs (caps_ask.dart)
+final _capsAsks = CapsAskPacer();
+final _capsAnswers = CapsAskPacer();
+
 extension AppStateFiles on AppState {
   // ---- which phones fetch from the files service ----
 
@@ -80,14 +84,84 @@ extension AppStateFiles on AppState {
     }
   }
 
-  /// the most a file to this 1:1 chat may be. off the private route tor
-  /// may not be there to carry the files service: then the relay's
-  /// slices are all there is
+  /// the most a file to this 1:1 chat may be: what their phone takes.
+  /// never the route of the moment: off the private route tor may be
+  /// asleep or still starting, and a file past the relay's slices waits
+  /// for it (sendDrop) rather than being refused for a reason that is not
+  /// theirs
   Future<int> fileLimitFor(String peer) async =>
-      fileLimit(drops: _dropsRoute && await dropsFor(peer));
+      fileLimit(drops: await dropsFor(peer));
 
   Future<int> fileLimitForGroup(String groupId) async =>
-      fileLimit(drops: _dropsRoute && await dropsForGroup(groupId));
+      fileLimit(drops: await dropsForGroup(groupId));
+
+  // ---- their caps list, asked for (caps_ask.dart) ----
+
+  /// a file of [bytes] to [peer] is past what their row says they take:
+  /// one small frame asks their phone for its list, at most every
+  /// [kCapsAskEvery]. their answer moves the row as any frame does, and the
+  /// limit is read again from it. true when an ask went
+  Future<bool> askCapsFor(String peer, int bytes) async {
+    if (bytes <= kOldFileBytes || isDevId(peer) || linkedRole) return false;
+    if (inDecoyView || everydayHeld) return false;
+    try {
+      final db = session.peerDb(peer);
+      final row = await db.getContact(peer);
+      if (row == null || row['accepted'] != 1) return false;
+      if (await peerTakesDrops(await session.chatDb(peer), peer)) return false;
+      if (await blockedAnywhere(peer)) return false;
+      // only a phone that takes the screenshot block's word, a frame of
+      // nothing like this one: from 0.5, which drops a frame with no uid
+      // and nothing to draw. an older one could show it as an empty row
+      if (!(await db.shotsOf(peer)).peerCan) return false;
+      if (!_capsAsks.take(peer)) return false;
+      dlog('caps: asked');
+      await _frameNow(peer, capsAskUid(peer), kFrameCapsAsk, '');
+      return true;
+    } catch (e) {
+      dlog('caps: not asked (${e.runtimeType})');
+      return false;
+    }
+  }
+
+  /// an ask from [peer]'s phone: a frame of nothing goes back, which the
+  /// seal puts this phone's list on. an accepted contact's alone, at most
+  /// every [kCapsAskEvery], and never from a linked computer
+  Future<void> _answerCapsAsk(String peer, HaloDb db) async {
+    if (isDevId(peer) || linkedRole || inDecoyView) return;
+    try {
+      final row = await db.getContact(peer);
+      if (row == null || row['accepted'] != 1 || row['blocked'] == 1) return;
+      if (!_capsAnswers.take(peer)) return;
+      await _frameNow(peer, capsAskUid(peer), kFrameShots, '');
+    } catch (e) {
+      dlog('caps: not answered (${e.runtimeType})');
+    }
+  }
+
+  /// the files service can be reached now, or within [wait]: off the
+  /// private route tor sleeps in the background and starts again when the
+  /// app comes back, and a file past the slices waits for it here. a held
+  /// tor is woken. [uid]'s bubble says it waits on the network meanwhile,
+  /// and a stop ends the wait
+  Future<bool> filesLaneUp(
+    String uid, {
+    Duration wait = const Duration(minutes: 5),
+  }) async {
+    if (servicesReady) return true;
+    if (torHeld) unawaited(_torWake());
+    mediaWaitingNetSet(uid, true);
+    try {
+      final until = DateTime.now().add(wait);
+      while (!servicesReady && DateTime.now().isBefore(until)) {
+        if (mediaCancelled.contains(uid)) return false;
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+      }
+    } finally {
+      mediaWaitingNetSet(uid, false);
+    }
+    return servicesReady;
+  }
 
   bool get _dropsRoute => sendMode == 'private' || servicesReady;
 

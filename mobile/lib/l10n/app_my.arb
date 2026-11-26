@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Tor ဖြင့် တစ်မိနစ်အောက်",
   "trayTimeMinutes": "Tor ဖြင့် {n} မိနစ်ခန့်",
   "trayMost": "ဖိုင်တစ်ခုလျှင် {size} အထိ",
-  "trayTooBig": "ပို့ရန် ကြီးလွန်းသည်",
   "trayRenameHint": "အမည်ပြောင်းရန် ဖိထားပါ",
   "trayRenameTitle": "ဖိုင်အမည် ပြောင်းရန်",
   "traySpoiler": "ဖုံးထားသည်",
@@ -3837,5 +3836,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Kryfo တားဆီးမပေးနိုင်သည့်အရာများ"
+  "settingsCantStop": "Kryfo တားဆီးမပေးနိုင်သည့်အရာများ",
+  "videoQualityTitle": "ဗီဒီယို အရည်အသွေး",
+  "mediaQualityTitle": "ဓာတ်ပုံနှင့် ဗီဒီယို အရည်အသွေး",
+  "trayVideoDeskLine": "ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။",
+  "fileNeedsTor": "ဖိုင်ကြီးများကို Tor မှတစ်ဆင့် ပို့သည်။ Tor ချိတ်ဆက်ပြီးလျှင် ပို့ရန် တို့ပါ။"
 }

@@ -11566,9 +11566,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => '너무 커서 보낼 수 없어요';
-
-  @override
   String get trayRenameHint => '길게 눌러 이름 바꾸기';
 
   @override
@@ -13198,4 +13195,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app에서 읽기';
+
+  @override
+  String get videoQualityTitle => '동영상 화질';
+
+  @override
+  String get mediaQualityTitle => '사진 및 동영상 화질';
+
+  @override
+  String get trayVideoDeskLine => '컴퓨터에서는 동영상이 원본 화질로 전송됩니다.';
+
+  @override
+  String get fileNeedsTor => '큰 파일은 Tor로 보냅니다. Tor가 연결되면 눌러서 보내세요.';
 }

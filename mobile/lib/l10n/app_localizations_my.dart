@@ -11573,9 +11573,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => 'ပို့ရန် ကြီးလွန်းသည်';
-
-  @override
   String get trayRenameHint => 'အမည်ပြောင်းရန် ဖိထားပါ';
 
   @override
@@ -13207,4 +13204,16 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app တွင် ဖတ်ရန်';
+
+  @override
+  String get videoQualityTitle => 'ဗီဒီယို အရည်အသွေး';
+
+  @override
+  String get mediaQualityTitle => 'ဓာတ်ပုံနှင့် ဗီဒီယို အရည်အသွေး';
+
+  @override
+  String get trayVideoDeskLine => 'ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။';
+
+  @override
+  String get fileNeedsTor => 'ဖိုင်ကြီးများကို Tor မှတစ်ဆင့် ပို့သည်။ Tor ချိတ်ဆက်ပြီးလျှင် ပို့ရန် တို့ပါ။';
 }

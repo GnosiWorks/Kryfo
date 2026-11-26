@@ -20,6 +20,10 @@ import 'store.dart' show kPlayBuild;
 const kTypingWire = 'ty';
 const kCapsWire = 'cp';
 
+/// a 1:1 frame that asks for the list: one that knows the word answers
+/// with a frame of nothing, which carries it (caps_ask.dart)
+const kCapsAskWire = 'ca';
+
 /// the names a capability list may hold, and what this build puts on
 /// every 1:1 and group frame it seals. 'gs': it blocks screenshots in
 /// groups (group_shots.dart). 'fb': it fetches from the files service, so

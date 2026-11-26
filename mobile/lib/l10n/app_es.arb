@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Menos de un minuto por Tor",
   "trayTimeMinutes": "Unos {n} min por Tor",
   "trayMost": "hasta {size} por archivo",
-  "trayTooBig": "Demasiado grande",
   "trayRenameHint": "Mantén pulsado para renombrar",
   "trayRenameTitle": "Cambiar nombre",
   "traySpoiler": "Spoiler",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Lo que Kryfo no puede impedir"
+  "settingsCantStop": "Lo que Kryfo no puede impedir",
+  "videoQualityTitle": "Calidad del video",
+  "mediaQualityTitle": "Calidad de fotos y videos",
+  "trayVideoDeskLine": "Desde un ordenador, los videos van en calidad completa.",
+  "fileNeedsTor": "Los archivos grandes van por Tor. Tócalo para enviarlo cuando Tor esté conectado."
 }

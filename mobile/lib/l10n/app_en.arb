@@ -15860,10 +15860,6 @@
       }
     }
   },
-  "trayTooBig": "Too big to send",
-  "@trayTooBig": {
-    "description": "sending sheet tray: on a card whose file is bigger than one file may be"
-  },
   "trayRenameHint": "Hold to rename",
   "@trayRenameHint": {
     "description": "screen reader hint on a tray card: holding it renames the file"
@@ -17870,5 +17866,21 @@
   "cantStopOnSite": "Read it on kryfo.app",
   "@cantStopOnSite": {
     "description": "screens/cant_stop_screen.dart: last line of the screen, opens kryfo.app/threat#cant-stop in the browser"
+  },
+  "videoQualityTitle": "Video quality",
+  "@videoQualityTitle": {
+    "description": "the size choice's title when only videos are picked"
+  },
+  "mediaQualityTitle": "Photo and video quality",
+  "@mediaQualityTitle": {
+    "description": "the size choice's title when photos and videos are picked"
+  },
+  "trayVideoDeskLine": "Videos go in full quality from a computer.",
+  "@trayVideoDeskLine": {
+    "description": "send sheet on a computer: videos are not made smaller there"
+  },
+  "fileNeedsTor": "Big files go over Tor. Tap it to send once Tor is connected.",
+  "@fileNeedsTor": {
+    "description": "toast: a file over 15 MB waited for Tor and Tor did not connect; its bubble can be tapped to try again"
   }
 }

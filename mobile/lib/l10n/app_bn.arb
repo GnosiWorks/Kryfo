@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Tor দিয়ে এক মিনিটের কম",
   "trayTimeMinutes": "Tor দিয়ে প্রায় {n} মিনিট",
   "trayMost": "প্রতি ফাইল সর্বোচ্চ {size}",
-  "trayTooBig": "পাঠানোর জন্য খুব বড়",
   "trayRenameHint": "নাম বদলাতে চেপে ধরুন",
   "trayRenameTitle": "ফাইলের নাম বদলান",
   "traySpoiler": "স্পয়লার",
@@ -3837,5 +3836,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Kryfo যা আটকাতে পারে না"
+  "settingsCantStop": "Kryfo যা আটকাতে পারে না",
+  "videoQualityTitle": "ভিডিওর মান",
+  "mediaQualityTitle": "ছবি ও ভিডিওর মান",
+  "trayVideoDeskLine": "কম্পিউটার থেকে ভিডিও পূর্ণ মানে যায়।",
+  "fileNeedsTor": "বড় ফাইল Tor দিয়ে যায়। Tor যুক্ত হলে পাঠাতে এতে ট্যাপ করুন।"
 }

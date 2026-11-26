@@ -20056,12 +20056,6 @@ abstract class AppLocalizations {
   /// **'up to {size} per file'**
   String trayMost(String size);
 
-  /// sending sheet tray: on a card whose file is bigger than one file may be
-  ///
-  /// In en, this message translates to:
-  /// **'Too big to send'**
-  String get trayTooBig;
-
   /// screen reader hint on a tray card: holding it renames the file
   ///
   /// In en, this message translates to:
@@ -22953,6 +22947,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read it on kryfo.app'**
   String get cantStopOnSite;
+
+  /// the size choice's title when only videos are picked
+  ///
+  /// In en, this message translates to:
+  /// **'Video quality'**
+  String get videoQualityTitle;
+
+  /// the size choice's title when photos and videos are picked
+  ///
+  /// In en, this message translates to:
+  /// **'Photo and video quality'**
+  String get mediaQualityTitle;
+
+  /// send sheet on a computer: videos are not made smaller there
+  ///
+  /// In en, this message translates to:
+  /// **'Videos go in full quality from a computer.'**
+  String get trayVideoDeskLine;
+
+  /// toast: a file over 15 MB waited for Tor and Tor did not connect; its bubble can be tapped to try again
+  ///
+  /// In en, this message translates to:
+  /// **'Big files go over Tor. Tap it to send once Tor is connected.'**
+  String get fileNeedsTor;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

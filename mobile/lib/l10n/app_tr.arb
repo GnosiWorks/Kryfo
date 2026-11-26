@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Tor üzerinden bir dakikadan az",
   "trayTimeMinutes": "Tor üzerinden yaklaşık {n} dk",
   "trayMost": "dosya başına {size} kadar",
-  "trayTooBig": "Göndermek için çok büyük",
   "trayRenameHint": "Yeniden adlandırmak için basılı tut",
   "trayRenameTitle": "Dosyayı yeniden adlandır",
   "traySpoiler": "Spoiler",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Kryfo'nun durduramadıkları"
+  "settingsCantStop": "Kryfo'nun durduramadıkları",
+  "videoQualityTitle": "Video kalitesi",
+  "mediaQualityTitle": "Fotoğraf ve video kalitesi",
+  "trayVideoDeskLine": "Bilgisayardan videolar tam kalitede gider.",
+  "fileNeedsTor": "Büyük dosyalar Tor üzerinden gider. Tor bağlanınca göndermek için dokun."
 }

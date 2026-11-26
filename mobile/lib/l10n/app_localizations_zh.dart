@@ -11562,9 +11562,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get trayTooBig => '文件过大';
-
-  @override
   String get trayRenameHint => '长按以重命名';
 
   @override
@@ -13194,6 +13191,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cantStopOnSite => '在 kryfo.app 上阅读';
+
+  @override
+  String get videoQualityTitle => '视频质量';
+
+  @override
+  String get mediaQualityTitle => '照片和视频质量';
+
+  @override
+  String get trayVideoDeskLine => '从电脑发送时，视频保持原画质。';
+
+  @override
+  String get fileNeedsTor => '大文件通过 Tor 发送。Tor 连接后点按即可发送。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -24636,9 +24645,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get trayTooBig => '檔案過大';
-
-  @override
   String get trayRenameHint => '長按以重新命名';
 
   @override
@@ -26268,4 +26274,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cantStopOnSite => '在 kryfo.app 上閱讀';
+
+  @override
+  String get videoQualityTitle => '影片品質';
+
+  @override
+  String get mediaQualityTitle => '相片和影片品質';
+
+  @override
+  String get trayVideoDeskLine => '從電腦傳送時，影片保持原始畫質。';
+
+  @override
+  String get fileNeedsTor => '大型檔案經由 Tor 傳送。Tor 連線後輕觸即可傳送。';
 }

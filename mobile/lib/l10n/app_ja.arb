@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "Tor経由で1分未満",
   "trayTimeMinutes": "Tor経由で約{n}分",
   "trayMost": "1ファイル{size}まで",
-  "trayTooBig": "大きすぎて送れません",
   "trayRenameHint": "長押しで名前を変更",
   "trayRenameTitle": "ファイル名を変更",
   "traySpoiler": "ネタバレ",
@@ -3837,5 +3836,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Kryfo が防げないこと"
+  "settingsCantStop": "Kryfo が防げないこと",
+  "videoQualityTitle": "動画の画質",
+  "mediaQualityTitle": "写真と動画の画質",
+  "trayVideoDeskLine": "パソコンからは動画を元の画質で送ります。",
+  "fileNeedsTor": "大きなファイルは Tor 経由で送ります。Tor につながったらタップして送信してください。"
 }

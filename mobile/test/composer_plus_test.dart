@@ -297,14 +297,13 @@ void main() {
   });
 
   test('the tiles per kind of chat, in order', () {
+    // files are a tab of the photos sheet: one place for them
     expect(plusKinds(group: false, desktop: false), [
       PlusKind.photos,
-      PlusKind.file,
       PlusKind.introduce,
     ]);
     expect(plusKinds(group: true, desktop: false), [
       PlusKind.photos,
-      PlusKind.file,
       PlusKind.poll,
     ]);
     // a computer's file button is in the bar
@@ -323,7 +322,6 @@ void main() {
     ]);
     expect(plusKinds(group: false, desktop: false, introduce: false), [
       PlusKind.photos,
-      PlusKind.file,
     ]);
   });
 
@@ -375,7 +373,7 @@ void main() {
       expect(find.text(l10n.chatTimedMessages), findsOneWidget);
       expect(find.text(l10n.commonOff), findsOneWidget);
       expect(find.text(l10n.plusPhotos), findsOneWidget);
-      expect(find.text(l10n.plusFile), findsOneWidget);
+      expect(find.text(l10n.plusFile), findsNothing);
       expect(find.text(l10n.plusIntroduce), findsOneWidget);
       // the card sits over the bar, its bottom ten above it
       final card = t.getRect(_timerRow);
@@ -389,17 +387,17 @@ void main() {
       expect(find.bySemanticsLabel(l10n.plusAdd), findsOneWidget);
 
       await _open(t);
-      await t.tap(_tile(PlusKind.file));
+      await t.tap(_tile(PlusKind.photos));
       await t.pump();
       await t.pump(const Duration(milliseconds: 300));
-      expect(taps, ['file']);
+      expect(taps, ['photos']);
       expect(_timerRow, findsNothing);
 
       await _open(t);
       await t.tap(_timerRow);
       await t.pump();
       await t.pump(const Duration(milliseconds: 300));
-      expect(taps, ['file', 'timer']);
+      expect(taps, ['photos', 'timer']);
     });
   }
 
@@ -523,8 +521,8 @@ void main() {
     await _shut(t);
   });
 
-  testWidgets('a chat: + and camera in the bar, the sheet holds photos, '
-      'file and introduce', (t) async {
+  testWidgets('a chat: + and camera in the bar, the sheet holds photos '
+      'and introduce', (t) async {
     await _chat(t);
     expect(_plus, findsOneWidget);
     expect(_camera, findsOneWidget);
@@ -534,16 +532,12 @@ void main() {
     await _open(t);
     expect(_timerRow, findsOneWidget);
     expect(_tile(PlusKind.photos), findsOneWidget);
-    expect(_tile(PlusKind.file), findsOneWidget);
+    expect(_tile(PlusKind.file), findsNothing);
     expect(_tile(PlusKind.introduce), findsOneWidget);
     expect(_tile(PlusKind.poll), findsNothing);
     // in order
     expect(
       t.getCenter(_tile(PlusKind.photos)).dx,
-      lessThan(t.getCenter(_tile(PlusKind.file)).dx),
-    );
-    expect(
-      t.getCenter(_tile(PlusKind.file)).dx,
       lessThan(t.getCenter(_tile(PlusKind.introduce)).dx),
     );
     // the row opens today's timer sheet
@@ -620,7 +614,7 @@ void main() {
     await _closeGroup(t);
   });
 
-  testWidgets('a group: the sheet holds photos, file and poll', (t) async {
+  testWidgets('a group: the sheet holds photos and poll', (t) async {
     await _group_(t);
     expect(_plus, findsOneWidget);
     expect(_camera, findsOneWidget);
@@ -628,7 +622,7 @@ void main() {
     await _open(t);
     expect(_timerRow, findsOneWidget);
     expect(_tile(PlusKind.photos), findsOneWidget);
-    expect(_tile(PlusKind.file), findsOneWidget);
+    expect(_tile(PlusKind.file), findsNothing);
     expect(_tile(PlusKind.poll), findsOneWidget);
     expect(_tile(PlusKind.introduce), findsNothing);
     await t.tap(_tile(PlusKind.poll));

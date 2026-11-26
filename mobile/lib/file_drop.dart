@@ -276,6 +276,9 @@ bool dropTryLater(String r) =>
 /// a send past this phone's own day of big files
 bool dropDayDone(String r) => r == 'error: drop limit';
 
+/// a file past the slices that waited for tor, and tor did not come
+bool dropNeedsTor(String r) => r == 'error: drop tor';
+
 // ---- this phone's own day of big files ----
 
 // what one container sends through the service in a day, counted here and

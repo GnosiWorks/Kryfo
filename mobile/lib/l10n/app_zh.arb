@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "经 Tor 不到一分钟",
   "trayTimeMinutes": "经 Tor 约 {n} 分钟",
   "trayMost": "每个文件最多 {size}",
-  "trayTooBig": "文件过大",
   "trayRenameHint": "长按以重命名",
   "trayRenameTitle": "重命名文件",
   "traySpoiler": "剧透",
@@ -3777,5 +3776,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Kryfo 无法阻止的事"
+  "settingsCantStop": "Kryfo 无法阻止的事",
+  "videoQualityTitle": "视频质量",
+  "mediaQualityTitle": "照片和视频质量",
+  "trayVideoDeskLine": "从电脑发送时，视频保持原画质。",
+  "fileNeedsTor": "大文件通过 Tor 发送。Tor 连接后点按即可发送。"
 }

@@ -3292,7 +3292,6 @@
   "trayTimeSoon": "በTor ከአንድ ደቂቃ በታች",
   "trayTimeMinutes": "በTor ወደ {n} ደቂቃ ገደማ",
   "trayMost": "በአንድ ፋይል እስከ {size}",
-  "trayTooBig": "ለመላክ በጣም ትልቅ",
   "trayRenameHint": "እንደገና ለመሰየም ተጭነው ይያዙ",
   "trayRenameTitle": "ፋይሉን እንደገና ሰይም",
   "traySpoiler": "የተሸፈነ",
@@ -3837,5 +3836,9 @@
   "@cantStopOnSite": {
     "description": "needs-native-check"
   },
-  "settingsCantStop": "Kryfo ማስቆም የማይችለው"
+  "settingsCantStop": "Kryfo ማስቆም የማይችለው",
+  "videoQualityTitle": "የቪዲዮ ጥራት",
+  "mediaQualityTitle": "የፎቶ እና የቪዲዮ ጥራት",
+  "trayVideoDeskLine": "ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።",
+  "fileNeedsTor": "ትላልቅ ፋይሎች በTor ይሄዳሉ። Tor ሲገናኝ ለመላክ ይንኩት።"
 }
