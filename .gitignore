@@ -56,5 +56,5 @@ Thumbs.db
 *.bak
 *.log
 
-# home head and settings mockup renders (KRYFO_MOCKS=1)
+# mockup renders (KRYFO_MOCKS=1)
 mobile/test/mock/

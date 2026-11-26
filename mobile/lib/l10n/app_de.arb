@@ -3729,5 +3729,9 @@
   "pcUpdateLater": "Später",
   "pcUpdateRefused": "Dieser Download passte nicht zur signierten Version, darum wurde nichts installiert. Hol dir Kryfo von der Download-Seite.",
   "pcUpdateNoFolder": "Kryfo kann seinen eigenen Ordner hier nicht aktualisieren. Die neue Version gibt es auf der Download-Seite.",
-  "pcUpdateCouldNotStart": "Das Update konnte nicht starten. Versuch es gleich noch einmal."
+  "pcUpdateCouldNotStart": "Das Update konnte nicht starten. Versuch es gleich noch einmal.",
+  "findNameRow": "Per @name finden",
+  "findNameRowLine": "Jemanden über seinen öffentlichen Namen finden",
+  "findNameHint": "name",
+  "findNameShort": "Mindestens 3 Buchstaben oder Ziffern eingeben"
 }

@@ -13028,6 +13028,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '无法开始更新。请稍后再试。';
+
+  @override
+  String get findNameRow => '按 @name 查找';
+
+  @override
+  String get findNameRowLine => '用公开名称查找某人';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '至少输入 3 个字母或数字';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25936,4 +25948,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pcUpdateCouldNotStart => '無法開始更新。請稍後再試。';
+
+  @override
+  String get findNameRow => '依 @name 尋找';
+
+  @override
+  String get findNameRowLine => '用公開名稱尋找某人';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '至少輸入 3 個字母或數字';
 }

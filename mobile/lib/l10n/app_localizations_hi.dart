@@ -13091,4 +13091,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'अपडेट शुरू नहीं हो सका। थोड़ी देर में फिर कोशिश करें।';
+
+  @override
+  String get findNameRow => '@name से खोजें';
+
+  @override
+  String get findNameRowLine => 'किसी को उसके सार्वजनिक नाम से खोजें';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'कम से कम 3 अक्षर या अंक लिखें';
 }

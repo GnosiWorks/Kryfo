@@ -13103,4 +13103,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Impossible de lancer la mise à jour. Réessaie dans un instant.';
+
+  @override
+  String get findNameRow => 'Trouver par @name';
+
+  @override
+  String get findNameRowLine => 'Trouvez quelqu\'un par son nom public';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Tapez au moins 3 lettres ou chiffres';
 }

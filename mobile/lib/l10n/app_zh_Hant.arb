@@ -3729,5 +3729,9 @@
   "pcUpdateLater": "稍後",
   "pcUpdateRefused": "此下載與簽署的發行版本不符，因此沒有安裝任何內容。請從下載頁面取得 Kryfo。",
   "pcUpdateNoFolder": "Kryfo 無法在這裡更新自己的資料夾。新版本在下載頁面上。",
-  "pcUpdateCouldNotStart": "無法開始更新。請稍後再試。"
+  "pcUpdateCouldNotStart": "無法開始更新。請稍後再試。",
+  "findNameRow": "依 @name 尋找",
+  "findNameRowLine": "用公開名稱尋找某人",
+  "findNameHint": "name",
+  "findNameShort": "至少輸入 3 個字母或數字"
 }

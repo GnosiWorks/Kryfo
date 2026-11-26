@@ -13243,4 +13243,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Не удалось начать обновление. Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get findNameRow => 'Найти по @name';
+
+  @override
+  String get findNameRowLine => 'Найдите человека по публичному имени';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Введите не меньше 3 букв или цифр';
 }

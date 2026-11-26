@@ -3729,5 +3729,9 @@
   "pcUpdateLater": "Nanti",
   "pcUpdateRefused": "Unduhan ini tidak cocok dengan rilis yang ditandatangani, jadi tidak ada yang dipasang. Dapatkan Kryfo dari halaman unduhan.",
   "pcUpdateNoFolder": "Kryfo tidak bisa memperbarui foldernya sendiri di sini. Halaman unduhan punya versi barunya.",
-  "pcUpdateCouldNotStart": "Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi."
+  "pcUpdateCouldNotStart": "Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi.",
+  "findNameRow": "Cari lewat @name",
+  "findNameRowLine": "Cari seseorang lewat nama publiknya",
+  "findNameHint": "name",
+  "findNameShort": "Ketik minimal 3 huruf atau angka"
 }

@@ -13240,4 +13240,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Не вдалося почати оновлення. Спробуйте ще раз за мить.';
+
+  @override
+  String get findNameRow => 'Знайти за @name';
+
+  @override
+  String get findNameRowLine => 'Знайдіть людину за публічним іменем';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Введіть щонайменше 3 літери або цифри';
 }

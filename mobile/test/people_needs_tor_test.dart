@@ -56,7 +56,9 @@ class _Engine implements HaloEngine {
     asks.add(url);
     final h = held;
     if (h != null) return h.future;
-    return Future.value('{"results":[{"handle":"wren","name":"Wren"}]}');
+    return Future.value(
+      '{"results":[{"handle":"wren","name":"Wren"}],"exact":null}',
+    );
   }
 
   @override
@@ -318,11 +320,26 @@ void main() {
       search.indexOf('Future<String> _peoplePost('),
       search.indexOf('void _openPerson('),
     );
-    expect(post, contains(': engine.searchPost(url, body);'));
-    expect(post, contains('? engine.decoyTorPost(url, body)'));
-    expect(RegExp(r'engine\.\w+\(').allMatches(post).length, 2);
-    // a handle's lookup goes the same way
+    expect(post, contains('return registryPost(url, body);'));
+    expect(RegExp(r'engine\.\w+\(').allMatches(post), isEmpty);
     final main = File('lib/app/links.dart').readAsStringSync();
+    final lane = main.substring(
+      main.indexOf('Future<String> registryPost('),
+      main.indexOf('/// find by @name: one exact lookup'),
+    );
+    expect(lane, contains(': engine.searchPost(url, body);'));
+    expect(lane, contains('? engine.decoyTorPost(url, body)'));
+    // find by @name's old read by url, for a registry without the exact
+    // field, goes the way a handle's lookup goes
+    expect(
+      lane,
+      contains(
+        'return sessionQuiet ? engine.decoyTorGetJson(url) : '
+        'engine.torGetJson(url);',
+      ),
+    );
+    expect(RegExp(r'engine\.\w+\(').allMatches(lane).length, 4);
+    // a handle's lookup goes the same way
     expect(
       main,
       contains(
