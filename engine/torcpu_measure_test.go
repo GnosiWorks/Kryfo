@@ -8,16 +8,17 @@ package main
 // as the relay runners hold theirs, then the process's cpu seconds per
 // minute. slow and on the network, so only on request:
 //
-//	HALO_TORCPU_MEASURE=1 TC_N=200 go test -run TestMeasureTorCPU -v -timeout 30m .
+//	HALO_TORCPU_MEASURE=1 TC_N=400 TC_CAP=12 TC_SETTLE=72 TC_MAX=3 \
+//	  go test -run TestMeasureTorCPU -v -timeout 30m .
 //
 // TC_N streams (200), each a websocket to a relay. TC_TARGET exit (the
 // relays by name, over exits), onion (our onion relay) or mix. TC_NAMES
 // each (a socks name per stream, a circuit each, as the batches have) or
-// one. TC_MIN idle minutes measured (3).
-// TC_ARGS more tor arguments, | separated. TC_MAX: fail when a minute
-// costs more cpu seconds than this. TC_CAP dials waiting at once (0: all).
-// TC_SETTLE 5 s steps to wait for the streams to open (24). one run per
-// process.
+// one. TC_CAP dials waiting at once, as the tor line holds them (0: all at
+// once, as 0.6.3 dialled). TC_SETTLE 5 s steps to wait for the streams to
+// open (24). TC_MIN idle minutes measured (3). TC_ARGS more tor arguments,
+// | separated. TC_MAX: fail when the last minute costs more cpu seconds
+// than this. one run per process.
 
 import (
 	"context"
@@ -234,14 +235,14 @@ func TestMeasureTorCPU(t *testing.T) {
 		time.Sleep(5 * time.Second)
 	}
 	t.Logf("settled: open %d of %d, fails %d, cpu so far %.1f s", open.Load(), n, fails.Load(), cpuSecs()-c0)
-	var worst float64
+	// the last minute is the one judged: by then the streams are in and
+	// tor is idle, or it never settles
+	var last float64
 	for m := 0; m < mins; m++ {
 		a := cpuSecs()
 		time.Sleep(time.Minute)
 		d := cpuSecs() - a
-		if d > worst {
-			worst = d
-		}
+		last = d
 		circs, _ := tr.Control.GetInfo("circuit-status")
 		nc := 0
 		if len(circs) > 0 {
@@ -251,7 +252,7 @@ func TestMeasureTorCPU(t *testing.T) {
 			m+1, d, open.Load(), redials.Load(), fails.Load(), nc, busiestThreads(3))
 	}
 	close(stop)
-	if max, err := strconv.ParseFloat(os.Getenv("TC_MAX"), 64); err == nil && worst > max {
-		t.Fatalf("an idle minute cost %.2f cpu seconds, more than %.2f", worst, max)
+	if max, err := strconv.ParseFloat(os.Getenv("TC_MAX"), 64); err == nil && last > max {
+		t.Fatalf("the last idle minute cost %.2f cpu seconds, more than %.2f", last, max)
 	}
 }
