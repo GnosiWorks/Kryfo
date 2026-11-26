@@ -5054,10 +5054,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get typingNow => 'Друкує';
 
   @override
+  String get recordingVoiceNow => 'Записує голосове повідомлення';
+
+  @override
+  String get recordingVoiceShort => 'Записує';
+
+  @override
   String get settingsTypingIndicator => 'Індикатор набору';
 
   @override
-  String get settingsTypingIndicatorHint => 'Ви обоє бачите, коли співрозмовник друкує. Це йде до нього напряму через Tor, ніколи через ретранслятор.';
+  String get settingsTypingIndicatorHint => 'Ви обоє бачите, коли співрозмовник друкує або записує голосове повідомлення. Це йде до нього напряму через Tor, ніколи через ретранслятор.';
 
   @override
   String get settingsTypingOnionOnly => 'Доступно в режимі «Приватний»';
@@ -10990,6 +10996,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name тепер у контактах.';
   }
+
+  @override
+  String get linkedGroupAskSent => 'Надіслано на телефон. Група з’явиться тут, щойно телефон її створить.';
+
+  @override
+  String get linkedChangeAskSent => 'Надіслано на телефон. Зміна з’явиться тут, щойно телефон її внесе.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name тепер у ваших групах.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Вилучайте учасників на телефоні.';
 
   @override
   String get tipsTitle => 'Підтримати Kryfo';

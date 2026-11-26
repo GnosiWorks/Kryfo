@@ -4956,10 +4956,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get typingNow => 'Đang nhập';
 
   @override
+  String get recordingVoiceNow => 'Đang ghi âm tin nhắn thoại';
+
+  @override
+  String get recordingVoiceShort => 'Đang ghi âm';
+
+  @override
   String get settingsTypingIndicator => 'Báo đang nhập';
 
   @override
-  String get settingsTypingIndicatorHint => 'Cả hai đều thấy khi người kia đang nhập. Tín hiệu đi thẳng tới họ qua Tor, không bao giờ qua máy chuyển tiếp.';
+  String get settingsTypingIndicatorHint => 'Cả hai đều thấy khi người kia đang nhập hoặc đang ghi âm tin nhắn thoại. Tín hiệu đi thẳng tới họ qua Tor, không bao giờ qua máy chuyển tiếp.';
 
   @override
   String get settingsTypingOnionOnly => 'Có trên Riêng tư';
@@ -10801,6 +10807,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name đã có trong danh sách liên hệ của bạn.';
   }
+
+  @override
+  String get linkedGroupAskSent => 'Đã gửi tới điện thoại của bạn. Nhóm sẽ hiện ở đây khi điện thoại tạo xong.';
+
+  @override
+  String get linkedChangeAskSent => 'Đã gửi tới điện thoại của bạn. Thay đổi sẽ hiện ở đây khi điện thoại thực hiện xong.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name giờ đã có trong các nhóm của bạn.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Xóa người trên điện thoại của bạn.';
 
   @override
   String get tipsTitle => 'Ủng hộ Kryfo';

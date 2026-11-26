@@ -77,6 +77,11 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
 /// phone ('profile'): the same person as this device in every group
 const kOwnPhoneIdMeta = 'own_phone_id';
 
+/// on a linked device, signal_meta 'own_gw:' and a group id: the members
+/// my phone said still wait for the group's create. what this device sends
+/// them goes through the phone, behind the create, until it says no more
+const kOwnCreateOwedMeta = 'own_gw:';
+
 /// on a linked device, signal_meta 'own_pb:' and a contact's kryfo id: the
 /// block my phone last told for them (1 or 0)
 const kOwnPhoneBlockMeta = 'own_pb:';
@@ -643,6 +648,21 @@ Future<bool> _ownGoneFrom(
 Future<void> deviceRelayedForTest(String uid) => appState._deviceRelayed(uid);
 
 extension AppStateOwn on AppState {
+  // on a linked device: whether my phone said [member] still waits for
+  // [groupId]'s create. a frame from here would reach them first and be
+  // dropped, so it goes through the phone, which sends it behind the create
+  Future<bool> _ownCreateWaits(String groupId, String member) async {
+    if (!linkedRole || !_ownSends) return false;
+    try {
+      final v = await devMeta(await live.open(), '$kOwnCreateOwedMeta$groupId');
+      if (v == null) return false;
+      final j = jsonDecode(v);
+      return j is List && j.contains(member);
+    } catch (_) {
+      return false;
+    }
+  }
+
   // a frame of mine to [peer] from a linked device: on its device sessions
   // or not at all
   Future<_DeviceSend> _sendFromDevice(String peer, String wrapped) async {
@@ -1076,9 +1096,15 @@ extension AppStateOwn on AppState {
     if (to.isEmpty) return;
     final wrapped = _ownRewrapped(frame);
     if (wrapped == null) return;
+    // one still to get a control of the group gets this behind it, in its
+    // lane: ahead of the create it would be dropped as a stranger's group
+    final waiting = await d.groupCtlWaiting(groupId);
     final held = <String>[];
     for (final m in to) {
-      if (!await _sendGroupEnvelope(groupId, m, wrapped)) held.add(m);
+      if (waiting.contains(m) ||
+          !await _sendGroupEnvelope(groupId, m, wrapped)) {
+        held.add(m);
+      }
     }
     if (held.isEmpty) return;
     try {
@@ -1442,6 +1468,11 @@ extension AppStateOwn on AppState {
         if (await live.getGroup(chat.id) == null) return false;
         // its notifications leave the shade with it (_dropGroup)
         await ownGoneMadeAt(_ownMadeAt(a), () => _dropGroup(chat.id, live));
+        await (await live.open()).delete(
+          'signal_meta',
+          where: 'k = ?',
+          whereArgs: ['$kOwnCreateOwedMeta${chat.id}'],
+        );
         await _ownMarkPass(chat);
         await refreshGroups();
         return true;
@@ -1661,6 +1692,26 @@ extension AppStateOwn on AppState {
       for (final x in m.take(1024))
         if (x is String && x.length <= 128) x,
     ]);
+    // who still waits for the create, as my phone said: none when it said
+    // nothing (an older phone, or all have it)
+    final w = a['w'];
+    final owed = [
+      if (w is List)
+        for (final x in w.take(1024))
+          if (x is String && x.isNotEmpty && x.length <= 128) x,
+    ];
+    if (owed.isEmpty) {
+      await d.delete(
+        'signal_meta',
+        where: 'k = ?',
+        whereArgs: ['$kOwnCreateOwedMeta$id'],
+      );
+    } else {
+      await d.insert('signal_meta', {
+        'k': '$kOwnCreateOwedMeta$id',
+        'v': jsonEncode(owed),
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
     await _ownMarkPass((id: id, group: true));
     await refreshGroups();
     return true;
@@ -1691,6 +1742,7 @@ extension AppStateOwn on AppState {
     await _ownClearOnPut(d, a['oc']);
     // my phone adds people this device asks for
     await _ownPhoneAsksPut(d, a['aq']);
+    await _ownPhoneGroupsPut(d, a['ag']);
     await _ownMarkPass(null);
     // the word often lands after the history copy's last refresh: home
     // swaps the developer row for the inbox now, not at the next start
@@ -1736,6 +1788,8 @@ extension AppStateOwn on AppState {
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
         'aq': true,
+        // and makes groups for them
+        'ag': true,
         // the phone passes on a device's words it cannot send itself
         'po': true,
         // and its pictures, stickers and files, which it looks at first
@@ -1960,7 +2014,15 @@ extension AppStateOwn on AppState {
           for (final c in cols)
             c: g[c] is List<int> ? base64Encode(g[c] as List<int>) : g[c],
         };
-        final op = <String, Object?>{'r': row, 'm': members, 'p': people};
+        // who is still to get its create: my devices send them nothing
+        // themselves meanwhile (_ownCreateWaits)
+        final owed = await live.groupCreateOwed(id);
+        final op = <String, Object?>{
+          'r': row,
+          'm': members,
+          'p': people,
+          if (owed.isNotEmpty) 'w': owed,
+        };
         out[ownChatName(chat)] = (digest: ownDigest(op), op: op);
       }
       final me = <String, Object?>{
@@ -1970,6 +2032,8 @@ extension AppStateOwn on AppState {
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
         'aq': true,
+        // and makes groups for them
+        'ag': true,
         // the phone passes on a device's words it cannot send itself
         'po': true,
         // and its pictures, stickers and files, which it looks at first
@@ -2137,6 +2201,17 @@ bool _ownPaused = false;
 /// the most frames kept to pass on while the decoy is open
 const kOwnHeldMost = 2048;
 Timer? _ownPassTimer;
+
+/// whether a pass of my state to my devices is due
+@visibleForTesting
+bool get ownPassDueForTest => _ownPassTimer != null;
+
+/// no pass due, as at a start
+@visibleForTesting
+void ownPassSoonResetForTest() {
+  _ownPassTimer?.cancel();
+  _ownPassTimer = null;
+}
 
 /// how long after the lists moved the chats' state is told
 const kOwnPassAfter = Duration(seconds: 3);

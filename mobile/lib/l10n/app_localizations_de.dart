@@ -4989,10 +4989,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get typingNow => 'Schreibt';
 
   @override
+  String get recordingVoiceNow => 'Nimmt Sprachnachricht auf';
+
+  @override
+  String get recordingVoiceShort => 'Nimmt auf';
+
+  @override
   String get settingsTypingIndicator => 'Tippanzeige';
 
   @override
-  String get settingsTypingIndicatorHint => 'Ihr seht beide, wenn die andere Person schreibt. Das geht direkt über Tor, nie über ein Relay.';
+  String get settingsTypingIndicatorHint => 'Ihr seht beide, wenn die andere Person schreibt oder eine Sprachnachricht aufnimmt. Das geht direkt über Tor, nie über ein Relay.';
 
   @override
   String get settingsTypingOnionOnly => 'Verfügbar auf Privat';
@@ -10866,6 +10872,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name ist jetzt in deinen Kontakten.';
   }
+
+  @override
+  String get linkedGroupAskSent => 'An dein Handy gesendet. Die Gruppe erscheint hier, sobald dein Handy sie erstellt hat.';
+
+  @override
+  String get linkedChangeAskSent => 'An dein Handy gesendet. Die Änderung erscheint hier, sobald dein Handy sie gemacht hat.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name ist jetzt in deinen Gruppen.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Entferne Leute auf deinem Handy.';
 
   @override
   String get tipsTitle => 'Kryfo unterstützen';

@@ -4987,10 +4987,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get typingNow => 'লিখছেন';
 
   @override
+  String get recordingVoiceNow => 'ভয়েস মেসেজ রেকর্ড করছেন';
+
+  @override
+  String get recordingVoiceShort => 'রেকর্ড করছেন';
+
+  @override
   String get settingsTypingIndicator => 'লেখার ইঙ্গিত';
 
   @override
-  String get settingsTypingIndicatorHint => 'অন্যজন লিখছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।';
+  String get settingsTypingIndicatorHint => 'অন্যজন লিখছেন বা ভয়েস মেসেজ রেকর্ড করছেন কিনা আপনারা দুজনেই দেখতে পান। এটি Tor দিয়ে সরাসরি তাঁদের কাছে যায়, কখনো রিলের মধ্য দিয়ে নয়।';
 
   @override
   String get settingsTypingOnionOnly => 'প্রাইভেটে পাওয়া যায়';
@@ -10863,6 +10869,20 @@ class AppLocalizationsBn extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name এখন আপনার কন্টাক্টে আছেন।';
   }
+
+  @override
+  String get linkedGroupAskSent => 'আপনার ফোনে পাঠানো হয়েছে। ফোন গ্রুপটি তৈরি করলে এটি এখানে দেখা যাবে।';
+
+  @override
+  String get linkedChangeAskSent => 'আপনার ফোনে পাঠানো হয়েছে। ফোন পরিবর্তনটি করলে এটি এখানে দেখা যাবে।';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name এখন আপনার গ্রুপগুলোতে আছে।';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'আপনার ফোন থেকে লোকজন সরান।';
 
   @override
   String get tipsTitle => 'Kryfo-কে সমর্থন করুন';

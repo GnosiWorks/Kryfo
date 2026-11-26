@@ -4955,10 +4955,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get typingNow => 'ရိုက်နေသည်';
 
   @override
+  String get recordingVoiceNow => 'အသံမက်ဆေ့ချ် ဖမ်းနေသည်';
+
+  @override
+  String get recordingVoiceShort => 'ဖမ်းနေသည်';
+
+  @override
   String get settingsTypingIndicator => 'ရိုက်နေကြောင်း ပြသခြင်း';
 
   @override
-  String get settingsTypingIndicatorHint => 'တစ်ဦး ရိုက်နေကြောင်း နှစ်ဦးစလုံး မြင်ရသည်။ ၎င်းသည် Tor ဖြင့် သူတို့ထံ တိုက်ရိုက်သွားပြီး ရီလေးမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
+  String get settingsTypingIndicatorHint => 'တစ်ဦး ရိုက်နေကြောင်း သို့မဟုတ် အသံမက်ဆေ့ချ် ဖမ်းနေကြောင်း နှစ်ဦးစလုံး မြင်ရသည်။ ၎င်းသည် Tor ဖြင့် သူတို့ထံ တိုက်ရိုက်သွားပြီး ရီလေးမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
 
   @override
   String get settingsTypingOnionOnly => 'သီးသန့်တွင် ရနိုင်သည်';
@@ -10806,6 +10812,20 @@ class AppLocalizationsMy extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name သည် ယခု သင့်အဆက်အသွယ်များထဲတွင် ရှိသည်။';
   }
+
+  @override
+  String get linkedGroupAskSent => 'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက အဖွဲ့ကို ဖန်တီးပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+
+  @override
+  String get linkedChangeAskSent => 'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက ပြောင်းလဲပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name သည် ယခု သင့်အဖွဲ့များထဲတွင် ရှိပြီ။';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'လူများကို သင့်ဖုန်းတွင် ဖယ်ရှားပါ။';
 
   @override
   String get tipsTitle => 'Kryfo ကို ပံ့ပိုးရန်';

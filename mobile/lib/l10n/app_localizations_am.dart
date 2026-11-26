@@ -4987,10 +4987,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get typingNow => 'እየጻፉ ነው';
 
   @override
+  String get recordingVoiceNow => 'የድምፅ መልእክት እየቀዱ ነው';
+
+  @override
+  String get recordingVoiceShort => 'እየቀዱ ነው';
+
+  @override
   String get settingsTypingIndicator => 'የመጻፍ አመልካች';
 
   @override
-  String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
+  String get settingsTypingIndicatorHint => 'ሌላው ሲጽፍ ወይም የድምፅ መልእክት ሲቀዳ ሁለታችሁም ታያላችሁ። በቀጥታ በTor ወደ እነሱ ይሄዳል፣ በአስተላላፊ በጭራሽ አያልፍም።';
 
   @override
   String get settingsTypingOnionOnly => 'በግላዊ ይገኛል';
@@ -10863,6 +10869,20 @@ class AppLocalizationsAm extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name አሁን በእውቂያዎችዎ ውስጥ ናቸው።';
   }
+
+  @override
+  String get linkedGroupAskSent => 'ወደ ስልክዎ ተልኳል። ስልኩ ሲፈጥረው ቡድኑ እዚህ ይታያል።';
+
+  @override
+  String get linkedChangeAskSent => 'ወደ ስልክዎ ተልኳል። ስልኩ ሲያደርገው ለውጡ እዚህ ይታያል።';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name አሁን በቡድኖችዎ ውስጥ ነው።';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'ሰዎችን በስልክዎ ላይ ያስወግዱ።';
 
   @override
   String get tipsTitle => 'Kryfoን ይደግፉ';

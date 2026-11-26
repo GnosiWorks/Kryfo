@@ -1165,7 +1165,7 @@ class _HomeHead extends StatelessWidget {
                     ),
                     child: TorHalo(label: true),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 10),
                   Row(mainAxisSize: MainAxisSize.min, children: buttons),
                 ],
               ),
@@ -2943,7 +2943,8 @@ class _GroupsHead extends StatelessWidget {
               icon: Icons.add_rounded,
               label: l10n.homeNew,
               color: HaloColors.amber,
-              onTap: linkedRole ? onPhone : onNewGroup,
+              // a linked device's phone makes groups for it, once it said so
+              onTap: () => groupsHere ? onNewGroup() : onPhone(),
             ),
           ],
         ),
@@ -4022,6 +4023,9 @@ class _Row extends StatelessWidget {
                                   : appState.typing.board.of(
                                       appState.typingKey(c.haloId),
                                     ),
+                              recording: appState.typing.board.recordingOf(
+                                appState.typingKey(c.haloId),
+                              ),
                               style: typingStyle(size: 12),
                               // a draft takes the last message's place
                               child: ValueListenableBuilder(

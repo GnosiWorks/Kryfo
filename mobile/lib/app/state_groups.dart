@@ -1149,6 +1149,8 @@ extension AppStateGroups on AppState {
   Future<List<Map<String, String>>> _buildParticipants(
     List<String> haloIds, {
     ({HaloDb db, String groupId})? invites,
+    // the database their keys are read from: the session's when none
+    HaloDb? from,
   }) async {
     Map<String, RosterInviteRow> held = const {};
     String? mine;
@@ -1172,7 +1174,9 @@ extension AppStateGroups on AppState {
           'ri': ?mine,
         });
       } else {
-        final c = await session.getContact(h);
+        final c = from != null
+            ? await from.getContact(h)
+            : await session.getContact(h);
         if (c != null) {
           final ri = held[h];
           out.add({
@@ -1187,10 +1191,14 @@ extension AppStateGroups on AppState {
     return out;
   }
 
+  /// [on]: the database it is made in, whatever session is open (a group
+  /// a linked device asked for is the everyday side's); the session's when
+  /// none
   Future<String> createGroupAndAnnounce(
     String name,
-    List<String> memberHaloIds,
-  ) async {
+    List<String> memberHaloIds, {
+    HaloDb? on,
+  }) async {
     // groups are made on the phone: a phone takes no group from a device
     if (linkedRole) throw const GroupOnPhone();
     // a group of only yourself is never made, whatever the screen let by
@@ -1200,22 +1208,27 @@ extension AppStateGroups on AppState {
     final groupId = newMsgUid();
     final full = [sessionId, ...memberHaloIds];
     if (full.length > AppState.kGroupMemberCap) throw const GroupFull();
-    await session.createGroup(
-      groupId,
-      name,
-      full,
-      isAdmin: true,
-      adminId: sessionId,
-    );
-    // a quiet session keeps it on this phone: nothing leaves
-    if (sessionQuiet) {
-      await refreshGroups();
-      return groupId;
+    if (on != null) {
+      await on.createGroup(groupId, name, full, isAdmin: true, adminId: myId);
+    } else {
+      await session.createGroup(
+        groupId,
+        name,
+        full,
+        isAdmin: true,
+        adminId: sessionId,
+      );
+      // a quiet session keeps it on this phone: nothing leaves
+      if (sessionQuiet) {
+        await refreshGroups();
+        return groupId;
+      }
     }
-    final d = _ownerOf(groupId);
+    final d = on ?? _ownerOf(groupId);
     final participants = await _buildParticipants(
       full,
       invites: (db: d, groupId: groupId),
+      from: on,
     );
     final gc = GroupControl(
       type: 'create',
@@ -1235,30 +1248,43 @@ extension AppStateGroups on AppState {
   // admin-only. adds members locally, sends 'add' to existing members
   // (with participants for the new ones), and sends a full 'create' to
   // each new member so they bootstrap the group.
+  ///
+  /// [on]: the database the group is in, whatever session is open; the
+  /// session's when none
   Future<void> addMembersToGroup(
     String groupId,
-    List<String> newHaloIds,
-  ) async {
+    List<String> newHaloIds, {
+    HaloDb? on,
+  }) async {
     if (linkedRole) throw const GroupOnPhone();
-    final group = await session.getGroup(groupId);
+    final group = on != null
+        ? await on.getGroup(groupId)
+        : await session.getGroup(groupId);
     if (group == null || groupEndOf(group) != null) return;
     if ((group['is_admin'] as int? ?? 0) != 1) return;
-    final existingMembers = await session.getGroupMembers(groupId);
+    final existingMembers = on != null
+        ? await on.getGroupMembers(groupId)
+        : await session.getGroupMembers(groupId);
     if (existingMembers.length + newHaloIds.length > AppState.kGroupMemberCap) {
       throw const GroupFull();
     }
     for (final h in newHaloIds) {
-      await session.addGroupMember(groupId, h);
+      if (on != null) {
+        await on.addGroupMember(groupId, h);
+      } else {
+        await session.addGroupMember(groupId, h);
+      }
     }
     // a quiet session keeps it on this phone: nothing leaves
-    if (sessionQuiet) {
+    if (on == null && sessionQuiet) {
       await refreshGroups();
       return;
     }
-    final d = _ownerOf(groupId);
+    final d = on ?? _ownerOf(groupId);
     final newParticipants = await _buildParticipants(
       newHaloIds,
       invites: (db: d, groupId: groupId),
+      from: on,
     );
     final addGc = GroupControl(
       type: 'add',
@@ -1266,10 +1292,11 @@ extension AppStateGroups on AppState {
       participants: newParticipants,
     );
     await _queueControl(groupId, addGc, to: existingMembers, on: d);
-    final allMembers = await session.getGroupMembers(groupId);
+    final allMembers = await d.getGroupMembers(groupId);
     final allParticipants = await _buildParticipants(
       allMembers,
       invites: (db: d, groupId: groupId),
+      from: on,
     );
     final createGc = GroupControl(
       type: 'create',
@@ -1355,15 +1382,27 @@ extension AppStateGroups on AppState {
     await refreshGroups();
   }
 
-  Future<void> renameGroupAndAnnounce(String groupId, String newName) async {
+  /// [on]: the database the group is in, whatever session is open; the
+  /// session's when none
+  Future<void> renameGroupAndAnnounce(
+    String groupId,
+    String newName, {
+    HaloDb? on,
+  }) async {
     if (linkedRole) throw const GroupOnPhone();
-    final group = await session.getGroup(groupId);
+    final group = on != null
+        ? await on.getGroup(groupId)
+        : await session.getGroup(groupId);
     if (group == null || groupEndOf(group) != null) return;
     if ((group['is_admin'] as int? ?? 0) != 1) return;
-    await session.renameGroup(groupId, newName);
+    if (on != null) {
+      await on.renameGroup(groupId, newName);
+    } else {
+      await session.renameGroup(groupId, newName);
+    }
     final gc = GroupControl(type: 'rename', name: newName);
     // a quiet session keeps it on this phone: nothing leaves
-    if (!sessionQuiet) await _queueControl(groupId, gc);
+    if (on != null || !sessionQuiet) await _queueControl(groupId, gc, on: on);
     await refreshGroups();
   }
 

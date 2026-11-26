@@ -9,10 +9,30 @@ import 'dart:math';
 import 'package:crypto/crypto.dart' show sha256;
 
 /// the kinds a device may ask: someone added, or whether its phone's list
-/// still names it (a start check that cannot tell otherwise)
+/// still names it (a start check that cannot tell otherwise), a group
+/// made, a group of mine renamed, people added to one. the phone makes
+/// each itself, on its own keys, and the group comes back as all do
 const kAskAdd = 'add';
 const kAskStill = 'still';
-const kOwnAskKinds = {kAskAdd, kAskStill};
+const kAskNewGroup = 'newgroup';
+const kAskGroupName = 'gname';
+const kAskGroupAdd = 'gadd';
+const kOwnAskKinds = {
+  kAskAdd,
+  kAskStill,
+  kAskNewGroup,
+  kAskGroupName,
+  kAskGroupAdd,
+};
+
+/// the asks about groups
+const kOwnGroupAsks = {kAskNewGroup, kAskGroupName, kAskGroupAdd};
+
+/// the longest group name an ask carries
+const kGroupAskNameMost = 200;
+
+/// the most people one group ask names
+const kGroupAskMembersMost = 64;
 
 /// the most a link or a name may be, in characters: a card with its keys
 /// is a few thousand
@@ -20,6 +40,21 @@ const kOwnAskTextMost = 8192;
 
 /// how long an ask stands: one its phone gets later does nothing
 const kOwnAskFor = Duration(days: 3);
+
+/// how long a new group's ask stands: a group the person asked for
+/// yesterday is still wanted, one from last week is not
+const kOwnGroupAskFor = Duration(days: 1);
+
+/// how long a rename or an add stands: a change made later than that may
+/// undo what the person did on the phone meanwhile
+const kOwnGroupChangeFor = Duration(minutes: 10);
+
+/// how long an ask of [kind] stands
+Duration ownAskLife(String kind) => switch (kind) {
+  kAskNewGroup => kOwnGroupAskFor,
+  kAskGroupName || kAskGroupAdd => kOwnGroupChangeFor,
+  _ => kOwnAskFor,
+};
 
 /// how far ahead of the phone's clock an ask may be made
 const kOwnAskAhead = Duration(minutes: 10);
@@ -44,7 +79,11 @@ const kAskOwn = 'own';
 const kAskNobody = 'nobody';
 const kAskRegistry = 'reg';
 const kAskOnPhone = 'phone';
+
+/// a group ask that would put more people in the group than it holds
+const kAskFull = 'full';
 const kOwnAskOutcomes = {
+  kAskFull,
   kAskOk,
   kAskHave,
   kAskSent,
@@ -101,11 +140,60 @@ OwnAsk? ownAskOf(Object? oq, String u) {
   return ownAskUid(ask) == u ? ask : null;
 }
 
-/// whether [a] still stands at [now]: made at most [kOwnAskFor] ago, and
-/// not ahead of this clock
+/// whether [a] still stands at [now]: made at most its kind's life ago
+/// (ownAskLife), and not ahead of this clock
 bool ownAskStands(OwnAsk a, int now) =>
     a.at <= now + kOwnAskAhead.inMilliseconds &&
-    now - a.at <= kOwnAskFor.inMilliseconds;
+    now - a.at <= ownAskLife(a.kind).inMilliseconds;
+
+/// a group ask's text: the group it is about (none for a new one), its
+/// name, the people
+String ownGroupAskText({String? group, String? name, List<String>? members}) =>
+    jsonEncode({'g': ?group, 'n': ?name?.trim(), 'm': ?members});
+
+/// what a group ask [a] asks: the group (null for a new one), the name and
+/// the people its kind carries. null for any other ask or shape
+({String? group, String? name, List<String>? members})? ownGroupAskOf(
+  OwnAsk a,
+) {
+  if (!kOwnGroupAsks.contains(a.kind)) return null;
+  final Object? j;
+  try {
+    j = jsonDecode(a.text);
+  } catch (_) {
+    return null;
+  }
+  if (j is! Map) return null;
+  final want = switch (a.kind) {
+    kAskNewGroup => const {'n', 'm'},
+    kAskGroupName => const {'g', 'n'},
+    _ => const {'g', 'm'},
+  };
+  if (j.length != want.length || !j.keys.every(want.contains)) return null;
+  final g = j['g'], n = j['n'], m = j['m'];
+  if (want.contains('g') && (g is! String || g.isEmpty || g.length > 128)) {
+    return null;
+  }
+  String? name;
+  if (want.contains('n')) {
+    if (n is! String) return null;
+    name = n.trim();
+    if (name.isEmpty || name.length > kGroupAskNameMost) return null;
+  }
+  List<String>? members;
+  if (want.contains('m')) {
+    if (m is! List || m.isEmpty || m.length > kGroupAskMembersMost) {
+      return null;
+    }
+    members = [];
+    for (final x in m) {
+      if (x is! String || x.isEmpty || x.length > 128) return null;
+      if (members.contains(x)) return null;
+      members.add(x);
+    }
+  }
+  return (group: g as String?, name: name, members: members);
+}
 
 /// the phone's word on an ask, as its op carries it: the ask's id, the
 /// outcome, and who it is about when the phone says. null for anything else

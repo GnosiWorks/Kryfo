@@ -5114,10 +5114,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get typingNow => 'يكتب';
 
   @override
+  String get recordingVoiceNow => 'يسجّل رسالة صوتية';
+
+  @override
+  String get recordingVoiceShort => 'يسجّل';
+
+  @override
   String get settingsTypingIndicator => 'مؤشر الكتابة';
 
   @override
-  String get settingsTypingIndicatorHint => 'يرى كلٌّ منكما متى يكتب الآخر. تصل الإشارة إليه مباشرةً عبر Tor، ولا تمرّ أبدًا عبر مُرحِّل.';
+  String get settingsTypingIndicatorHint => 'يرى كلٌّ منكما متى يكتب الآخر أو يسجّل رسالة صوتية. تصل الإشارة إليه مباشرةً عبر Tor، ولا تمرّ أبدًا عبر مُرحِّل.';
 
   @override
   String get settingsTypingOnionOnly => 'متاح في الخاص';
@@ -11091,6 +11097,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '⁨$name⁩ الآن ضمن جهات اتصالك.';
   }
+
+  @override
+  String get linkedGroupAskSent => 'أُرسل إلى هاتفك. ستظهر المجموعة هنا بعد أن ينشئها.';
+
+  @override
+  String get linkedChangeAskSent => 'أُرسل إلى هاتفك. سيظهر التغيير هنا بعد أن يجريه.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name ضمن مجموعاتك الآن.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'أزل الأشخاص من هاتفك.';
 
   @override
   String get tipsTitle => 'ادعم Kryfo';

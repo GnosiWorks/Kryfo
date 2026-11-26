@@ -8632,6 +8632,18 @@ abstract class AppLocalizations {
   /// **'Typing'**
   String get typingNow;
 
+  /// widgets/typing_mark.dart: under a contact's name and in their chat list row while they record a voice note, in place of Typing. a small mic before it, three dots after it. sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording voice message'**
+  String get recordingVoiceNow;
+
+  /// screens/chat_screen.dart: under a contact's name in the chat header while they record a voice note, where the long line does not fit. a small mic before it, three dots after it. one or two words, sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingVoiceShort;
+
   /// screens/settings_screen.dart: the typing indicator switch in privacy
   ///
   /// In en, this message translates to:
@@ -8641,7 +8653,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: under the typing indicator switch
   ///
   /// In en, this message translates to:
-  /// **'You both see when the other is typing. It goes straight to them over Tor, never through a relay.'**
+  /// **'You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.'**
   String get settingsTypingIndicatorHint;
 
   /// screens/settings_screen.dart: under the typing indicator switch, dimmed, while the route is relay or fast. same words as gettingMessagesHelperOnionOnly
@@ -18885,6 +18897,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} is in your contacts now.'**
   String linkedAskAdded(String name);
+
+  /// app/devices_ask_app.dart: on a linked computer, after New group: the ask went to the phone, which makes the group
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. The group shows up here once your phone makes it.'**
+  String get linkedGroupAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, after a rename or an add in a group: the ask went to the phone, which makes the change
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. The change shows up here once your phone makes it.'**
+  String get linkedChangeAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast once its phone made the group it was asked to make. name is the group's name
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your groups now.'**
+  String linkedGroupMade(String name);
+
+  /// screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Remove people on your phone.'**
+  String get linkedRemoveOnPhone;
 
   /// screens/tip_screen.dart: the play build support tab title and the section on me
   ///

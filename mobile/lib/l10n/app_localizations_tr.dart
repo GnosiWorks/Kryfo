@@ -4990,10 +4990,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get typingNow => 'Yazıyor';
 
   @override
+  String get recordingVoiceNow => 'Sesli mesaj kaydediyor';
+
+  @override
+  String get recordingVoiceShort => 'Kaydediyor';
+
+  @override
   String get settingsTypingIndicator => 'Yazıyor göstergesi';
 
   @override
-  String get settingsTypingIndicatorHint => 'Karşı taraf yazarken ikiniz de görürsünüz. Doğrudan Tor üzerinden ona gider, asla bir aktarıcıdan geçmez.';
+  String get settingsTypingIndicatorHint => 'Karşı taraf yazarken ya da sesli mesaj kaydederken ikiniz de görürsünüz. Doğrudan Tor üzerinden ona gider, asla bir aktarıcıdan geçmez.';
 
   @override
   String get settingsTypingOnionOnly => 'Özel’de kullanılabilir';
@@ -10857,6 +10863,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name artık kişilerinde.';
   }
+
+  @override
+  String get linkedGroupAskSent => 'Telefonuna gönderildi. Telefonun grubu oluşturunca burada görünür.';
+
+  @override
+  String get linkedChangeAskSent => 'Telefonuna gönderildi. Telefonun değişikliği yapınca burada görünür.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name artık gruplarında.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Kişileri telefonundan çıkar.';
 
   @override
   String get tipsTitle => 'Kryfo’yu destekle';

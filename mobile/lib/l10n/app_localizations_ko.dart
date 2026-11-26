@@ -4955,10 +4955,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get typingNow => '입력 중';
 
   @override
+  String get recordingVoiceNow => '음성 메시지 녹음 중';
+
+  @override
+  String get recordingVoiceShort => '녹음 중';
+
+  @override
   String get settingsTypingIndicator => '입력 중 표시';
 
   @override
-  String get settingsTypingIndicatorHint => '상대가 입력 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
+  String get settingsTypingIndicatorHint => '상대가 입력하거나 음성 메시지를 녹음 중일 때 서로 볼 수 있어요. 릴레이를 거치지 않고 Tor로 상대에게 바로 가요.';
 
   @override
   String get settingsTypingOnionOnly => '비공개에서 쓸 수 있어요';
@@ -10805,6 +10811,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String linkedAskAdded(String name) {
     return '$name님이 이제 연락처에 있어요.';
   }
+
+  @override
+  String get linkedGroupAskSent => '휴대폰으로 보냈어요. 휴대폰에서 그룹을 만들면 여기에도 표시돼요.';
+
+  @override
+  String get linkedChangeAskSent => '휴대폰으로 보냈어요. 휴대폰에서 변경하면 여기에도 표시돼요.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name 그룹이 만들어졌어요.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => '사람 내보내기는 휴대폰에서 하세요.';
 
   @override
   String get tipsTitle => 'Kryfo 후원';

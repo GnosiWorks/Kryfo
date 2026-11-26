@@ -25,6 +25,7 @@ import 'package:kryfo/main.dart'
     show
         wallKey,
         linkedRoleForTest,
+        phoneGroupsForTest,
         GroupPreview,
         HaloDb,
         appState,
@@ -542,6 +543,26 @@ void main() {
       expect(find.text(l10n.groupInfoEndGroup), findsOneWidget);
       expect(find.text(l10n.linkedDoOnPhone), findsNothing);
       expect(_switch(t).onChanged, isNotNull);
+      await _close(t);
+    });
+
+    testWidgets('on a linked device whose phone makes groups for it, rename '
+        'and add show, and the line says removing is the phone\'s', (t) async {
+      _use(t, _mine());
+      appState.contacts = [_contact(_anna, nick: 'Anna'), _contact(_bo)];
+      linkedRoleForTest = true;
+      phoneGroupsForTest = true;
+      addTearDown(() {
+        linkedRoleForTest = false;
+        phoneGroupsForTest = false;
+      });
+      await t.pumpWidget(app(const GroupInfoScreen(groupId: _group)));
+      await _settle(t);
+      expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
+      expect(find.text(l10n.commonAdd), findsOneWidget);
+      expect(find.text(l10n.groupInfoEndGroup), findsNothing);
+      expect(find.text(l10n.linkedRemoveOnPhone), findsOneWidget);
+      expect(_switch(t).onChanged, isNull);
       await _close(t);
     });
 

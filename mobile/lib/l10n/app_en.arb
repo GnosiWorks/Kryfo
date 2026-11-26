@@ -6631,11 +6631,19 @@
   "@typingNow": {
     "description": "screens/chat_screen.dart and home_screen.dart: under a contact's name and in their chat list row while they type, three dots follow it. one word, sentence case"
   },
+  "recordingVoiceNow": "Recording voice message",
+  "@recordingVoiceNow": {
+    "description": "widgets/typing_mark.dart: under a contact's name and in their chat list row while they record a voice note, in place of Typing. a small mic before it, three dots after it. sentence case"
+  },
+  "recordingVoiceShort": "Recording",
+  "@recordingVoiceShort": {
+    "description": "screens/chat_screen.dart: under a contact's name in the chat header while they record a voice note, where the long line does not fit. a small mic before it, three dots after it. one or two words, sentence case"
+  },
   "settingsTypingIndicator": "Typing indicator",
   "@settingsTypingIndicator": {
     "description": "screens/settings_screen.dart: the typing indicator switch in privacy"
   },
-  "settingsTypingIndicatorHint": "You both see when the other is typing. It goes straight to them over Tor, never through a relay.",
+  "settingsTypingIndicatorHint": "You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.",
   "@settingsTypingIndicatorHint": {
     "description": "screens/settings_screen.dart: under the typing indicator switch"
   },
@@ -14752,6 +14760,27 @@
         "type": "String"
       }
     }
+  },
+  "linkedGroupAskSent": "Sent to your phone. The group shows up here once your phone makes it.",
+  "@linkedGroupAskSent": {
+    "description": "app/devices_ask_app.dart: on a linked computer, after New group: the ask went to the phone, which makes the group"
+  },
+  "linkedChangeAskSent": "Sent to your phone. The change shows up here once your phone makes it.",
+  "@linkedChangeAskSent": {
+    "description": "app/devices_ask_app.dart: on a linked computer, after a rename or an add in a group: the ask went to the phone, which makes the change"
+  },
+  "linkedGroupMade": "{name} is in your groups now.",
+  "@linkedGroupMade": {
+    "description": "app/devices_ask_app.dart: on a linked computer, a toast once its phone made the group it was asked to make. name is the group's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRemoveOnPhone": "Remove people on your phone.",
+  "@linkedRemoveOnPhone": {
+    "description": "screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone"
   },
   "tipsTitle": "Support Kryfo",
   "@tipsTitle": {
