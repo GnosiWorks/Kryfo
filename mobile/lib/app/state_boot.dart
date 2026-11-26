@@ -338,6 +338,7 @@ extension AppStateBoot on AppState {
       if (linkedDevicesOn) await _ownMediaLost();
     }());
     _deliveryMode = await loadDeliveryMode();
+    unawaited(_tellCover());
     // drafts an older version wrote down for a restart, into their rows
     await restoreKeptDrafts(live).catchError((Object e) {
       dlog('drafts: not restored (${e.runtimeType})');

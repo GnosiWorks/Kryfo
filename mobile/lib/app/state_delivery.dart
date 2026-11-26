@@ -9,6 +9,15 @@ const kDeskKickAway = Duration(minutes: 1);
 // when the window last left the front
 DateTime? _leftFrontAt;
 
+// what the engine was last told of cover traffic
+bool? _coverTold;
+
+@visibleForTesting
+void Function(bool on) engineCoverSet = (on) => engine.coverSet(on);
+
+@visibleForTesting
+void coverToldResetForTest() => _coverTold = null;
+
 extension AppStateDelivery on AppState {
   void _beat() {
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -407,8 +416,36 @@ extension AppStateDelivery on AppState {
       _scheduleSleep();
     }
     _startHeartbeat();
+    unawaited(_tellCover());
     notifyListeners();
   }
+
+  // the engine hears whether cover may run, on a change only
+  Future<void> _tellCover() async {
+    var left = false;
+    try {
+      left = await helper.forgetsLeft();
+    } catch (e) {
+      // not known: as if some were left
+      left = true;
+    }
+    final on = coverWanted(
+      mode: _deliveryMode,
+      linked: linkedRole,
+      forgetsLeft: left,
+    );
+    if (on == _coverTold) return;
+    _coverTold = on;
+    try {
+      engineCoverSet(on);
+    } catch (e) {
+      // an engine without it, as in tests
+      dlog('cover: not told (${e.runtimeType})');
+    }
+  }
+
+  @visibleForTesting
+  Future<void> tellCoverForTest() => _tellCover();
 
   bool get helperRelaySaidNo => _relaySaidNo;
 
@@ -648,6 +685,8 @@ extension AppStateDelivery on AppState {
     if (more && _inFront) {
       _helperSoon(Duration(seconds: 60 + Random().nextInt(180)));
     }
+    // the last forget gone: cover may start
+    unawaited(_tellCover());
     return n;
   }
 

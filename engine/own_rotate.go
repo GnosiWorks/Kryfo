@@ -585,3 +585,16 @@ func rotVisitAt(u *rotUnit) time.Time {
 	defer rot.Unlock()
 	return u.visitAt
 }
+
+// whether addr's unit is live in this run, for the cover's targets: a
+// rotated unit reads twelve hours again at each visit
+func rotAddrLive(addr string) bool {
+	rot.Lock()
+	defer rot.Unlock()
+	lane, ok := rot.byAddr[addr]
+	if !ok {
+		return false
+	}
+	u := rot.units[lane]
+	return u != nil && u.run == rot.run && u.placed > 0
+}

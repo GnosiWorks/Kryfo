@@ -1576,6 +1576,11 @@ func nostrPublishMulti(ctx context.Context, lane string, ev nostr.Event) (ok int
 // route ends, is left out
 func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-chan struct{}) (ok int) {
 	all := relaysInUse(ctx)
+	// a dummy goes to our stores' entries alone: no backup, no top-up
+	dummy := coverOf(ctx)
+	if dummy {
+		all = ownRelays(relaysWhenSet(ctx))
+	}
 
 	// our relay's entries are never left out: it carries the traffic and the
 	// tor watchdog already covers it going away.
@@ -1638,7 +1643,7 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 					if len(missed) == 0 && (took || !routeGone(routeC)) {
 						forgetSeal(ev.ID.Hex())
 					}
-					if !routeGone(routeC) {
+					if !routeGone(routeC) && !dummy {
 						for _, st := range missed {
 							topupAdd(st, lane, ev)
 						}
@@ -1747,6 +1752,17 @@ func nostrSubscribeRunner(ctx context.Context, tag string, c convPair, rcvPk str
 	hidden := hiddenOf(ctx)
 	if !hidden {
 		ctx = shareOn(ctx, identGroup(c.ident))
+	}
+	// the main identity's contacts are the cover's targets: never a hidden
+	// chat, a device pair or another identity
+	if !hidden && c.ident == mainIdent && c.dev == nil {
+		// the relays' runners outlive this call: the address is a target
+		// until its context ends
+		coverJoin(rcvPk)
+		go func() {
+			<-ctx.Done()
+			coverLeave(rcvPk)
+		}()
 	}
 	nostrSubscribeRunnerAt(ctx, c.listenLaneAs(rcvPk, hidden), tag, rcvPk, c.unwrapStamped)
 }
@@ -1995,6 +2011,13 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 			return unwrapped{c, at}, err
 		})
 		content, sent := o.content, o.sent
+		if errors.Is(err, errCoverWrap) {
+			// a dummy of this phone's: kept as any message is, and the app
+			// never hears of it
+			markHandedOver([]inboxDone{{set: seen, id: ev.ID, at: ev.CreatedAt, resave: saveAll}})
+			coverFetched()
+			return true, true
+		}
 		if err != nil {
 			log.Printf("nostr: unwrap dropped one: %v", err)
 			seen.notOpened(ev.ID)
@@ -2005,6 +2028,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 		lastEvRecv = time.Now().Unix()
 		lastEvMu.Unlock()
 		noteRecv()
+		coverHeard(rcvPk, len(ev.Content))
 		if live != nil {
 			liveHeard(rcvPk, time.Now().Unix())
 		}

@@ -890,6 +890,18 @@ class HaloEngine {
     }
   }
 
+  // light cover traffic may run (cover_traffic.dart)
+  late final IdentFnDart _coverSet = _lib.lookupFunction<IdentFn, IdentFnDart>(
+    'HaloCoverSet',
+  );
+  void coverSet(bool on) {
+    try {
+      engineTake(_coverSet(on ? 1 : 0));
+    } catch (e) {
+      dlog('engine: cover not set (${e.runtimeType})');
+    }
+  }
+
   // linked devices: device-pair args ("x/their/my") on or off in the
   // engine. off refuses every one, as today
   late final IdentFnDart _devicePairsOn = _lib

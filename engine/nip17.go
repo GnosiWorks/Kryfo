@@ -147,7 +147,7 @@ func nip17UnwrapAsStamped(me xid, peer [32]byte, gw nostr2.Event) (string, nostr
 		return "", 0, err
 	}
 	if rumor.PubKey != wantSnd {
-		return "", 0, fmt.Errorf("seal not from expected peer")
+		return "", 0, coverOrRefuse(me, rumor.PubKey)
 	}
 	return rumor.Content, rumor.CreatedAt, nil
 }

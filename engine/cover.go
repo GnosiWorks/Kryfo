@@ -1,0 +1,565 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package main
+
+// light cover traffic. while the phone is already connected, now and then a
+// dummy wrap goes to one of its own receive addresses: an existing contact's
+// mailbox, on the everyday send lane, to our stores, as a message from that
+// contact would land there. the phone's own runner fetches it, sees its
+// seal is the cover key's, and keeps it as seen like any message. the relay
+// keeps it its two weeks, as any wrap. dart never sees one.
+//
+// what it is built against and why each rule is there, in short:
+//   - private only, and only with our stores alone in the list: on fast the
+//     relay sees one ip read and write the address, and public relays in
+//     the list would have to take the dummy too and read it back each sweep
+//   - always-on only, and the app says so (HaloCoverSet): a dummy to an
+//     address still registered for knocks would wake the phone
+//   - a memoryless draw, its own random source, no look at traffic. a draw
+//     that comes due across a sleep is dropped, so no dummy rides the burst
+//     of a wake with the pings
+//   - only from free room: no waiter in the publish line, places and tor
+//     streams to spare, never two at once. a closed gate drops the dummy
+//   - the three text sizes, weighted by what this phone's mailboxes got
+//   - live units only: a rotated one reads twelve hours again each visit
+
+import "C"
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"errors"
+	"log"
+	"math"
+	mrand "math/rand/v2"
+	"sync"
+	"time"
+
+	"fiatjaf.com/nostr"
+	"github.com/mailru/easyjson"
+	nostr2 "github.com/nbd-wtf/go-nostr"
+	"github.com/nbd-wtf/go-nostr/nip44"
+)
+
+// what the unwrap says of a wrap sealed by this identity's cover key
+var errCoverWrap = errors.New("cover")
+
+const coverInfo = "kryfo-cover-v1"
+
+// vars for the tests
+var (
+	// the mean gap between dummies while every gate is open
+	coverMean = 30 * time.Minute
+	// a draw this late by the wall clock came across a sleep: dropped
+	coverLate = 3 * time.Second
+	// bytes on the wire in any 24 hours, by coverCost
+	coverDayMost = int64(2 << 20)
+	coverDay     = 24 * time.Hour
+	// publish places left free for real sends
+	coverPubRoom = 8
+	// the strict variant (COVER-064 decision 1): only while an everyday
+	// publish socket is open already, so never a new circuit. off: dummies
+	// would follow real sends only
+	coverWarmOnly = false
+	// the clock, a seam for the tests
+	coverNow = time.Now
+)
+
+// the plain message lengths of the three text sizes (wire_pad.dart: seal
+// sizes 847, 2767 and 10447 as signal's wire), which wrap to 3949, 8729
+// and 27841 bytes. the slice sizes are never drawn
+var coverLens = [3]int{1200, 3760, 14000}
+
+var cover struct {
+	sync.Mutex
+	// the app's word: always-on, nothing registered for knocks
+	on bool
+	// the main identity's addresses listened on, by runners on each
+	addrs map[string]int
+	// text-size wraps that reached those addresses this run, per size
+	sizes [3]float64
+	// the wrap content length of each size, measured once
+	contentLen [3]int
+	// what went out in the last coverDay: when and its cost
+	spent []coverSpend
+	// a dummy on its way
+	busy bool
+	// counters, for the log line and the tests
+	sent, dropped, fetched int
+	drops                  map[string]int
+	looping                bool
+	wake                   chan struct{}
+	rnd                    *mrand.Rand
+	// when the counters were last logged
+	loggedAt time.Time
+}
+
+type coverSpend struct {
+	at   time.Time
+	cost int64
+}
+
+// the gates that dropped dummies, for the tests
+var coverDropHook func(why string)
+
+// the cover key of an identity: from its private key alone, so only this
+// phone (and a restore of it) knows it. cached by public key
+var (
+	coverKeysMu sync.Mutex
+	coverKeys   = map[[32]byte][2]string{}
+)
+
+func coverKeyOf(me xid) (sk, pk string, err error) {
+	coverKeysMu.Lock()
+	defer coverKeysMu.Unlock()
+	if k, ok := coverKeys[me.pub]; ok {
+		return k[0], k[1], nil
+	}
+	for ctr := 0; ctr < 4; ctr++ {
+		seed := nostrHkdf(me.priv[:], me.pub[:], []byte(coverInfo+":"+string(rune('0'+ctr))), 32)
+		sk = hex.EncodeToString(seed)
+		if pk, err = nostr2.GetPublicKey(sk); err == nil {
+			coverKeys[me.pub] = [2]string{sk, pk}
+			return sk, pk, nil
+		}
+	}
+	return "", "", errors.New("cover key derive failed")
+}
+
+// a rumor whose seal is not the peer's: errCoverWrap when it is this
+// identity's cover key, else the usual refusal
+func coverOrRefuse(me xid, sealPk string) error {
+	if _, pk, err := coverKeyOf(me); err == nil && sealPk == pk && !coverSeeOff {
+		return errCoverWrap
+	}
+	return errors.New("seal not from expected peer")
+}
+
+// the tests' switch: dummies not recognised (COVERSEE_OFF)
+var coverSeeOff = false
+
+// a dummy for rcvPk, sealed with me's cover key, as long as a real message
+// of size [size] (0-2). no id goes in nostrSentIDs: the runner must fetch it
+func coverWrap(me xid, rcvPk string, size int) (nostr2.Event, error) {
+	sk, pk, err := coverKeyOf(me)
+	if err != nil {
+		return nostr2.Event{}, err
+	}
+	rumor := nostr2.Event{
+		Kind:      14,
+		CreatedAt: nostr2.Now(),
+		PubKey:    pk,
+		Content:   coverFill(coverLens[size]),
+		Tags:      nostr2.Tags{{"p", rcvPk}},
+	}
+	ck, err := nip44.GenerateConversationKey(rcvPk, sk)
+	if err != nil {
+		return nostr2.Event{}, err
+	}
+	exp := wrapExpiry(time.Now())
+	gw, err := giftWrapKept(rumor, rcvPk,
+		func(pt string) (string, error) { return nip44.Encrypt(pt, ck) },
+		func(e *nostr2.Event) error { return e.Sign(sk) },
+		func(e *nostr2.Event) { e.Tags = append(e.Tags, nostr2.Tag{"expiration", exp}) },
+	)
+	// nothing tops a dummy up: its seal is not kept
+	forgetSeal(gw.ID)
+	return gw, err
+}
+
+// n characters of base64's alphabet, random: json keeps them as they are,
+// as it does signal's wire
+func coverFill(n int) string {
+	const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	b := make([]byte, n)
+	rand.Read(b)
+	for i := range b {
+		b[i] = abc[int(b[i])&63]
+	}
+	return string(b)
+}
+
+// the app's word. on: always-on delivery and no knock registration left.
+// the engine checks the route itself at every draw
+//
+//export HaloCoverSet
+func HaloCoverSet(on C.int) *C.char {
+	coverSet(on != 0)
+	return C.CString("ok")
+}
+
+func coverSet(on bool) {
+	cover.Lock()
+	defer cover.Unlock()
+	coverInitLocked()
+	cover.on = on
+	if on && !cover.looping {
+		cover.looping = true
+		go coverLoop()
+	}
+	close(cover.wake)
+	cover.wake = make(chan struct{})
+}
+
+func coverInitLocked() {
+	if cover.addrs == nil {
+		cover.addrs = map[string]int{}
+		cover.drops = map[string]int{}
+		cover.wake = make(chan struct{})
+		var seed [32]byte
+		rand.Read(seed[:])
+		cover.rnd = mrand.New(mrand.NewChaCha8(seed))
+	}
+}
+
+// a runner of the main identity's contact address rcvPk began, or ended
+func coverJoin(rcvPk string) {
+	cover.Lock()
+	defer cover.Unlock()
+	coverInitLocked()
+	cover.addrs[rcvPk]++
+}
+
+func coverLeave(rcvPk string) {
+	cover.Lock()
+	defer cover.Unlock()
+	if cover.addrs[rcvPk]--; cover.addrs[rcvPk] <= 0 {
+		delete(cover.addrs, rcvPk)
+	}
+}
+
+// a real wrap reached rcvPk: counted by its size when it is one of the
+// text sizes on a contact's address
+func coverHeard(rcvPk string, content int) {
+	cover.Lock()
+	defer cover.Unlock()
+	if cover.addrs[rcvPk] == 0 {
+		return
+	}
+	for i, n := range coverContentLensLocked() {
+		if n == content {
+			cover.sizes[i]++
+			if cover.sizes[0]+cover.sizes[1]+cover.sizes[2] > 512 {
+				for j := range cover.sizes {
+					cover.sizes[j] /= 2
+				}
+			}
+			return
+		}
+	}
+}
+
+// a dummy came back and was kept
+func coverFetched() {
+	cover.Lock()
+	cover.fetched++
+	cover.Unlock()
+}
+
+// the wrap content length of each text size: what a real one has
+func coverContentLensLocked() [3]int {
+	if cover.contentLen[0] != 0 {
+		return cover.contentLen
+	}
+	var me xid
+	rand.Read(me.priv[:])
+	me, _ = xidFromPrivHex(hex.EncodeToString(me.priv[:]))
+	_, pk, err := coverKeyOf(me)
+	if err != nil {
+		return cover.contentLen
+	}
+	for i := range coverLens {
+		gw, err := coverWrap(me, pk, i)
+		if err != nil {
+			return [3]int{}
+		}
+		cover.contentLen[i] = len(gw.Content)
+	}
+	coverKeysMu.Lock()
+	delete(coverKeys, me.pub)
+	coverKeysMu.Unlock()
+	return cover.contentLen
+}
+
+// the size of the next dummy, by the weights heard. none heard: the smallest
+func coverSizeLocked() int {
+	w := cover.sizes
+	total := w[0] + w[1] + w[2]
+	if total <= 0 {
+		return 0
+	}
+	x := cover.rnd.Float64() * total
+	for i := range w {
+		if x < w[i] {
+			return i
+		}
+		x -= w[i]
+	}
+	return 0
+}
+
+// the next gap: exponential, mean coverMean
+func coverGapLocked() time.Duration {
+	u := cover.rnd.Float64()
+	if u >= 1 {
+		u = math.Nextafter(1, 0)
+	}
+	return time.Duration(-math.Log(1-u) * float64(coverMean))
+}
+
+func coverLoop() {
+	for {
+		cover.Lock()
+		if !cover.on {
+			cover.looping = false
+			cover.Unlock()
+			return
+		}
+		gap := coverGapLocked()
+		wake := cover.wake
+		cover.Unlock()
+		// due by the wall clock: go's own stops while the phone sleeps
+		due := coverNow().Round(0).Add(gap)
+		t := time.NewTimer(gap)
+		select {
+		case <-t.C:
+		case <-wake:
+			// switched: a fresh draw from now (memoryless, nothing lost)
+			t.Stop()
+			continue
+		}
+		if coverNow().Round(0).Sub(due) > coverLate {
+			coverDrop("late")
+		} else {
+			coverFire()
+		}
+		coverLogHourly()
+	}
+}
+
+// the counters once an hour at most, no address in them
+func coverLogHourly() {
+	cover.Lock()
+	defer cover.Unlock()
+	now := coverNow()
+	if now.Sub(cover.loggedAt) < time.Hour {
+		return
+	}
+	cover.loggedAt = now
+	log.Printf("nostr: cover sent %d, fetched back %d, dropped %d %v, %d bytes in the day",
+		cover.sent, cover.fetched, cover.dropped, cover.drops, coverSpentLocked(now))
+}
+
+func coverDrop(why string) {
+	cover.Lock()
+	cover.dropped++
+	cover.drops[why]++
+	cover.Unlock()
+	if h := coverDropHook; h != nil {
+		h(why)
+	}
+}
+
+// why a dummy may not go now, "" when it may
+func coverGate() string {
+	cover.Lock()
+	on, busy := cover.on, cover.busy
+	cover.Unlock()
+	switch {
+	case !on:
+		return "off"
+	case busy:
+		return "busy"
+	case !modeNeedsTor():
+		return "route"
+	case isLinked(mainIdent):
+		return "linked"
+	case !coverOwnList():
+		return "public"
+	case !torCarriesNow() || torIsPaused() || !routeOK():
+		return "offline"
+	case firstStoreDown() || backupsOn():
+		return "backups"
+	case sendHeld.Load() || engineHeld.Load():
+		return "held"
+	case !torStreamsSpare():
+		return "streams"
+	case !coverPubSpare():
+		return "line"
+	}
+	return ""
+}
+
+// every relay in the list is one of our stores' entries
+func coverOwnList() bool {
+	nostrMu.Lock()
+	urls := nostrRelays
+	nostrMu.Unlock()
+	return len(urls) > 0 && len(ownRelays(urls)) == len(urls)
+}
+
+// tor streams past the share kept for our relays and sends
+func torStreamsSpare() bool { return streamRoomForOthers() }
+
+// no waiter in the publish line and coverPubRoom places free. warm only:
+// an everyday socket open already
+func coverPubSpare() bool {
+	pubMu.Lock()
+	defer pubMu.Unlock()
+	if len(pubWaiters) > 0 || len(pubSocks)+pubReserved+coverPubRoom > pubCap {
+		return false
+	}
+	if !coverWarmOnly {
+		return true
+	}
+	for k, s := range pubSocks {
+		if k.lane == laneEveryday && s.r != nil {
+			return true
+		}
+	}
+	return false
+}
+
+// what a dummy of wrap length n costs on the wire, about: each entry's
+// publish and its websocket's upgrade, and one push back per store
+func coverCost(n, entries, stores int) int64 {
+	return int64((n+90)*(entries+stores)*104/100 + 600*entries)
+}
+
+// the bytes spent in the window ending now
+func coverSpentLocked(now time.Time) int64 {
+	keep := cover.spent[:0]
+	var sum int64
+	for _, s := range cover.spent {
+		if now.Sub(s.at) < coverDay {
+			keep = append(keep, s)
+			sum += s.cost
+		}
+	}
+	cover.spent = keep
+	return sum
+}
+
+// a live unit's address of the main identity, at random, "" for none
+func coverTargetLocked() string {
+	var live []string
+	for a := range cover.addrs {
+		if rotAddrLive(a) {
+			live = append(live, a)
+		}
+	}
+	if len(live) == 0 {
+		return ""
+	}
+	// the map's order is not random enough to stand for a draw
+	return live[cover.rnd.IntN(len(live))]
+}
+
+// one draw came due: a dummy, if every gate is open
+func coverFire() {
+	if why := coverGate(); why != "" {
+		coverDrop(why)
+		return
+	}
+	me, err := identityOf(mainIdent)
+	if err != nil {
+		coverDrop("ident")
+		return
+	}
+	nostrMu.Lock()
+	urls := nostrRelays
+	nostrMu.Unlock()
+	entries, stores := len(ownRelays(urls)), len(storesIn(urls))
+	cover.Lock()
+	target := coverTargetLocked()
+	size := coverSizeLocked()
+	now := coverNow()
+	spent := coverSpentLocked(now)
+	if target == "" {
+		cover.Unlock()
+		coverDrop("target")
+		return
+	}
+	cover.busy = true
+	cover.Unlock()
+	done := func() {
+		cover.Lock()
+		cover.busy = false
+		cover.Unlock()
+	}
+	gw, err := coverWrap(me, target, size)
+	if err != nil {
+		done()
+		coverDrop("wrap")
+		return
+	}
+	cost := coverCost(len(gw.String()), entries, stores)
+	if spent+cost > coverDayMost {
+		done()
+		coverDrop("budget")
+		return
+	}
+	var ev nostr.Event
+	if err := easyjson.Unmarshal([]byte(gw.String()), &ev); err != nil {
+		done()
+		coverDrop("wrap")
+		return
+	}
+	cover.Lock()
+	cover.spent = append(cover.spent, coverSpend{now, cost})
+	cover.sent++
+	cover.Unlock()
+	go func() {
+		defer done()
+		ctx, cancel := context.WithTimeout(asCover(context.Background()), publishWait)
+		defer cancel()
+		if nostrPublishOn(ctx, laneEveryday, ev, routeEnded()) == 0 {
+			log.Printf("nostr: a cover wrap went nowhere")
+		}
+	}()
+}
+
+// a dummy's publish: our stores' entries only, never a backup, a top-up or
+// the public relays
+type coverKey struct{}
+
+func asCover(ctx context.Context) context.Context { return context.WithValue(ctx, coverKey{}, true) }
+
+func coverOf(ctx context.Context) bool {
+	c, _ := ctx.Value(coverKey{}).(bool)
+	return c
+}
+
+// the counters, for the tests and the hourly line
+func coverCounts() (sent, dropped, fetched int, drops map[string]int) {
+	cover.Lock()
+	defer cover.Unlock()
+	d := map[string]int{}
+	for k, v := range cover.drops {
+		d[k] = v
+	}
+	return cover.sent, cover.dropped, cover.fetched, d
+}
+
+// for the tests: everything as at a start
+func coverReset() {
+	cover.Lock()
+	if cover.wake != nil {
+		close(cover.wake)
+	}
+	cover.on = false
+	cover.addrs, cover.drops, cover.wake = nil, nil, nil
+	cover.sizes = [3]float64{}
+	cover.spent = nil
+	cover.busy = false
+	cover.sent, cover.dropped, cover.fetched = 0, 0, 0
+	coverInitLocked()
+	cover.Unlock()
+}
+
+// whether one stays on its way, for the tests
+var coverBusyNow = func() bool {
+	cover.Lock()
+	defer cover.Unlock()
+	return cover.busy
+}
