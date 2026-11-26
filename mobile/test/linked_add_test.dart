@@ -11,6 +11,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart' hide LockState;
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,6 +27,7 @@ import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/main.dart'
     show
         AppState,
+        appState,
         HaloDb,
         HaloEngine,
         RemoteAdd,
@@ -38,6 +40,14 @@ import 'package:kryfo/main.dart'
         kOwnAsksHeldMeta,
         kOwnAsksMeta,
         kOwnPhoneAsksMeta,
+        kOwnPhoneGroupsMeta,
+        groupsHere,
+        phoneGroups,
+        phoneGroupsForTest,
+        AppStateGroups,
+        groupAskBeforeWrite,
+        groupAsksCappedForTest,
+        kOwnNewGroupsADay,
         linkCheckResetForTest,
         linkedRoleForTest,
         ownApplyForTest,
@@ -56,6 +66,9 @@ import 'package:kryfo/main.dart'
         AppStateOutbox,
         AppStateRoute;
 import 'package:kryfo/restore_undo.dart' show takenTables;
+import 'package:kryfo/screens/home_screen.dart' show ContactPreview;
+import 'package:kryfo/screens/new_group_screen.dart';
+import 'package:kryfo/theme.dart' show buildHaloTheme;
 import 'package:kryfo/rooms.dart' show RoomLink;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
@@ -173,6 +186,7 @@ void main() {
   late _Rows db;
   late AppState app;
   late _Told told;
+  late ArrivalIo io;
   // what the door was asked to add
   final doors = <String>[];
   // what the door answers with
@@ -208,6 +222,7 @@ void main() {
     linkedRoleForTest = false;
     linkCheckResetForTest();
     phoneAddsForTest = false;
+    phoneGroupsForTest = false;
     s = SqliteMem.open(path: p.join(docs.path, 'halo.db'))!;
     await appSchemaOn(s);
     await takenTables(s);
@@ -220,10 +235,25 @@ void main() {
       }
     });
     db = _Rows(s);
-    final router = VaultRouter(ArrivalStore(), ArrivalSeal());
+    // one contact and one group of mine hidden in a vault
+    final store = ArrivalStore();
+    await store.putHidden(
+      'hid',
+      kHiddenPeer,
+      peerCard(const RouterCard('hid', '', 'x-hid', backPaired: true)),
+      1,
+    );
+    await store.putHidden(
+      'hg',
+      kHiddenGroup,
+      groupCard([const RouterCard('hid', '', 'x-hid', backPaired: true)]),
+      1,
+    );
+    final router = VaultRouter(store, ArrivalSeal());
     await router.load();
     useDatabasesForTest(db, Session(db));
-    app = AppState(io: ArrivalIo(), router: router)
+    io = ArrivalIo();
+    app = AppState(io: io, router: router)
       ..myId = 'me'
       ..sendModeForTest = 'fast';
     told = _Told();
@@ -252,6 +282,9 @@ void main() {
     linkedRoleForTest = false;
     linkCheckResetForTest();
     phoneAddsForTest = false;
+    phoneGroupsForTest = false;
+    groupAskBeforeWrite = null;
+    groupAsksCappedForTest = true;
     lockState.inVault = false;
     askClock = () => DateTime.now().millisecondsSinceEpoch;
     askDoor = (raw, out, a) => handleHaloUriAdded(raw, remote: out, app: a);
@@ -596,6 +629,352 @@ void main() {
     }, skip: skip);
   });
 
+  // a contact of the phone's, shared with its devices
+  Future<void> contact(String id, {int blocked = 0}) => s.insert('contacts', {
+    'halo_id': id,
+    'onion': '$id.onion',
+    'xpub': 'ab' * 32,
+    'first_seen': 1,
+    'last_seen': 1,
+    'accepted': 1,
+    'blocked': blocked,
+    'ident': 0,
+  });
+
+  OwnAsk groupAsk(
+    int n,
+    String kind, {
+    String? group,
+    String? name,
+    List<String>? members,
+    int? at,
+  }) => (
+    id: _id(n),
+    kind: kind,
+    text: ownGroupAskText(group: group, name: name, members: members),
+    at: at ?? now,
+  );
+
+  Future<List<String>> ctlTo(String groupId) async => [
+    for (final r in await s.query(
+      'group_ctl_out',
+      where: 'group_id = ?',
+      whereArgs: [groupId],
+      orderBy: 'member',
+    ))
+      r['member'] as String,
+  ];
+
+  group('my phone, for a group', () {
+    setUp(() async {
+      if (skip != null) return;
+      await contact('wren');
+      await contact('robin');
+    });
+
+    test('makes the group a listed computer asks for, as its own, and '
+        'tells every device of it before the word', () async {
+      await ownPassForTest();
+      told.ops.clear();
+      final a = groupAsk(
+        1,
+        kAskNewGroup,
+        name: 'Night shift',
+        members: ['wren', 'robin'],
+      );
+      expect(await take(a), isTrue);
+      final g = (await s.query('groups')).single;
+      final id = g['group_id'] as String;
+      expect(g['name'], 'Night shift');
+      expect(g['is_admin'], 1);
+      expect(g['admin_id'], 'me');
+      expect(
+        (await s.query(
+          'group_members',
+          where: 'group_id = ?',
+          whereArgs: [id],
+        )).map((r) => r['halo_id']).toSet(),
+        {'me', 'wren', 'robin'},
+      );
+      // the members get the create from the phone's own lanes
+      expect(await ctlTo(id), ['robin', 'wren']);
+      // every device gets the group, then the one that asked the word
+      final kinds = [for (final (k, _, _) in told.ops) k];
+      expect(kinds, ['group', 'asked']);
+      expect(told.ops.first.$3, isNull);
+      // as the phone holds it: me among the members, mine to run
+      final op = told.ops.first.$2;
+      expect((op['m'] as List).toSet(), {'me', 'wren', 'robin'});
+      expect((op['r'] as Map)['is_admin'], 1);
+      expect((op['r'] as Map)['admin_id'], 'me');
+      expect(told.said.single, (a.id, kAskOk, id, _desk));
+      // the same ask again makes nothing more
+      expect(await take(a), isTrue);
+      expect(await s.query('groups'), hasLength(1));
+    }, skip: skip);
+
+    test('makes no group with someone it does not hold, someone blocked, '
+        'or itself, and says it is the phone\'s', () async {
+      await contact('jay', blocked: 1);
+      for (final (i, m) in [
+        ['wren', 'stranger'],
+        ['wren', 'jay'],
+        ['me'],
+      ].indexed) {
+        final a = groupAsk(10 + i, kAskNewGroup, name: 'x', members: m);
+        await take(a);
+        expect(told.said.last, (a.id, kAskOnPhone, null, _desk), reason: '$m');
+      }
+      expect(await s.query('groups'), isEmpty);
+    }, skip: skip);
+
+    test('a group too big is answered as full', () async {
+      final many = [for (var i = 0; i < 50; i++) 'p$i'];
+      for (final m in many) {
+        await contact(m);
+      }
+      final a = groupAsk(20, kAskNewGroup, name: 'x', members: many);
+      await take(a);
+      expect(told.said.last, (a.id, kAskFull, null, _desk));
+      expect(await s.query('groups'), isEmpty);
+    }, skip: skip);
+
+    test('a new group asked while the phone was off for most of a day is '
+        'made; one older than a day is not', () async {
+      final late = groupAsk(
+        30,
+        kAskNewGroup,
+        name: 'Late',
+        members: ['wren'],
+        at: now - const Duration(hours: 23).inMilliseconds,
+      );
+      final old = groupAsk(
+        31,
+        kAskNewGroup,
+        name: 'Old',
+        members: ['wren'],
+        at: now - const Duration(days: 1).inMilliseconds - 1,
+      );
+      expect(await take(late), isTrue);
+      expect(await take(old), isFalse);
+      expect([for (final r in await s.query('groups')) r['name']], ['Late']);
+      expect(told.said.last, (old.id, kAskOnPhone, null, _desk));
+    }, skip: skip);
+
+    test('renames and adds to a group of mine for ten minutes, never one '
+        'it is not the admin of', () async {
+      final id = await app.createGroupAndAnnounce('Day', ['wren']);
+      final r = groupAsk(40, kAskGroupName, group: id, name: 'Night');
+      expect(await take(r), isTrue);
+      expect((await s.query('groups')).single['name'], 'Night');
+      expect(told.said.last, (r.id, kAskOk, id, _desk));
+      final add = groupAsk(41, kAskGroupAdd, group: id, members: ['robin']);
+      expect(await take(add), isTrue);
+      expect(
+        await s.query('group_members', where: "halo_id = 'robin'"),
+        hasLength(1),
+      );
+      // older than ten minutes: nothing changes
+      final late = groupAsk(
+        42,
+        kAskGroupName,
+        group: id,
+        name: 'Late',
+        at: now - kOwnGroupChangeFor.inMilliseconds - 1,
+      );
+      expect(await take(late), isFalse);
+      expect((await s.query('groups')).single['name'], 'Night');
+      // with the block on, an add could pause it: that is the phone's
+      await s.update('groups', {'shots_on': 1});
+      await contact('jay');
+      final shots = groupAsk(44, kAskGroupAdd, group: id, members: ['jay']);
+      await take(shots);
+      expect(told.said.last, (shots.id, kAskOnPhone, null, _desk));
+      expect(await s.query('group_members', where: "halo_id = 'jay'"), isEmpty);
+      await s.update('groups', {'shots_on': 0});
+      // a group someone else runs is theirs
+      await s.update('groups', {'is_admin': 0, 'admin_id': 'wren'});
+      final theirs = groupAsk(43, kAskGroupName, group: id, name: 'Mine');
+      await take(theirs);
+      expect(told.said.last, (theirs.id, kAskOnPhone, null, _desk));
+      expect((await s.query('groups')).single['name'], 'Night');
+    }, skip: skip);
+
+    test('a group asked while a vault is open waits, and is made once it '
+        'closes', () async {
+      lockState.inVault = true;
+      final a = groupAsk(50, kAskNewGroup, name: 'Held', members: ['wren']);
+      expect(await take(a), isTrue);
+      expect(await s.query('groups'), isEmpty);
+      expect(told.said, isEmpty);
+      expect((await meta(kOwnAsksHeldMeta))[a.id]['k'], kAskNewGroup);
+      lockState.inVault = false;
+      await ownAsksHeldGoForTest();
+      expect([for (final r in await s.query('groups')) r['name']], ['Held']);
+      expect(told.said.single.$2, kAskOk);
+    }, skip: skip);
+
+    test('never with a contact or about a group hidden in a vault, a room '
+        'or an ended group', () async {
+      await contact('hid');
+      final mine = await app.createGroupAndAnnounce('Day', ['wren']);
+      await s.insert('groups', {
+        'group_id': 'hg',
+        'name': 'Hidden',
+        'created_at': 1,
+        'is_admin': 1,
+        'admin_id': 'me',
+      });
+      final room = await app.createGroupAndAnnounce('Room', ['wren']);
+      await s.update(
+        'groups',
+        {'room_priv': 'rp', 'room_pub': 'rk'},
+        where: 'group_id = ?',
+        whereArgs: [room],
+      );
+      final ended = await app.createGroupAndAnnounce('Ended', ['wren']);
+      await s.update(
+        'groups',
+        {'ended_at': 5, 'ended_by': 'me'},
+        where: 'group_id = ?',
+        whereArgs: [ended],
+      );
+      for (final (i, a) in [
+        groupAsk(60, kAskNewGroup, name: 'x', members: ['wren', 'hid']),
+        groupAsk(61, kAskGroupAdd, group: mine, members: ['hid']),
+        groupAsk(62, kAskGroupName, group: 'hg', name: 'x'),
+        groupAsk(63, kAskGroupName, group: room, name: 'x'),
+        groupAsk(64, kAskGroupAdd, group: room, members: ['robin']),
+        groupAsk(65, kAskGroupName, group: ended, name: 'x'),
+      ].indexed) {
+        await take(a);
+        expect(told.said.last, (a.id, kAskOnPhone, null, _desk), reason: '$i');
+      }
+      expect(
+        [for (final r in await s.query('groups', orderBy: 'name')) r['name']],
+        ['Day', 'Ended', 'Hidden', 'Room'],
+      );
+      expect(
+        await s.query('group_members', where: "halo_id IN ('hid', 'robin')"),
+        isEmpty,
+      );
+    }, skip: skip);
+
+    test('a decoy or a vault opened while an ask runs, right before it '
+        'writes, makes nothing', () async {
+      groupAskBeforeWrite = () => lockState.inVault = true;
+      final a = groupAsk(70, kAskNewGroup, name: 'x', members: ['wren']);
+      await take(a);
+      expect(await s.query('groups'), isEmpty);
+      expect(told.said.last, (a.id, kAskOnPhone, null, _desk));
+    }, skip: skip);
+
+    test('writes to the everyday database whatever session is open', () async {
+      final other = SqliteMem.open(path: p.join(docs.path, 'other.db'))!;
+      addTearDown(other.close);
+      await appSchemaOn(other);
+      useDatabasesForTest(db, Session(_Rows(other)));
+      final a = groupAsk(71, kAskNewGroup, name: 'Mine', members: ['wren']);
+      await take(a);
+      expect([for (final r in await s.query('groups')) r['name']], ['Mine']);
+      expect(await other.query('groups'), isEmpty);
+      final id = told.said.last.$3!;
+      final r = groupAsk(72, kAskGroupName, group: id, name: 'Ours');
+      await take(r);
+      expect((await s.query('groups')).single['name'], 'Ours');
+      final add = groupAsk(73, kAskGroupAdd, group: id, members: ['robin']);
+      await take(add);
+      expect(
+        await s.query('group_members', where: "halo_id = 'robin'"),
+        hasLength(1),
+      );
+      expect(await other.query('group_members'), isEmpty);
+    }, skip: skip);
+
+    test(
+      'three new groups a day for each computer: the fourth is the '
+      'phone\'s, another computer has its own day, and the day passes',
+      () async {
+        final made = <String>[];
+        for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
+          final a = groupAsk(
+            90 + i,
+            kAskNewGroup,
+            name: 'c$i',
+            members: ['wren'],
+          );
+          await take(a);
+          made.add(told.said.last.$2);
+        }
+        expect(made, [
+          for (var i = 0; i < kOwnNewGroupsADay; i++) kAskOk,
+          kAskOnPhone,
+        ]);
+        expect(await s.query('groups'), hasLength(kOwnNewGroupsADay));
+        // renames and adds are not counted here
+        final id = (await s.query('groups')).first['group_id'] as String;
+        await take(groupAsk(95, kAskGroupName, group: id, name: 'r'));
+        expect(told.said.last.$2, kAskOk);
+        final lap = groupAsk(99, kAskNewGroup, name: 'l', members: ['wren']);
+        await take(lap, from: _lap);
+        expect(told.said.last.$2, kAskOk);
+        now += const Duration(days: 1).inMilliseconds + 1;
+        final next = groupAsk(100, kAskNewGroup, name: 'n', members: ['wren']);
+        await take(next);
+        expect(told.said.last.$2, kAskOk);
+        // off, nothing is counted
+        groupAsksCappedForTest = false;
+        for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
+          await take(
+            groupAsk(110 + i, kAskNewGroup, name: 'o$i', members: ['wren']),
+          );
+          expect(told.said.last.$2, kAskOk);
+        }
+      },
+      skip: skip,
+    );
+
+    test('a group a computer had made says so on the phone: a line in the '
+        'group and a notification, by the computer\'s name once it has '
+        'one', () async {
+      final a = groupAsk(120, kAskNewGroup, name: 'Night', members: ['wren']);
+      await take(a);
+      final id = told.said.last.$3!;
+      expect(await app.groupMadeFrom(id), l10n.groupMadeFromComputer);
+      expect(io.rang, contains('group:$id'));
+      expect(io.shown.last, ('Night', l10n.groupMadeFromComputer));
+      // the line goes once the person closed it
+      await app.dropGroupMadeFrom(id);
+      expect(await app.groupMadeFrom(id), isNull);
+      // a computer the person named
+      await s.insert('own_devices', {
+        'uid': 'u-desk',
+        'name': 'Studio',
+        'kind': 'computer',
+        'linked_at': 1,
+        'notice': 0,
+      });
+      await s.insert('own_device_keys', {
+        'uid': 'u-desk',
+        'ident': 0,
+        'dev_id': _desk.id,
+        'key': _desk.key,
+        'reg': _desk.reg,
+      });
+      await take(groupAsk(121, kAskNewGroup, name: 'Day', members: ['wren']));
+      final named = told.said.last.$3!;
+      expect(await app.groupMadeFrom(named), l10n.groupMadeFromNamed('Studio'));
+      expect(io.shown.last, ('Day', l10n.groupMadeFromNamed('Studio')));
+      // a rename or an add rings nothing and adds no line
+      final rung = io.rang.length;
+      await take(groupAsk(122, kAskGroupName, group: named, name: 'Days'));
+      expect(io.rang, hasLength(rung));
+      // a group made on the phone itself has no line
+      final own = await app.createGroupAndAnnounce('Mine', ['wren']);
+      expect(await app.groupMadeFrom(own), isNull);
+    }, skip: skip);
+  });
+
   group('a linked computer', () {
     setUp(() {
       if (skip != null) return;
@@ -775,6 +1154,8 @@ void main() {
         kAskNobody: l10n.handleNobodyHasClaimed('@wren'),
         kAskRegistry: l10n.handleRegistryFailed,
         kAskOnPhone: l10n.linkedDoOnPhone,
+        // a group's word, said of an add, is the phone's
+        kAskFull: l10n.linkedDoOnPhone,
       };
       expect(lines.keys.toSet(), kOwnAskOutcomes);
       for (final e in lines.entries) {
@@ -835,4 +1216,220 @@ void main() {
     expect(await app.askPhoneToAdd('@wren'), l10n.linkedDoOnPhone);
     expect(told.asks, isEmpty);
   }, skip: skip);
+
+  group('a linked computer, for a group', () {
+    setUp(() {
+      if (skip != null) return;
+      linkedRoleForTest = true;
+      phoneGroupsForTest = true;
+    });
+
+    Future<bool> word(Map<String, dynamic> a) =>
+        ownApplyForTest.op(0, null, 'asked', a);
+
+    test('asks its phone to make the group and makes nothing here; the '
+        'phone\'s word says it is made', () async {
+      expect(
+        await app.askPhoneForGroup(
+          kAskNewGroup,
+          name: ' Night shift ',
+          members: ['wren', 'robin'],
+        ),
+        l10n.linkedGroupAskSent,
+      );
+      final a = told.asks.single;
+      expect(a.kind, kAskNewGroup);
+      final g = ownGroupAskOf(a)!;
+      expect(g.group, isNull);
+      expect(g.name, 'Night shift');
+      expect(g.members, ['wren', 'robin']);
+      expect(await s.query('groups'), isEmpty);
+      // the same again is on its way already
+      expect(
+        await app.askPhoneForGroup(
+          kAskNewGroup,
+          name: 'Night shift',
+          members: ['wren', 'robin'],
+        ),
+        l10n.linkedGroupAskSent,
+      );
+      expect(told.asks, hasLength(1));
+      expect(await word({'a': a.id, 'x': kAskOk, 'h': 'g1'}), isTrue);
+      expect(said, [l10n.linkedGroupMade('Night shift')]);
+      expect(await meta(kOwnAsksMeta), isEmpty);
+    }, skip: skip);
+
+    test('says why when the phone made none', () async {
+      for (final (x, line) in [
+        (kAskFull, l10n.appGroupHoldsUpTo(AppState.kGroupMemberCap)),
+        (kAskOnPhone, l10n.linkedDoOnPhone),
+      ]) {
+        said.clear();
+        await app.askPhoneForGroup(
+          kAskNewGroup,
+          name: 'x $x',
+          members: ['wren'],
+        );
+        await word({'a': told.asks.last.id, 'x': x});
+        expect(said, [line]);
+      }
+    }, skip: skip);
+
+    test('a rename or an add is said as sent, and its yes says nothing '
+        'more: it shows in the group', () async {
+      expect(
+        await app.askPhoneForGroup(kAskGroupName, group: 'g1', name: 'Night'),
+        l10n.linkedChangeAskSent,
+      );
+      expect(
+        await app.askPhoneForGroup(
+          kAskGroupAdd,
+          group: 'g1',
+          members: ['robin'],
+        ),
+        l10n.linkedChangeAskSent,
+      );
+      expect(
+        [for (final a in told.asks) a.kind],
+        [kAskGroupName, kAskGroupAdd],
+      );
+      for (final a in told.asks) {
+        await word({'a': a.id, 'x': kAskOk, 'h': 'g1'});
+      }
+      expect(said, isEmpty);
+    }, skip: skip);
+
+    test('a rename past its ten minutes is asked again, and the phone\'s '
+        'late no on the old one is still said', () async {
+      await app.askPhoneForGroup(kAskGroupName, group: 'g1', name: 'Night');
+      final old = told.asks.single;
+      now += kOwnGroupChangeFor.inMilliseconds + 1;
+      expect(
+        await app.askPhoneForGroup(kAskGroupName, group: 'g1', name: 'Night'),
+        l10n.linkedChangeAskSent,
+      );
+      expect(told.asks, hasLength(2));
+      expect(await word({'a': old.id, 'x': kAskOnPhone}), isTrue);
+      expect(said, [l10n.linkedDoOnPhone]);
+    }, skip: skip);
+
+    test('an older phone gets no ask: the computer says it is the '
+        'phone\'s, until the phone says it makes groups', () async {
+      phoneGroupsForTest = false;
+      expect(groupsHere, isFalse);
+      expect(
+        await app.askPhoneForGroup(kAskNewGroup, name: 'x', members: ['wren']),
+        l10n.linkedGroupOnPhone,
+      );
+      expect(
+        await app.askPhoneForGroup(kAskGroupName, group: 'g1', name: 'x'),
+        l10n.linkedDoOnPhone,
+      );
+      expect(told.asks, isEmpty);
+      expect(await meta(kOwnAsksMeta), isEmpty);
+      // the phone's profile turns it on, and an older profile off
+      await ownApplyForTest.op(0, null, 'profile', {
+        'h': 'me',
+        'aq': true,
+        'ag': true,
+      });
+      expect(phoneGroups.value, isTrue);
+      expect(groupsHere, isTrue);
+      expect(await devMeta(s, kOwnPhoneGroupsMeta), '1');
+      await ownApplyForTest.op(0, null, 'profile', {'h': 'me', 'aq': true});
+      expect(phoneGroups.value, isFalse);
+    }, skip: skip);
+
+    test('too many people, or none, never leave it', () async {
+      final many = [for (var i = 0; i < 50; i++) 'p$i'];
+      expect(
+        await app.askPhoneForGroup(kAskNewGroup, name: 'x', members: many),
+        l10n.appGroupHoldsUpTo(AppState.kGroupMemberCap),
+      );
+      expect(
+        await app.askPhoneForGroup(kAskNewGroup, name: 'x', members: ['me']),
+        l10n.linkedGroupOnPhone,
+      );
+      expect(
+        await app.askPhoneForGroup(kAskNewGroup, name: '  ', members: ['w']),
+        l10n.linkedGroupOnPhone,
+      );
+      expect(told.asks, isEmpty);
+    }, skip: skip);
+  });
+
+  group('a linked computer\'s new group screen', () {
+    late List<ContactPreview> was;
+    setUp(() {
+      if (skip != null) return;
+      linkedRoleForTest = true;
+      phoneGroupsForTest = true;
+      was = appState.contacts;
+      appState.contacts = [ContactPreview(haloId: 'wren', avatarSeed: 'w')];
+    });
+    tearDown(() {
+      if (skip != null) return;
+      appState.contacts = was;
+    });
+
+    Future<void> open(WidgetTester t) async {
+      await t.pumpWidget(
+        MaterialApp(
+          theme: buildHaloTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (c) => Scaffold(
+              body: TextButton(
+                onPressed: () => openNewGroup(c, onAdd: () async {}),
+                child: const Text('go'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.text('go'));
+      await t.pumpAndSettle();
+    }
+
+    Future<void> fillAndCreate(WidgetTester t) async {
+      await t.enterText(find.byType(TextField).first, 'Night shift');
+      await t.tap(find.text('wren'));
+      await t.pump();
+      await t.tap(find.text(l10n.newGroupCreate));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+    }
+
+    testWidgets('create asks the phone, says so and closes', (t) async {
+      await open(t);
+      expect(find.byType(NewGroupScreen), findsOneWidget);
+      await fillAndCreate(t);
+      expect(told.asks.single.kind, kAskNewGroup);
+      expect(ownGroupAskOf(told.asks.single)?.members, ['wren']);
+      expect(find.text(l10n.linkedGroupAskSent), findsOneWidget);
+      await t.pumpAndSettle(const Duration(seconds: 5));
+      expect(find.byType(NewGroupScreen), findsNothing);
+      // nothing was made here
+      expect(await s.query('groups'), isEmpty);
+    }, skip: skip != null);
+
+    testWidgets('an ask that cannot leave keeps the screen and says '
+        'why', (t) async {
+      told.mayAsk = false;
+      await open(t);
+      await fillAndCreate(t);
+      expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
+      await t.pumpAndSettle(const Duration(seconds: 5));
+      expect(find.byType(NewGroupScreen), findsOneWidget);
+    }, skip: skip != null);
+
+    testWidgets('an older phone: no screen, one line', (t) async {
+      phoneGroupsForTest = false;
+      await open(t);
+      expect(find.byType(NewGroupScreen), findsNothing);
+      expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
+      await t.pumpAndSettle(const Duration(seconds: 5));
+    }, skip: skip != null);
+  });
 }

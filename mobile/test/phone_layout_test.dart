@@ -300,7 +300,7 @@ void main() {
     await devClose(t);
   });
 
-  testWidgets('at 100% the id stays beside the buttons', (t) async {
+  testWidgets('at 100% the id has its own line under the buttons', (t) async {
     _prefs();
     lockState.openForTest();
     await t.runAsync(() => devWorld(chats: [(_peer, 3, false)]));
@@ -308,7 +308,7 @@ void main() {
     await _settle(t);
     final id = t.getRect(find.text('neon-tiger-saturn'));
     final gear = t.getRect(find.byIcon(Icons.settings_outlined));
-    expect(id.top, lessThan(gear.bottom));
+    expect(id.top, greaterThanOrEqualTo(gear.bottom));
     await devClose(t);
   });
 

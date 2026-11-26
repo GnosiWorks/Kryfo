@@ -39,6 +39,8 @@ Install Kryfo only from these four places:
 
 Copies on other sites, such as APK mirrors, are not ours, even when they look the same.
 
+**Updates without a store:** [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://kryfo.app/download) watches kryfo.app/download and installs each new version. Pick the arm64-v8a APK (armeabi-v7a on older phones). Android takes an update only with the same signing key.
+
 Windows and Linux (beta) are on the releases page and on kryfo.app. The Windows installer is not signed yet, so SmartScreen warns before it runs. The Linux build needs glibc 2.38 or newer: Ubuntu 24.04 or newer, Debian 13, Fedora 39 or newer.
 
 New contacts need 0.6 or newer on both phones. Chats with people still on 0.5.3 keep working; ask them to update before you add each other.

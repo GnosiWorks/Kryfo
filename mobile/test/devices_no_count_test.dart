@@ -26,6 +26,9 @@ const _owner = {
   'lib/screens/link_check_screen.dart',
   // the notice card, shown only to the owner, never on a contact's page
   'lib/screens/home_screen.dart',
+  // what a computer of mine asked the phone for, and the "made from your
+  // computer" line it leaves: on my own phone only, never sent to members
+  'lib/app/devices_ask_app.dart',
 };
 
 // the one devices message with a number: days left, about your own device

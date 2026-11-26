@@ -29,8 +29,8 @@ void main() {
     final sites = {
       'lib/handle_claim.dart': 3,
       'lib/gifs/gif_source.dart': 2,
-      'lib/app/links.dart': 1,
-      'lib/screens/search_screen.dart': 1,
+      'lib/app/links.dart': 3,
+      'lib/screens/search_screen.dart': 0,
     };
     for (final MapEntry(key: f, value: n) in sites.entries) {
       final src = File(f).readAsStringSync();
@@ -51,7 +51,7 @@ void main() {
     String src(String f) => File(f).readAsStringSync();
     expect(src('lib/app/links.dart'), contains('engine.decoyTorGetJson'));
     expect(
-      src('lib/screens/search_screen.dart'),
+      src('lib/app/links.dart'),
       contains('engine.decoyTorPost(url, body)'),
     );
     final claim = src('lib/handle_claim.dart');

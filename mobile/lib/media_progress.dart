@@ -287,11 +287,35 @@ void incomingMediaDone(String chatKey) {
   if (incomingMediaProgress.remove(chatKey) != null) _bump();
 }
 
+// a video being made smaller before it goes (video_shrink.dart), 0 to 1
+final Map<String, double> _shrinking = {};
+
+/// [msgUid]'s video is [v] of the way through being made smaller; null
+/// when it is done
+void mediaShrinkSet(String msgUid, double? v) {
+  if (v == null ? _shrinking.remove(msgUid) == null : _shrinking[msgUid] == v) {
+    return;
+  }
+  if (v != null) _shrinking[msgUid] = v;
+  _bump();
+}
+
+String? _shrinkText(Iterable<String> uids) {
+  for (final u in uids) {
+    final v = _shrinking[u];
+    if (v != null) return '${l10n.mediaProgressPreparingNow} · ${percent(v)}';
+  }
+  return null;
+}
+
 /// what a send's bubble says beside its pill: connecting while it waits for
-/// the connection, preparing before a byte goes, then "42%". null: nothing
+/// the connection, "Preparing · 42%" while a video is made smaller,
+/// preparing before a byte goes, then "42%". null: nothing
 @visibleForTesting
 String? sendProgressText(String msgUid, {List<String>? album}) {
   if (mediaWaitingNet.contains(msgUid)) return l10n.bridgesConnectingDots;
+  final shrink = _shrinkText([msgUid, ...?album]);
+  if (shrink != null) return shrink;
   if (album != null) {
     return album.any(mediaWaitingNet.contains)
         ? l10n.bridgesConnectingDots

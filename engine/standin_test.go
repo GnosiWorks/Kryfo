@@ -512,6 +512,9 @@ type socksStandIn struct {
 	refuse atomic.Bool
 	// the streams it dropped so
 	refused atomic.Int32
+	// streams asked for and not yet answered, now and at most: what waits
+	// on tor's circuits
+	waiting, waitingMost atomic.Int32
 }
 
 // one direction of a circuit: bytes queue behind each other at its rate
@@ -619,6 +622,19 @@ func (s *socksStandIn) serve(c net.Conn) {
 		return
 	}
 	target := net.JoinHostPort(host, strconv.Itoa(int(binary.BigEndian.Uint16(p))))
+	for w := s.waiting.Add(1); ; {
+		if m := s.waitingMost.Load(); w <= m || s.waitingMost.CompareAndSwap(m, w) {
+			break
+		}
+	}
+	answered := false
+	answer := func() {
+		if !answered {
+			answered = true
+			s.waiting.Add(-1)
+		}
+	}
+	defer answer()
 	s.mu.Lock()
 	if to, ok := s.route[host]; ok {
 		target = to
@@ -647,6 +663,7 @@ func (s *socksStandIn) serve(c net.Conn) {
 	if delay > 0 {
 		time.Sleep(delay)
 	}
+	answer()
 	c.Write([]byte{5, 0, 0, 1, 0, 0, 0, 0, 0, 0})
 	done := make(chan struct{}, 2)
 	if lag == 0 && rate == 0 {

@@ -24,7 +24,7 @@ import '../widgets/sealed_picture.dart';
 import '../widgets/photo_shape.dart';
 import 'forward_sheet.dart';
 import '../picked.dart';
-import '../picture_convert.dart' show photoLaneBytes;
+import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../album.dart';
 import '../widgets/file_stack.dart';
 import '../widgets/preview_bleed.dart' show BubbleWidth;
@@ -40,6 +40,8 @@ import '../widgets/album_grid.dart';
 import '../widgets/album_viewer.dart';
 import 'media_send_screen.dart';
 import '../sent_name.dart';
+import '../photo_quality.dart' show loadPhotoQuality;
+import '../video_shrink.dart' show shrinkVideo;
 import '../widgets/press_scale.dart';
 import '../widgets/confirm_sheet.dart';
 import '../widgets/pins.dart';
@@ -47,7 +49,7 @@ import '../widgets/owned_text.dart';
 import '../widgets/video_bubble.dart';
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
-import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../file_drop.dart' show dropDayDone, dropNeedsTor, dropTryLater;
 import '../file_kind.dart'
     show
         FileShape,
@@ -130,6 +132,7 @@ import '../main.dart'
         kAdminGone,
         themeRevision,
         AppStateOutbox,
+        AppStateAsks,
         AppStateOldPeers,
         kOldPeerWait,
         AppStateMessages,
@@ -661,6 +664,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // its admin was taken off this phone ("this isn't them"): no change to
   // the group reaches it any more
   bool _adminGone = false;
+  // on the phone: a linked computer had it made. the line says so until
+  // the person closes it
+  String? _madeFrom;
   // members on an older Kryfo whom no session here reaches: they get
   // nothing from this phone until they update
   List<String> _needUpdate = const [];
@@ -1414,6 +1420,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       final reach = await session.groupFileReach(widget.groupId);
       await _readWaits(_unsentOut(rows));
       final needUpdate = await appState.groupWaitsForUpdate(widget.groupId);
+      final madeFrom = await appState.groupMadeFrom(widget.groupId);
       // local nickname is the display source of truth. fall back to the 3-word
       // id when we have no nickname for that member.
       final nickById = <String, String>{};
@@ -1457,6 +1464,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _joiningAt = joining;
         _isAdmin = ((g['is_admin'] as int?) ?? 0) == 1;
         _adminGone = g['admin_id'] == kAdminGone && g['room_pub'] == null;
+        _madeFrom = madeFrom;
         _needUpdate = needUpdate;
         _end = groupEndOf(g);
         _shots = GroupShots.ofRow(g, quiet: sessionQuiet);
@@ -2851,7 +2859,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       spoilers: spoilers,
       to: _groupName,
       start: start,
-      pickGallery: galleryPicksForSheet,
+      pickGallery: () => galleryPicksForSheet(quiet: !onDesktop),
       pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () =>
@@ -2878,12 +2886,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           HaloColors.green,
           _newPoll,
         ),
-        SendShortcut(
-          (c) => Icon(Icons.gif_box_outlined, color: c),
-          l10n.groupChatGifFromPhoneShown,
-          HaloColors.violet,
-          _pickGroupGif,
-        ),
       ],
     );
     if (r == null) return;
@@ -2909,7 +2911,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           );
           try {
             if (items.isEmpty || !mounted) break;
-            await _sendPicked(MediaSendResult(items: items, caption: caption));
+            await _sendPicked(
+              MediaSendResult(
+                items: items,
+                caption: caption,
+                quality: r.quality,
+              ),
+            );
           } finally {
             await shredPickedImages([for (final m in items) ?m.video]);
           }
@@ -3071,13 +3079,27 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
     _scrollToEnd();
     final ready = <(_GMsg, _GReady)>[];
+    // the size the sheet picked for this send, the setting otherwise
+    final quality = r.quality ?? await loadPhotoQuality();
     for (final (k, go) in plan.indexed) {
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
+      // smaller first, at the photos' size choice (video_shrink.dart)
+      final shrunk = v == null
+          ? null
+          : await shrinkVideo(v.path, quality, uid: m.msgUid);
+      final small = shrunk?.path;
+      // stopped on its bubble while it was made smaller: it does not go
+      if (shrunk?.stopped ?? false) continue;
       final one = v != null
-          ? await _readyGroupFile(v.path, madeVideoName(v.name), uid: m.msgUid)
+          ? await _readyGroupFile(
+              small ?? v.path,
+              madeVideoName(small != null ? 'v.mp4' : v.name),
+              uid: m.msgUid,
+            )
           : await _readyGroupPhoto(go.item.photo!, uid: m.msgUid);
+      if (small != null) await shredFile(small);
       if (one != null) ready.add((m, one));
     }
     if (!mounted) {
@@ -3134,7 +3156,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final data = path == null ? null : await File(path).readAsBytes();
     await shredPicked([res]);
     if (data == null) return;
-    if (data.length > 8 * 1024 * 1024) {
+    if (data.length > kGifMostBytes) {
       if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
       return;
     }
@@ -3162,6 +3184,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final bytes = await photoLaneBytes(raw);
     if (bytes == null) {
       if (mounted) showHaloToast(context, l10n.cameraCouldNotStripThat);
+      return null;
+    }
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(bytes) == PictureKind.gif && bytes.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
       return null;
     }
     // ended while it was picked: nothing is written
@@ -3946,6 +3974,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     if (dropTryLater(result)) showHaloToast(context, l10n.fileServerTryLater);
     if (dropDayDone(result)) showHaloToast(context, l10n.fileDayLimit);
+    if (dropNeedsTor(result)) showHaloToast(context, l10n.fileNeedsTor);
     // re-find the on-screen object; a reload may have replaced m.
     final live = _liveMsg(uid) ?? m;
     setState(() {
@@ -6162,6 +6191,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                     ? _AdminGoneLine(
                         // a linked device leaves on its phone (GroupOnPhone)
                         onLeave: linkedRole ? null : _leaveAdminGone,
+                      )
+                    : const SizedBox(width: double.infinity, height: 0),
+              ),
+              // a linked computer had this phone make it
+              EaseSize(
+                child: _madeFrom != null && _end == null
+                    ? _MadeFromLine(
+                        key: const ValueKey('made-from'),
+                        line: _madeFrom!,
+                        onClose: () {
+                          setState(() => _madeFrom = null);
+                          unawaited(appState.dropGroupMadeFrom(widget.groupId));
+                        },
                       )
                     : const SizedBox(width: double.infinity, height: 0),
               ),
@@ -8956,6 +8998,66 @@ class _MissingPhoto extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: HaloType.mono(size: 11, color: HaloColors.text),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// the line in a group a linked computer had this phone make, and a way to
+// close it
+class _MadeFromLine extends StatelessWidget {
+  final String line;
+  final VoidCallback onClose;
+  const _MadeFromLine({super.key, required this.line, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
+      decoration: BoxDecoration(
+        color: HaloColors.amber.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: HaloColors.amber.withValues(alpha: 0.3),
+          width: 0.5,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.computer_outlined, size: 15, color: HaloColors.amber),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(
+                line,
+                style: HaloType.sans(
+                  size: 12.5,
+                  color: HaloColors.text,
+                  height: 1.4,
+                ),
+              ),
+            ),
+          ),
+          Semantics(
+            button: true,
+            label: l10n.commonClose,
+            child: PressScale(
+              onTap: onClose,
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                alignment: Alignment.center,
+                color: Colors.transparent,
+                child: Icon(
+                  Icons.close_rounded,
+                  size: 16,
+                  color: HaloColors.text2,
+                ),
+              ),
+            ),
           ),
         ],
       ),

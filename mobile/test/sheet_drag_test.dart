@@ -180,7 +180,8 @@ void main() {
       expect(find.text('@wren'), findsOneWidget);
       // the sheet scrolls under the keyboard: up to its top first
       final g = await t.startGesture(t.getCenter(find.text('@wren')));
-      for (var i = 0; i < 30; i++) {
+      // the find by @name row makes the sheet longer: a longer pull
+      for (var i = 0; i < 40; i++) {
         await g.moveBy(const Offset(0, 20));
         await t.pump(const Duration(milliseconds: 16));
       }

@@ -25,6 +25,9 @@ const kFrameReceipt = 'receipt';
 // goes (shotsOnWire), so one per chat
 const kFrameShots = 'shots';
 String shotsUid(String peer) => 'shots:$peer';
+// an ask for their caps list (caps_ask.dart), never queued
+const kFrameCapsAsk = 'capsask';
+String capsAskUid(String peer) => 'capsask:$peer';
 // the old switch for the whole app, kept until home asks about it
 const kOldShotsKey = 'block_screenshots';
 // and how long it waits at most

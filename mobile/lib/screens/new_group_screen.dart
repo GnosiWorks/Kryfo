@@ -4,7 +4,15 @@
 import '../desktop/desktop_mode.dart' show onDesktop;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../main.dart' show appState, linkedRole, GroupFull, AppStateGroups;
+import '../devices/own_ask.dart' show kAskNewGroup;
+import '../main.dart'
+    show
+        appState,
+        linkedRole,
+        groupsHere,
+        GroupFull,
+        AppStateAsks,
+        AppStateGroups;
 import '../widgets/confirm_sheet.dart';
 import 'home_screen.dart' show ContactPreview;
 import '../theme.dart';
@@ -27,8 +35,12 @@ Future<void> openNewGroup(
   BuildContext context, {
   required Future<void> Function() onAdd,
 }) async {
-  // groups are made on the phone a device is linked to
-  if (linkedRole) return;
+  // a linked device's phone makes its groups; an older phone does not, and
+  // one line says so
+  if (!groupsHere) {
+    showHaloToast(context, l10n.linkedGroupOnPhone);
+    return;
+  }
   if (canMakeGroupWith(appState.contacts)) {
     await deskPush(context, haloRoute(const NewGroupScreen()));
     return;
@@ -61,6 +73,22 @@ class _NewGroupScreenState extends State<NewGroupScreen> {
 
   Future<void> _create() async {
     setState(() => _creating = true);
+    // on a linked device the phone makes it: the group comes back as all do
+    if (linkedRole) {
+      final line = await appState.askPhoneForGroup(
+        kAskNewGroup,
+        name: _nameCtrl.text.trim(),
+        members: _selected.toList(),
+      );
+      if (!mounted) return;
+      showHaloToast(context, line);
+      if (line == l10n.linkedGroupAskSent) {
+        Navigator.of(context).pop();
+      } else {
+        setState(() => _creating = false);
+      }
+      return;
+    }
     final String groupId;
     try {
       groupId = await appState.createGroupAndAnnounce(

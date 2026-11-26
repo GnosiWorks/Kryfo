@@ -244,10 +244,13 @@ class MediaSendResult {
   final List<PickedMedia> items;
   final String caption;
   final bool secure;
+  // the size the send sheet picked; the setting when null
+  final PhotoQuality? quality;
   const MediaSendResult({
     required this.items,
     this.caption = '',
     this.secure = false,
+    this.quality,
   });
 }
 

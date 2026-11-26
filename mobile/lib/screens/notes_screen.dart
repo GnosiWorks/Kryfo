@@ -436,12 +436,6 @@ class _NotesScreenState extends State<NotesScreen> {
             onTap: _video,
           ),
           AttachItem(
-            icon: (c) => Icon(Icons.gif_box_outlined, color: c),
-            tint: HaloColors.violet,
-            label: l10n.chatGifFromPhoneShown,
-            onTap: _gif,
-          ),
-          AttachItem(
             icon: (c) => Icon(Icons.attach_file, color: c),
             tint: HaloColors.amber,
             label: l10n.chatFile2,

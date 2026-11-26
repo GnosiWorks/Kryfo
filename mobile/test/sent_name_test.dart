@@ -114,7 +114,7 @@ void main() {
     ]) {
       final body = bodyOf(src, 'Future<void> _sendPicked(');
       expect(body, contains(ready));
-      expect(body, contains('madeVideoName(v.name)'));
+      expect(body, contains("madeVideoName(small != null ? 'v.mp4' : v.name)"));
     }
     for (final (src, fn) in [
       (chat, 'Future<void> _pickAndSendVideo('),

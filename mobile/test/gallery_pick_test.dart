@@ -328,13 +328,15 @@ void main() {
         'lib/screens/chat_screen.dart',
         'Future<void> _sendFromSheet(',
         'Future<void> _sendPicked(',
-        'madeVideoName(v.name)',
+        // made smaller it is named an mp4
+        "madeVideoName(small != null ? 'v.mp4' : v.name)",
       ),
       (
         'lib/screens/group_chat_screen.dart',
         'Future<void> _sendFromSheet(',
         'Future<void> _sendPicked(',
-        'madeVideoName(v.name)',
+        // made smaller it is named an mp4
+        "madeVideoName(small != null ? 'v.mp4' : v.name)",
       ),
     ]) {
       final src = sourceOf(file);

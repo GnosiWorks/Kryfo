@@ -254,6 +254,10 @@ import 'mentions.dart';
 import 'gifs/gif_source.dart' show sweepGifParts;
 import 'notes_export.dart' show dropNotesExports, sweepNotesExports;
 import 'handle_lookup.dart';
+import 'find_name.dart' show exactByUrl, lookupExact;
+import 'screens/find_name_sheet.dart' show FindNameSheet;
+import 'handle_search.dart'
+    show PeopleError, PublicHandle, kRegistryNotReached, peoplePostForTest;
 import 'invite_share.dart' show kryfoInviteOf;
 import 'handle_repoint.dart';
 import 'widgets/sheet_handle.dart';
@@ -271,6 +275,7 @@ import 'widgets/shift_tap_guard.dart';
 import 'wire_pad.dart';
 import 'twin_triggers.dart';
 import 'typing.dart';
+import 'caps_ask.dart';
 import 'profile_photo.dart';
 import 'reactions/react_hooks.dart';
 import 'format/format_store.dart' show hookFormatWire;

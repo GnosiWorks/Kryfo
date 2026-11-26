@@ -124,34 +124,91 @@ class TypingLine extends StatelessWidget {
   }
 }
 
+/// a small mic, the words and the dots on one line, as a contact records a
+/// voice note. the words end in … at a big font size, the mic never goes
+class RecordingLine extends StatelessWidget {
+  const RecordingLine({super.key, required this.style, this.short = false});
+
+  final TextStyle style;
+  // the chat header's narrow line: one word, read out in full
+  final bool short;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = style.color ?? HaloColors.amberText;
+    final size = style.fontSize ?? 12;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ExcludeSemantics(
+          child: Icon(Icons.mic_rounded, size: size * 1.15, color: color),
+        ),
+        SizedBox(width: size * 0.25),
+        Flexible(
+          child: Text(
+            short ? l10n.recordingVoiceShort : l10n.recordingVoiceNow,
+            semanticsLabel: l10n.recordingVoiceNow,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: style,
+          ),
+        ),
+        SizedBox(width: size * 0.4),
+        TypingMark(color: color),
+      ],
+    );
+  }
+}
+
 /// the typing line in the accent tone at [size], as both places show it
 TextStyle typingStyle({required double size, bool mono = false}) => mono
     ? HaloType.mono(size: size, color: HaloColors.amberText)
     : HaloType.sans(size: size, color: HaloColors.amberText);
 
 /// [child] while [showing] is off, the typing line in its place while it
-/// is on: a rise in and out, instant with motion off. one line either way,
-/// so what holds it keeps its height
+/// is on, or the recording line while [recording] is on too: a rise in and
+/// out, instant with motion off. one line either way, so what holds it
+/// keeps its height
 class TypingSwap extends StatelessWidget {
   const TypingSwap({
     super.key,
     required this.showing,
     required this.style,
     required this.child,
+    this.recording,
+    this.shortRecording = false,
   });
 
   final ValueListenable<bool> showing;
+  final ValueListenable<bool>? recording;
+  // the recording line in its one-word form
+  final bool shortRecording;
   final TextStyle style;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: showing,
-    builder: (_, on, other) => RiseSwap(
-      child: on
-          ? TypingLine(key: const ValueKey('typing'), style: style)
-          : KeyedSubtree(key: const ValueKey('other'), child: other!),
-    ),
-    child: child,
-  );
+  Widget build(BuildContext context) {
+    final rec = recording;
+    Widget swap(bool on, bool voice, Widget? other) => RiseSwap(
+      child: !on
+          ? KeyedSubtree(key: const ValueKey('other'), child: other!)
+          : voice
+          ? RecordingLine(
+              key: const ValueKey('recording'),
+              style: style,
+              short: shortRecording,
+            )
+          : TypingLine(key: const ValueKey('typing'), style: style),
+    );
+    return ValueListenableBuilder<bool>(
+      valueListenable: showing,
+      builder: (_, on, other) => rec == null
+          ? swap(on, false, other)
+          : ValueListenableBuilder<bool>(
+              valueListenable: rec,
+              builder: (_, voice, _) => swap(on, voice, other),
+            ),
+      child: child,
+    );
+  }
 }

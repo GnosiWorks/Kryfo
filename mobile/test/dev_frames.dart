@@ -158,6 +158,7 @@ final frameParams = <String, Object>{
   'spoiler': true,
   'gif': true,
   'silent': true,
+  'capsAsk': true,
   'zipGlance': const ZipGlance(count: 2, top: [ZipTop('a.txt', -1)]),
   'drop': DropFrame(
     host: kDropHost,
@@ -187,6 +188,7 @@ const neverParams = {
   'shotsNudge',
   'drop',
   'zipGlance',
+  'capsAsk',
 };
 
 T? _param<T>(Set<String> on, String k) =>
@@ -240,6 +242,7 @@ Future<String> buildFrame(Set<String> on, {String m = 'hello marios'}) =>
       spoiler: on.contains('spoiler'),
       gif: on.contains('gif'),
       silent: on.contains('silent'),
+      capsAsk: on.contains('capsAsk'),
       zipGlance: _param(on, 'zipGlance'),
       drop: _param(on, 'drop'),
     );

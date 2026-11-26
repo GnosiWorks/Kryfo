@@ -4955,10 +4955,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get typingNow => 'ရိုက်နေသည်';
 
   @override
+  String get recordingVoiceNow => 'အသံမက်ဆေ့ချ် ဖမ်းနေသည်';
+
+  @override
+  String get recordingVoiceShort => 'ဖမ်းနေသည်';
+
+  @override
   String get settingsTypingIndicator => 'ရိုက်နေကြောင်း ပြသခြင်း';
 
   @override
-  String get settingsTypingIndicatorHint => 'တစ်ဦး ရိုက်နေကြောင်း နှစ်ဦးစလုံး မြင်ရသည်။ ၎င်းသည် Tor ဖြင့် သူတို့ထံ တိုက်ရိုက်သွားပြီး ရီလေးမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
+  String get settingsTypingIndicatorHint => 'တစ်ဦး ရိုက်နေကြောင်း သို့မဟုတ် အသံမက်ဆေ့ချ် ဖမ်းနေကြောင်း နှစ်ဦးစလုံး မြင်ရသည်။ ၎င်းသည် Tor ဖြင့် သူတို့ထံ တိုက်ရိုက်သွားပြီး ရီလေးမှတစ်ဆင့် ဘယ်တော့မှ မသွားပါ။';
 
   @override
   String get settingsTypingOnionOnly => 'သီးသန့်တွင် ရနိုင်သည်';
@@ -10808,6 +10814,28 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက အဖွဲ့ကို ဖန်တီးပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+
+  @override
+  String get linkedChangeAskSent => 'သင့်ဖုန်းသို့ ပို့ပြီး။ ဖုန်းက ပြောင်းလဲပြီးသည်နှင့် ဤနေရာတွင် ပေါ်မည်။';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name သည် ယခု သင့်အဖွဲ့များထဲတွင် ရှိပြီ။';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'လူများကို သင့်ဖုန်းတွင် ဖယ်ရှားပါ။';
+
+  @override
+  String get groupMadeFromComputer => 'သင့်ကွန်ပျူတာမှ ဖန်တီးထားသည်။';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '$name မှ ဖန်တီးထားသည်။';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo ကို ပံ့ပိုးရန်';
 
   @override
@@ -11230,6 +11258,69 @@ class AppLocalizationsMy extends AppLocalizations {
   String get fileSearchHint => 'ဤ PDF တွင် စကားလုံးများ ရှာရန်';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n စာရွက်',
+      one: '$n စာရွက်',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ဆလိုက်',
+      one: '$n ဆလိုက်',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'ဤဖိုင်တွင် ရှာရန်';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n တန်း',
+      one: '$n တန်း',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'ဇယားအဖြစ် ပြရန်';
+
+  @override
+  String get fileShowText => 'စာသားအဖြစ် ပြရန်';
+
+  @override
+  String fileTableRow(String n) {
+    return 'တန်း $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'ပထမ $n တန်းကို ပြထားသည်။ အခြားအက်ပ်က အားလုံးကို ဖွင့်နိုင်သည်။';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'ပထမ $n ကော်လံကို ပြထားသည်။ အခြားအက်ပ်က အားလုံးကို ဖွင့်နိုင်သည်။';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo သည် ဤပုံကို ဤနေရာတွင် မပြနိုင်ပါ။ သိမ်းနိုင်သည် သို့မဟုတ် အခြားအက်ပ်ဖြင့် ဖွင့်နိုင်သည်။';
+
+  @override
+  String get fileSvgSimple => 'ရိုးရှင်းသောပုံစံဖြင့် ပြထားသည်။ အခြားအက်ပ်က အသေးစိတ်အားလုံးကို ပြနိုင်သည်။';
+
+  @override
   String get fileZoomIn => 'ချဲ့ရန်';
 
   @override
@@ -11480,9 +11571,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String trayMost(String size) {
     return 'ဖိုင်တစ်ခုလျှင် $size အထိ';
   }
-
-  @override
-  String get trayTooBig => 'ပို့ရန် ကြီးလွန်းသည်';
 
   @override
   String get trayRenameHint => 'အမည်ပြောင်းရန် ဖိထားပါ';
@@ -13038,4 +13126,94 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'အပ်ဒိတ်ကို မစတင်နိုင်ပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။';
+
+  @override
+  String get findNameRow => '@name ဖြင့် ရှာရန်';
+
+  @override
+  String get findNameRowLine => 'အများသိအမည်ဖြင့် တစ်ဦးဦးကို ရှာပါ';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'အက္ခရာ သို့မဟုတ် ဂဏန်း အနည်းဆုံး ၃ လုံး ရိုက်ပါ';
+
+  @override
+  String get settingsCantStop => 'Kryfo တားဆီးမပေးနိုင်သည့်အရာများ';
+
+  @override
+  String get cantStopLede => 'Kryfo ရှိ လုပ်ဆောင်ချက်တိုင်းသည် ပြောထားသည့်အတိုင်း လုပ်ပါသည်။ တစ်ခုချင်းစီ မည်သည့်နေရာတွင် ဆုံးသည်ကို ဤနေရာတွင် ဖော်ပြထားပါသည်။';
+
+  @override
+  String get cantStopShotsHead => 'ချတ်များ၊ အဖွဲ့များနှင့် အခန်းများတွင် စခရင်ရှော့ ပိတ်ခြင်း';
+
+  @override
+  String get cantStopShotsA11y => 'စခရင်ကို ဖတ်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု အက်ပ်များ) သည် ချတ်ကို ဆက်ဖတ်နိုင်ပါသည်။';
+
+  @override
+  String get cantStopShotsMod => 'root လုပ်ထားသော သို့မဟုတ် ပြင်ဆင်ထားသော ဖုန်း၊ သို့မဟုတ် ပိတ်ခြင်းကို လျစ်လျူရှုရန် ပြင်ထားသော Kryfo မိတ္တူ။';
+
+  @override
+  String get cantStopShotsDesk => 'Linux ကွန်ပျူတာများတွင် စခရင်ရှော့ကို ပိတ်၍ မရပါ။ Windows တွင် AI နှင့် စခရင်ရှော့ ပိတ်ရန် က ကာကွယ်ပေးပါသည်။';
+
+  @override
+  String get cantStopAiHead => 'AI နှင့် စခရင်ရှော့ ပိတ်ရန်';
+
+  @override
+  String get cantStopAiA11y => 'Android 8 မှ 13 တွင် စခရင်ဝင်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု) သည် Kryfo ကို ဆက်ဖတ်နိုင်ပါသည်။ Android 14 မှစ၍ TalkBack ကဲ့သို့ အစစ်အမှန် အများသုံးစွဲနိုင်မှု ကိရိယာများသာ ဖတ်နိုင်ပါသည်။';
+
+  @override
+  String get cantStopAiGemini => 'Gemini ၏ ပိုသစ်သော စခရင်အလိုအလျောက်စနစ် (Android 16၊ Pixel နှင့် Galaxy ဖုန်းအချို့) သည် သင်ရွေးသော အက်ပ်များတွင်သာ အလုပ်လုပ်ပြီး Kryfo သည် ၎င်းတို့ထဲတွင် မပါပါ။ ၎င်းကို ကျွန်ုပ်တို့ မစမ်းသပ်နိုင်သေးပါ။';
+
+  @override
+  String get cantStopAiKeyboard => 'သင့်ကီးဘုတ်အက်ပ်သည် အက်ပ်တိုင်းတွင်ကဲ့သို့ Kryfo တွင်လည်း သင်ရိုက်သည်ကို မြင်ပါသည်။ ယုံကြည်ရသော ကီးဘုတ်ကို သုံးပါ။';
+
+  @override
+  String get cantStopAiDesk => 'Windows တွင် Recall နှင့် စခရင်ဖမ်းယူမှုကို ပိတ်ထားပါသည်။ Linux က ၎င်းတို့ကို မပိတ်နိုင်ပါ။';
+
+  @override
+  String get cantStopIconHead => 'အက်ပ်အိုင်ကွန်ကို ဖျောက်ခြင်း';
+
+  @override
+  String get cantStopIconApps => 'သင့်ဖုန်းရှိ အခြားအက်ပ်များသည် Kryfo ထည့်သွင်းထားကြောင်းကို ဆက်မြင်နိုင်ပါသည်။';
+
+  @override
+  String get cantStopIconAndroid => 'Android ၏ ကိုယ်ပိုင် ဒိုင်ယာလော့ဂ်များနှင့် မေးမြန်းချက်များတွင် ၎င်း၏အမည် ပေါ်နိုင်ပါသည်။';
+
+  @override
+  String get cantStopDeviceHead => 'ချိတ်ထားသော စက်ကို ဖယ်ရှားခြင်း';
+
+  @override
+  String get cantStopDeviceKept => 'တစ်စုံတစ်ယောက် ပြင်ဆင်ထားသော စက်သည် ၎င်းတွင် ရှိပြီးသား မက်ဆေ့ချ်များကို ဆက်ထားနိုင်ပါသည်။';
+
+  @override
+  String get cantStopCleanHead => 'ဓာတ်ပုံနှင့် ဗီဒီယိုများကို သန့်ရှင်းခြင်း';
+
+  @override
+  String get cantStopCleanMarks => 'မမြင်ရသော ရေစာများနှင့် ကင်မရာ အာရုံခံကိရိယာ၏ ကိုယ်ပိုင်လက်ဗွေသည် ပုံထဲတွင် ကျန်ရှိပါသည်။';
+
+  @override
+  String get cantStopCleanShown => 'ပုံက ပြသည့်အရာ (မျက်နှာများ၊ နေရာများ၊ ရောင်ပြန်များ) လည်း ကျန်ရှိပါသည်။';
+
+  @override
+  String get cantStopPassHead => 'ကွန်ပျူတာပေါ်ရှိ စကားဝှက်စာစု';
+
+  @override
+  String get cantStopPassGuess => 'Kryfo ၏ ဖိုင်တွဲကို ကူးယူသူသည် ၎င်းတို့၏ ကွန်ပျူတာပေါ်တွင် စကားဝှက်စာစုများကို စမ်းကြည့်နိုင်ပါသည်။ ကျပန်းစကားလုံး လေးလုံး သို့မဟုတ် ထို့ထက်ပိုလျှင် ခံနိုင်ပါသည်၊ တိုသော စကားဝှက်စာစုမှာမူ မခံနိုင်ပါ။';
+
+  @override
+  String get cantStopOnSite => 'kryfo.app တွင် ဖတ်ရန်';
+
+  @override
+  String get videoQualityTitle => 'ဗီဒီယို အရည်အသွေး';
+
+  @override
+  String get mediaQualityTitle => 'ဓာတ်ပုံနှင့် ဗီဒီယို အရည်အသွေး';
+
+  @override
+  String get trayVideoDeskLine => 'ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။';
+
+  @override
+  String get fileNeedsTor => 'ဖိုင်ကြီးများကို Tor မှတစ်ဆင့် ပို့သည်။ Tor ချိတ်ဆက်ပြီးလျှင် ပို့ရန် တို့ပါ။';
 }

@@ -80,12 +80,79 @@ extension AppStateTyping on AppState {
     required bool nonEmpty,
   }) async {
     // what memory knows first: most keystrokes stop here
-    if (!userEdit || !nonEmpty || !typing.on || isDevId(peer)) return;
+    if (!userEdit || !nonEmpty) return;
+    await _typingFrame(peer);
+  }
+
+  /// a voice note in [peer]'s chat began recording ([on]) or stopped: sent,
+  /// thrown away, stopped into the preview, or the chat left. the start
+  /// goes past the pace's gap; a stop goes only after a start that went
+  Future<void> recordingNow(String peer, {required bool on}) async {
+    final key = typingKey(peer);
+    if (on) {
+      typing.recSent.remove(key);
+      typing.recLive.add(key);
+      // a phone that does not say 'vr' gets nothing for this note, and its
+      // typing pace is left as it was
+      if (!await _recordingTaken(peer)) {
+        typing.recNo.add(key);
+        return;
+      }
+      typing.recNo.remove(key);
+      if (!typing.recLive.contains(key)) return;
+      // past the gap only when the last frame was no voice note's, so
+      // record and cancel over and over keeps typing's pace
+      return _typingFrame(
+        peer,
+        recording: true,
+        now: !typing.recLast.contains(key),
+      );
+    }
+    typing.recLive.remove(key);
+    typing.recNo.remove(key);
+    if (!typing.recSent.remove(key)) return;
+    return _typingFrame(peer, recording: false, now: true);
+  }
+
+  /// the recorder's tick while a voice note records: one frame each
+  /// [kTypingEvery], as the pace allows
+  Future<void> recordingBeat(String peer) async {
+    final key = typingKey(peer);
+    if (!typing.recLive.contains(key) || typing.recNo.contains(key)) return;
+    if (typing.pacer.wouldWait(key)) return;
+    return _typingFrame(peer, recording: true);
+  }
+
+  // [peer]'s row says their phone reads a voice note's frame
+  Future<bool> _recordingTaken(String peer) async {
+    if (!typing.on || isDevId(peer) || peer.startsWith('group:')) return false;
+    try {
+      final row = await _ownerOf(peer).getContact(peer);
+      return _typingPeerCan(row?['caps'] as String?, true);
+    } catch (e) {
+      dlog('typing: caps not read (${e.runtimeType})');
+      return false;
+    }
+  }
+
+  // a typing frame, or with [recording] a voice note's, when every gate
+  // holds and the pace allows one. a failure is dropped
+  Future<void> _typingFrame(
+    String peer, {
+    bool? recording,
+    bool now = false,
+  }) async {
+    if (!typing.on || isDevId(peer)) return;
     if (inDecoyView || _sendMode != 'private' || !_inFront) return;
     final owner = _ownerOf(peer);
     final key = owner.container.chatKey(peer);
     final epoch = _openedEpoch;
-    if (!typing.pacer.take(key, peer: peer)) return;
+    if (!typing.pacer.take(key, peer: peer, now: now)) return;
+    // the chat's last frame, as the next start's pace reads it
+    recording == null ? typing.recLast.remove(key) : typing.recLast.add(key);
+    // a stop goes after the chat closed too: it says only that it ended
+    final stop = recording == false;
+    var stopAfter = false;
     var tried = false;
     var ok = false;
     try {
@@ -97,32 +164,48 @@ extension AppStateTyping on AppState {
         held: everydayHeld || haloWiping,
         locked: lockState.locked,
         inFront: _inFront,
-        onScreen: readingIn(peer, owner.container),
+        onScreen: stop || readingIn(peer, owner.container),
         oneToOne: !peer.startsWith('group:') && !isDevId(peer),
         accepted: row?['accepted'] == 1,
         backPaired: row?['back_paired'] == 1,
         blocked:
             row == null || row['blocked'] == 1 || await blockedAnywhere(peer),
-        peerCan: capsOfText(row?['caps'] as String?).contains(kCapTyping),
+        peerCan: _typingPeerCan(row?['caps'] as String?, recording),
         hasOnion: onion.isNotEmpty,
         privateRoute: _sendMode == 'private',
         torUsable: torUsable,
         linkUp: linkUp,
-        userEdit: userEdit,
-        nonEmpty: nonEmpty,
+        // the callers above checked these
+        userEdit: true,
+        nonEmpty: true,
         bridges: typingBridged,
         archived: row?['archived'] == 1,
       );
       if (!typingMaySend(facts)) return;
+      final at = DateTime.now().millisecondsSinceEpoch;
       final cipher = await _io.typingSeal(
         peer,
-        wrapTyping(writtenAt: DateTime.now().millisecondsSinceEpoch),
+        recording == null
+            ? wrapTyping(writtenAt: at)
+            : wrapRecording(writtenAt: at, on: recording),
       );
       // a lock, a decoy, the back or another route may have come while it
       // sealed: then it stays here
-      if (!_typingStill(epoch) || !readingIn(peer, owner.container)) return;
+      if (!_typingStill(epoch) || !(stop || readingIn(peer, owner.container))) {
+        return;
+      }
+      // the note stopped while its start was sealed: it stays here
+      if (recording == true && !typing.recLive.contains(key)) return;
       tried = true;
       ok = await _io.typingSend(onion, cipher) == 'ok';
+      if (ok && recording == true) {
+        typing.recSent.add(key);
+        // it stopped while this went: its stop follows at once
+        if (!typing.recLive.contains(key)) {
+          typing.recSent.remove(key);
+          stopAfter = true;
+        }
+      }
     } on KeyHeld {
       // nothing goes to a key waiting on a check
     } on StartingAfresh {
@@ -136,6 +219,17 @@ extension AppStateTyping on AppState {
           ? typing.pacer.done(key, peer: peer, ok: ok)
           : typing.pacer.spent(key);
     }
+    if (stopAfter) {
+      unawaited(_typingFrame(peer, recording: false, now: true));
+    }
+  }
+
+  // typing needs their 'ty'; a voice note's frame their 'vr' too, as a
+  // phone without it would read the frame as typing
+  static bool _typingPeerCan(String? caps, bool? recording) {
+    final c = capsOfText(caps);
+    return c.contains(kCapTyping) &&
+        (recording == null || c.contains(kCapRecording));
   }
 
   /// a typing frame from the onion door, opened under [peer]'s session. it
@@ -176,8 +270,19 @@ extension AppStateTyping on AppState {
       }
       // and again after the reads: a lock that came meanwhile cleared the
       // board already, and nothing sets it again behind the lock
+      if (env.recording == false) {
+        // their voice note stopped: clearing is never wrong to show
+        if (facts.contact && !facts.blocked && !facts.group) {
+          typing.board.stopped(key, env.writtenAt ?? 0);
+        }
+        return;
+      }
       if (typingMayShow(facts) && _typingStill(epoch)) {
-        typing.board.heard(key);
+        typing.board.heard(
+          key,
+          recording: env.recording == true,
+          written: env.writtenAt,
+        );
       }
     } catch (e) {
       dlog('typing: not read (${e.runtimeType})');

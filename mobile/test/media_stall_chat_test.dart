@@ -347,8 +347,10 @@ void main() {
     );
     releaseMedia('v1');
     await settle(t);
-    expect(find.byType(SendPill), findsNothing);
     expect(failed(), findsNothing);
+    // written over two minutes ago and not with them yet: the pill says it
+    // waits for them, never a bare clock
+    expect(find.text(l10n.pairCodeWaitingForThem), findsOneWidget);
     // across, not read yet: its time and a clock, never a tick
     expect(find.text(hourMinute(written)), findsOneWidget);
     expect(find.byIcon(Icons.schedule_rounded), findsOneWidget);
@@ -365,6 +367,7 @@ void main() {
     expect(find.byIcon(Icons.schedule_rounded), findsNothing);
     expect(find.byType(SentTick), findsOneWidget);
     expect(find.text(l10n.chatDelivered), findsOneWidget);
+    expect(find.text(l10n.pairCodeWaitingForThem), findsNothing);
     await devClose(t);
   });
 

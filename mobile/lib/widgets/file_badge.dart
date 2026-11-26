@@ -7,7 +7,19 @@ import 'package:flutter/material.dart';
 import '../file_kind.dart';
 import '../theme.dart';
 
-enum FileTone { pdf, code, audio, sheet, video, picture, doc, zip, other }
+enum FileTone {
+  pdf,
+  code,
+  audio,
+  sheet,
+  slides,
+  book,
+  video,
+  picture,
+  doc,
+  zip,
+  other,
+}
 
 const _codeExts = {
   'txt',
@@ -75,6 +87,14 @@ const _codeExts = {
 
 const _sheetExts = {'csv', 'tsv', 'xls', 'xlsx', 'ods', 'numbers'};
 
+const _slidesExts = {'ppt', 'pptx', 'odp', 'key'};
+
+/// an office file: a document, a sheet, slides or a book, shown by its
+/// own glyph in its kind's colour. never opened here, only handed on
+bool officeFile(FileFacts facts) =>
+    facts.kind == FileKind.document ||
+    const {'xls', 'xlsx', 'ods', 'numbers', 'key'}.contains(facts.ext);
+
 /// the extensions the text viewer opens: words, never run or drawn
 bool textViewable(String ext) =>
     _codeExts.contains(ext) || ext == 'csv' || ext == 'tsv';
@@ -82,6 +102,8 @@ bool textViewable(String ext) =>
 FileTone fileToneOf(FileFacts facts) {
   final e = facts.ext;
   if (_sheetExts.contains(e)) return FileTone.sheet;
+  if (_slidesExts.contains(e)) return FileTone.slides;
+  if (e == 'epub') return FileTone.book;
   if (_codeExts.contains(e)) return FileTone.code;
   return switch (facts.kind) {
     FileKind.pdf => FileTone.pdf,
@@ -109,7 +131,9 @@ Color _toneBase(FileTone t) => switch (t) {
   FileTone.audio => HaloColors.violet,
   FileTone.sheet => HaloColors.green,
   FileTone.video || FileTone.picture => HaloColors.fileBlue,
-  FileTone.doc => HaloColors.warm,
+  FileTone.doc => HaloColors.fileBlue,
+  FileTone.slides => HaloColors.yellow,
+  FileTone.book => HaloColors.violet,
   FileTone.zip => HaloColors.yellow,
   FileTone.other => HaloColors.line2,
 };
@@ -127,6 +151,14 @@ String fileBadgeLabel(FileFacts facts) {
 
 IconData? _glyphOf(FileTone t, FileFacts facts) {
   if (facts.installer) return Icons.install_mobile_outlined;
+  if (officeFile(facts)) {
+    return switch (t) {
+      FileTone.sheet => Icons.grid_on_rounded,
+      FileTone.slides => Icons.slideshow_outlined,
+      FileTone.book => Icons.menu_book_outlined,
+      _ => Icons.article_outlined,
+    };
+  }
   return switch (t) {
     FileTone.audio => Icons.music_note_rounded,
     FileTone.video => Icons.play_arrow_rounded,
@@ -169,6 +201,27 @@ class FileBadge extends StatelessWidget {
         ),
         child: zip
             ? ZipMark(color: ink, size: size * 0.5)
+            // an office file: its glyph, and its extension small under it,
+            // so the tile says what it is wherever it stands
+            : glyph != null && officeFile(facts) && label.isNotEmpty
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(glyph, size: size * 0.4, color: ink),
+                  SizedBox(height: size * 0.02),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    textScaler: TextScaler.noScaling,
+                    textDirection: TextDirection.ltr,
+                    style: HaloType.mono(
+                      size: size * 0.2,
+                      weight: FontWeight.w700,
+                      color: ink,
+                    ).copyWith(height: 1),
+                  ),
+                ],
+              )
             : glyph != null
             ? Icon(glyph, size: size * 0.5, color: ink)
             : FittedBox(

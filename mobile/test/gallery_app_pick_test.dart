@@ -304,6 +304,11 @@ void main() {
           return gave.future;
         },
       );
+      // the gallery app is the rescue: offered once the picker gave nothing
+      expect(find.text(l10n.sendSheetOpenInGallery), findsNothing);
+      await t.tap(find.text(l10n.sendSheetChoosePhotos));
+      await t.pumpAndSettle();
+      expect(find.text(l10n.pickNotOnPhone), findsOneWidget);
       expect(find.text(l10n.sendSheetOpenInGallery), findsOneWidget);
       await t.tap(find.text(l10n.sendSheetOpenInGallery));
       await t.pump();
@@ -311,7 +316,8 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       // a second tap on either row while it is open does nothing
       await t.tap(find.text(l10n.sendSheetChoosePhotos));
-      await t.tap(find.text(l10n.sendSheetOpenInGallery));
+      // the rescue's own button spins in place of its words
+      await t.tap(find.byType(CircularProgressIndicator));
       await t.pump();
       expect(asked, 1);
       final p = SendPick(
@@ -327,6 +333,8 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNothing);
       final s = t.state<SendSheetState>(find.byType(SendSheet));
       expect(s.chosen, [p]);
+      // it came through: the line goes
+      expect(find.text(l10n.pickNotOnPhone), findsNothing);
     });
   });
 }

@@ -4989,10 +4989,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get typingNow => 'Schreibt';
 
   @override
+  String get recordingVoiceNow => 'Nimmt Sprachnachricht auf';
+
+  @override
+  String get recordingVoiceShort => 'Nimmt auf';
+
+  @override
   String get settingsTypingIndicator => 'Tippanzeige';
 
   @override
-  String get settingsTypingIndicatorHint => 'Ihr seht beide, wenn die andere Person schreibt. Das geht direkt über Tor, nie über ein Relay.';
+  String get settingsTypingIndicatorHint => 'Ihr seht beide, wenn die andere Person schreibt oder eine Sprachnachricht aufnimmt. Das geht direkt über Tor, nie über ein Relay.';
 
   @override
   String get settingsTypingOnionOnly => 'Verfügbar auf Privat';
@@ -10868,6 +10874,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get linkedGroupAskSent => 'An dein Handy gesendet. Die Gruppe erscheint hier, sobald dein Handy sie erstellt hat.';
+
+  @override
+  String get linkedChangeAskSent => 'An dein Handy gesendet. Die Änderung erscheint hier, sobald dein Handy sie gemacht hat.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name ist jetzt in deinen Gruppen.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Entferne Leute auf deinem Handy.';
+
+  @override
+  String get groupMadeFromComputer => 'Auf deinem Computer erstellt.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Auf $name erstellt.';
+  }
+
+  @override
   String get tipsTitle => 'Kryfo unterstützen';
 
   @override
@@ -11290,6 +11318,69 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fileSearchHint => 'Wörter in diesem PDF finden';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n Blätter',
+      one: '$n Blatt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n Folien',
+      one: '$n Folie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'In dieser Datei suchen';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n Zeilen',
+      one: '$n Zeile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Als Tabelle zeigen';
+
+  @override
+  String get fileShowText => 'Als Text zeigen';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Zeile $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'Hier stehen die ersten $n Zeilen. Eine andere App kann alle öffnen.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'Hier stehen die ersten $n Spalten. Eine andere App kann alle öffnen.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo kann dieses Bild hier nicht anzeigen. Du kannst es speichern oder mit einer anderen App öffnen.';
+
+  @override
+  String get fileSvgSimple => 'In einfacher Form gezeigt. Eine andere App zeigt jedes Detail.';
+
+  @override
   String get fileZoomIn => 'Vergrößern';
 
   @override
@@ -11540,9 +11631,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String trayMost(String size) {
     return 'bis $size pro Datei';
   }
-
-  @override
-  String get trayTooBig => 'Zu groß zum Senden';
 
   @override
   String get trayRenameHint => 'Gedrückt halten zum Umbenennen';
@@ -13103,4 +13191,94 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Das Update konnte nicht starten. Versuch es gleich noch einmal.';
+
+  @override
+  String get findNameRow => 'Per @name finden';
+
+  @override
+  String get findNameRowLine => 'Jemanden über seinen öffentlichen Namen finden';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Mindestens 3 Buchstaben oder Ziffern eingeben';
+
+  @override
+  String get settingsCantStop => 'Was Kryfo nicht verhindern kann';
+
+  @override
+  String get cantStopLede => 'Jede Funktion in Kryfo tut, was sie sagt. Hier steht, wo jede endet.';
+
+  @override
+  String get cantStopShotsHead => 'Screenshot-Sperre in Chats, Gruppen und Räumen';
+
+  @override
+  String get cantStopShotsA11y => 'Apps, denen du erlaubt hast, den Bildschirm zu lesen (Bedienungshilfen), können den Chat weiterhin lesen.';
+
+  @override
+  String get cantStopShotsMod => 'Ein gerootetes oder verändertes Handy, oder eine Kopie von Kryfo, die so verändert wurde, dass sie die Sperre ignoriert.';
+
+  @override
+  String get cantStopShotsDesk => 'Auf Linux-Computern lassen sich Screenshots nicht sperren. Unter Windows übernimmt das KI und Screenshots blockieren.';
+
+  @override
+  String get cantStopAiHead => 'KI und Screenshots blockieren';
+
+  @override
+  String get cantStopAiA11y => 'Unter Android 8 bis 13 können Apps, denen du Bildschirmzugriff gegeben hast (Bedienungshilfen), Kryfo weiterhin lesen. Ab Android 14 können das nur echte Bedienungshilfen wie TalkBack.';
+
+  @override
+  String get cantStopAiGemini => 'Geminis neuere Bildschirmautomatisierung (Android 16, einige Pixel- und Galaxy-Handys) funktioniert nur in Apps, die du auswählst, und Kryfo gehört nicht dazu. Wir konnten sie noch nicht testen.';
+
+  @override
+  String get cantStopAiKeyboard => 'Deine Tastatur-App sieht, was du tippst, in Kryfo wie in jeder App. Nimm eine Tastatur, der du vertraust.';
+
+  @override
+  String get cantStopAiDesk => 'Unter Windows sind Recall und Bildschirmaufnahmen blockiert. Linux kann sie nicht blockieren.';
+
+  @override
+  String get cantStopIconHead => 'Das App-Symbol verstecken';
+
+  @override
+  String get cantStopIconApps => 'Andere Apps auf deinem Handy können weiterhin sehen, dass Kryfo installiert ist.';
+
+  @override
+  String get cantStopIconAndroid => 'Androids eigene Dialoge und Abfragen können seinen Namen zeigen.';
+
+  @override
+  String get cantStopDeviceHead => 'Ein verknüpftes Gerät entfernen';
+
+  @override
+  String get cantStopDeviceKept => 'Ein Gerät, an dem jemand etwas verändert hat, kann die Nachrichten behalten, die es schon hat.';
+
+  @override
+  String get cantStopCleanHead => 'Fotos und Videos bereinigen';
+
+  @override
+  String get cantStopCleanMarks => 'Unsichtbare Wasserzeichen und der eigene Fingerabdruck des Kamerasensors bleiben im Bild.';
+
+  @override
+  String get cantStopCleanShown => 'Was das Bild zeigt (Gesichter, Orte, Spiegelungen), bleibt ebenfalls.';
+
+  @override
+  String get cantStopPassHead => 'Passphrase auf einem Computer';
+
+  @override
+  String get cantStopPassGuess => 'Wer den Ordner von Kryfo kopiert, kann auf dem eigenen Computer Passphrasen ausprobieren. Vier oder mehr zufällige Wörter halten stand, eine kurze Passphrase nicht.';
+
+  @override
+  String get cantStopOnSite => 'Auf kryfo.app lesen';
+
+  @override
+  String get videoQualityTitle => 'Videoqualität';
+
+  @override
+  String get mediaQualityTitle => 'Foto- und Videoqualität';
+
+  @override
+  String get trayVideoDeskLine => 'Vom Computer gehen Videos in voller Qualität.';
+
+  @override
+  String get fileNeedsTor => 'Große Dateien gehen über Tor. Tippe darauf, um sie zu senden, sobald Tor verbunden ist.';
 }

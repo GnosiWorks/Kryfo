@@ -720,7 +720,10 @@ void main() {
       () {
         FileView? v(String n) => fileViewOf(FileFacts(kindOfName(n), extOf(n)));
         expect(v('a.py'), FileView.text);
-        expect(v('a.csv'), FileView.text);
+        // a csv or tsv opens as a table
+        expect(v('a.csv'), FileView.table);
+        expect(v('a.tsv'), FileView.table);
+        expect(v('a.svg'), FileView.svg);
         expect(v('a.jpg'), FileView.picture);
         expect(v('a.mp4'), FileView.video);
         // a word document opens in kryfo's own reader

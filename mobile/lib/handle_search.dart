@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'bidi_safe.dart';
+import 'find_name.dart' show exactOf;
 import 'handle_lookup.dart' show kHandleRegistry;
 
 class PublicHandle {
@@ -79,6 +80,9 @@ List<PublicHandle> parsePeople(String body) {
   }
 }
 
+/// the registry's search, stood in by a test (find by @name pictures)
+Future<String> Function(String url, String body)? peoplePostForTest;
+
 /// what went wrong, so the screen can say it plainly
 enum PeopleError { none, offline, busy, unreachable }
 
@@ -87,20 +91,44 @@ enum PeopleError { none, offline, busy, unreachable }
 const kRegistryNotReached = 'error: registry not reached';
 
 /// [post] is passed in so tests can hand in a canned answer. the query goes
-/// in the body, never in the url: a url can end up in a proxy's log
-Future<({List<PublicHandle> people, PeopleError error})> searchPeople(
+/// in the body, never in the url: a url can end up in a proxy's log. with
+/// [exact], that one whole name is asked for too; exactAnswered says whether
+/// the registry knew the field
+Future<
+  ({
+    List<PublicHandle> people,
+    PeopleError error,
+    bool exactAnswered,
+    PublicHandle? exact,
+  })
+>
+searchPeople(
   String raw,
-  Future<String> Function(String url, String body) post,
-) async {
+  Future<String> Function(String url, String body) post, {
+  String? exact,
+}) async {
   final q = peopleQuery(raw);
   if (q == null) {
-    return (people: const <PublicHandle>[], error: PeopleError.none);
+    return (
+      people: const <PublicHandle>[],
+      error: PeopleError.none,
+      exactAnswered: false,
+      exact: null,
+    );
   }
   final String body;
   try {
-    body = await post('$kHandleRegistry/handle/search', jsonEncode({'q': q}));
+    body = await post(
+      '$kHandleRegistry/handle/search',
+      jsonEncode({'q': q, 'exact': ?exact}),
+    );
   } catch (_) {
-    return (people: const <PublicHandle>[], error: PeopleError.unreachable);
+    return (
+      people: const <PublicHandle>[],
+      error: PeopleError.unreachable,
+      exactAnswered: false,
+      exact: null,
+    );
   }
   if (body.startsWith('error:')) {
     final e = body.contains('status 429')
@@ -108,7 +136,20 @@ Future<({List<PublicHandle> people, PeopleError error})> searchPeople(
         : body.contains('tor')
         ? PeopleError.offline
         : PeopleError.unreachable;
-    return (people: const <PublicHandle>[], error: e);
+    return (
+      people: const <PublicHandle>[],
+      error: e,
+      exactAnswered: false,
+      exact: null,
+    );
   }
-  return (people: parsePeople(body), error: PeopleError.none);
+  final ex = exact == null
+      ? (answered: false, who: null)
+      : exactOf(body, exact);
+  return (
+    people: parsePeople(body),
+    error: PeopleError.none,
+    exactAnswered: ex.answered,
+    exact: ex.who,
+  );
 }

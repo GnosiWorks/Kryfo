@@ -19,6 +19,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'dlog.dart';
+import 'file_pages.dart' show forgetFilePages;
 import 'phone_seal.dart' show PlainView, plainViewOfLater;
 import 'picture_lock.dart' show picturesShut;
 
@@ -213,6 +214,7 @@ void closeAllPdfs() {
     unawaited(b.shut().catchError((Object _) {}));
   }
   forgetPdfPreviews();
+  forgetFilePages();
 }
 
 class PdfDoc {

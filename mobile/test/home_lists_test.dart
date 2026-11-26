@@ -31,6 +31,7 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         useEngineForTest,
         linkedRoleForTest,
+        phoneGroupsForTest,
         notifMediaLine,
         phoneAddsForTest,
         AppStateRoute,
@@ -678,6 +679,18 @@ void main() {
     await t.pump();
     expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
     expect(asked, isEmpty);
+    await t.pump(const Duration(seconds: 5));
+    // a phone that makes groups for it: + New opens the new group, the
+    // room stays the phone's
+    phoneGroupsForTest = true;
+    addTearDown(() => phoneGroupsForTest = false);
+    await t.tap(find.text(l10n.homeNew));
+    await t.pump();
+    expect(asked, ['group']);
+    await t.tap(find.text(l10n.homeRoom));
+    await t.pump();
+    expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
+    expect(asked, ['group']);
     await t.pump(const Duration(seconds: 5));
     await drain(t);
   });

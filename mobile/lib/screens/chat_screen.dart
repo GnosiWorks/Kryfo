@@ -25,7 +25,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import '../photo_blur.dart' show makeBlurSoon;
 import '../picked.dart';
-import '../picture_convert.dart' show photoLaneBytes;
+import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
 import '../album.dart';
@@ -48,6 +48,8 @@ import '../widgets/shared_media.dart' show openShared;
 import '../widgets/photo_shape.dart';
 import 'media_send_screen.dart';
 import '../sent_name.dart';
+import '../photo_quality.dart' show loadPhotoQuality;
+import '../video_shrink.dart' show shrinkVideo;
 import '../desktop/desktop_mode.dart' show canShareOut, onDesktop;
 import '../desktop/attach_tray.dart';
 import '../desktop/drag_in.dart' show DragInZone;
@@ -97,7 +99,7 @@ import '../widgets/file_actions.dart'
         viewInKryfo;
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
-import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../file_drop.dart' show dropDayDone, dropNeedsTor, dropTryLater;
 import '../share_offline/app_file.dart';
 import '../share_offline/share_chat.dart' show AppFileCard, appFileShown;
 import '../file_kind.dart'
@@ -5167,9 +5169,12 @@ class _ChatScreenState extends State<ChatScreen>
       context,
       most: most,
       spoilers: spoilers,
+      // a pick past the old limit asks their phone what it takes now
+      askBigger: (b) => appState.askCapsFor(widget.peerHaloId, b),
+      mostAgain: () => appState.fileLimitFor(widget.peerHaloId),
       to: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
       start: start,
-      pickGallery: galleryPicksForSheet,
+      pickGallery: () => galleryPicksForSheet(quiet: !onDesktop),
       pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () => recentFilesIn(
@@ -5191,12 +5196,6 @@ class _ChatScreenState extends State<ChatScreen>
           l10n.chatVideo,
           HaloColors.rose,
           _pickAndSendVideo,
-        ),
-        SendShortcut(
-          (c) => Icon(Icons.gif_box_outlined, color: c),
-          l10n.chatGifFromPhoneShown,
-          HaloColors.violet,
-          _pickAndSendGif,
         ),
       ],
     );
@@ -5238,7 +5237,13 @@ class _ChatScreenState extends State<ChatScreen>
           );
           try {
             if (items.isEmpty || !mounted) break;
-            await _sendPicked(MediaSendResult(items: items, caption: caption));
+            await _sendPicked(
+              MediaSendResult(
+                items: items,
+                caption: caption,
+                quality: r.quality,
+              ),
+            );
           } finally {
             await shredPickedImages([for (final m in items) ?m.video]);
           }
@@ -5745,6 +5750,12 @@ class _ChatScreenState extends State<ChatScreen>
       if (mounted) showHaloToast(context, l10n.cameraCouldNotStripThat);
       return null;
     }
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(bytes) == PictureKind.gif && bytes.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
+      return null;
+    }
     // the chat went while it was cleaned: nothing is written
     if (!mounted) return null;
     final msgUid = uid ?? newMsgUid();
@@ -5904,18 +5915,30 @@ class _ChatScreenState extends State<ChatScreen>
     _keepDraft();
     _scrollToEnd();
     final ready = <(_Msg, _Ready)>[];
+    // the size the sheet picked for this send, the setting otherwise
+    final quality = r.quality ?? await loadPhotoQuality();
     for (final (k, go) in plan.indexed) {
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
+      // a video made smaller first, at the photos' size choice: standard
+      // about 720p, original as it was taken
+      final shrunk = v == null
+          ? null
+          : await shrinkVideo(v.path, quality, uid: m.msgUid);
+      final small = shrunk?.path;
+      // stopped on its bubble while it was made smaller: it does not go
+      if (shrunk?.stopped ?? false) continue;
       final one = v != null
           ? await _readyFile(
-              v.path,
-              madeVideoName(v.name),
+              small ?? v.path,
+              // made smaller it is an mp4, whatever it was picked as
+              madeVideoName(small != null ? 'v.mp4' : v.name),
               uid: m.msgUid,
               asked: true,
             )
           : await _readyPhoto(go.item.photo!, uid: m.msgUid);
+      if (small != null) await shredFile(small);
       if (one != null) ready.add((m, one));
     }
     if (!mounted) {
@@ -5971,7 +5994,8 @@ class _ChatScreenState extends State<ChatScreen>
     for (final run in r.runs) {
       for (final p in run.picks) {
         if (run.media && !p.video) continue;
-        weighs += p.size;
+        // a video made smaller is asked about at what it goes as
+        weighs += r.goesAs[p.path] ?? p.size;
         if (!run.media) files.add(p);
       }
     }
@@ -6154,9 +6178,11 @@ class _ChatScreenState extends State<ChatScreen>
     final shown = _messages.where(
       (m) => m.msgUid != null && m.msgUid == msg.msgUid,
     );
-    final later = dropTryLater(result) || dropDayDone(result);
+    final later =
+        dropTryLater(result) || dropDayDone(result) || dropNeedsTor(result);
     if (dropTryLater(result)) showHaloToast(context, l10n.fileServerTryLater);
     if (dropDayDone(result)) showHaloToast(context, l10n.fileDayLimit);
+    if (dropNeedsTor(result)) showHaloToast(context, l10n.fileNeedsTor);
     setState(() {
       for (final m in {msg, ...shown}) {
         m.sending = false;
@@ -6202,7 +6228,7 @@ class _ChatScreenState extends State<ChatScreen>
     if (data == null) return;
     // a gif must not be re-encoded, that kills the animation, so it skips the
     // resize path. capped to keep send time and memory sane over tor.
-    if (data.length > 8 * 1024 * 1024) {
+    if (data.length > kGifMostBytes) {
       if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
       return;
     }
@@ -8038,6 +8064,18 @@ class _ChatScreenState extends State<ChatScreen>
     );
   }
 
+  // a voice note records in this chat, or stopped: the same frames and
+  // rules as typing (typing.dart)
+  void _recording(bool on) {
+    if (_isDev || widget.support) return;
+    unawaited(appState.recordingNow(widget.peerHaloId, on: on));
+  }
+
+  void _recordingTick() {
+    if (_isDev || widget.support) return;
+    unawaited(appState.recordingBeat(widget.peerHaloId));
+  }
+
   // where this chat's draft is kept, while the session still holds the
   // chat where it did when the chat opened: a chat left behind by a lock
   // or a hide writes nothing
@@ -9192,6 +9230,8 @@ class _ChatScreenState extends State<ChatScreen>
                                 disguise: _voiceDisguise,
                                 disguiseLocked: _devAnon,
                                 onVoice: _sendVoice,
+                                onRecording: _recording,
+                                onRecordingTick: _recordingTick,
                               ),
                             ),
                           ],
@@ -9809,6 +9849,11 @@ class _ChatHead extends StatelessWidget {
                       showing: appState.typing.board.of(
                         appState.typingKey(haloId),
                       ),
+                      recording: appState.typing.board.recordingOf(
+                        appState.typingKey(haloId),
+                      ),
+                      // the header's line is narrow: one word
+                      shortRecording: true,
                       style: typingStyle(size: 10, mono: true),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -10207,6 +10252,10 @@ class _NavBtn extends StatelessWidget {
 // a voice note's bubble, by its message: the key play-on finds it by
 String _voiceKeyOf(_Msg m) => 'vb_${m.msgUid ?? m.filePath}';
 
+/// a photo, video or file of ours that went and has no receipt this long
+/// after it was written says it waits for them
+const kWaitsThemAfter = Duration(minutes: 2);
+
 class _Bubble extends StatelessWidget {
   // uids whose entrance animation already played, so a list rebuild doesn't
   // replay it
@@ -10441,8 +10490,19 @@ class _Bubble extends StatelessWidget {
         unconfirmed;
     // ours kept until it can go says so in its bubble: its time and a clock
     final showStamp = (showTime || (isOut && parked)) && !frameless;
+    // ours that cannot go yet, or went and is not with them after a while
+    // (a session starting afresh, their phone away): never a bare clock,
+    // the pill says what it waits for
+    final waitsThem =
+        isOut &&
+        !pending &&
+        !failedShown &&
+        (parked ||
+            (waitsAck &&
+                DateTime.now().difference(msg.when) > kWaitsThemAfter));
     // a set of files shows each row's own ring: no pill under it
-    final showPill = isOut && pending && !(album?.tag.files ?? false);
+    final showPill =
+        isOut && (pending || waitsThem) && !(album?.tag.files ?? false);
     final reacted = msg.reactions.isNotEmpty;
     final roomTime = motionStill(context) ? Duration.zero : kHouseTime;
     // full ink for 4.5:1 on every accent: the small mono size keeps it
@@ -11503,7 +11563,7 @@ class _Bubble extends StatelessWidget {
                                   ),
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
-                                  waiting: waitsAccept,
+                                  waiting: waitsAccept || waitsThem,
                                 ),
                               ],
                             ),
@@ -12099,6 +12159,9 @@ class _Composer extends StatelessWidget {
   // on for good in this chat: the anonymous dev chat
   final bool disguiseLocked;
   final void Function(VoiceTake take) onVoice;
+  // the recorder runs or stopped, and its tick: the recording indicator
+  final void Function(bool on)? onRecording;
+  final VoidCallback? onRecordingTick;
   // photos, files, the camera and voice notes: off in a request to a
   // stranger until they accept
   final bool media;
@@ -12128,6 +12191,8 @@ class _Composer extends StatelessWidget {
     required this.disguise,
     this.disguiseLocked = false,
     required this.onVoice,
+    this.onRecording,
+    this.onRecordingTick,
     this.voice = true,
   });
 
@@ -12379,6 +12444,8 @@ class _Composer extends StatelessWidget {
                             disguise: disguise,
                             disguiseLocked: disguiseLocked,
                             onSend: onVoice,
+                            onRecording: onRecording,
+                            onRecordingTick: onRecordingTick,
                           ),
                         )
                       : KeyedSubtree(
