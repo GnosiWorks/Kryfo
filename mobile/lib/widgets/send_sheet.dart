@@ -147,7 +147,9 @@ class SendSheetResult {
   }
 }
 
-const _photoExts = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif'};
+// a gif picked as a file goes as the gif it is, moving, as one from the
+// gallery or the gif picker does
+const _photoExts = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.gif'};
 
 /// [p] as the photo it is, when it was picked as a file
 SendPick asPhotoPick(SendPick p) {

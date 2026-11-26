@@ -258,4 +258,39 @@ void main() {
       expect(t.takeException(), isNull);
     });
   }
+
+  group('on a computer', () {
+    setUp(() => videoShrinkHereForTest = false);
+
+    testWidgets('a video goes whole, and the sheet says so: no size choice '
+        'for it', (t) async {
+      await open(t, most: 50 * _mb, picks: [video()]);
+      expect(find.text(l10n.trayVideoDeskLine), findsOneWidget);
+      expect(find.text(l10n.videoQualityTitle), findsNothing);
+      // its real size, and the limit, before send
+      expect(find.textContaining('30.9'), findsWidgets);
+      await shot(t, 'desktop');
+    });
+
+    testWidgets('past an older phone\'s 15 mb it says so and holds send', (
+      t,
+    ) async {
+      final h = t.ensureSemantics();
+      await open(t, most: 15 * _mb, picks: [video()]);
+      expect(
+        find.text(fileTooBigLine((30.9 * _mb).round(), 15 * _mb)),
+        findsOneWidget,
+      );
+      expect(sendOn(t), isFalse);
+      h.dispose();
+    });
+  });
+
+  test('a gif picked as a file goes as a gif', () {
+    SendPick f(String n) =>
+        SendPick(path: '/x/$n', name: n, size: 10, from: SendTab.files);
+    expect(asPhotoPick(f('dance.gif')).media, isTrue);
+    expect(asPhotoPick(f('dance.gif')).video, isFalse);
+    expect(asPhotoPick(f('notes.pdf')).media, isFalse);
+  });
 }
