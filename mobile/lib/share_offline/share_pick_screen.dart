@@ -6,6 +6,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 
+import '../dlog.dart';
 import '../l10n/l10n.dart';
 import '../store.dart' show kPlayBuild;
 import '../theme.dart';
@@ -60,7 +61,10 @@ final shareReady = ValueNotifier<bool>(false);
 void warmSharePack() {
   hookShareInChat();
   hookPhoneFetch();
-  sharePack().then((p) => shareReady.value = p != null);
+  sharePack().then(
+    (p) => shareReady.value = p != null,
+    onError: (Object e) => dlog('share: pack not read (${e.runtimeType})'),
+  );
 }
 
 /// the pack read again, after the other file came

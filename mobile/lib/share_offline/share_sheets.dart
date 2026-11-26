@@ -305,10 +305,14 @@ String shareNote(SharePack pack, {String? olderSum}) {
   final main = pack.older == null ? pack.fileName : pack.fileOf(pack.main).name;
   final b = StringBuffer()
     ..writeln(l10n.shareNoteTitle(pack.version))
-    ..writeln()
-    ..writeln(l10n.shareNoteHow(main));
-  if (pack.older != null) b.writeln(l10n.sharePickFirst);
+    ..writeln();
+  if (pack.older != null) {
+    b
+      ..writeln(l10n.sharePickFirst)
+      ..writeln();
+  }
   b
+    ..writeln(l10n.shareNoteHow(main))
     ..writeln()
     ..writeln('    ${pack.words.join(' ')}')
     ..writeln()

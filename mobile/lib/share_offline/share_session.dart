@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../dlog.dart';
 import 'share_api.dart';
 import 'share_page.dart';
 
@@ -76,10 +77,16 @@ Future<SharePack?> loadPack(
   bool strict = kReleaseMode,
 }) async {
   final own = await platform.ownPackage();
-  if (own == null || !own.shareable(strict: strict)) return null;
+  if (own == null || !own.shareable(strict: strict)) {
+    dlog('share: own file not offered (${own == null ? 'unread' : 'checks'})');
+    return null;
+  }
   final version = own.version ?? '';
   final words = server.words(own.cert!);
-  if (words.length != 4) return null;
+  if (words.length != 4) {
+    dlog('share: no words for the file');
+    return null;
+  }
   final extra =
       await (shareExtraPackages?.call(version) ??
           Future.value(const <ExtraPackage>[]));
