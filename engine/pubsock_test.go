@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/hex"
 	"os"
+	"slices"
 	"sync"
 	"testing"
 	"time"
@@ -390,5 +391,59 @@ func TestAGroupPostKeepsToThePublishCap(t *testing.T) {
 	t.Logf("at most %d publish sockets for 24 addresses, the open chat's send in %s", most, firstTook.Round(time.Millisecond))
 	if most > 4 {
 		t.Fatalf("%d publish sockets through tor at once, the cap is 4", most)
+	}
+}
+
+// a one-to-one written while a big group post goes out is not served after
+// the post: the places go round the bursts. PUBFAIR_OFF=1: one line, first
+// come first served, as before
+func TestAOneToOneDoesNotWaitBehindAGroupPost(t *testing.T) {
+	socks := newSocksStandIn(t)
+	// each publish takes a round trip a slow circuit takes
+	socks.lag = 40 * time.Millisecond
+	a := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, a)
+	oldCap, oldIdle, oldGap := pubCap, pubIdle, pubBurstGap
+	pubCap, pubIdle = 4, time.Minute
+	if os.Getenv("PUBFAIR_OFF") == "1" {
+		pubBurstGap = 0
+	}
+	t.Cleanup(func() { pubCap, pubIdle, pubBurstGap = oldCap, oldIdle, oldGap })
+	me, err := identityOf(mainIdent)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var post []nostr.Event
+	for i := 0; i < 120; i++ {
+		e, _ := wrapsTo(t, me, newXid(t).pub, 1)
+		post = append(post, e...)
+	}
+	one, _ := wrapsTo(t, me, newXid(t).pub, 1)
+	var mu sync.Mutex
+	var order []string
+	land := func(ev nostr.Event, name string, wg *sync.WaitGroup) {
+		defer wg.Done()
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		if nostrPublishMulti(ctx, laneEveryday, ev) == 0 {
+			t.Errorf("%s: no relay took it", name)
+		}
+		mu.Lock()
+		order = append(order, name)
+		mu.Unlock()
+	}
+	var wg sync.WaitGroup
+	for _, ev := range post {
+		wg.Add(1)
+		go land(ev, "post", &wg)
+	}
+	time.Sleep(150 * time.Millisecond)
+	wg.Add(1)
+	go land(one[0], "one", &wg)
+	wg.Wait()
+	at := slices.Index(order, "one")
+	t.Logf("the one-to-one landed %d of %d", at+1, len(order))
+	if at < 0 || at > 40 {
+		t.Fatalf("the one-to-one landed %d of %d: it waited behind the post", at+1, len(order))
 	}
 }
