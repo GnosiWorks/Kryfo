@@ -325,12 +325,13 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		s.fail("4 soak: %d sends failed", sendFails.Load())
 	}
 	if s.sendP95 > 0 {
-		lim := 2 * s.sendP95
+		// the stand-in answers in milliseconds: a floor for timer noise
+		lim := max(2*s.sendP95, 250*time.Millisecond)
 		smu.Lock()
 		p, o := ltQuant(sends, 0.95), ltQuant(opens, 0.95)
 		smu.Unlock()
 		if p > lim || o > lim {
-			s.fail("4 soak: send p95 %s, open chat's %s, at most %s (2x the 500 run's)", p, o, lim)
+			s.fail("4 soak: send p95 %s, open chat's %s, at most %s (2x the 500 run's, 250 ms at least)", p, o, lim)
 		}
 	}
 	if notOK.Load() > 0 {
