@@ -25,8 +25,13 @@ extension AppStateRefresh on AppState {
     try {
       return await runZoned(body, zoneValues: {_homeBatchKey: b});
     } finally {
-      if (b.contacts) await _refreshContactsNow();
-      if (b.groups) await _refreshGroupsNow();
+      // a list that will not read leaves what the batch kept as it is
+      try {
+        if (b.contacts) await _refreshContactsNow();
+        if (b.groups) await _refreshGroupsNow();
+      } catch (e) {
+        dlog('home: not rebuilt after the batch (${e.runtimeType})');
+      }
     }
   }
 

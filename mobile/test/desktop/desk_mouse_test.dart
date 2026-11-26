@@ -432,12 +432,21 @@ void main() {
     });
 
     test('voice and translation downloads ask the same on a computer', () {
+      // the packs take the files' unmeteredNow everywhere, a computer too
+      final s = File('lib/translate/downloads.dart').readAsStringSync();
+      expect(
+        s,
+        contains('static Future<bool> _unmetered() => unmeteredNow();'),
+      );
       for (final f in [
         'lib/voice/voice_transcripts.dart',
         'lib/translate/hub_live.dart',
       ]) {
-        final s = File(f).readAsStringSync();
-        expect(s, contains('if (onDesktop) return unmeteredNow();'), reason: f);
+        expect(
+          File(f).readAsStringSync(),
+          isNot(contains('onWifi: _onWifi')),
+          reason: f,
+        );
       }
     });
   });
