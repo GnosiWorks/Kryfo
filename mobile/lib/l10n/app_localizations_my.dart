@@ -13038,4 +13038,15 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'အပ်ဒိတ်ကို မစတင်နိုင်ပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။';
+
+  @override
+  String get shareKryfoOlder => 'ဖုန်းအဟောင်းများအတွက် Kryfo';
+
+  @override
+  String get sharePickFirst => 'ပထမတစ်ခုကို ရွေးပါ။ မထည့်သွင်းနိုင်လျှင် နောက်တစ်ခုကို စမ်းပါ။';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

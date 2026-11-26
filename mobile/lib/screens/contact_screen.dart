@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../contact_name.dart' show handleFor, namesRuleOn, shownName;
 import '../chat_shots.dart' show ChatShots, ShotsPacer;
 import '../contact_status.dart';
 import '../devchat/dev_key.dart' show isDevChat;
@@ -471,7 +472,7 @@ class _ContactScreenState extends State<ContactScreen> {
   String? get _nickname => _c != null
       ? _c!['nickname'] as String?
       : widget.nickname ?? _seen?.nickname;
-  String get _name => _nickname ?? widget.haloId;
+  String get _name => shownName(widget.haloId, _nickname);
 
   Future<void> _openShared(SharedTab tab) => openShared(
     context,
@@ -683,7 +684,23 @@ class _ContactScreenState extends State<ContactScreen> {
                         ],
                       ),
                     ),
-                    if (_nickname != null) ...[
+                    // the names rule: their @name and their three words
+                    // both, whatever the first line says
+                    if (namesRuleOn &&
+                        _nickname != null &&
+                        handleFor(widget.haloId) != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        '@${handleFor(widget.haloId)}',
+                        style: HaloType.sans(
+                          size: 14,
+                          weight: FontWeight.w500,
+                          color: HaloColors.text,
+                        ),
+                      ),
+                    ],
+                    if (_nickname != null ||
+                        (namesRuleOn && handleFor(widget.haloId) != null)) ...[
                       const SizedBox(height: 4),
                       Text(
                         widget.haloId,

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // chat screen: bubbles, composer, live receive over tor.
 
+import '../contact_name.dart' show shownName;
 import '../lock_state.dart';
 import '../capture_watch.dart';
 import '../chat_find.dart';
@@ -9648,8 +9649,8 @@ class _ChatHead extends StatelessWidget {
                                   ),
                           ),
                           child: Text(
-                            nickname ?? haloId,
-                            key: ValueKey<String>(nickname ?? haloId),
+                            shownName(haloId, nickname),
+                            key: ValueKey<String>(shownName(haloId, nickname)),
                             overflow: TextOverflow.ellipsis,
                             style: HaloType.sans(
                               size: onDesktop ? 15.5 : 14,

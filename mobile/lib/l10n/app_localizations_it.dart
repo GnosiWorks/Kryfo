@@ -13105,4 +13105,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Impossibile avviare l\'aggiornamento. Riprova tra un momento.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo per telefoni meno recenti';
+
+  @override
+  String get sharePickFirst => 'Scegli il primo. Se non si installa, prova l\'altro.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

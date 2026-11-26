@@ -13098,4 +13098,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Couldn\'t start the update. Try again in a moment.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo for older phones';
+
+  @override
+  String get sharePickFirst => 'Pick the first one. If it won\'t install, try the other.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

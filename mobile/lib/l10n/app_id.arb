@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "Nanti",
   "pcUpdateRefused": "Unduhan ini tidak cocok dengan rilis yang ditandatangani, jadi tidak ada yang dipasang. Dapatkan Kryfo dari halaman unduhan.",
   "pcUpdateNoFolder": "Kryfo tidak bisa memperbarui foldernya sendiri di sini. Halaman unduhan punya versi barunya.",
-  "pcUpdateCouldNotStart": "Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi."
+  "pcUpdateCouldNotStart": "Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi.",
+  "shareKryfoOlder": "Kryfo untuk ponsel lama",
+  "sharePickFirst": "Pilih yang pertama. Jika tidak bisa dipasang, coba yang lain.",
+  "shareNameSize": "{name} · {size}"
 }

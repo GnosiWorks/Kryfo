@@ -22683,6 +22683,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t start the update. Try again in a moment.'**
   String get pcUpdateCouldNotStart;
+
+  /// share_offline: the universal app file, offered next to the main one on every share screen (behind the share switch, off by default)
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for older phones'**
+  String get shareKryfoOlder;
+
+  /// share_offline: one line under the two app files on every share screen and the download page
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the first one. If it won\'t install, try the other.'**
+  String get sharePickFirst;
+
+  /// share_offline: an app file and its size, as "Kryfo · 93 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {size}'**
+  String shareNameSize(String name, String size);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

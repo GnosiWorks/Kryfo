@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "稍後",
   "pcUpdateRefused": "此下載與簽署的發行版本不符，因此沒有安裝任何內容。請從下載頁面取得 Kryfo。",
   "pcUpdateNoFolder": "Kryfo 無法在這裡更新自己的資料夾。新版本在下載頁面上。",
-  "pcUpdateCouldNotStart": "無法開始更新。請稍後再試。"
+  "pcUpdateCouldNotStart": "無法開始更新。請稍後再試。",
+  "shareKryfoOlder": "適用於舊手機的 Kryfo",
+  "sharePickFirst": "先選第一個。裝不上的話，再試另一個。",
+  "shareNameSize": "{name} · {size}"
 }

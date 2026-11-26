@@ -13028,4 +13028,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo untuk ponsel lama';
+
+  @override
+  String get sharePickFirst => 'Pilih yang pertama. Jika tidak bisa dipasang, coba yang lain.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "Depois",
   "pcUpdateRefused": "Este download não correspondia à versão assinada, por isso nada foi instalado. Baixe o Kryfo na página de download.",
   "pcUpdateNoFolder": "O Kryfo não consegue atualizar a própria pasta aqui. A página de download tem a nova versão.",
-  "pcUpdateCouldNotStart": "Não foi possível iniciar a atualização. Tente de novo em instantes."
+  "pcUpdateCouldNotStart": "Não foi possível iniciar a atualização. Tente de novo em instantes.",
+  "shareKryfoOlder": "Kryfo para celulares antigos",
+  "sharePickFirst": "Escolha o primeiro. Se não instalar, tente o outro.",
+  "shareNameSize": "{name} · {size}"
 }

@@ -13101,4 +13101,15 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo ለቆዩ ስልኮች';
+
+  @override
+  String get sharePickFirst => 'የመጀመሪያውን ይምረጡ። ካልተጫነ ሌላውን ይሞክሩ።';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

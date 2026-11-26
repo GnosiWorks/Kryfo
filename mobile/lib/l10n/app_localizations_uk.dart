@@ -13240,4 +13240,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Не вдалося почати оновлення. Спробуйте ще раз за мить.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo для старих телефонів';
+
+  @override
+  String get sharePickFirst => 'Вибери перший. Якщо не встановиться, спробуй інший.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

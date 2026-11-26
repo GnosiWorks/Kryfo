@@ -8,16 +8,42 @@ class ContactName {
   final String main;
   // the three words under it, null when they are already the first line
   final String? words;
-  const ContactName._(this.main, this.words);
+  // their @name without the @, when the names rule knows one
+  final String? handle;
+  const ContactName._(this.main, this.words, [this.handle]);
   bool get named => words != null;
+}
+
+/// the names rule, off by default: the name you gave them, else their
+/// @name, else their three words. off, a list shows what it always did
+bool namesRuleOn = const bool.fromEnvironment('KRYFO_NAMES_RULE');
+
+/// their @name, when this phone knows it. nothing keeps one yet: the
+/// mockups fill it, a later change keeps the one an add by @name found
+String? Function(String id)? contactHandleOf;
+
+final _handleShape = RegExp(r'^[a-z0-9_]{3,20}$');
+
+/// [id]'s @name under the rule, null when off or unknown
+String? handleFor(String id) {
+  if (!namesRuleOn) return null;
+  final h = contactHandleOf?.call(id);
+  return h != null && _handleShape.hasMatch(h) ? h : null;
 }
 
 // a blank name counts as none
 ContactName contactName(String id, String? nickname) {
+  final h = handleFor(id);
   final n = nickname?.trim();
-  if (n == null || n.isEmpty) return ContactName._(id, null);
-  return ContactName._(n, id);
+  if (n == null || n.isEmpty) {
+    return h == null ? ContactName._(id, null) : ContactName._('@$h', id, h);
+  }
+  return ContactName._(n, id, h);
 }
+
+/// the first line a row shows: today's nickname-or-words with the rule off
+String shownName(String id, String? nickname) =>
+    namesRuleOn ? contactName(id, nickname).main : (nickname ?? id);
 
 // a search hits the name you gave them or their three words
 bool contactMatches(String query, String id, String? nickname) {

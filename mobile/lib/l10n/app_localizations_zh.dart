@@ -13028,6 +13028,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '无法开始更新。请稍后再试。';
+
+  @override
+  String get shareKryfoOlder => '适用于旧手机的 Kryfo';
+
+  @override
+  String get sharePickFirst => '先选第一个。装不上的话，再试另一个。';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25936,4 +25947,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pcUpdateCouldNotStart => '無法開始更新。請稍後再試。';
+
+  @override
+  String get shareKryfoOlder => '適用於舊手機的 Kryfo';
+
+  @override
+  String get sharePickFirst => '先選第一個。裝不上的話，再試另一個。';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

@@ -4,6 +4,7 @@
 import 'history_copy_screen.dart';
 import 'saved_screen.dart';
 import 'transport_screen.dart';
+import '../contact_name.dart' show shownName;
 import '../widgets/desk_menu.dart';
 import '../devices/link_check.dart' show LinkCheckStage, linkCheck;
 import '../widgets/link_check_pill.dart';
@@ -3920,7 +3921,7 @@ class _Row extends StatelessWidget {
                               children: [
                                 Flexible(
                                   child: Text(
-                                    c.nickname ?? c.haloId,
+                                    shownName(c.haloId, c.nickname),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: HaloType.sans(

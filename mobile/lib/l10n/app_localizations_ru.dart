@@ -13243,4 +13243,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Не удалось начать обновление. Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo для старых телефонов';
+
+  @override
+  String get sharePickFirst => 'Выбери первый. Если не установится, попробуй другой.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

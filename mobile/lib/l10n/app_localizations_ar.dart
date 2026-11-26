@@ -13366,4 +13366,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'تعذّر بدء التحديث. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo للهواتف الأقدم';
+
+  @override
+  String get sharePickFirst => 'اختر الأول. إن لم يُثبَّت، جرّب الآخر.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · ⁨$size⁩';
+  }
 }

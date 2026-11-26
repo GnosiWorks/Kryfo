@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "በኋላ",
   "pcUpdateRefused": "ይህ ውርድ ከተፈረመው ልቀት ጋር አልተዛመደም፣ ስለዚህ ምንም አልተጫነም። Kryfoን ከማውረጃ ገጹ ያግኙ።",
   "pcUpdateNoFolder": "Kryfo እዚህ የራሱን አቃፊ ማዘመን አይችልም። አዲሱ ስሪት በማውረጃ ገጹ ላይ አለ።",
-  "pcUpdateCouldNotStart": "ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።"
+  "pcUpdateCouldNotStart": "ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።",
+  "shareKryfoOlder": "Kryfo ለቆዩ ስልኮች",
+  "sharePickFirst": "የመጀመሪያውን ይምረጡ። ካልተጫነ ሌላውን ይሞክሩ።",
+  "shareNameSize": "{name} · {size}"
 }

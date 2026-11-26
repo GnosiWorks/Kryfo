@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "Später",
   "pcUpdateRefused": "Dieser Download passte nicht zur signierten Version, darum wurde nichts installiert. Hol dir Kryfo von der Download-Seite.",
   "pcUpdateNoFolder": "Kryfo kann seinen eigenen Ordner hier nicht aktualisieren. Die neue Version gibt es auf der Download-Seite.",
-  "pcUpdateCouldNotStart": "Das Update konnte nicht starten. Versuch es gleich noch einmal."
+  "pcUpdateCouldNotStart": "Das Update konnte nicht starten. Versuch es gleich noch einmal.",
+  "shareKryfoOlder": "Kryfo für ältere Handys",
+  "sharePickFirst": "Nimm den ersten. Lässt er sich nicht installieren, nimm den anderen.",
+  "shareNameSize": "{name} · {size}"
 }

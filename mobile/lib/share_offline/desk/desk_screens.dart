@@ -18,6 +18,7 @@ import '../../wide/wide_pane.dart' show deskPush;
 import '../../widgets/motion.dart' show haloRoute;
 import '../share_api.dart';
 import '../share_flow_screen.dart' show ShareQr;
+import '../share_page.dart' show shareBothOn;
 import '../share_session.dart' show StopWhy;
 import '../share_widgets.dart';
 import 'desk_api.dart';
@@ -1360,7 +1361,8 @@ class DeskOtherScreen extends StatefulWidget {
 }
 
 class _DeskOtherScreenState extends State<DeskOtherScreen> {
-  final _on = <DeskKind>{DeskKind.arm64};
+  // both apps by default when every share screen offers both
+  final _on = <DeskKind>{DeskKind.arm64, if (shareBothOn) DeskKind.universal};
   FetchStatus _st = const FetchStatus();
   bool _started = false;
   Timer? _t;

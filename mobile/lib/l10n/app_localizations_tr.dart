@@ -13089,4 +13089,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Güncelleme başlatılamadı. Birazdan tekrar deneyin.';
+
+  @override
+  String get shareKryfoOlder => 'Eski telefonlar için Kryfo';
+
+  @override
+  String get sharePickFirst => 'İlkini seç. Yüklenmezse diğerini dene.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

@@ -13028,4 +13028,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Không thể bắt đầu cập nhật. Hãy thử lại sau giây lát.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo cho điện thoại cũ';
+
+  @override
+  String get sharePickFirst => 'Chọn cái đầu tiên. Nếu không cài được, hãy thử cái còn lại.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

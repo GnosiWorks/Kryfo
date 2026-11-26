@@ -12,6 +12,7 @@ import '../widgets/halo_sheet.dart';
 import '../widgets/motion.dart' show haloRoute, motionStill;
 import '../widgets/sheet_handle.dart';
 import 'share_api.dart' show sharePlatform;
+import 'share_page.dart' show shareBothOn;
 import 'share_pick_screen.dart' show megabytesOf;
 import 'share_session.dart';
 import 'share_widgets.dart';
@@ -21,8 +22,87 @@ Widget _sheetTitle(String t) => Text(
   style: HaloType.serif(size: 22, italic: true, color: HaloColors.text),
 );
 
+/// one app file as the sheets show it: its tile, its name, its size
+Widget _appCard(String name, int size) => ShareCard(
+  child: Row(
+    children: [
+      const KTile(size: 42),
+      const SizedBox(width: 12),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              name,
+              style: HaloType.sans(
+                size: 14.5,
+                weight: FontWeight.w600,
+                color: HaloColors.text,
+              ),
+            ),
+            Text(
+              l10n.shareSignedSize(l10n.shareMb(megabytesOf(size))),
+              style: shareSm(),
+            ),
+          ],
+        ),
+      ),
+    ],
+  ),
+);
+
+/// both apps the same way: kryfo, then kryfo for older phones, each with a
+/// button of its own to send it, and the one line under them
+Future<void> _showBothSheet(BuildContext context, SharePack pack) {
+  final older = pack.olderFile!;
+  Widget send(BuildContext ctx, String label, String path, String name) =>
+      ShareButton(
+        label: label,
+        icon: Icons.share_outlined,
+        onTap: () async {
+          Navigator.of(ctx).pop();
+          await sharePlatform.shareApk(path, name);
+        },
+      );
+  return showHaloSheet<void>(
+    context,
+    builder: (ctx) => SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(kShareSide, 0, kShareSide, 22),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SheetHandle(),
+            const SizedBox(height: 16),
+            _sheetTitle(l10n.shareAppFile),
+            const SizedBox(height: 14),
+            _appCard('Kryfo', pack.size),
+            const SizedBox(height: 8),
+            _appCard(l10n.shareKryfoOlder, pack.older!.size),
+            const SizedBox(height: 12),
+            Text(l10n.sharePickFirst, style: shareSm()),
+            const SizedBox(height: 14),
+            Text(l10n.shareFileLine, style: shareSm()),
+            const SizedBox(height: 12),
+            WordTiles(pack.words),
+            const SizedBox(height: 16),
+            send(ctx, 'Kryfo', pack.own.path, pack.fileName),
+            const SizedBox(height: 8),
+            send(ctx, l10n.shareKryfoOlder, older.path, older.name),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 /// the app file, then android's own share sheet
 Future<void> showFileSheet(BuildContext context, SharePack pack) {
+  if (shareBothOn && pack.olderFile != null) {
+    return _showBothSheet(context, pack);
+  }
   return showHaloSheet<void>(
     context,
     builder: (ctx) => SafeArea(
@@ -105,6 +185,10 @@ Future<void> showUsbSheet(BuildContext context, SharePack pack) async {
             Text(l10n.shareUsbLine, style: shareSm()),
             const SizedBox(height: 14),
             _SavedFiles(pack: pack, hints: true),
+            if (shareBothOn && pack.olderFile != null) ...[
+              const SizedBox(height: 12),
+              Text(l10n.sharePickFirst, style: shareSm()),
+            ],
             const SizedBox(height: 16),
             ShareButton(
               label: l10n.shareChooseWhere,
@@ -165,6 +249,7 @@ class _SavedFiles extends StatelessWidget {
         ],
       ),
     );
+    final both = shareBothOn && pack.olderFile != null;
     return Container(
       decoration: BoxDecoration(
         color: HaloColors.surface2,
@@ -175,9 +260,28 @@ class _SavedFiles extends StatelessWidget {
         children: [
           row(
             const KTile(size: 34),
-            pack.fileName,
-            l10n.shareMb(megabytesOf(pack.size)),
+            both ? 'Kryfo' : pack.fileName,
+            both
+                ? l10n.shareNameSize(
+                    pack.fileName,
+                    l10n.shareMb(megabytesOf(pack.size)),
+                  )
+                : l10n.shareMb(megabytesOf(pack.size)),
           ),
+          if (both) ...[
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 58),
+              child: Container(height: 0.5, color: HaloColors.line),
+            ),
+            row(
+              const KTile(size: 34),
+              l10n.shareKryfoOlder,
+              l10n.shareNameSize(
+                pack.olderFile!.name,
+                l10n.shareMb(megabytesOf(pack.older!.size)),
+              ),
+            ),
+          ],
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 58),
             child: Container(height: 0.5, color: HaloColors.line),

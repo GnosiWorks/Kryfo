@@ -13032,4 +13032,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get shareKryfoOlder => '오래된 휴대폰용 Kryfo';
+
+  @override
+  String get sharePickFirst => '먼저 첫 번째를 고르세요. 설치되지 않으면 다른 하나를 써 보세요.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

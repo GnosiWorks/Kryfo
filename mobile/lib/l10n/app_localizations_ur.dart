@@ -13101,4 +13101,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'اپ ڈیٹ شروع نہیں ہو سکی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get shareKryfoOlder => 'پرانے فونز کے لیے Kryfo';
+
+  @override
+  String get sharePickFirst => 'پہلا چنیں۔ اگر انسٹال نہ ہو تو دوسرا آزمائیں۔';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · ⁨$size⁩';
+  }
 }

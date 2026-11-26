@@ -43,6 +43,16 @@ class SharePack {
 
   /// the size most people get
   int get size => main.size;
+
+  /// the file for older phones, when this phone keeps it
+  ShareFile? get olderFile {
+    if (older == null) return null;
+    for (final f in files) {
+      if (f.id == older!.id) return f;
+    }
+    return null;
+  }
+
   String get fileName => 'Kryfo-$version.apk';
 }
 

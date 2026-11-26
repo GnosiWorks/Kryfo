@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "Później",
   "pcUpdateRefused": "To pobranie nie zgadzało się z podpisanym wydaniem, więc nic nie zostało zainstalowane. Pobierz Kryfo ze strony pobierania.",
   "pcUpdateNoFolder": "Kryfo nie może tu zaktualizować własnego folderu. Nowa wersja jest na stronie pobierania.",
-  "pcUpdateCouldNotStart": "Nie udało się rozpocząć aktualizacji. Spróbuj ponownie za chwilę."
+  "pcUpdateCouldNotStart": "Nie udało się rozpocząć aktualizacji. Spróbuj ponownie za chwilę.",
+  "shareKryfoOlder": "Kryfo na starsze telefony",
+  "sharePickFirst": "Wybierz pierwszy. Jeśli się nie zainstaluje, spróbuj drugiego.",
+  "shareNameSize": "{name} · {size}"
 }

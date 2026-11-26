@@ -13032,4 +13032,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => '更新を開始できませんでした。少ししてからもう一度お試しください。';
+
+  @override
+  String get shareKryfoOlder => '古いスマホ用 Kryfo';
+
+  @override
+  String get sharePickFirst => 'まず上のほうを選んでください。インストールできなければ、もう一方を。';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
 }

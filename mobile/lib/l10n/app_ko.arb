@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "나중에",
   "pcUpdateRefused": "이 다운로드가 서명된 릴리스와 일치하지 않아 아무것도 설치하지 않았어요. 다운로드 페이지에서 Kryfo를 받으세요.",
   "pcUpdateNoFolder": "여기서는 Kryfo가 자기 폴더를 업데이트할 수 없어요. 새 버전은 다운로드 페이지에 있어요.",
-  "pcUpdateCouldNotStart": "업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요."
+  "pcUpdateCouldNotStart": "업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요.",
+  "shareKryfoOlder": "오래된 휴대폰용 Kryfo",
+  "sharePickFirst": "먼저 첫 번째를 고르세요. 설치되지 않으면 다른 하나를 써 보세요.",
+  "shareNameSize": "{name} · {size}"
 }

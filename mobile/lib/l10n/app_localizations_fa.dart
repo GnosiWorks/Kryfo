@@ -13083,4 +13083,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'به‌روزرسانی شروع نشد. چند لحظه بعد دوباره امتحان کنید.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo برای گوشی‌های قدیمی‌تر';
+
+  @override
+  String get sharePickFirst => 'اولی را انتخاب کنید. اگر نصب نشد، دیگری را امتحان کنید.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · ⁨$size⁩';
+  }
 }

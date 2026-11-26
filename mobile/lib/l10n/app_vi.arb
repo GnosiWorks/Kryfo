@@ -3729,5 +3729,8 @@
   "pcUpdateLater": "Để sau",
   "pcUpdateRefused": "Bản tải này không khớp với bản phát hành đã ký, nên không có gì được cài. Hãy lấy Kryfo từ trang tải về.",
   "pcUpdateNoFolder": "Kryfo không thể cập nhật thư mục của chính nó ở đây. Trang tải về có phiên bản mới.",
-  "pcUpdateCouldNotStart": "Không thể bắt đầu cập nhật. Hãy thử lại sau giây lát."
+  "pcUpdateCouldNotStart": "Không thể bắt đầu cập nhật. Hãy thử lại sau giây lát.",
+  "shareKryfoOlder": "Kryfo cho điện thoại cũ",
+  "sharePickFirst": "Chọn cái đầu tiên. Nếu không cài được, hãy thử cái còn lại.",
+  "shareNameSize": "{name} · {size}"
 }
