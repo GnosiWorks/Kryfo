@@ -199,7 +199,18 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		}
 		pmu.Unlock()
 		if len(contacts) > 0 {
-			go send(contacts[rng.Intn(len(contacts))], &sends)
+			to := contacts[rng.Intn(len(contacts))]
+			if minute%5 == 0 && len(members) > 0 {
+				// written while the post goes out: a person writes seconds
+				// after a post, never in the same millisecond, which the
+				// line would take as one burst with it
+				go func() {
+					time.Sleep(2 * time.Second)
+					send(to, &sends)
+				}()
+			} else {
+				go send(to, &sends)
+			}
 		}
 		if minute%5 == 0 && len(members) > 0 {
 			// the group post: a send to every member at once, as the app's
