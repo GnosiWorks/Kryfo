@@ -28,3 +28,30 @@ func TestOurRelaysAskLessOutOfSight(t *testing.T) {
 		t.Fatalf("back in front: %s", d)
 	}
 }
+
+// review f3: back in front after an away spell, our relays' runners hear it
+// at once, so a timer armed with the 3 min span is drawn again with 75 s
+func TestBackInFrontWakesTheQuietTimers(t *testing.T) {
+	t.Cleanup(func() { appAway.Store(false) })
+	noteAppFront(false)
+	c := frontChan()
+	select {
+	case <-c:
+		t.Fatal("woken while still away")
+	default:
+	}
+	noteAppFront(true)
+	select {
+	case <-c:
+	case <-time.After(time.Second):
+		t.Fatal("back in front and the runners were not woken")
+	}
+	// in front again without an away spell: nothing new
+	c = frontChan()
+	noteAppFront(true)
+	select {
+	case <-c:
+		t.Fatal("woken by a front that never left")
+	default:
+	}
+}

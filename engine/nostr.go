@@ -2666,6 +2666,9 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				if backup {
 					backupWake = liveWakeChan()
 				}
+				// back in front: a timer drawn with the long away span is
+				// drawn again with the short one
+				frontC := frontChan()
 				// a clearnet name leaves once its onion carries again
 				var standC <-chan struct{}
 				if standOn != nil {
@@ -2981,6 +2984,11 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						stopKick()
 						r.close()
 						goto reconnect
+					case <-frontC:
+						frontC = frontChan()
+						if own {
+							idle.Reset(quietFor(deafNow(deaf, own)))
+						}
 					case <-sweptC:
 						sweptC = nil
 						log.Printf("nostr: %s read for addr %s..., closed until the next round", u, rcvPk[:12])
