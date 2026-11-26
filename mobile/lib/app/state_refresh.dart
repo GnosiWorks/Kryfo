@@ -3,8 +3,66 @@
 
 part of '../main.dart';
 
+// a run of arrivals (a relay batch, an onion drain) rebuilds home once at
+// its start, at most every [_HomeBatch.every] after, and once at its end:
+// not once per message. open chats still hear of each one
+final Object _homeBatchKey = Object();
+
+class _HomeBatch {
+  static const every = Duration(milliseconds: 400);
+  bool contacts = false;
+  bool groups = false;
+  final Stopwatch contactsAt = Stopwatch();
+  final Stopwatch groupsAt = Stopwatch();
+  static bool due(Stopwatch w) => !w.isRunning || w.elapsed >= every;
+}
+
 extension AppStateRefresh on AppState {
+  // [body] with home's refreshes gathered (see _homeBatchKey)
+  Future<T> _homeOnce<T>(Future<T> Function() body) async {
+    if (Zone.current[_homeBatchKey] != null) return body();
+    final b = _HomeBatch();
+    try {
+      return await runZoned(body, zoneValues: {_homeBatchKey: b});
+    } finally {
+      if (b.contacts) await _refreshContactsNow();
+      if (b.groups) await _refreshGroupsNow();
+    }
+  }
+
+  // inside a batch: true when this one is left for later
+  bool _homeLater(_HomeBatch? b, {required bool groups}) {
+    if (b == null) return false;
+    final w = groups ? b.groupsAt : b.contactsAt;
+    if (_HomeBatch.due(w)) {
+      w
+        ..reset()
+        ..start();
+      // the trailing one covers what comes after this
+      if (groups) {
+        b.groups = false;
+      } else {
+        b.contacts = false;
+      }
+      return false;
+    }
+    if (groups) {
+      b.groups = true;
+    } else {
+      b.contacts = true;
+    }
+    // an open chat follows its rows on each notify
+    notifyListeners();
+    return true;
+  }
+
   Future<void> refreshContacts() async {
+    final b = Zone.current[_homeBatchKey] as _HomeBatch?;
+    if (_homeLater(b, groups: false)) return;
+    await _refreshContactsNow();
+  }
+
+  Future<void> _refreshContactsNow() async {
     final s = session;
     final (list, pending, dev) = await _contactsOf(s);
     final waiting = _devModeIn(s) ? await s.support.waiting() : null;
@@ -155,6 +213,12 @@ extension AppStateRefresh on AppState {
   // ---- groups ----
 
   Future<void> refreshGroups() async {
+    final b = Zone.current[_homeBatchKey] as _HomeBatch?;
+    if (_homeLater(b, groups: true)) return;
+    await _refreshGroupsNow();
+  }
+
+  Future<void> _refreshGroupsNow() async {
     final s = session;
     final list = await _groupsOf(s);
     if (!identical(s, _session)) return;
