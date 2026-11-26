@@ -77,7 +77,8 @@ void main() {
 
   testWidgets('no app bar: no bar colours, icons by theme', (t) async {
     HaloColors.setLight(true);
-    await open(t, const Scaffold(body: SizedBox.expand()));
+    // a gesture handle: the page runs under it
+    await open(t, const Scaffold(body: SizedBox.expand()), navBar: 48);
     var s = SystemChrome.latestStyle!;
     expect(s.statusBarColor, isNull);
     expect(s.systemNavigationBarColor, isNull);
@@ -107,6 +108,21 @@ void main() {
     expect(SystemChrome.latestStyle!.statusBarIconBrightness, Brightness.dark);
     await switchTo(t, light: false);
     expect(SystemChrome.latestStyle!.statusBarIconBrightness, Brightness.light);
+    expectNoColours();
+  });
+
+  testWidgets('three buttons are light in both themes, with no colour', (
+    t,
+  ) async {
+    // 48 high: some phones draw the three buttons on a black bar of their own
+    HaloColors.setLight(true);
+    await open(t, const Scaffold(body: SizedBox.expand()));
+    var s = SystemChrome.latestStyle!;
+    expect(s.statusBarIconBrightness, Brightness.dark);
+    expect(s.systemNavigationBarIconBrightness, Brightness.light);
+    await switchTo(t, light: false);
+    s = SystemChrome.latestStyle!;
+    expect(s.systemNavigationBarIconBrightness, Brightness.light);
     expectNoColours();
   });
 

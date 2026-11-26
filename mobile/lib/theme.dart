@@ -487,16 +487,31 @@ class HaloType {
 // bar icons by theme. the bars stay transparent from MainActivity: a colour
 // here makes the engine call window setters android 15 deprecates.
 // [underNav] false: the app stops above the navigation bar (android 9 and
-// older are not edge to edge), which is then dark whatever the theme
-SystemUiOverlayStyle haloOverlayStyle({bool underNav = true}) {
+// older are not edge to edge), which is then dark whatever the theme.
+// [buttons]: three buttons, which some phones (one ui) draw on a black bar
+// of their own: light buttons there in both themes
+SystemUiOverlayStyle haloOverlayStyle({
+  bool underNav = true,
+  bool buttons = false,
+}) {
   final pale = HaloColors.isLight;
   return SystemUiOverlayStyle(
     statusBarIconBrightness: pale ? Brightness.dark : Brightness.light,
     statusBarBrightness: pale ? Brightness.light : Brightness.dark,
-    systemNavigationBarIconBrightness: pale && underNav
+    systemNavigationBarIconBrightness: pale && underNav && !buttons
         ? Brightness.dark
         : Brightness.light,
   );
+}
+
+/// a three-button bar is at least this tall; a gesture handle's is shorter
+const kButtonBarMin = 40.0;
+
+/// the bar icons for where [context] sits: above or under the navigation
+/// bar, and whether that bar holds three buttons
+SystemUiOverlayStyle haloOverlayFor(BuildContext context) {
+  final nav = MediaQuery.viewPaddingOf(context).bottom;
+  return haloOverlayStyle(underNav: nav > 0, buttons: nav >= kButtonBarMin);
 }
 
 /// light icons, for screens that are black in both themes
