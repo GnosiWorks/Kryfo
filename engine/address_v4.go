@@ -121,7 +121,7 @@ func v4Wrap(p v4Pair, msg string) (nostr2.Event, error) {
 }
 
 func v4UnwrapStamped(p v4Pair, gw nostr2.Event) (string, nostr2.Timestamp, error) {
-	rcvSk, _, err := v4RcvAddress(p)
+	rcvSk, rcvPk, err := v4RcvAddress(p)
 	if err != nil {
 		return "", 0, err
 	}
@@ -140,7 +140,7 @@ func v4UnwrapStamped(p v4Pair, gw nostr2.Event) (string, nostr2.Timestamp, error
 		return "", 0, err
 	}
 	if rumor.PubKey != wantSnd {
-		return "", 0, coverOrRefuse(p.me, rumor.PubKey)
+		return "", 0, coverOrRefuse(p.me, rcvPk, rumor.PubKey)
 	}
 	return rumor.Content, rumor.CreatedAt, nil
 }

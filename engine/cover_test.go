@@ -653,3 +653,20 @@ func TestCoverSizesFollowWhatArrived(t *testing.T) {
 		t.Fatalf("sizes drawn %v, want about 70/30/0", got)
 	}
 }
+
+// each of my mailboxes has a cover key of its own: a contact reading ours
+// cannot tie its dummies to another mailbox's
+func TestCoverKeyIsPerMailbox(t *testing.T) {
+	coverSwitches(t)
+	me := newXid(t)
+	_, a, err := coverKeyOf(me, strings.Repeat("a", 64))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, b, _ := coverKeyOf(me, strings.Repeat("b", 64))
+	_, a2, _ := coverKeyOf(me, strings.Repeat("a", 64))
+	_, other, _ := coverKeyOf(newXid(t), strings.Repeat("a", 64))
+	if a == b || a != a2 || a == other {
+		t.Fatal("cover keys not one per identity and mailbox")
+	}
+}

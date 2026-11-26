@@ -102,34 +102,45 @@ type coverSpend struct {
 // the gates that dropped dummies, for the tests
 var coverDropHook func(why string)
 
-// the cover key of an identity: from its private key alone, so only this
-// phone (and a restore of it) knows it. cached by public key
+// the cover key of an identity's address: from its private key and the
+// address alone, so only this phone (and a restore of it) knows it, and a
+// contact who reads our pair's mailbox cannot tie its dummies to another
+// mailbox's. cached
+type coverKeyAt struct {
+	me  [32]byte
+	rcv string
+}
+
 var (
 	coverKeysMu sync.Mutex
-	coverKeys   = map[[32]byte][2]string{}
+	coverKeys   = map[coverKeyAt][2]string{}
 )
 
-func coverKeyOf(me xid) (sk, pk string, err error) {
+func coverKeyOf(me xid, rcvPk string) (sk, pk string, err error) {
 	coverKeysMu.Lock()
 	defer coverKeysMu.Unlock()
-	if k, ok := coverKeys[me.pub]; ok {
+	at := coverKeyAt{me.pub, rcvPk}
+	if k, ok := coverKeys[at]; ok {
 		return k[0], k[1], nil
 	}
+	if len(coverKeys) > 4096 {
+		clear(coverKeys)
+	}
 	for ctr := 0; ctr < 4; ctr++ {
-		seed := nostrHkdf(me.priv[:], me.pub[:], []byte(coverInfo+":"+string(rune('0'+ctr))), 32)
+		seed := nostrHkdf(me.priv[:], me.pub[:], []byte(coverInfo+":"+rcvPk+":"+string(rune('0'+ctr))), 32)
 		sk = hex.EncodeToString(seed)
 		if pk, err = nostr2.GetPublicKey(sk); err == nil {
-			coverKeys[me.pub] = [2]string{sk, pk}
+			coverKeys[at] = [2]string{sk, pk}
 			return sk, pk, nil
 		}
 	}
 	return "", "", errors.New("cover key derive failed")
 }
 
-// a rumor whose seal is not the peer's: errCoverWrap when it is this
-// identity's cover key, else the usual refusal
-func coverOrRefuse(me xid, sealPk string) error {
-	if _, pk, err := coverKeyOf(me); err == nil && sealPk == pk && !coverSeeOff {
+// a rumor on rcvPk whose seal is not the peer's: errCoverWrap when it is
+// this identity's cover key for the address, else the usual refusal
+func coverOrRefuse(me xid, rcvPk, sealPk string) error {
+	if _, pk, err := coverKeyOf(me, rcvPk); err == nil && sealPk == pk && !coverSeeOff {
 		return errCoverWrap
 	}
 	return errors.New("seal not from expected peer")
@@ -141,7 +152,7 @@ var coverSeeOff = false
 // a dummy for rcvPk, sealed with me's cover key, as long as a real message
 // of size [size] (0-2). no id goes in nostrSentIDs: the runner must fetch it
 func coverWrap(me xid, rcvPk string, size int) (nostr2.Event, error) {
-	sk, pk, err := coverKeyOf(me)
+	sk, pk, err := coverKeyOf(me, rcvPk)
 	if err != nil {
 		return nostr2.Event{}, err
 	}
@@ -264,7 +275,7 @@ func coverContentLensLocked() [3]int {
 	var me xid
 	rand.Read(me.priv[:])
 	me, _ = xidFromPrivHex(hex.EncodeToString(me.priv[:]))
-	_, pk, err := coverKeyOf(me)
+	pk, err := nostr2.GetPublicKey(hex.EncodeToString(me.priv[:]))
 	if err != nil {
 		return cover.contentLen
 	}
@@ -276,7 +287,7 @@ func coverContentLensLocked() [3]int {
 		cover.contentLen[i] = len(gw.Content)
 	}
 	coverKeysMu.Lock()
-	delete(coverKeys, me.pub)
+	delete(coverKeys, coverKeyAt{me.pub, pk})
 	coverKeysMu.Unlock()
 	return cover.contentLen
 }

@@ -24,6 +24,8 @@ import (
 	"log"
 	mrand "math/rand/v2"
 	"sort"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
@@ -592,7 +594,8 @@ func rotAddrLive(addr string) bool {
 	rot.Lock()
 	defer rot.Unlock()
 	lane, ok := rot.byAddr[addr]
-	if !ok {
+	// the main identity's contact batches alone, never a hidden chat's unit
+	if !ok || !strings.HasPrefix(lane, laneEveryday+":"+strconv.Itoa(mainIdent)+":") {
 		return false
 	}
 	u := rot.units[lane]
