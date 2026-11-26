@@ -13293,4 +13293,70 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get findNameShort => 'Wpisz co najmniej 3 litery lub cyfry';
+
+  @override
+  String get settingsCantStop => 'Czego Kryfo nie powstrzyma';
+
+  @override
+  String get cantStopLede => 'Każda funkcja Kryfo robi to, co obiecuje. Tu jest napisane, gdzie każda się kończy.';
+
+  @override
+  String get cantStopShotsHead => 'Blokada zrzutów ekranu w czatach, grupach i pokojach';
+
+  @override
+  String get cantStopShotsA11y => 'Aplikacje, którym pozwoliłeś czytać ekran (aplikacje ułatwień dostępu), nadal mogą czytać czat.';
+
+  @override
+  String get cantStopShotsMod => 'Zrootowany lub zmodyfikowany telefon albo kopia Kryfo zmieniona tak, żeby ignorowała blokadę.';
+
+  @override
+  String get cantStopShotsDesk => 'Na komputerach z Linuksem zrzutów ekranu nie da się zablokować. Na Windowsie robi to Blokuj AI i zrzuty ekranu.';
+
+  @override
+  String get cantStopAiHead => 'Blokuj AI i zrzuty ekranu';
+
+  @override
+  String get cantStopAiA11y => 'Na Androidzie od 8 do 13 aplikacje, którym dałeś dostęp do ekranu (ułatwienia dostępu), nadal mogą czytać Kryfo. Od Androida 14 mogą to tylko prawdziwe narzędzia ułatwień dostępu, takie jak TalkBack.';
+
+  @override
+  String get cantStopAiGemini => 'Nowsza automatyzacja ekranu w Gemini (Android 16, niektóre telefony Pixel i Galaxy) działa tylko w aplikacjach, które wybierzesz, a Kryfo do nich nie należy. Nie mogliśmy jej jeszcze przetestować.';
+
+  @override
+  String get cantStopAiKeyboard => 'Twoja aplikacja klawiatury widzi, co piszesz, w Kryfo tak jak w każdej aplikacji. Używaj klawiatury, której ufasz.';
+
+  @override
+  String get cantStopAiDesk => 'Na Windowsie Recall i przechwytywanie ekranu są zablokowane. Linux nie może ich zablokować.';
+
+  @override
+  String get cantStopIconHead => 'Ukrycie ikony aplikacji';
+
+  @override
+  String get cantStopIconApps => 'Inne aplikacje na twoim telefonie nadal widzą, że Kryfo jest zainstalowane.';
+
+  @override
+  String get cantStopIconAndroid => 'Własne okna i pytania Androida mogą pokazywać jego nazwę.';
+
+  @override
+  String get cantStopDeviceHead => 'Usunięcie połączonego urządzenia';
+
+  @override
+  String get cantStopDeviceKept => 'Urządzenie, przy którym ktoś majstrował, może zachować wiadomości, które już ma.';
+
+  @override
+  String get cantStopCleanHead => 'Czyszczenie zdjęć i filmów';
+
+  @override
+  String get cantStopCleanMarks => 'Niewidoczne znaki wodne i własny odcisk palca matrycy aparatu zostają na zdjęciu.';
+
+  @override
+  String get cantStopCleanShown => 'To, co pokazuje zdjęcie (twarze, miejsca, odbicia), też zostaje.';
+
+  @override
+  String get cantStopPassHead => 'Fraza hasła na komputerze';
+
+  @override
+  String get cantStopPassGuess => 'Ktoś, kto skopiuje folder Kryfo, może próbować fraz haseł na własnym komputerze. Cztery lub więcej losowych słów wytrzyma, krótka fraza nie.';
+
+  @override
+  String get cantStopOnSite => 'Przeczytaj na kryfo.app';
 }

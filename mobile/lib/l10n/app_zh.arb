@@ -3733,5 +3733,30 @@
   "findNameRow": "按 @name 查找",
   "findNameRowLine": "用公开名称查找某人",
   "findNameHint": "name",
-  "findNameShort": "至少输入 3 个字母或数字"
+  "findNameShort": "至少输入 3 个字母或数字",
+  "cantStopLede": "Kryfo 的每项功能都做到它所说的。这里写明每一项在哪里止步。",
+  "cantStopShotsHead": "聊天、群组和房间里的截屏禁止",
+  "cantStopShotsA11y": "你允许读取屏幕的应用（无障碍应用）仍能读取聊天内容。",
+  "cantStopShotsMod": "已 root 或被改动的手机，或被改成无视禁止的 Kryfo 副本。",
+  "cantStopShotsDesk": "在 Linux 电脑上无法禁止截屏。在 Windows 上，由“阻止 AI 和截屏”负责。",
+  "cantStopAiHead": "阻止 AI 和截屏",
+  "cantStopAiA11y": "在 Android 8 到 13 上，你给了屏幕访问权限的应用（无障碍）仍能读取 Kryfo。从 Android 14 起，只有 TalkBack 这类真正的无障碍工具可以。",
+  "cantStopAiGemini": "Gemini 较新的屏幕自动操作（Android 16，部分 Pixel 和 Galaxy 手机）只在你选定的应用里工作，Kryfo 不在其中。我们还没能测试它。",
+  "cantStopAiKeyboard": "你的键盘应用能看到你输入的内容，在 Kryfo 里和在任何应用里一样。请使用你信任的键盘。",
+  "cantStopAiDesk": "在 Windows 上，Recall 和屏幕捕获都被阻止。Linux 无法阻止它们。",
+  "cantStopIconHead": "隐藏应用图标",
+  "cantStopIconApps": "手机上的其他应用仍能看到 Kryfo 已安装。",
+  "cantStopIconAndroid": "Android 自己的对话框和提示可能会显示它的名字。",
+  "cantStopDeviceHead": "移除已关联的设备",
+  "cantStopDeviceKept": "被人动过手脚的设备可能会留下它已有的消息。",
+  "cantStopCleanHead": "清理照片和视频",
+  "cantStopCleanMarks": "不可见的水印和相机传感器自身的指纹会留在图片里。",
+  "cantStopCleanShown": "图片里拍到的内容（人脸、地点、倒影）也会留下。",
+  "cantStopPassHead": "电脑上的密码短语",
+  "cantStopPassGuess": "复制了 Kryfo 文件夹的人可以在自己的电脑上尝试密码短语。四个或更多随机单词撑得住，短的密码短语撑不住。",
+  "cantStopOnSite": "在 kryfo.app 上阅读",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Kryfo 无法阻止的事"
 }

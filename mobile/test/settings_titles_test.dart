@@ -97,6 +97,9 @@ const _notSettings = {
   'bridge_private_hint',
   // check my connection: a report to copy or send, a sheet with no sections
   'conn_check_sheet',
+  // what Kryfo can't stop: a reading page, its parts are cards with their
+  // own heads, no sections
+  'cant_stop_screen',
 };
 
 // what a title looks like and the gaps around it, as on every page

@@ -3733,5 +3733,30 @@
   "findNameRow": "Tìm theo @name",
   "findNameRowLine": "Tìm ai đó bằng tên công khai",
   "findNameHint": "name",
-  "findNameShort": "Nhập ít nhất 3 chữ cái hoặc chữ số"
+  "findNameShort": "Nhập ít nhất 3 chữ cái hoặc chữ số",
+  "cantStopLede": "Mỗi tính năng trong Kryfo làm đúng như nó nói. Đây là nơi mỗi tính năng dừng lại.",
+  "cantStopShotsHead": "Chặn chụp màn hình trong trò chuyện, nhóm và phòng",
+  "cantStopShotsA11y": "Các ứng dụng bạn cho phép đọc màn hình (ứng dụng hỗ trợ tiếp cận) vẫn đọc được cuộc trò chuyện.",
+  "cantStopShotsMod": "Một điện thoại đã root hoặc bị sửa đổi, hay một bản Kryfo bị sửa để bỏ qua việc chặn.",
+  "cantStopShotsDesk": "Trên máy tính Linux không thể chặn chụp màn hình. Trên Windows, Chặn AI và chụp màn hình lo việc này.",
+  "cantStopAiHead": "Chặn AI và chụp màn hình",
+  "cantStopAiA11y": "Trên Android 8 đến 13, các ứng dụng bạn cho quyền truy cập màn hình (hỗ trợ tiếp cận) vẫn đọc được Kryfo. Từ Android 14, chỉ những công cụ hỗ trợ tiếp cận thật như TalkBack mới đọc được.",
+  "cantStopAiGemini": "Tính năng tự động thao tác màn hình mới hơn của Gemini (Android 16, một số điện thoại Pixel và Galaxy) chỉ chạy trong các ứng dụng bạn chọn, và Kryfo không nằm trong số đó. Chúng tôi chưa thử được.",
+  "cantStopAiKeyboard": "Ứng dụng bàn phím thấy những gì bạn gõ, trong Kryfo cũng như trong mọi ứng dụng. Hãy dùng bàn phím bạn tin tưởng.",
+  "cantStopAiDesk": "Trên Windows, Recall và việc quay chụp màn hình bị chặn. Linux không chặn được chúng.",
+  "cantStopIconHead": "Ẩn biểu tượng ứng dụng",
+  "cantStopIconApps": "Các ứng dụng khác trên điện thoại vẫn thấy được Kryfo đã được cài.",
+  "cantStopIconAndroid": "Các hộp thoại và lời nhắc riêng của Android có thể hiện tên của nó.",
+  "cantStopDeviceHead": "Gỡ một thiết bị đã liên kết",
+  "cantStopDeviceKept": "Thiết bị đã bị ai đó can thiệp có thể giữ lại những tin nhắn nó đã có.",
+  "cantStopCleanHead": "Làm sạch ảnh và video",
+  "cantStopCleanMarks": "Hình mờ vô hình và dấu vân tay riêng của cảm biến máy ảnh vẫn còn trong ảnh.",
+  "cantStopCleanShown": "Những gì bức ảnh cho thấy (khuôn mặt, địa điểm, hình phản chiếu) cũng vẫn còn.",
+  "cantStopPassHead": "Cụm mật khẩu trên máy tính",
+  "cantStopPassGuess": "Ai sao chép thư mục của Kryfo có thể thử cụm mật khẩu trên máy tính của họ. Bốn từ ngẫu nhiên trở lên trụ được; một cụm mật khẩu ngắn thì không.",
+  "cantStopOnSite": "Đọc trên kryfo.app",
+  "@cantStopOnSite": {
+    "description": "needs-native-check"
+  },
+  "settingsCantStop": "Những gì Kryfo không thể ngăn"
 }
