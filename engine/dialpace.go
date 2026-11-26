@@ -442,8 +442,9 @@ var torLine struct {
 	drainTill time.Time
 	// lane|url -> when the socket through tor was lost
 	lost map[string]time.Time
-	// places out per relay not ours
-	outBy map[string]int
+	// places out per relay not ours, and for all of them together
+	outBy     map[string]int
+	outOthers int
 }
 
 // the most places a relay not ours may hold in the tor line: a slow or
@@ -539,6 +540,7 @@ func torGrantLocked(t *paceTicket, at time.Time) {
 			torLine.outBy = map[string]int{}
 		}
 		torLine.outBy[t.url]++
+		torLine.outOthers++
 	}
 	time.AfterFunc(time.Until(at)+torPlaceMax, t.done)
 	if h := torGrantHook; h != nil {
@@ -582,8 +584,12 @@ func torRunLocked() {
 			}
 		}
 		// a relay not ours at its share waits for one of its own to end
+		// and all of them together leave a share for ours
 		share := torDialShare(torDialCap.Load())
-		may := func(t *paceTicket) bool { return t.own || torLine.outBy[t.url] < share }
+		othersMax := max(1, int(torDialCap.Load())-share)
+		may := func(t *paceTicket) bool {
+			return t.own || (torLine.outBy[t.url] < share && torLine.outOthers < othersMax)
+		}
 		best := -1
 		for i, t := range torLine.q {
 			if !may(t) {
@@ -701,6 +707,7 @@ func (t *paceTicket) releaseLocked() bool {
 		if torLine.outBy[t.url]--; torLine.outBy[t.url] <= 0 {
 			delete(torLine.outBy, t.url)
 		}
+		torLine.outOthers--
 	}
 	return true
 }
@@ -724,7 +731,7 @@ func torLineReset() {
 	torLine.Lock()
 	torLine.gen++
 	torLine.q, torLine.out, torLine.next, torLine.due, torLine.lost, torLine.waving = nil, 0, time.Time{}, time.Time{}, nil, false
-	torLine.outBy = nil
+	torLine.outBy, torLine.outOthers = nil, 0
 	torLine.drainTill = time.Time{}
 	torLine.Unlock()
 }
