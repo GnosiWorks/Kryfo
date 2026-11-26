@@ -11315,6 +11315,69 @@ class AppLocalizationsBn extends AppLocalizations {
   String get fileSearchHint => 'এই PDF-এ শব্দ খুঁজুন';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nটি শিট',
+      one: '$nটি শিট',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nটি স্লাইড',
+      one: '$nটি স্লাইড',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'এই ফাইলে খুঁজুন';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n সারি',
+      one: '$n সারি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'টেবিল হিসেবে দেখান';
+
+  @override
+  String get fileShowText => 'লেখা হিসেবে দেখান';
+
+  @override
+  String fileTableRow(String n) {
+    return 'সারি $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'এখানে প্রথম $nটি সারি দেখানো হচ্ছে। অন্য অ্যাপ সবগুলো খুলতে পারে।';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'এখানে প্রথম $nটি কলাম দেখানো হচ্ছে। অন্য অ্যাপ সবগুলো খুলতে পারে।';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo এই ছবিটি এখানে দেখাতে পারে না। এটি সেভ করতে বা অন্য অ্যাপে খুলতে পারেন।';
+
+  @override
+  String get fileSvgSimple => 'সহজ রূপে দেখানো হচ্ছে। অন্য অ্যাপ প্রতিটি খুঁটিনাটি দেখাতে পারে।';
+
+  @override
   String get fileZoomIn => 'জুম ইন';
 
   @override

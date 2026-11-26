@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 
 import '../desktop/desktop_mode.dart' show canShareOut;
 import '../file_kind.dart';
+import '../file_pages.dart' show officeParts, pdfPageCount;
+import '../l10n/numbers.dart' show whole;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'halo_sheet.dart';
@@ -45,6 +47,8 @@ Future<FileSheetPick?> showFileSheet(
   } catch (_) {
     // gone or unreadable: the sheet shows no size
   }
+  final pages = facts.kind == FileKind.pdf ? await pdfPageCount(path) : null;
+  final parts = await officeParts(path, facts);
   if (!context.mounted) return null;
   final shown = safeFileName(name, facts: facts);
   final kind = facts.ext.isEmpty
@@ -81,7 +85,16 @@ Future<FileSheetPick?> showFileSheet(
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        size == null ? kind : '$kind · ${humanFileSize(size)}',
+                        [
+                          kind,
+                          if (pages != null)
+                            l10n.filePages(pages, whole(pages)),
+                          if (parts?.sheets case final n?)
+                            l10n.fileSheets(n, whole(n)),
+                          if (parts?.slides case final n?)
+                            l10n.fileSlides(n, whole(n)),
+                          if (size != null) humanFileSize(size),
+                        ].join(' · '),
                         style: HaloType.mono(size: 11, color: HaloColors.text),
                       ),
                     ],
@@ -89,6 +102,18 @@ Future<FileSheetPick?> showFileSheet(
                 ),
               ],
             ),
+            // a picture that came here: said plainly that it is not shown
+            if (facts.kind == FileKind.picture) ...[
+              const SizedBox(height: 12),
+              Text(
+                l10n.filePictureNotHere,
+                style: HaloType.sans(
+                  size: 13.5,
+                  color: HaloColors.text,
+                  height: 1.4,
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             for (final p in fileSheetPicks(facts)) ...[
               _PickLine(

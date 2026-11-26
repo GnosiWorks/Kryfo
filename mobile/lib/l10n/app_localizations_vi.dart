@@ -11251,6 +11251,66 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fileSearchHint => 'Tìm từ trong PDF này';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n trang tính',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n trang chiếu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'Tìm trong tệp này';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n hàng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Xem dạng bảng';
+
+  @override
+  String get fileShowText => 'Xem dạng văn bản';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Hàng $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'Đây là $n hàng đầu tiên. Ứng dụng khác có thể mở tất cả.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'Đây là $n cột đầu tiên. Ứng dụng khác có thể mở tất cả.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo không hiển thị được ảnh này ở đây. Bạn có thể lưu hoặc mở nó bằng ứng dụng khác.';
+
+  @override
+  String get fileSvgSimple => 'Hiển thị ở dạng đơn giản. Ứng dụng khác hiển thị mọi chi tiết.';
+
+  @override
   String get fileZoomIn => 'Phóng to';
 
   @override

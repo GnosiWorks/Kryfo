@@ -11255,6 +11255,66 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fileSearchHint => 'このPDF内の言葉を探す';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nシート',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nスライド',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'このファイル内を探す';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n行',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => '表で表示';
+
+  @override
+  String get fileShowText => 'テキストで表示';
+
+  @override
+  String fileTableRow(String n) {
+    return '$n行目';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return '最初の$n行を表示しています。他のアプリならすべて開けます。';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return '最初の$n列を表示しています。他のアプリならすべて開けます。';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfoではこの画像をここに表示できません。保存するか、他のアプリで開いてください。';
+
+  @override
+  String get fileSvgSimple => 'シンプルな形で表示しています。他のアプリなら細部まで表示できます。';
+
+  @override
   String get fileZoomIn => '拡大';
 
   @override

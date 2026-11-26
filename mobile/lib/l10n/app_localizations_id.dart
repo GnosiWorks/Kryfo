@@ -11251,6 +11251,66 @@ class AppLocalizationsId extends AppLocalizations {
   String get fileSearchHint => 'Cari kata di PDF ini';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n sheet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n slide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'Cari di file ini';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n baris',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Tampilkan sebagai tabel';
+
+  @override
+  String get fileShowText => 'Tampilkan sebagai teks';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Baris $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'Ini menampilkan $n baris pertama. Aplikasi lain bisa membuka semuanya.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'Ini menampilkan $n kolom pertama. Aplikasi lain bisa membuka semuanya.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo tidak bisa menampilkan gambar ini di sini. Kamu bisa menyimpannya atau membukanya dengan aplikasi lain.';
+
+  @override
+  String get fileSvgSimple => 'Ditampilkan dalam bentuk sederhana. Aplikasi lain bisa menampilkan setiap detail.';
+
+  @override
   String get fileZoomIn => 'Perbesar';
 
   @override

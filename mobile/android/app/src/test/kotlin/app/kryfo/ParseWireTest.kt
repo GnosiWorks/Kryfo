@@ -55,6 +55,20 @@ class ParseWireTest {
     }
 
     @Test
+    fun aDrawnPictureFitsItsEdgeAndThePixelLimit() {
+        assertTrue(ParseWire.pictured(900, 675, 900))
+        assertTrue(ParseWire.pictured(1, 1, 1))
+        assertTrue(ParseWire.pictured(2049, 2049, 4096))
+        assertFalse(ParseWire.pictured(901, 675, 900))
+        assertFalse(ParseWire.pictured(675, 901, 900))
+        assertFalse(ParseWire.pictured(0, 675, 900))
+        assertFalse(ParseWire.pictured(900, -1, 900))
+        assertFalse(ParseWire.pictured(4096, 4096, 4096))
+        assertFalse(ParseWire.pictured(Int.MAX_VALUE, Int.MAX_VALUE, Int.MAX_VALUE))
+        assertFalse(ParseWire.pictured(1, 1, 0))
+    }
+
+    @Test
     fun aSearchNamesPagesOfTheDocumentInOrder() {
         assertEquals(listOf<Int>(), ParseWire.found(intArrayOf(), 3))
         assertEquals(listOf(0, 2), ParseWire.found(intArrayOf(0, 2), 3))

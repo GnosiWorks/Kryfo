@@ -19600,6 +19600,72 @@ abstract class AppLocalizations {
   /// **'Find words in this PDF'**
   String get fileSearchHint;
 
+  /// file card: how many sheets a workbook has, counted from its zip directory. n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} sheet} other{{n} sheets}}'**
+  String fileSheets(int count, String n);
+
+  /// file card: how many slides a deck has, counted from its zip directory. n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} slide} other{{n} slides}}'**
+  String fileSlides(int count, String n);
+
+  /// text and table viewer search field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Find in this file'**
+  String get fileFindHint;
+
+  /// table viewer head: how many rows the csv has. n is count in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} row} other{{n} rows}}'**
+  String fileTableRows(int count, String n);
+
+  /// table viewer head button: show the csv as a table again
+  ///
+  /// In en, this message translates to:
+  /// **'Show as table'**
+  String get fileShowTable;
+
+  /// table viewer head button: show the csv's raw lines
+  ///
+  /// In en, this message translates to:
+  /// **'Show as text'**
+  String get fileShowText;
+
+  /// table viewer: title of the sheet that shows one row, n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n}'**
+  String fileTableRow(String n);
+
+  /// table viewer foot: the table stops at n rows
+  ///
+  /// In en, this message translates to:
+  /// **'This shows the first {n} rows. Another app can open all of them.'**
+  String fileTableShowsRows(String n);
+
+  /// table viewer foot: the table stops at n columns
+  ///
+  /// In en, this message translates to:
+  /// **'This shows the first {n} columns. Another app can open all of them.'**
+  String fileTableShowsColumns(String n);
+
+  /// picture viewer (heic, avif, svg): it cannot be drawn in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t draw this picture here. You can save it or open it with another app.'**
+  String get filePictureNotHere;
+
+  /// svg viewer: text, masks or effects in the drawing were left out
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in a simple form. Another app can show every detail.'**
+  String get fileSvgSimple;
+
   /// pdf viewer zoom button
   ///
   /// In en, this message translates to:

@@ -11480,6 +11480,75 @@ class AppLocalizationsPl extends AppLocalizations {
   String get fileSearchHint => 'Znajdź słowa w tym PDF';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n arkusza',
+      many: '$n arkuszy',
+      few: '$n arkusze',
+      one: '$n arkusz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n slajdu',
+      many: '$n slajdów',
+      few: '$n slajdy',
+      one: '$n slajd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'Szukaj w tym pliku';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n wiersza',
+      many: '$n wierszy',
+      few: '$n wiersze',
+      one: '$n wiersz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Pokaż jako tabelę';
+
+  @override
+  String get fileShowText => 'Pokaż jako tekst';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Wiersz $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'Tu widać pierwsze $n wierszy. Inna aplikacja otworzy wszystkie.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'Tu widać pierwsze $n kolumn. Inna aplikacja otworzy wszystkie.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo nie może tu wyświetlić tego obrazu. Możesz go zapisać albo otworzyć w innej aplikacji.';
+
+  @override
+  String get fileSvgSimple => 'Pokazane w prostej formie. Inna aplikacja pokaże każdy szczegół.';
+
+  @override
   String get fileZoomIn => 'Powiększ';
 
   @override

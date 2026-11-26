@@ -96,6 +96,10 @@ class PdfPages(app: Context, private val link: ParseLink = ParseLink(app)) {
                         close(call.argument<Number>("id")?.toInt())
                         null
                     }
+                    "picture" -> picture(
+                        call.argument<String>("path"),
+                        call.argument<Number>("edge")?.toInt() ?: 0,
+                    )
                     else -> NotImplemented
                 }
             } catch (e: ParseLink.TimedOut) {
@@ -215,6 +219,48 @@ class PdfPages(app: Context, private val link: ParseLink = ParseLink(app)) {
             for (end in pipe) {
                 try { end.close() } catch (_: Exception) {}
             }
+        }
+    }
+
+    // a heic or an avif drawn in the parse process, [edge] on its long side
+    // at most: its size and pixels, checked here. nothing stays open
+    private fun picture(path: String?, edge: Int): Any? {
+        if (path == null || edge <= 0) return null
+        main.removeCallbacks(idle)
+        val fd = ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY)
+        val pipe = ParcelFileDescriptor.createPipe()
+        try {
+            return link.call(
+                ParseWire.PICTURE,
+                ParseWire.PICTURE_MS,
+                {
+                    it.writeFileDescriptor(fd.fileDescriptor)
+                    it.writeInt(edge)
+                    it.writeFileDescriptor(pipe[1].fileDescriptor)
+                },
+            ) { r ->
+                try { pipe[1].close() } catch (_: Exception) {}
+                if (r.readInt() != ParseWire.OK) throw Refused(ParseWire.UNREADABLE)
+                val w = r.readInt()
+                val h = r.readInt()
+                if (!ParseWire.pictured(w, h, edge)) throw Refused(ParseWire.UNREADABLE)
+                val rgba = ByteArray(w * h * 4)
+                ParcelFileDescriptor.AutoCloseInputStream(pipe[0]).use { from ->
+                    var at = 0
+                    while (at < rgba.size) {
+                        val n = from.read(rgba, at, rgba.size - at)
+                        if (n < 0) throw EOFException()
+                        at += n
+                    }
+                }
+                mapOf("w" to w, "h" to h, "rgba" to rgba)
+            } ?: throw Refused(ParseWire.UNREADABLE)
+        } finally {
+            try { fd.close() } catch (_: Exception) {}
+            for (end in pipe) {
+                try { end.close() } catch (_: Exception) {}
+            }
+            rest()
         }
     }
 

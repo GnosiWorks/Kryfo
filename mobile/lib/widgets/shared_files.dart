@@ -54,7 +54,11 @@ String fileOrderName(FileOrder o) => switch (o) {
 FileKindFilter fileKindFilterOf(String? name) {
   final tone = fileToneOf(FileFacts(kindOfName(name), extOf(name)));
   return switch (tone) {
-    FileTone.pdf || FileTone.doc || FileTone.sheet => FileKindFilter.docs,
+    FileTone.pdf ||
+    FileTone.doc ||
+    FileTone.sheet ||
+    FileTone.slides ||
+    FileTone.book => FileKindFilter.docs,
     FileTone.code => FileKindFilter.code,
     FileTone.audio => FileKindFilter.audio,
     FileTone.video => FileKindFilter.video,

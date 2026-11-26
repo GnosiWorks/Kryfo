@@ -11315,6 +11315,69 @@ class AppLocalizationsAm extends AppLocalizations {
   String get fileSearchHint => 'በዚህ PDF ውስጥ ቃላትን ያግኙ';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ሉሆች',
+      one: '$n ሉህ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ስላይዶች',
+      one: '$n ስላይድ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'በዚህ ፋይል ውስጥ ፈልግ';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ረድፎች',
+      one: '$n ረድፍ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'እንደ ሰንጠረዥ አሳይ';
+
+  @override
+  String get fileShowText => 'እንደ ጽሑፍ አሳይ';
+
+  @override
+  String fileTableRow(String n) {
+    return 'ረድፍ $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'ይህ የመጀመሪያዎቹን $n ረድፎች ያሳያል። ሌላ መተግበሪያ ሁሉንም መክፈት ይችላል።';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'ይህ የመጀመሪያዎቹን $n አምዶች ያሳያል። ሌላ መተግበሪያ ሁሉንም መክፈት ይችላል።';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo ይህን ምስል እዚህ ማሳየት አይችልም። ማስቀመጥ ወይም በሌላ መተግበሪያ መክፈት ይችላሉ።';
+
+  @override
+  String get fileSvgSimple => 'በቀላል መልክ ይታያል። ሌላ መተግበሪያ እያንዳንዱን ዝርዝር ያሳያል።';
+
+  @override
   String get fileZoomIn => 'አጉላ';
 
   @override

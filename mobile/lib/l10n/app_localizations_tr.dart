@@ -11307,6 +11307,66 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fileSearchHint => 'Bu PDF\'te kelime bul';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n sayfa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n slayt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'Bu dosyada ara';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n satır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Tablo olarak göster';
+
+  @override
+  String get fileShowText => 'Metin olarak göster';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Satır $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'Burada ilk $n satır görünüyor. Başka bir uygulama hepsini açabilir.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'Burada ilk $n sütun görünüyor. Başka bir uygulama hepsini açabilir.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo bu resmi burada gösteremiyor. Kaydedebilir ya da başka bir uygulamayla açabilirsin.';
+
+  @override
+  String get fileSvgSimple => 'Basit bir biçimde gösteriliyor. Başka bir uygulama her ayrıntıyı gösterir.';
+
+  @override
   String get fileZoomIn => 'Yakınlaştır';
 
   @override

@@ -5,6 +5,7 @@ import android.app.Service
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.ImageDecoder
 import android.graphics.pdf.PdfRenderer
 import android.os.Binder
 import android.os.Build
@@ -12,6 +13,7 @@ import android.os.IBinder
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.os.Process
+import androidx.annotation.RequiresApi
 import java.nio.ByteBuffer
 import java.util.concurrent.Executors
 
@@ -40,7 +42,7 @@ class ParseService : Service() {
 
     private val binder = object : Binder() {
         override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
-            if (code < ParseWire.OPEN || code > ParseWire.CLOSE) {
+            if (code < ParseWire.OPEN || code > ParseWire.PICTURE) {
                 return super.onTransact(code, data, reply, flags)
             }
             val out = reply ?: return true
@@ -51,6 +53,7 @@ class ParseService : Service() {
                         ParseWire.OPEN -> open(data, out)
                         ParseWire.RENDER -> render(data, out)
                         ParseWire.FIND -> find(data, out)
+                        ParseWire.PICTURE -> picture(data, out)
                         else -> {
                             close(data.readInt())
                             out.writeInt(ParseWire.OK)
@@ -199,6 +202,91 @@ class ParseService : Service() {
         }
         out.writeInt(ParseWire.OK)
         out.writeIntArray(hits.toIntArray())
+    }
+
+    // a heic or an avif drawn by the phone's own decoder, here and nowhere
+    // else: in at most [edge] on its long side, out as pixels down the pipe.
+    // a decoder that cannot (an older android, a kind it does not know, a
+    // service it may not reach from here) answers UNREADABLE
+    private fun picture(data: Parcel, out: Parcel) {
+        val fd = data.readFileDescriptor() ?: throw IllegalStateException("fd")
+        val edge = data.readInt()
+        val pipe = data.readFileDescriptor()
+        if (pipe == null) {
+            fd.close()
+            throw IllegalStateException("pipe")
+        }
+        var handed = false
+        try {
+            if (Build.VERSION.SDK_INT < 28 || edge <= 0) {
+                answer(out, ParseWire.UNREADABLE)
+                return
+            }
+            val bytes = ParcelFileDescriptor.AutoCloseInputStream(fd).use { s ->
+                val buf = java.io.ByteArrayOutputStream()
+                val chunk = ByteArray(64 * 1024)
+                while (true) {
+                    val n = s.read(chunk)
+                    if (n < 0) break
+                    buf.write(chunk, 0, n)
+                    if (buf.size() > ParseWire.MOST_PICTURE_BYTES) {
+                        throw IllegalStateException("size")
+                    }
+                }
+                buf.toByteArray()
+            }
+            val decoded = decodeApart(bytes, edge)
+            val bmp = if (decoded.config == Bitmap.Config.ARGB_8888) {
+                decoded
+            } else {
+                decoded.copy(Bitmap.Config.ARGB_8888, false).also { decoded.recycle() }
+            }
+            val w = bmp.width
+            val h = bmp.height
+            val pixels = try {
+                if (!ParseWire.pictured(w, h, edge)) throw IllegalStateException("size")
+                val buf = ByteBuffer.allocate(bmp.byteCount)
+                bmp.copyPixelsToBuffer(buf)
+                buf.array()
+            } finally {
+                bmp.recycle()
+            }
+            out.writeInt(ParseWire.OK)
+            out.writeInt(w)
+            out.writeInt(h)
+            handed = true
+            pipes.execute {
+                try {
+                    ParcelFileDescriptor.AutoCloseOutputStream(pipe).use { it.write(pixels) }
+                } catch (_: Exception) {
+                    // the app stopped reading
+                }
+            }
+        } finally {
+            try { fd.close() } catch (_: Exception) {}
+            if (!handed) {
+                try { pipe.close() } catch (_: Exception) {}
+            }
+        }
+    }
+
+    @RequiresApi(28)
+    private fun decodeApart(bytes: ByteArray, edge: Int): Bitmap {
+        val src = ImageDecoder.createSource(ByteBuffer.wrap(bytes))
+        return ImageDecoder.decodeBitmap(src) { d, info, _ ->
+            val w = info.size.width
+            val h = info.size.height
+            if (w <= 0 || h <= 0 || w > ParseWire.MOST_PICTURE_SIDE || h > ParseWire.MOST_PICTURE_SIDE) {
+                throw IllegalStateException("side")
+            }
+            var k = Math.min(1.0, edge.toDouble() / Math.max(w, h))
+            if (w * k * h * k > ParseWire.MOST_PIXELS) {
+                k = Math.sqrt(ParseWire.MOST_PIXELS.toDouble() / (w.toLong() * h))
+            }
+            d.setTargetSize(Math.max(1, (w * k).toInt()), Math.max(1, (h * k).toInt()))
+            d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            d.isMutableRequired = false
+        }
     }
 
     private fun close(id: Int) {

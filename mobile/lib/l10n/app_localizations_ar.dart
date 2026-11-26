@@ -11551,6 +11551,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fileSearchHint => 'ابحث عن كلمات في ملف PDF هذا';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ورقة',
+      many: '$n ورقة',
+      few: '$n أوراق',
+      two: 'ورقتان',
+      one: 'ورقة واحدة',
+      zero: 'لا أوراق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n شريحة',
+      many: '$n شريحة',
+      few: '$n شرائح',
+      two: 'شريحتان',
+      one: 'شريحة واحدة',
+      zero: 'لا شرائح',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'ابحث في هذا الملف';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n صف',
+      many: '$n صفًا',
+      few: '$n صفوف',
+      two: 'صفان',
+      one: 'صف واحد',
+      zero: 'لا صفوف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'عرض كجدول';
+
+  @override
+  String get fileShowText => 'عرض كنص';
+
+  @override
+  String fileTableRow(String n) {
+    return 'الصف $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'يظهر هنا أول $n صف. يمكن لتطبيق آخر فتحها كلها.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'يظهر هنا أول $n عمود. يمكن لتطبيق آخر فتحها كلها.';
+  }
+
+  @override
+  String get filePictureNotHere => 'لا يستطيع Kryfo عرض هذه الصورة هنا. يمكنك حفظها أو فتحها بتطبيق آخر.';
+
+  @override
+  String get fileSvgSimple => 'معروضة بشكل مبسّط. يمكن لتطبيق آخر عرض كل التفاصيل.';
+
+  @override
   String get fileZoomIn => 'تكبير';
 
   @override

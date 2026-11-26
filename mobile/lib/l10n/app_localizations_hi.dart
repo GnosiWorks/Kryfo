@@ -11306,6 +11306,69 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fileSearchHint => 'इस PDF में शब्द खोजें';
 
   @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n शीट',
+      one: '$n शीट',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n स्लाइड',
+      one: '$n स्लाइड',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'इस फ़ाइल में खोजें';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n पंक्तियाँ',
+      one: '$n पंक्ति',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'टेबल की तरह दिखाएँ';
+
+  @override
+  String get fileShowText => 'टेक्स्ट की तरह दिखाएँ';
+
+  @override
+  String fileTableRow(String n) {
+    return 'पंक्ति $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'यहाँ पहली $n पंक्तियाँ दिख रही हैं. दूसरा ऐप सभी खोल सकता है.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'यहाँ पहले $n कॉलम दिख रहे हैं. दूसरा ऐप सभी खोल सकता है.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo यह तस्वीर यहाँ नहीं दिखा सकता. आप इसे सेव कर सकते हैं या दूसरे ऐप से खोल सकते हैं.';
+
+  @override
+  String get fileSvgSimple => 'सरल रूप में दिखाया गया है. दूसरा ऐप हर बारीकी दिखा सकता है.';
+
+  @override
   String get fileZoomIn => 'ज़ूम इन';
 
   @override
