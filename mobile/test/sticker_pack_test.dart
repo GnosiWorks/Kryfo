@@ -36,16 +36,44 @@ void main() {
     );
   });
 
-  test('the app ships both, fokia first', () {
-    expect(kStickerAssets, [fokiaFiles.file, remixFiles.file]);
+  group('fokia emotes', () {
+    _packTests(
+      emoteFiles,
+      ids: [for (var i = 48; i <= 54; i++) i],
+      title: 'Fokia Emotes',
+      format: 2,
+    );
+  });
+
+  test('the app ships all three, fokia first', () {
+    expect(kStickerAssets, [fokiaFiles.file, remixFiles.file, emoteFiles.file]);
     final lib = useLibrary();
-    expect([for (final p in lib.packs) p.name], ['fokia', 'fokiaremix']);
+    expect([for (final p in lib.packs) p.name], [
+      'fokia',
+      'fokiaremix',
+      'fokiaemote',
+    ]);
     expect(lib.sticker(const StickerRef('fokiaremix', 36))!.emoji, '🎻');
     expect(lib.sticker(const StickerRef('fokia', 36)), isNull);
     expect(lib.sticker(const StickerRef('fokiaremix', 1)), isNull);
-    // no id is in both, so a recent or a quote never reads as the other
-    final a = lib.pack('fokia')!.ids.toSet();
-    expect(a.intersection(lib.pack('fokiaremix')!.ids.toSet()), isEmpty);
+    // no id is in two packs, so a recent or a quote never reads as another
+    final ids = [for (final p in lib.packs) ...p.ids];
+    expect(ids.toSet(), hasLength(ids.length));
+  });
+
+  test('retired stickers still draw but are not offered', () {
+    final lib = useLibrary();
+    const gone = {'fokia': [10, 12, 13, 19, 26], 'fokiaremix': [31]};
+    for (final e in gone.entries) {
+      final pack = lib.pack(e.key)!;
+      for (final id in e.value) {
+        final s = pack.sticker(id)!;
+        expect(s.animated, false, reason: '${e.key} $id');
+        expect(pack.offered, isNot(contains(id)), reason: '${e.key} $id');
+      }
+      expect(pack.offered, hasLength(pack.ids.length - e.value.length));
+    }
+    expect(lib.pack('fokiaemote')!.offered, hasLength(7));
   });
 
   test('each pack loads once, and one that fails leaves the other', () async {
@@ -70,14 +98,14 @@ void main() {
     );
     StickerLibrary.use(null);
 
-    broken = {'fokia.kst', 'fokiaremix.kst'};
+    broken = {'fokia.kst', 'fokiaremix.kst', 'fokiaemote.kst'};
     await expectLater(
       StickerLibrary.load(),
       throwsA(isA<StickerFormatError>()),
     );
     expect(StickerLibrary.ready, isNull);
 
-    broken = {'fokiaremix.kst'};
+    broken = {'fokiaremix.kst', 'fokiaemote.kst'};
     final one = await StickerLibrary.load();
     expect([for (final p in one.packs) p.name], ['fokia']);
     expect(StickerLibrary.ready, one);
@@ -86,9 +114,13 @@ void main() {
     broken = {};
     asked.clear();
     final both = await StickerLibrary.load();
-    expect([for (final p in both.packs) p.name], ['fokia', 'fokiaremix']);
+    expect([for (final p in both.packs) p.name], [
+      'fokia',
+      'fokiaremix',
+      'fokiaemote',
+    ]);
     expect(identical(both.pack('fokia'), one.pack('fokia')), true);
-    expect(asked, [remixFiles.file]);
+    expect(asked, [remixFiles.file, emoteFiles.file]);
     asked.clear();
     expect(await StickerLibrary.load(), both);
     expect(asked, isEmpty);

@@ -121,16 +121,31 @@ Int32List _box3(Uint8List px) {
 void main() {
   group('fokia', () {
     _pixelTests(fokiaFiles);
-    test('the picker offers every sticker', () {
-      expect(loadPack().playable, [for (var i = 1; i <= 29; i++) i]);
+    test('the picker offers every sticker but the retired', () {
+      const retired = {10, 12, 13, 19, 26};
+      expect(loadPack().playable, [
+        for (var i = 1; i <= 29; i++)
+          if (!retired.contains(i)) i,
+      ]);
       expect(kStickerBox, 512);
+    });
+  });
+  group('fokia emotes', () {
+    _pixelTests(emoteFiles);
+    test('the picker offers every sticker', () {
+      final pack = loadPack(emoteFiles);
+      expect(pack.playable, [for (var i = 48; i <= 54; i++) i]);
+      expect(pack.offered, pack.playable);
     });
   });
   group('fokia remix', () {
     _pixelTests(remixFiles);
-    test('the picker offers every sticker', () {
+    test('the picker offers every sticker but the retired', () {
       final pack = loadPack(remixFiles);
-      expect(pack.playable, [for (var i = 30; i <= 47; i++) i]);
+      expect(pack.playable, [
+        for (var i = 30; i <= 47; i++)
+          if (i != 31) i,
+      ]);
       expect(pack.offered, pack.playable);
     });
 
