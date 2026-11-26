@@ -1,0 +1,512 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package main
+
+import (
+	"context"
+	"encoding/hex"
+	"fmt"
+	"math"
+	"net"
+	"os"
+	"slices"
+	"sort"
+	"strconv"
+	"testing"
+	"time"
+)
+
+// the rotation's knobs for one test, and a clean slate
+func setRotation(t *testing.T, cap, extra int, rate float64, roundMin time.Duration) {
+	t.Helper()
+	rot.Lock()
+	oc, oe, orr, om, ost, osm, ob := ownLiveCap, ownLiveExtra, rotVisitRate, rotRoundMin, rotSettle, rotSettleMax, rotBurst
+	ownLiveCap, ownLiveExtra, rotVisitRate, rotRoundMin = cap, extra, rate, roundMin
+	rotSettle, rotSettleMax = 200*time.Millisecond, 3*time.Second
+	rot.Unlock()
+	rotReset()
+	t.Cleanup(func() {
+		rot.Lock()
+		ownLiveCap, ownLiveExtra, rotVisitRate, rotRoundMin = oc, oe, orr, om
+		rotSettle, rotSettleMax, rotBurst = ost, osm, ob
+		rotNow = time.Now
+		rotVisitHook = nil
+		rot.Unlock()
+		rotReset()
+	})
+}
+
+// a fake clock for the schedule tests
+type rotClock struct{ now time.Time }
+
+func (c *rotClock) use(t *testing.T) {
+	t.Helper()
+	c.now = time.Unix(1_800_000_000, 0)
+	rot.Lock()
+	rotNow = func() time.Time { return c.now }
+	rot.Unlock()
+}
+
+// n units joined at once, unit i heard at heard(i)
+func joinUnits(n int, heard func(i int) int64) []*rotUnit {
+	var us []*rotUnit
+	for i := 0; i < n; i++ {
+		lane := laneEveryday + ":0:" + strconv.Itoa(i)
+		us = append(us, rotJoin(lane, "addr-"+strconv.Itoa(i), heard(i), false))
+	}
+	return us
+}
+
+// the run's count is in on the fake clock
+func settleUnits(c *rotClock) {
+	c.now = c.now.Add(rotSettleMax + time.Second)
+	rotDecide()
+}
+
+// up to the cap nothing changes: every batch live, no visit ever
+func TestEveryBatchStaysLiveUpToTheCap(t *testing.T) {
+	setRotation(t, 100, 16, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	us := joinUnits(100, func(i int) int64 { return 0 })
+	// before the count is in, every unit reads live
+	for _, u := range us {
+		if live, _, placed := rotPlace(u); !live || placed == nil {
+			t.Fatal("a unit is not live while the run counts")
+		}
+	}
+	settleUnits(c)
+	for i, u := range us {
+		if live, _, _ := rotPlace(u); !live {
+			t.Fatalf("unit %d of 100 rotates with the cap at 100", i)
+		}
+	}
+	rot.Lock()
+	looping := rot.looping
+	rot.Unlock()
+	if live, rotated, _ := rotCounts(); live != 100 || rotated != 0 || looping {
+		t.Fatalf("live %d rotated %d loop %v, want 100 live and no loop", live, rotated, looping)
+	}
+}
+
+// past the cap the pinned chats and the latest heard keep their sockets
+func TestPastTheCapTheLatestHeardStayLive(t *testing.T) {
+	setRotation(t, 100, 16, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	// heard: unit i at second i, so the newest are the highest
+	us := joinUnits(150, func(i int) int64 { return int64(1000 + i) })
+	livePin([]string{"addr-3"})
+	t.Cleanup(func() { livePin(nil) })
+	settleUnits(c)
+	var liveIdx []int
+	for i, u := range us {
+		if rotLive(u) {
+			liveIdx = append(liveIdx, i)
+		}
+	}
+	if len(liveIdx) != 100 {
+		t.Fatalf("%d live, want 100", len(liveIdx))
+	}
+	if !slices.Contains(liveIdx, 3) {
+		t.Fatal("the pinned chat's batch rotates")
+	}
+	// the pinned one took a place: the newest 99 have the rest
+	for i := 51; i < 150; i++ {
+		if !slices.Contains(liveIdx, i) {
+			t.Fatalf("unit %d (heard among the newest) rotates", i)
+		}
+	}
+	// a runner of a unit placed already gets the same answer
+	for i, u := range us {
+		live, _, _ := rotPlace(u)
+		if live != slices.Contains(liveIdx, i) {
+			t.Fatalf("unit %d reads %v on a second look", i, live)
+		}
+	}
+}
+
+// the schedule on a fake clock: visits keep to the budget, every rotated
+// unit is visited each round, and the worst gap between two visits of one
+// unit is what a quiet contact waits at most, before the visit's own cost
+func rotSchedule(t *testing.T, units int) (worst, round time.Duration, perMin float64) {
+	t.Helper()
+	setRotation(t, 100, 16, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	us := joinUnits(units, func(i int) int64 { return int64(i) })
+	settleUnits(c)
+	rot.Lock()
+	round = rotRoundLocked()
+	rot.Unlock()
+	visits := map[string][]time.Time{}
+	var all []time.Time
+	rot.Lock()
+	rotVisitHook = func(lane string, at time.Time) {
+		visits[lane] = append(visits[lane], at)
+		all = append(all, at)
+	}
+	rot.Unlock()
+	start := c.now
+	end := start.Add(12 * round)
+	for c.now.Before(end) {
+		rot.Lock()
+		u, wait, idle := rotStepLocked(c.now)
+		// what a visit's runners do: done at once on the fake clock
+		if u != nil {
+			u.inVisit = 0
+		}
+		rot.Unlock()
+		if idle {
+			t.Fatal("the loop went idle with units rotating")
+		}
+		if u == nil {
+			c.now = c.now.Add(max(wait, time.Millisecond))
+		}
+	}
+	rotated := 0
+	for _, u := range us {
+		if rotLive(u) {
+			continue
+		}
+		rotated++
+		vs := visits[u.lane]
+		if len(vs) < 8 {
+			t.Fatalf("a rotated unit was visited %d times in 12 rounds", len(vs))
+		}
+		// from its first visit on: before that the start's own dial read it
+		for i := 1; i < len(vs); i++ {
+			worst = max(worst, vs[i].Sub(vs[i-1]))
+		}
+	}
+	// the budget: no 60 s window with more than the rate's visits and the burst
+	sort.Slice(all, func(i, j int) bool { return all[i].Before(all[j]) })
+	most := 0
+	for i := range all {
+		j := sort.Search(len(all), func(k int) bool { return !all[k].Before(all[i].Add(time.Minute)) })
+		most = max(most, j-i)
+	}
+	if lim := int(math.Ceil(rotVisitRate*60 + rotBurst)); most > lim {
+		t.Fatalf("%d visits in one minute, the budget is %d", most, lim)
+	}
+	t.Logf("%d units, %d rotated: round %s, worst gap %s, at most %d visits in a minute (%.2f a second, %.1f onion sockets)",
+		units, rotated, round.Round(time.Second), worst.Round(time.Second), most, float64(most)/60, 2*float64(most)/60)
+	return worst, round, float64(most) / 60
+}
+
+// the visit itself on a real tor, measured (round 2b, TestRotationCosts): a
+// new circuit to an onion, p90 10.6 s, and the catch-up's ask after it
+const rotVisitP90 = 10600*time.Millisecond + time.Second
+
+func TestAQuietContactsWorstDelayAt1000(t *testing.T) {
+	// 1000 contacts: 125 batches, 25 past the cap
+	worst, round, _ := rotSchedule(t, 125)
+	total := worst + rotVisitP90
+	t.Logf("1000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
+		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
+	if total > time.Minute {
+		t.Fatalf("worst case %s at 1000 contacts, the target is under a minute", total)
+	}
+}
+
+func TestAQuietContactsWorstDelayAt2000(t *testing.T) {
+	// 2000 contacts: 250 batches, 150 past the cap
+	worst, round, _ := rotSchedule(t, 250)
+	total := worst + rotVisitP90
+	t.Logf("2000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
+		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
+	// the round is the budget's: 150 / (0.75 x 0.9) = 222 s, 15 % either way
+	if worst > round*125/100 {
+		t.Fatalf("worst gap %s, round %s", worst, round)
+	}
+}
+
+// a chat opened in a rotated unit goes live, up to the extra places; past
+// them it is read now and stays rotated
+func TestAnOpenedChatInARotatedBatchGoesLive(t *testing.T) {
+	setRotation(t, 2, 1, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	us := joinUnits(5, func(i int) int64 { return int64(10 - i) })
+	settleUnits(c)
+	if !rotLive(us[0]) || !rotLive(us[1]) || rotLive(us[2]) {
+		t.Fatal("the newest two are not the live ones")
+	}
+	var began []string
+	rot.Lock()
+	rotVisitHook = func(lane string, at time.Time) { began = append(began, lane) }
+	rot.Unlock()
+	_, visit, _ := rotPlace(us[3])
+	rotActive(us[3].lane)
+	if !rotLive(us[3]) || !isClosed(visit) {
+		t.Fatal("the opened chat's batch did not go live at once")
+	}
+	_, visit, _ = rotPlace(us[4])
+	rotActive(us[4].lane)
+	if rotLive(us[4]) {
+		t.Fatal("a second opened chat went live past the one extra place")
+	}
+	if !isClosed(visit) {
+		t.Fatal("the second opened chat was not read at once")
+	}
+	if live, _, _ := rotCounts(); live != 3 {
+		t.Fatalf("%d live, want the cap and one extra", live)
+	}
+	if len(began) != 2 {
+		t.Fatalf("visits begun %v", began)
+	}
+}
+
+// someone just added is live whatever the count
+func TestJustAddedIsLiveOnOurRelayPastTheCap(t *testing.T) {
+	setRotation(t, 2, 0, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	joinUnits(4, func(i int) int64 { return 0 })
+	settleUnits(c)
+	u := rotJoin(laneEveryday+":0:99", "new", 0, true)
+	if live, _, _ := rotPlace(u); !live {
+		t.Fatal("a fresh contact's batch rotates")
+	}
+}
+
+// a check-in reads every rotated unit at once, past the budget
+func TestACheckInReadsEveryRotatedUnit(t *testing.T) {
+	setRotation(t, 2, 0, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	us := joinUnits(12, func(i int) int64 { return int64(-i) })
+	settleUnits(c)
+	// the start's first visits spent, the budget empty
+	rot.Lock()
+	rot.tokens = 0
+	for _, u := range us {
+		u.due = c.now.Add(time.Hour)
+	}
+	rot.Unlock()
+	rotCheckIn()
+	n := 0
+	for {
+		rot.Lock()
+		u, _, _ := rotStepLocked(c.now)
+		rot.Unlock()
+		if u == nil {
+			break
+		}
+		n++
+	}
+	if n != 10 {
+		t.Fatalf("%d rotated units read at the check-in's start, want all 10", n)
+	}
+}
+
+// a visit takes a new socks name: tor keeps no idle onion circuit for it
+func TestAVisitTakesANewSocksName(t *testing.T) {
+	setRotation(t, 0, 0, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	u := rotJoin(laneEveryday+":0:1", "a", 0, false)
+	settleUnits(c)
+	before := laneName(u.lane)
+	rot.Lock()
+	rotBeginLocked(u, c.now)
+	rot.Unlock()
+	if after := laneName(u.lane); after == before {
+		t.Fatal("the visit kept the lane's socks name")
+	}
+}
+
+// the clearnet name of a rotated address: it stands by through the onion's
+// visit and comes in only when the onion fails it
+func TestAVisitsClearnetNameStandsBy(t *testing.T) {
+	old := clearnetGrace
+	clearnetGrace = 300 * time.Millisecond
+	t.Cleanup(func() { clearnetGrace = old })
+	w := &onionWay{since: time.Now().Add(-time.Hour), c: make(chan struct{})}
+	at := time.Now()
+	w.visitBegin(at)
+	go func() {
+		time.Sleep(50 * time.Millisecond)
+		w.set(wayUp)
+	}()
+	if !w.standByVisit(context.Background(), nil) {
+		t.Fatal("the clearnet name dialled while the onion's visit came up")
+	}
+	// the onion's next visit: trying again from its own start
+	w.visitBegin(at.Add(time.Minute))
+	// the same visit seen by the other entry changes nothing
+	w.set(wayUp)
+	w.visitBegin(at.Add(time.Minute))
+	if st, _, _ := w.get(); st != wayUp {
+		t.Fatal("a second look at the same visit set the onion trying again")
+	}
+	w.visitBegin(at.Add(2 * time.Minute))
+	go func() {
+		time.Sleep(50 * time.Millisecond)
+		w.set(wayDown)
+	}()
+	if w.standByVisit(context.Background(), nil) {
+		t.Fatal("the clearnet name stood by while the onion failed its visit")
+	}
+}
+
+// through the socks stand-in, past the cap: the live batches hold their
+// sockets, the rotated ones open, read and close, each visit under a new
+// socks name, and a wrap to a quiet contact comes within the round.
+// ROT_OFF=1: the cap out of the way, as dev-062 is
+func TestRotatedBatchesVisitOurRelay(t *testing.T) {
+	cap := 2
+	if os.Getenv("ROT_OFF") == "1" {
+		cap = 1 << 20
+	}
+	setRotation(t, cap, 0, 4, 2*time.Second)
+	socks := newSocksStandIn(t)
+	own := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, own)
+	shortTurns(t)
+	freshInbox(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	// 40 contacts: 5 batches of 8
+	l := startLanes(t, ctx, 40, 0)
+	byLane := map[string][]int{}
+	for i, a := range l.contacts {
+		lane := receiveLane(mainIdent, a)
+		byLane[lane] = append(byLane[lane], i)
+	}
+	if len(byLane) != 5 {
+		t.Fatalf("%d batches", len(byLane))
+	}
+	// every address read once at the start
+	waitFor(t, "every address read at the start", 20*time.Second, func() bool {
+		for _, a := range l.contacts {
+			if everOn(own, a) < 1 {
+				return false
+			}
+		}
+		return true
+	})
+	// a few rounds: the sockets held at any look, by batch
+	most := 0
+	end := time.Now().Add(8 * time.Second)
+	for time.Now().Before(end) {
+		held := 0
+		for _, idx := range byLane {
+			for _, i := range idx {
+				if openOn(own, l.contacts[i]) > 0 {
+					held++
+					break
+				}
+			}
+		}
+		most = max(most, held)
+		time.Sleep(100 * time.Millisecond)
+	}
+	live, rotated, begun := rotCounts()
+	t.Logf("batches live %d rotated %d visits %d, at most %d batches on a socket at once", live, rotated, begun, most)
+	if rotated != 3 || live != 2 {
+		t.Fatalf("%d live and %d rotated, want 2 and 3", live, rotated)
+	}
+	// the two live and at most a visit or two at once
+	if most > 4 {
+		t.Fatalf("%d batches held a socket at once, the cap is 2 live", most)
+	}
+	// a quiet contact in a rotated batch
+	quiet := -1
+	for _, idx := range byLane {
+		if openOn(own, l.contacts[idx[0]]) == 0 {
+			quiet = idx[0]
+		}
+	}
+	if quiet < 0 {
+		t.Fatal("no rotated batch found closed")
+	}
+	reads := everOn(own, l.contacts[quiet])
+	own.store(wrapTo(t, l.peers[quiet], myXPub, "to a quiet contact"))
+	sent := time.Now()
+	tag := hex.EncodeToString(l.peers[quiet].pub[:])
+	waitFor(t, "the quiet contact's wrap", 15*time.Second, func() bool {
+		return inboxHasAt(subKey(mainIdent, tag), "to a quiet contact") || inboxHas(tag+"|to a quiet contact")
+	})
+	t.Logf("a quiet contact's wrap in after %s (round %s)", time.Since(sent).Round(10*time.Millisecond), rotRound())
+	if n := everOn(own, l.contacts[quiet]); n <= reads {
+		t.Fatal("the wrap came without a visit")
+	}
+	// every visit under a name of its own: more names than batches
+	names := map[string]bool{}
+	for _, c := range own.snapshot() {
+		if n, ok := socks.nameOf(c.remote); ok {
+			names[n] = true
+		}
+	}
+	if len(names) <= len(byLane) {
+		t.Fatalf("%d socks names over %d batches and %d visits", len(names), len(byLane), begun)
+	}
+	// nothing of a visit's close reads as a loss of our relay
+	if relayFailingNow(own.url()) {
+		t.Fatal("our relay reads failing after the visits")
+	}
+}
+
+// the round now, for the logs
+func rotRound() time.Duration {
+	rot.Lock()
+	defer rot.Unlock()
+	return rotRoundLocked()
+}
+
+// the stream budget: relays not ours wait in the tor line once it is near
+// full, ours never do
+func TestRelaysNotOursWaitWhenTheStreamBudgetIsFull(t *testing.T) {
+	torLineReset()
+	t.Cleanup(torLineReset)
+	transportMode.Store(modePrivate)
+	t.Cleanup(func() { transportMode.Store(modeFast) })
+	old := torStreams.Load()
+	torStreams.Store(torStreamCap - torStreamOwnShare)
+	t.Cleanup(func() { torStreams.Store(old) })
+	other := &paceTicket{rank: paceRest, url: "ws://pub.example", ok: make(chan struct{}), tor: true}
+	ours := &paceTicket{rank: paceRest, url: "ws://own.example", ok: make(chan struct{}), tor: true, own: true}
+	torLine.Lock()
+	torLine.q = append(torLine.q, other, ours)
+	torRunLocked()
+	torLine.Unlock()
+	if !isClosed(ours.ok) {
+		t.Fatal("our relay's dial waited on the stream budget")
+	}
+	if isClosed(other.ok) {
+		t.Fatal("a relay not ours got a place with the budget full")
+	}
+	// a stream closes: the other goes
+	c := countStream(nopConn{})
+	torStreams.Add(-1)
+	c.Close()
+	waitFor(t, "the other relay's place once a stream closed", 2*time.Second, func() bool { return isClosed(other.ok) })
+	ours.done()
+	other.done()
+}
+
+func TestStreamsAreCountedUntilTheyClose(t *testing.T) {
+	before := torStreams.Load()
+	torStreamsPeak.Store(0)
+	cs := []any{countStream(nopConn{}), countStream(nopConn{})}
+	if n := torStreams.Load() - before; n != 2 {
+		t.Fatalf("%d counted", n)
+	}
+	for _, c := range cs {
+		c.(interface{ Close() error }).Close()
+		c.(interface{ Close() error }).Close()
+	}
+	if torStreams.Load() != before {
+		t.Fatal("a stream closed twice counted twice")
+	}
+	if peak, _ := streamPeakTake(); peak != before+2 {
+		t.Fatalf("peak %d", peak)
+	}
+}
+
+var _ = fmt.Sprintf
+
+// a stream that is nothing, for the counter
+type nopConn struct{ net.Conn }
+
+func (nopConn) Close() error { return nil }

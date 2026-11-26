@@ -152,6 +152,18 @@ func dropLane(lane string) {
 	pubCloseAll(lane)
 }
 
+// a rotated unit's lane takes a new socks name for its visit, so a new
+// circuit. its sockets of the old name live on until they close
+func renewLaneName(lane string) {
+	laneMu.Lock()
+	delete(laneNames, lane)
+	laneMu.Unlock()
+	cachedNostrClientMu.Lock()
+	delete(cachedNostrClients, lane)
+	delete(cachedNostrClients, "tor:"+lane)
+	cachedNostrClientMu.Unlock()
+}
+
 // over tor a pong often takes longer than the library's 800ms, and three late
 // ones in a row close the socket, which then fetches its window again. its
 // 19s ping on every socket is also most of what an idle phone sends. 90s

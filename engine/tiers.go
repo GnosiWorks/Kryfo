@@ -119,6 +119,7 @@ func switchMode(m string) (prev string) {
 	routeBump()
 	// every runner starts again: the public relays' list is chosen anew
 	liveNewRun()
+	rotNewRun()
 	log.Printf("transport: mode %s -> %s", prev, m)
 	// the cached client is bound to one route; drop it so the next
 	// connection is built the new way.

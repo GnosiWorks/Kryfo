@@ -86,6 +86,8 @@ var firstTag atomic.Value // string
 //export HaloNostrFirst
 func HaloNostrFirst(cTag *C.char) *C.char {
 	firstTag.Store(goStr(cTag))
+	// a rotated batch's chat opened: live from now on, or read now
+	rotOpenChat()
 	return C.CString("ok")
 }
 
