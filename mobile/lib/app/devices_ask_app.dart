@@ -43,6 +43,22 @@ set phoneGroupsForTest(bool on) => phoneGroups.value = on;
 /// device once its phone said it makes them
 bool get groupsHere => !linkedRole || phoneGroups.value;
 
+/// on the phone: called right before a group ask writes. a test opens a
+/// vault there
+@visibleForTesting
+void Function()? groupAskBeforeWrite;
+
+/// the most new groups one computer has its phone make in a day, once the
+/// cap is on (groupAsksCapped)
+const kOwnNewGroupsADay = 3;
+
+// whether new groups asked from a computer are capped a day and noted on
+// the phone. off until decided
+bool _groupAsksCapped = false;
+
+@visibleForTesting
+set groupAsksCappedForTest(bool on) => _groupAsksCapped = on;
+
 /// the door an ask goes through on the phone. a test hands in its own
 @visibleForTesting
 Future<(String, bool)> Function(String raw, RemoteAdd out, AppState app)
@@ -393,7 +409,7 @@ extension AppStateAsks on AppState {
   Future<void> _ownGroupAskGo(OwnPeer from, OwnAsk ask) async {
     final out = RemoteAdd();
     try {
-      final (x, who) = await _ownGroupAskRun(ask);
+      final (x, who) = await _ownGroupAskRun(from, ask);
       out
         ..outcome = x
         ..who = who;
@@ -410,7 +426,7 @@ extension AppStateAsks on AppState {
   // what a group ask asks, checked against this phone's own: people who
   // are contacts my devices hold and none blocked, a group of mine that
   // runs, is no room and my devices hold. anything else is the phone's
-  Future<(String, String?)> _ownGroupAskRun(OwnAsk ask) async {
+  Future<(String, String?)> _ownGroupAskRun(OwnPeer from, OwnAsk ask) async {
     const phone = (kAskOnPhone, null);
     final g = ownGroupAskOf(ask);
     if (g == null || sessionQuiet || _asksHeld) return phone;
@@ -419,8 +435,19 @@ extension AppStateAsks on AppState {
       if (await blockedAnywhere(m)) return phone;
       if (!await _ownChatKnown((id: m, group: false))) return phone;
     }
+    // the checks took a while: the decoy or a vault may be open now. what
+    // is written goes to the everyday database by name, never the session's
+    bool held() {
+      groupAskBeforeWrite?.call();
+      return _asksHeld || sessionQuiet;
+    }
+
     if (ask.kind == kAskNewGroup) {
-      return (kAskOk, await createGroupAndAnnounce(g.name!, g.members!));
+      if (_groupAsksCapped && !await _ownNewGroupCounted(from)) return phone;
+      if (held()) return phone;
+      final id = await createGroupAndAnnounce(g.name!, g.members!, on: live);
+      // the line on the phone that is picked goes here, with the cap (F1)
+      return (kAskOk, id);
     }
     final id = g.group!;
     final row = await live.getGroup(id);
@@ -428,7 +455,8 @@ extension AppStateAsks on AppState {
     if ((row['is_admin'] as int? ?? 0) != 1) return phone;
     if (!await _ownChatKnown((id: id, group: true))) return phone;
     if (ask.kind == kAskGroupName) {
-      await renameGroupAndAnnounce(id, g.name!);
+      if (held()) return phone;
+      await renameGroupAndAnnounce(id, g.name!, on: live);
       return (kAskOk, id);
     }
     // an add can pause the screenshot block for everyone, which the phone
@@ -439,8 +467,47 @@ extension AppStateAsks on AppState {
       for (final m in g.members!)
         if (!there.contains(m)) m,
     ];
-    if (add.isNotEmpty) await addMembersToGroup(id, add);
+    if (add.isNotEmpty) {
+      if (held()) return phone;
+      await addMembersToGroup(id, add, on: live);
+    }
     return (kAskOk, id);
+  }
+
+  // one more new group of [from]'s today, or none past the cap. read and
+  // written in one go, as the hourly count is
+  Future<bool> _ownNewGroupCounted(OwnPeer from) async {
+    final d = await live.open();
+    final k = 'own_newgroups:${from.id}:${from.key}';
+    final now = askClock();
+    const day = 86400000;
+    return d.transaction((t) async {
+      final r = await t.query(
+        'signal_meta',
+        columns: ['v'],
+        where: 'k = ?',
+        whereArgs: [k],
+        limit: 1,
+      );
+      var at = <int>[];
+      if (r.isNotEmpty) {
+        try {
+          at = [
+            for (final x in jsonDecode(r.first['v'] as String) as List)
+              if (x is int && x <= now && now - x < day) x,
+          ];
+        } catch (_) {
+          // a count that does not read starts again
+        }
+      }
+      if (at.length >= kOwnNewGroupsADay) return false;
+      at.add(now);
+      await t.insert('signal_meta', {
+        'k': k,
+        'v': jsonEncode(at),
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+      return true;
+    });
   }
 
   // the word on [ask], to the device that asked and no other

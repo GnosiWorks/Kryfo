@@ -45,6 +45,9 @@ import 'package:kryfo/main.dart'
         phoneGroups,
         phoneGroupsForTest,
         AppStateGroups,
+        groupAskBeforeWrite,
+        groupAsksCappedForTest,
+        kOwnNewGroupsADay,
         linkCheckResetForTest,
         linkedRoleForTest,
         ownApplyForTest,
@@ -231,7 +234,21 @@ void main() {
       }
     });
     db = _Rows(s);
-    final router = VaultRouter(ArrivalStore(), ArrivalSeal());
+    // one contact and one group of mine hidden in a vault
+    final store = ArrivalStore();
+    await store.putHidden(
+      'hid',
+      kHiddenPeer,
+      peerCard(const RouterCard('hid', '', 'x-hid', backPaired: true)),
+      1,
+    );
+    await store.putHidden(
+      'hg',
+      kHiddenGroup,
+      groupCard([const RouterCard('hid', '', 'x-hid', backPaired: true)]),
+      1,
+    );
+    final router = VaultRouter(store, ArrivalSeal());
     await router.load();
     useDatabasesForTest(db, Session(db));
     app = AppState(io: ArrivalIo(), router: router)
@@ -264,6 +281,8 @@ void main() {
     linkCheckResetForTest();
     phoneAddsForTest = false;
     phoneGroupsForTest = false;
+    groupAskBeforeWrite = null;
+    groupAsksCappedForTest = false;
     lockState.inVault = false;
     askClock = () => DateTime.now().millisecondsSinceEpoch;
     askDoor = (raw, out, a) => handleHaloUriAdded(raw, remote: out, app: a);
@@ -791,6 +810,118 @@ void main() {
       await ownAsksHeldGoForTest();
       expect([for (final r in await s.query('groups')) r['name']], ['Held']);
       expect(told.said.single.$2, kAskOk);
+    }, skip: skip);
+
+    test('never with a contact or about a group hidden in a vault, a room '
+        'or an ended group', () async {
+      await contact('hid');
+      final mine = await app.createGroupAndAnnounce('Day', ['wren']);
+      await s.insert('groups', {
+        'group_id': 'hg',
+        'name': 'Hidden',
+        'created_at': 1,
+        'is_admin': 1,
+        'admin_id': 'me',
+      });
+      final room = await app.createGroupAndAnnounce('Room', ['wren']);
+      await s.update(
+        'groups',
+        {'room_priv': 'rp', 'room_pub': 'rk'},
+        where: 'group_id = ?',
+        whereArgs: [room],
+      );
+      final ended = await app.createGroupAndAnnounce('Ended', ['wren']);
+      await s.update(
+        'groups',
+        {'ended_at': 5, 'ended_by': 'me'},
+        where: 'group_id = ?',
+        whereArgs: [ended],
+      );
+      for (final (i, a) in [
+        groupAsk(60, kAskNewGroup, name: 'x', members: ['wren', 'hid']),
+        groupAsk(61, kAskGroupAdd, group: mine, members: ['hid']),
+        groupAsk(62, kAskGroupName, group: 'hg', name: 'x'),
+        groupAsk(63, kAskGroupName, group: room, name: 'x'),
+        groupAsk(64, kAskGroupAdd, group: room, members: ['robin']),
+        groupAsk(65, kAskGroupName, group: ended, name: 'x'),
+      ].indexed) {
+        await take(a);
+        expect(told.said.last, (a.id, kAskOnPhone, null, _desk), reason: '$i');
+      }
+      expect(
+        [for (final r in await s.query('groups', orderBy: 'name')) r['name']],
+        ['Day', 'Ended', 'Hidden', 'Room'],
+      );
+      expect(
+        await s.query('group_members', where: "halo_id IN ('hid', 'robin')"),
+        isEmpty,
+      );
+    }, skip: skip);
+
+    test('a decoy or a vault opened while an ask runs, right before it '
+        'writes, makes nothing', () async {
+      groupAskBeforeWrite = () => lockState.inVault = true;
+      final a = groupAsk(70, kAskNewGroup, name: 'x', members: ['wren']);
+      await take(a);
+      expect(await s.query('groups'), isEmpty);
+      expect(told.said.last, (a.id, kAskOnPhone, null, _desk));
+    }, skip: skip);
+
+    test('writes to the everyday database whatever session is open', () async {
+      final other = SqliteMem.open(path: p.join(docs.path, 'other.db'))!;
+      addTearDown(other.close);
+      await appSchemaOn(other);
+      useDatabasesForTest(db, Session(_Rows(other)));
+      final a = groupAsk(71, kAskNewGroup, name: 'Mine', members: ['wren']);
+      await take(a);
+      expect([for (final r in await s.query('groups')) r['name']], ['Mine']);
+      expect(await other.query('groups'), isEmpty);
+      final id = told.said.last.$3!;
+      final r = groupAsk(72, kAskGroupName, group: id, name: 'Ours');
+      await take(r);
+      expect((await s.query('groups')).single['name'], 'Ours');
+      final add = groupAsk(73, kAskGroupAdd, group: id, members: ['robin']);
+      await take(add);
+      expect(
+        await s.query('group_members', where: "halo_id = 'robin'"),
+        hasLength(1),
+      );
+      expect(await other.query('group_members'), isEmpty);
+    }, skip: skip);
+
+    test('a cap of new groups a day for each computer, off until it is '
+        'turned on', () async {
+      for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
+        await take(
+          groupAsk(80 + i, kAskNewGroup, name: 'g$i', members: ['wren']),
+        );
+      }
+      expect(await s.query('groups'), hasLength(kOwnNewGroupsADay + 1));
+      groupAsksCappedForTest = true;
+      await s.delete('groups');
+      final made = <String>[];
+      for (var i = 0; i < kOwnNewGroupsADay + 1; i++) {
+        final a = groupAsk(
+          90 + i,
+          kAskNewGroup,
+          name: 'c$i',
+          members: ['wren'],
+        );
+        await take(a);
+        made.add(told.said.last.$2);
+      }
+      expect(made, [
+        for (var i = 0; i < kOwnNewGroupsADay; i++) kAskOk,
+        kAskOnPhone,
+      ]);
+      // the laptop has its own day, and the day passes
+      final lap = groupAsk(99, kAskNewGroup, name: 'l', members: ['wren']);
+      await take(lap, from: _lap);
+      expect(told.said.last.$2, kAskOk);
+      now += const Duration(days: 1).inMilliseconds + 1;
+      final next = groupAsk(100, kAskNewGroup, name: 'n', members: ['wren']);
+      await take(next);
+      expect(told.said.last.$2, kAskOk);
     }, skip: skip);
   });
 
