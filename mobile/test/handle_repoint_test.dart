@@ -93,6 +93,14 @@ void main() {
     expect(p.claims, isEmpty);
   });
 
+  test('a short handle from before the 5 rule is claimed again too', () async {
+    final p = _Phone();
+    expect(await p.repoint.repoint('ann'), 'ok');
+    expect(p.claims, [('ann', _inv, 'hi')]);
+    p.lookupBody = '{"names":{"ann":"$_key"},"invite":"$_inv"}';
+    expect(await p.repoint.check('ann'), HandleAtRegistry.mine);
+  });
+
   test('a claim the registry refused is sent again next time', () async {
     final p = _Phone(answer: 'error: refused');
     expect(await p.repoint.repoint('wren'), 'error: refused');

@@ -2809,7 +2809,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get handleAlreadyTaken => '已被占用';
 
   @override
-  String get handleNameRule => '3 到 20 个字符：a-z、0-9 或 _';
+  String get handleNameRule => '5 到 20 个字符：a-z、0-9 或 _';
 
   @override
   String get handleWhatAHandleDoes => '用户名有什么用';
@@ -8277,10 +8277,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => '可在 Android 版 Kryfo 中使用';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo 在两部手机上禁止截屏和录制此聊天，也禁止复制、转发或保存彼此的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get chatShotsBothPhones => 'Kryfo 在两部手机上禁止截屏和录制此聊天，也禁止复制、转发或保存彼此的消息。';
 
   @override
-  String get chatShotsBlocksBoth => '在两部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get chatShotsBlocksBoth => '在两部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo 已在此聊天中禁止截屏';
@@ -8333,7 +8333,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo 在这个聊天室的每部手机上禁止截屏和录屏，也禁止复制、转发或保存别人的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get roomShotsBlocked => 'Kryfo 在这个聊天室的每部手机上禁止截屏和录屏，也禁止复制、转发或保存别人的消息。';
 
   @override
   String get roomShotsBlockedDesk => '此聊天室中不能复制、转发或保存彼此的消息。Android 版 Kryfo 还会禁止截屏和录屏。';
@@ -9085,9 +9085,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockStateUnlockPlain => '解锁';
 
   @override
-  String get iconSheetOthers => '手机上的其他应用仍能看到已安装 Kryfo，Android 自己的对话框和提示也可能显示它的名称。';
-
-  @override
   String get iconSheetSaves => '使用简洁图标时，新的照片、视频和文件会以普通的名称存进手机常用的文件夹。之前保存的内容留在原处。';
 
   @override
@@ -9295,7 +9292,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fileDayLimit => '你今天已经发送了很多大文件，请明天再试。';
 
   @override
-  String get groupShotsBlocksAll => '在这个群组的每部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get groupShotsBlocksAll => '在这个群组的每部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。';
 
   @override
   String get groupShotsBlocksAllDesk => '在这里关闭复制、转发和保存彼此的消息。Android 版 Kryfo 还会禁止截屏和录屏。';
@@ -9498,7 +9495,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => '等你的联系人的应用收到这项更改后，它就不会再收到新消息，也不能以你的身份发送。下次联网时，它会抹除自己上面的聊天。被人动过手脚的设备可能会留下它已有的内容。';
+  String get devicesRemoveLine => '等你的联系人的应用收到这项更改后，它就不会再收到新消息，也不能以你的身份发送。下次联网时，它会抹除自己上面的聊天。';
 
   @override
   String get devicesRemove => '移除';
@@ -15838,7 +15835,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get handleAlreadyTaken => '已被使用';
 
   @override
-  String get handleNameRule => '3 到 20 個字元：a-z、0-9 或 _';
+  String get handleNameRule => '5 到 20 個字元：a-z、0-9 或 _';
 
   @override
   String get handleWhatAHandleDoes => '使用者名稱的用途';
@@ -21188,10 +21185,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatShotsWhenTheyUpdateDesk => '可在 Android 版 Kryfo 中使用';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo 在兩支手機上禁止截圖和錄製此聊天，也禁止複製、轉傳或儲存彼此的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get chatShotsBothPhones => 'Kryfo 在兩支手機上禁止截圖和錄製此聊天，也禁止複製、轉傳或儲存彼此的訊息。';
 
   @override
-  String get chatShotsBlocksBoth => '在兩支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get chatShotsBlocksBoth => '在兩支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo 已在此聊天中禁止截圖';
@@ -21244,7 +21241,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo 在這個聊天室的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存別人的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get roomShotsBlocked => 'Kryfo 在這個聊天室的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存別人的訊息。';
 
   @override
   String get roomShotsBlockedDesk => '此聊天室中不能複製、轉傳或儲存彼此的訊息。Android 版 Kryfo 還會禁止截圖和螢幕錄影。';
@@ -21996,9 +21993,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get lockStateUnlockPlain => '解鎖';
 
   @override
-  String get iconSheetOthers => '手機上的其他應用程式仍能看到已安裝 Kryfo，Android 本身的對話框和提示也可能顯示它的名稱。';
-
-  @override
   String get iconSheetSaves => '使用簡潔圖示時，新的照片、影片和檔案會以普通的名稱存進手機常用的資料夾。之前儲存的內容留在原處。';
 
   @override
@@ -22206,7 +22200,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get fileDayLimit => '你今天已經傳送了很多大檔案，請明天再試。';
 
   @override
-  String get groupShotsBlocksAll => '在這個群組的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get groupShotsBlocksAll => '在這個群組的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。';
 
   @override
   String get groupShotsBlocksAllDesk => '在這裡關閉複製、轉傳和儲存彼此的訊息。Android 版 Kryfo 還會禁止截圖和螢幕錄影。';
@@ -22409,7 +22403,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get devicesRemoveLine => '等你的聯絡人的 App 收到這項變更後，它就不會再收到新訊息，也不能以你的身分傳送。下次連上網路時，它會抹除自己上面的聊天。被人動過手腳的裝置可能會留下它已有的內容。';
+  String get devicesRemoveLine => '等你的聯絡人的 App 收到這項變更後，它就不會再收到新訊息，也不能以你的身分傳送。下次連上網路時，它會抹除自己上面的聊天。';
 
   @override
   String get devicesRemove => '移除';

@@ -2833,7 +2833,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get handleAlreadyTaken => 'አስቀድሞ ተይዟል';
 
   @override
-  String get handleNameRule => 'ከ3 እስከ 20 ቁምፊዎች፦ a-z፣ 0-9 ወይም _';
+  String get handleNameRule => 'ከ5 እስከ 20 ቁምፊዎች፦ a-z፣ 0-9 ወይም _';
 
   @override
   String get handleWhatAHandleDoes => 'የተጠቃሚ ስም የሚሠራው';
@@ -8325,10 +8325,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'በAndroid Kryfo ውስጥ ይገኛል';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo በሁለቱም ስልኮች ላይ የዚህን ውይይት ስክሪንሾቶች እና የማያ ቀረጻ ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
+  String get chatShotsBothPhones => 'Kryfo በሁለቱም ስልኮች ላይ የዚህን ውይይት ስክሪንሾቶች እና የማያ ቀረጻ ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም።';
 
   @override
-  String get chatShotsBlocksBoth => 'በሁለቱም ስልኮች ላይ ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
+  String get chatShotsBlocksBoth => 'በሁለቱም ስልኮች ላይ ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም።';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo በዚህ ውይይት ስክሪንሾቶችን ያግዳል';
@@ -8382,7 +8382,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo በዚህ ክፍል ባለ እያንዳንዱ ስልክ ላይ የክፍሉን ስክሪንሾቶች እና የማያ ቀረጻ ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
+  String get roomShotsBlocked => 'Kryfo በዚህ ክፍል ባለ እያንዳንዱ ስልክ ላይ የክፍሉን ስክሪንሾቶች እና የማያ ቀረጻ ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም።';
 
   @override
   String get roomShotsBlockedDesk => 'በዚህ ክፍል የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥ ጠፍቷል። የAndroid Kryfo ስክሪንሾቶቹን እና የማያ ቀረጻውንም ያግዳል።';
@@ -9136,9 +9136,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get lockStateUnlockPlain => 'ክፈት';
 
   @override
-  String get iconSheetOthers => 'በስልክዎ ያሉ መተግበሪያዎች Kryfo እንደተጫነ አሁንም ማየት ይችላሉ፣ የAndroid የራሱ መገናኛዎች እና ጥያቄዎችም ስሙን ሊያሳዩ ይችላሉ።';
-
-  @override
   String get iconSheetSaves => 'ቀላል አዶ በርቶ እያለ አዲስ ፎቶዎች፣ ቪዲዮዎች እና ፋይሎች በተራ ስሞች በስልክዎ የተለመዱ አቃፊዎች ይቀመጣሉ። ከዚህ በፊት የተቀመጠው ባለበት ይቆያል።';
 
   @override
@@ -9346,7 +9343,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get fileDayLimit => 'ዛሬ ብዙ ትልልቅ ፋይሎችን ልከዋል። ነገ እንደገና ይሞክሩ።';
 
   @override
-  String get groupShotsBlocksAll => 'በዚህ ቡድን ባለ እያንዳንዱ ስልክ ላይ ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም። ማያውን እንዲያነቡ የተፈቀደላቸውን መተግበሪያዎች፣ ወይም ይህን ለማለፍ የተቀየረ ስልክ ወይም መተግበሪያ ማስቆም አይችልም።';
+  String get groupShotsBlocksAll => 'በዚህ ቡድን ባለ እያንዳንዱ ስልክ ላይ ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ ወይም ማስቀመጥንም።';
 
   @override
   String get groupShotsBlocksAllDesk => 'እዚህ የእርስ በርስ መልእክቶችን መቅዳት፣ ማስተላለፍ እና ማስቀመጥን ያጠፋል። የAndroid Kryfo ስክሪንሾቶችን እና የማያ ቀረጻንም ያግዳል።';
@@ -9550,7 +9547,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'የእውቂያዎችዎ መተግበሪያዎች ለውጡን እንዳገኙ አዲስ መልእክቶችን ማግኘት ያቆማል፣ እንደ እርስዎም መላክ አይችልም። በሚቀጥለው ጊዜ በመስመር ላይ ሲሆን ውይይቶችዎን ከራሱ ያጠፋል። አንድ ሰው የነካካው መሣሪያ ያለውን ሊያቆይ ይችላል።';
+  String get devicesRemoveLine => 'የእውቂያዎችዎ መተግበሪያዎች ለውጡን እንዳገኙ አዲስ መልእክቶችን ማግኘት ያቆማል፣ እንደ እርስዎም መላክ አይችልም። በሚቀጥለው ጊዜ በመስመር ላይ ሲሆን ውይይቶችዎን ከራሱ ያጠፋል።';
 
   @override
   String get devicesRemove => 'አስወግድ';

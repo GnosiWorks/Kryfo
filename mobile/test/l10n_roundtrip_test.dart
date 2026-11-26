@@ -3342,11 +3342,11 @@ void main() {
     expect(l.chatShotsWhenTheyUpdateDesk, "Available in Kryfo for Android");
     expect(
       l.chatShotsBothPhones,
-      "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+      "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.",
     );
     expect(
       l.chatShotsBlocksBoth,
-      "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+      "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.",
     );
     expect(l.chatShotsBlockedHere, "Kryfo blocks screenshots in this chat");
     expect(
@@ -3386,7 +3386,7 @@ void main() {
     );
     expect(
       l.roomShotsBlocked,
-      "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+      "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.",
     );
     expect(l.roomShotsAlwaysOn, "Always on in a room, on every phone in it");
     expect(l.homeShotsPerChat, "Screenshot blocking is now per chat.");
@@ -3930,10 +3930,6 @@ void main() {
     );
     expect(l.deliveryModeStateLast("<state>", "<last>"), "<state> · <last>");
     expect(l.lockStateUnlockPlain, "Unlock");
-    expect(
-      l.iconSheetOthers,
-      "Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.",
-    );
     expect(
       l.iconSheetSaves,
       "While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.",

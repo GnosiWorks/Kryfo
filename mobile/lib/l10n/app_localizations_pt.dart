@@ -2833,7 +2833,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get handleAlreadyTaken => 'Já está em uso';
 
   @override
-  String get handleNameRule => 'De 3 a 20 caracteres: a-z, 0-9 ou _';
+  String get handleNameRule => 'De 5 a 20 caracteres: a-z, 0-9 ou _';
 
   @override
   String get handleWhatAHandleDoes => 'O que é um nome de usuário';
@@ -8327,10 +8327,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Disponível no Kryfo para Android';
 
   @override
-  String get chatShotsBothPhones => 'O Kryfo bloqueia capturas e gravação de tela desta conversa nos dois celulares, e também copiar, encaminhar ou salvar as mensagens do outro. Não impede apps com permissão para ler a tela nem um celular ou app modificado para contornar isso.';
+  String get chatShotsBothPhones => 'O Kryfo bloqueia capturas e gravação de tela desta conversa nos dois celulares, e também copiar, encaminhar ou salvar as mensagens do outro.';
 
   @override
-  String get chatShotsBlocksBoth => 'Bloqueia capturas e gravação de tela nos dois celulares, e também copiar, encaminhar ou salvar as mensagens do outro. Não impede apps com permissão para ler a tela nem um celular ou app modificado para contornar isso.';
+  String get chatShotsBlocksBoth => 'Bloqueia capturas e gravação de tela nos dois celulares, e também copiar, encaminhar ou salvar as mensagens do outro.';
 
   @override
   String get chatShotsBlockedHere => 'O Kryfo bloqueia capturas de tela nesta conversa';
@@ -8384,7 +8384,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'O Kryfo bloqueia capturas e gravação de tela desta sala em todos os celulares dela, e também copiar, encaminhar ou salvar as mensagens dos outros. Não impede apps com permissão para ler a tela nem um celular ou app modificado para contornar isso.';
+  String get roomShotsBlocked => 'O Kryfo bloqueia capturas e gravação de tela desta sala em todos os celulares dela, e também copiar, encaminhar ou salvar as mensagens dos outros.';
 
   @override
   String get roomShotsBlockedDesk => 'Copiar, encaminhar e salvar as mensagens dos outros está desativado nesta sala. O Kryfo para Android também bloqueia capturas e gravação de tela.';
@@ -9138,9 +9138,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get lockStateUnlockPlain => 'Desbloquear';
 
   @override
-  String get iconSheetOthers => 'Os apps do seu celular ainda podem ver que o Kryfo está instalado, e as janelas e pedidos do próprio Android podem mostrar o nome dele.';
-
-  @override
   String get iconSheetSaves => 'Enquanto um ícone neutro estiver ativo, novas fotos, vídeos e arquivos são salvos com nomes comuns nas pastas de sempre do seu celular. O que já foi salvo continua onde está.';
 
   @override
@@ -9348,7 +9345,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get fileDayLimit => 'Você já enviou muitos arquivos grandes hoje. Tente de novo amanhã.';
 
   @override
-  String get groupShotsBlocksAll => 'Bloqueia capturas e gravação de tela em todos os celulares deste grupo, e também copiar, encaminhar ou salvar as mensagens dos outros. Não impede apps com permissão para ler a tela nem um celular ou app modificado para contornar isso.';
+  String get groupShotsBlocksAll => 'Bloqueia capturas e gravação de tela em todos os celulares deste grupo, e também copiar, encaminhar ou salvar as mensagens dos outros.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Desativa aqui copiar, encaminhar e salvar as mensagens dos outros. O Kryfo para Android também bloqueia capturas e gravação de tela.';
@@ -9552,7 +9549,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Quando os apps dos seus contatos receberem a mudança, ele para de receber mensagens novas e não pode enviar como você. Ele apaga suas conversas na próxima vez que ficar online. Um aparelho que alguém adulterou pode guardar o que já tem.';
+  String get devicesRemoveLine => 'Quando os apps dos seus contatos receberem a mudança, ele para de receber mensagens novas e não pode enviar como você. Ele apaga suas conversas na próxima vez que ficar online.';
 
   @override
   String get devicesRemove => 'Remover';

@@ -244,7 +244,7 @@ void main() {
       expect(find.text(l10n.onboardingNameLine), findsOneWidget);
       // skip is the main button: the amber one
       expect(find.text(l10n.onboardingNameSkip), findsOneWidget);
-      expect(find.textContaining('@wren'), findsNothing);
+      expect(find.textContaining('@wrens'), findsNothing);
       await t.tap(find.text(l10n.onboardingNameSkip));
       await t.pump();
       await t.pump(const Duration(seconds: 1));
@@ -257,13 +257,13 @@ void main() {
       t,
     ) async {
       final pages = await toName(t);
-      await t.enterText(find.byType(TextField), 'Wren');
+      await t.enterText(find.byType(TextField), 'Wrens');
       await t.pump();
       expect(find.text(l10n.handleChecking), findsOneWidget);
       await t.pump(const Duration(milliseconds: 600));
       await t.pump();
       expect(find.text(l10n.handleAvailable), findsOneWidget);
-      expect(find.text(l10n.onboardingNameClaim('wren')), findsOneWidget);
+      expect(find.text(l10n.onboardingNameClaim('wrens')), findsOneWidget);
       expect(find.text(l10n.onboardingNameSkip), findsOneWidget);
       // the same checks as the handle screen: a bad shape never asks
       await t.enterText(find.byType(TextField), 'w!');
@@ -286,7 +286,7 @@ void main() {
       await t.pump(const Duration(seconds: 2));
       expect(find.text(l10n.onboardingTryAnother), findsOneWidget);
       // claimed on the name step, then back here
-      await appState.setMyHandle('wren');
+      await appState.setMyHandle('wrens');
       addTearDown(() => appState.setMyHandle(null));
       await t.pump();
       expect(find.text(l10n.onboardingTryAnother), findsNothing);
@@ -312,10 +312,10 @@ void main() {
       addTearDown(() => claimInvite = readyInvite);
       addTearDown(() => appState.setMyHandle(null));
       final pages = await toName(t);
-      await t.enterText(find.byType(TextField), 'wren');
+      await t.enterText(find.byType(TextField), 'wrens');
       await t.pump(const Duration(milliseconds: 600));
       await t.pump();
-      await t.tap(find.text(l10n.onboardingNameClaim('wren')));
+      await t.tap(find.text(l10n.onboardingNameClaim('wrens')));
       await t.pump();
       expect(find.text(l10n.handleClaiming), findsOneWidget);
       // system back and the bar's arrow both stay on the step
@@ -334,7 +334,7 @@ void main() {
       gate.complete(_v3);
       await t.pump();
       await t.pump(const Duration(seconds: 1));
-      expect(appState.myHandle, 'wren');
+      expect(appState.myHandle, 'wrens');
       expect(claimInFlight, isFalse);
       await t.pumpWidget(const SizedBox());
     });
@@ -346,15 +346,15 @@ void main() {
       addTearDown(() => claimInvite = readyInvite);
       addTearDown(() => appState.setMyHandle(null));
       _Engine.claims.clear();
-      final c = HandleClaimer(TextEditingController(text: 'wren'))
+      final c = HandleClaimer(TextEditingController(text: 'wrens'))
         ..state = 'free';
       var done = c.claim();
       await pumpEventQueue();
       expect(_Engine.claims, isEmpty);
       gate.complete(_v3);
       expect(await done, 'ok');
-      expect(_Engine.claims, ['wren $_v3']);
-      expect(appState.myHandle, 'wren');
+      expect(_Engine.claims, ['wrens $_v3']);
+      expect(appState.myHandle, 'wrens');
       // none in time: nothing goes to the registry
       await appState.setMyHandle(null);
       gate = Completer<String?>();

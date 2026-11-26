@@ -2830,7 +2830,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handleAlreadyTaken => 'Already taken';
 
   @override
-  String get handleNameRule => '3 to 20 characters: a-z, 0-9 or _';
+  String get handleNameRule => '5 to 20 characters: a-z, 0-9 or _';
 
   @override
   String get handleWhatAHandleDoes => 'What a handle does';
@@ -8322,10 +8322,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Available in Kryfo for Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBothPhones => 'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.';
 
   @override
-  String get chatShotsBlocksBoth => 'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBlocksBoth => 'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo blocks screenshots in this chat';
@@ -8379,7 +8379,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get roomShotsBlocked => 'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.';
 
   @override
   String get roomShotsBlockedDesk => 'Copying, forwarding and saving each other’s messages is off in this room. Kryfo for Android also blocks screenshots and screen recording of it.';
@@ -9133,9 +9133,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockStateUnlockPlain => 'Unlock';
 
   @override
-  String get iconSheetOthers => 'Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.';
-
-  @override
   String get iconSheetSaves => 'While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.';
 
   @override
@@ -9343,7 +9340,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileDayLimit => 'You have sent a lot of big files today. Try again tomorrow.';
 
   @override
-  String get groupShotsBlocksAll => 'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get groupShotsBlocksAll => 'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Turns off copying, forwarding and saving each other’s messages here. Kryfo for Android also blocks screenshots and screen recording.';
@@ -9547,7 +9544,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online. A device someone has tampered with may keep what it already has.';
+  String get devicesRemoveLine => 'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online.';
 
   @override
   String get devicesRemove => 'Remove';

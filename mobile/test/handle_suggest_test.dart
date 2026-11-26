@@ -6,12 +6,29 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/handle_claim.dart';
+import 'package:kryfo/handle_lookup.dart' show handleFromInput;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/screens/handle_screen.dart' show HandleAvailability;
 
 void main() {
   setUp(() => setL10nLocale(const Locale('en')));
   tearDown(() => handleCheckForTest = null);
+
+  test('a new name is 5 to 20, a short one from before is still found', () {
+    for (final h in ['abc', 'wren', 'a' * 21, 'Jonas', 'jo-na']) {
+      expect(handleShape.hasMatch(h), isFalse, reason: h);
+    }
+    for (final h in ['wrens', 'mario_7', 'a' * 20]) {
+      expect(handleShape.hasMatch(h), isTrue, reason: h);
+    }
+    // finding someone takes the names claimed under the old rule
+    expect(handleFromInput('@abc'), 'abc');
+    expect(handleFromInput('@wren'), 'wren');
+  });
+
+  test('the rule line says 5 to 20', () {
+    expect(l10n.handleNameRule, '5 to 20 characters: a-z, 0-9 or _');
+  });
 
   test('the names offered fit the rule and are not the one typed', () {
     final r = Random(7);

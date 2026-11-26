@@ -19,7 +19,8 @@ import 'main.dart'
         AppStateRoute;
 import 'quiet_wait.dart';
 
-final handleShape = RegExp(r'^[a-z0-9_]{3,20}$');
+// new names are 5 to 20, as the registry takes them. lookups still take 3
+final handleShape = RegExp(r'^[a-z0-9_]{5,20}$');
 
 /// the invite a claim hands the registry. a test hands in its own
 @visibleForTesting

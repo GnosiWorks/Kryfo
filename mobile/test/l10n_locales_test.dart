@@ -3268,7 +3268,6 @@ final _calls = <_Call>[
   ('androidIconNews', [], (l) => l.androidIconNews),
   ('androidServiceTitlePlain', [], (l) => l.androidServiceTitlePlain),
   ('lockStateUnlockPlain', [], (l) => l.lockStateUnlockPlain),
-  ('iconSheetOthers', [], (l) => l.iconSheetOthers),
   ('iconSheetSaves', [], (l) => l.iconSheetSaves),
   ('bridgesShareBridgeN', ["⟨n⟩"], (l) => l.bridgesShareBridgeN("⟨n⟩")),
   ('bridgesShareThisBridge', [], (l) => l.bridgesShareThisBridge),

@@ -2883,7 +2883,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get handleAlreadyTaken => 'Уже зайняте';
 
   @override
-  String get handleNameRule => 'Від 3 до 20 символів: a-z, 0-9 або _';
+  String get handleNameRule => 'Від 5 до 20 символів: a-z, 0-9 або _';
 
   @override
   String get handleWhatAHandleDoes => 'Що дає ім’я користувача';
@@ -8437,10 +8437,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Доступно в Kryfo для Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo блокує знімки екрана й запис екрана цього чату на обох телефонах, а також копіювання, пересилання й збереження повідомлень одне одного. Це не зупинить застосунки з доступом до екрана чи телефон або застосунок, змінені, щоб це обійти.';
+  String get chatShotsBothPhones => 'Kryfo блокує знімки екрана й запис екрана цього чату на обох телефонах, а також копіювання, пересилання й збереження повідомлень одне одного.';
 
   @override
-  String get chatShotsBlocksBoth => 'Блокує знімки екрана й запис екрана на обох телефонах, а також копіювання, пересилання й збереження повідомлень одне одного. Це не зупинить застосунки з доступом до екрана чи телефон або застосунок, змінені, щоб це обійти.';
+  String get chatShotsBlocksBoth => 'Блокує знімки екрана й запис екрана на обох телефонах, а також копіювання, пересилання й збереження повідомлень одне одного.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo блокує знімки екрана в цьому чаті';
@@ -8496,7 +8496,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo блокує знімки екрана й запис екрана цієї кімнати на кожному телефоні в ній, а також копіювання, пересилання й збереження чужих повідомлень. Це не зупинить застосунки з доступом до екрана чи телефон або застосунок, змінені, щоб це обійти.';
+  String get roomShotsBlocked => 'Kryfo блокує знімки екрана й запис екрана цієї кімнати на кожному телефоні в ній, а також копіювання, пересилання й збереження чужих повідомлень.';
 
   @override
   String get roomShotsBlockedDesk => 'У цій кімнаті не можна копіювати, пересилати й зберігати повідомлення одне одного. Kryfo для Android також блокує знімки й запис екрана.';
@@ -9254,9 +9254,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get lockStateUnlockPlain => 'Розблокувати';
 
   @override
-  String get iconSheetOthers => 'Застосунки на телефоні й далі можуть бачити, що Kryfo встановлено, а вікна й запити самого Android можуть показувати його назву.';
-
-  @override
   String get iconSheetSaves => 'Поки ввімкнено простий значок, нові фото, відео й файли зберігаються зі звичайними назвами у звичайні папки телефона. Те, що вже збережено, лишається на місці.';
 
   @override
@@ -9464,7 +9461,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get fileDayLimit => 'Сьогодні ти вже надіслав багато великих файлів. Спробуй завтра.';
 
   @override
-  String get groupShotsBlocksAll => 'Блокує знімки екрана й запис екрана на кожному телефоні в цій групі, а також копіювання, пересилання й збереження повідомлень одне одного. Це не зупинить застосунки з доступом до екрана чи телефон або застосунок, змінені, щоб це обійти.';
+  String get groupShotsBlocksAll => 'Блокує знімки екрана й запис екрана на кожному телефоні в цій групі, а також копіювання, пересилання й збереження повідомлень одне одного.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Забороняє тут копіювати, пересилати й зберігати повідомлення одне одного. Kryfo для Android також блокує знімки й запис екрана.';
@@ -9673,7 +9670,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Коли застосунки ваших контактів отримають зміну, він перестане отримувати нові повідомлення й не зможе писати від вашого імені. Він зітре ваші чати, коли наступного разу буде в мережі. Пристрій, який хтось зламав, може зберегти те, що на ньому вже є.';
+  String get devicesRemoveLine => 'Коли застосунки ваших контактів отримають зміну, він перестане отримувати нові повідомлення й не зможе писати від вашого імені. Він зітре ваші чати, коли наступного разу буде в мережі.';
 
   @override
   String get devicesRemove => 'Прибрати';

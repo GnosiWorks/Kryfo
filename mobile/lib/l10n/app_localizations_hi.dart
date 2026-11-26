@@ -2830,7 +2830,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get handleAlreadyTaken => 'पहले से लिया हुआ';
 
   @override
-  String get handleNameRule => '3 से 20 अक्षर: a-z, 0-9 या _';
+  String get handleNameRule => '5 से 20 अक्षर: a-z, 0-9 या _';
 
   @override
   String get handleWhatAHandleDoes => 'यूज़रनेम क्या करता है';
@@ -8322,10 +8322,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Android के लिए Kryfo में उपलब्ध';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo दोनों फ़ोन पर इस चैट के स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी। यह उन ऐप को नहीं रोक सकता जिन्हें स्क्रीन पढ़ने की अनुमति है, न ही ऐसे फ़ोन या ऐप को जिसे इससे बचने के लिए बदला गया हो।';
+  String get chatShotsBothPhones => 'Kryfo दोनों फ़ोन पर इस चैट के स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी।';
 
   @override
-  String get chatShotsBlocksBoth => 'दोनों फ़ोन पर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी। यह उन ऐप को नहीं रोक सकता जिन्हें स्क्रीन पढ़ने की अनुमति है, न ही ऐसे फ़ोन या ऐप को जिसे इससे बचने के लिए बदला गया हो।';
+  String get chatShotsBlocksBoth => 'दोनों फ़ोन पर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी।';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo इस चैट में स्क्रीनशॉट रोकता है';
@@ -8379,7 +8379,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo इस रूम के हर फ़ोन पर इसके स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी। यह उन ऐप को नहीं रोक सकता जिन्हें स्क्रीन पढ़ने की अनुमति है, न ही ऐसे फ़ोन या ऐप को जिसे इससे बचने के लिए बदला गया हो।';
+  String get roomShotsBlocked => 'Kryfo इस रूम के हर फ़ोन पर इसके स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी।';
 
   @override
   String get roomShotsBlockedDesk => 'इस रूम में एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड और सेव करना बंद है। Android के लिए Kryfo स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग भी रोकता है।';
@@ -9133,9 +9133,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get lockStateUnlockPlain => 'अनलॉक करें';
 
   @override
-  String get iconSheetOthers => 'आपके फ़ोन के ऐप अब भी देख सकते हैं कि Kryfo इंस्टॉल है, और Android के अपने डायलॉग और संकेत इसका नाम दिखा सकते हैं।';
-
-  @override
   String get iconSheetSaves => 'जब तक सादा आइकन चालू है, नई फ़ोटो, वीडियो और फ़ाइलें आम नामों से आपके फ़ोन के सामान्य फ़ोल्डरों में सेव होती हैं। पहले सेव हुई चीज़ें जहाँ हैं वहीं रहती हैं।';
 
   @override
@@ -9343,7 +9340,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fileDayLimit => 'आज आपने बहुत सारी बड़ी फ़ाइलें भेज दी हैं। कल फिर से कोशिश करें।';
 
   @override
-  String get groupShotsBlocksAll => 'इस ग्रुप के हर फ़ोन पर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी। यह उन ऐप को नहीं रोक सकता जिन्हें स्क्रीन पढ़ने की अनुमति है, न ही ऐसे फ़ोन या ऐप को जिसे इससे बचने के लिए बदला गया हो।';
+  String get groupShotsBlocksAll => 'इस ग्रुप के हर फ़ोन पर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकता है, और एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड या सेव करना भी।';
 
   @override
   String get groupShotsBlocksAllDesk => 'यहाँ एक-दूसरे के मैसेज कॉपी, फ़ॉरवर्ड और सेव करना बंद करता है। Android के लिए Kryfo स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग भी रोकता है।';
@@ -9547,7 +9544,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'जब आपके संपर्कों के ऐप तक यह बदलाव पहुँच जाएगा, तब इसे नए मैसेज नहीं मिलेंगे और यह आपके नाम से नहीं भेज पाएगा। अगली बार ऑनलाइन होने पर यह अपने ऊपर से आपकी चैट मिटा देगा। जिस डिवाइस से किसी ने छेड़छाड़ की हो, वह पहले से मौजूद चीज़ें अपने पास रख सकता है।';
+  String get devicesRemoveLine => 'जब आपके संपर्कों के ऐप तक यह बदलाव पहुँच जाएगा, तब इसे नए मैसेज नहीं मिलेंगे और यह आपके नाम से नहीं भेज पाएगा। अगली बार ऑनलाइन होने पर यह अपने ऊपर से आपकी चैट मिटा देगा।';
 
   @override
   String get devicesRemove => 'हटाएँ';
