@@ -14,7 +14,7 @@ import (
 // out, the sockets drop and redial, and it never settles (TORCPU-064: 0.6.3
 // on windows, 300-400 streams, a core for good). so a cold start through a
 // slow tor never has more than the tor line's cap waiting on it, however
-// many sockets it opens
+// many sockets it opens, and neither does the wave of redials after a cut
 func TestAColdStartKeepsTorsWaitingStreamsAtTheCap(t *testing.T) {
 	socks := newSocksStandIn(t)
 	relay := newRelayStandIn(t, 0)
@@ -45,5 +45,22 @@ func TestAColdStartKeepsTorsWaitingStreamsAtTheCap(t *testing.T) {
 	})
 	if most := socks.waitingMost.Load(); most > 6 {
 		t.Fatalf("%d streams waited on tor at once, the cap is 6", most)
+	}
+	// every stream cut, as a guard that went away does: the redials wait
+	// their turn too
+	socks.waitingMost.Store(0)
+	cut := time.Now()
+	socks.cut()
+	waitFor(t, "every socket back", 60*time.Second, func() bool {
+		back := 0
+		for _, c := range relay.snapshot() {
+			if c.opened.After(cut) && len(c.reqs) > 0 {
+				back++
+			}
+		}
+		return back >= n
+	})
+	if most := socks.waitingMost.Load(); most > 6 {
+		t.Fatalf("%d redials waited on tor at once, the cap is 6", most)
 	}
 }

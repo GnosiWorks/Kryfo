@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//go:build linux
+
 package main
 
 // what an idle tor costs in cpu while the app holds its streams open: the
@@ -8,9 +10,10 @@ package main
 //
 //	HALO_TORCPU_MEASURE=1 TC_N=200 go test -run TestMeasureTorCPU -v -timeout 30m .
 //
-// TC_N streams (200). TC_TARGET exit (a relay's host:443), onion (our
-// onion relay) or mix. TC_NAMES each (a socks name per stream, a circuit
-// each, as the batches have) or one. TC_MIN idle minutes measured (3).
+// TC_N streams (200), each a websocket to a relay. TC_TARGET exit (the
+// relays by name, over exits), onion (our onion relay) or mix. TC_NAMES
+// each (a socks name per stream, a circuit each, as the batches have) or
+// one. TC_MIN idle minutes measured (3).
 // TC_ARGS more tor arguments, | separated. TC_MAX: fail when a minute
 // costs more cpu seconds than this. TC_CAP dials waiting at once (0: all).
 // TC_SETTLE 5 s steps to wait for the streams to open (24). one run per
@@ -19,6 +22,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"sort"
@@ -30,6 +34,7 @@ import (
 	"testing"
 	"time"
 
+	ws "github.com/coder/websocket"
 	"github.com/cretz/bine/tor"
 	"golang.org/x/net/proxy"
 )
@@ -165,8 +170,16 @@ func TestMeasureTorCPU(t *testing.T) {
 			if gate != nil {
 				gate <- struct{}{}
 			}
+			// a websocket held open as a relay socket is: tls, the upgrade,
+			// a ping a minute. a bare tcp stream is closed by the far end
+			// within seconds and only measures redials
 			dctx, dcancel := context.WithTimeout(context.Background(), 45*time.Second)
-			c, err := d.(proxy.ContextDialer).DialContext(dctx, "tcp", tg[i%len(tg)])
+			hc := &http.Client{Transport: &http.Transport{DialContext: d.(proxy.ContextDialer).DialContext}}
+			u := "wss://" + strings.TrimSuffix(tg[i%len(tg)], ":443")
+			if strings.HasSuffix(tg[i%len(tg)], ".onion:80") {
+				u = "ws://" + tg[i%len(tg)]
+			}
+			c, _, err := ws.Dial(dctx, u, &ws.DialOptions{HTTPClient: hc})
 			dcancel()
 			if gate != nil {
 				<-gate
@@ -183,23 +196,33 @@ func TestMeasureTorCPU(t *testing.T) {
 			open.Add(1)
 			done := make(chan struct{})
 			go func() {
-				b := make([]byte, 1024)
 				for {
-					if _, err := c.Read(b); err != nil {
+					if _, _, err := c.Read(context.Background()); err != nil {
 						break
 					}
 				}
 				close(done)
 			}()
-			select {
-			case <-stop:
-				c.Close()
-				open.Add(-1)
-				return
-			case <-done:
-				c.Close()
-				open.Add(-1)
+			tick := time.NewTicker(time.Minute)
+		held:
+			for {
+				select {
+				case <-stop:
+					c.CloseNow()
+					tick.Stop()
+					open.Add(-1)
+					return
+				case <-done:
+					break held
+				case <-tick.C:
+					pctx, pc := context.WithTimeout(context.Background(), 30*time.Second)
+					c.Ping(pctx)
+					pc()
+				}
 			}
+			tick.Stop()
+			c.CloseNow()
+			open.Add(-1)
 		}
 	}
 	for i := 0; i < n; i++ {
