@@ -265,9 +265,12 @@ class _TextViewerState extends State<TextViewer> {
               onSave: kept
                   ? null
                   : () => saveReceivedFile(context, widget.path, widget.name),
-              onOpenWith: kept
-                  ? null
-                  : () => openFileOutside(context, widget.path, widget.name),
+              onOpenWith: openWithTap(
+                context,
+                widget.path,
+                widget.name,
+                kept: kept,
+              ),
             ),
           ],
         ),

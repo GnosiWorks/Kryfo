@@ -3216,6 +3216,7 @@
   "filePage": "ገጽ {page}",
   "fileSearchIn": "በፋይሉ ውስጥ ፈልግ",
   "fileSearchHint": "በዚህ PDF ውስጥ ቃላትን ያግኙ",
+  "fileCopyOutside": "አንድ ቅጂ ከKryfo ውጭ ይቀመጣል።",
   "fileSheets": "{count, plural, =1{{n} ሉህ} other{{n} ሉሆች}}",
   "fileSlides": "{count, plural, =1{{n} ስላይድ} other{{n} ስላይዶች}}",
   "fileFindHint": "በዚህ ፋይል ውስጥ ፈልግ",

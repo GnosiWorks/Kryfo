@@ -11251,6 +11251,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fileSearchHint => 'Tìm từ trong PDF này';
 
   @override
+  String get fileCopyOutside => 'Một bản sao được lưu bên ngoài Kryfo.';
+
+  @override
   String fileSheets(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

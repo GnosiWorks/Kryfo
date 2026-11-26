@@ -3216,6 +3216,7 @@
   "filePage": "पेज {page}",
   "fileSearchIn": "फ़ाइल में खोजें",
   "fileSearchHint": "इस PDF में शब्द खोजें",
+  "fileCopyOutside": "एक कॉपी Kryfo के बाहर सेव होती है.",
   "fileSheets": "{count, plural, =1{{n} शीट} other{{n} शीट}}",
   "fileSlides": "{count, plural, =1{{n} स्लाइड} other{{n} स्लाइड}}",
   "fileFindHint": "इस फ़ाइल में खोजें",

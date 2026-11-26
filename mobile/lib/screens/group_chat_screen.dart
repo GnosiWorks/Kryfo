@@ -69,6 +69,7 @@ import '../widgets/file_actions.dart'
     show
         FileView,
         canForwardFile,
+        openWithOffered,
         fileHeroTag,
         fileFactsOrName,
         fileViewAt,
@@ -4793,7 +4794,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 shareOn == null ||
                 shareOn.filePath == null ||
                 isVoiceName(shareOn.fileName) ||
-                knownInstaller(shareOn.filePath!, shareOn.fileName))
+                knownInstaller(shareOn.filePath!, shareOn.fileName) ||
+                !openWithOffered(shareOn.filePath))
             ? null
             : () {
                 dismiss();

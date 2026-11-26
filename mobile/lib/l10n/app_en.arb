@@ -15406,6 +15406,10 @@
   "@fileSearchHint": {
     "description": "pdf viewer search field hint"
   },
+  "fileCopyOutside": "A copy is saved outside Kryfo.",
+  "@fileCopyOutside": {
+    "description": "computer only, shown once before the first Open with: a plain copy goes to Downloads/Kryfo for the other app"
+  },
   "fileSheets": "{count, plural, =1{{n} sheet} other{{n} sheets}}",
   "@fileSheets": {
     "description": "file card: how many sheets a workbook has, counted from its zip directory. n in the language's digits",

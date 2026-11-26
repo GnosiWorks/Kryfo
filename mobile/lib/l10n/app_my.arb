@@ -3216,6 +3216,7 @@
   "filePage": "စာမျက်နှာ {page}",
   "fileSearchIn": "ဖိုင်တွင် ရှာရန်",
   "fileSearchHint": "ဤ PDF တွင် စကားလုံးများ ရှာရန်",
+  "fileCopyOutside": "မိတ္တူတစ်ခုကို Kryfo အပြင်ဘက်တွင် သိမ်းမည်။",
   "fileSheets": "{count, plural, =1{{n} စာရွက်} other{{n} စာရွက်}}",
   "fileSlides": "{count, plural, =1{{n} ဆလိုက်} other{{n} ဆလိုက်}}",
   "fileFindHint": "ဤဖိုင်တွင် ရှာရန်",

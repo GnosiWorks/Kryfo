@@ -156,6 +156,7 @@ void main() {
           .load();
     }
     _dir = Directory.systemTemp.createTempSync('kryfo-files-064-');
+    Directory('${_dir.path}/media').createSync();
   });
   tearDownAll(() => _dir.deleteSync(recursive: true));
 
@@ -937,7 +938,7 @@ void main() {
     testWidgets('a pdf: its card with its pages and the way out', (t) async {
       final src = File('$_corpus/doc-corpus/pdf/pdfjs-tracemonkey.pdf');
       final f = _put(
-        'in_paper.pdf',
+        'media/in_paper.pdf',
         src.existsSync()
             ? src.readAsBytesSync()
             : utf8.encode('%PDF-1.4\n<< /Type /Pages /Count 14 >>\n'),
@@ -949,7 +950,7 @@ void main() {
     testWidgets('an office file: its card, its sheets, the way out', (t) async {
       final src = File('$_corpus/doc-corpus/office/SampleSS.xlsx');
       final f = _put(
-        'in_numbers.xlsx',
+        'media/in_numbers.xlsx',
         src.existsSync() ? src.readAsBytesSync() : List.filled(900, 7),
       );
       await sheetOf(t, f, 'numbers.xlsx');
@@ -961,7 +962,10 @@ void main() {
     testWidgets('a heic: its card says plainly it is not shown here', (
       t,
     ) async {
-      final f = _put('in_IMG_1.heic', [..._heicHead(), ...List.filled(64, 3)]);
+      final f = _put('media/in_IMG_1.heic', [
+        ..._heicHead(),
+        ...List.filled(64, 3),
+      ]);
       await sheetOf(t, f, 'IMG_1.heic');
       expect(find.text(l10n.filePictureNotHere), findsOneWidget);
       await shot(t, '11_desktop_heic_sheet');

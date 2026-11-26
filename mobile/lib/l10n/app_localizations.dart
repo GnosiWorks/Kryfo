@@ -19600,6 +19600,12 @@ abstract class AppLocalizations {
   /// **'Find words in this PDF'**
   String get fileSearchHint;
 
+  /// computer only, shown once before the first Open with: a plain copy goes to Downloads/Kryfo for the other app
+  ///
+  /// In en, this message translates to:
+  /// **'A copy is saved outside Kryfo.'**
+  String get fileCopyOutside;
+
   /// file card: how many sheets a workbook has, counted from its zip directory. n in the language's digits
   ///
   /// In en, this message translates to:

@@ -11315,6 +11315,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get fileSearchHint => 'በዚህ PDF ውስጥ ቃላትን ያግኙ';
 
   @override
+  String get fileCopyOutside => 'አንድ ቅጂ ከKryfo ውጭ ይቀመጣል።';
+
+  @override
   String fileSheets(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

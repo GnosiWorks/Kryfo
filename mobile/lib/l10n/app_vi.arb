@@ -3216,6 +3216,7 @@
   "filePage": "Trang {page}",
   "fileSearchIn": "Tìm trong tệp",
   "fileSearchHint": "Tìm từ trong PDF này",
+  "fileCopyOutside": "Một bản sao được lưu bên ngoài Kryfo.",
   "fileSheets": "{count, plural, other{{n} trang tính}}",
   "fileSlides": "{count, plural, other{{n} trang chiếu}}",
   "fileFindHint": "Tìm trong tệp này",

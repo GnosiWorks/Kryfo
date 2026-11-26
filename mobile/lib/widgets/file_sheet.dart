@@ -14,6 +14,7 @@ import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'halo_sheet.dart';
 import 'file_badge.dart';
+import 'file_actions.dart' show openWithOffered;
 import 'file_viewer_parts.dart' show OpenWithNote;
 import 'media_bubbles.dart' show humanFileSize;
 import 'press_scale.dart';
@@ -23,8 +24,11 @@ import 'stagger_in.dart';
 enum FileSheetPick { open, save, share }
 
 /// the picks a file has. an app installer only ever leaves through a save
-List<FileSheetPick> fileSheetPicks(FileFacts facts) => [
-  if (!facts.installer) FileSheetPick.open,
+/// an app installer only ever leaves through a save, and on a computer a
+/// file of a hidden chat or the decoy's has no "Open with…" either
+List<FileSheetPick> fileSheetPicks(FileFacts facts, {String? path}) => [
+  if (!facts.installer && (path == null || openWithOffered(path)))
+    FileSheetPick.open,
   FileSheetPick.save,
   if (!facts.installer && canShareOut) FileSheetPick.share,
 ];
@@ -115,7 +119,7 @@ Future<FileSheetPick?> showFileSheet(
               ),
             ],
             const SizedBox(height: 14),
-            for (final p in fileSheetPicks(facts)) ...[
+            for (final p in fileSheetPicks(facts, path: path)) ...[
               _PickLine(
                 icon: switch (p) {
                   FileSheetPick.open => Icons.open_in_new_rounded,

@@ -3216,6 +3216,7 @@
   "filePage": "Сторінка {page}",
   "fileSearchIn": "Пошук у файлі",
   "fileSearchHint": "Знайти слова в цьому PDF",
+  "fileCopyOutside": "Копія зберігається поза Kryfo.",
   "fileSheets": "{count, plural, one{{n} аркуш} few{{n} аркуші} many{{n} аркушів} other{{n} аркуша}}",
   "fileSlides": "{count, plural, one{{n} слайд} few{{n} слайди} many{{n} слайдів} other{{n} слайда}}",
   "fileFindHint": "Знайти в цьому файлі",

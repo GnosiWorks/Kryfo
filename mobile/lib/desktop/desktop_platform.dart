@@ -17,6 +17,7 @@ import 'desktop_channels.dart';
 import 'desktop_clock.dart';
 import 'desktop_db.dart';
 import 'desktop_mode.dart' show kLinkNextEnv;
+import 'desktop_open.dart';
 import 'desktop_posix.dart' show execSelf, setEnvHere;
 import 'desktop_save.dart';
 import 'desktop_trace.dart' show trace;
@@ -329,9 +330,11 @@ Map<String, DesktopAnswer> desktopAnswers(
   DesktopDb db, {
   DesktopSave? save,
   PickOpen? open,
+  DesktopOpen? opener,
 }) {
   final pickOpen = open ?? _openDialog;
   final saver = save ?? deskSaver;
+  final outside = opener ?? deskOpener;
   String arg(MethodCall c, String k) => '${(c.arguments as Map?)?[k] ?? ''}';
   Object? platform(MethodCall c) => switch (c.method) {
     'askNotifications' => null,
@@ -387,9 +390,12 @@ Map<String, DesktopAnswer> desktopAnswers(
         final b = (c.arguments as Map?)?['bytes'];
         if (b is! List<int>) return false;
         return await saver.saveBytes(b, arg(c, 'name')) == 'saved';
-      // nothing outside opens a file kryfo holds: it goes to a save
+      // a plain copy in Downloads/Kryfo, opened by the default app; a kind
+      // that runs goes to a save instead (desktop_open.dart). the app asks
+      // only after its one-time note, and never from a hidden chat or the
+      // decoy (file_actions.dart openWithOffered)
       case 'openFile':
-        return 'refused';
+        return await outside.open(arg(c, 'path'), arg(c, 'name'));
     }
     return platform(c);
   }

@@ -3216,6 +3216,7 @@
   "filePage": "Halaman {page}",
   "fileSearchIn": "Cari di file",
   "fileSearchHint": "Cari kata di PDF ini",
+  "fileCopyOutside": "Salinannya disimpan di luar Kryfo.",
   "fileSheets": "{count, plural, other{{n} sheet}}",
   "fileSlides": "{count, plural, other{{n} slide}}",
   "fileFindHint": "Cari di file ini",

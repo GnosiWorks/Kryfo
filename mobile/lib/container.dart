@@ -665,6 +665,8 @@ const deviceKeys = {
   'delivery_last_tried',
   'delivery_last_relays',
   'notif_blocked_hint_dismissed',
+  // the computer's one-time note before a copy goes outside (file_actions)
+  'open_outside_note_seen',
   'miui_autostart_prompt_seen',
   'battery_opt_prompt_seen',
   'hb.listen',

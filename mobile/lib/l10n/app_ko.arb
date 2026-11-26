@@ -3216,6 +3216,7 @@
   "filePage": "{page}쪽",
   "fileSearchIn": "파일에서 검색",
   "fileSearchHint": "이 PDF에서 단어 찾기",
+  "fileCopyOutside": "사본이 Kryfo 밖에 저장돼요.",
   "fileSheets": "{count, plural, other{{n}개 시트}}",
   "fileSlides": "{count, plural, other{{n}개 슬라이드}}",
   "fileFindHint": "이 파일에서 찾기",

@@ -11258,6 +11258,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get fileSearchHint => 'ဤ PDF တွင် စကားလုံးများ ရှာရန်';
 
   @override
+  String get fileCopyOutside => 'မိတ္တူတစ်ခုကို Kryfo အပြင်ဘက်တွင် သိမ်းမည်။';
+
+  @override
   String fileSheets(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

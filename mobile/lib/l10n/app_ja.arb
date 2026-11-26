@@ -3216,6 +3216,7 @@
   "filePage": "{page}ページ",
   "fileSearchIn": "ファイル内を検索",
   "fileSearchHint": "このPDF内の言葉を探す",
+  "fileCopyOutside": "コピーがKryfoの外に保存されます。",
   "fileSheets": "{count, plural, other{{n}シート}}",
   "fileSlides": "{count, plural, other{{n}スライド}}",
   "fileFindHint": "このファイル内を探す",

@@ -3216,6 +3216,7 @@
   "filePage": "Sayfa {page}",
   "fileSearchIn": "Dosyada ara",
   "fileSearchHint": "Bu PDF'te kelime bul",
+  "fileCopyOutside": "Kryfo'nun dışına bir kopya kaydedilir.",
   "fileSheets": "{count, plural, other{{n} sayfa}}",
   "fileSlides": "{count, plural, other{{n} slayt}}",
   "fileFindHint": "Bu dosyada ara",

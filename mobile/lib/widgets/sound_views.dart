@@ -499,7 +499,7 @@ class _PlayingState extends State<_Playing> {
                 Navigator.pop(ctx);
                 saveReceivedFile(context, it.path, it.name);
               },
-        onOpenWith: !soundHasMore(it)
+        onOpenWith: !soundHasMore(it) || !openWithOffered(it.path)
             ? null
             : () {
                 Navigator.pop(ctx);

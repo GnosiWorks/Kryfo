@@ -3216,6 +3216,7 @@
   "filePage": "Seite {page}",
   "fileSearchIn": "In Datei suchen",
   "fileSearchHint": "Wörter in diesem PDF finden",
+  "fileCopyOutside": "Eine Kopie wird außerhalb von Kryfo gespeichert.",
   "fileSheets": "{count, plural, =1{{n} Blatt} other{{n} Blätter}}",
   "fileSlides": "{count, plural, =1{{n} Folie} other{{n} Folien}}",
   "fileFindHint": "In dieser Datei suchen",

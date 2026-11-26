@@ -11307,6 +11307,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fileSearchHint => 'Bu PDF\'te kelime bul';
 
   @override
+  String get fileCopyOutside => 'Kryfo\'nun dışına bir kopya kaydedilir.';
+
+  @override
   String fileSheets(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

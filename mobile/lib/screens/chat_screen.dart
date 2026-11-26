@@ -90,6 +90,7 @@ import '../widgets/file_actions.dart'
     show
         FileView,
         canForwardFile,
+        openWithOffered,
         fileHeroTag,
         fileFactsOrName,
         fileViewAt,
@@ -3332,7 +3333,8 @@ class _ChatScreenState extends State<ChatScreen>
         onTap:
             kept ||
                 !canShare ||
-                knownInstaller(shareOn.filePath!, shareOn.fileName)
+                knownInstaller(shareOn.filePath!, shareOn.fileName) ||
+                !openWithOffered(shareOn.filePath)
             ? null
             : () {
                 dismiss(now: true);

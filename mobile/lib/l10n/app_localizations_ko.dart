@@ -11255,6 +11255,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileSearchHint => '이 PDF에서 단어 찾기';
 
   @override
+  String get fileCopyOutside => '사본이 Kryfo 밖에 저장돼요.';
+
+  @override
   String fileSheets(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

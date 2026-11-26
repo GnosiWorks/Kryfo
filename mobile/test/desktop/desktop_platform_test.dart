@@ -209,7 +209,7 @@ void main() {
       throwsA(isA<MissingPluginException>()),
     );
     expect(await ask('halo/tools', 'takeSharedFiles'), isNull);
-    // a file is never opened outside: it goes to a save
+    // a file with no kind that opens goes to a save (desktop_open_test)
     expect(await ask('halo/platform', 'openFile', {'path': '/x'}), 'refused');
     expect(await ask('halo/tools', 'freeBytes'), greaterThan(0));
   });

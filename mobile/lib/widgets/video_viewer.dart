@@ -25,7 +25,7 @@ import 'side_band.dart';
 import 'text_ground.dart';
 import '../l10n/l10n.dart';
 import 'shots_line.dart' show KeptIn, keptOpenLine;
-import 'file_actions.dart' show openFileOutside;
+import 'file_actions.dart' show openFileOutside, openWithOffered;
 import 'video_frame.dart';
 import '../lock_guard.dart' show LockGuard, lockGuard;
 import '../video_playback.dart';
@@ -501,8 +501,9 @@ class _VideoViewerState extends State<_VideoViewer>
             style: HaloType.sans(size: 14, color: Colors.white, height: 1.45),
           ),
           const SizedBox(height: 18),
-          // the other person's, in a chat that blocks: no other app
-          if (widget.kept)
+          // the other person's, in a chat that blocks: no other app. on a
+          // computer, a hidden chat's or the decoy's: its save, and no more
+          if (widget.kept || !openWithOffered(widget.path))
             Text(
               keptOpenLine(widget.where),
               textAlign: TextAlign.center,

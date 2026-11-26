@@ -3216,6 +3216,7 @@
   "filePage": "পৃষ্ঠা {page}",
   "fileSearchIn": "ফাইলে খুঁজুন",
   "fileSearchHint": "এই PDF-এ শব্দ খুঁজুন",
+  "fileCopyOutside": "একটি কপি Kryfo-এর বাইরে সেভ হয়।",
   "fileSheets": "{count, plural, =1{{n}টি শিট} other{{n}টি শিট}}",
   "fileSlides": "{count, plural, =1{{n}টি স্লাইড} other{{n}টি স্লাইড}}",
   "fileFindHint": "এই ফাইলে খুঁজুন",

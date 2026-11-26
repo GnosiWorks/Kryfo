@@ -11251,6 +11251,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fileSearchHint => '在此 PDF 中查找文字';
 
   @override
+  String get fileCopyOutside => '一份副本会保存在 Kryfo 之外。';
+
+  @override
   String fileSheets(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -24332,6 +24335,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fileSearchHint => '在此 PDF 中尋找文字';
+
+  @override
+  String get fileCopyOutside => '一份副本會儲存在 Kryfo 之外。';
 
   @override
   String fileSheets(int count, String n) {

@@ -3216,6 +3216,7 @@
   "filePage": "Страница {page}",
   "fileSearchIn": "Поиск в файле",
   "fileSearchHint": "Найти слова в этом PDF",
+  "fileCopyOutside": "Копия сохраняется вне Kryfo.",
   "fileSheets": "{count, plural, one{{n} лист} few{{n} листа} many{{n} листов} other{{n} листа}}",
   "fileSlides": "{count, plural, one{{n} слайд} few{{n} слайда} many{{n} слайдов} other{{n} слайда}}",
   "fileFindHint": "Найти в этом файле",

@@ -3216,6 +3216,7 @@
   "filePage": "第 {page} 页",
   "fileSearchIn": "在文件中搜索",
   "fileSearchHint": "在此 PDF 中查找文字",
+  "fileCopyOutside": "一份副本会保存在 Kryfo 之外。",
   "fileSheets": "{count, plural, other{{n} 个工作表}}",
   "fileSlides": "{count, plural, other{{n} 张幻灯片}}",
   "fileFindHint": "在此文件中查找",

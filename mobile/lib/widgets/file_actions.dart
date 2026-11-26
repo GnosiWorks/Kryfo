@@ -7,7 +7,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../desktop/desktop_mode.dart' show onDesktop;
+import '../lock_guard.dart' show lockGuard;
 import '../file_kind.dart';
 import '../file_save.dart';
 import '../l10n/l10n.dart';
@@ -25,6 +29,7 @@ import '../theme.dart';
 import '../voice_format.dart' show isVoiceName;
 import 'apart_viewer.dart' show openApartFile;
 import 'doc_viewer.dart' show kDocViewExts, openDocFile;
+import 'confirm_sheet.dart' show showConfirmSheet;
 import 'file_badge.dart';
 import 'pdf_viewer.dart';
 import 'photo_viewer.dart';
@@ -213,13 +218,74 @@ Future<bool> viewInKryfo(
   return true;
 }
 
+/// where "Open with…" is offered. a phone: as it always was. a computer:
+/// only for a file of the everyday chats (their own media folder), never
+/// for a hidden chat's (its folder goes by number) and never while the
+/// decoy is open: those save, and nothing else
+bool openWithOffered(String? path) {
+  if (!onDesktop) return true;
+  if (path == null || lockState.inDecoy) return false;
+  return p.basename(p.dirname(path)) == 'media';
+}
+
+/// the way out for a file's viewer or menu, or null where it is not offered
+/// ([kept]: theirs in a chat that blocks, which goes to no other app)
+VoidCallback? openWithTap(
+  BuildContext context,
+  String path,
+  String? name, {
+  required bool kept,
+}) => kept || !openWithOffered(path)
+    ? null
+    : () => openFileOutside(context, path, name);
+
+/// the computer's one-time note before the first copy goes outside
+const kOpenOutsideNoteSeen = 'open_outside_note_seen';
+
+/// a test's own answer in place of the note's sheet
+@visibleForTesting
+Future<bool> Function()? outsideNoteForTest;
+
+// true once the person said yes to the note, now or before
+Future<bool> _outsideNoteOk(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool(kOpenOutsideNoteSeen) ?? false) return true;
+  if (!context.mounted) return false;
+  final ask = outsideNoteForTest;
+  final bool ok;
+  if (ask != null) {
+    ok = await ask();
+  } else {
+    ok = await showConfirmSheet(
+      context,
+      title: l10n.fileOpenWith,
+      line: l10n.fileCopyOutside,
+      yes: l10n.commonContinue,
+      keep: l10n.commonCancel,
+      rose: false,
+      shutOnLock: lockGuard,
+    );
+  }
+  if (ok) await prefs.setBool(kOpenOutsideNoteSeen, true);
+  return ok;
+}
+
 /// hands [path] to the app the person picks for its kind: never an app
-/// installer, which is saved instead; the share sheet when nothing opens it
+/// installer, which is saved instead; the share sheet when nothing opens it.
+/// a computer: a plain copy in Downloads/Kryfo opened by the default app,
+/// after a one-time note, and only where it is offered (openWithOffered)
 Future<void> openFileOutside(
   BuildContext context,
   String path,
   String? name,
 ) async {
+  if (onDesktop) {
+    if (!openWithOffered(path)) {
+      await saveReceivedFile(context, path, name);
+      return;
+    }
+    if (!await _outsideNoteOk(context) || !context.mounted) return;
+  }
   final opened = await lockState.hold(
     () => openWithAnotherApp(path, name: name),
   );

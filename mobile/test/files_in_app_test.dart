@@ -14,6 +14,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
 import 'package:kryfo/file_kind.dart';
 import 'package:kryfo/file_peek.dart';
@@ -661,7 +662,12 @@ void main() {
         ),
       );
       fileSheetPickForTest = () => FileSheetPick.open;
-      final f = made('in_m.pdf', '%PDF-1.7\n');
+      SharedPreferences.setMockInitialValues({});
+      outsideNoteForTest = () async => true;
+      addTearDown(() => outsideNoteForTest = null);
+      // an everyday chat's file, in its own media folder
+      Directory('${tmp.path}/media').createSync(recursive: true);
+      final f = made('media/in_m.pdf', '%PDF-1.7\n');
       expect(fileViewOf(const FileFacts(FileKind.pdf, 'pdf')), isNull);
       await t.pumpWidget(
         host(FileCard(path: f.path, name: 'Lease.pdf', isOut: false)),
@@ -1276,9 +1282,10 @@ void main() {
     expect(kotlin.map((d) => d.path), contains('android/app/src/play/kotlin'));
     // the renderer and its bitmaps are named in the parse process alone
     final uses = RegExp(r'android\.graphics\.pdf|PdfRenderer|BitmapFactory');
-    for (final f in kotlin
-        .expand((d) => d.listSync(recursive: true))
-        .whereType<File>()) {
+    for (final f
+        in kotlin
+            .expand((d) => d.listSync(recursive: true))
+            .whereType<File>()) {
       final name = f.uri.pathSegments.last;
       if (name == 'ParseService.kt' || !name.endsWith('.kt')) continue;
       final code = f

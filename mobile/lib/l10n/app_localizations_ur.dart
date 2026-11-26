@@ -11315,6 +11315,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get fileSearchHint => 'اس PDF میں الفاظ تلاش کریں';
 
   @override
+  String get fileCopyOutside => 'ایک کاپی Kryfo سے باہر محفوظ ہوتی ہے۔';
+
+  @override
   String fileSheets(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
