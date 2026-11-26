@@ -426,11 +426,8 @@ func rotBeginLocked(u *rotUnit, now time.Time) {
 	u.now = false
 	u.visitAt = now
 	u.visits++
-	// every runner of the unit, one per address and entry
+	// the runners that wake for it count themselves in (rotVisitJoin)
 	u.inVisit = 0
-	for _, n := range u.addrs {
-		u.inVisit += n
-	}
 	u.due = now.Add(rotDraw(rotRoundLocked()))
 	rot.begun++
 	if h := rotVisitHook; h != nil {
@@ -439,6 +436,13 @@ func rotBeginLocked(u *rotUnit, now time.Time) {
 	renewLaneName(u.lane)
 	close(u.visitC)
 	u.visitC = make(chan struct{})
+}
+
+// a runner woke for u's visit: it counts until its read is over
+func rotVisitJoin(u *rotUnit) {
+	rot.Lock()
+	u.inVisit++
+	rot.Unlock()
 }
 
 // an address's read in u's visit is over, caught up or not

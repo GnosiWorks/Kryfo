@@ -2262,6 +2262,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 							continue
 						}
 						owed, inVisit = true, true
+						rotVisitJoin(unit)
 						at := rotVisitAt(unit)
 						myWay.visitBegin(at)
 						standOn.visitBegin(at)
