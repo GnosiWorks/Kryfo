@@ -685,6 +685,12 @@ class AppState extends ChangeNotifier {
   // bumped whenever something changes for a peer's thread. open chats
   // compare against this instead of reloading on every notify.
   final Map<String, int> _chatRev = {};
+  // the last few bumps of each chat's rev, each with the rows it was about
+  // (null: any row). an open chat reads only those rows (chatTouchedSince)
+  final Map<String, List<(int, Set<String>?)>> _chatTouch = {};
+  // the rows a payload under way changed, for its bump once all is
+  // written. null: rows it did not name
+  final Map<String, Set<String>?> _touchPending = {};
 
   bool _draining = false;
   bool _polling = false;

@@ -289,7 +289,7 @@ extension AppStateArrivals on AppState {
       // all of it is written now: a chat it changed reads it once more,
       // even if a notify on the way already took the first mark
       for (final k in marks) {
-        _bumpChatRev(k);
+        _bumpChatRev(k, marked: true);
       }
       if (marks.isNotEmpty) notifyListeners();
     }
@@ -432,10 +432,14 @@ extension AppStateArrivals on AppState {
     final unsealing = arrivedAt != null;
     // the live path marks a chat it wrote to once all is written, in
     // _applyIncomingPayload
-    void changed() => marks?.addAll([
-      senderHaloId,
-      if (env.groupId != null) 'group:${env.groupId}',
-    ]);
+    // [uid]: the one row it changed, so an open chat reads only that
+    void changed({String? uid}) {
+      final m = marks;
+      if (m == null) return;
+      m.addAll([senderHaloId, if (env.groupId != null) 'group:${env.groupId}']);
+      _noteTouch(senderHaloId, env.groupId == null ? uid : null);
+    }
+
     if (into != null) {
       _bumpChatRev(senderHaloId);
       if (env.groupId != null) _bumpChatRev('group:${env.groupId}');
@@ -526,7 +530,7 @@ extension AppStateArrivals on AppState {
     // could then write past the two the other side will keep.
     if (env.deliveredUid != null) {
       await db.markDelivered(env.deliveredUid!, from: senderHaloId);
-      _bumpChatRev(senderHaloId);
+      _bumpChatRev(senderHaloId, only: {env.deliveredUid!});
       notifyListeners();
       return to;
     }
@@ -750,7 +754,7 @@ extension AppStateArrivals on AppState {
         }
       }
       await oweReplay(db, r, senderHaloId);
-      changed();
+      changed(uid: r.targetUid);
       return to;
     }
     // 2.5) edit: swap the text of an existing message
@@ -781,7 +785,7 @@ extension AppStateArrivals on AppState {
           env.edit!.newText,
           from: senderHaloId,
         );
-        changed();
+        changed(uid: env.edit!.targetUid);
         // home's row shows the last line, and only a refresh rereads it
         await refreshContacts();
         notifyListeners();
