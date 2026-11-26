@@ -3541,7 +3541,6 @@
   "shareWordsSaid": "4 个词：{words}",
   "sharePageFriend": "有人正在和你分享 Kryfo。无需网络。",
   "sharePageDownload": "下载 Kryfo · {size}",
-  "sharePageOlder": "适用于旧手机 · {size}",
   "sharePageForAndroid": "适用于 Android 手机",
   "sharePageForAndroidNewer": "适用于 Android 手机。这个文件适用于较新的手机。如果旧手机提示“未安装应用”，以后从 kryfo.app 或 F-Droid 获取 Kryfo。",
   "sharePageThen": "然后",
@@ -3653,7 +3652,6 @@
   "shareDeskAndroidMost": "安卓 · 大多数手机",
   "shareDeskAndroidOlder": "安卓 · 较旧的手机",
   "shareDeskMostHint": "较小的文件，适合大多数手机",
-  "shareDeskOlderHint": "也适合较旧的手机，文件较大",
   "shareDeskChecked": "已核对",
   "shareDeskNext": "下一个",
   "shareDeskNotKept": "未保留",
@@ -3780,5 +3778,12 @@
   "videoQualityTitle": "视频质量",
   "mediaQualityTitle": "照片和视频质量",
   "trayVideoDeskLine": "从电脑发送时，视频保持原画质。",
-  "fileNeedsTor": "大文件通过 Tor 发送。Tor 连接后点按即可发送。"
+  "fileNeedsTor": "大文件通过 Tor 发送。Tor 连接后点按即可发送。",
+  "shareKryfoOlder": "适用于旧手机的 Kryfo",
+  "sharePickFirst": "先选第一个。装不上的话，再试另一个。",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "先获取 · {size}",
+  "shareOlderHint": "适用于装不上第一个的手机",
+  "shareFetchSpacePhone": "这部手机空间不足",
+  "shareGetFirstAbout": "先获取 · 约 {size}"
 }

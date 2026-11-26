@@ -24,7 +24,7 @@ class DeskPack {
 
   bool get any => own != null || android.isNotEmpty;
   DeskFile? get arm64 => _of(DeskKind.arm64);
-  DeskFile? get universal => _of(DeskKind.universal);
+  DeskFile? get arm32 => _of(DeskKind.arm32);
   DeskFile? _of(DeskKind k) {
     for (final f in android) {
       if (f.kind == k) return f;
@@ -32,9 +32,10 @@ class DeskPack {
     return null;
   }
 
-  /// most phones get the arm64 file, older phones the universal one
-  DeskFile? get phoneMain => arm64 ?? universal;
-  DeskFile? get phoneOlder => arm64 != null ? universal : null;
+  /// most phones get the 64-bit file, older phones the 32-bit one, as on
+  /// kryfo.app
+  DeskFile? get phoneMain => arm64 ?? arm32;
+  DeskFile? get phoneOlder => arm64 != null ? arm32 : null;
   List<DeskFile> get all => [?own, ?phoneMain, ?phoneOlder];
 }
 

@@ -116,16 +116,33 @@ void main() {
       expect(pages['zh_Hant'], contains('lang="zh-Hant"'));
     });
 
-    test('the older-phones file as a second button', () {
+    test('both apps the same way, the first one first, one line under', () {
       final p = allPages(
-        main: const PageFile('arm64', 92300000),
-        older: const PageFile('universal', 173000000),
+        main: const PageFile('arm64', 92825489),
+        older: const PageFile('arm32', 86759337),
         words: kReleaseWords,
         cert: kReleaseCert,
       )['en']!;
-      expect(p, contains('href="{base}f/universal"'));
-      expect(p, contains('For older phones · 173 MB'));
+      expect(p, contains('href="{base}f/arm32"'));
+      expect(p, contains('Kryfo · 93 MB'));
+      expect(p, contains('Kryfo for older phones · 87 MB'));
+      expect(p.indexOf('f/arm64'), lessThan(p.indexOf('f/arm32')));
+      expect(
+        p,
+        contains(
+          "Pick the first one. If it won't install, try the other.".replaceAll(
+            "'",
+            '&#39;',
+          ),
+        ),
+      );
+      expect(p, isNot(contains('class="btn g"')));
       expect(p.contains('This file is for newer phones'), isFalse);
+    });
+
+    test('one file: one button and no line', () {
+      final p = pages['en']!;
+      expect(p, isNot(contains('Pick the first one')));
     });
 
     test('the iphone page promises nothing', () {
@@ -137,19 +154,43 @@ void main() {
 
   group('pack', () {
     tearDown(() => shareExtraPackages = null);
+    test('own 64-bit file first, a kept 32-bit one for older phones', () async {
+      final pf = FakeSharePlatform();
+      shareExtraPackages = (v) async => [
+        const ExtraPackage(PackageKind.arm32, '/files/o.apk', 86759337),
+      ];
+      final pack = (await loadPack(pf, FakeShareServer(), strict: true))!;
+      expect(pack.files.map((f) => f.id), ['arm64', 'arm32']);
+      expect(pack.main.id, 'arm64');
+      expect(pack.older?.size, 86759337);
+      expect(pack.missing, isNull);
+      expect(pack.words, kReleaseWords);
+      expect(pack.fileName, 'Kryfo-0.6.3.apk');
+    });
+
     test(
-      'own arm64 file first, a kept universal one for older phones',
+      'the other file not got yet: it is the one to get, about its size',
       () async {
-        final pf = FakeSharePlatform();
-        shareExtraPackages = (v) async => [
-          const ExtraPackage(PackageKind.universal, '/files/u.apk', 173000000),
-        ];
+        final pf = FakeSharePlatform()..own = ownApk(size: 92825489);
         final pack = (await loadPack(pf, FakeShareServer(), strict: true))!;
-        expect(pack.files.map((f) => f.id), ['arm64', 'universal']);
-        expect(pack.main.id, 'arm64');
-        expect(pack.older?.size, 173000000);
-        expect(pack.words, kReleaseWords);
-        expect(pack.fileName, 'Kryfo-0.6.3.apk');
+        expect(pack.older, isNull);
+        expect(pack.missing, PackageKind.arm32);
+        expect((pack.missingSize / 1e6).round(), 87);
+        // a 32-bit phone: its own is the older phones' one, kryfo is to get
+        pf.own = ownApk(abis: const ['armeabi-v7a'], size: 86759337);
+        final p32 = (await loadPack(pf, FakeShareServer(), strict: true))!;
+        expect(p32.main.id, 'arm32');
+        expect(p32.missing, PackageKind.arm64);
+        expect((p32.missingSize / 1e6).round(), 93);
+        // a kept universal one is not the older phones' file
+        shareExtraPackages = (v) async => [
+          const ExtraPackage(PackageKind.universal, '/files/u.apk', 173955923),
+        ];
+        pf.own = ownApk();
+        expect(
+          (await loadPack(pf, FakeShareServer(), strict: true))!.missing,
+          PackageKind.arm32,
+        );
       },
     );
     test('nothing for a copy that may not be shared', () async {

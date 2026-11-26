@@ -12485,11 +12485,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Para teléfonos antiguos · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Para teléfonos Android';
 
   @override
@@ -12831,9 +12826,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'El archivo más pequeño, para la mayoría de teléfonos';
-
-  @override
-  String get shareDeskOlderHint => 'También para teléfonos antiguos, un archivo más grande';
 
   @override
   String get shareDeskChecked => 'Comprobado';
@@ -13282,4 +13274,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'Los archivos grandes van por Tor. Tócalo para enviarlo cuando Tor esté conectado.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo para teléfonos antiguos';
+
+  @override
+  String get sharePickFirst => 'Elige el primero. Si no se instala, prueba el otro.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Consíguelo primero · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Para teléfonos donde el primero no se instala';
+
+  @override
+  String get shareFetchSpacePhone => 'No hay suficiente espacio en este teléfono';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Consíguelo primero · unos $size';
+  }
 }

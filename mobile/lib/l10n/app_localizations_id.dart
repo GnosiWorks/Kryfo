@@ -12409,11 +12409,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Untuk ponsel lama · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Untuk ponsel Android';
 
   @override
@@ -12755,9 +12750,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'File yang lebih kecil, untuk kebanyakan ponsel';
-
-  @override
-  String get shareDeskOlderHint => 'Juga untuk ponsel lama, file yang lebih besar';
 
   @override
   String get shareDeskChecked => 'Dicek';
@@ -13203,4 +13195,31 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'File besar dikirim lewat Tor. Ketuk untuk mengirim setelah Tor terhubung.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo untuk ponsel lama';
+
+  @override
+  String get sharePickFirst => 'Pilih yang pertama. Jika tidak bisa dipasang, coba yang lain.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Ambil dulu · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Untuk ponsel yang tidak bisa memasang yang pertama';
+
+  @override
+  String get shareFetchSpacePhone => 'Ruang di ponsel ini tidak cukup';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Ambil dulu · sekitar $size';
+  }
 }

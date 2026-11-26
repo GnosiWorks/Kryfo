@@ -3541,7 +3541,6 @@
   "shareWordsSaid": "4 słowa: {words}",
   "sharePageFriend": "Ktoś udostępnia ci Kryfo. Bez internetu.",
   "sharePageDownload": "Pobierz Kryfo · {size}",
-  "sharePageOlder": "Na starsze telefony · {size}",
   "sharePageForAndroid": "Na telefony z Androidem",
   "sharePageForAndroidNewer": "Na telefony z Androidem. Ten plik jest dla nowszych telefonów. Jeśli starszy telefon pokaże „Aplikacja nie została zainstalowana”, pobierz Kryfo później z kryfo.app lub F-Droid.",
   "sharePageThen": "Potem",
@@ -3653,7 +3652,6 @@
   "shareDeskAndroidMost": "Android · większość telefonów",
   "shareDeskAndroidOlder": "Android · starsze telefony",
   "shareDeskMostHint": "Mniejszy plik, dla większości telefonów",
-  "shareDeskOlderHint": "Także dla starszych telefonów, większy plik",
   "shareDeskChecked": "Sprawdzone",
   "shareDeskNext": "Następny",
   "shareDeskNotKept": "Nie zachowano",
@@ -3780,5 +3778,12 @@
   "videoQualityTitle": "Jakość wideo",
   "mediaQualityTitle": "Jakość zdjęć i wideo",
   "trayVideoDeskLine": "Z komputera filmy idą w pełnej jakości.",
-  "fileNeedsTor": "Duże pliki idą przez Tor. Stuknij, aby wysłać, gdy Tor się połączy."
+  "fileNeedsTor": "Duże pliki idą przez Tor. Stuknij, aby wysłać, gdy Tor się połączy.",
+  "shareKryfoOlder": "Kryfo na starsze telefony",
+  "sharePickFirst": "Wybierz pierwszy. Jeśli się nie zainstaluje, spróbuj drugiego.",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Najpierw pobierz · {size}",
+  "shareOlderHint": "Na telefony, na których pierwszy się nie instaluje",
+  "shareFetchSpacePhone": "Za mało miejsca na tym telefonie",
+  "shareGetFirstAbout": "Najpierw pobierz · około {size}"
 }

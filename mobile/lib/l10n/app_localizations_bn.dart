@@ -12482,11 +12482,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'পুরোনো ফোনের জন্য · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Android ফোনের জন্য';
 
   @override
@@ -12828,9 +12823,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'ছোট ফাইল, বেশিরভাগ ফোনের জন্য';
-
-  @override
-  String get shareDeskOlderHint => 'পুরোনো ফোনের জন্যও, বড় ফাইল';
 
   @override
   String get shareDeskChecked => 'মিলিয়ে দেখা';
@@ -13279,4 +13271,31 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'বড় ফাইল Tor দিয়ে যায়। Tor যুক্ত হলে পাঠাতে এতে ট্যাপ করুন।';
+
+  @override
+  String get shareKryfoOlder => 'পুরোনো ফোনের জন্য Kryfo';
+
+  @override
+  String get sharePickFirst => 'প্রথমটি বেছে নিন। ইনস্টল না হলে অন্যটি চেষ্টা করুন।';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'আগে এটি নিন · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'যেসব ফোনে প্রথমটি ইনস্টল হয় না';
+
+  @override
+  String get shareFetchSpacePhone => 'এই ফোনে যথেষ্ট জায়গা নেই';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'আগে এটি নিন · প্রায় $size';
+  }
 }

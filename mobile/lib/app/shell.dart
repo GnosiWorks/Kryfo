@@ -49,10 +49,13 @@ class _RootShellState extends State<RootShell> {
         ),
       );
     }
-    // our names for the people who wrote last in a group
+    // our names for the people who wrote last in a group, else their @name
     final nicks = <String, String>{
       for (final c in appState.contacts)
-        if (c.nickname?.isNotEmpty ?? false) c.haloId: c.nickname!,
+        if (c.nickname?.isNotEmpty ?? false)
+          c.haloId: c.nickname!
+        else if (c.handle != null)
+          c.haloId: '@${c.handle}',
     };
     return HomeScreen(
       key: ValueKey(appState.sessionRev),

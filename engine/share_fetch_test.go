@@ -4,6 +4,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -17,6 +18,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -48,11 +50,12 @@ func newRel(t *testing.T, files map[string][]byte) *relFixture {
 	t.Cleanup(f.gh.Close)
 	t.Cleanup(f.cdn.Close)
 	oldBase, oldHosts, oldTLS, oldDial, oldReady, oldPin := shareRelBase, shareRelHosts, shareFetchTLS, shareFetchDial, shareFetchReady, sharePinned
-	oldWait := translateWait
+	oldWait, oldFast, oldDirect := translateWait, shareFetchFast, shareDirectDial
 	t.Cleanup(func() {
 		shareRelBase, shareRelHosts, shareFetchTLS, shareFetchDial, shareFetchReady, sharePinned = oldBase, oldHosts, oldTLS, oldDial, oldReady, oldPin
-		translateWait = oldWait
+		translateWait, shareFetchFast, shareDirectDial = oldWait, oldFast, oldDirect
 	})
+	shareFetchFast = func() bool { return false }
 	shareRelBase = f.gh.URL + "/GnosiWorks/Kryfo/releases/download/"
 	shareRelHosts = map[string]bool{"127.0.0.1": true}
 	shareFetchTLS = f.gh.Client().Transport.(*http.Transport).TLSClientConfig
@@ -400,5 +403,48 @@ func TestCheckApkPinsTheVersion(t *testing.T) {
 		if m := ask(v); m["ok"] != false {
 			t.Fatalf("passed as %s: %v", v, m)
 		}
+	}
+}
+
+// the older phones' file is the 32-bit one, as kryfo.app names it
+func TestFetchTheOlderPhonesFile(t *testing.T) {
+	files := map[string][]byte{"app-armeabi-v7a-release.apk": readTiny(t, "tiny.apk")}
+	files["SHA256SUMS"] = sumsOf(files)
+	newRel(t, files)
+	dir := t.TempDir()
+	startFetch(t, dir, "arm32")
+	a := waitFetch(t)["arm32"]
+	if a.State != "done" || a.Path != filepath.Join(dir, "Kryfo-0.6.4-arm32.apk") {
+		t.Fatalf("state %+v", a)
+	}
+}
+
+// fast: straight from the release, no tor asked for; private: tor only
+func TestFetchFollowsTheMode(t *testing.T) {
+	files := map[string][]byte{"app-armeabi-v7a-release.apk": readTiny(t, "tiny.apk")}
+	files["SHA256SUMS"] = sumsOf(files)
+	newRel(t, files)
+	var direct, tor atomic.Int32
+	plain := (&net.Dialer{Timeout: 5 * time.Second}).DialContext
+	shareDirectDial = func(ctx context.Context, n, a string) (net.Conn, error) {
+		direct.Add(1)
+		return plain(ctx, n, a)
+	}
+	shareFetchDial = func(string) (dialFn, error) {
+		tor.Add(1)
+		return plain, nil
+	}
+	shareFetchFast = func() bool { return true }
+	shareFetchReady = func() bool { return false }
+	startFetch(t, t.TempDir(), "arm32")
+	if a := waitFetch(t)["arm32"]; a.State != "done" || direct.Load() == 0 || tor.Load() != 0 {
+		t.Fatalf("fast: %+v direct %d tor %d", a, direct.Load(), tor.Load())
+	}
+	direct.Store(0)
+	shareFetchFast = func() bool { return false }
+	shareFetchReady = func() bool { return true }
+	startFetch(t, t.TempDir(), "arm32")
+	if a := waitFetch(t)["arm32"]; a.State != "done" || direct.Load() != 0 || tor.Load() == 0 {
+		t.Fatalf("private: %+v direct %d tor %d", a, direct.Load(), tor.Load())
 	}
 }

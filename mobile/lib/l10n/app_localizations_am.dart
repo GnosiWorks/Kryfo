@@ -12482,11 +12482,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'ለቆዩ ስልኮች · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'ለAndroid ስልኮች';
 
   @override
@@ -12828,9 +12823,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'ትንሹ ፋይል፣ ለአብዛኞቹ ስልኮች';
-
-  @override
-  String get shareDeskOlderHint => 'ለቆዩ ስልኮችም፣ ትልቅ ፋይል';
 
   @override
   String get shareDeskChecked => 'ተረጋግጧል';
@@ -13279,4 +13271,31 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'ትላልቅ ፋይሎች በTor ይሄዳሉ። Tor ሲገናኝ ለመላክ ይንኩት።';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo ለቆዩ ስልኮች';
+
+  @override
+  String get sharePickFirst => 'የመጀመሪያውን ይምረጡ። ካልተጫነ ሌላውን ይሞክሩ።';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'መጀመሪያ ያግኙት · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'የመጀመሪያው ላይጫንባቸው ለሚችሉ ስልኮች';
+
+  @override
+  String get shareFetchSpacePhone => 'በዚህ ስልክ ላይ በቂ ቦታ የለም';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'መጀመሪያ ያግኙት · $size ገደማ';
+  }
 }

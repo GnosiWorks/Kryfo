@@ -46,7 +46,7 @@ void main() {
       if (sql == null) return markTestSkipped('no sqlite on this host');
       final db = HaloDb();
       final raw = await db.open();
-      expect(await raw.getVersion(), 98);
+      expect(await raw.getVersion(), 99);
       for (final id in [_lena, _jonas]) {
         await raw.insert('contacts', {
           'halo_id': id,
@@ -113,7 +113,7 @@ void main() {
       await db.close();
       final again = HaloDb();
       final up = await again.open();
-      expect(await up.getVersion(), 98);
+      expect(await up.getVersion(), 99);
       for (final t in ['contacts', 'groups']) {
         final cols = [
           for (final c in await up.rawQuery("PRAGMA table_info('$t')"))

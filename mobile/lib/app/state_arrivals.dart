@@ -1648,10 +1648,7 @@ extension AppStateArrivals on AppState {
     // the name given to them here. android keeps titles in its history, so
     // with none given it says someone, never their id
     final them = await db.getContact(senderHaloId);
-    final nickname = them?['nickname'] as String?;
-    final named = nickname == null || nickname.isEmpty
-        ? l10n.notificationsSomeone
-        : nickname;
+    final named = shadeName(them);
     if (isGroup) {
       final g = await db.getGroup(env.groupId!);
       // ended as this one was filed: it goes, and nothing rings
@@ -1868,4 +1865,12 @@ extension AppStateArrivals on AppState {
       dlog('shield: $e');
     }
   }
+}
+
+/// who a notification names: the name you gave them, else "someone". never
+/// their @name or their words: android keeps titles in its history and on
+/// the lock screen, and an @name is public and searchable
+String shadeName(Map<String, Object?>? contact) {
+  final n = (contact?['nickname'] as String?)?.trim();
+  return n == null || n.isEmpty ? l10n.notificationsSomeone : n;
 }

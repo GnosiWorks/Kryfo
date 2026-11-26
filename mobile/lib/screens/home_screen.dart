@@ -4,6 +4,7 @@
 import 'history_copy_screen.dart';
 import 'saved_screen.dart';
 import 'transport_screen.dart';
+import '../contact_name.dart' show shownName;
 import '../widgets/desk_menu.dart';
 import '../devices/link_check.dart' show LinkCheckStage, linkCheck;
 import '../widgets/link_check_pill.dart';
@@ -878,6 +879,8 @@ class _BackupTipState extends State<_BackupTip>
 class ContactPreview {
   final String haloId;
   final String? nickname;
+  // their @name, from the registry's answer when they were added by it
+  final String? handle;
   final String? preview;
   final DateTime? when;
   final String avatarSeed;
@@ -897,6 +900,7 @@ class ContactPreview {
   ContactPreview({
     required this.haloId,
     this.nickname,
+    this.handle,
     this.preview,
     this.when,
     required this.avatarSeed,
@@ -3634,7 +3638,7 @@ Future<void> _confirmDelete(BuildContext context, ContactPreview c) async {
     title: l10n.homeDeleteThisChat,
     line: ownChatEndsHere
         ? l10n.linkedDeleteHereOnly
-        : l10n.homeEveryMessageWithGoesShown(c.nickname ?? c.haloId),
+        : l10n.homeEveryMessageWithGoesShown(shownName(c.haloId, c.nickname)),
     yes: l10n.commonDelete,
   );
   if (!ok) return;
@@ -3938,7 +3942,7 @@ class _Row extends StatelessWidget {
                               children: [
                                 Flexible(
                                   child: Text(
-                                    c.nickname ?? c.haloId,
+                                    shownName(c.haloId, c.nickname),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: HaloType.sans(

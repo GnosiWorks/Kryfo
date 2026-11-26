@@ -12409,11 +12409,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return '适用于旧手机 · $size';
-  }
-
-  @override
   String get sharePageForAndroid => '适用于 Android 手机';
 
   @override
@@ -12755,9 +12750,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => '较小的文件，适合大多数手机';
-
-  @override
-  String get shareDeskOlderHint => '也适合较旧的手机，文件较大';
 
   @override
   String get shareDeskChecked => '已核对';
@@ -13203,6 +13195,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fileNeedsTor => '大文件通过 Tor 发送。Tor 连接后点按即可发送。';
+
+  @override
+  String get shareKryfoOlder => '适用于旧手机的 Kryfo';
+
+  @override
+  String get sharePickFirst => '先选第一个。装不上的话，再试另一个。';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return '先获取 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '适用于装不上第一个的手机';
+
+  @override
+  String get shareFetchSpacePhone => '这部手机空间不足';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '先获取 · 约 $size';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -25492,11 +25511,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return '適用於舊手機 · $size';
-  }
-
-  @override
   String get sharePageForAndroid => '適用於 Android 手機';
 
   @override
@@ -25838,9 +25852,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shareDeskMostHint => '較小的檔案，適合大多數手機';
-
-  @override
-  String get shareDeskOlderHint => '也適合較舊的手機，檔案較大';
 
   @override
   String get shareDeskChecked => '已核對';
@@ -26286,4 +26297,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fileNeedsTor => '大型檔案經由 Tor 傳送。Tor 連線後輕觸即可傳送。';
+
+  @override
+  String get shareKryfoOlder => '適用於舊手機的 Kryfo';
+
+  @override
+  String get sharePickFirst => '先選第一個。裝不上的話，再試另一個。';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return '先取得 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '適用於裝不上第一個的手機';
+
+  @override
+  String get shareFetchSpacePhone => '這支手機空間不足';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '先取得 · 約 $size';
+  }
 }

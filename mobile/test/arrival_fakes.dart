@@ -616,6 +616,12 @@ class ArrivalRows implements HaloDb {
   }
 
   @override
+  Future<void> setContactHandle(String haloId, String? handle) async {
+    _hit('setContactHandle', haloId, null);
+    people[haloId]?['handle'] = handle;
+  }
+
+  @override
   Future<void> setNameCheck(String haloId, int flags) async {
     _hit('setNameCheck', haloId, null);
     people[haloId]?['name_check'] = flags;

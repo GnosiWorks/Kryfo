@@ -3541,7 +3541,6 @@
   "shareWordsSaid": "4つの単語：{words}",
   "sharePageFriend": "Kryfoが共有されています。インターネット不要です。",
   "sharePageDownload": "Kryfoをダウンロード · {size}",
-  "sharePageOlder": "古いスマホ用 · {size}",
   "sharePageForAndroid": "Androidスマホ用",
   "sharePageForAndroidNewer": "Androidスマホ用。このファイルは新しいスマホ用です。古いスマホで「アプリはインストールされていません」と出たら、あとでkryfo.appかF-DroidからKryfoを入手してください。",
   "sharePageThen": "そのあと",
@@ -3653,7 +3652,6 @@
   "shareDeskAndroidMost": "Android · ほとんどのスマホ",
   "shareDeskAndroidOlder": "Android · 古いスマホ",
   "shareDeskMostHint": "小さいほうのファイル、ほとんどのスマホ向け",
-  "shareDeskOlderHint": "古いスマホにも対応、大きいほうのファイル",
   "shareDeskChecked": "確認済み",
   "shareDeskNext": "次",
   "shareDeskNotKept": "残していません",
@@ -3840,5 +3838,12 @@
   "videoQualityTitle": "動画の画質",
   "mediaQualityTitle": "写真と動画の画質",
   "trayVideoDeskLine": "パソコンからは動画を元の画質で送ります。",
-  "fileNeedsTor": "大きなファイルは Tor 経由で送ります。Tor につながったらタップして送信してください。"
+  "fileNeedsTor": "大きなファイルは Tor 経由で送ります。Tor につながったらタップして送信してください。",
+  "shareKryfoOlder": "古いスマホ用 Kryfo",
+  "sharePickFirst": "まず上のほうを選んでください。インストールできなければ、もう一方を。",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "先に入手 · {size}",
+  "shareOlderHint": "最初のものが入らないスマホ用",
+  "shareFetchSpacePhone": "このスマホの空き容量が足りません",
+  "shareGetFirstAbout": "先に入手 · 約 {size}"
 }

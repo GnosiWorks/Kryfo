@@ -3541,7 +3541,6 @@
   "shareWordsSaid": "4ቱ ቃላት፦ {words}",
   "sharePageFriend": "አንድ ሰው Kryfoን ከእርስዎ ጋር እያጋራ ነው። ኢንተርኔት አያስፈልግም።",
   "sharePageDownload": "Kryfoን አውርድ · {size}",
-  "sharePageOlder": "ለቆዩ ስልኮች · {size}",
   "sharePageForAndroid": "ለAndroid ስልኮች",
   "sharePageForAndroidNewer": "ለAndroid ስልኮች። ይህ ፋይል ለአዳዲስ ስልኮች ነው። የቆየ ስልክ “መተግበሪያው አልተጫነም” ካለ፣ በኋላ Kryfoን ከkryfo.app ወይም ከF-Droid ያግኙ።",
   "sharePageThen": "ከዚያ",
@@ -3653,7 +3652,6 @@
   "shareDeskAndroidMost": "Android · አብዛኞቹ ስልኮች",
   "shareDeskAndroidOlder": "Android · የቆዩ ስልኮች",
   "shareDeskMostHint": "ትንሹ ፋይል፣ ለአብዛኞቹ ስልኮች",
-  "shareDeskOlderHint": "ለቆዩ ስልኮችም፣ ትልቅ ፋይል",
   "shareDeskChecked": "ተረጋግጧል",
   "shareDeskNext": "ቀጣይ",
   "shareDeskNotKept": "አልተቀመጠም",
@@ -3840,5 +3838,12 @@
   "videoQualityTitle": "የቪዲዮ ጥራት",
   "mediaQualityTitle": "የፎቶ እና የቪዲዮ ጥራት",
   "trayVideoDeskLine": "ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።",
-  "fileNeedsTor": "ትላልቅ ፋይሎች በTor ይሄዳሉ። Tor ሲገናኝ ለመላክ ይንኩት።"
+  "fileNeedsTor": "ትላልቅ ፋይሎች በTor ይሄዳሉ። Tor ሲገናኝ ለመላክ ይንኩት።",
+  "shareKryfoOlder": "Kryfo ለቆዩ ስልኮች",
+  "sharePickFirst": "የመጀመሪያውን ይምረጡ። ካልተጫነ ሌላውን ይሞክሩ።",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "መጀመሪያ ያግኙት · {size}",
+  "shareOlderHint": "የመጀመሪያው ላይጫንባቸው ለሚችሉ ስልኮች",
+  "shareFetchSpacePhone": "በዚህ ስልክ ላይ በቂ ቦታ የለም",
+  "shareGetFirstAbout": "መጀመሪያ ያግኙት · {size} ገደማ"
 }

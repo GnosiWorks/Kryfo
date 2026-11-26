@@ -3541,7 +3541,6 @@
   "shareWordsSaid": "4 kelime: {words}",
   "sharePageFriend": "Biri seninle Kryfo paylaşıyor. İnternet gerekmez.",
   "sharePageDownload": "Kryfo’yu indir · {size}",
-  "sharePageOlder": "Eski telefonlar için · {size}",
   "sharePageForAndroid": "Android telefonlar için",
   "sharePageForAndroidNewer": "Android telefonlar için. Bu dosya yeni telefonlar için. Eski bir telefon “Uygulama yüklenmedi” derse, Kryfo’yu sonra kryfo.app’ten veya F-Droid’den al.",
   "sharePageThen": "Sonra",
@@ -3653,7 +3652,6 @@
   "shareDeskAndroidMost": "Android · çoğu telefon",
   "shareDeskAndroidOlder": "Android · eski telefonlar",
   "shareDeskMostHint": "Küçük dosya, çoğu telefon için",
-  "shareDeskOlderHint": "Eski telefonlar için de, daha büyük bir dosya",
   "shareDeskChecked": "Kontrol edildi",
   "shareDeskNext": "Sıradaki",
   "shareDeskNotKept": "Saklanmadı",
@@ -3780,5 +3778,12 @@
   "videoQualityTitle": "Video kalitesi",
   "mediaQualityTitle": "Fotoğraf ve video kalitesi",
   "trayVideoDeskLine": "Bilgisayardan videolar tam kalitede gider.",
-  "fileNeedsTor": "Büyük dosyalar Tor üzerinden gider. Tor bağlanınca göndermek için dokun."
+  "fileNeedsTor": "Büyük dosyalar Tor üzerinden gider. Tor bağlanınca göndermek için dokun.",
+  "shareKryfoOlder": "Eski telefonlar için Kryfo",
+  "sharePickFirst": "İlkini seç. Yüklenmezse diğerini dene.",
+  "shareNameSize": "{name} · {size}",
+  "shareGetFirst": "Önce indir · {size}",
+  "shareOlderHint": "İlkinin yüklenmediği telefonlar için",
+  "shareFetchSpacePhone": "Bu telefonda yeterli alan yok",
+  "shareGetFirstAbout": "Önce indir · yaklaşık {size}"
 }

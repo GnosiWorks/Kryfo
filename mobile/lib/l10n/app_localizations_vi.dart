@@ -12409,11 +12409,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String sharePageOlder(String size) {
-    return 'Cho điện thoại cũ · $size';
-  }
-
-  @override
   String get sharePageForAndroid => 'Cho điện thoại Android';
 
   @override
@@ -12755,9 +12750,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareDeskMostHint => 'Tệp nhỏ hơn, cho hầu hết điện thoại';
-
-  @override
-  String get shareDeskOlderHint => 'Cho cả điện thoại cũ, tệp lớn hơn';
 
   @override
   String get shareDeskChecked => 'Đã kiểm tra';
@@ -13203,4 +13195,31 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fileNeedsTor => 'Tệp lớn đi qua Tor. Chạm vào để gửi khi Tor đã kết nối.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo cho điện thoại cũ';
+
+  @override
+  String get sharePickFirst => 'Chọn cái đầu tiên. Nếu không cài được, hãy thử cái còn lại.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Tải trước · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'Cho điện thoại không cài được cái đầu tiên';
+
+  @override
+  String get shareFetchSpacePhone => 'Điện thoại này không đủ dung lượng';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Tải trước · khoảng $size';
+  }
 }

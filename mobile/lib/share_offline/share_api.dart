@@ -120,12 +120,15 @@ class SaveOutcome {
   final bool cancelled;
   final int free;
   final int need;
+  // the sha-256 of what was written, as it was written
+  final String? sum;
   const SaveOutcome({
     this.ok = false,
     this.space = false,
     this.cancelled = false,
     this.free = 0,
     this.need = 0,
+    this.sum,
   });
 }
 
@@ -148,11 +151,15 @@ abstract class SharePlatform {
 
   /// the picked folder's uri and what it is called, or null
   Future<(String, String?)?> pickFolder();
+
+  /// copies [path] (this app's own file when null) and, when [note] is
+  /// not empty, the note beside it
   Future<SaveOutcome> saveToFolder({
     required String uri,
     required String name,
     required String note,
     required void Function(int percent) progress,
+    String? path,
   });
   Future<void> cancelSave();
   Future<bool> uninstallSelf();
@@ -316,6 +323,7 @@ class ChannelSharePlatform implements SharePlatform {
     required String name,
     required String note,
     required void Function(int percent) progress,
+    String? path,
   }) async {
     _progress = progress;
     try {
@@ -323,6 +331,7 @@ class ChannelSharePlatform implements SharePlatform {
         'uri': uri,
         'name': name,
         'note': note,
+        'path': ?path,
       });
       final e = m?['error'] as String?;
       return SaveOutcome(
@@ -331,6 +340,7 @@ class ChannelSharePlatform implements SharePlatform {
         cancelled: e == 'cancelled',
         free: (m?['free'] as num?)?.toInt() ?? 0,
         need: (m?['need'] as num?)?.toInt() ?? 0,
+        sum: m?['sum'] as String?,
       );
     } catch (_) {
       return const SaveOutcome();

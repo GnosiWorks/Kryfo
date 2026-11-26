@@ -21550,12 +21550,6 @@ abstract class AppLocalizations {
   /// **'Download Kryfo · {size}'**
   String sharePageDownload(String size);
 
-  /// web page second button: the bigger file that also runs on older phones
-  ///
-  /// In en, this message translates to:
-  /// **'For older phones · {size}'**
-  String sharePageOlder(String size);
-
   /// web page, under the button
   ///
   /// In en, this message translates to:
@@ -22221,12 +22215,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The smaller file, for most phones'**
   String get shareDeskMostHint;
-
-  /// No description provided for @shareDeskOlderHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For older phones too, a bigger file'**
-  String get shareDeskOlderHint;
 
   /// No description provided for @shareDeskChecked.
   ///
@@ -22971,6 +22959,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Big files go over Tor. Tap it to send once Tor is connected.'**
   String get fileNeedsTor;
+
+  /// share_offline: the 32-bit app file (armeabi-v7a), offered next to the main one on every share screen, as on kryfo.app
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for older phones'**
+  String get shareKryfoOlder;
+
+  /// share_offline: one line under the two app files on every share screen and the download page
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the first one. If it won\'t install, try the other.'**
+  String get sharePickFirst;
+
+  /// share_offline: an app file and its size, as "Kryfo · 93 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {size}'**
+  String shareNameSize(String name, String size);
+
+  /// share_offline: the button on the missing app file, gets it once over Tor before it can be shared
+  ///
+  /// In en, this message translates to:
+  /// **'Get it first · {size}'**
+  String shareGetFirst(String size);
+
+  /// share_offline, computer: the hint under "Android · older phones" (the 32-bit file)
+  ///
+  /// In en, this message translates to:
+  /// **'For phones the first one won\'t install on'**
+  String get shareOlderHint;
+
+  /// share_offline: getting the other app file stopped, the phone is full
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on this phone'**
+  String get shareFetchSpacePhone;
+
+  /// share_offline: the button on the missing app file before its real size is known (an estimate)
+  ///
+  /// In en, this message translates to:
+  /// **'Get it first · about {size}'**
+  String shareGetFirstAbout(String size);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

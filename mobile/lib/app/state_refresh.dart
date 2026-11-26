@@ -75,6 +75,10 @@ extension AppStateRefresh on AppState {
     if (!identical(s, _session)) return;
     _photosFollow(s);
     contacts = list;
+    contactHandles = {
+      for (final c in list)
+        if (c.handle != null) c.haloId: c.handle!,
+    };
     pendingCount = pending;
     devRow = dev;
     if (waiting != null) supportWaiting = waiting;
@@ -160,6 +164,7 @@ extension AppStateRefresh on AppState {
         ContactPreview(
           haloId: haloId,
           nickname: r['nickname'] as String?,
+          handle: r['handle'] as String?,
           avatarSeed: haloId,
           avatar: (r['avatar'] as num?)?.toInt(),
           preview: preview,

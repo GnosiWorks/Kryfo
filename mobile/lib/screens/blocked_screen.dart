@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../contact_name.dart' show shownName;
 import '../theme.dart';
 import '../key_number.dart';
 import '../main.dart' show appState, AppStateContacts;
@@ -173,7 +174,7 @@ class _BlockedScreenState extends State<BlockedScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  c.nickname ?? c.haloId,
+                  shownName(c.haloId, c.nickname),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: HaloType.sans(size: 14, weight: FontWeight.w500),
