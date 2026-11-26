@@ -13085,6 +13085,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pcUpdateCouldNotStart => 'به‌روزرسانی شروع نشد. چند لحظه بعد دوباره امتحان کنید.';
 
   @override
+  String get findNameRow => 'جستجو با ‎@name';
+
+  @override
+  String get findNameRowLine => 'کسی را با نام عمومی‌اش پیدا کنید';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'دست‌کم ۳ حرف یا رقم بنویسید';
+
+  @override
   String get shareKryfoOlder => 'Kryfo برای گوشی‌های قدیمی‌تر';
 
   @override

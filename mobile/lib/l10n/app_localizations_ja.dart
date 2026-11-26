@@ -13034,6 +13034,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pcUpdateCouldNotStart => '更新を開始できませんでした。少ししてからもう一度お試しください。';
 
   @override
+  String get findNameRow => '@nameで探す';
+
+  @override
+  String get findNameRowLine => '公開名で相手を探します';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '3文字以上の英数字を入力してください';
+
+  @override
   String get shareKryfoOlder => '古いスマホ用 Kryfo';
 
   @override

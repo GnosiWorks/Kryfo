@@ -234,8 +234,9 @@ List<(int, int)> matchRanges(String text, String raw) {
   );
 }
 
-/// what a filter keeps
-enum SearchKind { all, photos, videos, files, links }
+/// what a filter keeps. people (find by @name) keeps no messages at all:
+/// contacts and public names only
+enum SearchKind { all, photos, videos, files, links, people }
 
 const videoExts = ['mp4', 'mov', 'webm', 'mkv', 'm4v', '3gp'];
 
@@ -249,4 +250,5 @@ String kindWhere(SearchKind k) => switch (k) {
     "(m.file_path IS NOT NULL AND m.file_name IS NOT NULL AND m.file_name NOT IN ('$kVoiceWav', '$kVoiceOgg') AND NOT (${[for (final e in videoExts) "lower(m.file_name) LIKE '%.$e'"].join(' OR ')}))",
   SearchKind.links =>
     "(m.preview IS NOT NULL OR m.plaintext LIKE '%http://%' OR m.plaintext LIKE '%https://%' OR m.plaintext LIKE '%kryfo://%')",
+  SearchKind.people => '0',
 };

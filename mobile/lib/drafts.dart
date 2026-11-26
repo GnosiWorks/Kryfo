@@ -367,9 +367,21 @@ class DraftsOnPause with WidgetsBindingObserver {
   }
 }
 
+/// how long the drafts get before a restart goes all the same: a write
+/// stuck behind the trouble the restart is for must not hold it
+const kDraftsBeforeRestart = Duration(seconds: 3);
+
 /// the drafts written, then the restart
-Future<void> restartKeepingDrafts(Future<bool> Function() reopen) async {
-  await flushDrafts();
+Future<void> restartKeepingDrafts(
+  Future<bool> Function() reopen, {
+  Future<void> Function() flush = flushDrafts,
+  Duration wait = kDraftsBeforeRestart,
+}) async {
+  try {
+    await flush().timeout(wait);
+  } catch (e) {
+    dlog('restart: drafts not all written (${e.runtimeType})');
+  }
   await reopen();
 }
 

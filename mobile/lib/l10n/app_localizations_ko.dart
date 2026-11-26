@@ -13034,6 +13034,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pcUpdateCouldNotStart => '업데이트를 시작하지 못했어요. 잠시 후 다시 시도하세요.';
 
   @override
+  String get findNameRow => '@name으로 찾기';
+
+  @override
+  String get findNameRowLine => '공개 이름으로 사람을 찾습니다';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '글자나 숫자를 3개 이상 입력하세요';
+
+  @override
   String get shareKryfoOlder => '오래된 휴대폰용 Kryfo';
 
   @override

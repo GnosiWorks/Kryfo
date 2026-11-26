@@ -17642,9 +17642,25 @@
   "@pcUpdateCouldNotStart": {
     "description": "widgets/update_card.dart: computer only, the installer could not be started"
   },
+  "findNameRow": "Find by @name",
+  "@findNameRow": {
+    "description": "add someone sheet: the row that opens find by @name (an exact lookup of one public name)"
+  },
+  "findNameRowLine": "Look someone up by their public name",
+  "@findNameRowLine": {
+    "description": "add someone sheet: the line under find by @name, what it does"
+  },
+  "findNameHint": "name",
+  "@findNameHint": {
+    "description": "find by @name: the field hint after the fixed @; a public name is a-z, 0-9 and _, so it stays as is"
+  },
+  "findNameShort": "Type at least 3 letters or digits",
+  "@findNameShort": {
+    "description": "find by @name and search: shown while fewer than 3 letters or digits are typed; nothing is asked yet"
+  },
   "shareKryfoOlder": "Kryfo for older phones",
   "@shareKryfoOlder": {
-    "description": "share_offline: the universal app file, offered next to the main one on every share screen (behind the share switch, off by default)"
+    "description": "share_offline: the 32-bit app file (armeabi-v7a), offered next to the main one on every share screen, as on kryfo.app"
   },
   "sharePickFirst": "Pick the first one. If it won't install, try the other.",
   "@sharePickFirst": {

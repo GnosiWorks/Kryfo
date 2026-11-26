@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
+import '../transfers.dart' show unmeteredNow;
 import 'catalog.dart';
 import 'engine_bridge.dart';
 
@@ -176,7 +177,8 @@ class EngineModelBackend implements ModelBackend {
 
 class ModelDownloads extends ChangeNotifier {
   final ModelBackend backend;
-  // whether the phone is on wi-fi now
+  // whether the phone is on a network wi-fi only may use now: the files'
+  // unmeteredNow unless a test says otherwise
   final Future<bool> Function() onWifi;
   final bool Function() wifiOnly;
   // a quiet session (the decoy): the phone's packs do not show in it, and a
@@ -186,21 +188,45 @@ class ModelDownloads extends ChangeNotifier {
   // how often one waiting for wi-fi looks again, null for never: it then
   // waits for a tap
   final Duration? wifiWait;
+  // how often a download under wi-fi only looks at the network itself, for
+  // a change no event brought
+  final Duration netEvery;
   ModelDownloads({
     required this.backend,
-    required this.onWifi,
+    Future<bool> Function()? onWifi,
     required this.wifiOnly,
     this.quiet = _loud,
     this.poll = const Duration(milliseconds: 500),
     this.wifiWait,
-  });
+    this.netEvery = const Duration(seconds: 5),
+  }) : onWifi = onWifi ?? _unmetered {
+    _all.add(this);
+  }
 
   static bool _loud() => false;
+  static Future<bool> _unmetered() => unmeteredNow();
+
+  // every live one, for the app's network events
+  static final Set<ModelDownloads> _all = {};
+
+  /// the network changed: each pack under wi-fi only stops on a metered
+  /// one or none, and one stopped so goes on once it is unmetered again
+  static Future<void> netChangedAll() async {
+    for (final d in _all.toList()) {
+      await d.netChanged();
+    }
+  }
 
   final Map<String, DlState> _st = {};
   final Map<String, DlState> _quiet = {};
   final Map<String, Timer> _timers = {};
   final Map<String, Timer> _waits = {};
+  // running under wi-fi only (not sent on any network by the person)
+  final Set<String> _wifiRule = {};
+  // stopped here for the network, not by the person: goes on by itself
+  final Set<String> _netCut = {};
+  Timer? _netTimer;
+  bool _netLooking = false;
   bool _gone = false;
 
   DlState of(String lang) =>
@@ -261,6 +287,7 @@ class ModelDownloads extends ChangeNotifier {
       return;
     }
     _unwait(lang);
+    _netCut.remove(lang);
     _set(lang, was.copyWith(phase: DlPhase.starting));
     final out = await backend.start(lang);
     if (out != 'ok') {
@@ -270,9 +297,54 @@ class ModelDownloads extends ChangeNotifier {
       );
       return;
     }
+    if (wifiOnly() && !anyNetwork) {
+      _wifiRule.add(lang);
+      _netTimer ??= Timer.periodic(netEvery, (_) => netChanged());
+      // the network may have turned while it started
+      unawaited(netChanged());
+    } else {
+      _wifiRule.remove(lang);
+    }
     _timers[lang]?.cancel();
     _timers[lang] = Timer.periodic(poll, (_) => _tick(lang));
     _tick(lang);
+  }
+
+  /// the network changed (or the download's own look): see netChangedAll
+  Future<void> netChanged() async {
+    if (_gone || _netLooking || quiet()) return;
+    if (_wifiRule.isEmpty && _netCut.isEmpty) return _netIdle();
+    _netLooking = true;
+    try {
+      final ok = !wifiOnly() || await onWifi();
+      if (_gone) return;
+      if (!ok) {
+        for (final lang in _wifiRule.toList()) {
+          // one still starting is weighed on the next look
+          if (_real(lang).phase != DlPhase.running) continue;
+          _netCut.add(lang);
+          _wifiRule.remove(lang);
+          backend.cancel(lang);
+        }
+        return;
+      }
+      for (final lang in _netCut.toList()) {
+        if (_real(lang).phase != DlPhase.wifiNeeded) {
+          _netCut.remove(lang);
+          continue;
+        }
+        // start takes it off the list once it goes
+        await start(lang);
+      }
+    } finally {
+      _netLooking = false;
+    }
+    if (_wifiRule.isEmpty && _netCut.isEmpty) _netIdle();
+  }
+
+  void _netIdle() {
+    _netTimer?.cancel();
+    _netTimer = null;
   }
 
   Future<void> _startQuiet(String lang, bool anyNetwork) async {
@@ -341,14 +413,24 @@ class ModelDownloads extends ChangeNotifier {
         );
       case 'done':
         _stop(lang);
+        _wifiRule.remove(lang);
         _set(lang, now.copyWith(phase: DlPhase.running, done: s.total));
         unawaited(_finished(lang));
       case 'cancelled':
         _stop(lang);
-        _set(lang, now.copyWith(phase: DlPhase.paused));
+        _wifiRule.remove(lang);
+        if (_netCut.contains(lang)) {
+          // the network's stop, not the person's: it waits for wi-fi
+          _set(lang, now.copyWith(phase: DlPhase.wifiNeeded));
+          _waitWifi(lang);
+        } else {
+          _set(lang, now.copyWith(phase: DlPhase.paused));
+        }
         unawaited(_measure(lang));
       case 'failed':
         _stop(lang);
+        _wifiRule.remove(lang);
+        _netCut.remove(lang);
         _set(
           lang,
           now.copyWith(
@@ -366,7 +448,15 @@ class ModelDownloads extends ChangeNotifier {
     }
   }
 
-  void _stop(String lang) => _timers.remove(lang)?.cancel();
+  void _stop(String lang) {
+    _timers.remove(lang)?.cancel();
+    // the network look ends with the last download it watched
+    if (_wifiRule.length <= 1 && _netCut.isEmpty) {
+      scheduleMicrotask(() {
+        if (_wifiRule.isEmpty && _netCut.isEmpty) _netIdle();
+      });
+    }
+  }
 
   Future<void> _finished(String lang) async {
     final disk = await backend.onDisk(lang);
@@ -382,6 +472,7 @@ class ModelDownloads extends ChangeNotifier {
     // one waiting for wi-fi stops waiting
     if (of(lang).phase == DlPhase.wifiNeeded) {
       _unwait(lang);
+      _netCut.remove(lang);
       final now = of(lang);
       final back = now.onDisk > 0
           ? now.copyWith(phase: DlPhase.paused)
@@ -403,6 +494,7 @@ class ModelDownloads extends ChangeNotifier {
 
   Future<bool> remove(String lang) async {
     _unwait(lang);
+    _netCut.remove(lang);
     if (quiet()) {
       _setQuiet(lang, const DlState(DlPhase.absent));
       return true;
@@ -495,6 +587,8 @@ class ModelDownloads extends ChangeNotifier {
   @override
   void dispose() {
     _gone = true;
+    _all.remove(this);
+    _netIdle();
     for (final t in [..._timers.values, ..._waits.values]) {
       t.cancel();
     }

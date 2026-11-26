@@ -3730,6 +3730,10 @@
   "pcUpdateRefused": "यह डाउनलोड हस्ताक्षरित रिलीज़ से मेल नहीं खाया, इसलिए कुछ भी इंस्टॉल नहीं हुआ। Kryfo डाउनलोड पेज से लें।",
   "pcUpdateNoFolder": "Kryfo यहाँ अपना फ़ोल्डर अपडेट नहीं कर सकता। नया वर्ज़न डाउनलोड पेज पर है।",
   "pcUpdateCouldNotStart": "अपडेट शुरू नहीं हो सका। थोड़ी देर में फिर कोशिश करें।",
+  "findNameRow": "@name से खोजें",
+  "findNameRowLine": "किसी को उसके सार्वजनिक नाम से खोजें",
+  "findNameHint": "name",
+  "findNameShort": "कम से कम 3 अक्षर या अंक लिखें",
   "shareKryfoOlder": "पुराने फ़ोन के लिए Kryfo",
   "sharePickFirst": "पहला चुनें। अगर इंस्टॉल न हो, तो दूसरा आज़माएँ।",
   "shareNameSize": "{name} · {size}"

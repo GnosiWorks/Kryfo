@@ -55,3 +55,6 @@ box.key
 Thumbs.db
 *.bak
 *.log
+
+# mockup renders (KRYFO_MOCKS=1)
+mobile/test/mock/

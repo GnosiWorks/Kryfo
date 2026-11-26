@@ -61,6 +61,9 @@ type ltJamTor struct {
 
 	mu      sync.Mutex
 	clients map[net.Conn]string
+	// the socks name each open stream came under: tor isolates by it, so
+	// the names to one onion are the circuits a real tor builds to it
+	users map[net.Conn]string
 	// connects asked per second, since the counter was reset
 	perSec  map[int64]int
 	askedBy map[string]int
@@ -93,12 +96,18 @@ func (s *ltJamTor) serve(c net.Conn) {
 		return
 	}
 	methods := read(int(h[1]))
+	user := ""
 	if bytes.IndexByte(methods, 2) >= 0 {
 		c.Write([]byte{5, 2})
 		v := read(2)
-		if v == nil || read(int(v[1])) == nil {
+		if v == nil {
 			return
 		}
+		u := read(int(v[1]))
+		if u == nil {
+			return
+		}
+		user = string(u)
 		pl := read(1)
 		if pl == nil || read(int(pl[0])) == nil {
 			return
@@ -175,11 +184,16 @@ func (s *ltJamTor) serve(c net.Conn) {
 	s.open++
 	s.peak = max(s.peak, s.open)
 	s.clients[c] = kind
+	if s.users == nil {
+		s.users = map[net.Conn]string{}
+	}
+	s.users[c] = user
 	s.mu.Unlock()
 	defer func() {
 		s.mu.Lock()
 		s.open--
 		delete(s.clients, c)
+		delete(s.users, c)
 		s.mu.Unlock()
 	}()
 	fin := make(chan struct{}, 2)
@@ -202,8 +216,19 @@ func (s *ltJamTor) byKind() map[string]int {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	out := map[string]int{}
-	for _, k := range s.clients {
+	names := map[string]map[string]bool{}
+	for c, k := range s.clients {
 		out[k]++
+		if names[k] == nil {
+			names[k] = map[string]bool{}
+		}
+		names[k][s.users[c]] = true
+	}
+	// "circuits <kind>": the socks names open to it, a real tor's circuits
+	for k, n := range names {
+		if k != "held" {
+			out["circuits "+k] = len(n)
+		}
 	}
 	return out
 }

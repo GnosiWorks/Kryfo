@@ -902,23 +902,22 @@ mixin _MessageRows {
     );
   }
 
-  // the newest 1:1 row per peer in the chat's order, for the home list,
+  // the newest 1:1 row per person in the chat's order, for the home list,
   // which refreshes after every send. the burn columns say a timed one
-  // still waits to be read (burnWaitsRow)
+  // still waits to be read (burnWaitsRow). one look per contact row on
+  // idx_messages_peer_written: home lists contacts only, and a distinct
+  // over every 1:1 message walked the whole table
   Future<Map<String, Map<String, Object?>>> lastMessages() async {
     final db = await open();
     final rows = await db.rawQuery('''
       SELECT m.peer_id, m.direction, m.plaintext, m.media_path, m.file_name,
              m.sent_at, m.written_at, m.sticker, m.burn_secs, m.burn_at,
              m.burn_unseen, m.msg_uid, m.group_id
-      FROM messages m
-      WHERE m.id IN (
-        SELECT (
-          SELECT y.id FROM messages y
-          WHERE y.peer_id = p.peer_id AND y.group_id IS NULL
-          ORDER BY y.written_at DESC, y.id DESC LIMIT 1
-        )
-        FROM (SELECT DISTINCT peer_id FROM messages WHERE group_id IS NULL) p
+      FROM contacts c
+      JOIN messages m ON m.id = (
+        SELECT y.id FROM messages y
+        WHERE y.peer_id = c.halo_id AND y.group_id IS NULL
+        ORDER BY y.written_at DESC, y.id DESC LIMIT 1
       )
     ''');
     // the line on home shows no spoiler's words

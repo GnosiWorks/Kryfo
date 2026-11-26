@@ -13100,6 +13100,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pcUpdateCouldNotStart => 'Couldn\'t start the update. Try again in a moment.';
 
   @override
+  String get findNameRow => 'Find by @name';
+
+  @override
+  String get findNameRowLine => 'Look someone up by their public name';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Type at least 3 letters or digits';
+
+  @override
   String get shareKryfoOlder => 'Kryfo for older phones';
 
   @override

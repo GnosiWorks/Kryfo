@@ -508,6 +508,11 @@ class _Ready {
   const _Ready(this.uid, this.path, {this.fileName, this.spoiler = false});
 }
 
+/// rows a window holds before its far end goes, read far down from a jump
+/// (a page of slack above it). a test sets a smaller one
+@visibleForTesting
+int chatHoldMost = 600;
+
 class _Msg with WordLinks {
   final String direction;
   @override
@@ -962,6 +967,35 @@ class _ChatScreenState extends State<ChatScreen>
     }
   }
 
+  // read far down a window, the oldest rows held go: they page in again
+  // by _loadOlder
+  void _trimOlder() {
+    final n = _messages.length;
+    if (n <= chatHoldMost + _pageSize || !mounted) return;
+    if (_loading || _loadingOlder || _searching || _selecting || _jumpActive) {
+      return;
+    }
+    final drop = n - chatHoldMost;
+    final gone = _messages.sublist(0, drop);
+    if (gone.any(_mustStay)) return;
+    setState(() {
+      _messages.removeRange(0, drop);
+      _hasMore = true;
+      _normaliseMessages();
+    });
+  }
+
+  // a row that is still going, leaving or being made keeps its place. a
+  // reply's quote holds its own copy, so the row it answers may go
+  bool _mustStay(_Msg m) =>
+      m.sending ||
+      m.preparing ||
+      m.removing ||
+      m.making != null ||
+      (m.msgUid != null &&
+          (_ownSends.containsKey(m.msgUid) ||
+              mediaInflight.contains(m.msgUid)));
+
   void _onScrollPage() {
     if (!_scrollCtrl.hasClients) return;
     final p = _scrollCtrl.position;
@@ -1024,6 +1058,7 @@ class _ChatScreenState extends State<ChatScreen>
         }
         if (_searching && _query.isNotEmpty) _relight();
       });
+      _trimOlder();
     } catch (e) {
       dlog('window: next page not read (${e.runtimeType})');
     } finally {
@@ -2130,8 +2165,10 @@ class _ChatScreenState extends State<ChatScreen>
     // every app notify is a lag spike in long chats
     final rev = appState.chatRevOf(widget.peerHaloId);
     if (rev != _lastRev) {
+      // the rows the bumps since named: only those are read again
+      final touched = appState.chatTouchedSince(widget.peerHaloId, _lastRev);
       _lastRev = rev;
-      _tryAppendNew();
+      _tryAppendNew(touched: touched);
       unawaited(_refreshDelivered());
       _loadShots();
       unawaited(_loadHealLines());
@@ -2490,9 +2527,77 @@ class _ChatScreenState extends State<ChatScreen>
     if (at != null) m.burnAt = at;
   }
 
+  // a receipt, a reaction or an edit names its row: that row is read again,
+  // not every row held. [uids] null (a change that names none): all of them
+  void _reloadRows(Set<String>? uids) {
+    if (uids == null || !_loaded || _loading || _searching) {
+      _loadMessages();
+      return;
+    }
+    unawaited(_patchRows(uids));
+  }
+
+  Future<void> _patchRows(Set<String> uids) async {
+    // a quote of one of them, read from far up, is read again when drawn
+    for (final u in uids) {
+      _farQuotes.remove(u);
+      _farGone.remove(u);
+    }
+    final held = [
+      for (final m in _messages)
+        if (m.msgUid != null && uids.contains(m.msgUid) && !m.removing) m,
+    ];
+    if (held.isEmpty) {
+      if (mounted) setState(() {});
+      return;
+    }
+    final rows = <String, Map<String, Object?>>{};
+    try {
+      for (final m in held) {
+        final r = await session.messageIn(widget.peerHaloId, m.msgUid!);
+        // gone (taken back, burned): the full read lets it leave as it does
+        if (r == null) return _loadMessages();
+        rows[m.msgUid!] = r;
+      }
+      final reactions = await session.loadReactionsFor(rows.keys.toList());
+      if (!mounted) return;
+      var pins = false;
+      setState(() {
+        for (final m in held) {
+          final r = rows[m.msgUid!];
+          if (r == null) continue;
+          m.text = (r['plaintext'] as String?) ?? m.text;
+          m.edited = (r['edited'] as int? ?? 0) == 1;
+          final pinned = (r['pinned'] as int? ?? 0) == 1;
+          if (pinned != m.pinned) pins = true;
+          m.pinned = pinned;
+          m.saved = (r['saved'] as int? ?? 0) == 1;
+          m.spoiler = r['spoiler'] == 1;
+          if ((r['delivered'] as int? ?? 0) == 1) m.delivered = true;
+          final burnAt = r['burn_at'] as int?;
+          if (burnAt != null) m.burnAt = burnAt;
+          final pv = r['preview'] as String?;
+          if (pv != null && pv.isNotEmpty) {
+            try {
+              final d = jsonDecode(pv) as Map<String, dynamic>;
+              m.preview = d.map((k, v) => MapEntry(k, v.toString()));
+            } catch (_) {}
+          }
+          m.reactions
+            ..clear()
+            ..addEntries(reactions[m.msgUid!] ?? const []);
+        }
+      });
+      if (pins) unawaited(_refreshPinCount());
+    } catch (e) {
+      dlog('rows: not read again (${e.runtimeType})');
+      if (mounted) _loadMessages();
+    }
+  }
+
   // fast path for a live message: append rows newer than the newest we hold,
   // so a full rebuild does not eat the bubble-in animation
-  Future<void> _tryAppendNew() async {
+  Future<void> _tryAppendNew({Set<String>? touched}) async {
     if (!_loaded || _searching) {
       _loadMessages();
       return;
@@ -2514,7 +2619,7 @@ class _ChatScreenState extends State<ChatScreen>
       }
       if (!mounted) return;
       setState(() => _unseenNew = _windowNew.length);
-      _loadMessages();
+      _reloadRows(touched);
       return;
     }
     final lastRowid = _messages.isEmpty
@@ -2571,7 +2676,7 @@ class _ChatScreenState extends State<ChatScreen>
         .toList();
     if (brandNew.isEmpty) {
       if (_earlier.count > 0) _lookEarlierSoon();
-      _loadMessages();
+      _reloadRows(touched);
       return;
     }
     // someone reading back stays where they are. near the newest, where the

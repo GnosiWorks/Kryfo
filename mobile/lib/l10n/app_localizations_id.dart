@@ -13030,6 +13030,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get pcUpdateCouldNotStart => 'Pembaruan tidak bisa dimulai. Coba lagi sebentar lagi.';
 
   @override
+  String get findNameRow => 'Cari lewat @name';
+
+  @override
+  String get findNameRowLine => 'Cari seseorang lewat nama publiknya';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Ketik minimal 3 huruf atau angka';
+
+  @override
   String get shareKryfoOlder => 'Kryfo untuk ponsel lama';
 
   @override

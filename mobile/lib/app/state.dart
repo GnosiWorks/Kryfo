@@ -687,6 +687,12 @@ class AppState extends ChangeNotifier {
   // bumped whenever something changes for a peer's thread. open chats
   // compare against this instead of reloading on every notify.
   final Map<String, int> _chatRev = {};
+  // the last few bumps of each chat's rev, each with the rows it was about
+  // (null: any row). an open chat reads only those rows (chatTouchedSince)
+  final Map<String, List<(int, Set<String>?)>> _chatTouch = {};
+  // the rows a payload under way changed, for its bump once all is
+  // written. null: rows it did not name
+  final Map<String, Set<String>?> _touchPending = {};
 
   bool _draining = false;
   bool _polling = false;
@@ -699,6 +705,8 @@ class AppState extends ChangeNotifier {
   // how many times it has been torn down on purpose. see engine/route.go.
   bool _routeOK = true;
   int _routeGen = 0;
+  // the engine says our relays are down while tor carries
+  bool _relaysDown = false;
   // the last time a relay answered (the transport rows' up), for the
   // linked devices' clocks: a network alone is not being in touch
   int? _relayUpAt;
@@ -745,6 +753,9 @@ class AppState extends ChangeNotifier {
   // network; a stuck one under half way is a blocked one.
   int _pctBest = -1;
   DateTime? _pctMovedAt;
+  // when tor last went from up back to starting (a bounce), null once it
+  // left starting again
+  DateTime? _bounceAt;
 
   // neither of our servers answers, and fast uses nothing else.
   DateTime? _relayDownSince;

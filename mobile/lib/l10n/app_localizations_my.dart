@@ -13040,6 +13040,18 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pcUpdateCouldNotStart => 'အပ်ဒိတ်ကို မစတင်နိုင်ပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။';
 
   @override
+  String get findNameRow => '@name ဖြင့် ရှာရန်';
+
+  @override
+  String get findNameRowLine => 'အများသိအမည်ဖြင့် တစ်ဦးဦးကို ရှာပါ';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'အက္ခရာ သို့မဟုတ် ဂဏန်း အနည်းဆုံး ၃ လုံး ရိုက်ပါ';
+
+  @override
   String get shareKryfoOlder => 'ဖုန်းအဟောင်းများအတွက် Kryfo';
 
   @override

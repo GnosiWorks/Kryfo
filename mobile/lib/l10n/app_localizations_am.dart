@@ -13103,6 +13103,18 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pcUpdateCouldNotStart => 'ማዘመኑን መጀመር አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
+  String get findNameRow => 'በ@name ፈልግ';
+
+  @override
+  String get findNameRowLine => 'ሰውን በይፋዊ ስማቸው ይፈልጉ';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'ቢያንስ 3 ፊደሎች ወይም አሃዞች ይተይቡ';
+
+  @override
   String get shareKryfoOlder => 'Kryfo ለቆዩ ስልኮች';
 
   @override

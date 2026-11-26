@@ -3730,6 +3730,10 @@
   "pcUpdateRefused": "Bu indirme imzalı sürümle eşleşmedi, bu yüzden hiçbir şey yüklenmedi. Kryfo'yu indirme sayfasından alın.",
   "pcUpdateNoFolder": "Kryfo burada kendi klasörünü güncelleyemiyor. Yeni sürüm indirme sayfasında.",
   "pcUpdateCouldNotStart": "Güncelleme başlatılamadı. Birazdan tekrar deneyin.",
+  "findNameRow": "@name ile bul",
+  "findNameRowLine": "Birini herkese açık adıyla bulun",
+  "findNameHint": "name",
+  "findNameShort": "En az 3 harf ya da rakam yazın",
   "shareKryfoOlder": "Eski telefonlar için Kryfo",
   "sharePickFirst": "İlkini seç. Yüklenmezse diğerini dene.",
   "shareNameSize": "{name} · {size}"

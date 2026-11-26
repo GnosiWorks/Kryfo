@@ -13030,6 +13030,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pcUpdateCouldNotStart => 'Không thể bắt đầu cập nhật. Hãy thử lại sau giây lát.';
 
   @override
+  String get findNameRow => 'Tìm theo @name';
+
+  @override
+  String get findNameRowLine => 'Tìm ai đó bằng tên công khai';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Nhập ít nhất 3 chữ cái hoặc chữ số';
+
+  @override
   String get shareKryfoOlder => 'Kryfo cho điện thoại cũ';
 
   @override

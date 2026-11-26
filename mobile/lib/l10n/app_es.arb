@@ -3730,6 +3730,10 @@
   "pcUpdateRefused": "Esta descarga no coincidía con la versión firmada, así que no se instaló nada. Consigue Kryfo en la página de descarga.",
   "pcUpdateNoFolder": "Kryfo no puede actualizar su propia carpeta aquí. La página de descarga tiene la nueva versión.",
   "pcUpdateCouldNotStart": "No se pudo iniciar la actualización. Inténtalo de nuevo en un momento.",
+  "findNameRow": "Buscar por @name",
+  "findNameRowLine": "Busca a alguien por su nombre público",
+  "findNameHint": "name",
+  "findNameShort": "Escribe al menos 3 letras o cifras",
   "shareKryfoOlder": "Kryfo para teléfonos antiguos",
   "sharePickFirst": "Elige el primero. Si no se instala, prueba el otro.",
   "shareNameSize": "{name} · {size}"

@@ -13103,6 +13103,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pcUpdateCouldNotStart => 'আপডেট শুরু করা যায়নি। একটু পরে আবার চেষ্টা করুন।';
 
   @override
+  String get findNameRow => '@name দিয়ে খুঁজুন';
+
+  @override
+  String get findNameRowLine => 'কাউকে তাদের সর্বজনীন নাম দিয়ে খুঁজুন';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'অন্তত ৩টি অক্ষর বা সংখ্যা লিখুন';
+
+  @override
   String get shareKryfoOlder => 'পুরোনো ফোনের জন্য Kryfo';
 
   @override

@@ -408,6 +408,12 @@ extension AppStateFiles on AppState {
     } catch (e) {
       dlog('files: network change not weighed (${e.runtimeType})');
     }
+    // the language and voice packs follow the same rule
+    try {
+      await ModelDownloads.netChangedAll();
+    } catch (e) {
+      dlog('packs: network change not weighed (${e.runtimeType})');
+    }
   }
 
   // how much of [frame] is on this phone, 0..1, from its sealed .part

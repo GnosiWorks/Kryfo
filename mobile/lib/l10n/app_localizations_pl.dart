@@ -520,7 +520,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get appAKryfoLinkA => 'Link Kryfo, link do pokoju albo @name';
 
   @override
-  String get appAddThem => 'Dodaj go';
+  String get appAddThem => 'Dodaj kontakt';
 
   @override
   String get appEveryWayToAdd => 'Wszystkie sposoby dodawania';
@@ -1036,28 +1036,28 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backupBackUp => 'Utwórz kopię';
 
   @override
-  String get backupACopyToKeep => 'Kopia na przechowanie. Ten telefon działa dalej jak dotąd.';
+  String get backupACopyToKeep => 'Kopia do zachowania. Ten telefon działa dalej bez zmian.';
 
   @override
-  String get backupACopyToKeepDesk => 'Kopia na przechowanie. Ten komputer działa dalej jak dotąd.';
+  String get backupACopyToKeepDesk => 'Kopia do zachowania. Ten komputer działa dalej bez zmian.';
 
   @override
   String get backupMoveToAnotherDevice => 'Przenieś na inne urządzenie';
 
   @override
-  String get backupTheFileTakesThis => 'Plik zabiera tę tożsamość ze sobą. Gdy zostanie utworzony, ten telefon przestaje działać: nic nowego tu nie dotrze, a nic wysłanego stąd nie dotrze do nikogo.';
+  String get backupTheFileTakesThis => 'Plik zabiera tę tożsamość ze sobą. Gdy zostanie utworzony, tożsamość Kryfo na tym telefonie przestaje działać: nic nowego tu nie dotrze, ani nic nie zostanie wysłane.';
 
   @override
-  String get backupTheFileTakesThisDesk => 'Plik zabiera tę tożsamość ze sobą. Gdy zostanie utworzony, ten komputer przestaje działać: nic nowego tu nie dotrze, a nic wysłanego stąd nie dotrze do nikogo.';
+  String get backupTheFileTakesThisDesk => 'Plik zabiera tę tożsamość ze sobą. Gdy zostanie utworzony, tożsamość Kryfo na tym komputerze przestaje działać: nic nowego tu nie dotrze, ani nic nie zostanie wysłane.';
 
   @override
   String get backupOneEncryptedFileYour => 'Jeden zaszyfrowany plik: twoja tożsamość, kontakty, każda wiadomość i każde zdjęcie, wiadomość głosowa i plik. Zaimportuj go na drugim urządzeniu z hasłem. Dopóki tego nie zrobisz, możesz zmienić zdanie i zostać na tym telefonie.';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYour => 'Jeden zaszyfrowany plik: twoja tożsamość, kontakty, każda wiadomość i każde zdjęcie, wiadomość głosowa i plik, które są teraz na tym telefonie. To, co powiesz po dzisiejszym dniu, w nim nie będzie, więc gdy to ważne, zrób kolejną. Do przywrócenia potrzebujesz pliku i hasła, obu.';
+  String get backupOneEncryptedFileYourIdentityYour => 'Jeden zaszyfrowany plik: twoja tożsamość, kontakty, każda wiadomość i każde zdjęcie, wiadomość głosowa i plik, które są teraz na tym telefonie. To, co powiesz po dzisiejszym dniu, nie znajdzie się w nim, więc gdy to ważne, zrób kolejną. Do przywrócenia potrzebujesz zarówno pliku, jak i hasła.';
 
   @override
-  String get backupOneEncryptedFileYourIdentityYourDesk => 'Jeden zaszyfrowany plik: twoja tożsamość, kontakty, każda wiadomość i każde zdjęcie, wiadomość głosowa i plik, które są teraz na tym komputerze. To, co powiesz po dzisiejszym dniu, w nim nie będzie, więc gdy to ważne, zrób kolejną. Do przywrócenia potrzebujesz pliku i hasła, obu.';
+  String get backupOneEncryptedFileYourIdentityYourDesk => 'Jeden zaszyfrowany plik: twoja tożsamość, kontakty, każda wiadomość i każde zdjęcie, wiadomość głosowa i plik, które są teraz na tym komputerze. To, co powiesz po dzisiejszym dniu, nie znajdzie się w nim, więc gdy to ważne, zrób kolejną. Do przywrócenia potrzebujesz zarówno pliku, jak i hasła.';
 
   @override
   String get backupPassphrase => 'Hasło';
@@ -4667,10 +4667,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get restoreFromABackupFile => 'Z pliku kopii zapasowej';
 
   @override
-  String get restoreABackupBringsBack => 'Kopia zapasowa przywraca twoją tożsamość, kontakty i wiadomości, które były na telefonie w chwili utworzenia pliku. Tego, co powiedziano później, w niej nie ma.';
+  String get restoreABackupBringsBack => 'Kopia zapasowa przywraca twoją tożsamość, kontakty oraz wiadomości, które znajdowały się na telefonie w momencie utworzenia pliku. Wszystko, co zostało powiedziane później, nie jest w niej zawarte.';
 
   @override
-  String get restoreABackupBringsBackDesk => 'Kopia zapasowa przywraca twoją tożsamość, kontakty i wiadomości, które były na urządzeniu w chwili utworzenia pliku. Tego, co powiedziano później, w niej nie ma.';
+  String get restoreABackupBringsBackDesk => 'Kopia zapasowa przywraca twoją tożsamość, kontakty oraz wiadomości, które znajdowały się na urządzeniu w momencie utworzenia pliku. Wszystko, co zostało powiedziane później, nie jest w niej zawarte.';
 
   @override
   String get restoreTheFile => 'Plik';
@@ -5138,7 +5138,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsResetInviteLink => 'Zresetować link z zaproszeniem?';
 
   @override
-  String get settingsAnyoneWithAnOld => 'Każdy ze starym kodem lub linkiem przestanie móc się z tobą skontaktować, każdą drogą. Osoby, które go mają, ale nigdy nie użyły, będą potrzebować od ciebie nowego. Kontakty, czaty i historia zostają.';
+  String get settingsAnyoneWithAnOld => 'Każdy ze starym kodem lub linkiem przestanie móc się z tobą skontaktować w każdy sposób. Osoby, które go mają, ale nigdy go nie użyły, będą potrzebować od ciebie nowego. Kontakty, czaty i historia zostają.';
 
   @override
   String get settingsReset => 'Zresetuj';
@@ -5659,7 +5659,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get wallpaperFromYourPhotos => 'Z twoich zdjęć';
 
   @override
-  String get wallpaperKeepIt => 'Zostaw';
+  String get wallpaperKeepIt => 'Zachowaj';
 
   @override
   String get whyKryfoWhyKryfo => 'Dlaczego Kryfo';
@@ -5680,7 +5680,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get whyKryfoMessagesAreSealedWith => 'Wiadomości są zapieczętowane kluczami, które macie tylko ty i osoba, z którą rozmawiasz. Nie możemy ich przeczytać.';
 
   @override
-  String get whyKryfoNoServersHoldingYour => 'Żadnych serwerów z twoim życiem';
+  String get whyKryfoNoServersHoldingYour => 'Żadne serwery nie przechowują twojego życia';
 
   @override
   String get whyKryfoNoAccountNoPhone => 'Bez konta, bez numeru telefonu, bez centralnego serwera z twoimi czatami. Żyją na tym telefonie, zaszyfrowane.';
@@ -7006,7 +7006,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get bridgesNotNow => 'Nie teraz';
 
   @override
-  String get bridgesObfs4BridgesThatCome => 'Mostki dołączone do Kryfo (obfs4). Szybko je wypróbować, często są blokowane.';
+  String get bridgesObfs4BridgesThatCome => 'Mostki dostarczane z Kryfo (obfs4). Szybkie do sprawdzenia, często blokowane.';
 
   @override
   String get bridgesYourNetworkMayBe => 'Twoja sieć może być ograniczona';
@@ -8105,10 +8105,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get devKeyRetired => 'Ten klucz wycofano. Tu nie da się już nic wysłać ani odebrać.';
 
   @override
-  String get devNamelessLine => 'Nazwa zrobiona dla tego czatu zostaje na telefonie, na którym powstała, więc tutaj można go tylko czytać.';
+  String get devNamelessLine => 'Nazwa zrobiona dla tego czatu zostaje na telefonie, na którym powstała, więc tylko tutaj można go czytać.';
 
   @override
-  String get devNamelessLineDesk => 'Nazwa zrobiona dla tego czatu zostaje na urządzeniu, na którym powstała, więc tutaj można go tylko czytać.';
+  String get devNamelessLineDesk => 'Nazwa zrobiona dla tego czatu zostaje na urządzeniu, na którym powstała, więc tylko tutaj można go czytać.';
 
   @override
   String get devStartNewLine => 'Każda wiadomość stąd zniknie i otworzy się nowy czat.';
@@ -8132,7 +8132,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get nameTakenChatLine => 'Twój czat pod tymi słowami pochodzi z prośby, przedstawienia albo grupy, z innym kluczem, i nie został sprawdzony. Słowa można skopiować. Jeśli ten link jest od osoby, którą znasz, użyj go: tamten czat zostanie usunięty, a numer bezpieczeństwa porównacie w nowym. Nie wiesz, skąd jest link? Zostaw ten, który masz.';
 
   @override
-  String get nameTakenDeletedLine => 'Usunięto tu czat pod tymi słowami, który działał na innym kluczu. Jeśli ten link jest od osoby, którą znasz, użyj go, a potem porównajcie numer bezpieczeństwa.';
+  String get nameTakenDeletedLine => 'Usunięto czat używający tych słów, który działał na innym kluczu. Jeśli ten link pochodzi od osoby, którą znasz, użyj go, a następnie porównajcie numer bezpieczeństwa.';
 
   @override
   String get nameTakenTombLine => 'Usunięto z tego telefonu kogoś pod tymi słowami, bo ta osoba podszywała się pod kogoś innego. Jeśli ten link jest od osoby, którą znasz, użyj go, a potem porównajcie numer bezpieczeństwa.';
@@ -8646,7 +8646,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get voiceStoppedAtLimit => 'Wiadomości głosowe kończą się po 30 minutach. Odsłuchaj ją, a potem wyślij.';
 
   @override
-  String get gettingMessagesHelperBody => 'Jego serwer widzi twój adres IP i to, kiedy przychodzą wiadomości.\nNigdy ich treści. Od razu i lekko.';
+  String get gettingMessagesHelperBody => 'Natychmiastowe i lekkie. Serwer aplikacji widzi twój adres IP i to, kiedy przychodzą wiadomości, nigdy ich treść.';
 
   @override
   String get gettingMessagesHelperUseOnion => 'Przełącz na Prywatny';
@@ -8916,7 +8916,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get translateNeedsWifiDesk => 'Włączone jest Tylko Wi-Fi, a ten komputer nie jest połączony z Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'Tor nie jest jeszcze połączony. Spróbuj ponownie, gdy będzie.';
+  String get translateFailNoTor => 'Tor nie ma jeszcze połączenia. Pakiety pobierają się tylko przez Tor, więc spróbuj ponownie, gdy już się połączy.';
 
   @override
   String get translateFailNetwork => 'Pobieranie się zatrzymało. Spróbuj ponownie, a zacznie od miejsca, w którym przerwało.';
@@ -9007,7 +9007,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get translateAutoInChat => 'Tłumacz automatycznie';
 
   @override
-  String get translateAutoInChatHint => 'Wiadomości w innych językach pokazują się przetłumaczone. Oryginał jest o jedno stuknięcie.';
+  String get translateAutoInChatHint => 'Wiadomości w innych językach pokazują się przetłumaczone. Stuknij, aby zobaczyć oryginał.';
 
   @override
   String get translateAlwaysChat => 'Zawsze tłumacz ten czat';
@@ -9912,7 +9912,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get desktopLockHonest => 'Ktoś, kto skopiuje folder Kryfo, może próbować haseł na własnym komputerze tak szybko, jak ten pozwala. Cztery lub więcej losowych słów wytrzymają. Krótkie hasło nie.';
 
   @override
-  String get desktopLockForgot => 'Bez hasła żadnych twoich wiadomości, plików ani kluczy tutaj nie da się otworzyć, nawet nam.';
+  String get desktopLockForgot => 'Bez hasła nie da się tutaj otworzyć żadnych twoich wiadomości, plików ani kluczy, nawet nam.';
 
   @override
   String get desktopLockField => 'Hasło';
@@ -9994,7 +9994,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get desktopMicNone => 'Podłącz mikrofon, aby nagrać wiadomość głosową.';
 
   @override
-  String get desktopNoCamera => 'Kryfo nie może jeszcze używać kamery na tym komputerze. Użyj zamiast tego linku albo kodu.';
+  String get desktopNoCamera => 'Kryfo nie może jeszcze używać kamery na tym komputerze. Użyj linku albo kodu.';
 
   @override
   String get desktopAlreadyOpen => 'Kryfo jest już otwarte na tym komputerze.';
@@ -10164,7 +10164,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get seenOurServersCould => 'Nasze serwery mogłyby';
 
   @override
-  String get seenIpWhy => 'W trybie Prywatny wszystko wychodzi przez Tor, a nasze serwery widzą węzeł wyjściowy, nigdy ciebie. W trybie Szybki połączenie idzie prosto do naszych dwóch serwerów: widzą twój adres IP podczas połączenia i nie zapisują go. Gdy pierwszy nie działa, tryb Szybki używa też publicznych przekaźników, tylko przez Tor.';
+  String get seenIpWhy => 'W trybie Prywatny wszystko wychodzi przez Tor, a nasze serwery widzą węzeł wyjściowy, nigdy ciebie. W trybie Szybki połączenie idzie prosto do naszych dwóch serwerów: widzą twój adres IP podczas połączenia ale go nie zapisują. Gdy pierwszy nie działa, tryb Szybki używa też publicznych przekaźników, tylko przez Tor.';
 
   @override
   String get chatAlbumItDisappearsWithNo => 'Zostanie usunięty dla wszystkich.';
@@ -10335,7 +10335,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get historyCopyWaitingLine => 'Kopiowanie wznowi się samo, gdy oba urządzenia będą online.';
 
   @override
-  String get historyCopyPaused => 'Kopiowanie robi krótką przerwę';
+  String get historyCopyPaused => 'Kopiowanie na chwilę wstrzymane';
 
   @override
   String get historyCopyPausedLine => 'Wznowi się za minutę.';
@@ -10356,7 +10356,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get historyCopyGaps => 'Dotarła większość twoich czatów';
 
   @override
-  String get historyCopyGapsLine => 'Te czaty mają na nowym urządzeniu mniej niż na telefonie.';
+  String get historyCopyGapsLine => 'Te czaty mają mniej na nowym urządzeniu niż na telefonie.';
 
   @override
   String historyCopyGapMessages(Object got, Object want) {
@@ -10535,7 +10535,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get transferLeftSoon => 'zostało mniej niż minutę';
+  String get transferLeftSoon => 'zostało mniej niż minuta';
 
   @override
   String transferLeftMinutes(String n) {
@@ -13281,6 +13281,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pcUpdateCouldNotStart => 'Nie udało się rozpocząć aktualizacji. Spróbuj ponownie za chwilę.';
+
+  @override
+  String get findNameRow => 'Znajdź po @name';
+
+  @override
+  String get findNameRowLine => 'Znajdź kogoś po jego publicznej nazwie';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Wpisz co najmniej 3 litery lub cyfry';
 
   @override
   String get shareKryfoOlder => 'Kryfo na starsze telefony';

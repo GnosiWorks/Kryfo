@@ -1060,6 +1060,54 @@ Map<String, String>? linkPartsOf(String link) {
   }
 }
 
+/// the registry's search, over the lane people search takes: the decoy's
+/// own, or a fresh circuit each time on private, straight on fast. a quiet
+/// session looks up as the everyday one does (kDecoyLooksUp)
+Future<String> registryPost(String url, String body) {
+  final stood = peoplePostForTest;
+  if (stood != null) return stood(url, body);
+  if (sessionQuiet && !kDecoyLooksUp) {
+    return unreachedLater(kRegistryNotReached);
+  }
+  return sessionQuiet
+      ? engine.decoyTorPost(url, body)
+      : engine.searchPost(url, body);
+}
+
+// the old exact read by url, the lane adding by @name takes
+Future<String> _registryGet(String url) {
+  final stood = handleFetchForTest;
+  if (stood != null) return stood(url);
+  if (sessionQuiet && !kDecoyLooksUp) {
+    return unreachedLater(kRegistryNotReached);
+  }
+  return sessionQuiet ? engine.decoyTorGetJson(url) : engine.torGetJson(url);
+}
+
+/// find by @name: one exact lookup of [name]. the caller checks
+/// registryReady first
+Future<({PublicHandle? who, PeopleError error})> lookupNameExact(String name) =>
+    lookupExact(
+      name,
+      post: registryPost,
+      fetch: _registryGet,
+      idOf: nameIdOfForTest ?? engine.idFromEdPub,
+      v4FaceOf: v4FaceOfLink,
+    );
+
+/// the exact name by url, for a registry whose search does not answer it
+Future<({PublicHandle? who, PeopleError error})> nameExactByUrl(String name) =>
+    exactByUrl(
+      name,
+      _registryGet,
+      idOf: nameIdOfForTest ?? engine.idFromEdPub,
+      v4FaceOf: v4FaceOfLink,
+    );
+
+/// the words of a key, stood in by a test of find by @name
+@visibleForTesting
+String Function(String pub)? nameIdOfForTest;
+
 /// the face key (hex) of a v4 link that passes every reader check and
 /// shows a face, null for any other
 String? v4FaceOfLink(String link) {

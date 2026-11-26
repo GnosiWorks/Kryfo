@@ -227,6 +227,7 @@ extension AppStateRoute on AppState {
   void _newRoute() {
     _newTorTry();
     _usableAt = null;
+    _bounceAt = null;
     _routeOnPurpose = AppState.routeOnPurposePolls;
   }
 
@@ -264,8 +265,11 @@ extension AppStateRoute on AppState {
     final always = _deliveryMode == DeliveryMode.always;
     final private = _sendMode == 'private';
     var silent = 0;
+    var wanted = false;
     if (!_inFront && always && private && !_torHeld && _online && !ready) {
-      silent = (engine.transportState()['ctrl_silent'] as num?)?.toInt() ?? 0;
+      final st = engine.transportState();
+      silent = (st['ctrl_silent'] as num?)?.toInt() ?? 0;
+      wanted = st['restart_wanted'] == true;
     }
     return AutoView(
       inFront: _inFront,
@@ -283,6 +287,9 @@ extension AppStateRoute on AppState {
       torReady: ready,
       ctrlSilent: silent,
       passRuns: autoPassRuns,
+      restartWanted: wanted,
+      relaysDown: _relaysDown,
+      downSince: ready ? null : _torTryingSince,
       stuckSince: ready ? null : (_pctMovedAt ?? _torTryingSince),
     );
   }
@@ -321,7 +328,12 @@ extension AppStateRoute on AppState {
     final pct = parseBootstrapPct(raw);
     final rok = parseRouteOK(raw);
     final rgen = parseRouteGen(raw);
+    final down = parseRelaysDown(raw);
     var changed = false;
+    if (down != _relaysDown) {
+      _relaysDown = down;
+      changed = true;
+    }
     if (st != _torStatus ||
         pct != _bootstrapPct ||
         rok != _routeOK ||
@@ -331,6 +343,16 @@ extension AppStateRoute on AppState {
       if (rgen != _routeGen && _routeOnPurpose > 0) {
         _routeOnPurpose = 0;
         _usableAt = null;
+      }
+      if (st != TorStatus.starting) {
+        _bounceAt = null;
+      } else if (!_routeOK &&
+          (_torStatus == TorStatus.bootstrapped ||
+              _torStatus == TorStatus.publishing ||
+              _torStatus == TorStatus.reachable)) {
+        // a bounce in a wait for a relay. one from a route that carried (a
+        // network change, a bridge switch) starts over in plain words
+        _bounceAt = at;
       }
       _torStatus = st;
       _routeOK = rok;
@@ -428,6 +450,8 @@ extension AppStateRoute on AppState {
     now: now,
     everUsable: _everUsable,
     caught: _startCaught,
+    bouncedAt: _bounceAt,
+    relaysDown: _relaysDown,
   );
 
   /// a card is on screen, to scan or to show: the engine builds the hello
@@ -525,6 +549,9 @@ extension AppStateRoute on AppState {
   bool _torLooksBlockedAt(DateTime now) {
     if (_sendMode != 'private') return false;
     if (torReady) return false;
+    // off is tor not trying at all, as after a reconnect its control port
+    // never answered: no network blocks a tor that is not on it
+    if (_torStatus == TorStatus.off) return false;
     final t = _torTryingSince;
     if (t == null) return false;
     // still early: give it room before calling anything wrong

@@ -3730,6 +3730,10 @@
   "pcUpdateRefused": "این دانلود با نسخه‌ی امضاشده جور نبود، پس چیزی نصب نشد. Kryfo را از صفحه‌ی دانلود بگیرید.",
   "pcUpdateNoFolder": "Kryfo اینجا نمی‌تواند پوشه‌ی خودش را به‌روز کند. نسخه‌ی جدید در صفحه‌ی دانلود است.",
   "pcUpdateCouldNotStart": "به‌روزرسانی شروع نشد. چند لحظه بعد دوباره امتحان کنید.",
+  "findNameRow": "جستجو با ‎@name",
+  "findNameRowLine": "کسی را با نام عمومی‌اش پیدا کنید",
+  "findNameHint": "name",
+  "findNameShort": "دست‌کم ۳ حرف یا رقم بنویسید",
   "shareKryfoOlder": "Kryfo برای گوشی‌های قدیمی‌تر",
   "sharePickFirst": "اولی را انتخاب کنید. اگر نصب نشد، دیگری را امتحان کنید.",
   "shareNameSize": "{name} · ⁨{size}⁩"

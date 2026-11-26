@@ -1038,9 +1038,6 @@ class _GearButton extends StatelessWidget {
   }
 }
 
-/// the text size from which home's id line sits under the header buttons
-const kIdUnderScale = 1.3;
-
 class _HomeHead extends StatelessWidget {
   final DateTime now;
   final String haloId;
@@ -1054,13 +1051,12 @@ class _HomeHead extends StatelessWidget {
     required this.onSettings,
     required this.onSearch,
   });
-  // the three words and their label. the list beside a chat is narrower
-  // than a phone: there they take a line of their own under the buttons,
-  // at the phone's size
+  // the three words and their label, on a line of their own under the
+  // date and the buttons
   List<Widget> _name() => [
     const SizedBox(height: 8),
-    // one line, shrunk to fit: at large text the column beside the buttons
-    // is narrow and the label would break inside its words
+    // one line, shrunk to fit: at large text in a long language the label
+    // would break inside its words
     FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,
@@ -1068,7 +1064,7 @@ class _HomeHead extends StatelessWidget {
         l10n.homeYourKryfo,
         maxLines: 1,
         softWrap: false,
-        style: HaloType.mono(size: 9.5, color: HaloColors.text, letter: 0.14),
+        style: HaloType.mono(size: 12, color: HaloColors.text, letter: 0.1),
       ),
     ),
     const SizedBox(height: 3),
@@ -1091,78 +1087,99 @@ class _HomeHead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // at large text the column beside the buttons is too narrow for the
-    // id: it goes under them, as on a computer
-    final under =
-        onDesktop || MediaQuery.textScalerOf(context).scale(1) >= kIdUnderScale;
-    final row = Row(
+    final date = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // one line each, shrunk to fit rather than broken: a long
-              // weekday or month ("Donnerstag", "24. September") beside the
-              // buttons would split in the middle of the word
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  l10n.homeDateWeekday(weekday(now)),
-                  maxLines: 1,
-                  style: HaloType.serif(size: 26, weight: FontWeight.w400),
-                  // display type, capped: at 200% it goes one word per line
-                  // and pushes the whole list off screen
-                  textScaler: TextScaler.linear(
-                    MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
-                  ),
-                ),
-              ),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  dayMonthLong(now),
-                  maxLines: 1,
-                  style: HaloType.serif(
-                    size: 26,
-                    weight: FontWeight.w300,
-                    color: HaloColors.amberText,
-                    italic: true,
-                  ),
-                  textScaler: TextScaler.linear(
-                    MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
-                  ),
-                ),
-              ),
-              if (!under) ..._name(),
-            ],
+        // one line each, shrunk to fit rather than broken: a long
+        // weekday or month ("Donnerstag", "24. September") beside the
+        // buttons would split in the middle of the word
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.homeDateWeekday(weekday(now)),
+            maxLines: 1,
+            style: HaloType.serif(size: 26, weight: FontWeight.w400),
+            // display type, capped: at 200% it goes one word per line
+            // and pushes the whole list off screen
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
+            ),
           ),
         ),
-        // the rooms meet edge to edge: their margins make the gaps
-        // between the rounds
-        SearchDoor(onTap: onSearch),
-        _GearButton(onTap: onSettings),
-        // a linked device adds people through its phone, once the phone
-        // said it does that; before, they are added on the phone alone
-        ListenableBuilder(
-          listenable: phoneAdds,
-          builder: (_, _) =>
-              addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            dayMonthLong(now),
+            maxLines: 1,
+            style: HaloType.serif(
+              size: 26,
+              weight: FontWeight.w300,
+              color: HaloColors.amberText,
+              italic: true,
+            ),
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
+            ),
+          ),
         ),
-        const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
-        TorHalo(label: true),
       ],
     );
+    // the rooms meet edge to edge: their margins make the gaps between the
+    // rounds
+    final buttons = [
+      SearchDoor(onTap: onSearch),
+      _GearButton(onTap: onSettings),
+      // a linked device adds people through its phone, once the phone said
+      // it does that; before, they are added on the phone alone
+      ListenableBuilder(
+        listenable: phoneAdds,
+        builder: (_, _) =>
+            addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
+      ),
+    ];
+    // a computer: date, buttons and tor in one row. a phone: tor's state
+    // over the buttons, so the date beside them gets its full size
+    final Widget row = onDesktop
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: date),
+              ...buttons,
+              const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
+              TorHalo(label: true),
+            ],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: date),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  // in line with the last round's edge, not its room's
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: (kDoorBox - kDoorRound) / 2,
+                    ),
+                    child: TorHalo(label: true),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(mainAxisSize: MainAxisSize.min, children: buttons),
+                ],
+              ),
+            ],
+          );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
-      child: !under
-          ? row
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [row, ..._name()],
-            ),
+      // the words on their own line under it, full size: beside the
+      // buttons they shrank to a few points
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [row, ..._name()],
+      ),
     );
   }
 }

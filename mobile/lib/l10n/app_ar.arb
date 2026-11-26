@@ -3730,6 +3730,10 @@
   "pcUpdateRefused": "هذا التنزيل لم يطابق الإصدار الموقَّع، لذلك لم يُثبَّت شيء. احصل على Kryfo من صفحة التنزيل.",
   "pcUpdateNoFolder": "لا يستطيع Kryfo تحديث مجلده هنا. الإصدار الجديد موجود في صفحة التنزيل.",
   "pcUpdateCouldNotStart": "تعذّر بدء التحديث. حاول مرة أخرى بعد قليل.",
+  "findNameRow": "البحث بـ ‎@name",
+  "findNameRowLine": "ابحث عن شخص باسمه العام",
+  "findNameHint": "name",
+  "findNameShort": "اكتب 3 أحرف أو أرقام على الأقل",
   "shareKryfoOlder": "Kryfo للهواتف الأقدم",
   "sharePickFirst": "اختر الأول. إن لم يُثبَّت، جرّب الآخر.",
   "shareNameSize": "{name} · ⁨{size}⁩"
