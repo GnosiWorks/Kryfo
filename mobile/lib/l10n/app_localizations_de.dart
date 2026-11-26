@@ -13120,9 +13120,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cantStopShotsMod => 'Ein gerootetes oder verändertes Handy, oder eine Kopie von Kryfo, die so verändert wurde, dass sie die Sperre ignoriert.';
 
   @override
-  String get cantStopShotsCamera => 'Eine zweite Kamera, die auf den Bildschirm gerichtet ist.';
-
-  @override
   String get cantStopShotsDesk => 'Auf Linux-Computern lassen sich Screenshots nicht sperren. Unter Windows übernimmt das KI und Screenshots blockieren.';
 
   @override

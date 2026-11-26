@@ -3746,10 +3746,6 @@
   "@cantStopShotsMod": {
     "description": "needs-native-check"
   },
-  "cantStopShotsCamera": "화면을 향한 다른 카메라.",
-  "@cantStopShotsCamera": {
-    "description": "needs-native-check"
-  },
   "cantStopShotsDesk": "Linux 컴퓨터에서는 스크린샷을 막을 수 없어요. Windows에서는 AI와 스크린샷 막기가 막아 줘요.",
   "@cantStopShotsDesk": {
     "description": "needs-native-check"

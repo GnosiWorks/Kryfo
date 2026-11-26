@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "Il blocco degli screenshot in chat, gruppi e stanze",
   "cantStopShotsA11y": "Le app a cui hai permesso di leggere lo schermo (app di accessibilità) possono ancora leggere la chat.",
   "cantStopShotsMod": "Un telefono con root o modificato, o una copia di Kryfo cambiata per ignorare il blocco.",
-  "cantStopShotsCamera": "Una seconda fotocamera puntata sullo schermo.",
   "cantStopShotsDesk": "Sui computer Linux gli screenshot non si possono bloccare. Su Windows ci pensa Blocca IA e screenshot.",
   "cantStopAiHead": "Blocca IA e screenshot",
   "cantStopAiA11y": "Su Android da 8 a 13, le app a cui hai dato accesso allo schermo (accessibilità) possono ancora leggere Kryfo. Da Android 14, possono farlo solo i veri strumenti di accessibilità come TalkBack.",

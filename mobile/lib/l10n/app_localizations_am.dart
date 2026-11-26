@@ -13118,9 +13118,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cantStopShotsMod => 'ሩት የተደረገ ወይም የተቀየረ ስልክ፣ ወይም እገዳውን ችላ እንዲል የተቀየረ የKryfo ቅጂ።';
 
   @override
-  String get cantStopShotsCamera => 'ወደ ስክሪኑ የተመለከተ ሌላ ካሜራ።';
-
-  @override
   String get cantStopShotsDesk => 'በLinux ኮምፒውተሮች ላይ ስክሪንሾቶች ሊታገዱ አይችሉም። በWindows ላይ AIን እና ስክሪንሾቶችን አግድ ይሸፍነዋል።';
 
   @override

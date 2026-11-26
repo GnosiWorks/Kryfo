@@ -13118,9 +13118,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cantStopShotsMod => 'روٹ کیا گیا یا بدلا ہوا فون، یا Kryfo کی ایسی کاپی جسے روک کو نظرانداز کرنے کے لیے بدلا گیا ہو۔';
 
   @override
-  String get cantStopShotsCamera => 'اسکرین کی طرف کیا گیا کوئی دوسرا کیمرا۔';
-
-  @override
   String get cantStopShotsDesk => 'Linux کمپیوٹرز پر اسکرین شاٹ نہیں روکے جا سکتے۔ Windows پر AI اور اسکرین شاٹ روکیں یہ کام کرتا ہے۔';
 
   @override

@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "Sohbetlerde, gruplarda ve odalarda ekran görüntüsü engeli",
   "cantStopShotsA11y": "Ekranı okumasına izin verdiğin uygulamalar (erişilebilirlik uygulamaları) sohbeti yine de okuyabilir.",
   "cantStopShotsMod": "Root'lu ya da değiştirilmiş bir telefon veya engeli yok sayacak şekilde değiştirilmiş bir Kryfo kopyası.",
-  "cantStopShotsCamera": "Ekrana tutulan ikinci bir kamera.",
   "cantStopShotsDesk": "Linux bilgisayarlarda ekran görüntüsü engellenemez. Windows'ta bunu Yapay zekâyı ve ekran görüntüsünü engelle karşılar.",
   "cantStopAiHead": "Yapay zekâyı ve ekran görüntüsünü engelle",
   "cantStopAiA11y": "Android 8 ile 13 arasında, ekran erişimi verdiğin uygulamalar (erişilebilirlik) Kryfo'yu yine de okuyabilir. Android 14'ten itibaren bunu yalnızca TalkBack gibi gerçek erişilebilirlik araçları yapabilir.",

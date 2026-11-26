@@ -22714,12 +22714,6 @@ abstract class AppLocalizations {
   /// **'A rooted or modified phone, or a copy of Kryfo changed to ignore the block.'**
   String get cantStopShotsMod;
 
-  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.camera
-  ///
-  /// In en, this message translates to:
-  /// **'A second camera pointed at the screen.'**
-  String get cantStopShotsCamera;
-
   /// screens/cant_stop_screen.dart: the site's threat.cant.shots.desk
   ///
   /// In en, this message translates to:

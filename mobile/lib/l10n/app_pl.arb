@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "Blokada zrzutów ekranu w czatach, grupach i pokojach",
   "cantStopShotsA11y": "Aplikacje, którym pozwoliłeś czytać ekran (aplikacje ułatwień dostępu), nadal mogą czytać czat.",
   "cantStopShotsMod": "Zrootowany lub zmodyfikowany telefon albo kopia Kryfo zmieniona tak, żeby ignorowała blokadę.",
-  "cantStopShotsCamera": "Drugi aparat skierowany na ekran.",
   "cantStopShotsDesk": "Na komputerach z Linuksem zrzutów ekranu nie da się zablokować. Na Windowsie robi to Blokuj AI i zrzuty ekranu.",
   "cantStopAiHead": "Blokuj AI i zrzuty ekranu",
   "cantStopAiA11y": "Na Androidzie od 8 do 13 aplikacje, którym dałeś dostęp do ekranu (ułatwienia dostępu), nadal mogą czytać Kryfo. Od Androida 14 mogą to tylko prawdziwe narzędzia ułatwień dostępu, takie jak TalkBack.",

@@ -13106,9 +13106,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cantStopShotsMod => 'Root\'lu ya da değiştirilmiş bir telefon veya engeli yok sayacak şekilde değiştirilmiş bir Kryfo kopyası.';
 
   @override
-  String get cantStopShotsCamera => 'Ekrana tutulan ikinci bir kamera.';
-
-  @override
   String get cantStopShotsDesk => 'Linux bilgisayarlarda ekran görüntüsü engellenemez. Windows\'ta bunu Yapay zekâyı ve ekran görüntüsünü engelle karşılar.';
 
   @override

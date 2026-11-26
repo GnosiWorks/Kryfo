@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "Chặn chụp màn hình trong trò chuyện, nhóm và phòng",
   "cantStopShotsA11y": "Các ứng dụng bạn cho phép đọc màn hình (ứng dụng hỗ trợ tiếp cận) vẫn đọc được cuộc trò chuyện.",
   "cantStopShotsMod": "Một điện thoại đã root hoặc bị sửa đổi, hay một bản Kryfo bị sửa để bỏ qua việc chặn.",
-  "cantStopShotsCamera": "Một máy ảnh thứ hai chĩa vào màn hình.",
   "cantStopShotsDesk": "Trên máy tính Linux không thể chặn chụp màn hình. Trên Windows, Chặn AI và chụp màn hình lo việc này.",
   "cantStopAiHead": "Chặn AI và chụp màn hình",
   "cantStopAiA11y": "Trên Android 8 đến 13, các ứng dụng bạn cho quyền truy cập màn hình (hỗ trợ tiếp cận) vẫn đọc được Kryfo. Từ Android 14, chỉ những công cụ hỗ trợ tiếp cận thật như TalkBack mới đọc được.",

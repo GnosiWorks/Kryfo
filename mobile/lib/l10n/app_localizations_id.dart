@@ -13045,9 +13045,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get cantStopShotsMod => 'Ponsel yang di-root atau dimodifikasi, atau salinan Kryfo yang diubah untuk mengabaikan blokir.';
 
   @override
-  String get cantStopShotsCamera => 'Kamera kedua yang diarahkan ke layar.';
-
-  @override
   String get cantStopShotsDesk => 'Di komputer Linux tangkapan layar tidak bisa diblokir. Di Windows, Blokir AI dan tangkapan layar menanganinya.';
 
   @override

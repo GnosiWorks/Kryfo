@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "Screenshot-Sperre in Chats, Gruppen und Räumen",
   "cantStopShotsA11y": "Apps, denen du erlaubt hast, den Bildschirm zu lesen (Bedienungshilfen), können den Chat weiterhin lesen.",
   "cantStopShotsMod": "Ein gerootetes oder verändertes Handy, oder eine Kopie von Kryfo, die so verändert wurde, dass sie die Sperre ignoriert.",
-  "cantStopShotsCamera": "Eine zweite Kamera, die auf den Bildschirm gerichtet ist.",
   "cantStopShotsDesk": "Auf Linux-Computern lassen sich Screenshots nicht sperren. Unter Windows übernimmt das KI und Screenshots blockieren.",
   "cantStopAiHead": "KI und Screenshots blockieren",
   "cantStopAiA11y": "Unter Android 8 bis 13 können Apps, denen du Bildschirmzugriff gegeben hast (Bedienungshilfen), Kryfo weiterhin lesen. Ab Android 14 können das nur echte Bedienungshilfen wie TalkBack.",

@@ -36,7 +36,6 @@ const _keys = [
   'cantStopShotsHead',
   'cantStopShotsA11y',
   'cantStopShotsMod',
-  'cantStopShotsCamera',
   'cantStopShotsDesk',
   'cantStopAiHead',
   'cantStopAiA11y',
@@ -147,10 +146,8 @@ void main() {
           expect(a[k], isNot(contains('kryfo ')), reason: '$l $k');
         }
       }
-      expect(
-        en['cantStopShotsCamera'],
-        'A second camera pointed at the screen.',
-      );
+      // the screen-photo line is the site's alone
+      expect(en.containsKey('cantStopShotsCamera'), isFalse);
       expect(
         en['cantStopAiHead'],
         en['settingsBlockAi'] ?? 'Block AI and screenshots',

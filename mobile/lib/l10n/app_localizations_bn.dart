@@ -13118,9 +13118,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cantStopShotsMod => 'রুট করা বা বদলানো ফোন, অথবা আটকানো উপেক্ষা করতে বদলানো Kryfo-র কপি।';
 
   @override
-  String get cantStopShotsCamera => 'স্ক্রিনের দিকে তাক করা আরেকটি ক্যামেরা।';
-
-  @override
   String get cantStopShotsDesk => 'Linux কম্পিউটারে স্ক্রিনশট আটকানো যায় না। Windows-এ AI ও স্ক্রিনশট আটকান এটা সামলায়।';
 
   @override

@@ -36,12 +36,7 @@ class CantStopScreen extends StatelessWidget {
       (
         Icons.screenshot_outlined,
         l10n.cantStopShotsHead,
-        [
-          l10n.cantStopShotsA11y,
-          l10n.cantStopShotsMod,
-          l10n.cantStopShotsCamera,
-          l10n.cantStopShotsDesk,
-        ],
+        [l10n.cantStopShotsA11y, l10n.cantStopShotsMod, l10n.cantStopShotsDesk],
       ),
       if (blockAi)
         (

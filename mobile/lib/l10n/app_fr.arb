@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "Le blocage des captures dans les discussions, groupes et salons",
   "cantStopShotsA11y": "Les applis que vous avez autorisées à lire l’écran (applis d’accessibilité) peuvent toujours lire la discussion.",
   "cantStopShotsMod": "Un téléphone rooté ou modifié, ou une copie de Kryfo modifiée pour ignorer le blocage.",
-  "cantStopShotsCamera": "Un second appareil photo pointé vers l’écran.",
   "cantStopShotsDesk": "Sur les ordinateurs Linux, les captures ne peuvent pas être bloquées. Sous Windows, Bloquer l’IA et les captures s’en charge.",
   "cantStopAiHead": "Bloquer l’IA et les captures",
   "cantStopAiA11y": "Sous Android 8 à 13, les applis à qui vous avez donné accès à l’écran (accessibilité) peuvent toujours lire Kryfo. À partir d’Android 14, seuls de vrais outils d’accessibilité comme TalkBack le peuvent.",

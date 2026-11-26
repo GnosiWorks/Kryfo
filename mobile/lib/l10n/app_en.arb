@@ -17662,10 +17662,6 @@
   "@cantStopShotsMod": {
     "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.mod"
   },
-  "cantStopShotsCamera": "A second camera pointed at the screen.",
-  "@cantStopShotsCamera": {
-    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.camera"
-  },
   "cantStopShotsDesk": "On Linux computers screenshots can't be blocked. On Windows, Block AI and screenshots covers it.",
   "@cantStopShotsDesk": {
     "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.desk"

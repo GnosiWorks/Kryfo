@@ -3746,10 +3746,6 @@
   "@cantStopShotsMod": {
     "description": "needs-native-check"
   },
-  "cantStopShotsCamera": "画面に向けられた別のカメラ。",
-  "@cantStopShotsCamera": {
-    "description": "needs-native-check"
-  },
   "cantStopShotsDesk": "Linux のパソコンではスクリーンショットをブロックできません。Windows では「AIとスクリーンショットをブロック」で防げます。",
   "@cantStopShotsDesk": {
     "description": "needs-native-check"

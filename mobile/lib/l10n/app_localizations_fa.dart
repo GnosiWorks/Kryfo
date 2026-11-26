@@ -13100,9 +13100,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cantStopShotsMod => 'گوشی روت‌شده یا دست‌کاری‌شده، یا نسخه‌ای از Kryfo که طوری تغییر داده شده که جلوگیری را نادیده بگیرد.';
 
   @override
-  String get cantStopShotsCamera => 'دوربین دومی که رو به صفحه گرفته شده.';
-
-  @override
   String get cantStopShotsDesk => 'روی رایانه‌های لینوکس نمی‌شود جلوی اسکرین‌شات را گرفت. روی ویندوز، «جلوگیری از هوش مصنوعی و اسکرین‌شات» این کار را می‌کند.';
 
   @override

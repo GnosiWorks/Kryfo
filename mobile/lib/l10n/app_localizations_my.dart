@@ -13055,9 +13055,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cantStopShotsMod => 'root လုပ်ထားသော သို့မဟုတ် ပြင်ဆင်ထားသော ဖုန်း၊ သို့မဟုတ် ပိတ်ခြင်းကို လျစ်လျူရှုရန် ပြင်ထားသော Kryfo မိတ္တူ။';
 
   @override
-  String get cantStopShotsCamera => 'စခရင်ကို ချိန်ထားသော နောက်ထပ်ကင်မရာတစ်လုံး။';
-
-  @override
   String get cantStopShotsDesk => 'Linux ကွန်ပျူတာများတွင် စခရင်ရှော့ကို ပိတ်၍ မရပါ။ Windows တွင် AI နှင့် စခရင်ရှော့ ပိတ်ရန် က ကာကွယ်ပေးပါသည်။';
 
   @override

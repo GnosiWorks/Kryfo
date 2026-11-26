@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "聊天、群組和房間裡的截圖禁止",
   "cantStopShotsA11y": "你允許讀取螢幕的應用程式（無障礙應用程式）仍能讀取聊天內容。",
   "cantStopShotsMod": "已 root 或被改動的手機，或被改成無視禁止的 Kryfo 副本。",
-  "cantStopShotsCamera": "對著螢幕的另一台相機。",
   "cantStopShotsDesk": "在 Linux 電腦上無法禁止截圖。在 Windows 上，由「阻擋 AI 和截圖」負責。",
   "cantStopAiHead": "阻擋 AI 和截圖",
   "cantStopAiA11y": "在 Android 8 到 13 上，你給了螢幕存取權限的應用程式（無障礙）仍能讀取 Kryfo。從 Android 14 起，只有 TalkBack 這類真正的無障礙工具可以。",

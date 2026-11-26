@@ -13383,9 +13383,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cantStopShotsMod => 'هاتف مُروَّت أو معدَّل، أو نسخة من Kryfo عُدِّلت لتتجاهل المنع.';
 
   @override
-  String get cantStopShotsCamera => 'كاميرا ثانية موجّهة إلى الشاشة.';
-
-  @override
   String get cantStopShotsDesk => 'على حواسيب Linux لا يمكن منع لقطات الشاشة. على Windows يتولّى ذلك «منع الذكاء الاصطناعي ولقطات الشاشة».';
 
   @override

@@ -13260,9 +13260,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cantStopShotsMod => 'Телефон с root или изменённой системой, или копия Kryfo, изменённая так, чтобы не соблюдать запрет.';
 
   @override
-  String get cantStopShotsCamera => 'Вторая камера, направленная на экран.';
-
-  @override
   String get cantStopShotsDesk => 'На компьютерах с Linux скриншоты запретить нельзя. На Windows это делает «Запретить ИИ и скриншоты».';
 
   @override

@@ -3746,10 +3746,6 @@
   "@cantStopShotsMod": {
     "description": "needs-native-check"
   },
-  "cantStopShotsCamera": "စခရင်ကို ချိန်ထားသော နောက်ထပ်ကင်မရာတစ်လုံး။",
-  "@cantStopShotsCamera": {
-    "description": "needs-native-check"
-  },
   "cantStopShotsDesk": "Linux ကွန်ပျူတာများတွင် စခရင်ရှော့ကို ပိတ်၍ မရပါ။ Windows တွင် AI နှင့် စခရင်ရှော့ ပိတ်ရန် က ကာကွယ်ပေးပါသည်။",
   "@cantStopShotsDesk": {
     "description": "needs-native-check"

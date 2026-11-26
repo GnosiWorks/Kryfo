@@ -3734,7 +3734,6 @@
   "cantStopShotsHead": "Blokir tangkapan layar di obrolan, grup, dan ruang",
   "cantStopShotsA11y": "Aplikasi yang kamu izinkan membaca layar (aplikasi aksesibilitas) tetap bisa membaca obrolan.",
   "cantStopShotsMod": "Ponsel yang di-root atau dimodifikasi, atau salinan Kryfo yang diubah untuk mengabaikan blokir.",
-  "cantStopShotsCamera": "Kamera kedua yang diarahkan ke layar.",
   "cantStopShotsDesk": "Di komputer Linux tangkapan layar tidak bisa diblokir. Di Windows, Blokir AI dan tangkapan layar menanganinya.",
   "cantStopAiHead": "Blokir AI dan tangkapan layar",
   "cantStopAiA11y": "Di Android 8 sampai 13, aplikasi yang kamu beri akses layar (aksesibilitas) tetap bisa membaca Kryfo. Mulai Android 14, hanya alat aksesibilitas sungguhan seperti TalkBack yang bisa.",

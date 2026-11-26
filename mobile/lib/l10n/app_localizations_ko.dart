@@ -13049,9 +13049,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cantStopShotsMod => '루팅되거나 변경된 휴대폰, 또는 차단을 무시하도록 변경된 Kryfo.';
 
   @override
-  String get cantStopShotsCamera => '화면을 향한 다른 카메라.';
-
-  @override
   String get cantStopShotsDesk => 'Linux 컴퓨터에서는 스크린샷을 막을 수 없어요. Windows에서는 AI와 스크린샷 막기가 막아 줘요.';
 
   @override

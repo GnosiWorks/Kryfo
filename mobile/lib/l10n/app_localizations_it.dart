@@ -13122,9 +13122,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cantStopShotsMod => 'Un telefono con root o modificato, o una copia di Kryfo cambiata per ignorare il blocco.';
 
   @override
-  String get cantStopShotsCamera => 'Una seconda fotocamera puntata sullo schermo.';
-
-  @override
   String get cantStopShotsDesk => 'Sui computer Linux gli screenshot non si possono bloccare. Su Windows ci pensa Blocca IA e screenshot.';
 
   @override

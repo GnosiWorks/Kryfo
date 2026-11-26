@@ -13045,9 +13045,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cantStopShotsMod => '已 root 或被改动的手机，或被改成无视禁止的 Kryfo 副本。';
 
   @override
-  String get cantStopShotsCamera => '对着屏幕的另一台相机。';
-
-  @override
   String get cantStopShotsDesk => '在 Linux 电脑上无法禁止截屏。在 Windows 上，由“阻止 AI 和截屏”负责。';
 
   @override
@@ -26020,9 +26017,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cantStopShotsMod => '已 root 或被改動的手機，或被改成無視禁止的 Kryfo 副本。';
-
-  @override
-  String get cantStopShotsCamera => '對著螢幕的另一台相機。';
 
   @override
   String get cantStopShotsDesk => '在 Linux 電腦上無法禁止截圖。在 Windows 上，由「阻擋 AI 和截圖」負責。';

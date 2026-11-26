@@ -13257,9 +13257,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cantStopShotsMod => 'Телефон з root або зміненою системою, чи копія Kryfo, змінена так, щоб не зважати на блокування.';
 
   @override
-  String get cantStopShotsCamera => 'Друга камера, наведена на екран.';
-
-  @override
   String get cantStopShotsDesk => 'На комп’ютерах з Linux знімки екрана заблокувати не можна. На Windows це робить «Блокувати ШІ і знімки екрана».';
 
   @override

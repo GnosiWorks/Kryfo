@@ -13045,9 +13045,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cantStopShotsMod => 'Một điện thoại đã root hoặc bị sửa đổi, hay một bản Kryfo bị sửa để bỏ qua việc chặn.';
 
   @override
-  String get cantStopShotsCamera => 'Một máy ảnh thứ hai chĩa vào màn hình.';
-
-  @override
   String get cantStopShotsDesk => 'Trên máy tính Linux không thể chặn chụp màn hình. Trên Windows, Chặn AI và chụp màn hình lo việc này.';
 
   @override

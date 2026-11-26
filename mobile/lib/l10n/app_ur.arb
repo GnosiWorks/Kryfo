@@ -3746,10 +3746,6 @@
   "@cantStopShotsMod": {
     "description": "needs-native-check"
   },
-  "cantStopShotsCamera": "اسکرین کی طرف کیا گیا کوئی دوسرا کیمرا۔",
-  "@cantStopShotsCamera": {
-    "description": "needs-native-check"
-  },
   "cantStopShotsDesk": "Linux کمپیوٹرز پر اسکرین شاٹ نہیں روکے جا سکتے۔ Windows پر AI اور اسکرین شاٹ روکیں یہ کام کرتا ہے۔",
   "@cantStopShotsDesk": {
     "description": "needs-native-check"

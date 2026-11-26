@@ -13298,9 +13298,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cantStopShotsMod => 'Zrootowany lub zmodyfikowany telefon albo kopia Kryfo zmieniona tak, żeby ignorowała blokadę.';
 
   @override
-  String get cantStopShotsCamera => 'Drugi aparat skierowany na ekran.';
-
-  @override
   String get cantStopShotsDesk => 'Na komputerach z Linuksem zrzutów ekranu nie da się zablokować. Na Windowsie robi to Blokuj AI i zrzuty ekranu.';
 
   @override

@@ -3746,10 +3746,6 @@
   "@cantStopShotsMod": {
     "description": "needs-native-check"
   },
-  "cantStopShotsCamera": "স্ক্রিনের দিকে তাক করা আরেকটি ক্যামেরা।",
-  "@cantStopShotsCamera": {
-    "description": "needs-native-check"
-  },
   "cantStopShotsDesk": "Linux কম্পিউটারে স্ক্রিনশট আটকানো যায় না। Windows-এ AI ও স্ক্রিনশট আটকান এটা সামলায়।",
   "@cantStopShotsDesk": {
     "description": "needs-native-check"
