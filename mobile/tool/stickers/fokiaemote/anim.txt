@@ -13,26 +13,28 @@ pivot shoulder_l 168,300
 pivot shoulder_r 344,300
 
 sticker 48 shoulder loop=2400 emoji=😏 since=1
-  # two pats on the friend's shoulder, a smug brow waggle at the viewer,
-  # then a slow smug blink while the friend glances out too
-  node main   root           pivot=170,494
+  # a close-up: the big one squeezes the small friend by the shoulders and
+  # leans in, smug at the viewer: a brow waggle, the grin widens, a slow
+  # smug blink. the friend sweats and glances up at him
+  node main   root           pivot=190,560
+  node pal    f_seal         pivot=400,520
   node arm    flipper_right  @344,300  pivot=shoulder_r
-  node pal    f_seal         pivot=344,482
-  node brow   brows[0]       pivot=225,128
-  node grin   mouth[2:4]     pivot=262,266
+  node brow   brows[0]       pivot=224,124
+  node grin   mouth[2:5]     pivot=260,270
   node look0  f_eyes[1]
   node look1  f_eyes[4]
-  rot   arm   0:0 60:0 170:-15 290:0:in 400:-15:out 520:0:in !
-  y     main  0:0 60:0 170:-7 290:0:in 400:-7:out 520:0:in
-  y     pal   0:0 290:0 350:8:out 450:0 520:0 580:8:out 700:0
-  sy    pal   0:1 290:1 350:0.92:out 450:1 520:1 580:0.92:out 700:1
-  rot   head  0:0 700:0 1000:3 1700:0  pivot=neck
-  y     brow  0:0 800:0 900:-13:out 1000:0 1100:-13:out 1220:0 !
-  scale grin  0:1 800:1 950:1.14 1250:1
-  x     look0 0:0 1300:0 1450:12 2050:12 2200:0
-  x     look1 0:0 1300:0 1450:12 2050:12 2200:0
-  tuft 1000
-  blink 1750 slow
+  rot   arm   0:0 150:0 330:-6:out 1000:-6 1250:0
+  y     pal   0:0 150:0 330:5:out 1000:5 1250:0
+  rot   main  0:0 150:0 330:-0.6:out 1000:-0.6 1250:0
+  rot   head  0:0 150:0 330:-2:out 1000:-2 1250:0  pivot=neck
+  y     brow  0:0 450:0 550:-14:out 650:0 750:-14:out 870:0 !
+  scale grin  0:1 450:1 600:1.12 1000:1
+  drop  f_sweat 16 300 1100 back=300 !
+  x     look0 0:0 1300:0 1420:6 1900:6 2050:0
+  x     look1 0:0 1300:0 1420:6 1900:6 2050:0
+  y     look0 0:0 1300:0 1420:-4 1900:-4 2050:0
+  y     look1 0:0 1300:0 1420:-4 1900:-4 2050:0
+  blink 1600 slow
 
 sticker 49 blink loop=2600 emoji=😑 since=1
   # a double-take: two blinks, the head jerks back, brows up, eyes pop
@@ -88,3 +90,53 @@ sticker 51 no-yes loop=2400 emoji=🙅 since=1
   pulse w1    1.2 1350 1600
   pulse w2    1.2 1450 1700
   twinkle yes 1650 !
+
+
+sticker 52 chomp loop=2000 emoji=😤 since=1
+  # gnaws at the fish in a rage: the head saws side to side, the jaw
+  # chomps, the paws yank the other way, the vein throbs, sweat flies
+  node whole  root           pivot=256,560
+  node jaw    lower          pivot=256,322
+  node pawl   flipper_left   @168,300  pivot=shoulder_l
+  node pawr   flipper_right  @344,300  pivot=shoulder_r
+  shiver head  4 250 0 2000 !  pivot=neck
+  shiver pawl  5 250 0 2000
+  shiver pawr  5 250 0 2000
+  shiver whole 2 500 0 2000 prop=x
+  shiver jaw  3 125 0 2000 prop=y
+  pulse vein  1.3 0 400 ease=sine !
+  pulse vein  1.3 1000 1400 !
+  drop  sweat 18 200 900 back=300 !
+
+sticker 53 disappointed loop=3000 emoji=😞 since=1
+  # let down, slowly: a long sigh sinks the head, the eyes roll further up,
+  # the tears well and run, the flippers press in
+  node pawl   flipper_left   @168,300  pivot=shoulder_l
+  node pawr   flipper_right  @344,300  pivot=shoulder_r
+  y     head  0:0 1500:7 3000:0  pivot=neck
+  rot   head  0:0 1500:-1.5 3000:0  pivot=neck
+  y     pawl  0:0 1500:6 3000:0
+  y     pawr  0:0 1500:6 3000:0
+  rot   pawl  0:0 1500:-2 3000:0
+  rot   pawr  0:0 1500:2 3000:0
+  look  400 0,-4 700
+  look  2100 0,0 700
+  pulse pools 1.08 300 1500
+  drop  tears 14 600 2200 back=500 !
+  breathe 1.015 pivot=256,560
+
+sticker 54 big-laugh loop=2000 emoji=🤣 since=1
+  # ha! ha! ha! ha!: bounces on every ha, the mouth snaps wider, the belly
+  # jiggles, the flippers flap, tears of joy shake
+  node whole  root           pivot=256,488
+  node belly  body[1][5]     pivot=256,358
+  node gape   mouth[2:6]     pivot=256,300
+  node flapl  flipper_left   @168,300  pivot=shoulder_l
+  node flapr  flipper_right  @344,300  pivot=shoulder_r
+  y     whole 0:0 120:-12:sine 250:0:sinein 370:-12:sineout 500:0:sinein 620:-12:sineout 750:0:sinein 870:-12:sineout 1000:0:sinein 1120:-12:sineout 1250:0:sinein 1370:-12:sineout 1500:0:sinein 1620:-12:sineout 1750:0:sinein 1870:-12:sineout 2000:0:sine !
+  sy    gape  0:1 120:1.14:sine 250:1:sinein 370:1.14:sineout 500:1:sinein 620:1.14:sineout 750:1:sinein 870:1.14:sineout 1000:1:sinein 1120:1.14:sineout 1250:1:sinein 1370:1.14:sineout 1500:1:sinein 1620:1.14:sineout 1750:1:sinein 1870:1.14:sineout 2000:1:sine
+  sx    belly 0:1 125:1.06:sine 250:1:sinein 375:1.06:sineout 500:1:sinein 625:1.06:sineout 750:1:sinein 875:1.06:sineout 1000:1:sinein 1125:1.06:sineout 1250:1:sinein 1375:1.06:sineout 1500:1:sinein 1625:1.06:sineout 1750:1:sinein 1875:1.06:sineout 2000:1:sine
+  shiver flapl 12 250 0 2000
+  shiver flapr 12 250 0 2000
+  shiver head  4 500 0 2000 !  pivot=neck
+  shiver joy   3 250 0 2000 prop=y
