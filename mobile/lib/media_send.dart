@@ -293,6 +293,14 @@ Future<String> _sendChunkedMediaInner({
   if (total > 1 && only == null && await appState.dropsFor(peerId)) {
     final bytes = await File(path).length();
     if (dropFits(bytes)) {
+      // past the slices only the files service carries it: off the private
+      // route tor may be asleep or still starting, and it is waited for,
+      // never refused. a smaller one falls back to slices at once
+      if (bytes > kOldFileBytes && !await appState.filesLaneUp(msgUid)) {
+        return mediaCancelled.contains(msgUid)
+            ? 'cancelled'
+            : 'error: drop tor';
+      }
       mediaProgressStart(
         msgUid,
         chatKey: progressKey,

@@ -3174,16 +3174,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // a photo cleaned of what the gallery's re-encode copied across and
   // written under its own uid: nothing shows or leaves yet
   Future<_GReady?> _readyGroupPhoto(Uint8List raw, {String? uid}) async {
-    // a gif from the gallery goes as one, animated, under the gif picker's
-    // own cap: it is never drawn again, so its size is what goes
-    if (pictureKind(raw) == PictureKind.gif && raw.length > kGifMostBytes) {
-      if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
-      return null;
-    }
     // a jpeg, png or gif as it is; any other kind drawn again as a jpeg
     final bytes = await photoLaneBytes(raw);
     if (bytes == null) {
       if (mounted) showHaloToast(context, l10n.cameraCouldNotStripThat);
+      return null;
+    }
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(bytes) == PictureKind.gif && bytes.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
       return null;
     }
     // ended while it was picked: nothing is written

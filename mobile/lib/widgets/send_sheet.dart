@@ -515,8 +515,8 @@ class SendSheetState extends State<SendSheet> {
       }
       // the picker gave nothing on the gallery tab: the line with its way
       // out shows (android only, where the gallery app can be opened)
-      if (tab == SendTab.gallery && !phone) {
-        setState(() => _noneCame = got.isEmpty);
+      if (tab == SendTab.gallery) {
+        setState(() => _noneCame = !phone && got.isEmpty);
       }
       if (got.isEmpty) return;
       HapticFeedback.selectionClick();
@@ -643,7 +643,7 @@ class SendSheetState extends State<SendSheet> {
         ((_tab == SendTab.gallery && widget.shortcuts.isNotEmpty
                     ? 330.0
                     : 250.0) +
-                (_tab == SendTab.gallery && _noneCame ? 96.0 : 0.0)) *
+                (_tab == SendTab.gallery && _noneCame ? 140.0 : 0.0)) *
             mq.textScaler.scale(10) /
             10 +
         mq.padding.bottom;

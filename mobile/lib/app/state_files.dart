@@ -176,8 +176,6 @@ extension AppStateFiles on AppState {
     required String uid,
     required List<String> members,
     bool progress = true,
-    // the message the bubble shows, when [uid] is one part of it
-    String? owner,
   }) async {
     // in memory only: a count on disk would say what this container sent,
     // and a restart that starts the day over binds an honest app as well
@@ -190,16 +188,6 @@ extension AppStateFiles on AppState {
       return (null, 'error: read');
     }
     if (!dropDayFits(day, size)) return (null, 'error: limit');
-    // past the slices only the files service carries it: tor is waited
-    // for. a smaller one falls back to slices at once (dropFallsBack)
-    if (size > kOldFileBytes && !await filesLaneUp(owner ?? uid)) {
-      return (
-        null,
-        mediaCancelled.contains(owner ?? uid)
-            ? 'error: cancelled'
-            : 'error: tor',
-      );
-    }
     final key = 's:$uid';
     final watch = Timer.periodic(const Duration(milliseconds: 400), (_) {
       if (mediaCancelled.contains(uid)) engine.fileCancel(key);
@@ -1378,7 +1366,6 @@ extension AppStateFiles on AppState {
             uid: '$uid-p$n',
             members: [peer],
             progress: false,
-            owner: uid,
           );
         } finally {
           watch.cancel();

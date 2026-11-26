@@ -38,6 +38,8 @@ const androidChannels = [
   'kryfo/video',
   // the pdf viewer is android's renderer; a computer opens pdfs outside
   'kryfo/pdf',
+  // a video is made smaller by android's codecs; a computer sends it whole
+  'kryfo/shrink',
   'kryfo/transfers',
   // android's back swipe; a computer has none
   'kryfo/back',

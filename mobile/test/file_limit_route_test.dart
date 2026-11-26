@@ -100,7 +100,13 @@ void main() {
       () async {
         final src = File('lib/app/state_files.dart').readAsStringSync();
         expect(src, contains('fileLimit(drops: await dropsFor(peer))'));
-        expect(src, contains('size > kOldFileBytes && !await filesLaneUp('));
+        final send = File('lib/media_send.dart').readAsStringSync();
+        expect(
+          send,
+          contains('bytes > kOldFileBytes && !await appState.filesLaneUp('),
+        );
+        final group = File('lib/app/state_groups.dart').readAsStringSync();
+        expect(group, contains('!await filesLaneUp(msgUid)'));
       },
     );
   });

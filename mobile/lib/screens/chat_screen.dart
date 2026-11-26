@@ -5744,16 +5744,16 @@ class _ChatScreenState extends State<ChatScreen>
   // a photo made ready the same way: cleaned of what the gallery's
   // re-encode copied across, and written under its own uid
   Future<_Ready?> _readyPhoto(Uint8List raw, {String? uid}) async {
-    // a gif from the gallery goes as one, animated, under the gif picker's
-    // own cap: it is never drawn again, so its size is what goes
-    if (pictureKind(raw) == PictureKind.gif && raw.length > kGifMostBytes) {
-      if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
-      return null;
-    }
     // a jpeg, png or gif as it is; any other kind drawn again as a jpeg
     final bytes = await photoLaneBytes(raw);
     if (bytes == null) {
       if (mounted) showHaloToast(context, l10n.cameraCouldNotStripThat);
+      return null;
+    }
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(bytes) == PictureKind.gif && bytes.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
       return null;
     }
     // the chat went while it was cleaned: nothing is written
