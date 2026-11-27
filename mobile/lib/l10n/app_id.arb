@@ -546,7 +546,7 @@
   "chatIntroduceTo": "Perkenalkan ke...",
   "chatAcceptThemFirst": "Terima dia dulu",
   "chatMessageRequest": "Permintaan pesan",
-  "chatTheyNeedToAccept": "Dia perlu menerima dulu sebelum kalian bisa lanjut mengobrol.",
+  "chatSeesInRequests": "Dia melihatnya di permintaan dan bisa menerimanya.",
   "chatWaitingForThemTo": "Menunggu dia menerima permintaanmu",
   "chatWaitsToSend": "Menunggu dikirim",
   "chatTheyMayNotKnow": "Dia mungkin belum tahu kamu sudah menerima",

@@ -546,7 +546,7 @@
   "chatIntroduceTo": "介紹給…",
   "chatAcceptThemFirst": "請先接受對方",
   "chatMessageRequest": "訊息請求",
-  "chatTheyNeedToAccept": "對方需要先接受，你們才能繼續聊天。",
+  "chatSeesInRequests": "對方會在請求中看到，並可以接受。",
   "chatWaitingForThemTo": "正在等對方接受你的請求",
   "chatWaitsToSend": "等待傳送",
   "chatTheyMayNotKnow": "對方可能還不知道你已接受",

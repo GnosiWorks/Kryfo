@@ -1572,7 +1572,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatMessageRequest => '消息请求';
 
   @override
-  String get chatTheyNeedToAccept => '对方接受之后，你们才能继续聊。';
+  String get chatSeesInRequests => '对方会在请求里看到，并可以接受。';
 
   @override
   String get chatWaitingForThemTo => '正在等待对方接受你的请求';
@@ -14775,7 +14775,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatMessageRequest => '訊息請求';
 
   @override
-  String get chatTheyNeedToAccept => '對方需要先接受，你們才能繼續聊天。';
+  String get chatSeesInRequests => '對方會在請求中看到，並可以接受。';
 
   @override
   String get chatWaitingForThemTo => '正在等對方接受你的請求';

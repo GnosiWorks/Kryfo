@@ -1617,7 +1617,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatMessageRequest => 'Запрос на переписку';
 
   @override
-  String get chatTheyNeedToAccept => 'Собеседник должен принять запрос, чтобы вы могли продолжить общение.';
+  String get chatSeesInRequests => 'Собеседник увидит его в запросах и сможет принять.';
 
   @override
   String get chatWaitingForThemTo => 'Ждём, когда собеседник примет твой запрос';

@@ -1572,7 +1572,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatMessageRequest => '메시지 요청';
 
   @override
-  String get chatTheyNeedToAccept => '계속 채팅하려면 상대가 수락해야 해요.';
+  String get chatSeesInRequests => '상대의 요청함에 표시되고, 거기서 수락할 수 있어요.';
 
   @override
   String get chatWaitingForThemTo => '상대가 요청을 수락하기를 기다리는 중';

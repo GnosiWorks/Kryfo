@@ -1572,7 +1572,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatMessageRequest => 'မက်ဆေ့ချ် တောင်းဆိုချက်';
 
   @override
-  String get chatTheyNeedToAccept => 'ဆက်ချတ်ရန် သူတို့ လက်ခံရန် လိုသည်။';
+  String get chatSeesInRequests => 'သူတို့၏ တောင်းဆိုချက်များတွင် မြင်ရပြီး လက်ခံနိုင်သည်။';
 
   @override
   String get chatWaitingForThemTo => 'သင့်တောင်းဆိုချက်ကို သူတို့ လက်ခံရန် စောင့်နေသည်';

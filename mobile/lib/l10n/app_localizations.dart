@@ -2734,11 +2734,11 @@ abstract class AppLocalizations {
   /// **'Message request'**
   String get chatMessageRequest;
 
-  /// screens/chat_screen.dart
+  /// screens/chat_screen.dart: the line under "Message request" at the top of a chat to someone who has not accepted yet: the message reaches their requests, where they can accept. shown on one line when the room is short, so keep it short
   ///
   /// In en, this message translates to:
-  /// **'They need to accept before you can keep chatting.'**
-  String get chatTheyNeedToAccept;
+  /// **'They see it in their requests and can accept.'**
+  String get chatSeesInRequests;
 
   /// screens/chat_screen.dart
   ///

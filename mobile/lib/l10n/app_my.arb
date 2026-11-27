@@ -433,7 +433,7 @@
   "chatIntroduceTo": "မိတ်ဆက်ပေးရန်...",
   "chatAcceptThemFirst": "ပထမဦးစွာ သူတို့ကို လက်ခံပါ",
   "chatMessageRequest": "မက်ဆေ့ချ် တောင်းဆိုချက်",
-  "chatTheyNeedToAccept": "ဆက်ချတ်ရန် သူတို့ လက်ခံရန် လိုသည်။",
+  "chatSeesInRequests": "သူတို့၏ တောင်းဆိုချက်များတွင် မြင်ရပြီး လက်ခံနိုင်သည်။",
   "chatWaitingForThemTo": "သင့်တောင်းဆိုချက်ကို သူတို့ လက်ခံရန် စောင့်နေသည်",
   "chatWaitsToSend": "ပို့ရန် စောင့်နေသည်",
   "chatTheyMayNotKnow": "သင် လက်ခံပြီးကြောင်း သူတို့ မသိသေး ဖြစ်နိုင်သည်",

@@ -1588,7 +1588,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatMessageRequest => 'Mesaj isteği';
 
   @override
-  String get chatTheyNeedToAccept => 'Sohbete devam edebilmen için önce onun kabul etmesi gerekiyor.';
+  String get chatSeesInRequests => 'İsteklerinde görecek ve kabul edebilecek.';
 
   @override
   String get chatWaitingForThemTo => 'İsteğini kabul etmesi bekleniyor';

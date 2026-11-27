@@ -1587,7 +1587,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatMessageRequest => 'የመልእክት ጥያቄ';
 
   @override
-  String get chatTheyNeedToAccept => 'ውይይቱን ለመቀጠል መቀበል አለባቸው።';
+  String get chatSeesInRequests => 'በጥያቄዎቻቸው ውስጥ ያዩታል፣ እዚያም መቀበል ይችላሉ።';
 
   @override
   String get chatWaitingForThemTo => 'ጥያቄዎን እንዲቀበሉ በመጠበቅ ላይ';

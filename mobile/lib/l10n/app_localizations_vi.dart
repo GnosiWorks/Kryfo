@@ -1572,7 +1572,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatMessageRequest => 'Yêu cầu nhắn tin';
 
   @override
-  String get chatTheyNeedToAccept => 'Họ cần chấp nhận thì bạn mới trò chuyện tiếp được.';
+  String get chatSeesInRequests => 'Họ sẽ thấy trong mục yêu cầu và có thể chấp nhận.';
 
   @override
   String get chatWaitingForThemTo => 'Đang chờ họ chấp nhận yêu cầu của bạn';

@@ -1572,7 +1572,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatMessageRequest => 'メッセージリクエスト';
 
   @override
-  String get chatTheyNeedToAccept => 'チャットを続けるには、相手の承認が必要です。';
+  String get chatSeesInRequests => '相手のリクエストに届き、そこで承認できます。';
 
   @override
   String get chatWaitingForThemTo => '相手がリクエストを承認するのを待っています';

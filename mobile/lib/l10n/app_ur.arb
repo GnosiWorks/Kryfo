@@ -433,7 +433,7 @@
   "chatIntroduceTo": "تعارف کروائیں...",
   "chatAcceptThemFirst": "پہلے انہیں قبول کریں",
   "chatMessageRequest": "پیغام کی درخواست",
-  "chatTheyNeedToAccept": "چیٹ جاری رکھنے سے پہلے انہیں قبول کرنا ہوگا۔",
+  "chatSeesInRequests": "وہ اسے اپنی درخواستوں میں دیکھیں گے اور قبول کر سکتے ہیں۔",
   "chatWaitingForThemTo": "آپ کی درخواست قبول ہونے کا انتظار",
   "chatWaitsToSend": "بھیجنے کا انتظار",
   "chatTheyMayNotKnow": "شاید انہیں معلوم نہیں کہ آپ نے قبول کر لیا ہے",
