@@ -20,6 +20,7 @@ import '../../lock_state.dart' show lockState;
 import '../../engine_strings.dart' show engineTake;
 import '../../native_libs.dart' show haloLibrary;
 import '../share_api.dart' show shareServer, stopDeskSharing;
+import '../share_fetch.dart' show sweepOtherVersions;
 
 enum DeskOs { windows, linux }
 
@@ -362,6 +363,7 @@ class SystemDeskShare implements DeskSharePlatform {
   @override
   Future<List<DeskFile>> androidFiles() async {
     final out = <DeskFile>[];
+    if (_keepDir == null) await sweepOtherVersions(p.dirname(keepDir), version);
     for (final k in [DeskKind.arm64, DeskKind.arm32]) {
       final path = p.join(keepDir, 'Kryfo-$version-${k.name}.apk');
       if (!await File(path).exists()) continue;
