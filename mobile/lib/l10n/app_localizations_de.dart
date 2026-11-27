@@ -4934,7 +4934,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsAppLock => 'App-Sperre';
 
   @override
-  String get settingsCoverTraffic => 'Leichter Tarnverkehr';
+  String get settingsCoverTraffic => 'Leichter Dummy-Verkehr';
 
   @override
   String get settingsCoverTrafficLine => 'Sendet kleine Dummy-Nachrichten an dein eigenes Postfach, während Kryfo genutzt wird.';

@@ -1512,7 +1512,7 @@
   "settingsTorRouting": "التوجيه عبر Tor",
   "settingsOffFastMode": "معطّل · الوضع السريع",
   "settingsAppLock": "قفل التطبيق",
-  "settingsCoverTraffic": "حركة تمويه خفيفة",
+  "settingsCoverTraffic": "حركة وهمية خفيفة",
   "settingsCoverTrafficLine": "يرسل رسائل وهمية صغيرة إلى صندوق الوارد الخاص بك أثناء استخدام Kryfo.",
   "settingsBlockedByAndroid": "يحجبها أندرويد",
   "settingsSpeedPrivacy": "السرعة والخصوصية",

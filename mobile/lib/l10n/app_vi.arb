@@ -1512,7 +1512,7 @@
   "settingsTorRouting": "Định tuyến Tor",
   "settingsOffFastMode": "Tắt · chế độ nhanh",
   "settingsAppLock": "Khóa ứng dụng",
-  "settingsCoverTraffic": "Lưu lượng ngụy trang nhẹ",
+  "settingsCoverTraffic": "Lưu lượng tin nhắn trống nhẹ",
   "settingsCoverTrafficLine": "Gửi các tin nhắn trống nhỏ vào hộp thư của chính bạn khi bạn đang dùng Kryfo.",
   "settingsBlockedByAndroid": "Bị Android chặn",
   "settingsSpeedPrivacy": "Tốc độ & riêng tư",

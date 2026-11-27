@@ -1512,7 +1512,7 @@
   "settingsTorRouting": "Tor-Routing",
   "settingsOffFastMode": "Aus · Schnell-Modus",
   "settingsAppLock": "App-Sperre",
-  "settingsCoverTraffic": "Leichter Tarnverkehr",
+  "settingsCoverTraffic": "Leichter Dummy-Verkehr",
   "settingsCoverTrafficLine": "Sendet kleine Dummy-Nachrichten an dein eigenes Postfach, während Kryfo genutzt wird.",
   "settingsBlockedByAndroid": "Von Android blockiert",
   "settingsSpeedPrivacy": "Tempo & Privatsphäre",
