@@ -265,25 +265,48 @@ void main() {
       expect(told.last, 'blocked ${jsonEncode(['cc' * 32])}');
     });
 
-    test('a tell between the first and the block itself is told past',
-        () async {
-      db.xpub.addAll({'c3': 'cc' * 32});
-      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
-      await app.tellCoverForTest();
-      // a helper round's tell reads the list after block()'s own tell and
-      // before the row says blocked
-      db.beforeBlock = () async {
+    test(
+      'a tell between the first and the block itself is told past',
+      () async {
+        db.xpub.addAll({'c3': 'cc' * 32});
+        final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+        await app.tellCoverForTest();
+        // a helper round's tell reads the list after block()'s own tell and
+        // before the row says blocked
+        db.beforeBlock = () async {
+          final gate = Completer<void>();
+          db.slow = gate.future;
+          unawaited(app.tellCoverForTest());
+          await db.reading.future;
+          gate.complete();
+        };
+        await app.block('c3').catchError((_) {});
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final told = calls.where((c) => c.startsWith('blocked')).toList();
+        expect(told.last, 'blocked ${jsonEncode(['cc' * 32])}');
+      },
+    );
+
+    test(
+      'a tell overtaken by data saver does not turn cover back on',
+      () async {
+        final app = AppState()..deliveryModeForTest = DeliveryMode.always;
         final gate = Completer<void>();
         db.slow = gate.future;
-        unawaited(app.tellCoverForTest());
+        // a tell waits on the blocked list while data saver comes on
+        final early = app.tellCoverForTest();
         await db.reading.future;
+        app.netDetailEvent('{"on":true,"kind":"cellular","saver":true}');
+        await Future<void>.delayed(const Duration(milliseconds: 20));
         gate.complete();
-      };
-      await app.block('c3').catchError((_) {});
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final told = calls.where((c) => c.startsWith('blocked')).toList();
-      expect(told.last, 'blocked ${jsonEncode(['cc' * 32])}');
-    });
+        await early;
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(
+          calls.where((c) => c.startsWith('set')),
+          isNot(contains('set true')),
+        );
+      },
+    );
 
     test('a blocked id not yet known holds the list back', () async {
       // no key in the row, and signal not open yet

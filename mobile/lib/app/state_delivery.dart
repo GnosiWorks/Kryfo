@@ -21,6 +21,8 @@ String? _coverBlockedTold;
 bool _coverAppOk = false;
 // the blocked list's tells, one at a time: the last one in reads newest
 Future<void>? _coverBlockedRun;
+// bumped by every tell and every off: an older tell sees it moved
+int _coverGen = 0;
 
 @visibleForTesting
 void Function(bool on) engineCoverSet = (on) => engine.coverSet(on);
@@ -485,6 +487,7 @@ extension AppStateDelivery on AppState {
 
   // the engine's cover off now, with nothing to wait for
   void _coverOff() {
+    _coverGen++;
     if (_coverTold == false) return;
     _coverTold = false;
     try {
@@ -498,6 +501,8 @@ extension AppStateDelivery on AppState {
   // list goes first, whatever the switch: the engine sends none before it
   // has one, and the decoy's row reads the same gates
   Future<void> _tellCover() async {
+    // a newer tell or an off since this one began has the last word
+    final gen = ++_coverGen;
     var left = false;
     try {
       left = await helper.forgetsLeft();
@@ -505,6 +510,7 @@ extension AppStateDelivery on AppState {
       // not known: as if some were left
       left = true;
     }
+    if (gen != _coverGen) return;
     final ok = coverWanted(
       mode: _deliveryMode,
       linked: linkedRole,
@@ -517,7 +523,7 @@ extension AppStateDelivery on AppState {
       notifyListeners();
     }
     if (ok) await _tellCoverBlocked();
-    if (on == _coverTold) return;
+    if (gen != _coverGen || on == _coverTold) return;
     _coverTold = on;
     try {
       engineCoverSet(on);
