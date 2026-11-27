@@ -436,9 +436,8 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
           Widget tinted(Widget Function(Color) build) =>
               TweenAnimationBuilder<Color?>(
                 tween: ColorTween(end: accent),
-                duration: still
-                    ? Duration.zero
-                    : const Duration(milliseconds: 260),
+                // a colour is no movement: it crossfades either way
+                duration: Duration(milliseconds: still ? 150 : 220),
                 curve: Curves.easeOutCubic,
                 builder: (_, c, _) => build(c ?? accent),
               );
@@ -471,24 +470,25 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
                   ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: room),
                     child: AnimatedSwitcher(
-                      duration: still
-                          ? Duration.zero
-                          : const Duration(milliseconds: 220),
+                      duration: Duration(milliseconds: still ? 150 : 220),
                       switchInCurve: Curves.easeOutCubic,
                       switchOutCurve: Curves.easeIn,
                       layoutBuilder: (now, before) => Stack(
                         alignment: AlignmentDirectional.centerStart,
                         children: [...before, ?now],
                       ),
+                      // reduced motion: the words crossfade in place
                       transitionBuilder: (child, anim) => FadeTransition(
                         opacity: anim,
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: const Offset(0, 0.35),
-                            end: Offset.zero,
-                          ).animate(anim),
-                          child: child,
-                        ),
+                        child: still
+                            ? child
+                            : SlideTransition(
+                                position: Tween(
+                                  begin: const Offset(0, 0.35),
+                                  end: Offset.zero,
+                                ).animate(anim),
+                                child: child,
+                              ),
                       ),
                       // the words change in place within a kind and cross
                       // over between kinds

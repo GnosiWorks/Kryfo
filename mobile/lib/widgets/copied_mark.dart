@@ -30,7 +30,7 @@ class _CopiedMarkState extends State<CopiedMark>
   // 0 the copy glyph, 1 the tick
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 240),
+    duration: const Duration(milliseconds: 200),
     reverseDuration: const Duration(milliseconds: 200),
   );
   Timer? _back;
@@ -74,10 +74,10 @@ class _CopiedMarkState extends State<CopiedMark>
           animation: _c,
           builder: (_, _) {
             final v = _c.value;
-            // the tick pops with a little overshoot, the glyph just fades
+            // the tick grows in eased out, the glyph just fades
             final pop = _c.status == AnimationStatus.reverse
                 ? v
-                : Curves.easeOutBack.transform(v);
+                : Curves.easeOutCubic.transform(v);
             return Stack(
               alignment: Alignment.center,
               children: [
