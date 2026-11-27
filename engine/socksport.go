@@ -158,6 +158,13 @@ func torDialCtxQuiet(d *tor.Dialer) func(ctx context.Context, network, addr stri
 	return torDialCtxAs(d, true)
 }
 
+// a dial's outcome for torhealth; a quiet one's failure says nothing
+func torDialNoteAs(quiet bool, addr string, err error, ctx context.Context) {
+	if err == nil || !quiet {
+		torDialNote(addr, err, ctx)
+	}
+}
+
 func torDialCtxAs(d *tor.Dialer, quiet bool) func(ctx context.Context, network, addr string) (net.Conn, error) {
 	dial := d.DialContext
 	if cd, ok := d.Dialer.(proxy.ContextDialer); ok {
@@ -173,9 +180,7 @@ func torDialCtxAs(d *tor.Dialer, quiet bool) func(ctx context.Context, network, 
 		c, err := dial(ctx, network, addr)
 		if own {
 			torDialEnd(id)
-			if err == nil || !quiet {
-				torDialNote(addr, err, ctx)
-			}
+			torDialNoteAs(quiet, addr, err, ctx)
 		} else if err == nil || ctx.Err() != context.Canceled {
 			torOtherNoteAt(addr, err, time.Now())
 		}

@@ -3,6 +3,8 @@ package main
 
 import (
 	"bytes"
+	"context"
+	"errors"
 	"log"
 	"os"
 	"strings"
@@ -220,21 +222,32 @@ func TestCoverFailuresBenchNothing(t *testing.T) {
 		s.refuse = ""
 		s.mu.Unlock()
 	}
-	// tor builds no circuit for its fresh lane
+	if fa != 0 || fb != 0 || relayCold(r.a.url()) || relayCold(r.b.url()) {
+		t.Fatalf("a dummy's failures counted: relays %d %d", fa, fb)
+	}
+}
+
+// a dummy's dial that fails counts nothing against tor; one that works
+// counts as any does
+func TestCoverDialFailuresAreNotTors(t *testing.T) {
 	torHealth.Lock()
+	was := torHealth.fails
 	torHealth.fails = 0
 	torHealth.Unlock()
-	r.socks.refuse.Store(true)
-	coverOne(t)
-	r.socks.refuse.Store(false)
-	torHealth.Lock()
-	tf := torHealth.fails
-	torHealth.Unlock()
-	if r.socks.refused.Load() == 0 {
-		t.Fatal("no stream was refused")
+	t.Cleanup(func() { torHealth.Lock(); torHealth.fails = was; torHealth.Unlock() })
+	fails := func() int { torHealth.Lock(); defer torHealth.Unlock(); return torHealth.fails }
+	bad := errors.New("socks connect tcp: general failure")
+	torDialNoteAs(true, "relay.example:443", bad, context.Background())
+	if n := fails(); n != 0 {
+		t.Fatalf("a dummy's failure counted: %d", n)
 	}
-	if fa != 0 || fb != 0 || tf != 0 || relayCold(r.a.url()) || relayCold(r.b.url()) {
-		t.Fatalf("a dummy's failures counted: relays %d %d, tor %d", fa, fb, tf)
+	torDialNoteAs(false, "relay.example:443", bad, context.Background())
+	if n := fails(); n != 1 {
+		t.Fatalf("a real failure not counted: %d", n)
+	}
+	torDialNoteAs(true, "relay.example:443", nil, context.Background())
+	if n := fails(); n != 0 {
+		t.Fatalf("a dummy's success not counted: %d", n)
 	}
 }
 
