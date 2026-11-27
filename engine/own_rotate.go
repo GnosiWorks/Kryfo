@@ -2,17 +2,22 @@
 package main
 
 // a big address book through tor: our relays keep a live socket for up to
-// ownLiveCap units, a unit being a batch of up to 8 contact addresses
-// (batches.go) or a hidden chat's address. past the cap the rest rotate:
-// each opens its socket at a drawn time, asks since its anchor (the usual
-// catch-up), and closes again. a unit always goes whole, on one socket, so
+// ownLiveCap units, a unit being a batch of up to 8 of the main identity's
+// contact addresses (batches.go). a hidden chat's and a decoy's stay live
+// apart from it. past the cap the rest rotate: each opens its socket at a
+// drawn time, asks since its last read (the usual catch-up), and closes
+// again. a unit always goes whole, on one socket, so
 // a relay never sees more addresses together than it does today.
 //
 // the live set is chosen once a run, at a start or a mode switch, from the
 // pinned chats and the latest heard, as the public relays' list is. a chat
-// opened or just added in a rotated unit goes live for the rest of the run,
-// up to ownLiveExtra of them, and nobody leaves the live set while the
-// process lives. which units are live is in memory only.
+// just added goes live for the rest of the run, one opened in a rotated
+// unit too after a drawn 5-30 s, up to ownLiveExtra of them, and nobody
+// leaves the live set while the process lives. which units are live is in
+// memory only.
+//
+// the round is a step of rotLadder, fixed once a run: every phone on one
+// step looks alike to a relay, whatever its count.
 //
 // visits keep to rotVisitRate for all of them together, each its own next
 // time drawn after the last, never a fixed order. each visit takes a new
@@ -24,6 +29,8 @@ import (
 	"log"
 	mrand "math/rand/v2"
 	"sort"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
@@ -75,6 +82,8 @@ type rotUnit struct {
 	placedC chan struct{}
 	// a visit asked for now: the chat was opened, a check-in began
 	now bool
+	// opened, its drawn wait not out yet
+	opening bool
 	// runners still in the visit begun at visitAt
 	inVisit int
 }
@@ -102,6 +111,41 @@ var rot struct {
 	armed bool
 	// visits begun, for the tests and the counters
 	begun int
+	// the run's round, a step of rotLadder, 0 till it is fixed
+	round time.Duration
+}
+
+// a delayed call, a seam for the tests
+var rotAfter = func(d time.Duration, f func()) { time.AfterFunc(d, f) }
+
+// the round snaps up to a step every phone shares, so its length tells
+// a relay no more than the step. in units of rotLadderUnit, past the top on
+// by the same pattern (32, 48, 64, 96...)
+var rotLadder = []int64{1, 2, 3, 4, 6, 8, 12, 16, 24}
+var rotLadderUnit = time.Minute
+
+func rotStep(d time.Duration) time.Duration {
+	for _, s := range rotLadder {
+		if v := time.Duration(s) * rotLadderUnit; d <= v {
+			return v
+		}
+	}
+	top := rotLadder[len(rotLadder)-1]
+	for a, b := top*4/3, top*2; ; a, b = a*2, b*2 {
+		if v := time.Duration(a) * rotLadderUnit; d <= v {
+			return v
+		}
+		if v := time.Duration(b) * rotLadderUnit; d <= v {
+			return v
+		}
+	}
+}
+
+// only the main identity's contact batches rotate. a hidden chat's unit
+// and a decoy's stay live: on one schedule with the main ones the round and
+// the budget would tie them to this phone (and in fast to its ip)
+func rotatedLane(lane string) bool {
+	return strings.HasPrefix(lane, laneEveryday+":"+strconv.Itoa(mainIdent)+":")
 }
 
 // for the tests: the visit's start, under rot
@@ -109,6 +153,10 @@ var rotVisitHook func(lane string, at time.Time)
 
 // the tests' switch for the visit's own since (ROTSINCE_OFF)
 var rotSinceOff = false
+
+// how far back from its last read a visit asks: the stamps' 10 h jitter
+// and a sender's clock up to 4 h slow
+const rotSinceBack = 14 * time.Hour
 
 // the clock, a seam for the tests
 var rotNow = time.Now
@@ -194,6 +242,7 @@ func rotNewRun() {
 	rotInit()
 	rot.run++
 	rot.taken, rot.extra = 0, 0
+	rot.round = 0
 	rot.picks = map[string]rotPick{}
 	rot.runAt, rot.joinAt = rotNow(), time.Time{}
 	rotWakeLocked()
@@ -245,17 +294,35 @@ func rotPinnedLocked(u *rotUnit) bool {
 	return false
 }
 
-// under rot: the round now, from how many rotate
+// under rot: the run's round, once fixed. before, what it would be now
 func rotRoundLocked() time.Duration {
+	if rot.round > 0 {
+		return rot.round
+	}
+	return rotCountRoundLocked()
+}
+
+// under rot: the round from how many rotate, or are past the cap, snapped
+// to its step
+func rotCountRoundLocked() time.Duration {
 	n := 0
 	for _, u := range rot.units {
 		if u.run == rot.run && u.placed < 0 {
 			n++
 		}
 	}
+	n = max(n, len(rot.units)-ownLiveCap)
 	// a tenth spare, so the draws' spread does not queue for good
 	r := time.Duration(float64(n) / (rotRate() * 0.9) * float64(time.Second))
-	return max(r, rotRoundMin)
+	return rotStep(max(r, rotRoundMin))
+}
+
+// under rot: the round is fixed for the run, once a unit rotates. who
+// joins or goes live after moves nothing; visits a second only fall
+func rotFixRoundLocked() {
+	if rot.round == 0 {
+		rot.round = rotCountRoundLocked()
+	}
 }
 
 // visits a second for the route now. modeNeedsTor takes no lock rot guards
@@ -299,6 +366,7 @@ func rotPlaceLocked(u *rotUnit, now time.Time, ranked bool) {
 		rot.taken++
 	} else {
 		u.placed = -1
+		rotFixRoundLocked()
 		// the first visit anywhere in the first round
 		u.due = now.Add(time.Duration(mrand.Int64N(int64(rotRoundLocked()) + 1)))
 		if !rot.looping {
@@ -359,6 +427,7 @@ func rotDecide() {
 			rot.taken++
 		} else {
 			u.placed = -1
+			rotFixRoundLocked()
 		}
 	}
 	for _, u := range wait {
@@ -384,8 +453,13 @@ func rotLive(u *rotUnit) bool {
 	return u.run == rot.run && u.placed > 0
 }
 
-// the chat on lane was opened, or written to from the open chat: its unit
-// goes live for the rest of the run while there is room, else visits now
+// an opened chat's read waits this long, drawn each open
+var rotOpenMin, rotOpenMax = 5 * time.Second, 30 * time.Second
+
+// the chat on lane was opened: after a drawn wait its unit goes live for the
+// rest of the run while there is room, else is read once. never at once, or
+// the relay sees the open. a send begins nothing: its batch's read would
+// land in the second the send lands at the peer's address
 func rotActive(lane string) {
 	if lane == "" {
 		return
@@ -393,25 +467,42 @@ func rotActive(lane string) {
 	rot.Lock()
 	defer rot.Unlock()
 	u := rot.units[lane]
-	if u == nil || u.run != rot.run || u.placed >= 0 {
+	if u == nil || u.run != rot.run || u.placed >= 0 || u.opening {
+		return
+	}
+	u.opening = true
+	run := rot.run
+	d := rotOpenMin + time.Duration(mrand.Int64N(int64(rotOpenMax-rotOpenMin)+1))
+	rotAfter(d, func() { rotOpened(u, run) })
+}
+
+// an opened chat's wait is out
+func rotOpened(u *rotUnit, run int) {
+	rot.Lock()
+	defer rot.Unlock()
+	u.opening = false
+	if rot.units[u.lane] != u || u.run != run || run != rot.run || u.placed >= 0 {
 		return
 	}
 	if rot.extra < ownLiveExtra {
 		rot.extra++
 		u.placed = 1
 		log.Printf("nostr: an opened chat's batch stays live (%d of %d)", rot.extra, ownLiveExtra)
+		// its runners wake and stay
+		rotBeginLocked(u, rotNow())
 	} else {
 		u.now = true
 	}
-	// live or not, it is read now
-	rotBeginLocked(u, rotNow())
 	rotWakeLocked()
 }
 
 // the open chat's address
 func rotOpenChat() { rotActive(paceOpenLane()) }
 
-// a check-in began: every rotated unit is read in it, as every live one
+// a check-in began: every rotated unit is read in it, as every live one.
+// past the budget, the in-flight cap and the stream room: the app opens the
+// window only with tor asleep in the background, where a start dials every
+// socket anyway, so keep it so
 func rotCheckIn() {
 	rot.Lock()
 	defer rot.Unlock()
@@ -575,6 +666,7 @@ func rotReset() {
 	defer rot.Unlock()
 	rot.units, rot.byAddr, rot.picks = nil, nil, nil
 	rot.run, rot.taken, rot.extra, rot.begun, rot.armed = 0, 0, 0, 0, false
+	rot.round = 0
 	rot.runAt, rot.joinAt, rot.tokenAt = time.Time{}, time.Time{}, time.Time{}
 	rotInit()
 }

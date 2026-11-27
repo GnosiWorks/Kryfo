@@ -21,15 +21,19 @@ import (
 func setRotation(t *testing.T, cap, extra int, rate float64, roundMin time.Duration) {
 	t.Helper()
 	rot.Lock()
-	oc, oe, orr, om, ost, osm, ob := ownLiveCap, ownLiveExtra, rotVisitRate, rotRoundMin, rotSettle, rotSettleMax, rotBurst
+	oc, oe, orr, om, ost, osm, ob, ou := ownLiveCap, ownLiveExtra, rotVisitRate, rotRoundMin, rotSettle, rotSettleMax, rotBurst, rotLadderUnit
 	ownLiveCap, ownLiveExtra, rotVisitRate, rotRoundMin = cap, extra, rate, roundMin
+	// a short round for the socket tests: the ladder in its units
+	if roundMin < 30*time.Second {
+		rotLadderUnit = roundMin
+	}
 	rotSettle, rotSettleMax = 200*time.Millisecond, 3*time.Second
 	rot.Unlock()
 	rotReset()
 	t.Cleanup(func() {
 		rot.Lock()
 		ownLiveCap, ownLiveExtra, rotVisitRate, rotRoundMin = oc, oe, orr, om
-		rotSettle, rotSettleMax, rotBurst = ost, osm, ob
+		rotSettle, rotSettleMax, rotBurst, rotLadderUnit = ost, osm, ob, ou
 		rotNow = time.Now
 		rotVisitHook = nil
 		rot.Unlock()
@@ -208,8 +212,9 @@ func TestAQuietContactsWorstDelayAt1000(t *testing.T) {
 	total := worst + rotVisitP90
 	t.Logf("1000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
 		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
-	if total > time.Minute {
-		t.Fatalf("worst case %s at 1000 contacts, the target is under a minute", total)
+	// the 1 min step (25 / 0.675 = 37 s snaps up): 15 % over it at most
+	if round != time.Minute || worst > round*115/100+time.Second {
+		t.Fatalf("worst gap %s, round %s at 1000 contacts, want the 1 min step", worst, round)
 	}
 }
 
@@ -235,42 +240,6 @@ func TestAQuietContactsWorstDelayOnFast(t *testing.T) {
 		if worst > round*125/100 {
 			t.Fatalf("worst gap %s, round %s", worst, round)
 		}
-	}
-}
-
-// a chat opened in a rotated unit goes live, up to the extra places; past
-// them it is read now and stays rotated
-func TestAnOpenedChatInARotatedBatchGoesLive(t *testing.T) {
-	setRotation(t, 2, 1, 0.75, 30*time.Second)
-	c := &rotClock{}
-	c.use(t)
-	us := joinUnits(5, func(i int) int64 { return int64(10 - i) })
-	settleUnits(c)
-	if !rotLive(us[0]) || !rotLive(us[1]) || rotLive(us[2]) {
-		t.Fatal("the newest two are not the live ones")
-	}
-	var began []string
-	rot.Lock()
-	rotVisitHook = func(lane string, at time.Time) { began = append(began, lane) }
-	rot.Unlock()
-	_, visit, _ := rotPlace(us[3])
-	rotActive(us[3].lane)
-	if !rotLive(us[3]) || !isClosed(visit) {
-		t.Fatal("the opened chat's batch did not go live at once")
-	}
-	_, visit, _ = rotPlace(us[4])
-	rotActive(us[4].lane)
-	if rotLive(us[4]) {
-		t.Fatal("a second opened chat went live past the one extra place")
-	}
-	if !isClosed(visit) {
-		t.Fatal("the second opened chat was not read at once")
-	}
-	if live, _, _ := rotCounts(); live != 3 {
-		t.Fatalf("%d live, want the cap and one extra", live)
-	}
-	if len(began) != 2 {
-		t.Fatalf("visits begun %v", began)
 	}
 }
 
@@ -467,21 +436,9 @@ func rotatedBatchesVisit(t *testing.T, mode string) {
 	if n := everOn(own, l.contacts[quiet]); n <= reads {
 		t.Fatal("the wrap came without a visit")
 	}
-	// every visit under a name of its own: more names than batches
-	names := map[string]bool{}
-	if mode != modePrivate {
-		names = nil
-	}
-	for _, c := range own.snapshot() {
-		if names == nil {
-			break
-		}
-		if n, ok := socks.nameOf(c.remote); ok {
-			names[n] = true
-		}
-	}
-	if names != nil && len(names) <= len(byLane) {
-		t.Fatalf("%d socks names over %d batches and %d visits", len(names), len(byLane), begun)
+	// every visit under a name of its own, never one over two batches
+	if mode == modePrivate {
+		checkOneNamePerBatch(t, own, socks, byLane, l.contacts)
 	}
 	// nothing of a visit's close reads as a loss of our relay
 	if relayFailingNow(own.url()) {
@@ -504,7 +461,7 @@ func TestRelaysNotOursWaitWhenTheStreamBudgetIsFull(t *testing.T) {
 	transportMode.Store(modePrivate)
 	t.Cleanup(func() { transportMode.Store(modeFast) })
 	old := torStreams.Load()
-	torStreams.Store(torStreamCap - torStreamOwnShare)
+	torStreams.Store(streamOthersTotal())
 	t.Cleanup(func() { torStreams.Store(old) })
 	other := &paceTicket{rank: paceRest, url: "ws://pub.example", ok: make(chan struct{}), tor: true}
 	ours := &paceTicket{rank: paceRest, url: "ws://own.example", ok: make(chan struct{}), tor: true, own: true}
@@ -520,7 +477,7 @@ func TestRelaysNotOursWaitWhenTheStreamBudgetIsFull(t *testing.T) {
 	}
 	// a stream closes and the count is back under the room: the other goes.
 	// the count itself is the process's, other tests' streams move it
-	streamFreed(torStreamCap - torStreamOwnShare - 1)
+	streamFreed(streamOthersTotal()-1, -1)
 	torStreams.Store(0)
 	waitFor(t, "the other relay's place once a stream closed", 2*time.Second, func() bool { return isClosed(other.ok) })
 	ours.done()
@@ -541,7 +498,7 @@ func TestStreamsAreCountedUntilTheyClose(t *testing.T) {
 	}
 	for try := 0; ; try++ {
 		before := stable()
-		c1, c2 := countStream(nopConn{}), countStream(nopConn{})
+		c1, c2 := countStream(nopConn{}, ""), countStream(nopConn{}, "")
 		up := torStreams.Load() - before
 		c1.Close()
 		c1.Close()
@@ -638,7 +595,7 @@ func TestAUnitThatComesBackKeepsItsPlace(t *testing.T) {
 	}
 }
 
-// a visit after one that read to its end asks from 12 h before that visit,
+// a visit after one that read to its end asks from 14 h before that visit,
 // not from 12 h before the anchor: the anchor is a stamp, jittered up to
 // 10 h back, so each visit asked up to 10 h more than it had to. ROTSINCE_OFF=1
 // shows the old window
@@ -675,9 +632,10 @@ func TestAVisitAsksFromItsLastReadNotTheAnchor(t *testing.T) {
 	}
 	slices.Sort(sinces)
 	last := sinces[len(sinces)-1]
-	floor := nostr.Timestamp(time.Now().Add(-12*time.Hour - time.Minute).Unix())
+	// 14 h back from the read, to the quarter hour
+	floor := nostr.Timestamp(time.Now().Add(-14*time.Hour - 16*time.Minute).Unix())
 	t.Logf("windows asked from %v hours ago at the latest", time.Since(time.Unix(int64(last), 0)).Hours())
 	if last < floor {
-		t.Fatalf("the last visit asked from %s ago, more than 12 h before it", time.Since(time.Unix(int64(last), 0)).Round(time.Minute))
+		t.Fatalf("the last visit asked from %s ago, more than 14 h before it", time.Since(time.Unix(int64(last), 0)).Round(time.Minute))
 	}
 }

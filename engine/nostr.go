@@ -1408,6 +1408,8 @@ var (
 	cachedNostrClientMu sync.Mutex
 	// moves on at every drop, so a client built while one ran is not kept
 	cachedNostrGen uint64
+	// the same per key: a rotated visit's new socks name
+	cachedNostrKeyGen = map[string]uint64{}
 )
 
 // the cached clients go, so new streams take the socks names now; kept sockets and door streams stay
@@ -1500,7 +1502,7 @@ func cachedTorClient(key, kind string, name func() string) (*http.Client, error)
 	var c *http.Client
 	for try := 0; try < 3; try++ {
 		cachedNostrClientMu.Lock()
-		have, gen := cachedNostrClients[key], cachedNostrGen
+		have, gen, kgen := cachedNostrClients[key], cachedNostrGen, cachedNostrKeyGen[key]
 		cachedNostrClientMu.Unlock()
 		if have != nil {
 			return have, nil
@@ -1517,7 +1519,7 @@ func cachedTorClient(key, kind string, name func() string) (*http.Client, error)
 		}
 		c = torLaneClient(torDialCtx(d))
 		cachedNostrClientMu.Lock()
-		if gen == cachedNostrGen {
+		if gen == cachedNostrGen && kgen == cachedNostrKeyGen[key] {
 			if have := cachedNostrClients[key]; have != nil {
 				c = have
 			} else {
@@ -2183,7 +2185,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 			// cap (own_rotate.go). owed: a visit began and this entry has
 			// not caught up in it yet. inVisit: it still counts in the visit
 			var unit *rotUnit
-			if ownEntry && !backup && rankedLane(lane) {
+			if ownEntry && !backup && rotatedLane(lane) {
 				heard := liveHeardOf(rcvPk, first.saved)
 				if freshOf(ctx) != nil {
 					heard = time.Now().Unix()
@@ -2193,7 +2195,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 			}
 			owed, inVisit := false, false
 			// when this entry's last visit that read to its end connected,
-			// in memory only. the next visit asks from 12 h before it (the
+			// in memory only. the next visit asks from 14 h before it (the
 			// stamp jitter, see the since below), not from 12 h before the
 			// anchor: an anchor is a stamp, up to 10 h older than the visit
 			// that saw it, so a visit asked up to 10 h more than it had to
@@ -2575,9 +2577,10 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					// a rotated unit's visit after one that read to its end:
 					// what reached the relay before that visit came then, and
 					// whatever came after is stamped no earlier than 10 h
-					// before it
+					// before it, 4 h more for a sender's slow clock. to the
+					// quarter hour, or the since would carry this phone's clock
 					if unit != nil && !rotReadAt.IsZero() && !resumed && !rotSinceOff {
-						since = max(since, nostr.Timestamp(rotReadAt.Unix())-nostr.Timestamp(12*3600))
+						since = max(since, nostr.Timestamp(rotReadAt.Unix()/900*900)-nostr.Timestamp(rotSinceBack/time.Second))
 					}
 					if since > 0 {
 						f.Since = since
@@ -3379,11 +3382,10 @@ func nostrSendWrap(c convPair, msg, lane string, last bool) string {
 	paceNoteSent(c)
 	ctx, cancel := context.WithTimeout(context.Background(), publishWait)
 	defer cancel()
-	// written to from the open chat: its sockets go first, and a rotated
-	// batch's reply comes live
+	// written to from the open chat: its sockets go first. a rotated
+	// batch is not read for it (rotActive)
 	if isFirstTag(c.subKey(hex.EncodeToString(c.peer[:]))) {
 		ctx = asFirstSend(ctx)
-		rotOpenChat()
 	}
 	ok := nostrPublishMulti(ctx, lane, ev)
 	if ok == 0 {
