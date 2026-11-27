@@ -35,10 +35,10 @@ var torStreamsOthers atomic.Int64
 
 // the most streams relays not ours may hold: their sockets stay, so what
 // ours may hold at most is left free (our live sockets on both stores with
-// the opened chats', the publish sockets, the visits in flight), at least
-// a few, at most 96
+// the opened chats' and the side's, the publish sockets, the visits in
+// flight), at least a few, at most 96
 func streamOthersMax() int64 {
-	ours := int64(2*(ownLiveCap+ownLiveExtra) + pubCap + 2*rotInFlightMax)
+	ours := int64(2*(ownLiveCap+ownLiveExtra+ownSideCap) + pubCap + 2*(rotInFlightMax+rotSideInFlight))
 	return min(96, max(4, torStreamCap-ours))
 }
 

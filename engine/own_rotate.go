@@ -3,10 +3,11 @@ package main
 
 // a big address book through tor: our relays keep a live socket for up to
 // ownLiveCap units, a unit being a batch of up to 8 of the main identity's
-// contact addresses (batches.go). a hidden chat's and a decoy's stay live
-// apart from it. past the cap the rest rotate: each opens its socket at a
-// drawn time, asks since its last read (the usual catch-up), and closes
-// again. a unit always goes whole, on one socket, so
+// contact addresses (batches.go). a hidden chat's and a decoy's are the
+// side: ownSideCap places of their own, past them a fixed round and budget
+// of their own, never the main ones. past the cap the rest rotate: each
+// opens its socket at a drawn time, asks since its last read (the usual
+// catch-up), and closes again. a unit always goes whole, on one socket, so
 // a relay never sees more addresses together than it does today.
 //
 // the live set is chosen once a run, at a start or a mode switch, from the
@@ -35,11 +36,20 @@ import (
 	"time"
 )
 
-// units live per run before any rotates: 100 batches are 800 contacts.
-// vars for the tests, under rot
+// units live per run before any rotates: 92 batches are 736 contacts, and
+// 16 more places are the side's, kept whether it uses them or not: the
+// same 108 on every phone. vars for the tests, under rot
 var (
-	ownLiveCap   = 100
+	ownLiveCap   = 92
 	ownLiveExtra = 16
+	// the side (hidden chats, a decoy's batches): its own places, and past
+	// them its own fixed round and budget, the same on every phone
+	ownSideCap   = 16
+	rotSideRound = 16 * time.Minute
+	rotSideRate  = 0.1
+	rotSideBurst = 2.0
+	// visits of the side's at once
+	rotSideInFlight = 2
 	// unit visits a second, both stores together: 1.5 onion sockets, about
 	// 3 circuit builds a second, what a guard takes from one client for good
 	rotVisitRate = 0.75
@@ -82,6 +92,8 @@ type rotUnit struct {
 	placedC chan struct{}
 	// a visit asked for now: the chat was opened, a check-in began
 	now bool
+	// a hidden chat's or a decoy's: the side's places, round and budget
+	side bool
 	// opened, its drawn wait not out yet
 	opening bool
 	// runners still in the visit begun at visitAt
@@ -99,11 +111,11 @@ var rot struct {
 	run    int
 	runAt  time.Time
 	joinAt time.Time
-	// places the run gave, the live ones past the cap it gave
-	taken, extra int
-	// the visits' budget, refilled at rotVisitRate
-	tokens  float64
-	tokenAt time.Time
+	// places the run gave, the side's, the live ones past the cap it gave
+	taken, sideTaken, extra int
+	// the visits' budgets, refilled at rotVisitRate and rotSideRate
+	tokens, sideTokens float64
+	tokenAt            time.Time
 	// closed on any change the loop should look at
 	wakeC   chan struct{}
 	looping bool
@@ -141,11 +153,48 @@ func rotStep(d time.Duration) time.Duration {
 	}
 }
 
-// only the main identity's contact batches rotate. a hidden chat's unit
-// and a decoy's stay live: on one schedule with the main ones the round and
-// the budget would tie them to this phone (and in fast to its ip)
+// the main identity's contact batches: the everyday schedule. a hidden
+// chat's unit and a decoy's are the side's: on one schedule with the main
+// ones the round and the budget would tie them to this phone (and in fast
+// to its ip)
 func rotatedLane(lane string) bool {
 	return strings.HasPrefix(lane, laneEveryday+":"+strconv.Itoa(mainIdent)+":")
+}
+
+func rotSideLane(lane string) bool { return rankedLane(lane) && !rotatedLane(lane) }
+
+// under rot: the cap of u's kind, and how many of its kind there are
+func rotCapOf(side bool) int {
+	if side {
+		return ownSideCap
+	}
+	return ownLiveCap
+}
+
+func rotKindLenLocked(side bool) int {
+	n := 0
+	for _, u := range rot.units {
+		if u.side == side {
+			n++
+		}
+	}
+	return n
+}
+
+// under rot: the places of u's kind given
+func rotTakenOf(side bool) *int {
+	if side {
+		return &rot.sideTaken
+	}
+	return &rot.taken
+}
+
+// under rot: u's round. the side's is fixed
+func rotRoundOfLocked(u *rotUnit) time.Duration {
+	if u.side {
+		return rotSideRound
+	}
+	return rotRoundLocked()
 }
 
 // for the tests: the visit's start, under rot
@@ -168,6 +217,7 @@ func rotInit() {
 		rot.picks = map[string]rotPick{}
 		rot.wakeC = make(chan struct{})
 		rot.tokens = rotBurst
+		rot.sideTokens = rotSideBurst
 	}
 }
 
@@ -185,13 +235,13 @@ func rotJoin(lane, addr string, heard int64, fresh bool) *rotUnit {
 	rotInit()
 	u := rot.units[lane]
 	if u == nil {
-		u = &rotUnit{lane: lane, addrs: map[string]int{}, visitC: make(chan struct{}), placedC: make(chan struct{})}
+		u = &rotUnit{lane: lane, side: rotSideLane(lane), addrs: map[string]int{}, visitC: make(chan struct{}), placedC: make(chan struct{})}
 		rot.units[lane] = u
 		// back in the same run: the place it had
 		if p, ok := rot.picks[lane]; ok && p.run == rot.run && p.placed != 0 {
 			u.run, u.placed = p.run, p.placed
 			if p.placed < 0 {
-				u.due = rotNow().Add(time.Duration(mrand.Int64N(int64(rotRoundLocked()) + 1)))
+				u.due = rotNow().Add(time.Duration(mrand.Int64N(int64(rotRoundOfLocked(u)) + 1)))
 				if !rot.looping {
 					rot.looping = true
 					go rotLoop()
@@ -241,7 +291,7 @@ func rotNewRun() {
 	defer rot.Unlock()
 	rotInit()
 	rot.run++
-	rot.taken, rot.extra = 0, 0
+	rot.taken, rot.sideTaken, rot.extra = 0, 0, 0
 	rot.round = 0
 	rot.picks = map[string]rotPick{}
 	rot.runAt, rot.joinAt = rotNow(), time.Time{}
@@ -263,18 +313,19 @@ func rotSettleLocked(now time.Time) time.Duration {
 // under rot: whether u ranks within the cap. pinned first, then the latest
 // heard, the lane breaking ties
 func rotRankedLocked(u *rotUnit) bool {
-	if len(rot.units) <= ownLiveCap {
+	cap := rotCapOf(u.side)
+	if rotKindLenLocked(u.side) <= cap {
 		return true
 	}
 	pin := rotPinnedLocked(u)
 	ahead := 0
 	for _, o := range rot.units {
-		if o == u {
+		if o == u || o.side != u.side {
 			continue
 		}
 		op := rotPinnedLocked(o)
 		if (op && !pin) || (op == pin && (o.heard > u.heard || (o.heard == u.heard && o.lane < u.lane))) {
-			if ahead++; ahead >= ownLiveCap {
+			if ahead++; ahead >= cap {
 				return false
 			}
 		}
@@ -307,11 +358,11 @@ func rotRoundLocked() time.Duration {
 func rotCountRoundLocked() time.Duration {
 	n := 0
 	for _, u := range rot.units {
-		if u.run == rot.run && u.placed < 0 {
+		if !u.side && u.run == rot.run && u.placed < 0 {
 			n++
 		}
 	}
-	n = max(n, len(rot.units)-ownLiveCap)
+	n = max(n, rotKindLenLocked(false)-ownLiveCap)
 	// a tenth spare, so the draws' spread does not queue for good
 	r := time.Duration(float64(n) / (rotRate() * 0.9) * float64(time.Second))
 	return rotStep(max(r, rotRoundMin))
@@ -361,14 +412,17 @@ func rotPlace(u *rotUnit) (live bool, visit, placed <-chan struct{}) {
 func rotPlaceLocked(u *rotUnit, now time.Time, ranked bool) {
 	u.run = rot.run
 	// at or below the cap every unit is live, whatever was counted
-	if len(rot.units) <= ownLiveCap || (ranked && rot.taken < ownLiveCap) {
+	cap, taken := rotCapOf(u.side), rotTakenOf(u.side)
+	if rotKindLenLocked(u.side) <= cap || (ranked && *taken < cap) {
 		u.placed = 1
-		rot.taken++
+		*taken++
 	} else {
 		u.placed = -1
-		rotFixRoundLocked()
+		if !u.side {
+			rotFixRoundLocked()
+		}
 		// the first visit anywhere in the first round
-		u.due = now.Add(time.Duration(mrand.Int64N(int64(rotRoundLocked()) + 1)))
+		u.due = now.Add(time.Duration(mrand.Int64N(int64(rotRoundOfLocked(u)) + 1)))
 		if !rot.looping {
 			rot.looping = true
 			go rotLoop()
@@ -418,21 +472,28 @@ func rotDecide() {
 		}
 		return a.lane < b.lane
 	})
-	// the round is drawn from all of them: placed rotated first
-	all := len(rot.units) <= ownLiveCap
+	// the round is drawn from all of them: placed rotated first. each kind
+	// to its own places
+	all := [2]bool{rotKindLenLocked(false) <= ownLiveCap, rotKindLenLocked(true) <= ownSideCap}
 	for _, u := range wait {
 		u.run = rot.run
-		if all || rot.taken < ownLiveCap {
+		k := 0
+		if u.side {
+			k = 1
+		}
+		if taken := rotTakenOf(u.side); all[k] || *taken < rotCapOf(u.side) {
 			u.placed = 1
-			rot.taken++
+			*taken++
 		} else {
 			u.placed = -1
-			rotFixRoundLocked()
+			if !u.side {
+				rotFixRoundLocked()
+			}
 		}
 	}
 	for _, u := range wait {
 		if u.placed < 0 {
-			u.due = now.Add(time.Duration(mrand.Int64N(int64(rotRoundLocked()) + 1)))
+			u.due = now.Add(time.Duration(mrand.Int64N(int64(rotRoundOfLocked(u)) + 1)))
 			if !rot.looping {
 				rot.looping = true
 				go rotLoop()
@@ -484,7 +545,7 @@ func rotOpened(u *rotUnit, run int) {
 	if rot.units[u.lane] != u || u.run != run || run != rot.run || u.placed >= 0 {
 		return
 	}
-	if rot.extra < ownLiveExtra {
+	if !u.side && rot.extra < ownLiveExtra {
 		rot.extra++
 		u.placed = 1
 		log.Printf("nostr: an opened chat's batch stays live (%d of %d)", rot.extra, ownLiveExtra)
@@ -522,7 +583,7 @@ func rotBeginLocked(u *rotUnit, now time.Time) {
 	u.visits++
 	// the runners that wake for it count themselves in (rotVisitJoin)
 	u.inVisit = 0
-	u.due = now.Add(rotDraw(rotRoundLocked()))
+	u.due = now.Add(rotDraw(rotRoundOfLocked(u)))
 	rot.begun++
 	if h := rotVisitHook; h != nil {
 		h(u.lane, now)
@@ -551,11 +612,11 @@ func rotVisitDone(u *rotUnit) {
 	}
 }
 
-// under rot: units in a visit now
-func rotInFlightLocked(now time.Time) int {
+// under rot: units of a kind in a visit now
+func rotInFlightLocked(now time.Time, side bool) int {
 	n := 0
 	for _, u := range rot.units {
-		if u.inVisit > 0 && now.Sub(u.visitAt) < rotVisitMax {
+		if u.side == side && u.inVisit > 0 && now.Sub(u.visitAt) < rotVisitMax {
 			n++
 		}
 	}
@@ -570,8 +631,10 @@ func rotNextLocked(now time.Time) (*rotUnit, time.Duration) {
 		dt = 0
 	}
 	rot.tokens = min(rotBurst, rot.tokens+dt*rotRate())
+	rot.sideTokens = min(rotSideBurst, rot.sideTokens+dt*rotSideRate)
 	rot.tokenAt = now
-	var best *rotUnit
+	// the next of each kind, each on its own budget
+	var best [2]*rotUnit
 	var urgent []*rotUnit
 	for _, u := range rot.units {
 		if u.run != rot.run || u.placed >= 0 {
@@ -581,26 +644,42 @@ func rotNextLocked(now time.Time) (*rotUnit, time.Duration) {
 			urgent = append(urgent, u)
 			continue
 		}
-		if best == nil || u.due.Before(best.due) || (u.due.Equal(best.due) && u.lane < best.lane) {
-			best = u
+		k := 0
+		if u.side {
+			k = 1
+		}
+		if b := best[k]; b == nil || u.due.Before(b.due) || (u.due.Equal(b.due) && u.lane < b.lane) {
+			best[k] = u
 		}
 	}
 	if len(urgent) > 0 {
 		sort.Slice(urgent, func(i, j int) bool { return urgent[i].lane < urgent[j].lane })
 		return urgent[0], 0
 	}
-	if best == nil {
-		return nil, 0
+	var next *rotUnit
+	var nextWait time.Duration
+	for k, b := range best {
+		if b == nil {
+			continue
+		}
+		tokens, rate, inMax := rot.tokens, rotRate(), rotInFlightMax
+		if k == 1 {
+			tokens, rate, inMax = rot.sideTokens, rotSideRate, rotSideInFlight
+		}
+		wait := b.due.Sub(now)
+		if tokens < 1 {
+			wait = max(wait, time.Duration((1-tokens)/rate*float64(time.Second))+time.Millisecond)
+		}
+		if rotInFlightLocked(now, k == 1) >= inMax || !streamRoomForVisit() {
+			// looked at again when one ends, or a second on
+			wait = max(wait, time.Second)
+		}
+		wait = max(wait, 0)
+		if next == nil || wait < nextWait {
+			next, nextWait = b, wait
+		}
 	}
-	wait := best.due.Sub(now)
-	if t := rot.tokens; t < 1 {
-		wait = max(wait, time.Duration((1-t)/rotRate()*float64(time.Second))+time.Millisecond)
-	}
-	if rotInFlightLocked(now) >= rotInFlightMax || !streamRoomForVisit() {
-		// looked at again when one ends, or a second on
-		wait = max(wait, time.Second)
-	}
-	return best, max(wait, 0)
+	return next, nextWait
 }
 
 // under rot: one step at now. the visit begun, or how long to wait
@@ -613,7 +692,11 @@ func rotStepLocked(now time.Time) (begun *rotUnit, wait time.Duration, idle bool
 		return nil, w, false
 	}
 	if !u.now {
-		rot.tokens--
+		if u.side {
+			rot.sideTokens--
+		} else {
+			rot.tokens--
+		}
 	}
 	rotBeginLocked(u, now)
 	return u, 0, false
@@ -665,7 +748,7 @@ func rotReset() {
 	rot.Lock()
 	defer rot.Unlock()
 	rot.units, rot.byAddr, rot.picks = nil, nil, nil
-	rot.run, rot.taken, rot.extra, rot.begun, rot.armed = 0, 0, 0, 0, false
+	rot.run, rot.taken, rot.sideTaken, rot.extra, rot.begun, rot.armed = 0, 0, 0, 0, 0, false
 	rot.round = 0
 	rot.runAt, rot.joinAt, rot.tokenAt = time.Time{}, time.Time{}, time.Time{}
 	rotInit()

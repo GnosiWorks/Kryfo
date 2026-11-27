@@ -139,7 +139,7 @@ func rotSchedule(t *testing.T, units int, mode string) (worst, round time.Durati
 	old := currentMode()
 	transportMode.Store(mode)
 	t.Cleanup(func() { transportMode.Store(old) })
-	setRotation(t, 100, 16, 0.75, 30*time.Second)
+	setRotation(t, ownLiveCap, 16, 0.75, 30*time.Second)
 	c := &rotClock{}
 	c.use(t)
 	us := joinUnits(units, func(i int) int64 { return int64(i) })
@@ -207,12 +207,12 @@ func rotSchedule(t *testing.T, units int, mode string) (worst, round time.Durati
 const rotVisitP90 = 10600*time.Millisecond + time.Second
 
 func TestAQuietContactsWorstDelayAt1000(t *testing.T) {
-	// 1000 contacts: 125 batches, 25 past the cap
+	// 1000 contacts: 125 batches, 33 past the cap of 92
 	worst, round, _ := rotSchedule(t, 125, modePrivate)
 	total := worst + rotVisitP90
 	t.Logf("1000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
 		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
-	// the 1 min step (25 / 0.675 = 37 s snaps up): the draw's 15 % and the
+	// the 1 min step (33 / 0.675 = 49 s snaps up): the draw's 15 % and the
 	// budget's queue over it, as at 2000
 	if round != time.Minute || worst > round*125/100 {
 		t.Fatalf("worst gap %s, round %s at 1000 contacts, want the 1 min step", worst, round)
@@ -220,12 +220,12 @@ func TestAQuietContactsWorstDelayAt1000(t *testing.T) {
 }
 
 func TestAQuietContactsWorstDelayAt2000(t *testing.T) {
-	// 2000 contacts: 250 batches, 150 past the cap
+	// 2000 contacts: 250 batches, 158 past the cap of 92
 	worst, round, _ := rotSchedule(t, 250, modePrivate)
 	total := worst + rotVisitP90
 	t.Logf("2000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
 		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
-	// the round is the budget's: 150 / (0.75 x 0.9) = 222 s, 15 % either way
+	// the round is the budget's: 158 / (0.75 x 0.9) = 234 s, the 4 min step, 15 % either way
 	if worst > round*125/100 {
 		t.Fatalf("worst gap %s, round %s", worst, round)
 	}

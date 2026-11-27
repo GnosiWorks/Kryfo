@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/hex"
 	"encoding/json"
+	mrand "math/rand/v2"
 	"net"
 	"path/filepath"
 	"slices"
@@ -16,29 +17,151 @@ import (
 	"fiatjaf.com/nostr"
 )
 
-// only the main identity's contact batches rotate: a hidden chat's unit
-// and a decoy's never take the everyday schedule or its budget
+// the main identity's batches rotate on the everyday schedule; a hidden
+// chat's unit and a decoy's are on the side: a reserve and a schedule of
+// their own
 func TestOnlyTheMainIdentitysBatchesRotate(t *testing.T) {
-	if !rotatedLane(batchLane(contactSet(mainIdent), 3)) {
-		t.Fatal("a main contact batch does not rotate")
+	if !rotatedLane(batchLane(contactSet(mainIdent), 3)) || rotSideLane(batchLane(contactSet(mainIdent), 3)) {
+		t.Fatal("a main contact batch is not on the everyday schedule")
 	}
-	for _, lane := range []string{
-		hiddenLane("rotfix-hidden"),
-		batchLane(contactSet(1), 0),
-		batchLane(contactSet(2), 7),
-		batchLane(openerSet(0), 0),
-		laneFirstContact,
-	} {
-		if rotatedLane(lane) {
+	for _, lane := range []string{hiddenLane("rotfix-hidden"), batchLane(contactSet(1), 0), batchLane(contactSet(2), 7)} {
+		if rotatedLane(lane) || !rotSideLane(lane) {
+			t.Fatalf("%s is not on the side", lane)
+		}
+	}
+	for _, lane := range []string{batchLane(openerSet(0), 0), laneFirstContact} {
+		if rotatedLane(lane) || rotSideLane(lane) {
 			t.Fatalf("%s rotates", lane)
 		}
 	}
 }
 
-// a hidden chat past the cap, on fast: its socket stays, goes through tor,
-// takes no visit and no place in the rotation
-func TestAHiddenChatPastTheCapStaysLiveOverTorOnFast(t *testing.T) {
+// the side's knobs for one test
+func setSide(t *testing.T, cap int, round time.Duration) {
+	t.Helper()
+	rot.Lock()
+	oc, or := ownSideCap, rotSideRound
+	ownSideCap, rotSideRound = cap, round
+	rot.Unlock()
+	t.Cleanup(func() {
+		rot.Lock()
+		ownSideCap, rotSideRound = oc, or
+		rot.Unlock()
+	})
+}
+
+// the side's units: a reserve of their own, past it a fixed round and a
+// budget of their own. the main round is the main units' alone, and
+// neither budget pays for the other's visits
+func TestTheSideHasAReserveAndASchedule(t *testing.T) {
+	oldMode := currentMode()
+	transportMode.Store(modePrivate)
+	t.Cleanup(func() { transportMode.Store(oldMode) })
+	setRotation(t, 2, 0, 0.75, 30*time.Second)
+	setSide(t, 2, 16*time.Minute)
+	c := &rotClock{}
+	c.use(t)
+	// 60 main units: 58 rotate, 86 s, the 2 min step (with the side's
+	// 40 counted in it would be 145 s, the 3 min one)
+	main := joinUnits(60, func(i int) int64 { return int64(i) })
+	var side []*rotUnit
+	for i := 0; i < 42; i++ {
+		lane := laneHidden + ":rf" + strconv.Itoa(i)
+		if i == 41 {
+			lane = batchLane(contactSet(1), 0)
+		}
+		side = append(side, rotJoin(lane, "side-"+strconv.Itoa(i), int64(i), false))
+	}
+	settleUnits(c)
+	count := func(us []*rotUnit) (live, rotated int) {
+		for _, u := range us {
+			if rotLive(u) {
+				live++
+			} else {
+				rotated++
+			}
+		}
+		return
+	}
+	if l, r := count(main); l != 2 || r != 58 {
+		t.Fatalf("main: %d live %d rotated, want 2 and 58", l, r)
+	}
+	if l, r := count(side); l != 2 || r != 40 {
+		t.Fatalf("side: %d live %d rotated, want its reserve of 2 and 40", l, r)
+	}
+	// the side's live are its latest heard
+	if !rotLive(side[41]) || !rotLive(side[40]) {
+		t.Fatal("the side's reserve went to others than its latest heard")
+	}
+	if r := rotRoundNow(); r != 2*time.Minute {
+		t.Fatalf("main round %s, want the main units' 2 min step", r)
+	}
+	// each budget alone: the main one empty, the side's still visits
+	rot.Lock()
+	for _, u := range rot.units {
+		u.due = c.now.Add(time.Hour)
+	}
+	side[0].due = c.now
+	rot.tokens = 0
+	u, _, _ := rotStepLocked(c.now)
+	mainLeft := rot.tokens
+	rot.Unlock()
+	if u != side[0] || mainLeft != 0 {
+		t.Fatalf("with the main budget empty the side's due unit did not visit (%v), or paid from it (%.2f)", u != nil, mainLeft)
+	}
+	rot.Lock()
+	rot.sideTokens = 0
+	main[0].due = c.now
+	side[1].due = c.now
+	rot.tokens = 2
+	u, _, _ = rotStepLocked(c.now)
+	sideLeft := rot.sideTokens
+	rot.Unlock()
+	if u != main[0] || sideLeft != 0 {
+		t.Fatalf("with the side's budget empty the main due unit did not visit, or paid from it (%.2f)", sideLeft)
+	}
+	// the side's gaps keep to its fixed round, whatever its count
+	visits := map[string][]time.Time{}
+	rot.Lock()
+	rot.tokens, rot.sideTokens = rotBurst, rotSideBurst
+	for _, u := range rot.units {
+		u.due = c.now.Add(time.Duration(mrand.Int64N(int64(rotRoundOfLocked(u)) + 1)))
+	}
+	rotVisitHook = func(lane string, at time.Time) { visits[lane] = append(visits[lane], at) }
+	rot.Unlock()
+	end := c.now.Add(4 * 16 * time.Minute)
+	for c.now.Before(end) {
+		rot.Lock()
+		u, wait, _ := rotStepLocked(c.now)
+		if u != nil {
+			u.inVisit = 0
+		}
+		rot.Unlock()
+		if u == nil {
+			c.now = c.now.Add(max(wait, time.Millisecond))
+		}
+	}
+	for _, u := range side {
+		if rotLive(u) {
+			continue
+		}
+		vs := visits[u.lane]
+		if len(vs) < 3 {
+			t.Fatalf("a side unit visited %d times in four rounds", len(vs))
+		}
+		for i := 1; i < len(vs); i++ {
+			if g := vs[i].Sub(vs[i-1]); g < 16*time.Minute*85/100 || g > 16*time.Minute*125/100 {
+				t.Fatalf("a side unit's gap %s, its round 16 min", g)
+			}
+		}
+	}
+}
+
+// a hidden chat in the reserve, on fast: its socket stays and goes through
+// tor, no visit
+func TestAHiddenChatInTheReserveStaysLiveOverTorOnFast(t *testing.T) {
 	setRotation(t, 0, 0, 4, 1500*time.Millisecond)
+	setSide(t, 16, 3*time.Second)
 	socks := newSocksStandIn(t)
 	own := newRelayStandIn(t, 0)
 	useStandIns(t, modeBalanced, socks, own)
@@ -50,16 +173,9 @@ func TestAHiddenChatPastTheCapStaysLiveOverTorOnFast(t *testing.T) {
 	defer cancel()
 	go nostrSubscribeRunner(alone(ctx), hex.EncodeToString(p.pub[:]), mainPair(p.pub), rcv)
 	waitFor(t, "the hidden chat's socket", 20*time.Second, func() bool { return openOn(own, rcv) > 0 })
-	// a few rounds of the short schedule
 	time.Sleep(6 * time.Second)
 	if openOn(own, rcv) == 0 || everOn(own, rcv) != 1 {
-		t.Fatalf("open %d, read %d times: a hidden chat's socket rotated", openOn(own, rcv), everOn(own, rcv))
-	}
-	rot.Lock()
-	n, begun := len(rot.units), rot.begun
-	rot.Unlock()
-	if n != 0 || begun != 0 {
-		t.Fatalf("%d units in the rotation, %d visits: a hidden chat joined it", n, begun)
+		t.Fatalf("open %d, read %d times: a hidden chat in the reserve rotated", openOn(own, rcv), everOn(own, rcv))
 	}
 	for _, c := range own.snapshot() {
 		if !c.addrs[rcv] {
@@ -68,6 +184,44 @@ func TestAHiddenChatPastTheCapStaysLiveOverTorOnFast(t *testing.T) {
 		if _, ok := socks.nameOf(c.remote); !ok {
 			t.Fatal("the hidden chat's socket came from this phone's ip on fast")
 		}
+	}
+}
+
+// past the reserve a hidden chat visits on the side's round, on fast too
+// through tor, each visit under a socks name of its own
+func TestAHiddenChatPastTheReserveVisitsOverTorOnFast(t *testing.T) {
+	setRotation(t, 0, 0, 4, 1500*time.Millisecond)
+	setSide(t, 0, 2*time.Second)
+	socks := newSocksStandIn(t)
+	own := newRelayStandIn(t, 0)
+	useStandIns(t, modeBalanced, socks, own)
+	shortTurns(t)
+	freshInbox(t)
+	p := newXid(t)
+	rcv := mustRcv(t, p)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go nostrSubscribeRunner(alone(ctx), hex.EncodeToString(p.pub[:]), mainPair(p.pub), rcv)
+	waitFor(t, "three reads of the hidden chat", 40*time.Second, func() bool { return everOn(own, rcv) >= 3 })
+	names := map[string]bool{}
+	for _, c := range own.snapshot() {
+		if !c.addrs[rcv] {
+			continue
+		}
+		n, ok := socks.nameOf(c.remote)
+		if !ok {
+			t.Fatal("a hidden chat's visit came from this phone's ip on fast")
+		}
+		names[n] = true
+	}
+	if len(names) < 2 {
+		t.Fatalf("%d socks names over %d reads", len(names), everOn(own, rcv))
+	}
+	rot.Lock()
+	tokens := rot.tokens
+	rot.Unlock()
+	if tokens != rotBurst {
+		t.Fatalf("the hidden chat's visits paid from the main budget (%.2f of %.0f)", tokens, rotBurst)
 	}
 }
 
@@ -354,20 +508,20 @@ func TestAClientBuiltDuringARenewIsNotKept(t *testing.T) {
 func TestRelaysNotOursGoByTheirOwnCount(t *testing.T) {
 	ot, oo := torStreams.Load(), torStreamsOthers.Load()
 	t.Cleanup(func() { torStreams.Store(ot); torStreamsOthers.Store(oo) })
-	// what ours may hold at most leaves the others 12
-	if m := streamOthersMax(); m != 12 {
+	// what ours may hold at most leaves the others the floor of 4
+	if m := streamOthersMax(); m != 4 {
 		t.Fatalf("relays not ours may hold %d", m)
 	}
 	torStreams.Store(290)
-	torStreamsOthers.Store(10)
+	torStreamsOthers.Store(2)
 	if !streamRoomForOthers() {
-		t.Fatal("290 streams, 10 of them not ours: a public relay may not dial")
+		t.Fatal("290 streams, 2 of them not ours: a public relay may not dial")
 	}
 	torStreamsOthers.Store(streamOthersMax())
 	if streamRoomForOthers() {
 		t.Fatal("relays not ours at their share still dial")
 	}
-	torStreamsOthers.Store(10)
+	torStreamsOthers.Store(2)
 	torStreams.Store(torStreamCap)
 	if streamRoomForOthers() {
 		t.Fatal("a public relay dials at the full budget")

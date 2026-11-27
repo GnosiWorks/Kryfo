@@ -2185,7 +2185,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 			// cap (own_rotate.go). owed: a visit began and this entry has
 			// not caught up in it yet. inVisit: it still counts in the visit
 			var unit *rotUnit
-			if ownEntry && !backup && rotatedLane(lane) {
+			if ownEntry && !backup && rankedLane(lane) {
 				heard := liveHeardOf(rcvPk, first.saved)
 				if freshOf(ctx) != nil {
 					heard = time.Now().Unix()
