@@ -115,14 +115,12 @@ class _MenuBackdropState extends State<MenuBackdrop>
         final t = Curves.easeOut.transform(_c.value);
         // only the dark overlay animates: an animated blur sigma recomputes
         // the whole blur every frame and janks on weaker phones
-        // the blur fades with the dim both ways, so it never cuts in or out
-        return Opacity(
-          opacity: t,
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(color: Colors.black.withValues(alpha: 0.42)),
-          ),
+        final blur = BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: Container(color: Colors.black.withValues(alpha: 0.42 * t)),
         );
+        // on the way out the blur fades with the dim, or it cuts at the end
+        return widget.closing ? Opacity(opacity: t, child: blur) : blur;
       },
     );
   }

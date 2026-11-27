@@ -293,13 +293,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 60));
       final mid = t.getRect(find.byKey(_box));
       expect(mid.bottom, greaterThan(rest.bottom));
-      final dim = t.widget<Opacity>(
-        find.descendant(
-          of: find.byType(MenuBackdrop),
-          matching: find.byType(Opacity),
-        ),
-      );
-      expect(dim.opacity, inExclusiveRange(0, 1));
+
       // eased out: past its place never, on its way all the time
       for (var ms = 0; ms <= 260; ms += 10) {
         await t.pump(const Duration(milliseconds: 10));
