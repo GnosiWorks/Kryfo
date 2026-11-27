@@ -164,10 +164,18 @@ class ArrivalIo implements AppIo {
   // each one asked
   final handleAnswers = <String, String?>{};
   final handleAsks = <(String, String)>[];
+  // ids whose read does not reach the registry, and a read held open
+  final handleUnreached = <String>{};
+  Completer<void>? handleHold;
   @override
-  Future<String?> requestHandle(String id, String hint) async {
+  Future<({String? handle, bool settled})> requestHandle(
+    String id,
+    String hint,
+  ) async {
     handleAsks.add((id, hint));
-    return handleAnswers[id];
+    await handleHold?.future;
+    if (handleUnreached.contains(id)) return (handle: null, settled: false);
+    return (handle: handleAnswers[id], settled: true);
   }
 
   // each request named in the shade after it rang

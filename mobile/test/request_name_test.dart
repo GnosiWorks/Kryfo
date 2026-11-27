@@ -5,6 +5,7 @@
 // invite whose id is the very key that wrote, never a name merely typed,
 // never in a quiet session or a hidden chat. the shade keeps its plain and
 // hidden settings. the registry and the rows are stand-ins
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -19,8 +20,12 @@ import 'package:kryfo/main.dart'
         AppStateReceive,
         AppStateRoute,
         HaloEngine,
+        AppStateArrivals,
         IdentityFace,
         doorFrame,
+        handleFetchForTest,
+        nameIdOfForTest,
+        requestHandleOf,
         requestShadeName,
         useDatabasesForTest,
         useEngineForTest;
@@ -49,8 +54,8 @@ String _answer(String h, String id) => jsonEncode({
   'invite': 'kryfo://share?id=$id&onion=o.onion&xpub=00',
 });
 
-Future<String?> _check(String id, String hint, Map<String, String> reg) =>
-    checkedHandle(
+Future<String?> _check(String id, String hint, Map<String, String> reg) async =>
+    (await checkedHandle(
       id,
       hint,
       fetch: (url) async {
@@ -59,7 +64,7 @@ Future<String?> _check(String id, String hint, Map<String, String> reg) =>
       },
       idOf: (pub) => pub.replaceFirst('pub-', ''),
       idOfInvite: (inv) => Uri.parse(inv).queryParameters['id'],
-    );
+    )).handle;
 
 class _World {
   _World(HaloContainer c) : live = ArrivalRows(c);
@@ -82,6 +87,26 @@ class _World {
     w.app.sendModeForTest = mode;
     useDatabasesForTest(w.live, Session(w.live));
     return w;
+  }
+
+  // the empty opener a first contact sends ahead of their words
+  Future<void> starter({String? hint}) async {
+    final c = 'c${_n++}';
+    io.opens[c] = (
+      _s,
+      await wrapMessage(
+        '',
+        sender: SenderInfo(
+          haloId: _s,
+          edPub: 'ed-$_s',
+          onion: 'o-$_s',
+          xPub: 'x-$_s',
+          handle: hint,
+        ),
+      ),
+    );
+    await app.receiveOnion([c]);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
   }
 
   Future<void> text(String uid, {String? hint}) async {
@@ -172,19 +197,19 @@ void main() {
 
     test('nobody claimed it, the registry fails, or it is no handle', () async {
       expect(await _check(_s, 'wren_k', {}), isNull);
-      expect(
-        await checkedHandle(
-          _s,
-          'wren_k',
-          fetch: (_) async => throw Exception('no route'),
-          idOf: (p) => p,
-          idOfInvite: (_) => _s,
-        ),
-        isNull,
+      final unreached = await checkedHandle(
+        _s,
+        'wren_k',
+        fetch: (_) async => throw Exception('no route'),
+        idOf: (p) => p,
+        idOfInvite: (_) => _s,
       );
+      expect(unreached.handle, isNull);
+      // asking again later may answer
+      expect(unreached.settled, isFalse);
       var asked = 0;
       expect(
-        await checkedHandle(
+        (await checkedHandle(
           _s,
           'Kryfo Support',
           fetch: (_) async {
@@ -193,7 +218,7 @@ void main() {
           },
           idOf: (p) => p,
           idOfInvite: (_) => _s,
-        ),
+        )).handle,
         isNull,
       );
       expect(asked, 0);
@@ -314,5 +339,83 @@ void main() {
       expect(w.io.handleAsks, isEmpty);
       expect(w.io.shown, [(l10n.appNewRequest, l10n.appSomeoneYouHaveNot)]);
     });
+
+    test('their opener asks, and the request its words rang is named once '
+        'the read comes back', () async {
+      final w = await _World.make();
+      w.io.handleAnswers[_s] = 'wren_k';
+      w.io.handleHold = Completer<void>();
+      await w.starter(hint: 'wren_k');
+      await w.text('t1', hint: 'wren_k');
+      expect(w.io.handleAsks, [(_s, 'wren_k')]);
+      expect(w.io.shown, [(l10n.appNewRequest, l10n.appSomeoneYouHaveNot)]);
+      w.io.handleHold!.complete();
+      for (var i = 0; i < 5; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(w.io.retitled, [
+        (_s, l10n.appNewRequest, l10n.appRequestFrom('@wren_k')),
+      ]);
+    });
+
+    test('a read that did not reach the registry is asked again', () async {
+      final w = await _World.make();
+      w.io.handleUnreached.add(_s);
+      await w.text('t1', hint: 'wren_k');
+      w.io.handleUnreached.clear();
+      w.io.handleAnswers[_s] = 'wren_k';
+      await w.text('t2', hint: 'wren_k');
+      expect(w.io.handleAsks, hasLength(2));
+      expect(w.live.people[_s]!['handle'], 'wren_k');
+    });
+
+    test('one that came with no route is asked once there is one', () async {
+      final w = await _World.make(mode: 'private');
+      w.io.handleAnswers[_s] = 'wren_k';
+      await w.text('t1', hint: 'wren_k');
+      expect(w.io.handleAsks, isEmpty);
+      w.app.sendModeForTest = 'fast';
+      await w.app.checkWaitingRequestNames();
+      for (var i = 0; i < 5; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(w.io.handleAsks, [(_s, 'wren_k')]);
+      expect(w.live.people[_s]!['handle'], 'wren_k');
+    });
+  });
+
+  group('the read itself', () {
+    tearDown(() {
+      handleFetchForTest = null;
+      nameIdOfForTest = null;
+    });
+
+    test(
+      'goes the lane adding by @name takes, and checks the invite\'s id',
+      () async {
+        await _World.make();
+        final urls = <String>[];
+        String reg(String id) => jsonEncode({
+          'names': {'wren_k': 'pub-$id'},
+          'invite': 'kryfo://share?id=$id&onion=o.onion&xpub=00',
+        });
+        nameIdOfForTest = (pub) => pub.replaceFirst('pub-', '');
+        handleFetchForTest = (url) async {
+          urls.add(url);
+          return reg(_s);
+        };
+        expect((await requestHandleOf(_s, 'wren_k')).handle, 'wren_k');
+        expect(urls, [
+          'https://relay.kryfo.app/.well-known/kryfo.json?name=wren_k',
+        ]);
+        // the registry gives the name to someone else's key
+        handleFetchForTest = (_) async => reg(_other);
+        final not = await requestHandleOf(_s, 'wren_k');
+        expect(not.handle, isNull);
+        expect(not.settled, isTrue);
+        handleFetchForTest = (_) async => throw Exception('no circuit');
+        expect((await requestHandleOf(_s, 'wren_k')).settled, isFalse);
+      },
+    );
   });
 }

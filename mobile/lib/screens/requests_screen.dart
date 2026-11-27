@@ -8,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../back_on_top.dart' show backToPage;
 import '../lock_guard.dart' show lockGuard;
-import '../main.dart' show session, appState, AppStateContacts, AppStateRefresh;
+import '../main.dart'
+    show session, appState, AppStateArrivals, AppStateContacts, AppStateRefresh;
 import '../theme.dart';
 import '../widgets/breathing_ring.dart';
 import '../widgets/burn_fade.dart' show FadeFold;
@@ -142,6 +143,8 @@ class _RequestsScreenState extends State<RequestsScreen> {
   }
 
   Future<void> _read() async {
+    // an @name that could not be checked when it came is asked now
+    unawaited(appState.checkWaitingRequestNames());
     // support chats have their own inbox
     final rows = await session.requestsInbox();
     final previews = <String, String>{};

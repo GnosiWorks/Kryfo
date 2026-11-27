@@ -1427,7 +1427,6 @@ extension AppStateArrivals on AppState {
           await db.getContact(senderHaloId),
           db,
           to,
-          rang: false,
         );
       }
       if (desk_trace.tracing && !isGroup) {
@@ -1787,41 +1786,40 @@ extension AppStateArrivals on AppState {
       );
     }
     if (request) {
-      _requestHandleSoon(
-        senderHaloId,
-        env.senderHandle,
-        them,
-        db,
-        to,
-        rang: !suppress,
-      );
+      _requestHandleSoon(senderHaloId, env.senderHandle, them, db, to);
     }
     return to;
   }
 
   // a stranger's @name hint: one registry read in the background, and the
   // @name kept only when its invite is this very key's. never in a quiet
-  // session, for a hidden chat, or for one whose @name is known already
+  // session, for a hidden chat, or for one whose @name is known already.
+  // one that cannot be asked now waits for checkWaitingRequestNames
   void _requestHandleSoon(
     String id,
     String? hint,
     Map<String, Object?>? row,
     HaloDb db,
-    RouteTo to, {
-    required bool rang,
-  }) {
+    RouteTo to,
+  ) {
     if (hint == null || to != RouteTo.everyday || isDevChat(id)) return;
-    if (sessionQuiet || !registryReady) return;
     if (handleHint(row?['handle']) != null) return;
+    if (sessionQuiet || !registryReady) {
+      if (!sessionQuiet) _requestLookups.wait(id, hint);
+      return;
+    }
     if (!_requestLookups.take(id)) return;
     unawaited(() async {
       try {
-        final h = await _io.requestHandle(id, hint);
+        final got = await _io.requestHandle(id, hint);
+        if (!got.settled) _requestLookups.giveBack(id, hint);
+        final h = got.handle;
         // a decoy opened while it was asked: nothing more of it now
         if (h == null || sessionQuiet) return;
         await db.setContactHandle(id, h);
         await refreshContacts();
-        if (!rang) return;
+        // a request still up in the shade takes the name, whichever
+        // message of theirs rang it
         final who = requestShadeName(await db.getContact(id));
         if (who == null) return;
         await _io.retitleRequest(
@@ -1833,6 +1831,23 @@ extension AppStateArrivals on AppState {
         dlog('request name: not checked (${e.runtimeType})');
       }
     }());
+  }
+
+  /// the hints that waited for a route: asked now, when they can be. the
+  /// requests screen calls it as it opens
+  Future<void> checkWaitingRequestNames() async {
+    try {
+      if (sessionQuiet || !registryReady) return;
+      final db = session.primary;
+      for (final MapEntry(key: id, value: hint)
+          in _requestLookups.drain().entries) {
+        final row = await db.getContact(id);
+        if (row == null || (row['accepted'] as int? ?? 0) == 1) continue;
+        _requestHandleSoon(id, hint, row, db, RouteTo.everyday);
+      }
+    } catch (e) {
+      dlog('request names: waiting ones not asked (${e.runtimeType})');
+    }
   }
 
   // his own phone, everyday container only: what the support marker files.

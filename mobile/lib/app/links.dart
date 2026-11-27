@@ -1127,8 +1127,12 @@ Future<String> _registryGet(String url) {
 
 /// a stranger's @name hint, checked: one exact read of it, the one adding
 /// by @name makes, over the same lane. [hint] when its invite is [id]'s
-/// own, else null. the caller checks registryReady and the session first
-Future<String?> requestHandleOf(String id, String hint) => checkedHandle(
+/// own, else null; not settled when the registry was not reached. the
+/// caller checks registryReady and the session first
+Future<({String? handle, bool settled})> requestHandleOf(
+  String id,
+  String hint,
+) => checkedHandle(
   id,
   hint,
   fetch: _registryGet,

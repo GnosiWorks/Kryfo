@@ -93,7 +93,10 @@ List<Map<String, Object?>> _kept(MemDb db, String table, String address) => [
 // opens to, and a note of every call
 class _Io implements AppIo {
   @override
-  Future<String?> requestHandle(String id, String hint) async => null;
+  Future<({String? handle, bool settled})> requestHandle(
+    String id,
+    String hint,
+  ) async => (handle: null, settled: true);
 
   @override
   Future<void> retitleRequest(

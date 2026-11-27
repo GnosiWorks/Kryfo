@@ -16,8 +16,10 @@ String? handleHint(Object? raw) =>
     raw is String && _hintShape.hasMatch(raw) ? raw : null;
 
 /// [hint] when the registry's invite for it is [id]'s own, else null.
-/// [idOfInvite] reads the id an add would take off the invite
-Future<String?> checkedHandle(
+/// [settled] is false when the registry was not reached or busy: asking
+/// again later may still answer. [idOfInvite] reads the id an add would
+/// take off the invite
+Future<({String? handle, bool settled})> checkedHandle(
   String id,
   String hint, {
   required Future<String> Function(String url) fetch,
@@ -26,19 +28,24 @@ Future<String?> checkedHandle(
   required String? Function(String invite) idOfInvite,
 }) async {
   final h = handleHint(hint);
-  if (h == null) return null;
+  if (h == null) return (handle: null, settled: true);
   final inv = await resolveHandle(h, fetch, idOf: idOf, v4FaceOf: v4FaceOf);
-  if (inv.startsWith('error:')) return null;
-  return idOfInvite(inv) == id ? h : null;
+  if (inv.startsWith('error:')) {
+    final unreached = inv.contains('busy') || inv.contains('reach');
+    return (handle: null, settled: !unreached);
+  }
+  return (handle: idOfInvite(inv) == id ? h : null, settled: true);
 }
 
 /// the most a run asks the registry about strangers: a flood of requests
 /// does not become a flood of reads
 const kRequestLookupsMost = 20;
 
-/// who a run asked about already, answered or not. memory only
+/// who a run asked about already, answered or not, and the hints still
+/// waiting for a read. memory only
 class RequestLookups {
   final _asked = <String>{};
+  final _waiting = <String, String>{};
 
   /// true once for [id], while the run has reads left
   bool take(String id) {
@@ -46,8 +53,30 @@ class RequestLookups {
       return false;
     }
     _asked.add(id);
+    _waiting.remove(id);
     return true;
   }
 
-  void clear() => _asked.clear();
+  /// a read that did not reach the registry: [id] may be asked again
+  void giveBack(String id, String hint) {
+    _asked.remove(id);
+    wait(id, hint);
+  }
+
+  /// a hint that could not be asked about now (no route, a quiet session)
+  void wait(String id, String hint) {
+    if (_waiting.length < kRequestLookupsMost) _waiting[id] = hint;
+  }
+
+  /// the hints waiting, taken out
+  Map<String, String> drain() {
+    final out = Map.of(_waiting);
+    _waiting.clear();
+    return out;
+  }
+
+  void clear() {
+    _asked.clear();
+    _waiting.clear();
+  }
 }

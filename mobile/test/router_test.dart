@@ -153,7 +153,10 @@ class _Seal implements VaultSeal {
 
 class _Io implements AppIo {
   @override
-  Future<String?> requestHandle(String id, String hint) async => null;
+  Future<({String? handle, bool settled})> requestHandle(
+    String id,
+    String hint,
+  ) async => (handle: null, settled: true);
 
   @override
   Future<void> retitleRequest(

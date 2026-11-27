@@ -235,8 +235,10 @@ class AppIo {
 
   // what this process showed for a chat leaves the shade
   // a stranger's @name hint, checked at the registry (requestHandleOf)
-  Future<String?> requestHandle(String id, String hint) =>
-      requestHandleOf(id, hint);
+  Future<({String? handle, bool settled})> requestHandle(
+    String id,
+    String hint,
+  ) => requestHandleOf(id, hint);
 
   // a request up in the shade, named once its @name checked out
   Future<void> retitleRequest(String payload, String title, String body) =>
