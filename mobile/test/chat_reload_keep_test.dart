@@ -55,6 +55,8 @@ class _Db extends DevTestDb {
 
   // pages fetched above the newest one
   int olderPages = 0;
+  // reads of the newest page, as a chat opens
+  int newestPages = 0;
   // reads of every row held (a full reload), and how many each brought
   int fullReads = 0;
   int lastFull = 0;
@@ -134,6 +136,7 @@ class _Db extends DevTestDb {
     int limit = 60,
   }) async {
     if (beforeRowid != null) olderPages++;
+    if (beforeRowid == null) newestPages++;
     final all = [
       for (final r in _thread(peerId))
         if (beforeRowid == null || (r['id'] as int) < beforeRowid) r,
@@ -454,6 +457,21 @@ void main() {
 
   bool seen(String text) =>
       find.text(text, findRichText: true).hitTestable().evaluate().isNotEmpty;
+
+  testWidgets('a chat opening reads its thread once, and again only when '
+      'it changes', (t) async {
+    lockState.openForTest();
+    await devOpen(t, chat());
+    await settle(t);
+    // the unread count it clears tells the app, which tells the chat: the
+    // thread did not change, so nothing is read again
+    expect(db.newestPages, 1);
+    expect(db.fullReads, 0);
+    expect(seen('note 399'), isTrue);
+    await arrive(t, 1);
+    expect(seen('new 1'), isTrue);
+    await devClose(t);
+  });
 
   testWidgets('back in front, it shows what came while it was away and '
       'takes down what rang', (t) async {

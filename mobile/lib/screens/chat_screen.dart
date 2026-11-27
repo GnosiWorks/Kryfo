@@ -2015,6 +2015,9 @@ class _ChatScreenState extends State<ChatScreen>
     Future.delayed(const Duration(milliseconds: 1200), () {
       if (mounted) _suppressSticky = false;
     });
+    // the load reads the thread as it is now: only a bump after this one
+    // reads it again, or every open read it twice
+    _lastRev = appState.chatRevOf(widget.peerHaloId);
     // read once more against the app as it is now: what failed while the
     // chat was shut is tried, and what changed while it loaded is shown
     _loadMessages().then((_) => _onAppStateChanged());
@@ -4034,14 +4037,15 @@ class _ChatScreenState extends State<ChatScreen>
       _devChat = await session.devChat.load();
       _syncDev();
     }
+    // a reload rebuilds the whole page for each: only what changed does
     session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _backPaired = v);
+      if (mounted && v != _backPaired) setState(() => _backPaired = v);
     });
     session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _blocked = v);
+      if (mounted && v != _blocked) setState(() => _blocked = v);
     });
     session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _muted = v);
+      if (mounted && v != _muted) setState(() => _muted = v);
     });
     // a reload keeps the pages already scrolled in: a receipt, a reaction
     // or an edit must not drop what is being read. a jump to a far message
