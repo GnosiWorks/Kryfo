@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
-// light cover traffic. while the phone is already connected, now and then a
-// dummy wrap goes to one of its own receive addresses: an existing contact's
-// mailbox, on the everyday send lane, to our stores, as a message from that
-// contact would land there. the phone's own runner fetches it, sees its
+// light cover traffic, while kryfo is in use. while the phone is already
+// connected, now and then a dummy wrap goes to one of its own receive
+// addresses: an existing contact's mailbox, on a one-off tor path of its
+// own, to our stores, as a message from that contact would land there. the phone's own runner fetches it, sees its
 // seal is the cover key's, and keeps it as seen like any message. the relay
 // keeps it its two weeks, as any wrap. dart never sees one.
 //
@@ -21,6 +21,10 @@ package main
 //     streams to spare, never two at once. a closed gate drops the dummy
 //   - the three text sizes, weighted by what this phone's mailboxes got
 //   - live units only: a rotated one reads twelve hours again each visit
+//   - never a blocked contact's mailbox, never one gone hidden
+//   - only while every store's relay info lists cover/1, and not within a
+//     month of a knock registration this phone signed
+// it does not hide when real 1:1 messages arrive: their receipts mark them
 
 import "C"
 
@@ -67,6 +71,9 @@ const coverTag = "cover/1"
 // the relay info check's own lane: it ties to nothing else
 const laneCoverInfo = "coverinfo"
 
+// the kind of a dummy's one-off lane (coverLane)
+const laneCover = "cover"
+
 // vars for the tests
 var (
 	// the mean gap, coverMeanDefault but in the tests
@@ -76,6 +83,7 @@ var (
 	coverInfoEvery = 6 * time.Hour
 	coverInfoHolds = 24 * time.Hour
 	coverInfoRetry = 15 * time.Minute
+	coverInfoFirst = 2 * time.Minute
 	// a draw this late by the wall clock came across a sleep: dropped
 	coverLate = 3 * time.Second
 	// bytes on the wire in any 24 hours, by coverCost
@@ -83,10 +91,10 @@ var (
 	coverDay     = 24 * time.Hour
 	// publish places left free for real sends
 	coverPubRoom = 8
-	// the strict variant (COVER-064 decision 1): only while an everyday
-	// publish socket is open already, so never a new circuit. off: dummies
-	// would follow real sends only
-	coverWarmOnly = false
+	// how long a dummy's lane outlives the call: its slowest entry may
+	// still dial for publishWait, its sockets close on their own pubIdle
+	// after, the name goes a little after that
+	coverLaneKeep = func() time.Duration { return publishWait + pubIdle + 5*time.Second }
 	// the clock, a seam for the tests
 	coverNow = time.Now
 )
@@ -569,23 +577,20 @@ func coverOwnList() bool {
 // tor streams past the share kept for our relays and sends
 func torStreamsSpare() bool { return streamRoomForOthers() }
 
-// no waiter in the publish line and coverPubRoom places free. warm only:
-// an everyday socket open already
+// no waiter in the publish line and coverPubRoom places free
 func coverPubSpare() bool {
 	pubMu.Lock()
 	defer pubMu.Unlock()
-	if len(pubWaiters) > 0 || len(pubSocks)+pubReserved+coverPubRoom > pubCap {
-		return false
-	}
-	if !coverWarmOnly {
-		return true
-	}
-	for k, s := range pubSocks {
-		if k.lane == laneEveryday && s.r != nil {
-			return true
-		}
-	}
-	return false
+	return len(pubWaiters) == 0 && len(pubSocks)+pubReserved+coverPubRoom <= pubCap
+}
+
+// a lane of a dummy's own: a fresh socks name, so a circuit of its own on
+// the tor connection there is, as a foreign sender's would be. it shares
+// nothing with sends, receipts or other dummies
+func coverLane() string {
+	b := make([]byte, 8)
+	rand.Read(b)
+	return laneCover + ":" + hex.EncodeToString(b)
 }
 
 // our stores said yes to cover, and not too long ago
@@ -644,7 +649,7 @@ func coverInfoLoop() {
 		defer cover.Unlock()
 		return d/2 + time.Duration(cover.rnd.Int64N(int64(d)))
 	}
-	wait := jitter(2 * time.Minute)
+	wait := jitter(coverInfoFirst)
 	for {
 		cover.Lock()
 		if !cover.on {
@@ -779,13 +784,16 @@ func coverFire() {
 	cover.spent = append(cover.spent, coverSpend{now, cost})
 	cover.sent++
 	cover.Unlock()
+	lane := coverLane()
 	go func() {
 		defer done()
 		ctx, cancel := context.WithTimeout(asCover(context.Background()), publishWait)
 		defer cancel()
-		if nostrPublishOn(ctx, laneEveryday, ev, routeEnded()) == 0 {
+		if nostrPublishOn(ctx, lane, ev, routeEnded()) == 0 {
 			log.Printf("nostr: a cover wrap went nowhere")
 		}
+		// its sockets idle out as a real send's do, then the name goes
+		time.AfterFunc(coverLaneKeep(), func() { dropLane(lane) })
 	}()
 }
 

@@ -32,7 +32,7 @@ import (
 func coverSwitches(t *testing.T) {
 	t.Helper()
 	oldLens, oldSee, oldMean, oldLate, oldMost := coverLens, coverSeeOff, coverMean, coverLate, coverDayMost
-	oldWarm, oldRoom, oldNow := coverWarmOnly, coverPubRoom, coverNow
+	oldKeep, oldRoom, oldNow := coverLaneKeep, coverPubRoom, coverNow
 	if os.Getenv("COVERLEN_OFF") == "1" {
 		coverLens[0] = 1331
 	}
@@ -47,7 +47,7 @@ func coverSwitches(t *testing.T) {
 	t.Cleanup(func() {
 		coverReset()
 		coverLens, coverSeeOff, coverMean, coverLate, coverDayMost = oldLens, oldSee, oldMean, oldLate, oldMost
-		coverWarmOnly, coverPubRoom, coverNow = oldWarm, oldRoom, oldNow
+		coverLaneKeep, coverPubRoom, coverNow = oldKeep, oldRoom, oldNow
 		cover.Lock()
 		cover.contentLen = [3]int{}
 		coverDropHook = nil
@@ -303,10 +303,13 @@ func TestCoverIsRefusedByAnEngineWithoutIt(t *testing.T) {
 }
 
 // what a dummy opens is what one real send to one more chat opens: one
-// socket per store entry, under the everyday name, publishing to one
-// address, no subscription on it. never two dummies at once
+// socket per store entry, publishing to one address, no subscription on
+// it. but on a path of its own: never the everyday send circuit, never a
+// listening socket's, never another dummy's, and its name gone once its
+// sockets idled out. never two dummies at once
 func TestCoverOpensWhatARealSendOpens(t *testing.T) {
 	r := newCoverRig(t, 2)
+	coverLaneKeep = func() time.Duration { return 2 * time.Second }
 	// the publish sockets to addr on both stores
 	pubConns := func(addr string) []siConn {
 		var out []siConn
@@ -319,10 +322,15 @@ func TestCoverOpensWhatARealSendOpens(t *testing.T) {
 		}
 		return out
 	}
+	nameOf := func(c siConn) string {
+		n, _ := r.socks.nameOf(c.remote)
+		return n
+	}
 	coverOne(t)
 	evs := takenBy(r.a)
 	if len(evs) != 1 {
-		t.Fatalf("%d wraps", len(evs))
+		_, _, _, d := coverCounts()
+		t.Fatalf("%d wraps, drops %v", len(evs), d)
 	}
 	dummy := pubConns(wrapAddr(evs[0]))
 	// a real send to someone new, as the app makes it
@@ -340,12 +348,61 @@ func TestCoverOpensWhatARealSendOpens(t *testing.T) {
 		t.Fatalf("a dummy opened %d publish sockets, a real send %d (want one per store entry, 2)", len(dummy), len(real))
 	}
 	for i, c := range append(slices.Clone(dummy), real...) {
-		n, _ := r.socks.nameOf(c.remote)
-		if n != laneName(laneEveryday) {
-			t.Fatalf("socket %d not under the everyday name", i)
-		}
 		if len(c.subIDs) > 0 || len(c.published) != 1 {
 			t.Fatalf("socket %d: %d subscriptions, %d addresses", i, len(c.subIDs), len(c.published))
+		}
+	}
+	every := laneName(laneEveryday)
+	if nameOf(real[0]) != every || nameOf(real[1]) != every {
+		t.Fatal("the real send not under the everyday name")
+	}
+	first := nameOf(dummy[0])
+	if first == "" || first == every || nameOf(dummy[1]) != first {
+		t.Fatal("the dummy rode the everyday send circuit, or no one name of its own")
+	}
+	// nor a listening socket's
+	for _, s := range []*relayStandIn{r.a, r.b} {
+		for _, c := range s.snapshot() {
+			if len(c.subIDs) > 0 && nameOf(c) == first {
+				t.Fatal("the dummy shares a name with a listening socket")
+			}
+		}
+	}
+	// its name goes once its sockets are idle
+	waitFor(t, "the dummy's lane let go", 20*time.Second, func() bool {
+		laneMu.Lock()
+		defer laneMu.Unlock()
+		// earlier tests' dummies keep theirs a while: this one's alone
+		for l, n := range laneNames {
+			if laneKind(l) == laneCover && n == first {
+				return false
+			}
+		}
+		return true
+	})
+	// the next dummy: a path of its own again
+	coverOne(t)
+	var dummies []nostr.Event
+	for _, ev := range takenBy(r.a) {
+		if slices.Contains(r.l.contacts, wrapAddr(ev)) {
+			dummies = append(dummies, ev)
+		}
+	}
+	if len(dummies) != 2 {
+		t.Fatalf("%d dummies", len(dummies))
+	}
+	var second []siConn
+	for _, c := range pubConns(wrapAddr(dummies[1])) {
+		if !slices.ContainsFunc(dummy, func(d siConn) bool { return d.remote == c.remote }) {
+			second = append(second, c)
+		}
+	}
+	if len(second) == 0 {
+		t.Fatal("the second dummy opened no socket of its own")
+	}
+	for _, c := range second {
+		if n := nameOf(c); n == first || n == every {
+			t.Fatal("the second dummy shares a path")
 		}
 	}
 	// one on its way: the next is dropped
@@ -425,13 +482,6 @@ func TestCoverGatesDropIt(t *testing.T) {
 	}
 	if sent, _, _, _ := coverCounts(); sent != 0 || len(takenBy(r.a)) != 0 {
 		t.Fatalf("a closed gate sent %d", sent)
-	}
-	// the strict variant: no everyday socket open, no dummy
-	coverWarmOnly = true
-	coverFire()
-	coverWarmOnly = false
-	if sent, _, _, _ := coverCounts(); sent != 0 {
-		t.Fatal("the strict variant sent with no everyday socket open")
 	}
 	// and every gate open again: it goes
 	coverOne(t)
@@ -877,13 +927,11 @@ func TestCoverInfoLoopAsksOnItsOwn(t *testing.T) {
 	}
 	before := asked()
 	coverMean = time.Hour
-	old := coverInfoRetry
-	coverInfoRetry = 100 * time.Millisecond
-	t.Cleanup(func() { coverInfoRetry = old })
-	// the first ask waits a minute or two: drawn short here by asking
-	// through the retry path once the loop runs
+	old, oldFirst := coverInfoRetry, coverInfoFirst
+	coverInfoRetry, coverInfoFirst = 100*time.Millisecond, 200*time.Millisecond
+	t.Cleanup(func() { coverInfoRetry, coverInfoFirst = old, oldFirst })
 	coverSet(true)
-	waitFor(t, "the loop asked", 200*time.Second, func() bool {
+	waitFor(t, "the loop asked", 20*time.Second, func() bool {
 		cover.Lock()
 		defer cover.Unlock()
 		return cover.infoYes
