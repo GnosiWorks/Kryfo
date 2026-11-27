@@ -27,6 +27,7 @@ import 'package:kryfo/main.dart'
         AppStateOutbox,
         AppStateMessages,
         AppStateRoute,
+        AppStateProfile,
         AppStateRefresh;
 import 'package:kryfo/message_envelope.dart' show grindPow, powBits, verifyPow;
 import 'package:kryfo/album.dart' show AlbumTag;
@@ -1106,6 +1107,13 @@ void main() {
       'msg_uid': 'their-1',
       'sent_at': DateTime.now().millisecondsSinceEpoch,
     });
+    // their words are proof they engaged: the app marks them added back
+    await mem.update(
+      'contacts',
+      {'back_paired': 1},
+      where: 'halo_id = ?',
+      whereArgs: [_peer],
+    );
     appState.chatChanged(_peer);
     await settle(t);
     expect(find.text(l10n.chatSeesInRequests), findsNothing);

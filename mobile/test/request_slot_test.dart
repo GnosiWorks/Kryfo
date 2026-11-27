@@ -70,7 +70,11 @@ void main() {
       'Future<void> _sendOneImage(',
       'Future<void> _sendTray(',
     ]) {
-      final b = bodyOf(src, fn);
+      var b = bodyOf(src, fn);
+      // a helper it only defines runs nothing before the check
+      if (b.contains('Future<void> drop(')) {
+        b = b.replaceFirst(bodyOf(b, 'Future<void> drop('), '');
+      }
       final at = b.indexOf('_requestLocked || _sayMediaLater()');
       expect(at, greaterThan(0), reason: fn);
       expect(
