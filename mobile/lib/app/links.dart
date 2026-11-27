@@ -1125,6 +1125,18 @@ Future<String> _registryGet(String url) {
   return sessionQuiet ? engine.decoyTorGetJson(url) : engine.torGetJson(url);
 }
 
+/// a stranger's @name hint, checked: one exact read of it, the one adding
+/// by @name makes, over the same lane. [hint] when its invite is [id]'s
+/// own, else null. the caller checks registryReady and the session first
+Future<String?> requestHandleOf(String id, String hint) => checkedHandle(
+  id,
+  hint,
+  fetch: _registryGet,
+  idOf: nameIdOfForTest ?? engine.idFromEdPub,
+  v4FaceOf: v4FaceOfLink,
+  idOfInvite: (inv) => linkPartsOf(inv)?['id'],
+);
+
 /// find by @name: one exact lookup of [name]. the caller checks
 /// registryReady first
 Future<({PublicHandle? who, PeopleError error})> lookupNameExact(String name) =>

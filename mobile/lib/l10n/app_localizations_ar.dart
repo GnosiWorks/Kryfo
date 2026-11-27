@@ -449,6 +449,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'راسلك شخص لم تُضِفه';
 
   @override
+  String appRequestFrom(String name) {
+    return 'راسلك $name';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'جارٍ إعداد مفاتيحك';
 
   @override

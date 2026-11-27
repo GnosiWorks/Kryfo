@@ -201,6 +201,7 @@ import 'supporter.dart';
 import 'chat_shots.dart';
 import 'clear_chat.dart';
 import 'message_envelope.dart';
+import 'request_name.dart';
 import 'polls.dart';
 import 'file_kind.dart' show extOf, nameSaysPicture;
 import 'open_file.dart' show nameSaysVideo, shareGoesWithLock;

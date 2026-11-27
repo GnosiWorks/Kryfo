@@ -436,6 +436,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'Nowa wiadomość od kogoś spoza twoich kontaktów';
 
   @override
+  String appRequestFrom(String name) {
+    return 'Nowa wiadomość od $name';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'Przygotowuję twoje klucze';
 
   @override

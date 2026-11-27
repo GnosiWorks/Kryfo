@@ -795,6 +795,19 @@ mixin _ContactRows {
   }
 
   // of those, the ones who asked: what the requests inbox shows
+  /// the @names the registry answered for requests' own keys, by id
+  Future<Map<String, String>> requestHandles() async {
+    final db = await open();
+    final rows = await db.query(
+      'contacts',
+      columns: ['halo_id', 'handle'],
+      where: '($kRequestRows) AND handle IS NOT NULL',
+    );
+    return {
+      for (final r in rows) r['halo_id'] as String: r['handle'] as String,
+    };
+  }
+
   Future<List<Map<String, Object?>>> askedRequests() async {
     final db = await open();
     return db.query('contacts', where: kRequestRows, orderBy: 'last_seen DESC');

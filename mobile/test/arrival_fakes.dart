@@ -160,6 +160,24 @@ class ArrivalSeal implements VaultSeal {
 }
 
 class ArrivalIo implements AppIo {
+  // what the registry answers a stranger's @name hint with, by id, and
+  // each one asked
+  final handleAnswers = <String, String?>{};
+  final handleAsks = <(String, String)>[];
+  @override
+  Future<String?> requestHandle(String id, String hint) async {
+    handleAsks.add((id, hint));
+    return handleAnswers[id];
+  }
+
+  // each request named in the shade after it rang
+  final retitled = <(String, String, String)>[];
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async => retitled.add((payload, title, body));
   @override
   Future<String> pinFirst(List<(int, String)> peers) async => 'ok';
   // the top chats told at a start, each time
@@ -620,6 +638,13 @@ class ArrivalRows implements HaloDb {
     _hit('setContactHandle', haloId, null);
     people[haloId]?['handle'] = handle;
   }
+
+  @override
+  Future<Map<String, String>> requestHandles() async => {
+    for (final e in people.entries)
+      if (e.value['accepted'] == 0 && e.value['handle'] is String)
+        e.key: e.value['handle'] as String,
+  };
 
   @override
   Future<void> setNameCheck(String haloId, int flags) async {

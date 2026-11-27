@@ -4882,6 +4882,7 @@ class _ChatScreenState extends State<ChatScreen>
             edPub: appState.sessionEdPub,
             onion: appState.sessionOnion,
             xPub: appState.sessionXPub,
+            handle: appState.myHandleHint,
           ),
           // or a retried sticker arrives as its emoji
           sticker: msg.sticker?.value,
@@ -6123,6 +6124,7 @@ class _ChatScreenState extends State<ChatScreen>
           edPub: appState.sessionEdPub,
           onion: appState.sessionOnion,
           xPub: appState.sessionXPub,
+          handle: appState.myHandleHint,
           avatar: appState.myAvatar,
         ),
         progressKey: _memo,
@@ -6531,6 +6533,7 @@ class _ChatScreenState extends State<ChatScreen>
             edPub: appState.sessionEdPub,
             onion: appState.sessionOnion,
             xPub: appState.sessionXPub,
+            handle: appState.myHandleHint,
           ),
           sticker: sticker?.value,
           writtenAt: msg.when.millisecondsSinceEpoch,

@@ -417,6 +417,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'আপনি যোগ করেননি এমন কেউ আপনাকে লিখেছেন';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name আপনাকে লিখেছেন';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'আপনার চাবি তৈরি হচ্ছে';
 
   @override

@@ -92,6 +92,15 @@ List<Map<String, Object?>> _kept(MemDb db, String table, String address) => [
 // signal and the engine as the receive side reaches them: what a cipher
 // opens to, and a note of every call
 class _Io implements AppIo {
+  @override
+  Future<String?> requestHandle(String id, String hint) async => null;
+
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async {}
   // nothing here types
   @override
   Future<String> typingSeal(String peer, String plain) =>

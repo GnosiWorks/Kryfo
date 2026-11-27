@@ -1417,6 +1417,19 @@ extension AppStateArrivals on AppState {
       if (env.senderAvatar != null) {
         await db.setContactAvatar(senderHaloId, env.senderAvatar);
       }
+      // and the @name they say is theirs, checked before it shows
+      if (!isGroup &&
+          env.senderHandle != null &&
+          !await db.isAccepted(senderHaloId)) {
+        _requestHandleSoon(
+          senderHaloId,
+          env.senderHandle,
+          await db.getContact(senderHaloId),
+          db,
+          to,
+          rang: false,
+        );
+      }
       if (desk_trace.tracing && !isGroup) {
         desk_trace.trace('message in: a word with nothing to show');
       }
@@ -1681,7 +1694,11 @@ extension AppStateArrivals on AppState {
       // a stranger chose these words; they do not go on a lock screen
       // where anyone nearby reads them. that a request arrived is enough.
       notifTitle = l10n.appNewRequest;
-      notifBody = l10n.appSomeoneYouHaveNot;
+      // the name you gave or their checked @name, never one they typed
+      final who = requestShadeName(them);
+      notifBody = who == null
+          ? l10n.appSomeoneYouHaveNot
+          : l10n.appRequestFrom(who);
       notifPayload = senderHaloId;
       request = true;
       suppress = reading || await db.isMuted(senderHaloId);
@@ -1769,7 +1786,53 @@ extension AppStateArrivals on AppState {
         request: request,
       );
     }
+    if (request) {
+      _requestHandleSoon(
+        senderHaloId,
+        env.senderHandle,
+        them,
+        db,
+        to,
+        rang: !suppress,
+      );
+    }
     return to;
+  }
+
+  // a stranger's @name hint: one registry read in the background, and the
+  // @name kept only when its invite is this very key's. never in a quiet
+  // session, for a hidden chat, or for one whose @name is known already
+  void _requestHandleSoon(
+    String id,
+    String? hint,
+    Map<String, Object?>? row,
+    HaloDb db,
+    RouteTo to, {
+    required bool rang,
+  }) {
+    if (hint == null || to != RouteTo.everyday || isDevChat(id)) return;
+    if (sessionQuiet || !registryReady) return;
+    if (handleHint(row?['handle']) != null) return;
+    if (!_requestLookups.take(id)) return;
+    unawaited(() async {
+      try {
+        final h = await _io.requestHandle(id, hint);
+        // a decoy opened while it was asked: nothing more of it now
+        if (h == null || sessionQuiet) return;
+        await db.setContactHandle(id, h);
+        await refreshContacts();
+        if (!rang) return;
+        final who = requestShadeName(await db.getContact(id));
+        if (who == null) return;
+        await _io.retitleRequest(
+          id,
+          l10n.appNewRequest,
+          l10n.appRequestFrom(who),
+        );
+      } catch (e) {
+        dlog('request name: not checked (${e.runtimeType})');
+      }
+    }());
   }
 
   // his own phone, everyday container only: what the support marker files.
@@ -1865,6 +1928,15 @@ extension AppStateArrivals on AppState {
       dlog('shield: $e');
     }
   }
+}
+
+/// who a request's notification names: the name you gave them, else their
+/// @name once the registry answered it for their key, else no one
+String? requestShadeName(Map<String, Object?>? contact) {
+  final n = (contact?['nickname'] as String?)?.trim();
+  if (n != null && n.isNotEmpty) return n;
+  final h = handleHint(contact?['handle']);
+  return h == null ? null : '@$h';
 }
 
 /// who a notification names: the name you gave them, else "someone". never

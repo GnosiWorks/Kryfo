@@ -1078,6 +1078,31 @@ Future<void> showCatchUpToast(int messages, int chats) async {
 
 const _catchUpTag = 'catch_up';
 
+/// a request still up in the shade says [title] and [body] from now on,
+/// with no sound: its @name was checked after it rang. one posted plain,
+/// shared or for a hidden chat has no fold here and stays as it is
+Future<void> retitleRequestFold(String chat, String title, String body) =>
+    _foldTurnOf<void>(() async {
+      if (await quietNow()) return;
+      if (await loadNotifPlain() || await loadHideNotifContent()) return;
+      final fold = _folds[chat];
+      if (fold == null || fold.channel != _requestsChannel) return;
+      if (!await _foldUp(fold)) return;
+      for (var i = 0; i < fold.lines.length; i++) {
+        final l = fold.lines[i];
+        if (l.hidden) continue;
+        fold.lines[i] = _Line(
+          uid: l.uid,
+          title: title,
+          body: body,
+          hidden: false,
+          burnAt: l.burnAt,
+          at: l.at,
+        );
+      }
+      await _postFold(fold, alert: false);
+    });
+
 Future<int?> _ringFold({
   required String chat,
   required String tag,

@@ -70,12 +70,14 @@ extension AppStateRefresh on AppState {
   Future<void> _refreshContactsNow() async {
     final s = session;
     final (list, pending, dev) = await _contactsOf(s);
+    final asked = await _requestHandlesOf(s);
     final waiting = _devModeIn(s) ? await s.support.waiting() : null;
     // a session swapped while this read keeps what it was given
     if (!identical(s, _session)) return;
     _photosFollow(s);
     contacts = list;
     contactHandles = {
+      ...asked,
       for (final c in list)
         if (c.handle != null) c.haloId: c.handle!,
     };
@@ -132,6 +134,17 @@ extension AppStateRefresh on AppState {
       body.isEmpty ? null : body,
       at is! num ? null : DateTime.fromMillisecondsSinceEpoch(at.toInt()),
     );
+  }
+
+  // the checked @names of requests, for their chat's header: a request is
+  // not in the contacts list
+  Future<Map<String, String>> _requestHandlesOf(Session s) async {
+    try {
+      return await s.requestHandles();
+    } catch (e) {
+      dlog('request names: not read (${e.runtimeType})');
+      return const {};
+    }
   }
 
   Future<(List<ContactPreview>, int, DevRow?)> _contactsOf(Session s) async {

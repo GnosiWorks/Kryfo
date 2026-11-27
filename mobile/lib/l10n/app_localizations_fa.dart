@@ -417,6 +417,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'کسی که اضافه‌اش نکرده‌اید به شما پیام داده است';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name به شما پیام داده است';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'آماده‌سازی کلیدهای شما';
 
   @override

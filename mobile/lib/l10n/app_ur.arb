@@ -92,6 +92,7 @@
   "appPhoto": "تصویر",
   "appNewRequest": "نئی درخواست",
   "appSomeoneYouHaveNot": "کسی ایسے شخص نے آپ کو لکھا ہے جسے آپ نے شامل نہیں کیا",
+  "appRequestFrom": "{name} نے آپ کو لکھا ہے",
   "appSettingUpYourKeys": "آپ کی کلیدیں تیار ہو رہی ہیں",
   "appOpeningYourChats": "آپ کی چیٹس کھل رہی ہیں",
   "appStartingTor": "Tor شروع ہو رہا ہے",

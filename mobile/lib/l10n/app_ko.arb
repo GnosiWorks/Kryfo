@@ -92,6 +92,7 @@
   "appPhoto": "사진",
   "appNewRequest": "새 요청",
   "appSomeoneYouHaveNot": "추가하지 않은 사람이 메시지를 보냈어요",
+  "appRequestFrom": "{name}에게서 메시지가 왔어요",
   "appSettingUpYourKeys": "키 설정 중",
   "appOpeningYourChats": "채팅 여는 중",
   "appStartingTor": "Tor 시작 중",

@@ -265,9 +265,19 @@ class _RequestsScreenState extends State<RequestsScreen> {
   }
 
   Future<void> _block(String id) async {
+    final row = _rows.rows.where((r) => r['halo_id'] == id).firstOrNull;
     final ok = await showConfirmSheet(
       context,
-      title: l10n.requestsBlock(id),
+      // the name you gave or their checked @name, as the card says it
+      title: l10n.requestsBlock(
+        row == null
+            ? id
+            : requestTitle(
+                '',
+                nickname: row['nickname'] as String?,
+                handle: row['handle'] as String?,
+              ).ifEmpty(id),
+      ),
       line: l10n.requestsNothingMoreFromThem,
       yes: l10n.commonBlock,
     );
@@ -308,6 +318,11 @@ class _RequestsScreenState extends State<RequestsScreen> {
               child: _RequestCard(
                 order: i,
                 haloId: id,
+                title: requestTitle(
+                  id,
+                  nickname: row['nickname'] as String?,
+                  handle: row['handle'] as String?,
+                ),
                 avatar: (row['avatar'] as num?)?.toInt(),
                 preview: _previews[id] ?? '',
                 introducer: _introducers[id],
@@ -423,6 +438,8 @@ class _RequestsScreenState extends State<RequestsScreen> {
 class _RequestCard extends StatelessWidget {
   final int order;
   final String haloId;
+  // requestTitle: the name you gave, their checked @name, else the words
+  final String title;
   final int? avatar;
   final String preview;
   final _Introducer? introducer;
@@ -435,6 +452,7 @@ class _RequestCard extends StatelessWidget {
   const _RequestCard({
     required this.order,
     required this.haloId,
+    required this.title,
     this.avatar,
     required this.preview,
     this.introducer,
@@ -478,8 +496,8 @@ class _RequestCard extends StatelessWidget {
                         children: [
                           Flexible(
                             child: Text(
-                              requestTitle(haloId),
-                              style: requestTitle(haloId) == haloId
+                              title,
+                              style: title == haloId
                                   ? HaloType.mono(
                                       size: 12,
                                       color: HaloColors.text,
@@ -602,4 +620,8 @@ class _Answer extends StatelessWidget {
       ),
     );
   }
+}
+
+extension on String {
+  String ifEmpty(String other) => isEmpty ? other : this;
 }
