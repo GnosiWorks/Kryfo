@@ -573,8 +573,9 @@ func TestLoadTor(t *testing.T) {
 	}
 	// a relay not ours in the list, as the app's (LT_PUBLIC=0: none)
 	pub := ltEnv("LT_PUBLIC", 1) == 1
+	var r3 *ltRelay
 	if pub {
-		r3 := newLtRelay(t, "public", bin, 0)
+		r3 = newLtRelay(t, "public", bin, 0)
 		route[ltPublicOnion] = strings.TrimPrefix(r3.direct(), "ws://")
 	}
 	tr := startLtJamChild(t, route)
@@ -628,7 +629,8 @@ func TestLoadTor(t *testing.T) {
 	var whos []ltWho
 	for i := 0; i < n; i++ {
 		p := ltXid("contact " + strconv.Itoa(i))
-		hidden := i%20 == 7
+		// LT_HIDDEN=0: no hidden chats
+		hidden := i%20 == 7 && ltEnv("LT_HIDDEN", 1) == 1
 		ph := hex.EncodeToString(p.pub[:])
 		contactPeers = append(contactPeers, p)
 		hiddenOf[ph] = hidden
@@ -755,6 +757,10 @@ func TestLoadTor(t *testing.T) {
 		}
 		r.start()
 		r.selfCheck(t)
+	}
+	// the relay not ours starts empty
+	if r3 != nil {
+		r3.start()
 	}
 
 	ctx, cancel := context.WithCancel(context.Background())
