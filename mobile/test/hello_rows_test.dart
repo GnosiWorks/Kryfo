@@ -1830,6 +1830,19 @@ void main() {
       expect(await theyRead(p), isNull);
     });
 
+    test('back-paired by their message alone, nothing of mine sealed since, '
+        'then the chat cleared and the pair made again: never', () async {
+      final p = await added('hint-quiet-answer', 167);
+      // what a message of theirs writes as it is stored
+      await db.update('contacts', {'back_paired': 1});
+      await app.startFromInvite(
+        p.words,
+        readInvite(p.ss.lib, (await p.mainInvite()).link),
+      );
+      expect((await sql.getContact(p.words))!['back_paired'], 0);
+      expect(await theyRead(p), isNull);
+    });
+
     test('they asked first: never, read off the hellos', () async {
       final p = await added('hint-asked-me', 161, pair: true);
       expect(await sql.theyAsked(p.words), isTrue);

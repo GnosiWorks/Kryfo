@@ -1145,6 +1145,19 @@ extension AppStateInvites on AppState {
   /// and the pair seeded afresh, so the first message goes to the invite's
   /// first-contact address sealed with the hello seal key and carries the
   /// seed (the caller keeps the address once the contact is written)
+  // [id] answered me once: back-paired, asked first or wrote
+  Future<void> _hintOffIfAnswered(String id) async {
+    try {
+      if (await live.isBackPaired(id) ||
+          await live.theyAsked(id) ||
+          await live.countMessagesFrom(id) > 0) {
+        await live.setHintOff(id);
+      }
+    } catch (e) {
+      dlog('hint: not set off (${e.runtimeType})');
+    }
+  }
+
   Future<void> startFromInvite(String id, LsInvite inv) async {
     final bundle = inv.block!.bundle;
     final key = _hexOf(inv.identity);
@@ -1158,6 +1171,9 @@ extension AppStateInvites on AppState {
       bundle,
       also: (t) => seedPairIn(t, kMainIdent, key, seed),
     );
+    // what says they answered goes with the reset below: my @name stays
+    // off their frames for good first
+    await _hintOffIfAnswered(id);
     // a pair made again: its frames carry the seed until they answer
     await db.update(
       'contacts',

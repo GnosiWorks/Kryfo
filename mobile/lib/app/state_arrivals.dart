@@ -1852,11 +1852,16 @@ extension AppStateArrivals on AppState {
     }());
   }
 
-  // a row that reads as a stranger's request with no @name yet
-  bool _aRequest(Map<String, Object?>? row) =>
-      row != null &&
-      ((row['accepted'] as num?)?.toInt() ?? 1) == 0 &&
-      handleHint(row['handle']) == null;
+  // a row that reads as a stranger's request with no @name yet: not
+  // accepted, blocked or deleted
+  bool _aRequest(Map<String, Object?>? row) {
+    int n(String k, int none) => (row?[k] as num?)?.toInt() ?? none;
+    return row != null &&
+        n('accepted', 1) == 0 &&
+        n('blocked', 0) == 0 &&
+        n('archived', 0) == 0 &&
+        handleHint(row['handle']) == null;
+  }
 
   /// the hints that waited for a route: asked now, when they can be. the
   /// requests screen calls it as it opens

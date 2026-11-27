@@ -520,6 +520,19 @@ void main() {
       expect(w.live.people[t]!['handle'], isNull);
     });
 
+    test('one blocked or deleted during the wait is not asked about', () async {
+      for (final k in ['blocked', 'archived']) {
+        requestReadWaitForTest = () => const Duration(milliseconds: 200);
+        final w = await _World.make();
+        w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_s, _sX));
+        await w.text('t1', hint: 'wren_k');
+        w.live.people[_s]![k] = 1;
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        expect(w.io.handleAsks, isEmpty, reason: k);
+        expect(w.live.people[_s]!['handle'], isNull, reason: k);
+      }
+    });
+
     test('one that came with no route is asked once there is one', () async {
       final w = await _World.make(mode: 'private');
       w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_s, _sX));

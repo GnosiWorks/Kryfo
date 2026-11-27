@@ -44,7 +44,7 @@ bool inviteBindsTo(
 /// does not become a flood of reads
 const kRequestLookupsMost = 20;
 
-/// the switch (m1): false reads a stranger's @name a random while
+/// the switch for the read: false reads a stranger's @name a random while
 /// after their request lands, and the shade then names it. true reads it
 /// only when the requests screen opens, so no read follows a delivery at
 /// all; the shade keeps "someone" then
