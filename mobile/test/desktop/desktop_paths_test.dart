@@ -66,4 +66,7 @@ void main() {
     expect(_mode(f.path), 384);
     expect(_mode(d.path), 448);
   });
+  test('a normal build is never a test build', () {
+    expect(kTestBuild, isFalse);
+  });
 }

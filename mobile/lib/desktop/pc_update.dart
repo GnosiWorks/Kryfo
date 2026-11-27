@@ -24,7 +24,7 @@ import '../native_libs.dart' show haloLibrary;
 import '../store.dart' show kPlayBuild;
 import '../update_check.dart';
 import 'desktop_mode.dart' show onDesktop;
-import 'desktop_paths.dart' show desktopDataDir;
+import 'desktop_paths.dart' show desktopDataDir, kTestBuild;
 
 /// where the update stands on this computer
 enum PcUpdatePhase {
@@ -694,6 +694,8 @@ PcUpdater? _updater;
 /// the computer's one updater, null on a phone, a play build or a system
 /// with no release file
 PcUpdater? get pcUpdater {
+  // a test build never updates itself, nor the installed kryfo
+  if (kTestBuild) return null;
   final had = _updater;
   if (had != null) return had;
   final os = pcUpdateOs();

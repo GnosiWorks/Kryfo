@@ -15,6 +15,7 @@ import 'package:path/path.dart' as p;
 
 import '../l10n/l10n.dart';
 import 'desktop_mode.dart';
+import 'desktop_paths.dart' show kTestBuild;
 
 /// where the two switches are kept, in the vault: the same in every session
 const runEntry = 'kryfo.run';
@@ -497,7 +498,7 @@ abstract class RunKey {
 }
 
 /// the value's name under Run
-const runValueName = 'Kryfo';
+const runValueName = kTestBuild ? 'Kryfo test' : 'Kryfo';
 
 class WindowsStart implements StartPlace {
   WindowsStart(this.key, this.exe);

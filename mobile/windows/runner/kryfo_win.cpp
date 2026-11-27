@@ -128,7 +128,11 @@ std::wstring DataDir() {
   PWSTR local = nullptr;
   std::wstring dir;
   if (SUCCEEDED(::SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_DEFAULT, nullptr, &local))) {
+#ifdef KRYFO_TEST_BUILD
+    dir = std::wstring(local) + L"\\KryfoTest";
+#else
     dir = std::wstring(local) + L"\\Kryfo";
+#endif
   }
   ::CoTaskMemFree(local);
   return dir;

@@ -24,7 +24,7 @@ bool Reopened() {
 // the first copy's window, found by its class and title even while it sits
 // in the tray: it gets this start's kryfo: link and comes forward
 bool SendLinkToFirst() {
-  HWND w = ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Kryfo");
+  HWND w = ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", kryfo::kTitle);
   if (w == nullptr) return false;
   SendAppLink(w);
   ::ShowWindow(w, ::IsIconic(w) ? SW_RESTORE : SW_SHOW);
@@ -50,7 +50,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
   kryfo::Harden();
   // the shortcut's id (kryfo.iss): the taskbar and the toasts go under it
-  ::SetCurrentProcessExplicitAppUserModelID(L"app.kryfo");
+  ::SetCurrentProcessExplicitAppUserModelID(kryfo::kAumid);
 
   // a second start brings the first window forward, with its kryfo: link
   // if it has one, and ends. a first copy still starting has no window
@@ -71,7 +71,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   if (!kryfo::LoadNatives(&missing)) {
     std::wstring text = L"Kryfo cannot start: " + missing +
                         L" is missing next to kryfo.exe. Install Kryfo again.";
-    ::MessageBoxW(nullptr, text.c_str(), L"Kryfo", MB_OK | MB_ICONERROR);
+    ::MessageBoxW(nullptr, text.c_str(), kryfo::kTitle, MB_OK | MB_ICONERROR);
     return EXIT_FAILURE;
   }
 
@@ -97,7 +97,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   window.SetStartHidden(StartHidden());
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"Kryfo", origin, size)) {
+  if (!window.Create(kryfo::kTitle, origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

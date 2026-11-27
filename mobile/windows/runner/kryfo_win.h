@@ -11,6 +11,16 @@
 
 namespace kryfo {
 
+// a test build (KRYFO_TEST_BUILD set when cmake runs, never a release) has
+// its own folder and title, so it never meets the installed kryfo. the
+// app id stays, so its toasts still show
+#ifdef KRYFO_TEST_BUILD
+inline constexpr const wchar_t* kTitle = L"Kryfo test";
+#else
+inline constexpr const wchar_t* kTitle = L"Kryfo";
+#endif
+inline constexpr const wchar_t* kAumid = L"app.kryfo";
+
 // error mode, dll search order, mitigations, crash reporting off, and a
 // process dacl that keeps other processes of the user out of its memory.
 // first thing in wWinMain, before any plugin loads

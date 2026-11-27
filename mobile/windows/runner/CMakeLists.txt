@@ -33,6 +33,10 @@ target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_BUILD=${FLUTT
 
 # Disable Windows macros that collide with C++ standard library functions.
 target_compile_definitions(${BINARY_NAME} PRIVATE "NOMINMAX")
+# test builds only: their own folder and title (kryfo_win.h)
+if(DEFINED ENV{KRYFO_TEST_BUILD})
+  target_compile_definitions(${BINARY_NAME} PRIVATE "KRYFO_TEST_BUILD")
+endif()
 
 # Add dependency libraries and include directories. Add any application-specific
 # dependencies here.
