@@ -40,13 +40,6 @@ extension AppStateBoot on AppState {
       await _boot();
     } catch (e, st) {
       dlog('boot failed: $e\n$st');
-      // the window started covered: the person's choice goes if it can be
-      // read, a store that will not say keeps it covered
-      try {
-        await loadScreenSecure();
-      } catch (e) {
-        dlog('block ai: not settled after a failed boot (${e.runtimeType})');
-      }
       bootError = e.toString();
       bootStuck = e is KeyStoreStuck;
       bootFull = outOfSpace(e);
@@ -54,6 +47,14 @@ extension AppStateBoot on AppState {
       // both deep link handlers wait on this
       if (!_signalReady.isCompleted) _signalReady.complete();
       notifyListeners();
+      // the window started covered: the person's choice goes if it can be
+      // read, a store that will not say keeps it covered. after the error
+      // is up, so a stuck store never holds the retry back
+      unawaited(
+        loadScreenSecure().catchError((Object e) {
+          dlog('block ai: not settled after a failed boot (${e.runtimeType})');
+        }),
+      );
     }
   }
 
