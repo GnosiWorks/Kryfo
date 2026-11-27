@@ -9,6 +9,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/cover_traffic.dart';
 import 'package:kryfo/delivery_mode.dart';
+import 'package:kryfo/desktop/desktop_mode.dart';
 import 'package:kryfo/google_push.dart' show kGoogleOnKey;
 import 'package:kryfo/helper_delivery.dart';
 import 'package:kryfo/main.dart'
@@ -32,6 +33,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _Engine implements HaloEngine {
   @override
   void networkDetail(String json) {}
+  @override
+  void appFront(bool on) {}
+  @override
+  String nostrKick() => 'ok';
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
@@ -116,6 +121,8 @@ void main() {
       calls = [];
       engineCoverSet = (on) => calls.add('set $on');
       engineCoverBlocked = (j) => calls.add('blocked $j');
+      engineCoverHeld = () => '';
+      engineCoverOldKnocks = () {};
     });
 
     test('the engine hears the mode, on a change only', () async {
@@ -284,6 +291,27 @@ void main() {
         await app.coverBootForTest();
         expect(stamps, 1, reason: k);
       }
+    });
+
+    test('a computer in the tray is in use: cover goes on; a quit stops '
+        'it', () async {
+      onDesktop = true;
+      addTearDown(() => onDesktop = false);
+      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+      await app.coverBootForTest();
+      await app.tellCoverForTest();
+      calls.clear();
+      // the window closed to the tray
+      app.appInFront(false);
+      await app.tellCoverForTest();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(calls, isEmpty);
+      expect(app.coverPaused, isFalse);
+      app.appInFront(true);
+      app.appInFront(false);
+      // the tray's quit
+      runDeskQuitting();
+      expect(calls, ['set false']);
     });
 
     test('an engine without it is no error', () async {

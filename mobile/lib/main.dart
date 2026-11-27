@@ -45,6 +45,7 @@ import 'desktop/desktop_mode.dart'
         containerSettled,
         keepComputerDecoyNote,
         kComputerDecoyNote,
+        deskQuitting,
         onDesktop,
         shotsHonouredHere,
         startEngineIn,

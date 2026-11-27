@@ -572,6 +572,8 @@ extension AppStateDelivery on AppState {
   // before the first tell: an install that had a knock mode before 0.6.4
   // has no stamp for what it registered, and the engine keeps one now
   Future<void> _coverBoot() async {
+    // a computer in the tray is in use: only its quit stops cover
+    if (onDesktop) deskQuitting = _coverOff;
     try {
       final prefs = await SharedPreferences.getInstance();
       final had =
