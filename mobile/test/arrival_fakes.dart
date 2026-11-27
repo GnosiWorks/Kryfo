@@ -643,6 +643,7 @@ class ArrivalRows implements HaloDb {
   Future<void> declineRequest(String haloId) async {
     _hit('declineRequest', haloId, null);
     _park(haloId);
+    people[haloId]?['req_recv'] = 0;
   }
 
   @override
@@ -990,6 +991,34 @@ class ArrivalRows implements HaloDb {
             )
             .length,
       );
+  // the request counts, as the real rows keep them: on the row, never
+  // taken back by a delete
+  int _ins(String peerId) => msgs
+      .where(
+        (m) =>
+            m['peer_id'] == peerId &&
+            m['direction'] == 'in' &&
+            m['group_id'] == null,
+      )
+      .length;
+  @override
+  Future<int> requestsFrom(String peerId) async => _hit(
+    'requestsFrom',
+    peerId,
+    max((people[peerId]?['req_recv'] as int?) ?? 0, _ins(peerId)),
+  );
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async {
+    _hit('takeRequestSlot', peerId, null);
+    final p = people[peerId];
+    if (p == null) return cap == null || cap > 0;
+    if (p['accepted'] == 1) return true;
+    final had = max((p['req_recv'] as int?) ?? 0, _ins(peerId));
+    if (cap != null && had >= cap) return false;
+    p['req_recv'] = had + 1;
+    return true;
+  }
+
   @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async =>
       _hit('shieldFor', haloId, shields[haloId]);

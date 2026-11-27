@@ -1114,8 +1114,13 @@ extension AppStateArrivals on AppState {
     // stranger lock + proof-of-work gate (1:1 only, unaccepted senders).
     // a sender a friend introduced is not a stranger: no pow, no cap. they
     // still land in requests and still need an accept to get a reply.
+    // a stranger's words take one of their two as they are saved, below
+    var stranger = false;
+    int? strangerCap;
     if (!isGroup && !await db.isAccepted(senderHaloId)) {
       final vouched = await db.isVouched(senderHaloId);
+      stranger = true;
+      strangerCap = vouched ? null : (support.on ? kSupportCap : 2);
       // pow: only the back-pair message (true first contact) must carry a
       // valid nonce, the one lane a cold stranger can arrive on. a whisper
       // through an existing session already paid once. dropped silently so
@@ -1141,10 +1146,12 @@ extension AppStateArrivals on AppState {
       }
       // 2-message cap: a stranger gets 2 into requests, then the chat is locked
       // until we accept them. past the cap there is no receipt. a file still
-      // in slices counts as one of the two, and its own slices come in
+      // in slices counts as one of the two, and its own slices come in. the
+      // two are counted on their row: a delete, a timer or a cleared chat
+      // gives none back
       final have = vouched
           ? 0
-          : await db.countMessagesFrom(senderHaloId) +
+          : await db.requestsFrom(senderHaloId) +
                 await db.filesInFlightFrom(
                   senderHaloId,
                   // a file from the files service is its message's own
@@ -1568,6 +1575,15 @@ extension AppStateArrivals on AppState {
         albumSeen = fits;
         if (!fits) album = null;
       }
+    }
+    // a stranger's slot, taken in the write that checks it: two at once
+    // never both get the last. none left, it is held as the gate holds
+    if (stranger && !await db.takeRequestSlot(senderHaloId, cap: strangerCap)) {
+      dlog('stranger lock: holding from $senderHaloId (cap hit at save)');
+      for (final f in [mediaPath, filePath]) {
+        if (f != null) await shredFile(f).catchError((_) {});
+      }
+      throw _HeldIn(db);
     }
     // past the gates: what it says of their phone is kept on their own row
     await _takeOpus(senderHaloId, env, db);

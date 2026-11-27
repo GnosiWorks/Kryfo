@@ -1585,7 +1585,18 @@ extension AppStateOwn on AppState {
     } else {
       // a block goes as a block here goes, and only when my phone's moved
       final b = put.remove('blocked');
+      // the request counts only ever climb here: a late row from the phone
+      // frees no slot this device used
+      final sent = put.remove('req_sent');
+      final recv = put.remove('req_recv');
       await d.update('contacts', put, where: 'halo_id = ?', whereArgs: [id]);
+      if (sent is int || recv is int) {
+        await d.rawUpdate(
+          'UPDATE contacts SET req_sent = MAX(req_sent, ?), '
+          'req_recv = MAX(req_recv, ?) WHERE halo_id = ?',
+          [sent is int ? sent : 0, recv is int ? recv : 0, id],
+        );
+      }
       await _ownPhoneBlock(id, b);
     }
     // its place in the developer's inbox, as the phone has it

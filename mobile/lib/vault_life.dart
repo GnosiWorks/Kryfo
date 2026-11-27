@@ -820,17 +820,18 @@ class SqlChatMover implements ChatMover {
       return;
     }
     final row = await t.rawQuery(
-      'SELECT onion, xpub, first_seen, back_paired, blocked, ident, ikey '
-      'FROM $s.contacts WHERE halo_id = ?1',
+      'SELECT onion, xpub, first_seen, back_paired, blocked, ident, ikey, '
+      'req_sent, req_recv FROM $s.contacts WHERE halo_id = ?1',
       [c.id],
     );
     await t.execute('DELETE FROM $s.contacts WHERE halo_id = ?1', [c.id]);
     if (row.isEmpty || !await _named(t, s, c.id)) return;
     final r = row.first;
+    // the key left behind keeps the request counts: no fresh two here
     await t.execute(
       'INSERT INTO $s.contacts (halo_id, onion, xpub, first_seen, '
-      'last_seen, back_paired, blocked, accepted, ident, ikey) '
-      'VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)',
+      'last_seen, back_paired, blocked, accepted, ident, ikey, req_sent, '
+      'req_recv) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)',
       [
         c.id,
         r['onion'],
@@ -841,6 +842,8 @@ class SqlChatMover implements ChatMover {
         r['blocked'],
         r['ident'],
         r['ikey'],
+        r['req_sent'] ?? 0,
+        r['req_recv'] ?? 0,
       ],
     );
   }

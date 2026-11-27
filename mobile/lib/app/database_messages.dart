@@ -105,6 +105,7 @@ mixin _MessageRows {
         where: 'halo_id = ? AND ack_owed = 2',
         whereArgs: [peerId],
       );
+      await noteRequestRow(db, peerId, direction);
     }
   }
 
@@ -159,6 +160,7 @@ mixin _MessageRows {
       });
     });
     if (id == null) return false;
+    await noteRequestRow(db, peerId, 'out');
     try {
       await indexSearchRow(db, id, {'plaintext': '', 'file_name': fileName});
     } catch (e) {

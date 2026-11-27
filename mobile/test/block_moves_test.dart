@@ -56,7 +56,9 @@ Future<void> _tables(SqliteMem db, String s) async {
     'CREATE TABLE $s.contacts (halo_id TEXT PRIMARY KEY, onion TEXT, '
         'xpub TEXT, first_seen INTEGER, last_seen INTEGER, back_paired '
         'INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0, accepted INTEGER '
-        'DEFAULT 1, ident INTEGER NOT NULL DEFAULT 0, ikey TEXT)',
+        'DEFAULT 1, ident INTEGER NOT NULL DEFAULT 0, ikey TEXT, '
+        'req_sent INTEGER NOT NULL DEFAULT 0, req_recv INTEGER NOT NULL '
+        'DEFAULT 0)',
     'CREATE TABLE $s.groups (group_id TEXT PRIMARY KEY, name TEXT)',
     'CREATE TABLE $s.group_members (group_id TEXT, halo_id TEXT, '
         'PRIMARY KEY (group_id, halo_id))',
@@ -297,6 +299,28 @@ void main() {
     ))
       '${r['chat']} ${r['tag']}',
   ];
+
+  test('a request\'s counts go with its chat and back, and the key left '
+      'behind keeps them', () async {
+    final db = await _world();
+    await db.execute(
+      "UPDATE main.contacts SET req_sent = 2, req_recv = 2 WHERE halo_id = '$_f'",
+    );
+    Future<List<Object?>> counts(String s) async => [
+      for (final r in await db.rawQuery(
+        'SELECT req_sent, req_recv FROM $s.contacts WHERE halo_id = ?',
+        [_f],
+      )) ...[r['req_sent'], r['req_recv']],
+    ];
+    final mover = SqlChatMover(_NoDb(), _NoDb());
+    const her = ChatRef(_f, group: false);
+    await mover.moveRowsOn(db, her, intoVault: true);
+    expect(await counts('v'), [2, 2]);
+    // she is in a group here: her key stays, with no fresh two
+    expect(await counts('main'), [2, 2]);
+    await mover.moveRowsOn(db, her, intoVault: false);
+    expect(await counts('main'), [2, 2]);
+  }, skip: skip);
 
   test('a moved chat\'s notification tag goes with nothing copied', () async {
     final db = await _world();

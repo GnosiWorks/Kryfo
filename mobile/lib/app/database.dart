@@ -48,7 +48,7 @@ class HaloDb
 
   // the schema open() upgrades every file to
   // moves with version: below
-  static const schema = 99;
+  static const schema = 100;
 
   Database? _db;
   String? _given;
@@ -181,7 +181,7 @@ class HaloDb
       path,
       password: pw,
       // the upgrade tests read this line: it stays the number, = schema
-      version: 99,
+      version: 100,
       onConfigure: eraseFreedPages,
       onCreate: (db, _) async {
         await db.execute('''
@@ -232,7 +232,9 @@ class HaloDb
             ikey TEXT,
             heal_last INTEGER,
             chat_burn INTEGER,
-            handle TEXT
+            handle TEXT,
+            req_sent INTEGER NOT NULL DEFAULT 0,
+            req_recv INTEGER NOT NULL DEFAULT 0
           )
         ''');
         await db.execute('''
@@ -976,6 +978,10 @@ class HaloDb
         // their @name, kept from the registry's answer on an add
         if (oldV < 99) {
           await contactHandleColumn(db);
+        }
+        // the request cap's own counts, which no delete takes back
+        if (oldV < 100) {
+          await requestCountColumns(db);
         }
         // profile photos (profile_photo.dart), first made at 93. every
         // step is safe twice and runs on any upgrade, last, so a file that
@@ -2225,6 +2231,31 @@ Future<void> rosterTableAtOpen(DatabaseExecutor db) async {
 /// they were added by it (contact_name.dart)
 Future<void> contactHandleColumn(DatabaseExecutor db) =>
     addColumn(db, 'ALTER TABLE contacts ADD COLUMN handle TEXT');
+
+/// the upgrade to 100: how many request messages went to a contact and
+/// came from one, kept on the row so a delete, a timer or a cleared chat
+/// frees no slot. they start from the rows there are, and a second run
+/// never lowers them. what came counts only from someone not taken in
+Future<void> requestCountColumns(DatabaseExecutor db) async {
+  await addColumn(
+    db,
+    'ALTER TABLE contacts ADD COLUMN req_sent INTEGER NOT NULL DEFAULT 0',
+  );
+  await addColumn(
+    db,
+    'ALTER TABLE contacts ADD COLUMN req_recv INTEGER NOT NULL DEFAULT 0',
+  );
+  await db.execute(
+    'UPDATE contacts SET req_sent = MAX(req_sent, (SELECT COUNT(*) FROM '
+    'messages m WHERE m.peer_id = contacts.halo_id AND m.group_id IS NULL '
+    "AND m.direction = 'out'))",
+  );
+  await db.execute(
+    'UPDATE contacts SET req_recv = MAX(req_recv, (SELECT COUNT(*) FROM '
+    'messages m WHERE m.peer_id = contacts.halo_id AND m.group_id IS NULL '
+    "AND m.direction = 'in')) WHERE accepted = 0",
+  );
+}
 
 // my identity for each contact, and their identity key (0x05 and the x
 // key, hex): one contact per key
