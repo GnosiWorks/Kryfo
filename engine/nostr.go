@@ -1758,7 +1758,7 @@ func nostrSubscribeRunner(ctx context.Context, tag string, c convPair, rcvPk str
 	if !hidden && c.ident == mainIdent && c.dev == nil {
 		// the relays' runners outlive this call: the address is a target
 		// until its context ends
-		coverJoin(rcvPk)
+		coverJoin(rcvPk, tag, hex.EncodeToString(c.peer[:]))
 		go func() {
 			<-ctx.Done()
 			coverLeave(rcvPk)

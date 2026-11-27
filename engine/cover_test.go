@@ -10,9 +10,11 @@ package main
 import (
 	"context"
 	"encoding/hex"
+	"encoding/json"
 	"io"
 	"log"
 	"math"
+	mrand "math/rand/v2"
 	"os"
 	"slices"
 	"sort"
@@ -22,6 +24,7 @@ import (
 	"time"
 
 	"fiatjaf.com/nostr"
+	"github.com/mailru/easyjson"
 	nostr2 "github.com/nbd-wtf/go-nostr"
 )
 
@@ -178,6 +181,18 @@ func newCoverRig(t *testing.T, contacts int) *coverRig {
 	cover.Lock()
 	cover.on = true
 	cover.Unlock()
+	// our stores take cover, and the app said who is blocked: no one
+	for _, s := range []*relayStandIn{r.a, r.b} {
+		s.mu.Lock()
+		s.info = []string{"sfw-only", coverTag}
+		s.mu.Unlock()
+	}
+	if got := coverInfoRefresh(); got != "yes" {
+		t.Fatalf("the stores' info: %q", got)
+	}
+	if err := coverBlockedSet("[]"); err != nil {
+		t.Fatal(err)
+	}
 	return r
 }
 
@@ -450,25 +465,34 @@ func TestCoverStaysInsideTheBudget(t *testing.T) {
 		t.Fatalf("the store took %d", n)
 	}
 	now = now.Add(coverDay)
+	// the stores' yes is asked again in a day too
+	coverInfoRefresh()
 	coverOne(t)
 	if sent, _, _, _ := coverCounts(); sent != 3 {
 		t.Fatal("no room a day later")
 	}
 	// the budget the app ships with: 2 MB a day holds the mean's draws
-	perDay := float64(24*time.Hour) / float64(30*time.Minute)
+	perDay := float64(24*time.Hour) / float64(coverMeanDefault)
 	if perDay*float64(cost) > float64(2<<20) {
 		t.Fatalf("%.0f dummies a day at %d bytes is past 2 MB", perDay, cost)
 	}
-	t.Logf("a smallest dummy costs %d bytes on the wire: %.2f MB a day at the 30 min mean", cost, perDay*float64(cost)/1e6)
+	t.Logf("a smallest dummy costs %d bytes on the wire: %.2f MB a day at a %v mean", cost, perDay*float64(cost)/1e6, coverMeanDefault)
 }
 
 // the gaps are memoryless (exponential), and the dummies' moments sit
 // anywhere against the 90 s ping and the quiet timers' 56-94 s draws: no
-// pattern a relay could pair a send stream with a batch socket by
+// pattern a relay could pair a send stream with a batch socket by. the
+// draw is seeded, so the result is the same every run; the same check
+// must turn away a draw tied to the ping, or it proves nothing
 func TestCoverTimingIsMemorylessAndApartFromThePings(t *testing.T) {
 	coverSwitches(t)
 	coverMean = time.Second
 	const n = 20000
+	var seed [32]byte
+	copy(seed[:], "kryfo cover timing test seed 01")
+	cover.Lock()
+	cover.rnd = mrand.New(mrand.NewChaCha8(seed))
+	cover.Unlock()
 	gaps := make([]float64, n)
 	cover.Lock()
 	for i := range gaps {
@@ -479,28 +503,47 @@ func TestCoverTimingIsMemorylessAndApartFromThePings(t *testing.T) {
 		}
 	}
 	cover.Unlock()
+	limit := 1.63 / math.Sqrt(n)
 	// ks against exp(1)
-	if d := ksStat(gaps, func(x float64) float64 { return 1 - math.Exp(-x) }); d > 1.63/math.Sqrt(n) {
+	if d := ksStat(gaps, func(x float64) float64 { return 1 - math.Exp(-x) }); d > limit {
 		t.Fatalf("gaps are not exponential: ks %.4f", d)
 	}
-	// the moments at a 30 min mean, against a 90 s ping and a quiet timer
+	// the moments at the app's mean, against a 90 s ping and a quiet timer
 	// drawn 56-94 s at each probe, as on a socket
-	at := 0.0
-	var ping, quiet []float64
-	nextQuiet, lastQuiet := 0.0, 0.0
-	for _, g := range gaps {
-		at += g * 1800
-		ping = append(ping, math.Mod(at, 90)/90)
-		for nextQuiet < at {
-			lastQuiet = nextQuiet
-			nextQuiet += 56 + 38*float64(len(quiet)%7)/6
+	mean := coverMeanDefault.Seconds()
+	phases := func(gaps []float64) (ping, quiet []float64) {
+		at := 0.0
+		nextQuiet, lastQuiet := 0.0, 0.0
+		for _, g := range gaps {
+			at += g * mean
+			ping = append(ping, math.Mod(at, 90)/90)
+			for nextQuiet < at {
+				lastQuiet = nextQuiet
+				nextQuiet += 56 + 38*float64(len(quiet)%7)/6
+			}
+			quiet = append(quiet, (at-lastQuiet)/(nextQuiet-lastQuiet))
 		}
-		quiet = append(quiet, (at-lastQuiet)/(nextQuiet-lastQuiet))
+		return ping, quiet
 	}
+	uniform := func(x float64) float64 { return x }
+	ping, quiet := phases(gaps)
 	for name, xs := range map[string][]float64{"ping": ping, "quiet timer": quiet} {
-		if d := ksStat(xs, func(x float64) float64 { return x }); d > 1.63/math.Sqrt(n) {
+		if d := ksStat(xs, uniform); d > limit {
 			t.Fatalf("dummies line up with the %s: ks %.4f", name, d)
 		}
+	}
+	// a draw that waits for the ping (each dummy a few seconds after one)
+	// has the same mean and is turned away by the same check
+	tied := make([]float64, n)
+	at := 0.0
+	for i, g := range gaps {
+		next := math.Ceil((at+g*mean)/90)*90 + 2 + 3*float64(i%3)
+		tied[i] = (next - at) / mean
+		at = next
+	}
+	tp, _ := phases(tied)
+	if d := ksStat(tp, uniform); d <= limit {
+		t.Fatalf("a ping-tied draw passed the ping check: ks %.4f", d)
 	}
 }
 
@@ -593,7 +636,7 @@ func TestCoverTargetsOnlyLiveUnits(t *testing.T) {
 	}
 	picked := map[string]int{}
 	for i := 0; i < 400; i++ {
-		if a := coverTargetLocked(); a != "" {
+		if a := coverTargetLocked(nil); a != "" {
 			picked[a]++
 		}
 	}
@@ -624,7 +667,7 @@ func TestCoverTargetsOnlyLiveUnits(t *testing.T) {
 // with nothing heard, the smallest
 func TestCoverSizesFollowWhatArrived(t *testing.T) {
 	coverSwitches(t)
-	coverJoin("aa")
+	coverJoin("aa", "aa", "aa")
 	cover.Lock()
 	for i := 0; i < 100; i++ {
 		if s := coverSizeLocked(); s != 0 {
@@ -669,4 +712,472 @@ func TestCoverKeyIsPerMailbox(t *testing.T) {
 	if a == b || a != a2 || a == other {
 		t.Fatal("cover keys not one per identity and mailbox")
 	}
+}
+
+// fires n dummies one after another, each publish done
+func coverMany(t *testing.T, n int) {
+	t.Helper()
+	for i := 0; i < n; i++ {
+		coverOne(t)
+	}
+}
+
+// the addresses the dummies a store took went to
+func coverTargetsOn(s *relayStandIn) map[string]int {
+	out := map[string]int{}
+	for _, ev := range takenBy(s) {
+		out[wrapAddr(ev)]++
+	}
+	return out
+}
+
+// a blocked contact never gets one: the address of ours they can read
+// would show them when this phone is up. before the app has said who is
+// blocked, none goes at all
+func TestCoverNeverTargetsABlockedContact(t *testing.T) {
+	r := newCoverRig(t, 3)
+	cover.Lock()
+	cover.blockedTold = false
+	cover.Unlock()
+	coverFire()
+	if _, _, _, d := coverCounts(); d["blocks"] != 1 || len(takenBy(r.a)) != 0 {
+		t.Fatalf("before the blocked list: drops %v, %d sent", d, len(takenBy(r.a)))
+	}
+	// the first two blocked, in upper case as a key may come
+	peers := []string{
+		strings.ToUpper(hex.EncodeToString(r.l.peers[0].pub[:])),
+		hex.EncodeToString(r.l.peers[1].pub[:]),
+	}
+	b, _ := json.Marshal(peers)
+	if err := coverBlockedSet(string(b)); err != nil {
+		t.Fatal(err)
+	}
+	cover.Lock()
+	for i := 0; i < 300; i++ {
+		if a := coverTargetLocked(nil); a != r.l.contacts[2] {
+			cover.Unlock()
+			t.Fatalf("draw %d: a blocked contact's address (or none): %q", i, a)
+		}
+	}
+	cover.Unlock()
+	coverMany(t, 3)
+	if got := coverTargetsOn(r.a); got[r.l.contacts[2]] != 3 || len(got) != 1 {
+		t.Fatalf("dummies went to %v", got)
+	}
+	// everyone blocked: nobody to send to
+	peers = append(peers, hex.EncodeToString(r.l.peers[2].pub[:]))
+	b, _ = json.Marshal(peers)
+	if err := coverBlockedSet(string(b)); err != nil {
+		t.Fatal(err)
+	}
+	coverFire()
+	if _, _, _, d := coverCounts(); d["target"] != 1 {
+		t.Fatalf("drops %v", d)
+	}
+	// an unblock gives them back
+	if err := coverBlockedSet("[]"); err != nil {
+		t.Fatal(err)
+	}
+	cover.Lock()
+	seen := map[string]bool{}
+	for i := 0; i < 300; i++ {
+		seen[coverTargetLocked(nil)] = true
+	}
+	cover.Unlock()
+	if len(seen) != 3 {
+		t.Fatalf("after the unblock %d targets", len(seen))
+	}
+	if err := coverBlockedSet("not json"); err == nil {
+		t.Fatal("a list that cannot be read was taken")
+	}
+}
+
+// cover runs only while every store's relay info lists cover/1, asked on a
+// lane of its own; a store that drops it, or stops answering for longer
+// than a yes holds, stops cover. nothing is asked while cover could not
+// run anyway
+func TestCoverWaitsForTheStoresSwitch(t *testing.T) {
+	r := newCoverRig(t, 2)
+	if r.socks.countAs(laneName(laneCoverInfo)) == 0 {
+		t.Fatal("the info was not asked on its own lane")
+	}
+	if r.socks.countAs(laneName(laneKnockInfo)) != 0 || r.socks.countAs(laneName(laneServices)) != 0 {
+		t.Fatal("the info was asked on a lane shared with something else")
+	}
+	setInfo := func(s *relayStandIn, tags ...string) {
+		s.mu.Lock()
+		s.info = tags
+		s.mu.Unlock()
+	}
+	// the second store says no: none, though the first says yes
+	setInfo(r.b, "sfw-only")
+	if got := coverInfoRefresh(); got != "no" {
+		t.Fatalf("one store without it: %q", got)
+	}
+	coverFire()
+	if _, _, _, d := coverCounts(); d["relay"] != 1 {
+		t.Fatalf("drops %v", d)
+	}
+	// both say yes again: it goes
+	setInfo(r.b, coverTag)
+	if got := coverInfoRefresh(); got != "yes" {
+		t.Fatalf("both with it: %q", got)
+	}
+	coverOne(t)
+	if sent, _, _, d := coverCounts(); sent != 1 {
+		t.Fatalf("sent %d, drops %v", sent, d)
+	}
+	// a store that does not answer keeps the yes a while, then not
+	r.b.mu.Lock()
+	r.b.down = true
+	r.b.mu.Unlock()
+	if got := coverInfoRefresh(); !strings.HasPrefix(got, "error") {
+		t.Fatalf("a store down: %q", got)
+	}
+	r.b.mu.Lock()
+	r.b.down = false
+	r.b.mu.Unlock()
+	now := time.Now()
+	coverNow = func() time.Time { return now.Add(coverInfoHolds) }
+	coverFire()
+	if _, _, _, d := coverCounts(); d["relay"] != 2 {
+		t.Fatalf("an old yes still let one go: drops %v", d)
+	}
+	coverNow = time.Now
+	// with a public relay in the list, or off, nothing is asked
+	cover.Lock()
+	cover.on = false
+	cover.Unlock()
+	if coverInfoWanted() {
+		t.Fatal("asked while off")
+	}
+	cover.Lock()
+	cover.on = true
+	cover.Unlock()
+	if !coverInfoWanted() {
+		t.Fatal("not asked while cover could run")
+	}
+	setRelays([]string{r.a.url(), r.b.url(), "wss://nos.lol"})
+	if coverInfoWanted() {
+		t.Fatal("asked with a public relay in the list")
+	}
+}
+
+// the info loop asks by itself once cover is on, and never with it off
+func TestCoverInfoLoopAsksOnItsOwn(t *testing.T) {
+	r := newCoverRig(t, 1)
+	cover.Lock()
+	cover.on = false
+	cover.infoYes = false
+	cover.Unlock()
+	asked := func() int {
+		r.a.mu.Lock()
+		defer r.a.mu.Unlock()
+		return r.a.infoAsked
+	}
+	before := asked()
+	coverMean = time.Hour
+	old := coverInfoRetry
+	coverInfoRetry = 100 * time.Millisecond
+	t.Cleanup(func() { coverInfoRetry = old })
+	// the first ask waits a minute or two: drawn short here by asking
+	// through the retry path once the loop runs
+	coverSet(true)
+	waitFor(t, "the loop asked", 200*time.Second, func() bool {
+		cover.Lock()
+		defer cover.Unlock()
+		return cover.infoYes
+	})
+	coverSet(false)
+	waitFor(t, "the loop gone", 5*time.Second, func() bool {
+		cover.Lock()
+		defer cover.Unlock()
+		return !cover.infoLooping && !cover.looping
+	})
+	n := asked()
+	if n <= before {
+		t.Fatal("no info asked")
+	}
+	time.Sleep(500 * time.Millisecond)
+	if asked() != n {
+		t.Fatal("asked with cover off")
+	}
+}
+
+// no dummy within a month of a knock registration this phone signed, kept
+// on disk; a restore counts as one, since the old install's are not known.
+// a forget is no registration
+func TestCoverIsQuietAfterAKnockRegistration(t *testing.T) {
+	r := newCoverRig(t, 2)
+	old := knockPublish
+	t.Cleanup(func() { knockPublish = old })
+	var published []time.Time
+	var pmu = make(chan struct{}, 1)
+	pmu <- struct{}{}
+	knockPublish = func(ctx context.Context, lane string, ev nostr.Event, direct bool) error {
+		<-pmu
+		published = append(published, time.Now())
+		pmu <- struct{}{}
+		return nil
+	}
+	slotKey := func() string {
+		k := newXid(t)
+		return hex.EncodeToString(k.priv[:])
+	}
+	// a forget: cover goes on
+	knockRegister(`[{"k":"` + slotKey() + `","s":1,"e":""}]`)
+	coverOne(t)
+	if sent, _, _, d := coverCounts(); sent != 1 {
+		t.Fatalf("after a forget: sent %d, drops %v", sent, d)
+	}
+	// a registration while a dummy is on its way: it goes out after it
+	cover.Lock()
+	cover.busy = true
+	cover.Unlock()
+	freed := make(chan time.Time, 1)
+	go func() {
+		time.Sleep(400 * time.Millisecond)
+		freed <- time.Now()
+		cover.Lock()
+		cover.busy = false
+		cover.Unlock()
+	}()
+	res := knockRegister(`[{"k":"` + slotKey() + `","s":2,"e":"https://up.example/x"}]`)
+	if !strings.Contains(res, `"done":["s2"]`) {
+		t.Fatalf("register: %s", res)
+	}
+	<-pmu
+	at := published[len(published)-1]
+	pmu <- struct{}{}
+	if at.Before(<-freed) {
+		t.Fatal("the registration went out while a dummy was on its way")
+	}
+	coverFire()
+	if _, _, _, d := coverCounts(); d["knock"] != 1 {
+		t.Fatalf("drops %v", d)
+	}
+	// kept on disk: a fresh start reads it
+	cover.Lock()
+	cover.knockDir, cover.knockAt = nil, time.Time{}
+	cover.Unlock()
+	coverFire()
+	if _, _, _, d := coverCounts(); d["knock"] != 2 {
+		t.Fatalf("after a start: drops %v", d)
+	}
+	// a month on: it goes
+	now := time.Now()
+	coverNow = func() time.Time { return now.Add(coverKnockQuiet + time.Minute) }
+	coverInfoRefresh()
+	coverOne(t)
+	if sent, _, _, d := coverCounts(); sent != 2 {
+		t.Fatalf("a month on: sent %d, drops %v", sent, d)
+	}
+	// a restore: as if one was signed now
+	coverNow = time.Now
+	coverRestored()
+	coverFire()
+	if _, _, _, d := coverCounts(); d["knock"] != 3 {
+		t.Fatalf("after a restore: drops %v", d)
+	}
+	_ = r
+}
+
+// the off word and a registration that come after the gate still win: they
+// are looked at again where the dummy is marked on its way
+func TestCoverOffWordWinsPastTheGate(t *testing.T) {
+	r := newCoverRig(t, 2)
+	t.Cleanup(func() { coverPastGateHook = nil })
+	coverPastGateHook = func() {
+		cover.Lock()
+		cover.on = false
+		cover.Unlock()
+	}
+	coverFire()
+	coverPastGateHook = func() { coverKnockSigned(0) }
+	cover.Lock()
+	cover.on = true
+	cover.Unlock()
+	coverFire()
+	time.Sleep(300 * time.Millisecond)
+	if sent, _, _, d := coverCounts(); sent != 0 || len(takenBy(r.a)) != 0 || d["off"] != 2 {
+		t.Fatalf("past the gate: sent %d, drops %v", sent, d)
+	}
+}
+
+// an address gone hidden is never a target, even while its old runner's
+// end has not reached the cover yet
+func TestCoverSkipsAnAddressGoneHidden(t *testing.T) {
+	r := newCoverRig(t, 3)
+	cover.Lock()
+	tags := map[string]string{}
+	for a, w := range cover.who {
+		tags[a] = w.tag
+	}
+	cover.Unlock()
+	nostrMu.Lock()
+	for _, a := range r.l.contacts[:2] {
+		nostrHiddenSubs[tags[a]] = true
+	}
+	nostrMu.Unlock()
+	t.Cleanup(func() {
+		nostrMu.Lock()
+		for _, a := range r.l.contacts[:2] {
+			delete(nostrHiddenSubs, tags[a])
+		}
+		nostrMu.Unlock()
+	})
+	coverMany(t, 4)
+	if got := coverTargetsOn(r.a); got[r.l.contacts[2]] != 4 || len(got) != 1 {
+		t.Fatalf("dummies went to %v", got)
+	}
+}
+
+// the gates the other tests do not reach: a linked computer, the backups
+// on, no target, no identity
+func TestCoverMoreGatesDropIt(t *testing.T) {
+	r := newCoverRig(t, 2)
+	for _, g := range []struct {
+		why string
+		set func() func()
+	}{
+		{"linked", func() func() {
+			identsMu.Lock()
+			linkedIdents[mainIdent] = linkedIdent{dev: 5}
+			identsMu.Unlock()
+			return func() { identsMu.Lock(); delete(linkedIdents, mainIdent); identsMu.Unlock() }
+		}},
+		{"backups", func() func() {
+			liveMu.Lock()
+			firstDown = true
+			liveMu.Unlock()
+			return func() { liveMu.Lock(); firstDown = false; liveMu.Unlock() }
+		}},
+		{"target", func() func() {
+			var ps []string
+			for _, p := range r.l.peers {
+				ps = append(ps, hex.EncodeToString(p.pub[:]))
+			}
+			b, _ := json.Marshal(ps)
+			coverBlockedSet(string(b))
+			return func() { coverBlockedSet("[]") }
+		}},
+		{"ident", func() func() {
+			identsMu.Lock()
+			was := idents[mainIdent]
+			idents[mainIdent] = xid{}
+			identsMu.Unlock()
+			return func() { identsMu.Lock(); idents[mainIdent] = was; identsMu.Unlock() }
+		}},
+	} {
+		undo := g.set()
+		_, before, _, _ := coverCounts()
+		coverFire()
+		undo()
+		_, after, _, d := coverCounts()
+		if after != before+1 || d[g.why] != 1 {
+			t.Fatalf("%s: drops %v", g.why, d)
+		}
+	}
+	time.Sleep(300 * time.Millisecond)
+	if sent, _, _, _ := coverCounts(); sent != 0 || len(takenBy(r.a)) != 0 {
+		t.Fatalf("a closed gate sent %d", sent)
+	}
+	coverOne(t)
+	if sent, _, _, d := coverCounts(); sent != 1 {
+		t.Fatalf("every gate open: sent %d, drops %v", sent, d)
+	}
+}
+
+// a v4 contact's mailbox: the dummy goes there, its runner sees it, keeps
+// it and hands nothing to the app; a real v4 message on it still opens
+func TestCoverOnAV4MailboxEndToEnd(t *testing.T) {
+	r := newCoverRig(t, 2)
+	peer := newXid(t)
+	var seed [32]byte
+	copy(seed[:], strings.Repeat("v", 32))
+	c := convPair{ident: mainIdent, me: testMain(), peer: peer.pub, seed: &seed}
+	_, rcv, err := v4RcvAddress(phonePair(testMain(), peer.pub, seed[:]))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go nostrSubscribeRunner(ctx, hex.EncodeToString(peer.pub[:]), c, rcv)
+	waitFor(t, "the v4 mailbox live", 20*time.Second, func() bool { return openOn(r.a, rcv) >= 1 && rotAddrLive(rcv) })
+	// the v3 contacts blocked: the v4 mailbox is the one target
+	var ps []string
+	for _, p := range r.l.peers {
+		ps = append(ps, hex.EncodeToString(p.pub[:]))
+	}
+	b, _ := json.Marshal(ps)
+	coverBlockedSet(string(b))
+	coverOne(t)
+	evs := takenBy(r.a)
+	if len(evs) != 1 || wrapAddr(evs[0]) != rcv {
+		t.Fatalf("%d dummies, not to the v4 mailbox", len(evs))
+	}
+	waitFor(t, "the v4 dummy fetched back", 10*time.Second, func() bool {
+		_, _, f, _ := coverCounts()
+		return f >= 1
+	})
+	time.Sleep(300 * time.Millisecond)
+	if p := nostrPoll(); p != "" {
+		t.Fatalf("the app was handed %q", p)
+	}
+	seenPath, _ := addressFiles(rcv)
+	if !loadSeen(seenPath).handed(evs[0].ID) {
+		t.Fatal("not kept as seen")
+	}
+	// the peer's real message on the same mailbox opens as ever
+	theirs := convPair{ident: mainIdent, me: peer, peer: testMain().pub, seed: &seed}
+	gw, err := theirs.wrap("hello")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, _, err := c.unwrapStamped(gw); err != nil || got != "hello" {
+		t.Fatalf("a real v4 message: %q %v", got, err)
+	}
+}
+
+// a dummy's publish with a public relay in the list (the gate keeps it
+// from going, this is the path under it): our stores' entries alone take
+// it, never the public relay a real wrap goes to
+func TestCoverPublishGoesToOurStoresAlone(t *testing.T) {
+	r := newCoverRig(t, 1)
+	public := newRelayStandIn(t, 0)
+	public.keep = true
+	setRelays([]string{r.a.url(), r.b.url(), public.url()})
+	if coverOwnList() {
+		t.Fatal("the third stand-in counts as ours")
+	}
+	gw, err := coverWrap(testMain(), r.l.contacts[0], 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ev nostr.Event
+	if err := easyjson.Unmarshal([]byte(gw.String()), &ev); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(asCover(context.Background()), 20*time.Second)
+	defer cancel()
+	if ok := nostrPublishOn(ctx, laneEveryday, ev, routeEnded()); ok == 0 {
+		t.Fatal("taken by none")
+	}
+	waitFor(t, "both stores took it", 10*time.Second, func() bool { return len(takenBy(r.a)) == 1 && len(takenBy(r.b)) == 1 })
+	time.Sleep(500 * time.Millisecond)
+	if len(takenBy(public)) != 0 {
+		t.Fatalf("our stores took %d and %d, the public relay %d", len(takenBy(r.a)), len(takenBy(r.b)), len(takenBy(public)))
+	}
+	// a real wrap on the same list does go to the public relay: the test
+	// sees the path that leaves it out
+	gw2, err := coverWrap(testMain(), r.l.contacts[0], 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ev2 nostr.Event
+	easyjson.Unmarshal([]byte(gw2.String()), &ev2)
+	ctx2, cancel2 := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel2()
+	nostrPublishOn(ctx2, laneEveryday, ev2, routeEnded())
+	waitFor(t, "a real one on the public relay", 10*time.Second, func() bool { return len(takenBy(public)) == 1 })
 }

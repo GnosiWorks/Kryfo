@@ -29,9 +29,15 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"errors"
+	"encoding/json"
 	"log"
+	"maps"
 	"math"
 	mrand "math/rand/v2"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -46,10 +52,30 @@ var errCoverWrap = errors.New("cover")
 
 const coverInfo = "kryfo-cover-v1"
 
+// the mean gap between dummies while every gate is open. the one place to
+// change the rate: at scale this becomes time.Hour and every cost halves
+const coverMeanDefault = 30 * time.Minute
+
+// how long a knock registration lives on our relay after it is signed
+// (relay-live knockTTL): no dummy inside it, or the relay knocks for it
+const coverKnockQuiet = 30 * 24 * time.Hour
+
+// what our stores' relay info lists while they take cover. one that drops
+// it stops cover without a release
+const coverTag = "cover/1"
+
+// the relay info check's own lane: it ties to nothing else
+const laneCoverInfo = "coverinfo"
+
 // vars for the tests
 var (
-	// the mean gap between dummies while every gate is open
-	coverMean = 30 * time.Minute
+	// the mean gap, coverMeanDefault but in the tests
+	coverMean = coverMeanDefault
+	// how often the stores' info is asked again, about, and how long a yes
+	// holds when they stop answering
+	coverInfoEvery = 6 * time.Hour
+	coverInfoHolds = 24 * time.Hour
+	coverInfoRetry = 15 * time.Minute
 	// a draw this late by the wall clock came across a sleep: dropped
 	coverLate = 3 * time.Second
 	// bytes on the wire in any 24 hours, by coverCost
@@ -76,6 +102,20 @@ var cover struct {
 	on bool
 	// the main identity's addresses listened on, by runners on each
 	addrs map[string]int
+	// whose each address is: the subscription key and the peer
+	who map[string]coverWho
+	// the peers the app has blocked, and whether it said so this run: no
+	// dummy before it did
+	blocked     map[string]bool
+	blockedTold bool
+	// when this phone last signed a knock registration, as in the data
+	// dir's file, and that dir
+	knockAt  time.Time
+	knockDir *string
+	// our stores' word on cover: yes and when it was heard
+	infoYes     bool
+	infoAt      time.Time
+	infoLooping bool
 	// text-size wraps that reached those addresses this run, per size
 	sizes [3]float64
 	// the wrap content length of each size, measured once
@@ -92,6 +132,10 @@ var cover struct {
 	rnd                    *mrand.Rand
 	// when the counters were last logged
 	loggedAt time.Time
+}
+
+type coverWho struct {
+	tag, peer string
 }
 
 type coverSpend struct {
@@ -208,6 +252,10 @@ func coverSet(on bool) {
 		cover.looping = true
 		go coverLoop()
 	}
+	if on && !cover.infoLooping {
+		cover.infoLooping = true
+		go coverInfoLoop()
+	}
 	close(cover.wake)
 	cover.wake = make(chan struct{})
 }
@@ -215,6 +263,8 @@ func coverSet(on bool) {
 func coverInitLocked() {
 	if cover.addrs == nil {
 		cover.addrs = map[string]int{}
+		cover.who = map[string]coverWho{}
+		cover.blocked = map[string]bool{}
 		cover.drops = map[string]int{}
 		cover.wake = make(chan struct{})
 		var seed [32]byte
@@ -223,12 +273,14 @@ func coverInitLocked() {
 	}
 }
 
-// a runner of the main identity's contact address rcvPk began, or ended
-func coverJoin(rcvPk string) {
+// a runner of the main identity's contact address rcvPk began, or ended.
+// tag is its subscription key, peer the contact's key
+func coverJoin(rcvPk, tag, peer string) {
 	cover.Lock()
 	defer cover.Unlock()
 	coverInitLocked()
 	cover.addrs[rcvPk]++
+	cover.who[rcvPk] = coverWho{tag, strings.ToLower(peer)}
 }
 
 func coverLeave(rcvPk string) {
@@ -236,7 +288,105 @@ func coverLeave(rcvPk string) {
 	defer cover.Unlock()
 	if cover.addrs[rcvPk]--; cover.addrs[rcvPk] <= 0 {
 		delete(cover.addrs, rcvPk)
+		delete(cover.who, rcvPk)
 	}
+}
+
+// the peers blocked on the everyday side, as a json list of their keys.
+// the whole list each time
+//
+//export HaloCoverBlocked
+func HaloCoverBlocked(cPeers *C.char) *C.char {
+	if err := coverBlockedSet(goStr(cPeers)); err != nil {
+		return C.CString("error: " + err.Error())
+	}
+	return C.CString("ok")
+}
+
+func coverBlockedSet(peersJSON string) error {
+	var peers []string
+	if err := json.Unmarshal([]byte(peersJSON), &peers); err != nil {
+		return errors.New("bad list")
+	}
+	cover.Lock()
+	defer cover.Unlock()
+	coverInitLocked()
+	clear(cover.blocked)
+	for _, p := range peers {
+		cover.blocked[strings.ToLower(p)] = true
+	}
+	cover.blockedTold = true
+	return nil
+}
+
+// the file that keeps when a knock registration was last signed here
+func coverKnockFile(dir string) string { return filepath.Join(dir, "cover_knock") }
+
+// when this phone last signed a knock registration, from the data dir's
+// file once per dir
+func coverKnockAtLocked() time.Time {
+	dir := savedDataDir()
+	if cover.knockDir != nil && *cover.knockDir == dir {
+		return cover.knockAt
+	}
+	cover.knockDir, cover.knockAt = &dir, time.Time{}
+	if dir == "" {
+		return cover.knockAt
+	}
+	b, err := vRead(coverKnockFile(dir))
+	if err != nil {
+		return cover.knockAt
+	}
+	if n, err := strconv.ParseInt(strings.TrimSpace(string(b)), 10, 64); err == nil {
+		cover.knockAt = time.Unix(n, 0)
+	} else {
+		// a file that cannot be read: as if signed now
+		cover.knockAt = coverNow()
+	}
+	return cover.knockAt
+}
+
+// a knock registration is signed now, or may have been (a restore: the
+// old install's are not known). no dummy for coverKnockQuiet, and none
+// still on its way once this returns, up to [wait]
+func coverKnockSigned(wait time.Duration) {
+	cover.Lock()
+	coverInitLocked()
+	coverKnockAtLocked()
+	now := coverNow()
+	cover.knockAt = now
+	if dir := *cover.knockDir; dir != "" {
+		p := coverKnockFile(dir)
+		err := vWrite(p+".tmp", []byte(strconv.FormatInt(now.Unix(), 10)))
+		if err == nil {
+			err = vRename(p+".tmp", p)
+		}
+		if err != nil {
+			log.Printf("nostr: cover knock stamp not kept: %v", err)
+		}
+	}
+	cover.Unlock()
+	end := time.Now().Add(wait)
+	for coverBusyNow() && time.Now().Before(end) {
+		time.Sleep(50 * time.Millisecond)
+	}
+}
+
+// the app restored a backup: whatever the old install registered is not
+// known here, so as if one was signed now
+//
+//export HaloCoverRestored
+func HaloCoverRestored() *C.char {
+	coverRestored()
+	return C.CString("ok")
+}
+
+func coverRestored() { coverKnockSigned(0) }
+
+// whether a knock registration of this phone may still live on the relay
+func coverKnockLiveLocked() bool {
+	at := coverKnockAtLocked()
+	return !at.IsZero() && coverNow().Sub(at) < coverKnockQuiet
 }
 
 // a real wrap reached rcvPk: counted by its size when it is one of the
@@ -374,11 +524,16 @@ func coverDrop(why string) {
 // why a dummy may not go now, "" when it may
 func coverGate() string {
 	cover.Lock()
-	on, busy := cover.on, cover.busy
+	on, busy, knock, told := cover.on, cover.busy, coverKnockLiveLocked(), cover.blockedTold
+	info := coverInfoYesLocked()
 	cover.Unlock()
 	switch {
 	case !on:
 		return "off"
+	case knock:
+		return "knock"
+	case !told:
+		return "blocks"
 	case busy:
 		return "busy"
 	case !modeNeedsTor():
@@ -387,6 +542,8 @@ func coverGate() string {
 		return "linked"
 	case !coverOwnList():
 		return "public"
+	case !info:
+		return "relay"
 	case !torCarriesNow() || torIsPaused() || !routeOK():
 		return "offline"
 	case firstStoreDown() || backupsOn():
@@ -431,6 +588,91 @@ func coverPubSpare() bool {
 	return false
 }
 
+// our stores said yes to cover, and not too long ago
+func coverInfoYesLocked() bool {
+	return cover.infoYes && coverNow().Sub(cover.infoAt) < coverInfoHolds
+}
+
+// whether asking the stores could matter now: cover on, private, our
+// stores alone, not linked. a dormant build never asks
+func coverInfoWanted() bool {
+	cover.Lock()
+	on := cover.on
+	cover.Unlock()
+	return on && modeNeedsTor() && !isLinked(mainIdent) && coverOwnList() && torCarriesNow()
+}
+
+// asks every store in the list, over a lane of its own, whether its info
+// lists coverTag: "yes", "no", or why it could not be told. a store that
+// does not answer keeps the last word, up to coverInfoHolds
+func coverInfoRefresh() string {
+	ctx, cancel := context.WithTimeout(context.Background(), knockWait)
+	defer cancel()
+	urls := relaysWhenSet(ctx)
+	stores := storesIn(urls)
+	if len(stores) == 0 {
+		return "error: no relay"
+	}
+	client, err := knockTorClient(laneCoverInfo)
+	if err != nil {
+		return "error: " + err.Error()
+	}
+	for _, st := range stores {
+		tags, why := relayInfoTags(ctx, client, storeEntries(urls, st))
+		if why != "" {
+			return why
+		}
+		if !slices.Contains(tags, coverTag) {
+			cover.Lock()
+			cover.infoYes = false
+			cover.Unlock()
+			return "no"
+		}
+	}
+	cover.Lock()
+	cover.infoYes, cover.infoAt = true, coverNow()
+	cover.Unlock()
+	return "yes"
+}
+
+// the stores' word, asked at a random time apart from any dummy: a fetch
+// right before a write would mark it. first a minute or two after on, then
+// about every coverInfoEvery
+func coverInfoLoop() {
+	jitter := func(d time.Duration) time.Duration {
+		cover.Lock()
+		defer cover.Unlock()
+		return d/2 + time.Duration(cover.rnd.Int64N(int64(d)))
+	}
+	wait := jitter(2 * time.Minute)
+	for {
+		cover.Lock()
+		if !cover.on {
+			cover.infoLooping = false
+			cover.Unlock()
+			return
+		}
+		wake := cover.wake
+		cover.Unlock()
+		t := time.NewTimer(wait)
+		select {
+		case <-t.C:
+		case <-wake:
+			t.Stop()
+			continue
+		}
+		if !coverInfoWanted() {
+			wait = jitter(coverInfoRetry)
+			continue
+		}
+		if got := coverInfoRefresh(); got == "yes" || got == "no" {
+			wait = jitter(coverInfoEvery)
+		} else {
+			wait = jitter(coverInfoRetry)
+		}
+	}
+}
+
 // what a dummy of wrap length n costs on the wire, about: each entry's
 // publish and its websocket's upgrade, and one push back per store
 func coverCost(n, entries, stores int) int64 {
@@ -451,10 +693,16 @@ func coverSpentLocked(now time.Time) int64 {
 	return sum
 }
 
-// a live unit's address of the main identity, at random, "" for none
-func coverTargetLocked() string {
+// a live unit's address of the main identity, at random, "" for none.
+// never a blocked contact's, nor one gone hidden (its runner's end may not
+// have reached coverLeave yet): hidden is nostrHiddenSubs as it is now
+func coverTargetLocked(hidden map[string]bool) string {
 	var live []string
 	for a := range cover.addrs {
+		w := cover.who[a]
+		if cover.blocked[w.peer] || hidden[w.tag] {
+			continue
+		}
 		if rotAddrLive(a) {
 			live = append(live, a)
 		}
@@ -479,10 +727,21 @@ func coverFire() {
 	}
 	nostrMu.Lock()
 	urls := nostrRelays
+	hidden := maps.Clone(nostrHiddenSubs)
 	nostrMu.Unlock()
 	entries, stores := len(ownRelays(urls)), len(storesIn(urls))
+	if h := coverPastGateHook; h != nil {
+		h()
+	}
 	cover.Lock()
-	target := coverTargetLocked()
+	// the off word or a knock registration may have come since the gate:
+	// looked at again where busy is set, which a registration waits on
+	if !cover.on || coverKnockLiveLocked() {
+		cover.Unlock()
+		coverDrop("off")
+		return
+	}
+	target := coverTargetLocked(hidden)
 	size := coverSizeLocked()
 	now := coverNow()
 	spent := coverSpentLocked(now)
@@ -530,6 +789,9 @@ func coverFire() {
 	}()
 }
 
+// between the gate and the busy lock, for the tests
+var coverPastGateHook func()
+
 // a dummy's publish: our stores' entries only, never a backup, a top-up or
 // the public relays
 type coverKey struct{}
@@ -560,6 +822,9 @@ func coverReset() {
 	}
 	cover.on = false
 	cover.addrs, cover.drops, cover.wake = nil, nil, nil
+	cover.who, cover.blocked, cover.blockedTold = nil, nil, false
+	cover.knockAt, cover.knockDir = time.Time{}, nil
+	cover.infoYes, cover.infoAt = false, time.Time{}
 	cover.sizes = [3]float64{}
 	cover.spent = nil
 	cover.busy = false
