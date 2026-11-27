@@ -18,19 +18,11 @@ while getopts "e:r:n:j:o:" o; do
   esac
 done
 export PATH=$HOME/go1.26.9/bin:/usr/bin:/bin GOTOOLCHAIN=local LT_CACHE=${LT_CACHE:-/tmp/lt-cache}
-# KRYFO_LOCK: a wrapper the builds and tests run under, if any
+# KRYFO_LOCK: a wrapper the builds and tests run under, if any. the hour
+# wants the box to itself: our relays have a box each, and another suite
+# beside the stand-in relays on one disk holds their saves for seconds
 lock="${KRYFO_LOCK:-}"
 [ -n "$lock" ] && [ -x "$lock" ] || lock=""
-# LT_ALONE=1: both test lanes held, no other suite on the box. our relays
-# have a box each; two suites beside the stand-in relays on one disk stall
-# their saves for seconds
-locks=/tmp/kryfo-locks
-if [ "${LT_ALONE:-0}" = 1 ] && [ -d "$locks" ]; then
-  lock="flock -o $locks/build.lock flock -o $locks/test2.lock"
-elif [ "${LT_ALONE:-0}" = lane ] && [ -d "$locks" ]; then
-  # one lane, as before: another suite may run beside it
-  lock="flock -o $locks/build.lock"
-fi
 mkdir -p "$out"
 tmp=$(mktemp -d /tmp/loadtest-trees.XXXXXX)
 trees=()
