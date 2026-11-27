@@ -320,6 +320,74 @@ extension AppStateArrivals on AppState {
     bool late = false,
     Reached? reached,
   }) async {
+    // one copy of a message at a time: a copy on another route, or one
+    // sealed again by a retry, waits until this one is filed and then reads
+    // as known. only a plain message: an edit or a take-back filed early
+    // runs inside its message's arrival
+    final one =
+        env.msgUid != null &&
+            env.mediaId == null &&
+            env.deliveredUid == null &&
+            env.edit == null &&
+            env.unsend == null &&
+            env.reaction == null &&
+            env.groupControl == null
+        ? '$senderHaloId|${env.groupId ?? ''}|${env.msgUid}'
+        : null;
+    if (one == null) {
+      return _fileArrivalOnce(
+        senderHaloId,
+        env,
+        wire: wire,
+        fromBackPair: fromBackPair,
+        fromDevice: fromDevice,
+        into: into,
+        arrivedAt: arrivedAt,
+        marks: marks,
+        wrappedAt: wrappedAt,
+        late: late,
+        reached: reached,
+      );
+    }
+    for (var going = _uidArriving[one]; going != null;) {
+      await going;
+      going = _uidArriving[one];
+    }
+    final done = Completer<void>();
+    _uidArriving[one] = done.future;
+    try {
+      return await _fileArrivalOnce(
+        senderHaloId,
+        env,
+        wire: wire,
+        fromBackPair: fromBackPair,
+        fromDevice: fromDevice,
+        into: into,
+        arrivedAt: arrivedAt,
+        marks: marks,
+        wrappedAt: wrappedAt,
+        late: late,
+        reached: reached,
+      );
+    } finally {
+      _uidArriving.remove(one);
+      done.complete();
+    }
+  }
+
+  Future<RouteTo> _fileArrivalOnce(
+    String senderHaloId,
+    UnwrappedMessage env, {
+    required String wire,
+    required bool fromBackPair,
+    required bool fromDevice,
+    required HaloDb? into,
+    required int? arrivedAt,
+    required Set<String>? marks,
+    required int? wrappedAt,
+    required bool late,
+    required Reached? reached,
+  }) async {
     // a uid claimed and never saved is let go, or a copy that comes again
     // is taken for one already in and dropped
     final claims = <String>[];
