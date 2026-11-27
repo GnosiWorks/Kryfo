@@ -526,6 +526,9 @@ func (p *ltPeaks) watch(ctx context.Context) {
 
 func (p *ltPeaks) take() (fds, gor int64) { return p.fds.Swap(0), p.gor.Swap(0) }
 
+// a public relay's onion for the stand-in: its kind there is "public"
+const ltPublicOnion = "publicrelayaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.onion"
+
 func TestLoadTor(t *testing.T) {
 	bin := os.Getenv("LT_RELAY_BIN")
 	if bin == "" {
@@ -564,14 +567,25 @@ func TestLoadTor(t *testing.T) {
 	r2 := newLtRelay(t, "relay2", bin, 0)
 	// straight to the relays, past their fronts: three descriptors a
 	// socket in this process, under the 4,096 it may hold at 2,000 contacts
-	tr := startLtJamChild(t, map[string]string{
+	route := map[string]string{
 		ownOnionHost:    strings.TrimPrefix(r1.direct(), "ws://"),
 		secondOnionHost: strings.TrimPrefix(r2.direct(), "ws://"),
-	})
+	}
+	// a relay not ours in the list, as the app's (LT_PUBLIC=0: none)
+	pub := ltEnv("LT_PUBLIC", 1) == 1
+	if pub {
+		r3 := newLtRelay(t, "public", bin, 0)
+		route[ltPublicOnion] = strings.TrimPrefix(r3.direct(), "ws://")
+	}
+	tr := startLtJamChild(t, route)
 	ltUse(t, tr.port(), r1.direct(), r2.direct())
 	transportMode.Store(modePrivate)
 	// private's list: our stores' onions, the first one's clearnet name
-	setRelays([]string{"ws://" + ownOnionHost, "ws://" + secondOnionHost, r1.direct()})
+	urls := []string{"ws://" + ownOnionHost, "ws://" + secondOnionHost, r1.direct()}
+	if pub {
+		urls = append(urls, "ws://"+ltPublicOnion)
+	}
+	setRelays(urls)
 	ltProd(t)
 	freshInbox(t)
 	freshBatches(t)
@@ -858,7 +872,7 @@ func TestLoadTor(t *testing.T) {
 	tally("1 cold start")
 	if mins := ltEnv("LT_SOAK", 0); mins > 0 {
 		ltSoak(t, ltSoakIn{tr: tr, in: in, note: note, fail: fail, mark: mark,
-			r1: r1, r2: r2, mins: mins, whos: func() (out []ltSoakWho) {
+			r1: r1, r2: r2, pub: pub, mins: mins, whos: func() (out []ltSoakWho) {
 				for _, w := range whos {
 					out = append(out, ltSoakWho{peer: w.peer, rcv: w.rcv, kind: w.kind, make: w.make})
 				}

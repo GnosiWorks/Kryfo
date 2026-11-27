@@ -43,7 +43,9 @@ type ltSoakIn struct {
 	note, fail func(string, ...any)
 	mark       func() string
 	r1, r2     *ltRelay
-	mins       int
+	// a relay not ours is in the list
+	pub  bool
+	mins int
 	whos       []ltSoakWho
 	// the 1:1 sends' p95 at 500 contacts, 0 for none known
 	sendP95 time.Duration
@@ -178,6 +180,8 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		}
 	}
 	var worstStreams, worstEngine int64
+	// streams open to the relay not ours: the most at a look, looks with any
+	var pubMost, pubLooks, allLooks int
 	worstCirc, circAll, minute := 0, 0, 0
 	var fanWG sync.WaitGroup
 	// LT_POST_EVERY: a post every so many minutes, 5 as the hour's
@@ -275,12 +279,18 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		for time.Since(mStart) < time.Minute {
 			time.Sleep(5 * time.Second)
 			open := 0
-			for k, n := range s.tr.byKind() {
+			kinds := s.tr.byKind()
+			for k, n := range kinds {
 				if k != "held" && !strings.HasPrefix(k, "circuits ") {
 					open += n
 				}
 			}
 			worstStreams = max(worstStreams, int64(open))
+			pubMost = max(pubMost, kinds["public"])
+			allLooks++
+			if kinds["public"] > 0 {
+				pubLooks++
+			}
 		}
 		v := s.tr.take()
 		pe, _ := streamPeakTake()
@@ -363,7 +373,13 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		worstStreams, worstEngine, torStreamCap, builds, worstCirc*2, float64(worstCirc*2)/60, notOK.Load(), looks.Load())
 	smu.Unlock()
 
+	if s.pub {
+		s.note("4 soak: the relay not ours: streams open at most %d, open in %d of %d looks", pubMost, pubLooks, allLooks)
+	}
 	// pass, as written in TORBP-064.md before the run
+	if s.pub && pubLooks*2 < allLooks {
+		s.fail("4 soak: the relay not ours had a stream in %d of %d looks: the budget kept it out", pubLooks, allLooks)
+	}
 	if worstStreams > torStreamCap || worstEngine > torStreamCap {
 		s.fail("4 soak: %d streams open at once (engine %d), the cap is %d", worstStreams, worstEngine, torStreamCap)
 	}
