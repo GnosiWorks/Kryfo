@@ -1572,7 +1572,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatMessageRequest => 'Yêu cầu nhắn tin';
 
   @override
-  String get chatTheyNeedToAccept => 'Họ cần chấp nhận thì bạn mới trò chuyện tiếp được.';
+  String get chatSeesInRequests => 'Họ sẽ thấy trong mục yêu cầu và có thể chấp nhận.';
 
   @override
   String get chatWaitingForThemTo => 'Đang chờ họ chấp nhận yêu cầu của bạn';
@@ -4901,6 +4901,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsAppLock => 'Khóa ứng dụng';
 
   @override
+  String get settingsCoverTraffic => 'Lưu lượng tin nhắn trống nhẹ';
+
+  @override
+  String get settingsCoverTrafficLine => 'Gửi các tin nhắn trống nhỏ vào hộp thư của chính bạn khi bạn đang dùng Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Bị Android chặn';
 
   @override
@@ -6556,6 +6562,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsOff => 'Tắt';
+
+  @override
+  String get settingsPaused => 'Đã tạm dừng';
 
   @override
   String get settingsNotifications => 'Thông báo';

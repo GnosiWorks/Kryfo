@@ -128,7 +128,7 @@ func nip17UnwrapAs(me xid, peer [32]byte, gw nostr2.Event) (string, error) {
 
 // with the stamp the sender's rumor carries
 func nip17UnwrapAsStamped(me xid, peer [32]byte, gw nostr2.Event) (string, nostr2.Timestamp, error) {
-	rcvSk, _, err := nip17RcvAddressAs(me, peer)
+	rcvSk, rcvPk, err := nip17RcvAddressAs(me, peer)
 	if err != nil {
 		return "", 0, err
 	}
@@ -147,7 +147,7 @@ func nip17UnwrapAsStamped(me xid, peer [32]byte, gw nostr2.Event) (string, nostr
 		return "", 0, err
 	}
 	if rumor.PubKey != wantSnd {
-		return "", 0, fmt.Errorf("seal not from expected peer")
+		return "", 0, coverOrRefuse(me, rcvPk, rumor.PubKey)
 	}
 	return rumor.Content, rumor.CreatedAt, nil
 }

@@ -50,7 +50,9 @@ Future<void> _open(
   WidgetTester t, {
   required bool light,
   String lang = 'en',
+  String? script,
   double scale = 1,
+  Size size = const Size(720, 1560),
 }) async {
   SharedPreferences.setMockInitialValues({
     'battery_opt_prompt_seen': true,
@@ -90,10 +92,10 @@ Future<void> _open(
         onOpenGroup: (_) {},
       ),
     ),
-    size: const Size(720, 1560),
+    size: size,
     ratio: 2,
     still: true,
-    locale: Locale(lang),
+    locale: Locale.fromSubtags(languageCode: lang, scriptCode: script),
     scale: scale,
   );
   for (var i = 0; i < 6; i++) {
@@ -140,6 +142,25 @@ void main() {
           greaterThan(scale > 1 ? 0.8 : 0.95),
         );
         expect(_fit(t, _id), scale > 1 ? greaterThan(0.6) : 1.0);
+        await devClose(t);
+      });
+    }
+  }
+
+  // every language the app speaks, on a 360 and a small 320 phone: nothing
+  // runs off and the words keep their size
+  for (final loc in AppLocalizations.supportedLocales) {
+    for (final w in [360, 320]) {
+      testWidgets('home head, $w, ${loc.toLanguageTag()}', (t) async {
+        await _open(
+          t,
+          light: false,
+          lang: loc.languageCode,
+          script: loc.scriptCode,
+          size: Size(w * 2.0, 1400),
+        );
+        expect(t.takeException(), isNull);
+        expect(_fit(t, _id), 1.0);
         await devClose(t);
       });
     }

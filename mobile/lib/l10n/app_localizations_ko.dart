@@ -1572,7 +1572,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatMessageRequest => '메시지 요청';
 
   @override
-  String get chatTheyNeedToAccept => '계속 채팅하려면 상대가 수락해야 해요.';
+  String get chatSeesInRequests => '상대의 요청함에 표시되고, 거기서 수락할 수 있어요.';
 
   @override
   String get chatWaitingForThemTo => '상대가 요청을 수락하기를 기다리는 중';
@@ -4900,6 +4900,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAppLock => '앱 잠금';
 
   @override
+  String get settingsCoverTraffic => '가벼운 더미 트래픽';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo를 사용하는 동안 내 받은편지함으로 작은 더미 메시지를 보냅니다.';
+
+  @override
   String get settingsBlockedByAndroid => 'Android가 차단함';
 
   @override
@@ -6555,6 +6561,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsOff => '꺼짐';
+
+  @override
+  String get settingsPaused => '일시 중지';
 
   @override
   String get settingsNotifications => '알림';

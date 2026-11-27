@@ -1587,7 +1587,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatMessageRequest => 'মেসেজ অনুরোধ';
 
   @override
-  String get chatTheyNeedToAccept => 'চ্যাট চালিয়ে যেতে তাঁদের আগে গ্রহণ করতে হবে।';
+  String get chatSeesInRequests => 'তাঁরা এটি তাঁদের অনুরোধে দেখবেন এবং গ্রহণ করতে পারবেন।';
 
   @override
   String get chatWaitingForThemTo => 'তাঁরা আপনার অনুরোধ গ্রহণ করার অপেক্ষায়';
@@ -4932,6 +4932,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsAppLock => 'অ্যাপ লক';
 
   @override
+  String get settingsCoverTraffic => 'হালকা আড়াল ট্রাফিক';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo ব্যবহারের সময় আপনার নিজের ইনবক্সে ছোট ডামি বার্তা পাঠায়।';
+
+  @override
   String get settingsBlockedByAndroid => 'Android আটকে রেখেছে';
 
   @override
@@ -6597,6 +6603,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsOff => 'বন্ধ';
+
+  @override
+  String get settingsPaused => 'থেমে আছে';
 
   @override
   String get settingsNotifications => 'নোটিফিকেশন';

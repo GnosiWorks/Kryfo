@@ -1487,7 +1487,12 @@ func torClientFor(lane string) (*http.Client, error) {
 	if key == "" {
 		key = "tor"
 	}
-	return cachedTorClient(key, laneKind(lane), func() string { return laneName(lane) })
+	// a dummy's client is built per dummy: no line of its own in the log
+	kind := laneKind(lane)
+	if kind == laneCover {
+		kind = ""
+	}
+	return cachedTorClient(key, kind, func() string { return laneName(lane) })
 }
 
 // the client kept under key, or one built over tor's socks listener under
@@ -1515,7 +1520,11 @@ func cachedTorClient(key, kind string, name func() string) (*http.Client, error)
 		if err != nil {
 			return nil, fmt.Errorf("tor dialer: %v", err)
 		}
-		c = torLaneClient(torDialCtx(d))
+		dial := torDialCtx(d)
+		if laneKind(key) == laneCover {
+			dial = torDialCtxQuiet(d)
+		}
+		c = torLaneClient(dial)
 		cachedNostrClientMu.Lock()
 		if gen == cachedNostrGen {
 			if have := cachedNostrClients[key]; have != nil {
@@ -1576,6 +1585,11 @@ func nostrPublishMulti(ctx context.Context, lane string, ev nostr.Event) (ok int
 // route ends, is left out
 func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-chan struct{}) (ok int) {
 	all := relaysInUse(ctx)
+	// a dummy goes to our stores' entries alone: no backup, no top-up
+	dummy := coverOf(ctx)
+	if dummy {
+		all = ownRelays(relaysWhenSet(ctx))
+	}
 
 	// our relay's entries are never left out: it carries the traffic and the
 	// tor watchdog already covers it going away.
@@ -1601,8 +1615,17 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 	// we return on the first success. the slower relays keep landing for
 	// redundancy.
 	bg, bgCancel := detachedPublishCtx()
+	if firstSendOf(ctx) {
+		bg = asFirstSend(bg)
+	}
+	// a dummy is on its way until its last copy is in or given up
+	landed := coverLandedOf(ctx)
+	if landed == nil {
+		landed = func() {}
+	}
 	if len(urls) == 0 {
 		bgCancel()
+		landed()
 		return 0
 	}
 
@@ -1621,6 +1644,7 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 			defer func() {
 				if atomic.AddInt32(&pending, -1) == 0 {
 					bgCancel()
+					defer landed()
 					tookMu.Lock()
 					var missed []string
 					for _, st := range stores {
@@ -1635,7 +1659,7 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 					if len(missed) == 0 && (took || !routeGone(routeC)) {
 						forgetSeal(ev.ID.Hex())
 					}
-					if !routeGone(routeC) {
+					if !routeGone(routeC) && !dummy {
 						for _, st := range missed {
 							topupAdd(st, lane, ev)
 						}
@@ -1669,7 +1693,9 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 			}
 			if err != nil {
 				log.Printf("nostr: publish %s: %v", u, err)
-				if !routeGone(routeC) {
+				// a dummy's one-off circuit fails more than a warm one: it
+				// benches nothing real traffic needs
+				if !routeGone(routeC) && !dummy {
 					if relayAnswered(err) {
 						// tor carried the question and the answer
 						routeAliveOn(gen, u)
@@ -1744,6 +1770,17 @@ func nostrSubscribeRunner(ctx context.Context, tag string, c convPair, rcvPk str
 	hidden := hiddenOf(ctx)
 	if !hidden {
 		ctx = shareOn(ctx, identGroup(c.ident))
+	}
+	// the main identity's contacts are the cover's targets: never a hidden
+	// chat, a device pair or another identity
+	if !hidden && c.ident == mainIdent && c.dev == nil {
+		// the relays' runners outlive this call: the address is a target
+		// until its context ends
+		coverJoin(rcvPk, tag, hex.EncodeToString(c.peer[:]))
+		go func() {
+			<-ctx.Done()
+			coverLeave(rcvPk)
+		}()
 	}
 	nostrSubscribeRunnerAt(ctx, c.listenLaneAs(rcvPk, hidden), tag, rcvPk, c.unwrapStamped)
 }
@@ -1992,6 +2029,13 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 			return unwrapped{c, at}, err
 		})
 		content, sent := o.content, o.sent
+		if errors.Is(err, errCoverWrap) {
+			// a dummy of this phone's: kept as any message is, and the app
+			// never hears of it
+			markHandedOver([]inboxDone{{set: seen, id: ev.ID, at: ev.CreatedAt, resave: saveAll}})
+			coverFetched()
+			return true, true
+		}
 		if err != nil {
 			log.Printf("nostr: unwrap dropped one: %v", err)
 			seen.notOpened(ev.ID)
@@ -2002,6 +2046,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 		lastEvRecv = time.Now().Unix()
 		lastEvMu.Unlock()
 		noteRecv()
+		coverHeard(rcvPk, len(ev.Content))
 		if live != nil {
 			liveHeard(rcvPk, time.Now().Unix())
 		}
@@ -2176,6 +2221,32 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				turn.batch = &hk
 				startSteps.member(lane, rcvPk)
 			}
+			// our relay's entries of a contact's unit rotate past the live
+			// cap (own_rotate.go). owed: a visit began and this entry has
+			// not caught up in it yet. inVisit: it still counts in the visit
+			var unit *rotUnit
+			if ownEntry && !backup && rankedLane(lane) {
+				heard := liveHeardOf(rcvPk, first.saved)
+				if freshOf(ctx) != nil {
+					heard = time.Now().Unix()
+				}
+				unit = rotJoin(lane, rcvPk, heard, freshOf(ctx) != nil)
+				defer rotLeave(unit, rcvPk)
+			}
+			owed, inVisit := false, false
+			// when this entry's last visit that read to its end connected,
+			// in memory only. the next visit asks from 12 h before it (the
+			// stamp jitter, see the since below), not from 12 h before the
+			// anchor: an anchor is a stamp, up to 10 h older than the visit
+			// that saw it, so a visit asked up to 10 h more than it had to
+			var rotReadAt time.Time
+			visitOver := func() {
+				if inVisit {
+					inVisit = false
+					rotVisitDone(unit)
+				}
+			}
+			defer visitOver()
 			for {
 				// nothing is counted while it parks or waits for tor below:
 				// the turn counts again from take
@@ -2217,6 +2288,36 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						// read to its end, then let go until the next round
 						sweeping = true
 					}
+				}
+				// a rotated unit waits for its visit. a kick, a wake or a
+				// network change does not bring it forward: every rotated
+				// unit at once is the pile the rotation exists to avoid
+				rotating := unit != nil
+				// the run's count not in yet: live until it is placed
+				var rotPlaced <-chan struct{}
+				if rotating && !owed {
+					live, visitC, placed := rotPlace(unit)
+					rotPlaced = placed
+					if !live {
+						visitOver()
+						select {
+						case <-ctx.Done():
+							return
+						case <-visitC:
+						}
+						if rotLive(unit) {
+							// opened: live from now on
+							continue
+						}
+						owed, inVisit = true, true
+						rotVisitJoin(unit)
+						at := rotVisitAt(unit)
+						myWay.visitBegin(at)
+						standOn.visitBegin(at)
+					}
+				}
+				if rotating && owed {
+					sweeping = true
 				}
 				// both channels before the look, so a change of the round or
 				// a kick right after it still wakes the wait
@@ -2300,7 +2401,16 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					}
 					continue
 				}
-				if standOn != nil && standOn.standBy(ctx, routeC) {
+				if standOn != nil && rotating && owed {
+					// a visit: the clearnet name stands by unless the onion
+					// fails it, and goes back to waiting for the next one
+					if standOn.standByVisit(ctx, routeC) {
+						turn.fresh = nil
+						owed = false
+						visitOver()
+						continue
+					}
+				} else if standOn != nil && standOn.standBy(ctx, routeC) {
 					turn.fresh = nil
 					continue
 				}
@@ -2504,6 +2614,13 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					// so pull the window back or a late-stamped fresh wrap gets
 					// filtered out. the dedup layers eat the refetch.
 					since := base - nostr.Timestamp(12*3600)
+					// a rotated unit's visit after one that read to its end:
+					// what reached the relay before that visit came then, and
+					// whatever came after is stamped no earlier than 10 h
+					// before it
+					if unit != nil && !rotReadAt.IsZero() && !resumed && !rotSinceOff {
+						since = max(since, nostr.Timestamp(rotReadAt.Unix())-nostr.Timestamp(12*3600))
+					}
 					if since > 0 {
 						f.Since = since
 					}
@@ -2656,11 +2773,16 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				// closed once a read of a public relay has caught up: the
 				// socket goes there, until the address's next read
 				var caughtC chan struct{}
-				if sweeping {
+				if sweeping || rotPlaced != nil {
 					caughtC = make(chan struct{})
 				}
+				// the select's copy of rotPlaced
+				placedC := rotPlaced
 				// the select's copy, nil once it has been looked at
-				sweptC := (<-chan struct{})(caughtC)
+				var sweptC <-chan struct{}
+				if sweeping {
+					sweptC = caughtC
+				}
 				// a backup closes once ours answer again
 				var backupWake <-chan struct{}
 				if backup {
@@ -2989,8 +3111,22 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 						if own {
 							idle.Reset(quietFor(deafNow(deaf, own)))
 						}
+					case <-placedC:
+						placedC = nil
+						if !rotLive(unit) {
+							// placed rotated: this was its first visit, the
+							// socket closes once it caught up
+							sweeping = true
+							sweptC = caughtC
+						}
 					case <-sweptC:
 						sweptC = nil
+						if unit != nil && rotLive(unit) {
+							// opened during its visit: the socket stays
+							owed = false
+							visitOver()
+							continue
+						}
 						log.Printf("nostr: %s read for addr %s..., closed until the next round", u, rcvPk[:12])
 						idle.Stop()
 						stopKick()
@@ -3105,7 +3241,11 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 					}
 				}
 			reconnect:
-				myWay.dropped()
+				// a visit that read to its end leaves the onion carrying: the
+				// clearnet name has nothing to stand in for
+				if !(swept && unit != nil) {
+					myWay.dropped()
+				}
 				turn.lost()
 				ccancel()
 				settled()
@@ -3124,7 +3264,20 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				}
 				// the round counts from a read that caught up. one that ended
 				// before is tried again within the round
-				if sweeping {
+				// a visit: over once it caught up, else the entry still owes
+				// it and dials again after the usual wait
+				rotCut := false
+				if unit != nil && sweeping {
+					if swept || atomic.LoadInt32(&caughtUp) == 1 {
+						if atomic.LoadInt32(&caughtUp) == 1 {
+							rotReadAt = connected
+						}
+						owed = false
+						visitOver()
+					} else {
+						rotCut = true
+					}
+				} else if sweeping {
 					now := ownClock()
 					if atomic.LoadInt32(&caughtUp) == 1 || cuts >= sweepRetries {
 						nextSweep, cuts = now+sweepDelay(), 0
@@ -3138,7 +3291,7 @@ func nostrSubscribeRunnerAt(ctx context.Context, lane, tag string, rcvPk string,
 				case swept:
 					// the loop's top waits for the next round
 					swept = false
-				case sweeping:
+				case sweeping && !rotCut:
 					// so does a read cut short
 				case kicked:
 					kicked = false
@@ -3268,6 +3421,12 @@ func nostrSendWrap(c convPair, msg, lane string, last bool) string {
 	paceNoteSent(c)
 	ctx, cancel := context.WithTimeout(context.Background(), publishWait)
 	defer cancel()
+	// written to from the open chat: its sockets go first, and a rotated
+	// batch's reply comes live
+	if isFirstTag(c.subKey(hex.EncodeToString(c.peer[:]))) {
+		ctx = asFirstSend(ctx)
+		rotOpenChat()
+	}
 	ok := nostrPublishMulti(ctx, lane, ev)
 	if ok == 0 {
 		return "error: no relays accepted"

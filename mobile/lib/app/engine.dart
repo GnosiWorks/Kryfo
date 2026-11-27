@@ -890,6 +890,70 @@ class HaloEngine {
     }
   }
 
+  // light cover traffic may run (cover_traffic.dart)
+  late final IdentFnDart _coverSet = _lib.lookupFunction<IdentFn, IdentFnDart>(
+    'HaloCoverSet',
+  );
+  void coverSet(bool on) {
+    try {
+      engineTake(_coverSet(on ? 1 : 0));
+    } catch (e) {
+      dlog('engine: cover not set (${e.runtimeType})');
+    }
+  }
+
+  // the app's own gates, the switch aside: the stores' word is asked then
+  late final IdentFnDart _coverGates = _lib
+      .lookupFunction<IdentFn, IdentFnDart>('HaloCoverGates');
+  void coverGates(bool ok) {
+    try {
+      engineTake(_coverGates(ok ? 1 : 0));
+    } catch (e) {
+      dlog('engine: cover gates not set (${e.runtimeType})');
+    }
+  }
+
+  // the everyday side's blocked peers, a json list of keys: never a target
+  late final OneArgFnDart _coverBlocked = _lib
+      .lookupFunction<OneArgFn, OneArgFnDart>('HaloCoverBlocked');
+  void coverBlocked(String peersJson) {
+    final p = peersJson.toNativeUtf8();
+    try {
+      engineTake(_coverBlocked(p));
+    } finally {
+      malloc.free(p);
+    }
+  }
+
+  // a backup was restored: the old install's knock registrations are not
+  // known, so no cover for their month
+  late final CStrFnDart _coverRestored = _lib
+      .lookupFunction<CStrFn, CStrFnDart>('HaloCoverRestored');
+  void coverRestored() {
+    try {
+      engineTake(_coverRestored());
+    } catch (e) {
+      dlog('engine: cover restore not told (${e.runtimeType})');
+    }
+  }
+
+  // a knock mode used before 0.6.4 left no stamp: one now, if none is kept
+  late final CStrFnDart _coverOldKnocks = _lib
+      .lookupFunction<CStrFn, CStrFnDart>('HaloCoverOldKnocks');
+  void coverOldKnocks() {
+    try {
+      engineTake(_coverOldKnocks());
+    } catch (e) {
+      dlog('engine: cover stamp not told (${e.runtimeType})');
+    }
+  }
+
+  // what holds cover back for a while, the app's word aside: "" for nothing
+  late final CStrFnDart _coverHeld = _lib.lookupFunction<CStrFn, CStrFnDart>(
+    'HaloCoverHeld',
+  );
+  String coverHeld() => engineTake(_coverHeld());
+
   // linked devices: device-pair args ("x/their/my") on or off in the
   // engine. off refuses every one, as today
   late final IdentFnDart _devicePairsOn = _lib
@@ -1862,6 +1926,8 @@ class _EngineKnocks implements KnockEngine {
       engine.knockRegister(itemsJson);
   @override
   Future<String> knockCheck() => engine.knockCheck();
+  @override
+  void coverKnocked() => engine.coverRestored();
 }
 
 Future<String> _ffiOnIsolate(

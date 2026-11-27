@@ -145,9 +145,9 @@ void main() {
         await t.pump(const Duration(milliseconds: 100));
       }
       expect(find.text(l10n.chatMessageRequest), findsOneWidget);
-      // tight: what they need to do on one line
+      // tight: where it lands on one line
       expect(
-        t.widget<Text>(find.text(l10n.chatTheyNeedToAccept)).maxLines,
+        t.widget<Text>(find.text(l10n.chatSeesInRequests)).maxLines,
         1,
         reason: '$locale',
       );

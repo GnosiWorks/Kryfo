@@ -1572,7 +1572,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatMessageRequest => 'Permintaan pesan';
 
   @override
-  String get chatTheyNeedToAccept => 'Dia perlu menerima dulu sebelum kalian bisa lanjut mengobrol.';
+  String get chatSeesInRequests => 'Dia melihatnya di permintaan dan bisa menerimanya.';
 
   @override
   String get chatWaitingForThemTo => 'Menunggu dia menerima permintaanmu';
@@ -4901,6 +4901,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsAppLock => 'Kunci aplikasi';
 
   @override
+  String get settingsCoverTraffic => 'Lalu lintas samaran ringan';
+
+  @override
+  String get settingsCoverTrafficLine => 'Mengirim pesan pengisi kecil ke kotak masuk Anda sendiri saat Kryfo digunakan.';
+
+  @override
   String get settingsBlockedByAndroid => 'Diblokir Android';
 
   @override
@@ -6556,6 +6562,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsOff => 'Mati';
+
+  @override
+  String get settingsPaused => 'Dijeda';
 
   @override
   String get settingsNotifications => 'Notifikasi';

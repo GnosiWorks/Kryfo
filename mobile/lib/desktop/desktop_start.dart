@@ -433,6 +433,7 @@ Future<void> startDesktop(Future<void> Function() appMain) async {
   // ended from outside, or from the tray: the marks kept, memory cleared,
   // the key let go, before the process goes
   void ending() {
+    runDeskQuitting();
     try {
       host.beforeExit?.call();
     } catch (_) {}

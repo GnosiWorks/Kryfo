@@ -265,17 +265,26 @@ class DesktopHost {
   /// a clock stuck at zero held the pin pad for good
   int uptimeMs() {
     final t = systemUptime();
-    return t != null && t > 0 ? t : _since.elapsedMilliseconds;
+    _systemSaid = t != null && t > 0;
+    return _systemSaid! ? t! : _since.elapsedMilliseconds;
+  }
+
+  // which clock the last uptime read came from: a check reads the uptime
+  // then the label, and both must name the same clock
+  bool? _systemSaid;
+
+  /// no boot count here: -1 on the system's uptime, -2 on this process's,
+  /// so a hold timed on one clock starts again when read on the other. it
+  /// names the clock of the uptime read before it
+  int bootCount() {
+    final said = _systemSaid ?? _systemSays;
+    return said ? -1 : -2;
   }
 
   bool get _systemSays {
     final t = systemUptime();
     return t != null && t > 0;
   }
-
-  /// no boot count here: -1 on the system's uptime, -2 on this process's,
-  /// so a hold timed on one clock starts again when read on the other
-  int bootCount() => _systemSays ? -1 : -2;
 
   int processUptimeMs() => _since.elapsedMilliseconds;
 

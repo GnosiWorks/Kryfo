@@ -1587,7 +1587,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatMessageRequest => 'የመልእክት ጥያቄ';
 
   @override
-  String get chatTheyNeedToAccept => 'ውይይቱን ለመቀጠል መቀበል አለባቸው።';
+  String get chatSeesInRequests => 'በጥያቄዎቻቸው ውስጥ ያዩታል፣ እዚያም መቀበል ይችላሉ።';
 
   @override
   String get chatWaitingForThemTo => 'ጥያቄዎን እንዲቀበሉ በመጠበቅ ላይ';
@@ -4932,6 +4932,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsAppLock => 'የመተግበሪያ መቆለፊያ';
 
   @override
+  String get settingsCoverTraffic => 'ቀላል የሽፋን ትራፊክ';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo በጥቅም ላይ እያለ ትናንሽ ባዶ መልዕክቶችን ወደ ራስዎ የመልዕክት ሳጥን ይልካል።';
+
+  @override
   String get settingsBlockedByAndroid => 'በAndroid ታግዷል';
 
   @override
@@ -6597,6 +6603,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get settingsOff => 'ጠፍቷል';
+
+  @override
+  String get settingsPaused => 'ቆሟል';
 
   @override
   String get settingsNotifications => 'ማሳወቂያዎች';

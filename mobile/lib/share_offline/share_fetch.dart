@@ -97,6 +97,7 @@ class EnginePhoneFetch implements PhoneFetch {
   Future<List<ExtraPackage>> kept(String version) async {
     final out = <ExtraPackage>[];
     final dir = await _dir(version);
+    await sweepOtherVersions(p.dirname(dir), version);
     for (final k in [PackageKind.arm64, PackageKind.arm32]) {
       final path = p.join(dir, 'Kryfo-$version-${packageId(k)}.apk');
       if (!await File(path).exists()) continue;
@@ -113,6 +114,26 @@ class EnginePhoneFetch implements PhoneFetch {
 }
 
 PhoneFetch phoneFetch = EnginePhoneFetch();
+
+final _versionDir = RegExp(r'^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$');
+
+/// the files got for an older version under [root] go: only [version]'s
+/// are ever offered, and each is tens of megabytes. never throws
+Future<void> sweepOtherVersions(String root, String version) async {
+  try {
+    final d = Directory(root);
+    if (!await d.exists()) return;
+    await for (final e in d.list(followLinks: false)) {
+      final name = p.basename(e.path);
+      if (e is! Directory || name == version || !_versionDir.hasMatch(name)) {
+        continue;
+      }
+      try {
+        await e.delete(recursive: true);
+      } catch (_) {}
+    }
+  } catch (_) {}
+}
 
 /// the kept files feed every share screen's pack
 void hookPhoneFetch() {
@@ -152,9 +173,16 @@ class PhoneFetchJob extends ChangeNotifier {
     file = const FetchFile(state: 'waiting');
     notifyListeners();
     if (!await phoneFetch.start(pack.version, k)) {
-      _refused = true;
+      // one from an earlier visit still going: this one follows it
+      final s = await phoneFetch.status();
+      final f = s.files[packageId(k)];
+      if (!s.running || f == null || f.state == 'idle') {
+        _refused = true;
+        notifyListeners();
+        return;
+      }
+      file = f;
       notifyListeners();
-      return;
     }
     _t ??= Timer.periodic(poll, (_) => _read());
   }

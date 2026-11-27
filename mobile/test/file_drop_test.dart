@@ -154,6 +154,19 @@ void main() {
       expect(b['token'], _tok);
     });
 
+    test('a hidden chat\'s fetch says tor; another follows the mode', () {
+      final f = DropFrame.fromWire(_wire(t: _tok))!;
+      expect(
+        (jsonDecode(f.fetchJob('/m/x')) as Map).containsKey('tor'),
+        isFalse,
+      );
+      expect((jsonDecode(f.fetchJob('/m/x', tor: true)) as Map)['tor'], isTrue);
+      expect(
+        (jsonDecode(f.fetchJob('/m/x', blind: true)) as Map)['tor'],
+        isTrue,
+      );
+    });
+
     test('each member gets its own token in the one frame', () async {
       final marker = 'tok${'1' * 32}';
       final f = DropFrame.fromWire(_wire(t: _tok))!.withToken(marker);

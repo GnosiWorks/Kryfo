@@ -17,6 +17,7 @@ import 'package:kryfo/widgets/shared_media.dart' show loadShared;
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
+import 'package:kryfo/cover_traffic.dart' show coverDecoyOnNow, kCoverDecoyKey;
 import 'package:kryfo/devices/history_open.dart';
 import 'package:kryfo/drafts.dart'
     show
@@ -1794,6 +1795,19 @@ void main() {
         expect(clears.map((c) => c.method), contains('clearOurClip'));
       },
     );
+
+    test('the decoy opening reads its cover switch, the everyday one '
+        'keeps nothing of it', () async {
+      final w = await _World.make();
+      await w.withDecoy();
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(HaloContainer.decoy.key(kCoverDecoyKey), false);
+      await w.app.sessionFor(PinResult.decoy);
+      await _settle();
+      expect(coverDecoyOnNow(HaloContainer.decoy), isFalse);
+      await w.everyday();
+      expect(coverDecoyOnNow(HaloContainer.decoy), isNull);
+    });
   });
 
   group('the lock', () {

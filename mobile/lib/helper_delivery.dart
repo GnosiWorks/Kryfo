@@ -76,6 +76,10 @@ abstract class KnockEngine {
 
   /// "yes", "no", or an error
   Future<String> knockCheck();
+
+  /// a registration that may still live on the relay was let go without
+  /// its forget: cover keeps its month (engine/cover.go)
+  void coverKnocked();
 }
 
 class _Synced {
@@ -389,6 +393,8 @@ class HelperDelivery {
           tried.remove(it.name);
           synced.remove(it.name);
           standIn.remove(it.slot);
+          // let go unforgotten: it may live on the relay
+          engine.coverKnocked();
         }
         continue;
       }
@@ -668,6 +674,8 @@ class HelperDelivery {
       queued.remove(f);
       tried.remove(name);
       await prefs.setString(kHelperForgetKey, jsonEncode(queued));
+      // let go unforgotten: it may live on the relay
+      if (!done.contains(name)) engine.coverKnocked();
     }
     await _saveTried(prefs, tried);
     return done.length;
@@ -677,7 +685,10 @@ class HelperDelivery {
   /// knock finds each endpoint gone. nothing more is sent from here
   Future<void> dropForgets() async {
     final prefs = await SharedPreferences.getInstance();
+    final had = prefs.containsKey(kHelperForgetKey);
     await prefs.remove(kHelperForgetKey);
+    // what they would have forgotten may live on the relay
+    if (had) engine.coverKnocked();
   }
 
   /// whether the helper app registered with is still on the phone. null

@@ -196,8 +196,9 @@ String _latinLang(String text) {
     return words > 3 && en / words < 0.2 ? '' : 'en';
   }
   final best = _bestOf(score, words);
-  // dutch is listed so its words are not taken for german
-  return best == 'nl' ? '' : best;
+  // dutch, czech and slovak are listed so their words are not taken for
+  // german or polish
+  return best == 'nl' || best == 'cs' ? '' : best;
 }
 
 bool _accented(String text) =>
@@ -320,34 +321,50 @@ final Map<String, Set<String>> _latinCommon = {
 	einen dem den des mit auf für von zu im ins auch aber noch schon wie was wer
 	wo wann warum ja nein danke bitte hallo gut sehr mein dein kann habe hast
 	hat sind bin bist wird werden morgen heute oder wenn dann weil nur mal doch
-	jetzt hier gibt keine kein mich dich uns euch alles viel'''),
+	jetzt hier gibt keine kein mich dich uns euch alles viel
+	fuer ueber schoen moechte koennen muessen wuerde'''),
   'fr': _set('''le la les un une des du et est pas je tu il elle nous vous
 	ils elles ce cette ces que qui quoi ne dans pour avec sur au aux mais ou où
 	oui non merci bonjour salut très bien suis sont ai avez avons fait faire
 	c'est j'ai qu'il pourquoi comment quand aussi encore plus moi toi mon ma mes
-	ton ta tes son sa ses leur cela ça'''),
+	ton ta tes son sa ses leur cela ça
+	tres ca deja etre'''),
   'es': _set('''el la los las una unos unas del y que es por para con su sus lo
 	le se me te mi tu yo él ella nosotros ellos qué cómo cuándo dónde porque
 	pero muy más también ya bien sí gracias hola buenos buenas todo está estoy
-	estás son soy eres hay tiene tengo hacer'''),
+	estás son soy eres hay tiene tengo hacer
+	tambien aqui manana despues asi adios esta estan facil como estas cuando
+	donde'''),
   'pt': _set('''o os um uma do da dos das em na é que não com para por mas mais
 	muito também já bem sim obrigado obrigada olá oi tudo está estou você vocês
-	eu ele ela nós eles isso isto aqui ser tem tenho fazer como quando onde'''),
+	eu ele ela nós eles isso isto aqui ser tem tenho fazer como quando onde
+	nao voce voces tambem entao sao estao amanha'''),
   'it': _set('''il lo la gli di del della dei è che non per con ma più anche già
 	bene sì grazie ciao buongiorno tutto sono sei siamo ho hai ha abbiamo io lui
 	lei noi voi loro questo questa quello come quando dove perché molto cosa
 	fare essere'''),
   'pl': _set('''w z i na nie się że jest jak co ale tak czy od po za dla mi mnie
 	ci ty ja my wy ona oni już jeszcze bardzo dziękuję dzięki cześć dzień
-	dobry proszę tylko może być mam masz są jestem jesteś tam też'''),
+	dobry proszę tylko może być mam masz są jestem jesteś tam też
+	ze juz dziekuje czesc prosze moze byc sa jestes tez milo cie
+	bedzie chcialem chcialam wszystko dobrze gdzie kiedy dlaczego wiem
+	dzisiaj jutro teraz wlasnie mozesz mozna troche wiecej poznac'''),
   'tr': _set('''bir ve bu da ne için ben sen çok var yok mi mı mu mü evet hayır
 	teşekkürler teşekkür merhaba nasıl değil ama gibi daha sonra şimdi burada
-	neden ile her şey iyi güzel misin musun benim senin biz siz onlar'''),
+	neden ile her şey iyi güzel misin musun benim senin biz siz onlar
+	icin cok degil tesekkurler tesekkur nasil nasilsin simdi sey guzel
+	hayir bugun yarin gorusuruz'''),
   'id': _set('''yang dan di ini itu tidak saya kamu aku apa ada untuk dengan ke
 	dari akan sudah bisa juga tapi terima kasih selamat pagi baik sama dia
 	mereka kita kami belum lagi sangat bagaimana kenapa mau'''),
   'vi': _set('''không tôi bạn là có và của được này cảm ơn xin chào những một
-	người đi với cho anh em'''),
+	người đi với cho anh em
+	khong duoc nguoi chao nhung roi biet nhieu minh khoe'''),
+  // czech and slovak, mostly typed without their marks: listed so their
+  // words are not taken for polish
+  'cs': _set('''ahoj jsem jsi jsou neni dekuji diky prosim taky protoze proc
+	tady zitra dnes vecer muzu nemuzu hodne bych chtel dakujem zajtra uvidime
+	preco ked som ste mas ptas rad'''),
   'nl': _set('''de het een en is niet ik je dat van op te zijn wat maar met voor
 	ook hij zij wij jij er naar dan nog wel geen bedankt hallo goed heel hebben
 	heb heeft kan'''),

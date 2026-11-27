@@ -1588,7 +1588,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatMessageRequest => 'Mesaj isteği';
 
   @override
-  String get chatTheyNeedToAccept => 'Sohbete devam edebilmen için önce onun kabul etmesi gerekiyor.';
+  String get chatSeesInRequests => 'İsteklerinde görecek ve kabul edebilecek.';
 
   @override
   String get chatWaitingForThemTo => 'İsteğini kabul etmesi bekleniyor';
@@ -4935,6 +4935,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsAppLock => 'Uygulama kilidi';
 
   @override
+  String get settingsCoverTraffic => 'Hafif örtü trafiği';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo kullanılırken kendi gelen kutunuza küçük dolgu mesajları gönderir.';
+
+  @override
   String get settingsBlockedByAndroid => 'Android engelliyor';
 
   @override
@@ -6601,6 +6607,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsOff => 'Kapalı';
+
+  @override
+  String get settingsPaused => 'Duraklatıldı';
 
   @override
   String get settingsNotifications => 'Bildirimler';

@@ -1572,7 +1572,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatMessageRequest => '消息请求';
 
   @override
-  String get chatTheyNeedToAccept => '对方接受之后，你们才能继续聊。';
+  String get chatSeesInRequests => '对方会在请求里看到，并可以接受。';
 
   @override
   String get chatWaitingForThemTo => '正在等待对方接受你的请求';
@@ -4901,6 +4901,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAppLock => '应用锁';
 
   @override
+  String get settingsCoverTraffic => '轻量掩护流量';
+
+  @override
+  String get settingsCoverTrafficLine => '使用 Kryfo 时向你自己的收件箱发送少量占位消息。';
+
+  @override
   String get settingsBlockedByAndroid => '被 Android 拦截';
 
   @override
@@ -6556,6 +6562,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsOff => '关';
+
+  @override
+  String get settingsPaused => '已暂停';
 
   @override
   String get settingsNotifications => '通知';
@@ -14766,7 +14775,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatMessageRequest => '訊息請求';
 
   @override
-  String get chatTheyNeedToAccept => '對方需要先接受，你們才能繼續聊天。';
+  String get chatSeesInRequests => '對方會在請求中看到，並可以接受。';
 
   @override
   String get chatWaitingForThemTo => '正在等對方接受你的請求';
@@ -18095,6 +18104,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsAppLock => '應用程式鎖';
 
   @override
+  String get settingsCoverTraffic => '輕量掩護流量';
+
+  @override
+  String get settingsCoverTrafficLine => '使用 Kryfo 時向你自己的收件匣傳送少量佔位訊息。';
+
+  @override
   String get settingsBlockedByAndroid => '被 Android 阻擋';
 
   @override
@@ -19750,6 +19765,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsOff => '關閉';
+
+  @override
+  String get settingsPaused => '已暫停';
 
   @override
   String get settingsNotifications => '通知';

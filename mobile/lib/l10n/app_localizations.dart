@@ -2734,11 +2734,11 @@ abstract class AppLocalizations {
   /// **'Message request'**
   String get chatMessageRequest;
 
-  /// screens/chat_screen.dart
+  /// screens/chat_screen.dart: the line under "Message request" at the top of a chat to someone who has not accepted yet: the message reaches their requests, where they can accept. shown on one line when the room is short, so keep it short
   ///
   /// In en, this message translates to:
-  /// **'They need to accept before you can keep chatting.'**
-  String get chatTheyNeedToAccept;
+  /// **'They see it in their requests and can accept.'**
+  String get chatSeesInRequests;
 
   /// screens/chat_screen.dart
   ///
@@ -8530,6 +8530,18 @@ abstract class AppLocalizations {
   /// **'App lock'**
   String get settingsAppLock;
 
+  /// screens/settings_screen.dart: Your protections card, the switch for light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Light cover traffic'**
+  String get settingsCoverTraffic;
+
+  /// screens/settings_screen.dart: the line under Light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Sends small dummy messages to your own inbox while Kryfo is in use.'**
+  String get settingsCoverTrafficLine;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:
@@ -11325,6 +11337,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off'**
   String get settingsOff;
+
+  /// screens/settings_screen.dart: light cover traffic on, and not running right now
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get settingsPaused;
 
   /// screens/settings_screen.dart
   ///

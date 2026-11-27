@@ -550,9 +550,13 @@ extension AppStateContacts on AppState {
   // session that showed it: a decoy shows nothing, and the same words there
   // may name someone the everyday app has in the shade
   Future<void> block(String haloId) async {
+    // never a cover target from here on, before anything else
+    await _tellCoverBlocked(also: haloId);
     // a linked device's block stays its own (devices_own_app)
     await _ownBlockHere(haloId);
     await session.setBlocked(haloId, true);
+    // and from the list itself, past any tell that read it before
+    unawaited(_tellCoverBlocked());
     await dropHellos(await hellosKeysOf(haloId));
     // what was typed for them stays, under the blocked bar, for an unblock
     await _recardBlock(haloId);
@@ -811,6 +815,7 @@ extension AppStateContacts on AppState {
     await _recardBlock(haloId);
     if (!sessionQuiet) await subscribePeer(haloId);
     await refreshContacts();
+    unawaited(_tellCoverBlocked());
     unawaited(photoSweep());
   }
 

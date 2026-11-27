@@ -1572,7 +1572,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatMessageRequest => 'မက်ဆေ့ချ် တောင်းဆိုချက်';
 
   @override
-  String get chatTheyNeedToAccept => 'ဆက်ချတ်ရန် သူတို့ လက်ခံရန် လိုသည်။';
+  String get chatSeesInRequests => 'သူတို့၏ တောင်းဆိုချက်များတွင် မြင်ရပြီး လက်ခံနိုင်သည်။';
 
   @override
   String get chatWaitingForThemTo => 'သင့်တောင်းဆိုချက်ကို သူတို့ လက်ခံရန် စောင့်နေသည်';
@@ -4900,6 +4900,12 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsAppLock => 'အက်ပ်သော့';
 
   @override
+  String get settingsCoverTraffic => 'ပေါ့ပါးသော ဖုံးကွယ်ရေး ဒေတာ';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo ကို သုံးနေစဉ် သင့်ကိုယ်ပိုင် စာဝင်ပုံးသို့ သေးငယ်သော အလွတ် မက်ဆေ့ချ်များ ပို့သည်။';
+
+  @override
   String get settingsBlockedByAndroid => 'Android က ပိတ်ထားသည်';
 
   @override
@@ -6555,6 +6561,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get settingsOff => 'ပိတ်';
+
+  @override
+  String get settingsPaused => 'ခဏရပ်';
 
   @override
   String get settingsNotifications => 'အသိပေးချက်များ';

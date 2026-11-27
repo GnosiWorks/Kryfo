@@ -82,6 +82,8 @@ class _Knocks implements KnockEngine {
       '{"done":[],"dup":[],"unknown":[]}';
   @override
   Future<String> knockCheck() async => 'yes';
+  @override
+  void coverKnocked() {}
 }
 
 class _Engine implements HaloEngine {

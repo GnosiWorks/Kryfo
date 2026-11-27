@@ -36,7 +36,12 @@ extension AppStateGroupPhotos on AppState {
     final held = await d.groupPhotoOf(groupId);
     // nothing to take back
     if (fit == null && held.photo == null) return true;
-    final ver = photoStamp(held.ver, groupPhotoNow());
+    // a version past tomorrow came from a clock that ran ahead: members
+    // refuse it, and everything stamped above it, until that day. so the
+    // next one goes under today's minute
+    final now = groupPhotoNow();
+    final was = held.ver > now + kPhotoAheadMost.inMilliseconds ? 0 : held.ver;
+    final ver = photoStamp(was, now);
     if (!await d.putGroupPhoto(groupId, ver, fit)) return false;
     // the quiet line in the chat, on this phone only: nothing on the wire
     await d.putGroupPhotoLine(

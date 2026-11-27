@@ -6,6 +6,8 @@
 #   scripts/loadtest-tor.sh                     this tree's engine and relay
 #   scripts/loadtest-tor.sh -e hotfix-0611      another engine, same test
 #   scripts/loadtest-tor.sh -n 500 -j 60        one size, the jam's seconds
+#   LT_GROUP=500 LT_SOAK=60 scripts/loadtest-tor.sh -n 1000
+#                                               the hour: a group, then a soak
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
 eng="" rel="" sizes="500,2000" jam=60 out="/tmp/loadtest-tor-$(date -u +%Y%m%d-%H%M%S)"
@@ -48,11 +50,13 @@ rc=0
 for n in ${sizes//,/ }; do
   echo "== $n contacts"
   ( cd "$etree/engine" && ulimit -n 65536 2>/dev/null; ${lock:+$lock} env GOFLAGS=-mod=vendor LT_RELAY_BIN="$tmp/relay-live" LT_N="$n" \
-      LT_JAM_S="$jam" LT_OUT="$out/summary-$n.txt" \
-      go test -tags loadtest -run TestLoadTor -count=1 -v -timeout 90m . ) > "$out/test-$n.log" 2>&1
+      LT_JAM_S="$jam" LT_OUT="$out/summary-$n.txt" LT_GROUP="${LT_GROUP:-0}" LT_SOAK="${LT_SOAK:-0}" \
+      LT_SEND_P95_MS="${LT_SEND_P95_MS:-0}" \
+      go test -tags loadtest -run TestLoadTor -count=1 -v -timeout $(( 90 + ${LT_SOAK:-0} ))m . ) > "$out/test-$n.log" 2>&1
   r=$?
   if [ -s "$out/summary-$n.txt" ]; then cat "$out/summary-$n.txt"; else tail -n 30 "$out/test-$n.log"; fi
-  if [ $r -ne 0 ]; then echo "== $n: NOT GREEN"; rc=1; else echo "== $n: green"; fi
+  if grep -q '^VOID' "$out/summary-$n.txt" 2>/dev/null; then echo "== $n: VOID (the stand-in lagged), run again"; rc=1
+  elif [ $r -ne 0 ]; then echo "== $n: NOT GREEN"; rc=1; else echo "== $n: green"; fi
 done
 echo "logs in $out"
 exit $rc

@@ -2,12 +2,23 @@
 // your protections: tor, the app lock and the last backup on a phone; on a
 // computer the passphrase that opens its vault in place of the app lock.
 // each side reads its own backup time, and a decoy never the real one's
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show kRestorablePrefs;
 import 'package:kryfo/container.dart';
+import 'package:kryfo/cover_traffic.dart' show kCoverOnKey, loadCoverDecoyOn;
+import 'package:kryfo/delivery_mode.dart';
+import 'package:kryfo/main.dart'
+    show
+        AppStateDelivery,
+        appState,
+        coverToldResetForTest,
+        engineCoverHeld,
+        engineCoverSet;
 import 'package:kryfo/desktop/desktop_mode.dart';
 import 'package:kryfo/l10n/dates.dart' show dayMonthMaybeYear;
 import 'package:kryfo/l10n/l10n.dart';
@@ -125,6 +136,23 @@ Future<void> _settle(WidgetTester t) async {
     );
     await t.pump(const Duration(seconds: 1));
   }
+}
+
+// cover as on an always-on phone, the engine's gates as [held]. what the
+// engine was told comes back, after the start's own tell
+Future<List<bool>> _coverWorld(WidgetTester t, {String held = ''}) async {
+  coverToldResetForTest();
+  engineCoverHeld = () => held;
+  engineCoverSet = (on) {};
+  addTearDown(() {
+    engineCoverSet = (on) {};
+    engineCoverHeld = () => '';
+  });
+  appState.deliveryModeForTest = DeliveryMode.always;
+  await t.runAsync(appState.tellCoverForTest);
+  final told = <bool>[];
+  engineCoverSet = told.add;
+  return told;
 }
 
 ProtectionLine? _line(WidgetTester t, String label) {
@@ -261,6 +289,105 @@ void main() {
           await t.tap(find.byKey(const ValueKey('appLockLine')));
           await _settle(t);
           expect(find.byType(PinsScreen), findsOneWidget);
+          await devClose(t);
+        });
+
+        testWidgets('light cover traffic: on with its line, a tap turns it '
+            'off in the engine at once', (t) async {
+          await _world(t);
+          final told = await _coverWorld(t);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          expect(
+            find.text(
+              'Sends small dummy messages to your own inbox while Kryfo is in use.',
+            ),
+            findsOneWidget,
+          );
+          final line = find.byKey(const ValueKey('coverLine'));
+          final sem = t.ensureSemantics();
+          final node = t.getSemantics(
+            find.descendant(of: line, matching: find.byType(Semantics)).first,
+          );
+          expect(node.flagsCollection.isToggled, Tristate.isTrue);
+          sem.dispose();
+          await t.tap(line);
+          expect(told, contains(false));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          expect(
+            (await SharedPreferences.getInstance()).getBool(kCoverOnKey),
+            isFalse,
+          );
+          expect(t.takeException(), isNull);
+          await devClose(t);
+        });
+
+        testWidgets('light cover traffic reads paused while the engine '
+            'holds it, and on once it lets it run', (t) async {
+          await _world(t);
+          await _coverWorld(t, held: 'relay');
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsPaused));
+          engineCoverHeld = () => '';
+          appState.notifyListeners();
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          await devClose(t);
+        });
+
+        testWidgets('a decoy has the same line, with a switch of its own the '
+            'engine never hears', (t) async {
+          await _world(t, container: HaloContainer.decoy);
+          final told = await _coverWorld(t);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          expect(
+            find.text(
+              'Sends small dummy messages to your own inbox while Kryfo is in use.',
+            ),
+            findsOneWidget,
+          );
+          await t.tap(find.byKey(const ValueKey('coverLine')));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          expect(told, isEmpty);
+          expect(appState.coverSwitch, isTrue);
+          final prefs = await SharedPreferences.getInstance();
+          expect(prefs.getBool(kCoverOnKey), isNull);
+          expect(prefs.getBool('d.kryfo.cover.decoy'), isFalse);
+          // read back the next time, and held as the real one is
+          await devClose(t);
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': true},
+          );
+          await _coverWorld(t, held: 'public');
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsPaused));
+          expect(t.takeException(), isNull);
+          await devClose(t);
+        });
+
+        testWidgets('a decoy\'s switch saved off reads off from the first '
+            'frame', (t) async {
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': false},
+          );
+          await _coverWorld(t);
+          // as the decoy's unlock reads it
+          await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
           await devClose(t);
         });
 

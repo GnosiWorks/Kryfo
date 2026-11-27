@@ -157,6 +157,8 @@ type onionWay struct {
 	since time.Time
 	// closed at each change
 	c chan struct{}
+	// the rotated visit it last began for
+	visit time.Time
 }
 
 // how long the clearnet name waits for an onion that is trying. an onion
@@ -194,6 +196,58 @@ func (w *onionWay) set(st int) {
 	w.st, w.since = st, time.Now()
 	close(w.c)
 	w.c = make(chan struct{})
+}
+
+// a rotated unit's visit began at at: the onion tries from now, so the
+// clearnet name gives it its grace from here. once per visit, whichever of
+// the address's entries comes first
+func (w *onionWay) visitBegin(at time.Time) {
+	if w == nil {
+		return
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.visit.Equal(at) {
+		return
+	}
+	w.visit = at
+	w.st, w.since = wayTrying, time.Now()
+	close(w.c)
+	w.c = make(chan struct{})
+}
+
+// a visit's stand-by: true once the onion carries, false once the clearnet
+// name is needed (the onion failed, or is still trying past its grace with
+// the tor line empty, as standBy). also true when ctx or the route ends
+func (w *onionWay) standByVisit(ctx context.Context, routeC <-chan struct{}) bool {
+	for {
+		st, since, ch := w.get()
+		switch st {
+		case wayUp:
+			return true
+		case wayDown:
+			return false
+		}
+		left := clearnetGrace - time.Since(since)
+		if left <= 0 {
+			if _, waiting := torLineCounts(); waiting == 0 {
+				return false
+			}
+			left = clearnetGrace / 4
+		}
+		tm := time.NewTimer(left)
+		select {
+		case <-ctx.Done():
+			tm.Stop()
+			return true
+		case <-routeC:
+			tm.Stop()
+			return true
+		case <-ch:
+		case <-tm.C:
+		}
+		tm.Stop()
+	}
 }
 
 // the onion's socket went: it is trying again, if it carried

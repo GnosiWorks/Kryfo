@@ -502,6 +502,13 @@ extension AppStateSession on AppState {
   }
 
   Future<void> _sessionFor(PinResult r, {String? vaultKey}) async {
+    // the decoy's cover row draws its own switch from the first frame. the
+    // everyday side keeps nothing of it
+    if (r == PinResult.decoy) {
+      await loadCoverDecoyOn(HaloContainer.decoy);
+    } else {
+      coverDecoyForget();
+    }
     // nothing opened under one pin is left for another, not even unlinked
     final from = _lockedIn;
     _lockedIn = null;

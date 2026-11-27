@@ -4,6 +4,8 @@ package main
 import (
 	"context"
 	"encoding/hex"
+	"os"
+	"slices"
 	"sync"
 	"testing"
 	"time"
@@ -316,5 +318,132 @@ func TestWrapOutOfTimeKeepsTheSocket(t *testing.T) {
 	publishAll(t, laneEveryday, evs[1:], 1)
 	if n := len(r.snapshot()); n != 1 {
 		t.Fatalf("%d sockets, want the one kept", n)
+	}
+}
+
+// a group post: a wrap to each of many addresses at once. no more publish
+// sockets through tor than pubCap at any moment, every wrap lands, and a
+// send from the open chat does not wait behind the post
+func TestAGroupPostKeepsToThePublishCap(t *testing.T) {
+	socks := newSocksStandIn(t)
+	a := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, a)
+	oldCap, oldIdle := pubCap, pubIdle
+	pubCap, pubIdle = 4, time.Minute
+	// PUB_OFF=1: no cap, as dev-062 is
+	if os.Getenv("PUB_OFF") == "1" {
+		pubCap = 1 << 20
+	}
+	t.Cleanup(func() { pubCap, pubIdle = oldCap, oldIdle })
+	me, err := identityOf(mainIdent)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var evs []nostr.Event
+	for i := 0; i < 24; i++ {
+		e, _ := wrapsTo(t, me, newXid(t).pub, 1)
+		evs = append(evs, e...)
+	}
+	most := 0
+	stop := make(chan struct{})
+	watched := make(chan struct{})
+	go func() {
+		defer close(watched)
+		for {
+			select {
+			case <-stop:
+				return
+			default:
+			}
+			pubMu.Lock()
+			n := 0
+			n = len(pubSocks)
+			pubMu.Unlock()
+			most = max(most, n)
+			time.Sleep(time.Millisecond)
+		}
+	}()
+	var wg sync.WaitGroup
+	for _, ev := range evs {
+		wg.Add(1)
+		go func(ev nostr.Event) {
+			defer wg.Done()
+			ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+			defer cancel()
+			if nostrPublishMulti(ctx, laneEveryday, ev) == 0 {
+				t.Errorf("%s: no relay took it", ev.ID.Hex()[:12])
+			}
+		}(ev)
+	}
+	// the open chat's send while the post goes out
+	first, _ := wrapsTo(t, me, newXid(t).pub, 1)
+	t0 := time.Now()
+	ctx, cancel := context.WithTimeout(asFirstSend(context.Background()), 20*time.Second)
+	if nostrPublishMulti(ctx, laneEveryday, first[0]) == 0 {
+		t.Error("the open chat's send did not land")
+	}
+	cancel()
+	firstTook := time.Since(t0)
+	wg.Wait()
+	close(stop)
+	<-watched
+	waitAccepted(t, 25, a)
+	t.Logf("at most %d publish sockets for 24 addresses, the open chat's send in %s", most, firstTook.Round(time.Millisecond))
+	if most > 4 {
+		t.Fatalf("%d publish sockets through tor at once, the cap is 4", most)
+	}
+}
+
+// a one-to-one written while a big group post goes out is not served after
+// the post: the places go round the bursts. PUBFAIR_OFF=1: one line, first
+// come first served, as before
+func TestAOneToOneDoesNotWaitBehindAGroupPost(t *testing.T) {
+	socks := newSocksStandIn(t)
+	// each publish takes a round trip a slow circuit takes
+	socks.lag = 40 * time.Millisecond
+	a := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, a)
+	oldCap, oldIdle, oldGap := pubCap, pubIdle, pubBurstGap
+	pubCap, pubIdle = 4, time.Minute
+	if os.Getenv("PUBFAIR_OFF") == "1" {
+		pubBurstGap = 0
+	}
+	t.Cleanup(func() { pubCap, pubIdle, pubBurstGap = oldCap, oldIdle, oldGap })
+	me, err := identityOf(mainIdent)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var post []nostr.Event
+	for i := 0; i < 120; i++ {
+		e, _ := wrapsTo(t, me, newXid(t).pub, 1)
+		post = append(post, e...)
+	}
+	one, _ := wrapsTo(t, me, newXid(t).pub, 1)
+	var mu sync.Mutex
+	var order []string
+	land := func(ev nostr.Event, name string, wg *sync.WaitGroup) {
+		defer wg.Done()
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		if nostrPublishMulti(ctx, laneEveryday, ev) == 0 {
+			t.Errorf("%s: no relay took it", name)
+		}
+		mu.Lock()
+		order = append(order, name)
+		mu.Unlock()
+	}
+	var wg sync.WaitGroup
+	for _, ev := range post {
+		wg.Add(1)
+		go land(ev, "post", &wg)
+	}
+	time.Sleep(150 * time.Millisecond)
+	wg.Add(1)
+	go land(one[0], "one", &wg)
+	wg.Wait()
+	at := slices.Index(order, "one")
+	t.Logf("the one-to-one landed %d of %d", at+1, len(order))
+	if at < 0 || at > 40 {
+		t.Fatalf("the one-to-one landed %d of %d: it waited behind the post", at+1, len(order))
 	}
 }

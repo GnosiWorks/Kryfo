@@ -150,6 +150,22 @@ func torDialerAs(ctx context.Context, t *tor.Tor, name string) (*tor.Dialer, err
 // answers. x/net's socks dialer puts ctx's deadline on the connection and
 // cuts it when ctx ends
 func torDialCtx(d *tor.Dialer) func(ctx context.Context, network, addr string) (net.Conn, error) {
+	return torDialCtxAs(d, false)
+}
+
+// a dummy's dials: a success counts for tor, a failure does not
+func torDialCtxQuiet(d *tor.Dialer) func(ctx context.Context, network, addr string) (net.Conn, error) {
+	return torDialCtxAs(d, true)
+}
+
+// a dial's outcome for torhealth; a quiet one's failure says nothing
+func torDialNoteAs(quiet bool, addr string, err error, ctx context.Context) {
+	if err == nil || !quiet {
+		torDialNote(addr, err, ctx)
+	}
+}
+
+func torDialCtxAs(d *tor.Dialer, quiet bool) func(ctx context.Context, network, addr string) (net.Conn, error) {
 	dial := d.DialContext
 	if cd, ok := d.Dialer.(proxy.ContextDialer); ok {
 		dial = cd.DialContext
@@ -164,10 +180,13 @@ func torDialCtx(d *tor.Dialer) func(ctx context.Context, network, addr string) (
 		c, err := dial(ctx, network, addr)
 		if own {
 			torDialEnd(id)
-			torDialNote(addr, err, ctx)
+			torDialNoteAs(quiet, addr, err, ctx)
 		} else if err == nil || ctx.Err() != context.Canceled {
 			torOtherNoteAt(addr, err, time.Now())
 		}
-		return c, err
+		if err != nil {
+			return c, err
+		}
+		return countStream(c), nil
 	}
 }

@@ -1587,7 +1587,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatMessageRequest => 'Message request';
 
   @override
-  String get chatTheyNeedToAccept => 'They need to accept before you can keep chatting.';
+  String get chatSeesInRequests => 'They see it in their requests and can accept.';
 
   @override
   String get chatWaitingForThemTo => 'Waiting for them to accept your request';
@@ -4929,6 +4929,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppLock => 'App lock';
 
   @override
+  String get settingsCoverTraffic => 'Light cover traffic';
+
+  @override
+  String get settingsCoverTrafficLine => 'Sends small dummy messages to your own inbox while Kryfo is in use.';
+
+  @override
   String get settingsBlockedByAndroid => 'Blocked by Android';
 
   @override
@@ -6594,6 +6600,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsOff => 'Off';
+
+  @override
+  String get settingsPaused => 'Paused';
 
   @override
   String get settingsNotifications => 'Notifications';

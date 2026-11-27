@@ -1617,7 +1617,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatMessageRequest => 'Запрос на переписку';
 
   @override
-  String get chatTheyNeedToAccept => 'Собеседник должен принять запрос, чтобы вы могли продолжить общение.';
+  String get chatSeesInRequests => 'Собеседник увидит его в запросах и сможет принять.';
 
   @override
   String get chatWaitingForThemTo => 'Ждём, когда собеседник примет твой запрос';
@@ -5002,6 +5002,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsAppLock => 'Блокировка';
 
   @override
+  String get settingsCoverTraffic => 'Лёгкий маскирующий трафик';
+
+  @override
+  String get settingsCoverTrafficLine => 'Отправляет небольшие пустые сообщения в ваш собственный почтовый ящик, пока вы пользуетесь Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Заблокировано Android';
 
   @override
@@ -6692,6 +6698,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsOff => 'Выкл.';
+
+  @override
+  String get settingsPaused => 'Пауза';
 
   @override
   String get settingsNotifications => 'Уведомления';

@@ -208,9 +208,15 @@ CsvTable readCsv(String text, {String? sep, bool cut = false}) {
   );
 }
 
-final _number = RegExp(r'^[-+]?[\d\s.,]*\d[\d\s.,]*%?$');
+// one run of digits, gaps, dots and commas with a digit in it: two checks,
+// as one pattern backtracks on every cell of long digits that ends in a word
+final _numberShape = RegExp(r'^[-+]?[\d\s.,]+%?$');
+final _digit = RegExp(r'\d');
 
-bool _isNumber(String v) => _number.hasMatch(v.trim());
+bool _isNumber(String v) {
+  final t = v.trim();
+  return _numberShape.hasMatch(t) && _digit.hasMatch(t);
+}
 
 // a first row of names: something in it, and no number
 bool _readsAsHead(List<String> first) {

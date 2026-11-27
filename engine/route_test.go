@@ -27,6 +27,8 @@ func resetRoute(t *testing.T, status string, pct int) {
 	routeAskAt = time.Time{}
 	routeMu.Unlock()
 	torHealthClear()
+	// bytes another test moved say nothing of this route
+	torFlowAt.Store(0)
 	keepRescueJitter(t)
 	setTestStatus(status, pct)
 	atomic.StoreInt32(&torPaused, 0)

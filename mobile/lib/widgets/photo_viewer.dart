@@ -14,6 +14,7 @@ import '../theme.dart';
 import 'decode_px.dart';
 import 'halo_hero.dart';
 import 'motion.dart' show houseSpring, motionStill;
+import 'photo_zoom.dart';
 import 'pictures_gate.dart' show PicturesGate;
 import 'sealed_picture.dart';
 import 'side_band.dart';
@@ -147,8 +148,7 @@ class PhotoViewer extends StatefulWidget {
 
 class _PhotoViewerState extends State<PhotoViewer>
     with TickerProviderStateMixin {
-  final _zoom = TransformationController();
-  final _viewer = GlobalKey();
+  final _zoom = PhotoZoom();
   bool _zoomed = false;
   // where a double tap landed, and the zoom easing in or out from it
   Offset? _tapAt;
@@ -222,22 +222,13 @@ class _PhotoViewerState extends State<PhotoViewer>
       _zoomTo(Matrix4.identity());
       return;
     }
-    final box = _viewer.currentContext?.findRenderObject() as RenderBox?;
     final at = _tapAt;
-    if (box == null || at == null) return;
     // a tap on the black around the photo zooms on its nearest edge, never
     // off the photo
-    final l = box.globalToLocal(at);
-    final p = _zoom.toScene(
-      Offset(l.dx.clamp(0.0, box.size.width), l.dy.clamp(0.0, box.size.height)),
-    );
-    const s = 2.5;
+    final m = at == null ? null : _zoom.around(at, 2.5);
+    if (m == null) return;
     HapticFeedback.selectionClick();
-    _zoomTo(
-      Matrix4.identity()
-        ..translateByDouble(-p.dx * (s - 1), -p.dy * (s - 1), 0, 1)
-        ..scaleByDouble(s, s, 1, 1),
-    );
+    _zoomTo(m);
   }
 
   void _zoomEnded(ScaleEndDetails _) {
@@ -276,29 +267,19 @@ class _PhotoViewerState extends State<PhotoViewer>
   @override
   Widget build(BuildContext context) {
     final pulled = (_drag.abs() / 420).clamp(0.0, 1.0);
-    final photo = InteractiveViewer(
-      key: _viewer,
-      transformationController: _zoom,
-      minScale: 1,
-      maxScale: 4,
-      panEnabled: _zoomed,
-      // a pinch takes over from a zoom still easing
-      onInteractionStart: (_) => _ease.stop(),
-      onInteractionEnd: _zoomEnded,
-      child: switch (widget.media) {
-        (:final path, :final px) => SealedPicture(
-          path: path,
-          image: widget.image,
-          shaped: true,
-          decodeWidth: px,
-          fit: BoxFit.contain,
-          ground: Colors.transparent,
-        ),
-        null => PicturesGate(
-          child: Image(image: widget.image, gaplessPlayback: true),
-        ),
-      },
-    );
+    final picture = switch (widget.media) {
+      (:final path, :final px) => SealedPicture(
+        path: path,
+        image: widget.image,
+        shaped: true,
+        decodeWidth: px,
+        fit: BoxFit.contain,
+        ground: Colors.transparent,
+      ),
+      null => PicturesGate(
+        child: Image(image: widget.image, gaplessPlayback: true),
+      ),
+    };
     final tag = widget.tag;
     return AnimatedBuilder(
       animation: widget.route,
@@ -314,9 +295,6 @@ class _PhotoViewerState extends State<PhotoViewer>
               onTap: _tap,
               onDoubleTapDown: (d) => _tapAt = d.globalPosition,
               onDoubleTap: _doubleTap,
-              // a zoomed photo pans instead
-              onVerticalDragUpdate: _zoomed ? null : _dragUpdate,
-              onVerticalDragEnd: _zoomed ? null : _dragEnd,
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -335,17 +313,25 @@ class _PhotoViewerState extends State<PhotoViewer>
         offset: Offset(0, _drag),
         child: Transform.scale(
           scale: 1 - pulled * 0.12,
-          child: SafeArea(
-            child: Center(
-              child: tag == null
-                  ? photo
-                  : HaloHero(
-                      tag: tag,
-                      flightShuttleBuilder: (_, a, _, _, _) =>
-                          photoFlight(a, widget.image, widget.radius),
-                      child: photo,
-                    ),
-            ),
+          // the zoom takes the whole screen, the photo sits in the safe area
+          child: PhotoZoomFrame(
+            zoom: _zoom,
+            panEnabled: _zoomed,
+            // a pinch takes over from a zoom still easing
+            onInteractionStart: (_) => _ease.stop(),
+            onInteractionEnd: _zoomEnded,
+            // a zoomed photo pans instead
+            onPull: _zoomed ? null : _dragUpdate,
+            onPullEnd: _zoomed ? null : _dragEnd,
+            frame: tag == null
+                ? null
+                : (photo) => HaloHero(
+                    tag: tag,
+                    flightShuttleBuilder: (_, a, _, _, _) =>
+                        photoFlight(a, widget.image, widget.radius),
+                    child: photo,
+                  ),
+            child: picture,
           ),
         ),
       ),

@@ -174,7 +174,12 @@ void main() {
         await open(t, still: still);
         await settles(t);
         // on the photo, off its middle
-        final photo = t.renderObject<RenderBox>(find.byType(InteractiveViewer));
+        final photo = t.renderObject<RenderBox>(
+          find.descendant(
+            of: find.byType(PhotoViewer),
+            matching: find.byType(RawImage),
+          ),
+        );
         final at = photo.localToGlobal(
           photo.size.center(Offset.zero) +
               Offset(photo.size.width / 4, photo.size.height / 4),
@@ -227,9 +232,17 @@ void main() {
       await t.runAsync(() => precacheImage(wide, ctx));
       await t.tap(find.byKey(const ValueKey('thumb')));
       await settles(t);
-      final box = t.renderObject<RenderBox>(find.byType(InteractiveViewer));
-      final top = box.localToGlobal(Offset.zero).dy;
-      expect(top, greaterThan(100), reason: 'black above the photo');
+      final viewer = t.renderObject<RenderBox>(find.byType(InteractiveViewer));
+      final pic = t.renderObject<RenderBox>(
+        find.descendant(
+          of: find.byType(PhotoViewer),
+          matching: find.byType(RawImage),
+        ),
+      );
+      // the photo's box at 1x, where the viewer has it
+      final box =
+          viewer.globalToLocal(pic.localToGlobal(Offset.zero)) & pic.size;
+      expect(box.top, greaterThan(100), reason: 'black above the photo');
       await doubleTap(t, const Offset(180, 60));
       await settles(t);
       expect(scaleOf(t), closeTo(2.5, 0.01));
@@ -237,12 +250,10 @@ void main() {
           .widget<InteractiveViewer>(find.byType(InteractiveViewer))
           .transformationController!
           .value;
-      final shown = MatrixUtils.transformRect(m, Offset.zero & box.size);
-      // the photo still fills the box it is drawn in
-      expect(
-        shown.intersect(Offset.zero & box.size).height,
-        closeTo(box.size.height, 0.5),
-      );
+      final shown = MatrixUtils.transformRect(m, box);
+      // the photo still covers the box it sat in
+      expect(shown.intersect(box).height, closeTo(box.height, 0.5));
+      expect(shown.width, greaterThan(box.width));
     });
 
     testWidgets('zoomed, a tap brings the whole photo back and does not '

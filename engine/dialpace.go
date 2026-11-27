@@ -587,8 +587,10 @@ func torRunLocked() {
 		// and all of them together leave a share for ours
 		share := torDialShare(torDialCap.Load())
 		othersMax := max(1, int(torDialCap.Load())-share)
+		// and only while the stream budget has room past ours
+		room := streamRoomForOthers()
 		may := func(t *paceTicket) bool {
-			return t.own || (torLine.outBy[t.url] < share && torLine.outOthers < othersMax)
+			return t.own || (room && torLine.outBy[t.url] < share && torLine.outOthers < othersMax)
 		}
 		best := -1
 		for i, t := range torLine.q {

@@ -12,6 +12,7 @@ import (
 	"crypto/rand"
 	"encoding/binary"
 	"encoding/hex"
+	"encoding/json"
 	"io"
 	"maps"
 	"net"
@@ -104,6 +105,10 @@ type relayStandIn struct {
 	hangUp bool
 	// before a publish's ok goes back, as from a relay far away
 	okDelay time.Duration
+	// the tags its relay info lists (nip-11), answered to a plain get
+	info []string
+	// info asks answered
+	infoAsked int
 	// relay-live's req budget per connection, none when 0: a req past it
 	// is answered CLOSED rate-limited
 	reqPerSec, reqBurst float64
@@ -125,6 +130,23 @@ func (s *relayStandIn) store(evs ...nostr.Event) {
 }
 
 func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
+	if r.Header.Get("Accept") == "application/nostr+json" && r.Header.Get("Upgrade") == "" {
+		s.mu.Lock()
+		if s.down {
+			s.mu.Unlock()
+			http.Error(w, "down", http.StatusBadGateway)
+			return
+		}
+		tags := slices.Clone(s.info)
+		s.infoAsked++
+		s.mu.Unlock()
+		if tags == nil {
+			tags = []string{}
+		}
+		w.Header().Set("Content-Type", "application/nostr+json")
+		json.NewEncoder(w).Encode(map[string]any{"name": "stand-in", "tags": tags})
+		return
+	}
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
 	c := &siConn{remote: r.RemoteAddr, opened: time.Now(), addrs: map[string]bool{},
@@ -823,6 +845,7 @@ func useStandIns(t *testing.T, mode string, socks *socksStandIn, relays ...*rela
 
 	// places in the tor line a test before this one left held
 	torLineReset()
+	torFlowAt.Store(0)
 	// addresses a test before this one left registered would crowd the cap
 	liveReset()
 	wakeReset()
