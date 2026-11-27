@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/widgets/chat_parts.dart';
 import 'package:kryfo/widgets/halo_hero.dart';
 import 'package:kryfo/widgets/menu_backdrop.dart';
+import 'package:kryfo/widgets/motion.dart' show haloRoute;
 import 'package:kryfo/widgets/photo_viewer.dart';
 import 'package:kryfo/widgets/shift_in_place.dart';
 import 'package:kryfo/widgets/tick_swap.dart';
@@ -43,6 +44,12 @@ const _box = Key('box');
 final _face = find.byWidgetPredicate((w) => w is SizedBox && w.width == 36);
 
 void main() {
+  testWidgets('chat and photo routes take 250 ms each way', (t) async {
+    final r = haloRoute<void>(const SizedBox()) as PageRouteBuilder<void>;
+    expect(r.transitionDuration, const Duration(milliseconds: 250));
+    expect(r.reverseTransitionDuration, const Duration(milliseconds: 250));
+  });
+
   group('face flies between list and chat', () {
     Widget pages({required bool still}) => _app(
       Builder(
@@ -156,6 +163,19 @@ void main() {
         expect(y, greaterThanOrEqualTo(rest - 0.01));
       }
       expect(kBubbleInTime.inMilliseconds, inInclusiveRange(150, 250));
+    });
+
+    testWidgets('no glow around it on its way in', (t) async {
+      await t.pumpWidget(bubble(active: true));
+      await t.pump(const Duration(milliseconds: 60));
+      final boxes = t.widgetList<DecoratedBox>(
+        find.descendant(
+          of: find.byType(BubbleEntrance),
+          matching: find.byType(DecoratedBox),
+        ),
+      );
+      expect(boxes, isEmpty);
+      await t.pumpAndSettle();
     });
 
     testWidgets('reduced motion: a fade, no movement', (t) async {

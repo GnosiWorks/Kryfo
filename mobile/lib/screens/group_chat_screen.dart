@@ -2288,9 +2288,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 isOut: m.direction == 'out',
                 // a sticker pops or flies in on its own
                 active: animateIn && m.sticker == null,
-                // the row is the width of the list: a glow would light all
-                // of it
-                glow: false,
                 child: _pickable(
                   row,
                   SwipeToReply(

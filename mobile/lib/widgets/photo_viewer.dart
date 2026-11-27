@@ -90,8 +90,8 @@ Future<void> openPhotoImage(
     await Navigator.of(context).push(
       PageRouteBuilder<void>(
         opaque: false,
-        transitionDuration: Duration(milliseconds: still ? 0 : 280),
-        reverseTransitionDuration: Duration(milliseconds: still ? 0 : 240),
+        transitionDuration: Duration(milliseconds: still ? 0 : 250),
+        reverseTransitionDuration: Duration(milliseconds: still ? 0 : 250),
         pageBuilder: (_, anim, _) => TextGround(
           child: Semantics(
             label: label,
