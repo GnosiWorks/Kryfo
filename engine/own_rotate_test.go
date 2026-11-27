@@ -212,8 +212,9 @@ func TestAQuietContactsWorstDelayAt1000(t *testing.T) {
 	total := worst + rotVisitP90
 	t.Logf("1000 contacts: a quiet contact's message waits at most %s (schedule %s + a p90 visit %s), round %s",
 		total.Round(time.Second), worst.Round(time.Second), rotVisitP90, round.Round(time.Second))
-	// the 1 min step (25 / 0.675 = 37 s snaps up): 15 % over it at most
-	if round != time.Minute || worst > round*115/100+time.Second {
+	// the 1 min step (25 / 0.675 = 37 s snaps up): the draw's 15 % and the
+	// budget's queue over it, as at 2000
+	if round != time.Minute || worst > round*125/100 {
 		t.Fatalf("worst gap %s, round %s at 1000 contacts, want the 1 min step", worst, round)
 	}
 }
