@@ -151,9 +151,14 @@ void main() {
     );
     await t.pump(const Duration(seconds: 1));
     expect(find.text('@wren_k'), findsOneWidget);
-    expect(find.text(_amber), findsNothing);
+    // the words they are, small under the @name
+    expect(find.byKey(const ValueKey('words-$_amber')), findsOneWidget);
+    expect(find.text(_amber), findsOneWidget);
+    // words alone stand once, and nothing under them
     expect(find.text('slow-kite-moss'), findsOneWidget);
+    expect(find.byKey(const ValueKey('words-slow-kite-moss')), findsNothing);
     expect(find.text('Lena'), findsOneWidget);
+    expect(find.text('calm-pine-lake'), findsOneWidget);
     expect(find.text('@lena_m'), findsNothing);
     for (var i = 0; i < 12; i++) {
       await t.pump(const Duration(seconds: 1));

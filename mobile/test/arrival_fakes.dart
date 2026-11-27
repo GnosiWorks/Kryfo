@@ -918,6 +918,10 @@ class ArrivalRows implements HaloDb {
   Future<bool> isMuted(String haloId) async =>
       _hit('isMuted', haloId, people[haloId]?['muted'] == 1);
   @override
+  Future<bool> theyAsked(String peerId) async =>
+      people[peerId]?['they_asked'] == 1;
+
+  @override
   Future<bool> isBackPaired(String peerId) async =>
       _hit('isBackPaired', peerId, people[peerId]?['back_paired'] == 1);
   @override

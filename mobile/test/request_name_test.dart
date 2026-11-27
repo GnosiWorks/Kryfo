@@ -21,6 +21,7 @@ import 'package:kryfo/main.dart'
         AppStateRoute,
         HaloEngine,
         AppStateArrivals,
+        AppStateDoor,
         IdentityFace,
         doorFrame,
         handleFetchForTest,
@@ -417,5 +418,57 @@ void main() {
         expect((await requestHandleOf(_s, 'wren_k')).settled, isFalse);
       },
     );
+  });
+
+  group('the hint goes on requests only', () {
+    Future<String> wire(_World w, String peer) async => w.app.handleHintOnWire(
+      peer,
+      await wrapMessage(
+        'hi',
+        sender: const SenderInfo(
+          haloId: 'me',
+          edPub: 'ed',
+          onion: 'o',
+          xPub: 'x',
+          handle: 'wren_k',
+        ),
+      ),
+    );
+
+    test('to someone who has not answered: it goes', () async {
+      final w = await _World.make();
+      w.live.person(_other, backPaired: 0);
+      expect(unwrapMessage(await wire(w, _other)).senderHandle, 'wren_k');
+    });
+
+    test(
+      'once they accepted, added me back, asked first or wrote: never',
+      () async {
+        final w = await _World.make();
+        // an accept's ack marks them back-paired
+        w.live.person('back-paired-one', backPaired: 1);
+        w.live.person('asked-me-first', backPaired: 0);
+        w.live.people['asked-me-first']!['they_asked'] = 1;
+        w.live.person('wrote-to-me', backPaired: 0);
+        w.live.msgs.add({
+          'peer_id': 'wrote-to-me',
+          'direction': 'in',
+          'group_id': null,
+          'msg_uid': 'in1',
+        });
+        for (final p in ['back-paired-one', 'asked-me-first', 'wrote-to-me']) {
+          final out = await wire(w, p);
+          expect(out, isNot(contains('"hn"')), reason: p);
+          expect(unwrapMessage(out).message, 'hi', reason: p);
+        }
+      },
+    );
+
+    test('a frame without it is left as it came', () async {
+      final w = await _World.make();
+      w.live.person(_other, backPaired: 0);
+      final f = await wrapMessage('hi', sender: asSender('me'));
+      expect(await w.app.handleHintOnWire(_other, f), f);
+    });
   });
 }

@@ -285,6 +285,34 @@ extension AppStateDoor on AppState {
     return s;
   }
 
+  /// [frame] with my @name hint only while it is a request of mine: they
+  /// have not accepted, added me back, asked me first or written. a row
+  /// that does not read takes it off. in 0.7 the hint comes only from the
+  /// profile that owns the @name, and never names another profile
+  Future<String> handleHintOnWire(String peer, String frame) async {
+    if (!frame.startsWith(kEnvelopePrefix) ||
+        !frame.contains('"$kHandleHintWire"')) {
+      return frame;
+    }
+    if (await _stillAsking(peer)) return frame;
+    final j =
+        jsonDecode(frame.substring(kEnvelopePrefix.length))
+            as Map<String, dynamic>;
+    j.remove(kHandleHintWire);
+    return '$kEnvelopePrefix${jsonEncode(j)}';
+  }
+
+  Future<bool> _stillAsking(String peer) async {
+    try {
+      final s = session;
+      if (await s.isBackPaired(peer) || await s.theyAsked(peer)) return false;
+      return await s.countMessagesFrom(peer) == 0;
+    } catch (e) {
+      dlog('hint: rows not read (${e.runtimeType})');
+      return false;
+    }
+  }
+
   /// my identity for [peer], read from the containers open now: the main
   /// one with no row. rows that disagree, or that cannot be read, refuse
   Future<int> identForSeal(String peer) async {

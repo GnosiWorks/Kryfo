@@ -95,6 +95,8 @@ Future<({int ident, String cipher})> signalSeal(
   // opens is what a held contact's sends wait on
   bool unheld = false,
 }) async {
+  // my @name rides only on a request of mine
+  plaintext = await appState.handleHintOnWire(peerId, plaintext);
   if (isDevId(peerId)) {
     if (onlySettled) throw NotSettled(peerId);
     return (

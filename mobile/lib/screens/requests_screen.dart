@@ -517,6 +517,18 @@ class _RequestCard extends StatelessWidget {
                           ),
                         ],
                       ),
+                      // a name in their place: the three words stay, small
+                      if (title != haloId && title != l10n.requestsSomeoneNew)
+                        Text(
+                          haloId,
+                          key: ValueKey('words-$haloId'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: HaloType.mono(
+                            size: 10,
+                            color: HaloColors.text,
+                          ),
+                        ),
                       if (introducer != null) ...[
                         const SizedBox(height: 6),
                         IntroducedBy(
