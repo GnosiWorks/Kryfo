@@ -656,6 +656,8 @@ const deviceKeys = {
   // the size photos are sent at, one for the phone (photo_quality.dart)
   'kryfo.photo.quality',
   'delivery_mode',
+  // light cover traffic's switch, one for the phone (cover_traffic.dart)
+  'kryfo.cover.on',
   'delivery_heartbeat',
   'delivery_kills',
   'delivery_nudge_shown',
