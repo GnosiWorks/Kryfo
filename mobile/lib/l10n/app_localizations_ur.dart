@@ -1587,7 +1587,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatMessageRequest => 'پیغام کی درخواست';
 
   @override
-  String get chatTheyNeedToAccept => 'چیٹ جاری رکھنے سے پہلے انہیں قبول کرنا ہوگا۔';
+  String get chatSeesInRequests => 'وہ اسے اپنی درخواستوں میں دیکھیں گے اور قبول کر سکتے ہیں۔';
 
   @override
   String get chatWaitingForThemTo => 'آپ کی درخواست قبول ہونے کا انتظار';

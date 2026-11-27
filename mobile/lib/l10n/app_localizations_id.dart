@@ -1572,7 +1572,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatMessageRequest => 'Permintaan pesan';
 
   @override
-  String get chatTheyNeedToAccept => 'Dia perlu menerima dulu sebelum kalian bisa lanjut mengobrol.';
+  String get chatSeesInRequests => 'Dia melihatnya di permintaan dan bisa menerimanya.';
 
   @override
   String get chatWaitingForThemTo => 'Menunggu dia menerima permintaanmu';

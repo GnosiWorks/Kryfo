@@ -546,7 +546,7 @@
   "chatIntroduceTo": "Presentar a...",
   "chatAcceptThemFirst": "Primero acepta la solicitud",
   "chatMessageRequest": "Solicitud de mensaje",
-  "chatTheyNeedToAccept": "Tiene que aceptar antes de que puedas seguir chateando.",
+  "chatSeesInRequests": "La verá en sus solicitudes y podrá aceptarla.",
   "chatWaitingForThemTo": "Esperando a que acepte tu solicitud",
   "chatWaitsToSend": "Esperando para enviarse",
   "chatTheyMayNotKnow": "Puede que no sepa que aceptaste",

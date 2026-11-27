@@ -433,7 +433,7 @@
   "chatIntroduceTo": "소개하기…",
   "chatAcceptThemFirst": "먼저 수락하세요",
   "chatMessageRequest": "메시지 요청",
-  "chatTheyNeedToAccept": "계속 채팅하려면 상대가 수락해야 해요.",
+  "chatSeesInRequests": "상대의 요청함에 표시되고, 거기서 수락할 수 있어요.",
   "chatWaitingForThemTo": "상대가 요청을 수락하기를 기다리는 중",
   "chatWaitsToSend": "보내기 대기 중",
   "chatTheyMayNotKnow": "상대가 내가 수락한 걸 모를 수도 있어요",

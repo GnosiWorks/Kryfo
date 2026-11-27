@@ -1587,7 +1587,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatMessageRequest => 'Pedido de mensagem';
 
   @override
-  String get chatTheyNeedToAccept => 'A pessoa precisa aceitar para vocês continuarem conversando.';
+  String get chatSeesInRequests => 'A pessoa vê nos pedidos dela e pode aceitar.';
 
   @override
   String get chatWaitingForThemTo => 'Esperando a pessoa aceitar seu pedido';

@@ -769,7 +769,7 @@ void main() {
     expect(l.chatAcceptThemFirst, "Accept them first");
     expect(l.chatMessageRequest, "Message request");
     expect(
-      l.chatTheyNeedToAccept,
+      l.chatSeesInRequests,
       "They need to accept before you can keep chatting.",
     );
     expect(l.chatWaitingForThemTo, "Waiting for them to accept your request");

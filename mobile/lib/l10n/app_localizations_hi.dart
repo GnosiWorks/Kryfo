@@ -1587,7 +1587,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatMessageRequest => 'मैसेज अनुरोध';
 
   @override
-  String get chatTheyNeedToAccept => 'बातचीत जारी रखने से पहले उन्हें स्वीकार करना होगा।';
+  String get chatSeesInRequests => 'वे इसे अपने अनुरोधों में देखेंगे और स्वीकार कर सकते हैं।';
 
   @override
   String get chatWaitingForThemTo => 'आपके अनुरोध को उनके स्वीकार करने का इंतज़ार';

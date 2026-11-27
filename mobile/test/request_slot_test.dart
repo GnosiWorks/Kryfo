@@ -5,6 +5,7 @@
 // started, right before its row is written: nothing that is not sent ever
 // holds one
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/main.dart' show passableContact;
 
 import 'source_body.dart';
 
@@ -41,5 +42,40 @@ void main() {
       '_sentCount++'.allMatches(bodyOf(src, 'Future<void> _sendReady(')),
       hasLength(1),
     );
+  });
+  // every way out of the chat for something of ours: words and stickers
+  // take a slot before any await, everything else waits for the accept
+  test('every send path stops at the cap', () {
+    final words = bodyOf(src, 'Future<void> _sendBody(');
+    final locked = words.indexOf('if (_requestLocked) return;');
+    final taken = words.indexOf('_sentCount++');
+    expect(locked, greaterThan(0));
+    expect(taken, greaterThan(locked));
+    expect('await'.allMatches(words.substring(locked, taken)), isEmpty);
+    for (final fn in [
+      'Future<void> _sendAppFile(',
+      'Future<void> _sendFromSheet(',
+      'Future<void> _sendVoice(',
+      'Future<bool> _sendFileFrom(',
+      'Future<void> _sendFileSet(',
+      'Future<void> _sendOneImage(',
+      'Future<void> _sendTray(',
+    ]) {
+      final b = bodyOf(src, fn);
+      final at = b.indexOf('_requestLocked || _sayMediaLater()');
+      expect(at, greaterThan(0), reason: fn);
+      expect('await'.allMatches(b.substring(0, at)), isEmpty, reason: fn);
+    }
+    // shared in from another app: the lock first, then the media wait
+    final shared = bodyOf(src, 'Future<void> _sendSharedIn(');
+    expect(shared, contains('if (!_composerShown)'));
+    expect(shared, contains('if (_sayMediaLater()) return;'));
+  });
+
+  test('a computer cannot answer into a request through the phone', () {
+    final c = {'accepted': 1, 'back_paired': 1, 'blocked': 0, 'shots_on': 0};
+    expect(passableContact(c), isTrue);
+    expect(passableContact({...c, 'back_paired': 0}), isFalse);
+    expect(passableContact({...c, 'accepted': 0}), isFalse);
   });
 }

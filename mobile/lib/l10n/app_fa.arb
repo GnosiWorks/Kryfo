@@ -546,7 +546,7 @@
   "chatIntroduceTo": "معرفی به...",
   "chatAcceptThemFirst": "اول او را بپذیرید",
   "chatMessageRequest": "درخواست پیام",
-  "chatTheyNeedToAccept": "او باید بپذیرد تا بتوانید به گفت‌وگو ادامه دهید.",
+  "chatSeesInRequests": "آن را در درخواست‌هایش می‌بیند و می‌تواند بپذیرد.",
   "chatWaitingForThemTo": "در انتظار اینکه درخواستتان را بپذیرد",
   "chatWaitsToSend": "در انتظار ارسال",
   "chatTheyMayNotKnow": "شاید نداند که پذیرفته‌اید",

@@ -2100,9 +2100,9 @@
   "@chatMessageRequest": {
     "description": "screens/chat_screen.dart"
   },
-  "chatTheyNeedToAccept": "They need to accept before you can keep chatting.",
-  "@chatTheyNeedToAccept": {
-    "description": "screens/chat_screen.dart"
+  "chatSeesInRequests": "They see it in their requests and can accept.",
+  "@chatSeesInRequests": {
+    "description": "screens/chat_screen.dart: the line under \"Message request\" at the top of a chat to someone who has not accepted yet: the message reaches their requests, where they can accept. shown on one line when the room is short, so keep it short"
   },
   "chatWaitingForThemTo": "Waiting for them to accept your request",
   "@chatWaitingForThemTo": {

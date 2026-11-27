@@ -546,7 +546,7 @@
   "chatIntroduceTo": "Jemandem vorstellen...",
   "chatAcceptThemFirst": "Nimm zuerst an",
   "chatMessageRequest": "Nachrichtenanfrage",
-  "chatTheyNeedToAccept": "Die Person muss annehmen, bevor ihr weiterschreiben könnt.",
+  "chatSeesInRequests": "Die Person sieht sie in ihren Anfragen und kann annehmen.",
   "chatWaitingForThemTo": "Warte darauf, dass die Person deine Anfrage annimmt",
   "chatWaitsToSend": "Wartet auf Versand",
   "chatTheyMayNotKnow": "Die Person weiß vielleicht nicht, dass du angenommen hast",

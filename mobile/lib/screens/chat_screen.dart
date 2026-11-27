@@ -1604,7 +1604,7 @@ class _ChatScreenState extends State<ChatScreen>
   // sender-side lock: messaging a stranger who hasn't accepted, past the cap.
   // once they engage (reply/back-pair) or we accept them, it clears.
   bool get _requestPending => !_peerEngaged && _recvCount == 0;
-  // ours to someone who has not accepted: the pill says so, not the route
+  // ours to someone who has not accepted: no route pill, one tick once gone
   bool get _waitsAccept =>
       _requestPending && !_vouched && !_isDev && !widget.support;
   bool get _requestLocked =>
@@ -7211,7 +7211,10 @@ class _ChatScreenState extends State<ChatScreen>
                 x.msgUid != null &&
                 (x.msgUid == _rippleUid || identical(x, _replyFlash)),
           ),
+          // a request's own shows the plain sent tick, no clock: its
+          // receipt waits on their accept
           unconfirmed:
+              !_waitsAccept &&
               !m.welcome &&
               m.msgUid != null &&
               waitsForReceipt(
@@ -9545,7 +9548,7 @@ class _RequestBanner extends StatelessWidget {
           ),
           SizedBox(height: compact ? 2 : 5),
           Text(
-            l10n.chatTheyNeedToAccept,
+            l10n.chatSeesInRequests,
             maxLines: compact ? 1 : null,
             overflow: compact ? TextOverflow.ellipsis : null,
             style: HaloType.sans(
@@ -10299,7 +10302,7 @@ class _Bubble extends StatelessWidget {
   final bool linkBySender;
   // a request's links: shown as the words they are, never tappable
   final bool plainLinks;
-  // a request they have not accepted: the pill waits, nothing turns
+  // a request they have not accepted: no pill, one tick once it went
   final bool waitsAccept;
   // a sticker row: the chat's budget, its place in it, and its flight
   final StickerBudget? stickers;
@@ -10493,9 +10496,12 @@ class _Bubble extends StatelessWidget {
         (parked ||
             (waitsAck &&
                 DateTime.now().difference(msg.when) > kWaitsThemAfter));
-    // a set of files shows each row's own ring: no pill under it
+    // a set of files shows each row's own ring: no pill under it. a
+    // request's own goes quietly, as fast does, and lands on one tick
     final showPill =
-        isOut && (pending || waitsThem) && !(album?.tag.files ?? false);
+        isOut &&
+        ((pending && !waitsAccept) || waitsThem) &&
+        !(album?.tag.files ?? false);
     final reacted = msg.reactions.isNotEmpty;
     final roomTime = motionStill(context) ? Duration.zero : kHouseTime;
     // full ink for 4.5:1 on every accent: the small mono size keeps it
@@ -11556,7 +11562,7 @@ class _Bubble extends StatelessWidget {
                                   ),
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
-                                  waiting: waitsAccept || waitsThem,
+                                  waiting: waitsThem,
                                 ),
                               ],
                             ),
@@ -11851,7 +11857,7 @@ class _Bubble extends StatelessWidget {
                 // the pill folds as the stamp grows, as under a bubble
                 if (isOut)
                   GrowSwap(
-                    child: !pending
+                    child: !pending || waitsAccept
                         ? const SizedBox.shrink(key: ValueKey('no-pill'))
                         : Padding(
                             key: const ValueKey('pill'),
@@ -11859,10 +11865,7 @@ class _Bubble extends StatelessWidget {
                               top: 4,
                               end: 4,
                             ),
-                            child: SendPill(
-                              mode: _pmFrom(appState.sendMode),
-                              waiting: waitsAccept,
-                            ),
+                            child: SendPill(mode: _pmFrom(appState.sendMode)),
                           ),
                   ),
               ],

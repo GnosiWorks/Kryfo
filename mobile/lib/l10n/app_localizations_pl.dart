@@ -1620,7 +1620,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatMessageRequest => 'Prośba o rozmowę';
 
   @override
-  String get chatTheyNeedToAccept => 'Ta osoba musi zaakceptować, zanim będzie można pisać dalej.';
+  String get chatSeesInRequests => 'Ta osoba zobaczy ją w prośbach i może ją zaakceptować.';
 
   @override
   String get chatWaitingForThemTo => 'Oczekiwanie, aż ta osoba zaakceptuje twoją prośbę';

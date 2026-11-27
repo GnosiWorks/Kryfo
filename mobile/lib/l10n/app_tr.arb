@@ -546,7 +546,7 @@
   "chatIntroduceTo": "Tanıştır...",
   "chatAcceptThemFirst": "Önce onu kabul et",
   "chatMessageRequest": "Mesaj isteği",
-  "chatTheyNeedToAccept": "Sohbete devam edebilmen için önce onun kabul etmesi gerekiyor.",
+  "chatSeesInRequests": "İsteklerinde görecek ve kabul edebilecek.",
   "chatWaitingForThemTo": "İsteğini kabul etmesi bekleniyor",
   "chatWaitsToSend": "Gönderilmeyi bekliyor",
   "chatTheyMayNotKnow": "Kabul ettiğini bilmiyor olabilir",

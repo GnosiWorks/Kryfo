@@ -433,7 +433,7 @@
   "chatIntroduceTo": "紹介する…",
   "chatAcceptThemFirst": "先に承認してください",
   "chatMessageRequest": "メッセージリクエスト",
-  "chatTheyNeedToAccept": "チャットを続けるには、相手の承認が必要です。",
+  "chatSeesInRequests": "相手のリクエストに届き、そこで承認できます。",
   "chatWaitingForThemTo": "相手がリクエストを承認するのを待っています",
   "chatWaitsToSend": "送信待ち",
   "chatTheyMayNotKnow": "承認したことが相手に伝わっていない可能性があります",

@@ -546,7 +546,7 @@
   "chatIntroduceTo": "Познайомити з...",
   "chatAcceptThemFirst": "Спершу прийми запит",
   "chatMessageRequest": "Запит на листування",
-  "chatTheyNeedToAccept": "Співрозмовник має прийняти запит, щоб ви могли спілкуватися далі.",
+  "chatSeesInRequests": "Співрозмовник побачить його в запитах і зможе прийняти.",
   "chatWaitingForThemTo": "Чекаємо, поки співрозмовник прийме твій запит",
   "chatWaitsToSend": "Чекає на надсилання",
   "chatTheyMayNotKnow": "Співрозмовник може не знати, що запит прийнято",
