@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"encoding/hex"
+	"net/http"
 	"os"
 	"slices"
 	"sync"
@@ -446,4 +447,65 @@ func TestAOneToOneDoesNotWaitBehindAGroupPost(t *testing.T) {
 	if at < 0 || at > 40 {
 		t.Fatalf("the one-to-one landed %d of %d: it waited behind the post", at+1, len(order))
 	}
+}
+
+// a place given in line to a key whose socket came meanwhile is not used:
+// it goes to the next in line, not lost until another socket closes
+func TestAPlaceGrantedToAKeyThatGotItsSocketGoesOn(t *testing.T) {
+	oldCap := pubCap
+	pubCap = 2
+	t.Cleanup(func() { pubCap = oldCap })
+	client := &http.Client{}
+	busy := &pubSock{key: pubKey{"t", "ws://127.0.0.1:1", "busy"}, client: client, ready: make(chan struct{}), busy: 1}
+	busy2 := &pubSock{key: pubKey{"t", "ws://127.0.0.1:1", "busy2"}, client: client, ready: make(chan struct{}), busy: 1}
+	pubMu.Lock()
+	pubSocks[busy.key], pubSocks[busy2.key] = busy, busy2
+	pubMu.Unlock()
+	k1 := pubKey{"t", "ws://127.0.0.1:1", "one"}
+	k2 := pubKey{"t", "ws://127.0.0.1:1", "two"}
+	ctx1, cancel1 := context.WithCancel(context.Background())
+	ctx2, cancel2 := context.WithCancel(context.Background())
+	done := make(chan struct{}, 2)
+	go func() { pubGet(ctx1, k1, client); done <- struct{}{} }()
+	waitFor(t, "the first in line", 2*time.Second, func() bool {
+		pubMu.Lock()
+		defer pubMu.Unlock()
+		return len(pubWaiters) == 1
+	})
+	go func() { pubGet(ctx2, k2, client); done <- struct{}{} }()
+	waitFor(t, "the second in line", 2*time.Second, func() bool {
+		pubMu.Lock()
+		defer pubMu.Unlock()
+		return len(pubWaiters) == 2
+	})
+	// both busy sockets go and k1's socket appears, still dialling: room
+	// for one more, granted to k1 first
+	s1 := &pubSock{key: k1, client: client, ready: make(chan struct{}), busy: 1}
+	pubMu.Lock()
+	delete(pubSocks, busy.key)
+	delete(pubSocks, busy2.key)
+	pubSocks[k1] = s1
+	pubRoomLocked()
+	pubMu.Unlock()
+	waitFor(t, "the place k1 did not use goes to k2", 2*time.Second, func() bool {
+		pubMu.Lock()
+		defer pubMu.Unlock()
+		return len(pubWaiters) == 0
+	})
+	cancel1()
+	cancel2()
+	<-done
+	<-done
+	pubMu.Lock()
+	for k, s := range pubSocks {
+		if k.lane == "t" {
+			delete(pubSocks, k)
+			if s.idle != nil {
+				s.idle.Stop()
+			}
+		}
+	}
+	pubReserved = 0
+	pubWaiters = nil
+	pubMu.Unlock()
 }
