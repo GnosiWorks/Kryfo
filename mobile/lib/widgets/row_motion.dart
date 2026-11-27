@@ -85,7 +85,7 @@ class GrowIn extends StatefulWidget {
   final Widget child;
   const GrowIn({super.key, required this.active, required this.child});
 
-  static const time = Duration(milliseconds: 320);
+  static const time = Duration(milliseconds: 240);
 
   @override
   State<GrowIn> createState() => _GrowInState();

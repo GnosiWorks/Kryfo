@@ -196,6 +196,7 @@ import '../widgets/enter_sends.dart';
 import '../widgets/shift_tap_guard.dart';
 import '../widgets/held_menu.dart';
 import '../widgets/menu_backdrop.dart';
+import '../widgets/tick_swap.dart';
 import '../widgets/menu_place.dart';
 import '../mentions.dart';
 import '../widgets/link_stub.dart';
@@ -2287,9 +2288,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 isOut: m.direction == 'out',
                 // a sticker pops or flies in on its own
                 active: animateIn && m.sticker == null,
-                // the row is the width of the list: a glow would light all
-                // of it
-                glow: false,
                 child: _pickable(
                   row,
                   SwipeToReply(
@@ -4252,8 +4250,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                           tween: Tween(begin: 0.0, end: still || out ? 0 : 1),
                           duration: out
                               ? const Duration(milliseconds: 160)
-                              : kHouseTime,
-                          curve: out ? Curves.easeOut : kHouseCurve,
+                              : kLiftTime,
+                          curve: out ? Curves.easeOut : Curves.easeOutCubic,
                           child: Material(
                             type: MaterialType.transparency,
                             child: _GroupBubble(
@@ -4295,6 +4293,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                           MenuPop(
                             key: barKey,
                             fromRight: isOut,
+                            rise: kBarRise,
                             child: ReactionPicker(
                               replyLabel: l10n.groupChatReply,
                               emojis: kQuickReactions,
@@ -8398,28 +8397,7 @@ class _GroupBubble extends StatelessWidget {
                                                   // it pops in when the send ends
                                                   // with the chat open
                                                   if (isOut)
-                                                    AnimatedSwitcher(
-                                                      duration:
-                                                          motionStill(context)
-                                                          ? Duration.zero
-                                                          : const Duration(
-                                                              milliseconds: 260,
-                                                            ),
-                                                      transitionBuilder:
-                                                          (
-                                                            c,
-                                                            a,
-                                                          ) => FadeTransition(
-                                                            opacity: a,
-                                                            child:
-                                                                ScaleTransition(
-                                                                  scale: Tween(
-                                                                    begin: 0.4,
-                                                                    end: 1.0,
-                                                                  ).animate(a),
-                                                                  child: c,
-                                                                ),
-                                                          ),
+                                                    TickSwap(
                                                       child:
                                                           !m.pending &&
                                                               !m.looksFailed &&

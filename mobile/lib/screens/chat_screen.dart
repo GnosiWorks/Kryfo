@@ -233,6 +233,7 @@ import '../widgets/enter_sends.dart';
 import '../widgets/shift_tap_guard.dart';
 import '../widgets/held_menu.dart';
 import '../widgets/menu_backdrop.dart';
+import '../widgets/tick_swap.dart';
 import '../widgets/menu_place.dart';
 import '../widgets/chat_parts.dart';
 import '../widgets/shots_line.dart';
@@ -704,10 +705,7 @@ Widget _outMark(
   required Color color,
   bool waits = false,
   bool word = true,
-}) => AnimatedSwitcher(
-  duration: motionStill(context)
-      ? Duration.zero
-      : const Duration(milliseconds: 200),
+}) => TickSwap(
   child: waits
       ? Icon(
           Icons.schedule_rounded,
@@ -3494,8 +3492,8 @@ class _ChatScreenState extends State<ChatScreen>
                           begin: 0.0,
                           end: still || closing ? 0.0 : 1.0,
                         ),
-                        duration: kHouseTime,
-                        curve: kHouseCurve,
+                        duration: kLiftTime,
+                        curve: Curves.easeOutCubic,
                         child: Material(
                           type: MaterialType.transparency,
                           child: _Bubble(
@@ -3542,6 +3540,7 @@ class _ChatScreenState extends State<ChatScreen>
                             key: barKey,
                             fromRight: alignRight,
                             closing: closing,
+                            rise: kBarRise,
                             child: ReactionPicker(
                               replyLabel: l10n.chatReply,
                               emojis: kQuickReactions,
