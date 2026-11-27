@@ -2260,6 +2260,10 @@ class _ChatScreenState extends State<ChatScreen>
     session.countMessagesFrom(widget.peerHaloId).then((v) {
       if (mounted && v != _recvCount) setState(() => _recvCount = v);
     });
+    // added back while it is open: a request's tick never turns to a clock
+    session.isBackPaired(widget.peerHaloId).then((v) {
+      if (mounted && v != _backPaired) setState(() => _backPaired = v);
+    });
   }
 
   // a tap on a row that failed or waits. while this container's block
