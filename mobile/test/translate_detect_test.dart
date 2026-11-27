@@ -179,6 +179,59 @@ void main() {
     }
   });
 
+  test(
+    'typed without its marks: still the language, english stays english',
+    () {
+      const cases = {
+        // polish
+        'Pada od rana, wiec chyba nie pojade dzisiaj rowerem do pracy': 'pl',
+        'nie wiem czy bedzie dzisiaj': 'pl',
+        'juz jestem w domu': 'pl',
+        'moze jutro zobaczymy ten film': 'pl',
+        'kolacja bedzie o siodmej, wszystko jest gotowe': 'pl',
+        // spanish
+        'Hola, como estas? Manana no puedo, tal vez despues de las cinco': 'es',
+        'aqui tambien hace frio, ya lo se': 'es',
+        // portuguese
+        'Oi, tudo bem? Voce vai estar em casa amanha? Nao sei ainda': 'pt',
+        'entao voces tambem vao amanha': 'pt',
+        // turkish
+        'Merhaba, nasilsin? Bugun cok yorgunum ama yarin gorusuruz': 'tr',
+        'tesekkurler, simdi degil': 'tr',
+        // vietnamese
+        'Chao ban, hom nay ban co khoe khong? Minh rat vui duoc gap ban': 'vi',
+        // german and french
+        'vielen dank fuer alles, schoen dass du da bist': 'de',
+        'merci, ca va tres bien': 'fr',
+        // german and portuguese lines with words the folded lists share
+        'sie kommt gleich': 'de',
+        'Sie haben recht': 'de',
+        'este livro é bom': 'pt',
+        // english, with words that look like the folded ones
+        'I think we should meet at the station tomorrow': 'en',
+        'Can you send me the file please': 'en',
+        'Is there a bus to the city center from here?': 'en',
+        'My cat ate my homework again': 'en',
+        'Do you want to go see a movie tonight?': 'en',
+        'Thanks so much for the help yesterday': 'en',
+      };
+      for (final e in cases.entries) {
+        expect(detectLanguage(e.key).lang, e.value, reason: e.key);
+      }
+    },
+  );
+
+  test('czech and slovak without their marks are not taken for polish', () {
+    for (final s in [
+      'Ahoj, jak se mas? Zitra nemuzu, mam hodne prace',
+      'Dakujem, uvidime sa zajtra rano',
+      'jsem doma, proc se ptas',
+      'diky moc, taky jsem rad',
+    ]) {
+      expect(detectLanguage(s).lang, '', reason: s);
+    }
+  });
+
   test('a mention or a link is not counted', () {
     expect(detectLanguage('@wren 你好').lang, 'zh');
     expect(detectLanguage('www.example.org').lang, '');

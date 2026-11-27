@@ -431,6 +431,25 @@ void main() {
       expect(await db.groupPhotoLineOf(_mine), isNull);
     }, skip: skip);
 
+    test('a clock that once ran days ahead does not hold back the next '
+        'photo', () async {
+      final real = DateTime.now().millisecondsSinceEpoch;
+      groupPhotoNow = () => real + const Duration(days: 3).inMilliseconds;
+      await app.setGroupPhoto(_mine, _clean);
+      await app.ctlPassForTest;
+      final far = (await held(_mine)).ver;
+      expect(groupPhotoVersionTakes(far, 0, now: real), isFalse);
+      // the clock is right again: the next photo goes under today's minute
+      groupPhotoNow = () => real;
+      io.sent.clear();
+      expect(await app.setGroupPhoto(_mine, null), isTrue);
+      await app.ctlPassForTest;
+      final h = await held(_mine);
+      expect(h.ver, lessThanOrEqualTo(real));
+      expect(groupPhotoVersionTakes(h.ver, 0, now: real), isTrue);
+      expect(io.photos('bob').last.version, h.ver);
+    }, skip: skip);
+
     test('a member cannot set the group\'s photo', () async {
       expect(await app.setGroupPhoto(_theirs, _clean), isFalse);
       await app.ctlPassForTest;

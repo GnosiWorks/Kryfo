@@ -455,27 +455,53 @@ class FileNameLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (stem, ext) = splitFileName(shown);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      textDirection: fileNameDir(stem),
-      children: [
-        Flexible(
-          child: Text(
-            stem,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textDirection: fileNameDir(stem),
-            style: style,
+    // the extension never runs past the line: on a narrow line at a large
+    // text size it is cut too
+    return LayoutBuilder(
+      builder: (_, c) => Row(
+        mainAxisSize: MainAxisSize.min,
+        textDirection: fileNameDir(stem),
+        children: [
+          Flexible(
+            child: Text(
+              stem,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textDirection: fileNameDir(stem),
+              style: style,
+            ),
           ),
-        ),
-        if (ext.isNotEmpty)
-          Text(
-            ext,
-            maxLines: 1,
-            textDirection: TextDirection.ltr,
-            style: style,
-          ),
-      ],
+          if (ext.isNotEmpty)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: c.maxWidth),
+              child: Text(
+                ext,
+                maxLines: 1,
+                textDirection: TextDirection.ltr,
+                style: style,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// a viewer's head or bar on a short screen: it keeps at most [share] of
+/// the height and scrolls inside it, so the lines keep their room. a screen
+/// 700 dp tall or more lays it out as it is
+class ViewerShortFit extends StatelessWidget {
+  final double share;
+  final Widget child;
+  const ViewerShortFit({super.key, required this.share, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.sizeOf(context).height;
+    if (h >= 700) return child;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: h * share),
+      child: SingleChildScrollView(child: child),
     );
   }
 }

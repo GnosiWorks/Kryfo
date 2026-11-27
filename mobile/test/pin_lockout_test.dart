@@ -359,6 +359,22 @@ void main() {
       },
     );
 
+    test('one check reads one clock: the label follows the uptime read '
+        'before it', () {
+      // the system answers the uptime read and not the label's, then the
+      // other way round
+      final says = [false, true, true, false];
+      var i = 0;
+      final host = DesktopHost(
+        dataDir: tmp.path,
+        systemUptime: () => says[i++ % says.length] ? 123456 : null,
+      );
+      host.uptimeMs();
+      expect(host.bootCount(), -2);
+      host.uptimeMs();
+      expect(host.bootCount(), -1);
+    });
+
     test('this system says its uptime', () {
       expect(systemUptimeMs(), greaterThan(0));
     });

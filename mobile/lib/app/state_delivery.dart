@@ -41,14 +41,23 @@ extension AppStateDelivery on AppState {
     unawaited(_writeBeat());
   }
 
+  // each write rewrites the whole prefs file on a phone: only what moved
+  // since the last one goes
   Future<void> _writeBeat() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt('hb.listen', _lastListenAt);
-      await prefs.setInt('hb.drain', _lastDrainAt);
-      await prefs.setStringList('hb.gaps', _gaps);
-      await prefs.setInt('hb.jobs', _jobRuns);
-      await prefs.setInt('hb.jobAt', _lastJobAt);
+      Future<void> put(String k, int v) async {
+        if (prefs.getInt(k) != v) await prefs.setInt(k, v);
+      }
+
+      await put('hb.listen', _lastListenAt);
+      await put('hb.drain', _lastDrainAt);
+      final had = prefs.getStringList('hb.gaps');
+      if (had == null || had.join(',') != _gaps.join(',')) {
+        await prefs.setStringList('hb.gaps', List.of(_gaps));
+      }
+      await put('hb.jobs', _jobRuns);
+      await put('hb.jobAt', _lastJobAt);
     } catch (_) {
       // a record only: a miss reads as an older time
     }

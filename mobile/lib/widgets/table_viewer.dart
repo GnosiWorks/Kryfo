@@ -238,34 +238,37 @@ class TableViewerState extends State<TableViewer> {
         bottom: false,
         child: Column(
           children: [
-            FileViewerHead(
-              shown: shown,
-              facts: facts,
-              sub: sub,
-              heroTag: widget.heroTag,
-              actions: [
-                if (_lines != null) ...[
-                  ViewerIconButton(
-                    icon: Icons.search_rounded,
-                    label: l10n.fileSearchIn,
-                    on: _finding,
-                    onTap: () => setState(() {
-                      _finding = !_finding;
-                      if (!_finding) _hits = null;
-                    }),
-                  ),
-                  if (t != null) ...[
-                    const SizedBox(width: 6),
+            ViewerShortFit(
+              share: 0.24,
+              child: FileViewerHead(
+                shown: shown,
+                facts: facts,
+                sub: sub,
+                heroTag: widget.heroTag,
+                actions: [
+                  if (_lines != null) ...[
                     ViewerIconButton(
-                      icon: _asText
-                          ? Icons.table_chart_outlined
-                          : Icons.notes_rounded,
-                      label: _asText ? l10n.fileShowTable : l10n.fileShowText,
-                      onTap: _flip,
+                      icon: Icons.search_rounded,
+                      label: l10n.fileSearchIn,
+                      on: _finding,
+                      onTap: () => setState(() {
+                        _finding = !_finding;
+                        if (!_finding) _hits = null;
+                      }),
                     ),
+                    if (t != null) ...[
+                      const SizedBox(width: 6),
+                      ViewerIconButton(
+                        icon: _asText
+                            ? Icons.table_chart_outlined
+                            : Icons.notes_rounded,
+                        label: _asText ? l10n.fileShowTable : l10n.fileShowText,
+                        onTap: _flip,
+                      ),
+                    ],
                   ],
                 ],
-              ],
+              ),
             ),
             EaseSize(
               duration: const Duration(milliseconds: 220),
@@ -281,18 +284,21 @@ class TableViewerState extends State<TableViewer> {
                   : const SizedBox(width: double.infinity),
             ),
             Expanded(child: _body(context)),
-            FileViewerBar(
-              onForward: canForwardFile(widget.path, widget.name, kept: kept)
-                  ? () => forwardFile(context, widget.path, widget.name)
-                  : null,
-              onSave: kept
-                  ? null
-                  : () => saveReceivedFile(context, widget.path, widget.name),
-              onOpenWith: openWithTap(
-                context,
-                widget.path,
-                widget.name,
-                kept: kept,
+            ViewerShortFit(
+              share: 0.3,
+              child: FileViewerBar(
+                onForward: canForwardFile(widget.path, widget.name, kept: kept)
+                    ? () => forwardFile(context, widget.path, widget.name)
+                    : null,
+                onSave: kept
+                    ? null
+                    : () => saveReceivedFile(context, widget.path, widget.name),
+                onOpenWith: openWithTap(
+                  context,
+                  widget.path,
+                  widget.name,
+                  kept: kept,
+                ),
               ),
             ),
           ],
