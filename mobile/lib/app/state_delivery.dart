@@ -16,6 +16,11 @@ bool _coverSwitch = true;
 bool _coverSaver = false;
 // the blocked list as last told, as json
 String? _coverBlockedTold;
+// whether the app's own gates let cover run, the switch aside: the mode,
+// a linked device, forgets left, data saver. false until first told
+bool _coverAppOk = false;
+// the blocked list's tells, one at a time: the last one in reads newest
+Future<void>? _coverBlockedRun;
 
 @visibleForTesting
 void Function(bool on) engineCoverSet = (on) => engine.coverSet(on);
@@ -25,11 +30,19 @@ void Function(String peersJson) engineCoverBlocked = (j) =>
     engine.coverBlocked(j);
 
 @visibleForTesting
+String Function() engineCoverHeld = () => engine.coverHeld();
+
+@visibleForTesting
+void Function() engineCoverOldKnocks = () => engine.coverOldKnocks();
+
+@visibleForTesting
 void coverToldResetForTest() {
   _coverTold = null;
   _coverBlockedTold = null;
   _coverSwitch = true;
   _coverSaver = false;
+  _coverAppOk = false;
+  _coverBlockedRun = null;
 }
 
 extension AppStateDelivery on AppState {
@@ -454,6 +467,10 @@ extension AppStateDelivery on AppState {
     if (on == _coverSaver) return;
     _coverSaver = on;
     if (on) _coverOff();
+    if (on && _coverAppOk) {
+      _coverAppOk = false;
+      notifyListeners();
+    }
     unawaited(_tellCover());
   }
 
@@ -469,7 +486,8 @@ extension AppStateDelivery on AppState {
   }
 
   // the engine hears whether cover may run, on a change only. the blocked
-  // list goes first: the engine sends none before it has one
+  // list goes first, whatever the switch: the engine sends none before it
+  // has one, and the decoy's row reads the same gates
   Future<void> _tellCover() async {
     var left = false;
     try {
@@ -478,14 +496,18 @@ extension AppStateDelivery on AppState {
       // not known: as if some were left
       left = true;
     }
-    final on = coverWanted(
+    final ok = coverWanted(
       mode: _deliveryMode,
       linked: linkedRole,
       forgetsLeft: left,
-      switchOn: _coverSwitch,
       dataSaver: _coverSaver,
     );
-    if (on) await _tellCoverBlocked();
+    final on = ok && _coverSwitch;
+    if (ok != _coverAppOk) {
+      _coverAppOk = ok;
+      notifyListeners();
+    }
+    if (ok) await _tellCoverBlocked();
     if (on == _coverTold) return;
     _coverTold = on;
     try {
@@ -497,13 +519,26 @@ extension AppStateDelivery on AppState {
   }
 
   // everyone blocked on the everyday side, by the key their address is
-  // heard on: never a cover target. [also]: one being blocked right now
-  Future<void> _tellCoverBlocked({String? also}) async {
+  // heard on: never a cover target. [also]: one being blocked right now.
+  // one tell at a time, each reading the list when its turn comes
+  Future<void> _tellCoverBlocked({String? also}) {
+    final next = (_coverBlockedRun ?? Future<void>.value()).then(
+      (_) => _tellCoverBlockedNow(also: also),
+    );
+    _coverBlockedRun = next;
+    return next;
+  }
+
+  Future<void> _tellCoverBlockedNow({String? also}) async {
     final xs = <String>{};
     try {
       for (final id in {...await live.blockedIds(), ?also}) {
         final c = await live.getContact(id);
-        final x = await _xPubFor(id, c?['xpub'] as String?);
+        final row = c?['xpub'] as String?;
+        // a key that may still come (signal not open yet): the list waits
+        // and the engine keeps the last one, or stays shut before the first
+        if ((row == null || row.isEmpty) && !signalSession.ready) return;
+        final x = await _xPubFor(id, row);
         if (x != null) xs.add(x.toLowerCase());
       }
     } catch (e) {
@@ -522,6 +557,40 @@ extension AppStateDelivery on AppState {
 
   @visibleForTesting
   Future<void> tellCoverForTest() => _tellCover();
+
+  /// whether cover cannot run now, the switch aside: the app's gates or
+  /// the engine's that hold for a while. no answer reads as paused
+  bool get coverPaused {
+    if (!_coverAppOk) return true;
+    try {
+      return engineCoverHeld() != '';
+    } catch (_) {
+      return true;
+    }
+  }
+
+  // before the first tell: an install that had a knock mode before 0.6.4
+  // has no stamp for what it registered, and the engine keeps one now
+  Future<void> _coverBoot() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final had =
+          knockMode(_deliveryMode) ||
+          [
+            kHelperSyncedKey,
+            kHelperSlotsKey,
+            kHelperForgetKey,
+            kGoogleOnKey,
+            kGoogleEndpointsKey,
+          ].any(prefs.containsKey);
+      if (had) engineCoverOldKnocks();
+    } catch (e) {
+      dlog('cover: no stamp (${e.runtimeType})');
+    }
+  }
+
+  @visibleForTesting
+  Future<void> coverBootForTest() => _coverBoot();
 
   bool get helperRelaySaidNo => _relaySaidNo;
 

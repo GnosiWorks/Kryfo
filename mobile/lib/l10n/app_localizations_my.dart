@@ -6563,6 +6563,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsOff => 'ပိတ်';
 
   @override
+  String get settingsPaused => 'ခဏရပ်';
+
+  @override
   String get settingsNotifications => 'အသိပေးချက်များ';
 
   @override

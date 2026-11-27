@@ -6776,6 +6776,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsOff => 'معطّل';
 
   @override
+  String get settingsPaused => 'متوقف مؤقتًا';
+
+  @override
   String get settingsNotifications => 'الإشعارات';
 
   @override

@@ -8882,6 +8882,10 @@
   "@settingsOff": {
     "description": "screens/settings_screen.dart"
   },
+  "settingsPaused": "Paused",
+  "@settingsPaused": {
+    "description": "screens/settings_screen.dart: light cover traffic on, and not running right now"
+  },
   "settingsNotifications": "Notifications",
   "@settingsNotifications": {
     "description": "screens/settings_screen.dart"

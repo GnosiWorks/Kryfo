@@ -6700,6 +6700,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsOff => 'Выкл.';
 
   @override
+  String get settingsPaused => 'Пауза';
+
+  @override
   String get settingsNotifications => 'Уведомления';
 
   @override

@@ -6605,6 +6605,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsOff => 'آف';
 
   @override
+  String get settingsPaused => 'رکا ہوا';
+
+  @override
   String get settingsNotifications => 'اطلاعات';
 
   @override

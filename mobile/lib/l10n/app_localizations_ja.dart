@@ -6563,6 +6563,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsOff => 'オフ';
 
   @override
+  String get settingsPaused => '一時停止';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override

@@ -6602,6 +6602,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsOff => 'خاموش';
 
   @override
+  String get settingsPaused => 'متوقف';
+
+  @override
   String get settingsNotifications => 'اعلان‌ها';
 
   @override

@@ -6607,6 +6607,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsOff => 'Desativado';
 
   @override
+  String get settingsPaused => 'Pausado';
+
+  @override
   String get settingsNotifications => 'Notificações';
 
   @override

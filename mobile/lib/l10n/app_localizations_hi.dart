@@ -6602,6 +6602,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsOff => 'बंद';
 
   @override
+  String get settingsPaused => 'रुका हुआ';
+
+  @override
   String get settingsNotifications => 'सूचनाएँ';
 
   @override

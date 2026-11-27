@@ -15,6 +15,7 @@
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'container.dart';
 import 'delivery_mode.dart';
 
 /// the settings switch, on unless turned off
@@ -28,6 +29,24 @@ Future<bool> loadCoverOn() async {
 Future<void> saveCoverOn(bool on) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.setBool(kCoverOnKey, on);
+}
+
+/// the decoy's switch: its own, kept under the decoy's prefix, and never
+/// told to the engine. the everyday cover runs on whichever is open
+const kCoverDecoyKey = 'kryfo.cover.decoy';
+
+Future<bool> loadCoverDecoyOn(HaloContainer c) async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(c.key(kCoverDecoyKey)) ?? true;
+  } catch (_) {
+    return true;
+  }
+}
+
+Future<void> saveCoverDecoyOn(HaloContainer c, bool on) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(c.key(kCoverDecoyKey), on);
 }
 
 /// whether the engine may send cover now

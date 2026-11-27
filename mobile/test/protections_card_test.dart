@@ -11,7 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show kRestorablePrefs;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/cover_traffic.dart' show kCoverOnKey;
-import 'package:kryfo/main.dart' show coverToldResetForTest, engineCoverSet;
+import 'package:kryfo/delivery_mode.dart';
+import 'package:kryfo/main.dart'
+    show
+        AppStateDelivery,
+        appState,
+        coverToldResetForTest,
+        engineCoverHeld,
+        engineCoverSet;
 import 'package:kryfo/desktop/desktop_mode.dart';
 import 'package:kryfo/l10n/dates.dart' show dayMonthMaybeYear;
 import 'package:kryfo/l10n/l10n.dart';
@@ -128,6 +135,23 @@ Future<void> _settle(WidgetTester t) async {
     );
     await t.pump(const Duration(seconds: 1));
   }
+}
+
+// cover as on an always-on phone, the engine's gates as [held]. what the
+// engine was told comes back, after the start's own tell
+Future<List<bool>> _coverWorld(WidgetTester t, {String held = ''}) async {
+  coverToldResetForTest();
+  engineCoverHeld = () => held;
+  engineCoverSet = (on) {};
+  addTearDown(() {
+    engineCoverSet = (on) {};
+    engineCoverHeld = () => '';
+  });
+  appState.deliveryModeForTest = DeliveryMode.always;
+  await t.runAsync(appState.tellCoverForTest);
+  final told = <bool>[];
+  engineCoverSet = told.add;
+  return told;
 }
 
 ProtectionLine? _line(WidgetTester t, String label) {
@@ -268,14 +292,9 @@ void main() {
         });
 
         testWidgets('light cover traffic: on with its line, a tap turns it '
-            'off in the engine at once, and a decoy has no such line', (
-          t,
-        ) async {
+            'off in the engine at once', (t) async {
           await _world(t);
-          coverToldResetForTest();
-          final told = <bool>[];
-          engineCoverSet = told.add;
-          addTearDown(() => engineCoverSet = (on) {});
+          final told = await _coverWorld(t);
           await t.pumpWidget(devApp(const SettingsScreen(), still: true));
           await _settle(t);
           expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
@@ -300,10 +319,53 @@ void main() {
           );
           expect(t.takeException(), isNull);
           await devClose(t);
-          await _world(t, container: HaloContainer.decoy);
+        });
+
+        testWidgets('light cover traffic reads paused while the engine '
+            'holds it, and on once it lets it run', (t) async {
+          await _world(t);
+          await _coverWorld(t, held: 'relay');
           await t.pumpWidget(devApp(const SettingsScreen(), still: true));
           await _settle(t);
-          expect(_line(t, 'Light cover traffic'), isNull);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsPaused));
+          engineCoverHeld = () => '';
+          appState.notifyListeners();
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          await devClose(t);
+        });
+
+        testWidgets('a decoy has the same line, with a switch of its own the '
+            'engine never hears', (t) async {
+          await _world(t, container: HaloContainer.decoy);
+          final told = await _coverWorld(t);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          expect(
+            find.text('Sends small decoy messages while Kryfo is in use.'),
+            findsOneWidget,
+          );
+          await t.tap(find.byKey(const ValueKey('coverLine')));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          expect(told, isEmpty);
+          expect(appState.coverSwitch, isTrue);
+          final prefs = await SharedPreferences.getInstance();
+          expect(prefs.getBool(kCoverOnKey), isNull);
+          expect(prefs.getBool('d.kryfo.cover.decoy'), isFalse);
+          // read back the next time, and held as the real one is
+          await devClose(t);
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': true},
+          );
+          await _coverWorld(t, held: 'public');
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsPaused));
+          expect(t.takeException(), isNull);
           await devClose(t);
         });
 

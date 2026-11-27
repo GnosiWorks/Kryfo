@@ -6609,6 +6609,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsOff => 'Kapalı';
 
   @override
+  String get settingsPaused => 'Duraklatıldı';
+
+  @override
   String get settingsNotifications => 'Bildirimler';
 
   @override

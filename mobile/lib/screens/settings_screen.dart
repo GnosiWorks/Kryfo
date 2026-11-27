@@ -30,6 +30,7 @@ import '../link_view.dart';
 import '../lock_state.dart';
 import '../intro_prefs.dart';
 import '../scam_prefs.dart';
+import '../cover_traffic.dart' show loadCoverDecoyOn, saveCoverDecoyOn;
 import '../typing.dart' show loadTypingOn;
 import '../gifs/gif_opt_in.dart' show showGifOptInSheet;
 import '../gifs/gif_source.dart' show loadGifSearchOn, saveGifSearchOn;
@@ -580,6 +581,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     loadGifSearchOn(session.container).then((v) {
       if (mounted) setState(() => _gifOn = v);
     });
+    if (appState.inDecoyView) {
+      loadCoverDecoyOn(session.container).then((v) {
+        if (mounted) setState(() => _coverDecoyOn = v);
+      });
+    }
     shareTargets.supported().then((ok) async {
       if (!ok) return;
       final v = await loadShareMenuOn(session.container);
@@ -594,6 +600,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (kLinkedDevicesOn) _readDevices();
     if (!linkedRole) _readLastBackup();
   }
+
+  // the decoy's cover switch, on until it is read
+  bool _coverDecoyOn = true;
 
   // the devices row's value, from where the devices page reads
   OwnDevices? _devices;
@@ -754,7 +763,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: staggerAll([
             LinkViewBuilder(
               builder: (_, link) => ListenableBuilder(
-                listenable: Listenable.merge([lockState, ?computerLock]),
+                listenable: Listenable.merge([
+                  lockState,
+                  appState,
+                  ?computerLock,
+                ]),
                 builder: (_, _) {
                   // the reading the home pill and the tor sheet show, grace and
                   // words alike, or the screens disagree about the same tor.
@@ -773,6 +786,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   // this side's own backups. a linked device keeps none
                   final backups = !linkedRole;
                   final fresh = backupFresh(_lastBackup);
+                  final decoy = appState.inDecoyView;
+                  final coverOn = decoy ? _coverDecoyOn : appState.coverSwitch;
                   return Container(
                     margin: const EdgeInsets.only(bottom: 24),
                     padding: const EdgeInsets.fromLTRB(12, 14, 12, 8),
@@ -838,19 +853,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             key: const ValueKey('computerPassLine'),
                             onTap: () => _openComputerLock(desk),
                           ),
-                        // a linked computer sends none, and a decoy never
-                        // touches the everyday side's: no switch there
-                        if (!linkedRole && !appState.inDecoyView)
+                        // a linked computer sends none. a decoy has a switch
+                        // of its own that the engine never hears, read
+                        // against the same gates
+                        if (!linkedRole)
                           ProtectionLine(
                             l10n.settingsCoverTraffic,
-                            appState.coverSwitch,
-                            appState.coverSwitch
-                                ? l10n.settingsOn
-                                : l10n.settingsOff,
+                            coverOn,
+                            !coverOn
+                                ? l10n.settingsOff
+                                : appState.coverPaused
+                                ? l10n.settingsPaused
+                                : l10n.settingsOn,
                             hint: l10n.settingsCoverTrafficLine,
                             toggle: true,
                             key: const ValueKey('coverLine'),
                             onTap: () async {
+                              if (decoy) {
+                                final on = !_coverDecoyOn;
+                                setState(() => _coverDecoyOn = on);
+                                await saveCoverDecoyOn(session.container, on);
+                                return;
+                              }
                               await appState.setCoverSwitch(
                                 !appState.coverSwitch,
                               );

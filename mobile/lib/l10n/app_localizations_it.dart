@@ -6609,6 +6609,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsOff => 'Disattivato';
 
   @override
+  String get settingsPaused => 'In pausa';
+
+  @override
   String get settingsNotifications => 'Notifiche';
 
   @override

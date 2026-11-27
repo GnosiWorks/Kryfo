@@ -926,6 +926,23 @@ class HaloEngine {
     }
   }
 
+  // a knock mode used before 0.6.4 left no stamp: one now, if none is kept
+  late final CStrFnDart _coverOldKnocks = _lib
+      .lookupFunction<CStrFn, CStrFnDart>('HaloCoverOldKnocks');
+  void coverOldKnocks() {
+    try {
+      engineTake(_coverOldKnocks());
+    } catch (e) {
+      dlog('engine: cover stamp not told (${e.runtimeType})');
+    }
+  }
+
+  // what holds cover back for a while, the app's word aside: "" for nothing
+  late final CStrFnDart _coverHeld = _lib.lookupFunction<CStrFn, CStrFnDart>(
+    'HaloCoverHeld',
+  );
+  String coverHeld() => engineTake(_coverHeld());
+
   // linked devices: device-pair args ("x/their/my") on or off in the
   // engine. off refuses every one, as today
   late final IdentFnDart _devicePairsOn = _lib
@@ -1898,6 +1915,8 @@ class _EngineKnocks implements KnockEngine {
       engine.knockRegister(itemsJson);
   @override
   Future<String> knockCheck() => engine.knockCheck();
+  @override
+  void coverKnocked() => engine.coverRestored();
 }
 
 Future<String> _ffiOnIsolate(

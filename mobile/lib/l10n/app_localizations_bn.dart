@@ -6605,6 +6605,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsOff => 'বন্ধ';
 
   @override
+  String get settingsPaused => 'থেমে আছে';
+
+  @override
   String get settingsNotifications => 'নোটিফিকেশন';
 
   @override

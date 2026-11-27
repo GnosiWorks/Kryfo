@@ -6605,6 +6605,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsOff => 'ጠፍቷል';
 
   @override
+  String get settingsPaused => 'ቆሟል';
+
+  @override
   String get settingsNotifications => 'ማሳወቂያዎች';
 
   @override

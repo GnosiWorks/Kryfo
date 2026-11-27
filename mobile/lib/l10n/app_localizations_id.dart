@@ -6564,6 +6564,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsOff => 'Mati';
 
   @override
+  String get settingsPaused => 'Dijeda';
+
+  @override
   String get settingsNotifications => 'Notifikasi';
 
   @override

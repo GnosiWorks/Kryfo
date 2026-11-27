@@ -11338,6 +11338,12 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get settingsOff;
 
+  /// screens/settings_screen.dart: light cover traffic on, and not running right now
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get settingsPaused;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:

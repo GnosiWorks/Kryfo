@@ -555,6 +555,8 @@ extension AppStateContacts on AppState {
     // a linked device's block stays its own (devices_own_app)
     await _ownBlockHere(haloId);
     await session.setBlocked(haloId, true);
+    // and from the list itself, past any tell that read it before
+    unawaited(_tellCoverBlocked());
     await dropHellos(await hellosKeysOf(haloId));
     // what was typed for them stays, under the blocked bar, for an unblock
     await _recardBlock(haloId);

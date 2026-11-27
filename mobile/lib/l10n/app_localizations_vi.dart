@@ -6564,6 +6564,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsOff => 'Tắt';
 
   @override
+  String get settingsPaused => 'Đã tạm dừng';
+
+  @override
   String get settingsNotifications => 'Thông báo';
 
   @override

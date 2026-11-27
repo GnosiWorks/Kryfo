@@ -6697,6 +6697,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsOff => 'Вимкнено';
 
   @override
+  String get settingsPaused => 'Пауза';
+
+  @override
   String get settingsNotifications => 'Сповіщення';
 
   @override

@@ -2,12 +2,14 @@
 // light cover traffic: when the app lets the engine send it (cover_traffic,
 // state_delivery). the engine's side is engine/cover_test.go
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/cover_traffic.dart';
 import 'package:kryfo/delivery_mode.dart';
+import 'package:kryfo/google_push.dart' show kGoogleOnKey;
 import 'package:kryfo/helper_delivery.dart';
 import 'package:kryfo/main.dart'
     show
@@ -18,6 +20,8 @@ import 'package:kryfo/main.dart'
         HaloDb,
         coverToldResetForTest,
         engineCoverBlocked,
+        engineCoverHeld,
+        engineCoverOldKnocks,
         engineCoverSet,
         useDatabasesForTest,
         useEngineForTest,
@@ -36,8 +40,22 @@ class _Engine implements HaloEngine {
 class _Db extends HaloDb {
   final Set<String> blocked = {};
   final Map<String, String> xpub = {};
+  // the next read waits for this, as a slow database does
+  Future<void>? slow;
+  // done once the slow read has begun
+  final reading = Completer<void>();
   @override
-  Future<Set<String>> blockedIds() async => {...blocked};
+  Future<Set<String>> blockedIds() async {
+    final now = {...blocked};
+    final w = slow;
+    slow = null;
+    if (w != null) {
+      reading.complete();
+      await w;
+    }
+    return now;
+  }
+
   @override
   Future<Map<String, Object?>?> getContact(String haloId) async =>
       xpub[haloId] == null ? null : {'halo_id': haloId, 'xpub': xpub[haloId]};
@@ -169,6 +187,103 @@ void main() {
       final app = AppState()..deliveryModeForTest = DeliveryMode.always;
       await app.tellCoverForTest();
       expect(calls, ['set false']);
+    });
+
+    test('the row reads paused unless the engine and the app both let it '
+        'run', () async {
+      var held = '';
+      engineCoverHeld = () => held;
+      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+      // not told yet: paused
+      expect(app.coverPaused, isTrue);
+      await app.tellCoverForTest();
+      expect(app.coverPaused, isFalse);
+      for (final why in ['relay', 'public', 'route', 'knock', 'blocks']) {
+        held = why;
+        expect(app.coverPaused, isTrue, reason: why);
+      }
+      held = '';
+      engineCoverHeld = () => throw UnsupportedError('no');
+      expect(app.coverPaused, isTrue, reason: 'no answer');
+      engineCoverHeld = () => held;
+      app.netDetailEvent('{"on":true,"kind":"cellular","saver":true}');
+      expect(app.coverPaused, isTrue, reason: 'data saver');
+      app.netDetailEvent('{"on":true,"kind":"cellular","saver":false}');
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(app.coverPaused, isFalse);
+      app.deliveryModeForTest = DeliveryMode.checkins;
+      await app.tellCoverForTest();
+      expect(app.coverPaused, isTrue, reason: 'check-ins');
+      // the switch is the row's own: off reads off, not paused
+      app.deliveryModeForTest = DeliveryMode.always;
+      await app.tellCoverForTest();
+      await app.setCoverSwitch(false);
+      expect(app.coverPaused, isFalse);
+    });
+
+    test(
+      'a network gone without a saver word leaves the saver as it was',
+      () async {
+        final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+        await app.tellCoverForTest();
+        app.netDetailEvent('{"on":true,"kind":"cellular","saver":true}');
+        calls.clear();
+        app.netDetailEvent('{"on":false}');
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        expect(calls.where((c) => c.startsWith('set')), isEmpty);
+      },
+    );
+
+    test('two tells at once: the newest list is the last one told', () async {
+      db.xpub.addAll({'c3': 'cc' * 32});
+      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+      final gate = Completer<void>();
+      db.slow = gate.future;
+      // a tell from a helper round reads the list before the block
+      final early = app.tellCoverForTest();
+      await db.reading.future;
+      final blocking = app.block('c3').catchError((_) {});
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      gate.complete();
+      await early;
+      await blocking;
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      final told = calls.where((c) => c.startsWith('blocked')).toList();
+      expect(told.last, 'blocked ${jsonEncode(['cc' * 32])}');
+    });
+
+    test('a blocked id not yet known holds the list back', () async {
+      // no key in the row, and signal not open yet
+      db.blocked.add('b1');
+      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+      await app.tellCoverForTest();
+      expect(calls.where((c) => c.startsWith('blocked')), isEmpty);
+      db.xpub['b1'] = 'bb' * 32;
+      await app.tellCoverForTest();
+      expect(calls.where((c) => c.startsWith('blocked')), [
+        'blocked ${jsonEncode(['bb' * 32])}',
+      ]);
+    });
+
+    test('an install that had a knock mode stamps once at the start', () async {
+      var stamps = 0;
+      engineCoverOldKnocks = () => stamps++;
+      final app = AppState();
+      await app.coverBootForTest();
+      expect(stamps, 0, reason: 'nothing of a knock mode');
+      for (final k in [
+        kHelperSyncedKey,
+        kHelperSlotsKey,
+        kHelperForgetKey,
+        kGoogleOnKey,
+      ]) {
+        SharedPreferences.setMockInitialValues({
+          k: k == kGoogleOnKey ? true : '[]',
+        });
+        stamps = 0;
+        await app.coverBootForTest();
+        expect(stamps, 1, reason: k);
+      }
     });
 
     test('an engine without it is no error', () async {

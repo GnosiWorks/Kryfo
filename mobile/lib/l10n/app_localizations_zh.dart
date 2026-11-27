@@ -6564,6 +6564,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsOff => '关';
 
   @override
+  String get settingsPaused => '已暂停';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override
@@ -19788,6 +19791,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsOff => '關閉';
+
+  @override
+  String get settingsPaused => '已暫停';
 
   @override
   String get settingsNotifications => '通知';

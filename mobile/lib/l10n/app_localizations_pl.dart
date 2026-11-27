@@ -6715,6 +6715,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsOff => 'Wył.';
 
   @override
+  String get settingsPaused => 'Wstrzymano';
+
+  @override
   String get settingsNotifications => 'Powiadomienia';
 
   @override

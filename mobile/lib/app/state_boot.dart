@@ -339,7 +339,7 @@ extension AppStateBoot on AppState {
     }());
     _deliveryMode = await loadDeliveryMode();
     _coverSwitch = await loadCoverOn();
-    unawaited(_tellCover());
+    unawaited(_coverBoot().then((_) => _tellCover()));
     // drafts an older version wrote down for a restart, into their rows
     await restoreKeptDrafts(live).catchError((Object e) {
       dlog('drafts: not restored (${e.runtimeType})');
@@ -665,6 +665,8 @@ extension AppStateBoot on AppState {
         xPrivBytes: xpb,
       );
       _zeroBytes(xpb); // priv bytes consumed by bootstrap, wipe from ram
+      // a blocked list held back for a key signal had: told now
+      unawaited(_tellCoverBlocked());
       // cleared only once every identity was done: a failure runs it all
       // again on the next start
       if (after != null && await afterRestore(database) && marked && held) {

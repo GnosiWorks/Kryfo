@@ -6563,6 +6563,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsOff => '꺼짐';
 
   @override
+  String get settingsPaused => '일시 중지';
+
+  @override
   String get settingsNotifications => '알림';
 
   @override
