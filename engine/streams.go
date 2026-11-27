@@ -30,9 +30,17 @@ var (
 // streams through tor open now, and the most since the counter was read
 var torStreams, torStreamsPeak atomic.Int64
 
-// streams to relays not ours open now, and the most they may hold
+// streams to relays not ours open now
 var torStreamsOthers atomic.Int64
-var torStreamOthersMax = int64(96)
+
+// the most streams relays not ours may hold: their sockets stay, so what
+// ours may hold at most is left free (our live sockets on both stores with
+// the opened chats', the publish sockets, the visits in flight), at least
+// a few, at most 96
+func streamOthersMax() int64 {
+	ours := int64(2*(ownLiveCap+ownLiveExtra) + pubCap + 2*rotInFlightMax)
+	return min(96, max(4, torStreamCap-ours))
+}
 
 // a stream to our relays or the files host
 func ourStreamAddr(addr string) bool {
@@ -76,7 +84,7 @@ func streamRoomForVisit() bool {
 // so a big book's live sockets do not keep every public relay out, and
 // while the total leaves two visits' room
 func streamRoomForOthers() bool {
-	return torStreamsOthers.Load() < torStreamOthersMax && torStreams.Load() < streamOthersTotal()
+	return torStreamsOthers.Load() < streamOthersMax() && torStreams.Load() < streamOthersTotal()
 }
 
 func streamOthersTotal() int64 { return torStreamCap - 2*torStreamVisitRoom }
@@ -204,7 +212,7 @@ func (c *countedConn) Close() error {
 // a stream closed, n now open, others of them not ours (-1: it was ours):
 // back under the line's room, what waits there may go
 func streamFreed(n, others int64) {
-	if n == streamOthersTotal()-1 || others == torStreamOthersMax-1 {
+	if n == streamOthersTotal()-1 || others == streamOthersMax()-1 {
 		go torLineRun()
 	}
 }

@@ -354,12 +354,16 @@ func TestAClientBuiltDuringARenewIsNotKept(t *testing.T) {
 func TestRelaysNotOursGoByTheirOwnCount(t *testing.T) {
 	ot, oo := torStreams.Load(), torStreamsOthers.Load()
 	t.Cleanup(func() { torStreams.Store(ot); torStreamsOthers.Store(oo) })
+	// what ours may hold at most leaves the others 12
+	if m := streamOthersMax(); m != 12 {
+		t.Fatalf("relays not ours may hold %d", m)
+	}
 	torStreams.Store(290)
 	torStreamsOthers.Store(10)
 	if !streamRoomForOthers() {
 		t.Fatal("290 streams, 10 of them not ours: a public relay may not dial")
 	}
-	torStreamsOthers.Store(torStreamOthersMax)
+	torStreamsOthers.Store(streamOthersMax())
 	if streamRoomForOthers() {
 		t.Fatal("relays not ours at their share still dial")
 	}
