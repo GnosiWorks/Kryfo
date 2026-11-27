@@ -206,10 +206,17 @@ void main() {
         await t.pumpWidget(devApp(const SettingsScreen(), still: true));
         await _settle(t);
         final line = find.byKey(const ValueKey('cantStopLine'));
+        await t.scrollUntilVisible(
+          line,
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await _settle(t);
         expect(line, findsOneWidget);
-        // the card's last line
-        final card = find.ancestor(of: line, matching: find.byType(Column));
-        expect(t.widget<Column>(card.first).children.last, isA<CantStopLine>());
+        // in about, right after the honest list
+        final seen = find.text(l10n.settingsWhatWeCanSee);
+        expect(seen, findsOneWidget);
+        expect(t.getTopLeft(line).dy, greaterThan(t.getTopLeft(seen).dy));
         final asked = net.asked.length;
         await t.tap(line);
         await _settle(t);
