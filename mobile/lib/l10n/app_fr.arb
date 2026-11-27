@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "Désactivé · mode Rapide",
   "settingsAppLock": "Verrouillage",
   "settingsCoverTraffic": "Trafic de couverture léger",
-  "settingsCoverTrafficLine": "Envoie de petits messages leurres pendant que vous utilisez Kryfo.",
+  "settingsCoverTrafficLine": "Envoie de petits messages factices dans votre propre boîte de réception pendant que vous utilisez Kryfo.",
   "settingsBlockedByAndroid": "Bloqué par Android",
   "settingsSpeedPrivacy": "Vitesse & confidentialité",
   "settingsFast": "Rapide",

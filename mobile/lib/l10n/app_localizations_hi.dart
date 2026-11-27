@@ -4932,7 +4932,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsCoverTraffic => 'हल्का कवर ट्रैफ़िक';
 
   @override
-  String get settingsCoverTrafficLine => 'Kryfo इस्तेमाल होते समय छोटे नकली संदेश भेजता है।';
+  String get settingsCoverTrafficLine => 'Kryfo इस्तेमाल होते समय आपके अपने इनबॉक्स में छोटे डमी संदेश भेजता है।';
 
   @override
   String get settingsBlockedByAndroid => 'Android ने रोका है';

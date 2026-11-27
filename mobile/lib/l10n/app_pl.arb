@@ -1400,7 +1400,7 @@
   "settingsOffFastMode": "Wył. · tryb szybki",
   "settingsAppLock": "Blokada aplikacji",
   "settingsCoverTraffic": "Lekki ruch maskujący",
-  "settingsCoverTrafficLine": "Wysyła małe wiadomości-wabiki, gdy używasz Kryfo.",
+  "settingsCoverTrafficLine": "Wysyła małe fikcyjne wiadomości do Twojej własnej skrzynki, gdy używasz Kryfo.",
   "settingsBlockedByAndroid": "Zablokowane przez Androida",
   "settingsSpeedPrivacy": "Szybkość i prywatność",
   "settingsFast": "Szybki",

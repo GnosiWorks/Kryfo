@@ -5020,7 +5020,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsCoverTraffic => 'Lekki ruch maskujący';
 
   @override
-  String get settingsCoverTrafficLine => 'Wysyła małe wiadomości-wabiki, gdy używasz Kryfo.';
+  String get settingsCoverTrafficLine => 'Wysyła małe fikcyjne wiadomości do Twojej własnej skrzynki, gdy używasz Kryfo.';
 
   @override
   String get settingsBlockedByAndroid => 'Zablokowane przez Androida';

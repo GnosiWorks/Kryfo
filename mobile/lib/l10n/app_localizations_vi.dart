@@ -4904,7 +4904,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCoverTraffic => 'Lưu lượng ngụy trang nhẹ';
 
   @override
-  String get settingsCoverTrafficLine => 'Gửi tin nhắn mồi nhỏ khi bạn đang dùng Kryfo.';
+  String get settingsCoverTrafficLine => 'Gửi các tin nhắn trống nhỏ vào hộp thư của chính bạn khi bạn đang dùng Kryfo.';
 
   @override
   String get settingsBlockedByAndroid => 'Bị Android chặn';

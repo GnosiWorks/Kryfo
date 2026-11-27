@@ -1400,7 +1400,7 @@
   "settingsOffFastMode": "オフ · 高速モード",
   "settingsAppLock": "アプリロック",
   "settingsCoverTraffic": "軽いカバートラフィック",
-  "settingsCoverTrafficLine": "Kryfoの使用中に小さなダミーメッセージを送ります。",
+  "settingsCoverTrafficLine": "Kryfoの使用中に、自分の受信箱へ小さな空メッセージを送ります。",
   "settingsBlockedByAndroid": "Androidがブロック中",
   "settingsSpeedPrivacy": "速度とプライバシー",
   "settingsFast": "高速",

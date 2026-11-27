@@ -8539,7 +8539,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: the line under Light cover traffic
   ///
   /// In en, this message translates to:
-  /// **'Sends small decoy messages while Kryfo is in use.'**
+  /// **'Sends small dummy messages to your own inbox while Kryfo is in use.'**
   String get settingsCoverTrafficLine;
 
   /// screens/settings_screen.dart

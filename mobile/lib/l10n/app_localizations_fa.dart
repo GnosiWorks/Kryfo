@@ -4932,7 +4932,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsCoverTraffic => 'ترافیک پوششی سبک';
 
   @override
-  String get settingsCoverTrafficLine => 'هنگام استفاده از Kryfo پیام‌های فریب کوچک می‌فرستد.';
+  String get settingsCoverTrafficLine => 'هنگام استفاده از Kryfo پیام‌های پرکنندهٔ کوچک به صندوق ورودی خودتان می‌فرستد.';
 
   @override
   String get settingsBlockedByAndroid => 'مسدود از سوی اندروید';

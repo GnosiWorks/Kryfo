@@ -4937,7 +4937,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsCoverTraffic => 'Leichter Tarnverkehr';
 
   @override
-  String get settingsCoverTrafficLine => 'Sendet kleine Tarnnachrichten, während Kryfo genutzt wird.';
+  String get settingsCoverTrafficLine => 'Sendet kleine Dummy-Nachrichten an dein eigenes Postfach, während Kryfo genutzt wird.';
 
   @override
   String get settingsBlockedByAndroid => 'Von Android blockiert';

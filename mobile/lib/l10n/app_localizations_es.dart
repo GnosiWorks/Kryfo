@@ -4937,7 +4937,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsCoverTraffic => 'Tráfico de cobertura ligero';
 
   @override
-  String get settingsCoverTrafficLine => 'Envía pequeños mensajes señuelo mientras usas Kryfo.';
+  String get settingsCoverTrafficLine => 'Envía pequeños mensajes de relleno a tu propia bandeja de entrada mientras usas Kryfo.';
 
   @override
   String get settingsBlockedByAndroid => 'Bloqueado por Android';

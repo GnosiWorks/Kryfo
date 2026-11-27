@@ -4935,7 +4935,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsCoverTraffic => 'ቀላል የሽፋን ትራፊክ';
 
   @override
-  String get settingsCoverTrafficLine => 'Kryfo በጥቅም ላይ እያለ ትናንሽ የማታለያ መልዕክቶችን ይልካል።';
+  String get settingsCoverTrafficLine => 'Kryfo በጥቅም ላይ እያለ ትናንሽ ባዶ መልዕክቶችን ወደ ራስዎ የመልዕክት ሳጥን ይልካል።';
 
   @override
   String get settingsBlockedByAndroid => 'በAndroid ታግዷል';

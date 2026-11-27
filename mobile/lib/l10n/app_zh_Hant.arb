@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "關閉 · 快速模式",
   "settingsAppLock": "應用程式鎖",
   "settingsCoverTraffic": "輕量掩護流量",
-  "settingsCoverTrafficLine": "使用 Kryfo 時傳送少量誘餌訊息。",
+  "settingsCoverTrafficLine": "使用 Kryfo 時向你自己的收件匣傳送少量佔位訊息。",
   "settingsBlockedByAndroid": "被 Android 阻擋",
   "settingsSpeedPrivacy": "速度與隱私",
   "settingsFast": "快速",

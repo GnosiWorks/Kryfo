@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "Aus · Schnell-Modus",
   "settingsAppLock": "App-Sperre",
   "settingsCoverTraffic": "Leichter Tarnverkehr",
-  "settingsCoverTrafficLine": "Sendet kleine Tarnnachrichten, während Kryfo genutzt wird.",
+  "settingsCoverTrafficLine": "Sendet kleine Dummy-Nachrichten an dein eigenes Postfach, während Kryfo genutzt wird.",
   "settingsBlockedByAndroid": "Von Android blockiert",
   "settingsSpeedPrivacy": "Tempo & Privatsphäre",
   "settingsFast": "Schnell",

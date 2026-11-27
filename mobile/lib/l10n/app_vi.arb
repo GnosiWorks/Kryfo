@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "Tắt · chế độ nhanh",
   "settingsAppLock": "Khóa ứng dụng",
   "settingsCoverTraffic": "Lưu lượng ngụy trang nhẹ",
-  "settingsCoverTrafficLine": "Gửi tin nhắn mồi nhỏ khi bạn đang dùng Kryfo.",
+  "settingsCoverTrafficLine": "Gửi các tin nhắn trống nhỏ vào hộp thư của chính bạn khi bạn đang dùng Kryfo.",
   "settingsBlockedByAndroid": "Bị Android chặn",
   "settingsSpeedPrivacy": "Tốc độ & riêng tư",
   "settingsFast": "Nhanh",

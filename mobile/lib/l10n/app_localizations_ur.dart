@@ -4935,7 +4935,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsCoverTraffic => 'ہلکی پردہ ٹریفک';
 
   @override
-  String get settingsCoverTrafficLine => 'Kryfo استعمال کے دوران چھوٹے فرضی پیغامات بھیجتا ہے۔';
+  String get settingsCoverTrafficLine => 'Kryfo استعمال کے دوران آپ کے اپنے ان باکس میں چھوٹے ڈمی پیغامات بھیجتا ہے۔';
 
   @override
   String get settingsBlockedByAndroid => 'Android نے روکا ہوا ہے';

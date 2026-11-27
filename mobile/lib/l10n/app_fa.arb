@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "خاموش · حالت سریع",
   "settingsAppLock": "قفل برنامه",
   "settingsCoverTraffic": "ترافیک پوششی سبک",
-  "settingsCoverTrafficLine": "هنگام استفاده از Kryfo پیام‌های فریب کوچک می‌فرستد.",
+  "settingsCoverTrafficLine": "هنگام استفاده از Kryfo پیام‌های پرکنندهٔ کوچک به صندوق ورودی خودتان می‌فرستد.",
   "settingsBlockedByAndroid": "مسدود از سوی اندروید",
   "settingsSpeedPrivacy": "سرعت و حریم خصوصی",
   "settingsFast": "سریع",

@@ -6557,7 +6557,7 @@
   "@settingsCoverTraffic": {
     "description": "screens/settings_screen.dart: Your protections card, the switch for light cover traffic"
   },
-  "settingsCoverTrafficLine": "Sends small decoy messages while Kryfo is in use.",
+  "settingsCoverTrafficLine": "Sends small dummy messages to your own inbox while Kryfo is in use.",
   "@settingsCoverTrafficLine": {
     "description": "screens/settings_screen.dart: the line under Light cover traffic"
   },

@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "Mati · mode cepat",
   "settingsAppLock": "Kunci aplikasi",
   "settingsCoverTraffic": "Lalu lintas samaran ringan",
-  "settingsCoverTrafficLine": "Mengirim pesan umpan kecil saat Kryfo digunakan.",
+  "settingsCoverTrafficLine": "Mengirim pesan pengisi kecil ke kotak masuk Anda sendiri saat Kryfo digunakan.",
   "settingsBlockedByAndroid": "Diblokir Android",
   "settingsSpeedPrivacy": "Kecepatan & privasi",
   "settingsFast": "Cepat",

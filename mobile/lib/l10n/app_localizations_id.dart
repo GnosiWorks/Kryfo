@@ -4904,7 +4904,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsCoverTraffic => 'Lalu lintas samaran ringan';
 
   @override
-  String get settingsCoverTrafficLine => 'Mengirim pesan umpan kecil saat Kryfo digunakan.';
+  String get settingsCoverTrafficLine => 'Mengirim pesan pengisi kecil ke kotak masuk Anda sendiri saat Kryfo digunakan.';
 
   @override
   String get settingsBlockedByAndroid => 'Diblokir Android';

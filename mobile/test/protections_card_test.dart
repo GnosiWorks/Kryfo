@@ -299,7 +299,9 @@ void main() {
           await _settle(t);
           expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
           expect(
-            find.text('Sends small decoy messages while Kryfo is in use.'),
+            find.text(
+              'Sends small dummy messages to your own inbox while Kryfo is in use.',
+            ),
             findsOneWidget,
           );
           final line = find.byKey(const ValueKey('coverLine'));
@@ -343,7 +345,9 @@ void main() {
           await _settle(t);
           expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
           expect(
-            find.text('Sends small decoy messages while Kryfo is in use.'),
+            find.text(
+              'Sends small dummy messages to your own inbox while Kryfo is in use.',
+            ),
             findsOneWidget,
           );
           await t.tap(find.byKey(const ValueKey('coverLine')));

@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "Desligado · modo rápido",
   "settingsAppLock": "Bloqueio do app",
   "settingsCoverTraffic": "Tráfego de cobertura leve",
-  "settingsCoverTrafficLine": "Envia pequenas mensagens falsas enquanto você usa o Kryfo.",
+  "settingsCoverTrafficLine": "Envia pequenas mensagens de preenchimento para a sua própria caixa de entrada enquanto você usa o Kryfo.",
   "settingsBlockedByAndroid": "Bloqueadas pelo Android",
   "settingsSpeedPrivacy": "Velocidade e privacidade",
   "settingsFast": "Rápido",

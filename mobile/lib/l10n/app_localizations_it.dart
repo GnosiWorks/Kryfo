@@ -4939,7 +4939,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsCoverTraffic => 'Traffico di copertura leggero';
 
   @override
-  String get settingsCoverTrafficLine => 'Invia piccoli messaggi esca mentre usi Kryfo.';
+  String get settingsCoverTrafficLine => 'Invia piccoli messaggi fittizi alla tua casella di posta mentre usi Kryfo.';
 
   @override
   String get settingsBlockedByAndroid => 'Bloccate da Android';

@@ -4903,7 +4903,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCoverTraffic => '軽いカバートラフィック';
 
   @override
-  String get settingsCoverTrafficLine => 'Kryfoの使用中に小さなダミーメッセージを送ります。';
+  String get settingsCoverTrafficLine => 'Kryfoの使用中に、自分の受信箱へ小さな空メッセージを送ります。';
 
   @override
   String get settingsBlockedByAndroid => 'Androidがブロック中';

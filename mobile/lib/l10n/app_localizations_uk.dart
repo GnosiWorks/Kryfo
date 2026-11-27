@@ -5002,7 +5002,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsCoverTraffic => 'Легкий маскувальний трафік';
 
   @override
-  String get settingsCoverTrafficLine => 'Надсилає невеликі повідомлення-приманки, поки ви користуєтеся Kryfo.';
+  String get settingsCoverTrafficLine => 'Надсилає невеликі порожні повідомлення до вашої власної скриньки, поки ви користуєтеся Kryfo.';
 
   @override
   String get settingsBlockedByAndroid => 'Блокує Android';

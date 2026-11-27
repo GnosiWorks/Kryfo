@@ -4935,7 +4935,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsCoverTraffic => 'হালকা আড়াল ট্রাফিক';
 
   @override
-  String get settingsCoverTrafficLine => 'Kryfo ব্যবহারের সময় ছোট ছদ্ম বার্তা পাঠায়।';
+  String get settingsCoverTrafficLine => 'Kryfo ব্যবহারের সময় আপনার নিজের ইনবক্সে ছোট ডামি বার্তা পাঠায়।';
 
   @override
   String get settingsBlockedByAndroid => 'Android আটকে রেখেছে';

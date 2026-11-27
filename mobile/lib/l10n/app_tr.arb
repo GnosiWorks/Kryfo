@@ -1513,7 +1513,7 @@
   "settingsOffFastMode": "Kapalı · hızlı mod",
   "settingsAppLock": "Uygulama kilidi",
   "settingsCoverTraffic": "Hafif örtü trafiği",
-  "settingsCoverTrafficLine": "Kryfo kullanılırken küçük sahte mesajlar gönderir.",
+  "settingsCoverTrafficLine": "Kryfo kullanılırken kendi gelen kutunuza küçük dolgu mesajları gönderir.",
   "settingsBlockedByAndroid": "Android engelliyor",
   "settingsSpeedPrivacy": "Hız ve gizlilik",
   "settingsFast": "Hızlı",
