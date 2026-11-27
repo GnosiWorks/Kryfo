@@ -1512,6 +1512,8 @@
   "settingsTorRouting": "مسیریابی Tor",
   "settingsOffFastMode": "خاموش · حالت سریع",
   "settingsAppLock": "قفل برنامه",
+  "settingsCoverTraffic": "ترافیک پوششی سبک",
+  "settingsCoverTrafficLine": "هنگام استفاده از Kryfo پیام‌های فریب کوچک می‌فرستد.",
   "settingsBlockedByAndroid": "مسدود از سوی اندروید",
   "settingsSpeedPrivacy": "سرعت و حریم خصوصی",
   "settingsFast": "سریع",

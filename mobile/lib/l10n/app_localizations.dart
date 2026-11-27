@@ -8530,6 +8530,18 @@ abstract class AppLocalizations {
   /// **'App lock'**
   String get settingsAppLock;
 
+  /// screens/settings_screen.dart: Your protections card, the switch for light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Light cover traffic'**
+  String get settingsCoverTraffic;
+
+  /// screens/settings_screen.dart: the line under Light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Sends small decoy messages while Kryfo is in use.'**
+  String get settingsCoverTrafficLine;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:

@@ -4929,6 +4929,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsAppLock => 'قفل برنامه';
 
   @override
+  String get settingsCoverTraffic => 'ترافیک پوششی سبک';
+
+  @override
+  String get settingsCoverTrafficLine => 'هنگام استفاده از Kryfo پیام‌های فریب کوچک می‌فرستد.';
+
+  @override
   String get settingsBlockedByAndroid => 'مسدود از سوی اندروید';
 
   @override

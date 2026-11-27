@@ -5002,6 +5002,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsAppLock => 'Блокировка';
 
   @override
+  String get settingsCoverTraffic => 'Лёгкий маскирующий трафик';
+
+  @override
+  String get settingsCoverTrafficLine => 'Отправляет небольшие сообщения-приманки, пока вы пользуетесь Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Заблокировано Android';
 
   @override

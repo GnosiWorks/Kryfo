@@ -902,6 +902,30 @@ class HaloEngine {
     }
   }
 
+  // the everyday side's blocked peers, a json list of keys: never a target
+  late final OneArgFnDart _coverBlocked = _lib
+      .lookupFunction<OneArgFn, OneArgFnDart>('HaloCoverBlocked');
+  void coverBlocked(String peersJson) {
+    final p = peersJson.toNativeUtf8();
+    try {
+      engineTake(_coverBlocked(p));
+    } finally {
+      malloc.free(p);
+    }
+  }
+
+  // a backup was restored: the old install's knock registrations are not
+  // known, so no cover for their month
+  late final CStrFnDart _coverRestored = _lib
+      .lookupFunction<CStrFn, CStrFnDart>('HaloCoverRestored');
+  void coverRestored() {
+    try {
+      engineTake(_coverRestored());
+    } catch (e) {
+      dlog('engine: cover restore not told (${e.runtimeType})');
+    }
+  }
+
   // linked devices: device-pair args ("x/their/my") on or off in the
   // engine. off refuses every one, as today
   late final IdentFnDart _devicePairsOn = _lib

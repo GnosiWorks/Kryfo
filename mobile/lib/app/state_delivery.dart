@@ -11,12 +11,26 @@ DateTime? _leftFrontAt;
 
 // what the engine was last told of cover traffic
 bool? _coverTold;
+// the settings switch, and android's data saver as the net watch said
+bool _coverSwitch = true;
+bool _coverSaver = false;
+// the blocked list as last told, as json
+String? _coverBlockedTold;
 
 @visibleForTesting
 void Function(bool on) engineCoverSet = (on) => engine.coverSet(on);
 
 @visibleForTesting
-void coverToldResetForTest() => _coverTold = null;
+void Function(String peersJson) engineCoverBlocked = (j) =>
+    engine.coverBlocked(j);
+
+@visibleForTesting
+void coverToldResetForTest() {
+  _coverTold = null;
+  _coverBlockedTold = null;
+  _coverSwitch = true;
+  _coverSaver = false;
+}
 
 extension AppStateDelivery on AppState {
   void _beat() {
@@ -402,6 +416,8 @@ extension AppStateDelivery on AppState {
     if (m == _deliveryMode) return;
     final was = _deliveryMode;
     _deliveryMode = m;
+    // a knock mode: cover off before anything of it can register
+    if (knockMode(m)) _coverOff();
     if (knockMode(was) && !left) unawaited(helperOff(from: _pushOf(was)));
     await saveDeliveryMode(m);
     try {
@@ -416,11 +432,44 @@ extension AppStateDelivery on AppState {
       _scheduleSleep();
     }
     _startHeartbeat();
-    unawaited(_tellCover());
+    await _tellCover();
     notifyListeners();
   }
 
-  // the engine hears whether cover may run, on a change only
+  /// the settings switch for light cover traffic
+  bool get coverSwitch => _coverSwitch;
+
+  /// off stops the engine's cover at once, before the switch is saved
+  Future<void> setCoverSwitch(bool on) async {
+    if (on == _coverSwitch) return;
+    _coverSwitch = on;
+    if (!on) _coverOff();
+    notifyListeners();
+    await saveCoverOn(on);
+    await _tellCover();
+  }
+
+  // android's data saver came on or went off (the net watch)
+  void _coverSaverIs(bool on) {
+    if (on == _coverSaver) return;
+    _coverSaver = on;
+    if (on) _coverOff();
+    unawaited(_tellCover());
+  }
+
+  // the engine's cover off now, with nothing to wait for
+  void _coverOff() {
+    if (_coverTold == false) return;
+    _coverTold = false;
+    try {
+      engineCoverSet(false);
+    } catch (e) {
+      dlog('cover: not told (${e.runtimeType})');
+    }
+  }
+
+  // the engine hears whether cover may run, on a change only. the blocked
+  // list goes first: the engine sends none before it has one
   Future<void> _tellCover() async {
     var left = false;
     try {
@@ -433,7 +482,10 @@ extension AppStateDelivery on AppState {
       mode: _deliveryMode,
       linked: linkedRole,
       forgetsLeft: left,
+      switchOn: _coverSwitch,
+      dataSaver: _coverSaver,
     );
+    if (on) await _tellCoverBlocked();
     if (on == _coverTold) return;
     _coverTold = on;
     try {
@@ -441,6 +493,30 @@ extension AppStateDelivery on AppState {
     } catch (e) {
       // an engine without it, as in tests
       dlog('cover: not told (${e.runtimeType})');
+    }
+  }
+
+  // everyone blocked on the everyday side, by the key their address is
+  // heard on: never a cover target. [also]: one being blocked right now
+  Future<void> _tellCoverBlocked({String? also}) async {
+    final xs = <String>{};
+    try {
+      for (final id in {...await live.blockedIds(), ?also}) {
+        final c = await live.getContact(id);
+        final x = await _xPubFor(id, c?['xpub'] as String?);
+        if (x != null) xs.add(x.toLowerCase());
+      }
+    } catch (e) {
+      dlog('cover: blocked list not read (${e.runtimeType})');
+      return;
+    }
+    final j = jsonEncode(xs.toList()..sort());
+    if (j == _coverBlockedTold) return;
+    try {
+      engineCoverBlocked(j);
+      _coverBlockedTold = j;
+    } catch (e) {
+      dlog('cover: blocked not told (${e.runtimeType})');
     }
   }
 

@@ -1399,6 +1399,8 @@
   "settingsTorRouting": "የTor መስመር",
   "settingsOffFastMode": "ጠፍቷል · ፈጣን ሁነታ",
   "settingsAppLock": "የመተግበሪያ መቆለፊያ",
+  "settingsCoverTraffic": "ቀላል የሽፋን ትራፊክ",
+  "settingsCoverTrafficLine": "Kryfo በጥቅም ላይ እያለ ትናንሽ የማታለያ መልዕክቶችን ይልካል።",
   "settingsBlockedByAndroid": "በAndroid ታግዷል",
   "settingsSpeedPrivacy": "ፍጥነት እና ግላዊነት",
   "settingsFast": "ፈጣን",

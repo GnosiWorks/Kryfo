@@ -4932,6 +4932,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsAppLock => 'የመተግበሪያ መቆለፊያ';
 
   @override
+  String get settingsCoverTraffic => 'ቀላል የሽፋን ትራፊክ';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo በጥቅም ላይ እያለ ትናንሽ የማታለያ መልዕክቶችን ይልካል።';
+
+  @override
   String get settingsBlockedByAndroid => 'በAndroid ታግዷል';
 
   @override

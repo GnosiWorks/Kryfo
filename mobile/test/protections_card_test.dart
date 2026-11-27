@@ -2,12 +2,16 @@
 // your protections: tor, the app lock and the last backup on a phone; on a
 // computer the passphrase that opens its vault in place of the app lock.
 // each side reads its own backup time, and a decoy never the real one's
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show kRestorablePrefs;
 import 'package:kryfo/container.dart';
+import 'package:kryfo/cover_traffic.dart' show kCoverOnKey;
+import 'package:kryfo/main.dart' show coverToldResetForTest, engineCoverSet;
 import 'package:kryfo/desktop/desktop_mode.dart';
 import 'package:kryfo/l10n/dates.dart' show dayMonthMaybeYear;
 import 'package:kryfo/l10n/l10n.dart';
@@ -260,6 +264,46 @@ void main() {
           await t.tap(find.byKey(const ValueKey('appLockLine')));
           await _settle(t);
           expect(find.byType(PinsScreen), findsOneWidget);
+          await devClose(t);
+        });
+
+        testWidgets('light cover traffic: on with its line, a tap turns it '
+            'off in the engine at once, and a decoy has no such line', (
+          t,
+        ) async {
+          await _world(t);
+          coverToldResetForTest();
+          final told = <bool>[];
+          engineCoverSet = told.add;
+          addTearDown(() => engineCoverSet = (on) {});
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          expect(
+            find.text('Sends small decoy messages while Kryfo is in use.'),
+            findsOneWidget,
+          );
+          final line = find.byKey(const ValueKey('coverLine'));
+          final sem = t.ensureSemantics();
+          final node = t.getSemantics(
+            find.descendant(of: line, matching: find.byType(Semantics)).first,
+          );
+          expect(node.flagsCollection.isToggled, Tristate.isTrue);
+          sem.dispose();
+          await t.tap(line);
+          expect(told, contains(false));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          expect(
+            (await SharedPreferences.getInstance()).getBool(kCoverOnKey),
+            isFalse,
+          );
+          expect(t.takeException(), isNull);
+          await devClose(t);
+          await _world(t, container: HaloContainer.decoy);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_line(t, 'Light cover traffic'), isNull);
           await devClose(t);
         });
 

@@ -1512,6 +1512,8 @@
   "settingsTorRouting": "Instradamento Tor",
   "settingsOffFastMode": "Spento · modalità veloce",
   "settingsAppLock": "Blocco app",
+  "settingsCoverTraffic": "Traffico di copertura leggero",
+  "settingsCoverTrafficLine": "Invia piccoli messaggi esca mentre usi Kryfo.",
   "settingsBlockedByAndroid": "Bloccate da Android",
   "settingsSpeedPrivacy": "Velocità e privacy",
   "settingsFast": "Veloce",

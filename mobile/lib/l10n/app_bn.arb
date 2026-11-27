@@ -1399,6 +1399,8 @@
   "settingsTorRouting": "Tor রাউটিং",
   "settingsOffFastMode": "বন্ধ · দ্রুত মোড",
   "settingsAppLock": "অ্যাপ লক",
+  "settingsCoverTraffic": "হালকা আড়াল ট্রাফিক",
+  "settingsCoverTrafficLine": "Kryfo ব্যবহারের সময় ছোট ছদ্ম বার্তা পাঠায়।",
   "settingsBlockedByAndroid": "Android আটকে রেখেছে",
   "settingsSpeedPrivacy": "গতি ও প্রাইভেসি",
   "settingsFast": "দ্রুত",

@@ -1399,6 +1399,8 @@
   "settingsTorRouting": "Tor လမ်းကြောင်း",
   "settingsOffFastMode": "ပိတ် · အမြန်မုဒ်",
   "settingsAppLock": "အက်ပ်သော့",
+  "settingsCoverTraffic": "ပေါ့ပါးသော ဖုံးကွယ်ရေး ဒေတာ",
+  "settingsCoverTrafficLine": "Kryfo ကို သုံးနေစဉ် သေးငယ်သော အယောင်ဆောင် မက်ဆေ့ချ်များ ပို့သည်။",
   "settingsBlockedByAndroid": "Android က ပိတ်ထားသည်",
   "settingsSpeedPrivacy": "အမြန်နှုန်းနှင့် ကိုယ်ရေးကိုယ်တာ",
   "settingsFast": "အမြန်",

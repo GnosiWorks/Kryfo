@@ -1512,6 +1512,8 @@
   "settingsTorRouting": "Маршрутизація Tor",
   "settingsOffFastMode": "Вимкнено · швидкий режим",
   "settingsAppLock": "Блокування Kryfo",
+  "settingsCoverTraffic": "Легкий маскувальний трафік",
+  "settingsCoverTrafficLine": "Надсилає невеликі повідомлення-приманки, поки ви користуєтеся Kryfo.",
   "settingsBlockedByAndroid": "Блокує Android",
   "settingsSpeedPrivacy": "Швидкість і приватність",
   "settingsFast": "Швидкий",

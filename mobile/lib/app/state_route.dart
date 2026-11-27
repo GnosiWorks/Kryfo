@@ -797,6 +797,8 @@ extension AppStateRoute on AppState {
       if (m is Map && m['on'] is bool) on = m['on'] as bool;
       if (m is Map && m['net'] is int) net = m['net'] as int;
       captive = m is Map && m['limited'] == true;
+      // light cover traffic waits while data saver is on
+      if (m is Map) _coverSaverIs(dataSaverIn(m));
     } catch (_) {}
     if (on == null) return;
     captive = captive && on;

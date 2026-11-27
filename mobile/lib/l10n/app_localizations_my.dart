@@ -4900,6 +4900,12 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsAppLock => 'အက်ပ်သော့';
 
   @override
+  String get settingsCoverTraffic => 'ပေါ့ပါးသော ဖုံးကွယ်ရေး ဒေတာ';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo ကို သုံးနေစဉ် သေးငယ်သော အယောင်ဆောင် မက်ဆေ့ချ်များ ပို့သည်။';
+
+  @override
   String get settingsBlockedByAndroid => 'Android က ပိတ်ထားသည်';
 
   @override

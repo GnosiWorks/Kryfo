@@ -4934,6 +4934,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsAppLock => 'Bloqueo de la app';
 
   @override
+  String get settingsCoverTraffic => 'Tráfico de cobertura ligero';
+
+  @override
+  String get settingsCoverTrafficLine => 'Envía pequeños mensajes señuelo mientras usas Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Bloqueado por Android';
 
   @override

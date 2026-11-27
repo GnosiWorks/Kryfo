@@ -5017,6 +5017,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsAppLock => 'Blokada aplikacji';
 
   @override
+  String get settingsCoverTraffic => 'Lekki ruch maskujący';
+
+  @override
+  String get settingsCoverTrafficLine => 'Wysyła małe wiadomości-wabiki, gdy używasz Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Zablokowane przez Androida';
 
   @override

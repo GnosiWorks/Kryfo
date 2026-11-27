@@ -4932,6 +4932,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsAppLock => 'ایپ لاک';
 
   @override
+  String get settingsCoverTraffic => 'ہلکی پردہ ٹریفک';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo استعمال کے دوران چھوٹے فرضی پیغامات بھیجتا ہے۔';
+
+  @override
   String get settingsBlockedByAndroid => 'Android نے روکا ہوا ہے';
 
   @override

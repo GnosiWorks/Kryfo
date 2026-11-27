@@ -152,6 +152,10 @@ class ProtectionLine extends StatefulWidget {
   final Object? stateKey;
   // a line that leads somewhere: the whole line is the button
   final VoidCallback? onTap;
+  // one line under the label
+  final String? hint;
+  // a switch rather than a way somewhere: a tap turns it, no chevron
+  final bool toggle;
   const ProtectionLine(
     this.label,
     this.on,
@@ -159,6 +163,8 @@ class ProtectionLine extends StatefulWidget {
     this.stateKey,
     super.key,
     this.onTap,
+    this.hint,
+    this.toggle = false,
   });
   @override
   State<ProtectionLine> createState() => _ProtectionLineState();
@@ -240,10 +246,34 @@ class _ProtectionLineState extends State<ProtectionLine>
                 // the label wraps and the state keeps its place: in a long
                 // language at a big font size the two do not fit one line
                 Expanded(
-                  child: Text(
-                    widget.label,
-                    style: HaloType.sans(size: 13, color: HaloColors.text),
-                  ),
+                  child: widget.hint == null
+                      ? Text(
+                          widget.label,
+                          style: HaloType.sans(
+                            size: 13,
+                            color: HaloColors.text,
+                          ),
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.label,
+                              style: HaloType.sans(
+                                size: 13,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              widget.hint!,
+                              style: HaloType.sans(
+                                size: 12,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                          ],
+                        ),
                 ),
                 const SizedBox(width: 8),
                 // a long state wraps at its end rather than running off it
@@ -278,7 +308,7 @@ class _ProtectionLineState extends State<ProtectionLine>
                     ),
                   ),
                 ),
-                if (widget.onTap != null) ...[
+                if (widget.onTap != null && !widget.toggle) ...[
                   const SizedBox(width: 2),
                   Icon(
                     Directionality.of(context) == TextDirection.rtl
@@ -300,7 +330,8 @@ class _ProtectionLineState extends State<ProtectionLine>
     final tap = widget.onTap;
     if (tap == null) return child;
     return Semantics(
-      button: true,
+      button: !widget.toggle,
+      toggled: widget.toggle ? widget.on : null,
       child: PressScale(scale: 0.98, onTap: tap, child: child),
     );
   }
@@ -806,6 +837,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             },
                             key: const ValueKey('computerPassLine'),
                             onTap: () => _openComputerLock(desk),
+                          ),
+                        // a linked computer sends none, and a decoy never
+                        // touches the everyday side's: no switch there
+                        if (!linkedRole && !appState.inDecoyView)
+                          ProtectionLine(
+                            l10n.settingsCoverTraffic,
+                            appState.coverSwitch,
+                            appState.coverSwitch
+                                ? l10n.settingsOn
+                                : l10n.settingsOff,
+                            hint: l10n.settingsCoverTrafficLine,
+                            toggle: true,
+                            key: const ValueKey('coverLine'),
+                            onTap: () async {
+                              await appState.setCoverSwitch(
+                                !appState.coverSwitch,
+                              );
+                              if (mounted) setState(() {});
+                            },
                           ),
                         if (backups)
                           ProtectionLine(

@@ -1399,6 +1399,8 @@
   "settingsTorRouting": "Tor 경로",
   "settingsOffFastMode": "꺼짐 · 빠름 모드",
   "settingsAppLock": "앱 잠금",
+  "settingsCoverTraffic": "가벼운 위장 트래픽",
+  "settingsCoverTrafficLine": "Kryfo를 사용하는 동안 작은 위장 메시지를 보냅니다.",
   "settingsBlockedByAndroid": "Android가 차단함",
   "settingsSpeedPrivacy": "속도와 개인정보",
   "settingsFast": "빠름",

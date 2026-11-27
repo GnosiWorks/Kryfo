@@ -1399,6 +1399,8 @@
   "settingsTorRouting": "Routing przez Tor",
   "settingsOffFastMode": "Wył. · tryb szybki",
   "settingsAppLock": "Blokada aplikacji",
+  "settingsCoverTraffic": "Lekki ruch maskujący",
+  "settingsCoverTrafficLine": "Wysyła małe wiadomości-wabiki, gdy używasz Kryfo.",
   "settingsBlockedByAndroid": "Zablokowane przez Androida",
   "settingsSpeedPrivacy": "Szybkość i prywatność",
   "settingsFast": "Szybki",

@@ -4933,6 +4933,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsAppLock => 'Verrouillage';
 
   @override
+  String get settingsCoverTraffic => 'Trafic de couverture léger';
+
+  @override
+  String get settingsCoverTrafficLine => 'Envoie de petits messages leurres pendant que vous utilisez Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Bloqué par Android';
 
   @override

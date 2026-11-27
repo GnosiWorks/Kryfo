@@ -4901,6 +4901,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsAppLock => 'Khóa ứng dụng';
 
   @override
+  String get settingsCoverTraffic => 'Lưu lượng ngụy trang nhẹ';
+
+  @override
+  String get settingsCoverTrafficLine => 'Gửi tin nhắn mồi nhỏ khi bạn đang dùng Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Bị Android chặn';
 
   @override

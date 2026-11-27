@@ -1512,6 +1512,8 @@
   "settingsTorRouting": "Tor 路由",
   "settingsOffFastMode": "关 · 快速模式",
   "settingsAppLock": "应用锁",
+  "settingsCoverTraffic": "轻量掩护流量",
+  "settingsCoverTrafficLine": "使用 Kryfo 时发送少量诱饵消息。",
   "settingsBlockedByAndroid": "被 Android 拦截",
   "settingsSpeedPrivacy": "速度与隐私",
   "settingsFast": "快速",

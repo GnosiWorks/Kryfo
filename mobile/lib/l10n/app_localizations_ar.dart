@@ -5059,6 +5059,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAppLock => 'قفل التطبيق';
 
   @override
+  String get settingsCoverTraffic => 'حركة تمويه خفيفة';
+
+  @override
+  String get settingsCoverTrafficLine => 'يرسل رسائل تمويه صغيرة أثناء استخدام Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'يحجبها أندرويد';
 
   @override

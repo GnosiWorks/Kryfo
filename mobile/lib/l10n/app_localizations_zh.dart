@@ -4901,6 +4901,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAppLock => '应用锁';
 
   @override
+  String get settingsCoverTraffic => '轻量掩护流量';
+
+  @override
+  String get settingsCoverTrafficLine => '使用 Kryfo 时发送少量诱饵消息。';
+
+  @override
   String get settingsBlockedByAndroid => '被 Android 拦截';
 
   @override
@@ -18119,6 +18125,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsAppLock => '應用程式鎖';
+
+  @override
+  String get settingsCoverTraffic => '輕量掩護流量';
+
+  @override
+  String get settingsCoverTrafficLine => '使用 Kryfo 時傳送少量誘餌訊息。';
 
   @override
   String get settingsBlockedByAndroid => '被 Android 阻擋';

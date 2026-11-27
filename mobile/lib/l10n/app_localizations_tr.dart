@@ -4935,6 +4935,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsAppLock => 'Uygulama kilidi';
 
   @override
+  String get settingsCoverTraffic => 'Hafif örtü trafiği';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo kullanılırken küçük sahte mesajlar gönderir.';
+
+  @override
   String get settingsBlockedByAndroid => 'Android engelliyor';
 
   @override

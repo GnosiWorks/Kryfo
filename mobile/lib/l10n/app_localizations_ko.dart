@@ -4900,6 +4900,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAppLock => '앱 잠금';
 
   @override
+  String get settingsCoverTraffic => '가벼운 위장 트래픽';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo를 사용하는 동안 작은 위장 메시지를 보냅니다.';
+
+  @override
   String get settingsBlockedByAndroid => 'Android가 차단함';
 
   @override

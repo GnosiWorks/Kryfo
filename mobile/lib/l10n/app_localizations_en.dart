@@ -4929,6 +4929,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppLock => 'App lock';
 
   @override
+  String get settingsCoverTraffic => 'Light cover traffic';
+
+  @override
+  String get settingsCoverTrafficLine => 'Sends small decoy messages while Kryfo is in use.';
+
+  @override
   String get settingsBlockedByAndroid => 'Blocked by Android';
 
   @override
