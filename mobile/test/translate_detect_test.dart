@@ -236,4 +236,57 @@ void main() {
     expect(detectLanguage('@wren 你好').lang, 'zh');
     expect(detectLanguage('www.example.org').lang, '');
   });
+
+  test('arabic and persian without their own letters: common words', () {
+    const cases = {
+      // arabic
+      'مرحبا': 'ar',
+      'مرحبًا': 'ar',
+      'شكرًا جزيلًا': 'ar',
+      'مرحبا انا هنا': 'ar',
+      'هل انت هنا؟': 'ar',
+      'نعم لماذا': 'ar',
+      'انا بخير والحمد لله، وانت؟': 'ar',
+      'صباح الخير': 'ar',
+      'مساء النور يا صديقي': 'ar',
+      'مرحبا، انا ذاهب الى السوق مع اخي ثم نعود': 'ar',
+      // persian
+      'ممنون': 'fa',
+      'سلام، ممنون': 'fa',
+      'سلام خوب': 'fa',
+      'مرسی، ممنون': 'fa',
+      'سلام خوبی؟': 'fa',
+      'خوبم، تو چطوری؟': 'fa',
+      'من خوب هستم': 'fa',
+      'سلام دوست من': 'fa',
+      'ممنون از تو، خوب است': 'fa',
+      'این کتاب را از او گرفتم و با خودم به خانه بردم': 'fa',
+      'او اینجا نیست، فردا هست': 'fa',
+      // urdu by its letters, as before
+      'شکریہ، آپ کیسے ہیں؟': 'ur',
+      'میں ٹھیک ہوں': 'ur',
+    };
+    for (final e in cases.entries) {
+      expect(detectLanguage(e.key).lang, e.value, reason: e.key);
+    }
+  });
+
+  test('arabic script words both languages use: no guess', () {
+    const cases = [
+      // a word in both, alone
+      'سلام',
+      'سلامت',
+      'تمام',
+      'عالم',
+      // one word each way: a tie
+      'مرحبا ممنون',
+      'نعم خوب',
+      // pashto and kurdish keep their own rule
+      'ته څنګه یې؟ سبا به ګورو',
+      'سڵاو، چۆنی؟',
+    ];
+    for (final s in cases) {
+      expect(detectLanguage(s).lang, '', reason: s);
+    }
+  });
 }
