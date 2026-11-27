@@ -33,9 +33,10 @@ final kDevPow = _set('pw pb');
 // who sent it. out, rewritten; in, checked against his pinned key
 final kDevSender = _set('h e x o');
 
-// the face, the supporter tier and what the app can do: never sent to him,
-// never taken from him
-final kDevIgnored = _set('av bg cp');
+// the face, the supporter tier, what the app can do and my @name: never
+// sent to him, never taken from him. the @name never goes to kDevKept: an
+// anonymous chat would be tied to it
+final kDevIgnored = _set('av bg cp hn');
 
 // group controls and rosters, an ended group's words, a group's screenshot
 // block and its words, a group photo's version, introductions, polls and a file on the files

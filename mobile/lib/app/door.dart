@@ -285,28 +285,60 @@ extension AppStateDoor on AppState {
     return s;
   }
 
-  /// [frame] with my @name hint only while it is a request of mine: they
-  /// have not accepted, added me back, asked me first or written. a row
-  /// that does not read takes it off. in 0.7 the hint comes only from the
-  /// profile that owns the @name, and never names another profile
+  /// [frame] with my @name hint only while it is a request of mine: a row
+  /// in a container open now, accepted on my side, and they have not
+  /// answered, added me back, asked me first or written, ever. anything
+  /// else takes it off: a quiet session, the dev chat, a linked device, no
+  /// row (a hidden chat's with the vault shut, a decoy opening), two rows,
+  /// a row that does not read. in 0.7 the hint comes only from the profile
+  /// that owns the @name, and never names another profile
   Future<String> handleHintOnWire(String peer, String frame) async {
     if (!frame.startsWith(kEnvelopePrefix) ||
         !frame.contains('"$kHandleHintWire"')) {
       return frame;
     }
+    final Map<String, dynamic> j;
+    try {
+      j =
+          jsonDecode(frame.substring(kEnvelopePrefix.length))
+              as Map<String, dynamic>;
+    } catch (_) {
+      return frame;
+    }
+    if (!j.containsKey(kHandleHintWire)) return frame;
     if (await _stillAsking(peer)) return frame;
-    final j =
-        jsonDecode(frame.substring(kEnvelopePrefix.length))
-            as Map<String, dynamic>;
     j.remove(kHandleHintWire);
     return '$kEnvelopePrefix${jsonEncode(j)}';
   }
 
   Future<bool> _stillAsking(String peer) async {
+    if (sessionQuiet || isDevId(peer) || linkedRole) return false;
+    final s = _session;
     try {
-      final s = session;
-      if (await s.isBackPaired(peer) || await s.theyAsked(peer)) return false;
-      return await s.countMessagesFrom(peer) == 0;
+      HaloDb? at;
+      Map<String, Object?>? row;
+      for (final d in [live, ?_openVault]) {
+        final r = await d.getContact(peer);
+        if (r == null) continue;
+        // two rows: the door refuses it anyway
+        if (row != null) return false;
+        at = d;
+        row = r;
+      }
+      if (at == null || row == null) return false;
+      int n(String k) => (row![k] as num?)?.toInt() ?? 0;
+      if (n('accepted') != 1 || n('hint_off') == 1) return false;
+      final answered =
+          n('back_paired') == 1 ||
+          await at.theyAsked(peer) ||
+          await at.countMessagesFrom(peer) > 0;
+      if (answered) {
+        // for good: a pair made again resets back_paired and the hellos
+        await at.setHintOff(peer);
+        return false;
+      }
+      // a session swapped while it read
+      return identical(s, _session) && !sessionQuiet;
     } catch (e) {
       dlog('hint: rows not read (${e.runtimeType})');
       return false;

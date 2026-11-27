@@ -762,6 +762,31 @@ void main() {
       });
     }
 
+    for (final anon in [false, true]) {
+      final how = anon ? 'anonymous' : 'three words';
+      test('$how: a frame with my @name on it reaches him, without it, '
+          'before he has written', () async {
+        await everythingButASend();
+        expect(await _app.devBegin(anon: anon), DevStart.ok);
+        final frame = await wrapMessage(
+          'a bug',
+          msgUid: 'p${_n++}',
+          sender: SenderInfo(
+            haloId: _myWords,
+            edPub: _myEd,
+            onion: 'me.onion',
+            xPub: _myX,
+            handle: 'wren_k',
+          ),
+        );
+        final c = await signalEncrypt(_dev, frame);
+        final read = await _hisRead('who-${_n++}', c);
+        expect(read['m'], 'a bug');
+        expect(read, isNot(contains('hn')));
+        expect(jsonEncode(read), isNot(contains('wren_k')));
+      });
+    }
+
     test('two screens asking at once start it once', () async {
       final a = _app.devBegin(anon: true);
       final b = _app.devBegin(anon: false);
