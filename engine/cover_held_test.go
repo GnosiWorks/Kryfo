@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"net/http"
 	"os"
 	"strings"
 	"testing"
@@ -261,5 +262,41 @@ func TestCoverLogsNoLineOfItsOwn(t *testing.T) {
 	log.SetOutput(os.Stderr)
 	if strings.Contains(buf.String(), "cover client") {
 		t.Fatalf("logged: %s", buf.String())
+	}
+}
+
+// a dummy's own client dials quietly: tor refusing it counts nothing, a
+// real lane's refusal does
+func TestCoverLaneDialsQuietly(t *testing.T) {
+	socks := newSocksStandIn(t)
+	own := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, own)
+	torHealth.Lock()
+	was := torHealth.fails
+	torHealth.fails = 0
+	torHealth.Unlock()
+	t.Cleanup(func() { torHealth.Lock(); torHealth.fails = was; torHealth.Unlock() })
+	fails := func() int { torHealth.Lock(); defer torHealth.Unlock(); return torHealth.fails }
+	socks.refuse.Store(true)
+	get := func(lane string) {
+		c, err := torClientFor(lane)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		req, _ := http.NewRequestWithContext(ctx, "GET", "http"+strings.TrimPrefix(own.url(), "ws"), nil)
+		if res, err := c.Do(req); err == nil {
+			res.Body.Close()
+			t.Fatal("tor refused, the dial went through")
+		}
+	}
+	get(coverLane())
+	if n := fails(); n != 0 {
+		t.Fatalf("a dummy's refused dial counted: %d", n)
+	}
+	get("")
+	if n := fails(); n == 0 {
+		t.Fatal("a real refused dial not counted")
 	}
 }
