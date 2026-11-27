@@ -63,7 +63,7 @@ func strangerCertErr(t *testing.T, host string, nb, na time.Time) error {
 // train portals often have, answers for both our relays: nothing says the
 // phone's clock is off, it is the network. the date of a certificate that
 // is not trusted anyway says nothing of the clock
-func TestClockNotBlamedForAPortalsOwnCertificate(t *testing.T) {
+func TestClockTrustsKnownCertificatesOnly(t *testing.T) {
 	resetClockSeen()
 	t.Cleanup(resetClockSeen)
 	now := time.Now()

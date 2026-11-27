@@ -43,7 +43,7 @@ import 'package:sqflite_sqlcipher/sqflite.dart';
 import 'pin_flow_fakes.dart';
 
 const _v = 'visible-plain-row';
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _m = 'member-only-one';
 const _x = 'gone-from-before';
 const _g2 = 'g2hidden0001';
@@ -1155,7 +1155,7 @@ void main() {
       expect(r.nameless, isTrue);
       final k = DevKey(
         keyId: 'm1',
-        threeWords: 'scare-raven-rare',
+        threeWords: 'brave-otter-mild',
         xPub: '0f' * 32,
         bundle: 'b',
         fc: '1e' * 32,

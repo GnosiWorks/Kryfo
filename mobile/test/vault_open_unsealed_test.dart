@@ -23,7 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'arrival_fakes.dart';
 
-const _h = 'hidden-wreck-tone'; // a hidden contact, the group's admin
+const _h = 'silent-crane-bell'; // a hidden contact, the group's admin
 const _g = 'g2hidden0001'; // a hidden group this phone was taken out of
 
 class _World {

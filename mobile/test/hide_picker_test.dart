@@ -119,7 +119,7 @@ void main() {
     expect(_dx(t, 'Vic'), stays);
     expect(p.done, isEmpty);
     await t.pumpAndSettle();
-    expect(p.hid.single.$1, ['hidden-wreck-tone']);
+    expect(p.hid.single.$1, ['silent-crane-bell']);
     expect(p.hid.single.$2, ['g2hidden0001']);
     expect(p.done, [2]);
   });

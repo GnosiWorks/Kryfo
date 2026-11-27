@@ -16,7 +16,7 @@ void main() {
           home: Scaffold(
             body: Center(
               child: KryfoAvatar(
-                seed: 'guitar-present-kid',
+                seed: 'violin-current-cat',
                 size: 56,
                 choice: choice,
               ),
@@ -24,7 +24,7 @@ void main() {
           ),
         ),
       );
-      if (choice == null) expect(find.text('GPK'), findsOneWidget);
+      if (choice == null) expect(find.text('VCC'), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('G')), findsNothing);
       sem.dispose();
     });

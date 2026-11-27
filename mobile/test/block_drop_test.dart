@@ -27,7 +27,7 @@ import 'arrival_fakes.dart';
 
 // a friend, and a stranger whose request was blocked
 const _f = 'plain-friend-here';
-const _s = 'guitar-present-kid';
+const _s = 'violin-current-cat';
 
 class _Engine implements HaloEngine {
   @override

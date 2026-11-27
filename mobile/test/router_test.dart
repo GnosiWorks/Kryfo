@@ -30,7 +30,7 @@ import 'package:kryfo/stranger_gate.dart' show Shelved;
 import 'package:kryfo/session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _v = 'visible-plain-row';
 const _gone = 'former-quiet-one';
 const _g2 = 'g2hidden0001';

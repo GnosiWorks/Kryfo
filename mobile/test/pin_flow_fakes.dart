@@ -414,7 +414,7 @@ class FakeHost extends PinsHost {
 
 List<HideChoice> someChats() => [
   const HideChoice(id: 'g2hidden0001', name: 'Saturday hike', group: true),
-  const HideChoice(id: 'hidden-wreck-tone', name: 'Hana'),
+  const HideChoice(id: 'silent-crane-bell', name: 'Hana'),
   const HideChoice(id: 'visible-plain-row', name: 'Vic'),
 ];
 

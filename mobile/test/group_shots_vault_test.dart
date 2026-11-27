@@ -32,7 +32,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'arrival_fakes.dart';
 
 const _a = 'admin-of-group';
-const _h = 'hidden-wreck-tone'; // the hidden group's admin
+const _h = 'silent-crane-bell'; // the hidden group's admin
 const _g = 'grp000000001';
 const _g2 = 'g2hidden0001'; // _h runs it
 const _g3 = 'g3hidden0001'; // this phone runs it, with _h

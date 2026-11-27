@@ -71,7 +71,7 @@ void main() {
     });
 
     test('finds the three words of a named contact', () {
-      expect(contactMatches('resemble', _named, 'Anna'), isTrue);
+      expect(contactMatches('tolerate', _named, 'Anna'), isTrue);
     });
 
     test('finds the words of a contact with no name', () {

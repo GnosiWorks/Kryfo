@@ -1646,7 +1646,7 @@ void main() {
         'a hidden chat, locked while a move holds its save: nothing kept, '
         'and $heard',
         (t) async {
-          const hid = 'hidden-wreck-tone';
+          const hid = 'silent-crane-bell';
           await _world(container: HaloContainer.decoy);
           final decoy = session.primary;
           final vaultMem = MemDb(except: {'devchat'});

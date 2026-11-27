@@ -37,7 +37,7 @@ const _peer = 'amber-calm-river';
 const _web = 'look https://example.org/plan';
 const _geo = 'here geo:48.858093,2.294694';
 const _invite =
-    'add me kryfo://share?id=tourist-admit-sun&onion=abcdefghijklmnop.onion'
+    'add me kryfo://share?id=pilgrim-allow-sky&onion=abcdefghijklmnop.onion'
     '&v=3&bundle=QUJDRA';
 
 void main() {

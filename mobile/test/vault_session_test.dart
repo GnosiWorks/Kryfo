@@ -75,7 +75,7 @@ import 'pin_flow_fakes.dart'
         vaultPin,
         wipePin;
 
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _m = 'member-only-one';
 const _v = 'visible-plain-row';
 const _r = 'request-from-afar';

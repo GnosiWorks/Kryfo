@@ -38,7 +38,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'arrival_fakes.dart';
 import 'dev_chat_fakes.dart';
 
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _v = 'visible-plain-row';
 
 // the everyday identity's engine, busy with its contacts
@@ -189,9 +189,8 @@ void main() {
     await devClose(t);
   });
 
-  // tor's record from before the decoy opened is the everyday side's night
-  // as much as the job runs are
-  testWidgets('a decoy shows no tor bounces from before it', (t) async {
+  // the decoy keeps its own tor record, from when it opened
+  testWidgets('the decoy keeps its own tor record', (t) async {
     everydayRecord();
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('halo/platform'),

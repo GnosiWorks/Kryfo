@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the linked audit's lock findings (0.6.3 LINKED-AUDIT.md L1, L2, L3): two
-// calls at once, a write or a read that fails, a clock that steps
+// the linked lock under strain: two calls at once, a write or a read that
+// fails, a clock that steps
 import 'dart:convert';
 import 'dart:io';
 
@@ -24,16 +24,16 @@ void main() {
   );
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('linkaudit_lock');
+    dir = Directory.systemTemp.createTempSync('linked_lock');
     keys = {};
     now = 1_780_000_000_000;
   });
   tearDown(() => dir.deleteSync(recursive: true));
 
-  // L1: the unlock fires linkedUsed twice (inFront and revealed), and the
+  // the unlock fires linkedUsed twice (inFront and revealed), and the
   // start's _linkedCheck runs beside them: every one of them throws or
   // returns broken here, and each caller turns that into a wipe
-  test('L1 two checks at once neither throw nor read as broken', () async {
+  test('two checks at once neither throw nor read as broken', () async {
     final l = lock();
     await l.start();
     final got = await Future.wait([
@@ -44,7 +44,7 @@ void main() {
     expect(await l.check(), isNull);
   });
 
-  test('L1 a check beside a use neither throws nor reads as broken', () async {
+  test('a check beside a use neither throws nor reads as broken', () async {
     final l = lock();
     await l.start();
     final got = await Future.wait([
@@ -56,10 +56,10 @@ void main() {
     expect(await l.check(), isNull);
   });
 
-  // L2: a write that fails (disk full, a file another program holds) is not
+  // a write that fails (disk full, a file another program holds) is not
   // a lock state that does not read: nothing throws, nothing ends, and the
   // next check that can write does
-  test('L2 a write that fails is no end', () async {
+  test('a write that fails is no end', () async {
     final l = lock();
     await l.start();
     // the folder read only: every write fails, the read works
@@ -78,7 +78,7 @@ void main() {
     ]);
   });
 
-  test('L2 a read that throws is held, not an end', () async {
+  test('a read that throws is held, not an end', () async {
     var fail = false;
     final logged = <String>[];
     final l = LinkedLock(
@@ -102,7 +102,7 @@ void main() {
 
   // windows' store reads as empty, not as an error, while another program
   // holds its file: a key missing a moment beside the lock file ends nothing
-  test('L2 a key that reads as none a moment is no end', () async {
+  test('a key that reads as none a moment is no end', () async {
     var misses = 0;
     final l = LinkedLock(
       dir: () async => dir.path,
@@ -119,10 +119,10 @@ void main() {
     expect(await l.check(), LinkedEnd.broken);
   });
 
-  // L3: one start with the clock ahead (a dual boot reading local time as
+  // one start with the clock ahead (a dual boot reading local time as
   // utc, a bad rtc before the network time) and the network fix back ends
   // the device as "clock set back"
-  test('L3 one start with the clock an hour ahead, then the fix', () async {
+  test('one start with the clock an hour ahead, then the fix', () async {
     final l = lock();
     await l.start();
     final t0 = now;
@@ -136,7 +136,7 @@ void main() {
   // a start with the clock behind (a dead cmos battery, the other system of
   // a dual boot wrote the rtc), then the fix forward: no end, and the count
   // takes only the time that really passed
-  test('L3 a start with the clock behind, then the fix', () async {
+  test('a start with the clock behind, then the fix', () async {
     final t0 = now;
     await lock().start();
     now = t0 + 2 * _hour;
@@ -159,7 +159,7 @@ void main() {
 
   // the thief: offline, the clock set back at a restart to buy time. the
   // steady clock counts while it runs, so the 30 days still end
-  test('L3 a clock set back at a start buys no time', () async {
+  test('a clock set back at a start buys no time', () async {
     const day = Duration.millisecondsPerDay;
     var steady = 0;
     LinkedLock run() => LinkedLock(
@@ -184,7 +184,7 @@ void main() {
 
   // R10: a clock set back by days while it runs ends nothing either: the
   // steady clock counts on, so the 30 days still end on time
-  test('L3 a clock set back by days while it runs ends nothing', () async {
+  test('a clock set back by days while it runs ends nothing', () async {
     const day = Duration.millisecondsPerDay;
     var steady = 0;
     final l = LinkedLock(
@@ -215,7 +215,7 @@ void main() {
   // minute later, ends nothing (it was "clock" past one day); 20 hours the
   // same
   for (final ahead in [20 * _hour, 2 * Duration.millisecondsPerDay]) {
-    test('L3 a start ${ahead ~/ _hour} h ahead, then the fix', () async {
+    test('a start ${ahead ~/ _hour} h ahead, then the fix', () async {
       var steady = 0;
       LinkedLock run() => LinkedLock(
         dir: () async => dir.path,

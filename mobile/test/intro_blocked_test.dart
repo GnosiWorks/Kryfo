@@ -38,7 +38,7 @@ import 'mem_db.dart';
 const _v = 'plain-friend-here'; // a contact, who introduces
 const _k = 'blocked-once-before'; // blocked from a request
 const _n = 'someone-new-here'; // never seen
-const _h = 'hidden-wreck-tone'; // a hidden chat, who introduces
+const _h = 'silent-crane-bell'; // a hidden chat, who introduces
 const _d = 'deleted-chat-here'; // deleted here before
 const _f = 'fresh-face-here'; // met on a card in one test only
 

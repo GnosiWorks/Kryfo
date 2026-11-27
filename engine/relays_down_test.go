@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
-// the review's fixes for the deaf spell (REVIEW-UPDATER-TORBP-064.md t1,
-// t2, t5, t6)
+// the deaf spell: refusals that need time, the restart wish, relays down
+// while tor carries the rest
 
 import (
 	"errors"

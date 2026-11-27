@@ -38,7 +38,7 @@ import 'arrival_fakes.dart';
 
 const _f = 'plain-friend-here'; // a contact who added this phone back
 const _na = 'new-friend-here'; // added, not added back yet
-const _s = 'guitar-present-kid'; // a request
+const _s = 'violin-current-cat'; // a request
 const _b = 'blocked-one-here'; // blocked
 const _o = 'old-phone-here'; // a contact on a version without typing
 const _h = 'hidden-friend-here'; // a chat the vault holds

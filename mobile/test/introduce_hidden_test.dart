@@ -18,7 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'arrival_fakes.dart';
 
 const _x = 'plain-friend-here';
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

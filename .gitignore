@@ -58,3 +58,6 @@ Thumbs.db
 
 # mockup renders (KRYFO_MOCKS=1)
 mobile/test/mock/
+
+# store listings live outside the repo
+/zapstore.yaml

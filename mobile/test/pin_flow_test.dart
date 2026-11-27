@@ -687,7 +687,7 @@ void main() {
         await next();
         expect(find.text(l10n.flowVaultDone), findsOneWidget);
         expect(host.calls, ['createVault', 'hideChats', 'vaultSetupDone']);
-        expect(host.hidden.map((c) => c.id), ['hidden-wreck-tone']);
+        expect(host.hidden.map((c) => c.id), ['silent-crane-bell']);
         pages.add(seen);
         tables.add(lock.entries);
         await t.pumpWidget(const SizedBox());
@@ -723,7 +723,7 @@ void main() {
       await t.pumpAndSettle();
       expect(host.hidden.map((c) => c.id).toSet(), {
         'g2hidden0001',
-        'hidden-wreck-tone',
+        'silent-crane-bell',
       });
       expect(find.text(l10n.flowVaultBackupTitle), findsOneWidget);
       await press(t, find.text(l10n.flowVaultBackupNow));

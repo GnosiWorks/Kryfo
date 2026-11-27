@@ -32,7 +32,7 @@ void main() {
 
   test('the names offered fit the rule and are not the one typed', () {
     final r = Random(7);
-    for (final h in ['abc', 'mario', 'a_very_long_name_xx1']) {
+    for (final h in ['abc', 'jonas', 'a_very_long_name_xx1']) {
       for (var i = 0; i < 50; i++) {
         final c = handleCandidates(h, r);
         expect(c, isNotEmpty);
@@ -58,16 +58,16 @@ void main() {
     var frees = 0;
     handleCheckForTest = (h) async {
       asked.add(h);
-      if (h == 'mario') return 'taken';
+      if (h == 'jonas') return 'taken';
       // the first offered is taken too, the next is free
       return frees++ == 0 ? 'taken' : 'free';
     };
-    final ctrl = TextEditingController(text: 'mario');
+    final ctrl = TextEditingController(text: 'jonas');
     final c = HandleClaimer(ctrl);
-    c.onTyped('mario');
+    c.onTyped('jonas');
     await answered(t);
     expect(c.state, 'taken');
-    expect(asked.first, 'mario');
+    expect(asked.first, 'jonas');
     expect(asked, hasLength(3));
     expect(c.suggestion, asked.last);
     // a tap puts it in the field, and it is checked as typed
@@ -81,9 +81,9 @@ void main() {
 
   testWidgets('none offered when the registry cannot be reached', (t) async {
     handleCheckForTest = (h) async =>
-        h == 'mario' ? 'taken' : 'error: bad answer from the registry';
-    final c = HandleClaimer(TextEditingController(text: 'mario'));
-    c.onTyped('mario');
+        h == 'jonas' ? 'taken' : 'error: bad answer from the registry';
+    final c = HandleClaimer(TextEditingController(text: 'jonas'));
+    c.onTyped('jonas');
     await answered(t);
     expect(c.state, 'taken');
     expect(c.suggestion, isNull);
@@ -93,16 +93,16 @@ void main() {
   testWidgets('typed on meanwhile: nothing offered for the old name', (
     t,
   ) async {
-    final ctrl = TextEditingController(text: 'mario');
+    final ctrl = TextEditingController(text: 'jonas');
     late HandleClaimer c;
     handleCheckForTest = (h) async {
-      if (h == 'mario') return 'taken';
+      if (h == 'jonas') return 'taken';
       // the person types on while the registry is asked
       ctrl.text = 'marion';
       return 'free';
     };
     c = HandleClaimer(ctrl);
-    c.onTyped('mario');
+    c.onTyped('jonas');
     await answered(t);
     expect(c.suggestion, isNull);
     c.dispose();

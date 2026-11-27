@@ -1032,12 +1032,12 @@ void main() {
         devInboxForTest = true;
         await inbox('answered', 'open');
         await op('profile', null, {
-          'h': 'scare-raven-rare',
+          'h': 'brave-otter-mild',
           'dv': true,
           'oa': true,
         });
         expect(await app.answersViaPhone('answered'), isTrue);
-        await op('profile', null, {'h': 'scare-raven-rare', 'dv': true});
+        await op('profile', null, {'h': 'brave-otter-mild', 'dv': true});
         expect(await app.answersViaPhone('answered'), isFalse);
       },
       skip: skip,
@@ -1951,9 +1951,9 @@ void main() {
     test('the phone\'s profile says whether it takes pictures and files; '
         'one before it never does', () async {
       linkedRoleForTest = true;
-      await op('profile', null, {'h': 'scare-raven-rare', 'om': true});
+      await op('profile', null, {'h': 'brave-otter-mild', 'om': true});
       expect(app.phoneTakesMedia, isTrue);
-      await op('profile', null, {'h': 'scare-raven-rare'});
+      await op('profile', null, {'h': 'brave-otter-mild'});
       expect(app.phoneTakesMedia, isFalse);
     }, skip: skip);
 
@@ -1979,11 +1979,11 @@ void main() {
     test('the phone\'s profile says whether it passes on; a 0.6.1 phone '
         'never does', () async {
       linkedRoleForTest = true;
-      await op('profile', null, {'h': 'scare-raven-rare', 'po': true});
+      await op('profile', null, {'h': 'brave-otter-mild', 'po': true});
       expect(await app.passesOnHere(old), isTrue);
       expect(await app.passesOnHere('carol'), isFalse);
       expect(await app.passesOnHere('quiet'), isFalse);
-      await op('profile', null, {'h': 'scare-raven-rare'});
+      await op('profile', null, {'h': 'brave-otter-mild'});
       expect(await app.passesOnHere(old), isFalse);
     }, skip: skip);
   });

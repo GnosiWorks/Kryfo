@@ -131,7 +131,7 @@ void main() {
         'owl fli',
         'stor owl',
         'flint storm',
-        'CRY',
+        'OWL',
         '  storm-owl  ',
       ]) {
         expect(nameMatches(q, _plain), isTrue, reason: q);
@@ -147,7 +147,7 @@ void main() {
     test('misses what is not there', () {
       expect(nameMatches('storm-owl-flirt', _plain), isFalse);
       expect(nameMatches('day', _plain), isFalse);
-      expect(nameMatches('night zebra', _plain), isFalse);
+      expect(nameMatches('storm zebra', _plain), isFalse);
       expect(nameMatches('---', _plain), isFalse);
       // a word typed has to start one of the name's words
       expect(nameMatches('torm lint', _plain), isFalse);
@@ -186,9 +186,9 @@ void main() {
       for (final q in ['storm-owl-flint', 'storm owl flint', 'stormowl']) {
         await _type(t, q);
         expect(find.text(l10n.searchChats), findsOneWidget, reason: q);
-        expect(_title('night'), findsWidgets, reason: q);
+        expect(_title('storm'), findsWidgets, reason: q);
       }
-      await t.tap(_title('night').first);
+      await t.tap(_title('storm').first);
       await _opened(t);
       expect(find.text('chat $_plain'), findsOneWidget);
       await devClose(t);

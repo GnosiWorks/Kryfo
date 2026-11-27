@@ -348,7 +348,7 @@ void main() {
   ) async {
     final w = _World();
     await w.start(t);
-    const invite = 'kryfo://share?id=tourist-admit-sun&onion=x.onion';
+    const invite = 'kryfo://share?id=pilgrim-allow-sky&onion=x.onion';
     await w.own(t, invite);
     expect(find.byType(BottomSheet), findsNothing);
     expect(w.door.taken, [invite]);

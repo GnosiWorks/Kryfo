@@ -487,7 +487,7 @@ void main() {
     await t.tap(find.text(l10n.translateAction));
     await settle(t, 10);
     expect(rich('I am very happy'), findsOneWidget);
-    expect(rich('😗'), findsWidgets);
+    expect(rich('😊'), findsWidgets);
     expect(rich(l10n.translateFrom(l10n.translateLangZh)), findsOneWidget);
   }
 

@@ -695,10 +695,10 @@ void main() {
 
     test('the phone\'s profile says whether the inbox shows here', () async {
       linkedRoleForTest = true;
-      await op('profile', null, {'h': 'scare-raven-rare', 'dv': true});
+      await op('profile', null, {'h': 'brave-otter-mild', 'dv': true});
       expect(devInboxHere, isTrue);
       expect(app.devInbox, isTrue);
-      await op('profile', null, {'h': 'scare-raven-rare'});
+      await op('profile', null, {'h': 'brave-otter-mild'});
       expect(devInboxHere, isFalse);
     }, skip: skip);
 

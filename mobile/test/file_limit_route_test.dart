@@ -3,7 +3,7 @@
 // the route of the moment. 0.6.3 read a contact whose phone says 'fb' as
 // one before the files service while tor was asleep or still starting off
 // the private route, and refused a 30.9 mb video with "until everyone in
-// it updates Kryfo" (redmi, 2026-11-26). and the ask for a stale list
+// it updates Kryfo". and the ask for a stale list
 import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -60,7 +60,7 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({'send_mode': 'balanced'});
     final mem = MemDb(except: {'devchat'});
     // a 0.6.3 phone's list, as its frames carry it
-    await _contact(mem, _panda, 'fb,gs,pp,pq,sv,ty');
+    await _contact(mem, _them, 'fb,gs,pp,pq,sv,ty');
     // a phone from before the files service
     await _contact(mem, _older, 'gs,pp,ty');
     final db = _Db(mem);
@@ -75,10 +75,10 @@ void main() {
           appState.sendModeForTest = mode;
           // tor asleep or starting: the services lane is not up
           expect(appState.servicesReady, isFalse);
-          expect(await appState.fileLimitFor(_panda), 50 * mb);
+          expect(await appState.fileLimitFor(_them), 50 * mb);
           // the video that was refused goes
           expect(
-            fileFits((30.9 * mb).round(), await appState.fileLimitFor(_panda)),
+            fileFits((30.9 * mb).round(), await appState.fileLimitFor(_them)),
             isTrue,
           );
         },
@@ -154,13 +154,13 @@ void main() {
     test('once per contact every ten minutes', () {
       var now = DateTime(2026, 11, 26, 13, 34);
       final pace = CapsAskPacer(clock: () => now);
-      expect(pace.take(_panda), isTrue);
-      expect(pace.take(_panda), isFalse);
+      expect(pace.take(_them), isTrue);
+      expect(pace.take(_them), isFalse);
       expect(pace.take(_older), isTrue);
       now = now.add(const Duration(minutes: 9));
-      expect(pace.take(_panda), isFalse);
+      expect(pace.take(_them), isFalse);
       now = now.add(const Duration(minutes: 1));
-      expect(pace.take(_panda), isTrue);
+      expect(pace.take(_them), isTrue);
     });
 
     test(
@@ -168,7 +168,7 @@ void main() {
       () async {
         appState.sendModeForTest = 'balanced';
         expect(await appState.askCapsFor(_older, 10 * mb), isFalse);
-        expect(await appState.askCapsFor(_panda, 30 * mb), isFalse);
+        expect(await appState.askCapsFor(_them, 30 * mb), isFalse);
       },
     );
   });

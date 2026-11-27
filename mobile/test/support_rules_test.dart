@@ -43,7 +43,7 @@ import 'package:sqflite_sqlcipher/sqflite.dart'
 import 'mem_db.dart';
 
 const _me = 'marios-own-words';
-const _words = 'scare-raven-rare';
+const _words = 'brave-otter-mild';
 // people writing to him, and one of his own contacts
 const _s = 'slow-amber-fox';
 const _t = 'tall-quiet-pine';

@@ -39,7 +39,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'desktop/sealed_file_test.dart' show ToyCrypto;
 
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _v = 'visible-plain-row';
 const _m = 'member-only-one';
 const _r = 'request-from-afar';

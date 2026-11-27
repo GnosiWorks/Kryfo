@@ -95,6 +95,14 @@ func fuzzSeedsOfWrap(f *testing.F, honest nostr2.Event) {
 	f.Add(byte(1), []byte(`{"tags":[[[[[[]]]]]],"created_at":1e999,"kind":-1}`))
 	f.Add(byte(2), []byte(`{"kind":14,"content":"hi","tags":[["p"]],"created_at":-9}`))
 	f.Add(byte(2), []byte(`{"content":"𐏿\u0000","tags":null,"pubkey":"`+honest.PubKey+`"}`))
+	// runs of one byte on every layer
+	for _, b := range []byte{0, '\t', '\n', '\r', ' ', '=', 0x7f, 0xff} {
+		for layer := byte(0); layer < 3; layer++ {
+			for _, n := range []int{132, 200} {
+				f.Add(layer, bytes.Repeat([]byte{b}, n))
+			}
+		}
+	}
 }
 
 // a v4 chat's receive address and a linked device's opener address: a
@@ -257,9 +265,8 @@ func FuzzLinkEventOpen(f *testing.F) {
 	})
 }
 
-// line breaks alone, as long as a sealed message: every opener refuses
-// them, none falls over
-func TestLineBreaksAreNoWrap(t *testing.T) {
+// an odd wrap: every opener refuses it, none falls over
+func TestOddWrapIsRefused(t *testing.T) {
 	me, _ := xidFromPrivHex(strings.Repeat("11", 32))
 	peer, _ := xidFromPrivHex(strings.Repeat("22", 32))
 	p := phonePair(me, peer.pub, bytes.Repeat([]byte{5}, 32))
@@ -317,9 +324,8 @@ func sealOfJunk(t *testing.T, rcvPk, junk string) nostr2.Event {
 	return gw
 }
 
-// the same line breaks one layer down, in the seal: every opener refuses
-// them too
-func TestSealOfLineBreaksIsNoWrap(t *testing.T) {
+// the same one layer down, in the seal: every opener refuses it too
+func TestOddSealIsRefused(t *testing.T) {
 	me, _ := xidFromPrivHex(strings.Repeat("11", 32))
 	peer, _ := xidFromPrivHex(strings.Repeat("22", 32))
 	p := phonePair(me, peer.pub, bytes.Repeat([]byte{5}, 32))
@@ -345,7 +351,7 @@ func TestSealOfLineBreaksIsNoWrap(t *testing.T) {
 
 // a link event signed by the link's own key, so the opener gets as far as
 // its content
-func TestSignedLinkOfLineBreaksIsNoLink(t *testing.T) {
+func TestOddSignedLinkIsRefused(t *testing.T) {
 	var seed [32]byte
 	copy(seed[:], bytes.Repeat([]byte{6}, 32))
 	sk, pk, err := linkKeys(seed)

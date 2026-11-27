@@ -167,7 +167,7 @@ List<HideChoice> _chats() => [
     group: true,
     members: 3,
   ),
-  const HideChoice(id: 'hidden-wreck-tone', name: 'Hana'),
+  const HideChoice(id: 'silent-crane-bell', name: 'Hana'),
   const HideChoice(id: 'visible-plain-row', name: 'Vic'),
 ];
 

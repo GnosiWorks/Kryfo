@@ -47,7 +47,7 @@ const _a = 'admin-of-group'; // made the group
 const _v = 'plain-member-one'; // a member, not the admin
 const _x = 'contact-not-member'; // an accepted contact outside the group
 const _s = 'request-not-member'; // a request, never accepted
-const _h = 'hidden-wreck-tone'; // the hidden group's other member
+const _h = 'silent-crane-bell'; // the hidden group's other member
 const _g = 'grp000000001';
 const _g2 = 'g2hidden0001';
 

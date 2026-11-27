@@ -154,9 +154,8 @@ func nip17UnwrapAsStamped(me xid, peer [32]byte, gw nostr2.Event) (string, nostr
 
 var errNotSealed = errors.New("not a sealed message")
 
-// nip44.Decrypt on bytes from anyone. the library counts the text before
-// it decodes it, and base64 skips line breaks, so text of breaks alone
-// decodes to nothing it then indexes. every opener goes through here
+// nip44.Decrypt on bytes from anyone: what is not sealed text is refused
+// before the library sees it. every opener goes through here
 func nip44Open(ct string, k [32]byte) (string, error) {
 	if strings.ContainsAny(ct, "\r\n") {
 		return "", errNotSealed

@@ -174,17 +174,17 @@ void main() {
     () async {
       final shade = _start();
       shade.posted.addAll([
-        (7, 'tag-of-guitar', 'halo_messages_v2'),
-        (8, 'tag-of-guitar', 'halo_messages_v2'),
+        (7, 'tag-of-violin', 'halo_messages_v2'),
+        (8, 'tag-of-violin', 'halo_messages_v2'),
         (9, 'tag-of-amy', 'halo_messages_v2'),
       ]);
       final asked = <String>[];
       notifTagsOf = (chat) async {
         asked.add(chat);
-        return chat == 'guitar-present-kid' ? {'tag-of-guitar'} : const {};
+        return chat == 'violin-current-cat' ? {'tag-of-violin'} : const {};
       };
-      await clearNotificationsFor('guitar-present-kid');
-      expect(asked, ['guitar-present-kid']);
+      await clearNotificationsFor('violin-current-cat');
+      expect(asked, ['violin-current-cat']);
       expect(shade.up, [9]);
       // a chat with no tag anywhere takes nothing down
       await clearNotificationsFor('someone-else');

@@ -50,7 +50,7 @@ import 'mem_db.dart';
 import 'source_body.dart';
 
 const _dev = 'dev:m1';
-const _words = 'scare-raven-rare';
+const _words = 'brave-otter-mild';
 const _myWords = 'my-own-words';
 // the everyday store's registration id: past the range a new one is drawn
 // from, so the made name's can never be it by chance

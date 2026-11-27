@@ -21,7 +21,7 @@ const _dev = 'dev:m1';
 // the developer's pinned key
 final _m1 = DevKey(
   keyId: 'm1',
-  threeWords: 'scare-raven-rare',
+  threeWords: 'brave-otter-mild',
   xPub: '0f' * 32,
   bundle: 'bundle-m1',
   fc: '1e' * 32,
