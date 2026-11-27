@@ -22,6 +22,7 @@ import 'album_grid.dart' show albumFlight, albumHeroTag;
 import 'decode_px.dart';
 import 'halo_hero.dart';
 import 'motion.dart' show houseSpring, kHouseCurve, kText2, motionStill;
+import 'photo_zoom.dart';
 import 'sealed_picture.dart';
 import 'side_band.dart';
 import 'text_ground.dart';
@@ -582,8 +583,7 @@ class _PhotoPage extends StatefulWidget {
 
 class _PhotoPageState extends State<_PhotoPage>
     with SingleTickerProviderStateMixin {
-  final _zoom = TransformationController();
-  final _box = GlobalKey();
+  final _zoom = PhotoZoom();
   bool _zoomed = false;
   Offset? _tapAt;
   late final AnimationController _ease = AnimationController(
@@ -632,47 +632,29 @@ class _PhotoPageState extends State<_PhotoPage>
       _zoomTo(Matrix4.identity());
       return;
     }
-    final box = _box.currentContext?.findRenderObject() as RenderBox?;
     final at = _tapAt;
-    if (box == null || at == null) return;
-    final l = box.globalToLocal(at);
-    final p = _zoom.toScene(
-      Offset(l.dx.clamp(0.0, box.size.width), l.dy.clamp(0.0, box.size.height)),
-    );
-    const s = 2.5;
+    final m = at == null ? null : _zoom.around(at, 2.5);
+    if (m == null) return;
     HapticFeedback.selectionClick();
-    _zoomTo(
-      Matrix4.identity()
-        ..translateByDouble(-p.dx * (s - 1), -p.dy * (s - 1), 0, 1)
-        ..scaleByDouble(s, s, 1, 1),
-    );
+    _zoomTo(m);
   }
 
   @override
   Widget build(BuildContext context) {
     final px = screenPx(context, times: 2);
     final image = ResizeImage.resizeIfNeeded(px, null, pictureOf(widget.path));
-    final viewer = InteractiveViewer(
-      key: _box,
-      transformationController: _zoom,
-      minScale: 1,
-      maxScale: 4,
-      panEnabled: _zoomed,
-      onInteractionStart: (_) => _ease.stop(),
-      onInteractionEnd: (_) => _set(_zoom.value.getMaxScaleOnAxis() > 1.01),
-      child: Semantics(
-        image: true,
-        label: l10n.appPhoto,
-        // its blur, the photo fading up over it once decoded
-        child: SealedPicture(
-          path: widget.path,
-          image: image,
-          shaped: true,
-          decodeWidth: px,
-          fit: BoxFit.contain,
-          errorBuilder: (_, _, _) =>
-              Icon(Icons.image_not_supported_outlined, size: 28, color: kText2),
-        ),
+    final picture = Semantics(
+      image: true,
+      label: l10n.appPhoto,
+      // its blur, the photo fading up over it once decoded
+      child: SealedPicture(
+        path: widget.path,
+        image: image,
+        shaped: true,
+        decodeWidth: px,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) =>
+            Icon(Icons.image_not_supported_outlined, size: 28, color: kText2),
       ),
     );
     final hero = widget.hero;
@@ -682,17 +664,21 @@ class _PhotoPageState extends State<_PhotoPage>
       onTap: _zoomed ? () => _zoomTo(Matrix4.identity()) : widget.onTap,
       onDoubleTapDown: (d) => _tapAt = d.globalPosition,
       onDoubleTap: _doubleTap,
-      child: SafeArea(
-        child: Center(
-          child: hero == null
-              ? viewer
-              : HaloHero(
-                  tag: hero,
-                  flightShuttleBuilder: (_, a, _, _, _) =>
-                      albumFlight(a, widget.path, video: false, radius: 4),
-                  child: viewer,
-                ),
-        ),
+      // the zoom takes the whole page, the photo sits in the safe area
+      child: PhotoZoomFrame(
+        zoom: _zoom,
+        panEnabled: _zoomed,
+        onInteractionStart: (_) => _ease.stop(),
+        onInteractionEnd: (_) => _set(_zoom.value.getMaxScaleOnAxis() > 1.01),
+        frame: hero == null
+            ? null
+            : (photo) => HaloHero(
+                tag: hero,
+                flightShuttleBuilder: (_, a, _, _, _) =>
+                    albumFlight(a, widget.path, video: false, radius: 4),
+                child: photo,
+              ),
+        child: picture,
       ),
     );
   }
