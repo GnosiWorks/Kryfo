@@ -73,6 +73,10 @@ void main() {
         lang,
       );
       expect(t.takeException(), isNull);
+      // read and drawn, not a spinner or a failure
+      final st = t.state<TableViewerState>(find.byType(TableViewer));
+      expect(st.table?.rows.length, 30);
+      expect(find.textContaining('قهوة', findRichText: true), findsWidgets);
     });
 
     testWidgets('$lang: words at twice the size', (t) async {
@@ -90,6 +94,7 @@ void main() {
         lang,
       );
       expect(t.takeException(), isNull);
+      expect(find.byType(TextLinesView), findsOneWidget);
     });
 
     testWidgets('$lang: what kryfo can\'t stop at twice the size', (t) async {

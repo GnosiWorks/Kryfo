@@ -18,7 +18,7 @@ void main() {
 
   test('what reads as a number stays the same', () {
     List<bool> numeric(String col) => readCsv('a,b\n$col,x\n$col,y').numeric;
-    for (final v in ['1', '1,234.5', '-12%', '+3', '1 000', '.5', '"7"']) {
+    for (final v in ['1', '"1,234.5"', '-12%', '+3', '"1 000"', '.5', '"7"']) {
       expect(numeric(v).first, isTrue, reason: v);
     }
     for (final v in ['12a', '.', '%', '-', 'x1', '1%%', '--1']) {
