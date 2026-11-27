@@ -136,8 +136,6 @@
   "fmtLink",
   "fmtCodeLabel",
   "languageNameUr",
-  "photoQualityOriginal",
-  "photoQualityStandard",
   "findNameHint"
  ],
  "es": [
@@ -239,7 +237,6 @@
   "fmtSpoiler",
   "languageNameUr",
   "shareDeskTotal",
-  "photoQualityOriginal",
   "findNameHint"
  ],
  "fa": [
@@ -349,7 +346,6 @@
   "fmtCodeLabel",
   "languageNameBn",
   "shareDeskTotal",
-  "photoQualityStandard",
   "findNameHint"
  ],
  "hi": [
@@ -568,7 +564,6 @@
   "fmtSpoiler",
   "fmtLink",
   "languageNameUr",
-  "photoQualityStandard",
   "findNameHint"
  ],
  "ja": [
@@ -619,7 +614,6 @@
   "fmtSpoiler",
   "fmtLink",
   "languageNameUr",
-  "photoQualityStandard",
   "findNameHint"
  ],
  "pt": [
@@ -711,7 +705,6 @@
   "languageNameBn",
   "languageNameUr",
   "shareDeskTotal",
-  "photoQualityOriginal",
   "findNameHint"
  ],
  "ru": [

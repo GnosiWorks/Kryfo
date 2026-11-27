@@ -12902,40 +12902,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => '照片质量';
-
-  @override
-  String get photoQualityOriginal => '原图';
-
-  @override
-  String get photoQualityStandard => '标准';
-
-  @override
-  String get photoQualityLight => '轻量';
-
-  @override
-  String get photoQualityOriginalLine => '保留拍摄时的每个像素。位置和相机信息照样会被删除。';
-
-  @override
-  String get photoQualityStandardLine => '在任何屏幕上都清晰，发送也快。';
-
-  @override
-  String get photoQualityLightLine => '最小，适合慢速网络。';
-
-  @override
-  String get photoQualityHint => '用于你发送的照片';
-
-  @override
-  String get photoQualitySheetLine => '照片发送时的大小。每次发送时都可以另选。';
-
-  @override
   String photoQualityAbout(String size) {
     return '约 $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality，约 $size';
   }
 
   @override
@@ -13195,12 +13163,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cantStopOnSite => '在 kryfo.app 上阅读';
-
-  @override
-  String get videoQualityTitle => '视频质量';
-
-  @override
-  String get mediaQualityTitle => '照片和视频质量';
 
   @override
   String get trayVideoDeskLine => '从电脑发送时，视频保持原画质。';
@@ -26016,40 +25978,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get photoQualityTitle => '相片品質';
-
-  @override
-  String get photoQualityOriginal => '原圖';
-
-  @override
-  String get photoQualityStandard => '標準';
-
-  @override
-  String get photoQualityLight => '輕量';
-
-  @override
-  String get photoQualityOriginalLine => '保留拍攝時的每個像素。位置和相機資訊照樣會被刪除。';
-
-  @override
-  String get photoQualityStandardLine => '在任何螢幕上都清晰，傳送也快。';
-
-  @override
-  String get photoQualityLightLine => '最小，適合慢速網路。';
-
-  @override
-  String get photoQualityHint => '用於你傳送的相片';
-
-  @override
-  String get photoQualitySheetLine => '相片傳送時的大小。每次傳送時都可以另選。';
-
-  @override
   String photoQualityAbout(String size) {
     return '約 $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality，約 $size';
   }
 
   @override
@@ -26309,12 +26239,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cantStopOnSite => '在 kryfo.app 上閱讀';
-
-  @override
-  String get videoQualityTitle => '影片品質';
-
-  @override
-  String get mediaQualityTitle => '相片和影片品質';
 
   @override
   String get trayVideoDeskLine => '從電腦傳送時，影片保持原始畫質。';

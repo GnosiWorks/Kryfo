@@ -12902,40 +12902,8 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'Kualitas foto';
-
-  @override
-  String get photoQualityOriginal => 'Asli';
-
-  @override
-  String get photoQualityStandard => 'Standar';
-
-  @override
-  String get photoQualityLight => 'Ringan';
-
-  @override
-  String get photoQualityOriginalLine => 'Setiap piksel, seperti saat diambil. Lokasi dan detail kamera tetap dihapus.';
-
-  @override
-  String get photoQualityStandardLine => 'Tajam di layar apa pun dan cepat dikirim.';
-
-  @override
-  String get photoQualityLightLine => 'Paling kecil, untuk jaringan lambat.';
-
-  @override
-  String get photoQualityHint => 'Untuk foto yang kamu kirim';
-
-  @override
-  String get photoQualitySheetLine => 'Ukuran foto yang kamu kirim. Kamu bisa memilih yang lain setiap kali mengirim.';
-
-  @override
   String photoQualityAbout(String size) {
     return 'sekitar $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality, sekitar $size';
   }
 
   @override
@@ -13195,12 +13163,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'Baca di kryfo.app';
-
-  @override
-  String get videoQualityTitle => 'Kualitas video';
-
-  @override
-  String get mediaQualityTitle => 'Kualitas foto dan video';
 
   @override
   String get trayVideoDeskLine => 'Dari komputer, video dikirim dalam kualitas penuh.';

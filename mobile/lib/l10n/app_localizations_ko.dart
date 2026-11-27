@@ -12906,40 +12906,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => '사진 화질';
-
-  @override
-  String get photoQualityOriginal => '원본';
-
-  @override
-  String get photoQualityStandard => '표준';
-
-  @override
-  String get photoQualityLight => '가볍게';
-
-  @override
-  String get photoQualityOriginalLine => '찍은 그대로의 모든 픽셀이에요. 위치와 카메라 정보는 그래도 지워져요.';
-
-  @override
-  String get photoQualityStandardLine => '어떤 화면에서도 선명하고 빠르게 보내져요.';
-
-  @override
-  String get photoQualityLightLine => '가장 작아서 느린 네트워크에 좋아요.';
-
-  @override
-  String get photoQualityHint => '보내는 사진에 적용돼요';
-
-  @override
-  String get photoQualitySheetLine => '사진을 보낼 때의 크기예요. 보낼 때마다 다른 크기를 고를 수 있어요.';
-
-  @override
   String photoQualityAbout(String size) {
     return '약 $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality, 약 $size';
   }
 
   @override
@@ -13199,12 +13167,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app에서 읽기';
-
-  @override
-  String get videoQualityTitle => '동영상 화질';
-
-  @override
-  String get mediaQualityTitle => '사진 및 동영상 화질';
 
   @override
   String get trayVideoDeskLine => '컴퓨터에서는 동영상이 원본 화질로 전송됩니다.';

@@ -12959,40 +12959,8 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'کیفیت عکس';
-
-  @override
-  String get photoQualityOriginal => 'اصلی';
-
-  @override
-  String get photoQualityStandard => 'استاندارد';
-
-  @override
-  String get photoQualityLight => 'سبک';
-
-  @override
-  String get photoQualityOriginalLine => 'همهٔ پیکسل‌ها، همان‌طور که گرفته شده. موقعیت و جزئیات دوربین باز هم حذف می‌شوند.';
-
-  @override
-  String get photoQualityStandardLine => 'روی هر صفحه‌ای واضح و سریع برای ارسال.';
-
-  @override
-  String get photoQualityLightLine => 'کوچک‌ترین، برای شبکه‌های کند.';
-
-  @override
-  String get photoQualityHint => 'برای عکس‌هایی که می‌فرستید';
-
-  @override
-  String get photoQualitySheetLine => 'اندازه‌ای که عکس‌هایتان با آن فرستاده می‌شوند. هر بار که می‌فرستید می‌توانید اندازهٔ دیگری انتخاب کنید.';
-
-  @override
   String photoQualityAbout(String size) {
     return 'حدود $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality، حدود $size';
   }
 
   @override
@@ -13253,12 +13221,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'خواندن در kryfo.app';
-
-  @override
-  String get videoQualityTitle => 'کیفیت ویدیو';
-
-  @override
-  String get mediaQualityTitle => 'کیفیت عکس و ویدیو';
 
   @override
   String get trayVideoDeskLine => 'از رایانه، ویدیوها با کیفیت کامل می‌روند.';

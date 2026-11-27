@@ -13120,40 +13120,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'Качество фото';
-
-  @override
-  String get photoQualityOriginal => 'Оригинал';
-
-  @override
-  String get photoQualityStandard => 'Обычное';
-
-  @override
-  String get photoQualityLight => 'Лёгкое';
-
-  @override
-  String get photoQualityOriginalLine => 'Каждый пиксель, как снято. Место и данные камеры всё равно удаляются.';
-
-  @override
-  String get photoQualityStandardLine => 'Чёткое на любом экране и быстро отправляется.';
-
-  @override
-  String get photoQualityLightLine => 'Самое маленькое, для медленной сети.';
-
-  @override
-  String get photoQualityHint => 'Для фото, которые ты отправляешь';
-
-  @override
-  String get photoQualitySheetLine => 'Размер, в котором уходят твои фото. При каждой отправке можно выбрать другой.';
-
-  @override
   String photoQualityAbout(String size) {
     return 'около $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality, около $size';
   }
 
   @override
@@ -13419,12 +13387,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'Читать на kryfo.app';
-
-  @override
-  String get videoQualityTitle => 'Качество видео';
-
-  @override
-  String get mediaQualityTitle => 'Качество фото и видео';
 
   @override
   String get trayVideoDeskLine => 'С компьютера видео уходят в полном качестве.';

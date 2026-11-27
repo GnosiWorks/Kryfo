@@ -4,9 +4,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'home_screen.dart' show historyCopyPage;
-import '../photo_quality.dart';
-import '../widgets/photo_quality_pick.dart'
-    show photoQualityName, showPhotoQualitySheet;
 import '../main.dart'
     show
         appState,
@@ -480,7 +477,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   // null until read: a switch never opens on a default and slides
   bool? _disguise;
-  PhotoQuality? _photoQuality;
   bool? _acceptIntros;
   bool? _shieldOn;
   bool? _typingOn;
@@ -532,9 +528,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     hideNotifRevision.addListener(_readHidePreview);
     appState.loadDisguisePref().then((d) {
       if (mounted) setState(() => _disguise = d);
-    });
-    loadPhotoQuality().then((q) {
-      if (mounted) setState(() => _photoQuality = q);
     });
     loadAcceptIntros(session.container).then((v) {
       if (mounted) setState(() => _acceptIntros = v);
@@ -695,16 +688,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     hideNotifRevision.removeListener(_readHidePreview);
     deskSectionLeave(this);
     super.dispose();
-  }
-
-  Future<void> _pickPhotoQuality() async {
-    final now = _photoQuality;
-    if (now == null) return;
-    final q = await showPhotoQualitySheet(context, now);
-    if (q == null || q == now || !mounted) return;
-    HapticFeedback.selectionClick();
-    setState(() => _photoQuality = q);
-    await savePhotoQuality(q);
   }
 
   @override
@@ -1205,17 +1188,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () => Navigator.of(
                     context,
                   ).push(haloRoute(const AutoGetScreen())),
-                ),
-                HaloRow(
-                  key: const ValueKey('photo-quality'),
-                  icon: Icons.photo_size_select_large_rounded,
-                  label: l10n.photoQualityTitle,
-                  hint: l10n.photoQualityHint,
-                  value: _photoQuality == null
-                      ? null
-                      : photoQualityName(_photoQuality!),
-                  pending: _photoQuality == null,
-                  onTap: _photoQuality == null ? null : _pickPhotoQuality,
                 ),
               ],
             ),

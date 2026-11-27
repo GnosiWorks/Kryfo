@@ -12977,40 +12977,8 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'የፎቶ ጥራት';
-
-  @override
-  String get photoQualityOriginal => 'ኦሪጅናል';
-
-  @override
-  String get photoQualityStandard => 'መደበኛ';
-
-  @override
-  String get photoQualityLight => 'ቀላል';
-
-  @override
-  String get photoQualityOriginalLine => 'እያንዳንዱ ፒክሰል፣ እንደተነሳው። አካባቢና የካሜራ ዝርዝሮች አሁንም ይወገዳሉ።';
-
-  @override
-  String get photoQualityStandardLine => 'በማንኛውም ስክሪን ላይ ጥርት ያለና በፍጥነት የሚላክ።';
-
-  @override
-  String get photoQualityLightLine => 'በጣም ትንሹ፣ ለዝግተኛ አውታረ መረቦች።';
-
-  @override
-  String get photoQualityHint => 'ለሚልኳቸው ፎቶዎች';
-
-  @override
-  String get photoQualitySheetLine => 'ፎቶዎችዎ የሚላኩበት መጠን። በእያንዳንዱ ጊዜ ሲልኩ ሌላ መምረጥ ይችላሉ።';
-
-  @override
   String photoQualityAbout(String size) {
     return 'በግምት $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality፣ በግምት $size';
   }
 
   @override
@@ -13271,12 +13239,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'በkryfo.app ላይ ያንብቡ';
-
-  @override
-  String get videoQualityTitle => 'የቪዲዮ ጥራት';
-
-  @override
-  String get mediaQualityTitle => 'የፎቶ እና የቪዲዮ ጥራት';
 
   @override
   String get trayVideoDeskLine => 'ከኮምፒውተር ቪዲዮዎች በሙሉ ጥራት ይሄዳሉ።';

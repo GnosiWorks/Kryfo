@@ -16,8 +16,6 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/file_kind.dart' show sendLaneCleans;
 import 'package:kryfo/lock_guard.dart';
 import 'package:kryfo/main.dart';
-import 'package:kryfo/photo_quality.dart';
-import 'package:kryfo/photo_sizes.dart' show guessSizes;
 import 'package:kryfo/recent_files.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/transfers.dart' show torTimeLine;
@@ -193,90 +191,37 @@ void main() {
     expect(released, ['z.mp4', 'a.jpg']);
   });
 
-  group('photo quality', () {
-    setUp(() {
-      SharedPreferences.setMockInitialValues({});
-      sendSheetSizes = (photos) async => {
-        PhotoQuality.original: 4200000,
-        PhotoQuality.standard: 820000,
-        PhotoQuality.light: 310000,
-      };
-    });
-    tearDown(() => sendSheetSizes = guessSizes);
-
-    testWidgets('photos show the three sizes, about how big each is', (
-      t,
-    ) async {
-      final a = pick('a.jpg', SendTab.gallery, media: true);
-      await open(t, gallery: [a]);
-      await t.tap(find.text(l10n.sendSheetChoosePhotos));
-      await t.pumpAndSettle();
-      expect(find.text(l10n.photoQualityTitle), findsOneWidget);
-      for (final q in PhotoQuality.values) {
-        expect(find.byKey(ValueKey('quality-${q.name}')), findsOneWidget);
-      }
-      expect(
-        find.text(l10n.photoQualityAbout(humanFileSize(820000))),
-        findsOneWidget,
-      );
-      expect(
-        find.bySemanticsLabel(
-          l10n.photoQualitySizeA11y(
-            l10n.photoQualityStandard,
-            humanFileSize(820000),
-          ),
-        ),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('the setting is picked first, and a pick goes with the send', (
-      t,
-    ) async {
-      SharedPreferences.setMockInitialValues({kPhotoQualityKey: 'light'});
-      final a = pick('a.jpg', SendTab.gallery, media: true);
-      await open(t, gallery: [a]);
-      await t.tap(find.text(l10n.sendSheetChoosePhotos));
-      await t.pumpAndSettle();
-      expect(sheet(t).quality, PhotoQuality.light);
-      await t.ensureVisible(find.byKey(const ValueKey('quality-original')));
-      await t.tap(find.byKey(const ValueKey('quality-original')));
-      await t.pumpAndSettle();
-      await t.tap(find.text(l10n.sendSheetSend(1, '1')));
-      await t.pumpAndSettle();
-      expect(result!.quality, PhotoQuality.original);
-      // the setting stays as it was
-      expect(await loadPhotoQuality(), PhotoQuality.light);
-    });
-
-    testWidgets('no sizes for files, videos alone, or photos as files', (
-      t,
-    ) async {
-      final v = pick('z.mp4', SendTab.gallery, media: true);
-      final pv = SendPick(
-        path: v.path,
-        name: v.name,
-        size: v.size,
-        from: v.from,
-        media: true,
-        video: true,
-      );
-      final a = pick('a.jpg', SendTab.gallery, media: true);
-      await open(t, gallery: [pv, a]);
-      await t.tap(find.text(l10n.sendSheetChoosePhotos));
-      await t.pumpAndSettle();
-      expect(find.text(l10n.photoQualityTitle), findsOneWidget);
-      // the photo taken out: a video alone has no photo size
-      await t.tap(find.text('a'));
-      await t.pumpAndSettle();
-      expect(find.text(l10n.photoQualityTitle), findsNothing);
-      await t.tap(find.text('a'));
-      await t.pumpAndSettle();
-      await t.ensureVisible(find.text(l10n.sendSheetAsFile));
-      await t.tap(find.text(l10n.sendSheetAsFile));
-      await t.pumpAndSettle();
-      expect(find.text(l10n.photoQualityTitle), findsNothing);
-    });
+  testWidgets('one size for every photo and video: no choice to make', (
+    t,
+  ) async {
+    // a size kept by an earlier test build is not read
+    SharedPreferences.setMockInitialValues({'kryfo.photo.quality': 'original'});
+    final v = pick('z.mp4', SendTab.gallery, media: true);
+    final pv = SendPick(
+      path: v.path,
+      name: v.name,
+      size: v.size,
+      from: v.from,
+      media: true,
+      video: true,
+    );
+    final a = pick('a.jpg', SendTab.gallery, media: true);
+    await open(t, gallery: [pv, a]);
+    await t.tap(find.text(l10n.sendSheetChoosePhotos));
+    await t.pumpAndSettle();
+    expect(sheet(t).chosen, hasLength(2));
+    final pill = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('quality-'),
+    );
+    expect(pill, findsNothing);
+    for (final w in ['Original', 'Standard', 'Light']) {
+      expect(find.text(w), findsNothing);
+    }
+    await t.tap(find.text(l10n.sendSheetSend(2, '2')));
+    await t.pumpAndSettle();
+    expect(result!.media, hasLength(2));
   });
 
   group('the tray', () {

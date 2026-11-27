@@ -12906,40 +12906,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => '写真の画質';
-
-  @override
-  String get photoQualityOriginal => 'オリジナル';
-
-  @override
-  String get photoQualityStandard => '標準';
-
-  @override
-  String get photoQualityLight => '軽量';
-
-  @override
-  String get photoQualityOriginalLine => '撮ったままの全ピクセル。位置情報とカメラの情報はこれまでどおり削除されます。';
-
-  @override
-  String get photoQualityStandardLine => 'どの画面でもきれいで、すばやく送れます。';
-
-  @override
-  String get photoQualityLightLine => 'いちばん小さく、遅い回線向けです。';
-
-  @override
-  String get photoQualityHint => '送る写真に使われます';
-
-  @override
-  String get photoQualitySheetLine => '写真を送るときのサイズです。送るたびに別のサイズも選べます。';
-
-  @override
   String photoQualityAbout(String size) {
     return '約$size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality、約$size';
   }
 
   @override
@@ -13199,12 +13167,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app で読む';
-
-  @override
-  String get videoQualityTitle => '動画の画質';
-
-  @override
-  String get mediaQualityTitle => '写真と動画の画質';
 
   @override
   String get trayVideoDeskLine => 'パソコンからは動画を元の画質で送ります。';

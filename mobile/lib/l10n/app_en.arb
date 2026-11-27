@@ -17436,58 +17436,10 @@
       }
     }
   },
-  "photoQualityTitle": "Photo quality",
-  "@photoQualityTitle": {
-    "description": "settings row, sheet title and sending-sheet label: the size photos are sent at"
-  },
-  "photoQualityOriginal": "Original",
-  "@photoQualityOriginal": {
-    "description": "photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide"
-  },
-  "photoQualityStandard": "Standard",
-  "@photoQualityStandard": {
-    "description": "photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide"
-  },
-  "photoQualityLight": "Light",
-  "@photoQualityLight": {
-    "description": "photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide"
-  },
-  "photoQualityOriginalLine": "Every pixel, as taken. Location and camera details are still removed.",
-  "@photoQualityOriginalLine": {
-    "description": "under Original in the photo quality sheet"
-  },
-  "photoQualityStandardLine": "Sharp on any screen and quick to send.",
-  "@photoQualityStandardLine": {
-    "description": "under Standard in the photo quality sheet"
-  },
-  "photoQualityLightLine": "Smallest, for slow networks.",
-  "@photoQualityLightLine": {
-    "description": "under Light in the photo quality sheet"
-  },
-  "photoQualityHint": "For the photos you send",
-  "@photoQualityHint": {
-    "description": "hint under the Photo quality row in settings"
-  },
-  "photoQualitySheetLine": "The size your photos go at. You can pick another each time you send.",
-  "@photoQualitySheetLine": {
-    "description": "line under the title of the photo quality sheet in settings"
-  },
   "photoQualityAbout": "about {size}",
   "@photoQualityAbout": {
-    "description": "under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB",
+    "description": "in the sending sheet's tray, after the count: about how big the picks go when a video is made smaller. size is like 2.4 MB",
     "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "photoQualitySizeA11y": "{quality}, about {size}",
-  "@photoQualitySizeA11y": {
-    "description": "screen reader label of a photo quality pill: the quality name and about how big the photos are",
-    "placeholders": {
-      "quality": {
-        "type": "String"
-      },
       "size": {
         "type": "String"
       }
@@ -17872,14 +17824,6 @@
   "cantStopOnSite": "Read it on kryfo.app",
   "@cantStopOnSite": {
     "description": "screens/cant_stop_screen.dart: last line of the screen, opens kryfo.app/threat#cant-stop in the browser"
-  },
-  "videoQualityTitle": "Video quality",
-  "@videoQualityTitle": {
-    "description": "the size choice's title when only videos are picked"
-  },
-  "mediaQualityTitle": "Photo and video quality",
-  "@mediaQualityTitle": {
-    "description": "the size choice's title when photos and videos are picked"
   },
   "trayVideoDeskLine": "Videos go in full quality from a computer.",
   "@trayVideoDeskLine": {

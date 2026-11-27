@@ -12977,40 +12977,8 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'تصویر کا معیار';
-
-  @override
-  String get photoQualityOriginal => 'اصل';
-
-  @override
-  String get photoQualityStandard => 'معیاری';
-
-  @override
-  String get photoQualityLight => 'ہلکی';
-
-  @override
-  String get photoQualityOriginalLine => 'ہر پکسل، جیسے کھینچی گئی۔ مقام اور کیمرے کی تفصیلات پھر بھی ہٹا دی جاتی ہیں۔';
-
-  @override
-  String get photoQualityStandardLine => 'ہر اسکرین پر صاف اور بھیجنے میں تیز۔';
-
-  @override
-  String get photoQualityLightLine => 'سب سے چھوٹی، سست نیٹ ورک کے لیے۔';
-
-  @override
-  String get photoQualityHint => 'آپ کی بھیجی گئی تصاویر کے لیے';
-
-  @override
-  String get photoQualitySheetLine => 'جس سائز میں آپ کی تصاویر جاتی ہیں۔ ہر بار بھیجتے وقت آپ کوئی اور چن سکتے ہیں۔';
-
-  @override
   String photoQualityAbout(String size) {
     return 'تقریباً $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality، تقریباً $size';
   }
 
   @override
@@ -13271,12 +13239,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app پر پڑھیں';
-
-  @override
-  String get videoQualityTitle => 'ویڈیو کا معیار';
-
-  @override
-  String get mediaQualityTitle => 'تصویر اور ویڈیو کا معیار';
 
   @override
   String get trayVideoDeskLine => 'کمپیوٹر سے ویڈیوز پورے معیار میں جاتی ہیں۔';
