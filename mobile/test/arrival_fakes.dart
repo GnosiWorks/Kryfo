@@ -13,6 +13,7 @@ import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/group_media_send.dart' show groupOwedGap;
 import 'package:kryfo/group_shots.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead, readHandle;
 import 'package:kryfo/first_contact.dart' show firstKeepFits, firstRetryGap;
 import 'package:kryfo/main.dart'
     show
@@ -160,22 +161,20 @@ class ArrivalSeal implements VaultSeal {
 }
 
 class ArrivalIo implements AppIo {
-  // what the registry answers a stranger's @name hint with, by id, and
-  // each one asked
-  final handleAnswers = <String, String?>{};
-  final handleAsks = <(String, String)>[];
-  // ids whose read does not reach the registry, and a read held open
-  final handleUnreached = <String>{};
+  // what the registry answers a stranger's @name hint with, by hint (a
+  // registry json, as the registry would send it), and each one asked
+  final handleAnswers = <String, String>{};
+  final handleAsks = <String>[];
+  // a read held open
   Completer<void>? handleHold;
   @override
-  Future<({String? handle, bool settled})> requestHandle(
-    String id,
+  Future<({HandleRead read, String? invite})> requestRegistry(
     String hint,
   ) async {
-    handleAsks.add((id, hint));
+    handleAsks.add(hint);
     await handleHold?.future;
-    if (handleUnreached.contains(id)) return (handle: null, settled: false);
-    return (handle: handleAnswers[id], settled: true);
+    final body = handleAnswers[hint];
+    return readHandle(hint, (_) async => body ?? 'error: status 404');
   }
 
   // each request named in the shade after it rang
@@ -640,6 +639,28 @@ class ArrivalRows implements HaloDb {
     person(haloId, accepted: 0, onion: onion, xpub: xpub, backPaired: 0);
     people[haloId]!['name_check'] = 3;
   }
+
+  @override
+  Future<bool> setRequestHandle(
+    String haloId,
+    String handle,
+    String xpub,
+  ) async {
+    _hit('setRequestHandle', haloId, null);
+    final p = people[haloId];
+    if (p == null ||
+        p['xpub'] != xpub ||
+        p['handle'] != null ||
+        p['accepted'] != 0) {
+      return false;
+    }
+    p['handle'] = handle;
+    return true;
+  }
+
+  @override
+  Future<void> setHintOff(String haloId) async =>
+      people[haloId]?['hint_off'] = 1;
 
   @override
   Future<void> setContactHandle(String haloId, String? handle) async {

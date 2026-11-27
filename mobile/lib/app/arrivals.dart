@@ -233,17 +233,16 @@ class AppIo {
     return true;
   }
 
-  // what this process showed for a chat leaves the shade
-  // a stranger's @name hint, checked at the registry (requestHandleOf)
-  Future<({String? handle, bool settled})> requestHandle(
-    String id,
-    String hint,
-  ) => requestHandleOf(id, hint);
+  // a stranger's @name hint, one read at the registry
+  // (requestRegistryRead). the app binds what it gives to the key
+  Future<RegistryAnswer> requestRegistry(String hint) =>
+      requestRegistryRead(hint);
 
   // a request up in the shade, named once its @name checked out
   Future<void> retitleRequest(String payload, String title, String body) =>
       retitleRequestFold(payload, title, body);
 
+  // what this process showed for a chat leaves the shade
   Future<void> unnotify(String payload) {
     deskCatchUp.read(payload);
     return clearNotificationsFor(payload);

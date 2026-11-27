@@ -9,6 +9,7 @@ import 'package:flutter/material.dart' show Locale;
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead;
 import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/devchat/dev_chat.dart' show devModeOf;
@@ -275,10 +276,9 @@ class _Phone extends HaloDb {
 // signal and the engine as the receive side reaches them
 class _Io implements AppIo {
   @override
-  Future<({String? handle, bool settled})> requestHandle(
-    String id,
+  Future<({HandleRead read, String? invite})> requestRegistry(
     String hint,
-  ) async => (handle: null, settled: true);
+  ) async => (read: HandleRead.nobody, invite: null);
 
   @override
   Future<void> retitleRequest(
