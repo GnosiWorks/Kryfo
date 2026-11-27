@@ -35,16 +35,27 @@ Future<void> saveCoverOn(bool on) async {
 /// told to the engine. the everyday cover runs on whichever is open
 const kCoverDecoyKey = 'kryfo.cover.decoy';
 
+// the decoy's switch as last read or saved this run, so its row draws it
+// at once. read again at each decoy unlock, dropped at the everyday one
+final _coverDecoyMem = <String, bool>{};
+
 Future<bool> loadCoverDecoyOn(HaloContainer c) async {
+  var on = true;
   try {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(c.key(kCoverDecoyKey)) ?? true;
-  } catch (_) {
-    return true;
-  }
+    on = prefs.getBool(c.key(kCoverDecoyKey)) ?? true;
+  } catch (_) {}
+  _coverDecoyMem[c.key(kCoverDecoyKey)] = on;
+  return on;
 }
 
+/// the decoy's switch without a wait, null when not read this run
+bool? coverDecoyOnNow(HaloContainer c) => _coverDecoyMem[c.key(kCoverDecoyKey)];
+
+void coverDecoyForget() => _coverDecoyMem.clear();
+
 Future<void> saveCoverDecoyOn(HaloContainer c, bool on) async {
+  _coverDecoyMem[c.key(kCoverDecoyKey)] = on;
   final prefs = await SharedPreferences.getInstance();
   await prefs.setBool(c.key(kCoverDecoyKey), on);
 }

@@ -28,7 +28,8 @@ import '../link_view.dart';
 import '../lock_state.dart';
 import '../intro_prefs.dart';
 import '../scam_prefs.dart';
-import '../cover_traffic.dart' show loadCoverDecoyOn, saveCoverDecoyOn;
+import '../cover_traffic.dart'
+    show coverDecoyOnNow, loadCoverDecoyOn, saveCoverDecoyOn;
 import '../typing.dart' show loadTypingOn;
 import '../gifs/gif_opt_in.dart' show showGifOptInSheet;
 import '../gifs/gif_source.dart' show loadGifSearchOn, saveGifSearchOn;
@@ -563,8 +564,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (!linkedRole) _readLastBackup();
   }
 
-  // the decoy's cover switch, on until it is read
-  bool _coverDecoyOn = true;
+  // the decoy's cover switch, as its unlock read it, on until then
+  late bool _coverDecoyOn = coverDecoyOnNow(session.container) ?? true;
 
   // the devices row's value, from where the devices page reads
   OwnDevices? _devices;

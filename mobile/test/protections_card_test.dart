@@ -10,7 +10,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show kRestorablePrefs;
 import 'package:kryfo/container.dart';
-import 'package:kryfo/cover_traffic.dart' show kCoverOnKey;
+import 'package:kryfo/cover_traffic.dart' show kCoverOnKey, loadCoverDecoyOn;
 import 'package:kryfo/delivery_mode.dart';
 import 'package:kryfo/main.dart'
     show
@@ -371,6 +371,23 @@ void main() {
           await _settle(t);
           expect(_read(t, 'Light cover traffic'), (true, l10n.settingsPaused));
           expect(t.takeException(), isNull);
+          await devClose(t);
+        });
+
+        testWidgets('a decoy\'s switch saved off reads off from the first '
+            'frame', (t) async {
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': false},
+          );
+          await _coverWorld(t);
+          // as the decoy's unlock reads it
+          await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
           await devClose(t);
         });
 
