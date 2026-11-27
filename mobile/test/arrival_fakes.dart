@@ -650,6 +650,7 @@ class ArrivalRows implements HaloDb {
   Future<void> deleteConversation(String haloId) async {
     _hit('deleteConversation', haloId, null);
     _park(haloId);
+    people[haloId]?['req_recv'] = 0;
     people[haloId]?.remove('nickname');
   }
 
@@ -1017,6 +1018,15 @@ class ArrivalRows implements HaloDb {
     if (cap != null && had >= cap) return false;
     p['req_recv'] = had + 1;
     return true;
+  }
+
+  @override
+  Future<void> giveRequestSlot(String peerId) async {
+    _hit('giveRequestSlot', peerId, null);
+    final p = people[peerId];
+    if (p == null || p['accepted'] == 1) return;
+    final had = (p['req_recv'] as int?) ?? 0;
+    if (had > _ins(peerId)) p['req_recv'] = had - 1;
   }
 
   @override

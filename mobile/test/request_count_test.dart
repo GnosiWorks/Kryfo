@@ -242,6 +242,30 @@ void main() {
     expect(await db.takeRequestSlot(_stranger, cap: 2), isTrue);
   });
 
+  test('a request\'s chat deleted here lets them ask again, as a decline '
+      'does', () async {
+    if (skip()) return;
+    final db = await make();
+    await takeTwo(db);
+    await db.deleteConversation(_stranger);
+    expect(await db.requestsFrom(_stranger), 0);
+    expect(await db.takeRequestSlot(_stranger, cap: 2), isTrue);
+  });
+
+  test(
+    'a save that failed gives its slot back, never below the rows',
+    () async {
+      if (skip()) return;
+      final db = await make();
+      await takeTwo(db);
+      expect(await db.takeRequestSlot(_stranger, cap: 3), isTrue);
+      await db.giveRequestSlot(_stranger);
+      expect(await recvCol(db, _stranger), 2);
+      await db.giveRequestSlot(_stranger);
+      expect(await recvCol(db, _stranger), 2);
+    },
+  );
+
   test('an introduced sender is counted with no cap', () async {
     if (skip()) return;
     final db = await make();

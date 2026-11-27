@@ -495,6 +495,9 @@ mixin _ContactRows {
           'accepted': 0,
           'archived': 1,
           'unread': 0,
+          // turned away here: they may ask again, with two. ours to them
+          // (req_sent) stays
+          'req_recv': 0,
           'nickname': null,
           'handle': null,
           'note': null,
@@ -788,6 +791,35 @@ mixin _ContactRows {
       );
       return true;
     });
+  }
+
+  // the slot of one whose save failed, back: it never became a message.
+  // only while they are still not taken in, never below the rows there are
+  Future<void> giveRequestSlot(String peerId) async {
+    final db = await open();
+    try {
+      await db.transaction((t) async {
+        final row = await t.query(
+          'contacts',
+          columns: ['accepted', 'req_recv'],
+          where: 'halo_id = ?',
+          whereArgs: [peerId],
+          limit: 1,
+        );
+        if (row.isEmpty || row.first['accepted'] == 1) return;
+        final had = (row.first['req_recv'] as int?) ?? 0;
+        final rows = await _rowCount(t, peerId, 'in');
+        if (had <= rows) return;
+        await t.update(
+          'contacts',
+          {'req_recv': had - 1},
+          where: 'halo_id = ?',
+          whereArgs: [peerId],
+        );
+      });
+    } catch (e) {
+      dlog('request count: slot not given back (${e.runtimeType})');
+    }
   }
 
   /// their @name as the registry answered it for this very key, or null

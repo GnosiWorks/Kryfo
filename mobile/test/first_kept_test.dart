@@ -814,7 +814,8 @@ void main() {
       expect(rowsOf(s.id), [_said]);
       live.people[s.id]!
         ..['archived'] = 1
-        ..['accepted'] = 0;
+        ..['accepted'] = 0
+        ..['req_recv'] = 0;
       live.msgs.removeWhere((m) => m['peer_id'] == s.id);
       live.gone.add((s.id, '$id-1'));
       return s;

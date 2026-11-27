@@ -1586,49 +1586,58 @@ extension AppStateArrivals on AppState {
       throw _HeldIn(db);
     }
     // past the gates: what it says of their phone is kept on their own row
-    await _takeOpus(senderHaloId, env, db);
-    await db.saveMessage(
-      senderHaloId,
-      'in',
-      text,
-      album: album,
-      spoiler: env.spoiler,
-      burnSecs: albumGone || !waits ? null : burnSecs,
-      burnAt: albumGone ? DateTime.now().millisecondsSinceEpoch : burnAt,
-      msgUid: env.msgUid,
-      replyTo: env.replyTo,
-      groupId: env.groupId,
-      voiceDisguised: env.voiceDisguised,
-      mediaPath: mediaPath,
-      filePath: filePath,
-      fileName: fileName,
-      // a preview the sender fetched over tor, title and url only. kept from
-      // someone accepted or a member of a group you chose to be in; a
-      // stranger's title is text they control and stays plain. a room's
-      // frames never reach this path.
-      preview: shippedPreview(env.preview, accepted: isGroup || senderAccepted),
-      secure: env.secure,
-      // a poll lives in a group or a room; in a 1:1 it is just its question.
-      // never closed on arrival, whatever the frame says: only a close from
-      // its creator does that
-      poll: isGroup ? _arrivingPoll(env.poll) : null,
-      sticker: sticker?.value,
-      // a timed copy from before a restore keeps its earlier start, which
-      // its wait to be read counts from
-      sentAt: came < (arrivedAt ?? now) ? came : arrivedAt,
-      writtenAt: writtenAt,
-      // his phone: a contact who wrote through the developer chat keeps
-      // their chat, and the message says how it came
-      viaDev:
-          (_devIdentity || devInboxHere) &&
-          to == RouteTo.everyday &&
-          viaDevChat(
-            env,
-            sender: senderHaloId,
-            filed: support.on,
-            accepted: senderAccepted,
-          ),
-    );
+    // a save that fails is no message: its slot goes back for the retry
+    try {
+      await _takeOpus(senderHaloId, env, db);
+      await db.saveMessage(
+        senderHaloId,
+        'in',
+        text,
+        album: album,
+        spoiler: env.spoiler,
+        burnSecs: albumGone || !waits ? null : burnSecs,
+        burnAt: albumGone ? DateTime.now().millisecondsSinceEpoch : burnAt,
+        msgUid: env.msgUid,
+        replyTo: env.replyTo,
+        groupId: env.groupId,
+        voiceDisguised: env.voiceDisguised,
+        mediaPath: mediaPath,
+        filePath: filePath,
+        fileName: fileName,
+        // a preview the sender fetched over tor, title and url only. kept from
+        // someone accepted or a member of a group you chose to be in; a
+        // stranger's title is text they control and stays plain. a room's
+        // frames never reach this path.
+        preview: shippedPreview(
+          env.preview,
+          accepted: isGroup || senderAccepted,
+        ),
+        secure: env.secure,
+        // a poll lives in a group or a room; in a 1:1 it is just its question.
+        // never closed on arrival, whatever the frame says: only a close from
+        // its creator does that
+        poll: isGroup ? _arrivingPoll(env.poll) : null,
+        sticker: sticker?.value,
+        // a timed copy from before a restore keeps its earlier start, which
+        // its wait to be read counts from
+        sentAt: came < (arrivedAt ?? now) ? came : arrivedAt,
+        writtenAt: writtenAt,
+        // his phone: a contact who wrote through the developer chat keeps
+        // their chat, and the message says how it came
+        viaDev:
+            (_devIdentity || devInboxHere) &&
+            to == RouteTo.everyday &&
+            viaDevChat(
+              env,
+              sender: senderHaloId,
+              filed: support.on,
+              accepted: senderAccepted,
+            ),
+      );
+    } catch (_) {
+      if (stranger) await db.giveRequestSlot(senderHaloId);
+      rethrow;
+    }
     // its formatting, when it came with some and its words are as sent
     if (sticker == null && text == env.message) {
       await keepArrivedFormat(
