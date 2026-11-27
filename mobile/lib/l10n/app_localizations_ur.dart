@@ -12117,6 +12117,15 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pickNotOnPhone => 'کوئی تصویر نہیں آئی۔ اگر یہ صرف کلاؤڈ میں ہے تو پہلے اسے Google Photos میں کھولیں۔';
 
   @override
+  String get settingsBlockAi => 'AI اور اسکرین شاٹ روکیں';
+
+  @override
+  String get settingsBlockAiLine => 'اسکرین شاٹ روکتا ہے، اور Gemini اور دوسرے اسسٹنٹس کو Kryfo پڑھنے سے روکتا ہے۔';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Kryfo کی ونڈو کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور اسے Windows Recall سے باہر رکھتا ہے۔';
+
+  @override
   String get shareOfflineRow => 'Kryfo آف لائن شیئر کریں';
 
   @override

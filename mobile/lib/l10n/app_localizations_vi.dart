@@ -12046,6 +12046,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pickNotOnPhone => 'Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước.';
 
   @override
+  String get settingsBlockAi => 'Chặn AI và chụp màn hình';
+
+  @override
+  String get settingsBlockAiLine => 'Chặn chụp màn hình, và ngăn Gemini cùng các trợ lý khác đọc Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Chặn chụp và quay màn hình cửa sổ Kryfo, và giữ nó ngoài Windows Recall.';
+
+  @override
   String get shareOfflineRow => 'Chia sẻ Kryfo ngoại tuyến';
 
   @override

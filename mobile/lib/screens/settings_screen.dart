@@ -20,6 +20,7 @@ import '../main.dart'
         AppStateBridges,
         AppStateSession,
         AppStateDevchat,
+        AppStateScreen,
         LinkViewBuilder,
         linkedRole,
         linkedWipeHere,
@@ -60,7 +61,13 @@ import 'package:url_launcher/url_launcher.dart';
 import '../notifications.dart';
 import '../delivery_mode.dart';
 import '../desktop/desktop_mode.dart'
-    show ComputerLockView, ComputerSeal, computerLock, desktopRun, onDesktop;
+    show
+        ComputerLockView,
+        ComputerSeal,
+        blockAiHere,
+        computerLock,
+        desktopRun,
+        onDesktop;
 import '../last_backup.dart' show backupFresh, backupWhen, loadLastBackup;
 import 'notifications_screen.dart';
 import 'cant_stop_screen.dart';
@@ -152,6 +159,10 @@ class ProtectionLine extends StatefulWidget {
   final Object? stateKey;
   // a line that leads somewhere: the whole line is the button
   final VoidCallback? onTap;
+  // what the line does, under its label
+  final String? note;
+  // a line that is its own switch: a tap turns it, nothing opens
+  final bool toggle;
   const ProtectionLine(
     this.label,
     this.on,
@@ -159,6 +170,8 @@ class ProtectionLine extends StatefulWidget {
     this.stateKey,
     super.key,
     this.onTap,
+    this.note,
+    this.toggle = false,
   });
   @override
   State<ProtectionLine> createState() => _ProtectionLineState();
@@ -201,6 +214,7 @@ class _ProtectionLineState extends State<ProtectionLine>
   @override
   Widget build(BuildContext context) {
     final on = widget.on;
+    final note = widget.note;
     final still = MediaQuery.disableAnimationsOf(context);
     return AnimatedBuilder(
       animation: _wash,
@@ -223,16 +237,23 @@ class _ProtectionLineState extends State<ProtectionLine>
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
             child: Row(
+              // with a note the mark and the state stay by the label
+              crossAxisAlignment: note == null
+                  ? CrossAxisAlignment.center
+                  : CrossAxisAlignment.start,
               children: [
-                AnimatedBuilder(
-                  animation: _mark,
-                  builder: (_, _) => CustomPaint(
-                    size: const Size.square(18),
-                    painter: _MarkPainter(
-                      _mark.value,
-                      HaloColors.amber,
-                      HaloColors.text3,
-                      HaloColors.onAmber,
+                Padding(
+                  padding: EdgeInsets.only(top: note == null ? 0 : 1),
+                  child: AnimatedBuilder(
+                    animation: _mark,
+                    builder: (_, _) => CustomPaint(
+                      size: const Size.square(18),
+                      painter: _MarkPainter(
+                        _mark.value,
+                        HaloColors.amber,
+                        HaloColors.text3,
+                        HaloColors.onAmber,
+                      ),
                     ),
                   ),
                 ),
@@ -240,10 +261,34 @@ class _ProtectionLineState extends State<ProtectionLine>
                 // the label wraps and the state keeps its place: in a long
                 // language at a big font size the two do not fit one line
                 Expanded(
-                  child: Text(
-                    widget.label,
-                    style: HaloType.sans(size: 13, color: HaloColors.text),
-                  ),
+                  child: note == null
+                      ? Text(
+                          widget.label,
+                          style: HaloType.sans(
+                            size: 13,
+                            color: HaloColors.text,
+                          ),
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.label,
+                              style: HaloType.sans(
+                                size: 13,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              note,
+                              style: HaloType.sans(
+                                size: 12,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                          ],
+                        ),
                 ),
                 const SizedBox(width: 8),
                 // a long state wraps at its end rather than running off it
@@ -278,7 +323,7 @@ class _ProtectionLineState extends State<ProtectionLine>
                     ),
                   ),
                 ),
-                if (widget.onTap != null) ...[
+                if (widget.onTap != null && !widget.toggle) ...[
                   const SizedBox(width: 2),
                   Icon(
                     Directionality.of(context) == TextDirection.rtl
@@ -299,6 +344,12 @@ class _ProtectionLineState extends State<ProtectionLine>
   Widget _tappable(Widget child) {
     final tap = widget.onTap;
     if (tap == null) return child;
+    if (widget.toggle) {
+      return Semantics(
+        toggled: widget.on,
+        child: PressScale(scale: 0.98, onTap: tap, child: child),
+      );
+    }
     return Semantics(
       button: true,
       child: PressScale(scale: 0.98, onTap: tap, child: child),
@@ -663,6 +714,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  // the app-wide block: on at once, kept in the secure store
+  bool _blockAiTurning = false;
+  Future<void> _toggleBlockAi() async {
+    if (_blockAiTurning) return;
+    _blockAiTurning = true;
+    HapticFeedback.selectionClick();
+    try {
+      await appState.setBlockAi(!appState.blockAiOn);
+    } finally {
+      _blockAiTurning = false;
+    }
+  }
+
   // how messages arrive, how they sound and what they show: one screen
   Future<void> _openNotifications() async {
     await Navigator.of(context).push(haloRoute(const NotificationsScreen()));
@@ -814,6 +878,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             _backupRead ? backupWhen(_lastBackup) : '',
                             key: const ValueKey('backupLine'),
                             onTap: _openBackup,
+                          ),
+                        // phones and windows: linux cannot keep its window
+                        // from screenshots
+                        if (blockAiHere)
+                          ListenableBuilder(
+                            listenable: appState,
+                            builder: (_, _) {
+                              final block = appState.blockAiOn;
+                              return ProtectionLine(
+                                l10n.settingsBlockAi,
+                                block,
+                                block ? l10n.settingsOn : l10n.settingsOff,
+                                note: onDesktop
+                                    ? l10n.settingsBlockAiLineDesk
+                                    : l10n.settingsBlockAiLine,
+                                toggle: true,
+                                key: const ValueKey('blockAiLine'),
+                                onTap: _toggleBlockAi,
+                              );
+                            },
                           ),
                         // only when android is blocking them: a line that says
                         // so outlives the home banner, which can be dismissed

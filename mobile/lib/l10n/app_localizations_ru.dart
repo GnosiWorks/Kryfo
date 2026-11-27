@@ -12260,6 +12260,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pickNotOnPhone => 'Фото не пришло. Если оно только в облаке, сначала открой его в Google Фото.';
 
   @override
+  String get settingsBlockAi => 'Запретить ИИ и скриншоты';
+
+  @override
+  String get settingsBlockAiLine => 'Запрещает скриншоты и не даёт Gemini и другим ассистентам читать Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Запрещает скриншоты и запись экрана окна Kryfo и не пускает его в Windows Recall.';
+
+  @override
   String get shareOfflineRow => 'Поделиться Kryfo без интернета';
 
   @override

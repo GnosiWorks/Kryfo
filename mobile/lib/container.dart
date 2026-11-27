@@ -678,6 +678,9 @@ const deviceKeys = {
   'send_mode',
   'route_merge_note',
   'block_screenshots',
+  // the app-wide screenshot and assistant block, one for the phone so a
+  // decoy shows the same (state_screen.dart)
+  'kryfo.blockai.on',
   'theme_light',
   'theme_accent',
   'wide_list_width',

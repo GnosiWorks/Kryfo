@@ -12099,6 +12099,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pickNotOnPhone => 'هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید.';
 
   @override
+  String get settingsBlockAi => 'جلوگیری از هوش مصنوعی و اسکرین‌شات';
+
+  @override
+  String get settingsBlockAiLine => 'جلوی اسکرین‌شات را می‌گیرد و نمی‌گذارد Gemini و دستیارهای دیگر Kryfo را بخوانند.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'جلوی اسکرین‌شات و ضبط صفحه از پنجره‌ی Kryfo را می‌گیرد و آن را از Windows Recall دور نگه می‌دارد.';
+
+  @override
   String get shareOfflineRow => 'هم‌رسانی Kryfo بدون اینترنت';
 
   @override

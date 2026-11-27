@@ -12050,6 +12050,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pickNotOnPhone => '写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。';
 
   @override
+  String get settingsBlockAi => 'AIとスクリーンショットをブロック';
+
+  @override
+  String get settingsBlockAiLine => 'スクリーンショットをブロックし、Geminiやその他のアシスタントがKryfoを読み取れないようにします。';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Kryfoのウィンドウのスクリーンショットと画面録画をブロックし、Windows Recallに記録されないようにします。';
+
+  @override
   String get shareOfflineRow => 'Kryfoをオフラインで共有';
 
   @override

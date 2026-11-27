@@ -12117,6 +12117,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pickNotOnPhone => 'ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።';
 
   @override
+  String get settingsBlockAi => 'AIን እና ስክሪንሾቶችን አግድ';
+
+  @override
+  String get settingsBlockAiLine => 'ስክሪንሾቶችን ያግዳል፣ Gemini እና ሌሎች ረዳቶችም Kryfoን እንዳያነቡ ያደርጋል።';
+
+  @override
+  String get settingsBlockAiLineDesk => 'የKryfo መስኮት ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ ከWindows Recall ውጭም ያደርገዋል።';
+
+  @override
   String get shareOfflineRow => 'Kryfoን ያለ ኢንተርኔት አጋራ';
 
   @override

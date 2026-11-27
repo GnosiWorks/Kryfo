@@ -297,6 +297,61 @@ open class MainActivity : FlutterFragmentActivity() {
         if (Build.VERSION.SDK_INT >= 33) { picture -> setRecentsScreenshotEnabled(picture) } else null,
     )
 
+    // the app-wide block's steps past the flag, each from the android that has it
+    private val assist = AssistShield(
+        listOfNotNull(
+            // the flag already stops content capture on 10 and later. never
+            // setContentCaptureEnabled: turning it back on would start it on
+            // a window that is still secure
+            if (Build.VERSION.SDK_INT >= 30) { on: Boolean ->
+                window.decorView.importantForContentCapture = if (on) {
+                    View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
+                } else {
+                    View.IMPORTANT_FOR_CONTENT_CAPTURE_AUTO
+                }
+            } else null,
+            // the flag leaves the autofill structure alone: flutter's fields
+            // and their words stay out of an automatic fill request
+            if (Build.VERSION.SDK_INT >= 26) { on: Boolean ->
+                window.decorView.importantForAutofill = if (on) {
+                    View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                } else {
+                    View.IMPORTANT_FOR_AUTOFILL_AUTO
+                }
+            } else null,
+            // services that are not accessibility tools see no node and no
+            // event of the window. screen readers and switch access still do
+            if (Build.VERSION.SDK_INT >= 34) { on: Boolean ->
+                window.decorView.setAccessibilityDataSensitive(
+                    if (on) View.ACCESSIBILITY_DATA_SENSITIVE_YES else View.ACCESSIBILITY_DATA_SENSITIVE_AUTO
+                )
+            } else null,
+        ),
+    )
+
+    // the assist bundle and content: nothing of the app while blocked
+    override fun onProvideAssistData(data: Bundle) {
+        super.onProvideAssistData(data)
+        if (assist.blocked) data.clear()
+    }
+
+    override fun onProvideAssistContent(outContent: android.app.assist.AssistContent) {
+        super.onProvideAssistContent(outContent)
+        if (!assist.blocked) return
+        outContent.intent = Intent()
+        outContent.webUri = null
+        outContent.clipData = null
+        outContent.structuredData = null
+    }
+
+    override fun onProvideReferrer(): Uri? = if (assist.blocked) null else super.onProvideReferrer()
+
+    private fun setBlockAi(on: Boolean): Boolean {
+        val set = assist.set(on)
+        val kept = quietly { getSharedPreferences("kryfo_window", MODE_PRIVATE).edit().putBoolean("blockai", on).apply() }
+        return set && kept
+    }
+
     private fun shrinkJpeg(bytes: ByteArray, maxEdge: Int, quality: Int): ByteArray? {
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -401,6 +456,10 @@ open class MainActivity : FlutterFragmentActivity() {
         // the manifest says portrait; a tablet turns from the start (Turn)
         setRequestedOrientation(Turn.atStart(shortSideDp()))
         super.onCreate(savedInstanceState)
+        // the decor view is there from super on
+        quietly {
+            if (getSharedPreferences("kryfo_window", MODE_PRIVATE).getBoolean("blockai", false)) assist.set(true)
+        }
         // added after the fragment's, so it is asked first while it is on
         onBackPressedDispatcher.addCallback(this, backSwipe)
         underBars()
@@ -698,6 +757,14 @@ open class MainActivity : FlutterFragmentActivity() {
                         // the engine outlives the window, so this can be
                         // called with nothing attached
                         if (WindowShield.refusedOn(on) { setSecureWindow(it) }) {
+                            result.error("refused", null, null)
+                        } else {
+                            result.success(null)
+                        }
+                    }
+                    "setBlockAi" -> {
+                        val on = call.argument<Boolean>("on") ?: false
+                        if (WindowShield.refusedOn(on) { setBlockAi(it) }) {
                             result.error("refused", null, null)
                         } else {
                             result.success(null)

@@ -12046,6 +12046,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pickNotOnPhone => '没有收到照片。如果它只在云端，请先在 Google 相册中打开它。';
 
   @override
+  String get settingsBlockAi => '阻止 AI 和截屏';
+
+  @override
+  String get settingsBlockAiLine => '禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。';
+
+  @override
+  String get settingsBlockAiLineDesk => '禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。';
+
+  @override
   String get shareOfflineRow => '离线分享 Kryfo';
 
   @override
@@ -25149,6 +25158,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pickNotOnPhone => '沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。';
+
+  @override
+  String get settingsBlockAi => '阻擋 AI 和截圖';
+
+  @override
+  String get settingsBlockAiLine => '禁止截圖，並阻止 Gemini 和其他助理讀取 Kryfo。';
+
+  @override
+  String get settingsBlockAiLineDesk => '禁止對 Kryfo 視窗截圖和錄影，並讓它不進入 Windows Recall。';
 
   @override
   String get shareOfflineRow => '離線分享 Kryfo';

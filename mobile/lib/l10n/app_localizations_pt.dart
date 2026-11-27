@@ -12119,6 +12119,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pickNotOnPhone => 'Nenhuma foto chegou. Se ela estiver só na nuvem, abra-a primeiro no Google Fotos.';
 
   @override
+  String get settingsBlockAi => 'Bloquear IA e capturas de tela';
+
+  @override
+  String get settingsBlockAiLine => 'Impede capturas de tela e impede que o Gemini e outros assistentes leiam o Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Impede capturas e gravação de tela da janela do Kryfo e a mantém fora do Windows Recall.';
+
+  @override
   String get shareOfflineRow => 'Compartilhar o Kryfo offline';
 
   @override

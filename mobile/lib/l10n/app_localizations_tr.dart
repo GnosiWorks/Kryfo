@@ -12102,6 +12102,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pickNotOnPhone => 'Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar\'da aç.';
 
   @override
+  String get settingsBlockAi => 'Yapay zekâyı ve ekran görüntüsünü engelle';
+
+  @override
+  String get settingsBlockAiLine => 'Ekran görüntüsünü engeller ve Gemini ile diğer asistanların Kryfo\'yu okumasını durdurur.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Kryfo penceresinin ekran görüntüsünü ve ekran kaydını engeller, pencereyi Windows Recall\'ın dışında tutar.';
+
+  @override
   String get shareOfflineRow => 'Kryfo’yu çevrimdışı paylaş';
 
   @override

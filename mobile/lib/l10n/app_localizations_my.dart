@@ -12059,6 +12059,15 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pickNotOnPhone => 'ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။';
 
   @override
+  String get settingsBlockAi => 'AI နှင့် စခရင်ရှော့ ပိတ်ရန်';
+
+  @override
+  String get settingsBlockAiLine => 'စခရင်ရှော့ကို ပိတ်ပြီး Gemini နှင့် အခြား အကူအညီပေးသူများ Kryfo ကို မဖတ်နိုင်အောင် တားသည်။';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Kryfo ဝင်းဒိုး၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှုကို ပိတ်ပြီး Windows Recall ထဲ မရောက်အောင် တားသည်။';
+
+  @override
   String get shareOfflineRow => 'Kryfo ကို အင်တာနက်မလိုဘဲ မျှဝေရန်';
 
   @override

@@ -20938,6 +20938,24 @@ abstract class AppLocalizations {
   /// **'No photo came through. If it\'s only in the cloud, open it in Google Photos first.'**
   String get pickNotOnPhone;
 
+  /// screens/settings_screen.dart: the app-wide switch line in Your protections, phones only. AI and Gemini as each language names them
+  ///
+  /// In en, this message translates to:
+  /// **'Block AI and screenshots'**
+  String get settingsBlockAi;
+
+  /// screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are
+  ///
+  /// In en, this message translates to:
+  /// **'Stops screenshots, and stops Gemini and other assistants from reading Kryfo.'**
+  String get settingsBlockAiLine;
+
+  /// settingsBlockAiLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are
+  ///
+  /// In en, this message translates to:
+  /// **'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.'**
+  String get settingsBlockAiLineDesk;
+
   /// Me tab, Share & connect: the row that opens Share Kryfo
   ///
   /// In en, this message translates to:

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/tools/tools_bridge.dart';
 import 'package:kryfo/desktop/desktop_channels.dart';
 import 'package:kryfo/desktop/desktop_db.dart';
+import 'package:kryfo/desktop/desktop_mode.dart' show blockAiWindowsForTest;
 import 'package:kryfo/desktop/desktop_platform.dart';
 import 'package:path/path.dart' as p;
 
@@ -190,6 +191,22 @@ void main() {
       await ask('halo/platform', 'setRecentsHidden', {'on': true}),
       isFalse,
     );
+    // linux has no such block
+    blockAiWindowsForTest = false;
+    expect(await ask('halo/platform', 'setBlockAi', {'on': true}), isFalse);
+    // windows hands it to the runner's display affinity
+    final asked = <bool>[];
+    final was = deskExcludeCapture;
+    deskExcludeCapture = (on) async {
+      asked.add(on);
+      return true;
+    };
+    blockAiWindowsForTest = true;
+    expect(await ask('halo/platform', 'setBlockAi', {'on': true}), isTrue);
+    expect(await ask('halo/platform', 'setBlockAi', {'on': false}), isTrue);
+    expect(asked, [true, false]);
+    deskExcludeCapture = was;
+    blockAiWindowsForTest = null;
     expect(await ask('halo/platform', 'processUptimeMs'), isA<int>());
   });
 

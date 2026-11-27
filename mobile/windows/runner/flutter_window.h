@@ -9,6 +9,7 @@
 #include <memory>
 #include <string>
 
+#include "kryfo_capture.h"
 #include "kryfo_tray.h"
 #include "win32_window.h"
 
@@ -42,6 +43,9 @@ class FlutterWindow : public Win32Window {
   // lock to dart
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> desktop_;
   kryfo::Tray tray_;
+
+  // the app-wide block: out of captures, a card in the previews
+  kryfo::CaptureShield shield_;
 
   // the one-time line for the first close to the tray, from dart
   std::wstring hint_;

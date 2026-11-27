@@ -12050,6 +12050,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pickNotOnPhone => '사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.';
 
   @override
+  String get settingsBlockAi => 'AI와 스크린샷 막기';
+
+  @override
+  String get settingsBlockAiLine => '스크린샷을 막고 Gemini와 다른 어시스턴트가 Kryfo를 읽지 못하게 해요.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Kryfo 창의 스크린샷과 화면 녹화를 막고, Windows Recall에 남지 않게 해요.';
+
+  @override
   String get shareOfflineRow => 'Kryfo 오프라인으로 공유';
 
   @override

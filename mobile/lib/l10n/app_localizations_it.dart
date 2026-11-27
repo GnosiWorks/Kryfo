@@ -12121,6 +12121,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pickNotOnPhone => 'Non è arrivata nessuna foto. Se è solo nel cloud, aprila prima in Google Foto.';
 
   @override
+  String get settingsBlockAi => 'Blocca IA e screenshot';
+
+  @override
+  String get settingsBlockAiLine => 'Blocca gli screenshot e impedisce a Gemini e agli altri assistenti di leggere Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Blocca screenshot e registrazione dello schermo della finestra di Kryfo e la tiene fuori da Windows Recall.';
+
+  @override
   String get shareOfflineRow => 'Condividi Kryfo offline';
 
   @override

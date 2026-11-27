@@ -4014,5 +4014,14 @@ void main() {
     expect(l.bridgesClockWrongDesk, "Your computer's date or time looks wrong");
     expect(l.bridgesClockWrongFix, "Fix it in your phone's settings.");
     expect(l.bridgesClockWrongFixDesk, "Fix it in your computer's settings.");
+    expect(l.settingsBlockAi, "Block AI and screenshots");
+    expect(
+      l.settingsBlockAiLine,
+      "Stops screenshots, and stops Gemini and other assistants from reading Kryfo.",
+    );
+    expect(
+      l.settingsBlockAiLineDesk,
+      "Stops screenshots and screen recording of Kryfo's window, and keeps it out of Windows Recall.",
+    );
   });
 }

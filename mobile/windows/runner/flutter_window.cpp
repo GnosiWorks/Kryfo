@@ -232,6 +232,10 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
 
+  // covered from the first frame: the unlock screen too. dart sets the
+  // person's choice once it has read it
+  shield_.Set(GetHandle(), true);
+
   RECT frame = GetClientArea();
 
   // The size here must match the window dimensions to avoid unnecessary surface
@@ -301,7 +305,10 @@ bool FlutterWindow::OnCreate() {
       result->Success(flutter::EncodableValue(SetClipboardPicture(GetHandle(), call.arguments())));
     } else if (call.method_name() == "titleDark") {
       const auto* dark = std::get_if<bool>(call.arguments());
-      if (dark) SetDarkTitle(*dark);
+      if (dark) {
+        SetDarkTitle(*dark);
+        shield_.SetDark(GetHandle(), *dark);
+      }
       result->Success();
     } else if (call.method_name() == "windowState") {
       result->Success(FrameState());
@@ -330,6 +337,14 @@ bool FlutterWindow::OnCreate() {
     } else if (call.method_name() == "show") {
       ShowAndRaise();
       result->Success();
+    } else if (call.method_name() == "excludeCapture") {
+      // the app-wide block: screenshots, recording, sharing and Recall see
+      // nothing of the window, and its previews show a plain card
+      const auto* on = std::get_if<bool>(call.arguments());
+      result->Success(flutter::EncodableValue(shield_.Set(GetHandle(), on && *on)));
+    } else if (call.method_name() == "osBuild") {
+      // windows 11 starts with the block on
+      result->Success(flutter::EncodableValue(static_cast<int32_t>(kryfo::WindowsBuild())));
     } else if (call.method_name() == "nudge") {
       // dart's frame waits: this call has woken the thread, one redraw more
       kryfo::TraceLine("runner: nudged");
@@ -502,6 +517,9 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                    [this]() { Quit(); })) {
     return 0;
   }
+  // the taskbar, alt-tab and peek ask for their picture: a card while blocked
+  if (shield_.Handle(hwnd, message, wparam, lparam)) return 0;
+  if (message == WM_SIZE) shield_.Resized(hwnd);
   if (message == WM_CLOSE) {
     if (tray_.shown()) {
       HideToTray();

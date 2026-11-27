@@ -40,6 +40,13 @@ extension AppStateBoot on AppState {
       await _boot();
     } catch (e, st) {
       dlog('boot failed: $e\n$st');
+      // the window started covered: the person's choice goes if it can be
+      // read, a store that will not say keeps it covered
+      try {
+        await loadScreenSecure();
+      } catch (e) {
+        dlog('block ai: not settled after a failed boot (${e.runtimeType})');
+      }
       bootError = e.toString();
       bootStuck = e is KeyStoreStuck;
       bootFull = outOfSpace(e);
@@ -307,6 +314,8 @@ extension AppStateBoot on AppState {
     // moved away: home can show what was here, and that is all. no tor,
     // no relays, no outbox. see movedAway.
     if (_movedAway) {
+      // the window started covered: the person's own choice still goes
+      await loadScreenSecure();
       bootPhase = '';
       if (!_signalReady.isCompleted) _signalReady.complete();
       _booting = false;

@@ -3,9 +3,11 @@
 // reaches this file and the seal (sealed_*.dart, phone_seal.dart) and
 // nothing else of lib/desktop
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -53,6 +55,44 @@ bool takeDeskLinkAtStart() {
 /// this app keeps its window out of screenshots, and so may say it blocks
 /// them: a chat's 'ss', a group's 'gs'. a computer cannot yet
 bool get shotsHonouredHere => !onDesktop;
+
+/// the app-wide block of screenshots and assistants: phones, and windows,
+/// which keeps the window out of captures and Recall. linux has none
+bool get blockAiHere => !onDesktop || blockAiWindows;
+
+/// windows, whose window can be kept out of captures
+bool get blockAiWindows => blockAiWindowsForTest ?? Platform.isWindows;
+@visibleForTesting
+bool? blockAiWindowsForTest;
+
+/// windows 11's first build, where Recall can be
+const kRecallBuild = 22000;
+
+/// the switch before the person ever touched it: on for windows 11, off on
+/// windows 10, linux and phones
+bool blockAiByDefault({required bool windows, required int build}) =>
+    windows && build >= kRecallBuild;
+
+/// the default here: the runner says the windows build. one that will not
+/// say is taken for off
+Future<bool> blockAiDefaultHere() async {
+  if (!onDesktop || !blockAiWindows) return false;
+  return blockAiByDefault(windows: true, build: await deskWindowsBuild());
+}
+
+/// the windows build as the kernel has it, from the runner: 0 when it will
+/// not say. a stand-in in tests
+@visibleForTesting
+Future<int> Function() deskWindowsBuild = () async {
+  try {
+    return await const MethodChannel(
+          'kryfo/desktop',
+        ).invokeMethod<int>('osBuild') ??
+        0;
+  } catch (_) {
+    return 0;
+  }
+};
 
 /// a share sheet to hand things to other apps. linux has none: share_plus
 /// there turns text into a mailto link for the mail client, which writes it
