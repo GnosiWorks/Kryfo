@@ -12915,40 +12915,8 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'ဓာတ်ပုံ အရည်အသွေး';
-
-  @override
-  String get photoQualityOriginal => 'မူရင်း';
-
-  @override
-  String get photoQualityStandard => 'ပုံမှန်';
-
-  @override
-  String get photoQualityLight => 'ပေါ့ပါး';
-
-  @override
-  String get photoQualityOriginalLine => 'ရိုက်ထားသည့်အတိုင်း ပစ်ဆယ်တိုင်း။ တည်နေရာနှင့် ကင်မရာ အသေးစိတ်ကို ဆက်လက် ဖယ်ရှားပါသည်။';
-
-  @override
-  String get photoQualityStandardLine => 'မည်သည့် မျက်နှာပြင်တွင်မဆို ပြတ်သားပြီး မြန်မြန် ပို့နိုင်သည်။';
-
-  @override
-  String get photoQualityLightLine => 'အသေးဆုံး၊ နှေးသော ကွန်ရက်များအတွက်။';
-
-  @override
-  String get photoQualityHint => 'သင်ပို့သော ဓာတ်ပုံများအတွက်';
-
-  @override
-  String get photoQualitySheetLine => 'သင့်ဓာတ်ပုံများ ပို့သည့် အရွယ်အစား။ ပို့တိုင်း အခြားတစ်ခုကို ရွေးနိုင်သည်။';
-
-  @override
   String photoQualityAbout(String size) {
     return '$size ခန့်';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality၊ $size ခန့်';
   }
 
   @override
@@ -13208,12 +13176,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app တွင် ဖတ်ရန်';
-
-  @override
-  String get videoQualityTitle => 'ဗီဒီယို အရည်အသွေး';
-
-  @override
-  String get mediaQualityTitle => 'ဓာတ်ပုံနှင့် ဗီဒီယို အရည်အသွေး';
 
   @override
   String get trayVideoDeskLine => 'ကွန်ပျူတာမှ ဗီဒီယိုများကို အရည်အသွေး အပြည့်ဖြင့် ပို့သည်။';

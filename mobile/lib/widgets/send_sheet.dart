@@ -35,11 +35,8 @@ import 'send_tray.dart';
 import 'confirm_sheet.dart' show showConfirmSheet, showInputSheet;
 import '../file_drop.dart' show kFreeFileBytes;
 import '../open_file.dart' show VideoInfo, videoInfoFor, videoLength;
-import '../photo_quality.dart';
 import '../sent_name.dart' show nameIsOnlyId;
 import '../video_shrink.dart' show videoShrinkHere, videoSizeAbout;
-import '../photo_sizes.dart';
-import 'photo_quality_pick.dart';
 
 enum SendTab { gallery, files, recent }
 
@@ -96,8 +93,6 @@ class SendSheetResult {
   final String caption;
   // the photos marked as spoilers, by their path: blurred until tapped
   final Set<String> spoilers;
-  // the size the photos go at; the setting when null
-  final PhotoQuality? quality;
   // what each pick weighs as it goes, by its path: a video made smaller
   // is its guess
   final Map<String, int> goesAs;
@@ -106,7 +101,6 @@ class SendSheetResult {
     this.asFiles = false,
     this.caption = '',
     this.spoilers = const {},
-    this.quality,
     this.goesAs = const {},
   });
 
@@ -180,11 +174,6 @@ class SendShortcut {
 
 @visibleForTesting
 LockGuard sendSheetGuard = lockGuard;
-
-/// the guess of how big the photos are at each quality, fixed by the tests
-@visibleForTesting
-Future<Map<PhotoQuality, int>> Function(List<SizedPhoto> photos)
-sendSheetSizes = guessSizes;
 
 /// the clock the day lines read, fixed by the goldens
 @visibleForTesting
@@ -309,39 +298,14 @@ class SendSheetState extends State<SendSheet> {
     }
   }
 
-  /// what [p] weighs as it goes: a video made smaller at the chosen
-  /// quality is guessed from its length, anything else is its own size
+  /// what [p] weighs as it goes: a video made smaller is guessed from its
+  /// length, anything else is its own size
   int _goesAs(SendPick p) {
     if (!p.video || _asFiles) return p.size;
-    final q = _quality;
     final secs = _videoInfos[p.path]?.length.inMilliseconds;
-    if (q == null || secs == null || secs <= 0) return p.size;
-    final about = videoSizeAbout(secs / 1000, q);
+    if (secs == null || secs <= 0) return p.size;
+    final about = videoSizeAbout(secs / 1000);
     return about == null ? p.size : math.min(about, p.size);
-  }
-
-  // the size choice, scrolled into view when a pick will not go: it is
-  // the way out
-  final _qualityKey = GlobalKey();
-  bool _wasOver = false;
-
-  void _showWayOut() {
-    final over = _over.isNotEmpty;
-    if (over && !_wasOver) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final c = _qualityKey.currentContext;
-        if (c == null || !mounted) return;
-        Scrollable.ensureVisible(
-          c,
-          duration: motionStill(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 260),
-          curve: kHouseCurve,
-          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-        );
-      });
-    }
-    _wasOver = over;
   }
 
   /// the picks that will not go as they stand
@@ -382,11 +346,6 @@ class SendSheetState extends State<SendSheet> {
         : '${l10n.videoBubbleVideo} · ${videoLength(len)}';
   }
 
-  // the size photos go at, the setting until one is picked here
-  PhotoQuality? _quality;
-  // about how big the chosen photos are at each, for the chosen set
-  Map<PhotoQuality, int>? _sizes;
-  String? _sizesOf;
   // names typed in the tray, and the photos marked as spoilers
   final _names = <SendPick, String>{};
   final _spoilers = <SendPick>{};
@@ -402,65 +361,15 @@ class SendSheetState extends State<SendSheet> {
   @visibleForTesting
   List<SendPick> get chosen => List.unmodifiable(_chosen);
 
-  @visibleForTesting
-  PhotoQuality? get quality => _quality;
-
-  // the chosen photos, the ones a quality is for
-  List<SendPick> get _photos => [
-    for (final p in _chosen)
-      if (p.media && !p.video) p,
-  ];
-
-  // and the videos, which a quality makes smaller on a phone
+  // the chosen videos, which a phone makes smaller
   List<SendPick> get _videos => [
     for (final p in _chosen)
       if (p.video) p,
   ];
 
-  // what the photos and the videos weigh together at each quality, once
-  // every one is known
-  Map<PhotoQuality, int>? get _mediaSizes {
-    final photos = _photos.isEmpty ? <PhotoQuality, int>{} : _sizes;
-    if (photos == null) return null;
-    final vids = videoShrinkHere ? _videos : const <SendPick>[];
-    final out = <PhotoQuality, int>{};
-    for (final q in PhotoQuality.values) {
-      var n = photos[q] ?? 0;
-      for (final v in vids) {
-        final secs = _videoInfos[v.path]?.length.inMilliseconds;
-        if (secs == null) return null;
-        final about = videoSizeAbout(secs / 1000, q);
-        n += about == null ? v.size : math.min(about, v.size);
-      }
-      out[q] = n;
-    }
-    return out;
-  }
-
-  // the sizes guessed again whenever the chosen photos change
-  void _guessSizes() {
-    final photos = _photos;
-    final key = [for (final p in photos) p.path].join('\n');
-    if (key == _sizesOf) return;
-    _sizesOf = key;
-    _sizes = null;
-    if (photos.isEmpty) return;
-    sendSheetSizes([for (final p in photos) (path: p.path, size: p.size)]).then(
-      (v) {
-        if (mounted && _sizesOf == key) setState(() => _sizes = v);
-      },
-      onError: (Object e) {
-        dlog('send sheet: sizes (${e.runtimeType})');
-      },
-    );
-  }
-
   @override
   void initState() {
     super.initState();
-    loadPhotoQuality().then((q) {
-      if (mounted) setState(() => _quality ??= q);
-    });
     _unguard = sendSheetGuard.closeOnLock(() {
       _unguard = null;
       // the lock takes it down whatever was picked: no question first. a
@@ -558,7 +467,6 @@ class SendSheetState extends State<SendSheet> {
         [for (final p in _chosen) _names[p] == null ? p : p.named(_names[p]!)],
         asFiles: _asFiles,
         caption: _caption.text.trim(),
-        quality: _quality,
         goesAs: {for (final p in _chosen) p.path: _goesAs(p)},
         // a photo that goes as a file is no spoiler
         spoilers: _asFiles || !widget.spoilers
@@ -628,7 +536,6 @@ class SendSheetState extends State<SendSheet> {
     _readCleans();
     _readVideos();
     _askIfOver();
-    _showWayOut();
     final every = _everyCleaned;
     final mq = MediaQuery.of(context);
     final still = motionStill(context);
@@ -651,8 +558,6 @@ class SendSheetState extends State<SendSheet> {
         mq.padding.bottom;
     final height = compact ? math.min(full, short) : full;
     final anyMedia = _chosen.any((p) => p.media);
-    _guessSizes();
-    final quality = _quality;
     // back with picks in the tray asks before they go
     return PopScope(
       canPop: _chosen.isEmpty || _sent,
@@ -773,24 +678,6 @@ class SendSheetState extends State<SendSheet> {
                 blocked: _over.isNotEmpty,
                 asFiles: _asFiles,
                 onAsFiles: (v) => setState(() => _asFiles = v),
-                // photos as files go as they are: no size to pick
-                quality:
-                    _asFiles ||
-                        quality == null ||
-                        (_photos.isEmpty &&
-                            (_videos.isEmpty || !videoShrinkHere))
-                    ? null
-                    : PhotoQualityPick(
-                        key: _qualityKey,
-                        on: quality,
-                        sizes: _mediaSizes,
-                        title: _photos.isEmpty
-                            ? l10n.videoQualityTitle
-                            : _videos.isEmpty || !videoShrinkHere
-                            ? null
-                            : l10n.mediaQualityTitle,
-                        onPick: (q) => setState(() => _quality = q),
-                      ),
                 caption: _caption,
                 onSend: _send,
               ),
@@ -1206,8 +1093,6 @@ class _Foot extends StatelessWidget {
   final bool showAsFiles;
   final bool asFiles;
   final ValueChanged<bool> onAsFiles;
-  // the photos' size, while there are photos that go as photos
-  final Widget? quality;
   final TextEditingController caption;
   final VoidCallback onSend;
   // something in the tray will not go: send waits until it is changed
@@ -1219,7 +1104,6 @@ class _Foot extends StatelessWidget {
     required this.showAsFiles,
     required this.asFiles,
     required this.onAsFiles,
-    this.quality,
     required this.caption,
     required this.onSend,
     this.blocked = false,
@@ -1261,16 +1145,6 @@ class _Foot extends StatelessWidget {
                             tray!,
                             const SizedBox(height: 12),
                           ],
-                          EaseSize(
-                            duration: const Duration(milliseconds: 220),
-                            alignment: Alignment.topCenter,
-                            child: quality == null
-                                ? const SizedBox(width: double.infinity)
-                                : Padding(
-                                    padding: const EdgeInsets.only(bottom: 12),
-                                    child: quality,
-                                  ),
-                          ),
                           if (showAsFiles)
                             Padding(
                               padding: const EdgeInsets.only(bottom: 10),

@@ -12902,40 +12902,8 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'Chất lượng ảnh';
-
-  @override
-  String get photoQualityOriginal => 'Gốc';
-
-  @override
-  String get photoQualityStandard => 'Tiêu chuẩn';
-
-  @override
-  String get photoQualityLight => 'Nhẹ';
-
-  @override
-  String get photoQualityOriginalLine => 'Mọi điểm ảnh, như khi chụp. Vị trí và thông tin máy ảnh vẫn được xóa.';
-
-  @override
-  String get photoQualityStandardLine => 'Sắc nét trên mọi màn hình và gửi nhanh.';
-
-  @override
-  String get photoQualityLightLine => 'Nhỏ nhất, cho mạng chậm.';
-
-  @override
-  String get photoQualityHint => 'Cho ảnh bạn gửi';
-
-  @override
-  String get photoQualitySheetLine => 'Kích thước ảnh của bạn khi gửi. Mỗi lần gửi bạn có thể chọn kích thước khác.';
-
-  @override
   String photoQualityAbout(String size) {
     return 'khoảng $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality, khoảng $size';
   }
 
   @override
@@ -13195,12 +13163,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'Đọc trên kryfo.app';
-
-  @override
-  String get videoQualityTitle => 'Chất lượng video';
-
-  @override
-  String get mediaQualityTitle => 'Chất lượng ảnh và video';
 
   @override
   String get trayVideoDeskLine => 'Từ máy tính, video được gửi với chất lượng đầy đủ.';

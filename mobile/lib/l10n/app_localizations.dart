@@ -22450,71 +22450,11 @@ abstract class AppLocalizations {
   /// **'Saved {saved} of {total}. Open the others in the viewer to save them.'**
   String mediaSetSavedSome(String saved, String total);
 
-  /// settings row, sheet title and sending-sheet label: the size photos are sent at
-  ///
-  /// In en, this message translates to:
-  /// **'Photo quality'**
-  String get photoQualityTitle;
-
-  /// photo quality choice: the photo as taken, full size. short, it sits in a pill a third of the screen wide
-  ///
-  /// In en, this message translates to:
-  /// **'Original'**
-  String get photoQualityOriginal;
-
-  /// photo quality choice: the usual size, what photos always went at. short, it sits in a pill a third of the screen wide
-  ///
-  /// In en, this message translates to:
-  /// **'Standard'**
-  String get photoQualityStandard;
-
-  /// photo quality choice: small, for slow networks. short, it sits in a pill a third of the screen wide
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get photoQualityLight;
-
-  /// under Original in the photo quality sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Every pixel, as taken. Location and camera details are still removed.'**
-  String get photoQualityOriginalLine;
-
-  /// under Standard in the photo quality sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Sharp on any screen and quick to send.'**
-  String get photoQualityStandardLine;
-
-  /// under Light in the photo quality sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Smallest, for slow networks.'**
-  String get photoQualityLightLine;
-
-  /// hint under the Photo quality row in settings
-  ///
-  /// In en, this message translates to:
-  /// **'For the photos you send'**
-  String get photoQualityHint;
-
-  /// line under the title of the photo quality sheet in settings
-  ///
-  /// In en, this message translates to:
-  /// **'The size your photos go at. You can pick another each time you send.'**
-  String get photoQualitySheetLine;
-
-  /// under each photo quality pill in the sending sheet: about how big the photos are. size is like 2.4 MB
+  /// in the sending sheet's tray, after the count: about how big the picks go when a video is made smaller. size is like 2.4 MB
   ///
   /// In en, this message translates to:
   /// **'about {size}'**
   String photoQualityAbout(String size);
-
-  /// screen reader label of a photo quality pill: the quality name and about how big the photos are
-  ///
-  /// In en, this message translates to:
-  /// **'{quality}, about {size}'**
-  String photoQualitySizeA11y(String quality, String size);
 
   /// voice transcription settings: heading over the card that explains how it works
   ///
@@ -22959,18 +22899,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read it on kryfo.app'**
   String get cantStopOnSite;
-
-  /// the size choice's title when only videos are picked
-  ///
-  /// In en, this message translates to:
-  /// **'Video quality'**
-  String get videoQualityTitle;
-
-  /// the size choice's title when photos and videos are picked
-  ///
-  /// In en, this message translates to:
-  /// **'Photo and video quality'**
-  String get mediaQualityTitle;
 
   /// send sheet on a computer: videos are not made smaller there
   ///

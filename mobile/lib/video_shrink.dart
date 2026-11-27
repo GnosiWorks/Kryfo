@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// a video made smaller before it goes, as a photo is: standard is about
-// 720p, light about 480p, original (hd) goes as it was taken. all on the
-// phone (VideoShrink.kt): android's own codecs, no network. the new file
+// a video made smaller before it goes, as a photo is: about 720p. all on
+// the phone (VideoShrink.kt): android's own codecs, no network. the new file
 // is written from the frames and the sound alone, so the place, the time
 // taken and the phone never reach it; the send lane cleans it after all
 // the same. a computer has no codec to call without bundling one, so it
@@ -17,20 +16,12 @@ import 'desktop/desktop_mode.dart' show onDesktop;
 import 'dlog.dart';
 import 'media_progress.dart' show mediaPreparingSet, mediaShrinkSet;
 import 'media_send.dart' show mediaCancelled;
-import 'photo_quality.dart';
 import 'shred.dart' show shredFile;
 
-/// the short side and the video bitrate a quality shrinks to. null: as it is
+/// the short side and the video bitrate a video shrinks to
 typedef VideoDraw = ({int edge, int bitrate});
 
 const kStandardVideo = (edge: 720, bitrate: 1100000);
-const kLightVideo = (edge: 480, bitrate: 600000);
-
-VideoDraw? videoDrawOf(PhotoQuality q) => switch (q) {
-  PhotoQuality.original => null,
-  PhotoQuality.standard => kStandardVideo,
-  PhotoQuality.light => kLightVideo,
-};
 
 /// this device can make a video smaller
 bool get videoShrinkHere =>
@@ -39,13 +30,12 @@ bool get videoShrinkHere =>
 @visibleForTesting
 bool? videoShrinkHereForTest;
 
-/// what a video of [seconds] about weighs at [q], sound included; null
-/// when it goes as it is
-int? videoSizeAbout(double seconds, PhotoQuality q) {
-  final d = videoDrawOf(q);
-  if (d == null || !videoShrinkHere || seconds <= 0) return null;
+/// what a video of [seconds] about weighs made smaller, sound included;
+/// null when it goes as it is
+int? videoSizeAbout(double seconds, {VideoDraw d = kStandardVideo}) {
+  if (!videoShrinkHere || seconds <= 0) return null;
   // android 12 and later hold a rate floor of their own, about 2.5 mbit
-  // at 720p and 1.5 at 480p; the sound is a phone's 256 kbit aac
+  // at 720p and 1.5 below it; the sound is a phone's 256 kbit aac
   final rate = d.edge >= 720 ? 2500000 : 1500000;
   return ((rate + 256000) / 8 * seconds * 1.02).round();
 }
@@ -84,13 +74,16 @@ typedef Shrunk = ({String? path, bool stopped});
 // the codec takes one video at a time: the rest wait their turn
 Future<void> _turn = Future.value();
 
-/// [path] made smaller at [q], into a new file beside it. null path: it
-/// goes as it is (original, a computer, a codec that will not, or a result
-/// no smaller). [uid]'s bubble shows it being prepared, and a stop on it
-/// ends the shrink and the send. never throws
-Future<Shrunk> shrinkVideo(String path, PhotoQuality q, {String? uid}) {
-  final d = videoDrawOf(q);
-  if (d == null || !videoShrinkHere) {
+/// [path] made smaller at [d], into a new file beside it. null path: it
+/// goes as it is (a computer, a codec that will not, or a result no
+/// smaller). [uid]'s bubble shows it being prepared, and a stop on it ends
+/// the shrink and the send. never throws
+Future<Shrunk> shrinkVideo(
+  String path, {
+  VideoDraw d = kStandardVideo,
+  String? uid,
+}) {
+  if (!videoShrinkHere) {
     return Future.value((path: null, stopped: false));
   }
   final done = _turn.then((_) => _shrinkNow(path, d, uid));

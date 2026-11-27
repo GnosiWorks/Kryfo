@@ -40,7 +40,6 @@ import '../widgets/album_grid.dart';
 import '../widgets/album_viewer.dart';
 import 'media_send_screen.dart';
 import '../sent_name.dart';
-import '../photo_quality.dart' show loadPhotoQuality;
 import '../video_shrink.dart' show shrinkVideo;
 import '../widgets/press_scale.dart';
 import '../widgets/confirm_sheet.dart';
@@ -2910,20 +2909,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       for (final run in r.runs) {
         if (!mounted || lockState.locked) break;
         if (run.media) {
-          final items = await readGalleryPicks(
-            [for (final m in run.picks) m.source as XFile? ?? XFile(m.path)],
-            spoilers: r.spoilers,
-            quality: r.quality,
-          );
+          final items = await readGalleryPicks([
+            for (final m in run.picks) m.source as XFile? ?? XFile(m.path),
+          ], spoilers: r.spoilers);
           try {
             if (items.isEmpty || !mounted) break;
-            await _sendPicked(
-              MediaSendResult(
-                items: items,
-                caption: caption,
-                quality: r.quality,
-              ),
-            );
+            await _sendPicked(MediaSendResult(items: items, caption: caption));
           } finally {
             await shredPickedImages([for (final m in items) ?m.video]);
           }
@@ -3085,16 +3076,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
     _scrollToEnd();
     final ready = <(_GMsg, _GReady)>[];
-    // the size the sheet picked for this send, the setting otherwise
-    final quality = r.quality ?? await loadPhotoQuality();
     for (final (k, go) in plan.indexed) {
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
-      // smaller first, at the photos' size choice (video_shrink.dart)
+      // smaller first, to about 720p (video_shrink.dart)
       final shrunk = v == null
           ? null
-          : await shrinkVideo(v.path, quality, uid: m.msgUid);
+          : await shrinkVideo(v.path, uid: m.msgUid);
       final small = shrunk?.path;
       // stopped on its bubble while it was made smaller: it does not go
       if (shrunk?.stopped ?? false) continue;

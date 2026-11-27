@@ -12962,40 +12962,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'Fotoğraf kalitesi';
-
-  @override
-  String get photoQualityOriginal => 'Orijinal';
-
-  @override
-  String get photoQualityStandard => 'Standart';
-
-  @override
-  String get photoQualityLight => 'Hafif';
-
-  @override
-  String get photoQualityOriginalLine => 'Çekildiği gibi, her piksel. Konum ve kamera bilgileri yine de kaldırılır.';
-
-  @override
-  String get photoQualityStandardLine => 'Her ekranda net ve hızlı gönderilir.';
-
-  @override
-  String get photoQualityLightLine => 'En küçüğü, yavaş ağlar için.';
-
-  @override
-  String get photoQualityHint => 'Gönderdiğin fotoğraflar için';
-
-  @override
-  String get photoQualitySheetLine => 'Fotoğraflarının gönderildiği boyut. Her gönderişte başka birini seçebilirsin.';
-
-  @override
   String photoQualityAbout(String size) {
     return 'yaklaşık $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality, yaklaşık $size';
   }
 
   @override
@@ -13256,12 +13224,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'kryfo.app\'te oku';
-
-  @override
-  String get videoQualityTitle => 'Video kalitesi';
-
-  @override
-  String get mediaQualityTitle => 'Fotoğraf ve video kalitesi';
 
   @override
   String get trayVideoDeskLine => 'Bilgisayardan videolar tam kalitede gider.';

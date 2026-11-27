@@ -653,8 +653,6 @@ const containerKeys = {
 // receiving side reads: kept once, never prefixed
 const deviceKeys = {
   'app_locale',
-  // the size photos are sent at, one for the phone (photo_quality.dart)
-  'kryfo.photo.quality',
   'delivery_mode',
   'delivery_heartbeat',
   'delivery_kills',

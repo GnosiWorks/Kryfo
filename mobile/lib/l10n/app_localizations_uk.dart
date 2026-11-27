@@ -13117,40 +13117,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get photoQualityTitle => 'Якість фото';
-
-  @override
-  String get photoQualityOriginal => 'Оригінал';
-
-  @override
-  String get photoQualityStandard => 'Звичайна';
-
-  @override
-  String get photoQualityLight => 'Легка';
-
-  @override
-  String get photoQualityOriginalLine => 'Кожен піксель, як знято. Місце й дані камери все одно видаляються.';
-
-  @override
-  String get photoQualityStandardLine => 'Чітка на будь-якому екрані й швидко надсилається.';
-
-  @override
-  String get photoQualityLightLine => 'Найменша, для повільної мережі.';
-
-  @override
-  String get photoQualityHint => 'Для фото, які ти надсилаєш';
-
-  @override
-  String get photoQualitySheetLine => 'Розмір, у якому надсилаються твої фото. Під час кожного надсилання можна вибрати інший.';
-
-  @override
   String photoQualityAbout(String size) {
     return 'близько $size';
-  }
-
-  @override
-  String photoQualitySizeA11y(String quality, String size) {
-    return '$quality, близько $size';
   }
 
   @override
@@ -13416,12 +13384,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get cantStopOnSite => 'Читати на kryfo.app';
-
-  @override
-  String get videoQualityTitle => 'Якість відео';
-
-  @override
-  String get mediaQualityTitle => 'Якість фото й відео';
 
   @override
   String get trayVideoDeskLine => 'З комп\'ютера відео йдуть у повній якості.';

@@ -8,7 +8,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/clean_media.dart';
 import 'package:kryfo/mp4_strip.dart';
-import 'package:kryfo/photo_quality.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/l10n/numbers.dart' show percent;
 import 'package:kryfo/media_progress.dart' show sendProgressText;
@@ -68,24 +67,23 @@ void main() {
       dir.deleteSync(recursive: true);
     });
 
-    test('original never calls the codec', () async {
-      final r = await shrinkVideo(src.path, PhotoQuality.original);
+    test('a computer never calls the codec', () async {
+      videoShrinkHereForTest = false;
+      final r = await shrinkVideo(src.path);
       expect(r.path, isNull);
       expect(calls, isEmpty);
     });
 
-    test('standard asks for 720 and gets the smaller file', () async {
-      final r = await shrinkVideo(src.path, PhotoQuality.standard, uid: 'u1');
+    test('every video asks for 720 and gets the smaller file', () async {
+      final r = await shrinkVideo(src.path, uid: 'u1');
       expect(calls.single['edge'], 720);
+      expect(calls.single['bitrate'], 1100000);
       expect(File(r.path!).lengthSync(), 1000);
       expect(r.stopped, isFalse);
     });
 
     test('two at once wait their turn: the codec takes one', () async {
-      await Future.wait([
-        shrinkVideo(src.path, PhotoQuality.standard),
-        shrinkVideo(src.path, PhotoQuality.light),
-      ]);
+      await Future.wait([shrinkVideo(src.path), shrinkVideo(src.path)]);
       expect(calls, hasLength(2));
       expect(most, 1);
     });
@@ -102,29 +100,27 @@ void main() {
         File(a['out']! as String).writeAsBytesSync(List.filled(1000, 2));
         return 'ok';
       };
-      await shrinkVideo(src.path, PhotoQuality.standard, uid: 'u9');
+      await shrinkVideo(src.path, uid: 'u9');
       expect(sendProgressText('u9'), isNull);
     });
 
     test('a stop on the bubble: nothing goes', () async {
       mediaCancelled.add('u2');
-      final r = await shrinkVideo(src.path, PhotoQuality.standard, uid: 'u2');
+      final r = await shrinkVideo(src.path, uid: 'u2');
       expect(r.stopped, isTrue);
       expect(r.path, isNull);
     });
 
     test('a codec that will not: it goes as it is', () async {
       shrinkCall = (_) async => 'error: sound';
-      final r = await shrinkVideo(src.path, PhotoQuality.standard);
+      final r = await shrinkVideo(src.path);
       expect(r.path, isNull);
       expect(r.stopped, isFalse);
       expect(dir.listSync().length, 1);
     });
   });
 
-  test('standard and light shrink, original goes as it is', () {
-    expect(videoDrawOf(PhotoQuality.original), isNull);
-    expect(videoDrawOf(PhotoQuality.standard)!.edge, 720);
-    expect(videoDrawOf(PhotoQuality.light)!.edge, 480);
+  test('one size for every video: about 720p', () {
+    expect(kStandardVideo.edge, 720);
   });
 }

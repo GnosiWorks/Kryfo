@@ -13,10 +13,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_guard.dart';
-import 'package:kryfo/photo_quality.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/video_shrink.dart';
-import 'package:kryfo/widgets/media_bubbles.dart' show fileTooBigLine;
+import 'package:kryfo/widgets/media_bubbles.dart'
+    show fileTooBigLine, humanFileSize;
 import 'package:kryfo/widgets/send_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -102,7 +102,6 @@ void main() {
     WidgetTester t, {
     required int most,
     List<SendPick> picks = const [],
-    PhotoQuality quality = PhotoQuality.standard,
     bool rtl = false,
     bool light = false,
     double scale = 1,
@@ -115,7 +114,6 @@ void main() {
     final locale = rtl ? const Locale('ar') : const Locale('en');
     setL10nLocale(locale);
     addTearDown(() => setL10nLocale(const Locale('en')));
-    await savePhotoQuality(quality);
     await t.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -191,43 +189,37 @@ void main() {
     return s.flagsCollection.isEnabled == ui.Tristate.isTrue;
   }
 
-  testWidgets('a uuid name shows as a video with its length; standard '
-      'makes it fit, and send is on', (t) async {
+  testWidgets('a uuid name shows as a video with its length; made smaller '
+      'it fits, and send is on', (t) async {
     final h = t.ensureSemantics();
     await open(t, most: 50 * _mb, picks: [video()]);
     expect(find.textContaining('b7f5d421'), findsNothing);
     expect(find.text('${l10n.videoBubbleVideo} · 0:40'), findsWidgets);
-    // 40 s at standard: about 13 mb on a phone holding android's floor
-    final about = videoSizeAbout(40, PhotoQuality.standard)!;
+    // 40 s made smaller: about 13 mb on a phone holding android's floor
+    final about = videoSizeAbout(40)!;
     expect(about, lessThan(16 * _mb));
-    expect(find.text(l10n.videoQualityTitle), findsOneWidget);
+    expect(
+      find.textContaining(
+        l10n.photoQualityAbout(humanFileSize(about)),
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
     expect(find.textContaining('Too big to'), findsNothing);
     expect(sendOn(t), isTrue);
     await shot(t, 'standard');
     h.dispose();
   });
 
-  testWidgets('hd past an older phone\'s 15 mb: the size and the limit '
+  testWidgets('past a limit even made smaller: the size and the limit '
       'said whole before send, and send held', (t) async {
     final h = t.ensureSemantics();
-    await open(
-      t,
-      most: 15 * _mb,
-      picks: [video()],
-      quality: PhotoQuality.original,
-    );
-    final line = fileTooBigLine((30.9 * _mb).round(), 15 * _mb);
+    await open(t, most: 10 * _mb, picks: [video()]);
+    final line = fileTooBigLine((30.9 * _mb).round(), 10 * _mb);
     expect(find.text(line), findsOneWidget);
     expect(find.textContaining('Too big to'), findsNothing);
     expect(sendOn(t), isFalse);
-    await shot(t, 'hd_too_big');
-    // the way out is in view: standard brings it under, send comes back
-    expect(find.text(l10n.videoQualityTitle).hitTestable(), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('quality-standard')));
-    await t.pumpAndSettle();
-    expect(find.text(line), findsNothing);
-    expect(sendOn(t), isTrue);
-    await shot(t, 'standard_fits');
+    await shot(t, 'too_big');
     h.dispose();
   });
 
@@ -248,9 +240,8 @@ void main() {
     testWidgets('no overflow and nothing cut: $v', (t) async {
       await open(
         t,
-        most: 15 * _mb,
+        most: 10 * _mb,
         picks: [video()],
-        quality: PhotoQuality.original,
         rtl: rtl,
         light: light,
         scale: scale,
@@ -262,11 +253,9 @@ void main() {
   group('on a computer', () {
     setUp(() => videoShrinkHereForTest = false);
 
-    testWidgets('a video goes whole, and the sheet says so: no size choice '
-        'for it', (t) async {
+    testWidgets('a video goes whole, and the sheet says so', (t) async {
       await open(t, most: 50 * _mb, picks: [video()]);
       expect(find.text(l10n.trayVideoDeskLine), findsOneWidget);
-      expect(find.text(l10n.videoQualityTitle), findsNothing);
       // its real size, and the limit, before send
       expect(find.textContaining('30.9'), findsWidgets);
       await shot(t, 'desktop');
