@@ -21,6 +21,7 @@ import 'package:kryfo/main.dart'
         HaloDb,
         coverToldResetForTest,
         engineCoverBlocked,
+        engineCoverGates,
         engineCoverHeld,
         engineCoverOldKnocks,
         engineCoverSet,
@@ -116,6 +117,8 @@ void main() {
 
   group('in the app', () {
     late List<String> calls;
+    // what the engine heard of the app's own gates
+    late List<bool> gates;
     late _Db db;
     setUp(() {
       SharedPreferences.setMockInitialValues({});
@@ -129,6 +132,8 @@ void main() {
       engineCoverBlocked = (j) => calls.add('blocked $j');
       engineCoverHeld = () => '';
       engineCoverOldKnocks = () {};
+      gates = [];
+      engineCoverGates = gates.add;
     });
 
     test('the engine hears the mode, on a change only', () async {
@@ -307,6 +312,18 @@ void main() {
         );
       },
     );
+
+    test('the engine hears the app\'s gates whatever the switch, on a '
+        'change only', () async {
+      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+      await app.setCoverSwitch(false);
+      await app.tellCoverForTest();
+      await app.tellCoverForTest();
+      expect(gates, [true]);
+      app.netDetailEvent('{"on":true,"kind":"cellular","saver":true}');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(gates, [true, false]);
+    });
 
     test('a blocked id not yet known holds the list back', () async {
       // no key in the row, and signal not open yet

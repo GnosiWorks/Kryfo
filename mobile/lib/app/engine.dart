@@ -902,6 +902,17 @@ class HaloEngine {
     }
   }
 
+  // the app's own gates, the switch aside: the stores' word is asked then
+  late final IdentFnDart _coverGates = _lib
+      .lookupFunction<IdentFn, IdentFnDart>('HaloCoverGates');
+  void coverGates(bool ok) {
+    try {
+      engineTake(_coverGates(ok ? 1 : 0));
+    } catch (e) {
+      dlog('engine: cover gates not set (${e.runtimeType})');
+    }
+  }
+
   // the everyday side's blocked peers, a json list of keys: never a target
   late final OneArgFnDart _coverBlocked = _lib
       .lookupFunction<OneArgFn, OneArgFnDart>('HaloCoverBlocked');

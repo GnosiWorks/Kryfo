@@ -108,6 +108,9 @@ var cover struct {
 	sync.Mutex
 	// the app's word: always-on, nothing registered for knocks
 	on bool
+	// the app's own gates open, its switch aside: the stores are asked
+	// then too, so a row with a switch of its own reads what they said
+	gates bool
 	// the main identity's addresses listened on, by runners on each
 	addrs map[string]int
 	// whose each address is: the subscription key and the peer
@@ -263,7 +266,28 @@ func coverSet(on bool) {
 		cover.looping = true
 		go coverLoop()
 	}
-	if on && !cover.infoLooping {
+	coverInfoStartLocked()
+}
+
+// the app's own gates, the switch aside: mode, linked, forgets, data saver
+//
+//export HaloCoverGates
+func HaloCoverGates(ok C.int) *C.char {
+	coverGatesSet(ok != 0)
+	return C.CString("ok")
+}
+
+func coverGatesSet(ok bool) {
+	cover.Lock()
+	defer cover.Unlock()
+	coverInitLocked()
+	cover.gates = ok
+	coverInfoStartLocked()
+}
+
+// the info loop runs while cover is on or the app's gates are open
+func coverInfoStartLocked() {
+	if (cover.on || cover.gates) && !cover.infoLooping {
 		cover.infoLooping = true
 		go coverInfoLoop()
 	}
@@ -667,11 +691,11 @@ func coverInfoYesLocked() bool {
 	return cover.infoYes && coverNow().Sub(cover.infoAt) < coverInfoHolds
 }
 
-// whether asking the stores could matter now: cover on, private, our
-// stores alone, not linked. a dormant build never asks
+// whether asking the stores could matter now: cover on or the app's gates
+// open, private, our stores alone, not linked. a dormant build never asks
 func coverInfoWanted() bool {
 	cover.Lock()
-	on := cover.on
+	on := cover.on || cover.gates
 	cover.Unlock()
 	return on && modeNeedsTor() && !isLinked(mainIdent) && coverOwnList() && torCarriesNow()
 }
@@ -721,7 +745,7 @@ func coverInfoLoop() {
 	wait := jitter(coverInfoFirst)
 	for {
 		cover.Lock()
-		if !cover.on {
+		if !cover.on && !cover.gates {
 			cover.infoLooping = false
 			cover.Unlock()
 			return
@@ -920,7 +944,7 @@ func coverReset() {
 	if cover.wake != nil {
 		close(cover.wake)
 	}
-	cover.on = false
+	cover.on, cover.gates = false, false
 	cover.addrs, cover.drops, cover.wake = nil, nil, nil
 	cover.who, cover.blocked, cover.blockedTold = nil, nil, false
 	cover.knockAt, cover.knockDir = time.Time{}, nil

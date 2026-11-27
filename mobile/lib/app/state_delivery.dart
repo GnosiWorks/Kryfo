@@ -35,6 +35,9 @@ void Function(String peersJson) engineCoverBlocked = (j) =>
 String Function() engineCoverHeld = () => engine.coverHeld();
 
 @visibleForTesting
+void Function(bool ok) engineCoverGates = (ok) => engine.coverGates(ok);
+
+@visibleForTesting
 void Function() engineCoverOldKnocks = () => engine.coverOldKnocks();
 
 @visibleForTesting
@@ -478,11 +481,20 @@ extension AppStateDelivery on AppState {
     if (on == _coverSaver) return;
     _coverSaver = on;
     if (on) _coverOff();
-    if (on && _coverAppOk) {
-      _coverAppOk = false;
-      notifyListeners();
-    }
+    if (on && _coverAppOk) _coverGatesAre(false);
     unawaited(_tellCover());
+  }
+
+  // the app's gates changed: the row reads them, and the engine asks the
+  // stores while they are open, whatever the switch
+  void _coverGatesAre(bool ok) {
+    _coverAppOk = ok;
+    try {
+      engineCoverGates(ok);
+    } catch (e) {
+      dlog('cover: gates not told (${e.runtimeType})');
+    }
+    notifyListeners();
   }
 
   // the engine's cover off now, with nothing to wait for
@@ -518,10 +530,7 @@ extension AppStateDelivery on AppState {
       dataSaver: _coverSaver,
     );
     final on = ok && _coverSwitch;
-    if (ok != _coverAppOk) {
-      _coverAppOk = ok;
-      notifyListeners();
-    }
+    if (ok != _coverAppOk) _coverGatesAre(ok);
     if (ok) await _tellCoverBlocked();
     if (gen != _coverGen || on == _coverTold) return;
     _coverTold = on;

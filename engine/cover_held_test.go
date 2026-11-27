@@ -300,3 +300,51 @@ func TestCoverLaneDialsQuietly(t *testing.T) {
 		t.Fatal("a real refused dial not counted")
 	}
 }
+
+// the stores are asked while the app's gates are open, whatever the
+// switch: a row with its own switch (the decoy's) reads what the real
+// one would. gates shut and the switch off, nothing is asked
+func TestCoverInfoAskedWithTheSwitchOff(t *testing.T) {
+	r := newCoverRig(t, 1)
+	cover.Lock()
+	cover.on, cover.infoYes = false, false
+	cover.Unlock()
+	if coverInfoWanted() {
+		t.Fatal("asked with the switch off and the gates shut")
+	}
+	old, oldFirst := coverInfoRetry, coverInfoFirst
+	coverInfoRetry, coverInfoFirst = 100*time.Millisecond, 200*time.Millisecond
+	t.Cleanup(func() { coverInfoRetry, coverInfoFirst = old, oldFirst })
+	coverGatesSet(true)
+	if !coverInfoWanted() {
+		t.Fatal("not asked with the gates open")
+	}
+	waitFor(t, "the loop asked", 20*time.Second, func() bool {
+		cover.Lock()
+		defer cover.Unlock()
+		return cover.infoYes
+	})
+	if w := coverHeld(); w != "" {
+		t.Fatalf("stores yes, switch off: %q", w)
+	}
+	for _, s := range []*relayStandIn{r.a, r.b} {
+		s.mu.Lock()
+		s.info = []string{"sfw-only"}
+		s.mu.Unlock()
+	}
+	if got := coverInfoRefresh(); got != "no" {
+		t.Fatalf("the stores' info: %q", got)
+	}
+	if w := coverHeld(); w != "relay" {
+		t.Fatalf("stores no, switch off: %q", w)
+	}
+	coverGatesSet(false)
+	waitFor(t, "the loop gone", 5*time.Second, func() bool {
+		cover.Lock()
+		defer cover.Unlock()
+		return !cover.infoLooping
+	})
+	if coverInfoWanted() {
+		t.Fatal("asked with the gates shut again")
+	}
+}
