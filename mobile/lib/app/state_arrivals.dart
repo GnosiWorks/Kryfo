@@ -514,7 +514,7 @@ extension AppStateArrivals on AppState {
       wire = withoutDeviceWords(wire);
       env = unwrapMessage(wire);
     }
-    await _takeShots(senderHaloId, env, db);
+    await _takeShots(senderHaloId, env, db, fromDevice: fromDevice);
     // a device's copy carries no caps of the phone's: they stay as they are
     final capsMoved = !fromDevice && await _takeCaps(senderHaloId, env, db);
     // their phone asks for this one's list: a frame of nothing carries it

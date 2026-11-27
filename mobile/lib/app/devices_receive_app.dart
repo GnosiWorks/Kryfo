@@ -157,6 +157,10 @@ void _bootDeviceReceive(DeviceState ds, DeviceSend send) {
 }
 
 extension AppStateDevices on AppState {
+  /// a contact's device's copy, filed as it would be once opened
+  @visibleForTesting
+  Future<RouteTo> applyDeviceCopyForTest(DevCopyIn c) => _applyDeviceCopy(c);
+
   // a line on a device pair: opened and admitted in device_receive.dart;
   // what a contact's device wrote is filed as theirs. one that throws comes
   // again, and what it opened to is kept for that

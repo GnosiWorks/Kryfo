@@ -16,7 +16,8 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         AppStateRoute,
         AppStateScreen,
-        AppStateReceive;
+        AppStateReceive,
+        AppStateDevices;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
@@ -320,6 +321,116 @@ void main() {
       expect(amy.shots('bob').on, isTrue);
     },
   );
+
+  // a frame from [from]'s linked computer, as its seal sends it: no key
+  Future<String> fromComputer(
+    _Phone from,
+    _Phone to,
+    String uid,
+    int at,
+  ) async {
+    addTearDown(() => onDesktop = false);
+    onDesktop = true;
+    from.use();
+    final w = await from.app.shotsOnWire(
+      to.me,
+      await wrapMessage(
+        'from the computer $uid',
+        msgUid: uid,
+        sender: asSender(from.me),
+        writtenAt: at,
+      ),
+    );
+    onDesktop = false;
+    expect(shotsBodyOf(w)!.containsKey(kShotsWire), isFalse);
+    return w;
+  }
+
+  Future<void> deviceCopy(_Phone to, String from, String frame) async {
+    to.use();
+    // these rows file no message (no unread count): the relay path drops
+    // that the same way, after the block is taken
+    try {
+      await to.app.applyDeviceCopyForTest((peer: from, frame: frame));
+    } on UnimplementedError catch (_) {}
+    await settle();
+  }
+
+  test('a message from their linked computer leaves the switch available, '
+      'and the next one from their phone still counts', () async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await text(bob, amy, 'b1');
+    final first = amy.shots('bob').can;
+    expect(first, greaterThan(0));
+    // phone, then computer: the computer says nothing of the phone
+    await deviceCopy(
+      amy,
+      'bob',
+      await fromComputer(bob, amy, 'b2', now + 5000),
+    );
+    expect(amy.shots('bob').can, first);
+    expect(amy.shots('bob').peerCan, isTrue);
+    // and the switch turns on from here
+    amy.use();
+    await amy.app.setChatShots('bob', true);
+    await settle();
+    expect(amy.shots('bob').blocking, isTrue);
+    // computer again, then phone: the phone's newer word moves it on
+    await deviceCopy(
+      amy,
+      'bob',
+      await fromComputer(bob, amy, 'b3', now + 6000),
+    );
+    expect(amy.shots('bob').blocking, isTrue);
+    bob.use();
+    final w = await wrapMessage(
+      'from the phone',
+      msgUid: 'b4',
+      sender: asSender('bob'),
+      writtenAt: now + 7000,
+    );
+    await amy.take('bob', [await bob.app.shotsOnWire('amy', w)]);
+    expect(amy.shots('bob').can, now + 7000);
+    expect(amy.shots('bob').blocking, isTrue);
+  });
+
+  test('their computer alone never makes the switch available', () async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await deviceCopy(amy, 'bob', await fromComputer(bob, amy, 'b1', now));
+    expect(amy.shots('bob').can, 0);
+    expect(amy.shots('bob').peerCan, isFalse);
+    // a word passed on as a device's copy still sets the block, and
+    // still says nothing of their phone
+    await amy.db.takeShots(
+      'bob',
+      ShotsWord(on: true, at: now),
+      counts: true,
+      written: now + 1000,
+      fromDevice: true,
+    );
+    expect((amy.shots('bob').can, amy.shots('bob').on), (0, true));
+    expect(amy.shots('bob').peerCan, isFalse);
+  });
+
+  test('their phone going back to an older Kryfo still turns it off, '
+      'whatever their computer sent', () async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await text(bob, amy, 'b1');
+    await deviceCopy(
+      amy,
+      'bob',
+      await fromComputer(bob, amy, 'b2', now + 5000),
+    );
+    expect(amy.shots('bob').peerCan, isTrue);
+    final w = await wrapMessage(
+      'from an older phone',
+      msgUid: 'b3',
+      sender: asSender('bob'),
+      writtenAt: now + 6000,
+    );
+    await amy.take('bob', [w]);
+    expect(amy.shots('bob').peerCan, isFalse);
+  });
 
   test('a hidden chat keeps its block in the vault', () async {
     final everyday = MemDb(), hidden = MemDb();
