@@ -154,6 +154,9 @@ class AppState extends ChangeNotifier {
   // uids being processed right now, to dedup near-simultaneous arrivals
   // (preview re-send racing a manual retry) before the db write lands.
   final Set<String> _inflightUids = <String>{};
+  // a plain message being filed, by sender, chat and uid: a second copy
+  // waits for the first (_fileArrival)
+  final Map<String, Future<void>> _uidArriving = {};
   // fetch rows a pass or an open's seal of left files is on: one at a time
   final Set<String> _fetchRowsBusy = <String>{};
   // messages their sender took back, by sender and uid, with when. a
