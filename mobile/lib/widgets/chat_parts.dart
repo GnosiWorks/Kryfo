@@ -39,6 +39,8 @@ Future<void> keyboardDown(BuildContext context) async {
 // right-to-left language, a plain fade when the phone asks for no movement.
 // the same widgets stand around the bubble before, during and after, so its
 // player or its image keeps its state when the entrance ends.
+const kBubbleInTime = Duration(milliseconds: 220);
+
 class BubbleEntrance extends StatefulWidget {
   final bool isOut;
   // only read when the row is first built: a rebuild never starts it again
@@ -66,7 +68,7 @@ class _BubbleEntranceState extends State<BubbleEntrance>
   void initState() {
     super.initState();
     if (!widget.active) return;
-    _c = AnimationController(vsync: this, duration: kHouseTime)..forward();
+    _c = AnimationController(vsync: this, duration: kBubbleInTime)..forward();
   }
 
   @override
@@ -85,7 +87,7 @@ class _BubbleEntranceState extends State<BubbleEntrance>
       child: widget.child,
       builder: (_, child) {
         final t = _c?.value ?? 1;
-        final m = still ? 1.0 : kHouseCurve.transform(t);
+        final m = still ? 1.0 : Curves.easeOutCubic.transform(t);
         final fade = Curves.easeOut.transform(
           (t / (still ? 0.55 : 0.6)).clamp(0.0, 1.0),
         );
@@ -471,7 +473,7 @@ class _SentTickState extends State<SentTick>
     with SingleTickerProviderStateMixin {
   late final AnimationController _nod = AnimationController(
     vsync: this,
-    duration: kHouseTime,
+    duration: const Duration(milliseconds: 200),
     value: 1,
   );
 
@@ -529,7 +531,7 @@ class _SentTickState extends State<SentTick>
         AnimatedBuilder(
           animation: _nod,
           builder: (_, child) => Transform.scale(
-            scale: 1.35 - 0.35 * kHouseCurve.transform(_nod.value),
+            scale: 1.2 - 0.2 * Curves.easeOutCubic.transform(_nod.value),
             child: child,
           ),
           child: TickMark(

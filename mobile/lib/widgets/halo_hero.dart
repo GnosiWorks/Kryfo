@@ -18,8 +18,14 @@ class HaloHero extends StatelessWidget {
     required this.child,
   });
 
+  // no flight when the phone asks for no movement: the page's fade alone
   @override
-  Widget build(BuildContext context) => Hero(
+  Widget build(BuildContext context) => HeroMode(
+    enabled: !(MediaQuery.maybeDisableAnimationsOf(context) ?? false),
+    child: _hero(context),
+  );
+
+  Widget _hero(BuildContext context) => Hero(
     tag: tag,
     createRectTween: createRectTween,
     flightShuttleBuilder: (flight, a, dir, from, to) {
@@ -45,16 +51,12 @@ class HaloHero extends StatelessWidget {
   );
 }
 
-// the shuttle a hero was given, a HaloHero's own or a plain hero's
+// the shuttle a hero was given, a HaloHero's own or a plain hero's. heroes
+// never nest, so a HaloHero above one is the one that made it
 HeroFlightShuttleBuilder? _given(BuildContext hero) {
-  Widget? parent;
-  hero.visitAncestorElements((e) {
-    parent = e.widget;
-    return false;
-  });
-  final p = parent;
-  return p is HaloHero
-      ? p.flightShuttleBuilder
+  final halo = hero.findAncestorWidgetOfExactType<HaloHero>();
+  return halo != null
+      ? halo.flightShuttleBuilder
       : (hero.widget as Hero).flightShuttleBuilder;
 }
 
