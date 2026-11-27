@@ -173,9 +173,16 @@ class PhoneFetchJob extends ChangeNotifier {
     file = const FetchFile(state: 'waiting');
     notifyListeners();
     if (!await phoneFetch.start(pack.version, k)) {
-      _refused = true;
+      // one from an earlier visit still going: this one follows it
+      final s = await phoneFetch.status();
+      final f = s.files[packageId(k)];
+      if (!s.running || f == null || f.state == 'idle') {
+        _refused = true;
+        notifyListeners();
+        return;
+      }
+      file = f;
       notifyListeners();
-      return;
     }
     _t ??= Timer.periodic(poll, (_) => _read());
   }
