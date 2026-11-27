@@ -310,11 +310,14 @@ void main() {
         find.ancestor(of: hero, matching: find.byType(SafeArea)),
         findsWidgets,
       );
-      // the photo is inside it, so the shuttle's crop ends on what shows
-      expect(
-        find.descendant(of: hero, matching: find.byType(InteractiveViewer)),
-        findsOneWidget,
+      // it zooms inside a viewer as big as the page, so a zoomed photo
+      // fills the screen and not only its own box
+      final viewer = find.ancestor(
+        of: hero,
+        matching: find.byType(InteractiveViewer),
       );
+      expect(viewer, findsOneWidget);
+      expect(t.getSize(viewer), screen);
     });
 
     testWidgets('a video plays where it is, and stops when swiped from', (
