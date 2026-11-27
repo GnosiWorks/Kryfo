@@ -218,6 +218,11 @@ class _Phone extends DevTestDb {
   @override
   Future<bool> isBackPaired(String peerId) async =>
       _flag(peerId, 'back_paired');
+  // his chat takes no hello: nobody here asked first
+  @override
+  Future<bool> theyAsked(String peerId) async => mem
+      .rows('hellos')
+      .any((r) => r['once'] == 1 && r['peer'] == peerId);
   @override
   Future<void> markBackPaired(String peerId) async => mem.update(
     'contacts',
