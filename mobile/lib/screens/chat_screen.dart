@@ -6569,9 +6569,9 @@ class _ChatScreenState extends State<ChatScreen>
             _helloWait = wait;
             return;
           }
+          // a failed row stays and its retry goes: it keeps its slot
           msg.sending = false;
           msg.failed = true;
-          if (slot) _sentCount--;
           if (devKeyFailed(e)) {
             _devKeyFailed = true;
           } else if (out == null) {
