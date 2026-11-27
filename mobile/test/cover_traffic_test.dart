@@ -64,9 +64,15 @@ class _Db extends HaloDb {
   @override
   Future<Map<String, Object?>?> getContact(String haloId) async =>
       xpub[haloId] == null ? null : {'halo_id': haloId, 'xpub': xpub[haloId]};
+  // runs first in the next setBlocked, before the row changes
+  Future<void> Function()? beforeBlock;
   @override
-  Future<void> setBlocked(String haloId, bool on) async =>
-      on ? blocked.add(haloId) : blocked.remove(haloId);
+  Future<void> setBlocked(String haloId, bool on) async {
+    final f = beforeBlock;
+    beforeBlock = null;
+    if (f != null) await f();
+    on ? blocked.add(haloId) : blocked.remove(haloId);
+  }
 }
 
 void main() {
@@ -254,6 +260,26 @@ void main() {
       gate.complete();
       await early;
       await blocking;
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      final told = calls.where((c) => c.startsWith('blocked')).toList();
+      expect(told.last, 'blocked ${jsonEncode(['cc' * 32])}');
+    });
+
+    test('a tell between the first and the block itself is told past',
+        () async {
+      db.xpub.addAll({'c3': 'cc' * 32});
+      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+      await app.tellCoverForTest();
+      // a helper round's tell reads the list after block()'s own tell and
+      // before the row says blocked
+      db.beforeBlock = () async {
+        final gate = Completer<void>();
+        db.slow = gate.future;
+        unawaited(app.tellCoverForTest());
+        await db.reading.future;
+        gate.complete();
+      };
+      await app.block('c3').catchError((_) {});
       await Future<void>.delayed(const Duration(milliseconds: 20));
       final told = calls.where((c) => c.startsWith('blocked')).toList();
       expect(told.last, 'blocked ${jsonEncode(['cc' * 32])}');
