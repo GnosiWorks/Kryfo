@@ -1487,7 +1487,12 @@ func torClientFor(lane string) (*http.Client, error) {
 	if key == "" {
 		key = "tor"
 	}
-	return cachedTorClient(key, laneKind(lane), func() string { return laneName(lane) })
+	// a dummy's client is built per dummy: no line of its own in the log
+	kind := laneKind(lane)
+	if kind == laneCover {
+		kind = ""
+	}
+	return cachedTorClient(key, kind, func() string { return laneName(lane) })
 }
 
 // the client kept under key, or one built over tor's socks listener under
@@ -1515,7 +1520,11 @@ func cachedTorClient(key, kind string, name func() string) (*http.Client, error)
 		if err != nil {
 			return nil, fmt.Errorf("tor dialer: %v", err)
 		}
-		c = torLaneClient(torDialCtx(d))
+		dial := torDialCtx(d)
+		if laneKind(key) == laneCover {
+			dial = torDialCtxQuiet(d)
+		}
+		c = torLaneClient(dial)
 		cachedNostrClientMu.Lock()
 		if gen == cachedNostrGen {
 			if have := cachedNostrClients[key]; have != nil {
@@ -1609,8 +1618,14 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 	if firstSendOf(ctx) {
 		bg = asFirstSend(bg)
 	}
+	// a dummy is on its way until its last copy is in or given up
+	landed := coverLandedOf(ctx)
+	if landed == nil {
+		landed = func() {}
+	}
 	if len(urls) == 0 {
 		bgCancel()
+		landed()
 		return 0
 	}
 
@@ -1629,6 +1644,7 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 			defer func() {
 				if atomic.AddInt32(&pending, -1) == 0 {
 					bgCancel()
+					defer landed()
 					tookMu.Lock()
 					var missed []string
 					for _, st := range stores {
@@ -1677,7 +1693,9 @@ func nostrPublishOn(ctx context.Context, lane string, ev nostr.Event, routeC <-c
 			}
 			if err != nil {
 				log.Printf("nostr: publish %s: %v", u, err)
-				if !routeGone(routeC) {
+				// a dummy's one-off circuit fails more than a warm one: it
+				// benches nothing real traffic needs
+				if !routeGone(routeC) && !dummy {
 					if relayAnswered(err) {
 						// tor carried the question and the answer
 						routeAliveOn(gen, u)

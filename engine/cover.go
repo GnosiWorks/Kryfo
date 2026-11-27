@@ -32,8 +32,8 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
-	"errors"
 	"encoding/json"
+	"errors"
 	"log"
 	"maps"
 	"math"
@@ -120,6 +120,9 @@ var cover struct {
 	// dir's file, and that dir
 	knockAt  time.Time
 	knockDir *string
+	// a stamp, or an old install's, asked for before the dir was known
+	knockLater time.Time
+	oldLater   bool
 	// our stores' word on cover: yes and when it was heard
 	infoYes     bool
 	infoAt      time.Time
@@ -331,7 +334,8 @@ func coverBlockedSet(peersJSON string) error {
 func coverKnockFile(dir string) string { return filepath.Join(dir, "cover_knock") }
 
 // when this phone last signed a knock registration, from the data dir's
-// file once per dir
+// file once per dir. a stamp asked for while no dir was known goes into
+// the file once one is
 func coverKnockAtLocked() time.Time {
 	dir := savedDataDir()
 	if cover.knockDir != nil && *cover.knockDir == dir {
@@ -339,19 +343,40 @@ func coverKnockAtLocked() time.Time {
 	}
 	cover.knockDir, cover.knockAt = &dir, time.Time{}
 	if dir == "" {
+		cover.knockAt = cover.knockLater
 		return cover.knockAt
 	}
 	b, err := vRead(coverKnockFile(dir))
-	if err != nil {
-		return cover.knockAt
+	kept := err == nil
+	if kept {
+		if n, err := strconv.ParseInt(strings.TrimSpace(string(b)), 10, 64); err == nil {
+			cover.knockAt = time.Unix(n, 0)
+		} else {
+			// a file that cannot be read: as if signed now
+			cover.knockAt = coverNow()
+		}
 	}
-	if n, err := strconv.ParseInt(strings.TrimSpace(string(b)), 10, 64); err == nil {
-		cover.knockAt = time.Unix(n, 0)
-	} else {
-		// a file that cannot be read: as if signed now
-		cover.knockAt = coverNow()
+	at := cover.knockLater
+	if cover.oldLater && !kept {
+		at = coverNow()
+	}
+	cover.knockLater, cover.oldLater = time.Time{}, false
+	if at.After(cover.knockAt) {
+		cover.knockAt = at
+		coverKnockKeepLocked(dir, at)
 	}
 	return cover.knockAt
+}
+
+func coverKnockKeepLocked(dir string, at time.Time) {
+	p := coverKnockFile(dir)
+	err := vWrite(p+".tmp", []byte(strconv.FormatInt(at.Unix(), 10)))
+	if err == nil {
+		err = vRename(p+".tmp", p)
+	}
+	if err != nil {
+		log.Printf("nostr: cover knock stamp not kept: %v", err)
+	}
 }
 
 // a knock registration is signed now, or may have been (a restore: the
@@ -364,20 +389,42 @@ func coverKnockSigned(wait time.Duration) {
 	now := coverNow()
 	cover.knockAt = now
 	if dir := *cover.knockDir; dir != "" {
-		p := coverKnockFile(dir)
-		err := vWrite(p+".tmp", []byte(strconv.FormatInt(now.Unix(), 10)))
-		if err == nil {
-			err = vRename(p+".tmp", p)
-		}
-		if err != nil {
-			log.Printf("nostr: cover knock stamp not kept: %v", err)
-		}
+		coverKnockKeepLocked(dir, now)
+	} else {
+		cover.knockLater = now
 	}
 	cover.Unlock()
 	end := time.Now().Add(wait)
 	for coverBusyNow() && time.Now().Before(end) {
 		time.Sleep(50 * time.Millisecond)
 	}
+}
+
+// an install that used a knock mode before 0.6.4 kept no stamp, and its
+// registrations may outlive their forgets: one now, when none is kept.
+// once: the file stays after its month
+//
+//export HaloCoverOldKnocks
+func HaloCoverOldKnocks() *C.char {
+	coverOldKnocks()
+	return C.CString("ok")
+}
+
+func coverOldKnocks() {
+	cover.Lock()
+	defer cover.Unlock()
+	coverInitLocked()
+	coverKnockAtLocked()
+	dir := *cover.knockDir
+	if dir == "" {
+		cover.oldLater = true
+		return
+	}
+	if _, err := vRead(coverKnockFile(dir)); err == nil {
+		return
+	}
+	cover.knockAt = coverNow()
+	coverKnockKeepLocked(dir, cover.knockAt)
 }
 
 // the app restored a backup: whatever the old install registered is not
@@ -532,26 +579,17 @@ func coverDrop(why string) {
 // why a dummy may not go now, "" when it may
 func coverGate() string {
 	cover.Lock()
-	on, busy, knock, told := cover.on, cover.busy, coverKnockLiveLocked(), cover.blockedTold
-	info := coverInfoYesLocked()
+	on, busy := cover.on, cover.busy
 	cover.Unlock()
-	switch {
-	case !on:
+	if !on {
 		return "off"
-	case knock:
-		return "knock"
-	case !told:
-		return "blocks"
+	}
+	if why := coverHeld(); why != "" {
+		return why
+	}
+	switch {
 	case busy:
 		return "busy"
-	case !modeNeedsTor():
-		return "route"
-	case isLinked(mainIdent):
-		return "linked"
-	case !coverOwnList():
-		return "public"
-	case !info:
-		return "relay"
 	case !torCarriesNow() || torIsPaused() || !routeOK():
 		return "offline"
 	case firstStoreDown() || backupsOn():
@@ -565,6 +603,37 @@ func coverGate() string {
 	}
 	return ""
 }
+
+// the gates that hold cover back for a while, the app's word aside: what
+// the settings row reads as paused. "" when none holds. the moments
+// between dummies (busy, offline, streams, the publish line) are not one
+func coverHeld() string {
+	cover.Lock()
+	coverInitLocked()
+	knock, told := coverKnockLiveLocked(), cover.blockedTold
+	info := coverInfoYesLocked()
+	cover.Unlock()
+	switch {
+	case knock:
+		return "knock"
+	case !told:
+		return "blocks"
+	case !modeNeedsTor():
+		return "route"
+	case isLinked(mainIdent):
+		return "linked"
+	case !coverOwnList():
+		return "public"
+	case !info:
+		return "relay"
+	}
+	return ""
+}
+
+// for the settings row, no draw and no count
+//
+//export HaloCoverHeld
+func HaloCoverHeld() *C.char { return C.CString(coverHeld()) }
 
 // every relay in the list is one of our stores' entries
 func coverOwnList() bool {
@@ -721,6 +790,8 @@ func coverTargetLocked(hidden map[string]bool) string {
 
 // one draw came due: a dummy, if every gate is open
 func coverFire() {
+	// the route the gate sees: one that ends after it takes the dummy along
+	routeC := routeEnded()
 	if why := coverGate(); why != "" {
 		coverDrop(why)
 		return
@@ -757,10 +828,13 @@ func coverFire() {
 	}
 	cover.busy = true
 	cover.Unlock()
+	var once sync.Once
 	done := func() {
-		cover.Lock()
-		cover.busy = false
-		cover.Unlock()
+		once.Do(func() {
+			cover.Lock()
+			cover.busy = false
+			cover.Unlock()
+		})
 	}
 	gw, err := coverWrap(me, target, size)
 	if err != nil {
@@ -786,10 +860,12 @@ func coverFire() {
 	cover.Unlock()
 	lane := coverLane()
 	go func() {
-		defer done()
-		ctx, cancel := context.WithTimeout(asCover(context.Background()), publishWait)
+		// busy until its last copy is in or given up (nostrPublishOn), and
+		// never past what a registration waits for
+		t := time.AfterFunc(publishWait+coverBusyMore, done)
+		ctx, cancel := context.WithTimeout(asCover(context.Background(), func() { t.Stop(); done() }), publishWait)
 		defer cancel()
-		if nostrPublishOn(ctx, lane, ev, routeEnded()) == 0 {
+		if nostrPublishOn(ctx, lane, ev, routeC) == 0 {
 			log.Printf("nostr: a cover wrap went nowhere")
 		}
 		// its sockets idle out as a real send's do, then the name goes
@@ -804,12 +880,28 @@ var coverPastGateHook func()
 // the public relays
 type coverKey struct{}
 
-func asCover(ctx context.Context) context.Context { return context.WithValue(ctx, coverKey{}, true) }
+// [landed] runs once its last copy is in or given up
+func asCover(ctx context.Context, landed func()) context.Context {
+	if landed == nil {
+		landed = func() {}
+	}
+	return context.WithValue(ctx, coverKey{}, landed)
+}
 
 func coverOf(ctx context.Context) bool {
-	c, _ := ctx.Value(coverKey{}).(bool)
+	_, c := ctx.Value(coverKey{}).(func())
 	return c
 }
+
+// what runs once a dummy's last copy is in, nil off a dummy
+func coverLandedOf(ctx context.Context) func() {
+	f, _ := ctx.Value(coverKey{}).(func())
+	return f
+}
+
+// past publishWait, the most a dummy stays on its way: a registration
+// waits this long for it (knock.go)
+const coverBusyMore = 5 * time.Second
 
 // the counters, for the tests and the hourly line
 func coverCounts() (sent, dropped, fetched int, drops map[string]int) {
@@ -832,6 +924,7 @@ func coverReset() {
 	cover.addrs, cover.drops, cover.wake = nil, nil, nil
 	cover.who, cover.blocked, cover.blockedTold = nil, nil, false
 	cover.knockAt, cover.knockDir = time.Time{}, nil
+	cover.knockLater, cover.oldLater = time.Time{}, false
 	cover.infoYes, cover.infoAt = false, time.Time{}
 	cover.sizes = [3]float64{}
 	cover.spent = nil

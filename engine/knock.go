@@ -421,7 +421,7 @@ func knockRegister(raw string) string {
 		// none still on its way when this one goes out
 		if !forget && !stamped {
 			stamped = true
-			coverKnockSigned(publishWait)
+			coverKnockSigned(publishWait + coverBusyMore)
 		}
 		wg.Add(1)
 		go func() {

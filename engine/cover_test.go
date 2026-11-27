@@ -1020,8 +1020,17 @@ func TestCoverIsQuietAfterAKnockRegistration(t *testing.T) {
 	if sent, _, _, d := coverCounts(); sent != 2 {
 		t.Fatalf("a month on: sent %d, drops %v", sent, d)
 	}
-	// a restore: as if one was signed now
+	// a restore: as if one was signed now. the stamp from above goes
+	// first, so only the restore can hold it
 	coverNow = time.Now
+	cover.Lock()
+	os.Remove(coverKnockFile(*cover.knockDir))
+	cover.knockAt = time.Time{}
+	cover.Unlock()
+	coverOne(t)
+	if sent, _, _, d := coverCounts(); sent != 3 {
+		t.Fatalf("no stamp: sent %d, drops %v", sent, d)
+	}
 	coverRestored()
 	coverFire()
 	if _, _, _, d := coverCounts(); d["knock"] != 3 {
@@ -1206,7 +1215,7 @@ func TestCoverPublishGoesToOurStoresAlone(t *testing.T) {
 	if err := easyjson.Unmarshal([]byte(gw.String()), &ev); err != nil {
 		t.Fatal(err)
 	}
-	ctx, cancel := context.WithTimeout(asCover(context.Background()), 20*time.Second)
+	ctx, cancel := context.WithTimeout(asCover(context.Background(), nil), 20*time.Second)
 	defer cancel()
 	if ok := nostrPublishOn(ctx, laneEveryday, ev, routeEnded()); ok == 0 {
 		t.Fatal("taken by none")
