@@ -132,17 +132,28 @@ Future<bool> _launch(String path) async {
     }
   }
   if (Platform.isLinux) {
-    try {
-      // no shell: the path is xdg-open's one argument
-      final r = await Process.run('xdg-open', [
-        path,
-      ]).timeout(const Duration(seconds: 15));
-      return r.exitCode == 0;
-    } catch (_) {
-      return false;
-    }
+    // no shell: the path is xdg-open's one argument
+    return xdgOpened(() => Process.run('xdg-open', [path]));
   }
   return false;
+}
+
+/// what xdg-open's run says: it opened the file. without a desktop of its
+/// own it runs the app itself and returns only when that app closes, so
+/// one still running past [limit] has opened it, and its copy stays
+@visibleForTesting
+Future<bool> xdgOpened(
+  Future<ProcessResult> Function() run, {
+  Duration limit = const Duration(seconds: 15),
+}) async {
+  try {
+    final r = await run().timeout(limit);
+    return r.exitCode == 0;
+  } on TimeoutException {
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
 // windows' mark of a file from the internet: office opens it in protected

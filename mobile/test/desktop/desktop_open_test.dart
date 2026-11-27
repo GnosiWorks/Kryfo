@@ -2,6 +2,7 @@
 // "Open with" on a computer: a plain copy in Downloads/Kryfo opened by the
 // default app; nothing that runs ever goes; names that cannot hurt; a
 // failed open takes its copy away again
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -139,4 +140,26 @@ void main() {
     );
     expect(await none.open(src.path, 'a.pdf'), 'refused');
   });
+
+  test(
+    'xdg-open still running past its wait has opened it: the copy stays',
+    () async {
+      final hangs = Completer<ProcessResult>();
+      expect(
+        await xdgOpened(
+          () => hangs.future,
+          limit: const Duration(milliseconds: 50),
+        ),
+        isTrue,
+      );
+      expect(await xdgOpened(() async => ProcessResult(1, 0, '', '')), isTrue);
+      expect(await xdgOpened(() async => ProcessResult(1, 4, '', '')), isFalse);
+      expect(
+        await xdgOpened(
+          () async => throw const ProcessException('xdg-open', []),
+        ),
+        isFalse,
+      );
+    },
+  );
 }
