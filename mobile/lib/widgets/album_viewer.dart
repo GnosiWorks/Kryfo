@@ -327,6 +327,8 @@ class AlbumViewerState extends State<AlbumViewer>
                 path: item.path,
                 onZoom: _zoom,
                 onTap: () => setState(() => _chrome = !_chrome),
+                onPull: _dragUpdate,
+                onPullEnd: _dragEnd,
                 hero: fly ? tag : null,
               );
         // a photo flies as the photo, not as the page around it
@@ -568,6 +570,9 @@ class _PhotoPage extends StatefulWidget {
   final String path;
   final ValueChanged<bool> onZoom;
   final VoidCallback onTap;
+  // the pull that closes the album
+  final GestureDragUpdateCallback? onPull;
+  final GestureDragEndCallback? onPullEnd;
   // the tag it flies under, to and from its tile
   final Object? hero;
   const _PhotoPage({
@@ -575,6 +580,8 @@ class _PhotoPage extends StatefulWidget {
     required this.path,
     required this.onZoom,
     required this.onTap,
+    this.onPull,
+    this.onPullEnd,
     this.hero,
   });
   @override
@@ -670,6 +677,8 @@ class _PhotoPageState extends State<_PhotoPage>
         panEnabled: _zoomed,
         onInteractionStart: (_) => _ease.stop(),
         onInteractionEnd: (_) => _set(_zoom.value.getMaxScaleOnAxis() > 1.01),
+        onPull: _zoomed ? null : widget.onPull,
+        onPullEnd: _zoomed ? null : widget.onPullEnd,
         frame: hero == null
             ? null
             : (photo) => HaloHero(

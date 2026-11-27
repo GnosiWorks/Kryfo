@@ -85,6 +85,8 @@ class PhotoZoomFrame extends StatelessWidget {
     this.frame,
     this.onInteractionStart,
     this.onInteractionEnd,
+    this.onPull,
+    this.onPullEnd,
   });
 
   final PhotoZoom zoom;
@@ -93,6 +95,10 @@ class PhotoZoomFrame extends StatelessWidget {
   final Widget Function(Widget photo)? frame;
   final GestureScaleStartCallback? onInteractionStart;
   final GestureScaleEndCallback? onInteractionEnd;
+  // the pull that closes it, at 1x. it sits inside the zoom so a pull wins
+  // over the pinch's own claim on one finger, wherever it starts
+  final GestureDragUpdateCallback? onPull;
+  final GestureDragEndCallback? onPullEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +112,12 @@ class PhotoZoomFrame extends StatelessWidget {
       onInteractionEnd: onInteractionEnd,
       child: KeyedSubtree(
         key: zoom.scene,
-        child: SafeArea(child: Center(child: frame?.call(photo) ?? photo)),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onVerticalDragUpdate: onPull,
+          onVerticalDragEnd: onPullEnd,
+          child: SafeArea(child: Center(child: frame?.call(photo) ?? photo)),
+        ),
       ),
     );
   }

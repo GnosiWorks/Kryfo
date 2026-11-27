@@ -222,6 +222,28 @@ void main() {
     expect(find.byType(PhotoViewer), findsNothing);
   });
 
+  testWidgets('a quick pull anywhere wins over the pinch and closes it', (
+    t,
+  ) async {
+    await open(t, await picture(t, 1200, 400));
+    for (final at in const [Offset(180, 120), Offset(180, 380)]) {
+      expect(find.byType(PhotoViewer), findsOneWidget);
+      // big steps: the pinch's slop is passed on the first move too
+      final g = await t.startGesture(at);
+      for (var i = 0; i < 4; i++) {
+        await g.moveBy(const Offset(0, 60));
+        await t.pump();
+      }
+      await g.up();
+      await t.pumpAndSettle();
+      expect(find.byType(PhotoViewer), findsNothing);
+      if (at.dy < 300) {
+        await t.tap(find.byKey(const ValueKey('thumb')));
+        await t.pumpAndSettle();
+      }
+    }
+  });
+
   testWidgets('reduced motion: a double tap zooms at once', (t) async {
     await open(t, await picture(t, 900, 1200), still: true);
     await t.tapAt(const Offset(180, 380));

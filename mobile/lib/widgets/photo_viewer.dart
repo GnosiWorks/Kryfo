@@ -295,9 +295,6 @@ class _PhotoViewerState extends State<PhotoViewer>
               onTap: _tap,
               onDoubleTapDown: (d) => _tapAt = d.globalPosition,
               onDoubleTap: _doubleTap,
-              // a zoomed photo pans instead
-              onVerticalDragUpdate: _zoomed ? null : _dragUpdate,
-              onVerticalDragEnd: _zoomed ? null : _dragEnd,
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -323,6 +320,9 @@ class _PhotoViewerState extends State<PhotoViewer>
             // a pinch takes over from a zoom still easing
             onInteractionStart: (_) => _ease.stop(),
             onInteractionEnd: _zoomEnded,
+            // a zoomed photo pans instead
+            onPull: _zoomed ? null : _dragUpdate,
+            onPullEnd: _zoomed ? null : _dragEnd,
             frame: tag == null
                 ? null
                 : (photo) => HaloHero(
