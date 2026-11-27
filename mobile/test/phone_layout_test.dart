@@ -147,7 +147,8 @@ class _GroupDb implements HaloDb {
       throw UnimplementedError('${i.memberName}');
 }
 
-Future<void> _chatWorld(WidgetTester t) async {
+// [request]: two of ours to someone who has not accepted yet
+Future<void> _chatWorld(WidgetTester t, {bool request = false}) async {
   _prefs();
   useEngineForTest(SayHiRelay());
   lockState.openForTest();
@@ -167,10 +168,11 @@ Future<void> _chatWorld(WidgetTester t) async {
       'first_seen': 1,
       'last_seen': 1,
       'accepted': 1,
-      'back_paired': 1,
+      'back_paired': request ? 0 : 1,
     });
     for (final (uid, dir, text, at) in [
-      ('u-in', 'in', 'see you at the bridge', 1000),
+      if (!request) ('u-in', 'in', 'see you at the bridge', 1000),
+      if (request) ('u-hi', 'out', 'hi, we met at the bridge', 1000),
       ('u-out', 'out', 'on my way now, a long line to fill the bubble', 2000),
     ]) {
       await m.insert('messages', {
@@ -179,6 +181,7 @@ Future<void> _chatWorld(WidgetTester t) async {
         'plaintext': text,
         'msg_uid': uid,
         'sent_at': at,
+        if (request) 'sent': 1,
       });
     }
     final db = SayHiDb(m, HaloContainer.everyday);
@@ -253,6 +256,28 @@ void main() {
     // the field's word keeps one line, however narrow large text makes it
     final field = t.widget<TextField>(find.byType(TextField).last);
     expect(field.decoration!.hint, isA<ComposerHint>());
+    await devClose(t);
+  });
+
+  testWidgets('a request of ours shows its line and one tick', (t) async {
+    await _chatWorld(t, request: true);
+    await devOpen(
+      t,
+      const ChatScreen(
+        peerHaloId: _peer,
+        peerOnion: '',
+        peerXPub: 'abab',
+        avatarSeed: _peer,
+      ),
+      size: _phone,
+      ratio: 3,
+      still: true,
+    );
+    await _settle(t);
+    await expectLater(
+      find.byType(ChatScreen),
+      matchesGoldenFile('goldens/phone_request.png'),
+    );
     await devClose(t);
   });
 

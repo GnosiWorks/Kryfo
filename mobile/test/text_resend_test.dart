@@ -255,6 +255,15 @@ class _Engine implements HaloEngine {
     return c.future;
   }
 
+  // a stranger's first-contact address: the same wait as the relay
+  @override
+  Future<String> sendFirstContact(
+    int ident,
+    String peerXPubHex,
+    String fcPkHex,
+    String b64Cipher,
+  ) => nostrSend(ident, peerXPubHex, b64Cipher);
+
   @override
   String myEdPubkey() => 'ed-me';
   @override
@@ -1008,7 +1017,10 @@ void main() {
 
   // the last here: the store stays marked restored after it
   // before the restore below, which marks this phone restored for the rest
+  // someone found by a link or a name: their first-contact address is known
   Future<void> unpaired() async {
+    await appState.rememberPeerFc(_peer, 'cd' * 32);
+    addTearDown(() => appState.forgetPeerFc(_peer));
     await mem.update(
       'contacts',
       {'back_paired': 0},
@@ -1028,7 +1040,7 @@ void main() {
 
   Future<void> answered(WidgetTester t) async {
     for (final c in relay.sends) {
-      if (!c.isCompleted) c.complete('');
+      if (!c.isCompleted) c.complete('ok');
     }
     await settle(t);
   }
@@ -1098,6 +1110,9 @@ void main() {
     await settle(t);
     expect(find.text(l10n.chatSeesInRequests), findsNothing);
     expect(find.text(l10n.chatMessageRequest), findsNothing);
+    // the tick stays a tick, never a clock again
+    expect(find.byType(SentTick), findsOneWidget);
+    expect(find.byIcon(Icons.schedule_rounded), findsNothing);
     await devClose(t);
   });
 
@@ -1117,6 +1132,8 @@ void main() {
     appState.chatChanged(_peer);
     await settle(t);
     expect(find.text(l10n.chatSeesInRequests), findsNothing);
+    expect(find.byType(SentTick), findsOneWidget);
+    expect(find.byIcon(Icons.schedule_rounded), findsNothing);
     await devClose(t);
   });
 
