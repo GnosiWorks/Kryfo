@@ -4999,6 +4999,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsAppLock => 'Блокування Kryfo';
 
   @override
+  String get settingsCoverTraffic => 'Легкий маскувальний трафік';
+
+  @override
+  String get settingsCoverTrafficLine => 'Надсилає невеликі порожні повідомлення до вашої власної скриньки, поки ви користуєтеся Kryfo.';
+
+  @override
   String get settingsBlockedByAndroid => 'Блокує Android';
 
   @override
@@ -6689,6 +6695,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsOff => 'Вимкнено';
+
+  @override
+  String get settingsPaused => 'Пауза';
 
   @override
   String get settingsNotifications => 'Сповіщення';

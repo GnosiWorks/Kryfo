@@ -1555,6 +1555,7 @@ extension AppStateOwn on AppState {
           : null;
       if ((b == 0 || b == 1) && (b == 1) != await live.isBlocked(id)) {
         await live.setBlocked(id, b == 1);
+        await appState._tellCoverBlocked();
       }
       // a chat moved in the inbox there moves here
       if (inbox != null) await _inboxFromDevice(id, inbox);

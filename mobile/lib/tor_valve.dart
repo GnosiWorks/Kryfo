@@ -5,6 +5,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'auto_restart.dart';
+import 'media_progress.dart' show transferMovingNow;
 
 enum ValveStage { hidden, offer, working, cooling, restart }
 
@@ -40,11 +41,15 @@ ValveStage valveStageAt({
   required bool triedFailed,
   bool restartBlocked = false,
   bool triedAuto = false,
+  bool moving = false,
 }) {
   // a decoy sends nothing, outside onion there is no tor to restart, and
   // with no network at all neither would help
   if (quiet || !private || !online) return ValveStage.hidden;
   if (busy) return ValveStage.working;
+  // a transfer's bytes are moving over tor: the connection works, and a
+  // reconnect would cut it
+  if (moving) return ValveStage.hidden;
   final since = waitingSince;
   if (since == null || now.difference(since) < kValveAfter) {
     return ValveStage.hidden;
@@ -260,5 +265,6 @@ class TorValve extends ChangeNotifier {
     triedFailed: _triedFailed,
     restartBlocked: restartBlocked,
     triedAuto: _triedAuto,
+    moving: transferMovingNow(now ?? _clock()),
   );
 }

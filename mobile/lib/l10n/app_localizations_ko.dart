@@ -4900,6 +4900,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAppLock => '앱 잠금';
 
   @override
+  String get settingsCoverTraffic => '가벼운 더미 트래픽';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo를 사용하는 동안 내 받은편지함으로 작은 더미 메시지를 보냅니다.';
+
+  @override
   String get settingsBlockedByAndroid => 'Android가 차단함';
 
   @override
@@ -6555,6 +6561,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsOff => '꺼짐';
+
+  @override
+  String get settingsPaused => '일시 중지';
 
   @override
   String get settingsNotifications => '알림';

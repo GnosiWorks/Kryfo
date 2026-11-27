@@ -4900,6 +4900,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsAppLock => 'アプリロック';
 
   @override
+  String get settingsCoverTraffic => '軽いカバートラフィック';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfoの使用中に、自分の受信箱へ小さな空メッセージを送ります。';
+
+  @override
   String get settingsBlockedByAndroid => 'Androidがブロック中';
 
   @override
@@ -6555,6 +6561,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsOff => 'オフ';
+
+  @override
+  String get settingsPaused => '一時停止';
 
   @override
   String get settingsNotifications => '通知';

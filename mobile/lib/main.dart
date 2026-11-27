@@ -46,6 +46,7 @@ import 'desktop/desktop_mode.dart'
         containerSettled,
         keepComputerDecoyNote,
         kComputerDecoyNote,
+        deskQuitting,
         onDesktop,
         shotsHonouredHere,
         startEngineIn,
@@ -120,6 +121,7 @@ import 'media_send.dart';
 import 'msg_order.dart';
 import 'send_order.dart';
 import 'media_resend.dart';
+import 'cover_traffic.dart';
 import 'delivery_mode.dart';
 import 'bridge_mode.dart';
 import 'screens/bridges_screen.dart' show BridgesScreen;

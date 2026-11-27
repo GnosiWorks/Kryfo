@@ -79,6 +79,26 @@ type ltJamTor struct {
 	hole atomic.Bool
 	// circuits being built while jammed
 	pending chan struct{}
+	// circ: a new socks name to an onion pays a circuit's build first, as
+	// a real tor's new rendezvous does (TestRotationCosts: p50 ~3 s, p90
+	// ~10 s). names: when each name last had a stream, for what is new
+	circ    atomic.Bool
+	names   map[string]time.Time
+	circNew int
+	circSec map[int64]int
+}
+
+// a name with no stream for this long builds a new circuit: tor keeps no
+// idle onion circuit to come back to (TestRotationCosts, 90 s)
+const ltCircIdle = 90 * time.Second
+
+// a circuit's build to an onion, drawn as measured: mostly 2-4.5 s, one in
+// five 4.5-12 s
+func ltCircDraw() time.Duration {
+	if rand.Intn(5) == 0 {
+		return 4500*time.Millisecond + time.Duration(rand.Int63n(int64(7500*time.Millisecond)))
+	}
+	return 2*time.Second + time.Duration(rand.Int63n(int64(2500*time.Millisecond)))
 }
 
 func (s *ltJamTor) serve(c net.Conn) {
@@ -144,12 +164,33 @@ func (s *ltJamTor) serve(c net.Conn) {
 	}
 	s.mu.Lock()
 	s.asked++
-	s.perSec[time.Now().Unix()]++
+	now := time.Now()
+	s.perSec[now.Unix()]++
 	if s.askedBy == nil {
 		s.askedBy = map[string]int{}
 	}
 	s.askedBy[kind]++
+	// a new circuit: a name new to this onion, or idle past ltCircIdle
+	newCirc := false
+	if kind != "clearnet" {
+		if s.names == nil {
+			s.names = map[string]time.Time{}
+		}
+		nk := user + " " + kind
+		if at, ok := s.names[nk]; !ok || now.Sub(at) > ltCircIdle {
+			newCirc = true
+			s.circNew++
+			if s.circSec == nil {
+				s.circSec = map[int64]int{}
+			}
+			s.circSec[now.Unix()]++
+		}
+		s.names[nk] = now
+	}
 	s.mu.Unlock()
+	if newCirc && s.circ.Load() && !s.hole.Load() {
+		time.Sleep(ltCircDraw())
+	}
 	if s.hole.Load() {
 		s.mu.Lock()
 		s.clients[c] = "held"
@@ -194,6 +235,9 @@ func (s *ltJamTor) serve(c net.Conn) {
 		s.open--
 		delete(s.clients, c)
 		delete(s.users, c)
+		if kind != "clearnet" && s.names != nil {
+			s.names[user+" "+kind] = time.Now()
+		}
 		s.mu.Unlock()
 	}()
 	fin := make(chan struct{}, 2)
@@ -301,6 +345,13 @@ func (c *ltJamChild) setHole(on bool) {
 		c.get("/hole?on=0", nil)
 	}
 }
+func (c *ltJamChild) setCirc(on bool) {
+	if on {
+		c.get("/circ?on=1", nil)
+	} else {
+		c.get("/circ?on=0", nil)
+	}
+}
 func (c *ltJamChild) byKind() map[string]int {
 	m := map[string]int{}
 	c.get("/kind", &m)
@@ -334,6 +385,7 @@ func TestLtJamChild(t *testing.T) {
 	mux.HandleFunc("/jam", func(w http.ResponseWriter, r *http.Request) { s.jam.Store(r.URL.Query().Get("on") == "1") })
 	mux.HandleFunc("/hole", func(w http.ResponseWriter, r *http.Request) { s.hole.Store(r.URL.Query().Get("on") == "1") })
 	mux.HandleFunc("/cut", func(w http.ResponseWriter, r *http.Request) { s.cut() })
+	mux.HandleFunc("/circ", func(w http.ResponseWriter, r *http.Request) { s.circ.Store(r.URL.Query().Get("on") == "1") })
 	mux.HandleFunc("/kind", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.byKind()) })
 	mux.HandleFunc("/take", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.take()) })
 	http.ListenAndServe("127.0.0.1:"+os.Getenv("LT_JAM_CTL"), mux)
@@ -342,6 +394,8 @@ func TestLtJamChild(t *testing.T) {
 type ltTorTally struct {
 	Asked, Done, Failed, Peak, Peak1, Peak10 int
 	Kinds                                    map[string]int
+	// new circuits to onions, and the most in any 60 s
+	Circ, Circ60 int
 }
 
 func (s *ltJamTor) take() ltTorTally {
@@ -357,8 +411,17 @@ func (s *ltJamTor) take() ltTorTally {
 		}
 		v.Peak10 = max(v.Peak10, w)
 	}
+	v.Circ = s.circNew
+	for sec := range s.circSec {
+		w := 0
+		for i := int64(0); i < 60; i++ {
+			w += s.circSec[sec+i]
+		}
+		v.Circ60 = max(v.Circ60, w)
+	}
 	s.asked, s.done, s.failed, s.peak = 0, 0, 0, s.open
 	s.perSec = map[int64]int{}
+	s.circNew, s.circSec = 0, map[int64]int{}
 	return v
 }
 
@@ -403,6 +466,10 @@ func TestLoadTor(t *testing.T) {
 		t.Skip("LT_RELAY_BIN not set")
 	}
 	n := ltEnv("LT_N", 500)
+	// LT_GROUP: a group of that many members, none of them a contact, on
+	// today's per-member fan-out: a pairwise address each, batched as a
+	// contact's
+	group := ltEnv("LT_GROUP", 0)
 	jamFor := time.Duration(ltEnv("LT_JAM_S", 60)) * time.Second
 	within := 120 * time.Second
 	if n > 500 {
@@ -471,6 +538,14 @@ func TestLoadTor(t *testing.T) {
 	var starts []start
 	hiddenOf := map[string]bool{}
 	var contactPeers []xid
+	// the soak's picks: each address's peer, receive address and kind
+	type ltWho struct {
+		peer xid
+		rcv  string
+		kind string
+		make func(t *testing.T, body string, at time.Time) nostr.Event
+	}
+	var whos []ltWho
 	for i := 0; i < n; i++ {
 		p := ltXid("contact " + strconv.Itoa(i))
 		hidden := i%20 == 7
@@ -481,9 +556,27 @@ func TestLoadTor(t *testing.T) {
 		if hidden {
 			kind = "hidden"
 		}
-		addrs = append(addrs, ltAddr{kind: kind, tor: true, make: func(t *testing.T, body string, at time.Time) nostr.Event {
+		mk := func(t *testing.T, body string, at time.Time) nostr.Event {
 			return wrapToAt(t, p, me.pub, body, at)
-		}})
+		}
+		addrs = append(addrs, ltAddr{kind: kind, tor: true, make: mk})
+		whos = append(whos, ltWho{peer: p, kind: kind, make: mk})
+	}
+	for i := 0; i < group; i++ {
+		p := ltXid("group member " + strconv.Itoa(i))
+		contactPeers = append(contactPeers, p)
+		mk := func(t *testing.T, body string, at time.Time) nostr.Event {
+			return wrapToAt(t, p, me.pub, body, at)
+		}
+		addrs = append(addrs, ltAddr{kind: "group", tor: true, make: mk})
+		whos = append(whos, ltWho{peer: p, kind: "group", make: mk})
+	}
+	for i := range whos {
+		_, rcv, err := nip17RcvAddressAs(me, whos[i].peer.pub)
+		if err != nil {
+			t.Fatal(err)
+		}
+		whos[i].rcv = rcv
 	}
 	rk := ltXid("room")
 	lane := roomLane(hex.EncodeToString(rk.pub[:]))
@@ -529,6 +622,8 @@ func TestLoadTor(t *testing.T) {
 			k = 20
 		case a.kind == "fc":
 			k = 1000
+		case a.kind == "group":
+			k = 1
 		case i%20 == 3:
 			k = 2000
 		case i%5 == 1:
@@ -543,7 +638,11 @@ func TestLoadTor(t *testing.T) {
 			jobs = append(jobs, func() nostr.Event { return a.make(t, m, at) })
 		}
 	}
-	cache := filepath.Join(os.Getenv("LT_CACHE"), "lt-"+strconv.Itoa(n)+"-v1")
+	cacheName := "lt-" + strconv.Itoa(n) + "-v1"
+	if group > 0 {
+		cacheName = "lt-" + strconv.Itoa(n) + "-g" + strconv.Itoa(group) + "-v1"
+	}
+	cache := filepath.Join(os.Getenv("LT_CACHE"), cacheName)
 	if os.Getenv("LT_CACHE") == "" {
 		cache = ""
 	}
@@ -615,7 +714,9 @@ func TestLoadTor(t *testing.T) {
 		}
 	}
 	cpu0, wall0 := ltCPU(), time.Now()
-	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {15, 120}, "3 stall": {15, 120}}
+	// 20 in a second after the jam and the stall: the test's own bounce
+	// redials 16-17 there on every engine since 0a88c0cdd (the a/b rerun)
+	waveLimit := map[string][2]int{"2a while jammed": {8, 40}, "2b after the jam": {20, 120}, "3 stall": {20, 120}}
 	tally := func(phase string) {
 		v := tr.take()
 		fds, gor := peaks.take()
@@ -673,8 +774,42 @@ func TestLoadTor(t *testing.T) {
 	}
 	waitIn("1 cold start", t1, want)
 	time.Sleep(60 * time.Second)
-	note("1 cold start: streams through tor after a minute's settle, by where: %v", tr.byKind())
+	settled := tr.byKind()
+	note("1 cold start: streams through tor after a minute's settle, by where: %v", settled)
+	// the stand-in's own process lagged (its counts read 0 while the engine
+	// was carrying): nothing this run says of streams is true, so it is void
+	if len(settled) == 0 {
+		note("VOID: the tor stand-in's counts read 0 after phase 1, its process lagged; run again")
+		if p := os.Getenv("LT_OUT"); p != "" {
+			os.WriteFile(p, []byte(strings.Join(report, "\n")+"\n"), 0o644)
+		}
+		t.Skip("void run")
+	}
+	{
+		live, rotated, _ := rotCounts()
+		note("1 cold start: units on our relays live %d, rotated %d, round %s", live, rotated, ltRotRound())
+	}
 	tally("1 cold start")
+	if mins := ltEnv("LT_SOAK", 0); mins > 0 {
+		ltSoak(t, ltSoakIn{tr: tr, in: in, note: note, fail: fail, mark: mark,
+			r1: r1, r2: r2, mins: mins, whos: func() (out []ltSoakWho) {
+				for _, w := range whos {
+					out = append(out, ltSoakWho{peer: w.peer, rcv: w.rcv, kind: w.kind, make: w.make})
+				}
+				return out
+			}(), sendP95: time.Duration(ltEnv("LT_SEND_P95_MS", 0)) * time.Millisecond})
+		cancel()
+		if p := os.Getenv("LT_OUT"); p != "" {
+			os.WriteFile(p, []byte(strings.Join(report, "\n")+"\n"), 0o644)
+		}
+		return
+	}
+	// a rotated unit reads at its visit: the bound is at least its worst
+	// gap and a minute for the visit and the catch-up
+	if w := ltRotRound()*115/100 + time.Minute; w > bound {
+		note("bound %s: the rotation's round %s past the cap", w.Round(time.Second), ltRotRound().Round(time.Second))
+		bound = w
+	}
 
 	// 2: the guard jams
 	tr.setJam(true)

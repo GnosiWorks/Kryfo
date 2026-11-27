@@ -18,6 +18,16 @@ import '../container.dart' show HaloContainer;
 /// and test the phone's behaviour there
 bool onDesktop = false;
 
+/// what stops as the computer's app quits, before the process goes: the
+/// tray keeps it running, so only a quit ends what runs while it is in use
+void Function()? deskQuitting;
+
+void runDeskQuitting() {
+  try {
+    deskQuitting?.call();
+  } catch (_) {}
+}
+
 /// what a computer's wipe for a link hands its next run, in the
 /// environment: that run opens onboarding's link at once
 const kLinkNextEnv = 'KRYFO_LINK_NEXT';

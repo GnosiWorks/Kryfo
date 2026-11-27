@@ -474,3 +474,10 @@ func sweepRetryDelay() time.Duration {
 func firstSweepDelay() time.Duration {
 	return time.Duration(mrand.Int64N(int64(sweepRound()) + 1))
 }
+
+// when rcvPk last brought something, as far as this process knows, else def
+func liveHeardOf(rcvPk string, def int64) int64 {
+	liveMu.Lock()
+	defer liveMu.Unlock()
+	return max(def, liveLast[rcvPk])
+}

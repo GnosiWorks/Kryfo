@@ -910,3 +910,44 @@ func TestDropValuesClearTheirSecret(t *testing.T) {
 		t.Fatal("the drop secret stayed in memory")
 	}
 }
+
+// a download follows the mode: direct in fast, tor in private. a hidden chat's file, and every
+// blind fetch for hidden chats closed, goes over tor in every mode
+func TestDropFetchFollowsTheMode(t *testing.T) {
+	_, lanes := dropRig(t)
+	var direct atomic.Int64
+	old := dropDirectDial
+	dropDirectDial = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		direct.Add(1)
+		return (&net.Dialer{}).DialContext(ctx, network, addr)
+	}
+	oldMode := currentMode()
+	t.Cleanup(func() { dropDirectDial = old; transportMode.Store(oldMode) })
+	path, _ := writeRandom(t, dropChunk+10)
+	s := mustSend(t, sendJob(path, "uid1", "alice"))
+	fetchAs := func(mode string, tor, blind bool) (torDials int, directDials int64) {
+		transportMode.Store(mode)
+		*lanes = nil
+		direct.Store(0)
+		var job dropFetchJob
+		json.Unmarshal([]byte(fetchJob(s, filepath.Join(t.TempDir(), "got.bin"))), &job)
+		job.Tor, job.Blind = tor, blind
+		b, _ := json.Marshal(job)
+		if r := dropFetch(string(b)); r != "ok" && r != "held" {
+			t.Fatalf("%s fetch: %s", mode, r)
+		}
+		return len(*lanes), direct.Load()
+	}
+	if tor, d := fetchAs(modeBalanced, false, false); tor != 0 || d == 0 {
+		t.Fatalf("fast: %d tor clients, %d direct dials, want direct only", tor, d)
+	}
+	if tor, d := fetchAs(modePrivate, false, false); tor == 0 || d != 0 {
+		t.Fatalf("private: %d tor clients, %d direct dials, want tor only", tor, d)
+	}
+	if tor, d := fetchAs(modeBalanced, true, false); tor == 0 || d != 0 {
+		t.Fatalf("a hidden chat's file in fast: %d tor clients, %d direct dials, want tor only", tor, d)
+	}
+	if tor, d := fetchAs(modeBalanced, false, true); tor == 0 || d != 0 {
+		t.Fatalf("a blind fetch in fast: %d tor clients, %d direct dials, want tor only", tor, d)
+	}
+}

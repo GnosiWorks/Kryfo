@@ -59,8 +59,12 @@ class _Db implements HaloDb {
 }
 
 class _Engine implements HaloEngine {
+  // what cover heard of restores
+  int coverRestores = 0;
   @override
   String restoreIdentity(String ed, String x) => 'ok';
+  @override
+  void coverRestored() => coverRestores++;
   @override
   Future<String> wipeHold() async => 'ok';
   @override
@@ -173,6 +177,7 @@ void main() {
 
   late String docs;
   late MemStore lockStore;
+  late _Engine eng;
   var run = 0;
 
   // this phone: an account of its own with hidden chats behind a PIN, and
@@ -205,7 +210,7 @@ void main() {
     forgetHeldRestoresForTest();
     forgetRestoredHidden();
     restoreRunningForTest = false;
-    useEngineForTest(_Engine());
+    useEngineForTest(eng = _Engine());
     final live = _Db(HaloContainer.everyday);
     final decoy = _Db(HaloContainer.decoy);
     useDatabasesForTest(live, Session(inDecoy ? decoy : live));
@@ -386,6 +391,11 @@ void main() {
           await expectNoOldVault(lock, at);
         }
       }
+    });
+
+    test('$name: the engine hears of the restore, for cover', () async {
+      await whole(restore);
+      expect(eng.coverRestores, 1);
     });
 
     test('$name: a start cut while it finishes finishes on the next', () async {

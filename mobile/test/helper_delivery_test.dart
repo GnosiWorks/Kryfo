@@ -92,6 +92,11 @@ class FakeEngine implements KnockEngine {
   Set<String> refuse = {};
   // the hidden list the last register call carried
   List<String> hiddenInCall = [];
+  // a registration that may still live was let go: cover's stamp
+  int coverStamps = 0;
+
+  @override
+  void coverKnocked() => coverStamps++;
 
   @override
   Future<String> knockAddresses(String excludeJson) async {
@@ -623,7 +628,9 @@ void main() {
       await rounds();
       final sent = engine.sent.length;
       await helper.stop();
+      final stamps = engine.coverStamps;
       await helper.dropForgets();
+      expect(engine.coverStamps, stamps + 1);
       expect(await helper.forgetsLeft(), isFalse);
       expect(engine.sent.length, sent);
       expect(ntfy.endpoints, isEmpty);
@@ -669,12 +676,15 @@ void main() {
         await helper.forgetRound();
       }
       expect(await helper.forgetsLeft(), isTrue);
+      expect(engine.coverStamps, 0);
       engine.up = true;
       engine.live = [];
       for (var i = 0; i < 200 && await helper.forgetsLeft(); i++) {
         await helper.forgetRound();
       }
       expect(await helper.forgetsLeft(), isFalse);
+      // given up, the registration may still live: cover stamps
+      expect(engine.coverStamps, greaterThan(0));
     });
 
     test('a forget the relay holds newer for is done; one it refuses is '
@@ -692,6 +702,7 @@ void main() {
       }
       expect(await helper.forgetsLeft(), isFalse);
       expect(n, lessThan(contacts.length + kHelperSlots * kForgetTries + 1));
+      expect(engine.coverStamps, greaterThan(0));
     });
 
     test('a stand-in forget the relay refuses is given up; one it holds '
@@ -714,6 +725,7 @@ void main() {
       for (final s in book.carrying) {
         expect(book.standIn[s], isNull, reason: 'slot $s');
       }
+      expect(engine.coverStamps, greaterThan(0));
     });
 
     test('the hourly ask again holds across a restart', () async {

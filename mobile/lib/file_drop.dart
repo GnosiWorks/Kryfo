@@ -189,17 +189,22 @@ class DropFrame {
   /// what the engine fetches it with, into [path]. [blind]: the sealed
   /// bytes only, with no key to open them (hidden chats closed). the app
   /// file is fetched part by part, each with its own job
-  String fetchJob(String path, {bool blind = false}) => jsonEncode({
-    'host': host,
-    'id': id,
-    if (!blind) 'key': key,
-    'size': size,
-    'chunks': chunks,
-    'path': path,
-    'token': token ?? '',
-    if (!blind) 'sum': sum,
-    'blind': blind,
-  });
+  /// [tor]: over tor whatever the mode, a hidden chat's file. otherwise a
+  /// download follows the mode: direct in fast, tor in private. a blind
+  /// fetch (hidden chats closed) is over tor always
+  String fetchJob(String path, {bool blind = false, bool tor = false}) =>
+      jsonEncode({
+        'host': host,
+        'id': id,
+        if (!blind) 'key': key,
+        'size': size,
+        'chunks': chunks,
+        'path': path,
+        'token': token ?? '',
+        if (!blind) 'sum': sum,
+        'blind': blind,
+        if (tor || blind) 'tor': true,
+      });
 }
 
 /// a file up on the service: its frame without a token, and each

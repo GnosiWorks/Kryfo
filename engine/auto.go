@@ -1476,6 +1476,10 @@ func checkIn(on bool) string {
 		checkInUntil = time.Time{}
 	}
 	checkInMu.Unlock()
+	if on {
+		// the check-in reads every rotated unit too
+		rotCheckIn()
+	}
 	if mode, _, _ := bridgeMode(); !on || mode != bmAuto {
 		autoKick()
 		return "ok"

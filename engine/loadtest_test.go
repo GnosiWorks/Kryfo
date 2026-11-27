@@ -97,6 +97,8 @@ type ltRelay struct {
 	tooMany     atomic.Int64
 	peakKB      atomic.Int64
 	acceptErrs  atomic.Int64
+	// bytes through the front: from the phone, and to it
+	upB, downB atomic.Int64
 }
 
 func freePort(t *testing.T) int {
@@ -256,6 +258,11 @@ func (r *ltRelay) copy(dst io.Writer, src io.Reader, fromRelay bool) {
 				if bytes.Contains(tail, []byte(`"rate-limited:`)) || bytes.Contains(tail, []byte(`too many open subscriptions`)) {
 					tail = nil
 				}
+			}
+			if fromRelay {
+				r.downB.Add(int64(n))
+			} else {
+				r.upB.Add(int64(n))
 			}
 			if _, werr := dst.Write(buf[:n]); werr != nil {
 				return
@@ -1026,6 +1033,57 @@ func TestLoadRelay(t *testing.T) {
 	}
 	waitIn("1 cold start", t1, want)
 	tally("1 cold start")
+
+	// LT_IDLE_S: the phone at rest with every socket up (the redmi on fast:
+	// 159 sockets to our stores), what it sends and gets a second, then a
+	// photo in slices from one contact and how fast it comes
+	if idle := ltEnv("LT_IDLE_S", 0); idle > 0 {
+		time.Sleep(30 * time.Second)
+		for _, r := range []*ltRelay{r1, r2} {
+			r.upB.Store(0)
+			r.downB.Store(0)
+		}
+		elog.mu.Lock()
+		clear(elog.hits)
+		elog.mu.Unlock()
+		socks := liveSockets()
+		time.Sleep(time.Duration(idle) * time.Second)
+		up := r1.upB.Load() + r2.upB.Load()
+		down := r1.downB.Load() + r2.downB.Load()
+		note("idle %d s, %d sockets: up %.0f B/s, down %.0f B/s (%.1f up a socket a second)",
+			idle, socks, float64(up)/float64(idle), float64(down)/float64(idle), float64(up)/float64(idle)/float64(max(socks, 1)))
+		// a 4.6 MB photo: 375 slices of 12288 bytes, base64 in a wrap each,
+		// on the sender's two stores at once
+		slices := ltEnv("LT_SLICES", 375)
+		pad := strings.Repeat("A", 16384)
+		var js []func() nostr.Event
+		var marks []string
+		a := addrs[0]
+		for i := 0; i < slices; i++ {
+			m := mark()
+			marks = append(marks, m)
+			js = append(js, func() nostr.Event { return a.make(t, m+" "+pad, time.Now()) })
+		}
+		evs := ltWraps(t, js)
+		for _, r := range []*ltRelay{r1, r2} {
+			r.upB.Store(0)
+			r.downB.Store(0)
+		}
+		p0 := time.Now()
+		ltSeed(t, evs, r1.direct(), r2.direct())
+		within = 10 * time.Minute
+		waitIn("photo in slices", p0, marks)
+		took := time.Since(p0)
+		down = r1.downB.Load() + r2.downB.Load()
+		note("photo: %d slices (%.1f MB) in %s, %.0f KB/s, %.1f MB to the phone",
+			slices, float64(slices*12288)/1e6, took.Round(100*time.Millisecond),
+			float64(slices*12288)/1024/took.Seconds(), float64(down)/1e6)
+		cancel()
+		if p := os.Getenv("LT_OUT"); p != "" {
+			os.WriteFile(p, []byte(strings.Join(report, "\n")+"\n"), 0o644)
+		}
+		return
+	}
 
 	// 2: relay 1 killed and started again
 	r1.kill()

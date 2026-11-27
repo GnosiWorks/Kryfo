@@ -504,6 +504,7 @@ Future<void> landV1Payload(
     );
     // restoring the identity in the engine also rehydrates myId
     engine.restoreIdentity(edPriv, xPriv);
+    _coverAfterRestore();
     identityReplaced();
     await letRestoredKeyGo(HaloContainer.everyday);
   });
@@ -677,6 +678,16 @@ Future<void> _finishHeld(LockState lock) async {
     await prefs.remove(kRestoreHeldPref);
   } catch (e) {
     dlog('backup: restore mark stayed (${e.runtimeType})');
+  }
+}
+
+// the old install's knock registrations are not known here: the engine
+// holds cover back for their month
+void _coverAfterRestore() {
+  try {
+    engine.coverRestored();
+  } catch (e) {
+    dlog('backup: cover not told (${e.runtimeType})');
   }
 }
 
@@ -2334,6 +2345,7 @@ Future<void> _restoreFile(
       manifest['edPriv'] as String,
       manifest['xPriv'] as String,
     );
+    _coverAfterRestore();
     identityReplaced();
     await letRestoredKeyGo(HaloContainer.everyday);
   });

@@ -6553,6 +6553,14 @@
   "@settingsAppLock": {
     "description": "screens/settings_screen.dart"
   },
+  "settingsCoverTraffic": "Light cover traffic",
+  "@settingsCoverTraffic": {
+    "description": "screens/settings_screen.dart: Your protections card, the switch for light cover traffic"
+  },
+  "settingsCoverTrafficLine": "Sends small dummy messages to your own inbox while Kryfo is in use.",
+  "@settingsCoverTrafficLine": {
+    "description": "screens/settings_screen.dart: the line under Light cover traffic"
+  },
   "settingsBlockedByAndroid": "Blocked by Android",
   "@settingsBlockedByAndroid": {
     "description": "screens/settings_screen.dart"
@@ -8873,6 +8881,10 @@
   "settingsOff": "Off",
   "@settingsOff": {
     "description": "screens/settings_screen.dart"
+  },
+  "settingsPaused": "Paused",
+  "@settingsPaused": {
+    "description": "screens/settings_screen.dart: light cover traffic on, and not running right now"
   },
   "settingsNotifications": "Notifications",
   "@settingsNotifications": {

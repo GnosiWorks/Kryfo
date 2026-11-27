@@ -4929,6 +4929,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsAppLock => 'ऐप लॉक';
 
   @override
+  String get settingsCoverTraffic => 'हल्का कवर ट्रैफ़िक';
+
+  @override
+  String get settingsCoverTrafficLine => 'Kryfo इस्तेमाल होते समय आपके अपने इनबॉक्स में छोटे डमी संदेश भेजता है।';
+
+  @override
   String get settingsBlockedByAndroid => 'Android ने रोका है';
 
   @override
@@ -6594,6 +6600,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsOff => 'बंद';
+
+  @override
+  String get settingsPaused => 'रुका हुआ';
 
   @override
   String get settingsNotifications => 'सूचनाएँ';

@@ -476,7 +476,7 @@ void main() {
             install: () async => const InstallInfo(version: '0.5.0'),
             pause: () async {},
           );
-          t.view.physicalSize = const Size(1000, 6000);
+          t.view.physicalSize = const Size(1000, 7000);
           t.view.devicePixelRatio = 2;
           addTearDown(t.view.reset);
           await t.pumpWidget(devApp(const SettingsScreen()));

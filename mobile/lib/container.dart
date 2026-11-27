@@ -647,6 +647,9 @@ const containerKeys = {
   'kept_drafts',
   // when this identity last handed a backup out (last_backup.dart)
   'kryfo.backup.last',
+  // a decoy's light cover traffic switch, which only its row reads
+  // (cover_traffic.dart)
+  'kryfo.cover.decoy',
 };
 
 // the phone's, and the everyday identity's working keys that only the
@@ -654,6 +657,8 @@ const containerKeys = {
 const deviceKeys = {
   'app_locale',
   'delivery_mode',
+  // light cover traffic's switch, one for the phone (cover_traffic.dart)
+  'kryfo.cover.on',
   'delivery_heartbeat',
   'delivery_kills',
   'delivery_nudge_shown',
