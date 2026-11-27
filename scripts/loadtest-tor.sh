@@ -21,6 +21,16 @@ export PATH=$HOME/go1.26.9/bin:/usr/bin:/bin GOTOOLCHAIN=local LT_CACHE=${LT_CAC
 # KRYFO_LOCK: a wrapper the builds and tests run under, if any
 lock="${KRYFO_LOCK:-}"
 [ -n "$lock" ] && [ -x "$lock" ] || lock=""
+# LT_ALONE=1: both test lanes held, no other suite on the box. our relays
+# have a box each; two suites beside the stand-in relays on one disk stall
+# their saves for seconds
+locks=/tmp/kryfo-locks
+if [ "${LT_ALONE:-0}" = 1 ] && [ -d "$locks" ]; then
+  lock="flock -o $locks/build.lock flock -o $locks/test2.lock"
+elif [ "${LT_ALONE:-0}" = lane ] && [ -d "$locks" ]; then
+  # one lane, as before: another suite may run beside it
+  lock="flock -o $locks/build.lock"
+fi
 mkdir -p "$out"
 tmp=$(mktemp -d /tmp/loadtest-trees.XXXXXX)
 trees=()
@@ -51,7 +61,7 @@ for n in ${sizes//,/ }; do
   echo "== $n contacts"
   ( cd "$etree/engine" && ulimit -n 65536 2>/dev/null; ${lock:+$lock} env GOFLAGS=-mod=vendor LT_RELAY_BIN="$tmp/relay-live" LT_N="$n" \
       LT_JAM_S="$jam" LT_OUT="$out/summary-$n.txt" LT_GROUP="${LT_GROUP:-0}" LT_SOAK="${LT_SOAK:-0}" \
-      LT_SEND_P95_MS="${LT_SEND_P95_MS:-0}" \
+      LT_SEND_P95_MS="${LT_SEND_P95_MS:-0}" LT_POST_EVERY="${LT_POST_EVERY:-5}" \
       go test -tags loadtest -run TestLoadTor -count=1 -v -timeout $(( 90 + ${LT_SOAK:-0} ))m . ) > "$out/test-$n.log" 2>&1
   r=$?
   if [ -s "$out/summary-$n.txt" ]; then cat "$out/summary-$n.txt"; else tail -n 30 "$out/test-$n.log"; fi

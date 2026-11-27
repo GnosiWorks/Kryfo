@@ -86,6 +86,7 @@ type ltJamTor struct {
 	names   map[string]time.Time
 	circNew int
 	circSec map[int64]int
+	secs    map[int64]ltChildSec
 }
 
 // a name with no stream for this long builds a new circuit: tor keeps no
@@ -208,7 +209,11 @@ func (s *ltJamTor) serve(c net.Conn) {
 		time.Sleep(s.jamDelay/2 + time.Duration(rand.Int63n(int64(s.jamDelay))))
 		<-s.pending
 	}
+	dial0 := time.Now()
 	up, err := net.DialTimeout("tcp", target, 5*time.Second)
+	if kind != "clearnet" || strings.HasPrefix(target, "127.0.0.1:") {
+		s.noteSec(dial0, time.Since(dial0), 0)
+	}
 	if err != nil {
 		s.mu.Lock()
 		s.failed++
@@ -240,10 +245,70 @@ func (s *ltJamTor) serve(c net.Conn) {
 		}
 		s.mu.Unlock()
 	}()
+	// the relay's first byte after the phone's first: its upgrade, the
+	// accept as the relay's own loop takes it
+	var sent atomic.Int64
 	fin := make(chan struct{}, 2)
-	go func() { io.Copy(up, br); fin <- struct{}{} }()
-	go func() { io.Copy(c, up); fin <- struct{}{} }()
+	go func() { io.Copy(&ltFirstW{w: up, at: &sent}, br); fin <- struct{}{} }()
+	go func() {
+		buf := make([]byte, 32<<10)
+		n, err := up.Read(buf)
+		if n > 0 {
+			if at := sent.Load(); at > 0 {
+				s.noteSec(time.Unix(0, at), 0, time.Since(time.Unix(0, at)))
+			}
+			if _, werr := c.Write(buf[:n]); werr != nil {
+				err = werr
+			}
+		}
+		if err == nil {
+			io.Copy(c, up)
+		}
+		fin <- struct{}{}
+	}()
 	<-fin
+}
+
+// stamps the first write through it
+type ltFirstW struct {
+	w  io.Writer
+	at *atomic.Int64
+}
+
+func (f *ltFirstW) Write(b []byte) (int, error) {
+	if f.at.Load() == 0 {
+		f.at.Store(time.Now().UnixNano())
+	}
+	return f.w.Write(b)
+}
+
+// per second: the worst connect to a relay, the worst wait for its first
+// byte, streams begun
+type ltChildSec struct {
+	TCP, First time.Duration
+	N          int
+}
+
+func (s *ltJamTor) noteSec(at time.Time, tcp, first time.Duration) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.secs == nil {
+		s.secs = map[int64]ltChildSec{}
+	}
+	v := s.secs[at.Unix()]
+	v.TCP, v.First = max(v.TCP, tcp), max(v.First, first)
+	if tcp > 0 {
+		v.N++
+	}
+	s.secs[at.Unix()] = v
+}
+
+func (s *ltJamTor) takeSecs() map[int64]ltChildSec {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	v := s.secs
+	s.secs = nil
+	return v
 }
 
 // every stream drops, as when the guard connection goes
@@ -387,6 +452,7 @@ func TestLtJamChild(t *testing.T) {
 	mux.HandleFunc("/cut", func(w http.ResponseWriter, r *http.Request) { s.cut() })
 	mux.HandleFunc("/circ", func(w http.ResponseWriter, r *http.Request) { s.circ.Store(r.URL.Query().Get("on") == "1") })
 	mux.HandleFunc("/kind", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.byKind()) })
+	mux.HandleFunc("/secs", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.takeSecs()) })
 	mux.HandleFunc("/take", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(s.take()) })
 	http.ListenAndServe("127.0.0.1:"+os.Getenv("LT_JAM_CTL"), mux)
 }
