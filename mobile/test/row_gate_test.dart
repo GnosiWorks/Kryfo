@@ -61,14 +61,53 @@ void main() {
     }
   });
 
-  testWidgets('a chat left before its rows are in stops asking for '
-      'frames', (t) async {
-    final reveal = RowReveal()..start();
+  testWidgets('what waits for the rows runs a few frames after they are '
+      'in', (t) async {
+    final reveal = RowReveal();
+    addTearDown(reveal.dispose);
+    var ran = 0;
+    // before the first read says anything, it waits
+    reveal.whenDone(() => ran++);
+    reveal.start();
     await t.pumpWidget(const SizedBox());
+    var frames = 1;
+    while (!reveal.done) {
+      await t.pump();
+      frames++;
+    }
+    expect(ran, 0);
+    for (var f = 0; f < kRevealSettle + 1; f++) {
+      await t.pump();
+    }
+    expect(ran, 1);
+    expect(frames, lessThan(kRevealMost));
+    // once settled, at once
+    reveal.whenDone(() => ran++);
+    expect(ran, 2);
+  });
+
+  test('a chat with no reveal lets what waits go at once', () {
+    final reveal = RowReveal();
+    var ran = 0;
+    reveal.whenDone(() => ran++);
+    reveal.skip();
+    expect(ran, 1);
     reveal.dispose();
+  });
+
+  testWidgets('a chat left before its rows are in still does what waited, '
+      'and asks for no more frames', (t) async {
+    final reveal = RowReveal()..start();
+    var ran = 0;
+    reveal.whenDone(() => ran++);
+    await t.pumpWidget(const SizedBox());
+    expect(ran, 0);
+    reveal.dispose();
+    expect(ran, 1);
     await t.pump();
     await t.pump();
     expect(t.binding.hasScheduledFrame, isFalse);
+    expect(ran, 1);
   });
 
   test('a skipped reveal is never started after', () {

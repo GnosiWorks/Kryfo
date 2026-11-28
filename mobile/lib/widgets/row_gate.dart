@@ -11,15 +11,22 @@ const kRevealStep = 3;
 /// past this many every row is in: the list builds only what it shows
 const kRevealMost = 32;
 
+/// frames after the last rows before what waits on them runs: the list's
+/// fade is nearly over by then
+const kRevealSettle = 6;
+
 /// how many rows, from the newest, may be built. all of them unless a
-/// reveal is under way; the first read starts one or skips it
+/// reveal is under way; the first read starts one or skips it. until then
+/// and until it ends, what asked to wait for the rows waits
 class RowReveal extends ValueNotifier<int> {
   RowReveal() : super(_all);
 
   static const _all = 1 << 30;
 
+  final _then = <VoidCallback>[];
   bool _alive = true;
   bool _decided = false;
+  bool _settled = false;
 
   /// every row is in
   bool get done => value >= _all;
@@ -33,22 +40,44 @@ class RowReveal extends ValueNotifier<int> {
   }
 
   /// no reveal: every row as it comes
-  void skip() => _decided = true;
+  void skip() {
+    if (_decided) return;
+    _decided = true;
+    _flush();
+  }
 
-  void _next() {
+  void _next([int after = 0]) {
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (!_alive || value >= _all) return;
+      if (!_alive) return;
+      if (done) {
+        after < kRevealSettle ? _next(after + 1) : _flush();
+        return;
+      }
       final n = value + kRevealStep;
       value = n >= kRevealMost ? _all : n;
-      if (!done) _next();
+      _next();
     });
     // a short thread has no row left to ask for the next frame
     SchedulerBinding.instance.ensureVisualUpdate();
   }
 
+  /// [f] once the rows are in and a few frames past: at once after that
+  void whenDone(VoidCallback f) => _settled ? f() : _then.add(f);
+
+  void _flush() {
+    _settled = true;
+    final waiting = List.of(_then);
+    _then.clear();
+    for (final f in waiting) {
+      f();
+    }
+  }
+
+  // what waited still runs when the chat goes first
   @override
   void dispose() {
     _alive = false;
+    _flush();
     super.dispose();
   }
 }

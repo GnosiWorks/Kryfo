@@ -25,7 +25,8 @@ import 'package:kryfo/screens/home_screen.dart';
 import 'package:kryfo/search.dart' show SearchKind;
 import 'package:kryfo/session.dart';
 import 'package:kryfo/theme.dart';
-import 'package:kryfo/widgets/row_gate.dart' show kRevealMost, kRevealStep;
+import 'package:kryfo/widgets/row_gate.dart'
+    show kRevealMost, kRevealSettle, kRevealStep;
 import 'signal_kit.dart';
 
 import 'mem_db.dart';
@@ -296,7 +297,7 @@ Future<void> devOpen(
   );
   await t.pump(const Duration(seconds: 1));
   // a chat's first rows come in a few a frame (row_gate.dart)
-  for (var i = 0; i < kRevealMost ~/ kRevealStep + 1; i++) {
+  for (var i = 0; i < kRevealMost ~/ kRevealStep + kRevealSettle + 1; i++) {
     await t.pump(const Duration(milliseconds: 16));
   }
 }

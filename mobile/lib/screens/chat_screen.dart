@@ -6675,9 +6675,12 @@ class _ChatScreenState extends State<ChatScreen>
 
   void _markRead() {
     _reads.look();
-    session
-        .clearUnread(widget.peerHaloId)
-        .then((_) => appState.refreshContacts());
+    // the list behind rebuilds whole on it: after the rows are in, never
+    // in the frames that bring them. this chat looks again at once
+    session.clearUnread(widget.peerHaloId).then((_) {
+      _onAppStateChanged();
+      _reveal.whenDone(appState.refreshContacts);
+    });
     unawaited(clearNotificationsFor(widget.peerHaloId));
   }
 
