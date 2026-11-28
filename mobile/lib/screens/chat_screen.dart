@@ -32,6 +32,8 @@ import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
 import '../album.dart';
 import '../widgets/paced_edit_scroll.dart';
 import '../widgets/file_stack.dart';
+import '../widgets/hand_icons.dart';
+import '../widgets/seal_mark.dart' show SealLine;
 import '../widgets/spoiler_cover.dart';
 import '../show_in_chat.dart';
 import '../viewer_rules.dart';
@@ -85,7 +87,6 @@ import '../recent_files.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/send_sheet.dart';
 import '../widgets/plus_sheet.dart';
-import '../widgets/stroke_icon.dart';
 import '../widgets/file_viewer_parts.dart' show openWithAside;
 import '../widgets/file_actions.dart'
     show
@@ -1703,6 +1704,9 @@ class _ChatScreenState extends State<ChatScreen>
   // the developer chat: his header and first line, the note before the
   // first send, and the one start every kind of message asks for
   late final bool _isDev = isDevChat(widget.peerHaloId);
+  // the seal line at the top of a new chat, once: chats that showed it
+  static final _sealShown = <String>{};
+  bool _sealLine = false;
   DevOpening? _devOpening;
   // this chat in the session that opened it, for what is kept between visits
   late final String _memo;
@@ -6462,8 +6466,17 @@ class _ChatScreenState extends State<ChatScreen>
       msg.preview = preview;
       onRow?.call(msg);
       void sealing(bool on) => _sealing += on ? 1 : -1;
+      // the chat's very first message: the seal line shows once, over the
+      // top of the thread
+      final first =
+          _loaded &&
+          _messages.isEmpty &&
+          !_isDev &&
+          !widget.support &&
+          _sealShown.add(widget.peerHaloId);
 
       setState(() {
+        if (first) _sealLine = true;
         _messages.add(msg);
         _normaliseMessages();
         sealing(true);
@@ -8939,6 +8952,17 @@ class _ChatScreenState extends State<ChatScreen>
                           ),
                         ),
                       ),
+                      if (_sealLine)
+                        Positioned(
+                          top: 10,
+                          left: 16,
+                          right: 16,
+                          child: SealLine(
+                            onDone: () {
+                              if (mounted) setState(() => _sealLine = false);
+                            },
+                          ),
+                        ),
                       Positioned(
                         left: 0,
                         right: 0,
@@ -9802,7 +9826,12 @@ class _ChatHead extends StatelessWidget {
           PaneBack(
             child: IconButton(
               tooltip: l10n.commonBack,
-              icon: Icon(Icons.chevron_left, color: HaloColors.text2, size: 26),
+              icon: HandIcon(
+                Hand.back,
+                color: HaloColors.text2,
+                size: 26,
+                pointing: true,
+              ),
               onPressed: onBack,
             ),
           ),
@@ -9916,8 +9945,8 @@ class _ChatHead extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            Icons.lock_outline,
+                          HandIcon(
+                            Hand.lock,
                             size: 10,
                             // fast and tor told apart by their own colours,
                             // never by the accent
@@ -10006,12 +10035,12 @@ class _ChatHead extends StatelessWidget {
           PinHeaderButton(count: pinnedCount, onTap: onPinned),
           IconButton(
             tooltip: l10n.chatSearchThisChat,
-            icon: Icon(Icons.search_rounded, color: HaloColors.text2, size: 21),
+            icon: HandIcon(Hand.search, color: HaloColors.text2, size: 21),
             onPressed: onSearch,
           ),
           IconButton(
             tooltip: l10n.chatContactOptions,
-            icon: Icon(Icons.more_vert, color: HaloColors.text2, size: 21),
+            icon: HandIcon(Hand.more, color: HaloColors.text2, size: 21),
             onPressed: onMore,
           ),
         ],
@@ -12398,10 +12427,9 @@ class _Composer extends StatelessWidget {
                             width: 38,
                             height: 40,
                             child: Center(
-                              child: StrokeIcon(
-                                plusFileGlyph,
+                              child: HandIcon(
+                                Hand.file,
                                 size: 22,
-                                stroke: 1.9,
                                 color: HaloColors.text2,
                               ),
                             ),
@@ -12414,10 +12442,12 @@ class _Composer extends StatelessWidget {
                           child: SizedBox(
                             width: 38,
                             height: 40,
-                            child: Icon(
-                              Icons.photo_camera_outlined,
-                              size: 22,
-                              color: HaloColors.text2,
+                            child: Center(
+                              child: HandIcon(
+                                Hand.camera,
+                                size: 22,
+                                color: HaloColors.text2,
+                              ),
                             ),
                           ),
                         ),
@@ -12545,8 +12575,8 @@ class _Composer extends StatelessWidget {
                                         : null,
                                   ),
                                   alignment: Alignment.center,
-                                  child: Icon(
-                                    Icons.arrow_upward,
+                                  child: HandIcon(
+                                    Hand.send,
                                     size: 18,
                                     color: canSend
                                         ? HaloColors.onAmber

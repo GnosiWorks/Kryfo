@@ -11,7 +11,7 @@ import '../lock_guard.dart' show lockGuard;
 import '../main.dart'
     show session, appState, AppStateArrivals, AppStateContacts, AppStateRefresh;
 import '../theme.dart';
-import '../widgets/breathing_ring.dart';
+import '../widgets/empty_fokia.dart';
 import '../widgets/burn_fade.dart' show FadeFold;
 import '../widgets/halo_hero.dart';
 import '../widgets/press_scale.dart';
@@ -395,24 +395,8 @@ class _RequestsScreenState extends State<RequestsScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: staggerAll([
-            BreathingRing(
-              size: 98,
-              core: 66,
-              child: Container(
-                width: 66,
-                height: 66,
-                decoration: BoxDecoration(
-                  color: HaloColors.amberSoft,
-                  shape: BoxShape.circle,
-                ),
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.inbox_outlined,
-                  color: HaloColors.amber,
-                  size: 28,
-                ),
-              ),
-            ),
+            // fokia with a coffee: nothing to do here
+            const EmptyFokia(29, box: 98),
             const SizedBox(height: 16),
             Text(
               l10n.requestsNoRequests,

@@ -307,9 +307,9 @@ class _RouteCard extends StatelessWidget {
                         children: [
                           Text(
                             name,
-                            style: HaloType.sans(
+                            style: HaloType.serif(
                               size: 18,
-                              weight: FontWeight.w600,
+                              weight: FontWeight.w500,
                             ),
                           ),
                           const SizedBox(height: 2),

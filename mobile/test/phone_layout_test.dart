@@ -29,6 +29,9 @@ import 'package:kryfo/screens/home_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/widgets/composer_hint.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
+
+import 'hand_find.dart';
 
 import 'bars_check.dart';
 import 'dev_chat_fakes.dart';
@@ -317,7 +320,7 @@ void main() {
     await _settle(t);
     expect(t.takeException(), isNull);
     final id = t.getRect(find.text('neon-tiger-saturn'));
-    final gear = t.getRect(find.byIcon(Icons.settings_outlined));
+    final gear = t.getRect(findHand(Hand.settings));
     expect(id.top, greaterThanOrEqualTo(gear.bottom));
     // it was about 5 px tall beside the buttons
     expect(id.height, greaterThan(20));
@@ -332,7 +335,7 @@ void main() {
     await devOpen(t, devHome(), size: _small, still: true);
     await _settle(t);
     final id = t.getRect(find.text('neon-tiger-saturn'));
-    final gear = t.getRect(find.byIcon(Icons.settings_outlined));
+    final gear = t.getRect(findHand(Hand.settings));
     expect(id.top, greaterThanOrEqualTo(gear.bottom));
     await devClose(t);
   });

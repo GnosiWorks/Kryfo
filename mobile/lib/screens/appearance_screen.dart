@@ -17,10 +17,10 @@ import '../wallpaper.dart';
 import '../widgets/chat_backdrop.dart';
 import '../widgets/halo_rows.dart';
 import '../widgets/motion.dart' show kHouseCurve, kHouseTime, motionStill;
+import '../widgets/hand_icons.dart';
 import '../widgets/nav_bar.dart' show HaloTab, navTabIcon;
 import '../widgets/press_scale.dart';
 import '../widgets/stagger_in.dart';
-import '../widgets/stroke_icon.dart';
 import 'wallpaper_sheet.dart';
 import '../wide/read_width.dart' show DeskPage;
 
@@ -455,8 +455,8 @@ class _PreviewBody extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(999),
                               )
                             : null,
-                        child: StrokeIcon(
-                          [navTabIcon(tab)],
+                        child: HandIcon(
+                          navTabIcon(tab),
                           size: 20,
                           color: tab == HaloTab.chats
                               ? t.accent

@@ -7,12 +7,13 @@ import '../theme.dart';
 import '../wide/read_width.dart' show DeskPage;
 import '../widgets/stagger_in.dart';
 import '../widgets/press_scale.dart';
+import '../widgets/seal_mark.dart' show VerifiedSeal;
 import '../widgets/swap.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/not_them.dart';
 import '../widgets/copied_mark.dart';
 import '../devchat/dev_gate.dart' show isDevId;
-import '../widgets/motion.dart' show kHouseCurve, motionStill;
+import '../widgets/motion.dart' show motionStill;
 import '../main.dart' show session, appState, AppStateOutbox, AppStateRefresh;
 import '../l10n/l10n.dart';
 
@@ -526,20 +527,7 @@ class _VerifyButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 260),
-              switchInCurve: kHouseCurve,
-              transitionBuilder: (child, anim) =>
-                  MediaQuery.of(context).disableAnimations
-                  ? FadeTransition(opacity: anim, child: child)
-                  : ScaleTransition(scale: anim, child: child),
-              child: Icon(
-                verified ? Icons.verified_user : Icons.verified_user_outlined,
-                key: ValueKey(verified),
-                size: 18,
-                color: verified ? HaloColors.green : HaloColors.text2,
-              ),
-            ),
+            _VerifyMark(verified: verified),
             const SizedBox(width: 10),
             // the new words rise in, and a long label wraps instead of
             // running off the card
@@ -563,6 +551,42 @@ class _VerifyButton extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+// the shield gives way to the seal: its edge draws, then the tick. a seal
+// already there when the screen opens shows whole; unmarking brings the
+// shield straight back
+class _VerifyMark extends StatefulWidget {
+  final bool verified;
+  const _VerifyMark({required this.verified});
+  @override
+  State<_VerifyMark> createState() => _VerifyMarkState();
+}
+
+class _VerifyMarkState extends State<_VerifyMark> {
+  bool _draw = false;
+
+  @override
+  void didUpdateWidget(_VerifyMark old) {
+    super.didUpdateWidget(old);
+    if (widget.verified != old.verified) _draw = widget.verified;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.verified) {
+      return Icon(
+        Icons.verified_user_outlined,
+        size: 18,
+        color: HaloColors.text2,
+      );
+    }
+    return VerifiedSeal(
+      key: const ValueKey('seal'),
+      color: HaloColors.green,
+      draw: _draw,
     );
   }
 }
