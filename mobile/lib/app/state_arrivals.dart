@@ -633,6 +633,8 @@ extension AppStateArrivals on AppState {
         unawaited(forgetPeerFc(senderHaloId));
         // added back: our photo may go to them now
         unawaited(photoSweep());
+        // and the group controls parked for them (kGroupCtlParked)
+        unawaited(_owedDueFor(senderHaloId));
         // the door just opened: rows parked for them go now, not when the
         // backoff runs out
         _outboxTries.clear();

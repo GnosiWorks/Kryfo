@@ -338,6 +338,15 @@ extension AppStateGroupLanes on AppState {
           if (haloWiping || everydayHeld) return false;
           continue;
         }
+        // one who has not added me back and was tried already waits for
+        // the lane's own schedule, or their add: a send of mine forcing it
+        // sends the same copy again for every text (200 copies to 29)
+        if (force &&
+            (r['tries'] as int? ?? 0) > 0 &&
+            (r['next_at'] as int? ?? 0) > now &&
+            !await d.isBackPaired(member)) {
+          return false;
+        }
         // only a pass on the lane's own schedule costs a try. one a send
         // forces is free, or a busy group would spend them in hours.
         // stamped before it goes, so a send cut short is not a free retry
@@ -362,7 +371,21 @@ extension AppStateGroupLanes on AppState {
               // when it was queued
               writtenAt: (r['since'] as num?)?.toInt(),
             );
-        if (!await _sendGroupEnvelope(groupId, member, wrapped)) {
+        var parked = false;
+        if (!await _sendGroupEnvelope(
+          groupId,
+          member,
+          wrapped,
+          parked: () => parked = true,
+        )) {
+          // on the relay for them already: a create waits for their add,
+          // anything else its next try
+          if (parked) {
+            if (force) await d.triedGroupCtl(id, now);
+            if (gc?.type == 'create') {
+              await d.parkGroupCtl(id, now + kGroupCtlParked.inMilliseconds);
+            }
+          }
           final what =
               gc?.type ??
               (un != null
