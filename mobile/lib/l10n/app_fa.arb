@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "یک پیوست فرستاد",
   "requestsWantsToConnect": "می‌خواهد در ارتباط باشد",
   "requestsAccepted": "پذیرفته شد",
+  "requestsDeclinedNotKept": "رد شد. پیام‌های تازه‌شان نگه داشته نمی‌شود.",
   "requestsBlock": "⁨{id}⁩ مسدود شود؟",
   "requestsNothingMoreFromThem": "دیگر هیچ چیزی از او به شما نمی‌رسد. درخواستش و پیام‌هایش حذف می‌شوند.",
   "requestsRequests": "درخواست‌ها",

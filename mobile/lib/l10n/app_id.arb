@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Mengirim lampiran",
   "requestsWantsToConnect": "Ingin terhubung",
   "requestsAccepted": "Diterima",
+  "requestsDeclinedNotKept": "Ditolak. Pesan baru mereka tidak akan disimpan.",
   "requestsBlock": "Blokir {id}?",
   "requestsNothingMoreFromThem": "Tidak ada lagi darinya yang sampai ke kamu. Permintaan dan pesan-pesannya dihapus.",
   "requestsRequests": "Permintaan",

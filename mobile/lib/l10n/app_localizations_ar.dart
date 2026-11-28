@@ -4533,6 +4533,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get requestsAccepted => 'تم القبول';
 
   @override
+  String get requestsDeclinedNotKept => 'تم الرفض. لن تُحفظ رسائلهم الجديدة.';
+
+  @override
   String requestsBlock(Object id) {
     return 'حظر ⁨$id⁩؟';
   }

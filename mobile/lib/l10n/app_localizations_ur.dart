@@ -4406,6 +4406,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get requestsAccepted => 'قبول کر لیا';
 
   @override
+  String get requestsDeclinedNotKept => 'مسترد کر دیا۔ ان کے نئے پیغامات محفوظ نہیں کیے جائیں گے۔';
+
+  @override
   String requestsBlock(Object id) {
     return '$id کو بلاک کریں؟';
   }

@@ -4374,6 +4374,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get requestsAccepted => 'လက်ခံပြီး';
 
   @override
+  String get requestsDeclinedNotKept => 'ငြင်းပယ်ပြီး။ သူတို့၏ မက်ဆေ့ချ်အသစ်များကို သိမ်းမထားပါ။';
+
+  @override
   String requestsBlock(Object id) {
     return '$id ကို ပိတ်ပင်မလား?';
   }

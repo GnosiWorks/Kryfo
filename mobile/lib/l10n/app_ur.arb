@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "ایک اٹیچمنٹ بھیجی",
   "requestsWantsToConnect": "جڑنا چاہتے ہیں",
   "requestsAccepted": "قبول کر لیا",
+  "requestsDeclinedNotKept": "مسترد کر دیا۔ ان کے نئے پیغامات محفوظ نہیں کیے جائیں گے۔",
   "requestsBlock": "{id} کو بلاک کریں؟",
   "requestsNothingMoreFromThem": "ان کی طرف سے آپ تک مزید کچھ نہیں پہنچے گا۔ ان کی درخواست اور اس کے پیغامات ختم ہو جائیں گے۔",
   "requestsRequests": "درخواستیں",

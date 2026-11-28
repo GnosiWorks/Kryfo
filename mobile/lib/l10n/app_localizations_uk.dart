@@ -4470,6 +4470,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get requestsAccepted => 'Прийнято';
 
   @override
+  String get requestsDeclinedNotKept => 'Відхилено. Нові повідомлення від цієї людини не зберігатимуться.';
+
+  @override
   String requestsBlock(Object id) {
     return 'Заблокувати $id?';
   }

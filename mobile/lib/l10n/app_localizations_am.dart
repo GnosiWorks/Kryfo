@@ -4406,6 +4406,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get requestsAccepted => 'ተቀባይነት አግኝቷል';
 
   @override
+  String get requestsDeclinedNotKept => 'ውድቅ ተደርጓል። አዲሶቹ መልእክቶቻቸው አይቀመጡም።';
+
+  @override
   String requestsBlock(Object id) {
     return '$idን ያግዱ?';
   }

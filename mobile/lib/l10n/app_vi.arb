@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Đã gửi một tệp đính kèm",
   "requestsWantsToConnect": "Muốn kết nối",
   "requestsAccepted": "Đã chấp nhận",
+  "requestsDeclinedNotKept": "Đã từ chối. Tin nhắn mới của họ sẽ không được lưu.",
   "requestsBlock": "Chặn {id}?",
   "requestsNothingMoreFromThem": "Bạn sẽ không nhận được gì từ họ nữa. Yêu cầu của họ và các tin nhắn trong đó sẽ bị xóa.",
   "requestsRequests": "Yêu cầu",

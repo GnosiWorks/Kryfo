@@ -4375,6 +4375,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get requestsAccepted => 'Diterima';
 
   @override
+  String get requestsDeclinedNotKept => 'Ditolak. Pesan baru mereka tidak akan disimpan.';
+
+  @override
   String requestsBlock(Object id) {
     return 'Blokir $id?';
   }

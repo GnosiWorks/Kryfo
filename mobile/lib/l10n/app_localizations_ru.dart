@@ -4473,6 +4473,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get requestsAccepted => 'Принято';
 
   @override
+  String get requestsDeclinedNotKept => 'Отклонено. Новые сообщения от этого человека не будут сохраняться.';
+
+  @override
   String requestsBlock(Object id) {
     return 'Заблокировать $id?';
   }

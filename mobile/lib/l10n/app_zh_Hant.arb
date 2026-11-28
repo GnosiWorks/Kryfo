@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "傳送了一個附件",
   "requestsWantsToConnect": "想和你聯繫",
   "requestsAccepted": "已接受",
+  "requestsDeclinedNotKept": "已拒絕。對方的新訊息將不會保留。",
   "requestsBlock": "要封鎖 {id} 嗎？",
   "requestsNothingMoreFromThem": "對方的任何東西都不會再送到你這裡。對方的請求和其中的訊息都會刪除。",
   "requestsRequests": "請求",

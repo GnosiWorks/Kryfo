@@ -4374,6 +4374,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get requestsAccepted => '수락됨';
 
   @override
+  String get requestsDeclinedNotKept => '거절했습니다. 이 사람의 새 메시지는 보관되지 않습니다.';
+
+  @override
   String requestsBlock(Object id) {
     return '$id님을 차단할까요?';
   }

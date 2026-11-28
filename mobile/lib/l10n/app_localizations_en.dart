@@ -4403,6 +4403,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestsAccepted => 'Accepted';
 
   @override
+  String get requestsDeclinedNotKept => 'Declined. Their new messages won\'t be kept.';
+
+  @override
   String requestsBlock(Object id) {
     return 'Block $id?';
   }

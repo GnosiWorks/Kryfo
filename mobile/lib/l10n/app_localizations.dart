@@ -7594,6 +7594,12 @@ abstract class AppLocalizations {
   /// **'Accepted'**
   String get requestsAccepted;
 
+  /// screens/requests_screen.dart, screens/chat_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Declined. Their new messages won\'t be kept.'**
+  String get requestsDeclinedNotKept;
+
   /// screens/requests_screen.dart
   ///
   /// In en, this message translates to:

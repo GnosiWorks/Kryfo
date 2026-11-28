@@ -4375,6 +4375,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get requestsAccepted => 'Đã chấp nhận';
 
   @override
+  String get requestsDeclinedNotKept => 'Đã từ chối. Tin nhắn mới của họ sẽ không được lưu.';
+
+  @override
   String requestsBlock(Object id) {
     return 'Chặn $id?';
   }

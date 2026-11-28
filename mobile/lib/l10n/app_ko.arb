@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "첨부 파일을 보냈어요",
   "requestsWantsToConnect": "연결하고 싶어 해요",
   "requestsAccepted": "수락됨",
+  "requestsDeclinedNotKept": "거절했습니다. 이 사람의 새 메시지는 보관되지 않습니다.",
   "requestsBlock": "{id}님을 차단할까요?",
   "requestsNothingMoreFromThem": "이 사람에게서는 더 이상 아무것도 오지 않아요. 요청과 그 메시지는 지워져요.",
   "requestsRequests": "요청",

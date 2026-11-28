@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "አባሪ ልከዋል",
   "requestsWantsToConnect": "መገናኘት ይፈልጋሉ",
   "requestsAccepted": "ተቀባይነት አግኝቷል",
+  "requestsDeclinedNotKept": "ውድቅ ተደርጓል። አዲሶቹ መልእክቶቻቸው አይቀመጡም።",
   "requestsBlock": "{id}ን ያግዱ?",
   "requestsNothingMoreFromThem": "ከእነሱ ምንም ተጨማሪ አይደርስዎትም። ጥያቄያቸውና መልእክቶቹ ይጠፋሉ።",
   "requestsRequests": "ጥያቄዎች",

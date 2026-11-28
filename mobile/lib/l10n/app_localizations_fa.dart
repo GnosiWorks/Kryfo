@@ -4403,6 +4403,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get requestsAccepted => 'پذیرفته شد';
 
   @override
+  String get requestsDeclinedNotKept => 'رد شد. پیام‌های تازه‌شان نگه داشته نمی‌شود.';
+
+  @override
   String requestsBlock(Object id) {
     return '⁨$id⁩ مسدود شود؟';
   }
