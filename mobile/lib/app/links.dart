@@ -1133,19 +1133,20 @@ const kRegistryOnion = '';
 /// the one adding by @name makes, on the lane hintLaneFor picks. what it
 /// gave, typed. the caller checks hintRegistryReady and the session first,
 /// and binds the invite to the key
-Future<RegistryAnswer> requestRegistryRead(String hint) => readHandle(
-  hint,
-  switch (hintLaneFor(
-    private: appState.sendMode == 'private',
-    onion: kRegistryOnion,
-  )) {
-    HintLane.fresh => _registryFreshGet,
-    HintLane.onion => _registryOnionGet,
-    HintLane.direct => _registryGet,
-  },
-  idOf: nameIdOfForTest ?? engine.idFromEdPub,
-  v4FaceOf: v4FaceOfLink,
-);
+Future<RegistryAnswer> requestRegistryRead(String hint, {bool? private}) =>
+    readHandle(
+      hint,
+      switch (hintLaneFor(
+        private: private ?? appState.sendMode == 'private',
+        onion: kRegistryOnion,
+      )) {
+        HintLane.fresh => _registryFreshGet,
+        HintLane.onion => _registryOnionGet,
+        HintLane.direct => _registryGet,
+      },
+      idOf: nameIdOfForTest ?? engine.idFromEdPub,
+      v4FaceOf: v4FaceOfLink,
+    );
 
 // the exact read on a tor circuit made for it alone: people search's lane
 // (engine searchPost: a new socks name each call and no kept connection,

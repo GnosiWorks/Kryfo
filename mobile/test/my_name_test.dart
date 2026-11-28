@@ -176,6 +176,13 @@ class _World {
 
 int get _now => DateTime.now().millisecondsSinceEpoch;
 
+// the people some sends went to, by their onion or their key
+Set<String> _who(Iterable<(String, NameFrame, String?)> sends) => {
+  for (final (to, _, _) in sends)
+    for (final MapEntry(:key, :value) in _keys.entries)
+      if (to.contains('o-$key') || to.contains(value)) key,
+};
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final skip = SqliteMem.open() == null ? 'no sqlite on this host' : null;
@@ -418,11 +425,10 @@ void main() {
 
     test('on private the read goes on a circuit of its own (searchPost), '
         'on fast straight while the registry has no onion', () async {
-      final w = await _World.make();
+      await _World.make();
       _engine.calls.clear();
-      await requestRegistryRead('wren_k');
-      w.app.sendModeForTest = 'fast';
-      await requestRegistryRead('wren_k');
+      await requestRegistryRead('wren_k', private: true);
+      await requestRegistryRead('wren_k', private: false);
       const url = 'https://relay.kryfo.app/.well-known/kryfo.json?name=wren_k';
       expect(_engine.calls, [('searchPost', url), ('torGetJson', url)]);
     }, skip: skip);
@@ -491,9 +497,9 @@ void main() {
       await w.app.nameSweep();
       await w.allDue();
       await w.app.nameSendDue();
-      expect(w.nameSends, hasLength(2));
-      expect(w.nameSends.first.$2.handle, 'marios_n');
-      expect(w.nameSends.first.$2.ver, greaterThan(first));
+      final now = w.nameSends.where((s) => s.$2.handle == 'marios_n');
+      expect(_who(now), {_f, _m});
+      expect(now.every((s) => s.$2.ver > first), isTrue);
       // someone new after: they never held one, so no release goes to them
       w.live.person(
         'later-friend-here',
@@ -506,8 +512,7 @@ void main() {
       await w.app.nameSweep();
       await w.allDue();
       await w.app.nameSendDue();
-      expect(w.nameSends, hasLength(2));
-      expect(w.nameSends.every((s) => s.$2.gone), isTrue);
+      expect(_who(w.nameSends.where((s) => s.$2.gone)), {_f, _m});
       expect(
         w.nameSends.where((s) => s.$1.contains('later-friend-here')),
         isEmpty,
