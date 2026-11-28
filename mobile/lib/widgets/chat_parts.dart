@@ -11,6 +11,7 @@ import 'burn_fade.dart' show BurnFlame;
 import 'count_badge.dart';
 import 'motion.dart';
 import 'press_scale.dart';
+import 'send_flight.dart';
 import 'tick_mark.dart';
 
 import '../reactions/reaction_kinds.dart' show kReactions;
@@ -49,6 +50,8 @@ class BubbleEntrance extends StatefulWidget {
   final bool active;
   // the amber glow of ours going out, around what [child] covers
   final bool glow;
+  // ours typed in the composer: it flies up from where its words stood
+  final SendFrom? from;
   final Widget child;
   const BubbleEntrance({
     super.key,
@@ -56,6 +59,7 @@ class BubbleEntrance extends StatefulWidget {
     required this.active,
     required this.child,
     this.glow = true,
+    this.from,
   });
 
   @override
@@ -79,9 +83,18 @@ class _BubbleEntranceState extends State<BubbleEntrance>
     super.dispose();
   }
 
+  // read once, as [active] is: a rebuild never starts a flight
+  late final SendFrom? _from = widget.active && widget.isOut
+      ? widget.from
+      : null;
+
   @override
   Widget build(BuildContext context) {
     final still = motionStill(context);
+    final from = _from;
+    if (from != null && !still) {
+      return SendFlight(from: from, child: widget.child);
+    }
     final way = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
     final out = widget.isOut;
     return AnimatedBuilder(

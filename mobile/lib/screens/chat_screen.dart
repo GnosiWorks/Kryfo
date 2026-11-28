@@ -238,6 +238,7 @@ import '../widgets/seen_rows.dart';
 import '../widgets/tick_swap.dart';
 import '../widgets/menu_place.dart';
 import '../widgets/chat_parts.dart';
+import '../widgets/send_flight.dart' show SendFrom;
 import '../widgets/shots_line.dart';
 import '../chat_shots.dart'
     show ChatShots, ShotsPacer, kShotsByMe, kShotsByNone, shotsKeeps;
@@ -1285,6 +1286,8 @@ class _ChatScreenState extends State<ChatScreen>
   // stickers flying in from the sheet, by message uid. a bubble stays
   // hidden until its flight is down
   final Map<String, StickerLanding> _landings = {};
+  // where typed words stood as they were sent, by message, for a moment
+  final Map<String, SendFrom> _sendFroms = {};
   final List<VoidCallback> _flights = [];
   // serialize signal encryption across sends. a fast burst must not encrypt
   // every message against the same pre-session state, or they all come out as
@@ -6462,6 +6465,17 @@ class _ChatScreenState extends State<ChatScreen>
       msg.preview = preview;
       onRow?.call(msg);
       void sealing(bool on) => _sealing += on ? 1 : -1;
+      // read off the box before it is cleared; at the newest only, where
+      // the row comes in at the bottom
+      final from = typed && _atNewest && !motionStill(context)
+          ? SendFrom.of(_composerFocus.context)
+          : null;
+      if (from != null) {
+        _sendFroms[msgUid] = from;
+        Future.delayed(const Duration(seconds: 2), () {
+          _sendFroms.remove(msgUid);
+        });
+      }
 
       setState(() {
         _messages.add(msg);
@@ -7174,6 +7188,7 @@ class _ChatScreenState extends State<ChatScreen>
           stickers: _stickers,
           stickerOrder: i,
           landing: m.msgUid == null ? null : _landings[m.msgUid],
+          sendFrom: m.msgUid == null ? null : _sendFroms[m.msgUid],
           quotedSticker: quotedSticker,
           linkTitle: _linkPreview(m)?['title'],
           linkBySender: _linkPreview(m)?['by'] == 'sender',
@@ -10370,6 +10385,8 @@ class _Bubble extends StatelessWidget {
   final StickerBudget? stickers;
   final int stickerOrder;
   final StickerLanding? landing;
+  // typed words leaving the composer: the bubble flies up from them
+  final SendFrom? sendFrom;
   // the quoted message is a sticker
   final StickerWire? quotedSticker;
   // sent, with no receipt yet, to someone who has not added us back
@@ -10403,6 +10420,7 @@ class _Bubble extends StatelessWidget {
     this.stickers,
     this.stickerOrder = 0,
     this.landing,
+    this.sendFrom,
     this.quotedSticker,
     this.onRetry,
     this.onStop,
@@ -10652,6 +10670,7 @@ class _Bubble extends StatelessWidget {
                 BubbleEntrance(
                   isOut: isOut,
                   active: isOut ? justSent : justArrived,
+                  from: sendFrom,
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
