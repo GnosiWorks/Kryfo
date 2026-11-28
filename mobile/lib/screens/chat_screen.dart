@@ -1944,14 +1944,22 @@ class _ChatScreenState extends State<ChatScreen>
     // words handed in by a share or a forward are a draft from the start;
     // after a stop, once the row they join is read
     if (kept != null && _handedIn) _keepDraft();
-    session.getContact(widget.peerHaloId).then((c) {
-      if (mounted) {
-        setState(() {
-          _nickname = c?['nickname'] as String?;
-          _note = c?['note'] as String?;
-          _peerFace = (c?['avatar'] as num?)?.toInt() ?? _peerFace;
-        });
-      }
+    // their row read once for the head, the flags and the bar: the database
+    // answers one read at a time, and the thread waits behind each
+    final contactRead = session.getContact(widget.peerHaloId).then((c) {
+      if (!mounted) return;
+      bool flag(String col) => (c?[col] as int? ?? 0) == 1;
+      setState(() {
+        _nickname = c?['nickname'] as String?;
+        _note = c?['note'] as String?;
+        _peerFace = (c?['avatar'] as num?)?.toInt() ?? _peerFace;
+        _backPaired = flag('back_paired');
+        _blocked = flag('blocked');
+        _muted = flag('muted');
+        _verified = flag('verified');
+        _accepted = flag('accepted');
+        _peerBadge = c?['supporter_badge'] as String?;
+      });
     });
     // no one vouches for him and the shield never reads him
     if (!_isDev) {
@@ -1968,27 +1976,11 @@ class _ChatScreenState extends State<ChatScreen>
         setState(() => _peerXPub = v);
       }
     });
-    session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _backPaired = v);
-    });
     _scrollCtrl.addListener(_onScrollPage);
-    final blockedRead = session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _blocked = v);
-    });
-    session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _muted = v);
-    });
-    session.isVerified(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _verified = v);
-    });
-    unawaited(_loadBadge());
     // request lock: are they an accepted contact, have they engaged, and how
     // many messages have we already sent while unaccepted.
     final barReads = <Future<void>>[
-      blockedRead,
-      session.isAccepted(widget.peerHaloId).then((v) {
-        if (mounted) setState(() => _accepted = v);
-      }),
+      contactRead,
       _readEngaged().then((v) {
         if (mounted) setState(() => _peerEngaged = v);
       }),
@@ -4052,16 +4044,19 @@ class _ChatScreenState extends State<ChatScreen>
       _devChat = await session.devChat.load();
       _syncDev();
     }
-    // a reload rebuilds the whole page for each: only what changed does
-    session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted && v != _backPaired) setState(() => _backPaired = v);
-    });
-    session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted && v != _blocked) setState(() => _blocked = v);
-    });
-    session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted && v != _muted) setState(() => _muted = v);
-    });
+    // a reload rebuilds the whole page for each: only what changed does.
+    // the first load has them from the contact read
+    if (_loaded) {
+      session.isBackPaired(widget.peerHaloId).then((v) {
+        if (mounted && v != _backPaired) setState(() => _backPaired = v);
+      });
+      session.isBlocked(widget.peerHaloId).then((v) {
+        if (mounted && v != _blocked) setState(() => _blocked = v);
+      });
+      session.isMuted(widget.peerHaloId).then((v) {
+        if (mounted && v != _muted) setState(() => _muted = v);
+      });
+    }
     // a reload keeps the pages already scrolled in: a receipt, a reaction
     // or an edit must not drop what is being read. a jump to a far message
     // starts a little above it
