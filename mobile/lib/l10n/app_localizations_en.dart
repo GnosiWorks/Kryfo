@@ -2782,9 +2782,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Handle deleted · the page is gone';
-
-  @override
   String get handlePublicHandle => 'Public handle';
 
   @override
@@ -2809,21 +2806,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handleLinkCopied => 'Link copied';
 
   @override
-  String get handleDeleteThisHandle => 'Delete this handle';
+  String get handleDeleteThisHandle => 'Remove my @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Delete @$handle?';
+    return 'Remove @$handle?';
   }
 
   @override
-  String get handleDeleteLine => 'Your public page goes away and anyone can claim the name. Chats you already have stay as they are.';
+  String get handleDeleteLine => 'Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.';
 
   @override
-  String get handleDeleteYes => 'Delete handle';
+  String get handleDeleteYes => 'Remove my @name';
 
   @override
-  String get handleDeleting => 'Deleting…';
+  String get handleDeleting => 'Removing…';
 
   @override
   String get handleChecking => 'Checking…';
@@ -7362,9 +7359,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handleShowInSearch => 'Show me in search';
 
   @override
-  String get handleShowInSearchLine => 'Anyone can find this handle and message you.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Shown as $name';
   }
@@ -10045,20 +10039,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Invite a friend to Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'A public *@name*, if you like.';
-
-  @override
-  String get onboardingNameLine => 'A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.';
-
-  @override
-  String get onboardingNameSkip => 'Skip for now →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Claim @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Now, *invite someone*.';
@@ -13286,4 +13266,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Get it first · about $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Get an @name';
+
+  @override
+  String get nameOfferLine => 'So people can add you by name';
+
+  @override
+  String get nameOfferYours => 'Your @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Nobody can claim @$handle for 30 days.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle removed';
+  }
+
+  @override
+  String get handleListOff => 'Off: people can still add you by typing your exact @name.';
+
+  @override
+  String get handleListOn => 'On: your @name shows up when people type part of it in search.';
+
+  @override
+  String get handleTakeBack => 'You let this go lately. Only you can take it back.';
 }

@@ -2761,9 +2761,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => '用户名已删除 · 页面已不存在';
-
-  @override
   String get handlePublicHandle => '公开用户名';
 
   @override
@@ -2788,21 +2785,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get handleLinkCopied => '链接已复制';
 
   @override
-  String get handleDeleteThisHandle => '删除这个用户名';
+  String get handleDeleteThisHandle => '移除我的 @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '删除 @$handle？';
+    return '移除 @$handle？';
   }
 
   @override
-  String get handleDeleteLine => '你的公开页面会消失，任何人都可以认领这个名字。已有的聊天保持不变。';
+  String get handleDeleteLine => 'Kryfo 不再发送它。对方手机检查后，你的联系人会看到他们给你起的名字，或你的三个词。';
 
   @override
-  String get handleDeleteYes => '删除用户名';
+  String get handleDeleteYes => '移除我的 @name';
 
   @override
-  String get handleDeleting => '正在删除…';
+  String get handleDeleting => '正在移除…';
 
   @override
   String get handleChecking => '正在检查…';
@@ -7319,9 +7316,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get handleShowInSearch => '在搜索中显示我';
 
   @override
-  String get handleShowInSearchLine => '任何人都能找到这个用户名并给你发消息。';
-
-  @override
   String handleShownAs(Object name) {
     return '显示为 $name';
   }
@@ -9996,20 +9990,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => '邀请朋友使用 Kryfo';
-
-  @override
-  String get onboardingNameHeadline => '如果你愿意，起一个公开的 *@名字*。';
-
-  @override
-  String get onboardingNameLine => '公开的 @名字能让别人找到你。\n跳过会更私密。\n你以后可以再加。';
-
-  @override
-  String get onboardingNameSkip => '先跳过 →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '使用 @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => '现在，*邀请一个人*。';
@@ -13213,6 +13193,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return '先获取 · 约 $size';
   }
+
+  @override
+  String get nameOfferTitle => '获取 @name';
+
+  @override
+  String get nameOfferLine => '让别人能按名字添加你';
+
+  @override
+  String get nameOfferYours => '你的 @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 天内任何人都无法认领 @$handle。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '已移除 @$handle';
+  }
+
+  @override
+  String get handleListOff => '关闭：别人输入你完整的 @name 仍然可以添加你。';
+
+  @override
+  String get handleListOn => '开启：别人在搜索中输入其中一部分时，会出现你的 @name。';
+
+  @override
+  String get handleTakeBack => '你最近放弃了它。只有你能把它拿回来。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -15972,9 +15980,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get handleHandleDeletedThePage => '使用者名稱已刪除 · 頁面已移除';
-
-  @override
   String get handlePublicHandle => '公開使用者名稱';
 
   @override
@@ -15999,21 +16004,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get handleLinkCopied => '已複製連結';
 
   @override
-  String get handleDeleteThisHandle => '刪除這個使用者名稱';
+  String get handleDeleteThisHandle => '移除我的 @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '刪除 @$handle？';
+    return '移除 @$handle？';
   }
 
   @override
-  String get handleDeleteLine => '你的公開頁面會消失，任何人都可以認領這個名稱。現有的聊天維持不變。';
+  String get handleDeleteLine => 'Kryfo 不再傳送它。對方手機檢查後，你的聯絡人會看到他們給你取的名字，或你的三個詞。';
 
   @override
-  String get handleDeleteYes => '刪除使用者名稱';
+  String get handleDeleteYes => '移除我的 @name';
 
   @override
-  String get handleDeleting => '刪除中…';
+  String get handleDeleting => '移除中…';
 
   @override
   String get handleChecking => '檢查中…';
@@ -20530,9 +20535,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get handleShowInSearch => '在搜尋中顯示我';
 
   @override
-  String get handleShowInSearchLine => '任何人都能找到這個使用者名稱並傳訊息給你。';
-
-  @override
   String handleShownAs(Object name) {
     return '顯示為 $name';
   }
@@ -23089,20 +23091,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get homeInviteSomeone => '邀請朋友使用 Kryfo';
-
-  @override
-  String get onboardingNameHeadline => '如果你願意，取一個公開的 *@名字*。';
-
-  @override
-  String get onboardingNameLine => '公開的 @名字能讓別人找到你。\n跳過會更私密。\n你之後可以再加。';
-
-  @override
-  String get onboardingNameSkip => '先跳過 →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '使用 @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => '現在，*邀請一個人*。';
@@ -26306,4 +26294,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String shareGetFirstAbout(String size) {
     return '先取得 · 約 $size';
   }
+
+  @override
+  String get nameOfferTitle => '取得 @name';
+
+  @override
+  String get nameOfferLine => '讓別人能用名字加你';
+
+  @override
+  String get nameOfferYours => '你的 @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 天內任何人都無法認領 @$handle。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '已移除 @$handle';
+  }
+
+  @override
+  String get handleListOff => '關閉：別人輸入你完整的 @name 仍然可以加你。';
+
+  @override
+  String get handleListOn => '開啟：別人在搜尋中輸入其中一部分時，會出現你的 @name。';
+
+  @override
+  String get handleTakeBack => '你最近放掉了它。只有你能把它拿回來。';
 }

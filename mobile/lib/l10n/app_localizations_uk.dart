@@ -2835,9 +2835,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Ім’я користувача видалено · сторінки більше немає';
-
-  @override
   String get handlePublicHandle => 'Публічне ім’я користувача';
 
   @override
@@ -2862,7 +2859,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get handleLinkCopied => 'Посилання скопійовано';
 
   @override
-  String get handleDeleteThisHandle => 'Видалити ім’я користувача';
+  String get handleDeleteThisHandle => 'Видалити мій @name';
 
   @override
   String handleDeleteTitle(Object handle) {
@@ -2870,10 +2867,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get handleDeleteLine => 'Твоя публічна сторінка зникне, і ім’я зможе зайняти будь-хто. Твої чати залишаться як є.';
+  String get handleDeleteLine => 'Kryfo перестає його надсилати. Контакти побачать ім’я, яке вони тобі дали, або твої три слова, коли їхній телефон перевірить.';
 
   @override
-  String get handleDeleteYes => 'Видалити ім’я користувача';
+  String get handleDeleteYes => 'Видалити мій @name';
 
   @override
   String get handleDeleting => 'Видаляємо…';
@@ -7470,9 +7467,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get handleShowInSearch => 'Показувати мене в пошуку';
 
   @override
-  String get handleShowInSearchLine => 'Будь-хто зможе знайти це ім’я користувача й написати тобі.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Показується як $name';
   }
@@ -10171,20 +10165,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Запросити друга в Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Публічне *@ім’я*, якщо хочеш.';
-
-  @override
-  String get onboardingNameLine => 'Публічне @ім’я допомагає людям знайти тебе.\nБез нього більше приватності.\nДодати його можна пізніше.';
-
-  @override
-  String get onboardingNameSkip => 'Поки пропустити →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Зайняти @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Тепер *запроси когось*.';
@@ -13434,4 +13414,32 @@ class AppLocalizationsUk extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Спершу завантажити · близько $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Отримати @name';
+
+  @override
+  String get nameOfferLine => 'Щоб тебе могли додати за ім’ям';
+
+  @override
+  String get nameOfferYours => 'Твій @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 днів ніхто не зможе зайняти @$handle.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle видалено';
+  }
+
+  @override
+  String get handleListOff => 'Вимк.: тебе все одно можна додати, ввівши точний @name.';
+
+  @override
+  String get handleListOn => 'Увімк.: твій @name з’являється, коли хтось вводить його частину в пошуку.';
+
+  @override
+  String get handleTakeBack => 'Ти нещодавно його відпустив. Повернути його можеш лише ти.';
 }

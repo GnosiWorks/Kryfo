@@ -2785,9 +2785,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'የተጠቃሚ ስሙ ተሰርዟል · ገጹ ጠፍቷል';
-
-  @override
   String get handlePublicHandle => 'ይፋዊ የተጠቃሚ ስም';
 
   @override
@@ -2812,21 +2809,21 @@ class AppLocalizationsAm extends AppLocalizations {
   String get handleLinkCopied => 'ሊንኩ ተቀድቷል';
 
   @override
-  String get handleDeleteThisHandle => 'ይህን የተጠቃሚ ስም ይሰርዙ';
+  String get handleDeleteThisHandle => '@nameዬን አስወግድ';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handleን ይሰርዙ?';
+    return '@$handleን ያስወግዱ?';
   }
 
   @override
-  String get handleDeleteLine => 'ይፋዊ ገጽዎ ይጠፋል፣ ማንኛውም ሰው ስሙን መያዝ ይችላል። ያሉዎት ውይይቶች እንዳሉ ይቀራሉ።';
+  String get handleDeleteLine => 'Kryfo መላኩን ያቆማል። ስልካቸው ሲያረጋግጥ እውቂያዎችዎ የሰጡዎትን ስም ወይም ሦስቱን ቃላትዎን ያያሉ።';
 
   @override
-  String get handleDeleteYes => 'የተጠቃሚ ስሙን ይሰርዙ';
+  String get handleDeleteYes => '@nameዬን አስወግድ';
 
   @override
-  String get handleDeleting => 'በመሰረዝ ላይ…';
+  String get handleDeleting => 'በማስወገድ ላይ…';
 
   @override
   String get handleChecking => 'በማረጋገጥ ላይ…';
@@ -7365,9 +7362,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get handleShowInSearch => 'በፍለጋ ላይ አሳየኝ';
 
   @override
-  String get handleShowInSearchLine => 'ማንኛውም ሰው ይህን የተጠቃሚ ስም አግኝቶ መልእክት ሊልክልዎ ይችላል።';
-
-  @override
   String handleShownAs(Object name) {
     return 'እንደ $name ይታያል';
   }
@@ -10048,20 +10042,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'ጓደኛን ወደ Kryfo ይጋብዙ';
-
-  @override
-  String get onboardingNameHeadline => 'ከፈለጉ ይፋዊ *@ስም*።';
-
-  @override
-  String get onboardingNameLine => 'ይፋዊ @ስም ሰዎች እንዲያገኙዎት ያስችላል።\nመዝለል የበለጠ ግላዊ ያደርግዎታል።\nበኋላ ማከል ይችላሉ።';
-
-  @override
-  String get onboardingNameSkip => 'ለአሁን ዝለል →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handleን ይያዙ →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'አሁን *ሰው ይጋብዙ*።';
@@ -13289,4 +13269,32 @@ class AppLocalizationsAm extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'መጀመሪያ ያግኙት · $size ገደማ';
   }
+
+  @override
+  String get nameOfferTitle => '@name ያግኙ';
+
+  @override
+  String get nameOfferLine => 'ሰዎች በስም እንዲያክሉዎት';
+
+  @override
+  String get nameOfferYours => 'የእርስዎ @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'ለ30 ቀናት ማንም @$handleን መያዝ አይችልም።';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle ተወግዷል';
+  }
+
+  @override
+  String get handleListOff => 'ጠፍቷል፦ ትክክለኛውን @nameዎን በመጻፍ አሁንም ሊያክሉዎት ይችላሉ።';
+
+  @override
+  String get handleListOn => 'በርቷል፦ በፍለጋ ውስጥ ከፊሉን ሲጽፉ @nameዎ ይታያል።';
+
+  @override
+  String get handleTakeBack => 'በቅርቡ ለቀቁት። መልሰው ሊወስዱት የሚችሉት እርስዎ ብቻ ነዎት።';
 }

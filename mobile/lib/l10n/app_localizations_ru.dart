@@ -2838,9 +2838,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Имя пользователя удалено · страницы больше нет';
-
-  @override
   String get handlePublicHandle => 'Публичное имя пользователя';
 
   @override
@@ -2865,7 +2862,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get handleLinkCopied => 'Ссылка скопирована';
 
   @override
-  String get handleDeleteThisHandle => 'Удалить имя пользователя';
+  String get handleDeleteThisHandle => 'Удалить мой @name';
 
   @override
   String handleDeleteTitle(Object handle) {
@@ -2873,10 +2870,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get handleDeleteLine => 'Твоя публичная страница исчезнет, и имя сможет занять кто угодно. Твои чаты останутся как есть.';
+  String get handleDeleteLine => 'Kryfo перестаёт его отправлять. Контакты увидят имя, которое они тебе дали, или твои три слова, когда их телефон проверит.';
 
   @override
-  String get handleDeleteYes => 'Удалить имя пользователя';
+  String get handleDeleteYes => 'Удалить мой @name';
 
   @override
   String get handleDeleting => 'Удаляем…';
@@ -7473,9 +7470,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get handleShowInSearch => 'Показывать меня в поиске';
 
   @override
-  String get handleShowInSearchLine => 'Кто угодно сможет найти это имя пользователя и написать тебе.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Показывается как $name';
   }
@@ -10174,20 +10168,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Пригласить друга в Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Публичное *@имя*, если хочешь.';
-
-  @override
-  String get onboardingNameLine => 'Публичное @имя помогает людям найти тебя.\nБез него ты приватнее.\nДобавить его можно позже.';
-
-  @override
-  String get onboardingNameSkip => 'Пока пропустить →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Занять @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Теперь *пригласи кого-нибудь*.';
@@ -13437,4 +13417,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Сначала скачать · около $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Получить @name';
+
+  @override
+  String get nameOfferLine => 'Чтобы тебя могли добавить по имени';
+
+  @override
+  String get nameOfferYours => 'Твой @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 дней никто не сможет занять @$handle.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle удалён';
+  }
+
+  @override
+  String get handleListOff => 'Выкл.: тебя всё равно можно добавить, введя точный @name.';
+
+  @override
+  String get handleListOn => 'Вкл.: твой @name появляется, когда кто-то вводит его часть в поиске.';
+
+  @override
+  String get handleTakeBack => 'Ты недавно его отпустил. Вернуть его можешь только ты.';
 }

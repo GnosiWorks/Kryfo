@@ -1296,7 +1296,7 @@ void main() {
     expect(l.groupInfoAddMembers, "Add members");
     expect(l.groupInfoAdd("<pickedLength>"), "Add <pickedLength>");
     expect(l.handleYouAre("<h>"), "You are @<h>");
-    expect(l.handleHandleDeletedThePage, "Handle deleted · the page is gone");
+    expect(l.handleRemoved("<x>"), "@<x> removed");
     expect(l.handlePublicHandle, "Public handle");
     expect(
       l.handleOptionalYourThreeWords,
@@ -1311,14 +1311,30 @@ void main() {
       "Anyone with this link can start a private chat with you. It carries your invite and nothing else.",
     );
     expect(l.handleLinkCopied, "Link copied");
-    expect(l.handleDeleteThisHandle, "Delete this handle");
-    expect(l.handleDeleteTitle("<x>"), "Delete @<x>?");
+    expect(l.handleDeleteThisHandle, "Remove my @name");
+    expect(l.handleDeleteTitle("<x>"), "Remove @<x>?");
     expect(
       l.handleDeleteLine,
-      "Your public page goes away and anyone can claim the name. Chats you already have stay as they are.",
+      "Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.",
     );
-    expect(l.handleDeleteYes, "Delete handle");
-    expect(l.handleDeleting, "Deleting…");
+    expect(l.handleRemoveLock("<x>"), "Nobody can claim @<x> for 30 days.");
+    expect(l.handleDeleteYes, "Remove my @name");
+    expect(l.handleDeleting, "Removing…");
+    expect(
+      l.handleListOff,
+      "Off: people can still add you by typing your exact @name.",
+    );
+    expect(
+      l.handleListOn,
+      "On: your @name shows up when people type part of it in search.",
+    );
+    expect(
+      l.handleTakeBack,
+      "You let this go lately. Only you can take it back.",
+    );
+    expect(l.nameOfferTitle, "Get an @name");
+    expect(l.nameOfferLine, "So people can add you by name");
+    expect(l.nameOfferYours, "Your @name");
     expect(l.handleChecking, "Checking…");
     expect(l.handleAvailable, "Available");
     expect(l.handleAlreadyTaken, "Already taken");
@@ -1820,13 +1836,6 @@ void main() {
     expect(l.onboardingUseThisName, "Use this name →");
     expect(l.onboardingThreeWords, "Three words. *Yours alone.*");
     expect(l.onboardingContinue, "Continue →");
-    expect(l.onboardingNameHeadline, "A public *@name*, if you like.");
-    expect(
-      l.onboardingNameLine,
-      "A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.",
-    );
-    expect(l.onboardingNameSkip, "Skip for now →");
-    expect(l.onboardingNameClaim("<handle>"), "Claim @<handle> →");
     expect(l.onboardingInviteHeadline, "Now, *invite someone*.");
     expect(
       l.onboardingInviteLead,

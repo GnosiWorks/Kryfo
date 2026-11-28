@@ -632,19 +632,19 @@ void main() {
         ),
       );
       final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-      pages.jumpToPage(5);
+      pages.jumpToPage(4);
       await t.pump();
       await t.binding.handlePopRoute();
       await t.pump();
-      expect(pages.page, 4);
+      expect(pages.page, 3);
       expect(t.hasRunningAnimations, isFalse);
       await t.pumpWidget(const SizedBox());
     });
 
-    // a small phone at twice the text size: the name and face steps scroll
+    // a small phone at twice the text size: the name and face step scrolls
     // instead of spilling past the bottom or the side
     for (final lang in ['en', 'de']) {
-      testWidgets('large text, $lang: the name and @name steps fit', (t) async {
+      testWidgets('large text, $lang: the name step fits', (t) async {
         t.view.physicalSize = const Size(720, 1280);
         t.view.devicePixelRatio = 2;
         addTearDown(t.view.reset);
@@ -668,15 +668,15 @@ void main() {
           ),
         );
         final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-        for (final step in [1, 2]) {
+        for (final step in [1]) {
           pages.jumpToPage(step);
           await t.pump();
           await t.pump(const Duration(seconds: 4));
           expect(t.takeException(), isNull, reason: 'step $step');
         }
-        // the @name step's skip stays reachable
+        // the name step's button stays reachable
         expect(
-          find.text(l10n.onboardingNameSkip).hitTestable(),
+          find.text(l10n.onboardingUseThisName).hitTestable(),
           findsOneWidget,
         );
         await t.pumpWidget(const SizedBox());

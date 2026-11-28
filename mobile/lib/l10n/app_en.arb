@@ -3656,10 +3656,6 @@
       }
     }
   },
-  "handleHandleDeletedThePage": "Handle deleted · the page is gone",
-  "@handleHandleDeletedThePage": {
-    "description": "screens/handle_screen.dart"
-  },
   "handlePublicHandle": "Public handle",
   "@handlePublicHandle": {
     "description": "screens/handle_screen.dart"
@@ -3692,11 +3688,11 @@
   "@handleLinkCopied": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleteThisHandle": "Delete this handle",
+  "handleDeleteThisHandle": "Remove my @name",
   "@handleDeleteThisHandle": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleteTitle": "Delete @{handle}?",
+  "handleDeleteTitle": "Remove @{handle}?",
   "@handleDeleteTitle": {
     "description": "screens/handle_screen.dart",
     "placeholders": {
@@ -3705,15 +3701,15 @@
       }
     }
   },
-  "handleDeleteLine": "Your public page goes away and anyone can claim the name. Chats you already have stay as they are.",
+  "handleDeleteLine": "Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.",
   "@handleDeleteLine": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleteYes": "Delete handle",
+  "handleDeleteYes": "Remove my @name",
   "@handleDeleteYes": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleting": "Deleting…",
+  "handleDeleting": "Removing…",
   "@handleDeleting": {
     "description": "screens/handle_screen.dart"
   },
@@ -9897,10 +9893,6 @@
   "@handleShowInSearch": {
     "description": "switch on the handle screen: be findable in the registry's search. off by default"
   },
-  "handleShowInSearchLine": "Anyone can find this handle and message you.",
-  "@handleShowInSearchLine": {
-    "description": "the warning under that switch"
-  },
   "handleShownAs": "Shown as {name}",
   "@handleShownAs": {
     "description": "under the switch when on and a name was given",
@@ -13581,27 +13573,6 @@
   "homeInviteSomeone": "Invite a friend to Kryfo",
   "@homeInviteSomeone": {
     "description": "screens/home_screen.dart"
-  },
-  "onboardingNameHeadline": "A public *@name*, if you like.",
-  "@onboardingNameHeadline": {
-    "description": "screens/onboarding_screen.dart"
-  },
-  "onboardingNameLine": "A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.",
-  "@onboardingNameLine": {
-    "description": "screens/onboarding_screen.dart"
-  },
-  "onboardingNameSkip": "Skip for now →",
-  "@onboardingNameSkip": {
-    "description": "screens/onboarding_screen.dart"
-  },
-  "onboardingNameClaim": "Claim @{handle} →",
-  "@onboardingNameClaim": {
-    "description": "screens/onboarding_screen.dart",
-    "placeholders": {
-      "handle": {
-        "type": "Object"
-      }
-    }
   },
   "onboardingInviteHeadline": "Now, *invite someone*.",
   "@onboardingInviteHeadline": {
@@ -17903,5 +17874,47 @@
         "type": "String"
       }
     }
+  },
+  "nameOfferTitle": "Get an @name",
+  "@nameOfferTitle": {
+    "description": "add sheet row, profile row and the card title: the offer of a public @name"
+  },
+  "nameOfferLine": "So people can add you by name",
+  "@nameOfferLine": {
+    "description": "add sheet row and profile row: the line under \"Get an @name\""
+  },
+  "nameOfferYours": "Your @name",
+  "@nameOfferYours": {
+    "description": "profile: the line under your claimed @name"
+  },
+  "handleRemoveLock": "Nobody can claim @{handle} for 30 days.",
+  "@handleRemoveLock": {
+    "description": "remove @name sheet: a second sentence, shown once the registry locks released names",
+    "placeholders": {
+      "handle": {
+        "type": "Object"
+      }
+    }
+  },
+  "handleRemoved": "@{handle} removed",
+  "@handleRemoved": {
+    "description": "toast after an @name is removed",
+    "placeholders": {
+      "handle": {
+        "type": "Object"
+      }
+    }
+  },
+  "handleListOff": "Off: people can still add you by typing your exact @name.",
+  "@handleListOff": {
+    "description": "handle screen, show me in search switch off: what off means"
+  },
+  "handleListOn": "On: your @name shows up when people type part of it in search.",
+  "@handleListOn": {
+    "description": "handle screen, show me in search switch on: what on means"
+  },
+  "handleTakeBack": "You let this go lately. Only you can take it back.",
+  "@handleTakeBack": {
+    "description": "handle screen: the typed name is one this phone let go in the last 30 days; only it can claim it again"
   }
 }

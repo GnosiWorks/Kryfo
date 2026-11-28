@@ -2782,9 +2782,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'نام کاربری حذف شد · صفحه دیگر وجود ندارد';
-
-  @override
   String get handlePublicHandle => 'نام کاربری عمومی';
 
   @override
@@ -2809,21 +2806,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get handleLinkCopied => 'پیوند کپی شد';
 
   @override
-  String get handleDeleteThisHandle => 'حذف این نام کاربری';
+  String get handleDeleteThisHandle => 'برداشتن ‎@name من';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '⁦@$handle⁩ حذف شود؟';
+    return '⁦@$handle⁩ برداشته شود؟';
   }
 
   @override
-  String get handleDeleteLine => 'صفحه‌ی عمومی شما حذف می‌شود و هر کسی می‌تواند این نام را بگیرد. گفت‌وگوهایی که دارید همان‌طور می‌مانند.';
+  String get handleDeleteLine => 'Kryfo دیگر آن را نمی‌فرستد. مخاطبانتان وقتی گوشی‌شان بررسی کند، نامی را که به شما داده‌اند یا سه واژه‌ی شما را می‌بینند.';
 
   @override
-  String get handleDeleteYes => 'حذف نام کاربری';
+  String get handleDeleteYes => 'برداشتن ‎@name من';
 
   @override
-  String get handleDeleting => 'در حال حذف…';
+  String get handleDeleting => 'در حال برداشتن…';
 
   @override
   String get handleChecking => 'در حال بررسی…';
@@ -7362,9 +7359,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get handleShowInSearch => 'نمایش من در جست‌وجو';
 
   @override
-  String get handleShowInSearchLine => 'هر کسی می‌تواند این نام کاربری را پیدا کند و به شما پیام بدهد.';
-
-  @override
   String handleShownAs(Object name) {
     return 'نمایش با نام ⁨$name⁩';
   }
@@ -10044,20 +10038,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'دعوت از یک دوست به Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'یک *نام عمومی*، اگر بخواهید.';
-
-  @override
-  String get onboardingNameLine => 'با یک @نام عمومی دیگران می‌توانند شما را پیدا کنند.\nرد کردنش شما را خصوصی‌تر نگه می‌دارد.\nبعداً هم می‌توانید یکی اضافه کنید.';
-
-  @override
-  String get onboardingNameSkip => 'فعلاً رد شوید ←';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'گرفتن ⁦@$handle⁩ ←';
-  }
 
   @override
   String get onboardingInviteHeadline => 'حالا *یک نفر را دعوت کنید*.';
@@ -13271,4 +13251,32 @@ class AppLocalizationsFa extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'اول آن را بگیرید · حدود ⁨$size⁩';
   }
+
+  @override
+  String get nameOfferTitle => 'گرفتن ‎@name';
+
+  @override
+  String get nameOfferLine => 'تا دیگران با نام اضافه‌تان کنند';
+
+  @override
+  String get nameOfferYours => '‎@name شما';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'تا ۳۰ روز هیچ‌کس نمی‌تواند ⁦@$handle⁩ را ثبت کند.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '⁦@$handle⁩ برداشته شد';
+  }
+
+  @override
+  String get handleListOff => 'خاموش: دیگران هنوز می‌توانند با تایپ دقیق ‎@name شما اضافه‌تان کنند.';
+
+  @override
+  String get handleListOn => 'روشن: وقتی کسی بخشی از آن را در جستجو تایپ کند، ‎@name شما نشان داده می‌شود.';
+
+  @override
+  String get handleTakeBack => 'به‌تازگی آن را رها کرده‌اید. فقط شما می‌توانید آن را پس بگیرید.';
 }

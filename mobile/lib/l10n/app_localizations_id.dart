@@ -2761,9 +2761,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Nama pengguna dihapus · halamannya sudah hilang';
-
-  @override
   String get handlePublicHandle => 'Nama pengguna publik';
 
   @override
@@ -2788,7 +2785,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get handleLinkCopied => 'Tautan disalin';
 
   @override
-  String get handleDeleteThisHandle => 'Hapus nama pengguna ini';
+  String get handleDeleteThisHandle => 'Hapus @name saya';
 
   @override
   String handleDeleteTitle(Object handle) {
@@ -2796,10 +2793,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get handleDeleteLine => 'Halaman publikmu hilang dan siapa pun bisa mengambil nama itu. Obrolan yang sudah ada tetap seperti biasa.';
+  String get handleDeleteLine => 'Kryfo berhenti mengirimnya. Kontakmu akan melihat nama yang mereka berikan, atau tiga katamu, saat ponsel mereka memeriksa.';
 
   @override
-  String get handleDeleteYes => 'Hapus nama pengguna';
+  String get handleDeleteYes => 'Hapus @name saya';
 
   @override
   String get handleDeleting => 'Menghapus…';
@@ -7319,9 +7316,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get handleShowInSearch => 'Tampilkan aku di pencarian';
 
   @override
-  String get handleShowInSearchLine => 'Siapa pun bisa menemukan nama pengguna ini dan mengirimimu pesan.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Tampil sebagai $name';
   }
@@ -9996,20 +9990,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Undang teman ke Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Sebuah *@nama* publik, kalau mau.';
-
-  @override
-  String get onboardingNameLine => 'Dengan @nama publik, orang bisa menemukanmu.\nMelewatinya membuatmu lebih privat.\nKamu bisa menambahkannya nanti.';
-
-  @override
-  String get onboardingNameSkip => 'Lewati dulu →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Ambil @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Sekarang, *undang seseorang*.';
@@ -13213,4 +13193,32 @@ class AppLocalizationsId extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Ambil dulu · sekitar $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Dapatkan @name';
+
+  @override
+  String get nameOfferLine => 'Agar orang bisa menambahkanmu lewat nama';
+
+  @override
+  String get nameOfferYours => '@name kamu';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Selama 30 hari tidak ada yang bisa mengklaim @$handle.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle dihapus';
+  }
+
+  @override
+  String get handleListOff => 'Mati: orang tetap bisa menambahkanmu dengan mengetik @name kamu persis.';
+
+  @override
+  String get handleListOn => 'Nyala: @name kamu muncul saat orang mengetik sebagiannya di pencarian.';
+
+  @override
+  String get handleTakeBack => 'Kamu baru saja melepasnya. Hanya kamu yang bisa mengambilnya kembali.';
 }

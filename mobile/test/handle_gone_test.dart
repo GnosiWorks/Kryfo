@@ -136,7 +136,8 @@ void main() {
     await _rest(t);
     await t.tap(find.text(l10n.handleDeleteThisHandle));
     await _rest(t);
-    await t.tap(find.text(l10n.handleDeleteYes));
+    // the sheet's answer, over the row of the same words
+    await t.tap(find.text(l10n.handleDeleteYes).last);
     await _rest(t);
     expect(reg.asked, ['release wren']);
     // back, before the registry answers
@@ -166,7 +167,8 @@ void main() {
     expect(find.text(l10n.handleNameRule), findsNothing);
     await t.tap(find.text(l10n.handleDeleteThisHandle));
     await _rest(t);
-    await t.tap(find.text(l10n.handleDeleteYes));
+    // the sheet's answer, over the row of the same words
+    await t.tap(find.text(l10n.handleDeleteYes).last);
     await _rest(t);
     expect(reg.asked, ['release ann']);
     reg.release.complete('ok');

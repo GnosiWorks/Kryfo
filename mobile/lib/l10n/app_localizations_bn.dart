@@ -2785,9 +2785,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'ইউজারনেম ডিলিট হয়েছে · পেজটি আর নেই';
-
-  @override
   String get handlePublicHandle => 'প্রকাশ্য ইউজারনেম';
 
   @override
@@ -2812,21 +2809,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get handleLinkCopied => 'লিংক কপি হয়েছে';
 
   @override
-  String get handleDeleteThisHandle => 'এই ইউজারনেম ডিলিট করুন';
+  String get handleDeleteThisHandle => 'আমার @name সরান';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handle ডিলিট করবেন?';
+    return '@$handle সরাবেন?';
   }
 
   @override
-  String get handleDeleteLine => 'আপনার প্রকাশ্য পেজ চলে যাবে এবং যে কেউ নামটি নিতে পারবে। আপনার আগের চ্যাটগুলো যেমন আছে তেমনই থাকবে।';
+  String get handleDeleteLine => 'Kryfo এটি পাঠানো বন্ধ করে। তাদের ফোন যাচাই করলে আপনার কন্টাক্টরা তাদের দেওয়া নাম বা আপনার তিনটি শব্দ দেখবে।';
 
   @override
-  String get handleDeleteYes => 'ইউজারনেম ডিলিট করুন';
+  String get handleDeleteYes => 'আমার @name সরান';
 
   @override
-  String get handleDeleting => 'ডিলিট হচ্ছে…';
+  String get handleDeleting => 'সরানো হচ্ছে…';
 
   @override
   String get handleChecking => 'দেখা হচ্ছে…';
@@ -7365,9 +7362,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get handleShowInSearch => 'সার্চে আমাকে দেখান';
 
   @override
-  String get handleShowInSearchLine => 'যে কেউ এই ইউজারনেম খুঁজে পেয়ে আপনাকে মেসেজ করতে পারবে।';
-
-  @override
   String handleShownAs(Object name) {
     return '$name হিসেবে দেখানো হচ্ছে';
   }
@@ -10048,20 +10042,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'বন্ধুকে Kryfo-তে আমন্ত্রণ জানান';
-
-  @override
-  String get onboardingNameHeadline => 'চাইলে একটি প্রকাশ্য *@name*।';
-
-  @override
-  String get onboardingNameLine => 'প্রকাশ্য @name থাকলে লোকে আপনাকে খুঁজে পায়।\nবাদ দিলে আপনি আরও ব্যক্তিগত থাকেন।\nপরে একটি যোগ করতে পারবেন।';
-
-  @override
-  String get onboardingNameSkip => 'আপাতত বাদ দিন →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handle নিন →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'এবার, *কাউকে আমন্ত্রণ জানান*।';
@@ -13289,4 +13269,32 @@ class AppLocalizationsBn extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'আগে এটি নিন · প্রায় $size';
   }
+
+  @override
+  String get nameOfferTitle => 'একটি @name নিন';
+
+  @override
+  String get nameOfferLine => 'যাতে লোকে নাম দিয়ে আপনাকে যোগ করতে পারে';
+
+  @override
+  String get nameOfferYours => 'আপনার @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '৩০ দিন কেউ @$handle নিতে পারবে না।';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle সরানো হয়েছে';
+  }
+
+  @override
+  String get handleListOff => 'বন্ধ: আপনার পুরো @name লিখে লোকে এখনও আপনাকে যোগ করতে পারবে।';
+
+  @override
+  String get handleListOn => 'চালু: সার্চে কেউ এর অংশ লিখলে আপনার @name দেখা যাবে।';
+
+  @override
+  String get handleTakeBack => 'আপনি সম্প্রতি এটি ছেড়েছেন। শুধু আপনিই এটি ফিরিয়ে নিতে পারবেন।';
 }

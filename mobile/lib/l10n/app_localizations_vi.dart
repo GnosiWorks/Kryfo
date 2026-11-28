@@ -2761,9 +2761,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Đã xóa tên người dùng · trang đã bị gỡ';
-
-  @override
   String get handlePublicHandle => 'Tên người dùng công khai';
 
   @override
@@ -2788,21 +2785,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get handleLinkCopied => 'Đã sao chép liên kết';
 
   @override
-  String get handleDeleteThisHandle => 'Xóa tên người dùng này';
+  String get handleDeleteThisHandle => 'Gỡ @name của tôi';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Xóa @$handle?';
+    return 'Gỡ @$handle?';
   }
 
   @override
-  String get handleDeleteLine => 'Trang công khai của bạn sẽ bị gỡ và ai cũng có thể lấy tên này. Các cuộc trò chuyện hiện có vẫn giữ nguyên.';
+  String get handleDeleteLine => 'Kryfo ngừng gửi nó. Danh bạ của bạn sẽ thấy tên họ đặt cho bạn, hoặc ba từ của bạn, khi điện thoại của họ kiểm tra.';
 
   @override
-  String get handleDeleteYes => 'Xóa tên người dùng';
+  String get handleDeleteYes => 'Gỡ @name của tôi';
 
   @override
-  String get handleDeleting => 'Đang xóa…';
+  String get handleDeleting => 'Đang gỡ…';
 
   @override
   String get handleChecking => 'Đang kiểm tra…';
@@ -7319,9 +7316,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get handleShowInSearch => 'Hiện tôi trong tìm kiếm';
 
   @override
-  String get handleShowInSearchLine => 'Bất kỳ ai cũng có thể tìm thấy tên người dùng này và nhắn tin cho bạn.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Hiển thị là $name';
   }
@@ -9996,20 +9990,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Mời bạn bè dùng Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Một *@tên* công khai, nếu bạn muốn.';
-
-  @override
-  String get onboardingNameLine => 'Một @tên công khai giúp mọi người tìm thấy bạn.\nBỏ qua giúp bạn riêng tư hơn.\nBạn có thể thêm sau.';
-
-  @override
-  String get onboardingNameSkip => 'Bỏ qua lúc này →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Lấy @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Giờ thì, *mời một người*.';
@@ -13213,4 +13193,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Tải trước · khoảng $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Lấy một @name';
+
+  @override
+  String get nameOfferLine => 'Để mọi người thêm bạn bằng tên';
+
+  @override
+  String get nameOfferYours => '@name của bạn';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Trong 30 ngày không ai đăng ký được @$handle.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return 'Đã gỡ @$handle';
+  }
+
+  @override
+  String get handleListOff => 'Tắt: mọi người vẫn thêm được bạn khi gõ đúng @name của bạn.';
+
+  @override
+  String get handleListOn => 'Bật: @name của bạn hiện ra khi ai đó gõ một phần của nó khi tìm kiếm.';
+
+  @override
+  String get handleTakeBack => 'Bạn vừa bỏ nó gần đây. Chỉ bạn có thể lấy lại.';
 }
