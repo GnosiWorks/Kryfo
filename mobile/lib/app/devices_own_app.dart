@@ -1209,8 +1209,9 @@ extension AppStateOwn on AppState {
     String sender,
     UnwrappedMessage env,
     String wire,
-    RouteTo to,
-  ) async {
+    RouteTo to, {
+    bool fromTheirDevice = false,
+  }) async {
     final own = _ownSync;
     if (own == null || !linkedDevicesOn || linkedRole) return;
     if (to != RouteTo.everyday) return;
@@ -1236,7 +1237,10 @@ extension AppStateOwn on AppState {
     try {
       if ((await own.others(identOfPeer(sender))).isEmpty) return;
       if (!await _ownChatShared(chat)) return;
-      if (await _reachesMyDevices(sender)) return;
+      if (await _reachesMyDevices(sender) &&
+          !(fromTheirDevice && await _listOwedTo(sender))) {
+        return;
+      }
       if (hold) {
         await _ownHold(chat, sender, plain);
         return;
@@ -1321,6 +1325,31 @@ extension AppStateOwn on AppState {
 
   // whether [sender] sends to my devices themselves: a contact of mine who
   // reads lists, on a post-quantum session, who holds my list now
+  // a device of [sender]'s that has not taken my list yet: what it sends
+  // reaches my phone alone
+  Future<bool> _listOwedTo(String sender) async {
+    final db = await live.open();
+    final r = await db.query(
+      'contacts',
+      columns: ['ident', 'ikey'],
+      where: 'halo_id = ?',
+      whereArgs: [sender],
+      limit: 1,
+    );
+    final ikey = r.isEmpty ? null : r.first['ikey'] as String?;
+    if (ikey == null) return false;
+    final owed = await db.query(
+      'dev_out',
+      columns: ['device'],
+      where:
+          "ident = ? AND peer = ? AND own = 0 AND device != 1 AND "
+          "uid LIKE 'dl:%'",
+      whereArgs: [r.first['ident'] as int? ?? kMainIdent, ikey],
+      limit: 1,
+    );
+    return owed.isNotEmpty;
+  }
+
   Future<bool> _reachesMyDevices(String sender) async {
     final db = await live.open();
     final r = await db.query(
