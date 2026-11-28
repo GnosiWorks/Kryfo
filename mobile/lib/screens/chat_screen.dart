@@ -2045,7 +2045,7 @@ class _ChatScreenState extends State<ChatScreen>
         });
   }
 
-  // the thread's first rows are drawn: what waited on them goes
+  // the thread's first page is read: what waited on it goes
   final _threadIn = Completer<void>();
   void _afterThread(void Function() f) =>
       _threadIn.future.then((_) => mounted ? f() : null);
@@ -4123,6 +4123,7 @@ class _ChatScreenState extends State<ChatScreen>
       rows = List.of(
         await session.messagesPage(widget.peerHaloId, limit: _pageSize + 1),
       );
+      _threadRead();
       _hasMore = rows.length > _pageSize;
       if (_hasMore) rows.removeAt(0);
     }
@@ -4312,8 +4313,6 @@ class _ChatScreenState extends State<ChatScreen>
         ).millisecondsSinceEpoch;
       }
     });
-    // the rows are drawn: what waited for them is read now
-    _threadRead();
     unawaited(_restoreReply());
     // a stored draft that would not read is tried again
     final kept = _draftRows;
