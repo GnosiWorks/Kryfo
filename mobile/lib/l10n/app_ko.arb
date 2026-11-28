@@ -3442,9 +3442,9 @@
   "linkCheckPillRetrying": "확인 못 함, 다시 시도 중",
   "sendSheetOpenInGallery": "갤러리에서 열기",
   "pickNotOnPhone": "사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.",
-  "settingsBlockAssist": "AI와 스크린샷 막기",
-  "settingsBlockAssistLine": "스크린샷을 막고 Gemini와 다른 어시스턴트가 Kryfo를 읽지 못하게 해요.",
-  "settingsBlockAssistLineDesk": "Kryfo 창의 스크린샷과 화면 녹화를 막고, Windows Recall에 남지 않게 해요.",
+  "settingsBlockAi": "AI와 스크린샷 막기",
+  "settingsBlockAiLine": "스크린샷을 막고 Gemini와 다른 어시스턴트가 Kryfo를 읽지 못하게 해요.",
+  "settingsBlockAiLineDesk": "Kryfo 창의 스크린샷과 화면 녹화를 막고, Windows Recall에 남지 않게 해요.",
   "shareOfflineRow": "Kryfo 오프라인으로 공유",
   "shareOfflineRowHint": "인터넷 필요 없음",
   "shareNoKryfoYet": "아직 Kryfo가 없나요?",
@@ -3767,24 +3767,24 @@
   "@cantStopShotsDesk": {
     "description": "needs-native-check"
   },
-  "cantStopAssistHead": "AI와 스크린샷 막기",
-  "@cantStopAssistHead": {
+  "cantStopAiHead": "AI와 스크린샷 막기",
+  "@cantStopAiHead": {
     "description": "needs-native-check"
   },
-  "cantStopAssistA11y": "Android 8~13에서는 화면 접근을 허용한 앱(접근성)이 여전히 Kryfo를 읽을 수 있어요. Android 14부터는 TalkBack 같은 실제 접근성 도구만 읽을 수 있어요.",
-  "@cantStopAssistA11y": {
+  "cantStopAiA11y": "Android 8~13에서는 화면 접근을 허용한 앱(접근성)이 여전히 Kryfo를 읽을 수 있어요. Android 14부터는 TalkBack 같은 실제 접근성 도구만 읽을 수 있어요.",
+  "@cantStopAiA11y": {
     "description": "needs-native-check"
   },
-  "cantStopAssistGemini": "Gemini의 새로운 화면 자동화(Android 16, 일부 Pixel 및 Galaxy 휴대폰)는 직접 고른 앱에서만 작동하고, Kryfo는 거기에 포함되지 않아요. 아직 테스트해 보지 못했어요.",
-  "@cantStopAssistGemini": {
+  "cantStopAiGemini": "Gemini의 새로운 화면 자동화(Android 16, 일부 Pixel 및 Galaxy 휴대폰)는 직접 고른 앱에서만 작동하고, Kryfo는 거기에 포함되지 않아요. 아직 테스트해 보지 못했어요.",
+  "@cantStopAiGemini": {
     "description": "needs-native-check"
   },
-  "cantStopAssistKeyboard": "키보드 앱은 다른 모든 앱에서처럼 Kryfo에서도 입력하는 내용을 봐요. 믿을 수 있는 키보드를 쓰세요.",
-  "@cantStopAssistKeyboard": {
+  "cantStopAiKeyboard": "키보드 앱은 다른 모든 앱에서처럼 Kryfo에서도 입력하는 내용을 봐요. 믿을 수 있는 키보드를 쓰세요.",
+  "@cantStopAiKeyboard": {
     "description": "needs-native-check"
   },
-  "cantStopAssistDesk": "Windows에서는 Recall과 화면 캡처가 차단돼요. Linux에서는 막을 수 없어요.",
-  "@cantStopAssistDesk": {
+  "cantStopAiDesk": "Windows에서는 Recall과 화면 캡처가 차단돼요. Linux에서는 막을 수 없어요.",
+  "@cantStopAiDesk": {
     "description": "needs-native-check"
   },
   "cantStopIconHead": "앱 아이콘 숨기기",

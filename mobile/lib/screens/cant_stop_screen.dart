@@ -19,9 +19,9 @@ import '../widgets/stagger_in.dart';
 const kCantStopAnchor = 'cant-stop';
 
 class CantStopScreen extends StatelessWidget {
-  /// the assist block part, only where its switch is
-  final bool blockAssist;
-  const CantStopScreen({super.key, this.blockAssist = true});
+  /// the block ai part, only where its switch is
+  final bool blockAi;
+  const CantStopScreen({super.key, this.blockAi = true});
 
   Future<void> _openSite(BuildContext context) async {
     final url = '${threatPageFor(currentLanguage)}#$kCantStopAnchor';
@@ -38,15 +38,15 @@ class CantStopScreen extends StatelessWidget {
         l10n.cantStopShotsHead,
         [l10n.cantStopShotsA11y, l10n.cantStopShotsMod, l10n.cantStopShotsDesk],
       ),
-      if (blockAssist)
+      if (blockAi)
         (
           Icons.block_outlined,
-          l10n.cantStopAssistHead,
+          l10n.cantStopAiHead,
           [
-            l10n.cantStopAssistA11y,
-            l10n.cantStopAssistGemini,
-            l10n.cantStopAssistKeyboard,
-            l10n.cantStopAssistDesk,
+            l10n.cantStopAiA11y,
+            l10n.cantStopAiGemini,
+            l10n.cantStopAiKeyboard,
+            l10n.cantStopAiDesk,
           ],
         ),
       (

@@ -12123,13 +12123,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickNotOnPhone => 'No photo came through. If it\'s only in the cloud, open it in Google Photos first.';
 
   @override
-  String get settingsBlockAssist => 'Block AI and screenshots';
+  String get settingsBlockAi => 'Block AI and screenshots';
 
   @override
-  String get settingsBlockAssistLine => 'Stops screenshots, and stops Gemini and other assistants from reading Kryfo.';
+  String get settingsBlockAiLine => 'Stops screenshots, and stops Gemini and other assistants from reading Kryfo.';
 
   @override
-  String get settingsBlockAssistLineDesk => 'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.';
+  String get settingsBlockAiLineDesk => 'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.';
 
   @override
   String get shareOfflineRow => 'Share Kryfo offline';
@@ -13199,19 +13199,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cantStopShotsDesk => 'On Linux computers screenshots can\'t be blocked. On Windows, Block AI and screenshots covers it.';
 
   @override
-  String get cantStopAssistHead => 'Block AI and screenshots';
+  String get cantStopAiHead => 'Block AI and screenshots';
 
   @override
-  String get cantStopAssistA11y => 'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.';
+  String get cantStopAiA11y => 'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.';
 
   @override
-  String get cantStopAssistGemini => 'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.';
+  String get cantStopAiGemini => 'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.';
 
   @override
-  String get cantStopAssistKeyboard => 'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.';
+  String get cantStopAiKeyboard => 'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.';
 
   @override
-  String get cantStopAssistDesk => 'On Windows, Recall and screen capture are blocked. Linux can\'t block them.';
+  String get cantStopAiDesk => 'On Windows, Recall and screen capture are blocked. Linux can\'t block them.';
 
   @override
   String get cantStopIconHead => 'Hiding the app icon';

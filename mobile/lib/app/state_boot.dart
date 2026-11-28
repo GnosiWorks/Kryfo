@@ -52,7 +52,7 @@ extension AppStateBoot on AppState {
       // is up, so a stuck store never holds the retry back
       unawaited(
         loadScreenSecure().catchError((Object e) {
-          dlog('assist block: not settled after a failed boot (${e.runtimeType})');
+          dlog('block ai: not settled after a failed boot (${e.runtimeType})');
         }),
       );
     }

@@ -12068,13 +12068,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pickNotOnPhone => 'ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။';
 
   @override
-  String get settingsBlockAssist => 'AI နှင့် စခရင်ရှော့ ပိတ်ရန်';
+  String get settingsBlockAi => 'AI နှင့် စခရင်ရှော့ ပိတ်ရန်';
 
   @override
-  String get settingsBlockAssistLine => 'စခရင်ရှော့ကို ပိတ်ပြီး Gemini နှင့် အခြား အကူအညီပေးသူများ Kryfo ကို မဖတ်နိုင်အောင် တားသည်။';
+  String get settingsBlockAiLine => 'စခရင်ရှော့ကို ပိတ်ပြီး Gemini နှင့် အခြား အကူအညီပေးသူများ Kryfo ကို မဖတ်နိုင်အောင် တားသည်။';
 
   @override
-  String get settingsBlockAssistLineDesk => 'Kryfo ဝင်းဒိုး၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှုကို ပိတ်ပြီး Windows Recall ထဲ မရောက်အောင် တားသည်။';
+  String get settingsBlockAiLineDesk => 'Kryfo ဝင်းဒိုး၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှုကို ပိတ်ပြီး Windows Recall ထဲ မရောက်အောင် တားသည်။';
 
   @override
   String get shareOfflineRow => 'Kryfo ကို အင်တာနက်မလိုဘဲ မျှဝေရန်';
@@ -13139,19 +13139,19 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cantStopShotsDesk => 'Linux ကွန်ပျူတာများတွင် စခရင်ရှော့ကို ပိတ်၍ မရပါ။ Windows တွင် AI နှင့် စခရင်ရှော့ ပိတ်ရန် က ကာကွယ်ပေးပါသည်။';
 
   @override
-  String get cantStopAssistHead => 'AI နှင့် စခရင်ရှော့ ပိတ်ရန်';
+  String get cantStopAiHead => 'AI နှင့် စခရင်ရှော့ ပိတ်ရန်';
 
   @override
-  String get cantStopAssistA11y => 'Android 8 မှ 13 တွင် စခရင်ဝင်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု) သည် Kryfo ကို ဆက်ဖတ်နိုင်ပါသည်။ Android 14 မှစ၍ TalkBack ကဲ့သို့ အစစ်အမှန် အများသုံးစွဲနိုင်မှု ကိရိယာများသာ ဖတ်နိုင်ပါသည်။';
+  String get cantStopAiA11y => 'Android 8 မှ 13 တွင် စခရင်ဝင်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု) သည် Kryfo ကို ဆက်ဖတ်နိုင်ပါသည်။ Android 14 မှစ၍ TalkBack ကဲ့သို့ အစစ်အမှန် အများသုံးစွဲနိုင်မှု ကိရိယာများသာ ဖတ်နိုင်ပါသည်။';
 
   @override
-  String get cantStopAssistGemini => 'Gemini ၏ ပိုသစ်သော စခရင်အလိုအလျောက်စနစ် (Android 16၊ Pixel နှင့် Galaxy ဖုန်းအချို့) သည် သင်ရွေးသော အက်ပ်များတွင်သာ အလုပ်လုပ်ပြီး Kryfo သည် ၎င်းတို့ထဲတွင် မပါပါ။ ၎င်းကို ကျွန်ုပ်တို့ မစမ်းသပ်နိုင်သေးပါ။';
+  String get cantStopAiGemini => 'Gemini ၏ ပိုသစ်သော စခရင်အလိုအလျောက်စနစ် (Android 16၊ Pixel နှင့် Galaxy ဖုန်းအချို့) သည် သင်ရွေးသော အက်ပ်များတွင်သာ အလုပ်လုပ်ပြီး Kryfo သည် ၎င်းတို့ထဲတွင် မပါပါ။ ၎င်းကို ကျွန်ုပ်တို့ မစမ်းသပ်နိုင်သေးပါ။';
 
   @override
-  String get cantStopAssistKeyboard => 'သင့်ကီးဘုတ်အက်ပ်သည် အက်ပ်တိုင်းတွင်ကဲ့သို့ Kryfo တွင်လည်း သင်ရိုက်သည်ကို မြင်ပါသည်။ ယုံကြည်ရသော ကီးဘုတ်ကို သုံးပါ။';
+  String get cantStopAiKeyboard => 'သင့်ကီးဘုတ်အက်ပ်သည် အက်ပ်တိုင်းတွင်ကဲ့သို့ Kryfo တွင်လည်း သင်ရိုက်သည်ကို မြင်ပါသည်။ ယုံကြည်ရသော ကီးဘုတ်ကို သုံးပါ။';
 
   @override
-  String get cantStopAssistDesk => 'Windows တွင် Recall နှင့် စခရင်ဖမ်းယူမှုကို ပိတ်ထားပါသည်။ Linux က ၎င်းတို့ကို မပိတ်နိုင်ပါ။';
+  String get cantStopAiDesk => 'Windows တွင် Recall နှင့် စခရင်ဖမ်းယူမှုကို ပိတ်ထားပါသည်။ Linux က ၎င်းတို့ကို မပိတ်နိုင်ပါ။';
 
   @override
   String get cantStopIconHead => 'အက်ပ်အိုင်ကွန်ကို ဖျောက်ခြင်း';

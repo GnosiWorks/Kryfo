@@ -37,11 +37,11 @@ const _keys = [
   'cantStopShotsA11y',
   'cantStopShotsMod',
   'cantStopShotsDesk',
-  'cantStopAssistHead',
-  'cantStopAssistA11y',
-  'cantStopAssistGemini',
-  'cantStopAssistKeyboard',
-  'cantStopAssistDesk',
+  'cantStopAiHead',
+  'cantStopAiA11y',
+  'cantStopAiGemini',
+  'cantStopAiKeyboard',
+  'cantStopAiDesk',
   'cantStopIconHead',
   'cantStopIconApps',
   'cantStopIconAndroid',
@@ -149,8 +149,8 @@ void main() {
       // the screen-photo line is the site's alone
       expect(en.containsKey('cantStopShotsCamera'), isFalse);
       expect(
-        en['cantStopAssistHead'],
-        en['settingsBlockAssist'] ?? 'Block AI and screenshots',
+        en['cantStopAiHead'],
+        en['settingsBlockAi'] ?? 'Block AI and screenshots',
       );
     });
 
@@ -243,7 +243,7 @@ void main() {
       await _settle(t);
       await _toEnd(t);
       for (final s in [
-        l10n.cantStopAssistHead,
+        l10n.cantStopAiHead,
         l10n.cantStopIconHead,
         l10n.cantStopDeviceHead,
         l10n.cantStopCleanHead,
@@ -305,15 +305,15 @@ void main() {
       await devClose(t);
     });
 
-    testWidgets('without the assist block switch, no assist block part', (t) async {
+    testWidgets('without the block ai switch, no block ai part', (t) async {
       await _world(t, size: const Size(1000, 4000));
       await _lang(t, 'en');
       await t.pumpWidget(
-        devApp(const CantStopScreen(blockAssist: false), still: true),
+        devApp(const CantStopScreen(blockAi: false), still: true),
       );
       await _settle(t);
-      expect(find.text(l10n.cantStopAssistHead), findsNothing);
-      expect(find.text(l10n.cantStopAssistGemini), findsNothing);
+      expect(find.text(l10n.cantStopAiHead), findsNothing);
+      expect(find.text(l10n.cantStopAiGemini), findsNothing);
       expect(find.text(l10n.cantStopShotsHead), findsOneWidget);
       expect(find.text(l10n.cantStopPassHead), findsOneWidget);
       await devClose(t);

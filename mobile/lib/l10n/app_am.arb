@@ -3442,9 +3442,9 @@
   "linkCheckPillRetrying": "ማረጋገጥ አልተቻለም፣ እንደገና በመሞከር ላይ",
   "sendSheetOpenInGallery": "በማዕከለ ስዕላት ክፈት",
   "pickNotOnPhone": "ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።",
-  "settingsBlockAssist": "AIን እና ስክሪንሾቶችን አግድ",
-  "settingsBlockAssistLine": "ስክሪንሾቶችን ያግዳል፣ Gemini እና ሌሎች ረዳቶችም Kryfoን እንዳያነቡ ያደርጋል።",
-  "settingsBlockAssistLineDesk": "የKryfo መስኮት ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ ከWindows Recall ውጭም ያደርገዋል።",
+  "settingsBlockAi": "AIን እና ስክሪንሾቶችን አግድ",
+  "settingsBlockAiLine": "ስክሪንሾቶችን ያግዳል፣ Gemini እና ሌሎች ረዳቶችም Kryfoን እንዳያነቡ ያደርጋል።",
+  "settingsBlockAiLineDesk": "የKryfo መስኮት ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ ከWindows Recall ውጭም ያደርገዋል።",
   "shareOfflineRow": "Kryfoን ያለ ኢንተርኔት አጋራ",
   "shareOfflineRowHint": "ኢንተርኔት አያስፈልግም",
   "shareNoKryfoYet": "እስካሁን Kryfo የላቸውም?",
@@ -3767,24 +3767,24 @@
   "@cantStopShotsDesk": {
     "description": "needs-native-check"
   },
-  "cantStopAssistHead": "AIን እና ስክሪንሾቶችን አግድ",
-  "@cantStopAssistHead": {
+  "cantStopAiHead": "AIን እና ስክሪንሾቶችን አግድ",
+  "@cantStopAiHead": {
     "description": "needs-native-check"
   },
-  "cantStopAssistA11y": "በAndroid 8 እስከ 13፣ የስክሪን መዳረሻ የሰጧቸው መተግበሪያዎች (ተደራሽነት) አሁንም Kryfoን ማንበብ ይችላሉ። ከAndroid 14 ጀምሮ እንደ TalkBack ያሉ እውነተኛ የተደራሽነት መሣሪያዎች ብቻ ይችላሉ።",
-  "@cantStopAssistA11y": {
+  "cantStopAiA11y": "በAndroid 8 እስከ 13፣ የስክሪን መዳረሻ የሰጧቸው መተግበሪያዎች (ተደራሽነት) አሁንም Kryfoን ማንበብ ይችላሉ። ከAndroid 14 ጀምሮ እንደ TalkBack ያሉ እውነተኛ የተደራሽነት መሣሪያዎች ብቻ ይችላሉ።",
+  "@cantStopAiA11y": {
     "description": "needs-native-check"
   },
-  "cantStopAssistGemini": "የGemini አዲሱ የስክሪን አውቶሜሽን (Android 16፣ አንዳንድ Pixel እና Galaxy ስልኮች) እርስዎ በሚመርጧቸው መተግበሪያዎች ብቻ ይሠራል፣ Kryfo ደግሞ ከእነሱ አንዱ አይደለም። እስካሁን ልንሞክረው አልቻልንም።",
-  "@cantStopAssistGemini": {
+  "cantStopAiGemini": "የGemini አዲሱ የስክሪን አውቶሜሽን (Android 16፣ አንዳንድ Pixel እና Galaxy ስልኮች) እርስዎ በሚመርጧቸው መተግበሪያዎች ብቻ ይሠራል፣ Kryfo ደግሞ ከእነሱ አንዱ አይደለም። እስካሁን ልንሞክረው አልቻልንም።",
+  "@cantStopAiGemini": {
     "description": "needs-native-check"
   },
-  "cantStopAssistKeyboard": "የቁልፍ ሰሌዳ መተግበሪያዎ እንደማንኛውም መተግበሪያ በKryfo ውስጥም የሚተይቡትን ያያል። የሚያምኑትን የቁልፍ ሰሌዳ ይጠቀሙ።",
-  "@cantStopAssistKeyboard": {
+  "cantStopAiKeyboard": "የቁልፍ ሰሌዳ መተግበሪያዎ እንደማንኛውም መተግበሪያ በKryfo ውስጥም የሚተይቡትን ያያል። የሚያምኑትን የቁልፍ ሰሌዳ ይጠቀሙ።",
+  "@cantStopAiKeyboard": {
     "description": "needs-native-check"
   },
-  "cantStopAssistDesk": "በWindows ላይ Recall እና የስክሪን ቀረጻ ታግደዋል። Linux ሊያግዳቸው አይችልም።",
-  "@cantStopAssistDesk": {
+  "cantStopAiDesk": "በWindows ላይ Recall እና የስክሪን ቀረጻ ታግደዋል። Linux ሊያግዳቸው አይችልም።",
+  "@cantStopAiDesk": {
     "description": "needs-native-check"
   },
   "cantStopIconHead": "የመተግበሪያውን አዶ መደበቅ",

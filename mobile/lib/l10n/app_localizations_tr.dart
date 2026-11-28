@@ -12111,13 +12111,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pickNotOnPhone => 'Hiç fotoğraf gelmedi. Yalnızca buluttaysa önce Google Fotoğraflar\'da aç.';
 
   @override
-  String get settingsBlockAssist => 'Yapay zekâyı ve ekran görüntüsünü engelle';
+  String get settingsBlockAi => 'Yapay zekâyı ve ekran görüntüsünü engelle';
 
   @override
-  String get settingsBlockAssistLine => 'Ekran görüntüsünü engeller ve Gemini ile diğer asistanların Kryfo\'yu okumasını durdurur.';
+  String get settingsBlockAiLine => 'Ekran görüntüsünü engeller ve Gemini ile diğer asistanların Kryfo\'yu okumasını durdurur.';
 
   @override
-  String get settingsBlockAssistLineDesk => 'Kryfo penceresinin ekran görüntüsünü ve ekran kaydını engeller, pencereyi Windows Recall\'ın dışında tutar.';
+  String get settingsBlockAiLineDesk => 'Kryfo penceresinin ekran görüntüsünü ve ekran kaydını engeller, pencereyi Windows Recall\'ın dışında tutar.';
 
   @override
   String get shareOfflineRow => 'Kryfo’yu çevrimdışı paylaş';
@@ -13187,19 +13187,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cantStopShotsDesk => 'Linux bilgisayarlarda ekran görüntüsü engellenemez. Windows\'ta bunu Yapay zekâyı ve ekran görüntüsünü engelle karşılar.';
 
   @override
-  String get cantStopAssistHead => 'Yapay zekâyı ve ekran görüntüsünü engelle';
+  String get cantStopAiHead => 'Yapay zekâyı ve ekran görüntüsünü engelle';
 
   @override
-  String get cantStopAssistA11y => 'Android 8 ile 13 arasında, ekran erişimi verdiğin uygulamalar (erişilebilirlik) Kryfo\'yu yine de okuyabilir. Android 14\'ten itibaren bunu yalnızca TalkBack gibi gerçek erişilebilirlik araçları yapabilir.';
+  String get cantStopAiA11y => 'Android 8 ile 13 arasında, ekran erişimi verdiğin uygulamalar (erişilebilirlik) Kryfo\'yu yine de okuyabilir. Android 14\'ten itibaren bunu yalnızca TalkBack gibi gerçek erişilebilirlik araçları yapabilir.';
 
   @override
-  String get cantStopAssistGemini => 'Gemini\'nin yeni ekran otomasyonu (Android 16, bazı Pixel ve Galaxy telefonlar) yalnızca senin seçtiğin uygulamalarda çalışır ve Kryfo bunlardan biri değil. Henüz test edemedik.';
+  String get cantStopAiGemini => 'Gemini\'nin yeni ekran otomasyonu (Android 16, bazı Pixel ve Galaxy telefonlar) yalnızca senin seçtiğin uygulamalarda çalışır ve Kryfo bunlardan biri değil. Henüz test edemedik.';
 
   @override
-  String get cantStopAssistKeyboard => 'Klavye uygulaman, her uygulamada olduğu gibi Kryfo\'da da yazdığını görür. Güvendiğin bir klavye kullan.';
+  String get cantStopAiKeyboard => 'Klavye uygulaman, her uygulamada olduğu gibi Kryfo\'da da yazdığını görür. Güvendiğin bir klavye kullan.';
 
   @override
-  String get cantStopAssistDesk => 'Windows\'ta Recall ve ekran yakalama engellenir. Linux bunları engelleyemez.';
+  String get cantStopAiDesk => 'Windows\'ta Recall ve ekran yakalama engellenir. Linux bunları engelleyemez.';
 
   @override
   String get cantStopIconHead => 'Uygulama simgesini gizlemek';

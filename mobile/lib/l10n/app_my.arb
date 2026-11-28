@@ -3442,9 +3442,9 @@
   "linkCheckPillRetrying": "မစစ်နိုင်ပါ၊ ထပ်ကြိုးစားနေသည်",
   "sendSheetOpenInGallery": "ဓာတ်ပုံပြခန်းတွင် ဖွင့်ရန်",
   "pickNotOnPhone": "ဓာတ်ပုံ မရောက်လာပါ။ cloud ထဲတွင်သာ ရှိပါက Google Photos တွင် အရင်ဖွင့်ပါ။",
-  "settingsBlockAssist": "AI နှင့် စခရင်ရှော့ ပိတ်ရန်",
-  "settingsBlockAssistLine": "စခရင်ရှော့ကို ပိတ်ပြီး Gemini နှင့် အခြား အကူအညီပေးသူများ Kryfo ကို မဖတ်နိုင်အောင် တားသည်။",
-  "settingsBlockAssistLineDesk": "Kryfo ဝင်းဒိုး၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှုကို ပိတ်ပြီး Windows Recall ထဲ မရောက်အောင် တားသည်။",
+  "settingsBlockAi": "AI နှင့် စခရင်ရှော့ ပိတ်ရန်",
+  "settingsBlockAiLine": "စခရင်ရှော့ကို ပိတ်ပြီး Gemini နှင့် အခြား အကူအညီပေးသူများ Kryfo ကို မဖတ်နိုင်အောင် တားသည်။",
+  "settingsBlockAiLineDesk": "Kryfo ဝင်းဒိုး၏ စခရင်ရှော့ နှင့် စခရင်ရိုက်ကူးမှုကို ပိတ်ပြီး Windows Recall ထဲ မရောက်အောင် တားသည်။",
   "shareOfflineRow": "Kryfo ကို အင်တာနက်မလိုဘဲ မျှဝေရန်",
   "shareOfflineRowHint": "အင်တာနက် မလိုပါ",
   "shareNoKryfoYet": "Kryfo မရှိသေးဘူးလား။",
@@ -3767,24 +3767,24 @@
   "@cantStopShotsDesk": {
     "description": "needs-native-check"
   },
-  "cantStopAssistHead": "AI နှင့် စခရင်ရှော့ ပိတ်ရန်",
-  "@cantStopAssistHead": {
+  "cantStopAiHead": "AI နှင့် စခရင်ရှော့ ပိတ်ရန်",
+  "@cantStopAiHead": {
     "description": "needs-native-check"
   },
-  "cantStopAssistA11y": "Android 8 မှ 13 တွင် စခရင်ဝင်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု) သည် Kryfo ကို ဆက်ဖတ်နိုင်ပါသည်။ Android 14 မှစ၍ TalkBack ကဲ့သို့ အစစ်အမှန် အများသုံးစွဲနိုင်မှု ကိရိယာများသာ ဖတ်နိုင်ပါသည်။",
-  "@cantStopAssistA11y": {
+  "cantStopAiA11y": "Android 8 မှ 13 တွင် စခရင်ဝင်ခွင့်ပေးထားသော အက်ပ်များ (အများသုံးစွဲနိုင်မှု) သည် Kryfo ကို ဆက်ဖတ်နိုင်ပါသည်။ Android 14 မှစ၍ TalkBack ကဲ့သို့ အစစ်အမှန် အများသုံးစွဲနိုင်မှု ကိရိယာများသာ ဖတ်နိုင်ပါသည်။",
+  "@cantStopAiA11y": {
     "description": "needs-native-check"
   },
-  "cantStopAssistGemini": "Gemini ၏ ပိုသစ်သော စခရင်အလိုအလျောက်စနစ် (Android 16၊ Pixel နှင့် Galaxy ဖုန်းအချို့) သည် သင်ရွေးသော အက်ပ်များတွင်သာ အလုပ်လုပ်ပြီး Kryfo သည် ၎င်းတို့ထဲတွင် မပါပါ။ ၎င်းကို ကျွန်ုပ်တို့ မစမ်းသပ်နိုင်သေးပါ။",
-  "@cantStopAssistGemini": {
+  "cantStopAiGemini": "Gemini ၏ ပိုသစ်သော စခရင်အလိုအလျောက်စနစ် (Android 16၊ Pixel နှင့် Galaxy ဖုန်းအချို့) သည် သင်ရွေးသော အက်ပ်များတွင်သာ အလုပ်လုပ်ပြီး Kryfo သည် ၎င်းတို့ထဲတွင် မပါပါ။ ၎င်းကို ကျွန်ုပ်တို့ မစမ်းသပ်နိုင်သေးပါ။",
+  "@cantStopAiGemini": {
     "description": "needs-native-check"
   },
-  "cantStopAssistKeyboard": "သင့်ကီးဘုတ်အက်ပ်သည် အက်ပ်တိုင်းတွင်ကဲ့သို့ Kryfo တွင်လည်း သင်ရိုက်သည်ကို မြင်ပါသည်။ ယုံကြည်ရသော ကီးဘုတ်ကို သုံးပါ။",
-  "@cantStopAssistKeyboard": {
+  "cantStopAiKeyboard": "သင့်ကီးဘုတ်အက်ပ်သည် အက်ပ်တိုင်းတွင်ကဲ့သို့ Kryfo တွင်လည်း သင်ရိုက်သည်ကို မြင်ပါသည်။ ယုံကြည်ရသော ကီးဘုတ်ကို သုံးပါ။",
+  "@cantStopAiKeyboard": {
     "description": "needs-native-check"
   },
-  "cantStopAssistDesk": "Windows တွင် Recall နှင့် စခရင်ဖမ်းယူမှုကို ပိတ်ထားပါသည်။ Linux က ၎င်းတို့ကို မပိတ်နိုင်ပါ။",
-  "@cantStopAssistDesk": {
+  "cantStopAiDesk": "Windows တွင် Recall နှင့် စခရင်ဖမ်းယူမှုကို ပိတ်ထားပါသည်။ Linux က ၎င်းတို့ကို မပိတ်နိုင်ပါ။",
+  "@cantStopAiDesk": {
     "description": "needs-native-check"
   },
   "cantStopIconHead": "အက်ပ်အိုင်ကွန်ကို ဖျောက်ခြင်း",

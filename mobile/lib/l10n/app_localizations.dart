@@ -20960,19 +20960,19 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Block AI and screenshots'**
-  String get settingsBlockAssist;
+  String get settingsBlockAi;
 
   /// screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are
   ///
   /// In en, this message translates to:
   /// **'Stops screenshots, and stops Gemini and other assistants from reading Kryfo.'**
-  String get settingsBlockAssistLine;
+  String get settingsBlockAiLine;
 
-  /// settingsBlockAssistLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are
+  /// settingsBlockAiLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are
   ///
   /// In en, this message translates to:
   /// **'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.'**
-  String get settingsBlockAssistLineDesk;
+  String get settingsBlockAiLineDesk;
 
   /// Me tab, Share & connect: the row that opens Share Kryfo
   ///
@@ -22822,35 +22822,35 @@ abstract class AppLocalizations {
   /// **'On Linux computers screenshots can\'t be blocked. On Windows, Block AI and screenshots covers it.'**
   String get cantStopShotsDesk;
 
-  /// screens/cant_stop_screen.dart: the site's assistants heading
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.h
   ///
   /// In en, this message translates to:
   /// **'Block AI and screenshots'**
-  String get cantStopAssistHead;
+  String get cantStopAiHead;
 
-  /// screens/cant_stop_screen.dart: the site's assistants line on screen access apps
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.a11y
   ///
   /// In en, this message translates to:
   /// **'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.'**
-  String get cantStopAssistA11y;
+  String get cantStopAiA11y;
 
-  /// screens/cant_stop_screen.dart: the site's assistants line on Gemini
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.gemini
   ///
   /// In en, this message translates to:
   /// **'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.'**
-  String get cantStopAssistGemini;
+  String get cantStopAiGemini;
 
-  /// screens/cant_stop_screen.dart: the site's assistants line on keyboards
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.keyboard
   ///
   /// In en, this message translates to:
   /// **'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.'**
-  String get cantStopAssistKeyboard;
+  String get cantStopAiKeyboard;
 
-  /// screens/cant_stop_screen.dart: the site's assistants line on computers
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.desk
   ///
   /// In en, this message translates to:
   /// **'On Windows, Recall and screen capture are blocked. Linux can\'t block them.'**
-  String get cantStopAssistDesk;
+  String get cantStopAiDesk;
 
   /// screens/cant_stop_screen.dart: the site's threat.cant.icon.h
   ///

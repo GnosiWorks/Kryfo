@@ -3442,9 +3442,9 @@
   "linkCheckPillRetrying": "যাচাই করা গেল না, আবার চেষ্টা হচ্ছে",
   "sendSheetOpenInGallery": "গ্যালারিতে খুলুন",
   "pickNotOnPhone": "কোনো ছবি আসেনি। যদি এটি শুধু ক্লাউডে থাকে, তাহলে আগে Google Photos-এ খুলুন।",
-  "settingsBlockAssist": "AI ও স্ক্রিনশট আটকান",
-  "settingsBlockAssistLine": "স্ক্রিনশট আটকায়, আর Gemini ও অন্য সহকারীদের Kryfo পড়তে দেয় না।",
-  "settingsBlockAssistLineDesk": "Kryfo-র উইন্ডোর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর এটিকে Windows Recall থেকে দূরে রাখে।",
+  "settingsBlockAi": "AI ও স্ক্রিনশট আটকান",
+  "settingsBlockAiLine": "স্ক্রিনশট আটকায়, আর Gemini ও অন্য সহকারীদের Kryfo পড়তে দেয় না।",
+  "settingsBlockAiLineDesk": "Kryfo-র উইন্ডোর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর এটিকে Windows Recall থেকে দূরে রাখে।",
   "shareOfflineRow": "Kryfo অফলাইনে শেয়ার করুন",
   "shareOfflineRowHint": "ইন্টারনেট লাগবে না",
   "shareNoKryfoYet": "তাঁদের কাছে এখনও Kryfo নেই?",
@@ -3767,24 +3767,24 @@
   "@cantStopShotsDesk": {
     "description": "needs-native-check"
   },
-  "cantStopAssistHead": "AI ও স্ক্রিনশট আটকান",
-  "@cantStopAssistHead": {
+  "cantStopAiHead": "AI ও স্ক্রিনশট আটকান",
+  "@cantStopAiHead": {
     "description": "needs-native-check"
   },
-  "cantStopAssistA11y": "Android 8 থেকে 13-এ, যে অ্যাপগুলোকে আপনি স্ক্রিন অ্যাক্সেস দিয়েছেন (অ্যাক্সেসিবিলিটি), সেগুলো এখনও Kryfo পড়তে পারে। Android 14 থেকে শুধু TalkBack-এর মতো আসল অ্যাক্সেসিবিলিটি টুলই পারে।",
-  "@cantStopAssistA11y": {
+  "cantStopAiA11y": "Android 8 থেকে 13-এ, যে অ্যাপগুলোকে আপনি স্ক্রিন অ্যাক্সেস দিয়েছেন (অ্যাক্সেসিবিলিটি), সেগুলো এখনও Kryfo পড়তে পারে। Android 14 থেকে শুধু TalkBack-এর মতো আসল অ্যাক্সেসিবিলিটি টুলই পারে।",
+  "@cantStopAiA11y": {
     "description": "needs-native-check"
   },
-  "cantStopAssistGemini": "Gemini-এর নতুন স্ক্রিন অটোমেশন (Android 16, কিছু Pixel ও Galaxy ফোন) শুধু আপনার বেছে নেওয়া অ্যাপে কাজ করে, আর Kryfo সেগুলোর একটি নয়। আমরা এখনও এটা পরীক্ষা করতে পারিনি।",
-  "@cantStopAssistGemini": {
+  "cantStopAiGemini": "Gemini-এর নতুন স্ক্রিন অটোমেশন (Android 16, কিছু Pixel ও Galaxy ফোন) শুধু আপনার বেছে নেওয়া অ্যাপে কাজ করে, আর Kryfo সেগুলোর একটি নয়। আমরা এখনও এটা পরীক্ষা করতে পারিনি।",
+  "@cantStopAiGemini": {
     "description": "needs-native-check"
   },
-  "cantStopAssistKeyboard": "আপনার কিবোর্ড অ্যাপ আপনি যা টাইপ করেন তা দেখে, অন্য সব অ্যাপের মতো Kryfo-তেও। এমন কিবোর্ড ব্যবহার করুন যাকে আপনি বিশ্বাস করেন।",
-  "@cantStopAssistKeyboard": {
+  "cantStopAiKeyboard": "আপনার কিবোর্ড অ্যাপ আপনি যা টাইপ করেন তা দেখে, অন্য সব অ্যাপের মতো Kryfo-তেও। এমন কিবোর্ড ব্যবহার করুন যাকে আপনি বিশ্বাস করেন।",
+  "@cantStopAiKeyboard": {
     "description": "needs-native-check"
   },
-  "cantStopAssistDesk": "Windows-এ Recall আর স্ক্রিন ক্যাপচার আটকানো থাকে। Linux এগুলো আটকাতে পারে না।",
-  "@cantStopAssistDesk": {
+  "cantStopAiDesk": "Windows-এ Recall আর স্ক্রিন ক্যাপচার আটকানো থাকে। Linux এগুলো আটকাতে পারে না।",
+  "@cantStopAiDesk": {
     "description": "needs-native-check"
   },
   "cantStopIconHead": "অ্যাপের আইকন লুকানো",

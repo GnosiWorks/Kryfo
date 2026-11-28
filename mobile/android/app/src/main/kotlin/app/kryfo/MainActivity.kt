@@ -346,9 +346,9 @@ open class MainActivity : FlutterFragmentActivity() {
 
     override fun onProvideReferrer(): Uri? = if (assist.blocked) null else super.onProvideReferrer()
 
-    private fun setBlockAssist(on: Boolean): Boolean {
+    private fun setBlockAi(on: Boolean): Boolean {
         val set = assist.set(on)
-        val kept = quietly { getSharedPreferences("kryfo_window", MODE_PRIVATE).edit().putBoolean("blockassist", on).apply() }
+        val kept = quietly { getSharedPreferences("kryfo_window", MODE_PRIVATE).edit().putBoolean("blockai", on).apply() }
         return set && kept
     }
 
@@ -458,7 +458,7 @@ open class MainActivity : FlutterFragmentActivity() {
         super.onCreate(savedInstanceState)
         // the decor view is there from super on
         quietly {
-            if (getSharedPreferences("kryfo_window", MODE_PRIVATE).getBoolean("blockassist", false)) assist.set(true)
+            if (getSharedPreferences("kryfo_window", MODE_PRIVATE).getBoolean("blockai", false)) assist.set(true)
         }
         // added after the fragment's, so it is asked first while it is on
         onBackPressedDispatcher.addCallback(this, backSwipe)
@@ -762,9 +762,9 @@ open class MainActivity : FlutterFragmentActivity() {
                             result.success(null)
                         }
                     }
-                    "setBlockAssist" -> {
+                    "setBlockAi" -> {
                         val on = call.argument<Boolean>("on") ?: false
-                        if (WindowShield.refusedOn(on) { setBlockAssist(it) }) {
+                        if (WindowShield.refusedOn(on) { setBlockAi(it) }) {
                             result.error("refused", null, null)
                         } else {
                             result.success(null)

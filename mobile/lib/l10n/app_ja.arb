@@ -3442,9 +3442,9 @@
   "linkCheckPillRetrying": "確認できません、再試行中",
   "sendSheetOpenInGallery": "ギャラリーで開く",
   "pickNotOnPhone": "写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。",
-  "settingsBlockAssist": "AIとスクリーンショットをブロック",
-  "settingsBlockAssistLine": "スクリーンショットをブロックし、Geminiやその他のアシスタントがKryfoを読み取れないようにします。",
-  "settingsBlockAssistLineDesk": "Kryfoのウィンドウのスクリーンショットと画面録画をブロックし、Windows Recallに記録されないようにします。",
+  "settingsBlockAi": "AIとスクリーンショットをブロック",
+  "settingsBlockAiLine": "スクリーンショットをブロックし、Geminiやその他のアシスタントがKryfoを読み取れないようにします。",
+  "settingsBlockAiLineDesk": "Kryfoのウィンドウのスクリーンショットと画面録画をブロックし、Windows Recallに記録されないようにします。",
   "shareOfflineRow": "Kryfoをオフラインで共有",
   "shareOfflineRowHint": "インターネット不要",
   "shareNoKryfoYet": "まだKryfoがない相手に",
@@ -3767,24 +3767,24 @@
   "@cantStopShotsDesk": {
     "description": "needs-native-check"
   },
-  "cantStopAssistHead": "AIとスクリーンショットをブロック",
-  "@cantStopAssistHead": {
+  "cantStopAiHead": "AIとスクリーンショットをブロック",
+  "@cantStopAiHead": {
     "description": "needs-native-check"
   },
-  "cantStopAssistA11y": "Android 8〜13 では、画面へのアクセスを許可したアプリ（ユーザー補助）は引き続き Kryfo を読み取れます。Android 14 以降は、TalkBack のような本来のユーザー補助ツールだけが読み取れます。",
-  "@cantStopAssistA11y": {
+  "cantStopAiA11y": "Android 8〜13 では、画面へのアクセスを許可したアプリ（ユーザー補助）は引き続き Kryfo を読み取れます。Android 14 以降は、TalkBack のような本来のユーザー補助ツールだけが読み取れます。",
+  "@cantStopAiA11y": {
     "description": "needs-native-check"
   },
-  "cantStopAssistGemini": "Gemini の新しい画面操作機能（Android 16、一部の Pixel と Galaxy）は、あなたが選んだアプリでしか動かず、Kryfo はそこに含まれません。まだテストはできていません。",
-  "@cantStopAssistGemini": {
+  "cantStopAiGemini": "Gemini の新しい画面操作機能（Android 16、一部の Pixel と Galaxy）は、あなたが選んだアプリでしか動かず、Kryfo はそこに含まれません。まだテストはできていません。",
+  "@cantStopAiGemini": {
     "description": "needs-native-check"
   },
-  "cantStopAssistKeyboard": "キーボードアプリは、どのアプリでも同じように、Kryfo で入力する内容も見ています。信頼できるキーボードを使ってください。",
-  "@cantStopAssistKeyboard": {
+  "cantStopAiKeyboard": "キーボードアプリは、どのアプリでも同じように、Kryfo で入力する内容も見ています。信頼できるキーボードを使ってください。",
+  "@cantStopAiKeyboard": {
     "description": "needs-native-check"
   },
-  "cantStopAssistDesk": "Windows では Recall と画面キャプチャがブロックされます。Linux ではブロックできません。",
-  "@cantStopAssistDesk": {
+  "cantStopAiDesk": "Windows では Recall と画面キャプチャがブロックされます。Linux ではブロックできません。",
+  "@cantStopAiDesk": {
     "description": "needs-native-check"
   },
   "cantStopIconHead": "アプリアイコンを隠す",

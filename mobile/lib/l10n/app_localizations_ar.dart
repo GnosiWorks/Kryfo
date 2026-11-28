@@ -12380,13 +12380,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pickNotOnPhone => 'لم تصل أي صورة. إن كانت في السحابة فقط، فافتحها أولًا في صور Google.';
 
   @override
-  String get settingsBlockAssist => 'منع الذكاء الاصطناعي ولقطات الشاشة';
+  String get settingsBlockAi => 'منع الذكاء الاصطناعي ولقطات الشاشة';
 
   @override
-  String get settingsBlockAssistLine => 'يمنع لقطات الشاشة، ويمنع Gemini والمساعدين الآخرين من قراءة Kryfo.';
+  String get settingsBlockAiLine => 'يمنع لقطات الشاشة، ويمنع Gemini والمساعدين الآخرين من قراءة Kryfo.';
 
   @override
-  String get settingsBlockAssistLineDesk => 'يمنع لقطات الشاشة وتسجيل الشاشة لنافذة Kryfo، ويبقيها خارج Windows Recall.';
+  String get settingsBlockAiLineDesk => 'يمنع لقطات الشاشة وتسجيل الشاشة لنافذة Kryfo، ويبقيها خارج Windows Recall.';
 
   @override
   String get shareOfflineRow => 'مشاركة Kryfo دون إنترنت';
@@ -13479,19 +13479,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cantStopShotsDesk => 'على حواسيب Linux لا يمكن منع لقطات الشاشة. على Windows يتولّى ذلك «منع الذكاء الاصطناعي ولقطات الشاشة».';
 
   @override
-  String get cantStopAssistHead => 'منع الذكاء الاصطناعي ولقطات الشاشة';
+  String get cantStopAiHead => 'منع الذكاء الاصطناعي ولقطات الشاشة';
 
   @override
-  String get cantStopAssistA11y => 'على Android من 8 إلى 13، التطبيقات التي منحتها الوصول إلى الشاشة (تسهيل الاستخدام) لا تزال تستطيع قراءة Kryfo. ابتداءً من Android 14، لا تستطيع ذلك إلا أدوات تسهيل الاستخدام الحقيقية مثل TalkBack.';
+  String get cantStopAiA11y => 'على Android من 8 إلى 13، التطبيقات التي منحتها الوصول إلى الشاشة (تسهيل الاستخدام) لا تزال تستطيع قراءة Kryfo. ابتداءً من Android 14، لا تستطيع ذلك إلا أدوات تسهيل الاستخدام الحقيقية مثل TalkBack.';
 
   @override
-  String get cantStopAssistGemini => 'أتمتة الشاشة الأحدث في Gemini (Android 16، بعض هواتف Pixel وGalaxy) تعمل فقط في التطبيقات التي تختارها، وKryfo ليس منها. لم نتمكن من اختبارها بعد.';
+  String get cantStopAiGemini => 'أتمتة الشاشة الأحدث في Gemini (Android 16، بعض هواتف Pixel وGalaxy) تعمل فقط في التطبيقات التي تختارها، وKryfo ليس منها. لم نتمكن من اختبارها بعد.';
 
   @override
-  String get cantStopAssistKeyboard => 'تطبيق لوحة المفاتيح يرى ما تكتبه، في Kryfo كما في كل تطبيق. استخدم لوحة مفاتيح تثق بها.';
+  String get cantStopAiKeyboard => 'تطبيق لوحة المفاتيح يرى ما تكتبه، في Kryfo كما في كل تطبيق. استخدم لوحة مفاتيح تثق بها.';
 
   @override
-  String get cantStopAssistDesk => 'على Windows يُمنع Recall والتقاط الشاشة. لا يستطيع Linux منعهما.';
+  String get cantStopAiDesk => 'على Windows يُمنع Recall والتقاط الشاشة. لا يستطيع Linux منعهما.';
 
   @override
   String get cantStopIconHead => 'إخفاء أيقونة التطبيق';
