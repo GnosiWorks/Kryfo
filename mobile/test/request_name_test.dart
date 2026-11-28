@@ -167,12 +167,10 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     // no wait unless a test asks for one
     requestReadWaitForTest = () => Duration.zero;
-    registryReadGapForTest = () => Duration.zero;
   });
 
   tearDown(() {
     requestReadWaitForTest = null;
-    registryReadGapForTest = null;
   });
 
   group('the title', () {

@@ -295,12 +295,7 @@ extension AppStateNames on AppState {
         final x = (r['xpub'] as String?)?.toLowerCase();
         final bound = (await _io.sessionXPub(w.id))?.toLowerCase();
         if (x != w.xpub || bound != x) continue;
-        final RegistryAnswer got;
-        try {
-          got = await _io.requestRegistry(w.handle);
-        } finally {
-          _registryPace.done();
-        }
+        final got = await _io.requestRegistry(w.handle);
         if (!same()) return;
         final inv = got.invite;
         if (got.read == HandleRead.busy || got.read == HandleRead.unreached) {

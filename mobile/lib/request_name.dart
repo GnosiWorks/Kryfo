@@ -66,40 +66,30 @@ Duration requestReadWait([Random? r]) => Duration(
 /// the wait, stood in by the tests
 Duration Function()? requestReadWaitForTest;
 
-/// the least time between two reads of someone's @name. tor uses a circuit
-/// for new streams about ten minutes, so reads further apart than that never
-/// share one: the registry cannot put the names one phone asked about side
-/// by side
-const kRegistryReadGap = Duration(minutes: 11);
+/// how one read of an @name leaves the phone
+enum HintLane { fresh, onion, direct }
 
-/// the gap, stood in by the tests
-Duration Function()? registryReadGapForTest;
+/// private: a tor circuit made for this read alone, so no two reads (nor a
+/// read and anything else) ever share one, and the registry cannot put the
+/// names one phone asked about side by side. fast: the registry's onion
+/// over tor when it has one, else straight
+HintLane hintLaneFor({required bool private, required String onion}) => private
+    ? HintLane.fresh
+    : onion.isNotEmpty
+    ? HintLane.onion
+    : HintLane.direct;
 
-/// one read of an @name at a time: each waits its own random while first
-/// and then for the gap since the last one, requests and contacts alike
+/// one read of an @name at a time, each after its own random wait,
+/// requests and contacts alike
 class RegistryPace {
-  int _last = 0;
   Future<void> _turn = Future.value();
 
-  /// waits [first], then for the gap since the last read, and counts the
-  /// read as made then. reads queue behind one another
+  /// waits [first] once the reads before it are through
   Future<void> turn(Duration first) {
-    final mine = _turn.then((_) async {
-      await Future<void>.delayed(first);
-      final gap =
-          (registryReadGapForTest?.call() ?? kRegistryReadGap).inMilliseconds;
-      final left = _last + gap - DateTime.now().millisecondsSinceEpoch;
-      if (_last > 0 && left > 0) {
-        await Future<void>.delayed(Duration(milliseconds: left));
-      }
-      _last = DateTime.now().millisecondsSinceEpoch;
-    });
+    final mine = _turn.then((_) => Future<void>.delayed(first));
     _turn = mine.catchError((Object _) {});
     return mine;
   }
-
-  /// a read ended: the gap counts from here
-  void done() => _last = DateTime.now().millisecondsSinceEpoch;
 }
 
 /// who a run asked about already, answered or not, and the hints still

@@ -1130,18 +1130,33 @@ Future<String> _registryGet(String url) {
 const kRegistryOnion = '';
 
 /// someone's @name hint, a stranger's or a contact's: one exact read of it,
-/// the one adding by @name makes. on private over tor; on fast through the
-/// registry's onion when it has one, else straight. what it gave, typed.
-/// the caller checks hintRegistryReady and the session first, and binds the
-/// invite to the key
+/// the one adding by @name makes, on the lane hintLaneFor picks. what it
+/// gave, typed. the caller checks hintRegistryReady and the session first,
+/// and binds the invite to the key
 Future<RegistryAnswer> requestRegistryRead(String hint) => readHandle(
   hint,
-  appState.sendMode != 'private' && kRegistryOnion.isNotEmpty
-      ? _registryOnionGet
-      : _registryGet,
+  switch (hintLaneFor(
+    private: appState.sendMode == 'private',
+    onion: kRegistryOnion,
+  )) {
+    HintLane.fresh => _registryFreshGet,
+    HintLane.onion => _registryOnionGet,
+    HintLane.direct => _registryGet,
+  },
   idOf: nameIdOfForTest ?? engine.idFromEdPub,
   v4FaceOf: v4FaceOfLink,
 );
+
+// the exact read on a tor circuit made for it alone: people search's lane
+// (engine searchPost: a new socks name each call and no kept connection,
+// services.go searchTorClient). the registry answers the name in the url
+// whatever the method (server/handle main.go, /.well-known/kryfo.json)
+Future<String> _registryFreshGet(String url) {
+  final stood = handleFetchForTest;
+  if (stood != null) return stood(url);
+  if (sessionQuiet) return unreachedLater(kRegistryNotReached);
+  return engine.searchPost(url, '');
+}
 
 // the exact read by url at the registry's onion: tor's services lane
 Future<String> _registryOnionGet(String url) {

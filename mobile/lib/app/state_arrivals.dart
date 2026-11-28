@@ -1937,12 +1937,7 @@ extension AppStateArrivals on AppState {
         final bound = await _io.sessionXPub(id);
         if (x == null || bound == null) return;
         if (bound.toLowerCase() != x.toLowerCase()) return;
-        final RegistryAnswer got;
-        try {
-          got = await _io.requestRegistry(hint);
-        } finally {
-          _registryPace.done();
-        }
+        final got = await _io.requestRegistry(hint);
         final inv = got.invite;
         if (got.read != HandleRead.invite || inv == null) return;
         if (!inviteBindsTo(

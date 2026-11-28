@@ -26,6 +26,7 @@ import 'package:kryfo/main.dart'
         AppStateRoute,
         AppStateTyping,
         HaloEngine,
+        requestRegistryRead,
         releaseChat,
         useDatabasesForTest,
         useEngineForTest;
@@ -66,11 +67,27 @@ String _answer(String h, String invite) => jsonEncode({
 });
 
 class _Engine implements HaloEngine {
+  // each registry call as it went: the engine call and its url
+  final calls = <(String, String)>[];
   @override
   String myXPubkey() => 'x-me';
   @override
+  Future<String> searchPost(String url, String body) async {
+    calls.add(('searchPost', url));
+    return 'error: status 404';
+  }
+
+  @override
+  Future<String> torGetJson(String url) async {
+    calls.add(('torGetJson', url));
+    return 'error: status 404';
+  }
+
+  @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
+
+final _engine = _Engine();
 
 class _World {
   final live = ArrivalRows(HaloContainer.everyday);
@@ -106,7 +123,7 @@ class _World {
     w.decoy.people[_f]!['caps'] = caps;
     final router = VaultRouter(ArrivalStore(), ArrivalSeal());
     await router.load();
-    useEngineForTest(_Engine());
+    useEngineForTest(_engine);
     w.app = AppState(io: w.io, router: router)..myId = 'me';
     w.app.sendModeForTest = 'private';
     w.app.setTorStatusForTest(TorStatus.reachable);
@@ -174,12 +191,10 @@ void main() {
     lockState.openForTest();
     contactHandles = const {};
     requestReadWaitForTest = () => Duration.zero;
-    registryReadGapForTest = () => Duration.zero;
   });
 
   tearDown(() {
     requestReadWaitForTest = null;
-    registryReadGapForTest = null;
     for (final p in [_f, _na, _s, _b, _o, _m, _r]) {
       releaseChat(p);
     }
@@ -393,29 +408,39 @@ void main() {
       skip: skip,
     );
 
-    test(
-      'reads go one at a time, the gap apart, so no two share a circuit',
-      () async {
-        registryReadGapForTest = () => const Duration(milliseconds: 400);
-        final w = await _World.make();
-        final at = <int>[];
-        w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_f, _keys[_f]!));
-        w.io.handleAnswers['other_k'] = _answer(
-          'other_k',
-          _v1(_na, _keys[_na]!),
-        );
-        await w.nameFrom(_f, 'wren_k', _now);
-        await w.nameFrom(_na, 'other_k', _now);
-        for (var i = 0; i < 400 && w.io.handleAsks.length < 2; i++) {
-          if (w.io.handleAsks.length > at.length) at.add(_now);
-          await Future<void>.delayed(const Duration(milliseconds: 5));
-        }
-        at.add(_now);
-        expect(w.io.handleAsks, hasLength(2));
-        expect(at.last - at.first, greaterThanOrEqualTo(350));
-      },
-      skip: skip,
-    );
+    test('private reads each take a tor circuit of their own, fast the '
+        'onion when there is one, else straight', () {
+      expect(hintLaneFor(private: true, onion: ''), HintLane.fresh);
+      expect(hintLaneFor(private: true, onion: 'abc'), HintLane.fresh);
+      expect(hintLaneFor(private: false, onion: 'abc'), HintLane.onion);
+      expect(hintLaneFor(private: false, onion: ''), HintLane.direct);
+    });
+
+    test('on private the read goes on a circuit of its own (searchPost), '
+        'on fast straight while the registry has no onion', () async {
+      final w = await _World.make();
+      _engine.calls.clear();
+      await requestRegistryRead('wren_k');
+      w.app.sendModeForTest = 'fast';
+      await requestRegistryRead('wren_k');
+      const url = 'https://relay.kryfo.app/.well-known/kryfo.json?name=wren_k';
+      expect(_engine.calls, [('searchPost', url), ('torGetJson', url)]);
+    }, skip: skip);
+
+    test('reads go one at a time, each after its own wait', () async {
+      final pace = RegistryPace();
+      final order = <String>[];
+      final a = pace
+          .turn(const Duration(milliseconds: 120))
+          .then((_) => order.add('a'));
+      final b = pace
+          .turn(const Duration(milliseconds: 10))
+          .then((_) => order.add('b'));
+      final t0 = _now;
+      await Future.wait([a, b]);
+      expect(order, ['a', 'b']);
+      expect(_now - t0, greaterThanOrEqualTo(125));
+    });
   });
 
   group('going out', () {
