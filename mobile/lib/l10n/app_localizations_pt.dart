@@ -6636,6 +6636,36 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsCoverStarting => 'Iniciando…';
 
   @override
+  String get settingsCoverStartingLine => 'Aguardando nossos servidores ficarem prontos';
+
+  @override
+  String get coverInfoLabel => 'Sobre o tráfego de cobertura leve';
+
+  @override
+  String get coverInfoBody => 'Envia pequenas mensagens de preenchimento para a sua própria caixa de entrada enquanto você usa o Kryfo, para que suas mensagens reais sejam mais difíceis de identificar.';
+
+  @override
+  String get coverInfoRunsWhen => 'Funciona quando:';
+
+  @override
+  String get coverInfoPrivate => 'O modo Privado está ativo';
+
+  @override
+  String get coverInfoSaverOff => 'A Economia de dados está desativada';
+
+  @override
+  String get coverInfoOpen => 'O Kryfo está aberto (ou na bandeja no PC)';
+
+  @override
+  String get coverInfoGotIt => 'Entendi';
+
+  @override
+  String get coverInfoMet => 'Sim';
+
+  @override
+  String get coverInfoNotMet => 'Agora não';
+
+  @override
   String get settingsNotifications => 'Notificações';
 
   @override

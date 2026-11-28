@@ -592,6 +592,27 @@ extension AppStateDelivery on AppState {
   @visibleForTesting
   Future<void> tellCoverForTest() => _tellCover();
 
+  /// android's data saver as the net watch last said
+  bool get coverSaver => _coverSaver;
+
+  /// what holds cover besides private mode and data saver, on when nothing
+  CoverWhy coverWhyBeyond({bool offline = false}) {
+    String? held;
+    try {
+      held = engineCoverHeld();
+    } catch (_) {}
+    final why = coverWhy(
+      private: true,
+      mode: _deliveryMode,
+      saver: false,
+      forgetsLeft: _coverLeft,
+      asked: _coverAsked,
+      offline: offline,
+      held: held,
+    );
+    return why == CoverWhy.fast ? CoverWhy.on : why;
+  }
+
   /// why the cover row reads as it does with its switch on, the same for
   /// either switch. [offline]: no network at all
   CoverWhy coverWhyNow({bool offline = false}) {

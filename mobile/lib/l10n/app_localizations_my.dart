@@ -6589,7 +6589,37 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsCoverPublic => 'အများသုံး ရီလေးများတွင် ခဏရပ်';
 
   @override
-  String get settingsCoverStarting => 'စတင်နေသည်…';
+  String get settingsCoverStarting => 'စတင်…';
+
+  @override
+  String get settingsCoverStartingLine => 'ကျွန်ုပ်တို့ ဆာဗာများ အသင့်ဖြစ်ရန် စောင့်နေသည်';
+
+  @override
+  String get coverInfoLabel => 'ပေါ့ပါးသော ဖုံးကွယ်ရေး ဒေတာ အကြောင်း';
+
+  @override
+  String get coverInfoBody => 'Kryfo ကို သုံးနေစဉ် သင့်ကိုယ်ပိုင် စာဝင်ပုံးသို့ သေးငယ်သော အလွတ် မက်ဆေ့ချ်များ ပို့သဖြင့် သင့်တကယ့် မက်ဆေ့ချ်များကို ခွဲခြားရ ခက်စေသည်။';
+
+  @override
+  String get coverInfoRunsWhen => 'အလုပ်လုပ်သည့်အခါ -';
+
+  @override
+  String get coverInfoPrivate => 'သီးသန့်မုဒ် ဖွင့်ထားသည်';
+
+  @override
+  String get coverInfoSaverOff => 'ဒေတာချွေတာမှု ပိတ်ထားသည်';
+
+  @override
+  String get coverInfoOpen => 'Kryfo ဖွင့်ထားသည် (သို့မဟုတ် PC တွင် tray ထဲ)';
+
+  @override
+  String get coverInfoGotIt => 'နားလည်ပြီ';
+
+  @override
+  String get coverInfoMet => 'ဟုတ်';
+
+  @override
+  String get coverInfoNotMet => 'ယခု မဟုတ်';
 
   @override
   String get settingsNotifications => 'အသိပေးချက်များ';

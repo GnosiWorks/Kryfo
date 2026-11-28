@@ -2380,6 +2380,16 @@ void main() {
     expect(l.settingsCoverOffline, "Paused while offline");
     expect(l.settingsCoverPublic, "Paused on public relays");
     expect(l.settingsCoverStarting, "Starting…");
+    expect(l.settingsCoverStartingLine, "Waiting for our servers to be ready");
+    expect(l.coverInfoLabel, "About light cover traffic");
+    expect(l.coverInfoBody, "Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.");
+    expect(l.coverInfoRunsWhen, "It runs when:");
+    expect(l.coverInfoPrivate, "Private mode is on");
+    expect(l.coverInfoSaverOff, "Data saver is off");
+    expect(l.coverInfoOpen, "Kryfo is open (or in the tray on PC)");
+    expect(l.coverInfoGotIt, "Got it");
+    expect(l.coverInfoMet, "Yes");
+    expect(l.coverInfoNotMet, "Not now");
     expect(l.settingsAppLock, "App lock");
     expect(l.settingsBlockedByAndroid, "Blocked by Android");
     expect(l.settingsSpeedPrivacy, "Speed & privacy");

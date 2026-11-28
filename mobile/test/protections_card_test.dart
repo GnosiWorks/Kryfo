@@ -10,11 +10,14 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show kRestorablePrefs;
 import 'package:kryfo/container.dart';
-import 'package:kryfo/cover_traffic.dart' show kCoverOnKey, loadCoverDecoyOn;
+import 'package:kryfo/cover_traffic.dart'
+    show CoverWhy, kCoverOnKey, loadCoverDecoyOn;
+import 'package:kryfo/widgets/cover_info_sheet.dart' show CoverInfo;
 import 'package:kryfo/delivery_mode.dart';
 import 'package:kryfo/main.dart'
     show
         AppStateDelivery,
+        AppStateRoute,
         appState,
         coverToldResetForTest,
         engineCoverHeld,
@@ -167,6 +170,12 @@ ProtectionLine? _line(WidgetTester t, String label) {
   return l == null ? null : (l.on, l.state);
 }
 
+// the cover line: its mark, its pill and the line under its label
+(bool, String, String?)? _cover(WidgetTester t) {
+  final l = _line(t, 'Light cover traffic');
+  return l == null ? null : (l.on, l.state, l.note);
+}
+
 void main() {
   setUp(() => backupNow = () => _now);
   tearDown(() => backupNow = DateTime.now);
@@ -300,9 +309,11 @@ void main() {
           await _settle(t);
           expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
           expect(
-            find.text(
-              'Sends small dummy messages to your own inbox while Kryfo is in use.',
-            ),
+            find
+                .text(
+                  'Sends small dummy messages to your own inbox while Kryfo is in use.',
+                )
+                .hitTestable(),
             findsOneWidget,
           );
           final line = find.byKey(const ValueKey('coverLine'));
@@ -330,9 +341,10 @@ void main() {
           await _coverWorld(t, held: 'relay');
           await t.pumpWidget(devApp(const SettingsScreen(), still: true));
           await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (
+          expect(_cover(t), (
             true,
             l10n.settingsCoverStarting,
+            l10n.settingsCoverStartingLine,
           ));
           for (final (w, text) in [
             ('route', l10n.settingsCoverFast),
@@ -342,14 +354,15 @@ void main() {
             engineCoverHeld = () => w;
             appState.notifyListeners();
             await _settle(t);
-            expect(_read(t, 'Light cover traffic'), (true, text), reason: w);
+            expect(_cover(t), (true, l10n.settingsPaused, text), reason: w);
           }
           engineCoverHeld = () => '';
           appState.deliveryModeForTest = DeliveryMode.checkins;
           await t.runAsync(appState.tellCoverForTest);
           await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (
+          expect(_cover(t), (
             true,
+            l10n.settingsPaused,
             l10n.settingsCoverAlwaysOn,
           ));
           appState.deliveryModeForTest = DeliveryMode.always;
@@ -368,9 +381,11 @@ void main() {
           await _settle(t);
           expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
           expect(
-            find.text(
-              'Sends small dummy messages to your own inbox while Kryfo is in use.',
-            ),
+            find
+                .text(
+                  'Sends small dummy messages to your own inbox while Kryfo is in use.',
+                )
+                .hitTestable(),
             findsOneWidget,
           );
           await t.tap(find.byKey(const ValueKey('coverLine')));
@@ -391,8 +406,9 @@ void main() {
           await _coverWorld(t, held: 'public');
           await t.pumpWidget(devApp(const SettingsScreen(), still: true));
           await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (
+          expect(_cover(t), (
             true,
+            l10n.settingsPaused,
             l10n.settingsCoverPublic,
           ));
           expect(t.takeException(), isNull);
@@ -411,15 +427,17 @@ void main() {
           await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
           await t.pumpWidget(devApp(const SettingsScreen(), still: true));
           await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (
+          expect(_cover(t), (
             true,
             l10n.settingsCoverStarting,
+            l10n.settingsCoverStartingLine,
           ));
           engineCoverHeld = () => 'route';
           appState.notifyListeners();
           await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (
+          expect(_cover(t), (
             true,
+            l10n.settingsPaused,
             l10n.settingsCoverFast,
           ));
           engineCoverHeld = () => '';
@@ -429,6 +447,59 @@ void main() {
           expect(t.takeException(), isNull);
           await devClose(t);
         });
+
+        for (final decoy in [false, true]) {
+          testWidgets('the info mark opens what it needs, its own tap, '
+              '${decoy ? 'in a decoy' : 'everyday'}', (t) async {
+            await _world(
+              t,
+              container: decoy ? HaloContainer.decoy : HaloContainer.everyday,
+              prefs: {'d.kryfo.cover.decoy': true},
+            );
+            await _coverWorld(t, held: 'knock');
+            if (decoy) {
+              await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
+            }
+            appState.sendModeForTest = 'balanced';
+            addTearDown(() => appState.sendModeForTest = 'private');
+            await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+            await _settle(t);
+            final sem = t.ensureSemantics();
+            await t.pump();
+            expect(
+              find.bySemanticsLabel('About light cover traffic'),
+              findsOneWidget,
+            );
+            sem.dispose();
+            final at = t.getCenter(find.byIcon(Icons.info_outline_rounded));
+            // a finger's width off the mark still finds it
+            await t.tapAt(at + const Offset(18, 12));
+            await _settle(t);
+            expect(find.text('It runs when:'), findsOneWidget);
+            expect(find.byType(CoverInfo), findsOneWidget);
+            final info = t.widget<CoverInfo>(find.byType(CoverInfo));
+            expect(info.private, isFalse);
+            expect(info.saverOff, isTrue);
+            expect(info.beyond, CoverWhy.push);
+            expect(find.text(l10n.settingsCoverPush), findsWidgets);
+            expect(
+              find.text('Kryfo is open (or in the tray on PC)'),
+              findsOneWidget,
+            );
+            // the switch did not move
+            expect(_cover(t)!.$1, isTrue);
+            await t.tap(find.text('Got it'));
+            await _settle(t);
+            expect(find.byType(CoverInfo), findsNothing);
+            // the rest of the line is still the switch
+            await t.tap(find.text(l10n.settingsCoverFast));
+            await _settle(t);
+            expect(_cover(t)!.$1, isFalse);
+            expect(find.byType(CoverInfo), findsNothing);
+            expect(t.takeException(), isNull);
+            await devClose(t);
+          });
+        }
 
         testWidgets('a decoy\'s switch saved off reads off from the first '
             'frame', (t) async {

@@ -6592,6 +6592,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCoverStarting => '起動中…';
 
   @override
+  String get settingsCoverStartingLine => 'サーバーの準備を待っています';
+
+  @override
+  String get coverInfoLabel => '軽いカバートラフィックについて';
+
+  @override
+  String get coverInfoBody => 'Kryfoの使用中に、自分の受信箱へ小さな空メッセージを送ります。本物のメッセージを見分けにくくします。';
+
+  @override
+  String get coverInfoRunsWhen => '動作する条件：';
+
+  @override
+  String get coverInfoPrivate => 'プライベートモードがオン';
+
+  @override
+  String get coverInfoSaverOff => 'データセーバーがオフ';
+
+  @override
+  String get coverInfoOpen => 'Kryfoが開いている（PCではトレイ内も可）';
+
+  @override
+  String get coverInfoGotIt => 'OK';
+
+  @override
+  String get coverInfoMet => 'はい';
+
+  @override
+  String get coverInfoNotMet => '今は満たしていません';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override

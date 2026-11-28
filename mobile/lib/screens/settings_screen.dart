@@ -86,6 +86,7 @@ import '../widgets/unfold.dart';
 import '../widgets/confirm_sheet.dart';
 import '../widgets/message_menu.dart' show MenuSheet, MenuSheetRow;
 import '../widgets/halo_sheet.dart';
+import '../widgets/cover_info_sheet.dart' show showCoverInfoSheet;
 import '../l10n/l10n.dart';
 import '../desktop/title_bar.dart' show deskSectionEnter, deskSectionLeave;
 import '../widgets/language_sheet.dart';
@@ -110,6 +111,11 @@ class ProtectionLine extends StatefulWidget {
   final String? note;
   // a line that is its own switch: a tap turns it, nothing opens
   final bool toggle;
+  // what keeps the note's room while another note stands in for it
+  final String? noteRoom;
+  // a small info mark after the label, its own tap and its own label
+  final VoidCallback? onInfo;
+  final String? infoLabel;
   const ProtectionLine(
     this.label,
     this.on,
@@ -119,6 +125,9 @@ class ProtectionLine extends StatefulWidget {
     this.onTap,
     this.note,
     this.toggle = false,
+    this.noteRoom,
+    this.onInfo,
+    this.infoLabel,
   });
   @override
   State<ProtectionLine> createState() => _ProtectionLineState();
@@ -156,6 +165,154 @@ class _ProtectionLineState extends State<ProtectionLine>
     _mark.dispose();
     _wash.dispose();
     super.dispose();
+  }
+
+  final _infoKey = GlobalKey();
+  // where the last finger came down, for the info mark's square
+  Offset? _down;
+
+  // a finger-sized square round the info mark, the row's tap elsewhere
+  bool _onInfo() {
+    final box = _infoKey.currentContext?.findRenderObject() as RenderBox?;
+    final at = _down;
+    if (box == null || !box.attached || at == null) return false;
+    final c = box.localToGlobal(box.size.center(Offset.zero));
+    return Rect.fromCenter(center: c, width: 48, height: 48).contains(at);
+  }
+
+  Widget _infoMark(VoidCallback info, {double size = 13}) => Semantics(
+    container: true,
+    button: true,
+    label: widget.infoLabel,
+    onTap: info,
+    child: Icon(
+      Icons.info_outline_rounded,
+      key: _infoKey,
+      size: size,
+      color: HaloColors.amberText,
+    ),
+  );
+
+  Widget _label() {
+    final style = HaloType.sans(size: 13, color: HaloColors.text);
+    final info = widget.onInfo;
+    if (info == null) return Text(widget.label, style: style);
+    // the mark after the last word. when it does not fit there it hangs
+    // past the end rather than wrap alone onto a new line: on a lower line
+    // freely, on the first only into the gap before the pill
+    return LayoutBuilder(
+      builder: (context, c) {
+        final dir = Directionality.of(context);
+        final tp = TextPainter(
+          text: TextSpan(text: widget.label, style: style),
+          textDirection: dir,
+          textScaler: MediaQuery.textScalerOf(context),
+          locale: Localizations.maybeLocaleOf(context),
+        )..layout(maxWidth: c.maxWidth);
+        final lines = tp.computeLineMetrics();
+        tp.dispose();
+        // a widget span grows with the text: the hung mark does too
+        final scaler = MediaQuery.textScalerOf(context);
+        final mark = scaler.scale(13);
+        final need = scaler.scale(3) + mark;
+        final last = lines.isEmpty ? null : lines.last;
+        final room = last == null ? 0.0 : c.maxWidth - last.width;
+        // on the first line the pill is near: only the gap before it
+        if (last == null ||
+            room >= need ||
+            (lines.length == 1 && room < need - 8)) {
+          return Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: widget.label),
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 3),
+                    child: _infoMark(info),
+                  ),
+                ),
+              ],
+            ),
+            style: style,
+          );
+        }
+        var top = 0.0;
+        for (final l in lines.take(lines.length - 1)) {
+          top += l.height;
+        }
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Text(widget.label, style: style),
+            PositionedDirectional(
+              start: last.width + scaler.scale(3),
+              top: top + (last.height - mark) / 2,
+              child: _infoMark(info, size: mark),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _note(String note) {
+    final text = Text(
+      note,
+      key: ValueKey(note),
+      style: HaloType.sans(size: 12, color: HaloColors.text),
+    );
+    if (widget.noteRoom == null) return text;
+    final still = MediaQuery.disableAnimationsOf(context);
+    return AnimatedSwitcher(
+      duration: still ? Duration.zero : const Duration(milliseconds: 200),
+      layoutBuilder: (top, gone) => Stack(
+        alignment: AlignmentDirectional.topStart,
+        children: [...gone, ?top],
+      ),
+      child: text,
+    );
+  }
+
+  // the label and its note. with a room, the plain label and the room's
+  // words are held invisible under it: a shorter note keeps the height
+  Widget _words(String note) {
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [_label(), const SizedBox(height: 3), _note(note)],
+    );
+    final room = widget.noteRoom;
+    // at a very large text size the held room is mostly empty space
+    if (room == null || MediaQuery.textScalerOf(context).scale(10) > 15) {
+      return words;
+    }
+    return Stack(
+      children: [
+        Visibility(
+          visible: false,
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: ExcludeSemantics(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.label,
+                  style: HaloType.sans(size: 13, color: HaloColors.text),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  room,
+                  style: HaloType.sans(size: 12, color: HaloColors.text),
+                ),
+              ],
+            ),
+          ),
+        ),
+        words,
+      ],
+    );
   }
 
   @override
@@ -207,36 +364,7 @@ class _ProtectionLineState extends State<ProtectionLine>
                 const SizedBox(width: 10),
                 // the label wraps and the state keeps its place: in a long
                 // language at a big font size the two do not fit one line
-                Expanded(
-                  child: note == null
-                      ? Text(
-                          widget.label,
-                          style: HaloType.sans(
-                            size: 13,
-                            color: HaloColors.text,
-                          ),
-                        )
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.label,
-                              style: HaloType.sans(
-                                size: 13,
-                                color: HaloColors.text,
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              note,
-                              style: HaloType.sans(
-                                size: 12,
-                                color: HaloColors.text,
-                              ),
-                            ),
-                          ],
-                        ),
-                ),
+                Expanded(child: note == null ? _label() : _words(note)),
                 const SizedBox(width: 8),
                 // a long state wraps at its end rather than running off it
                 ConstrainedBox(
@@ -289,8 +417,17 @@ class _ProtectionLineState extends State<ProtectionLine>
   }
 
   Widget _tappable(Widget child) {
-    final tap = widget.onTap;
-    if (tap == null) return child;
+    final row = widget.onTap;
+    if (row == null) return child;
+    final info = widget.onInfo;
+    final tap = info == null ? row : () => _onInfo() ? info() : row();
+    if (info != null) {
+      child = Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (e) => _down = e.position,
+        child: child,
+      );
+    }
     if (widget.toggle) {
       return Semantics(
         toggled: widget.on,
@@ -307,7 +444,21 @@ class _ProtectionLineState extends State<ProtectionLine>
 
 // a line's state, on or off at a glance: filled amber when on, an outline
 // when off. empty while the state is still being read
-/// the cover row's state with its switch on
+/// the cover row's pill: [why] null while its switch is off
+String coverPill(CoverWhy? why) => switch (why) {
+  null => l10n.settingsOff,
+  CoverWhy.on => l10n.settingsOn,
+  CoverWhy.starting => l10n.settingsCoverStarting,
+  _ => l10n.settingsPaused,
+};
+
+/// the line under the cover row's label: what it does, or why it waits
+String coverNote(CoverWhy? why) => switch (why) {
+  null || CoverWhy.on => l10n.settingsCoverTrafficLine,
+  _ => coverWhyText(why),
+};
+
+/// why cover waits, as a line
 String coverWhyText(CoverWhy why) => switch (why) {
   CoverWhy.on => l10n.settingsOn,
   CoverWhy.fast => l10n.settingsCoverFast,
@@ -316,7 +467,7 @@ String coverWhyText(CoverWhy why) => switch (why) {
   CoverWhy.push => l10n.settingsCoverPush,
   CoverWhy.offline => l10n.settingsCoverOffline,
   CoverWhy.public => l10n.settingsCoverPublic,
-  CoverWhy.starting => l10n.settingsCoverStarting,
+  CoverWhy.starting => l10n.settingsCoverStartingLine,
   CoverWhy.held => l10n.settingsPaused,
 };
 
@@ -767,6 +918,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   final fresh = backupFresh(_lastBackup);
                   final decoy = appState.inDecoyView;
                   final coverOn = decoy ? _coverDecoyOn : appState.coverSwitch;
+                  final coverWhy = appState.coverWhyNow(
+                    offline: link.kind == LinkKind.offline,
+                  );
                   return Container(
                     margin: const EdgeInsets.only(bottom: 24),
                     padding: const EdgeInsets.fromLTRB(12, 14, 12, 8),
@@ -839,14 +993,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ProtectionLine(
                             l10n.settingsCoverTraffic,
                             coverOn,
-                            !coverOn
-                                ? l10n.settingsOff
-                                : coverWhyText(
-                                    appState.coverWhyNow(
-                                      offline: link.kind == LinkKind.offline,
-                                    ),
-                                  ),
-                            note: l10n.settingsCoverTrafficLine,
+                            coverPill(coverOn ? coverWhy : null),
+                            note: coverNote(coverOn ? coverWhy : null),
+                            noteRoom: l10n.settingsCoverTrafficLine,
+                            onInfo: () => showCoverInfoSheet(
+                              context,
+                              offline: link.kind == LinkKind.offline,
+                            ),
+                            infoLabel: l10n.coverInfoLabel,
                             toggle: true,
                             key: const ValueKey('coverLine'),
                             onTap: () async {

@@ -6726,6 +6726,36 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsCoverStarting => 'Запуск…';
 
   @override
+  String get settingsCoverStartingLine => 'Чекаємо, поки наші сервери будуть готові';
+
+  @override
+  String get coverInfoLabel => 'Про легкий маскувальний трафік';
+
+  @override
+  String get coverInfoBody => 'Надсилає невеликі порожні повідомлення до вашої власної скриньки, поки ви користуєтеся Kryfo, щоб ваші справжні повідомлення було важче помітити.';
+
+  @override
+  String get coverInfoRunsWhen => 'Працює, коли:';
+
+  @override
+  String get coverInfoPrivate => 'Увімкнено приватний режим';
+
+  @override
+  String get coverInfoSaverOff => 'Заощадження трафіку вимкнено';
+
+  @override
+  String get coverInfoOpen => 'Kryfo відкрито (або в треї на ПК)';
+
+  @override
+  String get coverInfoGotIt => 'Зрозуміло';
+
+  @override
+  String get coverInfoMet => 'Так';
+
+  @override
+  String get coverInfoNotMet => 'Зараз ні';
+
+  @override
   String get settingsNotifications => 'Сповіщення';
 
   @override

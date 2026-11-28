@@ -6726,7 +6726,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsCoverPublic => 'Пауза на публичных ретрансляторах';
 
   @override
-  String get settingsCoverStarting => 'Запуск…';
+  String get settingsCoverStarting => 'Старт…';
+
+  @override
+  String get settingsCoverStartingLine => 'Ждём готовности наших серверов';
+
+  @override
+  String get coverInfoLabel => 'О лёгком маскирующем трафике';
+
+  @override
+  String get coverInfoBody => 'Отправляет небольшие пустые сообщения в ваш собственный почтовый ящик, пока вы пользуетесь Kryfo, чтобы ваши настоящие сообщения было труднее заметить.';
+
+  @override
+  String get coverInfoRunsWhen => 'Работает, когда:';
+
+  @override
+  String get coverInfoPrivate => 'Включён приватный режим';
+
+  @override
+  String get coverInfoSaverOff => 'Экономия трафика выключена';
+
+  @override
+  String get coverInfoOpen => 'Kryfo открыт (или в трее на ПК)';
+
+  @override
+  String get coverInfoGotIt => 'Понятно';
+
+  @override
+  String get coverInfoMet => 'Да';
+
+  @override
+  String get coverInfoNotMet => 'Сейчас нет';
 
   @override
   String get settingsNotifications => 'Уведомления';

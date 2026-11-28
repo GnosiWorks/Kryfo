@@ -11392,6 +11392,66 @@ abstract class AppLocalizations {
   /// **'Starting…'**
   String get settingsCoverStarting;
 
+  /// cover row: the line under the label while it waits for our servers or its first run
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for our servers to be ready'**
+  String get settingsCoverStartingLine;
+
+  /// screen reader label of the info mark after Light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'About light cover traffic'**
+  String get coverInfoLabel;
+
+  /// cover info sheet: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.'**
+  String get coverInfoBody;
+
+  /// cover info sheet: header of the conditions
+  ///
+  /// In en, this message translates to:
+  /// **'It runs when:'**
+  String get coverInfoRunsWhen;
+
+  /// cover info sheet: condition
+  ///
+  /// In en, this message translates to:
+  /// **'Private mode is on'**
+  String get coverInfoPrivate;
+
+  /// cover info sheet: condition
+  ///
+  /// In en, this message translates to:
+  /// **'Data saver is off'**
+  String get coverInfoSaverOff;
+
+  /// cover info sheet: condition, the same words on every platform
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo is open (or in the tray on PC)'**
+  String get coverInfoOpen;
+
+  /// cover info sheet: the button that closes it
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get coverInfoGotIt;
+
+  /// screen reader: a condition met now
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get coverInfoMet;
+
+  /// screen reader: a condition not met now
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get coverInfoNotMet;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:

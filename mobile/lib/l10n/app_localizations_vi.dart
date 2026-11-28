@@ -6590,7 +6590,37 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCoverPublic => 'Tạm dừng trên relay công cộng';
 
   @override
-  String get settingsCoverStarting => 'Đang khởi động…';
+  String get settingsCoverStarting => 'Khởi động…';
+
+  @override
+  String get settingsCoverStartingLine => 'Đang chờ máy chủ của chúng tôi sẵn sàng';
+
+  @override
+  String get coverInfoLabel => 'Giới thiệu lưu lượng tin nhắn trống nhẹ';
+
+  @override
+  String get coverInfoBody => 'Gửi các tin nhắn trống nhỏ vào hộp thư của chính bạn khi bạn đang dùng Kryfo, để tin nhắn thật của bạn khó bị nhận ra hơn.';
+
+  @override
+  String get coverInfoRunsWhen => 'Chạy khi:';
+
+  @override
+  String get coverInfoPrivate => 'Chế độ Riêng tư đang bật';
+
+  @override
+  String get coverInfoSaverOff => 'Tiết kiệm dữ liệu đang tắt';
+
+  @override
+  String get coverInfoOpen => 'Kryfo đang mở (hoặc ở khay hệ thống trên PC)';
+
+  @override
+  String get coverInfoGotIt => 'Đã hiểu';
+
+  @override
+  String get coverInfoMet => 'Có';
+
+  @override
+  String get coverInfoNotMet => 'Chưa';
 
   @override
   String get settingsNotifications => 'Thông báo';
