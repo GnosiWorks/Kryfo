@@ -78,6 +78,7 @@ import '../widgets/confirm_sheet.dart';
 import '../widgets/hidden_mark.dart';
 import '../widgets/pins.dart';
 import '../widgets/row_anchor.dart';
+import '../widgets/row_gate.dart';
 import '../widgets/video_bubble.dart';
 import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
@@ -233,6 +234,7 @@ import '../widgets/enter_sends.dart';
 import '../widgets/shift_tap_guard.dart';
 import '../widgets/held_menu.dart';
 import '../widgets/menu_backdrop.dart';
+import '../widgets/seen_rows.dart';
 import '../widgets/tick_swap.dart';
 import '../widgets/menu_place.dart';
 import '../widgets/chat_parts.dart';
@@ -879,6 +881,8 @@ class _ChatScreenState extends State<ChatScreen>
   int _lastBurnSec = 0;
   final _scrollCtrl = HoldScrollController();
   static const _pageSize = 60;
+  // the first rows come in over a few frames as the chat opens
+  final _reveal = RowReveal();
   bool _hasMore = false;
   bool _loadingOlder = false;
 
@@ -1049,6 +1053,7 @@ class _ChatScreenState extends State<ChatScreen>
           _windowEnd = null;
           _windowNew.clear();
           _unseenNew = 0;
+          _unseenIds.clear();
         } else {
           final last = rows.last;
           _windowEnd = (
@@ -1684,6 +1689,9 @@ class _ChatScreenState extends State<ChatScreen>
   // their messages that came in while reading back, for the jump button.
   // counted as they arrive: older pages and reloads add none
   int _unseenNew = 0;
+  // the new ones counted on the jump button, each let go as it comes into
+  // view, so the count goes down as they are read
+  final Set<String> _unseenIds = {};
   // came in written well before the bottom, up the thread (EarlierChip)
   final _earlier = EarlierArrivals();
   String? _rippleUid;
@@ -2014,6 +2022,9 @@ class _ChatScreenState extends State<ChatScreen>
     Future.delayed(const Duration(milliseconds: 1200), () {
       if (mounted) _suppressSticky = false;
     });
+    // the load reads the thread as it is now: only a bump after this one
+    // reads it again, or every open read it twice
+    _lastRev = appState.chatRevOf(widget.peerHaloId);
     // read once more against the app as it is now: what failed while the
     // chat was shut is tried, and what changed while it loaded is shown
     _loadMessages().then((_) => _onAppStateChanged());
@@ -2765,7 +2776,13 @@ class _ChatScreenState extends State<ChatScreen>
     setState(() {
       _messages.addAll(fresh);
       _normaliseMessages();
-      if (!follow) _unseenNew += theirs;
+      if (!follow) {
+        _unseenNew += theirs;
+        _unseenIds.addAll([
+          for (final m in fresh)
+            if (m.direction != 'out' && below(m) && m.msgUid != null) m.msgUid!,
+        ]);
+      }
     });
     if (mounted) sayArrivals(context, theirs);
     _lookEarlierSoon();
@@ -4019,6 +4036,8 @@ class _ChatScreenState extends State<ChatScreen>
       await _loadMessagesInner();
     } finally {
       _loading = false;
+      // a read that failed shows nothing to wait for
+      _reveal.skip();
       if (_reloadPending && mounted) {
         _reloadPending = false;
         _loadMessages();
@@ -4034,14 +4053,15 @@ class _ChatScreenState extends State<ChatScreen>
       _devChat = await session.devChat.load();
       _syncDev();
     }
+    // a reload rebuilds the whole page for each: only what changed does
     session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _backPaired = v);
+      if (mounted && v != _backPaired) setState(() => _backPaired = v);
     });
     session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _blocked = v);
+      if (mounted && v != _blocked) setState(() => _blocked = v);
     });
     session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _muted = v);
+      if (mounted && v != _muted) setState(() => _muted = v);
     });
     // a reload keeps the pages already scrolled in: a receipt, a reaction
     // or an edit must not drop what is being read. a jump to a far message
@@ -4055,6 +4075,7 @@ class _ChatScreenState extends State<ChatScreen>
       _windowEnd = null;
       _windowNew.clear();
       _unseenNew = 0;
+      _unseenIds.clear();
     }
     // never the whole thread: from the oldest row held, which is all of it
     // only once it was all paged in
@@ -4244,6 +4265,16 @@ class _ChatScreenState extends State<ChatScreen>
     unawaited(_refreshPinCount());
     // someone reading back stays where they are
     final snap = !_loaded || _atNewest;
+    // opened at the newest: its rows come in a few a frame
+    if (!_loaded &&
+        loaded.isNotEmpty &&
+        keepFrom == null &&
+        widget.jumpToUid == null &&
+        !_searching) {
+      _reveal.start();
+    } else {
+      _reveal.skip();
+    }
     setState(() {
       final before = List<_Msg>.of(_messages);
       final wasLoaded = _loaded;
@@ -4656,14 +4687,15 @@ class _ChatScreenState extends State<ChatScreen>
       });
       return;
     }
-    if (instant) {
+    // no glide when the phone asks for no movement
+    if (instant || motionStill(context)) {
       _safeJump(0);
     } else {
       if (!_scrollReady) return;
       _scrollCtrl.animateTo(
         0,
         duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOut,
+        curve: Curves.easeOutCubic,
       );
     }
   }
@@ -6658,9 +6690,12 @@ class _ChatScreenState extends State<ChatScreen>
 
   void _markRead() {
     _reads.look();
-    session
-        .clearUnread(widget.peerHaloId)
-        .then((_) => appState.refreshContacts());
+    // the list behind rebuilds whole on it: after the rows are in, never
+    // in the frames that bring them. this chat looks again at once
+    session.clearUnread(widget.peerHaloId).then((_) {
+      _onAppStateChanged();
+      _reveal.whenDone(appState.refreshContacts);
+    });
     unawaited(clearNotificationsFor(widget.peerHaloId));
   }
 
@@ -7320,6 +7355,7 @@ class _ChatScreenState extends State<ChatScreen>
   @override
   void dispose() {
     _rowTicks.dispose();
+    _reveal.dispose();
     formatCache.removeListener(_formatsIn);
     lockState.removeListener(_formatsAgain);
     // a sound of this chat stops with it
@@ -8207,7 +8243,15 @@ class _ChatScreenState extends State<ChatScreen>
     final pos = _scrollCtrl.position;
     // reversed list: bottom is offset 0
     final show = pos.pixels > _jumpButtonAt || _windowEnd != null;
-    if (!show) _unseenNew = 0;
+    if (!show) {
+      _unseenNew = 0;
+      _unseenIds.clear();
+    } else if (_unseenIds.isNotEmpty && _windowEnd == null) {
+      final read = takeShown(_unseenIds, _readAnchors);
+      if (read > 0 && mounted) {
+        setState(() => _unseenNew = (_unseenNew - read).clamp(0, 1 << 20));
+      }
+    }
     if (show != _showScrollDown && mounted) {
       setState(() => _showScrollDown = show);
     }
@@ -8219,12 +8263,17 @@ class _ChatScreenState extends State<ChatScreen>
       return;
     }
     if (!_scrollReady) return;
+    _unseenIds.clear();
     setState(() => _unseenNew = 0);
     // reversed list: newest sits at offset 0.
+    if (motionStill(context)) {
+      _safeJump(0);
+      return;
+    }
     _scrollCtrl.animateTo(
       0,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOutCubic,
     );
   }
 
@@ -8847,14 +8896,21 @@ class _ChatScreenState extends State<ChatScreen>
                                               key: ValueKey(id),
                                             );
                                           }
-                                          return RowAnchor(
+                                          return RowGate(
                                             key: ValueKey(id),
-                                            anchors: _anchors,
-                                            id: id,
-                                            child: ListenableBuilder(
-                                              listenable: _rowTicks.of(id),
-                                              builder: (c, _) =>
-                                                  _rowSafe(c, i, searchActive),
+                                            reveal: _reveal,
+                                            index: i,
+                                            builder: (_) => RowAnchor(
+                                              anchors: _anchors,
+                                              id: id,
+                                              child: ListenableBuilder(
+                                                listenable: _rowTicks.of(id),
+                                                builder: (c, _) => _rowSafe(
+                                                  c,
+                                                  i,
+                                                  searchActive,
+                                                ),
+                                              ),
                                             ),
                                           );
                                         } catch (e) {

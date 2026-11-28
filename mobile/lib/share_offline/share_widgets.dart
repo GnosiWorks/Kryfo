@@ -873,7 +873,7 @@ class CountUp extends StatelessWidget {
     final still = motionStill(context) || value < 2;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: still ? value.toDouble() : 0, end: value.toDouble()),
-      duration: still ? Duration.zero : const Duration(milliseconds: 700),
+      duration: still ? Duration.zero : const Duration(milliseconds: 250),
       curve: Curves.easeOutCubic,
       builder: (_, v, _) => Text('${v.round()}', style: style),
     );

@@ -36,7 +36,7 @@ import '../gifs/gif_source.dart' show loadGifSearchOn, saveGifSearchOn;
 import '../share_targets.dart'
     show loadShareMenuOn, saveShareMenuOn, shareTargets;
 import '../widgets/press_scale.dart';
-import '../widgets/motion.dart' show haloRoute, houseSpring;
+import '../widgets/motion.dart' show haloRoute;
 import 'licences_screen.dart';
 import 'why_kryfo_screen.dart';
 import 'appearance_screen.dart';
@@ -94,7 +94,7 @@ import '../first_contact.dart' show firstFails;
 import '../update_check.dart' show UpdateAnswer, updateNotice;
 import '../widgets/update_card.dart' show openDownloadPage;
 
-// one protection: a ring that fills on the house spring and ticks, and its
+// one protection: a ring that fills, eased out, and ticks, and its
 // state, which rises in when it changes. turning on washes the line amber
 // once, so a change made elsewhere is noticed here
 class ProtectionLine extends StatefulWidget {
@@ -126,13 +126,14 @@ class ProtectionLine extends StatefulWidget {
 
 class _ProtectionLineState extends State<ProtectionLine>
     with TickerProviderStateMixin {
-  late final AnimationController _mark = AnimationController.unbounded(
+  late final AnimationController _mark = AnimationController(
     vsync: this,
+    duration: const Duration(milliseconds: 240),
     value: widget.on ? 1 : 0,
   );
   late final AnimationController _wash = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 700),
+    duration: const Duration(milliseconds: 250),
   );
 
   @override
@@ -144,10 +145,7 @@ class _ProtectionLineState extends State<ProtectionLine>
       _mark.value = to;
       return;
     }
-    // the spring stops within a hair of its end: the end itself after
-    _mark.animateWith(houseSpring(_mark.value, to, _mark.velocity)).then((_) {
-      if (mounted) _mark.value = to;
-    });
+    _mark.animateTo(to, curve: Curves.easeOutCubic);
     if (widget.on) _wash.forward(from: 0);
   }
 

@@ -720,6 +720,7 @@ class VoiceBubbleState extends State<VoiceBubble> {
                                     played: fg,
                                     rest: rest,
                                     scrubbing: _dragAt != null,
+                                    playing: _playing,
                                   ),
                                 );
                               },
