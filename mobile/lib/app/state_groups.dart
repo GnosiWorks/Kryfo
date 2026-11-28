@@ -563,14 +563,20 @@ extension AppStateGroups on AppState {
       return false;
     }
     final members = await session.getGroupMembers(groupId);
-    // if we are the group admin, ride the full roster on the message so any
-    // member whose list drifted self-heals the moment they receive it.
+    final d = _ownerOf(groupId);
+    // if we are the group admin, the full roster rides the message so any
+    // member whose list drifted self-heals the moment they receive it: once
+    // it changed and now and then, not on every text (14 kb a copy at 50).
+    // the members' own changes go as controls of their own
     final adminId = await session.groupAdminId(groupId);
     final amAdmin = adminId == myId;
     // ride the member keys too, not just ids: a self-healed member the
     // receiver has no contact for would otherwise throw InvalidKeyException
     // on encrypt. participants let the receiver upsert a stub.
-    final rosterParts = amAdmin ? await _buildParticipants(members) : null;
+    final allParts = amAdmin ? await _buildParticipants(members) : null;
+    final sum = allParts == null ? null : _rosterSum(members, allParts);
+    final rides = sum != null && _rosterDue(d, groupId, sum);
+    final rosterParts = rides ? allParts : null;
     final shots = amAdmin
         ? await _groupShotsOnWire(_ownerOf(groupId), groupId)
         : null;
@@ -584,7 +590,7 @@ extension AppStateGroups on AppState {
       burnSeconds: burnSeconds,
       preview: preview,
       groupId: groupId,
-      roster: amAdmin ? members : null,
+      roster: rides ? members : null,
       rosterParticipants: rosterParts,
       groupShots: shots,
       groupPhotoVer: photoVer,
@@ -596,11 +602,11 @@ extension AppStateGroups on AppState {
       silent: silent,
     );
     dlog('grpsend group=$groupId members=$members me=$myId admin=$amAdmin');
-    final d = _ownerOf(groupId);
     final to = await _othersIn(d, groupId, members);
     final via = <String, _DeviceSend>{};
     final missed = await _fanOut(d, groupId, to, wrapped, via: via);
     final anyOk = missed.length < to.length;
+    if (rides && anyOk) _rosterWent(d, groupId, sum);
     // the tick is earned, not assumed: only a delivery to at least one
     // member flips the row to sent. the members it missed are owed it
     if (anyOk) {
@@ -663,8 +669,11 @@ extension AppStateGroups on AppState {
       ids: members,
       parts: amAdmin ? await _buildParticipants(members) : null,
     );
-    Future<(List<String>?, List<Map<String, String>>?)> roster() async {
-      if (!amAdmin) return (null, null);
+    // the list rides the first slice, once it changed, as on a text
+    final sum = held.parts == null ? null : _rosterSum(members, held.parts!);
+    final rides = sum != null && _rosterDue(d, groupId, sum);
+    Future<(List<String>?, List<Map<String, String>>?)> roster(int i) async {
+      if (!rides || i != 0) return (null, null);
       final now = await d.getGroupMembers(groupId);
       if (!now.contains(myId) || await d.groupAdminId(groupId) != myId) {
         return (null, null);
@@ -800,7 +809,7 @@ extension AppStateGroups on AppState {
       photo: drop == null && fileName == null && !voice,
       single: drop != null,
       wrap: (slice, i, total) async {
-        final (ids, parts) = await roster();
+        final (ids, parts) = await roster(i);
         return wrapMessage(
           caption,
           msgUid: msgUid,
@@ -836,9 +845,30 @@ extension AppStateGroups on AppState {
             : withMemberToken(wrapped, marker, drop.tokens[m]),
       ),
     );
+    if (rides && r == 'ok') _rosterWent(d, groupId, sum);
     // the outbox has the row now, and goes on from what landed
     if (r == kMediaStalled) unawaited(drainOutbox());
     return r;
+  }
+
+  // one sum for a member list and its cards
+  String _rosterSum(List<String> ids, List<Map<String, String>> parts) =>
+      sha256.convert(utf8.encode(jsonEncode([ids, parts]))).toString();
+
+  // whether [sum] is new to the group's admin texts, or last went long ago
+  bool _rosterDue(HaloDb d, String groupId, String sum) {
+    final had = _rosterRode[AppState._fullKey(d.container, groupId)];
+    return had == null ||
+        had.sum != sum ||
+        DateTime.now().millisecondsSinceEpoch - had.at >=
+            kRosterRidesAgain.inMilliseconds;
+  }
+
+  void _rosterWent(HaloDb d, String groupId, String sum) {
+    _rosterRode[AppState._fullKey(d.container, groupId)] = (
+      sum: sum,
+      at: DateTime.now().millisecondsSinceEpoch,
+    );
   }
 
   // worth the files service: more than one slice, not past its size

@@ -206,6 +206,85 @@ void main() {
     docs.deleteSync(recursive: true);
   });
 
+  group('the roster on an admin text', () {
+    // the list on the text bob got with [uid]
+    List<String>? rosterOn(String uid) {
+      final m = io.to('bob').where((e) => e.msgUid == uid).single;
+      expect(m.rosterParticipants == null, m.roster == null, reason: uid);
+      return m.roster;
+    }
+
+    test(
+      'rides once, then only when the members or their cards change',
+      () async {
+        final g = await app.createGroupAndAnnounce('Trip', ['bob', 'carol']);
+        await app.ctlPassForTest;
+        await app.sendToGroup(g, 't1', msgUid: 't1');
+        await app.sendToGroup(g, 't2', msgUid: 't2');
+        expect(rosterOn('t1'), ['me', 'bob', 'carol']);
+        expect(rosterOn('t2'), isNull);
+
+        await app.addMembersToGroup(g, ['dave']);
+        await app.ctlPassForTest;
+        await app.sendToGroup(g, 't3', msgUid: 't3');
+        await app.sendToGroup(g, 't4', msgUid: 't4');
+        expect(rosterOn('t3'), ['me', 'bob', 'carol', 'dave']);
+        expect(rosterOn('t4'), isNull);
+
+        await app.removeMembersFromGroup(g, ['carol']);
+        await app.ctlPassForTest;
+        await app.sendToGroup(g, 't5', msgUid: 't5');
+        await app.sendToGroup(g, 't6', msgUid: 't6');
+        expect(rosterOn('t5'), ['me', 'bob', 'dave']);
+        expect(rosterOn('t6'), isNull);
+
+        // a member's card changed: their new onion goes on the next one
+        await mem.update(
+          'contacts',
+          {'onion': 'o-dave-new'},
+          where: 'halo_id = ?',
+          whereArgs: ['dave'],
+        );
+        await app.sendToGroup(g, 't7', msgUid: 't7');
+        await app.sendToGroup(g, 't8', msgUid: 't8');
+        expect(rosterOn('t7'), ['me', 'bob', 'dave']);
+        final m7 = io.to('bob').where((e) => e.msgUid == 't7').single;
+        expect(
+          m7.rosterParticipants!.firstWhere((p) => p['h'] == 'dave')['o'],
+          'o-dave-new',
+        );
+        expect(rosterOn('t8'), isNull);
+      },
+    );
+
+    test('a member whose session came up again gets it on the next', () async {
+      final g = await app.createGroupAndAnnounce('Trip', ['bob', 'carol']);
+      await app.ctlPassForTest;
+      await app.sendToGroup(g, 't1', msgUid: 't1');
+      await app.owedDueForTest('bob');
+      await app.sendToGroup(g, 't2', msgUid: 't2');
+      await app.sendToGroup(g, 't3', msgUid: 't3');
+      expect(rosterOn('t2'), ['me', 'bob', 'carol']);
+      expect(rosterOn('t3'), isNull);
+    });
+
+    test('one that reached nobody leaves it for the next', () async {
+      final g = await app.createGroupAndAnnounce('Trip', ['bob', 'carol']);
+      await app.ctlPassForTest;
+      io.down = true;
+      await app.sendToGroup(g, 't1', msgUid: 't1');
+      io.down = false;
+      await app.sendToGroup(g, 't2', msgUid: 't2');
+      expect(rosterOn('t2'), ['me', 'bob', 'carol']);
+    });
+
+    test('a plain member sends none', () async {
+      await _theirGroup(mem, 'g-theirs', ['someone-else', 'me', 'bob']);
+      await app.sendToGroup('g-theirs', 't1', msgUid: 't1');
+      expect(rosterOn('t1'), isNull);
+    });
+  });
+
   group('a control', () {
     test('a group made with no route reaches its members once the route is '
         'back, after a restart too', () async {

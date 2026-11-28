@@ -189,6 +189,8 @@ extension AppStateGroupLanes on AppState {
   Future<void> _owedDueFor(String member) async {
     var due = 0;
     var ctl = 0;
+    // their phone may hold an older list: the next admin text carries it
+    _rosterRode.clear();
     for (final d in [live, ?_openVault]) {
       try {
         ctl += await d.groupCtlDueNow(member);
