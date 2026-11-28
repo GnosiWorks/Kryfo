@@ -35,11 +35,13 @@ Future<void> keyboardDown(BuildContext context) async {
 }
 
 // a new bubble's way in. ours rises from the composer on the end side;
-// theirs slides in from the start side. mirrored in a
-// right-to-left language, a plain fade when the phone asks for no movement.
+// theirs slides in from the start side. mirrored in a right-to-left
+// language, drawn at its place at once when the phone asks for no movement.
 // the same widgets stand around the bubble before, during and after, so its
 // player or its image keeps its state when the entrance ends.
-const kBubbleInTime = Duration(milliseconds: 220);
+// on the house spring: its slow first frames are what read as a rise, an
+// eased-out curve is half way before the first frame shows
+const kBubbleInTime = kHouseTime;
 
 class BubbleEntrance extends StatefulWidget {
   final bool isOut;
@@ -83,11 +85,9 @@ class _BubbleEntranceState extends State<BubbleEntrance>
       animation: _c ?? kAlwaysCompleteAnimation,
       child: widget.child,
       builder: (_, child) {
-        final t = _c?.value ?? 1;
-        final m = still ? 1.0 : Curves.easeOutCubic.transform(t);
-        final fade = Curves.easeOut.transform(
-          (t / (still ? 0.55 : 0.6)).clamp(0.0, 1.0),
-        );
+        final t = still ? 1.0 : _c?.value ?? 1;
+        final m = kHouseCurve.transform(t);
+        final fade = Curves.easeOut.transform((t / 0.6).clamp(0.0, 1.0));
         final left = 1 - m;
         return Opacity(
           opacity: fade,

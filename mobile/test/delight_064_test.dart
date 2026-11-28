@@ -152,17 +152,22 @@ void main() {
       }
     }
 
-    testWidgets('it never passes its place', (t) async {
+    testWidgets('it rises on the house spring, a hair past at most', (t) async {
       await t.pumpWidget(bubble(active: false));
       final rest = t.getRect(find.byKey(_box)).top;
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(bubble(active: true));
-      for (var ms = 0; ms <= 240; ms += 10) {
+      final ys = <double>[];
+      for (var ms = 0; ms <= 320; ms += 10) {
         await t.pump(const Duration(milliseconds: 10));
-        final y = _paint(t, find.byKey(_box)).getTranslation().y;
-        expect(y, greaterThanOrEqualTo(rest - 0.01));
+        ys.add(_paint(t, find.byKey(_box)).getTranslation().y);
       }
-      expect(kBubbleInTime.inMilliseconds, inInclusiveRange(150, 250));
+      // 0.6.3's feel: 50 ms in, most of the rise is still to come
+      expect(ys[4] - rest, greaterThan(20));
+      for (final y in ys) {
+        expect(y, greaterThanOrEqualTo(rest - 1.5));
+      }
+      expect(kBubbleInTime, const Duration(milliseconds: 300));
     });
 
     testWidgets('no glow around it on its way in', (t) async {
@@ -178,11 +183,18 @@ void main() {
       await t.pumpAndSettle();
     });
 
-    testWidgets('reduced motion: a fade, no movement', (t) async {
+    testWidgets('reduced motion: there at once, no movement', (t) async {
       await t.pumpWidget(bubble(active: false, still: true));
       final rest = t.getRect(find.byKey(_box));
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(bubble(active: true, still: true));
+      expect(t.getRect(find.byKey(_box)), rest);
+      expect(
+        t.widget<Opacity>(
+          find.ancestor(of: find.byKey(_box), matching: find.byType(Opacity)).first,
+        ).opacity,
+        1,
+      );
       await t.pump(const Duration(milliseconds: 60));
       expect(t.getRect(find.byKey(_box)), rest);
       await t.pumpAndSettle();
