@@ -72,6 +72,8 @@ var (
 type rotPick struct {
 	run    int
 	placed int8
+	// a rotated unit's next visit, kept for its return
+	due time.Time
 }
 
 type rotUnit struct {
@@ -123,6 +125,8 @@ var rot struct {
 	armed bool
 	// visits begun, for the tests and the counters
 	begun int
+	// the stream room held visits back
+	stalled bool
 	// the run's round, a step of rotLadder, 0 till it is fixed
 	round time.Duration
 }
@@ -241,7 +245,11 @@ func rotJoin(lane, addr string, heard int64, fresh bool) *rotUnit {
 		if p, ok := rot.picks[lane]; ok && p.run == rot.run && p.placed != 0 {
 			u.run, u.placed = p.run, p.placed
 			if p.placed < 0 {
-				u.due = rotNow().Add(time.Duration(mrand.Int64N(int64(rotRoundOfLocked(u)) + 1)))
+				// the next visit it had: listening again pushes no read out
+				u.due = p.due
+				if u.due.IsZero() {
+					u.due = rotNow().Add(time.Duration(mrand.Int64N(int64(rotRoundOfLocked(u)) + 1)))
+				}
 				if !rot.looping {
 					rot.looping = true
 					go rotLoop()
@@ -278,7 +286,7 @@ func rotLeave(u *rotUnit, addr string) {
 	}
 	if len(u.addrs) == 0 && rot.units[u.lane] == u {
 		if u.run == rot.run && u.placed != 0 {
-			rot.picks[u.lane] = rotPick{u.run, u.placed}
+			rot.picks[u.lane] = rotPick{u.run, u.placed, u.due}
 		}
 		delete(rot.units, u.lane)
 		rotWakeLocked()
@@ -633,6 +641,22 @@ func rotNextLocked(now time.Time) (*rotUnit, time.Duration) {
 	rot.tokens = min(rotBurst, rot.tokens+dt*rotRate())
 	rot.sideTokens = min(rotSideBurst, rot.sideTokens+dt*rotSideRate)
 	rot.tokenAt = now
+	// the room is back after a stall: the side's overdue visits are drawn
+	// over the next part of their round, or they would begin in the instant
+	// the main ones do, at a time this phone's load picked
+	room := streamRoomForVisit()
+	if rot.stalled && room {
+		rot.stalled = false
+		for _, u := range rot.units {
+			if u.side && u.run == rot.run && u.placed < 0 && !u.now && !u.due.After(now) {
+				u.due = now.Add(time.Millisecond + time.Duration(mrand.Int64N(int64(rotSideRound*15/100)+1)))
+			}
+		}
+	}
+	// past the room one visit at a time, so held sockets never stop the
+	// rotation for good
+	inFlight := rotInFlightLocked(now, false) + rotInFlightLocked(now, true)
+	oneMore := !room && inFlight == 0 && streamRoomForOneVisit()
 	// the next of each kind, each on its own budget
 	var best [2]*rotUnit
 	var urgent []*rotUnit
@@ -670,9 +694,12 @@ func rotNextLocked(now time.Time) (*rotUnit, time.Duration) {
 		if tokens < 1 {
 			wait = max(wait, time.Duration((1-tokens)/rate*float64(time.Second))+time.Millisecond)
 		}
-		if rotInFlightLocked(now, k == 1) >= inMax || !streamRoomForVisit() {
+		if rotInFlightLocked(now, k == 1) >= inMax || !(room || oneMore) {
 			// looked at again when one ends, or a second on
 			wait = max(wait, time.Second)
+			if !room {
+				rot.stalled = true
+			}
 		}
 		wait = max(wait, 0)
 		if next == nil || wait < nextWait {
@@ -749,6 +776,7 @@ func rotReset() {
 	defer rot.Unlock()
 	rot.units, rot.byAddr, rot.picks = nil, nil, nil
 	rot.run, rot.taken, rot.sideTaken, rot.extra, rot.begun, rot.armed = 0, 0, 0, 0, 0, false
+	rot.stalled = false
 	rot.round = 0
 	rot.runAt, rot.joinAt, rot.tokenAt = time.Time{}, time.Time{}, time.Time{}
 	rotInit()
