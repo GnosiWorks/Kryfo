@@ -561,7 +561,11 @@ void main() {
           for (final r in rows) {
             final id = r['halo_id'] as String;
             final pending = r['back_paired'] != 1 && await n(id, 'in') == 0;
-            expect(r['req_sent'], pending ? await n(id, 'out') : 0, reason: id);
+            expect(
+              r['req_sent'],
+              pending ? (await n(id, 'out')).clamp(0, 5) : 0,
+              reason: id,
+            );
             expect(
               r['req_recv'],
               r['accepted'] == 0 ? await n(id, 'in') : 0,

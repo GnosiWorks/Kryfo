@@ -680,6 +680,9 @@ extension AppStateReceive on AppState {
             // its key was spent opening it: buried, never filed
             dlog('drain: a deleted peer\'s frame on another key, dropped');
             handled = true;
+          } else if (parked != null && await _turnedAwayIn(live, parked.id)) {
+            dlog('drain: turned away at their two, dropped');
+            handled = true;
           } else if (parked != null) {
             final addr = parked.id;
             final env = unwrapMessage(parked.plain);
@@ -850,6 +853,15 @@ extension AppStateReceive on AppState {
     _typingClear();
   }
 
+  // a stranger turned away at their two, in [db]: what they send is
+  // dropped before it files them again. never on his phones, whose
+  // support chats have no limit
+  Future<bool> _turnedAwayIn(HaloDb db, String id) async =>
+      !_devIdentity &&
+      !devInboxHere &&
+      !await db.isVouched(id) &&
+      await db.turnedAway(id);
+
   void _keepOpened(
     String h,
     String id,
@@ -1011,8 +1023,8 @@ extension AppStateReceive on AppState {
     if (parkedAt != null) {
       final env0 = unwrapMessage(wrapped!);
       final x = await _parkedKey(parkedAt, env0.senderXPub);
-      if (x == null) {
-        dlog('relay: a deleted peer\'s frame on another key, dropped');
+      if (x == null || await _turnedAwayIn(live, parkedAt)) {
+        dlog('relay: a deleted peer\'s frame, dropped');
         await live.markSeen(h);
         _relayOpened.take(h);
         arrived();

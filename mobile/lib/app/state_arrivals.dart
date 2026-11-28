@@ -1030,6 +1030,16 @@ extension AppStateArrivals on AppState {
       dlog('group msg: dropped, the sender is not a member');
       return to;
     }
+    // a stranger turned away at their two: what they send now is dropped,
+    // nothing kept, nothing rung, nothing told to my devices
+    if (!isGroup &&
+        !support.on &&
+        !await db.isAccepted(senderHaloId) &&
+        !await db.isVouched(senderHaloId) &&
+        await db.turnedAway(senderHaloId)) {
+      dlog('stranger: turned away at their two, dropped');
+      return RouteTo.dropped;
+    }
     // badge rides real chat rows only. present = set, absent = clear so
     // turning it off propagates. control frames and preview patches never
     // get here with a fresh row, so they can't wipe it.

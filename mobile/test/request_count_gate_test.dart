@@ -2,7 +2,8 @@
 // the receiver's gate holds a stranger to two however their app is made:
 // a sender that skips its own lock and sends five shows two. rows gone from
 // here, deleted, unsent or burned, give no slot back, a decline or a deleted
-// chat neither; an accept lets the next one in. the arrival and its counts
+// chat neither: what they send after is dropped, kept nowhere. an accept
+// lets the next one in. the arrival and its counts
 // on the host's sqlite, the app's own rows
 import 'dart:io';
 
@@ -106,6 +107,22 @@ class _World {
       m['msg_uid'] as String,
   ];
 
+  // every row of every table, to show a dropped one left nothing. but the
+  // marks every cipher gets as it is read, before it is opened, which
+  // name no one and go by their time
+  Future<String> dump() async {
+    final d = await db.open();
+    final out = StringBuffer();
+    for (final t in await d.rawQuery(
+      "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
+    )) {
+      final name = t['name'] as String;
+      if (name == 'seen_msgs') continue;
+      out.writeln('$name: ${await d.rawQuery('SELECT * FROM "$name"')}');
+    }
+    return out.toString();
+  }
+
   Future<int> held() async => (await (await db.open()).query(
     'held_onion',
     where: 'peer_id = ?',
@@ -191,17 +208,51 @@ void main() {
     expect(await w.shown(), ['t2']);
   });
 
-  test('a decline or a deleted request gives no slot back', () async {
+  for (final turn in ['declined', 'deleted']) {
+    for (final c in [HaloContainer.everyday, HaloContainer.decoy]) {
+      test(
+        '${c == HaloContainer.decoy ? 'decoy' : 'everyday'}, a request $turn at the cap: what they send after is '
+        'dropped, kept nowhere, told to no one',
+        () async {
+          final w = await world(c);
+          if (w == null) return;
+          await w.batch(['t1', 't2']);
+          if (turn == 'declined') {
+            await w.db.declineRequest(_s);
+          } else {
+            await w.db.deleteConversation(_s);
+          }
+          final before = await w.dump();
+          final sent = w.io.sent.length;
+          final rang = w.io.shown.length;
+          await w.text('t3');
+          await w.batch(['t4', 't5']);
+          expect(await w.dump(), before);
+          expect(w.io.sent, hasLength(sent));
+          expect(w.io.shown, hasLength(rang));
+          expect(await w.held(), 0);
+          expect(await w.db.requestsFrom(_s), 2);
+        },
+      );
+    }
+  }
+
+  test('a request deleted with two held: the held go with it', () async {
     final w = await world();
     if (w == null) return;
-    await w.batch(['t1', 't2']);
-    await w.db.declineRequest(_s);
-    await w.text('t3');
-    expect(await w.shown(), isEmpty);
-    await w.db.deleteConversation(_s);
-    await w.text('t4');
-    expect(await w.shown(), isEmpty);
+    await w.batch(['t1', 't2', 't3', 't4']);
     expect(await w.held(), 2);
+    await w.db.deleteConversation(_s);
+    expect(await w.held(), 0);
+  });
+
+  test('under the cap, a declined one still asks again', () async {
+    final w = await world();
+    if (w == null) return;
+    await w.text('t1');
+    await w.db.declineRequest(_s);
+    await w.text('t2');
+    expect(await w.shown(), ['t2']);
   });
 
   test('the decoy holds them the same way, on its own count', () async {

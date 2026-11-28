@@ -378,6 +378,39 @@ void main() {
     expect(await rowOf(db, _stranger), isNull);
   });
 
+  test('an accepted row keeps no stranger count: an upgrade clears one an '
+      'older app left, and a delete never parks one', () async {
+    if (skip()) return;
+    final db = await make();
+    await takeTwo(db);
+    for (final u in ['i1', 'i2']) {
+      await db.deleteMessage(u);
+    }
+    // accepted by an app that kept no count
+    final raw = await db.open();
+    await raw.update('contacts', {
+      'accepted': 1,
+    }, where: "halo_id = '$_stranger'");
+    await requestCountColumns(raw);
+    expect(await recvCol(db, _stranger), 0);
+    await raw.update('contacts', {
+      'req_recv': 2,
+    }, where: "halo_id = '$_stranger'");
+    await db.deleteConversation(_stranger);
+    expect(await recvCol(db, _stranger), 0);
+    expect(await db.takeRequestSlot(_stranger, cap: 2), isTrue);
+  });
+
+  test('ours stops counting at five', () async {
+    if (skip()) return;
+    final db = await make();
+    for (var i = 0; i < 9; i++) {
+      await db.saveMessage(_them, 'out', 'hi $i', msgUid: 'o$i');
+    }
+    expect(await sentCol(db, _them), 5);
+    expect(await db.countMessagesTo(_them), 9, reason: 'the rows still count');
+  });
+
   test('the decoy keeps its own counts', () async {
     if (skip()) return;
     final everyday = await make();

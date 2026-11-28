@@ -562,6 +562,8 @@ class _Mem implements HaloDb {
   @override
   Future<void> giveRequestSlot(String peerId, {String? uid}) async {}
   @override
+  Future<bool> turnedAway(String peerId) async => false;
+  @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async =>
       _hit('shieldFor', haloId, null);
   @override

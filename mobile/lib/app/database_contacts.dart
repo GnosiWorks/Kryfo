@@ -466,6 +466,14 @@ mixin _ContactRows {
     String? atmo;
     final files = await d.transaction((t) async {
       atmo = await _atmosphereOf(t, haloId);
+      final was = await t.query(
+        'contacts',
+        columns: ['accepted'],
+        where: 'halo_id = ?',
+        whereArgs: [haloId],
+        limit: 1,
+      );
+      final taken = was.isNotEmpty && was.first['accepted'] == 1;
       final rows = await t.query(
         'messages',
         columns: [..._kFileCols, ..._kUnreadCols, ..._kGoneCols],
@@ -496,7 +504,8 @@ mixin _ContactRows {
           'archived': 1,
           'unread': 0,
           // the counts stay both ways: a deleted request gives no slot
-          // back, only an accept or an add does
+          // back, only an accept or an add does. a contact's row has none
+          if (taken) 'req_recv': 0,
           'nickname': null,
           'handle': null,
           'note': null,
@@ -514,6 +523,10 @@ mixin _ContactRows {
       await t.delete('shield', where: 'halo_id = ?', whereArgs: [haloId]);
       await t.delete('notif_tags', where: 'chat = ?', whereArgs: [haloId]);
       await t.delete('notif_rings', where: 'chat = ?', whereArgs: [haloId]);
+      // a request's held ones go with it, as a decline takes them
+      if (!taken) {
+        await t.delete('held_onion', where: 'peer_id = ?', whereArgs: [haloId]);
+      }
       // nothing queued for the old chat goes after it. a take-back still
       // goes, it only withdraws
       await _dropQueuedTo(t, haloId);
@@ -801,6 +814,23 @@ mixin _ContactRows {
     });
   }
 
+  // a stranger turned away at their two: declined or deleted (parked), not
+  // taken in, the two spent. what they send now is dropped and kept
+  // nowhere, until an accept or an add
+  Future<bool> turnedAway(String peerId) async {
+    final db = await open();
+    final row = await db.query(
+      'contacts',
+      columns: ['accepted', 'archived'],
+      where: 'halo_id = ?',
+      whereArgs: [peerId],
+      limit: 1,
+    );
+    if (row.isEmpty || row.first['accepted'] == 1) return false;
+    if (row.first['archived'] != 1) return false;
+    return await _requestCount(db, peerId, 'in') >= 2;
+  }
+
   // the slot of one whose save failed, back: it never became a message.
   // only while they are still not taken in, never below the rows there are,
   // and never when its row [uid] landed before the throw. a failure here,
@@ -1048,10 +1078,10 @@ mixin _ContactRows {
       await t.delete('first_kept', where: 'peer = ?', whereArgs: [haloId]);
       await _dropFilesComingFrom(t, haloId);
       // park, don't delete: the row carries the xpub the relay subscription
-      // is built from. if they write again, unparkIfArchived surfaces them as
-      // a new request. turned away is not blocked, but their count stays:
-      // only an accept or an add gives slots back. a wallpaper set for the
-      // request goes with it
+      // is built from. if they write again below their two, unparkIfArchived
+      // surfaces them as a new request. at their two they are turned away:
+      // what they send is dropped (turnedAway) until an accept or an add. a
+      // wallpaper set for the request goes with it
       await t.update(
         'contacts',
         {
@@ -1581,8 +1611,14 @@ Future<void> noteRequestRow(
           direction == 'out' &&
           row.first['back_paired'] != 1 &&
           await _rowCount(t, peerId, 'in') == 0;
-      // the row's count and this one, or the rows there are with it
-      final sent = open ? max(kept + 1, await _rowCount(t, peerId, 'out')) : 0;
+      // the row's count and this one, or the rows there are with it, to
+      // a few past what any lock reads
+      final sent = open
+          ? min(
+              max(kept + 1, await _rowCount(t, peerId, 'out')),
+              kRequestSentMost,
+            )
+          : 0;
       if (sent == kept) return;
       await t.update(
         'contacts',
@@ -1596,6 +1632,10 @@ Future<void> noteRequestRow(
     dlog('request count: not kept (${e.runtimeType})');
   }
 }
+
+/// the most of ours a row counts: past every lock (two, the dev chat's
+/// five), so it never says how many went
+const kRequestSentMost = 5;
 
 /// what a removal leaves of a stranger who asked: a parked row with no
 /// key, seen nowhere, that keeps their count until an accept or an add.

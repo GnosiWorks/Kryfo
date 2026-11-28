@@ -57,6 +57,8 @@ class DevTestDb implements HaloDb {
       cap == null || await countMessagesFrom(peerId) < cap;
   @override
   Future<void> giveRequestSlot(String peerId, {String? uid}) async {}
+  @override
+  Future<bool> turnedAway(String peerId) async => false;
   // nobody verified under another key: nothing is held
   @override
   Future<bool> keyHeld(String haloId) async => false;

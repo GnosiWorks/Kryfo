@@ -2271,10 +2271,12 @@ Future<void> requestCountColumns(DatabaseExecutor db) async {
       "m.direction = 'in')";
   await db.execute('UPDATE contacts SET req_sent = 0 WHERE $heard');
   await db.execute(
-    'UPDATE contacts SET req_sent = MAX(req_sent, (SELECT COUNT(*) FROM '
-    'messages m WHERE m.peer_id = contacts.halo_id AND m.group_id IS NULL '
-    "AND m.direction = 'out')) WHERE NOT ($heard)",
+    'UPDATE contacts SET req_sent = MIN($kRequestSentMost, MAX(req_sent, '
+    '(SELECT COUNT(*) FROM messages m WHERE m.peer_id = contacts.halo_id '
+    "AND m.group_id IS NULL AND m.direction = 'out'))) WHERE NOT ($heard)",
   );
+  // taken in by an app that kept no count: none left on the row
+  await db.execute('UPDATE contacts SET req_recv = 0 WHERE accepted = 1');
   await db.execute(
     'UPDATE contacts SET req_recv = MAX(req_recv, (SELECT COUNT(*) FROM '
     'messages m WHERE m.peer_id = contacts.halo_id AND m.group_id IS NULL '
