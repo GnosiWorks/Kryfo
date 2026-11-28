@@ -2,7 +2,6 @@
 // on fast a first contact goes straight, as messages do (engine
 // laneKeepsTor): the add sheet's line must not say it waits for tor
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/widgets/tor_wait_line.dart';
 
 void main() {
