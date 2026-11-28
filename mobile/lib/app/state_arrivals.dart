@@ -271,9 +271,16 @@ extension AppStateArrivals on AppState {
         reached: reached,
       );
       if (AppState._shown(to)) _typingAnswered(senderHaloId, env);
-      // linked devices: what reached this phone alone goes on to my devices
-      if (linkedDevicesOn && !fromDevice && !fromBackPair) {
-        await _ownPassOn(senderHaloId, env, wire, to);
+      // linked devices: what reached this phone alone goes on to my devices,
+      // a contact's linked computer's too: it may hold no list of mine yet
+      if (linkedDevicesOn && !fromBackPair) {
+        await _ownPassOn(
+          senderHaloId,
+          env,
+          wire,
+          to,
+          fromTheirDevice: fromDevice,
+        );
       }
       // a v4 first contact keeps no onion until they answer: their first
       // frame on the session gives it, and a held one is never replaced

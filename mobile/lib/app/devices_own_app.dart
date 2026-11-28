@@ -1209,8 +1209,9 @@ extension AppStateOwn on AppState {
     String sender,
     UnwrappedMessage env,
     String wire,
-    RouteTo to,
-  ) async {
+    RouteTo to, {
+    bool fromTheirDevice = false,
+  }) async {
     final own = _ownSync;
     if (own == null || !linkedDevicesOn || linkedRole) return;
     if (to != RouteTo.everyday) return;
@@ -1220,6 +1221,15 @@ extension AppStateOwn on AppState {
     if (env.typing || env.pqRestart != null || env.photo != null) return;
     if (env.need != null || env.intro != null) return;
     if (deviceWordsOnly(wire)) return;
+    // their computer's receipt alone: a tick, no message to miss
+    if (fromTheirDevice &&
+        env.deliveredUid != null &&
+        env.msgUid == null &&
+        env.reaction == null &&
+        env.edit == null &&
+        env.unsend == null) {
+      return;
+    }
     final plain = withoutDeviceWords(wire);
     if (await live.isBlocked(sender)) return;
     // a request stays on the phone until it is accepted there, unless it
@@ -1236,7 +1246,9 @@ extension AppStateOwn on AppState {
     try {
       if ((await own.others(identOfPeer(sender))).isEmpty) return;
       if (!await _ownChatShared(chat)) return;
-      if (await _reachesMyDevices(sender)) return;
+      // their computer fans out on the list it holds, which my phone cannot
+      // see: what it sent here always goes on, my devices drop a second one
+      if (!fromTheirDevice && await _reachesMyDevices(sender)) return;
       if (hold) {
         await _ownHold(chat, sender, plain);
         return;

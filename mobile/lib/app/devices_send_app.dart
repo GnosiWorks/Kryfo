@@ -165,21 +165,71 @@ Future<({DevMe me, DevContact c})?> _devWhoOf(
   );
 }
 
+// the phone's seal with linked devices on: the burst's copy of the phone,
+// or today's seal when no burst went
+Future<String> _phoneSeal(
+  int ident,
+  SignalSession ss,
+  String peer,
+  String framed,
+  Future<String> Function(String frame, int? size) seal,
+) async {
+  final d = await _deviceSeal(ident, ss, peer, framed, (
+    measure: (f) => ss.sealSize(peer, f),
+    seal: seal,
+  ));
+  final phone = d.phone;
+  if (phone != null) return phone;
+  final cipher = await seal(framed, null);
+  // no burst carried my own copy: it goes alone, once the seal went
+  if (d.owed) await _ownCopyAlone(ident, peer, framed);
+  return cipher;
+}
+
+// my own copy of what the phone sealed without a burst (a contact with no
+// identity key, one the engine does not hold, a device step that failed),
+// as a burst would carry it: the same uid, so a device files it once
+Future<void> _ownCopyAlone(int ident, String peer, String framed) async {
+  final own = _ownSync;
+  if (own == null || linkedRole) return;
+  try {
+    if (!_ownSends || ownCopyOf(ident, peer, framed) == null) return;
+    final chat = (id: peer, group: false);
+    if (!await _ownChatShared(chat)) return;
+    await own.copy(ident, chat, framed);
+  } catch (e) {
+    dlog('own: a copy of mine not sent (${e.runtimeType})');
+  }
+}
+
+/// the phone's seal with linked devices on, as signalSeal runs it
+@visibleForTesting
+Future<String> phoneSealForTest(
+  int ident,
+  SignalSession ss,
+  String peer,
+  String framed,
+  Future<String> Function(String frame, int? size) seal,
+) => _phoneSeal(ident, ss, peer, framed, seal);
+
 // signalSeal's fan-out: every copy of [framed] to [peer] and to my own
 // devices, the phone's copy sealed by [phone] and handed back. null when
-// the phone alone takes it: today's seal then, byte for byte
-Future<String?> _deviceSeal(
+// the phone alone takes it: today's seal then, byte for byte, and owed
+// when my own copy did not go with it
+Future<({String? phone, bool owed})> _deviceSeal(
   int ident,
   SignalSession ss,
   String peer,
   String framed,
   DevPhone phone,
 ) async {
-  if (!linkedDevicesOn || isDevId(peer)) return null;
+  const none = (phone: null, owed: false);
+  if (!linkedDevicesOn || isDevId(peer)) return none;
   // a hidden chat's go from the open vault's side, never while it is shut
   final home = _devHomeDb(peer);
   final send = home == null ? null : _devSendFor(peer);
-  if (send == null) return null;
+  if (send == null) return none;
+  final everyday = identical(home, live);
   // anything of the devices' that fails before the phone's copy is sealed
   // leaves that copy to today's seal: a device never stops the chat. what
   // the phone's own seal throws (a key held, an answer awaited) is the
@@ -187,12 +237,12 @@ Future<String?> _deviceSeal(
   var sealing = false;
   try {
     final who = await _devWhoOf(ident, peer, ss, on: home);
-    if (who == null) return null;
+    if (who == null) return (phone: null, owed: everyday);
     // my own devices get a copy only of a chat they share (devices_own_app)
     var own = false;
     try {
       own =
-          identical(home, live) &&
+          everyday &&
           _ownSends &&
           await _ownChatShared((id: peer, group: false));
     } catch (e) {
@@ -211,11 +261,11 @@ Future<String?> _deviceSeal(
         },
       ),
     );
-    return b?.phone;
+    return (phone: b?.phone, owed: b == null && everyday);
   } catch (e) {
     if (sealing) rethrow;
     dlog('devices: no copies for devices (${e.runtimeType})');
-    return null;
+    return (phone: null, owed: everyday);
   }
 }
 

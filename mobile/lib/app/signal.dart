@@ -149,11 +149,10 @@ Future<({int ident, String cipher})> signalSeal(
   // linked devices: a copy to every device, the phone's back here. a typing
   // frame is the phone's alone
   if (linkedDevicesOn && !onlySettled) {
-    final phone = await _deviceSeal(ident, ss, peerId, framed, (
-      measure: (f) => ss.sealSize(peerId, f),
-      seal: seal,
-    ));
-    if (phone != null) return (ident: ident, cipher: phone);
+    return (
+      ident: ident,
+      cipher: await _phoneSeal(ident, ss, peerId, framed, seal),
+    );
   }
   return (ident: ident, cipher: await seal(framed, null));
 }
