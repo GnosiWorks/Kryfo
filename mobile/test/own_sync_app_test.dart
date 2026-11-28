@@ -879,6 +879,97 @@ void main() {
     );
   }, skip: skip);
 
+  group('a frame a contact\'s linked computer sent my phone alone', () {
+    Future<void> fromTheirDevice(String uid, String m) async {
+      final recv = _Recv();
+      deviceReceiveForTest(recv);
+      try {
+        recv.copies['c-$uid'] = (
+          peer: 'bob',
+          frame: _f({'u': uid, 'm': m, 'w': 1}),
+        );
+        await app.receiveRelay([(peer: '$_x/2/1', cipher: 'c-$uid')]);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      } finally {
+        deviceReceiveForTest(null);
+      }
+    }
+
+    Future<Object?> bobKey() async =>
+        (await s.query('contacts', where: "halo_id = 'bob'")).single['ikey'];
+
+    test('goes on to my devices while my list is still on its way to them, '
+        'as one from their phone does', () async {
+      phonePqForTest = (_) async => true;
+      await s.insert('dev_pushes', {
+        'ident': 0,
+        'peer': await bobKey(),
+        'version': 9,
+        'kind': 'add',
+        'due_at': 0,
+      });
+      await fromTheirDevice('u-bd1', 'from his desk');
+      expect((await rows('u-bd1')).single['plaintext'], 'from his desk');
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+      expect(
+        jsonDecode(told.forwards.single.$2.substring(7))['m'],
+        'from his desk',
+      );
+    }, skip: skip);
+
+    test('goes on while a device of theirs has not taken my list, though '
+        'their phone has', () async {
+      phonePqForTest = (_) async => true;
+      await s.insert('dev_out', {
+        'uid': 'dl:9',
+        'ident': 0,
+        'peer': await bobKey(),
+        'device': 2,
+        'at': 1,
+      });
+      await fromTheirDevice('u-bd2', 'list not with my desk');
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+    }, skip: skip);
+
+    test('does not go on once every device of theirs holds my list', () async {
+      phonePqForTest = (_) async => true;
+      // my own devices' copies and a contact's message copies are no list
+      await s.insert('dev_out', {
+        'uid': 'u-other',
+        'ident': 0,
+        'peer': await bobKey(),
+        'device': 2,
+        'at': 1,
+      });
+      await fromTheirDevice('u-bd3', 'he reaches it');
+      expect((await rows('u-bd3')), hasLength(1));
+      expect(told.forwards, isEmpty);
+    }, skip: skip);
+  });
+
+  test('a linked computer files a contact\'s message once, whether its own '
+      'copy or my phone\'s pass-on comes first', () async {
+    linkedRoleForTest = true;
+    final recv = _Recv();
+    deviceReceiveForTest(recv);
+    try {
+      final a = _f({'u': 'u-dup1', 'm': 'direct first', 'w': 1});
+      recv.copies['d-a'] = (peer: 'bob', frame: a);
+      await app.receiveRelay([(peer: '$_x/1/4', cipher: 'd-a')]);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await ownApplyForTest.forward(0, 'bob', a, 5);
+      expect(await rows('u-dup1'), hasLength(1));
+      final b = _f({'u': 'u-dup2', 'm': 'pass-on first', 'w': 2});
+      await ownApplyForTest.forward(0, 'bob', b, 5);
+      recv.copies['d-b'] = (peer: 'bob', frame: b);
+      await app.receiveRelay([(peer: '$_x/1/4', cipher: 'd-b')]);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(await rows('u-dup2'), hasLength(1));
+    } finally {
+      deviceReceiveForTest(null);
+    }
+  }, skip: skip);
+
   test('a linked device takes no contact device\'s copy of a chat with '
       'screenshots blocked', () async {
     linkedRoleForTest = true;
