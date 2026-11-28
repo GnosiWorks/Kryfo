@@ -1221,6 +1221,15 @@ extension AppStateOwn on AppState {
     if (env.typing || env.pqRestart != null || env.photo != null) return;
     if (env.need != null || env.intro != null) return;
     if (deviceWordsOnly(wire)) return;
+    // their computer's receipt alone: a tick, no message to miss
+    if (fromTheirDevice &&
+        env.deliveredUid != null &&
+        env.msgUid == null &&
+        env.reaction == null &&
+        env.edit == null &&
+        env.unsend == null) {
+      return;
+    }
     final plain = withoutDeviceWords(wire);
     if (await live.isBlocked(sender)) return;
     // a request stays on the phone until it is accepted there, unless it
