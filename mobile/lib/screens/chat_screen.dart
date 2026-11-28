@@ -1888,23 +1888,18 @@ class _ChatScreenState extends State<ChatScreen>
             if (mounted) setState(() => _hiKnown = true);
           });
     }
+    // the load reads the thread as it is now: only a bump after this one
+    // reads it again, or every open read it twice
+    _lastRev = appState.chatRevOf(widget.peerHaloId);
+    // read once more against the app as it is now: what failed while the
+    // chat was shut is tried, and what changed while it loaded is shown
+    _loadMessages().then((_) => _onAppStateChanged());
+    // the rest waits for the thread: the database answers one read at a
+    // time, and the rows are what the open is waiting for
+    _afterThread(_readAround);
     _reconcileSending();
     // received notes play at this identity's speed
     unawaited(VoiceSpeed.use(session.container));
-    appState.loadChatBurn(widget.peerHaloId).then((p) {
-      if (mounted) {
-        setState(() {
-          _ghost = p.$1;
-          _burnSeconds = _viaPhone && !kAnswerBurns.contains(p.$2)
-              ? kAnswerBurns.first
-              : p.$2;
-          _ghostKnown = true;
-        });
-      }
-    });
-    appState.loadChatDisguise(widget.peerHaloId).then((d) {
-      if (mounted) setState(() => _disguise = d);
-    });
     // held before the first frame, from what the list knows, so the push
     // never draws the chat uncovered; the read below settles it
     if (!_isDev &&
@@ -1914,9 +1909,6 @@ class _ChatScreenState extends State<ChatScreen>
       _shots = const ChatShots(on: true, can: 1, known: true);
       _shotsHold.want(true, now: true);
     }
-    _loadShots();
-    unawaited(_loadHealLines());
-    unawaited(_loadPqLine());
     appState.addListener(_onAppStateChanged);
     mediaSendsTick.addListener(_mediaSendsMoved);
     fileWaits.addListener(_waitsMoved);
@@ -1935,7 +1927,7 @@ class _ChatScreenState extends State<ChatScreen>
     _msgCtrl.text = composerWith(kept?.text ?? '', widget.initialText);
     _draftReply = kept?.replyTo;
     // after a stopped process the draft is only in its row
-    if (kept == null) unawaited(_readDraft(rows));
+    if (kept == null) _afterThread(() => unawaited(_readDraft(rows)));
     // kept on every keystroke, so it survives leaving the chat and the app
     _msgCtrl.addListener(_keepDraft);
     // what is typed from here on may tell them, words put back never do
@@ -1953,14 +1945,50 @@ class _ChatScreenState extends State<ChatScreen>
         });
       }
     });
+    _loadWall();
+    // a new default under appearance shows here at once
+    wallpaperRevision.addListener(_loadWall);
+    _scrollCtrl.addListener(_onScrollPage);
+    _scrollCtrl.addListener(_onScroll);
+    _scrollCtrl.addListener(_updateSticky);
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (mounted) _suppressSticky = false;
+    });
+    _burn = _timers.until(_burnWait, _burnTick);
+    // back in view: what shows now has been read
+    _reads.keepTime(_timers);
+    _scrollCtrl.addListener(_reads.look);
+    _scrollCtrl.addListener(_lookEarlier);
+    _timers.every(const Duration(seconds: 30), _autoRetryTick);
+    _timers.every(const Duration(seconds: 1), () {
+      if (mounted) _checkInbox();
+    });
+  }
+
+  // what the chat reads once its thread is in
+  void _readAround() {
+    appState.loadChatBurn(widget.peerHaloId).then((p) {
+      if (mounted) {
+        setState(() {
+          _ghost = p.$1;
+          _burnSeconds = _viaPhone && !kAnswerBurns.contains(p.$2)
+              ? kAnswerBurns.first
+              : p.$2;
+          _ghostKnown = true;
+        });
+      }
+    });
+    appState.loadChatDisguise(widget.peerHaloId).then((d) {
+      if (mounted) setState(() => _disguise = d);
+    });
+    _loadShots();
+    unawaited(_loadHealLines());
+    unawaited(_loadPqLine());
     // no one vouches for him and the shield never reads him
     if (!_isDev) {
       _loadVouches();
       _loadShield();
     }
-    _loadWall();
-    // a new default under appearance shows here at once
-    wallpaperRevision.addListener(_loadWall);
     peerXPubOf(widget.peerHaloId).then((v) {
       // only adopt the session value if we don't already have the widget key;
       // never clobber a good key with a null the store hasn't filled yet.
@@ -1971,7 +1999,6 @@ class _ChatScreenState extends State<ChatScreen>
     session.isBackPaired(widget.peerHaloId).then((v) {
       if (mounted) setState(() => _backPaired = v);
     });
-    _scrollCtrl.addListener(_onScrollPage);
     final blockedRead = session.isBlocked(widget.peerHaloId).then((v) {
       if (mounted) setState(() => _blocked = v);
     });
@@ -2016,26 +2043,14 @@ class _ChatScreenState extends State<ChatScreen>
           if (onDesktop) _takeHandedIn();
           _takeSharedIn();
         });
-    _scrollCtrl.addListener(_onScroll);
-    _scrollCtrl.addListener(_updateSticky);
-    Future.delayed(const Duration(milliseconds: 1200), () {
-      if (mounted) _suppressSticky = false;
-    });
-    // the load reads the thread as it is now: only a bump after this one
-    // reads it again, or every open read it twice
-    _lastRev = appState.chatRevOf(widget.peerHaloId);
-    // read once more against the app as it is now: what failed while the
-    // chat was shut is tried, and what changed while it loaded is shown
-    _loadMessages().then((_) => _onAppStateChanged());
-    _burn = _timers.until(_burnWait, _burnTick);
-    // back in view: what shows now has been read
-    _reads.keepTime(_timers);
-    _scrollCtrl.addListener(_reads.look);
-    _scrollCtrl.addListener(_lookEarlier);
-    _timers.every(const Duration(seconds: 30), _autoRetryTick);
-    _timers.every(const Duration(seconds: 1), () {
-      if (mounted) _checkInbox();
-    });
+  }
+
+  // the thread's first page is read: what waited on it goes
+  final _threadIn = Completer<void>();
+  void _afterThread(void Function() f) =>
+      _threadIn.future.then((_) => mounted ? f() : null);
+  void _threadRead() {
+    if (!_threadIn.isCompleted) _threadIn.complete();
   }
 
   @override
@@ -4037,6 +4052,7 @@ class _ChatScreenState extends State<ChatScreen>
       _loading = false;
       // a read that failed shows nothing to wait for
       _reveal.skip();
+      _threadRead();
       if (_reloadPending && mounted) {
         _reloadPending = false;
         _loadMessages();
@@ -4052,16 +4068,19 @@ class _ChatScreenState extends State<ChatScreen>
       _devChat = await session.devChat.load();
       _syncDev();
     }
-    // a reload rebuilds the whole page for each: only what changed does
-    session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted && v != _backPaired) setState(() => _backPaired = v);
-    });
-    session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted && v != _blocked) setState(() => _blocked = v);
-    });
-    session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted && v != _muted) setState(() => _muted = v);
-    });
+    // a reload rebuilds the whole page for each: only what changed does.
+    // the first load leaves them to _readAround
+    if (_loaded) {
+      session.isBackPaired(widget.peerHaloId).then((v) {
+        if (mounted && v != _backPaired) setState(() => _backPaired = v);
+      });
+      session.isBlocked(widget.peerHaloId).then((v) {
+        if (mounted && v != _blocked) setState(() => _blocked = v);
+      });
+      session.isMuted(widget.peerHaloId).then((v) {
+        if (mounted && v != _muted) setState(() => _muted = v);
+      });
+    }
     // a reload keeps the pages already scrolled in: a receipt, a reaction
     // or an edit must not drop what is being read. a jump to a far message
     // starts a little above it
@@ -4104,6 +4123,7 @@ class _ChatScreenState extends State<ChatScreen>
       rows = List.of(
         await session.messagesPage(widget.peerHaloId, limit: _pageSize + 1),
       );
+      _threadRead();
       _hasMore = rows.length > _pageSize;
       if (_hasMore) rows.removeAt(0);
     }

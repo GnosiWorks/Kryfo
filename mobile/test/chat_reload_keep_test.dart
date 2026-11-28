@@ -57,6 +57,8 @@ class _Db extends DevTestDb {
   int olderPages = 0;
   // reads of the newest page, as a chat opens
   int newestPages = 0;
+  // the reads asked for, in order
+  final asked = <String>[];
   // reads of every row held (a full reload), and how many each brought
   int fullReads = 0;
   int lastFull = 0;
@@ -96,7 +98,11 @@ class _Db extends DevTestDb {
   @override
   Future<bool> isBlocked(String haloId) async => _flag(haloId, 'blocked');
   @override
-  Future<bool> isMuted(String haloId) async => _flag(haloId, 'muted');
+  Future<bool> isMuted(String haloId) async {
+    asked.add('muted');
+    return _flag(haloId, 'muted');
+  }
+
   @override
   Future<bool> isVerified(String haloId) async => _flag(haloId, 'verified');
   @override
@@ -115,10 +121,17 @@ class _Db extends DevTestDb {
   Future<int> countMessagesFrom(String peerId, {bool inGroups = false}) async =>
       _thread(peerId).where((r) => r['direction'] == 'in').length;
   @override
-  Future<int> countMessagesTo(String peerId) async =>
-      _thread(peerId).where((r) => r['direction'] == 'out').length;
+  Future<int> countMessagesTo(String peerId) async {
+    asked.add('count');
+    return _thread(peerId).where((r) => r['direction'] == 'out').length;
+  }
+
   @override
-  Future<List<Map<String, Object?>>> vouchesFor(String haloId) async => [];
+  Future<List<Map<String, Object?>>> vouchesFor(String haloId) async {
+    asked.add('vouches');
+    return [];
+  }
+
   @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async => null;
   @override
@@ -137,6 +150,7 @@ class _Db extends DevTestDb {
   }) async {
     if (beforeRowid != null) olderPages++;
     if (beforeRowid == null) newestPages++;
+    asked.add('page');
     final all = [
       for (final r in _thread(peerId))
         if (beforeRowid == null || (r['id'] as int) < beforeRowid) r,
@@ -470,6 +484,16 @@ void main() {
     expect(seen('note 399'), isTrue);
     await arrive(t, 1);
     expect(seen('new 1'), isTrue);
+    await devClose(t);
+  });
+
+  testWidgets('a chat opening reads its thread before the rest', (t) async {
+    lockState.openForTest();
+    await devOpen(t, chat());
+    await settle(t);
+    // the database answers one read at a time: the rows are asked first
+    expect(db.asked.first, 'page');
+    expect(db.asked, containsAll(['muted', 'count', 'vouches']));
     await devClose(t);
   });
 
