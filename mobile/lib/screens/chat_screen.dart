@@ -78,6 +78,7 @@ import '../widgets/confirm_sheet.dart';
 import '../widgets/hidden_mark.dart';
 import '../widgets/pins.dart';
 import '../widgets/row_anchor.dart';
+import '../widgets/row_gate.dart';
 import '../widgets/video_bubble.dart';
 import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
@@ -881,6 +882,8 @@ class _ChatScreenState extends State<ChatScreen>
   int _lastBurnSec = 0;
   final _scrollCtrl = HoldScrollController();
   static const _pageSize = 60;
+  // the first rows come in over a few frames as the chat opens
+  final _reveal = RowReveal();
   bool _hasMore = false;
   bool _loadingOlder = false;
 
@@ -4022,6 +4025,8 @@ class _ChatScreenState extends State<ChatScreen>
       await _loadMessagesInner();
     } finally {
       _loading = false;
+      // a read that failed shows nothing to wait for
+      _reveal.skip();
       if (_reloadPending && mounted) {
         _reloadPending = false;
         _loadMessages();
@@ -4248,6 +4253,16 @@ class _ChatScreenState extends State<ChatScreen>
     unawaited(_refreshPinCount());
     // someone reading back stays where they are
     final snap = !_loaded || _atNewest;
+    // opened at the newest: its rows come in a few a frame
+    if (!_loaded &&
+        loaded.isNotEmpty &&
+        keepFrom == null &&
+        widget.jumpToUid == null &&
+        !_searching) {
+      _reveal.start();
+    } else {
+      _reveal.skip();
+    }
     setState(() {
       final before = List<_Msg>.of(_messages);
       final wasLoaded = _loaded;
@@ -7322,6 +7337,7 @@ class _ChatScreenState extends State<ChatScreen>
   @override
   void dispose() {
     _rowTicks.dispose();
+    _reveal.dispose();
     formatCache.removeListener(_formatsIn);
     lockState.removeListener(_formatsAgain);
     // a sound of this chat stops with it
@@ -8849,14 +8865,21 @@ class _ChatScreenState extends State<ChatScreen>
                                               key: ValueKey(id),
                                             );
                                           }
-                                          return RowAnchor(
+                                          return RowGate(
                                             key: ValueKey(id),
-                                            anchors: _anchors,
-                                            id: id,
-                                            child: ListenableBuilder(
-                                              listenable: _rowTicks.of(id),
-                                              builder: (c, _) =>
-                                                  _rowSafe(c, i, searchActive),
+                                            reveal: _reveal,
+                                            index: i,
+                                            builder: (_) => RowAnchor(
+                                              anchors: _anchors,
+                                              id: id,
+                                              child: ListenableBuilder(
+                                                listenable: _rowTicks.of(id),
+                                                builder: (c, _) => _rowSafe(
+                                                  c,
+                                                  i,
+                                                  searchActive,
+                                                ),
+                                              ),
                                             ),
                                           );
                                         } catch (e) {
