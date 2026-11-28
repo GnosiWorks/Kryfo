@@ -33,6 +33,10 @@ extension AppStateProfile on AppState {
     notifyListeners();
   }
 
+  /// the @name 1:1 frames say is mine: none in a quiet session, nor while
+  /// it points at another phone's invite
+  String? get myHandleHint => handleForeign ? null : myHandle;
+
   bool get handleListed => !sessionQuiet && _handleListed;
   String get handleName => sessionQuiet ? '' : _handleName;
 

@@ -92,6 +92,7 @@
   "appPhoto": "Ảnh",
   "appNewRequest": "Yêu cầu mới",
   "appSomeoneYouHaveNot": "Một người mà bạn chưa thêm đã nhắn tin cho bạn",
+  "appRequestFrom": "{name} đã nhắn tin cho bạn",
   "appSettingUpYourKeys": "Đang thiết lập khóa của bạn",
   "appOpeningYourChats": "Đang mở các cuộc trò chuyện",
   "appStartingTor": "Đang khởi động Tor",

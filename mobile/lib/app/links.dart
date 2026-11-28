@@ -1125,6 +1125,33 @@ Future<String> _registryGet(String url) {
   return sessionQuiet ? engine.decoyTorGetJson(url) : engine.torGetJson(url);
 }
 
+/// a stranger's @name hint: one exact read of it, the one adding by @name
+/// makes, over the same lane. what it gave, typed. the caller checks
+/// registryReady and the session first, and binds the invite to the key
+Future<RegistryAnswer> requestRegistryRead(String hint) => readHandle(
+  hint,
+  _registryGet,
+  idOf: nameIdOfForTest ?? engine.idFromEdPub,
+  v4FaceOf: v4FaceOfLink,
+);
+
+/// the x key (hex) an add of [invite] binds to, as the add reads it: the
+/// card's identity on a v2 or v3 link, the xpub on a v1, the invite's
+/// identity on a v4. null when none reads
+String? inviteXOf(String invite) {
+  final p = linkPartsOf(invite);
+  if (p == null) return null;
+  final bundle = p['bundle'];
+  final xpub = p['xpub'];
+  final k = bundle != null
+      ? _bundleIdentity(bundle)
+      : xpub == null
+      ? null
+      : _xIdentity(xpub.toLowerCase());
+  if (k == null || k.length != 33 || k[0] != 0x05) return null;
+  return _keyHex(k);
+}
+
 /// find by @name: one exact lookup of [name]. the caller checks
 /// registryReady first
 Future<({PublicHandle? who, PeopleError error})> lookupNameExact(String name) =>

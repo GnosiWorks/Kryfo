@@ -18,7 +18,9 @@ while getopts "e:r:n:j:o:" o; do
   esac
 done
 export PATH=$HOME/go1.26.9/bin:/usr/bin:/bin GOTOOLCHAIN=local LT_CACHE=${LT_CACHE:-/tmp/lt-cache}
-# KRYFO_LOCK: a wrapper the builds and tests run under, if any
+# KRYFO_LOCK: a wrapper the builds and tests run under, if any. the hour
+# wants the box to itself: our relays have a box each, and another suite
+# beside the stand-in relays on one disk holds their saves for seconds
 lock="${KRYFO_LOCK:-}"
 [ -n "$lock" ] && [ -x "$lock" ] || lock=""
 mkdir -p "$out"
@@ -51,7 +53,7 @@ for n in ${sizes//,/ }; do
   echo "== $n contacts"
   ( cd "$etree/engine" && ulimit -n 65536 2>/dev/null; ${lock:+$lock} env GOFLAGS=-mod=vendor LT_RELAY_BIN="$tmp/relay-live" LT_N="$n" \
       LT_JAM_S="$jam" LT_OUT="$out/summary-$n.txt" LT_GROUP="${LT_GROUP:-0}" LT_SOAK="${LT_SOAK:-0}" \
-      LT_SEND_P95_MS="${LT_SEND_P95_MS:-0}" \
+      LT_SEND_P95_MS="${LT_SEND_P95_MS:-0}" LT_POST_EVERY="${LT_POST_EVERY:-5}" \
       go test -tags loadtest -run TestLoadTor -count=1 -v -timeout $(( 90 + ${LT_SOAK:-0} ))m . ) > "$out/test-$n.log" 2>&1
   r=$?
   if [ -s "$out/summary-$n.txt" ]; then cat "$out/summary-$n.txt"; else tail -n 30 "$out/test-$n.log"; fi

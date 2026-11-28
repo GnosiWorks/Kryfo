@@ -92,6 +92,7 @@
   "appPhoto": "照片",
   "appNewRequest": "新請求",
   "appSomeoneYouHaveNot": "有個你還沒新增的人傳訊息給你",
+  "appRequestFrom": "{name} 傳訊息給你",
   "appSettingUpYourKeys": "正在設定你的金鑰",
   "appOpeningYourChats": "正在開啟你的聊天",
   "appStartingTor": "正在啟動 Tor",

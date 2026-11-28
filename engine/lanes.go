@@ -161,6 +161,9 @@ func renewLaneName(lane string) {
 	cachedNostrClientMu.Lock()
 	delete(cachedNostrClients, lane)
 	delete(cachedNostrClients, "tor:"+lane)
+	// a client being built under the old name is not kept
+	cachedNostrKeyGen[lane]++
+	cachedNostrKeyGen["tor:"+lane]++
 	cachedNostrClientMu.Unlock()
 }
 

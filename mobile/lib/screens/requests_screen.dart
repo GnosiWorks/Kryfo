@@ -8,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../back_on_top.dart' show backToPage;
 import '../lock_guard.dart' show lockGuard;
-import '../main.dart' show session, appState, AppStateContacts, AppStateRefresh;
+import '../main.dart'
+    show session, appState, AppStateArrivals, AppStateContacts, AppStateRefresh;
 import '../theme.dart';
 import '../widgets/breathing_ring.dart';
 import '../widgets/burn_fade.dart' show FadeFold;
@@ -142,6 +143,8 @@ class _RequestsScreenState extends State<RequestsScreen> {
   }
 
   Future<void> _read() async {
+    // an @name that could not be checked when it came is asked now
+    unawaited(appState.checkWaitingRequestNames());
     // support chats have their own inbox
     final rows = await session.requestsInbox();
     final previews = <String, String>{};
@@ -265,9 +268,19 @@ class _RequestsScreenState extends State<RequestsScreen> {
   }
 
   Future<void> _block(String id) async {
+    final row = _rows.rows.where((r) => r['halo_id'] == id).firstOrNull;
     final ok = await showConfirmSheet(
       context,
-      title: l10n.requestsBlock(id),
+      // the name you gave or their checked @name, as the card says it
+      title: l10n.requestsBlock(
+        row == null
+            ? id
+            : requestTitle(
+                '',
+                nickname: row['nickname'] as String?,
+                handle: row['handle'] as String?,
+              ).ifEmpty(id),
+      ),
       line: l10n.requestsNothingMoreFromThem,
       yes: l10n.commonBlock,
     );
@@ -308,6 +321,11 @@ class _RequestsScreenState extends State<RequestsScreen> {
               child: _RequestCard(
                 order: i,
                 haloId: id,
+                title: requestTitle(
+                  id,
+                  nickname: row['nickname'] as String?,
+                  handle: row['handle'] as String?,
+                ),
                 avatar: (row['avatar'] as num?)?.toInt(),
                 preview: _previews[id] ?? '',
                 introducer: _introducers[id],
@@ -423,6 +441,8 @@ class _RequestsScreenState extends State<RequestsScreen> {
 class _RequestCard extends StatelessWidget {
   final int order;
   final String haloId;
+  // requestTitle: the name you gave, their checked @name, else the words
+  final String title;
   final int? avatar;
   final String preview;
   final _Introducer? introducer;
@@ -435,6 +455,7 @@ class _RequestCard extends StatelessWidget {
   const _RequestCard({
     required this.order,
     required this.haloId,
+    required this.title,
     this.avatar,
     required this.preview,
     this.introducer,
@@ -478,8 +499,8 @@ class _RequestCard extends StatelessWidget {
                         children: [
                           Flexible(
                             child: Text(
-                              requestTitle(haloId),
-                              style: requestTitle(haloId) == haloId
+                              title,
+                              style: title == haloId
                                   ? HaloType.mono(
                                       size: 12,
                                       color: HaloColors.text,
@@ -496,6 +517,18 @@ class _RequestCard extends StatelessWidget {
                           ),
                         ],
                       ),
+                      // a name in their place: the three words stay, small
+                      if (title != haloId && title != l10n.requestsSomeoneNew)
+                        Text(
+                          haloId,
+                          key: ValueKey('words-$haloId'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: HaloType.mono(
+                            size: 10,
+                            color: HaloColors.text,
+                          ),
+                        ),
                       if (introducer != null) ...[
                         const SizedBox(height: 6),
                         IntroducedBy(
@@ -602,4 +635,8 @@ class _Answer extends StatelessWidget {
       ),
     );
   }
+}
+
+extension on String {
+  String ifEmpty(String other) => isEmpty ? other : this;
 }

@@ -92,6 +92,7 @@
   "appPhoto": "صورة",
   "appNewRequest": "طلب جديد",
   "appSomeoneYouHaveNot": "راسلك شخص لم تُضِفه",
+  "appRequestFrom": "راسلك {name}",
   "appSettingUpYourKeys": "جارٍ إعداد مفاتيحك",
   "appOpeningYourChats": "جارٍ فتح محادثاتك",
   "appStartingTor": "جارٍ تشغيل Tor",

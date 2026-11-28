@@ -418,6 +418,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'Eklemediğin biri sana yazdı';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name sana yazdı';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'Anahtarların hazırlanıyor';
 
   @override

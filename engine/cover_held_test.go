@@ -90,7 +90,7 @@ func TestCoverHeldNamesOnlyTheStandingGates(t *testing.T) {
 			return func() { sendHeld.Store(false) }
 		}},
 		{"streams", func() func() {
-			n := torStreamCap - torStreamOwnShare
+			n := streamOthersTotal()
 			torStreams.Add(n)
 			return func() { torStreams.Add(-n) }
 		}},

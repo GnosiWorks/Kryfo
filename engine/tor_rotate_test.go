@@ -13,15 +13,19 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
+	"log"
 	"net"
 	"os"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
+	"github.com/cretz/bine/tor"
 	"golang.org/x/net/proxy"
 )
 
@@ -125,6 +129,24 @@ func TestRotationRateOnRealTor(t *testing.T) {
 	if v := os.Getenv("ROT_MIN"); v != "" {
 		mins, _ = strconv.Atoi(v)
 	}
+	// ROT_LOG: the engine's log to a file, to read what tor and the onion
+	// connection did
+	if p := os.Getenv("ROT_LOG"); p != "" {
+		if f, err := os.Create(p); err == nil {
+			log.SetOutput(f)
+			defer func() { log.SetOutput(os.Stderr); f.Close() }()
+		}
+	}
+	// no relay of ours answers here, so the route watch would bounce tor
+	// every few minutes and cut every stream (2026-11-27: the live set gone
+	// by minute 2): its rescues are counted, not run
+	var held atomic.Int64
+	oldB, oldC, oldN, oldR := rescueBounce, rescueCircuits, rescueNewnym, rescueRestart
+	rescueBounce = func(string) { held.Add(1) }
+	rescueCircuits = func() { held.Add(1) }
+	rescueNewnym = func() { held.Add(1) }
+	rescueRestart = func(string) { held.Add(1) }
+	defer func() { rescueBounce, rescueCircuits, rescueNewnym, rescueRestart = oldB, oldC, oldN, oldR }()
 	setNetInfo(netInfo{On: true, Validated: true, Kind: "wifi", Net: 7})
 	addr := startListener(t.TempDir())
 	if strings.HasPrefix(addr, "error:") {
@@ -141,7 +163,44 @@ func TestRotationRateOnRealTor(t *testing.T) {
 			break
 		}
 	}
-	dial := func(name string, limit time.Duration) (net.Conn, time.Duration, error) {
+	// the live set's far end: an onion of this test's own that holds every
+	// stream as our relays hold a phone's socket (the app's own door shuts
+	// a quiet stream within seconds and takes 8 at a time). detached: the
+	// app's own onion connection may be dialled again meanwhile, and a
+	// service tied to the old one would go with it
+	mu.Lock()
+	tn := torNode
+	mu.Unlock()
+	var hold *tor.OnionService
+	if err := onionDo(tn, "ADD_ONION", onionAddDeadline(), func(tc *tor.Tor) error {
+		var e error
+		hold, e = tc.Listen(context.Background(), &tor.ListenConf{NoWait: true, Version3: true, RemotePorts: []int{80}, Detach: true})
+		return e
+	}); err != nil {
+		t.Fatalf("the hold onion: %v", err)
+	}
+	go func() {
+		for {
+			c, err := hold.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer c.Close()
+				io.Copy(io.Discard, c)
+			}()
+		}
+	}()
+	holdAddr := hold.ID + ".onion:80"
+	for up := time.Now(); ; time.Sleep(5 * time.Second) {
+		if _, err := rotProbe("warm-hold", holdAddr, 60*time.Second); err == nil {
+			break
+		}
+		if time.Since(up) > 5*time.Minute {
+			t.Fatal("the hold onion never answered")
+		}
+	}
+	dialTo := func(name, to string, limit time.Duration) (net.Conn, time.Duration, error) {
 		d, err := proxy.SOCKS5("tcp", fmt.Sprintf("127.0.0.1:%d", socksPin()), &proxy.Auth{User: name, Password: name}, nil)
 		if err != nil {
 			return nil, 0, err
@@ -149,7 +208,7 @@ func TestRotationRateOnRealTor(t *testing.T) {
 		ctx, cancel := context.WithTimeout(context.Background(), limit)
 		defer cancel()
 		t0 := time.Now()
-		c, err := d.(proxy.ContextDialer).DialContext(ctx, "tcp", onion)
+		c, err := d.(proxy.ContextDialer).DialContext(ctx, "tcp", to)
 		return c, time.Since(t0), err
 	}
 	// the live set: 100 units on 2 stores, opened 8 at a time as the tor line does
@@ -163,7 +222,7 @@ func TestRotationRateOnRealTor(t *testing.T) {
 		go func(i int) {
 			defer wg.Done()
 			defer func() { <-sem }()
-			c, _, err := dial(fmt.Sprintf("live%d-%d", i, time.Now().UnixNano()), 60*time.Second)
+			c, _, err := dialTo(fmt.Sprintf("live%d-%d", i, time.Now().UnixNano()), holdAddr, 60*time.Second)
 			if err == nil {
 				lmu.Lock()
 				live = append(live, c)
@@ -176,6 +235,24 @@ func TestRotationRateOnRealTor(t *testing.T) {
 	defer func() {
 		for _, c := range live {
 			c.Close()
+		}
+	}()
+	// a ping a stream every 30 s, as the app's relay sockets have
+	pctx, pstop := context.WithCancel(context.Background())
+	defer pstop()
+	go func() {
+		for {
+			select {
+			case <-pctx.Done():
+				return
+			case <-time.After(30 * time.Second):
+			}
+			lmu.Lock()
+			for _, c := range live {
+				c.SetWriteDeadline(time.Now().Add(10 * time.Second))
+				c.Write([]byte{0})
+			}
+			lmu.Unlock()
 		}
 	}()
 	// a live stream the far end closed reads EOF at once
@@ -221,7 +298,7 @@ func TestRotationRateOnRealTor(t *testing.T) {
 	for time.Now().Before(end) {
 		<-tick.C
 		go func() {
-			c, d, err := dial(fmt.Sprintf("v-%d", time.Now().UnixNano()), 45*time.Second)
+			c, d, err := dialTo(fmt.Sprintf("v-%d", time.Now().UnixNano()), onion, 45*time.Second)
 			mu.Lock()
 			all++
 			totalAll++
@@ -256,15 +333,8 @@ func TestRotationRateOnRealTor(t *testing.T) {
 		p90 = allTook[int(0.9*float64(len(allTook)-1))]
 	}
 	a := alive()
-	t.Logf("all: %d visits, %d failed (%.1f %%), p90 %s; live streams alive at the end %d of %d", totalAll, totalFail, 100*float64(totalFail)/float64(max(totalAll, 1)), p90.Round(10*time.Millisecond), a, len(live))
-	// this onion's listener ends a stream that says nothing within a minute
-	// (2026-11-27: 0 of 200 at minute 1): the live set is not measurable
-	// here, only the visits are
-	if aliveAt1 == 0 {
-		t.Log("the live streams were closed by the far end within a minute: not measured")
-		a = len(live)
-	}
-	if float64(totalFail) > 0.05*float64(totalAll) || p90 > 15*time.Second || a < len(live)*95/100 {
+	t.Logf("all: %d visits, %d failed (%.1f %%), p90 %s; live streams alive at minute 1 %d, at the end %d of %d; route rescues held %d", totalAll, totalFail, 100*float64(totalFail)/float64(max(totalAll, 1)), p90.Round(10*time.Millisecond), aliveAt1, a, len(live), held.Load())
+	if float64(totalFail) > 0.05*float64(totalAll) || p90 > 15*time.Second || len(live) < 190 || a < len(live)*95/100 {
 		t.Fatal("the rotation's rate does not hold on this tor")
 	}
 }

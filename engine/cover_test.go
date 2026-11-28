@@ -450,7 +450,7 @@ func TestCoverGatesDropIt(t *testing.T) {
 			return func() { sendHeld.Store(false) }
 		}},
 		{"streams", func() func() {
-			n := torStreamCap - torStreamOwnShare
+			n := streamOthersTotal()
 			torStreams.Add(n)
 			return func() { torStreams.Add(-n) }
 		}},
@@ -667,7 +667,7 @@ func TestCoverTargetsOnlyLiveUnits(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	// 16 contacts: 2 batches of 8, one live and one rotated, and the hidden
-	// chat's unit rotated too
+	// chat's unit live in the side's own places, still never a target
 	l := startLanes(t, ctx, 16, 0)
 	hiddenPeer := newXid(t)
 	_, hiddenRcv, err := nip17RcvAddressAs(testMain(), hiddenPeer.pub)
@@ -677,8 +677,15 @@ func TestCoverTargetsOnlyLiveUnits(t *testing.T) {
 	go nostrSubscribeRunner(asHidden(ctx), hex.EncodeToString(hiddenPeer.pub[:]), mainPair(hiddenPeer.pub), hiddenRcv)
 	waitFor(t, "units placed", 20*time.Second, func() bool {
 		live, rotated, _ := rotCounts()
-		return live == 1 && rotated == 2
+		return live == 2 && rotated == 1
 	})
+	rot.Lock()
+	hu := rot.units[rot.byAddr[hiddenRcv]]
+	hiddenLive := hu != nil && hu.side && hu.placed > 0
+	rot.Unlock()
+	if !hiddenLive || rotAddrLive(hiddenRcv) {
+		t.Fatal("the hidden chat is not in the side's places, or reads as a live target")
+	}
 	cover.Lock()
 	if cover.addrs[hiddenRcv] != 0 {
 		cover.Unlock()

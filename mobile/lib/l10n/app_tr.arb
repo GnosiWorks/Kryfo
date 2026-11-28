@@ -92,6 +92,7 @@
   "appPhoto": "Fotoğraf",
   "appNewRequest": "Yeni istek",
   "appSomeoneYouHaveNot": "Eklemediğin biri sana yazdı",
+  "appRequestFrom": "{name} sana yazdı",
   "appSettingUpYourKeys": "Anahtarların hazırlanıyor",
   "appOpeningYourChats": "Sohbetlerin açılıyor",
   "appStartingTor": "Tor başlatılıyor",

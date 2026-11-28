@@ -409,6 +409,11 @@ class AppLocalizationsMy extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'သင်မထည့်ရသေးသူတစ်ဦးက သင့်ထံ စာရေးထားသည်';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name က သင့်ထံ စာရေးထားသည်';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'သင့်သော့များကို ပြင်ဆင်နေသည်';
 
   @override

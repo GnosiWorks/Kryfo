@@ -621,7 +621,7 @@ type ltLog struct {
 	hits map[string]int
 }
 
-var ltLogWatch = []string{"keeps the old req budget", "refused the subscription", "too many open files"}
+var ltLogWatch = []string{"keeps the old req budget", "refused the subscription", "too many open files", "database is locked", "is gone, publishing on a new one"}
 
 func (l *ltLog) Write(p []byte) (int, error) {
 	l.mu.Lock()

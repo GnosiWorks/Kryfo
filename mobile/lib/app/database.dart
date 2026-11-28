@@ -232,7 +232,8 @@ class HaloDb
             ikey TEXT,
             heal_last INTEGER,
             chat_burn INTEGER,
-            handle TEXT
+            handle TEXT,
+            hint_off INTEGER NOT NULL DEFAULT 0
           )
         ''');
         await db.execute('''
@@ -1030,6 +1031,12 @@ class HaloDb
     } catch (e) {
       dlog('silent: column not made (${e.runtimeType})');
     }
+    // my @name off their frames for good: no version step
+    try {
+      await hintOffColumnAtOpen(_db!);
+    } catch (e) {
+      dlog('hint: column not made (${e.runtimeType})');
+    }
     // what hangs off a uid stays with its own chat: no version step
     try {
       await twinTriggersAtOpen(_db!);
@@ -1397,6 +1404,18 @@ Future<void> silentColumnAtOpen(DatabaseExecutor db) async {
   await addColumn(
     db,
     'ALTER TABLE messages ADD COLUMN silent INTEGER NOT NULL DEFAULT 0',
+  );
+}
+
+// a contact my @name no longer rides to: set once they answered, added me
+// back, asked first or wrote, and never set back, so a pair made again
+// does not bring it back. made at open, not by a version step
+Future<void> hintOffColumnAtOpen(DatabaseExecutor db) async {
+  final cols = await db.rawQuery('PRAGMA table_info(contacts)');
+  if (cols.isEmpty || cols.any((c) => c['name'] == 'hint_off')) return;
+  await addColumn(
+    db,
+    'ALTER TABLE contacts ADD COLUMN hint_off INTEGER NOT NULL DEFAULT 0',
   );
 }
 

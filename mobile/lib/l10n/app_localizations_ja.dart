@@ -409,6 +409,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appSomeoneYouHaveNot => '追加していない人からメッセージが届きました';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name からメッセージが届きました';
+  }
+
+  @override
   String get appSettingUpYourKeys => '鍵を準備しています';
 
   @override

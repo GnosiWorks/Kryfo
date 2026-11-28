@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead;
 import 'package:kryfo/widgets/shared_media.dart' show loadShared;
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
@@ -195,6 +196,17 @@ class _Seal implements VaultSeal {
 // ---- signal, the engine and android ----
 
 class _Io implements AppIo {
+  @override
+  Future<({HandleRead read, String? invite})> requestRegistry(
+    String hint,
+  ) async => (read: HandleRead.nobody, invite: null);
+
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async {}
   // nothing here types
   @override
   Future<String> typingSeal(String peer, String plain) =>

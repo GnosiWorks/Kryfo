@@ -16,6 +16,7 @@ import 'group_photo.dart' show GroupPhotoFrame, kGroupPhotoVerWire;
 import 'group_shots.dart' show GroupShotsWord, kGroupNudgeWire, kGroupShotsWire;
 import 'media_resend.dart';
 import 'pow_grind.dart';
+import 'request_name.dart' show handleHint, kHandleHintWire;
 import 'profile_photo.dart' show PhotoFrame, kPhotoWire;
 import 'stickers/sticker_wire.dart' show StickerWire;
 import 'typing.dart'
@@ -51,6 +52,8 @@ class UnwrappedMessage {
   final String? senderOnion; // 'o' field
   final String? senderXPub; // 'x' field, hex
   final int? senderAvatar; // 'av': the face they picked, drawn from a number
+  // 'hn': the @name they say is theirs, unchecked (request_name.dart)
+  final String? senderHandle;
   final int? burnSeconds; // 'b' field: seconds-from-receive
   final String? msgUid; // 'u' field: stable cross-device message id
   final ReactionFrame? reaction; // 'r' field: present on reaction control msgs
@@ -153,6 +156,7 @@ class UnwrappedMessage {
     this.senderOnion,
     this.senderXPub,
     this.senderAvatar,
+    this.senderHandle,
     this.burnSeconds,
     this.msgUid,
     this.reaction,
@@ -428,12 +432,16 @@ class SenderInfo {
   final String onion;
   final String xPub;
   final int? avatar;
+  // their own @name, a hint only: a request shows it once the registry
+  // answers it for this very key (request_name.dart)
+  final String? handle;
   const SenderInfo({
     required this.haloId,
     required this.edPub,
     required this.onion,
     required this.xPub,
     this.avatar,
+    this.handle,
   });
 }
 
@@ -627,6 +635,9 @@ Future<String> wrapMessage(
   if (sender != null) {
     body['h'] = sender.haloId;
     if (sender.avatar != null) body['av'] = sender.avatar;
+    // 1:1 only: a group's members are not asked who you are
+    final hint = groupId == null ? handleHint(sender.handle) : null;
+    if (hint != null) body[kHandleHintWire] = hint;
     body['e'] = sender.edPub;
     body['o'] = sender.onion;
     body['x'] = sender.xPub;
@@ -734,6 +745,7 @@ UnwrappedMessage unwrapMessage(String wrapped) {
       powText: sent['m'] as String?,
       senderHaloId: json['h'] as String?,
       senderAvatar: (json['av'] as num?)?.toInt(),
+      senderHandle: handleHint(json[kHandleHintWire]),
       senderEdPub: json['e'] as String?,
       senderOnion: json['o'] as String?,
       senderXPub: json['x'] as String?,
