@@ -207,6 +207,7 @@ extern char* HaloFileGot(char* cHost, char* cID, char* cToken);
 extern char* HaloFileFetch(char* cJob);
 extern char* HaloHandleCheck(char* cHandle);
 extern char* HaloHandleClaim(char* cHandle, char* cInvite, char* cBio);
+extern char* HaloHandleReclaim(char* cHandle, char* cInvite, char* cBio);
 extern char* HaloHandleRelease(char* cHandle);
 extern char* HaloHandleListing(char* cHandle, char* cListed, char* cName);
 extern long long HaloHistSendNew(char* cKey, char* cBind, char* cIdentity, char* cSpool, char* cRoot, int skip, int chunk);
