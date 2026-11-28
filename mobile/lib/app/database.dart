@@ -2235,7 +2235,8 @@ Future<void> contactHandleColumn(DatabaseExecutor db) =>
 /// the upgrade to 100: how many request messages went to a contact and
 /// came from one, kept on the row so a delete, a timer or a cleared chat
 /// frees no slot. they start from the rows there are, and a second run
-/// never lowers them. what came counts only from someone not taken in
+/// never lowers an open one. what came counts only from someone not taken
+/// in, what went only while they have not answered
 Future<void> requestCountColumns(DatabaseExecutor db) async {
   await addColumn(
     db,
@@ -2245,10 +2246,15 @@ Future<void> requestCountColumns(DatabaseExecutor db) async {
     db,
     'ALTER TABLE contacts ADD COLUMN req_recv INTEGER NOT NULL DEFAULT 0',
   );
+  const heard =
+      "IFNULL(back_paired, 0) = 1 OR EXISTS (SELECT 1 FROM messages m WHERE "
+      'm.peer_id = contacts.halo_id AND m.group_id IS NULL AND '
+      "m.direction = 'in')";
+  await db.execute('UPDATE contacts SET req_sent = 0 WHERE $heard');
   await db.execute(
     'UPDATE contacts SET req_sent = MAX(req_sent, (SELECT COUNT(*) FROM '
     'messages m WHERE m.peer_id = contacts.halo_id AND m.group_id IS NULL '
-    "AND m.direction = 'out'))",
+    "AND m.direction = 'out')) WHERE NOT ($heard)",
   );
   await db.execute(
     'UPDATE contacts SET req_recv = MAX(req_recv, (SELECT COUNT(*) FROM '

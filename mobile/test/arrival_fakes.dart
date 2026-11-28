@@ -643,14 +643,12 @@ class ArrivalRows implements HaloDb {
   Future<void> declineRequest(String haloId) async {
     _hit('declineRequest', haloId, null);
     _park(haloId);
-    people[haloId]?['req_recv'] = 0;
   }
 
   @override
   Future<void> deleteConversation(String haloId) async {
     _hit('deleteConversation', haloId, null);
     _park(haloId);
-    people[haloId]?['req_recv'] = 0;
     people[haloId]?.remove('nickname');
   }
 
@@ -1012,7 +1010,7 @@ class ArrivalRows implements HaloDb {
   Future<bool> takeRequestSlot(String peerId, {int? cap}) async {
     _hit('takeRequestSlot', peerId, null);
     final p = people[peerId];
-    if (p == null) return cap == null || cap > 0;
+    if (p == null) return false;
     if (p['accepted'] == 1) return true;
     final had = max((p['req_recv'] as int?) ?? 0, _ins(peerId));
     if (cap != null && had >= cap) return false;
@@ -1021,10 +1019,11 @@ class ArrivalRows implements HaloDb {
   }
 
   @override
-  Future<void> giveRequestSlot(String peerId) async {
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {
     _hit('giveRequestSlot', peerId, null);
     final p = people[peerId];
     if (p == null || p['accepted'] == 1) return;
+    if (uid != null && msg(uid) != null) return;
     final had = (p['req_recv'] as int?) ?? 0;
     if (had > _ins(peerId)) p['req_recv'] = had - 1;
   }

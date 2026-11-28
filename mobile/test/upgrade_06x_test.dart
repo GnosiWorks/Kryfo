@@ -491,17 +491,20 @@ void main() {
         });
 
         test('$name: the request counts start from the rows it holds, a '
-            'stranger\'s only while not taken in', () async {
+            'stranger\'s only while not taken in, ours only while not '
+            'answered', () async {
           if (skip()) return;
           // a request each way, as $version left them: three from a
-          // stranger, two of ours to someone who never answered
+          // stranger, two of ours to someone who never answered. and a
+          // chat they answered, five of ours in it
           final old = await openDatabase(
             p.join(docs.path, f.file(name)),
             singleInstance: false,
           );
-          for (final (id, acc) in [
-            ('stranger-wrote-three', 0),
-            ('we-wrote-two', 1),
+          for (final (id, acc, back) in [
+            ('stranger-wrote-three', 0, 0),
+            ('we-wrote-two', 1, 0),
+            ('they-answered', 1, 1),
           ]) {
             await old.insert('contacts', {
               'halo_id': id,
@@ -510,6 +513,21 @@ void main() {
               'first_seen': 1,
               'last_seen': 1,
               'accepted': acc,
+              'back_paired': back,
+            });
+          }
+          await old.insert('messages', {
+            'peer_id': 'they-answered',
+            'direction': 'in',
+            'plaintext': 'hey',
+            'sent_at': 1,
+          });
+          for (var i = 0; i < 5; i++) {
+            await old.insert('messages', {
+              'peer_id': 'they-answered',
+              'direction': 'out',
+              'plaintext': 'hey $i',
+              'sent_at': 2 + i,
             });
           }
           for (var i = 0; i < 3; i++) {
@@ -539,10 +557,11 @@ void main() {
             ),
           )!;
           final rows = await raw.query('contacts');
-          expect(rows.length, greaterThanOrEqualTo(2));
+          expect(rows.length, greaterThanOrEqualTo(3));
           for (final r in rows) {
             final id = r['halo_id'] as String;
-            expect(r['req_sent'], await n(id, 'out'), reason: id);
+            final pending = r['back_paired'] != 1 && await n(id, 'in') == 0;
+            expect(r['req_sent'], pending ? await n(id, 'out') : 0, reason: id);
             expect(
               r['req_recv'],
               r['accepted'] == 0 ? await n(id, 'in') : 0,
@@ -551,6 +570,13 @@ void main() {
           }
           expect(await db.requestsFrom('stranger-wrote-three'), 3);
           expect(await db.countMessagesTo('we-wrote-two'), 2);
+          expect(
+            (await raw.query(
+              'contacts',
+              where: "halo_id = 'they-answered'",
+            )).single['req_sent'],
+            0,
+          );
           // and a delete after the upgrade gives none back
           await raw.delete(
             'messages',

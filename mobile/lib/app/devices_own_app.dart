@@ -2198,8 +2198,16 @@ extension AppStateOwn on AppState {
   );
 }
 
-// what moves with every message, never told as a change
-const _kOwnNotTold = {'first_seen', 'last_seen', 'back_paired', 'caps_at'};
+// what moves with every message, never told as a change. the request
+// counts go with the first copy only
+const _kOwnNotTold = {
+  'first_seen',
+  'last_seen',
+  'back_paired',
+  'caps_at',
+  'req_sent',
+  'req_recv',
+};
 
 // the sender a linked device's own slices are kept under
 const _kOwnChunks = 'own:';

@@ -300,11 +300,12 @@ void main() {
       '${r['chat']} ${r['tag']}',
   ];
 
-  test('a request\'s counts go with its chat and back, and the key left '
-      'behind keeps them', () async {
+  test('a request\'s counts go with its chat and back; the key left behind '
+      'tells none of them', () async {
     final db = await _world();
     await db.execute(
-      "UPDATE main.contacts SET req_sent = 2, req_recv = 2 WHERE halo_id = '$_f'",
+      "UPDATE main.contacts SET req_sent = 37, req_recv = 23 WHERE halo_id = "
+      "'$_f'",
     );
     Future<List<Object?>> counts(String s) async => [
       for (final r in await db.rawQuery(
@@ -315,11 +316,21 @@ void main() {
     final mover = SqlChatMover(_NoDb(), _NoDb());
     const her = ChatRef(_f, group: false);
     await mover.moveRowsOn(db, her, intoVault: true);
-    expect(await counts('v'), [2, 2]);
-    // she is in a group here: her key stays, with no fresh two
-    expect(await counts('main'), [2, 2]);
+    expect(await counts('v'), [37, 23]);
+    // she is in a group here: her key stays, as any member's stub does
+    expect(await counts('main'), [0, 0]);
+    // and no row of the everyday side holds what the vault does
+    for (final t in await db.rawQuery(
+      "SELECT name FROM main.sqlite_master WHERE type = 'table'",
+    )) {
+      final name = t['name'] as String;
+      for (final r in await db.rawQuery('SELECT * FROM main.$name')) {
+        expect(r.values, isNot(contains(37)), reason: name);
+        expect(r.values, isNot(contains(23)), reason: name);
+      }
+    }
     await mover.moveRowsOn(db, her, intoVault: false);
-    expect(await counts('main'), [2, 2]);
+    expect(await counts('main'), [37, 23]);
   }, skip: skip);
 
   test('a moved chat\'s notification tag goes with nothing copied', () async {

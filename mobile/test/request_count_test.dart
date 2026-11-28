@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a request's two are counted on the contact's row, both ways: what we sent
 // a stranger and what a stranger sent us. a delete, an unsend, a timer, a
-// cleared chat or a restart gives no slot back. an accept, a reply or an
-// add back ends the request; a decline lets them ask again
+// cleared chat, a decline or a restart gives no slot back. only an accept
+// or an add ends theirs, and a reply or an add back ends ours. ours counts
+// only while they have not answered
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -210,9 +211,9 @@ void main() {
     // they reply
     await db.saveMessage(_them, 'in', 'hello back', msgUid: 'r1');
     expect(await sentCol(db, _them), 0);
-    // and count on from the rows there are
+    // and nothing of ours counts once they have answered
     await db.saveMessage(_them, 'out', 'great', msgUid: 'o3');
-    expect(await sentCol(db, _them), 3);
+    expect(await sentCol(db, _them), 0);
     await db.markBackPaired(_them);
     expect(await sentCol(db, _them), 0);
   });
@@ -225,8 +226,8 @@ void main() {
     expect(await recvCol(db, _stranger), 0);
   });
 
-  test('a decline lets them ask again; a block or unblock changes no '
-      'count', () async {
+  test('a decline, a block or an unblock gives no slot back; only an '
+      'accept does', () async {
     if (skip()) return;
     final db = await make();
     await sendTwo(db);
@@ -238,18 +239,65 @@ void main() {
     expect(await db.requestsFrom(_stranger), 2);
     expect(await db.countMessagesTo(_them), 2);
     await db.declineRequest(_stranger);
-    expect(await db.requestsFrom(_stranger), 0);
-    expect(await db.takeRequestSlot(_stranger, cap: 2), isTrue);
+    expect(await recvCol(db, _stranger), 2);
+    expect(await db.requestsFrom(_stranger), 2);
+    expect(await db.takeRequestSlot(_stranger, cap: 2), isFalse);
+    await db.acceptRequest(_stranger);
+    expect(await recvCol(db, _stranger), 0);
   });
 
-  test('a request\'s chat deleted here lets them ask again, as a decline '
+  test('a request\'s chat deleted here gives no slot back; an add of them '
       'does', () async {
     if (skip()) return;
     final db = await make();
     await takeTwo(db);
     await db.deleteConversation(_stranger);
-    expect(await db.requestsFrom(_stranger), 0);
-    expect(await db.takeRequestSlot(_stranger, cap: 2), isTrue);
+    expect(await recvCol(db, _stranger), 2);
+    expect(await db.takeRequestSlot(_stranger, cap: 2), isFalse);
+    await db.upsertContact(_stranger, 'o', 'x-stranger');
+    expect(await recvCol(db, _stranger), 0);
+  });
+
+  test('ours to someone who has answered counts nothing, cleared or '
+      'deleted', () async {
+    if (skip()) return;
+    final db = await make();
+    await db.saveMessage(_them, 'in', 'hi there', msgUid: 'r1');
+    for (var i = 0; i < 5; i++) {
+      await db.saveMessage(_them, 'out', 'more $i', msgUid: 'o$i');
+    }
+    expect(await sentCol(db, _them), 0);
+    await db.clearConversation(_them);
+    expect(await sentCol(db, _them), 0);
+    await db.deleteConversation(_them);
+    expect(await sentCol(db, _them), 0);
+  });
+
+  test('a word from them in a group ends our request too', () async {
+    if (skip()) return;
+    final db = await make();
+    await sendTwo(db);
+    expect(await sentCol(db, _them), 2);
+    await db.saveMessage(_them, 'in', 'hi all', msgUid: 'g1', groupId: 'g1');
+    expect(await sentCol(db, _them), 0);
+  });
+
+  test('no contact row: no slot, whatever the cap', () async {
+    if (skip()) return;
+    final db = await make();
+    expect(await db.takeRequestSlot('nobody-here-yet', cap: 2), isFalse);
+    expect(await db.takeRequestSlot('nobody-here-yet'), isFalse);
+  });
+
+  test('a save that failed after its row landed keeps its slot', () async {
+    if (skip()) return;
+    final db = await make();
+    await takeTwo(db);
+    await db.deleteMessage('i1');
+    expect(await db.takeRequestSlot(_stranger, cap: 3), isTrue);
+    await db.saveMessage(_stranger, 'in', 'third', msgUid: 'i3');
+    await db.giveRequestSlot(_stranger, uid: 'i3');
+    expect(await recvCol(db, _stranger), 3);
   });
 
   test(

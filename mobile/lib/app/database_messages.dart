@@ -105,6 +105,10 @@ mixin _MessageRows {
         where: 'halo_id = ? AND ack_owed = 2',
         whereArgs: [peerId],
       );
+    }
+    // ours to them counts while they have not answered; a word of theirs,
+    // in a group too, ends it
+    if (direction == 'in' || groupId == null || groupId.isEmpty) {
       await noteRequestRow(db, peerId, direction);
     }
   }

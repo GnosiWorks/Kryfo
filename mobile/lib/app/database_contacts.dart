@@ -495,9 +495,8 @@ mixin _ContactRows {
           'accepted': 0,
           'archived': 1,
           'unread': 0,
-          // turned away here: they may ask again, with two. ours to them
-          // (req_sent) stays
-          'req_recv': 0,
+          // the counts stay both ways: a deleted request gives no slot
+          // back, only an accept or an add does
           'nickname': null,
           'handle': null,
           'note': null,
@@ -778,8 +777,9 @@ mixin _ContactRows {
         whereArgs: [peerId],
         limit: 1,
       );
-      // no row, no count: the arrival makes it with the first one
-      if (row.isEmpty) return cap == null || cap > 0;
+      // no row, no slot: every lane makes the row first, and one that did
+      // not is held, never let in uncounted
+      if (row.isEmpty) return false;
       if (row.first['accepted'] == 1) return true;
       final had = await _requestCount(t, peerId, 'in');
       if (cap != null && had >= cap) return false;
@@ -794,8 +794,11 @@ mixin _ContactRows {
   }
 
   // the slot of one whose save failed, back: it never became a message.
-  // only while they are still not taken in, never below the rows there are
-  Future<void> giveRequestSlot(String peerId) async {
+  // only while they are still not taken in, never below the rows there are,
+  // and never when its row [uid] landed before the throw. a failure here,
+  // or a death between the take and the save, keeps the slot: it fails
+  // closed, and an accept lets the rest in
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {
     final db = await open();
     try {
       await db.transaction((t) async {
@@ -807,6 +810,16 @@ mixin _ContactRows {
           limit: 1,
         );
         if (row.isEmpty || row.first['accepted'] == 1) return;
+        if (uid != null &&
+            (await t.query(
+              'messages',
+              columns: ['id'],
+              where: '$_kOneToOne AND msg_uid = ?',
+              whereArgs: [peerId, uid],
+              limit: 1,
+            )).isNotEmpty) {
+          return;
+        }
         final had = (row.first['req_recv'] as int?) ?? 0;
         final rows = await _rowCount(t, peerId, 'in');
         if (had <= rows) return;
@@ -986,8 +999,9 @@ mixin _ContactRows {
       await _dropFilesComingFrom(t, haloId);
       // park, don't delete: the row carries the xpub the relay subscription
       // is built from. if they write again, unparkIfArchived surfaces them as
-      // a new request, with two again: turned away is not blocked. a
-      // wallpaper set for the request goes with it
+      // a new request. turned away is not blocked, but their count stays:
+      // only an accept or an add gives slots back. a wallpaper set for the
+      // request goes with it
       await t.update(
         'contacts',
         {
@@ -996,7 +1010,6 @@ mixin _ContactRows {
           'unread': 0,
           'ack_owed': 0,
           'atmosphere': null,
-          'req_recv': 0,
         },
         where: 'halo_id = ?',
         whereArgs: [haloId],
@@ -1486,9 +1499,9 @@ const kAskedRows =
     '($kRequestRows) OR '
     '(accepted = 0 AND blocked = 0 AND IFNULL(archived, 0) = 1)';
 
-/// a 1:1 row saved: one of ours counts toward the request cap, one of
-/// theirs ends our request (they replied). what a stranger sends is
-/// counted where it is let in (takeRequestSlot), not here
+/// a row saved: one of ours in a 1:1 counts toward the request cap while
+/// they have not answered, any of theirs ends our request. what a stranger
+/// sends is counted where it is let in (takeRequestSlot), not here
 Future<void> noteRequestRow(
   Database db,
   String peerId,
@@ -1497,13 +1510,23 @@ Future<void> noteRequestRow(
   if (direction != 'out' && direction != 'in') return;
   try {
     await db.transaction((t) async {
+      final row = await t.query(
+        'contacts',
+        columns: ['back_paired', 'req_sent'],
+        where: 'halo_id = ?',
+        whereArgs: [peerId],
+        limit: 1,
+      );
+      if (row.isEmpty) return;
+      final kept = (row.first['req_sent'] as int?) ?? 0;
+      // the window the lock reads: not added back, nothing from them
+      final open =
+          direction == 'out' &&
+          row.first['back_paired'] != 1 &&
+          await _rowCount(t, peerId, 'in') == 0;
       // the row's count and this one, or the rows there are with it
-      final sent = direction == 'out'
-          ? max(
-              await _keptCount(t, peerId, 'req_sent') + 1,
-              await _rowCount(t, peerId, 'out'),
-            )
-          : 0;
+      final sent = open ? max(kept + 1, await _rowCount(t, peerId, 'out')) : 0;
+      if (sent == kept) return;
       await t.update(
         'contacts',
         {'req_sent': sent},

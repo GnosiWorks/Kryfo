@@ -1577,7 +1577,8 @@ extension AppStateArrivals on AppState {
       }
     }
     // a stranger's slot, taken in the write that checks it: two at once
-    // never both get the last. none left, it is held as the gate holds
+    // never both get the last. none left, it is held as the gate holds. a
+    // death before the save keeps the slot taken: closed, not open
     if (stranger && !await db.takeRequestSlot(senderHaloId, cap: strangerCap)) {
       dlog('stranger lock: holding from $senderHaloId (cap hit at save)');
       for (final f in [mediaPath, filePath]) {
@@ -1635,7 +1636,7 @@ extension AppStateArrivals on AppState {
             ),
       );
     } catch (_) {
-      if (stranger) await db.giveRequestSlot(senderHaloId);
+      if (stranger) await db.giveRequestSlot(senderHaloId, uid: env.msgUid);
       rethrow;
     }
     // its formatting, when it came with some and its words are as sent
