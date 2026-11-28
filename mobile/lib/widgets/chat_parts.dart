@@ -34,11 +34,11 @@ Future<void> keyboardDown(BuildContext context) async {
   await WidgetsBinding.instance.endOfFrame;
 }
 
-// a new bubble's way in. ours rises from the composer on the end side;
-// theirs slides in from the start side. mirrored in a right-to-left
-// language, drawn at its place at once when the phone asks for no movement.
-// the same widgets stand around the bubble before, during and after, so its
-// player or its image keeps its state when the entrance ends.
+// a new bubble's way in. ours rises from the composer on the end side with
+// an amber glow; theirs slides in from the start side. mirrored in a
+// right-to-left language, drawn at its place at once when the phone asks
+// for no movement. the same widgets stand around the bubble before, during
+// and after, so its player or its image keeps its state when it ends.
 // on the house spring: its slow first frames are what read as a rise, an
 // eased-out curve is half way before the first frame shows
 const kBubbleInTime = kHouseTime;
@@ -47,12 +47,15 @@ class BubbleEntrance extends StatefulWidget {
   final bool isOut;
   // only read when the row is first built: a rebuild never starts it again
   final bool active;
+  // the amber glow of ours going out, around what [child] covers
+  final bool glow;
   final Widget child;
   const BubbleEntrance({
     super.key,
     required this.isOut,
     required this.active,
     required this.child,
+    this.glow = true,
   });
 
   @override
@@ -89,6 +92,7 @@ class _BubbleEntranceState extends State<BubbleEntrance>
         final m = kHouseCurve.transform(t);
         final fade = Curves.easeOut.transform((t / 0.6).clamp(0.0, 1.0));
         final left = 1 - m;
+        final glow = still || !out || !widget.glow || t >= 1 ? 0.0 : 1 - t;
         return Opacity(
           opacity: fade,
           child: Transform(
@@ -106,7 +110,23 @@ class _BubbleEntranceState extends State<BubbleEntrance>
                   1,
                   1,
                 ),
-            child: child,
+            child: DecoratedBox(
+              decoration: glow == 0
+                  ? const BoxDecoration()
+                  : BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: HaloColors.amber.withValues(
+                            alpha: 0.45 * glow,
+                          ),
+                          blurRadius: 18 * glow + 2,
+                          spreadRadius: 1,
+                        ),
+                      ],
+                    ),
+              child: child,
+            ),
           ),
         );
       },
