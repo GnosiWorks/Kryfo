@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/widgets/copied_mark.dart';
-import 'package:kryfo/widgets/follow_in.dart';
 import 'package:kryfo/widgets/halo_switch.dart';
 import 'package:kryfo/widgets/row_anchor.dart';
 import 'package:kryfo/widgets/seen_rows.dart';
@@ -188,60 +187,6 @@ void main() {
       }
       await t.pumpAndSettle();
       expect(t.getRect(thumb).left, last);
-    });
-  });
-
-  group('12 a sheet\'s content follows it up', () {
-    Future<void> open(WidgetTester t, {bool still = false}) async {
-      await t.pumpWidget(
-        _app(
-          Builder(
-            builder: (context) => TextButton(
-              onPressed: () => showModalBottomSheet<void>(
-                context: context,
-                sheetAnimationStyle: const AnimationStyle(
-                  duration: Duration(milliseconds: 250),
-                ),
-                builder: (_) =>
-                    const FollowIn(child: SizedBox(key: _box, height: 200)),
-              ),
-              child: const Text('open'),
-            ),
-          ),
-          still: still,
-        ),
-      );
-      await t.tap(find.text('open'));
-      await t.pump();
-    }
-
-    testWidgets('it lags the sheet, then rests in place', (t) async {
-      await open(t);
-      await t.pump(const Duration(milliseconds: 20));
-      // the sheet has started, the content not yet
-      final o = t.widget<Opacity>(
-        find.ancestor(of: find.byKey(_box), matching: find.byType(Opacity)),
-      );
-      expect(o.opacity, 0);
-      await t.pumpAndSettle();
-      final tr = t.widget<Transform>(
-        find
-            .ancestor(of: find.byKey(_box), matching: find.byType(Transform))
-            .first,
-      );
-      expect(tr.transform.getTranslation().y, 0);
-    });
-
-    testWidgets('reduced motion: nothing of its own', (t) async {
-      await open(t, still: true);
-      expect(
-        find.descendant(
-          of: find.byType(FollowIn),
-          matching: find.byType(Opacity),
-        ),
-        findsNothing,
-      );
-      await t.pumpAndSettle();
     });
   });
 

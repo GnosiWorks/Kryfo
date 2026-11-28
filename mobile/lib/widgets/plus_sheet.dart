@@ -13,6 +13,7 @@ import 'poll_card.dart' show pollGlyph;
 import 'press_scale.dart';
 import 'stroke_icon.dart';
 
+const _spring = Cubic(0.34, 1.32, 0.64, 1);
 const _house = Cubic(0.2, 0.9, 0.25, 1);
 const _foldCurve = Cubic(0.2, 0.8, 0.2, 1);
 
@@ -268,8 +269,8 @@ class _ComposerPlusState extends State<ComposerPlus> {
     } else {
       mark = AnimatedRotation(
         turns: _open ? 0.125 : 0,
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
+        duration: const Duration(milliseconds: 300),
+        curve: _spring,
         child: StrokeIcon(plusGlyph, size: 20, stroke: 2, color: ink),
       );
     }
@@ -317,8 +318,8 @@ class _ComposerPlusState extends State<ComposerPlus> {
                   scale: on || still ? 1 : 0,
                   duration: still
                       ? Duration.zero
-                      : const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
+                      : const Duration(milliseconds: 260),
+                  curve: _spring,
                   child: Container(
                     key: const ValueKey('plus-flame'),
                     width: 16,
@@ -345,7 +346,7 @@ class _ComposerPlusState extends State<ComposerPlus> {
   }
 }
 
-const _openMs = 300.0;
+const _openMs = 570.0;
 const _closeMs = 180.0;
 
 class _PlusRoute extends PopupRoute<VoidCallback> {
@@ -601,7 +602,7 @@ class _PlusCard extends StatelessWidget {
         final o = _leaving ? _out(v, 140) : _in(v, 0, 180, Curves.easeOut);
         final p = _leaving
             ? _out(v, _closeMs, Curves.easeIn)
-            : _in(v, 0, 220, _house);
+            : _in(v, 0, 320, _house);
         return Opacity(
           opacity: o.clamp(0.0, 1.0),
           child: Transform.translate(
@@ -719,7 +720,7 @@ class _PlusCard extends StatelessWidget {
       textAlign: TextAlign.center,
       style: HaloType.sans(size: 12.5, color: HaloColors.text, height: 1.25),
     );
-    final from = 40.0 + 30 * i;
+    final from = 70.0 + 38 * i;
     return Semantics(
       container: true,
       button: true,
@@ -748,7 +749,7 @@ class _PlusCard extends StatelessWidget {
                     final v = animation.value;
                     final s = _leaving
                         ? 0.3 + 0.7 * _out(v, 160, Curves.easeIn)
-                        : 0.6 + 0.4 * _in(v, from, 200, Curves.easeOutCubic);
+                        : 0.3 + 0.7 * _in(v, from, 420, _spring);
                     final o = _leaving ? _out(v, 120) : _in(v, from, 160);
                     return Opacity(
                       opacity: (o * (t.waits ? 0.45 : 1)).clamp(0.0, 1.0),
@@ -765,10 +766,10 @@ class _PlusCard extends StatelessWidget {
                   child: label,
                   builder: (context, child) {
                     final v = animation.value;
-                    final o = _leaving ? _out(v, 120) : _in(v, from + 30, 180);
+                    final o = _leaving ? _out(v, 120) : _in(v, from + 40, 200);
                     final y = _leaving
                         ? 0.0
-                        : 4 * (1 - _in(v, from + 30, 200, _house));
+                        : 4 * (1 - _in(v, from + 40, 260, _house));
                     return Opacity(
                       opacity: o.clamp(0.0, 1.0),
                       child: Transform.translate(
