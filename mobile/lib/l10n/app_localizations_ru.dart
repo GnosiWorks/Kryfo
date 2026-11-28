@@ -12269,13 +12269,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pickNotOnPhone => 'Фото не пришло. Если оно только в облаке, сначала открой его в Google Фото.';
 
   @override
-  String get settingsBlockAi => 'Запретить ИИ и скриншоты';
+  String get settingsBlockAssist => 'Запретить ИИ и скриншоты';
 
   @override
-  String get settingsBlockAiLine => 'Запрещает скриншоты и не даёт Gemini и другим ассистентам читать Kryfo.';
+  String get settingsBlockAssistLine => 'Запрещает скриншоты и не даёт Gemini и другим ассистентам читать Kryfo.';
 
   @override
-  String get settingsBlockAiLineDesk => 'Запрещает скриншоты и запись экрана окна Kryfo и не пускает его в Windows Recall.';
+  String get settingsBlockAssistLineDesk => 'Запрещает скриншоты и запись экрана окна Kryfo и не пускает его в Windows Recall.';
 
   @override
   String get shareOfflineRow => 'Поделиться Kryfo без интернета';
@@ -13350,19 +13350,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cantStopShotsDesk => 'На компьютерах с Linux скриншоты запретить нельзя. На Windows это делает «Запретить ИИ и скриншоты».';
 
   @override
-  String get cantStopAiHead => 'Запретить ИИ и скриншоты';
+  String get cantStopAssistHead => 'Запретить ИИ и скриншоты';
 
   @override
-  String get cantStopAiA11y => 'На Android с 8 по 13 приложения, которым ты дал доступ к экрану (спецвозможности), по-прежнему могут читать Kryfo. С Android 14 это могут только настоящие спецвозможности вроде TalkBack.';
+  String get cantStopAssistA11y => 'На Android с 8 по 13 приложения, которым ты дал доступ к экрану (спецвозможности), по-прежнему могут читать Kryfo. С Android 14 это могут только настоящие спецвозможности вроде TalkBack.';
 
   @override
-  String get cantStopAiGemini => 'Новая автоматизация экрана в Gemini (Android 16, некоторые телефоны Pixel и Galaxy) работает только в приложениях, которые ты выбрал, и Kryfo среди них нет. Мы пока не смогли её проверить.';
+  String get cantStopAssistGemini => 'Новая автоматизация экрана в Gemini (Android 16, некоторые телефоны Pixel и Galaxy) работает только в приложениях, которые ты выбрал, и Kryfo среди них нет. Мы пока не смогли её проверить.';
 
   @override
-  String get cantStopAiKeyboard => 'Приложение клавиатуры видит, что ты печатаешь, в Kryfo, как и в любом приложении. Пользуйся клавиатурой, которой доверяешь.';
+  String get cantStopAssistKeyboard => 'Приложение клавиатуры видит, что ты печатаешь, в Kryfo, как и в любом приложении. Пользуйся клавиатурой, которой доверяешь.';
 
   @override
-  String get cantStopAiDesk => 'На Windows Recall и захват экрана запрещены. Linux не может их запретить.';
+  String get cantStopAssistDesk => 'На Windows Recall и захват экрана запрещены. Linux не может их запретить.';
 
   @override
   String get cantStopIconHead => 'Скрыть значок приложения';

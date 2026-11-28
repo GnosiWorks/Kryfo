@@ -12126,13 +12126,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pickNotOnPhone => 'ምንም ፎቶ አልደረሰም። በደመና ላይ ብቻ ከሆነ፣ መጀመሪያ በGoogle ፎቶዎች ይክፈቱት።';
 
   @override
-  String get settingsBlockAi => 'AIን እና ስክሪንሾቶችን አግድ';
+  String get settingsBlockAssist => 'AIን እና ስክሪንሾቶችን አግድ';
 
   @override
-  String get settingsBlockAiLine => 'ስክሪንሾቶችን ያግዳል፣ Gemini እና ሌሎች ረዳቶችም Kryfoን እንዳያነቡ ያደርጋል።';
+  String get settingsBlockAssistLine => 'ስክሪንሾቶችን ያግዳል፣ Gemini እና ሌሎች ረዳቶችም Kryfoን እንዳያነቡ ያደርጋል።';
 
   @override
-  String get settingsBlockAiLineDesk => 'የKryfo መስኮት ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ ከWindows Recall ውጭም ያደርገዋል።';
+  String get settingsBlockAssistLineDesk => 'የKryfo መስኮት ስክሪንሾቶችን እና የማያ ቀረጻን ያግዳል፣ ከWindows Recall ውጭም ያደርገዋል።';
 
   @override
   String get shareOfflineRow => 'Kryfoን ያለ ኢንተርኔት አጋራ';
@@ -13202,19 +13202,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cantStopShotsDesk => 'በLinux ኮምፒውተሮች ላይ ስክሪንሾቶች ሊታገዱ አይችሉም። በWindows ላይ AIን እና ስክሪንሾቶችን አግድ ይሸፍነዋል።';
 
   @override
-  String get cantStopAiHead => 'AIን እና ስክሪንሾቶችን አግድ';
+  String get cantStopAssistHead => 'AIን እና ስክሪንሾቶችን አግድ';
 
   @override
-  String get cantStopAiA11y => 'በAndroid 8 እስከ 13፣ የስክሪን መዳረሻ የሰጧቸው መተግበሪያዎች (ተደራሽነት) አሁንም Kryfoን ማንበብ ይችላሉ። ከAndroid 14 ጀምሮ እንደ TalkBack ያሉ እውነተኛ የተደራሽነት መሣሪያዎች ብቻ ይችላሉ።';
+  String get cantStopAssistA11y => 'በAndroid 8 እስከ 13፣ የስክሪን መዳረሻ የሰጧቸው መተግበሪያዎች (ተደራሽነት) አሁንም Kryfoን ማንበብ ይችላሉ። ከAndroid 14 ጀምሮ እንደ TalkBack ያሉ እውነተኛ የተደራሽነት መሣሪያዎች ብቻ ይችላሉ።';
 
   @override
-  String get cantStopAiGemini => 'የGemini አዲሱ የስክሪን አውቶሜሽን (Android 16፣ አንዳንድ Pixel እና Galaxy ስልኮች) እርስዎ በሚመርጧቸው መተግበሪያዎች ብቻ ይሠራል፣ Kryfo ደግሞ ከእነሱ አንዱ አይደለም። እስካሁን ልንሞክረው አልቻልንም።';
+  String get cantStopAssistGemini => 'የGemini አዲሱ የስክሪን አውቶሜሽን (Android 16፣ አንዳንድ Pixel እና Galaxy ስልኮች) እርስዎ በሚመርጧቸው መተግበሪያዎች ብቻ ይሠራል፣ Kryfo ደግሞ ከእነሱ አንዱ አይደለም። እስካሁን ልንሞክረው አልቻልንም።';
 
   @override
-  String get cantStopAiKeyboard => 'የቁልፍ ሰሌዳ መተግበሪያዎ እንደማንኛውም መተግበሪያ በKryfo ውስጥም የሚተይቡትን ያያል። የሚያምኑትን የቁልፍ ሰሌዳ ይጠቀሙ።';
+  String get cantStopAssistKeyboard => 'የቁልፍ ሰሌዳ መተግበሪያዎ እንደማንኛውም መተግበሪያ በKryfo ውስጥም የሚተይቡትን ያያል። የሚያምኑትን የቁልፍ ሰሌዳ ይጠቀሙ።';
 
   @override
-  String get cantStopAiDesk => 'በWindows ላይ Recall እና የስክሪን ቀረጻ ታግደዋል። Linux ሊያግዳቸው አይችልም።';
+  String get cantStopAssistDesk => 'በWindows ላይ Recall እና የስክሪን ቀረጻ ታግደዋል። Linux ሊያግዳቸው አይችልም።';
 
   @override
   String get cantStopIconHead => 'የመተግበሪያውን አዶ መደበቅ';

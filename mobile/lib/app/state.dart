@@ -567,11 +567,11 @@ class AppState extends ChangeNotifier {
   // in a session switch would otherwise hold the decoy's reveal alone
   bool? _secureSent;
   bool? _recentsSent;
-  bool? _blockAiSent;
+  bool? _blockAssistSent;
 
   // the app-wide block of screenshots and assistants, one for the phone:
   // the decoy and the hidden chats see the same
-  bool _blockAi = false;
+  bool _blockAssist = false;
 
   // the first fill of the search index for a history from before it: a
   // batch, a pause, the next, so the app never waits on it. each container

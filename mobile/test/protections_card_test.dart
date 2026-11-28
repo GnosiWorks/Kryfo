@@ -24,7 +24,7 @@ import 'package:kryfo/l10n/dates.dart' show dayMonthMaybeYear;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/last_backup.dart';
 import 'package:kryfo/lock_state.dart';
-import 'package:kryfo/main.dart' show appState, AppStateScreen, kBlockAiKey;
+import 'package:kryfo/main.dart' show appState, AppStateScreen, kBlockAssistKey;
 import 'package:kryfo/screens/backup_screen.dart';
 import 'package:kryfo/screens/pins_screen.dart';
 import 'package:kryfo/screens/settings_screen.dart';
@@ -441,7 +441,7 @@ void main() {
     }
   });
 
-  group('block AI and screenshots', () {
+  group('the assist and screenshot block', () {
     // the window calls, as method=on
     late List<String> told;
     Future<void> world(
@@ -455,7 +455,7 @@ void main() {
       t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         const MethodChannel('halo/platform'),
         (c) async {
-          if (c.method == 'setSecure' || c.method == 'setBlockAi') {
+          if (c.method == 'setSecure' || c.method == 'setBlockAssist') {
             told.add('${c.method}=${(c.arguments as Map)['on']}');
           }
           return null;
@@ -469,7 +469,7 @@ void main() {
       await world(t);
       await t.pumpWidget(devApp(const SettingsScreen(), still: true));
       await _settle(t);
-      expect(_read(t, l10n.settingsBlockAi), (false, l10n.settingsOff));
+      expect(_read(t, l10n.settingsBlockAssist), (false, l10n.settingsOff));
       expect(
         find.text(
           "Stops screenshots, and stops Gemini and other assistants from "
@@ -484,7 +484,7 @@ void main() {
           )
           .dy;
       expect(
-        y(l10n.settingsBlockAi),
+        y(l10n.settingsBlockAssist),
         greaterThan(y(l10n.settingsProtectBackup)),
       );
       expect(
@@ -494,7 +494,7 @@ void main() {
       // a switch, not a page: no chevron
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('blockAiLine')),
+          of: find.byKey(const ValueKey('blockAssistLine')),
           matching: find.byIcon(Icons.chevron_right),
         ),
         findsNothing,
@@ -508,34 +508,34 @@ void main() {
       await world(t);
       await t.pumpWidget(devApp(const SettingsScreen(), still: true));
       await _settle(t);
-      await t.tap(find.byKey(const ValueKey('blockAiLine')));
+      await t.tap(find.byKey(const ValueKey('blockAssistLine')));
       await _settle(t);
-      expect(_read(t, l10n.settingsBlockAi), (true, l10n.settingsOn));
-      expect(appState.blockAiOn, isTrue);
-      expect(await const FlutterSecureStorage().read(key: kBlockAiKey), 'true');
-      expect(told, ['setSecure=true', 'setBlockAi=true']);
+      expect(_read(t, l10n.settingsBlockAssist), (true, l10n.settingsOn));
+      expect(appState.blockAssistOn, isTrue);
+      expect(await const FlutterSecureStorage().read(key: kBlockAssistKey), 'true');
+      expect(told, ['setSecure=true', 'setBlockAssist=true']);
       // a switch to a screen reader, said on or off
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('blockAiLine')),
+          of: find.byKey(const ValueKey('blockAssistLine')),
           matching: find.byWidgetPredicate(
             (w) => w is Semantics && w.properties.toggled == true,
           ),
         ),
         findsOneWidget,
       );
-      await t.tap(find.byKey(const ValueKey('blockAiLine')));
+      await t.tap(find.byKey(const ValueKey('blockAssistLine')));
       await _settle(t);
-      expect(_read(t, l10n.settingsBlockAi), (false, l10n.settingsOff));
+      expect(_read(t, l10n.settingsBlockAssist), (false, l10n.settingsOff));
       expect(
-        await const FlutterSecureStorage().read(key: kBlockAiKey),
+        await const FlutterSecureStorage().read(key: kBlockAssistKey),
         'false',
       );
       expect(told, [
         'setSecure=true',
-        'setBlockAi=true',
+        'setBlockAssist=true',
         'setSecure=false',
-        'setBlockAi=false',
+        'setBlockAssist=false',
       ]);
       await devClose(t);
     });
@@ -543,16 +543,16 @@ void main() {
     testWidgets('the decoy shows and turns the same switch', (t) async {
       await world(
         t,
-        store: {kBlockAiKey: 'true'},
+        store: {kBlockAssistKey: 'true'},
         container: HaloContainer.decoy,
       );
       await t.pumpWidget(devApp(const SettingsScreen(), still: true));
       await _settle(t);
-      expect(_read(t, l10n.settingsBlockAi), (true, l10n.settingsOn));
-      await t.tap(find.byKey(const ValueKey('blockAiLine')));
+      expect(_read(t, l10n.settingsBlockAssist), (true, l10n.settingsOn));
+      await t.tap(find.byKey(const ValueKey('blockAssistLine')));
       await _settle(t);
       expect(
-        await const FlutterSecureStorage().read(key: kBlockAiKey),
+        await const FlutterSecureStorage().read(key: kBlockAssistKey),
         'false',
       );
       await devClose(t);
@@ -562,7 +562,7 @@ void main() {
       t,
     ) async {
       for (final locale in [const Locale('en'), const Locale('ar')]) {
-        await world(t, store: {kBlockAiKey: 'true'});
+        await world(t, store: {kBlockAssistKey: 'true'});
         setL10nLocale(locale);
         addTearDown(() => setL10nLocale(const Locale('en')));
         t.view.physicalSize = const Size(640, 4000);
@@ -571,7 +571,7 @@ void main() {
         );
         await _settle(t);
         expect(t.takeException(), isNull);
-        expect(_line(t, l10n.settingsBlockAi), isNotNull);
+        expect(_line(t, l10n.settingsBlockAssist), isNotNull);
         await devClose(t);
       }
     });
@@ -595,7 +595,7 @@ void main() {
         expect(_line(t, 'Screenshots'), isNull);
         expect(_line(t, l10n.settingsProtectBackup), isNotNull);
         // a computer cannot keep its window from screenshots
-        expect(_line(t, l10n.settingsBlockAi), isNull);
+        expect(_line(t, l10n.settingsBlockAssist), isNull);
         await devClose(t);
       });
     }
@@ -605,13 +605,13 @@ void main() {
     ) async {
       await _world(t, size: const Size(2560, 4000));
       _desk(_Lock(ComputerSeal.keyring));
-      blockAiWindowsForTest = true;
-      addTearDown(() => blockAiWindowsForTest = null);
+      blockAssistWindowsForTest = true;
+      addTearDown(() => blockAssistWindowsForTest = null);
       await t.pumpWidget(devApp(const SettingsScreen(), still: true));
       await _settle(t);
-      final line = _line(t, l10n.settingsBlockAi);
+      final line = _line(t, l10n.settingsBlockAssist);
       expect(line, isNotNull);
-      expect(line!.note, l10n.settingsBlockAiLineDesk);
+      expect(line!.note, l10n.settingsBlockAssistLineDesk);
       expect(line.note, contains('Windows Recall'));
       await devClose(t);
     });

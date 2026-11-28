@@ -12128,13 +12128,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pickNotOnPhone => 'Aucune photo n\'est arrivée. Si elle n\'est que dans le cloud, ouvrez-la d\'abord dans Google Photos.';
 
   @override
-  String get settingsBlockAi => 'Bloquer l’IA et les captures';
+  String get settingsBlockAssist => 'Bloquer l’IA et les captures';
 
   @override
-  String get settingsBlockAiLine => 'Empêche les captures d’écran et empêche Gemini et les autres assistants de lire Kryfo.';
+  String get settingsBlockAssistLine => 'Empêche les captures d’écran et empêche Gemini et les autres assistants de lire Kryfo.';
 
   @override
-  String get settingsBlockAiLineDesk => 'Empêche les captures et l’enregistrement de l’écran de la fenêtre Kryfo, et la tient à l’écart de Windows Recall.';
+  String get settingsBlockAssistLineDesk => 'Empêche les captures et l’enregistrement de l’écran de la fenêtre Kryfo, et la tient à l’écart de Windows Recall.';
 
   @override
   String get shareOfflineRow => 'Partager Kryfo hors ligne';
@@ -13204,19 +13204,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cantStopShotsDesk => 'Sur les ordinateurs Linux, les captures ne peuvent pas être bloquées. Sous Windows, Bloquer l’IA et les captures s’en charge.';
 
   @override
-  String get cantStopAiHead => 'Bloquer l’IA et les captures';
+  String get cantStopAssistHead => 'Bloquer l’IA et les captures';
 
   @override
-  String get cantStopAiA11y => 'Sous Android 8 à 13, les applis à qui vous avez donné accès à l’écran (accessibilité) peuvent toujours lire Kryfo. À partir d’Android 14, seuls de vrais outils d’accessibilité comme TalkBack le peuvent.';
+  String get cantStopAssistA11y => 'Sous Android 8 à 13, les applis à qui vous avez donné accès à l’écran (accessibilité) peuvent toujours lire Kryfo. À partir d’Android 14, seuls de vrais outils d’accessibilité comme TalkBack le peuvent.';
 
   @override
-  String get cantStopAiGemini => 'L’automatisation d’écran plus récente de Gemini (Android 16, certains téléphones Pixel et Galaxy) ne fonctionne que dans les applis que vous choisissez, et Kryfo n’en fait pas partie. Nous n’avons pas encore pu la tester.';
+  String get cantStopAssistGemini => 'L’automatisation d’écran plus récente de Gemini (Android 16, certains téléphones Pixel et Galaxy) ne fonctionne que dans les applis que vous choisissez, et Kryfo n’en fait pas partie. Nous n’avons pas encore pu la tester.';
 
   @override
-  String get cantStopAiKeyboard => 'Votre appli de clavier voit ce que vous tapez, dans Kryfo comme dans toute appli. Utilisez un clavier en qui vous avez confiance.';
+  String get cantStopAssistKeyboard => 'Votre appli de clavier voit ce que vous tapez, dans Kryfo comme dans toute appli. Utilisez un clavier en qui vous avez confiance.';
 
   @override
-  String get cantStopAiDesk => 'Sous Windows, Recall et la capture d’écran sont bloqués. Linux ne peut pas les bloquer.';
+  String get cantStopAssistDesk => 'Sous Windows, Recall et la capture d’écran sont bloqués. Linux ne peut pas les bloquer.';
 
   @override
   String get cantStopIconHead => 'Masquer l’icône de l’appli';

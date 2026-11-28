@@ -12108,13 +12108,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pickNotOnPhone => 'هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید.';
 
   @override
-  String get settingsBlockAi => 'جلوگیری از هوش مصنوعی و اسکرین‌شات';
+  String get settingsBlockAssist => 'جلوگیری از هوش مصنوعی و اسکرین‌شات';
 
   @override
-  String get settingsBlockAiLine => 'جلوی اسکرین‌شات را می‌گیرد و نمی‌گذارد Gemini و دستیارهای دیگر Kryfo را بخوانند.';
+  String get settingsBlockAssistLine => 'جلوی اسکرین‌شات را می‌گیرد و نمی‌گذارد Gemini و دستیارهای دیگر Kryfo را بخوانند.';
 
   @override
-  String get settingsBlockAiLineDesk => 'جلوی اسکرین‌شات و ضبط صفحه از پنجره‌ی Kryfo را می‌گیرد و آن را از Windows Recall دور نگه می‌دارد.';
+  String get settingsBlockAssistLineDesk => 'جلوی اسکرین‌شات و ضبط صفحه از پنجره‌ی Kryfo را می‌گیرد و آن را از Windows Recall دور نگه می‌دارد.';
 
   @override
   String get shareOfflineRow => 'هم‌رسانی Kryfo بدون اینترنت';
@@ -13184,19 +13184,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cantStopShotsDesk => 'روی رایانه‌های لینوکس نمی‌شود جلوی اسکرین‌شات را گرفت. روی ویندوز، «جلوگیری از هوش مصنوعی و اسکرین‌شات» این کار را می‌کند.';
 
   @override
-  String get cantStopAiHead => 'جلوگیری از هوش مصنوعی و اسکرین‌شات';
+  String get cantStopAssistHead => 'جلوگیری از هوش مصنوعی و اسکرین‌شات';
 
   @override
-  String get cantStopAiA11y => 'در اندروید ۸ تا ۱۳، برنامه‌هایی که به آن‌ها دسترسی به صفحه داده‌اید (دسترس‌پذیری) همچنان می‌توانند Kryfo را بخوانند. از اندروید ۱۴، فقط ابزارهای واقعی دسترس‌پذیری مثل TalkBack می‌توانند.';
+  String get cantStopAssistA11y => 'در اندروید ۸ تا ۱۳، برنامه‌هایی که به آن‌ها دسترسی به صفحه داده‌اید (دسترس‌پذیری) همچنان می‌توانند Kryfo را بخوانند. از اندروید ۱۴، فقط ابزارهای واقعی دسترس‌پذیری مثل TalkBack می‌توانند.';
 
   @override
-  String get cantStopAiGemini => 'خودکارسازی صفحه‌ی جدیدتر Gemini (اندروید ۱۶، برخی گوشی‌های Pixel و Galaxy) فقط در برنامه‌هایی کار می‌کند که شما انتخاب می‌کنید، و Kryfo یکی از آن‌ها نیست. هنوز نتوانسته‌ایم آن را آزمایش کنیم.';
+  String get cantStopAssistGemini => 'خودکارسازی صفحه‌ی جدیدتر Gemini (اندروید ۱۶، برخی گوشی‌های Pixel و Galaxy) فقط در برنامه‌هایی کار می‌کند که شما انتخاب می‌کنید، و Kryfo یکی از آن‌ها نیست. هنوز نتوانسته‌ایم آن را آزمایش کنیم.';
 
   @override
-  String get cantStopAiKeyboard => 'برنامه‌ی صفحه‌کلید شما آنچه را تایپ می‌کنید می‌بیند، در Kryfo هم مثل هر برنامه‌ی دیگری. از صفحه‌کلیدی استفاده کنید که به آن اعتماد دارید.';
+  String get cantStopAssistKeyboard => 'برنامه‌ی صفحه‌کلید شما آنچه را تایپ می‌کنید می‌بیند، در Kryfo هم مثل هر برنامه‌ی دیگری. از صفحه‌کلیدی استفاده کنید که به آن اعتماد دارید.';
 
   @override
-  String get cantStopAiDesk => 'روی ویندوز، Recall و ضبط صفحه مسدود می‌شوند. لینوکس نمی‌تواند جلوی آن‌ها را بگیرد.';
+  String get cantStopAssistDesk => 'روی ویندوز، Recall و ضبط صفحه مسدود می‌شوند. لینوکس نمی‌تواند جلوی آن‌ها را بگیرد.';
 
   @override
   String get cantStopIconHead => 'پنهان کردن آیکون برنامه';

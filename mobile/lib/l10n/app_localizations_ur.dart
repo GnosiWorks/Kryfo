@@ -12126,13 +12126,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pickNotOnPhone => 'کوئی تصویر نہیں آئی۔ اگر یہ صرف کلاؤڈ میں ہے تو پہلے اسے Google Photos میں کھولیں۔';
 
   @override
-  String get settingsBlockAi => 'AI اور اسکرین شاٹ روکیں';
+  String get settingsBlockAssist => 'AI اور اسکرین شاٹ روکیں';
 
   @override
-  String get settingsBlockAiLine => 'اسکرین شاٹ روکتا ہے، اور Gemini اور دوسرے اسسٹنٹس کو Kryfo پڑھنے سے روکتا ہے۔';
+  String get settingsBlockAssistLine => 'اسکرین شاٹ روکتا ہے، اور Gemini اور دوسرے اسسٹنٹس کو Kryfo پڑھنے سے روکتا ہے۔';
 
   @override
-  String get settingsBlockAiLineDesk => 'Kryfo کی ونڈو کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور اسے Windows Recall سے باہر رکھتا ہے۔';
+  String get settingsBlockAssistLineDesk => 'Kryfo کی ونڈو کے اسکرین شاٹ اور اسکرین ریکارڈنگ روکتا ہے، اور اسے Windows Recall سے باہر رکھتا ہے۔';
 
   @override
   String get shareOfflineRow => 'Kryfo آف لائن شیئر کریں';
@@ -13202,19 +13202,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cantStopShotsDesk => 'Linux کمپیوٹرز پر اسکرین شاٹ نہیں روکے جا سکتے۔ Windows پر AI اور اسکرین شاٹ روکیں یہ کام کرتا ہے۔';
 
   @override
-  String get cantStopAiHead => 'AI اور اسکرین شاٹ روکیں';
+  String get cantStopAssistHead => 'AI اور اسکرین شاٹ روکیں';
 
   @override
-  String get cantStopAiA11y => 'Android 8 سے 13 پر، جن ایپس کو آپ نے اسکرین تک رسائی دی ہے (رسائی کی سہولت) وہ اب بھی Kryfo پڑھ سکتی ہیں۔ Android 14 سے صرف TalkBack جیسے اصل رسائی کے ٹولز پڑھ سکتے ہیں۔';
+  String get cantStopAssistA11y => 'Android 8 سے 13 پر، جن ایپس کو آپ نے اسکرین تک رسائی دی ہے (رسائی کی سہولت) وہ اب بھی Kryfo پڑھ سکتی ہیں۔ Android 14 سے صرف TalkBack جیسے اصل رسائی کے ٹولز پڑھ سکتے ہیں۔';
 
   @override
-  String get cantStopAiGemini => 'Gemini کی نئی اسکرین آٹومیشن (Android 16، کچھ Pixel اور Galaxy فونز) صرف اُن ایپس میں کام کرتی ہے جنہیں آپ چنتے ہیں، اور Kryfo ان میں سے نہیں ہے۔ ہم ابھی تک اسے ٹیسٹ نہیں کر سکے۔';
+  String get cantStopAssistGemini => 'Gemini کی نئی اسکرین آٹومیشن (Android 16، کچھ Pixel اور Galaxy فونز) صرف اُن ایپس میں کام کرتی ہے جنہیں آپ چنتے ہیں، اور Kryfo ان میں سے نہیں ہے۔ ہم ابھی تک اسے ٹیسٹ نہیں کر سکے۔';
 
   @override
-  String get cantStopAiKeyboard => 'آپ کی کی بورڈ ایپ دیکھتی ہے کہ آپ کیا ٹائپ کرتے ہیں، ہر ایپ کی طرح Kryfo میں بھی۔ ایسا کی بورڈ استعمال کریں جس پر آپ بھروسا کرتے ہیں۔';
+  String get cantStopAssistKeyboard => 'آپ کی کی بورڈ ایپ دیکھتی ہے کہ آپ کیا ٹائپ کرتے ہیں، ہر ایپ کی طرح Kryfo میں بھی۔ ایسا کی بورڈ استعمال کریں جس پر آپ بھروسا کرتے ہیں۔';
 
   @override
-  String get cantStopAiDesk => 'Windows پر Recall اور اسکرین کیپچر روکے جاتے ہیں۔ Linux انہیں نہیں روک سکتا۔';
+  String get cantStopAssistDesk => 'Windows پر Recall اور اسکرین کیپچر روکے جاتے ہیں۔ Linux انہیں نہیں روک سکتا۔';
 
   @override
   String get cantStopIconHead => 'ایپ کا آئیکن چھپانا';

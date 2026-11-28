@@ -12055,13 +12055,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get pickNotOnPhone => 'Tidak ada foto yang masuk. Kalau fotonya hanya ada di cloud, buka dulu di Google Foto.';
 
   @override
-  String get settingsBlockAi => 'Blokir AI dan tangkapan layar';
+  String get settingsBlockAssist => 'Blokir AI dan tangkapan layar';
 
   @override
-  String get settingsBlockAiLine => 'Mencegah tangkapan layar, dan menghentikan Gemini serta asisten lain membaca Kryfo.';
+  String get settingsBlockAssistLine => 'Mencegah tangkapan layar, dan menghentikan Gemini serta asisten lain membaca Kryfo.';
 
   @override
-  String get settingsBlockAiLineDesk => 'Mencegah tangkapan dan rekaman layar jendela Kryfo, dan menjauhkannya dari Windows Recall.';
+  String get settingsBlockAssistLineDesk => 'Mencegah tangkapan dan rekaman layar jendela Kryfo, dan menjauhkannya dari Windows Recall.';
 
   @override
   String get shareOfflineRow => 'Bagikan Kryfo secara offline';
@@ -13126,19 +13126,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get cantStopShotsDesk => 'Di komputer Linux tangkapan layar tidak bisa diblokir. Di Windows, Blokir AI dan tangkapan layar menanganinya.';
 
   @override
-  String get cantStopAiHead => 'Blokir AI dan tangkapan layar';
+  String get cantStopAssistHead => 'Blokir AI dan tangkapan layar';
 
   @override
-  String get cantStopAiA11y => 'Di Android 8 sampai 13, aplikasi yang kamu beri akses layar (aksesibilitas) tetap bisa membaca Kryfo. Mulai Android 14, hanya alat aksesibilitas sungguhan seperti TalkBack yang bisa.';
+  String get cantStopAssistA11y => 'Di Android 8 sampai 13, aplikasi yang kamu beri akses layar (aksesibilitas) tetap bisa membaca Kryfo. Mulai Android 14, hanya alat aksesibilitas sungguhan seperti TalkBack yang bisa.';
 
   @override
-  String get cantStopAiGemini => 'Otomatisasi layar Gemini yang lebih baru (Android 16, sebagian ponsel Pixel dan Galaxy) hanya bekerja di aplikasi yang kamu pilih, dan Kryfo bukan salah satunya. Kami belum bisa mengujinya.';
+  String get cantStopAssistGemini => 'Otomatisasi layar Gemini yang lebih baru (Android 16, sebagian ponsel Pixel dan Galaxy) hanya bekerja di aplikasi yang kamu pilih, dan Kryfo bukan salah satunya. Kami belum bisa mengujinya.';
 
   @override
-  String get cantStopAiKeyboard => 'Aplikasi keyboard-mu melihat apa yang kamu ketik, di Kryfo seperti di semua aplikasi. Pakai keyboard yang kamu percaya.';
+  String get cantStopAssistKeyboard => 'Aplikasi keyboard-mu melihat apa yang kamu ketik, di Kryfo seperti di semua aplikasi. Pakai keyboard yang kamu percaya.';
 
   @override
-  String get cantStopAiDesk => 'Di Windows, Recall dan perekaman layar diblokir. Linux tidak bisa memblokirnya.';
+  String get cantStopAssistDesk => 'Di Windows, Recall dan perekaman layar diblokir. Linux tidak bisa memblokirnya.';
 
   @override
   String get cantStopIconHead => 'Menyembunyikan ikon aplikasi';

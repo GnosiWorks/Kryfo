@@ -12059,13 +12059,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pickNotOnPhone => '写真を受け取れませんでした。クラウドにしかない場合は、先に Google フォトで開いてください。';
 
   @override
-  String get settingsBlockAi => 'AIとスクリーンショットをブロック';
+  String get settingsBlockAssist => 'AIとスクリーンショットをブロック';
 
   @override
-  String get settingsBlockAiLine => 'スクリーンショットをブロックし、Geminiやその他のアシスタントがKryfoを読み取れないようにします。';
+  String get settingsBlockAssistLine => 'スクリーンショットをブロックし、Geminiやその他のアシスタントがKryfoを読み取れないようにします。';
 
   @override
-  String get settingsBlockAiLineDesk => 'Kryfoのウィンドウのスクリーンショットと画面録画をブロックし、Windows Recallに記録されないようにします。';
+  String get settingsBlockAssistLineDesk => 'Kryfoのウィンドウのスクリーンショットと画面録画をブロックし、Windows Recallに記録されないようにします。';
 
   @override
   String get shareOfflineRow => 'Kryfoをオフラインで共有';
@@ -13130,19 +13130,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cantStopShotsDesk => 'Linux のパソコンではスクリーンショットをブロックできません。Windows では「AIとスクリーンショットをブロック」で防げます。';
 
   @override
-  String get cantStopAiHead => 'AIとスクリーンショットをブロック';
+  String get cantStopAssistHead => 'AIとスクリーンショットをブロック';
 
   @override
-  String get cantStopAiA11y => 'Android 8〜13 では、画面へのアクセスを許可したアプリ（ユーザー補助）は引き続き Kryfo を読み取れます。Android 14 以降は、TalkBack のような本来のユーザー補助ツールだけが読み取れます。';
+  String get cantStopAssistA11y => 'Android 8〜13 では、画面へのアクセスを許可したアプリ（ユーザー補助）は引き続き Kryfo を読み取れます。Android 14 以降は、TalkBack のような本来のユーザー補助ツールだけが読み取れます。';
 
   @override
-  String get cantStopAiGemini => 'Gemini の新しい画面操作機能（Android 16、一部の Pixel と Galaxy）は、あなたが選んだアプリでしか動かず、Kryfo はそこに含まれません。まだテストはできていません。';
+  String get cantStopAssistGemini => 'Gemini の新しい画面操作機能（Android 16、一部の Pixel と Galaxy）は、あなたが選んだアプリでしか動かず、Kryfo はそこに含まれません。まだテストはできていません。';
 
   @override
-  String get cantStopAiKeyboard => 'キーボードアプリは、どのアプリでも同じように、Kryfo で入力する内容も見ています。信頼できるキーボードを使ってください。';
+  String get cantStopAssistKeyboard => 'キーボードアプリは、どのアプリでも同じように、Kryfo で入力する内容も見ています。信頼できるキーボードを使ってください。';
 
   @override
-  String get cantStopAiDesk => 'Windows では Recall と画面キャプチャがブロックされます。Linux ではブロックできません。';
+  String get cantStopAssistDesk => 'Windows では Recall と画面キャプチャがブロックされます。Linux ではブロックできません。';
 
   @override
   String get cantStopIconHead => 'アプリアイコンを隠す';

@@ -12059,13 +12059,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pickNotOnPhone => '사진이 들어오지 않았어요. 클라우드에만 있다면 먼저 Google 포토에서 열어 주세요.';
 
   @override
-  String get settingsBlockAi => 'AI와 스크린샷 막기';
+  String get settingsBlockAssist => 'AI와 스크린샷 막기';
 
   @override
-  String get settingsBlockAiLine => '스크린샷을 막고 Gemini와 다른 어시스턴트가 Kryfo를 읽지 못하게 해요.';
+  String get settingsBlockAssistLine => '스크린샷을 막고 Gemini와 다른 어시스턴트가 Kryfo를 읽지 못하게 해요.';
 
   @override
-  String get settingsBlockAiLineDesk => 'Kryfo 창의 스크린샷과 화면 녹화를 막고, Windows Recall에 남지 않게 해요.';
+  String get settingsBlockAssistLineDesk => 'Kryfo 창의 스크린샷과 화면 녹화를 막고, Windows Recall에 남지 않게 해요.';
 
   @override
   String get shareOfflineRow => 'Kryfo 오프라인으로 공유';
@@ -13130,19 +13130,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cantStopShotsDesk => 'Linux 컴퓨터에서는 스크린샷을 막을 수 없어요. Windows에서는 AI와 스크린샷 막기가 막아 줘요.';
 
   @override
-  String get cantStopAiHead => 'AI와 스크린샷 막기';
+  String get cantStopAssistHead => 'AI와 스크린샷 막기';
 
   @override
-  String get cantStopAiA11y => 'Android 8~13에서는 화면 접근을 허용한 앱(접근성)이 여전히 Kryfo를 읽을 수 있어요. Android 14부터는 TalkBack 같은 실제 접근성 도구만 읽을 수 있어요.';
+  String get cantStopAssistA11y => 'Android 8~13에서는 화면 접근을 허용한 앱(접근성)이 여전히 Kryfo를 읽을 수 있어요. Android 14부터는 TalkBack 같은 실제 접근성 도구만 읽을 수 있어요.';
 
   @override
-  String get cantStopAiGemini => 'Gemini의 새로운 화면 자동화(Android 16, 일부 Pixel 및 Galaxy 휴대폰)는 직접 고른 앱에서만 작동하고, Kryfo는 거기에 포함되지 않아요. 아직 테스트해 보지 못했어요.';
+  String get cantStopAssistGemini => 'Gemini의 새로운 화면 자동화(Android 16, 일부 Pixel 및 Galaxy 휴대폰)는 직접 고른 앱에서만 작동하고, Kryfo는 거기에 포함되지 않아요. 아직 테스트해 보지 못했어요.';
 
   @override
-  String get cantStopAiKeyboard => '키보드 앱은 다른 모든 앱에서처럼 Kryfo에서도 입력하는 내용을 봐요. 믿을 수 있는 키보드를 쓰세요.';
+  String get cantStopAssistKeyboard => '키보드 앱은 다른 모든 앱에서처럼 Kryfo에서도 입력하는 내용을 봐요. 믿을 수 있는 키보드를 쓰세요.';
 
   @override
-  String get cantStopAiDesk => 'Windows에서는 Recall과 화면 캡처가 차단돼요. Linux에서는 막을 수 없어요.';
+  String get cantStopAssistDesk => 'Windows에서는 Recall과 화면 캡처가 차단돼요. Linux에서는 막을 수 없어요.';
 
   @override
   String get cantStopIconHead => '앱 아이콘 숨기기';

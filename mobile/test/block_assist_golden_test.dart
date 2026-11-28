@@ -44,10 +44,10 @@ void main() {
               onTap: () {},
             ),
             ProtectionLine(
-              l10n.settingsBlockAi,
+              l10n.settingsBlockAssist,
               on,
               on ? l10n.settingsOn : l10n.settingsOff,
-              note: l10n.settingsBlockAiLine,
+              note: l10n.settingsBlockAssistLine,
               toggle: true,
               onTap: () {},
             ),
@@ -80,7 +80,7 @@ void main() {
       expect(t.takeException(), isNull);
       await expectLater(
         find.byType(Scaffold),
-        matchesGoldenFile('goldens/block_ai_line_$name.png'),
+        matchesGoldenFile('goldens/block_assist_line_$name.png'),
       );
     });
   }

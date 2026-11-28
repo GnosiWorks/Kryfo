@@ -12055,13 +12055,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pickNotOnPhone => 'Chưa nhận được ảnh nào. Nếu ảnh chỉ có trên đám mây, hãy mở nó trong Google Photos trước.';
 
   @override
-  String get settingsBlockAi => 'Chặn AI và chụp màn hình';
+  String get settingsBlockAssist => 'Chặn AI và chụp màn hình';
 
   @override
-  String get settingsBlockAiLine => 'Chặn chụp màn hình, và ngăn Gemini cùng các trợ lý khác đọc Kryfo.';
+  String get settingsBlockAssistLine => 'Chặn chụp màn hình, và ngăn Gemini cùng các trợ lý khác đọc Kryfo.';
 
   @override
-  String get settingsBlockAiLineDesk => 'Chặn chụp và quay màn hình cửa sổ Kryfo, và giữ nó ngoài Windows Recall.';
+  String get settingsBlockAssistLineDesk => 'Chặn chụp và quay màn hình cửa sổ Kryfo, và giữ nó ngoài Windows Recall.';
 
   @override
   String get shareOfflineRow => 'Chia sẻ Kryfo ngoại tuyến';
@@ -13126,19 +13126,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cantStopShotsDesk => 'Trên máy tính Linux không thể chặn chụp màn hình. Trên Windows, Chặn AI và chụp màn hình lo việc này.';
 
   @override
-  String get cantStopAiHead => 'Chặn AI và chụp màn hình';
+  String get cantStopAssistHead => 'Chặn AI và chụp màn hình';
 
   @override
-  String get cantStopAiA11y => 'Trên Android 8 đến 13, các ứng dụng bạn cho quyền truy cập màn hình (hỗ trợ tiếp cận) vẫn đọc được Kryfo. Từ Android 14, chỉ những công cụ hỗ trợ tiếp cận thật như TalkBack mới đọc được.';
+  String get cantStopAssistA11y => 'Trên Android 8 đến 13, các ứng dụng bạn cho quyền truy cập màn hình (hỗ trợ tiếp cận) vẫn đọc được Kryfo. Từ Android 14, chỉ những công cụ hỗ trợ tiếp cận thật như TalkBack mới đọc được.';
 
   @override
-  String get cantStopAiGemini => 'Tính năng tự động thao tác màn hình mới hơn của Gemini (Android 16, một số điện thoại Pixel và Galaxy) chỉ chạy trong các ứng dụng bạn chọn, và Kryfo không nằm trong số đó. Chúng tôi chưa thử được.';
+  String get cantStopAssistGemini => 'Tính năng tự động thao tác màn hình mới hơn của Gemini (Android 16, một số điện thoại Pixel và Galaxy) chỉ chạy trong các ứng dụng bạn chọn, và Kryfo không nằm trong số đó. Chúng tôi chưa thử được.';
 
   @override
-  String get cantStopAiKeyboard => 'Ứng dụng bàn phím thấy những gì bạn gõ, trong Kryfo cũng như trong mọi ứng dụng. Hãy dùng bàn phím bạn tin tưởng.';
+  String get cantStopAssistKeyboard => 'Ứng dụng bàn phím thấy những gì bạn gõ, trong Kryfo cũng như trong mọi ứng dụng. Hãy dùng bàn phím bạn tin tưởng.';
 
   @override
-  String get cantStopAiDesk => 'Trên Windows, Recall và việc quay chụp màn hình bị chặn. Linux không chặn được chúng.';
+  String get cantStopAssistDesk => 'Trên Windows, Recall và việc quay chụp màn hình bị chặn. Linux không chặn được chúng.';
 
   @override
   String get cantStopIconHead => 'Ẩn biểu tượng ứng dụng';

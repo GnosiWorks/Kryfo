@@ -68,26 +68,26 @@ bool get shotsHonouredHere => !onDesktop;
 
 /// the app-wide block of screenshots and assistants: phones, and windows,
 /// which keeps the window out of captures and Recall. linux has none
-bool get blockAiHere => !onDesktop || blockAiWindows;
+bool get blockAssistHere => !onDesktop || blockAssistWindows;
 
 /// windows, whose window can be kept out of captures
-bool get blockAiWindows => blockAiWindowsForTest ?? Platform.isWindows;
+bool get blockAssistWindows => blockAssistWindowsForTest ?? Platform.isWindows;
 @visibleForTesting
-bool? blockAiWindowsForTest;
+bool? blockAssistWindowsForTest;
 
 /// windows 11's first build, where Recall can be
 const kRecallBuild = 22000;
 
 /// the switch before the person ever touched it: on for windows 11, off on
 /// windows 10, linux and phones
-bool blockAiByDefault({required bool windows, required int build}) =>
+bool blockAssistByDefault({required bool windows, required int build}) =>
     windows && build >= kRecallBuild;
 
 /// the default here: the runner says the windows build. one that will not
 /// say is taken for off
-Future<bool> blockAiDefaultHere() async {
-  if (!onDesktop || !blockAiWindows) return false;
-  return blockAiByDefault(windows: true, build: await deskWindowsBuild());
+Future<bool> blockAssistDefaultHere() async {
+  if (!onDesktop || !blockAssistWindows) return false;
+  return blockAssistByDefault(windows: true, build: await deskWindowsBuild());
 }
 
 /// the windows build as the kernel has it, from the runner: 0 when it will

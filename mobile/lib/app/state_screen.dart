@@ -4,7 +4,7 @@
 part of '../main.dart';
 
 // the app-wide block's switch in the secure store, one for the phone
-const kBlockAiKey = 'kryfo.blockai.on';
+const kBlockAssistKey = 'kryfo.blockassist.on';
 
 extension AppStateScreen on AppState {
   // the lock read, set, up, and the vault open move the flag and the
@@ -29,14 +29,14 @@ extension AppStateScreen on AppState {
     String? kept;
     var read = false;
     try {
-      kept = await secureStore.read(key: kBlockAiKey);
+      kept = await secureStore.read(key: kBlockAssistKey);
       read = true;
     } catch (e) {
-      dlog('block ai: not read (${e.runtimeType})');
-      _blockAi = true;
+      dlog('assist block: not read (${e.runtimeType})');
+      _blockAssist = true;
     }
     if (read) {
-      _blockAi = kept == null ? await blockAiDefaultHere() : kept == 'true';
+      _blockAssist = kept == null ? await blockAssistDefaultHere() : kept == 'true';
     }
     _noRecentsSwitch = await _oldAndroid();
     if (_lockWas == null) {
@@ -237,7 +237,7 @@ extension AppStateScreen on AppState {
   /// screen, the hidden chats, a pin on android 12 and older or the old
   /// switch's card
   bool get windowSecure =>
-      _blockAi ||
+      _blockAssist ||
       secureForced ||
       lockState.locked ||
       lockState.inVault ||
@@ -254,19 +254,19 @@ extension AppStateScreen on AppState {
 
   /// the app-wide block: screenshots, the recents picture and what
   /// assistants read of the window, on every session alike
-  bool get blockAiOn => _blockAi;
+  bool get blockAssistOn => _blockAssist;
 
   /// kept before the window moves, so a restart finds it. false when the
   /// store refused it and nothing changed
-  Future<bool> setBlockAi(bool on) async {
-    if (on == _blockAi) return true;
+  Future<bool> setBlockAssist(bool on) async {
+    if (on == _blockAssist) return true;
     try {
-      await secureStore.write(key: kBlockAiKey, value: on ? 'true' : 'false');
+      await secureStore.write(key: kBlockAssistKey, value: on ? 'true' : 'false');
     } catch (e) {
-      dlog('block ai: not kept (${e.runtimeType})');
+      dlog('assist block: not kept (${e.runtimeType})');
       return false;
     }
-    _blockAi = on;
+    _blockAssist = on;
     notifyListeners();
     await _applyScreenSecure();
     return true;
@@ -284,7 +284,7 @@ extension AppStateScreen on AppState {
   Future<void> windowAttached() async {
     _secureSent = null;
     _recentsSent = null;
-    _blockAiSent = null;
+    _blockAssistSent = null;
     if (_lockWas == null) return;
     await _applyScreenSecure();
   }
@@ -312,7 +312,7 @@ extension AppStateScreen on AppState {
       }
       if (!ok && _secureSent == on) _secureSent = null;
     }
-    await _sendBlockAi();
+    await _sendBlockAssist();
     final hide = recentsHidden;
     if (hide == _recentsSent) return;
     _recentsSent = hide;
@@ -334,21 +334,21 @@ extension AppStateScreen on AppState {
 
   // what assistants may read past the flag: after the flag, so the window
   // is covered before anything else moves
-  Future<void> _sendBlockAi() async {
-    final on = _blockAi;
-    if (on == _blockAiSent) return;
-    _blockAiSent = on;
+  Future<void> _sendBlockAssist() async {
+    final on = _blockAssist;
+    if (on == _blockAssistSent) return;
+    _blockAssistSent = on;
     var told = false;
     for (var tries = 0; tries < 2; tries++) {
       try {
-        await AppState._platformChannel.invokeMethod('setBlockAi', {'on': on});
+        await AppState._platformChannel.invokeMethod('setBlockAssist', {'on': on});
         told = true;
         break;
       } catch (e) {
-        dlog('setBlockAi: $e');
-        if (_blockAiSent != on) break;
+        dlog('setBlockAssist: $e');
+        if (_blockAssistSent != on) break;
       }
     }
-    if (!told && _blockAiSent == on) _blockAiSent = null;
+    if (!told && _blockAssistSent == on) _blockAssistSent = null;
   }
 }

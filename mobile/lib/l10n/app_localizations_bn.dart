@@ -12126,13 +12126,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pickNotOnPhone => 'কোনো ছবি আসেনি। যদি এটি শুধু ক্লাউডে থাকে, তাহলে আগে Google Photos-এ খুলুন।';
 
   @override
-  String get settingsBlockAi => 'AI ও স্ক্রিনশট আটকান';
+  String get settingsBlockAssist => 'AI ও স্ক্রিনশট আটকান';
 
   @override
-  String get settingsBlockAiLine => 'স্ক্রিনশট আটকায়, আর Gemini ও অন্য সহকারীদের Kryfo পড়তে দেয় না।';
+  String get settingsBlockAssistLine => 'স্ক্রিনশট আটকায়, আর Gemini ও অন্য সহকারীদের Kryfo পড়তে দেয় না।';
 
   @override
-  String get settingsBlockAiLineDesk => 'Kryfo-র উইন্ডোর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর এটিকে Windows Recall থেকে দূরে রাখে।';
+  String get settingsBlockAssistLineDesk => 'Kryfo-র উইন্ডোর স্ক্রিনশট আর স্ক্রিন রেকর্ডিং আটকায়, আর এটিকে Windows Recall থেকে দূরে রাখে।';
 
   @override
   String get shareOfflineRow => 'Kryfo অফলাইনে শেয়ার করুন';
@@ -13202,19 +13202,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cantStopShotsDesk => 'Linux কম্পিউটারে স্ক্রিনশট আটকানো যায় না। Windows-এ AI ও স্ক্রিনশট আটকান এটা সামলায়।';
 
   @override
-  String get cantStopAiHead => 'AI ও স্ক্রিনশট আটকান';
+  String get cantStopAssistHead => 'AI ও স্ক্রিনশট আটকান';
 
   @override
-  String get cantStopAiA11y => 'Android 8 থেকে 13-এ, যে অ্যাপগুলোকে আপনি স্ক্রিন অ্যাক্সেস দিয়েছেন (অ্যাক্সেসিবিলিটি), সেগুলো এখনও Kryfo পড়তে পারে। Android 14 থেকে শুধু TalkBack-এর মতো আসল অ্যাক্সেসিবিলিটি টুলই পারে।';
+  String get cantStopAssistA11y => 'Android 8 থেকে 13-এ, যে অ্যাপগুলোকে আপনি স্ক্রিন অ্যাক্সেস দিয়েছেন (অ্যাক্সেসিবিলিটি), সেগুলো এখনও Kryfo পড়তে পারে। Android 14 থেকে শুধু TalkBack-এর মতো আসল অ্যাক্সেসিবিলিটি টুলই পারে।';
 
   @override
-  String get cantStopAiGemini => 'Gemini-এর নতুন স্ক্রিন অটোমেশন (Android 16, কিছু Pixel ও Galaxy ফোন) শুধু আপনার বেছে নেওয়া অ্যাপে কাজ করে, আর Kryfo সেগুলোর একটি নয়। আমরা এখনও এটা পরীক্ষা করতে পারিনি।';
+  String get cantStopAssistGemini => 'Gemini-এর নতুন স্ক্রিন অটোমেশন (Android 16, কিছু Pixel ও Galaxy ফোন) শুধু আপনার বেছে নেওয়া অ্যাপে কাজ করে, আর Kryfo সেগুলোর একটি নয়। আমরা এখনও এটা পরীক্ষা করতে পারিনি।';
 
   @override
-  String get cantStopAiKeyboard => 'আপনার কিবোর্ড অ্যাপ আপনি যা টাইপ করেন তা দেখে, অন্য সব অ্যাপের মতো Kryfo-তেও। এমন কিবোর্ড ব্যবহার করুন যাকে আপনি বিশ্বাস করেন।';
+  String get cantStopAssistKeyboard => 'আপনার কিবোর্ড অ্যাপ আপনি যা টাইপ করেন তা দেখে, অন্য সব অ্যাপের মতো Kryfo-তেও। এমন কিবোর্ড ব্যবহার করুন যাকে আপনি বিশ্বাস করেন।';
 
   @override
-  String get cantStopAiDesk => 'Windows-এ Recall আর স্ক্রিন ক্যাপচার আটকানো থাকে। Linux এগুলো আটকাতে পারে না।';
+  String get cantStopAssistDesk => 'Windows-এ Recall আর স্ক্রিন ক্যাপচার আটকানো থাকে। Linux এগুলো আটকাতে পারে না।';
 
   @override
   String get cantStopIconHead => 'অ্যাপের আইকন লুকানো';

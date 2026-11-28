@@ -12055,13 +12055,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pickNotOnPhone => '没有收到照片。如果它只在云端，请先在 Google 相册中打开它。';
 
   @override
-  String get settingsBlockAi => '阻止 AI 和截屏';
+  String get settingsBlockAssist => '阻止 AI 和截屏';
 
   @override
-  String get settingsBlockAiLine => '禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。';
+  String get settingsBlockAssistLine => '禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。';
 
   @override
-  String get settingsBlockAiLineDesk => '禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。';
+  String get settingsBlockAssistLineDesk => '禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。';
 
   @override
   String get shareOfflineRow => '离线分享 Kryfo';
@@ -13126,19 +13126,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cantStopShotsDesk => '在 Linux 电脑上无法禁止截屏。在 Windows 上，由“阻止 AI 和截屏”负责。';
 
   @override
-  String get cantStopAiHead => '阻止 AI 和截屏';
+  String get cantStopAssistHead => '阻止 AI 和截屏';
 
   @override
-  String get cantStopAiA11y => '在 Android 8 到 13 上，你给了屏幕访问权限的应用（无障碍）仍能读取 Kryfo。从 Android 14 起，只有 TalkBack 这类真正的无障碍工具可以。';
+  String get cantStopAssistA11y => '在 Android 8 到 13 上，你给了屏幕访问权限的应用（无障碍）仍能读取 Kryfo。从 Android 14 起，只有 TalkBack 这类真正的无障碍工具可以。';
 
   @override
-  String get cantStopAiGemini => 'Gemini 较新的屏幕自动操作（Android 16，部分 Pixel 和 Galaxy 手机）只在你选定的应用里工作，Kryfo 不在其中。我们还没能测试它。';
+  String get cantStopAssistGemini => 'Gemini 较新的屏幕自动操作（Android 16，部分 Pixel 和 Galaxy 手机）只在你选定的应用里工作，Kryfo 不在其中。我们还没能测试它。';
 
   @override
-  String get cantStopAiKeyboard => '你的键盘应用能看到你输入的内容，在 Kryfo 里和在任何应用里一样。请使用你信任的键盘。';
+  String get cantStopAssistKeyboard => '你的键盘应用能看到你输入的内容，在 Kryfo 里和在任何应用里一样。请使用你信任的键盘。';
 
   @override
-  String get cantStopAiDesk => '在 Windows 上，Recall 和屏幕捕获都被阻止。Linux 无法阻止它们。';
+  String get cantStopAssistDesk => '在 Windows 上，Recall 和屏幕捕获都被阻止。Linux 无法阻止它们。';
 
   @override
   String get cantStopIconHead => '隐藏应用图标';
@@ -25140,13 +25140,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get pickNotOnPhone => '沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。';
 
   @override
-  String get settingsBlockAi => '阻擋 AI 和截圖';
+  String get settingsBlockAssist => '阻擋 AI 和截圖';
 
   @override
-  String get settingsBlockAiLine => '禁止截圖，並阻止 Gemini 和其他助理讀取 Kryfo。';
+  String get settingsBlockAssistLine => '禁止截圖，並阻止 Gemini 和其他助理讀取 Kryfo。';
 
   @override
-  String get settingsBlockAiLineDesk => '禁止對 Kryfo 視窗截圖和錄影，並讓它不進入 Windows Recall。';
+  String get settingsBlockAssistLineDesk => '禁止對 Kryfo 視窗截圖和錄影，並讓它不進入 Windows Recall。';
 
   @override
   String get shareOfflineRow => '離線分享 Kryfo';
@@ -26211,19 +26211,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get cantStopShotsDesk => '在 Linux 電腦上無法禁止截圖。在 Windows 上，由「阻擋 AI 和截圖」負責。';
 
   @override
-  String get cantStopAiHead => '阻擋 AI 和截圖';
+  String get cantStopAssistHead => '阻擋 AI 和截圖';
 
   @override
-  String get cantStopAiA11y => '在 Android 8 到 13 上，你給了螢幕存取權限的應用程式（無障礙）仍能讀取 Kryfo。從 Android 14 起，只有 TalkBack 這類真正的無障礙工具可以。';
+  String get cantStopAssistA11y => '在 Android 8 到 13 上，你給了螢幕存取權限的應用程式（無障礙）仍能讀取 Kryfo。從 Android 14 起，只有 TalkBack 這類真正的無障礙工具可以。';
 
   @override
-  String get cantStopAiGemini => 'Gemini 較新的螢幕自動操作（Android 16，部分 Pixel 和 Galaxy 手機）只在你選定的應用程式裡運作，Kryfo 不在其中。我們還沒能測試它。';
+  String get cantStopAssistGemini => 'Gemini 較新的螢幕自動操作（Android 16，部分 Pixel 和 Galaxy 手機）只在你選定的應用程式裡運作，Kryfo 不在其中。我們還沒能測試它。';
 
   @override
-  String get cantStopAiKeyboard => '你的鍵盤應用程式能看到你輸入的內容，在 Kryfo 裡和在任何應用程式裡一樣。請使用你信任的鍵盤。';
+  String get cantStopAssistKeyboard => '你的鍵盤應用程式能看到你輸入的內容，在 Kryfo 裡和在任何應用程式裡一樣。請使用你信任的鍵盤。';
 
   @override
-  String get cantStopAiDesk => '在 Windows 上，Recall 和螢幕擷取都被阻擋。Linux 無法阻擋它們。';
+  String get cantStopAssistDesk => '在 Windows 上，Recall 和螢幕擷取都被阻擋。Linux 無法阻擋它們。';
 
   @override
   String get cantStopIconHead => '隱藏應用程式圖示';

@@ -63,7 +63,7 @@ import '../desktop/desktop_mode.dart'
     show
         ComputerLockView,
         ComputerSeal,
-        blockAiHere,
+        blockAssistHere,
         computerLock,
         desktopRun,
         onDesktop;
@@ -667,15 +667,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   // the app-wide block: on at once, kept in the secure store
-  bool _blockAiTurning = false;
-  Future<void> _toggleBlockAi() async {
-    if (_blockAiTurning) return;
-    _blockAiTurning = true;
+  bool _blockAssistTurning = false;
+  Future<void> _toggleBlockAssist() async {
+    if (_blockAssistTurning) return;
+    _blockAssistTurning = true;
     HapticFeedback.selectionClick();
     try {
-      await appState.setBlockAi(!appState.blockAiOn);
+      await appState.setBlockAssist(!appState.blockAssistOn);
     } finally {
-      _blockAiTurning = false;
+      _blockAssistTurning = false;
     }
   }
 
@@ -857,21 +857,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                         // phones and windows: linux cannot keep its window
                         // from screenshots
-                        if (blockAiHere)
+                        if (blockAssistHere)
                           ListenableBuilder(
                             listenable: appState,
                             builder: (_, _) {
-                              final block = appState.blockAiOn;
+                              final block = appState.blockAssistOn;
                               return ProtectionLine(
-                                l10n.settingsBlockAi,
+                                l10n.settingsBlockAssist,
                                 block,
                                 block ? l10n.settingsOn : l10n.settingsOff,
                                 note: onDesktop
-                                    ? l10n.settingsBlockAiLineDesk
-                                    : l10n.settingsBlockAiLine,
+                                    ? l10n.settingsBlockAssistLineDesk
+                                    : l10n.settingsBlockAssistLine,
                                 toggle: true,
-                                key: const ValueKey('blockAiLine'),
-                                onTap: _toggleBlockAi,
+                                key: const ValueKey('blockAssistLine'),
+                                onTap: _toggleBlockAssist,
                               );
                             },
                           ),
@@ -1388,7 +1388,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   label: l10n.settingsCantStop,
                   onTap: () => Navigator.push(
                     context,
-                    haloRoute(CantStopScreen(blockAi: blockAiHere)),
+                    haloRoute(CantStopScreen(blockAssist: blockAssistHere)),
                   ),
                 ),
                 HaloRow(

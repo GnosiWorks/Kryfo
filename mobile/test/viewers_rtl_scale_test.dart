@@ -98,7 +98,7 @@ void main() {
     });
 
     testWidgets('$lang: what kryfo can\'t stop at twice the size', (t) async {
-      await show(t, const CantStopScreen(blockAi: true), lang);
+      await show(t, const CantStopScreen(blockAssist: true), lang);
       expect(t.takeException(), isNull);
       await t.drag(find.byType(Scrollable).first, const Offset(0, -3000));
       await t.pump(const Duration(milliseconds: 300));

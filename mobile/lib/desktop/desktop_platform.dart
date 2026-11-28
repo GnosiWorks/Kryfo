@@ -17,7 +17,7 @@ import '../l10n/l10n.dart';
 import 'desktop_channels.dart';
 import 'desktop_clock.dart';
 import 'desktop_db.dart';
-import 'desktop_mode.dart' show blockAiWindows, kLinkNextEnv;
+import 'desktop_mode.dart' show blockAssistWindows, kLinkNextEnv;
 import 'desktop_open.dart';
 import 'desktop_posix.dart' show execSelf, setEnvHere;
 import 'desktop_save.dart';
@@ -60,7 +60,7 @@ const platformAnswered = {
   'photoPickerReady',
   'setSecure',
   'setRecentsHidden',
-  'setBlockAi',
+  'setBlockAssist',
   'appIconSet',
   'openNotificationSettings',
   'openWifiSettings',
@@ -423,8 +423,8 @@ Map<String, DesktopAnswer> desktopAnswers(
         return await outside.open(arg(c, 'path'), arg(c, 'name'));
       // windows keeps the window out of captures and Recall; linux has no
       // such block
-      case 'setBlockAi':
-        if (!blockAiWindows) return false;
+      case 'setBlockAssist':
+        if (!blockAssistWindows) return false;
         return deskExcludeCapture((c.arguments as Map?)?['on'] == true);
     }
     return platform(c);
