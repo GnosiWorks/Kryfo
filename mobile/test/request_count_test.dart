@@ -323,6 +323,61 @@ void main() {
     expect(await recvCol(db, _stranger), 4);
   });
 
+  Future<Map<String, Object?>?> rowOf(HaloDb db, String id) async {
+    final r = await (await db.open()).query(
+      'contacts',
+      where: 'halo_id = ?',
+      whereArgs: [id],
+    );
+    return r.isEmpty ? null : r.single;
+  }
+
+  test('a request forgotten keeps its count', () async {
+    if (skip()) return;
+    final db = await make();
+    await takeTwo(db);
+    for (final u in ['i1', 'i2']) {
+      await db.deleteMessage(u);
+    }
+    await db.forgetRequest(_stranger);
+    expect(await db.requestsFrom(_stranger), 2);
+    expect(await db.takeRequestSlot(_stranger, cap: 2), isFalse);
+  });
+
+  test('"this isn\'t them" keeps their count on a row that holds no key, '
+      'unseen', () async {
+    if (skip()) return;
+    final db = await make();
+    await takeTwo(db);
+    await db.removeAndBlockKey(_stranger, 'x-stranger');
+    final r = await rowOf(db, _stranger);
+    expect(r, isNotNull);
+    expect([r!['req_recv'], r['xpub'], r['onion']], [2, '', '']);
+    expect([r['accepted'], r['archived']], [0, 1]);
+    expect(await db.takeRequestSlot(_stranger, cap: 2), isFalse);
+  });
+
+  test('a seat let go from the other side keeps their count', () async {
+    if (skip()) return;
+    final db = await make();
+    await takeTwo(db);
+    await db.declineRequest(_stranger);
+    await db.dropSeats(_stranger, 'x-stranger');
+    final r = await rowOf(db, _stranger);
+    expect(r, isNotNull);
+    expect([r!['req_recv'], r['xpub']], [2, '']);
+    expect(await db.takeRequestSlot(_stranger, cap: 2), isFalse);
+  });
+
+  test('one with no count still goes whole', () async {
+    if (skip()) return;
+    final db = await make();
+    await db.removeAndBlockKey(_them, 'x-them');
+    expect(await rowOf(db, _them), isNull);
+    await db.forgetRequest(_stranger);
+    expect(await rowOf(db, _stranger), isNull);
+  });
+
   test('the decoy keeps its own counts', () async {
     if (skip()) return;
     final everyday = await make();

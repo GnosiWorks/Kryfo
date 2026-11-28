@@ -525,21 +525,29 @@ mixin _ContactRows {
   }
 
   // a request that never became one: its row, its shield line and what
-  // of theirs waited to be tried again
+  // of theirs waited to be tried again. a row that counts a request stays:
+  // only an accept or an add gives slots back
   Future<void> forgetRequest(String haloId) async {
     final db = await open();
     final gone = await db.transaction((t) async {
-      final gone = await t.query(
-        'contacts',
-        columns: ['atmosphere'],
-        where: 'halo_id = ? AND accepted = ?',
-        whereArgs: [haloId, 0],
-      );
-      await t.delete(
-        'contacts',
-        where: 'halo_id = ? AND accepted = ?',
-        whereArgs: [haloId, 0],
-      );
+      final counted =
+          await _keptCount(t, haloId, 'req_recv') > 0 ||
+          await _keptCount(t, haloId, 'req_sent') > 0;
+      final gone = counted
+          ? const <Map<String, Object?>>[]
+          : await t.query(
+              'contacts',
+              columns: ['atmosphere'],
+              where: 'halo_id = ? AND accepted = ?',
+              whereArgs: [haloId, 0],
+            );
+      if (!counted) {
+        await t.delete(
+          'contacts',
+          where: 'halo_id = ? AND accepted = ?',
+          whereArgs: [haloId, 0],
+        );
+      }
       await t.delete('shield', where: 'halo_id = ?', whereArgs: [haloId]);
       await t.delete('first_kept', where: 'peer = ?', whereArgs: [haloId]);
       await t.delete('notif_tags', where: 'chat = ?', whereArgs: [haloId]);
@@ -1587,6 +1595,45 @@ Future<void> noteRequestRow(
     // a file from before 100 that missed the step: the rows still count
     dlog('request count: not kept (${e.runtimeType})');
   }
+}
+
+/// what a removal leaves of a stranger who asked: a parked row with no
+/// key, seen nowhere, that keeps their count until an accept or an add.
+/// [recv] read before the row went
+Future<void> keepAskedCount(
+  DatabaseExecutor t,
+  String haloId, {
+  required int recv,
+  required int at,
+}) async {
+  if (recv <= 0) return;
+  await t.insert('contacts', {
+    'halo_id': haloId,
+    'onion': '',
+    'xpub': '',
+    'first_seen': at,
+    'last_seen': at,
+    'accepted': 0,
+    'archived': 1,
+    'req_recv': recv,
+  }, conflictAlgorithm: ConflictAlgorithm.ignore);
+}
+
+/// a stranger's count and when the row was first seen, before a removal
+Future<({int recv, int at})> askedCountOf(
+  DatabaseExecutor t,
+  String haloId,
+) async {
+  final recv = await _keptCount(t, haloId, 'req_recv');
+  if (recv <= 0) return (recv: 0, at: 0);
+  final r = await t.query(
+    'contacts',
+    columns: ['first_seen'],
+    where: 'halo_id = ?',
+    whereArgs: [haloId],
+    limit: 1,
+  );
+  return (recv: recv, at: r.isEmpty ? 0 : (r.first['first_seen'] as int?) ?? 0);
 }
 
 // a request's count one way: the row's, or the 1:1 rows there are when

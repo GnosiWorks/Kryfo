@@ -333,6 +333,31 @@ void main() {
     expect(await counts('main'), [37, 23]);
   }, skip: skip);
 
+  test('a group into the vault and back keeps a member\'s request count on '
+      'both sides', () async {
+    final db = await _world();
+    const asked = 'asked-twice-here';
+    await db.execute(
+      'INSERT INTO main.contacts (halo_id, onion, xpub, first_seen, '
+      "last_seen, accepted, req_recv) VALUES ('$asked', 'o-a', 'x-a', 1, 1, "
+      '0, 2)',
+    );
+    await db.execute("INSERT INTO main.group_members VALUES ('$_g', '$asked')");
+    Future<List<Object?>> recv(String s) async => [
+      for (final r in await db.rawQuery(
+        'SELECT req_recv FROM $s.contacts WHERE halo_id = ?',
+        [asked],
+      ))
+        r['req_recv'],
+    ];
+    final mover = SqlChatMover(_NoDb(), _NoDb());
+    await mover.moveRowsOn(db, group, intoVault: true);
+    expect(await recv('main'), [2]);
+    expect(await recv('v'), [2]);
+    await mover.moveRowsOn(db, group, intoVault: false);
+    expect(await recv('main'), [2]);
+  }, skip: skip);
+
   test('a moved chat\'s notification tag goes with nothing copied', () async {
     final db = await _world();
     await db.execute(

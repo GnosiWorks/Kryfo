@@ -66,6 +66,8 @@ mixin _BlockRows {
         }
       }
       await _dropFilesComingFrom(t, haloId);
+      // their request count outlives the row: only an accept resets it
+      final asked = await askedCountOf(t, haloId);
       for (final (table, col) in const [
         ('reactions', 'reactor'),
         ('poll_votes', 'voter'),
@@ -104,6 +106,7 @@ mixin _BlockRows {
       ]) {
         await t.delete(table, where: '$col = ?', whereArgs: [haloId]);
       }
+      await keepAskedCount(t, haloId, recv: asked.recv, at: asked.at);
       // and the marks a clear for both left between us
       await clearFloorsDrop(t, haloId);
       // a frame of theirs waiting to go on to my devices (own sync), where
@@ -275,11 +278,15 @@ mixin _BlockRows {
         limit: 1,
       );
       if (own.isEmpty) {
-        await t.delete(
+        final asked = await askedCountOf(t, haloId);
+        final n = await t.delete(
           'contacts',
           where: 'halo_id = ? AND accepted = ?',
           whereArgs: [haloId, 0],
         );
+        if (n > 0) {
+          await keepAskedCount(t, haloId, recv: asked.recv, at: asked.at);
+        }
       }
     });
   }
