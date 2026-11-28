@@ -931,6 +931,31 @@ void main() {
       expect(told.forwards.map((x) => x.$1), ['bob']);
     }, skip: skip);
 
+    test('a receipt alone from their computer stays on the phone; a reaction '
+        'goes on', () async {
+      phonePqForTest = (_) async => true;
+      final recv = _Recv();
+      deviceReceiveForTest(recv);
+      try {
+        recv.copies['c-dr'] = (peer: 'bob', frame: _f({'dr': 'u-mine'}));
+        recv.copies['c-r'] = (
+          peer: 'bob',
+          frame: _f({
+            'r': {'u': 'u-mine', 'e': 'x'},
+            'w': 2,
+          }),
+        );
+        await app.receiveRelay([(peer: '$_x/2/1', cipher: 'c-dr')]);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        expect(told.forwards, isEmpty);
+        await app.receiveRelay([(peer: '$_x/2/1', cipher: 'c-r')]);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        expect(told.forwards, hasLength(1));
+      } finally {
+        deviceReceiveForTest(null);
+      }
+    }, skip: skip);
+
     test('goes on though their phone holds my list and no copy of it is '
         'owed: their computer may still not reach mine', () async {
       phonePqForTest = (_) async => true;
@@ -958,6 +983,72 @@ void main() {
       expect(told.forwards, isEmpty);
     }, skip: skip);
   });
+
+  test('a linked computer takes a reaction, an edit and a take-back once, '
+      'and counts one unread, from its own copy and my phone\'s pass-on',
+      () async {
+    linkedRoleForTest = true;
+    final recv = _Recv();
+    deviceReceiveForTest(recv);
+    var k = 0;
+    Future<void> direct(String f) async {
+      final c = 'dd-${k++}';
+      recv.copies[c] = (peer: 'bob', frame: f);
+      await app.receiveRelay([(peer: '$_x/1/4', cipher: c)]);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+
+    Future<void> passed(String f) async {
+      await ownApplyForTest.forward(0, 'bob', f, 5);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+
+    Future<Object?> unread() async => (await s.query(
+      'contacts',
+      columns: ['unread'],
+      where: "halo_id = 'bob'",
+    )).single['unread'];
+
+    try {
+      final m = _f({'u': 'u-twice', 'm': 'hello', 'w': 1});
+      await direct(m);
+      await passed(m);
+      expect(await rows('u-twice'), hasLength(1));
+      expect(await unread(), 1);
+      final r = _f({
+        'r': {'u': 'u-twice', 'e': 'x'},
+        'w': 2,
+      });
+      await passed(r);
+      await direct(r);
+      final rs = await s.query(
+        'reactions',
+        where: "msg_uid = 'u-twice'",
+      );
+      expect(rs, hasLength(1));
+      final e = _f({
+        'ed': {'u': 'u-twice', 'm': 'hello again'},
+        'w': 3,
+      });
+      await direct(e);
+      await passed(e);
+      expect((await rows('u-twice')).single['plaintext'], 'hello again');
+      expect(await unread(), 1);
+      final n2 = _f({'u': 'u-twice2', 'm': 'second', 'w': 4});
+      await passed(n2);
+      await direct(n2);
+      expect(await unread(), 2);
+      final un = _f({'un': 'u-twice2', 'w': 5});
+      await direct(un);
+      await passed(un);
+      // the take-back stays a take-back: a late copy does not bring it back
+      await direct(n2);
+      final left = await rows('u-twice2');
+      expect(left.where((x) => x['plaintext'] == 'second'), isEmpty);
+    } finally {
+      deviceReceiveForTest(null);
+    }
+  }, skip: skip);
 
   test('a linked computer files a contact\'s message once, whether its own '
       'copy or my phone\'s pass-on comes first', () async {
