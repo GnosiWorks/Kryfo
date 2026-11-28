@@ -418,6 +418,13 @@ func TestASendFromARotatedChatBeginsNoVisit(t *testing.T) {
 	if n := began.Load(); n != 0 {
 		t.Fatalf("%d visits begun by a send", n)
 	}
+	// nor one drawn for later
+	rot.Lock()
+	opening := rot.units[lane].opening
+	rot.Unlock()
+	if opening {
+		t.Fatal("a send drew an open's wait for the batch")
+	}
 }
 
 // a visit's since: to the quarter hour, so no req carries this phone's
@@ -503,28 +510,24 @@ func TestAClientBuiltDuringARenewIsNotKept(t *testing.T) {
 	}
 }
 
-// relays not ours are held by their own count, not the total: a big book's
-// live sockets alone must not keep every public relay out
+// relays not ours always have their floor, whatever ours hold: a big
+// book's live sockets must not keep the public live set out. past the
+// floor they take what the total leaves
 func TestRelaysNotOursGoByTheirOwnCount(t *testing.T) {
 	ot, oo := torStreams.Load(), torStreamsOthers.Load()
 	t.Cleanup(func() { torStreams.Store(ot); torStreamsOthers.Store(oo) })
-	// what ours may hold at most leaves the others the floor of 4
-	if m := streamOthersMax(); m != 4 {
-		t.Fatalf("relays not ours may hold %d", m)
-	}
-	torStreams.Store(290)
-	torStreamsOthers.Store(2)
-	if !streamRoomForOthers() {
-		t.Fatal("290 streams, 2 of them not ours: a public relay may not dial")
-	}
-	torStreamsOthers.Store(streamOthersMax())
-	if streamRoomForOthers() {
-		t.Fatal("relays not ours at their share still dial")
-	}
-	torStreamsOthers.Store(2)
 	torStreams.Store(torStreamCap)
+	torStreamsOthers.Store(torStreamOthersFloor - 1)
+	if !streamRoomForOthers() {
+		t.Fatal("ours at the cap keep relays not ours under their floor out")
+	}
+	torStreamsOthers.Store(torStreamOthersFloor)
 	if streamRoomForOthers() {
-		t.Fatal("a public relay dials at the full budget")
+		t.Fatal("relays not ours past their floor dial at the full budget")
+	}
+	torStreams.Store(200)
+	if !streamRoomForOthers() {
+		t.Fatal("relays not ours past their floor may not take what the total leaves")
 	}
 }
 
@@ -558,7 +561,7 @@ func TestOnlyOurStreamsKeepBytesMoving(t *testing.T) {
 		if ours {
 			addr = "relay.kryfo.app:443"
 		}
-		c := countStream(fakeIO{}, addr).(*countedConn)
+		c := countStream(fakeIO{}, addr, false).(*countedConn)
 		buf := make([]byte, 4096)
 		for i := 0; i < 20; i++ {
 			now = now.Add(time.Second)
@@ -683,6 +686,161 @@ func checkOneNamePerBatch(t *testing.T, own *relayStandIn, socks *socksStandIn, 
 		// the start's dial, then one name a visit
 		if got := len(names[lane]); got < 2 || got < u.visits {
 			t.Fatalf("a rotated batch: %d socks names over %d visits", got, u.visits)
+		}
+	}
+}
+
+// held streams past the visits' room do not stop the rotation for good:
+// one visit at a time still goes while the total is under the cap
+func TestVisitsGoOnOneAtATimePastTheRoom(t *testing.T) {
+	setRotation(t, 0, 0, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	us := joinUnits(4, func(i int) int64 { return 0 })
+	settleUnits(c)
+	ot := torStreams.Load()
+	t.Cleanup(func() { torStreams.Store(ot) })
+	torStreams.Store(torStreamCap - torStreamVisitRoom)
+	rot.Lock()
+	for _, u := range us {
+		u.due = c.now
+	}
+	u, _, _ := rotStepLocked(c.now)
+	if u == nil {
+		rot.Unlock()
+		t.Fatal("no visit with the held streams past the room")
+	}
+	u.inVisit = 1
+	v, _, _ := rotStepLocked(c.now)
+	rot.Unlock()
+	if v != nil {
+		t.Fatal("a second visit at once past the room")
+	}
+	torStreams.Store(torStreamCap)
+	rot.Lock()
+	u.inVisit = 0
+	w, _, _ := rotStepLocked(c.now)
+	rot.Unlock()
+	if w != nil {
+		t.Fatal("a visit at the full cap")
+	}
+}
+
+// when the room comes back after a stall, an overdue side unit's visit is
+// drawn over the next part of its round, never in the instant the main
+// ones go
+func TestAStallsEndDoesNotBeginSideAndMainTogether(t *testing.T) {
+	oldMode := currentMode()
+	transportMode.Store(modePrivate)
+	t.Cleanup(func() { transportMode.Store(oldMode) })
+	setRotation(t, 0, 0, 0.75, 30*time.Second)
+	setSide(t, 0, 16*time.Minute)
+	c := &rotClock{}
+	c.use(t)
+	main := joinUnits(3, func(i int) int64 { return 0 })
+	side := rotJoin(laneHidden+":stall", "stall-side", 0, false)
+	settleUnits(c)
+	ot := torStreams.Load()
+	t.Cleanup(func() { torStreams.Store(ot) })
+	// stalled: nothing goes
+	torStreams.Store(torStreamCap)
+	rot.Lock()
+	for _, u := range main {
+		u.due = c.now
+	}
+	side.due = c.now
+	u, _, _ := rotStepLocked(c.now)
+	rot.Unlock()
+	if u != nil {
+		t.Fatal("a visit during the stall")
+	}
+	// the room is back a minute on
+	c.now = c.now.Add(time.Minute)
+	torStreams.Store(0)
+	var first []*rotUnit
+	rot.Lock()
+	for {
+		u, _, _ := rotStepLocked(c.now)
+		if u == nil {
+			break
+		}
+		u.inVisit = 0
+		first = append(first, u)
+	}
+	due := side.due
+	rot.Unlock()
+	if len(first) == 0 {
+		t.Fatal("no visit once the room was back")
+	}
+	if slices.Contains(first, side) {
+		t.Fatal("the side's overdue visit began in the instant the main ones did")
+	}
+	if !due.After(c.now) || due.Sub(c.now) > 16*time.Minute*15/100 {
+		t.Fatalf("the side's visit drawn %s on, want within 15 %% of its round", due.Sub(c.now))
+	}
+}
+
+// an opened side unit past the reserve takes no main extra place: one
+// visit after its wait, then its own round
+func TestAnOpenedSideUnitTakesNoMainExtra(t *testing.T) {
+	setRotation(t, 0, 4, 0.75, 30*time.Second)
+	setSide(t, 0, 16*time.Minute)
+	c := &rotClock{}
+	c.use(t)
+	var pend []func()
+	rot.Lock()
+	old := rotAfter
+	rotAfter = func(d time.Duration, f func()) { pend = append(pend, f) }
+	rot.Unlock()
+	t.Cleanup(func() { rot.Lock(); rotAfter = old; rot.Unlock() })
+	u := rotJoin(laneHidden+":open", "open-side", 0, false)
+	settleUnits(c)
+	rot.Lock()
+	u.due = c.now.Add(time.Hour)
+	rot.Unlock()
+	_, visit, _ := rotPlace(u)
+	rotActive(u.lane)
+	if len(pend) != 1 {
+		t.Fatal("no wait drawn for the open")
+	}
+	pend[0]()
+	rot.Lock()
+	extra := rot.extra
+	rotStepLocked(c.now)
+	due := u.due
+	rot.Unlock()
+	if extra != 0 || rotLive(u) {
+		t.Fatal("an opened side unit took a main extra place")
+	}
+	if !isClosed(visit) {
+		t.Fatal("the opened side unit was not read after its wait")
+	}
+	if d := due.Sub(c.now); d < 16*time.Minute*85/100 {
+		t.Fatalf("its next visit %s on, want its own round", d)
+	}
+}
+
+// a runner that leaves and comes back in the run keeps its unit's next
+// visit: listening again does not push a read out
+func TestARejoinKeepsItsDue(t *testing.T) {
+	setRotation(t, 0, 0, 0.75, 30*time.Second)
+	setSide(t, 0, 16*time.Minute)
+	c := &rotClock{}
+	c.use(t)
+	u := rotJoin(laneHidden+":back", "back-side", 0, false)
+	settleUnits(c)
+	rot.Lock()
+	due := c.now.Add(3 * time.Minute)
+	u.due = due
+	rot.Unlock()
+	for i := 0; i < 20; i++ {
+		rotLeave(u, "back-side")
+		u = rotJoin(laneHidden+":back", "back-side", 0, false)
+		rot.Lock()
+		got := u.due
+		rot.Unlock()
+		if !got.Equal(due) {
+			t.Fatalf("a rejoin moved the next visit by %s", got.Sub(due))
 		}
 	}
 }
