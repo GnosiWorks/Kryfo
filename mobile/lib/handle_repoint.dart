@@ -14,6 +14,13 @@ import 'l10n/l10n.dart';
 // what the last claim the registry took pointed at, as a hash
 const kHandleClaimedKey = 'my_handle_claimed';
 
+/// what a restore check answers when the handle is gone from the registry
+const kHandleLetGo = 'error: let go';
+
+/// the handle this phone let go and when (ms), for the registry's 30 days:
+/// only this key can take it back meanwhile
+const kHandleReleasedKey = 'my_handle_released';
+
 /// set as a restore lands, to when its file was made (ms, 1 unknown):
 /// before any claim the registry is asked what it holds, so a file older
 /// than a reset never claims my handle back for the old invite. cleared
@@ -207,6 +214,7 @@ class HandleRepoint {
     required this.write,
     this.newer,
     this.renew,
+    this.gone,
   });
 
   // the invite as it is now, the engine's claim and read, our key's hex,
@@ -225,6 +233,11 @@ class HandleRepoint {
   final Future<bool?> Function(String invite, int landed)? newer;
   final Future<void> Function(String invite)? renew;
 
+  /// after a restore the registry holds the handle no more: it was let go
+  /// after the file was made, and the phone forgets it rather than take a
+  /// released name back
+  final Future<void> Function()? gone;
+
   /// after a restore, before any claim: the registry asked what it holds.
   /// null when a claim may go, else why not (no answer, or one that cannot
   /// be judged yet: asked again later)
@@ -241,6 +254,11 @@ class HandleRepoint {
     final seen = judgeHandle(body, h, myKey: myKey(), myInvite: await invite());
     if (seen == HandleAtRegistry.unknown) {
       return 'error: no answer from the registry';
+    }
+    if (seen == HandleAtRegistry.missing) {
+      await write(kHandleRestoreCheckKey, null);
+      await gone?.call();
+      return kHandleLetGo;
     }
     if (seen == HandleAtRegistry.stale) {
       final held = (jsonDecode(body) as Map)['invite'];
@@ -285,7 +303,9 @@ class HandleRepoint {
   /// asks the registry whose [h] is. one that lost it, or holds an older
   /// invite of ours, is claimed again straight away
   Future<HandleAtRegistry> check(String h) async {
-    if (await restoreChecked(h) != null) return HandleAtRegistry.unknown;
+    final held = await restoreChecked(h);
+    if (held == kHandleLetGo) return HandleAtRegistry.missing;
+    if (held != null) return HandleAtRegistry.unknown;
     final inv = await invite();
     final body = await lookup(
       '$kHandleRegistry/.well-known/kryfo.json?name=$h',

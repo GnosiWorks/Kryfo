@@ -3,6 +3,10 @@
 
 part of '../main.dart';
 
+// the handle this identity let go lately and when (ms), read with the handle
+String? _releasedName;
+int _releasedAt = 0;
+
 extension AppStateProfile on AppState {
   String? get myHandle => sessionQuiet ? null : _myHandle;
   int? get myAvatar => sessionQuiet ? _quietAvatar : _myAvatar;
@@ -28,6 +32,11 @@ extension AppStateProfile on AppState {
   Future<void> loadMyHandle() async {
     const st = secureStore;
     _myHandle = await st.read(key: 'my_handle');
+    final rel = (await st.read(key: kHandleReleasedKey))?.split(' ');
+    _releasedName = rel != null && rel.length == 2 ? rel[0] : null;
+    _releasedAt = rel != null && rel.length == 2
+        ? int.tryParse(rel[1]) ?? 0
+        : 0;
     _handleListed = (await st.read(key: 'my_handle_listed')) == '1';
     _handleName = await st.read(key: 'my_handle_name') ?? '';
     notifyListeners();
@@ -301,6 +310,15 @@ extension AppStateProfile on AppState {
         await Future.delayed(repointApart);
       }
       r = await engine.handleRelease(h);
+      if (r == 'ok') {
+        // only this phone can take it back, for the registry's 30 days
+        _releasedName = h;
+        _releasedAt = DateTime.now().millisecondsSinceEpoch;
+        await secureStore.write(
+          key: kHandleReleasedKey,
+          value: '$h $_releasedAt',
+        );
+      }
       if (r == 'ok' && _myHandle == h) await setMyHandle(null);
     }();
     try {
@@ -309,6 +327,22 @@ extension AppStateProfile on AppState {
       if (identical(_repointRun, run)) _repointRun = null;
     }
     return r;
+  }
+
+  /// the handle this phone let go in the last 31 days, if any: only it can
+  /// take that one back while the registry keeps it locked
+  String? get releasedHandle {
+    if (sessionQuiet) return null;
+    final age = DateTime.now().millisecondsSinceEpoch - _releasedAt;
+    if (age < 0 || age > const Duration(days: 31).inMilliseconds) return null;
+    return _releasedName;
+  }
+
+  /// taken back: nothing is kept of the release
+  Future<void> forgetReleased() async {
+    _releasedName = null;
+    _releasedAt = 0;
+    await secureStore.delete(key: kHandleReleasedKey);
   }
 
   /// a wipe has begun: no repoint goes after it, whatever was armed

@@ -681,6 +681,10 @@ class HaloEngine {
   Future<String> handleClaim(String h, String invite, String bio) =>
       _ffiOnIsolate('HaloHandleClaim', [h, invite, bio], wait: registryWait);
 
+  /// takes back a handle this key let go in the last 30 days
+  Future<String> handleReclaim(String h, String invite, String bio) =>
+      _ffiOnIsolate('HaloHandleReclaim', [h, invite, bio], wait: registryWait);
+
   Future<String> handleRelease(String h) =>
       _ffiOnIsolate('HaloHandleRelease', [h], wait: registryWait);
 
