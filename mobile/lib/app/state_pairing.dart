@@ -298,6 +298,11 @@ extension AppStatePairing on AppState {
           await _keyBlockedHere(env.senderXPub ?? '')) {
         return (h, RouteTo.dropped);
       }
+      // a stranger turned away at their two is filed again by nothing
+      if (await _turnedAwayIn(db, h)) {
+        dlog('back-pair: turned away at their two, dropped');
+        return (h, RouteTo.dropped);
+      }
       filed = db;
       // as the first try found it: a row it made is still its own
       fresh = opened.fresh ??= await db.getContact(h) == null;

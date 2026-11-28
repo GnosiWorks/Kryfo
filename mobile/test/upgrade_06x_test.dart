@@ -350,7 +350,7 @@ void main() {
           p.basename(e.path).replaceAll('.gz', ''),
       };
       for (final name in _dbs) {
-        test('$name opens at 99 as a new install, with what $back wrote, '
+        test('$name opens at 100 as a new install, with what $back wrote, '
             'and a second open changes nothing', () async {
           if (skip()) return;
           if (!kept.contains(f.file(name))) {
@@ -360,7 +360,7 @@ void main() {
           }
           final db = await start(f, name);
           final raw = await db.open();
-          expect(await raw.getVersion(), 99);
+          expect(await raw.getVersion(), 100);
           final got = await _schema(raw);
           for (final k in fresh[name]!.keys) {
             expect(got[k], fresh[name]![k], reason: k);
@@ -454,12 +454,12 @@ void main() {
       });
 
       for (final name in _dbs) {
-        test('$name opens at 99 with every table, column, index and trigger '
+        test('$name opens at 100 with every table, column, index and trigger '
             'of a new install', () async {
           if (skip()) return;
           final db = await start(f, name);
           final raw = await db.open();
-          expect(await raw.getVersion(), 99);
+          expect(await raw.getVersion(), 100);
           final got = await _schema(raw);
           for (final k in fresh[name]!.keys) {
             expect(got[k], fresh[name]![k], reason: k);
@@ -490,6 +490,108 @@ void main() {
           await db.close();
         });
 
+        test('$name: the request counts start from the rows it holds, a '
+            'stranger\'s only while not taken in, ours only while not '
+            'answered', () async {
+          if (skip()) return;
+          // a request each way, as $version left them: three from a
+          // stranger, two of ours to someone who never answered. and a
+          // chat they answered, five of ours in it
+          final old = await openDatabase(
+            p.join(docs.path, f.file(name)),
+            singleInstance: false,
+          );
+          for (final (id, acc, back) in [
+            ('stranger-wrote-three', 0, 0),
+            ('we-wrote-two', 1, 0),
+            ('they-answered', 1, 1),
+          ]) {
+            await old.insert('contacts', {
+              'halo_id': id,
+              'onion': '',
+              'xpub': '',
+              'first_seen': 1,
+              'last_seen': 1,
+              'accepted': acc,
+              'back_paired': back,
+            });
+          }
+          await old.insert('messages', {
+            'peer_id': 'they-answered',
+            'direction': 'in',
+            'plaintext': 'hey',
+            'sent_at': 1,
+          });
+          for (var i = 0; i < 5; i++) {
+            await old.insert('messages', {
+              'peer_id': 'they-answered',
+              'direction': 'out',
+              'plaintext': 'hey $i',
+              'sent_at': 2 + i,
+            });
+          }
+          for (var i = 0; i < 3; i++) {
+            await old.insert('messages', {
+              'peer_id': 'stranger-wrote-three',
+              'direction': 'in',
+              'plaintext': 'hi $i',
+              'sent_at': i,
+            });
+          }
+          for (var i = 0; i < 2; i++) {
+            await old.insert('messages', {
+              'peer_id': 'we-wrote-two',
+              'direction': 'out',
+              'plaintext': 'hello $i',
+              'sent_at': i,
+            });
+          }
+          await old.close();
+          final db = await start(f, name);
+          final raw = await db.open();
+          Future<int> n(String id, String dir) async => Sqflite.firstIntValue(
+            await raw.rawQuery(
+              'SELECT COUNT(*) FROM messages WHERE peer_id = ? AND '
+              'group_id IS NULL AND direction = ?',
+              [id, dir],
+            ),
+          )!;
+          final rows = await raw.query('contacts');
+          expect(rows.length, greaterThanOrEqualTo(3));
+          for (final r in rows) {
+            final id = r['halo_id'] as String;
+            final pending = r['back_paired'] != 1 && await n(id, 'in') == 0;
+            expect(
+              r['req_sent'],
+              pending ? (await n(id, 'out')).clamp(0, 5) : 0,
+              reason: id,
+            );
+            expect(
+              r['req_recv'],
+              r['accepted'] == 0 ? await n(id, 'in') : 0,
+              reason: id,
+            );
+          }
+          expect(await db.requestsFrom('stranger-wrote-three'), 3);
+          expect(await db.countMessagesTo('we-wrote-two'), 2);
+          expect(
+            (await raw.query(
+              'contacts',
+              where: "halo_id = 'they-answered'",
+            )).single['req_sent'],
+            0,
+          );
+          // and a delete after the upgrade gives none back
+          await raw.delete(
+            'messages',
+            where: 'peer_id IN (?, ?)',
+            whereArgs: ['stranger-wrote-three', 'we-wrote-two'],
+          );
+          expect(await db.requestsFrom('stranger-wrote-three'), 3);
+          expect(await db.countMessagesTo('we-wrote-two'), 2);
+          await db.close();
+        });
+
         test('$name: a second open changes nothing', () async {
           if (skip()) return;
           final db = await start(f, name);
@@ -501,7 +603,7 @@ void main() {
           final again = await start(f, name);
           final raw = await again.open();
           final said = sql!.said.sublist(from);
-          expect(await raw.getVersion(), 99);
+          expect(await raw.getVersion(), 100);
           expect(
             said.where(
               (s) => RegExp(
@@ -874,7 +976,7 @@ void main() {
           final restart = HaloDb();
           useDatabasesForTest(restart, Session(restart));
           final raw = await restart.open();
-          expect(await raw.getVersion(), 99);
+          expect(await raw.getVersion(), 100);
           expect((await restart.loadIdentity())!['id'], _me);
           expect(eng.restored, hasLength(1));
           expect((await restart.getContact(_alice))!['nickname'], 'Alice');

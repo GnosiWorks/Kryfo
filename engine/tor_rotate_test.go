@@ -138,8 +138,7 @@ func TestRotationRateOnRealTor(t *testing.T) {
 		}
 	}
 	// no relay of ours answers here, so the route watch would bounce tor
-	// every few minutes and cut every stream (2026-11-27: the live set gone
-	// by minute 2): its rescues are counted, not run
+	// every few minutes and cut every stream: its rescues are counted, not run
 	var held atomic.Int64
 	oldB, oldC, oldN, oldR := rescueBounce, rescueCircuits, rescueNewnym, rescueRestart
 	rescueBounce = func(string) { held.Add(1) }

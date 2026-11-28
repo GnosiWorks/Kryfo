@@ -343,7 +343,7 @@ void main() {
         );
         await raw.close();
         final db = await (f == 'halo.db' ? everyday() : decoy());
-        expect(await db.getVersion(), 99, reason: f);
+        expect(await db.getVersion(), 100, reason: f);
         final rows = await identityRows(db);
         expect(rows.map((r) => r.id), [kMainIdent], reason: f);
         final row = rows.single;

@@ -1115,7 +1115,9 @@ void main() {
       await _close(t);
     });
 
-    testWidgets('the lock line comes at five unanswered, not two', (t) async {
+    testWidgets('no lock in the dev chat, at two or at five unanswered', (
+      t,
+    ) async {
       // two, where a stranger's chat would stop
       await _world();
       await _started(out: 2);
@@ -1124,15 +1126,14 @@ void main() {
       expect(find.text(l10n.chatWaitingForThemTo), findsNothing);
       expect(find.byType(TextField), findsOneWidget);
       await _close(t);
-      // five, in his own words
+      // five, and more: the request limit is not his chat's
       await _world();
       await _started(out: kDevCap);
       await _open(t);
       await _beat(t, 1500);
-      expect(find.text(l10n.devLockLine), findsOneWidget);
+      expect(find.text(l10n.devLockLine), findsNothing);
       expect(find.text(l10n.chatWaitingForThemTo), findsNothing);
-      expect(find.byType(TextField).hitTestable(), findsNothing);
-      expect(find.byType(DevNote), findsNothing);
+      expect(find.byType(TextField).hitTestable(), findsOneWidget);
       await _close(t);
     });
 
@@ -1992,13 +1993,13 @@ void main() {
         _fits(t, '$code, key', skip: {l10n.devPinned});
         await _close(t);
 
-        // the lock line
+        // five unanswered: still the composer, no lock line
         _answer = DevStart.ok;
         await _world();
         await _started(anon: true, out: kDevCap);
         await _open(t, locale: locale, scale: scale, size: small, ratio: 3);
-        _fits(t, '$code, lock', skip: {l10n.devPinned});
-        expect(find.text(l10n.devLockLine), findsOneWidget);
+        _fits(t, '$code, five out', skip: {l10n.devPinned});
+        expect(find.text(l10n.devLockLine), findsNothing);
         await _close(t);
 
         // the chat that only reads, and the sheet that starts a new one

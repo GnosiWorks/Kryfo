@@ -851,6 +851,29 @@ void main() {
     skip: skip,
   );
 
+  test('a request\'s counts come with the first copy', () async {
+    final ph = await _phone(ana: 2);
+    await ph.db.update(
+      'contacts',
+      {'req_sent': 2, 'req_recv': 1},
+      where: 'halo_id = ?',
+      whereArgs: [_ana],
+    );
+    final l = _Link();
+    final out = await _export(ph, l);
+    final d = await _device();
+    final imp = await _open(d, l, out);
+    await _pump(out, imp);
+    expect((await imp.finish()).gaps, isEmpty);
+    final row = (await d.db.query(
+      'contacts',
+      where: 'halo_id = ?',
+      whereArgs: [_ana],
+    )).single;
+    expect([row['req_sent'], row['req_recv']], [2, 1]);
+    out.close();
+  }, skip: skip);
+
   test('a discard puts back a key-only contact the copy filled, but not '
       'what changed on it since', () async {
     final ph = await _phone(ana: 2);

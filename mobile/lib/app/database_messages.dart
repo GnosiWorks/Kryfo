@@ -106,6 +106,11 @@ mixin _MessageRows {
         whereArgs: [peerId],
       );
     }
+    // ours to them counts while they have not answered; a word of theirs,
+    // in a group too, ends it
+    if (direction == 'in' || groupId == null || groupId.isEmpty) {
+      await noteRequestRow(db, peerId, direction);
+    }
   }
 
   /// a file of this phone's own in the chat with [peerId], kept in the
@@ -159,6 +164,7 @@ mixin _MessageRows {
       });
     });
     if (id == null) return false;
+    await noteRequestRow(db, peerId, 'out');
     try {
       await indexSearchRow(db, id, {'plaintext': '', 'file_name': fileName});
     } catch (e) {

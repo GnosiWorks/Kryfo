@@ -111,6 +111,12 @@ func FuzzBridgeLine(f *testing.F) {
 	} {
 		f.Add(s)
 	}
+	// one odd byte in each gap of a good line
+	good := "webtunnel [2001:db8::1]:443 " + strings.Repeat("B", 40) + " url=https://a.example/x"
+	for _, b := range []string{"\t", "\r", "\n", "\x00", "\x7f", "\xc3", "\xff"} {
+		f.Add(strings.ReplaceAll(good, " ", b))
+		f.Add(good + b)
+	}
 	f.Fuzz(func(t *testing.T, s string) {
 		if _, err := checkBridgeLine(s); err != nil {
 			return

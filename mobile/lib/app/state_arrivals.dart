@@ -1030,6 +1030,16 @@ extension AppStateArrivals on AppState {
       dlog('group msg: dropped, the sender is not a member');
       return to;
     }
+    // a stranger turned away at their two: what they send now is dropped,
+    // nothing kept, nothing rung, nothing told to my devices
+    if (!isGroup &&
+        !support.on &&
+        !await db.isAccepted(senderHaloId) &&
+        !await db.isVouched(senderHaloId) &&
+        await db.turnedAway(senderHaloId)) {
+      dlog('stranger: turned away at their two, dropped');
+      return RouteTo.dropped;
+    }
     // badge rides real chat rows only. present = set, absent = clear so
     // turning it off propagates. control frames and preview patches never
     // get here with a fresh row, so they can't wipe it.
@@ -1114,8 +1124,15 @@ extension AppStateArrivals on AppState {
     // stranger lock + proof-of-work gate (1:1 only, unaccepted senders).
     // a sender a friend introduced is not a stranger: no pow, no cap. they
     // still land in requests and still need an accept to get a reply.
+    // a stranger's words take one of their two as they are saved, below.
+    // his support chats have no limit, only their proof of work, but are
+    // counted: one he declines is turned away as any request is
+    var stranger = false;
+    int? strangerCap;
     if (!isGroup && !await db.isAccepted(senderHaloId)) {
       final vouched = await db.isVouched(senderHaloId);
+      stranger = true;
+      strangerCap = vouched || support.on ? null : 2;
       // pow: only the back-pair message (true first contact) must carry a
       // valid nonce, the one lane a cold stranger can arrive on. a whisper
       // through an existing session already paid once. dropped silently so
@@ -1141,10 +1158,12 @@ extension AppStateArrivals on AppState {
       }
       // 2-message cap: a stranger gets 2 into requests, then the chat is locked
       // until we accept them. past the cap there is no receipt. a file still
-      // in slices counts as one of the two, and its own slices come in
-      final have = vouched
+      // in slices counts as one of the two, and its own slices come in. the
+      // two are counted on their row: a delete, a timer or a cleared chat
+      // gives none back
+      final have = vouched || support.on
           ? 0
-          : await db.countMessagesFrom(senderHaloId) +
+          : await db.requestsFrom(senderHaloId) +
                 await db.filesInFlightFrom(
                   senderHaloId,
                   // a file from the files service is its message's own
@@ -1154,7 +1173,7 @@ extension AppStateArrivals on AppState {
         accepted: false,
         vouched: vouched,
         have: have,
-        cap: support.on ? kSupportCap : 2,
+        cap: 2,
       )) {
         dlog('stranger lock: holding from $senderHaloId (cap hit)');
         throw _HeldIn(db);
@@ -1569,50 +1588,69 @@ extension AppStateArrivals on AppState {
         if (!fits) album = null;
       }
     }
+    // a stranger's slot, taken in the write that checks it: two at once
+    // never both get the last. none left, it is held as the gate holds. a
+    // death before the save keeps the slot taken: closed, not open
+    if (stranger && !await db.takeRequestSlot(senderHaloId, cap: strangerCap)) {
+      dlog('stranger lock: holding from $senderHaloId (cap hit at save)');
+      for (final f in [mediaPath, filePath]) {
+        if (f != null) await shredFile(f).catchError((_) {});
+      }
+      throw _HeldIn(db);
+    }
     // past the gates: what it says of their phone is kept on their own row
-    await _takeOpus(senderHaloId, env, db);
-    await db.saveMessage(
-      senderHaloId,
-      'in',
-      text,
-      album: album,
-      spoiler: env.spoiler,
-      burnSecs: albumGone || !waits ? null : burnSecs,
-      burnAt: albumGone ? DateTime.now().millisecondsSinceEpoch : burnAt,
-      msgUid: env.msgUid,
-      replyTo: env.replyTo,
-      groupId: env.groupId,
-      voiceDisguised: env.voiceDisguised,
-      mediaPath: mediaPath,
-      filePath: filePath,
-      fileName: fileName,
-      // a preview the sender fetched over tor, title and url only. kept from
-      // someone accepted or a member of a group you chose to be in; a
-      // stranger's title is text they control and stays plain. a room's
-      // frames never reach this path.
-      preview: shippedPreview(env.preview, accepted: isGroup || senderAccepted),
-      secure: env.secure,
-      // a poll lives in a group or a room; in a 1:1 it is just its question.
-      // never closed on arrival, whatever the frame says: only a close from
-      // its creator does that
-      poll: isGroup ? _arrivingPoll(env.poll) : null,
-      sticker: sticker?.value,
-      // a timed copy from before a restore keeps its earlier start, which
-      // its wait to be read counts from
-      sentAt: came < (arrivedAt ?? now) ? came : arrivedAt,
-      writtenAt: writtenAt,
-      // his phone: a contact who wrote through the developer chat keeps
-      // their chat, and the message says how it came
-      viaDev:
-          (_devIdentity || devInboxHere) &&
-          to == RouteTo.everyday &&
-          viaDevChat(
-            env,
-            sender: senderHaloId,
-            filed: support.on,
-            accepted: senderAccepted,
-          ),
-    );
+    // a save that fails is no message: its slot goes back for the retry
+    try {
+      await _takeOpus(senderHaloId, env, db);
+      await db.saveMessage(
+        senderHaloId,
+        'in',
+        text,
+        album: album,
+        spoiler: env.spoiler,
+        burnSecs: albumGone || !waits ? null : burnSecs,
+        burnAt: albumGone ? DateTime.now().millisecondsSinceEpoch : burnAt,
+        msgUid: env.msgUid,
+        replyTo: env.replyTo,
+        groupId: env.groupId,
+        voiceDisguised: env.voiceDisguised,
+        mediaPath: mediaPath,
+        filePath: filePath,
+        fileName: fileName,
+        // a preview the sender fetched over tor, title and url only. kept from
+        // someone accepted or a member of a group you chose to be in; a
+        // stranger's title is text they control and stays plain. a room's
+        // frames never reach this path.
+        preview: shippedPreview(
+          env.preview,
+          accepted: isGroup || senderAccepted,
+        ),
+        secure: env.secure,
+        // a poll lives in a group or a room; in a 1:1 it is just its question.
+        // never closed on arrival, whatever the frame says: only a close from
+        // its creator does that
+        poll: isGroup ? _arrivingPoll(env.poll) : null,
+        sticker: sticker?.value,
+        // a timed copy from before a restore keeps its earlier start, which
+        // its wait to be read counts from
+        sentAt: came < (arrivedAt ?? now) ? came : arrivedAt,
+        writtenAt: writtenAt,
+        // his phone: a contact who wrote through the developer chat keeps
+        // their chat, and the message says how it came
+        viaDev:
+            (_devIdentity || devInboxHere) &&
+            to == RouteTo.everyday &&
+            viaDevChat(
+              env,
+              sender: senderHaloId,
+              filed: support.on,
+              accepted: senderAccepted,
+            ),
+      );
+    } catch (_) {
+      if (stranger) await db.giveRequestSlot(senderHaloId, uid: env.msgUid);
+      rethrow;
+    }
     // its formatting, when it came with some and its words are as sent
     if (sticker == null && text == env.message) {
       await keepArrivedFormat(
@@ -1966,6 +2004,11 @@ extension AppStateArrivals on AppState {
     }
     if (!_devIdentity) return (on: false, fresh: false);
     try {
+      // a request he declined, or one that came without the marker, is no
+      // support chat: the marker never opens one for a key he turned away
+      if (!await db.support.has(sender) && await db.countedRequest(sender)) {
+        return (on: false, fresh: false);
+      }
       return await fileSupport(
         db.support,
         sender,

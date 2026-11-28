@@ -230,31 +230,36 @@ void main() {
     await devClose(t);
   });
 
-  testWidgets('one that fails while an earlier one holds still lets the '
-      'next go only after that earlier one', (t) async {
+  testWidgets('one that fails while an earlier one holds keeps its slot: '
+      'nothing more starts, and the first still goes', (t) async {
     await open(t);
     await type(t, 'first, from the cafe');
     await type(t, 'this one breaks');
     expect(db.held, hasLength(2));
     db.held[1].completeError(StateError('the disk is full'));
     await settle(t);
-    await type(t, 'third, after the first');
-    expect(db.held, hasLength(3));
-    db.held[2].complete();
-    await settle(t);
-    expect(relay.ciphers, isEmpty);
+    // its row stays and its retry would go: both slots are spent
+    expect(find.byIcon(Icons.arrow_upward), findsNothing);
+    expect(find.text(l10n.chatWaitingForThemTo), findsOneWidget);
+    expect(
+      mem.rows('messages').where((r) => r['direction'] == 'out'),
+      hasLength(2),
+    );
+    expect(await t.runAsync(() => db.countMessagesTo(_peer)), 2);
     db.held[0].complete();
     await settle(t);
-    expect(relay.ciphers, hasLength(2));
-    final went = <String>[];
-    for (final c in relay.ciphers) {
-      went.add(await t.runAsync(() => words(c)) ?? '');
-    }
-    expect(went, ['first, from the cafe', 'third, after the first']);
+    expect(db.held, hasLength(2));
+    expect(relay.ciphers, hasLength(1));
+    expect(
+      await t.runAsync(() => words(relay.ciphers.single)),
+      'first, '
+      'from the cafe',
+    );
     for (final s in relay.sends) {
       s.complete('ok');
     }
     await settle(t);
+    expect(find.byIcon(Icons.arrow_upward), findsNothing);
     expect(t.takeException(), isNull);
     await devClose(t);
   });
