@@ -54,6 +54,7 @@ import 'desktop/desktop_mode.dart'
         withNativeFiles;
 import 'store.dart' show kPlayBuild, playBuild;
 import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
+import 'widgets/covered_rebuild.dart';
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';

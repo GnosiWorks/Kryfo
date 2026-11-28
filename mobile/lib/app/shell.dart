@@ -10,6 +10,14 @@ class RootShell extends StatefulWidget {
 }
 
 class _RootShellState extends State<RootShell> {
+  // under a pushed page it waits for a still moment (covered_rebuild.dart)
+  late final _later = CoveredRebuild(
+    covered: () => mounted && Navigator.maybeOf(context)?.canPop() == true,
+    rebuild: () {
+      if (mounted) setState(() {});
+    },
+  );
+
   @override
   void initState() {
     super.initState();
@@ -22,10 +30,11 @@ class _RootShellState extends State<RootShell> {
     );
   }
 
-  void _onChange() => setState(() {});
+  void _onChange() => _later.changed();
 
   @override
   void dispose() {
+    _later.dispose();
     appState.removeListener(_onChange);
     super.dispose();
   }
