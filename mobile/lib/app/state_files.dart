@@ -14,10 +14,24 @@ bool _dropFetchRunning = false;
 final Map<String, String> _dropDays = {};
 bool _dropFetchAgain = false;
 
-// the fetch under way: its database, its engine key and its chat, so a
-// vault that closes stops its own; its message, and whether it came on its
-// own under a wi-fi only setting, so leaving wi-fi stops it
-({HaloDb d, String key, String chat, String uid, bool wifiOnly})? _fetching;
+// small files first: a lane of their own beside the pass, so a photo never
+// waits behind a big download. at most two fetches at once
+bool _smallFetchRunning = false;
+bool _smallFetchAgain = false;
+
+typedef _Fetching = ({
+  HaloDb d,
+  String key,
+  String chat,
+  String uid,
+  bool wifiOnly,
+});
+
+// the fetches under way, one per lane: each its database, its engine key
+// and its chat, so a vault that closes stops its own; its message, and
+// whether it came on its own under a wi-fi only setting, so leaving wi-fi
+// stops it
+final _fetchings = <_Fetching>[];
 
 // the network as the last change found it: metered or not, null before one
 bool? _filesUnmetered;
@@ -474,8 +488,9 @@ extension AppStateFiles on AppState {
       final was = _filesUnmetered;
       _filesUnmetered = u;
       if (!u) {
-        final f = _fetching;
-        if (f != null && f.wifiOnly) engine.fileCancel(f.key);
+        for (final f in [..._fetchings]) {
+          if (f.wifiOnly) engine.fileCancel(f.key);
+        }
       } else if (was == false) {
         await fetchDrops();
       }
@@ -545,7 +560,8 @@ extension AppStateFiles on AppState {
       // one that came on its own off a wi-fi wait keeps its row at asks
       final byRule =
           f.state == kFetchAsks &&
-          (_fetching?.uid == uid || fileWaitOf(uid)?.state == WaitState.coming);
+          (_fetchings.any((x) => x.uid == uid) ||
+              fileWaitOf(uid)?.state == WaitState.coming);
       if (f.state != kFetchWaiting && f.state != kFetchComing && !byRule) {
         return;
       }
@@ -606,10 +622,12 @@ extension AppStateFiles on AppState {
 
   // ---- fetching ----
 
-  /// fetches what is due, the open vault's too, one file at a time
+  /// fetches what is due, the open vault's too, one file at a time, and
+  /// small ones beside it in their own lane
   Future<void> fetchDrops() async {
     // the bubbles of filed files know what they wait for before any link
     await _loadFileWaits();
+    unawaited(_fetchSmallDrops());
     if (_dropFetchRunning) {
       _dropFetchAgain = true;
       return;
@@ -632,6 +650,31 @@ extension AppStateFiles on AppState {
       } while (_dropFetchAgain);
     } finally {
       _dropFetchRunning = false;
+    }
+  }
+
+  // the small files' lane: only what is under kSmallFetchBytes, so a big
+  // download in the pass never holds a photo back
+  Future<void> _fetchSmallDrops() async {
+    if (_smallFetchRunning) {
+      _smallFetchAgain = true;
+      return;
+    }
+    _smallFetchRunning = true;
+    try {
+      do {
+        _smallFetchAgain = false;
+        for (final d in [live, ?_openVault]) {
+          if (everydayHeld || haloWiping || !linkUp) return;
+          try {
+            await _fetchDropsIn(d, small: true);
+          } catch (e) {
+            dlog('files: small pass stopped (${e.runtimeType})');
+          }
+        }
+      } while (_smallFetchAgain);
+    } finally {
+      _smallFetchRunning = false;
     }
   }
 
@@ -692,8 +735,8 @@ extension AppStateFiles on AppState {
   /// hidden chats closed: their fetch stops where it is (its .part stays
   /// for the next open) and their waits leave the registry
   void _vaultFetchStops(HaloDb v) {
-    final f = _fetching;
-    if (f != null && identical(f.d, v)) {
+    for (final f in [..._fetchings]) {
+      if (!identical(f.d, v)) continue;
       engine.fileCancel(f.key);
       incomingMediaDone(f.chat);
     }
@@ -707,17 +750,27 @@ extension AppStateFiles on AppState {
   Future<void> fetchDropsInForTest(HaloDb d) =>
       _fetchDropsIn(d, stop: () => false);
 
-  Future<void> _fetchDropsIn(HaloDb d, {bool Function()? stop}) async {
+  Future<void> _fetchDropsIn(
+    HaloDb d, {
+    bool Function()? stop,
+    bool small = false,
+  }) async {
     final db = await d.open();
     final halt = stop ?? () => everydayHeld || haloWiping || !linkUp;
     // a vault shut part way keeps what it holds for its next open
     bool shut() => !identical(d, live) && !identical(d, _openVault);
     for (var f in await dueFetches(db, DateTime.now().millisecondsSinceEpoch)) {
       if (halt() || shut()) return;
-      // the open's seal of left files has it this moment
+      if (small && f.size > kSmallFetchBytes) continue;
+      // the open's seal of left files has it this moment, or the other lane
       final uid = f.uid;
       if (!_fetchRowsBusy.add(uid)) continue;
       try {
+        // the other lane may have brought it, or tried it, since the list
+        // was read: the row as it is now, and only while it is due
+        final fresh = await dueFetchOf(db, uid);
+        if (fresh == null) continue;
+        f = fresh;
         final env = unwrapMessage(f.wire);
         final frame = env.drop;
         final chat = d.container.chatKey(f.groupId ?? f.sender);
@@ -1180,7 +1233,7 @@ extension AppStateFiles on AppState {
     if (frame.whole) return _fetchAppFile(d, f, frame, chat);
     final key = 'f:${frame.id}';
     final mine = (d: d, key: key, chat: chat, uid: f.uid, wifiOnly: wifiOnly);
-    _fetching = mine;
+    _fetchings.add(mine);
     if (waiting) fileWaitFetching(f.uid, true);
     final watch = Timer.periodic(const Duration(milliseconds: 500), (_) {
       final p = engine.fileProgress(key);
@@ -1216,7 +1269,7 @@ extension AppStateFiles on AppState {
       );
       watch.cancel();
       if (waiting) fileWaitFetching(f.uid, false);
-      if (identical(_fetching, mine)) _fetching = null;
+      _fetchings.removeWhere((x) => identical(x, mine));
     }
   }
 
@@ -1446,7 +1499,7 @@ extension AppStateFiles on AppState {
             uid: f.uid,
             wifiOnly: false,
           );
-          _fetching = mine;
+          _fetchings.add(mine);
           final at = before;
           final watch = Timer.periodic(const Duration(milliseconds: 500), (_) {
             final q = engine.fileProgress(key);
@@ -1462,7 +1515,7 @@ extension AppStateFiles on AppState {
             r = 'error: ${e.runtimeType}';
           } finally {
             watch.cancel();
-            if (identical(_fetching, mine)) _fetching = null;
+            _fetchings.removeWhere((x) => identical(x, mine));
           }
           if (r != 'ok') return r;
           before += part.size;

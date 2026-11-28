@@ -487,6 +487,21 @@ class DropFetch {
   );
 }
 
+/// files up to this come in a lane of their own, beside a big download:
+/// a photo or a voice note never waits behind one
+const kSmallFetchBytes = 4 << 20;
+
+/// the fetch for [uid] while it is due, or null
+Future<DropFetch?> dueFetchOf(Database db, String uid) async {
+  final r = await db.query(
+    'file_fetches',
+    where: 'msg_uid = ? AND next_at < ?',
+    whereArgs: [uid, DateTime.now().millisecondsSinceEpoch + 1],
+    limit: 1,
+  );
+  return r.isEmpty ? null : DropFetch.fromRow(r.first);
+}
+
 /// the fetch for [uid], or null
 Future<DropFetch?> fetchOf(Database db, String uid) async {
   final r = await db.query(
