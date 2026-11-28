@@ -189,7 +189,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	for time.Now().Before(end) {
 		minute++
 		mStart := time.Now()
-		var quiet, live, gq, gl []ltSoakWho
+		var quiet, live, gq, gl, hq []ltSoakWho
 		for _, w := range s.whos {
 			l, ok := ltAddrLive(w.rcv)
 			if !ok {
@@ -202,6 +202,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 				gq = append(gq, w)
 			case l:
 				live = append(live, w)
+			case w.kind == "hidden":
+				// past the side's places: its own round
+				hq = append(hq, w)
 			default:
 				quiet = append(quiet, w)
 			}
@@ -221,6 +224,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		add(pick(live, 2), "live")
 		add(pick(gq, 2), "group quiet")
 		add(pick(gl, 1), "group live")
+		add(pick(hq, 1), "hidden quiet")
 		evs := ltWraps(t, js)
 		at := time.Now()
 		ltSeed(t, evs, s.r1.direct(), s.r2.direct())
@@ -307,7 +311,8 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	}
 	fanWG.Wait()
 	// what was seeded last comes within the bound
-	bound := ltRotRound()*115/100 + time.Minute
+	// a hidden chat past the side's places waits out the side's round
+	bound := max(ltRotRound(), rotSideRound)*115/100 + time.Minute
 	for wait := time.Now().Add(bound); time.Now().Before(wait); time.Sleep(time.Second) {
 		pmu.Lock()
 		left := 0
@@ -344,7 +349,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	_, _, b := rotCounts()
 	s.note("4 soak: %d min over, round %s, visits %d (%.2f a second), cpu %.0f%% of a core", minute, round.Round(time.Second), b-begun0,
 		float64(b-begun0)/wall.Seconds(), 100*cpu.Seconds()/wall.Seconds())
-	for _, c := range []string{"quiet", "live", "group quiet", "group live"} {
+	for _, c := range []string{"quiet", "live", "group quiet", "group live", "hidden quiet"} {
 		ds := by[c]
 		s.note("4 soak: %s wraps %d in, %d not: p50 %s p95 %s max %s", c, len(ds), lost[c],
 			ltQuant(ds, 0.5).Round(100*time.Millisecond), ltQuant(ds, 0.95).Round(100*time.Millisecond), ltQuant(ds, 1).Round(100*time.Millisecond))
@@ -396,6 +401,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		if m := ltQuant(by[c], 1); m > quietMax {
 			s.fail("4 soak: a %s wrap took %s, the bound is %s", c, m.Round(time.Second), quietMax.Round(time.Second))
 		}
+	}
+	if m := ltQuant(by["hidden quiet"], 1); m > rotSideRound*115/100+30*time.Second {
+		s.fail("4 soak: a hidden quiet wrap took %s, the side's bound is %s", m.Round(time.Second), (rotSideRound*115/100 + 30*time.Second).Round(time.Second))
 	}
 	for _, c := range []string{"live", "group live"} {
 		if m := ltQuant(by[c], 1); m > 5*time.Second {
