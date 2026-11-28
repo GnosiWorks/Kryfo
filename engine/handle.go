@@ -51,9 +51,25 @@ func handleReleaseMsg(h string, ts int64) string {
 	return fmt.Sprintf("kryfo-handle-release-v2:%s:%d", h, ts)
 }
 
-func handleClaimBody(priv ed25519.PrivateKey, h, invite, bio string, ts int64) []byte {
+// a release signs its lock in (server/handle, releaseMsgV3)
+func handleReleaseMsgV3(h string, ts int64, lock string) string {
+	return fmt.Sprintf("kryfo-handle-release-v3:%s:%d:%s", h, ts, lock)
+}
+
+// the text whose signature locks a released handle for 30 days. ed25519
+// signs it the same every time: the release sends its hash, a reclaim the
+// signature itself, so the registry keeps nothing that names the key
+func handleLockMsg(h string) string { return "kryfo-handle-lock-v1:" + h }
+
+func handleLockSig(priv ed25519.PrivateKey, h string) []byte {
+	return ed25519.Sign(priv, []byte(handleLockMsg(h)))
+}
+
+// [back]: a handle this key let go in the last 30 days, taken back by
+// showing the lock's signature
+func handleClaimBody(priv ed25519.PrivateKey, h, invite, bio string, ts int64, back bool) []byte {
 	sig := ed25519.Sign(priv, []byte(handleClaimMsg(h, invite, ts)))
-	body, _ := json.Marshal(map[string]string{
+	m := map[string]string{
 		"handle": h,
 		"invite": invite,
 		"bio":    bio,
@@ -61,16 +77,23 @@ func handleClaimBody(priv ed25519.PrivateKey, h, invite, bio string, ts int64) [
 		"v":      "2",
 		"pubkey": hex.EncodeToString(priv.Public().(ed25519.PublicKey)),
 		"sig":    hex.EncodeToString(sig),
-	})
+	}
+	if back {
+		m["unlock"] = hex.EncodeToString(handleLockSig(priv, h))
+	}
+	body, _ := json.Marshal(m)
 	return body
 }
 
 func handleReleaseBody(priv ed25519.PrivateKey, h string, ts int64) []byte {
-	sig := ed25519.Sign(priv, []byte(handleReleaseMsg(h, ts)))
+	sum := sha256.Sum256(handleLockSig(priv, h))
+	lock := hex.EncodeToString(sum[:])
+	sig := ed25519.Sign(priv, []byte(handleReleaseMsgV3(h, ts, lock)))
 	body, _ := json.Marshal(map[string]string{
 		"handle": h,
 		"ts":     fmt.Sprint(ts),
 		"v":      "2",
+		"lock":   lock,
 		"pubkey": hex.EncodeToString(priv.Public().(ed25519.PublicKey)),
 		"sig":    hex.EncodeToString(sig),
 	})
@@ -265,7 +288,19 @@ func HaloHandleClaim(cHandle *C.char, cInvite *C.char, cBio *C.char) *C.char {
 	return C.CString(handleClaim(goStr(cHandle), goStr(cInvite), goStr(cBio)))
 }
 
+// take back a handle this key let go in the last 30 days: a claim that
+// shows the lock's signature
+//
+//export HaloHandleReclaim
+func HaloHandleReclaim(cHandle *C.char, cInvite *C.char, cBio *C.char) *C.char {
+	return C.CString(handleClaimAs(goStr(cHandle), goStr(cInvite), goStr(cBio), true))
+}
+
 func handleClaim(raw, invite, bio string) string {
+	return handleClaimAs(raw, invite, bio, false)
+}
+
+func handleClaimAs(raw, invite, bio string, back bool) string {
 	h := strings.ToLower(strings.TrimSpace(raw))
 	if !handleOK.MatchString(h) {
 		return "error: 3-20 characters, letters numbers underscore"
@@ -280,7 +315,7 @@ func handleClaim(raw, invite, bio string) string {
 	if priv == nil {
 		return "error: no identity yet"
 	}
-	body := handleClaimBody(priv, h, invite, bio, time.Now().Unix())
+	body := handleClaimBody(priv, h, invite, bio, time.Now().Unix(), back)
 	// the key goes before the network wait, not after it
 	clear(priv)
 	return handlePost("/handle/claim", body)
