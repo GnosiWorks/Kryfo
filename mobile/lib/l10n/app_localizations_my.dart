@@ -2760,9 +2760,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'အသုံးပြုသူအမည် ဖျက်ပြီး · စာမျက်နှာ မရှိတော့';
-
-  @override
   String get handlePublicHandle => 'အများမြင် အသုံးပြုသူအမည်';
 
   @override
@@ -2787,21 +2784,21 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleLinkCopied => 'လင့်ခ် ကူးယူပြီး';
 
   @override
-  String get handleDeleteThisHandle => 'ဤအသုံးပြုသူအမည်ကို ဖျက်ရန်';
+  String get handleDeleteThisHandle => 'ကျွန်ုပ်၏ @name ကို ဖယ်ရှားရန်';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handle ကို ဖျက်မလား?';
+    return '@$handle ကို ဖယ်ရှားမလား?';
   }
 
   @override
-  String get handleDeleteLine => 'သင့်အများမြင်စာမျက်နှာ ပျောက်သွားပြီး မည်သူမဆို ထိုအမည်ကို ယူနိုင်မည်။ ရှိပြီးသား ချတ်များ ယခုအတိုင်း ရှိနေမည်။';
+  String get handleDeleteLine => 'Kryfo က ၎င်းကို မပို့တော့ပါ။ သူတို့ဖုန်း စစ်ဆေးသောအခါ သင့်အဆက်အသွယ်များသည် သူတို့ပေးထားသောအမည် သို့မဟုတ် သင့်စကားလုံးသုံးလုံးကို မြင်ရမည်။';
 
   @override
-  String get handleDeleteYes => 'အသုံးပြုသူအမည် ဖျက်ရန်';
+  String get handleDeleteYes => 'ကျွန်ုပ်၏ @name ကို ဖယ်ရှားရန်';
 
   @override
-  String get handleDeleting => 'ဖျက်နေသည်…';
+  String get handleDeleting => 'ဖယ်ရှားနေသည်…';
 
   @override
   String get handleChecking => 'စစ်နေသည်…';
@@ -7315,9 +7312,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleShowInSearch => 'ရှာဖွေမှုတွင် ကျွန်ုပ်ကို ပြရန်';
 
   @override
-  String get handleShowInSearchLine => 'မည်သူမဆို ဤအသုံးပြုသူအမည်ကို ရှာ၍ သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်သည်။';
-
-  @override
   String handleShownAs(Object name) {
     return '$name အဖြစ် ပြသည်';
   }
@@ -9992,20 +9986,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'မိတ်ဆွေကို Kryfo သို့ ဖိတ်ရန်';
-
-  @override
-  String get onboardingNameHeadline => 'လိုလျှင် အများမြင် *@name* တစ်ခု။';
-
-  @override
-  String get onboardingNameLine => 'အများမြင် @name ရှိလျှင် လူများ သင့်ကို ရှာနိုင်သည်။\nကျော်လျှင် ပိုကိုယ်ရေးကိုယ်တာ ဖြစ်သည်။\nနောက်မှ ထည့်နိုင်သည်။';
-
-  @override
-  String get onboardingNameSkip => 'ယခု ကျော်ရန် →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handle ယူရန် →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'ယခု *တစ်ဦးကို ဖိတ်ပါ*။';
@@ -13223,4 +13203,32 @@ class AppLocalizationsMy extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'အရင်ရယူပါ · $size ခန့်';
   }
+
+  @override
+  String get nameOfferTitle => '@name ယူရန်';
+
+  @override
+  String get nameOfferLine => 'အမည်ဖြင့် သင့်ကို ထည့်နိုင်ရန်';
+
+  @override
+  String get nameOfferYours => 'သင့် @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'ရက် 30 အတွင်း မည်သူမျှ @$handle ကို မယူနိုင်ပါ။';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle ကို ဖယ်ရှားပြီး';
+  }
+
+  @override
+  String get handleListOff => 'ပိတ်: သင့် @name အတိအကျကို ရိုက်ထည့်ပြီး သင့်ကို ထည့်နိုင်ဆဲဖြစ်သည်။';
+
+  @override
+  String get handleListOn => 'ဖွင့်: ရှာဖွေရာတွင် တစ်စိတ်တစ်ပိုင်း ရိုက်သောအခါ သင့် @name ပေါ်လာမည်။';
+
+  @override
+  String get handleTakeBack => 'မကြာသေးမီက ၎င်းကို စွန့်လွှတ်ခဲ့သည်။ သင်သာ ပြန်ယူနိုင်သည်။';
 }

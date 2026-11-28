@@ -2784,9 +2784,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Kullanıcı adı silindi · sayfa kaldırıldı';
-
-  @override
   String get handlePublicHandle => 'Genel kullanıcı adı';
 
   @override
@@ -2811,21 +2808,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get handleLinkCopied => 'Bağlantı kopyalandı';
 
   @override
-  String get handleDeleteThisHandle => 'Bu kullanıcı adını sil';
+  String get handleDeleteThisHandle => '@name adımı kaldır';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handle silinsin mi?';
+    return '@$handle kaldırılsın mı?';
   }
 
   @override
-  String get handleDeleteLine => 'Herkese açık sayfan kalkar ve adı herkes alabilir. Mevcut sohbetlerin olduğu gibi kalır.';
+  String get handleDeleteLine => 'Kryfo bunu göndermeyi bırakır. Kişilerin, telefonları kontrol ettiğinde sana verdikleri adı ya da üç kelimeni görür.';
 
   @override
-  String get handleDeleteYes => 'Kullanıcı adını sil';
+  String get handleDeleteYes => '@name adımı kaldır';
 
   @override
-  String get handleDeleting => 'Siliniyor…';
+  String get handleDeleting => 'Kaldırılıyor…';
 
   @override
   String get handleChecking => 'Kontrol ediliyor…';
@@ -7366,9 +7363,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get handleShowInSearch => 'Beni aramada göster';
 
   @override
-  String get handleShowInSearchLine => 'Herkes bu kullanıcı adını bulup sana yazabilir.';
-
-  @override
   String handleShownAs(Object name) {
     return '$name olarak görünüyor';
   }
@@ -10049,20 +10043,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Bir arkadaşını Kryfo’ya davet et';
-
-  @override
-  String get onboardingNameHeadline => 'İstersen herkese açık bir *@ad*.';
-
-  @override
-  String get onboardingNameLine => 'Herkese açık bir @ad, insanların seni bulmasını sağlar.\nAtlamak seni daha gizli tutar.\nSonra da ekleyebilirsin.';
-
-  @override
-  String get onboardingNameSkip => 'Şimdilik atla →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handle adını al →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Şimdi *birini davet et*.';
@@ -13271,4 +13251,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Önce indir · yaklaşık $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Bir @name al';
+
+  @override
+  String get nameOfferLine => 'Seni adınla ekleyebilsinler';
+
+  @override
+  String get nameOfferYours => '@name adın';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 gün boyunca kimse @$handle adını alamaz.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle kaldırıldı';
+  }
+
+  @override
+  String get handleListOff => 'Kapalı: tam @name adını yazarak seni yine ekleyebilirler.';
+
+  @override
+  String get handleListOn => 'Açık: biri aramada bir kısmını yazınca @name adın çıkar.';
+
+  @override
+  String get handleTakeBack => 'Bunu yakın zamanda bıraktın. Sadece sen geri alabilirsin.';
 }

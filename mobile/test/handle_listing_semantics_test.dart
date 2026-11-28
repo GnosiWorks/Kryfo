@@ -89,7 +89,7 @@ void main() {
     );
     final said = node.getSemanticsData().label;
     expect(said, startsWith(l10n.handleShowInSearch));
-    expect(said, contains(l10n.handleShowInSearchLine));
+    expect(said, contains(l10n.handleListOn));
     expect(said, contains(l10n.handleShownAs('Wren')));
     // its own node, the card's own bounds, apart from the handle above it
     final above = t.getSemantics(find.text(l10n.handleAnyoneWithThisLink));

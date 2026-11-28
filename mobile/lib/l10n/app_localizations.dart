@@ -4723,12 +4723,6 @@ abstract class AppLocalizations {
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Handle deleted · the page is gone'**
-  String get handleHandleDeletedThePage;
-
-  /// screens/handle_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Public handle'**
   String get handlePublicHandle;
 
@@ -4777,31 +4771,31 @@ abstract class AppLocalizations {
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete this handle'**
+  /// **'Remove my @name'**
   String get handleDeleteThisHandle;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete @{handle}?'**
+  /// **'Remove @{handle}?'**
   String handleDeleteTitle(Object handle);
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Your public page goes away and anyone can claim the name. Chats you already have stay as they are.'**
+  /// **'Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.'**
   String get handleDeleteLine;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete handle'**
+  /// **'Remove my @name'**
   String get handleDeleteYes;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Deleting…'**
+  /// **'Removing…'**
   String get handleDeleting;
 
   /// screens/handle_screen.dart
@@ -12688,12 +12682,6 @@ abstract class AppLocalizations {
   /// **'Show me in search'**
   String get handleShowInSearch;
 
-  /// the warning under that switch
-  ///
-  /// In en, this message translates to:
-  /// **'Anyone can find this handle and message you.'**
-  String get handleShowInSearchLine;
-
   /// under the switch when on and a name was given
   ///
   /// In en, this message translates to:
@@ -17535,30 +17523,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invite a friend to Kryfo'**
   String get homeInviteSomeone;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'A public *@name*, if you like.'**
-  String get onboardingNameHeadline;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.'**
-  String get onboardingNameLine;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Skip for now →'**
-  String get onboardingNameSkip;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Claim @{handle} →'**
-  String onboardingNameClaim(Object handle);
 
   /// screens/onboarding_screen.dart
   ///
@@ -22977,6 +22941,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get it first · about {size}'**
   String shareGetFirstAbout(String size);
+
+  /// add sheet row, profile row and the card title: the offer of a public @name
+  ///
+  /// In en, this message translates to:
+  /// **'Get an @name'**
+  String get nameOfferTitle;
+
+  /// add sheet row and profile row: the line under "Get an @name"
+  ///
+  /// In en, this message translates to:
+  /// **'So people can add you by name'**
+  String get nameOfferLine;
+
+  /// profile: the line under your claimed @name
+  ///
+  /// In en, this message translates to:
+  /// **'Your @name'**
+  String get nameOfferYours;
+
+  /// remove @name sheet: a second sentence, shown once the registry locks released names
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can claim @{handle} for 30 days.'**
+  String handleRemoveLock(Object handle);
+
+  /// toast after an @name is removed
+  ///
+  /// In en, this message translates to:
+  /// **'@{handle} removed'**
+  String handleRemoved(Object handle);
+
+  /// handle screen, show me in search switch off: what off means
+  ///
+  /// In en, this message translates to:
+  /// **'Off: people can still add you by typing your exact @name.'**
+  String get handleListOff;
+
+  /// handle screen, show me in search switch on: what on means
+  ///
+  /// In en, this message translates to:
+  /// **'On: your @name shows up when people type part of it in search.'**
+  String get handleListOn;
+
+  /// handle screen: the typed name is one this phone let go in the last 30 days; only it can claim it again
+  ///
+  /// In en, this message translates to:
+  /// **'You let this go lately. Only you can take it back.'**
+  String get handleTakeBack;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

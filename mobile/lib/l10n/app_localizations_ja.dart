@@ -2760,9 +2760,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'ユーザー名を削除しました · ページはなくなりました';
-
-  @override
   String get handlePublicHandle => '公開ユーザー名';
 
   @override
@@ -2787,21 +2784,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get handleLinkCopied => 'リンクをコピーしました';
 
   @override
-  String get handleDeleteThisHandle => 'このユーザー名を削除';
+  String get handleDeleteThisHandle => '@nameを外す';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handleを削除しますか？';
+    return '@$handleを外しますか？';
   }
 
   @override
-  String get handleDeleteLine => '公開ページはなくなり、誰でもその名前を取得できるようになります。今あるチャットはそのままです。';
+  String get handleDeleteLine => 'Kryfoはこれを送らなくなります。連絡先には、相手の電話が確認したときから、相手が付けた名前か3つの単語が表示されます。';
 
   @override
-  String get handleDeleteYes => 'ユーザー名を削除';
+  String get handleDeleteYes => '@nameを外す';
 
   @override
-  String get handleDeleting => '削除中…';
+  String get handleDeleting => '外しています…';
 
   @override
   String get handleChecking => '確認中…';
@@ -7315,9 +7312,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get handleShowInSearch => '検索に表示する';
 
   @override
-  String get handleShowInSearchLine => '誰でもこのユーザー名を見つけて、メッセージを送れます。';
-
-  @override
   String handleShownAs(Object name) {
     return '$nameとして表示';
   }
@@ -9992,20 +9986,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => '友だちをKryfoに招待';
-
-  @override
-  String get onboardingNameHeadline => 'よければ、公開の*@ユーザー名*を。';
-
-  @override
-  String get onboardingNameLine => '公開の@ユーザー名があると、人に見つけてもらえます。\nスキップすれば、よりプライベートです。\n後から追加することもできます。';
-
-  @override
-  String get onboardingNameSkip => '今はスキップ →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handleを取得 →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'さあ、*誰かを招待*しましょう。';
@@ -13214,4 +13194,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return '先に入手 · 約 $size';
   }
+
+  @override
+  String get nameOfferTitle => '@nameを取る';
+
+  @override
+  String get nameOfferLine => '名前で追加してもらえます';
+
+  @override
+  String get nameOfferYours => 'あなたの@name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30日間、誰も@$handleを取得できません。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handleを外しました';
+  }
+
+  @override
+  String get handleListOff => 'オフ：正確な@nameを入力すれば、これまでどおり追加できます。';
+
+  @override
+  String get handleListOn => 'オン：検索で一部を入力すると、あなたの@nameが表示されます。';
+
+  @override
+  String get handleTakeBack => '最近手放した名前です。取り戻せるのはあなただけです。';
 }
