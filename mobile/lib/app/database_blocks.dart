@@ -277,16 +277,17 @@ mixin _BlockRows {
         whereArgs: [haloId],
         limit: 1,
       );
-      if (own.isEmpty) {
-        final asked = await askedCountOf(t, haloId);
-        final n = await t.delete(
+      // a row that counts a request stays as it was: their key is blocked
+      // for both sides, and a row changed here would tell what the other
+      // side did
+      if (own.isEmpty &&
+          await _keptCount(t, haloId, 'req_recv') == 0 &&
+          await _keptCount(t, haloId, 'req_sent') == 0) {
+        await t.delete(
           'contacts',
           where: 'halo_id = ? AND accepted = ?',
           whereArgs: [haloId, 0],
         );
-        if (n > 0) {
-          await keepAskedCount(t, haloId, recv: asked.recv, at: asked.at);
-        }
       }
     });
   }

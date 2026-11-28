@@ -777,6 +777,44 @@ void main() {
       expect(w.bell.summaries, [startsWith('summary ring 1/1')]);
     });
 
+    test('on his phone a plain stranger turned away at two is dropped on '
+        'first contact too, not filed again', () async {
+      final w = await _World.make();
+      await w.stranger(_r);
+      for (var i = 0; i < 2; i++) {
+        await w.onion(_r, await w.frame('request $i', marked: false));
+      }
+      expect(w.phone.msgs(_r), hasLength(2));
+      // declined: parked, the rows gone, the two kept
+      final d = await w.phone.open();
+      await d.delete('messages', where: 'peer_id = ?', whereArgs: [_r]);
+      await d.update(
+        'contacts',
+        {'archived': 1, 'req_recv': 2},
+        where: 'halo_id = ?',
+        whereArgs: [_r],
+      );
+      const text = 'once more';
+      await w.firstContact(
+        _r,
+        await w.frame(
+          text,
+          marked: false,
+          from: _r,
+          pow: grindPow(text, powBits),
+        ),
+      );
+      expect(w.phone.msgs(_r), isEmpty);
+      expect(
+        w.phone.mem.rows('held_onion').where((h) => h['peer_id'] == _r),
+        isEmpty,
+      );
+      final row = w.phone.mem
+          .rows('contacts')
+          .singleWhere((r) => r['halo_id'] == _r);
+      expect(row['archived'], 1);
+    });
+
     test('no limit before he answers, and a plain stranger two', () async {
       final w = await _World.make();
       await w.stranger(_s);

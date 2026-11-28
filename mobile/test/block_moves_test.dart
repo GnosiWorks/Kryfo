@@ -57,6 +57,7 @@ Future<void> _tables(SqliteMem db, String s) async {
         'xpub TEXT, first_seen INTEGER, last_seen INTEGER, back_paired '
         'INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0, accepted INTEGER '
         'DEFAULT 1, ident INTEGER NOT NULL DEFAULT 0, ikey TEXT, '
+        'archived INTEGER DEFAULT 0, '
         'req_sent INTEGER NOT NULL DEFAULT 0, req_recv INTEGER NOT NULL '
         'DEFAULT 0)',
     'CREATE TABLE $s.groups (group_id TEXT PRIMARY KEY, name TEXT)',
@@ -339,8 +340,8 @@ void main() {
     const asked = 'asked-twice-here';
     await db.execute(
       'INSERT INTO main.contacts (halo_id, onion, xpub, first_seen, '
-      "last_seen, accepted, req_recv) VALUES ('$asked', 'o-a', 'x-a', 1, 1, "
-      '0, 2)',
+      "last_seen, accepted, req_recv, archived) VALUES ('$asked', 'o-a', "
+      "'x-a', 1, 1, 0, 2, 1)",
     );
     await db.execute("INSERT INTO main.group_members VALUES ('$_g', '$asked')");
     Future<List<Object?>> recv(String s) async => [
@@ -354,6 +355,16 @@ void main() {
     await mover.moveRowsOn(db, group, intoVault: true);
     expect(await recv('main'), [2]);
     expect(await recv('v'), [2]);
+    // turned away there too, as here
+    Future<List<Object?>> parked(String s) async => [
+      for (final r in await db.rawQuery(
+        'SELECT halo_id, archived FROM $s.contacts ORDER BY halo_id',
+      ))
+        '${r['halo_id']} ${r['archived']}',
+    ];
+    expect(await parked('v'), contains('$asked 1'));
+    // a member who is no turned away request stays as a stub has it
+    expect(await parked('v'), contains('$_m 0'));
     await mover.moveRowsOn(db, group, intoVault: false);
     expect(await recv('main'), [2]);
   }, skip: skip);

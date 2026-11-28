@@ -357,15 +357,16 @@ void main() {
     expect(await db.takeRequestSlot(_stranger, cap: 2), isFalse);
   });
 
-  test('a seat let go from the other side keeps their count', () async {
+  test('a seat let go from the other side leaves a row that counts as it '
+      'was', () async {
     if (skip()) return;
     final db = await make();
     await takeTwo(db);
     await db.declineRequest(_stranger);
+    final was = await rowOf(db, _stranger);
     await db.dropSeats(_stranger, 'x-stranger');
     final r = await rowOf(db, _stranger);
-    expect(r, isNotNull);
-    expect([r!['req_recv'], r['xpub']], [2, '']);
+    expect(r, was);
     expect(await db.takeRequestSlot(_stranger, cap: 2), isFalse);
   });
 

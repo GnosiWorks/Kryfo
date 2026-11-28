@@ -647,15 +647,21 @@ class SqlChatMover implements ChatMover {
         'WHERE halo_id IN (${_peopleOf(src)})',
         [c.id],
       );
-      // their request counts go into the vault with them; none comes out,
-      // where the everyday side kept its own
+      // their request counts go into the vault with them, and a turned away
+      // request's park, so it stays turned away there. none comes out, where
+      // the everyday side kept its own
       if (dst == 'v') {
         await t.execute(
           'UPDATE $dst.contacts SET req_recv = MAX(req_recv, IFNULL((SELECT '
           'x.req_recv FROM $src.contacts x WHERE x.halo_id = '
           'contacts.halo_id), 0)), req_sent = MAX(req_sent, IFNULL((SELECT '
           'x.req_sent FROM $src.contacts x WHERE x.halo_id = '
-          'contacts.halo_id), 0)) WHERE halo_id IN (${_peopleOf(src)})',
+          'contacts.halo_id), 0)), archived = CASE WHEN accepted = 0 AND '
+          'IFNULL((SELECT x.accepted FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 1) = 0 THEN MAX(IFNULL(archived, 0), IFNULL(('
+          'SELECT x.archived FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 0)) ELSE archived END '
+          'WHERE halo_id IN (${_peopleOf(src)})',
           [c.id],
         );
       }
