@@ -1125,15 +1125,33 @@ Future<String> _registryGet(String url) {
   return sessionQuiet ? engine.decoyTorGetJson(url) : engine.torGetJson(url);
 }
 
-/// a stranger's @name hint: one exact read of it, the one adding by @name
-/// makes, over the same lane. what it gave, typed. the caller checks
-/// registryReady and the session first, and binds the invite to the key
+/// the registry's own onion, empty while it answers on none. a read there
+/// goes over tor on every route
+const kRegistryOnion = '';
+
+/// someone's @name hint, a stranger's or a contact's: one exact read of it,
+/// the one adding by @name makes. on private over tor; on fast through the
+/// registry's onion when it has one, else straight. what it gave, typed.
+/// the caller checks hintRegistryReady and the session first, and binds the
+/// invite to the key
 Future<RegistryAnswer> requestRegistryRead(String hint) => readHandle(
   hint,
-  _registryGet,
+  appState.sendMode != 'private' && kRegistryOnion.isNotEmpty
+      ? _registryOnionGet
+      : _registryGet,
   idOf: nameIdOfForTest ?? engine.idFromEdPub,
   v4FaceOf: v4FaceOfLink,
 );
+
+// the exact read by url at the registry's onion: tor's services lane
+Future<String> _registryOnionGet(String url) {
+  final stood = handleFetchForTest;
+  if (stood != null) return stood(url);
+  if (sessionQuiet) return unreachedLater(kRegistryNotReached);
+  return engine.torGetJson(
+    url.replaceFirst(kHandleRegistry, 'http://$kRegistryOnion'),
+  );
+}
 
 /// the x key (hex) an add of [invite] binds to, as the add reads it: the
 /// card's identity on a v2 or v3 link, the xpub on a v1, the invite's
