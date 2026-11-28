@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Bir ek gönderdi",
   "requestsWantsToConnect": "Bağlanmak istiyor",
   "requestsAccepted": "Kabul edildi",
+  "requestsDeclinedNotKept": "Reddedildi. Yeni mesajları saklanmayacak.",
   "requestsBlock": "{id} engellensin mi?",
   "requestsNothingMoreFromThem": "Ondan artık hiçbir şey sana ulaşmaz. İsteği ve mesajları silinir.",
   "requestsRequests": "İstekler",

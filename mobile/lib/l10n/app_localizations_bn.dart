@@ -4406,6 +4406,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get requestsAccepted => 'গ্রহণ করা হয়েছে';
 
   @override
+  String get requestsDeclinedNotKept => 'প্রত্যাখ্যান করা হয়েছে। তাদের নতুন বার্তা রাখা হবে না।';
+
+  @override
   String requestsBlock(Object id) {
     return '$id-কে ব্লক করবেন?';
   }

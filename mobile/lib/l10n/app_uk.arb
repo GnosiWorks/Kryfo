@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Надіслано вкладення",
   "requestsWantsToConnect": "Хоче зв’язатися",
   "requestsAccepted": "Прийнято",
+  "requestsDeclinedNotKept": "Відхилено. Нові повідомлення від цієї людини не зберігатимуться.",
   "requestsBlock": "Заблокувати {id}?",
   "requestsNothingMoreFromThem": "Від цієї людини до тебе більше нічого не дійде. Її запит і повідомлення зникнуть.",
   "requestsRequests": "Запити",

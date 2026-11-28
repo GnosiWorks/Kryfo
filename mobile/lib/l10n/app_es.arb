@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Envió un adjunto",
   "requestsWantsToConnect": "Quiere conectar",
   "requestsAccepted": "Aceptado",
+  "requestsDeclinedNotKept": "Rechazado. Sus nuevos mensajes no se guardarán.",
   "requestsBlock": "¿Bloquear a {id}?",
   "requestsNothingMoreFromThem": "No te llegará nada más de esa persona. Su solicitud y sus mensajes desaparecen.",
   "requestsRequests": "Solicitudes",

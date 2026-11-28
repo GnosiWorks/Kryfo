@@ -1722,6 +1722,7 @@ final _calls = <_Call>[
   ('requestsSentAnAttachment', [], (l) => l.requestsSentAnAttachment),
   ('requestsWantsToConnect', [], (l) => l.requestsWantsToConnect),
   ('requestsAccepted', [], (l) => l.requestsAccepted),
+  ('requestsDeclinedNotKept', [], (l) => l.requestsDeclinedNotKept),
   ('requestsBlock', ["⟨id⟩"], (l) => l.requestsBlock("⟨id⟩")),
   ('requestsNothingMoreFromThem', [], (l) => l.requestsNothingMoreFromThem),
   ('requestsRequests', [], (l) => l.requestsRequests),

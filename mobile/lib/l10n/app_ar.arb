@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "أرسل مرفقًا",
   "requestsWantsToConnect": "يريد التواصل",
   "requestsAccepted": "تم القبول",
+  "requestsDeclinedNotKept": "تم الرفض. لن تُحفظ رسائلهم الجديدة.",
   "requestsBlock": "حظر ⁨{id}⁩؟",
   "requestsNothingMoreFromThem": "لن يصلك منه شيء بعد الآن. ويُحذف طلبه ورسائله.",
   "requestsRequests": "الطلبات",

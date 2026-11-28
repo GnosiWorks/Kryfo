@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "发来一个附件",
   "requestsWantsToConnect": "想加你",
   "requestsAccepted": "已接受",
+  "requestsDeclinedNotKept": "已拒绝。对方的新消息将不会保留。",
   "requestsBlock": "屏蔽 {id}？",
   "requestsNothingMoreFromThem": "对方的任何东西都不会再到达你这里。对方的请求和其中的消息都会被删除。",
   "requestsRequests": "请求",

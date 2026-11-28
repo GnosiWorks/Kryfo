@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "Wysłano załącznik",
   "requestsWantsToConnect": "Chce się połączyć",
   "requestsAccepted": "Zaakceptowano",
+  "requestsDeclinedNotKept": "Odrzucono. Nowe wiadomości od tej osoby nie będą zachowane.",
   "requestsBlock": "Zablokować {id}?",
   "requestsNothingMoreFromThem": "Nic więcej od tej osoby do ciebie nie dotrze. Prośba i jej wiadomości znikną.",
   "requestsRequests": "Prośby",

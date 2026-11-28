@@ -2097,6 +2097,10 @@ void main() {
     expect(l.requestsSentAnAttachment, "Sent an attachment");
     expect(l.requestsWantsToConnect, "Wants to connect");
     expect(l.requestsAccepted, "Accepted");
+    expect(
+      l.requestsDeclinedNotKept,
+      "Declined. Their new messages won't be kept.",
+    );
     expect(l.requestsBlock("<id>"), "Block <id>?");
     expect(
       l.requestsNothingMoreFromThem,

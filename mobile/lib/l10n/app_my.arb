@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "ပူးတွဲဖိုင်တစ်ခု ပို့ခဲ့သည်",
   "requestsWantsToConnect": "ချိတ်ဆက်လိုသည်",
   "requestsAccepted": "လက်ခံပြီး",
+  "requestsDeclinedNotKept": "ငြင်းပယ်ပြီး။ သူတို့၏ မက်ဆေ့ချ်အသစ်များကို သိမ်းမထားပါ။",
   "requestsBlock": "{id} ကို ပိတ်ပင်မလား?",
   "requestsNothingMoreFromThem": "သူတို့ထံမှ နောက်ထပ်ဘာမျှ သင့်ထံ မရောက်တော့ပါ။ သူတို့၏ တောင်းဆိုချက်နှင့် ၎င်း၏ မက်ဆေ့ချ်များ ပျောက်မည်။",
   "requestsRequests": "တောင်းဆိုချက်များ",

@@ -4375,6 +4375,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get requestsAccepted => '已接受';
 
   @override
+  String get requestsDeclinedNotKept => '已拒绝。对方的新消息将不会保留。';
+
+  @override
   String requestsBlock(Object id) {
     return '屏蔽 $id？';
   }
@@ -17581,6 +17584,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get requestsAccepted => '已接受';
+
+  @override
+  String get requestsDeclinedNotKept => '已拒絕。對方的新訊息將不會保留。';
 
   @override
   String requestsBlock(Object id) {

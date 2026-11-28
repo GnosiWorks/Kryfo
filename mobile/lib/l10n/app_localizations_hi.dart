@@ -4403,6 +4403,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get requestsAccepted => 'स्वीकार किया';
 
   @override
+  String get requestsDeclinedNotKept => 'अस्वीकार किया। उनके नए संदेश नहीं रखे जाएंगे।';
+
+  @override
   String requestsBlock(Object id) {
     return '$id को ब्लॉक करें?';
   }

@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Прислано вложение",
   "requestsWantsToConnect": "Хочет связаться",
   "requestsAccepted": "Принято",
+  "requestsDeclinedNotKept": "Отклонено. Новые сообщения от этого человека не будут сохраняться.",
   "requestsBlock": "Заблокировать {id}?",
   "requestsNothingMoreFromThem": "От этого человека к тебе больше ничего не дойдёт. Его запрос и сообщения удаляются.",
   "requestsRequests": "Запросы",

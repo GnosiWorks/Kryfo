@@ -4374,6 +4374,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get requestsAccepted => '承認済み';
 
   @override
+  String get requestsDeclinedNotKept => '拒否しました。この相手からの新しいメッセージは保存されません。';
+
+  @override
   String requestsBlock(Object id) {
     return '$idをブロックしますか？';
   }

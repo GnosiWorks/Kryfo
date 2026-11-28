@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "添付ファイルを送りました",
   "requestsWantsToConnect": "つながりたいそうです",
   "requestsAccepted": "承認済み",
+  "requestsDeclinedNotKept": "拒否しました。この相手からの新しいメッセージは保存されません。",
   "requestsBlock": "{id}をブロックしますか？",
   "requestsNothingMoreFromThem": "この相手からは何も届かなくなります。リクエストとそのメッセージは削除されます。",
   "requestsRequests": "リクエスト",

@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "A envoyé une pièce jointe",
   "requestsWantsToConnect": "Veut entrer en contact",
   "requestsAccepted": "Acceptée",
+  "requestsDeclinedNotKept": "Refusée. Ses nouveaux messages ne seront pas conservés.",
   "requestsBlock": "Bloquer {id} ?",
   "requestsNothingMoreFromThem": "Plus rien de cette personne ne vous parviendra. Sa demande et ses messages disparaissent.",
   "requestsRequests": "Demandes",

@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "একটি অ্যাটাচমেন্ট পাঠিয়েছেন",
   "requestsWantsToConnect": "যুক্ত হতে চান",
   "requestsAccepted": "গ্রহণ করা হয়েছে",
+  "requestsDeclinedNotKept": "প্রত্যাখ্যান করা হয়েছে। তাদের নতুন বার্তা রাখা হবে না।",
   "requestsBlock": "{id}-কে ব্লক করবেন?",
   "requestsNothingMoreFromThem": "তাঁর কাছ থেকে আর কিছুই আপনার কাছে পৌঁছাবে না। তাঁর অনুরোধ আর এর মেসেজ মুছে যাবে।",
   "requestsRequests": "অনুরোধ",

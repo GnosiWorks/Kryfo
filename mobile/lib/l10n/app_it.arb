@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Ha inviato un allegato",
   "requestsWantsToConnect": "Vuole entrare in contatto",
   "requestsAccepted": "Accettata",
+  "requestsDeclinedNotKept": "Rifiutata. I suoi nuovi messaggi non verranno conservati.",
   "requestsBlock": "Bloccare {id}?",
   "requestsNothingMoreFromThem": "Da questa persona non ti arriverà più niente. La sua richiesta e i relativi messaggi vengono eliminati.",
   "requestsRequests": "Richieste",

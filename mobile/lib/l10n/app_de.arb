@@ -1356,6 +1356,7 @@
   "requestsSentAnAttachment": "Hat einen Anhang gesendet",
   "requestsWantsToConnect": "Möchte sich verbinden",
   "requestsAccepted": "Angenommen",
+  "requestsDeclinedNotKept": "Abgelehnt. Weitere Nachrichten werden nicht gespeichert.",
   "requestsBlock": "{id} blockieren?",
   "requestsNothingMoreFromThem": "Von dieser Person erreicht dich nichts mehr. Ihre Anfrage und deren Nachrichten werden gelöscht.",
   "requestsRequests": "Anfragen",

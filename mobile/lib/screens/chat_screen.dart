@@ -7957,6 +7957,8 @@ class _ChatScreenState extends State<ChatScreen>
   Future<void> _declineRequestPeer() async {
     HapticFeedback.selectionClick();
     await appState.declineRequest(widget.peerHaloId);
+    // what they send from now on is dropped, kept nowhere
+    if (mounted) showHaloToast(context, l10n.requestsDeclinedNotKept);
     await appState.refreshContacts();
     if (mounted) Navigator.pop(context);
   }

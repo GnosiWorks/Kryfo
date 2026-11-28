@@ -1243,6 +1243,7 @@
   "requestsSentAnAttachment": "एक अटैचमेंट भेजा",
   "requestsWantsToConnect": "जुड़ना चाहते हैं",
   "requestsAccepted": "स्वीकार किया",
+  "requestsDeclinedNotKept": "अस्वीकार किया। उनके नए संदेश नहीं रखे जाएंगे।",
   "requestsBlock": "{id} को ब्लॉक करें?",
   "requestsNothingMoreFromThem": "उनसे आगे कुछ भी आप तक नहीं पहुँचेगा। उनका अनुरोध और उसके मैसेज हट जाएँगे।",
   "requestsRequests": "अनुरोध",

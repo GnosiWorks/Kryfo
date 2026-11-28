@@ -5835,6 +5835,10 @@
   "@requestsAccepted": {
     "description": "screens/requests_screen.dart"
   },
+  "requestsDeclinedNotKept": "Declined. Their new messages won't be kept.",
+  "@requestsDeclinedNotKept": {
+    "description": "screens/requests_screen.dart, screens/chat_screen.dart"
+  },
   "requestsBlock": "Block {id}?",
   "@requestsBlock": {
     "description": "screens/requests_screen.dart",

@@ -4407,6 +4407,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get requestsAccepted => 'Kabul edildi';
 
   @override
+  String get requestsDeclinedNotKept => 'Reddedildi. Yeni mesajları saklanmayacak.';
+
+  @override
   String requestsBlock(Object id) {
     return '$id engellensin mi?';
   }
