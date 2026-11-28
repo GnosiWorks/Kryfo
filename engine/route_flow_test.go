@@ -70,13 +70,13 @@ func TestWhatCountsAsATransferMoving(t *testing.T) {
 	now := time.Unix(1_800_000_000, 0)
 	flowNow = func() time.Time { return now }
 	torFlowAt.Store(0)
-	small := &countedConn{Conn: fakeIO{}}
+	small := &countedConn{Conn: fakeIO{}, ours: true}
 	small.Read(make([]byte, 200))
 	small.Write(make([]byte, 200))
 	if torFlowAt.Load() != 0 {
 		t.Fatal("a small frame counted as a transfer")
 	}
-	down := &countedConn{Conn: fakeIO{}}
+	down := &countedConn{Conn: fakeIO{}, ours: true}
 	for i := 0; i < 5; i++ {
 		down.Read(make([]byte, 16<<10))
 	}
@@ -103,7 +103,7 @@ func TestWhatCountsAsATransferMoving(t *testing.T) {
 		t.Fatal("a pong on a socket with a megabyte of history counted as a transfer")
 	}
 	// a big upload: its first burst fills the buffers and says nothing
-	up := &countedConn{Conn: fakeIO{}}
+	up := &countedConn{Conn: fakeIO{}, ours: true}
 	up.Write(make([]byte, 512<<10))
 	if torFlowAt.Load() != 0 {
 		t.Fatal("a write into the buffers counted at once")

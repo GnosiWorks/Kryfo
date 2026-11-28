@@ -17,6 +17,8 @@ import (
 	"context"
 	"encoding/hex"
 	"math/rand"
+	"os"
+	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
@@ -41,7 +43,9 @@ type ltSoakIn struct {
 	note, fail func(string, ...any)
 	mark       func() string
 	r1, r2     *ltRelay
-	mins       int
+	// a relay not ours is in the list
+	pub  bool
+	mins int
 	whos       []ltSoakWho
 	// the 1:1 sends' p95 at 500 contacts, 0 for none known
 	sendP95 time.Duration
@@ -88,6 +92,20 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	defer pkstop()
 	go peaks.watch(pkctx)
 	_, _, begun0 := rotCounts()
+	prctx, prstop := context.WithCancel(context.Background())
+	defer prstop()
+	probe := ltStartProbe(prctx, t, s.mins, s.tr, []*ltRelay{s.r1, s.r2})
+	if p := os.Getenv("LT_OUT"); p != "" {
+		defer func() {
+			base := strings.TrimSuffix(p, ".txt")
+			probe.dump(base + ".secs.tsv")
+			for i, r := range []*ltRelay{s.r1, s.r2} {
+				if b, err := os.ReadFile(filepath.Join(r.dir, "relay.out")); err == nil {
+					os.WriteFile(base+".relay"+strconv.Itoa(i+1)+".out", b, 0o644)
+				}
+			}
+		}()
+	}
 	t0 := time.Now()
 	end := t0.Add(time.Duration(s.mins) * time.Minute)
 	s.note("4 soak: %d min, %d addresses, units live/rotated %s, round %s, stream cap %d, publish cap %d",
@@ -99,6 +117,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		class string
 		// a group post was going out as it was seeded
 		post bool
+		// how long the seeding took: the sender's publish, before any
+		// read of ours could have it
+		seed time.Duration
 	}
 	var posting atomic.Bool
 	var pmu sync.Mutex
@@ -107,6 +128,12 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	var sends, opens, groups []time.Duration
 	var sendFails atomic.Int64
 	var fanouts []time.Duration
+	var seedWorst time.Duration
+	type post struct {
+		at time.Time
+		d  time.Duration
+	}
+	var posts []post
 	// the pill as the app reads it, every second
 	var notOK, looks atomic.Int64
 	pctx, pstop := context.WithCancel(context.Background())
@@ -153,12 +180,16 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		}
 	}
 	var worstStreams, worstEngine int64
+	// streams open to the relay not ours: the most at a look, looks with any
+	var pubMost, pubLooks, allLooks int
 	worstCirc, circAll, minute := 0, 0, 0
 	var fanWG sync.WaitGroup
+	// LT_POST_EVERY: a post every so many minutes, 5 as the hour's
+	postEvery := max(ltEnv("LT_POST_EVERY", 5), 1)
 	for time.Now().Before(end) {
 		minute++
 		mStart := time.Now()
-		var quiet, live, gq, gl []ltSoakWho
+		var quiet, live, gq, gl, hq []ltSoakWho
 		for _, w := range s.whos {
 			l, ok := ltAddrLive(w.rcv)
 			if !ok {
@@ -171,6 +202,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 				gq = append(gq, w)
 			case l:
 				live = append(live, w)
+			case w.kind == "hidden":
+				// past the side's places: its own round
+				hq = append(hq, w)
 			default:
 				quiet = append(quiet, w)
 			}
@@ -190,17 +224,20 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		add(pick(live, 2), "live")
 		add(pick(gq, 2), "group quiet")
 		add(pick(gl, 1), "group live")
+		add(pick(hq, 1), "hidden quiet")
 		evs := ltWraps(t, js)
 		at := time.Now()
 		ltSeed(t, evs, s.r1.direct(), s.r2.direct())
+		sd := time.Since(at)
+		seedWorst = max(seedWorst, sd)
 		pmu.Lock()
 		for i, m := range marks {
-			pending[m] = seeded{at, classes[i], posting.Load()}
+			pending[m] = seeded{at, classes[i], posting.Load(), sd}
 		}
 		pmu.Unlock()
 		if len(contacts) > 0 {
 			to := contacts[rng.Intn(len(contacts))]
-			if minute%5 == 0 && len(members) > 0 {
+			if minute%postEvery == 0 && len(members) > 0 {
 				// written while the post goes out: a person writes seconds
 				// after a post, never in the same millisecond, which the
 				// line would take as one burst with it
@@ -212,7 +249,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 				go send(to, &sends)
 			}
 		}
-		if minute%5 == 0 && len(members) > 0 {
+		if minute%postEvery == 0 && len(members) > 0 {
 			// the group post: a send to every member at once, as the app's
 			fanWG.Add(1)
 			posting.Store(true)
@@ -231,6 +268,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 				wg.Wait()
 				smu.Lock()
 				fanouts = append(fanouts, time.Since(g0))
+				posts = append(posts, post{g0, time.Since(g0)})
 				smu.Unlock()
 			}()
 			// the open chat writes to its contact meanwhile
@@ -245,12 +283,18 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		for time.Since(mStart) < time.Minute {
 			time.Sleep(5 * time.Second)
 			open := 0
-			for k, n := range s.tr.byKind() {
+			kinds := s.tr.byKind()
+			for k, n := range kinds {
 				if k != "held" && !strings.HasPrefix(k, "circuits ") {
 					open += n
 				}
 			}
 			worstStreams = max(worstStreams, int64(open))
+			pubMost = max(pubMost, kinds["public"])
+			allLooks++
+			if kinds["public"] > 0 {
+				pubLooks++
+			}
 		}
 		v := s.tr.take()
 		pe, _ := streamPeakTake()
@@ -267,7 +311,8 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	}
 	fanWG.Wait()
 	// what was seeded last comes within the bound
-	bound := ltRotRound()*115/100 + time.Minute
+	// a hidden chat past the side's places waits out the side's round
+	bound := max(ltRotRound(), rotSideRound)*115/100 + time.Minute
 	for wait := time.Now().Add(bound); time.Now().Before(wait); time.Sleep(time.Second) {
 		pmu.Lock()
 		left := 0
@@ -289,8 +334,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		if got, ok := s.in.seen[m]; ok {
 			d := got.Sub(p.at)
 			if strings.HasSuffix(p.class, "live") && d > 5*time.Second {
-				s.note("4 soak: slow %s wrap %s: %s, seeded %s into the soak, during a group post %v",
-					p.class, m, d.Round(100*time.Millisecond), p.at.Sub(t0).Round(time.Second), p.post)
+				s.note("4 soak: slow %s wrap %s: %s, seeded %s into the soak, during a group post %v, the seeding took %s; meanwhile %s",
+					p.class, m, d.Round(100*time.Millisecond), p.at.Sub(t0).Round(time.Second), p.post,
+					p.seed.Round(100*time.Millisecond), probe.worst(p.at, got))
 			}
 			by[p.class] = append(by[p.class], d)
 		} else {
@@ -303,7 +349,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	_, _, b := rotCounts()
 	s.note("4 soak: %d min over, round %s, visits %d (%.2f a second), cpu %.0f%% of a core", minute, round.Round(time.Second), b-begun0,
 		float64(b-begun0)/wall.Seconds(), 100*cpu.Seconds()/wall.Seconds())
-	for _, c := range []string{"quiet", "live", "group quiet", "group live"} {
+	for _, c := range []string{"quiet", "live", "group quiet", "group live", "hidden quiet"} {
 		ds := by[c]
 		s.note("4 soak: %s wraps %d in, %d not: p50 %s p95 %s max %s", c, len(ds), lost[c],
 			ltQuant(ds, 0.5).Round(100*time.Millisecond), ltQuant(ds, 0.95).Round(100*time.Millisecond), ltQuant(ds, 1).Round(100*time.Millisecond))
@@ -314,12 +360,31 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		len(opens), ltQuant(opens, 0.5).Round(10*time.Millisecond), ltQuant(opens, 0.95).Round(10*time.Millisecond), ltQuant(opens, 1).Round(10*time.Millisecond), sendFails.Load())
 	s.note("4 soak: group posts %d to %d members: fan-out p50 %s max %s, a member's send p95 %s",
 		len(fanouts), len(members), ltQuant(fanouts, 0.5).Round(100*time.Millisecond), ltQuant(fanouts, 1).Round(100*time.Millisecond), ltQuant(groups, 0.95).Round(10*time.Millisecond))
+	for _, p := range posts {
+		if p.d > 10*time.Second {
+			s.note("4 soak: slow post %s into the soak, fan-out %s; meanwhile %s", p.at.Sub(t0).Round(time.Second),
+				p.d.Round(100*time.Millisecond), probe.worst(p.at, p.at.Add(p.d)))
+		}
+	}
+	{
+		n1, of, worst := probe.slowOKs(time.Second)
+		n5, _, _ := probe.slowOKs(5 * time.Second)
+		all := probe.worst(t0, time.Now())
+		s.note("4 soak: relay probe (a socket of its own, dial and ok) past 1 s %d and past 5 s %d of %d, worst %s; fsync worst %s, this process's sleep overshoot worst %s; a seeding's worst %s",
+			n1, n5, of, worst.Round(10*time.Millisecond), all.fsync.Round(10*time.Millisecond), all.gauge.Round(10*time.Millisecond), seedWorst.Round(10*time.Millisecond))
+	}
 	builds := float64(circAll*2) / wall.Seconds()
 	s.note("4 soak: streams open at most %d (engine's count %d, cap %d); onion circuits built %.2f a second (2 a new circuit), the most in a minute %d (%.2f a second); pill not ready %d of %d s",
 		worstStreams, worstEngine, torStreamCap, builds, worstCirc*2, float64(worstCirc*2)/60, notOK.Load(), looks.Load())
 	smu.Unlock()
 
+	if s.pub {
+		s.note("4 soak: the relay not ours: streams open at most %d, open in %d of %d looks", pubMost, pubLooks, allLooks)
+	}
 	// pass, as written in TORBP-064.md before the run
+	if s.pub && pubLooks*2 < allLooks {
+		s.fail("4 soak: the relay not ours had a stream in %d of %d looks: the budget kept it out", pubLooks, allLooks)
+	}
 	if worstStreams > torStreamCap || worstEngine > torStreamCap {
 		s.fail("4 soak: %d streams open at once (engine %d), the cap is %d", worstStreams, worstEngine, torStreamCap)
 	}
@@ -336,6 +401,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		if m := ltQuant(by[c], 1); m > quietMax {
 			s.fail("4 soak: a %s wrap took %s, the bound is %s", c, m.Round(time.Second), quietMax.Round(time.Second))
 		}
+	}
+	if m := ltQuant(by["hidden quiet"], 1); m > rotSideRound*115/100+30*time.Second {
+		s.fail("4 soak: a hidden quiet wrap took %s, the side's bound is %s", m.Round(time.Second), (rotSideRound*115/100 + 30*time.Second).Round(time.Second))
 	}
 	for _, c := range []string{"live", "group live"} {
 		if m := ltQuant(by[c], 1); m > 5*time.Second {

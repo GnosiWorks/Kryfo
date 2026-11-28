@@ -1202,9 +1202,8 @@ extension AppStateFiles on AppState {
     var r = '';
     try {
       if (d.container.wrapped) return r = await _fetchSealedIn(f, frame);
-      return r = await engine.fileFetch(
-        frame.fetchJob(f.path, tor: d.container.wrapped),
-      );
+      // not a hidden chat's: the way the mode goes
+      return r = await engine.fileFetch(frame.fetchJob(f.path, tor: false));
     } catch (e) {
       return r = 'error: ${e.runtimeType}';
     } finally {
