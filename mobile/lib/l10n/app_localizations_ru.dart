@@ -433,6 +433,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'Тебе написал кто-то, кого нет в твоих контактах';
 
   @override
+  String appRequestFrom(String name) {
+    return 'Сообщение от $name';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'Готовим твои ключи';
 
   @override

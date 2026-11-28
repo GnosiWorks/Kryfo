@@ -92,6 +92,7 @@
   "appPhoto": "ፎቶ",
   "appNewRequest": "አዲስ ጥያቄ",
   "appSomeoneYouHaveNot": "ያላከሉት ሰው ጽፎልዎታል",
+  "appRequestFrom": "{name} ጽፎልዎታል",
   "appSettingUpYourKeys": "ቁልፎችዎን በማዘጋጀት ላይ",
   "appOpeningYourChats": "ውይይቶችዎን በመክፈት ላይ",
   "appStartingTor": "Torን በማስጀመር ላይ",

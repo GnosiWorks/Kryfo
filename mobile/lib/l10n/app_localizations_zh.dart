@@ -409,6 +409,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSomeoneYouHaveNot => '有个你没添加的人给你发了消息';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name 给你发了消息';
+  }
+
+  @override
   String get appSettingUpYourKeys => '正在设置你的密钥';
 
   @override
@@ -13610,6 +13615,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get appSomeoneYouHaveNot => '有個你還沒新增的人傳訊息給你';
+
+  @override
+  String appRequestFrom(String name) {
+    return '$name 傳訊息給你';
+  }
 
   @override
   String get appSettingUpYourKeys => '正在設定你的金鑰';

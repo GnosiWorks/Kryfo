@@ -13,6 +13,7 @@ import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/group_media_send.dart' show groupOwedGap;
 import 'package:kryfo/group_shots.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead, readHandle;
 import 'package:kryfo/first_contact.dart' show firstKeepFits, firstRetryGap;
 import 'package:kryfo/main.dart'
     show
@@ -160,6 +161,30 @@ class ArrivalSeal implements VaultSeal {
 }
 
 class ArrivalIo implements AppIo {
+  // what the registry answers a stranger's @name hint with, by hint (a
+  // registry json, as the registry would send it), and each one asked
+  final handleAnswers = <String, String>{};
+  final handleAsks = <String>[];
+  // a read held open
+  Completer<void>? handleHold;
+  @override
+  Future<({HandleRead read, String? invite})> requestRegistry(
+    String hint,
+  ) async {
+    handleAsks.add(hint);
+    await handleHold?.future;
+    final body = handleAnswers[hint];
+    return readHandle(hint, (_) async => body ?? 'error: status 404');
+  }
+
+  // each request named in the shade after it rang
+  final retitled = <(String, String, String)>[];
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async => retitled.add((payload, title, body));
   @override
   Future<String> pinFirst(List<(int, String)> peers) async => 'ok';
   // the top chats told at a start, each time
@@ -616,10 +641,39 @@ class ArrivalRows implements HaloDb {
   }
 
   @override
+  Future<bool> setRequestHandle(
+    String haloId,
+    String handle,
+    String xpub,
+  ) async {
+    _hit('setRequestHandle', haloId, null);
+    final p = people[haloId];
+    if (p == null ||
+        p['xpub'] != xpub ||
+        p['handle'] != null ||
+        p['accepted'] != 0) {
+      return false;
+    }
+    p['handle'] = handle;
+    return true;
+  }
+
+  @override
+  Future<void> setHintOff(String haloId) async =>
+      people[haloId]?['hint_off'] = 1;
+
+  @override
   Future<void> setContactHandle(String haloId, String? handle) async {
     _hit('setContactHandle', haloId, null);
     people[haloId]?['handle'] = handle;
   }
+
+  @override
+  Future<Map<String, String>> requestHandles() async => {
+    for (final e in people.entries)
+      if (e.value['accepted'] == 0 && e.value['handle'] is String)
+        e.key: e.value['handle'] as String,
+  };
 
   @override
   Future<void> setNameCheck(String haloId, int flags) async {
@@ -884,6 +938,10 @@ class ArrivalRows implements HaloDb {
   @override
   Future<bool> isMuted(String haloId) async =>
       _hit('isMuted', haloId, people[haloId]?['muted'] == 1);
+  @override
+  Future<bool> theyAsked(String peerId) async =>
+      people[peerId]?['they_asked'] == 1;
+
   @override
   Future<bool> isBackPaired(String peerId) async =>
       _hit('isBackPaired', peerId, people[peerId]?['back_paired'] == 1);

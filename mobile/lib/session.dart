@@ -1044,6 +1044,10 @@ class Session {
     return (await requestsInbox()).length;
   }
 
+  // checked @names are only ever asked for the everyday database's
+  // requests, never a vault's
+  Future<Map<String, String>> requestHandles() => primary.requestHandles();
+
   // the requests as their screen lists them: no support chats
   Future<List<Map<String, Object?>>> requestsInbox() async {
     final v = vault;

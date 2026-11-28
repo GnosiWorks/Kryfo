@@ -552,6 +552,9 @@ class AppState extends ChangeNotifier {
   // under another key
   bool _handleForeign = false;
 
+  // the strangers whose @name hint this run asked the registry about
+  final _requestLookups = RequestLookups();
+
   // one claim at a time: the registry takes one a second, so two never
   // share one
   Future<void>? _repointRun;

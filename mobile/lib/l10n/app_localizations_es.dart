@@ -417,6 +417,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'Alguien que no has añadido te escribió';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name te escribió';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'Preparando tus claves';
 
   @override

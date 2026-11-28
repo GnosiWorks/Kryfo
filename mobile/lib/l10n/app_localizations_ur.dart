@@ -417,6 +417,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'کسی ایسے شخص نے آپ کو لکھا ہے جسے آپ نے شامل نہیں کیا';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name نے آپ کو لکھا ہے';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'آپ کی کلیدیں تیار ہو رہی ہیں';
 
   @override

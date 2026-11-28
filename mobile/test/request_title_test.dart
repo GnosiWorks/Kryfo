@@ -116,4 +116,54 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 1));
   });
+
+  testWidgets('a request with a checked @name shows it first, one without '
+      'keeps its words, a name you gave wins', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+    t.view.physicalSize = const Size(1000, 1800);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    final m = t.binding.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+    addTearDown(
+      () => m.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    final db = _Db();
+    db.requests.addAll([
+      {'halo_id': _amber, 'handle': 'wren_k', 'last_seen': 0},
+      {'halo_id': 'slow-kite-moss', 'last_seen': 0},
+      {
+        'halo_id': 'calm-pine-lake',
+        'nickname': 'Lena',
+        'handle': 'lena_m',
+        'last_seen': 0,
+      },
+    ]);
+    useDatabasesForTest(db, Session(db));
+    await t.pumpWidget(
+      MaterialApp(
+        theme: buildHaloTheme(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const RequestsScreen(),
+      ),
+    );
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('@wren_k'), findsOneWidget);
+    // the words they are, small under the @name
+    expect(find.byKey(const ValueKey('words-$_amber')), findsOneWidget);
+    expect(find.text(_amber), findsOneWidget);
+    // words alone stand once, and nothing under them
+    expect(find.text('slow-kite-moss'), findsOneWidget);
+    expect(find.byKey(const ValueKey('words-slow-kite-moss')), findsNothing);
+    expect(find.text('Lena'), findsOneWidget);
+    expect(find.text('calm-pine-lake'), findsOneWidget);
+    expect(find.text('@lena_m'), findsNothing);
+    for (var i = 0; i < 12; i++) {
+      await t.pump(const Duration(seconds: 1));
+    }
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 1));
+  });
 }

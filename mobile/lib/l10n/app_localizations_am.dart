@@ -417,6 +417,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'ያላከሉት ሰው ጽፎልዎታል';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name ጽፎልዎታል';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'ቁልፎችዎን በማዘጋጀት ላይ';
 
   @override

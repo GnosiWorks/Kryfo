@@ -519,6 +519,15 @@
   "@appSomeoneYouHaveNot": {
     "description": "app/state.dart"
   },
+  "appRequestFrom": "{name} wrote to you",
+  "@appRequestFrom": {
+    "description": "app/state_arrivals.dart: a request's notification, name is the name you gave them or their checked @name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appSettingUpYourKeys": "Setting up your keys",
   "@appSettingUpYourKeys": {
     "description": "app/state.dart"

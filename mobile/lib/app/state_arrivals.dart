@@ -1749,7 +1749,11 @@ extension AppStateArrivals on AppState {
       // a stranger chose these words; they do not go on a lock screen
       // where anyone nearby reads them. that a request arrived is enough.
       notifTitle = l10n.appNewRequest;
-      notifBody = l10n.appSomeoneYouHaveNot;
+      // the name you gave or their checked @name, never one they typed
+      final who = requestShadeName(them);
+      notifBody = who == null
+          ? l10n.appSomeoneYouHaveNot
+          : l10n.appRequestFrom(who);
       notifPayload = senderHaloId;
       request = true;
       suppress = reading || await db.isMuted(senderHaloId);
@@ -1837,7 +1841,110 @@ extension AppStateArrivals on AppState {
         request: request,
       );
     }
+    if (request) {
+      _requestHandleSoon(senderHaloId, env.senderHandle, them, db, to);
+    }
     return to;
+  }
+
+  // a stranger's @name hint: one registry read in the background, a random
+  // while after their request, and the @name kept only when its invite is
+  // the very key their session is bound to. only a request's own message
+  // asks: a frame with nothing to show asks nothing. never in a quiet
+  // session, for a hidden chat, on a linked device, or for one whose @name
+  // is known already. every read counts toward both caps, whatever it gave.
+  // one that cannot be asked now waits for checkWaitingRequestNames
+  void _requestHandleSoon(
+    String id,
+    String? hint,
+    Map<String, Object?>? row,
+    HaloDb db,
+    RouteTo to, {
+    bool opened = false,
+  }) {
+    if (hint == null || to != RouteTo.everyday || isDevChat(id)) return;
+    if (sessionQuiet || linkedRole || !_aRequest(row)) return;
+    if (!registryReady || (kRequestNameOnOpenOnly && !opened)) {
+      _requestLookups.wait(id, hint);
+      return;
+    }
+    if (!_requestLookups.take(id)) return;
+    final s = _session;
+    unawaited(() async {
+      try {
+        // the read does not follow the delivery at once (request_name.dart)
+        if (!kRequestNameOnOpenOnly) {
+          await Future<void>.delayed(
+            requestReadWaitForTest?.call() ?? requestReadWait(),
+          );
+        }
+        bool same() => identical(s, _session) && !sessionQuiet;
+        if (!same() || !registryReady) return;
+        final r = await db.getContact(id);
+        if (!_aRequest(r)) return;
+        // the key their row and their session are bound to, both
+        final x = r!['xpub'] as String?;
+        final bound = await _io.sessionXPub(id);
+        if (x == null || bound == null) return;
+        if (bound.toLowerCase() != x.toLowerCase()) return;
+        final got = await _io.requestRegistry(hint);
+        final inv = got.invite;
+        if (got.read != HandleRead.invite || inv == null) return;
+        if (!inviteBindsTo(
+          id,
+          x,
+          inviteId: linkPartsOf(inv)?['id'],
+          inviteX: inviteXOf(inv),
+        )) {
+          return;
+        }
+        // a decoy opened while it was asked: nothing more of it now
+        if (!same()) return;
+        // only onto the row as it was checked: a key that moved since, or
+        // an @name written meanwhile, takes nothing
+        if (!await db.setRequestHandle(id, hint, x)) return;
+        // the arrival's batch went long ago: this one is home's own
+        await runZoned(refreshContacts, zoneValues: {_homeBatchKey: null});
+        // a request still up in the shade takes the name, whichever
+        // message of theirs rang it
+        final who = requestShadeName(await db.getContact(id));
+        if (who == null) return;
+        await _io.retitleRequest(
+          id,
+          l10n.appNewRequest,
+          l10n.appRequestFrom(who),
+        );
+      } catch (e) {
+        dlog('request name: not checked (${e.runtimeType})');
+      }
+    }());
+  }
+
+  // a row that reads as a stranger's request with no @name yet: not
+  // accepted, blocked or deleted
+  bool _aRequest(Map<String, Object?>? row) {
+    int n(String k, int none) => (row?[k] as num?)?.toInt() ?? none;
+    return row != null &&
+        n('accepted', 1) == 0 &&
+        n('blocked', 0) == 0 &&
+        n('archived', 0) == 0 &&
+        handleHint(row['handle']) == null;
+  }
+
+  /// the hints that waited for a route: asked now, when they can be. the
+  /// requests screen calls it as it opens
+  Future<void> checkWaitingRequestNames() async {
+    try {
+      if (sessionQuiet || !registryReady) return;
+      final db = session.primary;
+      for (final MapEntry(key: id, value: hint)
+          in _requestLookups.drain().entries) {
+        final row = await db.getContact(id);
+        _requestHandleSoon(id, hint, row, db, RouteTo.everyday, opened: true);
+      }
+    } catch (e) {
+      dlog('request names: waiting ones not asked (${e.runtimeType})');
+    }
   }
 
   // his own phone, everyday container only: what the support marker files.
@@ -1933,6 +2040,15 @@ extension AppStateArrivals on AppState {
       dlog('shield: $e');
     }
   }
+}
+
+/// who a request's notification names: the name you gave them, else their
+/// @name once the registry answered it for their key, else no one
+String? requestShadeName(Map<String, Object?>? contact) {
+  final n = (contact?['nickname'] as String?)?.trim();
+  if (n != null && n.isNotEmpty) return n;
+  final h = handleHint(contact?['handle']);
+  return h == null ? null : '@$h';
 }
 
 /// who a notification names: the name you gave them, else "someone". never

@@ -92,6 +92,7 @@
   "appPhoto": "写真",
   "appNewRequest": "新しいリクエスト",
   "appSomeoneYouHaveNot": "追加していない人からメッセージが届きました",
+  "appRequestFrom": "{name} からメッセージが届きました",
   "appSettingUpYourKeys": "鍵を準備しています",
   "appOpeningYourChats": "チャットを開いています",
   "appStartingTor": "Torを起動中",

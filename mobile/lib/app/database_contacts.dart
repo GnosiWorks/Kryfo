@@ -771,6 +771,35 @@ mixin _ContactRows {
     );
   }
 
+  /// a request's checked @name, written only while their row still holds
+  /// [xpub], the key it was checked for, and no @name yet: a key that moved
+  /// during the read writes nothing. true when it was written
+  Future<bool> setRequestHandle(
+    String haloId,
+    String handle,
+    String xpub,
+  ) async {
+    final db = await open();
+    final n = await db.update(
+      'contacts',
+      {'handle': handle},
+      where: 'halo_id = ? AND xpub = ? AND handle IS NULL AND accepted = ?',
+      whereArgs: [haloId, xpub, 0],
+    );
+    return n == 1;
+  }
+
+  /// my @name stays off [haloId]'s frames from now on
+  Future<void> setHintOff(String haloId) async {
+    final db = await open();
+    await db.update(
+      'contacts',
+      {'hint_off': 1},
+      where: 'halo_id = ?',
+      whereArgs: [haloId],
+    );
+  }
+
   Future<void> setNickname(String haloId, String? name) async {
     final db = await open();
     final v = (name == null || name.trim().isEmpty) ? null : name.trim();
@@ -795,6 +824,19 @@ mixin _ContactRows {
   }
 
   // of those, the ones who asked: what the requests inbox shows
+  /// the @names the registry answered for requests' own keys, by id
+  Future<Map<String, String>> requestHandles() async {
+    final db = await open();
+    final rows = await db.query(
+      'contacts',
+      columns: ['halo_id', 'handle'],
+      where: '($kRequestRows) AND handle IS NOT NULL',
+    );
+    return {
+      for (final r in rows) r['halo_id'] as String: r['handle'] as String,
+    };
+  }
+
   Future<List<Map<String, Object?>>> askedRequests() async {
     final db = await open();
     return db.query('contacts', where: kRequestRows, orderBy: 'last_seen DESC');
@@ -1036,6 +1078,13 @@ mixin _ContactRows {
       where: 'halo_id = ?',
       whereArgs: [peerId],
     );
+    // and my @name off their frames for good: a pair made again resets
+    // back_paired, not this
+    try {
+      await setHintOff(peerId);
+    } catch (e) {
+      dlog('hint: not set off (${e.runtimeType})');
+    }
   }
 
   Future<bool> isBackPaired(String peerId) async {
