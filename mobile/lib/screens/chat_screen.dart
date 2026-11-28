@@ -1610,8 +1610,9 @@ class _ChatScreenState extends State<ChatScreen>
   // ours to someone who has not accepted: no route pill, one tick once gone
   bool get _waitsAccept =>
       _requestPending && !_vouched && !_isDev && !widget.support;
+  // the dev chat has no request limit, only its proof of work
   bool get _requestLocked =>
-      _requestPending && _sentCount >= (_isDev ? kDevCap : 2) && !_vouched;
+      !_isDev && _requestPending && _sentCount >= 2 && !_vouched;
   // receiver-side: a stranger has messaged us and we haven't accepted yet.
   bool get _incomingRequest => !_accepted && _recvCount > 0 && !widget.support;
   // a reaction says this phone read it: none in a request or a block
@@ -6008,10 +6009,9 @@ class _ChatScreenState extends State<ChatScreen>
     }
   }
 
-  // the slots the dev chat has left before his first word: kDevCap in all.
-  // a stranger's request takes none (_mediaWaits)
-  int get _roomLeft =>
-      _requestPending && !_vouched && _isDev ? kDevCap - _sentCount : kPickMax;
+  // the tray's own most: the dev chat has no request limit, and a
+  // stranger's request takes none (_mediaWaits)
+  int get _roomLeft => kPickMax;
 
   // the sheet's one question, before any of it goes: its whole size and
   // the time the tray showed for it. asked when what is not a photo is big,

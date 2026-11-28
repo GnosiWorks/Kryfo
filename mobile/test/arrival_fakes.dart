@@ -1048,6 +1048,53 @@ class ArrivalRows implements HaloDb {
             )
             .length,
       );
+  // the request counts, as the real rows keep them: on the row, never
+  // taken back by a delete
+  int _ins(String peerId) => msgs
+      .where(
+        (m) =>
+            m['peer_id'] == peerId &&
+            m['direction'] == 'in' &&
+            m['group_id'] == null,
+      )
+      .length;
+  @override
+  Future<int> requestsFrom(String peerId) async => _hit(
+    'requestsFrom',
+    peerId,
+    max((people[peerId]?['req_recv'] as int?) ?? 0, _ins(peerId)),
+  );
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async {
+    _hit('takeRequestSlot', peerId, null);
+    final p = people[peerId];
+    if (p == null) return false;
+    if (p['accepted'] == 1) return true;
+    final had = max((p['req_recv'] as int?) ?? 0, _ins(peerId));
+    if (cap != null && had >= cap) return false;
+    p['req_recv'] = had + 1;
+    return true;
+  }
+
+  @override
+  Future<bool> turnedAway(String peerId) async {
+    _hit('turnedAway', peerId, null);
+    final p = people[peerId];
+    if (p == null || p['accepted'] == 1) return false;
+    if (p['archived'] != 1) return false;
+    return max((p['req_recv'] as int?) ?? 0, _ins(peerId)) >= 2;
+  }
+
+  @override
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {
+    _hit('giveRequestSlot', peerId, null);
+    final p = people[peerId];
+    if (p == null || p['accepted'] == 1) return;
+    if (uid != null && msg(uid) != null) return;
+    final had = (p['req_recv'] as int?) ?? 0;
+    if (had > _ins(peerId)) p['req_recv'] = had - 1;
+  }
+
   @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async =>
       _hit('shieldFor', haloId, shields[haloId]);

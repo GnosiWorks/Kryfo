@@ -50,6 +50,17 @@ DevKey devCard(String keyId, {DevKeyStatus status = DevKeyStatus.current}) {
 
 // the everyday or a decoy's database, as the session reaches it
 class DevTestDb implements HaloDb {
+  // the request cap on the rows there are, through the count the
+  // stand-in gives
+  @override
+  Future<int> requestsFrom(String peerId) => countMessagesFrom(peerId);
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async =>
+      cap == null || await countMessagesFrom(peerId) < cap;
+  @override
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {}
+  @override
+  Future<bool> turnedAway(String peerId) async => false;
   // nobody verified under another key: nothing is held
   @override
   Future<bool> keyHeld(String haloId) async => false;

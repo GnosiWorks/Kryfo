@@ -86,6 +86,9 @@ const kHistoryContactCols = [
   'ikey',
   // the chat's own flame timer
   'chat_burn',
+  // the request cap's counts: the computer frees no slot the phone used
+  'req_sent',
+  'req_recv',
 ];
 const kHistoryGroupCols = [
   'group_id',

@@ -599,6 +599,19 @@ void main() {
     expect(told.ops.where((o) => o.$2 == 'p:hid'), isEmpty);
   }, skip: skip);
 
+  test('a request\'s counts moving tell my devices nothing', () async {
+    await ownPassForTest();
+    expect(told.ops, isEmpty);
+    await s.update('contacts', {
+      'req_sent': 2,
+      'req_recv': 1,
+    }, where: "halo_id = 'bob'");
+    await ownPassForTest();
+    await s.update('contacts', {'req_sent': 0}, where: "halo_id = 'bob'");
+    await ownPassForTest();
+    expect(told.ops, isEmpty);
+  }, skip: skip);
+
   test('my badge rides my profile to my devices: at once to a device just '
       'linked, and when it moves', () async {
     await saveSupporterTier(SupporterTier.patron);
