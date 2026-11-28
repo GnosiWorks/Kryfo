@@ -193,7 +193,7 @@ class _ProtectionLineState extends State<ProtectionLine>
     ),
   );
 
-  Widget _label() {
+  Widget _labelLine() {
     final style = HaloType.sans(size: 13, color: HaloColors.text);
     final info = widget.onInfo;
     if (info == null) return Text(widget.label, style: style);
@@ -279,7 +279,7 @@ class _ProtectionLineState extends State<ProtectionLine>
   Widget _words(String note) {
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_label(), const SizedBox(height: 3), _note(note)],
+      children: [_labelLine(), const SizedBox(height: 3), _note(note)],
     );
     final room = widget.noteRoom;
     // at a very large text size the held room is mostly empty space
@@ -364,7 +364,7 @@ class _ProtectionLineState extends State<ProtectionLine>
                 const SizedBox(width: 10),
                 // the label wraps and the state keeps its place: in a long
                 // language at a big font size the two do not fit one line
-                Expanded(child: note == null ? _label() : _words(note)),
+                Expanded(child: note == null ? _labelLine() : _words(note)),
                 const SizedBox(width: 8),
                 // a long state wraps at its end rather than running off it
                 ConstrainedBox(
