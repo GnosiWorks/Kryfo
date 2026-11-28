@@ -79,7 +79,7 @@ mixin _NameRows {
             blocked: (r['blocked'] as int? ?? 0) == 1,
             mainIdentity: r['ident'] == 0,
             support: r['support'] != 0,
-            peerCan: capsOfText(r['caps'] as String?).contains(kCapNames),
+            peerCan: takesNames(capsOfText(r['caps'] as String?)),
             accepted: (r['accepted'] as int? ?? 0) == 1,
             backPaired: (r['back_paired'] as int? ?? 0) == 1,
             viaGroup:
@@ -332,6 +332,13 @@ Future<void> namesUnsentInCopy(DatabaseExecutor db) async {
 // the names
 Future<void> nameTables(DatabaseExecutor db) async {
   try {
+    // there already: nothing runs, so a second open changes nothing
+    final had = await db.rawQuery(
+      "SELECT name FROM sqlite_master WHERE name IN ('my_name', "
+      "'name_peers', 'name_wait', 'name_peers_contacts_gone', "
+      "'name_wait_contacts_gone')",
+    );
+    if (had.length == 5) return;
     await db.execute('''
       CREATE TABLE IF NOT EXISTS my_name (
         id INTEGER PRIMARY KEY CHECK (id = 1),

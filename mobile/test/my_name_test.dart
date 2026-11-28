@@ -35,7 +35,8 @@ import 'package:kryfo/my_name.dart';
 import 'package:kryfo/request_name.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
-import 'package:kryfo/typing.dart' show kCapNames, kCapTyping;
+import 'package:kryfo/typing.dart'
+    show kCapNames, kCapRecording, kCapTyping, takesNames;
 import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -272,6 +273,16 @@ void main() {
         expect(nameGoesTo(no), isFalse);
       }
     });
+
+    test(
+      'a phone that says nm or vr (0.6.4 on) takes it, an older one not',
+      () {
+        expect(takesNames({kCapNames}), isTrue);
+        expect(takesNames({kCapRecording, kCapTyping}), isTrue);
+        expect(takesNames({kCapTyping}), isFalse);
+        expect(takesNames(const {}), isFalse);
+      },
+    );
 
     test('never goes to the dev chat', () {
       expect(kDevNever, contains(kNameWire));

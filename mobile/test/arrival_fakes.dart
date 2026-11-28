@@ -2808,8 +2808,14 @@ class ArrivalRows implements HaloDb {
   @override
   Future<void> nameRefused(NameWait w) async => _named((h) => h.nameRefused(w));
   @override
-  Future<Map<String, String>> memberHandles() async =>
-      _named((h) => h.memberHandles());
+  Future<Map<String, String>> memberHandles() async => {
+    // as the sql reads them, off the maps: no sqlite in a widget's fake time
+    for (final e in people.entries)
+      if (e.value['accepted'] == 0 &&
+          e.value['blocked'] != 1 &&
+          e.value['handle'] is String)
+        e.key: e.value['handle'] as String,
+  };
 
   @override
   dynamic noSuchMethod(Invocation i) =>

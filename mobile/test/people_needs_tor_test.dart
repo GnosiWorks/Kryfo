@@ -338,7 +338,11 @@ void main() {
         'engine.torGetJson(url);',
       ),
     );
-    expect(RegExp(r'engine\.\w+\(').allMatches(lane).length, 4);
+    // and someone's @name hint: a circuit of its own on private, the
+    // registry's onion over tor on fast
+    expect(lane, contains("return engine.searchPost(url, '');"));
+    expect(lane, contains('return engine.torGetJson(\n    url.replaceFirst('));
+    expect(RegExp(r'engine\.\w+\(').allMatches(lane).length, 6);
     // a handle's lookup goes the same way
     expect(
       main,
