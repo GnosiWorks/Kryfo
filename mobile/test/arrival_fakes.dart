@@ -1077,6 +1077,13 @@ class ArrivalRows implements HaloDb {
   }
 
   @override
+  Future<bool> countedRequest(String peerId) async {
+    final p = people[peerId];
+    if (p == null || p['accepted'] == 1) return false;
+    return max((p['req_recv'] as int?) ?? 0, _ins(peerId)) > 0;
+  }
+
+  @override
   Future<bool> turnedAway(String peerId) async {
     _hit('turnedAway', peerId, null);
     final p = people[peerId];

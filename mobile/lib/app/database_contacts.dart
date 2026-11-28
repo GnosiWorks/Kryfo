@@ -831,6 +831,21 @@ mixin _ContactRows {
     return await _requestCount(db, peerId, 'in') >= 2;
   }
 
+  // a request counted here and not taken in: one he declined, or that
+  // came without the support marker
+  Future<bool> countedRequest(String peerId) async {
+    final db = await open();
+    final row = await db.query(
+      'contacts',
+      columns: ['accepted'],
+      where: 'halo_id = ?',
+      whereArgs: [peerId],
+      limit: 1,
+    );
+    if (row.isEmpty || row.first['accepted'] == 1) return false;
+    return await _requestCount(db, peerId, 'in') > 0;
+  }
+
   // the slot of one whose save failed, back: it never became a message.
   // only while they are still not taken in, never below the rows there are,
   // and never when its row [uid] landed before the throw. a failure here,
