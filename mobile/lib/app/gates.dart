@@ -436,8 +436,9 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
           Widget tinted(Widget Function(Color) build) =>
               TweenAnimationBuilder<Color?>(
                 tween: ColorTween(end: accent),
-                // a colour is no movement: it crossfades either way
-                duration: Duration(milliseconds: still ? 150 : 220),
+                duration: still
+                    ? Duration.zero
+                    : const Duration(milliseconds: 220),
                 curve: Curves.easeOutCubic,
                 builder: (_, c, _) => build(c ?? accent),
               );
@@ -470,14 +471,15 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
                   ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: room),
                     child: AnimatedSwitcher(
-                      duration: Duration(milliseconds: still ? 150 : 220),
+                      duration: still
+                          ? Duration.zero
+                          : const Duration(milliseconds: 220),
                       switchInCurve: Curves.easeOutCubic,
                       switchOutCurve: Curves.easeIn,
                       layoutBuilder: (now, before) => Stack(
                         alignment: AlignmentDirectional.centerStart,
                         children: [...before, ?now],
                       ),
-                      // reduced motion: the words crossfade in place
                       transitionBuilder: (child, anim) => FadeTransition(
                         opacity: anim,
                         child: still
