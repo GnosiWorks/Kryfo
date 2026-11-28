@@ -589,8 +589,8 @@ sticker 29 kafenio loop=2800 emoji=☕ since=1
   # steam curls up and the cup tips for a sip. the steam tips with the cup
   # and stretches from its foot in place of rising and fading: its outline
   # is joined to the cup's
-  node beads  flipper_left[0:17]   @90.8,403.9  pivot=128,318
-  node tassel flipper_left[15:17]  @122,450     pivot=128,450
+  node beads  flipper_left[0:19]   @126,318     pivot=128,318
+  node tassel flipper_left[17:19]  @122,450     pivot=128,450
   node cup    flipper_right[0:7]   @412,314     pivot=392,318
   node steam  flipper_right[6]     @404,244     pivot=412,244
   sway beads 7
