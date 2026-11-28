@@ -487,7 +487,9 @@ void main() {
     // bob's phone reads the frame as sent, filled to the burst
     final (t, b) = _wireOf(phone);
     final bp = await w.bob.open('ana-words', t, b);
-    expect(unpad(utf8.decode(bp)), frame);
+    // with the devices of his the burst reached
+    expect(withoutReached(unpad(utf8.decode(bp))), frame);
+    expect(devicesReachedOf(unpad(utf8.decode(bp))), [5, 17]);
     // every copy a first one: openers, so the burst is at the second size
     expect(t, kLsPreKey);
     expect(r.size, kSealSizes[1]);
@@ -952,7 +954,7 @@ void main() {
     }
     final (t, b) = _wireOf(r.phone!);
     final p = utf8.decode(await w.bob.open('ana-words', t, b));
-    expect(unpad(p), text);
+    expect(withoutReached(unpad(p)), text);
     expect(utf8Length(p), kSealSizes[1]);
   });
 

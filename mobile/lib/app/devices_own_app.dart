@@ -1230,7 +1230,9 @@ extension AppStateOwn on AppState {
         env.unsend == null) {
       return;
     }
-    final plain = withoutDeviceWords(wire);
+    // the devices of mine their burst reached, when they say
+    final reached = devicesReachedOf(wire);
+    final plain = withoutReached(withoutDeviceWords(wire));
     if (await live.isBlocked(sender)) return;
     // a request stays on the phone until it is accepted there, unless it
     // waits in the developer's inbox
@@ -1244,11 +1246,18 @@ extension AppStateOwn on AppState {
         ? (id: env.groupId!, group: true)
         : (id: sender, group: false);
     try {
-      if ((await own.others(identOfPeer(sender))).isEmpty) return;
+      final mine = await own.others(identOfPeer(sender));
+      if (mine.isEmpty) return;
       if (!await _ownChatShared(chat)) return;
-      // their computer fans out on the list it holds, which my phone cannot
-      // see: what it sent here always goes on, my devices drop a second one
-      if (!fromTheirDevice && await _reachesMyDevices(sender)) return;
+      if (reached != null) {
+        // they said: only what their burst left out goes on from here
+        if (mine.every((p) => reached.contains(p.id))) return;
+      } else if (!fromTheirDevice && await _reachesMyDevices(sender)) {
+        // an older Kryfo's phone: the guess. their computer fans out on
+        // the list it holds, which my phone cannot see: what it sent here
+        // always goes on, my devices drop a second one
+        return;
+      }
       if (hold) {
         await _ownHold(chat, sender, plain);
         return;
