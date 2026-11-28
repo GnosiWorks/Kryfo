@@ -933,13 +933,13 @@ void main() {
   }, skip: skip);
 
   group('a frame a contact\'s linked computer sent my phone alone', () {
-    Future<void> fromTheirDevice(String uid, String m) async {
+    Future<void> fromTheirDevice(String uid, String m, {List<int>? dm}) async {
       final recv = _Recv();
       deviceReceiveForTest(recv);
       try {
         recv.copies['c-$uid'] = (
           peer: 'bob',
-          frame: _f({'u': uid, 'm': m, 'w': 1}),
+          frame: _f({'u': uid, 'm': m, 'w': 1, 'dm': ?dm}),
         );
         await app.receiveRelay([(peer: '$_x/2/1', cipher: 'c-$uid')]);
         await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -1007,6 +1007,45 @@ void main() {
       } finally {
         deviceReceiveForTest(null);
       }
+    }, skip: skip);
+
+    test('a sender that names the devices of mine it reached decides: what '
+        'it left out goes on, what it reached does not', () async {
+      phonePqForTest = (_) async => true;
+      // their phone reached my phone alone (a silent desk, a stale list)
+      await comes(
+        'bob',
+        _f({
+          'u': 'u-dm1',
+          'm': 'my desk left out',
+          'cp': ['dv', 'pq', 'ty'],
+          'dm': <int>[],
+        }),
+      );
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+      expect(
+        (jsonDecode(told.forwards.single.$2.substring(7)) as Map).containsKey(
+          'dm',
+        ),
+        isFalse,
+      );
+      expect((await rows('u-dm1')), hasLength(1));
+      told.forwards.clear();
+      await comes(
+        'bob',
+        _f({
+          'u': 'u-dm2',
+          'm': 'my desk reached',
+          'cp': ['dv', 'pq', 'ty'],
+          'dm': [4],
+        }),
+      );
+      expect(told.forwards, isEmpty);
+      // their computer's, the same
+      await fromTheirDevice('u-dm3', 'reached', dm: [4]);
+      expect(told.forwards, isEmpty);
+      await fromTheirDevice('u-dm4', 'left out', dm: [7]);
+      expect(told.forwards.map((x) => x.$1), ['bob']);
     }, skip: skip);
 
     test('goes on though their phone holds my list and no copy of it is '

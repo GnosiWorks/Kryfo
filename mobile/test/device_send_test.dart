@@ -20,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/device_sessions.dart';
 import 'package:kryfo/devchat/dev_key.dart';
+import 'package:kryfo/devices/device_receive.dart' show kStaleList;
 import 'package:kryfo/devices/device_send.dart';
 import 'package:kryfo/devices/device_state.dart';
 import 'package:kryfo/devices/own_sync.dart' show ownHash;
@@ -543,6 +544,46 @@ void main() {
     // each counts from its hand-off as unanswered
     final quiet = await w.db.query('dev_quiet');
     expect({for (final q in quiet) q['device']}, {5, 17, 9});
+  });
+
+  test('the copy to bob\'s phone names the devices of his that took one, '
+      'none when his list is stale; no device copy carries it', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final w = await world();
+    Future<Map<String, dynamic>> phoneSaw(String f) async {
+      final r = await w.send.burst(
+        w.me,
+        w.toBob,
+        f,
+        phone: phoneOf(w.ana, 'bob-quiet-river'),
+      );
+      final (t, b) = _wireOf(r!.phone!);
+      return _json(unpad(utf8.decode(await w.bob.open('ana-words', t, b))));
+    }
+
+    final j = await phoneSaw(frame);
+    expect(j['dm'], [5, 17]);
+    expect(j['m'], 'hello');
+    await settle(w.wire, 3);
+    for (final d in w.bobs) {
+      final s = w.wire.sent.singleWhere((s) => s.device == d.id);
+      final text = await _openOn(d, 'ana', w.ana, s.cipher);
+      expect(_json(text).containsKey('dm'), isFalse);
+    }
+    // a restore of his left my list of him stale: his phone alone
+    await w.db.insert('dev_marks', {
+      'ident': kMainIdent,
+      'peer': w.toBob.identity,
+      'kind': kStaleList,
+      'key': '',
+      'at': 1,
+    });
+    final k = await phoneSaw('halo/1:{"u":"u-two","m":"again","w":2}');
+    expect(k['dm'], isEmpty);
+    // a receipt names nothing: it is never passed on
+    final rc = await phoneSaw('halo/1:{"dr":"u-his"}');
+    expect(rc.containsKey('dm'), isFalse);
   });
 
   test('M5 a send that must reach them keeps nothing when no device of '
