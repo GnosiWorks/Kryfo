@@ -258,7 +258,7 @@ func TestRotationRateOnRealTor(t *testing.T) {
 	a := alive()
 	t.Logf("all: %d visits, %d failed (%.1f %%), p90 %s; live streams alive at the end %d of %d", totalAll, totalFail, 100*float64(totalFail)/float64(max(totalAll, 1)), p90.Round(10*time.Millisecond), a, len(live))
 	// this onion's listener ends a stream that says nothing within a minute
-	// (2026-11-27: 0 of 200 at minute 1): the live set is not measurable
+	// (0 of 200 at minute 1): the live set is not measurable
 	// here, only the visits are
 	if aliveAt1 == 0 {
 		t.Log("the live streams were closed by the far end within a minute: not measured")
