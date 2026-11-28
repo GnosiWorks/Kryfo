@@ -5,7 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
-import 'motion.dart';
+import 'motion.dart' show motionStill;
 
 class CountBadge extends StatefulWidget {
   final int count;
@@ -118,7 +118,7 @@ class _CountBadgeState extends State<CountBadge> {
             ),
     );
     return AnimatedSwitcher(
-      duration: Duration(milliseconds: still ? 120 : 260),
+      duration: Duration(milliseconds: still ? 120 : 220),
       reverseDuration: Duration(milliseconds: still ? 120 : 160),
       transitionBuilder: (child, a) {
         if (still) return FadeTransition(opacity: a, child: child);
@@ -128,7 +128,7 @@ class _CountBadgeState extends State<CountBadge> {
             scale: Tween(begin: 0.4, end: 1.0).animate(
               CurvedAnimation(
                 parent: a,
-                curve: kHouseCurve,
+                curve: Curves.easeOutCubic,
                 reverseCurve: Curves.easeInCubic,
               ),
             ),

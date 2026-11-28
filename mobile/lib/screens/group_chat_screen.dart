@@ -2288,6 +2288,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 isOut: m.direction == 'out',
                 // a sticker pops or flies in on its own
                 active: animateIn && m.sticker == null,
+                // the row is the width of the list: a glow would light all
+                // of it
+                glow: false,
                 child: _pickable(
                   row,
                   SwipeToReply(
@@ -2438,13 +2441,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     void go() {
       if (!_scrollReady) return;
       final max = _maxScroll;
-      if (instant) {
+      if (instant || motionStill(context)) {
         _scrollCtrl.jumpTo(max);
       } else {
         _scrollCtrl.animateTo(
           max,
           duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOut,
+          curve: Curves.easeOutCubic,
         );
       }
     }

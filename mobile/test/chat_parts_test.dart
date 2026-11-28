@@ -114,16 +114,18 @@ void main() {
       await settles(t);
     });
 
-    testWidgets('reduced motion: only fades', (t) async {
+    testWidgets('reduced motion: drawn at once', (t) async {
       await t.pumpWidget(
         host(
           const BubbleEntrance(isOut: true, active: true, child: bubble),
           still: true,
         ),
       );
+      expect(entranceMatrix(t).isIdentity(), isTrue);
+      expect(entranceOpacity(t), 1);
       await t.pump(const Duration(milliseconds: 40));
       expect(entranceMatrix(t).isIdentity(), isTrue);
-      expect(entranceOpacity(t), lessThan(1));
+      expect(entranceOpacity(t), 1);
       await settles(t);
       expect(entranceOpacity(t), 1);
     });
@@ -289,9 +291,8 @@ void main() {
     }
 
     testWidgets('comes in once per reaction, then is still', (t) async {
-      Widget chip(int n) => host(
-        ReactionChip(emoji: '❤️', count: n, popKey: 'uid-a:❤️'),
-      );
+      Widget chip(int n) =>
+          host(ReactionChip(emoji: '❤️', count: n, popKey: 'uid-a:❤️'));
       await t.pumpWidget(chip(1));
       await t.pump(const Duration(milliseconds: 60));
       final (o, s) = seen(t);
@@ -554,7 +555,9 @@ void main() {
           dir: dir,
         );
 
-    testWidgets('springs back a touch past its place, then rests', (t) async {
+    testWidgets('eases back to its place, never past it, then rests', (
+      t,
+    ) async {
       await t.pumpWidget(swipe());
       final g = await t.startGesture(t.getCenter(find.text('hi')));
       await g.moveBy(const Offset(30, 0));
@@ -568,7 +571,7 @@ void main() {
         final x = dx(t);
         if (x < least) least = x;
       }
-      expect(least, lessThan(0));
+      expect(least, greaterThanOrEqualTo(-0.01));
       await settles(t);
       expect(dx(t), 0);
     });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the toggle: an amber pill and a thumb that slides with a little overshoot,
+// the toggle: an amber pill and a thumb that slides, eased out,
 // to match the rest of the app rather than Material.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,7 +20,7 @@ class HaloSwitch extends StatelessWidget {
     final still = motionStill(context);
     final flip = enabled
         ? () {
-            HapticFeedback.selectionClick();
+            HapticFeedback.lightImpact();
             onChanged!(!on);
           }
         : null;
@@ -40,9 +40,8 @@ class HaloSwitch extends StatelessWidget {
           child: Opacity(
             opacity: enabled ? 1 : 0.5,
             child: AnimatedContainer(
-              duration: still
-                  ? Duration.zero
-                  : const Duration(milliseconds: 200),
+              // a colour is no movement: it crossfades either way
+              duration: Duration(milliseconds: still ? 150 : 200),
               curve: Curves.easeOutCubic,
               width: 46,
               height: 26,
@@ -58,8 +57,8 @@ class HaloSwitch extends StatelessWidget {
               child: AnimatedAlign(
                 duration: still
                     ? Duration.zero
-                    : const Duration(milliseconds: 240),
-                curve: Curves.easeOutBack,
+                    : const Duration(milliseconds: 200),
+                curve: Curves.easeOutCubic,
                 alignment: on
                     ? AlignmentDirectional.centerEnd
                     : AlignmentDirectional.centerStart,

@@ -66,7 +66,7 @@ class _ReactionChipState extends State<ReactionChip>
   // our landing pop, and fokia's bounce with it: 0 at rest
   late final AnimationController _pop = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 320),
+    duration: const Duration(milliseconds: 240),
   );
   late final AnimationController _bounce = AnimationController(
     vsync: this,
@@ -210,11 +210,10 @@ class _ReactionChipState extends State<ReactionChip>
     super.dispose();
   }
 
-  // 0 to 1.3 to 0.92 to 1, ease-out
+  // 0 up a touch past its size and back, eased out: no wobble under it
   static final _popScale = TweenSequence<double>([
-    TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.3), weight: 45),
-    TweenSequenceItem(tween: Tween(begin: 1.3, end: 0.92), weight: 30),
-    TweenSequenceItem(tween: Tween(begin: 0.92, end: 1.0), weight: 25),
+    TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.12), weight: 60),
+    TweenSequenceItem(tween: Tween(begin: 1.12, end: 1.0), weight: 40),
   ]);
   static final _chipNod = TweenSequence<double>([
     TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.06), weight: 40),
