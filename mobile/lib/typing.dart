@@ -46,6 +46,9 @@ const kCapClear = 'cc';
 // says 'vr' would read it as typing: it is sent only to a phone that does
 const kCapRecording = 'vr';
 
+// 'nm': it takes my @name and checks it (my_name.dart)
+const kCapNames = 'nm';
+
 /// the envelope's word on a typing frame: 1 a voice note records, 0 it
 /// stopped. a phone before 0.6.4 does not read it
 const kRecordingWire = 'vr';
@@ -78,6 +81,7 @@ const kKnownCaps = {
   kCapGroupPhoto,
   kCapClear,
   kCapRecording,
+  kCapNames,
 };
 const kMyCaps = [
   kCapGroupShots,
@@ -89,6 +93,7 @@ const kMyCaps = [
   kCapGroupPhoto,
   kCapClear,
   kCapRecording,
+  kCapNames,
 ];
 
 // a list longer than this is no phone's, and is read as none

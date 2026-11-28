@@ -18,6 +18,7 @@ import 'media_resend.dart';
 import 'pow_grind.dart';
 import 'request_name.dart' show handleHint, kHandleHintWire;
 import 'profile_photo.dart' show PhotoFrame, kPhotoWire;
+import 'my_name.dart' show NameFrame, kNameWire;
 import 'stickers/sticker_wire.dart' show StickerWire;
 import 'typing.dart'
     show
@@ -129,6 +130,9 @@ class UnwrappedMessage {
   // 'pp': a slice of the sender's profile photo, or its take-back
   // (profile_photo.dart). nothing else in the frame counts
   final PhotoFrame? photo;
+  // 'nm': the sender's @name, or none any more (my_name.dart). a hint
+  // only, shown once checked. nothing else in the frame counts
+  final NameFrame? name;
   final AlbumTag? album; // 'al': its place in an album, on every slice
   final bool spoiler; // 'sv': a photo blurred until it is tapped
   // 'zg': what a zip holds, by its sender: shown, never trusted
@@ -212,6 +216,7 @@ class UnwrappedMessage {
     this.faceSig,
     this.pqRestart,
     this.photo,
+    this.name,
   });
 }
 
@@ -837,6 +842,7 @@ UnwrappedMessage unwrapMessage(String wrapped) {
         _ => null,
       },
       photo: PhotoFrame.fromWire(sent[kPhotoWire]),
+      name: NameFrame.fromWire(sent[kNameWire]),
     );
   } catch (e) {
     dlog(

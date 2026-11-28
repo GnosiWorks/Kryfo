@@ -29,6 +29,7 @@ import 'main.dart'
         holdRestoredOutbox,
         live,
         photosUnsentInCopy,
+        namesUnsentInCopy,
         session,
         sessionQuiet,
         engine,
@@ -1182,7 +1183,7 @@ class BackupSide {
 
   // every copy of a container's database that leaves the phone: what waits
   // to be read counts from [at] in it (settleWaitingBurns), no contact is
-  // taken to hold our photo (photosUnsentInCopy), and what of ours waits
+  // taken to hold our photo or @name (photosUnsentInCopy, namesUnsentInCopy), and what of ours waits
   // to go goes from a restore only on a tap (holdRestoredOutbox)
   Future<void> settleBurns(String copy, String key, int at) async {
     final db = await openDatabase(copy, password: key, singleInstance: false);
@@ -1190,6 +1191,7 @@ class BackupSide {
       await db.transaction((t) async {
         await settleWaitingBurns(t, at);
         await photosUnsentInCopy(t);
+        await namesUnsentInCopy(t);
         await holdRestoredOutbox(t);
         await pruneTaken(t, nowMs: at);
       });
