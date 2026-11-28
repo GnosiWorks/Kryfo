@@ -33,6 +33,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get atmosphereWaves => 'Fale';
 
   @override
+  String get atmosphereDoodle => 'Bazgroły';
+
+  @override
   String get atmosphereRain => 'Deszcz';
 
   @override
@@ -1713,6 +1716,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'Tylko wy dwoje, szyfrowane end-to-end.';
+
+  @override
+  String get chatSealLine => 'Szyfrowanie end-to-end';
 
   @override
   String get chatSayHiSoThey => 'Przywitaj się, żeby cię zobaczono';

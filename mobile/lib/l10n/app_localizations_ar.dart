@@ -33,6 +33,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get atmosphereWaves => 'أمواج';
 
   @override
+  String get atmosphereDoodle => 'رسومات';
+
+  @override
   String get atmosphereRain => 'مطر';
 
   @override
@@ -1742,6 +1745,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'أنتما فقط، والمحادثة مشفّرة بين الطرفين.';
+
+  @override
+  String get chatSealLine => 'مشفّر بين الطرفين';
 
   @override
   String get chatSayHiSoThey => 'قل مرحبًا حتى يراك';

@@ -187,6 +187,12 @@ abstract class AppLocalizations {
   /// atmosphere.dart
   ///
   /// In en, this message translates to:
+  /// **'Doodle'**
+  String get atmosphereDoodle;
+
+  /// atmosphere.dart
+  ///
+  /// In en, this message translates to:
   /// **'Rain'**
   String get atmosphereRain;
 
@@ -2889,6 +2895,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Just the two of you, end-to-end encrypted.'**
   String get chatJustTheTwoOf;
+
+  /// widgets/seal_line.dart
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted'**
+  String get chatSealLine;
 
   /// widgets/say_hi_card.dart: the card in a chat with someone just added, while nothing has gone to them
   ///

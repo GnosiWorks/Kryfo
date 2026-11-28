@@ -32,6 +32,10 @@
   "@atmosphereWaves": {
     "description": "atmosphere.dart"
   },
+  "atmosphereDoodle": "Doodle",
+  "@atmosphereDoodle": {
+    "description": "atmosphere.dart"
+  },
   "atmosphereRain": "Rain",
   "@atmosphereRain": {
     "description": "atmosphere.dart"
@@ -2218,6 +2222,10 @@
   "chatJustTheTwoOf": "Just the two of you, end-to-end encrypted.",
   "@chatJustTheTwoOf": {
     "description": "screens/chat_screen.dart"
+  },
+  "chatSealLine": "End-to-end encrypted",
+  "@chatSealLine": {
+    "description": "widgets/seal_line.dart"
   },
   "chatSayHiSoThey": "Say hi so they see you",
   "@chatSayHiSoThey": {

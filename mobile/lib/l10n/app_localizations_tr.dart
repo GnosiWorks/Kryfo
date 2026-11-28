@@ -33,6 +33,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get atmosphereWaves => 'Dalgalar';
 
   @override
+  String get atmosphereDoodle => 'Karalama';
+
+  @override
   String get atmosphereRain => 'Yağmur';
 
   @override
@@ -1679,6 +1682,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'Yalnızca ikiniz, uçtan uca şifreli.';
+
+  @override
+  String get chatSealLine => 'Uçtan uca şifreli';
 
   @override
   String get chatSayHiSoThey => 'Selam ver ki seni görsün';

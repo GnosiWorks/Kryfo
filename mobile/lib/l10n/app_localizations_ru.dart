@@ -33,6 +33,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get atmosphereWaves => 'Волны';
 
   @override
+  String get atmosphereDoodle => 'Рисунки';
+
+  @override
   String get atmosphereRain => 'Дождь';
 
   @override
@@ -1710,6 +1713,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'Только вы двое, со сквозным шифрованием.';
+
+  @override
+  String get chatSealLine => 'Сквозное шифрование';
 
   @override
   String get chatSayHiSoThey => 'Поздоровайся, чтобы тебя заметили';

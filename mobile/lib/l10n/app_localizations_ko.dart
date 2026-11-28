@@ -33,6 +33,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get atmosphereWaves => '물결';
 
   @override
+  String get atmosphereDoodle => '낙서';
+
+  @override
   String get atmosphereRain => '비';
 
   @override
@@ -1662,6 +1665,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => '두 사람만의 대화, 종단 간 암호화돼요.';
+
+  @override
+  String get chatSealLine => '종단 간 암호화';
 
   @override
   String get chatSayHiSoThey => '인사해서 상대에게 알려 주세요';

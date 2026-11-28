@@ -33,6 +33,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get atmosphereWaves => 'Sóng';
 
   @override
+  String get atmosphereDoodle => 'Nét vẽ';
+
+  @override
   String get atmosphereRain => 'Mưa';
 
   @override
@@ -1663,6 +1666,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'Chỉ hai bạn với nhau, được mã hóa đầu cuối.';
+
+  @override
+  String get chatSealLine => 'Được mã hóa đầu cuối';
 
   @override
   String get chatSayHiSoThey => 'Gửi lời chào để họ thấy bạn';
