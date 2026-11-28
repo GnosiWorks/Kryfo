@@ -334,9 +334,34 @@ func handleRelease(raw string) string {
 	if priv == nil {
 		return "error: no identity yet"
 	}
-	body := handleReleaseBody(priv, h, time.Now().Unix())
+	ts := time.Now().Unix()
+	body := handleReleaseBody(priv, h, ts)
+	plain := handleReleasePlainBody(priv, h, ts)
 	clear(priv)
-	return handlePost("/handle/release", body)
+	r := handlePost("/handle/release", body)
+	// a registry from before the lock reads the v3 text as another key's:
+	// the plain release once more. it lets the name go with no lock, which
+	// the app says without the 30 days or a way back
+	if r != "error: not yours" {
+		return r
+	}
+	if r = handlePost("/handle/release", plain); r == "ok" {
+		return "ok nolock"
+	}
+	return r
+}
+
+// the release as registries before the lock take it: no lock, v2 text
+func handleReleasePlainBody(priv ed25519.PrivateKey, h string, ts int64) []byte {
+	sig := ed25519.Sign(priv, []byte(handleReleaseMsg(h, ts)))
+	body, _ := json.Marshal(map[string]string{
+		"handle": h,
+		"ts":     fmt.Sprint(ts),
+		"v":      "2",
+		"pubkey": hex.EncodeToString(priv.Public().(ed25519.PublicKey)),
+		"sig":    hex.EncodeToString(sig),
+	})
+	return body
 }
 
 // the registry's words never go further than here: the app gets one of a
