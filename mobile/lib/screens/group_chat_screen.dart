@@ -2438,13 +2438,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     void go() {
       if (!_scrollReady) return;
       final max = _maxScroll;
-      if (instant) {
+      if (instant || motionStill(context)) {
         _scrollCtrl.jumpTo(max);
       } else {
         _scrollCtrl.animateTo(
           max,
           duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOut,
+          curve: Curves.easeOutCubic,
         );
       }
     }

@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../theme.dart';
 import 'swipe_actions.dart' show swipeDevices;
-import 'motion.dart' show kHouseCurve, kHouseTime, motionStill;
+import 'motion.dart' show motionStill;
 
 class SwipeToReply extends StatefulWidget {
   final Widget child;
@@ -31,7 +31,10 @@ class _SwipeToReplyState extends State<SwipeToReply>
   @override
   void initState() {
     super.initState();
-    _spring = AnimationController(vsync: this, duration: kHouseTime);
+    _spring = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 220),
+    );
   }
 
   @override
@@ -40,15 +43,15 @@ class _SwipeToReplyState extends State<SwipeToReply>
     super.dispose();
   }
 
-  // back to its place on the house spring, a touch past it and home; at
-  // once when the phone asks for no movement
+  // back to its place, eased out with no overshoot; at once when the phone
+  // asks for no movement
   void _settle() {
     if (motionStill(context)) {
       setState(() => _dx = 0);
       return;
     }
     _back = Tween(begin: _dx, end: 0.0).animate(
-      CurvedAnimation(parent: _spring, curve: kHouseCurve),
+      CurvedAnimation(parent: _spring, curve: Curves.easeOutCubic),
     )..addListener(() => setState(() => _dx = _back.value));
     _spring
       ..reset()
@@ -72,7 +75,8 @@ class _SwipeToReplyState extends State<SwipeToReply>
         if (nx > _max) nx = _max;
         final wasArmed = _armed;
         _armed = nx >= _trigger;
-        if (_armed && !wasArmed) HapticFeedback.selectionClick();
+        // a light tap the moment the reply catches
+        if (_armed && !wasArmed) HapticFeedback.lightImpact();
         setState(() => _dx = nx);
       },
       onHorizontalDragEnd: (_) {
@@ -95,7 +99,7 @@ class _SwipeToReplyState extends State<SwipeToReply>
                   child: AnimatedScale(
                     scale: _armed && !motionStill(context) ? 1.18 : 1,
                     duration: const Duration(milliseconds: 160),
-                    curve: Curves.easeOutBack,
+                    curve: Curves.easeOutCubic,
                     child: Icon(
                       Icons.reply_rounded,
                       size: 20,

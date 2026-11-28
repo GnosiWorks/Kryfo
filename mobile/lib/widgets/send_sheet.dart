@@ -26,7 +26,8 @@ import 'file_bubble.dart' show fileNameDir;
 import 'halo_sheet.dart';
 import 'halo_switch.dart';
 import 'media_bubbles.dart' show humanFileSize, splitFileName;
-import 'motion.dart' show kHouseCurve, motionStill;
+import 'follow_in.dart';
+import 'motion.dart' show motionStill;
 import 'pictures_gate.dart' show PicturesGate;
 import 'pill_tabs.dart';
 import 'press_scale.dart';
@@ -205,19 +206,21 @@ Future<SendSheetResult?> showSendSheet(
   return showHaloSheet<SendSheetResult>(
     context,
     scroll: true,
-    builder: (ctx) => SendSheet(
-      to: to,
-      pickGallery: pickGallery,
-      pickFiles: pickFiles,
-      recent: recent,
-      pickPhoneGallery: pickPhoneGallery,
-      shortcuts: shortcuts,
-      start: start,
-      galleryLabel: galleryLabel,
-      most: most,
-      spoilers: spoilers,
-      askBigger: askBigger,
-      mostAgain: mostAgain,
+    builder: (ctx) => FollowIn(
+      child: SendSheet(
+        to: to,
+        pickGallery: pickGallery,
+        pickFiles: pickFiles,
+        recent: recent,
+        pickPhoneGallery: pickPhoneGallery,
+        shortcuts: shortcuts,
+        start: start,
+        galleryLabel: galleryLabel,
+        most: most,
+        spoilers: spoilers,
+        askBigger: askBigger,
+        mostAgain: mostAgain,
+      ),
     ),
   );
 }
@@ -643,7 +646,7 @@ class SendSheetState extends State<SendSheet> {
                   duration: still
                       ? Duration.zero
                       : const Duration(milliseconds: 220),
-                  switchInCurve: kHouseCurve,
+                  switchInCurve: Curves.easeOutCubic,
                   transitionBuilder: (c, a) => FadeTransition(
                     opacity: a,
                     child: SlideTransition(

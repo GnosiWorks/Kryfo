@@ -438,7 +438,7 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
                 tween: ColorTween(end: accent),
                 duration: still
                     ? Duration.zero
-                    : const Duration(milliseconds: 260),
+                    : const Duration(milliseconds: 220),
                 curve: Curves.easeOutCubic,
                 builder: (_, c, _) => build(c ?? accent),
               );
@@ -482,13 +482,15 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
                       ),
                       transitionBuilder: (child, anim) => FadeTransition(
                         opacity: anim,
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: const Offset(0, 0.35),
-                            end: Offset.zero,
-                          ).animate(anim),
-                          child: child,
-                        ),
+                        child: still
+                            ? child
+                            : SlideTransition(
+                                position: Tween(
+                                  begin: const Offset(0, 0.35),
+                                  end: Offset.zero,
+                                ).animate(anim),
+                                child: child,
+                              ),
                       ),
                       // the words change in place within a kind and cross
                       // over between kinds
