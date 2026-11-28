@@ -155,6 +155,7 @@ class _Told extends OwnSync {
 
   // each own copy: the chat it names, and who it says were not reached
   final copies = <(String, List<String>)>[];
+  final copyFrames = <String>[];
 
   @override
   Future<bool> copy(
@@ -165,6 +166,7 @@ class _Told extends OwnSync {
     OwnPeer? only,
   }) async {
     copies.add((ownChatName(chat), notReached));
+    copyFrames.add(frame);
     return true;
   }
 }
@@ -1009,6 +1011,32 @@ void main() {
       }
     }, skip: skip);
 
+    test(
+      'what a sender names as reached still goes on while my list naming '
+      'a new device is on its way to them: an id may be one they knew',
+      () async {
+        phonePqForTest = (_) async => true;
+        await s.insert('dev_pushes', {
+          'ident': 0,
+          'peer': await bobKey(),
+          'version': 9,
+          'kind': 'add',
+          'due_at': 0,
+        });
+        await comes(
+          'bob',
+          _f({
+            'u': 'u-dm9',
+            'm': 'to an old key under my id',
+            'cp': ['dv', 'pq', 'ty'],
+            'dm': [4],
+          }),
+        );
+        expect(told.forwards.map((x) => x.$1), ['bob']);
+      },
+      skip: skip,
+    );
+
     test('a sender that names the devices of mine it reached decides: what '
         'it left out goes on, what it reached does not', () async {
       phonePqForTest = (_) async => true;
@@ -1098,6 +1126,63 @@ void main() {
       peer,
       f,
       classic ?? (fr, n) async => 'classic',
+    );
+
+    test(
+      'a seal no burst went with tells a contact who reads device lists '
+      'it reached none of their devices; nobody else, nothing but a message',
+      () async {
+        final sealed = <String>[];
+        Future<String> classic(String fr, int? n) async {
+          sealed.add(fr);
+          return 'classic';
+        }
+
+        Object? dmOf(int i) =>
+            (jsonDecode(sealed[i].substring(7)) as Map)['dm'];
+        bool hasDm(int i) =>
+            (jsonDecode(sealed[i].substring(7)) as Map).containsKey('dm');
+
+        // their devices all silent, or not held: no burst
+        await seal(
+          'bob',
+          _f({'u': 'u-n1', 'm': 'a', 'w': 1}),
+          classic: classic,
+        );
+        expect(dmOf(0), isEmpty);
+        // a device step that threw before my phone's copy
+        send.throws = StateError('a row that does not read');
+        await seal(
+          'bob',
+          _f({'u': 'u-n2', 'm': 'b', 'w': 2}),
+          classic: classic,
+        );
+        expect(dmOf(1), isEmpty);
+        send.throws = null;
+        // no identity key of theirs held here, though they read lists
+        await s.update('contacts', {'ikey': null}, where: "halo_id = 'bob'");
+        await seal(
+          'bob',
+          _f({'u': 'u-n3', 'm': 'c', 'w': 3}),
+          classic: classic,
+        );
+        expect(dmOf(2), isEmpty);
+        // an older Kryfo, a receipt
+        await seal(
+          'old-friend',
+          _f({'u': 'u-n4', 'm': 'd', 'w': 4}),
+          classic: classic,
+        );
+        expect(hasDm(3), isFalse);
+        await seal('bob', _f({'dr': 'u-theirs'}), classic: classic);
+        expect(hasDm(4), isFalse);
+        // my own copies never carry it
+        expect(told.copyFrames, isNotEmpty);
+        for (final f in told.copyFrames) {
+          expect(f, isNot(contains('"dm"')));
+        }
+      },
+      skip: skip,
     );
 
     test('to a contact without an identity key', () async {

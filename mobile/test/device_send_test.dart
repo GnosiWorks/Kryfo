@@ -588,6 +588,39 @@ void main() {
     expect(rc.containsKey('dm'), isFalse);
   });
 
+  test(
+    'a phone-only sender to a contact whose devices all went silent: no '
+    'burst between probes, so the seal says what it reached itself',
+    () async {
+      if (skip()) return;
+      linkedDevicesForTest = true;
+      final w = await world(desk: false);
+      final log = <String>[];
+      for (var i = 0; i < 6; i++) {
+        final r = await w.send.burst(
+          w.me,
+          w.toBob,
+          'halo/1:{"u":"u-s$i","m":"hi $i","w":1}',
+          phone: phoneOf(w.ana, 'bob-quiet-river'),
+        );
+        await settle(w.wire, 0);
+        if (r == null) {
+          log.add('none');
+        } else {
+          final (t, b) = _wireOf(r.phone!);
+          final j = _json(
+            unpad(utf8.decode(await w.bob.open('ana-words', t, b))),
+          );
+          log.add('${j['dm']}');
+        }
+        w.wait(const Duration(days: 11));
+      }
+      // day 33: silent, no burst (the app's seal adds 'dm': [] then)
+      expect(log[3], 'none');
+      expect(log.where((x) => x == 'none'), hasLength(1));
+    },
+  );
+
   test('M5 a send that must reach them keeps nothing when no device of '
       'theirs holds a session with this one, the own copy included', () async {
     if (skip()) return;
