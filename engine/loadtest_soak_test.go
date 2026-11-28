@@ -43,8 +43,9 @@ type ltSoakIn struct {
 	note, fail func(string, ...any)
 	mark       func() string
 	r1, r2     *ltRelay
-	// a relay not ours is in the list
-	pub  bool
+	// a relay not ours is in the list, r3
+	pub bool
+	r3  *ltRelay
 	mins int
 	whos       []ltSoakWho
 	// the 1:1 sends' p95 at 500 contacts, 0 for none known
@@ -189,11 +190,15 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	for time.Now().Before(end) {
 		minute++
 		mStart := time.Now()
-		var quiet, live, gq, gl, hq []ltSoakWho
+		var quiet, live, gq, gl, hq, pl []ltSoakWho
 		for _, w := range s.whos {
 			l, ok := ltAddrLive(w.rcv)
 			if !ok {
 				continue
+			}
+			// live on the public relay: a wrap that reached it alone
+			if s.pub && w.kind == "contact" && publicLive(w.rcv) {
+				pl = append(pl, w)
 			}
 			switch {
 			case w.kind == "group" && l:
@@ -226,8 +231,24 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		add(pick(gl, 1), "group live")
 		add(pick(hq, 1), "hidden quiet")
 		evs := ltWraps(t, js)
+		// the public relay's alone, on it only
+		var pubEvs []nostr.Event
+		if s.pub {
+			var pj []func() nostr.Event
+			for _, w := range pick(pl, 1) {
+				m := s.mark()
+				mk := w.make
+				pj = append(pj, func() nostr.Event { return mk(t, m, time.Now()) })
+				marks = append(marks, m)
+				classes = append(classes, "public live")
+			}
+			pubEvs = ltWraps(t, pj)
+		}
 		at := time.Now()
 		ltSeed(t, evs, s.r1.direct(), s.r2.direct())
+		if len(pubEvs) > 0 {
+			ltSeed(t, pubEvs, s.r3.direct())
+		}
 		sd := time.Since(at)
 		seedWorst = max(seedWorst, sd)
 		pmu.Lock()
@@ -349,7 +370,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	_, _, b := rotCounts()
 	s.note("4 soak: %d min over, round %s, visits %d (%.2f a second), cpu %.0f%% of a core", minute, round.Round(time.Second), b-begun0,
 		float64(b-begun0)/wall.Seconds(), 100*cpu.Seconds()/wall.Seconds())
-	for _, c := range []string{"quiet", "live", "group quiet", "group live", "hidden quiet"} {
+	for _, c := range []string{"quiet", "live", "group quiet", "group live", "hidden quiet", "public live"} {
 		ds := by[c]
 		s.note("4 soak: %s wraps %d in, %d not: p50 %s p95 %s max %s", c, len(ds), lost[c],
 			ltQuant(ds, 0.5).Round(100*time.Millisecond), ltQuant(ds, 0.95).Round(100*time.Millisecond), ltQuant(ds, 1).Round(100*time.Millisecond))
@@ -404,6 +425,12 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	}
 	if m := ltQuant(by["hidden quiet"], 1); m > rotSideRound*115/100+30*time.Second {
 		s.fail("4 soak: a hidden quiet wrap took %s, the side's bound is %s", m.Round(time.Second), (rotSideRound*115/100 + 30*time.Second).Round(time.Second))
+	}
+	if s.pub && len(by["public live"])+lost["public live"] == 0 {
+		s.fail("4 soak: no wrap seeded on the relay not ours alone")
+	}
+	if m := ltQuant(by["public live"], 1); m > 10*time.Second {
+		s.fail("4 soak: a wrap on the relay not ours alone took %s, the bound is 10 s", m.Round(100*time.Millisecond))
 	}
 	for _, c := range []string{"live", "group live"} {
 		if m := ltQuant(by[c], 1); m > 5*time.Second {

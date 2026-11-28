@@ -878,7 +878,7 @@ func TestLoadTor(t *testing.T) {
 	tally("1 cold start")
 	if mins := ltEnv("LT_SOAK", 0); mins > 0 {
 		ltSoak(t, ltSoakIn{tr: tr, in: in, note: note, fail: fail, mark: mark,
-			r1: r1, r2: r2, pub: pub, mins: mins, whos: func() (out []ltSoakWho) {
+			r1: r1, r2: r2, r3: r3, pub: pub, mins: mins, whos: func() (out []ltSoakWho) {
 				for _, w := range whos {
 					out = append(out, ltSoakWho{peer: w.peer, rcv: w.rcv, kind: w.kind, make: w.make})
 				}
