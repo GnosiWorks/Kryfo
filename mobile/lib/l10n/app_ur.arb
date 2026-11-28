@@ -3841,5 +3841,7 @@
   "shareGetFirst": "پہلے اسے حاصل کریں · {size}",
   "shareOlderHint": "ان فونز کے لیے جن پر پہلا انسٹال نہیں ہوتا",
   "shareFetchSpacePhone": "اس فون پر کافی جگہ نہیں",
-  "shareGetFirstAbout": "پہلے اسے حاصل کریں · تقریباً {size}"
+  "shareGetFirstAbout": "پہلے اسے حاصل کریں · تقریباً {size}",
+  "contactWhoTheyAre": "یہ کون ہیں",
+  "contactWordsAreTheirs": "ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔"
 }

@@ -13214,4 +13214,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return '先に入手 · 約 $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'この人について';
+
+  @override
+  String get contactWordsAreTheirs => 'この人の3つの単語。安全番号で本人であることを確かめられます。';
 }

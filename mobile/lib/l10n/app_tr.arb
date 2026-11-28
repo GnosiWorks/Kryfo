@@ -3781,5 +3781,7 @@
   "shareGetFirst": "Önce indir · {size}",
   "shareOlderHint": "İlkinin yüklenmediği telefonlar için",
   "shareFetchSpacePhone": "Bu telefonda yeterli alan yok",
-  "shareGetFirstAbout": "Önce indir · yaklaşık {size}"
+  "shareGetFirstAbout": "Önce indir · yaklaşık {size}",
+  "contactWhoTheyAre": "Kim olduğu",
+  "contactWordsAreTheirs": "Üç kelimesi. Güvenlik numarası onun olduğunu kanıtlar."
 }

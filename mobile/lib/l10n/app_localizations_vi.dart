@@ -13210,4 +13210,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Tải trước · khoảng $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'Họ là ai';
+
+  @override
+  String get contactWordsAreTheirs => 'Ba từ của họ. Số an toàn chứng minh đúng là họ.';
 }

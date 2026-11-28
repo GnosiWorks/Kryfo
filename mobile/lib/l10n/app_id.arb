@@ -3781,5 +3781,7 @@
   "shareGetFirst": "Ambil dulu · {size}",
   "shareOlderHint": "Untuk ponsel yang tidak bisa memasang yang pertama",
   "shareFetchSpacePhone": "Ruang di ponsel ini tidak cukup",
-  "shareGetFirstAbout": "Ambil dulu · sekitar {size}"
+  "shareGetFirstAbout": "Ambil dulu · sekitar {size}",
+  "contactWhoTheyAre": "Siapa dia",
+  "contactWordsAreTheirs": "Tiga katanya. Nomor keamanan membuktikan bahwa itu memang dia."
 }

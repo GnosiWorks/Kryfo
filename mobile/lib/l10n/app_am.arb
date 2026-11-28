@@ -3841,5 +3841,7 @@
   "shareGetFirst": "መጀመሪያ ያግኙት · {size}",
   "shareOlderHint": "የመጀመሪያው ላይጫንባቸው ለሚችሉ ስልኮች",
   "shareFetchSpacePhone": "በዚህ ስልክ ላይ በቂ ቦታ የለም",
-  "shareGetFirstAbout": "መጀመሪያ ያግኙት · {size} ገደማ"
+  "shareGetFirstAbout": "መጀመሪያ ያግኙት · {size} ገደማ",
+  "contactWhoTheyAre": "ማን ናቸው",
+  "contactWordsAreTheirs": "ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።"
 }

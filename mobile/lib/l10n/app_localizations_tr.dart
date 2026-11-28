@@ -13271,4 +13271,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Önce indir · yaklaşık $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'Kim olduğu';
+
+  @override
+  String get contactWordsAreTheirs => 'Üç kelimesi. Güvenlik numarası onun olduğunu kanıtlar.';
 }

@@ -13286,4 +13286,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'መጀመሪያ ያግኙት · $size ገደማ';
   }
+
+  @override
+  String get contactWhoTheyAre => 'ማን ናቸው';
+
+  @override
+  String get contactWordsAreTheirs => 'ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።';
 }

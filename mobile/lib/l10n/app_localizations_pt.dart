@@ -13288,4 +13288,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Baixe primeiro · cerca de $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'Quem é';
+
+  @override
+  String get contactWordsAreTheirs => 'As três palavras dessa pessoa. O número de segurança comprova que é ela.';
 }

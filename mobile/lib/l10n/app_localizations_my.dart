@@ -13223,4 +13223,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'အရင်ရယူပါ · $size ခန့်';
   }
+
+  @override
+  String get contactWhoTheyAre => 'ဘယ်သူလဲ';
+
+  @override
+  String get contactWordsAreTheirs => 'သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။';
 }

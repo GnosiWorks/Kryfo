@@ -13431,4 +13431,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Спершу завантажити · близько $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'Хто це';
+
+  @override
+  String get contactWordsAreTheirs => 'Три слова цієї людини. Номер безпеки підтверджує, що це вона.';
 }

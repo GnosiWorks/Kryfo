@@ -13214,4 +13214,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return '먼저 받기 · 약 $size';
   }
+
+  @override
+  String get contactWhoTheyAre => '이 사람은';
+
+  @override
+  String get contactWordsAreTheirs => '이 사람의 세 단어. 안전 번호로 본인임을 확인할 수 있습니다.';
 }

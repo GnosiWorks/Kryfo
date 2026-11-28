@@ -3841,5 +3841,7 @@
   "shareGetFirst": "আগে এটি নিন · {size}",
   "shareOlderHint": "যেসব ফোনে প্রথমটি ইনস্টল হয় না",
   "shareFetchSpacePhone": "এই ফোনে যথেষ্ট জায়গা নেই",
-  "shareGetFirstAbout": "আগে এটি নিন · প্রায় {size}"
+  "shareGetFirstAbout": "আগে এটি নিন · প্রায় {size}",
+  "contactWhoTheyAre": "ইনি কে",
+  "contactWordsAreTheirs": "এঁর তিনটি শব্দ। নিরাপত্তা নম্বর প্রমাণ করে যে ইনিই তিনি।"
 }

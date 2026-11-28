@@ -3940,19 +3940,26 @@ class _Row extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
+                                // words that turn into a checked @name
+                                // rise in over the old ones
                                 Flexible(
-                                  child: Text(
-                                    shownName(c.haloId, c.nickname),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: HaloType.sans(
-                                      size: 14,
-                                      weight: c.unread > 0
-                                          ? FontWeight.w600
-                                          : FontWeight.w500,
-                                      color: c.blocked
-                                          ? HaloColors.text3
-                                          : HaloColors.text,
+                                  child: RiseSwap(
+                                    child: Text(
+                                      shownName(c.haloId, c.nickname),
+                                      key: ValueKey(
+                                        shownName(c.haloId, c.nickname),
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: HaloType.sans(
+                                        size: 14,
+                                        weight: c.unread > 0
+                                            ? FontWeight.w600
+                                            : FontWeight.w500,
+                                        color: c.blocked
+                                            ? HaloColors.text3
+                                            : HaloColors.text,
+                                      ),
                                     ),
                                   ),
                                 ),

@@ -3841,5 +3841,7 @@
   "shareGetFirst": "အရင်ရယူပါ · {size}",
   "shareOlderHint": "ပထမတစ်ခု မထည့်သွင်းနိုင်သော ဖုန်းများအတွက်",
   "shareFetchSpacePhone": "ဤဖုန်းတွင် နေရာ မလုံလောက်ပါ",
-  "shareGetFirstAbout": "အရင်ရယူပါ · {size} ခန့်"
+  "shareGetFirstAbout": "အရင်ရယူပါ · {size} ခန့်",
+  "contactWhoTheyAre": "ဘယ်သူလဲ",
+  "contactWordsAreTheirs": "သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။"
 }

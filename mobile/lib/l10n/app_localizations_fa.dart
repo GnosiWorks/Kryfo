@@ -13268,4 +13268,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'اول آن را بگیرید · حدود ⁨$size⁩';
   }
+
+  @override
+  String get contactWhoTheyAre => 'او کیست';
+
+  @override
+  String get contactWordsAreTheirs => 'سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است.';
 }

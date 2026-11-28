@@ -13472,4 +13472,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Najpierw pobierz · około $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'Kto to jest';
+
+  @override
+  String get contactWordsAreTheirs => 'Jej trzy słowa. Numer bezpieczeństwa potwierdza, że to ta osoba.';
 }

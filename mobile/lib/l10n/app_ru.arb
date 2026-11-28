@@ -3781,5 +3781,7 @@
   "shareGetFirst": "Сначала скачать · {size}",
   "shareOlderHint": "Для телефонов, где первый не ставится",
   "shareFetchSpacePhone": "На этом телефоне мало места",
-  "shareGetFirstAbout": "Сначала скачать · около {size}"
+  "shareGetFirstAbout": "Сначала скачать · около {size}",
+  "contactWhoTheyAre": "Кто это",
+  "contactWordsAreTheirs": "Три слова этого человека. Код безопасности подтверждает, что это он."
 }

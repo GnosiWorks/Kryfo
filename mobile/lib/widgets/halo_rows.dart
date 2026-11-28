@@ -105,6 +105,8 @@ class HaloRow extends StatelessWidget {
   final bool pending;
   // what a screen reader says a tap does, when the label alone does not
   final String? tapHint;
+  // the label's own look, for a row whose label is an identifier
+  final TextStyle? labelStyle;
   const HaloRow({
     super.key,
     required this.label,
@@ -119,6 +121,7 @@ class HaloRow extends StatelessWidget {
     this.toggled,
     this.pending = false,
     this.tapHint,
+    this.labelStyle,
   });
 
   @override
@@ -167,7 +170,10 @@ class HaloRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(label, style: HaloType.sans(size: 14, color: fg)),
+                  Text(
+                    label,
+                    style: labelStyle ?? HaloType.sans(size: 14, color: fg),
+                  ),
                   if (hint != null)
                     Padding(
                       padding: const EdgeInsetsDirectional.only(

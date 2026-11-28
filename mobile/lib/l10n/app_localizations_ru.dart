@@ -13434,4 +13434,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Сначала скачать · около $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'Кто это';
+
+  @override
+  String get contactWordsAreTheirs => 'Три слова этого человека. Код безопасности подтверждает, что это он.';
 }

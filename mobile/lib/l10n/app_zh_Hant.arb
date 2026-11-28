@@ -3781,5 +3781,7 @@
   "shareGetFirst": "先取得 · {size}",
   "shareOlderHint": "適用於裝不上第一個的手機",
   "shareFetchSpacePhone": "這支手機空間不足",
-  "shareGetFirstAbout": "先取得 · 約 {size}"
+  "shareGetFirstAbout": "先取得 · 約 {size}",
+  "contactWhoTheyAre": "對方是誰",
+  "contactWordsAreTheirs": "對方的三個詞。安全碼可以證明就是對方本人。"
 }

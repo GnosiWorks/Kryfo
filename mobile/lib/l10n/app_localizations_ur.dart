@@ -13286,4 +13286,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'پہلے اسے حاصل کریں · تقریباً $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'یہ کون ہیں';
+
+  @override
+  String get contactWordsAreTheirs => 'ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔';
 }

@@ -13210,4 +13210,10 @@ class AppLocalizationsId extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Ambil dulu · sekitar $size';
   }
+
+  @override
+  String get contactWhoTheyAre => 'Siapa dia';
+
+  @override
+  String get contactWordsAreTheirs => 'Tiga katanya. Nomor keamanan membuktikan bahwa itu memang dia.';
 }

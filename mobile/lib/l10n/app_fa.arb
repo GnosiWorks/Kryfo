@@ -3781,5 +3781,7 @@
   "shareGetFirst": "اول آن را بگیرید · ⁨{size}⁩",
   "shareOlderHint": "برای گوشی‌هایی که اولی روی آن‌ها نصب نمی‌شود",
   "shareFetchSpacePhone": "فضای کافی روی این گوشی نیست",
-  "shareGetFirstAbout": "اول آن را بگیرید · حدود ⁨{size}⁩"
+  "shareGetFirstAbout": "اول آن را بگیرید · حدود ⁨{size}⁩",
+  "contactWhoTheyAre": "او کیست",
+  "contactWordsAreTheirs": "سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است."
 }

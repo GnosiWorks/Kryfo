@@ -8,6 +8,7 @@ import '../devices/own_ask.dart' show kAskGroupAdd, kAskGroupName;
 import '../lock_state.dart' show lockState;
 import '../main.dart'
     show
+        AppStateNames,
         ownClearLine,
         linkedRole,
         phoneGroups,
@@ -256,6 +257,8 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       }
     }
     if (!mounted || gen != _loadGen) return;
+    // members on screen: a name they sent may be read now
+    if (g?['room_pub'] == null) appState.askNamesOf(members);
     setState(() {
       _held = held;
       _name = (g?['name'] as String?) ?? l10n.groupInfoGroup;
@@ -1415,9 +1418,9 @@ class _MembersCardState extends State<MembersCard> {
                           color: HaloColors.text,
                         ),
                 ),
-                if (name != null)
+                if (cn.under case final u?)
                   Text(
-                    m,
+                    u,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.mono(size: 10, color: HaloColors.text),

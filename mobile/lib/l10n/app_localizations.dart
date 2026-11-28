@@ -22977,6 +22977,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get it first · about {size}'**
   String shareGetFirstAbout(String size);
+
+  /// screens/contact_screen.dart: section over the card with their three words and the safety number
+  ///
+  /// In en, this message translates to:
+  /// **'Who they are'**
+  String get contactWhoTheyAre;
+
+  /// screens/contact_screen.dart: under their three words in that card
+  ///
+  /// In en, this message translates to:
+  /// **'Their three words. The safety number proves it is them.'**
+  String get contactWordsAreTheirs;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -3781,5 +3781,7 @@
   "shareGetFirst": "Consíguelo primero · {size}",
   "shareOlderHint": "Para teléfonos donde el primero no se instala",
   "shareFetchSpacePhone": "No hay suficiente espacio en este teléfono",
-  "shareGetFirstAbout": "Consíguelo primero · unos {size}"
+  "shareGetFirstAbout": "Consíguelo primero · unos {size}",
+  "contactWhoTheyAre": "Quién es",
+  "contactWordsAreTheirs": "Sus tres palabras. El número de seguridad demuestra que es esa persona."
 }

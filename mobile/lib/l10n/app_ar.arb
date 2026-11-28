@@ -3781,5 +3781,7 @@
   "shareGetFirst": "احصل عليه أولًا · ⁨{size}⁩",
   "shareOlderHint": "للهواتف التي لا يُثبَّت عليها الأول",
   "shareFetchSpacePhone": "لا توجد مساحة كافية على هذا الهاتف",
-  "shareGetFirstAbout": "احصل عليه أولًا · نحو ⁨{size}⁩"
+  "shareGetFirstAbout": "احصل عليه أولًا · نحو ⁨{size}⁩",
+  "contactWhoTheyAre": "من هو",
+  "contactWordsAreTheirs": "كلماته الثلاث. رقم الأمان يثبت أنه هو."
 }

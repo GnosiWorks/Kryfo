@@ -14,6 +14,14 @@ class ContactName {
   final String? handle;
   const ContactName._(this.main, this.words, [this.handle]);
   bool get named => words != null;
+
+  /// the line a list shows under a name you gave: their @name, else their
+  /// words. none under an @name: the words show in contact info only
+  String? get under => !named || main == '@$handle'
+      ? null
+      : handle != null
+      ? '@$handle'
+      : words;
 }
 
 /// the @names this session's contacts were added by, by id. refreshContacts

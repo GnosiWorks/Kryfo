@@ -3781,5 +3781,7 @@
   "shareGetFirst": "Erst holen · {size}",
   "shareOlderHint": "Für Handys, auf denen der erste nicht installiert",
   "shareFetchSpacePhone": "Nicht genug Platz auf diesem Handy",
-  "shareGetFirstAbout": "Erst holen · etwa {size}"
+  "shareGetFirstAbout": "Erst holen · etwa {size}",
+  "contactWhoTheyAre": "Wer sie sind",
+  "contactWordsAreTheirs": "Ihre drei Wörter. Die Sicherheitsnummer beweist, dass sie es sind."
 }

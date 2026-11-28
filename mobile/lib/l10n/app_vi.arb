@@ -3781,5 +3781,7 @@
   "shareGetFirst": "Tải trước · {size}",
   "shareOlderHint": "Cho điện thoại không cài được cái đầu tiên",
   "shareFetchSpacePhone": "Điện thoại này không đủ dung lượng",
-  "shareGetFirstAbout": "Tải trước · khoảng {size}"
+  "shareGetFirstAbout": "Tải trước · khoảng {size}",
+  "contactWhoTheyAre": "Họ là ai",
+  "contactWordsAreTheirs": "Ba từ của họ. Số an toàn chứng minh đúng là họ."
 }
