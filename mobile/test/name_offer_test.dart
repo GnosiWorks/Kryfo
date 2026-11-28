@@ -11,7 +11,13 @@ import 'package:kryfo/handle_claim.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
-    show appState, linkedRoleForTest, AppStateProfile, AppStateRoute;
+    show
+        HaloEngine,
+        appState,
+        linkedRoleForTest,
+        useEngineForTest,
+        AppStateProfile,
+        AppStateRoute;
 import 'package:kryfo/name_offer.dart';
 import 'package:kryfo/screens/handle_screen.dart';
 import 'package:kryfo/screens/profile_screen.dart';
@@ -19,6 +25,16 @@ import 'package:kryfo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
+
+class _Releases implements HaloEngine {
+  _Releases(this.answer);
+  final String answer;
+  @override
+  Future<String> handleRelease(String h) async => answer;
+  @override
+  dynamic noSuchMethod(Invocation i) =>
+      throw StateError('the engine was asked for ${i.memberName}');
+}
 
 Widget _app(Widget home) => MaterialApp(
   theme: buildHaloTheme(),
@@ -167,5 +183,18 @@ void main() {
     });
     await t.runAsync(() => appState.loadMyHandle());
     expect(await typed('wrens'), 'taken');
+  });
+
+  testWidgets('a release a registry took with a lock can be taken back; one '
+      'it took with none cannot', (t) async {
+    for (final (answer, back) in [('ok', true), ('ok nolock', false)]) {
+      await _world(t, handle: 'wrens');
+      useEngineForTest(_Releases(answer));
+      final r = await t.runAsync(() => appState.releaseHandle('wrens'));
+      expect(r, 'ok', reason: answer);
+      expect(appState.myHandle, isNull, reason: answer);
+      expect(appState.releasedHandle, back ? 'wrens' : isNull, reason: answer);
+      await t.runAsync(() => appState.forgetReleased());
+    }
   });
 }

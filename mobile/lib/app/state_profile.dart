@@ -310,7 +310,11 @@ extension AppStateProfile on AppState {
         await Future.delayed(repointApart);
       }
       r = await engine.handleRelease(h);
-      if (r == 'ok') {
+      // a registry from before the lock let it go with none: released all
+      // the same, with no way back to offer
+      final unlocked = r == 'ok nolock';
+      if (unlocked) r = 'ok';
+      if (r == 'ok' && !unlocked) {
         // only this phone can take it back, for the registry's 30 days
         _releasedName = h;
         _releasedAt = DateTime.now().millisecondsSinceEpoch;
