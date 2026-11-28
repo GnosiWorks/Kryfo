@@ -777,7 +777,7 @@ void main() {
       expect(w.bell.summaries, [startsWith('summary ring 1/1')]);
     });
 
-    test('five before he answers, and a plain stranger two', () async {
+    test('no limit before he answers, and a plain stranger two', () async {
       final w = await _World.make();
       await w.stranger(_s);
       await w.stranger(_r);
@@ -785,17 +785,17 @@ void main() {
         await w.onion(_s, await w.frame('support $i'));
         await w.onion(_r, await w.frame('request $i', marked: false));
       }
-      expect(w.phone.msgs(_s), hasLength(kSupportCap));
+      expect(w.phone.msgs(_s), hasLength(7));
       expect(w.phone.msgs(_r), hasLength(2));
-      // the rest wait, sealed, for the answer
+      // the stranger's rest wait, sealed, for an accept
       final held = [
         for (final h in w.phone.mem.rows('held_onion')) h['peer_id'],
       ];
-      expect(held.where((p) => p == _s), hasLength(2));
+      expect(held.where((p) => p == _s), isEmpty);
       expect(held.where((p) => p == _r), hasLength(5));
     });
 
-    test('a new person\'s unanswered messages all come as openers, and five '
+    test('a new person\'s unanswered messages all come as openers, and all '
         'of them land', () async {
       // before he answers every message goes to his first-contact address
       // (routeText), each with its own proof of work
@@ -810,7 +810,7 @@ void main() {
       expect(w.phone.filed, {_s});
       expect(
         [for (final m in w.phone.msgs(_s)) m['plaintext']],
-        [for (var i = 0; i < kSupportCap; i++) 'support $i'],
+        [for (var i = 0; i < 7; i++) 'support $i'],
       );
       expect(w.app.pendingCount, 0);
     });
@@ -1082,13 +1082,13 @@ void main() {
       expect(await w.app.answerSupport(_s), isFalse);
     });
 
-    test('what the cap held opens with it', () async {
+    test('nothing waits for his answer', () async {
       final w = await _World.make();
       await w.stranger(_s);
       for (var i = 0; i < 6; i++) {
         await w.onion(_s, await w.frame('m$i'));
       }
-      expect(w.phone.msgs(_s), hasLength(kSupportCap));
+      expect(w.phone.msgs(_s), hasLength(6));
       await w.app.answerSupport(_s);
       await _settle();
       expect(w.phone.msgs(_s), hasLength(6));

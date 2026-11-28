@@ -1114,13 +1114,14 @@ extension AppStateArrivals on AppState {
     // stranger lock + proof-of-work gate (1:1 only, unaccepted senders).
     // a sender a friend introduced is not a stranger: no pow, no cap. they
     // still land in requests and still need an accept to get a reply.
-    // a stranger's words take one of their two as they are saved, below
+    // a stranger's words take one of their two as they are saved, below.
+    // his support chats have no limit: only their proof of work
     var stranger = false;
     int? strangerCap;
     if (!isGroup && !await db.isAccepted(senderHaloId)) {
       final vouched = await db.isVouched(senderHaloId);
-      stranger = true;
-      strangerCap = vouched ? null : (support.on ? kSupportCap : 2);
+      stranger = !support.on;
+      strangerCap = vouched ? null : 2;
       // pow: only the back-pair message (true first contact) must carry a
       // valid nonce, the one lane a cold stranger can arrive on. a whisper
       // through an existing session already paid once. dropped silently so
@@ -1149,7 +1150,7 @@ extension AppStateArrivals on AppState {
       // in slices counts as one of the two, and its own slices come in. the
       // two are counted on their row: a delete, a timer or a cleared chat
       // gives none back
-      final have = vouched
+      final have = vouched || support.on
           ? 0
           : await db.requestsFrom(senderHaloId) +
                 await db.filesInFlightFrom(
@@ -1161,7 +1162,7 @@ extension AppStateArrivals on AppState {
         accepted: false,
         vouched: vouched,
         have: have,
-        cap: support.on ? kSupportCap : 2,
+        cap: 2,
       )) {
         dlog('stranger lock: holding from $senderHaloId (cap hit)');
         throw _HeldIn(db);
