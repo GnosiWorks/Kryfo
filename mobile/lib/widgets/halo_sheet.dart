@@ -45,7 +45,7 @@ Future<T?> showHaloSheet<T>(
     sheetAnimationStyle: MediaQuery.maybeDisableAnimationsOf(context) ?? false
         ? AnimationStyle.noAnimation
         : const AnimationStyle(
-            duration: Duration(milliseconds: 250),
+            duration: Duration(milliseconds: 260),
             curve: Curves.easeOutCubic,
             reverseDuration: Duration(milliseconds: 200),
             reverseCurve: Curves.easeInCubic,
