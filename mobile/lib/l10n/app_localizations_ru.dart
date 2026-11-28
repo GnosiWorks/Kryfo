@@ -6703,6 +6703,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsPaused => 'Пауза';
 
   @override
+  String get settingsCoverFast => 'Пауза в быстром режиме';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Нужен режим «Всегда на связи»';
+
+  @override
+  String get settingsCoverSaver => 'Пауза при экономии трафика';
+
+  @override
+  String get settingsCoverPush => 'Пауза на время после push';
+
+  @override
+  String get settingsCoverOffline => 'Пауза без сети';
+
+  @override
+  String get settingsCoverPublic => 'Пауза на публичных ретрансляторах';
+
+  @override
+  String get settingsCoverStarting => 'Запуск…';
+
+  @override
   String get settingsNotifications => 'Уведомления';
 
   @override

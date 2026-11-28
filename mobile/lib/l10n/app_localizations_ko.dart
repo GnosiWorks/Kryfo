@@ -6566,6 +6566,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPaused => '일시 중지';
 
   @override
+  String get settingsCoverFast => '빠름 모드에서 일시 중지';
+
+  @override
+  String get settingsCoverAlwaysOn => '항상 켜짐 필요';
+
+  @override
+  String get settingsCoverSaver => '데이터 절약 모드 중 일시 중지';
+
+  @override
+  String get settingsCoverPush => '푸시 후 잠시 일시 중지';
+
+  @override
+  String get settingsCoverOffline => '오프라인이라 일시 중지';
+
+  @override
+  String get settingsCoverPublic => '공개 릴레이 사용 중 일시 중지';
+
+  @override
+  String get settingsCoverStarting => '시작 중…';
+
+  @override
   String get settingsNotifications => '알림';
 
   @override

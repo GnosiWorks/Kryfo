@@ -6612,6 +6612,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPaused => 'Duraklatıldı';
 
   @override
+  String get settingsCoverFast => 'Hızlı modda duraklatıldı';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Hep açık gerekir';
+
+  @override
+  String get settingsCoverSaver => 'Veri Tasarrufu açıkken duraklatıldı';
+
+  @override
+  String get settingsCoverPush => 'Push sonrası bir süre duraklatıldı';
+
+  @override
+  String get settingsCoverOffline => 'Çevrimdışıyken duraklatıldı';
+
+  @override
+  String get settingsCoverPublic => 'Herkese açık aktarıcılarda duraklatıldı';
+
+  @override
+  String get settingsCoverStarting => 'Başlıyor…';
+
+  @override
   String get settingsNotifications => 'Bildirimler';
 
   @override

@@ -6605,6 +6605,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsPaused => 'रुका हुआ';
 
   @override
+  String get settingsCoverFast => 'तेज़ मोड में रुका हुआ';
+
+  @override
+  String get settingsCoverAlwaysOn => 'हमेशा चालू ज़रूरी';
+
+  @override
+  String get settingsCoverSaver => 'डेटा सेवर चालू होने पर रुका हुआ';
+
+  @override
+  String get settingsCoverPush => 'पुश के बाद कुछ समय रुका हुआ';
+
+  @override
+  String get settingsCoverOffline => 'ऑफ़लाइन होने पर रुका हुआ';
+
+  @override
+  String get settingsCoverPublic => 'सार्वजनिक रिले पर रुका हुआ';
+
+  @override
+  String get settingsCoverStarting => 'शुरू हो रहा है…';
+
+  @override
   String get settingsNotifications => 'सूचनाएँ';
 
   @override

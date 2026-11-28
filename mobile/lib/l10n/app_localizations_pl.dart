@@ -6718,6 +6718,27 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsPaused => 'Wstrzymano';
 
   @override
+  String get settingsCoverFast => 'Wstrzymano w trybie szybkim';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Wymaga trybu Zawsze włączone';
+
+  @override
+  String get settingsCoverSaver => 'Wstrzymano przy oszczędzaniu danych';
+
+  @override
+  String get settingsCoverPush => 'Wstrzymano na jakiś czas po push';
+
+  @override
+  String get settingsCoverOffline => 'Wstrzymano bez sieci';
+
+  @override
+  String get settingsCoverPublic => 'Wstrzymano na publicznych przekaźnikach';
+
+  @override
+  String get settingsCoverStarting => 'Uruchamianie…';
+
+  @override
   String get settingsNotifications => 'Powiadomienia';
 
   @override

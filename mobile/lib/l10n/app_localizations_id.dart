@@ -6567,6 +6567,27 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsPaused => 'Dijeda';
 
   @override
+  String get settingsCoverFast => 'Dijeda di mode cepat';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Perlu Selalu aktif';
+
+  @override
+  String get settingsCoverSaver => 'Dijeda saat Penghemat Data aktif';
+
+  @override
+  String get settingsCoverPush => 'Dijeda sebentar setelah push';
+
+  @override
+  String get settingsCoverOffline => 'Dijeda saat offline';
+
+  @override
+  String get settingsCoverPublic => 'Dijeda di relay publik';
+
+  @override
+  String get settingsCoverStarting => 'Memulai…';
+
+  @override
   String get settingsNotifications => 'Notifikasi';
 
   @override

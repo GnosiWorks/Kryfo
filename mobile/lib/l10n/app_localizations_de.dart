@@ -6610,6 +6610,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsPaused => 'Pausiert';
 
   @override
+  String get settingsCoverFast => 'Pausiert im Schnell-Modus';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Braucht „Immer an“';
+
+  @override
+  String get settingsCoverSaver => 'Pausiert bei Datensparmodus';
+
+  @override
+  String get settingsCoverPush => 'Pausiert eine Weile nach Push';
+
+  @override
+  String get settingsCoverOffline => 'Pausiert, da offline';
+
+  @override
+  String get settingsCoverPublic => 'Pausiert über öffentliche Relais';
+
+  @override
+  String get settingsCoverStarting => 'Startet…';
+
+  @override
   String get settingsNotifications => 'Benachrichtigungen';
 
   @override

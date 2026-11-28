@@ -6779,6 +6779,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsPaused => 'متوقف مؤقتًا';
 
   @override
+  String get settingsCoverFast => 'متوقف مؤقتًا في الوضع السريع';
+
+  @override
+  String get settingsCoverAlwaysOn => 'يتطلب «متصل دائمًا»';
+
+  @override
+  String get settingsCoverSaver => 'متوقف مؤقتًا مع توفير البيانات';
+
+  @override
+  String get settingsCoverPush => 'متوقف مؤقتًا لفترة بعد إشعارات الدفع';
+
+  @override
+  String get settingsCoverOffline => 'متوقف مؤقتًا دون اتصال';
+
+  @override
+  String get settingsCoverPublic => 'متوقف مؤقتًا على مُرحِّلات عامة';
+
+  @override
+  String get settingsCoverStarting => 'جارٍ البدء…';
+
+  @override
   String get settingsNotifications => 'الإشعارات';
 
   @override

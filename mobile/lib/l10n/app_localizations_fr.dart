@@ -6610,6 +6610,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsPaused => 'En pause';
 
   @override
+  String get settingsCoverFast => 'En pause en mode Rapide';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Requiert Toujours actif';
+
+  @override
+  String get settingsCoverSaver => 'En pause avec l’Économiseur de données';
+
+  @override
+  String get settingsCoverPush => 'En pause un moment après le push';
+
+  @override
+  String get settingsCoverOffline => 'En pause hors ligne';
+
+  @override
+  String get settingsCoverPublic => 'En pause sur relais publics';
+
+  @override
+  String get settingsCoverStarting => 'Démarrage…';
+
+  @override
   String get settingsNotifications => 'Notifications';
 
   @override

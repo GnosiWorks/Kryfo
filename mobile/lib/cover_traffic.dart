@@ -74,5 +74,45 @@ bool coverWanted({
     !linked &&
     !forgetsLeft;
 
+/// why the row reads as it does with its switch on, first that holds wins
+enum CoverWhy {
+  on,
+  fast,
+  delivery,
+  saver,
+  push,
+  offline,
+  public,
+  starting,
+  held,
+}
+
+/// [held]: the engine's word (coverHeld), null when it gave none. [asked]:
+/// the app's gates were read once this run
+CoverWhy coverWhy({
+  required bool private,
+  required DeliveryMode mode,
+  required bool saver,
+  required bool forgetsLeft,
+  required bool asked,
+  required bool offline,
+  required String? held,
+}) {
+  if (!private || held == 'route') return CoverWhy.fast;
+  if (mode != DeliveryMode.always) return CoverWhy.delivery;
+  if (saver) return CoverWhy.saver;
+  if (forgetsLeft || held == 'knock') return CoverWhy.push;
+  if (offline) return CoverWhy.offline;
+  if (held == 'public') return CoverWhy.public;
+  // the stores not yet heard, the blocked list not yet told, a linked
+  // computer (its row is hidden) or no answer: on its way
+  if (!asked || held == null) return CoverWhy.starting;
+  return switch (held) {
+    '' => CoverWhy.on,
+    'relay' || 'blocks' || 'linked' => CoverWhy.starting,
+    _ => CoverWhy.held,
+  };
+}
+
 /// android's data saver from the net watch's json, false when it does not say
 bool dataSaverIn(Map<dynamic, dynamic> m) => m['saver'] == true;

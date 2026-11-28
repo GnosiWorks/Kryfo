@@ -15,6 +15,7 @@ import 'package:kryfo/delivery_mode.dart';
 import 'package:kryfo/main.dart'
     show
         AppStateDelivery,
+        AppStateRoute,
         appState,
         coverToldResetForTest,
         engineCoverHeld,
@@ -330,8 +331,38 @@ void main() {
           await _coverWorld(t, held: 'relay');
           await t.pumpWidget(devApp(const SettingsScreen(), still: true));
           await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsPaused));
+          expect(_read(t, 'Light cover traffic'), (
+            true,
+            l10n.settingsCoverStarting,
+          ));
+          for (final (w, text) in [
+            ('route', l10n.settingsCoverFast),
+            ('knock', l10n.settingsCoverPush),
+            ('public', l10n.settingsCoverPublic),
+          ]) {
+            engineCoverHeld = () => w;
+            appState.notifyListeners();
+            await _settle(t);
+            expect(_read(t, 'Light cover traffic'), (true, text), reason: w);
+          }
           engineCoverHeld = () => '';
+          appState.netDetailEvent('{"on":true,"kind":"wifi","saver":true}');
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (
+            true,
+            l10n.settingsCoverSaver,
+          ));
+          appState.netDetailEvent('{"on":true,"kind":"wifi","saver":false}');
+          await _settle(t);
+          appState.deliveryModeForTest = DeliveryMode.checkins;
+          await t.runAsync(appState.tellCoverForTest);
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (
+            true,
+            l10n.settingsCoverAlwaysOn,
+          ));
+          appState.deliveryModeForTest = DeliveryMode.always;
+          await t.runAsync(appState.tellCoverForTest);
           appState.notifyListeners();
           await _settle(t);
           expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
@@ -369,7 +400,41 @@ void main() {
           await _coverWorld(t, held: 'public');
           await t.pumpWidget(devApp(const SettingsScreen(), still: true));
           await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsPaused));
+          expect(_read(t, 'Light cover traffic'), (
+            true,
+            l10n.settingsCoverPublic,
+          ));
+          expect(t.takeException(), isNull);
+          await devClose(t);
+        });
+
+        testWidgets('a decoy\'s reasons are the real one\'s, whatever the '
+            'real switch says', (t) async {
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': true},
+          );
+          await _coverWorld(t, held: 'relay');
+          await t.runAsync(() => appState.setCoverSwitch(false));
+          await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (
+            true,
+            l10n.settingsCoverStarting,
+          ));
+          engineCoverHeld = () => 'route';
+          appState.notifyListeners();
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (
+            true,
+            l10n.settingsCoverFast,
+          ));
+          engineCoverHeld = () => '';
+          appState.notifyListeners();
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
           expect(t.takeException(), isNull);
           await devClose(t);
         });

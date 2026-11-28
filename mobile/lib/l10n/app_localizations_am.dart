@@ -6608,6 +6608,27 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsPaused => 'ቆሟል';
 
   @override
+  String get settingsCoverFast => 'በፈጣን ሁነታ ቆሟል';
+
+  @override
+  String get settingsCoverAlwaysOn => 'ሁልጊዜ በርቷል ያስፈልጋል';
+
+  @override
+  String get settingsCoverSaver => 'ውሂብ ቆጣቢ ሲበራ ቆሟል';
+
+  @override
+  String get settingsCoverPush => 'ከፑሽ በኋላ ለጊዜው ቆሟል';
+
+  @override
+  String get settingsCoverOffline => 'ከመስመር ውጭ ስለሆነ ቆሟል';
+
+  @override
+  String get settingsCoverPublic => 'በይፋዊ አስተላላፊዎች ላይ ቆሟል';
+
+  @override
+  String get settingsCoverStarting => 'በመጀመር ላይ…';
+
+  @override
   String get settingsNotifications => 'ማሳወቂያዎች';
 
   @override

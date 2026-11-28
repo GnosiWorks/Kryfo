@@ -29,7 +29,7 @@ import '../lock_state.dart';
 import '../intro_prefs.dart';
 import '../scam_prefs.dart';
 import '../cover_traffic.dart'
-    show coverDecoyOnNow, loadCoverDecoyOn, saveCoverDecoyOn;
+    show CoverWhy, coverDecoyOnNow, loadCoverDecoyOn, saveCoverDecoyOn;
 import '../typing.dart' show loadTypingOn;
 import '../gifs/gif_opt_in.dart' show showGifOptInSheet;
 import '../gifs/gif_source.dart' show loadGifSearchOn, saveGifSearchOn;
@@ -307,6 +307,19 @@ class _ProtectionLineState extends State<ProtectionLine>
 
 // a line's state, on or off at a glance: filled amber when on, an outline
 // when off. empty while the state is still being read
+/// the cover row's state with its switch on
+String coverWhyText(CoverWhy why) => switch (why) {
+  CoverWhy.on => l10n.settingsOn,
+  CoverWhy.fast => l10n.settingsCoverFast,
+  CoverWhy.delivery => l10n.settingsCoverAlwaysOn,
+  CoverWhy.saver => l10n.settingsCoverSaver,
+  CoverWhy.push => l10n.settingsCoverPush,
+  CoverWhy.offline => l10n.settingsCoverOffline,
+  CoverWhy.public => l10n.settingsCoverPublic,
+  CoverWhy.starting => l10n.settingsCoverStarting,
+  CoverWhy.held => l10n.settingsPaused,
+};
+
 class _StatePill extends StatelessWidget {
   final String text;
   final bool on;
@@ -828,9 +841,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             coverOn,
                             !coverOn
                                 ? l10n.settingsOff
-                                : appState.coverPaused
-                                ? l10n.settingsPaused
-                                : l10n.settingsOn,
+                                : coverWhyText(
+                                    appState.coverWhyNow(
+                                      offline: link.kind == LinkKind.offline,
+                                    ),
+                                  ),
                             note: l10n.settingsCoverTrafficLine,
                             toggle: true,
                             key: const ValueKey('coverLine'),

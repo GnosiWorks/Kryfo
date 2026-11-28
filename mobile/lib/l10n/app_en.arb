@@ -8886,6 +8886,34 @@
   "@settingsPaused": {
     "description": "screens/settings_screen.dart: light cover traffic on, and not running right now"
   },
+  "settingsCoverFast": "Paused in Fast mode",
+  "@settingsCoverFast": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused because Fast mode skips Tor"
+  },
+  "settingsCoverAlwaysOn": "Needs Always on",
+  "@settingsCoverAlwaysOn": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused because delivery is not Always on (the delivery mode's name)"
+  },
+  "settingsCoverSaver": "Paused while data saver is on",
+  "@settingsCoverSaver": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused while android's data saver is on"
+  },
+  "settingsCoverPush": "Paused for a while after push",
+  "@settingsCoverPush": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused for up to a month after a push delivery mode (helper app or google push)"
+  },
+  "settingsCoverOffline": "Paused while offline",
+  "@settingsCoverOffline": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused while the phone has no network"
+  },
+  "settingsCoverPublic": "Paused on public relays",
+  "@settingsCoverPublic": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused while public relays carry messages (our servers down)"
+  },
+  "settingsCoverStarting": "Starting…",
+  "@settingsCoverStarting": {
+    "description": "screens/settings_screen.dart: light cover traffic on, waiting for our servers to support it, or its first run"
+  },
   "settingsNotifications": "Notifications",
   "@settingsNotifications": {
     "description": "screens/settings_screen.dart"

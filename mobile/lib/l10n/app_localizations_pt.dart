@@ -6610,6 +6610,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsPaused => 'Pausado';
 
   @override
+  String get settingsCoverFast => 'Pausado no modo rápido';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Requer Sempre ativo';
+
+  @override
+  String get settingsCoverSaver => 'Pausado com Economia de dados';
+
+  @override
+  String get settingsCoverPush => 'Pausado por um tempo após o push';
+
+  @override
+  String get settingsCoverOffline => 'Pausado sem conexão';
+
+  @override
+  String get settingsCoverPublic => 'Pausado em retransmissores públicos';
+
+  @override
+  String get settingsCoverStarting => 'Iniciando…';
+
+  @override
   String get settingsNotifications => 'Notificações';
 
   @override

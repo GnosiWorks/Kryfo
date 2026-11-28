@@ -6608,6 +6608,27 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsPaused => 'رکا ہوا';
 
   @override
+  String get settingsCoverFast => 'تیز موڈ میں رکا ہوا';
+
+  @override
+  String get settingsCoverAlwaysOn => 'ہمیشہ آن ضروری';
+
+  @override
+  String get settingsCoverSaver => 'ڈیٹا سیور آن ہونے پر رکا ہوا';
+
+  @override
+  String get settingsCoverPush => 'پُش کے بعد کچھ دیر رکا ہوا';
+
+  @override
+  String get settingsCoverOffline => 'آف لائن ہونے پر رکا ہوا';
+
+  @override
+  String get settingsCoverPublic => 'عوامی ریلے پر رکا ہوا';
+
+  @override
+  String get settingsCoverStarting => 'شروع ہو رہا ہے…';
+
+  @override
   String get settingsNotifications => 'اطلاعات';
 
   @override

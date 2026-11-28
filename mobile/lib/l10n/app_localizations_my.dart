@@ -6566,6 +6566,27 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsPaused => 'ခဏရပ်';
 
   @override
+  String get settingsCoverFast => 'အမြန်မုဒ်တွင် ခဏရပ်';
+
+  @override
+  String get settingsCoverAlwaysOn => 'အမြဲဖွင့် လိုအပ်သည်';
+
+  @override
+  String get settingsCoverSaver => 'ဒေတာချွေတာမှု ဖွင့်ထားစဉ် ခဏရပ်';
+
+  @override
+  String get settingsCoverPush => 'push ပြီးနောက် ခဏရပ်';
+
+  @override
+  String get settingsCoverOffline => 'အော့ဖ်လိုင်းဖြစ်၍ ခဏရပ်';
+
+  @override
+  String get settingsCoverPublic => 'အများသုံး ရီလေးများတွင် ခဏရပ်';
+
+  @override
+  String get settingsCoverStarting => 'စတင်နေသည်…';
+
+  @override
   String get settingsNotifications => 'အသိပေးချက်များ';
 
   @override

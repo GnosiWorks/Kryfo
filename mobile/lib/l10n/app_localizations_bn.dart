@@ -6608,6 +6608,27 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsPaused => 'থেমে আছে';
 
   @override
+  String get settingsCoverFast => 'দ্রুত মোডে থেমে আছে';
+
+  @override
+  String get settingsCoverAlwaysOn => 'সবসময় চালু দরকার';
+
+  @override
+  String get settingsCoverSaver => 'ডেটা সেভার চালু থাকায় থেমে আছে';
+
+  @override
+  String get settingsCoverPush => 'পুশের পর কিছুক্ষণ থেমে আছে';
+
+  @override
+  String get settingsCoverOffline => 'অফলাইন থাকায় থেমে আছে';
+
+  @override
+  String get settingsCoverPublic => 'পাবলিক রিলেতে থেমে আছে';
+
+  @override
+  String get settingsCoverStarting => 'চালু হচ্ছে…';
+
+  @override
   String get settingsNotifications => 'নোটিফিকেশন';
 
   @override

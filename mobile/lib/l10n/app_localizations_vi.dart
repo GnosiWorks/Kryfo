@@ -6567,6 +6567,27 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsPaused => 'Đã tạm dừng';
 
   @override
+  String get settingsCoverFast => 'Tạm dừng ở chế độ nhanh';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Cần chế độ Luôn bật';
+
+  @override
+  String get settingsCoverSaver => 'Tạm dừng khi bật Tiết kiệm dữ liệu';
+
+  @override
+  String get settingsCoverPush => 'Tạm dừng một lúc sau push';
+
+  @override
+  String get settingsCoverOffline => 'Tạm dừng khi ngoại tuyến';
+
+  @override
+  String get settingsCoverPublic => 'Tạm dừng trên relay công cộng';
+
+  @override
+  String get settingsCoverStarting => 'Đang khởi động…';
+
+  @override
   String get settingsNotifications => 'Thông báo';
 
   @override

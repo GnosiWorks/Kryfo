@@ -6566,6 +6566,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsPaused => '一時停止';
 
   @override
+  String get settingsCoverFast => '高速モードでは一時停止';
+
+  @override
+  String get settingsCoverAlwaysOn => '常時接続が必要';
+
+  @override
+  String get settingsCoverSaver => 'データセーバー中は一時停止';
+
+  @override
+  String get settingsCoverPush => 'プッシュ後しばらく一時停止';
+
+  @override
+  String get settingsCoverOffline => 'オフライン中は一時停止';
+
+  @override
+  String get settingsCoverPublic => '公開リレー使用中は一時停止';
+
+  @override
+  String get settingsCoverStarting => '起動中…';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override

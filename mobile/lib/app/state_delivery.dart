@@ -19,6 +19,9 @@ String? _coverBlockedTold;
 // whether the app's own gates let cover run, the switch aside: the mode,
 // a linked device, forgets left, data saver. false until first told
 bool _coverAppOk = false;
+// the app's gates read once this run, and forgets left as last read
+bool _coverAsked = false;
+bool _coverLeft = false;
 // the blocked list's tells, one at a time: the last one in reads newest
 Future<void>? _coverBlockedRun;
 // bumped by every tell and every off: an older tell sees it moved
@@ -47,6 +50,8 @@ void coverToldResetForTest() {
   _coverSwitch = true;
   _coverSaver = false;
   _coverAppOk = false;
+  _coverAsked = false;
+  _coverLeft = false;
   _coverBlockedRun = null;
 }
 
@@ -523,6 +528,11 @@ extension AppStateDelivery on AppState {
       left = true;
     }
     if (gen != _coverGen) return;
+    if (!_coverAsked || left != _coverLeft) {
+      _coverAsked = true;
+      _coverLeft = left;
+      notifyListeners();
+    }
     final ok = coverWanted(
       mode: _deliveryMode,
       linked: linkedRole,
@@ -582,15 +592,22 @@ extension AppStateDelivery on AppState {
   @visibleForTesting
   Future<void> tellCoverForTest() => _tellCover();
 
-  /// whether cover cannot run now, the switch aside: the app's gates or
-  /// the engine's that hold for a while. no answer reads as paused
-  bool get coverPaused {
-    if (!_coverAppOk) return true;
+  /// why the cover row reads as it does with its switch on, the same for
+  /// either switch. [offline]: no network at all
+  CoverWhy coverWhyNow({bool offline = false}) {
+    String? held;
     try {
-      return engineCoverHeld() != '';
-    } catch (_) {
-      return true;
-    }
+      held = engineCoverHeld();
+    } catch (_) {}
+    return coverWhy(
+      private: _sendMode == 'private',
+      mode: _deliveryMode,
+      saver: _coverSaver,
+      forgetsLeft: _coverLeft,
+      asked: _coverAsked,
+      offline: offline,
+      held: held,
+    );
   }
 
   // before the first tell: an install that had a knock mode before 0.6.4

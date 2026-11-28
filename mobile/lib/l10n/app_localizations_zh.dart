@@ -6567,6 +6567,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPaused => '已暂停';
 
   @override
+  String get settingsCoverFast => '快速模式下已暂停';
+
+  @override
+  String get settingsCoverAlwaysOn => '需要始终在线';
+
+  @override
+  String get settingsCoverSaver => '流量节省开启时已暂停';
+
+  @override
+  String get settingsCoverPush => '推送后暂停一段时间';
+
+  @override
+  String get settingsCoverOffline => '离线时已暂停';
+
+  @override
+  String get settingsCoverPublic => '使用公共中继时已暂停';
+
+  @override
+  String get settingsCoverStarting => '启动中…';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override
@@ -19768,6 +19789,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsPaused => '已暫停';
+
+  @override
+  String get settingsCoverFast => '快速模式下已暫停';
+
+  @override
+  String get settingsCoverAlwaysOn => '需要始終在線';
+
+  @override
+  String get settingsCoverSaver => '數據節省開啟時已暫停';
+
+  @override
+  String get settingsCoverPush => '推播後暫停一段時間';
+
+  @override
+  String get settingsCoverOffline => '離線時已暫停';
+
+  @override
+  String get settingsCoverPublic => '使用公共中繼時已暫停';
+
+  @override
+  String get settingsCoverStarting => '啟動中…';
 
   @override
   String get settingsNotifications => '通知';

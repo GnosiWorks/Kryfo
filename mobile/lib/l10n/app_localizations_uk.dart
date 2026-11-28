@@ -6700,6 +6700,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsPaused => 'Пауза';
 
   @override
+  String get settingsCoverFast => 'Пауза у швидкому режимі';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Потрібен режим «Завжди на зв’язку»';
+
+  @override
+  String get settingsCoverSaver => 'Пауза під час заощадження трафіку';
+
+  @override
+  String get settingsCoverPush => 'Пауза на певний час після push';
+
+  @override
+  String get settingsCoverOffline => 'Пауза без мережі';
+
+  @override
+  String get settingsCoverPublic => 'Пауза на публічних ретрансляторах';
+
+  @override
+  String get settingsCoverStarting => 'Запуск…';
+
+  @override
   String get settingsNotifications => 'Сповіщення';
 
   @override

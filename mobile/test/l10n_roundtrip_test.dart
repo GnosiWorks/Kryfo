@@ -2373,6 +2373,13 @@ void main() {
     expect(l.settingsYourProtections, "Your protections");
     expect(l.settingsTorRouting, "Tor routing");
     expect(l.settingsOffFastMode, "Off · fast mode");
+    expect(l.settingsCoverFast, "Paused in Fast mode");
+    expect(l.settingsCoverAlwaysOn, "Needs Always on");
+    expect(l.settingsCoverSaver, "Paused while data saver is on");
+    expect(l.settingsCoverPush, "Paused for a while after push");
+    expect(l.settingsCoverOffline, "Paused while offline");
+    expect(l.settingsCoverPublic, "Paused on public relays");
+    expect(l.settingsCoverStarting, "Starting…");
     expect(l.settingsAppLock, "App lock");
     expect(l.settingsBlockedByAndroid, "Blocked by Android");
     expect(l.settingsSpeedPrivacy, "Speed & privacy");

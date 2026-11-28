@@ -6605,6 +6605,27 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsPaused => 'متوقف';
 
   @override
+  String get settingsCoverFast => 'متوقف در حالت سریع';
+
+  @override
+  String get settingsCoverAlwaysOn => 'نیاز به همیشه روشن';
+
+  @override
+  String get settingsCoverSaver => 'متوقف با صرفه‌جویی داده';
+
+  @override
+  String get settingsCoverPush => 'مدتی پس از پوش متوقف';
+
+  @override
+  String get settingsCoverOffline => 'متوقف در حالت آفلاین';
+
+  @override
+  String get settingsCoverPublic => 'متوقف روی رله‌های عمومی';
+
+  @override
+  String get settingsCoverStarting => 'در حال شروع…';
+
+  @override
   String get settingsNotifications => 'اعلان‌ها';
 
   @override

@@ -11344,6 +11344,48 @@ abstract class AppLocalizations {
   /// **'Paused'**
   String get settingsPaused;
 
+  /// screens/settings_screen.dart: light cover traffic on, paused because Fast mode skips Tor
+  ///
+  /// In en, this message translates to:
+  /// **'Paused in Fast mode'**
+  String get settingsCoverFast;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused because delivery is not Always on (the delivery mode's name)
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Always on'**
+  String get settingsCoverAlwaysOn;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused while android's data saver is on
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while data saver is on'**
+  String get settingsCoverSaver;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused for up to a month after a push delivery mode (helper app or google push)
+  ///
+  /// In en, this message translates to:
+  /// **'Paused for a while after push'**
+  String get settingsCoverPush;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused while the phone has no network
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while offline'**
+  String get settingsCoverOffline;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused while public relays carry messages (our servers down)
+  ///
+  /// In en, this message translates to:
+  /// **'Paused on public relays'**
+  String get settingsCoverPublic;
+
+  /// screens/settings_screen.dart: light cover traffic on, waiting for our servers to support it, or its first run
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get settingsCoverStarting;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:
