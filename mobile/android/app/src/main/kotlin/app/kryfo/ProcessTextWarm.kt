@@ -21,22 +21,21 @@ class ProcessTextWarm(
         fun processTextAction(id: String, text: String, readOnly: Boolean, result: MethodChannel.Result)
     }
 
-    @Volatile private var ready = false
+    // read once, labels included: the plugin loads every label again on each ask
+    @Volatile private var actions: Map<String, String>? = null
 
     init {
         run(Runnable {
             try {
-                src.queryTextActions()
-                ready = true
+                actions = src.queryTextActions()
             } catch (_: Throwable) {
                 // no list: the menu goes without those entries
             }
         })
     }
 
-    // the plugin keeps what it read, so this is cheap once ready
-    override fun queryTextActions(): Map<String, String> =
-        if (ready) runCatching { src.queryTextActions() }.getOrDefault(emptyMap()) else emptyMap()
+    // never the plugin on the caller's thread
+    override fun queryTextActions(): Map<String, String> = actions ?: emptyMap()
 
     override fun processTextAction(id: String, text: String, readOnly: Boolean, result: MethodChannel.Result) =
         src.processTextAction(id, text, readOnly, result)

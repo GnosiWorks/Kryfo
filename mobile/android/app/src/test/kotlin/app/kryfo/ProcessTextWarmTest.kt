@@ -48,8 +48,20 @@ class ProcessTextWarmTest {
         val src = Fake()
         val warm = ProcessTextWarm(src) { it.run() }
         assertEquals(mapOf("a.Translate" to "Translate"), warm.queryTextActions())
-        // the plugin keeps its own copy: asking again stays cheap
-        assertEquals(2, src.asked)
+        assertEquals(1, src.asked)
+    }
+
+    @Test
+    fun laterFieldsGetTheListReadInTheBackground() {
+        // the plugin loads every label again on each ask: 75-140 ms on the main thread
+        val src = Fake()
+        val warm = ProcessTextWarm(src) { later += it }
+        val bg = Thread { later.forEach { it.run() } }
+        bg.start()
+        bg.join()
+        repeat(3) { assertEquals(mapOf("a.Translate" to "Translate"), warm.queryTextActions()) }
+        assertEquals(1, src.asked)
+        assertTrue(src.askedOn === bg)
     }
 
     @Test
