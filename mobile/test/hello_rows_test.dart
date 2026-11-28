@@ -60,7 +60,8 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         useEngineForTest;
 import 'package:kryfo/message_envelope.dart';
-import 'package:kryfo/request_name.dart' show requestReadWaitForTest;
+import 'package:kryfo/request_name.dart'
+    show registryReadGapForTest, requestReadWaitForTest;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
@@ -1875,10 +1876,12 @@ void main() {
   group('a stranger\'s @name, checked against the key their session is on', () {
     setUp(() {
       requestReadWaitForTest = () => Duration.zero;
+      registryReadGapForTest = () => Duration.zero;
       app.sendModeForTest = 'fast';
     });
     tearDown(() {
       requestReadWaitForTest = null;
+      registryReadGapForTest = null;
       handleFetchForTest = null;
     });
 
