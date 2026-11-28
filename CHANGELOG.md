@@ -3,17 +3,70 @@
 ## [0.6.4] - unreleased
 
 ### Added
-- tap a photo you picked to see it full size before you send it.
+- Share Kryfo offline, from a phone or a computer: a Wi-Fi page with a QR code, a USB stick or SD card, or a message in a Kryfo chat. 4 words on both screens help you spot a mix-up. Both apps are offered: Kryfo and Kryfo for older phones.
+- Clear chat for both: a 1:1 chat can be cleared on your side only or on both sides.
+- Find by @name in the + sheet, and a People chip in search. Typing @ looks people up as you type.
+- Names: the name you gave a contact comes first, then their @name, then their three words. Their @name is saved when you add them.
+- Search finds chats by their three words, by name and in archived chats.
+- Note to self syncs with your linked computers, files included, and notes can be edited.
+- "Recording voice message" shows like typing does, with the same setting.
+- Videos are made smaller before they go, to about 720p, and leave the clip's place, time and phone details behind.
+- Save whole albums.
+- More files open inside Kryfo: Markdown, logs and JSON with find, CSV and TSV as a table, SVG as a picture. PDFs show their page count, and office files get their own card.
+- Formatting: a formatting bar, Markdown as you type, and spoilers. Links ask before they open.
+- Seven reactions, and a group photo set by the admin.
+- Fokia Emotes: a new sticker tab with six animated Fokias.
+- Block AI and screenshots, under Your protections: stops screenshots, and stops Gemini and other assistants from reading Kryfo. On Windows it keeps Kryfo's window out of screenshots, screen recording and Recall, and it is on from the start on Windows 11.
+- Light cover traffic, under Your protections: sends small dummy messages to your own inbox while Kryfo is in use. It pauses by itself when data saver is on.
+- "What Kryfo can't stop": a screen in Settings > About, readable offline.
+- Translation packs for Japanese, Korean, Bengali and Urdu, and Translate in the menu of every message. A line says when a translation went through English.
+- Six new app languages: Amharic, Bengali, Burmese, Japanese, Korean and Urdu. 23 in all.
+- Tap a photo you picked to see it full size before you send it.
+- On a computer: Kryfo downloads its update and installs it after one click, on Windows and Linux, with every download checked against our signed release. "Start Kryfo with Windows", a "When I close the window" setting, and a tray menu.
+- On a computer: create groups, rename them and add people. The phone makes the change, and it says "Made from your computer."
+- On a computer: Open with hands a copy to the app you pick.
+- On a computer: new message sounds, and one summary after it catches up instead of a notification per message.
+- Tablets turn sideways and show chats side by side.
+- Zoom a photo up to 6 times: it fills the screen, and a pull closes the viewer from anywhere.
+- PENDING (064-delight batch 2): Hold a reaction to send it big: it plays large once for them too.
+- Message requests show the sender's @name, checked against the name registry, with their three words small underneath.
 
 ### Changed
-- group admins: please check your group member lists once after updating.
+- When someone adds you by QR code, you get a notification for their message request, as for a first message.
+- On Fast, adding people, @names and people search go straight to our servers, as messages do.
+- On Fast, translation packs download straight from our server.
+- New @names need at least 5 characters.
+- Photos go at one size for everyone, a little sharper than before. Send as a file to keep the original.
+- Photos and videos in a chat show the picture only, without the file name.
+- Smoother motion for swipes, sheets, switches and counts, and Kryfo keeps still when your phone asks for reduced motion.
+- A message request you send shows one tick and a line: they see it in their requests and can accept.
+- In Private mode, Kryfo checks your chats in turns over a fixed set of connections, and the chat you have open goes first.
+- The home screen header: your words at full size, Tor ready above the buttons.
+- Wi-Fi only downloads wait for a Wi-Fi that doesn't count against your data.
+- Translation is skipped for every language you read, and the app language counts as read only when you tick it.
+- Group admins: please check your group member lists once after updating.
 
 ### Fixed
-- when someone adds you by QR code, you now get a notification for their message request, as you do for a first message. before, it only waited in Requests on Chats.
-- adding someone on Fast works again: on Fast, adding people, @names and people search now go straight to our servers, as messages do, instead of waiting for Tor, which never connected there on automatic bridges.
-- a photo or file waiting for the connection says "Connecting…" instead of showing only a clock.
-- with many contacts, Private keeps a third fewer connections through Tor, and reconnects a dozen at a time when Tor has a hard spell. after a network change, Fast has every chat back sooner.
-- a first message to someone who has not added you yet is ready to send much sooner.
+- Files over 15 MB go again in chats where everyone is up to date.
+- Steadier Tor in Private with many contacts: fewer connections and a quicker recovery after a hard spell.
+- A photo or file waiting for the connection says so, instead of showing only a clock.
+- A first message to someone who has not added you yet is ready to send much sooner.
+- A voice note sent as a reply starts at the edge of its bubble.
+- Selecting long text in the composer scrolls at a pace you can follow.
+- Auto translate tries again when it fails, and long laughter no longer repeats forever.
+- A photo that never comes from the picker says so instead of waiting.
+- The home list and long chats load faster.
+- A message that arrives on two routes shows once, and its tick comes through.
+- The screenshot switch stays on offer when your contact also uses Kryfo on a computer.
+- Translate also shows for text typed without accents, and for Arabic written without its own letters.
+- Share Kryfo offline: Get works again after you leave the screen, and older app files are cleared to free space.
+- Big CSV tables with long numbers open at once.
+- On Linux, Open with hands the file over reliably.
+- File viewers fit small phones and large text.
+- Chats open smoothly, without a stutter.
+- PENDING (064-reqcount): Message request limits hold more reliably.
+- Kryfo checks messages, files and links from others more carefully.
+- Polish fixes from padrian772, thank you.
 
 ## [0.6.3] - 2026-11-20
 
