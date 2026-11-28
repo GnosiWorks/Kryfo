@@ -233,6 +233,46 @@ void main() {
       );
     });
 
+    test('goes to a contact who answered or a member of my group, on the '
+        'main identity, to a phone that takes it, and nowhere else', () {
+      NameTargetFacts f({
+        bool dev = false,
+        bool room = false,
+        bool blocked = false,
+        bool main = true,
+        bool support = false,
+        bool can = true,
+        bool accepted = true,
+        bool back = true,
+        bool group = false,
+      }) => NameTargetFacts(
+        dev: dev,
+        room: room,
+        blocked: blocked,
+        mainIdentity: main,
+        support: support,
+        peerCan: can,
+        accepted: accepted,
+        backPaired: back,
+        viaGroup: group,
+      );
+      expect(nameGoesTo(f()), isTrue);
+      expect(nameGoesTo(f(accepted: false, back: false, group: true)), isTrue);
+      for (final no in [
+        f(back: false),
+        f(accepted: false),
+        f(dev: true),
+        f(room: true, group: true),
+        f(blocked: true),
+        f(main: false),
+        f(main: false, group: true),
+        f(support: true),
+        f(can: false),
+      ]) {
+        expect(nameGoesTo(no), isFalse);
+      }
+    });
+
     test('never goes to the dev chat', () {
       expect(kDevNever, contains(kNameWire));
     });
@@ -501,10 +541,11 @@ void main() {
       expect(_who(now), {_f, _m});
       expect(now.every((s) => s.$2.ver > first), isTrue);
       // someone new after: they never held one, so no release goes to them
+      final laterKey = _newX();
       w.live.person(
         'later-friend-here',
         onion: 'o-later-friend-here',
-        xpub: _newX(),
+        xpub: laterKey,
       );
       w.live.people['later-friend-here']!['caps'] = kCapNames;
       w.io.sent.clear();
@@ -514,7 +555,9 @@ void main() {
       await w.app.nameSendDue();
       expect(_who(w.nameSends.where((s) => s.$2.gone)), {_f, _m});
       expect(
-        w.nameSends.where((s) => s.$1.contains('later-friend-here')),
+        w.nameSends.where(
+          (s) => s.$1.contains('later-friend-here') || s.$1.contains(laterKey),
+        ),
         isEmpty,
       );
     }, skip: skip);
