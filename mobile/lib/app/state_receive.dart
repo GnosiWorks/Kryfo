@@ -1031,7 +1031,7 @@ extension AppStateReceive on AppState {
     if (parkedAt != null) {
       final env0 = unwrapMessage(wrapped!);
       final x = await _parkedKey(parkedAt, env0.senderXPub);
-      if (x == null || await _turnedAwayIn(live, parkedAt, wrapped!)) {
+      if (x == null || await _turnedAwayIn(live, parkedAt, wrapped)) {
         dlog('relay: a deleted peer\'s frame, dropped');
         await live.markSeen(h);
         _relayOpened.take(h);
