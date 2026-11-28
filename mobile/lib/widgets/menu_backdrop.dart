@@ -126,17 +126,26 @@ class _MenuBackdropState extends State<MenuBackdrop>
   }
 }
 
-// the menu itself: grows out of the bubble's corner with a little overshoot,
+// the menu itself: grows out of the bubble's corner,
 // so it reads as coming from the thing you pressed, and shrinks back into
 // it when it closes.
+// the pressed bubble's lift as its menu opens
+const kLiftTime = Duration(milliseconds: 220);
+
+// how far the reactions bar rises as it fades in
+const kBarRise = 6.0;
+
 class MenuPop extends StatefulWidget {
   final bool fromRight;
   final bool closing;
+  // px it rises into place as it grows: the reactions bar's lift
+  final double rise;
   final Widget child;
   const MenuPop({
     super.key,
     required this.fromRight,
     this.closing = false,
+    this.rise = 0,
     required this.child,
   });
 
@@ -175,19 +184,25 @@ class _MenuPopState extends State<MenuPop> with SingleTickerProviderStateMixin {
         if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
           return Opacity(opacity: v, child: child);
         }
-        // out: no overshoot, it just folds into the corner
+        // eased out, no overshoot; out it folds back into the corner
         final t = widget.closing
             ? Curves.easeInCubic.flipped.transform(v)
-            : Curves.easeOutBack.transform(v);
+            : Curves.easeOutCubic.transform(v);
+        final scaled = Transform.scale(
+          scale: 0.8 + 0.2 * t,
+          alignment: widget.fromRight
+              ? AlignmentDirectional.bottomEnd
+              : AlignmentDirectional.bottomStart,
+          child: child,
+        );
         return Opacity(
           opacity: v,
-          child: Transform.scale(
-            scale: 0.8 + 0.2 * t,
-            alignment: widget.fromRight
-                ? AlignmentDirectional.bottomEnd
-                : AlignmentDirectional.bottomStart,
-            child: child,
-          ),
+          child: widget.rise == 0
+              ? scaled
+              : Transform.translate(
+                  offset: Offset(0, widget.rise * (1 - t)),
+                  child: scaled,
+                ),
         );
       },
     );

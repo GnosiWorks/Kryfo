@@ -156,8 +156,10 @@ void main() {
 
     test('a hidden chat\'s fetch says tor; another follows the mode', () {
       final f = DropFrame.fromWire(_wire(t: _tok))!;
+      // a caller that names nothing goes over tor
+      expect((jsonDecode(f.fetchJob('/m/x')) as Map)['tor'], isTrue);
       expect(
-        (jsonDecode(f.fetchJob('/m/x')) as Map).containsKey('tor'),
+        (jsonDecode(f.fetchJob('/m/x', tor: false)) as Map).containsKey('tor'),
         isFalse,
       );
       expect((jsonDecode(f.fetchJob('/m/x', tor: true)) as Map)['tor'], isTrue);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/widgets/shift_in_place.dart';
 
@@ -15,11 +16,13 @@ Widget _list(List<String> order) => MaterialApp(
   ),
 );
 
+// how far the row is drawn from its place
 double _dy(WidgetTester t, String id) {
-  final tr = t.widget<Transform>(
-    find.ancestor(of: find.text(id), matching: find.byType(Transform)).first,
-  );
-  return tr.transform.getTranslation().y;
+  RenderObject? r = t.renderObject(find.text(id));
+  while (r != null && r is! RenderShift) {
+    r = r.parent;
+  }
+  return (r! as RenderShift).shift;
 }
 
 void main() {

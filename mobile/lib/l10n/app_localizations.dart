@@ -688,6 +688,12 @@ abstract class AppLocalizations {
   /// **'Someone you have not added wrote to you'**
   String get appSomeoneYouHaveNot;
 
+  /// app/state_arrivals.dart: a request's notification, name is the name you gave them or their checked @name
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wrote to you'**
+  String appRequestFrom(String name);
+
   /// app/state.dart
   ///
   /// In en, this message translates to:

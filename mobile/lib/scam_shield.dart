@@ -114,11 +114,18 @@ bool shieldRowOpen(Map<String, Object?> r) =>
 // another key (unboundIdOf in app/signal.dart): 16 hex, never three words
 final _ownId = RegExp(r'^[0-9a-f]{16}$');
 
-/// what a request is called: its three words, or for a sender filed on an
-/// id of its own a short name. the shield line under it says which name it
-/// gave
-String requestTitle(String id) =>
-    _ownId.hasMatch(id) ? l10n.requestsSomeoneNew : id;
+final _handleShape = RegExp(r'^[a-z0-9_]{3,20}$');
+
+/// what a request is called: the name you gave them, else their @name as
+/// the registry answered it for their key (request_name.dart), else its
+/// three words, or for a sender filed on an id of its own a short name.
+/// the shield line under it says which name it gave
+String requestTitle(String id, {String? nickname, String? handle}) {
+  final n = nickname?.trim();
+  if (n != null && n.isNotEmpty) return n;
+  if (handle != null && _handleShape.hasMatch(handle)) return '@$handle';
+  return _ownId.hasMatch(id) ? l10n.requestsSomeoneNew : id;
+}
 
 const _wellKnown = [
   'google.com',

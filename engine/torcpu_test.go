@@ -16,6 +16,8 @@ import (
 // slow tor never has more than the tor line's cap waiting on it, however
 // many sockets it opens, and neither does the wave of redials after a cut
 func TestAColdStartKeepsTorsWaitingStreamsAtTheCap(t *testing.T) {
+	// its hidden chats all hold their sockets, past the side's 16 places
+	setSide(t, 1<<20, rotSideRound)
 	socks := newSocksStandIn(t)
 	relay := newRelayStandIn(t, 0)
 	useStandIns(t, modePrivate, socks, relay)

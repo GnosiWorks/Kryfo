@@ -255,6 +255,14 @@ String _arabicLang(String text) {
   for (final w in _words(text)) {
     if (w.startsWith('\u0627\u0644')) ar++;
   }
+  // letters tie (often none, as in مرحبا): common words of one language
+  // only, with harakat taken off. words both use do not count
+  if (fa == ar) {
+    for (final w in _words(text.replaceAll(_harakat, ''))) {
+      if (_arWords.contains(w)) ar++;
+      if (_faWords.contains(w)) fa++;
+    }
+  }
   if (fa > ar) return 'fa';
   if (ar > fa) return 'ar';
   return '';
@@ -289,6 +297,18 @@ final _ukLetters = _runes('\u0456\u0457\u0454\u0491');
 // پ چ ژ گ ک ی and the zero width non-joiner; ة ي ك ى أ إ ؤ
 final _faLetters = _runes('\u067e\u0686\u0698\u06af\u06a9\u06cc\u200c');
 final _arLetters = _runes('\u0629\u064a\u0643\u0649\u0623\u0625\u0624');
+// common words of one language only, for when the letters tie. not here,
+// as both use them: سلام من ما هم به بس شو تمام عن و
+final _arWords = _set(
+  'مرحبا شكرا اهلا انا انت انتي هل نعم لا هذا هذه ماذا لماذا متى اين '
+  'هنا هناك صباح مساء الخير على مع هو هي نحن جدا اذا',
+);
+final _faWords = _set(
+  'ممنون مرسی خوب خوبم تو است هست هستم هستی نیست با از را دوست آره '
+  'اره خیلی',
+);
+// fathatan to sukun, and the dagger alif
+final _harakat = RegExp('[\u064b-\u0652\u0670]');
 // urdu's own: ٹ ڈ ڑ ں ے ۓ ہ ۂ ھ
 final _urLetters = _runes(
   '\u0679\u0688\u0691\u06ba\u06d2\u06d3\u06c1\u06c2\u06be',

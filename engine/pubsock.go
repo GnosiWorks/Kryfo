@@ -209,6 +209,10 @@ again:
 		if s.idle != nil {
 			s.idle.Stop()
 		}
+		// a place given in line and not used: the next in line takes it
+		if granted {
+			pubRoomLocked()
+		}
 		pubMu.Unlock()
 		select {
 		case <-s.ready:

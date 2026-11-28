@@ -106,7 +106,7 @@ class PhotoZoomFrame extends StatelessWidget {
     return InteractiveViewer(
       transformationController: zoom,
       minScale: 1,
-      maxScale: 4,
+      maxScale: 6,
       panEnabled: panEnabled,
       onInteractionStart: onInteractionStart,
       onInteractionEnd: onInteractionEnd,

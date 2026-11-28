@@ -1175,6 +1175,7 @@ extension AppStateOutbox on AppState {
     onion: myOnion,
     xPub: _io.xPub(),
     avatar: _myAvatar,
+    handle: myHandleHint,
   );
 
   // the small opener a waiting frame needs: the empty envelope, with the

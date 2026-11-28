@@ -92,6 +92,7 @@
   "appPhoto": "Фото",
   "appNewRequest": "Новый запрос",
   "appSomeoneYouHaveNot": "Тебе написал кто-то, кого нет в твоих контактах",
+  "appRequestFrom": "Сообщение от {name}",
   "appSettingUpYourKeys": "Готовим твои ключи",
   "appOpeningYourChats": "Открываем твои чаты",
   "appStartingTor": "Запуск Tor",

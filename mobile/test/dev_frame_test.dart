@@ -189,6 +189,31 @@ void main() {
       expect(devOutFrame('halo/1:{not json'), isNull);
     });
 
+    test('my @name never goes to him, and the frame still goes', () async {
+      final frame = await wrapMessage(
+        'a bug',
+        msgUid: 'u1',
+        sender: const SenderInfo(
+          haloId: 'my-own-words',
+          edPub: 'ed',
+          onion: 'me.onion',
+          xPub: 'x',
+          handle: 'wren_k',
+        ),
+      );
+      expect(frame, contains('"hn":"wren_k"'));
+      for (final anon in [null, _self]) {
+        final out = devOutFrame(frame, anon: anon);
+        expect(out, isNotNull, reason: '$anon');
+        expect(out, isNot(contains('wren_k')), reason: '$anon');
+        expect(frameJson(out!), isNot(contains('hn')), reason: '$anon');
+        expect(unwrapMessage(out).message, 'a bug');
+      }
+      // never kept: an anonymous chat would be tied to it
+      expect(kDevKept, isNot(contains('hn')));
+      expect(kDevInKept, isNot(contains('hn')));
+    });
+
     test('an anonymous voice note goes disguised or not at all', () async {
       final raw = await buildFrame({'sender', 'fileB64', 'voice'});
       expect(devOutFrame(raw, anon: _self), isNull);

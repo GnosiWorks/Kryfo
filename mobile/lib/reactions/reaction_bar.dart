@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the reaction bar over a held bubble, the 1:1's and the group's: seven
 // reactions in round buttons, ours with an amber ring, reply after a line.
-// it grows with the menu (MenuPop) and the reactions pop in 18 ms apart on
-// the house spring. a tap picks; holding ❤️ 🔥 😂 or fokia fills a ring
+// it grows with the menu (MenuPop) and the reactions fade up 12 ms apart. a tap picks; holding ❤️ 🔥 😂 or fokia fills a ring
 // round it for 450 ms and then plays its big effect. holding any other, or
 // any under reduced motion, is a tap
 import 'dart:async';
@@ -43,13 +42,14 @@ class ReactionPicker extends StatefulWidget {
 
 class _ReactionPickerState extends State<ReactionPicker>
     with SingleTickerProviderStateMixin {
-  // the emojis' stagger: 40 ms in, 18 ms apart, each on the house spring
+  // the emojis' stagger: 20 ms in, 12 ms apart, 200 ms each, eased out
   late final AnimationController _ctrl = AnimationController(
     vsync: this,
     duration: Duration(
-      milliseconds: 40 + 18 * widget.emojis.length + kHouseTime.inMilliseconds,
+      milliseconds: _lead + _gap * widget.emojis.length + _each,
     ),
   )..forward();
+  static const _lead = 20, _gap = 12, _each = 200;
   bool _picked = false;
 
   @override
@@ -108,8 +108,8 @@ class _ReactionPickerState extends State<ReactionPicker>
               if (i > 0) const SizedBox(width: 1),
               _stagger(
                 still: still,
-                start: (40 + 18 * i) / total,
-                end: (40 + 18 * i + kHouseTime.inMilliseconds) / total,
+                start: (_lead + _gap * i) / total,
+                end: (_lead + _gap * i + _each) / total,
                 child: _ReactButton(
                   emoji: widget.emojis[i],
                   selected: widget.emojis[i] == widget.selected,
@@ -159,13 +159,17 @@ class _ReactionPickerState extends State<ReactionPicker>
     if (still) return child;
     final a = CurvedAnimation(
       parent: _ctrl,
-      curve: Interval(start.clamp(0, 1), end.clamp(0, 1), curve: kHouseCurve),
+      curve: Interval(
+        start.clamp(0, 1),
+        end.clamp(0, 1),
+        curve: Curves.easeOutCubic,
+      ),
     );
     return AnimatedBuilder(
       animation: a,
       builder: (_, c) => Opacity(
         opacity: a.value.clamp(0.0, 1.0),
-        child: Transform.scale(scale: 0.4 + 0.6 * a.value, child: c),
+        child: Transform.scale(scale: 0.6 + 0.4 * a.value, child: c),
       ),
       child: child,
     );

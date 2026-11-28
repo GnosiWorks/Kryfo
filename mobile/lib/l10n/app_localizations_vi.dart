@@ -409,6 +409,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'Một người mà bạn chưa thêm đã nhắn tin cho bạn';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name đã nhắn tin cho bạn';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'Đang thiết lập khóa của bạn';
 
   @override

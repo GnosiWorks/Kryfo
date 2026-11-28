@@ -92,6 +92,7 @@
   "appPhoto": "Foto",
   "appNewRequest": "Permintaan baru",
   "appSomeoneYouHaveNot": "Seseorang yang belum kamu tambahkan mengirimimu pesan",
+  "appRequestFrom": "{name} mengirimimu pesan",
   "appSettingUpYourKeys": "Menyiapkan kuncimu",
   "appOpeningYourChats": "Membuka obrolanmu",
   "appStartingTor": "Memulai Tor",

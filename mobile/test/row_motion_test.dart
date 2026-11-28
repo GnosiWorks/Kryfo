@@ -160,12 +160,10 @@ void main() {
       await t.pumpWidget(host(const _List(['c', 'a', 'b']), still: true));
       await t.pump();
       await t.pump(const Duration(milliseconds: 16));
-      final tr = t.widget<Transform>(
-        find
-            .ancestor(of: find.text('c'), matching: find.byType(Transform))
-            .first,
+      expect(
+        t.getTopLeft(find.text('c')).dy,
+        t.getTopLeft(find.byType(_List)).dy,
       );
-      expect(tr.transform.getTranslation().y, 0);
       await settles(t);
     });
 

@@ -409,6 +409,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'Seseorang yang belum kamu tambahkan mengirimimu pesan';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name mengirimimu pesan';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'Menyiapkan kuncimu';
 
   @override

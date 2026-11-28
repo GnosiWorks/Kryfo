@@ -84,8 +84,8 @@ enum PrivacyMode { fast, normal, private }
 // with the finger (back_preview.dart)
 Route<T> haloRoute<T>(Widget page) {
   return PageRouteBuilder<T>(
-    transitionDuration: const Duration(milliseconds: 280),
-    reverseTransitionDuration: const Duration(milliseconds: 280),
+    transitionDuration: const Duration(milliseconds: 250),
+    reverseTransitionDuration: const Duration(milliseconds: 250),
     // a page with no scaffold of its own still gets plain text
     pageBuilder: (_, _, _) => TextGround(child: page),
     // the rise and fade, and android's back swipe moving the page

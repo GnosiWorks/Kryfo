@@ -7,11 +7,14 @@ package main
 // the live cap (own_rotate.go), rotated visits by their schedule, which
 // begins none while the budget is near full, publish sockets by pubCap,
 // with the open chat's sends first. relays not ours take a place in the tor
-// line only while the budget has room past a share kept for ours. our
-// relays and sends are never held back here: a dial is never gated inside.
+// line only while they hold fewer than their own share and the budget has
+// room. our relays and sends are never held back here: a dial is never
+// gated inside.
 
 import (
 	"net"
+	"net/url"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -20,14 +23,41 @@ import (
 // the most streams through tor at once. vars for the tests
 var (
 	torStreamCap = int64(320)
-	// what relays not ours leave free for ours and the sends
-	torStreamOwnShare = int64(96)
 	// a visit begins only with this much room left
 	torStreamVisitRoom = int64(8)
 )
 
 // streams through tor open now, and the most since the counter was read
 var torStreams, torStreamsPeak atomic.Int64
+
+// streams to relays not ours open now
+var torStreamsOthers atomic.Int64
+
+// the most streams relays not ours may hold: their sockets stay, so what
+// ours may hold at most is left free (our live sockets on both stores with
+// the opened chats' and the side's, the publish sockets, the visits in
+// flight), at least a few, at most 96
+func streamOthersMax() int64 {
+	ours := int64(2*(ownLiveCap+ownLiveExtra+ownSideCap) + pubCap + 2*(rotInFlightMax+rotSideInFlight))
+	return min(96, max(4, torStreamCap-ours))
+}
+
+// a stream to our relays or the files host
+func ourStreamAddr(addr string) bool {
+	host := addr
+	if h, _, err := net.SplitHostPort(addr); err == nil {
+		host = h
+	}
+	if ownRelayAddr(addr) {
+		return true
+	}
+	for _, b := range dropHosts {
+		if u, err := url.Parse(b); err == nil && strings.EqualFold(u.Hostname(), host) {
+			return true
+		}
+	}
+	return false
+}
 
 func streamOpened() {
 	n := torStreams.Add(1)
@@ -50,16 +80,22 @@ func streamRoomForVisit() bool {
 	return torStreams.Load() < torStreamCap-torStreamVisitRoom
 }
 
-// a relay not ours may take a place in the tor line
+// a relay not ours may take a place in the tor line: by their own count,
+// so a big book's live sockets do not keep every public relay out, and
+// while the total leaves two visits' room
 func streamRoomForOthers() bool {
-	return torStreams.Load() < torStreamCap-torStreamOwnShare
+	return torStreamsOthers.Load() < streamOthersMax() && torStreams.Load() < streamOthersTotal()
 }
+
+func streamOthersTotal() int64 { return torStreamCap - 2*torStreamVisitRoom }
 
 // a stream through tor, counted until it closes. it also says when bytes
 // move on it for real (torFlowAt)
 type countedConn struct {
 	net.Conn
 	once sync.Once
+	// to our relays or the files host
+	ours bool
 	// this stream's bytes each way in the flow window now, the window (unix
 	// seconds / flowWindow), and when this run of writes began
 	mu            sync.Mutex
@@ -132,7 +168,8 @@ func (c *countedConn) Read(b []byte) (int, error) {
 		// a catch-up's burst is no transfer: reads going on flowWriteAfter
 		moving := (c.read >= flowReadPast && now.Sub(c.readingSince) >= flowWriteAfter) || c.written >= flowWritePast
 		c.mu.Unlock()
-		if moving {
+		// only ours: a stranger's fast stream says nothing of our relays
+		if moving && c.ours {
 			noteTorFlowAt(now)
 		}
 	}
@@ -154,7 +191,7 @@ func (c *countedConn) Write(b []byte) (int, error) {
 		c.written += int64(n)
 		moving := c.written >= flowWritePast && !c.writingSince.IsZero() && now.Sub(c.writingSince) >= flowWriteAfter
 		c.mu.Unlock()
-		if moving {
+		if moving && c.ours {
 			noteTorFlowAt(now)
 		}
 	}
@@ -162,19 +199,29 @@ func (c *countedConn) Write(b []byte) (int, error) {
 }
 
 func (c *countedConn) Close() error {
-	c.once.Do(func() { streamFreed(torStreams.Add(-1)) })
+	c.once.Do(func() {
+		others := int64(-1)
+		if !c.ours {
+			others = torStreamsOthers.Add(-1)
+		}
+		streamFreed(torStreams.Add(-1), others)
+	})
 	return c.Conn.Close()
 }
 
-// a stream closed, n now open: back under the line's room, what waits
-// there may go
-func streamFreed(n int64) {
-	if n == torStreamCap-torStreamOwnShare-1 {
+// a stream closed, n now open, others of them not ours (-1: it was ours):
+// back under the line's room, what waits there may go
+func streamFreed(n, others int64) {
+	if n == streamOthersTotal()-1 || others == streamOthersMax()-1 {
 		go torLineRun()
 	}
 }
 
-func countStream(c net.Conn) net.Conn {
+func countStream(c net.Conn, addr string) net.Conn {
 	streamOpened()
-	return &countedConn{Conn: c}
+	ours := ourStreamAddr(addr)
+	if !ours {
+		torStreamsOthers.Add(1)
+	}
+	return &countedConn{Conn: c, ours: ours}
 }

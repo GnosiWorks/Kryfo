@@ -409,6 +409,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appSomeoneYouHaveNot => '추가하지 않은 사람이 메시지를 보냈어요';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name에게서 메시지가 왔어요';
+  }
+
+  @override
   String get appSettingUpYourKeys => '키 설정 중';
 
   @override
