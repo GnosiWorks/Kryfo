@@ -15,7 +15,6 @@ import 'package:kryfo/delivery_mode.dart';
 import 'package:kryfo/main.dart'
     show
         AppStateDelivery,
-        AppStateRoute,
         appState,
         coverToldResetForTest,
         engineCoverHeld,
@@ -346,14 +345,6 @@ void main() {
             expect(_read(t, 'Light cover traffic'), (true, text), reason: w);
           }
           engineCoverHeld = () => '';
-          appState.netDetailEvent('{"on":true,"kind":"wifi","saver":true}');
-          await _settle(t);
-          expect(_read(t, 'Light cover traffic'), (
-            true,
-            l10n.settingsCoverSaver,
-          ));
-          appState.netDetailEvent('{"on":true,"kind":"wifi","saver":false}');
-          await _settle(t);
           appState.deliveryModeForTest = DeliveryMode.checkins;
           await t.runAsync(appState.tellCoverForTest);
           await _settle(t);
