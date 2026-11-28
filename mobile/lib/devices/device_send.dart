@@ -2697,6 +2697,16 @@ List<int>? devicesReachedOf(String frame) {
   ];
 }
 
+/// [frame] as a seal without a burst sends it to a contact who reads
+/// device lists: a message or my word on one says it reached none of theirs
+String withNoneReached(String frame) {
+  final b = _bodyOf(frame);
+  if (b == null || b.containsKey(kReachedWord) || !ownCopyFits(b)) {
+    return frame;
+  }
+  return _withReached(frame, const []);
+}
+
 /// [frame] without the word, as it goes on to my devices
 String withoutReached(String frame) {
   final b = _bodyOf(frame);
