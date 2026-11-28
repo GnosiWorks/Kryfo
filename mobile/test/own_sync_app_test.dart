@@ -59,6 +59,8 @@ import 'package:kryfo/main.dart'
         DeviceCannotReach,
         kNotFromDevice,
         phonePqForTest,
+        phoneSealForTest,
+        deviceSendForTest,
         ownSyncForTest,
         searchTables,
         useDatabasesForTest,
@@ -73,6 +75,9 @@ import 'package:kryfo/devices/history_link.dart'
 import 'package:kryfo/devices/own_device_store.dart' show ownPhoneHeard;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
+import 'package:kryfo/signal_ffi/kryfo_signal.dart'
+    show LsIdentity, LsSessionInfo;
+import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/supporter.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -185,6 +190,41 @@ class _Recv implements DeviceReceive {
     String cipher, {
     int? heldSince,
   }) async => copies[cipher];
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+// a session store that holds no session: the phone's seal is stood in for
+class _NoSession implements SignalSession {
+  @override
+  LsIdentity identity = LsIdentity(Uint8List(0), Uint8List(33));
+  @override
+  Future<LsSessionInfo?> sessionInfo(String peer) async => null;
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+// the burst as the phone's seal meets it: what it gives back, or throws
+class _Burst implements DeviceSend {
+  DevBurst? gives;
+  Object? throws;
+  @override
+  Future<DevBurst?> burst(
+    DevMe me,
+    DevContact c,
+    String frame, {
+    DevPhone? phone,
+    String? Function(DevSlot slot, String frame)? frameFor,
+    bool force = false,
+    bool ownCopy = true,
+    bool mustReach = false,
+    Duration? settle,
+  }) async {
+    final t = throws;
+    if (t != null) throw t;
+    return gives;
+  }
 
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
@@ -981,6 +1021,71 @@ void main() {
         }),
       );
       expect(told.forwards, isEmpty);
+    }, skip: skip);
+  });
+
+  group('what I send from my phone reaches my devices when no burst went', () {
+    late _Burst send;
+    setUp(() {
+      if (skip != null) return;
+      send = _Burst();
+      deviceSendForTest(send);
+    });
+    tearDown(() {
+      if (skip != null) return;
+      deviceSendForTest(null);
+    });
+
+    Future<String> seal(
+      String peer,
+      String f, {
+      Future<String> Function(String, int?)? classic,
+    }) => phoneSealForTest(
+      0,
+      _NoSession(),
+      peer,
+      f,
+      classic ?? (fr, n) async => 'classic',
+    );
+
+    test('to a contact without an identity key', () async {
+      await s.update('contacts', {
+        'ikey': null,
+      }, where: "halo_id = 'old-friend'");
+      final f = _f({'u': 'u-r1', 'm': 'my reply', 'w': 1});
+      expect(await seal('old-friend', f), 'classic');
+      expect(told.copies.map((c) => c.$1), ['p:old-friend']);
+    }, skip: skip);
+
+    test('to a contact the burst makes nothing for, or whose device step '
+        'fails before my phone\'s copy', () async {
+      final f = _f({'u': 'u-r2', 'm': 'not held', 'w': 1});
+      expect(await seal('bob', f), 'classic');
+      send.throws = StateError('a row that does not read');
+      final g = _f({'u': 'u-r3', 'm': 'failed', 'w': 2});
+      expect(await seal('bob', g), 'classic');
+      expect(told.copies.map((c) => c.$1), ['p:bob', 'p:bob']);
+    }, skip: skip);
+
+    test('nothing more when the burst went, for a receipt, in a chat with '
+        'screenshots blocked, or when my phone\'s seal fails', () async {
+      send.gives = (phone: 'burst', size: 1, copies: 2);
+      expect(await seal('bob', _f({'u': 'u-r4', 'm': 'x', 'w': 1})), 'burst');
+      send.gives = null;
+      await seal('bob', _f({'dr': 'u-theirs'}));
+      await seal('carol', _f({'u': 'u-r5', 'm': 'shots', 'w': 1}));
+      Object? thrown;
+      try {
+        await seal(
+          'bob',
+          _f({'u': 'u-r6', 'm': 'held', 'w': 1}),
+          classic: (fr, n) async => throw StateError('key held'),
+        );
+      } catch (e) {
+        thrown = e;
+      }
+      expect(thrown, isA<StateError>());
+      expect(told.copies, isEmpty);
     }, skip: skip);
   });
 

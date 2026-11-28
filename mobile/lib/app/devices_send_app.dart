@@ -165,6 +165,33 @@ Future<({DevMe me, DevContact c})?> _devWhoOf(
   );
 }
 
+// the phone's seal with linked devices on: the burst's copy of the phone,
+// or today's seal when no burst went
+Future<String> _phoneSeal(
+  int ident,
+  SignalSession ss,
+  String peer,
+  String framed,
+  Future<String> Function(String frame, int? size) seal,
+) async {
+  final phone = await _deviceSeal(ident, ss, peer, framed, (
+    measure: (f) => ss.sealSize(peer, f),
+    seal: seal,
+  ));
+  if (phone != null) return phone;
+  return seal(framed, null);
+}
+
+/// the phone's seal with linked devices on, as signalSeal runs it
+@visibleForTesting
+Future<String> phoneSealForTest(
+  int ident,
+  SignalSession ss,
+  String peer,
+  String framed,
+  Future<String> Function(String frame, int? size) seal,
+) => _phoneSeal(ident, ss, peer, framed, seal);
+
 // signalSeal's fan-out: every copy of [framed] to [peer] and to my own
 // devices, the phone's copy sealed by [phone] and handed back. null when
 // the phone alone takes it: today's seal then, byte for byte
