@@ -1125,13 +1125,14 @@ extension AppStateArrivals on AppState {
     // a sender a friend introduced is not a stranger: no pow, no cap. they
     // still land in requests and still need an accept to get a reply.
     // a stranger's words take one of their two as they are saved, below.
-    // his support chats have no limit: only their proof of work
+    // his support chats have no limit, only their proof of work, but are
+    // counted: one he declines is turned away as any request is
     var stranger = false;
     int? strangerCap;
     if (!isGroup && !await db.isAccepted(senderHaloId)) {
       final vouched = await db.isVouched(senderHaloId);
-      stranger = !support.on;
-      strangerCap = vouched ? null : 2;
+      stranger = true;
+      strangerCap = vouched || support.on ? null : 2;
       // pow: only the back-pair message (true first contact) must carry a
       // valid nonce, the one lane a cold stranger can arrive on. a whisper
       // through an existing session already paid once. dropped silently so
@@ -2003,6 +2004,11 @@ extension AppStateArrivals on AppState {
     }
     if (!_devIdentity) return (on: false, fresh: false);
     try {
+      // a request he declined, or one that came without the marker, is no
+      // support chat: the marker never opens one for a key he turned away
+      if (!await db.support.has(sender) && await db.countedRequest(sender)) {
+        return (on: false, fresh: false);
+      }
       return await fileSupport(
         db.support,
         sender,

@@ -680,8 +680,7 @@ extension AppStateReceive on AppState {
             // its key was spent opening it: buried, never filed
             dlog('drain: a deleted peer\'s frame on another key, dropped');
             handled = true;
-          } else if (parked != null &&
-              await _turnedAwayIn(live, parked.id, parked.plain)) {
+          } else if (parked != null && await _turnedAwayIn(live, parked.id)) {
             dlog('drain: turned away at their two, dropped');
             handled = true;
           } else if (parked != null) {
@@ -855,20 +854,10 @@ extension AppStateReceive on AppState {
   }
 
   // a stranger turned away at their two, in [db]: what they send is
-  // dropped before it files them again. on his phones a support frame or
-  // chat is no request: it has no limit
-  Future<bool> _turnedAwayIn(HaloDb db, String id, String plain) async {
-    if (_devIdentity || devInboxHere) {
-      if (unwrapMessage(plain).supportMarker != null) return false;
-      try {
-        if (await db.support.has(id)) return false;
-      } catch (e) {
-        dlog('support: not read (${e.runtimeType})');
-        return false;
-      }
-    }
-    return !await db.isVouched(id) && await db.turnedAway(id);
-  }
+  // dropped before it files them again. on his phones too: the support
+  // marker opens nothing for a key he turned away
+  Future<bool> _turnedAwayIn(HaloDb db, String id) async =>
+      !await db.isVouched(id) && await db.turnedAway(id);
 
   void _keepOpened(
     String h,
@@ -1031,7 +1020,7 @@ extension AppStateReceive on AppState {
     if (parkedAt != null) {
       final env0 = unwrapMessage(wrapped!);
       final x = await _parkedKey(parkedAt, env0.senderXPub);
-      if (x == null || await _turnedAwayIn(live, parkedAt, wrapped)) {
+      if (x == null || await _turnedAwayIn(live, parkedAt)) {
         dlog('relay: a deleted peer\'s frame, dropped');
         await live.markSeen(h);
         _relayOpened.take(h);
