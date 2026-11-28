@@ -931,9 +931,10 @@ void main() {
       expect(told.forwards.map((x) => x.$1), ['bob']);
     }, skip: skip);
 
-    test('does not go on once every device of theirs holds my list', () async {
+    test('goes on though their phone holds my list and no copy of it is '
+        'owed: their computer may still not reach mine', () async {
       phonePqForTest = (_) async => true;
-      // my own devices' copies and a contact's message copies are no list
+      // a contact's message copy is no list
       await s.insert('dev_out', {
         'uid': 'u-other',
         'ident': 0,
@@ -941,8 +942,19 @@ void main() {
         'device': 2,
         'at': 1,
       });
-      await fromTheirDevice('u-bd3', 'he reaches it');
+      await fromTheirDevice('u-bd3', 'he may not reach it');
       expect((await rows('u-bd3')), hasLength(1));
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+      // what their phone sends, guessed to reach my devices, still does not
+      told.forwards.clear();
+      await comes(
+        'bob',
+        _f({
+          'u': 'u-bp3',
+          'm': 'from his phone',
+          'cp': ['dv', 'pq', 'ty'],
+        }),
+      );
       expect(told.forwards, isEmpty);
     }, skip: skip);
   });
