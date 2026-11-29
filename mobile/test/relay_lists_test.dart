@@ -10,8 +10,8 @@ const _public =
     'wss://nos.lol,wss://relay.primal.net,wss://nostr.mom,wss://nostr.oxtr.dev';
 
 void main() {
-  test('the switch is off unless a build turns it on', () {
-    expect(kPrivateOwnRelays, isFalse);
+  test('the switch is on unless a build turns it off', () {
+    expect(kPrivateOwnRelays, isTrue);
   });
 
   test('off, both routes keep the lists 0.6.0 shipped', () {
@@ -19,7 +19,7 @@ void main() {
       relayListFor('private', privateOwn: false),
       '$_onion1,$_onion2,wss://relay.kryfo.app,$_public',
     );
-    expect(relayListFor('private'), relayListFor('private', privateOwn: false));
+    expect(relayListFor('private'), relayListFor('private', privateOwn: true));
     expect(
       relayListFor('balanced'),
       'wss://relay.kryfo.app,wss://relay2.kryfo.app|$_public',
