@@ -1129,6 +1129,10 @@ Future<String> _registryGet(String url) {
 /// goes over tor on every route
 const kRegistryOnion = '';
 
+/// the onion the reads use: [kRegistryOnion], stood in by the tests
+String? registryOnionForTest;
+String get registryOnion => registryOnionForTest ?? kRegistryOnion;
+
 /// someone's @name hint, a stranger's or a contact's: one exact read of it,
 /// the one adding by @name makes, on the lane hintLaneFor picks. what it
 /// gave, typed. the caller checks hintRegistryReady and the session first,
@@ -1138,7 +1142,7 @@ Future<RegistryAnswer> requestRegistryRead(String hint, {bool? private}) =>
       hint,
       switch (hintLaneFor(
         private: private ?? appState.sendMode == 'private',
-        onion: kRegistryOnion,
+        onion: registryOnion,
       )) {
         HintLane.fresh => _registryFreshGet,
         HintLane.onion => _registryOnionGet,
@@ -1160,7 +1164,7 @@ Future<String> _registryFreshGet(String url) {
 }
 
 Future<String> _registryOnionGet(String url) => _registryFreshGet(
-  url.replaceFirst(kHandleRegistry, 'http://$kRegistryOnion'),
+  url.replaceFirst(kHandleRegistry, 'http://$registryOnion'),
 );
 
 /// the x key (hex) an add of [invite] binds to, as the add reads it: the

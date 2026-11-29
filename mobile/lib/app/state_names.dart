@@ -46,7 +46,7 @@ extension AppStateNames on AppState {
   /// the registry's onion when it has one (tor's services lane), else
   /// straight
   bool get hintRegistryReady =>
-      sendMode != 'private' && kRegistryOnion.isNotEmpty
+      sendMode != 'private' && registryOnion.isNotEmpty
       ? servicesReady
       : registryReady;
 

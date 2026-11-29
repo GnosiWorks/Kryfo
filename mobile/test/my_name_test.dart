@@ -28,6 +28,7 @@ import 'package:kryfo/main.dart'
         AppStateTyping,
         HaloEngine,
         requestRegistryRead,
+        registryOnionForTest,
         releaseChat,
         useDatabasesForTest,
         useEngineForTest;
@@ -597,6 +598,17 @@ void main() {
       await requestRegistryRead('wren_k', private: false);
       const url = 'https://relay.kryfo.app/.well-known/kryfo.json?name=wren_k';
       expect(_engine.calls, [('freshTorGetJson', url), ('torGetJson', url)]);
+      // with the registry's onion, fast reads there on a circuit of its own
+      _engine.calls.clear();
+      registryOnionForTest = '${'a' * 56}.onion';
+      addTearDown(() => registryOnionForTest = null);
+      await requestRegistryRead('wren_k', private: false);
+      expect(_engine.calls, [
+        (
+          'freshTorGetJson',
+          'http://${'a' * 56}.onion/.well-known/kryfo.json?name=wren_k',
+        ),
+      ]);
     }, skip: skip);
 
     test('reads go one at a time, each after its own wait', () async {
