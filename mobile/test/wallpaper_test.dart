@@ -76,7 +76,7 @@ void main() {
     });
 
     test('a chat with no choice of its own shows the default', () async {
-      expect(await chatWall(_peer), ChatWall.none);
+      expect(await chatWall(_peer), kDefaultWall);
       await live.setDefaultWallpaper('rain');
       expect(await chatWall(_peer), const ChatWall(Atmo.rain));
       expect(await followsDefault(_peer), isTrue);
@@ -108,6 +108,20 @@ void main() {
         const ChatWall(Atmo.rain).sameAs(const ChatWall(Atmo.rain)),
         isTrue,
       );
+    });
+
+    test('never picked is the doodle; none picked stays plain', () async {
+      expect(kDefaultWall, const ChatWall(Atmo.doodle));
+      expect(await defaultWall(), kDefaultWall);
+      expect(await chatWall(_peer), kDefaultWall);
+      await live.setDefaultWallpaper('none');
+      expect(await defaultWall(), ChatWall.none);
+      expect(await chatWall(_peer), ChatWall.none);
+      // a chat's own none, under a doodle default
+      await live.mem.delete('wallpapers');
+      await live.setChatAtmosphere(_peer, 'none');
+      expect(await chatWall(_peer), ChatWall.none);
+      expect(await chatWall(_hidden), kDefaultWall);
     });
 
     test('a read that fails shows the plain page', () async {

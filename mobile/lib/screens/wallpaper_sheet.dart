@@ -35,8 +35,9 @@ class WallpaperDefault {
 // WallpaperDefault, or null for no change. [allowDefault] offers the default
 // first, [followsDefault] and [hasPhoto] say what is in use now. [photo] is
 // the chat's own photo in use and [defaultPhoto] the default's, when it is
-// one: the dim slider shows while one of them is picked. a dim moved is
-// kept with Keep it, whatever else is picked
+// one: the dim slider shows while one of them is picked. [defaultAtmo] is
+// the default's built-in, drawn on its swatch when it is a pattern. a dim
+// moved is kept with Keep it, whatever else is picked
 Future<Object?> showWallpaperSheet(
   BuildContext context,
   Atmo current, {
@@ -48,6 +49,7 @@ Future<Object?> showWallpaperSheet(
   bool hasPhoto = false,
   Uint8List? photo,
   Uint8List? defaultPhoto,
+  Atmo? defaultAtmo,
 }) {
   return showHaloSheet<Object>(
     context,
@@ -64,6 +66,7 @@ Future<Object?> showWallpaperSheet(
       allowDefault: allowDefault,
       photo: hasPhoto ? photo : null,
       defaultPhoto: defaultPhoto,
+      defaultAtmo: defaultAtmo,
     ),
   );
 }
@@ -77,6 +80,7 @@ class _Picker extends StatefulWidget {
   final bool allowDefault;
   final Uint8List? photo;
   final Uint8List? defaultPhoto;
+  final Atmo? defaultAtmo;
   const _Picker({
     required this.current,
     this.onPreview,
@@ -85,6 +89,7 @@ class _Picker extends StatefulWidget {
     this.allowDefault = false,
     this.photo,
     this.defaultPhoto,
+    this.defaultAtmo,
   });
   @override
   State<_Picker> createState() => _PickerState();
@@ -191,6 +196,9 @@ class _PickerState extends State<_Picker> {
                 items: [if (widget.allowDefault) null, Atmo.none, ...moods],
                 current: current,
                 defaultOn: _pick is WallpaperDefault,
+                defaultAtmo: widget.defaultPhoto == null
+                    ? widget.defaultAtmo
+                    : null,
                 onPick: _choose,
                 from: 0,
                 cell: cell,
@@ -394,6 +402,8 @@ class _Swatches extends StatelessWidget {
   final List<Atmo?> items;
   final Object? current;
   final bool defaultOn;
+  // the default's built-in, for its swatch
+  final Atmo? defaultAtmo;
   final ValueChanged<Atmo?> onPick;
   final int from;
   final double cell;
@@ -401,6 +411,7 @@ class _Swatches extends StatelessWidget {
     required this.items,
     required this.current,
     this.defaultOn = false,
+    this.defaultAtmo,
     required this.onPick,
     required this.from,
     required this.cell,
@@ -417,6 +428,12 @@ class _Swatches extends StatelessWidget {
             index: from + i,
             child: _Swatch(
               atmo: a,
+              drawn:
+                  a == null &&
+                      defaultAtmo != null &&
+                      atmoIsPattern(defaultAtmo!)
+                  ? defaultAtmo
+                  : null,
               on: a == null ? defaultOn : a == current,
               width: cell,
               onTap: () => onPick(a),
@@ -428,16 +445,20 @@ class _Swatches extends StatelessWidget {
 }
 
 // one atmosphere as a small round of itself: its gradient, its mood's tint
-// or its pattern, and null the default. the one in use wears an amber ring
+// or its pattern, and null the default, wearing the default's pattern when
+// it is one. the one in use wears an amber ring
 // a gap away and a tick that pop in on the house spring; with reduced motion
 // they only fade
 class _Swatch extends StatelessWidget {
   final Atmo? atmo;
+  // the pattern the default's swatch shows
+  final Atmo? drawn;
   final bool on;
   final double width;
   final VoidCallback onTap;
   const _Swatch({
     required this.atmo,
+    this.drawn,
     required this.on,
     required this.width,
     required this.onTap,
@@ -542,7 +563,12 @@ class _Swatch extends StatelessWidget {
                     ),
                     clipBehavior: Clip.antiAlias,
                     alignment: Alignment.center,
-                    child: atmo == null
+                    child: drawn != null
+                        ? CustomPaint(
+                            size: const Size(_size, _size),
+                            painter: PatternPainter(drawn!, scale: 0.55),
+                          )
+                        : atmo == null
                         ? Icon(
                             Icons.wallpaper_outlined,
                             size: 17,

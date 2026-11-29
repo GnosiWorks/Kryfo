@@ -552,6 +552,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       hasPhoto: !follows && now.photo != null,
       photo: now.photo,
       defaultPhoto: byDefault.photo,
+      defaultAtmo: byDefault.atmo,
     );
     if (!mounted) return;
     if (picked is WallpaperFromPhotos) {

@@ -7841,6 +7841,7 @@ class _ChatScreenState extends State<ChatScreen>
       hasPhoto: !follows && before.photo != null,
       photo: before.photo,
       defaultPhoto: byDefault.photo,
+      defaultAtmo: byDefault.atmo,
       onPreview: (a) {
         if (mounted) setState(() => _wall = ChatWall(a));
       },
