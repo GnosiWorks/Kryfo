@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/hex"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -93,4 +94,105 @@ func TestAPublishSocketIsNotAnOthersStream(t *testing.T) {
 	if !pubStreamOf(asPubStream(context.Background())) || pubStreamOf(context.Background()) {
 		t.Fatal("a publish dial is not told from another")
 	}
+}
+
+// the others' floor holds the public live set on four public relays with
+// ours at the full cap: every wrap that reached only one of them comes in
+func TestFourPublicRelaysKeepTheirLiveSetsWithOursAtTheCap(t *testing.T) {
+	socks := newSocksStandIn(t)
+	own := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, own)
+	shortTurns(t)
+	freshInbox(t)
+	urls := []string{own.url()}
+	var pubs []*relayStandIn
+	socks.mu.Lock()
+	for i := 0; i < 4; i++ {
+		p := newRelayStandIn(t, 0)
+		o := "public" + strconv.Itoa(i) + "zzzz.onion"
+		socks.route[o] = strings.TrimPrefix(p.url(), "ws://")
+		urls = append(urls, "ws://"+o)
+		pubs = append(pubs, p)
+	}
+	socks.mu.Unlock()
+	setRelays(urls)
+	// ours hold the whole cap meanwhile
+	torStreams.Add(torStreamCap)
+	t.Cleanup(func() { torStreams.Add(-torStreamCap) })
+	n := publicLiveCap
+	var peers []xid
+	var rcvs, want []string
+	for i := 0; i < n; i++ {
+		p := newXid(t)
+		peers = append(peers, p)
+		rcvs = append(rcvs, mustRcv(t, p))
+		for j, r := range pubs {
+			body := "only on public " + strconv.Itoa(j)
+			r.store(wrapTo(t, p, myXPub, body))
+			want = append(want, hex.EncodeToString(p.pub[:])+"|"+body)
+		}
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	for i, p := range peers {
+		go nostrSubscribeRunner(alone(ctx), hex.EncodeToString(p.pub[:]), mainPair(p.pub), rcvs[i])
+	}
+	got := 0
+	for deadline := time.Now().Add(45 * time.Second); time.Now().Before(deadline); time.Sleep(200 * time.Millisecond) {
+		got = 0
+		nostrMu.Lock()
+		for _, w := range want {
+			if slices.Contains(nostrInbox, w) {
+				got++
+			}
+		}
+		nostrMu.Unlock()
+		if got == len(want) {
+			break
+		}
+	}
+	open := 0
+	for _, r := range pubs {
+		for _, a := range rcvs {
+			open += openOn(r, a)
+		}
+	}
+	t.Logf("others %d (floor %d); live sockets on the public relays %d; wraps %d of %d", torStreamsOthers.Load(), torStreamOthersFloor, open, got, len(want))
+	if got != len(want) {
+		t.Fatalf("%d of %d wraps on the public relays came in with ours at the cap", got, len(want))
+	}
+}
+
+// a publish to a public relay through tor (the onion name is the stand-in's
+// only route to it) takes none of the others' places while its socket stays
+// open: it is pubCap's
+func TestAPublishToAPublicRelayTakesNoOthersPlace(t *testing.T) {
+	socks := newSocksStandIn(t)
+	own := newRelayStandIn(t, 0)
+	p := newRelayStandIn(t, 0)
+	useStandIns(t, modePrivate, socks, own)
+	o := "publicpubzzzz.onion"
+	socks.mu.Lock()
+	socks.route[o] = strings.TrimPrefix(p.url(), "ws://")
+	socks.mu.Unlock()
+	me, _ := identityOf(mainIdent)
+	evs, _ := wrapsTo(t, me, newXid(t).pub, 1)
+	client, err := torNostrClientFor(laneEveryday)
+	if err != nil {
+		t.Fatal(err)
+	}
+	others := torStreamsOthers.Load()
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := publishTo(ctx, laneEveryday, "ws://"+o, client, evs[0]); err != nil {
+		t.Fatal(err)
+	}
+	if n := len(p.snapshot()); n != 1 {
+		t.Fatalf("%d sockets on the public relay, want the publish's kept", n)
+	}
+	// streams of tests before may still close, never open
+	if torStreamsOthers.Load() > others {
+		t.Fatalf("the publish socket took an others' place: %d -> %d", others, torStreamsOthers.Load())
+	}
+	pubCloseAll(laneEveryday)
 }
