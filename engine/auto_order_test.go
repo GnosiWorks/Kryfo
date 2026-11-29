@@ -183,6 +183,49 @@ func TestFastRunsNoPass(t *testing.T) {
 	}
 }
 
+// fast still sends big files up over tor (the files service). a cold start
+// on fast with automatic left tor off the network for good, so a file past
+// the slices sat at connecting forever. once the app asks for tor there,
+// automatic finds it a way as on private, and the status still says fast
+// uses no bridge
+func TestFastFindsTorAWayOnceAsked(t *testing.T) {
+	f := useFakeAuto(t, wifi())
+	transportMode.Store(modeBalanced)
+	autoMu.Lock()
+	bmMode = bmAuto
+	autoMu.Unlock()
+	if h := networkHold(); h != errAutoWait {
+		t.Fatalf("cold fast start not held: %q", h)
+	}
+	wantTorOffPrivate()
+	if why := autoIdleWhy(); why != "" {
+		t.Fatalf("asked for tor on fast, no pass may run: %q", why)
+	}
+	f.script["direct"] = worksAfter(2 * time.Second)
+	if r := pass(t, modeOpts{}); r != seenOK {
+		t.Fatalf("a pass on fast ended %s", r)
+	}
+	if h := networkHold(); h != "" {
+		t.Fatalf("tor still held off the network on fast: %s", h)
+	}
+	if st := bridgeStatus(); st.Phase != "not_tor_mode" || st.Method != "" {
+		t.Fatalf("fast shows a bridge: %+v", st)
+	}
+	// a blocked pass there raises no ask on fast
+	stSet(func() { autoSt.askConsent = true })
+	if st := bridgeStatus(); st.AskConsent {
+		t.Fatalf("fast asks about the tor project: %+v", st)
+	}
+	// and the loop starts one by itself
+	calls := runLoop(t, f, func(n int, why string) string {
+		stopLoop()
+		return seenOK
+	})
+	if len(calls) != 1 {
+		t.Fatalf("passes on fast %v", calls)
+	}
+}
+
 // on fast our servers answer on direct sockets, and that proves nothing of
 // tor: a step there is judged by tor's circuits alone, or a blocked direct
 // would pass on the strength of the fast route

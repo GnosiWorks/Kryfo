@@ -499,6 +499,19 @@ class HaloEngine {
     }
   }
 
+  // off the private route something needs tor (the files service): on
+  // automatic tor stays off the network there until this is said
+  late final CStrFnDart _wantTor = _lib.lookupFunction<CStrFn, CStrFnDart>(
+    'HaloWantTor',
+  );
+  void wantTor() {
+    try {
+      _take(_wantTor());
+    } on ArgumentError {
+      // an older engine
+    }
+  }
+
   // a check per line of the last lines handed over, as json
   late final CStrFnDart _lineChecks = _lib.lookupFunction<CStrFn, CStrFnDart>(
     'HaloBridgeLineChecks',

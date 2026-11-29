@@ -164,6 +164,9 @@ extension AppStateFiles on AppState {
   }) async {
     if (servicesReady) return true;
     if (torHeld) unawaited(_torWake());
+    // on automatic the engine keeps tor off the network off private until
+    // something needs it there
+    if (_sendMode != 'private') engine.wantTor();
     mediaWaitingNetSet(uid, true);
     try {
       final until = DateTime.now().add(wait);

@@ -14,6 +14,7 @@ tests=(
 	TestReconnect
 	TestRegistryOverTor
 	TestHelloOverTorLive
+	TestFastFilesReachTorLive
 	TestClaimAfterNetworkBounce
 	TestOneShotsSurviveBounce
 	TestControlPortNeverAnswers
