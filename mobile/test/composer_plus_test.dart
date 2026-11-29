@@ -30,7 +30,9 @@ import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/stickers/sticker_pack.dart' show StickerLibrary;
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/burn_sheet.dart' show FlameTime;
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/plus_sheet.dart';
+import 'hand_find.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -118,7 +120,7 @@ TextEditingController _ctrl(WidgetTester t) =>
 Finder get _plus => find.byKey(const ValueKey('plus'));
 Finder _tile(PlusKind k) => find.byKey(ValueKey('plus-${k.name}'));
 Finder get _timerRow => find.byKey(const ValueKey('plus-timer'));
-Finder get _camera => find.byIcon(Icons.photo_camera_outlined);
+Finder get _camera => findHand(Hand.camera);
 
 // the chat with [_peer]
 Future<void> _chat(

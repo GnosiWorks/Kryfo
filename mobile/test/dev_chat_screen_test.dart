@@ -49,6 +49,7 @@ import 'package:kryfo/session.dart';
 import 'package:kryfo/stickers/sticker_sheet.dart' show StickerButton;
 import 'package:kryfo/widgets/dev_avatar.dart';
 import 'package:kryfo/widgets/dev_note.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/kryfo_avatar.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
 import 'package:kryfo/voice_opus.dart' show voiceOggForTest, voiceStopForTest;
@@ -60,6 +61,7 @@ import 'package:kryfo/widgets/voice_mic.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 import 'mem_db.dart';
 import 'sticker_test_util.dart' show useLibrary;
 
@@ -472,7 +474,7 @@ Future<void> _type(WidgetTester t, String text) async {
 
 // the send button, once there is text
 Future<void> _send(WidgetTester t) async {
-  await t.tap(find.byIcon(Icons.arrow_upward));
+  await t.tap(findHand(Hand.send));
   await _beat(t, 900);
 }
 
@@ -1894,7 +1896,7 @@ void main() {
       expect(find.text(l10n.devAnonymous), findsOneWidget);
       expect(find.text(l10n.devUseMyWords), findsOneWidget);
       await _type(t, 'quietly');
-      await t.tap(find.byIcon(Icons.arrow_upward));
+      await t.tap(findHand(Hand.send));
       await t.pump();
       await t.pump();
       await t.pump();
@@ -1908,7 +1910,7 @@ void main() {
       await _world();
       await _open(t);
       await _type(t, 'hello');
-      await t.tap(find.byIcon(Icons.arrow_upward));
+      await t.tap(findHand(Hand.send));
       await t.pump();
       await t.pump(const Duration(milliseconds: 80));
       // on its way out
@@ -2023,7 +2025,7 @@ void main() {
       await _open(t);
       expect(find.text('note 0'), findsOneWidget);
       expect(find.text(l10n.devNamelessLine), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_upward), findsNothing);
+      expect(findHand(Hand.send), findsNothing);
       expect(find.byType(TextField), findsNothing);
       expect(find.byType(DevNote), findsNothing);
       // asked first: keep leaves all of it

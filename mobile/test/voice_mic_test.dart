@@ -24,12 +24,14 @@ import 'package:kryfo/picked.dart' show voiceFreeBytes;
 import 'package:kryfo/voice_length.dart' show kVoiceMax;
 import 'package:kryfo/voice_live.dart' show voiceRecording;
 import 'package:kryfo/voice_mask.dart' show LiveMask, MaskJob;
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/media_bubbles.dart' show VoiceMakingBubble;
 import 'package:kryfo/widgets/voice_mic.dart';
 import 'package:kryfo/widgets/voice_parts.dart' show VoiceRecordBar;
 
 import 'a11y_fakes.dart' show hearAnnouncements;
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 
 void _mock(String channel, Future<Object?> Function(MethodCall c)? h) =>
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -1146,7 +1148,7 @@ void main() {
       expect(box.width, greaterThanOrEqualTo(48));
       expect(box.height, greaterThanOrEqualTo(48));
       // the icon sits in the middle, well in from the screen's edge
-      final icon = t.getRect(find.byIcon(Icons.mic_none_rounded));
+      final icon = t.getRect(findHand(Hand.mic));
       expect(icon.center.dx, closeTo(box.center.dx, 0.5));
       expect(500 - icon.right, greaterThanOrEqualTo(24));
       await close(t);

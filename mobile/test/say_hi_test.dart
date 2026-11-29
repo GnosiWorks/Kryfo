@@ -35,8 +35,10 @@ import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/stickers/sticker_pack.dart';
 import 'package:kryfo/stickers/sticker_view.dart' show StickerView;
 import 'package:kryfo/theme.dart' show buildHaloTheme;
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:kryfo/widgets/say_hi_card.dart';
+import 'hand_find.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -299,12 +301,12 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'it is me, from the cafe');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(relay.ciphers, hasLength(2));
     relay.sends.last.complete('ok');
     await settle(t);
-    expect(find.byIcon(Icons.arrow_upward), findsNothing);
+    expect(findHand(Hand.send), findsNothing);
     expect(find.text(l10n.chatWaitingForThemTo), findsOneWidget);
     expect(card, findsNothing);
     await devClose(t);
@@ -430,7 +432,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'hello from the cafe');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(relay.ciphers, hasLength(1));
     expect(card, findsNothing);
@@ -494,7 +496,7 @@ void main() {
       await t.enterText(find.byType(TextField).last, w);
       await t.pump();
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.byIcon(Icons.arrow_upward));
+      await t.tap(findHand(Hand.send));
       await settle(t);
       relay.sends.last.complete('ok');
       await settle(t);

@@ -37,7 +37,9 @@ import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/widgets/burn_fade.dart' show BurnFade;
 import 'package:kryfo/widgets/chat_parts.dart' show SentTick;
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/motion.dart' show SendPill, TorStatus;
+import 'hand_find.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -377,7 +379,7 @@ void main() {
     // the mic makes way for the send button
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(relay.sends, hasLength(1), reason: 'the send never left');
     expect(find.byType(SendPill), findsOneWidget);
@@ -428,7 +430,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'on my way');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(find.byType(SendPill), findsOneWidget);
     final pill = t.getRect(find.byType(SendPill));
@@ -468,7 +470,7 @@ void main() {
       await t.enterText(find.byType(TextField).last, 'Yo');
       await t.pump();
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.byIcon(Icons.arrow_upward));
+      await t.tap(findHand(Hand.send));
       await settle(t);
       final width = t.view.physicalSize.width / t.view.devicePixelRatio;
       final box = t.getRect(
@@ -877,7 +879,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'on my way');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(relay.sends, hasLength(1));
     // the relay is slow: the row is old enough for the outbox to take
@@ -976,7 +978,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'on my way');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     await t.pump(const Duration(seconds: 2));
     await settle(t);
@@ -1035,7 +1037,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, text);
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
   }
 
@@ -1204,7 +1206,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'are you there');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     // the network gone, one failed would say so: these are still going.
     // a text of theirs coming in draws the chat again
