@@ -551,6 +551,7 @@
   "chatSeesInRequests": "İsteklerinde görecek ve kabul edebilecek.",
   "chatWaitingForThemTo": "İsteğini kabul etmesi bekleniyor",
   "chatWaitsToSend": "Gönderilmeyi bekliyor",
+  "chatSendsWhenAccepted": "Kabul edince gönderilir",
   "chatTheyMayNotKnow": "Kabul ettiğini bilmiyor olabilir",
   "chatYouBlockedThisContact": "Bu kişiyi engelledin",
   "chatSupporter": "Destekçi",

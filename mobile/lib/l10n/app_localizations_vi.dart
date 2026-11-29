@@ -1589,6 +1589,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatWaitsToSend => 'Đang chờ gửi';
 
   @override
+  String get chatSendsWhenAccepted => 'Sẽ gửi khi họ chấp nhận';
+
+  @override
   String get chatTheyMayNotKnow => 'Có thể họ chưa biết bạn đã chấp nhận';
 
   @override

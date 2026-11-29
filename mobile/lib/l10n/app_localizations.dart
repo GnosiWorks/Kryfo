@@ -2764,6 +2764,12 @@ abstract class AppLocalizations {
   /// **'Waiting to send'**
   String get chatWaitsToSend;
 
+  /// screens/chat_screen.dart: under our message to someone added by their code or link, while it waits on this phone for them to accept (it goes the moment they do)
+  ///
+  /// In en, this message translates to:
+  /// **'Sends when they accept'**
+  String get chatSendsWhenAccepted;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:

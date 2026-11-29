@@ -1589,6 +1589,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatWaitsToSend => '보내기 대기 중';
 
   @override
+  String get chatSendsWhenAccepted => '상대가 수락하면 보내져요';
+
+  @override
   String get chatTheyMayNotKnow => '상대가 내가 수락한 걸 모를 수도 있어요';
 
   @override

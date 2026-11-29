@@ -1589,6 +1589,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatWaitsToSend => 'Menunggu dikirim';
 
   @override
+  String get chatSendsWhenAccepted => 'Terkirim saat dia menerima';
+
+  @override
   String get chatTheyMayNotKnow => 'Dia mungkin belum tahu kamu sudah menerima';
 
   @override

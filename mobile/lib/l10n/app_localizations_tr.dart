@@ -1605,6 +1605,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatWaitsToSend => 'Gönderilmeyi bekliyor';
 
   @override
+  String get chatSendsWhenAccepted => 'Kabul edince gönderilir';
+
+  @override
   String get chatTheyMayNotKnow => 'Kabul ettiğini bilmiyor olabilir';
 
   @override

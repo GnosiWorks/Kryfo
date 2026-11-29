@@ -2125,6 +2125,10 @@
   "@chatWaitsToSend": {
     "description": "screens/chat_screen.dart: screen reader label of the clock on a message of ours kept until it can go, for example to someone on an older Kryfo"
   },
+  "chatSendsWhenAccepted": "Sends when they accept",
+  "@chatSendsWhenAccepted": {
+    "description": "screens/chat_screen.dart: under our message to someone added by their code or link, while it waits on this phone for them to accept (it goes the moment they do)"
+  },
   "chatTheyMayNotKnow": "They may not know you accepted",
   "@chatTheyMayNotKnow": {
     "description": "screens/chat_screen.dart"

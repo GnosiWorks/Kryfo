@@ -1604,6 +1604,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatWaitsToSend => 'ለመላክ በመጠበቅ ላይ';
 
   @override
+  String get chatSendsWhenAccepted => 'ሲቀበሉ ይላካል';
+
+  @override
   String get chatTheyMayNotKnow => 'እንደተቀበሉ ላያውቁ ይችላሉ';
 
   @override

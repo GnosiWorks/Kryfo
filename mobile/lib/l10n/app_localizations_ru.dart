@@ -1634,6 +1634,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatWaitsToSend => 'Ждёт отправки';
 
   @override
+  String get chatSendsWhenAccepted => 'Отправится, когда тебя примут';
+
+  @override
   String get chatTheyMayNotKnow => 'Собеседник может не знать, что запрос принят';
 
   @override

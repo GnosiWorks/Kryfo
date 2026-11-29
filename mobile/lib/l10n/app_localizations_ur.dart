@@ -1604,6 +1604,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatWaitsToSend => 'بھیجنے کا انتظار';
 
   @override
+  String get chatSendsWhenAccepted => 'ان کے قبول کرتے ہی بھیجا جائے گا';
+
+  @override
   String get chatTheyMayNotKnow => 'شاید انہیں معلوم نہیں کہ آپ نے قبول کر لیا ہے';
 
   @override

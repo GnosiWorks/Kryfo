@@ -551,6 +551,7 @@
   "chatSeesInRequests": "对方会在请求里看到，并可以接受。",
   "chatWaitingForThemTo": "正在等待对方接受你的请求",
   "chatWaitsToSend": "等待发送",
+  "chatSendsWhenAccepted": "对方接受后发送",
   "chatTheyMayNotKnow": "对方可能还不知道你已接受",
   "chatYouBlockedThisContact": "你已屏蔽这位联系人",
   "chatSupporter": "支持者",

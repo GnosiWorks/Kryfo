@@ -438,6 +438,7 @@
   "chatSeesInRequests": "Ta osoba zobaczy ją w prośbach i może ją zaakceptować.",
   "chatWaitingForThemTo": "Oczekiwanie, aż ta osoba zaakceptuje twoją prośbę",
   "chatWaitsToSend": "Czeka na wysłanie",
+  "chatSendsWhenAccepted": "Wyśle się, gdy ta osoba zaakceptuje",
   "chatTheyMayNotKnow": "Ta osoba może nie wiedzieć, że ją zaakceptowano",
   "chatYouBlockedThisContact": "Zablokowano ten kontakt",
   "chatSupporter": "Wspierający",

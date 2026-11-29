@@ -1589,6 +1589,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatWaitsToSend => '送信待ち';
 
   @override
+  String get chatSendsWhenAccepted => '相手が承認すると送信されます';
+
+  @override
   String get chatTheyMayNotKnow => '承認したことが相手に伝わっていない可能性があります';
 
   @override

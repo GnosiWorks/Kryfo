@@ -438,6 +438,7 @@
   "chatSeesInRequests": "상대의 요청함에 표시되고, 거기서 수락할 수 있어요.",
   "chatWaitingForThemTo": "상대가 요청을 수락하기를 기다리는 중",
   "chatWaitsToSend": "보내기 대기 중",
+  "chatSendsWhenAccepted": "상대가 수락하면 보내져요",
   "chatTheyMayNotKnow": "상대가 내가 수락한 걸 모를 수도 있어요",
   "chatYouBlockedThisContact": "이 연락처를 차단했어요",
   "chatSupporter": "서포터",

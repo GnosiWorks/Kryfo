@@ -1589,6 +1589,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatWaitsToSend => '等待发送';
 
   @override
+  String get chatSendsWhenAccepted => '对方接受后发送';
+
+  @override
   String get chatTheyMayNotKnow => '对方可能还不知道你已接受';
 
   @override
@@ -14806,6 +14809,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatWaitsToSend => '等待傳送';
+
+  @override
+  String get chatSendsWhenAccepted => '對方接受後傳送';
 
   @override
   String get chatTheyMayNotKnow => '對方可能還不知道你已接受';

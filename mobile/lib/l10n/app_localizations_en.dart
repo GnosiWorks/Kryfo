@@ -1604,6 +1604,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatWaitsToSend => 'Waiting to send';
 
   @override
+  String get chatSendsWhenAccepted => 'Sends when they accept';
+
+  @override
   String get chatTheyMayNotKnow => 'They may not know you accepted';
 
   @override

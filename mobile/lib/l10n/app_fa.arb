@@ -551,6 +551,7 @@
   "chatSeesInRequests": "آن را در درخواست‌هایش می‌بیند و می‌تواند بپذیرد.",
   "chatWaitingForThemTo": "در انتظار اینکه درخواستتان را بپذیرد",
   "chatWaitsToSend": "در انتظار ارسال",
+  "chatSendsWhenAccepted": "وقتی بپذیرد فرستاده می‌شود",
   "chatTheyMayNotKnow": "شاید نداند که پذیرفته‌اید",
   "chatYouBlockedThisContact": "این مخاطب را مسدود کرده‌اید",
   "chatSupporter": "هوادار",

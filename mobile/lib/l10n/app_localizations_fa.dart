@@ -1604,6 +1604,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatWaitsToSend => 'در انتظار ارسال';
 
   @override
+  String get chatSendsWhenAccepted => 'وقتی بپذیرد فرستاده می‌شود';
+
+  @override
   String get chatTheyMayNotKnow => 'شاید نداند که پذیرفته‌اید';
 
   @override

@@ -438,6 +438,7 @@
   "chatSeesInRequests": "በጥያቄዎቻቸው ውስጥ ያዩታል፣ እዚያም መቀበል ይችላሉ።",
   "chatWaitingForThemTo": "ጥያቄዎን እንዲቀበሉ በመጠበቅ ላይ",
   "chatWaitsToSend": "ለመላክ በመጠበቅ ላይ",
+  "chatSendsWhenAccepted": "ሲቀበሉ ይላካል",
   "chatTheyMayNotKnow": "እንደተቀበሉ ላያውቁ ይችላሉ",
   "chatYouBlockedThisContact": "ይህን እውቂያ አግደዋል",
   "chatSupporter": "ደጋፊ",

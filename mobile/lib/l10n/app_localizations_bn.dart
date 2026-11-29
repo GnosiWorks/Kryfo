@@ -1604,6 +1604,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatWaitsToSend => 'পাঠানোর অপেক্ষায়';
 
   @override
+  String get chatSendsWhenAccepted => 'তাঁরা গ্রহণ করলে পাঠানো হবে';
+
+  @override
   String get chatTheyMayNotKnow => 'তাঁরা হয়তো জানেন না যে আপনি গ্রহণ করেছেন';
 
   @override

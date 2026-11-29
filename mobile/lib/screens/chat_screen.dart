@@ -708,6 +708,8 @@ Widget _outMark(
   required bool unconfirmed,
   required Color color,
   bool waits = false,
+  // parked for their answer to the hello: it sends when they accept
+  bool helloParked = false,
   bool word = true,
 }) => TickSwap(
   child: waits
@@ -716,7 +718,9 @@ Widget _outMark(
           key: const ValueKey('waits'),
           size: 10,
           color: color,
-          semanticLabel: l10n.chatWaitsToSend,
+          semanticLabel: helloParked
+              ? l10n.chatSendsWhenAccepted
+              : l10n.chatWaitsToSend,
         )
       : unconfirmed
       ? Icon(
@@ -3538,6 +3542,7 @@ class _ChatScreenState extends State<ChatScreen>
                             transcripts: _transcripts,
                             plainLinks: _plainLinks,
                             waitsAccept: _waitsAccept,
+                            helloWaits: _helloWait.waits,
                           ),
                         ),
                         builder: (_, t, child) => Transform.scale(
@@ -7189,6 +7194,7 @@ class _ChatScreenState extends State<ChatScreen>
           linkBySender: _linkPreview(m)?['by'] == 'sender',
           plainLinks: _plainLinks,
           waitsAccept: _waitsAccept,
+          helloWaits: _helloWait.waits,
           firstInGroup: firstInGroup,
           lastInGroup: lastInGroup,
           revealed: m.msgUid != null && m.msgUid == _revealedUid,
@@ -10379,6 +10385,8 @@ class _Bubble extends StatelessWidget {
   final bool plainLinks;
   // a request they have not accepted: no pill, one tick once it went
   final bool waitsAccept;
+  // added by a hello not answered yet: what is ours waits for it
+  final bool helloWaits;
   // a sticker row: the chat's budget, its place in it, and its flight
   final StickerBudget? stickers;
   final int stickerOrder;
@@ -10440,6 +10448,7 @@ class _Bubble extends StatelessWidget {
     this.linkBySender = false,
     this.plainLinks = false,
     this.waitsAccept = false,
+    this.helloWaits = false,
     this.firstInGroup = true,
     this.lastInGroup = true,
     this.unconfirmed = false,
@@ -10564,6 +10573,8 @@ class _Bubble extends StatelessWidget {
     // ours that cannot go yet, or went and is not with them after a while
     // (a session starting afresh, their phone away): never a bare clock,
     // the pill says what it waits for
+    // a request from a code or link add waits for their answer to the hello
+    final helloParked = parked && helloWaits;
     final waitsThem =
         isOut &&
         !pending &&
@@ -11396,6 +11407,8 @@ class _Bubble extends StatelessWidget {
                                                                     unconfirmed ||
                                                                     waitsAck,
                                                                 waits: parked,
+                                                                helloParked:
+                                                                    helloParked,
                                                                 color:
                                                                     metaColor,
                                                                 word: newestOut,
@@ -11638,6 +11651,9 @@ class _Bubble extends StatelessWidget {
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
                                   waiting: waitsThem,
+                                  waitingLabel: helloParked
+                                      ? l10n.chatSendsWhenAccepted
+                                      : null,
                                 ),
                               ],
                             ),

@@ -551,6 +551,7 @@
   "chatSeesInRequests": "Собеседник увидит его в запросах и сможет принять.",
   "chatWaitingForThemTo": "Ждём, когда собеседник примет твой запрос",
   "chatWaitsToSend": "Ждёт отправки",
+  "chatSendsWhenAccepted": "Отправится, когда тебя примут",
   "chatTheyMayNotKnow": "Собеседник может не знать, что запрос принят",
   "chatYouBlockedThisContact": "Этот контакт заблокирован",
   "chatSupporter": "Сторонник",

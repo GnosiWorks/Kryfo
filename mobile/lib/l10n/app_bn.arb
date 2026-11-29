@@ -438,6 +438,7 @@
   "chatSeesInRequests": "তাঁরা এটি তাঁদের অনুরোধে দেখবেন এবং গ্রহণ করতে পারবেন।",
   "chatWaitingForThemTo": "তাঁরা আপনার অনুরোধ গ্রহণ করার অপেক্ষায়",
   "chatWaitsToSend": "পাঠানোর অপেক্ষায়",
+  "chatSendsWhenAccepted": "তাঁরা গ্রহণ করলে পাঠানো হবে",
   "chatTheyMayNotKnow": "তাঁরা হয়তো জানেন না যে আপনি গ্রহণ করেছেন",
   "chatYouBlockedThisContact": "আপনি এই কন্টাক্ট ব্লক করেছেন",
   "chatSupporter": "সমর্থক",

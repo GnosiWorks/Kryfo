@@ -1634,6 +1634,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatWaitsToSend => 'Чекає на надсилання';
 
   @override
+  String get chatSendsWhenAccepted => 'Надішлеться, коли тебе приймуть';
+
+  @override
   String get chatTheyMayNotKnow => 'Співрозмовник може не знати, що запит прийнято';
 
   @override

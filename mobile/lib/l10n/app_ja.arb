@@ -438,6 +438,7 @@
   "chatSeesInRequests": "相手のリクエストに届き、そこで承認できます。",
   "chatWaitingForThemTo": "相手がリクエストを承認するのを待っています",
   "chatWaitsToSend": "送信待ち",
+  "chatSendsWhenAccepted": "相手が承認すると送信されます",
   "chatTheyMayNotKnow": "承認したことが相手に伝わっていない可能性があります",
   "chatYouBlockedThisContact": "この連絡先をブロックしています",
   "chatSupporter": "サポーター",

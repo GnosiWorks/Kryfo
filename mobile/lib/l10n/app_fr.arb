@@ -551,6 +551,7 @@
   "chatSeesInRequests": "La personne la verra dans ses demandes et pourra accepter.",
   "chatWaitingForThemTo": "En attente de l’acceptation de votre demande",
   "chatWaitsToSend": "En attente d’envoi",
+  "chatSendsWhenAccepted": "Partira quand la personne acceptera",
   "chatTheyMayNotKnow": "Cette personne ne sait peut-être pas que vous avez accepté",
   "chatYouBlockedThisContact": "Vous avez bloqué ce contact",
   "chatSupporter": "Soutien",

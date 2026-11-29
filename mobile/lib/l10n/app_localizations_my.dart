@@ -1589,6 +1589,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatWaitsToSend => 'ပို့ရန် စောင့်နေသည်';
 
   @override
+  String get chatSendsWhenAccepted => 'သူတို့ လက်ခံသည်နှင့် ပို့မည်';
+
+  @override
   String get chatTheyMayNotKnow => 'သင် လက်ခံပြီးကြောင်း သူတို့ မသိသေး ဖြစ်နိုင်သည်';
 
   @override

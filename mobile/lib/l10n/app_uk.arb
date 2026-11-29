@@ -551,6 +551,7 @@
   "chatSeesInRequests": "Співрозмовник побачить його в запитах і зможе прийняти.",
   "chatWaitingForThemTo": "Чекаємо, поки співрозмовник прийме твій запит",
   "chatWaitsToSend": "Чекає на надсилання",
+  "chatSendsWhenAccepted": "Надішлеться, коли тебе приймуть",
   "chatTheyMayNotKnow": "Співрозмовник може не знати, що запит прийнято",
   "chatYouBlockedThisContact": "Цей контакт заблоковано",
   "chatSupporter": "Прихильник",
