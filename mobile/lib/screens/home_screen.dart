@@ -76,6 +76,8 @@ import '../widgets/swap.dart';
 import '../drafts.dart' show draftsRevision;
 import '../home_drafts.dart';
 import '../widgets/typing_mark.dart';
+import '../widgets/empty_fokia.dart';
+import '../widgets/hand_icons.dart';
 import '../widgets/card_action.dart';
 import '../widgets/message_menu.dart' show MenuSheetRow;
 import '../widgets/confirm_sheet.dart';
@@ -1005,7 +1007,7 @@ class _AddScanButton extends StatelessWidget {
               width: 1.4,
             ),
           ),
-          child: Icon(Icons.add, size: 20, color: HaloColors.amber),
+          child: HandIcon(Hand.add, size: 20, color: HaloColors.amber),
         ),
       ),
     );
@@ -1030,11 +1032,7 @@ class _GearButton extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: HaloColors.line2, width: 1.4),
           ),
-          child: Icon(
-            Icons.settings_outlined,
-            size: 19,
-            color: HaloColors.text2,
-          ),
+          child: HandIcon(Hand.settings, size: 19, color: HaloColors.text2),
         ),
       ),
     );
@@ -1080,7 +1078,7 @@ class _HomeHead extends StatelessWidget {
         softWrap: false,
         style: HaloType.mono(
           size: 20,
-          color: HaloColors.amberText,
+          color: HaloColors.warm,
           weight: FontWeight.w700,
           letter: 0.02,
         ),
@@ -1119,7 +1117,7 @@ class _HomeHead extends StatelessWidget {
             style: HaloType.serif(
               size: 26,
               weight: FontWeight.w300,
-              color: HaloColors.amberText,
+              color: HaloColors.text,
               italic: true,
             ),
             textScaler: TextScaler.linear(
@@ -2455,32 +2453,7 @@ class _EmptyState extends StatefulWidget {
   State<_EmptyState> createState() => _EmptyStateState();
 }
 
-class _EmptyStateState extends State<_EmptyState>
-    with SingleTickerProviderStateMixin {
-  // the ring pulses twice as the page arrives, then stops: nothing
-  // on an empty home keeps moving while it waits
-  late final AnimationController _ring = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2600),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_ring.isAnimating || _ring.isCompleted) return;
-    if (motionStill(context)) {
-      _ring.value = 1;
-    } else {
-      _ring.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _ring.dispose();
-    super.dispose();
-  }
-
+class _EmptyStateState extends State<_EmptyState> {
   bool _sharing = false;
 
   // no share sheet on a desktop: the add page has the link to copy
@@ -2495,68 +2468,9 @@ class _EmptyStateState extends State<_EmptyState>
     }
   }
 
-  Widget _mark() {
-    const core = 56.0, room = 92.0;
-    return SizedBox.square(
-      dimension: room,
-      child: AnimatedBuilder(
-        animation: _ring,
-        builder: (_, _) {
-          final t = _ring.value;
-          // the face pops on the house spring over the first 300 ms
-          final pop = kHouseCurve.transform((t * 2600 / 300).clamp(0.0, 1.0));
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              for (var k = 0; k < 2; k++)
-                () {
-                  final p = (t * 2 - k).clamp(0.0, 1.0);
-                  final e = Curves.easeOut.transform(p);
-                  final d = core + (room - core) * e;
-                  return Container(
-                    width: d,
-                    height: d,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: HaloColors.amber.withValues(
-                        alpha: p <= 0 || p >= 1 ? 0 : 0.12 * (1 - p),
-                      ),
-                    ),
-                  );
-                }(),
-              Transform.scale(
-                scale: 0.85 + 0.15 * pop,
-                child: Container(
-                  width: core,
-                  height: core,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: HaloColors.amberSoft,
-                    border: Border.all(
-                      color: HaloColors.amber.withValues(alpha: 0.3),
-                      width: 0.5,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: HaloColors.amber.withValues(alpha: 0.16),
-                        blurRadius: 26,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    Icons.person_add_alt_1_outlined,
-                    color: HaloColors.amber,
-                    size: 26,
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
+  // fokia in the onion hood, still: nothing on an empty home moves while
+  // it waits
+  Widget _mark() => const EmptyFokia(23, box: 92);
 
   @override
   Widget build(BuildContext context) {

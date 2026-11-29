@@ -33,6 +33,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get atmosphereWaves => 'موج‌ها';
 
   @override
+  String get atmosphereDoodle => 'طرح‌ها';
+
+  @override
   String get atmosphereRain => 'باران';
 
   @override
@@ -1695,6 +1698,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'فقط شما دو نفر، با رمزگذاری سرتاسری.';
+
+  @override
+  String get chatSealLine => 'رمزگذاری سرتاسری';
 
   @override
   String get chatSayHiSoThey => 'سلام کنید تا شما را ببیند';

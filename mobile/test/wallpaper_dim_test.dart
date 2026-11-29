@@ -79,6 +79,7 @@ void main() {
     WidgetTester t, {
     bool light = false,
     bool photo = true,
+    bool chat = false,
   }) async {
     HaloColors.setLight(light);
     t.view.physicalSize = const Size(390, 844);
@@ -100,6 +101,9 @@ void main() {
                     allowPhoto: true,
                     hasPhoto: photo,
                     photo: photo ? sky : null,
+                    allowDefault: chat,
+                    followsDefault: chat,
+                    defaultAtmo: chat ? kDefaultWall.atmo : null,
                   );
                 },
                 child: const Text('open'),
@@ -201,6 +205,22 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/wallpaper_dim_$name.png'),
+      );
+    });
+
+    testWidgets('a chat following the doodle default, $name', (t) async {
+      await open(t, light: light, photo: false, chat: true);
+      final drawn = find.byWidgetPredicate(
+        (w) =>
+            w is CustomPaint &&
+            w.painter is PatternPainter &&
+            (w.painter! as PatternPainter).atmo == Atmo.doodle,
+      );
+      // the default's swatch and the doodle's own
+      expect(drawn, findsNWidgets(2));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/wallpaper_default_$name.png'),
       );
     });
   }

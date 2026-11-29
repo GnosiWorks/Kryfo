@@ -33,6 +33,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get atmosphereWaves => 'လှိုင်းများ';
 
   @override
+  String get atmosphereDoodle => 'ပုံလေးများ';
+
+  @override
   String get atmosphereRain => 'မိုး';
 
   @override
@@ -1679,6 +1682,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'သင်တို့နှစ်ဦးသာ၊ အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
+
+  @override
+  String get chatSealLine => 'အစမှအဆုံး ကုဒ်ဝှက်ထားသည်';
 
   @override
   String get chatSayHiSoThey => 'သူတို့ သင့်ကို မြင်ရန် နှုတ်ဆက်ပါ';

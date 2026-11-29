@@ -33,6 +33,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get atmosphereWaves => '波浪';
 
   @override
+  String get atmosphereDoodle => '涂鸦';
+
+  @override
   String get atmosphereRain => '雨';
 
   @override
@@ -1680,6 +1683,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => '只有你们两个人，端到端加密。';
+
+  @override
+  String get chatSealLine => '端到端加密';
 
   @override
   String get chatSayHiSoThey => '打个招呼，让对方看到你';
@@ -13288,6 +13294,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get atmosphereWaves => '波浪';
 
   @override
+  String get atmosphereDoodle => '塗鴉';
+
+  @override
   String get atmosphereRain => '雨';
 
   @override
@@ -14935,6 +14944,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatJustTheTwoOf => '只有你們兩個，端對端加密。';
+
+  @override
+  String get chatSealLine => '端對端加密';
 
   @override
   String get chatSayHiSoThey => '打聲招呼，讓對方看到你';

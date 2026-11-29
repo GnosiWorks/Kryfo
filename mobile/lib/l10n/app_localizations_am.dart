@@ -33,6 +33,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get atmosphereWaves => 'ማዕበሎች';
 
   @override
+  String get atmosphereDoodle => 'ስዕሎች';
+
+  @override
   String get atmosphereRain => 'ዝናብ';
 
   @override
@@ -1695,6 +1698,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'እርስዎ ሁለታችሁ ብቻ፣ ከጫፍ እስከ ጫፍ የተመሰጠረ።';
+
+  @override
+  String get chatSealLine => 'ከጫፍ እስከ ጫፍ የተመሰጠረ';
 
   @override
   String get chatSayHiSoThey => 'እንዲያዩዎት ሰላም ይበሉ';

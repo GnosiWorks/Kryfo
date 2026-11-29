@@ -33,6 +33,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get atmosphereWaves => 'Waves';
 
   @override
+  String get atmosphereDoodle => 'Doodle';
+
+  @override
   String get atmosphereRain => 'Rain';
 
   @override
@@ -1695,6 +1698,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'Just the two of you, end-to-end encrypted.';
+
+  @override
+  String get chatSealLine => 'End-to-end encrypted';
 
   @override
   String get chatSayHiSoThey => 'Say hi so they see you';

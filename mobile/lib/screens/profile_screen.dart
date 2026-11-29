@@ -196,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             id.isEmpty ? '...' : id,
                             style: HaloType.mono(
                               size: 16,
-                              color: HaloColors.amberText,
+                              color: HaloColors.warm,
                             ),
                           ),
                         ),
@@ -537,7 +537,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               child: Text(
                 id,
                 textAlign: TextAlign.center,
-                style: HaloType.mono(size: 16, color: HaloColors.amberText),
+                style: HaloType.mono(size: 16, color: HaloColors.warm),
               ),
             ),
             // the pill pops in on the house curve and out again
@@ -798,10 +798,11 @@ class _SupportCard extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: HaloType.sans(
-                  size: 14.5,
-                  weight: FontWeight.w600,
+                style: HaloType.serif(
+                  size: 16,
+                  weight: FontWeight.w500,
                   color: HaloColors.text,
+                  height: 1.25,
                 ),
               ),
             ),

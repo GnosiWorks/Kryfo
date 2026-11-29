@@ -31,12 +31,14 @@ import 'package:kryfo/screens/support_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/count_badge.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/kryfo_avatar.dart';
 import 'package:kryfo/widgets/motion.dart' show BreathDot;
 import 'package:kryfo/widgets/stagger_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 import 'mem_db.dart';
 
 const _s = 'slow-amber-fox';
@@ -702,7 +704,7 @@ void main() {
       await t.enterText(find.byType(TextField), 'on it');
       await t.pump();
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.byIcon(Icons.arrow_upward));
+      await t.tap(findHand(Hand.send));
       for (var i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 100));
       }

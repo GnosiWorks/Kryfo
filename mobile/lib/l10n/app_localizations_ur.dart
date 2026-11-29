@@ -33,6 +33,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get atmosphereWaves => 'لہریں';
 
   @override
+  String get atmosphereDoodle => 'خاکے';
+
+  @override
   String get atmosphereRain => 'بارش';
 
   @override
@@ -1695,6 +1698,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get chatJustTheTwoOf => 'صرف آپ دونوں، اینڈ ٹو اینڈ انکرپٹڈ۔';
+
+  @override
+  String get chatSealLine => 'اینڈ ٹو اینڈ انکرپٹڈ';
 
   @override
   String get chatSayHiSoThey => 'سلام کہیں تاکہ وہ آپ کو دیکھ سکیں';
