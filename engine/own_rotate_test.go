@@ -461,9 +461,11 @@ func TestRelaysNotOursWaitWhenTheStreamBudgetIsFull(t *testing.T) {
 	t.Cleanup(torLineReset)
 	transportMode.Store(modePrivate)
 	t.Cleanup(func() { transportMode.Store(modeFast) })
-	old := torStreams.Load()
+	old, oldO := torStreams.Load(), torStreamsOthers.Load()
 	torStreams.Store(streamOthersTotal())
-	t.Cleanup(func() { torStreams.Store(old) })
+	// and the others at their floor
+	torStreamsOthers.Store(torStreamOthersFloor)
+	t.Cleanup(func() { torStreams.Store(old); torStreamsOthers.Store(oldO) })
 	other := &paceTicket{rank: paceRest, url: "ws://pub.example", ok: make(chan struct{}), tor: true}
 	ours := &paceTicket{rank: paceRest, url: "ws://own.example", ok: make(chan struct{}), tor: true, own: true}
 	torLine.Lock()
@@ -499,7 +501,7 @@ func TestStreamsAreCountedUntilTheyClose(t *testing.T) {
 	}
 	for try := 0; ; try++ {
 		before := stable()
-		c1, c2 := countStream(nopConn{}, ""), countStream(nopConn{}, "")
+		c1, c2 := countStream(nopConn{}, "", false), countStream(nopConn{}, "", false)
 		up := torStreams.Load() - before
 		c1.Close()
 		c1.Close()
