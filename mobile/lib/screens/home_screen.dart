@@ -64,6 +64,7 @@ import '../main.dart' hide live;
 import '../tor_valve.dart' show ValveStage;
 import '../link_view.dart' show LinkKind;
 import '../widgets/motion.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/once_told.dart';
 import '../widgets/route_merged_card.dart';
 import '../widgets/halo_hero.dart';
@@ -3424,21 +3425,6 @@ class MentionBadge extends StatelessWidget {
   }
 }
 
-Widget _supporterPill() {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-    decoration: BoxDecoration(
-      color: HaloColors.amber.withValues(alpha: 0.18),
-      borderRadius: BorderRadius.circular(6),
-      border: Border.all(color: HaloColors.amber.withValues(alpha: 0.4)),
-    ),
-    child: Text(
-      l10n.homeSupporter,
-      style: HaloType.mono(size: 8, color: HaloColors.amberText),
-    ),
-  );
-}
-
 Widget _verifiedTick({required bool onAmber}) {
   final ring = onAmber ? HaloColors.amber : HaloColors.surface;
   final fill = onAmber ? HaloColors.onAmber : HaloColors.amber;
@@ -3956,10 +3942,7 @@ class _Row extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                if (c.supporterBadge != null) ...[
-                                  const SizedBox(width: 6),
-                                  _supporterPill(),
-                                ],
+                                BadgeBesideName(on: c.supporterBadge != null),
                                 HiddenMark(on: c.hidden),
                               ],
                             ),

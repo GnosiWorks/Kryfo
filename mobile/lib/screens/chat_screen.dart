@@ -86,6 +86,7 @@ import '../widgets/send_hold.dart';
 import '../widgets/send_sheet.dart';
 import '../widgets/plus_sheet.dart';
 import '../widgets/stroke_icon.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/file_viewer_parts.dart' show openWithAside;
 import '../widgets/file_actions.dart'
     show
@@ -9869,29 +9870,11 @@ class _ChatHead extends StatelessWidget {
                           color: HaloColors.amber,
                         ),
                       ],
-                      if (supporterBadge != null) ...[
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 5,
-                            vertical: 1,
-                          ),
-                          decoration: BoxDecoration(
-                            color: HaloColors.amber.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(5),
-                            border: Border.all(
-                              color: HaloColors.amber.withValues(alpha: 0.4),
-                            ),
-                          ),
-                          child: Text(
-                            l10n.chatSupporter,
-                            style: HaloType.mono(
-                              size: 7.5,
-                              color: HaloColors.amberText,
-                            ),
-                          ),
+                      if (supporterBadge != null)
+                        const Padding(
+                          padding: EdgeInsetsDirectional.only(start: 4),
+                          child: SupporterMark(),
                         ),
-                      ],
                     ],
                   ),
                   if (nickname != null)

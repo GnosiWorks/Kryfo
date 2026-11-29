@@ -82,7 +82,7 @@ void main() {
       await drain(t);
     });
 
-    testWidgets('a badge glows three times, then rests', (t) async {
+    testWidgets('a badge already on rests, no glow', (t) async {
       phone(t);
       SharedPreferences.setMockInitialValues({
         'supporter_tier': 'patron',
@@ -90,8 +90,8 @@ void main() {
       });
       await t.pumpWidget(framed(const ProfileScreen()));
       await t.pump(const Duration(seconds: 1));
-      expect(t.hasRunningAnimations, isTrue);
-      await t.pump(const Duration(seconds: 11));
+      // the page's own entrance may still settle; then nothing pulses
+      await t.pump(const Duration(seconds: 2));
       expect(t.hasRunningAnimations, isFalse);
       await t.pumpWidget(const SizedBox());
     });

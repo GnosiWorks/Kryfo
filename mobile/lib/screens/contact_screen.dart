@@ -12,8 +12,8 @@ import '../chat_shots.dart' show ChatShots, ShotsPacer;
 import '../contact_status.dart';
 import '../devchat/dev_key.dart' show isDevChat;
 import '../lock_state.dart' show lockState;
-import '../widgets/tier_mark.dart';
-import '../supporter.dart' show SupporterTier, tierLabel, tierOf;
+import '../widgets/supporter_mark.dart';
+import '../supporter.dart' show SupporterTier;
 import '../main.dart'
     show
         ownDeleteLine,
@@ -716,7 +716,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       child: badge != null
                           ? Padding(
                               padding: const EdgeInsets.only(top: 10),
-                              child: _Badge(tier: tierOf(badge)),
+                              child: const _Badge(),
                             )
                           : const SizedBox(width: double.infinity),
                     ),
@@ -1084,42 +1084,14 @@ class _CompareCard extends StatelessWidget {
 // the three facts about a person: a tick, a count, a duration. a card only
 // exists when there is something to say, and a zero is never drawn. the
 // vouch count is your own contacts who vouched, never a global number.
-// their supporter badge, the tier with its glyph. a tier from a newer app
-// reads as a plain supporter
+// their supporter badge. the word on the wire is not proved, so every
+// contact's badge shows as a supporter until a proof carries the tier
 class _Badge extends StatelessWidget {
-  final SupporterTier tier;
-  const _Badge({required this.tier});
+  const _Badge();
 
   @override
-  Widget build(BuildContext context) {
-    final known = tier != SupporterTier.none;
-    final label = known ? tierLabel(tier) : l10n.chatSupporter;
-    return Semantics(
-      label: label,
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: HaloColors.amber.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: HaloColors.amber.withValues(alpha: 0.4)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (known) ...[
-              TierMark(tier: tier, color: HaloColors.amberText, size: 11),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              label,
-              style: HaloType.mono(size: 11, color: HaloColors.amberText),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      SupporterChip(tier: SupporterTier.supporter, label: l10n.chatSupporter);
 }
 
 class _Stats extends StatelessWidget {

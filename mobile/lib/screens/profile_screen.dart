@@ -22,6 +22,7 @@ import '../profile_photo.dart' show photoAddOffered, photoBook;
 import '../widgets/face_view.dart';
 import '../widgets/photo_sheet.dart';
 import '../supporter.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/tier_mark.dart';
 import '../widgets/kryfo_avatar.dart';
 import 'settings_screen.dart';
@@ -54,13 +55,14 @@ class _ProfileScreenState extends State<ProfileScreen>
     with TickerProviderStateMixin {
   SupporterTier _tier = SupporterTier.none;
   bool _showSelf = false;
+  // turned on here: the badge by my name draws itself once
+  bool _drawPill = false;
   bool _share = false;
   // bumped on each copy, so its row shows a tick for a moment
   int _idCopies = 0;
   int _onionCopies = 0;
 
   late final AnimationController _intro;
-  late final AnimationController _pulse;
   final _entrance = Entrance();
 
   @override
@@ -69,11 +71,6 @@ class _ProfileScreenState extends State<ProfileScreen>
     _intro = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 700),
-    );
-    // the badge glows a few times when it is shown, then rests
-    _pulse = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1800),
     );
     _loadBadge();
     // whether this phone has a file it may hand out offline
@@ -94,7 +91,6 @@ class _ProfileScreenState extends State<ProfileScreen>
     badgeMoves.removeListener(_loadBadge);
     _entrance.dispose();
     _intro.dispose();
-    _pulse.dispose();
     super.dispose();
   }
 
@@ -108,14 +104,6 @@ class _ProfileScreenState extends State<ProfileScreen>
       _showSelf = self;
       _share = share;
     });
-    _glow();
-  }
-
-  void _glow() {
-    if (_tier == SupporterTier.none || !mounted) return;
-    if (MediaQuery.disableAnimationsOf(context)) return;
-    // three pulses out and back, ending where it started
-    _pulse.repeat(reverse: true, count: 6);
   }
 
   void _copy(String text, String what, {bool onion = false}) {
@@ -246,7 +234,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                               padding: const EdgeInsets.all(14),
                               child: Row(
                                 children: [
-                                  _badgePill(_tier, glow: true),
+                                  _badgePill(_tier),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
@@ -268,8 +256,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                               toggled: _showSelf,
                               onTap: () {
                                 final v = !_showSelf;
-                                setState(() => _showSelf = v);
-                                if (v) _glow();
+                                setState(() {
+                                  _showSelf = v;
+                                  if (v) _drawPill = true;
+                                });
                                 saveShowBadgeSelf(v, session.container);
                               },
                             ),
@@ -527,8 +517,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                 duration: MediaQuery.disableAnimationsOf(context)
                     ? Duration.zero
                     : kHouseTime,
+                // off: it fades out quickly
+                reverseDuration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 150),
                 switchInCurve: kHouseCurve,
-                switchOutCurve: Curves.easeInCubic,
+                switchOutCurve: Curves.easeIn,
                 transitionBuilder: (c, a) => FadeTransition(
                   opacity: a,
                   child: ScaleTransition(scale: a, child: c),
@@ -537,7 +531,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ? Padding(
                         key: const ValueKey('pill'),
                         padding: const EdgeInsetsDirectional.only(start: 8),
-                        child: _badgePill(_tier, glow: true),
+                        child: _badgePill(_tier, reveal: _drawPill),
                       )
                     : const SizedBox.shrink(key: ValueKey('none')),
               ),
@@ -548,48 +542,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  Widget _badgePill(SupporterTier t, {bool glow = false}) {
-    final pill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: HaloColors.amberSoft,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: HaloColors.amber.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TierMark(tier: t, color: HaloColors.amberText, size: 10),
-          const SizedBox(width: 4),
-          Text(
-            tierLabel(t),
-            style: HaloType.mono(size: 10, color: HaloColors.amberText),
-          ),
-        ],
-      ),
-    );
-    if (!glow) return pill;
-    return AnimatedBuilder(
-      animation: _pulse,
-      builder: (_, child) {
-        final g = 0.25 + (_pulse.value * 0.45);
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: HaloColors.amber.withValues(alpha: g * 0.5),
-                blurRadius: 8 + (_pulse.value * 8),
-                spreadRadius: -2,
-              ),
-            ],
-          ),
-          child: child,
-        );
-      },
-      child: pill,
-    );
-  }
+  Widget _badgePill(SupporterTier t, {bool reveal = false}) =>
+      SupporterChip(tier: t, label: tierLabel(t), reveal: reveal);
 }
 
 // one copyable line: the whole row takes the tap, tints while pressed and

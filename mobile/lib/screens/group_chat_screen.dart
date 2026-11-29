@@ -224,6 +224,7 @@ import '../widgets/halo_hero.dart';
 import '../widgets/new_poll_sheet.dart';
 import '../widgets/poll_card.dart';
 import '../widgets/stroke_icon.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/written_field.dart';
 import '../bidi_safe.dart';
 import '../container.dart' show HaloContainer;
@@ -7638,34 +7639,12 @@ class _GroupBubble extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            if (senderBadge != null) ...[
-                              const SizedBox(width: 5),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 4,
-                                  vertical: 1,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: HaloColors.amber.withValues(
-                                    alpha: 0.18,
-                                  ),
-                                  borderRadius: BorderRadius.circular(5),
-                                  border: Border.all(
-                                    color: HaloColors.amber.withValues(
-                                      alpha: 0.4,
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  l10n.groupChatSupporter,
-                                  maxLines: 1,
-                                  style: HaloType.mono(
-                                    size: 9,
-                                    color: HaloColors.amberText,
-                                  ),
-                                ),
+                            if (senderBadge != null)
+                              const Padding(
+                                padding: EdgeInsetsDirectional.only(start: 4),
+                                // sized to this smaller name line
+                                child: SupporterMark(size: 13),
                               ),
-                            ],
                           ],
                         ),
                       ),
