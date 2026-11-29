@@ -3,10 +3,10 @@
 // the backups after a |
 
 /// private on our two servers alone, the public relays only while our first
-/// one is down. off unless a build says --dart-define=KRYFO_PRIVATE_OWN=1
+/// one is down. on unless a build says --dart-define=KRYFO_PRIVATE_OWN=0
 const bool kPrivateOwnRelays =
-    String.fromEnvironment('KRYFO_PRIVATE_OWN', defaultValue: '0') == '1' ||
-    String.fromEnvironment('KRYFO_PRIVATE_OWN', defaultValue: '0') == 'true';
+    String.fromEnvironment('KRYFO_PRIVATE_OWN', defaultValue: '1') != '0' &&
+    String.fromEnvironment('KRYFO_PRIVATE_OWN', defaultValue: '1') != 'false';
 
 const kFirstRelay = 'wss://relay.kryfo.app';
 const kSecondRelay = 'wss://relay2.kryfo.app';
