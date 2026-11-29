@@ -128,16 +128,18 @@ void main() {
     await t.pump(const Duration(seconds: 1));
   }
 
-  testWidgets('remove my @name: no 30 days said before the registry keeps '
+  testWidgets('remove my @name: the 30 days are said now the registry keeps '
       'them', (t) async {
     await handlePage(t);
     await t.tap(find.text(l10n.handleDeleteThisHandle));
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     expect(find.text(l10n.handleDeleteTitle('wrens')), findsOneWidget);
-    expect(kNameLockLive, isFalse);
-    expect(find.text(l10n.handleDeleteLine), findsOneWidget);
-    expect(find.textContaining('30'), findsNothing);
+    expect(kNameLockLive, isTrue);
+    expect(
+      find.text('${l10n.handleDeleteLine} ${l10n.handleRemoveLock('wrens')}'),
+      findsOneWidget,
+    );
     await t.pumpWidget(const SizedBox());
   });
 
