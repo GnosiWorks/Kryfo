@@ -2632,9 +2632,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupChatMessage => 'Wiadomość';
 
   @override
-  String get groupChatSupporter => 'Wspierający';
-
-  @override
   String get groupChatEdited => 'Edytowano';
 
   @override
@@ -3140,9 +3137,6 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Wspierający';
 
   @override
   String get homeUnmute => 'Wyłącz wyciszenie';

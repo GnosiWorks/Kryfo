@@ -2660,9 +2660,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupChatMessage => 'رسالة';
 
   @override
-  String get groupChatSupporter => 'داعم';
-
-  @override
   String get groupChatEdited => 'معدّلة';
 
   @override
@@ -3180,9 +3177,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'داعم';
 
   @override
   String get homeUnmute => 'إلغاء الكتم';

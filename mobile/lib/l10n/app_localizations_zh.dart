@@ -2556,9 +2556,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupChatMessage => '消息';
 
   @override
-  String get groupChatSupporter => '支持者';
-
-  @override
   String get groupChatEdited => '已编辑';
 
   @override
@@ -3037,9 +3034,6 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => '支持者';
 
   @override
   String get homeUnmute => '取消静音';
@@ -15811,9 +15805,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupChatMessage => '訊息';
 
   @override
-  String get groupChatSupporter => '支持者';
-
-  @override
   String get groupChatEdited => '已編輯';
 
   @override
@@ -16292,9 +16283,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => '支持者';
 
   @override
   String get homeUnmute => '取消靜音';

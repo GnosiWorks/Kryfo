@@ -2573,9 +2573,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatMessage => 'پیام';
 
   @override
-  String get groupChatSupporter => 'هوادار';
-
-  @override
   String get groupChatEdited => 'ویرایش‌شده';
 
   @override
@@ -3062,9 +3059,6 @@ class AppLocalizationsFa extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'هوادار';
 
   @override
   String get homeUnmute => 'باصدا کردن';

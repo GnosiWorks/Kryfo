@@ -2555,9 +2555,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get groupChatMessage => 'メッセージ';
 
   @override
-  String get groupChatSupporter => 'サポーター';
-
-  @override
   String get groupChatEdited => '編集済み';
 
   @override
@@ -3036,9 +3033,6 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'サポーター';
 
   @override
   String get homeUnmute => 'ミュート解除';

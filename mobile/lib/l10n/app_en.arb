@@ -3402,10 +3402,6 @@
   "@groupChatMessage": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatSupporter": "Supporter",
-  "@groupChatSupporter": {
-    "description": "screens/group_chat_screen.dart"
-  },
   "groupChatEdited": "Edited",
   "@groupChatEdited": {
     "description": "screens/group_chat_screen.dart"
@@ -4007,10 +4003,6 @@
         "format": "decimalPattern"
       }
     }
-  },
-  "homeSupporter": "Supporter",
-  "@homeSupporter": {
-    "description": "screens/home_screen.dart"
   },
   "homeUnmute": "Unmute",
   "@homeUnmute": {

@@ -2576,9 +2576,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get groupChatMessage => 'মেসেজ';
 
   @override
-  String get groupChatSupporter => 'সমর্থক';
-
-  @override
   String get groupChatEdited => 'এডিট করা';
 
   @override
@@ -3065,9 +3062,6 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'সমর্থক';
 
   @override
   String get homeUnmute => 'আনমিউট';

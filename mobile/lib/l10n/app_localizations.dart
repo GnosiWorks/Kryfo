@@ -4405,12 +4405,6 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Supporter'**
-  String get groupChatSupporter;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Edited'**
   String get groupChatEdited;
 
@@ -5133,12 +5127,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} member} other{{count} members}}'**
   String homeMembers(int count);
-
-  /// screens/home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Supporter'**
-  String get homeSupporter;
 
   /// screens/home_screen.dart
   ///

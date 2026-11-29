@@ -7645,10 +7645,16 @@ class _GroupBubble extends StatelessWidget {
                               ),
                             ),
                             if (senderBadge != null)
-                              const Padding(
-                                padding: EdgeInsetsDirectional.only(start: 4),
-                                // sized to this smaller name line
-                                child: SupporterMark(size: 14.3),
+                              Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: 4,
+                                ),
+                                // sized to this smaller name line; drawn a
+                                // tenth bigger without growing the line
+                                child: Transform.scale(
+                                  scale: 1.1,
+                                  child: const SupporterMark(size: 13),
+                                ),
                               ),
                           ],
                         ),

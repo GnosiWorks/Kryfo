@@ -2556,9 +2556,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupChatMessage => 'Tin nhắn';
 
   @override
-  String get groupChatSupporter => 'Người ủng hộ';
-
-  @override
   String get groupChatEdited => 'Đã sửa';
 
   @override
@@ -3037,9 +3034,6 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Người ủng hộ';
 
   @override
   String get homeUnmute => 'Bật tiếng';
