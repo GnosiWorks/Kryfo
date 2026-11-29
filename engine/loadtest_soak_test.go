@@ -181,6 +181,8 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		}
 	}
 	var worstStreams, worstEngine int64
+	// the worst minute's new circuits by where
+	var worstCircBy map[string]int
 	// streams open to the relay not ours: the most at a look, looks with any
 	var pubMost, pubLooks, allLooks int
 	worstCirc, circAll, minute := 0, 0, 0
@@ -321,6 +323,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		pe, _ := streamPeakTake()
 		worstStreams = max(worstStreams, int64(v.Peak))
 		worstEngine = max(worstEngine, pe)
+		if v.Circ > worstCirc {
+			worstCircBy = v.CircBy
+		}
 		worstCirc = max(worstCirc, v.Circ)
 		circAll += v.Circ
 		if minute%10 == 0 || minute == 1 {
@@ -402,6 +407,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	if s.pub {
 		s.note("4 soak: the relay not ours: streams open at most %d, open in %d of %d looks", pubMost, pubLooks, allLooks)
 	}
+	s.note("4 soak: the worst minute's new circuits by where: %v", worstCircBy)
 	// pass, as written in TORBP-064.md before the run
 	if s.pub && pubLooks*2 < allLooks {
 		s.fail("4 soak: the relay not ours had a stream in %d of %d looks: the budget kept it out", pubLooks, allLooks)
