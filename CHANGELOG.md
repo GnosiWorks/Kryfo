@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.6.3] - unreleased
+## [0.6.4] - unreleased
 
 ### Added
 - tap a photo you picked to see it full size before you send it.
@@ -14,6 +14,11 @@
 - a photo or file waiting for the connection says "Connecting…" instead of showing only a clock.
 - with many contacts, Private keeps a third fewer connections through Tor, and reconnects a dozen at a time when Tor has a hard spell. after a network change, Fast has every chat back sooner.
 - a first message to someone who has not added you yet is ready to send much sooner.
+
+## [0.6.3] - 2026-11-20
+
+### Fixed
+- Kryfo now ignores malformed messages instead of stopping.
 
 ## [0.6.2] - 2026-11-15
 
