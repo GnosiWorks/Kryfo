@@ -180,10 +180,34 @@ Future<String> _phoneSeal(
   ));
   final phone = d.phone;
   if (phone != null) return phone;
-  final cipher = await seal(framed, null);
+  // no burst: to a contact who reads device lists it says it reached none
+  // of their devices, so their phone passes it on
+  final cipher = await seal(
+    await _readsLists(peer) ? withNoneReached(framed) : framed,
+    null,
+  );
   // no burst carried my own copy: it goes alone, once the seal went
   if (d.owed) await _ownCopyAlone(ident, peer, framed);
   return cipher;
+}
+
+// whether [peer]'s row, where their chat lives, says they read device lists
+Future<bool> _readsLists(String peer) async {
+  final home = _devHomeDb(peer);
+  if (home == null) return false;
+  try {
+    final r = await (await home.open()).query(
+      'contacts',
+      columns: ['caps'],
+      where: 'halo_id = ?',
+      whereArgs: [peer],
+      limit: 1,
+    );
+    return r.isNotEmpty &&
+        capsOfText(r.first['caps'] as String?).contains(kCapDevices);
+  } catch (_) {
+    return false;
+  }
 }
 
 // my own copy of what the phone sealed without a burst (a contact with no

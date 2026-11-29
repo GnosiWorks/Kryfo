@@ -1230,7 +1230,9 @@ extension AppStateOwn on AppState {
         env.unsend == null) {
       return;
     }
-    final plain = withoutDeviceWords(wire);
+    // the devices of mine their burst reached, when they say
+    final reached = devicesReachedOf(wire);
+    final plain = withoutReached(withoutDeviceWords(wire));
     if (await live.isBlocked(sender)) return;
     // a request stays on the phone until it is accepted there, unless it
     // waits in the developer's inbox
@@ -1244,11 +1246,22 @@ extension AppStateOwn on AppState {
         ? (id: env.groupId!, group: true)
         : (id: sender, group: false);
     try {
-      if ((await own.others(identOfPeer(sender))).isEmpty) return;
+      final mine = await own.others(identOfPeer(sender));
+      if (mine.isEmpty) return;
       if (!await _ownChatShared(chat)) return;
-      // their computer fans out on the list it holds, which my phone cannot
-      // see: what it sent here always goes on, my devices drop a second one
-      if (!fromTheirDevice && await _reachesMyDevices(sender)) return;
+      if (reached != null) {
+        // they said: only what their burst left out goes on from here, and
+        // all of it while my list is on its way (an id may be a new one)
+        if (mine.every((p) => reached.contains(p.id)) &&
+            !await _myListOwedTo(sender)) {
+          return;
+        }
+      } else if (!fromTheirDevice && await _reachesMyDevices(sender)) {
+        // an older Kryfo's phone: the guess. their computer fans out on
+        // the list it holds, which my phone cannot see: what it sent here
+        // always goes on, my devices drop a second one
+        return;
+      }
       if (hold) {
         await _ownHold(chat, sender, plain);
         return;
@@ -1333,6 +1346,28 @@ extension AppStateOwn on AppState {
 
   // whether [sender] sends to my devices themselves: a contact of mine who
   // reads lists, on a post-quantum session, who holds my list now
+  // a list of mine naming a new device still on its way to [sender]
+  Future<bool> _myListOwedTo(String sender) async {
+    final db = await live.open();
+    final r = await db.query(
+      'contacts',
+      columns: ['ident', 'ikey'],
+      where: 'halo_id = ?',
+      whereArgs: [sender],
+      limit: 1,
+    );
+    final ikey = r.isEmpty ? null : r.first['ikey'] as String?;
+    if (ikey == null) return false;
+    final owed = await db.query(
+      'dev_pushes',
+      columns: ['kind'],
+      where: "ident = ? AND peer = ? AND kind = 'add'",
+      whereArgs: [r.first['ident'] as int? ?? kMainIdent, ikey],
+      limit: 1,
+    );
+    return owed.isNotEmpty;
+  }
+
   Future<bool> _reachesMyDevices(String sender) async {
     final db = await live.open();
     final r = await db.query(
@@ -1350,14 +1385,7 @@ extension AppStateOwn on AppState {
     }
     final ident = r.first['ident'] as int? ?? kMainIdent;
     // a list of mine on its way to them: they cannot reach a new device yet
-    final owed = await db.query(
-      'dev_pushes',
-      columns: ['kind'],
-      where: "ident = ? AND peer = ? AND kind = 'add'",
-      whereArgs: [ident, ikey],
-      limit: 1,
-    );
-    if (owed.isNotEmpty) return false;
+    if (await _myListOwedTo(sender)) return false;
     final pq = phonePqForTest;
     if (pq != null) return pq(sender);
     final info = await (await signalOfIdent(ident)).sessionInfo(sender);
