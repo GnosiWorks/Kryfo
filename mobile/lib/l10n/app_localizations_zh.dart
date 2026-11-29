@@ -3960,9 +3960,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairCodeUnreached => '联系不上中继。请稍后再试。';
 
   @override
-  String get fastRoomsWaitForTor => '聊天室和配对码始终通过 Tor，快速模式下也一样。Tor 一连上就能用。';
-
-  @override
   String get pairCodeFailed => '没有成功。请再试一次。';
 
   @override
@@ -11565,6 +11562,17 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get trayTimeSoonDirect => '不到一分钟';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '约 $n 分钟';
+  }
+
+  @override
+  String get torNeedsTrying => '需要 Tor 连接，正在尝试…';
+
+  @override
   String trayMost(String size) {
     return '每个文件最多 $size';
   }
@@ -17185,9 +17193,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pairCodeUnreached => '聯絡不上中繼。請稍後再試。';
-
-  @override
-  String get fastRoomsWaitForTor => '聊天室和配對碼始終透過 Tor，快速模式下也一樣。Tor 一連上就能用。';
 
   @override
   String get pairCodeFailed => '沒有成功。請再試一次。';
@@ -24672,6 +24677,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String trayTimeMinutes(String n) {
     return '經 Tor 約 $n 分鐘';
   }
+
+  @override
+  String get trayTimeSoonDirect => '不到一分鐘';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '約 $n 分鐘';
+  }
+
+  @override
+  String get torNeedsTrying => '需要 Tor 連線，正在嘗試…';
 
   @override
   String trayMost(String size) {

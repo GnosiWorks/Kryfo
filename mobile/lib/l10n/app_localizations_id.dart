@@ -3960,9 +3960,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get pairCodeUnreached => 'Tidak bisa menghubungi relay. Coba lagi sebentar lagi.';
 
   @override
-  String get fastRoomsWaitForTor => 'Ruang dan kode penautan selalu lewat Tor, juga di Cepat. Semuanya langsung jalan begitu Tor terhubung.';
-
-  @override
   String get pairCodeFailed => 'Tidak berhasil. Coba lagi.';
 
   @override
@@ -11563,6 +11560,17 @@ class AppLocalizationsId extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Sekitar $n menit lewat Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Kurang dari semenit';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Sekitar $n menit';
+  }
+
+  @override
+  String get torNeedsTrying => 'Perlu koneksi Tor, sedang mencoba…';
 
   @override
   String trayMost(String size) {

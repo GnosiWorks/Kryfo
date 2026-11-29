@@ -3959,9 +3959,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pairCodeUnreached => 'ရီလေးများသို့ မရောက်နိုင်ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get fastRoomsWaitForTor => 'အခန်းများနှင့် တွဲချိတ်ကုဒ်များသည် အမြန်တွင်ပင် Tor ဖြင့်သာ အမြဲသွားသည်။ Tor ချိတ်ဆက်သည်နှင့် အလုပ်လုပ်သည်။';
-
-  @override
   String get pairCodeFailed => 'မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။';
 
   @override
@@ -11574,6 +11571,17 @@ class AppLocalizationsMy extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor ဖြင့် $n မိနစ်ခန့်';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'တစ်မိနစ်အောက်';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '$n မိနစ်ခန့်';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor ချိတ်ဆက်မှု လိုအပ်သည်၊ ကြိုးစားနေသည်…';
 
   @override
   String trayMost(String size) {

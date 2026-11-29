@@ -5276,10 +5276,6 @@
   "@pairCodeUnreached": {
     "description": "widgets/pair_join.dart, widgets/pair_code_panel.dart: no relay answered the lookup or took the share, so nothing is known about the code"
   },
-  "fastRoomsWaitForTor": "Rooms and pairing codes always go through Tor, also on Fast. They work as soon as Tor connects.",
-  "@fastRoomsWaitForTor": {
-    "description": "widgets/pair_join.dart, screens/room_create_sheet.dart, screens/room_preview_sheet.dart, app/shell.dart (the Add someone sheet, whose field takes room links): on the Fast route (settingsFast) while Tor is not connected: burner rooms and pair codes always go through Tor, so they wait for it. adding a contact on Fast does not use Tor"
-  },
   "pairCodeFailed": "That didn't work. Try again.",
   "@pairCodeFailed": {
     "description": "widgets/pair_join.dart, widgets/pair_code_panel.dart: sharing or looking up a pairing code failed for another reason"
@@ -15860,6 +15856,23 @@
         "type": "String"
       }
     }
+  },
+  "trayTimeSoonDirect": "Under a minute",
+  "@trayTimeSoonDirect": {
+    "description": "sending sheet tray: guess of upload time, under a minute, on the Fast route (settingsFast), where uploads go straight to Kryfo's files server and not over Tor"
+  },
+  "trayTimeMinutesDirect": "About {n} min",
+  "@trayTimeMinutesDirect": {
+    "description": "sending sheet tray: honest guess of the upload time in whole minutes on the Fast route, where uploads go straight and not over Tor (n in the language's digits)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "torNeedsTrying": "Needs a Tor connection, trying…",
+  "@torNeedsTrying": {
+    "description": "widgets/tor_wait_line.dart, link_view.dart: on the Fast route (settingsFast), when something that always goes through Tor (hidden chats, burner rooms, pairing codes) was opened and Tor has not connected after about 25 seconds. calm, short; it keeps trying by itself"
   },
   "trayMost": "up to {size} per file",
   "@trayMost": {

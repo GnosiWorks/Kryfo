@@ -3991,9 +3991,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pairCodeUnreached => 'রিলেতে পৌঁছানো গেল না। একটু পরে আবার চেষ্টা করুন।';
 
   @override
-  String get fastRoomsWaitForTor => 'রুম আর পেয়ারিং কোড সবসময় Tor দিয়েই যায়, দ্রুত মোডেও। Tor যুক্ত হলেই এগুলো কাজ করে।';
-
-  @override
   String get pairCodeFailed => 'হলো না। আবার চেষ্টা করুন।';
 
   @override
@@ -11632,6 +11629,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor দিয়ে প্রায় $n মিনিট';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'এক মিনিটের কম';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'প্রায় $n মিনিট';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor সংযোগ দরকার, চেষ্টা চলছে…';
 
   @override
   String trayMost(String size) {

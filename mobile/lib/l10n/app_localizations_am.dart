@@ -3991,9 +3991,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pairCodeUnreached => 'አስተላላፊዎቹን መድረስ አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get fastRoomsWaitForTor => 'ክፍሎች እና የማጣመሪያ ኮዶች ሁልጊዜ በTor ያልፋሉ፣ በፈጣን ላይም ቢሆን። Tor እንደተገናኘ ይሠራሉ።';
-
-  @override
   String get pairCodeFailed => 'አልሠራም። እንደገና ይሞክሩ።';
 
   @override
@@ -11632,6 +11629,17 @@ class AppLocalizationsAm extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'በTor ወደ $n ደቂቃ ገደማ';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'ከአንድ ደቂቃ በታች';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'ወደ $n ደቂቃ ገደማ';
+  }
+
+  @override
+  String get torNeedsTrying => 'የTor ግንኙነት ያስፈልጋል፣ እየሞከረ ነው…';
 
   @override
   String trayMost(String size) {

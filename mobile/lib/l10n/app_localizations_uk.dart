@@ -4055,9 +4055,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pairCodeUnreached => 'Ретранслятори не відповіли. Спробуй трохи згодом.';
 
   @override
-  String get fastRoomsWaitForTor => 'Кімнати й коди з’єднання завжди йдуть через Tor, навіть на режимі «Швидкий». Вони запрацюють, щойно Tor підключиться.';
-
-  @override
   String get pairCodeFailed => 'Не вийшло. Спробуй ще раз.';
 
   @override
@@ -11770,6 +11767,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Близько $n хв через Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Менше хвилини';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Близько $n хв';
+  }
+
+  @override
+  String get torNeedsTrying => 'Потрібне з\'єднання з Tor, пробуємо…';
 
   @override
   String trayMost(String size) {

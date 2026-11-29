@@ -65,9 +65,13 @@ class LinkView {
     this.starting = false,
     this.fetching = false,
     this.serversDown = false,
+    this.torNeeded = false,
   });
 
   final LinkKind kind;
+
+  /// fast, in hidden chats that need tor, and tor did not come in its grace
+  final bool torNeeded;
 
   /// tor's own status, as the engine said it
   final TorStatus status;
@@ -105,8 +109,11 @@ class LinkView {
     LinkKind.ready =>
       fetching && !held ? l10n.appGettingNewMessages : l10n.appTorReady,
     // relay is the fast route now: our two servers
+    // fast is up, but what is open needs tor and it has not come
+    LinkKind.relay when torNeeded => l10n.torNeedsTrying,
     LinkKind.relay => l10n.modesFastConnected,
     LinkKind.relayDown => l10n.appServersNotAnswering,
+    LinkKind.fast when torNeeded => l10n.torNeedsTrying,
     LinkKind.fast => l10n.modesFastConnected,
   };
 
@@ -204,11 +211,20 @@ class LinkView {
       other.held == held &&
       other.starting == starting &&
       other.fetching == fetching &&
-      other.serversDown == serversDown;
+      other.serversDown == serversDown &&
+      other.torNeeded == torNeeded;
 
   @override
-  int get hashCode =>
-      Object.hash(kind, status, pct, held, starting, fetching, serversDown);
+  int get hashCode => Object.hash(
+    kind,
+    status,
+    pct,
+    held,
+    starting,
+    fetching,
+    serversDown,
+    torNeeded,
+  );
 
   @override
   String toString() =>
@@ -245,9 +261,11 @@ LinkView linkViewOf({
   bool caught = true,
   DateTime? bouncedAt,
   bool relaysDown = false,
+  bool torNeeded = false,
 }) {
   LinkView v(LinkKind k, {bool held = false, DateTime? at}) => LinkView(
     kind: k,
+    torNeeded: torNeeded,
     status: status,
     pct: pct,
     held: held,

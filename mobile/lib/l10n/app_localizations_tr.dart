@@ -3992,9 +3992,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pairCodeUnreached => 'Aktarıcılara ulaşılamadı. Birazdan yeniden dene.';
 
   @override
-  String get fastRoomsWaitForTor => 'Odalar ve eşleştirme kodları Hızlı’da da her zaman Tor’dan geçer. Tor bağlanır bağlanmaz çalışırlar.';
-
-  @override
   String get pairCodeFailed => 'Olmadı. Yeniden dene.';
 
   @override
@@ -11619,6 +11616,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor üzerinden yaklaşık $n dk';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Bir dakikadan az';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Yaklaşık $n dk';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor bağlantısı gerekiyor, deneniyor…';
 
   @override
   String trayMost(String size) {

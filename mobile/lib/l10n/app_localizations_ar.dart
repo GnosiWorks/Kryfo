@@ -4118,9 +4118,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pairCodeUnreached => 'تعذّر الوصول إلى المُرحِّلات. حاول مجددًا بعد قليل.';
 
   @override
-  String get fastRoomsWaitForTor => 'تمر الغرف ورموز الاقتران دائمًا عبر Tor، حتى على الوضع السريع. تعمل فور اتصال Tor.';
-
-  @override
   String get pairCodeFailed => 'لم ينجح ذلك. حاول مجددًا.';
 
   @override
@@ -11884,6 +11881,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'نحو $n دقيقة عبر Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'أقل من دقيقة';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'نحو $n دقيقة';
+  }
+
+  @override
+  String get torNeedsTrying => 'يحتاج إلى اتصال Tor، جارٍ المحاولة…';
 
   @override
   String trayMost(String size) {

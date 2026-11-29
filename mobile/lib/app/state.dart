@@ -376,6 +376,12 @@ class AppState extends ChangeNotifier {
   String _docsPath = '';
   // tor is down because this side took it down
   bool _torHeld = false;
+  // the first ask for tor off private (torWanted), and the one rebuild at
+  // the end of its grace
+  DateTime? _torAskedAt;
+  Timer? _torAskTimer;
+  // how long a feature that needs tor waits on fast before it says so
+  static const torAskGrace = Duration(seconds: 25);
   bool _checking = false;
   bool _inFront = false;
   Timer? _sleepTimer;

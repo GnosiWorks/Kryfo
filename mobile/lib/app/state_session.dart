@@ -692,6 +692,8 @@ extension AppStateSession on AppState {
     photoBook.put(book);
     _vaultFill = (at: 0, to: 0);
     lockState.inVault = true;
+    // hidden chats go through tor on every route: asked for as they open
+    torWanted();
     expiredRoomName = null;
     renewRootNavigator();
     sessionRev++;

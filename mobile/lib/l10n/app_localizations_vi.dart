@@ -3960,9 +3960,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairCodeUnreached => 'Không liên lạc được với các relay. Hãy thử lại sau giây lát.';
 
   @override
-  String get fastRoomsWaitForTor => 'Phòng và mã ghép nối luôn đi qua Tor, kể cả ở chế độ Nhanh. Chúng hoạt động ngay khi Tor kết nối.';
-
-  @override
   String get pairCodeFailed => 'Không thành công. Hãy thử lại.';
 
   @override
@@ -11563,6 +11560,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Khoảng $n phút qua Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Dưới một phút';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Khoảng $n phút';
+  }
+
+  @override
+  String get torNeedsTrying => 'Cần kết nối Tor, đang thử…';
 
   @override
   String trayMost(String size) {

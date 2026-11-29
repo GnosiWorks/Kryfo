@@ -3991,9 +3991,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pairCodeUnreached => 'ریلے تک رسائی نہیں ہوئی۔ تھوڑی دیر میں دوبارہ کوشش کریں۔';
 
   @override
-  String get fastRoomsWaitForTor => 'روم اور جوڑنے کے کوڈ ہمیشہ Tor سے جاتے ہیں، تیز موڈ میں بھی۔ Tor جڑتے ہی یہ کام کرتے ہیں۔';
-
-  @override
   String get pairCodeFailed => 'یہ نہیں ہوا۔ دوبارہ کوشش کریں۔';
 
   @override
@@ -11632,6 +11629,17 @@ class AppLocalizationsUr extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor سے تقریباً $n منٹ';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'ایک منٹ سے کم';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'تقریباً $n منٹ';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor کنکشن درکار ہے، کوشش جاری ہے…';
 
   @override
   String trayMost(String size) {
