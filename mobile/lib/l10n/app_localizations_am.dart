@@ -6633,6 +6633,54 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsPaused => 'ቆሟል';
 
   @override
+  String get settingsCoverFast => 'በፈጣን ሁነታ ቆሟል';
+
+  @override
+  String get settingsCoverAlwaysOn => 'ሁልጊዜ በርቷል ያስፈልጋል';
+
+  @override
+  String get settingsCoverSaver => 'ውሂብ ቆጣቢ ሲበራ ቆሟል';
+
+  @override
+  String get settingsCoverPush => 'ከፑሽ በኋላ ለጊዜው ቆሟል';
+
+  @override
+  String get settingsCoverOffline => 'ከመስመር ውጭ ስለሆነ ቆሟል';
+
+  @override
+  String get settingsCoverStarting => 'በመጀመር ላይ…';
+
+  @override
+  String get settingsCoverStartingLine => 'አገልጋዮቻችን እስኪዘጋጁ በመጠበቅ ላይ';
+
+  @override
+  String get coverInfoLabel => 'ስለ ቀላል የሽፋን ትራፊክ';
+
+  @override
+  String get coverInfoBody => 'Kryfo በጥቅም ላይ እያለ ትናንሽ ባዶ መልዕክቶችን ወደ ራስዎ የመልዕክት ሳጥን ይልካል፣ ስለዚህ እውነተኛ መልዕክቶችዎን መለየት ይከብዳል።';
+
+  @override
+  String get coverInfoRunsWhen => 'የሚሠራው፦';
+
+  @override
+  String get coverInfoPrivate => 'ግላዊ ሁነታ ሲበራ';
+
+  @override
+  String get coverInfoSaverOff => 'ውሂብ ቆጣቢ ሲጠፋ';
+
+  @override
+  String get coverInfoOpen => 'Kryfo ሲከፈት (ወይም በPC ላይ በትሬይ ውስጥ)';
+
+  @override
+  String get coverInfoGotIt => 'ገብቶኛል';
+
+  @override
+  String get coverInfoMet => 'አዎ';
+
+  @override
+  String get coverInfoNotMet => 'አሁን አይደለም';
+
+  @override
   String get settingsNotifications => 'ማሳወቂያዎች';
 
   @override

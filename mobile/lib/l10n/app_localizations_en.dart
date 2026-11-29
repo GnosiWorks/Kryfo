@@ -6630,6 +6630,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPaused => 'Paused';
 
   @override
+  String get settingsCoverFast => 'Paused in Fast mode';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Needs Always on';
+
+  @override
+  String get settingsCoverSaver => 'Paused while data saver is on';
+
+  @override
+  String get settingsCoverPush => 'Paused for a while after push';
+
+  @override
+  String get settingsCoverOffline => 'Paused while offline';
+
+  @override
+  String get settingsCoverStarting => 'Starting…';
+
+  @override
+  String get settingsCoverStartingLine => 'Waiting for our servers to be ready';
+
+  @override
+  String get coverInfoLabel => 'About light cover traffic';
+
+  @override
+  String get coverInfoBody => 'Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.';
+
+  @override
+  String get coverInfoRunsWhen => 'It runs when:';
+
+  @override
+  String get coverInfoPrivate => 'Private mode is on';
+
+  @override
+  String get coverInfoSaverOff => 'Data saver is off';
+
+  @override
+  String get coverInfoOpen => 'Kryfo is open (or in the tray on PC)';
+
+  @override
+  String get coverInfoGotIt => 'Got it';
+
+  @override
+  String get coverInfoMet => 'Yes';
+
+  @override
+  String get coverInfoNotMet => 'Not now';
+
+  @override
   String get settingsNotifications => 'Notifications';
 
   @override

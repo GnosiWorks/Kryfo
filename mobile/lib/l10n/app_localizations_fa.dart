@@ -6630,6 +6630,54 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsPaused => 'متوقف';
 
   @override
+  String get settingsCoverFast => 'متوقف در حالت سریع';
+
+  @override
+  String get settingsCoverAlwaysOn => 'نیاز به همیشه روشن';
+
+  @override
+  String get settingsCoverSaver => 'متوقف با صرفه‌جویی داده';
+
+  @override
+  String get settingsCoverPush => 'مدتی پس از پوش متوقف';
+
+  @override
+  String get settingsCoverOffline => 'متوقف در حالت آفلاین';
+
+  @override
+  String get settingsCoverStarting => 'در حال شروع…';
+
+  @override
+  String get settingsCoverStartingLine => 'در انتظار آماده شدن سرورهای ما';
+
+  @override
+  String get coverInfoLabel => 'دربارهٔ ترافیک پوششی سبک';
+
+  @override
+  String get coverInfoBody => 'هنگام استفاده از Kryfo پیام‌های پرکنندهٔ کوچک به صندوق ورودی خودتان می‌فرستد تا پیام‌های واقعی شما سخت‌تر تشخیص داده شوند.';
+
+  @override
+  String get coverInfoRunsWhen => 'وقتی اجرا می‌شود که:';
+
+  @override
+  String get coverInfoPrivate => 'حالت خصوصی روشن باشد';
+
+  @override
+  String get coverInfoSaverOff => 'صرفه‌جویی داده خاموش باشد';
+
+  @override
+  String get coverInfoOpen => 'Kryfo باز باشد (یا در سینی سیستم روی رایانه)';
+
+  @override
+  String get coverInfoGotIt => 'متوجه شدم';
+
+  @override
+  String get coverInfoMet => 'بله';
+
+  @override
+  String get coverInfoNotMet => 'فعلاً نه';
+
+  @override
   String get settingsNotifications => 'اعلان‌ها';
 
   @override

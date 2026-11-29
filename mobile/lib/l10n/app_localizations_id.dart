@@ -6592,6 +6592,54 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsPaused => 'Dijeda';
 
   @override
+  String get settingsCoverFast => 'Dijeda di mode cepat';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Perlu Selalu aktif';
+
+  @override
+  String get settingsCoverSaver => 'Dijeda saat Penghemat Data aktif';
+
+  @override
+  String get settingsCoverPush => 'Dijeda sebentar setelah push';
+
+  @override
+  String get settingsCoverOffline => 'Dijeda saat offline';
+
+  @override
+  String get settingsCoverStarting => 'Memulai…';
+
+  @override
+  String get settingsCoverStartingLine => 'Menunggu server kami siap';
+
+  @override
+  String get coverInfoLabel => 'Tentang lalu lintas samaran ringan';
+
+  @override
+  String get coverInfoBody => 'Mengirim pesan pengisi kecil ke kotak masuk Anda sendiri saat Kryfo digunakan, sehingga pesan asli Anda lebih sulit dikenali.';
+
+  @override
+  String get coverInfoRunsWhen => 'Berjalan saat:';
+
+  @override
+  String get coverInfoPrivate => 'Mode Privat aktif';
+
+  @override
+  String get coverInfoSaverOff => 'Penghemat Data nonaktif';
+
+  @override
+  String get coverInfoOpen => 'Kryfo terbuka (atau di baki sistem di PC)';
+
+  @override
+  String get coverInfoGotIt => 'Mengerti';
+
+  @override
+  String get coverInfoMet => 'Ya';
+
+  @override
+  String get coverInfoNotMet => 'Belum';
+
+  @override
   String get settingsNotifications => 'Notifikasi';
 
   @override

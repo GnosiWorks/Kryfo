@@ -6751,6 +6751,54 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsPaused => 'Wstrzymano';
 
   @override
+  String get settingsCoverFast => 'Wstrzymano w trybie szybkim';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Wymaga trybu Zawsze włączone';
+
+  @override
+  String get settingsCoverSaver => 'Wstrzymano przy oszczędzaniu danych';
+
+  @override
+  String get settingsCoverPush => 'Wstrzymano na jakiś czas po push';
+
+  @override
+  String get settingsCoverOffline => 'Wstrzymano bez sieci';
+
+  @override
+  String get settingsCoverStarting => 'Start…';
+
+  @override
+  String get settingsCoverStartingLine => 'Czekamy, aż nasze serwery będą gotowe';
+
+  @override
+  String get coverInfoLabel => 'O lekkim ruchu maskującym';
+
+  @override
+  String get coverInfoBody => 'Wysyła małe fikcyjne wiadomości do Twojej własnej skrzynki, gdy używasz Kryfo, dzięki czemu Twoje prawdziwe wiadomości trudniej wyłapać.';
+
+  @override
+  String get coverInfoRunsWhen => 'Działa, gdy:';
+
+  @override
+  String get coverInfoPrivate => 'Tryb Prywatny jest włączony';
+
+  @override
+  String get coverInfoSaverOff => 'Oszczędzanie danych jest wyłączone';
+
+  @override
+  String get coverInfoOpen => 'Kryfo jest otwarte (lub w zasobniku na PC)';
+
+  @override
+  String get coverInfoGotIt => 'Jasne';
+
+  @override
+  String get coverInfoMet => 'Tak';
+
+  @override
+  String get coverInfoNotMet => 'Nie teraz';
+
+  @override
   String get settingsNotifications => 'Powiadomienia';
 
   @override

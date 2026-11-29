@@ -6633,6 +6633,54 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsPaused => 'رکا ہوا';
 
   @override
+  String get settingsCoverFast => 'تیز موڈ میں رکا ہوا';
+
+  @override
+  String get settingsCoverAlwaysOn => 'ہمیشہ آن ضروری';
+
+  @override
+  String get settingsCoverSaver => 'ڈیٹا سیور آن ہونے پر رکا ہوا';
+
+  @override
+  String get settingsCoverPush => 'پُش کے بعد کچھ دیر رکا ہوا';
+
+  @override
+  String get settingsCoverOffline => 'آف لائن ہونے پر رکا ہوا';
+
+  @override
+  String get settingsCoverStarting => 'شروع…';
+
+  @override
+  String get settingsCoverStartingLine => 'ہمارے سرورز کے تیار ہونے کا انتظار';
+
+  @override
+  String get coverInfoLabel => 'ہلکی پردہ ٹریفک کے بارے میں';
+
+  @override
+  String get coverInfoBody => 'Kryfo استعمال کے دوران آپ کے اپنے ان باکس میں چھوٹے ڈمی پیغامات بھیجتا ہے، تاکہ آپ کے اصل پیغامات پہچاننا مشکل ہو۔';
+
+  @override
+  String get coverInfoRunsWhen => 'یہ تب چلتا ہے جب:';
+
+  @override
+  String get coverInfoPrivate => 'نجی موڈ آن ہو';
+
+  @override
+  String get coverInfoSaverOff => 'ڈیٹا سیور بند ہو';
+
+  @override
+  String get coverInfoOpen => 'Kryfo کھلا ہو (یا PC پر ٹرے میں)';
+
+  @override
+  String get coverInfoGotIt => 'سمجھ گئے';
+
+  @override
+  String get coverInfoMet => 'ہاں';
+
+  @override
+  String get coverInfoNotMet => 'ابھی نہیں';
+
+  @override
   String get settingsNotifications => 'اطلاعات';
 
   @override

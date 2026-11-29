@@ -6592,6 +6592,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPaused => '已暂停';
 
   @override
+  String get settingsCoverFast => '快速模式下已暂停';
+
+  @override
+  String get settingsCoverAlwaysOn => '需要始终在线';
+
+  @override
+  String get settingsCoverSaver => '流量节省开启时已暂停';
+
+  @override
+  String get settingsCoverPush => '推送后暂停一段时间';
+
+  @override
+  String get settingsCoverOffline => '离线时已暂停';
+
+  @override
+  String get settingsCoverStarting => '启动中…';
+
+  @override
+  String get settingsCoverStartingLine => '正在等待我们的服务器就绪';
+
+  @override
+  String get coverInfoLabel => '关于轻量掩护流量';
+
+  @override
+  String get coverInfoBody => '使用 Kryfo 时向你自己的收件箱发送少量占位消息，让你的真实消息更难被识别。';
+
+  @override
+  String get coverInfoRunsWhen => '运行条件：';
+
+  @override
+  String get coverInfoPrivate => '私密模式已开启';
+
+  @override
+  String get coverInfoSaverOff => '流量节省已关闭';
+
+  @override
+  String get coverInfoOpen => 'Kryfo 已打开（PC 上在托盘中也可以）';
+
+  @override
+  String get coverInfoGotIt => '知道了';
+
+  @override
+  String get coverInfoMet => '是';
+
+  @override
+  String get coverInfoNotMet => '暂未满足';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override
@@ -19851,6 +19899,54 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsPaused => '已暫停';
+
+  @override
+  String get settingsCoverFast => '快速模式下已暫停';
+
+  @override
+  String get settingsCoverAlwaysOn => '需要始終在線';
+
+  @override
+  String get settingsCoverSaver => '數據節省開啟時已暫停';
+
+  @override
+  String get settingsCoverPush => '推播後暫停一段時間';
+
+  @override
+  String get settingsCoverOffline => '離線時已暫停';
+
+  @override
+  String get settingsCoverStarting => '啟動中…';
+
+  @override
+  String get settingsCoverStartingLine => '正在等待我們的伺服器就緒';
+
+  @override
+  String get coverInfoLabel => '關於輕量掩護流量';
+
+  @override
+  String get coverInfoBody => '使用 Kryfo 時向你自己的收件匣傳送少量佔位訊息，讓你的真實訊息更難被辨識。';
+
+  @override
+  String get coverInfoRunsWhen => '執行條件：';
+
+  @override
+  String get coverInfoPrivate => '私密模式已開啟';
+
+  @override
+  String get coverInfoSaverOff => '數據節省已關閉';
+
+  @override
+  String get coverInfoOpen => 'Kryfo 已開啟（PC 上在系統匣中也可以）';
+
+  @override
+  String get coverInfoGotIt => '知道了';
+
+  @override
+  String get coverInfoMet => '是';
+
+  @override
+  String get coverInfoNotMet => '暫未符合';
 
   @override
   String get settingsNotifications => '通知';

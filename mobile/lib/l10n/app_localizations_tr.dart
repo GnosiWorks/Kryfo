@@ -6637,6 +6637,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPaused => 'Duraklatıldı';
 
   @override
+  String get settingsCoverFast => 'Hızlı modda duraklatıldı';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Hep açık gerekir';
+
+  @override
+  String get settingsCoverSaver => 'Veri Tasarrufu açıkken duraklatıldı';
+
+  @override
+  String get settingsCoverPush => 'Push sonrası bir süre duraklatıldı';
+
+  @override
+  String get settingsCoverOffline => 'Çevrimdışıyken duraklatıldı';
+
+  @override
+  String get settingsCoverStarting => 'Başlıyor…';
+
+  @override
+  String get settingsCoverStartingLine => 'Sunucularımızın hazır olması bekleniyor';
+
+  @override
+  String get coverInfoLabel => 'Hafif örtü trafiği hakkında';
+
+  @override
+  String get coverInfoBody => 'Kryfo kullanılırken kendi gelen kutunuza küçük dolgu mesajları gönderir, böylece gerçek mesajlarınızı fark etmek zorlaşır.';
+
+  @override
+  String get coverInfoRunsWhen => 'Şu durumlarda çalışır:';
+
+  @override
+  String get coverInfoPrivate => 'Özel mod açık';
+
+  @override
+  String get coverInfoSaverOff => 'Veri Tasarrufu kapalı';
+
+  @override
+  String get coverInfoOpen => 'Kryfo açık (veya PC’de sistem tepsisinde)';
+
+  @override
+  String get coverInfoGotIt => 'Anladım';
+
+  @override
+  String get coverInfoMet => 'Evet';
+
+  @override
+  String get coverInfoNotMet => 'Şu an değil';
+
+  @override
   String get settingsNotifications => 'Bildirimler';
 
   @override
