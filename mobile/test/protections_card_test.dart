@@ -10,9 +10,9 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show kRestorablePrefs;
 import 'package:kryfo/container.dart';
-import 'package:kryfo/cover_traffic.dart'
-    show CoverWhy, kCoverOnKey, loadCoverDecoyOn;
-import 'package:kryfo/widgets/cover_info_sheet.dart' show CoverInfo;
+import 'package:kryfo/cover_traffic.dart' show kCoverOnKey, loadCoverDecoyOn;
+import 'package:kryfo/widgets/cover_info_sheet.dart'
+    show CoverCondition, CoverInfo;
 import 'package:kryfo/delivery_mode.dart';
 import 'package:kryfo/main.dart'
     show
@@ -349,7 +349,8 @@ void main() {
           for (final (w, text) in [
             ('route', l10n.settingsCoverFast),
             ('knock', l10n.settingsCoverPush),
-            ('public', l10n.settingsCoverPublic),
+            // public relays: paused, with the row's own line
+            ('public', l10n.settingsCoverTrafficLine),
           ]) {
             engineCoverHeld = () => w;
             appState.notifyListeners();
@@ -409,7 +410,7 @@ void main() {
           expect(_cover(t), (
             true,
             l10n.settingsPaused,
-            l10n.settingsCoverPublic,
+            l10n.settingsCoverTrafficLine,
           ));
           expect(t.takeException(), isNull);
           await devClose(t);
@@ -480,8 +481,10 @@ void main() {
             final info = t.widget<CoverInfo>(find.byType(CoverInfo));
             expect(info.private, isFalse);
             expect(info.saverOff, isTrue);
-            expect(info.beyond, CoverWhy.push);
-            expect(find.text(l10n.settingsCoverPush), findsWidgets);
+            // the sheet is its three lines and nothing else: why it waits
+            // is the row's
+            expect(find.byType(CoverCondition), findsNWidgets(3));
+            expect(find.text(l10n.settingsCoverPush), findsNothing);
             expect(
               find.text('Kryfo is open (or in the tray on PC)'),
               findsOneWidget,

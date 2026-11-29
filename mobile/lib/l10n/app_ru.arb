@@ -1990,7 +1990,6 @@
   "settingsCoverSaver": "Пауза при экономии трафика",
   "settingsCoverPush": "Пауза на время после push",
   "settingsCoverOffline": "Пауза без сети",
-  "settingsCoverPublic": "Пауза на публичных ретрансляторах",
   "settingsCoverStarting": "Старт…",
   "settingsCoverStartingLine": "Ждём готовности наших серверов",
   "coverInfoLabel": "О лёгком маскирующем трафике",

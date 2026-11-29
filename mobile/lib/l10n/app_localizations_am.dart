@@ -6642,9 +6642,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsCoverOffline => 'ከመስመር ውጭ ስለሆነ ቆሟል';
 
   @override
-  String get settingsCoverPublic => 'በይፋዊ አስተላላፊዎች ላይ ቆሟል';
-
-  @override
   String get settingsCoverStarting => 'በመጀመር ላይ…';
 
   @override

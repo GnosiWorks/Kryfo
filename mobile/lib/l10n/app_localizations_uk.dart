@@ -6734,9 +6734,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsCoverOffline => 'Пауза без мережі';
 
   @override
-  String get settingsCoverPublic => 'Пауза на публічних ретрансляторах';
-
-  @override
   String get settingsCoverStarting => 'Запуск…';
 
   @override

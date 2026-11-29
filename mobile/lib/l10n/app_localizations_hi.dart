@@ -6639,9 +6639,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsCoverOffline => 'ऑफ़लाइन होने पर रुका हुआ';
 
   @override
-  String get settingsCoverPublic => 'सार्वजनिक रिले पर रुका हुआ';
-
-  @override
   String get settingsCoverStarting => 'शुरू…';
 
   @override

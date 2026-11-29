@@ -1877,7 +1877,6 @@
   "settingsCoverSaver": "데이터 절약 모드 중 일시 중지",
   "settingsCoverPush": "푸시 후 잠시 일시 중지",
   "settingsCoverOffline": "오프라인이라 일시 중지",
-  "settingsCoverPublic": "공개 릴레이 사용 중 일시 중지",
   "settingsCoverStarting": "시작 중…",
   "settingsCoverStartingLine": "서버가 준비되기를 기다리는 중",
   "coverInfoLabel": "가벼운 더미 트래픽 정보",

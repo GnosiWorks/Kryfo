@@ -6646,9 +6646,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsCoverOffline => 'Çevrimdışıyken duraklatıldı';
 
   @override
-  String get settingsCoverPublic => 'Herkese açık aktarıcılarda duraklatıldı';
-
-  @override
   String get settingsCoverStarting => 'Başlıyor…';
 
   @override

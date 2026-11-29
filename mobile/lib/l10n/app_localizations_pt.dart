@@ -6644,9 +6644,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsCoverOffline => 'Pausado sem conexão';
 
   @override
-  String get settingsCoverPublic => 'Pausado em retransmissores públicos';
-
-  @override
   String get settingsCoverStarting => 'Iniciando…';
 
   @override

@@ -1877,7 +1877,6 @@
   "settingsCoverSaver": "データセーバー中は一時停止",
   "settingsCoverPush": "プッシュ後しばらく一時停止",
   "settingsCoverOffline": "オフライン中は一時停止",
-  "settingsCoverPublic": "公開リレー使用中は一時停止",
   "settingsCoverStarting": "起動中…",
   "settingsCoverStartingLine": "サーバーの準備を待っています",
   "coverInfoLabel": "軽いカバートラフィックについて",

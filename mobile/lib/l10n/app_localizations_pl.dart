@@ -6760,9 +6760,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsCoverOffline => 'Wstrzymano bez sieci';
 
   @override
-  String get settingsCoverPublic => 'Wstrzymano na publicznych przekaźnikach';
-
-  @override
   String get settingsCoverStarting => 'Start…';
 
   @override

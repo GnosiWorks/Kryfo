@@ -2391,7 +2391,6 @@ void main() {
     expect(l.settingsCoverSaver, "Paused while data saver is on");
     expect(l.settingsCoverPush, "Paused for a while after push");
     expect(l.settingsCoverOffline, "Paused while offline");
-    expect(l.settingsCoverPublic, "Paused on public relays");
     expect(l.settingsCoverStarting, "Starting…");
     expect(l.settingsCoverStartingLine, "Waiting for our servers to be ready");
     expect(l.coverInfoLabel, "About light cover traffic");

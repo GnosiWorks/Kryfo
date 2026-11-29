@@ -6601,9 +6601,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsCoverOffline => 'Dijeda saat offline';
 
   @override
-  String get settingsCoverPublic => 'Dijeda di relay publik';
-
-  @override
   String get settingsCoverStarting => 'Memulai…';
 
   @override

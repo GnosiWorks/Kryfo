@@ -8933,10 +8933,6 @@
   "@settingsCoverOffline": {
     "description": "screens/settings_screen.dart: light cover traffic on, paused while the phone has no network"
   },
-  "settingsCoverPublic": "Paused on public relays",
-  "@settingsCoverPublic": {
-    "description": "screens/settings_screen.dart: light cover traffic on, paused while public relays carry messages (our servers down)"
-  },
   "settingsCoverStarting": "Starting…",
   "@settingsCoverStarting": {
     "description": "screens/settings_screen.dart: light cover traffic on, waiting for our servers to support it, or its first run"

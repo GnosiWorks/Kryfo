@@ -1990,7 +1990,6 @@
   "settingsCoverSaver": "Pausiert bei Datensparmodus",
   "settingsCoverPush": "Pausiert eine Weile nach Push",
   "settingsCoverOffline": "Pausiert, da offline",
-  "settingsCoverPublic": "Pausiert über öffentliche Relais",
   "settingsCoverStarting": "Startet…",
   "settingsCoverStartingLine": "Wartet, bis unsere Server bereit sind",
   "coverInfoLabel": "Über leichten Dummy-Verkehr",

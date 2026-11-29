@@ -6600,9 +6600,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCoverOffline => 'オフライン中は一時停止';
 
   @override
-  String get settingsCoverPublic => '公開リレー使用中は一時停止';
-
-  @override
   String get settingsCoverStarting => '起動中…';
 
   @override

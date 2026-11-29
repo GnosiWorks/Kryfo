@@ -6645,9 +6645,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsCoverOffline => 'En pausa sin conexión';
 
   @override
-  String get settingsCoverPublic => 'En pausa con repetidores públicos';
-
-  @override
   String get settingsCoverStarting => 'Iniciando…';
 
   @override

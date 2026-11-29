@@ -1990,7 +1990,6 @@
   "settingsCoverSaver": "Veri Tasarrufu açıkken duraklatıldı",
   "settingsCoverPush": "Push sonrası bir süre duraklatıldı",
   "settingsCoverOffline": "Çevrimdışıyken duraklatıldı",
-  "settingsCoverPublic": "Herkese açık aktarıcılarda duraklatıldı",
   "settingsCoverStarting": "Başlıyor…",
   "settingsCoverStartingLine": "Sunucularımızın hazır olması bekleniyor",
   "coverInfoLabel": "Hafif örtü trafiği hakkında",

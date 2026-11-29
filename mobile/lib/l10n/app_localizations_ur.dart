@@ -6642,9 +6642,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsCoverOffline => 'آف لائن ہونے پر رکا ہوا';
 
   @override
-  String get settingsCoverPublic => 'عوامی ریلے پر رکا ہوا';
-
-  @override
   String get settingsCoverStarting => 'شروع…';
 
   @override

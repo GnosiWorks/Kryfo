@@ -1877,7 +1877,6 @@
   "settingsCoverSaver": "Wstrzymano przy oszczędzaniu danych",
   "settingsCoverPush": "Wstrzymano na jakiś czas po push",
   "settingsCoverOffline": "Wstrzymano bez sieci",
-  "settingsCoverPublic": "Wstrzymano na publicznych przekaźnikach",
   "settingsCoverStarting": "Start…",
   "settingsCoverStartingLine": "Czekamy, aż nasze serwery będą gotowe",
   "coverInfoLabel": "O lekkim ruchu maskującym",

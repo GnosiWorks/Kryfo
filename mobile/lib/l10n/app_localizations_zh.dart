@@ -6601,9 +6601,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsCoverOffline => '离线时已暂停';
 
   @override
-  String get settingsCoverPublic => '使用公共中继时已暂停';
-
-  @override
   String get settingsCoverStarting => '启动中…';
 
   @override
@@ -19905,9 +19902,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsCoverOffline => '離線時已暫停';
-
-  @override
-  String get settingsCoverPublic => '使用公共中繼時已暫停';
 
   @override
   String get settingsCoverStarting => '啟動中…';

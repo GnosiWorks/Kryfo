@@ -6639,9 +6639,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsCoverOffline => 'متوقف در حالت آفلاین';
 
   @override
-  String get settingsCoverPublic => 'متوقف روی رله‌های عمومی';
-
-  @override
   String get settingsCoverStarting => 'در حال شروع…';
 
   @override

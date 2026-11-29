@@ -6600,9 +6600,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get settingsCoverOffline => 'အော့ဖ်လိုင်းဖြစ်၍ ခဏရပ်';
 
   @override
-  String get settingsCoverPublic => 'အများသုံး ရီလေးများတွင် ခဏရပ်';
-
-  @override
   String get settingsCoverStarting => 'စတင်…';
 
   @override

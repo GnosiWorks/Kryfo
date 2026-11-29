@@ -1990,7 +1990,6 @@
   "settingsCoverSaver": "流量节省开启时已暂停",
   "settingsCoverPush": "推送后暂停一段时间",
   "settingsCoverOffline": "离线时已暂停",
-  "settingsCoverPublic": "使用公共中继时已暂停",
   "settingsCoverStarting": "启动中…",
   "settingsCoverStartingLine": "正在等待我们的服务器就绪",
   "coverInfoLabel": "关于轻量掩护流量",

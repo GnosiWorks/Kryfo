@@ -6600,9 +6600,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsCoverOffline => '오프라인이라 일시 중지';
 
   @override
-  String get settingsCoverPublic => '공개 릴레이 사용 중 일시 중지';
-
-  @override
   String get settingsCoverStarting => '시작 중…';
 
   @override

@@ -11398,12 +11398,6 @@ abstract class AppLocalizations {
   /// **'Paused while offline'**
   String get settingsCoverOffline;
 
-  /// screens/settings_screen.dart: light cover traffic on, paused while public relays carry messages (our servers down)
-  ///
-  /// In en, this message translates to:
-  /// **'Paused on public relays'**
-  String get settingsCoverPublic;
-
   /// screens/settings_screen.dart: light cover traffic on, waiting for our servers to support it, or its first run
   ///
   /// In en, this message translates to:

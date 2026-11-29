@@ -1877,7 +1877,6 @@
   "settingsCoverSaver": "ডেটা সেভার চালু থাকায় থেমে আছে",
   "settingsCoverPush": "পুশের পর কিছুক্ষণ থেমে আছে",
   "settingsCoverOffline": "অফলাইন থাকায় থেমে আছে",
-  "settingsCoverPublic": "পাবলিক রিলেতে থেমে আছে",
   "settingsCoverStarting": "চালু হচ্ছে…",
   "settingsCoverStartingLine": "আমাদের সার্ভার প্রস্তুত হওয়ার অপেক্ষা",
   "coverInfoLabel": "হালকা আড়াল ট্রাফিক সম্পর্কে",

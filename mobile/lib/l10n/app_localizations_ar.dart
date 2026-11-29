@@ -6813,9 +6813,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsCoverOffline => 'متوقف مؤقتًا دون اتصال';
 
   @override
-  String get settingsCoverPublic => 'متوقف مؤقتًا على مُرحِّلات عامة';
-
-  @override
   String get settingsCoverStarting => 'جارٍ البدء…';
 
   @override

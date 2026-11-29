@@ -6737,9 +6737,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsCoverOffline => 'Пауза без сети';
 
   @override
-  String get settingsCoverPublic => 'Пауза на публичных ретрансляторах';
-
-  @override
   String get settingsCoverStarting => 'Старт…';
 
   @override

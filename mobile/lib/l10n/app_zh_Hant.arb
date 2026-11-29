@@ -1990,7 +1990,6 @@
   "settingsCoverSaver": "數據節省開啟時已暫停",
   "settingsCoverPush": "推播後暫停一段時間",
   "settingsCoverOffline": "離線時已暫停",
-  "settingsCoverPublic": "使用公共中繼時已暫停",
   "settingsCoverStarting": "啟動中…",
   "settingsCoverStartingLine": "正在等待我們的伺服器就緒",
   "coverInfoLabel": "關於輕量掩護流量",

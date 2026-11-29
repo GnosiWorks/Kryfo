@@ -6642,9 +6642,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsCoverOffline => 'অফলাইন থাকায় থেমে আছে';
 
   @override
-  String get settingsCoverPublic => 'পাবলিক রিলেতে থেমে আছে';
-
-  @override
   String get settingsCoverStarting => 'চালু হচ্ছে…';
 
   @override

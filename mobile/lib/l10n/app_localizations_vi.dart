@@ -6601,9 +6601,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCoverOffline => 'Tạm dừng khi ngoại tuyến';
 
   @override
-  String get settingsCoverPublic => 'Tạm dừng trên relay công cộng';
-
-  @override
   String get settingsCoverStarting => 'Khởi động…';
 
   @override

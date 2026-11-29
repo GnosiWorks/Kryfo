@@ -1990,7 +1990,6 @@
   "settingsCoverSaver": "En pause avec l’Économiseur de données",
   "settingsCoverPush": "En pause un moment après le push",
   "settingsCoverOffline": "En pause hors ligne",
-  "settingsCoverPublic": "En pause sur relais publics",
   "settingsCoverStarting": "Démarrage…",
   "settingsCoverStartingLine": "En attente de nos serveurs",
   "coverInfoLabel": "À propos du trafic de couverture léger",

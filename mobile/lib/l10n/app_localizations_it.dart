@@ -6646,9 +6646,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsCoverOffline => 'In pausa offline';
 
   @override
-  String get settingsCoverPublic => 'In pausa sui relay pubblici';
-
-  @override
   String get settingsCoverStarting => 'Avvio…';
 
   @override

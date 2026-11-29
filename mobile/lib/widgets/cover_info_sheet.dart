@@ -1,46 +1,35 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // light cover traffic's info: what it does and when it runs, each condition
-// marked as it stands now, and anything else holding it as one more line
+// marked as it stands now. why it waits otherwise is the row's own line
 import 'package:flutter/material.dart';
 
-import '../cover_traffic.dart' show CoverWhy;
 import '../l10n/l10n.dart';
 import '../lock_guard.dart' show lockGuard;
 import '../main.dart' show appState, AppStateDelivery, AppStateRoute;
-import '../screens/settings_screen.dart' show coverWhyText;
 import '../theme.dart';
 import 'confirm_sheet.dart' show ShutOnLock;
 import 'halo_buttons.dart';
 import 'halo_sheet.dart';
 import 'sheet_handle.dart';
 
-Future<void> showCoverInfoSheet(BuildContext context, {bool offline = false}) =>
-    showHaloSheet<void>(
-      context,
-      builder: (ctx) => ShutOnLock(
-        guard: lockGuard,
-        child: ListenableBuilder(
-          listenable: appState,
-          builder: (ctx, _) => CoverInfo(
-            private: appState.sendMode == 'private',
-            saverOff: !appState.coverSaver,
-            beyond: appState.coverWhyBeyond(offline: offline),
-          ),
-        ),
+Future<void> showCoverInfoSheet(BuildContext context) => showHaloSheet<void>(
+  context,
+  builder: (ctx) => ShutOnLock(
+    guard: lockGuard,
+    child: ListenableBuilder(
+      listenable: appState,
+      builder: (ctx, _) => CoverInfo(
+        private: appState.sendMode == 'private',
+        saverOff: !appState.coverSaver,
       ),
-    );
+    ),
+  ),
+);
 
 class CoverInfo extends StatelessWidget {
   final bool private;
   final bool saverOff;
-  // what else holds it, on when nothing
-  final CoverWhy beyond;
-  const CoverInfo({
-    super.key,
-    required this.private,
-    required this.saverOff,
-    required this.beyond,
-  });
+  const CoverInfo({super.key, required this.private, required this.saverOff});
 
   @override
   Widget build(BuildContext context) {
@@ -80,12 +69,6 @@ class CoverInfo extends StatelessWidget {
             CoverCondition(l10n.coverInfoPrivate, met: private),
             CoverCondition(l10n.coverInfoSaverOff, met: saverOff),
             CoverCondition(l10n.coverInfoOpen, met: true),
-            if (beyond != CoverWhy.on)
-              CoverCondition(
-                coverWhyText(beyond),
-                met: false,
-                key: const ValueKey('coverInfoBeyond'),
-              ),
             const SizedBox(height: 18),
             HaloPrimaryButton(
               label: l10n.coverInfoGotIt,

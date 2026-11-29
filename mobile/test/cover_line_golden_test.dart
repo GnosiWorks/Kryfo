@@ -181,11 +181,7 @@ void main() {
             alignment: Alignment.bottomCenter,
             child: Material(
               color: HaloColors.surface2,
-              child: const CoverInfo(
-                private: false,
-                saverOff: true,
-                beyond: CoverWhy.push,
-              ),
+              child: const CoverInfo(private: false, saverOff: true),
             ),
           ),
         ),

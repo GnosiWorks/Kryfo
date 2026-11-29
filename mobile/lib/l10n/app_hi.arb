@@ -1868,7 +1868,6 @@
   "settingsCoverSaver": "डेटा सेवर चालू होने पर रुका हुआ",
   "settingsCoverPush": "पुश के बाद कुछ समय रुका हुआ",
   "settingsCoverOffline": "ऑफ़लाइन होने पर रुका हुआ",
-  "settingsCoverPublic": "सार्वजनिक रिले पर रुका हुआ",
   "settingsCoverStarting": "शुरू…",
   "settingsCoverStartingLine": "हमारे सर्वर तैयार होने का इंतज़ार",
   "coverInfoLabel": "हल्के कवर ट्रैफ़िक के बारे में",

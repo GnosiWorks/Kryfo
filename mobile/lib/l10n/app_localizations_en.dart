@@ -6639,9 +6639,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCoverOffline => 'Paused while offline';
 
   @override
-  String get settingsCoverPublic => 'Paused on public relays';
-
-  @override
   String get settingsCoverStarting => 'Starting…';
 
   @override

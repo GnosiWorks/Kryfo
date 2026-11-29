@@ -450,9 +450,10 @@ String coverPill(CoverWhy? why) => switch (why) {
   _ => l10n.settingsPaused,
 };
 
-/// the line under the cover row's label: what it does, or why it waits
+/// the line under the cover row's label: what it does, or why it waits.
+/// public relays carry no reason line: the pill alone says paused
 String coverNote(CoverWhy? why) => switch (why) {
-  null || CoverWhy.on => l10n.settingsCoverTrafficLine,
+  null || CoverWhy.on || CoverWhy.public => l10n.settingsCoverTrafficLine,
   _ => coverWhyText(why),
 };
 
@@ -464,7 +465,7 @@ String coverWhyText(CoverWhy why) => switch (why) {
   CoverWhy.saver => l10n.settingsCoverSaver,
   CoverWhy.push => l10n.settingsCoverPush,
   CoverWhy.offline => l10n.settingsCoverOffline,
-  CoverWhy.public => l10n.settingsCoverPublic,
+  CoverWhy.public => l10n.settingsPaused,
   CoverWhy.starting => l10n.settingsCoverStartingLine,
   CoverWhy.held => l10n.settingsPaused,
 };
@@ -994,10 +995,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             coverPill(coverOn ? coverWhy : null),
                             note: coverNote(coverOn ? coverWhy : null),
                             noteRoom: l10n.settingsCoverTrafficLine,
-                            onInfo: () => showCoverInfoSheet(
-                              context,
-                              offline: link.kind == LinkKind.offline,
-                            ),
+                            onInfo: () => showCoverInfoSheet(context),
                             infoLabel: l10n.coverInfoLabel,
                             toggle: true,
                             key: const ValueKey('coverLine'),
