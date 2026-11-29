@@ -101,17 +101,15 @@ void main() {
   }
 
   group('asked where the feature is used', () {
-    test('rooms: made, joined, previewed and opened', () {
+    test('rooms: made, joined and opened', () {
       final rooms = File('lib/app/state_rooms.dart').readAsStringSync();
       expect(
         _body(rooms, 'Future<String> createRoom('),
         contains('torWanted()'),
       );
       expect(_body(rooms, 'Future<String> joinRoom('), contains('torWanted()'));
-      final preview = File(
-        'lib/screens/room_preview_sheet.dart',
-      ).readAsStringSync();
-      expect(_body(preview, 'void initState()'), contains('torWanted()'));
+      // a link only looked at asks nothing (room_preview_test): the join
+      // asks
       final chat = File(
         'lib/screens/group_chat_screen.dart',
       ).readAsStringSync();

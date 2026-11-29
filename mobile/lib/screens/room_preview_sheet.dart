@@ -20,7 +20,6 @@ import '../widgets/press_scale.dart';
 import '../widgets/room_countdown.dart';
 import '../widgets/sheet_handle.dart';
 import '../widgets/swap.dart';
-import '../main.dart' show appState, AppStateRoute;
 import '../widgets/tor_wait_line.dart';
 
 /// true only when they tapped join. a room that has closed has no join,
@@ -64,8 +63,6 @@ class _RoomPreviewState extends State<_RoomPreview> {
   @override
   void initState() {
     super.initState();
-    // a join goes through tor: asked for while the sheet is read
-    appState.torWanted();
     if (!_closed) {
       _end = Timer(_left, () {
         if (mounted) setState(() => _closed = true);
