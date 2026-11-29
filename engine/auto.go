@@ -1702,6 +1702,8 @@ func bridgeStatus() bridgeStatusView {
 	case why == "not_tor_mode":
 		phase, v.ErrorCode = why, why
 		method, source = "", ""
+		// a pass for fast's files never asks about the tor project there
+		v.AskConsent = false
 	case why == "no_internet":
 		phase, v.ErrorCode = why, why
 	// a portal tor gets through anyway is no portal to sign in to

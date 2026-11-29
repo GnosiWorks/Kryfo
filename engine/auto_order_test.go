@@ -211,6 +211,11 @@ func TestFastFindsTorAWayOnceAsked(t *testing.T) {
 	if st := bridgeStatus(); st.Phase != "not_tor_mode" || st.Method != "" {
 		t.Fatalf("fast shows a bridge: %+v", st)
 	}
+	// a blocked pass there raises no ask on fast
+	stSet(func() { autoSt.askConsent = true })
+	if st := bridgeStatus(); st.AskConsent {
+		t.Fatalf("fast asks about the tor project: %+v", st)
+	}
 	// and the loop starts one by itself
 	calls := runLoop(t, f, func(n int, why string) string {
 		stopLoop()
