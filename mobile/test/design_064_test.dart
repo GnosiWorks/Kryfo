@@ -125,7 +125,7 @@ void main() {
     });
 
     test('about 1.1 to 1 on the ground, dark and light', () {
-      expect(doodleInk(), const Color(0xFF1C1813));
+      expect(doodleInk(), const Color(0xFF1B1712));
       final dark = _ratio(doodleInk(), HaloColors.ink);
       expect(dark, inInclusiveRange(1.05, 1.2));
       HaloColors.setLight(true);

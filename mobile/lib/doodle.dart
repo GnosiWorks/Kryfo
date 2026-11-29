@@ -14,7 +14,7 @@ part 'doodle_tile.dart';
 // about 1.1 to 1 on the ground: there when you look for it
 Color doodleInk() => HaloColors.isLight
     ? Color.lerp(HaloColors.ink, HaloColors.surface3, 0.5)!
-    : const Color(0xFF1C1813);
+    : const Color(0xFF1B1712);
 
 final Map<int, ui.Picture> _tiles = {};
 
