@@ -29,6 +29,7 @@ import '../picked.dart';
 import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
+import '../accept_wait.dart' show acceptWaitLeft;
 import '../album.dart';
 import '../widgets/paced_edit_scroll.dart';
 import '../widgets/file_stack.dart';
@@ -1622,6 +1623,19 @@ class _ChatScreenState extends State<ChatScreen>
   // no card under it
   bool get _plainLinks =>
       !_isDev && (_requestPending || (!_accepted && _recvCount > 0));
+  // a request by link or code just accepted: their words are on their way
+  // for a minute at most, then the plain empty chat comes back
+  Timer? _comingEnds;
+  bool _wordsComing() {
+    final left = acceptWaitLeft(widget.peerHaloId);
+    if (left == null) return false;
+    _comingEnds ??= Timer(left, () {
+      _comingEnds = null;
+      if (mounted) setState(() {});
+    });
+    return true;
+  }
+
   // someone added here who knows nothing of it: nothing went to them and
   // nothing came (anything that came marks them engaged), so they hear of
   // this phone only with a first message
@@ -7350,6 +7364,7 @@ class _ChatScreenState extends State<ChatScreen>
 
   @override
   void dispose() {
+    _comingEnds?.cancel();
     _rowTicks.dispose();
     _reveal.dispose();
     formatCache.removeListener(_formatsIn);
@@ -8840,7 +8855,12 @@ class _ChatScreenState extends State<ChatScreen>
                                 (_messages.isEmpty && !(_barKnown && _hiKnown))
                             ? const SizedBox.shrink(key: ValueKey('wait'))
                             : _messages.isEmpty
-                            ? _sayHi
+                            ? _wordsComing()
+                                  ? const _EmptyConversation(
+                                      key: ValueKey('coming'),
+                                      coming: true,
+                                    )
+                                  : _sayHi
                                   // holds the room the card sits over
                                   ? const SizedBox.expand(key: ValueKey('hi'))
                                   : const _EmptyConversation(
@@ -12109,7 +12129,9 @@ class _ReplyQuoteBar extends StatelessWidget {
 }
 
 class _EmptyConversation extends StatelessWidget {
-  const _EmptyConversation({super.key});
+  const _EmptyConversation({super.key, this.coming = false});
+  // their first words are on the way, after an accept
+  final bool coming;
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -12156,7 +12178,7 @@ class _EmptyConversation extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                l10n.chatSayHi,
+                coming ? l10n.chatTheirWordsComing : l10n.chatSayHi,
                 textAlign: TextAlign.center,
                 style: HaloType.serif(
                   size: 24,

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import 'dart:async';
+import 'accept_wait.dart' show noteAcceptWait;
 import 'device_sessions.dart' show DeviceSessions, kOwnDevices;
 import 'devices/device_receive.dart';
 import 'devices/device_send.dart';
