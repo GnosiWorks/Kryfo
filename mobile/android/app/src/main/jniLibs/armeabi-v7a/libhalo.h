@@ -146,6 +146,7 @@ extern void HaloAgeCancel(void);
 extern char* HaloSuggestPassphrase(void);
 extern char* HaloSetBridgeMode(char* cMode, char* cJSON);
 extern char* HaloBridgeStatus(void);
+extern char* HaloWantTor(void);
 extern char* HaloBridgeRetry(void);
 extern char* HaloAutoMemory(void);
 extern char* HaloSetAutoMemory(char* cJSON);
