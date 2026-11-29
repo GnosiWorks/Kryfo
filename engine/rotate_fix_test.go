@@ -698,8 +698,7 @@ func TestVisitsGoOnOneAtATimePastTheRoom(t *testing.T) {
 	c.use(t)
 	us := joinUnits(4, func(i int) int64 { return 0 })
 	settleUnits(c)
-	ot := torStreams.Load()
-	t.Cleanup(func() { torStreams.Store(ot) })
+	holdStreams(t)
 	torStreams.Store(torStreamCap - torStreamVisitRoom)
 	rot.Lock()
 	for _, u := range us {
@@ -740,8 +739,7 @@ func TestAStallsEndDoesNotBeginSideAndMainTogether(t *testing.T) {
 	main := joinUnits(3, func(i int) int64 { return 0 })
 	side := rotJoin(laneHidden+":stall", "stall-side", 0, false)
 	settleUnits(c)
-	ot := torStreams.Load()
-	t.Cleanup(func() { torStreams.Store(ot) })
+	holdStreams(t)
 	// stalled: nothing goes
 	torStreams.Store(torStreamCap)
 	rot.Lock()
@@ -842,5 +840,85 @@ func TestARejoinKeepsItsDue(t *testing.T) {
 		if !got.Equal(due) {
 			t.Fatalf("a rejoin moved the next visit by %s", got.Sub(due))
 		}
+	}
+}
+
+// the stream counts set by hand for the test, the others' at 0, both back after
+func holdStreams(t *testing.T) {
+	t.Helper()
+	ot, oo := torStreams.Load(), torStreamsOthers.Load()
+	t.Cleanup(func() { torStreams.Store(ot); torStreamsOthers.Store(oo) })
+	torStreamsOthers.Store(0)
+}
+
+// relays not ours under their floor sit on top of the cap: with ours at 280
+// and the others at their floor the visits keep their full rate. past the
+// floor the others' streams count with ours
+func TestVisitsKeepTheirRateWithTheOthersFloorFilled(t *testing.T) {
+	setRotation(t, 0, 0, 0.75, 30*time.Second)
+	c := &rotClock{}
+	c.use(t)
+	us := joinUnits(4, func(i int) int64 { return 0 })
+	settleUnits(c)
+	holdStreams(t)
+	set := func(ours, others int64) {
+		torStreams.Store(ours + others)
+		torStreamsOthers.Store(others)
+	}
+	set(280, torStreamOthersFloor)
+	if !streamRoomForVisit() || !streamRoomForOneVisit() {
+		t.Fatal("the others' floor took the visits' room")
+	}
+	rot.Lock()
+	for _, u := range us {
+		u.due = c.now
+	}
+	u, _, _ := rotStepLocked(c.now)
+	if u == nil {
+		rot.Unlock()
+		t.Fatal("no visit with ours at 280 and the others at their floor")
+	}
+	u.inVisit = 1
+	v, _, _ := rotStepLocked(c.now)
+	rot.Unlock()
+	if v == nil {
+		t.Fatal("one visit at a time with ours at 280: the others' floor held the rest back")
+	}
+	// past the floor: 300 of ours and 12 of theirs fill the room
+	set(300, torStreamOthersFloor+12)
+	if streamRoomForVisit() || !streamRoomForOneVisit() {
+		t.Fatal("the others past their floor do not count against the visits' room")
+	}
+	set(300, torStreamOthersFloor+19)
+	if streamRoomForOneVisit() {
+		t.Fatal("a visit past the cap with the others past their floor")
+	}
+	// with none of theirs the cap is ours alone
+	set(torStreamCap-torStreamVisitRoom, 0)
+	if streamRoomForVisit() {
+		t.Fatal("a visit at full rate past the room")
+	}
+}
+
+// a side unit whose next visit passed while nobody listened on it is drawn
+// again over the next part of its round when it comes back: a rejoin a
+// person's act caused never begins a visit at that moment
+func TestARejoinPastItsDueIsDrawnAgain(t *testing.T) {
+	setRotation(t, 0, 0, 0.75, 30*time.Second)
+	setSide(t, 0, 16*time.Minute)
+	c := &rotClock{}
+	c.use(t)
+	u := rotJoin(laneHidden+":late", "late-side", 0, false)
+	settleUnits(c)
+	rot.Lock()
+	u.due = c.now.Add(-time.Minute)
+	rot.Unlock()
+	rotLeave(u, "late-side")
+	u = rotJoin(laneHidden+":late", "late-side", 0, false)
+	rot.Lock()
+	due := u.due
+	rot.Unlock()
+	if !due.After(c.now) || due.Sub(c.now) > 16*time.Minute*15/100 {
+		t.Fatalf("a rejoin past its due goes %s on, want within 15 %% of its round", due.Sub(c.now))
 	}
 }

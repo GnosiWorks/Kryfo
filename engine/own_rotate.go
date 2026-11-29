@@ -249,6 +249,10 @@ func rotJoin(lane, addr string, heard int64, fresh bool) *rotUnit {
 				u.due = p.due
 				if u.due.IsZero() {
 					u.due = rotNow().Add(time.Duration(mrand.Int64N(int64(rotRoundOfLocked(u)) + 1)))
+				} else if now := rotNow(); u.side && !u.due.After(now) {
+					// passed while away: drawn over the next part of its
+					// round, never at the rejoin a person's act caused
+					u.due = now.Add(time.Millisecond + time.Duration(mrand.Int64N(int64(rotSideRound*15/100)+1)))
 				}
 				if !rot.looping {
 					rot.looping = true

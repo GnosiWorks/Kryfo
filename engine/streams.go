@@ -84,14 +84,21 @@ func streamPeakTake() (peak, now int64) {
 	return torStreamsPeak.Swap(now), now
 }
 
+// the streams the visits' room is counted on: the others' under their floor
+// sit on top of the cap, so the public live set never holds visits back.
+// the total can pass the cap by the floor and one visit's two
+func streamsForVisits() int64 {
+	return torStreams.Load() - min(torStreamsOthers.Load(), torStreamOthersFloor)
+}
+
 // a rotated visit may begin
 func streamRoomForVisit() bool {
-	return torStreams.Load() < torStreamCap-torStreamVisitRoom
+	return streamsForVisits() < torStreamCap-torStreamVisitRoom
 }
 
 // one visit's two sockets still fit under the cap
 func streamRoomForOneVisit() bool {
-	return torStreams.Load() <= torStreamCap-2
+	return streamsForVisits() <= torStreamCap-2
 }
 
 // a relay not ours may take a place in the tor line: always within its
