@@ -28,6 +28,8 @@ extension AppStateRooms on AppState {
     bool message = false,
     // on a linked device: how each member's send went
     Map<String, _DeviceSend>? via,
+    // parked for one who has not added us back (_sendOneEnvelope)
+    void Function()? parked,
   }) async {
     if (everydayHeld) return false;
     final room = await _roomOf(groupId);
@@ -55,6 +57,7 @@ extension AppStateRooms on AppState {
         wrapped,
         member: true,
         message: message,
+        parked: parked,
       );
       if (ok) _ownGroupCopy(groupId, memberId, wrapped, reached: true);
       return ok;

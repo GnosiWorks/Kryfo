@@ -601,6 +601,18 @@ mixin _GroupOwedRows implements GroupOwedStore {
     });
   }
 
+  /// [id] is on the relay for one who has not added me back: next tried at
+  /// [at], or when they do
+  Future<void> parkGroupCtl(int id, int at) async {
+    final db = await open();
+    await db.update(
+      'group_ctl_out',
+      {'next_at': at},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
   Future<void> dropGroupCtl(int id) async {
     final db = await open();
     await db.delete('group_ctl_out', where: 'id = ?', whereArgs: [id]);

@@ -1052,6 +1052,8 @@ class AppState extends ChangeNotifier {
   // rooms whose creator said this phone's join found no seat, by the
   // container they are in, until it knocks again, is let in or leaves
   final Set<String> _roomsFull = {};
+  // the member list each group's admin texts last carried, and when
+  final Map<String, ({String sum, int at})> _rosterRode = {};
   static String _fullKey(HaloContainer c, String groupId) => '${c.id} $groupId';
 
   // how long a key taken out is still heard while messages it sent before
