@@ -38,6 +38,15 @@ Future<void> _contact(MemDb mem, String id, String caps) =>
       'caps_at': 1000,
     });
 
+// an engine that counts the asks for tor off the private route
+class _TorSpy implements HaloEngine {
+  int wants = 0;
+  @override
+  void wantTor() => wants++;
+  @override
+  dynamic noSuchMethod(Invocation i) => null;
+}
+
 class _Db extends DevTestDb {
   _Db(super.mem);
   @override
@@ -112,6 +121,9 @@ void main() {
   });
 
   group('the wait for the files service', () {
+    // no native engine here: the asks for tor go to a counter
+    setUp(() => useEngineForTest(_TorSpy()));
+
     test('off the private route a big file waits, then says tor', () async {
       appState.sendModeForTest = 'balanced';
       expect(appState.servicesReady, isFalse);
@@ -123,6 +135,22 @@ void main() {
       expect(t.elapsedMilliseconds, greaterThanOrEqualTo(900));
       expect(dropNeedsTor('error: drop tor'), isTrue);
     });
+
+    // a cold start on fast with automatic left tor off the network for
+    // good: the wait asks the engine for tor, private never does
+    for (final mode in ['balanced', 'private']) {
+      test('$mode: the wait asks for tor only off the private route', () async {
+        final spy = _TorSpy();
+        useEngineForTest(spy);
+        appState.sendModeForTest = mode;
+        expect(appState.servicesReady, isFalse);
+        expect(
+          await appState.filesLaneUp('w$mode', wait: const Duration(seconds: 1)),
+          isFalse,
+        );
+        expect(spy.wants, mode == 'private' ? 0 : 1);
+      });
+    }
 
     test('a stop on the bubble ends the wait at once', () async {
       appState.sendModeForTest = 'balanced';
