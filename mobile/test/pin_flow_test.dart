@@ -14,6 +14,7 @@ import 'package:kryfo/screens/pins_screen.dart';
 import 'package:kryfo/pass_rules.dart' show kPassMin;
 import 'package:kryfo/widgets/pass_pad.dart';
 import 'package:kryfo/widgets/pin_pad.dart';
+import 'package:kryfo/widgets/press_scale.dart';
 import 'package:kryfo/widgets/swap.dart';
 
 import 'pin_flow_fakes.dart';
@@ -243,6 +244,29 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text(l10n.flowVaultTitle), findsOneWidget);
       expect(find.text(l10n.flowVaultReplace), findsOneWidget);
+    });
+
+    testWidgets('the whole row opens it: icon, line and empty end', (t) async {
+      phone(t);
+      final lock = await makeLock(withVault);
+      Future<void> at(Offset Function(Rect row) spot) async {
+        await _pins(t, lock, FakeHost(lock: lock.state));
+        final line = find.text(l10n.pinsHiddenLine);
+        await t.ensureVisible(line);
+        await t.pumpAndSettle();
+        final row = t.getRect(
+          find.ancestor(of: line, matching: find.byType(PressScale)).first,
+        );
+        await t.tapAt(spot(row));
+        await t.pumpAndSettle();
+        expect(find.text(l10n.flowVaultTitle), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+      }
+
+      await at((r) => r.center);
+      await at((r) => Offset(r.left + 30, r.top + 30));
+      await at((r) => Offset(r.right - 8, r.bottom - 8));
+      await at((r) => t.getCenter(find.text(l10n.pinsHiddenLine)));
     });
 
     testWidgets('inside the vault it reads Set and offers change, more and '

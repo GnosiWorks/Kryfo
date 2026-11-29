@@ -328,6 +328,7 @@ class AppState extends ChangeNotifier {
         : secureStore.write(key: k, value: v),
     newer: (i, landed) => _newerInviteOfMine(i, landed),
     renew: (i) => _renewAfterRestore(i),
+    gone: () => setMyHandle(null),
   );
 
   // one switch at a time: two quick taps must not leave the engine in one
@@ -375,6 +376,12 @@ class AppState extends ChangeNotifier {
   String _docsPath = '';
   // tor is down because this side took it down
   bool _torHeld = false;
+  // the first ask for tor off private (torWanted), and the one rebuild at
+  // the end of its grace
+  DateTime? _torAskedAt;
+  Timer? _torAskTimer;
+  // how long a feature that needs tor waits on fast before it says so
+  static const torAskGrace = Duration(seconds: 25);
   bool _checking = false;
   bool _inFront = false;
   Timer? _sleepTimer;
@@ -554,6 +561,9 @@ class AppState extends ChangeNotifier {
 
   // the strangers whose @name hint this run asked the registry about
   final _requestLookups = RequestLookups();
+
+  // every read of someone's @name, one at a time and far apart
+  final _registryPace = RegistryPace();
 
   // one claim at a time: the registry takes one a second, so two never
   // share one
@@ -1051,6 +1061,8 @@ class AppState extends ChangeNotifier {
   // rooms whose creator said this phone's join found no seat, by the
   // container they are in, until it knocks again, is let in or leaves
   final Set<String> _roomsFull = {};
+  // the member list each group's admin texts last carried, and when
+  final Map<String, ({String sum, int at})> _rosterRode = {};
   static String _fullKey(HaloContainer c, String groupId) => '${c.id} $groupId';
 
   // how long a key taken out is still heard while messages it sent before

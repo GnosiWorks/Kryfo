@@ -781,7 +781,7 @@ class _Toast extends StatefulWidget {
 class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
   late final _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 280),
+    duration: const Duration(milliseconds: 240),
     reverseDuration: const Duration(milliseconds: 180),
   );
   Timer? _timer;
@@ -822,10 +822,10 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
         builder: (_, child) {
           final t = _c.value;
           if (still) return Opacity(opacity: t, child: child);
-          // in: a drop with a little overshoot. out: up and gone
+          // in: a short drop, eased out. out: up and gone
           final e = _leaving
               ? Curves.easeIn.transform(t)
-              : Curves.easeOutBack.transform(t);
+              : Curves.easeOutCubic.transform(t);
           return Opacity(
             opacity: t.clamp(0.0, 1.0),
             child: Transform.translate(

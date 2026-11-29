@@ -996,6 +996,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'La phrase secrète doit faire au moins 12 caractères';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Au moins $countString caractères';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Les phrases secrètes diffèrent';
 
   @override
@@ -1421,6 +1429,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatCouldNotReadThat => 'Impossible de lire ce fichier';
 
   @override
+  String get chatFileEmpty => 'Ce fichier est vide';
+
+  @override
   String get chatCouldNotCleanThat => 'Impossible de nettoyer cette vidéo';
 
   @override
@@ -1601,6 +1612,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatWaitsToSend => 'En attente d’envoi';
 
   @override
+  String get chatSendsWhenAccepted => 'Partira quand la personne acceptera';
+
+  @override
   String get chatTheyMayNotKnow => 'Cette personne ne sait peut-être pas que vous avez accepté';
 
   @override
@@ -1675,6 +1689,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Dites bonjour.';
+
+  @override
+  String get chatTheirWordsComing => 'Ses messages sont en route…';
 
   @override
   String get chatJustTheTwoOf => 'Juste vous deux, chiffré de bout en bout.';
@@ -2784,9 +2801,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Pseudo supprimé · la page n’existe plus';
-
-  @override
   String get handlePublicHandle => 'Pseudo public';
 
   @override
@@ -2811,21 +2825,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get handleLinkCopied => 'Lien copié';
 
   @override
-  String get handleDeleteThisHandle => 'Supprimer ce pseudo';
+  String get handleDeleteThisHandle => 'Retirer mon @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Supprimer @$handle ?';
+    return 'Retirer @$handle ?';
   }
 
   @override
-  String get handleDeleteLine => 'Votre page publique disparaît et n’importe qui peut prendre le nom. Vos discussions restent telles quelles.';
+  String get handleDeleteLine => 'Kryfo arrête de l’envoyer. Vos contacts verront le nom qu’ils vous ont donné, ou vos trois mots, dès que leur téléphone vérifie.';
 
   @override
-  String get handleDeleteYes => 'Supprimer le pseudo';
+  String get handleDeleteYes => 'Retirer mon @name';
 
   @override
-  String get handleDeleting => 'Suppression…';
+  String get handleDeleting => 'Retrait…';
 
   @override
   String get handleChecking => 'Vérification…';
@@ -3986,9 +4000,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pairCodeUnreached => 'Les relais n’ont pas répondu. Réessayez dans un instant.';
 
   @override
-  String get fastRoomsWaitForTor => 'Les salons et les codes d’appairage passent toujours par Tor, même sur Rapide. Ils marchent dès que Tor est connecté.';
-
-  @override
   String get pairCodeFailed => 'Ça n’a pas marché. Réessayez.';
 
   @override
@@ -4404,6 +4415,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'Acceptée';
+
+  @override
+  String get requestsDeclinedNotKept => 'Refusée. Ses nouveaux messages ne seront pas conservés.';
 
   @override
   String requestsBlock(Object id) {
@@ -7415,9 +7429,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get handleShowInSearch => 'Me montrer dans la recherche';
 
   @override
-  String get handleShowInSearchLine => 'N’importe qui peut trouver ce pseudo et vous écrire.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Affiché comme $name';
   }
@@ -7701,10 +7712,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flowVaultDigits => 'Donnez aussi six chiffres ou plus à votre code PIN, car quiconque regarde peut compter les points.';
 
   @override
-  String get flowVaultReplace => 'Ceci remplace toutes les discussions masquées que ce téléphone contient déjà.';
+  String get flowVaultReplace => 'Déjà configuré ? Ouvrez Kryfo avec votre code des discussions masquées et choisissez Masquer la discussion dans le menu d’une discussion. Ceci remplace toutes les discussions masquées que ce téléphone contient déjà.';
 
   @override
-  String get flowVaultReplaceDesk => 'Ceci remplace toutes les discussions masquées que cet ordinateur contient déjà.';
+  String get flowVaultReplaceDesk => 'Déjà configuré ? Ouvrez Kryfo avec votre code des discussions masquées et choisissez Masquer la discussion dans le menu d’une discussion. Ceci remplace toutes les discussions masquées que cet ordinateur contient déjà.';
 
   @override
   String get flowVaultChoose => 'Choisissez un code des discussions masquées';
@@ -7767,7 +7778,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flowVaultDone => 'Discussions masquées configurées';
 
   @override
-  String get flowVaultDoneLine => 'Tapez votre code des discussions masquées sur l’écran de verrouillage pour les voir. Passez à une autre app, et elles sont de nouveau hors de vue.';
+  String get flowVaultDoneLine => 'Tapez votre code des discussions masquées sur l’écran de verrouillage pour les voir. Passez à une autre app, et elles sont de nouveau hors de vue. Pour masquer une autre discussion plus tard, ouvrez Kryfo avec ce code et choisissez Masquer la discussion dans son menu.';
 
   @override
   String get flowVaultChanged => 'Code des discussions masquées changé';
@@ -7776,10 +7787,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flowVaultChangedLine => 'Vos discussions masquées s’ouvrent avec le nouveau. L’ancien n’ouvre plus rien.';
 
   @override
-  String get howVault => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN et votre empreinte sans elles. Configurer à nouveau les discussions masquées remplace celles que ce téléphone contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
+  String get howVault => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN et votre empreinte sans elles. Pour masquer d’autres discussions, ouvrez Kryfo avec ce code et choisissez Masquer la discussion. Configurer à nouveau les discussions masquées remplace celles que ce téléphone contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
 
   @override
-  String get howVaultDesk => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN sans elles. Configurer à nouveau les discussions masquées remplace celles que cet ordinateur contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
+  String get howVaultDesk => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN sans elles. Pour masquer d’autres discussions, ouvrez Kryfo avec ce code et choisissez Masquer la discussion. Configurer à nouveau les discussions masquées remplace celles que cet ordinateur contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
 
   @override
   String get chatHide => 'Masquer la discussion';
@@ -9413,6 +9424,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'Dans cette discussion, les fichiers peuvent faire jusqu’à $max tant que tout le monde n’a pas mis à jour Kryfo. Celui-ci est plus gros.';
+  }
+
+  @override
   String get fileDayLimit => 'Vous avez déjà envoyé beaucoup de gros fichiers aujourd’hui. Réessayez demain.';
 
   @override
@@ -10098,20 +10114,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Inviter un ami sur Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Un *@nom* public, si vous voulez.';
-
-  @override
-  String get onboardingNameLine => 'Un @nom public permet aux gens de vous trouver.\nPasser cette étape protège mieux votre vie privée.\nVous pourrez en ajouter un plus tard.';
-
-  @override
-  String get onboardingNameSkip => 'Passer pour l’instant →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Prendre @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Enfin, *invitez quelqu’un*.';
@@ -11693,6 +11695,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Environ $n min via Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Moins d\'une minute';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Environ $n min';
+  }
+
+  @override
+  String get torNeedsTrying => 'Nécessite une connexion Tor, tentative en cours…';
 
   @override
   String trayMost(String size) {
@@ -13339,4 +13352,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Le récupérer d\'abord · environ $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Obtenir un @name';
+
+  @override
+  String get nameOfferLine => 'Pour qu’on vous ajoute par votre nom';
+
+  @override
+  String get nameOfferYours => 'Votre @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Personne ne peut réserver @$handle pendant 30 jours.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle retiré';
+  }
+
+  @override
+  String get handleListOff => 'Désactivé : on peut toujours vous ajouter en tapant votre @name exact.';
+
+  @override
+  String get handleListOn => 'Activé : votre @name apparaît quand on en tape une partie dans la recherche.';
+
+  @override
+  String get handleTakeBack => 'Vous l’avez libéré récemment. Vous seul pouvez le reprendre.';
+
+  @override
+  String get contactWhoTheyAre => 'Qui c\'est';
+
+  @override
+  String get contactWordsAreTheirs => 'Ses trois mots. Le numéro de sécurité prouve que c\'est bien cette personne.';
 }

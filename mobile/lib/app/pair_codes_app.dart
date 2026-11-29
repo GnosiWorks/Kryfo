@@ -21,7 +21,11 @@ const kPairHoldFor = Duration(minutes: 30);
 /// use and waits, its join looks at the box on the decoy's own lane and
 /// says what a code with nothing there says, each round as long as a real
 /// one (kDecoyLooksUp)
-PairHooks pairHooks() => sessionQuiet ? _quietPairHooks() : _pairHooks();
+PairHooks pairHooks() {
+  // a pair code goes through tor on every route: asked for as it is used
+  appState.torWanted();
+  return sessionQuiet ? _quietPairHooks() : _pairHooks();
+}
 
 PairHooks _quietPairHooks() {
   var box = '';

@@ -329,7 +329,7 @@ void main() {
               ),
             );
             await settle(t);
-            t.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(3);
+            t.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(2);
             await settle(t);
             there(t, private(), 'private');
             await t.ensureVisible(fast());

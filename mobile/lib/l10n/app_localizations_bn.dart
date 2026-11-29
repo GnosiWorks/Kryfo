@@ -996,6 +996,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'পাসফ্রেজ কমপক্ষে 12 অক্ষরের হতে হবে';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'অন্তত $countString অক্ষর';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'পাসফ্রেজ দুটি মেলেনি';
 
   @override
@@ -1421,6 +1429,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatCouldNotReadThat => 'ফাইলটি পড়া গেল না';
 
   @override
+  String get chatFileEmpty => 'ফাইলটি খালি';
+
+  @override
   String get chatCouldNotCleanThat => 'ভিডিওটি পরিষ্কার করা গেল না';
 
   @override
@@ -1601,6 +1612,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatWaitsToSend => 'পাঠানোর অপেক্ষায়';
 
   @override
+  String get chatSendsWhenAccepted => 'তাঁরা গ্রহণ করলে পাঠানো হবে';
+
+  @override
   String get chatTheyMayNotKnow => 'তাঁরা হয়তো জানেন না যে আপনি গ্রহণ করেছেন';
 
   @override
@@ -1675,6 +1689,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chatSayHi => 'হ্যালো বলুন।';
+
+  @override
+  String get chatTheirWordsComing => 'তাঁদের মেসেজ আসছে…';
 
   @override
   String get chatJustTheTwoOf => 'শুধু আপনারা দুজন, এন্ড-টু-এন্ড এনক্রিপ্ট করা।';
@@ -2785,9 +2802,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'ইউজারনেম ডিলিট হয়েছে · পেজটি আর নেই';
-
-  @override
   String get handlePublicHandle => 'প্রকাশ্য ইউজারনেম';
 
   @override
@@ -2812,21 +2826,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get handleLinkCopied => 'লিংক কপি হয়েছে';
 
   @override
-  String get handleDeleteThisHandle => 'এই ইউজারনেম ডিলিট করুন';
+  String get handleDeleteThisHandle => 'আমার @name সরান';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handle ডিলিট করবেন?';
+    return '@$handle সরাবেন?';
   }
 
   @override
-  String get handleDeleteLine => 'আপনার প্রকাশ্য পেজ চলে যাবে এবং যে কেউ নামটি নিতে পারবে। আপনার আগের চ্যাটগুলো যেমন আছে তেমনই থাকবে।';
+  String get handleDeleteLine => 'Kryfo এটি পাঠানো বন্ধ করে। তাদের ফোন যাচাই করলে আপনার কন্টাক্টরা তাদের দেওয়া নাম বা আপনার তিনটি শব্দ দেখবে।';
 
   @override
-  String get handleDeleteYes => 'ইউজারনেম ডিলিট করুন';
+  String get handleDeleteYes => 'আমার @name সরান';
 
   @override
-  String get handleDeleting => 'ডিলিট হচ্ছে…';
+  String get handleDeleting => 'সরানো হচ্ছে…';
 
   @override
   String get handleChecking => 'দেখা হচ্ছে…';
@@ -3986,9 +4000,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pairCodeUnreached => 'রিলেতে পৌঁছানো গেল না। একটু পরে আবার চেষ্টা করুন।';
 
   @override
-  String get fastRoomsWaitForTor => 'রুম আর পেয়ারিং কোড সবসময় Tor দিয়েই যায়, দ্রুত মোডেও। Tor যুক্ত হলেই এগুলো কাজ করে।';
-
-  @override
   String get pairCodeFailed => 'হলো না। আবার চেষ্টা করুন।';
 
   @override
@@ -4404,6 +4415,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'গ্রহণ করা হয়েছে';
+
+  @override
+  String get requestsDeclinedNotKept => 'প্রত্যাখ্যান করা হয়েছে। তাদের নতুন বার্তা রাখা হবে না।';
 
   @override
   String requestsBlock(Object id) {
@@ -7413,9 +7427,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get handleShowInSearch => 'সার্চে আমাকে দেখান';
 
   @override
-  String get handleShowInSearchLine => 'যে কেউ এই ইউজারনেম খুঁজে পেয়ে আপনাকে মেসেজ করতে পারবে।';
-
-  @override
   String handleShownAs(Object name) {
     return '$name হিসেবে দেখানো হচ্ছে';
   }
@@ -7699,10 +7710,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get flowVaultDigits => 'আপনার PIN-ও ছয় বা তার বেশি অঙ্কের দিন, কারণ যে দেখছে সে বিন্দুগুলো গুনতে পারে।';
 
   @override
-  String get flowVaultReplace => 'এই ফোনে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
+  String get flowVaultReplace => 'আগেই সেট করেছেন? লুকানো চ্যাটের PIN দিয়ে Kryfo খুলুন এবং যেকোনো চ্যাটের মেনুতে চ্যাট লুকান বেছে নিন। এই ফোনে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
 
   @override
-  String get flowVaultReplaceDesk => 'এই কম্পিউটারে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
+  String get flowVaultReplaceDesk => 'আগেই সেট করেছেন? লুকানো চ্যাটের PIN দিয়ে Kryfo খুলুন এবং যেকোনো চ্যাটের মেনুতে চ্যাট লুকান বেছে নিন। এই কম্পিউটারে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
 
   @override
   String get flowVaultChoose => 'লুকানো চ্যাটের PIN বেছে নিন';
@@ -7765,7 +7776,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get flowVaultDone => 'লুকানো চ্যাট সেট হয়েছে';
 
   @override
-  String get flowVaultDoneLine => 'দেখতে লক স্ক্রিনে আপনার লুকানো চ্যাটের PIN দিন। অন্য অ্যাপে গেলে সেগুলো আবার চোখের আড়ালে চলে যায়।';
+  String get flowVaultDoneLine => 'দেখতে লক স্ক্রিনে আপনার লুকানো চ্যাটের PIN দিন। অন্য অ্যাপে গেলে সেগুলো আবার চোখের আড়ালে চলে যায়। পরে আরেকটি চ্যাট লুকাতে সেই PIN দিয়ে Kryfo খুলুন এবং চ্যাটটির মেনুতে চ্যাট লুকান বেছে নিন।';
 
   @override
   String get flowVaultChanged => 'লুকানো চ্যাটের PIN বদলেছে';
@@ -7774,10 +7785,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get flowVaultChangedLine => 'আপনার লুকানো চ্যাট নতুনটি দিয়ে খোলে। পুরোনোটি এখন আর কিছুই খোলে না।';
 
   @override
-  String get howVault => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN আর আঙুলের ছাপ সেগুলো ছাড়া। আবার লুকানো চ্যাট সেট করলে এই ফোনে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
+  String get howVault => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN আর আঙুলের ছাপ সেগুলো ছাড়া। আরও চ্যাট লুকাতে সেটি দিয়ে Kryfo খুলুন এবং চ্যাট লুকান বেছে নিন। আবার লুকানো চ্যাট সেট করলে এই ফোনে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
 
   @override
-  String get howVaultDesk => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN সেগুলো ছাড়া। আবার লুকানো চ্যাট সেট করলে এই কম্পিউটারে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
+  String get howVaultDesk => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN সেগুলো ছাড়া। আরও চ্যাট লুকাতে সেটি দিয়ে Kryfo খুলুন এবং চ্যাট লুকান বেছে নিন। আবার লুকানো চ্যাট সেট করলে এই কম্পিউটারে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
 
   @override
   String get chatHide => 'চ্যাট লুকান';
@@ -9411,6 +9422,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'এই চ্যাটের সবাই Kryfo আপডেট না করা পর্যন্ত এখানে সর্বোচ্চ $max পর্যন্ত ফাইল যায়। এটি তার চেয়ে বড়।';
+  }
+
+  @override
   String get fileDayLimit => 'আজ আপনি অনেক বড় ফাইল পাঠিয়েছেন। কাল আবার চেষ্টা করুন।';
 
   @override
@@ -10096,20 +10112,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'বন্ধুকে Kryfo-তে আমন্ত্রণ জানান';
-
-  @override
-  String get onboardingNameHeadline => 'চাইলে একটি প্রকাশ্য *@name*।';
-
-  @override
-  String get onboardingNameLine => 'প্রকাশ্য @name থাকলে লোকে আপনাকে খুঁজে পায়।\nবাদ দিলে আপনি আরও ব্যক্তিগত থাকেন।\nপরে একটি যোগ করতে পারবেন।';
-
-  @override
-  String get onboardingNameSkip => 'আপাতত বাদ দিন →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handle নিন →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'এবার, *কাউকে আমন্ত্রণ জানান*।';
@@ -11692,6 +11694,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor দিয়ে প্রায় $n মিনিট';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'এক মিনিটের কম';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'প্রায় $n মিনিট';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor সংযোগ দরকার, চেষ্টা চলছে…';
 
   @override
   String trayMost(String size) {
@@ -13337,4 +13350,38 @@ class AppLocalizationsBn extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'আগে এটি নিন · প্রায় $size';
   }
+
+  @override
+  String get nameOfferTitle => 'একটি @name নিন';
+
+  @override
+  String get nameOfferLine => 'যাতে লোকে নাম দিয়ে আপনাকে যোগ করতে পারে';
+
+  @override
+  String get nameOfferYours => 'আপনার @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '৩০ দিন কেউ @$handle নিতে পারবে না।';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle সরানো হয়েছে';
+  }
+
+  @override
+  String get handleListOff => 'বন্ধ: আপনার পুরো @name লিখে লোকে এখনও আপনাকে যোগ করতে পারবে।';
+
+  @override
+  String get handleListOn => 'চালু: সার্চে কেউ এর অংশ লিখলে আপনার @name দেখা যাবে।';
+
+  @override
+  String get handleTakeBack => 'আপনি সম্প্রতি এটি ছেড়েছেন। শুধু আপনিই এটি ফিরিয়ে নিতে পারবেন।';
+
+  @override
+  String get contactWhoTheyAre => 'ইনি কে';
+
+  @override
+  String get contactWordsAreTheirs => 'এঁর তিনটি শব্দ। নিরাপত্তা নম্বর প্রমাণ করে যে ইনিই তিনি।';
 }

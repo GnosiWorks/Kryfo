@@ -140,9 +140,20 @@ extension AppStateRefresh on AppState {
   // not in the contacts list
   Future<Map<String, String>> _requestHandlesOf(Session s) async {
     try {
-      return await s.requestHandles();
+      return {...await _memberHandlesOf(s), ...await s.requestHandles()};
     } catch (e) {
       dlog('request names: not read (${e.runtimeType})');
+      return const {};
+    }
+  }
+
+  // the checked @names of group members who are no contact
+  // (state_names.dart)
+  Future<Map<String, String>> _memberHandlesOf(Session s) async {
+    try {
+      return await s.primary.memberHandles();
+    } catch (e) {
+      dlog('member names: not read (${e.runtimeType})');
       return const {};
     }
   }

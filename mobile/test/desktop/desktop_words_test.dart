@@ -1078,13 +1078,13 @@ void main() {
     expect(l.homeOnlyOnThisPhoneShown, 'Only on this computer');
     expect(
       l.homeScanTheirCodeSendShown,
-      'Send them a link, or type the @handle they gave you.',
+      'Send them a link, or type the @name they gave you.',
     );
     onDesktop = false;
     expect(l.homeOnlyOnThisPhoneShown, 'Only on this phone');
     expect(
       l.homeScanTheirCodeSendShown,
-      'Scan their code, send them a link, or type the @handle they gave you.',
+      'Scan their code, send them a link, or type the @name they gave you.',
     );
   });
 

@@ -417,6 +417,18 @@ class _BackupScreenState extends State<BackupScreen> {
                 shown: _shown,
                 onToggle: () => setState(() => _shown = !_shown),
               ),
+              // the rule up front, not only after a try
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 4, 0),
+                child: Text(
+                  l10n.backupPassphraseAtLeast(kBackupMinPassphrase),
+                  style: HaloType.sans(
+                    size: 12,
+                    height: 1.35,
+                    color: HaloColors.text,
+                  ),
+                ),
+              ),
               const SizedBox(height: 12),
               SecretField(
                 label: l10n.backupConfirmPassphrase,

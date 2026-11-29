@@ -667,8 +667,8 @@ func coverOwnList() bool {
 	return len(urls) > 0 && len(ownRelays(urls)) == len(urls)
 }
 
-// tor streams past the share kept for our relays and sends
-func torStreamsSpare() bool { return streamRoomForOthers() }
+// tor streams left past two visits' room
+func torStreamsSpare() bool { return torStreams.Load() < streamOthersTotal() }
 
 // no waiter in the publish line and coverPubRoom places free
 func coverPubSpare() bool {

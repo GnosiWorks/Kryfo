@@ -21,7 +21,7 @@ import '../tools/tools_bridge.dart';
 import '../voice_live.dart';
 import '../widgets/halo_sheet.dart';
 import '../widgets/media_bubbles.dart'
-    show fileGlyph, fileTooBigLine, humanFileSize;
+    show fileGlyph, fileTooBigLine, humanFileSize, limitSize;
 import '../file_kind.dart' show kindOfName;
 import '../widgets/press_scale.dart';
 import '../widgets/sheet_handle.dart';
@@ -339,9 +339,7 @@ class ShareFiles {
             break;
           }
           said ??= switch (e.code) {
-            'big' => l10n.shareFileOverLimit(
-              humanFileSize(copyMostOf(f, most)),
-            ),
+            'big' => l10n.shareFileOverLimit(limitSize(copyMostOf(f, most))),
             'full' => l10n.cleanFreeSomeSpaceAnd,
             _ => l10n.chatCouldNotReadThat,
           };

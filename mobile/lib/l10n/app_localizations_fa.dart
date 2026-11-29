@@ -996,6 +996,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'عبارت عبور باید دست‌کم ۱۲ کاراکتر باشد';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'دست‌کم $countString کاراکتر';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'عبارت‌های عبور یکی نیستند';
 
   @override
@@ -1421,6 +1429,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatCouldNotReadThat => 'آن فایل خوانده نشد';
 
   @override
+  String get chatFileEmpty => 'آن فایل خالی است';
+
+  @override
   String get chatCouldNotCleanThat => 'تمیز کردن آن ویدیو ممکن نشد';
 
   @override
@@ -1601,6 +1612,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatWaitsToSend => 'در انتظار ارسال';
 
   @override
+  String get chatSendsWhenAccepted => 'وقتی بپذیرد فرستاده می‌شود';
+
+  @override
   String get chatTheyMayNotKnow => 'شاید نداند که پذیرفته‌اید';
 
   @override
@@ -1675,6 +1689,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatSayHi => 'سلام کنید.';
+
+  @override
+  String get chatTheirWordsComing => 'پیام‌هایش در راه است…';
 
   @override
   String get chatJustTheTwoOf => 'فقط شما دو نفر، با رمزگذاری سرتاسری.';
@@ -2782,9 +2799,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'نام کاربری حذف شد · صفحه دیگر وجود ندارد';
-
-  @override
   String get handlePublicHandle => 'نام کاربری عمومی';
 
   @override
@@ -2809,21 +2823,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get handleLinkCopied => 'پیوند کپی شد';
 
   @override
-  String get handleDeleteThisHandle => 'حذف این نام کاربری';
+  String get handleDeleteThisHandle => 'برداشتن ‎@name من';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '⁦@$handle⁩ حذف شود؟';
+    return '⁦@$handle⁩ برداشته شود؟';
   }
 
   @override
-  String get handleDeleteLine => 'صفحه‌ی عمومی شما حذف می‌شود و هر کسی می‌تواند این نام را بگیرد. گفت‌وگوهایی که دارید همان‌طور می‌مانند.';
+  String get handleDeleteLine => 'Kryfo دیگر آن را نمی‌فرستد. مخاطبانتان وقتی گوشی‌شان بررسی کند، نامی را که به شما داده‌اند یا سه واژه‌ی شما را می‌بینند.';
 
   @override
-  String get handleDeleteYes => 'حذف نام کاربری';
+  String get handleDeleteYes => 'برداشتن ‎@name من';
 
   @override
-  String get handleDeleting => 'در حال حذف…';
+  String get handleDeleting => 'در حال برداشتن…';
 
   @override
   String get handleChecking => 'در حال بررسی…';
@@ -3983,9 +3997,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pairCodeUnreached => 'به رله‌ها دسترسی نشد. کمی بعد دوباره امتحان کنید.';
 
   @override
-  String get fastRoomsWaitForTor => 'اتاق‌ها و کدهای جفت‌سازی همیشه از Tor می‌گذرند، حتی روی حالت سریع. به محض وصل شدن Tor کار می‌کنند.';
-
-  @override
   String get pairCodeFailed => 'انجام نشد. دوباره امتحان کنید.';
 
   @override
@@ -4401,6 +4412,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'پذیرفته شد';
+
+  @override
+  String get requestsDeclinedNotKept => 'رد شد. پیام‌های تازه‌شان نگه داشته نمی‌شود.';
 
   @override
   String requestsBlock(Object id) {
@@ -7410,9 +7424,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get handleShowInSearch => 'نمایش من در جست‌وجو';
 
   @override
-  String get handleShowInSearchLine => 'هر کسی می‌تواند این نام کاربری را پیدا کند و به شما پیام بدهد.';
-
-  @override
   String handleShownAs(Object name) {
     return 'نمایش با نام ⁨$name⁩';
   }
@@ -7696,10 +7707,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultDigits => 'PIN خود را هم شش رقمی یا بیشتر کنید، چون هر کسی که نگاه می‌کند می‌تواند نقطه‌ها را بشمارد.';
 
   @override
-  String get flowVaultReplace => 'این کار جای هر گفت‌وگوی پنهانی را که این گوشی از قبل دارد می‌گیرد.';
+  String get flowVaultReplace => 'قبلاً راه‌اندازی کرده‌اید؟ Kryfo را با PIN گفت‌وگوهای پنهان باز کنید و در منوی هر گفت‌وگو «پنهان کردن گفت‌وگو» را بزنید. این کار جای هر گفت‌وگوی پنهانی را که این گوشی از قبل دارد می‌گیرد.';
 
   @override
-  String get flowVaultReplaceDesk => 'این کار جای هر گفت‌وگوی پنهانی را که این رایانه از قبل دارد می‌گیرد.';
+  String get flowVaultReplaceDesk => 'قبلاً راه‌اندازی کرده‌اید؟ Kryfo را با PIN گفت‌وگوهای پنهان باز کنید و در منوی هر گفت‌وگو «پنهان کردن گفت‌وگو» را بزنید. این کار جای هر گفت‌وگوی پنهانی را که این رایانه از قبل دارد می‌گیرد.';
 
   @override
   String get flowVaultChoose => 'یک PIN گفت‌وگوهای پنهان انتخاب کنید';
@@ -7762,7 +7773,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultDone => 'گفت‌وگوهای پنهان راه‌اندازی شد';
 
   @override
-  String get flowVaultDoneLine => 'برای دیدنشان، PIN گفت‌وگوهای پنهان را در صفحه‌ی قفل وارد کنید. با رفتن به برنامه‌ای دیگر، دوباره دور از چشم می‌شوند.';
+  String get flowVaultDoneLine => 'برای دیدنشان، PIN گفت‌وگوهای پنهان را در صفحه‌ی قفل وارد کنید. با رفتن به برنامه‌ای دیگر، دوباره دور از چشم می‌شوند. برای پنهان کردن گفت‌وگوی دیگری در آینده، Kryfo را با همان PIN باز کنید و در منوی آن «پنهان کردن گفت‌وگو» را بزنید.';
 
   @override
   String get flowVaultChanged => 'PIN گفت‌وگوهای پنهان تغییر کرد';
@@ -7771,10 +7782,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultChangedLine => 'گفت‌وگوهای پنهان شما حالا با PIN تازه باز می‌شوند. PIN قبلی دیگر چیزی را باز نمی‌کند.';
 
   @override
-  String get howVault => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما و اثر انگشتتان بدون آن‌ها. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این گوشی دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
+  String get howVault => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما و اثر انگشتتان بدون آن‌ها. برای پنهان کردن گفت‌وگوهای بیشتر، Kryfo را با آن باز کنید و «پنهان کردن گفت‌وگو» را بزنید. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این گوشی دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
 
   @override
-  String get howVaultDesk => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما بدون آن‌ها. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این رایانه دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
+  String get howVaultDesk => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما بدون آن‌ها. برای پنهان کردن گفت‌وگوهای بیشتر، Kryfo را با آن باز کنید و «پنهان کردن گفت‌وگو» را بزنید. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این رایانه دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
 
   @override
   String get chatHide => 'پنهان کردن گفت‌وگو';
@@ -9407,6 +9418,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'در این گفتگو تا وقتی همه Kryfo را به‌روز نکرده‌اند، فایل‌ها حداکثر می‌توانند ⁨$max⁩ باشند. این یکی بزرگ‌تر است.';
+  }
+
+  @override
   String get fileDayLimit => 'امروز فایل‌های بزرگ زیادی فرستاده‌ای. فردا دوباره امتحان کن.';
 
   @override
@@ -10092,20 +10108,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'دعوت از یک دوست به Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'یک *نام عمومی*، اگر بخواهید.';
-
-  @override
-  String get onboardingNameLine => 'با یک @نام عمومی دیگران می‌توانند شما را پیدا کنند.\nرد کردنش شما را خصوصی‌تر نگه می‌دارد.\nبعداً هم می‌توانید یکی اضافه کنید.';
-
-  @override
-  String get onboardingNameSkip => 'فعلاً رد شوید ←';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'گرفتن ⁦@$handle⁩ ←';
-  }
 
   @override
   String get onboardingInviteHeadline => 'حالا *یک نفر را دعوت کنید*.';
@@ -11676,6 +11678,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'حدود $n دقیقه از طریق Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'کمتر از یک دقیقه';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'حدود $n دقیقه';
+  }
+
+  @override
+  String get torNeedsTrying => 'به اتصال Tor نیاز دارد، در حال تلاش…';
 
   @override
   String trayMost(String size) {
@@ -13319,4 +13332,38 @@ class AppLocalizationsFa extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'اول آن را بگیرید · حدود ⁨$size⁩';
   }
+
+  @override
+  String get nameOfferTitle => 'گرفتن ‎@name';
+
+  @override
+  String get nameOfferLine => 'تا دیگران با نام اضافه‌تان کنند';
+
+  @override
+  String get nameOfferYours => '‎@name شما';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'تا ۳۰ روز هیچ‌کس نمی‌تواند ⁦@$handle⁩ را ثبت کند.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '⁦@$handle⁩ برداشته شد';
+  }
+
+  @override
+  String get handleListOff => 'خاموش: دیگران هنوز می‌توانند با تایپ دقیق ‎@name شما اضافه‌تان کنند.';
+
+  @override
+  String get handleListOn => 'روشن: وقتی کسی بخشی از آن را در جستجو تایپ کند، ‎@name شما نشان داده می‌شود.';
+
+  @override
+  String get handleTakeBack => 'به‌تازگی آن را رها کرده‌اید. فقط شما می‌توانید آن را پس بگیرید.';
+
+  @override
+  String get contactWhoTheyAre => 'او کیست';
+
+  @override
+  String get contactWordsAreTheirs => 'سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است.';
 }

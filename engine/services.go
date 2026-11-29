@@ -226,6 +226,18 @@ func HaloSearchPost(cUrl *C.char, cBody *C.char) *C.char {
 
 func searchPost(url, body string) string { return torPostOn(url, body, searchClient) }
 
+// someone's @name, read by url on a socks name made for this read alone and
+// with no kept connection, over tor on every route: at the registry's onion
+// on fast, at its host on private. no two reads, and nothing else, share a
+// circuit
+//
+//export HaloFreshTorGetJSON
+func HaloFreshTorGetJSON(cUrl *C.char) *C.char {
+	return C.CString(freshTorGetJSON(goStr(cUrl)))
+}
+
+func freshTorGetJSON(url string) string { return torGetJSONOn(url, searchTorClient) }
+
 // a lookup of this phone's own handle (the repoint check), on its lane
 //
 //export HaloOwnHandleGetJSON

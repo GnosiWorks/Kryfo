@@ -56,7 +56,10 @@ Future<void> _tables(SqliteMem db, String s) async {
     'CREATE TABLE $s.contacts (halo_id TEXT PRIMARY KEY, onion TEXT, '
         'xpub TEXT, first_seen INTEGER, last_seen INTEGER, back_paired '
         'INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0, accepted INTEGER '
-        'DEFAULT 1, ident INTEGER NOT NULL DEFAULT 0, ikey TEXT)',
+        'DEFAULT 1, ident INTEGER NOT NULL DEFAULT 0, ikey TEXT, '
+        'archived INTEGER DEFAULT 0, '
+        'req_sent INTEGER NOT NULL DEFAULT 0, req_recv INTEGER NOT NULL '
+        'DEFAULT 0)',
     'CREATE TABLE $s.groups (group_id TEXT PRIMARY KEY, name TEXT)',
     'CREATE TABLE $s.group_members (group_id TEXT, halo_id TEXT, '
         'PRIMARY KEY (group_id, halo_id))',
@@ -297,6 +300,74 @@ void main() {
     ))
       '${r['chat']} ${r['tag']}',
   ];
+
+  test('a request\'s counts go with its chat and back; the key left behind '
+      'tells none of them', () async {
+    final db = await _world();
+    await db.execute(
+      "UPDATE main.contacts SET req_sent = 37, req_recv = 23 WHERE halo_id = "
+      "'$_f'",
+    );
+    Future<List<Object?>> counts(String s) async => [
+      for (final r in await db.rawQuery(
+        'SELECT req_sent, req_recv FROM $s.contacts WHERE halo_id = ?',
+        [_f],
+      )) ...[r['req_sent'], r['req_recv']],
+    ];
+    final mover = SqlChatMover(_NoDb(), _NoDb());
+    const her = ChatRef(_f, group: false);
+    await mover.moveRowsOn(db, her, intoVault: true);
+    expect(await counts('v'), [37, 23]);
+    // she is in a group here: her key stays, as any member's stub does
+    expect(await counts('main'), [0, 0]);
+    // and no row of the everyday side holds what the vault does
+    for (final t in await db.rawQuery(
+      "SELECT name FROM main.sqlite_master WHERE type = 'table'",
+    )) {
+      final name = t['name'] as String;
+      for (final r in await db.rawQuery('SELECT * FROM main.$name')) {
+        expect(r.values, isNot(contains(37)), reason: name);
+        expect(r.values, isNot(contains(23)), reason: name);
+      }
+    }
+    await mover.moveRowsOn(db, her, intoVault: false);
+    expect(await counts('main'), [37, 23]);
+  }, skip: skip);
+
+  test('a group into the vault and back keeps a member\'s request count on '
+      'both sides', () async {
+    final db = await _world();
+    const asked = 'asked-twice-here';
+    await db.execute(
+      'INSERT INTO main.contacts (halo_id, onion, xpub, first_seen, '
+      "last_seen, accepted, req_recv, archived) VALUES ('$asked', 'o-a', "
+      "'x-a', 1, 1, 0, 2, 1)",
+    );
+    await db.execute("INSERT INTO main.group_members VALUES ('$_g', '$asked')");
+    Future<List<Object?>> recv(String s) async => [
+      for (final r in await db.rawQuery(
+        'SELECT req_recv FROM $s.contacts WHERE halo_id = ?',
+        [asked],
+      ))
+        r['req_recv'],
+    ];
+    final mover = SqlChatMover(_NoDb(), _NoDb());
+    await mover.moveRowsOn(db, group, intoVault: true);
+    expect(await recv('main'), [2]);
+    expect(await recv('v'), [2]);
+    // turned away there too, as here
+    Future<List<Object?>> parked(String s) async => [
+      for (final r in await db.rawQuery(
+        'SELECT halo_id, archived FROM $s.contacts ORDER BY halo_id',
+      ))
+        '${r['halo_id']} ${r['archived']}',
+    ];
+    expect(await parked('v'), contains('$asked 1'));
+    // a member who is no turned away request stays as a stub has it
+    expect(await parked('v'), contains('$_m 0'));
+    await mover.moveRowsOn(db, group, intoVault: false);
+    expect(await recv('main'), [2]);
+  }, skip: skip);
 
   test('a moved chat\'s notification tag goes with nothing copied', () async {
     final db = await _world();

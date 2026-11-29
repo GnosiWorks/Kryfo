@@ -51,6 +51,13 @@ const kGroupOwedGapMost = 1800000;
 // counts, so days with no route or no phone online cost no member a try
 const kGroupOwedTries = 150;
 
+// a create parked on the relay for one who has not added me back goes again
+// after this, inside the relays' two weeks, or at once when they add me
+const kGroupCtlParked = Duration(days: 7);
+
+// an admin text carries the member list again after this, unchanged or not
+const kRosterRidesAgain = Duration(hours: 24);
+
 /// the wait after [tries] tries, doubling up to the longest
 int groupOwedGap(int tries) {
   final g = kGroupOwedGap << (tries < 6 ? tries : 6);

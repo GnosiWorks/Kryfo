@@ -647,6 +647,24 @@ class SqlChatMover implements ChatMover {
         'WHERE halo_id IN (${_peopleOf(src)})',
         [c.id],
       );
+      // their request counts go into the vault with them, and a turned away
+      // request's park, so it stays turned away there. none comes out, where
+      // the everyday side kept its own
+      if (dst == 'v') {
+        await t.execute(
+          'UPDATE $dst.contacts SET req_recv = MAX(req_recv, IFNULL((SELECT '
+          'x.req_recv FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 0)), req_sent = MAX(req_sent, IFNULL((SELECT '
+          'x.req_sent FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 0)), archived = CASE WHEN accepted = 0 AND '
+          'IFNULL((SELECT x.accepted FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 1) = 0 THEN MAX(IFNULL(archived, 0), IFNULL(('
+          'SELECT x.archived FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 0)) ELSE archived END '
+          'WHERE halo_id IN (${_peopleOf(src)})',
+          [c.id],
+        );
+      }
       // and their blocks with them, or one blocked lands there blocked with
       // nothing of when, and what they sent in it comes in after an unblock
       for (final who in fresh) {
@@ -827,6 +845,8 @@ class SqlChatMover implements ChatMover {
     await t.execute('DELETE FROM $s.contacts WHERE halo_id = ?1', [c.id]);
     if (row.isEmpty || !await _named(t, s, c.id)) return;
     final r = row.first;
+    // the key left behind has no request counts, as a member's stub: the
+    // vault's row brings them back with the chat
     await t.execute(
       'INSERT INTO $s.contacts (halo_id, onion, xpub, first_seen, '
       'last_seen, back_paired, blocked, accepted, ident, ikey) '
@@ -896,10 +916,12 @@ class SqlChatMover implements ChatMover {
     return r.isNotEmpty;
   }
 
-  // a key-only row nothing there needs any more
+  // a key-only row nothing there needs any more. one that counts a
+  // request stands on its own, as a turned away request's does
   Future<bool> _unheld(DatabaseExecutor t, String s, String who) async {
     final r = await t.rawQuery(
       'SELECT 1 FROM $s.contacts WHERE halo_id = ?1 AND accepted = 0 '
+      'AND IFNULL(req_recv, 0) = 0 AND IFNULL(req_sent, 0) = 0 '
       'AND NOT EXISTS (SELECT 1 FROM $s.group_members WHERE halo_id = ?1) '
       'AND NOT EXISTS (SELECT 1 FROM $s.messages WHERE peer_id = ?1) '
       'AND NOT EXISTS (SELECT 1 FROM $s.held_onion WHERE peer_id = ?1) '

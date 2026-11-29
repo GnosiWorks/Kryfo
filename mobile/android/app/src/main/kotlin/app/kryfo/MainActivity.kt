@@ -569,6 +569,8 @@ open class MainActivity : FlutterFragmentActivity() {
         // hold on to it so the next activity attaches to this same engine
         FlutterEngineCache.getInstance().put(ENGINE_ID, flutterEngine)
         engine = flutterEngine
+        // an engine made here, not in the application, reads its text menu in the background too
+        ProcessTextWarm.install(flutterEngine)
         // dart says when it wants back, with every setFrameworkHandlesBack
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/back")
             .setMethodCallHandler { call, result ->

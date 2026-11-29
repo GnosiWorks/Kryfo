@@ -553,6 +553,18 @@ class _Mem implements HaloDb {
             )
             .length,
       );
+  // no delete here takes a slot back: the rows are the count
+  @override
+  Future<int> requestsFrom(String peerId) => countMessagesFrom(peerId);
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async =>
+      cap == null || await countMessagesFrom(peerId) < cap;
+  @override
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {}
+  @override
+  Future<bool> turnedAway(String peerId) async => false;
+  @override
+  Future<bool> countedRequest(String peerId) async => false;
   @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async =>
       _hit('shieldFor', haloId, null);

@@ -804,7 +804,8 @@ void main() {
 
   group('someone deleted here who writes on in the old chat', () {
     // their opener, filed as a request and then the chat deleted: the row
-    // parked, the rows gone and known as gone, the session kept
+    // parked with its count, the rows gone and known as gone, the session
+    // kept
     Future<({_Phone p, String id, String ed})> deleted(String id) async {
       final s = await stranger(id);
       await app.receiveOnion([
@@ -853,12 +854,15 @@ void main() {
       ]);
       await _settle();
       expect(rowsOf(s.id), ['still here']);
-      // two into requests, and the third waits on their shelf
+      // the deleted opener was one of their two: the next ones wait on
+      // their shelf
       await app.receiveOnion([await plain(s, 'two', 'd3')]);
       await app.receiveOnion([await plain(s, 'three', 'd4')]);
       await _settle();
-      expect(rowsOf(s.id), ['still here', 'two']);
-      expect(live.heldRows[s.id], hasLength(1));
+      expect(rowsOf(s.id), ['still here']);
+      final held = [for (final h in live.heldRows[s.id]!) h.cipher];
+      expect(held.where((c) => c.contains('"u":"d3"')), hasLength(1));
+      expect(held.where((c) => c.contains('"u":"d4"')), hasLength(1));
     });
 
     test(

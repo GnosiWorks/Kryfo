@@ -2021,7 +2021,12 @@ void main() {
       );
       await t.pump(const Duration(seconds: 1));
       final row = find.text(l10n.contactMute);
-      await t.ensureVisible(row);
+      // the who-they-are card sits above it: scrolled to, not only shown
+      await t.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await t.pump(const Duration(milliseconds: 300));
       HaloSwitch muteSwitch() => t.widget<HaloSwitch>(
         find.descendant(

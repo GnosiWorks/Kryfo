@@ -984,6 +984,14 @@ class AppLocalizationsMy extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'စကားဝှက်စာစုသည် အနည်းဆုံး အက္ခရာ 12 လုံး ရှိရမည်';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'အနည်းဆုံး အက္ခရာ $countString လုံး';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'စကားဝှက်စာစုများ မတူပါ';
 
   @override
@@ -1406,6 +1414,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatCouldNotReadThat => 'ထိုဖိုင်ကို ဖတ်၍မရပါ';
 
   @override
+  String get chatFileEmpty => 'ထိုဖိုင်တွင် ဘာမျှမရှိပါ';
+
+  @override
   String get chatCouldNotCleanThat => 'ထိုဗီဒီယိုကို သန့်စင်၍မရပါ';
 
   @override
@@ -1586,6 +1597,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatWaitsToSend => 'ပို့ရန် စောင့်နေသည်';
 
   @override
+  String get chatSendsWhenAccepted => 'သူတို့ လက်ခံသည်နှင့် ပို့မည်';
+
+  @override
   String get chatTheyMayNotKnow => 'သင် လက်ခံပြီးကြောင်း သူတို့ မသိသေး ဖြစ်နိုင်သည်';
 
   @override
@@ -1659,6 +1673,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get chatSayHi => 'နှုတ်ဆက်ပါ။';
+
+  @override
+  String get chatTheirWordsComing => 'သူတို့၏ မက်ဆေ့ချ်များ လာနေပါသည်…';
 
   @override
   String get chatJustTheTwoOf => 'သင်တို့နှစ်ဦးသာ၊ အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
@@ -2760,9 +2777,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'အသုံးပြုသူအမည် ဖျက်ပြီး · စာမျက်နှာ မရှိတော့';
-
-  @override
   String get handlePublicHandle => 'အများမြင် အသုံးပြုသူအမည်';
 
   @override
@@ -2787,21 +2801,21 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleLinkCopied => 'လင့်ခ် ကူးယူပြီး';
 
   @override
-  String get handleDeleteThisHandle => 'ဤအသုံးပြုသူအမည်ကို ဖျက်ရန်';
+  String get handleDeleteThisHandle => 'ကျွန်ုပ်၏ @name ကို ဖယ်ရှားရန်';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handle ကို ဖျက်မလား?';
+    return '@$handle ကို ဖယ်ရှားမလား?';
   }
 
   @override
-  String get handleDeleteLine => 'သင့်အများမြင်စာမျက်နှာ ပျောက်သွားပြီး မည်သူမဆို ထိုအမည်ကို ယူနိုင်မည်။ ရှိပြီးသား ချတ်များ ယခုအတိုင်း ရှိနေမည်။';
+  String get handleDeleteLine => 'Kryfo က ၎င်းကို မပို့တော့ပါ။ သူတို့ဖုန်း စစ်ဆေးသောအခါ သင့်အဆက်အသွယ်များသည် သူတို့ပေးထားသောအမည် သို့မဟုတ် သင့်စကားလုံးသုံးလုံးကို မြင်ရမည်။';
 
   @override
-  String get handleDeleteYes => 'အသုံးပြုသူအမည် ဖျက်ရန်';
+  String get handleDeleteYes => 'ကျွန်ုပ်၏ @name ကို ဖယ်ရှားရန်';
 
   @override
-  String get handleDeleting => 'ဖျက်နေသည်…';
+  String get handleDeleting => 'ဖယ်ရှားနေသည်…';
 
   @override
   String get handleChecking => 'စစ်နေသည်…';
@@ -3954,9 +3968,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get pairCodeUnreached => 'ရီလေးများသို့ မရောက်နိုင်ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။';
 
   @override
-  String get fastRoomsWaitForTor => 'အခန်းများနှင့် တွဲချိတ်ကုဒ်များသည် အမြန်တွင်ပင် Tor ဖြင့်သာ အမြဲသွားသည်။ Tor ချိတ်ဆက်သည်နှင့် အလုပ်လုပ်သည်။';
-
-  @override
   String get pairCodeFailed => 'မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။';
 
   @override
@@ -4372,6 +4383,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'လက်ခံပြီး';
+
+  @override
+  String get requestsDeclinedNotKept => 'ငြင်းပယ်ပြီး။ သူတို့၏ မက်ဆေ့ချ်အသစ်များကို သိမ်းမထားပါ။';
 
   @override
   String requestsBlock(Object id) {
@@ -7366,9 +7380,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get handleShowInSearch => 'ရှာဖွေမှုတွင် ကျွန်ုပ်ကို ပြရန်';
 
   @override
-  String get handleShowInSearchLine => 'မည်သူမဆို ဤအသုံးပြုသူအမည်ကို ရှာ၍ သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်သည်။';
-
-  @override
   String handleShownAs(Object name) {
     return '$name အဖြစ် ပြသည်';
   }
@@ -7652,10 +7663,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultDigits => 'ကြည့်နေသူက အစက်များကို ရေတွက်နိုင်သဖြင့် သင့် PIN ကိုလည်း ဂဏန်း ခြောက်လုံး သို့မဟုတ် ပို ထားပါ။';
 
   @override
-  String get flowVaultReplace => 'ဤဖုန်းတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
+  String get flowVaultReplace => 'သတ်မှတ်ပြီးသားလား။ Kryfo ကို ဝှက်ထားသော ချတ်များ PIN ဖြင့် ဖွင့်ပြီး မည်သည့်ချတ်၏ မီနူးတွင်မဆို ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဤဖုန်းတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
 
   @override
-  String get flowVaultReplaceDesk => 'ဤကွန်ပျူတာတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
+  String get flowVaultReplaceDesk => 'သတ်မှတ်ပြီးသားလား။ Kryfo ကို ဝှက်ထားသော ချတ်များ PIN ဖြင့် ဖွင့်ပြီး မည်သည့်ချတ်၏ မီနူးတွင်မဆို ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဤကွန်ပျူတာတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
 
   @override
   String get flowVaultChoose => 'ဝှက်ထားသော ချတ်များ PIN ရွေးပါ';
@@ -7717,7 +7728,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultDone => 'ဝှက်ထားသော ချတ်များ သတ်မှတ်ပြီး';
 
   @override
-  String get flowVaultDoneLine => '၎င်းတို့ကို မြင်ရန် သော့ခတ်စခရင်တွင် သင့် ဝှက်ထားသော ချတ်များ PIN ကို ရိုက်ပါ။ အခြားအက်ပ်သို့ ပြောင်းလျှင် ပြန်မမြင်ရတော့ပါ။';
+  String get flowVaultDoneLine => '၎င်းတို့ကို မြင်ရန် သော့ခတ်စခရင်တွင် သင့် ဝှက်ထားသော ချတ်များ PIN ကို ရိုက်ပါ။ အခြားအက်ပ်သို့ ပြောင်းလျှင် ပြန်မမြင်ရတော့ပါ။ နောက်ပိုင်း ချတ်နောက်တစ်ခု ဝှက်ရန် ထို PIN ဖြင့် Kryfo ကို ဖွင့်ပြီး ၎င်း၏ မီနူးတွင် ချတ် ဝှက်ရန် ကို ရွေးပါ။';
 
   @override
   String get flowVaultChanged => 'ဝှက်ထားသော ချတ်များ PIN ပြောင်းပြီး';
@@ -7726,10 +7737,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultChangedLine => 'သင့်ဝှက်ထားသော ချတ်များ အသစ်ဖြင့် ပွင့်သည်။ အဟောင်းသည် ယခု ဘာမျှ မဖွင့်ပါ။';
 
   @override
-  String get howVault => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN နှင့် လက်ဗွေသည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤဖုန်းတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
+  String get howVault => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN နှင့် လက်ဗွေသည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ချတ်များ ထပ်ဝှက်ရန် ၎င်းဖြင့် Kryfo ကို ဖွင့်ပြီး ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤဖုန်းတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
 
   @override
-  String get howVaultDesk => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN သည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤကွန်ပျူတာတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
+  String get howVaultDesk => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN သည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ချတ်များ ထပ်ဝှက်ရန် ၎င်းဖြင့် Kryfo ကို ဖွင့်ပြီး ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤကွန်ပျူတာတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
 
   @override
   String get chatHide => 'ချတ် ဝှက်ရန်';
@@ -9359,6 +9370,11 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'ဤချတ်ရှိ လူတိုင်း Kryfo ကို အပ်ဒိတ်မလုပ်မချင်း $max အထိ ဖိုင်များကိုသာ လက်ခံသည်။ ဤဖိုင် ပိုကြီးသည်။';
+  }
+
+  @override
   String get fileDayLimit => 'ယနေ့ ဖိုင်ကြီးများ အများအပြား ပို့ခဲ့သည်။ မနက်ဖြန် ထပ်ကြိုးစားပါ။';
 
   @override
@@ -10043,20 +10059,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'မိတ်ဆွေကို Kryfo သို့ ဖိတ်ရန်';
-
-  @override
-  String get onboardingNameHeadline => 'လိုလျှင် အများမြင် *@name* တစ်ခု။';
-
-  @override
-  String get onboardingNameLine => 'အများမြင် @name ရှိလျှင် လူများ သင့်ကို ရှာနိုင်သည်။\nကျော်လျှင် ပိုကိုယ်ရေးကိုယ်တာ ဖြစ်သည်။\nနောက်မှ ထည့်နိုင်သည်။';
-
-  @override
-  String get onboardingNameSkip => 'ယခု ကျော်ရန် →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handle ယူရန် →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'ယခု *တစ်ဦးကို ဖိတ်ပါ*။';
@@ -11634,6 +11636,17 @@ class AppLocalizationsMy extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor ဖြင့် $n မိနစ်ခန့်';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'တစ်မိနစ်အောက်';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '$n မိနစ်ခန့်';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor ချိတ်ဆက်မှု လိုအပ်သည်၊ ကြိုးစားနေသည်…';
 
   @override
   String trayMost(String size) {
@@ -13274,4 +13287,38 @@ class AppLocalizationsMy extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'အရင်ရယူပါ · $size ခန့်';
   }
+
+  @override
+  String get nameOfferTitle => '@name ယူရန်';
+
+  @override
+  String get nameOfferLine => 'အမည်ဖြင့် သင့်ကို ထည့်နိုင်ရန်';
+
+  @override
+  String get nameOfferYours => 'သင့် @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'ရက် 30 အတွင်း မည်သူမျှ @$handle ကို မယူနိုင်ပါ။';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle ကို ဖယ်ရှားပြီး';
+  }
+
+  @override
+  String get handleListOff => 'ပိတ်: သင့် @name အတိအကျကို ရိုက်ထည့်ပြီး သင့်ကို ထည့်နိုင်ဆဲဖြစ်သည်။';
+
+  @override
+  String get handleListOn => 'ဖွင့်: ရှာဖွေရာတွင် တစ်စိတ်တစ်ပိုင်း ရိုက်သောအခါ သင့် @name ပေါ်လာမည်။';
+
+  @override
+  String get handleTakeBack => 'မကြာသေးမီက ၎င်းကို စွန့်လွှတ်ခဲ့သည်။ သင်သာ ပြန်ယူနိုင်သည်။';
+
+  @override
+  String get contactWhoTheyAre => 'ဘယ်သူလဲ';
+
+  @override
+  String get contactWordsAreTheirs => 'သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။';
 }

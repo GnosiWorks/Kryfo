@@ -1023,6 +1023,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Hasło musi mieć co najmniej 12 znaków';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Co najmniej $countString znaku',
+      many: 'Co najmniej $countString znaków',
+      few: 'Co najmniej $countString znaki',
+      one: 'Co najmniej $countString znak',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Hasła się nie zgadzają';
 
   @override
@@ -1454,6 +1470,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatCouldNotReadThat => 'Nie udało się odczytać tego pliku';
 
   @override
+  String get chatFileEmpty => 'Ten plik jest pusty';
+
+  @override
   String get chatCouldNotCleanThat => 'Nie udało się wyczyścić tego wideo';
 
   @override
@@ -1634,6 +1653,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatWaitsToSend => 'Czeka na wysłanie';
 
   @override
+  String get chatSendsWhenAccepted => 'Wyśle się, gdy ta osoba zaakceptuje';
+
+  @override
   String get chatTheyMayNotKnow => 'Ta osoba może nie wiedzieć, że ją zaakceptowano';
 
   @override
@@ -1710,6 +1732,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Przywitaj się.';
+
+  @override
+  String get chatTheirWordsComing => 'Wiadomości są w drodze…';
 
   @override
   String get chatJustTheTwoOf => 'Tylko wy dwoje, szyfrowane end-to-end.';
@@ -2841,9 +2866,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Profil usunięty · strona niedostępna';
-
-  @override
   String get handlePublicHandle => 'Publiczna nazwa użytkownika';
 
   @override
@@ -2868,7 +2890,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get handleLinkCopied => 'Link skopiowany';
 
   @override
-  String get handleDeleteThisHandle => 'Usuń tę nazwę użytkownika';
+  String get handleDeleteThisHandle => 'Usuń mój @name';
 
   @override
   String handleDeleteTitle(Object handle) {
@@ -2876,10 +2898,10 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get handleDeleteLine => 'Twoja publiczna strona zniknie, a nazwa będzie wolna dla każdego. Czaty, które już masz, zostają bez zmian.';
+  String get handleDeleteLine => 'Kryfo przestaje go wysyłać. Twoje kontakty zobaczą nazwę, którą ci nadały, albo twoje trzy słowa, gdy ich telefon sprawdzi.';
 
   @override
-  String get handleDeleteYes => 'Usuń nazwę';
+  String get handleDeleteYes => 'Usuń mój @name';
 
   @override
   String get handleDeleting => 'Usuwam…';
@@ -4062,9 +4084,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pairCodeUnreached => 'Nie udało się dotrzeć do przekaźników. Spróbuj za chwilę.';
 
   @override
-  String get fastRoomsWaitForTor => 'Pokoje i kody parowania zawsze idą przez Tor, także w trybie Szybki. Działają, gdy tylko Tor się połączy.';
-
-  @override
   String get pairCodeFailed => 'Nie zadziałało. Spróbuj ponownie.';
 
   @override
@@ -4480,6 +4499,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'Zaakceptowano';
+
+  @override
+  String get requestsDeclinedNotKept => 'Odrzucono. Nowe wiadomości od tej osoby nie będą zachowane.';
 
   @override
   String requestsBlock(Object id) {
@@ -7536,9 +7558,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get handleShowInSearch => 'Pokazuj mnie w wyszukiwaniu';
 
   @override
-  String get handleShowInSearchLine => 'Każdy może znaleźć tę nazwę użytkownika i do ciebie napisać.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Widoczne jako $name';
   }
@@ -7822,10 +7841,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultDigits => 'Daj też swojemu PIN-owi sześć cyfr albo więcej, bo każdy, kto patrzy, może policzyć kropki.';
 
   @override
-  String get flowVaultReplace => 'To zastępuje ukryte czaty, które ten telefon już ma.';
+  String get flowVaultReplace => 'Masz je już? Otwórz Kryfo PIN-em ukrytych czatów i wybierz Ukryj czat w menu dowolnego czatu. To zastępuje ukryte czaty, które ten telefon już ma.';
 
   @override
-  String get flowVaultReplaceDesk => 'To zastępuje ukryte czaty, które ten komputer już ma.';
+  String get flowVaultReplaceDesk => 'Masz je już? Otwórz Kryfo PIN-em ukrytych czatów i wybierz Ukryj czat w menu dowolnego czatu. To zastępuje ukryte czaty, które ten komputer już ma.';
 
   @override
   String get flowVaultChoose => 'Wybierz PIN ukrytych czatów';
@@ -7890,7 +7909,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultDone => 'Ukryte czaty ustawione';
 
   @override
-  String get flowVaultDoneLine => 'Wpisz PIN ukrytych czatów na ekranie blokady, żeby je zobaczyć. Przełącz się na coś innego, a znów znikną z widoku.';
+  String get flowVaultDoneLine => 'Wpisz PIN ukrytych czatów na ekranie blokady, żeby je zobaczyć. Przełącz się na coś innego, a znów znikną z widoku. Aby później ukryć kolejny czat, otwórz Kryfo tym PIN-em i wybierz Ukryj czat w jego menu.';
 
   @override
   String get flowVaultChanged => 'PIN ukrytych czatów zmieniony';
@@ -7899,10 +7918,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultChangedLine => 'Ukryte czaty otwierają się teraz przy użyciu nowego PIN-u. Stary kod nie daje już dostępu do niczego.';
 
   @override
-  String get howVault => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN i biometria otwierają wersję bez nich. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na telefonie. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
+  String get howVault => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN i biometria otwierają wersję bez nich. Aby ukryć więcej czatów, otwórz nim Kryfo i wybierz Ukryj czat. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na telefonie. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
 
   @override
-  String get howVaultDesk => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN otwiera wersję bez nich. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na komputerze. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
+  String get howVaultDesk => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN otwiera wersję bez nich. Aby ukryć więcej czatów, otwórz nim Kryfo i wybierz Ukryj czat. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na komputerze. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
 
   @override
   String get chatHide => 'Ukryj czat';
@@ -9548,6 +9567,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'Ten czat przyjmuje pliki do $max, dopóki wszyscy w nim nie zaktualizują Kryfo. Ten jest większy.';
+  }
+
+  @override
   String get fileDayLimit => 'Wysłano dziś dużo dużych plików. Spróbuj ponownie jutro.';
 
   @override
@@ -10245,20 +10269,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Zaproś znajomego do Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Publiczna *@nazwa*, jeśli chcesz.';
-
-  @override
-  String get onboardingNameLine => 'Publiczna @nazwa pozwala ludziom cię znaleźć.\nPominięcie daje więcej prywatności.\nNazwę możesz dodać później.';
-
-  @override
-  String get onboardingNameSkip => 'Na razie pomiń →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Zajmij @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Teraz *zaproś kogoś*.';
@@ -11864,6 +11874,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Około $n min przez Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Poniżej minuty';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Około $n min';
+  }
+
+  @override
+  String get torNeedsTrying => 'Potrzebne połączenie z Tor, próbuję…';
 
   @override
   String trayMost(String size) {
@@ -13523,4 +13544,38 @@ class AppLocalizationsPl extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Najpierw pobierz · około $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Zdobądź @name';
+
+  @override
+  String get nameOfferLine => 'Żeby można cię było dodać po nazwie';
+
+  @override
+  String get nameOfferYours => 'Twój @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Przez 30 dni nikt nie może zająć @$handle.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return 'Usunięto @$handle';
+  }
+
+  @override
+  String get handleListOff => 'Wył.: nadal można cię dodać, wpisując dokładny @name.';
+
+  @override
+  String get handleListOn => 'Wł.: twój @name pojawia się, gdy ktoś wpisze jego część w wyszukiwarce.';
+
+  @override
+  String get handleTakeBack => 'Niedawno go oddałeś. Tylko ty możesz go odzyskać.';
+
+  @override
+  String get contactWhoTheyAre => 'Kto to jest';
+
+  @override
+  String get contactWordsAreTheirs => 'Jej trzy słowa. Numer bezpieczeństwa potwierdza, że to ta osoba.';
 }

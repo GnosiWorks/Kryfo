@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/backup.dart' show kBackupMinPassphrase;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
@@ -61,6 +62,33 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(const MethodChannel('halo/platform'), null);
     tmp.deleteSync(recursive: true);
+  });
+
+  testWidgets('the passphrase rule shows under the field before a try', (
+    t,
+  ) async {
+    phone(t);
+    final live = _Db(HaloContainer.everyday);
+    useDatabasesForTest(live, Session(live));
+    lockState.openForTest(enabled: true);
+    lockState.inDecoy = false;
+    await t.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const BackupScreen(),
+      ),
+    );
+    await t.pumpAndSettle();
+    final rule = find.text(l10n.backupPassphraseAtLeast(kBackupMinPassphrase));
+    expect(rule, findsOneWidget);
+    expect(t.widget<Text>(rule).style!.color, HaloColors.text);
+    // under the first field, above the second
+    final fields = find.byType(TextField);
+    expect(t.getRect(rule).top, greaterThan(t.getRect(fields.first).bottom));
+    expect(t.getRect(rule).bottom, lessThan(t.getRect(fields.last).top));
+    expect(find.text(l10n.backupPassphraseMustBeAt), findsNothing);
+    expect(t.takeException(), isNull);
   });
 
   for (final (move, still) in [(false, false), (true, false), (false, true)]) {

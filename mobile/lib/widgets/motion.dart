@@ -84,8 +84,8 @@ enum PrivacyMode { fast, normal, private }
 // with the finger (back_preview.dart)
 Route<T> haloRoute<T>(Widget page) {
   return PageRouteBuilder<T>(
-    transitionDuration: const Duration(milliseconds: 250),
-    reverseTransitionDuration: const Duration(milliseconds: 250),
+    transitionDuration: const Duration(milliseconds: 280),
+    reverseTransitionDuration: const Duration(milliseconds: 280),
     // a page with no scaffold of its own still gets plain text
     pageBuilder: (_, _, _) => TextGround(child: page),
     // the rise and fade, and android's back swipe moving the page
@@ -843,11 +843,14 @@ class SendPill extends StatefulWidget {
   final PrivacyMode mode;
   final bool delivered;
   final bool waiting;
+  // what it says while waiting, when it waits for something of its own
+  final String? waitingLabel;
   const SendPill({
     super.key,
     required this.mode,
     this.delivered = false,
     this.waiting = false,
+    this.waitingLabel,
   });
   @override
   State<SendPill> createState() => _SendPillState();
@@ -930,7 +933,9 @@ class _SendPillState extends State<SendPill>
 
   String get _label {
     if (widget.delivered) return l10n.motionDelivered;
-    if (widget.waiting) return l10n.pairCodeWaitingForThem;
+    if (widget.waiting) {
+      return widget.waitingLabel ?? l10n.pairCodeWaitingForThem;
+    }
     switch (widget.mode) {
       case PrivacyMode.fast:
         return l10n.motionSent;

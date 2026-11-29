@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import 'dart:async';
+import 'accept_wait.dart' show noteAcceptWait;
 import 'device_sessions.dart' show DeviceSessions, kOwnDevices;
 import 'devices/device_receive.dart';
 import 'devices/device_send.dart';
@@ -54,6 +55,7 @@ import 'desktop/desktop_mode.dart'
         withNativeFiles;
 import 'store.dart' show kPlayBuild, playBuild;
 import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
+import 'widgets/covered_rebuild.dart';
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';
@@ -283,6 +285,7 @@ import 'twin_triggers.dart';
 import 'typing.dart';
 import 'caps_ask.dart';
 import 'profile_photo.dart';
+import 'my_name.dart';
 import 'reactions/react_hooks.dart';
 import 'format/format_store.dart' show hookFormatWire;
 import 'format/format_rows.dart' show maskSpoilerRows;
@@ -307,6 +310,7 @@ part 'app/database_notifications.dart';
 part 'app/database_outbox.dart';
 part 'app/database_own_words.dart';
 part 'app/database_photos.dart';
+part 'app/database_names.dart';
 part 'app/database_group_photos.dart';
 part 'app/database_polls.dart';
 part 'app/database_rooms.dart';
@@ -360,6 +364,7 @@ part 'app/state_messages.dart';
 part 'app/state_outbox.dart';
 part 'app/state_pairing.dart';
 part 'app/state_photos.dart';
+part 'app/state_names.dart';
 part 'app/state_group_photos.dart';
 part 'app/state_prefs.dart';
 part 'app/state_profile.dart';

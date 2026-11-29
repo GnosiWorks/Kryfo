@@ -18,7 +18,7 @@ void main() {
     for (final h in ['abc', 'wren', 'a' * 21, 'Jonas', 'jo-na']) {
       expect(handleShape.hasMatch(h), isFalse, reason: h);
     }
-    for (final h in ['wrens', 'mario_7', 'a' * 20]) {
+    for (final h in ['wrens', 'jonas_7', 'a' * 20]) {
       expect(handleShape.hasMatch(h), isTrue, reason: h);
     }
     // finding someone takes the names claimed under the old rule
@@ -98,7 +98,7 @@ void main() {
     handleCheckForTest = (h) async {
       if (h == 'jonas') return 'taken';
       // the person types on while the registry is asked
-      ctrl.text = 'marion';
+      ctrl.text = 'jonathan';
       return 'free';
     };
     c = HandleClaimer(ctrl);
@@ -124,7 +124,7 @@ void main() {
             child: Scaffold(
               body: HandleAvailability(
                 state: 'taken',
-                suggestion: 'mario_42',
+                suggestion: 'jonas_42',
                 onSuggestion: () => used++,
               ),
             ),
@@ -133,7 +133,7 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.text(l10n.handleAlreadyTaken), findsOneWidget);
-      await t.tap(find.text(l10n.handleSuggestFree('mario_42')));
+      await t.tap(find.text(l10n.handleSuggestFree('jonas_42')));
       expect(used, 1);
       expect(t.takeException(), isNull);
     });

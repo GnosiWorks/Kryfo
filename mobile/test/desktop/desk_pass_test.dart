@@ -127,7 +127,6 @@ void main() {
     expect(onboardingSteps(desk: true), [
       OnboardStep.welcome,
       OnboardStep.identity,
-      OnboardStep.name,
       OnboardStep.route,
       OnboardStep.desk,
       OnboardStep.invite,
@@ -159,7 +158,7 @@ void main() {
   testWidgets('the tray step offers both switches', (t) async {
     final run = await _world(t);
     final steps = onboardingSteps(desk: true);
-    expect(steps.indexOf(OnboardStep.desk), 4);
+    expect(steps.indexOf(OnboardStep.desk), 3);
     // the step on its own, as the pager shows it
     await t.pumpWidget(
       devApp(
@@ -169,7 +168,7 @@ void main() {
     );
     await _settle(t);
     final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-    pages.jumpToPage(4);
+    pages.jumpToPage(3);
     await _settle(t);
     expect(find.text(l10n.desktopCloseRow), findsOneWidget);
     expect(find.text(l10n.desktopStartRow), findsOneWidget);

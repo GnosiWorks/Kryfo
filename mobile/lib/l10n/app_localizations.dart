@@ -829,13 +829,13 @@ abstract class AppLocalizations {
   /// app/shell.dart
   ///
   /// In en, this message translates to:
-  /// **'Scan their code, or paste what they gave you: a link, an @handle, or a room link.'**
+  /// **'Scan their code, or paste what they gave you: a link, an @name, or a room link.'**
   String get appScanTheirCodeOr;
 
   /// appScanTheirCodeOr as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Paste what they gave you: a link, an @handle, or a room link.'**
+  /// **'Paste what they gave you: a link, an @name, or a room link.'**
   String get appScanTheirCodeOrDesk;
 
   /// app/shell.dart
@@ -865,7 +865,7 @@ abstract class AppLocalizations {
   /// app/shell.dart
   ///
   /// In en, this message translates to:
-  /// **'Show your code, send a link, claim a handle'**
+  /// **'Show your code, send a link, claim an @name'**
   String get appShowYourCodeSend;
 
   /// app/dev_screen.dart
@@ -1678,6 +1678,12 @@ abstract class AppLocalizations {
   /// **'Passphrase must be at least 12 characters'**
   String get backupPassphraseMustBeAt;
 
+  /// screens/backup_screen.dart: under the passphrase field, before anything is typed
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String backupPassphraseAtLeast(int count);
+
   /// screens/backup_screen.dart
   ///
   /// In en, this message translates to:
@@ -2410,6 +2416,12 @@ abstract class AppLocalizations {
   /// **'Could not read that file'**
   String get chatCouldNotReadThat;
 
+  /// chat, group and note to self: toast when a picked file has nothing in it (0 bytes)
+  ///
+  /// In en, this message translates to:
+  /// **'That file is empty'**
+  String get chatFileEmpty;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
@@ -2758,6 +2770,12 @@ abstract class AppLocalizations {
   /// **'Waiting to send'**
   String get chatWaitsToSend;
 
+  /// screens/chat_screen.dart: under our message to someone added by their code or link, while it waits on this phone for them to accept (it goes the moment they do)
+  ///
+  /// In en, this message translates to:
+  /// **'Sends when they accept'**
+  String get chatSendsWhenAccepted;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
@@ -2883,6 +2901,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say hi.'**
   String get chatSayHi;
+
+  /// screens/chat_screen.dart: the empty chat right after accepting a request made by link or code, while their first messages are still on their way (a minute at most); then it says chatSayHi again
+  ///
+  /// In en, this message translates to:
+  /// **'Their messages are on the way…'**
+  String get chatTheirWordsComing;
 
   /// screens/chat_screen.dart
   ///
@@ -4723,12 +4747,6 @@ abstract class AppLocalizations {
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Handle deleted · the page is gone'**
-  String get handleHandleDeletedThePage;
-
-  /// screens/handle_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Public handle'**
   String get handlePublicHandle;
 
@@ -4777,31 +4795,31 @@ abstract class AppLocalizations {
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete this handle'**
+  /// **'Remove my @name'**
   String get handleDeleteThisHandle;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete @{handle}?'**
+  /// **'Remove @{handle}?'**
   String handleDeleteTitle(Object handle);
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Your public page goes away and anyone can claim the name. Chats you already have stay as they are.'**
+  /// **'Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.'**
   String get handleDeleteLine;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete handle'**
+  /// **'Remove my @name'**
   String get handleDeleteYes;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Deleting…'**
+  /// **'Removing…'**
   String get handleDeleting;
 
   /// screens/handle_screen.dart
@@ -5053,13 +5071,13 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Scan their code, send them a link, or type the @handle they gave you.'**
+  /// **'Scan their code, send them a link, or type the @name they gave you.'**
   String get homeScanTheirCodeSend;
 
   /// homeScanTheirCodeSend as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Send them a link, or type the @handle they gave you.'**
+  /// **'Send them a link, or type the @name they gave you.'**
   String get homeScanTheirCodeSendDesk;
 
   /// screens/home_screen.dart
@@ -6151,7 +6169,7 @@ abstract class AppLocalizations {
   /// screens/my_kryfo_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'A public handle'**
+  /// **'A public @name'**
   String get myKryfoAPublicHandle;
 
   /// screens/my_kryfo_screen.dart
@@ -6795,12 +6813,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t reach the relays. Try again in a moment.'**
   String get pairCodeUnreached;
-
-  /// widgets/pair_join.dart, screens/room_create_sheet.dart, screens/room_preview_sheet.dart, app/shell.dart (the Add someone sheet, whose field takes room links): on the Fast route (settingsFast) while Tor is not connected: burner rooms and pair codes always go through Tor, so they wait for it. adding a contact on Fast does not use Tor
-  ///
-  /// In en, this message translates to:
-  /// **'Rooms and pairing codes always go through Tor, also on Fast. They work as soon as Tor connects.'**
-  String get fastRoomsWaitForTor;
 
   /// widgets/pair_join.dart, widgets/pair_code_panel.dart: sharing or looking up a pairing code failed for another reason
   ///
@@ -7593,6 +7605,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accepted'**
   String get requestsAccepted;
+
+  /// screens/requests_screen.dart, screens/chat_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Declined. Their new messages won\'t be kept.'**
+  String get requestsDeclinedNotKept;
 
   /// screens/requests_screen.dart
   ///
@@ -12790,12 +12808,6 @@ abstract class AppLocalizations {
   /// **'Show me in search'**
   String get handleShowInSearch;
 
-  /// the warning under that switch
-  ///
-  /// In en, this message translates to:
-  /// **'Anyone can find this handle and message you.'**
-  String get handleShowInSearchLine;
-
   /// under the switch when on and a name was given
   ///
   /// In en, this message translates to:
@@ -13345,13 +13357,13 @@ abstract class AppLocalizations {
   /// the hidden chats setup flow: shown on every setup, whether or not there are hidden chats
   ///
   /// In en, this message translates to:
-  /// **'This replaces any hidden chats this phone already holds.'**
+  /// **'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces them.'**
   String get flowVaultReplace;
 
   /// flowVaultReplace as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'This replaces any hidden chats this computer already holds.'**
+  /// **'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces the ones this computer holds.'**
   String get flowVaultReplaceDesk;
 
   /// the hidden chats setup flow: above the pad
@@ -13453,7 +13465,7 @@ abstract class AppLocalizations {
   /// the hidden chats setup flow: the last page
   ///
   /// In en, this message translates to:
-  /// **'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.'**
+  /// **'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again. To hide another chat later, open Kryfo with that PIN and choose Hide chat in its menu.'**
   String get flowVaultDoneLine;
 
   /// changing the hidden chats PIN: the last page
@@ -13471,13 +13483,13 @@ abstract class AppLocalizations {
   /// How this works sheet
   ///
   /// In en, this message translates to:
-  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.'**
+  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.'**
   String get howVault;
 
   /// howVault as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.'**
+  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.'**
   String get howVaultDesk;
 
   /// chat menu, home long-press menu and contact page, only while hidden chats are open: moves the chat out of the everyday chat list
@@ -16348,6 +16360,12 @@ abstract class AppLocalizations {
   /// **'This file is {size}. This chat takes files up to {max} until everyone in it updates Kryfo.'**
   String fileTooBigUntilUpdate(String size, String max);
 
+  /// chat and group: toast when a picked file is just over what an older Kryfo in the chat takes, so close its size would read as the limit. max is like 15 MB
+  ///
+  /// In en, this message translates to:
+  /// **'This chat takes files up to {max} until everyone in it updates Kryfo. This one is bigger.'**
+  String fileOverUntilUpdate(String max);
+
   /// chat and group: toast when this phone has sent its day of big files through the files service. calm, says when it works again
   ///
   /// In en, this message translates to:
@@ -17637,30 +17655,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invite a friend to Kryfo'**
   String get homeInviteSomeone;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'A public *@name*, if you like.'**
-  String get onboardingNameHeadline;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.'**
-  String get onboardingNameLine;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Skip for now →'**
-  String get onboardingNameSkip;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Claim @{handle} →'**
-  String onboardingNameClaim(Object handle);
 
   /// screens/onboarding_screen.dart
   ///
@@ -20181,6 +20175,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About {n} min over Tor'**
   String trayTimeMinutes(String n);
+
+  /// sending sheet tray: guess of upload time, under a minute, on the Fast route (settingsFast), where uploads go straight to Kryfo's files server and not over Tor
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute'**
+  String get trayTimeSoonDirect;
+
+  /// sending sheet tray: honest guess of the upload time in whole minutes on the Fast route, where uploads go straight and not over Tor (n in the language's digits)
+  ///
+  /// In en, this message translates to:
+  /// **'About {n} min'**
+  String trayTimeMinutesDirect(String n);
+
+  /// widgets/tor_wait_line.dart, link_view.dart: on the Fast route (settingsFast), when something that always goes through Tor (hidden chats, burner rooms, pairing codes) was opened and Tor has not connected after about 25 seconds. calm, short; it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a Tor connection, trying…'**
+  String get torNeedsTrying;
 
   /// sending sheet tray: the most one file may be (e.g. 50 MB)
   ///
@@ -23079,6 +23091,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get it first · about {size}'**
   String shareGetFirstAbout(String size);
+
+  /// add sheet row, profile row and the card title: the offer of a public @name
+  ///
+  /// In en, this message translates to:
+  /// **'Get an @name'**
+  String get nameOfferTitle;
+
+  /// add sheet row and profile row: the line under "Get an @name"
+  ///
+  /// In en, this message translates to:
+  /// **'So people can add you by name'**
+  String get nameOfferLine;
+
+  /// profile: the line under your claimed @name
+  ///
+  /// In en, this message translates to:
+  /// **'Your @name'**
+  String get nameOfferYours;
+
+  /// remove @name sheet: a second sentence, shown once the registry locks released names
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can claim @{handle} for 30 days.'**
+  String handleRemoveLock(Object handle);
+
+  /// toast after an @name is removed
+  ///
+  /// In en, this message translates to:
+  /// **'@{handle} removed'**
+  String handleRemoved(Object handle);
+
+  /// handle screen, show me in search switch off: what off means
+  ///
+  /// In en, this message translates to:
+  /// **'Off: people can still add you by typing your exact @name.'**
+  String get handleListOff;
+
+  /// handle screen, show me in search switch on: what on means
+  ///
+  /// In en, this message translates to:
+  /// **'On: your @name shows up when people type part of it in search.'**
+  String get handleListOn;
+
+  /// handle screen: the typed name is one this phone let go in the last 30 days; only it can claim it again
+  ///
+  /// In en, this message translates to:
+  /// **'You let this go lately. Only you can take it back.'**
+  String get handleTakeBack;
+
+  /// screens/contact_screen.dart: section over the card with their three words and the safety number
+  ///
+  /// In en, this message translates to:
+  /// **'Who they are'**
+  String get contactWhoTheyAre;
+
+  /// screens/contact_screen.dart: under their three words in that card
+  ///
+  /// In en, this message translates to:
+  /// **'Their three words. The safety number proves it is them.'**
+  String get contactWordsAreTheirs;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

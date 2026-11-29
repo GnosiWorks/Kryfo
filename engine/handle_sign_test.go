@@ -3,6 +3,7 @@ package main
 
 import (
 	"crypto/ed25519"
+	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"net/http"
@@ -20,6 +21,12 @@ func TestHandleMessagesMatchRegistry(t *testing.T) {
 		t.Fatal(got)
 	}
 	if got := handleReleaseMsg("wren", 1790000000); got != "kryfo-handle-release-v2:wren:1790000000" {
+		t.Fatal(got)
+	}
+	if got := handleReleaseMsgV3("wren", 1790000000, "ab"); got != "kryfo-handle-release-v3:wren:1790000000:ab" {
+		t.Fatal(got)
+	}
+	if got := handleLockMsg("wren"); got != "kryfo-handle-lock-v1:wren" {
 		t.Fatal(got)
 	}
 }
@@ -56,7 +63,7 @@ func verifies(t *testing.T, body map[string]string, msg string) bool {
 // handle, the invite and the time, and nothing a release or an old claim is
 func TestHandleClaimBody(t *testing.T) {
 	pub, priv, _ := ed25519.GenerateKey(nil)
-	got := bodyOf(t, handleClaimBody(priv, "wren", signInvite, "hi", 1790000000))
+	got := bodyOf(t, handleClaimBody(priv, "wren", signInvite, "hi", 1790000000, false))
 	if got["handle"] != "wren" || got["invite"] != signInvite || got["bio"] != "hi" ||
 		got["ts"] != "1790000000" || got["v"] != "2" || got["pubkey"] != hex.EncodeToString(pub) {
 		t.Fatalf("body: %v", got)
@@ -77,6 +84,9 @@ func TestHandleClaimBody(t *testing.T) {
 	}
 }
 
+// a release brings its lock: the hash of the key's signature on the name,
+// signed in with the rest (server/handle, releaseMsgV3). ed25519 makes the
+// same signature every time, so the lock is the same for the same key
 func TestHandleReleaseBody(t *testing.T) {
 	pub, priv, _ := ed25519.GenerateKey(nil)
 	got := bodyOf(t, handleReleaseBody(priv, "wren", 1790000000))
@@ -84,17 +94,51 @@ func TestHandleReleaseBody(t *testing.T) {
 		got["pubkey"] != hex.EncodeToString(pub) {
 		t.Fatalf("body: %v", got)
 	}
-	if !verifies(t, got, handleReleaseMsg("wren", 1790000000)) {
+	sum := sha256.Sum256(ed25519.Sign(priv, []byte(handleLockMsg("wren"))))
+	if got["lock"] != hex.EncodeToString(sum[:]) {
+		t.Fatalf("lock: %v", got["lock"])
+	}
+	if again := bodyOf(t, handleReleaseBody(priv, "wren", 1790000005)); again["lock"] != got["lock"] {
+		t.Fatal("the lock changed between two releases")
+	}
+	if got["lock"] == hex.EncodeToString(pub) || got["lock"] == hexSum(pub) {
+		t.Fatal("the lock reads from the key alone")
+	}
+	if !verifies(t, got, handleReleaseMsgV3("wren", 1790000000, got["lock"])) {
 		t.Fatal("the release does not verify")
 	}
 	for _, other := range []string{
 		handleClaimMsg("wren", signInvite, 1790000000),
 		"kryfo-handle-v1:wren",
-		handleReleaseMsg("wren", 1790000001),
+		handleReleaseMsg("wren", 1790000000),
+		handleReleaseMsgV3("wren", 1790000001, got["lock"]),
 	} {
 		if verifies(t, got, other) {
 			t.Errorf("the release also verifies as %q", other)
 		}
+	}
+}
+
+func hexSum(b []byte) string {
+	s := sha256.Sum256(b)
+	return hex.EncodeToString(s[:])
+}
+
+// a reclaim shows the signature whose hash the release left, and only then
+func TestHandleReclaimBody(t *testing.T) {
+	_, priv, _ := ed25519.GenerateKey(nil)
+	plain := bodyOf(t, handleClaimBody(priv, "wren", signInvite, "hi", 1790000000, false))
+	if _, ok := plain["unlock"]; ok {
+		t.Fatal("a plain claim shows the lock's signature")
+	}
+	back := bodyOf(t, handleClaimBody(priv, "wren", signInvite, "hi", 1790000000, true))
+	sig, _ := hex.DecodeString(back["unlock"])
+	release := bodyOf(t, handleReleaseBody(priv, "wren", 1790000000))
+	if hexSum(sig) != release["lock"] {
+		t.Fatal("the reclaim does not open the release's lock")
+	}
+	if !verifies(t, back, handleClaimMsg("wren", signInvite, 1790000000)) {
+		t.Fatal("the reclaim does not verify as a claim")
 	}
 }
 

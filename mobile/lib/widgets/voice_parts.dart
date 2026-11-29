@@ -268,6 +268,8 @@ class VoiceWave extends StatefulWidget {
   final double height;
   // a finger or the mouse drags along it: a thin playhead shows where
   final bool scrubbing;
+  // playing: the fill runs on between the player's position ticks
+  final bool playing;
   const VoiceWave({
     super.key,
     required this.peaks,
@@ -276,23 +278,93 @@ class VoiceWave extends StatefulWidget {
     required this.rest,
     this.height = 22,
     this.scrubbing = false,
+    this.playing = false,
   });
 
   @override
   State<VoiceWave> createState() => _VoiceWaveState();
 }
 
-class _VoiceWaveState extends State<VoiceWave>
-    with SingleTickerProviderStateMixin {
+class _VoiceWaveState extends State<VoiceWave> with TickerProviderStateMixin {
   late final AnimationController _rise = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 380),
     value: widget.peaks == null ? 0 : 1,
   );
 
+  // the player tells where it is a few times a second. between, the fill
+  // runs on at the pace the last two ticks showed, never past one tick's
+  // worth, so it fills smoothly instead of in steps
+  late final _run = createTicker(_ran);
+  final _shown = ValueNotifier<double>(0);
+  double _base = 0;
+  Duration _baseAt = Duration.zero;
+  Duration _now = Duration.zero;
+  double _rate = 0;
+  Duration _gap = Duration.zero;
+
+  void _ran(Duration at) {
+    _now = at;
+    final ahead = at - _baseAt;
+    final span = ahead > _gap ? _gap : ahead;
+    final at2 = (_base + _rate * span.inMicroseconds / 1e6).clamp(0.0, 1.0);
+    // only forward while playing: a tick a hair behind the run waits for it
+    if (at2 > _shown.value) _shown.value = at2;
+  }
+
+  bool get _smooth =>
+      widget.playing && !widget.scrubbing && !motionStill(context);
+
+  void _took(double p, {required bool fresh}) {
+    if (!_smooth) {
+      if (_run.isActive) _run.stop();
+      _rate = 0;
+      _shown.value = p;
+      return;
+    }
+    if (!_run.isActive) {
+      _now = Duration.zero;
+      _baseAt = Duration.zero;
+      _base = p;
+      _rate = 0;
+      _shown.value = p;
+      _run.start();
+      return;
+    }
+    if (!fresh) return;
+    final dt = _now - _baseAt;
+    final moved = p - _base;
+    // a seek or a restart is a jump, not a pace
+    if (dt > Duration.zero && moved > 0 && moved < 0.25) {
+      _rate = moved / (dt.inMicroseconds / 1e6);
+      _gap = dt * 1.2;
+    } else {
+      _rate = 0;
+    }
+    _base = p;
+    _baseAt = _now;
+    if (p > _shown.value || moved <= 0) _shown.value = p;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _shown.value = widget.progress.clamp(0.0, 1.0);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _took(widget.progress.clamp(0.0, 1.0), fresh: false);
+  }
+
   @override
   void didUpdateWidget(VoiceWave old) {
     super.didUpdateWidget(old);
+    _took(
+      widget.progress.clamp(0.0, 1.0),
+      fresh: old.progress != widget.progress,
+    );
     if (old.peaks == null && widget.peaks != null) {
       if (motionStill(context) || !AppFront.now) {
         _rise.value = 1;
@@ -304,6 +376,8 @@ class _VoiceWaveState extends State<VoiceWave>
 
   @override
   void dispose() {
+    _run.dispose();
+    _shown.dispose();
     _rise.dispose();
     super.dispose();
   }
@@ -315,12 +389,12 @@ class _VoiceWaveState extends State<VoiceWave>
       height: widget.height,
       width: double.infinity,
       child: AnimatedBuilder(
-        animation: _rise,
+        animation: Listenable.merge([_rise, _shown]),
         builder: (_, _) => CustomPaint(
           painter: _WavePainter(
             peaks: widget.peaks,
             rise: _rise.value,
-            progress: widget.progress.clamp(0.0, 1.0),
+            progress: _shown.value,
             played: widget.played,
             rest: widget.rest,
             rtl: rtl,

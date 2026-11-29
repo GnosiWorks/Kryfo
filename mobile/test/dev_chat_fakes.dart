@@ -25,6 +25,8 @@ import 'package:kryfo/screens/home_screen.dart';
 import 'package:kryfo/search.dart' show SearchKind;
 import 'package:kryfo/session.dart';
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/widgets/row_gate.dart'
+    show kRevealMost, kRevealSettle, kRevealStep;
 import 'signal_kit.dart';
 
 import 'mem_db.dart';
@@ -48,6 +50,19 @@ DevKey devCard(String keyId, {DevKeyStatus status = DevKeyStatus.current}) {
 
 // the everyday or a decoy's database, as the session reaches it
 class DevTestDb implements HaloDb {
+  // the request cap on the rows there are, through the count the
+  // stand-in gives
+  @override
+  Future<int> requestsFrom(String peerId) => countMessagesFrom(peerId);
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async =>
+      cap == null || await countMessagesFrom(peerId) < cap;
+  @override
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {}
+  @override
+  Future<bool> turnedAway(String peerId) async => false;
+  @override
+  Future<bool> countedRequest(String peerId) async => false;
   // nobody verified under another key: nothing is held
   @override
   Future<bool> keyHeld(String haloId) async => false;
@@ -294,6 +309,10 @@ Future<void> devOpen(
     devApp(home, still: still, locale: locale, scale: scale, routes: routes),
   );
   await t.pump(const Duration(seconds: 1));
+  // a chat's first rows come in a few a frame (row_gate.dart)
+  for (var i = 0; i < kRevealMost ~/ kRevealStep + kRevealSettle + 1; i++) {
+    await t.pump(const Duration(milliseconds: 16));
+  }
 }
 
 // the rows' timers and entrances run out before the next test
