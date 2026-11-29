@@ -829,13 +829,13 @@ abstract class AppLocalizations {
   /// app/shell.dart
   ///
   /// In en, this message translates to:
-  /// **'Scan their code, or paste what they gave you: a link, an @handle, or a room link.'**
+  /// **'Scan their code, or paste what they gave you: a link, an @name, or a room link.'**
   String get appScanTheirCodeOr;
 
   /// appScanTheirCodeOr as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Paste what they gave you: a link, an @handle, or a room link.'**
+  /// **'Paste what they gave you: a link, an @name, or a room link.'**
   String get appScanTheirCodeOrDesk;
 
   /// app/shell.dart
@@ -865,7 +865,7 @@ abstract class AppLocalizations {
   /// app/shell.dart
   ///
   /// In en, this message translates to:
-  /// **'Show your code, send a link, claim a handle'**
+  /// **'Show your code, send a link, claim an @name'**
   String get appShowYourCodeSend;
 
   /// app/dev_screen.dart
@@ -2416,6 +2416,12 @@ abstract class AppLocalizations {
   /// **'Could not read that file'**
   String get chatCouldNotReadThat;
 
+  /// chat, group and note to self: toast when a picked file has nothing in it (0 bytes)
+  ///
+  /// In en, this message translates to:
+  /// **'That file is empty'**
+  String get chatFileEmpty;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
@@ -2764,6 +2770,12 @@ abstract class AppLocalizations {
   /// **'Waiting to send'**
   String get chatWaitsToSend;
 
+  /// screens/chat_screen.dart: under our message to someone added by their code or link, while it waits on this phone for them to accept (it goes the moment they do)
+  ///
+  /// In en, this message translates to:
+  /// **'Sends when they accept'**
+  String get chatSendsWhenAccepted;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
@@ -2889,6 +2901,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say hi.'**
   String get chatSayHi;
+
+  /// screens/chat_screen.dart: the empty chat right after accepting a request made by link or code, while their first messages are still on their way (a minute at most); then it says chatSayHi again
+  ///
+  /// In en, this message translates to:
+  /// **'Their messages are on the way…'**
+  String get chatTheirWordsComing;
 
   /// screens/chat_screen.dart
   ///
@@ -5053,13 +5071,13 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Scan their code, send them a link, or type the @handle they gave you.'**
+  /// **'Scan their code, send them a link, or type the @name they gave you.'**
   String get homeScanTheirCodeSend;
 
   /// homeScanTheirCodeSend as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Send them a link, or type the @handle they gave you.'**
+  /// **'Send them a link, or type the @name they gave you.'**
   String get homeScanTheirCodeSendDesk;
 
   /// screens/home_screen.dart
@@ -6151,7 +6169,7 @@ abstract class AppLocalizations {
   /// screens/my_kryfo_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'A public handle'**
+  /// **'A public @name'**
   String get myKryfoAPublicHandle;
 
   /// screens/my_kryfo_screen.dart
@@ -13243,13 +13261,13 @@ abstract class AppLocalizations {
   /// the hidden chats setup flow: shown on every setup, whether or not there are hidden chats
   ///
   /// In en, this message translates to:
-  /// **'This replaces any hidden chats this phone already holds.'**
+  /// **'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces them.'**
   String get flowVaultReplace;
 
   /// flowVaultReplace as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'This replaces any hidden chats this computer already holds.'**
+  /// **'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces the ones this computer holds.'**
   String get flowVaultReplaceDesk;
 
   /// the hidden chats setup flow: above the pad
@@ -13351,7 +13369,7 @@ abstract class AppLocalizations {
   /// the hidden chats setup flow: the last page
   ///
   /// In en, this message translates to:
-  /// **'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.'**
+  /// **'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again. To hide another chat later, open Kryfo with that PIN and choose Hide chat in its menu.'**
   String get flowVaultDoneLine;
 
   /// changing the hidden chats PIN: the last page
@@ -13369,13 +13387,13 @@ abstract class AppLocalizations {
   /// How this works sheet
   ///
   /// In en, this message translates to:
-  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.'**
+  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.'**
   String get howVault;
 
   /// howVault as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.'**
+  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.'**
   String get howVaultDesk;
 
   /// chat menu, home long-press menu and contact page, only while hidden chats are open: moves the chat out of the everyday chat list
@@ -16245,6 +16263,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This file is {size}. This chat takes files up to {max} until everyone in it updates Kryfo.'**
   String fileTooBigUntilUpdate(String size, String max);
+
+  /// chat and group: toast when a picked file is just over what an older Kryfo in the chat takes, so close its size would read as the limit. max is like 15 MB
+  ///
+  /// In en, this message translates to:
+  /// **'This chat takes files up to {max} until everyone in it updates Kryfo. This one is bigger.'**
+  String fileOverUntilUpdate(String max);
 
   /// chat and group: toast when this phone has sent its day of big files through the files service. calm, says when it works again
   ///

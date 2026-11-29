@@ -1414,6 +1414,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatCouldNotReadThat => 'Không đọc được tệp đó';
 
   @override
+  String get chatFileEmpty => 'Tệp đó trống';
+
+  @override
   String get chatCouldNotCleanThat => 'Không làm sạch được video đó';
 
   @override
@@ -1594,6 +1597,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatWaitsToSend => 'Đang chờ gửi';
 
   @override
+  String get chatSendsWhenAccepted => 'Sẽ gửi khi họ chấp nhận';
+
+  @override
   String get chatTheyMayNotKnow => 'Có thể họ chưa biết bạn đã chấp nhận';
 
   @override
@@ -1668,6 +1674,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Gửi lời chào.';
+
+  @override
+  String get chatTheirWordsComing => 'Tin nhắn của họ đang đến…';
 
   @override
   String get chatJustTheTwoOf => 'Chỉ hai bạn với nhau, được mã hóa đầu cuối.';
@@ -7607,10 +7616,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultDigits => 'Mã PIN của bạn cũng nên có từ sáu chữ số trở lên, vì ai đang nhìn cũng có thể đếm các dấu chấm.';
 
   @override
-  String get flowVaultReplace => 'Việc này thay thế mọi trò chuyện ẩn mà điện thoại này đang có.';
+  String get flowVaultReplace => 'Đã thiết lập rồi? Mở Kryfo bằng mã PIN trò chuyện ẩn và chọn Ẩn trò chuyện trong menu của một trò chuyện. Việc này thay thế mọi trò chuyện ẩn mà điện thoại này đang có.';
 
   @override
-  String get flowVaultReplaceDesk => 'Việc này thay thế mọi trò chuyện ẩn mà máy tính này đang có.';
+  String get flowVaultReplaceDesk => 'Đã thiết lập rồi? Mở Kryfo bằng mã PIN trò chuyện ẩn và chọn Ẩn trò chuyện trong menu của một trò chuyện. Việc này thay thế mọi trò chuyện ẩn mà máy tính này đang có.';
 
   @override
   String get flowVaultChoose => 'Chọn mã PIN trò chuyện ẩn';
@@ -7672,7 +7681,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultDone => 'Đã thiết lập trò chuyện ẩn';
 
   @override
-  String get flowVaultDoneLine => 'Nhập mã PIN trò chuyện ẩn ở màn hình khóa để xem chúng. Chuyển sang ứng dụng khác là chúng lại khuất đi.';
+  String get flowVaultDoneLine => 'Nhập mã PIN trò chuyện ẩn ở màn hình khóa để xem chúng. Chuyển sang ứng dụng khác là chúng lại khuất đi. Để ẩn thêm một trò chuyện sau này, mở Kryfo bằng mã PIN đó và chọn Ẩn trò chuyện trong menu của nó.';
 
   @override
   String get flowVaultChanged => 'Đã đổi mã PIN trò chuyện ẩn';
@@ -7681,10 +7690,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultChangedLine => 'Trò chuyện ẩn của bạn giờ mở bằng mã mới. Mã cũ không còn mở được gì.';
 
   @override
-  String get howVault => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN và vân tay của bạn mở mà không có chúng. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà điện thoại này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
+  String get howVault => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN và vân tay của bạn mở mà không có chúng. Để ẩn thêm trò chuyện, mở Kryfo bằng mã PIN đó và chọn Ẩn trò chuyện. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà điện thoại này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
 
   @override
-  String get howVaultDesk => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN của bạn mở mà không có chúng. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà máy tính này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
+  String get howVaultDesk => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN của bạn mở mà không có chúng. Để ẩn thêm trò chuyện, mở Kryfo bằng mã PIN đó và chọn Ẩn trò chuyện. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà máy tính này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
 
   @override
   String get chatHide => 'Ẩn trò chuyện';
@@ -9311,6 +9320,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Tệp này nặng $size. Trong cuộc trò chuyện này, tệp chỉ được tối đa $max cho đến khi mọi người cập nhật Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'Trong cuộc trò chuyện này, tệp chỉ được tối đa $max cho đến khi mọi người cập nhật Kryfo. Tệp này lớn hơn.';
   }
 
   @override

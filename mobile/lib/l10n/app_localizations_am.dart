@@ -1429,6 +1429,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatCouldNotReadThat => 'ያንን ፋይል ማንበብ አልተቻለም';
 
   @override
+  String get chatFileEmpty => 'ያ ፋይል ባዶ ነው';
+
+  @override
   String get chatCouldNotCleanThat => 'ያንን ቪዲዮ ማጽዳት አልተቻለም';
 
   @override
@@ -1609,6 +1612,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatWaitsToSend => 'ለመላክ በመጠበቅ ላይ';
 
   @override
+  String get chatSendsWhenAccepted => 'ሲቀበሉ ይላካል';
+
+  @override
   String get chatTheyMayNotKnow => 'እንደተቀበሉ ላያውቁ ይችላሉ';
 
   @override
@@ -1683,6 +1689,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get chatSayHi => 'ሰላም ይበሉ።';
+
+  @override
+  String get chatTheirWordsComing => 'መልእክቶቻቸው በመንገድ ላይ ናቸው…';
 
   @override
   String get chatJustTheTwoOf => 'እርስዎ ሁለታችሁ ብቻ፣ ከጫፍ እስከ ጫፍ የተመሰጠረ።';
@@ -7653,10 +7662,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get flowVaultDigits => 'የሚመለከተው ሰው ነጥቦቹን መቁጠር ስለሚችል PINዎንም ስድስት አሃዝ ወይም ከዚያ በላይ ያድርጉት።';
 
   @override
-  String get flowVaultReplace => 'ይህ ስልክ አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
+  String get flowVaultReplace => 'አስቀድመው አዘጋጅተዋል? Kryfoን በተደበቁ ውይይቶች PINዎ ይክፈቱ እና በማንኛውም ውይይት ምናሌ ውስጥ ውይይቱን ደብቅ የሚለውን ይምረጡ። ይህ ስልክ አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
 
   @override
-  String get flowVaultReplaceDesk => 'ይህ ኮምፒውተር አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
+  String get flowVaultReplaceDesk => 'አስቀድመው አዘጋጅተዋል? Kryfoን በተደበቁ ውይይቶች PINዎ ይክፈቱ እና በማንኛውም ውይይት ምናሌ ውስጥ ውይይቱን ደብቅ የሚለውን ይምረጡ። ይህ ኮምፒውተር አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
 
   @override
   String get flowVaultChoose => 'የተደበቁ ውይይቶች PIN ይምረጡ';
@@ -7719,7 +7728,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get flowVaultDone => 'የተደበቁ ውይይቶች ተዘጋጅተዋል';
 
   @override
-  String get flowVaultDoneLine => 'እነሱን ለማየት በመቆለፊያ ማያው ላይ የተደበቁ ውይይቶች PINዎን ይተይቡ። ወደ ሌላ ሲቀይሩ እንደገና ከእይታ ውጪ ይሆናሉ።';
+  String get flowVaultDoneLine => 'እነሱን ለማየት በመቆለፊያ ማያው ላይ የተደበቁ ውይይቶች PINዎን ይተይቡ። ወደ ሌላ ሲቀይሩ እንደገና ከእይታ ውጪ ይሆናሉ። በኋላ ሌላ ውይይት ለመደበቅ Kryfoን በዚያ PIN ይክፈቱ እና በውይይቱ ምናሌ ውስጥ ውይይቱን ደብቅ የሚለውን ይምረጡ።';
 
   @override
   String get flowVaultChanged => 'የተደበቁ ውይይቶች PIN ተቀይሯል';
@@ -7728,10 +7737,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get flowVaultChangedLine => 'የተደበቁ ውይይቶችዎ በአዲሱ ይከፈታሉ። አሮጌው አሁን ምንም አይከፍትም።';
 
   @override
-  String get howVault => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ እና የጣት አሻራዎ ያለ እነሱ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ስልክ የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
+  String get howVault => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ እና የጣት አሻራዎ ያለ እነሱ። ተጨማሪ ውይይቶችን ለመደበቅ Kryfoን በእሱ ይክፈቱ እና ውይይቱን ደብቅ የሚለውን ይምረጡ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ስልክ የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
 
   @override
-  String get howVaultDesk => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ ያለ እነሱ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ኮምፒውተር የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
+  String get howVaultDesk => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ ያለ እነሱ። ተጨማሪ ውይይቶችን ለመደበቅ Kryfoን በእሱ ይክፈቱ እና ውይይቱን ደብቅ የሚለውን ይምረጡ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ኮምፒውተር የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
 
   @override
   String get chatHide => 'ውይይቱን ደብቅ';
@@ -9362,6 +9371,11 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'ይህ ፋይል $size ነው። በዚህ ውይይት ያለ ሁሉ Kryfoን እስኪያዘምን ድረስ ይህ ውይይት እስከ $max ያሉ ፋይሎችን ይቀበላል።';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'በዚህ ውይይት ያለ ሁሉ Kryfoን እስኪያዘምን ድረስ ይህ ውይይት እስከ $max ያሉ ፋይሎችን ይቀበላል። ይህ የበለጠ ትልቅ ነው።';
   }
 
   @override

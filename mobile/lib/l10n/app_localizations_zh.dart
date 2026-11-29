@@ -1414,6 +1414,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatCouldNotReadThat => '无法读取这个文件';
 
   @override
+  String get chatFileEmpty => '这个文件是空的';
+
+  @override
   String get chatCouldNotCleanThat => '无法清理这个视频';
 
   @override
@@ -1594,6 +1597,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatWaitsToSend => '等待发送';
 
   @override
+  String get chatSendsWhenAccepted => '对方接受后发送';
+
+  @override
   String get chatTheyMayNotKnow => '对方可能还不知道你已接受';
 
   @override
@@ -1668,6 +1674,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatSayHi => '打个招呼。';
+
+  @override
+  String get chatTheirWordsComing => '对方的消息正在路上…';
 
   @override
   String get chatJustTheTwoOf => '只有你们两个人，端到端加密。';
@@ -7607,10 +7616,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultDigits => '你的 PIN 码也最好用六位或更多，因为旁边看着的人能数出圆点。';
 
   @override
-  String get flowVaultReplace => '这会替换这部手机上已有的任何隐藏聊天。';
+  String get flowVaultReplace => '已经设置过了？用隐藏聊天 PIN 打开 Kryfo，在任意聊天的菜单里选“隐藏此聊天”。这会替换这部手机上已有的任何隐藏聊天。';
 
   @override
-  String get flowVaultReplaceDesk => '这会替换这台电脑上已有的任何隐藏聊天。';
+  String get flowVaultReplaceDesk => '已经设置过了？用隐藏聊天 PIN 打开 Kryfo，在任意聊天的菜单里选“隐藏此聊天”。这会替换这台电脑上已有的任何隐藏聊天。';
 
   @override
   String get flowVaultChoose => '选择一个隐藏聊天 PIN';
@@ -7672,7 +7681,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultDone => '隐藏聊天已设置';
 
   @override
-  String get flowVaultDoneLine => '在锁屏上输入隐藏聊天 PIN 就能看到它们。切到别的应用，它们就又藏起来了。';
+  String get flowVaultDoneLine => '在锁屏上输入隐藏聊天 PIN 就能看到它们。切到别的应用，它们就又藏起来了。以后想再隐藏一个聊天，用这个 PIN 打开 Kryfo，在它的菜单里选“隐藏此聊天”。';
 
   @override
   String get flowVaultChanged => '隐藏聊天 PIN 已更改';
@@ -7681,10 +7690,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultChangedLine => '你的隐藏聊天现在用新的打开。旧的什么也打不开了。';
 
   @override
-  String get howVault => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码和指纹打开的则没有。重新设置隐藏聊天，会替换这部手机上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
+  String get howVault => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码和指纹打开的则没有。想隐藏更多聊天，用它打开 Kryfo，选“隐藏此聊天”。重新设置隐藏聊天，会替换这部手机上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
 
   @override
-  String get howVaultDesk => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码打开的则没有。重新设置隐藏聊天，会替换这台电脑上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
+  String get howVaultDesk => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码打开的则没有。想隐藏更多聊天，用它打开 Kryfo，选“隐藏此聊天”。重新设置隐藏聊天，会替换这台电脑上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
 
   @override
   String get chatHide => '隐藏此聊天';
@@ -9311,6 +9320,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return '这个文件有 $size。在所有人更新 Kryfo 之前，这个聊天里的文件最大为 $max。';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return '在所有人更新 Kryfo 之前，这个聊天里的文件最大为 $max。这个更大。';
   }
 
   @override
@@ -14641,6 +14655,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatCouldNotReadThat => '無法讀取那個檔案';
 
   @override
+  String get chatFileEmpty => '那個檔案是空的';
+
+  @override
   String get chatCouldNotCleanThat => '無法清理那段影片';
 
   @override
@@ -14821,6 +14838,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatWaitsToSend => '等待傳送';
 
   @override
+  String get chatSendsWhenAccepted => '對方接受後傳送';
+
+  @override
   String get chatTheyMayNotKnow => '對方可能還不知道你已接受';
 
   @override
@@ -14895,6 +14915,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatSayHi => '打聲招呼吧。';
+
+  @override
+  String get chatTheirWordsComing => '對方的訊息正在路上…';
 
   @override
   String get chatJustTheTwoOf => '只有你們兩個，端對端加密。';
@@ -20834,10 +20857,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultDigits => '你的 PIN 碼也最好用六位數或更多，因為旁邊看著的人數得出圓點。';
 
   @override
-  String get flowVaultReplace => '這會取代這支手機上已有的任何隱藏聊天。';
+  String get flowVaultReplace => '已經設定過了？用隱藏聊天 PIN 開啟 Kryfo，在任一聊天的選單裡選「隱藏此聊天」。這會取代這支手機上已有的任何隱藏聊天。';
 
   @override
-  String get flowVaultReplaceDesk => '這會取代這台電腦上已有的任何隱藏聊天。';
+  String get flowVaultReplaceDesk => '已經設定過了？用隱藏聊天 PIN 開啟 Kryfo，在任一聊天的選單裡選「隱藏此聊天」。這會取代這台電腦上已有的任何隱藏聊天。';
 
   @override
   String get flowVaultChoose => '選擇一組隱藏聊天 PIN';
@@ -20899,7 +20922,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultDone => '已設定隱藏聊天';
 
   @override
-  String get flowVaultDoneLine => '在鎖定畫面輸入隱藏聊天 PIN 就能看到它們。切換到別的應用程式，它們就又藏起來了。';
+  String get flowVaultDoneLine => '在鎖定畫面輸入隱藏聊天 PIN 就能看到它們。切換到別的應用程式，它們就又藏起來了。之後想再隱藏一個聊天，用這個 PIN 開啟 Kryfo，在它的選單裡選「隱藏此聊天」。';
 
   @override
   String get flowVaultChanged => '已變更隱藏聊天 PIN';
@@ -20908,10 +20931,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultChangedLine => '你的隱藏聊天現在用新的開啟。舊的什麼也打不開了。';
 
   @override
-  String get howVault => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼和指紋開啟的則沒有。重新設定隱藏聊天，會取代這支手機上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
+  String get howVault => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼和指紋開啟的則沒有。想隱藏更多聊天，用它開啟 Kryfo，選「隱藏此聊天」。重新設定隱藏聊天，會取代這支手機上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
 
   @override
-  String get howVaultDesk => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼開啟的則沒有。重新設定隱藏聊天，會取代這台電腦上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
+  String get howVaultDesk => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼開啟的則沒有。想隱藏更多聊天，用它開啟 Kryfo，選「隱藏此聊天」。重新設定隱藏聊天，會取代這台電腦上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
 
   @override
   String get chatHide => '隱藏此聊天';
@@ -22420,6 +22443,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return '這個檔案有 $size。在所有人更新 Kryfo 之前，這個聊天裡的檔案最大為 $max。';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return '在所有人更新 Kryfo 之前，這個聊天裡的檔案最大為 $max。這個更大。';
   }
 
   @override

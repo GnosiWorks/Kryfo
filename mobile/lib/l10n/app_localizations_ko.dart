@@ -1414,6 +1414,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatCouldNotReadThat => '그 파일을 읽을 수 없어요';
 
   @override
+  String get chatFileEmpty => '그 파일은 비어 있어요';
+
+  @override
   String get chatCouldNotCleanThat => '그 동영상을 정리할 수 없어요';
 
   @override
@@ -1594,6 +1597,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatWaitsToSend => '보내기 대기 중';
 
   @override
+  String get chatSendsWhenAccepted => '상대가 수락하면 보내져요';
+
+  @override
   String get chatTheyMayNotKnow => '상대가 내가 수락한 걸 모를 수도 있어요';
 
   @override
@@ -1667,6 +1673,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chatSayHi => '인사해 보세요.';
+
+  @override
+  String get chatTheirWordsComing => '메시지가 오고 있어요…';
 
   @override
   String get chatJustTheTwoOf => '두 사람만의 대화, 종단 간 암호화돼요.';
@@ -7606,10 +7615,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultDigits => '평소 PIN도 6자리 이상으로 하세요. 지켜보는 사람이 점 개수를 셀 수 있으니까요.';
 
   @override
-  String get flowVaultReplace => '이 휴대폰에 이미 있는 숨긴 채팅은 바뀌어요.';
+  String get flowVaultReplace => '이미 설정했나요? 숨긴 채팅 PIN으로 Kryfo를 열고 채팅 메뉴에서 채팅 숨기기를 고르세요. 이 휴대폰에 이미 있는 숨긴 채팅은 바뀌어요.';
 
   @override
-  String get flowVaultReplaceDesk => '이 컴퓨터에 이미 있는 숨긴 채팅은 바뀌어요.';
+  String get flowVaultReplaceDesk => '이미 설정했나요? 숨긴 채팅 PIN으로 Kryfo를 열고 채팅 메뉴에서 채팅 숨기기를 고르세요. 이 컴퓨터에 이미 있는 숨긴 채팅은 바뀌어요.';
 
   @override
   String get flowVaultChoose => '숨긴 채팅 PIN 정하기';
@@ -7671,7 +7680,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultDone => '숨긴 채팅 설정됨';
 
   @override
-  String get flowVaultDoneLine => '보려면 잠금 화면에서 숨긴 채팅 PIN을 입력하세요. 다른 앱으로 전환하면 다시 보이지 않아요.';
+  String get flowVaultDoneLine => '보려면 잠금 화면에서 숨긴 채팅 PIN을 입력하세요. 다른 앱으로 전환하면 다시 보이지 않아요. 나중에 채팅을 더 숨기려면 그 PIN으로 Kryfo를 열고 채팅 메뉴에서 채팅 숨기기를 고르세요.';
 
   @override
   String get flowVaultChanged => '숨긴 채팅 PIN을 바꿨어요';
@@ -7680,10 +7689,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultChangedLine => '숨긴 채팅은 새 PIN으로 열려요. 이전 PIN으로는 이제 아무것도 열리지 않아요.';
 
   @override
-  String get howVault => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN과 지문은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 휴대폰에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
+  String get howVault => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN과 지문은 그것들이 없는 Kryfo를 열어요. 채팅을 더 숨기려면 그 PIN으로 Kryfo를 열고 채팅 숨기기를 고르세요. 숨긴 채팅을 다시 설정하면 이 휴대폰에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
-  String get howVaultDesk => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 컴퓨터에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
+  String get howVaultDesk => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN은 그것들이 없는 Kryfo를 열어요. 채팅을 더 숨기려면 그 PIN으로 Kryfo를 열고 채팅 숨기기를 고르세요. 숨긴 채팅을 다시 설정하면 이 컴퓨터에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
   String get chatHide => '채팅 숨기기';
@@ -9310,6 +9319,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return '이 파일은 $size예요. 이 채팅의 모두가 Kryfo를 업데이트할 때까지 파일은 최대 $max까지예요.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return '이 채팅의 모두가 Kryfo를 업데이트할 때까지 파일은 최대 $max까지예요. 이 파일은 더 커요.';
   }
 
   @override

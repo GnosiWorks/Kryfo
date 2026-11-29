@@ -43,21 +43,24 @@ String humanFileSize(int bytes) {
   return l10n.mediaBubblesMb(decimal((bytes / (1024 * 1024)), 1));
 }
 
+/// a limit as it is said: whole megabytes when it is some
+String limitSize(int max) => max >= 1024 * 1024 && max % (1024 * 1024) == 0
+    ? l10n.mediaBubblesMb(whole(max ~/ (1024 * 1024)))
+    : humanFileSize(max);
+
 /// the line for a file over the limit. a size that would read the same as
-/// the limit is given in whole kb, rounded up, so the two never match. a
-/// limit under the full one is a chat with a phone not yet updated, and
-/// the line says so
+/// the limit only says it is bigger. a limit under the full one is a chat
+/// with a phone not yet updated, and the line says so
 String fileTooBigLine(int bytes, [int max = kMaxFileBytes]) {
-  final line = max < kMaxFileBytes
-      ? l10n.fileTooBigUntilUpdate
-      : l10n.fileTooBig;
+  final old = max < kMaxFileBytes;
+  final most = limitSize(max);
   final size = humanFileSize(bytes);
-  final most = humanFileSize(max);
-  if (size != most) return line(size, most);
-  return line(
-    l10n.mediaBubblesKb(whole((bytes / 1024).ceil())),
-    l10n.mediaBubblesKb(whole(max ~/ 1024)),
-  );
+  if (size == humanFileSize(max)) {
+    return old ? l10n.fileOverUntilUpdate(most) : l10n.shareFileOverLimit(most);
+  }
+  return old
+      ? l10n.fileTooBigUntilUpdate(size, most)
+      : l10n.fileTooBig(size, most);
 }
 
 IconData fileGlyph(FileKind k) => switch (k) {

@@ -1429,6 +1429,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatCouldNotReadThat => 'Impossible de lire ce fichier';
 
   @override
+  String get chatFileEmpty => 'Ce fichier est vide';
+
+  @override
   String get chatCouldNotCleanThat => 'Impossible de nettoyer cette vidéo';
 
   @override
@@ -1609,6 +1612,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatWaitsToSend => 'En attente d’envoi';
 
   @override
+  String get chatSendsWhenAccepted => 'Partira quand la personne acceptera';
+
+  @override
   String get chatTheyMayNotKnow => 'Cette personne ne sait peut-être pas que vous avez accepté';
 
   @override
@@ -1683,6 +1689,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Dites bonjour.';
+
+  @override
+  String get chatTheirWordsComing => 'Ses messages sont en route…';
 
   @override
   String get chatJustTheTwoOf => 'Juste vous deux, chiffré de bout en bout.';
@@ -7655,10 +7664,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flowVaultDigits => 'Donnez aussi six chiffres ou plus à votre code PIN, car quiconque regarde peut compter les points.';
 
   @override
-  String get flowVaultReplace => 'Ceci remplace toutes les discussions masquées que ce téléphone contient déjà.';
+  String get flowVaultReplace => 'Déjà configuré ? Ouvrez Kryfo avec votre code des discussions masquées et choisissez Masquer la discussion dans le menu d’une discussion. Ceci remplace toutes les discussions masquées que ce téléphone contient déjà.';
 
   @override
-  String get flowVaultReplaceDesk => 'Ceci remplace toutes les discussions masquées que cet ordinateur contient déjà.';
+  String get flowVaultReplaceDesk => 'Déjà configuré ? Ouvrez Kryfo avec votre code des discussions masquées et choisissez Masquer la discussion dans le menu d’une discussion. Ceci remplace toutes les discussions masquées que cet ordinateur contient déjà.';
 
   @override
   String get flowVaultChoose => 'Choisissez un code des discussions masquées';
@@ -7721,7 +7730,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flowVaultDone => 'Discussions masquées configurées';
 
   @override
-  String get flowVaultDoneLine => 'Tapez votre code des discussions masquées sur l’écran de verrouillage pour les voir. Passez à une autre app, et elles sont de nouveau hors de vue.';
+  String get flowVaultDoneLine => 'Tapez votre code des discussions masquées sur l’écran de verrouillage pour les voir. Passez à une autre app, et elles sont de nouveau hors de vue. Pour masquer une autre discussion plus tard, ouvrez Kryfo avec ce code et choisissez Masquer la discussion dans son menu.';
 
   @override
   String get flowVaultChanged => 'Code des discussions masquées changé';
@@ -7730,10 +7739,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flowVaultChangedLine => 'Vos discussions masquées s’ouvrent avec le nouveau. L’ancien n’ouvre plus rien.';
 
   @override
-  String get howVault => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN et votre empreinte sans elles. Configurer à nouveau les discussions masquées remplace celles que ce téléphone contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
+  String get howVault => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN et votre empreinte sans elles. Pour masquer d’autres discussions, ouvrez Kryfo avec ce code et choisissez Masquer la discussion. Configurer à nouveau les discussions masquées remplace celles que ce téléphone contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
 
   @override
-  String get howVaultDesk => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN sans elles. Configurer à nouveau les discussions masquées remplace celles que cet ordinateur contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
+  String get howVaultDesk => 'Votre code des discussions masquées ouvre Kryfo avec vos discussions masquées, votre code PIN sans elles. Pour masquer d’autres discussions, ouvrez Kryfo avec ce code et choisissez Masquer la discussion. Configurer à nouveau les discussions masquées remplace celles que cet ordinateur contient. Si vous oubliez le code des discussions masquées, elles sont perdues pour de bon.';
 
   @override
   String get chatHide => 'Masquer la discussion';
@@ -9364,6 +9373,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Ce fichier fait $size. Dans cette discussion, les fichiers peuvent faire jusqu’à $max tant que tout le monde n’a pas mis à jour Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'Dans cette discussion, les fichiers peuvent faire jusqu’à $max tant que tout le monde n’a pas mis à jour Kryfo. Celui-ci est plus gros.';
   }
 
   @override

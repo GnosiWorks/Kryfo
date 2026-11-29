@@ -29,6 +29,7 @@ import '../picked.dart';
 import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
+import '../accept_wait.dart' show acceptWaitLeft;
 import '../album.dart';
 import '../widgets/paced_edit_scroll.dart';
 import '../widgets/file_stack.dart';
@@ -68,6 +69,7 @@ import '../widgets/media_bubbles.dart'
     show
         VoiceBubble,
         humanFileSize,
+        limitSize,
         VoiceMakingBubble,
         fileCard,
         fileTooBigLine,
@@ -706,6 +708,8 @@ Widget _outMark(
   required bool unconfirmed,
   required Color color,
   bool waits = false,
+  // parked for their answer to the hello: it sends when they accept
+  bool helloParked = false,
   bool word = true,
 }) => TickSwap(
   child: waits
@@ -714,7 +718,9 @@ Widget _outMark(
           key: const ValueKey('waits'),
           size: 10,
           color: color,
-          semanticLabel: l10n.chatWaitsToSend,
+          semanticLabel: helloParked
+              ? l10n.chatSendsWhenAccepted
+              : l10n.chatWaitsToSend,
         )
       : unconfirmed
       ? Icon(
@@ -1621,6 +1627,19 @@ class _ChatScreenState extends State<ChatScreen>
   // no card under it
   bool get _plainLinks =>
       !_isDev && (_requestPending || (!_accepted && _recvCount > 0));
+  // a request by link or code just accepted: their words are on their way
+  // for a minute at most, then the plain empty chat comes back
+  Timer? _comingEnds;
+  bool _wordsComing() {
+    final left = acceptWaitLeft(widget.peerHaloId);
+    if (left == null) return false;
+    _comingEnds ??= Timer(left, () {
+      _comingEnds = null;
+      if (mounted) setState(() {});
+    });
+    return true;
+  }
+
   // someone added here who knows nothing of it: nothing went to them and
   // nothing came (anything that came marks them engaged), so they hear of
   // this phone only with a first message
@@ -3523,6 +3542,7 @@ class _ChatScreenState extends State<ChatScreen>
                             transcripts: _transcripts,
                             plainLinks: _plainLinks,
                             waitsAccept: _waitsAccept,
+                            helloWaits: _helloWait.waits,
                           ),
                         ),
                         builder: (_, t, child) => Transform.scale(
@@ -5705,7 +5725,7 @@ class _ChatScreenState extends State<ChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.chatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitFor(widget.peerHaloId);
@@ -7174,6 +7194,7 @@ class _ChatScreenState extends State<ChatScreen>
           linkBySender: _linkPreview(m)?['by'] == 'sender',
           plainLinks: _plainLinks,
           waitsAccept: _waitsAccept,
+          helloWaits: _helloWait.waits,
           firstInGroup: firstInGroup,
           lastInGroup: lastInGroup,
           revealed: m.msgUid != null && m.msgUid == _revealedUid,
@@ -7349,6 +7370,7 @@ class _ChatScreenState extends State<ChatScreen>
 
   @override
   void dispose() {
+    _comingEnds?.cancel();
     _rowTicks.dispose();
     _reveal.dispose();
     formatCache.removeListener(_formatsIn);
@@ -8462,10 +8484,7 @@ class _ChatScreenState extends State<ChatScreen>
             if (over != null) {
               showHaloToast(
                 context,
-                l10n.sharePhotoOverLimit(
-                  humanFileSize(over),
-                  humanFileSize(most),
-                ),
+                l10n.sharePhotoOverLimit(humanFileSize(over), limitSize(most)),
               );
             }
             if (fit.isEmpty) return Future.value(null);
@@ -8844,7 +8863,12 @@ class _ChatScreenState extends State<ChatScreen>
                                 (_messages.isEmpty && !(_barKnown && _hiKnown))
                             ? const SizedBox.shrink(key: ValueKey('wait'))
                             : _messages.isEmpty
-                            ? _sayHi
+                            ? _wordsComing()
+                                  ? const _EmptyConversation(
+                                      key: ValueKey('coming'),
+                                      coming: true,
+                                    )
+                                  : _sayHi
                                   // holds the room the card sits over
                                   ? const SizedBox.expand(key: ValueKey('hi'))
                                   : const _EmptyConversation(
@@ -10363,6 +10387,8 @@ class _Bubble extends StatelessWidget {
   final bool plainLinks;
   // a request they have not accepted: no pill, one tick once it went
   final bool waitsAccept;
+  // added by a hello not answered yet: what is ours waits for it
+  final bool helloWaits;
   // a sticker row: the chat's budget, its place in it, and its flight
   final StickerBudget? stickers;
   final int stickerOrder;
@@ -10424,6 +10450,7 @@ class _Bubble extends StatelessWidget {
     this.linkBySender = false,
     this.plainLinks = false,
     this.waitsAccept = false,
+    this.helloWaits = false,
     this.firstInGroup = true,
     this.lastInGroup = true,
     this.unconfirmed = false,
@@ -10548,6 +10575,8 @@ class _Bubble extends StatelessWidget {
     // ours that cannot go yet, or went and is not with them after a while
     // (a session starting afresh, their phone away): never a bare clock,
     // the pill says what it waits for
+    // a request from a code or link add waits for their answer to the hello
+    final helloParked = parked && helloWaits;
     final waitsThem =
         isOut &&
         !pending &&
@@ -11380,6 +11409,8 @@ class _Bubble extends StatelessWidget {
                                                                     unconfirmed ||
                                                                     waitsAck,
                                                                 waits: parked,
+                                                                helloParked:
+                                                                    helloParked,
                                                                 color:
                                                                     metaColor,
                                                                 word: newestOut,
@@ -11622,6 +11653,9 @@ class _Bubble extends StatelessWidget {
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
                                   waiting: waitsThem,
+                                  waitingLabel: helloParked
+                                      ? l10n.chatSendsWhenAccepted
+                                      : null,
                                 ),
                               ],
                             ),
@@ -12113,7 +12147,9 @@ class _ReplyQuoteBar extends StatelessWidget {
 }
 
 class _EmptyConversation extends StatelessWidget {
-  const _EmptyConversation({super.key});
+  const _EmptyConversation({super.key, this.coming = false});
+  // their first words are on the way, after an accept
+  final bool coming;
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -12160,7 +12196,7 @@ class _EmptyConversation extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                l10n.chatSayHi,
+                coming ? l10n.chatTheirWordsComing : l10n.chatSayHi,
                 textAlign: TextAlign.center,
                 style: HaloType.serif(
                   size: 24,

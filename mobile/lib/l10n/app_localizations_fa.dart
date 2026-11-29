@@ -1429,6 +1429,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatCouldNotReadThat => 'آن فایل خوانده نشد';
 
   @override
+  String get chatFileEmpty => 'آن فایل خالی است';
+
+  @override
   String get chatCouldNotCleanThat => 'تمیز کردن آن ویدیو ممکن نشد';
 
   @override
@@ -1609,6 +1612,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatWaitsToSend => 'در انتظار ارسال';
 
   @override
+  String get chatSendsWhenAccepted => 'وقتی بپذیرد فرستاده می‌شود';
+
+  @override
   String get chatTheyMayNotKnow => 'شاید نداند که پذیرفته‌اید';
 
   @override
@@ -1683,6 +1689,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatSayHi => 'سلام کنید.';
+
+  @override
+  String get chatTheirWordsComing => 'پیام‌هایش در راه است…';
 
   @override
   String get chatJustTheTwoOf => 'فقط شما دو نفر، با رمزگذاری سرتاسری.';
@@ -7650,10 +7659,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultDigits => 'PIN خود را هم شش رقمی یا بیشتر کنید، چون هر کسی که نگاه می‌کند می‌تواند نقطه‌ها را بشمارد.';
 
   @override
-  String get flowVaultReplace => 'این کار جای هر گفت‌وگوی پنهانی را که این گوشی از قبل دارد می‌گیرد.';
+  String get flowVaultReplace => 'قبلاً راه‌اندازی کرده‌اید؟ Kryfo را با PIN گفت‌وگوهای پنهان باز کنید و در منوی هر گفت‌وگو «پنهان کردن گفت‌وگو» را بزنید. این کار جای هر گفت‌وگوی پنهانی را که این گوشی از قبل دارد می‌گیرد.';
 
   @override
-  String get flowVaultReplaceDesk => 'این کار جای هر گفت‌وگوی پنهانی را که این رایانه از قبل دارد می‌گیرد.';
+  String get flowVaultReplaceDesk => 'قبلاً راه‌اندازی کرده‌اید؟ Kryfo را با PIN گفت‌وگوهای پنهان باز کنید و در منوی هر گفت‌وگو «پنهان کردن گفت‌وگو» را بزنید. این کار جای هر گفت‌وگوی پنهانی را که این رایانه از قبل دارد می‌گیرد.';
 
   @override
   String get flowVaultChoose => 'یک PIN گفت‌وگوهای پنهان انتخاب کنید';
@@ -7716,7 +7725,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultDone => 'گفت‌وگوهای پنهان راه‌اندازی شد';
 
   @override
-  String get flowVaultDoneLine => 'برای دیدنشان، PIN گفت‌وگوهای پنهان را در صفحه‌ی قفل وارد کنید. با رفتن به برنامه‌ای دیگر، دوباره دور از چشم می‌شوند.';
+  String get flowVaultDoneLine => 'برای دیدنشان، PIN گفت‌وگوهای پنهان را در صفحه‌ی قفل وارد کنید. با رفتن به برنامه‌ای دیگر، دوباره دور از چشم می‌شوند. برای پنهان کردن گفت‌وگوی دیگری در آینده، Kryfo را با همان PIN باز کنید و در منوی آن «پنهان کردن گفت‌وگو» را بزنید.';
 
   @override
   String get flowVaultChanged => 'PIN گفت‌وگوهای پنهان تغییر کرد';
@@ -7725,10 +7734,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultChangedLine => 'گفت‌وگوهای پنهان شما حالا با PIN تازه باز می‌شوند. PIN قبلی دیگر چیزی را باز نمی‌کند.';
 
   @override
-  String get howVault => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما و اثر انگشتتان بدون آن‌ها. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این گوشی دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
+  String get howVault => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما و اثر انگشتتان بدون آن‌ها. برای پنهان کردن گفت‌وگوهای بیشتر، Kryfo را با آن باز کنید و «پنهان کردن گفت‌وگو» را بزنید. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این گوشی دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
 
   @override
-  String get howVaultDesk => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما بدون آن‌ها. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این رایانه دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
+  String get howVaultDesk => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما بدون آن‌ها. برای پنهان کردن گفت‌وگوهای بیشتر، Kryfo را با آن باز کنید و «پنهان کردن گفت‌وگو» را بزنید. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این رایانه دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
 
   @override
   String get chatHide => 'پنهان کردن گفت‌وگو';
@@ -9358,6 +9367,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'حجم این فایل ⁨$size⁩ است. در این گفتگو تا وقتی همه Kryfo را به‌روز نکرده‌اند، فایل‌ها حداکثر می‌توانند ⁨$max⁩ باشند.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'در این گفتگو تا وقتی همه Kryfo را به‌روز نکرده‌اند، فایل‌ها حداکثر می‌توانند ⁨$max⁩ باشند. این یکی بزرگ‌تر است.';
   }
 
   @override

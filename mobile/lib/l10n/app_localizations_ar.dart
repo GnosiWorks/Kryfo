@@ -1489,6 +1489,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatCouldNotReadThat => 'تعذّرت قراءة ذلك الملف';
 
   @override
+  String get chatFileEmpty => 'ذلك الملف فارغ';
+
+  @override
   String get chatCouldNotCleanThat => 'تعذّر تنظيف ذلك الفيديو';
 
   @override
@@ -1669,6 +1672,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatWaitsToSend => 'بانتظار الإرسال';
 
   @override
+  String get chatSendsWhenAccepted => 'تُرسل عندما يقبل';
+
+  @override
   String get chatTheyMayNotKnow => 'ربما لا يعرف أنك قبلت';
 
   @override
@@ -1747,6 +1753,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatSayHi => 'قل مرحبًا.';
+
+  @override
+  String get chatTheirWordsComing => 'رسائله في الطريق…';
 
   @override
   String get chatJustTheTwoOf => 'أنتما فقط، والمحادثة مشفّرة بين الطرفين.';
@@ -7846,10 +7855,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get flowVaultDigits => 'اجعل رمز PIN الخاص بك أيضًا من ستة أرقام أو أكثر، لأن أي شخص يراقب يمكنه عدّ النقاط.';
 
   @override
-  String get flowVaultReplace => 'هذا يستبدل أي محادثات مخفية موجودة على هذا الهاتف.';
+  String get flowVaultReplace => 'أعددتها من قبل؟ افتح Kryfo برمز PIN للمحادثات المخفية واختر «إخفاء المحادثة» من قائمة أي محادثة. هذا يستبدل أي محادثات مخفية موجودة على هذا الهاتف.';
 
   @override
-  String get flowVaultReplaceDesk => 'هذا يستبدل أي محادثات مخفية موجودة على هذا الحاسوب.';
+  String get flowVaultReplaceDesk => 'أعددتها من قبل؟ افتح Kryfo برمز PIN للمحادثات المخفية واختر «إخفاء المحادثة» من قائمة أي محادثة. هذا يستبدل أي محادثات مخفية موجودة على هذا الحاسوب.';
 
   @override
   String get flowVaultChoose => 'اختر رمز PIN للمحادثات المخفية';
@@ -7915,7 +7924,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get flowVaultDone => 'تم إعداد المحادثات المخفية';
 
   @override
-  String get flowVaultDoneLine => 'أدخل رمز PIN للمحادثات المخفية على شاشة القفل لتراها. انتقل إلى تطبيق آخر فتعود بعيدة عن الأنظار.';
+  String get flowVaultDoneLine => 'أدخل رمز PIN للمحادثات المخفية على شاشة القفل لتراها. انتقل إلى تطبيق آخر فتعود بعيدة عن الأنظار. لإخفاء محادثة أخرى لاحقًا، افتح Kryfo بذلك الرمز واختر «إخفاء المحادثة» من قائمتها.';
 
   @override
   String get flowVaultChanged => 'تم تغيير رمز PIN للمحادثات المخفية';
@@ -7924,10 +7933,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get flowVaultChangedLine => 'تُفتح محادثاتك المخفية الآن بالرمز الجديد. والرمز القديم لم يعد يفتح شيئًا.';
 
   @override
-  String get howVault => 'رمز PIN للمحادثات المخفية يفتح Kryfo مع محادثاتك المخفية، ورمز PIN الخاص بك وبصمتك يفتحانه من دونها. إعداد المحادثات المخفية من جديد يستبدل ما على هذا الهاتف منها. وإن نسيت رمز PIN للمحادثات المخفية، تضيع إلى الأبد.';
+  String get howVault => 'رمز PIN للمحادثات المخفية يفتح Kryfo مع محادثاتك المخفية، ورمز PIN الخاص بك وبصمتك يفتحانه من دونها. لإخفاء محادثات أخرى، افتح Kryfo به واختر «إخفاء المحادثة». إعداد المحادثات المخفية من جديد يستبدل ما على هذا الهاتف منها. وإن نسيت رمز PIN للمحادثات المخفية، تضيع إلى الأبد.';
 
   @override
-  String get howVaultDesk => 'رمز PIN للمحادثات المخفية يفتح Kryfo مع محادثاتك المخفية، ورمز PIN الخاص بك يفتحه من دونها. إعداد المحادثات المخفية من جديد يستبدل ما على هذا الحاسوب منها. وإن نسيت رمز PIN للمحادثات المخفية، تضيع إلى الأبد.';
+  String get howVaultDesk => 'رمز PIN للمحادثات المخفية يفتح Kryfo مع محادثاتك المخفية، ورمز PIN الخاص بك يفتحه من دونها. لإخفاء محادثات أخرى، افتح Kryfo به واختر «إخفاء المحادثة». إعداد المحادثات المخفية من جديد يستبدل ما على هذا الحاسوب منها. وإن نسيت رمز PIN للمحادثات المخفية، تضيع إلى الأبد.';
 
   @override
   String get chatHide => 'إخفاء المحادثة';
@@ -9574,6 +9583,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'حجم هذا الملف ⁨$size⁩. في هذه المحادثة يمكن إرسال ملفات حتى ⁨$max⁩ إلى أن يحدّث الجميع Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'في هذه المحادثة يمكن إرسال ملفات حتى ⁨$max⁩ إلى أن يحدّث الجميع Kryfo. هذا الملف أكبر.';
   }
 
   @override

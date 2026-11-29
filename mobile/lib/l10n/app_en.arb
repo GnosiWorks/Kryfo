@@ -631,11 +631,11 @@
   "@appAddSomeone": {
     "description": "app/shell.dart"
   },
-  "appScanTheirCodeOr": "Scan their code, or paste what they gave you: a link, an @handle, or a room link.",
+  "appScanTheirCodeOr": "Scan their code, or paste what they gave you: a link, an @name, or a room link.",
   "@appScanTheirCodeOr": {
     "description": "app/shell.dart"
   },
-  "appScanTheirCodeOrDesk": "Paste what they gave you: a link, an @handle, or a room link.",
+  "appScanTheirCodeOrDesk": "Paste what they gave you: a link, an @name, or a room link.",
   "@appScanTheirCodeOrDesk": {
     "description": "appScanTheirCodeOr as a computer shows it (linux and windows)"
   },
@@ -655,7 +655,7 @@
   "@appEveryWayToAdd": {
     "description": "app/shell.dart"
   },
-  "appShowYourCodeSend": "Show your code, send a link, claim a handle",
+  "appShowYourCodeSend": "Show your code, send a link, claim an @name",
   "@appShowYourCodeSend": {
     "description": "app/shell.dart"
   },
@@ -1884,6 +1884,10 @@
   "@chatCouldNotReadThat": {
     "description": "screens/chat_screen.dart"
   },
+  "chatFileEmpty": "That file is empty",
+  "@chatFileEmpty": {
+    "description": "chat, group and note to self: toast when a picked file has nothing in it (0 bytes)"
+  },
   "chatCouldNotCleanThat": "Could not clean that video",
   "@chatCouldNotCleanThat": {
     "description": "screens/chat_screen.dart"
@@ -2131,6 +2135,10 @@
   "@chatWaitsToSend": {
     "description": "screens/chat_screen.dart: screen reader label of the clock on a message of ours kept until it can go, for example to someone on an older Kryfo"
   },
+  "chatSendsWhenAccepted": "Sends when they accept",
+  "@chatSendsWhenAccepted": {
+    "description": "screens/chat_screen.dart: under our message to someone added by their code or link, while it waits on this phone for them to accept (it goes the moment they do)"
+  },
   "chatTheyMayNotKnow": "They may not know you accepted",
   "@chatTheyMayNotKnow": {
     "description": "screens/chat_screen.dart"
@@ -2224,6 +2232,10 @@
   "chatSayHi": "Say hi.",
   "@chatSayHi": {
     "description": "screens/chat_screen.dart"
+  },
+  "chatTheirWordsComing": "Their messages are on the way…",
+  "@chatTheirWordsComing": {
+    "description": "screens/chat_screen.dart: the empty chat right after accepting a request made by link or code, while their first messages are still on their way (a minute at most); then it says chatSayHi again"
   },
   "chatJustTheTwoOf": "Just the two of you, end-to-end encrypted.",
   "@chatJustTheTwoOf": {
@@ -3935,11 +3947,11 @@
   "@homeNoKryfosYet": {
     "description": "screens/home_screen.dart"
   },
-  "homeScanTheirCodeSend": "Scan their code, send them a link, or type the @handle they gave you.",
+  "homeScanTheirCodeSend": "Scan their code, send them a link, or type the @name they gave you.",
   "@homeScanTheirCodeSend": {
     "description": "screens/home_screen.dart"
   },
-  "homeScanTheirCodeSendDesk": "Send them a link, or type the @handle they gave you.",
+  "homeScanTheirCodeSendDesk": "Send them a link, or type the @name they gave you.",
   "@homeScanTheirCodeSendDesk": {
     "description": "homeScanTheirCodeSend as a computer shows it (linux and windows)"
   },
@@ -4822,7 +4834,7 @@
   "@myKryfoYourAddressAppearsOnce": {
     "description": "screens/my_kryfo_screen.dart"
   },
-  "myKryfoAPublicHandle": "A public handle",
+  "myKryfoAPublicHandle": "A public @name",
   "@myKryfoAPublicHandle": {
     "description": "screens/my_kryfo_screen.dart"
   },
@@ -10292,11 +10304,11 @@
   "@flowVaultDigits": {
     "description": "the hidden chats setup flow: a six digit app PIN suggested, so the two look alike"
   },
-  "flowVaultReplace": "This replaces any hidden chats this phone already holds.",
+  "flowVaultReplace": "Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat's menu. Setting up again replaces them.",
   "@flowVaultReplace": {
     "description": "the hidden chats setup flow: shown on every setup, whether or not there are hidden chats"
   },
-  "flowVaultReplaceDesk": "This replaces any hidden chats this computer already holds.",
+  "flowVaultReplaceDesk": "Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat's menu. Setting up again replaces the ones this computer holds.",
   "@flowVaultReplaceDesk": {
     "description": "flowVaultReplace as a computer shows it (linux and windows)"
   },
@@ -10370,7 +10382,7 @@
   "@flowVaultDone": {
     "description": "the hidden chats setup flow: the last page"
   },
-  "flowVaultDoneLine": "Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.",
+  "flowVaultDoneLine": "Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again. To hide another chat later, open Kryfo with that PIN and choose Hide chat in its menu.",
   "@flowVaultDoneLine": {
     "description": "the hidden chats setup flow: the last page"
   },
@@ -10382,11 +10394,11 @@
   "@flowVaultChangedLine": {
     "description": "changing the hidden chats PIN: the last page"
   },
-  "howVault": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.",
+  "howVault": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.",
   "@howVault": {
     "description": "How this works sheet"
   },
-  "howVaultDesk": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.",
+  "howVaultDesk": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.",
   "@howVaultDesk": {
     "description": "howVault as a computer shows it (linux and windows)"
   },
@@ -12658,6 +12670,15 @@
       "size": {
         "type": "String"
       },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "fileOverUntilUpdate": "This chat takes files up to {max} until everyone in it updates Kryfo. This one is bigger.",
+  "@fileOverUntilUpdate": {
+    "description": "chat and group: toast when a picked file is just over what an older Kryfo in the chat takes, so close its size would read as the limit. max is like 15 MB",
+    "placeholders": {
       "max": {
         "type": "String"
       }

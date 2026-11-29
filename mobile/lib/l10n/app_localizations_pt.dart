@@ -1429,6 +1429,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatCouldNotReadThat => 'Não foi possível ler esse arquivo';
 
   @override
+  String get chatFileEmpty => 'Esse arquivo está vazio';
+
+  @override
   String get chatCouldNotCleanThat => 'Não foi possível limpar esse vídeo';
 
   @override
@@ -1609,6 +1612,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatWaitsToSend => 'Aguardando envio';
 
   @override
+  String get chatSendsWhenAccepted => 'Será enviada quando a pessoa aceitar';
+
+  @override
   String get chatTheyMayNotKnow => 'A pessoa pode não saber que você aceitou';
 
   @override
@@ -1683,6 +1689,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Dê um oi.';
+
+  @override
+  String get chatTheirWordsComing => 'As mensagens estão a caminho…';
 
   @override
   String get chatJustTheTwoOf => 'Só vocês dois, com criptografia de ponta a ponta.';
@@ -7655,10 +7664,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flowVaultDigits => 'Dê também seis dígitos ou mais ao seu PIN, porque quem estiver olhando pode contar os pontos.';
 
   @override
-  String get flowVaultReplace => 'Isto substitui qualquer conversa oculta que este celular já tenha.';
+  String get flowVaultReplace => 'Já configurou? Abra o Kryfo com o PIN das conversas ocultas e escolha Ocultar conversa no menu de qualquer conversa. Isto substitui qualquer conversa oculta que este celular já tenha.';
 
   @override
-  String get flowVaultReplaceDesk => 'Isto substitui qualquer conversa oculta que este computador já tenha.';
+  String get flowVaultReplaceDesk => 'Já configurou? Abra o Kryfo com o PIN das conversas ocultas e escolha Ocultar conversa no menu de qualquer conversa. Isto substitui qualquer conversa oculta que este computador já tenha.';
 
   @override
   String get flowVaultChoose => 'Escolha um PIN das conversas ocultas';
@@ -7721,7 +7730,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flowVaultDone => 'Conversas ocultas configuradas';
 
   @override
-  String get flowVaultDoneLine => 'Digite seu PIN das conversas ocultas na tela de bloqueio para vê-las. Troque de app e elas ficam fora de vista de novo.';
+  String get flowVaultDoneLine => 'Digite seu PIN das conversas ocultas na tela de bloqueio para vê-las. Troque de app e elas ficam fora de vista de novo. Para ocultar outra conversa depois, abra o Kryfo com esse PIN e escolha Ocultar conversa no menu dela.';
 
   @override
   String get flowVaultChanged => 'PIN das conversas ocultas alterado';
@@ -7730,10 +7739,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flowVaultChangedLine => 'Suas conversas ocultas abrem com o novo. O antigo não abre mais nada.';
 
   @override
-  String get howVault => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN e sua digital, sem elas. Configurar as conversas ocultas de novo substitui as que este celular tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
+  String get howVault => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN e sua digital, sem elas. Para ocultar mais conversas, abra o Kryfo com ele e escolha Ocultar conversa. Configurar as conversas ocultas de novo substitui as que este celular tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
 
   @override
-  String get howVaultDesk => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN, sem elas. Configurar as conversas ocultas de novo substitui as que este computador tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
+  String get howVaultDesk => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN, sem elas. Para ocultar mais conversas, abra o Kryfo com ele e escolha Ocultar conversa. Configurar as conversas ocultas de novo substitui as que este computador tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
 
   @override
   String get chatHide => 'Ocultar conversa';
@@ -9364,6 +9373,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Este arquivo tem $size. Nesta conversa os arquivos podem ter até $max até que todos atualizem o Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'Nesta conversa os arquivos podem ter até $max até que todos atualizem o Kryfo. Este é maior.';
   }
 
   @override
