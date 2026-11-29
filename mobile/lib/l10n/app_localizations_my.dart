@@ -984,6 +984,14 @@ class AppLocalizationsMy extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'စကားဝှက်စာစုသည် အနည်းဆုံး အက္ခရာ 12 လုံး ရှိရမည်';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'အနည်းဆုံး အက္ခရာ $countString လုံး';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'စကားဝှက်စာစုများ မတူပါ';
 
   @override

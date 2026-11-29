@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "မျက်နှာတစ်ခု ရွေးရန်",
   "commonSave": "သိမ်းရန်",
   "backupPassphraseMustBeAt": "စကားဝှက်စာစုသည် အနည်းဆုံး အက္ခရာ 12 လုံး ရှိရမည်",
+  "backupPassphraseAtLeast": "အနည်းဆုံး အက္ခရာ {count} လုံး",
   "backupPassphrasesDonTMatch": "စကားဝှက်စာစုများ မတူပါ",
   "backupBackupSavedKeepThe": "အရန်သိမ်းပြီး · စကားဝှက်စာစုကို သေချာသိမ်းထားပါ",
   "backupKryfoBackup": "Kryfo အရန်သိမ်းဆည်းမှု",

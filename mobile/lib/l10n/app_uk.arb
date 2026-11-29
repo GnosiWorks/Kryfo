@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "Обери обличчя",
   "commonSave": "Зберегти",
   "backupPassphraseMustBeAt": "У парольній фразі має бути щонайменше 12 символів",
+  "backupPassphraseAtLeast": "Мінімум символів: {count}",
   "backupPassphrasesDonTMatch": "Парольні фрази не збігаються",
   "backupBackupSavedKeepThe": "Резервну копію збережено · бережи парольну фразу",
   "backupKryfoBackup": "Резервна копія Kryfo",

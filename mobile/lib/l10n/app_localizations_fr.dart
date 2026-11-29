@@ -996,6 +996,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'La phrase secrète doit faire au moins 12 caractères';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Au moins $countString caractères';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Les phrases secrètes diffèrent';
 
   @override

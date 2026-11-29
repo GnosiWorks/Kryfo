@@ -984,6 +984,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Cụm mật khẩu phải có ít nhất 12 ký tự';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Ít nhất $countString ký tự';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Cụm mật khẩu không khớp';
 
   @override

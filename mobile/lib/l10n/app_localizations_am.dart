@@ -996,6 +996,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'የይለፍ ሐረጉ ቢያንስ 12 ቁምፊዎች መሆን አለበት';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'ቢያንስ $countString ቁምፊዎች';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'የይለፍ ሐረጎቹ አይዛመዱም';
 
   @override

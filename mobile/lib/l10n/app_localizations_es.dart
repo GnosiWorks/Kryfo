@@ -996,6 +996,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'La frase de contraseña debe tener al menos 12 caracteres';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Al menos $countString caracteres';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Las frases no coinciden';
 
   @override

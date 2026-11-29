@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "Wybierz twarz",
   "commonSave": "Zapisz",
   "backupPassphraseMustBeAt": "Hasło musi mieć co najmniej 12 znaków",
+  "backupPassphraseAtLeast": "{count, plural, one{Co najmniej {count} znak} few{Co najmniej {count} znaki} many{Co najmniej {count} znaków} other{Co najmniej {count} znaku}}",
   "backupPassphrasesDonTMatch": "Hasła się nie zgadzają",
   "backupBackupSavedKeepThe": "Kopia zapisana · chroń hasło",
   "backupKryfoBackup": "Kopia zapasowa Kryfo",

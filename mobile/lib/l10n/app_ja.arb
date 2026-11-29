@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "アイコンを選ぶ",
   "commonSave": "保存",
   "backupPassphraseMustBeAt": "パスフレーズは12文字以上にしてください",
+  "backupPassphraseAtLeast": "{count}文字以上",
   "backupPassphrasesDonTMatch": "パスフレーズが一致しません",
   "backupBackupSavedKeepThe": "バックアップを保存しました · パスフレーズは大切に保管してください",
   "backupKryfoBackup": "Kryfoのバックアップ",

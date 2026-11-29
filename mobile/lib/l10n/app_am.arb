@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "ፊት ይምረጡ",
   "commonSave": "አስቀምጥ",
   "backupPassphraseMustBeAt": "የይለፍ ሐረጉ ቢያንስ 12 ቁምፊዎች መሆን አለበት",
+  "backupPassphraseAtLeast": "ቢያንስ {count} ቁምፊዎች",
   "backupPassphrasesDonTMatch": "የይለፍ ሐረጎቹ አይዛመዱም",
   "backupBackupSavedKeepThe": "ምትኬ ተቀምጧል · የይለፍ ሐረጉን በጥንቃቄ ይያዙ",
   "backupKryfoBackup": "የKryfo ምትኬ",

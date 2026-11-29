@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "اختر وجهًا",
   "commonSave": "حفظ",
   "backupPassphraseMustBeAt": "يجب ألا تقل عبارة المرور عن ١٢ حرفًا",
+  "backupPassphraseAtLeast": "{count} حرفًا على الأقل",
   "backupPassphrasesDonTMatch": "عبارتا المرور غير متطابقتين",
   "backupBackupSavedKeepThe": "حُفظت النسخة الاحتياطية · احفظ عبارة المرور في مكان آمن",
   "backupKryfoBackup": "نسخة Kryfo الاحتياطية",

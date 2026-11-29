@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "ایک چہرہ چنیں",
   "commonSave": "سیو کریں",
   "backupPassphraseMustBeAt": "پاس فریز کم از کم 12 حروف کا ہونا چاہیے",
+  "backupPassphraseAtLeast": "کم از کم {count} حروف",
   "backupPassphrasesDonTMatch": "پاس فریز ایک جیسے نہیں",
   "backupBackupSavedKeepThe": "بیک اپ سیو ہو گیا · پاس فریز سنبھال کر رکھیں",
   "backupKryfoBackup": "Kryfo بیک اپ",

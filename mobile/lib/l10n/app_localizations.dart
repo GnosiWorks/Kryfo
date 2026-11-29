@@ -1678,6 +1678,12 @@ abstract class AppLocalizations {
   /// **'Passphrase must be at least 12 characters'**
   String get backupPassphraseMustBeAt;
 
+  /// screens/backup_screen.dart: under the passphrase field, before anything is typed
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String backupPassphraseAtLeast(int count);
+
   /// screens/backup_screen.dart
   ///
   /// In en, this message translates to:

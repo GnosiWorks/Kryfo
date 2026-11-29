@@ -1312,6 +1312,16 @@
   "@backupPassphraseMustBeAt": {
     "description": "screens/backup_screen.dart"
   },
+  "backupPassphraseAtLeast": "At least {count} characters",
+  "@backupPassphraseAtLeast": {
+    "description": "screens/backup_screen.dart: under the passphrase field, before anything is typed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "backupPassphrasesDonTMatch": "Passphrases don't match",
   "@backupPassphrasesDonTMatch": {
     "description": "screens/backup_screen.dart"

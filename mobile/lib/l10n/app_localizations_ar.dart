@@ -1044,6 +1044,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'يجب ألا تقل عبارة المرور عن ١٢ حرفًا';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString حرفًا على الأقل';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'عبارتا المرور غير متطابقتين';
 
   @override

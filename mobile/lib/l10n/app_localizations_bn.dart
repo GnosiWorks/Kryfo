@@ -996,6 +996,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'পাসফ্রেজ কমপক্ষে 12 অক্ষরের হতে হবে';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'অন্তত $countString অক্ষর';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'পাসফ্রেজ দুটি মেলেনি';
 
   @override
