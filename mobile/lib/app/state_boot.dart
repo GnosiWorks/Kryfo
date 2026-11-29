@@ -500,6 +500,7 @@ extension AppStateBoot on AppState {
     // every session on tor regardless of what the person chose.
     await loadSendMode();
     await loadMyHandle();
+    namesLoaded();
     await loadMyAvatar();
     await dropOldDisplayName(secureStore);
     // 'normal' was the old name for private. migrating here rather than on

@@ -3793,5 +3793,7 @@
   "handleRemoved": "@{handle} removido",
   "handleListOff": "Desligado: ainda podem adicionar você digitando seu @name exato.",
   "handleListOn": "Ligado: seu @name aparece quando alguém digita parte dele na busca.",
-  "handleTakeBack": "Você liberou há pouco. Só você pode pegar de volta."
+  "handleTakeBack": "Você liberou há pouco. Só você pode pegar de volta.",
+  "contactWhoTheyAre": "Quem é",
+  "contactWordsAreTheirs": "As três palavras dessa pessoa. O número de segurança comprova que é ela."
 }

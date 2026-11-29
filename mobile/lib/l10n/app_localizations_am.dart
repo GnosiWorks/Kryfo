@@ -13333,4 +13333,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'በቅርቡ ለቀቁት። መልሰው ሊወስዱት የሚችሉት እርስዎ ብቻ ነዎት።';
+
+  @override
+  String get contactWhoTheyAre => 'ማን ናቸው';
+
+  @override
+  String get contactWordsAreTheirs => 'ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።';
 }

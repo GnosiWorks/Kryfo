@@ -13335,4 +13335,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Vous l’avez libéré récemment. Vous seul pouvez le reprendre.';
+
+  @override
+  String get contactWhoTheyAre => 'Qui c\'est';
+
+  @override
+  String get contactWordsAreTheirs => 'Ses trois mots. Le numéro de sécurité prouve que c\'est bien cette personne.';
 }

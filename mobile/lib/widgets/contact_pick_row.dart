@@ -88,9 +88,9 @@ class ContactPickRow extends StatelessWidget {
                               color: HaloColors.text,
                             ),
                     ),
-                    if (n.named)
+                    if (n.under case final u?)
                       Text(
-                        n.words!,
+                        u,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: HaloType.mono(size: 10, color: HaloColors.text),

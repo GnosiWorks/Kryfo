@@ -3793,5 +3793,7 @@
   "handleRemoved": "Đã gỡ @{handle}",
   "handleListOff": "Tắt: mọi người vẫn thêm được bạn khi gõ đúng @name của bạn.",
   "handleListOn": "Bật: @name của bạn hiện ra khi ai đó gõ một phần của nó khi tìm kiếm.",
-  "handleTakeBack": "Bạn vừa bỏ nó gần đây. Chỉ bạn có thể lấy lại."
+  "handleTakeBack": "Bạn vừa bỏ nó gần đây. Chỉ bạn có thể lấy lại.",
+  "contactWhoTheyAre": "Họ là ai",
+  "contactWordsAreTheirs": "Ba từ của họ. Số an toàn chứng minh đúng là họ."
 }

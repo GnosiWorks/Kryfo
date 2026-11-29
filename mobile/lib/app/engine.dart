@@ -1180,6 +1180,15 @@ class HaloEngine {
     what: 'tor',
   );
 
+  // someone's @name by url, over tor on every route, on a circuit made for
+  // this read alone
+  Future<String> freshTorGetJson(String url) => _ffiOnIsolate(
+    'HaloFreshTorGetJSON',
+    [url],
+    wait: const Duration(seconds: 80),
+    what: 'tor',
+  );
+
   // people search over tor, on a circuit made for this search alone
   Future<String> searchPost(String url, String body) => _ffiOnIsolate(
     'HaloSearchPost',

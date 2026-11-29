@@ -3853,5 +3853,7 @@
   "handleRemoved": "@{handle} ተወግዷል",
   "handleListOff": "ጠፍቷል፦ ትክክለኛውን @nameዎን በመጻፍ አሁንም ሊያክሉዎት ይችላሉ።",
   "handleListOn": "በርቷል፦ በፍለጋ ውስጥ ከፊሉን ሲጽፉ @nameዎ ይታያል።",
-  "handleTakeBack": "በቅርቡ ለቀቁት። መልሰው ሊወስዱት የሚችሉት እርስዎ ብቻ ነዎት።"
+  "handleTakeBack": "በቅርቡ ለቀቁት። መልሰው ሊወስዱት የሚችሉት እርስዎ ብቻ ነዎት።",
+  "contactWhoTheyAre": "ማን ናቸው",
+  "contactWordsAreTheirs": "ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።"
 }

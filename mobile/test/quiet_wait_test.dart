@@ -29,7 +29,7 @@ void main() {
     final sites = {
       'lib/handle_claim.dart': 3,
       'lib/gifs/gif_source.dart': 2,
-      'lib/app/links.dart': 3,
+      'lib/app/links.dart': 4,
       'lib/screens/search_screen.dart': 0,
     };
     for (final MapEntry(key: f, value: n) in sites.entries) {

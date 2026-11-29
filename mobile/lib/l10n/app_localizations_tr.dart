@@ -13318,4 +13318,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Bunu yakın zamanda bıraktın. Sadece sen geri alabilirsin.';
+
+  @override
+  String get contactWhoTheyAre => 'Kim olduğu';
+
+  @override
+  String get contactWordsAreTheirs => 'Üç kelimesi. Güvenlik numarası onun olduğunu kanıtlar.';
 }

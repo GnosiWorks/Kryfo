@@ -13481,4 +13481,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Ты недавно его отпустил. Вернуть его можешь только ты.';
+
+  @override
+  String get contactWhoTheyAre => 'Кто это';
+
+  @override
+  String get contactWordsAreTheirs => 'Три слова этого человека. Код безопасности подтверждает, что это он.';
 }

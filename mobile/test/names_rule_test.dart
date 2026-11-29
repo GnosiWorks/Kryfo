@@ -34,6 +34,14 @@ void main() {
     expect(shownName('amber-river-stone', null), 'amber-river-stone');
   });
 
+  test('a list shows the @name under a name you gave, the words only with '
+      'no @name, and nothing under an @name', () {
+    expect(contactName('storm-owl-flint', 'Wren').under, '@wren_k');
+    expect(contactName('amber-river-stone', 'Ana').under, 'amber-river-stone');
+    expect(contactName('storm-owl-flint', null).under, isNull);
+    expect(contactName('amber-river-stone', null).under, isNull);
+  });
+
   test('a kept name that is not an @name shows nothing of it', () {
     contactHandles = const {'storm-owl-flint': 'Wren K!'};
     expect(shownName('storm-owl-flint', null), 'storm-owl-flint');

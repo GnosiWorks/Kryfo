@@ -46,6 +46,15 @@ const kCapClear = 'cc';
 // says 'vr' would read it as typing: it is sent only to a phone that does
 const kCapRecording = 'vr';
 
+// 'nm': it takes my @name and checks it (my_name.dart). never in [kMyCaps]:
+// the frames have no bytes to spare (the largest rq frame), and a phone
+// that says 'vr' is 0.6.4 or later and takes it already ([takesNames])
+const kCapNames = 'nm';
+
+/// a phone with [caps] takes my @name
+bool takesNames(Set<String> caps) =>
+    caps.contains(kCapNames) || caps.contains(kCapRecording);
+
 /// the envelope's word on a typing frame: 1 a voice note records, 0 it
 /// stopped. a phone before 0.6.4 does not read it
 const kRecordingWire = 'vr';
@@ -78,6 +87,7 @@ const kKnownCaps = {
   kCapGroupPhoto,
   kCapClear,
   kCapRecording,
+  kCapNames,
 };
 const kMyCaps = [
   kCapGroupShots,

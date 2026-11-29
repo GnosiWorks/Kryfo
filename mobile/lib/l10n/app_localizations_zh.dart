@@ -13257,6 +13257,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get handleTakeBack => '你最近放弃了它。只有你能把它拿回来。';
+
+  @override
+  String get contactWhoTheyAre => '对方是谁';
+
+  @override
+  String get contactWordsAreTheirs => '对方的三个词。安全码可以证明就是对方本人。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -26394,4 +26400,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get handleTakeBack => '你最近放掉了它。只有你能把它拿回來。';
+
+  @override
+  String get contactWhoTheyAre => '對方是誰';
+
+  @override
+  String get contactWordsAreTheirs => '對方的三個詞。安全碼可以證明就是對方本人。';
 }

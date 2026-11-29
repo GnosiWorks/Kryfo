@@ -13610,4 +13610,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'تخليت عنه مؤخرًا. أنت وحدك من يمكنه استعادته.';
+
+  @override
+  String get contactWhoTheyAre => 'من هو';
+
+  @override
+  String get contactWordsAreTheirs => 'كلماته الثلاث. رقم الأمان يثبت أنه هو.';
 }

@@ -3793,5 +3793,7 @@
   "handleRemoved": "Usunięto @{handle}",
   "handleListOff": "Wył.: nadal można cię dodać, wpisując dokładny @name.",
   "handleListOn": "Wł.: twój @name pojawia się, gdy ktoś wpisze jego część w wyszukiwarce.",
-  "handleTakeBack": "Niedawno go oddałeś. Tylko ty możesz go odzyskać."
+  "handleTakeBack": "Niedawno go oddałeś. Tylko ty możesz go odzyskać.",
+  "contactWhoTheyAre": "Kto to jest",
+  "contactWordsAreTheirs": "Jej trzy słowa. Numer bezpieczeństwa potwierdza, że to ta osoba."
 }

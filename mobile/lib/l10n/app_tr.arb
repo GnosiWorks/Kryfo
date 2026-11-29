@@ -3793,5 +3793,7 @@
   "handleRemoved": "@{handle} kaldırıldı",
   "handleListOff": "Kapalı: tam @name adını yazarak seni yine ekleyebilirler.",
   "handleListOn": "Açık: biri aramada bir kısmını yazınca @name adın çıkar.",
-  "handleTakeBack": "Bunu yakın zamanda bıraktın. Sadece sen geri alabilirsin."
+  "handleTakeBack": "Bunu yakın zamanda bıraktın. Sadece sen geri alabilirsin.",
+  "contactWhoTheyAre": "Kim olduğu",
+  "contactWordsAreTheirs": "Üç kelimesi. Güvenlik numarası onun olduğunu kanıtlar."
 }
