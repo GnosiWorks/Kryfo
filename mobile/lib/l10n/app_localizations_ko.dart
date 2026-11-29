@@ -984,6 +984,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupPassphraseMustBeAt => '암호 문구는 12자 이상이어야 해요';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString자 이상';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => '암호 문구가 서로 달라요';
 
   @override

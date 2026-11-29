@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "Elige una cara",
   "commonSave": "Guardar",
   "backupPassphraseMustBeAt": "La frase de contraseña debe tener al menos 12 caracteres",
+  "backupPassphraseAtLeast": "Al menos {count} caracteres",
   "backupPassphrasesDonTMatch": "Las frases no coinciden",
   "backupBackupSavedKeepThe": "Copia de seguridad guardada · guarda bien la frase de contraseña",
   "backupKryfoBackup": "Copia de seguridad de Kryfo",

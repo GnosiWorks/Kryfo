@@ -996,6 +996,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'عبارت عبور باید دست‌کم ۱۲ کاراکتر باشد';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'دست‌کم $countString کاراکتر';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'عبارت‌های عبور یکی نیستند';
 
   @override

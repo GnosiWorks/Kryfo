@@ -1023,6 +1023,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Hasło musi mieć co najmniej 12 znaków';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Co najmniej $countString znaku',
+      many: 'Co najmniej $countString znaków',
+      few: 'Co najmniej $countString znaki',
+      one: 'Co najmniej $countString znak',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Hasła się nie zgadzają';
 
   @override

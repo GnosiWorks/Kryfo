@@ -984,6 +984,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Frasa sandi minimal 12 karakter';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Minimal $countString karakter';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Frasa sandi tidak cocok';
 
   @override

@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "একটি মুখ বেছে নিন",
   "commonSave": "সেভ করুন",
   "backupPassphraseMustBeAt": "পাসফ্রেজ কমপক্ষে 12 অক্ষরের হতে হবে",
+  "backupPassphraseAtLeast": "অন্তত {count} অক্ষর",
   "backupPassphrasesDonTMatch": "পাসফ্রেজ দুটি মেলেনি",
   "backupBackupSavedKeepThe": "ব্যাকআপ সেভ হয়েছে · পাসফ্রেজ যত্নে রাখুন",
   "backupKryfoBackup": "Kryfo ব্যাকআপ",

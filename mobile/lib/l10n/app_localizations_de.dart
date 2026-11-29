@@ -996,6 +996,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Passphrase muss mindestens 12 Zeichen haben';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Mindestens $countString Zeichen';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Passphrasen stimmen nicht überein';
 
   @override

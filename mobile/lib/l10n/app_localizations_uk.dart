@@ -1020,6 +1020,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'У парольній фразі має бути щонайменше 12 символів';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Мінімум символів: $countString';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Парольні фрази не збігаються';
 
   @override

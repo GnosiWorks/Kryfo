@@ -984,6 +984,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPassphraseMustBeAt => '密码短语至少要 12 个字符';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '至少 $countString 个字符';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => '两次输入的密码短语不一致';
 
   @override
@@ -14201,6 +14209,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get backupPassphraseMustBeAt => '密碼短語至少要 12 個字元';
+
+  @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '至少 $countString 個字元';
+  }
 
   @override
   String get backupPassphrasesDonTMatch => '密碼短語不一致';

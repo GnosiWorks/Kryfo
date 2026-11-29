@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "Bir yüz seç",
   "commonSave": "Kaydet",
   "backupPassphraseMustBeAt": "Parola ifadesi en az 12 karakter olmalı",
+  "backupPassphraseAtLeast": "En az {count} karakter",
   "backupPassphrasesDonTMatch": "Parola ifadeleri eşleşmiyor",
   "backupBackupSavedKeepThe": "Yedek kaydedildi · parola ifadesini güvende tut",
   "backupKryfoBackup": "Kryfo yedeği",

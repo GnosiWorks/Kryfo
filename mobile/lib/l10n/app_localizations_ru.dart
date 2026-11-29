@@ -1020,6 +1020,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Парольная фраза должна быть не короче 12 символов';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Минимум символов: $countString';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Парольные фразы не совпадают';
 
   @override

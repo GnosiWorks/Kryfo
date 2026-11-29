@@ -984,6 +984,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'パスフレーズは12文字以上にしてください';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString文字以上';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'パスフレーズが一致しません';
 
   @override

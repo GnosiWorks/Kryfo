@@ -996,6 +996,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'پاس فریز کم از کم 12 حروف کا ہونا چاہیے';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'کم از کم $countString حروف';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'پاس فریز ایک جیسے نہیں';
 
   @override

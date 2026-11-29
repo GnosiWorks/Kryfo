@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "एक चेहरा चुनें",
   "commonSave": "सेव करें",
   "backupPassphraseMustBeAt": "पासफ़्रेज़ कम से कम 12 अक्षरों का होना चाहिए",
+  "backupPassphraseAtLeast": "कम से कम {count} अक्षर",
   "backupPassphrasesDonTMatch": "दोनों पासफ़्रेज़ मेल नहीं खाते",
   "backupBackupSavedKeepThe": "बैकअप सेव हो गया · पासफ़्रेज़ संभालकर रखें",
   "backupKryfoBackup": "Kryfo बैकअप",

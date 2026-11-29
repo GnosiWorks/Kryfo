@@ -14,6 +14,7 @@ import '../theme.dart';
 import 'decode_px.dart';
 import 'halo_hero.dart';
 import 'motion.dart' show houseSpring, motionStill;
+import 'photo_not_shown.dart';
 import 'photo_zoom.dart';
 import 'pictures_gate.dart' show PicturesGate;
 import 'sealed_picture.dart';
@@ -275,9 +276,14 @@ class _PhotoViewerState extends State<PhotoViewer>
         decodeWidth: px,
         fit: BoxFit.contain,
         ground: Colors.transparent,
+        errorBuilder: (_, _, _) => const PhotoNotShown(),
       ),
       null => PicturesGate(
-        child: Image(image: widget.image, gaplessPlayback: true),
+        child: Image(
+          image: widget.image,
+          gaplessPlayback: true,
+          errorBuilder: (_, _, _) => const PhotoNotShown(),
+        ),
       ),
     };
     final tag = widget.tag;

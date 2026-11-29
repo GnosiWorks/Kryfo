@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "프로필 그림 고르기",
   "commonSave": "저장",
   "backupPassphraseMustBeAt": "암호 문구는 12자 이상이어야 해요",
+  "backupPassphraseAtLeast": "{count}자 이상",
   "backupPassphrasesDonTMatch": "암호 문구가 서로 달라요",
   "backupBackupSavedKeepThe": "백업 저장됨 · 암호 문구를 안전하게 보관하세요",
   "backupKryfoBackup": "Kryfo 백업",

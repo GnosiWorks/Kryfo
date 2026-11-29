@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "Выбери лицо",
   "commonSave": "Сохранить",
   "backupPassphraseMustBeAt": "Парольная фраза должна быть не короче 12 символов",
+  "backupPassphraseAtLeast": "Минимум символов: {count}",
   "backupPassphrasesDonTMatch": "Парольные фразы не совпадают",
   "backupBackupSavedKeepThe": "Резервная копия сохранена · береги парольную фразу",
   "backupKryfoBackup": "Резервная копия Kryfo",

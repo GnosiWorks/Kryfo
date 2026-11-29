@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "انتخاب چهره",
   "commonSave": "ذخیره",
   "backupPassphraseMustBeAt": "عبارت عبور باید دست‌کم ۱۲ کاراکتر باشد",
+  "backupPassphraseAtLeast": "دست‌کم {count} کاراکتر",
   "backupPassphrasesDonTMatch": "عبارت‌های عبور یکی نیستند",
   "backupBackupSavedKeepThe": "نسخه‌ی پشتیبان ذخیره شد · عبارت عبور را امن نگه دارید",
   "backupKryfoBackup": "نسخه‌ی پشتیبان Kryfo",

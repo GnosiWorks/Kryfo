@@ -257,6 +257,7 @@
   "avatarPickerPickAFace": "Scegli un volto",
   "commonSave": "Salva",
   "backupPassphraseMustBeAt": "La passphrase deve avere almeno 12 caratteri",
+  "backupPassphraseAtLeast": "Almeno {count} caratteri",
   "backupPassphrasesDonTMatch": "Le passphrase non coincidono",
   "backupBackupSavedKeepThe": "Backup salvato · custodisci la passphrase",
   "backupKryfoBackup": "Backup di Kryfo",
