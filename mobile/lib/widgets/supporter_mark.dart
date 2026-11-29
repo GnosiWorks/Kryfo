@@ -18,7 +18,10 @@ const _goldDeep = Color(0xFFD57708);
 const _rim = Color(0xFFFFF1D6);
 
 // the size of the disc next to a name in lists and headers
-const kBadgeBesideName = 17.6;
+const kBadgeBesideName = 19.4;
+
+// up to this size the mark leaves out its fine lines
+const _listSize = 24.0;
 
 enum _K { line, inner, fill, spark, ring }
 
@@ -164,7 +167,7 @@ List<_S> _strokes(SupporterTier t) => switch (t) {
 Duration badgeDrawTime(SupporterTier t, double size) {
   var end = 0;
   for (final s in _strokes(t)) {
-    if (s.bigOnly && size <= 20) continue;
+    if (s.bigOnly && size <= _listSize) continue;
     end = math.max(end, s.at + s.ms);
   }
   return Duration(milliseconds: end);
@@ -281,7 +284,7 @@ class _MarkPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final small = asked <= 20;
+    final small = asked <= _listSize;
     final k = size.width / 24;
     canvas.save();
     canvas.scale(k, k);
@@ -415,7 +418,7 @@ class SupporterChip extends StatelessWidget {
     final row = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SupporterMark(tier: tier, size: 18.7, reveal: reveal, delay: delay),
+        SupporterMark(tier: tier, size: 20.6, reveal: reveal, delay: delay),
         const SizedBox(width: 5),
         // a long word at large text wraps instead of running off
         Flexible(

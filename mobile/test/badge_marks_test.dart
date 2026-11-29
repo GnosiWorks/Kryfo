@@ -100,9 +100,11 @@ void main() {
     );
   });
 
-  testWidgets('the mark beside a name is the mockup\'s, 10% bigger', (t) async {
+  testWidgets('the mark beside a name is the mockup\'s, about 21% bigger', (
+    t,
+  ) async {
     await t.pumpWidget(_host(const BadgeBesideName(on: true)));
-    expect(t.getSize(find.byType(SupporterMark)), const Size(17.6, 17.6));
+    expect(t.getSize(find.byType(SupporterMark)), const Size(19.4, 19.4));
   });
 
   for (final tier in _tiers) {

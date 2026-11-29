@@ -7648,7 +7648,7 @@ class _GroupBubble extends StatelessWidget {
                               const Padding(
                                 padding: EdgeInsetsDirectional.only(start: 4),
                                 // sized to this smaller name line
-                                child: SupporterMark(size: 13),
+                                child: SupporterMark(size: 14.3),
                               ),
                           ],
                         ),
