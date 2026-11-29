@@ -22,6 +22,8 @@ import '../theme.dart';
 import 'motion.dart' show motionStill;
 
 const kPictureFade = Duration(milliseconds: 200);
+// the blur fading from under a picture that is in
+const kBlurOut = Duration(milliseconds: 150);
 
 /// a media file decoded [width] pixels across at most. one of theirs only
 /// as a jpeg, png or gif (picture_gate.dart)
@@ -84,6 +86,10 @@ class _SealedPictureState extends State<SealedPicture> {
   (Object, StackTrace?)? _failed;
   // the history copy still brings this file: it waits, never "unavailable"
   late bool _coming = historyFilesComing.coming(widget.path);
+  // the picture is up: its blur fades from under it, so a see-through part
+  // shows on the ground and not on the blur's wash
+  bool _shown = false;
+  bool _blurOff = false;
 
   @override
   void initState() {
@@ -99,11 +105,16 @@ class _SealedPictureState extends State<SealedPicture> {
       _asked = false;
       _failed = null;
       _coming = historyFilesComing.coming(widget.path);
+      _upLater?.cancel();
+      _upLater = null;
+      _shown = false;
+      _blurOff = false;
     }
   }
 
   @override
   void dispose() {
+    _upLater?.cancel();
     picturesShut.removeListener(_changed);
     historyFilesComing.removeListener(_comingChanged);
     super.dispose();
@@ -123,7 +134,13 @@ class _SealedPictureState extends State<SealedPicture> {
 
   void _changed() {
     if (!mounted) return;
-    if (picturesShut.value) _asked = false;
+    if (picturesShut.value) {
+      _asked = false;
+      _upLater?.cancel();
+      _upLater = null;
+      _shown = false;
+      _blurOff = false;
+    }
     setState(() {});
   }
 
@@ -169,6 +186,22 @@ class _SealedPictureState extends State<SealedPicture> {
     return framed(_picture(context));
   }
 
+  // once the picture is in, after its own fade, the blur goes
+  Timer? _upLater;
+  void _up(bool still) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _shown || _upLater != null) return;
+      if (still) {
+        setState(() => _shown = _blurOff = true);
+        return;
+      }
+      _upLater = Timer(kPictureFade, () {
+        _upLater = null;
+        if (mounted) setState(() => _shown = true);
+      });
+    });
+  }
+
   Widget _picture(BuildContext context) {
     final blur = blurNow(widget.path);
     final still = motionStill(context);
@@ -189,6 +222,7 @@ class _SealedPictureState extends State<SealedPicture> {
               final shown = sync || frame != null;
               if (shown) traceDecode(widget.path);
               if (shown && blur == null) _ask();
+              if (shown && !_shown) _up(still);
               return PictureFade(shown: shown, still: still, child: child);
             },
           );
@@ -204,7 +238,17 @@ class _SealedPictureState extends State<SealedPicture> {
       alignment: Alignment.center,
       fit: StackFit.expand,
       children: [
-        CustomPaint(painter: BlurPainter(blur, widget.fit)),
+        if (_shown) ColoredBox(color: widget.ground ?? HaloColors.surface2),
+        if (!_blurOff)
+          AnimatedOpacity(
+            opacity: _shown ? 0 : 1,
+            duration: still ? Duration.zero : kBlurOut,
+            curve: Curves.easeOut,
+            onEnd: () {
+              if (mounted && _shown) setState(() => _blurOff = true);
+            },
+            child: CustomPaint(painter: BlurPainter(blur, widget.fit)),
+          ),
         picture,
       ],
     );

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import 'dart:async';
+import 'accept_wait.dart' show noteAcceptWait;
 import 'device_sessions.dart' show DeviceSessions, kOwnDevices;
 import 'devices/device_receive.dart';
 import 'devices/device_send.dart';
@@ -54,6 +55,7 @@ import 'desktop/desktop_mode.dart'
         withNativeFiles;
 import 'store.dart' show kPlayBuild, playBuild;
 import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
+import 'widgets/covered_rebuild.dart';
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';

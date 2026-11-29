@@ -260,6 +260,8 @@ class _RequestsScreenState extends State<RequestsScreen> {
     HapticFeedback.selectionClick();
     try {
       await appState.declineRequest(id);
+      // what they send from now on is dropped, kept nowhere
+      if (mounted) showHaloToast(context, l10n.requestsDeclinedNotKept);
       await appState.refreshContacts();
       await _load();
     } finally {

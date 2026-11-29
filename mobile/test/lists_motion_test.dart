@@ -254,6 +254,19 @@ void main() {
       await drain(t);
     });
 
+    testWidgets('a decline says their new messages won\'t be kept', (t) async {
+      phone(t);
+      db.requests = [_person('amber-fox-river')];
+      await t.pumpWidget(framed(const RequestsScreen()));
+      await t.pump(const Duration(seconds: 1));
+      await t.tap(find.text(l10n.requestsDecline));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text(l10n.requestsDeclinedNotKept), findsOneWidget);
+      await rest(t);
+      await drain(t);
+    });
+
     testWidgets('each answer takes a finger: 44 high at least', (t) async {
       phone(t);
       db.requests = [_person('amber-fox-river')];

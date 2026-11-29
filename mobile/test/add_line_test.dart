@@ -5,8 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/widgets/tor_wait_line.dart';
 
 void main() {
-  test('the add sheet line on fast says nothing of first contacts and tor', () {
-    final line = torWaitLineFor(sendMode: 'balanced', torUp: false);
+  test('the add sheet line on fast says nothing of first contacts', () {
+    final line = torWaitLineFor(
+      sendMode: 'balanced',
+      torUp: false,
+      overdue: true,
+    );
     expect(line, isNotNull);
     expect(line!.toLowerCase(), isNot(contains('first contact')));
   });

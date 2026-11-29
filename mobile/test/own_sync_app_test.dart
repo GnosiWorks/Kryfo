@@ -59,6 +59,8 @@ import 'package:kryfo/main.dart'
         DeviceCannotReach,
         kNotFromDevice,
         phonePqForTest,
+        phoneSealForTest,
+        deviceSendForTest,
         ownSyncForTest,
         searchTables,
         useDatabasesForTest,
@@ -73,6 +75,9 @@ import 'package:kryfo/devices/history_link.dart'
 import 'package:kryfo/devices/own_device_store.dart' show ownPhoneHeard;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
+import 'package:kryfo/signal_ffi/kryfo_signal.dart'
+    show LsIdentity, LsSessionInfo;
+import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/supporter.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -150,6 +155,7 @@ class _Told extends OwnSync {
 
   // each own copy: the chat it names, and who it says were not reached
   final copies = <(String, List<String>)>[];
+  final copyFrames = <String>[];
 
   @override
   Future<bool> copy(
@@ -160,6 +166,7 @@ class _Told extends OwnSync {
     OwnPeer? only,
   }) async {
     copies.add((ownChatName(chat), notReached));
+    copyFrames.add(frame);
     return true;
   }
 }
@@ -185,6 +192,41 @@ class _Recv implements DeviceReceive {
     String cipher, {
     int? heldSince,
   }) async => copies[cipher];
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+// a session store that holds no session: the phone's seal is stood in for
+class _NoSession implements SignalSession {
+  @override
+  LsIdentity identity = LsIdentity(Uint8List(0), Uint8List(33));
+  @override
+  Future<LsSessionInfo?> sessionInfo(String peer) async => null;
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+// the burst as the phone's seal meets it: what it gives back, or throws
+class _Burst implements DeviceSend {
+  DevBurst? gives;
+  Object? throws;
+  @override
+  Future<DevBurst?> burst(
+    DevMe me,
+    DevContact c,
+    String frame, {
+    DevPhone? phone,
+    String? Function(DevSlot slot, String frame)? frameFor,
+    bool force = false,
+    bool ownCopy = true,
+    bool mustReach = false,
+    Duration? settle,
+  }) async {
+    final t = throws;
+    if (t != null) throw t;
+    return gives;
+  }
 
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
@@ -890,6 +932,387 @@ void main() {
       await engineDeviceWireForTest.sendOpener(0, 'x/5/1.00', 'c'),
       'held',
     );
+  }, skip: skip);
+
+  group('a frame a contact\'s linked computer sent my phone alone', () {
+    Future<void> fromTheirDevice(String uid, String m, {List<int>? dm}) async {
+      final recv = _Recv();
+      deviceReceiveForTest(recv);
+      try {
+        recv.copies['c-$uid'] = (
+          peer: 'bob',
+          frame: _f({'u': uid, 'm': m, 'w': 1, 'dm': ?dm}),
+        );
+        await app.receiveRelay([(peer: '$_x/2/1', cipher: 'c-$uid')]);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      } finally {
+        deviceReceiveForTest(null);
+      }
+    }
+
+    Future<Object?> bobKey() async =>
+        (await s.query('contacts', where: "halo_id = 'bob'")).single['ikey'];
+
+    test('goes on to my devices while my list is still on its way to them, '
+        'as one from their phone does', () async {
+      phonePqForTest = (_) async => true;
+      await s.insert('dev_pushes', {
+        'ident': 0,
+        'peer': await bobKey(),
+        'version': 9,
+        'kind': 'add',
+        'due_at': 0,
+      });
+      await fromTheirDevice('u-bd1', 'from his desk');
+      expect((await rows('u-bd1')).single['plaintext'], 'from his desk');
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+      expect(
+        jsonDecode(told.forwards.single.$2.substring(7))['m'],
+        'from his desk',
+      );
+    }, skip: skip);
+
+    test('goes on while a device of theirs has not taken my list, though '
+        'their phone has', () async {
+      phonePqForTest = (_) async => true;
+      await s.insert('dev_out', {
+        'uid': 'dl:9',
+        'ident': 0,
+        'peer': await bobKey(),
+        'device': 2,
+        'at': 1,
+      });
+      await fromTheirDevice('u-bd2', 'list not with my desk');
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+    }, skip: skip);
+
+    test('a receipt alone from their computer stays on the phone; a reaction '
+        'goes on', () async {
+      phonePqForTest = (_) async => true;
+      final recv = _Recv();
+      deviceReceiveForTest(recv);
+      try {
+        recv.copies['c-dr'] = (peer: 'bob', frame: _f({'dr': 'u-mine'}));
+        recv.copies['c-r'] = (
+          peer: 'bob',
+          frame: _f({
+            'r': {'u': 'u-mine', 'e': 'x'},
+            'w': 2,
+          }),
+        );
+        await app.receiveRelay([(peer: '$_x/2/1', cipher: 'c-dr')]);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        expect(told.forwards, isEmpty);
+        await app.receiveRelay([(peer: '$_x/2/1', cipher: 'c-r')]);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        expect(told.forwards, hasLength(1));
+      } finally {
+        deviceReceiveForTest(null);
+      }
+    }, skip: skip);
+
+    test(
+      'what a sender names as reached still goes on while my list naming '
+      'a new device is on its way to them: an id may be one they knew',
+      () async {
+        phonePqForTest = (_) async => true;
+        await s.insert('dev_pushes', {
+          'ident': 0,
+          'peer': await bobKey(),
+          'version': 9,
+          'kind': 'add',
+          'due_at': 0,
+        });
+        await comes(
+          'bob',
+          _f({
+            'u': 'u-dm9',
+            'm': 'to an old key under my id',
+            'cp': ['dv', 'pq', 'ty'],
+            'dm': [4],
+          }),
+        );
+        expect(told.forwards.map((x) => x.$1), ['bob']);
+      },
+      skip: skip,
+    );
+
+    test('a sender that names the devices of mine it reached decides: what '
+        'it left out goes on, what it reached does not', () async {
+      phonePqForTest = (_) async => true;
+      // their phone reached my phone alone (a silent desk, a stale list)
+      await comes(
+        'bob',
+        _f({
+          'u': 'u-dm1',
+          'm': 'my desk left out',
+          'cp': ['dv', 'pq', 'ty'],
+          'dm': <int>[],
+        }),
+      );
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+      expect(
+        (jsonDecode(told.forwards.single.$2.substring(7)) as Map).containsKey(
+          'dm',
+        ),
+        isFalse,
+      );
+      expect((await rows('u-dm1')), hasLength(1));
+      told.forwards.clear();
+      await comes(
+        'bob',
+        _f({
+          'u': 'u-dm2',
+          'm': 'my desk reached',
+          'cp': ['dv', 'pq', 'ty'],
+          'dm': [4],
+        }),
+      );
+      expect(told.forwards, isEmpty);
+      // their computer's, the same
+      await fromTheirDevice('u-dm3', 'reached', dm: [4]);
+      expect(told.forwards, isEmpty);
+      await fromTheirDevice('u-dm4', 'left out', dm: [7]);
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+    }, skip: skip);
+
+    test('goes on though their phone holds my list and no copy of it is '
+        'owed: their computer may still not reach mine', () async {
+      phonePqForTest = (_) async => true;
+      // a contact's message copy is no list
+      await s.insert('dev_out', {
+        'uid': 'u-other',
+        'ident': 0,
+        'peer': await bobKey(),
+        'device': 2,
+        'at': 1,
+      });
+      await fromTheirDevice('u-bd3', 'he may not reach it');
+      expect((await rows('u-bd3')), hasLength(1));
+      expect(told.forwards.map((x) => x.$1), ['bob']);
+      // what their phone sends, guessed to reach my devices, still does not
+      told.forwards.clear();
+      await comes(
+        'bob',
+        _f({
+          'u': 'u-bp3',
+          'm': 'from his phone',
+          'cp': ['dv', 'pq', 'ty'],
+        }),
+      );
+      expect(told.forwards, isEmpty);
+    }, skip: skip);
+  });
+
+  group('what I send from my phone reaches my devices when no burst went', () {
+    late _Burst send;
+    setUp(() {
+      if (skip != null) return;
+      send = _Burst();
+      deviceSendForTest(send);
+    });
+    tearDown(() {
+      if (skip != null) return;
+      deviceSendForTest(null);
+    });
+
+    Future<String> seal(
+      String peer,
+      String f, {
+      Future<String> Function(String, int?)? classic,
+    }) => phoneSealForTest(
+      0,
+      _NoSession(),
+      peer,
+      f,
+      classic ?? (fr, n) async => 'classic',
+    );
+
+    test(
+      'a seal no burst went with tells a contact who reads device lists '
+      'it reached none of their devices; nobody else, nothing but a message',
+      () async {
+        final sealed = <String>[];
+        Future<String> classic(String fr, int? n) async {
+          sealed.add(fr);
+          return 'classic';
+        }
+
+        Object? dmOf(int i) =>
+            (jsonDecode(sealed[i].substring(7)) as Map)['dm'];
+        bool hasDm(int i) =>
+            (jsonDecode(sealed[i].substring(7)) as Map).containsKey('dm');
+
+        // their devices all silent, or not held: no burst
+        await seal(
+          'bob',
+          _f({'u': 'u-n1', 'm': 'a', 'w': 1}),
+          classic: classic,
+        );
+        expect(dmOf(0), isEmpty);
+        // a device step that threw before my phone's copy
+        send.throws = StateError('a row that does not read');
+        await seal(
+          'bob',
+          _f({'u': 'u-n2', 'm': 'b', 'w': 2}),
+          classic: classic,
+        );
+        expect(dmOf(1), isEmpty);
+        send.throws = null;
+        // no identity key of theirs held here, though they read lists
+        await s.update('contacts', {'ikey': null}, where: "halo_id = 'bob'");
+        await seal(
+          'bob',
+          _f({'u': 'u-n3', 'm': 'c', 'w': 3}),
+          classic: classic,
+        );
+        expect(dmOf(2), isEmpty);
+        // an older Kryfo, a receipt
+        await seal(
+          'old-friend',
+          _f({'u': 'u-n4', 'm': 'd', 'w': 4}),
+          classic: classic,
+        );
+        expect(hasDm(3), isFalse);
+        await seal('bob', _f({'dr': 'u-theirs'}), classic: classic);
+        expect(hasDm(4), isFalse);
+        // my own copies never carry it
+        expect(told.copyFrames, isNotEmpty);
+        for (final f in told.copyFrames) {
+          expect(f, isNot(contains('"dm"')));
+        }
+      },
+      skip: skip,
+    );
+
+    test('to a contact without an identity key', () async {
+      await s.update('contacts', {
+        'ikey': null,
+      }, where: "halo_id = 'old-friend'");
+      final f = _f({'u': 'u-r1', 'm': 'my reply', 'w': 1});
+      expect(await seal('old-friend', f), 'classic');
+      expect(told.copies.map((c) => c.$1), ['p:old-friend']);
+    }, skip: skip);
+
+    test('to a contact the burst makes nothing for, or whose device step '
+        'fails before my phone\'s copy', () async {
+      final f = _f({'u': 'u-r2', 'm': 'not held', 'w': 1});
+      expect(await seal('bob', f), 'classic');
+      send.throws = StateError('a row that does not read');
+      final g = _f({'u': 'u-r3', 'm': 'failed', 'w': 2});
+      expect(await seal('bob', g), 'classic');
+      expect(told.copies.map((c) => c.$1), ['p:bob', 'p:bob']);
+    }, skip: skip);
+
+    test('nothing more when the burst went, for a receipt, in a chat with '
+        'screenshots blocked, or when my phone\'s seal fails', () async {
+      send.gives = (phone: 'burst', size: 1, copies: 2);
+      expect(await seal('bob', _f({'u': 'u-r4', 'm': 'x', 'w': 1})), 'burst');
+      send.gives = null;
+      await seal('bob', _f({'dr': 'u-theirs'}));
+      await seal('carol', _f({'u': 'u-r5', 'm': 'shots', 'w': 1}));
+      Object? thrown;
+      try {
+        await seal(
+          'bob',
+          _f({'u': 'u-r6', 'm': 'held', 'w': 1}),
+          classic: (fr, n) async => throw StateError('key held'),
+        );
+      } catch (e) {
+        thrown = e;
+      }
+      expect(thrown, isA<StateError>());
+      expect(told.copies, isEmpty);
+    }, skip: skip);
+  });
+
+  test(
+    'a linked computer takes a reaction, an edit and a take-back once, '
+    'and counts one unread, from its own copy and my phone\'s pass-on',
+    () async {
+      linkedRoleForTest = true;
+      final recv = _Recv();
+      deviceReceiveForTest(recv);
+      var k = 0;
+      Future<void> direct(String f) async {
+        final c = 'dd-${k++}';
+        recv.copies[c] = (peer: 'bob', frame: f);
+        await app.receiveRelay([(peer: '$_x/1/4', cipher: c)]);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+
+      Future<void> passed(String f) async {
+        await ownApplyForTest.forward(0, 'bob', f, 5);
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+
+      Future<Object?> unread() async => (await s.query(
+        'contacts',
+        columns: ['unread'],
+        where: "halo_id = 'bob'",
+      )).single['unread'];
+
+      try {
+        final m = _f({'u': 'u-twice', 'm': 'hello', 'w': 1});
+        await direct(m);
+        await passed(m);
+        expect(await rows('u-twice'), hasLength(1));
+        expect(await unread(), 1);
+        final r = _f({
+          'r': {'u': 'u-twice', 'e': 'x'},
+          'w': 2,
+        });
+        await passed(r);
+        await direct(r);
+        final rs = await s.query('reactions', where: "msg_uid = 'u-twice'");
+        expect(rs, hasLength(1));
+        final e = _f({
+          'ed': {'u': 'u-twice', 'm': 'hello again'},
+          'w': 3,
+        });
+        await direct(e);
+        await passed(e);
+        expect((await rows('u-twice')).single['plaintext'], 'hello again');
+        expect(await unread(), 1);
+        final n2 = _f({'u': 'u-twice2', 'm': 'second', 'w': 4});
+        await passed(n2);
+        await direct(n2);
+        expect(await unread(), 2);
+        final un = _f({'un': 'u-twice2', 'w': 5});
+        await direct(un);
+        await passed(un);
+        // the take-back stays a take-back: a late copy does not bring it back
+        await direct(n2);
+        final left = await rows('u-twice2');
+        expect(left.where((x) => x['plaintext'] == 'second'), isEmpty);
+      } finally {
+        deviceReceiveForTest(null);
+      }
+    },
+    skip: skip,
+  );
+
+  test('a linked computer files a contact\'s message once, whether its own '
+      'copy or my phone\'s pass-on comes first', () async {
+    linkedRoleForTest = true;
+    final recv = _Recv();
+    deviceReceiveForTest(recv);
+    try {
+      final a = _f({'u': 'u-dup1', 'm': 'direct first', 'w': 1});
+      recv.copies['d-a'] = (peer: 'bob', frame: a);
+      await app.receiveRelay([(peer: '$_x/1/4', cipher: 'd-a')]);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await ownApplyForTest.forward(0, 'bob', a, 5);
+      expect(await rows('u-dup1'), hasLength(1));
+      final b = _f({'u': 'u-dup2', 'm': 'pass-on first', 'w': 2});
+      await ownApplyForTest.forward(0, 'bob', b, 5);
+      recv.copies['d-b'] = (peer: 'bob', frame: b);
+      await app.receiveRelay([(peer: '$_x/1/4', cipher: 'd-b')]);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(await rows('u-dup2'), hasLength(1));
+    } finally {
+      deviceReceiveForTest(null);
+    }
   }, skip: skip);
 
   test('a linked device takes no contact device\'s copy of a chat with '

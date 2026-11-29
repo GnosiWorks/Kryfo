@@ -29,6 +29,7 @@ import '../picked.dart';
 import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
+import '../accept_wait.dart' show acceptWaitLeft;
 import '../album.dart';
 import '../widgets/paced_edit_scroll.dart';
 import '../widgets/file_stack.dart';
@@ -70,6 +71,7 @@ import '../widgets/media_bubbles.dart'
     show
         VoiceBubble,
         humanFileSize,
+        limitSize,
         VoiceMakingBubble,
         fileCard,
         fileTooBigLine,
@@ -707,6 +709,8 @@ Widget _outMark(
   required bool unconfirmed,
   required Color color,
   bool waits = false,
+  // parked for their answer to the hello: it sends when they accept
+  bool helloParked = false,
   bool word = true,
 }) => TickSwap(
   child: waits
@@ -715,7 +719,9 @@ Widget _outMark(
           key: const ValueKey('waits'),
           size: 10,
           color: color,
-          semanticLabel: l10n.chatWaitsToSend,
+          semanticLabel: helloParked
+              ? l10n.chatSendsWhenAccepted
+              : l10n.chatWaitsToSend,
         )
       : unconfirmed
       ? Icon(
@@ -1622,6 +1628,19 @@ class _ChatScreenState extends State<ChatScreen>
   // no card under it
   bool get _plainLinks =>
       !_isDev && (_requestPending || (!_accepted && _recvCount > 0));
+  // a request by link or code just accepted: their words are on their way
+  // for a minute at most, then the plain empty chat comes back
+  Timer? _comingEnds;
+  bool _wordsComing() {
+    final left = acceptWaitLeft(widget.peerHaloId);
+    if (left == null) return false;
+    _comingEnds ??= Timer(left, () {
+      _comingEnds = null;
+      if (mounted) setState(() {});
+    });
+    return true;
+  }
+
   // someone added here who knows nothing of it: nothing went to them and
   // nothing came (anything that came marks them engaged), so they hear of
   // this phone only with a first message
@@ -1949,14 +1968,22 @@ class _ChatScreenState extends State<ChatScreen>
     // words handed in by a share or a forward are a draft from the start;
     // after a stop, once the row they join is read
     if (kept != null && _handedIn) _keepDraft();
-    session.getContact(widget.peerHaloId).then((c) {
-      if (mounted) {
-        setState(() {
-          _nickname = c?['nickname'] as String?;
-          _note = c?['note'] as String?;
-          _peerFace = (c?['avatar'] as num?)?.toInt() ?? _peerFace;
-        });
-      }
+    // their row read once for the head, the flags and the bar: the database
+    // answers one read at a time, and the thread waits behind each
+    final contactRead = session.getContact(widget.peerHaloId).then((c) {
+      if (!mounted) return;
+      bool flag(String col) => (c?[col] as int? ?? 0) == 1;
+      setState(() {
+        _nickname = c?['nickname'] as String?;
+        _note = c?['note'] as String?;
+        _peerFace = (c?['avatar'] as num?)?.toInt() ?? _peerFace;
+        _backPaired = flag('back_paired');
+        _blocked = flag('blocked');
+        _muted = flag('muted');
+        _verified = flag('verified');
+        _accepted = flag('accepted');
+        _peerBadge = c?['supporter_badge'] as String?;
+      });
     });
     // no one vouches for him and the shield never reads him
     if (!_isDev) {
@@ -1973,27 +2000,11 @@ class _ChatScreenState extends State<ChatScreen>
         setState(() => _peerXPub = v);
       }
     });
-    session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _backPaired = v);
-    });
     _scrollCtrl.addListener(_onScrollPage);
-    final blockedRead = session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _blocked = v);
-    });
-    session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _muted = v);
-    });
-    session.isVerified(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _verified = v);
-    });
-    unawaited(_loadBadge());
     // request lock: are they an accepted contact, have they engaged, and how
     // many messages have we already sent while unaccepted.
     final barReads = <Future<void>>[
-      blockedRead,
-      session.isAccepted(widget.peerHaloId).then((v) {
-        if (mounted) setState(() => _accepted = v);
-      }),
+      contactRead,
       _readEngaged().then((v) {
         if (mounted) setState(() => _peerEngaged = v);
       }),
@@ -3535,6 +3546,7 @@ class _ChatScreenState extends State<ChatScreen>
                             transcripts: _transcripts,
                             plainLinks: _plainLinks,
                             waitsAccept: _waitsAccept,
+                            helloWaits: _helloWait.waits,
                           ),
                         ),
                         builder: (_, t, child) => Transform.scale(
@@ -4057,16 +4069,19 @@ class _ChatScreenState extends State<ChatScreen>
       _devChat = await session.devChat.load();
       _syncDev();
     }
-    // a reload rebuilds the whole page for each: only what changed does
-    session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted && v != _backPaired) setState(() => _backPaired = v);
-    });
-    session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted && v != _blocked) setState(() => _blocked = v);
-    });
-    session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted && v != _muted) setState(() => _muted = v);
-    });
+    // a reload rebuilds the whole page for each: only what changed does.
+    // the first load has them from the contact read
+    if (_loaded) {
+      session.isBackPaired(widget.peerHaloId).then((v) {
+        if (mounted && v != _backPaired) setState(() => _backPaired = v);
+      });
+      session.isBlocked(widget.peerHaloId).then((v) {
+        if (mounted && v != _blocked) setState(() => _blocked = v);
+      });
+      session.isMuted(widget.peerHaloId).then((v) {
+        if (mounted && v != _muted) setState(() => _muted = v);
+      });
+    }
     // a reload keeps the pages already scrolled in: a receipt, a reaction
     // or an edit must not drop what is being read. a jump to a far message
     // starts a little above it
@@ -5714,7 +5729,7 @@ class _ChatScreenState extends State<ChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.chatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitFor(widget.peerHaloId);
@@ -7192,6 +7207,7 @@ class _ChatScreenState extends State<ChatScreen>
           linkBySender: _linkPreview(m)?['by'] == 'sender',
           plainLinks: _plainLinks,
           waitsAccept: _waitsAccept,
+          helloWaits: _helloWait.waits,
           firstInGroup: firstInGroup,
           lastInGroup: lastInGroup,
           revealed: m.msgUid != null && m.msgUid == _revealedUid,
@@ -7367,6 +7383,7 @@ class _ChatScreenState extends State<ChatScreen>
 
   @override
   void dispose() {
+    _comingEnds?.cancel();
     _rowTicks.dispose();
     _reveal.dispose();
     formatCache.removeListener(_formatsIn);
@@ -7970,6 +7987,8 @@ class _ChatScreenState extends State<ChatScreen>
   Future<void> _declineRequestPeer() async {
     HapticFeedback.selectionClick();
     await appState.declineRequest(widget.peerHaloId);
+    // what they send from now on is dropped, kept nowhere
+    if (mounted) showHaloToast(context, l10n.requestsDeclinedNotKept);
     await appState.refreshContacts();
     if (mounted) Navigator.pop(context);
   }
@@ -8478,10 +8497,7 @@ class _ChatScreenState extends State<ChatScreen>
             if (over != null) {
               showHaloToast(
                 context,
-                l10n.sharePhotoOverLimit(
-                  humanFileSize(over),
-                  humanFileSize(most),
-                ),
+                l10n.sharePhotoOverLimit(humanFileSize(over), limitSize(most)),
               );
             }
             if (fit.isEmpty) return Future.value(null);
@@ -8860,7 +8876,12 @@ class _ChatScreenState extends State<ChatScreen>
                                 (_messages.isEmpty && !(_barKnown && _hiKnown))
                             ? const SizedBox.shrink(key: ValueKey('wait'))
                             : _messages.isEmpty
-                            ? _sayHi
+                            ? _wordsComing()
+                                  ? const _EmptyConversation(
+                                      key: ValueKey('coming'),
+                                      coming: true,
+                                    )
+                                  : _sayHi
                                   // holds the room the card sits over
                                   ? const SizedBox.expand(key: ValueKey('hi'))
                                   : const _EmptyConversation(
@@ -10395,6 +10416,8 @@ class _Bubble extends StatelessWidget {
   final bool plainLinks;
   // a request they have not accepted: no pill, one tick once it went
   final bool waitsAccept;
+  // added by a hello not answered yet: what is ours waits for it
+  final bool helloWaits;
   // a sticker row: the chat's budget, its place in it, and its flight
   final StickerBudget? stickers;
   final int stickerOrder;
@@ -10456,6 +10479,7 @@ class _Bubble extends StatelessWidget {
     this.linkBySender = false,
     this.plainLinks = false,
     this.waitsAccept = false,
+    this.helloWaits = false,
     this.firstInGroup = true,
     this.lastInGroup = true,
     this.unconfirmed = false,
@@ -10580,6 +10604,8 @@ class _Bubble extends StatelessWidget {
     // ours that cannot go yet, or went and is not with them after a while
     // (a session starting afresh, their phone away): never a bare clock,
     // the pill says what it waits for
+    // a request from a code or link add waits for their answer to the hello
+    final helloParked = parked && helloWaits;
     final waitsThem =
         isOut &&
         !pending &&
@@ -11412,6 +11438,8 @@ class _Bubble extends StatelessWidget {
                                                                     unconfirmed ||
                                                                     waitsAck,
                                                                 waits: parked,
+                                                                helloParked:
+                                                                    helloParked,
                                                                 color:
                                                                     metaColor,
                                                                 word: newestOut,
@@ -11654,6 +11682,9 @@ class _Bubble extends StatelessWidget {
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
                                   waiting: waitsThem,
+                                  waitingLabel: helloParked
+                                      ? l10n.chatSendsWhenAccepted
+                                      : null,
                                 ),
                               ],
                             ),
@@ -12145,7 +12176,9 @@ class _ReplyQuoteBar extends StatelessWidget {
 }
 
 class _EmptyConversation extends StatelessWidget {
-  const _EmptyConversation({super.key});
+  const _EmptyConversation({super.key, this.coming = false});
+  // their first words are on the way, after an accept
+  final bool coming;
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -12192,7 +12225,7 @@ class _EmptyConversation extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                l10n.chatSayHi,
+                coming ? l10n.chatTheirWordsComing : l10n.chatSayHi,
                 textAlign: TextAlign.center,
                 style: HaloType.serif(
                   size: 24,

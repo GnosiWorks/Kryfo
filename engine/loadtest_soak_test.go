@@ -43,8 +43,9 @@ type ltSoakIn struct {
 	note, fail func(string, ...any)
 	mark       func() string
 	r1, r2     *ltRelay
-	// a relay not ours is in the list
-	pub  bool
+	// a relay not ours is in the list, r3
+	pub bool
+	r3  *ltRelay
 	mins int
 	whos       []ltSoakWho
 	// the 1:1 sends' p95 at 500 contacts, 0 for none known
@@ -180,6 +181,14 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		}
 	}
 	var worstStreams, worstEngine int64
+	// the worst minute's new circuits by where
+	var worstCircBy map[string]int
+	// new circuits to our relays and to the relay not ours (its live set,
+	// publishes and its sweep's reads, an address a circuit each), apart:
+	// the most in a minute and the hour's
+	worstOurs, worstPubC, oursAll, pubAll := 0, 0, 0, 0
+	// the engine's count at its most in a look, and the others' in it
+	var engLook, engLookOthers int64
 	// streams open to the relay not ours: the most at a look, looks with any
 	var pubMost, pubLooks, allLooks int
 	worstCirc, circAll, minute := 0, 0, 0
@@ -189,11 +198,15 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	for time.Now().Before(end) {
 		minute++
 		mStart := time.Now()
-		var quiet, live, gq, gl, hq []ltSoakWho
+		var quiet, live, gq, gl, hq, pl []ltSoakWho
 		for _, w := range s.whos {
 			l, ok := ltAddrLive(w.rcv)
 			if !ok {
 				continue
+			}
+			// live on the public relay: a wrap that reached it alone
+			if s.pub && w.kind == "contact" && publicLive(w.rcv) {
+				pl = append(pl, w)
 			}
 			switch {
 			case w.kind == "group" && l:
@@ -226,8 +239,24 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		add(pick(gl, 1), "group live")
 		add(pick(hq, 1), "hidden quiet")
 		evs := ltWraps(t, js)
+		// the public relay's alone, on it only
+		var pubEvs []nostr.Event
+		if s.pub {
+			var pj []func() nostr.Event
+			for _, w := range pick(pl, 1) {
+				m := s.mark()
+				mk := w.make
+				pj = append(pj, func() nostr.Event { return mk(t, m, time.Now()) })
+				marks = append(marks, m)
+				classes = append(classes, "public live")
+			}
+			pubEvs = ltWraps(t, pj)
+		}
 		at := time.Now()
 		ltSeed(t, evs, s.r1.direct(), s.r2.direct())
+		if len(pubEvs) > 0 {
+			ltSeed(t, pubEvs, s.r3.direct())
+		}
 		sd := time.Since(at)
 		seedWorst = max(seedWorst, sd)
 		pmu.Lock()
@@ -290,6 +319,9 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 				}
 			}
 			worstStreams = max(worstStreams, int64(open))
+			if et, eo := torStreams.Load(), torStreamsOthers.Load(); et > engLook {
+				engLook, engLookOthers = et, eo
+			}
 			pubMost = max(pubMost, kinds["public"])
 			allLooks++
 			if kinds["public"] > 0 {
@@ -300,13 +332,20 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 		pe, _ := streamPeakTake()
 		worstStreams = max(worstStreams, int64(v.Peak))
 		worstEngine = max(worstEngine, pe)
+		if v.Circ > worstCirc {
+			worstCircBy = v.CircBy
+		}
 		worstCirc = max(worstCirc, v.Circ)
 		circAll += v.Circ
+		pubC := v.CircBy["public"]
+		worstOurs, worstPubC = max(worstOurs, v.Circ-pubC), max(worstPubC, pubC)
+		oursAll += v.Circ - pubC
+		pubAll += pubC
 		if minute%10 == 0 || minute == 1 {
 			l, r, b := rotCounts()
 			fds, gor := peaks.take()
-			s.note("4 soak min %d: streams open at most %d (engine %d), new onion circuits %d, units %d/%d, visits %d, pill not ready %d s, fds %d, goroutines %d",
-				minute, v.Peak, pe, v.Circ, l, r, b-begun0, notOK.Load(), fds, gor)
+			s.note("4 soak min %d: streams open at most %d (engine %d), new onion circuits %d (ours %d, the relay not ours %d), units %d/%d, visits %d, pill not ready %d s, fds %d, goroutines %d",
+				minute, v.Peak, pe, v.Circ, v.Circ-v.CircBy["public"], v.CircBy["public"], l, r, b-begun0, notOK.Load(), fds, gor)
 		}
 	}
 	fanWG.Wait()
@@ -349,7 +388,7 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	_, _, b := rotCounts()
 	s.note("4 soak: %d min over, round %s, visits %d (%.2f a second), cpu %.0f%% of a core", minute, round.Round(time.Second), b-begun0,
 		float64(b-begun0)/wall.Seconds(), 100*cpu.Seconds()/wall.Seconds())
-	for _, c := range []string{"quiet", "live", "group quiet", "group live", "hidden quiet"} {
+	for _, c := range []string{"quiet", "live", "group quiet", "group live", "hidden quiet", "public live"} {
 		ds := by[c]
 		s.note("4 soak: %s wraps %d in, %d not: p50 %s p95 %s max %s", c, len(ds), lost[c],
 			ltQuant(ds, 0.5).Round(100*time.Millisecond), ltQuant(ds, 0.95).Round(100*time.Millisecond), ltQuant(ds, 1).Round(100*time.Millisecond))
@@ -381,6 +420,10 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	if s.pub {
 		s.note("4 soak: the relay not ours: streams open at most %d, open in %d of %d looks", pubMost, pubLooks, allLooks)
 	}
+	s.note("4 soak: the worst minute's new circuits by where: %v", worstCircBy)
+	s.note("4 soak: circuit builds to our relays %.2f a second, the most in a minute %d; to the relay not ours (its sweep mostly) %.2f a second, the most in a minute %d",
+		float64(oursAll*2)/wall.Seconds(), worstOurs*2, float64(pubAll*2)/wall.Seconds(), worstPubC*2)
+	s.note("4 soak: the engine's count at its most in a look %d, relays not ours %d of them (their floor %d)", engLook, engLookOthers, torStreamOthersFloor)
 	// pass, as written in TORBP-064.md before the run
 	if s.pub && pubLooks*2 < allLooks {
 		s.fail("4 soak: the relay not ours had a stream in %d of %d looks: the budget kept it out", pubLooks, allLooks)
@@ -388,8 +431,10 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	if worstStreams > torStreamCap || worstEngine > torStreamCap {
 		s.fail("4 soak: %d streams open at once (engine %d), the cap is %d", worstStreams, worstEngine, torStreamCap)
 	}
-	if worstCirc*2 > 210 || builds > 3 {
-		s.fail("4 soak: circuit builds %d in a minute, %.2f a second over the hour (at most 210 and 3)", worstCirc*2, builds)
+	// the minute's line is ours: the public sweep reads each address on
+	// each public relay once a round at the rate 0.6.3 set, counted apart
+	if worstOurs*2 > 210 || builds > 3 {
+		s.fail("4 soak: circuit builds to our relays %d in a minute, all %.2f a second over the hour (at most 210 and 3)", worstOurs*2, builds)
 	}
 	for c, n := range lost {
 		if n > 0 {
@@ -404,6 +449,12 @@ func ltSoak(t *testing.T, s ltSoakIn) {
 	}
 	if m := ltQuant(by["hidden quiet"], 1); m > rotSideRound*115/100+30*time.Second {
 		s.fail("4 soak: a hidden quiet wrap took %s, the side's bound is %s", m.Round(time.Second), (rotSideRound*115/100 + 30*time.Second).Round(time.Second))
+	}
+	if s.pub && len(by["public live"])+lost["public live"] == 0 {
+		s.fail("4 soak: no wrap seeded on the relay not ours alone")
+	}
+	if m := ltQuant(by["public live"], 1); m > 10*time.Second {
+		s.fail("4 soak: a wrap on the relay not ours alone took %s, the bound is 10 s", m.Round(100*time.Millisecond))
 	}
 	for _, c := range []string{"live", "group live"} {
 		if m := ltQuant(by[c], 1); m > 5*time.Second {

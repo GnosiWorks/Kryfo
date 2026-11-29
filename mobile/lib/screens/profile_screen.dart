@@ -30,6 +30,8 @@ import 'tip_screen.dart';
 import 'my_kryfo_screen.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/motion.dart' show haloRoute, kHouseCurve, kHouseTime;
+import '../widgets/chat_parts.dart' show GrowSwap;
+import 'handle_screen.dart' show HandleScreen;
 import '../widgets/copied_mark.dart';
 import '../widgets/halo_rows.dart';
 import '../widgets/key_ring.dart' show hoverWash;
@@ -224,6 +226,23 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                           ),
                         ],
+                        // the @name: offered while there is none, the way to
+                        // it once held. not in the decoy or on a linked device
+                        if (!linkedRole && !appState.inDecoyView)
+                          ListenableBuilder(
+                            listenable: appState,
+                            builder: (context, _) => GrowSwap(
+                              alignment: Alignment.topCenter,
+                              child: _NameRow(
+                                key: ValueKey(appState.myHandle ?? ''),
+                                handle: appState.myHandle,
+                                onTap: () => deskPush(
+                                  context,
+                                  haloRoute(const HandleScreen()),
+                                ),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -641,6 +660,71 @@ class _CopyRowState extends State<_CopyRow> {
           ),
         ),
       ),
+    );
+  }
+}
+
+// the @name in the identity card, under a hairline: amber words that offer
+// one, or the @name held and a way to its page
+class _NameRow extends StatelessWidget {
+  final String? handle;
+  final VoidCallback onTap;
+  const _NameRow({super.key, required this.handle, required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final h = handle;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Container(height: 0.5, color: HaloColors.line),
+        ),
+        PressScale(
+          scale: 0.99,
+          onTap: onTap,
+          label: h == null ? l10n.nameOfferTitle : ltr('@$h'),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 12, 13),
+            child: Row(
+              children: [
+                Icon(
+                  h == null ? Icons.badge : Icons.alternate_email,
+                  size: 21,
+                  color: HaloColors.amber,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        h == null ? l10n.nameOfferTitle : ltr('@$h'),
+                        style: h == null
+                            ? HaloType.sans(
+                                size: 15,
+                                weight: FontWeight.w600,
+                                color: HaloColors.amberText,
+                              )
+                            : HaloType.mono(size: 14, color: HaloColors.text),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        h == null ? l10n.nameOfferLine : l10n.nameOfferYours,
+                        style: HaloType.sans(
+                          size: 12.5,
+                          color: HaloColors.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 20, color: HaloColors.text2),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

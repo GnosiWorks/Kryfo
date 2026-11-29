@@ -992,13 +992,13 @@ void main() {
           for (final k in added) {
             final v = arb[k] as String;
             final words = [
-              for (final sentence in v.split(RegExp(r'[.,] ')))
+              for (final sentence in v.split(RegExp(r'[.,?] ')))
                 ...sentence.split(' ').skip(1),
             ];
             for (final w in words) {
-              // windows' own page names
+              // windows' own page names, and kryfo's own menu row
               if (RegExp(
-                r'^(Kryfo|PIN|Windows|Settings|Apps|Startup)\b',
+                r'^(Kryfo|PIN|Windows|Settings|Apps|Startup|Hide)\b',
               ).hasMatch(w)) {
                 continue;
               }

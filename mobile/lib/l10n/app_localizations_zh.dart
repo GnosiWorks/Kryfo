@@ -987,6 +987,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPassphraseMustBeAt => '密码短语至少要 12 个字符';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '至少 $countString 个字符';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => '两次输入的密码短语不一致';
 
   @override
@@ -1409,6 +1417,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatCouldNotReadThat => '无法读取这个文件';
 
   @override
+  String get chatFileEmpty => '这个文件是空的';
+
+  @override
   String get chatCouldNotCleanThat => '无法清理这个视频';
 
   @override
@@ -1589,6 +1600,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatWaitsToSend => '等待发送';
 
   @override
+  String get chatSendsWhenAccepted => '对方接受后发送';
+
+  @override
   String get chatTheyMayNotKnow => '对方可能还不知道你已接受';
 
   @override
@@ -1663,6 +1677,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatSayHi => '打个招呼。';
+
+  @override
+  String get chatTheirWordsComing => '对方的消息正在路上…';
 
   @override
   String get chatJustTheTwoOf => '只有你们两个人，端到端加密。';
@@ -2767,9 +2784,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => '用户名已删除 · 页面已不存在';
-
-  @override
   String get handlePublicHandle => '公开用户名';
 
   @override
@@ -2794,21 +2808,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get handleLinkCopied => '链接已复制';
 
   @override
-  String get handleDeleteThisHandle => '删除这个用户名';
+  String get handleDeleteThisHandle => '移除我的 @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '删除 @$handle？';
+    return '移除 @$handle？';
   }
 
   @override
-  String get handleDeleteLine => '你的公开页面会消失，任何人都可以认领这个名字。已有的聊天保持不变。';
+  String get handleDeleteLine => 'Kryfo 不再发送它。对方手机检查后，你的联系人会看到他们给你起的名字，或你的三个词。';
 
   @override
-  String get handleDeleteYes => '删除用户名';
+  String get handleDeleteYes => '移除我的 @name';
 
   @override
-  String get handleDeleting => '正在删除…';
+  String get handleDeleting => '正在移除…';
 
   @override
   String get handleChecking => '正在检查…';
@@ -3961,9 +3975,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairCodeUnreached => '联系不上中继。请稍后再试。';
 
   @override
-  String get fastRoomsWaitForTor => '聊天室和配对码始终通过 Tor，快速模式下也一样。Tor 一连上就能用。';
-
-  @override
   String get pairCodeFailed => '没有成功。请再试一次。';
 
   @override
@@ -4379,6 +4390,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get requestsAccepted => '已接受';
+
+  @override
+  String get requestsDeclinedNotKept => '已拒绝。对方的新消息将不会保留。';
 
   @override
   String requestsBlock(Object id) {
@@ -7322,9 +7336,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get handleShowInSearch => '在搜索中显示我';
 
   @override
-  String get handleShowInSearchLine => '任何人都能找到这个用户名并给你发消息。';
-
-  @override
   String handleShownAs(Object name) {
     return '显示为 $name';
   }
@@ -7608,10 +7619,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultDigits => '你的 PIN 码也最好用六位或更多，因为旁边看着的人能数出圆点。';
 
   @override
-  String get flowVaultReplace => '这会替换这部手机上已有的任何隐藏聊天。';
+  String get flowVaultReplace => '已经设置过了？用隐藏聊天 PIN 打开 Kryfo，在任意聊天的菜单里选“隐藏此聊天”。这会替换这部手机上已有的任何隐藏聊天。';
 
   @override
-  String get flowVaultReplaceDesk => '这会替换这台电脑上已有的任何隐藏聊天。';
+  String get flowVaultReplaceDesk => '已经设置过了？用隐藏聊天 PIN 打开 Kryfo，在任意聊天的菜单里选“隐藏此聊天”。这会替换这台电脑上已有的任何隐藏聊天。';
 
   @override
   String get flowVaultChoose => '选择一个隐藏聊天 PIN';
@@ -7673,7 +7684,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultDone => '隐藏聊天已设置';
 
   @override
-  String get flowVaultDoneLine => '在锁屏上输入隐藏聊天 PIN 就能看到它们。切到别的应用，它们就又藏起来了。';
+  String get flowVaultDoneLine => '在锁屏上输入隐藏聊天 PIN 就能看到它们。切到别的应用，它们就又藏起来了。以后想再隐藏一个聊天，用这个 PIN 打开 Kryfo，在它的菜单里选“隐藏此聊天”。';
 
   @override
   String get flowVaultChanged => '隐藏聊天 PIN 已更改';
@@ -7682,10 +7693,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultChangedLine => '你的隐藏聊天现在用新的打开。旧的什么也打不开了。';
 
   @override
-  String get howVault => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码和指纹打开的则没有。重新设置隐藏聊天，会替换这部手机上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
+  String get howVault => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码和指纹打开的则没有。想隐藏更多聊天，用它打开 Kryfo，选“隐藏此聊天”。重新设置隐藏聊天，会替换这部手机上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
 
   @override
-  String get howVaultDesk => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码打开的则没有。重新设置隐藏聊天，会替换这台电脑上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
+  String get howVaultDesk => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码打开的则没有。想隐藏更多聊天，用它打开 Kryfo，选“隐藏此聊天”。重新设置隐藏聊天，会替换这台电脑上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
 
   @override
   String get chatHide => '隐藏此聊天';
@@ -9315,6 +9326,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return '在所有人更新 Kryfo 之前，这个聊天里的文件最大为 $max。这个更大。';
+  }
+
+  @override
   String get fileDayLimit => '你今天已经发送了很多大文件，请明天再试。';
 
   @override
@@ -9999,20 +10015,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => '邀请朋友使用 Kryfo';
-
-  @override
-  String get onboardingNameHeadline => '如果你愿意，起一个公开的 *@名字*。';
-
-  @override
-  String get onboardingNameLine => '公开的 @名字能让别人找到你。\n跳过会更私密。\n你以后可以再加。';
-
-  @override
-  String get onboardingNameSkip => '先跳过 →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '使用 @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => '现在，*邀请一个人*。';
@@ -11578,6 +11580,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return '经 Tor 约 $n 分钟';
   }
+
+  @override
+  String get trayTimeSoonDirect => '不到一分钟';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '约 $n 分钟';
+  }
+
+  @override
+  String get torNeedsTrying => '需要 Tor 连接，正在尝试…';
 
   @override
   String trayMost(String size) {
@@ -13216,6 +13229,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return '先获取 · 约 $size';
   }
+
+  @override
+  String get nameOfferTitle => '获取 @name';
+
+  @override
+  String get nameOfferLine => '让别人能按名字添加你';
+
+  @override
+  String get nameOfferYours => '你的 @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 天内任何人都无法认领 @$handle。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '已移除 @$handle';
+  }
+
+  @override
+  String get handleListOff => '关闭：别人输入你完整的 @name 仍然可以添加你。';
+
+  @override
+  String get handleListOn => '开启：别人在搜索中输入其中一部分时，会出现你的 @name。';
+
+  @override
+  String get handleTakeBack => '你最近放弃了它。只有你能把它拿回来。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -14201,6 +14242,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get backupPassphraseMustBeAt => '密碼短語至少要 12 個字元';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '至少 $countString 個字元';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => '密碼短語不一致';
 
   @override
@@ -14623,6 +14672,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatCouldNotReadThat => '無法讀取那個檔案';
 
   @override
+  String get chatFileEmpty => '那個檔案是空的';
+
+  @override
   String get chatCouldNotCleanThat => '無法清理那段影片';
 
   @override
@@ -14803,6 +14855,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatWaitsToSend => '等待傳送';
 
   @override
+  String get chatSendsWhenAccepted => '對方接受後傳送';
+
+  @override
   String get chatTheyMayNotKnow => '對方可能還不知道你已接受';
 
   @override
@@ -14877,6 +14932,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatSayHi => '打聲招呼吧。';
+
+  @override
+  String get chatTheirWordsComing => '對方的訊息正在路上…';
 
   @override
   String get chatJustTheTwoOf => '只有你們兩個，端對端加密。';
@@ -15981,9 +16039,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get handleHandleDeletedThePage => '使用者名稱已刪除 · 頁面已移除';
-
-  @override
   String get handlePublicHandle => '公開使用者名稱';
 
   @override
@@ -16008,21 +16063,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get handleLinkCopied => '已複製連結';
 
   @override
-  String get handleDeleteThisHandle => '刪除這個使用者名稱';
+  String get handleDeleteThisHandle => '移除我的 @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '刪除 @$handle？';
+    return '移除 @$handle？';
   }
 
   @override
-  String get handleDeleteLine => '你的公開頁面會消失，任何人都可以認領這個名稱。現有的聊天維持不變。';
+  String get handleDeleteLine => 'Kryfo 不再傳送它。對方手機檢查後，你的聯絡人會看到他們給你取的名字，或你的三個詞。';
 
   @override
-  String get handleDeleteYes => '刪除使用者名稱';
+  String get handleDeleteYes => '移除我的 @name';
 
   @override
-  String get handleDeleting => '刪除中…';
+  String get handleDeleting => '移除中…';
 
   @override
   String get handleChecking => '檢查中…';
@@ -17175,9 +17230,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get pairCodeUnreached => '聯絡不上中繼。請稍後再試。';
 
   @override
-  String get fastRoomsWaitForTor => '聊天室和配對碼始終透過 Tor，快速模式下也一樣。Tor 一連上就能用。';
-
-  @override
   String get pairCodeFailed => '沒有成功。請再試一次。';
 
   @override
@@ -17593,6 +17645,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get requestsAccepted => '已接受';
+
+  @override
+  String get requestsDeclinedNotKept => '已拒絕。對方的新訊息將不會保留。';
 
   @override
   String requestsBlock(Object id) {
@@ -20536,9 +20591,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get handleShowInSearch => '在搜尋中顯示我';
 
   @override
-  String get handleShowInSearchLine => '任何人都能找到這個使用者名稱並傳訊息給你。';
-
-  @override
   String handleShownAs(Object name) {
     return '顯示為 $name';
   }
@@ -20822,10 +20874,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultDigits => '你的 PIN 碼也最好用六位數或更多，因為旁邊看著的人數得出圓點。';
 
   @override
-  String get flowVaultReplace => '這會取代這支手機上已有的任何隱藏聊天。';
+  String get flowVaultReplace => '已經設定過了？用隱藏聊天 PIN 開啟 Kryfo，在任一聊天的選單裡選「隱藏此聊天」。這會取代這支手機上已有的任何隱藏聊天。';
 
   @override
-  String get flowVaultReplaceDesk => '這會取代這台電腦上已有的任何隱藏聊天。';
+  String get flowVaultReplaceDesk => '已經設定過了？用隱藏聊天 PIN 開啟 Kryfo，在任一聊天的選單裡選「隱藏此聊天」。這會取代這台電腦上已有的任何隱藏聊天。';
 
   @override
   String get flowVaultChoose => '選擇一組隱藏聊天 PIN';
@@ -20887,7 +20939,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultDone => '已設定隱藏聊天';
 
   @override
-  String get flowVaultDoneLine => '在鎖定畫面輸入隱藏聊天 PIN 就能看到它們。切換到別的應用程式，它們就又藏起來了。';
+  String get flowVaultDoneLine => '在鎖定畫面輸入隱藏聊天 PIN 就能看到它們。切換到別的應用程式，它們就又藏起來了。之後想再隱藏一個聊天，用這個 PIN 開啟 Kryfo，在它的選單裡選「隱藏此聊天」。';
 
   @override
   String get flowVaultChanged => '已變更隱藏聊天 PIN';
@@ -20896,10 +20948,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultChangedLine => '你的隱藏聊天現在用新的開啟。舊的什麼也打不開了。';
 
   @override
-  String get howVault => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼和指紋開啟的則沒有。重新設定隱藏聊天，會取代這支手機上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
+  String get howVault => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼和指紋開啟的則沒有。想隱藏更多聊天，用它開啟 Kryfo，選「隱藏此聊天」。重新設定隱藏聊天，會取代這支手機上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
 
   @override
-  String get howVaultDesk => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼開啟的則沒有。重新設定隱藏聊天，會取代這台電腦上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
+  String get howVaultDesk => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼開啟的則沒有。想隱藏更多聊天，用它開啟 Kryfo，選「隱藏此聊天」。重新設定隱藏聊天，會取代這台電腦上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
 
   @override
   String get chatHide => '隱藏此聊天';
@@ -22411,6 +22463,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return '在所有人更新 Kryfo 之前，這個聊天裡的檔案最大為 $max。這個更大。';
+  }
+
+  @override
   String get fileDayLimit => '你今天已經傳送了很多大檔案，請明天再試。';
 
   @override
@@ -23095,20 +23152,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get homeInviteSomeone => '邀請朋友使用 Kryfo';
-
-  @override
-  String get onboardingNameHeadline => '如果你願意，取一個公開的 *@名字*。';
-
-  @override
-  String get onboardingNameLine => '公開的 @名字能讓別人找到你。\n跳過會更私密。\n你之後可以再加。';
-
-  @override
-  String get onboardingNameSkip => '先跳過 →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '使用 @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => '現在，*邀請一個人*。';
@@ -24674,6 +24717,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String trayTimeMinutes(String n) {
     return '經 Tor 約 $n 分鐘';
   }
+
+  @override
+  String get trayTimeSoonDirect => '不到一分鐘';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '約 $n 分鐘';
+  }
+
+  @override
+  String get torNeedsTrying => '需要 Tor 連線，正在嘗試…';
 
   @override
   String trayMost(String size) {
@@ -26312,4 +26366,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String shareGetFirstAbout(String size) {
     return '先取得 · 約 $size';
   }
+
+  @override
+  String get nameOfferTitle => '取得 @name';
+
+  @override
+  String get nameOfferLine => '讓別人能用名字加你';
+
+  @override
+  String get nameOfferYours => '你的 @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 天內任何人都無法認領 @$handle。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '已移除 @$handle';
+  }
+
+  @override
+  String get handleListOff => '關閉：別人輸入你完整的 @name 仍然可以加你。';
+
+  @override
+  String get handleListOn => '開啟：別人在搜尋中輸入其中一部分時，會出現你的 @name。';
+
+  @override
+  String get handleTakeBack => '你最近放掉了它。只有你能把它拿回來。';
 }

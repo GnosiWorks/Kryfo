@@ -438,3 +438,7 @@ void resetBlursForTest() {
   stopBlurs();
   forgetBlurs();
 }
+
+/// a blur held for [media] as if read from its file
+@visibleForTesting
+void putBlurForTest(String media, PhotoBlur b) => _blurs[media] = b;

@@ -28,6 +28,8 @@ extension AppStateRooms on AppState {
     bool message = false,
     // on a linked device: how each member's send went
     Map<String, _DeviceSend>? via,
+    // parked for one who has not added us back (_sendOneEnvelope)
+    void Function()? parked,
   }) async {
     if (everydayHeld) return false;
     final room = await _roomOf(groupId);
@@ -55,6 +57,7 @@ extension AppStateRooms on AppState {
         wrapped,
         member: true,
         message: message,
+        parked: parked,
       );
       if (ok) _ownGroupCopy(groupId, memberId, wrapped, reached: true);
       return ok;
@@ -93,6 +96,8 @@ extension AppStateRooms on AppState {
   }) async {
     // burner rooms stay on the phone
     if (linkedRole) throw StateError('no rooms on a linked device');
+    // a room goes through tor on every route
+    torWanted();
     final k = engine.roomKeygen();
     if (k == null) throw StateError('could not make a room key');
     final fc = engine.roomFcPk(k.priv);
@@ -277,6 +282,7 @@ extension AppStateRooms on AppState {
   // the waiting room opening is the answer, so there is nothing to say
   Future<String> joinRoom(RoomLink link) async {
     if (linkedRole) return l10n.linkedLinkOnPhone;
+    torWanted();
     final now = DateTime.now().millisecondsSinceEpoch;
     if (link.expiresAt <= now) return l10n.appThisRoomHasAlready;
     // the same link twice at once: the first one is opening the room

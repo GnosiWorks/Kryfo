@@ -2,11 +2,11 @@
 // onboarding, shown once. three things in the first minute, everything else
 // when it is needed: your name is three words, nobody gets in unless you let
 // them, the first connection takes a minute.
-// the steps: welcome, your name and its face, a public @name if wanted, the
-// route, when messages arrive, invite someone. the route starts on private,
-// or fast where the first start took it; settings change it later. a
-// computer says it keeps running in the tray where a phone picks how
-// messages arrive
+// the steps: welcome, your name and its face, the route, when messages
+// arrive, invite someone. the route starts on private, or fast where the
+// first start took it; settings change it later. a computer says it keeps
+// running in the tray where a phone picks how messages arrive. a public
+// @name is offered later, on the add sheet, the profile and one card
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -36,11 +36,7 @@ import 'link_screens.dart' show JoinScreen;
 import '../devices/link_flow.dart' show LinkFlow;
 import '../widgets/kryfo_link_text.dart' show addScanned, takeOwnLink;
 import 'scan_screen.dart';
-import 'handle_screen.dart'
-    show HandleField, HandleAvailability, HandleSlowLine;
 import '../handle_claim.dart';
-import 'bridge_sheets.dart' show showFriendLinesSheet;
-import '../handle_repoint.dart' show handleRefusalLine;
 import '../invite_share.dart' show shareInvite;
 import '../miui_autostart.dart' show maybeShowBackgroundPrompt;
 import '../widgets/ease_size.dart';
@@ -62,7 +58,7 @@ import '../desktop/desktop_mode.dart'
 import 'desk_run_section.dart';
 
 /// the onboarding's steps, by name: a step is never found by its place
-enum OnboardStep { welcome, identity, name, route, delivery, desk, invite }
+enum OnboardStep { welcome, identity, route, delivery, desk, invite }
 
 /// the steps in order. the route comes before the way messages arrive:
 /// google push and the helper app need the private route. a phone picks how
@@ -70,7 +66,6 @@ enum OnboardStep { welcome, identity, name, route, delivery, desk, invite }
 List<OnboardStep> onboardingSteps({bool desk = false}) => [
   OnboardStep.welcome,
   OnboardStep.identity,
-  OnboardStep.name,
   OnboardStep.route,
   desk ? OnboardStep.desk : OnboardStep.delivery,
   OnboardStep.invite,
@@ -209,7 +204,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         onContinue: _next,
         enter: enter,
       ),
-      OnboardStep.name => _NameScreen(onContinue: _next),
       OnboardStep.route => _RouteScreen(
         appState: widget.appState,
         onContinue: _next,
@@ -1488,7 +1482,7 @@ class _Radio extends StatelessWidget {
   }
 }
 
-// ---- 04 how your messages travel ----
+// ---- 03 how your messages travel ----
 //
 // two cards, private picked, one tap on. fast is picked where the first
 // start already took it. tor blocked or watched at the first start: private
@@ -1592,7 +1586,7 @@ class _RouteScreenState extends State<_RouteScreen> {
   }
 }
 
-// ---- 05 when messages arrive ----
+// ---- 04 when messages arrive ----
 //
 // play with play services: google push first and picked already, with what
 // google sees said plainly, and on fast what our servers see. everywhere
@@ -1627,7 +1621,7 @@ class _DeliveryScreenState extends State<_DeliveryScreen> {
   DeliveryMode? _chosen;
   bool _busy = false;
 
-  // a pick the route no longer allows (fast taken after it, back on step 4)
+  // a pick the route no longer allows (fast taken after it, back on the route step)
   // falls back to the step's own: something is always picked
   DeliveryMode get _pick {
     final onion = appState.sendMode == 'private';
@@ -1780,7 +1774,7 @@ class _DeliveryScreenState extends State<_DeliveryScreen> {
   }
 }
 
-// ---- 05 on a computer: keep running ----
+// ---- 04 on a computer: keep running ----
 //
 // where the phone explains its one notification, a computer says it stays
 // in the tray, and offers the two switches the notifications page keeps
@@ -1811,7 +1805,7 @@ class _DeskRunScreen extends StatelessWidget {
   }
 }
 
-// ---- 06 invite someone ----
+// ---- 05 invite someone ----
 //
 // the link goes out in whatever messenger they already share: it opens
 // Kryfo, or a page that says what Kryfo is and where to get it. the code and
@@ -1899,133 +1893,6 @@ class _InviteScreenState extends State<_InviteScreen> {
               onTap: _scan,
             ),
           ],
-        ], from: 1),
-      ],
-    );
-  }
-}
-
-// ---- 03 a public @name ----
-//
-// for everyone, and skipped unless wanted: skipping is the way on until a
-// free name is typed. the same checks as the handle screen, through the
-// same claimer
-
-class _NameScreen extends StatefulWidget {
-  final VoidCallback onContinue;
-  const _NameScreen({required this.onContinue});
-  @override
-  State<_NameScreen> createState() => _NameScreenState();
-}
-
-class _NameScreenState extends State<_NameScreen> {
-  final _ctrl = TextEditingController();
-  late final _c = HandleClaimer(_ctrl)..addListener(_redraw);
-
-  void _redraw() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  void _skip() {
-    FocusScope.of(context).unfocus();
-    widget.onContinue();
-  }
-
-  Future<void> _claim() async {
-    final h = _c.typed;
-    FocusScope.of(context).unfocus();
-    final r = await _c.claim();
-    if (r == null || !mounted) return;
-    if (r == 'ok') {
-      HapticFeedback.mediumImpact();
-      showHaloToast(context, l10n.handleYouAre(h));
-      widget.onContinue();
-    } else {
-      HapticFeedback.heavyImpact();
-      showHaloToast(context, handleRefusalLine(r, h));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final mine = appState.myHandle;
-    // claimed, then back on this step: it says so and moves on
-    if (mine != null) {
-      return _StepPage(
-        footer: [
-          _Cta(label: l10n.onboardingContinue, onTap: widget.onContinue),
-        ],
-        children: [
-          _Headline(l10n.onboardingNameHeadline),
-          const SizedBox(height: 24),
-          _Card(
-            icon: Icons.alternate_email_rounded,
-            title: l10n.handleYouAre(mine),
-            desc: l10n.onboardingNameLine,
-          ),
-        ],
-      );
-    }
-    final busy = _c.busy;
-    final claimable = _c.free || busy;
-    return _StepPage(
-      footer: [
-        _Cta(
-          label: busy
-              ? l10n.handleClaiming
-              : claimable
-              ? l10n.onboardingNameClaim(_c.typed)
-              : l10n.onboardingNameSkip,
-          onTap: claimable ? _claim : _skip,
-        ),
-        // skipping stays a tap away once a name can be claimed
-        EaseSize(
-          child: AnimatedSwitcher(
-            duration: motionStill(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 200),
-            child: claimable
-                ? Padding(
-                    key: const ValueKey('skip'),
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Center(
-                      child: _TextLink(
-                        label: l10n.onboardingNameSkip,
-                        onTap: _skip,
-                      ),
-                    ),
-                  )
-                : const SizedBox(key: ValueKey('none'), width: double.infinity),
-          ),
-        ),
-      ],
-      children: [
-        _Headline(l10n.onboardingNameHeadline),
-        const SizedBox(height: 12),
-        Text(
-          l10n.onboardingNameLine,
-          style: HaloType.sans(size: 14, color: HaloColors.text, height: 1.55),
-        ),
-        const SizedBox(height: 24),
-        ...staggerAll([
-          // no hint: the @ and the headline already say what goes here
-          HandleField(ctrl: _ctrl, prefix: '@', onChanged: _c.onTyped, max: 20),
-          const SizedBox(height: 8),
-          HandleAvailability(
-            state: _c.state,
-            slow: _c.slow,
-            suggestion: _c.suggestion,
-            onSuggestion: _c.useSuggestion,
-            onBridges: () => showFriendLinesSheet(context, hint: true),
-          ),
-          HandleSlowLine(show: busy && _c.slow),
         ], from: 1),
       ],
     );

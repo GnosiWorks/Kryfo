@@ -987,6 +987,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Frasa sandi minimal 12 karakter';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Minimal $countString karakter';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Frasa sandi tidak cocok';
 
   @override
@@ -1409,6 +1417,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatCouldNotReadThat => 'Gagal membaca file itu';
 
   @override
+  String get chatFileEmpty => 'File itu kosong';
+
+  @override
   String get chatCouldNotCleanThat => 'Gagal membersihkan video itu';
 
   @override
@@ -1589,6 +1600,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatWaitsToSend => 'Menunggu dikirim';
 
   @override
+  String get chatSendsWhenAccepted => 'Terkirim saat dia menerima';
+
+  @override
   String get chatTheyMayNotKnow => 'Dia mungkin belum tahu kamu sudah menerima';
 
   @override
@@ -1663,6 +1677,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Sapa dia.';
+
+  @override
+  String get chatTheirWordsComing => 'Pesannya sedang dalam perjalanan…';
 
   @override
   String get chatJustTheTwoOf => 'Hanya kalian berdua, terenkripsi ujung ke ujung.';
@@ -2767,9 +2784,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Nama pengguna dihapus · halamannya sudah hilang';
-
-  @override
   String get handlePublicHandle => 'Nama pengguna publik';
 
   @override
@@ -2794,7 +2808,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get handleLinkCopied => 'Tautan disalin';
 
   @override
-  String get handleDeleteThisHandle => 'Hapus nama pengguna ini';
+  String get handleDeleteThisHandle => 'Hapus @name saya';
 
   @override
   String handleDeleteTitle(Object handle) {
@@ -2802,10 +2816,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get handleDeleteLine => 'Halaman publikmu hilang dan siapa pun bisa mengambil nama itu. Obrolan yang sudah ada tetap seperti biasa.';
+  String get handleDeleteLine => 'Kryfo berhenti mengirimnya. Kontakmu akan melihat nama yang mereka berikan, atau tiga katamu, saat ponsel mereka memeriksa.';
 
   @override
-  String get handleDeleteYes => 'Hapus nama pengguna';
+  String get handleDeleteYes => 'Hapus @name saya';
 
   @override
   String get handleDeleting => 'Menghapus…';
@@ -3961,9 +3975,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get pairCodeUnreached => 'Tidak bisa menghubungi relay. Coba lagi sebentar lagi.';
 
   @override
-  String get fastRoomsWaitForTor => 'Ruang dan kode penautan selalu lewat Tor, juga di Cepat. Semuanya langsung jalan begitu Tor terhubung.';
-
-  @override
   String get pairCodeFailed => 'Tidak berhasil. Coba lagi.';
 
   @override
@@ -4379,6 +4390,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'Diterima';
+
+  @override
+  String get requestsDeclinedNotKept => 'Ditolak. Pesan baru mereka tidak akan disimpan.';
 
   @override
   String requestsBlock(Object id) {
@@ -7322,9 +7336,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get handleShowInSearch => 'Tampilkan aku di pencarian';
 
   @override
-  String get handleShowInSearchLine => 'Siapa pun bisa menemukan nama pengguna ini dan mengirimimu pesan.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Tampil sebagai $name';
   }
@@ -7608,10 +7619,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get flowVaultDigits => 'Buat PIN-mu juga enam angka atau lebih, karena siapa pun yang melihat bisa menghitung titiknya.';
 
   @override
-  String get flowVaultReplace => 'Ini menggantikan obrolan tersembunyi yang sudah ada di ponsel ini.';
+  String get flowVaultReplace => 'Sudah diatur? Buka Kryfo dengan PIN obrolan tersembunyi dan pilih Sembunyikan obrolan di menu obrolan mana pun. Ini menggantikan obrolan tersembunyi yang sudah ada di ponsel ini.';
 
   @override
-  String get flowVaultReplaceDesk => 'Ini menggantikan obrolan tersembunyi yang sudah ada di komputer ini.';
+  String get flowVaultReplaceDesk => 'Sudah diatur? Buka Kryfo dengan PIN obrolan tersembunyi dan pilih Sembunyikan obrolan di menu obrolan mana pun. Ini menggantikan obrolan tersembunyi yang sudah ada di komputer ini.';
 
   @override
   String get flowVaultChoose => 'Pilih PIN obrolan tersembunyi';
@@ -7673,7 +7684,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get flowVaultDone => 'Obrolan tersembunyi siap';
 
   @override
-  String get flowVaultDoneLine => 'Ketik PIN obrolan tersembunyi di layar kunci untuk melihatnya. Beralih ke aplikasi lain, dan obrolan itu tersembunyi lagi.';
+  String get flowVaultDoneLine => 'Ketik PIN obrolan tersembunyi di layar kunci untuk melihatnya. Beralih ke aplikasi lain, dan obrolan itu tersembunyi lagi. Untuk menyembunyikan obrolan lain nanti, buka Kryfo dengan PIN itu dan pilih Sembunyikan obrolan di menunya.';
 
   @override
   String get flowVaultChanged => 'PIN obrolan tersembunyi diganti';
@@ -7682,10 +7693,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get flowVaultChangedLine => 'Obrolan tersembunyimu sekarang terbuka dengan yang baru. Yang lama tidak membuka apa pun lagi.';
 
   @override
-  String get howVault => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu dan sidik jarimu membukanya tanpa obrolan itu. Mengatur obrolan tersembunyi lagi menggantikan yang ada di ponsel ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
+  String get howVault => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu dan sidik jarimu membukanya tanpa obrolan itu. Untuk menyembunyikan obrolan lain, buka Kryfo dengan PIN itu dan pilih Sembunyikan obrolan. Mengatur obrolan tersembunyi lagi menggantikan yang ada di ponsel ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
 
   @override
-  String get howVaultDesk => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu membukanya tanpa obrolan itu. Mengatur obrolan tersembunyi lagi menggantikan yang ada di komputer ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
+  String get howVaultDesk => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu membukanya tanpa obrolan itu. Untuk menyembunyikan obrolan lain, buka Kryfo dengan PIN itu dan pilih Sembunyikan obrolan. Mengatur obrolan tersembunyi lagi menggantikan yang ada di komputer ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
 
   @override
   String get chatHide => 'Sembunyikan obrolan';
@@ -9315,6 +9326,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'Di chat ini ukuran file maksimal $max sampai semua orang memperbarui Kryfo. Yang ini lebih besar.';
+  }
+
+  @override
   String get fileDayLimit => 'Hari ini kamu sudah mengirim banyak file besar. Coba lagi besok.';
 
   @override
@@ -9999,20 +10015,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Undang teman ke Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Sebuah *@nama* publik, kalau mau.';
-
-  @override
-  String get onboardingNameLine => 'Dengan @nama publik, orang bisa menemukanmu.\nMelewatinya membuatmu lebih privat.\nKamu bisa menambahkannya nanti.';
-
-  @override
-  String get onboardingNameSkip => 'Lewati dulu →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Ambil @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Sekarang, *undang seseorang*.';
@@ -11578,6 +11580,17 @@ class AppLocalizationsId extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Sekitar $n menit lewat Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Kurang dari semenit';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Sekitar $n menit';
+  }
+
+  @override
+  String get torNeedsTrying => 'Perlu koneksi Tor, sedang mencoba…';
 
   @override
   String trayMost(String size) {
@@ -13216,4 +13229,32 @@ class AppLocalizationsId extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Ambil dulu · sekitar $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Dapatkan @name';
+
+  @override
+  String get nameOfferLine => 'Agar orang bisa menambahkanmu lewat nama';
+
+  @override
+  String get nameOfferYours => '@name kamu';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Selama 30 hari tidak ada yang bisa mengklaim @$handle.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle dihapus';
+  }
+
+  @override
+  String get handleListOff => 'Mati: orang tetap bisa menambahkanmu dengan mengetik @name kamu persis.';
+
+  @override
+  String get handleListOn => 'Nyala: @name kamu muncul saat orang mengetik sebagiannya di pencarian.';
+
+  @override
+  String get handleTakeBack => 'Kamu baru saja melepasnya. Hanya kamu yang bisa mengambilnya kembali.';
 }

@@ -904,6 +904,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       break;
     }
+    // a room goes through tor on every route: asked for as it opens
+    if (_isRoom) appState.torWanted();
     // never drawn uncovered: the read below settles it
     _shotsHold.want(appState.shotsBlocksGroup(widget.groupId), now: true);
 
@@ -3606,7 +3608,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.groupChatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitForGroup(widget.groupId);

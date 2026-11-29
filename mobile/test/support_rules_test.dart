@@ -777,6 +777,74 @@ void main() {
       expect(w.bell.summaries, [startsWith('summary ring 1/1')]);
     });
 
+    // as a decline leaves them: parked, the rows gone, the count kept
+    Future<void> declined(_World w, String id) async {
+      final d = await w.phone.open();
+      await d.delete('messages', where: 'peer_id = ?', whereArgs: [id]);
+      await d.update(
+        'contacts',
+        {'archived': 1},
+        where: 'halo_id = ?',
+        whereArgs: [id],
+      );
+    }
+
+    test('a plain stranger he turned away at two gets nothing in with the '
+        'marker', () async {
+      final w = await _World.make();
+      await w.stranger(_r);
+      for (var i = 0; i < 2; i++) {
+        await w.onion(_r, await w.frame('request $i', marked: false));
+      }
+      await declined(w, _r);
+      await w.onion(_r, await w.frame('support now'));
+      const text = 'support again';
+      await w.firstContact(
+        _r,
+        await w.frame(text, from: _r, pow: grindPow(text, powBits)),
+      );
+      expect(w.phone.msgs(_r), isEmpty);
+      expect(w.phone.filed, isNot(contains(_r)));
+      expect(
+        w.phone.mem.rows('held_onion').where((h) => h['peer_id'] == _r),
+        isEmpty,
+      );
+      expect(w.phone.row(_r)!['archived'], 1);
+    });
+
+    test(
+      'a support chat he declined is turned away as any request is',
+      () async {
+        final w = await _World.make();
+        await w.stranger(_s);
+        for (var i = 0; i < 3; i++) {
+          await w.onion(_s, await w.frame('support $i'));
+        }
+        expect(w.phone.msgs(_s), hasLength(3));
+        await declined(w, _s);
+        await w.phone.support.forget(_s);
+        const text = 'support 3';
+        await w.firstContact(
+          _s,
+          await w.frame(text, from: _s, pow: grindPow(text, powBits)),
+        );
+        expect(w.phone.msgs(_s), isEmpty);
+        expect(w.phone.filed, isNot(contains(_s)));
+        expect(
+          w.phone.mem.rows('held_onion').where((h) => h['peer_id'] == _s),
+          isEmpty,
+        );
+      },
+    );
+
+    test('a key he blocked gets nothing in with the marker', () async {
+      final w = await _World.make();
+      await w.phone.person(_r, accepted: 0, blocked: 1);
+      await w.onion(_r, await w.frame('support please'));
+      expect(w.phone.msgs(_r), isEmpty);
+      expect(w.phone.filed, isNot(contains(_r)));
+    });
+
     test('on his phone a plain stranger turned away at two is dropped on '
         'first contact too, not filed again', () async {
       final w = await _World.make();

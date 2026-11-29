@@ -400,6 +400,32 @@ class DeviceSend {
     if (phoneFrame != null && ask.isNotEmpty) {
       phoneFrame = _withAsk(phoneFrame, ask);
     }
+    // the copy to their phone names the devices of theirs this burst
+    // reached ('dm'): their phone passes the rest on. an older one reads
+    // past it
+    if (c.devices && frameFor == null && ownCopyFits(body)) {
+      final reached = [
+        for (final r in ready)
+          if (!r.$1.own && r.$1.device != 1) r.$1.device,
+      ]..sort();
+      if (phoneFrame != null) {
+        phoneFrame = _withReached(phoneFrame, reached);
+      } else {
+        final i = ready.indexWhere((r) => !r.$1.own && r.$1.device == 1);
+        if (i >= 0) {
+          final (s, cp) = ready[i];
+          ready[i] = (
+            s,
+            (
+              peer: cp.peer,
+              device: cp.device,
+              pin: cp.pin,
+              plain: _withReached(cp.plain, reached),
+            ),
+          );
+        }
+      }
+    }
     if (mustReach && !ready.any((r) => !r.$1.own)) {
       return (phone: null, size: 0, copies: 0);
     }
@@ -2652,6 +2678,42 @@ String _withSeed(String frame, Uint8List seed) =>
 // a fresh bundle asked of the contact's phone for these devices
 String _withAsk(String frame, List<int> devices) =>
     _with(frame, (b) => b['dq'] = devices);
+
+String _withReached(String frame, List<int> devices) =>
+    _with(frame, (b) => b[kReachedWord] = devices);
+
+/// the word on a contact's copy to my phone naming the devices of mine
+/// their burst reached
+const kReachedWord = 'dm';
+
+/// the devices of mine [frame]'s burst reached, when its sender says;
+/// null from an older Kryfo
+List<int>? devicesReachedOf(String frame) {
+  final dm = _bodyOf(frame)?[kReachedWord];
+  if (dm is! List || dm.length > 128) return null;
+  return [
+    for (final x in dm)
+      if (x is int) x,
+  ];
+}
+
+/// [frame] as a seal without a burst sends it to a contact who reads
+/// device lists: a message or my word on one says it reached none of theirs
+String withNoneReached(String frame) {
+  final b = _bodyOf(frame);
+  if (b == null || b.containsKey(kReachedWord) || !ownCopyFits(b)) {
+    return frame;
+  }
+  return _withReached(frame, const []);
+}
+
+/// [frame] without the word, as it goes on to my devices
+String withoutReached(String frame) {
+  final b = _bodyOf(frame);
+  if (b == null || !b.containsKey(kReachedWord)) return frame;
+  b.remove(kReachedWord);
+  return '$kEnvelopePrefix${jsonEncode(b)}';
+}
 
 /// the own copy of [frame], sent in my chat with [peer] (their kryfo id),
 /// for my other devices: a message (one with a uid) or my edit, reaction,

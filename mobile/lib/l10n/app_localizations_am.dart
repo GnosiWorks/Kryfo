@@ -999,6 +999,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'የይለፍ ሐረጉ ቢያንስ 12 ቁምፊዎች መሆን አለበት';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'ቢያንስ $countString ቁምፊዎች';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'የይለፍ ሐረጎቹ አይዛመዱም';
 
   @override
@@ -1424,6 +1432,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatCouldNotReadThat => 'ያንን ፋይል ማንበብ አልተቻለም';
 
   @override
+  String get chatFileEmpty => 'ያ ፋይል ባዶ ነው';
+
+  @override
   String get chatCouldNotCleanThat => 'ያንን ቪዲዮ ማጽዳት አልተቻለም';
 
   @override
@@ -1604,6 +1615,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatWaitsToSend => 'ለመላክ በመጠበቅ ላይ';
 
   @override
+  String get chatSendsWhenAccepted => 'ሲቀበሉ ይላካል';
+
+  @override
   String get chatTheyMayNotKnow => 'እንደተቀበሉ ላያውቁ ይችላሉ';
 
   @override
@@ -1678,6 +1692,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get chatSayHi => 'ሰላም ይበሉ።';
+
+  @override
+  String get chatTheirWordsComing => 'መልእክቶቻቸው በመንገድ ላይ ናቸው…';
 
   @override
   String get chatJustTheTwoOf => 'እርስዎ ሁለታችሁ ብቻ፣ ከጫፍ እስከ ጫፍ የተመሰጠረ።';
@@ -2791,9 +2808,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'የተጠቃሚ ስሙ ተሰርዟል · ገጹ ጠፍቷል';
-
-  @override
   String get handlePublicHandle => 'ይፋዊ የተጠቃሚ ስም';
 
   @override
@@ -2818,21 +2832,21 @@ class AppLocalizationsAm extends AppLocalizations {
   String get handleLinkCopied => 'ሊንኩ ተቀድቷል';
 
   @override
-  String get handleDeleteThisHandle => 'ይህን የተጠቃሚ ስም ይሰርዙ';
+  String get handleDeleteThisHandle => '@nameዬን አስወግድ';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handleን ይሰርዙ?';
+    return '@$handleን ያስወግዱ?';
   }
 
   @override
-  String get handleDeleteLine => 'ይፋዊ ገጽዎ ይጠፋል፣ ማንኛውም ሰው ስሙን መያዝ ይችላል። ያሉዎት ውይይቶች እንዳሉ ይቀራሉ።';
+  String get handleDeleteLine => 'Kryfo መላኩን ያቆማል። ስልካቸው ሲያረጋግጥ እውቂያዎችዎ የሰጡዎትን ስም ወይም ሦስቱን ቃላትዎን ያያሉ።';
 
   @override
-  String get handleDeleteYes => 'የተጠቃሚ ስሙን ይሰርዙ';
+  String get handleDeleteYes => '@nameዬን አስወግድ';
 
   @override
-  String get handleDeleting => 'በመሰረዝ ላይ…';
+  String get handleDeleting => 'በማስወገድ ላይ…';
 
   @override
   String get handleChecking => 'በማረጋገጥ ላይ…';
@@ -3992,9 +4006,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pairCodeUnreached => 'አስተላላፊዎቹን መድረስ አልተቻለም። ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get fastRoomsWaitForTor => 'ክፍሎች እና የማጣመሪያ ኮዶች ሁልጊዜ በTor ያልፋሉ፣ በፈጣን ላይም ቢሆን። Tor እንደተገናኘ ይሠራሉ።';
-
-  @override
   String get pairCodeFailed => 'አልሠራም። እንደገና ይሞክሩ።';
 
   @override
@@ -4410,6 +4421,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'ተቀባይነት አግኝቷል';
+
+  @override
+  String get requestsDeclinedNotKept => 'ውድቅ ተደርጓል። አዲሶቹ መልእክቶቻቸው አይቀመጡም።';
 
   @override
   String requestsBlock(Object id) {
@@ -7368,9 +7382,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get handleShowInSearch => 'በፍለጋ ላይ አሳየኝ';
 
   @override
-  String get handleShowInSearchLine => 'ማንኛውም ሰው ይህን የተጠቃሚ ስም አግኝቶ መልእክት ሊልክልዎ ይችላል።';
-
-  @override
   String handleShownAs(Object name) {
     return 'እንደ $name ይታያል';
   }
@@ -7654,10 +7665,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get flowVaultDigits => 'የሚመለከተው ሰው ነጥቦቹን መቁጠር ስለሚችል PINዎንም ስድስት አሃዝ ወይም ከዚያ በላይ ያድርጉት።';
 
   @override
-  String get flowVaultReplace => 'ይህ ስልክ አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
+  String get flowVaultReplace => 'አስቀድመው አዘጋጅተዋል? Kryfoን በተደበቁ ውይይቶች PINዎ ይክፈቱ እና በማንኛውም ውይይት ምናሌ ውስጥ ውይይቱን ደብቅ የሚለውን ይምረጡ። ይህ ስልክ አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
 
   @override
-  String get flowVaultReplaceDesk => 'ይህ ኮምፒውተር አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
+  String get flowVaultReplaceDesk => 'አስቀድመው አዘጋጅተዋል? Kryfoን በተደበቁ ውይይቶች PINዎ ይክፈቱ እና በማንኛውም ውይይት ምናሌ ውስጥ ውይይቱን ደብቅ የሚለውን ይምረጡ። ይህ ኮምፒውተር አስቀድሞ የያዛቸውን የተደበቁ ውይይቶች ይተካል።';
 
   @override
   String get flowVaultChoose => 'የተደበቁ ውይይቶች PIN ይምረጡ';
@@ -7720,7 +7731,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get flowVaultDone => 'የተደበቁ ውይይቶች ተዘጋጅተዋል';
 
   @override
-  String get flowVaultDoneLine => 'እነሱን ለማየት በመቆለፊያ ማያው ላይ የተደበቁ ውይይቶች PINዎን ይተይቡ። ወደ ሌላ ሲቀይሩ እንደገና ከእይታ ውጪ ይሆናሉ።';
+  String get flowVaultDoneLine => 'እነሱን ለማየት በመቆለፊያ ማያው ላይ የተደበቁ ውይይቶች PINዎን ይተይቡ። ወደ ሌላ ሲቀይሩ እንደገና ከእይታ ውጪ ይሆናሉ። በኋላ ሌላ ውይይት ለመደበቅ Kryfoን በዚያ PIN ይክፈቱ እና በውይይቱ ምናሌ ውስጥ ውይይቱን ደብቅ የሚለውን ይምረጡ።';
 
   @override
   String get flowVaultChanged => 'የተደበቁ ውይይቶች PIN ተቀይሯል';
@@ -7729,10 +7740,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get flowVaultChangedLine => 'የተደበቁ ውይይቶችዎ በአዲሱ ይከፈታሉ። አሮጌው አሁን ምንም አይከፍትም።';
 
   @override
-  String get howVault => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ እና የጣት አሻራዎ ያለ እነሱ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ስልክ የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
+  String get howVault => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ እና የጣት አሻራዎ ያለ እነሱ። ተጨማሪ ውይይቶችን ለመደበቅ Kryfoን በእሱ ይክፈቱ እና ውይይቱን ደብቅ የሚለውን ይምረጡ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ስልክ የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
 
   @override
-  String get howVaultDesk => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ ያለ እነሱ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ኮምፒውተር የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
+  String get howVaultDesk => 'የተደበቁ ውይይቶች PINዎ Kryfoን ከተደበቁ ውይይቶችዎ ጋር ይከፍታል፣ PINዎ ያለ እነሱ። ተጨማሪ ውይይቶችን ለመደበቅ Kryfoን በእሱ ይክፈቱ እና ውይይቱን ደብቅ የሚለውን ይምረጡ። የተደበቁ ውይይቶችን እንደገና ማዘጋጀት ይህ ኮምፒውተር የያዛቸውን ይተካል። የተደበቁ ውይይቶች PINን ከረሱ ለዘለቄታው ይጠፋሉ።';
 
   @override
   String get chatHide => 'ውይይቱን ደብቅ';
@@ -9366,6 +9377,11 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'በዚህ ውይይት ያለ ሁሉ Kryfoን እስኪያዘምን ድረስ ይህ ውይይት እስከ $max ያሉ ፋይሎችን ይቀበላል። ይህ የበለጠ ትልቅ ነው።';
+  }
+
+  @override
   String get fileDayLimit => 'ዛሬ ብዙ ትልልቅ ፋይሎችን ልከዋል። ነገ እንደገና ይሞክሩ።';
 
   @override
@@ -10051,20 +10067,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'ጓደኛን ወደ Kryfo ይጋብዙ';
-
-  @override
-  String get onboardingNameHeadline => 'ከፈለጉ ይፋዊ *@ስም*።';
-
-  @override
-  String get onboardingNameLine => 'ይፋዊ @ስም ሰዎች እንዲያገኙዎት ያስችላል።\nመዝለል የበለጠ ግላዊ ያደርግዎታል።\nበኋላ ማከል ይችላሉ።';
-
-  @override
-  String get onboardingNameSkip => 'ለአሁን ዝለል →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handleን ይያዙ →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'አሁን *ሰው ይጋብዙ*።';
@@ -11647,6 +11649,17 @@ class AppLocalizationsAm extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'በTor ወደ $n ደቂቃ ገደማ';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'ከአንድ ደቂቃ በታች';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'ወደ $n ደቂቃ ገደማ';
+  }
+
+  @override
+  String get torNeedsTrying => 'የTor ግንኙነት ያስፈልጋል፣ እየሞከረ ነው…';
 
   @override
   String trayMost(String size) {
@@ -13292,4 +13305,32 @@ class AppLocalizationsAm extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'መጀመሪያ ያግኙት · $size ገደማ';
   }
+
+  @override
+  String get nameOfferTitle => '@name ያግኙ';
+
+  @override
+  String get nameOfferLine => 'ሰዎች በስም እንዲያክሉዎት';
+
+  @override
+  String get nameOfferYours => 'የእርስዎ @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'ለ30 ቀናት ማንም @$handleን መያዝ አይችልም።';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle ተወግዷል';
+  }
+
+  @override
+  String get handleListOff => 'ጠፍቷል፦ ትክክለኛውን @nameዎን በመጻፍ አሁንም ሊያክሉዎት ይችላሉ።';
+
+  @override
+  String get handleListOn => 'በርቷል፦ በፍለጋ ውስጥ ከፊሉን ሲጽፉ @nameዎ ይታያል።';
+
+  @override
+  String get handleTakeBack => 'በቅርቡ ለቀቁት። መልሰው ሊወስዱት የሚችሉት እርስዎ ብቻ ነዎት።';
 }

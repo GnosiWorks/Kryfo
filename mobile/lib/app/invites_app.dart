@@ -1114,6 +1114,8 @@ extension AppStateInvites on AppState {
     if (rows.isEmpty) return;
     final hl = signalSession.lib.parseHello(rows.first['hello'] as List<int>);
     await startFromInvite(haloId, hl.invite);
+    // their words come once this answer reaches them
+    noteAcceptWait(haloId);
     await rememberPeerFc(haloId, _hexOf(hl.invite.firstContact));
     // theirs answered: one of mine still owed to them goes nowhere
     await db.delete(

@@ -299,7 +299,7 @@ extension AppStatePairing on AppState {
         return (h, RouteTo.dropped);
       }
       // a stranger turned away at their two is filed again by nothing
-      if (await _turnedAwayIn(db, h, opened.plain)) {
+      if (await _turnedAwayIn(db, h)) {
         dlog('back-pair: turned away at their two, dropped');
         return (h, RouteTo.dropped);
       }

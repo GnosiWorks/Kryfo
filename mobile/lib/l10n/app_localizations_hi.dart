@@ -999,6 +999,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'पासफ़्रेज़ कम से कम 12 अक्षरों का होना चाहिए';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'कम से कम $countString अक्षर';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'दोनों पासफ़्रेज़ मेल नहीं खाते';
 
   @override
@@ -1424,6 +1432,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatCouldNotReadThat => 'वह फ़ाइल पढ़ी नहीं जा सकी';
 
   @override
+  String get chatFileEmpty => 'वह फ़ाइल खाली है';
+
+  @override
   String get chatCouldNotCleanThat => 'उस वीडियो को साफ़ नहीं कर पाए';
 
   @override
@@ -1604,6 +1615,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatWaitsToSend => 'भेजने के इंतज़ार में';
 
   @override
+  String get chatSendsWhenAccepted => 'उनके स्वीकार करते ही भेजा जाएगा';
+
+  @override
   String get chatTheyMayNotKnow => 'हो सकता है उन्हें पता न हो कि आपने स्वीकार कर लिया';
 
   @override
@@ -1678,6 +1692,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatSayHi => 'नमस्ते कहें।';
+
+  @override
+  String get chatTheirWordsComing => 'उनके मैसेज रास्ते में हैं…';
 
   @override
   String get chatJustTheTwoOf => 'सिर्फ़ आप दोनों, एंड-टू-एंड एन्क्रिप्टेड।';
@@ -2788,9 +2805,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'यूज़रनेम डिलीट हुआ · पेज हट गया';
-
-  @override
   String get handlePublicHandle => 'सार्वजनिक यूज़रनेम';
 
   @override
@@ -2815,21 +2829,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get handleLinkCopied => 'लिंक कॉपी हुआ';
 
   @override
-  String get handleDeleteThisHandle => 'यह यूज़रनेम डिलीट करें';
+  String get handleDeleteThisHandle => 'मेरा @name हटाएं';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handle डिलीट करें?';
+    return '@$handle हटाएं?';
   }
 
   @override
-  String get handleDeleteLine => 'आपका सार्वजनिक पेज हट जाएगा और कोई भी यह नाम ले सकेगा। आपकी मौजूदा चैट जैसी हैं वैसी रहेंगी।';
+  String get handleDeleteLine => 'Kryfo इसे भेजना बंद कर देता है। आपके कॉन्टैक्ट्स को, उनके फ़ोन के जांचने पर, वह नाम दिखेगा जो उन्होंने आपको दिया है या आपके तीन शब्द।';
 
   @override
-  String get handleDeleteYes => 'यूज़रनेम डिलीट करें';
+  String get handleDeleteYes => 'मेरा @name हटाएं';
 
   @override
-  String get handleDeleting => 'डिलीट हो रहा है…';
+  String get handleDeleting => 'हटा रहे हैं…';
 
   @override
   String get handleChecking => 'जाँच हो रही है…';
@@ -3989,9 +4003,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pairCodeUnreached => 'रिले तक नहीं पहुँच पाए। थोड़ी देर में फिर कोशिश करें।';
 
   @override
-  String get fastRoomsWaitForTor => 'रूम और जोड़ने के कोड हमेशा Tor से होकर जाते हैं, तेज़ पर भी। Tor जुड़ते ही ये काम करते हैं।';
-
-  @override
   String get pairCodeFailed => 'यह नहीं हुआ। दोबारा कोशिश करें।';
 
   @override
@@ -4407,6 +4418,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'स्वीकार किया';
+
+  @override
+  String get requestsDeclinedNotKept => 'अस्वीकार किया। उनके नए संदेश नहीं रखे जाएंगे।';
 
   @override
   String requestsBlock(Object id) {
@@ -7365,9 +7379,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get handleShowInSearch => 'मुझे खोज में दिखाएँ';
 
   @override
-  String get handleShowInSearchLine => 'कोई भी यह यूज़रनेम ढूँढकर आपको मैसेज कर सकता है।';
-
-  @override
   String handleShownAs(Object name) {
     return '$name के रूप में दिखता है';
   }
@@ -7651,10 +7662,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get flowVaultDigits => 'अपने PIN में भी छह या ज़्यादा अंक रखें, क्योंकि देखने वाला कोई भी बिंदु गिन सकता है।';
 
   @override
-  String get flowVaultReplace => 'इससे वे सारी छिपी चैट बदल जाती हैं जो इस फ़ोन पर पहले से हैं।';
+  String get flowVaultReplace => 'पहले से सेट है? अपने छिपी चैट PIN से Kryfo खोलें और किसी भी चैट के मेन्यू में चैट छिपाएँ चुनें। इससे वे सारी छिपी चैट बदल जाती हैं जो इस फ़ोन पर पहले से हैं।';
 
   @override
-  String get flowVaultReplaceDesk => 'इससे वे सारी छिपी चैट बदल जाती हैं जो इस कंप्यूटर पर पहले से हैं।';
+  String get flowVaultReplaceDesk => 'पहले से सेट है? अपने छिपी चैट PIN से Kryfo खोलें और किसी भी चैट के मेन्यू में चैट छिपाएँ चुनें। इससे वे सारी छिपी चैट बदल जाती हैं जो इस कंप्यूटर पर पहले से हैं।';
 
   @override
   String get flowVaultChoose => 'छिपी चैट PIN चुनें';
@@ -7717,7 +7728,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get flowVaultDone => 'छिपी चैट सेट हो गईं';
 
   @override
-  String get flowVaultDoneLine => 'उन्हें देखने के लिए लॉक स्क्रीन पर अपना छिपी चैट PIN लिखें। किसी दूसरे ऐप पर जाते ही वे फिर नज़र से दूर हो जाती हैं।';
+  String get flowVaultDoneLine => 'उन्हें देखने के लिए लॉक स्क्रीन पर अपना छिपी चैट PIN लिखें। किसी दूसरे ऐप पर जाते ही वे फिर नज़र से दूर हो जाती हैं। बाद में कोई और चैट छिपाने के लिए उसी PIN से Kryfo खोलें और उस चैट के मेन्यू में चैट छिपाएँ चुनें।';
 
   @override
   String get flowVaultChanged => 'छिपी चैट PIN बदल गया';
@@ -7726,10 +7737,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get flowVaultChangedLine => 'आपकी छिपी चैट अब नए PIN से खुलती हैं। पुराना अब कुछ नहीं खोलता।';
 
   @override
-  String get howVault => 'आपका छिपी चैट PIN आपकी छिपी चैट के साथ Kryfo खोलता है, आपका PIN और फ़िंगरप्रिंट उनके बिना। छिपी चैट फिर से सेट करने पर इस फ़ोन की मौजूदा छिपी चैट बदल जाती हैं। छिपी चैट PIN भूल गए, तो वे हमेशा के लिए चली जाती हैं।';
+  String get howVault => 'आपका छिपी चैट PIN आपकी छिपी चैट के साथ Kryfo खोलता है, आपका PIN और फ़िंगरप्रिंट उनके बिना। और चैट छिपाने के लिए उसी से Kryfo खोलें और चैट छिपाएँ चुनें। छिपी चैट फिर से सेट करने पर इस फ़ोन की मौजूदा छिपी चैट बदल जाती हैं। छिपी चैट PIN भूल गए, तो वे हमेशा के लिए चली जाती हैं।';
 
   @override
-  String get howVaultDesk => 'आपका छिपी चैट PIN आपकी छिपी चैट के साथ Kryfo खोलता है, आपका PIN उनके बिना। छिपी चैट फिर से सेट करने पर इस कंप्यूटर की मौजूदा छिपी चैट बदल जाती हैं। छिपी चैट PIN भूल गए, तो वे हमेशा के लिए चली जाती हैं।';
+  String get howVaultDesk => 'आपका छिपी चैट PIN आपकी छिपी चैट के साथ Kryfo खोलता है, आपका PIN उनके बिना। और चैट छिपाने के लिए उसी से Kryfo खोलें और चैट छिपाएँ चुनें। छिपी चैट फिर से सेट करने पर इस कंप्यूटर की मौजूदा छिपी चैट बदल जाती हैं। छिपी चैट PIN भूल गए, तो वे हमेशा के लिए चली जाती हैं।';
 
   @override
   String get chatHide => 'चैट छिपाएँ';
@@ -9363,6 +9374,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'जब तक इस चैट में सभी Kryfo अपडेट नहीं करते, यहाँ $max तक की फ़ाइलें जा सकती हैं। यह उससे बड़ी है।';
+  }
+
+  @override
   String get fileDayLimit => 'आज आपने बहुत सारी बड़ी फ़ाइलें भेज दी हैं। कल फिर से कोशिश करें।';
 
   @override
@@ -10048,20 +10064,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'दोस्त को Kryfo पर आमंत्रित करें';
-
-  @override
-  String get onboardingNameHeadline => 'चाहें तो एक सार्वजनिक *@नाम*।';
-
-  @override
-  String get onboardingNameLine => 'सार्वजनिक @नाम से लोग आपको ढूँढ सकते हैं।\nइसे छोड़ने से आप ज़्यादा निजी रहते हैं।\nआप इसे बाद में जोड़ सकते हैं।';
-
-  @override
-  String get onboardingNameSkip => 'अभी छोड़ें →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handle लें →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'अब, *किसी को बुलाएँ*।';
@@ -11637,6 +11639,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor पर लगभग $n मिनट';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'एक मिनट से कम';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'लगभग $n मिनट';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor कनेक्शन चाहिए, कोशिश जारी है…';
 
   @override
   String trayMost(String size) {
@@ -13282,4 +13295,32 @@ class AppLocalizationsHi extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'पहले इसे लें · लगभग $size';
   }
+
+  @override
+  String get nameOfferTitle => '@name लें';
+
+  @override
+  String get nameOfferLine => 'ताकि लोग आपको नाम से जोड़ सकें';
+
+  @override
+  String get nameOfferYours => 'आपका @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 दिन तक कोई भी @$handle नहीं ले सकता।';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle हटाया गया';
+  }
+
+  @override
+  String get handleListOff => 'बंद: लोग आपका पूरा @name टाइप करके अब भी आपको जोड़ सकते हैं।';
+
+  @override
+  String get handleListOn => 'चालू: सर्च में कोई इसका हिस्सा टाइप करे तो आपका @name दिखता है।';
+
+  @override
+  String get handleTakeBack => 'आपने इसे हाल ही में छोड़ा है। सिर्फ़ आप इसे वापस ले सकते हैं।';
 }

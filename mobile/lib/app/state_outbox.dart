@@ -1239,6 +1239,9 @@ extension AppStateOutbox on AppState {
     bool holdThrows = false,
     // a message, new or unsent: its door dial goes ahead of the rest
     bool message = false,
+    // called when a relay took it for the pair address of one who has not
+    // added us back: parked there, not delivered
+    void Function()? parked,
   }) async {
     // one attempt. the engine calls carry their own timeouts (onion 15s,
     // relay 60s), so retrying here only stacks them. a failed send is marked
@@ -1355,7 +1358,10 @@ extension AppStateOutbox on AppState {
         // the pair address is a drop box they read only once they add us
         // back, or once they took our card. stored there is parked, not
         // delivered, until one of those
-        if (n == 'ok') return backPaired || pairWay;
+        if (n == 'ok') {
+          if (!backPaired && !pairWay) parked?.call();
+          return backPaired || pairWay;
+        }
         dlog('send: nostr failed ($n)');
         return false;
       }
@@ -1375,6 +1381,7 @@ extension AppStateOutbox on AppState {
         if (r == 'ok' && (tag != 'nostr' || pairWay)) {
           if (!done.isCompleted) done.complete(true);
         } else {
+          if (r == 'ok') parked?.call();
           if (r != 'ok') dlog('send: $tag failed ($r)');
           if (--pending == 0 && !done.isCompleted) done.complete(false);
         }

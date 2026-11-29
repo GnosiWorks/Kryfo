@@ -987,6 +987,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupPassphraseMustBeAt => '암호 문구는 12자 이상이어야 해요';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString자 이상';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => '암호 문구가 서로 달라요';
 
   @override
@@ -1409,6 +1417,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatCouldNotReadThat => '그 파일을 읽을 수 없어요';
 
   @override
+  String get chatFileEmpty => '그 파일은 비어 있어요';
+
+  @override
   String get chatCouldNotCleanThat => '그 동영상을 정리할 수 없어요';
 
   @override
@@ -1589,6 +1600,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatWaitsToSend => '보내기 대기 중';
 
   @override
+  String get chatSendsWhenAccepted => '상대가 수락하면 보내져요';
+
+  @override
   String get chatTheyMayNotKnow => '상대가 내가 수락한 걸 모를 수도 있어요';
 
   @override
@@ -1662,6 +1676,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chatSayHi => '인사해 보세요.';
+
+  @override
+  String get chatTheirWordsComing => '메시지가 오고 있어요…';
 
   @override
   String get chatJustTheTwoOf => '두 사람만의 대화, 종단 간 암호화돼요.';
@@ -2766,9 +2783,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => '사용자 이름 삭제됨 · 페이지가 사라졌어요';
-
-  @override
   String get handlePublicHandle => '공개 사용자 이름';
 
   @override
@@ -2793,21 +2807,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleLinkCopied => '링크 복사됨';
 
   @override
-  String get handleDeleteThisHandle => '이 사용자 이름 삭제';
+  String get handleDeleteThisHandle => '내 @name 없애기';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handle 삭제할까요?';
+    return '@$handle을 없앨까요?';
   }
 
   @override
-  String get handleDeleteLine => '공개 페이지가 사라지고, 누구나 그 이름을 등록할 수 있게 돼요. 이미 있는 채팅은 그대로예요.';
+  String get handleDeleteLine => 'Kryfo가 더 이상 보내지 않아요. 연락처의 휴대폰이 확인하면 그들이 붙인 이름이나 세 단어가 보여요.';
 
   @override
-  String get handleDeleteYes => '사용자 이름 삭제';
+  String get handleDeleteYes => '내 @name 없애기';
 
   @override
-  String get handleDeleting => '삭제 중…';
+  String get handleDeleting => '없애는 중…';
 
   @override
   String get handleChecking => '확인 중…';
@@ -3960,9 +3974,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairCodeUnreached => '릴레이에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get fastRoomsWaitForTor => '방과 페어링 코드는 빠름 모드에서도 항상 Tor를 거쳐요. Tor가 연결되면 바로 쓸 수 있어요.';
-
-  @override
   String get pairCodeFailed => '잘 안 됐어요. 다시 시도해 주세요.';
 
   @override
@@ -4378,6 +4389,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get requestsAccepted => '수락됨';
+
+  @override
+  String get requestsDeclinedNotKept => '거절했습니다. 이 사람의 새 메시지는 보관되지 않습니다.';
 
   @override
   String requestsBlock(Object id) {
@@ -7321,9 +7335,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get handleShowInSearch => '검색에 나 표시';
 
   @override
-  String get handleShowInSearchLine => '누구나 이 사용자 이름을 찾아 나에게 메시지를 보낼 수 있어요.';
-
-  @override
   String handleShownAs(Object name) {
     return '$name(으)로 표시됨';
   }
@@ -7607,10 +7618,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultDigits => '평소 PIN도 6자리 이상으로 하세요. 지켜보는 사람이 점 개수를 셀 수 있으니까요.';
 
   @override
-  String get flowVaultReplace => '이 휴대폰에 이미 있는 숨긴 채팅은 바뀌어요.';
+  String get flowVaultReplace => '이미 설정했나요? 숨긴 채팅 PIN으로 Kryfo를 열고 채팅 메뉴에서 채팅 숨기기를 고르세요. 이 휴대폰에 이미 있는 숨긴 채팅은 바뀌어요.';
 
   @override
-  String get flowVaultReplaceDesk => '이 컴퓨터에 이미 있는 숨긴 채팅은 바뀌어요.';
+  String get flowVaultReplaceDesk => '이미 설정했나요? 숨긴 채팅 PIN으로 Kryfo를 열고 채팅 메뉴에서 채팅 숨기기를 고르세요. 이 컴퓨터에 이미 있는 숨긴 채팅은 바뀌어요.';
 
   @override
   String get flowVaultChoose => '숨긴 채팅 PIN 정하기';
@@ -7672,7 +7683,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultDone => '숨긴 채팅 설정됨';
 
   @override
-  String get flowVaultDoneLine => '보려면 잠금 화면에서 숨긴 채팅 PIN을 입력하세요. 다른 앱으로 전환하면 다시 보이지 않아요.';
+  String get flowVaultDoneLine => '보려면 잠금 화면에서 숨긴 채팅 PIN을 입력하세요. 다른 앱으로 전환하면 다시 보이지 않아요. 나중에 채팅을 더 숨기려면 그 PIN으로 Kryfo를 열고 채팅 메뉴에서 채팅 숨기기를 고르세요.';
 
   @override
   String get flowVaultChanged => '숨긴 채팅 PIN을 바꿨어요';
@@ -7681,10 +7692,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flowVaultChangedLine => '숨긴 채팅은 새 PIN으로 열려요. 이전 PIN으로는 이제 아무것도 열리지 않아요.';
 
   @override
-  String get howVault => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN과 지문은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 휴대폰에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
+  String get howVault => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN과 지문은 그것들이 없는 Kryfo를 열어요. 채팅을 더 숨기려면 그 PIN으로 Kryfo를 열고 채팅 숨기기를 고르세요. 숨긴 채팅을 다시 설정하면 이 휴대폰에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
-  String get howVaultDesk => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN은 그것들이 없는 Kryfo를 열어요. 숨긴 채팅을 다시 설정하면 이 컴퓨터에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
+  String get howVaultDesk => '숨긴 채팅 PIN은 숨긴 채팅이 있는 Kryfo를 열고, 평소 PIN은 그것들이 없는 Kryfo를 열어요. 채팅을 더 숨기려면 그 PIN으로 Kryfo를 열고 채팅 숨기기를 고르세요. 숨긴 채팅을 다시 설정하면 이 컴퓨터에 있던 것은 바뀌어요. 숨긴 채팅 PIN을 잊으면 영영 사라져요.';
 
   @override
   String get chatHide => '채팅 숨기기';
@@ -9314,6 +9325,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return '이 채팅의 모두가 Kryfo를 업데이트할 때까지 파일은 최대 $max까지예요. 이 파일은 더 커요.';
+  }
+
+  @override
   String get fileDayLimit => '오늘 큰 파일을 많이 보냈어요. 내일 다시 시도해 주세요.';
 
   @override
@@ -9998,20 +10014,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => '친구를 Kryfo에 초대하기';
-
-  @override
-  String get onboardingNameHeadline => '원한다면 공개 *@사용자 이름*을.';
-
-  @override
-  String get onboardingNameLine => '공개 @사용자 이름이 있으면 사람들이 나를 찾을 수 있어요.\n건너뛰면 더 비공개로 지낼 수 있어요.\n나중에 추가해도 돼요.';
-
-  @override
-  String get onboardingNameSkip => '지금은 건너뛰기 →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handle 등록 →';
-  }
 
   @override
   String get onboardingInviteHeadline => '이제 *누군가 초대*하세요.';
@@ -11582,6 +11584,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor로 약 $n분';
   }
+
+  @override
+  String get trayTimeSoonDirect => '1분 미만';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '약 $n분';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor 연결이 필요해요. 연결 중…';
 
   @override
   String trayMost(String size) {
@@ -13220,4 +13233,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return '먼저 받기 · 약 $size';
   }
+
+  @override
+  String get nameOfferTitle => '@name 받기';
+
+  @override
+  String get nameOfferLine => '이름으로 나를 추가할 수 있어요';
+
+  @override
+  String get nameOfferYours => '내 @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30일 동안 아무도 @$handle을 등록할 수 없어요.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle을 없앴어요';
+  }
+
+  @override
+  String get handleListOff => '끔: 정확한 @name을 입력하면 여전히 나를 추가할 수 있어요.';
+
+  @override
+  String get handleListOn => '켬: 검색에서 일부만 입력해도 내 @name이 나타나요.';
+
+  @override
+  String get handleTakeBack => '최근에 놓아준 이름이에요. 되찾을 수 있는 건 나뿐이에요.';
 }
